@@ -1,0 +1,219 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,240
+Lesson 8.1: What are acids?
+
+4
+00:00:04,290 --> 00:00:11,920
+In this lesson, you will learn to describe acids, their properties and safe handling, and test for carbon dioxide and hydrogen.
+
+5
+00:00:11,970 --> 00:00:22,470
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,520 --> 00:00:24,870
+Welcome to Unit 8: Acids and Alkalis.
+
+7
+00:00:24,920 --> 00:00:26,690
+Why does vinegar taste sour?
+
+8
+00:00:26,740 --> 00:00:28,510
+Why does soap feel slippery?
+
+9
+00:00:28,560 --> 00:00:32,270
+How can we tell an acid from an alkali without tasting it?
+
+10
+00:00:32,320 --> 00:00:39,560
+In this unit, we'll explore the acids and alkalis all around us, and what happens when they meet.
+
+11
+00:00:39,610 --> 00:00:42,210
+Have you ever tasted vinegar or lemon juice?
+
+12
+00:00:42,260 --> 00:00:44,620
+That sharp, sour taste comes from acids.
+
+13
+00:00:44,670 --> 00:00:49,410
+Lemons contain citric acid, and vinegar contains ethanoic acid.
+
+14
+00:00:49,460 --> 00:00:54,020
+Fizzy drinks contain carbonic acid, and car batteries contain sulfuric acid.
+
+15
+00:00:54,070 --> 00:01:00,500
+Nitric acid is used to make fertilisers.
+
+16
+00:01:00,550 --> 00:01:02,560
+Acids are inside living things too.
+
+17
+00:01:02,610 --> 00:01:06,690
+Your stomach makes hydrochloric acid to kill bacteria and digest food.
+
+18
+00:01:06,740 --> 00:01:16,770
+Lactic acid builds up in muscles during exercise, vitamin C is ascorbic acid, and even DNA is an acid!
+
+19
+00:01:16,820 --> 00:01:21,580
+Rainwater is naturally slightly acidic, because carbon dioxide dissolves in it.
+
+20
+00:01:21,630 --> 00:01:25,850
+Burning fossil fuels releases acidic pollutants, which make acid rain.
+
+21
+00:01:25,900 --> 00:01:30,740
+It harms trees and corrodes statues and buildings.
+
+22
+00:01:30,790 --> 00:01:36,060
+In the school lab, we use dilute acids, which have been mixed with water to make them weaker.
+
+23
+00:01:36,110 --> 00:01:40,810
+They can still be dangerous, so always check the hazard symbol on the bottle first.
+
+24
+00:01:40,860 --> 00:01:43,240
+This one means corrosive.
+
+25
+00:01:43,290 --> 00:01:47,300
+Protect yourself and others: wear safety goggles and gloves.
+
+26
+00:01:47,350 --> 00:01:50,010
+Never pour acid directly; use a dropper.
+
+27
+00:01:50,060 --> 00:01:53,110
+And never pour water into acid.
+
+28
+00:01:53,160 --> 00:02:00,280
+Always add the acid slowly to water, to stop it spitting.
+
+29
+00:02:00,330 --> 00:02:05,610
+If you spill acid on your skin or clothes, rinse with plenty of water and tell your teacher.
+
+30
+00:02:05,660 --> 00:02:11,050
+And never taste a substance to find out whether it is an acid!
+
+31
+00:02:11,100 --> 00:02:13,180
+Acids share some general properties.
+
+32
+00:02:13,230 --> 00:02:15,610
+Foods that taste sour are usually acidic.
+
+33
+00:02:15,660 --> 00:02:18,930
+But never taste a substance to test it!
+
+34
+00:02:18,980 --> 00:02:22,580
+Acids are corrosive: they can damage materials and burn skin.
+
+35
+00:02:22,630 --> 00:02:28,610
+Acids also conduct electricity, which is why sulfuric acid is used in car batteries.
+
+36
+00:02:28,660 --> 00:02:30,830
+Acids change the colour of indicators.
+
+37
+00:02:30,880 --> 00:02:40,130
+Litmus is an indicator: in an acid, blue litmus paper turns red, and red litmus stays red.
+
+38
+00:02:40,180 --> 00:02:43,590
+Acids react with carbonates to produce carbon dioxide gas.
+
+39
+00:02:43,640 --> 00:02:46,930
+To test for carbon dioxide, bubble it through limewater.
+
+40
+00:02:46,980 --> 00:02:49,480
+The limewater turns milky.
+
+41
+00:02:49,530 --> 00:02:53,550
+Acids react with some metals, like magnesium, to produce hydrogen gas.
+
+42
+00:02:53,600 --> 00:02:59,140
+To test for hydrogen, hold a lighted splint near it: you'll hear a squeaky pop!
+
+43
+00:02:59,190 --> 00:03:02,640
+Acids also react with alkalis to make a salt and water only.
+
+44
+00:03:02,690 --> 00:03:11,920
+This is called neutralisation, and we'll come back to it later in the unit.
+
+45
+00:03:11,970 --> 00:03:13,760
+Marble chips are calcium carbonate.
+
+46
+00:03:13,810 --> 00:03:19,070
+They are dropped into dilute acid, and the gas is bubbled through clear limewater.
+
+47
+00:03:19,120 --> 00:03:21,670
+Predict: what will happen to the limewater?
+
+48
+00:03:21,720 --> 00:03:26,750
+Pause and decide.
+
+49
+00:03:26,800 --> 00:03:27,110
+Watch.
+
+50
+00:03:27,160 --> 00:03:31,480
+The chips fizz, and bubbles of gas travel along the tube.
+
+51
+00:03:31,530 --> 00:03:35,330
+After a minute, the clear limewater turns milky.
+
+52
+00:03:35,380 --> 00:03:36,570
+Explain what you saw.
+
+53
+00:03:36,620 --> 00:03:40,870
+Acids react with carbonates to make a salt, water and carbon dioxide gas.
+
+54
+00:03:40,920 --> 00:03:45,400
+Carbon dioxide turns limewater milky, so this is the test for carbon dioxide.
+
+55
+00:03:45,450 --> 00:03:56,670
+Pause and explain it in your own words.

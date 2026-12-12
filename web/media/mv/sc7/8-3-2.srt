@@ -1,0 +1,191 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 7 Science.
+
+3
+00:00:02,650 --> 00:00:04,420
+Lesson 8.3: Indicators and pH.
+
+4
+00:00:04,470 --> 00:00:11,610
+In this lesson, you will learn to use indicators and the pH scale to classify solutions as acidic, neutral or alkaline.
+
+5
+00:00:11,660 --> 00:00:22,160
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,210 --> 00:00:27,580
+An indicator changes colour depending on whether a solution is acidic, alkaline or neutral.
+
+7
+00:00:27,630 --> 00:00:35,740
+With litmus: acids turn blue litmus red, alkalis turn red litmus blue, and neutral solutions don't change either colour.
+
+8
+00:00:35,790 --> 00:00:37,850
+You can make your own indicator!
+
+9
+00:00:37,900 --> 00:00:44,590
+Chop red cabbage leaves, soak them in hot water for 15 minutes, then strain and cool the purple juice.
+
+10
+00:00:44,640 --> 00:00:50,490
+Add the juice to different household liquids and watch the colours change.
+
+11
+00:00:50,540 --> 00:00:57,070
+Red cabbage juice turns red in acids, stays purple in neutral solutions, and turns green or yellow in alkalis.
+
+12
+00:00:57,120 --> 00:01:06,090
+Turmeric is another natural indicator, turning red-orange in alkalis.
+
+13
+00:01:06,140 --> 00:01:07,920
+Red cabbage juice is purple.
+
+14
+00:01:07,970 --> 00:01:13,750
+A few drops are added to lemon juice, pure water and baking soda solution.
+
+15
+00:01:13,800 --> 00:01:15,650
+Predict: what colour will each cup turn?
+
+16
+00:01:15,700 --> 00:01:20,510
+Pause and decide.
+
+17
+00:01:20,560 --> 00:01:20,870
+Watch.
+
+18
+00:01:20,920 --> 00:01:24,950
+The same amount of cabbage juice goes into each cup.
+
+19
+00:01:25,000 --> 00:01:31,310
+The lemon juice turns red, the water stays purple, and the baking soda solution turns green.
+
+20
+00:01:31,360 --> 00:01:32,540
+Explain what you saw.
+
+21
+00:01:32,590 --> 00:01:34,520
+Red cabbage juice is an indicator.
+
+22
+00:01:34,570 --> 00:01:36,850
+Lemon juice is an acid, so it turns red.
+
+23
+00:01:36,900 --> 00:01:39,000
+Water is neutral, so it stays purple.
+
+24
+00:01:39,050 --> 00:01:41,570
+Baking soda is an alkali, so it turns green.
+
+25
+00:01:41,620 --> 00:01:48,740
+Pause and explain it in your own words.
+
+26
+00:01:48,790 --> 00:01:54,160
+Litmus tells us whether something is acidic or alkaline, but not how acidic or alkaline.
+
+27
+00:01:54,210 --> 00:01:58,540
+For that, we use the pH scale, which runs from 0 to 14.
+
+28
+00:01:58,590 --> 00:01:59,870
+A pH of 7 is neutral.
+
+29
+00:01:59,920 --> 00:02:05,110
+Below 7 is acidic, and the lower the number, the stronger the acid.
+
+30
+00:02:05,160 --> 00:02:15,250
+Above 7 is alkaline, and 14 is the most alkaline.
+
+31
+00:02:15,300 --> 00:02:19,020
+Battery acid and stomach acid are near the bottom of the scale.
+
+32
+00:02:19,070 --> 00:02:22,200
+Lemon juice, vinegar, coffee and milk are acidic too.
+
+33
+00:02:22,250 --> 00:02:24,810
+Pure water sits right at 7.
+
+34
+00:02:24,860 --> 00:02:32,180
+On the alkaline side, we find baking soda, antacids, ammonia, soap, bleach and, at the very top, drain cleaner.
+
+35
+00:02:32,230 --> 00:02:35,330
+To find the pH in the lab, we use Universal Indicator.
+
+36
+00:02:35,380 --> 00:02:39,290
+Dip the paper in the solution and compare its colour with the chart.
+
+37
+00:02:39,340 --> 00:02:43,650
+A digital pH meter can also give a reading.
+
+38
+00:02:43,700 --> 00:02:49,570
+Here are typical pH values of seven everyday substances, measured with a pH meter.
+
+39
+00:02:49,620 --> 00:02:53,860
+Lemon juice and vinegar are below 7, so they are acidic.
+
+40
+00:02:53,910 --> 00:02:58,310
+Milk is only slightly acidic, and pure water is neutral at 7.
+
+41
+00:02:58,360 --> 00:03:03,160
+Baking soda, soap and ammonia are above 7, so they are alkaline.
+
+42
+00:03:03,210 --> 00:03:14,210
+Pause and decide: which substance on the chart is the strongest alkali, and which is the strongest acid?
+
+43
+00:03:14,260 --> 00:03:16,380
+Some flowers are natural indicators!
+
+44
+00:03:16,430 --> 00:03:26,280
+Hydrangeas grow blue flowers in acidic soil, and pink or red flowers in neutral to alkaline soil.
+
+45
+00:03:26,330 --> 00:03:30,700
+Scientists are even developing indicators for inside the human body.
+
+46
+00:03:30,750 --> 00:03:35,050
+The area around a cancer tumour is more acidic than healthy tissue.
+
+47
+00:03:35,100 --> 00:03:42,460
+In 2013, a team led by Dr Franz Schilling found that zymonic acid responds to pH and can be detected by MRI scans.
+
+48
+00:03:42,510 --> 00:03:52,230
+This could help doctors see whether a treatment is working.
