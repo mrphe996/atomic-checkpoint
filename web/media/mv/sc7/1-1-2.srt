@@ -1,0 +1,215 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,590
+Stage 7 Science.
+
+3
+00:00:02,640 --> 00:00:04,270
+Lesson 1.1: What is science?
+
+4
+00:00:04,320 --> 00:00:12,140
+In this lesson, you will learn to describe what science is, its main areas of study, and how scientists build on each other's work.
+
+5
+00:00:12,190 --> 00:00:22,630
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,680 --> 00:00:25,150
+Welcome to Unit 1: Introducing Science.
+
+7
+00:00:25,200 --> 00:00:27,980
+Science is all around you, every single day.
+
+8
+00:00:28,030 --> 00:00:38,010
+In this lesson we will find out what science is, how scientists work, how to stay safe in the laboratory, and how science changes our world.
+
+9
+00:00:38,060 --> 00:00:39,920
+We use electricity every day.
+
+10
+00:00:39,970 --> 00:00:43,200
+Being able to produce it is all thanks to science.
+
+11
+00:00:43,250 --> 00:00:45,510
+We also use thousands of materials.
+
+12
+00:00:45,560 --> 00:00:51,880
+Some are natural, like wood and cotton, but many are synthetic materials developed by scientists.
+
+13
+00:00:51,930 --> 00:00:58,930
+Every kind of mechanical transport we use, from cars to planes, was developed using science.
+
+14
+00:00:58,980 --> 00:01:03,620
+But our demand for electricity, materials and transport has damaged the Earth.
+
+15
+00:01:03,670 --> 00:01:09,600
+Global warming, the rise in Earth's average temperature, is causing climate change.
+
+16
+00:01:09,650 --> 00:01:13,620
+So here is a big question: can science help to reduce these problems?
+
+17
+00:01:13,670 --> 00:01:20,390
+Keep thinking about it as we go.
+
+18
+00:01:20,440 --> 00:01:21,520
+So what is science?
+
+19
+00:01:21,570 --> 00:01:24,920
+Science is the study of how things work.
+
+20
+00:01:24,970 --> 00:01:28,460
+How does pushing a switch make a lamp glow?
+
+21
+00:01:28,510 --> 00:01:32,820
+How does a heavy cargo ship float instead of sinking?
+
+22
+00:01:32,870 --> 00:01:34,960
+Why does bread dough rise?
+
+23
+00:01:35,010 --> 00:01:37,840
+How does a chick hatch from an egg?
+
+24
+00:01:37,890 --> 00:01:41,640
+And why does it get dark at night?
+
+25
+00:01:41,690 --> 00:01:46,690
+All of these phenomena, things we observe happening, can be explained by science.
+
+26
+00:01:46,740 --> 00:01:57,460
+Science has two main parts: what we have already found out, and the processes we use to find out more.
+
+27
+00:01:57,510 --> 00:02:02,620
+Science is a very big subject, so it is divided into different areas of study.
+
+28
+00:02:02,670 --> 00:02:06,920
+Physics is the study of energy, motion and forces.
+
+29
+00:02:06,970 --> 00:02:12,500
+Chemistry is the study of matter, what things are made of and how they change.
+
+30
+00:02:12,550 --> 00:02:15,660
+Biology is the study of living things.
+
+31
+00:02:15,710 --> 00:02:20,700
+Astronomy is the study of space, including planets, moons and stars.
+
+32
+00:02:20,750 --> 00:02:24,220
+And meteorology is the study of the weather.
+
+33
+00:02:24,270 --> 00:02:33,330
+Each area asks different questions, but they all think scientifically.
+
+34
+00:02:33,380 --> 00:02:35,080
+Scientists work all around us.
+
+35
+00:02:35,130 --> 00:02:40,560
+Let's meet four of them, and think about which area of science each one uses.
+
+36
+00:02:40,610 --> 00:02:46,980
+A forecaster tracks a typhoon with satellite pictures and computer models, then warns people to stay safe.
+
+37
+00:02:47,030 --> 00:02:49,200
+This is meteorology.
+
+38
+00:02:49,250 --> 00:02:54,440
+An engineer measures how much electricity a solar panel makes in bright and dull light.
+
+39
+00:02:54,490 --> 00:02:57,910
+Energy and electricity belong to physics.
+
+40
+00:02:57,960 --> 00:03:03,830
+A medical researcher tests a new vaccine, first on cells and then in careful trials with volunteers.
+
+41
+00:03:03,880 --> 00:03:06,730
+Living things belong to biology.
+
+42
+00:03:06,780 --> 00:03:10,390
+A chemist designs a plastic bottle that breaks down after use.
+
+43
+00:03:10,440 --> 00:03:14,160
+How materials are made and change is chemistry.
+
+44
+00:03:14,210 --> 00:03:22,120
+Real problems often need several areas of science working together.
+
+45
+00:03:22,170 --> 00:03:31,800
+Pause and decide: which area would study why the Moon looks different each night?
+
+46
+00:03:31,850 --> 00:03:36,480
+Science has been happening all around the world for thousands of years.
+
+47
+00:03:36,530 --> 00:03:43,930
+Hypatia of Alexandria invented a way to measure the density of liquids, including blood and urine.
+
+48
+00:03:43,980 --> 00:03:50,720
+Ibn Sina set up the idea of collecting evidence to check whether medical treatments really work.
+
+49
+00:03:50,770 --> 00:03:56,440
+Marie Curie worked on radioactivity, which led to X-rays and cancer treatments.
+
+50
+00:03:56,490 --> 00:04:01,410
+Rosalind Franklin used X-rays to help reveal the structure of DNA.
+
+51
+00:04:01,460 --> 00:04:05,920
+Har Gobind Khorana helped to work out how the body uses DNA.
+
+52
+00:04:05,970 --> 00:04:14,180
+And Feng Zhang helped develop ways to treat illness by changing a person's DNA.
+
+53
+00:04:14,230 --> 00:04:20,610
+Some scientists work alone and some work together, but each discovery becomes a starting point for the next.
+
+54
+00:04:20,660 --> 00:04:31,510
+That is how our knowledge grows.

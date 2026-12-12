@@ -425940,10 +425940,10 @@
    "burned": true
   },
   "1.1": {
-   "src": "media/mv/sc7/1-1.mp4?v=11853646",
-   "poster": "media/mv/sc7/1-1_poster.jpg",
-   "srt": "media/mv/sc7/1-1.srt",
-   "dur": 266.64,
+   "src": "media/mv/sc7/1-1-2.mp4?v=11272411",
+   "poster": "media/mv/sc7/1-1-2_poster.jpg",
+   "srt": "media/mv/sc7/1-1-2.srt",
+   "dur": 271.56,
    "captions": [
     [
      0.6,
@@ -425954,309 +425954,257 @@
      "Stage 7 Science."
     ],
     [
-     2.63,
+     2.64,
      "Lesson 1.1: What is science?"
     ],
     [
-     4.31,
+     4.32,
      "In this lesson, you will learn to describe what science is, its main areas of study, and how scientists build on each other's work."
     ],
     [
-     12.15,
+     12.19,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.3,
+     22.68,
      "Welcome to Unit 1: Introducing Science."
     ],
     [
-     25.47,
+     25.2,
      "Science is all around you, every single day."
     ],
     [
-     29.02,
-     "In this lesson we will find out what science is, how scientists work,"
+     28.03,
+     "In this lesson we will find out what science is, how scientists work, how to stay safe in the laboratory, and how science changes our world."
     ],
     [
-     33.94,
-     "how to stay safe in the laboratory, and how science changes our world."
-    ],
-    [
-     38.85,
+     38.06,
      "We use electricity every day."
     ],
     [
-     41.26,
+     39.97,
      "Being able to produce it is all thanks to science."
     ],
     [
-     45.04,
+     43.25,
      "We also use thousands of materials."
     ],
     [
-     47.95,
-     "Some are natural, like wood and cotton,"
+     45.56,
+     "Some are natural, like wood and cotton, but many are synthetic materials developed by scientists."
     ],
     [
-     50.36,
-     "but many are synthetic materials developed by scientists."
+     51.93,
+     "Every kind of mechanical transport we use, from cars to planes, was developed using science."
     ],
     [
-     54.54,
-     "Every kind of mechanical transport we use, from cars to planes,"
-    ],
-    [
-     59.21,
-     "was developed using science."
-    ],
-    [
-     61.63,
+     58.98,
      "But our demand for electricity, materials and transport has damaged the Earth."
     ],
     [
-     67.19,
+     63.67,
      "Global warming, the rise in Earth's average temperature, is causing climate change."
     ],
     [
-     73.0,
+     69.65,
      "So here is a big question: can science help to reduce these problems?"
     ],
     [
-     77.95,
+     73.67,
      "Keep thinking about it as we go."
     ],
     [
-     80.57,
+     80.44,
      "So what is science?"
     ],
     [
-     82.41,
+     81.57,
      "Science is the study of how things work."
     ],
     [
-     85.66,
+     84.97,
      "How does pushing a switch make a lamp glow?"
     ],
     [
-     89.9,
+     88.51,
      "How does a heavy cargo ship float instead of sinking?"
     ],
     [
-     94.76,
+     92.87,
      "Why does bread dough rise?"
     ],
     [
-     98.15,
+     95.01,
      "How does a chick hatch from an egg?"
     ],
     [
-     101.82,
+     97.89,
      "And why does it get dark at night?"
     ],
     [
-     104.63,
+     101.69,
      "All of these phenomena, things we observe happening, can be explained by science."
     ],
     [
-     110.25,
-     "Science has two main parts: what we have already found out,"
+     106.74,
+     "Science has two main parts: what we have already found out, and the processes we use to find out more."
     ],
     [
-     114.59,
-     "and the processes we use to find out more."
+     117.51,
+     "Science is a very big subject, so it is divided into different areas of study."
     ],
     [
-     117.83,
-     "Science is a very big subject,"
-    ],
-    [
-     120.31,
-     "so it is divided into different areas of study."
-    ],
-    [
-     123.92,
+     122.67,
      "Physics is the study of energy, motion and forces."
     ],
     [
-     128.5,
-     "Chemistry is the study of matter,"
+     126.97,
+     "Chemistry is the study of matter, what things are made of and how they change."
     ],
     [
-     131.31,
-     "what things are made of and how they change."
-    ],
-    [
-     134.75,
+     132.55,
      "Biology is the study of living things."
     ],
     [
-     138.58,
+     135.71,
      "Astronomy is the study of space, including planets, moons and stars."
     ],
     [
-     144.3,
+     140.75,
      "And meteorology is the study of the weather."
     ],
     [
-     147.8,
+     144.27,
      "Each area asks different questions, but they all think scientifically."
     ],
     [
-     152.86,
+     153.38,
      "Scientists work all around us."
     ],
     [
-     155.3,
-     "Let's meet four of them,"
+     155.13,
+     "Let's meet four of them, and think about which area of science each one uses."
     ],
     [
-     156.78,
-     "and think about which area of science each one uses."
+     160.61,
+     "A forecaster tracks a typhoon with satellite pictures and computer models, then warns people to stay safe."
     ],
     [
-     160.64,
-     "A forecaster tracks a typhoon with satellite pictures and computer models,"
-    ],
-    [
-     166.06,
-     "then warns people to stay safe."
-    ],
-    [
-     168.03,
+     167.03,
      "This is meteorology."
     ],
     [
-     169.96,
+     169.25,
      "An engineer measures how much electricity a solar panel makes in bright and dull light."
     ],
     [
-     176.14,
+     174.49,
      "Energy and electricity belong to physics."
     ],
     [
-     179.36,
-     "A medical researcher tests a new vaccine,"
+     177.96,
+     "A medical researcher tests a new vaccine, first on cells and then in careful trials with volunteers."
     ],
     [
-     182.64,
-     "first on cells and then in careful trials with volunteers."
-    ],
-    [
-     186.24,
+     183.88,
      "Living things belong to biology."
     ],
     [
-     188.9,
+     186.78,
      "A chemist designs a plastic bottle that breaks down after use."
     ],
     [
-     193.46,
+     190.44,
      "How materials are made and change is chemistry."
     ],
     [
-     197.03,
+     194.21,
      "Real problems often need several areas of science working together."
     ],
     [
-     201.93,
+     202.17,
      "Pause and decide: which area would study why the Moon looks different each night?"
     ],
     [
-     207.65,
+     211.85,
      "Science has been happening all around the world for thousands of years."
     ],
     [
-     213.41,
-     "Hypatia of Alexandria invented a way to measure the density of liquids,"
+     216.53,
+     "Hypatia of Alexandria invented a way to measure the density of liquids, including blood and urine."
     ],
     [
-     218.68,
-     "including blood and urine."
+     223.98,
+     "Ibn Sina set up the idea of collecting evidence to check whether medical treatments really work."
     ],
     [
-     221.0,
-     "Ibn Sina set up the idea of collecting"
-    ],
-    [
-     224.17,
-     "evidence to check whether medical treatments really work."
-    ],
-    [
-     228.48,
+     230.77,
      "Marie Curie worked on radioactivity, which led to X-rays and cancer treatments."
     ],
     [
-     234.88,
+     236.49,
      "Rosalind Franklin used X-rays to help reveal the structure of DNA."
     ],
     [
-     240.56,
+     241.46,
      "Har Gobind Khorana helped to work out how the body uses DNA."
     ],
     [
-     245.75,
+     245.97,
      "And Feng Zhang helped develop ways to treat illness by changing a person's DNA."
     ],
     [
-     251.67,
-     "Some scientists work alone and some work together,"
+     254.23,
+     "Some scientists work alone and some work together, but each discovery becomes a starting point for the next."
     ],
     [
-     255.5,
-     "but each discovery becomes a starting point for the next."
-    ],
-    [
-     259.03,
+     260.66,
      "That is how our knowledge grows."
     ]
    ],
    "times": {
-    "s7u01v1k1": 80.37,
-    "s7u01v1k2": 117.57,
-    "s7u01v1k3": 152.57,
-    "s7u01v1k4": 196.87,
-    "s7u01v1k5": 207.37,
-    "s7u01v1k6": 251.47,
-    "s7u01v1k7": 261.17
+    "s7u01v1k1": 78.09,
+    "s7u01v1k2": 115.16,
+    "s7u01v1k3": 151.03,
+    "s7u01v1k4": 200.67,
+    "s7u01v1k5": 209.5,
+    "s7u01v1k6": 252.73,
+    "s7u01v1k7": 265.11
    },
    "chapters": [
     [
-     22.3,
-     "Introducing Science"
+     22.43,
+     "Science is all around you"
     ],
     [
-     38.85,
-     "Why does science matter?"
+     80.19,
+     "What is science?"
     ],
     [
-     80.57,
-     "Science explains how things work"
+     117.26,
+     "Areas of science"
     ],
     [
-     117.83,
-     "Areas of study in science"
+     153.13,
+     "Scientists at work"
     ],
     [
-     152.86,
-     "Real life: scientists at work today"
-    ],
-    [
-     207.65,
+     211.6,
      "Scientists build on each other's work"
     ]
    ],
    "rev": {
-    "s7u01v1k1": 38.849,
-    "s7u01v1k2": 80.569,
-    "s7u01v1k3": 117.82900000000001,
-    "s7u01v1k4": 152.859,
-    "s7u01v1k5": 152.859,
-    "s7u01v1k6": 207.649,
-    "s7u01v1k7": 207.649
+    "s7u01v1k1": 22.43,
+    "s7u01v1k2": 80.19,
+    "s7u01v1k3": 117.26,
+    "s7u01v1k4": 153.13,
+    "s7u01v1k5": 153.13,
+    "s7u01v1k6": 211.6,
+    "s7u01v1k7": 211.6
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "1.2": {
    "src": "media/mv/sc7/1-2.mp4?v=15832316",
@@ -426806,17 +426754,17 @@
    "reframed": true
   },
   "1.3": {
-   "src": "media/mv/sc7/1-3.mp4?v=6648977",
-   "poster": "media/mv/sc7/1-3_poster.jpg",
-   "srt": "media/mv/sc7/1-3.srt",
-   "dur": 184.93,
+   "src": "media/mv/sc7/1-3-2.mp4?v=9073741",
+   "poster": "media/mv/sc7/1-3-2_poster.jpg",
+   "srt": "media/mv/sc7/1-3-2.srt",
+   "dur": 203.88,
    "captions": [
     [
      0.6,
      "Welcome to Camday."
     ],
     [
-     1.7,
+     1.69,
      "Stage 7 Science."
     ],
     [
@@ -426828,227 +426776,191 @@
      "In this lesson, you will learn to work safely in the laboratory, recognise hazard symbols and choose suitable apparatus."
     ],
     [
-     12.29,
+     12.28,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.6,
-     "Experiments are a great way to learn,"
+     22.88,
+     "Experiments are a great way to learn, but they can be dangerous if we are careless."
     ],
     [
-     24.85,
-     "but they can be dangerous if we are careless."
-    ],
-    [
-     27.59,
+     28.69,
      "No eating, drinking or playing in the lab."
     ],
     [
-     30.15,
+     31.19,
      "Wear safety goggles when using hazardous chemicals or heating."
     ],
     [
-     33.92,
+     34.88,
      "And always read the instructions first."
     ],
     [
-     36.95,
-     "Keep your work area clean and tidy,"
+     38.2,
+     "Keep your work area clean and tidy, check the label before using any substance, and when heating a test tube, point the open end away from everyone."
     ],
     [
-     39.85,
-     "check the label before using any substance, and when heating a test tube,"
+     47.88,
+     "Never taste anything unless your teacher allows it, report any damage, spills or accidents, and wash your hands thoroughly after lab work."
     ],
     [
-     44.34,
-     "point the open end away from everyone."
-    ],
-    [
-     47.33,
-     "Never taste anything unless your teacher allows it, report any damage,"
-    ],
-    [
-     52.36,
-     "spills or accidents, and wash your hands thoroughly after lab work."
-    ],
-    [
-     57.14,
+     60.68,
      "Look carefully at four students in a laboratory."
     ],
     [
-     60.73,
+     63.48,
      "Each one is taking a risk."
     ],
     [
-     62.35,
+     65.0,
      "Can you spot what each should do instead?"
     ],
     [
-     65.56,
+     68.4,
      "Mai is lighting a Bunsen burner with her long hair loose."
     ],
     [
-     69.84,
+     71.71,
      "Hair can catch fire, so she must tie it back."
     ],
     [
-     73.3,
+     75.32,
      "Kim is drinking juice at the bench."
     ],
     [
-     76.23,
-     "Chemicals could get into the drink,"
+     77.32,
+     "Chemicals could get into the drink, so food and drink stay outside the lab."
     ],
     [
-     78.41,
-     "so food and drink stay outside the lab."
-    ],
-    [
-     81.5,
+     82.59,
      "Bao is heating a test tube that points at his friend."
     ],
     [
-     85.52,
-     "Hot liquid can spit out,"
+     85.67,
+     "Hot liquid can spit out, so the open end must point away from everyone."
     ],
     [
-     87.01,
-     "so the open end must point away from everyone."
-    ],
-    [
-     90.54,
+     90.78,
      "Lan finds a bottle with no label."
     ],
     [
-     93.35,
+     92.68,
      "She must not use it, and should tell the teacher."
     ],
     [
-     97.08,
+     99.56,
      "Which of these risks do you think is the most dangerous, and why?"
     ],
     [
-     101.84,
+     103.36,
      "Pause and decide before the video goes on."
     ],
     [
-     105.11,
+     110.72,
      "Dangerous substances carry hazard symbols."
     ],
     [
-     108.33,
+     113.29,
      "Always check the symbol before you use a substance."
     ],
     [
-     112.17,
-     "Acutely toxic substances are poisonous from a single contact,"
+     117.42,
+     "Acutely toxic substances are poisonous from a single contact, so never breathe them in or swallow them."
     ],
     [
-     116.65,
-     "so never breathe them in or swallow them."
-    ],
-    [
-     119.16,
+     124.49,
      "A moderate hazard causes harm if touched or breathed in."
     ],
     [
-     123.27,
+     128.76,
      "Flammable substances catch fire easily, so keep them away from flames."
     ],
     [
-     128.27,
+     137.13,
      "Corrosive substances, like strong acids and alkalis, destroy skin and other materials."
     ],
     [
-     134.18,
+     143.28,
      "Substances hazardous to the environment must never be poured down the drain."
     ],
     [
-     139.56,
+     147.93,
      "A health hazard can cause serious long-term damage, so avoid handling it."
     ],
     [
-     144.68,
+     157.45,
      "In the lab we use scientific equipment called apparatus."
     ],
     [
-     148.74,
+     161.95,
      "A test tube holds or heats small amounts of a substance."
     ],
     [
-     152.86,
+     166.03,
      "A measuring cylinder measures the volume of a liquid accurately."
     ],
     [
-     158.3,
+     170.9,
      "Beakers and conical flasks hold chemicals or collect liquids."
     ],
     [
-     163.54,
+     175.61,
      "A Bunsen burner is used to heat substances."
     ],
     [
-     167.73,
+     182.17,
      "Choose apparatus that is accurate enough for the job."
     ],
     [
-     171.72,
-     "To measure 20 cubic centimetres of water,"
-    ],
-    [
-     174.23,
-     "a 50 cubic centimetre measuring cylinder is much"
-    ],
-    [
-     177.17,
-     "more accurate than a 500 cubic centimetre beaker."
+     185.66,
+     "To measure 20 cubic centimetres of water, a 50 cubic centimetre measuring cylinder is much more accurate than a 500 cubic centimetre beaker."
     ]
    ],
    "times": {
-    "s7u01v3k1": 81.3,
-    "s7u01v3k2": 96.9,
-    "s7u01v3k3": 104.8,
-    "s7u01v3k4": 128.1,
-    "s7u01v3k5": 144.4,
-    "s7u01v3k6": 163.4,
-    "s7u01v3k7": 180.3
+    "s7u01v3k1": 58.33,
+    "s7u01v3k2": 98.06,
+    "s7u01v3k3": 108.37,
+    "s7u01v3k4": 135.63,
+    "s7u01v3k5": 155.1,
+    "s7u01v3k6": 180.67,
+    "s7u01v3k7": 197.45
    },
    "chapters": [
     [
-     22.6,
-     "Safety rules in the laboratory"
+     22.63,
+     "Lab rules"
     ],
     [
-     57.14,
-     "Real life: spot the risk in the lab"
+     60.43,
+     "Spot the risk"
     ],
     [
-     105.11,
+     110.47,
      "Hazard symbols"
     ],
     [
-     144.68,
-     "Common laboratory apparatus"
+     157.2,
+     "Apparatus"
     ]
    ],
    "rev": {
-    "s7u01v3k1": 57.138999999999996,
-    "s7u01v3k2": 57.138999999999996,
-    "s7u01v3k3": 57.138999999999996,
-    "s7u01v3k4": 105.10900000000001,
-    "s7u01v3k5": 105.10900000000001,
-    "s7u01v3k6": 144.679,
-    "s7u01v3k7": 144.679
+    "s7u01v3k1": 22.63,
+    "s7u01v3k2": 60.43,
+    "s7u01v3k3": 60.43,
+    "s7u01v3k4": 110.47,
+    "s7u01v3k5": 110.47,
+    "s7u01v3k6": 157.2,
+    "s7u01v3k7": 157.2
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "1.4": {
-   "src": "media/mv/sc7/1-4.mp4?v=11445068",
-   "poster": "media/mv/sc7/1-4_poster.jpg",
-   "srt": "media/mv/sc7/1-4.srt",
-   "dur": 322.97,
+   "src": "media/mv/sc7/1-4-2.mp4?v=14057186",
+   "poster": "media/mv/sc7/1-4-2_poster.jpg",
+   "srt": "media/mv/sc7/1-4-2.srt",
+   "dur": 341.36,
    "captions": [
     [
      0.6,
@@ -427071,357 +426983,301 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.27,
+     22.57,
      "Isaac Newton made huge advances in maths, light and gravity."
     ],
     [
-     25.9,
+     26.13,
      "He said he could see further by standing on the shoulders of giants."
     ],
     [
-     30.01,
+     30.16,
      "He meant he built his ideas on the work of earlier scientists."
     ],
     [
-     34.41,
+     34.83,
      "When scientists finish an investigation, they write reports to share their results."
     ],
     [
-     41.15,
-     "Reports are peer reviewed: other scientists check the method and the conclusions,"
+     40.21,
+     "Reports are peer reviewed: other scientists check the method and the conclusions, so that others can use the results with confidence."
     ],
     [
-     46.9,
-     "so that others can use the results with confidence."
+     49.82,
+     "An important skill is to evaluate: list the positive points and the negative points, then make a judgement based on the evidence."
     ],
     [
-     50.74,
-     "An important skill is to evaluate:"
-    ],
-    [
-     53.59,
-     "list the positive points and the negative points,"
-    ],
-    [
-     56.63,
-     "then make a judgement based on the evidence."
-    ],
-    [
-     60.04,
+     59.28,
      "Science develops new knowledge."
     ],
     [
-     62.65,
+     61.2,
      "Technology applies that knowledge to solve problems and make life easier."
     ],
     [
-     68.03,
+     66.73,
      "Food technology helps farmers grow more, healthier crops."
     ],
     [
-     72.38,
+     70.22,
      "Information and communications technology, or ICT, lets us communicate quickly."
     ],
     [
-     78.05,
-     "Weather technology improves forecasts,"
+     76.06,
+     "Weather technology improves forecasts, and medical technology improves how illnesses are diagnosed and treated."
     ],
     [
-     81.19,
-     "and medical technology improves how illnesses are diagnosed and treated."
-    ],
-    [
-     85.75,
+     86.48,
      "Technology also helps science: computers let scientists work with huge amounts of data."
     ],
     [
-     91.94,
+     95.89,
      "Here is technology in action: driverless vehicles."
     ],
     [
-     95.88,
+     99.03,
      "Cameras and sensors track other cars, read traffic lights and watch for pedestrians."
     ],
     [
-     101.27,
+     104.31,
      "Dubai plans for a quarter of its transport to be driverless by 2030."
     ],
     [
-     105.64,
+     108.59,
      "Would you ride in one?"
     ],
     [
-     107.72,
+     111.82,
      "Science and technology bring many benefits, but they can also have negative effects."
     ],
     [
-     113.51,
+     116.83,
      "Plastic is very useful, yet overusing it has polluted our planet."
     ],
     [
-     118.18,
-     "Sometimes people misuse or abuse technology,"
+     121.71,
+     "Sometimes people misuse or abuse technology, for example taking medicines for the wrong reasons, scamming people online, or cyber-bullying."
     ],
     [
-     121.61,
-     "for example taking medicines for the wrong reasons, scamming people online, or cyber-bullying."
+     129.96,
+     "If you are ever cyber-bullied, tell a teacher, a parent or another trusted adult."
     ],
     [
-     127.37,
-     "If you are ever cyber-bullied, tell a teacher,"
-    ],
-    [
-     130.18,
-     "a parent or another trusted adult."
-    ],
-    [
-     132.91,
+     135.76,
      "Antibiotics cure infections that used to be deadly."
     ],
     [
-     136.85,
-     "But if they are overused, bacteria can become resistant,"
+     138.84,
+     "But if they are overused, bacteria can become resistant, and the antibiotics stop working."
     ],
     [
-     140.37,
-     "and the antibiotics stop working."
-    ],
-    [
-     143.1,
+     148.32,
      "There is also a lot of biased information online."
     ],
     [
-     146.8,
+     151.19,
      "Bias means telling only one side of the story."
     ],
     [
-     149.59,
-     "Always ask who wrote it, whether they want to persuade you,"
+     153.89,
+     "Always ask who wrote it, whether they want to persuade you, and whether other sources agree."
     ],
     [
-     153.17,
-     "and whether other sources agree."
-    ],
-    [
-     155.78,
+     164.19,
      "Modern life depends on electricity."
     ],
     [
-     158.56,
-     "Burning fossil fuels like coal releases smoke and adds carbon dioxide to the air,"
+     166.29,
+     "Burning fossil fuels like coal releases smoke and adds carbon dioxide to the air, which traps heat and causes global warming."
     ],
     [
-     163.6,
-     "which traps heat and causes global warming."
+     174.79,
+     "Farmers use fertilisers and pesticides to grow more crops, but too much of these chemicals can pollute the environment."
     ],
     [
-     166.94,
-     "Farmers use fertilisers and pesticides to grow more crops,"
+     183.01,
+     "Plastic waste pollutes land and water, and it harms living things in the oceans."
     ],
     [
-     171.37,
-     "but too much of these chemicals can pollute the environment."
-    ],
-    [
-     175.84,
-     "Plastic waste pollutes land and water,"
-    ],
-    [
-     178.94,
-     "and it harms living things in the oceans."
-    ],
-    [
-     182.16,
+     191.69,
      "But science also helps solve these problems."
     ],
     [
-     185.63,
-     "Solar panels and wind turbines generate electricity from the Sun and the wind,"
+     194.32,
+     "Solar panels and wind turbines generate electricity from the Sun and the wind, so we burn less fossil fuel."
     ],
     [
-     190.49,
-     "so we burn less fossil fuel."
-    ],
-    [
-     192.9,
+     202.58,
      "Scientists have measured carbon dioxide in the air on a mountain in Hawaii since 1958."
     ],
     [
-     199.37,
+     208.23,
      "Here are the yearly averages."
     ],
     [
-     202.02,
+     211.14,
      "In 1960 there were about 317 parts per million."
     ],
     [
-     207.21,
+     216.51,
      "By 2020 there were about 414."
     ],
     [
-     210.6,
+     220.03,
      "The line goes up every decade, and it gets steeper."
     ],
     [
-     214.44,
+     222.96,
      "The amount is rising faster and faster."
     ],
     [
-     217.48,
+     226.2,
      "This rise comes mostly from burning fossil fuels."
     ],
     [
-     221.53,
+     229.4,
      "Predict: what might the value be in 2030?"
     ],
     [
-     224.31,
+     232.07,
      "Pause and use the graph."
     ],
     [
-     226.61,
+     238.53,
      "Science and technology can solve many problems, but not all of them."
     ],
     [
-     231.4,
-     "Scientists have found treatments for many diseases,"
+     242.58,
+     "Scientists have found treatments for many diseases, yet there is still no drug that completely prevents or cures cancer."
     ],
     [
-     234.53,
-     "yet there is still no drug that completely prevents or cures cancer."
+     250.73,
+     "Science cannot stop natural disasters like floods, but it can reduce the damage, with early warnings, flood barriers and stronger buildings."
     ],
     [
-     239.38,
-     "Science cannot stop natural disasters like floods, but it can reduce the damage,"
-    ],
-    [
-     245.16,
-     "with early warnings, flood barriers and stronger buildings."
-    ],
-    [
-     249.55,
+     260.2,
      "So, back to our big question."
     ],
     [
-     252.05,
+     262.04,
      "Can science help to reduce the problems created by electricity, transport and materials?"
     ],
     [
-     257.43,
+     268.59,
      "Think about what you have learned, and decide what you believe."
     ],
     [
-     261.94,
+     273.34,
      "Now it is your turn to shine!"
     ],
     [
-     264.3,
+     275.01,
      "Pause the video after each question and try to answer it first."
     ],
     [
-     268.78,
+     279.63,
      "Question 1: What is the difference between the independent and the dependent variable?"
     ],
     [
-     274.69,
+     284.55,
      "Pause the video now."
     ],
     [
-     276.55,
-     "Answer: The independent variable is changed by us;"
+     289.7,
+     "Answer: The independent variable is changed by us; the dependent variable changes as a result."
     ],
     [
-     280.48,
-     "the dependent variable changes as a result."
-    ],
-    [
-     283.88,
+     296.33,
      "Question 2: Is “plants are happier under blue light” a testable hypothesis?"
     ],
     [
-     289.43,
-     "Why? Pause the video now."
+     300.96,
+     "Why?"
     ],
     [
-     291.7,
-     "Answer: No – a plant's happiness cannot be measured."
+     301.21,
+     "Pause the video now."
     ],
     [
-     296.32,
+     306.45,
+     "Answer: No, a plant's happiness cannot be measured."
+    ],
+    [
+     310.37,
      "Question 3: What does a flame hazard symbol mean?"
     ],
     [
-     300.3,
+     313.4,
      "Pause the video now."
     ],
     [
-     302.28,
-     "Answer: Flammable – it catches fire easily, so keep it away from flames."
+     318.64,
+     "Answer: Flammable, it catches fire easily, so keep it away from flames."
     ],
     [
-     308.1,
+     323.79,
      "Question 4: What is peer review?"
     ],
     [
-     311.01,
+     325.77,
      "Pause the video now."
     ],
     [
-     313.01,
+     331.05,
      "Answer: Other scientists check an investigation's method and conclusions."
     ]
    ],
    "times": {
-    "s7u01v4k1": 91.77,
-    "s7u01v4k2": 107.37,
-    "s7u01v4k3": 142.87,
-    "s7u01v4k4": 155.47,
-    "s7u01v4k5": 192.67,
-    "s7u01v4k6": 226.27,
-    "s7u01v4k7": 310.87
+    "s7u01v4k1": 84.98,
+    "s7u01v4k2": 94.39,
+    "s7u01v4k3": 146.82,
+    "s7u01v4k4": 161.84,
+    "s7u01v4k5": 190.19,
+    "s7u01v4k6": 236.18,
+    "s7u01v4k7": 329.55
    },
    "chapters": [
     [
-     22.27,
-     "How does science develop?"
+     22.32,
+     "Sharing science"
     ],
     [
-     60.04,
+     59.03,
      "Science and technology"
     ],
     [
-     107.72,
-     "Using science wisely"
+     111.57,
+     "Benefits and problems"
     ],
     [
-     155.78,
-     "Science and the environment"
+     163.94,
+     "Our impact on the planet"
     ],
     [
-     192.9,
-     "Real data: carbon dioxide in the air since 1960"
+     202.33,
+     "Real data: carbon dioxide in the air"
     ],
     [
-     226.61,
-     "What can science not do?"
+     238.28,
+     "What science cannot do"
     ],
     [
-     261.94,
-     "Quick quiz"
+     273.09,
+     "Your turn to shine"
     ]
    ],
    "rev": {
-    "s7u01v4k1": 60.041000000000004,
-    "s7u01v4k2": 60.041000000000004,
-    "s7u01v4k3": 107.721,
-    "s7u01v4k4": 107.721,
-    "s7u01v4k5": 155.781,
-    "s7u01v4k6": 192.901,
-    "s7u01v4k7": 261.941
+    "s7u01v4k1": 59.03,
+    "s7u01v4k2": 59.03,
+    "s7u01v4k3": 111.57,
+    "s7u01v4k4": 111.57,
+    "s7u01v4k5": 163.94,
+    "s7u01v4k6": 202.33,
+    "s7u01v4k7": 273.09
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "2.1": {
    "src": "media/mv/sc7/2-1.mp4?v=8451256",
