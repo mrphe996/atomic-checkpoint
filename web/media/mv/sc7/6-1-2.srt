@@ -1,0 +1,219 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,910
+Lesson 6.1: Solids, liquids and gases.
+
+4
+00:00:04,960 --> 00:00:11,700
+In this lesson, you will learn to describe the properties of solids, liquids and gases using the particle model.
+
+5
+00:00:11,750 --> 00:00:22,270
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,320 --> 00:00:25,470
+Welcome to Unit 6: Materials and Their Structure.
+
+7
+00:00:25,520 --> 00:00:26,970
+A glacier is solid ice.
+
+8
+00:00:27,020 --> 00:00:32,070
+Ice melts into liquid water, and water evaporates into invisible water vapour.
+
+9
+00:00:32,120 --> 00:00:36,380
+What is water made of, and why do its forms behave so differently?
+
+10
+00:00:36,430 --> 00:00:39,210
+Let's find out!
+
+11
+00:00:39,260 --> 00:00:42,790
+All matter exists in different states: solid, liquid and gas.
+
+12
+00:00:42,840 --> 00:00:46,900
+Water can be solid ice, liquid water or water vapour.
+
+13
+00:00:46,950 --> 00:00:50,720
+A solid has a definite shape and a definite volume.
+
+14
+00:00:50,770 --> 00:00:54,420
+A liquid has a definite volume but takes the shape of its container.
+
+15
+00:00:54,470 --> 00:00:56,400
+A gas has neither.
+
+16
+00:00:56,450 --> 00:00:59,710
+Solids and liquids cannot be compressed, but gases can.
+
+17
+00:00:59,760 --> 00:01:07,130
+Liquids and gases can flow; solids cannot.
+
+18
+00:01:07,180 --> 00:01:10,080
+Here's a use: car brakes push liquid along a tube.
+
+19
+00:01:10,130 --> 00:01:17,350
+Because liquids can't be compressed, the push on the pedal reaches the brakes straight away.
+
+20
+00:01:17,400 --> 00:01:24,250
+Scientists explain these properties with the particle model: all matter is made of tiny particles.
+
+21
+00:01:24,300 --> 00:01:29,860
+In a solid, particles are packed very closely in a regular pattern, held by very strong forces.
+
+22
+00:01:29,910 --> 00:01:32,450
+They can only vibrate about fixed positions.
+
+23
+00:01:32,500 --> 00:01:36,810
+That's why a solid keeps its shape and can't be squashed.
+
+24
+00:01:36,860 --> 00:01:42,120
+In a liquid, particles are still close together and touching, but not in a regular pattern.
+
+25
+00:01:42,170 --> 00:01:48,720
+They vibrate and move around each other, so a liquid can flow, but it still can't be compressed.
+
+26
+00:01:48,770 --> 00:01:52,710
+In a gas, particles are far apart with almost no forces between them.
+
+27
+00:01:52,760 --> 00:01:56,820
+They move very fast in all directions and spread out to fill any space.
+
+28
+00:01:56,870 --> 00:02:05,770
+The space between them is empty, which is why gases can be compressed.
+
+29
+00:02:05,820 --> 00:02:11,400
+Three sealed syringes contain air, water and tightly packed sand.
+
+30
+00:02:11,450 --> 00:02:15,940
+Predict: when we push each plunger hard, which one can be squashed into a smaller volume?
+
+31
+00:02:15,990 --> 00:02:20,860
+Pause and decide.
+
+32
+00:02:20,910 --> 00:02:21,240
+Watch.
+
+33
+00:02:21,290 --> 00:02:25,110
+The nozzle of each syringe is sealed, so nothing can escape.
+
+34
+00:02:25,160 --> 00:02:27,040
+Now we push each plunger hard.
+
+35
+00:02:27,090 --> 00:02:30,010
+The air is squashed into a much smaller space.
+
+36
+00:02:30,060 --> 00:02:34,170
+The water and the packed sand hardly move at all.
+
+37
+00:02:34,220 --> 00:02:36,840
+Explain what you saw, using the particle model.
+
+38
+00:02:36,890 --> 00:02:43,390
+In a gas the particles are far apart, with lots of empty space between them, so they can be pushed closer together.
+
+39
+00:02:43,440 --> 00:02:48,860
+In liquids and solids the particles are already touching, so there is almost no space to squash.
+
+40
+00:02:48,910 --> 00:02:52,740
+That is why car brakes use liquid and why tyres are filled with air.
+
+41
+00:02:52,790 --> 00:03:02,910
+Pause and explain it in your own words.
+
+42
+00:03:02,960 --> 00:03:10,080
+Our ideas about matter have developed over thousands of years, as scientists built on each other's work.
+
+43
+00:03:10,130 --> 00:03:17,390
+Over 2000 years ago, Democritus suggested that everything is made of tiny atoms, but he had no evidence.
+
+44
+00:03:17,440 --> 00:03:24,720
+Around 1800, John Dalton said that everything is made of atoms, like tiny building blocks.
+
+45
+00:03:24,770 --> 00:03:29,400
+Robert Brown saw pollen grains in water jiggling randomly under a microscope.
+
+46
+00:03:29,450 --> 00:03:32,650
+This became known as Brownian motion.
+
+47
+00:03:32,700 --> 00:03:37,910
+Albert Einstein explained it: invisible particles of water keep hitting the grains.
+
+48
+00:03:37,960 --> 00:03:41,970
+Later, Jean Perrin's experiments matched Einstein's predictions.
+
+49
+00:03:42,020 --> 00:03:47,170
+Scientists such as Abdus Salam continued to deepen our understanding of particles.
+
+50
+00:03:47,220 --> 00:03:54,920
+Models keep changing as new evidence appears.
+
+51
+00:03:54,970 --> 00:03:59,070
+The particle model is very useful because it explains what we observe.
+
+52
+00:03:59,120 --> 00:04:07,370
+Ice is hard because its particles vibrate in fixed places, and water is runny because its particles move around each other.
+
+53
+00:04:07,420 --> 00:04:10,480
+But like every model, it is a simplified picture.
+
+54
+00:04:10,530 --> 00:04:17,990
+It shows all particles as identical balls, yet real particles of different substances have different sizes and shapes.
+
+55
+00:04:18,040 --> 00:04:34,350
+It also assumes particles don't affect each other, but the attractive forces between them do change how they behave.

@@ -1,0 +1,171 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:03,970
+Lesson 6.5: Compounds.
+
+4
+00:00:04,020 --> 00:00:10,680
+In this lesson, you will learn to describe compounds, interpret their formulae and apply conservation of mass.
+
+5
+00:00:10,730 --> 00:00:21,320
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,370 --> 00:00:27,810
+Table salt is made of two elements: sodium, a soft reactive metal, and chlorine, a poisonous green gas.
+
+7
+00:00:27,860 --> 00:00:33,350
+When they react, they form sodium chloride, a safe white solid that we sprinkle on food!
+
+8
+00:00:33,400 --> 00:00:38,820
+It has completely different properties from the elements it is made of.
+
+9
+00:00:38,870 --> 00:00:44,890
+Salt is a compound: a substance made of two or more elements chemically combined in a reaction.
+
+10
+00:00:44,940 --> 00:00:48,730
+The elements cannot be separated just by picking them apart.
+
+11
+00:00:48,780 --> 00:00:57,590
+Water, vinegar, aspirin and baking soda are all compounds too.
+
+12
+00:00:57,640 --> 00:01:00,640
+We can write compounds with chemical formulae too.
+
+13
+00:01:00,690 --> 00:01:06,610
+In carbon dioxide, CO2, the C with no number means one carbon atom, and O2 means two oxygen atoms.
+
+14
+00:01:06,660 --> 00:01:09,990
+Solid carbon dioxide is called dry ice.
+
+15
+00:01:10,040 --> 00:01:13,610
+Methane, CH4, has one carbon atom and four hydrogen atoms.
+
+16
+00:01:13,660 --> 00:01:18,420
+Ammonia, NH3, has one nitrogen atom and three hydrogen atoms.
+
+17
+00:01:18,470 --> 00:01:26,440
+Hydrogen peroxide, used as a mild antiseptic, has two hydrogen atoms and two oxygen atoms, so its formula is H2O2.
+
+18
+00:01:26,490 --> 00:01:30,470
+The atoms in a compound are always in the same fixed proportion.
+
+19
+00:01:30,520 --> 00:01:34,250
+If the proportion changes, it becomes a different substance.
+
+20
+00:01:34,300 --> 00:01:39,810
+With over 100 elements, millions of compounds are possible!
+
+21
+00:01:39,860 --> 00:01:42,730
+Grey iron filings and yellow sulfur powder are mixed.
+
+22
+00:01:42,780 --> 00:01:46,320
+A magnet can pull the iron out of this mixture.
+
+23
+00:01:46,370 --> 00:01:48,470
+Now the mixture is heated strongly.
+
+24
+00:01:48,520 --> 00:01:52,410
+Predict: after heating, will the magnet still pull out the iron?
+
+25
+00:01:52,460 --> 00:01:57,510
+Pause and decide.
+
+26
+00:01:57,560 --> 00:01:57,900
+Watch.
+
+27
+00:01:57,950 --> 00:02:00,920
+The mixture is heated strongly in a test tube.
+
+28
+00:02:00,970 --> 00:02:03,420
+It glows as the iron and sulfur react.
+
+29
+00:02:03,470 --> 00:02:06,920
+After cooling, there is a black solid.
+
+30
+00:02:06,970 --> 00:02:12,020
+The magnet no longer pulls out any iron, and there is no yellow sulfur left.
+
+31
+00:02:12,070 --> 00:02:13,280
+Explain what you saw.
+
+32
+00:02:13,330 --> 00:02:19,950
+Before heating, iron and sulfur were a mixture: each kept its own properties, so the magnet could separate them.
+
+33
+00:02:20,000 --> 00:02:26,270
+Heating made them react chemically and join together into a new substance, a compound called iron sulfide.
+
+34
+00:02:26,320 --> 00:02:31,640
+A compound has different properties from its elements and cannot be separated by a magnet.
+
+35
+00:02:31,690 --> 00:02:41,910
+Pause and explain it in your own words.
+
+36
+00:02:41,960 --> 00:02:46,860
+Compounds are formed by chemical reactions, often using heat, light or electricity.
+
+37
+00:02:46,910 --> 00:02:51,380
+We can show a reaction as a word equation: hydrogen plus oxygen gives water.
+
+38
+00:02:51,430 --> 00:02:55,900
+The reactants go on the left and the products on the right.
+
+39
+00:02:55,950 --> 00:02:58,350
+In a reaction, atoms are rearranged.
+
+40
+00:02:58,400 --> 00:03:03,940
+3 grams of carbon react with 8 grams of oxygen to make 11 grams of carbon dioxide.
+
+41
+00:03:03,990 --> 00:03:09,780
+Atoms are never created or destroyed, so the total mass stays the same.
+
+42
+00:03:09,830 --> 00:03:12,960
+The mass of the reactants equals the mass of the products.
+
+43
+00:03:13,010 --> 00:03:30,230
+This is the law of conservation of mass.

@@ -1,0 +1,143 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,490
+Lesson 6.4: The Periodic Table.
+
+4
+00:00:04,540 --> 00:00:10,790
+In this lesson, you will learn to use the Periodic Table and classify elements as metals and non-metals.
+
+5
+00:00:10,840 --> 00:00:21,360
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,410 --> 00:00:25,190
+Elements with similar properties can be classified into groups.
+
+7
+00:00:25,240 --> 00:00:28,990
+The two main groups are metals and non-metals.
+
+8
+00:00:29,040 --> 00:00:34,620
+Metals are usually shiny, have high melting and boiling points, and conduct heat and electricity well.
+
+9
+00:00:34,670 --> 00:00:41,420
+They are ductile, so they can be stretched into wires, and malleable, so they can be hammered into shape.
+
+10
+00:00:41,470 --> 00:00:46,540
+Non-metals are usually dull, have low melting and boiling points, and are insulators.
+
+11
+00:00:46,590 --> 00:00:48,590
+They are not ductile or malleable.
+
+12
+00:00:48,640 --> 00:00:53,030
+Sulfur, carbon and chlorine are non-metals.
+
+13
+00:00:53,080 --> 00:00:56,830
+Here are the melting points of six elements, in degrees Celsius.
+
+14
+00:00:56,880 --> 00:01:00,150
+Four are metals and two are non-metals.
+
+15
+00:01:00,200 --> 00:01:06,980
+Tungsten melts at over three thousand four hundred degrees, which is why it was used in old light bulbs.
+
+16
+00:01:07,030 --> 00:01:11,390
+Iron, copper and aluminium also melt at high temperatures.
+
+17
+00:01:11,440 --> 00:01:15,510
+Sulfur and phosphorus melt at much lower temperatures.
+
+18
+00:01:15,560 --> 00:01:19,580
+Most metals have high melting points; many non-metals have low ones.
+
+19
+00:01:19,630 --> 00:01:24,780
+Pause and decide: which two elements are the non-metals?
+
+20
+00:01:24,830 --> 00:01:28,780
+The Periodic Table is one of the most important tools in chemistry.
+
+21
+00:01:28,830 --> 00:01:32,410
+It arranges all the known elements in order.
+
+22
+00:01:32,460 --> 00:01:37,390
+Metals are on the left of the table, and non-metals are on the right.
+
+23
+00:01:37,440 --> 00:01:40,950
+The rows are called periods and the columns are called groups.
+
+24
+00:01:41,000 --> 00:01:45,680
+The mass of the atoms increases across a period and down a group.
+
+25
+00:01:45,730 --> 00:01:46,770
+Let's find calcium.
+
+26
+00:01:46,820 --> 00:01:52,560
+It's in the second group and the fourth period, on the left, so calcium is a metal.
+
+27
+00:01:52,610 --> 00:01:55,730
+Elements in the same group share similar properties.
+
+28
+00:01:55,780 --> 00:02:00,230
+So beryllium, magnesium, strontium, barium and radium behave like calcium.
+
+29
+00:02:00,280 --> 00:02:11,580
+Several are used to give fireworks their bright colours!
+
+30
+00:02:11,630 --> 00:02:14,110
+The Periodic Table has changed over time.
+
+31
+00:02:14,160 --> 00:02:17,930
+Dmitri Mendeleev is known as the father of the Periodic Table.
+
+32
+00:02:17,980 --> 00:02:26,760
+He was the youngest of fourteen children, and his mother travelled more than 2400 kilometres by horse to find a school for him!
+
+33
+00:02:26,810 --> 00:02:39,310
+In 1869, he arranged the 63 elements then known by their properties, leaving gaps for elements that hadn't been discovered yet.
+
+34
+00:02:39,360 --> 00:02:43,560
+About 90 elements occur naturally, and scientists have made more.
+
+35
+00:02:43,610 --> 00:02:46,050
+In 2016, four new elements were added.
+
+36
+00:02:46,100 --> 00:03:09,150
+They had been predicted using the Periodic Table before they were ever made!
