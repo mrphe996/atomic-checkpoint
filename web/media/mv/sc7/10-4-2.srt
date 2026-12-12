@@ -1,0 +1,215 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,310
+Lesson 10.4: Air resistance.
+
+4
+00:00:04,360 --> 00:00:12,020
+In this lesson, you will learn to explain air resistance, why there is none in a vacuum, and how ideas about gravity developed.
+
+5
+00:00:12,070 --> 00:00:22,610
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,660 --> 00:00:27,230
+Cycling into a strong wind is hard work, because of air resistance, also called drag.
+
+7
+00:00:27,280 --> 00:00:30,900
+It acts against an object moving through the air.
+
+8
+00:00:30,950 --> 00:00:35,610
+When a skydiver jumps, gravity pulls him down, and air resistance pushes up.
+
+9
+00:00:35,660 --> 00:00:40,700
+His surface area is small, so the drag is small and he falls fast.
+
+10
+00:00:40,750 --> 00:00:45,870
+When the parachute opens, its large surface area greatly increases the air resistance.
+
+11
+00:00:45,920 --> 00:00:52,570
+The skydiver slows down and can land safely.
+
+12
+00:00:52,620 --> 00:00:56,290
+Racing cyclists crouch low over the handlebars to reduce drag.
+
+13
+00:00:56,340 --> 00:01:08,320
+Engineers test vehicles in wind tunnels: a vehicle with less drag needs less fuel, which is better for the environment.
+
+14
+00:01:08,370 --> 00:01:11,220
+Two identical sheets of paper have the same mass.
+
+15
+00:01:11,270 --> 00:01:15,550
+One stays flat; the other is crumpled into a tight ball.
+
+16
+00:01:15,600 --> 00:01:18,730
+Both are dropped from the same height at the same time.
+
+17
+00:01:18,780 --> 00:01:20,300
+Predict: which lands first?
+
+18
+00:01:20,350 --> 00:01:25,330
+Pause and decide.
+
+19
+00:01:25,380 --> 00:01:25,740
+Watch.
+
+20
+00:01:25,790 --> 00:01:28,710
+Both are let go at exactly the same moment.
+
+21
+00:01:28,760 --> 00:01:30,790
+The crumpled ball lands first.
+
+22
+00:01:30,840 --> 00:01:34,140
+The flat sheet drifts slowly down.
+
+23
+00:01:34,190 --> 00:01:35,360
+Explain what you saw.
+
+24
+00:01:35,410 --> 00:01:39,750
+Both have the same mass and the same weight, so gravity pulls them equally.
+
+25
+00:01:39,800 --> 00:01:46,710
+But the flat sheet has a much larger surface area, so it pushes against much more air and has much more air resistance.
+
+26
+00:01:46,760 --> 00:01:47,820
+That slows it down.
+
+27
+00:01:47,870 --> 00:01:55,000
+Pause and explain it in your own words.
+
+28
+00:01:55,050 --> 00:01:57,770
+Drop a ball and a feather from the same height.
+
+29
+00:01:57,820 --> 00:01:59,010
+The ball lands first.
+
+30
+00:01:59,060 --> 00:02:05,970
+The feather's shape and large surface area mean the air pushes against it much more, slowing it down.
+
+31
+00:02:06,020 --> 00:02:11,720
+Galileo found that objects of the same shape and size but different weights hit the ground together.
+
+32
+00:02:11,770 --> 00:02:24,110
+In a vacuum, a space with no matter, not even air, there is no air resistance at all, so even a feather and a bowling ball fall at the same rate!
+
+33
+00:02:24,160 --> 00:02:25,930
+Outer space is almost a vacuum.
+
+34
+00:02:25,980 --> 00:02:37,140
+Once a spacecraft leaves the atmosphere, there's no air resistance to slow it, so if it switches off its engine, it just keeps moving forward at the same speed.
+
+35
+00:02:37,190 --> 00:02:40,100
+Our ideas about gravity grew over many centuries.
+
+36
+00:02:40,150 --> 00:02:49,330
+In India, the mathematician and astronomer Brahmagupta was the first to describe objects falling because of Earth's force of attraction.
+
+37
+00:02:49,380 --> 00:02:59,160
+Later, Galileo Galilei experimented with falling objects and showed that objects of the same shape and size fall at the same rate, whatever their weight.
+
+38
+00:02:59,210 --> 00:03:05,780
+About a thousand years after Brahmagupta, in 1687, Isaac Newton published his Law of Universal Gravitation.
+
+39
+00:03:05,830 --> 00:03:18,410
+He said that he could see further only by standing on the shoulders of giants: he built on the work of scientists before him.
+
+40
+00:03:18,460 --> 00:03:20,120
+Now it is your turn to shine!
+
+41
+00:03:20,170 --> 00:03:24,820
+Pause the video after each question and try to answer it first.
+
+42
+00:03:24,870 --> 00:03:30,480
+Question 1: Name one force that acts only when objects touch, and one that acts at a distance.
+
+43
+00:03:30,530 --> 00:03:35,690
+Pause the video now.
+
+44
+00:03:35,740 --> 00:03:41,230
+Answer: for example friction (contact); gravity or magnetism (at a distance).
+
+45
+00:03:41,280 --> 00:03:45,080
+Question 2: An astronaut has a mass of 70 kilograms on Earth.
+
+46
+00:03:45,130 --> 00:03:46,910
+What is her mass on the Moon?
+
+47
+00:03:46,960 --> 00:03:52,220
+Pause the video now.
+
+48
+00:03:52,270 --> 00:03:57,480
+Answer: Still 70 kilograms, mass doesn't change; only weight does.
+
+49
+00:03:57,530 --> 00:04:00,750
+Question 3: How does a parachute slow a skydiver down?
+
+50
+00:04:00,800 --> 00:04:05,960
+Pause the video now.
+
+51
+00:04:06,010 --> 00:04:10,370
+Answer: Its large surface area increases air resistance.
+
+52
+00:04:10,420 --> 00:04:13,920
+Question 4: Why is there no air resistance in outer space?
+
+53
+00:04:13,970 --> 00:04:19,150
+Pause the video now.
+
+54
+00:04:19,200 --> 00:04:27,710
+Answer: It is almost a vacuum, there is no air.
