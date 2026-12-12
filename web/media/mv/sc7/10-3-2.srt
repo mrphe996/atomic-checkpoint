@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,360
+Lesson 10.3: Mass and weight.
+
+4
+00:00:04,410 --> 00:00:11,810
+In this lesson, you will learn to distinguish mass (kg) from weight (N) and explain why weight changes from place to place.
+
+5
+00:00:11,860 --> 00:00:22,370
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,420 --> 00:00:24,630
+People often mix up mass and weight.
+
+7
+00:00:24,680 --> 00:00:27,520
+Imagine an object with a mass of 10 kilograms.
+
+8
+00:00:27,570 --> 00:00:31,480
+On Earth, gravity pulls on it with a force of about 98 newtons.
+
+9
+00:00:31,530 --> 00:00:36,670
+That's its weight.
+
+10
+00:00:36,720 --> 00:00:38,700
+Take the same object to the Moon.
+
+11
+00:00:38,750 --> 00:00:43,580
+It still contains the same amount of matter, so its mass is still 10 kilograms.
+
+12
+00:00:43,630 --> 00:00:51,880
+But the Moon's gravity is weaker, so it weighs only about 16 newtons.
+
+13
+00:00:51,930 --> 00:00:57,920
+In outer space, far from any planet, there is almost no gravity, so its weight is about 0 newtons.
+
+14
+00:00:57,970 --> 00:01:04,120
+But its mass is still 10 kilograms!
+
+15
+00:01:04,170 --> 00:01:11,300
+So, mass is the amount of matter in an object, measured in kilograms or grams, and it's the same everywhere.
+
+16
+00:01:11,350 --> 00:01:24,590
+Weight is the pull of gravity, measured in newtons, and it changes depending on where you are.
+
+17
+00:01:24,640 --> 00:01:27,700
+The mass of this object is 10 kilograms everywhere.
+
+18
+00:01:27,750 --> 00:01:30,740
+But its weight depends on the gravity where it is.
+
+19
+00:01:30,790 --> 00:01:36,370
+These values use the gravity of each world from NASA's planetary fact sheet.
+
+20
+00:01:36,420 --> 00:01:42,830
+On the Moon it weighs only 16 newtons, on Mars 37, and on Earth 98 newtons.
+
+21
+00:01:42,880 --> 00:01:50,730
+On Jupiter, the biggest planet, it would weigh about 231 newtons!
+
+22
+00:01:50,780 --> 00:01:54,340
+Pause and decide: an astronaut has a mass of 70 kilograms.
+
+23
+00:01:54,390 --> 00:01:56,150
+Does her mass change on Mars?
+
+24
+00:01:56,200 --> 00:02:06,550
+Does her weight change?
