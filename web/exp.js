@@ -305,7 +305,8 @@
     'stage8-unit07': { title: 'Hotter or colder?', file: 's8u07' },
     'stage8-unit08': { title: 'Speed and turning forces', file: 's8u08' },
     'stage8-unit09': { title: 'Pressure and particles', file: 's8u09' },
-    'stage8-unit10': { title: 'Mirrors, glass and filters', file: 's8u10' }
+    'stage8-unit10': { title: 'Mirrors, glass and filters', file: 's8u10' },
+    'stage8-unit11': { title: 'Make a stronger electromagnet', file: 's8u11' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
