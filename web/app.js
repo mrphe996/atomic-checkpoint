@@ -1391,9 +1391,12 @@
       el('p', { class: 'muted', style: 'margin:0' }, 'Work like a scientist: predict, change one thing, measure, record and conclude. Do the virtual lab here, then try the real experiment at home with an adult.')),
       Primary.labRoom(s, st, { tab: UI.labTab[sid] || 'v', setTab: k => { UI.labTab[sid] = k; render(); }, persist: () => { Core.persist(); xpTick(); refreshToc(); }, toast, onLeave: f => { labStop = f; } }));
   }
-  function viewExperiment() {   // the unit's one hands-on experiment (web/exp.js); passing it opens the Unit Test
-    const m = $main(), def = window.CamExp && CamExp.get(Core.unitId(Core.UNO));
+  async function viewExperiment() {   // the unit's one hands-on experiment (web/exp.js, its code in web/exp/); passing it opens the Unit Test
+    const m = $main(), id = Core.unitId(Core.UNO);
+    if (!(window.CamExp && CamExp.get(id))) return go('u-' + Core.UNO);
+    let def; try { def = await CamExp.load(id); } catch (e) { m.append(el('div', { class: 'card' }, 'The experiment could not load. Check your connection and try again.')); return; }
     if (!def) return go('u-' + Core.UNO);
+    if (location.hash !== '#xp') return;   // moved on while it loaded
     if (isGuest()) { m.append(guestWall('Create an account and choose a plan to open the experiment')); return; }
     if (labStop) { try { labStop(); } catch (e) { } labStop = null; }
     subbar('blue', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'ttl' }, 'Unit experiment'));
