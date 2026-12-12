@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="styles.css">
+<style>
+html,body{margin:0;background:#FFFDF6;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFDF6;font-family:Inter,Figtree,Arial,sans-serif;color:#1B2433}
+.hdr{position:absolute;left:0;top:0;right:0;height:84px;display:flex;align-items:center;gap:20px;padding:0 42px;background:#fff;border-bottom:4px solid #1B2433;z-index:5;box-sizing:border-box}
+.hdr img{height:46px}.hdr span{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:21px;color:#556}.hdr b{margin-left:auto;font-size:26px}
+.ftr{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:4px solid #1B2433;z-index:5;box-sizing:border-box;display:flex;align-items:center;padding:0 42px 14px;gap:24px}
+.ftr .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#556;flex:none}.ftr .brand img{height:34px}
+.ftr .xp-msg{flex:1;margin:0!important;font-size:34px!important;line-height:1.25;font-weight:700;color:#fff!important;background:rgba(27,36,51,.9)!important;border-radius:18px;padding:14px 26px!important;text-align:center;min-height:0!important}
+.prog{position:absolute;left:0;bottom:0;height:12px;width:100%;background:#FFD84D;transform-origin:left;transform:scaleX(0);transition:transform 1.5s linear;z-index:6}
+.body{position:absolute;left:0;right:0;top:84px;bottom:150px;display:grid;place-items:center}
+.body .xp-bench{width:1334px;border:0;border-radius:24px;box-shadow:0 6px 0 #1B243322}
+.xp-head,.xp-missions,.xp-side,.xp-pass,.xp-intro{display:none!important}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FFFDF6;z-index:9;transition:opacity .5s}
+.intro.off{opacity:0;pointer-events:none}
+.ilogo img{height:120px}.iband{width:620px;height:20px;background:#FFD84D;border-radius:10px;margin:34px 0 28px;transform-origin:left;animation:band .8s .5s both}
+.istage{font-size:32px;letter-spacing:.14em;font-weight:700;color:#556;text-transform:uppercase}.ititle{font-size:66px;font-weight:800;text-align:center;line-height:1.15;margin-top:16px}
+.igoal{margin-top:26px;max-width:1400px;padding:16px 34px;border-radius:20px;background:#FFF3C4;font-size:32px;line-height:1.35;text-align:center}.igoal b{display:block;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:#8A6A00;margin-bottom:4px}
+.itoc{margin-top:30px;display:flex;gap:40px;font-size:30px;font-weight:600}.itoc div{display:flex;align-items:center;gap:14px}.itoc b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#FFD84D;font-size:24px}
+.up{animation:up .6s both}@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes band{from{transform:scaleX(0)}}
+.pop{animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+</style></head><body>
+<div id="stage">
+  <div class="hdr"><img src="camday_icon.svg"><span>Stage 7 Science</span><b>Unit 8 · Experiment: Testing and neutralising</b></div>
+  <div class="body" id="body"></div>
+  <div class="ftr" id="ftr"><div class="brand"><img src="camday_icon.svg">Camday</div></div>
+  <div class="prog" id="prog"></div>
+  <div class="intro" id="intro"><div class="ilogo pop"><img src="camday_logo.svg"></div><div class="iband"></div>
+    <div class="istage up" style="animation-delay:.9s">Stage 7 Science · Unit 8 experiment</div>
+    <div class="ititle up" style="animation-delay:1.2s">Testing and neutralising</div>
+    <div class="igoal up" style="animation-delay:2s"><b>In this experiment you will</b>find out which liquids are acids or alkalis, then make an acid neutral.</div>
+    <div class="itoc"><div class="up" style="animation-delay:3s"><b>1</b>Work safely</div><div class="up" style="animation-delay:3.6s"><b>2</b>Test six liquids</div><div class="up" style="animation-delay:4.2s"><b>3</b>Neutralise the acid</div></div></div>
+  <div class="intro off" id="outro"></div>
+</div>
+<script src="exp.js"></script>
+<script>
+(async function () {
+  const D = window.__D, N = D.length, prog = document.getElementById('prog');
+  window.__xpMarks = {}; window.__xpMark = i => { window.__xpMarks[i] = Date.now(); prog.style.transform = `scaleX(${(i + 1) / N})`; if (i === 1) document.getElementById('intro').classList.add('off'); };
+  window.__xpCue = (i, ms) => new Promise(r => { const end = Math.max(Date.now() + ms, (window.__xpMarks[i] || Date.now()) + D[i] * 1000 + 500); setTimeout(r, end - Date.now()); });
+  const def = Object.assign({}, CamExp.get('stage7-unit08'), { video: null, next: null });
+  const wrap = CamExp.room(def, { tries: 1 }, () => {});
+  document.getElementById('body').append(wrap.querySelector('.xp-bench'));
+  document.getElementById('ftr').append(wrap.querySelector('.xp-msg'));
+  document.body.append(Object.assign(wrap, { hidden: true }));
+  await new Promise(r => setTimeout(r, 400)); window.__t0 = Date.now();
+  await wrap.demo({ keep: true });
+  const o = document.getElementById('outro');
+  o.innerHTML = `<div class="ilogo pop"><img src="camday_logo.svg"></div><div class="iband"></div><div class="ititle up" style="animation-delay:.6s">Now it’s your turn!</div>
+    <div class="itoc"><div class="up" style="animation-delay:1.2s"><b>✓</b>Work safely</div><div class="up" style="animation-delay:1.5s"><b>✓</b>Test six liquids</div><div class="up" style="animation-delay:1.8s"><b>✓</b>Neutralise the acid</div></div>
+    <div class="igoal up" style="animation-delay:2.4s"><b>Then</b>reach all three goals to unlock Unit Test 8.</div>`;
+  o.classList.remove('off'); window.__xpMark(N - 1); await window.__xpCue(N - 1, 1500); await new Promise(r => setTimeout(r, 900));
+  window.__filmDone = true;
+})();
+</script></body></html>
