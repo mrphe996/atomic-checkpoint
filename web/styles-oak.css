@@ -2816,6 +2816,7 @@ body.exam-mode .tddock{display:none}
 .xp-flow{animation:xpflow .6s linear infinite}
 @keyframes xpflow{to{stroke-dashoffset:-16}}
 .xp-dark text:not([style]){fill:#D4D4D4}
+.xp-spin{animation:xporbit 2s linear infinite}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

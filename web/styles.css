@@ -2815,3 +2815,4 @@ body.exam-mode .tddock{display:none}
 .xp-flow{animation:xpflow .6s linear infinite}
 @keyframes xpflow{to{stroke-dashoffset:-16}}
 .xp-dark text:not([style]){fill:#C9D3E0}
+.xp-spin{animation:xporbit 2s linear infinite}
