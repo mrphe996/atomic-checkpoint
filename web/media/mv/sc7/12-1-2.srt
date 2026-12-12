@@ -1,0 +1,159 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 7 Science.
+
+3
+00:00:02,690 --> 00:00:05,040
+Lesson 12.1: Conductors and insulators.
+
+4
+00:00:05,090 --> 00:00:12,980
+In this lesson, you will learn to describe electricity as a flow of electrons and classify materials as conductors or insulators.
+
+5
+00:00:13,030 --> 00:00:23,690
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,740 --> 00:00:26,240
+Welcome to Unit 12: Electricity.
+
+7
+00:00:26,290 --> 00:00:32,270
+Electricity carries energy to our homes, schools and even cars.
+
+8
+00:00:32,320 --> 00:00:35,810
+Every time you press a switch, you close an electrical circuit.
+
+9
+00:00:35,860 --> 00:00:39,850
+How do circuits work, and how can we use electricity without wasting it?
+
+10
+00:00:39,900 --> 00:00:42,550
+Let's find out.
+
+11
+00:00:42,600 --> 00:00:48,720
+All matter is made of atoms, and atoms contain even smaller particles: protons, neutrons and electrons.
+
+12
+00:00:48,770 --> 00:00:51,690
+Electrons have a negative charge.
+
+13
+00:00:51,740 --> 00:00:57,370
+In some materials, like metals, some electrons are free to leave their atoms and move between them.
+
+14
+00:00:57,420 --> 00:01:02,660
+They can be made to flow in one direction, carrying their charge with them.
+
+15
+00:01:02,710 --> 00:01:09,890
+This flow of electrons is electricity.
+
+16
+00:01:09,940 --> 00:01:17,940
+A steel coin, a plastic ruler, the graphite 'lead' of a pencil and a rubber eraser are placed, one at a time, in the gap of a simple circuit.
+
+17
+00:01:17,990 --> 00:01:20,510
+Predict: which ones will make the lamp light?
+
+18
+00:01:20,560 --> 00:01:25,530
+Pause and decide.
+
+19
+00:01:25,580 --> 00:01:25,890
+Watch.
+
+20
+00:01:25,940 --> 00:01:29,620
+Each material is clipped into the gap in turn.
+
+21
+00:01:29,670 --> 00:01:34,370
+The lamp lights with the coin, and glows dimly with the graphite.
+
+22
+00:01:34,420 --> 00:01:38,430
+It stays off with the plastic ruler and the rubber eraser.
+
+23
+00:01:38,480 --> 00:01:39,650
+Explain what you saw.
+
+24
+00:01:39,700 --> 00:01:46,610
+The steel coin is a metal, a good conductor with free electrons, so current flows and the lamp lights.
+
+25
+00:01:46,660 --> 00:01:52,270
+Graphite is a non-metal, but it is unusual: it conducts, though not as well as a metal.
+
+26
+00:01:52,320 --> 00:01:57,540
+Plastic and rubber are insulators: their electrons are not free to move, so no current flows.
+
+27
+00:01:57,590 --> 00:02:04,650
+Pause and explain it in your own words.
+
+28
+00:02:04,700 --> 00:02:09,480
+Materials that let electrons flow through them freely are electrical conductors.
+
+29
+00:02:09,530 --> 00:02:19,270
+Metals such as copper, gold and iron are good conductors because they have many free electrons.
+
+30
+00:02:19,320 --> 00:02:27,460
+In electrical insulators, like plastic, glass and rubber, electrons are not free to move, so they stop electricity flowing.
+
+31
+00:02:27,510 --> 00:02:34,730
+On electricity pylons, glass insulators stop the current flowing from the cables down into the metal poles.
+
+32
+00:02:34,780 --> 00:02:38,080
+To test a material, place it in a gap in a simple circuit.
+
+33
+00:02:38,130 --> 00:02:42,920
+If the lamp lights up, the material has completed the circuit, so it is a conductor.
+
+34
+00:02:42,970 --> 00:02:49,840
+Here, a metal coin lights the lamp.
+
+35
+00:02:49,890 --> 00:02:56,690
+An electric kettle's plug and cord have metal inside to carry the current, but they are covered in plastic, an insulator.
+
+36
+00:02:56,740 --> 00:02:59,730
+That's why we can touch them safely.
+
+37
+00:02:59,780 --> 00:03:08,970
+People who work with electricity wear insulating rubber gloves and shoes with rubber soles, because rubber doesn't conduct electricity.
+
+38
+00:03:09,020 --> 00:03:19,300
+If we touch an exposed wire, electrons can flow through our body into the ground, giving us an electric shock.
+
+39
+00:03:19,350 --> 00:03:23,710
+Copper is one of the best conductors, so it's used for wiring in buildings.
+
+40
+00:03:23,760 --> 00:03:36,510
+Long overhead cables use aluminium, which is cheaper and lighter.
