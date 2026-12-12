@@ -309,7 +309,8 @@
     'stage8-unit11': { title: 'Make a stronger electromagnet', file: 's8u11' },
     'stage8-unit12': { title: 'Power the town', file: 's8u12' },
     'stage8-unit13': { title: 'A greenhouse in a jar', file: 's8u13' },
-    'stage8-unit14': { title: 'Build a planetary system', file: 's8u14' }
+    'stage8-unit14': { title: 'Build a planetary system', file: 's8u14' },
+    'stage9-unit01': { title: 'Pondweed in the light', file: 's9u01' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
