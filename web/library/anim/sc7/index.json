@@ -478,5 +478,85 @@
   "name": "air_bar",
   "file": "sc7/air_bar.svg",
   "parts": "parts n (nitrogen 78%), o (oxygen 21%), x (other 1%): one bar split into parts, ln, lo, lx (labels)"
+ },
+ {
+  "name": "syringes3",
+  "file": "sc7/syringes3.svg",
+  "parts": "parts pa (air plunger: PUSH_IN), la, lw, ls (labels)"
+ },
+ {
+  "name": "state_cycle",
+  "file": "sc7/state_cycle.svg",
+  "parts": "parts a1 (melting), a2 (freezing), a3 (evaporating/boiling), a4 (condensing)"
+ },
+ {
+  "name": "cold_can",
+  "file": "sc7/cold_can.svg",
+  "parts": "parts drops (water droplets: SHOW), vap (water vapour in the air)"
+ },
+ {
+  "name": "ice_curve",
+  "file": "sc7/ice_curve.svg",
+  "parts": "parts ln (heating curve with flat parts at 0 °C and 100 °C: DRAW), m0, m100 (labels)"
+ },
+ {
+  "name": "element_cards",
+  "file": "sc7/element_cards.svg",
+  "parts": "parts t1–t4 (Cu, Al, O, He cards)"
+ },
+ {
+  "name": "molecules4",
+  "file": "sc7/molecules4.svg",
+  "parts": "parts m1 (N₂), m2 (O₂), m3 (P₄), m4 (S₈)"
+ },
+ {
+  "name": "mp_bars",
+  "file": "sc7/mp_bars.svg",
+  "parts": "parts b1–b6 (tungsten 3422, iron 1538, copper 1085, aluminium 660, sulfur 115, phosphorus 44 °C: GROWX), v1–v6"
+ },
+ {
+  "name": "ptable",
+  "file": "sc7/ptable.svg",
+  "parts": "parts lm (metals on the left), ln (non-metals on the right), ca (calcium: group 2, period 4), gp (period and group arrows)"
+ },
+ {
+  "name": "fe_s",
+  "file": "sc7/fe_s.svg",
+  "parts": "parts mix (grey and yellow powder), mag (magnet pulls iron), black (black iron sulfide after heating: SHOW)"
+ },
+ {
+  "name": "kinds3",
+  "file": "sc7/kinds3.svg",
+  "parts": "parts k1 (element: one kind of atom), k2 (compound: different atoms joined), k3 (mixture: different particles, not joined)"
+ },
+ {
+  "name": "alloy_rows",
+  "file": "sc7/alloy_rows.svg",
+  "parts": "parts pure (same-sized atoms in rows), slide (top row slides: SLIDE_X), alloy (bigger atoms block the rows)"
+ },
+ {
+  "name": "spoons3",
+  "file": "sc7/spoons3.svg",
+  "parts": "parts b1 (butter on steel: falls with DROP_BEAD), b2, b3 (butter on wood and plastic)"
+ },
+ {
+  "name": "mohs",
+  "file": "sc7/mohs.svg",
+  "parts": "parts m1–m4 (fingernail 2.5, glass 5.5, steel nail 6.5, drill bit 8.5)"
+ },
+ {
+  "name": "dens6",
+  "file": "sc7/dens6.svg",
+  "parts": "parts b1–b6 (wood, ice, water, aluminium, iron, gold: GROWX), v1–v6, wl (water line)"
+ },
+ {
+  "name": "nails3",
+  "file": "sc7/nails3.svg",
+  "parts": "parts rust (rust on nail A: SHOW), la, lb, lc (labels)"
+ },
+ {
+  "name": "alloy_strength",
+  "file": "sc7/alloy_strength.svg",
+  "parts": "parts p1 a1 (aluminium, its alloy ×5), p2 a2 (copper, bronze), p3 a3 (iron, steel ×2): GROWX"
  }
 ]

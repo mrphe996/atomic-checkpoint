@@ -1,0 +1,159 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:03,760
+Lesson 7.4: Alloys.
+
+4
+00:00:03,810 --> 00:00:11,040
+In this lesson, you will learn to explain why alloys have different properties from pure metals and give uses of alloys.
+
+5
+00:00:11,090 --> 00:00:21,610
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,660 --> 00:00:26,330
+In a pure metal, all the atoms are the same size and are arranged in neat layers.
+
+7
+00:00:26,380 --> 00:00:29,530
+Push hard enough, and the layers slide over each other.
+
+8
+00:00:29,580 --> 00:00:34,600
+That's why pure metals are malleable and ductile, but also quite soft.
+
+9
+00:00:34,650 --> 00:00:38,190
+An alloy is a mixture, so it has atoms of different sizes.
+
+10
+00:00:38,240 --> 00:00:41,970
+The layers are no longer regular, so they can't slide easily.
+
+11
+00:00:42,020 --> 00:00:55,450
+That makes alloys harder and stronger than pure metals, and cracks don't spread through them so easily.
+
+12
+00:00:55,500 --> 00:01:01,760
+You can model this with towers of same-sized bricks and mixed-sized bricks!
+
+13
+00:01:01,810 --> 00:01:05,430
+Alloys can be designed with exactly the properties we need.
+
+14
+00:01:05,480 --> 00:01:09,900
+Bronze, copper mixed with tin, is much stronger than either metal alone.
+
+15
+00:01:09,950 --> 00:01:15,490
+It was first used about 5300 years ago, giving its name to the Bronze Age.
+
+16
+00:01:15,540 --> 00:01:24,090
+Stainless steel contains iron, chromium, nickel and carbon; it is shiny, strong and doesn't rust, so it's used for sinks and cutlery.
+
+17
+00:01:24,140 --> 00:01:29,480
+Sterling silver, silver mixed with copper, is harder than soft pure silver.
+
+18
+00:01:29,530 --> 00:01:37,200
+Titanium alloy is strong, light, resists corrosion and is not toxic, so it's used in aircraft, racing bikes and hip implants.
+
+19
+00:01:37,250 --> 00:01:50,590
+In 2023, Australian scientists developed a cheaper titanium alloy using oxygen and iron.
+
+20
+00:01:50,640 --> 00:01:58,910
+This chart compares the strength of three pure metals with an alloy of each, measured as the pulling force a material can take before it breaks.
+
+21
+00:01:58,960 --> 00:02:01,470
+The values are approximate.
+
+22
+00:02:01,520 --> 00:02:08,000
+Pure aluminium is weak, but an aluminium alloy used in aircraft is about five times stronger.
+
+23
+00:02:08,050 --> 00:02:13,920
+Bronze is stronger than pure copper, and steel is about twice as strong as pure iron.
+
+24
+00:02:13,970 --> 00:02:16,100
+In every pair, the alloy is stronger.
+
+25
+00:02:16,150 --> 00:02:31,750
+Pause and use the particle model: why is an alloy stronger than the pure metal?
+
+26
+00:02:31,800 --> 00:02:33,380
+Now it is your turn to shine!
+
+27
+00:02:33,430 --> 00:02:37,920
+Pause the video after each question and try to answer it first.
+
+28
+00:02:37,970 --> 00:02:40,680
+Question 1: A drill bit can scratch a mirror.
+
+29
+00:02:40,730 --> 00:02:42,590
+Which property is being tested?
+
+30
+00:02:42,640 --> 00:02:47,820
+Pause the video now.
+
+31
+00:02:47,870 --> 00:02:50,320
+Answer: Hardness.
+
+32
+00:02:50,370 --> 00:02:54,710
+Question 2: Which two properties make copper good for electrical wires?
+
+33
+00:02:54,760 --> 00:02:59,950
+Pause the video now.
+
+34
+00:03:00,000 --> 00:03:04,420
+Answer: It is a good electrical conductor and it is ductile.
+
+35
+00:03:04,470 --> 00:03:08,290
+Question 3: Is flammability a physical or a chemical property?
+
+36
+00:03:08,340 --> 00:03:13,530
+Pause the video now.
+
+37
+00:03:13,580 --> 00:03:17,390
+Answer: Chemical, burning makes new substances.
+
+38
+00:03:17,440 --> 00:03:21,960
+Question 4: Use the particle model: why is an alloy harder than a pure metal?
+
+39
+00:03:22,010 --> 00:03:27,140
+Pause the video now.
+
+40
+00:03:27,190 --> 00:03:37,550
+Answer: Different-sized atoms stop the layers from sliding over each other.

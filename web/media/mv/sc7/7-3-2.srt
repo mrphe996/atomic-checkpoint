@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,670
+Lesson 7.3: Metals and non-metals.
+
+4
+00:00:04,720 --> 00:00:12,410
+In this lesson, you will learn to compare the physical properties of metals and non-metals, including exceptions such as carbon.
+
+5
+00:00:12,460 --> 00:00:22,980
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,030 --> 00:00:25,820
+Elements are classified as metals or non-metals.
+
+7
+00:00:25,870 --> 00:00:29,090
+Most elements are metals, like iron, silver and copper.
+
+8
+00:00:29,140 --> 00:00:35,250
+There are fewer non-metals, but they combine to form plastics, sugar, water and petrol.
+
+9
+00:00:35,300 --> 00:00:43,270
+Metals are usually solid at room temperature with high melting points, they conduct electricity and heat, and they are shiny.
+
+10
+00:00:43,320 --> 00:00:49,230
+Non-metals are often gases with low melting points, they are insulators, and they are dull.
+
+11
+00:00:49,280 --> 00:00:52,380
+Metals are malleable, ductile, strong and dense.
+
+12
+00:00:52,430 --> 00:01:03,740
+Non-metals are usually brittle, weak and less dense.
+
+13
+00:01:03,790 --> 00:01:04,970
+There are exceptions!
+
+14
+00:01:05,020 --> 00:01:07,380
+Diamond is a form of carbon, a non-metal.
+
+15
+00:01:07,430 --> 00:01:13,650
+But unlike most non-metals, it is shiny, extremely hard and has a very high melting point.
+
+16
+00:01:13,700 --> 00:01:16,110
+Graphite, used in pencils, is also carbon.
+
+17
+00:01:16,160 --> 00:01:21,020
+It has a high melting point and, unusually for a non-metal, it conducts electricity.
+
+18
+00:01:21,070 --> 00:01:23,600
+But it is soft and brittle.
+
+19
+00:01:23,650 --> 00:01:26,100
+Diamond and graphite are both pure carbon.
+
+20
+00:01:26,150 --> 00:01:41,930
+Their atoms are joined in different ways, so their properties are very different.
+
+21
+00:01:41,980 --> 00:01:45,600
+Engineers choose each material because of its properties.
+
+22
+00:01:45,650 --> 00:01:47,920
+Look at these four everyday objects.
+
+23
+00:01:47,970 --> 00:01:57,370
+A saucepan has a steel base, because metals conduct heat to the food, and a plastic handle, because plastic is a thermal insulator.
+
+24
+00:01:57,420 --> 00:02:06,030
+An electric cable has copper inside, which is ductile and conducts electricity, covered by PVC plastic, an electrical insulator.
+
+25
+00:02:06,080 --> 00:02:08,420
+A pencil uses graphite, a form of carbon.
+
+26
+00:02:08,470 --> 00:02:12,740
+Its layers slide off easily, leaving a mark on the paper.
+
+27
+00:02:12,790 --> 00:02:20,210
+Some drill tips are coated with diamond, the hardest natural material, so they can cut through rock and glass.
+
+28
+00:02:20,260 --> 00:02:21,940
+Every use matches a property.
+
+29
+00:02:21,990 --> 00:02:39,390
+Pause and decide: why are window frames often made of plastic or aluminium instead of iron?

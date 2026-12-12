@@ -1219,3 +1219,177 @@ def air_bar():
 
 LIBRARY.update({"free_electrons": free_electrons, "gap_test": gap_test, "results4": results4, "safety4": safety4, "open_closed": open_closed, "switch4": switch4,
                 "symbols8": symbols8, "doorbell": doorbell, "ammeters3": ammeters3, "current_dir": current_dir, "lamps_current": lamps_current, "air_bar": air_bar})
+
+
+# ---------------------------------------------------------------- Units 6–7: materials, their structure and properties
+def syringes3():
+    """parts pa (air plunger: PUSH_IN), la, lw, ls (labels)"""
+    def syr(y, fill, name, p, inner):
+        return (f'<rect x="120" y="{y}" width="320" height="50" fill="#F4FAFD" {SW3}/>{inner}<rect x="100" y="{y + 18}" width="20" height="14" fill="{INK}"/>'
+                + (f'<g data-p="{p}">' if p else "<g>") + f'<rect x="436" y="{y + 4}" width="12" height="42" fill="{GREY}"/><path d="M448 {y + 25}H560" stroke="{GREY}" stroke-width="8"/></g>'
+                + label(590, y + 32, name, size=19, anchor="start"))
+    air = "".join(f'<circle cx="{150 + k * 40}" cy="{58 + (k % 2) * 16}" r="6" fill="{BLUE}"/>' for k in range(7))
+    water = f'<rect x="122" y="122" width="316" height="46" fill="#9DC3F2"/>'
+    sand = "".join(f'<circle cx="{130 + k * 10}" cy="{205 + (k % 4) * 10}" r="5" fill="#D8B26E"/>' for k in range(31))
+    return svg(720, 270, syr(40, "", "air", "pa", air) + syr(120, "", "water", None, water) + syr(200, "", "packed sand", None, sand))
+
+
+PUSH_IN = [{"transform": "translateX(0)"}, {"transform": "translateX(-200px)"}]
+
+
+def state_cycle():
+    """parts a1 (melting), a2 (freezing), a3 (evaporating/boiling), a4 (condensing)"""
+    box = lambda x, name, c: f'<rect x="{x}" y="120" width="160" height="80" rx="14" fill="{c}" {SW3}/>{label(x + 80, 168, name, size=21)}'
+    arc = lambda p, d, t, tx, ty: f'<g data-p="{p}"><path d="{d}" fill="none" stroke="{INK}" stroke-width="4"/>{label(tx, ty, t, size=17)}</g>'
+    out = (box(20, "solid", "#CFE3FF") + box(280, "liquid", "#9DC3F2") + box(540, "gas", "#EAF6FB")
+           + arc("a1", "M180 140Q230 90 280 140", "melting", 230, 90) + arc("a2", "M280 180Q230 230 180 180", "freezing", 230, 248)
+           + arc("a3", "M440 140Q490 90 540 140", "evaporating", 490, 90) + arc("a4", "M540 180Q490 230 440 180", "condensing", 490, 248))
+    return svg(720, 270, out)
+
+
+def cold_can():
+    """parts drops (water droplets: SHOW), vap (water vapour in the air)"""
+    out = (f'<rect x="250" y="60" width="140" height="230" rx="18" fill="#C9CFD8" {SW3}/><rect x="250" y="120" width="140" height="80" fill="{RED}"/>'
+           f'<path d="M150 290H500" {SW3}/><g data-p="vap">' + "".join(f'<circle cx="{60 + (k * 53) % 520}" cy="{40 + (k * 37) % 220}" r="4" fill="{BLUE}" opacity=".5"/>' for k in range(16)) + '</g>'
+           f'<g data-p="drops">' + "".join(f'<path d="M{262 + (k % 6) * 22} {80 + (k // 6) * 40}q-5 8 0 12q5 -4 0 -12z" fill="#5BA7D9"/>' for k in range(30)) + '</g>')
+    return svg(640, 310, out)
+
+
+def ice_curve():
+    """parts ln (heating curve with flat parts at 0 °C and 100 °C: DRAW), m0, m100 (labels)"""
+    pts = [(0, 0), (6, 0), (14, 100), (20, 100)]
+    g = dtg(20, 120, 2, 20, "time (minutes)", "temperature (°C)", [("ln", pts, RED)])
+    return g.replace("</svg>", f'<g data-p="m0">{label(190, 312, "melting: 0 °C", size=17, fill=BLUE)}</g><g data-p="m100">{label(520, 66, "boiling: 100 °C", size=17, fill=RED)}</g></svg>')
+
+
+def element_cards():
+    """parts t1–t4 (Cu, Al, O, He cards)"""
+    card = lambda x, sym, name, c, p: f'<g data-p="{p}"><rect x="{x}" y="40" width="140" height="160" rx="12" fill="{c}" {SW3}/>{label(x + 70, 130, sym, size=56)}{label(x + 70, 180, name, size=17)}</g>'
+    return svg(640, 230, card(10, "Cu", "copper", "#F2C9A0", "t1") + card(170, "Al", "aluminium", "#DDE3EA", "t2") + card(330, "O", "oxygen", "#CFEAF6", "t3") + card(490, "He", "helium", "#FFF2B3", "t4"))
+
+
+def molecules4():
+    """parts m1 (N₂), m2 (O₂), m3 (P₄), m4 (S₈)"""
+    A = lambda x, y, c, t: f'<circle cx="{x}" cy="{y}" r="20" fill="{c}" {SW3}/>{label(x, y + 6, t, size=14, fill="#fff")}'
+    m1 = A(60, 100, BLUE, "N") + A(96, 100, BLUE, "N") + label(78, 170, "N₂", size=20)
+    m2 = A(200, 100, RED, "O") + A(236, 100, RED, "O") + label(218, 170, "O₂", size=20)
+    m3 = A(340, 80, ORANGE, "P") + A(376, 80, ORANGE, "P") + A(340, 116, ORANGE, "P") + A(376, 116, ORANGE, "P") + label(358, 170, "P₄", size=20)
+    import math
+    m4 = "".join(A(530 + 44 * math.cos(k * math.pi / 4), 98 + 44 * math.sin(k * math.pi / 4), "#C9A800", "S") for k in range(8)) + label(530, 180, "S₈", size=20)
+    return svg(640, 200, f'<g data-p="m1">{m1}</g><g data-p="m2">{m2}</g><g data-p="m3">{m3}</g><g data-p="m4">{m4}</g>')
+
+
+def mp_bars():
+    """parts b1–b6 (tungsten 3422, iron 1538, copper 1085, aluminium 660, sulfur 115, phosphorus 44 °C: GROWX), v1–v6"""
+    out = ""
+    for i, (n, v, c) in enumerate((("tungsten", 3422, GREY), ("iron", 1538, GREY), ("copper", 1085, GREY), ("aluminium", 660, GREY), ("sulfur", 115, YEL), ("phosphorus", 44, YEL))):
+        y = 20 + i * 50; w = max(v * 0.12, 4)
+        out += (f'{label(150, y + 30, n, size=19, anchor="end")}<g data-p="b{i + 1}" data-o="0% 50%"><rect x="165" y="{y + 10}" width="{w}" height="30" rx="5" fill="{c}" {SW3}/></g>'
+                f'<g data-p="v{i + 1}">{label(177 + w, y + 32, f"{v} °C", size=17, anchor="start")}</g>')
+    return svg(720, 330, out)
+
+
+def ptable():
+    """parts lm (metals on the left), ln (non-metals on the right), ca (calcium: group 2, period 4), gp (period and group arrows)"""
+    rows = [(0, 17), (0, 1, 12, 13, 14, 15, 16, 17), (0, 1, 12, 13, 14, 15, 16, 17)] + [tuple(range(18))] * 3
+    nonmetal = {(0, 0), (0, 17), (1, 13), (1, 14), (1, 15), (1, 16), (1, 17), (2, 14), (2, 15), (2, 16), (2, 17), (3, 16), (3, 17), (4, 17), (5, 17)}
+    out = ""
+    for r, cols in enumerate(rows):
+        for c in cols:
+            nm = (r, c) in nonmetal
+            out += f'<rect x="{20 + c * 33}" y="{30 + r * 36}" width="31" height="34" fill="{"#FFE58A" if nm else "#B9CFF0"}" stroke="#fff" stroke-width="1"/>'
+    out += (f'<g data-p="ca"><rect x="53" y="138" width="31" height="34" fill="{RED}" {SW3}/>{label(68, 161, "Ca", size=14, fill="#fff")}</g>'
+            f'<g data-p="lm">{label(120, 280, "metals: left", size=19, fill=BLUE)}</g><g data-p="ln">{label(520, 280, "non-metals: right", size=19, fill=ORANGE)}</g>'
+            f'<g data-p="gp"><path d="M20 22H600" stroke="{GREY}" stroke-width="3"/>{label(310, 16, "period: a row", size=15, fill=GREY)}</g>')
+    return svg(640, 300, out)
+
+
+def fe_s():
+    """parts mix (grey and yellow powder), mag (magnet pulls iron), black (black iron sulfide after heating: SHOW)"""
+    mix = "".join(f'<circle cx="{160 + (k * 29) % 220}" cy="{230 - (k * 17) % 60}" r="5" fill="{"#7A7A7A" if k % 2 else "#F2D21B"}"/>' for k in range(40))
+    out = (f'<path d="M140 120V260C140 300 400 300 400 260V120" fill="#F4FAFD" {SW3}/><g data-p="mix">{mix}</g>'
+           f'<g data-p="black"><path d="M146 200H394V260C394 292 146 292 146 260Z" fill="#2B2B2B"/></g>'
+           f'<g data-p="mag"><path d="M480 60V150A50 50 0 0 0 580 150V60" fill="none" stroke="{RED}" stroke-width="22"/><path d="M480 60V90M580 60V90" stroke="#C9CFD8" stroke-width="22"/></g>')
+    return svg(640, 310, out)
+
+
+def kinds3():
+    """parts k1 (element: one kind of atom), k2 (compound: different atoms joined), k3 (mixture: different particles, not joined)"""
+    A = lambda x, y, c: f'<circle cx="{x}" cy="{y}" r="13" fill="{c}" {SW3}/>'
+    el = "".join(A(50 + (k % 4) * 34, 90 + (k // 4) * 34, BLUE) for k in range(8))
+    co = "".join(A(250 + (k % 2) * 80, 80 + (k // 2) * 50, RED) + A(272 + (k % 2) * 80, 80 + (k // 2) * 50, BLUE) for k in range(4))
+    mx = "".join(A(450 + (k * 37) % 150, 80 + (k * 23) % 90, (RED, BLUE, GREEN)[k % 3]) for k in range(9))
+    box = lambda x: f'<rect x="{x}" y="50" width="180" height="150" rx="10" fill="#fff" {SW3}/>'
+    return svg(660, 250, f'<g data-p="k1">{box(20)}{el}{label(110, 232, "element", size=19)}</g><g data-p="k2">{box(230)}{co}{label(320, 232, "compound", size=19)}</g>'
+                         f'<g data-p="k3">{box(440)}{mx}{label(530, 232, "mixture", size=19)}</g>')
+
+
+def alloy_rows():
+    """parts pure (same-sized atoms in rows), slide (top row slides: SLIDE_X), alloy (bigger atoms block the rows)"""
+    A = lambda x, y, r, c: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {SW3}/>'
+    pure = "".join(A(40 + c * 34, 120 + r * 34, 16, "#C9CFD8") for r in (1, 2) for c in range(8))
+    top = "".join(A(40 + c * 34, 120, 16, "#C9CFD8") for c in range(8))
+    alloy = "".join(A(370 + c * 34, 120 + r * 34, 22 if (r, c) in ((0, 2), (1, 5), (2, 3)) else 16, ORANGE if (r, c) in ((0, 2), (1, 5), (2, 3)) else "#C9CFD8") for r in range(3) for c in range(8))
+    return svg(660, 240, f'<g data-p="pure">{pure}<g data-p="slide">{top}</g>{label(160, 228, "pure metal", size=19)}</g><g data-p="alloy">{alloy}{label(490, 228, "alloy", size=19)}</g>')
+
+
+def spoons3():
+    """parts b1 (butter on steel: falls with DROP_BEAD), b2, b3 (butter on wood and plastic)"""
+    out = (f'<rect x="60" y="200" width="520" height="110" rx="12" fill="#CFEAF6" {SW3}/>{label(320, 290, "hot water", size=18)}'
+           f'<path d="M140 40V250" stroke="#8F99A8" stroke-width="12"/><path d="M320 40V250" stroke="{BROWN}" stroke-width="14"/><path d="M500 40V250" stroke="#E86A92" stroke-width="12"/>'
+           + "".join(f'<g data-p="b{i}"><circle cx="{x}" cy="70" r="11" fill="#FFE58A" {SW3}/></g>' for i, x in ((1, 140), (2, 320), (3, 500)))
+           + label(140, 350, "steel", size=18) + label(320, 350, "wood", size=18) + label(500, 350, "plastic", size=18))
+    return svg(640, 370, out)
+
+
+DROP_BEAD = [{"transform": "translateY(0)"}, {"transform": "translateY(130px)", "opacity": 0}]
+
+
+def mohs():
+    """parts m1–m4 (fingernail 2.5, glass 5.5, steel nail 6.5, drill bit 8.5)"""
+    out = f'<rect x="40" y="90" width="560" height="30" rx="8" fill="#EEE" {SW3}/>' + "".join(f'<path d="M{40 + k * 56} 120v12" {SW3}/>{label(40 + k * 56, 156, k, size=16)}' for k in range(1, 11))
+    out += label(96, 70, "talc", size=15, fill=GREY) + label(600, 70, "diamond", size=15, fill=GREY)
+    for i, (n, v) in enumerate((("fingernail", 2.5), ("glass", 5.5), ("steel nail", 6.5), ("drill bit", 8.5)), 1):
+        x = 40 + v * 56
+        out += f'<g data-p="m{i}"><path d="M{x} 125V{190 + (i % 2) * 30}" stroke="{RED}" stroke-width="3"/>{label(x, 210 + (i % 2) * 30, f"{n} {v}", size=16, fill=RED)}</g>'
+    return svg(660, 260, out)
+
+
+def dens6():
+    """parts b1–b6 (wood, ice, water, aluminium, iron, gold: GROWX), v1–v6, wl (water line)"""
+    out = ""
+    for i, (n, d, c) in enumerate((("wood", 0.9, "#C8A26B"), ("ice", 0.92, "#CFEAF6"), ("water", 1.0, "#4A90E2"), ("aluminium", 2.7, "#C9CFD8"), ("iron", 7.9, "#8F99A8"), ("gold", 19.3, "#E0B000"))):
+        y = 20 + i * 50; w = d * 22
+        out += (f'{label(150, y + 30, n, size=19, anchor="end")}<g data-p="b{i + 1}" data-o="0% 50%"><rect x="165" y="{y + 10}" width="{w}" height="30" rx="5" fill="{c}" {SW3}/></g>'
+                f'<g data-p="v{i + 1}">{label(max(177 + w, 200), y + 32, f"{d:g}", size=17, anchor="start")}</g>')
+    out += f'<g data-p="wl"><path d="M187 10V320" stroke="{BLUE}" stroke-width="3" stroke-dasharray="7 6"/></g>'
+    return svg(660, 330, out)
+
+
+def nails3():
+    """parts rust (rust on nail A: SHOW), la, lb, lc (labels)"""
+    def tube(x, water, oil, dry, name, p):
+        o = f'<path d="M{x} 40V260C{x} 290 {x + 80} 290 {x + 80} 260V40" fill="#F4FAFD" {SW3}/>'
+        if water: o += f'<path d="M{x + 2} 170V260C{x + 2} 286 {x + 78} 286 {x + 78} 260V170Z" fill="#9DC3F2"/>'
+        if oil: o += f'<rect x="{x + 2}" y="150" width="76" height="20" fill="#F3E07A"/>'
+        if dry: o += "".join(f'<circle cx="{x + 14 + k * 13}" cy="268" r="6" fill="#fff" {SW3}/>' for k in range(5))
+        o += f'<path d="M{x + 40} 60V240" stroke="#8F99A8" stroke-width="7"/>'
+        return o + f'<g data-p="{p}">{label(x + 40, 320, name, size=18)}</g>'
+    out = tube(60, True, False, False, "A: air + water", "la") + tube(280, False, False, True, "B: dry air", "lb") + tube(500, True, True, False, "C: no air", "lc")
+    out += f'<g data-p="rust"><path d="M100 120V240" stroke="#B5502A" stroke-width="9" stroke-dasharray="6 4"/></g>'
+    return svg(660, 340, out)
+
+
+def alloy_strength():
+    """parts p1 a1 (aluminium, its alloy ×5), p2 a2 (copper, bronze), p3 a3 (iron, steel ×2): GROWX"""
+    out = ""
+    for i, (pn, pw, an, aw) in enumerate((("pure aluminium", 60, "aluminium alloy", 300), ("pure copper", 140, "bronze", 260), ("pure iron", 150, "steel", 300))):
+        y = 20 + i * 100
+        out += (f'{label(170, y + 28, pn, size=17, anchor="end")}<g data-p="p{i + 1}" data-o="0% 50%"><rect x="185" y="{y + 10}" width="{pw}" height="28" rx="5" fill="#C9CFD8" {SW3}/></g>'
+                f'{label(170, y + 66, an, size=17, anchor="end")}<g data-p="a{i + 1}" data-o="0% 50%"><rect x="185" y="{y + 48}" width="{aw}" height="28" rx="5" fill="{ORANGE}" {SW3}/></g>')
+    return svg(660, 320, out + label(185, 312, "approximate strength", size=15, fill=GREY, anchor="start"))
+
+
+LIBRARY.update({"syringes3": syringes3, "state_cycle": state_cycle, "cold_can": cold_can, "ice_curve": ice_curve, "element_cards": element_cards, "molecules4": molecules4,
+                "mp_bars": mp_bars, "ptable": ptable, "fe_s": fe_s, "kinds3": kinds3, "alloy_rows": alloy_rows, "spoons3": spoons3, "mohs": mohs, "dens6": dens6,
+                "nails3": nails3, "alloy_strength": alloy_strength})

@@ -1,0 +1,159 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,600
+Lesson 7.2: Chemical properties.
+
+4
+00:00:04,650 --> 00:00:12,320
+In this lesson, you will learn to describe chemical properties: reactivity, flammability, acidity, corrosiveness and toxicity.
+
+5
+00:00:12,370 --> 00:00:23,000
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,050 --> 00:00:24,400
+Iron is hard and strong.
+
+7
+00:00:24,450 --> 00:00:30,460
+But in wet conditions it combines with oxygen to form a flaky, red-brown substance: iron oxide, or rust.
+
+8
+00:00:30,510 --> 00:00:36,070
+Rusting is a chemical property of iron, so pure iron is a poor choice outdoors.
+
+9
+00:00:36,120 --> 00:00:39,060
+Reactivity describes how easily a material reacts.
+
+10
+00:00:39,110 --> 00:00:46,220
+Sodium, a soft shiny metal, is so reactive that it reacts violently with water, producing hydrogen gas.
+
+11
+00:00:46,270 --> 00:00:48,230
+The opposite of reactive is inert.
+
+12
+00:00:48,280 --> 00:00:54,610
+Gold is very unreactive: it doesn't react with air, so it stays shiny, which makes it perfect for jewellery.
+
+13
+00:00:54,660 --> 00:01:02,110
+Inert gases are also used inside some lamps.
+
+14
+00:01:02,160 --> 00:01:04,500
+Three iron nails are set up in test tubes.
+
+15
+00:01:04,550 --> 00:01:05,910
+Tube A has air and water.
+
+16
+00:01:05,960 --> 00:01:08,470
+Tube B has dry air only, with a drying agent.
+
+17
+00:01:08,520 --> 00:01:12,930
+Tube C has boiled water covered with oil, so there is no air.
+
+18
+00:01:12,980 --> 00:01:14,810
+Predict: which nail will rust?
+
+19
+00:01:14,860 --> 00:01:19,930
+Pause and decide.
+
+20
+00:01:19,980 --> 00:01:20,320
+Watch.
+
+21
+00:01:20,370 --> 00:01:22,410
+The tubes are left for one week.
+
+22
+00:01:22,460 --> 00:01:24,700
+Only the nail in tube A has rusted.
+
+23
+00:01:24,750 --> 00:01:28,510
+The nails in tubes B and C are still shiny.
+
+24
+00:01:28,560 --> 00:01:29,720
+Explain what you saw.
+
+25
+00:01:29,770 --> 00:01:36,770
+Rusting is a chemical change: iron reacts with oxygen from the air, but only when water is also there, to make iron oxide.
+
+26
+00:01:36,820 --> 00:01:38,390
+Tube B had air but no water.
+
+27
+00:01:38,440 --> 00:01:40,010
+Tube C had water but no air.
+
+28
+00:01:40,060 --> 00:01:42,550
+So iron needs both oxygen and water to rust.
+
+29
+00:01:42,600 --> 00:01:46,660
+Pause and explain it in your own words.
+
+30
+00:01:46,710 --> 00:01:48,790
+Flammability is the ability to burn.
+
+31
+00:01:48,840 --> 00:01:55,070
+When wood burns, it combines with oxygen and turns into ash, carbon dioxide, water vapour and other gases.
+
+32
+00:01:55,120 --> 00:01:58,200
+Fuels like petrol are flammable too.
+
+33
+00:01:58,250 --> 00:02:00,660
+Many substances are acidic or alkaline.
+
+34
+00:02:00,710 --> 00:02:05,710
+The pH scale runs from 0, very acidic, through 7, neutral, to 14, very alkaline.
+
+35
+00:02:05,760 --> 00:02:10,880
+Lemon juice is acidic, while many household cleaners are alkaline.
+
+36
+00:02:10,930 --> 00:02:15,380
+Corrosive substances destroy materials, including living tissue, on contact.
+
+37
+00:02:15,430 --> 00:02:20,300
+Batteries left too long in a device can leak corrosive substances.
+
+38
+00:02:20,350 --> 00:02:22,770
+Toxicity is how poisonous a substance is.
+
+39
+00:02:22,820 --> 00:02:26,630
+Pesticides kill insects but can harm people and the environment.
+
+40
+00:02:26,680 --> 00:02:52,390
+Lead, arsenic and mercury are toxic elements that harmed people in the past.
