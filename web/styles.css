@@ -2812,3 +2812,5 @@ body.exam-mode .tddock{display:none}
 @keyframes xpjog{to{transform:translateY(-14px)}}
 .xp-orbit{animation:xporbit 40s linear infinite}
 @keyframes xporbit{to{transform:rotate(360deg)}}
+.xp-flow{animation:xpflow .6s linear infinite}
+@keyframes xpflow{to{stroke-dashoffset:-16}}

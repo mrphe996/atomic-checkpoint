@@ -2813,6 +2813,8 @@ body.exam-mode .tddock{display:none}
 @keyframes xpjog{to{transform:translateY(-14px)}}
 .xp-orbit{animation:xporbit 40s linear infinite}
 @keyframes xporbit{to{transform:rotate(360deg)}}
+.xp-flow{animation:xpflow .6s linear infinite}
+@keyframes xpflow{to{stroke-dashoffset:-16}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
