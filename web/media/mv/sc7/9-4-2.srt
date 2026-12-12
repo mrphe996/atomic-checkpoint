@@ -1,0 +1,259 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,590
+Stage 7 Science.
+
+3
+00:00:02,640 --> 00:00:04,940
+Lesson 9.4: Has a reaction taken place?
+
+4
+00:00:04,990 --> 00:00:14,320
+In this lesson, you will learn to use evidence (colour change, precipitate, gas, reactants used up) and gas tests to decide whether a reaction has happened.
+
+5
+00:00:14,370 --> 00:00:24,810
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,860 --> 00:00:27,970
+How can we tell that a chemical reaction has happened?
+
+7
+00:00:28,020 --> 00:00:31,070
+New substances form, and we may see some clear signs.
+
+8
+00:00:31,120 --> 00:00:33,940
+The first is a change in colour.
+
+9
+00:00:33,990 --> 00:00:38,910
+Second, a precipitate may form: a solid that appears in a solution.
+
+10
+00:00:38,960 --> 00:00:41,780
+Third, a gas may be given off, and we see bubbles.
+
+11
+00:00:41,830 --> 00:00:44,450
+This is called effervescence.
+
+12
+00:00:44,500 --> 00:00:48,540
+And fourth, the reactants may seem to disappear.
+
+13
+00:00:48,590 --> 00:00:53,450
+For example, mixing colourless sulfuric acid with white sugar produces black carbon.
+
+14
+00:00:53,500 --> 00:01:01,320
+The colour change tells us a reaction has happened.
+
+15
+00:01:01,370 --> 00:01:04,960
+Green copper carbonate powder is heated strongly in a test tube.
+
+16
+00:01:05,010 --> 00:01:08,060
+Any gas is bubbled through limewater.
+
+17
+00:01:08,110 --> 00:01:11,260
+Predict: will there be any signs of a chemical reaction?
+
+18
+00:01:11,310 --> 00:01:16,290
+Pause and decide.
+
+19
+00:01:16,340 --> 00:01:16,630
+Watch.
+
+20
+00:01:16,680 --> 00:01:18,770
+The powder is heated for two minutes.
+
+21
+00:01:18,820 --> 00:01:21,780
+Bubbles pass through the limewater.
+
+22
+00:01:21,830 --> 00:01:26,920
+The green powder has turned black, and the limewater has turned milky.
+
+23
+00:01:26,970 --> 00:01:28,160
+Explain what you saw.
+
+24
+00:01:28,210 --> 00:01:32,930
+There are two signs of a chemical reaction: a colour change, and a gas given off.
+
+25
+00:01:32,980 --> 00:01:39,350
+The black powder is a new substance, copper oxide, and the gas that turned limewater milky is carbon dioxide.
+
+26
+00:01:39,400 --> 00:01:42,650
+Copper carbonate gives copper oxide plus carbon dioxide.
+
+27
+00:01:42,700 --> 00:01:49,850
+Pause and explain it in your own words.
+
+28
+00:01:49,900 --> 00:01:53,840
+Place an iron nail in blue copper sulfate solution and wait an hour.
+
+29
+00:01:53,890 --> 00:01:58,310
+The solution turns pale green, and a reddish layer of copper coats the nail.
+
+30
+00:01:58,360 --> 00:02:02,600
+Iron plus copper sulfate gives iron sulfate plus copper.
+
+31
+00:02:02,650 --> 00:02:06,440
+Now mix two clear solutions: silver nitrate and sodium chloride.
+
+32
+00:02:06,490 --> 00:02:07,760
+A white solid appears!
+
+33
+00:02:07,810 --> 00:02:16,680
+Silver chloride is insoluble, so it separates out as a precipitate.
+
+34
+00:02:16,730 --> 00:02:18,620
+Each common gas has its own test.
+
+35
+00:02:18,670 --> 00:02:23,360
+Add magnesium ribbon to dilute hydrochloric acid, and it fizzes, making hydrogen.
+
+36
+00:02:23,410 --> 00:02:28,870
+Hold a lighted splint at the mouth of the tube: a squeaky pop means hydrogen.
+
+37
+00:02:28,920 --> 00:02:32,720
+React vinegar with baking soda, and carbon dioxide is given off.
+
+38
+00:02:32,770 --> 00:02:40,040
+Bubble it through limewater: the limewater turns milky as a white precipitate of calcium carbonate forms.
+
+39
+00:02:40,090 --> 00:02:44,140
+For oxygen, light a wooden splint, then blow it out so it's just glowing.
+
+40
+00:02:44,190 --> 00:02:46,380
+Put it into the gas...
+
+41
+00:02:46,430 --> 00:02:48,360
+...and it relights, or rekindles!
+
+42
+00:02:48,410 --> 00:02:49,440
+That means oxygen.
+
+43
+00:02:49,490 --> 00:03:00,030
+Oxygen is made in photosynthesis, and when hydrogen peroxide breaks down into oxygen and water.
+
+44
+00:03:00,080 --> 00:03:06,630
+When magnesium reacts with hydrochloric acid, the magnesium ribbon slowly gets smaller and seems to disappear.
+
+45
+00:03:06,680 --> 00:03:08,650
+Where does it go?
+
+46
+00:03:08,700 --> 00:03:11,130
+The magnesium atoms didn't stop existing!
+
+47
+00:03:11,180 --> 00:03:14,150
+They became part of a product, magnesium chloride.
+
+48
+00:03:14,200 --> 00:03:19,250
+The acid supplied the chlorine atoms, and hydrogen gas bubbled away.
+
+49
+00:03:19,300 --> 00:03:22,840
+Reactants being used up is evidence of a chemical reaction.
+
+50
+00:03:22,890 --> 00:03:30,900
+The atoms are simply rearranged into new substances.
+
+51
+00:03:30,950 --> 00:03:32,610
+Now it is your turn to shine!
+
+52
+00:03:32,660 --> 00:03:37,310
+Pause the video after each question and try to answer it first.
+
+53
+00:03:37,360 --> 00:03:41,060
+Question 1: Is cooking an egg a physical or a chemical change?
+
+54
+00:03:41,110 --> 00:03:46,270
+Pause the video now.
+
+55
+00:03:46,320 --> 00:03:50,970
+Answer: Chemical, new substances form and it can't be reversed.
+
+56
+00:03:51,020 --> 00:03:56,380
+Question 2: In the word equation iron plus sulfur leads to iron sulfide, name the product.
+
+57
+00:03:56,430 --> 00:04:01,630
+Pause the video now.
+
+58
+00:04:01,680 --> 00:04:04,260
+Answer: Iron sulfide.
+
+59
+00:04:04,310 --> 00:04:08,290
+Question 3: Chalk fizzes in vinegar and the mixture gets lighter.
+
+60
+00:04:08,340 --> 00:04:09,900
+Have atoms been destroyed?
+
+61
+00:04:09,950 --> 00:04:15,140
+Pause the video now.
+
+62
+00:04:15,190 --> 00:04:19,610
+Answer: No, carbon dioxide gas escapes; mass is conserved.
+
+63
+00:04:19,660 --> 00:04:22,580
+Question 4: Which gas relights a glowing splint?
+
+64
+00:04:22,630 --> 00:04:27,820
+Pause the video now.
+
+65
+00:04:27,870 --> 00:04:35,150
+Answer: Oxygen.
