@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,590
+Lesson 7.1: Physical properties.
+
+4
+00:00:04,640 --> 00:00:13,710
+In this lesson, you will learn to describe physical properties: strength, hardness, ductility, malleability, melting point, conductivity and density.
+
+5
+00:00:13,760 --> 00:00:24,380
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,430 --> 00:00:27,270
+Welcome to Unit 7: Properties of Materials.
+
+7
+00:00:27,320 --> 00:00:31,570
+The first aeroplane, built in 1903, was made of wood and fabric.
+
+8
+00:00:31,620 --> 00:00:38,700
+Today's jets use aluminium and titanium alloys, carbon fibre and plastics: light, strong and long-lasting.
+
+9
+00:00:38,750 --> 00:00:41,870
+What properties make these materials so useful?
+
+10
+00:00:41,920 --> 00:00:44,720
+Let's find out!
+
+11
+00:00:44,770 --> 00:00:45,780
+Look at a diamond.
+
+12
+00:00:45,830 --> 00:00:46,950
+Is it shiny or dull?
+
+13
+00:00:47,000 --> 00:00:47,710
+Hard or soft?
+
+14
+00:00:47,760 --> 00:00:49,230
+Warm or cold to the touch?
+
+15
+00:00:49,280 --> 00:00:54,860
+When you answer, you are describing its properties: the way a material behaves.
+
+16
+00:00:54,910 --> 00:01:01,160
+Physical properties can be measured or observed without changing the substance, often using our senses.
+
+17
+00:01:01,210 --> 00:01:06,630
+They include strength, hardness, melting point, conductivity and density.
+
+18
+00:01:06,680 --> 00:01:14,030
+Chemical properties can only be observed when the material reacts with another substance, and it may become something new.
+
+19
+00:01:14,080 --> 00:01:22,560
+They include reactivity, flammability, acidity and toxicity.
+
+20
+00:01:22,610 --> 00:01:27,590
+Strength is how well a material withstands forces or supports weight without breaking.
+
+21
+00:01:27,640 --> 00:01:33,970
+If we knock a glass jug and a metal jug against a hard surface, the glass cracks, but the metal jug survives.
+
+22
+00:01:34,020 --> 00:01:36,260
+The metal is stronger.
+
+23
+00:01:36,310 --> 00:01:38,730
+Hardness means not being easily scratched.
+
+24
+00:01:38,780 --> 00:01:45,330
+A nail scratches a plastic bowl, but not a metal bowl, so the metal is harder than the plastic.
+
+25
+00:01:45,380 --> 00:01:50,620
+The Mohs scale rates hardness from 1, the softest, talc, to 10, the hardest, diamond.
+
+26
+00:01:50,670 --> 00:01:54,800
+A mineral can scratch anything with a lower number.
+
+27
+00:01:54,850 --> 00:02:10,840
+Everyday objects fit on the scale too: a fingernail is about 2.5, glass about 5.5, a steel nail 6.5, and a drill bit 8.5.
+
+28
+00:02:10,890 --> 00:02:15,150
+A material is ductile if it can be stretched into wires without breaking.
+
+29
+00:02:15,200 --> 00:02:18,090
+Gold and copper are very ductile.
+
+30
+00:02:18,140 --> 00:02:22,380
+A material is malleable if it can be hammered or rolled into a new shape.
+
+31
+00:02:22,430 --> 00:02:28,780
+Aluminium is rolled into foil, and metals are hammered into tools, horseshoes and jewellery.
+
+32
+00:02:28,830 --> 00:02:31,780
+A material is flexible if it bends without breaking.
+
+33
+00:02:31,830 --> 00:02:36,920
+Metal wire is flexible, but a pencil snaps, so it is not.
+
+34
+00:02:36,970 --> 00:02:43,950
+The melting point is the temperature at which a substance melts, and the boiling point is the temperature at which it boils.
+
+35
+00:02:44,000 --> 00:02:47,680
+Different substances have very different values.
+
+36
+00:02:47,730 --> 00:02:53,740
+Nitrogen boils at minus 196 degrees Celsius, so at room temperature it is a gas.
+
+37
+00:02:53,790 --> 00:02:57,530
+Water melts at 0 and boils at 100 degrees Celsius.
+
+38
+00:02:57,580 --> 00:03:04,900
+Gold melts at 1064 degrees, and aluminium boils at a scorching 2480 degrees Celsius!
+
+39
+00:03:04,950 --> 00:03:09,910
+Most metals have high melting points, which is why they are solid at room temperature.
+
+40
+00:03:09,960 --> 00:03:17,290
+Liquid nitrogen is so cold that it boils as soon as it is poured, freezing whatever it touches.
+
+41
+00:03:17,340 --> 00:03:22,240
+Three spoons, made of steel, wood and plastic, stand in hot water.
+
+42
+00:03:22,290 --> 00:03:25,590
+A small bead of butter is stuck near the top of each handle.
+
+43
+00:03:25,640 --> 00:03:28,100
+Predict: which bead will melt and fall first?
+
+44
+00:03:28,150 --> 00:03:33,100
+Pause and decide.
+
+45
+00:03:33,150 --> 00:03:33,450
+Watch.
+
+46
+00:03:33,500 --> 00:03:38,030
+The spoons are the same size and stand in the same hot water.
+
+47
+00:03:38,080 --> 00:03:42,980
+After three minutes, the butter on the steel spoon has melted and fallen off.
+
+48
+00:03:43,030 --> 00:03:47,250
+The beads on the wooden and plastic spoons have not moved.
+
+49
+00:03:47,300 --> 00:03:48,500
+Explain what you saw.
+
+50
+00:03:48,550 --> 00:03:55,010
+Steel is a metal, and metals are good thermal conductors: heat travels quickly through them, up to the butter.
+
+51
+00:03:55,060 --> 00:03:59,860
+Wood and plastic are thermal insulators, so heat travels through them very slowly.
+
+52
+00:03:59,910 --> 00:04:03,940
+That is why saucepans have metal bases but plastic or wooden handles.
+
+53
+00:04:03,990 --> 00:04:08,100
+Pause and explain it in your own words.
+
+54
+00:04:08,150 --> 00:04:14,260
+We use many electrical devices every day, so they must contain materials that conduct electricity.
+
+55
+00:04:14,310 --> 00:04:19,100
+Copper is used in wires because it is a good conductor, and it's ductile too.
+
+56
+00:04:19,150 --> 00:04:33,080
+Electricity can be dangerous, so wires are covered with plastic, an electrical insulator, which stops electricity passing through and protects us from shocks.
+
+57
+00:04:33,130 --> 00:04:37,830
+Imagine leaving a metal spoon and a wooden spoon in a pot of boiling pasta.
+
+58
+00:04:37,880 --> 00:04:39,160
+Which gets hot first?
+
+59
+00:04:39,210 --> 00:04:40,170
+The metal spoon!
+
+60
+00:04:40,220 --> 00:04:42,700
+Most metals are good thermal conductors.
+
+61
+00:04:42,750 --> 00:04:50,880
+Wood, plastic and silicone are thermal insulators, which is why cooking utensils are made from them.
+
+62
+00:04:50,930 --> 00:04:54,900
+Two blocks, each one cubic centimetre: one silver and one wood.
+
+63
+00:04:54,950 --> 00:04:55,980
+Which is heavier?
+
+64
+00:04:56,030 --> 00:05:01,510
+The silver block has a mass of 10.5 grams, but the wood only 0.9 grams.
+
+65
+00:05:01,560 --> 00:05:04,640
+Density measures how much matter is packed into a space.
+
+66
+00:05:04,690 --> 00:05:09,780
+Silver has more atoms in each cubic centimetre, so it is denser than wood.
+
+67
+00:05:09,830 --> 00:05:16,090
+Very dense materials, like most metals, sink in water, while less dense materials, like wood, float.
+
+68
+00:05:16,140 --> 00:05:17,990
+So why don't steel ships sink?
+
+69
+00:05:18,040 --> 00:05:28,880
+Think about all the air inside the hull, which makes the ship as a whole less dense than water.
+
+70
+00:05:28,930 --> 00:05:34,120
+Here are the densities of six materials, in grams per cubic centimetre.
+
+71
+00:05:34,170 --> 00:05:37,190
+Water has a density of 1 gram per cubic centimetre.
+
+72
+00:05:37,240 --> 00:05:41,430
+Wood and ice are less dense than water, so they float.
+
+73
+00:05:41,480 --> 00:05:46,300
+Aluminium, iron and gold are denser, so a solid lump of them sinks.
+
+74
+00:05:46,350 --> 00:05:50,190
+Gold is almost twenty times denser than water.
+
+75
+00:05:50,240 --> 00:06:03,110
+Pause and decide: will a solid block of aluminium float or sink in water?
