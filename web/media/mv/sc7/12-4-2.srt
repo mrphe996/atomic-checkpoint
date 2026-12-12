@@ -1,0 +1,151 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:04,710
+Lesson 12.4: Changing the current.
+
+4
+00:00:04,760 --> 00:00:11,930
+In this lesson, you will learn to predict how adding cells or lamps in series changes the current and lamp brightness.
+
+5
+00:00:11,980 --> 00:00:22,600
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,650 --> 00:00:25,970
+Cells provide the push that moves charges around a circuit.
+
+7
+00:00:26,020 --> 00:00:33,210
+Add a second cell in series, and the push is bigger, so more current flows and the lamp shines more brightly.
+
+8
+00:00:33,260 --> 00:00:40,080
+But careful: too many cells can damage a lamp!
+
+9
+00:00:40,130 --> 00:00:42,160
+Now add a second lamp in series.
+
+10
+00:00:42,210 --> 00:00:44,960
+Lamps make it harder for electrons to flow.
+
+11
+00:00:45,010 --> 00:00:50,570
+We call this resistance.
+
+12
+00:00:50,620 --> 00:01:00,520
+Two lamps give more resistance, so less current flows, and each lamp is dimmer than a single lamp.
+
+13
+00:01:00,570 --> 00:01:06,270
+The same cell is used each time, and one, two, then three identical lamps are connected in series.
+
+14
+00:01:06,320 --> 00:01:09,260
+The current is measured each time.
+
+15
+00:01:09,310 --> 00:01:12,990
+With one lamp the current is 0.40 amps.
+
+16
+00:01:13,040 --> 00:01:18,150
+With two lamps it falls to about 0.21 amps, and with three lamps to 0.14 amps.
+
+17
+00:01:18,200 --> 00:01:20,870
+The lamps also get dimmer.
+
+18
+00:01:20,920 --> 00:01:29,690
+Pause and decide: why does adding lamps make the current smaller?
+
+19
+00:01:29,740 --> 00:01:37,510
+On the International Space Station, every room is packed with electrical circuits controlling life support and communication.
+
+20
+00:01:37,560 --> 00:01:42,850
+Huge solar cells absorb energy from sunlight to power them all.
+
+21
+00:01:42,900 --> 00:01:48,600
+Without gravity, astronauts' muscles lose strength, so they must exercise for hours every day.
+
+22
+00:01:48,650 --> 00:01:56,180
+Scientists are testing electrical muscle stimulation: controlled electric currents that make muscles work and grow stronger.
+
+23
+00:01:56,230 --> 00:02:03,900
+Doctors already use it to help injured and elderly patients.
+
+24
+00:02:03,950 --> 00:02:08,400
+Electric current can do far more than light a lamp!
+
+25
+00:02:08,450 --> 00:02:10,110
+Now it is your turn to shine!
+
+26
+00:02:10,160 --> 00:02:14,810
+Pause the video after each question and try to answer it first.
+
+27
+00:02:14,860 --> 00:02:18,230
+Question 1: Why are metals good electrical conductors?
+
+28
+00:02:18,280 --> 00:02:23,550
+Pause the video now.
+
+29
+00:02:23,600 --> 00:02:28,230
+Answer: They have free electrons that can move between atoms.
+
+30
+00:02:28,280 --> 00:02:32,600
+Question 2: What is the difference between an open and a closed circuit?
+
+31
+00:02:32,650 --> 00:02:37,810
+Pause the video now.
+
+32
+00:02:37,860 --> 00:02:43,740
+Answer: A closed circuit is a complete path so current flows; an open circuit has a gap.
+
+33
+00:02:43,790 --> 00:02:46,530
+Question 3: How must an ammeter be connected?
+
+34
+00:02:46,580 --> 00:02:51,780
+Pause the video now.
+
+35
+00:02:51,830 --> 00:02:57,420
+Answer: In series, with its positive terminal towards the plus end of the cell.
+
+36
+00:02:57,470 --> 00:03:01,750
+Question 4: What happens to the current if you add more lamps in series?
+
+37
+00:03:01,800 --> 00:03:07,000
+Pause the video now.
+
+38
+00:03:07,050 --> 00:03:17,790
+Answer: Resistance increases, so the current decreases and the lamps are dimmer.

@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,660
+Welcome to Camday.
+
+2
+00:00:01,710 --> 00:00:02,640
+Stage 7 Science.
+
+3
+00:00:02,690 --> 00:00:04,670
+Lesson 12.2: Electrical circuits.
+
+4
+00:00:04,720 --> 00:00:11,810
+In this lesson, you will learn to explain open and closed circuits and draw circuit diagrams using standard symbols.
+
+5
+00:00:11,860 --> 00:00:22,520
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,570 --> 00:00:26,690
+An electrical circuit is a complete path that electrons can flow around.
+
+7
+00:00:26,740 --> 00:00:32,550
+Energy stored in the cell is transferred electrically through the wires to the lamp.
+
+8
+00:00:32,600 --> 00:00:37,750
+When there is a continuous path, it's a closed circuit, and the lamp lights up.
+
+9
+00:00:37,800 --> 00:00:40,470
+If there's a gap or break, electrons can't flow.
+
+10
+00:00:40,520 --> 00:00:42,960
+It's an open circuit, and the lamp goes out.
+
+11
+00:00:43,010 --> 00:00:49,790
+Flipping a light switch to off opens the circuit.
+
+12
+00:00:49,840 --> 00:00:54,710
+The cell drives the electrons, and two or more cells joined together make a battery.
+
+13
+00:00:54,760 --> 00:01:03,130
+A switch lets us open or close the circuit whenever we want.
+
+14
+00:01:03,180 --> 00:01:05,630
+Every switch opens or closes a circuit.
+
+15
+00:01:05,680 --> 00:01:07,820
+Here are four you might use today.
+
+16
+00:01:07,870 --> 00:01:15,240
+In a torch, sliding the switch closes the circuit, so current flows from the cells through the lamp.
+
+17
+00:01:15,290 --> 00:01:17,260
+A doorbell button is a push switch.
+
+18
+00:01:17,310 --> 00:01:22,720
+Pressing it closes the circuit and the bell rings; letting go opens it again.
+
+19
+00:01:22,770 --> 00:01:25,360
+A fridge has a small switch in the door frame.
+
+20
+00:01:25,410 --> 00:01:29,740
+Opening the door closes the circuit and the light comes on.
+
+21
+00:01:29,790 --> 00:01:40,590
+Traffic lights use automatic switches, controlled by a timer, to open and close the circuit for each coloured lamp.
+
+22
+00:01:40,640 --> 00:01:50,530
+Pause and decide: when the fridge door is shut, is the light's circuit open or closed?
+
+23
+00:01:50,580 --> 00:01:55,310
+Instead of drawing real pictures, scientists draw circuit diagrams using symbols.
+
+24
+00:01:55,360 --> 00:02:00,850
+Here are the electrical cell, a battery of cells, a lamp, and an open switch.
+
+25
+00:02:00,900 --> 00:02:05,330
+And here are a closed switch, an ammeter, a buzzer and a wire.
+
+26
+00:02:05,380 --> 00:02:14,820
+In the cell symbol, the long line is the positive terminal, and the short line is the negative terminal.
+
+27
+00:02:14,870 --> 00:02:18,820
+Wires are drawn as straight lines.
+
+28
+00:02:18,870 --> 00:02:20,380
+Let's try a worked example.
+
+29
+00:02:20,430 --> 00:02:23,860
+A student builds a doorbell with a cell, wires and a buzzer.
+
+30
+00:02:23,910 --> 00:02:26,840
+What else should the circuit have?
+
+31
+00:02:26,890 --> 00:02:27,380
+A switch!
+
+32
+00:02:27,430 --> 00:02:34,380
+Nobody wants a doorbell that never stops ringing.
+
+33
+00:02:34,430 --> 00:02:43,470
+Now draw the circuit diagram: start with the cell, then add the buzzer and a closed switch, in any order, and join them with straight wires.
+
+34
+00:02:43,520 --> 00:02:56,990
+Electricity travels incredibly fast, so the buzzer sounds the moment you press the switch!
