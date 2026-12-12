@@ -1,0 +1,151 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 7 Science.
+
+3
+00:00:02,680 --> 00:00:05,200
+Lesson 9.1: Physical and chemical changes.
+
+4
+00:00:05,250 --> 00:00:10,400
+In this lesson, you will learn to distinguish physical changes from chemical changes.
+
+5
+00:00:10,450 --> 00:00:21,070
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,120 --> 00:00:23,740
+Welcome to Unit 9: Chemical Reactions.
+
+7
+00:00:23,790 --> 00:00:32,120
+Every farmer wants healthy crops, and most use fertilisers made by chemical reactions in giant factories.
+
+8
+00:00:32,170 --> 00:00:37,270
+Chemical reactions are everywhere: in cooking, in our bodies, and in the air around us.
+
+9
+00:00:37,320 --> 00:00:42,850
+Let's discover how they work, which help us, and which harm us.
+
+10
+00:00:42,900 --> 00:00:45,230
+Matter can change in two important ways.
+
+11
+00:00:45,280 --> 00:00:51,780
+In a physical change, energy, transferred by heat, light or electricity, changes the shape or state of matter.
+
+12
+00:00:51,830 --> 00:01:00,410
+Melting ice and tearing paper are physical changes: no new substance is made.
+
+13
+00:01:00,460 --> 00:01:06,050
+In a chemical change, also called a chemical reaction, substances react to form new substances.
+
+14
+00:01:06,100 --> 00:01:13,660
+A burning candle and a rusting padlock are chemical changes.
+
+15
+00:01:13,710 --> 00:01:17,880
+Physical changes, like freezing and melting, are often easy to reverse.
+
+16
+00:01:17,930 --> 00:01:23,480
+Chemical changes usually aren't: once wood burns to smoke and ash, it can't become wood again.
+
+17
+00:01:23,530 --> 00:01:31,390
+A few reactions can be reversed, like the reaction inside a rechargeable battery when you recharge it.
+
+18
+00:01:31,440 --> 00:01:32,280
+Let's practise.
+
+19
+00:01:32,330 --> 00:01:38,010
+Sugar dissolving in hot tea, bread being toasted, an iceberg melting, and mould growing on bread.
+
+20
+00:01:38,060 --> 00:01:42,020
+Which are physical changes, and which are chemical?
+
+21
+00:01:42,070 --> 00:01:45,700
+Sugar dissolving and an iceberg melting are physical changes.
+
+22
+00:01:45,750 --> 00:01:49,960
+The sugar and the water are still the same substances.
+
+23
+00:01:50,010 --> 00:01:53,170
+Toasting bread and mould growing are chemical changes.
+
+24
+00:01:53,220 --> 00:02:06,050
+New substances form: the brown crust of toast, and the products made as mould feeds on the bread.
+
+25
+00:02:06,100 --> 00:02:08,970
+The key question is: has a new substance been made?
+
+26
+00:02:09,020 --> 00:02:15,650
+If yes, it's a chemical change.
+
+27
+00:02:15,700 --> 00:02:17,650
+The kitchen is full of changes.
+
+28
+00:02:17,700 --> 00:02:20,370
+Decide for each one: physical or chemical?
+
+29
+00:02:20,420 --> 00:02:23,020
+An ice cube melting is a physical change.
+
+30
+00:02:23,070 --> 00:02:26,990
+It is still water, and it can be frozen again.
+
+31
+00:02:27,040 --> 00:02:29,630
+Sugar dissolving in tea is a physical change.
+
+32
+00:02:29,680 --> 00:02:34,850
+The sugar is still sugar; we could get it back by evaporating the water.
+
+33
+00:02:34,900 --> 00:02:36,910
+Frying an egg is a chemical change.
+
+34
+00:02:36,960 --> 00:02:42,540
+The clear egg white turns solid and white, and it can never become runny again.
+
+35
+00:02:42,590 --> 00:02:44,590
+Baking a cake is a chemical change.
+
+36
+00:02:44,640 --> 00:02:54,220
+Baking powder makes bubbles of carbon dioxide, and the mixture becomes a new, spongy substance.
+
+37
+00:02:54,270 --> 00:02:58,270
+Pause and decide: is milk going sour a physical or a chemical change?
+
+38
+00:02:58,320 --> 00:03:08,070
+Give a reason.
