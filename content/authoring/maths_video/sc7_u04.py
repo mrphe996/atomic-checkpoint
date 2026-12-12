@@ -380,7 +380,7 @@ VIDEOS["4.3"] = [
        S(L3(22, 23), NOTE("Not useful: <b>spots</b> (ladybird and frog)", 140, 480, 1000, color=RED, on="spots", id="c4")),
        ASK("s7u04v3k3", "", "Why is 'has spots' a poor feature for classifying a ladybird and a frog?")),
     SC("idea", "How classification changed",
-       S(L3(24, 25), NOTE("<b>Aristotle</b>: plants and animals", 140, 110, 1000, color=GREY, id="h1")),
+       S(L3(24, 25), NOTE("<b>Aristotle</b>: plants and animals", 140, 120, 1000, color=GREY, id="h1")),
        S(L3(26, 27), NOTE("<b>Linnaeus</b>: two-word names", 140, 220, 1000, color=BLUE, on="Linnaeus", id="h2")),
        S(L3(28, 29), NOTE("<b>Whittaker</b>: five kingdoms", 140, 330, 1000, color=GREEN, on="Whittaker", id="h3")),
        S(L3(30, 31), NOTE("Genetics: <b>six kingdoms</b> today", 140, 440, 1000, color=ORANGE, on="six", id="h4")),
