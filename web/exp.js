@@ -270,7 +270,7 @@
     if (o.xl) add(S('text', { x: x + w / 2, y: y + h + 38, 'text-anchor': 'middle', class: 'xp-lbl2' }, o.xl)); if (o.yl) add(S('text', { x: x - 10, y: y - 10, class: 'xp-lbl2' }, o.yl));
     const line = add(S('polyline', { fill: 'none', stroke: o.color || '#2363AE', 'stroke-width': 3 })), dots = add(S('g'));
     const P = (a, b) => [x + (a - xr[0]) / (xr[1] - xr[0]) * w, y + h - (b - yr[0]) / (yr[1] - yr[0]) * h];
-    const r = { points: [], P, add(a, b) { r.points.push([a, b]); const [px, py] = P(a, b); dots.append(S('circle', { cx: px, cy: py, r: 5, fill: o.color || '#2363AE' })); if (o.line !== false) line.setAttribute('points', r.points.map(p => P(...p).join(',')).join(' ')); }, clear() { r.points = []; dots.innerHTML = ''; line.setAttribute('points', ''); } };
+    const r = { points: [], P, add(a, b) { r.points.push([a, b]); const [px, py] = P(a, b); dots.append(S('circle', { cx: px, cy: py, r: 5, fill: o.color || '#2363AE' })); if (o.line !== false) line.setAttribute('points', (o.sort ? [...r.points].sort((p, q) => p[0] - q[0]) : r.points).map(p => P(...p).join(',')).join(' ')); }, clear() { r.points = []; dots.innerHTML = ''; line.setAttribute('points', ''); } };
     return r;
   }
   // the timer drawn in the picture
@@ -308,7 +308,8 @@
     'stage8-unit10': { title: 'Mirrors, glass and filters', file: 's8u10' },
     'stage8-unit11': { title: 'Make a stronger electromagnet', file: 's8u11' },
     'stage8-unit12': { title: 'Power the town', file: 's8u12' },
-    'stage8-unit13': { title: 'A greenhouse in a jar', file: 's8u13' }
+    'stage8-unit13': { title: 'A greenhouse in a jar', file: 's8u13' },
+    'stage8-unit14': { title: 'Build a planetary system', file: 's8u14' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
