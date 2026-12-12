@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:03,760
+Lesson 11.4: Sound.
+
+4
+00:00:03,810 --> 00:00:12,950
+In this lesson, you will learn to explain how sound travels, why it cannot pass through a vacuum, how echoes are used, and why we need renewable energy.
+
+5
+00:00:13,000 --> 00:00:23,500
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,550 --> 00:00:26,280
+An electric bell rings inside a sealed glass jar.
+
+7
+00:00:26,330 --> 00:00:29,710
+A pump slowly removes the air from the jar.
+
+8
+00:00:29,760 --> 00:00:31,960
+Predict: what will happen to the sound?
+
+9
+00:00:32,010 --> 00:00:37,000
+Pause and decide.
+
+10
+00:00:37,050 --> 00:00:37,390
+Watch.
+
+11
+00:00:37,440 --> 00:00:40,880
+The pump is switched on and the air is slowly removed.
+
+12
+00:00:40,930 --> 00:00:47,950
+The bell is still moving, but the sound gets quieter and quieter, until we can hardly hear it.
+
+13
+00:00:48,000 --> 00:00:49,180
+Explain what you saw.
+
+14
+00:00:49,230 --> 00:00:52,350
+Sound is a vibration passed from particle to particle.
+
+15
+00:00:52,400 --> 00:00:59,210
+As the air was pumped out, there were fewer and fewer particles to carry the vibrations to the glass and to our ears.
+
+16
+00:00:59,260 --> 00:01:03,080
+In a vacuum there are no particles at all, so sound cannot travel.
+
+17
+00:01:03,130 --> 00:01:10,270
+Pause and explain it in your own words.
+
+18
+00:01:10,320 --> 00:01:12,340
+Sound is made when objects vibrate.
+
+19
+00:01:12,390 --> 00:01:16,910
+A violin's strings vibrate, making the air particles beside them vibrate too.
+
+20
+00:01:16,960 --> 00:01:23,770
+They bump into their neighbours, passing the energy along as a sound wave, all the way to your ear.
+
+21
+00:01:23,820 --> 00:01:26,890
+Sound can travel through solids, liquids and gases.
+
+22
+00:01:26,940 --> 00:01:31,850
+It's fastest in solids, where the particles are closest together.
+
+23
+00:01:31,900 --> 00:01:37,690
+But sound can't travel through a vacuum, because there are no particles to pass the vibrations along.
+
+24
+00:01:37,740 --> 00:01:43,510
+Space is silent!
+
+25
+00:01:43,560 --> 00:01:47,990
+The more energy a sound wave transfers, the louder the sound.
+
+26
+00:01:48,040 --> 00:01:54,420
+Humans can hear sounds up to about 20 kilohertz, but bats can hear up to 90 kilohertz!
+
+27
+00:01:54,470 --> 00:02:00,010
+Here is how fast sound travels through air, water and steel, at about room temperature.
+
+28
+00:02:00,060 --> 00:02:10,610
+Sound travels about four times faster in water than in air, and about seventeen times faster in steel.
+
+29
+00:02:10,660 --> 00:02:17,360
+Pause and decide: use the particle model to explain why sound is fastest in a solid.
+
+30
+00:02:17,410 --> 00:02:20,860
+Shout across a canyon, and you hear your voice come back.
+
+31
+00:02:20,910 --> 00:02:24,900
+When sound waves hit a hard surface, some bounce back, or reflect.
+
+32
+00:02:24,950 --> 00:02:26,810
+The reflected sound is an echo.
+
+33
+00:02:26,860 --> 00:02:27,910
+Echoes are useful!
+
+34
+00:02:27,960 --> 00:02:34,180
+By timing how long an echo takes to return, we can work out how far away an object is.
+
+35
+00:02:34,230 --> 00:02:35,500
+This is echolocation.
+
+36
+00:02:35,550 --> 00:02:38,740
+Bats, dolphins and whales use it to find their prey.
+
+37
+00:02:38,790 --> 00:02:42,610
+Ships use sonar to map the seabed and find fish or submarines.
+
+38
+00:02:42,660 --> 00:02:52,840
+Doctors use ultrasound, sound too high for us to hear, to build pictures of the inside of the body.
+
+39
+00:02:52,890 --> 00:02:54,760
+But echoes aren't always wanted.
+
+40
+00:02:54,810 --> 00:03:01,470
+Concert halls and radio studios line their walls with soft materials that absorb sound instead of reflecting it.
+
+41
+00:03:01,520 --> 00:03:06,850
+Some moths even have wing scales that absorb a bat's calls!
+
+42
+00:03:06,900 --> 00:03:13,640
+Burning fossil fuels harms our planet, so we need more renewable energy resources that never run out.
+
+43
+00:03:13,690 --> 00:03:21,180
+Solar panels transfer the energy of sunlight into electricity, and wind turbines use the kinetic energy of the wind.
+
+44
+00:03:21,230 --> 00:03:26,380
+Hydropower uses the gravitational potential energy of water stored behind a dam.
+
+45
+00:03:26,430 --> 00:03:34,390
+Tidal power, geothermal power and biofuels are renewable too.
+
+46
+00:03:34,440 --> 00:03:46,860
+About 30 percent of the world's electricity now comes from renewable sources, and the world's governments have agreed to triple renewable energy capacity by 2030.
+
+47
+00:03:46,910 --> 00:03:48,560
+Now it is your turn to shine!
+
+48
+00:03:48,610 --> 00:03:53,250
+Pause the video after each question and try to answer it first.
+
+49
+00:03:53,300 --> 00:03:57,120
+Question 1: Which energy store does a stretched elastic band have?
+
+50
+00:03:57,170 --> 00:04:02,290
+Pause the video now.
+
+51
+00:04:02,340 --> 00:04:05,320
+Answer: Elastic potential energy.
+
+52
+00:04:05,370 --> 00:04:09,770
+Question 2: Describe the energy transfer when you lift a box onto a shelf.
+
+53
+00:04:09,820 --> 00:04:14,970
+Pause the video now.
+
+54
+00:04:15,020 --> 00:04:20,600
+Answer: Chemical store (muscles) leads to gravitational potential store (box).
+
+55
+00:04:20,650 --> 00:04:23,510
+Question 3: A tungsten lamp uses 100 joules.
+
+56
+00:04:23,560 --> 00:04:25,760
+How much energy is wasted as heat?
+
+57
+00:04:25,810 --> 00:04:31,140
+Pause the video now.
+
+58
+00:04:31,190 --> 00:04:33,810
+Answer: 85 joules.
+
+59
+00:04:33,860 --> 00:04:36,850
+Question 4: Why can't sound travel through space?
+
+60
+00:04:36,900 --> 00:04:42,090
+Pause the video now.
+
+61
+00:04:42,140 --> 00:04:51,590
+Answer: Space is a vacuum, there are no particles to vibrate.
