@@ -263,6 +263,11 @@
     bed: () => `<rect x="-28" y="0" width="56" height="12" fill="#7FB3E8" ${OS}/><rect x="-28" y="-10" width="16" height="10" rx="3" fill="#fff" ${OS}/><path d="M-30 -14 V24 M30 4 V24" stroke="${INK}" stroke-width="4"/><path d="M-8 -6 C4 -10 18 -8 26 -2 H-10Z" fill="#9FB3CC" ${OS}/>`,
     tablet: () => `<circle cx="0" cy="0" r="20" fill="#fff" ${OS}/><path d="M-14 0 H14" stroke="#B0BEC5" stroke-width="3"/>${[[-8, -10], [6, -12], [10, 8], [-10, 10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#9BC5F2"/>`).join('')}`,
   };
+  // vfig: a still from a Science 7–9 lesson video (tools/video_figs.py), fetched once and drawn inline so it uses the page font
+  const VF = {}, vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
+    (VF[f] = VF[f] || fetch(`library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '')).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
+  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true });
+  F.vfig = (o = {}) => ({ svg: `<div class="vfig" data-f="${String(o.f || '').replace(/[^\w/]/g, '')}"></div>`, a: {} });
   F.sciCards = (o = {}) => {
     const C = o.cards || [], n = C.length, cols = o.cols || Math.min(n, 4), rows = Math.ceil(n / cols), top = o.title ? 34 : 8;
     const cw = (464 - (cols - 1) * 8) / cols, ch0 = (312 - top - (rows - 1) * 8) / rows, ch = C.some(c => c.icon) ? ch0 : Math.min(ch0, 120), small = ch < 140;

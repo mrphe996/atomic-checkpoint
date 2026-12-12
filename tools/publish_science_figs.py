@@ -28,8 +28,8 @@ def put(M, qs, n):
     return qs
 
 
-def unit(st, u):
-    name = f'stage{st}-unit{u:02d}'; M = importlib.import_module(f'science_figs.s{st}_u{u:02d}')
+def unit(st, u, M=None):
+    name = f'stage{st}-unit{u:02d}'; M = M or importlib.import_module(f'science_figs.s{st}_u{u:02d}')
     keyed = json.load(open(os.path.join(ROOT, 'server/private', f'{name}.tests.json')))
     full = {q['id']: q for p in keyed['papers'].values() for q in p}   # rules see answers; only the fig goes public
     n = [0, 0]
