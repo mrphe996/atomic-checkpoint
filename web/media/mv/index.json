@@ -436473,10 +436473,10 @@
    "oldvoice": true
   },
   "13.3": {
-   "src": "media/mv/sc7/13-3.mp4?v=6039586",
-   "poster": "media/mv/sc7/13-3_poster.jpg",
-   "srt": "media/mv/sc7/13-3.srt",
-   "dur": 167.66,
+   "src": "media/mv/sc7/13-3-2.mp4?v=7685311",
+   "poster": "media/mv/sc7/13-3-2_poster.jpg",
+   "srt": "media/mv/sc7/13-3-2.srt",
+   "dur": 188.44,
    "captions": [
     [
      0.6,
@@ -436495,201 +436495,153 @@
      "In this lesson, you will learn to describe the composition of air and how natural events and pollution change it."
     ],
     [
-     11.76,
+     11.75,
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.09,
+     22.38,
      "The Earth is surrounded by a layer of air called the atmosphere."
     ],
     [
-     26.14,
-     "Air is a mixture of gases, and the biggest part, 78 percent,"
+     26.24,
+     "Air is a mixture of gases, and the biggest part, 78 percent, about four-fifths, is nitrogen!"
     ],
     [
-     29.93,
-     "about four-fifths, is nitrogen!"
-    ],
-    [
-     32.55,
+     32.79,
      "Oxygen, the gas we need to breathe, makes up only about 21 percent."
     ],
     [
-     37.56,
+     37.92,
      "Together, nitrogen and oxygen make up 99 percent of clean, dry air."
     ],
     [
-     42.48,
+     42.67,
      "The last 1 percent is carbon dioxide and other gases."
     ],
     [
-     46.57,
+     50.48,
      "Even small changes in carbon dioxide have big effects on the Earth."
     ],
     [
-     50.81,
+     54.41,
      "Real air also contains water vapour."
     ],
     [
-     53.09,
-     "The amount, called humidity, is higher on warm days,"
+     56.52,
+     "The amount, called humidity, is higher on warm days, because warm air holds more water vapour."
     ],
     [
-     56.39,
-     "because warm air holds more water vapour."
-    ],
-    [
-     59.65,
+     66.94,
      "The composition of air can change."
     ],
     [
-     62.41,
-     "Natural emissions add gases: a volcanic eruption releases ash, carbon dioxide,"
+     68.97,
+     "Natural emissions add gases: a volcanic eruption releases ash, carbon dioxide, water vapour and sulfur dioxide, and every living thing gives off carbon dioxide when it respires."
     ],
     [
-     67.35,
-     "water vapour and sulfur dioxide,"
-    ],
-    [
-     69.38,
-     "and every living thing gives off carbon dioxide when it respires."
-    ],
-    [
-     74.17,
+     83.59,
      "Pollution changes the air too."
     ],
     [
-     76.81,
-     "Burning fossil fuels in power plants,"
+     85.3,
+     "Burning fossil fuels in power plants, factories and vehicles releases pollutants such as sulfur dioxide, oxides of nitrogen and tiny particles called particulate matter, which can cause breathing problems."
     ],
     [
-     79.15,
-     "factories and vehicles releases pollutants such as sulfur dioxide,"
-    ],
-    [
-     83.33,
-     "oxides of nitrogen and tiny particles called particulate matter,"
-    ],
-    [
-     87.39,
-     "which can cause breathing problems."
-    ],
-    [
-     89.6,
+     97.97,
      "It also increases the carbon dioxide in the air."
     ],
     [
-     93.29,
-     "Since 1958, scientists have measured carbon dioxide in the air at Mauna Loa,"
+     105.5,
+     "Since 1958, scientists have measured carbon dioxide in the air at Mauna Loa, a mountain in Hawaii."
     ],
     [
-     98.78,
-     "a mountain in Hawaii."
-    ],
-    [
-     100.13,
+     111.83,
      "The unit is parts per million."
     ],
     [
-     102.72,
+     114.76,
      "In 1960 the level was about 317 parts per million."
     ],
     [
-     106.72,
+     119.11,
      "By 2024 it had risen to about 425."
     ],
     [
-     109.58,
-     "The line is getting steeper:"
+     126.11,
+     "The line is getting steeper: carbon dioxide is rising faster now than in the 1960s."
     ],
     [
-     112.14,
-     "carbon dioxide is rising faster now than in the 1960s."
-    ],
-    [
-     116.31,
+     132.57,
      "Pause and decide: what human activity is the main cause of this rise?"
     ],
     [
-     122.2,
-     "Scientists have been measuring carbon dioxide in the atmosphere for decades,"
+     141.53,
+     "Scientists have been measuring carbon dioxide in the atmosphere for decades, and the amount keeps rising."
     ],
     [
-     127.64,
-     "and the amount keeps rising."
+     147.82,
+     "Carbon dioxide traps heat, so more of it causes global warming and climate change."
     ],
     [
-     129.43,
-     "Carbon dioxide traps heat,"
-    ],
-    [
-     131.08,
-     "so more of it causes global warming and climate change."
-    ],
-    [
-     135.26,
+     153.73,
      "NASA has attached an instrument called OCO-3 to the International Space Station."
     ],
     [
-     141.06,
+     158.81,
      "It can measure carbon dioxide in the atmosphere 72 thousand times a day!"
     ],
     [
-     146.29,
+     164.38,
      "The data show that tropical forests absorb carbon dioxide for photosynthesis."
     ],
     [
-     151.88,
-     "But when forests are cut down and burnt, more carbon dioxide is released,"
+     168.96,
+     "But when forests are cut down and burnt, more carbon dioxide is released, and fewer trees are left to absorb it."
     ],
     [
-     156.48,
-     "and fewer trees are left to absorb it."
-    ],
-    [
-     158.88,
+     175.63,
      "Information like this helps us find solutions to climate change."
     ]
    ],
    "times": {
-    "s7u13v3k1": 42.39,
-    "s7u13v3k2": 59.29,
-    "s7u13v3k3": 73.99,
-    "s7u13v3k4": 93.09,
-    "s7u13v3k5": 116.09,
-    "s7u13v3k6": 121.89,
-    "s7u13v3k7": 158.69
+    "s7u13v3k1": 48.98,
+    "s7u13v3k2": 64.59,
+    "s7u13v3k3": 82.09,
+    "s7u13v3k4": 103.15,
+    "s7u13v3k5": 124.61,
+    "s7u13v3k6": 139.18,
+    "s7u13v3k7": 181.99
    },
    "chapters": [
     [
-     22.09,
-     "What makes up the air?"
+     22.13,
+     "What is air made of?"
     ],
     [
-     59.65,
-     "How the air changes"
+     66.69,
+     "Changing the air"
     ],
     [
-     93.29,
-     "Real data: carbon dioxide in the air (Mauna Loa)"
+     105.25,
+     "Real data: Mauna Loa"
     ],
     [
-     122.2,
-     "Monitoring carbon dioxide"
+     141.28,
+     "Watching the air from space"
     ]
    ],
    "rev": {
-    "s7u13v3k1": 22.091,
-    "s7u13v3k2": 22.091,
-    "s7u13v3k3": 59.651,
-    "s7u13v3k4": 59.651,
-    "s7u13v3k5": 93.291,
-    "s7u13v3k6": 93.291,
-    "s7u13v3k7": 122.201
+    "s7u13v3k1": 22.13,
+    "s7u13v3k2": 22.13,
+    "s7u13v3k3": 66.69,
+    "s7u13v3k4": 66.69,
+    "s7u13v3k5": 105.25,
+    "s7u13v3k6": 105.25,
+    "s7u13v3k7": 141.28
    },
    "up": true,
    "burned": true,
-   "reframed": true
+   "oldvoice": true
   },
   "13.4": {
    "src": "media/mv/sc7/13-4-2.mp4?v=8016084",
