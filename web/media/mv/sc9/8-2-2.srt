@@ -1,0 +1,87 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 9 Science.
+
+3
+00:00:02,650 --> 00:00:04,830
+Lesson 8.2: What is rate of reaction?
+
+4
+00:00:04,880 --> 00:00:10,990
+In this lesson, you will learn to describe ways to measure rate of reaction and interpret rate graphs.
+
+5
+00:00:11,040 --> 00:00:21,520
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,570 --> 00:00:25,800
+The rate of reaction is how fast or slowly a reaction happens.
+
+7
+00:00:25,850 --> 00:00:31,110
+Fireworks and airbags react in a split second; an airbag inflates in 30 milliseconds!
+
+8
+00:00:31,160 --> 00:00:33,290
+Rusting and food decaying are slow.
+
+9
+00:00:33,340 --> 00:00:37,040
+Some medicines must act fast, others slowly.
+
+10
+00:00:37,090 --> 00:00:44,550
+To measure the rate, collect the gas made in a gas syringe at regular times, or measure the mass lost as gas escapes.
+
+11
+00:00:44,600 --> 00:00:54,640
+On the graph, the steepest part is the fastest; when it's flat, the reaction has stopped.
+
+12
+00:00:54,690 --> 00:01:01,030
+Marble chips react with dilute hydrochloric acid, and the carbon dioxide is collected in a gas syringe.
+
+13
+00:01:01,080 --> 00:01:04,260
+The volume is read every 30 seconds.
+
+14
+00:01:04,310 --> 00:01:09,020
+In the first 30 seconds, 24 cubic centimetres of gas are collected.
+
+15
+00:01:09,070 --> 00:01:12,650
+In the next 30 seconds, only 16 more.
+
+16
+00:01:12,700 --> 00:01:22,970
+The curve gets less and less steep, and after 150 seconds it is flat at 58 cubic centimetres.
+
+17
+00:01:23,020 --> 00:01:34,140
+Pause and decide: what was the average rate in the first 30 seconds, and why does the curve level off?
+
+18
+00:01:34,190 --> 00:01:37,310
+Reactions happen when particles collide.
+
+19
+00:01:37,360 --> 00:01:45,950
+But only effective collisions make products: the particles must meet the right way round, like puzzle pieces, and with enough energy to break bonds.
+
+20
+00:01:46,000 --> 00:01:52,620
+This minimum energy is the activation energy.
+
+21
+00:01:52,670 --> 00:01:58,510
+Mix vinegar and baking soda and it fizzes fast at first, because there are many particles colliding.
+
+22
+00:01:58,560 --> 00:02:19,830
+As they're used up, there are fewer collisions, so the reaction slows, and stops when a reactant runs out.

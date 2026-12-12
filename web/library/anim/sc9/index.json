@@ -293,5 +293,65 @@
   "name": "nebula",
   "file": "sc9/nebula.svg",
   "parts": "parts clump (gas gathering: SHRINK), star (new star glow: SHOW)"
+ },
+ {
+  "name": "gas_syringe",
+  "file": "sc9/gas_syringe.svg",
+  "parts": "parts pl (plunger and gas: SLIDE out with PULL_OUT), fizz (bubbles in the flask)"
+ },
+ {
+  "name": "vol_curve",
+  "file": "sc9/vol_curve.svg",
+  "parts": "parts ln (gas volume curve: DRAW), p30 (24 cm³ at 30 s), top (flat at 58 cm³)"
+ },
+ {
+  "name": "collide2",
+  "file": "sc9/collide2.svg",
+  "parts": "parts ok (right way round, enough energy: new product), no (bounce apart), lo, ln (labels)"
+ },
+ {
+  "name": "tablets2",
+  "file": "sc9/tablets2.svg",
+  "parts": "parts f1 (a few bubbles: whole tablet), f2 (many bubbles: powder), t1 (62 s), t2 (24 s)"
+ },
+ {
+  "name": "ab_curves",
+  "file": "sc9/ab_curves.svg",
+  "parts": "parts a (line A: steep, levels off sooner: DRAW), b (line B: DRAW), la, lb"
+ },
+ {
+  "name": "temp_times",
+  "file": "sc9/temp_times.svg",
+  "parts": "parts b1–b4 (fizzing time at 10, 20, 40, 60 °C: GROWX), v1–v4"
+ },
+ {
+  "name": "cyl_key",
+  "file": "sc9/cyl_key.svg",
+  "parts": "parts key (lowered in: LOWER), w1 (water at 50), w2 (water risen to 60), v1, v2, ans"
+ },
+ {
+  "name": "stones_feathers",
+  "file": "sc9/stones_feathers.svg",
+  "parts": "parts s (box of stones: heavy), f (box of feathers: light)"
+ },
+ {
+  "name": "al_graph",
+  "file": "sc9/al_graph.svg",
+  "parts": "parts ln (straight line through zero: DRAW), p10 (10 cm³, 27 g), p20 (20 cm³, 54 g)"
+ },
+ {
+  "name": "dens_table",
+  "file": "sc9/dens_table.svg",
+  "parts": "parts b1–b6 (cork, ice, water, aluminium, iron, lead: GROWX), v1–v6, wl (water line)"
+ },
+ {
+  "name": "egg_beakers",
+  "file": "sc9/egg_beakers.svg",
+  "parts": "parts e1 (egg in tap water: SINK_EGG), e2 (egg in salty water: rises with RISE_EGG), ls (label)"
+ },
+ {
+  "name": "layers_jar",
+  "file": "sc9/layers_jar.svg",
+  "parts": "parts h (honey), w (water), o (oil), m (marble), i (ice), c (cork), with labels"
  }
 ]

@@ -724,3 +724,129 @@ def nebula():
 SHRINK = [{"transform": "scale(1)", "opacity": 1}, {"transform": "scale(.15)", "opacity": 0.2}]
 
 LIBRARY.update({"crater_drop": crater_drop, "theia": theia, "density_bars": density_bars, "nebula": nebula})
+
+
+# ================================================================ Unit 8: rate of reaction
+def gas_syringe():
+    """parts pl (plunger and gas: SLIDE out with PULL_OUT), fizz (bubbles in the flask)"""
+    out = (f'<path d="M80 120V160L40 300H240L200 160V120" fill="#EEF7FF" {SW3}/><path d="M50 270L230 270L240 300H40Z" fill="#DFF3FF"/>'
+           + "".join(f'<ellipse cx="{80 + k * 30}" cy="288" rx="12" ry="8" fill="#E8E2D6" {SW3}/>' for k in range(5))
+           + f'<g data-p="fizz">' + "".join(f'<circle cx="{90 + k * 22}" cy="{250 - (k % 3) * 20}" r="5" fill="#fff" {SW3}/>' for k in range(6)) + '</g>'
+           + f'<rect x="72" y="100" width="136" height="22" rx="4" fill="{BROWN}" {SW3}/><path d="M140 100V60H300" fill="none" stroke="{INK}" stroke-width="6"/>'
+           + f'<rect x="300" y="40" width="300" height="40" fill="#F4FAFD" {SW3}/>' + "".join(f'<path d="M{320 + k * 26} 40v10" stroke="{INK}" stroke-width="2"/>' for k in range(11))
+           + f'<g data-p="pl"><rect x="302" y="44" width="30" height="32" fill="#E9F2D8"/><rect x="332" y="42" width="8" height="36" fill="{GREY}"/><path d="M340 60H420" stroke="{GREY}" stroke-width="6"/></g>'
+           + f'{label(450, 120, "gas syringe", size=18)}{label(140, 330, "marble chips in acid", size=18)}')
+    return svg(640, 350, out)
+
+
+PULL_OUT = [{"transform": "translateX(0)"}, {"transform": "translateX(150px)"}]
+
+
+def vol_curve():
+    """parts ln (gas volume curve: DRAW), p30 (24 cm³ at 30 s), top (flat at 58 cm³)"""
+    pts = [(0, 0), (30, 24), (60, 40), (90, 50), (120, 56), (150, 58), (180, 58)]
+    return dtg(180, 60, 30, 10, "time (s)", "volume of gas (cm³)", [("ln", pts, BLUE)], marks=[("p30", 30, 24, "24"), ("top", 150, 58, "58")])
+
+
+def collide2():
+    """parts ok (right way round, enough energy: new product), no (bounce apart), lo, ln (labels)"""
+    A = lambda x, y, c: f'<circle cx="{x}" cy="{y}" r="26" fill="{c}" {SW3}/>'
+    ok = (A(90, 110, RED) + A(170, 110, BLUE) + f'<path d="M210 110H250" stroke="{INK}" stroke-width="4"/><path d="M246 100L262 110L246 120Z" fill="{INK}"/>'
+          + A(300, 110, RED) + A(336, 110, BLUE))
+    no = (A(420, 110, RED) + A(520, 110, BLUE) + f'<path d="M440 70L400 50M500 70L540 50" stroke="{GREY}" stroke-width="4"/>')
+    return svg(640, 240, f'<g data-p="ok">{ok}<g data-p="lo">{label(210, 190, "effective: they react", size=18, fill=GREEN)}</g></g>'
+                         f'<g data-p="no">{no}<g data-p="ln">{label(470, 190, "too gentle: they bounce", size=18, fill=RED)}</g></g>')
+
+
+def tablets2():
+    """parts f1 (a few bubbles: whole tablet), f2 (many bubbles: powder), t1 (62 s), t2 (24 s)"""
+    glass = lambda x: f'<path d="M{x} 80L{x + 20} 300H{x + 180}L{x + 200} 80" fill="#EEF7FF" {SW3}/>'
+    out = (glass(40) + glass(380) + f'<rect x="110" y="270" width="60" height="22" rx="10" fill="#FFF2B3" {SW3}/>'
+           + "".join(f'<circle cx="{420 + k * 13}" cy="{292 - (k % 2) * 5}" r="5" fill="#FFF2B3" {SW3}/>' for k in range(10))
+           + f'<g data-p="f1">' + "".join(f'<circle cx="{120 + k * 14}" cy="{240 - k * 30}" r="6" fill="#fff" {SW3}/>' for k in range(4)) + '</g>'
+           + f'<g data-p="f2">' + "".join(f'<circle cx="{410 + (k * 37) % 140}" cy="{260 - (k * 23) % 170}" r="6" fill="#fff" {SW3}/>' for k in range(16)) + '</g>'
+           + f'{label(140, 340, "whole", size=19)}{label(480, 340, "powder", size=19)}<g data-p="t1">{label(140, 60, "62 s", size=22, fill=BLUE)}</g><g data-p="t2">{label(480, 60, "24 s", size=22, fill=RED)}</g>')
+    return svg(640, 360, out)
+
+
+def ab_curves():
+    """parts a (line A: steep, levels off sooner: DRAW), b (line B: DRAW), la, lb"""
+    import math
+    A = [(t, 60 * (1 - math.exp(-t / 15))) for t in range(0, 121, 5)]
+    Bc = [(t, 60 * (1 - math.exp(-t / 40))) for t in range(0, 121, 5)]
+    g = dtg(120, 60, 20, 10, "time (s)", "volume of gas (cm³)", [("a", A, RED), ("b", Bc, BLUE)])
+    return g.replace("</svg>", f'<g data-p="la">{label(180, 62, "A", size=24, fill=RED)}</g><g data-p="lb">{label(340, 200, "B", size=24, fill=BLUE)}</g></svg>')
+
+
+def temp_times():
+    """parts b1–b4 (fizzing time at 10, 20, 40, 60 °C: GROWX), v1–v4"""
+    out = ""
+    for i, (t, s) in enumerate(((10, 95), (20, 62), (40, 32), (60, 18))):
+        y = 30 + i * 76; w = s * 4.6
+        out += (f'{label(110, y + 36, f"{t} °C", size=20, anchor="end")}<g data-p="b{i + 1}" data-o="0% 50%"><rect x="125" y="{y + 8}" width="{w}" height="42" rx="6" fill="{ORANGE}" {SW3}/></g>'
+                f'<g data-p="v{i + 1}">{label(137 + w, y + 37, f"{s} s", size=19, anchor="start")}</g>')
+    return svg(680, 340, out)
+
+
+# ================================================================ Unit 9: density
+def cyl_key():
+    """parts key (lowered in: LOWER), w1 (water at 50), w2 (water risen to 60), v1, v2, ans"""
+    out = (f'<path d="M200 40V330H320V40" fill="none" {SW}/>' + "".join(f'<path d="M200 {330 - k * 26}h14" stroke="{INK}" stroke-width="2"/>{label(192, 336 - k * 26, k * 10 if k % 2 == 0 else "", size=14, anchor="end")}' for k in range(1, 11))
+           + f'<g data-p="w1"><rect x="202" y="200" width="116" height="128" fill="#9DC3F2" opacity=".7"/></g><g data-p="w2"><rect x="202" y="174" width="116" height="154" fill="#9DC3F2" opacity=".7"/></g>'
+           + f'<g data-p="key"><path d="M260 20V240" stroke="{GREY}" stroke-width="2"/><circle cx="260" cy="252" r="14" fill="none" stroke="{ORANGE}" stroke-width="6"/><path d="M260 266V300M260 286h12M260 296h12" stroke="{ORANGE}" stroke-width="6"/></g>'
+           + f'<g data-p="v1">{label(340, 206, "50 cm³", size=20, fill=BLUE, anchor="start")}</g><g data-p="v2">{label(340, 180, "60 cm³", size=20, fill=RED, anchor="start")}</g>'
+           + f'<g data-p="ans">{label(340, 260, "60 − 50 = 10 cm³", size=20, fill=GREEN, anchor="start")}</g>')
+    return svg(620, 350, out)
+
+
+def stones_feathers():
+    """parts s (box of stones: heavy), f (box of feathers: light)"""
+    box = lambda x: f'<rect x="{x}" y="120" width="200" height="140" fill="#F3E3C3" {SW3}/>'
+    stones = box(60) + "".join(f'<ellipse cx="{90 + (k % 5) * 36}" cy="{150 + (k // 5) * 32}" rx="16" ry="12" fill="#9A9A9A" {SW3}/>' for k in range(15))
+    feathers = box(380) + "".join(f'<path d="M{410 + (k % 4) * 44} {170 + (k // 4) * 40}q20 -24 36 -6" fill="none" stroke="{GREY}" stroke-width="4"/>' for k in range(8))
+    return svg(640, 320, f'<g data-p="s">{stones}{label(160, 300, "stones: heavy", size=19)}</g><g data-p="f">{feathers}{label(480, 300, "feathers: light", size=19)}</g>')
+
+
+def al_graph():
+    """parts ln (straight line through zero: DRAW), p10 (10 cm³, 27 g), p20 (20 cm³, 54 g)"""
+    return dtg(50, 140, 10, 20, "volume (cm³)", "mass (g)", [("ln", [(0, 0), (50, 135)], BLUE)], marks=[("p10", 10, 27, "27 g"), ("p20", 20, 54, "54 g")])
+
+
+def dens_table():
+    """parts b1–b6 (cork, ice, water, aluminium, iron, lead: GROWX), v1–v6, wl (water line)"""
+    out = ""
+    for i, (n, d, c) in enumerate((("cork", 0.24, "#C8A26B"), ("ice", 0.92, "#CFEAF6"), ("water", 1.0, "#4A90E2"), ("aluminium", 2.7, "#C9CFD8"), ("iron", 7.9, "#8F99A8"), ("lead", 11.3, "#5C6670"))):
+        y = 20 + i * 52; w = d * 38
+        out += (f'{label(150, y + 30, n, size=19, anchor="end")}<g data-p="b{i + 1}" data-o="0% 50%"><rect x="165" y="{y + 8}" width="{w}" height="32" rx="5" fill="{c}" {SW3}/></g>'
+                f'<g data-p="v{i + 1}">{label(max(175 + w, 216), y + 32, f"{d:g}", size=18, anchor="start")}</g>')
+    out += f'<g data-p="wl"><path d="M{165 + 38} 10V330" stroke="{BLUE}" stroke-width="3" stroke-dasharray="7 6"/>{label(215, 345, "water: 1 g/cm³", size=16, fill=BLUE, anchor="start")}</g>'
+    return svg(640, 360, out)
+
+
+def egg_beakers():
+    """parts e1 (egg in tap water: SINK_EGG), e2 (egg in salty water: rises with RISE_EGG), ls (label)"""
+    bk = lambda x, fill: f'<path d="M{x} 60V320H{x + 220}V60" fill="none" {SW3}/><rect x="{x + 2}" y="100" width="216" height="218" fill="{fill}" opacity=".7"/>'
+    egg = lambda x, y: f'<ellipse cx="{x}" cy="{y}" rx="26" ry="34" fill="#F6E7C8" {SW3}/>'
+    out = (bk(40, "#CFEAF6") + bk(380, "#B7DDF0") + f'<g data-p="e1">{egg(150, 90)}</g><g data-p="e2">{egg(490, 240)}</g>'
+           + label(150, 350, "tap water", size=19) + f'<g data-p="ls">{label(490, 350, "very salty water", size=19)}</g>')
+    return svg(640, 370, out)
+
+
+SINK_EGG = [{"transform": "translateY(0)"}, {"transform": "translateY(190px)"}]
+RISE_EGG = [{"transform": "translateY(0)"}, {"transform": "translateY(-112px)"}]
+
+
+def layers_jar():
+    """parts h (honey), w (water), o (oil), m (marble), i (ice), c (cork), with labels"""
+    out = (f'<path d="M180 40V330H460V40" fill="none" {SW}/>'
+           f'<g data-p="h"><rect x="182" y="250" width="276" height="78" fill="#E0A526"/>{label(480, 296, "honey 1.4", size=17, anchor="start")}</g>'
+           f'<g data-p="w"><rect x="182" y="170" width="276" height="80" fill="#9DC3F2"/>{label(480, 216, "water 1.0", size=17, anchor="start")}</g>'
+           f'<g data-p="o"><rect x="182" y="100" width="276" height="70" fill="#F3E07A"/>{label(480, 140, "oil 0.92", size=17, anchor="start")}</g>'
+           f'<g data-p="m"><circle cx="240" cy="312" r="14" fill="#5BA7D9" {SW3}/>{label(100, 318, "marble", size=17)}</g>'
+           f'<g data-p="i"><rect x="300" y="152" width="34" height="30" rx="4" fill="#EAF6FB" {SW3}/>{label(100, 176, "ice", size=17)}</g>'
+           f'<g data-p="c"><rect x="380" y="82" width="40" height="22" rx="6" fill="#C8A26B" {SW3}/>{label(100, 96, "cork", size=17)}</g>')
+    return svg(640, 350, out)
+
+
+LIBRARY.update({"gas_syringe": gas_syringe, "vol_curve": vol_curve, "collide2": collide2, "tablets2": tablets2, "ab_curves": ab_curves, "temp_times": temp_times,
+                "cyl_key": cyl_key, "stones_feathers": stones_feathers, "al_graph": al_graph, "dens_table": dens_table, "egg_beakers": egg_beakers, "layers_jar": layers_jar})
