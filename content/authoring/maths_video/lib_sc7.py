@@ -1083,7 +1083,7 @@ def _bulb(x, y, part):
 def free_electrons():
     """parts e (the free electrons: ESLIDE to the right), ions"""
     ions = "".join(f'<circle cx="{60 + c * 80}" cy="{50 + r * 70}" r="22" fill="#C9CFD8" {SW3}/>{label(60 + c * 80, 58 + r * 70, "+", size=22)}' for r in range(4) for c in range(7))
-    e = "".join(f'<circle cx="{30 + (k * 53) % 560}" cy="{85 + (k * 37) % 210}" r="8" fill="{BLUE}"/>' for k in range(22))
+    e = "".join(f'<circle cx="{100 + ((k * 3) % 6) * 80 + (r % 2) * 20}" cy="{85 + r * 70}" r="8" fill="{BLUE}"/>' for r in range(3) for k in range(6))
     return svg(600, 310, f'<rect x="10" y="10" width="580" height="290" rx="14" fill="#F1F3F6" {SW3}/><g data-p="ions">{ions}</g><g data-p="e">{e}</g>')
 
 
@@ -1178,9 +1178,10 @@ def doorbell():
 
 def ammeters3():
     """parts a1–a3 (three ammeters, each with its 0.30 A reading: SHOW), cur (current path: FLOW)"""
-    out = (f'<path d="M80 80H560V300H80Z" fill="none" stroke="{INK}" stroke-width="5"/><path data-p="cur" d="M80 300V80H560V300H80" fill="none" stroke="none"/>'
+    # the wire stops at each ammeter, so no line runs under its letter
+    out = (f'<path d="M148 80H80V300H560V212M560 168V80H372M328 80H192" fill="none" stroke="{INK}" stroke-width="5"/><path data-p="cur" d="M80 300V80H560V300H80" fill="none" stroke="none"/>'
            + cell_sym(80, 190) + lamp(260, 80, "g1") + lamp(440, 80, "g2")
-           + "".join(f'<rect x="{x - 26}" y="{y - 26}" width="52" height="52" fill="#FFFDF6"/>' + _amm(x, y, p, "0.30 A", p == "a3") for p, x, y in (("a1", 170, 80), ("a2", 350, 80), ("a3", 560, 190))))
+           + "".join(_amm(x, y, p, "0.30 A", p == "a3") for p, x, y in (("a1", 170, 80), ("a2", 350, 80), ("a3", 560, 190))))
     return svg(640, 340, out)
 
 

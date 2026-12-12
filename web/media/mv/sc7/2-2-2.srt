@@ -1,0 +1,215 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:04,370
+Lesson 2.2: Measuring length.
+
+4
+00:00:04,420 --> 00:00:11,340
+In this lesson, you will learn to measure length with suitable instruments, convert units and avoid parallax error.
+
+5
+00:00:11,390 --> 00:00:21,910
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,960 --> 00:00:24,360
+Length is the distance between two points.
+
+7
+00:00:24,410 --> 00:00:26,460
+Height and diameter are lengths too.
+
+8
+00:00:26,510 --> 00:00:29,510
+The SI unit of length is the metre.
+
+9
+00:00:29,560 --> 00:00:32,630
+For very large or very small lengths we use prefixes.
+
+10
+00:00:32,680 --> 00:00:36,100
+Kilo means a thousand, so a kilometre is a thousand metres.
+
+11
+00:00:36,150 --> 00:00:41,280
+Milli means one thousandth, so a millimetre is a thousandth of a metre.
+
+12
+00:00:41,330 --> 00:00:44,330
+To change a big unit into a smaller one, we multiply.
+
+13
+00:00:44,380 --> 00:00:48,310
+To change a small unit into a bigger one, we divide.
+
+14
+00:00:48,360 --> 00:01:00,750
+So: one kilometre is 1000 metres, one metre is 100 centimetres, and one centimetre is 10 millimetres.
+
+15
+00:01:00,800 --> 00:01:02,790
+The instrument must match the job.
+
+16
+00:01:02,840 --> 00:01:11,340
+We use a metre rule for longer lengths, like a piece of wood, and a 30 centimetre rule for small objects like a book or a pen.
+
+17
+00:01:11,390 --> 00:01:15,070
+A soft tape measure wraps around curved things like your waist.
+
+18
+00:01:15,120 --> 00:01:19,140
+A hard tape measure is good for rooms and furniture.
+
+19
+00:01:19,190 --> 00:01:25,560
+Vernier calipers measure very small lengths, such as the width of a pin or the size of a bolt.
+
+20
+00:01:25,610 --> 00:01:40,870
+For big distances we use a measuring wheel for a sports field, an odometer for the distance a car travels, and a theodolite, which surveyors use to measure distances and angles.
+
+21
+00:01:40,920 --> 00:01:46,750
+To measure length with a rule, first line up one end of the object with the zero mark.
+
+22
+00:01:46,800 --> 00:01:55,050
+If you read the scale from an angle, from position A or C, you get the wrong reading: 19.8 or 20.2 centimetres.
+
+23
+00:01:55,100 --> 00:02:02,490
+Put your eye directly above the mark, at position B, and you read the correct value: 20.0 centimetres.
+
+24
+00:02:02,540 --> 00:02:05,830
+Reading from the wrong angle is called a parallax error.
+
+25
+00:02:05,880 --> 00:02:13,110
+Always look vertically down at the mark.
+
+26
+00:02:13,160 --> 00:02:17,460
+A single sheet of paper is too thin to measure with a ruler.
+
+27
+00:02:17,510 --> 00:02:20,660
+Predict: how could you find its thickness using a ruler?
+
+28
+00:02:20,710 --> 00:02:26,310
+Pause and think of a method.
+
+29
+00:02:26,360 --> 00:02:26,700
+Watch.
+
+30
+00:02:26,750 --> 00:02:31,800
+Instead of one sheet, we take one hundred identical sheets from the same book.
+
+31
+00:02:31,850 --> 00:02:35,990
+We press them together and measure the whole stack with a ruler.
+
+32
+00:02:36,040 --> 00:02:38,690
+It is 8 millimetres thick.
+
+33
+00:02:38,740 --> 00:02:45,690
+Now we divide: 8 millimetres divided by 100 gives 0.08 millimetres for one sheet.
+
+34
+00:02:45,740 --> 00:02:46,840
+Explain the method.
+
+35
+00:02:46,890 --> 00:02:54,190
+Measuring many sheets makes the length big enough to read on the ruler, and dividing shares it equally between the sheets.
+
+36
+00:02:54,240 --> 00:02:58,940
+Any small reading error is also divided by 100, so the answer is more accurate.
+
+37
+00:02:58,990 --> 00:03:06,190
+Pause and explain it in your own words.
+
+38
+00:03:06,240 --> 00:03:09,060
+How can you tell if a measurement is accurate?
+
+39
+00:03:09,110 --> 00:03:10,990
+First, ask if it is reasonable.
+
+40
+00:03:11,040 --> 00:03:13,170
+A paper clip 26.8 centimetres long?
+
+41
+00:03:13,220 --> 00:03:16,540
+That can't be right, so measure again.
+
+42
+00:03:16,590 --> 00:03:18,170
+Always repeat measurements.
+
+43
+00:03:18,220 --> 00:03:22,580
+Three measurements are enough if at least two of them are close together.
+
+44
+00:03:22,630 --> 00:03:25,160
+Close results are precise.
+
+45
+00:03:25,210 --> 00:03:30,640
+Leave out any obviously wrong result, called an outlier, and calculate the average.
+
+46
+00:03:30,690 --> 00:03:35,740
+For clip X, 3.2 plus 3.0, divided by 2, gives 3.1 centimetres.
+
+47
+00:03:35,790 --> 00:03:46,020
+If other people repeat the measurement and get the same results, our results are reliable.
+
+48
+00:03:46,070 --> 00:03:49,140
+Accuracy and precision are not the same.
+
+49
+00:03:49,190 --> 00:03:55,640
+Here, every dart is close to the centre and close together: high accuracy and high precision.
+
+50
+00:03:55,690 --> 00:04:01,670
+Here, the darts are close together but far from the centre: precise but not accurate.
+
+51
+00:04:01,720 --> 00:04:03,250
+These darts are spread out.
+
+52
+00:04:03,300 --> 00:04:09,930
+On the left they average near the centre, but on the right they are neither accurate nor precise.
+
+53
+00:04:09,980 --> 00:04:15,180
+Remember: accurate means close to the true value, and precise means close to one another.
+
+54
+00:04:15,230 --> 00:04:29,230
+Darts that land close together but away from the target are precise, but not accurate.
