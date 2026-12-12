@@ -284,7 +284,8 @@
     'stage7-unit11': { title: 'Bounces and twangs', file: 's7u11' },
     'stage7-unit12': { title: 'Build a circuit', file: 's7u12' },
     'stage7-unit13': { title: 'Fresh water from the sun', file: 's7u13' },
-    'stage7-unit14': { title: 'Making eclipses', file: 's7u14' }
+    'stage7-unit14': { title: 'Making eclipses', file: 's7u14' },
+    'stage8-unit01': { title: 'Testing foods for starch and sugar', file: 's8u01' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
