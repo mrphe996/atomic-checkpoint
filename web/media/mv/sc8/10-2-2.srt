@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:04,080
+Lesson 10.2: Reflection.
+
+4
+00:00:04,130 --> 00:00:12,480
+In this lesson, you will learn to describe reflection at a plane surface, use the law of reflection and describe images in a plane mirror.
+
+5
+00:00:12,530 --> 00:00:23,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,150 --> 00:00:28,320
+When light bounces off a surface, it's reflected, a bit like a ball bouncing off a wall.
+
+7
+00:00:28,370 --> 00:00:34,900
+The ray hitting the mirror is the incident ray, and the ray bouncing off is the reflected ray.
+
+8
+00:00:34,950 --> 00:00:39,190
+The normal is an imaginary line at right angles to the mirror.
+
+9
+00:00:39,240 --> 00:00:45,810
+The law of reflection says the angle of incidence equals the angle of reflection, both measured from the normal.
+
+10
+00:00:45,860 --> 00:00:51,360
+The incident ray, the reflected ray and the normal all lie in the same plane.
+
+11
+00:00:51,410 --> 00:01:04,820
+So if a ray hits a mirror at 35 degrees to the normal, it's reflected at 35 degrees.
+
+12
+00:01:04,870 --> 00:01:12,720
+Smooth, shiny surfaces like mirrors give specular reflection: all rays bounce the same way, making a sharp image.
+
+13
+00:01:12,770 --> 00:01:22,660
+Rough surfaces like paper scatter the rays in different directions: this is diffuse reflection.
+
+14
+00:01:22,710 --> 00:01:28,270
+When you look in a flat, or plane, mirror, light from you reflects off the mirror into your eyes.
+
+15
+00:01:28,320 --> 00:01:36,970
+Your brain traces the rays back in straight lines, so the image seems to be behind the mirror, even though no light comes from there.
+
+16
+00:01:37,020 --> 00:01:40,090
+So the image is virtual: it can't be caught on a screen.
+
+17
+00:01:40,140 --> 00:01:50,200
+It's upright, the same size as the object, and the same distance behind the mirror as the object is in front.
+
+18
+00:01:50,250 --> 00:01:56,520
+And it's laterally inverted: raise your right hand, and your image raises its left!
+
+19
+00:01:56,570 --> 00:02:03,570
+A student shines a ray box at a plane mirror and measures both angles from the normal with a protractor.
+
+20
+00:02:03,620 --> 00:02:07,760
+At 10 degrees the reflected ray is also at 10 degrees.
+
+21
+00:02:07,810 --> 00:02:13,650
+At 20 degrees she measures 21, and at 30 degrees she measures 29.
+
+22
+00:02:13,700 --> 00:02:19,770
+The points lie very close to a straight line through the origin, where the two angles are equal.
+
+23
+00:02:19,820 --> 00:02:41,030
+Pause and decide: do her results support the law of reflection, and why are some readings one degree out?

@@ -1,0 +1,51 @@
+1
+00:00:00,600 --> 00:00:01,630
+Welcome to Camday.
+
+2
+00:00:01,680 --> 00:00:02,600
+Stage 8 Science.
+
+3
+00:00:02,650 --> 00:00:04,940
+Lesson 10.4: Dispersion of white light.
+
+4
+00:00:04,990 --> 00:00:12,880
+In this lesson, you will learn to show that white light is made of many colours by dispersing it with a prism, and explain rainbows.
+
+5
+00:00:12,930 --> 00:00:23,390
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,440 --> 00:00:25,820
+White light is a mixture of all colours.
+
+7
+00:00:25,870 --> 00:00:33,170
+When it enters a glass prism, it slows down and bends.
+
+8
+00:00:33,220 --> 00:00:44,590
+But each colour travels at a slightly different speed, so each bends by a different amount: violet and blue bend most, red least.
+
+9
+00:00:44,640 --> 00:00:46,560
+The colours spread out into a spectrum.
+
+10
+00:00:46,610 --> 00:00:49,730
+This is called dispersion.
+
+11
+00:00:49,780 --> 00:00:51,310
+Rainbows form the same way.
+
+12
+00:00:51,360 --> 00:00:57,130
+Sunlight is refracted as it enters a raindrop, reflected off the back of the drop,
+
+13
+00:00:57,180 --> 00:01:23,190
+and refracted again as it leaves, splitting white light into a spectrum of colours.

@@ -1,0 +1,175 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,630
+Stage 8 Science.
+
+3
+00:00:02,680 --> 00:00:04,400
+Lesson 10.5: Coloured lights.
+
+4
+00:00:04,450 --> 00:00:12,820
+In this lesson, you will learn to explain the colours of objects, and how coloured light can be added, subtracted, absorbed and reflected.
+
+5
+00:00:12,870 --> 00:00:23,470
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,520 --> 00:00:28,050
+A white card, a red apple and a green leaf are lit with white light.
+
+7
+00:00:28,100 --> 00:00:31,740
+Then the room is darkened and only a red lamp is switched on.
+
+8
+00:00:31,790 --> 00:00:34,460
+Predict: what colour will each object appear?
+
+9
+00:00:34,510 --> 00:00:42,590
+Pause and decide.
+
+10
+00:00:42,640 --> 00:00:42,980
+Watch.
+
+11
+00:00:43,030 --> 00:00:47,180
+The white light is switched off and the red lamp is switched on.
+
+12
+00:00:47,230 --> 00:00:50,270
+The white card and the red apple both look red.
+
+13
+00:00:50,320 --> 00:00:53,690
+The green leaf looks completely dark.
+
+14
+00:00:53,740 --> 00:00:54,890
+Explain what you saw.
+
+15
+00:00:54,940 --> 00:00:56,660
+The only light arriving is red.
+
+16
+00:00:56,710 --> 00:01:00,090
+The white card reflects all colours, so it reflects the red.
+
+17
+00:01:00,140 --> 00:01:01,860
+The red apple reflects red too.
+
+18
+00:01:01,910 --> 00:01:08,000
+The green leaf reflects only green and absorbs red, so no light comes from it to your eye.
+
+19
+00:01:08,050 --> 00:01:11,910
+Pause and explain it in your own words.
+
+20
+00:01:11,960 --> 00:01:15,730
+A non-luminous object's colour depends on the light it reflects.
+
+21
+00:01:15,780 --> 00:01:19,610
+A red apple reflects red light and absorbs all the other colours.
+
+22
+00:01:19,660 --> 00:01:24,730
+White objects reflect all colours, and black objects absorb them all.
+
+23
+00:01:24,780 --> 00:01:27,430
+Colour also depends on the light shining on it.
+
+24
+00:01:27,480 --> 00:01:36,040
+Put a blue object under red light: it absorbs the red, and there's no blue light for it to reflect, so it looks black!
+
+25
+00:01:36,090 --> 00:01:40,020
+The three primary colours of light are red, green and blue.
+
+26
+00:01:40,070 --> 00:01:46,300
+Adding them together is additive colour mixing: red and green make yellow, and all three make white.
+
+27
+00:01:46,350 --> 00:01:54,170
+Every screen is made of tiny pixels that mix red, green and blue light.
+
+28
+00:01:54,220 --> 00:01:57,710
+Filters do the opposite: they absorb, or subtract, colours.
+
+29
+00:01:57,760 --> 00:02:18,520
+In subtractive colour mixing, the primary colours are cyan, magenta and yellow, used in printing and photography.
+
+30
+00:02:18,570 --> 00:02:20,190
+Now it is your turn to shine!
+
+31
+00:02:20,240 --> 00:02:24,820
+Pause the video after each question and try to answer it first.
+
+32
+00:02:24,870 --> 00:02:27,840
+Question 1: Is the Moon luminous or non-luminous?
+
+33
+00:02:27,890 --> 00:02:33,070
+Pause the video now.
+
+34
+00:02:33,120 --> 00:02:36,610
+Answer: Non-luminous, it reflects sunlight.
+
+35
+00:02:36,660 --> 00:02:39,930
+Question 2: A ray hits a mirror at 50° to the normal.
+
+36
+00:02:39,980 --> 00:02:41,940
+What is the angle of reflection?
+
+37
+00:02:41,990 --> 00:02:47,190
+Pause the video now.
+
+38
+00:02:47,240 --> 00:02:49,780
+Answer: 50°.
+
+39
+00:02:49,830 --> 00:02:52,760
+Question 3: Why does a pencil look bent in water?
+
+40
+00:02:52,810 --> 00:02:57,980
+Pause the video now.
+
+41
+00:02:58,030 --> 00:03:02,100
+Answer: Light refracts as it passes from water to air.
+
+42
+00:03:02,150 --> 00:03:05,880
+Question 4: What colour do red and green light make when mixed?
+
+43
+00:03:05,930 --> 00:03:11,080
+Pause the video now.
+
+44
+00:03:11,130 --> 00:03:18,390
+Answer: Yellow.

@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
+
+3
+00:00:02,660 --> 00:00:04,070
+Lesson 10.3: Refraction.
+
+4
+00:00:04,120 --> 00:00:12,510
+In this lesson, you will learn to describe refraction at air to glass and air to water boundaries in terms of the change in speed of light.
+
+5
+00:00:12,560 --> 00:00:23,100
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:23,150 --> 00:00:26,450
+When light passes from one material into another, it bends.
+
+7
+00:00:26,500 --> 00:00:27,920
+This is called refraction.
+
+8
+00:00:27,970 --> 00:00:33,450
+A ray entering a glass block bends once on the way in, and again on the way out.
+
+9
+00:00:33,500 --> 00:00:38,450
+Refraction happens because light travels at different speeds in different materials.
+
+10
+00:00:38,500 --> 00:00:41,900
+It's fastest in air, slower in water and slowest in glass.
+
+11
+00:00:41,950 --> 00:00:45,400
+We say glass has a higher optical density.
+
+12
+00:00:45,450 --> 00:00:48,380
+When light slows down, it bends towards the normal.
+
+13
+00:00:48,430 --> 00:00:57,410
+When it speeds up, it bends away.
+
+14
+00:00:57,460 --> 00:01:04,190
+Think of a go-kart driving at an angle onto grass: the wheel that hits the grass first slows down, and the kart turns.
+
+15
+00:01:04,240 --> 00:01:13,740
+If light hits the boundary straight on, along the normal, it doesn't bend at all.
+
+16
+00:01:13,790 --> 00:01:16,270
+A coin lies at the bottom of an empty cup.
+
+17
+00:01:16,320 --> 00:01:20,780
+You move your head back until the rim just hides the coin.
+
+18
+00:01:20,830 --> 00:01:24,120
+Predict: what will you see if water is poured gently into the cup?
+
+19
+00:01:24,170 --> 00:01:29,030
+Pause and decide.
+
+20
+00:01:29,080 --> 00:01:29,390
+Watch.
+
+21
+00:01:29,440 --> 00:01:34,290
+Your head stays still, and nothing changes while the cup is empty.
+
+22
+00:01:34,340 --> 00:01:40,170
+As the water is poured in, the coin comes back into view, although you have not moved.
+
+23
+00:01:40,220 --> 00:01:41,370
+Explain what you saw.
+
+24
+00:01:41,420 --> 00:01:44,180
+Light from the coin travels up through the water.
+
+25
+00:01:44,230 --> 00:01:52,000
+At the surface it passes from water into air, speeds up and bends away from the normal, over the rim and into your eye.
+
+26
+00:01:52,050 --> 00:01:57,550
+Your brain traces the ray back in a straight line, so the coin seems higher than it really is.
+
+27
+00:01:57,600 --> 00:01:58,670
+This is refraction.
+
+28
+00:01:58,720 --> 00:02:02,820
+Pause and explain it in your own words.
+
+29
+00:02:02,870 --> 00:02:04,160
+Refraction can fool us.
+
+30
+00:02:04,210 --> 00:02:09,090
+Light from underwater speeds up as it leaves the water, bending away from the normal.
+
+31
+00:02:09,140 --> 00:02:23,750
+So a pencil in water looks bent or broken, and a fish looks closer to the surface than it really is, which makes it hard to catch!
+
+32
+00:02:23,800 --> 00:02:25,250
+Refraction is also useful.
+
+33
+00:02:25,300 --> 00:02:34,260
+A camera lens is curved glass or plastic that bends light from each point of a scene so the rays meet on the sensor, forming a sharp image.
+
+34
+00:02:34,310 --> 00:02:48,390
+And stars twinkle because their light is refracted again and again by the changing air.
