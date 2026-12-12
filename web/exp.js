@@ -275,6 +275,7 @@
     'stage7-unit02': { title: 'Measuring a leaf and a stone', file: 's7u02' },
     'stage7-unit03': { title: 'Onion cells under the microscope', file: 's7u03' },
     'stage7-unit04': { title: 'Using a branching key', file: 's7u04' },
+    'stage7-unit05': { title: 'Mould on bread', file: 's7u05' },
     'stage7-unit06': { title: 'Heating ice to boiling', file: 's7u06' },
     'stage7-unit08': { title: 'Testing and neutralising', file: 's7u08' }
   };
