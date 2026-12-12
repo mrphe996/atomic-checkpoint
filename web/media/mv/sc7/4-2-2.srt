@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 7 Science.
+
+3
+00:00:02,660 --> 00:00:03,820
+Lesson 4.2: Viruses.
+
+4
+00:00:03,870 --> 00:00:10,110
+In this lesson, you will learn to discuss reasons why viruses can be thought of as living or non-living.
+
+5
+00:00:10,160 --> 00:00:20,670
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:20,720 --> 00:00:23,070
+What makes us catch a cold or chickenpox?
+
+7
+00:00:23,120 --> 00:00:23,950
+Often, a virus.
+
+8
+00:00:24,000 --> 00:00:29,990
+Viruses are much smaller than bacteria; we need very powerful microscopes to see them.
+
+9
+00:00:30,040 --> 00:00:34,840
+A virus particle is just genetic material, such as DNA, wrapped in a protein coat.
+
+10
+00:00:34,890 --> 00:00:36,790
+Some also have an outer envelope.
+
+11
+00:00:36,840 --> 00:00:43,970
+Different viruses attack plants, bacteria or animals.
+
+12
+00:00:44,020 --> 00:00:51,610
+A virus copies itself by invading a living cell, called a host cell, and releasing its genetic material inside.
+
+13
+00:00:51,660 --> 00:00:55,930
+The virus uses the host cell to make many copies of itself.
+
+14
+00:00:55,980 --> 00:01:05,790
+The new viruses burst out, often destroying the cell, and go on to infect other cells.
+
+15
+00:01:05,840 --> 00:01:07,130
+So, are viruses alive?
+
+16
+00:01:07,180 --> 00:01:09,830
+Scientists are still debating this question!
+
+17
+00:01:09,880 --> 00:01:14,560
+Let's test them against the characteristics of living things.
+
+18
+00:01:14,610 --> 00:01:16,310
+Viruses are not made of cells.
+
+19
+00:01:16,360 --> 00:01:19,170
+They have no mitochondria, so they don't respire.
+
+20
+00:01:19,220 --> 00:01:27,180
+They don't feed or excrete, and they can't move by themselves; they are carried by air or liquids, like when you sneeze.
+
+21
+00:01:27,230 --> 00:01:33,440
+But viruses do have genetic material, and they can make copies of themselves inside a suitable host cell.
+
+22
+00:01:33,490 --> 00:01:36,590
+Those are features of living things.
+
+23
+00:01:36,640 --> 00:01:43,910
+So virus particles are usually thought of as non-living.
+
+24
+00:01:43,960 --> 00:01:54,540
+But some scientists say that inside a host cell, the virus and the cell together form a living unit.
+
+25
+00:01:54,590 --> 00:01:57,940
+Viruses affect people, animals and plants every day.
+
+26
+00:01:57,990 --> 00:01:59,780
+Here are four real examples.
+
+27
+00:01:59,830 --> 00:02:02,260
+Most colds are caused by rhinoviruses.
+
+28
+00:02:02,310 --> 00:02:08,570
+They invade the cells lining your nose and throat, and make copies of themselves.
+
+29
+00:02:08,620 --> 00:02:15,230
+Vaccines train the body to recognise a virus, such as the measles virus, before it can make us ill.
+
+30
+00:02:15,280 --> 00:02:19,040
+Antibiotics kill bacteria, but they do not work against viruses.
+
+31
+00:02:19,090 --> 00:02:22,240
+Taking them for a cold does not help.
+
+32
+00:02:22,290 --> 00:02:23,760
+Plants catch viruses too.
+
+33
+00:02:23,810 --> 00:02:32,790
+The tobacco mosaic virus makes patchy, mottled leaves on tomato and pepper plants.
+
+34
+00:02:32,840 --> 00:02:48,790
+Pause and decide: why does a doctor not give antibiotics for a cold?
