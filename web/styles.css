@@ -2795,3 +2795,5 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 .xp-ice{transition:opacity .6s}
 .xp-shrink{animation:xpshrink 25s linear forwards;transform-box:fill-box;transform-origin:center}
 @keyframes xpshrink{to{transform:scale(.35)}}
+.xp-drip{animation:xpdrip 1.2s ease-in infinite}
+@keyframes xpdrip{to{transform:translateY(70px);opacity:0}}
