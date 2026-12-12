@@ -48,6 +48,19 @@
       if (rec.done && !api.demoing) passBox.append(H('div', { class: 'xp-done' }, H('b', {}, '✓ Experiment passed'), H('span', {}, def.missions.every(m => now[m.id]) ? ' You reached every goal. Start again to try for a better result, or go on to the Unit Test.' : ' You have passed this experiment before. Try it again any time.'), def.next ? H('a', { class: 'btn primary small', href: def.next }, 'Go to the Unit Test →') : null));
     }
     const cur = () => def.missions.find(m => !now[m.id]);
+    // finished: a celebration over the bench – praise, what they did, and the way on to the Unit Test
+    const PRAISE = ['Brilliant work, scientist!', 'You did it – what a scientist!', 'Fantastic experimenting!', 'Super job in the lab!'];
+    function cheer() {
+      sfx('xong-practice-lon'); const old = bench.querySelector('.xp-cheer'); if (old) old.remove();
+      const conf = H('div', { class: 'xp-confetti', 'aria-hidden': 'true' }, ...Array.from({ length: 36 }, (_, k) => H('i', { style: `left:${(k * 37) % 100}%;background:${['#F3BF69', '#3FAE49', '#2363AE', '#E2231A', '#8E6CC9'][k % 5]};animation-delay:${(k % 9) * .12}s;animation-duration:${1.8 + (k % 5) * .3}s` })));
+      const lines = (inst && inst.report ? inst.report() : []).map(t => H('li', {}, t));
+      const box = H('div', { class: 'xp-cheer', role: 'dialog', 'aria-label': 'Experiment complete' }, conf,
+        H('div', { class: 'xp-cheercard' }, H('div', { class: 'xp-badge', 'aria-hidden': 'true' }, '★'), H('h3', {}, PRAISE[Math.floor(Math.random() * PRAISE.length)]),
+          H('p', {}, 'You reached every goal and passed the experiment. You are ready for the Unit Test – go and show what you know!'),
+          lines.length ? H('ul', {}, lines) : null,
+          H('div', { class: 'xp-cheerbtns' }, def.next ? H('a', { class: 'btn primary', href: def.next }, 'Go to the Unit Test →') : null, H('button', { type: 'button', class: 'btn', onclick: () => box.remove() }, 'Look at my bench'))));
+      bench.append(box); bench.scrollIntoView({ block: 'center', behavior: 'smooth' }); const a = box.querySelector('a, button'); if (a) a.focus({ preventScroll: true });
+    }
     async function hint(asked) {
       const m = cur(); if (!m || !inst || !inst.hint || busyHint) return;
       const h = inst.hint(m.id); if (!h) return;
@@ -60,7 +73,7 @@
       done(id, note) {
         if (now[id]) return; now[id] = true; slips = 0;
         const m = def.missions.find(x => x.id === id); api.say('Goal reached: ' + m.t + '.' + (note ? ' ' + note : ''), 'ok');
-        if (!api.demoing) { rec.missions[id] = true; if (def.missions.every(x => now[x.id])) { rec.done = true; rec.at = Date.now(); sfx('xong-practice'); } else sfx('dung'); onSave(rec); }
+        if (!api.demoing) { rec.missions[id] = true; if (def.missions.every(x => now[x.id])) { rec.done = true; rec.at = Date.now(); setTimeout(cheer, 900); } else sfx('dung'); onSave(rec); }
         drawList();
       },
       is: id => !!now[id], side, rec, save: () => { if (!api.demoing) onSave(rec); }, rnd, shuffle, S, H, wait, tone, demoing: false, hand: null
@@ -350,7 +363,11 @@
         await say('Keep going, drop by drop, until it turns green. Then press "It is neutral". Gone too far? Add a drop of acid back, or start again.'); await cue(9, 5200);
         api.is = was;
       }
-      return { hint, demo };
+      // what the learner did, for the celebration at the end
+      const report = () => { const right = st.tubes.filter(t => t.liq != null && t.guess === typeOf(LIQ[t.liq][1])).length;
+        return [`You tested all 6 liquids and sorted them into acids, neutral and alkalis.`, `Your predictions: ${right} of 6 matched the result${right >= 4 ? ' – great thinking!' : ' – and you found out the rest by testing.'}`,
+          `You neutralised ${V} cm³ of acid with ${st.alk} drops of alkali${st.acid ? ` (and ${st.acid} drop${st.acid > 1 ? 's' : ''} of acid back)` : ' – no drops wasted!'}`]; };
+      return { hint, demo, report };
     }
   };
   function wrapText(t, n) { return t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []); }

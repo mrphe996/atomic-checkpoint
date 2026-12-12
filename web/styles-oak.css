@@ -2782,6 +2782,18 @@ body.exam-mode .tddock{display:none}
 .xp-filming .xp-head,.xp-filming .xp-pass,.xp-filming .xp-side{display:none}
 .xp-filming .xp-msg{font-size:22px;padding:12px 16px;background:var(--b-222222,#222222);color:#FFFFFF;text-align:center;min-height:86px;display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){.xp-spread,.xp-hand{transition:none}.xp-swirl,.xp-stream,.xp-blob,.xp-bubble{animation:none}.xp-stream{stroke-dashoffset:0}}
+.xp-bench{position:relative}
+.xp-cheer{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,30,50,.35);overflow:hidden;animation:xppop .3s ease-out}
+.xp-cheercard{position:relative;max-width:520px;margin:16px;background:var(--b-FFFFFF,#FFFFFF);border-radius:6px;padding:22px 24px;text-align:center;box-shadow:0 18px 40px rgba(20,30,50,.3);animation:xpbounce .6s cubic-bezier(.3,1.6,.5,1)}
+.xp-cheercard h3{margin:4px 0 6px;font-size:26px}.xp-cheercard p{margin:0 0 10px}
+.xp-cheercard ul{text-align:left;margin:0 0 14px;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.xp-badge{width:76px;height:76px;margin:-58px auto 0;border-radius:50%;background:var(--b-FFE555,#FFE555);color:#FFFFFF;font-size:46px;line-height:76px;box-shadow:0 0 0 6px var(--l-FFFFFF,#FFFFFF),0 0 0 9px var(--l-FFE555,#FFE555);animation:xpspin 1.2s ease-out}
+.xp-cheerbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.xp-confetti i{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:xpfall linear forwards}
+@keyframes xpfall{to{transform:translateY(720px) rotate(540deg);opacity:.7}}
+@keyframes xpbounce{from{transform:scale(.6);opacity:0}}
+@keyframes xpspin{from{transform:rotate(-180deg) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.xp-confetti{display:none}.xp-cheercard,.xp-badge,.xp-cheer{animation:none}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
