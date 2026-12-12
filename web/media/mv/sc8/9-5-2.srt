@@ -1,0 +1,155 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
+
+3
+00:00:02,660 --> 00:00:03,940
+Lesson 9.5: Diffusion.
+
+4
+00:00:03,990 --> 00:00:10,610
+In this lesson, you will learn to describe diffusion in liquids and gases and the factors that make it faster.
+
+5
+00:00:10,660 --> 00:00:21,180
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,230 --> 00:00:28,020
+One drop of food colouring is placed gently into a beaker of cold water and another into a beaker of hot water.
+
+7
+00:00:28,070 --> 00:00:29,200
+Nobody stirs them.
+
+8
+00:00:29,250 --> 00:00:33,040
+Predict: in which beaker will the colour spread out faster?
+
+9
+00:00:33,090 --> 00:00:38,200
+Pause and decide.
+
+10
+00:00:38,250 --> 00:00:38,560
+Watch.
+
+11
+00:00:38,610 --> 00:00:43,540
+After one minute the colour has started to spread in both beakers.
+
+12
+00:00:43,590 --> 00:00:51,700
+After five minutes the hot water is almost evenly coloured, but in the cold water the colour is still mostly in the middle.
+
+13
+00:00:51,750 --> 00:00:52,920
+Explain what you saw.
+
+14
+00:00:52,970 --> 00:01:00,450
+The colour spreads by diffusion: its particles move randomly and spread from where there are many of them to where there are few.
+
+15
+00:01:00,500 --> 00:01:06,980
+In hot water the particles have more energy and move faster, so diffusion happens more quickly.
+
+16
+00:01:07,030 --> 00:01:14,140
+Pause and explain it in your own words.
+
+17
+00:01:14,190 --> 00:01:19,740
+Spray perfume in one corner of a room, and soon you can smell it everywhere.
+
+18
+00:01:19,790 --> 00:01:28,080
+This is diffusion: particles of one substance spreading out through another, from an area of high concentration to an area of low concentration.
+
+19
+00:01:28,130 --> 00:01:32,500
+It happens on its own, because particles are always moving.
+
+20
+00:01:32,550 --> 00:01:38,530
+Diffusion happens in liquids and gases, where particles move freely and collide randomly.
+
+21
+00:01:38,580 --> 00:01:46,860
+Put a tea bag in water, and the tea particles slowly spread out until they're evenly mixed with the water particles.
+
+22
+00:01:46,910 --> 00:01:54,290
+Diffusion is faster when the particles are lighter, when the temperature is higher, and when there are bigger spaces between particles.
+
+23
+00:01:54,340 --> 00:02:04,310
+That's why it's much faster in gases than in liquids.
+
+24
+00:02:04,360 --> 00:02:18,330
+Remember, diffusion isn't the same as dissolving!
+
+25
+00:02:18,380 --> 00:02:20,030
+Now it is your turn to shine!
+
+26
+00:02:20,080 --> 00:02:24,730
+Pause the video after each question and try to answer it first.
+
+27
+00:02:24,780 --> 00:02:29,010
+Question 1: A box weighing 600 newtons rests on 2 square metres.
+
+28
+00:02:29,060 --> 00:02:30,880
+What pressure does it exert?
+
+29
+00:02:30,930 --> 00:02:36,210
+Pause the video now.
+
+30
+00:02:36,260 --> 00:02:39,300
+Answer: 300 newtons/m².
+
+31
+00:02:39,350 --> 00:02:43,890
+Question 2: Why does water spurt furthest from the lowest hole in a bottle?
+
+32
+00:02:43,940 --> 00:02:49,110
+Pause the video now.
+
+33
+00:02:49,160 --> 00:02:52,500
+Answer: Pressure increases with depth.
+
+34
+00:02:52,550 --> 00:02:57,340
+Question 3: What happens to gas pressure in a sealed container when it is heated?
+
+35
+00:02:57,390 --> 00:03:02,530
+Pause the video now.
+
+36
+00:03:02,580 --> 00:03:06,980
+Answer: It increases, particles move faster and collide more.
+
+37
+00:03:07,030 --> 00:03:11,170
+Question 4: Why does diffusion happen faster in gases than in liquids?
+
+38
+00:03:11,220 --> 00:03:16,360
+Pause the video now.
+
+39
+00:03:16,410 --> 00:03:25,830
+Answer: Gas particles move faster and have bigger spaces between them.
