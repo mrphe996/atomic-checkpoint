@@ -1,0 +1,195 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 7 Science.
+
+3
+00:00:02,670 --> 00:00:04,800
+Lesson 3.3: Cells with special jobs.
+
+4
+00:00:04,850 --> 00:00:10,630
+In this lesson, you will learn to relate the structures of specialised cells to their functions.
+
+5
+00:00:10,680 --> 00:00:21,230
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:21,280 --> 00:00:24,320
+A multicellular organism has different types of cells.
+
+7
+00:00:24,370 --> 00:00:27,410
+Their shapes and structures let them do specific jobs.
+
+8
+00:00:27,460 --> 00:00:30,020
+We say they are specialised.
+
+9
+00:00:30,070 --> 00:00:34,360
+A root hair cell has a long extension that pushes out into the soil.
+
+10
+00:00:34,410 --> 00:00:45,050
+This extension increases the surface area of the cell, so it can absorb water and mineral salts quickly.
+
+11
+00:00:45,100 --> 00:00:48,830
+A palisade cell is found near the upper surface of a leaf.
+
+12
+00:00:48,880 --> 00:00:52,290
+It is tall and column-shaped, with many chloroplasts.
+
+13
+00:00:52,340 --> 00:01:01,170
+This lets it absorb a lot of light energy for photosynthesis.
+
+14
+00:01:01,220 --> 00:01:06,900
+Water moves from the soil into a root hair cell, and then into its sap vacuole.
+
+15
+00:01:06,950 --> 00:01:10,420
+Predict: in which order does it pass through the parts of the cell?
+
+16
+00:01:10,470 --> 00:01:15,930
+Pause and put them in order.
+
+17
+00:01:15,980 --> 00:01:18,440
+First, water passes through the cell wall.
+
+18
+00:01:18,490 --> 00:01:21,940
+The wall is strong but lets water through.
+
+19
+00:01:21,990 --> 00:01:27,080
+Next it crosses the cell membrane, which controls what goes in and out.
+
+20
+00:01:27,130 --> 00:01:30,250
+Then it moves through the cytoplasm…
+
+21
+00:01:30,300 --> 00:01:32,220
+…and finally into the sap vacuole.
+
+22
+00:01:32,270 --> 00:01:37,050
+So the order is: cell wall, cell membrane, cytoplasm, sap vacuole.
+
+23
+00:01:37,100 --> 00:01:46,010
+Because the root hair is long and thin, it has a large surface touching the soil water, so lots of water can enter quickly.
+
+24
+00:01:46,060 --> 00:01:48,360
+Animals have specialised cells too.
+
+25
+00:01:48,410 --> 00:01:50,850
+Ciliated cells line our air passages.
+
+26
+00:01:50,900 --> 00:01:57,030
+Their cilia beat together to move mucus and trapped dust away from the lungs.
+
+27
+00:01:57,080 --> 00:02:00,110
+Red blood cells contain haemoglobin to carry oxygen.
+
+28
+00:02:00,160 --> 00:02:07,260
+They have no nucleus, and their dimpled disc shape gives a large surface area to take up oxygen quickly.
+
+29
+00:02:07,310 --> 00:02:10,400
+Nerve cells, or neurones, carry electrical impulses.
+
+30
+00:02:10,450 --> 00:02:15,760
+Branched endings receive messages and a long fibre carries them quickly.
+
+31
+00:02:15,810 --> 00:02:24,540
+Amazing fact: some nerve cells are as thin as a hair but up to a metre long!
+
+32
+00:02:24,590 --> 00:02:32,470
+When cells share out different jobs, we call it division of labour.
+
+33
+00:02:32,520 --> 00:02:35,110
+In a healthy airway, the cilia beat together.
+
+34
+00:02:35,160 --> 00:02:41,820
+They sweep sticky mucus, with trapped dust and bacteria, up to the throat, where it is swallowed.
+
+35
+00:02:41,870 --> 00:02:45,240
+Chemicals in cigarette smoke stop the cilia from beating.
+
+36
+00:02:45,290 --> 00:02:47,590
+Predict: what will happen to the mucus?
+
+37
+00:02:47,640 --> 00:02:52,660
+Pause and choose.
+
+38
+00:02:52,710 --> 00:02:56,420
+Watch: the cilia are still, so the mucus is not swept away.
+
+39
+00:02:56,470 --> 00:02:58,200
+It builds up in the airways.
+
+40
+00:02:58,250 --> 00:03:00,620
+Dust and bacteria stay in the airways.
+
+41
+00:03:00,670 --> 00:03:06,080
+That is why smokers often have a cough, and get more chest infections.
+
+42
+00:03:06,130 --> 00:03:14,140
+Pause and explain this using the words cilia and mucus.
+
+43
+00:03:14,190 --> 00:03:17,030
+Some athletes train high in the mountains.
+
+44
+00:03:17,080 --> 00:03:17,300
+Why?
+
+45
+00:03:17,350 --> 00:03:19,230
+High up, the air is thinner.
+
+46
+00:03:19,280 --> 00:03:23,320
+Each breath brings in fewer oxygen particles.
+
+47
+00:03:23,370 --> 00:03:26,650
+After a few weeks, the body makes more red blood cells.
+
+48
+00:03:26,700 --> 00:03:33,100
+More red blood cells means more haemoglobin, so more oxygen can be carried to the muscles.
+
+49
+00:03:33,150 --> 00:03:41,990
+This is a real example of structure linked to function.
