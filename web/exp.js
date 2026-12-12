@@ -174,9 +174,20 @@
 
   /* ---------------------------------------------------------------- the lab kit: parts many experiments share */
   // goggles on a scientist: mission 'safe' in labs with chemicals or flames. → { safe(), hint, demo(a) }
+  // the scientist's lab coat (local coords: x 2–138, y 128–270), with the Camday logo on the chest
+  function coat() {
+    const L = { fill: '#EEF2F6', stroke: '#2F3B57', 'stroke-width': 2, 'stroke-linejoin': 'round' };
+    return [S('path', { d: 'M2 270v-102q0 -40 68 -40t68 40v102z', fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }),
+      S('path', { d: 'M56 131l14 30l14 -30z', fill: '#BFE3F7', stroke: '#2F3B57', 'stroke-width': 2 }),
+      S('path', { d: 'M52 133l18 40l-16 6z', ...L }), S('path', { d: 'M88 133l-18 40l16 6z', ...L }),
+      S('path', { d: 'M70 173v97M16 180v90M124 180v90', fill: 'none', stroke: '#C9D3E0', 'stroke-width': 2 }),
+      ...[208, 234, 258].map(y => S('circle', { cx: 76, cy: y, r: 3, fill: '#9AA6B8' })),
+      S('path', { d: 'M26 228h28v20h-28z', fill: 'none', stroke: '#9AA6B8', 'stroke-width': 2 }),
+      S('image', { href: EXP_BASE + 'camday_logo.svg', x: 80, y: 184, width: 52, height: 12.2, 'aria-label': 'Camday' })];
+  }
   function safety(svg, K, api, x = 20, y = 250) {
     const add = (...n) => (svg.append(...n), n[0]);
-    const sci = add(S('g', { transform: `translate(${x} ${y})` }, S('path', { d: 'M20 270v-110q0 -30 50 -30t50 30v110z', fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }),
+    const sci = add(S('g', { transform: `translate(${x} ${y})` }, ...coat(),
       S('circle', { cx: 70, cy: 70, r: 46, fill: '#F2C9A0', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M26 58q10 -44 54 -40q30 4 36 30q-30 -10 -60 6z', fill: '#3B2A20' }),
       S('circle', { cx: 54, cy: 74, r: 4, fill: '#2F3B57' }), S('circle', { cx: 86, cy: 74, r: 4, fill: '#2F3B57' }), S('path', { class: 'xp-mouth', d: 'M58 96q12 6 24 0', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3, 'stroke-linecap': 'round' })));
     const gogG = add(S('g', {}, S('path', { d: 'M0 14q0 -14 20 -14h46q20 0 20 14v8q0 14 -18 14h-10q-8 0 -12 -8q-4 8 -12 8h-16q-18 0 -18 -14z', fill: '#BFE3F7', 'fill-opacity': .85, stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M0 16h-10M86 16h10', stroke: '#2F3B57', 'stroke-width': 4 })));
@@ -295,5 +306,5 @@
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
     const sc = document.createElement('script');
     sc.src = (EXP_BASE || '') + 'exp/' + META[id].file + '.js?v=' + (window.CAMDAY_BUILD || ''); sc.onload = () => res(REG[id] || null); sc.onerror = () => { delete loading[id]; rej(new Error('experiment did not load')); }; document.head.append(sc); }));
-  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace } };
+  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace } };
 })();

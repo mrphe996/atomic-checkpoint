@@ -30,7 +30,7 @@
         add(S('rect', { x: 0, y: 0, width: 960, height: 600, fill: '#F4F8FD' }), S('rect', { x: 0, y: 528, width: 960, height: 72, fill: '#D8C3A5' }), S('rect', { x: 0, y: 520, width: 960, height: 10, fill: '#B89A74' }));
         add(S('rect', { x: 170, y: 172, width: 610, height: 10, rx: 3, fill: '#B89A74' }));   // shelf
         // ---- the scientist
-        const sci = add(S('g', { transform: 'translate(20 250)' }, S('path', { d: 'M20 270v-110q0 -30 50 -30t50 30v110z', fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }),
+        const sci = add(S('g', { transform: 'translate(20 250)' }, ...CamExp.kit.coat(),
           S('circle', { cx: 70, cy: 70, r: 46, fill: '#F2C9A0', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M26 58q10 -44 54 -40q30 4 36 30q-30 -10 -60 6z', fill: '#3B2A20' }),
           S('circle', { cx: 54, cy: 74, r: 4, fill: '#2F3B57' }), S('circle', { cx: 86, cy: 74, r: 4, fill: '#2F3B57' }), S('path', { class: 'xp-mouth', d: 'M58 96q12 6 24 0', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3, 'stroke-linecap': 'round' })));
         const gogG = add(S('g', {}, S('path', { d: 'M0 14q0 -14 20 -14h46q20 0 20 14v8q0 14 -18 14h-10q-8 0 -12 -8q-4 8 -12 8h-16q-18 0 -18 -14z', fill: '#BFE3F7', 'fill-opacity': .85, stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M0 16h-10M86 16h10', stroke: '#2F3B57', 'stroke-width': 4 })));
