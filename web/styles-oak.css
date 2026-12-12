@@ -2807,6 +2807,8 @@ body.exam-mode .tddock{display:none}
 .xp-ice{transition:opacity .6s}
 .xp-shrink{animation:xpshrink 25s linear forwards;transform-box:fill-box;transform-origin:center}
 @keyframes xpshrink{to{transform:scale(.35)}}
+.xp-drip{animation:xpdrip 1.2s ease-in infinite}
+@keyframes xpdrip{to{transform:translateY(70px);opacity:0}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

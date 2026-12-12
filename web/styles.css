@@ -2806,3 +2806,5 @@ body.exam-mode .tddock{display:none}
 .xp-ice{transition:opacity .6s}
 .xp-shrink{animation:xpshrink 25s linear forwards;transform-box:fill-box;transform-origin:center}
 @keyframes xpshrink{to{transform:scale(.35)}}
+.xp-drip{animation:xpdrip 1.2s ease-in infinite}
+@keyframes xpdrip{to{transform:translateY(70px);opacity:0}}
