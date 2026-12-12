@@ -2799,3 +2799,5 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 @keyframes xpdrip{to{transform:translateY(70px);opacity:0}}
 .xp-jog{animation:xpjog .35s ease-in-out infinite alternate}
 @keyframes xpjog{to{transform:translateY(-14px)}}
+.xp-orbit{animation:xporbit 40s linear infinite}
+@keyframes xporbit{to{transform:rotate(360deg)}}
