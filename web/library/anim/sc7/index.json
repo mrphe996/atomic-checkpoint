@@ -53,5 +53,430 @@
   "name": "eclipse",
   "file": "sc7/eclipse.svg",
   "parts": "parts moon (moon ball moving into line: SLIDE_IN), um (umbra), pen (penumbra)"
+ },
+ {
+  "name": "phenomena",
+  "file": "sc7/phenomena.svg",
+  "parts": "parts f1 (lamp and switch), f2 (ship), f3 (bread), f4 (chick), f5 (night) — five things science explains"
+ },
+ {
+  "name": "sci_areas",
+  "file": "sc7/sci_areas.svg",
+  "parts": "parts a1 physics, a2 chemistry, a3 biology, a4 astronomy, a5 meteorology"
+ },
+ {
+  "name": "hazards",
+  "file": "sc7/hazards.svg",
+  "parts": "parts h1 acutely toxic, h2 moderate hazard, h3 flammable, h4 corrosive, h5 environment, h6 health hazard"
+ },
+ {
+  "name": "apparatus",
+  "file": "sc7/apparatus.svg",
+  "parts": "parts p1 test tube, p2 measuring cylinder, p3 beaker, p4 conical flask, p5 Bunsen burner"
+ },
+ {
+  "name": "lab_risks",
+  "file": "sc7/lab_risks.svg",
+  "parts": "parts r1 Mai (loose hair near a flame), r2 Kim (juice at the bench), r3 Bao (test tube aimed at a friend), r4 Lan (bottle with no label); fix1–fix4 (green ticks)"
+ },
+ {
+  "name": "cubit",
+  "file": "sc7/cubit.svg",
+  "parts": "parts arm (elbow to fingertip), cb (the cubit arrow), a2 (a shorter arm: not standard)"
+ },
+ {
+  "name": "parallax",
+  "file": "sc7/parallax.svg",
+  "parts": "parts eA, eB, eC (eyes at three positions), lA, lB, lC (sight lines), rA, rB, rC (the readings)"
+ },
+ {
+  "name": "paper_stack",
+  "file": "sc7/paper_stack.svg",
+  "parts": "parts one (a single sheet), stack (100 sheets), ru (the ruler), mm (8 mm label), each (÷ 100 label)"
+ },
+ {
+  "name": "darts",
+  "file": "sc7/darts.svg",
+  "parts": "parts d1–d4 (four boards: accurate and precise · precise only · accurate on average · neither)"
+ },
+ {
+  "name": "tile_grid",
+  "file": "sc7/tile_grid.svg",
+  "parts": "parts g (10 × 10 grid of 1 cm² tiles), rect (a 12 × 7 tile), bh (base and height labels)"
+ },
+ {
+  "name": "leaf_grid",
+  "file": "sc7/leaf_grid.svg",
+  "parts": "parts full (whole squares, green), half (more than half covered, yellow), small (less than half: ignored, grey)"
+ },
+ {
+  "name": "meniscus",
+  "file": "sc7/meniscus.svg",
+  "parts": "parts eHi, eLo (eyes too high and too low), eOk (eye level), m (the meniscus label and arrow)"
+ },
+ {
+  "name": "displacement",
+  "file": "sc7/displacement.svg",
+  "parts": "parts st (stone on a string: LOWER), w1 (water at 38), w2 (water risen to 49), v1, v2 (readings), ans (49 − 38 = 11 cm³)"
+ },
+ {
+  "name": "tare",
+  "file": "sc7/tare.svg",
+  "parts": "parts bk (empty beaker), r0 (0 g), r80 (80 g with the beaker... shown as the beaker reading), btn (tare pressed), salt (powder), r25 (25 g)"
+ },
+ {
+  "name": "ice_balance",
+  "file": "sc7/ice_balance.svg",
+  "parts": "parts ice (cubes: MELT), water (meltwater: GROW), r (150 g reading, unchanged), clock"
+ },
+ {
+  "name": "ruler_drop",
+  "file": "sc7/ruler_drop.svg",
+  "parts": "parts ru (the ruler: DROP_SHORT), hand, trials (bar chart of five trials), out3 (outlier ring)"
+ },
+ {
+  "name": "size_bars",
+  "file": "sc7/size_bars.svg",
+  "parts": "parts s1–s6 (pin point, grain of salt, hair, cheek cell, red blood cell, bacterium: GROWX), v1–v6 (sizes), eye (the microscope note)"
+ },
+ {
+  "name": "microscope",
+  "file": "sc7/microscope.svg",
+  "parts": "parts l1–l7 (labels: eyepiece, objective, stage and clips, focus wheels, light, arm, base), glow (light beam)"
+ },
+ {
+  "name": "plant_cell",
+  "file": "sc7/plant_cell.svg",
+  "parts": "parts nuc, mem, mit, wall, chl, vac (cell parts) + labels Lnuc, Lcyt, Lmem, Lmit, Lwall, Lchl, Lvac"
+ },
+ {
+  "name": "animal_cell",
+  "file": "sc7/animal_cell.svg",
+  "parts": "parts nuc, mem, mit (+ labels Lnuc, Lcyt, Lmem, Lmit)"
+ },
+ {
+  "name": "stain",
+  "file": "sc7/stain.svg",
+  "parts": "parts pale (cheek cells almost colourless), drop (a blue drop: DROP), blue (stained cells), lens (the microscope view circle)"
+ },
+ {
+  "name": "leaf_onion",
+  "file": "sc7/leaf_onion.svg",
+  "parts": "parts leaf (a leaf cell packed with chloroplasts), onion (an onion bulb cell with none), l1, l2"
+ },
+ {
+  "name": "root_hair",
+  "file": "sc7/root_hair.svg",
+  "parts": "parts cell (the root hair cell), w1–w4 (water path: wall, membrane, cytoplasm, vacuole), soil"
+ },
+ {
+  "name": "palisade",
+  "file": "sc7/palisade.svg",
+  "parts": "parts cells (tall palisade cells packed with chloroplasts), light (light rays from above: DROP)"
+ },
+ {
+  "name": "cilia",
+  "file": "sc7/cilia.svg",
+  "parts": "parts hair (beating cilia: SWING), mucus (a sticky layer: SLIDE_X when cilia beat), dust (trapped dust and bacteria), still (the label for stopped cilia)"
+ },
+ {
+  "name": "neurone",
+  "file": "sc7/neurone.svg",
+  "parts": "parts body, axon (DRAW), pulse (an impulse running along: FLOW)"
+ },
+ {
+  "name": "leaf_section",
+  "file": "sc7/leaf_section.svg",
+  "parts": "parts e1 (upper epidermis), pal (palisade), sp (spongy layer), e2 (lower epidermis with a pore), l1–l4 (labels), sun (light from above)"
+ },
+ {
+  "name": "org_levels",
+  "file": "sc7/org_levels.svg",
+  "parts": "parts k1–k5 (cell, tissue, organ, organ system, organism), a1–a4 (arrows)"
+ },
+ {
+  "name": "mrs_gren",
+  "file": "sc7/mrs_gren.svg",
+  "parts": "parts g1–g7 (Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition)"
+ },
+ {
+  "name": "yeast_balloons",
+  "file": "sc7/yeast_balloons.svg",
+  "parts": "parts bA (balloon A: inflates, data-o at its neck), bB (balloon B), fizz (bubbles in A), lA, lB (labels), th (35 °C)"
+ },
+ {
+  "name": "virus",
+  "file": "sc7/virus.svg",
+  "parts": "parts v (a virus particle: DNA in a protein coat), host (a host cell), inj (the virus on the cell), copies (new viruses), burst (cell bursting), lab1, lab2"
+ },
+ {
+  "name": "species_bars",
+  "file": "sc7/species_bars.svg",
+  "parts": "parts b1–b3 (insects, plants, mammals: GROWX), v1–v3"
+ },
+ {
+  "name": "barcode",
+  "file": "sc7/barcode.svg",
+  "parts": "parts b1, b2 (two DNA barcodes: DRAW), same (bands that match)"
+ },
+ {
+  "name": "insect_key",
+  "file": "sc7/insect_key.svg",
+  "parts": ""
+ },
+ {
+  "name": "animal_key",
+  "file": "sc7/animal_key.svg",
+  "parts": ""
+ },
+ {
+  "name": "plant_groups",
+  "file": "sc7/plant_groups.svg",
+  "parts": ""
+ },
+ {
+  "name": "animal_groups",
+  "file": "sc7/animal_groups.svg",
+  "parts": ""
+ },
+ {
+  "name": "bread_mould",
+  "file": "sc7/bread_mould.svg",
+  "parts": "parts mA, mB, mC (mould: A lots, B a little, C none), tA, tB, tC (conditions), d5 (5 days)"
+ },
+ {
+  "name": "decomp_cycle",
+  "file": "sc7/decomp_cycle.svg",
+  "parts": "parts p1 (living plant), p2 (dead leaves fall), p3 (microorganisms feed: decomposition), p4 (mineral salts back to the roots), arrows r1–r4"
+ },
+ {
+  "name": "leaf_mass",
+  "file": "sc7/leaf_mass.svg",
+  "parts": "parts b0, b1, b3, b9 (bars: 100%, 80%, 55%, 30% of the mass left: GROW), v0…v9"
+ },
+ {
+  "name": "leaf_io",
+  "file": "sc7/leaf_io.svg",
+  "parts": "parts sun (light), co2, h2o (in), o2 (out), glu (glucose made), chl (chloroplast label)"
+ },
+ {
+  "name": "food_web",
+  "file": "sc7/food_web.svg",
+  "parts": "parts grass, gh (grasshoppers), rab (rabbits), mou (mice), frog, eagle; arrows e1–e7; gone (a cross over the frogs); up (grasshoppers ↑)"
+ },
+ {
+  "name": "ocean_chain",
+  "file": "sc7/ocean_chain.svg",
+  "parts": ""
+ },
+ {
+  "name": "litmus",
+  "file": "sc7/litmus.svg",
+  "parts": "parts blue (blue strip), red (red strip), bAcid (blue strip turns red in acid), rAlk (red strip turns blue in alkali), la, lb"
+ },
+ {
+  "name": "ph_scale",
+  "file": "sc7/ph_scale.svg",
+  "parts": "parts s (the 0–14 strip), n (neutral marker), acid, alk (side labels), m1–m6 (markers: battery acid 0, lemon 2, water 7, baking soda 9, soap 10, drain cleaner 14)"
+ },
+ {
+  "name": "cabbage_cups",
+  "file": "sc7/cabbage_cups.svg",
+  "parts": "parts j1–j3 (cabbage juice added: purple), c1 red (lemon), c2 purple (water), c3 green (baking soda), l1–l3"
+ },
+ {
+  "name": "ph_bars",
+  "file": "sc7/ph_bars.svg",
+  "parts": "parts b1–b7 (pH of lemon 2, vinegar 3, milk 6.5, water 7, baking soda 9, soap 10, ammonia 11: GROW), seven (the pH 7 line)"
+ },
+ {
+  "name": "ph_curve",
+  "file": "sc7/ph_curve.svg",
+  "parts": "parts ln (the curve: DRAW), jump (the steep part near 20 cm³), at20 (the 20 cm³ reading)"
+ },
+ {
+  "name": "c_o2",
+  "file": "sc7/c_o2.svg",
+  "parts": "parts c (carbon atom), o2 (oxygen molecule), heat (flame), split (separate O atoms), co2 (carbon dioxide molecule), arr"
+ },
+ {
+  "name": "sealed_flask",
+  "file": "sc7/sealed_flask.svg",
+  "parts": "parts bal (balloon of baking soda, flat), up (balloon filled with gas), drop (powder falling), fizz, r (152.4 g)"
+ },
+ {
+  "name": "water_atoms",
+  "file": "sc7/water_atoms.svg",
+  "parts": "parts h1, h2 (two hydrogen molecules), o (oxygen molecule), arr, w1, w2 (two water molecules), n1, n2 (atom counts)"
+ },
+ {
+  "name": "mass_curve",
+  "file": "sc7/mass_curve.svg",
+  "parts": "parts ln (falling mass curve: DRAW), lost (1.3 g lost), gas (escaping gas)"
+ },
+ {
+  "name": "rust_bars",
+  "file": "sc7/rust_bars.svg",
+  "parts": "parts b1–b4 (bare 30 mg, oiled, painted, galvanised: GROW)"
+ },
+ {
+  "name": "heat_carbonate",
+  "file": "sc7/heat_carbonate.svg",
+  "parts": "parts green (green powder), black (black copper oxide), b (bubbles to limewater: FLOW path), milky, flame"
+ },
+ {
+  "name": "splint",
+  "file": "sc7/splint.svg",
+  "parts": "parts glow (glowing tip), fire (relit flame), tube"
+ },
+ {
+  "name": "friction_block",
+  "file": "sc7/friction_block.svg",
+  "parts": "parts s1–s3 (glass, wood, sandpaper rows), m1–m3 (force meter readings)"
+ },
+ {
+  "name": "force_pairs",
+  "file": "sc7/force_pairs.svg",
+  "parts": "parts t, d, l, g: four force arrows on a box (thrust right, drag left, lift up, gravity down)"
+ },
+ {
+  "name": "spring_meter",
+  "file": "sc7/spring_meter.svg",
+  "parts": "parts sp (the spring: stretch), apple, ptr (pointer), r (1 N)"
+ },
+ {
+  "name": "moon_orbit",
+  "file": "sc7/moon_orbit.svg",
+  "parts": "parts moon (on its orbit: SPIN around the Earth), path, side (sideways speed arrow), pull (gravity arrow)"
+ },
+ {
+  "name": "weight_bars",
+  "file": "sc7/weight_bars.svg",
+  "parts": "parts b1–b4 (Moon 16 N, Mars 37 N, Earth 98 N, Jupiter 231 N: GROWX), v1–v4, mass (10 kg everywhere)"
+ },
+ {
+  "name": "skydiver",
+  "file": "sc7/skydiver.svg",
+  "parts": "parts chute (parachute: SHOW), g (gravity arrow), air (air resistance arrow: small), air2 (big)"
+ },
+ {
+  "name": "paper_drop",
+  "file": "sc7/paper_drop.svg",
+  "parts": "parts flat (flat sheet: DROP_SLOW), ball (crumpled ball: DROP_FAST), floor"
+ },
+ {
+  "name": "stores",
+  "file": "sc7/stores.svg",
+  "parts": "parts e1–e6: kinetic (truck), gravitational (book on a shelf), chemical (battery), elastic (trampoline), nuclear (nucleus), thermal (geyser)"
+ },
+ {
+  "name": "food_kj",
+  "file": "sc7/food_kj.svg",
+  "parts": "parts b1–b3 (apple 327, rice 536, chocolate bar 1000 kJ: GROWX), v1–v3"
+ },
+ {
+  "name": "bounce_graph",
+  "file": "sc7/bounce_graph.svg",
+  "parts": "parts ln (bounce = 70% of drop: DRAW), p (prediction at 250 cm)"
+ },
+ {
+  "name": "ball_bounce",
+  "file": "sc7/ball_bounce.svg",
+  "parts": "parts ball (BOUNCE: falls 1 m, rises to 70 cm), top (1 m line), back (70 cm line), sh (heat and sound at the floor)"
+ },
+ {
+  "name": "transfers",
+  "file": "sc7/transfers.svg",
+  "parts": "parts t1–t4: mechanical (lifting a box), electrical (fan), heating (pan on a flame), waves (Sun to a leaf)"
+ },
+ {
+  "name": "rocket_flow",
+  "file": "sc7/rocket_flow.svg",
+  "parts": "parts s1 (chemical: fuel), a1, s2 (kinetic), a2, s3 (gravitational), w (wasted: heat, light, sound)"
+ },
+ {
+  "name": "lamp_eff",
+  "file": "sc7/lamp_eff.svg",
+  "parts": "parts l1–l3 (tungsten, fluorescent, LED: light vs heat stacked bars: GROWX), v1–v3"
+ },
+ {
+  "name": "lamp_watts",
+  "file": "sc7/lamp_watts.svg",
+  "parts": "parts b1–b4 (tungsten 60 W, halogen 42 W, CFL 14 W, LED 9 W: GROWX), v1–v4, same (same light from each)"
+ },
+ {
+  "name": "echo_bat",
+  "file": "sc7/echo_bat.svg",
+  "parts": "parts call (outgoing arcs: SHOW), back (returning arcs), moth"
+ },
+ {
+  "name": "hearing_bars",
+  "file": "sc7/hearing_bars.svg",
+  "parts": "parts b1 (humans 20 kHz), b2 (bats 90 kHz: GROWX), v1, v2"
+ },
+ {
+  "name": "renewables",
+  "file": "sc7/renewables.svg",
+  "parts": "parts r1–r4: solar panel (light), wind turbine (kinetic), dam (gravitational), tidal (moving sea water)"
+ },
+ {
+  "name": "free_electrons",
+  "file": "sc7/free_electrons.svg",
+  "parts": "parts e (the free electrons: ESLIDE to the right), ions"
+ },
+ {
+  "name": "gap_test",
+  "file": "sc7/gap_test.svg",
+  "parts": "parts glow (lamp lit), dim (lamp dimly lit), m1–m4 (coin, ruler, graphite, eraser: one at a time in the gap)"
+ },
+ {
+  "name": "results4",
+  "file": "sc7/results4.svg",
+  "parts": "parts r1–r4: coin lights, graphite dim, ruler off, eraser off (a table row each: SHOW)"
+ },
+ {
+  "name": "safety4",
+  "file": "sc7/safety4.svg",
+  "parts": "parts s1–s4: copper wire inside, plastic coat, rubber gloves, glass insulator on a pylon"
+ },
+ {
+  "name": "open_closed",
+  "file": "sc7/open_closed.svg",
+  "parts": "parts gc (closed circuit glow), sw (open switch lever), lab1 lab2"
+ },
+ {
+  "name": "switch4",
+  "file": "sc7/switch4.svg",
+  "parts": "parts w1–w4: torch (slide), doorbell (push), fridge (door), traffic lights (timer)"
+ },
+ {
+  "name": "symbols8",
+  "file": "sc7/symbols8.svg",
+  "parts": "parts y1–y8: cell, battery, lamp, open switch, closed switch, ammeter, buzzer, wire; tpos (+ and – on the cell)"
+ },
+ {
+  "name": "doorbell",
+  "file": "sc7/doorbell.svg",
+  "parts": "parts sw (closed switch: SHOW), q (a question mark where the switch goes)"
+ },
+ {
+  "name": "ammeters3",
+  "file": "sc7/ammeters3.svg",
+  "parts": "parts a1–a3 (three ammeters, each with its 0.30 A reading: SHOW), cur (current path: FLOW)"
+ },
+ {
+  "name": "current_dir",
+  "file": "sc7/current_dir.svg",
+  "parts": "parts conv (conventional current arrows + to –), elec (electron arrows – to +)"
+ },
+ {
+  "name": "lamps_current",
+  "file": "sc7/lamps_current.svg",
+  "parts": "parts b1–b3 (1, 2, 3 lamps: 0.40, 0.21, 0.14 A: GROWX), v1–v3"
+ },
+ {
+  "name": "air_bar",
+  "file": "sc7/air_bar.svg",
+  "parts": "parts n (nitrogen 78%), o (oxygen 21%), x (other 1%): one bar split into parts, ln, lo, lx (labels)"
  }
 ]
