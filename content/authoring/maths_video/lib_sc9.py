@@ -850,3 +850,190 @@ def layers_jar():
 
 LIBRARY.update({"gas_syringe": gas_syringe, "vol_curve": vol_curve, "collide2": collide2, "tablets2": tablets2, "ab_curves": ab_curves, "temp_times": temp_times,
                 "cyl_key": cyl_key, "stones_feathers": stones_feathers, "al_graph": al_graph, "dens_table": dens_table, "egg_beakers": egg_beakers, "layers_jar": layers_jar})
+
+
+# the library drawings' lessons, for question pictures (tools/video_figs.py)
+QFIG.update({"pondweed_lamp": ("9:1.1",), "bubbles_graph": ("9:1.1",), "starch_leaf": ("9:1.1",), "celery": ("9:1.2",), "turgid": ("9:1.2",), "plant_water": ("9:1.2",), "mirror_breath": ("9:2.1",), "urine_bar": ("9:2.1",), "water_loss": ("9:2.1",), "excretory": ("9:2.1",), "kidney_filter": ("9:2.1",), "dna_zoom": ("9:3.1",), "coin_bars": ("9:3.2",), "sex_cells": ("9:3.2",), "height_hist": ("9:3.3",), "worms": ("9:3.4",), "mice_gens": ("9:3.4",), "rabbits": ("9:3.5",), "group1": ("9:4.1",), "alkali_water": ("9:4.1",), "melt_points": ("9:4.2",), "neon_sodium_chlorine": ("9:5.1",), "dot_cross": ("9:5.2",), "ion_transfer": ("9:5.3",), "conduct": ("9:5.4",), "lattices": ("9:5.4",), "melt4": ("9:5.4",), "water_eq": ("9:6.1",), "crucible": ("9:6.1",), "nail_copper": ("9:6.2",), "copper_silver": ("9:6.2",), "evaporate_dish": ("9:7.2",), "gas_tests": ("9:7.2",), "salt_steps": ("9:7.2",), "gas_syringe": ("9:8.2",), "vol_curve": ("9:8.2",), "collide2": ("9:8.3",), "tablets2": ("9:8.3",), "ab_curves": ("9:8.3",), "temp_times": ("9:8.3",), "cyl_key": ("9:9.1",), "stones_feathers": ("9:9.1",), "al_graph": ("9:9.1",), "dens_table": ("9:9.1",), "layers_jar": ("9:9.2",), "egg_beakers": ("9:9.3",), "bath_cup": ("9:10.1",), "pendulum": ("9:10.2",), "lamp_flow": ("9:10.2",), "tea_curve": ("9:10.3",), "rods": ("9:10.4",), "convection": ("9:10.4",), "evaporation": ("9:10.5",), "speaker_wave": ("9:11.1",), "bell_jar": ("9:11.1",), "sound_speed": ("9:11.2",), "waveform": ("9:11.2",), "db_bars": ("9:11.2",), "interference": ("9:11.4",), "series_circuit": ("9:12.2",), "parallel_circuit": ("9:12.3",), "ohm_graph": ("9:12.5",), "conv_beaker": ("9:13.1",), "mantle": ("9:13.1",), "stripes": ("9:13.2",), "carbon_cycle": ("9:13.3",), "anomaly": ("9:13.4",), "crater_drop": ("9:14.1",), "theia": ("9:14.2",), "density_bars": ("9:14.2",), "nebula": ("9:14.3",)})
+
+
+# ================================================================ question pictures (12 Dec 2026): more drawings for the lessons with the fewest
+from maths_video.lib_sc8 import _beaker, _dots
+
+
+@qfig("9:1.1")
+def leaf_factory():
+    """photosynthesis in a leaf: carbon dioxide (from the air) + water (from the roots) → glucose + oxygen, using light energy from the Sun absorbed by chlorophyll in chloroplasts"""
+    out = (f'<circle cx="80" cy="60" r="34" fill="{YEL}" {SW3}/>' + "".join(f'<path d="M{110 + k * 14} {84 + k * 10}L{200 + k * 14} {150 + k * 10}" stroke="{YEL}" stroke-width="5"/>' for k in range(3))
+           + f'<path d="M200 180C260 90 420 90 480 180C420 270 260 270 200 180Z" fill="#7CC37A" {SW}/><path d="M200 180H480" stroke="#3E8E3C" stroke-width="4"/>'
+           + arrow(90, 190, 100, GREY, "") + label(90, 228, "carbon dioxide", size=17)
+           + arrow(330, 320, -64, BLUE, "", up=True) + label(330, 340, "water from the roots", size=17)
+           + arrow(490, 150, 90, RED, "") + label(560, 136, "oxygen", size=17)
+           + arrow(490, 210, 90, ORANGE, "") + label(560, 250, "glucose", size=17)
+           + label(80, 116, "light", size=17))
+    return svg(640, 350, out)
+
+
+@qfig("9:1.1")
+def limewater_leaf_test():
+    """testing a leaf for starch with iodine: a leaf kept in the light turns blue-black, a leaf kept in the dark stays orange-brown (no photosynthesis without light)"""
+    leaf = lambda x, c: f'<path d="M{x} 160C{x + 40} 70 {x + 180} 70 {x + 220} 160C{x + 180} 250 {x + 40} 250 {x} 160Z" fill="{c}" {SW}/><path d="M{x} 160H{x + 220}" {SW3}/>'
+    return svg(640, 300, leaf(40, "#2A2F4A") + leaf(380, "#D98C3A") + label(150, 280, "kept in the light", size=19) + label(490, 280, "kept in the dark", size=19))
+
+
+@qfig("9:9.1", "9:9.2")
+def density_cubes():
+    """density = mass ÷ volume: three cubes of the same size (same volume, 1 cm³) have different masses — cork, wood and iron; denser materials have particles packed more closely"""
+    out = ""
+    for i, (n, m, c) in enumerate((("cork", "0.2 g", "#E9C88E"), ("wood", "0.7 g", BROWN), ("iron", "7.9 g", GREY))):
+        x = 70 + i * 190
+        out += (f'<path d="M{x} 120h110v110h-110z" fill="{c}" {SW3}/><path d="M{x} 120l30 -30h110l-30 30M{x + 110} 230l30 -30v-110" fill="{c}" {SW3}/>'
+                f'{label(x + 70, 270, n, size=20)}{label(x + 70, 300, m, size=18, fill=GREY)}')
+    return svg(640, 320, out + label(320, 50, "each cube: 1 cm³", size=18, fill=GREY))
+
+
+@qfig("9:9.3")
+def float_sink():
+    """floating and sinking: an object floats when it is less dense than water (cork, wood, ice, a ship full of air) and sinks when it is more dense (stone, metal coin); upthrust and weight"""
+    out = (f'<rect x="20" y="130" width="600" height="170" fill="#CFE3FF"/><path d="M20 130H620" stroke="{BLUE}" stroke-width="4"/>'
+           f'<rect x="70" y="110" width="70" height="40" rx="6" fill="#E9C88E" {SW3}/>{label(105, 100, "cork", size=17)}'
+           f'<path d="M200 118H320L300 150H220Z" fill="{RED}" {SW3}/><path d="M240 118V80H270" fill="none" {SW3}/>{label(260, 70, "steel ship", size=17)}'
+           f'<path d="M380 100L420 100L430 148L370 148Z" fill="#EAF6FB" {SW3}/>{label(400, 90, "ice", size=17)}'
+           f'<ellipse cx="510" cy="282" rx="34" ry="16" fill="{GREY}" {SW3}/>{label(510, 254, "stone", size=17)}')
+    return svg(640, 310, out)
+
+
+@qfig("9:9.3")
+def upthrust_arrows():
+    """forces on a floating object: weight pulls down and upthrust from the water pushes up; when they are balanced the object floats"""
+    out = (f'<rect x="20" y="150" width="600" height="150" fill="#CFE3FF"/><path d="M20 150H620" stroke="{BLUE}" stroke-width="4"/>'
+           f'<rect x="250" y="110" width="140" height="80" rx="8" fill="{BROWN}" {SW3}/>'
+           + arrow(320, 190, 90, RED, "", up=True) + label(340, 270, "weight", size=19, anchor="start")
+           + arrow(320, 110, -80, BLUE, "", up=True) + label(340, 50, "upthrust", size=19, anchor="start"))
+    return svg(640, 310, out)
+
+
+@qfig("9:8.3")
+def rate_factors():
+    """factors that change the rate of a reaction: higher temperature, higher concentration, larger surface area (powder) and a catalyst all make particles collide more often or more successfully"""
+    out = ""
+    for i, (name, draw) in enumerate((("temperature", f'<rect x="-8" y="-50" width="16" height="80" rx="8" fill="#fff" {SW3}/><rect x="-4" y="-20" width="8" height="46" fill="{RED}"/><circle cy="32" r="12" fill="{RED}" {SW3}/>'),
+                                      ("concentration", _dots(-40, -40, 80, 80, 22, r=5, c=BLUE, seed=7)),
+                                      ("surface area", "".join(f'<rect x="{-36 + (k % 4) * 18}" y="{-30 + (k // 4) * 18}" width="14" height="14" rx="3" fill="{YEL}" {SW3}/>' for k in range(16))),
+                                      ("catalyst", f'<path d="M-40 30Q0 -70 40 30" fill="none" stroke="{GREY}" stroke-width="5"/><path d="M-40 30Q0 -20 40 30" fill="none" stroke="{GREEN}" stroke-width="5"/>'))):
+        x = 85 + i * 157
+        out += f'<rect x="{x - 70}" y="40" width="140" height="170" rx="14" fill="#fff" {SW3}/><g transform="translate({x} 120)">{draw}</g>{label(x, 245, name, size=17)}'
+    return svg(640, 270, out)
+
+
+@qfig("9:10.4")
+def three_transfers():
+    """thermal energy transfer by conduction (through a metal spoon, particles vibrate and pass energy on), convection (warm water rises in a current) and radiation (infrared waves from the Sun or a fire, no particles needed)"""
+    out = (f'<rect x="30" y="140" width="160" height="16" rx="8" fill="{GREY}" {SW3}/><path d="M40 190q10 -20 20 0t20 0" fill="none" stroke="{RED}" stroke-width="5"/>'
+           + "".join(f'<circle cx="{50 + k * 30}" cy="120" r="7" fill="{RED if k < 2 else ORANGE if k < 4 else YEL}"/>' for k in range(5))
+           + label(110, 250, "conduction", size=18)
+           + _beaker(240, 80, 160, 150) + f'<path d="M320 210C280 170 280 120 320 110C360 120 360 170 320 210" fill="none" stroke="{RED}" stroke-width="4" stroke-dasharray="8 6"/>'
+           + f'<path d="M300 250q10 -18 20 0t20 0" fill="none" stroke="{RED}" stroke-width="5"/>{label(320, 280, "convection", size=18)}'
+           + f'<circle cx="500" cy="120" r="34" fill="{YEL}" {SW3}/>' + "".join(f'<path d="M{540} {100 + k * 20}q10 -8 20 0t20 0t20 0" fill="none" stroke="{ORANGE}" stroke-width="4"/>' for k in range(3))
+           + label(540, 250, "radiation", size=18))
+    return svg(640, 300, out)
+
+
+@qfig("9:5.2")
+def covalent_molecules():
+    """covalent bonds: non-metal atoms share pairs of electrons in molecules such as hydrogen (H₂), water (H₂O), methane (CH₄) and ammonia (NH₃); each line is one shared pair"""
+    atom = lambda x, y, s, c, r=24: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {SW3}/>{label(x, y + 8, s, size=20)}'
+    bond = lambda x1, y1, x2, y2: f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{INK}" stroke-width="6"/>'
+    out = (bond(60, 140, 120, 140) + atom(60, 140, "H", "#E6F0FF", 20) + atom(120, 140, "H", "#E6F0FF", 20) + label(90, 220, "H₂", size=19)
+           + bond(250, 150, 200, 110) + bond(250, 150, 300, 110) + atom(250, 150, "O", "#FDE2E2") + atom(200, 110, "H", "#E6F0FF", 20) + atom(300, 110, "H", "#E6F0FF", 20) + label(250, 220, "H₂O", size=19)
+           + "".join(bond(430, 140, 430 + dx, 140 + dy) for dx, dy in ((0, -56), (0, 56), (-56, 0), (56, 0))) + atom(430, 140, "C", "#D9D9D9")
+           + "".join(atom(430 + dx, 140 + dy, "H", "#E6F0FF", 18) for dx, dy in ((0, -56), (0, 56), (-56, 0), (56, 0))) + label(530, 146, "CH₄", size=19, anchor="start")
+           + label(320, 40, "each line: one shared pair of electrons", size=17, fill=GREY))
+    return svg(640, 250, out)
+
+
+@qfig("9:11.1")
+def vibrating_sources():
+    """sound is produced by vibrations: a plucked guitar string, a struck drum skin and a loudspeaker cone vibrate and make the air particles vibrate"""
+    out = (f'<path d="M40 120H240" {SW3}/><path d="M40 120Q140 70 240 120Q140 170 40 120" fill="none" stroke="{BLUE}" stroke-width="3" stroke-dasharray="6 5"/>{label(140, 220, "guitar string", size=18)}'
+           f'<ellipse cx="340" cy="110" rx="60" ry="16" fill="#F6DFA6" {SW3}/><path d="M280 110V170Q340 196 400 170V110" fill="{RED}" {SW3}/>'
+           f'<path d="M300 90q8 -12 16 0M360 90q8 -12 16 0" fill="none" stroke="{GREY}" stroke-width="3"/>{label(340, 220, "drum", size=18)}'
+           f'<path d="M470 90V150L520 180V60Z" fill="{GREY}" {SW3}/>' + "".join(f'<path d="M{535 + k * 18} 90q12 30 0 60" fill="none" stroke="{GREY}" stroke-width="3"/>' for k in range(3))
+           + label(530, 220, "loudspeaker", size=18))
+    return svg(640, 240, out)
+
+
+@qfig("9:11.2")
+def pitch_loudness():
+    """waveforms on an oscilloscope: a louder sound has a bigger amplitude (taller waves); a higher-pitched sound has a higher frequency (more waves in the same time)"""
+    import math
+    def wave(x, y, amp, n, c):
+        pts = " ".join(f"{x + t * 2.6:.0f},{y - amp * math.sin(t / 100 * n * 2 * math.pi):.0f}" for t in range(101))
+        return f'<rect x="{x - 10}" y="{y - 70}" width="280" height="140" rx="10" fill="#0E2A1F"/><polyline points="{pts}" fill="none" stroke="#5DF29B" stroke-width="3"/>'
+    out = wave(30, 90, 25, 3, GREEN) + wave(350, 90, 55, 3, GREEN) + wave(30, 260, 40, 2, GREEN) + wave(350, 260, 40, 6, GREEN)
+    out += label(160, 180, "quiet", size=17) + label(480, 180, "loud", size=17) + label(160, 350, "low pitch", size=17) + label(480, 350, "high pitch", size=17)
+    return svg(640, 370, out)
+
+
+@qfig("9:10.2")
+def energy_in_out():
+    """conservation of energy: energy is never made or destroyed; energy in = useful energy out + wasted energy (usually heat to the surroundings); efficiency = useful ÷ total"""
+    out = (f'<rect x="40" y="110" width="160" height="80" rx="10" fill="{YEL}" {SW3}/>{label(120, 158, "energy in", size=19)}'
+           f'<path d="M200 130H430" stroke="{GREEN}" stroke-width="40"/><path d="M200 170Q300 170 300 260" fill="none" stroke="#F4A3A3" stroke-width="40"/>'
+           f'{label(520, 136, "useful energy", size=18)}{label(380, 290, "wasted energy (heat)", size=18)}')
+    return svg(640, 310, out)
+
+
+@qfig("9:3.1")
+def dna_levels():
+    """from cell to gene: the nucleus of a cell holds chromosomes; each chromosome is a long coiled molecule of DNA; a gene is a short section of DNA that codes for one characteristic"""
+    import math
+    helix = "".join(f'<circle cx="{470 + 26 * math.sin(t / 3):.0f}" cy="{60 + t * 9}" r="4" fill="{BLUE}"/><circle cx="{470 - 26 * math.sin(t / 3):.0f}" cy="{60 + t * 9}" r="4" fill="{RED}"/>' for t in range(24))
+    out = (f'<circle cx="100" cy="160" r="80" fill="#FDE9D9" {SW3}/><circle cx="100" cy="160" r="34" fill="#C9B7EC" {SW3}/>{label(100, 270, "cell", size=18)}'
+           f'<path d="M210 110L250 210M250 110L210 210" stroke="{ORANGE}" stroke-width="16" stroke-linecap="round"/>{label(230, 270, "chromosome", size=18)}'
+           f'<path d="M300 160H400" stroke="{GREY}" stroke-width="3" stroke-dasharray="6 6"/>{helix}<rect x="436" y="140" width="68" height="50" fill="none" stroke="{GREEN}" stroke-width="4"/>'
+           f'{label(470, 300, "DNA", size=18)}{label(580, 170, "gene", size=18, fill=GREEN)}')
+    return svg(640, 320, out)
+
+
+@qfig("9:8.1")
+def reaction_signs():
+    """signs of a chemical reaction: bubbles of gas (fizzing), a colour change, a temperature change, a precipitate (solid) forming; new substances (products) are made from the reactants"""
+    out = ""
+    for i, (name, inner) in enumerate((("fizzing", "".join(f'<circle cx="{-20 + (k * 17) % 50}" cy="{30 - k * 10}" r="5" fill="#fff" {SW3}/>' for k in range(6))),
+                                       ("colour change", f'<rect x="-34" y="-10" width="68" height="60" fill="{BLUE}" opacity=".8"/>'),
+                                       ("gets hot", f'<path d="M-10 -30q10 -14 0 -28M10 -30q10 -14 0 -28" fill="none" stroke="{RED}" stroke-width="4"/>'),
+                                       ("solid forms", _dots(-30, 30, 60, 20, 14, r=4, c="#FFFFFF", seed=2)))):
+        x = 85 + i * 157
+        out += _beaker(x - 40, 90, 80, 120, fill="#E8F2FF" if i != 3 else "#FFF2C2", level=0.6) + f'<g transform="translate({x} 160)">{inner}</g>{label(x, 250, name, size=17)}'
+    return svg(640, 270, out)
+
+
+@qfig("9:12.5")
+def wire_resistance():
+    """resistance of a wire: a longer wire or a thinner wire has more resistance, so less current flows; resistance is measured in ohms (Ω)"""
+    out = (f'<path d="M60 80H300" stroke="{ORANGE}" stroke-width="16" stroke-linecap="round"/>{label(180, 120, "short, thick wire", size=18)}'
+           f'<path d="M60 190H580" stroke="{ORANGE}" stroke-width="5" stroke-linecap="round"/>{label(320, 230, "long, thin wire", size=18)}'
+           f'<path d="M360 60l20 20l-20 20" fill="none" stroke="{GREEN}" stroke-width="6"/><path d="M380 60l20 20l-20 20" fill="none" stroke="{GREEN}" stroke-width="6"/>{label(470, 88, "more current", size=17, fill=GREEN)}')
+    return svg(640, 250, out)
+
+
+@qfig("9:3.3")
+def variation_types():
+    """variation: continuous variation such as height has many values (a smooth histogram); discontinuous variation such as blood group or eye colour has only a few groups (a bar chart with gaps)"""
+    hs = (3, 7, 13, 18, 13, 7, 3)
+    out = "".join(f'<rect x="{40 + i * 36}" y="{230 - h * 9}" width="36" height="{h * 9}" fill="{BLUE}" {SW3}/>' for i, h in enumerate(hs))
+    out += "".join(f'<rect x="{380 + i * 60}" y="{230 - h * 9}" width="40" height="{h * 9}" fill="{ORANGE}" {SW3}/>{label(400 + i * 60, 256, g, size=17)}' for i, (g, h) in enumerate((("A", 12), ("B", 6), ("AB", 3), ("O", 16))))
+    return svg(640, 300, out + f'<path d="M30 230H300M370 230H620" {SW3}/>' + label(165, 290, "height", size=18) + label(495, 290, "blood group", size=18))
+
+
+@qfig("9:10.5")
+def sweat_cooling():
+    """cooling by evaporation: sweat on the skin evaporates; the most energetic water particles escape, so the skin (and the remaining liquid) cools down"""
+    out = (f'<path d="M40 250Q320 190 600 250V300H40Z" fill="#F2C9A0" {SW3}/>{label(320, 288, "skin", size=18)}'
+           + "".join(f'<path d="M{110 + k * 90} 225q-7 12 0 16q7 -4 0 -16z" fill="{BLUE}"/>' for k in range(5))
+           + "".join(f'<circle cx="{120 + k * 90}" cy="{150 - (k % 2) * 30}" r="7" fill="{BLUE}"/><path d="M{120 + k * 90} {140 - (k % 2) * 30}V{100 - (k % 2) * 30}" stroke="{BLUE}" stroke-width="3"/><path d="M{114 + k * 90} {108 - (k % 2) * 30}l6 -10l6 10" fill="none" stroke="{BLUE}" stroke-width="3"/>' for k in range(5))
+           + label(320, 40, "fast particles escape: water evaporates", size=18) + label(560, 210, "sweat", size=17))
+    return svg(640, 310, out)
+
+
+LIBRARY.update({n: f for n, f in list(globals().items()) if n in QFIG and n not in LIBRARY and callable(f) and f.__module__ == __name__})

@@ -1444,3 +1444,133 @@ def huan_bars():
 
 
 LIBRARY.update({"enquiry_cycle": enquiry_cycle, "salt_ice": salt_ice, "targets": targets, "huan_bars": huan_bars})
+
+
+# the library drawings' lessons, for question pictures (tools/video_figs.py)
+QFIG.update({"earth_layers": ("7:13.1",), "layer_bars": ("7:13.1",), "clay_fold": ("7:13.2",), "volcano": ("7:13.2",), "water_cycle": ("7:13.4",), "solar_still": ("7:13.4",), "orbit_days": ("7:14.1",), "seasons": ("7:14.1",), "tides": ("7:14.2",), "tide_graph": ("7:14.2",), "eclipse": ("7:14.3",), "phenomena": ("7:1.1",), "sci_areas": ("7:1.1",), "enquiry_cycle": ("7:1.2",), "salt_ice": ("7:1.2",), "targets": ("7:1.2",), "huan_bars": ("7:1.2",), "hazards": ("7:1.3",), "apparatus": ("7:1.3",), "lab_risks": ("7:1.3",), "cubit": ("7:2.2",), "parallax": ("7:2.2",), "paper_stack": ("7:2.2",), "darts": ("7:2.2",), "tile_grid": ("7:2.3",), "leaf_grid": ("7:2.3",), "meniscus": ("7:2.4",), "displacement": ("7:2.4",), "tare": ("7:2.5",), "ice_balance": ("7:2.5",), "ruler_drop": ("7:2.6",), "size_bars": ("7:3.1",), "microscope": ("7:3.1",), "plant_cell": ("7:3.2",), "animal_cell": ("7:3.2",), "stain": ("7:3.2",), "leaf_onion": ("7:3.2",), "root_hair": ("7:3.3",), "palisade": ("7:3.3",), "cilia": ("7:3.3",), "neurone": ("7:3.3",), "leaf_section": ("7:3.3",), "org_levels": ("7:3.4",), "mrs_gren": ("7:4.1",), "yeast_balloons": ("7:4.1",), "virus": ("7:4.2",), "species_bars": ("7:4.3",), "barcode": ("7:4.3",), "plant_groups": ("7:4.4",), "animal_groups": ("7:4.4",), "insect_key": ("7:4.5",), "animal_key": ("7:4.5",), "bread_mould": ("7:5.1",), "decomp_cycle": ("7:5.1",), "leaf_mass": ("7:5.1",), "leaf_io": ("7:5.2",), "food_web": ("7:5.2",), "syringes3": ("7:6.1",), "state_cycle": ("7:6.2",), "cold_can": ("7:6.2",), "ice_curve": ("7:6.2",), "element_cards": ("7:6.3",), "molecules4": ("7:6.3",), "mp_bars": ("7:6.4",), "ptable": ("7:6.4",), "fe_s": ("7:6.5",), "kinds3": ("7:6.6",), "spoons3": ("7:7.1",), "mohs": ("7:7.1",), "dens6": ("7:7.1",), "nails3": ("7:7.2",), "alloy_rows": ("7:7.4",), "alloy_strength": ("7:7.4",), "litmus": ("7:8.1",), "ph_scale": ("7:8.3",), "cabbage_cups": ("7:8.3",), "ph_bars": ("7:8.3",), "ph_curve": ("7:8.4",), "c_o2": ("7:9.2",), "sealed_flask": ("7:9.2",), "water_atoms": ("7:9.2",), "mass_curve": ("7:9.2",), "rust_bars": ("7:9.3",), "heat_carbonate": ("7:9.4",), "splint": ("7:9.4",), "friction_block": ("7:10.1",), "force_pairs": ("7:10.1",), "spring_meter": ("7:10.1",), "moon_orbit": ("7:10.2",), "weight_bars": ("7:10.3",), "skydiver": ("7:10.4",), "paper_drop": ("7:10.4",), "stores": ("7:11.1",), "food_kj": ("7:11.1",), "bounce_graph": ("7:11.2",), "ball_bounce": ("7:11.2",), "transfers": ("7:11.2",), "rocket_flow": ("7:11.2",), "lamp_eff": ("7:11.3",), "lamp_watts": ("7:11.3",), "renewables": ("7:11.3",), "echo_bat": ("7:11.4",), "hearing_bars": ("7:11.4",), "free_electrons": ("7:12.1",), "gap_test": ("7:12.1",), "results4": ("7:12.1",), "safety4": ("7:12.1",), "open_closed": ("7:12.2",), "switch4": ("7:12.2",), "symbols8": ("7:12.2",), "doorbell": ("7:12.2",), "ammeters3": ("7:12.3",), "current_dir": ("7:12.3",), "lamps_current": ("7:12.4",), "air_bar": ("7:13.3",)})
+
+
+# ================================================================ question pictures (12 Dec 2026): more drawings for the lessons with the fewest
+from maths_video.lib_sc8 import _beaker, _dots
+
+
+@qfig("7:7.3")
+def metal_nonmetal():
+    """properties of metals and non-metals: metals are shiny, conduct heat and electricity, can be bent or hammered (malleable) and ring when struck (sonorous); non-metals such as sulfur and carbon are dull, brittle and do not conduct (insulators)"""
+    out = (f'<rect x="40" y="70" width="240" height="60" rx="8" fill="#C9D3E0" {SW3}/><path d="M60 84L120 116M130 84L170 108" stroke="#fff" stroke-width="6"/>'
+           f'<path d="M60 190Q160 140 260 190" fill="none" stroke="#B87333" stroke-width="14" stroke-linecap="round"/>{label(160, 240, "iron bar · copper wire", size=18)}'
+           f'<path d="M380 70L430 60L470 90L460 130L400 128Z" fill="{YEL}" {SW3}/><path d="M490 90L540 70L590 100L560 140L500 130Z" fill="#333" {SW3}/>'
+           f'<path d="M400 180L440 170L470 196L430 214Z" fill="{YEL}" {SW3}/><path d="M480 200L500 186L520 204L500 220Z" fill="{YEL}" {SW3}/><path d="M530 190L548 182L560 200Z" fill="{YEL}" {SW3}/>'
+           f'{label(490, 260, "sulfur · carbon", size=18)}<path d="M320 40V290" stroke="{GREY}" stroke-width="2" stroke-dasharray="6 6"/>')
+    return svg(640, 290, out)
+
+
+@qfig("7:7.3", "7:12.1")
+def conduct_test():
+    """testing whether a material conducts electricity: a circuit with a cell, a lamp and a gap; a metal in the gap lights the lamp, a non-metal does not"""
+    out = (f'<path d="M100 80H300M312 80H540V160M540 160V240H342M298 240H100V160" fill="none" {SW}/><path d="M300 56V104M312 66V94" {SW}/>'
+           f'<circle cx="320" cy="240" r="22" fill="#FFF7C2" {SW3}/><path d="M305 225L335 255M335 225L305 255" {SW3}/>'
+           f'<path d="M100 80V148M540 80V148" {SW}/><rect x="80" y="148" width="480" height="24" rx="6" fill="#C9D3E0" {SW3}/>'
+           f'{label(320, 200, "material being tested", size=17)}{label(320, 292, "lamp", size=17)}{label(360, 70, "cell", size=17, anchor="start")}')
+    return svg(640, 310, out)
+
+
+@qfig("7:6.5")
+def compound_models():
+    """compounds: atoms of different elements joined together, e.g. water (H₂O), carbon dioxide (CO₂) and sodium chloride (NaCl); a compound has different properties from its elements"""
+    atom = lambda x, y, s, c, r=26: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {SW3}/>{label(x, y + 8, s, size=19)}'
+    out = (atom(70, 120, "H", "#E6F0FF", 18) + atom(150, 120, "H", "#E6F0FF", 18) + atom(110, 150, "O", "#F7B2AC") + label(110, 230, "water", size=18)
+           + atom(260, 140, "O", "#F7B2AC") + atom(310, 140, "C", "#BFC5CF") + atom(360, 140, "O", "#F7B2AC") + label(310, 230, "carbon dioxide", size=18)
+           + "".join(atom(460 + (k % 3) * 46, 100 + (k // 3) * 46, "Na" if (k % 3 + k // 3) % 2 == 0 else "Cl", "#C9B7EC" if (k % 3 + k // 3) % 2 == 0 else "#B8E0B0", 20) for k in range(6))
+           + label(506, 230, "sodium chloride", size=18))
+    return svg(640, 250, out)
+
+
+@qfig("7:4.3")
+def five_kingdoms():
+    """classification: living things are sorted into five kingdoms — animals, plants, fungi, protoctists (single-celled) and prokaryotes (bacteria) — using shared features"""
+    items = (("animals", f'<ellipse cx="-6" cy="6" rx="28" ry="16" fill="{ORANGE}" {SW3}/><circle cx="24" cy="-10" r="11" fill="{ORANGE}" {SW3}/>'),
+             ("plants", f'<path d="M0 30V-10" stroke="#3E8E3C" stroke-width="6"/><ellipse cx="-14" cy="-10" rx="16" ry="8" fill="#7CC37A" {SW3}/><ellipse cx="14" cy="-20" rx="16" ry="8" fill="#7CC37A" {SW3}/>'),
+             ("fungi", f'<path d="M-28 0Q0 -40 28 0Z" fill="{RED}" {SW3}/><rect x="-8" y="0" width="16" height="28" fill="#F6E6C8" {SW3}/>'),
+             ("protoctists", f'<path d="M-30 0C-30 -24 30 -30 30 0C30 24 -30 24 -30 0Z" fill="#D6F0DC" {SW3}/><circle cx="4" cy="0" r="8" fill="#8E6CC9"/>'),
+             ("bacteria", f'<rect x="-30" y="-12" width="54" height="24" rx="12" fill="#BFD7F7" {SW3}/><path d="M24 0q8 -8 16 0" fill="none" {SW3}/>'))
+    out = ""
+    for i, (n, g) in enumerate(items):
+        x = 70 + i * 125
+        out += f'<rect x="{x - 56}" y="40" width="112" height="120" rx="12" fill="#fff" {SW3}/><g transform="translate({x} 95)">{g}</g>{label(x, 190, n, size=17)}'
+    return svg(640, 210, out)
+
+
+@qfig("7:14.4")
+def geo_helio():
+    """models of the Solar System: the old geocentric model (Ptolemy) put the Earth at the centre; the heliocentric model (Copernicus, supported by Galileo's telescope) puts the Sun at the centre"""
+    def model(cx, centre, c):
+        o = "".join(f'<circle cx="{cx}" cy="150" r="{r}" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="5 5"/>' for r in (50, 85, 120))
+        return o + f'<circle cx="{cx}" cy="150" r="22" fill="{c}" {SW3}/>{label(cx, 300, centre + " at the centre", size=18)}'
+    out = model(160, "Earth", BLUE) + model(480, "Sun", YEL)
+    out += f'<circle cx="160" cy="65" r="12" fill="{YEL}" {SW3}/><circle cx="565" cy="150" r="10" fill="{BLUE}" {SW3}/>'
+    return svg(640, 320, out)
+
+
+@qfig("7:2.5", "7:10.3")
+def balance_mass():
+    """measuring mass with an electronic balance (scale) in grams (g) or kilograms (kg); 1 kg = 1000 g; mass is the amount of matter and does not change from place to place"""
+    out = (f'<rect x="170" y="190" width="300" height="80" rx="12" fill="#D9DEE6" {SW3}/><rect x="250" y="210" width="140" height="40" rx="6" fill="{INK}"/>{label(320, 240, "250 g", size=24, fill=GREEN)}'
+           f'<rect x="190" y="176" width="260" height="14" rx="4" fill="{GREY}" {SW3}/><path d="M270 176C270 110 370 110 370 176Z" fill="{RED}" {SW3}/>{label(320, 100, "an apple", size=18)}')
+    return svg(640, 290, out)
+
+
+@qfig("7:7.2", "7:9.1")
+def chem_properties():
+    """chemical properties describe how a substance reacts: magnesium burns with a bright white flame, iron rusts in air and water, wood burns (flammable), metals react with acids"""
+    out = (f'<path d="M60 200L170 172" stroke="{GREY}" stroke-width="10"/><circle cx="185" cy="168" r="24" fill="#fff" stroke="{YEL}" stroke-width="8"/>{label(120, 250, "magnesium burns", size=17)}'
+           f'<rect x="250" y="160" width="140" height="22" rx="6" fill="#9C5B2E" {SW3}/>' + "".join(f'<circle cx="{262 + k * 18}" cy="{164 + (k % 2) * 12}" r="5" fill="#C1622E"/>' for k in range(7))
+           + label(320, 250, "iron rusts", size=17)
+           + f'<path d="M470 200H560L540 176H490Z" fill="{BROWN}" {SW3}/><path d="M515 176q-26 -40 0 -80q26 40 0 80" fill="{ORANGE}" {SW3}/>{label(515, 250, "wood burns", size=17)}')
+    return svg(640, 270, out)
+
+
+@qfig("7:6.6")
+def mixtures3():
+    """mixtures: substances mixed but not joined, which can be separated — sand and water, salt dissolved in water (a solution), air (nitrogen, oxygen and other gases)"""
+    out = (_beaker(40, 70, 150, 170) + _dots(46, 200, 138, 36, 40, r=4, c="#C8A464", seed=1) + label(115, 280, "sand and water", size=17)
+           + _beaker(245, 70, 150, 170) + _dots(251, 130, 138, 104, 22, r=4, c="#FFFFFF", seed=2) + label(320, 280, "salt water", size=17)
+           + f'<rect x="450" y="70" width="150" height="170" rx="12" fill="#F4F8FF" {SW3}/>' + _dots(456, 76, 138, 158, 16, r=7, c=BLUE, seed=3) + _dots(456, 76, 138, 158, 5, r=7, c=RED, seed=4)
+           + label(525, 280, "air", size=17))
+    return svg(640, 300, out)
+
+
+@qfig("7:2.1")
+def instruments_units():
+    """physical quantities and their units: length with a ruler (metres, m), mass with a balance (kilograms, kg), time with a stopwatch (seconds, s), temperature with a thermometer (°C)"""
+    out = (f'<rect x="30" y="110" width="150" height="34" fill="#F6DFA6" {SW3}/>' + "".join(f'<path d="M{40 + k * 14} 110v{14 if k % 5 else 22}" {SW3}/>' for k in range(10)) + label(105, 200, "ruler", size=17)
+           + f'<rect x="210" y="120" width="110" height="40" rx="8" fill="#D9DEE6" {SW3}/><rect x="222" y="108" width="86" height="12" fill="{GREY}"/>{label(265, 200, "balance", size=17)}'
+           + f'<circle cx="400" cy="130" r="36" fill="#fff" {SW3}/><path d="M400 130V106" {SW3}/><rect x="392" y="84" width="16" height="10" fill="{INK}"/>{label(400, 200, "stopwatch", size=17)}'
+           + f'<rect x="522" y="70" width="16" height="96" rx="8" fill="#fff" {SW3}/><rect x="526" y="110" width="8" height="52" fill="{RED}"/><circle cx="530" cy="168" r="12" fill="{RED}" {SW3}/>{label(530, 206, "thermometer", size=17)}')
+    return svg(640, 220, out)
+
+
+@qfig("7:3.4", "7:3.1")
+def cell_to_organism():
+    """levels of organisation: cells → tissue (a group of similar cells) → organ (e.g. heart, leaf) → organ system → organism"""
+    out = (f'<circle cx="60" cy="120" r="30" fill="#FDE9D9" {SW3}/><circle cx="60" cy="120" r="10" fill="#C9B7EC"/>'
+           + "".join(f'<rect x="{150 + (k % 3) * 26}" y="{94 + (k // 3) * 26}" width="24" height="24" fill="#FDE9D9" stroke="{INK}" stroke-width="2"/>' for k in range(6))
+           + f'<path d="M330 150C290 120 300 80 330 100C360 80 370 120 330 150Z" fill="{RED}" {SW3}/>'
+           + f'<path d="M450 80V160M430 100H470" stroke="{RED}" stroke-width="6"/><path d="M450 90C420 110 420 150 450 160C480 150 480 110 450 90" fill="none" stroke="{RED}" stroke-width="3"/>'
+           + f'<circle cx="570" cy="80" r="14" fill="#F2C9A0" {SW3}/><path d="M570 94V140M570 140L555 175M570 140L585 175M550 110H590" {SW3}/>'
+           + "".join(f'<path d="M{x} 120H{x + 22}" stroke="{GREY}" stroke-width="3"/><path d="M{x + 16} 113L{x + 24} 120L{x + 16} 127" fill="none" stroke="{GREY}" stroke-width="3"/>' for x in (98, 238, 370, 490))
+           + label(60, 200, "cell", size=16) + label(189, 200, "tissue", size=16) + label(330, 200, "organ", size=16) + label(450, 200, "system", size=16) + label(570, 200, "organism", size=16))
+    return svg(640, 220, out)
+
+
+@qfig("7:14.3")
+def eclipse_two():
+    """eclipses: a solar eclipse happens when the Moon passes between the Sun and the Earth (Moon's shadow on Earth); a lunar eclipse happens when the Earth is between the Sun and the Moon (Earth's shadow on the Moon); umbra and penumbra"""
+    out = (f'<circle cx="60" cy="80" r="40" fill="{YEL}" {SW3}/><path d="M220 70L366 64V96L220 90Z" fill="#333" opacity=".35"/><circle cx="220" cy="80" r="10" fill="#C9CFD8" {SW3}/><circle cx="380" cy="80" r="28" fill="{BLUE}" {SW3}/>'
+           f'{label(220, 140, "solar eclipse", size=18)}'
+           f'<circle cx="60" cy="230" r="40" fill="{YEL}" {SW3}/><path d="M220 202L430 220V240L220 258Z" fill="#333" opacity=".35"/><circle cx="220" cy="230" r="28" fill="{BLUE}" {SW3}/><circle cx="420" cy="230" r="10" fill="#9C5B2E" {SW3}/>'
+           f'{label(220, 290, "lunar eclipse", size=18)}')
+    return svg(640, 310, out)
+
+
+LIBRARY.update({n: f for n, f in list(globals().items()) if n in QFIG and n not in LIBRARY and callable(f) and f.__module__ == __name__})

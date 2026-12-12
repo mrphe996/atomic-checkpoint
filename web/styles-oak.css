@@ -238,6 +238,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* figures and interactive parts */
 .fig{background:var(--b-FFFFFF,#FFFFFF);border:1.5px solid var(--l-CACACA,#CACACA);border-radius:6px;padding:8px;margin:8px 0;max-width:580px;box-shadow:0 0 0 transparent}
 .fig svg{display:block;width:100%;height:auto}
+.vfig text{font-weight:700}
 .fig .spot{cursor:pointer}
 .fig .spot .dot{fill:#FFFFFF;stroke:var(--t-222222,#222222);stroke-width:3}
 .fig .spot:hover .dot,.fig .spot:focus .dot{fill:#FFE555}

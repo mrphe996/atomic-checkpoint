@@ -1934,3 +1934,357 @@ def raindrop():
 
 LIBRARY.update({"em_spectrum": em_spectrum, "beams3": beams3, "cards_line": cards_line, "materials3": materials3, "specular_diffuse": specular_diffuse,
                 "mirror_image": mirror_image, "reflect_data": reflect_data, "cup_coin": cup_coin, "raindrop": raindrop})
+
+
+# ================================================================ question pictures (12 Dec 2026): drawings for lessons whose video had too few
+# QFIG[name] = lessons ("stage:section") a drawing belongs to; tools/video_figs.py offers it to that lesson's questions and reading.
+QFIG = {}
+
+
+def qfig(*secs):
+    def deco(f):
+        QFIG[f.__name__] = secs; return f
+    return deco
+
+
+def _beaker(x, y, w=150, h=170, fill="#CFE3FF", level=0.7):
+    top = y + h * (1 - level)
+    return (f'<rect x="{x + 3}" y="{top:.0f}" width="{w - 6}" height="{y + h - top - 3:.0f}" fill="{fill}"/>'
+            f'<path d="M{x} {y}V{y + h}H{x + w}V{y}" fill="none" {SW3}/>')
+
+
+@qfig("8:5.3")
+def solution_strength():
+    """solutions: dilute, concentrated and saturated solution of a solute dissolved in a solvent (water); undissolved solid at the bottom when saturated; solubility"""
+    out = ""
+    for i, (n, name, extra) in enumerate(((6, "dilute", ""), (26, "concentrated", ""), (40, "saturated", "solid left at the bottom"))):
+        x = 30 + i * 205
+        out += _beaker(x, 60, 160, 180) + _dots(x + 8, 110, 144, 120, n, r=6, c=ORANGE, seed=i + 3) + label(x + 80, 280, name, size=20)
+        if extra: out += f'<path d="M{x + 30} 236q50 -26 100 0z" fill="{ORANGE}" {SW3}/>' + label(x + 80, 306, extra, size=15, fill=GREY)
+    return svg(640, 320, out + label(320, 36, "same volume of water · more solute particles →", size=17, fill=GREY))
+
+
+@qfig("8:6.3")
+def metal_acid_tube():
+    """metal + acid → salt + hydrogen: magnesium ribbon fizzing in dilute hydrochloric acid in a test tube; bubbles of hydrogen gas; lit splint squeaky pop test"""
+    bub = "".join(f'<circle cx="{205 + (k * 13) % 40}" cy="{250 - k * 14}" r="{4 + k % 3}" fill="#fff" {SW3}/>' for k in range(10))
+    out = (f'<path d="M180 40V270a40 40 0 0 0 80 0V40" fill="none" {SW}/><path d="M183 140V270a37 37 0 0 0 74 0V140Z" fill="#DDF1E4"/>'
+           f'<rect x="200" y="262" width="40" height="12" rx="3" fill="{GREY}" {SW3}/>{bub}'
+           f'<path d="M330 20L270 50" stroke="{BROWN}" stroke-width="8" stroke-linecap="round"/><path d="M268 42q-14 4 -6 18q10 -2 6 -18z" fill="{ORANGE}"/>'
+           f'{label(360, 30, "lit splint: pop!", size=18, anchor="start")}'
+           f'{label(300, 160, "bubbles of hydrogen", size=18, anchor="start")}<path d="M296 154L240 180" stroke="{INK}" stroke-width="2"/>'
+           f'{label(300, 280, "magnesium ribbon", size=18, anchor="start")}<path d="M296 274L244 270" stroke="{INK}" stroke-width="2"/>'
+           f'{label(70, 200, "dilute acid", size=18)}<path d="M110 196L184 210" stroke="{INK}" stroke-width="2"/>')
+    return svg(640, 330, out)
+
+
+@qfig("8:6.3", "8:6.2")
+def reactivity_ladder():
+    """reactivity series of metals: potassium, sodium, calcium, magnesium, zinc, iron, copper, silver, gold from most reactive to least reactive (unreactive, inert)"""
+    ms = (("K", "potassium", RED), ("Na", "sodium", RED), ("Ca", "calcium", ORANGE), ("Mg", "magnesium", ORANGE), ("Zn", "zinc", YEL),
+          ("Fe", "iron", YEL), ("Cu", "copper", GREEN), ("Ag", "silver", BLUE), ("Au", "gold", BLUE))
+    out = f'<path d="M560 40V300" stroke="{GREY}" stroke-width="8"/><path d="M542 290L560 316L578 290Z" fill="{GREY}"/>'
+    for i, (s, n, c) in enumerate(ms):
+        y = 22 + i * 32
+        out += f'<rect x="200" y="{y}" width="56" height="28" rx="6" fill="{c}" {SW3}/>{label(228, y + 21, s, size=18)}{label(276, y + 21, n, size=18, anchor="start")}'
+    return svg(640, 330, out + label(530, 30, "more reactive", size=16, anchor="end", fill=GREY) + label(530, 316, "less reactive", size=16, anchor="end", fill=GREY))
+
+
+@qfig("8:7.1", "8:7.2")
+def temp_change_cups():
+    """exothermic and endothermic reactions: thermometer in a cup; temperature rises (hand warmer, combustion, neutralisation) or falls (cold pack, sherbet, citric acid and sodium hydrogencarbonate)"""
+    def cup(x, t0, t1, c, name):
+        h = 150 * t1 / 40
+        return (_beaker(x, 120, 170, 160, fill="#EAF6FB", level=0.75) + f'<rect x="{x + 75}" y="40" width="20" height="200" rx="10" fill="#fff" {SW3}/>'
+                f'<rect x="{x + 79}" y="{236 - h:.0f}" width="12" height="{h:.0f}" fill="{c}"/><circle cx="{x + 85}" cy="240" r="16" fill="{c}" {SW3}/>'
+                f'{label(x + 85, 26, f"{t0} °C → {t1} °C", size=18)}{label(x + 85, 312, name, size=19)}')
+    return svg(640, 330, cup(60, 20, 34, RED, "hand warmer") + cup(380, 20, 8, BLUE, "cold pack"))
+
+
+@qfig("8:8.1")
+def timing_gates():
+    """measuring speed with light gates (timing gates) and a timer: a trolley on a ramp passes two gates a measured distance apart; speed = distance ÷ time; metres per second (m/s)"""
+    gate = lambda x: f'<path d="M{x} 120V250M{x + 40} 120V250" {SW3}/><path d="M{x} 130H{x + 40}" stroke="{RED}" stroke-width="3" stroke-dasharray="6 5"/>'
+    out = (f'<path d="M40 250H600" {SW}/>{gate(160)}{gate(440)}'
+           f'<g><rect x="60" y="200" width="90" height="40" rx="8" fill="{BLUE}" {SW3}/><circle cx="80" cy="244" r="9" fill="{INK}"/><circle cx="130" cy="244" r="9" fill="{INK}"/></g>'
+           f'<rect x="250" y="40" width="140" height="60" rx="8" fill="{INK}"/>{label(320, 80, "0.80 s", size=24, fill=GREEN)}'
+           f'<path d="M180 120Q240 90 250 70M460 120Q400 90 390 70" fill="none" stroke="{GREY}" stroke-width="3"/>'
+           f'<path d="M180 290H460" {SW3}/><path d="M180 280V300M460 280V300" {SW3}/>{label(320, 318, "distance between the gates: 0.40 m", size=17)}'
+           f'{label(320, 28, "timer", size=17, fill=GREY)}')
+    return svg(640, 330, out)
+
+
+@qfig("8:8.2")
+def dt_shapes():
+    """distance–time graph line shapes: flat line (stationary, not moving), straight sloping line (steady speed), steeper line (faster), curve (speeding up); gradient = speed"""
+    out = ""
+    for i, (path, c) in enumerate((("M0 100H130", GREY), ("M0 100L130 30", BLUE), ("M0 100L70 0", RED), ("M0 100Q100 96 130 6", GREEN))):
+        x = 10 + i * 152
+        out += (f'<g transform="translate({x + 20} 40)"><path d="M0 0V130H140" fill="none" {SW3}/><path d="{path.replace("100", "120").replace("M0 120H130", "M0 80H130")}" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round"/></g>'
+                f'{label(x + 90, 200, "ABCD"[i], size=24)}')
+    return svg(640, 260, out + label(320, 240, "distance (up) against time (along)", size=17, fill=GREY))
+
+
+@qfig("8:8.3")
+def crate_forces():
+    """resultant force on a crate or trolley: forces in newtons (N) shown as arrows with size and direction; balanced and unbalanced forces; pushes to the left and right add up"""
+    out = (f'<rect x="250" y="120" width="140" height="110" rx="6" fill="{BROWN}" {SW3}/><path d="M250 120L390 230M390 120L250 230" stroke="#8A5A2B" stroke-width="5"/>'
+           f'<path d="M40 232H600" {SW}/>'
+           + arrow(250, 150, -150, BLUE, "") + label(150, 134, "60 N", size=20) + arrow(250, 200, -90, BLUE, "") + label(190, 188, "35 N", size=20)
+           + arrow(390, 175, 200, RED, "") + label(500, 158, "120 N", size=20))
+    return svg(640, 260, out)
+
+
+@qfig("8:8.3")
+def skydiver_forces():
+    """balanced and unbalanced forces on a falling skydiver and a parachute: weight (gravity) pulling down, air resistance (drag) pushing up; terminal velocity; resultant force"""
+    def diver(x, up, name):
+        return (f'<g transform="translate({x} 150)"><circle cx="0" cy="-34" r="14" fill="#F2C9A0" {SW3}/><path d="M-30 -10H30M0 -20V24M0 24L-20 54M0 24L20 54" {SW}/></g>'
+                + arrow(x, 210, 80, RED, "", up=True) + label(x + 16, 290, "weight", size=17, anchor="start")
+                + arrow(x, 106, -up, BLUE, "", up=True) + label(x + 16, 92 - up / 2, "air resistance", size=17, anchor="start") + label(x, 316, name, size=18, fill=GREY))
+    return svg(640, 330, diver(170, 30, "just after jumping") + diver(470, 80, "falling at a steady speed"))
+
+
+@qfig("8:8.4")
+def levers_three():
+    """levers and the pivot (fulcrum): seesaw, wheelbarrow and scissors turn about a pivot; effort force and load; moment = force × distance from the pivot"""
+    tri = lambda x, y: f'<path d="M{x - 16} {y + 28}L{x} {y}L{x + 16} {y + 28}Z" fill="{YEL}" {SW3}/>'
+    out = (f'<path d="M20 120L190 90" stroke="{BROWN}" stroke-width="12" stroke-linecap="round"/>{tri(105, 106)}'
+           f'<circle cx="40" cy="96" r="12" fill="{BLUE}"/><circle cx="170" cy="70" r="12" fill="{RED}"/>{label(105, 170, "seesaw", size=19)}'
+           f'<path d="M260 80H360L340 118H280Z" fill="{GREEN}" {SW3}/><path d="M280 100L220 124M300 118L290 140" {SW}/><circle cx="350" cy="130" r="16" fill="#fff" {SW3}/>{label(300, 170, "wheelbarrow", size=19)}'
+           f'<path d="M440 70L600 120M440 120L600 70" stroke="{GREY}" stroke-width="8" stroke-linecap="round"/><circle cx="520" cy="95" r="7" fill="{YEL}" {SW3}/>'
+           f'<circle cx="430" cy="66" r="14" fill="none" stroke="{RED}" stroke-width="6"/><circle cx="430" cy="124" r="14" fill="none" stroke="{RED}" stroke-width="6"/>{label(520, 170, "scissors", size=19)}')
+    return svg(640, 190, out)
+
+
+@qfig("8:8.4")
+def spanner_moment():
+    """moment (turning effect) of a force: a spanner turning a nut; a longer handle (bigger distance from the pivot) gives a bigger moment for the same force; newton metres (N m)"""
+    out = (f'<polygon points="110,140 130,105 170,105 190,140 170,175 130,175" fill="{GREY}" {SW3}/><circle cx="150" cy="140" r="8" fill="{YEL}" {SW3}/>'
+           f'<path d="M150 140L560 140" stroke="{BLUE}" stroke-width="30" stroke-linecap="round"/>'
+           + arrow(540, 60, 66, RED, "", up=True) + label(520, 80, "force 20 N", size=19, anchor="end")
+           + f'<path d="M150 200H540" {SW3}/><path d="M150 190V210M540 190V210" {SW3}/>{label(345, 230, "distance from the pivot: 0.3 m", size=18)}')
+    return svg(640, 250, out)
+
+
+@qfig("8:9.1")
+def wide_narrow():
+    """pressure = force ÷ area: the same weight on a wide area (snowshoe, tractor tyre, wide straps) gives low pressure; on a small area (high heel, sharp knife edge, pin point) gives high pressure; sinking into snow or mud"""
+    out = (f'<path d="M20 230H620" stroke="#B9D8F2" stroke-width="40"/>'
+           f'<rect x="60" y="200" width="220" height="22" rx="10" fill="{BROWN}" {SW3}/><path d="M150 200V120M210 200V120" {SW}/>{label(170, 280, "wide snowshoe", size=19)}'
+           f'<path d="M430 245V140M490 245V140" {SW}/><path d="M424 250H496" stroke="{INK}" stroke-width="10"/>'
+           f'<path d="M410 214q50 30 100 0" fill="none" stroke="#7FAFD9" stroke-width="4"/>{label(460, 280, "narrow boot", size=19)}'
+           f'{label(170, 100, "same weight", size=17, fill=GREY)}{label(460, 100, "same weight", size=17, fill=GREY)}')
+    return svg(640, 300, out)
+
+
+@qfig("8:9.3")
+def gas_box_walls():
+    """gas pressure in a sealed container: gas particles move fast in all directions and collide with (hit) the walls; heating makes them faster, squeezing into a smaller volume makes more collisions"""
+    pts = ((80, 80), (160, 140), (230, 70), (120, 200), (260, 190), (300, 110))
+    out = f'<rect x="40" y="40" width="300" height="210" rx="10" fill="#F4F8FF" {SW}/>'
+    for (x, y), (dx, dy) in zip(pts, ((-30, -20), (30, 20), (40, -20), (-30, 25), (25, 30), (35, -10))):
+        out += f'<circle cx="{x}" cy="{y}" r="11" fill="{BLUE}"/><path d="M{x} {y}l{dx} {dy}" stroke="{BLUE}" stroke-width="3"/>'
+    out += (f'<path d="M332 96l14 -8M332 104l18 0M332 112l14 8" stroke="{RED}" stroke-width="4"/>{label(400, 110, "particle hits the wall", size=18, anchor="start")}'
+            f'{label(190, 285, "sealed box of gas", size=19)}')
+    return svg(640, 300, out)
+
+
+@qfig("8:9.3", "8:13.1")
+def high_low_wind():
+    """atmospheric pressure and wind: air moves from high pressure to low pressure; air is denser near the ground (sea level) than high up"""
+    out = (f'<circle cx="150" cy="150" r="80" fill="#FBE3E1" {SW3}/>{label(150, 166, "H", size=54, fill=RED)}'
+           f'<circle cx="490" cy="150" r="80" fill="#E1ECFB" {SW3}/>{label(490, 166, "L", size=54, fill=BLUE)}'
+           + "".join(f'<path d="M250 {120 + k * 30}H380" stroke="{GREY}" stroke-width="6"/><path d="M372 {110 + k * 30}L392 {120 + k * 30}L372 {130 + k * 30}Z" fill="{GREY}"/>' for k in range(3))
+           + label(320, 100, "wind", size=20) + label(150, 262, "high pressure", size=18) + label(490, 262, "low pressure", size=18))
+    return svg(640, 280, out)
+
+
+@qfig("8:9.5")
+def tea_diffusion():
+    """diffusion is faster when hot: a tea bag (or a drop of dye) spreading in a cup of hot water and a cup of cold water; particles move from high concentration to low concentration"""
+    def cup(x, n, spread, name, c):
+        return (_beaker(x, 80, 200, 190, fill=c, level=0.8) + f'<rect x="{x + 80}" y="210" width="40" height="40" rx="4" fill="{BROWN}" {SW3}/><path d="M{x + 100} 210V40" stroke="{GREY}" stroke-width="2"/>'
+                + _dots(x + 100 - spread, 250 - spread, 2 * spread, spread, n, r=5, c="#8A5A2B", seed=x) + label(x + 100, 300, name, size=19))
+    return svg(640, 320, cup(40, 30, 90, "hot water", "#FBE3E1") + cup(380, 12, 30, "cold water", "#E1ECFB"))
+
+
+@qfig("8:9.5", "8:2.2")
+def alveolus_gases():
+    """gas exchange by diffusion in the lungs: oxygen diffuses from an air sac (alveolus) into the blood in a capillary; carbon dioxide diffuses from the blood into the air sac"""
+    out = (f'<circle cx="220" cy="160" r="110" fill="#FDE2E2" {SW}/>{label(220, 110, "air sac", size=19)}'
+           f'<path d="M340 40Q300 160 340 290" fill="none" stroke="{RED}" stroke-width="34" stroke-linecap="round"/>{label(480, 50, "capillary (blood)", size=18)}'
+           + arrow(240, 150, 86, BLUE, "") + arrow(326, 200, -86, GREY, "")
+           + arrow(380, 250, 50, BLUE, "") + label(442, 257, "oxygen", size=17, anchor="start")
+           + arrow(380, 290, 50, GREY, "") + label(442, 297, "carbon dioxide", size=17, anchor="start"))
+    return svg(640, 310, out)
+
+
+@qfig("8:10.1")
+def transparency3():
+    """light passes through transparent materials (clear glass), some light through translucent materials (frosted glass, tissue paper) and none through opaque materials (wood) which make a shadow; light travels in straight lines"""
+    out = f'{_candle(50, 170)}'
+    for i, (name, c, op) in enumerate((("clear glass", "#E6F4FF", 1), ("frosted glass", "#DDE3EA", 0.5), ("wood", BROWN, 0))):
+        y = 40 + i * 100
+        out += (f'<path d="M80 150L200 {y + 40}" stroke="{YEL}" stroke-width="10" opacity=".9"/><rect x="200" y="{y}" width="26" height="80" rx="4" fill="{c}" {SW3}/>'
+                + (f'<path d="M226 {y + 40}H430" stroke="{YEL}" stroke-width="10" opacity="{op}"/>' if op else f'<rect x="226" y="{y + 10}" width="204" height="60" fill="#5B6577" opacity=".25"/>')
+                + label(446, y + 46, name, size=17, anchor="start"))
+    return svg(640, 340, out)
+
+
+@qfig("8:10.3")
+def straw_glass():
+    """refraction: a straw (pencil) in a glass of water looks bent at the surface because light changes speed and direction going from water into air"""
+    out = (_beaker(220, 60, 200, 240, fill="#CFE3FF", level=0.6)
+           + f'<path d="M180 30L300 156" stroke="{RED}" stroke-width="14" stroke-linecap="round"/><path d="M300 156L370 280" stroke="{RED}" stroke-width="14" stroke-linecap="round" opacity=".8"/>'
+           + label(520, 140, "water surface", size=17) + f'<path d="M450 136L420 156" stroke="{INK}" stroke-width="2"/>'
+           + label(520, 260, "straw looks bent", size=17))
+    return svg(640, 320, out)
+
+
+@qfig("8:10.5")
+def filters_light():
+    """coloured light: white light through a red filter comes out red (the filter absorbs the other colours); a blue object looks black in red light; primary colours of light red, green and blue"""
+    out = (f'<path d="M40 150H240" stroke="#fff" stroke-width="26"/><path d="M40 150H240" stroke="{INK}" stroke-width="2" stroke-dasharray="4 4"/>{label(140, 120, "white light", size=18)}'
+           f'<rect x="240" y="80" width="26" height="140" rx="4" fill="{RED}" opacity=".85" {SW3}/>{label(253, 250, "red filter", size=18)}'
+           f'<path d="M266 150H520" stroke="{RED}" stroke-width="20"/><circle cx="560" cy="150" r="40" fill="#C0504D" {SW3}/>{label(560, 220, "red ball", size=18)}')
+    return svg(640, 270, out)
+
+
+@qfig("8:11.1")
+def compass_ring():
+    """magnetic field of a bar magnet shown with plotting compasses: compass needles point along the field lines, from the north pole (N) to the south pole (S)"""
+    import math
+    out = f'<rect x="220" y="145" width="100" height="50" fill="{RED}" {SW3}/><rect x="320" y="145" width="100" height="50" fill="{BLUE}" {SW3}/>{label(270, 179, "N", size=26, fill="#fff")}{label(370, 179, "S", size=26, fill="#fff")}'
+    for k in range(12):
+        a = (k + 0.5) / 12 * 2 * math.pi; x, y = 320 + 230 * math.cos(a), 170 + 130 * math.sin(a)
+        bx = by = 0
+        for px, q in ((250, 1), (390, -1)):   # field of the N pole (pushes out) and the S pole (pulls in)
+            dx, dy = x - px, y - 170; r3 = (dx * dx + dy * dy) ** 1.5; bx += q * dx / r3; by += q * dy / r3
+        ang = math.degrees(math.atan2(by, bx))
+        out += f'<g transform="translate({x:.0f} {y:.0f}) rotate({ang:.0f})"><circle r="20" fill="#fff" {SW3}/><path d="M0 -4L14 0L0 4Z" fill="{RED}"/><path d="M0 -4L-14 0L0 4Z" fill="{GREY}"/></g>'
+    return svg(640, 340, out)
+
+
+@qfig("8:11.2", "8:11.3")
+def coil_nail():
+    """electromagnet: a coil of insulated wire wrapped around an iron nail (core) connected to a cell picks up paperclips; more turns or more current makes it stronger; switch off and it loses its magnetism"""
+    coil = "".join(f'<ellipse cx="{200 + k * 22}" cy="140" rx="10" ry="34" fill="none" stroke="{ORANGE}" stroke-width="5"/>' for k in range(10))
+    out = (f'<rect x="170" y="128" width="280" height="24" rx="4" fill="{GREY}" {SW3}/>{coil}'
+           f'<path d="M200 106V60H280M400 106V60H340" fill="none" {SW3}/><path d="M280 44V76M290 52V68M330 44V76M340 52V68" {SW3}/>'
+           + "".join(f'<path d="M{460 + k * 6} {160 + k * 22}h22a6 6 0 0 1 0 12h-18" fill="none" stroke="{GREY}" stroke-width="3"/>' for k in range(4))
+           + label(310, 30, "cells", size=17) + label(300, 220, "iron nail inside a coil of wire", size=18) + label(530, 270, "paperclips", size=17))
+    return svg(640, 290, out)
+
+
+@qfig("8:12.1", "8:12.2", "8:12.3")
+def resource_cards():
+    """energy resources: fossil fuels coal, oil and natural gas (non-renewable, will run out) and wind, solar, hydroelectric (renewable, will not run out); fuels for power stations"""
+    items = (("coal", '<path d="M-30 20L-20 -14L10 -24L32 0L24 22Z" fill="#333"/>'), ("oil", f'<path d="M-14 -30H14V30H-14Z" fill="#5B4636"/><path d="M-14 -16H14" stroke="{YEL}" stroke-width="5"/>'),
+             ("gas", f'<path d="M0 -30C24 0 18 28 0 28C-18 28 -24 0 0 -30Z" fill="{BLUE}"/>'), ("wind", f'<path d="M0 -10V34M0 -10L-24 -32M0 -10L28 -20M0 -10L-4 18" {SW3}/>'),
+             ("solar", f'<path d="M-30 20L-18 -20H30L18 20Z" fill="#2F4D8A" {SW3}/>'), ("water", f'<path d="M-30 0q15 -12 30 0t30 0M-30 16q15 -12 30 0t30 0" fill="none" stroke="{BLUE}" stroke-width="5"/>'))
+    out = ""
+    for i, (n, g) in enumerate(items):
+        x = 60 + i * 102
+        out += f'<rect x="{x - 46}" y="40" width="92" height="110" rx="10" fill="#fff" {SW3}/><g transform="translate({x} 86)">{g}</g>{label(x, 140, n, size=17)}'
+    return svg(640, 180, out)
+
+
+@qfig("8:13.2")
+def greenhouse_sources():
+    """greenhouse gases (carbon dioxide, methane) from human activities: burning fossil fuels in cars and factories, cutting down forests (deforestation), farming cattle; global warming and climate change"""
+    out = (f'<rect x="40" y="170" width="90" height="70" fill="{GREY}" {SW3}/><rect x="96" y="100" width="22" height="70" fill="{GREY}" {SW3}/>'
+           f'<circle cx="114" cy="80" r="16" fill="#9AA3B2"/><circle cx="132" cy="56" r="20" fill="#B6BDC9"/>{label(90, 270, "factory", size=17)}'
+           f'<rect x="200" y="200" width="120" height="36" rx="12" fill="{RED}" {SW3}/><circle cx="226" cy="240" r="12" fill="{INK}"/><circle cx="296" cy="240" r="12" fill="{INK}"/>'
+           f'<circle cx="190" cy="226" r="10" fill="#B6BDC9"/>{label(260, 270, "car", size=17)}'
+           f'<rect x="372" y="212" width="26" height="28" fill="{BROWN}" {SW3}/><ellipse cx="385" cy="212" rx="13" ry="5" fill="#E8C99A" {SW3}/><rect x="410" y="222" width="80" height="18" rx="9" fill="{BROWN}" {SW3}/>{label(430, 270, "cut trees", size=17)}'
+           f'<ellipse cx="540" cy="210" rx="50" ry="28" fill="#fff" {SW3}/><circle cx="580" cy="196" r="16" fill="#fff" {SW3}/><path d="M510 236V254M570 236V254" {SW3}/>{label(540, 270, "cattle", size=17)}'
+           f'{label(320, 40, "these add greenhouse gases to the air", size=18, fill=GREY)}')
+    return svg(640, 290, out)
+
+
+@qfig("8:14.1")
+def galaxy_shapes():
+    """galaxies: spiral, elliptical and irregular galaxies are huge groups of billions of stars held together by gravity; the Milky Way is a spiral galaxy"""
+    import math
+    sp = "".join(f'<circle cx="{120 + r * math.cos(a + r / 18):.0f}" cy="{150 + 0.6 * r * math.sin(a + r / 18):.0f}" r="2.5" fill="#fff"/>' for a in (0, math.pi) for r in range(8, 100, 4))
+    import random
+    g = random.Random(4)
+    el = "".join(f'<circle cx="{320 + 70 * r * math.cos(a):.0f}" cy="{150 + 42 * r * math.sin(a):.0f}" r="2.5" fill="#fff"/>' for r, a in ((g.random() ** 0.7, g.uniform(0, 6.3)) for _ in range(110)))
+    ir = "".join(f'<circle cx="{cx + g.gauss(0, 18):.0f}" cy="{cy + g.gauss(0, 14):.0f}" r="2.5" fill="#fff"/>' for cx, cy in ((490, 120), (545, 170), (505, 190)) for _ in range(16))
+    out = (f'<rect x="0" y="40" width="640" height="220" rx="16" fill="#1B2433"/>{sp}{el}{ir}'
+           + label(120, 290, "spiral", size=19) + label(320, 290, "elliptical", size=19) + label(530, 290, "irregular", size=19))
+    return svg(640, 300, out)
+
+
+@qfig("8:14.2")
+def star_planets():
+    """planetary system: planets (and dwarf planets, asteroids, comets) orbit a star because of gravity; exoplanets orbit other stars; inner rocky planets and outer gas giants"""
+    out = f'<circle cx="80" cy="150" r="56" fill="{YEL}" {SW3}/>{label(80, 236, "star", size=18)}'
+    for i, (r, c, d) in enumerate(((10, GREY, 170), (14, ORANGE, 240), (15, BLUE, 310), (12, RED, 380), (34, "#E3B27A", 480), (28, "#E8D49A", 590))):
+        out += f'<path d="M80 {150 - d + 80}A{d - 80} {d - 80} 0 0 1 80 {150 + d - 80}" fill="none" stroke="{GREY}" stroke-width="1.5" stroke-dasharray="4 6"/>' if False else ""
+        out += f'<circle cx="{d}" cy="150" r="{r}" fill="{c}" {SW3}/>'
+    return svg(640, 260, out + label(275, 210, "rocky planets", size=17, fill=GREY) + label(535, 210, "gas giants", size=17, fill=GREY))
+
+
+LIBRARY.update({n: f for n, f in list(globals().items()) if n in QFIG})
+
+
+# the library drawings' lessons, for question pictures (tools/video_figs.py)
+QFIG.update({"plate": ("8:1.1",), "iodine": ("8:1.1",), "car": ("8:1.1",), "energy_curves": ("8:1.1",), "gut": ("8:1.1",), "repair": ("8:1.1",), "kj_bars": ("8:1.1",), "bear": ("8:1.1",), "vitamins": ("8:1.1",), "glasses": ("8:1.1",), "calcium": ("8:1.1",), "fuel_order": ("8:1.1",), "balance": ("8:1.2",), "needs": ("8:1.2",), "eat_plate": ("8:1.2",), "malnutrition": ("8:1.2",), "lunchbox": ("8:1.2",), "junk_lunch": ("8:1.2",), "sleep": ("8:1.3",), "exercise": ("8:1.3",), "heart_rate": ("8:1.3",), "smoking": ("8:1.3",), "skeleton": ("8:2.1",), "joints": ("8:2.1",), "model_arm": ("8:2.1",), "muscle_pair": ("8:2.1",), "airways": ("8:2.2",), "chest": ("8:2.2",), "limewater": ("8:2.2",), "gas_bars": ("8:2.2",), "exchange": ("8:2.2",), "mito_cell": ("8:2.2",), "blood": ("8:2.3",), "blood_tube": ("8:2.3",), "blood_cells": ("8:2.3",), "blood_groups": ("8:2.3",), "levels": ("8:3.1",), "habitats": ("8:3.1",), "choice_chamber": ("8:3.1",), "daisy_bars": ("8:3.1",), "adaptations": ("8:3.1",), "seed_vault": ("8:3.2",), "banyan": ("8:3.2",), "fragments": ("8:3.2",), "two_jars": ("8:3.2",), "mercury": ("8:3.2",), "helium": ("8:4.1",), "bricks": ("8:4.1",), "balloon_water": ("8:4.1",), "charges": ("8:4.1",), "sodium": ("8:4.1",), "carbon": ("8:4.1",), "hydrogen_pair": ("8:4.1",), "isotopes": ("8:4.1",), "blocks": ("8:4.1",), "models": ("8:4.2",), "gold_foil": ("8:4.2",), "matter_tree": ("8:5.1",), "two_beakers_mix": ("8:5.1",), "purity_bar": ("8:5.1",), "carats": ("8:5.1",), "separations": ("8:5.2",), "chromatography": ("8:5.2",), "dissolve": ("8:5.3",), "concentration": ("8:5.3",), "saturated": ("8:5.3",), "kno3_curve": ("8:5.3",), "flame_test": ("8:6.1",), "extraction": ("8:6.1",), "water_metals": ("8:6.2",), "h2_graph": ("8:6.2",), "acid_tubes": ("8:6.3",), "temp_bars": ("8:6.3",), "series": ("8:6.4",), "displacement": ("8:6.4",), "thermo_beaker": ("8:7.1",), "energy_profile": ("8:7.1",), "temp_chart": ("8:7.1",), "speeds": ("8:8.1",), "speed_triangle": ("8:8.1",), "track": ("8:8.1",), "lee_run": ("8:8.1",), "chase": ("8:8.1",), "cyclist": ("8:8.1",), "tug": ("8:8.3",), "cones": ("8:8.3",), "box_forces": ("8:8.3",), "door": ("8:8.4",), "coins_ruler": ("8:8.4",), "pfa_triangle": ("8:9.1",), "pushpin": ("8:9.1",), "press_tiles": ("8:9.1",), "brick_clay": ("8:9.1",), "bottle_jets": ("8:9.2",), "depth_graph": ("8:9.2",), "gas_boxes": ("8:9.3",), "mountain_air": ("8:9.3",), "states3": ("8:9.4",), "diffuse_beakers": ("8:9.5",), "perfume_room": ("8:9.5",), "em_spectrum": ("8:10.1",), "beams3": ("8:10.1",), "cards_line": ("8:10.1",), "materials3": ("8:10.1",), "specular_diffuse": ("8:10.2",), "mirror_image": ("8:10.2",), "reflect_data": ("8:10.2",), "cup_coin": ("8:10.3",), "raindrop": ("8:10.4",), "poles": ("8:11.1",), "magnet_pick": ("8:11.1",), "field": ("8:11.1",), "electromagnet": ("8:11.2",), "clips_graph": ("8:11.2",), "power_station": ("8:12.2",), "co2_bars": ("8:12.2",), "fission": ("8:12.2",), "cans_sun": ("8:12.3",), "wind_turbine": ("8:12.3",), "climate_graph": ("8:13.1",), "torches": ("8:13.1",), "sun_rays": ("8:13.1",), "co2_curve": ("8:13.2",), "jars_lamp": ("8:13.2",), "greenhouse": ("8:13.2",), "cattle": ("8:13.2",), "galaxy": ("8:14.1",), "balloon": ("8:14.1",), "solar_system": ("8:14.2",), "orbit_bars": ("8:14.2",), "comet": ("8:14.2",)})
+
+
+# ---------------------------------------------------------------- question pictures, second batch (12 Dec 2026)
+@qfig("8:9.4")
+def heat_expand():
+    """the particle model: when a solid, liquid or gas is heated its particles move faster and spread out, so it expands (a bigger volume); cooling makes it contract; particles do not get bigger"""
+    out = ("".join(f'<circle cx="{90 + (k % 5) * 26}" cy="{110 + (k // 5) * 26}" r="11" fill="{BLUE}"/>' for k in range(20))
+           + f'<rect x="70" y="90" width="140" height="120" fill="none" {SW3}/>{label(140, 250, "cold", size=18)}'
+           + "".join(f'<circle cx="{410 + (k % 5) * 38}" cy="{94 + (k // 5) * 38}" r="11" fill="{RED}"/>' for k in range(20))
+           + f'<rect x="388" y="72" width="204" height="166" fill="none" {SW3}/>{label(490, 270, "hot: particles spread out", size=18)}'
+           + arrow(240, 150, 120, ORANGE, "") + label(300, 130, "heat", size=18))
+    return svg(640, 290, out)
+
+
+@qfig("8:10.2")
+def mirror_normal():
+    """law of reflection: a ray of light hits a plane mirror; the normal is drawn at 90° to the mirror; the angle of incidence equals the angle of reflection"""
+    out = (f'<path d="M60 240H580" stroke="{GREY}" stroke-width="10"/>' + "".join(f'<path d="M{70 + k * 30} 246l-14 18" stroke="{GREY}" stroke-width="3"/>' for k in range(17))
+           + f'<path d="M320 240V50" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6"/>{label(320, 40, "normal", size=17)}'
+           + f'<path d="M140 80L320 240L500 80" fill="none" stroke="{RED}" stroke-width="5"/>'
+           + f'<path d="M290 214A40 40 0 0 1 320 200" fill="none" stroke="{BLUE}" stroke-width="3"/><path d="M320 200A40 40 0 0 1 350 214" fill="none" stroke="{GREEN}" stroke-width="3"/>'
+           + label(120, 70, "incoming ray", size=17) + label(520, 70, "reflected ray", size=17) + label(320, 290, "plane mirror", size=17))
+    return svg(640, 300, out)
+
+
+@qfig("8:10.3")
+def block_refraction():
+    """refraction in a glass block: light slows down and bends towards the normal going into glass, and bends away from the normal coming out into air"""
+    out = (f'<rect x="200" y="90" width="240" height="140" fill="#DDEFFA" opacity=".9" {SW3}/>'
+           f'<path d="M100 20L250 90L340 230L490 300" fill="none" stroke="{RED}" stroke-width="5"/>'
+           f'<path d="M250 40V140M340 180V280" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6"/>{label(540, 166, "glass block", size=18)}{label(80, 50, "air", size=17)}')
+    return svg(640, 310, out)
+
+
+@qfig("8:6.2")
+def sodium_water():
+    """metals and water: sodium and potassium react quickly with cold water, fizzing and moving about on the surface, making hydrogen gas and an alkaline metal hydroxide solution"""
+    out = (f'<path d="M60 120V260H580V120" fill="none" {SW}/><rect x="63" y="150" width="514" height="107" fill="#CFE3FF"/>'
+           f'<rect x="290" y="138" width="40" height="22" rx="8" fill="#C9CFD8" {SW3}/>' + "".join(f'<circle cx="{270 + k * 14}" cy="{126 - (k % 3) * 10}" r="5" fill="#fff" {SW3}/>' for k in range(6))
+           + f'<path d="M330 150q30 -4 60 6" fill="none" stroke="{GREY}" stroke-width="3" stroke-dasharray="5 5"/>{label(310, 300, "a small piece of sodium on water", size=18)}{label(450, 100, "fizzing", size=17)}')
+    return svg(640, 320, out)
+
+
+@qfig("8:13.2")
+def ice_age_cycle():
+    """Earth's climate changes naturally in cycles: ice ages (glacial periods, cold, more ice) and warmer interglacial periods; now human activity is warming the climate quickly"""
+    import math
+    pts = " ".join(f"{60 + t * 5},{170 - 60 * math.sin(t / 10) - 20 * math.sin(t / 3.7):.0f}" for t in range(100))
+    lx, ly = pts.split()[-1].split(',')
+    out = (f'<path d="M60 40V260H580" fill="none" {SW3}/><polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="4"/>'
+           f'<path d="M{lx} {ly}L575 50" stroke="{RED}" stroke-width="5"/>{label(320, 296, "time (thousands of years ago → now)", size=17)}'
+           f'{label(170, 60, "warm", size=17, fill=RED)}{label(330, 250, "ice age", size=17, fill=BLUE)}')
+    return svg(640, 310, out)
+
+
+LIBRARY.update({n: f for n, f in list(globals().items()) if n in QFIG and n not in LIBRARY and callable(f)})
