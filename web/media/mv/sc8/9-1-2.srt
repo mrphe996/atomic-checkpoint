@@ -1,0 +1,143 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:03,890
+Lesson 9.1: Pressure.
+
+4
+00:00:03,940 --> 00:00:12,210
+In this lesson, you will learn to calculate pressure equals force divided by area and explain how changing the area changes the pressure.
+
+5
+00:00:12,260 --> 00:00:22,800
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,850 --> 00:00:25,450
+Welcome to Unit 9: Pressure and Diffusion.
+
+7
+00:00:25,500 --> 00:00:34,890
+Deep underground, heat builds up pressure that pushes hot water and steam towards the surface, where we can use its geothermal energy for electricity.
+
+8
+00:00:34,940 --> 00:00:43,600
+In this unit, we'll explore pressure in solids, liquids and gases, and how particles spread out by diffusion.
+
+9
+00:00:43,650 --> 00:00:47,510
+Pressure is the amount of force acting on a given area.
+
+10
+00:00:47,560 --> 00:00:54,440
+When you pump up a bicycle tyre, the air inside presses on the inner surface, making the tyre firm.
+
+11
+00:00:54,490 --> 00:00:57,470
+We calculate pressure by dividing the force by the area.
+
+12
+00:00:57,520 --> 00:01:00,740
+It's measured in newtons per square metre.
+
+13
+00:01:00,790 --> 00:01:05,890
+The triangle helps us rearrange: force equals pressure times area.
+
+14
+00:01:05,940 --> 00:01:10,930
+A rock weighing 5000 newtons rests on an area of 0.5 square metres.
+
+15
+00:01:10,980 --> 00:01:17,500
+The pressure is 5000 divided by 0.5: 10 thousand newtons per square metre.
+
+16
+00:01:17,550 --> 00:01:24,370
+Now the other way: a truck exerts 10 thousand newtons per square metre over 0.4 square metres.
+
+17
+00:01:24,420 --> 00:01:29,800
+The force is 10 thousand times 0.4: 4000 newtons.
+
+18
+00:01:29,850 --> 00:01:32,480
+The same force can give very different pressures.
+
+19
+00:01:32,530 --> 00:01:40,180
+When you press a pushpin, the force from your thumb is spread over the broad head, but it's concentrated on the tiny point.
+
+20
+00:01:40,230 --> 00:01:55,500
+The smaller the area, the greater the pressure, so the pin goes in easily.
+
+21
+00:01:55,550 --> 00:02:01,540
+Knives and axes have a very thin cutting edge, a small area, so they exert a high pressure and cut easily.
+
+22
+00:02:01,590 --> 00:02:07,670
+As they're used, the edge gets wider and blunt, so we sharpen them to keep the area small.
+
+23
+00:02:07,720 --> 00:02:17,460
+Skis, snowboards and surfboards do the opposite: their large area spreads the rider's weight, reducing the pressure so they don't sink.
+
+24
+00:02:17,510 --> 00:02:31,170
+A 700 newton skier on 1.4 square metres of skis exerts just 500 newtons per square metre.
+
+25
+00:02:31,220 --> 00:02:33,660
+Two identical bricks have the same weight.
+
+26
+00:02:33,710 --> 00:02:39,220
+One lies flat on a block of soft modelling clay; the other stands on its end.
+
+27
+00:02:39,270 --> 00:02:42,050
+Predict: which brick will sink deeper into the clay?
+
+28
+00:02:42,100 --> 00:02:43,980
+Pause and decide.
+
+29
+00:02:44,030 --> 00:02:44,370
+Watch.
+
+30
+00:02:44,420 --> 00:02:48,000
+Both bricks press down on the clay with the same force.
+
+31
+00:02:48,050 --> 00:02:51,630
+The brick standing on its end makes a much deeper dent.
+
+32
+00:02:51,680 --> 00:02:54,940
+The flat brick hardly sinks at all.
+
+33
+00:02:54,990 --> 00:02:56,160
+Explain what you saw.
+
+34
+00:02:56,210 --> 00:03:00,720
+The force is the same, but the brick on its end pushes on a much smaller area.
+
+35
+00:03:00,770 --> 00:03:07,510
+Pressure equals force divided by area, so a smaller area gives a bigger pressure, and the clay is pushed in further.
+
+36
+00:03:07,560 --> 00:03:21,830
+Pause and explain it in your own words.

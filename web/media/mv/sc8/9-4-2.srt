@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 8 Science.
+
+3
+00:00:02,650 --> 00:00:05,260
+Lesson 9.4: The particle model and pressure.
+
+4
+00:00:05,310 --> 00:00:14,450
+In this lesson, you will learn to use the particle model of solids, liquids and gases to explain compression, expansion and how pressure makes diamonds.
+
+5
+00:00:14,500 --> 00:00:24,990
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:25,040 --> 00:00:27,260
+The particle model explains pressure.
+
+7
+00:00:27,310 --> 00:00:32,910
+In a solid, strong forces hold particles close together, vibrating in place.
+
+8
+00:00:32,960 --> 00:00:41,370
+In a liquid, weaker forces let particles slide past each other, so liquids flow, but they're still close together and can't be squashed.
+
+9
+00:00:41,420 --> 00:00:57,380
+In a gas, particles are far apart and move fast in all directions, so gases are easy to compress.
+
+10
+00:00:57,430 --> 00:01:03,800
+When a substance is heated, its particles gain energy, move faster and spread further apart, so it expands.
+
+11
+00:01:03,850 --> 00:01:10,400
+With enough energy, they break away from each other and the substance changes state, melting and then boiling.
+
+12
+00:01:10,450 --> 00:01:18,840
+Expanding and changing state can greatly increase pressure.
+
+13
+00:01:18,890 --> 00:01:25,620
+Natural diamonds form deep in the Earth's mantle, where the weight of the rocks above creates enormous pressure.
+
+14
+00:01:25,670 --> 00:01:32,610
+Combined with high temperatures, this forces carbon atoms into diamond's special crystal structure.
+
+15
+00:01:32,660 --> 00:01:39,890
+Today, about 99 percent of synthetic diamonds are made in labs using high pressure and high temperature.
+
+16
+00:01:39,940 --> 00:01:47,870
+Scientists have even grown diamonds at normal atmospheric pressure, at 1025 degrees Celsius, using a liquid metal alloy.
+
+17
+00:01:47,920 --> 00:02:05,950
+Lab-grown diamonds have many industrial uses.

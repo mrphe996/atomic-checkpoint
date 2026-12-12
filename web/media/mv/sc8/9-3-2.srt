@@ -1,0 +1,135 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,610
+Stage 8 Science.
+
+3
+00:00:02,660 --> 00:00:04,130
+Lesson 9.3: Gas pressure.
+
+4
+00:00:04,180 --> 00:00:13,420
+In this lesson, you will learn to explain gas pressure and atmospheric pressure using particle collisions, and how heating or squeezing a gas changes it.
+
+5
+00:00:13,470 --> 00:00:24,010
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:24,060 --> 00:00:27,580
+Gas particles are always moving fast and bumping into things.
+
+7
+00:00:27,630 --> 00:00:30,090
+Each collision with a surface pushes on it.
+
+8
+00:00:30,140 --> 00:00:32,260
+That's gas pressure.
+
+9
+00:00:32,310 --> 00:00:38,350
+In an inflated balloon, more particles push on the inside than the outside, so the balloon holds its shape.
+
+10
+00:00:38,400 --> 00:00:45,480
+More particles mean more collisions and more pressure.
+
+11
+00:00:45,530 --> 00:00:53,080
+Heating a gas gives its particles more energy, so they move faster and hit the walls more often and harder: the pressure increases.
+
+12
+00:00:53,130 --> 00:01:01,780
+A cold beach ball from the fridge feels soft, but warm it up and it gets harder.
+
+13
+00:01:01,830 --> 00:01:07,990
+Squeezing a gas into a smaller volume means the particles hit the walls more often, so the pressure rises.
+
+14
+00:01:08,040 --> 00:01:16,000
+That's what happens when you sit on an exercise ball.
+
+15
+00:01:16,050 --> 00:01:17,760
+Air is always pressing on us.
+
+16
+00:01:17,810 --> 00:01:19,520
+This is atmospheric pressure.
+
+17
+00:01:19,570 --> 00:01:23,300
+Climb a high mountain, and the pressure falls.
+
+18
+00:01:23,350 --> 00:01:29,640
+Near Earth's surface, gravity pulls air particles closer together, so the air is denser, with more collisions.
+
+19
+00:01:29,690 --> 00:01:36,860
+And at sea level there's more air above, pressing down.
+
+20
+00:01:36,910 --> 00:01:39,010
+Pressure differences let us breathe.
+
+21
+00:01:39,060 --> 00:01:45,340
+When your chest expands, the pressure in your lungs drops below the air pressure outside, so air flows in.
+
+22
+00:01:45,390 --> 00:01:48,450
+Gas always moves from high pressure to low pressure.
+
+23
+00:01:48,500 --> 00:01:55,080
+That's what causes wind, too.
+
+24
+00:01:55,130 --> 00:01:58,080
+Gas pressure is at work around us all the time.
+
+25
+00:01:58,130 --> 00:02:00,130
+Here are four everyday examples.
+
+26
+00:02:00,180 --> 00:02:09,760
+Pump more air into a bicycle tyre and there are more particles hitting the inside walls, so the pressure rises and the tyre feels firm.
+
+27
+00:02:09,810 --> 00:02:12,170
+Aerosol cans warn you never to heat them.
+
+28
+00:02:12,220 --> 00:02:18,740
+Hotter gas particles move faster and hit the walls harder, so the pressure could burst the can.
+
+29
+00:02:18,790 --> 00:02:22,170
+When you suck on a straw you lower the pressure inside it.
+
+30
+00:02:22,220 --> 00:02:27,670
+The higher air pressure on the drink outside pushes the liquid up the straw.
+
+31
+00:02:27,720 --> 00:02:32,600
+High up a mountain, the air pressure is lower, so each breath contains less oxygen.
+
+32
+00:02:32,650 --> 00:02:36,870
+Climbers on the highest peaks often carry oxygen tanks.
+
+33
+00:02:36,920 --> 00:02:42,050
+In every example, the pressure comes from moving gas particles colliding with surfaces.
+
+34
+00:02:42,100 --> 00:02:56,230
+Pause and think of one more example.
