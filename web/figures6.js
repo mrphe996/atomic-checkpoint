@@ -264,8 +264,9 @@
     tablet: () => `<circle cx="0" cy="0" r="20" fill="#fff" ${OS}/><path d="M-14 0 H14" stroke="#B0BEC5" stroke-width="3"/>${[[-8, -10], [6, -12], [10, 8], [-10, 10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#9BC5F2"/>`).join('')}`,
   };
   // vfig: a still from a Science 7–9 lesson video (tools/video_figs.py), fetched once and drawn inline so it uses the page font
+  const VSRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '', VBASE = /figures6\.js/.test(VSRC) ? VSRC.replace(/figures6\.js.*$/, '') : '';   // the site root, also from /library/
   const VF = {}, vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
-    (VF[f] = VF[f] || fetch(`library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '')).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
+    (VF[f] = VF[f] || fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '')).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
   if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true });
   F.vfig = (o = {}) => ({ svg: `<div class="vfig" data-f="${String(o.f || '').replace(/[^\w/]/g, '')}"></div>`, a: {} });
   F.sciCards = (o = {}) => {

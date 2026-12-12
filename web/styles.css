@@ -237,6 +237,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* figures and interactive parts */
 .fig{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:8px;margin:8px 0;max-width:580px;box-shadow:0 3px 0 var(--line)}
 .fig svg{display:block;width:100%;height:auto}
+.vfig text{font-weight:700}
 .fig .spot{cursor:pointer}
 .fig .spot .dot{fill:#fff;stroke:var(--blue);stroke-width:3}
 .fig .spot:hover .dot,.fig .spot:focus .dot{fill:var(--gold)}
