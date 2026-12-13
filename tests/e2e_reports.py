@@ -40,5 +40,7 @@ with sync_playwright() as p:
     p2.evaluate("(async()=>{ await Backend.signUp({email:'xp7@example.com',password:'password123',name:'Lan Test',birthYear:2013,grade:'Year 7',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(7); await Core.switchUnit(5); location.hash='xp'; })()")
     p2.wait_for_selector('#xpSheet', timeout=20000); href = p2.get_attribute('#xpSheet', 'href')
     ok(href.startswith('media/books/s7u05.pdf') and '#page=' in href, 'R12 The experiment room links to its printable worksheet in the lesson PDF ' + href)
+    p2.evaluate("location.hash='u-5'"); p2.wait_for_selector('#readPdf', timeout=15000)
+    ok(p2.get_attribute('#readPdf', 'href').startswith('media/books/s7u05.pdf') and 'lesson book' in p2.inner_text('#readFirst'), 'R13 The unit page downloads the same lesson book, not the old pre-reading pack')
     ok(not errs, 'R11 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

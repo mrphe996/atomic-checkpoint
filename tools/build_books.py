@@ -299,13 +299,15 @@ def build(stage, units, sci=False, esl=False):
                 im.save(os.path.join(img_dir, f"p{i:04d}.webp"), "WEBP", quality=90)
             import hashlib
             ver = hashlib.sha1(open(pdf_out, "rb").read()).hexdigest()[:10]
-            idx[key] = {"title": title, "pages": len(pngs), "dir": f"media/books/{key}/", "ext": "webp", "pdf": f"media/books/{key}.pdf?v={ver}", "v": ver,
+            rh = hashlib.sha1(json.dumps([x.get("read") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]   # what the Read blocks were when printed (tests/check_sci_books.py)
+            idx[key] = {"read": rh, "title": title, "pages": len(pngs), "dir": f"media/books/{key}/", "ext": "webp", "pdf": f"media/books/{key}.pdf?v={ver}", "v": ver,
                         "secs": {k: list(v) for k, v in pages.items() if k not in ("cover",)}}
             for s in secs:
                 a, b = pages[s["id"]]; bk = s.pop("book")
                 s.pop("_tries", None); s.pop("_words", None)
                 s["pdf"] = [{"book": key, "p0": a, "p1": b, "label": f"pages {a}–{b}" if b > a else f"page {a}", "title": f"{'Revision note' if esl else 'Lesson ' + s['id'] + ' notes'} · {s['title']}",
                              "note": bk.get("note") or "", "look": bk.get("look") or [], **({"kind": "revision"} if esl else {})}]
+            if sci: d["unit"]["read"] = idx[key]["pdf"]   # the unit card's "Download PDF" is this book (it was an older pre-reading pack)
             json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False)
             print(key, len(pngs), "pages", {k: v for k, v in pages.items()})
         br.close()
