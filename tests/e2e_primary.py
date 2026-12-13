@@ -25,10 +25,10 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='checkout-6'"); pg.wait_for_timeout(600); pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===6", timeout=10000); pg.wait_for_timeout(600)
     ok(pg.evaluate("Core.IS_PRIMARY && Core.unitCount()===6 && Core.INDEX.units.every(u => u.ready)"), 'P2 Stage 6 has 6 units, all open')
     s = pg.evaluate("Core.C.sections.map(s => ({id: s.id, req: s.req.length, say: s.req.filter(q => q.type==='say').length, aud: s.req.filter(q => q.audio && q.type!=='say').length, lab: !!s.lab, vocab: (s.vocab||[]).length, stops: s.stops.length, src: s.video.src}))")
-    ok(len(s) == 4 and all(x['req'] == 8 and x['say'] == 4 and x['aud'] == 4 and x['lab'] and x['vocab'] >= 7 and x['stops'] >= 2 for x in s), 'P3 Every topic: video with pause questions, 4 listening + 4 say-the-word Core, word bank and experiment room')
+    ok(len(s) == 4 and all(x['req'] == 8 and x['say'] == 4 and x['aud'] == 4 and not x['lab'] and x['vocab'] >= 7 and x['stops'] >= 2 for x in s), 'P3 Every topic: video with pause questions, 4 listening + 4 say-the-word Core, word bank, no lesson lab')
     st = pg.evaluate("fetch(Core.C.sections[0].video.src, {method:'HEAD'}).then(r => r.status)"); ok(st == 200, 'P4 The animated lesson video is served')
     pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(800)
-    ok('Listen' in pg.inner_text('#topic-1-1') and 'Experiment' in pg.inner_text('#topic-1-1'), 'P5 The unit page shows Watch, Listen & say and Experiment for each topic')
+    ok('Listen' in pg.inner_text('#topic-1-1') and 'Experiment' not in pg.inner_text('#topic-1-1'), 'P5 The unit page shows Watch and Listen & say for each topic, no lesson Experiment')
     ok(pg.query_selector('.toc .stagelist') is None and len(pg.query_selector_all('.toc .tunit')) == 1 and pg.query_selector('#tocSearch') is not None, 'P69 The sidebar shows a search box and only the current unit')
     pg.fill('#tocSearch', 'puberty'); pg.wait_for_timeout(300)
     hits = pg.inner_text('.tsres')
@@ -88,49 +88,9 @@ with sync_playwright() as p:
     ok(pg.evaluate("Core.secLock(Core.cur(), Core.C.sections[1]) === null"), 'P16 Finishing the word checks unlocks lesson 1.2')
     ok(pg.query_selector('.froom .fdone') is not None and pg.query_selector('#go-prac') is not None and pg.query_selector('#finishRoom') is not None, 'P63 Finishing the Easy (Core) questions shows: try Medium, experiment or exit')
     ok(pg.evaluate("Primary.heardOk('fertilisation', ['fertilization']) && Primary.heardOk('breathing rate', ['my breathing rate']) && !Primary.heardOk('heart', ['hat'])"), 'P17 Speech matching accepts US spelling and extra words, rejects a different word')
-    # experiment room
+    # lesson labs are retired: the unit experiment replaces them
     pg.evaluate("location.hash='lab-1-2'"); pg.wait_for_timeout(800)
-    ok(pg.query_selector('.labrange') is not None, 'P18 The 1.2 virtual lab has a working lung model')
-    pg.eval_on_selector('.labrange', "e => { e.value = 100; e.dispatchEvent(new Event('input')); e.value = 0; e.dispatchEvent(new Event('input')); }"); pg.wait_for_timeout(400)
-    ok(len(pg.query_selector_all('.labqs .qcard')) == 3, 'P19 Using the model opens the lab questions')
-    ok(pg.query_selector('.froom') is not None and pg.evaluate("document.body.classList.contains('focus-mode')"), 'P59 The experiment room opens full screen')
-    pg.evaluate("location.hash='home'"); pg.wait_for_timeout(900)
-    ok(pg.evaluate("location.hash") == '#lab-1-2' and pg.query_selector('.froom') is not None and pg.query_selector('#leaveAnyway') is not None, 'P60 Leaving an unfinished experiment asks first (reminder, still in the room)')
-    pg.click('#leaveAnyway'); pg.wait_for_timeout(800)
-    ok(pg.query_selector('.froom') is None and pg.evaluate("location.hash") == '#home', 'P61 “Leave for now” goes where the learner wanted')
-    pg.evaluate("location.hash='lab-1-2'"); pg.wait_for_timeout(800)
-    grown_up_exit(pg)
-    ok(pg.query_selector('.froom') is None and pg.evaluate("location.hash") == '#u-1', 'P62 The room’s Exit button leaves an unfinished experiment after the reminder')
-    pg.evaluate("location.hash='lab-1-4'"); pg.wait_for_timeout(800)
-    pg.evaluate("(()=>{const st=Core.cur(); Core.C.sections.forEach(s=>{const vs=Core.vstate(st,s.id); vs.completed=true; s.stops.forEach(x=>vs.stops[x.id]={done:true,tries:1}); s.req.forEach(q=>st.items[q.id]={done:true,ok:true,tries:1});}); Core.persist();})()")
-    pg.evaluate("location.hash='home'"); pg.wait_for_timeout(300); pg.evaluate("location.hash='lab-1-4'"); pg.wait_for_timeout(800)
-    for k in range(3):
-        pg.click(f'.labcard .btnrow .chip >> nth={k}'); pg.wait_for_timeout(1700)
-        n = pg.inner_text('.labcard .labcount'); pg.fill('.labcard .numrow input', n); pg.click('.labcard .numrow .btn'); pg.wait_for_timeout(300)
-    ok(len(pg.query_selector_all('.labtable tr')) == 4 and len(pg.query_selector_all('.labqs .qcard')) == 3, 'P20 Glitter lab: three ways of washing are recorded and the questions open')
-    pg.click('.labroom [role=tab] >> nth=1'); pg.wait_for_timeout(500)
-    ins = pg.query_selector_all('.labtable input'); [i.fill('40') or i.dispatch_event('change') for i in ins]; pg.wait_for_timeout(300)
-    ok('Results recorded' in pg.inner_text('.labroom') and len(pg.query_selector_all('.labqs .qcard')) == 1, 'P21 Home experiment: results are recorded and its question opens')
-    # the reading-a-scale lab (3.1 crystal sizes): run each test, read the scale and record it
-    grown_up_exit(pg)
-    pg.evaluate("location.hash='lab-3-1'"); pg.wait_for_timeout(1200)
-    vals = pg.evaluate("Core.C.sections.find(s => s.id==='3.1').lab.v.conds.map(c => c.val)")
-    for k, v in enumerate(vals):
-        pg.click(f'.labcard .btnrow .chip >> nth={k}'); pg.wait_for_timeout(1400)
-        if k == 0: pg.fill('.labcard .numrow input', str(v + 30)); pg.click('.labcard .numrow .btn'); pg.wait_for_timeout(200); ok('Not quite' in pg.inner_text('.labcard'), 'P23 Scale lab: a wrong reading is caught')
-        pg.fill('.labcard .numrow input', str(v)); pg.click('.labcard .numrow .btn'); pg.wait_for_timeout(250)
-    ok(len(pg.query_selector_all('.labtable tr')) == 4 and len(pg.query_selector_all('.labbars .lb')) == 3 and len(pg.query_selector_all('.labqs .qcard')) == 2, 'P24 Scale lab: readings fill the table and bar chart, and the questions open')
-    # the sorting lab (4.1 who is who in the food web)
-    grown_up_exit(pg)
-    pg.evaluate("location.hash='lab-4-1'"); pg.wait_for_timeout(1200)
-    items = pg.evaluate("Core.C.sections.find(s => s.id==='4.1').lab.v.items.map(i => [i.t, i.g])")
-    t0, g0 = items[0]; wrong = (g0 + 1) % 3
-    pg.click(f'.sortcard:has-text("{t0}")'); pg.click(f'.sortbin >> nth={wrong}'); pg.wait_for_timeout(150)
-    ok('Not “' in pg.inner_text('.labcard'), 'P25 Sorting lab: a card put in the wrong group is explained')
-    for t, g in items:
-        pg.click(f'.sortpool .sortcard:has-text("{t}")'); pg.click(f'.sortbin >> nth={g}'); pg.wait_for_timeout(80)
-    ok('All sorted correctly' in pg.inner_text('.labcard') and len(pg.query_selector_all('.labqs .qcard')) == 2, 'P26 Sorting lab: when every card is sorted the questions open')
-    grown_up_exit(pg)
+    ok(pg.evaluate("location.hash") == '#u-1' and not pg.evaluate("Core.C.sections.some(s => s.lab)") and pg.query_selector('a[href^="#lab-"]') is None, 'P18 Lesson labs are gone: no Experiment links, and #lab- goes back to the unit')
     ok(pg.evaluate("Core.INDEX.units.length===6") and pg.evaluate("fetch('media/s6/w/igneous-rock.mp3', {method:'HEAD'}).then(r => r.status)") == 200, 'P27 Unit 3 word audio is served')
     # no speaking inside the video (removed at the owner's request): videos only stop for pause questions
     ns = pg.evaluate("Core.C.sections.reduce((n, s) => n + s.stops.filter(x => x.kind==='say').length, 0)")
@@ -151,21 +111,13 @@ with sync_playwright() as p:
     for u in range(1, 7):
         pg.evaluate(f"location.hash='u-{u}'"); pg.wait_for_timeout(700)
         s5 = pg.evaluate("Core.C.sections.map(s => ({id: s.id, req: s.req.length, say: s.req.filter(q => q.type==='say').length, lab: !!s.lab, vocab: (s.vocab||[]).length, stops: s.stops.length, says: s.stops.filter(x => x.kind==='say').length, prac: s.prac.length, src: s.video.src}))")
-        tot += len(s5); bad += [x['id'] for x in s5 if not (x['req'] == 8 and x['say'] == 4 and x['lab'] and x['vocab'] >= 5 and x['stops'] >= 2 and x['says'] == 0 and x['prac'] >= 24 and '/s5/' in x['src'])]
-    ok(tot == 24 and not bad, f'P34 All 24 Stage 5 topics have a video with pause questions (no speaking stops), 8 Core checks, a lab, a word bank and 24+ practice questions (problems: {bad})')
+        tot += len(s5); bad += [x['id'] for x in s5 if not (x['req'] == 8 and x['say'] == 4 and x['vocab'] >= 5 and x['stops'] >= 2 and x['says'] == 0 and x['prac'] >= 24 and '/s5/' in x['src'])]
+    ok(tot == 24 and not bad, f'P34 All 24 Stage 5 topics have a video with pause questions (no speaking stops), 8 Core checks, a word bank and 24+ practice questions (problems: {bad})')
     st = pg.evaluate("fetch(Core.C.sections[0].video.src, {method:'HEAD'}).then(r => r.status)")
     wa = pg.evaluate("Promise.all(['media/s5/w/pollination.mp3','media/s5/w/d-camouflage.mp3','media/s5/w/e-upthrust.mp3'].map(u => fetch(u, {method:'HEAD'}).then(r => r.status)))")
     ok(st == 200 and wa == [200, 200, 200], 'P35 Stage 5 videos and word audio are served')
     pg.evaluate("location.hash='u-5'"); pg.wait_for_timeout(700)
     pg.evaluate("(()=>{const st=Core.cur(); Core.C.sections.forEach(s=>{const vs=Core.vstate(st,s.id); vs.completed=true; s.stops.forEach(x=>vs.stops[x.id]={done:true,tries:1}); s.req.forEach(q=>st.items[q.id]={done:true,ok:true,tries:1});}); Core.persist();})()")
-    tl = pg.evaluate("(Core.C.sections.find(s => s.lab && s.lab.v && s.lab.v.kind==='test') || {}).id")
-    if tl:
-        pg.evaluate(f"location.hash='lab-{tl.replace('.', '-')}'"); pg.wait_for_timeout(1200)
-        vals = pg.evaluate(f"Core.C.sections.find(s => s.id==='{tl}').lab.v.conds.map(c => c.val)")
-        for k, v in enumerate(vals):
-            pg.click(f'.labcard .btnrow .chip >> nth={k}'); pg.wait_for_timeout(1400)
-            pg.fill('.labcard .numrow input', str(v)); pg.click('.labcard .numrow .btn'); pg.wait_for_timeout(250)
-    ok(tl and len(pg.query_selector_all('.labtable tr')) == len(vals) + 1 and len(pg.query_selector_all('.labqs .qcard')) >= 1, f'P36 Stage 5 scale lab ({tl}) can be run and its questions open')
     grown_up_exit(pg)
     # ---- answering on the video itself, also in full screen ----
     pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(800)
