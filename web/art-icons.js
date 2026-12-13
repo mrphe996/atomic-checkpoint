@@ -4,6 +4,9 @@
   if (typeof window === 'undefined' || !window.Art) return;
   const O = 'stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
   const L = (c = '#222', w = 4) => `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  const padlock = (shackle, body, lit, foot) => `<path d="${shackle}" fill="none" ${L('#222', 15)}/><path d="${shackle}" fill="none" ${L('#C9CED6', 7)}/><path d="${shackle}" fill="none" ${L('#F4F6F9', 2)} transform="translate(-1.5 -1.5)"/>` +
+    `<rect x="22" y="54" width="76" height="56" rx="13" fill="${body}" ${O}/><path d="M32 62h56" ${L(lit, 6)}/><path d="M30 101h60" ${L(foot, 6)}/>` +
+    `<circle cx="60" cy="80" r="13" fill="#FFF6DA" ${L('#222', 3)}/><circle cx="60" cy="77" r="4.6" fill="#222"/><path d="M58 79l-2.4 9h8.8l-2.4-9z" fill="#222"/>`;
   const SK = '#F6C9A0', SK2 = '#C98B5E', HAIR = '#3B2416';
   const D = {};
   const arrow = a => () => `<path d="M18 60h76M68 32l28 28-28 28" fill="none" ${L('#222', 13)} transform="rotate(${a} 60 60)"/>`;
@@ -113,8 +116,9 @@
     knife: () => `<path d="M14 92L82 24q20 4 12 24L38 104z" fill="#DDE6F2" ${O}/><path d="M38 104l-12 12-14-14 12-10z" fill="#2B2F38" ${O}/>`,
     swords: () => `<path d="M20 20l70 70M100 20L30 90" ${L('#9C9C9C', 9)}/><path d="M78 98l20-20M22 78l20 20" ${L('#8A5A3B', 10)}/>`,
     shield: () => `<path d="M60 10l44 16v32q0 36-44 54q-44-18-44-54V26z" fill="#3E7BD6" ${O}/><path d="M60 22l32 12v24q0 26-32 40z" fill="#7FB0F2"/>`,
-    lock: () => `<path d="M38 54V38a22 22 0 0 1 44 0v16" fill="none" ${L('#5E5E5E', 10)}/><rect x="24" y="52" width="72" height="56" rx="10" fill="#F5C542" ${O}/><circle cx="60" cy="76" r="8" fill="#222"/><path d="M60 80v12" ${L('#222', 6)}/>`,
-    unlock: () => `<path d="M38 54V38a22 22 0 0 1 43-6" fill="none" ${L('#5E5E5E', 10)}/><rect x="24" y="52" width="72" height="56" rx="10" fill="#2EAD6B" ${O}/><circle cx="60" cy="76" r="8" fill="#222"/><path d="M60 80v12" ${L('#222', 6)}/>`,
+    // padlock: steel shackle drawn as a tube, a brass body with a lit top edge and a shaded foot, a keyhole plate
+    lock: () => padlock('M41 60V41a19 19 0 0 1 38 0v19', '#F2B92E', '#FAD566', '#D2941A'),
+    unlock: () => padlock('M41 60V37a19 19 0 0 1 37-6', '#2EAD6B', '#6FD19B', '#1F8A52'),
     bucket: () => `<path d="M22 40h76l-10 66H32z" fill="#3E7BD6" ${O}/><ellipse cx="60" cy="40" rx="38" ry="10" fill="#7FB0F2" ${O}/><path d="M22 40q38-48 76 0" fill="none" ${L('#222', 4)}/>`,
     broom: () => `<path d="M88 12L56 64" ${L('#C98B2B', 8)}/><path d="M48 56l20 14-10 40q-30-4-44-26z" fill="#F5C542" ${O}/><path d="M38 76l-10 18M50 80l-10 24M60 82l-6 24" ${L('#C98B2B', 3)}/>`,
     soap: () => `<rect x="18" y="46" width="84" height="50" rx="18" fill="#F49AC1" ${O}/><circle cx="34" cy="30" r="10" fill="#DDF2FF" ${O}/><circle cx="58" cy="22" r="7" fill="#DDF2FF" ${O}/><circle cx="82" cy="32" r="12" fill="#DDF2FF" ${O}/>`,
