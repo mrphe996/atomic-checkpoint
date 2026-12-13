@@ -60,6 +60,9 @@ def md(t):
 
 
 def fig(f):
+    if f.get("kind") == "vfig":   # video still: the app fetches it at run time, the printer cannot, so it is inlined here
+        sv = os.path.join(WEB, "library", "vfig", re.sub(r"[^\w/]", "", str(f.get("f", ""))) + ".svg")
+        return f"<div class='fig'><div class='vfig'>{open(sv, encoding='utf-8').read()}</div></div>"
     return f"<div class='fig' data-fig='{html.escape(json.dumps(f))}'></div>"
 
 
@@ -152,7 +155,7 @@ def page_html(body):
     kx = os.path.join(WEB, "vendor/katex")
     # maths is typeset exactly as in the app (KaTeX via mathtype.js): fractions, powers, equations
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'><link rel='stylesheet' href='file://{kx}/katex.min.css'><style>{CSS}"
-            f" .lblock .katex{{font-size:1.08em}} .lblock .katex .mfrac{{font-size:1.06em}}{' .fig svg{width:94%;max-height:96mm}' if SUBJ == 'Science' else ''}</style></head><body><div class='lblock'>{body}</div>"
+            f" .lblock .katex{{font-size:1.08em}} .lblock .katex .mfrac{{font-size:1.06em}}{' .fig svg{width:94%;max-height:96mm} .vfig text{font-weight:700}' if SUBJ == 'Science' else ''}</style></head><body><div class='lblock'>{body}</div>"
             f"<script>window.AtomicTheme=null;window.Core={{IS_MATHS:true}};</script>{scripts}<script src='file://{kx}/katex.min.js'></script>"
             f"<script src='file://{os.path.join(WEB, 'mathtype.js')}'></script>"
             f"<script>document.querySelectorAll('[data-fig]').forEach(d=>{{const f=JSON.parse(d.dataset.fig);"
@@ -217,7 +220,7 @@ def build(stage, units, sci=False, esl=False):
                 sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); import importlib
                 READ = importlib.import_module(f"science_read.s{stage}_u{n:02d}").READ
                 for s in d["sections"]:
-                    if s["id"] in READ: s["read"] = READ[s["id"]]["blocks"]; s["book"] = READ[s["id"]]["book"]
+                    if s["id"] in READ: s["read"] = s.get("read") or READ[s["id"]]["blocks"]; s["book"] = READ[s["id"]]["book"]   # the app's Read blocks win (tools/video_figs.py edits them there), so the PDF matches the lesson
             PLAN = {}
             if esl:   # English: the revision note is written from the lesson video's plan (content/authoring/maths_video/e{stage}_uNN.py)
                 vp = os.path.join(ROOT, "content", "authoring", "maths_video", f"e{stage}_u{n:02d}.py")

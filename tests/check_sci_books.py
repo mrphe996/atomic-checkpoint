@@ -1,0 +1,32 @@
+"""Science 7–9: the lesson PDF matches the app's "Read the lesson".
+For every lesson: each Read block title is printed on that lesson's PDF pages, every video still the app shows exists,
+every other figure can be drawn, and the PDF is newer than the lesson content. Usage: python3 tests/check_sci_books.py [7 8 9]"""
+import json, os, re, subprocess, sys
+from playwright.sync_api import sync_playwright
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.path.join(ROOT, "web")
+norm = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\*\*", "", t).lower())
+stages = [int(a) for a in sys.argv[1:]] or [7, 8, 9]; figs, bad, n = [], [], 0
+for st in stages:
+    for u in range(1, 15):
+        f = os.path.join(WEB, "content", f"stage{st}-unit{u:02d}.json"); d = json.load(open(f, encoding="utf-8"))
+        for s in d["sections"]:
+            if not s.get("read"): continue
+            n += 1; ref = (s.get("pdf") or [{}])[0]; pdf = os.path.join(WEB, "media", "books", f"{ref.get('book')}.pdf")
+            if not os.path.exists(pdf): bad.append(f"{st} {s['id']}: no PDF"); continue
+            if os.path.getmtime(pdf) < os.path.getmtime(f) - 600: bad.append(f"{st} {s['id']}: PDF older than the lesson content")
+            txt = norm(subprocess.run(["pdftotext", "-f", str(ref["p0"]), "-l", str(ref["p1"]), pdf, "-"], capture_output=True, text=True).stdout)
+            for b in s["read"]:
+                if norm(b["t"])[:30] not in txt: bad.append(f"{st} {s['id']}: block '{b['t']}' missing from PDF pages {ref['p0']}–{ref['p1']}")
+                g = b.get("fig")
+                if not g: continue
+                if g.get("kind") == "vfig":
+                    if not os.path.exists(os.path.join(WEB, "library", "vfig", g["f"] + ".svg")): bad.append(f"{st} {s['id']}: video still {g['f']} missing")
+                else: figs.append((f"{st} {s['id']} '{b['t']}'", g))
+with sync_playwright() as p:   # every non-still figure must draw with the same scripts the app and the PDF use
+    b = p.chromium.launch(); pg = b.new_page(); pg.set_content("<html><body></body></html>")
+    pg.evaluate("window.Core={IS_MATHS:true}")
+    for x in ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js"]: pg.add_script_tag(path=os.path.join(WEB, x))
+    ok = pg.evaluate("fs => fs.map(f => { try { const g = AtomicFig.get(f.kind, f); return !!(g && g.svg && g.svg.length > 80); } catch (e) { return false; } })", [g for _, g in figs])
+    bad += [f"{w}: figure '{g.get('kind')}' does not draw" for (w, g), k in zip(figs, ok) if not k]; b.close()
+for x in bad: print("FAIL ", x)
+print(f"{n} lessons, {len(figs)} drawn figures checked, {len(bad)} problems"); sys.exit(1 if bad else 0)
