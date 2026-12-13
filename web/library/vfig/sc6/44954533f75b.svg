@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="104 -14 252 492" role="img" aria-label="Picture from the lesson video">
+      <path d="M140 160 C140 110 196 92 200 76 L260 76 C264 92 320 110 320 160 L320 392 L140 392 Z" fill="#DDEFFA" fill-opacity=".7" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <rect x="196" y="50" width="68" height="34" rx="6" fill="#A0705A" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <g><rect x="222" y="-4" width="16" height="150" rx="5" fill="#FFD84D" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <g style="transform:scale(1.8);transform-box:fill-box;transform-origin:50% 0%"><path d="M222 140 L238 140 L240 152 L220 152 Z" fill="#E86A6A" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+         <ellipse cx="230" cy="196" rx="38" ry="46" fill="#F47C7C" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <g style="transform:scaleY(5);transform-box:fill-box;transform-origin:50% 0%"><path d="M136 392 Q230 404 324 392 Z" fill="#8A94A6" stroke="#1B2433" stroke-width="4" vector-effect="non-scaling-stroke" /></g>
+      <g style="transform:translateY(38px);transform-box:fill-box;transform-origin:center"><rect x="220" y="398" width="20" height="24" rx="5" fill="#5B6478" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <path d="M300 420 L300 468" stroke="#E0483E" stroke-width="7" stroke-linecap="round" marker-end="url(#ahpull)" style="opacity:1;transform-box:fill-box;transform-origin:center" />
+      <defs><marker id="ahpull" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E0483E" /></marker></defs></svg>

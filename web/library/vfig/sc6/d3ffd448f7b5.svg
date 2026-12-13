@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" role="img" aria-label="Picture from the lesson video">
+      <circle cx="170" cy="190" r="120" fill="#FDE3E6" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <text x="170" y="52" font-size="22" text-anchor="middle" fill="#1B2433">air sac in a lung</text>
+      <path d="M330 10 C430 110 430 270 330 350" fill="none" stroke="#1B2433" stroke-width="46" stroke-linecap="round" />
+      <path d="M330 10 C430 110 430 270 330 350" fill="none" stroke="#F7B2AC" stroke-width="38" stroke-linecap="round" />
+      <text x="440" y="30" font-size="22" text-anchor="end" fill="#1B2433">blood</text>
+      <path d="M110 150 L384 150" fill="none" /><path d="M388 240 L110 240" fill="none" />
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="170" y="128" font-size="21" text-anchor="middle" fill="#E0483E" style="fill:#E0483E">oxygen → blood</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="170" y="346" font-size="21" text-anchor="middle" fill="#4D5466" style="fill:#4D5466">carbon dioxide → air</text></g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" aria-label="Picture from the lesson video">
+      <path d="M-10 168 C100 156 230 156 300 162 L300 262 C230 270 100 270 -10 262 Z" fill="#F2C9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M294 160 C330 146 372 146 402 156 C442 168 452 206 442 232 C430 258 380 268 330 262 L294 262 Z" fill="#F2C9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M332 158 C342 126 374 110 394 118 C404 124 398 138 386 144 C372 152 362 158 352 166" fill="#F2C9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M402 196 h34 M398 222 h38" stroke="#1B2433" stroke-width="3" stroke-linecap="round" opacity=".5" />
+      <g><circle cx="276" cy="200" r="26" fill="none" stroke="#E0483E" stroke-width="6" /></g>
+      <g><circle cx="276" cy="200" r="26" fill="none" stroke="#E0483E" stroke-width="4" /></g>
+      <rect x="226" y="-14" width="104" height="46" rx="10" fill="#1F9D61" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <rect x="240" y="24" width="32" height="170" rx="16" fill="#EBB98F" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><rect x="276" y="18" width="34" height="178" rx="17" fill="#EBB98F" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M246 172 q10 12 20 0 M282 174 q11 12 22 0" fill="none" stroke="#1B2433" stroke-width="3" />
+      <text x="150" y="312" font-size="20" text-anchor="middle" fill="#1B2433">pulse on the wrist, below the thumb</text>
+      <g transform="translate(-60 -70) scale(0.5)"><g><path d="M206 196 L206 172 M252 196 L252 168 C252 150 280 150 284 168" fill="none" stroke="#1B2433" stroke-width="12" stroke-linecap="round" /><path d="M206 196 L206 172 M252 196 L252 168 C252 150 280 150 284 168" fill="none" stroke="#F7B2AC" stroke-width="6" stroke-linecap="round" /><path d="M230 320 C170 285 148 240 166 212 C183 186 218 190 230 212 Z" fill="#2F6FEB" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M230 212 C242 190 277 186 294 212 C312 240 290 285 230 320 Z" fill="#E0483E" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M230 214 L230 316" stroke="#1B2433" stroke-width="3" stroke-dasharray="6 6" /></g></g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 500" role="img" aria-label="Picture from the lesson video">
+      <path d="M100 470 L110 196 C110 158 168 146 230 146 C292 146 350 158 350 196 L360 470 Z" fill="#E8F0FF" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <rect x="206" y="112" width="48" height="44" fill="#F2C9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="230" cy="66" r="54" fill="#F2C9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M180 50 C186 6 274 6 280 50 C262 34 200 32 180 50 Z" fill="#5B3A1E" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="210" cy="60" r="5" fill="#1B2433" /><circle cx="250" cy="60" r="5" fill="#1B2433" />
+      <path d="M230 66 L224 84 L236 84" fill="none" stroke="#1B2433" stroke-width="3" stroke-linejoin="round" /><path d="M218 98 Q230 106 242 98" fill="none" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <g>
+        <path d="M216 238 C190 212 140 222 132 282 C124 352 150 382 214 368 Z" fill="#F6B8C0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M244 238 C270 212 320 222 328 282 C336 352 310 382 246 368 Z" fill="#F6B8C0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <path d="M230 120 L230 224 M230 224 C216 236 198 246 186 264 M230 224 C244 236 262 246 274 264" fill="none" stroke="#1B2433" stroke-width="20" stroke-linecap="round" />
+      <path d="M230 120 L230 224 M230 224 C216 236 198 246 186 264 M230 224 C244 236 262 246 274 264" fill="none" stroke="#F3D3D8" stroke-width="12" stroke-linecap="round" />
+      <g><path d="M132 252 Q230 282 328 252" fill="none" stroke="#C9B39C" stroke-width="5" stroke-linecap="round" opacity=".85" /><path d="M132 288 Q230 318 328 288" fill="none" stroke="#C9B39C" stroke-width="5" stroke-linecap="round" opacity=".85" /><path d="M132 324 Q230 354 328 324" fill="none" stroke="#C9B39C" stroke-width="5" stroke-linecap="round" opacity=".85" /><path d="M132 358 Q230 388 328 358" fill="none" stroke="#C9B39C" stroke-width="5" stroke-linecap="round" opacity=".85" /></g>
+      <g><path d="M114 408 C160 344 300 344 346 408 L346 420 C300 360 160 360 114 420 Z" fill="#E58F7E" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <path d="M230 84 L230 224 C214 236 196 248 176 300" fill="none" />
+      <path d="M230 84 L230 224 C246 236 264 248 284 300" fill="none" />
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="292" y="82" font-size="21" text-anchor="start" fill="#1B2433">nose and mouth</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="258" y="190" font-size="21" text-anchor="start" fill="#1B2433">windpipe</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="374" y="252" font-size="22" text-anchor="start" fill="#1B2433">lungs</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="376" y="322" font-size="22" text-anchor="start" fill="#1B2433">ribs</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="378" y="402" font-size="22" text-anchor="start" fill="#1B2433">diaphragm</text></g></svg>
