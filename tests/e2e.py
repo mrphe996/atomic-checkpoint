@@ -67,7 +67,7 @@ with sync_playwright() as p:
     for r in ['pricing', 'help', 'privacy', 'terms', 'cookies', 'verify']:
         go(pg, r)
     go(pg, 'pricing'); t = txt(pg)
-    ok('Pay once' in t and 'US$49' in t and 'US$119' in t and 'VAT' in t and 'Paddle' in t, '1c Pricing shows the one-time plans, VAT/GST note and Paddle as reseller')
+    ok('One payment' in t.replace('one payment', 'One payment') and 'US$49' in t and 'US$119' in t and 'VAT' in t and 'Paddle' in t, '1c Pricing shows the 6-month and 1-year plans, VAT/GST note and Paddle as reseller')
     go(pg, 'privacy'); t = txt(pg)
     ok('Draft for legal review' in t and "Children’s code" in t and 'parent or guardian email' in t, '1d Privacy notice covers the Children’s code and the optional parent email')
     go(pg, 'parent'); ok(h(pg) == '#home', '1e Old parent-area link goes to the home page')

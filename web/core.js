@@ -251,14 +251,16 @@
   const subjectKeys = lv => [lv, 10 + lv, 20 + lv].filter(k => STAGES.includes(k));
   const learnerStage = () => { const st = cur(); return (st && st.learner && st.learner.stage) || 7; };
   const myCourses = () => (S.enrolments || []).filter(e => (e.status || 'active') === 'active').map(e => e.stage);   // bought and still open (not expired / refunded)
+  // the 1-year plan opens Tutor Camday and speaking with the Tutor (server: has_tutor)
+  const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => (e.status || 'active') === 'active' && e.term === '12m' && (!e.expires_at || Date.parse(e.expires_at) > Date.now()));
   const expiredCourses = () => (S.enrolments || []).filter(e => e.status === 'expired').map(e => e.stage);
   // free plan: a signed-in learner studying a course they have not bought (staff and testers see everything)
   function freeMode() { return !!(S.current && !S.guest && !isAdminMe(S.me) && !S.tester && !myCourses().includes(STAGE)); }
   const enrolled = stage => stageLocked(stage) ? false : S.guest ? stage === 7 : isAdminMe(S.me) ? true : myCourses().includes(stage);   // admins can open every course
   async function enrol(stage, amount) { const st = cur(); await Backend.enrol(st.id, stage, amount); await afterPurchase(); return true; }
   // one checkout for one or more courses of the same stage (Paddle when billing is on, the test checkout otherwise)
-  async function buy(stages, amount) { const st = cur();
-    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount); else for (const k of stages) await Backend.enrol(st.id, k, amount);
+  async function buy(stages, amount, term) { const st = cur();   // term: '6m' (default) or '12m'
+    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
     await afterPurchase(); return true; }
   async function afterPurchase() { const st = cur(); S.enrolments = await Backend.enrolments(st.id); refreshView();
     const L = await Backend.learners().catch(() => null); const l = L && L.find(x => x.id === st.id); if (l) { st.learner = l; S.learners = L; } return true; }
@@ -452,7 +454,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,

@@ -303,11 +303,11 @@
     }
     // a bank transfer reported by a family ("VietQR: CAMDAY <id> 17 18 · 2.500.000đ · …"): once the money is in the bank, open the courses in one step
     function payBtn(x) {
-      const m = String(x.message || '').match(/^VietQR: CAMDAY \w+((?: \d{1,2})+) · ([\d.,]+đ)/); if (x.kind !== 'billing' || x.status !== 'open' || !m || !(x.learner_id || x.learnerId)) return null;
-      const stages = m[1].trim().split(' ').map(Number), amount = m[2];
+      const m = String(x.message || '').match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)( 12M)? · ([\d.,]+đ)/); if (x.kind !== 'billing' || x.status !== 'open' || !m || !(x.learner_id || x.learnerId)) return null;
+      const stages = m[1].trim().split(' ').map(Number), term = m[2] ? '12m' : '6m', amount = m[3];   // " 12M" in the transfer note = the 1-year plan (with Tutor)
       return el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', 'data-pay': String(x.id), onclick: () => modal('Tiền đã về? Mở khoá học',
-        `Chỉ bấm khi tài khoản ngân hàng đã nhận ${amount} với nội dung ${m[0].split(' · ')[0].slice(8)}. Mở: ${stages.map(courseName).join(', ')}. Học viên nhận e-mail báo.`,
-        [{ t: 'Huỷ', cls: 'ghost' }, { t: 'Đã nhận tiền – mở khoá', cls: 'primary', on: () => busy(() => B().confirmPayment(x.id, stages, amount), 'Đã mở khoá học').then(() => render()) }]) }, 'Tiền đã về – mở khoá'));
+        `Chỉ bấm khi tài khoản ngân hàng đã nhận ${amount} với nội dung ${m[0].split(' · ')[0].slice(8)}. Mở: ${stages.map(courseName).join(', ')} · ${term === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'}. Học viên nhận e-mail báo.`,
+        [{ t: 'Huỷ', cls: 'ghost' }, { t: 'Đã nhận tiền – mở khoá', cls: 'primary', on: () => busy(() => B().confirmPayment(x.id, stages, amount, term), 'Đã mở khoá học').then(() => render()) }]) }, 'Tiền đã về – mở khoá'));
     }
 
     /* ---------- announcements ---------- */

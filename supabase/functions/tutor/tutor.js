@@ -23,8 +23,12 @@ export async function handle(auth, body, env, f = fetch) {
   const question = clean(b.question, 600); if (!question) return [400, { error: 'bad_request' }];
   const mine = await db(`learners?id=eq.${lid}&or=(parent_id.eq.${user.id},and(user_id.eq.${user.id},consent_status.neq.pending))&select=id`);
   if (!mine.length) return [403, { error: 'not_your_learner' }];
-  const [en, tester] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&stage=eq.${stage}&status=eq.active&select=stage`), db(`testers?learner_id=eq.${lid}&select=learner_id`)]);
-  if (!en.length && !tester.length) return [200, { via: 'none', reason: 'not_enrolled' }];
+  const [en, tester] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&status=eq.active&select=stage,term,expires_at`), db(`testers?learner_id=eq.${lid}&select=learner_id`)]);
+  if (!tester.length) {
+    if (!en.some(x => x.stage === stage)) return [200, { via: 'none', reason: 'not_enrolled' }];
+    // Tutor Camday belongs to the 1-year plan (any of the learner's courses), not to the 6-month one
+    if (!en.some(x => x.term === '12m' && (!x.expires_at || Date.parse(x.expires_at) > Date.now()))) return [200, { via: 'none', reason: 'plan' }];
+  }
 
   const since = new Date(Date.now() - TEST_HOURS * 36e5).toISOString();
   const starts = await db(`test_starts?learner_id=eq.${lid}&started_at=gte.${since}&select=unit,form,started_at`);
