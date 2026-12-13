@@ -279,7 +279,7 @@
     const root = o.g || svg, add = n => (root.append(n), n), r = o.r || 26;
     o.bins.forEach(b => { b.n = 0; b.el = add(S('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, fill: b.fill || '#fff', stroke: '#8A94A6', 'stroke-width': 2, 'stroke-dasharray': '7 5' })); if (b.label) add(S('text', { x: b.x + b.w / 2, y: b.y + 22, 'text-anchor': 'middle', class: 'xp-lbl2' }, b.label)); });
     o.items.forEach((t, i) => { t.it = K.item(add(S('g', {}, S('circle', { r, fill: t.col || '#E8E3D8', stroke: '#2F3B57', 'stroke-width': 2 }), t.draw ? t.draw(S) : S('g', {}), S('text', { y: r + 15, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, t.n))), { label: t.n, kind: t.n, home: o.homes[i] }); });
-    const spot = b => { const cols = Math.max(1, Math.floor((b.w - 8) / (2 * r + 12))), k = b.n; return b.one ? [b.x + b.w / 2, b.y + b.h / 2 + (b.label ? 8 : 0)] : [b.x + 10 + r + (k % cols) * (2 * r + 12), b.y + 34 + r + Math.floor(k / cols) * (2 * r + 26)]; };
+    const spot = b => { const cw = Math.max(2 * r + 12, 124), cols = Math.max(1, Math.floor((b.w - 8) / cw)), k = b.n; return b.one ? [b.x + b.w / 2, b.y + b.h / 2 + (b.label ? 8 : 0)] : [b.x + 4 + cw / 2 + (k % cols) * cw, b.y + 34 + r + Math.floor(k / cols) * (2 * r + 30)]; };   // cells wide enough for two-word labels
     o.bins.forEach(b => b.t = K.target(b.el, [b.x, b.y, b.w, b.h], { label: b.label || b.id, accept: () => true, take: async it => {
       const t = o.items.find(x => x.it === it); if (t.done) return false;
       if (t.bin !== b.id || (b.one && b.n)) { api.slip(o.why ? o.why(t, b) : `Not there. Where does the ${t.n} belong?`); return false; }
