@@ -274,11 +274,12 @@
     return r;
   }
   // the timer drawn in the picture
+  const artFor = (n, size) => { const w = String(n).toLowerCase().split(' '); for (const k of [w.join(''), w[w.length - 1], w[0]]) { const g = pic(k, size); if (g) return g; } return null; };   // best library drawing for a card name
   // Sort cards into boxes (one box per item = put in order). o: { bins:[{id,label,x,y,w,h,one}], items:[{n,bin,col,draw}], homes:[[x,y]], r, mid, msg, on(it,bin), after(), g, why(it,bin) }
   function sorter(svg, api, K, o) {
     const root = o.g || svg, add = n => (root.append(n), n), r = o.r || 26;
     o.bins.forEach(b => { b.n = 0; b.el = add(S('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, fill: b.fill || '#fff', stroke: '#8A94A6', 'stroke-width': 2, 'stroke-dasharray': '7 5' })); if (b.label) add(S('text', { x: b.x + b.w / 2, y: b.y + 22, 'text-anchor': 'middle', class: 'xp-lbl2' }, b.label)); });
-    o.items.forEach((t, i) => { t.it = K.item(add(S('g', {}, S('circle', { r, fill: t.col || '#E8E3D8', stroke: '#2F3B57', 'stroke-width': 2 }), t.draw ? t.draw(S) : S('g', {}), S('text', { y: r + 15, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, t.n))), { label: t.n, kind: t.n, home: o.homes[i] }); });
+    o.items.forEach((t, i) => { t.it = K.item(add(S('g', {}, S('circle', { r, fill: t.col || '#E8E3D8', stroke: '#2F3B57', 'stroke-width': 2 }), t.draw ? t.draw(S) : (artFor(t.art || t.n, r * 1.8) || S('g', {})), S('text', { y: r + 15, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, t.n))), { label: t.n, kind: t.n, home: o.homes[i] }); });
     const spot = b => { const cw = Math.max(2 * r + 12, 124), cols = Math.max(1, Math.floor((b.w - 8) / cw)), k = b.n; return b.one ? [b.x + b.w / 2, b.y + b.h / 2 + (b.label ? 8 : 0)] : [b.x + 4 + cw / 2 + (k % cols) * cw, b.y + 34 + r + Math.floor(k / cols) * (2 * r + 30)]; };   // cells wide enough for two-word labels
     o.bins.forEach(b => b.t = K.target(b.el, [b.x, b.y, b.w, b.h], { label: b.label || b.id, accept: () => true, take: async it => {
       const t = o.items.find(x => x.it === it); if (t.done) return false;
@@ -303,6 +304,119 @@
       async demo(a) { let k = 0; const cue = window.__xpCue || ((i, ms) => api.wait(ms)); const say = t => { a.say(t); if (window.__xpMark) window.__xpMark(k); k++; };
         say(lines[0]); await cue(0, 2400); for (const [i, s] of so.entries()) { say(lines[i + 1]); await s.all(a.hand); await cue(i + 1, 1600); } },
       async auto() { for (const s of so) { await s.all(); await api.wait(1500); } } };
+  }
+  // A library drawing (web/art*.js) as an SVG group centred on 0,0; null when the name is not in the library.
+  function pic(name, size) {
+    if (!name || !(window.Art && Art.has(name))) return null;
+    const g = S('g', {}); g.innerHTML = Art.svg(name, size); const s = g.firstElementChild;
+    if (s) { s.setAttribute('x', -size / 2); s.setAttribute('y', -size / 2); s.setAttribute('width', size); s.setAttribute('height', size); }
+    return g;
+  }
+  const wrap = (t, n) => String(t).split(' ').reduce((L, w) => { const l = L[L.length - 1]; if (l && (l + ' ' + w).length <= n) L[L.length - 1] = l + ' ' + w; else L.push(w); return L; }, []);
+  function textBox(g, x, y, t, n, o = {}) {   // wrapped text; o: { size, weight, anchor, fill }
+    const size = o.size || 15, el = S('text', { x, y, 'text-anchor': o.anchor || 'middle', style: `font-size:${size}px;font-weight:${o.weight || 600}${o.fill ? ';fill:' + o.fill : ''}` });
+    wrap(t, n).forEach((l, i) => el.append(S('tspan', { x, dy: i ? size * 1.25 : 0 }, l))); g.append(el); return el;
+  }
+  function card(g, x, y, w, h, o) {   // a tappable answer card; o: { text, art, onTap }
+    const c = S('g', { class: 'xp-tap', tabindex: 0, role: 'button', 'aria-label': o.text }), r = S('rect', { x, y, width: w, height: h, rx: 14, fill: '#fff', stroke: '#8A94A6', 'stroke-width': 2 });
+    c.append(r); const a = o.art && pic(o.art, Math.min(90, h - 46));
+    if (a) { a.setAttribute('transform', `translate(${x + w / 2} ${y + 10 + Math.min(90, h - 46) / 2})`); c.append(a); }
+    const n = (w - 20) / 7.6 | 0, nl = wrap(o.text, n).length; textBox(c, x + w / 2, a ? y + h - 12 - (nl - 1) * 19 : y + h / 2 + 5 - (nl - 1) * 9.5, o.text, n, { size: 15 });
+    const tap = () => o.onTap && o.onTap(); c.addEventListener('click', tap); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+    g.append(c); c.mark = s => r.setAttribute('fill', { ok: '#E3F2DD', bad: '#FBE3D6', pick: '#FFF6CC' }[s] || '#fff'); c.mid = [x + w / 2, y + h / 2]; return c;
+  }
+  /* A real investigation in three missions: plan (predict + fair test), test (run each condition, read the meter, record it), conclude (questions on the data).
+     spec: { plan: { q, opts:[{t, art}], fair: { q, opts:[t], ok, why:[t] } }, test: { title, rig:[art], rigLabel, conds:[{n, art, v}], meter: { label, unit, max, step } },
+             conclude: [{ q, opts:[t], ok, why:[t] }], msgs: { plan, test, conclude } }; lines: [intro, plan, test, conclude] narration. */
+  function investigate(el, api, aria, spec, lines) {
+    const svg = S('svg', { viewBox: '0 0 960 600', class: 'xp-svg', role: 'application', 'aria-label': aria }); el.append(svg);
+    svg.append(S('rect', { x: 0, y: 0, width: 960, height: 600, fill: '#F4F8FD' }));
+    const K = dragKit(svg, api), P = [0, 1, 2].map(i => { const g = S('g', i ? { style: 'display:none' } : {}); svg.append(g); return g; });
+    const show = i => P.forEach((g, k) => g.style.display = k === i ? '' : 'none'), st = { pred: null, rec: {}, q: 0 }, T = spec.test, M = T.meter;
+    // 1 plan
+    const pl = spec.plan, pw = Math.min(230, (880 - (pl.opts.length - 1) * 20) / pl.opts.length), px = (960 - (pl.opts.length * pw + (pl.opts.length - 1) * 20)) / 2;
+    textBox(P[0], 480, 40, 'Predict: ' + pl.q, 90, { size: 18, weight: 700 });
+    const predC = pl.opts.map((o, i) => card(P[0], px + i * (pw + 20), 82, pw, 170, { text: o.t, art: o.art, onTap: () => predict(i) }));
+    const fairG = S('g', { style: 'display:none' }); P[0].append(fairG); textBox(fairG, 480, 300, 'Fair test: ' + pl.fair.q, 90, { size: 18, weight: 700 });
+    const fw = (880 - (pl.fair.opts.length - 1) * 20) / pl.fair.opts.length;
+    const fairC = pl.fair.opts.map((t, i) => card(fairG, 40 + i * (fw + 20), 350, fw, 96, { text: t, onTap: () => fair(i) }));
+    function predict(i) { if (api.is('plan')) return; st.pred = i; predC.forEach((c, k) => c.mark(k === i ? 'pick' : '')); fairG.style.display = ''; tone('clink'); api.say('Good – that is your prediction. Now plan a fair test.'); }
+    function fair(i) {
+      if (api.is('plan')) return; if (st.pred == null) return api.slip('First choose your prediction.');
+      if (i !== pl.fair.ok) { fairC[i].mark('bad'); return api.slip(pl.fair.why[i] || 'That would not be a fair test.'); }
+      fairC[i].mark('ok'); api.done('plan', spec.msgs.plan); setTimeout(() => show(1), 1300);
+    }
+    // 2 test: rig + drop zone (left), meter (middle), table and bars (right)
+    const g2 = P[1]; textBox(g2, 480, 40, T.title, 95, { size: 18, weight: 700 });
+    T.rig.forEach((n, i) => { const a = pic(n, 110); if (a) { a.setAttribute('transform', `translate(${110 + i * 120} 150)`); g2.append(a); } });
+    if (T.rigLabel) textBox(g2, 240, 225, T.rigLabel, 46, { size: 13, weight: 600, fill: '#5B6577' });
+    const zone = S('rect', { x: 150, y: 250, width: 180, height: 130, rx: 16, fill: '#fff', stroke: '#0149AF', 'stroke-width': 2, 'stroke-dasharray': '8 6' }); g2.append(zone);
+    const zl = textBox(g2, 240, 322, 'Drag a test here', 20, { size: 14, fill: '#5B6577' });
+    const top = 100, bot = 380, my = v => bot - (bot - top) * v / M.max; g2.append(S('rect', { x: 452, y: top - 10, width: 56, height: bot - top + 20, rx: 10, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 2 }));
+    for (let v = 0; v <= M.max + 1e-9; v += M.step) { g2.append(S('path', { d: `M452 ${my(v)}h12`, stroke: '#2F3B57', 'stroke-width': 2 })); g2.append(S('text', { x: 470, y: my(v) + 4, style: 'font-size:12px;font-weight:700' }, String(+v.toFixed(2)))); }
+    const fill = S('rect', { x: 494, y: bot, width: 10, height: 0, fill: '#E0533B' }); g2.append(fill);
+    textBox(g2, 480, bot + 32, M.label + (M.unit ? ` (${M.unit})` : ''), 22, { size: 12, fill: '#5B6577' });
+    const tx = 560; g2.append(S('rect', { x: tx, y: 70, width: 370, height: 380, rx: 14, fill: '#fff', stroke: '#C9D3E0' }));
+    g2.append(S('text', { x: tx + 16, y: 96, style: 'font-size:14px;font-weight:800' }, 'Results'));
+    const rowY = i => 120 + i * 24, bw = Math.min(70, 300 / T.conds.length - 12), bx = i => tx + 30 + i * (300 / T.conds.length), by = v => 430 - 150 * v / M.max;
+    g2.append(S('path', { d: `M${tx + 20} 430h330M${tx + 20} 430v-160`, stroke: '#2F3B57', 'stroke-width': 2 }));
+    const readQ = S('g', {}); g2.append(readQ);
+    const items = T.conds.map((c, i) => { const g = S('g', {}), a = pic(c.art, 64); g.append(S('circle', { r: 38, fill: '#fff', stroke: '#8A94A6', 'stroke-width': 2 })); if (a) g.append(a); g.append(S('text', { y: 54, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:700' }, c.n)); g2.append(g);
+      const it = K.item(g, { label: c.n, kind: 'cond', home: [480 - (T.conds.length - 1) * 75 + i * 150, 525] }); it.c = c; return it; });
+    let busy = null;
+    const zoneT = K.target(zone, [150, 250, 180, 130], { label: 'the test area', accept: () => true, take: async it => {
+      if (busy) { api.slip('Record the reading first.'); return false; } if (it.done) return false;
+      busy = it; await K.tween(it, [240, 315], 180); zl.style.display = 'none'; tone('pour');
+      const v = it.c.v; for (let k = 1; k <= 20; k++) { const y = my(v * k / 20); fill.setAttribute('y', y); fill.setAttribute('height', bot - y); await api.wait(35); }
+      readQ.replaceChildren(); textBox(readQ, 240, 412, 'What does the meter show?', 40, { size: 14, weight: 700 });
+      const opts = [...new Set([v, +(v + M.step).toFixed(2), +(v - M.step).toFixed(2), +(v + 2 * M.step).toFixed(2)].filter(x => x >= 0 && x <= M.max))].slice(0, 3);
+      api.shuffle(opts).forEach((o, k) => { const cc = card(readQ, 60 + k * 125, 424, 110, 40, { text: `${o}${M.unit ? ' ' + M.unit : ''}`, onTap: () => read(o, cc) }); cc.val = o; });
+      api.say(`Read the meter for ${it.c.n}.`); return true; } });
+    function read(o, cc) {
+      const it = busy; if (!it) return;
+      if (o !== it.c.v) { cc.mark('bad'); return api.slip('Look carefully at where the red bar stops on the scale.'); }
+      tone('clink'); st.rec[it.c.n] = o; const i = T.conds.indexOf(it.c);
+      g2.append(S('text', { x: tx + 16, y: rowY(Object.keys(st.rec).length - 1), style: 'font-size:13px;font-weight:600' }, `${it.c.n}: ${o}${M.unit ? ' ' + M.unit : ''}`));
+      g2.append(S('rect', { x: bx(i), y: by(o), width: bw, height: 430 - by(o), rx: 4, fill: '#7FB7E6', stroke: '#2F3B57' }), S('text', { x: bx(i) + bw / 2, y: 446, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:700' }, it.c.n.length > 12 ? it.c.n.slice(0, 11) + '…' : it.c.n));
+      readQ.replaceChildren(); fill.setAttribute('height', 0); fill.setAttribute('y', bot); zl.style.display = ''; it.done = true; it.lock = true; it.g.style.opacity = .45; it.back(); busy = null;
+      if (T.conds.every(c => st.rec[c.n] != null)) { api.done('test', spec.msgs.test); setTimeout(() => { drawChart(); show(2); }, 1300); } else api.say('Recorded. Test the next one.');
+    }
+    // 3 conclude
+    const g3 = P[2], qG = S('g', {}); g3.append(qG);
+    function drawChart() {
+      const ch = S('g', {}); g3.prepend(ch); ch.append(S('rect', { x: 40, y: 70, width: 430, height: 400, rx: 14, fill: '#fff', stroke: '#C9D3E0' }), S('text', { x: 60, y: 98, style: 'font-size:14px;font-weight:800' }, `Your results: ${M.label}`));
+      const n = T.conds.length, w = Math.min(70, 360 / n - 14), X = i => 70 + i * (360 / n), Y = v => 420 - 260 * v / M.max;
+      ch.append(S('path', { d: 'M60 420h390M60 420v-280', stroke: '#2F3B57', 'stroke-width': 2 }));
+      T.conds.forEach((c, i) => { const v = st.rec[c.n]; ch.append(S('rect', { x: X(i), y: Y(v), width: w, height: 420 - Y(v), rx: 4, fill: '#7FB7E6', stroke: '#2F3B57' }), S('text', { x: X(i) + w / 2, y: Y(v) - 6, 'text-anchor': 'middle', style: 'font-size:12px;font-weight:800' }, `${v}`)); const a = pic(c.art, 34); if (a) { a.setAttribute('transform', `translate(${X(i) + w / 2} 442)`); ch.append(a); } });
+      textBox(ch, 255, 490, `You predicted: ${pl.opts[st.pred == null ? 0 : st.pred].t}`, 60, { size: 13, fill: '#5B6577' });
+      askQ();
+    }
+    function askQ() {
+      qG.replaceChildren(); const q = spec.conclude[st.q]; textBox(qG, 700, 92, `Question ${st.q + 1} of ${spec.conclude.length}: ${q.q}`, 50, { size: 16, weight: 700 });
+      qG.cards = q.opts.map((t, i) => card(qG, 495, 170 + i * 80, 430, 68, { text: t, onTap: () => answer(i) }));
+    }
+    function answer(i) {
+      const q = spec.conclude[st.q]; if (!q || api.is('conclude')) return;
+      if (i !== q.ok) { qG.cards[i].mark('bad'); return api.slip(q.why[i] || 'Look at your results again.'); }
+      qG.cards[i].mark('ok'); tone('clink');
+      if (++st.q < spec.conclude.length) { api.say('Right! Next question.'); setTimeout(askQ, 900); } else api.done('conclude', spec.msgs.conclude);
+    }
+    const nextIt = () => items.find(it => !it.done);
+    function hint(mid) {
+      if (mid === 'plan') return st.pred == null ? { from: predC[0].mid, to: predC[0].mid, say: 'Tap the answer you think is right.' } : { from: fairC[pl.fair.ok].mid, to: fairC[pl.fair.ok].mid, say: 'Which thing must stay the same every time?' };
+      if (mid === 'test') { if (busy) { const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === busy.c.v); return { from: c.mid, to: c.mid, say: 'Tap the number where the red bar stops.' }; } const it = nextIt(); return { from: [it.x, it.y], to: [240, 315], say: `Drag the ${it.c.n} into the test area.` }; }
+      const c = qG.cards[spec.conclude[st.q].ok]; return { from: c.mid, to: c.mid, say: 'Use your results to choose.' };
+    }
+    async function run(hand) {
+      for (const it of items) { if (it.done) continue; if (hand) await hand([it.x, it.y], [240, 315]); it.place(240, 315); await zoneT.take(it); await api.wait(250);
+        const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === it.c.v); if (hand) await hand(c.mid, c.mid); read(it.c.v, c); hand = null; await api.wait(400); }
+    }
+    async function conclude(hand) { await api.wait(1500); while (!api.is('conclude')) { const c = qG.cards[spec.conclude[st.q].ok]; if (hand) await hand(c.mid, c.mid); answer(spec.conclude[st.q].ok); await api.wait(1100); } }
+    async function plan(hand) { if (hand) await hand(predC[0].mid, predC[0].mid); predict(0); await api.wait(500); const f = fairC[pl.fair.ok]; if (hand) await hand(f.mid, f.mid); fair(pl.fair.ok); await api.wait(1400); }
+    return { svg, K, P, hint,
+      async demo(a) { let k = 0; const cue = window.__xpCue || ((i, ms) => api.wait(ms)); const say = t => { a.say(t); if (window.__xpMark) window.__xpMark(k); k++; };
+        say(lines[0]); await cue(0, 2400); say(lines[1]); await plan(a.hand); await cue(1, 600); say(lines[2]); await run(a.hand); await cue(2, 600); say(lines[3]); await conclude(a.hand); await cue(3, 1200); },
+      async auto() { await plan(); await run(); await conclude(); } };
   }
   function clockFace(svg, x, y) {
     const add = n => (svg.append(n), n);
@@ -395,5 +509,5 @@
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
     const sc = document.createElement('script');
     sc.src = (EXP_BASE || '') + 'exp/' + META[id].file + '.js?v=' + (window.CAMDAY_BUILD || ''); sc.onload = () => res(REG[id] || null); sc.onerror = () => { delete loading[id]; rej(new Error('experiment did not load')); }; document.head.append(sc); }));
-  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter, sortLab } };
+  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter, sortLab, pic, card, textBox, investigate } };
 })();
