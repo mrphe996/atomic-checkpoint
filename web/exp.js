@@ -378,6 +378,18 @@
     'stage3-unit04': { title: 'Body and life cycle lab', file: 's3u04' },
     'stage3-unit05': { title: 'Forces and magnets lab', file: 's3u05' },
     'stage3-unit06': { title: 'Sun, Earth and Moon lab', file: 's3u06' },
+    'stage2-unit01': { title: 'Habitat helper', file: 's2u01' },
+    'stage2-unit02': { title: 'Force fun lab', file: 's2u02' },
+    'stage2-unit03': { title: 'Material match lab', file: 's2u03' },
+    'stage2-unit04': { title: 'Growing up lab', file: 's2u04' },
+    'stage2-unit05': { title: 'Light and dark lab', file: 's2u05' },
+    'stage2-unit06': { title: 'Electricity safety lab', file: 's2u06' },
+    'stage1-unit01': { title: 'Plant and animal lab', file: 's1u01' },
+    'stage1-unit02': { title: 'Sound safari', file: 's1u02' },
+    'stage1-unit03': { title: 'Material sorting lab', file: 's1u03' },
+    'stage1-unit04': { title: 'Planet Earth lab', file: 's1u04' },
+    'stage1-unit05': { title: 'My body lab', file: 's1u05' },
+    'stage1-unit06': { title: 'Push, float and magnet lab', file: 's1u06' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
