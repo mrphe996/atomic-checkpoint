@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" role="img" aria-label="Picture from the lesson video"><rect x="0" y="250" width="460" height="110" fill="#B98B5E" />
+      <ellipse cx="230" cy="320" rx="150" ry="40" fill="#F2542D" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M40 250 L190 70 L270 70 L420 250 Z" fill="#8B6B4E" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M214 300 L214 74 L246 74 L246 300" fill="#F2542D" stroke="#1B2433" stroke-width="3" />
+      <path d="M230 320 L230 74" fill="none" />
+      <path d="M230 66 C210 40 250 20 230 -10" fill="none" />
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="230" y="330" font-size="22" text-anchor="middle" fill="#fff" style="fill:#fff">magma</text></g><g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="400" y="200" font-size="22" text-anchor="middle" fill="#E0483E" style="fill:#E0483E">lava</text></g></svg>

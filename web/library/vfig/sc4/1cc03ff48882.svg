@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" role="img" aria-label="Picture from the lesson video"><rect x="0" y="250" width="460" height="110" fill="#B98B5E" />
+      <ellipse cx="230" cy="320" rx="150" ry="40" fill="#F2542D" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M40 250 L190 70 L270 70 L420 250 Z" fill="#8B6B4E" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M214 300 L214 74 L246 74 L246 300" fill="#F2542D" stroke="#1B2433" stroke-width="3" />
+      <path d="M230 320 L230 74" fill="none" />
+      <g style="transform:scaleY(1);transform-box:fill-box;transform-origin:center"><path d="M200 72 C170 110 150 170 110 240 L130 246 C160 190 190 120 214 80 Z" fill="#FF6A2B" /></g>
+      <g style="transform:scaleY(1);transform-box:fill-box;transform-origin:center"><path d="M260 72 C290 110 310 170 350 240 L330 246 C300 190 270 120 246 80 Z" fill="#FF6A2B" /></g>
+      <path d="M230 66 C210 40 250 20 230 -10" fill="none" />
+      </svg>

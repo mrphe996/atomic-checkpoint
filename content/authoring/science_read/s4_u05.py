@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""Stage 4 · Unit 5 Light – Read the lesson (Camday's own text, following the lesson videos)."""
+from science_read.primary import P, make
+
+SPEC = {
+    "5.1": P(("Lights off", "Lina switches off all the lights and cannot see her toys. Click – the light comes on and she sees everything. How do we see?"),
+             [("Light sources", "A **light source** gives out its own light: the Sun, a lamp, a candle, a torch. The Moon and a mirror only reflect light."),
+              ("Bouncing into our eyes", "Light travels from a light source to an object, bounces off it, and goes into our **eyes**. Then we see it."),
+              ("Reading in bed", "A lamp shines on the page, the light bounces off the page into your eyes, and you can read. In a completely dark room there is no light to see by.")],
+             ("Eyes send out light", "Our eyes send out light, so we can see.", "Our eyes do not make light. Light **goes into** our eyes."),
+             ["A light source makes its own light.", "Light bounces off objects.", "We see when light goes into our eyes."]),
+    "5.2": P(("The torch beam", "In a dark room Max switches on a torch. The beam shines straight across the room. How does light travel?"),
+             [("Straight lines", "Light travels in **straight lines**, called **rays**. Look at the straight edges of a torch beam."),
+              ("No corners", "Hide behind a wall while a friend shines a torch from the other side. The light hits the wall and cannot get round to you."),
+              ("Three cards", "Line up three cards with holes and you see the torch. Move one card and the light is blocked.")],
+             ("Light goes round corners", "I can be seen in the dark, because light goes round corners.", "Light travels in straight lines and **cannot** go round corners. That is why shadows form."),
+             ["Light travels in straight lines, called rays.", "Light cannot bend round corners.", "Blocked light makes shadows."]),
+    "5.3": P(("Nina's mirror", "Nina looks in a mirror and sees herself. How does a mirror work?"),
+             [("Reflecting", "Light bounces off the mirror and back into your eyes. When light bounces off something, it **reflects**."),
+              ("Shiny and dull", "Smooth, shiny things like a mirror or a spoon reflect lots of light. Dull, rough things like a teddy reflect less."),
+              ("Reflectors keep us safe", "Cyclists wear reflective strips at night: they reflect car lights so drivers can see them. Still water reflects trees upside down.")],
+             ("A mirror makes light", "A mirror makes its own light.", "A mirror only **reflects** light. In a dark room it does not shine at all."),
+             ["Light reflects, or bounces, off surfaces.", "Shiny, smooth surfaces reflect the most light.", "Reflectors help people be seen at night."]),
+    "5.4": P(("Moon and Venus", "At night Omar sees the bright Moon and a bright planet called Venus. Do they make their own light?"),
+             [("The Sun is a star", "The **Sun** is a **star**: a huge ball of hot gas that gives out light. It is the light source for our whole solar system."),
+              ("Planets and moons", "The Earth and Venus are **planets**: they move round the Sun. Planets and moons do not make their own light; they **reflect** sunlight."),
+              ("Lamp and ball", "Shine a lamp on a ball: only the side facing the lamp is bright. Sunlight takes about 8 minutes to reach the Earth.")],
+             ("The Moon is a light source", "The Moon is a light source, like a giant lamp.", "The Moon makes no light. It **reflects** light from the Sun."),
+             ["The Sun is a star. It makes its own light.", "Planets move round the Sun.", "Planets and moons reflect light from the Sun."]),
+    "5.5": P(("Good night, Grandma", "At lunchtime Mia calls Grandma on the other side of the world. Grandma says 'Good night – it's dark here!' How?"),
+             [("The Earth spins", "The Earth is always spinning, like a top. The side facing the Sun has **day**; the side facing away has **night**."),
+              ("Sunrise and sunset", "The Sun seems to rise in the east and set in the west, but it is the Earth that is turning."),
+              ("One spin, one day", "The Earth takes **24 hours** to spin round once. Spin a ball in torchlight: each part has light, dark, then light again.")],
+             ("The Sun goes round the Earth", "The Sun goes round the Earth every day.", "The Sun only **seems** to move. Really, the Earth is **spinning**."),
+             ["The Earth spins.", "The side facing the Sun has day.", "One spin takes 24 hours."]),
+    "5.6": P(("Shadow tag", "At break time the children play shadow tag – step on someone's shadow! Where do shadows come from?"),
+             [("Blocking light", "Light travels in straight lines. Your body is **opaque** and blocks the sunlight. The dark patch behind you is your **shadow**."),
+              ("Long and short", "In the morning and evening the Sun is low and shadows are **long**. At midday, when the Sun is highest, shadows are **shortest**."),
+              ("A stick's shadow", "A stick's shadow is long at 9 o'clock and long again at 3 o'clock, pointing the other way. A sundial uses a shadow to tell the time.")],
+             ("Glass makes a dark shadow", "Clear glass makes a dark shadow.", "Clear glass is **transparent**: light goes through it, so it makes almost no shadow."),
+             ["A shadow forms when an opaque object blocks light.", "Shadows are long in the morning and evening.", "Shadows are shortest at midday."]),
+}
+READ = make(4, 5, SPEC)
