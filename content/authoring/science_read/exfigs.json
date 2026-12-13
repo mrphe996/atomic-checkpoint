@@ -1,0 +1,1624 @@
+{
+"7:1.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/befdd3cea5de"
+}
+},
+"7:1.4:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 1960,
+"max": 2020,
+"step": 10,
+"label": "year"
+},
+"y": {
+"min": 300,
+"max": 420,
+"step": 20,
+"label": "carbon dioxide (ppm)"
+},
+"series": [
+{
+"pts": [
+[
+1960,
+317
+],
+[
+1970,
+326
+],
+[
+1980,
+339
+],
+[
+1990,
+354
+],
+[
+2000,
+370
+],
+[
+2010,
+390
+],
+[
+2020,
+414
+]
+]
+}
+]
+}
+},
+"7:2.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/012fd82aece6"
+}
+},
+"7:3.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/599c41d75524"
+}
+},
+"7:3.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/2a82e710977e"
+}
+},
+"7:3.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/bac2cff51bff"
+}
+},
+"7:3.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/907b4888207c"
+}
+},
+"7:3.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/6fcc2e046ea9"
+}
+},
+"7:3.4:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/ef1b999225e8"
+}
+},
+"7:3.4:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/a8065a76ff04"
+}
+},
+"7:4.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/bc00b224be2e"
+}
+},
+"7:6.1:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/1f55a07f0325"
+}
+},
+"7:6.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/11fb59f712c4"
+}
+},
+"7:6.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/4f20bab26f76"
+}
+},
+"7:6.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/5214bccc5758"
+}
+},
+"7:6.4:2": {
+"fig": {
+"kind": "sciPeriodic",
+"mark": [
+"Ca"
+]
+}
+},
+"7:6.6:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/44e8e188ccc4"
+}
+},
+"7:6.6:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/72e3748babe2"
+}
+},
+"7:7.1:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/bc9db8e50198"
+}
+},
+"7:7.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/6937e5e0fa97"
+}
+},
+"7:7.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/9b6881d10f9f"
+}
+},
+"7:8.1:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/d6b2c6e2f803"
+}
+},
+"7:8.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/079244950989"
+}
+},
+"7:8.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/079244950989"
+}
+},
+"7:8.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/019985ca1cef"
+}
+},
+"7:8.4:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/230b15b3d384"
+}
+},
+"7:9.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/92202b518be1"
+}
+},
+"7:9.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/92202b518be1"
+}
+},
+"7:9.4:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/3b87ce272a9c"
+}
+},
+"7:9.4:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/20693a5f5303"
+}
+},
+"7:10.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/65d3f38a4792"
+}
+},
+"7:10.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/6a48bd03b0ff"
+}
+},
+"7:10.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/6a48bd03b0ff"
+}
+},
+"7:10.3:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/f8ccbdd3d1b3"
+}
+},
+"7:10.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/c93c19bdeb4d"
+}
+},
+"7:11.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/b6fc7fe63dd0"
+}
+},
+"7:11.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/fb5d0b27411a"
+}
+},
+"7:12.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/f3e62b935ecd"
+}
+},
+"7:12.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/0d11e7648d34"
+}
+},
+"7:12.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/a778f9727ae1"
+}
+},
+"7:12.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/098128b54a0c"
+}
+},
+"7:12.4:2": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"1 lamp",
+"2 lamps",
+"3 lamps"
+],
+"values": [
+0.36,
+0.19,
+0.13
+],
+"ymax": 0.4,
+"step": 0.1,
+"ylabel": "current (A)",
+"xlabel": "number of lamps"
+}
+},
+"7:12.4:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/098128b54a0c"
+}
+},
+"7:13.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/7c514b5b7ce9"
+}
+},
+"7:13.1:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/ce4409691caa"
+}
+},
+"7:13.3:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 1960,
+"max": 2025,
+"step": 10,
+"label": "year"
+},
+"y": {
+"min": 300,
+"max": 440,
+"step": 20,
+"label": "carbon dioxide (ppm)"
+},
+"series": [
+{
+"pts": [
+[
+1960,
+317
+],
+[
+1970,
+326
+],
+[
+1980,
+339
+],
+[
+1990,
+354
+],
+[
+2000,
+370
+],
+[
+2010,
+390
+],
+[
+2020,
+414
+],
+[
+2025,
+426
+]
+]
+}
+]
+}
+},
+"7:13.4:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/ce0e7910c36c"
+}
+},
+"7:14.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/8bea2a687062"
+}
+},
+"7:14.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/6727d96b60e1"
+}
+},
+"7:14.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/41c7900ded2b"
+}
+},
+"7:14.3:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/16eabf52b3da"
+}
+},
+"7:14.3:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc7/7fb06570059b"
+}
+},
+"8:1.1:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/33e7333544c0"
+}
+},
+"8:1.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/f3f375d158c9"
+}
+},
+"8:1.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/fc7a7e27b055"
+}
+},
+"8:1.2:2": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"child (5)",
+"girl (14)",
+"boy (14)",
+"office worker",
+"builder",
+"athlete"
+],
+"values": [
+6500,
+9000,
+11000,
+9500,
+13000,
+15000
+],
+"ymax": 16000,
+"step": 4000,
+"ylabel": "energy per day (kJ)",
+"xlabel": "person"
+}
+},
+"8:1.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/da74d261e549"
+}
+},
+"8:1.3:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/88e895baaa1f"
+}
+},
+"8:2.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/6c049176ce02"
+}
+},
+"8:2.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/125ad015a06b"
+}
+},
+"8:2.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/3660547468a4"
+}
+},
+"8:2.3:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/0677d4d2802d"
+}
+},
+"8:2.3:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/898d7a60455d"
+}
+},
+"8:3.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/3634aecb81a2"
+}
+},
+"8:3.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/84d219a000d7"
+}
+},
+"8:3.1:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/51b8f5cc79b5"
+}
+},
+"8:3.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/adb13bb35a4b"
+}
+},
+"8:3.2:3": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"plankton",
+"small fish",
+"large fish",
+"fish-eating bird"
+],
+"values": [
+0.04,
+0.5,
+2,
+16
+],
+"ymax": 16,
+"step": 4,
+"ylabel": "mercury (ppm)",
+"xlabel": "organism"
+}
+},
+"8:4.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/8bc4d3e2e067"
+}
+},
+"8:4.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/c4fde94f1e37"
+}
+},
+"8:4.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/f63714d0ae2a"
+}
+},
+"8:4.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/d1692995d0a3"
+}
+},
+"8:4.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/f63714d0ae2a"
+}
+},
+"8:4.2:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/4deb585bccda"
+}
+},
+"8:5.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/1cad87baa124"
+}
+},
+"8:5.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/c06a43fd30ac"
+}
+},
+"8:5.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/e56e50344c13"
+}
+},
+"8:5.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/505401a1cbbf"
+}
+},
+"8:5.3:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 80,
+"step": 20,
+"label": "temperature (°C)"
+},
+"y": {
+"min": 0,
+"max": 180,
+"step": 30,
+"label": "solubility (g per 100 g water)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+13
+],
+[
+20,
+32
+],
+[
+40,
+64
+],
+[
+60,
+110
+],
+[
+80,
+169
+]
+]
+}
+]
+}
+},
+"8:5.3:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/6321aa268eda"
+}
+},
+"8:6.1:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/0f1ea21c2d4d"
+}
+},
+"8:6.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/353acec67e90"
+}
+},
+"8:6.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/7c6d542dbe97"
+}
+},
+"8:6.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/1411c21fdf5c"
+}
+},
+"8:6.2:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 6,
+"step": 1,
+"label": "time (minutes)"
+},
+"y": {
+"min": 0,
+"max": 90,
+"step": 15,
+"label": "volume of hydrogen (cm³)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+0
+],
+[
+1,
+42
+],
+[
+2,
+66
+],
+[
+3,
+78
+],
+[
+4,
+83
+],
+[
+5,
+84
+],
+[
+6,
+84
+]
+],
+"label": "calcium"
+},
+{
+"pts": [
+[
+0,
+0
+],
+[
+2,
+0.3
+],
+[
+4,
+0.6
+],
+[
+6,
+0.9
+]
+],
+"label": "magnesium"
+}
+]
+}
+},
+"8:6.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/5f5fa6c7a9c8"
+}
+},
+"8:6.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/04a989341308"
+}
+},
+"8:6.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/c59fa7fe43fc"
+}
+},
+"8:6.3:3": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"magnesium",
+"zinc",
+"iron",
+"copper"
+],
+"values": [
+16,
+7,
+3,
+0
+],
+"ymax": 20,
+"step": 4,
+"ylabel": "temperature rise (°C)",
+"xlabel": "metal"
+}
+},
+"8:6.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/0e056e9fad2b"
+}
+},
+"8:6.4:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/3489f753320f"
+}
+},
+"8:8.2:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 3,
+"step": 0.5,
+"label": "time (hours)"
+},
+"y": {
+"min": 0,
+"max": 7,
+"step": 1,
+"label": "distance (km)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+0
+],
+[
+1,
+3
+],
+[
+1.5,
+3
+],
+[
+3,
+6
+]
+]
+}
+]
+}
+},
+"8:8.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/78fb6268f9f9"
+}
+},
+"8:8.3:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/417433e143ca"
+}
+},
+"8:9.2:2": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 40,
+"step": 10,
+"label": "depth (m)"
+},
+"y": {
+"min": 0,
+"max": 400,
+"step": 100,
+"label": "water pressure (kN/m²)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+0
+],
+[
+10,
+100
+],
+[
+20,
+200
+],
+[
+30,
+300
+],
+[
+40,
+400
+]
+]
+}
+]
+}
+},
+"8:9.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/314b2a42fb1d"
+}
+},
+"8:9.4:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/d23e97984e7f"
+}
+},
+"8:10.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/6eb479419f59"
+}
+},
+"8:10.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/48a011df6962"
+}
+},
+"8:10.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/2f1f5869716d"
+}
+},
+"8:10.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/a001c9eb0f95"
+}
+},
+"8:10.3:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/4db88360e809"
+}
+},
+"8:10.4:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/f21783bfb79a"
+}
+},
+"8:10.5:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/c848d0bf0eef"
+}
+},
+"8:10.5:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/33bfb8c90523"
+}
+},
+"8:11.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/a012ae050a8e"
+}
+},
+"8:11.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/329c72d6091e"
+}
+},
+"8:12.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/5b706edf35a0"
+}
+},
+"8:12.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/f01bfa304264"
+}
+},
+"8:12.2:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/f01bfa304264"
+}
+},
+"8:12.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/cfa8836fb342"
+}
+},
+"8:12.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/ee2a027a3787"
+}
+},
+"8:12.3:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 30,
+"step": 10,
+"label": "time (minutes)"
+},
+"y": {
+"min": 15,
+"max": 40,
+"step": 5,
+"label": "temperature (°C)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+20
+],
+[
+10,
+26
+],
+[
+20,
+32
+],
+[
+30,
+37
+]
+],
+"label": "black"
+},
+{
+"pts": [
+[
+0,
+20
+],
+[
+10,
+22
+],
+[
+20,
+24
+],
+[
+30,
+26
+]
+],
+"label": "silver"
+}
+]
+}
+},
+"8:13.1:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 1,
+"max": 12,
+"step": 1,
+"label": "month (1 = January)"
+},
+"y": {
+"min": 0,
+"max": 25,
+"step": 5,
+"label": "average temperature (°C)"
+},
+"series": [
+{
+"pts": [
+[
+1,
+3
+],
+[
+2,
+4
+],
+[
+3,
+7
+],
+[
+4,
+10
+],
+[
+5,
+14
+],
+[
+6,
+17
+],
+[
+7,
+20
+],
+[
+8,
+19
+],
+[
+9,
+16
+],
+[
+10,
+12
+],
+[
+11,
+7
+],
+[
+12,
+4
+]
+]
+}
+]
+}
+},
+"8:13.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/a70de3ccfd35"
+}
+},
+"8:14.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/9a5f2a61e8b7"
+}
+},
+"8:14.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/54948164880b"
+}
+},
+"8:14.3:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc8/ebad80033e32"
+}
+},
+"9:2.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/7eb68a655440"
+}
+},
+"9:3.1:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/6a6db5949aaf"
+}
+},
+"9:3.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/f6297ec84e35"
+}
+},
+"9:3.3:3": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"140–144",
+"145–149",
+"150–154",
+"155–159",
+"160–164",
+"165–169"
+],
+"values": [
+2,
+5,
+9,
+8,
+4,
+2
+],
+"ymax": 10,
+"step": 2,
+"ylabel": "number of students",
+"xlabel": "height (cm)"
+}
+},
+"9:3.5:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/5aeb4c8a17a9"
+}
+},
+"9:4.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/9e8aa953badd"
+}
+},
+"9:4.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/9ce18040d41a"
+}
+},
+"9:4.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/71f5dea42f29"
+}
+},
+"9:4.2:5": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/71f5dea42f29"
+}
+},
+"9:5.3:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/7cc7051c35c4"
+}
+},
+"9:5.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/bace93a90138"
+}
+},
+"9:5.4:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/7cc7051c35c4"
+}
+},
+"9:6.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/68944fcc0a3b"
+}
+},
+"9:6.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/c3e8df37525c"
+}
+},
+"9:6.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/dea277c2a691"
+}
+},
+"9:7.2:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/ab79498f466b"
+}
+},
+"9:8.2:2": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 180,
+"step": 30,
+"label": "time (s)"
+},
+"y": {
+"min": 0,
+"max": 70,
+"step": 10,
+"label": "volume of CO₂ (cm³)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+0
+],
+[
+30,
+27
+],
+[
+60,
+44
+],
+[
+90,
+54
+],
+[
+120,
+59
+],
+[
+150,
+61
+],
+[
+180,
+61
+]
+]
+}
+]
+}
+},
+"9:8.2:4": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 180,
+"step": 30,
+"label": "time (s)"
+},
+"y": {
+"min": 0,
+"max": 70,
+"step": 10,
+"label": "volume of CO₂ (cm³)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+0
+],
+[
+30,
+27
+],
+[
+60,
+44
+],
+[
+90,
+54
+],
+[
+120,
+59
+],
+[
+150,
+61
+],
+[
+180,
+61
+]
+]
+}
+]
+}
+},
+"9:8.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/ec316aaf3c00"
+}
+},
+"9:8.3:3": {
+"fig": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 120,
+"step": 20,
+"label": "time (s)"
+},
+"y": {
+"min": 0,
+"max": 60,
+"step": 10,
+"label": "volume of gas (cm³)"
+},
+"series": [
+{
+"pts": [
+[
+0,
+0
+],
+[
+20,
+36
+],
+[
+40,
+50
+],
+[
+60,
+55
+],
+[
+80,
+56
+],
+[
+120,
+56
+]
+],
+"label": "A: powder"
+},
+{
+"pts": [
+[
+0,
+0
+],
+[
+20,
+16
+],
+[
+40,
+29
+],
+[
+60,
+39
+],
+[
+80,
+46
+],
+[
+100,
+52
+],
+[
+120,
+55
+]
+],
+"label": "B: lumps"
+}
+]
+}
+},
+"9:9.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/f2d00c74892e"
+}
+},
+"9:9.2:3": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"cork",
+"ice",
+"water",
+"aluminium",
+"iron",
+"lead"
+],
+"values": [
+0.24,
+0.92,
+1.0,
+2.7,
+7.9,
+11.3
+],
+"ymax": 12,
+"step": 2,
+"ylabel": "density (g/cm³)",
+"xlabel": "material"
+}
+},
+"9:9.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/7e52865b1a76"
+}
+},
+"9:9.3:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/7e52865b1a76"
+}
+},
+"9:10.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/62bc948fb5cc"
+}
+},
+"9:10.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/62bc948fb5cc"
+}
+},
+"9:10.5:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/85b8ccd32d7b"
+}
+},
+"9:11.1:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/5f89bd0a7ad4"
+}
+},
+"9:11.1:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/a5269540ed0f"
+}
+},
+"9:11.2:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/f849f2a8ad9f"
+}
+},
+"9:11.2:3": {
+"fig": {
+"kind": "barchart",
+"labels": [
+"whisper",
+"talking",
+"mower",
+"concert",
+"siren",
+"jet"
+],
+"values": [
+30,
+60,
+90,
+105,
+120,
+140
+],
+"ymax": 150,
+"step": 30,
+"ylabel": "sound level (dB)",
+"xlabel": "sound"
+}
+},
+"9:12.3:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/67cc5167004d"
+}
+},
+"9:13.1:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/830764bc1908"
+}
+},
+"9:13.1:2": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/6ee235b6af32"
+}
+},
+"9:13.3:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/45d580e33695"
+}
+},
+"9:13.3:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/3d2dac0738a7"
+}
+},
+"9:13.4:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/47c420a33439"
+}
+},
+"9:14.1:4": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/b1c98fcfc028"
+}
+},
+"9:14.2:1": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/b1c98fcfc028"
+}
+},
+"9:14.2:3": {
+"fig": {
+"kind": "vfig",
+"f": "sc9/a9a59c624f23"
+}
+}
+}

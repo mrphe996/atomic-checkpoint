@@ -3003,11 +3003,11 @@
  },
  "s7u01": {
   "title": "Camday Science Stage 7 · Unit 1: Introducing Science",
-  "pages": 39,
+  "pages": 42,
   "dir": "media/books/s7u01/",
   "ext": "webp",
-  "pdf": "media/books/s7u01.pdf?v=19c9b64a04",
-  "v": "19c9b64a04",
+  "pdf": "media/books/s7u01.pdf?v=f898dea548",
+  "v": "f898dea548",
   "secs": {
    "1.1": [
     2,
@@ -3023,21 +3023,25 @@
    ],
    "1.4": [
     30,
-    37
+    38
+   ],
+   "experiment": [
+    39,
+    40
    ],
    "answers": [
-    38,
-    39
+    41,
+    42
    ]
   }
  },
  "s7u02": {
   "title": "Camday Science Stage 7 · Unit 2: Measurements",
-  "pages": 35,
+  "pages": 37,
   "dir": "media/books/s7u02/",
   "ext": "webp",
-  "pdf": "media/books/s7u02.pdf?v=efeb6e6e49",
-  "v": "efeb6e6e49",
+  "pdf": "media/books/s7u02.pdf?v=55ba3e9466",
+  "v": "55ba3e9466",
   "secs": {
    "2.1": [
     2,
@@ -3063,19 +3067,23 @@
     31,
     33
    ],
-   "answers": [
+   "experiment": [
     34,
     35
+   ],
+   "answers": [
+    36,
+    37
    ]
   }
  },
  "s7u03": {
   "title": "Camday Science Stage 7 · Unit 3: Cells",
-  "pages": 30,
+  "pages": 34,
   "dir": "media/books/s7u03/",
   "ext": "webp",
-  "pdf": "media/books/s7u03.pdf?v=0a9482fe6a",
-  "v": "0a9482fe6a",
+  "pdf": "media/books/s7u03.pdf?v=3813b0789a",
+  "v": "3813b0789a",
   "secs": {
    "3.1": [
     2,
@@ -3083,29 +3091,33 @@
    ],
    "3.2": [
     9,
-    16
+    17
    ],
    "3.3": [
-    17,
-    22
+    18,
+    24
    ],
    "3.4": [
-    23,
-    28
+    25,
+    30
+   ],
+   "experiment": [
+    31,
+    32
    ],
    "answers": [
-    29,
-    30
+    33,
+    34
    ]
   }
  },
  "s7u04": {
   "title": "Camday Science Stage 7 · Unit 4: Classifying Living Things",
-  "pages": 27,
+  "pages": 29,
   "dir": "media/books/s7u04/",
   "ext": "webp",
-  "pdf": "media/books/s7u04.pdf?v=d451718e8d",
-  "v": "d451718e8d",
+  "pdf": "media/books/s7u04.pdf?v=2a066b1378",
+  "v": "2a066b1378",
   "secs": {
    "4.1": [
     2,
@@ -3127,19 +3139,23 @@
     21,
     25
    ],
-   "answers": [
+   "experiment": [
     26,
     27
+   ],
+   "answers": [
+    28,
+    29
    ]
   }
  },
  "s7u05": {
   "title": "Camday Science Stage 7 · Unit 5: Food Chains and Food Webs",
-  "pages": 15,
+  "pages": 17,
   "dir": "media/books/s7u05/",
   "ext": "webp",
-  "pdf": "media/books/s7u05.pdf?v=bfa81b86d3",
-  "v": "bfa81b86d3",
+  "pdf": "media/books/s7u05.pdf?v=c0c4004c07",
+  "v": "c0c4004c07",
   "secs": {
    "5.1": [
     2,
@@ -3149,162 +3165,118 @@
     8,
     14
    ],
-   "answers": [
+   "experiment": [
     15,
-    15
+    16
+   ],
+   "answers": [
+    17,
+    17
    ]
   }
  },
  "s7u06": {
   "title": "Camday Science Stage 7 · Unit 6: Materials and Their Structure",
-  "pages": 33,
+  "pages": 38,
   "dir": "media/books/s7u06/",
   "ext": "webp",
-  "pdf": "media/books/s7u06.pdf?v=b630503117",
-  "v": "b630503117",
+  "pdf": "media/books/s7u06.pdf?v=ebf9763ec9",
+  "v": "ebf9763ec9",
   "secs": {
    "6.1": [
     2,
-    6
+    7
    ],
    "6.2": [
-    7,
-    12
+    8,
+    14
    ],
    "6.3": [
-    13,
-    17
+    15,
+    19
    ],
    "6.4": [
-    18,
-    22
+    20,
+    25
    ],
    "6.5": [
-    23,
-    27
+    26,
+    30
    ],
    "6.6": [
-    28,
-    31
+    31,
+    34
+   ],
+   "experiment": [
+    35,
+    36
    ],
    "answers": [
-    32,
-    33
+    37,
+    38
    ]
   }
  },
  "s7u07": {
   "title": "Camday Science Stage 7 · Unit 7: Properties of Materials",
-  "pages": 20,
+  "pages": 23,
   "dir": "media/books/s7u07/",
   "ext": "webp",
-  "pdf": "media/books/s7u07.pdf?v=a3e83df8c7",
-  "v": "a3e83df8c7",
+  "pdf": "media/books/s7u07.pdf?v=dc8dd2b0a1",
+  "v": "dc8dd2b0a1",
   "secs": {
    "7.1": [
     2,
-    7
+    8
    ],
    "7.2": [
-    8,
-    12
+    9,
+    13
    ],
    "7.3": [
-    13,
-    15
+    14,
+    16
    ],
    "7.4": [
-    16,
-    19
+    17,
+    20
+   ],
+   "experiment": [
+    21,
+    22
    ],
    "answers": [
-    20,
-    20
+    23,
+    23
    ]
   }
  },
  "s7u08": {
   "title": "Camday Science Stage 7 · Unit 8: Acids and Alkalis",
-  "pages": 19,
+  "pages": 24,
   "dir": "media/books/s7u08/",
   "ext": "webp",
-  "pdf": "media/books/s7u08.pdf?v=017d79cdd1",
-  "v": "017d79cdd1",
+  "pdf": "media/books/s7u08.pdf?v=1d9543988c",
+  "v": "1d9543988c",
   "secs": {
    "8.1": [
     2,
-    5
-   ],
-   "8.2": [
-    6,
-    9
-   ],
-   "8.3": [
-    10,
-    14
-   ],
-   "8.4": [
-    15,
-    18
-   ],
-   "answers": [
-    19,
-    19
-   ]
-  }
- },
- "s7u09": {
-  "title": "Camday Science Stage 7 · Unit 9: Chemical Reactions",
-  "pages": 21,
-  "dir": "media/books/s7u09/",
-  "ext": "webp",
-  "pdf": "media/books/s7u09.pdf?v=9a9fa32b68",
-  "v": "9a9fa32b68",
-  "secs": {
-   "9.1": [
-    2,
-    4
-   ],
-   "9.2": [
-    5,
-    10
-   ],
-   "9.3": [
-    11,
-    14
-   ],
-   "9.4": [
-    15,
-    20
-   ],
-   "answers": [
-    21,
-    21
-   ]
-  }
- },
- "s7u10": {
-  "title": "Camday Science Stage 7 · Unit 10: Forces",
-  "pages": 24,
-  "dir": "media/books/s7u10/",
-  "ext": "webp",
-  "pdf": "media/books/s7u10.pdf?v=4a8a70f689",
-  "v": "4a8a70f689",
-  "secs": {
-   "10.1": [
-    2,
     7
    ],
-   "10.2": [
+   "8.2": [
     8,
-    12
+    11
    ],
-   "10.3": [
-    13,
-    18
+   "8.3": [
+    12,
+    16
    ],
-   "10.4": [
-    19,
+   "8.4": [
+    17,
+    21
+   ],
+   "experiment": [
+    22,
     23
    ],
    "answers": [
@@ -3313,13 +3285,81 @@
    ]
   }
  },
+ "s7u09": {
+  "title": "Camday Science Stage 7 · Unit 9: Chemical Reactions",
+  "pages": 25,
+  "dir": "media/books/s7u09/",
+  "ext": "webp",
+  "pdf": "media/books/s7u09.pdf?v=495e08f90a",
+  "v": "495e08f90a",
+  "secs": {
+   "9.1": [
+    2,
+    4
+   ],
+   "9.2": [
+    5,
+    11
+   ],
+   "9.3": [
+    12,
+    15
+   ],
+   "9.4": [
+    16,
+    22
+   ],
+   "experiment": [
+    23,
+    24
+   ],
+   "answers": [
+    25,
+    25
+   ]
+  }
+ },
+ "s7u10": {
+  "title": "Camday Science Stage 7 · Unit 10: Forces",
+  "pages": 29,
+  "dir": "media/books/s7u10/",
+  "ext": "webp",
+  "pdf": "media/books/s7u10.pdf?v=93135375e6",
+  "v": "93135375e6",
+  "secs": {
+   "10.1": [
+    2,
+    7
+   ],
+   "10.2": [
+    8,
+    14
+   ],
+   "10.3": [
+    15,
+    20
+   ],
+   "10.4": [
+    21,
+    26
+   ],
+   "experiment": [
+    27,
+    28
+   ],
+   "answers": [
+    29,
+    29
+   ]
+  }
+ },
  "s7u11": {
   "title": "Camday Science Stage 7 · Unit 11: Energy",
-  "pages": 21,
+  "pages": 23,
   "dir": "media/books/s7u11/",
   "ext": "webp",
-  "pdf": "media/books/s7u11.pdf?v=1fc9bdb813",
-  "v": "1fc9bdb813",
+  "pdf": "media/books/s7u11.pdf?v=463c0e06de",
+  "v": "463c0e06de",
   "secs": {
    "11.1": [
     2,
@@ -3337,19 +3377,23 @@
     15,
     20
    ],
-   "answers": [
+   "experiment": [
     21,
-    21
+    22
+   ],
+   "answers": [
+    23,
+    23
    ]
   }
  },
  "s7u12": {
   "title": "Camday Science Stage 7 · Unit 12: Electricity",
-  "pages": 21,
+  "pages": 25,
   "dir": "media/books/s7u12/",
   "ext": "webp",
-  "pdf": "media/books/s7u12.pdf?v=4a4cbfde3e",
-  "v": "4a4cbfde3e",
+  "pdf": "media/books/s7u12.pdf?v=55d30ae5be",
+  "v": "55d30ae5be",
   "secs": {
    "12.1": [
     2,
@@ -3357,59 +3401,67 @@
    ],
    "12.2": [
     6,
-    10
+    11
    ],
    "12.3": [
-    11,
-    15
+    12,
+    16
    ],
    "12.4": [
-    16,
-    20
+    17,
+    22
+   ],
+   "experiment": [
+    23,
+    24
    ],
    "answers": [
-    21,
-    21
+    25,
+    25
    ]
   }
  },
  "s7u13": {
   "title": "Camday Science Stage 7 · Unit 13: Earth Processes",
-  "pages": 21,
+  "pages": 25,
   "dir": "media/books/s7u13/",
   "ext": "webp",
-  "pdf": "media/books/s7u13.pdf?v=200b78afc7",
-  "v": "200b78afc7",
+  "pdf": "media/books/s7u13.pdf?v=fedd592a1d",
+  "v": "fedd592a1d",
   "secs": {
    "13.1": [
     2,
-    6
+    7
    ],
    "13.2": [
-    7,
-    11
+    8,
+    12
    ],
    "13.3": [
-    12,
-    16
+    13,
+    17
    ],
    "13.4": [
-    17,
-    20
+    18,
+    22
+   ],
+   "experiment": [
+    23,
+    24
    ],
    "answers": [
-    21,
-    21
+    25,
+    25
    ]
   }
  },
  "s7u14": {
   "title": "Camday Science Stage 7 · Unit 14: Earth and Beyond",
-  "pages": 24,
+  "pages": 28,
   "dir": "media/books/s7u14/",
   "ext": "webp",
-  "pdf": "media/books/s7u14.pdf?v=6df49af65d",
-  "v": "6df49af65d",
+  "pdf": "media/books/s7u14.pdf?v=a6f10dd1a5",
+  "v": "a6f10dd1a5",
   "secs": {
    "14.1": [
     2,
@@ -3417,166 +3469,104 @@
    ],
    "14.2": [
     9,
-    13
+    14
    ],
    "14.3": [
-    14,
-    19
+    15,
+    21
    ],
    "14.4": [
-    20,
-    23
+    22,
+    25
+   ],
+   "experiment": [
+    26,
+    27
    ],
    "answers": [
-    24,
-    24
+    28,
+    28
    ]
   }
  },
  "s8u01": {
   "title": "Camday Science Stage 8 · Unit 1: Diet and Growth",
-  "pages": 16,
+  "pages": 21,
   "dir": "media/books/s8u01/",
   "ext": "webp",
-  "pdf": "media/books/s8u01.pdf?v=49b79355e5",
-  "v": "49b79355e5",
+  "pdf": "media/books/s8u01.pdf?v=590c55e409",
+  "v": "590c55e409",
   "secs": {
    "1.1": [
     2,
-    6
+    7
    ],
    "1.2": [
-    7,
-    10
+    8,
+    13
    ],
    "1.3": [
-    11,
-    15
+    14,
+    18
+   ],
+   "experiment": [
+    19,
+    20
    ],
    "answers": [
-    16,
-    16
+    21,
+    21
    ]
   }
  },
  "s8u02": {
   "title": "Camday Science Stage 8 · Unit 2: Human Body Systems",
-  "pages": 19,
+  "pages": 23,
   "dir": "media/books/s8u02/",
   "ext": "webp",
-  "pdf": "media/books/s8u02.pdf?v=9ca04b6840",
-  "v": "9ca04b6840",
+  "pdf": "media/books/s8u02.pdf?v=c4c91ef2c1",
+  "v": "c4c91ef2c1",
   "secs": {
    "2.1": [
     2,
-    6
+    7
    ],
    "2.2": [
-    7,
-    13
+    8,
+    14
    ],
    "2.3": [
-    14,
-    18
+    15,
+    20
+   ],
+   "experiment": [
+    21,
+    22
    ],
    "answers": [
-    19,
-    19
+    23,
+    23
    ]
   }
  },
  "s8u03": {
   "title": "Camday Science Stage 8 · Unit 3: Ecosystems",
-  "pages": 14,
+  "pages": 18,
   "dir": "media/books/s8u03/",
   "ext": "webp",
-  "pdf": "media/books/s8u03.pdf?v=815d7f3aff",
-  "v": "815d7f3aff",
+  "pdf": "media/books/s8u03.pdf?v=385692bd5f",
+  "v": "385692bd5f",
   "secs": {
    "3.1": [
     2,
-    7
-   ],
-   "3.2": [
-    8,
-    13
-   ],
-   "answers": [
-    14,
-    14
-   ]
-  }
- },
- "s8u04": {
-  "title": "Camday Science Stage 8 · Unit 4: The Structure of an Atom",
-  "pages": 14,
-  "dir": "media/books/s8u04/",
-  "ext": "webp",
-  "pdf": "media/books/s8u04.pdf?v=788d179efa",
-  "v": "788d179efa",
-  "secs": {
-   "4.1": [
-    2,
-    9
-   ],
-   "4.2": [
-    10,
-    13
-   ],
-   "answers": [
-    14,
-    14
-   ]
-  }
- },
- "s8u05": {
-  "title": "Camday Science Stage 8 · Unit 5: Mixtures and Solubility",
-  "pages": 17,
-  "dir": "media/books/s8u05/",
-  "ext": "webp",
-  "pdf": "media/books/s8u05.pdf?v=0c51fe10ff",
-  "v": "0c51fe10ff",
-  "secs": {
-   "5.1": [
-    2,
-    7
-   ],
-   "5.2": [
-    8,
-    12
-   ],
-   "5.3": [
-    13,
-    16
-   ],
-   "answers": [
-    17,
-    17
-   ]
-  }
- },
- "s8u06": {
-  "title": "Camday Science Stage 8 · Unit 6: Chemical Reactivity",
-  "pages": 18,
-  "dir": "media/books/s8u06/",
-  "ext": "webp",
-  "pdf": "media/books/s8u06.pdf?v=82ac61b591",
-  "v": "82ac61b591",
-  "secs": {
-   "6.1": [
-    2,
-    4
-   ],
-   "6.2": [
-    5,
     8
    ],
-   "6.3": [
+   "3.2": [
     9,
-    13
+    15
    ],
-   "6.4": [
-    14,
+   "experiment": [
+    16,
     17
    ],
    "answers": [
@@ -3585,13 +3575,103 @@
    ]
   }
  },
+ "s8u04": {
+  "title": "Camday Science Stage 8 · Unit 4: The Structure of an Atom",
+  "pages": 18,
+  "dir": "media/books/s8u04/",
+  "ext": "webp",
+  "pdf": "media/books/s8u04.pdf?v=72b33b9edf",
+  "v": "72b33b9edf",
+  "secs": {
+   "4.1": [
+    2,
+    9
+   ],
+   "4.2": [
+    10,
+    15
+   ],
+   "experiment": [
+    16,
+    17
+   ],
+   "answers": [
+    18,
+    18
+   ]
+  }
+ },
+ "s8u05": {
+  "title": "Camday Science Stage 8 · Unit 5: Mixtures and Solubility",
+  "pages": 21,
+  "dir": "media/books/s8u05/",
+  "ext": "webp",
+  "pdf": "media/books/s8u05.pdf?v=48b57ef6c2",
+  "v": "48b57ef6c2",
+  "secs": {
+   "5.1": [
+    2,
+    7
+   ],
+   "5.2": [
+    8,
+    13
+   ],
+   "5.3": [
+    14,
+    18
+   ],
+   "experiment": [
+    19,
+    20
+   ],
+   "answers": [
+    21,
+    21
+   ]
+  }
+ },
+ "s8u06": {
+  "title": "Camday Science Stage 8 · Unit 6: Chemical Reactivity",
+  "pages": 25,
+  "dir": "media/books/s8u06/",
+  "ext": "webp",
+  "pdf": "media/books/s8u06.pdf?v=5d234ca22c",
+  "v": "5d234ca22c",
+  "secs": {
+   "6.1": [
+    2,
+    6
+   ],
+   "6.2": [
+    7,
+    11
+   ],
+   "6.3": [
+    12,
+    17
+   ],
+   "6.4": [
+    18,
+    22
+   ],
+   "experiment": [
+    23,
+    24
+   ],
+   "answers": [
+    25,
+    25
+   ]
+  }
+ },
  "s8u07": {
   "title": "Camday Science Stage 8 · Unit 7: Exothermic and Endothermic Changes",
-  "pages": 12,
+  "pages": 14,
   "dir": "media/books/s8u07/",
   "ext": "webp",
-  "pdf": "media/books/s8u07.pdf?v=2bcc12bbfd",
-  "v": "2bcc12bbfd",
+  "pdf": "media/books/s8u07.pdf?v=936418b01a",
+  "v": "936418b01a",
   "secs": {
    "7.1": [
     2,
@@ -3601,19 +3681,23 @@
     7,
     11
    ],
-   "answers": [
+   "experiment": [
     12,
-    12
+    13
+   ],
+   "answers": [
+    14,
+    14
    ]
   }
  },
  "s8u08": {
   "title": "Camday Science Stage 8 · Unit 8: Forces and Motion",
-  "pages": 23,
+  "pages": 26,
   "dir": "media/books/s8u08/",
   "ext": "webp",
-  "pdf": "media/books/s8u08.pdf?v=18abed3b94",
-  "v": "18abed3b94",
+  "pdf": "media/books/s8u08.pdf?v=aa7c89771d",
+  "v": "aa7c89771d",
   "secs": {
    "8.1": [
     2,
@@ -3625,25 +3709,29 @@
    ],
    "8.3": [
     11,
-    16
+    17
    ],
    "8.4": [
-    17,
-    22
+    18,
+    23
+   ],
+   "experiment": [
+    24,
+    25
    ],
    "answers": [
-    23,
-    23
+    26,
+    26
    ]
   }
  },
  "s8u09": {
   "title": "Camday Science Stage 8 · Unit 9: Pressure and Diffusion",
-  "pages": 24,
+  "pages": 27,
   "dir": "media/books/s8u09/",
   "ext": "webp",
-  "pdf": "media/books/s8u09.pdf?v=57d568ea78",
-  "v": "57d568ea78",
+  "pdf": "media/books/s8u09.pdf?v=8ed8c4767e",
+  "v": "8ed8c4767e",
   "secs": {
    "9.1": [
     2,
@@ -3651,33 +3739,37 @@
    ],
    "9.2": [
     6,
-    9
+    10
    ],
    "9.3": [
-    10,
-    13
+    11,
+    14
    ],
    "9.4": [
-    14,
-    17
+    15,
+    18
    ],
    "9.5": [
-    18,
-    22
+    19,
+    23
+   ],
+   "experiment": [
+    24,
+    25
    ],
    "answers": [
-    23,
-    24
+    26,
+    27
    ]
   }
  },
  "s8u10": {
   "title": "Camday Science Stage 8 · Unit 10: Light",
-  "pages": 25,
+  "pages": 31,
   "dir": "media/books/s8u10/",
   "ext": "webp",
-  "pdf": "media/books/s8u10.pdf?v=5970dbac58",
-  "v": "5970dbac58",
+  "pdf": "media/books/s8u10.pdf?v=f1f6aa4a19",
+  "v": "f1f6aa4a19",
   "secs": {
    "10.1": [
     2,
@@ -3685,59 +3777,67 @@
    ],
    "10.2": [
     6,
-    10
+    11
    ],
    "10.3": [
-    11,
-    15
+    12,
+    17
    ],
    "10.4": [
-    16,
-    19
+    18,
+    22
    ],
    "10.5": [
-    20,
-    23
+    23,
+    27
+   ],
+   "experiment": [
+    28,
+    29
    ],
    "answers": [
-    24,
-    25
+    30,
+    31
    ]
   }
  },
  "s8u11": {
   "title": "Camday Science Stage 8 · Unit 11: Magnetism",
-  "pages": 14,
+  "pages": 18,
   "dir": "media/books/s8u11/",
   "ext": "webp",
-  "pdf": "media/books/s8u11.pdf?v=71308940ea",
-  "v": "71308940ea",
+  "pdf": "media/books/s8u11.pdf?v=093d610a1b",
+  "v": "093d610a1b",
   "secs": {
    "11.1": [
     2,
-    6
+    7
    ],
    "11.2": [
-    7,
-    10
+    8,
+    11
    ],
    "11.3": [
-    11,
-    13
+    12,
+    15
+   ],
+   "experiment": [
+    16,
+    17
    ],
    "answers": [
-    14,
-    14
+    18,
+    18
    ]
   }
  },
  "s8u12": {
   "title": "Camday Science Stage 8 · Unit 12: Renewable and Non-Renewable Energy Resources",
-  "pages": 14,
+  "pages": 19,
   "dir": "media/books/s8u12/",
   "ext": "webp",
-  "pdf": "media/books/s8u12.pdf?v=71cf246243",
-  "v": "71cf246243",
+  "pdf": "media/books/s8u12.pdf?v=c2e6784f52",
+  "v": "c2e6784f52",
   "secs": {
    "12.1": [
     2,
@@ -3745,25 +3845,29 @@
    ],
    "12.2": [
     6,
-    9
+    11
    ],
    "12.3": [
-    10,
-    13
+    12,
+    16
+   ],
+   "experiment": [
+    17,
+    18
    ],
    "answers": [
-    14,
-    14
+    19,
+    19
    ]
   }
  },
  "s8u13": {
   "title": "Camday Science Stage 8 · Unit 13: Weather and Climate",
-  "pages": 12,
+  "pages": 14,
   "dir": "media/books/s8u13/",
   "ext": "webp",
-  "pdf": "media/books/s8u13.pdf?v=9bfc844447",
-  "v": "9bfc844447",
+  "pdf": "media/books/s8u13.pdf?v=53341574a4",
+  "v": "53341574a4",
   "secs": {
    "13.1": [
     2,
@@ -3773,19 +3877,23 @@
     7,
     11
    ],
-   "answers": [
+   "experiment": [
     12,
-    12
+    13
+   ],
+   "answers": [
+    14,
+    14
    ]
   }
  },
  "s8u14": {
   "title": "Camday Science Stage 8 · Unit 14: Planetary Systems",
-  "pages": 17,
+  "pages": 20,
   "dir": "media/books/s8u14/",
   "ext": "webp",
-  "pdf": "media/books/s8u14.pdf?v=66b414b5a8",
-  "v": "66b414b5a8",
+  "pdf": "media/books/s8u14.pdf?v=8ec3a14891",
+  "v": "8ec3a14891",
   "secs": {
    "14.1": [
     2,
@@ -3793,25 +3901,29 @@
    ],
    "14.2": [
     7,
-    12
+    13
    ],
    "14.3": [
-    13,
-    16
+    14,
+    17
+   ],
+   "experiment": [
+    18,
+    19
    ],
    "answers": [
-    17,
-    17
+    20,
+    20
    ]
   }
  },
  "s9u01": {
   "title": "Camday Science Stage 9 · Unit 1: Photosynthesis and Transport in Plants",
-  "pages": 12,
+  "pages": 14,
   "dir": "media/books/s9u01/",
   "ext": "webp",
-  "pdf": "media/books/s9u01.pdf?v=b5aeedff53",
-  "v": "b5aeedff53",
+  "pdf": "media/books/s9u01.pdf?v=919c063165",
+  "v": "919c063165",
   "secs": {
    "1.1": [
     2,
@@ -3821,37 +3933,45 @@
     7,
     11
    ],
-   "answers": [
+   "experiment": [
     12,
-    12
+    13
+   ],
+   "answers": [
+    14,
+    14
    ]
   }
  },
  "s9u02": {
   "title": "Camday Science Stage 9 · Unit 2: Excretion",
-  "pages": 8,
+  "pages": 11,
   "dir": "media/books/s9u02/",
   "ext": "webp",
-  "pdf": "media/books/s9u02.pdf?v=e0708a9e74",
-  "v": "e0708a9e74",
+  "pdf": "media/books/s9u02.pdf?v=a3e2efd8c1",
+  "v": "a3e2efd8c1",
   "secs": {
    "2.1": [
     2,
-    7
+    8
+   ],
+   "experiment": [
+    9,
+    10
    ],
    "answers": [
-    8,
-    8
+    11,
+    11
    ]
   }
  },
  "s9u03": {
   "title": "Camday Science Stage 9 · Unit 3: Variation and Inheritance",
-  "pages": 25,
+  "pages": 27,
   "dir": "media/books/s9u03/",
   "ext": "webp",
-  "pdf": "media/books/s9u03.pdf?v=9d8a92a89b",
-  "v": "9d8a92a89b",
+  "pdf": "media/books/s9u03.pdf?v=13e0e69f58",
+  "v": "13e0e69f58",
   "secs": {
    "3.1": [
     2,
@@ -3873,19 +3993,23 @@
     20,
     23
    ],
-   "answers": [
+   "experiment": [
     24,
     25
+   ],
+   "answers": [
+    26,
+    27
    ]
   }
  },
  "s9u04": {
   "title": "Camday Science Stage 9 · Unit 4: The Structure of the Atom and the Periodic Table",
-  "pages": 13,
+  "pages": 17,
   "dir": "media/books/s9u04/",
   "ext": "webp",
-  "pdf": "media/books/s9u04.pdf?v=f347a675ae",
-  "v": "f347a675ae",
+  "pdf": "media/books/s9u04.pdf?v=c86c5fe7a7",
+  "v": "c86c5fe7a7",
   "secs": {
    "4.1": [
     2,
@@ -3893,21 +4017,25 @@
    ],
    "4.2": [
     8,
-    12
+    14
+   ],
+   "experiment": [
+    15,
+    16
    ],
    "answers": [
-    13,
-    13
+    17,
+    17
    ]
   }
  },
  "s9u05": {
   "title": "Camday Science Stage 9 · Unit 5: Chemical Bonding and Structure of Materials",
-  "pages": 16,
+  "pages": 20,
   "dir": "media/books/s9u05/",
   "ext": "webp",
-  "pdf": "media/books/s9u05.pdf?v=fb32f8bbc3",
-  "v": "fb32f8bbc3",
+  "pdf": "media/books/s9u05.pdf?v=c291c89f4c",
+  "v": "c291c89f4c",
   "secs": {
    "5.1": [
     2,
@@ -3919,25 +4047,29 @@
    ],
    "5.3": [
     9,
-    11
+    12
    ],
    "5.4": [
-    12,
-    15
+    13,
+    17
+   ],
+   "experiment": [
+    18,
+    19
    ],
    "answers": [
-    16,
-    16
+    20,
+    20
    ]
   }
  },
  "s9u06": {
   "title": "Camday Science Stage 9 · Unit 6: Displacement Reactions",
-  "pages": 10,
+  "pages": 14,
   "dir": "media/books/s9u06/",
   "ext": "webp",
-  "pdf": "media/books/s9u06.pdf?v=70817d119b",
-  "v": "70817d119b",
+  "pdf": "media/books/s9u06.pdf?v=584d22bf5e",
+  "v": "584d22bf5e",
   "secs": {
    "6.1": [
     2,
@@ -3945,21 +4077,25 @@
    ],
    "6.2": [
     6,
-    9
+    11
+   ],
+   "experiment": [
+    12,
+    13
    ],
    "answers": [
-    10,
-    10
+    14,
+    14
    ]
   }
  },
  "s9u07": {
   "title": "Camday Science Stage 9 · Unit 7: Salts",
-  "pages": 10,
+  "pages": 13,
   "dir": "media/books/s9u07/",
   "ext": "webp",
-  "pdf": "media/books/s9u07.pdf?v=52993bd1f8",
-  "v": "52993bd1f8",
+  "pdf": "media/books/s9u07.pdf?v=cb3fc22452",
+  "v": "cb3fc22452",
   "secs": {
    "7.1": [
     2,
@@ -3967,21 +4103,25 @@
    ],
    "7.2": [
     6,
-    9
+    10
+   ],
+   "experiment": [
+    11,
+    12
    ],
    "answers": [
-    10,
-    10
+    13,
+    13
    ]
   }
  },
  "s9u08": {
   "title": "Camday Science Stage 9 · Unit 8: Rate of Reaction",
-  "pages": 15,
+  "pages": 19,
   "dir": "media/books/s9u08/",
   "ext": "webp",
-  "pdf": "media/books/s9u08.pdf?v=ee6f363fe5",
-  "v": "ee6f363fe5",
+  "pdf": "media/books/s9u08.pdf?v=6ec59f9ad8",
+  "v": "6ec59f9ad8",
   "secs": {
    "8.1": [
     2,
@@ -3989,25 +4129,29 @@
    ],
    "8.2": [
     5,
-    9
+    10
    ],
    "8.3": [
-    10,
-    14
+    11,
+    16
+   ],
+   "experiment": [
+    17,
+    18
    ],
    "answers": [
-    15,
-    15
+    19,
+    19
    ]
   }
  },
  "s9u09": {
   "title": "Camday Science Stage 9 · Unit 9: Density",
-  "pages": 16,
+  "pages": 19,
   "dir": "media/books/s9u09/",
   "ext": "webp",
-  "pdf": "media/books/s9u09.pdf?v=4e55fcd5c6",
-  "v": "4e55fcd5c6",
+  "pdf": "media/books/s9u09.pdf?v=9b2ce30802",
+  "v": "9b2ce30802",
   "secs": {
    "9.1": [
     2,
@@ -4019,21 +4163,25 @@
    ],
    "9.3": [
     11,
-    15
+    16
+   ],
+   "experiment": [
+    17,
+    18
    ],
    "answers": [
-    16,
-    16
+    19,
+    19
    ]
   }
  },
  "s9u10": {
   "title": "Camday Science Stage 9 · Unit 10: Transfer of Thermal Energy",
-  "pages": 20,
+  "pages": 24,
   "dir": "media/books/s9u10/",
   "ext": "webp",
-  "pdf": "media/books/s9u10.pdf?v=3968d64114",
-  "v": "3968d64114",
+  "pdf": "media/books/s9u10.pdf?v=cd51300e03",
+  "v": "cd51300e03",
   "secs": {
    "10.1": [
     2,
@@ -4045,55 +4193,63 @@
    ],
    "10.3": [
     10,
-    12
+    13
    ],
    "10.4": [
-    13,
-    16
+    14,
+    17
    ],
    "10.5": [
-    17,
-    18
+    18,
+    20
+   ],
+   "experiment": [
+    21,
+    22
    ],
    "answers": [
-    19,
-    20
+    23,
+    24
    ]
   }
  },
  "s9u11": {
   "title": "Camday Science Stage 9 · Unit 11: Sound",
-  "pages": 14,
+  "pages": 18,
   "dir": "media/books/s9u11/",
   "ext": "webp",
-  "pdf": "media/books/s9u11.pdf?v=dd60cdd393",
-  "v": "dd60cdd393",
+  "pdf": "media/books/s9u11.pdf?v=7c0b76634b",
+  "v": "7c0b76634b",
   "secs": {
    "11.1": [
     2,
-    5
+    6
    ],
    "11.2": [
-    6,
-    10
+    7,
+    12
    ],
    "11.4": [
-    11,
-    13
+    13,
+    15
+   ],
+   "experiment": [
+    16,
+    17
    ],
    "answers": [
-    14,
-    14
+    18,
+    18
    ]
   }
  },
  "s9u12": {
   "title": "Camday Science Stage 9 · Unit 12: Electrical Circuits",
-  "pages": 23,
+  "pages": 26,
   "dir": "media/books/s9u12/",
   "ext": "webp",
-  "pdf": "media/books/s9u12.pdf?v=1b11fe1bb8",
-  "v": "1b11fe1bb8",
+  "pdf": "media/books/s9u12.pdf?v=ceb7ec2aca",
+  "v": "ceb7ec2aca",
   "secs": {
    "12.1": [
     2,
@@ -4105,59 +4261,67 @@
    ],
    "12.3": [
     12,
-    16
+    17
    ],
    "12.4": [
-    17,
-    18
+    18,
+    19
    ],
    "12.5": [
-    19,
-    22
+    20,
+    23
+   ],
+   "experiment": [
+    24,
+    25
    ],
    "answers": [
-    23,
-    23
+    26,
+    26
    ]
   }
  },
  "s9u13": {
   "title": "Camday Science Stage 9 · Unit 13: Earth and Climate Change",
-  "pages": 17,
+  "pages": 22,
   "dir": "media/books/s9u13/",
   "ext": "webp",
-  "pdf": "media/books/s9u13.pdf?v=2870499213",
-  "v": "2870499213",
+  "pdf": "media/books/s9u13.pdf?v=c3e092684d",
+  "v": "c3e092684d",
   "secs": {
    "13.1": [
     2,
-    5
+    6
    ],
    "13.2": [
-    6,
-    8
+    7,
+    9
    ],
    "13.3": [
-    9,
-    12
+    10,
+    14
    ],
    "13.4": [
-    13,
-    16
+    15,
+    19
+   ],
+   "experiment": [
+    20,
+    21
    ],
    "answers": [
-    17,
-    17
+    22,
+    22
    ]
   }
  },
  "s9u14": {
   "title": "Camday Science Stage 9 · Unit 14: Astronomy",
-  "pages": 13,
+  "pages": 16,
   "dir": "media/books/s9u14/",
   "ext": "webp",
-  "pdf": "media/books/s9u14.pdf?v=74035edf39",
-  "v": "74035edf39",
+  "pdf": "media/books/s9u14.pdf?v=aa5618fdbc",
+  "v": "aa5618fdbc",
   "secs": {
    "14.1": [
     2,
@@ -4165,15 +4329,19 @@
    ],
    "14.2": [
     6,
-    9
+    10
    ],
    "14.3": [
-    10,
-    12
+    11,
+    13
+   ],
+   "experiment": [
+    14,
+    15
    ],
    "answers": [
-    13,
-    13
+    16,
+    16
    ]
   }
  },

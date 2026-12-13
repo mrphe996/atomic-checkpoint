@@ -1,0 +1,675 @@
+{
+ "s7u01": {
+  "title": "A fair test: salt and ice",
+  "aim": "Plan a fair test to find out if salt makes ice melt faster, time the ice as it melts, and repeat the test.",
+  "goal": "plan a fair test with salt and ice, time it, and repeat it.",
+  "task": "Does salt make ice melt faster? Three dishes are labelled with the amount of salt they need. Set them up as a fair test, time how long each ice cube takes to melt, then repeat the test.",
+  "todo": [
+   "Put one ice cube in each dish – all the cubes must be the same size.",
+   "Spoon salt onto each dish to match its label.",
+   "Start the timer and tap each dish the moment its ice has all melted.",
+   "Repeat the test once to check your results."
+  ],
+  "missions": [
+   "Set up a fair test",
+   "Time the ice as it melts",
+   "Repeat the test"
+  ]
+ },
+ "s7u02": {
+  "title": "Measuring a leaf and a stone",
+  "aim": "Measure the length of a leaf with a ruler, the mass of a stone with a balance, and the volume of the stone by displacement.",
+  "goal": "measure a length, a mass and a volume the way scientists do.",
+  "task": "Measure a leaf and a stone. Line the leaf up with zero on the ruler. Weigh the stone in a beaker, using the Tare button. Then find the stone’s volume by how much it makes the water rise.",
+  "todo": [
+   "Drag the leaf onto the ruler so its end is at 0 cm.",
+   "Put the beaker on the balance, press Tare, then put the stone in the beaker.",
+   "Drag the arrow to the water level, drop the stone into the cylinder, and read the level again."
+  ],
+  "missions": [
+   "Measure the length of the leaf",
+   "Measure the mass of the stone",
+   "Find the volume of the stone"
+  ]
+ },
+ "s7u03": {
+  "title": "Onion cells under the microscope",
+  "aim": "Make a slide of onion skin, stain it, and focus a microscope at low power and then at high power to see the cells.",
+  "goal": "make a slide of onion cells and focus a microscope on them.",
+  "task": "Make a slide of onion skin and look at its cells. The skin must be thin enough for light to pass through. Stain it with iodine so the cells show up, and cover it. Then focus the microscope, first at low power and then at high power.",
+  "todo": [
+   "Put a thin layer of onion skin on the slide, add a drop of iodine, then the coverslip.",
+   "Put the slide on the microscope stage and focus at ×4 with the coarse focus.",
+   "Change to ×40 and sharpen the picture with the fine focus only."
+  ],
+  "missions": [
+   "Make a stained slide of onion skin",
+   "Focus at low power (×4)",
+   "Focus at high power (×40)"
+  ]
+ },
+ "s7u04": {
+  "title": "Using a branching key",
+  "aim": "Use a branching key to sort five small animals into groups, then use a hand lens to name a mystery animal.",
+  "goal": "use a branching key to name animals, and a hand lens to look closely.",
+  "task": "Five small animals were found under a log, and one more that is too small to see well. Move each animal down the key, one question at a time, until you reach its group.",
+  "todo": [
+   "Start every animal at the top question.",
+   "At each question, drag the animal onto Yes or No.",
+   "Look at the tiny mystery animal with the hand lens before you key it."
+  ],
+  "missions": [
+   "Key out one animal",
+   "Sort all five animals",
+   "Name the mystery animal"
+  ]
+ },
+ "s7u05": {
+  "title": "Mould on bread",
+  "aim": "Find out which conditions help mould – a decomposer – grow on bread: warm or cold, damp or dry.",
+  "goal": "test how warmth and water affect mould, a decomposer.",
+  "task": "Mould is a fungus that breaks down (decomposes) dead material. Four slices of the same bread are sealed in bags. Give each bag a different mix of warm or cold and damp or dry, then watch a week go by.",
+  "todo": [
+   "Spray water on two of the bags while they are on the table.",
+   "Put two bags in the fridge (cold) and two in the cupboard (warm), so every bag has a different mix.",
+   "Move through seven days, then mark the bag with the most mould."
+  ],
+  "missions": [
+   "Set up four different conditions",
+   "Watch the bread for a week",
+   "Find the best conditions for mould"
+  ]
+ },
+ "s7u06": {
+  "title": "Heating ice to boiling",
+  "aim": "Heat crushed ice until the water boils, take the temperature every minute, and find the melting point and boiling point on your graph.",
+  "goal": "heat ice until it boils, record its temperature, and read the melting and boiling points from a graph.",
+  "task": "A beaker of crushed ice stands on a tripod. Heat it with the Bunsen burner until the water boils. Take the temperature about once a minute so your graph builds up. Then use the graph to find the melting point and the boiling point of water.",
+  "todo": [
+   "Put on the safety goggles before you light the burner.",
+   "Light the burner and press \"Take reading\" about once a minute (listen for the tick), until the water has boiled for a while.",
+   "Drag the two flags onto the flat parts of your graph: one for melting, one for boiling."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Heat the ice and record the temperature",
+   "Find the melting and boiling points"
+  ]
+ },
+ "s7u07": {
+  "title": "Metal or non-metal?",
+  "aim": "Test six materials: do they conduct electricity, and are they magnetic? Then use your results to sort them into metals and non-metals.",
+  "goal": "test materials for conducting and magnetism, and sort metals from non-metals.",
+  "task": "Six materials are on the tray. Put each one in the gap of the circuit: if the bulb lights, it conducts electricity. Sweep the magnet over the tray to find the magnetic ones. Then sort them into metals and non-metals.",
+  "todo": [
+   "Drag each material into the gap between the two clips.",
+   "Drag the magnet slowly over every material on the tray.",
+   "Drag each material into the Metals box or the Non-metals box."
+  ],
+  "missions": [
+   "Test every material in the circuit",
+   "Test every material with the magnet",
+   "Sort the metals from the non-metals"
+  ]
+ },
+ "s7u08": {
+  "title": "Testing and neutralising",
+  "aim": "Find out which everyday liquids are acids and which are alkalis, then make an acid neutral one drop at a time.",
+  "goal": "find out which liquids are acids or alkalis, then make an acid neutral.",
+  "task": "You are a lab technician. Six bottles have lost their safety labels. Use universal indicator to find out whether each liquid is an acid, neutral or an alkali. Then use sodium hydroxide to make a beaker of hydrochloric acid exactly neutral.",
+  "todo": [
+   "Put on the safety goggles before you touch any bottle.",
+   "Test each of the six liquids once: pour it, predict, add indicator, then match its colour on the pH chart.",
+   "Neutralise the acid: add alkali drop by drop until the mixture is green (pH 7), then press \"It is neutral\"."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Test all six liquids",
+   "Neutralise the acid"
+  ]
+ },
+ "s7u09": {
+  "title": "Fizz! Which gas is it?",
+  "aim": "React magnesium and marble chips with dilute acid, look for the signs of a reaction, and test each gas with a lit splint and limewater.",
+  "goal": "spot the signs of a reaction and test for hydrogen and carbon dioxide.",
+  "task": "Two test tubes hold dilute hydrochloric acid. Add magnesium ribbon to one and marble chips to the other, and watch for signs of a reaction. Then find out which gas each one gives off: a lit splint goes \"pop\" in hydrogen, and limewater turns milky with carbon dioxide.",
+  "todo": [
+   "Put on the safety goggles.",
+   "Drop the magnesium into tube A and the marble chips into tube B.",
+   "Test the gas from each tube with the lit splint and with the limewater until you know both gases."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Start both reactions",
+   "Identify both gases"
+  ]
+ },
+ "s7u10": {
+  "title": "Weight and air resistance",
+  "aim": "Measure the weight of masses with a newton meter on Earth and on the Moon, then time parachutes of different sizes as they fall.",
+  "goal": "measure weight on Earth and the Moon, and see how air resistance slows a fall.",
+  "task": "Hang masses on a newton meter to measure their weight (a force, in newtons). Then move the lab to the Moon and weigh them again. Finally, drop three parachutes from the top of the tower and compare how long they take to fall.",
+  "todo": [
+   "Hang each mass on the newton meter on Earth.",
+   "Press Moon and hang at least two masses again.",
+   "Drag each parachute to the top of the tower to drop it."
+  ],
+  "missions": [
+   "Weigh all three masses on Earth",
+   "Weigh masses on the Moon",
+   "Time all three parachutes"
+  ]
+ },
+ "s7u11": {
+  "title": "Bounces and twangs",
+  "aim": "Drop a ball from different heights and measure how high it bounces, then twang a ruler to find out how its length changes the pitch.",
+  "goal": "measure energy lost in a bounce and change the pitch of a sound.",
+  "task": "A falling ball changes gravitational potential energy into kinetic energy. When it bounces, some energy is transferred to the surroundings as heat and sound, so it never bounces back as high. Measure this. Then twang a ruler over the edge of a table and listen.",
+  "todo": [
+   "Set a drop height, press Drop, then drag the arrow to the bottom of the ball at the top of its bounce.",
+   "Do this for three different drop heights.",
+   "Change how far the ruler sticks out, tap it to twang it, and make both a high note and a low note."
+  ],
+  "missions": [
+   "Measure the height of a bounce",
+   "Measure bounces from three drop heights",
+   "Make a high note and a low note"
+  ]
+ },
+ "s7u12": {
+  "title": "Build a circuit",
+  "aim": "Build a circuit that lights a bulb, measure the current with an ammeter, and find out how the number of cells changes the current.",
+  "goal": "build a series circuit, measure current, and change the number of cells.",
+  "task": "The circuit board has four gaps. Fill them to make a complete loop so the bulb lights. Then swap in an ammeter to measure the current, and try one, two and three cells.",
+  "todo": [
+   "Put a cell in the cell holder, and a bulb, a switch and a wire in the other gaps. Tap the switch to close it.",
+   "Swap the wire for the ammeter to measure the current.",
+   "Add or remove cells (tap a cell to take it out) and measure the current with 1, 2 and 3 cells."
+  ],
+  "missions": [
+   "Build a circuit that lights the bulb",
+   "Measure the current",
+   "Measure the current with 1, 2 and 3 cells"
+  ]
+ },
+ "s7u13": {
+  "title": "Fresh water from the sun",
+  "aim": "Build a solar still, a model of the water cycle, and use it to get fresh water from salty water.",
+  "goal": "model evaporation and condensation, and collect fresh water.",
+  "task": "The bowl holds salty water, like the sea. Build a solar still: an empty cup in the middle, cling film over the top, and a pebble on the film above the cup. Let the sun shine on it, then test the water you collect.",
+  "todo": [
+   "Drag the cup into the middle of the bowl, then the cling film over the bowl, then the pebble onto the film.",
+   "Move the sunshine slider to let the hours pass.",
+   "Test the water in the bowl and in the cup with the salt meter."
+  ],
+  "missions": [
+   "Build the solar still",
+   "Collect water in the cup",
+   "Test both waters for salt"
+  ]
+ },
+ "s7u14": {
+  "title": "Making eclipses",
+  "aim": "Move the Moon around its orbit to make a full moon, a solar eclipse and a lunar eclipse, and see each one from Earth.",
+  "goal": "use a model of the Sun, Earth and Moon to explain full moons and eclipses.",
+  "task": "Sunlight comes from the left. Drag the Moon around its orbit and watch the view from Earth. Make a full moon, then a solar eclipse, then a lunar eclipse. Eclipses only happen when the Sun, Earth and Moon are in an exact line.",
+  "todo": [
+   "Drag the Moon to where it looks full from Earth (but not into Earth’s shadow).",
+   "Line the Moon up exactly so its shadow falls on Earth: a solar eclipse.",
+   "Line it up exactly on the other side, inside Earth’s shadow: a lunar eclipse."
+  ],
+  "missions": [
+   "Make a full moon",
+   "Make a solar eclipse",
+   "Make a lunar eclipse"
+  ]
+ },
+ "s8u01": {
+  "title": "Testing foods for starch and sugar",
+  "aim": "Use iodine solution to test four foods for starch, and Benedict’s solution with a hot water bath to test them for sugar.",
+  "goal": "test foods for starch and sugar, and read the colour changes.",
+  "task": "Which nutrients are in bread, potato, apple and a glucose drink? Iodine turns blue-black if there is starch. Benedict’s solution turns orange-red when heated if there is sugar.",
+  "todo": [
+   "Put on the safety goggles – Benedict’s test uses a hot water bath.",
+   "Drop iodine onto each food on the spotting tile.",
+   "Add Benedict’s solution to each test tube, then heat them all in the water bath."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Test all four foods for starch",
+   "Test all four foods for sugar"
+  ]
+ },
+ "s8u02": {
+  "title": "Breathing and pulse rate",
+  "aim": "Use a bell-jar model to see how the diaphragm makes the lungs fill, then measure a pulse rate at rest and after exercise.",
+  "goal": "model breathing and measure how exercise changes the pulse rate.",
+  "task": "The bell jar is a model of the chest: the balloons are the lungs and the rubber sheet is the diaphragm. Pull the sheet down and push it back to make one breath. Then count a pulse for 10 seconds, at rest and after exercise.",
+  "todo": [
+   "Drag the rubber sheet handle down, then back up.",
+   "Press \"Count for 10 s\" and tap the wrist once for every beat you see.",
+   "Press \"Jog for 1 minute\", then count the pulse again."
+  ],
+  "missions": [
+   "Breathe in and out with the model",
+   "Measure the pulse at rest",
+   "Measure the pulse after exercise"
+  ]
+ },
+ "s8u03": {
+  "title": "A quadrat survey",
+  "aim": "Throw quadrats at random and count the daisies inside them, in the open field and under a tree, to compare how many plants grow in each place.",
+  "goal": "sample a habitat with quadrats and compare two areas.",
+  "task": "Ecologists cannot count every plant in a field, so they take samples. A quadrat is a 1 m square frame. Throw it at random, count the daisies inside, and repeat. Then compare the open field with the shade under the tree.",
+  "todo": [
+   "Press a Throw button – the quadrat lands at random.",
+   "Tap every daisy whose centre is inside the quadrat.",
+   "Do five quadrats in the open and three in the shade."
+  ],
+  "missions": [
+   "Count the daisies in one quadrat",
+   "Count five quadrats in the open",
+   "Count three quadrats in the shade"
+  ]
+ },
+ "s8u04": {
+  "title": "Build an atom",
+  "aim": "Build atoms from protons, neutrons and electrons, and find out what decides which element an atom is.",
+  "goal": "build atoms and see how protons, neutrons and electrons are arranged.",
+  "task": "Drag protons and neutrons into the nucleus, and electrons into the shells around it. The panel tells you what you have made. Build a helium atom, a carbon atom and a sodium atom – each one neutral.",
+  "todo": [
+   "Drag (or tap) particles from the left to add them. Tap a particle in the atom to take it out.",
+   "Watch the panel: the number of protons decides the element.",
+   "Make each atom neutral: the same number of electrons as protons."
+  ],
+  "missions": [
+   "Build a helium atom (2 p, 2 n, 2 e)",
+   "Build a carbon atom (6 p, 6 n, 6 e)",
+   "Build a sodium atom (11 p, 12 n, 11 e)"
+  ]
+ },
+ "s8u05": {
+  "title": "Separating mixtures",
+  "aim": "Separate sand and salt from salty water by filtering and evaporating, then separate the dyes in black ink by chromatography.",
+  "goal": "separate mixtures by filtration, evaporation and chromatography.",
+  "task": "The beaker holds a mixture of sand, salt and water. Filter out the sand, then evaporate the water to get the salt back. Finally, find out how many dyes are in black ink.",
+  "todo": [
+   "Put the funnel with filter paper on the flask, then pour the mixture in.",
+   "Pour the filtrate into the evaporating dish and light the burner.",
+   "Hang the chromatography paper in the water so the ink spot stays ABOVE the water."
+  ],
+  "missions": [
+   "Filter out the sand",
+   "Evaporate the water to get the salt",
+   "Separate the dyes in black ink"
+  ]
+ },
+ "s8u06": {
+  "title": "Which metal is most reactive?",
+  "aim": "Put four metals into dilute hydrochloric acid, compare how fast they fizz, and put them in order of reactivity.",
+  "goal": "compare how metals react with acid and build a reactivity series.",
+  "task": "Each test tube holds the same amount of the same dilute acid. Add one metal to each tube and watch the bubbles of hydrogen. The faster the fizzing, the more reactive the metal. Then build the reactivity series.",
+  "todo": [
+   "Put on the safety goggles.",
+   "Drop each metal into its own tube of acid.",
+   "Drag the name cards onto the ladder, most reactive at the top."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Test all four metals in acid",
+   "Put the metals in order of reactivity"
+  ]
+ },
+ "s8u07": {
+  "title": "Hotter or colder?",
+  "aim": "Carry out four changes in insulated cups, measure the temperature before and after, and sort them into exothermic and endothermic.",
+  "goal": "measure temperature changes and tell exothermic from endothermic changes.",
+  "task": "Each insulated cup has a liquid and a thermometer. Add the solid shown on the cup’s label and watch the temperature. If it rises, energy is given out (exothermic). If it falls, energy is taken in (endothermic).",
+  "todo": [
+   "Put on the safety goggles.",
+   "Drag each solid into the cup whose label names it.",
+   "Drag each result card into the Exothermic box or the Endothermic box."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Measure the temperature change in all four cups",
+   "Sort the changes into exothermic and endothermic"
+  ]
+ },
+ "s8u08": {
+  "title": "Speed and turning forces",
+  "aim": "Measure the speed of a toy car with two light gates, see how the ramp height changes it, and balance a seesaw using moments.",
+  "goal": "measure speed with light gates and balance moments on a seesaw.",
+  "task": "The two light gates are 1 metre apart. A timer measures how long the car takes to pass between them, so speed = distance ÷ time. Then balance the seesaw: moment = force × distance from the pivot.",
+  "todo": [
+   "Set the ramp height and press Release.",
+   "Try three different ramp heights.",
+   "Drag masses onto the right side of the seesaw until it balances."
+  ],
+  "missions": [
+   "Measure the speed of the car",
+   "Measure the speed from three ramp heights",
+   "Balance the seesaw"
+  ]
+ },
+ "s8u09": {
+  "title": "Pressure and particles",
+  "aim": "See how area changes pressure on clay, how pressure in water grows with depth, and how temperature changes the speed of diffusion.",
+  "goal": "investigate pressure in solids and liquids, and diffusion.",
+  "task": "Pressure = force ÷ area. Put the same 10 N weight on objects with different areas resting on soft clay. Then open the holes in a bottle of water, and finally drop dye into cold and hot water.",
+  "todo": [
+   "Drag the 10 N weight onto each of the three objects on the clay.",
+   "Tap each piece of tape on the bottle to open the holes.",
+   "Drag the dye dropper into the cold water and into the hot water."
+  ],
+  "missions": [
+   "Test all three objects on the clay",
+   "Open all three holes",
+   "Drop dye into cold and hot water"
+  ]
+ },
+ "s8u10": {
+  "title": "Mirrors, glass and filters",
+  "aim": "Turn a mirror to aim a light ray at a target, see a ray bend in a glass block, and use colour filters to change the colours objects appear.",
+  "goal": "use reflection, refraction and colour filters to control light.",
+  "task": "Three light puzzles. Aim a ray at the star with a mirror. Put a glass block in a ray and change the angle. Then choose the filter that makes the red apple look black while the leaf still looks green.",
+  "todo": [
+   "Turn the mirror with its slider until the reflected ray hits the star.",
+   "Drag the glass block into the ray, then try three different angles.",
+   "Drag a colour filter in front of the lamp."
+  ],
+  "missions": [
+   "Reflect the ray onto the star",
+   "Refract the ray at three angles",
+   "Make the apple look black but the leaf green"
+  ]
+ },
+ "s8u11": {
+  "title": "Make a stronger electromagnet",
+  "aim": "Build an electromagnet from a coil of wire around an iron nail, and find out how the number of turns and the current change how many paperclips it picks up.",
+  "goal": "investigate how turns and current change the strength of an electromagnet.",
+  "task": "The strength of the electromagnet is measured by how many paperclips it lifts. Change one thing at a time: first the number of turns (keep the current the same), then the current (keep the turns the same).",
+  "todo": [
+   "Set the turns and the current, then press Switch on.",
+   "Test three different numbers of turns with the same current.",
+   "Test three different currents with the same number of turns."
+  ],
+  "missions": [
+   "Switch on the electromagnet",
+   "Test three numbers of turns, same current",
+   "Test three currents, same turns"
+  ]
+ },
+ "s8u12": {
+  "title": "Power the town",
+  "aim": "Put the stages of a fossil-fuel power station in order, then power a town using renewable energy resources on a sunny day and on a windy night.",
+  "goal": "explain how a power station works and plan renewable energy for different weather.",
+  "task": "First, put the four stages of a coal power station in the right order. Then the town needs 100 units of electricity. Build power stations on the six plots – but use renewable resources only, no fossil fuels. The weather changes what each one makes.",
+  "todo": [
+   "Drag the four stage cards into the chain, in order.",
+   "On the sunny, calm day, build renewable power stations until the town has 100 units.",
+   "Switch to the windy night and power the town again, still with no coal."
+  ],
+  "missions": [
+   "Put the power station stages in order",
+   "Power the town on a sunny, calm day",
+   "Power the town on a windy night"
+  ]
+ },
+ "s8u13": {
+  "title": "A greenhouse in a jar",
+  "aim": "Compare two jars under a lamp – one with normal air and one with extra carbon dioxide – then look at real data for carbon dioxide and global temperature.",
+  "goal": "model the greenhouse effect and link carbon dioxide to climate change.",
+  "task": "The lamp is the Sun. Jar A has normal air; give jar B extra carbon dioxide. Put both jars the same distance from the lamp, warm them for 20 minutes and compare. Then plot what has happened to Earth since 1880.",
+  "todo": [
+   "Put both jars on the two marks, and add carbon dioxide to ONE jar.",
+   "Switch on the lamp and move the minutes slider to 20.",
+   "Move the years slider from 1880 to 2020."
+  ],
+  "missions": [
+   "Set up a fair test",
+   "Warm the jars for 20 minutes",
+   "Plot real climate data from 1880 to 2020"
+  ]
+ },
+ "s8u14": {
+  "title": "Build a planetary system",
+  "aim": "Launch planets at different distances from a star, measure how long each one takes to orbit, and use the pattern to make a planet with a 2-year orbit.",
+  "goal": "find how a planet’s distance from its star changes the length of its year.",
+  "task": "Drag a planet anywhere around the star to launch it. Gravity keeps it in orbit. The length of its year (one orbit) is measured and plotted against its distance. 1 AU is the distance from the Earth to the Sun.",
+  "todo": [
+   "Drag a new planet near the star to launch it.",
+   "Launch planets at three different distances and look at the graph.",
+   "Use the pattern to launch a planet whose year is 2 Earth years long."
+  ],
+  "missions": [
+   "Launch a planet",
+   "Launch planets at three different distances",
+   "Launch a planet with a 2-year orbit"
+  ]
+ },
+ "s9u01": {
+  "title": "Pondweed in the light",
+  "aim": "Count the oxygen bubbles given off by pondweed with a lamp at different distances, plot the results, and find what limits the rate of photosynthesis.",
+  "goal": "investigate how light intensity and carbon dioxide affect the rate of photosynthesis.",
+  "task": "Pondweed gives off bubbles of oxygen as it photosynthesises. Move the lamp along the ruler, count the bubbles for one minute at each distance, and plot the rate. Then add carbon dioxide and see what changes.",
+  "todo": [
+   "Drag the lamp to a distance on the ruler and press \"Count for 1 minute\".",
+   "Measure at five different distances.",
+   "With the lamp close (10 cm), add sodium hydrogencarbonate (extra carbon dioxide) and count again."
+  ],
+  "missions": [
+   "Count the bubbles at one distance",
+   "Count at five different distances",
+   "Add carbon dioxide with the lamp close"
+  ]
+ },
+ "s9u02": {
+  "title": "A model kidney",
+  "aim": "Choose the right filter for a model kidney, reabsorb the useful glucose, and see how the water you drink changes your urine.",
+  "goal": "model how the kidneys filter blood and make urine.",
+  "task": "Blood carries cells, proteins, glucose, urea and water. The kidney filters the small particles out of the blood, takes back what the body needs, and the rest becomes urine.",
+  "todo": [
+   "Drag a filter into the kidney and press \"Pump blood\". Find the filter that keeps cells and proteins in the blood.",
+   "Tap each glucose particle in the filtrate to send it back into the blood.",
+   "Move the water slider until the urine is a healthy pale colour."
+  ],
+  "missions": [
+   "Filter the blood with the right filter",
+   "Reabsorb all the glucose",
+   "Make the urine a healthy pale colour"
+  ]
+ },
+ "s9u03": {
+  "title": "Peppered moths",
+  "aim": "Be a hungry bird hunting moths on a tree, then watch over several generations how the moth population changes – first on pale bark, then on bark blackened by pollution.",
+  "goal": "model natural selection with light and dark moths.",
+  "task": "Moths rest on tree bark. Some are pale, some are dark – this variation is inherited. You are a bird: tap the moths you can see before time runs out. The survivors breed, and their young look like them.",
+  "todo": [
+   "Press Hunt and tap as many moths as you can in 8 seconds.",
+   "Hunt for three generations on the pale bark and watch the numbers.",
+   "Press \"Sooty bark\" (pollution) and hunt for three more generations."
+  ],
+  "missions": [
+   "Hunt for moths",
+   "Hunt for three generations on pale bark",
+   "Make dark moths the majority on sooty bark"
+  ]
+ },
+ "s9u04": {
+  "title": "Group 1 metals in water",
+  "aim": "Watch lithium, sodium and potassium react with water behind a safety screen, spot the trend down Group 1, and use it to predict how rubidium will react.",
+  "goal": "find the trend in reactivity down Group 1 and use it to make a prediction.",
+  "task": "Group 1 metals react with water to make hydrogen and an alkaline solution. The trough has water with universal indicator. Test three metals one at a time, then predict how rubidium – further down the group – will react.",
+  "todo": [
+   "Drag the safety screen in front of the trough.",
+   "Drop lithium, sodium and potassium into the water, one at a time.",
+   "Set your prediction for rubidium, then press \"Watch rubidium\"."
+  ],
+  "missions": [
+   "Put up the safety screen",
+   "React lithium, sodium and potassium with water",
+   "Predict how rubidium reacts"
+  ]
+ },
+ "s9u05": {
+  "title": "Make bonds with electrons",
+  "aim": "Move outer electrons to make the ionic compounds sodium chloride and magnesium oxide, and share electrons to make the covalent compound water.",
+  "goal": "show how ionic bonds and covalent bonds form using electrons.",
+  "task": "Atoms bond to get a full outer shell. In an ionic bond a metal gives electrons to a non-metal and they become charged ions. In a covalent bond non-metal atoms share pairs of electrons. Only the outer shells are drawn.",
+  "todo": [
+   "Drag sodium’s outer electron into the gap in chlorine’s outer shell.",
+   "Drag magnesium’s two outer electrons to oxygen.",
+   "Drag two hydrogen atoms onto the oxygen atom so they share electrons."
+  ],
+  "missions": [
+   "Make sodium chloride (ionic)",
+   "Make magnesium oxide (ionic)",
+   "Make water (covalent)"
+  ]
+ },
+ "s9u06": {
+  "title": "Displacement on a spotting tile",
+  "aim": "Put magnesium, zinc and copper into solutions of each other’s salts, find which ones react, and use the results to predict what iron will do.",
+  "goal": "use displacement reactions to compare the reactivity of metals.",
+  "task": "A more reactive metal pushes a less reactive metal out of its salt solution. Each column of the tile holds one solution. Drop each metal into each solution and look for a coating on the metal or a colour change.",
+  "todo": [
+   "Put on the safety goggles.",
+   "Drag magnesium, zinc and copper into the other metals’ solutions (6 tests).",
+   "Test iron in zinc sulfate and in copper sulfate."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Test Mg, Zn and Cu in the other solutions",
+   "Test iron in zinc sulfate and copper sulfate"
+  ]
+ },
+ "s9u07": {
+  "title": "Make blue crystals",
+  "aim": "Make the salt copper sulfate: react copper oxide with warm dilute sulfuric acid until it is in excess, filter off the extra, and leave the solution to crystallise.",
+  "goal": "prepare a pure, dry salt from an acid and an insoluble base.",
+  "task": "copper oxide + sulfuric acid → copper sulfate + water. Add black copper oxide to the warm acid one spatula at a time, until some is left over – then all the acid is used up. Filter out the extra solid, then let the water evaporate slowly.",
+  "todo": [
+   "Put on the safety goggles.",
+   "Add copper oxide one spatula at a time until black powder stays in the beaker.",
+   "Pour the mixture into the filter funnel, then put the dish of filtrate on the windowsill."
+  ],
+  "missions": [
+   "Get ready to work safely",
+   "Add copper oxide until it is in excess",
+   "Filter, then crystallise the salt"
+  ]
+ },
+ "s9u08": {
+  "title": "Speed up a reaction",
+  "aim": "Collect the carbon dioxide made by marble and acid in a gas syringe, and find out how concentration, temperature and surface area change the rate.",
+  "goal": "investigate how concentration, temperature and surface area affect the rate of reaction.",
+  "task": "calcium carbonate + hydrochloric acid → calcium chloride + water + carbon dioxide. The gas syringe measures how much gas is made in 30 seconds. More gas means a faster rate. Change ONE factor at a time and compare two runs.",
+  "todo": [
+   "Choose the acid, the temperature and the marble, then press Start.",
+   "Compare dilute and concentrated acid (keep the rest the same).",
+   "Compare 20 °C with 40 °C, and chips with powder."
+  ],
+  "missions": [
+   "Compare dilute and concentrated acid",
+   "Compare 20 °C and 40 °C",
+   "Compare chips and powder"
+  ]
+ },
+ "s9u09": {
+  "title": "Will it float?",
+  "aim": "Measure the mass and volume of four objects, work out their densities, and test whether objects less dense than water float.",
+  "goal": "calculate density and use it to predict floating and sinking.",
+  "task": "density = mass ÷ volume. Weigh each object on the balance, then find its volume by how much it raises the water in the measuring cylinder. Water has a density of 1.0 g/cm³. Then drop the objects into the tank.",
+  "todo": [
+   "Drag the stone onto the balance, then into the measuring cylinder.",
+   "Do the same for the wood, the cork and the plastic.",
+   "Drag all four objects into the tank of water."
+  ],
+  "missions": [
+   "Find the density of the stone",
+   "Find the density of all four objects",
+   "Test all four in the water tank"
+  ]
+ },
+ "s9u10": {
+  "title": "Keep it hot",
+  "aim": "Wrap beakers of hot water in different materials, record how they cool for 20 minutes, and find the best thermal insulator.",
+  "goal": "compare thermal insulators using cooling curves.",
+  "task": "Three beakers hold the same amount of water at 80 °C. Leave beaker A unwrapped as the control. Wrap B in aluminium foil and C in cotton wool. Then watch how quickly each one transfers thermal energy to the room.",
+  "todo": [
+   "Drag the foil onto beaker B and the cotton wool onto beaker C.",
+   "Move the time slider to 20 minutes and watch the cooling curves.",
+   "Drag the \"best insulator\" ribbon onto the beaker that stayed hottest."
+  ],
+  "missions": [
+   "Wrap beakers B and C",
+   "Record the temperatures for 20 minutes",
+   "Find the best insulator"
+  ]
+ },
+ "s9u11": {
+  "title": "Seeing sound",
+  "aim": "Use a signal generator and an oscilloscope to see how frequency and amplitude change a sound wave, then make two waves cancel out.",
+  "goal": "link frequency to pitch and amplitude to loudness, and see interference.",
+  "task": "The signal generator makes a sound in the loudspeaker, and the oscilloscope draws its wave. Frequency (how many waves per second) sets the pitch; amplitude (how tall the wave is) sets the loudness.",
+  "todo": [
+   "Change frequency and amplitude until your wave matches the dashed orange wave.",
+   "Make the sound louder without changing its pitch.",
+   "Turn on a second loudspeaker and shift it until the two waves cancel out."
+  ],
+  "missions": [
+   "Match the target wave",
+   "Make it louder without changing the pitch",
+   "Make two waves cancel out"
+  ]
+ },
+ "s9u12": {
+  "title": "Series, parallel and resistance",
+  "aim": "Measure current and voltage in series and parallel circuits with two bulbs, then measure the resistance of a mystery resistor at three voltages.",
+  "goal": "measure current and voltage in series and parallel circuits, and calculate resistance.",
+  "task": "An ammeter (in the circuit) measures current. A voltmeter (across a component) measures voltage. Use the voltmeter on each bulb in a series circuit and in a parallel circuit, then find the resistance of a mystery resistor: resistance = voltage ÷ current.",
+  "todo": [
+   "Series circuit: drag the voltmeter onto bulb A, then onto bulb B.",
+   "Press Parallel and measure both bulbs again.",
+   "Press \"Mystery resistor\", put the voltmeter on it, and try three supply voltages."
+  ],
+  "missions": [
+   "Measure both bulbs in series",
+   "Measure both bulbs in parallel",
+   "Measure the mystery resistor at three voltages"
+  ]
+ },
+ "s9u13": {
+  "title": "Moving plates and the carbon cycle",
+  "aim": "Fit South America to Africa to see the evidence for moving plates, make two kinds of plate boundary, and balance the carbon cycle in a town.",
+  "goal": "use evidence for plate tectonics and model the carbon cycle.",
+  "task": "Millions of years ago the continents were joined. Fit two of them back together and look at the fossils. Then move two plates to make a ridge and mountains. Finally, stop carbon dioxide building up in the air.",
+  "todo": [
+   "Drag South America until its coast fits Africa.",
+   "Press \"Pull apart\" and \"Push together\" to make both kinds of boundary.",
+   "Plant trees and switch the factory to renewable power until carbon dioxide stops rising."
+  ],
+  "missions": [
+   "Fit South America to Africa",
+   "Make a ridge and mountains",
+   "Stop carbon dioxide rising"
+  ]
+ },
+ "s9u14": {
+  "title": "Impact craters",
+  "aim": "Drop balls into sand to model asteroid impacts, and find out how the drop height and the mass of the ball change the size of the crater.",
+  "goal": "model how an asteroid’s speed and mass affect the crater it makes.",
+  "task": "The ball is an asteroid and the sand is the ground. A higher drop means a faster impact. Drop balls, measure the width of each crater, and change only one thing at a time.",
+  "todo": [
+   "Choose a ball and a height, then press Drop.",
+   "Keep the same ball and try three different heights.",
+   "Keep the same height and try all three balls."
+  ],
+  "missions": [
+   "Make a crater",
+   "Same ball, three heights",
+   "Same height, three balls"
+  ]
+ }
+}

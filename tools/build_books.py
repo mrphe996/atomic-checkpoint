@@ -45,6 +45,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margi
 ul.sum { margin: 2px 0 2px 18px; padding: 0; }
 .ex h2 { break-after: avoid; font-size: 15pt; border-bottom: 3px solid #222; margin: 16px 0 6px; padding-bottom: 2px; }
 .qq { break-inside: avoid; margin: 8px 0; display: grid; grid-template-columns: 22px 1fr; gap: 4px; } .qq .n { font-weight: 800; }
+.wl { border-bottom: 1px dotted #888; height: 9mm; } .wt { width: 100%; margin-top: 6px; } .wt td { height: 10mm; } .cap { font-size: 9pt; color: #555; text-align: center; margin: 2px 0 8px; }
 .qq ol { list-style: lower-alpha; margin: 3px 0 0 16px; padding: 0; } .qq li { margin: 2px 0; }
 .think { border: 2px dashed #222; border-radius: 8px; padding: 6px 8px; } .think .tag { font-weight: 800; font-size: 8.5pt; letter-spacing: .06em; background: #FFE555; padding: 1px 6px; border-radius: 4px; }
 .tip { background: #F4F4F4; border-left: 4px solid #222; padding: 3px 8px; font-size: 9.5pt; margin-top: 4px; }
@@ -126,7 +127,7 @@ def section(stage, unit, s, d):
     qs = []
     for i, e in enumerate(b["exercise"], 1):
         parts = "".join(f"<li>{md(p['t'])}</li>" for p in e["parts"])
-        q = f"{md(e['q'])}{fig(e['fig']) if e.get('fig') else ''}{'<ol>' + parts + '</ol>' if parts else ''}{'<div class=tip><b>Hint</b> ' + md(e['tip']) + '</div>' if e.get('tip') else ''}"
+        q = f"{md(e['q'])}{fig(e['fig']) if e.get('fig') else ''}{table(e['table']) if e.get('table') else ''}{'<ol>' + parts + '</ol>' if parts else ''}{'<div class=tip><b>Hint</b> ' + md(e['tip']) + '</div>' if e.get('tip') else ''}"
         if e.get("think"): q = f"<div class='think'><span class='tag'>REASON IT OUT</span><br>{q}</div>"
         qs.append(f"<div class='qq'><span class='n'>{i}</span><div>{q}</div></div>")
     check = "".join(f"<p>{md(c)}</p>" for c in b["check"])
@@ -134,6 +135,26 @@ def section(stage, unit, s, d):
     return (f"<div class='sec'>{head(stage, d['unit']['title'], unit, s)}<div class='goal'><b>In this lesson you will learn to</b>{goals}</div>"
             f"<div class='keys'><h3>Words to know</h3>{keys}</div>{body}"
             f"<div class='ex'><h2>Practice on paper · Lesson {s['id']}</h2>{''.join(qs)}</div><div class='check'><h3>Can I …?</h3>{check}</div></div>")
+
+
+def experiment(stage, d, key):
+    """the unit experiment on paper: the app's aim, task and goals, the bench as it starts (tools/xp_pics.py), then plan and record"""
+    x = XP.get(key); img = os.path.join(WEB, "media", "xp", key + "-bench.webp")
+    if not x: return None
+    pic = f"<div class='fig'><img src='file://{img}' style='width:100%;border:1px solid #ccc;border-radius:6px' alt='The experiment bench'></div><p class='cap'>The bench in the app, before you start.</p>" if os.path.exists(img) else ""
+    lines = lambda k: "<div class='wl'></div>" * k
+    grid = lambda head, n: "<table class='wt'><tr>" + "".join(f"<th>{md(h)}</th>" for h in head) + "</tr>" + ("<tr>" + "<td></td>" * len(head) + "</tr>") * n + "</table>"
+    qs = [("Predict", "Before you start: what do you think will happen? Give a reason." + lines(3)),
+          ("Plan a fair test", grid(["What I change", "What I measure or observe", "What I keep the same"], 2)),
+          ("Record", "Do the experiment in the app (Unit experiment) and record what you find." + grid(["Test", "What happened / result"], 5)),
+          ("Conclude", "What did you find out? Was your prediction right? Use your results." + lines(3)),
+          ("Improve", "How could you make the test fairer or the results more reliable?" + lines(2))]
+    body = "".join(f"<div class='qq'><span class='n'>{i}</span><div><b>{t}.</b> {q}</div></div>" for i, (t, q) in enumerate(qs, 1))
+    goals = "".join(f"<li>{md(m)}</li>" for m in x["missions"])
+    return (f"<div class='sec'><div class='top'><img src='{LOGO}' alt='Camday'><span>Stage {stage} {SUBJ} · Unit {d['unit']['n']} {md(d['unit']['title'])}</span></div>"
+            f"<div class='title'><span class='chip'>Unit experiment</span><h1>{md(x['title'])}</h1></div><div class='goal'><b>Aim</b><p>{md(x['aim'])}</p></div>{pic}"
+            f"<div class='blk k-idea'><div class='k'>The task</div><div class='in'><p>{md(x['task'])}</p><p><b>Goals</b></p><ol>{goals}</ol></div></div>"
+            f"<div class='ex'><h2>Plan and record on paper</h2>{body}</div></div>")
 
 
 def answers(stage, d, secs):
@@ -164,6 +185,9 @@ def page_html(body):
 
 
 SUBJ = "Mathematics"
+_j = lambda *p: (json.load(open(os.path.join(*p), encoding="utf-8")) if os.path.exists(os.path.join(*p)) else {})
+XP = _j(WEB, "media", "xp", "print.json")   # unit experiment text (tools/xp_pics.py)
+EXF = _j(ROOT, "content", "authoring", "science_read", "exfigs.json")   # paper exercise pictures (tools/book_ex_figs.py)
 
 
 def esl_section(stage, unit, s, d, G):
@@ -220,7 +244,9 @@ def build(stage, units, sci=False, esl=False):
                 sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); import importlib
                 READ = importlib.import_module(f"science_read.s{stage}_u{n:02d}").READ
                 for s in d["sections"]:
-                    if s["id"] in READ: s["read"] = s.get("read") or READ[s["id"]]["blocks"]; s["book"] = READ[s["id"]]["book"]   # the app's Read blocks win (tools/video_figs.py edits them there), so the PDF matches the lesson
+                    if s["id"] in READ: s["read"] = s.get("read") or READ[s["id"]]["blocks"]; s["book"] = READ[s["id"]]["book"]
+                    if s["id"] in READ:
+                        for i, e in enumerate(s["book"]["exercise"], 1): e.update({k: v for k, v in EXF.get(f"{stage}:{s['id']}:{i}", {}).items() if not e.get(k)})   # tools/book_ex_figs.py   # the app's Read blocks win (tools/video_figs.py edits them there), so the PDF matches the lesson
             PLAN = {}
             if esl:   # English: the revision note is written from the lesson video's plan (content/authoring/maths_video/e{stage}_uNN.py)
                 vp = os.path.join(ROOT, "content", "authoring", "maths_video", f"e{stage}_u{n:02d}.py")
@@ -234,8 +260,10 @@ def build(stage, units, sci=False, esl=False):
             key = f"{'e' if esl else 's' if sci else 'c'}{stage}u{n:02d}"; tmp = tempfile.mkdtemp(); parts = []
             title = f"Camday {'English' if esl else 'Science' if sci else 'Maths'} Stage {stage} · Unit {n}: {d['unit']['title']}"
             cover = (f"<div class='cover'><img src='{LOGO}' alt='Camday'><p class='st'>STAGE {stage} {SUBJ.upper()}</p><h1>Unit {n}<br>{md(d['unit']['title'])}</h1>"
-                     f"<p>{'Revision notes' if esl else 'Lesson notes and practice on paper'}</p><ol>" + "".join(f"<li>Lesson {s['id']} · {md(s['title'])}</li>" for s in secs) + "</ol><div class='bar'></div></div>")
+                     f"<p>{'Revision notes' if esl else 'Lesson notes and practice on paper'}</p><ol>" + "".join(f"<li>Lesson {s['id']} · {md(s['title'])}</li>" for s in secs) + (f"<li>Unit experiment · {md(XP[key]['title'])}</li>" if sci and key in XP else "") + "</ol><div class='bar'></div></div>")
             chunks = [("cover", cover, title)] + [(s["id"], esl_section(stage, n, s, d, PLAN[s["id"]]) if esl else section(stage, n, s, d), f"Lesson {s['id']} · {s['title']}") for s in secs]
+            xp = experiment(stage, d, key) if sci else None
+            if xp: chunks.append(("experiment", xp, "Unit experiment"))
             chunks.append(("answers", (esl_answers if esl else answers)(stage, d, secs), "Answers"))
             for name, body, label in chunks:
                 hp = os.path.join(tmp, f"{len(parts):02d}.html"); open(hp, "w", encoding="utf-8").write(page_html(body))
