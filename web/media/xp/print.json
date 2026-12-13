@@ -671,5 +671,400 @@
    "Same ball, three heights",
    "Same height, three balls"
   ]
+ },
+ "s3u01": {
+  "title": "Light and leaves test",
+  "aim": "Does light change how many new leaves a plant grows? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Plants make their food in their leaves. Find out how light changes their growth.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s3u02": {
+  "title": "Dissolving test",
+  "aim": "Does warmer water dissolve sugar faster? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Some solids dissolve in water. Find out how temperature changes how fast.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s3u03": {
+  "title": "Torch and shadow test",
+  "aim": "How does moving the torch change the shadow? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Shadows form when an object blocks light. Find out how the torch distance changes a shadow.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s3u04": {
+  "title": "Breathing test",
+  "aim": "Does exercise change how fast we breathe? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Our lungs take in air. Find out how exercise changes our breathing.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s3u05": {
+  "title": "Friction test",
+  "aim": "Which surface has the most friction? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Friction is a force that slows things down. Find out which surface has the most.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s3u06": {
+  "title": "Shadow stick test",
+  "aim": "How does a shadow change during the day? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "The Sun seems to move across the sky. Find out how a shadow changes in a day.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s4u01": {
+  "title": "Hand-washing test",
+  "aim": "Which way of washing removes the most germs? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Germs are too small to see. Use glitter as pretend germs to test hand washing.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s4u02": {
+  "title": "Energy explorer",
+  "aim": "Match devices to the energy they give out, follow energy from the Sun along a food chain, then turn up the wind to light a bulb.",
+  "goal": "describe energy changes and show how energy passes from the Sun to living things.",
+  "task": "Energy makes things happen. It cannot be made or destroyed, only changed from one kind to another.",
+  "todo": [
+   "Drag each device to the energy it gives out.",
+   "Drag the Sun, grass, cow and person into order.",
+   "Slide the wind speed up until the bulb is bright."
+  ],
+  "missions": [
+   "Match four devices",
+   "Follow the energy",
+   "Light the bulb with wind"
+  ]
+ },
+ "s4u03": {
+  "title": "Melting test",
+  "aim": "Which solid melts fastest on a warm plate? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Heat makes solids melt. Find out which melts fastest.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s4u04": {
+  "title": "Earth and habitat lab",
+  "aim": "Stack the layers of the Earth in order, build up pressure until a volcano erupts, then match living things to their habitats.",
+  "goal": "order the layers of the Earth, explain an eruption, and match living things to habitats.",
+  "task": "The Earth has layers: a thin crust, a hot mantle and a core. Melted rock (magma) can burst out of volcanoes. Living things live in habitats that suit them.",
+  "todo": [
+   "Drag the layers into order from the surface to the centre.",
+   "Press Push magma until the volcano erupts.",
+   "Drag each living thing to its habitat."
+  ],
+  "missions": [
+   "Stack the four layers",
+   "Make the volcano erupt",
+   "Match six living things"
+  ]
+ },
+ "s4u05": {
+  "title": "Light and shadow lab",
+  "aim": "Sort light sources from things that only reflect light, move a torch to change a shadow, then spin the Earth to find day and night.",
+  "goal": "tell light sources from reflectors, change shadow size, and explain day and night.",
+  "task": "Light travels in straight lines from a source. Objects block it and make shadows. The spinning Earth gives us day and night.",
+  "todo": [
+   "Drag each thing to Gives out light or Reflects light.",
+   "Slide the torch close, then far away.",
+   "Slide the time to midday, then midnight."
+  ],
+  "missions": [
+   "Sort six things",
+   "Make a big and a small shadow",
+   "Find day and night"
+  ]
+ },
+ "s4u06": {
+  "title": "Circuit tester",
+  "aim": "Put objects in a circuit tester to find conductors and insulators, then change the number of cells and bulbs to see how bright the bulbs are.",
+  "goal": "find conductors and insulators, and predict how cells and bulbs change brightness.",
+  "task": "Electricity flows through conductors but not insulators. More cells make a bulb brighter; more bulbs share the energy and are dimmer.",
+  "todo": [
+   "Drag each object to Conductor or Insulator – the tester bulb shows you.",
+   "Slide the cells from 1 to 3.",
+   "Slide the bulbs from 1 to 3."
+  ],
+  "missions": [
+   "Test six objects",
+   "Try 1 and 3 cells",
+   "Try 1 and 3 bulbs"
+  ]
+ },
+ "s5u01": {
+  "title": "Falling seed test",
+  "aim": "Which seed falls most slowly? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Plants spread their seeds. Find out which seeds fall slowly enough for the wind to carry.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s5u02": {
+  "title": "Sound studio",
+  "aim": "Hit a drum softly and hard to change the volume, put water bottles in order of pitch, then change the length of a twanging ruler.",
+  "goal": "change volume and pitch, and explain them using vibrations.",
+  "task": "Sounds are made by vibrations. Bigger vibrations are louder. Faster vibrations make a higher pitch.",
+  "todo": [
+   "Slide to hit the drum softly, then hard.",
+   "Drag the bottles in order from lowest to highest pitch.",
+   "Slide the ruler long, then short."
+  ],
+  "missions": [
+   "Hit the drum softly and hard",
+   "Order the bottles by pitch",
+   "Make a low and a high twang"
+  ]
+ },
+ "s5u03": {
+  "title": "Evaporation test",
+  "aim": "Where does a puddle dry up fastest? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Water evaporates into the air. Find out where it happens fastest.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s5u04": {
+  "title": "Eggshell teeth test",
+  "aim": "Which drink harms teeth the most? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Teeth are covered in hard enamel. Use eggshell as a model to test drinks.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s5u05": {
+  "title": "Friction and magnets lab",
+  "aim": "Roll a toy car onto carpet, wood and ice to compare friction, sort magnetic materials, then find which magnet poles attract and repel.",
+  "goal": "compare friction on surfaces, find magnetic materials, and explain attract and repel.",
+  "task": "Friction is a force that slows things down. Magnets pull on some metals. Magnet poles attract or repel.",
+  "todo": [
+   "Press each surface button and watch how far the car goes.",
+   "Drag each object to Magnetic or Not magnetic.",
+   "Drag each pair of poles to Attract or Repel."
+  ],
+  "missions": [
+   "Roll the car on three surfaces",
+   "Sort six objects",
+   "Attract or repel?"
+  ]
+ },
+ "s5u06": {
+  "title": "Seasons and survival lab",
+  "aim": "Move the Earth around the Sun to see summer and winter, match animals to the habitats they are adapted to, then sort predators and prey.",
+  "goal": "explain seasons with the tilted Earth, and match adaptations to habitats, predators and prey.",
+  "task": "The Earth takes one year to go around the Sun. Its tilt gives us seasons. Living things are adapted to where they live.",
+  "todo": [
+   "Slide the month to June, then to December.",
+   "Drag each animal to its habitat.",
+   "Drag each animal to Predator or Prey."
+  ],
+  "missions": [
+   "Find June and December",
+   "Match four animals",
+   "Sort predators and prey"
+  ]
+ },
+ "s6u01": {
+  "title": "Inside the body",
+  "aim": "Put four organs in the right places, then pump the heart to send blood around the body – at rest and when running.",
+  "goal": "place the main organs and see how the heart pumps blood.",
+  "task": "Put the brain, heart, lungs and stomach in the body. Then tap the heart to make it pump. Each beat pushes blood around the body.",
+  "todo": [
+   "Drag each organ to its place in the body.",
+   "Tap the heart 10 times to pump blood all the way round.",
+   "Press Run, then tap the heart fast to keep up!"
+  ],
+  "missions": [
+   "Put the four organs in place",
+   "Pump blood all the way round",
+   "Pump fast when running"
+  ]
+ },
+ "s6u02": {
+  "title": "Can you get it back?",
+  "aim": "Dissolve salt and get it back, melt chocolate and let it set again, then burn paper – and find out which changes can be reversed.",
+  "goal": "tell reversible changes from irreversible changes.",
+  "task": "Some changes can be undone (reversible). Some cannot (irreversible). Try three changes and see if you can get the material back.",
+  "todo": [
+   "Stir salt into the water, then press Heat to evaporate the water.",
+   "Drag the chocolate onto the warm pan, then press Cool.",
+   "Hold the paper in the candle flame, then press Cool."
+  ],
+  "missions": [
+   "Dissolve salt, then get it back",
+   "Melt chocolate, then let it set",
+   "Burn paper and try to get it back"
+  ]
+ },
+ "s6u03": {
+  "title": "Rock and soil detective",
+  "aim": "Test four rocks for hardness with a nail and for permeability with drops of water, then find out which soil lets water drain through fastest.",
+  "goal": "test rocks for hardness and permeability, and compare how soils drain.",
+  "task": "Rocks are different. Some are soft enough to scratch. Some soak up water (permeable). Test four rocks, then pour water through three soils.",
+  "todo": [
+   "Drag the nail onto each rock to try to scratch it.",
+   "Drag the dropper onto each rock to see if it soaks up water.",
+   "Drag the jug onto each funnel of soil."
+  ],
+  "missions": [
+   "Scratch-test all four rocks",
+   "Water-test all four rocks",
+   "Pour water through three soils"
+  ]
+ },
+ "s6u04": {
+  "title": "Food chain builder",
+  "aim": "Put living things in order to build a field food chain and a pond food chain, then find out what happens when pollution kills the tadpoles.",
+  "goal": "build food chains in the right order and predict what happens when one animal is lost.",
+  "task": "A food chain starts with a plant (the producer). The arrows show energy moving from the food to the eater. Build two chains, then see what pollution does.",
+  "todo": [
+   "Drag each living thing into its box, from the producer to the top predator.",
+   "Press the pollution button.",
+   "Tap the living thing whose number goes up."
+  ],
+  "missions": [
+   "Build the field food chain",
+   "Build the pond food chain",
+   "Find what happens when the tadpoles die"
+  ]
+ },
+ "s6u05": {
+  "title": "Forces and circuits workshop",
+  "aim": "Hang masses on a forcemeter to find their weight, test which objects float, then build a circuit that lights a bulb.",
+  "goal": "measure weight in newtons, sort objects that float or sink, and complete a circuit.",
+  "task": "Mass is how much stuff is in an object (g or kg). Weight is the pull of gravity on it, measured in newtons (N). Weigh, float and then wire up a bulb.",
+  "todo": [
+   "Drag each mass onto the forcemeter hook.",
+   "Drag each object into the water.",
+   "Drag the cell and the bulb into the circuit, then press the switch."
+  ],
+  "missions": [
+   "Weigh three masses",
+   "Test four objects in water",
+   "Light the bulb"
+  ]
+ },
+ "s6u06": {
+  "title": "Light and space lab",
+  "aim": "Turn a mirror so a torch beam hits a star, use water to bend light and reveal a hidden coin, then put the planets in order from the Sun.",
+  "goal": "use reflection and refraction, and order the eight planets from the Sun.",
+  "task": "Light travels in straight lines. A mirror reflects it; water bends it (refraction). Then build the Solar System.",
+  "todo": [
+   "Slide the mirror angle until the beam hits the star.",
+   "Drag the jug onto the cup.",
+   "Drag each planet into its place, nearest the Sun first."
+  ],
+  "missions": [
+   "Reflect the beam onto the star",
+   "Make the hidden coin appear",
+   "Put the planets in order"
+  ]
  }
 }

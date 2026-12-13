@@ -72,14 +72,21 @@ def drawings(st, u):
                     if k == 'art': close(a['id']); live[a['id']] = {'sec': sec, 'svg': a['svg'], 'state': {}, 'say': [], 'hide0': set(), 'new': True}
                     elif k == 'pa' and a.get('art') in live and not (a.get('rep') or a.get('till') or a.get('ist')) and a.get('fill', 'both') in ('both', 'forwards'):
                         last = a['kf'][-1] if a.get('dir') != 'alternate' else a['kf'][0]
-                        live[a['art']]['state'].setdefault(a['p'], {}).update(last)
-                        if live[a['art']]['new'] and a.get('nopoint') and not a.get('at') and str(last.get('opacity')) == '0': live[a['art']]['hide0'].add(a['p'])
-                    elif k == 'draw' and a.get('art') in live: live[a['art']]['state'].setdefault(a['p'], {})['opacity'] = 1   # a line drawn on stays
+                        for pp in (a['p'] if isinstance(a['p'], list) else [a['p']]):   # Stages 3–6 animate several parts at once
+                            live[a['art']]['state'].setdefault(pp, {}).update(last)
+                            if live[a['art']]['new'] and a.get('nopoint') and not a.get('at') and str(last.get('opacity')) == '0': live[a['art']]['hide0'].add(pp)
+                    elif k == 'draw' and a.get('art') in live:
+                        for pp in (a['p'] if isinstance(a['p'], list) else [a['p']]): live[a['art']]['state'].setdefault(pp, {})['opacity'] = 1   # a line drawn on stays
                     elif k == 'fadeout': close(a.get('id'))
                 for r in live.values(): r['say'].append(stp.get('say', '')); r['new'] = False
             for i in list(live): close(i)
     seen = {r['svg'] for r in out}
-    lib = importlib.import_module(f'maths_video.lib_sc{st}')
+    try: lib = importlib.import_module(f'maths_video.lib_sc{st}')
+    except ModuleNotFoundError: lib = None   # Stages 3–6 have no stage library: video drawings only
+    if lib is None:
+        for r in out:
+            r['labels'] = ' '.join(t.text or '' for t in ET.fromstring(r['svg']).iter(f'{{{NS}}}text')); r['say'] = ' '.join(x for x in r['say'] if x)
+        return out
     own = {nm: [x.split(':')[1] for x in secs if x.startswith(f'{st}:')] for nm, secs in lib.QFIG.items()}
     names = list(lib.LIBRARY) + [nm for nm, ss in own.items() if ss and nm not in lib.LIBRARY]
     for nm in names:   # the stage library's drawings that no video of this unit shows: any lesson, weighed lower, unless drawn for one
