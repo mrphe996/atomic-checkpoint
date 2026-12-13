@@ -35,6 +35,8 @@ with sync_playwright() as p:
     ok(pg.inner_text('#suTotal').strip() == 'US$49' and len(pg.query_selector_all('#planSum li.no')) == 2 and 'not in this plan' in pg.inner_text('#planSum'), 'S5 Six months: US$49, and the summary says the Tutor is not included')
     pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
     ok(pg.evaluate("Core.S.enrolments[0].term") == '6m' and not pg.evaluate("Core.hasTutor()") and pg.query_selector('#tutorDock') is None, 'S6 The 6-month plan has no Tutor')
+    pg.evaluate("Core.S.enrolments[0].expires_at = new Date(Date.now() + 5 * 864e5).toISOString(); location.hash='plans'"); pg.wait_for_timeout(300); pg.evaluate("location.hash='home'"); pg.wait_for_selector('#planEnd', timeout=10000)
+    ok('Gói học kết thúc ngày' in pg.inner_text('#planEnd') and pg.query_selector('#planEnd a[href="#plans"]') is not None, 'H1 Home page says when a plan is about to end, with a link to the plans')
     pg.evaluate("location.hash='checkout-17'"); pg.wait_for_selector('#checkout #termPick'); pg.click('#checkout .termcard[data-term="12m"]'); pg.wait_for_selector('#checkout .termcard.on[data-term="12m"]')
     ok(pg.inner_text('#coPrice') == 'US$69' and 'Pay US$69' in pg.inner_text('#payBtn'), 'C1 Adding a subject: the checkout offers both plans and prices the chosen one')
     ok(not errs, 'E1 No page errors ' + '; '.join(errs[:3])); b.close()
