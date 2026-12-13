@@ -327,7 +327,8 @@
     'stage6-unit01': { title: 'Inside the body', file: 's6u01' },
     'stage6-unit02': { title: 'Can you get it back?', file: 's6u02' },
     'stage6-unit03': { title: 'Rock and soil detective', file: 's6u03' },
-    'stage6-unit04': { title: 'Food chain builder', file: 's6u04' }
+    'stage6-unit04': { title: 'Food chain builder', file: 's6u04' },
+    'stage6-unit05': { title: 'Forces and circuits workshop', file: 's6u05' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
