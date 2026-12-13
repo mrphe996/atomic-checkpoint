@@ -324,7 +324,8 @@
     'stage9-unit12': { title: 'Series, parallel and resistance', file: 's9u12' },
     'stage9-unit13': { title: 'Moving plates and the carbon cycle', file: 's9u13' },
     'stage9-unit14': { title: 'Impact craters', file: 's9u14' },
-    'stage6-unit01': { title: 'Inside the body', file: 's6u01' }
+    'stage6-unit01': { title: 'Inside the body', file: 's6u01' },
+    'stage6-unit02': { title: 'Can you get it back?', file: 's6u02' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
