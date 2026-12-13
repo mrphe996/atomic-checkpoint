@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 500" role="img" aria-label="Picture from the lesson video">
+      <circle cx="150" cy="40" r="34" fill="#F2C9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M136 52 Q150 62 164 52" fill="none" stroke="#1B2433" stroke-width="3" />
+      <path d="M150 74 L150 190" stroke="#F2B8A0" stroke-width="16" stroke-linecap="round" /><path d="M150 74 L150 190" stroke="#1B2433" stroke-width="2" fill="none" />
+      <g><path d="M150 186 C100 196 100 266 160 276 C226 286 256 250 244 206 C236 180 196 184 186 202 C176 214 160 196 150 186 Z" fill="#F7A9A0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <path d="M150 280 L150 450 L270 450 L270 280 Z" fill="none" stroke="#C98B6B" stroke-width="16" stroke-linejoin="round" />
+      <path d="M190 290 C120 300 120 330 180 335 C250 340 250 360 180 365 C110 370 110 395 180 400 C250 405 250 425 180 430" fill="none" stroke="#F4C7A1" stroke-width="16" stroke-linecap="round" /><path d="M190 290 C120 300 120 330 180 335 C250 340 250 360 180 365 C110 370 110 395 180 400 C250 405 250 425 180 430" fill="none" stroke="#1B2433" stroke-width="2" />
+      <path d="M286 300 L286 440" stroke="#E0483E" stroke-width="10" stroke-linecap="round" />
+      <path d="M150 40 L150 120 L150 190 C110 200 110 260 160 270 C220 280 250 250 240 210 C235 190 200 190 190 205 L190 290 C120 300 120 330 180 335 C250 340 250 360 180 365 C110 370 110 395 180 400 C250 405 250 425 180 430 L150 450 L150 490" fill="none" />
+      <path d="M236 345 L242 341 L286 335" fill="none" /><path d="M236 375 L242 371 L286 365" fill="none" /><path d="M236 410 L242 406 L286 400" fill="none" /><g><text x="300" y="128" font-size="20" text-anchor="start" fill="#1B2433">oesophagus</text><path d="M296 120 L156 120" stroke="#8A94A6" stroke-width="2" stroke-dasharray="4 4" /></g></svg>

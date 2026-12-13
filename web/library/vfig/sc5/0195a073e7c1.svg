@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img" aria-label="Picture from the lesson video"><path d="M0 270 H480" stroke="#1B2433" stroke-width="4" />
+      <g><circle cx="240" cy="40" r="30" fill="#FFD84D" stroke="#FFB000" stroke-width="4" /></g><g style="opacity:1;transform-box:fill-box;transform-origin:center"><circle cx="30" cy="200" r="30" fill="#FFD84D" stroke="#FFB000" stroke-width="4" /></g>
+      <text x="120" y="268" font-size="90" text-anchor="middle">🧍</text>
+      <g style="transform:scaleX(1);transform-box:fill-box;transform-origin:0% 50%"><ellipse cx="150" cy="276" rx="40" ry="8" fill="#555" opacity=".5" /></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="150" y="310" font-size="18" text-anchor="middle" fill="#1B2433">June: short</text></g><g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="330" y="310" font-size="18" text-anchor="middle" fill="#1B2433">December: long</text></g></svg>

@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""Stage 5 · Unit 5 Forces and magnetism – Read the lesson (Camday's own text, following the lesson videos)."""
+from science_read.primary import P, make
+
+SPEC = {
+    "5.1": P(("Why don't we sink?", "Gravity pulls Leo down all the time. So why doesn't he sink through the floor?"),
+             [("Gravity and weight", "**Gravity** pulls everything towards the centre of the Earth. The pull of gravity on something is its **weight**. Forces are measured in **newtons** with a forcemeter."),
+              ("The normal force", "The floor pushes back up and balances the weight. The upward push of a surface is the **normal force**."),
+              ("Applied forces and arrows", "A push or pull you make yourself is an **applied force**. We draw forces as arrows; a longer arrow means a bigger force.")],
+             ("No forces on a still book", "A book on a table has no forces on it, because it is not moving.", "Gravity pulls it down and the normal force pushes it up. They are **balanced**."),
+             ["Gravity pulls things towards the centre of the Earth.", "A surface pushes back up with the normal force.", "Forces are measured in newtons."]),
+    "5.2": P(("A picture from space", "The weather forecaster shows clouds over the whole country, photographed from space. What took the picture?"),
+             [("Satellites", "A **satellite** moves around a planet along a path called an **orbit**. People build satellites for phones, TV, weather and maps. The Moon is the Earth's natural satellite."),
+              ("Falling around the Earth", "Gravity pulls a satellite in all the time, but it also moves forwards very fast. So it keeps falling around the Earth and never hits it."),
+              ("Ball on a string", "Swing a soft ball on a string: the string pulls it in, like gravity. Let go and it flies off in a straight line. The Sun's gravity holds the Earth in its orbit.")],
+             ("No gravity in space", "Satellites stay up because there is no gravity in space.", "Gravity works across space. It **keeps** satellites in orbit."),
+             ["A satellite orbits a planet.", "The Moon is the Earth's natural satellite.", "Gravity and speed keep satellites in orbit."]),
+    "5.3": P(("Socks on a shiny floor", "Mia slides in her socks on a shiny floor, then puts on trainers and stops sliding. Why?"),
+             [("Friction", "**Friction** is a force between surfaces rubbing together. It slows things down or stops them sliding. Grippy trainers make more friction than socks."),
+              ("Air and water resistance", "Air pushes against moving things: **air resistance**. A parachute catches lots of air. Water pushes back too: **water resistance**. Fish are streamlined to slip through."),
+              ("Upthrust", "A duck does not sink because the water pushes it up. This upward push is **upthrust**. Flat paper falls slowly; scrunched paper falls fast.")],
+             ("A parachute makes you fall faster", "A parachute makes you fall faster.", "Its big surface catches air. More **air resistance** slows you down."),
+             ["Friction, air resistance and water resistance slow things down.", "Streamlined shapes reduce resistance.", "Upthrust is the upward push of water."]),
+    "5.4": P(("Tug of war", "On sports day two teams pull a rope. At first it doesn't move. Then one team wins. What changed?"),
+             [("Balanced forces", "When both teams pull equally hard the forces are **balanced**: nothing changes. A floating boat and a car at steady speed have balanced forces."),
+              ("Unbalanced forces", "When one force is bigger the forces are **unbalanced**: the object speeds up, slows down or changes direction. A rocket's engines beat gravity, so it rises."),
+              ("Two forcemeters", "Hook two forcemeters together and pull gently: both read 5 newtons and nothing moves. Balanced!")],
+             ("Steady speed means unbalanced", "A car driving at a steady speed must have unbalanced forces.", "At a steady speed nothing changes, so the forces are **balanced**."),
+             ["Balanced forces: no change.", "Unbalanced forces: speed up, slow down or turn.", "Forces can be measured with forcemeters."]),
+    "5.5": P(("Ana's tray", "Ana has a magnet and a tray: a key, a coin, a paper clip, a pencil and a spoon. Which will it pick up?"),
+             [("Magnetic materials", "A magnet pulls some things without touching. **Iron** and **steel** are the most common magnetic materials; nickel and cobalt are magnetic too."),
+              ("Non-magnetic", "Plastic, wood, glass and paper are non-magnetic. **Most metals** – copper, aluminium, gold – are not magnetic either."),
+              ("Testing", "The paper clip and steel key jump onto the magnet; the coin, pencil and plastic spoon stay put. Recycling centres use giant magnets to pull out steel cans.")],
+             ("Metal means magnetic", "The coin is metal, so it must be magnetic.", "Most metals are **not** magnetic. Always **test** with a magnet."),
+             ["Iron, steel, nickel and cobalt are magnetic.", "Most metals are not magnetic.", "Plastic, wood and glass are not magnetic."]),
+    "5.6": P(("A floating magnet", "Omar slides ring magnets onto a pencil and one floats in the air above the other. How?"),
+             [("Poles", "Every magnet has a **north pole** and a **south pole**. Opposite poles **attract**; like poles **repel**."),
+              ("Magnetic field", "The space round a magnet where it pushes or pulls is its **magnetic field**. Iron filings line up to show it. The force works through paper."),
+              ("Strongest at the poles", "A chain of paper clips hangs from the end of a magnet, but hardly any from the middle. A magnet's force is strongest at its **poles**.")],
+             ("Two south poles snap together", "Two south poles will snap together.", "Like poles **repel**. Two south poles push apart."),
+             ["Opposite poles attract. Like poles repel.", "A magnet's force is strongest at its poles.", "Iron filings show a magnetic field."]),
+}
+READ = make(5, 5, SPEC)
