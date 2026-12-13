@@ -1,6 +1,7 @@
 """Science 7–9: the lesson PDF matches the app's "Read the lesson".
 For every lesson: each Read block title is printed on that lesson's PDF pages, every video still the app shows exists,
-every other figure can be drawn, and the PDF is newer than the lesson content. Usage: python3 tests/check_sci_books.py [7 8 9]"""
+every other figure can be drawn, the PDF is newer than the lesson content,
+every paper exercise picture exists and every unit experiment is printed. Usage: python3 tests/check_sci_books.py [7 8 9]"""
 import json, os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.path.join(ROOT, "web")
@@ -22,6 +23,14 @@ for st in stages:
                 if g.get("kind") == "vfig":
                     if not os.path.exists(os.path.join(WEB, "library", "vfig", g["f"] + ".svg")): bad.append(f"{st} {s['id']}: video still {g['f']} missing")
                 else: figs.append((f"{st} {s['id']} '{b['t']}'", g))
+EXF = json.load(open(os.path.join(ROOT, "content/authoring/science_read/exfigs.json"))); XP = json.load(open(os.path.join(WEB, "media/xp/print.json")))
+for k, v in EXF.items():   # paper exercise pictures (tools/book_ex_figs.py)
+    if int(k[0]) in stages and v.get("fig", {}).get("kind") == "vfig" and not os.path.exists(os.path.join(WEB, "library/vfig", v["fig"]["f"] + ".svg")): bad.append(f"exercise {k}: picture file missing")
+for st in stages:   # every unit with an experiment prints it, with its bench picture, before the answers
+    for u in range(1, 15):
+        key = f"s{st}u{u:02d}"; ix = json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {})
+        if key in XP and "experiment" not in ix.get("secs", {}): bad.append(f"{key}: unit experiment '{XP[key]['title']}' not in the PDF")
+        if key in XP and not os.path.exists(os.path.join(WEB, "media/xp", key + "-bench.webp")): bad.append(f"{key}: no bench picture")
 with sync_playwright() as p:   # every non-still figure must draw with the same scripts the app and the PDF use
     b = p.chromium.launch(); pg = b.new_page(); pg.set_content("<html><body></body></html>")
     pg.evaluate("window.Core={IS_MATHS:true}")
