@@ -391,6 +391,13 @@
       if (!mm.querySelector('#payWait')) mm.prepend(el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday sẽ mở khoá học khi tiền về (thường trong vài giờ). / We are checking your bank transfer.`));
       setTimeout(() => { if (document.getElementById('payWait')) payCheck(); }, 60000); }).catch(() => { }); };
     payCheck();
+    // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
+    (() => { if (isGuest() || !st || location.hash !== '#home') return; const mm = $main(), now = Date.now(), en = Core.S.enrolments || [];
+      const soon = en.filter(e => (e.status || 'active') === 'active' && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
+      const ended = en.some(e => e.status === 'expired');
+      if (!mm || mm.querySelector('#planEnd') || !(soon || ended)) return;
+      mm.prepend(el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? `Gói học kết thúc ngày ${new Date(soon.expires_at).toLocaleDateString('vi-VN')}. ` : 'Gói học đã kết thúc. '),
+        soon ? 'Your plan ends on that day. It does not renew by itself; your progress is kept, and you can choose a new plan then. ' : 'Your plan has ended. Your progress is kept. ', el('a', { href: '#plans' }, 'Xem các gói / See the plans'))); })();
     const started = Object.keys(st.video).length || Object.keys(st.items).length;
     const nx = Core.nextActivity(st);
     const resume = () => {
@@ -1831,7 +1838,7 @@
         el('nav', { class: 'subjtabs', role: 'tablist', 'aria-label': 'Subjects' }, ...K.subjects.map(x => el('a', { role: 'tab', class: 'subjtab' + (x.id === S0.id ? ' on' : ''), 'aria-selected': String(x.id === S0.id), href: '#courses-' + x.id, style: `--sc:${x.color}` }, el('i', { 'aria-hidden': 'true' }), x.name))),
         el('h1', {}, `Cambridge ${name}`),
         el('p', { class: 'cfit' }, el('span', { class: 'cfit-ic', 'aria-hidden': 'true' }, '✓'), el('span', {}, el('b', {}, 'Supports the Cambridge curriculum your school teaches. '), `Every unit follows the ${codes.join(' and ')} curriculum framework, stage by stage, so it fits alongside lessons at school.`)),
-        el('p', { class: 'chero-sub' }, `Stages ${lo} to ${hi}, for ages ${lo + 4} to ${hi + 5}. Each stage is one school year. You pay once per stage and study one stage at a time.`)),
+        el('p', { class: 'chero-sub' }, `Stages ${lo} to ${hi}, for ages ${lo + 4} to ${hi + 5}. Each stage is one school year. You choose a 6-month or 1-year plan and study one stage at a time.`)),
       (() => { const h = (CAST[S0.id] || {}).host;   // the page's host greets the visitor, next to the subject's picture
         if (!h || !window.Art || !Art.has(h)) return art('chero-art', CourseArt.hero(S0.id));
         const hi = { science: 'Hello, explorer! Pick your stage and let’s find out how the world works.', maths: 'Hi! Every stage builds on the one before. Where shall we start?', esl: 'Hello! Read, listen, speak and write — one stage at a time.' }[S0.id] || 'Hello! Pick your stage.';
@@ -3723,7 +3730,7 @@
   }
 
   /* ---------- plans & checkout ---------- */
-  // plans: bought once (no subscription). A course closes after 365 days without study and must then be bought again.
+  // plans: one payment for 6 months or 1 year, no automatic renewal (see the plan model next to the VietQR code)
   function viewPricing() {
     const m = $main(); const me = Core.S.me;
     const plan = (id, name, price, sub, pts, cta, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : ''), id }, hl ? el('span', { class: 'tag adv' }, `Best value · save ${OFF12}%`) : null, el('h3', {}, name),
@@ -3811,7 +3818,7 @@
     ['The service', 'Camday provides online courses for Cambridge Primary and Lower Secondary learners: Science Stages 3 to 9 and Mathematics Stages 3 to 9. Courses are written by Camday and aligned to the Cambridge Primary Science (0097), Lower Secondary Science (0893), Primary Mathematics (0096) and Lower Secondary Mathematics (0862) curriculum frameworks. Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'],
     ['Who the course is for', 'The courses are designed for learners aged about 11 to 14. Anyone can try topic 3.1 of Science Stage 7 as a guest. Learners create their own free account to save progress; each course is a separate enrolment.'],
     ['Accounts', 'One account per learner. Keep your password private. If you are under the age of digital consent where you live, ask a parent or guardian before you sign up.'],
-    ['Plans, trials and refunds', 'Plans renew automatically until cancelled. A free trial converts to a paid plan unless cancelled before it ends. Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all orders; Paddle provides customer service enquiries and handles returns.'],
+    ['Plans and payment', 'A plan is bought with one payment for 6 months or for 1 year, for one, two or all three subjects of a stage. Plans do not renew automatically. When a plan ends the course closes; your learning records are kept and open again when you buy a new plan. The 1-year plan includes Tutor Camday and speaking with the Tutor; the 6-month plan does not. Prices are shown before VAT, and the VAT is added at payment. For a question about a payment or a refund, write to us at the support address below.'],
     ['Fair use', 'Course content is for your own personal learning. Do not copy, share or resell videos, questions, tests or worksheets.'],
     ['Tests and certificates', 'Unit Tests and exams are marked automatically, including typed answers. A certificate confirms completion of an Camday course; it is not a Cambridge qualification.'],
     ['Changes and contact', 'We will tell you about important changes by email. Questions: ' + (((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com') + '.']]);
