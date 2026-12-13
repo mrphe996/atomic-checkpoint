@@ -1036,6 +1036,7 @@
     return fillBlock(card, b);
   }
   async function openReader(sid) {
+    const rv = Core.sec(sid); if (rv && rv.pdf && rv.pdf[0] && rv.pdf[0].kind === 'revision') return openBook(rv);   // English 6–9: one reading – the Revision note (the PDF), not the older short notes
     if (!hasNotes()) return;
     const key = `atomic.read.${st ? st.id : 'guest'}.${Core.UNIT}`; let saved = null; try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
     const idx = (await readIndex()); const pk = C.unit.read ? String(C.unit.read).split('/').pop().replace(/\.pdf$/, '') : ''; const pages = (idx[pk] || {}).secs || {};
