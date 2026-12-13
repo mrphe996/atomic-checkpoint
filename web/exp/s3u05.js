@@ -1,37 +1,17 @@
-/* Stage 3 · Unit 5 · Forces and magnets – unit experiment: push or pull, grip or slip, magnetic or not */
+/* Stage 3 · Unit 5 · Forces and magnets – unit experiment: a fair test (predict, test, read the meter, conclude from the data) */
 (function () {
-  const LINES = ['Hello! Let us push, pull and test magnets.',
-    'Goal one. Kicking a ball and closing a door are pushes. Opening a drawer and pulling a rope are pulls.',
-    'Goal two. Rough things like a rubber sole and a carpet have lots of friction. Ice and oil are slippery.',
-    'Goal three. A magnet pulls things made of iron, like a paper clip and a nail. It does not pull plastic or wood.'];
+  const LINES = ["Hello, scientist! Today's question: Which surface has the most friction?", "First, predict what will happen. Then choose what must stay the same, so the test is fair.", "Now test each one. Read the meter carefully and record it.", "Look at your results. What do they show?"];
   CamExp.add('stage3-unit05', {
-    title: 'Forces and magnets lab',
-    aim: 'Sort pushes and pulls, sort grippy and slippery surfaces, then find which objects a magnet pulls.',
-    goal: 'tell pushes from pulls, compare friction and find magnetic materials.',
+    title: "Friction test",
+    aim: "Which surface has the most friction? Predict, plan a fair test, run it, read the results and decide what they show.",
+    goal: "plan a fair test, read a meter and draw a conclusion from results.",
     video: 'media/xp/s3u05-guide.mp4', poster: 'media/xp/s3u05-guide.jpg',
-    brief: { task: 'A force is a push or a pull. Friction slows things down. Magnets pull some metals.',
-      todo: ['Drag each action to Push or Pull.', 'Drag each surface to Grippy or Slippery.', 'Drag each object to Magnetic or Not magnetic.'],
-      nottodo: ['Put magnets near phones or computers.', 'Worry – a wrong answer just goes back.'] },
-    start: 'Goal 1: push or pull?',
-    missions: [
-      { id: 'push', short: 'Push or pull', t: 'Sort six actions', how: 'Drag each action to Push or Pull.' },
-      { id: 'grip', short: 'Friction', t: 'Sort four surfaces', how: 'Drag each surface to Grippy or Slippery.' },
-      { id: 'magnet', short: 'Magnets', t: 'Test six objects', how: 'Drag each object to Magnetic or Not magnetic.' }
-    ],
+    brief: { task: "Friction is a force that slows things down. Find out which surface has the most.", todo: ['Choose what you think will happen.', 'Choose what must stay the same.', 'Test each one and read the meter.', 'Use your results to answer.'], nottodo: ['Guess the reading – look where the red bar stops.', 'Change more than one thing.'] },
+    start: 'Goal 1: make a prediction.',
+    missions: [{"id": "plan", "short": "Plan", "t": "Plan a fair test", "how": "Choose your prediction, then choose what must stay the same."}, {"id": "test", "short": "Test", "t": "Run every test", "how": "Drag each test into the test area, then read the meter."}, {"id": "conclude", "short": "Conclude", "t": "Draw a conclusion", "how": "Answer the questions using your results."}],
     build(el, api) {
-      const two = (a, b, fa, fb) => [{ id: 'a', label: a, x: 60, y: 70, w: 400, h: 330, fill: fa }, { id: 'b', label: b, x: 500, y: 70, w: 400, h: 330, fill: fb }];
-      const L = CamExp.kit.sortLab(el, api, 'Boxes for pushes and pulls, grippy and slippery surfaces, and magnetic objects', [
-        { mid: 'push', msg: 'Pushes move things away from you; pulls bring them towards you.', bins: two('Push', 'Pull', '#E6EEFB', '#FBEDE6'),
-          items: [{ n: 'kick a ball', bin: 'a', col: '#fff' }, { n: 'open a drawer', bin: 'b', col: '#C9965A' }, { n: 'close a door', bin: 'a', col: '#8C6A3E' }, { n: 'pull a rope', bin: 'b', col: '#E8C98A' }, { n: 'press a button', bin: 'a', col: '#E0533B' }, { n: 'pick an apple', bin: 'b', col: '#8BC97A' }],
-          why: t => t.bin === 'a' ? 'That moves it away from you – a push.' : 'That moves it towards you – a pull.' },
-        { mid: 'grip', msg: 'Rough surfaces have more friction; smooth, slippery ones have less.', bins: two('Grippy (lots of friction)', 'Slippery (little friction)', '#F6EFE6', '#EAF5FC'),
-          items: [{ n: 'rubber sole', bin: 'a', col: '#5B6577' }, { n: 'ice', bin: 'b', col: '#DDF1FB' }, { n: 'carpet', bin: 'a', col: '#B5652A' }, { n: 'oily floor', bin: 'b', col: '#F7E39A' }],
-          why: t => t.bin === 'a' ? 'It is rough, so it grips.' : 'It is smooth and slippery.' },
-        { mid: 'magnet', msg: 'Magnets pull iron and steel, but not plastic, wood or paper.', bins: two('Magnetic', 'Not magnetic', '#FCEAEA', '#fff'),
-          items: [{ n: 'paper clip', bin: 'a', col: '#C9D3E0' }, { n: 'plastic cup', bin: 'b', col: '#9FD8DF' }, { n: 'iron nail', bin: 'a', col: '#8A94A6' }, { n: 'wooden block', bin: 'b', col: '#C9965A' }, { n: 'steel spoon', bin: 'a', col: '#B8B0A8' }, { n: 'paper', bin: 'b', col: '#fff' }],
-          why: t => t.bin === 'a' ? `The ${t.n} has iron in it, so the magnet pulls it.` : `The magnet does not pull the ${t.n}.` }
-      ], LINES);
-      return { hint: L.hint, demo: L.demo, auto: L.auto, report: () => ['A force is a push or a pull.', 'Rough surfaces have more friction than smooth ones.', 'Magnets pull iron and steel objects.'] };
+      const L = CamExp.kit.investigate(el, api, "Friction test: Which surface has the most friction?", {"plan": {"q": "Which surface has the most friction?", "opts": [{"t": "Sandpaper", "art": "sand"}, {"t": "Wood", "art": "woodblock"}, {"t": "Plastic", "art": "plasticbottle"}], "fair": {"q": "What must be the same?", "opts": ["The same shoe, pulled the same way", "A heavier shoe on the sandpaper", "Pull faster on the plastic"], "ok": 0, "why": ["", "A heavier shoe needs more force – not fair.", "Change only the surface."]}}, "test": {"title": "Pull a shoe across each surface with a forcemeter. Read the force in newtons.", "rig": ["shoes", "ruler"], "rigLabel": "", "conds": [{"n": "sandpaper", "art": "sand", "v": 8}, {"n": "carpet", "art": "tilepattern", "v": 6}, {"n": "wood", "art": "woodblock", "v": 3}, {"n": "plastic", "art": "plasticbottle", "v": 2}], "meter": {"label": "Force to pull", "unit": "N", "max": 10, "step": 1}}, "conclude": [{"q": "Which surface needed the biggest force?", "opts": ["Sandpaper", "Carpet", "Plastic"], "ok": 0, "why": ["", "Carpet needed 6 N; sandpaper more.", "Plastic needed the smallest force."]}, {"q": "Which surface is best for a playground slide?", "opts": ["Plastic – the least friction", "Sandpaper – the most friction", "Carpet"], "ok": 0, "why": ["", "You would get stuck on sandpaper!", "Carpet has more friction than plastic."]}], "msgs": {"plan": "Now test it.", "test": "All the results are in the table and the bar chart.", "conclude": "Rough surfaces have more friction."}}, LINES);
+      return { hint: L.hint, demo: L.demo, auto: L.auto, report: () => ["Rough surfaces have more friction.", "Smooth surfaces like plastic have less friction.", "A forcemeter measures force in newtons."] };
     }
   });
 })();
