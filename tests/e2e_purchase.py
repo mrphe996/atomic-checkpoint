@@ -25,7 +25,7 @@ with sync_playwright() as p:
 
     # pricing page: one-time, no subscription / trial wording
     go(pg, 'pricing'); t = txt(pg)
-    ok('Pay once' in t and 'US$49' in t and 'US$119' in t and '365 days' in t, 'pricing: pay once, US$49 / US$119, the 365-day rule')
+    ok('no automatic renewal' in t and 'US$49' in t and 'US$119' in t and 'US$69' in t, 'pricing: one payment, 6 months US$49 / US$119, 1 year US$69')
     ok('free trial' not in t.lower() and '/ month' not in t, 'pricing: no monthly plan or trial left')
 
     signup(pg, 'buyer@example.com')

@@ -1,0 +1,41 @@
+"""Plans from 1 Jan 2027 (preview build): 6 months (Basic) or 1 year (30% off two half-years, with Tutor Camday and speaking).
+Pricing page, landing sections, the sign-up plan step, the order summary, and the Tutor gate."""
+import os, sys
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+def signup(pg, email, term):
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#suName')
+    pg.fill('#suName', 'Minh Tran'); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    pg.select_option('#suYear', index=6); pg.select_option('#suGrade', index=6); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); pg.wait_for_selector('#termPick')
+    pg.click(f'.termcard[data-term="{term}"]'); pg.wait_for_selector(f'.termcard.on[data-term="{term}"]')
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+    pg.wait_for_selector('#inside .lp-in'); n = len(pg.query_selector_all('#inside .lp-in')); ic = len(pg.query_selector_all('#inside .lp-ini svg, #inside .lp-ini img'))
+    ok(n == 8 and ic == 8 and 'Unit experiments' in pg.inner_text('#inside'), f'L1 Home page lists what is inside every course, experiments included ({n} boxes, {ic} drawings)')
+    ok('6 months' in pg.inner_text('#lpPlans') and 'Tutor Camday' in pg.inner_text('#lpPlans'), 'L2 Home page shows the two plans')
+    pg.evaluate("location.hash='pricing'"); pg.wait_for_selector('#plan12'); t6, t12 = pg.inner_text('#plan6'), pg.inner_text('#plan12')
+    ok('US$49' in t6 and 'US$119' in t6 and 'Unit experiments' in t6, 'P1 Pricing: the 6-month plan keeps the old prices and lists the course contents')
+    ok('US$69' in t12 and 'US$167' in t12 and 'Tutor Camday' in t12 and 'Speaking' in t12 and '30%' in t12, 'P2 Pricing: 1 year = two half-years less 30% (US$69 / US$167), with Tutor chat and speaking')
+    ok('no automatic renewal' in pg.inner_text('#oneTimeNote'), 'P3 Pricing says one payment, no automatic renewal')
+    # sign-up, 1 year
+    signup(pg, 'year@example.com', '12m'); pg.click('.su-plan[data-plan="7"]')
+    ok(pg.inner_text('#suTotal').strip() == 'US$69' and '1 year' in pg.inner_text('#suTotalNote'), 'S1 Sign-up: one subject for 1 year costs US$69')
+    s = pg.inner_text('#planSum')
+    ok('Science Stage 7' in s and len(pg.query_selector_all('#planSum li.yr')) == 2 and 'Tutor Camday' in s and 'Unit experiments' in s and pg.inner_text('#sumEnd') != '', 'S2 The order summary lists the plan, courses, end date and everything included')
+    pg.click('.su-plan[data-plan="17"]'); ok(pg.inner_text('#suTotal').strip() == 'US$133', 'S3 Two subjects for 1 year: US$133')
+    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
+    e = pg.evaluate("Core.S.enrolments.map(x => [x.stage, x.term, !!x.expires_at])")
+    ok(sorted(e) == [[7, '12m', True], [17, '12m', True]] and pg.evaluate("Core.hasTutor()"), 'S4 The 1-year enrolment has its term and end date, and opens the Tutor')
+    # sign-up, 6 months
+    signup(pg, 'half@example.com', '6m'); pg.click('.su-plan[data-plan="7"]')
+    ok(pg.inner_text('#suTotal').strip() == 'US$49' and len(pg.query_selector_all('#planSum li.no')) == 2 and 'not in this plan' in pg.inner_text('#planSum'), 'S5 Six months: US$49, and the summary says the Tutor is not included')
+    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
+    ok(pg.evaluate("Core.S.enrolments[0].term") == '6m' and not pg.evaluate("Core.hasTutor()") and pg.query_selector('#tutorDock') is None, 'S6 The 6-month plan has no Tutor')
+    pg.evaluate("location.hash='checkout-17'"); pg.wait_for_selector('#checkout #termPick'); pg.click('#checkout .termcard[data-term="12m"]'); pg.wait_for_selector('#checkout .termcard.on[data-term="12m"]')
+    ok(pg.inner_text('#coPrice') == 'US$69' and 'Pay US$69' in pg.inner_text('#payBtn'), 'C1 Adding a subject: the checkout offers both plans and prices the chosen one')
+    ok(not errs, 'E1 No page errors ' + '; '.join(errs[:3])); b.close()
+f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

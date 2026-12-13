@@ -96,7 +96,7 @@
         let n = 0; ((D.enrol || {})[lid] || []).forEach(e => { if (e.status === 'active' && e.method !== 'admin') { e.status = 'expired'; e.expired_at = new Date().toISOString(); n++; } });
         if (n) { note(need(), lid, 'billing', 'Your courses have expired', 'You did not study for a year, so your courses were closed. Buy a course again to continue.'); save(); } return n; },
       devIdle(lid, days) { (D.active = D.active || {})[lid] = new Date(Date.now() - days * 864e5).toISOString(); save(); },   // preview only: pretend the learner last studied `days` ago
-      async enrol(lid, stage, amount) { const lr = mine(lid); D.enrol = D.enrol || {}; const l = (D.enrol[lid] = D.enrol[lid] || []);
+      async enrol(lid, stage, amount, term) { const lr = mine(lid); const T = term === '12m' ? '12m' : '6m', end = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d.toISOString(); }; D.enrol = D.enrol || {}; const l = (D.enrol[lid] = D.enrol[lid] || []);
         // one stage per learner (same rule as enrol_stage): another level only after 70 % of the current level's Unit Tests are passed
         const lv = stage % 10, cur = lr.stage || 7, own = l.filter(e => e.status === 'active');
         if (own.length && lv !== cur && !((D.admin || {}).testers || {})[lid] && !(D.multiStage || {})[lid]) {   // testers (staff) may open any stage
@@ -109,8 +109,8 @@
         }
         lr.stage = lv; (D.active = D.active || {})[lid] = new Date().toISOString();   // the year starts at the purchase
         const old = l.find(e => e.stage === stage);
-        if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null });
-        else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString() });
+        if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null, term: T, expires_at: end(T) });
+        else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end(T) });
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
       async startTest({ learnerId, unit, form }) { mine(learnerId); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`; D.starts[k] = D.starts[k] || new Date().toISOString(); save();
         const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES; return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString() }; },
@@ -320,10 +320,10 @@
           async setSetting(name, value) { guard(); if (name !== 'mock_payments' || !['on', 'off'].includes(value)) throw err('setting'); A().settings[name] = value; log('setting', name, { value }); save(); },
           async audit() { guard(); return A().audit.slice(); },
           async errors() { guard(); return (D.errors || []).slice().reverse(); },
-          async confirmPayment(id, stages, amount) { guard(); const acc = Object.values(D.accounts).find(x => x.reports.some(y => y.id === id)), r = acc && acc.reports.find(y => y.id === id);
+          async confirmPayment(id, stages, amount, term) { guard(); const T = term === '12m' ? '12m' : '6m', end = new Date(); end.setMonth(end.getMonth() + (T === '12m' ? 12 : 6)); const acc = Object.values(D.accounts).find(x => x.reports.some(y => y.id === id)), r = acc && acc.reports.find(y => y.id === id);
             if (!r || r.kind !== 'billing' || !r.learnerId) throw err('not_found'); if (r.status !== 'open') throw err('already_handled');
             D.enrol = D.enrol || {}; const l = (D.enrol[r.learnerId] = D.enrol[r.learnerId] || []);
-            stages.forEach(g => { const e0 = l.find(x => x.stage === g); if (e0) Object.assign(e0, { status: 'active', method: 'bank', amount }); else l.push({ stage: g, method: 'bank', amount, status: 'active', created_at: new Date().toISOString() }); });
+            stages.forEach(g => { const e0 = l.find(x => x.stage === g); if (e0) Object.assign(e0, { status: 'active', method: 'bank', amount, term: T, expires_at: end.toISOString() }); else l.push({ stage: g, method: 'bank', amount, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end.toISOString() }); });
             r.status = 'fixed'; log('confirm_payment', r.learnerId, { report: id, stages, amount }); save(); return { learner: r.learnerId, stages }; },
           async setReport(id, status) { guard(); for (const x of Object.values(D.accounts)) { const r = x.reports.find(y => y.id === id); if (r) r.status = status; } log('report_status', String(id), { status }); save(); }
         };
@@ -398,8 +398,8 @@
       async checkAccess(lid) { return rpc('check_access', { p_learner: lid }); },
       // one-time purchase. BILLING=paddle: the server checks the order (prepare_checkout), Paddle takes the payment, the webhook opens the courses.
       // Otherwise (test server): the test checkout, no money taken.
-      async buyCourses(lid, stages, amount) {
-        if ((CFG.billing || 'off') !== 'paddle') { for (const k of stages) await this.enrol(lid, k, amount); return 'ok'; }
+      async buyCourses(lid, stages, amount, term) {
+        if ((CFG.billing || 'off') !== 'paddle') { for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok'; }   // shortcut: Paddle checkout still sells the 6-month prices only; add 1-year price ids before turning Paddle on
         const P = CFG.paddle || {}; const price = { 1: P.prices && P.prices.course, 2: P.prices && P.prices.pair, 3: P.prices && P.prices.bundle }[stages.length];
         if (!P.token || !price) throw err('payments_closed');
         try { await rpc('prepare_checkout', { p_learner: lid, p_stages: stages }); }
@@ -416,7 +416,7 @@
         throw err('payment_pending');
       },
       async isTester(lid) { const r = await rest(`testers?learner_id=eq.${lid}&select=learner_id`); return Array.isArray(r) && r.length > 0; },
-      async enrol(lid, stage, amount) { try { return await rpc('enrol_stage', { p_learner: lid, p_stage: stage, p_amount: amount || null }); } catch (e) { throw err(/not open/.test(e.detail || '') ? 'payments_closed' : /stage locked/.test(e.detail || '') ? 'stage_locked' : 'enrol_failed', { detail: e.detail }); } },
+      async enrol(lid, stage, amount, term) { try { return await rpc('enrol_stage', { p_learner: lid, p_stage: stage, p_amount: amount || null, p_term: term === '12m' ? '12m' : '6m' }); } catch (e) { throw err(/not open/.test(e.detail || '') ? 'payments_closed' : /stage locked/.test(e.detail || '') ? 'stage_locked' : 'enrol_failed', { detail: e.detail }); } },
       async startTest(b) { return api('start-test', { method: 'POST', body: b }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
       async attempts(lid, unit) { const rows = await rest(`attempts?learner_id=eq.${lid}&unit=eq.${unit}&order=n.asc`);
@@ -512,7 +512,7 @@
         settings: () => rpc('admin_settings'),
         setSetting: (name, value) => rpc('admin_set_setting', { p_name: name, p_value: value }),
         audit: () => rpc('admin_audit_log', { p_limit: 300 }),
-        confirmPayment: (id, stages, amount) => rpc('admin_confirm_payment', { p_report: id, p_stages: stages, p_amount: amount }),
+        confirmPayment: (id, stages, amount, term) => rpc('admin_confirm_payment', { p_report: id, p_stages: stages, p_amount: amount, p_term: term === '12m' ? '12m' : '6m' }),
         setReport: (id, status) => rpc('admin_set_report', { p_id: id, p_status: status })
       },
       demo: null

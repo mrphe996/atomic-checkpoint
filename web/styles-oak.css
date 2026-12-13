@@ -2816,6 +2816,19 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 body.exam-mode .tddock{display:none}
 @media (max-width:560px){.tddock{right:10px;bottom:10px}.tdpanel{width:calc(100vw - 20px)}}
 
+/* plans: 6 months or 1 year */
+.termpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.termcard{position:relative;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px;border:2px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);cursor:pointer;font:inherit;color:inherit}
+.termcard.on{border-color:var(--l-FFE555,#FFE555);box-shadow:0 0 0 transparent}.termcard:focus-visible{outline:3px solid var(--l-575757,#575757);outline-offset:2px}
+.termcard .tag{position:absolute;top:-10px;right:10px}.termname{font:700 16px Lexend,system-ui,sans-serif}.termprice{font:800 22px Lexend,system-ui,sans-serif;color:var(--t-222222,#222222)}.termprice small{font:400 12px inherit;color:var(--t-575757,#575757)}
+.termcard ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--t-575757,#575757)}
+.plansum{margin:8px 0;padding:10px 12px;border:1px solid var(--l-E4E4E4,#E4E4E4);border-radius:6px;background:var(--b-F9F9F9,#F9F9F9)}
+.sumlist{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;display:grid;gap:3px}.sumlist li{padding-left:18px;position:relative}.sumlist li::before{content:'\2713';position:absolute;left:0;color:var(--t-287C34,#287C34);font-weight:700}.sumlist li.no{color:var(--t-575757,#575757)}.sumlist li.no::before{content:'\2013';color:var(--t-575757,#575757)}
+.lp-inside{display:flex;flex-direction:column;gap:22px;padding-top:50px}.lp-inside h2{font-size:36px}
+.lp-ingrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lp-in{padding:20px;display:flex;flex-direction:column;gap:8px}.lp-in b{font:700 17px Lexend,system-ui,sans-serif}.lp-in p{margin:0;font-size:14px}
+@media (max-width:900px){.lp-ingrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-inside h2{font-size:28px}}
+@media (max-width:520px){.termpick,.lp-ingrid{grid-template-columns:1fr}}
+
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
 body{background:var(--b-F4F4F1,#F4F4F1);color:var(--t-222222,#222222);line-height:1.55}

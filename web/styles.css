@@ -2814,3 +2814,16 @@ html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 .tdrow{display:flex;gap:8px;align-items:flex-end}.tdrow textarea{flex:1;min-width:0;font-size:16px;padding:8px 10px;resize:vertical}
 body.exam-mode .tddock{display:none}
 @media (max-width:560px){.tddock{right:10px;bottom:10px}.tdpanel{width:calc(100vw - 20px)}}
+
+/* plans: 6 months or 1 year */
+.termpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.termcard{position:relative;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.termcard.on{border-color:var(--gold);box-shadow:0 4px 0 var(--gold)}.termcard:focus-visible{outline:3px solid var(--blue5);outline-offset:2px}
+.termcard .tag{position:absolute;top:-10px;right:10px}.termname{font:700 16px Outfit,sans-serif}.termprice{font:800 22px Outfit,sans-serif;color:var(--blue)}.termprice small{font:400 12px inherit;color:var(--muted)}
+.termcard ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.plansum{margin:8px 0;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--blue05)}
+.sumlist{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;display:grid;gap:3px}.sumlist li{padding-left:18px;position:relative}.sumlist li::before{content:'\2713';position:absolute;left:0;color:var(--ok);font-weight:700}.sumlist li.no{color:var(--muted)}.sumlist li.no::before{content:'\2013';color:var(--muted)}
+.lp-inside{display:flex;flex-direction:column;gap:22px;padding-top:50px}.lp-inside h2{font-size:36px}
+.lp-ingrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lp-in{padding:20px;display:flex;flex-direction:column;gap:8px}.lp-in b{font:700 17px Outfit,sans-serif}.lp-in p{margin:0;font-size:14px}
+@media (max-width:900px){.lp-ingrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-inside h2{font-size:28px}}
+@media (max-width:520px){.termpick,.lp-ingrid{grid-template-columns:1fr}}

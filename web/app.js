@@ -1155,7 +1155,7 @@
       return { reply: praise + ' ' + ask };
     };
     const ask = async end => { let r = null;
-      if (Backend.speak && Core.S.me && !isGuest()) r = await Backend.speak({ stage: lv, topic: `${C.unit.title}: ${s.title}`, goal, words, history: T.hist, end: !!end });
+      if (Backend.speak && Core.S.me && !isGuest() && Core.hasTutor()) r = await Backend.speak({ stage: lv, topic: `${C.unit.title}: ${s.title}`, goal, words, history: T.hist, end: !!end });
       if (r && r.via === 'ai') { T.ai = true; return r; }
       return null; };
 
@@ -2113,15 +2113,15 @@
     pageHero('YOUR PLAN', `Cambridge Stage ${lv}`, Core.myCourses().length ? 'Add another subject of your stage.' : 'Choose what you want to study in your stage.');
     if (!todo.length) { m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ You have every subject of Stage ${lv}`), el('a', { class: 'btn primary small', href: '#home' }, 'Go to my dashboard'))); return; }
     const buy = async (keys, amount, btn) => { e.textContent = ''; btn.disabled = true; btn.classList.add('busy');
-      try { await Core.buy(keys, amount); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
+      try { await Core.buy(keys, `${amount} · ${TERM_NAME[TERM()]}`, TERM()); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
       catch (x) { btn.disabled = false; btn.classList.remove('busy'); e.textContent = buyErr(x); } };
-    const sec = el('section', { class: 'card narrow', id: 'plans' }, el('h2', {}, 'Choose your plan'));
-    if (todo.length >= 2) { const b = el('button', { class: 'btn gold', type: 'button', id: 'buyBundle', 'data-pick': todo.join(' '), onclick: () => NOPAY ? pick(todo) : buy(todo, `Stage ${lv} · ${todo.length} subjects ${priceFor(todo.length)}`, b) }, `${todo.length === avail.length ? 'Whole Stage ' + lv : 'All ' + todo.length + ' subjects'} · ${priceFor(todo.length)}`);
+    const sec = el('section', { class: 'card narrow', id: 'plans' }, el('h2', {}, 'Choose your plan'), termPicker(1, () => { UI.vqrKeys = UI.vqrNow || null; render(); }));
+    if (todo.length >= 2) { const b = el('button', { class: 'btn gold', type: 'button', id: 'buyBundle', 'data-pick': todo.join(' '), onclick: () => NOPAY ? pick(todo) : buy(todo, `Stage ${lv} · ${todo.length} subjects ${planPrice(todo.length, TERM())}`, b) }, `${todo.length === avail.length ? 'Whole Stage ' + lv : 'All ' + todo.length + ' subjects'} · ${planPrice(todo.length, TERM())}`);
       sec.append(el('div', { class: 'ordrow' }, el('span', {}, `⭐ Every subject of Stage ${lv}: ${todo.map(SUBJ_NAME).join(', ')}`), b)); }
-    const qrBox = el('div', { id: 'qrBox' }), pick = keys => { qrBox.replaceChildren(vietqrCard(keys)); sec.querySelectorAll('[data-pick]').forEach(x => x.classList.toggle('on', x.dataset.pick === keys.join(' '))); qrBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    todo.forEach(k => { const b = el('button', { class: 'btn', type: 'button', 'data-course': k, 'data-pick': String(k), onclick: () => NOPAY ? pick([k]) : buy([k], PRICE, b) }, `${PRICE}`);
+    const qrBox = el('div', { id: 'qrBox' }), pick = keys => { UI.vqrNow = keys; qrBox.replaceChildren(vietqrCard(keys)); sec.querySelectorAll('[data-pick]').forEach(x => x.classList.toggle('on', x.dataset.pick === keys.join(' '))); qrBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    todo.forEach(k => { const b = el('button', { class: 'btn', type: 'button', 'data-course': k, 'data-pick': String(k), onclick: () => NOPAY ? pick([k]) : buy([k], planPrice(1, TERM()), b) }, planPrice(1, TERM()));
       sec.append(el('div', { class: 'ordrow' }, el('span', {}, `${SUBJ_ICON(k)} ${SUBJ_NAME(k)} · Stage ${lv}`), b)); });
-    sec.append(el('p', { class: 'muted', id: 'oneTimeNote' }, 'Pay once – no subscription. Your course stays open as long as you study at least once a year; after 365 days without study it closes and must be bought again.'),
+    sec.append(el('p', { class: 'muted', id: 'oneTimeNote' }, 'One payment for 6 months or 1 year – no automatic renewal. When the plan ends the course closes, and your progress is kept for when you renew.'),
       PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.'), e);
     const want = (UI.vqrKeys || []).filter(k => todo.includes(k)); UI.vqrKeys = null;
     m.append(sec, qrBox); qrBox.append(vietqrCard(want.length ? want : todo));
@@ -2130,15 +2130,47 @@
   const VQR = (window.ATOMIC_CONFIG || {}).vietqr || {};
   const vnd = n => n.toLocaleString('vi-VN') + 'đ';
   const vndFor = n => (n >= 3 ? VQR.bundle : n * VQR.course);   // shortcut: 2 subjects = 2 × one subject (no pair discount), add VND_PAIR if a pair price is wanted
+  // ---- plans from 1 Jan 2027: 6 months (Basic) or 1 year = two half-years less 30%, plus Tutor Camday chat and speaking with the Tutor ----
+  const OFF12 = Number.isFinite(VQR.off12) ? VQR.off12 : 30;
+  const TERM = () => (UI.term === '12m' ? '12m' : '6m');
+  const termMul = t => (t === '12m' ? 2 * (100 - OFF12) / 100 : 1);
+  const vndTerm = (n, t) => Math.round(vndFor(n) * termMul(t) / 1000) * 1000;
+  const BANK = () => !!(VQR.bank && VQR.account);
+  const planPrice = (n, t) => (n <= 0 ? '–' : BANK() ? vnd(vndTerm(n, t)) : t === '12m' ? money(Math.round(priceNum(priceFor(n)) * termMul(t)), PRICE) : priceFor(n));
+  const TERM_NAME = { '6m': '6 months · Basic', '12m': '1 year · with Tutor' };
+  const planEnd = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d; };
+  const IN_PLAN = ['Every unit of the course: lesson videos that stop to ask questions', '“Read the lesson” notes and a printable lesson book (PDF) for every unit',
+    'Practice for every topic with instant feedback, hints and * Advanced questions', 'Unit experiments (Science) with a worksheet to print', 'Unit Tests marked by Camday, and end-of-stage / Checkpoint-style papers',
+    'Games, daily streak, progress report and a certificate'];
+  const IN_YEAR = ['Tutor Camday: ask the AI tutor about any lesson – it gives hints first, never just the answer', 'Speaking with the Tutor: a real conversation about each lesson, with feedback', `${OFF12}% off compared with two 6-month plans`];
+  // the two plans side by side; onPick(term) after a choice. n = number of subjects priced (1 when nothing is chosen yet)
+  function termPicker(n, onPick) {
+    const box = el('div', { class: 'termpick', role: 'radiogroup', 'aria-label': 'Plan length', id: 'termPick' });
+    const card = (t, tag, pts) => el('button', { type: 'button', class: 'termcard' + (TERM() === t ? ' on' : ''), role: 'radio', 'aria-checked': String(TERM() === t), 'data-term': t,
+        onclick: () => { UI.term = t; onPick(t); } },
+      tag ? el('span', { class: 'tag adv' }, tag) : null, el('b', { class: 'termname' }, TERM_NAME[t]), el('span', { class: 'termprice' }, planPrice(Math.max(1, n), t), el('small', {}, BANK() ? ' + VAT' : '')),
+      el('ul', {}, ...pts.map(x => el('li', {}, x))));
+    box.append(card('6m', '', ['Everything in the course for 6 months', 'No Tutor chat, no speaking with the Tutor']),
+      card('12m', `Save ${OFF12}%`, ['Everything in the course for 12 months', 'Tutor Camday chat', 'Speaking with the Tutor']));
+    return box;
+  }
+  // everything a family gets, listed before they pay
+  const planSummary = (keys, t) => el('div', { class: 'plansum', id: 'planSum' },
+    el('div', { class: 'ordrow' }, el('span', {}, 'Gói học / Plan'), el('b', { id: 'sumTerm' }, TERM_NAME[t])),
+    el('div', { class: 'ordrow' }, el('span', {}, 'Khoá học / Courses'), el('b', {}, keys.map(k => `${SUBJ_NAME(k)} Stage ${Core.levelOf(k)}`).join(', '))),
+    el('div', { class: 'ordrow' }, el('span', {}, 'Học đến hết ngày / Open until'), el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString('vi-VN'))),
+    el('b', {}, 'Bao gồm / Included'), el('ul', { class: 'sumlist' }, ...IN_PLAN.map(x => el('li', {}, x)),
+      ...IN_YEAR.slice(0, 2).map(x => el('li', { class: t === '12m' ? 'yr' : 'no' }, x + (t === '12m' ? '' : ' – not in this plan (1-year plan only)')))));
   const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, VQR.bank && VQR.account ? 'Thanh toán bằng chuyển khoản ngân hàng bên dưới. / Pay by bank transfer below.'
     : el('span', {}, 'Online payment opens soon. To enrol now, write to ', el('a', { href: 'mailto:' + ((window.ATOMIC_CONFIG || {}).supportEmail || '') }, (window.ATOMIC_CONFIG || {}).supportEmail || 'us'), '.'));
-  function vietqrCard(keys) {
+  function vietqrCard(keys, t = TERM()) {
     if (!VQR.bank || !VQR.account || isGuest() || !keys.length) return el('div', {});
-    const base = vndFor(keys.length), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
+    const base = vndTerm(keys.length, t), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}${t === '12m' ? ' 12M' : ''}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
     const card = el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, 'Chuyển khoản ngân hàng (VietQR)'),
       el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền (đã gồm thuế) và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
-      el('div', { class: 'ordrow' }, el('span', {}, 'Học phí'), el('b', { id: 'vqrBase' }, vnd(base))),
+      planSummary(keys, t),
+      el('div', { class: 'ordrow' }, el('span', {}, `Học phí (${t === '12m' ? '1 năm, đã giảm ' + OFF12 + '%' : '6 tháng'})`), el('b', { id: 'vqrBase' }, vnd(base))),
       tax ? el('div', { class: 'ordrow' }, el('span', {}, `Thuế VAT ${vat}%`), el('b', { id: 'vqrTax' }, vnd(tax))) : '',
       el('div', { class: 'ordrow tot' }, el('span', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
       el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 300, style: 'display:block;max-width:100%;margin:8px auto' }),
@@ -2146,7 +2178,7 @@
       el('div', { class: 'ordrow' }, el('span', {}, 'Nội dung chuyển khoản'), el('b', { id: 'vqrNote' }, note)),
       el('p', { class: 'muted' }, 'Sau khi chuyển khoản, bấm nút bên dưới. Camday mở khoá học trong vòng 24 giờ (thường vài giờ) và báo cho bạn.'), e,
       el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
-        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
+        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
         catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok);
     // already reported and waiting for the admin: say so instead of asking again
     Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;
@@ -2162,13 +2194,15 @@
     m.append(crumbs(el('a', { href: '#stage-' + g }, `Cambridge ${Core.stageName(g)}`), 'Checkout'));
     if (isGuest()) { m.append(guestWall('Create a free account first')); return; }
     const msg = errBox();
-    m.append(el('section', { class: 'card narrow', id: 'checkout' }, el('h2', {}, 'Order summary'),
-      el('div', { class: 'ordrow' }, el('span', {}, `Cambridge ${Core.levelName(g)} ${Core.subjectOf(g)} · Cambridge ${Core.stageName(g)} (Camday course)`), el('b', {}, PRICE)),
+    const cp = planPrice(1, TERM());
+    m.append(el('section', { class: 'card narrow', id: 'checkout' }, el('h2', {}, 'Order summary'), termPicker(1, () => render()),
+      el('div', { class: 'ordrow' }, el('span', {}, `Cambridge ${Core.levelName(g)} ${Core.subjectOf(g)} · Cambridge ${Core.stageName(g)} (Camday course)`), el('b', { id: 'coPrice' }, cp)),
       el('div', { class: 'ordrow' }, el('span', {}, 'Learner'), el('b', {}, st.name)),
-      el('p', { class: 'muted' }, 'Pay once – no subscription. The course stays open as long as you study at least once a year.'),
+      BANK() ? null : planSummary([g], TERM()),
+      el('p', { class: 'muted' }, 'One payment for 6 months or 1 year – no automatic renewal.'),
       PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
       msg, NOPAY ? null : el('button', { class: 'btn gold big', type: 'button', id: 'payBtn', onclick: async ev => { const pb = ev.currentTarget; pb.disabled = true; pb.classList.add('busy'); msg.textContent = '';
-        try { await Core.buy([g], PRICE); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, PAID ? `Pay ${PRICE}` : `Pay ${PRICE} (test)`)), vietqrCard([g]));
+        try { await Core.buy([g], `${cp} · ${TERM_NAME[TERM()]}`, TERM()); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, PAID ? `Pay ${cp}` : `Pay ${cp} (test)`)), vietqrCard([g]));
   }
 
   /* ---------- question bank ---------- */
@@ -3247,7 +3281,7 @@
     const level = (badge, t, d, tag, open, on) => el(open ? 'button' : 'div', { class: 'card lift lp-level' + (open ? '' : ' off'), type: open ? 'button' : null, onclick: on || null },
       el('span', { class: 'pop lp-badge' + (open ? ' on' : '') }, badge), el('span', { class: 'lp-lt' }, el('b', {}, t), el('br'), el('small', {}, d)), el('span', { class: 'lp-tag' + (open ? ' open' : '') }, tag));
     const scrollTry = () => document.getElementById('try').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    document.getElementById('wrap').before(el('div', { class: 'newsstrip' }, el('span', {}, 'New: choose one, two or all three subjects for your stage'), el('a', { href: '#news' }, 'See what is new  ›')));
+    document.getElementById('wrap').before(el('div', { class: 'newsstrip' }, el('span', {}, 'New from 1 January 2027: 6-month and 1-year plans – the 1-year plan adds Tutor Camday'), el('a', { href: '#news' }, 'See what is new  ›')));
     document.getElementById('wrap').before(el('section', { class: 'lp-hero dots' }, el('div', { class: 'lp-hero-in' },
       el('div', { class: 'lp-hero-txt' },
         el('span', { class: 'lp-pill' }, el('span', { class: 'lp-ping' }, el('i'), el('i')), 'Science · Mathematics · English · Stages 1 to 9'),
@@ -3277,6 +3311,7 @@
     courseDemo(G, demoHost, sub0);
     m.append(lpWorld(G));
     m.append(lpStats(G));
+    m.append(lpInside());
 
     // ---- the units of the chosen course ----
     m.append(lpUnits(G));
@@ -3287,14 +3322,39 @@
         step(2, 'g', 'Create an account and choose a plan', 'Your name and email, your stage and subjects. A short placement quiz helps you pick the right stage. A parent’s email is optional.'),
         step(3, 'gr', 'Learn, keep your streak, pass the test', 'Lessons, practice and a Unit Test for every topic. Learn a little every day to grow your streak.')),
       el('div', { style: 'text-align:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Create a free account'))));
+    m.append(lpPlans());
     m.append(faq());
+  }
+  // what a family gets in every course – the detail parents ask for before paying
+  function lpInside() {
+    const ic = n => { const e = window.CamEmoji && CamEmoji.el(n, 34); return e || el('span', {}); };
+    const box = (icon, t, d) => el('div', { class: 'card lift lp-in' }, el('span', { class: 'lp-ini', 'aria-hidden': 'true' }, ic(icon)), el('b', {}, t), el('p', { class: 'muted' }, d));
+    return el('section', { class: 'lp-inside', id: 'inside' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'INSIDE EVERY COURSE'), el('h2', { style: 'margin:6px 0 0' }, 'Everything a learner needs for the school year'),
+        el('p', { class: 'muted' }, 'Each course follows the Cambridge stage unit by unit, so it fits what the class is doing at school.')),
+      el('div', { class: 'lp-ingrid' },
+        box('play', 'Lessons that ask questions', 'A short video for every lesson. It stops to ask a question, so the learner thinks instead of just watching. Subtitles and a transcript are included.'),
+        box('book', 'Read the lesson + lesson book', 'The same lesson as illustrated notes, with “Your turn” questions and common mistakes – and a PDF book for every unit to print or revise from.'),
+        box('pencil', 'Practice with instant feedback', 'Core questions for every topic, then * Advanced ones. A wrong answer gets a hint and a similar question to try again.'),
+        box('testtube', 'Unit experiments', 'Every Science unit ends with a hands-on experiment on screen: predict, plan a fair test, measure, conclude. A worksheet to print goes with it.'),
+        box('medal', 'Unit Tests and a certificate', 'A test for every unit, marked by Camday – written answers too. Pass the stage to earn the certificate.'),
+        box('clipboard', 'Exam papers', 'End-of-stage and Checkpoint-style papers with a timer, so exam day is not the first time.'),
+        box('target', 'Placement quiz', 'A short quiz at sign-up shows which units of the stage before are not secure yet.'),
+        box('speech', 'Tutor Camday and speaking', 'In the 1-year plan: an AI tutor that gives hints for any lesson, and a spoken conversation about each lesson.')));
+  }
+  function lpPlans() {
+    const card = (t, name, pts, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : '') }, hl ? el('span', { class: 'tag adv' }, `Save ${OFF12}%`) : null, el('h3', {}, name), el('div', { class: 'price' }, planPrice(1, t), el('small', { class: 'muted', style: 'font-size:14px' }, ' / subject')),
+      el('ul', {}, ...pts.map(x => el('li', {}, x))), el('a', { class: 'btn ' + (hl ? 'gold' : 'primary'), href: '#pricing', onclick: () => { UI.term = t; } }, 'See the plan'));
+    return el('section', { class: 'lp-hows', id: 'lpPlans' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'PLANS'), el('h2', { style: 'margin:6px 0 0' }, '6 months or 1 year')),
+      el('div', { class: 'plans' }, card('6m', '6 months · Basic', ['Everything in the course', 'One, two or all three subjects']), card('12m', '1 year · with Tutor', ['Everything in the course', 'Tutor Camday chat', 'Speaking with the Tutor'], true)));
   }
   function faq() {
     const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
       ['Do I need an account?', 'Not to look around: on this page you can open the first topic of any course – its lesson and practice. Every other lesson, the Unit Tests and the exam papers open when you create an account and choose a plan.'],
       ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
       ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage.'],
-      ['Is it a subscription?', 'No. You pay once for a subject or a whole stage. The course stays open as long as you study at least once a year. After 365 days without any study it closes, and you can buy it again.'],
+      ['Is it a subscription?', 'No. You pay once for 6 months or for 1 year, for one, two or all three subjects of your stage. Nothing renews by itself. When the plan ends the course closes; your progress is kept, and you can renew at any time.'],
+      ['What is the difference between the two plans?', `Both open everything in the course: lessons, reading notes and lesson books, practice, experiments, Unit Tests and exam papers. The 1-year plan costs ${OFF12}% less than two 6-month plans and adds Tutor Camday – an AI tutor you can ask about any lesson – and speaking practice with the Tutor.`],
+      ['What is Tutor Camday?', 'An AI tutor inside the course. It knows the lesson you are on, gives a hint first and helps you reach the answer yourself. It is closed during tests. Speaking with the Tutor is a short spoken conversation about each lesson, with feedback.'],
       ['Will my parents know how I am doing?', 'If you add a parent’s email when you sign up (it is optional), we send them a short email when you finish a unit. You can add or remove it any time in Settings.'],
       ['How are Unit Tests marked?', 'Multiple-choice, diagram and data questions are marked automatically. Written answers are marked by the Camday teaching team; you get a notification when it is done.'],
       ['Can I delete my data?', 'Yes. In Settings you can download everything we hold about you or delete your account, which removes all your learning records.']];
@@ -3487,8 +3547,9 @@
             n ? el('div', { class: 'su-chips' }, ...ch.map(k => el('span', { class: 'su-chip', draggable: 'true', 'data-k': k, ondragstart: ev => { ev.dataTransfer.setData('text/plain', 'out:' + k); } },
               SUBJ_ICON(k) + ' ' + SUBJ_NAME(k), el('button', { type: 'button', class: 'su-x', 'aria-label': `Remove ${SUBJ_NAME(k)}`, onclick: () => set(k, false) }, '×'))))
               : el('p', { class: 'muted su-empty' }, 'Drag subjects here, or tap them.'));
-          total.textContent = priceFor(n);
-          totalNote.textContent = !n ? 'Choose at least one subject.' : `${n} subject${n > 1 ? 's' : ''}${isAll() && n > 2 ? ' · whole stage' : ''}${n > 1 ? ` (instead of ${money(priceNum(PRICE) * n, PRICE)})` : ''}`;
+          total.textContent = planPrice(n, TERM());
+          totalNote.textContent = !n ? 'Choose at least one subject.' : `${n} subject${n > 1 ? 's' : ''}${isAll() && n > 2 ? ' · whole stage' : ''} · ${TERM_NAME[TERM()]}${BANK() ? ' · + VAT' : ''}`;
+          const sum = card.querySelector('#suSum'); if (sum) sum.replaceChildren(n ? planSummary(ch, TERM()) : '');
         };
         basket.addEventListener('dragover', ev => { ev.preventDefault(); basket.classList.add('over'); });
         basket.addEventListener('dragleave', () => basket.classList.remove('over'));
@@ -3500,20 +3561,22 @@
         const plan = (id, icon, title, sub, price, ok) => el('button', { type: 'button', class: 'su-plan' + (ok ? '' : ' off') + (id === 'bundle' ? ' bundle' : ' subj'), 'aria-pressed': 'false', 'data-plan': id, disabled: !ok, draggable: ok ? 'true' : 'false',
             ondragstart: ev => { ev.dataTransfer.setData('text/plain', id); ev.dataTransfer.effectAllowed = 'copy'; }, onclick: () => toggle(id) },
           el('span', { class: 'su-grip', 'aria-hidden': 'true' }, '⠿'), el('span', { class: 'su-pi', 'aria-hidden': 'true' }, icon), el('span', { class: 'su-pt' }, el('b', {}, title), el('small', {}, sub)), el('b', { class: 'su-pp' }, ok ? price : 'Soon'), el('span', { class: 'su-tick', 'aria-hidden': 'true' }, '✓'));
-        keys.forEach(k => opts.append(plan(String(k), SUBJ_ICON(k), `${SUBJ_NAME(k)} · Stage ${lv}`, `${lvName(lv)} ${SUBJ_NAME(k)}`, PRICE, avail.includes(k))));
-        if (avail.length > 1) opts.append(plan('bundle', '⭐', `All ${avail.length} subjects`, avail.map(SUBJ_NAME).join(' + '), priceFor(avail.length), true));
-        const priceList = el('p', { class: 'muted su-prices' }, `1 subject ${PRICE} · 2 subjects ${PAIR()}` + (Core.subjectKeys(lv).length > 2 ? ` · all 3 subjects ${BUNDLE()}` : ''));
+        const T0 = TERM();
+        keys.forEach(k => opts.append(plan(String(k), SUBJ_ICON(k), `${SUBJ_NAME(k)} · Stage ${lv}`, `${lvName(lv)} ${SUBJ_NAME(k)}`, planPrice(1, T0), avail.includes(k))));
+        if (avail.length > 1) opts.append(plan('bundle', '⭐', `All ${avail.length} subjects`, avail.map(SUBJ_NAME).join(' + '), planPrice(avail.length, T0), true));
+        const priceList = el('div', {}, el('b', {}, '1. Choose 6 months or 1 year'), termPicker(1, () => draw()),
+          el('p', { class: 'muted su-prices' }, `2. Choose the subjects · 1 subject ${planPrice(1, T0)} · 2 subjects ${planPrice(2, T0)}` + (Core.subjectKeys(lv).length > 2 ? ` · all 3 subjects ${planPrice(3, T0)}` : '')));
         const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: async () => {
           e.textContent = '';
           if (!chosen().length) { e.textContent = 'Please choose at least one subject.'; return; }
           if (!terms.checked) { e.textContent = 'Please agree to the Terms and the Privacy notice.'; return; }
           b.disabled = true; b.classList.add('busy'); setTimeout(() => b.classList.remove('busy'), 20000);
-          const courses = chosen(), all = isAll(), amount = courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ${priceFor(courses.length)}` : PRICE;
+          const courses = chosen(), all = isAll(), amount = `${courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ` : ''}${planPrice(courses.length, TERM())} · ${TERM_NAME[TERM()]}`;
           try {
             await Backend.signUp({ name: F.name, email: F.email, password: F.password, birthYear: F.birthYear, grade: F.grade, stage: lv, country: 'XX', schoolId: null,
               schoolOther: [F.school, F.town].filter(Boolean).join(', ').slice(0, 120), parentEmail: F.parentEmail || null });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
-            let paid = !NOPAY; if (paid) { try { await Core.buy(courses, amount); } catch (x) { paid = false; } }
+            let paid = !NOPAY; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (F.plDone && st && st.id) Backend.saveProgress(st.id, 'placement', Object.assign({ chose_stage: lv }, F.plDone)).catch(() => { });   // placement quiz results, shown to staff in Admin › Users
@@ -3523,8 +3586,8 @@
           } catch (x) { e.textContent = errText(x); b.disabled = false; if (x && x.code === 'email_taken') { F.step = 1; draw(); } }
         } }, NOPAY ? 'Create my account and pay' : 'Create my account and enrol');
         card.append(dots(), el('h1', {}, `Stage ${lv}: choose your plan`), el('p', { class: 'muted' }, 'Drag the subjects your child will study into the plan, or tap them. The more subjects, the lower the price per subject. You can add another subject later.'),
-          el('div', { class: 'form su-form4' }, priceList, el('div', { class: 'su-dnd' }, opts, basket), el('div', { class: 'ordrow su-total' }, el('span', {}, 'Total', el('br'), totalNote), total),
-            el('p', { class: 'muted' }, `Pay once – no subscription. Closing the payment window keeps you on the free plan (Unit ${Core.FREE_UNIT} lessons and Core questions).`),
+          el('div', { class: 'form su-form4' }, priceList, el('div', { class: 'su-dnd' }, opts, basket), el('div', { class: 'ordrow su-total' }, el('span', {}, 'Total', el('br'), totalNote), total), el('div', { id: 'suSum' }),
+            el('p', { class: 'muted' }, `One payment – no automatic renewal. Closing the payment window keeps you on the free plan (Unit ${Core.FREE_UNIT} lessons and Core questions).`),
             PAID ? el('div', {}) : NOPAY ? el('div', { class: 'banner info', id: 'suBank' }, el('b', {}, 'Thanh toán bằng chuyển khoản. '), 'Sau khi tạo tài khoản, bạn quét mã VietQR để chuyển khoản; Camday mở khoá học khi tiền về. / After creating the account you pay by bank transfer.')
               : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: no money is taken.'),
             el('label', { class: 'check' }, terms, el('span', {}, 'I agree to the ', el('a', { href: '#terms', target: '_blank' }, 'Terms'), ' and have read the ', el('a', { href: '#privacy', target: '_blank' }, 'Privacy notice'), ' (', el('a', { href: '#privacy-kids', target: '_blank' }, 'short version'), ').')), e,
@@ -3594,15 +3657,18 @@
   // plans: bought once (no subscription). A course closes after 365 days without study and must then be bought again.
   function viewPricing() {
     const m = $main(); const me = Core.S.me;
-    const plan = (name, price, pts, cta, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : '') }, hl ? el('span', { class: 'tag adv' }, 'Best value') : null, el('h3', {}, name), el('div', { class: 'price' }, price), el('ul', {}, ...pts.map(p => el('li', {}, p))), cta);
-    const cta = (t, cls) => me ? el('a', { class: 'btn ' + cls, href: '#plans' }, t) : el('a', { class: 'btn ' + cls, href: '#signup' }, t);
-    m.append(el('div', { style: 'text-align:center' }, el('span', { class: 'eyebrow' }, 'PLANS'), el('h1', { style: 'margin:4px 0' }, 'Pay once. Keep learning.'),
-      el('p', { class: 'muted', id: 'oneTimeNote' }, 'No subscription. A course stays yours as long as you study at least once a year; after 365 days without study it closes and must be bought again.')),
+    const plan = (id, name, price, sub, pts, cta, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : ''), id }, hl ? el('span', { class: 'tag adv' }, `Best value · save ${OFF12}%`) : null, el('h3', {}, name),
+      el('div', { class: 'price' }, price), sub ? el('small', { class: 'muted' }, sub) : null, el('ul', {}, ...pts.map(p => el('li', {}, p))), cta);
+    const cta = (t, cls, term) => el('a', { class: 'btn ' + cls, href: me ? '#plans' : '#signup', onclick: () => { if (term) UI.term = term; } }, t);
+    const per = t => `One subject ${planPrice(1, t)} · two ${planPrice(2, t)} · all three ${planPrice(3, t)}`;
+    m.append(el('div', { style: 'text-align:center' }, el('span', { class: 'eyebrow' }, 'PLANS'), el('h1', { style: 'margin:4px 0' }, 'Two plans. One payment.'),
+      el('p', { class: 'muted', id: 'oneTimeNote' }, 'Choose 6 months or 1 year. You pay once for the plan – there is no automatic renewal. When a plan ends the course closes and your progress is kept for when you renew.')),
       el('div', { class: 'plans' },
-        plan('Free', '$0', [`Unit ${Core.FREE_UNIT} of your stage`, 'Every lesson video of that unit, with pause questions', '8 Core questions in each section', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free')),
-        plan('One subject', PRICE, ['One subject of your stage (Science, Mathematics or ESL)', 'Every unit, all practice and * Advanced questions', 'Unit Tests marked by Camday', 'Certificate'], cta('Choose a subject', 'primary')),
-        plan('Whole stage', BUNDLE(), ['Every subject of your stage', `Two subjects: ${PAIR()}`, 'Everything in One subject', 'Move on to the next stage at 70 %'], cta('Choose the whole stage', 'gold'), true)),
-      el('p', { class: 'muted', style: 'text-align:center' }, 'Prices in US dollars. At checkout Paddle, our reseller, shows the price in your currency including VAT/GST where it applies.'), faq());
+        plan('planFree', 'Free', BANK() ? '0đ' : '$0', '', [`Unit ${Core.FREE_UNIT} of your stage`, 'Every lesson video of that unit, with pause questions', '8 Core questions in each section', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free')),
+        plan('plan6', '6 months · Basic', planPrice(1, '6m'), per('6m'), ['One, two or all three subjects of your stage', ...IN_PLAN, 'Move on to the next stage at 70 %'], cta('Choose 6 months', 'primary', '6m')),
+        plan('plan12', '1 year · with Tutor', planPrice(1, '12m'), per('12m'), ['Everything in the 6-month plan, for 12 months', ...IN_YEAR], cta('Choose 1 year', 'gold', '12m'), true)),
+      el('p', { class: 'muted', style: 'text-align:center' }, BANK() ? `Giá chưa gồm ${Number.isFinite(VQR.vat) ? VQR.vat : 10}% VAT. Thanh toán bằng chuyển khoản ngân hàng (VietQR). / Prices before VAT; pay by bank transfer.`
+        : 'Prices in US dollars. At checkout Paddle, our reseller, shows the price in your currency including VAT/GST where it applies.'), faq());
   }
 
   function viewBeta() {
@@ -3810,7 +3876,7 @@
   function tutorDock(r) {
     const me = Core.S.me, role = me && me.profile && me.profile.role;
     const ok = me && st && !isGuest() && Backend.tutor && !Guard.on && !document.body.classList.contains('exam-mode')
-      && (Core.enrolled(Core.STAGE) || Core.S.tester || role === 'admin')
+      && ((Core.enrolled(Core.STAGE) && Core.hasTutor()) || Core.S.tester || role === 'admin')   // Tutor Camday: 1-year plan
       && !/^(test|tests|result|remedial|final|welcome|signin|signup|admin|staff|plans)$|^(fx|fres|cpx|cpr|chx|checkout)-/.test(r);
     let dock = document.getElementById('tutorDock');
     if (!ok) { if (dock) dock.remove(); return; }
@@ -3820,7 +3886,7 @@
     if (dock) dock.remove();
     const chat = el('div', { class: 'spchat tdchat', id: 'tdChat', 'aria-live': 'polite' });
     const say = (who, text) => { chat.append(el('div', { class: 'spb ' + who }, el('small', {}, who === 'a' ? 'Tutor Camday' : st.alias || 'You'), el('p', { style: 'white-space:pre-line' }, text))); chat.scrollTop = chat.scrollHeight; };
-    const NONE = { test: 'Tutor Camday is closed while a test is open. Good luck!', limit: 'You have used today’s questions. Come back tomorrow, or ask your teacher.', not_enrolled: 'Tutor Camday is for learners on this course.', off: 'Tutor Camday is not switched on yet.' };
+    const NONE = { plan: 'Tutor Camday is part of the 1-year plan.', test: 'Tutor Camday is closed while a test is open. Good luck!', limit: 'You have used today’s questions. Come back tomorrow, or ask your teacher.', not_enrolled: 'Tutor Camday is for learners on this course.', off: 'Tutor Camday is not switched on yet.' };
     const input = el('textarea', { id: 'tdInput', rows: 2, maxlength: 600, placeholder: 'Ask about this lesson…', 'aria-label': 'Your question' });
     const send = el('button', { class: 'btn primary', type: 'button', id: 'tdSend' }, 'Send');
     const ask = async () => { const q = input.value.trim(); if (!q || T.busy) return;

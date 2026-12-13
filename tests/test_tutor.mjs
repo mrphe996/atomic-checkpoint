@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { handle } from '../supabase/functions/tutor/tutor.js';
 
 const L = '11111111-2222-3333-4444-555555555555';
-const mk = ({ enrolled = true, open = false, used = 0, model = true } = {}) => {
+const mk = ({ enrolled = true, term = '12m', open = false, used = 0, model = true } = {}) => {
   const calls = { model: [], marks: 0 };
   const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
   const f = async (url, o = {}) => {
@@ -11,7 +11,7 @@ const mk = ({ enrolled = true, open = false, used = 0, model = true } = {}) => {
     if (url.startsWith('https://api.anthropic.com')) { calls.model.push(JSON.parse(o.body)); return model ? ok({ content: [{ type: 'text', text: 'What do you\nknow already?' }] }) : { ok: false, status: 529 }; }
     const p = url.split('/rest/v1/')[1];
     if (p.startsWith('learners?')) return ok(p.includes(`id=eq.${L}`) ? [{ id: L }] : []);
-    if (p.startsWith('enrolments?')) return ok(enrolled ? [{ stage: 17 }] : []);
+    if (p.startsWith('enrolments?')) return ok(enrolled ? [{ stage: 17, term, expires_at: null }] : []);
     if (p.startsWith('testers?')) return ok([]);
     if (p.startsWith('test_starts?')) return ok(open ? [{ unit: 'stage17-unit02', form: 'A', started_at: new Date().toISOString() }] : []);
     if (p.startsWith('attempts?')) return ok([]);
@@ -30,6 +30,7 @@ assert.strictEqual((await handle('Bearer bad', q, E, mk().f))[0], 401);
 assert.strictEqual((await handle('Bearer good', { ...q, learnerId: '99999999-2222-3333-4444-555555555555' }, E, mk().f))[0], 403);
 assert.strictEqual((await handle('Bearer good', { ...q, question: '' }, E, mk().f))[0], 400);
 assert.deepStrictEqual(await handle('Bearer good', q, E, mk({ enrolled: false }).f), [200, { via: 'none', reason: 'not_enrolled' }]);
+assert.deepStrictEqual(await handle('Bearer good', q, E, mk({ term: '6m' }).f), [200, { via: 'none', reason: 'plan' }]);   // the 6-month plan has no Tutor
 let m = mk({ open: true });
 assert.deepStrictEqual(await handle('Bearer good', q, E, m.f), [200, { via: 'none', reason: 'test' }]);   // a test is open: no help
 assert.strictEqual(m.calls.model.length, 0);
