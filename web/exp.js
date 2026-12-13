@@ -352,7 +352,8 @@
     'stage5-unit04': { title: 'Digestion and food lab', file: 's5u04' },
     'stage5-unit05': { title: 'Friction and magnets lab', file: 's5u05' },
     'stage5-unit06': { title: 'Seasons and survival lab', file: 's5u06' },
-    'stage4-unit01': { title: 'Skeleton and germ lab', file: 's4u01' }
+    'stage4-unit01': { title: 'Skeleton and germ lab', file: 's4u01' },
+    'stage4-unit02': { title: 'Energy explorer', file: 's4u02' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
