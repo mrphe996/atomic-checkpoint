@@ -243,7 +243,7 @@
     add(S('rect', { x, y: y - 4, width: len, height: 8, rx: 4, fill: '#C9D3E0' }));
     const knob = add(S('g', { class: 'xp-tap', tabindex: 0, role: 'slider', 'aria-label': o.label || 'slider', 'aria-valuemin': min, 'aria-valuemax': max }, S('circle', { r: 16, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 })));
     const lbl = add(S('text', { x: x + len + 22, y: y + 6, class: 'xp-sm' }, ''));
-    if (o.title) add(S('text', { x, y: y - 16, class: 'xp-lbl2' }, o.title));
+    if (o.title) add(S('text', { x, y: y - 26, class: 'xp-lbl2' }, o.title));
     const r = { value, set(v, quiet) { v = Math.max(min, Math.min(max, Math.round(v / step) * step)); r.value = v; knob.setAttribute('transform', `translate(${x + (v - min) / (max - min) * len} ${y})`); knob.setAttribute('aria-valuenow', v); lbl.textContent = (o.fmt ? o.fmt(v) : v) + (o.unit || ''); if (!quiet && onChange) onChange(v); } };
     const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
     let drag = false;
@@ -351,7 +351,8 @@
     'stage5-unit03': { title: 'Water and states lab', file: 's5u03' },
     'stage5-unit04': { title: 'Digestion and food lab', file: 's5u04' },
     'stage5-unit05': { title: 'Friction and magnets lab', file: 's5u05' },
-    'stage5-unit06': { title: 'Seasons and survival lab', file: 's5u06' }
+    'stage5-unit06': { title: 'Seasons and survival lab', file: 's5u06' },
+    'stage4-unit01': { title: 'Skeleton and germ lab', file: 's4u01' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
