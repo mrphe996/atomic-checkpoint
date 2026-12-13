@@ -29,7 +29,7 @@
       for (let n = 0; n <= 10; n += 2) add(S('path', { d: `M150 ${70 + n * 16}h10`, stroke: '#2F3B57' }), S('text', { x: 196, y: 74 + n * 16, class: 'xp-sm2' }, n + ' N'));
       const ptr = add(S('path', { d: 'M150 70h40', stroke: '#E0533B', 'stroke-width': 4 }));
       const hook = add(S('path', { d: 'M170 252v30q0 12 -10 12', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 }));
-      const read = add(S('text', { x: 170, y: 340, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, '0 N'));
+      const read = add(S('text', { x: 170, y: 374, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, '0 N'));
       const M = [{ n: '100 g', kg: .1 }, { n: '500 g', kg: .5 }, { n: '1 kg', kg: 1 }];
       M.forEach((m, i) => m.it = K.item(add(S('g', {}, S('rect', { x: -26, y: -20, width: 52, height: 40, rx: 6, fill: '#B8B0A8', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: 6, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, m.n))), { label: m.n + ' mass', kind: 'mass', home: [60 + i * 0, 120 + i * 70] }));
       let onHook = null;
@@ -57,7 +57,7 @@
       const gapB = add(S('rect', { x: cx + 70, y: cy - 30, width: 60, height: 60, fill: '#F4F8FD', stroke: '#8A94A6', 'stroke-dasharray': '6 5' }));
       add(S('text', { x: cx - 40, y: cy + 160, 'text-anchor': 'end', class: 'xp-sm2' }, 'cell'), S('text', { x: cx + 100, y: cy - 40, 'text-anchor': 'middle', class: 'xp-sm2' }, 'bulb'));
       const sw = add(S('path', { d: `M${cx + 200} ${cy + 80}l30 -30`, stroke: '#2F3B57', 'stroke-width': 4 })); add(S('rect', { x: cx + 190, y: cy + 80, width: 20, height: 40, fill: '#F4F8FD' }));
-      add(S('text', { x: cx + 200, y: cy + 142, 'text-anchor': 'middle', class: 'xp-sm2' }, 'switch'));
+      add(S('text', { x: cx + 212, y: cy + 142, class: 'xp-sm2' }, 'switch'));
       const cell = K.item(add(S('g', {}, S('rect', { x: -16, y: -34, width: 32, height: 68, rx: 4, fill: '#F0A35E', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: -6, y: -40, width: 12, height: 6, fill: '#2F3B57' }))), { label: 'cell (battery)', kind: 'cell', home: [720, 120] });
       const glow = add(S('circle', { cx: cx + 100, cy, r: 46, fill: '#FFE07A', opacity: 0 }));
       const bulb = K.item(add(S('g', {}, S('circle', { r: 22, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 2 }), S('path', { d: 'M-8 4l4 -8l4 8l4 -8l4 8', fill: 'none', stroke: '#8A94A6', 'stroke-width': 2 }))), { label: 'bulb', kind: 'bulb', home: [840, 120] });
