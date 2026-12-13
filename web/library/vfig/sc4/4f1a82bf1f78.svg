@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" role="img" aria-label="Picture from the lesson video"><rect x="0" y="0" width="480" height="440" rx="20" fill="#14213D" />
+      <ellipse cx="240" cy="220" rx="160" ry="160" fill="none" stroke="#C9CFDA" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="240" cy="220" r="44" fill="#FFD84D" stroke="#FFB000" stroke-width="5" />
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><circle cx="240" cy="220" r="160" fill="none" stroke="none" /><circle cx="400" cy="220" r="24" fill="#3A7BD5" stroke="#fff" stroke-width="2" />
+        <path d="M394 206 q10 -4 14 4 q-6 8 -14 -4 z" fill="#6FBF73" /></g></svg>
