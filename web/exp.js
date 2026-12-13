@@ -274,6 +274,22 @@
     return r;
   }
   // the timer drawn in the picture
+  // Sort cards into boxes (one box per item = put in order). o: { bins:[{id,label,x,y,w,h,one}], items:[{n,bin,col,draw}], homes:[[x,y]], r, mid, msg, on(it,bin), after(), g, why(it,bin) }
+  function sorter(svg, api, K, o) {
+    const root = o.g || svg, add = n => (root.append(n), n), r = o.r || 26;
+    o.bins.forEach(b => { b.n = 0; b.el = add(S('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, fill: b.fill || '#fff', stroke: '#8A94A6', 'stroke-width': 2, 'stroke-dasharray': '7 5' })); if (b.label) add(S('text', { x: b.x + b.w / 2, y: b.y + 22, 'text-anchor': 'middle', class: 'xp-lbl2' }, b.label)); });
+    o.items.forEach((t, i) => { t.it = K.item(add(S('g', {}, S('circle', { r, fill: t.col || '#E8E3D8', stroke: '#2F3B57', 'stroke-width': 2 }), t.draw ? t.draw(S) : S('g', {}), S('text', { y: r + 15, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, t.n))), { label: t.n, kind: t.n, home: o.homes[i] }); });
+    const spot = b => { const cols = Math.max(1, Math.floor((b.w - 8) / (2 * r + 12))), k = b.n; return b.one ? [b.x + b.w / 2, b.y + b.h / 2 + (b.label ? 8 : 0)] : [b.x + 10 + r + (k % cols) * (2 * r + 12), b.y + 34 + r + Math.floor(k / cols) * (2 * r + 26)]; };
+    o.bins.forEach(b => b.t = K.target(b.el, [b.x, b.y, b.w, b.h], { label: b.label || b.id, accept: () => true, take: async it => {
+      const t = o.items.find(x => x.it === it); if (t.done) return false;
+      if (t.bin !== b.id || (b.one && b.n)) { api.slip(o.why ? o.why(t, b) : `Not there. Where does the ${t.n} belong?`); return false; }
+      await K.tween(it, spot(b), 150); b.n++; it.lock = true; t.done = true; tone('clink'); if (o.on) await o.on(t, b);
+      if (o.items.every(x => x.done)) { api.done(o.mid, o.msg); if (o.after) o.after(); } return true; } }));
+    const binOf = t => o.bins.find(b => b.id === t.bin);
+    const next = () => o.items.find(x => !x.done);
+    async function put(t, hand) { const b = binOf(t), to = spot(b); if (hand) await hand([t.it.x, t.it.y], to); t.it.place(...to); if (!(await b.t.take(t.it))) t.it.back(); await api.wait(180); }
+    return { next, put, hint(say) { const t = next(); return t && { from: [t.it.x, t.it.y], to: spot(binOf(t)), say: say ? say(t, binOf(t)) : `Drag the ${t.n} to ${binOf(t).label || 'its place'}.` }; }, async all(hand) { let i = 0; for (const t of o.items) if (!t.done) await put(t, i++ ? null : hand); } };
+  }
   function clockFace(svg, x, y) {
     const add = n => (svg.append(n), n);
     add(S('rect', { x, y, width: 120, height: 52, rx: 10, fill: '#1B2433' })); const t = add(S('text', { x: x + 60, y: y + 36, 'text-anchor': 'middle', class: 'xp-clock' }, '0.0 s'));
@@ -329,11 +345,17 @@
     'stage6-unit03': { title: 'Rock and soil detective', file: 's6u03' },
     'stage6-unit04': { title: 'Food chain builder', file: 's6u04' },
     'stage6-unit05': { title: 'Forces and circuits workshop', file: 's6u05' },
-    'stage6-unit06': { title: 'Light and space lab', file: 's6u06' }
+    'stage6-unit06': { title: 'Light and space lab', file: 's6u06' },
+    'stage5-unit01': { title: 'Seed and flower lab', file: 's5u01' },
+    'stage5-unit02': { title: 'Sound studio', file: 's5u02' },
+    'stage5-unit03': { title: 'Water and states lab', file: 's5u03' },
+    'stage5-unit04': { title: 'Digestion and food lab', file: 's5u04' },
+    'stage5-unit05': { title: 'Friction and magnets lab', file: 's5u05' },
+    'stage5-unit06': { title: 'Seasons and survival lab', file: 's5u06' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
     const sc = document.createElement('script');
     sc.src = (EXP_BASE || '') + 'exp/' + META[id].file + '.js?v=' + (window.CAMDAY_BUILD || ''); sc.onload = () => res(REG[id] || null); sc.onerror = () => { delete loading[id]; rej(new Error('experiment did not load')); }; document.head.append(sc); }));
-  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace } };
+  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter } };
 })();
