@@ -27,7 +27,8 @@
     33,
     34
    ]
-  }
+  },
+  "read": "a6d667d85e"
  },
  "c7u01": {
   "title": "Camday Maths Stage 7 · Unit 1: Integers",
@@ -65,15 +66,17 @@
     33,
     34
    ]
-  }
+  },
+  "read": "11f6f8df02"
  },
  "c7u02": {
+  "read": "d71f5f9055",
   "title": "Camday Maths Stage 7 · Unit 2: Expressions, Formulae and Equations",
   "pages": 35,
   "dir": "media/books/c7u02/",
   "ext": "webp",
-  "pdf": "media/books/c7u02.pdf?v=7c6a38cc12",
-  "v": "7c6a38cc12",
+  "pdf": "media/books/c7u02.pdf?v=6546fa2c31",
+  "v": "6546fa2c31",
   "secs": {
    "2.1": [
     2,
@@ -125,7 +128,8 @@
     13,
     13
    ]
-  }
+  },
+  "read": "242cca7044"
  },
  "c7u04": {
   "title": "Camday Maths Stage 7 · Unit 4: Decimals",
@@ -159,31 +163,33 @@
     27,
     28
    ]
-  }
+  },
+  "read": "b7beba0029"
  },
  "c7u05": {
+  "read": "5ba433a90a",
   "title": "Camday Maths Stage 7 · Unit 5: Angles and Constructions",
-  "pages": 19,
+  "pages": 20,
   "dir": "media/books/c7u05/",
   "ext": "webp",
-  "pdf": "media/books/c7u05.pdf?v=241e71c2af",
-  "v": "241e71c2af",
+  "pdf": "media/books/c7u05.pdf?v=2d7bb603ab",
+  "v": "2d7bb603ab",
   "secs": {
    "5.1": [
     2,
-    6
+    7
    ],
    "5.2": [
-    7,
-    12
+    8,
+    13
    ],
    "5.3": [
-    13,
-    18
+    14,
+    19
    ],
    "answers": [
-    19,
-    19
+    20,
+    20
    ]
   }
  },
@@ -207,7 +213,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "31790b8489"
  },
  "c7u07": {
   "title": "Camday Maths Stage 7 · Unit 7: Fractions",
@@ -241,7 +248,8 @@
     26,
     27
    ]
-  }
+  },
+  "read": "25a91b451d"
  },
  "c7u08": {
   "title": "Camday Maths Stage 7 · Unit 8: Shapes and Symmetry",
@@ -271,15 +279,17 @@
     25,
     26
    ]
-  }
+  },
+  "read": "83a37c0ac4"
  },
  "c7u10": {
+  "read": "531657efd6",
   "title": "Camday Maths Stage 7 · Unit 10: Percentages",
   "pages": 12,
   "dir": "media/books/c7u10/",
   "ext": "webp",
-  "pdf": "media/books/c7u10.pdf?v=1ad26460c2",
-  "v": "1ad26460c2",
+  "pdf": "media/books/c7u10.pdf?v=ce3e02f859",
+  "v": "ce3e02f859",
   "secs": {
    "10.1": [
     2,
@@ -323,7 +333,8 @@
     24,
     25
    ]
-  }
+  },
+  "read": "50df06bef6"
  },
  "c7u12": {
   "title": "Camday Maths Stage 7 · Unit 12: Ratio and Proportion",
@@ -349,15 +360,17 @@
     16,
     16
    ]
-  }
+  },
+  "read": "c5d93a3c3f"
  },
  "c7u13": {
+  "read": "283b5be8d1",
   "title": "Camday Maths Stage 7 · Unit 13: Probability",
   "pages": 17,
   "dir": "media/books/c7u13/",
   "ext": "webp",
-  "pdf": "media/books/c7u13.pdf?v=6dfe87653a",
-  "v": "6dfe87653a",
+  "pdf": "media/books/c7u13.pdf?v=bc4a26ae5f",
+  "v": "bc4a26ae5f",
   "secs": {
    "13.1": [
     2,
@@ -413,49 +426,52 @@
     31,
     32
    ]
-  }
+  },
+  "read": "a5b0db1371"
  },
  "c7u15": {
+  "read": "6a4fdb2319",
   "title": "Camday Maths Stage 7 · Unit 15: Shapes, Area and Volume",
-  "pages": 26,
+  "pages": 29,
   "dir": "media/books/c7u15/",
   "ext": "webp",
-  "pdf": "media/books/c7u15.pdf?v=1757a42fd2",
-  "v": "1757a42fd2",
+  "pdf": "media/books/c7u15.pdf?v=8c0719c25b",
+  "v": "8c0719c25b",
   "secs": {
    "15.1": [
     2,
-    5
+    6
    ],
    "15.2": [
-    6,
-    9
+    7,
+    10
    ],
    "15.3": [
-    10,
-    14
+    11,
+    15
    ],
    "15.4": [
-    15,
-    19
+    16,
+    21
    ],
    "15.5": [
-    20,
-    24
+    22,
+    27
    ],
    "answers": [
-    25,
-    26
+    28,
+    29
    ]
   }
  },
  "c7u16": {
+  "read": "63bbf4d751",
   "title": "Camday Maths Stage 7 · Unit 16: Interpreting and Discussing Results",
   "pages": 31,
   "dir": "media/books/c7u16/",
   "ext": "webp",
-  "pdf": "media/books/c7u16.pdf?v=4c02de322b",
-  "v": "4c02de322b",
+  "pdf": "media/books/c7u16.pdf?v=b96cb5a81b",
+  "v": "b96cb5a81b",
   "secs": {
    "16.1": [
     2,
@@ -515,7 +531,8 @@
     21,
     22
    ]
-  }
+  },
+  "read": "24976fcd09"
  },
  "c8u02": {
   "title": "Camday Maths Stage 8 · Unit 2: Expressions, Formulae and Equations",
@@ -553,7 +570,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "66b1688afa"
  },
  "c8u03": {
   "title": "Camday Maths Stage 8 · Unit 3: Place Value and Rounding",
@@ -575,7 +593,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "bfc3790dbb"
  },
  "c8u04": {
   "title": "Camday Maths Stage 8 · Unit 4: Decimals",
@@ -605,31 +624,33 @@
     18,
     19
    ]
-  }
+  },
+  "read": "bc535fd43f"
  },
  "c8u05": {
+  "read": "6c77c70b30",
   "title": "Camday Maths Stage 8 · Unit 5: Angles and Constructions",
-  "pages": 17,
+  "pages": 18,
   "dir": "media/books/c8u05/",
   "ext": "webp",
-  "pdf": "media/books/c8u05.pdf?v=3b78a40992",
-  "v": "3b78a40992",
+  "pdf": "media/books/c8u05.pdf?v=9e1a7a5b5e",
+  "v": "9e1a7a5b5e",
   "secs": {
    "5.1": [
     2,
-    6
+    7
    ],
    "5.2": [
-    7,
-    11
+    8,
+    12
    ],
    "5.3": [
-    12,
-    16
+    13,
+    17
    ],
    "answers": [
-    17,
-    17
+    18,
+    18
    ]
   }
  },
@@ -653,7 +674,8 @@
     12,
     12
    ]
-  }
+  },
+  "read": "8dcf911e8a"
  },
  "c8u07": {
   "title": "Camday Maths Stage 8 · Unit 7: Fractions",
@@ -691,7 +713,8 @@
     28,
     29
    ]
-  }
+  },
+  "read": "8af07084bc"
  },
  "c8u08": {
   "title": "Camday Maths Stage 8 · Unit 8: Shapes and Symmetry",
@@ -717,7 +740,8 @@
     17,
     17
    ]
-  }
+  },
+  "read": "baea91ab22"
  },
  "c8u09": {
   "title": "Camday Maths Stage 8 · Unit 9: Sequences and Functions",
@@ -747,7 +771,8 @@
     19,
     20
    ]
-  }
+  },
+  "read": "9844de893f"
  },
  "c8u10": {
   "title": "Camday Maths Stage 8 · Unit 10: Percentages",
@@ -769,15 +794,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "c2239d96d3"
  },
  "c8u11": {
+  "read": "7d379208b4",
   "title": "Camday Maths Stage 8 · Unit 11: Graphs",
   "pages": 22,
   "dir": "media/books/c8u11/",
   "ext": "webp",
-  "pdf": "media/books/c8u11.pdf?v=d5e90d18b7",
-  "v": "d5e90d18b7",
+  "pdf": "media/books/c8u11.pdf?v=90732b5fe3",
+  "v": "90732b5fe3",
   "secs": {
    "11.1": [
     2,
@@ -825,7 +852,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "dbbd6d6902"
  },
  "c8u13": {
   "title": "Camday Maths Stage 8 · Unit 13: Probability",
@@ -847,15 +875,17 @@
     11,
     11
    ]
-  }
+  },
+  "read": "8900e31c08"
  },
  "c8u14": {
+  "read": "a33563dad8",
   "title": "Camday Maths Stage 8 · Unit 14: Position and Transformation",
-  "pages": 30,
+  "pages": 31,
   "dir": "media/books/c8u14/",
   "ext": "webp",
-  "pdf": "media/books/c8u14.pdf?v=569129e549",
-  "v": "569129e549",
+  "pdf": "media/books/c8u14.pdf?v=4400bec618",
+  "v": "4400bec618",
   "secs": {
    "14.1": [
     2,
@@ -871,19 +901,19 @@
    ],
    "14.4": [
     15,
-    18
+    19
    ],
    "14.5": [
-    19,
-    23
+    20,
+    24
    ],
    "14.6": [
-    24,
-    28
+    25,
+    29
    ],
    "answers": [
-    29,
-    30
+    30,
+    31
    ]
   }
  },
@@ -915,7 +945,8 @@
     20,
     20
    ]
-  }
+  },
+  "read": "e0fb5056f1"
  },
  "c8u16": {
   "title": "Camday Maths Stage 8 · Unit 16: Interpreting and Discussing Results",
@@ -953,15 +984,17 @@
     27,
     28
    ]
-  }
+  },
+  "read": "f08a940b63"
  },
  "c9u01": {
+  "read": "545c6f04a6",
   "title": "Camday Maths Stage 9 · Unit 1: Number and Calculation",
   "pages": 15,
   "dir": "media/books/c9u01/",
   "ext": "webp",
-  "pdf": "media/books/c9u01.pdf?v=75b0be325d",
-  "v": "75b0be325d",
+  "pdf": "media/books/c9u01.pdf?v=65fc7801db",
+  "v": "65fc7801db",
   "secs": {
    "1.1": [
     2,
@@ -1017,7 +1050,8 @@
     26,
     27
    ]
-  }
+  },
+  "read": "0ad0fdf533"
  },
  "c9u03": {
   "title": "Camday Maths Stage 9 · Unit 3: Decimals, Percentages and Rounding",
@@ -1047,7 +1081,8 @@
     18,
     18
    ]
-  }
+  },
+  "read": "7d0c0437f2"
  },
  "c9u04": {
   "title": "Camday Maths Stage 9 · Unit 4: Equations and Inequalities",
@@ -1073,7 +1108,8 @@
     15,
     15
    ]
-  }
+  },
+  "read": "369fb12d9c"
  },
  "c9u05": {
   "title": "Camday Maths Stage 9 · Unit 5: Angles",
@@ -1107,7 +1143,8 @@
     23,
     24
    ]
-  }
+  },
+  "read": "4705bdb54b"
  },
  "c9u06": {
   "title": "Camday Maths Stage 9 · Unit 6: Statistical Investigations",
@@ -1129,7 +1166,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "2ccabd7900"
  },
  "c9u07": {
   "title": "Camday Maths Stage 9 · Unit 7: Shapes and Measurements",
@@ -1155,7 +1193,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "7fe618a10b"
  },
  "c9u08": {
   "title": "Camday Maths Stage 9 · Unit 8: Fractions",
@@ -1189,7 +1228,8 @@
     23,
     24
    ]
-  }
+  },
+  "read": "cddd7ce15c"
  },
  "c9u09": {
   "title": "Camday Maths Stage 9 · Unit 9: Sequences and Functions",
@@ -1215,7 +1255,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "52708e7512"
  },
  "c9u10": {
   "title": "Camday Maths Stage 9 · Unit 10: Graphs",
@@ -1245,7 +1286,8 @@
     19,
     19
    ]
-  }
+  },
+  "read": "ded6684f5c"
  },
  "c9u11": {
   "title": "Camday Maths Stage 9 · Unit 11: Ratio and proportion",
@@ -1267,7 +1309,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "f744c63511"
  },
  "c9u12": {
   "title": "Camday Maths Stage 9 · Unit 12: Probability",
@@ -1297,15 +1340,17 @@
     18,
     18
    ]
-  }
+  },
+  "read": "09fb490633"
  },
  "c9u13": {
+  "read": "d3a74da34e",
   "title": "Camday Maths Stage 9 · Unit 13: Position and transformation",
   "pages": 20,
   "dir": "media/books/c9u13/",
   "ext": "webp",
-  "pdf": "media/books/c9u13.pdf?v=56d42d7b2b",
-  "v": "56d42d7b2b",
+  "pdf": "media/books/c9u13.pdf?v=a350cb840a",
+  "v": "a350cb840a",
   "secs": {
    "13.1": [
     2,
@@ -1353,7 +1398,8 @@
     16,
     16
    ]
-  }
+  },
+  "read": "3952349c14"
  },
  "c9u15": {
   "title": "Camday Maths Stage 9 · Unit 15: Interpreting and discussing results",
@@ -1387,7 +1433,8 @@
     24,
     25
    ]
-  }
+  },
+  "read": "5908e3218c"
  },
  "c6u01": {
   "title": "Camday Maths Stage 6 · Unit 1: The Number System",
@@ -1409,7 +1456,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "5a98d64f9e"
  },
  "c6u02": {
   "title": "Camday Maths Stage 6 · Unit 2: Numbers and Sequences",
@@ -1435,7 +1483,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "8f7b2401d2"
  },
  "c6u03": {
   "title": "Camday Maths Stage 6 · Unit 3: Averages",
@@ -1453,7 +1502,8 @@
     7,
     7
    ]
-  }
+  },
+  "read": "15740bd08c"
  },
  "c6u04": {
   "title": "Camday Maths Stage 6 · Unit 4: Addition and Subtraction (1)",
@@ -1475,7 +1525,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "78b0921af4"
  },
  "c6u05": {
   "title": "Camday Maths Stage 6 · Unit 5: 2D Shapes",
@@ -1501,7 +1552,8 @@
     15,
     15
    ]
-  }
+  },
+  "read": "902ca30809"
  },
  "c6u06": {
   "title": "Camday Maths Stage 6 · Unit 6: Fractions and Percentages",
@@ -1527,7 +1579,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "99484e41fc"
  },
  "c6u07": {
   "title": "Camday Maths Stage 6 · Unit 7: Exploring Measures",
@@ -1549,7 +1602,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "9816c4a852"
  },
  "c6u08": {
   "title": "Camday Maths Stage 6 · Unit 8: Addition and Subtraction (2)",
@@ -1571,7 +1625,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "81755059a5"
  },
  "c6u09": {
   "title": "Camday Maths Stage 6 · Unit 9: Probability",
@@ -1589,7 +1644,8 @@
     7,
     7
    ]
-  }
+  },
+  "read": "5d0c823e12"
  },
  "c6u10": {
   "title": "Camday Maths Stage 6 · Unit 10: Multiplication and Division (1)",
@@ -1615,7 +1671,8 @@
     15,
     15
    ]
-  }
+  },
+  "read": "74b889adb9"
  },
  "c6u11": {
   "title": "Camday Maths Stage 6 · Unit 11: 3D Shapes",
@@ -1637,7 +1694,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "2e49ea7d89"
  },
  "c6u12": {
   "title": "Camday Maths Stage 6 · Unit 12: Ratio and Proportion",
@@ -1659,7 +1717,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "24a92bca40"
  },
  "c6u13": {
   "title": "Camday Maths Stage 6 · Unit 13: Angles",
@@ -1681,7 +1740,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "3500027709"
  },
  "c6u14": {
   "title": "Camday Maths Stage 6 · Unit 14: Multiplication and Division (2)",
@@ -1707,15 +1767,17 @@
     14,
     14
    ]
-  }
+  },
+  "read": "9cb2d6e9d5"
  },
  "c6u15": {
+  "read": "8d342501e6",
   "title": "Camday Maths Stage 6 · Unit 15: Data",
   "pages": 11,
   "dir": "media/books/c6u15/",
   "ext": "webp",
-  "pdf": "media/books/c6u15.pdf?v=687f37ac5a",
-  "v": "687f37ac5a",
+  "pdf": "media/books/c6u15.pdf?v=f4687fb814",
+  "v": "f4687fb814",
   "secs": {
    "15.1": [
     2,
@@ -1747,7 +1809,8 @@
     6,
     6
    ]
-  }
+  },
+  "read": "6a8f524847"
  },
  "c6u17": {
   "title": "Camday Maths Stage 6 · Unit 17: Transformations",
@@ -1773,7 +1836,8 @@
     15,
     15
    ]
-  }
+  },
+  "read": "c29013d5b5"
  },
  "c5u01": {
   "title": "Camday Maths Stage 5 · Unit 1: The Number System",
@@ -1795,7 +1859,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "c9f0fc4e06"
  },
  "c5u02": {
   "title": "Camday Maths Stage 5 · Unit 2: 2D Shapes",
@@ -1817,7 +1882,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "7de1bc6cff"
  },
  "c5u03": {
   "title": "Camday Maths Stage 5 · Unit 3: Numbers and Sequences",
@@ -1843,7 +1909,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "d2769df462"
  },
  "c5u04": {
   "title": "Camday Maths Stage 5 · Unit 4: Averages",
@@ -1865,7 +1932,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "cd911c7884"
  },
  "c5u05": {
   "title": "Camday Maths Stage 5 · Unit 5: Addition and Subtraction (1)",
@@ -1887,15 +1955,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "f0367f1ba7"
  },
  "c5u06": {
+  "read": "5b9d6d3aab",
   "title": "Camday Maths Stage 5 · Unit 6: 3D Shapes",
   "pages": 10,
   "dir": "media/books/c5u06/",
   "ext": "webp",
-  "pdf": "media/books/c5u06.pdf?v=f81f88f2bb",
-  "v": "f81f88f2bb",
+  "pdf": "media/books/c5u06.pdf?v=5f36a0f821",
+  "v": "5f36a0f821",
   "secs": {
    "6.1": [
     2,
@@ -1935,15 +2005,17 @@
     14,
     14
    ]
-  }
+  },
+  "read": "763bcbdc5b"
  },
  "c5u08": {
+  "read": "667e2819bc",
   "title": "Camday Maths Stage 5 · Unit 8: Probability",
   "pages": 11,
   "dir": "media/books/c5u08/",
   "ext": "webp",
-  "pdf": "media/books/c5u08.pdf?v=56265ecfb4",
-  "v": "56265ecfb4",
+  "pdf": "media/books/c5u08.pdf?v=63865fc784",
+  "v": "63865fc784",
   "secs": {
    "8.1": [
     2,
@@ -1979,7 +2051,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "0532e5fab3"
  },
  "c5u10": {
   "title": "Camday Maths Stage 5 · Unit 10: Angles",
@@ -2001,7 +2074,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "f25cd94cee"
  },
  "c5u11": {
   "title": "Camday Maths Stage 5 · Unit 11: Multiplication and Division",
@@ -2027,7 +2101,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "1ef648876d"
  },
  "c5u12": {
   "title": "Camday Maths Stage 5 · Unit 12: Data",
@@ -2049,15 +2124,17 @@
     12,
     12
    ]
-  }
+  },
+  "read": "849dd3d2b3"
  },
  "c5u13": {
+  "read": "1e2adfb28a",
   "title": "Camday Maths Stage 5 · Unit 13: Ratio and Proportion",
   "pages": 10,
   "dir": "media/books/c5u13/",
   "ext": "webp",
-  "pdf": "media/books/c5u13.pdf?v=83d3a0c56a",
-  "v": "83d3a0c56a",
+  "pdf": "media/books/c5u13.pdf?v=f392bde5d3",
+  "v": "f392bde5d3",
   "secs": {
    "13.1": [
     2,
@@ -2093,7 +2170,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "a872dff524"
  },
  "c5u15": {
   "title": "Camday Maths Stage 5 · Unit 15: Multiplying and Dividing Fractions and Decimals",
@@ -2115,7 +2193,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "5d921c1188"
  },
  "c5u16": {
   "title": "Camday Maths Stage 5 · Unit 16: Time",
@@ -2137,7 +2216,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "90b8c0eb32"
  },
  "c5u17": {
   "title": "Camday Maths Stage 5 · Unit 17: Number and the Laws of Arithmetic",
@@ -2159,7 +2239,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "e0ec70c4c3"
  },
  "c5u18": {
   "title": "Camday Maths Stage 5 · Unit 18: Position and Direction",
@@ -2181,7 +2262,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "4edbf31d36"
  },
  "c4u01": {
   "title": "Camday Maths Stage 4 · Unit 1: Numbers and the Number System",
@@ -2207,7 +2289,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "56c158c20d"
  },
  "c4u02": {
   "title": "Camday Maths Stage 4 · Unit 2: Time and Timetables",
@@ -2229,7 +2312,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "56639ddd09"
  },
  "c4u03": {
   "title": "Camday Maths Stage 4 · Unit 3: Addition and Subtraction of Whole Numbers",
@@ -2255,27 +2339,29 @@
     14,
     14
    ]
-  }
+  },
+  "read": "69cc0806d1"
  },
  "c4u04": {
+  "read": "dd47dd1f9d",
   "title": "Camday Maths Stage 4 · Unit 4: Probability",
-  "pages": 10,
+  "pages": 11,
   "dir": "media/books/c4u04/",
   "ext": "webp",
-  "pdf": "media/books/c4u04.pdf?v=cf345dd2a0",
-  "v": "cf345dd2a0",
+  "pdf": "media/books/c4u04.pdf?v=5b6bab1175",
+  "v": "5b6bab1175",
   "secs": {
    "4.1": [
     2,
-    5
+    6
    ],
    "4.2": [
-    6,
-    9
+    7,
+    10
    ],
    "answers": [
-    10,
-    10
+    11,
+    11
    ]
   }
  },
@@ -2299,7 +2385,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "62f8c02776"
  },
  "c4u06": {
   "title": "Camday Maths Stage 4 · Unit 6: 2D Shapes",
@@ -2321,7 +2408,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "bff2f09515"
  },
  "c4u07": {
   "title": "Camday Maths Stage 4 · Unit 7: Fractions",
@@ -2343,15 +2431,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "48b9401365"
  },
  "c4u08": {
+  "read": "bd864a721e",
   "title": "Camday Maths Stage 4 · Unit 8: Angles",
   "pages": 16,
   "dir": "media/books/c4u08/",
   "ext": "webp",
-  "pdf": "media/books/c4u08.pdf?v=db922ee8cc",
-  "v": "db922ee8cc",
+  "pdf": "media/books/c4u08.pdf?v=58b8c74cfd",
+  "v": "58b8c74cfd",
   "secs": {
    "8.1": [
     2,
@@ -2391,15 +2481,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "c56d5adee1"
  },
  "c4u10": {
+  "read": "59fab45e9f",
   "title": "Camday Maths Stage 4 · Unit 10: Collecting and Recording Data",
   "pages": 11,
   "dir": "media/books/c4u10/",
   "ext": "webp",
-  "pdf": "media/books/c4u10.pdf?v=33d6c25959",
-  "v": "33d6c25959",
+  "pdf": "media/books/c4u10.pdf?v=8f22f649c8",
+  "v": "8f22f649c8",
   "secs": {
    "10.1": [
     2,
@@ -2416,12 +2508,13 @@
   }
  },
  "c4u11": {
+  "read": "4596393ac0",
   "title": "Camday Maths Stage 4 · Unit 11: Fractions and Percentages",
   "pages": 10,
   "dir": "media/books/c4u11/",
   "ext": "webp",
-  "pdf": "media/books/c4u11.pdf?v=1bb37ef8af",
-  "v": "1bb37ef8af",
+  "pdf": "media/books/c4u11.pdf?v=0008c8701e",
+  "v": "0008c8701e",
   "secs": {
    "11.1": [
     2,
@@ -2457,7 +2550,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "fc5aa3e50b"
  },
  "c4u13": {
   "title": "Camday Maths Stage 4 · Unit 13: Addition and Subtraction",
@@ -2479,7 +2573,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "aefc2c1851"
  },
  "c4u14": {
   "title": "Camday Maths Stage 4 · Unit 14: Area and Perimeter",
@@ -2501,7 +2596,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "cea97bf63d"
  },
  "c4u15": {
   "title": "Camday Maths Stage 4 · Unit 15: Special Numbers",
@@ -2527,7 +2623,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "96bf4ad5bf"
  },
  "c4u16": {
   "title": "Camday Maths Stage 4 · Unit 16: Data Display and Interpretation",
@@ -2549,7 +2646,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "c3e950d5c2"
  },
  "c4u17": {
   "title": "Camday Maths Stage 4 · Unit 17: Multiplication and Division",
@@ -2571,7 +2669,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "c40d51d1ae"
  },
  "c4u18": {
   "title": "Camday Maths Stage 4 · Unit 18: Position, Direction and Movement",
@@ -2593,7 +2692,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "125e58f283"
  },
  "c3u01": {
   "title": "Camday Maths Stage 3 · Unit 1: Numbers to 1000",
@@ -2619,15 +2719,17 @@
     14,
     14
    ]
-  }
+  },
+  "read": "fd4ea9898d"
  },
  "c3u02": {
+  "read": "218d4ca2d9",
   "title": "Camday Maths Stage 3 · Unit 2: Addition, Subtraction and Money",
   "pages": 14,
   "dir": "media/books/c3u02/",
   "ext": "webp",
-  "pdf": "media/books/c3u02.pdf?v=31c945b5ac",
-  "v": "31c945b5ac",
+  "pdf": "media/books/c3u02.pdf?v=35c2792078",
+  "v": "35c2792078",
   "secs": {
    "2.1": [
     2,
@@ -2648,12 +2750,13 @@
   }
  },
  "c3u03": {
+  "read": "c5439ae48a",
   "title": "Camday Maths Stage 3 · Unit 3: Multiplication and Division",
   "pages": 14,
   "dir": "media/books/c3u03/",
   "ext": "webp",
-  "pdf": "media/books/c3u03.pdf?v=745f5da594",
-  "v": "745f5da594",
+  "pdf": "media/books/c3u03.pdf?v=460fd70c6f",
+  "v": "460fd70c6f",
   "secs": {
    "3.1": [
     2,
@@ -2693,15 +2796,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "64bad3cca0"
  },
  "c3u05": {
+  "read": "51b6303edb",
   "title": "Camday Maths Stage 3 · Unit 5: Measurement, Area and Perimeter",
   "pages": 14,
   "dir": "media/books/c3u05/",
   "ext": "webp",
-  "pdf": "media/books/c3u05.pdf?v=696c2a9a33",
-  "v": "696c2a9a33",
+  "pdf": "media/books/c3u05.pdf?v=87ae703618",
+  "v": "87ae703618",
   "secs": {
    "5.1": [
     2,
@@ -2741,15 +2846,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "be995634aa"
  },
  "c3u07": {
+  "read": "845b930f2f",
   "title": "Camday Maths Stage 3 · Unit 7: Statistics: Tally Charts and Frequency Tables",
   "pages": 10,
   "dir": "media/books/c3u07/",
   "ext": "webp",
-  "pdf": "media/books/c3u07.pdf?v=dd5d55b700",
-  "v": "dd5d55b700",
+  "pdf": "media/books/c3u07.pdf?v=856b750a4f",
+  "v": "856b750a4f",
   "secs": {
    "7.1": [
     2,
@@ -2785,7 +2892,8 @@
     10,
     10
    ]
-  }
+  },
+  "read": "a0331bcb14"
  },
  "c3u09": {
   "title": "Camday Maths Stage 3 · Unit 9: More Addition and Subtraction",
@@ -2811,7 +2919,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "f5557c1d4d"
  },
  "c3u10": {
   "title": "Camday Maths Stage 3 · Unit 10: More Multiplication and Division",
@@ -2837,7 +2946,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "0709ced27d"
  },
  "c3u11": {
   "title": "Camday Maths Stage 3 · Unit 11: More Fractions",
@@ -2863,7 +2973,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "8cc7f4ece8"
  },
  "c3u12": {
   "title": "Camday Maths Stage 3 · Unit 12: Measure",
@@ -2889,15 +3000,17 @@
     14,
     14
    ]
-  }
+  },
+  "read": "eb939a9973"
  },
  "c3u13": {
+  "read": "fa150ca789",
   "title": "Camday Maths Stage 3 · Unit 13: Time (2)",
   "pages": 10,
   "dir": "media/books/c3u13/",
   "ext": "webp",
-  "pdf": "media/books/c3u13.pdf?v=a0fd8a729e",
-  "v": "a0fd8a729e",
+  "pdf": "media/books/c3u13.pdf?v=30da4979ca",
+  "v": "30da4979ca",
   "secs": {
    "13.1": [
     2,
@@ -2933,15 +3046,17 @@
     10,
     10
    ]
-  }
+  },
+  "read": "b658ae01eb"
  },
  "c3u15": {
+  "read": "a5aa02e7d3",
   "title": "Camday Maths Stage 3 · Unit 15: Graphs",
-  "pages": 10,
+  "pages": 11,
   "dir": "media/books/c3u15/",
   "ext": "webp",
-  "pdf": "media/books/c3u15.pdf?v=274d1b0cb2",
-  "v": "274d1b0cb2",
+  "pdf": "media/books/c3u15.pdf?v=342221868b",
+  "v": "342221868b",
   "secs": {
    "15.1": [
     2,
@@ -2949,21 +3064,22 @@
    ],
    "15.2": [
     6,
-    9
+    10
    ],
    "answers": [
-    10,
-    10
+    11,
+    11
    ]
   }
  },
  "c3u16": {
+  "read": "540d0ee3d9",
   "title": "Camday Maths Stage 3 · Unit 16: Chance",
   "pages": 10,
   "dir": "media/books/c3u16/",
   "ext": "webp",
-  "pdf": "media/books/c3u16.pdf?v=6aec90e0fb",
-  "v": "6aec90e0fb",
+  "pdf": "media/books/c3u16.pdf?v=bad673b20c",
+  "v": "bad673b20c",
   "secs": {
    "16.1": [
     2,
@@ -2999,7 +3115,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "6ec077ceb9"
  },
  "s7u01": {
   "title": "Camday Science Stage 7 · Unit 1: Introducing Science",
