@@ -155,7 +155,7 @@
     const fcol = (h, links) => el('nav', { class: 'fcol', 'aria-label': h }, el('h3', {}, h), el('ul', {}, ...links.map(([l, href]) => el('li', {}, el('a', { href }, l)))));
     const foot = el('footer', { class: 'foot' }, el('div', { class: 'in' },
       el('div', { class: 'fcols footnav' },
-        fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF ? 'Free test' : 'Pricing', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
+        fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
         fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
         fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'))),
@@ -2213,47 +2213,46 @@
   const planPrice = (n, t) => (n <= 0 ? '–' : BANK() ? vnd(vndTerm(n, t)) : t === '12m' ? money(Math.round(priceNum(priceFor(n)) * termMul(t)), PRICE) : priceFor(n));
   const TERM_NAME = { '6m': '6 months · Basic', '12m': '1 year · with Tutor' };
   const planEnd = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d; };
-  const IN_PLAN = ['Every unit of the course: lesson videos that stop to ask questions', '“Read the lesson” notes and a printable lesson book (PDF) for every unit',
-    'Practice for every topic with instant feedback, hints and * Advanced questions', 'Unit experiments (Science) with a worksheet to print', 'Unit Tests marked by Camday, and end-of-stage / Checkpoint-style papers',
-    'Games, daily streak, progress report and a certificate'];
-  const IN_YEAR = ['Tutor Camday: ask the AI tutor about any lesson – it gives hints first, never just the answer', 'Speaking with the Tutor: a real conversation about each lesson, with feedback', `${OFF12}% off compared with two 6-month plans`];
+  const bold = t => el('span', { html: lpMd(t) });   // **important words** in bold
+  const IN_PLAN = ['**Lesson videos** for every unit that stop to ask questions', '**“Read the lesson” notes** and a printable **lesson book (PDF)** for every unit',
+    '**Practice** for every topic with instant feedback, hints and * Advanced questions', '**Unit experiments** (Science) with a worksheet to print', '**Unit Tests** marked by Camday, and end-of-stage / **Checkpoint-style papers**',
+    'Games, daily streak, **progress report** and a **certificate**'];
+  const IN_YEAR = ['**Tutor Camday**: ask the AI tutor about any lesson – it gives hints first, never just the answer', '**Speaking with the Tutor**: a real conversation about each lesson, with feedback', `**${OFF12}% off** compared with two 6-month plans`];
   // the two plans side by side; onPick(term) after a choice. n = number of subjects priced (1 when nothing is chosen yet)
   function termPicker(n, onPick) {
     const box = el('div', { class: 'termpick', role: 'radiogroup', 'aria-label': 'Plan length', id: 'termPick' });
     const card = (t, tag, pts) => el('button', { type: 'button', class: 'termcard' + (TERM() === t ? ' on' : ''), role: 'radio', 'aria-checked': String(TERM() === t), 'data-term': t,
         onclick: () => { UI.term = t; onPick(t); } },
       tag ? el('span', { class: 'tag adv' }, tag) : null, el('b', { class: 'termname' }, TERM_NAME[t]), el('span', { class: 'termprice' }, planPrice(Math.max(1, n), t), el('small', {}, BANK() ? ' + VAT' : '')),
-      el('ul', {}, ...pts.map(x => el('li', {}, x))));
-    box.append(card('6m', '', ['Everything in the course for 6 months', 'No Tutor chat, no speaking with the Tutor']),
-      card('12m', `Save ${OFF12}%`, ['Everything in the course for 12 months', 'Tutor Camday chat', 'Speaking with the Tutor']));
+      el('ul', {}, ...pts.map(x => el('li', {}, bold(x)))));
+    box.append(card('6m', '', ['Everything in the course for **6 months**', 'No Tutor chat, no speaking with the Tutor']),
+      card('12m', `Save ${OFF12}%`, ['Everything in the course for **12 months**', '**Tutor Camday** chat', '**Speaking** with the Tutor']));
     return box;
   }
   // everything a family gets, listed before they pay
   const planSummary = (keys, t) => el('div', { class: 'plansum', id: 'planSum' },
-    el('div', { class: 'ordrow' }, el('span', {}, 'Gói học / Plan'), el('b', { id: 'sumTerm' }, TERM_NAME[t])),
-    el('div', { class: 'ordrow' }, el('span', {}, 'Khoá học / Courses'), el('b', {}, keys.map(k => `${SUBJ_NAME(k)} Stage ${Core.levelOf(k)}`).join(', '))),
-    el('div', { class: 'ordrow' }, el('span', {}, 'Học đến hết ngày / Open until'), el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString('vi-VN'))),
-    el('b', {}, 'Bao gồm / Included'), el('ul', { class: 'sumlist' }, ...IN_PLAN.map(x => el('li', {}, x)),
-      ...IN_YEAR.slice(0, 2).map(x => el('li', { class: t === '12m' ? 'yr' : 'no' }, x + (t === '12m' ? '' : ' – not in this plan (1-year plan only)')))));
+    el('p', { class: 'paylead' }, 'The ', el('b', { id: 'sumTerm' }, TERM_NAME[t]), ' plan for ', el('b', {}, keys.map(k => `${SUBJ_NAME(k)} Stage ${Core.levelOf(k)}`).join(', ')),
+      ' – open until ', el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString('vi-VN')), '. One payment, no automatic renewal.'),
+    el('small', { class: 'eyebrow' }, 'INCLUDED'), el('ul', { class: 'sumlist' }, ...IN_PLAN.map(x => el('li', {}, bold(x))),
+      ...IN_YEAR.slice(0, 2).map(x => el('li', { class: t === '12m' ? 'yr' : 'no' }, bold(x + (t === '12m' ? '' : ' – not in this plan (1-year plan only)'))))));
   const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, VQR.bank && VQR.account ? 'Thanh toán bằng chuyển khoản ngân hàng bên dưới. / Pay by bank transfer below.'
     : el('span', {}, 'Online payment opens soon. To enrol now, write to ', el('a', { href: 'mailto:' + ((window.ATOMIC_CONFIG || {}).supportEmail || '') }, (window.ATOMIC_CONFIG || {}).supportEmail || 'us'), '.'));
   function vietqrCard(keys, t = TERM()) {
     if (!VQR.bank || !VQR.account || isGuest() || !keys.length) return el('div', {});
     const base = vndTerm(keys.length, t), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}${t === '12m' ? ' 12M' : ''}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
-    const card = el('section', { class: 'card narrow', id: 'vietqr' }, el('h2', {}, 'Chuyển khoản ngân hàng (VietQR)'),
-      el('p', {}, `Quét mã bằng ứng dụng ngân hàng. Số tiền (đã gồm thuế) và nội dung đã điền sẵn: `, el('b', {}, vnd(amount)), '.'),
-      planSummary(keys, t),
-      el('div', { class: 'ordrow' }, el('span', {}, `Học phí (${t === '12m' ? '1 năm, đã giảm ' + OFF12 + '%' : '6 tháng'})`), el('b', { id: 'vqrBase' }, vnd(base))),
-      tax ? el('div', { class: 'ordrow' }, el('span', {}, `Thuế VAT ${vat}%`), el('b', { id: 'vqrTax' }, vnd(tax))) : '',
-      el('div', { class: 'ordrow tot' }, el('span', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
-      el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 300, style: 'display:block;max-width:100%;margin:8px auto' }),
-      el('div', { class: 'ordrow' }, el('span', {}, 'Ngân hàng / Số tài khoản'), el('b', {}, `${VQR.bank} · ${VQR.account}`)), VQR.name ? el('div', { class: 'ordrow' }, el('span', {}, 'Chủ tài khoản'), el('b', {}, VQR.name)) : '',
-      el('div', { class: 'ordrow' }, el('span', {}, 'Nội dung chuyển khoản'), el('b', { id: 'vqrNote' }, note)),
-      el('p', { class: 'muted' }, 'Sau khi chuyển khoản, bấm nút bên dưới. Camday mở khoá học trong vòng 24 giờ (thường vài giờ) và báo cho bạn.'), e,
+    const card = el('section', { class: 'card paycard', id: 'vietqr' }, el('h2', {}, 'Thanh toán chuyển khoản'),
+      el('div', { class: 'payinfo' }, planSummary(keys, t)),
+      el('div', { class: 'paybox' },
+      el('div', { class: 'paytotal' }, el('small', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
+      el('p', { class: 'paysub' }, `Học phí ${t === '12m' ? '1 năm (đã giảm ' + OFF12 + '%)' : '6 tháng'} `, el('b', { id: 'vqrBase' }, vnd(base)), ...(tax ? [` + VAT ${vat}% `, el('b', { id: 'vqrTax' }, vnd(tax))] : [])),
+      el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 260 }),
+      el('p', { class: 'paysub' }, 'Quét mã bằng ứng dụng ngân hàng – số tiền và nội dung đã điền sẵn. Hoặc chuyển đến ', el('b', {}, `${VQR.bank} ${VQR.account}`), VQR.name ? ' (' : '', VQR.name ? el('b', {}, VQR.name) : '', VQR.name ? ')' : '',
+        ' với nội dung ', el('b', { id: 'vqrNote' }, note), '.'),
+      el('p', { class: 'paysub' }, 'Sau khi chuyển khoản, bấm nút bên dưới. Camday mở khoá học trong vòng ', el('b', {}, '24 giờ'), ' (thường vài giờ) và báo cho bạn.'), e,
       el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
         try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
-        catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok);
+        catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok));
     // already reported and waiting for the admin: say so instead of asking again
     Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;
       const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; }).catch(() => { });
@@ -2270,8 +2269,7 @@
     const msg = errBox();
     const cp = planPrice(1, TERM());
     m.append(el('section', { class: 'card narrow', id: 'checkout' }, el('h2', {}, 'Order summary'), termPicker(1, () => render()),
-      el('div', { class: 'ordrow' }, el('span', {}, `Cambridge ${Core.levelName(g)} ${Core.subjectOf(g)} · Cambridge ${Core.stageName(g)} (Camday course)`), el('b', { id: 'coPrice' }, cp)),
-      el('div', { class: 'ordrow' }, el('span', {}, 'Learner'), el('b', {}, st.name)),
+      el('p', { class: 'paylead' }, el('b', {}, `Cambridge ${Core.stageName(g)}`), ' for ', el('b', {}, st.name), ' – ', el('b', { id: 'coPrice' }, cp), BANK() ? ' + VAT' : '', '.'),
       BANK() ? null : planSummary([g], TERM()),
       el('p', { class: 'muted' }, 'One payment for 6 months or 1 year – no automatic renewal.'),
       PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
@@ -3267,7 +3265,9 @@
       card.innerHTML = '';
       card.append(el('div', { class: 'lp-bar' }, el('span', { class: 'lp-dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, `Cambridge ${lpSubj(g)} Stage ${g % 10 || 10} · Unit ${u.n}: ${u.t} · ${s.id} ${s.title}`), el('span', { class: 'lp-count' }, 'Free preview')),
         el('div', { class: 'lp-body' }, nav2, panel2));
-      const steps = [['watch', 'Watch', 'The lesson for this topic'], ['practice', 'Practice', 'Questions with instant feedback'], ['test', 'Test', 'Unit Tests – with an account', true], ['progress', 'Progress', 'Your progress – with an account', true]];
+      const xps = g < 10 && window.CamExp ? idx.units.map(x => ({ n: x.n, m: CamExp.get(x.id) })).filter(x => x.m && x.m.file).slice(0, 4) : [];   // Science: the first unit experiments, guide videos free to watch
+      const steps = [['watch', 'Watch', 'The lesson for this topic'], ['practice', 'Practice', 'Questions with instant feedback'], ...(xps.length ? [['xp', 'Experiment', 'A hands-on experiment in every unit']] : []), ['test', 'Test', 'Unit Tests – with an account', true], ['progress', 'Progress', 'Your progress – with an account', true]];
+      if (D2.step === 'xp' && !xps.length) D2.step = 'watch';
       const draw2 = () => {
         nav2.innerHTML = ''; panel2.innerHTML = '';
         steps.forEach(([k, t, dsc, lock], i) => { const cur = D2.step === k; nav2.append(el('button', { type: 'button', class: 'lp-step' + (cur ? ' cur' : '') + (lock ? ' locked' : ''), 'aria-current': cur ? 'step' : null, 'data-step': k, onclick: () => { D2.step = k; draw2(); } },
@@ -3288,6 +3288,14 @@
             const chk = () => { let ok = false; try { ok = D2.ans[q.id] != null && !!QE.grade(q, D2.ans[q.id]).ok; } catch (x) { } D2.chk[q.id] = ok; fb.innerHTML = ''; fb.append(el('div', { class: 'lp-fbbox ' + (ok ? 'ok' : 'bad') }, ok ? 'Correct! ' : 'Not quite. ', q.reason && ok ? q.reason : ok ? '' : 'Look again and try once more.')); };
             box.append(el('div', { class: 'card lp-q lp-qopen' }, el('b', { class: 'lp-qp' }, `${i + 1}. ${q.prompt}`), host2, el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn small primary', onclick: chk }, 'Check')), fb)); });
           box.append(el('button', { type: 'button', class: 'btn gold', style: 'align-self:flex-end', onclick: () => openPreview(g, u.n) }, 'Practise more in the lesson ', el('span', { class: 'arr' }, '→')));
+        } else if (D2.step === 'xp') {
+          const cur = xps[D2.xp || 0] || xps[0], f = x => `media/xp/${x.m.file}-guide`;
+          panel2.append(el('div', { class: 'lp-watch', id: 'cdXp' },
+            el('div', { class: 'lp-screen' }, el('video', { src: f(cur) + '.mp4', poster: f(cur) + '.jpg', controls: true, playsinline: true, preload: 'none', class: 'lp-video', 'aria-label': `Experiment guide video: ${cur.m.title}` })),
+            el('p', { style: 'margin:0' }, el('b', {}, `Unit ${cur.n} experiment: ${cur.m.title}. `), 'Every Science unit ends with an experiment on screen: predict, set up a fair test, measure and write a conclusion – with a worksheet to print. Passing it opens the Unit Test.'),
+            el('div', { class: 'lp-xps' }, ...xps.map((x, i) => el('button', { type: 'button', class: 'lp-xp' + (x === cur ? ' on' : ''), 'aria-pressed': String(x === cur), onclick: () => { D2.xp = i; draw2(); } },
+              el('img', { src: f(x) + '.jpg', alt: '', loading: 'lazy' }), el('span', {}, `Unit ${x.n}: ${x.m.title}`)))),
+            el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'The guide videos are free to watch. The experiments open with a plan.'), el('a', { class: 'btn gold', href: '#signup' }, 'Sign up to do the experiments'))));
         } else panel2.append(el('div', { class: 'lp-center lp-locked' }, el('span', { class: 'lp-lockic', 'aria-hidden': 'true' }, '🔒'), el('h3', {}, D2.step === 'test' ? 'Unit Tests open with an account' : 'Progress is saved in your account'),
           el('p', { class: 'muted' }, 'Create an account and choose a plan to open every lesson, the Unit Tests, the exam papers and your progress page.'),
           el('div', { class: 'btnrow', style: 'justify-content:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Sign up'), el('a', { class: 'btn ghost', href: '#signin' }, 'Log in'))));
@@ -3395,8 +3403,7 @@
       el('div', { class: 'lp-hgrid' }, step(1, 'b', 'Try it straight away', 'Choose a subject and stage above and open its first topic – no account needed. Watch and practice; your progress is kept on this device.'),
         step(2, 'g', 'Create an account and choose a plan', 'Your name and email, your stage and subjects. A short placement quiz helps you pick the right stage. A parent’s email is optional.'),
         step(3, 'gr', 'Learn, keep your streak, pass the test', 'Lessons, practice and a Unit Test for every topic. Learn a little every day to grow your streak.')),
-      el('div', { style: 'text-align:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Create a free account'))));
-    m.append(lpPlans());
+      el('div', { style: 'text-align:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Create a free account'), el('a', { class: 'lp-prices', id: 'lpPrices', href: '#pricing' }, 'See prices ', el('span', { class: 'arr' }, '→')))));
     m.append(faq());
   }
   // what a family gets in every course – the detail parents ask for before paying
@@ -3414,12 +3421,6 @@
         box('clipboard', 'Exam papers', 'End-of-stage and Checkpoint-style papers with a timer, so exam day is not the first time.'),
         box('target', 'Placement quiz', 'A short quiz at sign-up shows which units of the stage before are not secure yet.'),
         box('speech', 'Tutor Camday and speaking', 'In the 1-year plan: an AI tutor that gives hints for any lesson, and a spoken conversation about each lesson.')));
-  }
-  function lpPlans() {
-    const card = (t, name, pts, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : '') }, hl ? el('span', { class: 'tag adv' }, `Save ${OFF12}%`) : null, el('h3', {}, name), el('div', { class: 'price' }, planPrice(1, t), el('small', { class: 'muted', style: 'font-size:14px' }, ' / subject')),
-      el('ul', {}, ...pts.map(x => el('li', {}, x))), el('a', { class: 'btn ' + (hl ? 'gold' : 'primary'), href: '#pricing', onclick: () => { UI.term = t; } }, 'See the plan'));
-    return el('section', { class: 'lp-hows', id: 'lpPlans' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'PLANS'), el('h2', { style: 'margin:6px 0 0' }, '6 months or 1 year')),
-      el('div', { class: 'plans' }, card('6m', '6 months · Basic', ['Everything in the course', 'One, two or all three subjects']), card('12m', '1 year · with Tutor', ['Everything in the course', 'Tutor Camday chat', 'Speaking with the Tutor'], true)));
   }
   function faq() {
     const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
@@ -3734,7 +3735,7 @@
   function viewPricing() {
     const m = $main(); const me = Core.S.me;
     const plan = (id, name, price, sub, pts, cta, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : ''), id }, hl ? el('span', { class: 'tag adv' }, `Best value · save ${OFF12}%`) : null, el('h3', {}, name),
-      el('div', { class: 'price' }, price), sub ? el('small', { class: 'muted' }, sub) : null, el('ul', {}, ...pts.map(p => el('li', {}, p))), cta);
+      el('div', { class: 'price' }, price), sub ? el('small', { class: 'muted' }, sub) : null, el('ul', {}, ...pts.map(p => el('li', {}, bold(p)))), cta);
     const cta = (t, cls, term) => el('a', { class: 'btn ' + cls, href: me ? '#plans' : '#signup', onclick: () => { if (term) UI.term = term; } }, t);
     const per = t => `One subject ${planPrice(1, t)} · two ${planPrice(2, t)} · all three ${planPrice(3, t)}`;
     m.append(el('div', { style: 'text-align:center' }, el('span', { class: 'eyebrow' }, 'PLANS'), el('h1', { style: 'margin:4px 0' }, 'Two plans. One payment.'),
