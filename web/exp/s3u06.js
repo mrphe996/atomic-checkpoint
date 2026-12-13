@@ -20,7 +20,7 @@
     ],
     build(el, api) {
       const { S } = api;
-      const moon = lit => () => S('g', {}, S('circle', { r: 20, fill: '#2F3B57' }), lit ? S('path', { d: lit, fill: '#F4F1E8' }) : S('g', {}));
+      const moon = lit => () => S('g', {}, S('circle', { r: 20, fill: lit === 'full' ? '#F4F1E8' : '#2F3B57' }), lit && lit !== 'full' ? S('path', { d: lit, fill: '#F4F1E8' }) : S('g', {}));
       const arrows = g => [0, 1, 2].forEach(i => g.append(S('path', { d: `M${245 + i * 200} 200h30m-10 -8l10 8l-10 8`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 })));
       const L = CamExp.kit.sortLab(el, api, 'Numbered boxes for size and Moon phases, and boxes for orbits', [
         { mid: 'size', msg: 'The Sun is so big that about a million Earths could fit inside it.', title: 'Smallest to biggest', r: 30,
@@ -31,7 +31,7 @@
           items: [{ n: 'Earth', bin: 's', col: '#5AA7E0' }, { n: 'Moon', bin: 'e', col: '#E6ECF4' }], why: t => t.n === 'Moon' ? 'The Moon goes around the Earth.' : 'The Earth goes around the Sun.' },
         { mid: 'phases', msg: 'New moon, crescent, half moon, full moon – then back again.', title: 'The Moon through the month', r: 32, draw: arrows,
           bins: ['new', 'crescent', 'half', 'full'].map((id, i) => ({ id, label: String(i + 1), x: 90 + i * 200, y: 110, w: 150, h: 180, one: true })),
-          items: [{ n: 'half moon', bin: 'half', col: '#1B2433', draw: moon('M0 -20a20 20 0 0 1 0 40z') }, { n: 'full moon', bin: 'full', col: '#1B2433', draw: moon('M0 -20a20 20 0 1 1 0 40a20 20 0 1 1 0 -40z') }, { n: 'new moon', bin: 'new', col: '#1B2433', draw: moon('') }, { n: 'crescent', bin: 'crescent', col: '#1B2433', draw: moon('M0 -20a20 20 0 0 1 0 40a12 20 0 0 0 0 -40z') }],
+          items: [{ n: 'half moon', bin: 'half', col: '#1B2433', draw: moon('M0 -20a20 20 0 0 1 0 40z') }, { n: 'full moon', bin: 'full', col: '#1B2433', draw: moon('full') }, { n: 'new moon', bin: 'new', col: '#1B2433', draw: moon('') }, { n: 'crescent', bin: 'crescent', col: '#1B2433', draw: moon('M0 -20a20 20 0 0 1 0 40a12 20 0 0 0 0 -40z') }],
           why: () => 'Start with the new moon, when we cannot see the Moon at all.' }
       ], LINES);
       return { hint: L.hint, demo: L.demo, auto: L.auto, report: () => ['The Sun is much bigger than the Earth, and the Earth is bigger than the Moon.', 'The Moon orbits the Earth; the Earth orbits the Sun.', 'The Moon seems to change shape through the month.'] };
