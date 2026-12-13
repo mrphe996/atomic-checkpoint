@@ -45,7 +45,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margi
 ul.sum { margin: 2px 0 2px 18px; padding: 0; }
 .ex h2 { break-after: avoid; font-size: 15pt; border-bottom: 3px solid #222; margin: 16px 0 6px; padding-bottom: 2px; }
 .qq { break-inside: avoid; margin: 8px 0; display: grid; grid-template-columns: 22px 1fr; gap: 4px; } .qq .n { font-weight: 800; }
-.wl { border-bottom: 1px dotted #888; height: 9mm; } .wt { width: 100%; margin-top: 6px; } .wt td { height: 10mm; } .cap { font-size: 9pt; color: #555; text-align: center; margin: 2px 0 8px; }
+.qq li .fig svg { max-height: 36mm; width: auto; } .wl { border-bottom: 1px dotted #888; height: 9mm; } .wt { width: 100%; margin-top: 6px; } .wt td { height: 10mm; } .cap { font-size: 9pt; color: #555; text-align: center; margin: 2px 0 8px; }
 .qq ol { list-style: lower-alpha; margin: 3px 0 0 16px; padding: 0; } .qq li { margin: 2px 0; }
 .think { border: 2px dashed #222; border-radius: 8px; padding: 6px 8px; } .think .tag { font-weight: 800; font-size: 8.5pt; letter-spacing: .06em; background: #FFE555; padding: 1px 6px; border-radius: 4px; }
 .tip { background: #F4F4F4; border-left: 4px solid #222; padding: 3px 8px; font-size: 9.5pt; margin-top: 4px; }
@@ -126,7 +126,7 @@ def section(stage, unit, s, d):
     body = "".join(block(x, tries) for x in s.get("lesson") or s.get("read") or [])
     qs = []
     for i, e in enumerate(b["exercise"], 1):
-        parts = "".join(f"<li>{md(p['t'])}</li>" for p in e["parts"])
+        parts = "".join(f"<li>{md(p['t'])}{fig(p['fig']) if p.get('fig') else ''}</li>" for p in e["parts"])
         q = f"{md(e['q'])}{fig(e['fig']) if e.get('fig') else ''}{table(e['table']) if e.get('table') else ''}{'<ol>' + parts + '</ol>' if parts else ''}{'<div class=tip><b>Hint</b> ' + md(e['tip']) + '</div>' if e.get('tip') else ''}"
         if e.get("think"): q = f"<div class='think'><span class='tag'>REASON IT OUT</span><br>{q}</div>"
         qs.append(f"<div class='qq'><span class='n'>{i}</span><div>{q}</div></div>")
@@ -299,7 +299,7 @@ def build(stage, units, sci=False, esl=False):
                 im.save(os.path.join(img_dir, f"p{i:04d}.webp"), "WEBP", quality=90)
             import hashlib
             ver = hashlib.sha1(open(pdf_out, "rb").read()).hexdigest()[:10]
-            rh = hashlib.sha1(json.dumps([x.get("read") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]   # what the Read blocks were when printed (tests/check_sci_books.py)
+            rh = hashlib.sha1(json.dumps([x.get("read") or x.get("lesson") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]   # what the Read blocks were when printed (tests/check_sci_books.py)
             idx[key] = {"read": rh, "title": title, "pages": len(pngs), "dir": f"media/books/{key}/", "ext": "webp", "pdf": f"media/books/{key}.pdf?v={ver}", "v": ver,
                         "secs": {k: list(v) for k, v in pages.items() if k not in ("cover",)}}
             for s in secs:
