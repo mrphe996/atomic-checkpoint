@@ -5,7 +5,8 @@
                                            Unit Test papers WITHOUT keys
      → server/private/<unit>.tests.json   test papers WITH keys (read only by api/submit-test.js)
    Also validates the Camday content rules; exits 1 on any error.
-   Usage: node tools/build-content.mjs [--check]                                   */
+   Refuses to overwrite a web/content file if that would drop fields it has (see the data-loss guard); --force overrides.
+   Usage: node tools/build-content.mjs [--check] [--force]                                   */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -203,6 +204,15 @@ export function build(file, { check = false } = {}) {
     if (fs.existsSync(cm)) { const maps = JSON.parse(fs.readFileSync(cm, 'utf8')); if (maps[un]) { const secIds = c.sections.map(x => x.id); maps[un].nodes.forEach(nd => { if (!secIds.includes(nd.s)) throw new Error(`${name}: concept map node ${nd.id} points to missing section ${nd.s}`); }); pub.cmap = maps[un]; } }
     if (!pub.cmap && c.mindmap) pub.cmap = autoMap(c);
     pub.est = estimate(c);
+    // data-loss guard: many tools write web/content directly (Read the lesson, PDF pages, videos), so content/src can be behind.
+    // Refuse to drop fields the live file has, unless --force.
+    const live = path.join(ROOT, 'web/content', name + '.json');
+    if (fs.existsSync(live) && !process.argv.includes('--force')) {
+      const old = JSON.parse(fs.readFileSync(live, 'utf8')), lost = new Set();
+      Object.keys(old.unit || {}).forEach(k => { if (pub.unit[k] === undefined) lost.add('unit.' + k); });
+      (old.sections || []).forEach(o => { const n = (pub.sections || []).find(x => x.id === o.id); if (!n) lost.add('section ' + o.id); else Object.keys(o).forEach(k => { if (n[k] === undefined) lost.add(k); }); });
+      if (lost.size) { errs.push(`would remove live fields from web/content/${name}.json: ${[...lost].slice(0, 8).join(', ')} – update content/src first, or run with --force`); return { name, errs, warn }; }
+    }
     fs.mkdirSync(path.join(ROOT, 'web/content'), { recursive: true });
     fs.mkdirSync(path.join(ROOT, 'server/private'), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'web/content', name + '.json'), JSON.stringify(pub));
@@ -230,7 +240,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     r.errs.forEach(e => console.log('  ERROR ' + e)); r.warn.slice(0, 20).forEach(w => console.log('  warn  ' + w));
     bad += r.errs.length;
   }
-  if (!check) writeIndex();
+  if (!check && !bad) writeIndex();   // no index rewrite while any unit was refused
   process.exit(bad ? 1 : 0);
 }
 
