@@ -2840,6 +2840,9 @@ body.exam-mode .tddock{display:none}
 /* home page: a quiet link to the prices; the experiments of a Science course in the demo */
 .lp-prices{display:block;margin-top:12px;font-size:14px;color:var(--t-575757,#575757);text-decoration:underline;text-underline-offset:3px}.lp-prices:hover{color:var(--t-222222,#222222)}
 .card.narrow#checkout{max-width:900px}
+/* language of the public pages (visitors): a quiet picker in the header */
+.langpick{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--l-CACACA,#CACACA);border-radius:6px;background:transparent;color:inherit;cursor:pointer;max-width:110px}
+.langpick:focus-visible{outline:3px solid var(--l-575757,#575757);outline-offset:2px}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
