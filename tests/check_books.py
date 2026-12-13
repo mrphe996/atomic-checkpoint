@@ -1,4 +1,4 @@
-"""Lesson PDFs match what the app shows: Science 7–9 ("Read the lesson") and Maths 3–9 (lesson notes; give 13–19),
+"""Lesson PDFs match what the app shows: Science 3–9 ("Read the lesson") and Maths 3–9 (lesson notes; give 13–19),
 English 6–9 (revision notes from the lesson video plan; give 26–29).
 For every lesson: each Read block title is printed on that lesson's PDF pages, every video still the app shows exists,
 every other figure can be drawn, the PDF was printed from the current Read blocks,
@@ -7,7 +7,7 @@ import glob, hashlib, json, os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.path.join(ROOT, "web")
 norm = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\*\*", "", t).lower())
-stages = [int(a) for a in sys.argv[1:]] or [7, 8, 9] + list(range(13, 20)) + [26, 27, 28, 29]; figs, bad, n = [], [], 0
+stages = [int(a) for a in sys.argv[1:]] or [3, 4, 5, 6, 7, 8, 9] + list(range(13, 20)) + [26, 27, 28, 29]; figs, bad, n = [], [], 0
 for st in stages:
     for u in range(1, 19):
         f = os.path.join(WEB, "content", f"stage{st}-unit{u:02d}.json")
@@ -48,6 +48,7 @@ for k, v in MXF.items():   # Maths paper exercise pictures (tools/maths_ex_figs.
     if int(k.split(":")[0]) + 10 in stages and int(k.split(":")[0]) <= 9: figs += [(f"Maths exercise {k}", g) for g in ([v["fig"]] if "fig" in v else list(v["parts"].values()))]
 for st in [x for x in stages if x <= 9]:   # every unit with an experiment prints it, with its bench picture, before the answers
     for u in range(1, 15):
+        if not os.path.exists(os.path.join(WEB, "content", f"stage{st}-unit{u:02d}.json")): continue
         key = f"s{st}u{u:02d}"; ix = json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {})
         if key in XP and "experiment" not in ix.get("secs", {}): bad.append(f"{key}: unit experiment '{XP[key]['title']}' not in the PDF")
         secs = [x for x in json.load(open(os.path.join(WEB, "content", f"stage{st}-unit{u:02d}.json")))["sections"] if x.get("pdf")]
