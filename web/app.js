@@ -3265,7 +3265,7 @@
       card.innerHTML = '';
       card.append(el('div', { class: 'lp-bar' }, el('span', { class: 'lp-dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, `Cambridge ${lpSubj(g)} Stage ${g % 10 || 10} · Unit ${u.n}: ${u.t} · ${s.id} ${s.title}`), el('span', { class: 'lp-count' }, 'Free preview')),
         el('div', { class: 'lp-body' }, nav2, panel2));
-      const xps = g < 10 && window.CamExp ? idx.units.map(x => ({ n: x.n, m: CamExp.get(x.id) })).filter(x => x.m && x.m.file).slice(0, 4) : [];   // Science: the first unit experiments, guide videos free to watch
+      const xps = g < 10 && window.CamExp ? idx.units.map(x => ({ n: x.n, m: CamExp.get(x.id) })).filter(x => x.m && x.m.file).slice(0, 1) : [];   // Science: the first unit experiment, its guide video free to watch
       const steps = [['watch', 'Watch', 'The lesson for this topic'], ['practice', 'Practice', 'Questions with instant feedback'], ...(xps.length ? [['xp', 'Experiment', 'A hands-on experiment in every unit']] : []), ['test', 'Test', 'Unit Tests – with an account', true], ['progress', 'Progress', 'Your progress – with an account', true]];
       if (D2.step === 'xp' && !xps.length) D2.step = 'watch';
       const draw2 = () => {
@@ -3289,13 +3289,11 @@
             box.append(el('div', { class: 'card lp-q lp-qopen' }, el('b', { class: 'lp-qp' }, `${i + 1}. ${q.prompt}`), host2, el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn small primary', onclick: chk }, 'Check')), fb)); });
           box.append(el('button', { type: 'button', class: 'btn gold', style: 'align-self:flex-end', onclick: () => openPreview(g, u.n) }, 'Practise more in the lesson ', el('span', { class: 'arr' }, '→')));
         } else if (D2.step === 'xp') {
-          const cur = xps[D2.xp || 0] || xps[0], f = x => `media/xp/${x.m.file}-guide`;
+          const cur = xps[0], f = x => `media/xp/${x.m.file}-guide`;
           panel2.append(el('div', { class: 'lp-watch', id: 'cdXp' },
             el('div', { class: 'lp-screen' }, el('video', { src: f(cur) + '.mp4', poster: f(cur) + '.jpg', controls: true, playsinline: true, preload: 'none', class: 'lp-video', 'aria-label': `Experiment guide video: ${cur.m.title}` })),
             el('p', { style: 'margin:0' }, el('b', {}, `Unit ${cur.n} experiment: ${cur.m.title}. `), 'Every Science unit ends with an experiment on screen: predict, set up a fair test, measure and write a conclusion – with a worksheet to print. Passing it opens the Unit Test.'),
-            el('div', { class: 'lp-xps' }, ...xps.map((x, i) => el('button', { type: 'button', class: 'lp-xp' + (x === cur ? ' on' : ''), 'aria-pressed': String(x === cur), onclick: () => { D2.xp = i; draw2(); } },
-              el('img', { src: f(x) + '.jpg', alt: '', loading: 'lazy' }), el('span', {}, `Unit ${x.n}: ${x.m.title}`)))),
-            el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'The guide videos are free to watch. The experiments open with a plan.'), el('a', { class: 'btn gold', href: '#signup' }, 'Sign up to do the experiments'))));
+            el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This guide video is free to watch. The experiments open with a plan.'), el('a', { class: 'btn gold', href: '#signup' }, 'Sign up to do the experiments'))));
         } else panel2.append(el('div', { class: 'lp-center lp-locked' }, el('span', { class: 'lp-lockic', 'aria-hidden': 'true' }, '🔒'), el('h3', {}, D2.step === 'test' ? 'Unit Tests open with an account' : 'Progress is saved in your account'),
           el('p', { class: 'muted' }, 'Create an account and choose a plan to open every lesson, the Unit Tests, the exam papers and your progress page.'),
           el('div', { class: 'btnrow', style: 'justify-content:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Sign up'), el('a', { class: 'btn ghost', href: '#signin' }, 'Log in'))));
