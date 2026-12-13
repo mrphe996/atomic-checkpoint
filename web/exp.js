@@ -290,6 +290,20 @@
     async function put(t, hand) { const b = binOf(t), to = spot(b); if (hand) await hand([t.it.x, t.it.y], to); t.it.place(...to); if (!(await b.t.take(t.it))) t.it.back(); await api.wait(180); }
     return { next, put, hint(say) { const t = next(); return t && { from: [t.it.x, t.it.y], to: spot(binOf(t)), say: say ? say(t, binOf(t)) : `Drag the ${t.n} to ${binOf(t).label || 'its place'}.` }; }, async all(hand) { let i = 0; for (const t of o.items) if (!t.done) await put(t, i++ ? null : hand); } };
   }
+  // A lab of sorting panels shown one after another. panels: [{ title, draw(g), ...sorter options }]; lines: [intro, one line per panel].
+  function sortLab(el, api, aria, panels, lines) {
+    const svg = S('svg', { viewBox: '0 0 960 600', class: 'xp-svg', role: 'application', 'aria-label': aria }); el.append(svg);
+    svg.append(S('rect', { x: 0, y: 0, width: 960, height: 600, fill: '#F4F8FD' }));
+    const K = dragKit(svg, api), P = panels.map((_, i) => { const g = S('g', i ? { style: 'display:none' } : {}); svg.append(g); return g; });
+    const row = n => Array.from({ length: n }, (_, i) => [480 - (n - 1) * 72 + i * 144, 510]);
+    const so = panels.map((p, i) => { if (p.title) P[i].append(S('text', { x: 480, y: 46, 'text-anchor': 'middle', class: 'xp-lbl' }, p.title)); if (p.draw) p.draw(P[i]);
+      return sorter(svg, api, K, Object.assign({ homes: row(p.items.length) }, p, { g: P[i], after: () => { if (p.after) p.after(); if (P[i + 1]) setTimeout(() => P.forEach((g, k) => g.style.display = k === i + 1 ? '' : 'none'), 1300); } })); });
+    const by = mid => so[panels.findIndex(p => p.mid === mid)];
+    return { svg, K, P, so, hint: mid => by(mid).hint(),
+      async demo(a) { let k = 0; const cue = window.__xpCue || ((i, ms) => api.wait(ms)); const say = t => { a.say(t); if (window.__xpMark) window.__xpMark(k); k++; };
+        say(lines[0]); await cue(0, 2400); for (const [i, s] of so.entries()) { say(lines[i + 1]); await s.all(a.hand); await cue(i + 1, 1600); } },
+      async auto() { for (const s of so) { await s.all(); await api.wait(1500); } } };
+  }
   function clockFace(svg, x, y) {
     const add = n => (svg.append(n), n);
     add(S('rect', { x, y, width: 120, height: 52, rx: 10, fill: '#1B2433' })); const t = add(S('text', { x: x + 60, y: y + 36, 'text-anchor': 'middle', class: 'xp-clock' }, '0.0 s'));
@@ -363,5 +377,5 @@
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
     const sc = document.createElement('script');
     sc.src = (EXP_BASE || '') + 'exp/' + META[id].file + '.js?v=' + (window.CAMDAY_BUILD || ''); sc.onload = () => res(REG[id] || null); sc.onerror = () => { delete loading[id]; rej(new Error('experiment did not load')); }; document.head.append(sc); }));
-  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter } };
+  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter, sortLab } };
 })();
