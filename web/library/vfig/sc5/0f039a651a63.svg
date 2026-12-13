@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 400 380" role="img" aria-label="Picture from the lesson video"><path d="M240 390 L240 300" stroke="#3E9E4A" stroke-width="12" />
+      <g><path d="M240 300 C200 300 180 280 176 262 C210 270 228 282 240 296 Z M240 300 C280 300 300 280 304 262 C270 270 252 282 240 296 Z" fill="#5BBF63" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <g><path d="M210 284 C200 230 186 190 176 160 M270 284 C280 230 294 190 304 160" fill="none" stroke="#C9A227" stroke-width="5" />
+         <ellipse cx="174" cy="152" rx="14" ry="9" fill="#FFC928" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="306" cy="152" rx="14" ry="9" fill="#FFC928" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <g><g><ellipse cx="240" cy="262" rx="30" ry="26" fill="#9CCC65" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><g><circle cx="230" cy="262" r="6" fill="#fff" stroke="#1B2433" stroke-width="2" /><circle cx="250" cy="262" r="6" fill="#fff" stroke="#1B2433" stroke-width="2" /></g></g>
+         <path d="M240 236 L240 150" stroke="#9CCC65" stroke-width="10" /><g><ellipse cx="240" cy="144" rx="18" ry="10" fill="#7CB342" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g></g>
+      <path d="M306 152 C340 100 300 60 240 140" fill="none" /></svg>
