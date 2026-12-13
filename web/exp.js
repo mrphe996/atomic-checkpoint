@@ -355,7 +355,9 @@
     'stage4-unit01': { title: 'Skeleton and germ lab', file: 's4u01' },
     'stage4-unit02': { title: 'Energy explorer', file: 's4u02' },
     'stage4-unit03': { title: 'Particle and change lab', file: 's4u03' },
-    'stage4-unit04': { title: 'Earth and habitat lab', file: 's4u04' }
+    'stage4-unit04': { title: 'Earth and habitat lab', file: 's4u04' },
+    'stage4-unit05': { title: 'Light and shadow lab', file: 's4u05' },
+    'stage4-unit06': { title: 'Circuit tester', file: 's4u06' }
   };
   const loading = {};
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
