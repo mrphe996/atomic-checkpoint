@@ -50,15 +50,15 @@
         coinLbl.textContent = 'Now you can see it!'; it.g.style.display = 'none';
         api.done('coin', 'Light bends (refracts) as it leaves the water, so the coin comes into view.'); return true; } });
       // solar system
-      add(S('rect', { x: 0, y: 340, width: 960, height: 260, fill: '#1B2433' }), S('circle', { cx: -20, cy: 470, r: 90, fill: '#F5C542' }), S('text', { x: 20, y: 476, fill: '#2F3B57', class: 'xp-sm2', style: 'font-weight:700' }, 'Sun'));
-      add(S('text', { x: 120, y: 368, class: 'xp-sm2', style: 'font-weight:700;fill:#C9D3E0' }, 'Nearest the Sun first →'));
+      add(S('rect', { x: 0, y: 340, width: 960, height: 260, fill: '#1B2433' }), S('circle', { cx: -20, cy: 470, r: 90, fill: '#F5C542' }), S('text', { x: 20, y: 476, style: 'font-size:14px;font-weight:700;fill:#2F3B57' }, 'Sun'));
+      add(S('text', { x: 120, y: 368, style: 'font-size:13px;font-weight:700;fill:#C9D3E0' }, 'Nearest the Sun first →'));
       const PL = [['Mercury', 7, '#A8A29E'], ['Venus', 11, '#E8C98A'], ['Earth', 12, '#5AA7E0'], ['Mars', 9, '#D8643A'], ['Jupiter', 26, '#D9A86C'], ['Saturn', 22, '#E7D08A'], ['Uranus', 16, '#9FD8DF'], ['Neptune', 16, '#4F7BD8']].map(([n, r, c], i) => ({ n, r, c, x: 130 + i * 102, y: 470 }));
       const order = [5, 2, 7, 0, 4, 1, 6, 3];
       PL.forEach((p, i) => {
         add(S('circle', { cx: p.x, cy: p.y, r: 30, fill: 'none', stroke: '#5B6577', 'stroke-dasharray': '5 5', 'stroke-width': 2 }));
-        p.lbl = add(S('text', { x: p.x, y: p.y + 50, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#8A94A6' }, String(i + 1)));
+        p.lbl = add(S('text', { x: p.x, y: p.y + 50, 'text-anchor': 'middle', style: 'font-size:13px;fill:#8A94A6' }, String(i + 1)));
       });
-      order.forEach((pi, k) => { const p = PL[pi]; p.it = K.item(add(S('g', {}, S('circle', { r: p.r, fill: p.c, stroke: '#fff', 'stroke-width': 1.5 }), p.n === 'Saturn' ? S('ellipse', { rx: 34, ry: 7, fill: 'none', stroke: '#E7D08A', 'stroke-width': 3 }) : S('g', {}), S('text', { y: -40, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#E6ECF4' }, p.n))), { label: p.n, kind: p.n, home: [130 + k * 102, 560] }); });
+      order.forEach((pi, k) => { const p = PL[pi]; p.it = K.item(add(S('g', {}, S('circle', { r: p.r, fill: p.c, stroke: '#fff', 'stroke-width': 1.5 }), p.n === 'Saturn' ? S('ellipse', { rx: 34, ry: 7, fill: 'none', stroke: '#E7D08A', 'stroke-width': 3 }) : S('g', {}), S('text', { y: -40, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:700;fill:#E6ECF4' }, p.n))), { label: p.n, kind: p.n, home: [130 + k * 102, 560] }); });
       PL.forEach((p, i) => p.t = K.target(null, [p.x - 40, p.y - 40, 80, 80], { label: `place ${i + 1} from the Sun`, accept: () => true, take: async it => {
         if (p.done) return false;
         const want = PL.find(x => !x.done);
