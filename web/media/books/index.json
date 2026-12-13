@@ -3033,7 +3033,8 @@
     41,
     42
    ]
-  }
+  },
+  "read": "f0720b8830"
  },
  "s7u02": {
   "title": "Camday Science Stage 7 · Unit 2: Measurements",
@@ -3075,7 +3076,8 @@
     36,
     37
    ]
-  }
+  },
+  "read": "8b98eda2f5"
  },
  "s7u03": {
   "title": "Camday Science Stage 7 · Unit 3: Cells",
@@ -3109,7 +3111,8 @@
     33,
     34
    ]
-  }
+  },
+  "read": "c47578855e"
  },
  "s7u04": {
   "title": "Camday Science Stage 7 · Unit 4: Classifying Living Things",
@@ -3147,7 +3150,8 @@
     28,
     29
    ]
-  }
+  },
+  "read": "d584f090c8"
  },
  "s7u05": {
   "title": "Camday Science Stage 7 · Unit 5: Food Chains and Food Webs",
@@ -3173,7 +3177,8 @@
     17,
     17
    ]
-  }
+  },
+  "read": "8c92f52b31"
  },
  "s7u06": {
   "title": "Camday Science Stage 7 · Unit 6: Materials and Their Structure",
@@ -3215,7 +3220,8 @@
     37,
     38
    ]
-  }
+  },
+  "read": "acd2f91d88"
  },
  "s7u07": {
   "title": "Camday Science Stage 7 · Unit 7: Properties of Materials",
@@ -3249,7 +3255,8 @@
     23,
     23
    ]
-  }
+  },
+  "read": "4944e13796"
  },
  "s7u08": {
   "title": "Camday Science Stage 7 · Unit 8: Acids and Alkalis",
@@ -3283,7 +3290,8 @@
     24,
     24
    ]
-  }
+  },
+  "read": "50af7ba2f4"
  },
  "s7u09": {
   "title": "Camday Science Stage 7 · Unit 9: Chemical Reactions",
@@ -3317,7 +3325,8 @@
     25,
     25
    ]
-  }
+  },
+  "read": "685ddd92ff"
  },
  "s7u10": {
   "title": "Camday Science Stage 7 · Unit 10: Forces",
@@ -3351,7 +3360,8 @@
     29,
     29
    ]
-  }
+  },
+  "read": "00cb7f9b14"
  },
  "s7u11": {
   "title": "Camday Science Stage 7 · Unit 11: Energy",
@@ -3385,7 +3395,8 @@
     23,
     23
    ]
-  }
+  },
+  "read": "2ee29e323c"
  },
  "s7u12": {
   "title": "Camday Science Stage 7 · Unit 12: Electricity",
@@ -3419,7 +3430,8 @@
     25,
     25
    ]
-  }
+  },
+  "read": "2e917a8533"
  },
  "s7u13": {
   "title": "Camday Science Stage 7 · Unit 13: Earth Processes",
@@ -3453,7 +3465,8 @@
     25,
     25
    ]
-  }
+  },
+  "read": "cdf67e4cb2"
  },
  "s7u14": {
   "title": "Camday Science Stage 7 · Unit 14: Earth and Beyond",
@@ -3487,7 +3500,8 @@
     28,
     28
    ]
-  }
+  },
+  "read": "c39603e010"
  },
  "s8u01": {
   "title": "Camday Science Stage 8 · Unit 1: Diet and Growth",
@@ -3517,7 +3531,8 @@
     21,
     21
    ]
-  }
+  },
+  "read": "b813994d9f"
  },
  "s8u02": {
   "title": "Camday Science Stage 8 · Unit 2: Human Body Systems",
@@ -3547,7 +3562,8 @@
     23,
     23
    ]
-  }
+  },
+  "read": "8b608e650a"
  },
  "s8u03": {
   "title": "Camday Science Stage 8 · Unit 3: Ecosystems",
@@ -3573,7 +3589,8 @@
     18,
     18
    ]
-  }
+  },
+  "read": "705a5c921e"
  },
  "s8u04": {
   "title": "Camday Science Stage 8 · Unit 4: The Structure of an Atom",
@@ -3599,7 +3616,8 @@
     18,
     18
    ]
-  }
+  },
+  "read": "c5f70b96b9"
  },
  "s8u05": {
   "title": "Camday Science Stage 8 · Unit 5: Mixtures and Solubility",
@@ -3629,7 +3647,8 @@
     21,
     21
    ]
-  }
+  },
+  "read": "f1901e8cef"
  },
  "s8u06": {
   "title": "Camday Science Stage 8 · Unit 6: Chemical Reactivity",
@@ -3663,7 +3682,8 @@
     25,
     25
    ]
-  }
+  },
+  "read": "f8a8756b32"
  },
  "s8u07": {
   "title": "Camday Science Stage 8 · Unit 7: Exothermic and Endothermic Changes",
@@ -3689,7 +3709,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "784b7cbb97"
  },
  "s8u08": {
   "title": "Camday Science Stage 8 · Unit 8: Forces and Motion",
@@ -3723,7 +3744,8 @@
     26,
     26
    ]
-  }
+  },
+  "read": "d5b19874d5"
  },
  "s8u09": {
   "title": "Camday Science Stage 8 · Unit 9: Pressure and Diffusion",
@@ -3761,7 +3783,8 @@
     26,
     27
    ]
-  }
+  },
+  "read": "9703bbf886"
  },
  "s8u10": {
   "title": "Camday Science Stage 8 · Unit 10: Light",
@@ -3799,7 +3822,8 @@
     30,
     31
    ]
-  }
+  },
+  "read": "977676ff05"
  },
  "s8u11": {
   "title": "Camday Science Stage 8 · Unit 11: Magnetism",
@@ -3829,7 +3853,8 @@
     18,
     18
    ]
-  }
+  },
+  "read": "a3668ad604"
  },
  "s8u12": {
   "title": "Camday Science Stage 8 · Unit 12: Renewable and Non-Renewable Energy Resources",
@@ -3859,7 +3884,8 @@
     19,
     19
    ]
-  }
+  },
+  "read": "319dfc0b80"
  },
  "s8u13": {
   "title": "Camday Science Stage 8 · Unit 13: Weather and Climate",
@@ -3885,7 +3911,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "a2090d2ba4"
  },
  "s8u14": {
   "title": "Camday Science Stage 8 · Unit 14: Planetary Systems",
@@ -3915,7 +3942,8 @@
     20,
     20
    ]
-  }
+  },
+  "read": "eedd7e232a"
  },
  "s9u01": {
   "title": "Camday Science Stage 9 · Unit 1: Photosynthesis and Transport in Plants",
@@ -3941,7 +3969,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "43a06f46dd"
  },
  "s9u02": {
   "title": "Camday Science Stage 9 · Unit 2: Excretion",
@@ -3963,7 +3992,8 @@
     11,
     11
    ]
-  }
+  },
+  "read": "b1c4a6dce0"
  },
  "s9u03": {
   "title": "Camday Science Stage 9 · Unit 3: Variation and Inheritance",
@@ -4001,7 +4031,8 @@
     26,
     27
    ]
-  }
+  },
+  "read": "f5a1d12717"
  },
  "s9u04": {
   "title": "Camday Science Stage 9 · Unit 4: The Structure of the Atom and the Periodic Table",
@@ -4027,7 +4058,8 @@
     17,
     17
    ]
-  }
+  },
+  "read": "3cd3f6a242"
  },
  "s9u05": {
   "title": "Camday Science Stage 9 · Unit 5: Chemical Bonding and Structure of Materials",
@@ -4061,7 +4093,8 @@
     20,
     20
    ]
-  }
+  },
+  "read": "12babe00c1"
  },
  "s9u06": {
   "title": "Camday Science Stage 9 · Unit 6: Displacement Reactions",
@@ -4087,7 +4120,8 @@
     14,
     14
    ]
-  }
+  },
+  "read": "2f2a819029"
  },
  "s9u07": {
   "title": "Camday Science Stage 9 · Unit 7: Salts",
@@ -4113,7 +4147,8 @@
     13,
     13
    ]
-  }
+  },
+  "read": "cc04699e6f"
  },
  "s9u08": {
   "title": "Camday Science Stage 9 · Unit 8: Rate of Reaction",
@@ -4143,7 +4178,8 @@
     19,
     19
    ]
-  }
+  },
+  "read": "f832b57192"
  },
  "s9u09": {
   "title": "Camday Science Stage 9 · Unit 9: Density",
@@ -4173,7 +4209,8 @@
     19,
     19
    ]
-  }
+  },
+  "read": "288aaf8273"
  },
  "s9u10": {
   "title": "Camday Science Stage 9 · Unit 10: Transfer of Thermal Energy",
@@ -4211,7 +4248,8 @@
     23,
     24
    ]
-  }
+  },
+  "read": "27887693ef"
  },
  "s9u11": {
   "title": "Camday Science Stage 9 · Unit 11: Sound",
@@ -4241,7 +4279,8 @@
     18,
     18
    ]
-  }
+  },
+  "read": "34722e7453"
  },
  "s9u12": {
   "title": "Camday Science Stage 9 · Unit 12: Electrical Circuits",
@@ -4279,7 +4318,8 @@
     26,
     26
    ]
-  }
+  },
+  "read": "2e8b649f95"
  },
  "s9u13": {
   "title": "Camday Science Stage 9 · Unit 13: Earth and Climate Change",
@@ -4313,7 +4353,8 @@
     22,
     22
    ]
-  }
+  },
+  "read": "558fb6a62e"
  },
  "s9u14": {
   "title": "Camday Science Stage 9 · Unit 14: Astronomy",
@@ -4343,7 +4384,8 @@
     16,
     16
    ]
-  }
+  },
+  "read": "c32354ea60"
  },
  "e7u01": {
   "title": "Camday English Stage 7 · Unit 1: Making connections",

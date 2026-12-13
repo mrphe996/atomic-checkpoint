@@ -1,8 +1,8 @@
 """Science 7–9: the lesson PDF matches the app's "Read the lesson".
 For every lesson: each Read block title is printed on that lesson's PDF pages, every video still the app shows exists,
-every other figure can be drawn, the PDF is newer than the lesson content,
+every other figure can be drawn, the PDF was printed from the current Read blocks,
 every paper exercise picture exists and every unit experiment is printed. Usage: python3 tests/check_sci_books.py [7 8 9]"""
-import json, os, re, subprocess, sys
+import hashlib, json, os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.path.join(ROOT, "web")
 norm = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\*\*", "", t).lower())
@@ -14,7 +14,7 @@ for st in stages:
             if not s.get("read"): continue
             n += 1; ref = (s.get("pdf") or [{}])[0]; pdf = os.path.join(WEB, "media", "books", f"{ref.get('book')}.pdf")
             if not os.path.exists(pdf): bad.append(f"{st} {s['id']}: no PDF"); continue
-            if os.path.getmtime(pdf) < os.path.getmtime(f) - 600: bad.append(f"{st} {s['id']}: PDF older than the lesson content")
+
             txt = norm(subprocess.run(["pdftotext", "-f", str(ref["p0"]), "-l", str(ref["p1"]), pdf, "-"], capture_output=True, text=True).stdout)
             for b in s["read"]:
                 if norm(b["t"])[:30] not in txt: bad.append(f"{st} {s['id']}: block '{b['t']}' missing from PDF pages {ref['p0']}–{ref['p1']}")
@@ -30,6 +30,10 @@ for st in stages:   # every unit with an experiment prints it, with its bench pi
     for u in range(1, 15):
         key = f"s{st}u{u:02d}"; ix = json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {})
         if key in XP and "experiment" not in ix.get("secs", {}): bad.append(f"{key}: unit experiment '{XP[key]['title']}' not in the PDF")
+        secs = [x for x in json.load(open(os.path.join(WEB, "content", f"stage{st}-unit{u:02d}.json")))["sections"] if x.get("pdf")]
+        if ix and ix.get("read") != hashlib.sha1(json.dumps([x.get("read") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]: bad.append(f"{key}: Read the lesson changed after the PDF was printed – rebuild it")
+        uj = json.load(open(os.path.join(WEB, "content", f"stage{st}-unit{u:02d}.json")))["unit"]
+        if uj.get("read") != ix.get("pdf"): bad.append(f"{key}: the unit's Download PDF is {uj.get('read')}, not the lesson book")
         if key in XP and not os.path.exists(os.path.join(WEB, "media/xp", key + "-bench.webp")): bad.append(f"{key}: no bench picture")
 with sync_playwright() as p:   # every non-still figure must draw with the same scripts the app and the PDF use
     b = p.chromium.launch(); pg = b.new_page(); pg.set_content("<html><body></body></html>")
