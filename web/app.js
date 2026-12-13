@@ -32,6 +32,25 @@
     bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); bg.addEventListener('click', e => { if (e.target === bg) close(); });
     return close;
   }
+  // ---- languages for visitors (Arabic, Hindi, Chinese), public pages only: web/i18n/<lang>.json maps the English text to its translation (tools/i18n_public.py)
+  // shortcut: exact-text lookup on the rendered page, so lessons, the signed-in app and sentences built with numbers stay English; move to keyed strings if the whole app must be translated
+  const LANGS = { en: 'English', ar: 'العربية', hi: 'हिन्दी', zh: '中文' };
+  const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } l = l || (navigator.language || '').slice(0, 2).toLowerCase(); return LANGS[l] ? l : 'en'; })();
+  let DICT = null, trBusy = false;
+  const TR = t => (DICT && DICT[t]) || t;
+  function trDom() {
+    trBusy = false; const app = document.getElementById('app'); if (!DICT || !app || !/^(welcome|pricing|signin|signup)?$/.test(location.hash.slice(1))) return;
+    const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const raw = n.nodeValue.trim(), v = raw && DICT[raw.replace(/\s+/g, ' ')]; if (v) { n.nodeValue = n.nodeValue.replace(raw, v); if (n.parentElement) n.parentElement.dir = 'auto'; } }
+    app.querySelectorAll('[placeholder]').forEach(e => { const v = DICT[e.getAttribute('placeholder')]; if (v) e.setAttribute('placeholder', v); });
+  }
+  async function loadLang() {
+    if (LANG === 'en') return;
+    try { DICT = await (await fetch(`i18n/${LANG}.json`)).json(); document.documentElement.lang = LANG;
+      new MutationObserver(() => { if (!trBusy) { trBusy = true; requestAnimationFrame(trDom); } }).observe(document.body, { childList: true, subtree: true }); } catch (e) { DICT = null; }
+  }
+  const langPick = () => { const sel = el('select', { id: 'langPick', class: 'langpick', 'aria-label': 'Language', onchange: () => { try { localStorage.setItem('camday.lang', sel.value); } catch (e) { } location.reload(); } },
+    ...Object.entries(LANGS).map(([k, v]) => el('option', { value: k, lang: k }, v))); sel.value = LANG; return sel; };
   /* light / dark switch (new design only): the choice is remembered on this device */
   function modeBtn() {
     const T = window.AtomicTheme; if (!T || T.name !== 'oak') return '';
@@ -117,7 +136,7 @@
         el('span', { class: 'lvx-mid' }, el('b', {}, 'Level ' + li.level), el('span', { class: 'lvbar' }, el('i', { style: `width:${li.pct}%` }))),
         el('span', { class: 'lvx-pct' }, li.pct + '%'));
       right.append(modeBtn());
-      if (isGuest()) right.append(s, lv, el('a', { class: 'btn small ghost', href: '#signin', id: 'signInLink' }, 'Log in'), el('a', { class: 'btn small gold', href: '#signup', id: 'signUpLink' }, 'Sign up free'));
+      if (isGuest()) right.append(langPick(), s, lv, el('a', { class: 'btn small ghost', href: '#signin', id: 'signInLink' }, 'Log in'), el('a', { class: 'btn small gold', href: '#signup', id: 'signUpLink' }, 'Sign up free'));
       else {
         const menu = el('div', { class: 'usermenu', hidden: true, id: 'userMenu' }, el('b', {}, st.name), el('a', { href: '#profile' }, 'My progress'), el('a', { href: '#settings', id: 'settingsLink' }, 'Settings'),
           ['marker', 'admin'].includes(me.profile.role) ? el('a', { href: '#staff' }, 'Staff') : null,
@@ -135,7 +154,7 @@
       if (['marker', 'admin'].includes(me.profile.role)) nav.push(navLink('staff', 'Staff', area === 'staff'));
       if (me.profile.role === 'admin') nav.push(navLink('admin', 'Admin', area === 'admin'));
     } else {
-      right.append(modeBtn(), el('a', { class: 'btn small ghost', href: '#signin', id: 'signInLink' }, 'Log in'), el('a', { class: 'btn small gold', href: '#signup', id: 'signUpLink' }, 'Sign up free'));
+      right.append(langPick(), modeBtn(), el('a', { class: 'btn small ghost', href: '#signin', id: 'signInLink' }, 'Log in'), el('a', { class: 'btn small gold', href: '#signup', id: 'signUpLink' }, 'Sign up free'));
       nav = [navLink('home', 'Home', area === 'home'), navLink('pricing', Core.BILLING_OFF ? 'Free test' : 'Pricing', area === 'pricing'), navLink('help', 'Help', area === 'help'), navLink('verify', 'Verify a certificate', area === 'verify')];
     }
     if (st || !me) nav.splice(1, 0, stagesMenu());
@@ -2146,7 +2165,7 @@
   const planPrice = (n, t) => (n <= 0 ? '–' : BANK() ? vnd(vndTerm(n, t)) : t === '12m' ? money(Math.round(priceNum(priceFor(n)) * termMul(t)), PRICE) : priceFor(n));
   const TERM_NAME = { '6m': '6 months · Basic', '12m': '1 year · with Tutor' };
   const planEnd = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d; };
-  const bold = t => el('span', { html: lpMd(t) });   // **important words** in bold
+  const bold = t => el('span', { dir: 'auto', html: lpMd(TR(t)) });   // **important words** in bold
   const IN_PLAN = ['**Lesson videos** for every unit that stop to ask questions', '**“Read the lesson” notes** and a printable **lesson book (PDF)** for every unit',
     '**Practice** for every topic with instant feedback, hints and * Advanced questions', '**Unit experiments** (Science) with a worksheet to print', '**Unit Tests** marked by Camday, and end-of-stage / **Checkpoint-style papers**',
     'Games, daily streak, **progress report** and a **certificate**'];
@@ -3931,6 +3950,7 @@
     window.toastWord = t => toast(t);
   }
   async function boot() {
+    await loadLang();
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in
     if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => Backend.aiMark({ unit: Core.UNIT, qid: q.id, text: String(text || '') });
     try {

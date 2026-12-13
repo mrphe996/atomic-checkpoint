@@ -2837,3 +2837,6 @@ body.exam-mode .tddock{display:none}
 /* home page: a quiet link to the prices; the experiments of a Science course in the demo */
 .lp-prices{display:block;margin-top:12px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.lp-prices:hover{color:var(--ink)}
 .card.narrow#checkout{max-width:900px}
+/* language of the public pages (visitors): a quiet picker in the header */
+.langpick{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;max-width:110px}
+.langpick:focus-visible{outline:3px solid var(--blue5);outline-offset:2px}
