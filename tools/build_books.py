@@ -218,6 +218,14 @@ def esl_section(stage, unit, s, d, G):
             f"<div class='ex'><h2>Check yourself · Lesson {s['id']}</h2>{qs}</div><div class='check'><h3>Can I …?</h3>{check}</div></div>")
 
 
+ESL_PRINTED = ("today", "why", "context", "notice", "name", "meaning", "cues", "timeline", "form", "examples", "pairs", "error", "finale", "recap")
+def esl_print_hash(PLAN, secs):
+    """fingerprint of what a revision note prints: the video plan's printed fields, the words and the check questions (tests/check_books.py)"""
+    import hashlib
+    rows = [[{k: PLAN[x["id"]].get(k) for k in ESL_PRINTED}, [list(w) for w in x.get("_words", [])], x.get("stops")] for x in secs]
+    return hashlib.sha1(json.dumps(rows, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:10]
+
+
 def esl_answers(stage, d, secs):
     out = [f"<div class='top'><img src='{LOGO}' alt='Camday'><span>Stage {stage} {SUBJ} · Unit {d['unit']['n']} {md(d['unit']['title'])}</span></div><div class='anshead'><h2>Answers</h2>"]
     for s in secs:
@@ -299,7 +307,7 @@ def build(stage, units, sci=False, esl=False):
                 im.save(os.path.join(img_dir, f"p{i:04d}.webp"), "WEBP", quality=90)
             import hashlib
             ver = hashlib.sha1(open(pdf_out, "rb").read()).hexdigest()[:10]
-            rh = hashlib.sha1(json.dumps([x.get("read") or x.get("lesson") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]   # what the Read blocks were when printed (tests/check_sci_books.py)
+            rh = esl_print_hash(PLAN, secs) if esl else hashlib.sha1(json.dumps([x.get("read") or x.get("lesson") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]   # what the Read blocks were when printed (tests/check_sci_books.py)
             idx[key] = {"read": rh, "title": title, "pages": len(pngs), "dir": f"media/books/{key}/", "ext": "webp", "pdf": f"media/books/{key}.pdf?v={ver}", "v": ver,
                         "secs": {k: list(v) for k, v in pages.items() if k not in ("cover",)}}
             for s in secs:

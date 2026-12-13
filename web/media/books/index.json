@@ -4548,7 +4548,8 @@
     46,
     47
    ]
-  }
+  },
+  "read": "b1c3523cd6"
  },
  "e7u02": {
   "title": "Camday English Stage 7 · Unit 2: Time to celebrate",
@@ -4594,7 +4595,8 @@
     43,
     44
    ]
-  }
+  },
+  "read": "0ff225bc17"
  },
  "e7u03": {
   "title": "Camday English Stage 7 · Unit 3: What we wear, what we waste",
@@ -4640,7 +4642,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "0bb0beeb2a"
  },
  "e7u04": {
   "title": "Camday English Stage 7 · Unit 4: From A to B",
@@ -4686,7 +4689,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "1f0e2c4bbd"
  },
  "e7u05": {
   "title": "Camday English Stage 7 · Unit 5: The great outdoors",
@@ -4732,7 +4736,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "54c88063f9"
  },
  "e7u06": {
   "title": "Camday English Stage 7 · Unit 6: Sports and games",
@@ -4778,15 +4783,17 @@
     42,
     43
    ]
-  }
+  },
+  "read": "6f1ca68deb"
  },
  "e7u07": {
+  "read": "cc78ccd09f",
   "title": "Camday English Stage 7 · Unit 7: Success",
   "pages": 42,
   "dir": "media/books/e7u07/",
   "ext": "webp",
-  "pdf": "media/books/e7u07.pdf?v=f1e79444d2",
-  "v": "f1e79444d2",
+  "pdf": "media/books/e7u07.pdf?v=973b030354",
+  "v": "973b030354",
   "secs": {
    "7.1": [
     2,
@@ -4870,7 +4877,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "64f48b0d92"
  },
  "e7u09": {
   "title": "Camday English Stage 7 · Unit 9: The digital world",
@@ -4916,15 +4924,17 @@
     41,
     42
    ]
-  }
+  },
+  "read": "cfd412b5ee"
  },
  "e8u01": {
+  "read": "4b7ddb7e31",
   "title": "Camday English Stage 8 · Unit 1: Languages of the world",
   "pages": 43,
   "dir": "media/books/e8u01/",
   "ext": "webp",
-  "pdf": "media/books/e8u01.pdf?v=7b9ed4a7b2",
-  "v": "7b9ed4a7b2",
+  "pdf": "media/books/e8u01.pdf?v=263fce8af8",
+  "v": "263fce8af8",
   "secs": {
    "1.1": [
     2,
@@ -5008,7 +5018,8 @@
     39,
     40
    ]
-  }
+  },
+  "read": "753cee062e"
  },
  "e8u03": {
   "title": "Camday English Stage 8 · Unit 3: Living together",
@@ -5054,7 +5065,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "4c976c9b90"
  },
  "e8u04": {
   "title": "Camday English Stage 8 · Unit 4: Advertising",
@@ -5100,7 +5112,8 @@
     41,
     42
    ]
-  }
+  },
+  "read": "57d9e40ae4"
  },
  "e8u05": {
   "title": "Camday English Stage 8 · Unit 5: Natural resources",
@@ -5146,7 +5159,8 @@
     41,
     42
    ]
-  }
+  },
+  "read": "268779bbb2"
  },
  "e8u06": {
   "title": "Camday English Stage 8 · Unit 6: Natural wonders",
@@ -5192,7 +5206,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "d4eba6557f"
  },
  "e8u07": {
   "title": "Camday English Stage 8 · Unit 7: Figures from the past",
@@ -5238,15 +5253,17 @@
     42,
     43
    ]
-  }
+  },
+  "read": "fcabb6495d"
  },
  "e8u08": {
+  "read": "1bfec880a5",
   "title": "Camday English Stage 8 · Unit 8: Storytelling",
   "pages": 43,
   "dir": "media/books/e8u08/",
   "ext": "webp",
-  "pdf": "media/books/e8u08.pdf?v=0a25297c7a",
-  "v": "0a25297c7a",
+  "pdf": "media/books/e8u08.pdf?v=bb9aefd0bf",
+  "v": "bb9aefd0bf",
   "secs": {
    "8.1": [
     2,
@@ -5287,12 +5304,13 @@
   }
  },
  "e8u09": {
+  "read": "29de2638b7",
   "title": "Camday English Stage 8 · Unit 9: Music",
   "pages": 43,
   "dir": "media/books/e8u09/",
   "ext": "webp",
-  "pdf": "media/books/e8u09.pdf?v=1806ef6a88",
-  "v": "1806ef6a88",
+  "pdf": "media/books/e8u09.pdf?v=122d8664bf",
+  "v": "122d8664bf",
   "secs": {
    "9.1": [
     2,
@@ -5333,12 +5351,13 @@
   }
  },
  "e9u01": {
+  "read": "d40f3dce4d",
   "title": "Camday English Stage 9 · Unit 1: Views and voices",
   "pages": 43,
   "dir": "media/books/e9u01/",
   "ext": "webp",
-  "pdf": "media/books/e9u01.pdf?v=4fe08041c1",
-  "v": "4fe08041c1",
+  "pdf": "media/books/e9u01.pdf?v=f35e11f7e1",
+  "v": "f35e11f7e1",
   "secs": {
    "1.1": [
     2,
@@ -5422,7 +5441,8 @@
     41,
     42
    ]
-  }
+  },
+  "read": "e2df05b2ae"
  },
  "e9u03": {
   "title": "Camday English Stage 9 · Unit 3: Tourism",
@@ -5468,7 +5488,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "c2caa15c06"
  },
  "e9u04": {
   "title": "Camday English Stage 9 · Unit 4: Science",
@@ -5514,7 +5535,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "4459954976"
  },
  "e9u05": {
   "title": "Camday English Stage 9 · Unit 5: Technology",
@@ -5560,7 +5582,8 @@
     42,
     43
    ]
-  }
+  },
+  "read": "4b94d0e3a7"
  },
  "e9u06": {
   "title": "Camday English Stage 9 · Unit 6: Rules and laws",
@@ -5606,15 +5629,17 @@
     42,
     43
    ]
-  }
+  },
+  "read": "56ccd55bb7"
  },
  "e9u07": {
+  "read": "d1b756476c",
   "title": "Camday English Stage 9 · Unit 7: Competition",
   "pages": 43,
   "dir": "media/books/e9u07/",
   "ext": "webp",
-  "pdf": "media/books/e9u07.pdf?v=3c2814de11",
-  "v": "3c2814de11",
+  "pdf": "media/books/e9u07.pdf?v=0e1a1ad19e",
+  "v": "0e1a1ad19e",
   "secs": {
    "7.1": [
     2,
@@ -5698,15 +5723,17 @@
     42,
     43
    ]
-  }
+  },
+  "read": "a4518bef90"
  },
  "e9u09": {
+  "read": "bee6e08bf6",
   "title": "Camday English Stage 9 · Unit 9: Achievements and ambitions",
   "pages": 43,
   "dir": "media/books/e9u09/",
   "ext": "webp",
-  "pdf": "media/books/e9u09.pdf?v=af6ad6c8ae",
-  "v": "af6ad6c8ae",
+  "pdf": "media/books/e9u09.pdf?v=b2b2b7bade",
+  "v": "b2b2b7bade",
   "secs": {
    "9.1": [
     2,
@@ -5782,15 +5809,17 @@
     33,
     34
    ]
-  }
+  },
+  "read": "f1cd832fb6"
  },
  "e6u02": {
+  "read": "0b400c554d",
   "title": "Camday English Stage 6 · Unit 2: Sport",
   "pages": 33,
   "dir": "media/books/e6u02/",
   "ext": "webp",
-  "pdf": "media/books/e6u02.pdf?v=817a1ec0ae",
-  "v": "817a1ec0ae",
+  "pdf": "media/books/e6u02.pdf?v=93a93306f1",
+  "v": "93a93306f1",
   "secs": {
    "2.1": [
     2,
@@ -5858,7 +5887,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "750eff27d1"
  },
  "e6u04": {
   "title": "Camday English Stage 6 · Unit 4: Technology",
@@ -5896,7 +5926,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "6a241119ce"
  },
  "e6u05": {
   "title": "Camday English Stage 6 · Unit 5: Money",
@@ -5934,7 +5965,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "549095e933"
  },
  "e6u06": {
   "title": "Camday English Stage 6 · Unit 6: Jobs",
@@ -5972,7 +6004,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "d9c3191f94"
  },
  "e6u07": {
   "title": "Camday English Stage 6 · Unit 7: Nature's Power",
@@ -6010,7 +6043,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "44770accfa"
  },
  "e6u08": {
   "title": "Camday English Stage 6 · Unit 8: Entertainment",
@@ -6048,7 +6082,8 @@
     32,
     33
    ]
-  }
+  },
+  "read": "3a790bd761"
  },
  "e6u09": {
   "title": "Camday English Stage 6 · Unit 9: Art and Creativity",
@@ -6086,6 +6121,7 @@
     32,
     33
    ]
-  }
+  },
+  "read": "c45bb96255"
  }
 }
