@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" role="img" aria-label="Picture from the lesson video">
+      <path d="M198 156 C150 112 110 106 84 136" fill="none" stroke="#1B2433" stroke-width="20" stroke-linecap="round" /><path d="M198 156 C150 112 110 106 84 136" fill="none" stroke="#F6B8C0" stroke-width="12" stroke-linecap="round" /><path d="M262 156 C310 112 350 106 376 136" fill="none" stroke="#1B2433" stroke-width="20" stroke-linecap="round" /><path d="M262 156 C310 112 350 106 376 136" fill="none" stroke="#F6B8C0" stroke-width="12" stroke-linecap="round" />
+      <path d="M188 150 C188 116 272 116 272 150 C272 214 252 252 242 292 L218 292 C208 252 188 214 188 150 Z" fill="#F6B8C0" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+      <g><ellipse cx="88" cy="176" rx="28" ry="19" fill="#F2A36B" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="372" cy="176" rx="28" ry="19" fill="#F2A36B" stroke="#1B2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g>
+      <g><path d="M198 156 C150 112 110 106 84 136" fill="none" stroke="#FFD84D" stroke-width="6" stroke-linecap="round" opacity=".0" /></g>
+      <path d="M92 166 C96 130 128 112 158 122 C176 128 190 140 204 160 L226 210" fill="none" />
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="88" y="226" font-size="22" text-anchor="middle" fill="#1B2433">ovary</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="128" y="92" font-size="22" text-anchor="middle" fill="#1B2433">oviduct</text></g>
+      <g style="opacity:1;transform-box:fill-box;transform-origin:center"><text x="230" y="330" font-size="22" text-anchor="middle" fill="#1B2433">uterus</text></g>
+      </svg>
