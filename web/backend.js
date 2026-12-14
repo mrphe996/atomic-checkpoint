@@ -12,6 +12,8 @@
   // school students type the login on their slip (an.nguyen@school); their account e-mail is an.nguyen@school.students.camday.academy
   const STUDENTS = 'students.camday.academy';
   const loginEmail = e => { e = String(e || '').trim().toLowerCase(); return /^[a-z0-9._-]+@[a-z0-9]{3,20}$/.test(e) ? `${e}.${STUDENTS}` : e; };
+  // Google / Microsoft log-in: the auth server sends the visitor back with #access_token=… or #error=… in the address
+  const oauthHash = () => { const h = location.hash.slice(1); if (!/(^|&)(access_token|error)=/.test(h)) return null; const q = new URLSearchParams(h); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } return q; };
   const unitPack = {};
   async function loadPublic(unit) { if (!unitPack[unit]) unitPack[unit] = await (await fetch(`content/${unit}.json`)).json(); return unitPack[unit]; }
 
@@ -115,7 +117,7 @@
     return {
       mode: 'demo', label: 'Preview – data stays in this browser',
       org: ORG,
-      async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email }, profile: a.profile } : null; },
+      async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email, name: a.name || '' }, profile: a.profile } : null; },
       async audioUrl(f) { return `media/esl/cup/${f}.mp3`; },   // licensed audio: local copy in preview mode (git-ignored)
       async signUp(form) { // same checks as api/signup.js
         const email = String(form.email || '').trim().toLowerCase(), name = String(form.name || '').trim().replace(/\s+/g, ' ');
@@ -138,6 +140,20 @@
       async schools(country) { return (window.ATOMIC_SCHOOLS || []).filter(s => s.country === country); },
       async signIn({ email, password }) { email = loginEmail(email); const a = D.accounts[email]; if (!a || a.pw !== await sha(password)) throw err('bad_credentials'); if (a.profile.disabled) throw err('account_disabled'); D.session = email; save(); return this.me(); },
       async signOut() { D.session = null; save(); },
+      // demo stand-in for Google / Microsoft: a fixed account per provider, no password; D.oauthOff switches the providers off (tests)
+      async oauthProviders() { return D.oauthOff ? { google: false, azure: false } : { google: true, azure: true }; },
+      oauthStart(p) { const email = (p === 'azure' ? 'demo.microsoft' : 'demo.google') + '@example.com', now = new Date().toISOString();
+        if (!D.accounts[email]) { const id = uuid(); D.accounts[email] = { id, email, pw: null, name: p === 'azure' ? 'Minh Le' : 'Lan Pham', profile: { id, role: 'student', display_name: '', country: 'XX', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now },
+          consents: [], learners: [], subscription: null, notifications: [], reports: [] }; }
+        D.session = email; save(); location.replace(location.pathname); },   // like the real redirect: a fresh page load
+      async oauthReturn() { const q = oauthHash(); return q && q.get('error') ? { error: q.get('error_description') || q.get('error') } : null; },
+      async completeSignup(form) { const a = acct(); if (!a) throw err('sign_in'); if (a.learners.length) return { exists: true };
+        const name = String(form.name || '').trim().replace(/\s+/g, ' '), y = new Date().getFullYear(), by = Number(form.birthYear), pe = String(form.parentEmail || '').trim().toLowerCase(), now = new Date().toISOString();
+        if (name.length < 2) throw err('bad_name'); if (!(by >= 2005 && by <= y - 5)) throw err('bad_birth_year');
+        if (pe && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(pe)) throw err('bad_parent_email'); if (pe && pe === a.email) throw err('parent_email_same');
+        a.learners.push({ id: uuid(), user_id: a.id, parent_id: null, nickname: name.split(' ')[0].slice(0, 24), certificate_name: name, birth_year: by, grade: form.grade || null, country: 'XX', school_id: null, school_other: form.schoolOther || null,
+          parent_email: pe || null, consent_status: 'not_required', stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(form.stage)) ? Number(form.stage) : 7, created_at: now });
+        a.consents.push({ kind: 'terms', version: LEGAL, given: true, at: now }, { kind: 'privacy', version: LEGAL, given: true, at: now }); a.profile.display_name = a.profile.display_name || name; save(); return { created: true }; },
       async resetPassword(email) { return { sent: true, demo: true, email }; },
       async verifyPassword(password) { const a = need(); return a.pw === await sha(password); },
       async updateProfile(patch) { const a = need(); const allowed = ['display_name', 'country', 'weekly_report', 'marketing_opt_in', 'product_analytics'];
@@ -462,7 +478,7 @@
         async request(f) { const r = await fetch(`${URL_}/rest/v1/rpc/org_request`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_org: f.org, p_kind: f.kind, p_name: f.name, p_email: f.email, p_phone: f.phone || null, p_seats: Number(f.seats) || null, p_message: f.message || null }) }); if (!r.ok) throw err('bad_request'); }
       },
-      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; return { user: { id: uid(), email: S.user.email }, profile: p[0] }; } catch (e) { return null; } },
+      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { return null; } },
       async signUp(form) { // the sign-up function creates the confirmed login + the student's profile, then we sign in
         const r = await fetch(CFG.signupUrl || `${CFG.apiBase || '/api'}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'signup_failed');
@@ -471,6 +487,14 @@
       },
       async schools(country) { const r = await fetch(`${URL_}/rest/v1/schools?country=eq.${encodeURIComponent(country)}&select=id,name,kind,city&order=name.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
       async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); return this.me(); },
+      // Google ('google') / Microsoft ('azure') through the Supabase auth server; switched on and set up in Supabase › Authentication › Providers
+      async oauthProviders() { try { const r = await fetch(`${URL_}/auth/v1/settings`, { headers: { apikey: ANON } }); const x = (await r.json()).external || {}; return { google: !!x.google, azure: !!x.azure }; } catch (e) { return { google: false, azure: false }; } },
+      oauthStart(p) { location.assign(`${URL_}/auth/v1/authorize?provider=${encodeURIComponent(p)}&redirect_to=${encodeURIComponent(location.origin + location.pathname)}${p === 'azure' ? '&scopes=email' : ''}`); },
+      async oauthReturn() { const q = oauthHash(); if (!q) return null; if (q.get('error')) return { error: q.get('error_description') || q.get('error') };
+        const tok = q.get('access_token'), r = await fetch(`${URL_}/auth/v1/user`, { headers: { apikey: ANON, Authorization: `Bearer ${tok}` } }); if (!r.ok) return { error: 'sign_in' };
+        keep(sessionFrom({ access_token: tok, refresh_token: q.get('refresh_token'), expires_in: Number(q.get('expires_in')) || 3600, user: await r.json() })); return { ok: true }; },
+      async completeSignup(f) { try { return await rpc('complete_signup', { p_name: f.name, p_birth_year: Number(f.birthYear), p_grade: f.grade || null, p_stage: Number(f.stage), p_school_other: f.schoolOther || null, p_parent_email: f.parentEmail || null }); }
+        catch (x) { const c = /"message":"([a-z_]+)"/.exec((x && x.detail) || ''); throw c ? err(c[1]) : x; } },
       async signOut() { try { await fetch(`${URL_}/auth/v1/logout`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${S && S.access_token}` } }); } catch (e) { } keep(null); },
       async resetPassword(email) { await auth('recover', { email }); return { sent: true }; },
       async verifyPassword(password) { try { await auth('token?grant_type=password', { email: S.user.email, password }); return true; } catch (e) { return false; } },

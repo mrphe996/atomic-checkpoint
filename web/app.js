@@ -3664,9 +3664,15 @@
     function draw() {
       card.innerHTML = ''; m.querySelectorAll('.plbox').forEach(b => b.remove());
       if (F.step === 3 && F.pl) placement();
-      else if (F.step === 1) {
+      else if (F.step === 1 && F.oauth) {   // first Google / Microsoft log-in: the account exists, the learner does not yet
+        const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 });
+        card.append(dots(), el('h1', {}, 'Finish your account'), el('p', { class: 'muted' }, 'Signed in as ', el('b', { id: 'suOauthEmail' }, Core.S.me ? Core.S.me.user.email : ''), '. A few details about the learner and you are ready.'),
+          el('div', { class: 'form' }, field('Your full name', name, 'Printed on your certificate. Only your first name is shown in the app.'), e,
+            el('button', { class: 'btn primary', type: 'button', id: 'suNext1', onclick: () => { if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; } F.name = name.value.trim(); next(); } }, 'Next', el('span', { class: 'arr' }, ' →'))),
+          el('p', { class: 'muted' }, 'Not you? ', el('a', { href: '#', onclick: async ev => { ev.preventDefault(); UI.su = null; await Backend.signOut(); await Core.boot(C); st = null; go('signin'); } }, 'Log out')));
+      } else if (F.step === 1) {
         const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
-        card.append(dots(), el('h1', {}, 'Create your account'), el('p', { class: 'muted' }, 'It takes a minute. You can start learning straight after.'),
+        card.append(dots(), el('h1', {}, 'Create your account'), el('p', { class: 'muted' }, 'It takes a minute. You can start learning straight after.'), oauthRow(e),
           el('div', { class: 'form' }, field('Your full name', name, 'Printed on your certificate. Only your first name is shown in the app.'), field('Email', email), field('Password', pw, 'At least 8 characters.'), e,
             el('button', { class: 'btn primary', type: 'button', id: 'suNext1', onclick: () => {
               if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; }
@@ -3754,8 +3760,8 @@
           b.disabled = true; b.classList.add('busy'); setTimeout(() => b.classList.remove('busy'), 20000);
           const courses = chosen(), all = isAll(), amount = `${courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ` : ''}${planPrice(courses.length, TERM())} · ${TERM_NAME[TERM()]}`;
           try {
-            await Backend.signUp({ name: F.name, email: F.email, password: F.password, birthYear: F.birthYear, grade: F.grade, stage: lv, country: 'XX', schoolId: null,
-              schoolOther: [F.school, F.town].filter(Boolean).join(', ').slice(0, 120), parentEmail: F.parentEmail || null });
+            const who = { name: F.name, birthYear: F.birthYear, grade: F.grade, stage: lv, schoolOther: [F.school, F.town].filter(Boolean).join(', ').slice(0, 120), parentEmail: F.parentEmail || null };
+            if (F.oauth) await Backend.completeSignup(who); else await Backend.signUp({ ...who, email: F.email, password: F.password, country: 'XX', schoolId: null });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
             let paid = !NOPAY; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
@@ -3779,8 +3785,18 @@
     }
     draw();
   }
+  // "Continue with Google / Microsoft" (Supabase providers 'google' and 'azure'); a provider not switched on says so instead of leaving the page
+  const OAUTH_LOGO = { google: '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
+    azure: '<svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="9.5" height="9.5" fill="#F25022"/><rect x="11.5" y="1" width="9.5" height="9.5" fill="#7FBA00"/><rect x="1" y="11.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="11.5" y="11.5" width="9.5" height="9.5" fill="#FFB900"/></svg>' };
+  function oauthRow(e) {
+    const btn = (p, id, t) => el('button', { class: 'btn oauthbtn', type: 'button', id, onclick: async ev => { const b = ev.currentTarget; e.textContent = ''; b.disabled = true;
+      const on = await Backend.oauthProviders().catch(() => ({}));
+      if (!on[p]) { b.disabled = false; e.textContent = `Logging in with ${p === 'azure' ? 'Microsoft' : 'Google'} is not open yet. Please use your e-mail for now.`; return; }
+      Backend.oauthStart(p); } }, el('span', { class: 'oauthlogo', html: OAUTH_LOGO[p] }), t);
+    return el('div', { class: 'oauthrow' }, btn('google', 'oauthGoogle', 'Continue with Google'), btn('azure', 'oauthMicrosoft', 'Continue with Microsoft'), el('div', { class: 'oauthor' }, el('span', {}, 'or use your e-mail')));
+  }
   function viewSignin() {
-    const m = $main(); const e = errBox();
+    const m = $main(); const e = errBox(); if (UI.oauthErr) { e.textContent = `Logging in with Google or Microsoft did not finish: ${UI.oauthErr}`; UI.oauthErr = null; }
     const email = el('input', { type: 'text', inputmode: 'email', id: 'siEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' }), pw = el('input', { type: 'password', id: 'siPw', autocomplete: 'current-password' });
     const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
@@ -3789,7 +3805,7 @@
     m.append(authShell('signin', el('section', { class: 'card authcard' }, authMark(), el('span', { class: 'eyebrow' }, 'WELCOME BACK'), el('h1', {}, 'Log in'),
       el('p', { class: 'muted authlead' }, 'Use the email and password of your Camday account.'),
       el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
-      el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
+      oauthRow(e), el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
       el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
       el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
   }
@@ -4012,6 +4028,8 @@
     document.body.classList.remove('menu-open', 'toc-open');
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
+    if (me && !st && !Core.S.org && !['marker', 'admin'].includes(me.profile && me.profile.role) && !/^(signup|terms|privacy|privacy-kids|cookies|help)$/.test(r)) {
+      if (!(UI.su && UI.su.oauth)) UI.su = { step: 1, oauth: true, name: me.user.name || '' }; location.replace('#signup'); return; }
     const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r);
     const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r);   // course pages are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
@@ -4019,7 +4037,7 @@
     if (!me && !st && (ACCOUNT[r] || needsLearner)) { if (freeTopic) { Core.startGuest(); st = Core.cur(); } else { location.replace('#signin'); return; } }  // a link into topic 3.1 starts a guest session
     if (!me && ACCOUNT[r]) { location.replace('#signin'); return; }
     if (me && !st && needsLearner) { location.replace('#home'); return; }
-    if (me && (r === 'signin' || r === 'signup')) { location.replace('#home'); return; }
+    if (me && (r === 'signin' || r === 'signup') && !(r === 'signup' && !st && UI.su && UI.su.oauth)) { location.replace('#home'); return; }   // a provider account still finishing its sign-up stays on #signup
     // one stage per learner: a student studies only the courses they bought
     const plainStudent = me && st && !isGuest() && !['marker', 'admin'].includes(me.profile.role) && !Core.S.tester;
     if (plainStudent && !Core.myCourses().length && Core.levelOf(Core.STAGE) !== Core.learnerStage()) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }   // free plan: the learner's own stage
@@ -4122,6 +4140,9 @@
     if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => Backend.aiMark({ unit: Core.UNIT, qid: q.id, text: String(text || '') });
     try {
       if (Backend.demo && location.search.includes('reset')) Backend.demo.reset();
+      // back from Google / Microsoft: keep the session (or the error) before anything reads the address
+      const back = Backend.oauthReturn ? await Backend.oauthReturn().catch(() => ({ error: 'sign_in' })) : null;
+      if (back && back.error) { UI.oauthErr = back.error; history.replaceState(null, '', '#signin'); }
       await Core.boot(); C = Core.C;
     } catch (e) { console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
     render().finally(() => Loading.hideSplash());
