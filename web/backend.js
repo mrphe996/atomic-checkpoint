@@ -443,7 +443,7 @@
     const keep = s => { S = s; try { if (s) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); } catch (e) { } };
     async function auth(path, body) {
       const r = await fetch(`${URL_}/auth/v1/${path}`, { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error_code || j.error || 'auth_failed', { status: r.status, detail: j.msg || j.error_description }); return j;
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw err(((j.weak_password || {}).reasons || []).includes('pwned') ? 'pwned_password' : (j.error_code || j.error || 'auth_failed'), { status: r.status, detail: j.msg || j.error_description }); return j;
     }
     const sessionFrom = j => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 - 60000, user: j.user });
     async function token() {

@@ -369,3 +369,8 @@ ROWS += [
     ("Your account was signed in on another device.", "Tài khoản của bạn đã đăng nhập trên thiết bị khác.", "تم تسجيل الدخول إلى حسابك على جهاز آخر.", "आपका खाता दूसरे डिवाइस पर साइन इन हुआ।", "你的账号已在另一台设备上登录。"),
 ]
 ROWS += [("Tap one subject, two subjects, or the whole stage.", "Chọn một môn, hai môn hoặc cả Stage.", "اختر مادة واحدة أو مادتين أو المرحلة كاملة.", "एक विषय, दो विषय या पूरी स्टेज चुनें।", "选择一门、两门学科或整个年级。")]
+ROWS += [("This password has appeared in a data leak on another website. Please choose a different one.",
+          "Mật khẩu này đã từng bị lộ trên một trang web khác. Vui lòng chọn mật khẩu khác.",
+          "ظهرت كلمة المرور هذه في تسريب بيانات على موقع آخر. يرجى اختيار كلمة مرور مختلفة.",
+          "यह पासवर्ड किसी दूसरी वेबसाइट के डेटा लीक में आ चुका है। कृपया कोई दूसरा पासवर्ड चुनें।",
+          "这个密码曾在其他网站的数据泄露中出现过。请换一个密码。")]
