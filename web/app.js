@@ -36,7 +36,7 @@
   // { t: { English text: translation }, p: [[English with {} for a number and {t} for a name or title, translation], …] }
   // shortcut: the page is translated after it is drawn, by exact text; lesson content (questions, notes, titles) and the staff pages stay English; move to keyed strings if a string is missed often
   const LANGS = { en: 'English', vi: 'Tiếng Việt', ar: 'العربية', hi: 'हिन्दी', zh: '中文' };
-  const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } l = l || (navigator.language || '').slice(0, 2).toLowerCase(); return LANGS[l] ? l : 'en'; })();
+  const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } return LANGS[l] ? l : 'en'; })();   // English unless the visitor picked another language (the browser language is not used)
   let DICT = null, PATS = [], trBusy = false; const TRC = new Map();
   const SKIP = '.qp, .opt, .opts, .why, .stepwhy, .notes, .reader, .tmsg, [data-notr], script, style, svg, textarea, input, code, .katex';
   function trText(raw) {
