@@ -3766,17 +3766,20 @@
   // plans: one payment for 6 months or 1 year, no automatic renewal (see the plan model next to the VietQR code)
   function viewPricing() {
     const m = $main(); const me = Core.S.me;
-    const plan = (id, name, price, sub, pts, cta, hl) => el('div', { class: 'card plan' + (hl ? ' cur' : ''), id }, hl ? el('span', { class: 'tag adv' }, `Best value · save ${OFF12}%`) : null, el('h3', {}, name),
-      el('div', { class: 'price' }, price), sub ? el('small', { class: 'muted' }, sub) : null, el('ul', {}, ...pts.map(p => el('li', {}, bold(p)))), cta);
+    // ics: one library drawing for the card, then one per point (missing drawings fall back to a plain bullet)
+    const art = (n, z) => window.Art && Art.has(n) ? el('span', { class: 'planart', 'aria-hidden': 'true', html: Art.svg(n, z) }) : null;
+    const plan = (id, name, price, sub, pts, cta, hl, ics = []) => el('div', { class: 'card plan' + (hl ? ' cur' : ''), id }, hl ? el('span', { class: 'tag adv' }, `Best value · save ${OFF12}%`) : null,
+      el('div', { class: 'planhead' }, art(ics[0], 56), el('h3', {}, name)),
+      el('div', { class: 'price' }, price), sub ? el('small', { class: 'muted' }, sub) : null, el('ul', { class: 'planpts' }, ...pts.map((p, i) => el('li', {}, art(ics[i + 1], 30) || el('span', { class: 'planart dot' }), bold(p)))), cta);
     const cta = (t, cls, term) => el('a', { class: 'btn ' + cls, href: me ? '#plans' : '#signup', onclick: () => { if (term) UI.term = term; } }, t);
     const per = t => `One subject ${planPrice(1, t)} · two ${planPrice(2, t)} · all three ${planPrice(3, t)}`;
     m.append(el('div', { style: 'text-align:center' }, el('span', { class: 'eyebrow' }, 'PLANS'), el('h1', { style: 'margin:4px 0' }, 'Two plans. One payment.'),
       el('p', { class: 'muted', id: 'oneTimeNote' }, 'Choose 6 months or 1 year. You pay once for the plan – there is no automatic renewal. When a plan ends the course closes and your progress is kept for when you renew.')),
       el('div', { class: 'plans' },
-        plan('planFree', 'Free', BANK() ? '0đ' : '$0', '', [`Unit ${Core.FREE_UNIT} of your stage`, 'Every lesson video of that unit, with pause questions', '8 Core questions in each section', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free')),
-        plan('plan6', '6 months · Basic', planPrice(1, '6m'), per('6m'), ['One, two or all three subjects of your stage', ...IN_PLAN, 'Move on to the next stage at 70 %'], cta('Choose 6 months', 'primary', '6m')),
-        plan('plan12', '1 year · with Tutor', planPrice(1, '12m'), per('12m'), ['Everything in the 6-month plan, for 12 months', ...IN_YEAR], cta('Choose 1 year', 'gold', '12m'), true)),
-      el('p', { class: 'muted', style: 'text-align:center' }, BANK() ? `Giá chưa gồm ${Number.isFinite(VQR.vat) ? VQR.vat : 10}% VAT. Thanh toán bằng chuyển khoản ngân hàng (VietQR). / Prices before VAT; pay by bank transfer.`
+        plan('planFree', 'Free', BANK() ? '0đ' : '$0', '', [`Unit ${Core.FREE_UNIT} of your stage`, 'Every lesson video of that unit, with pause questions', '8 Core questions in each section', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free'), false, ['gift', 'book', 'play', 'pencil', 'fire']),
+        plan('plan6', '6 months · Basic', planPrice(1, '6m'), per('6m'), ['One, two or all three subjects of your stage', ...IN_PLAN, 'Move on to the next stage at 70 %'], cta('Choose 6 months', 'primary', '6m'), false, ['books', 'books', 'play', 'book', 'pencil', 'testtube', 'check', 'certificate', 'trophy']),
+        plan('plan12', '1 year · with Tutor', planPrice(1, '12m'), per('12m'), ['Everything in the 6-month plan, for 12 months', ...IN_YEAR], cta('Choose 1 year', 'gold', '12m'), true, ['robot', 'calendar', 'bulb', 'microphone', 'gift'])),
+      el('p', { class: 'muted', style: 'text-align:center' }, BANK() ? `Prices before ${Number.isFinite(VQR.vat) ? VQR.vat : 10}% VAT. Pay by bank transfer (VietQR).`
         : 'Prices in US dollars. At checkout Paddle, our reseller, shows the price in your currency including VAT/GST where it applies.'), faq());
   }
 
