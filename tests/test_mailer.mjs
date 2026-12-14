@@ -24,3 +24,10 @@ assert.strictEqual(rows[1].status, 'failed'); assert.match(rows[1].error, /resen
 assert.deepStrictEqual(mails[0], { from: 'Camday <hi@camday.academy>', to: ['a@x.dev'], subject: 'S1', text: 'B1' });
 assert.deepStrictEqual(await flush(env({ RESEND_API_KEY: 'k', MAIL_FROM: 'x' }), fake), { sent: 0, failed: 0 });   // nothing sent twice
 console.log('mailer ok');
+
+// templated rows: the weekly report is rendered as HTML + text from its data
+import { view } from '../supabase/functions/mailer/mailer.js';
+const v = view({ id: 9, kind: 'weekly_report', data: { lang: 'en', name: 'Ann', mins: 30, lessons: 1, questions: 5, tests: [], courses: [], unsub: 't', site: 'https://x.dev' } });
+assert.ok(v.html.includes('<html') && v.text.includes("Ann's week on Camday") && v.text.includes('https://x.dev/#unsub-t'));
+assert.deepStrictEqual(view({ id: 10, kind: 'unit_complete', data: null, body: 'B' }), {});
+console.log('mailer templates ok');

@@ -40,6 +40,9 @@ def answer(pg, box, q, right):
             # arrows (→) are drawn as icons, so compare the chip text without them
             n = lambda x: ' '.join(x.replace('→', ' ').split())
             next(c for c in pg.query_selector_all(f'{box} .mchip') if n(c.inner_text()) == n(p['r'])).click()
+    elif t == 'num':   # a far-off value is wrong; the right one is the answer with its unit
+        pg.fill(f'{box} .numin', str(q['answer'] if right else q['answer'] * 10 + 999))
+        if q.get('unit') != '×': pg.select_option(f'{box} .numrow select', q['units'][0])
     elif t == 'explain':
         pg.fill(f'{box} textarea', q['model'] if right else 'I am not sure about this one at all.')
     pg.click(f'{box} button:has-text("Check")')
@@ -53,7 +56,7 @@ def plain(acc): return next(a for a in acc if not (a.startswith('/') and a.rfind
 
 def lesson(pg, stage, unit, sid, phone):
     tag = f"{'phone' if phone else 'computer'} S{stage} {sid}"; R = sid.replace('.', '-')
-    pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit}", timeout=8000)
+    pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit} && !!Core.sec('{sid}')", timeout=20000)
     s = pg.evaluate(f"(()=>{{const s=Core.sec('{sid}'); return {{lv:s.lv, stops:s.stops, prac:s.prac.slice(0,10)}}}})()")
     ok(bool(s['lv']), f"{tag}: the lesson has its new video ({s['lv'] and s['lv']['src']})")
     kinds = [x['q']['type'] for x in s['stops']]
@@ -64,7 +67,7 @@ def lesson(pg, stage, unit, sid, phone):
         t = s['lv']['times'][x['id']]; q = x['q']
         if i == 2:   # leave and come back half-way: answers and place are kept
             pg.evaluate("location.hash='home'"); pg.wait_for_timeout(300); pg.goto(BASE + '#home'); pg.wait_for_function("window.Core && Core.cur && Core.cur()", timeout=15000)
-            pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit}", timeout=8000)
+            pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit} && !!Core.sec('{sid}')", timeout=20000)
             kept = pg.evaluate(f"Object.values(Core.vstate(Core.cur(),'{sid}').stops).filter(r=>r.done).length")
             pos = pg.evaluate(f"Core.vstate(Core.cur(),'{sid}').pos")
             ok(kept == 2 and abs(pos - s['lv']['times'][s['stops'][1]['id']]) < 1.5, f"{tag}: after reloading, 2 answers kept and the video remembers {pos:.1f} s")
@@ -100,7 +103,7 @@ def lesson(pg, stage, unit, sid, phone):
     # Practice: the new groups first
     pg.evaluate(f"location.hash='ex-{R}'"); pg.wait_for_timeout(800)
     first = [q['type'] for q in s['prac'][:8]]
-    if not s['lv'].get('reframed'):   # an old video in the new frame keeps its old Practice for now
+    if not (s['lv'].get('reframed') or s['lv'].get('oldvoice')):   # an old video in the new frame keeps its old Practice for now
         ok(sum(k in ('short', 'cloze') for k in first) >= 4 and 'match' in first, f"{tag}: Practice starts with fill-in and match questions {first}")
     return tag
 

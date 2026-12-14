@@ -519,6 +519,7 @@
       el('div', { class: 'dsegs' }, ...C.sections.map(s => el('span', { class: Core.secDone(st, s) ? 'on' : (8 - Core.reqLeft(st, s).length) ? 'half' : '' }))),
       el('small', {}, `Core questions: ${totalReq} of ${C.sections.length * 8}`),
       el('a', { class: 'btn gold', href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', id: 'dashTest' }, isGuest() ? 'Sign up to take the test' : ts.state === 'passed' ? 'See my result' : ts.state === 'ready' ? 'Start the test' : 'Preview the test', el('span', { class: 'arr' }, ' →'))));
+    if (!isGuest()) { aside.append(examCard()); const gc = gapCard(); if (gc) aside.append(gc); }
     // aside: leaderboard
     const lb = el('section', { class: 'card dside' }, el('div', { class: 'dth' }, el('b', { class: 'lex' }, 'Leaderboard'), el('span', { class: 'bob', html: AtomicIcons.html('trophy', { size: 24, color: '#935A00' }) })));
     const lbBody = el('div', { class: 'dlb' }, Loading.skeleton('lines')); lb.append(lbBody, el('a', { class: 'ul', href: '#board' }, 'Full leaderboard →'));
@@ -538,6 +539,72 @@
       el('a', { class: 'ul', href: '#profile' }, 'See full report →')));
     aside.append(el('section', { class: 'dknow' }, el('span', { class: 'pulse', html: AtomicIcons.html('bulb', { size: 18 }) }),
       el('span', {}, el('b', {}, 'Did you know? '), Core.IS_MATHS ? '√2 cannot be written as a fraction – its decimal digits never end and never repeat.' : 'Some nerve cells are only about 0.1 mm wide but can be up to 1 metre long.')));
+  }
+  // ---- exam estimate (Checkpoint at Stages 6 and 9, end-of-stage test otherwise) and a revision plan to the chosen sitting ----
+  function examCard() {
+    const code = Core.STAGE, RC = window.ReportCore, box = el('section', { class: 'card dside', id: 'examCard' },
+      el('div', { class: 'dth' }, el('b', { class: 'lex' }, RC.isCheckpoint(code) ? 'Checkpoint estimate' : 'End-of-stage estimate'), el('span', { class: 'bob', html: AtomicIcons.html('target', { size: 24, color: '#0149AF' }) })));
+    const body = el('div', {}, Loading.skeleton('lines')); box.append(body);
+    Backend.bestScores(st.id).then(best => {
+      body.innerHTML = '';
+      const units = Core.INDEX.units.filter(u => u.ready).map(u => ({ unit: u.id || Core.unitId(u.n), n: u.n, t: u.t })), e = RC.estimate(units, best);
+      const ses = RC.sessions(new Date(), 3), saved = ((Core.S.states || {}).plan || {}).exam, key = ses.some(x => x.key === saved) ? saved : ses[0].key;
+      const pick = el('select', { id: 'examSession', 'aria-label': 'Exam sitting' }, ...ses.map(x => el('option', { value: x.key }, RC.sessionLabel(x.key)))); pick.value = key;
+      const planBox = el('div', { id: 'examPlan' });
+      const drawPlan = k => { planBox.innerHTML = ''; const w = RC.weeksLeft(k), pl = RC.plan(e, w);
+        planBox.append(el('small', { class: 'muted' }, `${w} week${w === 1 ? '' : 's'} to go`));
+        if (Core.freeMode()) { planBox.append(el('p', { class: 'muted', style: 'margin:6px 0' }, 'Your week-by-week revision plan comes with the full course.'), el('a', { class: 'btn small gold', href: '#plans' }, 'See plans')); return; }
+        if (!pl.todo.length) { planBox.append(el('p', { style: 'margin:6px 0' }, 'Every unit is at 80% or more – keep it fresh with mock papers.')); return; }
+        planBox.append(el('ol', { class: 'xplan', style: 'margin:6px 0 0;padding-left:20px' }, ...pl.weeks.slice(0, 4).map(x => el('li', {}, x.mock ? el('span', {}, `Week ${x.week}: mock papers and your weakest topics`)
+          : el('span', {}, `Week ${x.week}: `, ...x.units.flatMap((u, i) => [i ? ', ' : '', el('a', { href: '#u-' + u.n }, `Unit ${u.n}`)]))))),
+          pl.weeks.length > 4 ? el('small', { class: 'muted' }, `…and ${pl.weeks.length - 4} more week${pl.weeks.length - 4 === 1 ? '' : 's'}`) : null); };
+      pick.onchange = () => { (Core.S.states = Core.S.states || {}).plan = { exam: pick.value }; Backend.saveProgress(st.id, 'plan', { exam: pick.value }).catch(() => { }); drawPlan(pick.value); };
+      body.append(el('div', { class: 'xest' }, el('b', { id: 'examScale', style: 'font-size:30px' }, `${e.scale}`), el('span', { class: 'muted' }, ' / 6.0')),
+        el('small', { class: 'muted' }, `Range ${e.low}–${e.high} · from ${e.tested} of ${e.total} Unit Tests. An estimate, not an official Cambridge score.`),
+        el('div', { style: 'display:flex;gap:8px;align-items:center;margin:10px 0 4px' }, el('b', {}, 'Exam:'), pick), planBox);
+      drawPlan(key);
+    }).catch(() => { body.innerHTML = ''; body.append(el('p', { class: 'muted' }, 'The estimate could not load.')); });
+    return box;
+  }
+  // ---- the placement quiz's weak units, each with a short practice set (part of a paid course) ----
+  function gapCard() {
+    const P = (Core.S.states || {}).placement; if (!P || !P.results) return null;
+    const rows = Object.entries(P.results).flatMap(([code, r]) => (r.units || []).filter(u => u.pct < 60).map(u => ({ code: +code, ...u })));
+    if (!rows.length) return null;
+    const rep = P.repaired || {}, paid = !Core.freeMode();
+    return el('section', { class: 'card dside', id: 'gapCard' }, el('b', { class: 'lex' }, 'Fix the gaps'),
+      el('small', { class: 'muted' }, `From your Stage ${P.quiz_stage} placement quiz – units below 60%.`),
+      ...rows.map(u => { const k = `${u.code}-${u.n}`, done = (rep[k] || 0) >= 75;
+        return el('div', { class: 'wrev', style: 'display:flex;gap:8px;align-items:center;justify-content:space-between' },
+          el('span', {}, el('b', {}, `${window.ReportCore.courseName(u.code)} · Unit ${u.n}`), el('br'), el('small', {}, `${u.t} – quiz ${u.pct}%${rep[k] != null ? ` · practice ${rep[k]}%` : ''}`)),
+          done ? el('span', { class: 'status done' }, '✓ Fixed') : paid ? el('a', { class: 'btn small', href: `#gaps-${k}` }, 'Practise') : el('span', { class: 'muted' }, '🔒')); }),
+      paid ? null : el('a', { class: 'btn small gold', href: '#plans', style: 'margin-top:8px' }, 'Unlock the gap practice'));
+  }
+  async function viewGaps(code, n) {
+    const m = $main(); if (Core.freeMode()) { m.append(guestWall('The gap practice comes with the full course')); return; }
+    const P = (Core.S.states || {}).placement || {}, idx = await (await fetch(`content/stage${code}.json`)).json(), u = idx.units.find(x => x.n === n);
+    if (!u) return go('home');
+    const pack = await (await fetch(`content/${u.id}.json`)).json(), ok = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher;   // markable in the browser, no recording
+    const qs = QE.shuffle(pack.sections.flatMap(s => (s.req || []).concat(s.prac || []).filter(ok)), st.id + ':gap:' + code + '-' + n).slice(0, 8), recs = qs.map(() => ({ tries: 0 }));
+    const result = el('div', { 'aria-live': 'polite' });
+    m.append(bar(`Fix the gaps › ${ReportCore.courseName(code)} · Unit ${n}`), el('h2', {}, `${ReportCore.courseName(code)} · Unit ${n}: ${u.t}`),
+      el('p', { class: 'muted' }, `${qs.length} questions from this unit. Get 75% right first time to mark the gap as fixed.`));
+    const finish = () => { if (!recs.every(r => r.done)) return; const pct = Math.round(recs.filter(r => r.first).length / recs.length * 100);
+      const rep = Object.assign({}, P.repaired, { [`${code}-${n}`]: Math.max(pct, (P.repaired || {})[`${code}-${n}`] || 0) }), next = Object.assign({}, P, { repaired: rep });
+      Core.S.states.placement = next; Backend.saveProgress(st.id, 'placement', next).catch(() => { });
+      result.innerHTML = ''; result.append(el('div', { class: 'banner ' + (pct >= 75 ? 'info' : 'adv'), id: 'gapResult' }, el('b', {}, `${pct}% right first time. `), pct >= 75 ? 'Gap fixed – well done!' : 'Not yet – look back at the questions you missed, then try again tomorrow.'),
+        el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard')); if (pct >= 75) confetti(); };
+    qs.forEach((q, i) => { const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `${i + 1}/${qs.length}`)); m.append(card);
+      QE.practice(q, card, { rec: recs[i], seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (!r.done) { r.done = true; r.first = !!r.ok && r.tries === 1; } finish(); } }); });
+    m.append(result);
+  }
+  // the link in every weekly e-mail: switches reports off after one click (a click, so mail scanners that open links do not)
+  function viewUnsub(token) {
+    const out = el('p', { 'aria-live': 'polite' });
+    $main().append(narrow(el('h1', {}, 'Weekly report e-mails'), el('p', {}, 'Stop the weekly progress e-mails for this learner? / Ngừng nhận email báo cáo hằng tuần?'),
+      el('button', { class: 'btn primary', type: 'button', id: 'unsubBtn', onclick: async ev => { ev.target.disabled = true;
+        try { const ok = await Backend.reportUnsubscribe(token); out.textContent = ok ? 'Done – no more weekly reports. The learner can switch them on again in Settings. / Đã ngừng gửi.' : 'This link is not valid any more.'; }
+        catch (x) { ev.target.disabled = false; out.textContent = 'Something went wrong. Please try again.'; } } }, 'Stop the weekly e-mails'), out));
   }
   const statTile = (ic, big, small) => el('div', { class: 'tile', style: 'cursor:default' }, el('span', { class: 'ti' }, ic), el('b', {}, big), el('small', {}, small));
   function levelCards() {
@@ -3711,7 +3778,7 @@
             let paid = !NOPAY; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); } catch (x) { } C = Core.C; st = Core.cur(); }
-            if (F.plDone && st && st.id) Backend.saveProgress(st.id, 'placement', Object.assign({ chose_stage: lv }, F.plDone)).catch(() => { });   // placement quiz results, shown to staff in Admin › Users
+            if (F.plDone && st && st.id) { const pl = Object.assign({ chose_stage: lv }, F.plDone); (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); }   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `You are on the free plan: Unit ${Core.FREE_UNIT} is open.`);
             if (NOPAY) { UI.vqrKeys = courses; go('plans'); return; }   // pay by bank transfer for the subjects just chosen
             UI.arrived = F.stage; confetti(); go('home');
@@ -3768,11 +3835,12 @@
     const gr = el('select', { id: 'setGrade' }, el('option', { value: '' }, '—'), ...SCHOOL_YEARS.map(([y]) => el('option', { value: y }, y))); if (l.grade && !SCHOOL_YEARS.some(([y]) => y === l.grade)) gr.append(el('option', { value: l.grade }, l.grade)); gr.value = l.grade || '';
     const school = el('input', { type: 'text', id: 'setSchool', value: l.school_other || '', maxlength: 120, placeholder: 'Type the name of your school' });
     const parent = el('input', { type: 'email', id: 'setParent', value: l.parent_email || '', placeholder: 'optional' });
+    const weekly = el('input', { type: 'checkbox', id: 'setWeekly' }); weekly.checked = l.report_weekly !== false;
     const save = el('button', { class: 'btn primary', type: 'button', id: 'setSave', onclick: async () => {
       e.textContent = ''; msg.textContent = '';
       const pe = parent.value.trim(); if (pe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) { e.textContent = 'That parent email does not look right.'; return; }
       if (nick.value.trim().length < 2) { e.textContent = ERR.bad_nickname; return; }
-      try { await Backend.updateLearner(l.id, { nickname: nick.value.trim(), certificate_name: full.value.trim() || null, grade: gr.value || null, school_id: null, school_other: school.value.trim() || null, parent_email: pe || null });
+      try { await Backend.updateLearner(l.id, { nickname: nick.value.trim(), certificate_name: full.value.trim() || null, grade: gr.value || null, school_id: null, school_other: school.value.trim() || null, parent_email: pe || null, report_weekly: weekly.checked });
         await Core.refreshAccount(); const nl = Core.S.learners.find(x => x.id === l.id); if (nl) { st.learner = nl; st.alias = nl.nickname; st.name = nl.certificate_name || nl.nickname; } QE.setTxt(msg, 'Saved ✓'); } catch (x) { e.textContent = errText(x); }
     } }, 'Save changes');
     const lb = el('input', { type: 'checkbox', id: 'setBoard' }); lb.checked = !!l.leaderboard_opt_in;
@@ -3780,7 +3848,8 @@
     pageHero('ACCOUNT', 'Settings', `Signed in as ${Core.S.me.user.email}`, statCard(initialChip(44), st.alias, l.grade || `Cambridge ${Core.stageLabel()} learner`));
     m.append(
       el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school))),
-      el('section', { class: 'card' }, el('h2', {}, '📧 Parent or guardian'), el('div', { class: 'form' }, field('Parent or guardian’s email (optional)', parent, 'We send them one short email when you finish a unit. Leave empty to send nothing.'))),
+      el('section', { class: 'card' }, el('h2', {}, '📧 Parent or guardian'), el('div', { class: 'form' }, field('Parent or guardian’s email (optional)', parent, 'We send them one short email when you finish a unit. Leave empty to send nothing.'),
+        el('label', { class: 'chk', style: 'display:flex;gap:10px;align-items:flex-start' }, weekly, el('span', {}, el('b', {}, 'Weekly report every Sunday'), el('br'), el('small', { class: 'muted' }, 'Minutes studied, lessons and Unit Tests done, units to work on, and the exam estimate. Every e-mail has a link to stop them.'))))),
       el('div', { class: 'btnrow' }, save, msg), e,
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
         return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : null,
@@ -3995,6 +4064,8 @@
       if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   // old Read links open the Reading round of Practice else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (PP && /^ppm?-[0-9a-f-]{36}$/.test(r)) { if (!me) go('signin'); else if (r.startsWith('ppm-')) await PP.markView(r.slice(4)); else await PP.view(r.slice(3)); }
+      else if (/^unsub-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(6));
+      else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }

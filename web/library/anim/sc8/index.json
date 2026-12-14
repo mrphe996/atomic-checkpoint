@@ -1,0 +1,662 @@
+[
+ {
+  "name": "blocks",
+  "file": "sc8/blocks.svg",
+  "parts": "parts b1 b2 b3 (blocks, show them one by one with DROP), l1 l2 l3 (their labels)"
+ },
+ {
+  "name": "plate",
+  "file": "sc8/plate.svg",
+  "parts": "parts s1–s5 (carbohydrates, proteins, fats and oils, vitamins, minerals), w (water), f (fibre), tag (the 'not nutrients' tag)"
+ },
+ {
+  "name": "iodine",
+  "file": "sc8/iodine.svg",
+  "parts": "parts dropper (move it with visit()), o1–o4 (the orange-brown drop on each food), k1 and k3 (bread and potato turn blue-black),\nq1–q4 (question marks), t1–t4 (result tags)"
+ },
+ {
+  "name": "car",
+  "file": "sc8/car.svg",
+  "parts": "parts w1 w2 (wheels, spin with SPIN), needle (data-o at its base), f1 f2 f3 (bread, rice, potato sliding into the tank), road"
+ },
+ {
+  "name": "energy_curves",
+  "file": "sc8/energy_curves.svg",
+  "parts": "parts sugar, starch (curves, DRAW them), ls, lt (their labels), fat (the 'extra → stored as fat' note)"
+ },
+ {
+  "name": "gut",
+  "file": "sc8/gut.svg",
+  "parts": "parts tube (DRAW it), path (FLOW food along it), fb (the fibre label)"
+ },
+ {
+  "name": "repair",
+  "file": "sc8/repair.svg",
+  "parts": "parts g1–g4 (new 'cells' that fill the gaps; SHOW one by one), tag"
+ },
+ {
+  "name": "kj_bars",
+  "file": "sc8/kj_bars.svg",
+  "parts": "parts bar1–bar4 (data-o at the bottom: grow with GROW), v1–v4 (their values)"
+ },
+ {
+  "name": "bear",
+  "file": "sc8/bear.svg",
+  "parts": "parts store (the fat bar inside the bear, data-o at its left: shrink with USE), z (sleep marks, float them), tag"
+ },
+ {
+  "name": "vitamins",
+  "file": "sc8/vitamins.svg",
+  "parts": "parts a, c, d (cards, SHOW them), sun, rays (sun rays, turn with SPIN), warn (the 'too much' tag)"
+ },
+ {
+  "name": "blood",
+  "file": "sc8/blood.svg",
+  "parts": "parts lung (the oxygen source), path (FLOW shape='cell' along it), o2 (oxygen tags), tag"
+ },
+ {
+  "name": "glasses",
+  "file": "sc8/glasses.svg",
+  "parts": "parts g1–g8 (water in each glass, data-o at the bottom: fill with GROW), extra (the 'more on hot days' tag), out (ways we lose water)"
+ },
+ {
+  "name": "calcium",
+  "file": "sc8/calcium.svg",
+  "parts": "parts foods (milk, cheese, greens), bone (glows when built), tag"
+ },
+ {
+  "name": "fuel_order",
+  "file": "sc8/fuel_order.svg",
+  "parts": "parts c1 c2 c3 (the three stores, SHOW in turn), a1 a2 (arrows, DRAW), bal (the 'balance' tag)"
+ },
+ {
+  "name": "balance",
+  "file": "sc8/balance.svg",
+  "parts": "parts beam (data-o at its middle: tip it with TIP), fat (the 'extra stored as fat' tag)"
+ },
+ {
+  "name": "needs",
+  "file": "sc8/needs.svg",
+  "parts": "parts p1 p2 p3 (child, older adult, athlete), n1 n2 n3 (their needs)"
+ },
+ {
+  "name": "eat_plate",
+  "file": "sc8/eat_plate.svg",
+  "parts": "parts h (the fruit-and-vegetable half), q1 (starchy quarter), q2 (protein quarter), tips (water, healthier oils, stay active)"
+ },
+ {
+  "name": "malnutrition",
+  "file": "sc8/malnutrition.svg",
+  "parts": "parts mark (slides along the scale: SLIDE), l (too little), m (just right), r (too much)"
+ },
+ {
+  "name": "lunchbox",
+  "file": "sc8/lunchbox.svg",
+  "parts": "parts i1–i5 (sandwich, egg, carrots, orange, water), t1–t5 (what each gives)"
+ },
+ {
+  "name": "junk_lunch",
+  "file": "sc8/junk_lunch.svg",
+  "parts": "parts q (question marks), miss (the 'missing: protein, fruit and vegetables' tag)"
+ },
+ {
+  "name": "sleep",
+  "file": "sc8/sleep.svg",
+  "parts": "parts moon, z (float them), clock hand (data-o at the centre: turn with SWEEP)"
+ },
+ {
+  "name": "exercise",
+  "file": "sc8/exercise.svg",
+  "parts": "parts e1 e2 e3 (runner, weight lifter, stretch), l1 l2 l3 (what each does)"
+ },
+ {
+  "name": "heart_rate",
+  "file": "sc8/heart_rate.svg",
+  "parts": "parts b1 b2 (bars, data-o at the bottom: GROW), v1 v2 (values), d (the 'fell by ?' arrow)"
+ },
+ {
+  "name": "smoking",
+  "file": "sc8/smoking.svg",
+  "parts": "parts smoke (puffs: FLOAT them), s1 s2 s3 (the three substances), lungs"
+ },
+ {
+  "name": "cattle",
+  "file": "sc8/cattle.svg",
+  "parts": "parts gas (CO₂ and methane clouds), t1–t4 (trees that go: CUT), burger"
+ },
+ {
+  "name": "skeleton",
+  "file": "sc8/skeleton.svg",
+  "parts": "parts skull, ribs (protect organs: GLOW), brain, heart, spine, pelvis, arm, leg"
+ },
+ {
+  "name": "joints",
+  "file": "sc8/joints.svg",
+  "parts": "parts ball (turns: SWING_BALL), door (swings: SWING_DOOR), lower (the forearm of the elbow: BEND)"
+ },
+ {
+  "name": "model_arm",
+  "file": "sc8/model_arm.svg",
+  "parts": "parts lower (the lower card, data-o at the elbow: BEND), band (the elastic, stretched or slack), push, pull (arrows)"
+ },
+ {
+  "name": "muscle_pair",
+  "file": "sc8/muscle_pair.svg",
+  "parts": "parts fore (forearm, data-o at the elbow: BEND), bi (biceps: BULGE), tri (triceps), lb, lt (labels: contracts/relaxes)"
+ },
+ {
+  "name": "airways",
+  "file": "sc8/airways.svg",
+  "parts": "parts trachea, bronchi, bronchioles (DRAW them), alveoli (SHOW), dia (the diaphragm), l1–l4 (labels)"
+ },
+ {
+  "name": "chest",
+  "file": "sc8/chest.svg",
+  "parts": "parts cage (ribs: data-o centre, BREATHE scales it), dia (diaphragm: DIA moves it down), air (arrows in / out), lin, lout (labels)"
+ },
+ {
+  "name": "limewater",
+  "file": "sc8/limewater.svg",
+  "parts": "parts p1, p2 (bubble paths: FLOW), milky (the breathed-out tube turns milky: SHOW), cloud (the room-air tube a little cloudy)"
+ },
+ {
+  "name": "gas_bars",
+  "file": "sc8/gas_bars.svg",
+  "parts": "parts o1 o2 c1 c2 (bars: GROW), v1–v4 (values)"
+ },
+ {
+  "name": "exchange",
+  "file": "sc8/exchange.svg",
+  "parts": "parts po, pc (paths: oxygen into the blood, carbon dioxide out; FLOW), lo, lc (labels)"
+ },
+ {
+  "name": "mito_cell",
+  "file": "sc8/mito_cell.svg",
+  "parts": "parts m1 m2 m3 (mitochondria: GLOW), glu (glucose in), o2 (oxygen in)"
+ },
+ {
+  "name": "blood_tube",
+  "file": "sc8/blood_tube.svg",
+  "parts": "parts plasma, wbc, rbc (layers: SHOW from the bottom), lp, lw, lr (labels)"
+ },
+ {
+  "name": "blood_cells",
+  "file": "sc8/blood_cells.svg",
+  "parts": "parts rbc (front and side view), wbc (the white cell, data-o centre: ENGULF), germ (a pathogen: fades), plt (platelets), clot (the scab)"
+ },
+ {
+  "name": "blood_groups",
+  "file": "sc8/blood_groups.svg",
+  "parts": "parts d1–d4 (A, B, AB, O drops), arrows (from O negative to every group: DRAW), tag"
+ },
+ {
+  "name": "levels",
+  "file": "sc8/levels.svg",
+  "parts": "parts pop, com, eco (population → community → ecosystem, nested: SHOW in turn), sun, rain"
+ },
+ {
+  "name": "habitats",
+  "file": "sc8/habitats.svg",
+  "parts": "parts f, g, d, w, s (forest, grassland, desert, freshwater, ocean panels: SHOW)"
+ },
+ {
+  "name": "choice_chamber",
+  "file": "sc8/choice_chamber.svg",
+  "parts": "parts w1–w12 (woodlice: the moving ones go with CRAWL), dark (the damp dark half)"
+ },
+ {
+  "name": "daisy_bars",
+  "file": "sc8/daisy_bars.svg",
+  "parts": "parts b1 b2 b3 (bars: GROW), v1 v2 v3"
+ },
+ {
+  "name": "adaptations",
+  "file": "sc8/adaptations.svg",
+  "parts": "parts mk (monkey), dl (dolphin), m1–m3, d1–d4 (labels)"
+ },
+ {
+  "name": "seed_vault",
+  "file": "sc8/seed_vault.svg",
+  "parts": "parts jars (SHOW), therm (the −20 °C tag), dark (lights go out)"
+ },
+ {
+  "name": "banyan",
+  "file": "sc8/banyan.svg",
+  "parts": "parts t (tree), b (bats), o (owl and hawk), x (the cross on the tree), a1 a2 (arrows); fade b and o with FADE"
+ },
+ {
+  "name": "fragments",
+  "file": "sc8/fragments.svg",
+  "parts": "parts road (DRAW), r2 (the second road), split (the gap), ani (animals stuck)"
+ },
+ {
+  "name": "two_jars",
+  "file": "sc8/two_jars.svg",
+  "parts": "parts green (the fertiliser jar turns green: SHOW), drops (fertiliser drops: FALL), sun"
+ },
+ {
+  "name": "mercury",
+  "file": "sc8/mercury.svg",
+  "parts": "parts c1–c4 (food chain steps: SHOW), m1–m4 (mercury dots, more each step: GROW)"
+ },
+ {
+  "name": "helium",
+  "file": "sc8/helium.svg",
+  "parts": "parts nuc, s1 (SPIN), lp, ln, le (labels for proton, neutron, electron)"
+ },
+ {
+  "name": "bricks",
+  "file": "sc8/bricks.svg",
+  "parts": "parts h, he (one-stud and two-stud blocks), city (a small build of many blocks)"
+ },
+ {
+  "name": "balloon_water",
+  "file": "sc8/balloon_water.svg",
+  "parts": "parts bal (balloon: comes close with NEAR), straight, bent (the water stream), minus"
+ },
+ {
+  "name": "charges",
+  "file": "sc8/charges.svg",
+  "parts": "parts r1 r2 (like charges: REPEL apart), a1 a2 (opposite: ATTRACT together)"
+ },
+ {
+  "name": "sodium",
+  "file": "sc8/sodium.svg",
+  "parts": "parts nuc, s1 s2 s3 (shells), out1 (the single outer electron, leaves with LEAVE), lab"
+ },
+ {
+  "name": "carbon",
+  "file": "sc8/carbon.svg",
+  "parts": "parts nuc, s1 s2"
+ },
+ {
+  "name": "hydrogen_pair",
+  "file": "sc8/hydrogen_pair.svg",
+  "parts": "parts a, b (two hydrogen atoms: JOIN them), share (the shared pair), lab"
+ },
+ {
+  "name": "isotopes",
+  "file": "sc8/isotopes.svg",
+  "parts": "parts c12, c14"
+ },
+ {
+  "name": "models",
+  "file": "sc8/models.svg",
+  "parts": "parts m1–m5 (Dalton 1803, Thomson 1904, Rutherford 1911, Bohr 1913, Schrödinger 1926)"
+ },
+ {
+  "name": "gold_foil",
+  "file": "sc8/gold_foil.svg",
+  "parts": "parts beam (the alpha beam path), p1 (straight through), p2 p3 (deflected), p4 (bounced back), hits"
+ },
+ {
+  "name": "matter_tree",
+  "file": "sc8/matter_tree.svg",
+  "parts": "parts n0 (matter), n1 (pure substances), n2 (mixtures), n3 n4 (element, compound), n5 n6 (homogeneous, heterogeneous), lines l1–l6 (DRAW)"
+ },
+ {
+  "name": "two_beakers_mix",
+  "file": "sc8/two_beakers_mix.svg",
+  "parts": "parts hetero (oil on water, layers you can see), homo (salt water, one even liquid), lh, lo (labels)"
+ },
+ {
+  "name": "dissolve",
+  "file": "sc8/dissolve.svg",
+  "parts": "parts cube (the sugar cube: MELT), dots (solute particles spread in the water: SHOW), ls, lv (solute, solvent labels)"
+ },
+ {
+  "name": "purity_bar",
+  "file": "sc8/purity_bar.svg",
+  "parts": "parts cu (the copper part of the bar: GROW from the left), v (the answer)"
+ },
+ {
+  "name": "carats",
+  "file": "sc8/carats.svg",
+  "parts": "parts c24, c18 (bars: GROWX), v24, v18"
+ },
+ {
+  "name": "separations",
+  "file": "sc8/separations.svg",
+  "parts": "parts m1–m5 (handpicking, sieving, filtration, evaporation, distillation: SHOW), drip (filtrate path: FLOW), steam (FLOAT)"
+ },
+ {
+  "name": "chromatography",
+  "file": "sc8/chromatography.svg",
+  "parts": "parts water (soaks up: GROW from the bottom), ink (the black spot), y, r, b (dyes: RISE_Y/R/B), lab"
+ },
+ {
+  "name": "concentration",
+  "file": "sc8/concentration.svg",
+  "parts": "parts low, high (beakers with few and many particles)"
+ },
+ {
+  "name": "saturated",
+  "file": "sc8/saturated.svg",
+  "parts": "parts pile (undissolved sugar at the bottom: SHOW), cubes (1 cube at 10 °C, 3 at 40 °C)"
+ },
+ {
+  "name": "kno3_curve",
+  "file": "sc8/kno3_curve.svg",
+  "parts": "parts curve (DRAW), p20, p60 (the two data points), drop (the 78 g that crystallises: SHOW)"
+ },
+ {
+  "name": "flame_test",
+  "file": "sc8/flame_test.svg",
+  "parts": "parts g (the dazzling white glow on magnesium), cu (copper's black surface), t1 t2 t3 (result tags)"
+ },
+ {
+  "name": "series",
+  "file": "sc8/series.svg",
+  "parts": "parts r1–r9 (each metal: SHOW top down), arrow, lt, lb (most / least reactive)"
+ },
+ {
+  "name": "extraction",
+  "file": "sc8/extraction.svg",
+  "parts": "parts f (blast furnace), co2 (its carbon dioxide: FLOAT), e (electrolysis cell), bub (oxygen bubbles: FLOW on path po)"
+ },
+ {
+  "name": "water_metals",
+  "file": "sc8/water_metals.svg",
+  "parts": "parts kpath (potassium skates: K_SKATE), k (the potassium lump), cab (calcium's bubbles path), milky (calcium hydroxide), mgb (a few bubbles on magnesium)"
+ },
+ {
+  "name": "h2_graph",
+  "file": "sc8/h2_graph.svg",
+  "parts": "parts ca (calcium's curve: DRAW), mg (magnesium's line), lca, lmg (labels)"
+ },
+ {
+  "name": "acid_tubes",
+  "file": "sc8/acid_tubes.svg",
+  "parts": "parts b1 b2 (bubble paths for magnesium and zinc: FLOW), l1 l2 l3"
+ },
+ {
+  "name": "temp_bars",
+  "file": "sc8/temp_bars.svg",
+  "parts": "parts b1–b4 (GROW), v1–v4"
+ },
+ {
+  "name": "displacement",
+  "file": "sc8/displacement.svg",
+  "parts": "parts blue (the blue copper sulfate: FADE_BLUE), coat (brown copper on the zinc: SHOW), l1, l2 (results)"
+ },
+ {
+  "name": "thermo_beaker",
+  "file": "sc8/thermo_beaker.svg",
+  "parts": "parts col (thermometer column: PA with TEMP(a, b)), out (heat arrows leaving), in (heat arrows coming in), fizz (bubble path)"
+ },
+ {
+  "name": "energy_profile",
+  "file": "sc8/energy_profile.svg",
+  "parts": "parts r (reactants), p (products), arr (energy change arrow), lab"
+ },
+ {
+  "name": "temp_chart",
+  "file": "sc8/temp_chart.svg",
+  "parts": "parts b1–b4 (bars from the 20 °C start line: GROW), v1–v4"
+ },
+ {
+  "name": "speeds",
+  "file": "sc8/speeds.svg",
+  "parts": "parts s1–s5 (each bar: GROWX); the plane's bar is broken because it is far longer"
+ },
+ {
+  "name": "speed_triangle",
+  "file": "sc8/speed_triangle.svg",
+  "parts": "parts cd, cs, ct (a hand covering d, s or t)"
+ },
+ {
+  "name": "track",
+  "file": "sc8/track.svg",
+  "parts": "parts m1–m4 (distance covered in seconds 1–4: SHOW), d1–d4 (their labels), runner"
+ },
+ {
+  "name": "lee_run",
+  "file": "sc8/lee_run.svg",
+  "parts": ""
+ },
+ {
+  "name": "chase",
+  "file": "sc8/chase.svg",
+  "parts": ""
+ },
+ {
+  "name": "cyclist",
+  "file": "sc8/cyclist.svg",
+  "parts": ""
+ },
+ {
+  "name": "tug",
+  "file": "sc8/tug.svg",
+  "parts": "parts al, ar (5 N arrows), res (resultant 0 N tag)"
+ },
+ {
+  "name": "cones",
+  "file": "sc8/cones.svg",
+  "parts": "parts c1 (narrow cone), c2 (wide cone) — PA with DROP_FAST / DROP_SLOW; a1, a2 air-resistance arrows"
+ },
+ {
+  "name": "box_forces",
+  "file": "sc8/box_forces.svg",
+  "parts": "parts r1 (100 N), r2 (50 N), l1 (180 N), res (resultant 30 N left)"
+ },
+ {
+  "name": "door",
+  "file": "sc8/door.svg",
+  "parts": "top view: parts far (push near the edge), near (push near the hinge), leaf (the door: SWING_OPEN)"
+ },
+ {
+  "name": "coins_ruler",
+  "file": "sc8/coins_ruler.svg",
+  "parts": "parts tilt (ruler tipping left, coin at 10 cm: TIP), flat (balanced, coin at 20 cm), lt, lf (labels)"
+ },
+ {
+  "name": "poles",
+  "file": "sc8/poles.svg",
+  "parts": "parts al, ar (attracting pair: NEAR_L / NEAR_R), rl, rr (repelling pair: APART_L / APART_R), la, lr (labels)"
+ },
+ {
+  "name": "magnet_pick",
+  "file": "sc8/magnet_pick.svg",
+  "parts": "parts mag (the magnet coming down: LOWER), nail, clip (jump up: JUMP), names"
+ },
+ {
+  "name": "field",
+  "file": "sc8/field.svg",
+  "parts": "parts f1–f4 (field lines above and below: DRAW), dots (filings near the poles)"
+ },
+ {
+  "name": "electromagnet",
+  "file": "sc8/electromagnet.svg",
+  "parts": "parts sw (switch lever: TIP), cur (current dots path), glow (core magnetised), clips (JUMP up to the nail), drop (clips fall)"
+ },
+ {
+  "name": "clips_graph",
+  "file": "sc8/clips_graph.svg",
+  "parts": "parts p1–p3 (points), ln (trend line: DRAW), p6 (prediction at 60 turns)"
+ },
+ {
+  "name": "power_station",
+  "file": "sc8/power_station.svg",
+  "parts": "parts fire (flames: FLICK), steam (steam path: FLOW), turb (turbine: SPIN), gen (generator glow), bolt (electricity out), labels"
+ },
+ {
+  "name": "co2_bars",
+  "file": "sc8/co2_bars.svg",
+  "parts": "parts b1–b5 (GROWX), v1–v5 — grams of CO₂ per kWh over a power station's life"
+ },
+ {
+  "name": "fission",
+  "file": "sc8/fission.svg",
+  "parts": "parts n (incoming neutron: SHOOT), nuc (big nucleus: FADE), h1 h2 (two halves: APART), o1 o2 o3 (new neutrons: OUTx), boom"
+ },
+ {
+  "name": "cans_sun",
+  "file": "sc8/cans_sun.svg",
+  "parts": "parts cb (black can's column: TEMP), cs (silver can's column), vb, vs (end readings), rays (SHOW)"
+ },
+ {
+  "name": "wind_turbine",
+  "file": "sc8/wind_turbine.svg",
+  "parts": "parts blades (SPIN)"
+ },
+ {
+  "name": "climate_graph",
+  "file": "sc8/climate_graph.svg",
+  "parts": "parts ln (monthly average line: DRAW), pts, jan (4 °C mark), jul (19 °C mark)"
+ },
+ {
+  "name": "torches",
+  "file": "sc8/torches.svg",
+  "parts": "parts b1 b2 (light beams + patches: SHOW), l1 l2"
+ },
+ {
+  "name": "sun_rays",
+  "file": "sc8/sun_rays.svg",
+  "parts": "parts r1 (equator rays), r2 (polar rays), p1 p2 (patches)"
+ },
+ {
+  "name": "co2_curve",
+  "file": "sc8/co2_curve.svg",
+  "parts": "parts ln (DRAW), d60, d90, d20 (readings)"
+ },
+ {
+  "name": "jars_lamp",
+  "file": "sc8/jars_lamp.svg",
+  "parts": "parts co (open jar's column: TEMP), cl (lidded jar's column), vo, vl, glow (lamp light)"
+ },
+ {
+  "name": "greenhouse",
+  "file": "sc8/greenhouse.svg",
+  "parts": "parts sun (rays in: SHOW), out (heat out), trap (heat bounced back), air (atmosphere layer)"
+ },
+ {
+  "name": "galaxy",
+  "file": "sc8/galaxy.svg",
+  "parts": "parts spin (the spiral: SPIN_SLOW), sun (our Sun marker)"
+ },
+ {
+  "name": "galaxy_shapes",
+  "file": "sc8/galaxy_shapes.svg",
+  "parts": "parts g1–g4 (SHOW) with names"
+ },
+ {
+  "name": "balloon",
+  "file": "sc8/balloon.svg",
+  "parts": "parts small (the balloon before), big (blown up: SHOW), arrows"
+ },
+ {
+  "name": "solar_system",
+  "file": "sc8/solar_system.svg",
+  "parts": "parts orbit (the planets: SPIN_SLOW)"
+ },
+ {
+  "name": "orbit_bars",
+  "file": "sc8/orbit_bars.svg",
+  "parts": "parts b1–b5 (GROWX), v1–v5 — years for one orbit"
+ },
+ {
+  "name": "comet",
+  "file": "sc8/comet.svg",
+  "parts": "parts c1 c2 c3 (the comet at three points of its orbit, tail always away from the Sun)"
+ },
+ {
+  "name": "pfa_triangle",
+  "file": "sc8/pfa_triangle.svg",
+  "parts": "parts cf, cp, ca (a disc covering F, p or A)"
+ },
+ {
+  "name": "pushpin",
+  "file": "sc8/pushpin.svg",
+  "parts": "parts th (thumb force arrow), lh (label: large area, low pressure), lp (label: small area, high pressure)"
+ },
+ {
+  "name": "press_tiles",
+  "file": "sc8/press_tiles.svg",
+  "parts": "parts k1 (knife: thin edge, high pressure), k2 (skis: large area, low pressure)"
+ },
+ {
+  "name": "brick_clay",
+  "file": "sc8/brick_clay.svg",
+  "parts": "parts b1 (brick lying flat), b2 (brick on its end): SINK with SINK_S / SINK_D; d1, d2 (dents)"
+ },
+ {
+  "name": "bottle_jets",
+  "file": "sc8/bottle_jets.svg",
+  "parts": "parts j1 j2 j3 (water jets from the top, middle and bottom holes: SHOW)"
+ },
+ {
+  "name": "depth_graph",
+  "file": "sc8/depth_graph.svg",
+  "parts": "parts ln (straight line through zero: DRAW), p10 (100 kN/m² at 10 m)"
+ },
+ {
+  "name": "gas_boxes",
+  "file": "sc8/gas_boxes.svg",
+  "parts": "parts g1 (a box of gas), g2 (more particles), g3 (heated: faster), g4 (squeezed: smaller box), each with its label"
+ },
+ {
+  "name": "mountain_air",
+  "file": "sc8/mountain_air.svg",
+  "parts": "parts lt (low pressure at the top), lb (high pressure at sea level)"
+ },
+ {
+  "name": "states3",
+  "file": "sc8/states3.svg",
+  "parts": "parts s1 (solid), s2 (liquid), s3 (gas), each with its label"
+ },
+ {
+  "name": "diffuse_beakers",
+  "file": "sc8/diffuse_beakers.svg",
+  "parts": "parts c0, h0 (the first drop in cold / hot water), c1, h1 (after a minute), c5, h5 (after five minutes: SHOW)"
+ },
+ {
+  "name": "perfume_room",
+  "file": "sc8/perfume_room.svg",
+  "parts": "parts p0 (perfume close to the bottle), p1 (spread through the room: SHOW)"
+ },
+ {
+  "name": "em_spectrum",
+  "file": "sc8/em_spectrum.svg",
+  "parts": "parts vis (the visible band, red to violet), lv (label)"
+ },
+ {
+  "name": "beams3",
+  "file": "sc8/beams3.svg",
+  "parts": "parts b1 (parallel), b2 (diverging), b3 (converging to a focus), each with its label"
+ },
+ {
+  "name": "cards_line",
+  "file": "sc8/cards_line.svg",
+  "parts": "parts ray (the straight ray through three holes: DRAW), c1 (middle card: MOVE_UP), stop (short ray ending at the moved card)"
+ },
+ {
+  "name": "materials3",
+  "file": "sc8/materials3.svg",
+  "parts": "parts m1 (transparent: beam goes on), m2 (translucent: faint beam), m3 (opaque: no beam), with labels"
+ },
+ {
+  "name": "specular_diffuse",
+  "file": "sc8/specular_diffuse.svg",
+  "parts": "parts sp (smooth mirror: rays leave together), df (rough surface: rays scatter)"
+ },
+ {
+  "name": "mirror_image",
+  "file": "sc8/mirror_image.svg",
+  "parts": "parts img (the virtual image behind the mirror, dashed), d1, d2 (equal distances), lab"
+ },
+ {
+  "name": "reflect_data",
+  "file": "sc8/reflect_data.svg",
+  "parts": "parts pts (the three results), ln (angle of reflection = angle of incidence: DRAW)"
+ },
+ {
+  "name": "cup_coin",
+  "file": "sc8/cup_coin.svg",
+  "parts": "parts water (SHOW), r1 (straight ray blocked by the rim), r2 (ray bending at the surface into the eye), seen (where the coin seems to be)"
+ },
+ {
+  "name": "raindrop",
+  "file": "sc8/raindrop.svg",
+  "parts": "parts r_in (sunlight refracted in), r_back (reflected off the back), r_out (refracted out as colours)"
+ }
+]

@@ -170,7 +170,7 @@
         const l = { id: uuid(), parent_id: a.id, nickname, certificate_name: certificateName || null, birth_year: birthYear || null, stage: 7, leaderboard_opt_in: false, created_at: new Date().toISOString() };
         a.learners.push(l); a.consents.push({ kind: 'parental_consent', learner_id: l.id, version: LEGAL, given: true, at: new Date().toISOString() }); save(); return l;
       },
-      async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'birth_year', 'leaderboard_opt_in', 'parent_email', 'school_id', 'school_other', 'grade']) if (k in patch) l[k] = patch[k];
+      async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'birth_year', 'leaderboard_opt_in', 'parent_email', 'school_id', 'school_other', 'grade', 'report_weekly']) if (k in patch) l[k] = patch[k];
         if ('leaderboard_opt_in' in patch) need().consents.push({ kind: 'leaderboard', learner_id: id, version: LEGAL, given: !!patch.leaderboard_opt_in, at: new Date().toISOString() });
         save(); return l; },
       async removeLearner(id) { const a = need(); mine(id); a.learners = a.learners.filter(l => l.id !== id); delete D.progress[id]; delete D.attempts[id]; delete D.results[id]; delete D.certs[id]; D.events = D.events.filter(e => e.learner_id !== id); save(); },
@@ -205,7 +205,13 @@
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
       async startTest({ learnerId, unit, form }) { mine(learnerId); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`; D.starts[k] = D.starts[k] || new Date().toISOString(); save();
         const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES; return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString() }; },
-      async saveProgress(lid, unit, state) { mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString(); (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state)); save(); },
+      async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
+        const first = !((D.progress[lid] || {})[unit]); (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
+        if (unit === 'placement' && first && state && state.results && Object.keys(state.results).length)   // same as the queue_placement_email trigger
+          (D.outbox = D.outbox || []).push({ to_email: l.parent_email || (acct() || {}).email, kind: 'placement_result', data: Object.assign({}, state, { name: l.nickname, lang: 'en' }) });
+        save(); },
+      async bestScores(lid) { mine(lid); const out = {}; for (const [u, list] of Object.entries(D.attempts[lid] || {})) for (const a of list) if (a.status === 'final' && a.pct != null) out[u] = Math.max(out[u] || 0, Number(a.pct)); return out; },
+      async reportUnsubscribe() { return true; },
       // Maths Challenge practice (same rules as api/challenge.js): first answer kept, full solution returned
       async challenge({ action, learnerId, unit, form, qid, answer }) { need(); mine(learnerId); if (!/^ch-[a-z]+$/.test(String(unit))) throw err('unknown_unit');
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json()); const byId = {}; for (const [k, p] of Object.entries(keys.papers)) for (const q of p) byId[q.id] = { q, form: k };
@@ -536,6 +542,10 @@
       async isTester(lid) { const r = await rest(`testers?learner_id=eq.${lid}&select=learner_id`); return Array.isArray(r) && r.length > 0; },
       async enrol(lid, stage, amount, term) { try { return await rpc('enrol_stage', { p_learner: lid, p_stage: stage, p_amount: amount || null, p_term: term === '12m' ? '12m' : '6m' }); } catch (e) { throw err(/not open/.test(e.detail || '') ? 'payments_closed' : /stage locked/.test(e.detail || '') ? 'stage_locked' : 'enrol_failed', { detail: e.detail }); } },
       async startTest(b) { return api('start-test', { method: 'POST', body: b }); },
+      async bestScores(lid) { const out = {}; for (const a of await rest(`attempts?learner_id=eq.${lid}&status=eq.final&select=unit,pct`)) if (a.pct != null) out[a.unit] = Math.max(out[a.unit] || 0, Number(a.pct)); return out; },
+      async reportUnsubscribe(token) {   // the e-mail link works without signing in
+        const r = await fetch(`${URL_}/rest/v1/rpc/report_unsubscribe`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) });
+        if (!r.ok) throw err('db', { status: r.status }); return r.json(); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
       async attempts(lid, unit) { const rows = await rest(`attempts?learner_id=eq.${lid}&unit=eq.${unit}&order=n.asc`);
         return rows.map(r => ({ id: r.id, n: r.n, form: r.form, ts: Date.parse(r.created_at), answers: r.answers, per: r.per, auto: Number(r.auto), pending: Object.keys(r.per).filter(k => r.per[k].teacher), status: r.status, score: r.score == null ? null : Number(r.score), pct: r.pct == null ? null : Number(r.pct), passed: r.passed, byObj: r.by_obj, weak: r.weak || [], remed: r.remed || [], duration: r.duration_s, overtime: !!r.overtime, leaves: Number(r.leaves || 0), autoSubmitted: !!r.auto_submitted })); },

@@ -23,7 +23,7 @@ for name in mods:
         t, m = sum(k in TYPED for k in kinds), kinds.count("match")
         if len(kinds) < 7 or t < 3 or m < 2 or len(kinds) - t - m < 2: bad.append(f"{L}: pauses {len(kinds)} (typed {t}, match {m}, other {len(kinds) - t - m})")
         pk = [q["type"] for q in pr]; t, m = sum(k in TYPED for k in pk), pk.count("match")
-        if scenes and (t < 4 or m < 2 or len(pk) - t - m < 3): bad.append(f"{L}: new Practice typed {t}, match {m}, other {len(pk) - t - m}")
+        if scenes and sec not in getattr(M, "OLD", {}) and (t < 4 or m < 2 or len(pk) - t - m < 3): bad.append(f"{L}: new Practice typed {t}, match {m}, other {len(pk) - t - m}")
         for q in list(qs.values()) + pr:
             if not q.get("hint") or not (q.get("reason") or q.get("model")): bad.append(f"{L} {q['id']}: needs a hint and a reason")
             allq.append([L, q])

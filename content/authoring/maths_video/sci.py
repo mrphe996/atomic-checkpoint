@@ -17,6 +17,8 @@ from c_kit import mc, mt, ex, nm, gd
 GREY, PALE = "#8A94A6", "#EEF2F8"
 B = lambda html, **k: dict(a="text", html=f"<span style='font-size:36px;font-weight:800'>{html}</span>", **k)   # a key sentence (prim's 46 px B is too wide beside a drawing)
 GRAPH = lambda x, y, w, xa, ya, series, **k: dict(a="fig", fig=dict(kind="linegraph", x=xa, y=ya, series=series), x=x, y=y, w=w, **k)   # a still line graph (web/figures*.js)
+NOTE = lambda html, x, y, w, color="#2F6FEB", **k: dict(a="text", html=(f"<div style='background:#fff;border-radius:22px;padding:16px 24px 16px 26px;border-left:10px solid {color};"
+    f"box-shadow:0 5px 0 rgba(27,36,51,.07),0 12px 26px rgba(27,36,51,.10);font-size:32px;line-height:1.32;font-weight:600'>{html}</div>"), x=x, y=y, w=w, **k)   # a soft explanation card (user, 11 Dec: bigger words, friendlier boxes)
 ASK = lambda sid, say, html, **k: S(say, pause=sid, do=[PAUSE(html)] + k.pop("do", []), **k)   # a pause question: the card shows while it is asked
 
 
