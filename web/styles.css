@@ -2840,5 +2840,6 @@ body.exam-mode .tddock{display:none}
 .lp-prices{display:block;margin-top:12px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.lp-prices:hover{color:var(--ink)}
 .card.narrow#checkout{max-width:900px}
 /* language of the public pages (visitors): a quiet picker in the header */
-.langpick{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;max-width:110px}
-.langpick:focus-visible{outline:3px solid var(--blue5);outline-offset:2px}
+.langpill{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0 6px 0 14px;height:40px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.langpill:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}.langpill:focus-within{outline:3px solid var(--blue5);outline-offset:2px}
+.langpill select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/12px;font:inherit;font-size:14px;font-weight:600;color:inherit;padding:0 28px 0 0;height:100%;cursor:pointer;outline:0}
