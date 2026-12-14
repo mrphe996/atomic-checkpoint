@@ -189,9 +189,29 @@ ROWS = [
 
 out = os.path.join(os.path.dirname(__file__), '..', 'web', 'i18n')
 os.makedirs(out, exist_ok=True)
-assert len({r[0] for r in ROWS}) == len(ROWS), 'an English text is listed twice'
-for i, lang in enumerate(('ar', 'hi', 'zh'), 1):
-    for r in ROWS:
-        assert r[i].strip() and r[0].count('**') == r[i].count('**'), (lang, r[0][:40])   # every row translated, bold marks kept
-    json.dump({r[0]: r[i] for r in ROWS}, open(os.path.join(out, lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(ROWS), 'texts ×', 3, 'languages')
+import sys; sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'i18n'))
+from vi_public import VI
+from app_a import ROWS as A
+from app_b import ROWS as B
+from app_legal import ROWS as LEGAL
+from patterns import PATTERNS
+assert len(VI) == len(ROWS), (len(VI), len(ROWS))
+ALL = [(r[0], v, r[1], r[2], r[3]) for r, v in zip(ROWS, VI)] + A + B + LEGAL + PATTERNS   # (English, vi, ar, hi, zh)
+seen = {}
+for r in ALL:
+    assert len(r) == 5 and all(x.strip() for x in r), r[0][:50]
+    assert r[0] not in seen or seen[r[0]] == r, 'listed twice with different translations: ' + r[0][:60]
+    seen[r[0]] = r
+for i, lang in enumerate(('vi', 'ar', 'hi', 'zh'), 1):
+    t, p = {}, []
+    for r in seen.values():
+        en, tr = r[0], r[i]
+        assert en.count('**') == tr.count('**'), (lang, en[:40])
+        if '{}' in en or '{t}' in en:
+            slots = en.count('{}') + en.count('{t}'); tr = tr.replace('{t}', '{}')
+            assert tr.count('{') <= slots, (lang, en[:50], tr[:50])   # no invented placeholder (a singular may drop its number)
+            p.append([en, tr])
+        else: t[en] = tr
+    p.sort(key=lambda x: -len(x[0]))   # longer templates first, so "Unit {} · {t}" wins over "Unit {}"
+    json.dump({'t': t, 'p': p}, open(os.path.join(out, lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(len(seen), 'texts ×', 4, 'languages')
