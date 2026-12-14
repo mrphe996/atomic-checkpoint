@@ -3303,7 +3303,7 @@
   /* =====================================================================
      ACCOUNT, PLANS, HELP, LEGAL  (P0 / P1 screens)
      ===================================================================== */
-  const ERR = { practised: 'You have practiced this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', email_taken: 'An account with this email already exists – sign in instead.',
+  const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practiced this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', email_taken: 'An account with this email already exists – sign in instead.',
     bad_credentials: 'That email and password do not match.', account_disabled: 'This account has been switched off by Camday. Please contact us via Help & contact.', user_banned: 'This account has been switched off by Camday. Please contact us via Help & contact.', admin_only: 'Only administrators can do this.', own_admin: 'You cannot remove your own administrator role.', own_account: 'You cannot switch off your own account.', sign_in: 'Please sign in again.', parental_consent: 'Please tick the parental consent box.', bad_nickname: 'Use a nickname of 2–24 characters.',
     subscription_required: 'This needs an Camday course plan.', locked: 'Finish every lesson or video and every Core question first.', awaiting_marking: 'Your last test is still being marked.', review_first: 'Finish your review questions first.',
     already_passed: 'You have already passed this test.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
@@ -3795,7 +3795,7 @@
     return el('div', { class: 'oauthrow' }, btn('google', 'oauthGoogle', 'Continue with Google'), el('div', { class: 'oauthor' }, el('span', {}, 'or use your e-mail')));
   }
   function viewSignin() {
-    const m = $main(); const e = errBox(); if (UI.oauthErr) { e.textContent = `Logging in with Google or Microsoft did not finish: ${UI.oauthErr}`; UI.oauthErr = null; }
+    const m = $main(); const e = errBox(); setTimeout(() => { UI.kicked = false; }, 0); /* the notice shows once */ if (UI.oauthErr) { e.textContent = `Logging in with Google did not finish: ${UI.oauthErr}`; UI.oauthErr = null; }
     const email = el('input', { type: 'text', inputmode: 'email', id: 'siEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' }), pw = el('input', { type: 'password', id: 'siPw', autocomplete: 'current-password' });
     const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
@@ -3804,6 +3804,7 @@
     m.append(authShell('signin', el('section', { class: 'card authcard' }, authMark(), el('span', { class: 'eyebrow' }, 'WELCOME BACK'), el('h1', {}, 'Log in'),
       el('p', { class: 'muted authlead' }, 'Use the email and password of your Camday account.'),
       el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
+      UI.kicked ? el('div', { class: 'banner adv', id: 'deviceKick', role: 'alert' }, el('b', {}, 'Signed in on another device. '), 'Your account was just signed in on another device. Each account can be used on one device at a time. Your saved work is kept – log in again here to carry on, and the other device will be signed out.') : null,
       oauthRow(e), el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
       el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
       el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
@@ -4146,6 +4147,21 @@
     } catch (e) { console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
     render().finally(() => Loading.hideSplash());
   }
+  // one device at a time (learner accounts): a log-in elsewhere removes this device's session; notice it within ~20 s, on coming back to the tab,
+  // and before a Unit Test starts or is sent, then sign out with a message. The server also refuses the old session (see claim_device).
+  let kicking = false;
+  async function kickedOut() {
+    if (kicking) return; kicking = true;
+    try { Core.flush && Core.flush(); } catch (e) { }   // answers waiting to be saved go out first (the old token still writes for a while)
+    await Backend.signOut().catch(() => { }); await Core.boot(C).catch(() => { }); st = null; UI.su = null; UI.kicked = true; go('signin');   // the log-in page shows why
+    kicking = false;
+  }
+  async function deviceCheck() {
+    const me = Core.S.me; if (!me || kicking || !st || st.id === 'guest' || ['admin', 'marker'].includes(me.profile && me.profile.role) || Core.S.org || !Backend.deviceOk) return true;
+    if (await Backend.deviceOk()) return true; kickedOut(); return false;
+  }
+  setInterval(deviceCheck, 20000); addEventListener('focus', deviceCheck); document.addEventListener('visibilitychange', () => { if (!document.hidden) deviceCheck(); });
+  for (const fn of ['startTest', 'submitTest']) { const orig = Backend[fn] && Backend[fn].bind(Backend); if (orig) Backend[fn] = async b => { if (!(await deviceCheck())) throw Object.assign(new Error('other_device'), { code: 'other_device' }); return orig(b); }; }
   window.AtomicApp = { render, go, get st() { return st; }, UI, get C() { return C; } };
   boot();
 })();
