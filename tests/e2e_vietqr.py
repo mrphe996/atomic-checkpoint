@@ -56,6 +56,9 @@ with sync_playwright() as p:
     ok('Tiếng Anh · Stage 7' in pg.inner_text('#paidWelcome') and 'Chúc mừng' in pg.inner_text('.modal'), 'V16 Money arrives while the card is open: a greeting names the course')
     pg.click('.modal .btn.primary'); pg.wait_for_timeout(1200)
     ok(pg.evaluate("location.hash") == '#stage-27' and pg.evaluate("Core.enrolled(27)"), 'V17 "Vào khoá học" opens the new course')
+    # a report filed for a course that is already open (SePay was faster than the button): the dashboard does not say "being checked"
+    pg.evaluate("Backend.report({ learnerId: Core.cur().id, kind: 'billing', message: 'VietQR: CAMDAY ABCDEF12 27 · 1.375.000đ' }).then(() => { location.hash = 'home'; })"); pg.wait_for_timeout(2000)
+    ok(pg.query_selector('#payWait') is None, 'V20 An open report for a course already open shows no "being checked" banner')
     ok(not errs, 'V5 No page errors ' + ' | '.join(errs[:3]))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); sys.exit(1 if fails else 0)
