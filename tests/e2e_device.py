@@ -24,5 +24,11 @@ with sync_playwright() as p:
     a.evaluate(SIGNIN); a.wait_for_timeout(1500); bp.bring_to_front(); bp.evaluate("dispatchEvent(new Event('focus'))")
     bp.wait_for_selector('#deviceKick', timeout=8000)
     ok(a.evaluate("!!Core.S.me") and bp.evaluate("location.hash") == '#signin', 'D6 Logging in again on A signs B out (the newest log-in wins)')
+    # Admin › Learners shows the last device
+    a.evaluate("Backend.demo.setRole('admin'); Core.S.me.profile.role = 'admin'; location.hash='admin'"); a.wait_for_timeout(1200)
+    tab = a.query_selector('[data-tab="learners"]') or a.query_selector('button:has-text("Learners")')
+    if tab: tab.click(); a.wait_for_timeout(1200)
+    txt = a.inner_text('#main')
+    ok('Last device' in txt and 'Linux · Chrome' in txt, 'D8 Admin › Learners has a "Last device" column (Linux · Chrome here)')
     ok(not errs, 'D7 No page errors ' + ' | '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)
