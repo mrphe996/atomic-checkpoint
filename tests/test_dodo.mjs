@@ -2,7 +2,7 @@
 import assert from 'node:assert';
 import { webcrypto } from 'node:crypto';
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
-import { checkout, webhook, verify, checkCourses, productFor } from '../supabase/functions/dodo/dodo.js';
+import { checkout, webhook, verify, checkCourses, productFor, fmt } from '../supabase/functions/dodo/dodo.js';
 
 const P = { '6m': ['p6a', 'p6b', 'p6c'], '12m': ['p12a', 'p12b', 'p12c'] };
 const env = v => k => v[k] || '';
@@ -79,4 +79,5 @@ assert.deepStrictEqual(await webhook(await H(raw), raw, E, hook(pay({ status: 'p
 assert.ok(!calls.some(c => /card_grant/.test(c.url)));
 assert.strictEqual((await webhook(await H(raw), raw, E, fake([[/payments/, [500, {}]]]), now))[0], 502, 'Dodo down: let Dodo retry');
 assert.deepStrictEqual(await webhook(await H(raw), raw, E, fake([[/payments/, [404, {}]]]), now), [200, { ignored: 'unknown payment' }]);
+assert.strictEqual(fmt(2573246, 'VND'), '2,573,246 VND'); assert.strictEqual(fmt(10165, 'USD'), '101.65 USD');
 console.log('dodo ok');

@@ -1816,10 +1816,9 @@
 
   /* ---------- Lower Secondary → Stage → Unit (every level of the breadcrumb is a page) ---------- */
   const PRICE = (window.ATOMIC_CONFIG || {}).stagePrice || 'US$49';
-  const PAID = ((window.ATOMIC_CONFIG || {}).billing || 'off') === 'paddle';   // real Paddle checkout (one-time prices)
-  // no Paddle and real families (production): there is no test checkout (the server refuses it); families pay by bank transfer and an admin opens the course
+  // no card checkout and real families (production): there is no test checkout (the server refuses it); families pay by bank transfer
   const CARD = (window.ATOMIC_CONFIG || {}).cardPay === 'dodo';   // international card through Dodo Payments (hosted checkout, every plan)
-  const NOPAY = !PAID && !CARD && (window.ATOMIC_CONFIG || {}).env === 'production';
+  const NOPAY = !CARD && (window.ATOMIC_CONFIG || {}).env === 'production';
   const buyErr = x => ({ payments_closed: 'Payments are not open yet.', checkout_closed: 'The payment window was closed – nothing was charged.', payment_pending: 'Payment received – your course opens in a minute. Reload the page if it does not.',
     stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
   const crumbs = (...tail) => el('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '#home' }, 'Dashboard'), ' › ', el('a', { href: '#level' }, Core.levelName(Core.STAGE)), ...tail.flatMap(t => [' › ', t]));
@@ -2229,8 +2228,8 @@
     const W = UI.wiz = UI.wiz || { keys: null, pay: null };
     if (UI.vqrKeys) { W.keys = UI.vqrKeys.filter(k => todo.includes(k)); W.pay = 'vn'; UI.vqrKeys = null; if (W.keys.length) { location.replace('#plans-4'); return; } }   // straight from sign-up: pay for what was just chosen
     if (W.keys && !W.keys.every(k => todo.includes(k))) W.keys = null;
-    const TESTPAY = !PAID && !CARD && !NOPAY;   // test server without a card checkout: "card" is the test checkout
-    const intlOk = () => TESTPAY || CARD || (PAID && TERM() === '6m');   // shortcut: Paddle sells the 6-month prices only, add 1-year Paddle prices to open it for 1 year
+    const TESTPAY = !CARD && !NOPAY;   // test server without a card checkout: "card" is the test checkout
+    const intlOk = () => TESTPAY || CARD;
     let step = UI.wizStep || 1; if (step > 1 && !W.keys) step = 2; if (step > 3 && !(W.pay === 'vn' ? BANK() : W.pay === 'intl' && intlOk())) step = 3;
     if (step !== (UI.wizStep || 1)) { location.replace('#plans-' + step); return; }
     const to = n => { location.hash = 'plans-' + n; };
@@ -2261,8 +2260,8 @@
       sec.append(el('h2', {}, 'How would you like to pay?'),
         el('div', { class: 'wizgrid' },
           pickCard('wizpay', { 'data-pay': 'vn', onclick: () => { W.pay = 'vn'; render(); } }, W.pay === 'vn', 'museum', 'Vietnamese bank transfer', BANK() ? vnd(vndTerm(W.keys.length, TERM())) + ' + VAT' : '', 'VND · scan the VietQR code · your course opens by itself', !BANK()),
-          pickCard('wizpay', { 'data-pay': 'intl', onclick: () => { W.pay = 'intl'; render(); } }, W.pay === 'intl', 'card', TESTPAY ? 'Card (test)' : CARD ? 'International card' : 'International card or PayPal', intlOk() ? usd : 'Coming soon',
-            TESTPAY ? 'Test server – no money is taken' : CARD ? 'USD · Visa, Mastercard and more · your course opens by itself' : PAID ? (intlOk() ? 'USD · Visa, Mastercard, PayPal, Apple Pay' : 'The 1-year plan is paid by bank transfer for now') : 'USD · Visa, Mastercard, PayPal – opening soon', !intlOk())),
+          pickCard('wizpay', { 'data-pay': 'intl', onclick: () => { W.pay = 'intl'; render(); } }, W.pay === 'intl', 'card', TESTPAY ? 'Card (test)' : 'International card', intlOk() ? usd : 'Coming soon',
+            TESTPAY ? 'Test server – no money is taken' : CARD ? 'USD · Visa, Mastercard and more · your course opens by itself' : 'USD · Visa, Mastercard – opening soon', !intlOk())),
         nav((W.pay === 'vn' && BANK()) || (W.pay === 'intl' && intlOk()), () => to(4)));
     } else if (W.pay === 'vn') {
       sec.append(nav(false, null)); m.append(vietqrCard(W.keys, TERM()));
@@ -2360,23 +2359,23 @@
       const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; showWait(Date.parse(r.created_at) || Date.now()); }).catch(() => { });
     return card;
   }
-  // the payment card is Vietnamese only (Vietnamese bank transfer), so this greeting is too
+  // shown once the payment has opened the courses (bank transfer or card); English, translated like the rest of the app
   async function welcomePaid(keys, t, rows) {
     await Core.refreshEnrolments().catch(() => { }); confetti();
-    const vn = k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học') + ' · Stage ' + Core.levelOf(k), subjArt = k => (k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope');
+    const name = k => (k >= 20 ? 'English (ESL)' : k >= 10 ? 'Mathematics' : 'Science') + ' · Stage ' + Core.levelOf(k), subjArt = k => (k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope');
     const r = (rows || []).find(x => String(x.stage) === String(keys[0])), end = r && r.expires_at ? new Date(r.expires_at) : planEnd(t);
     const step = (n, ic, h, p) => el('li', {}, el('span', { class: 'wbnum' }, String(n)), el('span', { class: 'wbic' }, artIcon(ic, 30)), el('span', {}, el('b', {}, h), el('small', {}, p)));
     const fact = (ic, h, v) => el('div', { class: 'wbfact' }, artIcon(ic, 26), el('span', {}, el('small', {}, h), el('b', {}, v)));
-    modal(`Chúc mừng ${st.name}!`, el('div', { id: 'paidWelcome', 'data-notr': '' },
-      el('div', { class: 'wbhero' }, el('div', { class: 'wbglow' }, artIcon('celebrate', 120)), el('span', { class: 'wbbadge' }, artIcon('unlock', 22), 'Khoá học đã mở')),
-      el('p', { class: 'wbkick' }, 'Camday đã nhận thanh toán của bạn. Chào mừng bạn vào lớp!'),
-      el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, artIcon(subjArt(k), 24), vn(k)))),
-      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Gói học', t === '12m' ? '1 năm · có Camday Bot AI hỗ trợ' : '6 tháng'), fact('calendar', 'Dùng đến', end.toLocaleDateString('vi-VN'))),
-      el('p', { class: 'wbsub' }, 'Bắt đầu thế nào'),
-      el('ol', { class: 'wbsteps' }, step(1, 'play', 'Xem video bài đầu tiên', 'Video tự dừng lại để hỏi bạn.'), step(2, 'pencil', 'Luyện tập từng chủ đề', 'Có gợi ý khi bí, câu * Nâng cao khi sẵn sàng.'),
-        step(3, 'check', 'Làm bài kiểm tra Unit', 'Đạt 70% là sẵn sàng cho unit tiếp theo.')),
-      el('p', { class: 'wbmail' }, artIcon('envelope', 20), 'E-mail xác nhận đã được gửi cho bạn.')),
-      [{ t: 'Để sau', cls: 'ghost' }, { t: 'Vào khoá học  →', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
+    modal(`Congratulations, ${st.name}!`, el('div', { id: 'paidWelcome' },
+      el('div', { class: 'wbhero' }, el('div', { class: 'wbglow' }, artIcon('celebrate', 120)), el('span', { class: 'wbbadge' }, artIcon('unlock', 22), keys.length > 1 ? 'Courses unlocked' : 'Course unlocked')),
+      el('p', { class: 'wbkick' }, 'Your payment has been received. Welcome to the class!'),
+      el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, artIcon(subjArt(k), 24), name(k)))),
+      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Plan', t === '12m' ? '1 year · with Camday Bot AI help' : '6 months'), fact('calendar', 'Valid until', end.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'short', year: 'numeric' }))),
+      el('p', { class: 'wbsub' }, 'How to start'),
+      el('ol', { class: 'wbsteps' }, step(1, 'play', 'Watch the first video lesson', 'The video stops now and then to ask you a question.'), step(2, 'pencil', 'Practise topic by topic', 'Hints when you are stuck, * Challenge questions when you are ready.'),
+        step(3, 'check', 'Take the Unit Test', 'Score 70% and you are ready for the next unit.')),
+      el('p', { class: 'wbmail' }, artIcon('envelope', 20), 'A confirmation e-mail has been sent to you.')),
+      [{ t: 'Later', cls: 'ghost' }, { t: 'Go to the course →', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
     const box = document.querySelector('#paidWelcome'); if (box) { const m = box.closest('.modal'); m.classList.add('welcomebox'); m.insertBefore(box.querySelector('.wbhero'), m.querySelector('h3')); }
   }
   async function viewCheckout(g) {
@@ -2393,9 +2392,9 @@
       el('p', { class: 'paylead' }, el('b', {}, `Cambridge ${Core.stageName(g)}`), ' for ', el('b', {}, st.name), ' – ', el('b', { id: 'coPrice' }, cp), BANK() ? ' + VAT' : '', '.'),
       BANK() ? null : planSummary([g], TERM()),
       el('p', { class: 'muted' }, 'One payment for 6 months or 1 year – no automatic renewal.'),
-      PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
+      CARD ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: pressing Pay enrols you straight away and no money is taken.'),
       msg, NOPAY ? null : el('button', { class: 'btn gold big', type: 'button', id: 'payBtn', onclick: async ev => { const pb = ev.currentTarget; pb.disabled = true; pb.classList.add('busy'); msg.textContent = '';
-        try { await Core.buy([g], `${cp} · ${TERM_NAME[TERM()]}`, TERM()); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, PAID ? `Pay ${cp}` : `Pay ${cp} (test)`)), vietqrCard([g]));
+        try { await Core.buy([g], `${cp} · ${TERM_NAME[TERM()]}`, TERM()); pb.classList.remove('busy'); confetti(); toast(`You are enrolled in Cambridge ${Core.stageName(g)}.`); go('stage-' + g); } catch (x) { pb.disabled = false; pb.classList.remove('busy'); msg.textContent = buyErr(x); } } }, CARD ? `Pay ${cp}` : `Pay ${cp} (test)`)), vietqrCard([g]));
   }
 
   /* ---------- question bank ---------- */
@@ -3826,7 +3825,7 @@
         card.append(dots(), el('h1', {}, `Stage ${lv}: choose your plan`), el('p', { class: 'muted' }, 'Drag the subjects your child will study into the plan, or tap them. The more subjects, the lower the price per subject. You can add another subject later.'),
           el('div', { class: 'form su-form4' }, priceList, el('div', { class: 'su-dnd' }, opts, basket), el('div', { class: 'ordrow su-total' }, el('span', {}, 'Total', el('br'), totalNote), total), el('div', { id: 'suSum' }),
             el('p', { class: 'muted' }, `One payment – no automatic renewal. Closing the payment window keeps you on the free plan (Unit ${Core.FREE_UNIT} lessons and Core questions).`),
-            PAID ? el('div', {}) : NOPAY ? el('div', { class: 'banner info', id: 'suBank' }, el('b', {}, 'Thanh toán bằng chuyển khoản. '), 'Sau khi tạo tài khoản, bạn quét mã VietQR để chuyển khoản; Camday mở khoá học khi tiền về. / After creating the account you pay by bank transfer.')
+            CARD ? el('div', {}) : NOPAY ? el('div', { class: 'banner info', id: 'suBank' }, el('b', {}, 'Thanh toán bằng chuyển khoản. '), 'Sau khi tạo tài khoản, bạn quét mã VietQR để chuyển khoản; Camday mở khoá học khi tiền về. / After creating the account you pay by bank transfer.')
               : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: no money is taken.'),
             el('label', { class: 'check' }, terms, el('span', {}, 'I agree to the ', el('a', { href: '#terms', target: '_blank' }, 'Terms'), ' and have read the ', el('a', { href: '#privacy', target: '_blank' }, 'Privacy notice'), ' (', el('a', { href: '#privacy-kids', target: '_blank' }, 'short version'), ').')), e,
             el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'), b)));
@@ -3913,7 +3912,7 @@
         plan('plan6', '6 months · Basic', planPrice(1, '6m'), per('6m'), ['One, two or all three subjects of your stage', ...IN_PLAN, 'Move on to the next stage at 70 %'], cta('Choose 6 months', 'primary', '6m'), false, ['books', 'books', 'play', 'book', 'pencil', 'testtube', 'check', 'certificate', 'trophy']),
         plan('plan12', '1 year · with Tutor', planPrice(1, '12m'), per('12m'), ['Everything in the 6-month plan, for 12 months', ...IN_YEAR], cta('Choose 1 year', 'gold', '12m'), true, ['robot', 'calendar', 'bulb', 'microphone', 'gift'])),
       el('p', { class: 'muted', style: 'text-align:center' }, BANK() ? `Prices before ${Number.isFinite(VQR.vat) ? VQR.vat : 10}% VAT. Pay by bank transfer (VietQR).`
-        : 'Prices in US dollars. At checkout Paddle, our reseller, shows the price in your currency including VAT/GST where it applies.'), faq());
+        : 'Prices in US dollars. At checkout Dodo Payments, our reseller, shows the price in your currency and adds VAT/GST where it applies.'), faq());
   }
 
   function viewBeta() {
@@ -3965,7 +3964,7 @@
       'Account: name, email, password (stored hashed by our authentication provider), year of birth, school year, country and school – to run the account, check the course suits you and apply the right law.',
       'Optional parent or guardian email: used only to send one short email when the learner finishes a unit. It can be changed or removed at any time in Settings.',
       'Learning records: answers, progress, test results – to give feedback, mark tests, show progress and issue certificates.',
-      'Payments (later, not during the test phase): handled by Paddle as Merchant of Record; we receive only the subscription status, not card details.']],
+      'Payments: card payments are handled by Dodo Payments as Merchant of Record; we receive only the payment status, never card details.']],
     ['High privacy by default', 'We follow the UK Age Appropriate Design Code (Children’s code): we collect the minimum, there is no advertising and no profiling for advertising, no geolocation and no public profile.'],
     ['Where data is stored', 'Our database and authentication run on Supabase; the website runs on Vercel; emails will be sent by an email provider such as Resend. Data may be processed outside your country; we use contractual safeguards for international transfers.'],
     ['How long we keep data', 'While the account is open. When you delete the account, all your data is deleted at once; backups are overwritten within 30 days.'],
@@ -3993,7 +3992,7 @@
     ['Changes and contact', 'We will tell you about important changes by email. Questions: ' + (((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com') + '.']]);
   const viewCookies = () => legal('Cookies and local storage', [
     ['What we use', 'Only what the site needs to work: keeping you signed in, and keeping a guest’s progress on this device until they sign up. We do not use advertising or third-party tracking cookies, so we do not show a cookie banner.'],
-    ['Payments', 'When you open checkout, Paddle may set cookies needed for secure payment and fraud prevention. See Paddle’s own cookie notice.']]);
+    ['Payments', 'When you open checkout, Dodo Payments may set cookies needed for secure payment and fraud prevention. See Dodo Payments’ own cookie notice.']]);
 
   /* ---------- staff: marking, reports, item statistics ---------- */
   async function viewStaff() {

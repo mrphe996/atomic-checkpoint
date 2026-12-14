@@ -25,7 +25,7 @@ tests/                api.test.mjs, sql/, e2e.py, e2e_beta.py               tool
 | Website | Vercel *Preview* deployment of `staging` | Vercel *Production* deployment of `main` |
 | Supabase project | `mrphe996's Project` – ref `condufamthngjudcdtgs` (Seoul) | `atomic-production` – ref `camrubtiydncxqyjmkja` (Singapore) |
 | `ATOMIC_ENV` | `test` – orange “TEST environment” bar, data may be reset | `production` |
-| Payments | `BILLING=off` (everything free) | `off` during the pilot → `paddle` at launch |
+| Payments | `BILLING=off` (everything free) | `off` during the pilot → `on` at launch |
 | Sign-up | `DIRECT_SIGNUP=on` (no email needed) | `on` until a mail sender is set up, then `off` |
 
 Flow: work on `staging` → check the Test website → merge `staging` into `main` → Production updates.
@@ -76,29 +76,29 @@ npm run test:sql     # schema + RLS on local Postgres  npm run test:e2e    # 61 
 1. Lawyer review of `#privacy`, `#terms`, `#cookies` (marked “Draft”).
 2. Vercel Pro (Hobby is for non-commercial use only) and Supabase Pro (no pausing, daily backups).
 3. Mail sender (e.g. Resend) + Supabase custom SMTP, then `DIRECT_SIGNUP=off`.
-4. Paddle account and the three one-time prices (below), then `BILLING=paddle`.
+4. Dodo Payments live mode approved, live products and keys (below), then `BILLING=on`.
 5. Make this GitHub repository **private** – it holds all course questions. (Edge deploys then use the Supabase CLI.)
 
 ## Prices – bought once (26/11/2026)
 
-No subscription. Paddle one-time prices (tax-inclusive; Paddle collects VAT/GST/SST):
+No subscription. One-time prices, two ways to pay: Vietnamese bank transfer (VietQR, `supabase/functions/sepay`) and international card through
+Dodo Payments (merchant of record, adds VAT/GST where it applies; `supabase/functions/dodo`, Vercel env `CARD_PAY=dodo`).
 
-| Plan | Price | Paddle env var (price id) |
+| Plan | 6 months | 1 year |
 | --- | --- | --- |
-| One subject of a stage | US$49 | `PADDLE_PRICE_COURSE` |
-| Two subjects of a stage | US$95 | `PADDLE_PRICE_PAIR` |
-| Whole stage (every subject) | US$119 | `PADDLE_PRICE_BUNDLE` |
+| One subject of a stage | US$49 | US$69 |
+| Two subjects of a stage | US$95 | US$133 |
+| Whole stage (every subject) | US$119 | US$167 |
 
 * **Free plan:** Unit 3 of the learner's own stage – every lesson video and the 8 Core questions of each section. No Practice / * Advanced, no Unit Test.
 * **One year without study:** bought courses expire (`enrolments.status = 'expired'`) and must be bought again. Study = saving progress or sitting a test
   (`learners.last_active_at`, triggers on `progress` / `attempts`). Checked when a learner is opened (`check_access`), by the API before a Unit Test,
   and daily by pg_cron (`expire-idle-learners`). Admin grants and testers never expire.
-* **Checkout:** `prepare_checkout` (level rule) → Paddle overlay with `custom_data { learner_id, stages }` → webhook `/functions/v1/api/paddle-webhook`
-  (`transaction.completed` → `grant_purchase`; approved refund → `revoke_purchase`). The price decides how many courses open; a mismatch is stored in
-  `purchases` as `needs_review` and nothing opens.
-* **To go live:** Paddle account approved → create the 3 one-time prices + a notification destination for `transaction.completed` and
-  `adjustment.updated` pointing at the webhook → set Edge secrets `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_COURSE/PAIR/BUNDLE` and Vercel env
-  `BILLING=paddle`, `PADDLE_ENV=production`, `PADDLE_CLIENT_TOKEN`, `PADDLE_PRICE_COURSE/PAIR/BUNDLE`.
+* **Card checkout:** `/functions/v1/dodo/checkout` (owner and already-enrolled checks) → Dodo hosted checkout with `metadata { learner_id, stages, term }`
+  → webhook `/functions/v1/dodo/webhook` (`payment.succeeded`, read back from Dodo) → `card_grant`. The product decides how many courses open; a
+  mismatch is stored in `bank_txns` as `needs_review` and nothing opens.
+* **To go live:** Dodo verification approved → create the 6 live products and a live webhook for `payment.succeeded` → Edge secrets
+  `DODO_API_KEY` (live), `DODO_WEBHOOK_SECRET`, `DODO_ENV=live`, `DODO_PRODUCTS={"6m":[…3 ids],"12m":[…3 ids]}` and Vercel env `CARD_PAY=dodo`.
 
 ## Rules worth knowing
 

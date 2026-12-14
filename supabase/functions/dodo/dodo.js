@@ -63,6 +63,12 @@ export async function verify(secret, id, ts, header, raw, now = Date.now()) {
   return String(header).split(' ').some(p => { const [v, s] = p.split(','); return v === 'v1' && same(s || '', mine); });
 }
 
+// amounts come in the currency's smallest unit: cents for USD, whole dong for VND (Dodo may charge in the buyer's currency)
+export function fmt(n, cur) {
+  let d = 2; try { d = new Intl.NumberFormat('en', { style: 'currency', currency: cur || 'USD' }).resolvedOptions().maximumFractionDigits; } catch (e) { }
+  return `${(n / 10 ** d).toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d })} ${cur || ''}`.trim();
+}
+
 export async function webhook(h, raw, env, f = fetch, now = Date.now()) {
   if (!env('DODO_WEBHOOK_SECRET') || !env('DODO_API_KEY')) return [503, { error: 'not configured' }];
   if (!await verify(env('DODO_WEBHOOK_SECRET'), h['webhook-id'], h['webhook-timestamp'], h['webhook-signature'], raw, now)) return [401, { error: 'signature' }];
@@ -79,7 +85,7 @@ export async function webhook(h, raw, env, f = fetch, now = Date.now()) {
   const stages = String(md.stages || '').split(',').filter(Boolean).map(Number), term = md.term === '12m' ? '12m' : '6m';
   const product = productFor(env, stages.length, term), bought = (p.product_cart || []).map(x => x.product_id);
   const ok = !checkCourses(stages, term) && !!product && bought.length === 1 && bought[0] === product && UUID.test(String(md.learner_id || ''));
-  const cents = Number.isInteger(p.total_amount) ? p.total_amount : 0, money = `${(cents / 100).toFixed(2)} ${p.currency || ''}`.trim();
+  const cents = Number.isInteger(p.total_amount) ? p.total_amount : 0, money = fmt(cents, p.currency);
   const svc = env('SUPABASE_SERVICE_ROLE_KEY');
   const r = await f(`${env('SUPABASE_URL')}/rest/v1/rpc/card_grant`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_txn: String(id), p_learner: UUID.test(String(md.learner_id || '')) ? md.learner_id : null, p_stages: stages, p_term: term, p_cents: cents, p_amount: money, p_ok: ok,

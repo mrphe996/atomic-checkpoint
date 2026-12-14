@@ -390,3 +390,20 @@ ROWS += [
     ("The payment was not completed – nothing was charged.", "Thanh toán chưa hoàn tất – bạn chưa bị trừ tiền.", "لم يكتمل الدفع – لم يُخصم أي مبلغ.", "भुगतान पूरा नहीं हुआ – कोई पैसा नहीं कटा।", "付款未完成，未扣任何费用。"),
     ("Payment received – opening your course…", "Đã nhận thanh toán – đang mở khoá học…", "تم استلام الدفع – جارٍ فتح دورتك…", "भुगतान मिल गया – आपका कोर्स खुल रहा है…", "已收到付款，正在开通课程…"),
 ]
+# payment welcome popup, English first (15 Dec 2026)
+ROWS += [
+    ("Course unlocked", "Khoá học đã mở", "تم فتح الدورة", "कोर्स खुल गया", "课程已开通"),
+    ("Courses unlocked", "Các khoá học đã mở", "تم فتح الدورات", "कोर्स खुल गए", "课程已开通"),
+    ("Your payment has been received. Welcome to the class!", "Camday đã nhận thanh toán của bạn. Chào mừng bạn vào lớp!", "تم استلام دفعتك. أهلًا بك في الصف!", "आपका भुगतान मिल गया है। कक्षा में आपका स्वागत है!", "我们已收到你的付款。欢迎加入课堂！"),
+    ("1 year · with Camday Bot AI help", "1 năm · có Camday Bot AI hỗ trợ", "سنة · مع مساعدة Camday Bot بالذكاء الاصطناعي", "1 साल · Camday Bot AI की मदद के साथ", "1 年 · 含 Camday Bot AI 辅导"),
+    ("Valid until", "Dùng đến", "صالحة حتى", "मान्य तक", "有效期至"),
+    ("How to start", "Bắt đầu thế nào", "كيف تبدأ", "कैसे शुरू करें", "如何开始"),
+    ("Watch the first video lesson", "Xem video bài đầu tiên", "شاهد أول درس بالفيديو", "पहला वीडियो पाठ देखें", "观看第一节视频课"),
+    ("The video stops now and then to ask you a question.", "Video tự dừng lại để hỏi bạn.", "يتوقف الفيديو أحيانًا ليطرح عليك سؤالًا.", "वीडियो बीच-बीच में रुककर आपसे सवाल पूछता है।", "视频会不时暂停，向你提问。"),
+    ("Practise topic by topic", "Luyện tập từng chủ đề", "تدرّب موضوعًا بعد موضوع", "एक-एक विषय पर अभ्यास करें", "逐个主题练习"),
+    ("Hints when you are stuck, * Challenge questions when you are ready.", "Có gợi ý khi bí, câu * Nâng cao khi sẵn sàng.", "تلميحات عندما تتعثر، وأسئلة * التحدي عندما تكون مستعدًا.", "अटकने पर संकेत, तैयार होने पर * चुनौती वाले सवाल।", "卡住时有提示，准备好时做 * 挑战题。"),
+    ("Score 70% and you are ready for the next unit.", "Đạt 70% là sẵn sàng cho unit tiếp theo.", "احصل على 70% وتكون مستعدًا للوحدة التالية.", "70% अंक लाएँ और आप अगली यूनिट के लिए तैयार हैं।", "得分 70% 即可进入下一单元。"),
+    ("A confirmation e-mail has been sent to you.", "E-mail xác nhận đã được gửi cho bạn.", "أُرسلت إليك رسالة تأكيد بالبريد الإلكتروني.", "आपको पुष्टि का ई-मेल भेज दिया गया है।", "确认邮件已发送给你。"),
+    ("Later", "Để sau", "لاحقًا", "बाद में", "以后再说"),
+    ("Go to the course", "Vào khoá học", "اذهب إلى الدورة", "कोर्स पर जाएँ", "进入课程"),
+]

@@ -501,8 +501,7 @@
       async allStates(lid) { const r = await rest(`progress?learner_id=eq.${lid}&select=unit,state`); return Object.fromEntries(r.filter(x => !/-final$/.test(x.unit)).map(x => [x.unit, x.state])); },
       async enrolments(lid) { return rest(`enrolments?learner_id=eq.${lid}&select=*`); },
       async checkAccess(lid) { return rpc('check_access', { p_learner: lid }); },
-      // one-time purchase. BILLING=paddle: the server checks the order (prepare_checkout), Paddle takes the payment, the webhook opens the courses.
-      // Otherwise (test server): the test checkout, no money taken.
+      // one-time purchase. CARD_PAY=dodo: Dodo takes the card payment and its webhook opens the courses. Otherwise (test server): the test checkout, no money taken.
       async buyCourses(lid, stages, amount, term) {
         if (CFG.cardPay === 'dodo') {   // international card: Dodo's hosted checkout; the dodo webhook opens the courses, the app watches for them on the way back (?card=back)
           const r = await fetch(`${URL_}/functions/v1/dodo/checkout`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' },
@@ -511,21 +510,7 @@
           if (!r || !r.ok || !j.url) throw err(j.error || 'payments_unavailable');
           cardPending({ lid, stages, term: term === '12m' ? '12m' : '6m', at: Date.now() }); location.assign(j.url); return new Promise(() => { });   // the page leaves for the checkout
         }
-        if ((CFG.billing || 'off') !== 'paddle') { for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok'; }   // shortcut: Paddle checkout still sells the 6-month prices only; add 1-year price ids before turning Paddle on
-        const P = CFG.paddle || {}; const price = { 1: P.prices && P.prices.course, 2: P.prices && P.prices.pair, 3: P.prices && P.prices.bundle }[stages.length];
-        if (!P.token || !price) throw err('payments_closed');
-        try { await rpc('prepare_checkout', { p_learner: lid, p_stages: stages }); }
-        catch (e) { throw err(/stage locked/.test(e.detail || '') ? 'stage_locked' : /already enrolled/.test(e.detail || '') ? 'already_enrolled' : 'enrol_failed', { detail: e.detail }); }
-        if (!window.Paddle) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = ok; s.onerror = () => no(err('payments_unavailable')); document.head.append(s); });
-        if (P.env === 'sandbox') Paddle.Environment.set('sandbox');
-        // Paddle.Initialize may run once per page: later checkouts swap the handler
-        const done = new Promise((ok, no) => { window.__paddleOn = ev => { if (ev.name === 'checkout.completed') ok(ev); else if (ev.name === 'checkout.closed') no(err('checkout_closed')); }; });
-        if (!window.__paddleReady) { Paddle.Initialize({ token: P.token, eventCallback: ev => window.__paddleOn && window.__paddleOn(ev) }); window.__paddleReady = true; }
-        Paddle.Checkout.open({ items: [{ priceId: price, quantity: 1 }], customer: { email: S.user.email }, customData: { learner_id: lid, stages } });
-        await done;
-        // the webhook opens the courses a few seconds after the payment
-        for (let i = 0; i < 20; i++) { const rows = await this.enrolments(lid); if (stages.every(k => rows.some(r => r.stage === k && r.status === 'active'))) { try { Paddle.Checkout.close(); } catch (e) { } return 'ok'; } await new Promise(r => setTimeout(r, 1500)); }
-        throw err('payment_pending');
+        for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok';
       },
       async isTester(lid) { const r = await rest(`testers?learner_id=eq.${lid}&select=learner_id`); return Array.isArray(r) && r.length > 0; },
       async enrol(lid, stage, amount, term) { try { return await rpc('enrol_stage', { p_learner: lid, p_stage: stage, p_amount: amount || null, p_term: term === '12m' ? '12m' : '6m' }); } catch (e) { throw err(/not open/.test(e.detail || '') ? 'payments_closed' : /stage locked/.test(e.detail || '') ? 'stage_locked' : 'enrol_failed', { detail: e.detail }); } },
@@ -555,13 +540,6 @@
       async verifyCertificate(code) { const r = await fetch(`${URL_}/rest/v1/rpc/verify_certificate`, { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }) }); const j = await r.json(); return j && j[0] ? j[0] : null; },
       async subscription() { const r = await rest(`subscriptions?parent_id=eq.${uid()}&order=updated_at.desc&limit=1`); const s = r[0];
         const active = !!(s && ['trialing', 'active', 'past_due'].includes(s.status) && (!s.current_period_end || Date.parse(s.current_period_end) > Date.now())); return { active, ...(s || { status: 'none' }) }; },
-      async checkout(plan) { // Paddle Billing overlay checkout; the webhook (api/paddle-webhook.js) records the subscription
-        if (!window.Paddle) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-        if (CFG.paddle.env === 'sandbox') Paddle.Environment.set('sandbox'); Paddle.Initialize({ token: CFG.paddle.token });
-        Paddle.Checkout.open({ items: [{ priceId: CFG.paddle.prices[plan], quantity: 1 }], customer: { email: S.user.email }, customData: { parent_id: uid() } });
-        return { opened: true };
-      },
-      async cancelSubscription() { throw err('use_paddle_portal'); },
       async consents() { return rest(`consents?parent_id=eq.${uid()}&order=at.desc`); },
       async exportData() { return api('account?export=1'); },
       async deleteAccount(confirm) { const r = await api('account', { method: 'POST', body: { confirm } }); keep(null); return r; },

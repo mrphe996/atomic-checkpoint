@@ -8,8 +8,8 @@ export const G = require('../../shared/grade-core.js');
 export const Rules = require('../../shared/test-rules.js');
 
 export const env = (k, d) => (process.env[k] != null && process.env[k] !== '' ? process.env[k] : d);
-// 'off' = test phase: every family gets the full course free. Turns on only when BILLING=paddle (or Paddle is configured).
-export const billingOn = () => env('BILLING', env('PADDLE_API_KEY') ? 'paddle' : 'off') === 'paddle';
+// 'off' = test phase: every family gets the full course free. Any other BILLING value turns the paywall on.
+export const billingOn = () => env('BILLING', 'off') !== 'off';   // paywall on: courses are bought (Dodo card or bank transfer)
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const UNIT_RE = /^(stage([1-9]|1[1-9]|2[1-9])-(unit\d{2}|final|cp)|ch-[a-z]+)$/;   // Science 1–9, Maths 11–19, ESL 21–29 (Stages 1–9), Maths Challenge
 

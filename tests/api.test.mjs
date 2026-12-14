@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 process.env.SUPABASE_URL = 'https://fake.supabase.co'; process.env.SUPABASE_ANON_KEY = 'anon'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'service';
-process.env.PADDLE_WEBHOOK_SECRET = 'whsec'; process.env.CRON_SECRET = 'cron'; process.env.BILLING = 'paddle';
+process.env.CRON_SECRET = 'cron'; process.env.BILLING = 'on';
 // EDGE=1 runs the same tests against the Supabase Edge Function build (supabase/functions/api)
 const EDGE = !!process.env.EDGE;
 if (EDGE) { globalThis.self = globalThis; globalThis.Deno = { env: { get: (k) => process.env[k] } }; }
@@ -84,7 +84,7 @@ test('submit-test: test phase (BILLING=off) needs no subscription', async () => 
   try {
     const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit04', form: 'A', answers: {}, clientKey: 'k9' }), f);
     assert.equal(s, 409); assert.equal(b.error, 'locked', 'goes straight to the learning rules, no 402');
-  } finally { process.env.BILLING = 'paddle'; }
+  } finally { process.env.BILLING = 'on'; }
 });
 
 test('submit-test: server marks 15/30, keeps both attempts, idempotent, first pass then locked', async () => {
@@ -129,7 +129,6 @@ test('public content never contains test answer keys', () => {
   assert.equal(G.stripKeys(keys.A.find(q => q.type === 'mcq')).options[0].ok, undefined);
 });
 
-// the Paddle webhook (one-time purchases) is tested in tests/purchase.test.mjs
 
 test('account: export and delete need the parent, delete needs the exact confirmation', async () => {
   const { T, f } = fakeSupabase();
@@ -175,7 +174,7 @@ test('submit-test: a student can submit for themself only after parental consent
   const body = { learnerId: LID, unit: 'stage7-unit04', form: 'A', answers: {}, clientKey: 'ks' };
   assert.equal((await submit.handle(req('POST', tok, body), f2))[0], 403, 'pending consent → not allowed');
   T.learners.find(l => l.id === LID).consent_status = 'approved'; process.env.BILLING = 'off';
-  const [s, b] = await submit.handle(req('POST', tok, body), f2); process.env.BILLING = 'paddle'; assert.equal(s, 409); assert.equal(b.error, 'locked', 'approved → normal unlock rules');
+  const [s, b] = await submit.handle(req('POST', tok, body), f2); process.env.BILLING = 'on'; assert.equal(s, 409); assert.equal(b.error, 'locked', 'approved → normal unlock rules');
   assert.equal((await submit.handle(req('POST', 'tB', body), f2))[0], 403, 'an unrelated parent still cannot');
 });
 
@@ -185,7 +184,7 @@ test('Unit 3 is open in the test phase: no unlock rules for its Unit Test', asyn
     const ans = Object.fromEntries(keys.A.map(q => [q.id, right(q)]));
     const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ans, clientKey: 'o1' }), f);
     assert.equal(s, 201); assert.equal(b.attempt.auto, 30);
-  } finally { process.env.BILLING = 'paddle'; }
+  } finally { process.env.BILLING = 'on'; }
 });
 
 test('exam room: the server times the paper from when it was opened', async () => {
@@ -199,7 +198,7 @@ test('exam room: the server times the paper from when it was opened', async () =
     const [s3, b3] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 't1' }), f);
     assert.equal(s3, 201); assert.ok(b3.attempt.duration >= 2999); assert.equal(b3.attempt.overtime, true);
     assert.equal(T.test_starts.length, 0, 'clock cleared after submitting');
-  } finally { process.env.BILLING = 'paddle'; }
+  } finally { process.env.BILLING = 'on'; }
 });
 
 test('end-of-year exam: needs Level 10, one attempt per paper, marked out of 50', async () => {
@@ -216,7 +215,7 @@ test('end-of-year exam: needs Level 10, one attempt per paper, marked out of 50'
     assert.equal(Object.keys(b.attempt.byObj).length, 14, 'scored by unit');
     [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f3' }), f);
     assert.equal(b.error, 'paper_done');
-  } finally { process.env.BILLING = 'paddle'; }
+  } finally { process.env.BILLING = 'on'; }
 });
 
 test('a course the learner has not bought is refused (learners.stage alone opens nothing)', async () => {
@@ -227,7 +226,7 @@ test('a course the learner has not bought is refused (learners.stage alone opens
     assert.equal(s, 402); assert.equal(b.error, 'not_enrolled');
     T.enrolments.push({ learner_id: KID, stage: 7, status: 'active' });
     assert.equal((await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'e2' }), f))[0], 201);
-  } finally { process.env.BILLING = 'paddle'; }
+  } finally { process.env.BILLING = 'on'; }
 });
 
 test('Checkpoint-format papers: 45 minutes, no level gate, marked by strand, leaving the room is recorded', async () => {
@@ -246,7 +245,7 @@ test('Checkpoint-format papers: 45 minutes, no level gate, marked by strand, lea
     assert.equal(b.error, 'paper_done');
     [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-cp', form: 'B2', answers: {}, clientKey: 'c3', meta: { leaves: 3, auto: true } }), f);
     assert.equal(s, 201); assert.equal(T.attempts[1].auto_submitted, true);
-  } finally { process.env.BILLING = 'paddle'; }
+  } finally { process.env.BILLING = 'on'; }
 });
 
 test('admin: only admins; key overrides and withdrawn questions change the marking', async () => {

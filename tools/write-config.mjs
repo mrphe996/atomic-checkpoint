@@ -5,12 +5,10 @@ const e = (k, d = '') => process.env[k] || d;
 const cfg = {
   // env: 'test' (staging, data may be reset) | 'production' (real families) | 'demo' (no server)
   env: e('ATOMIC_ENV', process.env.ATOMIC_MODE !== 'live' ? 'demo' : process.env.VERCEL_ENV === 'production' ? 'production' : 'test'),
-  mode: e('ATOMIC_MODE', 'demo'), billing: e('BILLING', process.env.PADDLE_CLIENT_TOKEN ? 'paddle' : 'off'),
+  mode: e('ATOMIC_MODE', 'demo'), billing: e('BILLING', 'off'),
   apiBase: e('API_BASE', '/api'), directSignup: e('DIRECT_SIGNUP', 'off') === 'on', signupUrl: e('SIGNUP_URL', ''), supabaseUrl: e('SUPABASE_URL'), supabaseAnonKey: e('SUPABASE_ANON_KEY'),
-  // one-time Paddle prices (bought once; a course closes after 365 days without study): one subject, two subjects, the whole stage
   // international card through Dodo Payments (supabase/functions/dodo): CARD_PAY=dodo turns the "International card" choice on
   cardPay: e('CARD_PAY', 'off'),
-  paddle: { env: e('PADDLE_ENV', 'sandbox'), token: e('PADDLE_CLIENT_TOKEN'), prices: { course: e('PADDLE_PRICE_COURSE'), pair: e('PADDLE_PRICE_PAIR'), bundle: e('PADDLE_PRICE_BUNDLE') } },
   priceLabels: { monthly: e('PRICE_LABEL_MONTHLY', '£9.99 / month'), yearly: e('PRICE_LABEL_YEARLY', '£79 / year') },
   // B2C plans: one subject of a stage, or the whole stage (all its subjects). Labels only until the real checkout is connected.
   stagePrice: e('COURSE_PRICE', 'US$49'), pairPrice: e('PAIR_PRICE', 'US$95'), bundlePrice: e('BUNDLE_PRICE', 'US$119'),
