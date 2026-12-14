@@ -142,6 +142,7 @@
         const menu = el('div', { class: 'usermenu', hidden: true, id: 'userMenu' }, el('b', {}, st.name), el('a', { href: '#profile' }, 'My progress'), el('a', { href: '#settings', id: 'settingsLink' }, 'Settings'),
           ['marker', 'admin'].includes(me.profile.role) ? el('a', { href: '#staff' }, 'Staff') : null,
           me.profile.role === 'admin' ? el('a', { href: '#admin', id: 'adminLink' }, 'Admin console') : null,
+          Core.S.org ? el('a', { href: '#school', id: 'schoolLink' }, 'My school') : null,
           el('button', { type: 'button', id: 'signOut', onclick: async () => { Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; go('welcome'); } }, 'Sign out'));
         const av = el('button', { class: 'namechip', type: 'button', id: 'whoBtn', 'aria-label': 'Account menu', 'aria-haspopup': 'true', onclick: ev => { ev.stopPropagation(); menu.hidden = !menu.hidden; } }, initialChip(34), el('span', {}, st.alias));
         document.addEventListener('click', () => { menu.hidden = true; }, { once: true });
@@ -152,6 +153,7 @@
     } else if (me) {
       right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('welcome'); } }, 'Sign out'));
       nav = [navLink('home', 'Home', area === 'home'), navLink('help', 'Help', area === 'help')];
+      if (Core.S.org) nav.unshift(navLink('school', 'My school', area === 'school'));
       if (['marker', 'admin'].includes(me.profile.role)) nav.push(navLink('staff', 'Staff', area === 'staff'));
       if (me.profile.role === 'admin') nav.push(navLink('admin', 'Admin', area === 'admin'));
     } else {
@@ -176,7 +178,7 @@
     const foot = el('footer', { class: 'foot' }, el('div', { class: 'in' },
       el('div', { class: 'fcols footnav' },
         fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
-        fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
+        fcol('Camday', [['For schools', '#schools'], ['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
         fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), me ? null : langPick())),
       el('div', { class: 'fbase' },
@@ -398,6 +400,7 @@
   /* ---------- home (dashboard) ---------- */
   function viewHome() {
     const m = $main();
+    if (!st && Core.S.me && Core.S.org) { location.replace('#school'); return; }
     if (!st) { if (Core.S.me) { m.append(narrow(el('h1', {}, 'Welcome'), el('p', {}, 'This account has no learner profile.'), ['marker', 'admin'].includes(Core.S.me.profile.role) ? el('a', { class: 'btn primary', href: '#staff' }, 'Open Staff') : el('a', { class: 'btn', href: '#help' }, 'Contact us'))); return; } viewLanding(); return; }
     document.getElementById('wrap').classList.add('landing');
     Backend.announcements().then(list => { const mm = $main(); if (!mm) return; (list || []).filter(x => x.audience === 'all' || Number(x.audience) === Core.STAGE).slice(0, 3).reverse()
@@ -415,7 +418,7 @@
     (() => { if (isGuest() || !st || location.hash !== '#home') return; const mm = $main(), now = Date.now(), en = Core.S.enrolments || [];
       const soon = en.filter(e => (e.status || 'active') === 'active' && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
       const ended = en.some(e => e.status === 'expired');
-      if (!mm || mm.querySelector('#planEnd') || !(soon || ended)) return;
+      if (!mm || mm.querySelector('#planEnd') || !(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
       mm.prepend(el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? `Gói học kết thúc ngày ${new Date(soon.expires_at).toLocaleDateString('vi-VN')}. ` : 'Gói học đã kết thúc. '),
         soon ? 'Your plan ends on that day. It does not renew by itself; your progress is kept, and you can choose a new plan then. ' : 'Your plan has ended. Your progress is kept. ', el('a', { href: '#plans' }, 'Xem các gói / See the plans'))); })();
     const started = Object.keys(st.video).length || Object.keys(st.items).length;
@@ -2202,7 +2205,7 @@
   }
   // choose (or complete) a plan for the learner's stage: one subject, or every subject of the stage
   async function viewPlans() {
-    const m = $main(); const lv = Core.learnerStage(); const e = errBox();
+    const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; } const lv = Core.learnerStage(); const e = errBox();
     const avail = Core.subjectKeys(lv).filter(k => !Core.stageLocked(k)), todo = avail.filter(k => !Core.enrolled(k));
     pageHero('YOUR PLAN', `Cambridge Stage ${lv}`, Core.myCourses().length ? 'Add another subject of your stage.' : 'Choose what you want to study in your stage.');
     if (!todo.length) { m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ You have every subject of Stage ${lv}`), el('a', { class: 'btn primary small', href: '#home' }, 'Go to my dashboard'))); return; }
@@ -2279,7 +2282,7 @@
     return card;
   }
   async function viewCheckout(g) {
-    const m = $main();
+    const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; }
     if (Core.stageLocked(g)) return go('stage-' + g);
     if (Core.enrolled(g)) return go('stage-' + g);
     if (!isGuest() && !(await Core.canBuy(g))) { pageHero('ENROL', `Cambridge ${Core.stageName(g)} course`, ''); m.append(await buyOrLockCard(g)); return; }
@@ -3693,13 +3696,14 @@
   }
   function viewSignin() {
     const m = $main(); const e = errBox();
-    const email = el('input', { type: 'email', id: 'siEmail', autocomplete: 'email' }), pw = el('input', { type: 'password', id: 'siPw', autocomplete: 'current-password' });
+    const email = el('input', { type: 'text', inputmode: 'email', id: 'siEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' }), pw = el('input', { type: 'password', id: 'siPw', autocomplete: 'current-password' });
     const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
     pw.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
     document.getElementById('wrap').classList.add('authpage');
     m.append(authShell('signin', el('section', { class: 'card authcard' }, authMark(), el('span', { class: 'eyebrow' }, 'WELCOME BACK'), el('h1', {}, 'Log in'),
       el('p', { class: 'muted authlead' }, 'Use the email and password of your Camday account.'),
+      el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
       el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
       el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
       el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
@@ -3874,11 +3878,13 @@
 
   /* ---------- router ---------- */
   const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'xp', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
-  const PUBLIC = { news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
+  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
   const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
+  const School = window.AtomicSchool ? window.AtomicSchool({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;   // web/school.js
+  window.CamdaySchool = School;   // the admin console's Schools tab
   const PAPERS_ON = false;   // past papers paused (10 Dec 2026): tab and #pp-/#ppm- pages hidden; code, tables and files kept
   const PP = PAPERS_ON && window.AtomicPapers ? window.AtomicPapers({ modal, toast, errText: e => errText(e), $main, render: () => render(), go }) : null;
-  const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin() };
+  const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin(), school: () => School && School.view() };
   const LEARNER = { words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
   const GUEST_WALL = { board: 'Sign up free to join the leaderboard', cert: 'Sign up free to earn a certificate', result: 'Sign up free to take the Unit Test', remedial: 'Sign up free to take the Unit Test', settings: 'Sign up free to get your own account' };
   let renderSeq = 0;

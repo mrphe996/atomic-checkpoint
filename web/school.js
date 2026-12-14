@@ -1,0 +1,193 @@
+/* Camday for schools, centres and tutors (docs/superpowers/specs/2026-12-14-schools-design.md)
+   #school  – "My school" for the org manager (classes, teachers, students, licence) and teachers (their classes only)
+   #schools – public page with the contact form
+   AtomicSchool(...).adminTab() – the "Schools" tab of the admin console */
+(function () {
+  const { el } = QE;
+  const KIND = { school: 'School', centre: 'Learning centre', teacher: 'Teacher' };
+  const SUBJ = { sci: 'Science', maths: 'Mathematics', eng: 'English' };
+  const TERM = { '6m': '6 months', '12m': '1 year' };
+  const ERRS = { seats_full: 'There are not enough free seats for all these names. Remove some names or ask Camday for more seats.', licence_ended: 'The licence has ended. Contact Camday to renew it.',
+    bad_names: 'Write one full name per line (2 to 80 letters), at most 100 names at a time.', manager_only: 'Only the school manager can do this.', not_in_org: 'This account is not part of a school.',
+    email_taken: 'This e-mail already has a Camday account. Use another e-mail.', slug_taken: 'This login code is already used by another school.', bad_class: 'Give the class a name and a stage from 1 to 9.',
+    bad_teacher: 'Choose a teacher of your school.', seats_below_used: 'Seats cannot be fewer than the students who already have a login.', forbidden: 'You cannot open this class.', bad_request: 'Please check the form.', bad_email: 'Please write a valid e-mail.' };
+  const day = t => (t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+  const csv = rows => rows.map(r => r.map(x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const download = (name, text) => { const a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  const table = (head, rows, id) => el('div', { class: 'tablewrap' }, el('table', { class: 'grid admintable', id: id || null }, el('tr', {}, ...head.map(h => el('th', { scope: 'col' }, h))), ...rows));
+
+  window.AtomicSchool = function ({ modal, toast, errText, $main, render }) {
+    const S = { tab: 'classes', cls: null, made: null, madeFor: null };
+    const msg = e => ERRS[e && e.code] || errText(e);
+    const fail = (box, e) => { box.textContent = msg(e); box.hidden = false; };
+    const errEl = () => el('p', { class: 'err', role: 'alert', hidden: true });
+
+    // printable login slips: each slip is cut out and given to one student
+    function printSlips(list, org, cls) {
+      document.querySelectorAll('.slipsheet').forEach(x => x.remove());
+      const sheet = el('div', { class: 'slipsheet', 'aria-hidden': 'true' }, ...list.map(s => el('div', { class: 'slip' },
+        el('b', {}, s.name), el('span', {}, `${org.name}${cls ? ' · ' + cls.name : ''}`),
+        el('span', {}, 'Go to camday.academy and log in with:'), el('span', { class: 'slipkey' }, 'Login: ', el('b', {}, s.login)), el('span', { class: 'slipkey' }, 'Password: ', el('b', {}, s.password)))));
+      document.body.append(sheet); document.body.classList.add('printing-slips');
+      const done = () => { document.body.classList.remove('printing-slips'); sheet.remove(); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done); window.print(); setTimeout(done, 60000);
+    }
+
+    function madeCard(org, cls) {
+      if (!S.made || S.madeFor !== (cls && cls.id)) return null;
+      const list = S.made;
+      return el('section', { class: 'card orgmade', id: 'orgMade' }, el('h3', { style: 'margin-top:0' }, `${list.length} new login${list.length === 1 ? '' : 's'}`),
+        el('p', { class: 'muted' }, el('b', {}, 'Passwords are shown only now. '), 'Print the slips or download the list before you leave this page. A lost password can be reset later.'),
+        table(['Name', 'Login', 'Password'], list.map(s => el('tr', {}, el('td', {}, s.name), el('td', { class: 'mono' }, s.login), el('td', { class: 'mono' }, s.password)))),
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', id: 'orgSlips', onclick: () => printSlips(list, org, cls) }, 'Print login slips'),
+          el('button', { class: 'btn small', type: 'button', id: 'orgCsv', onclick: () => download(`camday-logins-${org.slug}.csv`, csv([['Name', 'Login', 'Password'], ...list.map(s => [s.name, s.login, s.password])])) }, 'Download the list (CSV)'),
+          el('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.made = null; render(); } }, 'I have saved them')));
+    }
+
+    async function classView(me, id) {
+      const org = me.org, manager = me.role === 'manager';
+      const d = await Backend.org.cls(id), c = d.class, rows = d.students;
+      const pct = s => { const it = s.units.reduce((n, u) => n + u.items, 0), dn = s.units.reduce((n, u) => n + u.done, 0); return it ? Math.round(100 * dn / it) : 0; };
+      const unitAvg = {}; rows.forEach(s => s.units.forEach(u => { if (!u.items) return; const a = (unitAvg[u.unit] = unitAvg[u.unit] || [0, 0]); a[0] += u.done / u.items; a[1]++; }));
+      const weak = Object.entries(unitAvg).map(([u, [t, n]]) => [u, t / n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+      const unitName = u => { const m = String(u).match(/unit(\d+)$/); return m ? 'Unit ' + Number(m[1]) : u; };
+      const out = [el('div', { class: 'btnrow between', style: 'margin:0 0 12px' },
+        el('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.cls = null; render(); } }, '‹ All classes'),
+        el('button', { class: 'btn small', type: 'button', id: 'orgClassCsv', onclick: () => download(`camday-${org.slug}-${c.name}.csv`, csv([['Name', 'Login', 'Practice done %', 'Unit Tests passed', 'Last active'], ...rows.map(s => [s.name, `${s.login}@${org.slug}`, pct(s), s.tests_passed, s.last_active_at ? day(s.last_active_at) : ''])])) }, 'Download progress (CSV)')),
+        el('h2', { style: 'margin:0 0 4px' }, `${c.name} · Stage ${c.stage}`),
+        el('p', { class: 'muted', style: 'margin:0 0 16px' }, `${rows.length} student${rows.length === 1 ? '' : 's'}`, weak.length ? ['. Units to revise with the class: ', el('b', {}, weak.map(w => `${unitName(w[0])} (${Math.round(w[1] * 100)}%)`).join(', '))] : '')];
+      const made = madeCard(org, c); if (made) out.push(made);
+      const actions = s => el('td', { class: 'orgacts' },
+        el('button', { class: 'btn small ghost', type: 'button', onclick: () => modal('Reset password?', `${s.name} gets a new password. The old one stops working.`, [{ t: 'Cancel', cls: 'ghost' },
+          { t: 'Reset', cls: 'primary', on: async () => { try { const r = await Backend.org.resetPassword(s.learner_id); S.made = [{ name: s.name, login: r.login, password: r.password }]; S.madeFor = c.id; render(); } catch (e) { toast(msg(e)); } } }]) }, 'Reset password'),
+        manager && me.classes.length > 1 ? el('select', { class: 'orgmove', 'aria-label': `Move ${s.name} to another class`, onchange: async ev => { const v = ev.target.value; if (!v) return; try { await Backend.org.move(s.learner_id, Number(v)); toast(`${s.name} moved`); render(); } catch (e) { toast(msg(e)); } } },
+          el('option', { value: '' }, 'Move to…'), ...me.classes.filter(k => k.id !== c.id).map(k => el('option', { value: String(k.id) }, `${k.name} · Stage ${k.stage}`))) : null,
+        manager ? el('button', { class: 'btn small ghost danger', type: 'button', onclick: () => modal(`Remove ${s.name}?`, `This deletes ${s.name}'s login and all of their learning records. It cannot be undone. The seat becomes free again.`, [{ t: 'Keep', cls: 'ghost' },
+          { t: `Remove ${s.name}`, cls: 'danger', on: async () => { try { await Backend.org.remove(s.learner_id); toast(`${s.name} removed`); render(); } catch (e) { toast(msg(e)); } } }]) }, 'Remove') : null);
+      out.push(rows.length ? table(['Name', 'Login', 'Practice done', 'Unit Tests passed', 'Last active', ''], rows.map(s => el('tr', {}, el('td', {}, el('b', {}, s.name)), el('td', { class: 'mono' }, `${s.login}@${org.slug}`),
+        el('td', {}, el('span', { class: 'orgbar', style: `--p:${pct(s)}%` }), ` ${pct(s)}%`), el('td', {}, String(s.tests_passed)), el('td', {}, s.last_active_at ? day(s.last_active_at) : 'Not yet'), actions(s))), 'orgStudents')
+        : el('p', { class: 'muted' }, 'No students in this class yet.'));
+      if (manager) {
+        const free = org.seats - org.used, ta = el('textarea', { id: 'orgAddNames', rows: 6, placeholder: 'Nguyễn Minh An\nTrần Thu Hà\n…', 'aria-label': 'Student names, one per line' }), e = errEl();
+        out.push(el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add students'),
+          el('p', { class: 'muted' }, 'One full name per line, family name first. Camday makes a login and a password for each student. ', el('b', {}, `${free} free seat${free === 1 ? '' : 's'}`), '.'),
+          ta, e, el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'orgAddBtn', disabled: org.status !== 'active' || null, onclick: async ev => {
+            const names = ta.value.split('\n').map(x => x.trim()).filter(Boolean); if (!names.length) { fail(e, { code: 'bad_names' }); return; }
+            ev.currentTarget.disabled = true; e.hidden = true;
+            try { const r = await Backend.org.addStudents(c.id, names); S.made = r.students; S.madeFor = c.id; if (r.error) toast(`Stopped at ${r.at}: ${msg({ code: r.error })}`); render(); }
+            catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Create logins'))));
+      }
+      return out;
+    }
+
+    function classesTab(me) {
+      const manager = me.role === 'manager', org = me.org;
+      const cards = me.classes.map(c => el('button', { class: 'card lift orgclass', type: 'button', onclick: () => { S.cls = c.id; S.made = null; render(); } },
+        el('b', {}, c.name), el('span', {}, `Stage ${c.stage}`), el('span', { class: 'muted' }, `${c.count} student${c.count === 1 ? '' : 's'}${c.teacher ? ' · ' + c.teacher : ''}`)));
+      const out = [cards.length ? el('div', { class: 'orgclasses', id: 'orgClasses' }, ...cards) : el('p', { class: 'muted', id: 'orgClasses' }, manager ? 'No classes yet. Make the first one below.' : 'No class is given to you yet. Ask your school manager.')];
+      if (manager) {
+        const nm = el('input', { id: 'orgClassName', placeholder: 'e.g. 7A', maxlength: 60, 'aria-label': 'Class name' });
+        const stg = el('select', { id: 'orgClassStage', 'aria-label': 'Stage' }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => el('option', { value: String(n) }, 'Stage ' + n)));
+        const tch = el('select', { id: 'orgClassTeacher', 'aria-label': 'Teacher' }, el('option', { value: '' }, 'No teacher yet'), ...me.teachers.map(t => el('option', { value: t.user_id }, t.email + (t.role === 'manager' ? ' (manager)' : ''))));
+        const e = errEl();
+        out.push(el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'New class'),
+          el('div', { class: 'orgform' }, el('label', {}, 'Name', nm), el('label', {}, 'Stage', stg), el('label', {}, 'Teacher', tch)), e,
+          el('button', { class: 'btn primary', type: 'button', id: 'orgClassSave', onclick: async () => { try { e.hidden = true; await Backend.org.saveClass({ name: nm.value, stage: stg.value, teacherId: tch.value || null }); toast('Class made'); render(); } catch (x) { fail(e, x); } } }, 'Make the class')));
+      }
+      return out;
+    }
+
+    function teachersTab(me) {
+      const em = el('input', { id: 'orgTeacherEmail', type: 'email', placeholder: 'teacher@school.edu.vn', 'aria-label': 'Teacher e-mail' }), e = errEl(), shown = el('div', { id: 'orgTeacherMade' });
+      return [table(['E-mail', 'Role'], me.teachers.map(t => el('tr', {}, el('td', {}, t.email), el('td', {}, t.role === 'manager' ? 'Manager' : 'Teacher'))), 'orgTeachers'),
+        el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add a teacher'),
+          el('p', { class: 'muted' }, 'The teacher logs in with this e-mail and sees only the classes you give them.'), el('div', { class: 'orgform' }, el('label', {}, 'E-mail', em)), e,
+          el('button', { class: 'btn primary', type: 'button', id: 'orgTeacherAdd', onclick: async () => { try { e.hidden = true; const r = await Backend.org.addTeacher(em.value);
+            shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, 'Login for ', el('b', {}, r.email), ' – password ', el('b', { class: 'mono' }, r.password), '. Shown only now: give it to the teacher, who can change it in Settings.'));
+            Core.S.org = await Backend.org.me(); } catch (x) { fail(e, x); } } }, 'Add teacher'), shown)];
+    }
+
+    function licenceTab(me) {
+      const o = me.org;
+      return [el('section', { class: 'card', id: 'orgLicence' }, el('h3', { style: 'margin-top:0' }, 'Licence'),
+        el('p', {}, el('b', {}, `${o.used} of ${o.seats}`), ' student logins used · plan ', el('b', {}, TERM[o.term]), ' · subjects ', el('b', {}, o.subjects.map(s => SUBJ[s]).join(', ')), '.'),
+        el('p', {}, o.status === 'active' ? ['Open until ', el('b', {}, day(o.expires_at)), '. Students keep their progress when the licence is renewed.'] : ['The licence ended on ', el('b', {}, day(o.expires_at)), '. The students’ courses are closed; their progress is kept.']),
+        el('p', { class: 'muted' }, 'More seats, another subject or a renewal: write to ', el('a', { href: `mailto:${(window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy'}` }, (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy'), '.'))];
+    }
+
+    async function view() {
+      const m = $main();
+      if (!Core.S.me || !Backend.org) { location.replace('#signin'); return; }
+      if (S.uid !== Core.S.me.user.id) Object.assign(S, { uid: Core.S.me.user.id, tab: 'classes', cls: null, made: null, madeFor: null });   // another person signed in on this tab: forget the last one's passwords
+      const me = await Backend.org.me().catch(() => null); Core.S.org = me;
+      if (!me) { m.append(el('section', { class: 'card narrow' }, el('h1', {}, 'My school'), el('p', {}, 'This area is for schools, centres and teachers who use Camday with their students.'), el('a', { class: 'btn primary', href: '#schools' }, 'Camday for schools'))); return; }
+      const o = me.org, manager = me.role === 'manager';
+      m.append(el('div', { class: 'adhead', id: 'orgHead' }, el('div', {}, el('span', { class: 'eyebrow' }, (KIND[o.kind] || 'School').toUpperCase() + (manager ? ' · MANAGER' : ' · TEACHER')), el('h1', { style: 'margin:0' }, o.name)),
+        el('span', { class: 'orgseats' }, el('b', {}, `${o.used} / ${o.seats}`), ' seats')));
+      if (o.status !== 'active') m.append(el('div', { class: 'banner adv', id: 'orgEnded', role: 'alert' }, el('b', {}, 'Licence ended. '), `It ended on ${day(o.expires_at)}. Students cannot open their courses until it is renewed. Contact Camday to renew.`));
+      if (S.cls && !me.classes.some(c => c.id === S.cls)) S.cls = null;
+      if (S.cls) { m.append(...[].concat(await classView(me, S.cls))); return; }
+      const tabs = [['classes', 'Classes'], ...(manager ? [['teachers', 'Teachers']] : []), ['licence', 'Licence']]; if (!tabs.some(t => t[0] === S.tab)) S.tab = 'classes';
+      m.append(el('div', { class: 'btnrow adtabs', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'chip' + (S.tab === k ? ' on' : ''), type: 'button', role: 'tab', id: 'orgTab-' + k, 'aria-selected': String(S.tab === k), onclick: () => { S.tab = k; render(); } }, t))));
+      m.append(...{ classes: classesTab, teachers: teachersTab, licence: licenceTab }[S.tab](me));
+    }
+
+    // public page
+    function forSchools() {
+      const m = $main(); const e = errEl();
+      const f = (label, input) => el('label', {}, label, input);
+      const org = el('input', { id: 'orgReqOrg', maxlength: 120 }), kind = el('select', { id: 'orgReqKind' }, ...Object.entries(KIND).map(([k, v]) => el('option', { value: k }, v)));
+      const name = el('input', { id: 'orgReqName', maxlength: 80, autocomplete: 'name' }), email = el('input', { id: 'orgReqEmail', type: 'email', maxlength: 200, autocomplete: 'email' });
+      const phone = el('input', { id: 'orgReqPhone', type: 'tel', maxlength: 40, autocomplete: 'tel' }), seats = el('input', { id: 'orgReqSeats', type: 'number', min: 50, value: '50' }), note = el('textarea', { id: 'orgReqMsg', rows: 3, maxlength: 2000 });
+      const done = el('div', { id: 'orgReqDone', hidden: true, class: 'banner info', role: 'status' }, el('b', {}, 'Thank you. '), 'Camday will write to you within two working days with a quote and a demo login.');
+      const form = el('form', { class: 'card', id: 'orgReqForm', onsubmit: async ev => { ev.preventDefault(); e.hidden = true;
+        try { await Backend.org.request({ org: org.value, kind: kind.value, name: name.value, email: email.value, phone: phone.value, seats: seats.value, message: note.value }); form.hidden = true; done.hidden = false; } catch (x) { fail(e, x); } } },
+        el('h2', { style: 'margin-top:0' }, 'Ask for a quote'), el('div', { class: 'orgform' }, f('School or centre', org), f('Type', kind), f('Your name', name), f('E-mail', email), f('Phone (optional)', phone), f('Number of students', seats)),
+        f('Anything else (optional)', note), e, el('button', { class: 'btn gold', type: 'submit', id: 'orgReqSend' }, 'Send'));
+      const box = (icon, t, d) => el('div', { class: 'card lp-in' }, CamEmoji.el(icon, 30), el('h3', {}, t), el('p', {}, d));
+      m.append(el('section', { class: 'lp-sec', id: 'forSchools' }, el('span', { class: 'eyebrow' }, 'FOR SCHOOLS, CENTRES AND TEACHERS'), el('h1', {}, 'Camday for your students'),
+        el('p', { class: 'lead' }, 'Give every student the whole Cambridge course – lessons, practice, experiments, Unit Tests and exam papers – and follow the class from one place. From 50 student accounts.'),
+        el('div', { class: 'lp-ingrid' }, box('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and password for every student and prints the slips. No student e-mail needed.'),
+          box('target', 'See the whole class', 'Practice done, Unit Tests passed and the units the class finds hardest – for each class, with a CSV download.'),
+          box('pencil', 'Teachers and classes', 'Add your teachers and give each one their classes. Teachers see only their own students.'),
+          box('medal', 'The full course', 'Every lesson, the lesson books, unit experiments, Unit Tests and Checkpoint-style papers of the stage. The 1-year licence adds Tutor Camday.')),
+        el('p', { class: 'muted' }, 'Prices depend on the number of students and the plan (6 months or 1 year). Payment by bank transfer against an invoice.'), form, done));
+    }
+
+    // admin console tab
+    async function adminTab(B) {
+      const [orgs, reqs] = await Promise.all([B.orgs(), B.orgRequests()]);
+      const open = reqs.filter(r => r.status === 'open');
+      const e = errEl(), shown = el('div', { id: 'adOrgMade' });
+      const inp = (id, attrs) => el('input', Object.assign({ id }, attrs || {}));
+      const nm = inp('adOrgName', { maxlength: 120 }), slug = inp('adOrgSlug', { maxlength: 20, placeholder: 'abcschool' }), mail = inp('adOrgMail', { type: 'email' }), seats = inp('adOrgSeats', { type: 'number', min: 50, value: '50' });
+      const kind = el('select', { id: 'adOrgKind' }, ...Object.entries(KIND).map(([k, v]) => el('option', { value: k }, v)));
+      const term = el('select', { id: 'adOrgTerm' }, el('option', { value: '12m' }, '1 year'), el('option', { value: '6m' }, '6 months'));
+      const subs = Object.entries(SUBJ).map(([k, v]) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', value: k, checked: true, class: 'adOrgSub' }), ' ' + v));
+      const edit = o => { const s2 = el('input', { type: 'number', min: Math.max(50, o.used), value: String(o.seats) }), ex = el('input', { type: 'date', value: String(o.expires_at).slice(0, 10) });
+        const st = el('select', {}, el('option', { value: 'active' }, 'Active'), el('option', { value: 'expired' }, 'Ended')); st.value = o.status;
+        const t2 = el('select', {}, el('option', { value: '12m' }, '1 year'), el('option', { value: '6m' }, '6 months')); t2.value = o.term;
+        modal(`Licence: ${o.name}`, el('div', { class: 'orgform' }, el('label', {}, 'Seats', s2), el('label', {}, 'Plan', t2), el('label', {}, 'Open until', ex), el('label', {}, 'Status', st)), [{ t: 'Cancel', cls: 'ghost' },
+          { t: 'Save', cls: 'primary', on: async () => { try { await B.orgSave({ ...o, seats: s2.value, term: t2.value, status: st.value, expires_at: new Date(ex.value + 'T23:59:59').toISOString() }); toast('Licence saved'); render(); } catch (x) { toast(msg(x)); return true; } } }]); };
+      return [
+        el('h3', {}, `Requests from schools${open.length ? ` (${open.length} new)` : ''}`),
+        reqs.length ? table(['When', 'School', 'Person', 'Students', 'Message', ''], reqs.map(r => el('tr', { class: r.status === 'done' ? 'muted' : '' }, el('td', {}, day(r.created_at)), el('td', {}, el('b', {}, r.org_name), el('br'), KIND[r.kind] || r.kind),
+          el('td', {}, r.person, el('br'), el('a', { href: 'mailto:' + r.email }, r.email), r.phone ? [el('br'), r.phone] : ''), el('td', {}, r.seats == null ? '—' : String(r.seats)), el('td', {}, r.message || ''),
+          el('td', {}, r.status === 'open' ? el('button', { class: 'btn small', type: 'button', onclick: async () => { await B.orgRequestDone(r.id); render(); } }, 'Done') : 'Done'))), 'adOrgReqs') : el('p', { class: 'muted', id: 'adOrgReqs' }, 'No requests yet.'),
+        el('h3', {}, 'Schools'),
+        orgs.length ? table(['School', 'Login code', 'Seats used', 'Plan', 'Open until', 'Manager', ''], orgs.map(o => el('tr', {}, el('td', {}, el('b', {}, o.name), el('br'), KIND[o.kind]), el('td', { class: 'mono' }, o.slug),
+          el('td', {}, `${o.used} / ${o.seats}`), el('td', {}, TERM[o.term] + ' · ' + o.subjects.map(s => SUBJ[s]).join(', ')), el('td', {}, (o.status === 'active' ? '' : 'Ended · ') + day(o.expires_at)), el('td', {}, (o.managers || []).join(', ')),
+          el('td', {}, el('button', { class: 'btn small', type: 'button', onclick: () => edit(o) }, 'Edit licence')))), 'adOrgs') : el('p', { class: 'muted', id: 'adOrgs' }, 'No schools yet.'),
+        el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Open a school'),
+          el('p', { class: 'muted' }, 'After the school has paid. The login code goes after the student logins (an.nguyen@code). The manager password is shown once.'),
+          el('div', { class: 'orgform' }, el('label', {}, 'Name', nm), el('label', {}, 'Type', kind), el('label', {}, 'Login code (3–20 letters or digits)', slug), el('label', {}, 'Manager e-mail', mail), el('label', {}, 'Seats (at least 50)', seats), el('label', {}, 'Plan', term)),
+          el('div', { class: 'btnrow' }, ...subs), e,
+          el('button', { class: 'btn primary', type: 'button', id: 'adOrgCreate', onclick: async () => { e.hidden = true;
+            try { const r = await B.orgCreate({ name: nm.value, kind: kind.value, slug: slug.value, manager_email: mail.value, seats: Number(seats.value), term: term.value, subjects: [...document.querySelectorAll('.adOrgSub:checked')].map(x => x.value) });
+              shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, 'School opened. Manager login ', el('b', {}, r.manager.email), ' – password ', el('b', { class: 'mono', id: 'adOrgPw' }, r.manager.password), '. Shown only now.'));
+              const list = await B.orgs(); toast(`${list.length} school${list.length === 1 ? '' : 's'}`); } catch (x) { fail(e, x); } } }, 'Open the school'), shown)];
+    }
+
+    return { view, forSchools, adminTab };
+  };
+})();

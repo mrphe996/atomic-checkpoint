@@ -9,6 +9,9 @@
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)));
   const sha = async s => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('atomic-demo:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
   const err = (code, extra) => Object.assign(new Error(code), { code }, extra || {});
+  // school students type the login on their slip (an.nguyen@school); their account e-mail is an.nguyen@school.students.camday.academy
+  const STUDENTS = 'students.camday.academy';
+  const loginEmail = e => { e = String(e || '').trim().toLowerCase(); return /^[a-z0-9._-]+@[a-z0-9]{3,20}$/.test(e) ? `${e}.${STUDENTS}` : e; };
   const unitPack = {};
   async function loadPublic(unit) { if (!unitPack[unit]) unitPack[unit] = await (await fetch(`content/${unit}.json`)).json(); return unitPack[unit]; }
 
@@ -42,8 +45,76 @@
           ['Sign in with Google and Apple', 'Log in with one tap, without a new password.', 'planned', 'December 2026', 'Account'],
           ['Weekly report for parents', 'A short email each week: time spent, lessons finished and Unit Test results.', 'planned', 'January 2027', 'Parents']].map(([title, body, status, target, tag], i) => ({ id: i + 1, title, body, status, target, tag, sort: (i + 1) * 10, published: true })); }
       return D.roadmap.slice().sort((a, b) => a.sort - b.sort); };
+
+    // ---- schools (same rules as supabase/functions/org/org.js and the org_* RPCs)
+    const PWA = 'abcdefghjkmnpqrstuvwxyz23456789', newPw = () => Array.from({ length: 8 }, () => PWA[Math.random() * PWA.length | 0]).join('');
+    const uname = n => { const w = String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean); return !w.length ? '' : (w.length > 1 ? `${w[w.length - 1]}.${w[0]}` : w[0]).slice(0, 36); };
+    const O = () => { D.org = D.org || { orgs: [], members: {}, classes: [], reqs: [] }; return D.org; };
+    const orgActive = o => o.status === 'active' && Date.parse(o.expires_at) > Date.now();
+    const myMem = () => { const a = need(); const m = O().members[a.id]; if (!m) throw err('not_in_org'); return { a, m, o: O().orgs.find(x => x.id === m.org_id) }; };
+    const orgLearners = oid => Object.values(D.accounts).flatMap(a => a.learners.filter(l => l.org_id === oid));
+    const acctById = id => Object.values(D.accounts).find(a => a.id === id);
+    const orgEnrol = l => { const o = O().orgs.find(x => x.id === l.org_id), c = O().classes.find(x => x.id === l.class_id); if (!o || !c) return;
+      D.enrol = D.enrol || {}; const codes = o.subjects.map(s => c.stage + (s === 'maths' ? 10 : s === 'eng' ? 20 : 0));
+      D.enrol[l.id] = ((D.enrol[l.id] || []).filter(e => e.method !== 'org')).concat(codes.map(k => ({ learner_id: l.id, stage: k, method: 'org', amount: 'org:' + o.id, status: orgActive(o) ? 'active' : 'expired', term: o.term, expires_at: o.expires_at, created_at: new Date().toISOString() })));
+      l.stage = c.stage; };
+    const newAccount = async (email, name, role, country) => { if (D.accounts[email]) throw err('email_taken'); const id = uuid(), pw = newPw(), now = new Date().toISOString();
+      D.accounts[email] = { id, email, pw: await sha(pw), profile: { id, role, display_name: name, country: country || 'VN', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now }, consents: [], learners: [], subscription: null, notifications: [], reports: [] };
+      return { acc: D.accounts[email], pw }; };
+    const ORG = {
+      async me() { const a = acct(); const m = a && O().members[a.id]; if (!m) return null; const o = O().orgs.find(x => x.id === m.org_id);
+        const cls = O().classes.filter(c => c.org_id === o.id && (m.role === 'manager' || c.teacher_id === a.id)).sort((x, y) => x.stage - y.stage || x.name.localeCompare(y.name));
+        return { org: { id: o.id, name: o.name, kind: o.kind, seats: o.seats, term: o.term, subjects: o.subjects.slice(), expires_at: o.expires_at, status: orgActive(o) ? 'active' : 'expired', slug: o.slug, used: orgLearners(o.id).length }, role: m.role,
+          classes: cls.map(c => ({ id: c.id, name: c.name, stage: c.stage, teacher_id: c.teacher_id, teacher: (acctById(c.teacher_id) || {}).email || null, count: orgLearners(o.id).filter(l => l.class_id === c.id).length })),
+          teachers: m.role === 'manager' ? Object.entries(O().members).filter(([, x]) => x.org_id === o.id).map(([uid, x]) => ({ user_id: uid, email: (acctById(uid) || {}).email, role: x.role })) : [] }; },
+      async cls(id) { const { a, m, o } = myMem(); const c = O().classes.find(x => x.id === Number(id) && x.org_id === o.id); if (!c || (m.role === 'teacher' && c.teacher_id !== a.id)) throw err('forbidden');
+        return { class: { id: c.id, name: c.name, stage: c.stage, teacher_id: c.teacher_id }, students: orgLearners(o.id).filter(l => l.class_id === c.id).sort((x, y) => x.certificate_name.localeCompare(y.certificate_name)).map(l => {
+          const pr = Object.entries(D.progress[l.id] || {}).filter(([u]) => u !== 'placement').map(([u, st]) => { const it = Object.values((st && st.items) || {}); return { unit: u, items: it.length, done: it.filter(x => x && x.done).length }; });
+          return { learner_id: l.id, name: l.certificate_name, login: l.login, last_active_at: null, tests_passed: Object.keys(D.results[l.id] || {}).filter(k => !k.includes(':')).length, units: pr }; }) }; },
+      async saveClass(c) { const { m, o } = myMem(); if (m.role !== 'manager') throw err('forbidden'); const st = Number(c.stage), nm = String(c.name || '').trim(); if (!(st >= 1 && st <= 9) || !nm || nm.length > 60) throw err('bad_class');
+        if (c.teacherId && !(O().members[c.teacherId] && O().members[c.teacherId].org_id === o.id)) throw err('bad_teacher');
+        if (!c.id) { const id = (O().classes.reduce((n, x) => Math.max(n, x.id), 0)) + 1; O().classes.push({ id, org_id: o.id, name: nm, stage: st, teacher_id: c.teacherId || null }); save(); return id; }
+        const x = O().classes.find(k => k.id === Number(c.id) && k.org_id === o.id); if (!x) throw err('forbidden'); Object.assign(x, { name: nm, stage: st, teacher_id: c.teacherId || null }); orgLearners(o.id).filter(l => l.class_id === x.id).forEach(orgEnrol); save(); return x.id; },
+      async move(lid, cid) { const { m, o } = myMem(); const l = orgLearners(o.id).find(x => x.id === lid); if (m.role !== 'manager' || !l || !O().classes.some(c => c.id === Number(cid) && c.org_id === o.id)) throw err('forbidden'); l.class_id = Number(cid); orgEnrol(l); save(); },
+      async addStudents(cid, names) { const { m, o } = myMem(); if (m.role !== 'manager') throw err('manager_only'); if (!orgActive(o)) throw err('licence_ended');
+        const c = O().classes.find(x => x.id === Number(cid) && x.org_id === o.id); if (!c) throw err('bad_class');
+        names = (names || []).map(x => String(x || '').trim().replace(/\s+/g, ' ')).filter(x => x.length >= 2); if (!names.length || names.length > 100 || names.some(x => x.length > 80 || !uname(x))) throw err('bad_names');
+        const ex = orgLearners(o.id); if (ex.length + names.length > o.seats) throw err('seats_full', { free: Math.max(0, o.seats - ex.length) });
+        const taken = new Set(ex.map(l => l.login)), out = [];
+        for (const name of names) { const base = uname(name); let lg = base, n = 2; while (taken.has(lg)) lg = base + n++; taken.add(lg);
+          const { acc, pw } = await newAccount(`${lg}@${o.slug}.${STUDENTS}`, name, 'student', 'VN');
+          const l = { id: uuid(), user_id: acc.id, parent_id: null, nickname: name.split(' ').pop().slice(0, 24).padEnd(2, '.'), certificate_name: name, birth_year: null, grade: null, country: 'VN', consent_status: 'not_required', stage: c.stage, leaderboard_opt_in: false, created_at: new Date().toISOString(), org_id: o.id, class_id: c.id, login: lg };
+          acc.learners.push(l); (D.active = D.active || {})[l.id] = new Date().toISOString(); orgEnrol(l); out.push({ name, login: `${lg}@${o.slug}`, password: pw }); }
+        save(); return { students: out }; },
+      async addTeacher(email) { const { m, o } = myMem(); if (m.role !== 'manager') throw err('manager_only'); email = String(email || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email) || email.endsWith(STUDENTS)) throw err('bad_email');
+        const { acc, pw } = await newAccount(email, email.split('@')[0], 'parent', 'VN'); O().members[acc.id] = { org_id: o.id, role: 'teacher' }; save(); return { email, password: pw }; },
+      async resetPassword(lid) { const { a, m, o } = myMem(); const l = orgLearners(o.id).find(x => x.id === lid); if (!l) throw err('forbidden');
+        if (m.role !== 'manager') { const c = O().classes.find(x => x.id === l.class_id); if (!c || c.teacher_id !== a.id) throw err('forbidden'); }
+        const pw = newPw(); acctById(l.user_id).pw = await sha(pw); save(); return { login: `${l.login}@${o.slug}`, password: pw }; },
+      async remove(lid) { const { m, o } = myMem(); if (m.role !== 'manager') throw err('manager_only'); const l = orgLearners(o.id).find(x => x.id === lid); if (!l) throw err('forbidden');
+        const acc = acctById(l.user_id); delete D.accounts[acc.email]; delete (D.enrol || {})[l.id]; delete D.progress[l.id]; delete D.results[l.id]; save(); return { removed: true }; },
+      async request(f) { const em = String(f.email || '').trim().toLowerCase();
+        if (String(f.org || '').trim().length < 2 || String(f.name || '').trim().length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em) || !['school', 'centre', 'teacher'].includes(f.kind)) throw err('bad_request');
+        O().reqs.unshift({ id: O().reqs.length + 1, org_name: String(f.org).trim(), kind: f.kind, person: String(f.name).trim(), email: em, phone: f.phone || null, seats: Number(f.seats) || null, message: f.message || null, status: 'open', created_at: new Date().toISOString() }); save(); }
+    };
+    const ORG_ADMIN = guard => ({
+      async orgs() { guard(); return O().orgs.map(o => ({ ...o, subjects: o.subjects.slice(), used: orgLearners(o.id).length, managers: Object.entries(O().members).filter(([, x]) => x.org_id === o.id && x.role === 'manager').map(([uid]) => (acctById(uid) || {}).email) })); },
+      async orgCreate(b) { guard(); const slug = String(b.slug || '').trim().toLowerCase(), email = String(b.manager_email || '').trim().toLowerCase(), seats = Number(b.seats);
+        const subjects = [...new Set(b.subjects || [])].filter(s => ['sci', 'maths', 'eng'].includes(s));
+        if (String(b.name || '').trim().length < 2 || !/^[a-z0-9]{3,20}$/.test(slug) || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email) || !Number.isInteger(seats) || seats < 50 || seats > 5000 || !['6m', '12m'].includes(b.term) || !subjects.length || !['school', 'centre', 'teacher'].includes(b.kind)) throw err('bad_request');
+        if (O().orgs.some(o => o.slug === slug)) throw err('slug_taken');
+        const end = new Date(); end.setMonth(end.getMonth() + (b.term === '12m' ? 12 : 6));
+        const { acc, pw } = await newAccount(email, String(b.name).trim(), 'parent', 'VN'); const id = (O().orgs.reduce((n, x) => Math.max(n, x.id), 0)) + 1;
+        O().orgs.push({ id, name: String(b.name).trim(), kind: b.kind, seats, term: b.term, subjects, expires_at: end.toISOString(), status: 'active', slug, note: b.note || null, contact_email: email, created_at: new Date().toISOString() });
+        O().members[acc.id] = { org_id: id, role: 'manager' }; save(); return { org_id: id, manager: { email, password: pw } }; },
+      async orgSave(x) { guard(); const o = O().orgs.find(k => k.id === Number(x.id)); if (!o) throw err('not_found'); if (Number(x.seats) < orgLearners(o.id).length) throw err('seats_below_used');
+        Object.assign(o, { name: x.name, kind: x.kind, seats: Number(x.seats), term: x.term, subjects: x.subjects, expires_at: x.expires_at, status: x.status, note: x.note || null }); orgLearners(o.id).forEach(orgEnrol); save(); return o.id; },
+      async orgRequests() { guard(); return O().reqs.slice(); },
+      async orgRequestDone(id) { guard(); const r = O().reqs.find(x => x.id === id); if (r) r.status = 'done'; save(); }
+    });
     return {
       mode: 'demo', label: 'Preview – data stays in this browser',
+      org: ORG,
       async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email }, profile: a.profile } : null; },
       async audioUrl(f) { return `media/esl/cup/${f}.mp3`; },   // licensed audio: local copy in preview mode (git-ignored)
       async signUp(form) { // same checks as api/signup.js
@@ -65,7 +136,7 @@
         D.session = email; save(); return this.me();
       },
       async schools(country) { return (window.ATOMIC_SCHOOLS || []).filter(s => s.country === country); },
-      async signIn({ email, password }) { email = String(email || '').trim().toLowerCase(); const a = D.accounts[email]; if (!a || a.pw !== await sha(password)) throw err('bad_credentials'); if (a.profile.disabled) throw err('account_disabled'); D.session = email; save(); return this.me(); },
+      async signIn({ email, password }) { email = loginEmail(email); const a = D.accounts[email]; if (!a || a.pw !== await sha(password)) throw err('bad_credentials'); if (a.profile.disabled) throw err('account_disabled'); D.session = email; save(); return this.me(); },
       async signOut() { D.session = null; save(); },
       async resetPassword(email) { return { sent: true, demo: true, email }; },
       async verifyPassword(password) { const a = need(); return a.pw === await sha(password); },
@@ -261,7 +332,7 @@
           return { unit, updated_at: null, items: Object.keys(it).length, done: Object.values(it).filter(x => x && x.done).length, videos: Object.values(v).filter(x => x && x.completed).length, placement: unit === 'placement' ? st : null }; });
         const allAttempts = () => Object.entries(D.attempts).flatMap(([lid, units]) => Object.entries(units).flatMap(([unit, list]) => list.map(at => ({ lid, unit, at }))));
         const keysFor = async unit => { const k = await (await fetch(`content/demo/${unit}.tests.json`)).json(); const ov = {}; Object.entries(A().overrides).forEach(([id, o]) => { if (o.unit === unit) ov[id] = { hidden: o.hidden, patch: o.key_patch }; }); return { raw: k, keyed: GradeCore.applyOverrides(k, ov, { voidHidden: true }) }; };
-        return {
+        return { ...ORG_ADMIN(guard),
           keysFor,
           async overview() { guard(); const accs = Object.values(D.accounts); const by = {}; accs.forEach(a => { by[a.profile.role] = (by[a.profile.role] || 0) + 1; });
             const days = [...Array(14)].map((_, i) => { const d = new Date(Date.now() - (13 - i) * 864e5).toISOString().slice(0, 10); return { day: d, n: accs.filter(a => (a.profile.created_at || '').slice(0, 10) === d).length }; });
@@ -372,9 +443,25 @@
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;
     }
     const uid = () => S && S.user && S.user.id;
+    async function orgFn(action, b) {   // supabase/functions/org: logins for schools
+      const r = await fetch(`${URL_}/functions/v1/org`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...b }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;   // 207: some logins made, j.error names the stop
+    }
     let profileCache = null;
     return {
       mode: 'live', label: '',
+      org: {
+        me: () => rpc('org_me'),
+        cls: id => rpc('org_class', { p_class: Number(id) }),
+        saveClass: c => rpc('org_save_class', { p_id: c.id || null, p_name: c.name, p_stage: Number(c.stage), p_teacher: c.teacherId || null }),
+        move: (lid, cid) => rpc('org_move_student', { p_learner: lid, p_class: Number(cid) }),
+        addStudents: (cid, names) => orgFn('add_students', { class_id: Number(cid), names }),
+        addTeacher: email => orgFn('add_teacher', { email }),
+        resetPassword: lid => orgFn('reset_password', { learner_id: lid }),
+        remove: lid => orgFn('remove_student', { learner_id: lid }),
+        async request(f) { const r = await fetch(`${URL_}/rest/v1/rpc/org_request`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_org: f.org, p_kind: f.kind, p_name: f.name, p_email: f.email, p_phone: f.phone || null, p_seats: Number(f.seats) || null, p_message: f.message || null }) }); if (!r.ok) throw err('bad_request'); }
+      },
       async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; return { user: { id: uid(), email: S.user.email }, profile: p[0] }; } catch (e) { return null; } },
       async signUp(form) { // the sign-up function creates the confirmed login + the student's profile, then we sign in
         const r = await fetch(CFG.signupUrl || `${CFG.apiBase || '/api'}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
@@ -383,7 +470,7 @@
         return this.me();
       },
       async schools(country) { const r = await fetch(`${URL_}/rest/v1/schools?country=eq.${encodeURIComponent(country)}&select=id,name,kind,city&order=name.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
-      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email, password }))); return this.me(); },
+      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); return this.me(); },
       async signOut() { try { await fetch(`${URL_}/auth/v1/logout`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${S && S.access_token}` } }); } catch (e) { } keep(null); },
       async resetPassword(email) { await auth('recover', { email }); return { sent: true }; },
       async verifyPassword(password) { try { await auth('token?grant_type=password', { email: S.user.email, password }); return true; } catch (e) { return false; } },
@@ -523,7 +610,12 @@
         setSetting: (name, value) => rpc('admin_set_setting', { p_name: name, p_value: value }),
         audit: () => rpc('admin_audit_log', { p_limit: 300 }),
         confirmPayment: (id, stages, amount, term) => rpc('admin_confirm_payment', { p_report: id, p_stages: stages, p_amount: amount, p_term: term === '12m' ? '12m' : '6m' }),
-        setReport: (id, status) => rpc('admin_set_report', { p_id: id, p_status: status })
+        setReport: (id, status) => rpc('admin_set_report', { p_id: id, p_status: status }),
+        orgs: () => rpc('admin_orgs'),
+        orgCreate: b => orgFn('create_org', b),
+        orgSave: x => rpc('admin_org_save', { p_id: x.id, p_name: x.name, p_kind: x.kind, p_seats: Number(x.seats), p_term: x.term, p_subjects: x.subjects, p_expires: x.expires_at, p_status: x.status, p_note: x.note || null }),
+        orgRequests: () => rpc('admin_org_requests'),
+        orgRequestDone: id => rpc('admin_org_request_done', { p_id: id })
       },
       demo: null
     };

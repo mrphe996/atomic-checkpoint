@@ -40,13 +40,13 @@
           Backend.demo ? el('button', { class: 'btn small', type: 'button', id: 'becomeAdmin', onclick: () => { Backend.demo.setRole('admin'); Core.S.me.profile.role = 'admin'; render(); } }, 'Make this preview account an administrator') : null));
         return;
       }
-      const tabs = [['overview', 'Overview'], ['learners', 'Learners'], ['users', 'Users'], ['content', 'Content'], ['exams', 'Exams'], ['reports', 'Reports'], ['news', 'News & roadmap'], ['settings', 'Settings'], ['errors', 'Page errors'], ['sounds', 'Sounds'], ['audit', 'Audit log']];
+      const tabs = [['overview', 'Overview'], ['learners', 'Learners'], ['users', 'Users'], ['content', 'Content'], ['exams', 'Exams'], ['reports', 'Reports'], ['schools', 'Schools'], ['news', 'News & roadmap'], ['settings', 'Settings'], ['errors', 'Page errors'], ['sounds', 'Sounds'], ['audit', 'Audit log']];
       m.append(el('div', { class: 'adhead' }, el('div', {}, el('span', { class: 'eyebrow' }, 'CAMDAY'), el('h1', { style: 'margin:0' }, 'Admin console')),
         el('a', { class: 'btn small', href: '#staff' }, 'Marking queue →')),
         el('div', { class: 'btnrow adtabs', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'chip' + (A.tab === k ? ' on' : ''), type: 'button', role: 'tab', id: 'adTab-' + k, 'aria-selected': String(A.tab === k), onclick: () => { A.tab = k; render(); } }, t))));
       const box = el('div', { class: 'adbody', id: 'adBody' }); m.append(box);
       box.append(el('p', { class: 'muted' }, 'Loading…'));
-      try { const f = { overview, learners, users, content, exams, reports, news, settings, errors, sounds, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
+      try { const f = { overview, learners, users, content, exams, reports, schools: () => window.CamdaySchool.adminTab(B()), news, settings, errors, sounds, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
       catch (e) { console.error(e); box.innerHTML = ''; box.append(el('div', { class: 'banner adv', role: 'alert' }, errText(e))); }
     }
 
