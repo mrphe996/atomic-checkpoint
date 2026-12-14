@@ -11,7 +11,7 @@ def signup(pg, email, term):
     pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); pg.wait_for_selector('#termPick')
     pg.click(f'.termcard[data-term="{term}"]'); pg.wait_for_selector(f'.termcard.on[data-term="{term}"]')
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}, locale='vi-VN')   # a Vietnamese browser still starts in English; errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}, locale='vi-VN'); errs = []   # a Vietnamese browser still starts in English
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
     pg.wait_for_selector('#inside .lp-in'); n = len(pg.query_selector_all('#inside .lp-in')); ic = len(pg.query_selector_all('#inside .lp-ini svg, #inside .lp-ini img'))
