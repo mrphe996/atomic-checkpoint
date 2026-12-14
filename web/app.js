@@ -420,8 +420,8 @@
     const payCheck = () => { if (isGuest() || !st) return; const me = st.id; Backend.reports().then(async rs => { const mine = (rs || []).filter(x => x.kind === 'billing' && /^VietQR: /.test(x.message || '') && (x.learner_id || x.learnerId) === me);
       const keys = x => ((String(x.message).match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)/) || [])[1] || '').trim().split(' ').map(Number).filter(Boolean);
       if (mine.some(x => x.status === 'fixed' && keys(x).some(g => !Core.enrolled(g)))) { await Core.refreshEnrolments(); toast('Khoá học đã được mở! / Your course is open.'); confetti(); return; }
-      const r = mine.find(x => x.status === 'open'), mm = $main(); if (!r || !mm || location.hash !== '#home') return;
-      if (!mm.querySelector('#payWait')) mm.prepend(el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday sẽ mở khoá học khi tiền về (thường trong vài giờ). / We are checking your bank transfer.`));
+      const r = mine.find(x => x.status === 'open' && keys(x).some(g => !Core.enrolled(g))), mm = $main();   // a report whose courses SePay already opened is not waiting if (!r || !mm || location.hash !== '#home') return;
+      if (!mm.querySelector('#payWait')) mm.prepend(el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Khoá học sẽ tự mở khi tiền về (thường 1–2 phút). / We are checking your bank transfer.`));
       setTimeout(() => { if (document.getElementById('payWait')) payCheck(); }, 60000); }).catch(() => { }); };
     payCheck();
     // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
@@ -2234,12 +2234,15 @@
         ' với nội dung ', el('b', { id: 'vqrNote' }, note), '.'),
       el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút) – giữ trang này mở, Camday sẽ đưa bạn vào khoá học.'), e,
       stateBox, el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
+        // SePay may have opened the course already: greet instead of filing a report nobody needs to check
+        const now = before && await Backend.enrolments(st.id).catch(() => null); if (now && paidNow(before, now)) return welcomePaid(keys, t, now);
         try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); showWait(Date.now()); }
         catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok));
     // SePay confirms the transfer on the server: watch this learner's courses while the card is on screen, then celebrate and open the course
     const sig = rows => keys.map(k => { const r = (rows || []).find(x => String(x.stage) === String(k)); return r ? `${r.status}|${r.expires_at || ''}` : '-'; });
     const paidNow = (before, rows) => { const now = sig(rows); return keys.every((k, i) => now[i] !== before[i] && now[i].startsWith('active')); };
-    (async () => { const lid = st.id; let before = null;
+    let before = null;
+    (async () => { const lid = st.id;
       for (let i = 0; i < 360 && (i === 0 || card.isConnected) && st && st.id === lid; i++) {   // 5 s × 360 = 30 min
         const rows = await Backend.enrolments(lid).catch(() => null);
         if (rows) { if (!before) before = sig(rows); else if (paidNow(before, rows)) return welcomePaid(keys, t, rows); }
