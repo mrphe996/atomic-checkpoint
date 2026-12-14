@@ -32,22 +32,32 @@
     bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); bg.addEventListener('click', e => { if (e.target === bg) close(); });
     return close;
   }
-  // ---- languages for visitors (Arabic, Hindi, Chinese), public pages only: web/i18n/<lang>.json maps the English text to its translation (tools/i18n_public.py)
-  // shortcut: exact-text lookup on the rendered page, so lessons, the signed-in app and sentences built with numbers stay English; move to keyed strings if the whole app must be translated
-  const LANGS = { en: 'English', ar: 'العربية', hi: 'हिन्दी', zh: '中文' };
+  // ---- interface languages (Vietnamese, Arabic, Hindi, Chinese): web/i18n/<lang>.json, made by tools/i18n_public.py from tools/i18n/*.py
+  // { t: { English text: translation }, p: [[English with {} for a number and {t} for a name or title, translation], …] }
+  // shortcut: the page is translated after it is drawn, by exact text; lesson content (questions, notes, titles) and the staff pages stay English; move to keyed strings if a string is missed often
+  const LANGS = { en: 'English', vi: 'Tiếng Việt', ar: 'العربية', hi: 'हिन्दी', zh: '中文' };
   const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } l = l || (navigator.language || '').slice(0, 2).toLowerCase(); return LANGS[l] ? l : 'en'; })();
-  let DICT = null, trBusy = false;
-  const TR = t => (DICT && DICT[t]) || t;
+  let DICT = null, PATS = [], trBusy = false; const TRC = new Map();
+  const SKIP = '.qp, .opt, .opts, .why, .stepwhy, .notes, .reader, .tmsg, [data-notr], script, style, svg, textarea, input, code, .katex';
+  function trText(raw) {
+    if (TRC.has(raw)) return TRC.get(raw);
+    let v = DICT.t[raw] || null;
+    if (!v) for (const [re, tr] of PATS) { const m = re.exec(raw); if (m) { let i = 0; v = tr.replace(/\{(\d?)\}/g, (_, k) => m[(k === '' ? i++ : +k) + 1] || ''); break; } }
+    TRC.set(raw, v); return v;
+  }
+  const TR = t => (DICT && trText(t)) || t;
   function trDom() {
-    trBusy = false; const app = document.getElementById('app'); if (!DICT || !app || !/^(welcome|pricing|signin|signup)?$/.test(location.hash.slice(1))) return;
-    const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); let n;
-    while ((n = w.nextNode())) { const raw = n.nodeValue.trim(), v = raw && DICT[raw.replace(/\s+/g, ' ')]; if (v) { n.nodeValue = n.nodeValue.replace(raw, v); if (n.parentElement) n.parentElement.dir = 'auto'; } }
-    app.querySelectorAll('[placeholder]').forEach(e => { const v = DICT[e.getAttribute('placeholder')]; if (v) e.setAttribute('placeholder', v); });
+    trBusy = false; if (!DICT || /^(admin|staff|teacher)/.test(location.hash.slice(1))) return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const p = n.parentElement; const raw = n.nodeValue.trim(); if (!raw || raw.length < 2 || !/[A-Za-z]/.test(raw) || !p || p.closest(SKIP)) continue;
+      const v = trText(raw.replace(/\s+/g, ' ')); if (v) { n.nodeValue = n.nodeValue.replace(raw, v); p.dir = 'auto'; } }
+    document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(e => ['placeholder', 'aria-label', 'title'].forEach(at => { const o = e.getAttribute(at); const v = o && /[A-Za-z]/.test(o) && trText(o); if (v) e.setAttribute(at, v); }));
   }
   async function loadLang() {
     if (LANG === 'en') return;
     try { DICT = await (await fetch(`i18n/${LANG}.json`)).json(); document.documentElement.lang = LANG;
-      new MutationObserver(() => { if (!trBusy) { trBusy = true; requestAnimationFrame(trDom); } }).observe(document.body, { childList: true, subtree: true }); } catch (e) { DICT = null; }
+      PATS = (DICT.p || []).map(([k, v]) => [new RegExp('^' + k.split(/(\{t?\})/).map(x => x === '{}' ? '(\\d[\\d.,–-]*)' : x === '{t}' ? '(.+?)' : x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('') + '$'), v]);
+      new MutationObserver(() => { if (!trBusy) { trBusy = true; requestAnimationFrame(trDom); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] }); } catch (e) { DICT = null; }
   }
   const langPick = () => { const sel = el('select', { id: 'langPick', 'aria-label': 'Language', onchange: () => { try { localStorage.setItem('camday.lang', sel.value); } catch (e) { } location.reload(); } },
     ...Object.entries(LANGS).map(([k, v]) => el('option', { value: k, lang: k }, v))); sel.value = LANG;
@@ -180,7 +190,7 @@
         fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
         fcol('Camday', [['For schools', '#schools'], ['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
         fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
-        el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), me ? null : langPick())),
+        el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), langPick())),
       el('div', { class: 'fbase' },
         el('p', { class: 'muted disclaimer' }, 'Camday courses and lesson videos are produced by Atomic Education and aligned to Cambridge curriculum frameworks (Primary Science 0097, Lower Secondary Science 0893, Primary Mathematics 0096, Lower Secondary Mathematics 0862). Checkpoint-format papers are written by Camday – they are not Cambridge papers. Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'),
         el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education'))));
@@ -3740,7 +3750,7 @@
   }
   function legal(title, sections) {
     const m = $main();
-    m.append(el('article', { class: 'card legal' }, el('div', { class: 'banner adv' }, 'Draft for legal review – not yet in force. Version ' + ((window.ATOMIC_CONFIG || {}).legalVersion || '2026-11-draft') + '.'),
+    m.append(el('article', { class: 'card legal' }, el('div', { class: 'banner adv' }, 'Draft for legal review – not yet in force. Version ' + ((window.ATOMIC_CONFIG || {}).legalVersion || '2026-11-draft') + '.'), LANG !== 'en' ? el('div', { class: 'banner info', id: 'legalLangNote' }, 'This translation is for reference. The English version is the one that applies.') : null,
       el('h1', {}, title), ...sections.flatMap(([h, ...ps]) => [el('h2', {}, h), ...ps.map(p => Array.isArray(p) ? el('ul', {}, ...li(p)) : el('p', {}, p))])));
   }
   const viewPrivacy = () => legal('Privacy notice', [
