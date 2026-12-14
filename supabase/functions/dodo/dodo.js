@@ -72,6 +72,7 @@ export async function webhook(h, raw, env, f = fetch, now = Date.now()) {
   if (!id) return [200, { ignored: 'no payment_id' }];
   // only what Dodo holds counts: read the payment back
   const pr = await f(`${base(env)}/payments/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${env('DODO_API_KEY')}` } });
+  if (pr.status === 404) return [200, { ignored: 'unknown payment' }];   // e.g. the dashboard's sample event: retrying never helps
   if (!pr.ok) return [502, { error: `dodo ${pr.status}` }];   // Dodo retries the webhook
   const p = await pr.json(), md = p.metadata || {};
   if (p.status !== 'succeeded') return [200, { ignored: `status ${p.status}` }];

@@ -78,4 +78,5 @@ calls = [];
 assert.deepStrictEqual(await webhook(await H(raw), raw, E, hook(pay({ status: 'processing' })), now), [200, { ignored: 'status processing' }]);
 assert.ok(!calls.some(c => /card_grant/.test(c.url)));
 assert.strictEqual((await webhook(await H(raw), raw, E, fake([[/payments/, [500, {}]]]), now))[0], 502, 'Dodo down: let Dodo retry');
+assert.deepStrictEqual(await webhook(await H(raw), raw, E, fake([[/payments/, [404, {}]]]), now), [200, { ignored: 'unknown payment' }]);
 console.log('dodo ok');
