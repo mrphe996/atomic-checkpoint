@@ -2862,3 +2862,17 @@ body.exam-mode .tddock{display:none}
 .slipsheet{display:none}
 @media print{body.printing-slips>*:not(.slipsheet){display:none!important}body.printing-slips .slipsheet{display:grid!important;grid-template-columns:1fr 1fr;gap:8mm;padding:6mm}
   .slip{border:1px dashed #555;border-radius:4mm;padding:5mm;display:flex;flex-direction:column;gap:2mm;font:12pt/1.4 sans-serif;break-inside:avoid}.slip b{font-size:13pt}.slipkey b{font-family:ui-monospace,Menlo,monospace;font-size:14pt}}
+
+/* bank transfer: waiting / not received, and the welcome after payment */
+.paystate{display:flex;gap:12px;align-items:flex-start;text-align:left;border-radius:14px;padding:14px;margin:6px 0 10px}.paystate p{margin:4px 0}.paystate ul{margin:4px 0 8px;padding-left:18px}
+.paystate.wait{background:var(--blue05,#F3F7FD);border:1.5px solid var(--line,#D3E0F4)}.paystate.wait .planart{animation:payTurn 2.4s ease-in-out infinite}
+.paystate.miss{background:var(--warnbg,#FFF6E0);border:1.5px solid var(--gold,#F3BF69)}.paystate .planart{flex:none}
+@keyframes payTurn{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.paystate.wait .planart{animation:none}}
+.modal.welcomebox{max-width:480px;text-align:center}.welcomebox h3{font-size:26px;margin-top:4px}
+.wbhero{display:grid;place-items:center;margin:-4px auto 4px;width:132px;height:132px;border-radius:50%;background:var(--cream,#FFF4D6)}
+.wbkick{font-weight:700;margin:6px 0 10px}.wbcourses{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wbchip{background:var(--blue,#0149AF);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}.wbterm{margin:10px 0 14px}
+.wbsteps{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px;text-align:left}.wbsteps li{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line2,#E6EEF8);border-radius:12px;padding:10px 12px}
+.wbsteps .planart{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--band,#F6F7FB);border-radius:10px}.wbmail{font-size:13px}
+.welcomebox .btnrow{justify-content:center}

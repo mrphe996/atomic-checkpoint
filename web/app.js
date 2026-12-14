@@ -2247,6 +2247,7 @@
   const TERM_NAME = { '6m': '6 months · Basic', '12m': '1 year · with Tutor' };
   const planEnd = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d; };
   const bold = t => el('span', { dir: 'auto', html: lpMd(TR(t)) });   // **important words** in bold
+  const artIcon = (n, z) => window.Art && Art.has(n) ? el('span', { class: 'planart', 'aria-hidden': 'true', html: Art.svg(n, z) }) : null;
   const IN_PLAN = ['**Lesson videos** for every unit that stop to ask questions', '**“Read the lesson” notes** and a printable **lesson book (PDF)** for every unit',
     '**Practice** for every topic with instant feedback, hints and * Advanced questions', '**Unit experiments** (Science) with a worksheet to print', '**Unit Tests** marked by Camday, and end-of-stage / **Checkpoint-style papers**',
     'Games, daily streak, **progress report** and a **certificate**'];
@@ -2274,6 +2275,18 @@
     if (!VQR.bank || !VQR.account || isGuest() || !keys.length) return el('div', {});
     const base = vndTerm(keys.length, t), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}${t === '12m' ? ' 12M' : ''}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
+    // after "Tôi đã chuyển khoản": waiting, then after MISS_MS without the course opening, what to check (the watcher below keeps looking)
+    const stateBox = el('div', { id: 'payState' }), MISS_MS = () => window.__payMissMs || 180000, sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
+    const showWait = since => { stateBox.replaceChildren(el('div', { class: 'paystate wait', id: 'payWaiting', role: 'status' }, artIcon('hourglass', 44),
+        el('div', {}, el('b', {}, 'Đang chờ tiền về…'), el('p', {}, 'Thường mất 1–2 phút. Giữ trang này mở – khoá học sẽ tự mở và Camday đưa bạn vào học.'))));
+      clearTimeout(card._miss); card._miss = setTimeout(showMissing, Math.max(0, MISS_MS() - (Date.now() - since))); };
+    const showMissing = () => { if (!card.isConnected) return; const li = t => el('li', {}, bold(t));
+      stateBox.replaceChildren(el('div', { class: 'paystate miss', id: 'payMissing', role: 'alert' }, artIcon('search', 44),
+        el('div', {}, el('b', {}, 'Camday chưa nhận được thanh toán của bạn'), el('p', {}, 'Hãy mở ứng dụng ngân hàng và kiểm tra:'),
+          el('ul', {}, li(`Chuyển đến **${VQR.bank} ${VQR.account}**${VQR.name ? ` (${VQR.name})` : ''}`), li(`Đúng số tiền **${vnd(amount)}**`), li(`Nội dung có **${note}**`)),
+          el('p', { class: 'muted' }, 'Chuyển liên ngân hàng đôi khi chậm vài phút; Camday vẫn tiếp tục kiểm tra. Nếu đã chuyển đúng mà khoá học chưa mở, hãy gửi cho chúng tôi ảnh biên lai.'),
+          el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', id: 'payRecheck', onclick: () => showWait(Date.now()) }, 'Kiểm tra lại'),
+            el('a', { class: 'btn small ghost', href: `mailto:${sup}?subject=${encodeURIComponent('Thanh toán ' + note)}` }, 'Liên hệ hỗ trợ'))))); };
     const card = el('section', { class: 'card paycard', id: 'vietqr' }, el('h2', {}, 'Thanh toán chuyển khoản'),
       el('div', { class: 'payinfo' }, planSummary(keys, t)),
       el('div', { class: 'paybox' },
@@ -2283,8 +2296,8 @@
       el('p', { class: 'paysub' }, 'Quét mã bằng ứng dụng ngân hàng – số tiền và nội dung đã điền sẵn. Hoặc chuyển đến ', el('b', {}, `${VQR.bank} ${VQR.account}`), VQR.name ? ' (' : '', VQR.name ? el('b', {}, VQR.name) : '', VQR.name ? ')' : '',
         ' với nội dung ', el('b', { id: 'vqrNote' }, note), '.'),
       el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút) – giữ trang này mở, Camday sẽ đưa bạn vào khoá học.'), e,
-      el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
-        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); ok.textContent = 'Đã nhận. Đang chờ tiền về – trang sẽ tự chuyển vào khoá học khi khoá học mở.'; }
+      stateBox, el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
+        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); showWait(Date.now()); }
         catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok));
     // SePay confirms the transfer on the server: watch this learner's courses while the card is on screen, then celebrate and open the course
     const sig = rows => keys.map(k => { const r = (rows || []).find(x => String(x.stage) === String(k)); return r ? `${r.status}|${r.expires_at || ''}` : '-'; });
@@ -2296,7 +2309,7 @@
         await new Promise(r => setTimeout(r, 5000)); } })();
     // already reported and waiting for the admin: say so instead of asking again
     Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;
-      const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; }).catch(() => { });
+      const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; showWait(Date.parse(r.created_at) || Date.now()); }).catch(() => { });
     return card;
   }
   // the payment card is Vietnamese only (Vietnamese bank transfer), so this greeting is too
@@ -2304,8 +2317,17 @@
     await Core.refreshEnrolments().catch(() => { }); confetti();
     const vn = k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học') + ' Stage ' + Core.levelOf(k);
     const r = (rows || []).find(x => String(x.stage) === String(keys[0])), end = r && r.expires_at ? new Date(r.expires_at) : planEnd(t);
-    modal('Chúc mừng! Thanh toán đã nhận', el('div', { id: 'paidWelcome', 'data-notr': '' }, el('p', {}, 'Khoá học ', el('b', {}, keys.map(vn).join(', ')), ` đã mở – gói ${t === '12m' ? '1 năm có Tutor' : '6 tháng'}, dùng đến `, el('b', {}, end.toLocaleDateString('vi-VN')), '.'),
-      el('p', { class: 'muted' }, 'Camday đã gửi e-mail xác nhận cho bạn.')), [{ t: 'Vào khoá học', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
+    const step = (ic, h, p) => el('li', {}, artIcon(ic, 30), el('span', {}, el('b', {}, h), el('br'), el('small', { class: 'muted' }, p)));
+    modal(`Chúc mừng ${st.name}!`, el('div', { id: 'paidWelcome', 'data-notr': '' },
+      el('div', { class: 'wbhero' }, artIcon('celebrate', 110)),
+      el('p', { class: 'wbkick' }, 'Thanh toán đã nhận – khoá học của bạn đã mở'),
+      el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, vn(k)))),
+      el('p', { class: 'wbterm' }, `Gói ${t === '12m' ? '1 năm có Tutor' : '6 tháng'} · dùng đến `, el('b', {}, end.toLocaleDateString('vi-VN'))),
+      el('ol', { class: 'wbsteps' }, step('play', 'Xem video bài đầu tiên', 'Video tự dừng lại để hỏi bạn.'), step('pencil', 'Luyện tập từng chủ đề', 'Có gợi ý khi bạn bí, câu * Nâng cao khi bạn sẵn sàng.'),
+        step('check', 'Làm bài kiểm tra Unit', 'Đạt 70% là sẵn sàng cho unit tiếp theo.')),
+      el('p', { class: 'muted wbmail' }, 'Camday đã gửi e-mail xác nhận cho bạn.')),
+      [{ t: 'Để sau', cls: 'ghost' }, { t: 'Vào khoá học', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
+    const box = document.querySelector('#paidWelcome'); box && box.closest('.modal').classList.add('welcomebox');
   }
   async function viewCheckout(g) {
     const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; }
@@ -3783,7 +3805,7 @@
   function viewPricing() {
     const m = $main(); const me = Core.S.me;
     // ics: one library drawing for the card, then one per point (missing drawings fall back to a plain bullet)
-    const art = (n, z) => window.Art && Art.has(n) ? el('span', { class: 'planart', 'aria-hidden': 'true', html: Art.svg(n, z) }) : null;
+    const art = artIcon;
     const plan = (id, name, price, sub, pts, cta, hl, ics = []) => el('div', { class: 'card plan' + (hl ? ' cur' : ''), id }, hl ? el('span', { class: 'tag adv' }, `Best value · save ${OFF12}%`) : null,
       el('div', { class: 'planhead' }, art(ics[0], 56), el('h3', {}, name)),
       el('div', { class: 'price' }, price), sub ? el('small', { class: 'muted' }, sub) : null, el('ul', { class: 'planpts' }, ...pts.map((p, i) => el('li', {}, art(ics[i + 1], 30) || el('span', { class: 'planart dot' }), bold(p)))), cta);

@@ -47,8 +47,12 @@ with sync_playwright() as p:
     ok(sorted(en) == ['17:6m', '7:12m'], f'V15 Confirming opens Science for 1 year; the earlier 6-month course keeps its plan ({en})')
     # SePay confirms on the server: the open payment card notices the course is open, celebrates and leads into it
     pg.evaluate("Backend.demo.setRole('student'); Core.S.me.profile.role = 'student'; location.hash='checkout-27'"); pg.wait_for_selector('#vietqr'); pg.wait_for_timeout(1500)
+    pg.evaluate("window.__payMissMs = 2500"); pg.click('#vqrPaid'); pg.wait_for_timeout(500)
+    ok(pg.query_selector('#payWaiting') is not None, 'V18 After "Tôi đã chuyển khoản": a waiting panel')
+    pg.wait_for_selector('#payMissing', timeout=6000); pg.screenshot(path='/tmp/pay_missing.png')
+    ok('chưa nhận được thanh toán' in pg.inner_text('#payMissing') and 'CAMDAY ' in pg.inner_text('#payMissing'), 'V19 No money after a while: "Camday chưa nhận được thanh toán của bạn" with what to check')
     pg.evaluate("Backend.enrol(Core.cur().id, 27, 1250000, '6m')")
-    pg.wait_for_selector('#paidWelcome', timeout=15000)
+    pg.wait_for_selector('#paidWelcome', timeout=15000); pg.wait_for_timeout(400); pg.screenshot(path='/tmp/pay_welcome.png')
     ok('Tiếng Anh Stage 7' in pg.inner_text('#paidWelcome') and 'Chúc mừng' in pg.inner_text('.modal'), 'V16 Money arrives while the card is open: a greeting names the course')
     pg.click('.modal .btn.primary'); pg.wait_for_timeout(1200)
     ok(pg.evaluate("location.hash") == '#stage-27' and pg.evaluate("Core.enrolled(27)"), 'V17 "Vào khoá học" opens the new course')
