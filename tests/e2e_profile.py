@@ -25,7 +25,7 @@ with sync_playwright() as p:
     # choose an avatar and a cover
     pg.click('#pickAvatar'); pg.wait_for_selector('.pickgrid.pk-avatar'); n = pg.eval_on_selector_all('.pickgrid.pk-avatar .pickitem', 'n => n.length')
     pg.click('.pickitem[data-pick="fox"]'); pg.wait_for_timeout(800)
-    ok(n == 12 and pg.query_selector('#whoBtn svg[aria-label="Fox"]') is not None and pg.query_selector('#pickAvatar svg[aria-label="Fox"]') is not None, f'P6 12 avatars to choose from; the fox shows in the top bar and on the profile ({n})')
+    ok(n == 50 and pg.query_selector('#whoBtn svg[aria-label="Fox"]') is not None and pg.query_selector('#pickAvatar svg[aria-label="Fox"]') is not None, f'P6 50 avatars to choose from; the fox shows in the top bar and on the profile ({n})')
     pg.click('#pickCover'); pg.wait_for_selector('.pickgrid.pk-cover'); n = pg.eval_on_selector_all('.pickgrid.pk-cover .pickitem', 'n => n.length')
     pg.click('.pickitem[data-pick="space"]'); pg.wait_for_timeout(800)
     saved = pg.evaluate("Backend.learners().then(L => L.find(l => l.id === Core.cur().id)).then(l => [l.avatar, l.cover])")
