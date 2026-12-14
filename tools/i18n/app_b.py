@@ -374,3 +374,17 @@ ROWS += [("This password has appeared in a data leak on another website. Please 
           "ظهرت كلمة المرور هذه في تسريب بيانات على موقع آخر. يرجى اختيار كلمة مرور مختلفة.",
           "यह पासवर्ड किसी दूसरी वेबसाइट के डेटा लीक में आ चुका है। कृपया कोई दूसरा पासवर्ड चुनें।",
           "这个密码曾在其他网站的数据泄露中出现过。请换一个密码。")]
+# profile header: avatar, cover, achievement frames
+ROWS += [
+    ("Change cover", "Đổi ảnh bìa", "تغيير الغلاف", "कवर बदलें", "更换封面"),
+    ("Change avatar", "Đổi ảnh đại diện", "تغيير الصورة الرمزية", "अवतार बदलें", "更换头像"),
+    ("Enrol in a course to choose an avatar", "Đăng ký khoá học để chọn ảnh đại diện", "سجّل في دورة لاختيار صورة رمزية", "अवतार चुनने के लिए किसी कोर्स में नामांकन करें", "报名课程后即可选择头像"),
+    ("Enrol in a course to choose an avatar and a cover, and to collect achievement frames.", "Đăng ký khoá học để chọn ảnh đại diện, ảnh bìa và sưu tầm các khung thành tích.", "سجّل في دورة لاختيار صورة رمزية وغلاف، ولجمع إطارات الإنجازات.", "अवतार और कवर चुनने और उपलब्धि फ़्रेम इकट्ठा करने के लिए किसी कोर्स में नामांकन करें।", "报名课程后即可选择头像和封面，并收集成就徽框。"),
+    ("Enrol to unlock", "Đăng ký để mở khoá", "سجّل لفتح القفل", "अनलॉक करने के लिए नामांकन करें", "报名即可解锁"),
+    ("Choose your avatar", "Chọn ảnh đại diện", "اختر صورتك الرمزية", "अपना अवतार चुनें", "选择你的头像"),
+    ("Choose a cover", "Chọn ảnh bìa", "اختر غلافًا", "कवर चुनें", "选择封面"),
+    ("Avatar saved", "Đã lưu ảnh đại diện", "تم حفظ الصورة الرمزية", "अवतार सहेजा गया", "头像已保存"),
+    ("Cover saved", "Đã lưu ảnh bìa", "تم حفظ الغلاف", "कवर सहेजा गया", "封面已保存"),
+    ("Could not save. Please try again.", "Chưa lưu được. Vui lòng thử lại.", "تعذّر الحفظ. يرجى المحاولة مرة أخرى.", "सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।", "保存失败，请重试。"),
+    ("Certificates", "Chứng chỉ", "الشهادات", "प्रमाणपत्र", "证书"),
+]

@@ -170,7 +170,7 @@
         const l = { id: uuid(), parent_id: a.id, nickname, certificate_name: certificateName || null, birth_year: birthYear || null, stage: 7, leaderboard_opt_in: false, created_at: new Date().toISOString() };
         a.learners.push(l); a.consents.push({ kind: 'parental_consent', learner_id: l.id, version: LEGAL, given: true, at: new Date().toISOString() }); save(); return l;
       },
-      async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'birth_year', 'leaderboard_opt_in', 'parent_email', 'school_id', 'school_other', 'grade', 'report_weekly']) if (k in patch) l[k] = patch[k];
+      async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'birth_year', 'leaderboard_opt_in', 'parent_email', 'school_id', 'school_other', 'grade', 'report_weekly', 'avatar', 'cover']) if (k in patch) l[k] = patch[k];
         if ('leaderboard_opt_in' in patch) need().consents.push({ kind: 'leaderboard', learner_id: id, version: LEGAL, given: !!patch.leaderboard_opt_in, at: new Date().toISOString() });
         save(); return l; },
       async removeLearner(id) { const a = need(); mine(id); a.learners = a.learners.filter(l => l.id !== id); delete D.progress[id]; delete D.attempts[id]; delete D.results[id]; delete D.certs[id]; D.events = D.events.filter(e => e.learner_id !== id); save(); },

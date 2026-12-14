@@ -163,3 +163,13 @@ PATTERNS += [
     ("You still have {} Hard questions to do.", "Em còn {} câu Khó phải làm.", "ما زال عليك {} أسئلة صعبة.", "आपको अभी {} कठिन प्रश्न करने हैं।", "你还有 {} 道难题要做。"),
 ]
 PATTERNS += [("{}/{} XP to level {} · {} XP in all · {} games played · no top level – every level is a little harder", "{}/{} XP lên cấp {} · tổng {} XP · đã chơi {} lượt · không có cấp cao nhất – mỗi cấp khó hơn một chút", "{}/{} XP للمستوى {} · {} XP إجمالًا · {} ألعاب · لا مستوى أعلى – كل مستوى أصعب قليلًا", "लेवल {2} तक {0}/{1} XP · कुल {3} XP · {4} खेल खेले · कोई अंतिम लेवल नहीं – हर लेवल थोड़ा कठिन", "{}/{} XP 升到 {} 级 · 共 {} XP · 已玩 {} 局 · 没有最高等级，每级都更难一点")]
+# profile header: achievement frames
+PATTERNS += [
+    ("Best streak: {} days", "Chuỗi dài nhất: {} ngày", "أطول سلسلة: {} يومًا", "सबसे लंबी स्ट्रीक: {} दिन", "最长连续：{} 天"),
+    ("{} days to go", "Còn {} ngày", "بقي {} يومًا", "{} दिन बाकी", "还差 {} 天"),
+    ("{} XP to level {}", "Còn {} XP để lên cấp {}", "{} نقطة خبرة للوصول إلى المستوى {}", "लेवल {1} तक {0} XP", "距 {1} 级还差 {0} XP"),
+    ("{} of {} courses complete", "Đã hoàn thành {} / {} khoá học", "اكتملت {} من {} دورات", "{1} में से {0} कोर्स पूरे", "已完成 {} / {} 门课程"),
+    ("Stage {} Science · {}%", "Khoa học Stage {} · {}%", "علوم المرحلة {} · {}%", "स्टेज {} विज्ञान · {}%", "{}年级科学 · {}%"),
+    ("Stage {} Mathematics · {}%", "Toán Stage {} · {}%", "رياضيات المرحلة {} · {}%", "स्टेज {} गणित · {}%", "{}年级数学 · {}%"),
+    ("Stage {} English (ESL) · {}%", "Tiếng Anh (ESL) Stage {} · {}%", "الإنجليزية (ESL) المرحلة {} · {}%", "स्टेज {} अंग्रेज़ी (ESL) · {}%", "{}年级英语（ESL）· {}%"),
+]

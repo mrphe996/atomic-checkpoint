@@ -113,7 +113,7 @@
       const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; } }, 500);
     if (d.levelUp) setTimeout(() => { confetti(); const t = el('div', { class: 'lvtoast', role: 'status' }, el('b', {}, `⭐ Level ${d.level}!`), el('span', {}, d.level >= TestRules.FINAL_LEVEL ? 'The end-of-year exams are open to you.' : `End-of-year exams open at level ${TestRules.FINAL_LEVEL}.`)); document.body.append(t); setTimeout(() => t.remove(), 4200); }, 600);
   });
-  function initialChip(size) { return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
+  function initialChip(size) { const a = myAvatar(); if (a) return el('span', { class: 'ini avimg', style: `width:${size}px;height:${size}px`, html: a }); return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
   function startGuest(n) { n = typeof n === 'number' ? n : 3; Core.setGuestSec(n + '.1'); if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go(`v-${n}-1`); }
   function guestWall(title) {
@@ -3239,12 +3239,56 @@
   }
 
   /* ---------- progress / profile ---------- */
+  /* ---------- profile header: a Camday-drawn avatar and cover, and achievement frames (learners with a bought course) ---------- */
+  const profilePaid = () => !isGuest() && (Core.myCourses().length > 0 || !!Core.S.tester || ((Core.S.me || {}).profile || {}).role === 'admin');
+  const myAvatar = () => window.Avatars && st && st.learner && profilePaid() ? Avatars.avatar(st.learner.avatar, 100) : null;
+  function bestStreak(days) {   // longest run of consecutive study days ever, so a frame once won stays won
+    let best = 0, run = 0, prev = null;
+    for (const d of [...new Set(days || [])].sort()) { const t = Date.parse(d + 'T00:00:00Z'); run = prev !== null && t - prev === 864e5 ? run + 1 : 1; prev = t; best = Math.max(best, run); }
+    return best;
+  }
+  function picker(kind) {
+    const L = kind === 'avatar' ? Avatars.AVATARS : Avatars.COVERS, now = (st.learner || {})[kind]; let close;
+    const grid = el('div', { class: 'pickgrid pk-' + kind, role: 'radiogroup', 'aria-label': kind === 'avatar' ? 'Avatars' : 'Covers' });
+    L.forEach(x => grid.append(el('button', { type: 'button', class: 'pickitem' + (x.id === now ? ' on' : ''), role: 'radio', 'aria-checked': String(x.id === now), 'aria-label': x.name, title: x.name, 'data-pick': x.id,
+      html: kind === 'avatar' ? Avatars.avatar(x.id, 80) : Avatars.cover(x.id),
+      onclick: async () => { try { await Backend.updateLearner(st.id, { [kind]: x.id }); st.learner = Object.assign({}, st.learner, { [kind]: x.id }); close(); toast(kind === 'avatar' ? 'Avatar saved' : 'Cover saved'); render(); }
+        catch (e) { toast('Could not save. Please try again.'); } } })));
+    close = modal(kind === 'avatar' ? 'Choose your avatar' : 'Choose a cover', grid, [{ t: 'Close' }]);
+  }
+  function profileHead() {
+    const paid = profilePaid(), l = st.learner || {};
+    const cover = el('div', { class: 'profcover', html: Avatars.cover((paid && l.cover) || Avatars.DEFAULT_COVER) });
+    if (paid) cover.append(el('button', { class: 'btn small profedit', type: 'button', id: 'pickCover', onclick: () => picker('cover') }, 'Change cover'));
+    const av = el('button', { class: 'profav', type: 'button', id: 'pickAvatar', 'aria-label': paid ? 'Change avatar' : 'Enrol in a course to choose an avatar', onclick: () => paid ? picker('avatar') : go('plans') }, initialChip(96));
+    const row = el('div', { class: 'badgerow', id: 'badgeRow' });
+    const box = el('section', { class: 'card profhead' + (paid ? '' : ' unpaid'), id: 'profileHead' }, cover,
+      el('div', { class: 'profrow' }, av, el('div', { class: 'profname' }, el('h2', {}, st.alias), el('small', { class: 'muted' }, `Cambridge ${Core.stageLabel()}`))),
+      paid ? null : el('div', { class: 'proflock', id: 'profileLock' }, el('span', { html: AtomicIcons.html('lock', { size: 20 }) }), el('span', {}, 'Enrol in a course to choose an avatar and a cover, and to collect achievement frames.'), el('a', { class: 'btn small primary', href: '#plans' }, 'Enrol to unlock')),
+      row);
+    const frame = (id, pic, title, sub, pct, won) => el('div', { class: 'bframe' + (won ? ' won' : ' todo') + (paid ? '' : ' locked'), id, 'data-won': won ? '1' : '0' },
+      el('span', { class: 'bpic', html: pic }), el('b', {}, title), el('span', { class: 'trbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': title }, el('i', { style: `width:${pct}%` })), el('small', {}, sub));
+    (async () => {
+      const keys = Core.myCourses().length ? Core.myCourses() : [Core.STAGE];
+      const prog = await Promise.all(keys.map(k => Core.courseProgress(k).then(p => [k, p]).catch(() => [k, { lessons: 0, tests: 0, passed: 0, units: 0 }])));
+      prog.forEach(([k, p]) => { const W = window.Islands && Islands.world(k), won = p.units > 0 && p.passed >= p.units, pct = Math.round((p.lessons + p.tests) / 2);
+        row.append(frame('badgeCourse' + k, W ? Islands.journeyBadge(W, won) : AtomicIcons.html('palm', { size: 48 }), W ? W.title.replace(/^\w+ Explorers: /, '') : Core.stageLabel(k), `${Core.stageLabel(k)} · ${pct}%`, pct, won)); });
+      const best = bestStreak(st.days);
+      [7, 30, 100].forEach(n => row.append(frame('badgeStreak' + n, AtomicIcons.html('flame', { filled: best >= n, size: 48, color: '#E8590C' }), `${n}-day streak`, best >= n ? `Best streak: ${best} days` : `${n - best} days to go`, Math.min(100, Math.round(best / n * 100)), best >= n)));
+      const li = Core.levelInfo();
+      row.append(frame('badgeLevel', `<span class="blevel">${li.level}</span>`, `Level ${li.level}`, `${li.to - li.xp} XP to level ${li.level + 1}`, li.pct, li.level > 1));
+      const got = prog.filter(([, p]) => p.units > 0 && p.passed >= p.units).length;
+      row.append(frame('badgeCert', AtomicIcons.html('trophy', { size: 48 }), 'Certificates', `${got} of ${prog.length} courses complete`, prog.length ? Math.round(got / prog.length * 100) : 0, got > 0));
+    })();
+    return box;
+  }
   function viewProfile() {
     const m = $main(); const wl = wrongList(); const nx = Core.nextActivity(st);
     const rs = Core.rankScore(st);
     const coreDone = C.sections.reduce((a, s) => a + 8 - Core.reqLeft(st, s).length, 0), sk = Core.streak(st);
     pageHero(isGuest() ? 'GUEST · THIS DEVICE ONLY' : 'PROGRESS', isGuest() ? 'Your progress' : `${st.alias}'s progress`, isGuest() ? 'Sign up free to keep your progress on any device.' : `Everything you have done in Unit ${Core.UNO}, what is next, and what is worth revising.`,
       [statCard(flameIcon(), `${sk} day${sk === 1 ? '' : 's'}`, 'learning streak'), statCard(ringIcon(Core.levelInfo().pct), `Level ${Core.levelInfo().level}`, `${Core.levelInfo().xp} XP`), statCard(el('span', { class: 'ti big' }, '⏱'), hrs(Core.totalSeconds()), `studied · ≈ ${estH(Core.INDEX.est || 0)} course`)]);
+    if (!isGuest() && window.Avatars) m.append(profileHead());
     const tile = (icon, t, sub, on, id) => el('button', { class: 'tile lift', type: 'button', onclick: on, id }, el('span', { class: 'ti' }, icon), el('b', {}, t), el('small', {}, sub));
     m.append(el('div', { class: 'tiles' },
       tile('▶', 'Continue learning', nx.label, () => { location.hash = 'home'; setTimeout(() => document.getElementById('resumeBtn') && document.getElementById('resumeBtn').click(), 0); }, 'tileResume'),
