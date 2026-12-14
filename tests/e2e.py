@@ -126,7 +126,7 @@ with sync_playwright() as p:
     pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(500)
     ok(pg.evaluate("Core.C.sections.every(s => Core.canOpen(s.id) && s.req.length === 8 && s.prac.length === 0 && s.adv.length === 0)"), '3c Free plan: Unit 3 videos and the 8 Core questions only')
     go(pg, 'test'); ok('needs the Cambridge Stage 7 course' in txt(pg), '3d Unit Test needs the course')
-    go(pg, 'plans'); pg.wait_for_selector('#plans [data-course="7"]'); pg.click('#plans [data-course="7"]'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(600)
+    go(pg, 'plans'); pg.wait_for_selector('#wizNext'); pg.click('#wizNext'); pg.wait_for_selector('.wizsub[data-pick="7"]'); pg.click('.wizsub[data-pick="7"]'); pg.wait_for_selector('.wizsub.on[data-pick="7"]'); pg.click('#wizNext'); pg.wait_for_selector('.wizpay[data-pay="intl"]'); pg.click('.wizpay[data-pay="intl"]'); pg.wait_for_selector('.wizpay.on[data-pay="intl"]'); pg.click('#wizNext'); pg.wait_for_selector('#wizPay'); pg.click('#wizPay'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(600)
     ok(not pg.evaluate('Core.freeMode()') and pg.evaluate('Core.C.sections[0].prac.length') > 0, '3e Buying again opens everything')
     ok(not pg.evaluate("Core.secLock(Core.cur(), Core.sec('3.2')) && Core.secLock(Core.cur(), Core.sec('3.2')).paywall"), '3f No paywall on a bought course')
     go(pg, 'profile'); pg.click('#sim3-1'); pg.wait_for_timeout(800)   # tester tool: section 3.1 watched and done (the next steps practice in it)

@@ -55,7 +55,7 @@ with sync_playwright() as p:
         pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(400)
 
     # buy again → the year restarts and everything opens
-    go(pg, 'plans'); pg.wait_for_selector('#plans [data-course="7"]'); pg.click('#plans [data-course="7"]')
+    go(pg, 'plans'); pg.wait_for_selector('#wizNext'); pg.click('#wizNext'); pg.wait_for_selector('.wizsub[data-pick="7"]'); pg.click('.wizsub[data-pick="7"]'); pg.wait_for_selector('.wizsub.on[data-pick="7"]'); pg.click('#wizNext'); pg.wait_for_selector('.wizpay[data-pay="intl"]'); pg.click('.wizpay[data-pay="intl"]'); pg.wait_for_selector('.wizpay.on[data-pay="intl"]'); pg.click('#wizNext'); pg.wait_for_selector('#wizPay'); pg.click('#wizPay')
     pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(600)
     ok(pg.evaluate('Core.myCourses()') == [7] and not pg.evaluate('Core.freeMode()'), 'bought again: course open')
     ok(pg.evaluate('Core.C.sections[0].prac.length') > 0, 'bought again: Practice questions back')

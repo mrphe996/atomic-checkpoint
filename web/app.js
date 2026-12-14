@@ -2152,19 +2152,47 @@
     const avail = Core.subjectKeys(lv).filter(k => !Core.stageLocked(k)), todo = avail.filter(k => !Core.enrolled(k));
     pageHero('YOUR PLAN', `Cambridge Stage ${lv}`, Core.myCourses().length ? 'Add another subject of your stage.' : 'Choose what you want to study in your stage.');
     if (!todo.length) { m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ You have every subject of Stage ${lv}`), el('a', { class: 'btn primary small', href: '#home' }, 'Go to my dashboard'))); return; }
-    const buy = async (keys, amount, btn) => { e.textContent = ''; btn.disabled = true; btn.classList.add('busy');
-      try { await Core.buy(keys, `${amount} · ${TERM_NAME[TERM()]}`, TERM()); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
-      catch (x) { btn.disabled = false; btn.classList.remove('busy'); e.textContent = buyErr(x); } };
-    const sec = el('section', { class: 'card narrow', id: 'plans' }, el('h2', {}, 'Choose your plan'), termPicker(1, () => { UI.vqrKeys = UI.vqrNow || null; render(); }));
-    if (todo.length >= 2) { const b = el('button', { class: 'btn gold', type: 'button', id: 'buyBundle', 'data-pick': todo.join(' '), onclick: () => NOPAY ? pick(todo) : buy(todo, `Stage ${lv} · ${todo.length} subjects ${planPrice(todo.length, TERM())}`, b) }, `${todo.length === avail.length ? 'Whole Stage ' + lv : 'All ' + todo.length + ' subjects'} · ${planPrice(todo.length, TERM())}`);
-      sec.append(el('div', { class: 'ordrow' }, el('span', {}, `⭐ Every subject of Stage ${lv}: ${todo.map(SUBJ_NAME).join(', ')}`), b)); }
-    const qrBox = el('div', { id: 'qrBox' }), pick = keys => { UI.vqrNow = keys; qrBox.replaceChildren(vietqrCard(keys)); sec.querySelectorAll('[data-pick]').forEach(x => x.classList.toggle('on', x.dataset.pick === keys.join(' '))); qrBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    todo.forEach(k => { const b = el('button', { class: 'btn', type: 'button', 'data-course': k, 'data-pick': String(k), onclick: () => NOPAY ? pick([k]) : buy([k], planPrice(1, TERM()), b) }, planPrice(1, TERM()));
-      sec.append(el('div', { class: 'ordrow' }, el('span', {}, `${SUBJ_ICON(k)} ${SUBJ_NAME(k)} · Stage ${lv}`), b)); });
-    sec.append(el('p', { class: 'muted', id: 'oneTimeNote' }, 'One payment for 6 months or 1 year – no automatic renewal. When the plan ends the course closes, and your progress is kept for when you renew.'),
-      PAID ? el('div', {}) : NOPAY ? noPayNote() : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.'), e);
-    const want = (UI.vqrKeys || []).filter(k => todo.includes(k)); UI.vqrKeys = null;
-    m.append(sec, qrBox); qrBox.append(vietqrCard(want.length ? want : todo));
+    // one screen per step: ① plan → ② subjects → ③ payment method → ④ payment; the step is in the address (#plans-2 …) so Back works
+    const W = UI.wiz = UI.wiz || { keys: null, pay: null };
+    if (UI.vqrKeys) { W.keys = UI.vqrKeys.filter(k => todo.includes(k)); W.pay = 'vn'; UI.vqrKeys = null; if (W.keys.length) { location.replace('#plans-4'); return; } }   // straight from sign-up: pay for what was just chosen
+    if (W.keys && !W.keys.every(k => todo.includes(k))) W.keys = null;
+    const TESTPAY = !PAID && !NOPAY;   // test server: "card" is the test checkout
+    const intlOk = () => TESTPAY || (PAID && TERM() === '6m');   // shortcut: Paddle sells the 6-month prices only, add 1-year Paddle prices to open it for 1 year
+    let step = UI.wizStep || 1; if (step > 1 && !W.keys) step = 2; if (step > 3 && !(W.pay === 'vn' ? BANK() : W.pay === 'intl' && intlOk())) step = 3;
+    if (step !== (UI.wizStep || 1)) { location.replace('#plans-' + step); return; }
+    const to = n => { location.hash = 'plans-' + n; };
+    const bar = el('ol', { class: 'wizbar', id: 'planSteps' }, ...['Plan', 'Subjects', 'Payment method', 'Payment'].map((t, n) => el('li', { class: n + 1 === step ? 'on' : n + 1 < step ? 'done' : '' }, el('span', {}, n + 1 < step ? '✓' : String(n + 1)), el('b', {}, t))));
+    const nav = (canNext, next) => el('div', { class: 'wiznav' }, step > 1 ? el('button', { class: 'btn ghost', type: 'button', id: 'wizBack', onclick: () => to(step - 1) }, '← Back') : el('span'),
+      next ? el('button', { class: 'btn primary', type: 'button', id: 'wizNext', disabled: !canNext, onclick: next }, 'Next →') : null);
+    const sec = el('section', { class: 'card narrow wiz', id: 'plans' }, bar); m.append(sec);
+    const pickCard = (cls, data, on, ic, title, price, note, off) => el('button', { type: 'button', class: `wizcard ${cls}` + (on ? ' on' : '') + (off ? ' off' : ''), ...data, 'aria-pressed': String(!!on), disabled: !!off },
+      artIcon(ic, 44), el('span', { class: 'wctext' }, el('b', {}, title), note ? el('small', {}, note) : null), price ? el('span', { class: 'wcprice' }, price) : null);
+    if (step === 1) {
+      sec.append(el('h2', {}, 'Choose your plan'), termPicker(Math.max(1, (W.keys || []).length), () => render()), nav(true, () => to(2)));
+    } else if (step === 2) {
+      const opts = (todo.length >= 2 ? [[todo, 'trophy', `Whole Stage ${lv}`, todo.map(SUBJ_NAME).join(', ')]] : [])
+        .concat(todo.map(k => [[k], k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope', `${SUBJ_NAME(k)} · Stage ${lv}`, '']));
+      const same = a => W.keys && a.length === W.keys.length && a.every(k => W.keys.includes(k));
+      sec.append(el('h2', {}, 'Choose your subjects'), el('p', { class: 'muted' }, el('b', {}, TERM_NAME[TERM()]), ' ', el('span', {}, '– one payment, no automatic renewal.')),
+        el('div', { class: 'wizgrid' }, ...opts.map(([keys, ic, t, note]) => pickCard('wizsub', { 'data-pick': keys.join(' '), onclick: () => { W.keys = keys; render(); } }, same(keys), ic, t, planPrice(keys.length, TERM()) + (BANK() ? ' + VAT' : ''), note))),
+        nav(!!W.keys, () => to(3)));
+    } else if (step === 3) {
+      const usd = TERM() === '12m' ? money(Math.round(priceNum(priceFor(W.keys.length)) * termMul('12m')), PRICE) : priceFor(W.keys.length);
+      sec.append(el('h2', {}, 'How would you like to pay?'),
+        el('div', { class: 'wizgrid' },
+          pickCard('wizpay', { 'data-pay': 'vn', onclick: () => { W.pay = 'vn'; render(); } }, W.pay === 'vn', 'museum', 'Vietnamese bank transfer', BANK() ? vnd(vndTerm(W.keys.length, TERM())) + ' + VAT' : '', 'VND · scan the VietQR code · your course opens by itself', !BANK()),
+          pickCard('wizpay', { 'data-pay': 'intl', onclick: () => { W.pay = 'intl'; render(); } }, W.pay === 'intl', 'card', TESTPAY ? 'Card (test)' : 'International card or PayPal', intlOk() ? usd : 'Coming soon',
+            TESTPAY ? 'Test server – no money is taken' : PAID ? (intlOk() ? 'USD · Visa, Mastercard, PayPal, Apple Pay' : 'The 1-year plan is paid by bank transfer for now') : 'USD · Visa, Mastercard, PayPal – opening soon', !intlOk())),
+        nav((W.pay === 'vn' && BANK()) || (W.pay === 'intl' && intlOk()), () => to(4)));
+    } else if (W.pay === 'vn') {
+      sec.append(nav(false, null)); m.append(vietqrCard(W.keys, TERM()));
+    } else {
+      const price = TERM() === '12m' ? money(Math.round(priceNum(priceFor(W.keys.length)) * termMul('12m')), PRICE) : priceFor(W.keys.length);
+      const btn = el('button', { class: 'btn gold big', type: 'button', id: 'wizPay', onclick: async () => { e.textContent = ''; btn.disabled = true; btn.classList.add('busy');
+        try { await Core.buy(W.keys, `${price} · ${TERM_NAME[TERM()]}`, TERM()); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); UI.wiz = null; confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
+        catch (x) { btn.disabled = false; btn.classList.remove('busy'); e.textContent = buyErr(x); } } }, TESTPAY ? `Pay ${price} (test)` : `Pay ${price}`);
+      sec.append(el('h2', {}, 'Payment'), planSummary(W.keys, TERM()), TESTPAY ? el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.') : null, e, btn, nav(false, null));
+    }
   }
   // VietQR bank transfer: the QR carries the amount and a transfer note naming the learner and courses; "I have paid" files a billing report, and an admin enrols the learner (Admin › Learners)
   const VQR = (window.ATOMIC_CONFIG || {}).vietqr || {};
@@ -3903,6 +3931,7 @@
     }
     remindUnfinished(r);
     if (r === 'unit3') { location.replace('#u-3'); return; }
+    { const pm = r.match(/^plans(?:-([1-4]))?$/); if (pm) { UI.wizStep = Number(pm[1] || 1); r = 'plans'; } }   // the plans page in steps
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
     if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { location.replace('#home'); return; } if (seq !== renderSeq) return; }
