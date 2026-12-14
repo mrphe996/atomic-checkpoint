@@ -2210,16 +2210,20 @@
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
     // after "Tôi đã chuyển khoản": waiting, then after MISS_MS without the course opening, what to check (the watcher below keeps looking)
     const stateBox = el('div', { id: 'payState' }), MISS_MS = () => window.__payMissMs || 180000, sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
-    const showWait = since => { stateBox.replaceChildren(el('div', { class: 'paystate wait', id: 'payWaiting', role: 'status' }, artIcon('hourglass', 44),
-        el('div', {}, el('b', {}, 'Đang chờ tiền về…'), el('p', {}, 'Thường mất 1–2 phút. Giữ trang này mở – khoá học sẽ tự mở và Camday đưa bạn vào học.'))));
+    const showWait = since => { stateBox.replaceChildren(el('div', { class: 'paystate wait', id: 'payWaiting', role: 'status' },
+        el('div', { class: 'psic' }, artIcon('hourglass', 52)),
+        el('div', { class: 'psbody' }, el('b', { class: 'pstitle' }, 'Đang chờ tiền về'), el('p', {}, 'Thường mất 1–2 phút. Giữ trang này mở – khoá học sẽ tự mở và Camday đưa bạn vào học.'),
+          el('div', { class: 'psdots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))));
       clearTimeout(card._miss); card._miss = setTimeout(showMissing, Math.max(0, MISS_MS() - (Date.now() - since))); };
-    const showMissing = () => { if (!card.isConnected) return; const li = t => el('li', {}, bold(t));
-      stateBox.replaceChildren(el('div', { class: 'paystate miss', id: 'payMissing', role: 'alert' }, artIcon('search', 44),
-        el('div', {}, el('b', {}, 'Camday chưa nhận được thanh toán của bạn'), el('p', {}, 'Hãy mở ứng dụng ngân hàng và kiểm tra:'),
-          el('ul', {}, li(`Chuyển đến **${VQR.bank} ${VQR.account}**${VQR.name ? ` (${VQR.name})` : ''}`), li(`Đúng số tiền **${vnd(amount)}**`), li(`Nội dung có **${note}**`)),
-          el('p', { class: 'muted' }, 'Chuyển liên ngân hàng đôi khi chậm vài phút; Camday vẫn tiếp tục kiểm tra. Nếu đã chuyển đúng mà khoá học chưa mở, hãy gửi cho chúng tôi ảnh biên lai.'),
-          el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', id: 'payRecheck', onclick: () => showWait(Date.now()) }, 'Kiểm tra lại'),
-            el('a', { class: 'btn small ghost', href: `mailto:${sup}?subject=${encodeURIComponent('Thanh toán ' + note)}` }, 'Liên hệ hỗ trợ'))))); };
+    const showMissing = () => { if (!card.isConnected) return;
+      const row = (ic, h, v) => el('li', {}, el('span', { class: 'psrowic' }, artIcon(ic, 30)), el('span', {}, el('small', {}, h), el('b', {}, v)));
+      stateBox.replaceChildren(el('div', { class: 'paystate miss', id: 'payMissing', role: 'alert' },
+        el('div', { class: 'pshead' }, el('div', { class: 'psic' }, artIcon('warning', 44)), el('div', {}, el('b', { class: 'pstitle' }, 'Camday chưa nhận được thanh toán của bạn'),
+          el('p', {}, 'Mở ứng dụng ngân hàng và kiểm tra ba điều này:'))),
+        el('ul', { class: 'pschecks' }, row('museum', 'Tài khoản nhận', `${VQR.bank} ${VQR.account}${VQR.name ? ' · ' + VQR.name : ''}`), row('coin', 'Số tiền', vnd(amount)), row('receipt', 'Nội dung chuyển khoản', note)),
+        el('p', { class: 'psnote' }, 'Chuyển liên ngân hàng đôi khi chậm vài phút – Camday vẫn tiếp tục kiểm tra. Đã chuyển đúng mà khoá học chưa mở? Gửi cho chúng tôi ảnh biên lai.'),
+        el('div', { class: 'psbtns' }, el('button', { class: 'btn primary', type: 'button', id: 'payRecheck', onclick: () => showWait(Date.now()) }, artIcon('hourglass', 22), 'Kiểm tra lại'),
+          el('a', { class: 'btn ghost', href: `mailto:${sup}?subject=${encodeURIComponent('Thanh toán ' + note)}` }, artIcon('envelope', 22), 'Liên hệ hỗ trợ')))); };
     const card = el('section', { class: 'card paycard', id: 'vietqr' }, el('h2', {}, 'Thanh toán chuyển khoản'),
       el('div', { class: 'payinfo' }, planSummary(keys, t)),
       el('div', { class: 'paybox' },
@@ -2248,19 +2252,21 @@
   // the payment card is Vietnamese only (Vietnamese bank transfer), so this greeting is too
   async function welcomePaid(keys, t, rows) {
     await Core.refreshEnrolments().catch(() => { }); confetti();
-    const vn = k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học') + ' Stage ' + Core.levelOf(k);
+    const vn = k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học') + ' · Stage ' + Core.levelOf(k), subjArt = k => (k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope');
     const r = (rows || []).find(x => String(x.stage) === String(keys[0])), end = r && r.expires_at ? new Date(r.expires_at) : planEnd(t);
-    const step = (ic, h, p) => el('li', {}, artIcon(ic, 30), el('span', {}, el('b', {}, h), el('br'), el('small', { class: 'muted' }, p)));
+    const step = (n, ic, h, p) => el('li', {}, el('span', { class: 'wbnum' }, String(n)), el('span', { class: 'wbic' }, artIcon(ic, 30)), el('span', {}, el('b', {}, h), el('small', {}, p)));
+    const fact = (ic, h, v) => el('div', { class: 'wbfact' }, artIcon(ic, 26), el('span', {}, el('small', {}, h), el('b', {}, v)));
     modal(`Chúc mừng ${st.name}!`, el('div', { id: 'paidWelcome', 'data-notr': '' },
-      el('div', { class: 'wbhero' }, artIcon('celebrate', 110)),
-      el('p', { class: 'wbkick' }, 'Thanh toán đã nhận – khoá học của bạn đã mở'),
-      el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, vn(k)))),
-      el('p', { class: 'wbterm' }, `Gói ${t === '12m' ? '1 năm có Tutor' : '6 tháng'} · dùng đến `, el('b', {}, end.toLocaleDateString('vi-VN'))),
-      el('ol', { class: 'wbsteps' }, step('play', 'Xem video bài đầu tiên', 'Video tự dừng lại để hỏi bạn.'), step('pencil', 'Luyện tập từng chủ đề', 'Có gợi ý khi bạn bí, câu * Nâng cao khi bạn sẵn sàng.'),
-        step('check', 'Làm bài kiểm tra Unit', 'Đạt 70% là sẵn sàng cho unit tiếp theo.')),
-      el('p', { class: 'muted wbmail' }, 'Camday đã gửi e-mail xác nhận cho bạn.')),
-      [{ t: 'Để sau', cls: 'ghost' }, { t: 'Vào khoá học', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
-    const box = document.querySelector('#paidWelcome'); box && box.closest('.modal').classList.add('welcomebox');
+      el('div', { class: 'wbhero' }, el('div', { class: 'wbglow' }, artIcon('celebrate', 120)), el('span', { class: 'wbbadge' }, artIcon('unlock', 22), 'Khoá học đã mở')),
+      el('p', { class: 'wbkick' }, 'Camday đã nhận thanh toán của bạn. Chào mừng bạn vào lớp!'),
+      el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, artIcon(subjArt(k), 24), vn(k)))),
+      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Gói học', t === '12m' ? '1 năm · có Tutor' : '6 tháng'), fact('calendar', 'Dùng đến', end.toLocaleDateString('vi-VN'))),
+      el('p', { class: 'wbsub' }, 'Bắt đầu thế nào'),
+      el('ol', { class: 'wbsteps' }, step(1, 'play', 'Xem video bài đầu tiên', 'Video tự dừng lại để hỏi bạn.'), step(2, 'pencil', 'Luyện tập từng chủ đề', 'Có gợi ý khi bí, câu * Nâng cao khi sẵn sàng.'),
+        step(3, 'check', 'Làm bài kiểm tra Unit', 'Đạt 70% là sẵn sàng cho unit tiếp theo.')),
+      el('p', { class: 'wbmail' }, artIcon('envelope', 20), 'E-mail xác nhận đã được gửi cho bạn.')),
+      [{ t: 'Để sau', cls: 'ghost' }, { t: 'Vào khoá học  →', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
+    const box = document.querySelector('#paidWelcome'); if (box) { const m = box.closest('.modal'); m.classList.add('welcomebox'); m.insertBefore(box.querySelector('.wbhero'), m.querySelector('h3')); }
   }
   async function viewCheckout(g) {
     const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; }
