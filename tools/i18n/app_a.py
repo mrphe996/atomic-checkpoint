@@ -43,8 +43,6 @@ ROWS = [
     ("Pay for a subject or a whole stage by card and other local methods.", "Thanh toán cho một môn hoặc cả Stage bằng thẻ và các cách thanh toán trong nước.", "ادفع لمادة أو مرحلة كاملة بالبطاقة وطرق دفع محلية أخرى.", "किसी विषय या पूरी स्टेज के लिए कार्ड और अन्य स्थानीय तरीकों से भुगतान करें।", "可用银行卡和其他本地方式为一门学科或整个年级付款。"),
     ("Planned", "Dự kiến", "مخطط له", "योजना में", "计划中"),
     ("What comes next", "Sắp tới", "ما القادم", "आगे क्या है", "接下来"),
-    ("Sign in with Google and Apple", "Đăng nhập bằng Google và Apple", "تسجيل الدخول عبر Google وApple", "Google और Apple से साइन इन", "用 Google 和 Apple 登录"),
-    ("Log in with one tap, without a new password.", "Đăng nhập một chạm, không cần mật khẩu mới.", "سجّل الدخول بلمسة واحدة دون كلمة مرور جديدة.", "एक टैप में लॉग इन, नया पासवर्ड नहीं।", "一键登录，无需新密码。"),
     ("Weekly report for parents", "Báo cáo hằng tuần cho phụ huynh", "تقرير أسبوعي لأولياء الأمور", "अभिभावकों के लिए साप्ताहिक रिपोर्ट", "家长周报"),
     ("Parents", "Phụ huynh", "أولياء الأمور", "अभिभावक", "家长"),
     ("A short email each week: time spent, lessons finished and Unit Test results.", "Một email ngắn mỗi tuần: thời gian học, số bài đã học xong và kết quả bài kiểm tra Unit.", "رسالة قصيرة كل أسبوع: الوقت المستغرق والدروس المنجزة ونتائج اختبارات الوحدات.", "हर हफ़्ते एक छोटा ईमेल: बिताया समय, पूरे पाठ और यूनिट टेस्ट के नतीजे।", "每周一封简短邮件：学习时长、完成的课程和单元测试成绩。"),

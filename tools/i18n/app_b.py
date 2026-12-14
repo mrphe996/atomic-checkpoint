@@ -347,15 +347,9 @@ ROWS += [
 ROWS += [
     ('Choose what you want to study in your stage.', 'Chọn những gì bạn muốn học trong Stage của mình.', 'اختر ما تريد دراسته في مرحلتك.', 'अपनी स्टेज में क्या पढ़ना है, चुनें।', '选择你在本年级想学的内容。'),
 ]
-# Google / Microsoft log-in (14 Dec 2026)
+# sign-in (14 Dec 2026)
 ROWS += [
-    ("Continue with Google", "Tiếp tục với Google", "المتابعة باستخدام Google", "Google के साथ जारी रखें", "使用 Google 继续"),
-    ("Continue with Microsoft", "Tiếp tục với Microsoft", "المتابعة باستخدام Microsoft", "Microsoft के साथ जारी रखें", "使用 Microsoft 继续"),
-    ("or use your e-mail", "hoặc dùng e-mail", "أو استخدم بريدك الإلكتروني", "या अपना ई-मेल इस्तेमाल करें", "或使用电子邮箱"),
-    ("Finish your account", "Hoàn tất tài khoản", "أكمل حسابك", "अपना खाता पूरा करें", "完善你的账号"),
     ("Signed in as", "Đã đăng nhập bằng", "تم تسجيل الدخول باسم", "इस रूप में साइन इन", "已登录："),
-    (". A few details about the learner and you are ready.", ". Điền vài thông tin về học sinh là xong.", ". بعض التفاصيل عن المتعلّم وتكون جاهزًا.", ". विद्यार्थी के बारे में कुछ जानकारी दें, बस।", "。填写几项学习者信息即可开始。"),
-    ("Not you?", "Không phải bạn?", "لست أنت؟", "आप नहीं हैं?", "不是你？"),
 ]
 ROWS += [("Log out", "Đăng xuất", "تسجيل الخروج", "लॉग आउट", "退出登录")]
 # one device at a time (14 Dec 2026)
@@ -369,3 +363,22 @@ ROWS += [
     ("Your account was signed in on another device.", "Tài khoản của bạn đã đăng nhập trên thiết bị khác.", "تم تسجيل الدخول إلى حسابك على جهاز آخر.", "आपका खाता दूसरे डिवाइस पर साइन इन हुआ।", "你的账号已在另一台设备上登录。"),
 ]
 ROWS += [("Tap one subject, two subjects, or the whole stage.", "Chọn một môn, hai môn hoặc cả Stage.", "اختر مادة واحدة أو مادتين أو المرحلة كاملة.", "एक विषय, दो विषय या पूरी स्टेज चुनें।", "选择一门、两门学科或整个年级。")]
+ROWS += [("This password has appeared in a data leak on another website. Please choose a different one.",
+          "Mật khẩu này đã từng bị lộ trên một trang web khác. Vui lòng chọn mật khẩu khác.",
+          "ظهرت كلمة المرور هذه في تسريب بيانات على موقع آخر. يرجى اختيار كلمة مرور مختلفة.",
+          "यह पासवर्ड किसी दूसरी वेबसाइट के डेटा लीक में आ चुका है। कृपया कोई दूसरा पासवर्ड चुनें।",
+          "这个密码曾在其他网站的数据泄露中出现过。请换一个密码。")]
+# profile header: avatar, cover, achievement frames
+ROWS += [
+    ("Change cover", "Đổi ảnh bìa", "تغيير الغلاف", "कवर बदलें", "更换封面"),
+    ("Change avatar", "Đổi ảnh đại diện", "تغيير الصورة الرمزية", "अवतार बदलें", "更换头像"),
+    ("Enrol in a course to choose an avatar", "Đăng ký khoá học để chọn ảnh đại diện", "سجّل في دورة لاختيار صورة رمزية", "अवतार चुनने के लिए किसी कोर्स में नामांकन करें", "报名课程后即可选择头像"),
+    ("Enrol in a course to choose an avatar and a cover, and to collect achievement frames.", "Đăng ký khoá học để chọn ảnh đại diện, ảnh bìa và sưu tầm các khung thành tích.", "سجّل في دورة لاختيار صورة رمزية وغلاف، ولجمع إطارات الإنجازات.", "अवतार और कवर चुनने और उपलब्धि फ़्रेम इकट्ठा करने के लिए किसी कोर्स में नामांकन करें।", "报名课程后即可选择头像和封面，并收集成就徽框。"),
+    ("Enrol to unlock", "Đăng ký để mở khoá", "سجّل لفتح القفل", "अनलॉक करने के लिए नामांकन करें", "报名即可解锁"),
+    ("Choose your avatar", "Chọn ảnh đại diện", "اختر صورتك الرمزية", "अपना अवतार चुनें", "选择你的头像"),
+    ("Choose a cover", "Chọn ảnh bìa", "اختر غلافًا", "कवर चुनें", "选择封面"),
+    ("Avatar saved", "Đã lưu ảnh đại diện", "تم حفظ الصورة الرمزية", "अवतार सहेजा गया", "头像已保存"),
+    ("Cover saved", "Đã lưu ảnh bìa", "تم حفظ الغلاف", "कवर सहेजा गया", "封面已保存"),
+    ("Could not save. Please try again.", "Chưa lưu được. Vui lòng thử lại.", "تعذّر الحفظ. يرجى المحاولة مرة أخرى.", "सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।", "保存失败，请重试。"),
+    ("Certificates", "Chứng chỉ", "الشهادات", "प्रमाणपत्र", "证书"),
+]

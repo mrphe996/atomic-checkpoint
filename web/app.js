@@ -113,7 +113,7 @@
       const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; } }, 500);
     if (d.levelUp) setTimeout(() => { confetti(); const t = el('div', { class: 'lvtoast', role: 'status' }, el('b', {}, `⭐ Level ${d.level}!`), el('span', {}, d.level >= TestRules.FINAL_LEVEL ? 'The end-of-year exams are open to you.' : `End-of-year exams open at level ${TestRules.FINAL_LEVEL}.`)); document.body.append(t); setTimeout(() => t.remove(), 4200); }, 600);
   });
-  function initialChip(size) { return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
+  function initialChip(size) { const a = myAvatar(); if (a) return el('span', { class: 'ini avimg', style: `width:${size}px;height:${size}px`, html: a }); return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
   function startGuest(n) { n = typeof n === 'number' ? n : 3; Core.setGuestSec(n + '.1'); if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go(`v-${n}-1`); }
   function guestWall(title) {
@@ -3239,12 +3239,56 @@
   }
 
   /* ---------- progress / profile ---------- */
+  /* ---------- profile header: a Camday-drawn avatar and cover, and achievement frames (learners with a bought course) ---------- */
+  const profilePaid = () => !isGuest() && (Core.myCourses().length > 0 || !!Core.S.tester || ((Core.S.me || {}).profile || {}).role === 'admin');
+  const myAvatar = () => window.Avatars && st && st.learner && profilePaid() ? Avatars.avatar(st.learner.avatar, 100) : null;
+  function bestStreak(days) {   // longest run of consecutive study days ever, so a frame once won stays won
+    let best = 0, run = 0, prev = null;
+    for (const d of [...new Set(days || [])].sort()) { const t = Date.parse(d + 'T00:00:00Z'); run = prev !== null && t - prev === 864e5 ? run + 1 : 1; prev = t; best = Math.max(best, run); }
+    return best;
+  }
+  function picker(kind) {
+    const L = kind === 'avatar' ? Avatars.AVATARS : Avatars.COVERS, now = (st.learner || {})[kind]; let close;
+    const grid = el('div', { class: 'pickgrid pk-' + kind, role: 'radiogroup', 'aria-label': kind === 'avatar' ? 'Avatars' : 'Covers' });
+    L.forEach(x => grid.append(el('button', { type: 'button', class: 'pickitem' + (x.id === now ? ' on' : ''), role: 'radio', 'aria-checked': String(x.id === now), 'aria-label': x.name, title: x.name, 'data-pick': x.id,
+      html: kind === 'avatar' ? Avatars.avatar(x.id, 80) : Avatars.cover(x.id),
+      onclick: async () => { try { await Backend.updateLearner(st.id, { [kind]: x.id }); st.learner = Object.assign({}, st.learner, { [kind]: x.id }); close(); toast(kind === 'avatar' ? 'Avatar saved' : 'Cover saved'); render(); }
+        catch (e) { toast('Could not save. Please try again.'); } } })));
+    close = modal(kind === 'avatar' ? 'Choose your avatar' : 'Choose a cover', grid, [{ t: 'Close' }]);
+  }
+  function profileHead() {
+    const paid = profilePaid(), l = st.learner || {};
+    const cover = el('div', { class: 'profcover', html: Avatars.cover((paid && l.cover) || Avatars.DEFAULT_COVER) });
+    if (paid) cover.append(el('button', { class: 'btn small profedit', type: 'button', id: 'pickCover', onclick: () => picker('cover') }, 'Change cover'));
+    const av = el('button', { class: 'profav', type: 'button', id: 'pickAvatar', 'aria-label': paid ? 'Change avatar' : 'Enrol in a course to choose an avatar', onclick: () => paid ? picker('avatar') : go('plans') }, initialChip(96));
+    const row = el('div', { class: 'badgerow', id: 'badgeRow' });
+    const box = el('section', { class: 'card profhead' + (paid ? '' : ' unpaid'), id: 'profileHead' }, cover,
+      el('div', { class: 'profrow' }, av, el('div', { class: 'profname' }, el('h2', {}, st.alias), el('small', { class: 'muted' }, `Cambridge ${Core.stageLabel()}`))),
+      paid ? null : el('div', { class: 'proflock', id: 'profileLock' }, el('span', { html: AtomicIcons.html('lock', { size: 20 }) }), el('span', {}, 'Enrol in a course to choose an avatar and a cover, and to collect achievement frames.'), el('a', { class: 'btn small primary', href: '#plans' }, 'Enrol to unlock')),
+      row);
+    const frame = (id, pic, title, sub, pct, won) => el('div', { class: 'bframe' + (won ? ' won' : ' todo') + (paid ? '' : ' locked'), id, 'data-won': won ? '1' : '0' },
+      el('span', { class: 'bpic', html: pic }), el('b', {}, title), el('span', { class: 'trbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': title }, el('i', { style: `width:${pct}%` })), el('small', {}, sub));
+    (async () => {
+      const keys = Core.myCourses().length ? Core.myCourses() : [Core.STAGE];
+      const prog = await Promise.all(keys.map(k => Core.courseProgress(k).then(p => [k, p]).catch(() => [k, { lessons: 0, tests: 0, passed: 0, units: 0 }])));
+      prog.forEach(([k, p]) => { const W = window.Islands && Islands.world(k), won = p.units > 0 && p.passed >= p.units, pct = Math.round((p.lessons + p.tests) / 2);
+        row.append(frame('badgeCourse' + k, W ? Islands.journeyBadge(W, won) : AtomicIcons.html('palm', { size: 48 }), W ? W.title.replace(/^\w+ Explorers: /, '') : Core.stageLabel(k), `${Core.stageLabel(k)} · ${pct}%`, pct, won)); });
+      const best = bestStreak(st.days);
+      [7, 30, 100].forEach(n => row.append(frame('badgeStreak' + n, AtomicIcons.html('flame', { filled: best >= n, size: 48, color: '#E8590C' }), `${n}-day streak`, best >= n ? `Best streak: ${best} days` : `${n - best} days to go`, Math.min(100, Math.round(best / n * 100)), best >= n)));
+      const li = Core.levelInfo();
+      row.append(frame('badgeLevel', `<span class="blevel">${li.level}</span>`, `Level ${li.level}`, `${li.to - li.xp} XP to level ${li.level + 1}`, li.pct, li.level > 1));
+      const got = prog.filter(([, p]) => p.units > 0 && p.passed >= p.units).length;
+      row.append(frame('badgeCert', AtomicIcons.html('trophy', { size: 48 }), 'Certificates', `${got} of ${prog.length} courses complete`, prog.length ? Math.round(got / prog.length * 100) : 0, got > 0));
+    })();
+    return box;
+  }
   function viewProfile() {
     const m = $main(); const wl = wrongList(); const nx = Core.nextActivity(st);
     const rs = Core.rankScore(st);
     const coreDone = C.sections.reduce((a, s) => a + 8 - Core.reqLeft(st, s).length, 0), sk = Core.streak(st);
     pageHero(isGuest() ? 'GUEST · THIS DEVICE ONLY' : 'PROGRESS', isGuest() ? 'Your progress' : `${st.alias}'s progress`, isGuest() ? 'Sign up free to keep your progress on any device.' : `Everything you have done in Unit ${Core.UNO}, what is next, and what is worth revising.`,
       [statCard(flameIcon(), `${sk} day${sk === 1 ? '' : 's'}`, 'learning streak'), statCard(ringIcon(Core.levelInfo().pct), `Level ${Core.levelInfo().level}`, `${Core.levelInfo().xp} XP`), statCard(el('span', { class: 'ti big' }, '⏱'), hrs(Core.totalSeconds()), `studied · ≈ ${estH(Core.INDEX.est || 0)} course`)]);
+    if (!isGuest() && window.Avatars) m.append(profileHead());
     const tile = (icon, t, sub, on, id) => el('button', { class: 'tile lift', type: 'button', onclick: on, id }, el('span', { class: 'ti' }, icon), el('b', {}, t), el('small', {}, sub));
     m.append(el('div', { class: 'tiles' },
       tile('▶', 'Continue learning', nx.label, () => { location.hash = 'home'; setTimeout(() => document.getElementById('resumeBtn') && document.getElementById('resumeBtn').click(), 0); }, 'tileResume'),
@@ -3315,7 +3359,7 @@
   /* =====================================================================
      ACCOUNT, PLANS, HELP, LEGAL  (P0 / P1 screens)
      ===================================================================== */
-  const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practiced this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', email_taken: 'An account with this email already exists – sign in instead.',
+  const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practiced this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', pwned_password: 'This password has appeared in a data leak on another website. Please choose a different one.', email_taken: 'An account with this email already exists – sign in instead.',
     bad_credentials: 'That email and password do not match.', account_disabled: 'This account has been switched off by Camday. Please contact us via Help & contact.', user_banned: 'This account has been switched off by Camday. Please contact us via Help & contact.', admin_only: 'Only administrators can do this.', own_admin: 'You cannot remove your own administrator role.', own_account: 'You cannot switch off your own account.', sign_in: 'Please sign in again.', parental_consent: 'Please tick the parental consent box.', bad_nickname: 'Use a nickname of 2–24 characters.',
     subscription_required: 'This needs an Camday course plan.', locked: 'Finish every lesson or video and every Core question first.', awaiting_marking: 'Your last test is still being marked.', review_first: 'Finish your review questions first.',
     already_passed: 'You have already passed this test.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
@@ -3676,15 +3720,9 @@
     function draw() {
       card.innerHTML = ''; m.querySelectorAll('.plbox').forEach(b => b.remove());
       if (F.step === 3 && F.pl) placement();
-      else if (F.step === 1 && F.oauth) {   // first Google / Microsoft log-in: the account exists, the learner does not yet
-        const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 });
-        card.append(dots(), el('h1', {}, 'Finish your account'), el('p', { class: 'muted' }, 'Signed in as ', el('b', { id: 'suOauthEmail' }, Core.S.me ? Core.S.me.user.email : ''), '. A few details about the learner and you are ready.'),
-          el('div', { class: 'form' }, field('Your full name', name, 'Printed on your certificate. Only your first name is shown in the app.'), e,
-            el('button', { class: 'btn primary', type: 'button', id: 'suNext1', onclick: () => { if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; } F.name = name.value.trim(); next(); } }, 'Next', el('span', { class: 'arr' }, ' →'))),
-          el('p', { class: 'muted' }, 'Not you? ', el('a', { href: '#', onclick: async ev => { ev.preventDefault(); UI.su = null; await Backend.signOut(); await Core.boot(C); st = null; go('signin'); } }, 'Log out')));
-      } else if (F.step === 1) {
+      else if (F.step === 1) {
         const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
-        card.append(dots(), el('h1', {}, 'Create your account'), el('p', { class: 'muted' }, 'It takes a minute. You can start learning straight after.'), oauthRow(e),
+        card.append(dots(), el('h1', {}, 'Create your account'), el('p', { class: 'muted' }, 'It takes a minute. You can start learning straight after.'),
           el('div', { class: 'form' }, field('Your full name', name, 'Printed on your certificate. Only your first name is shown in the app.'), field('Email', email), field('Password', pw, 'At least 8 characters.'), e,
             el('button', { class: 'btn primary', type: 'button', id: 'suNext1', onclick: () => {
               if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; }
@@ -3773,7 +3811,7 @@
           const courses = chosen(), all = isAll(), amount = `${courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ` : ''}${planPrice(courses.length, TERM())} · ${TERM_NAME[TERM()]}`;
           try {
             const who = { name: F.name, birthYear: F.birthYear, grade: F.grade, stage: lv, schoolOther: [F.school, F.town].filter(Boolean).join(', ').slice(0, 120), parentEmail: F.parentEmail || null };
-            if (F.oauth) await Backend.completeSignup(who); else await Backend.signUp({ ...who, email: F.email, password: F.password, country: 'XX', schoolId: null });
+            await Backend.signUp({ ...who, email: F.email, password: F.password, country: 'XX', schoolId: null });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
             let paid = !NOPAY; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
@@ -3797,17 +3835,8 @@
     }
     draw();
   }
-  // "Continue with Google" (Supabase provider 'google'; Microsoft was dropped 14 Dec 2026); a provider not switched on says so instead of leaving the page
-  const OAUTH_LOGO = { google: '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>' };
-  function oauthRow(e) {
-    const btn = (p, id, t) => el('button', { class: 'btn oauthbtn', type: 'button', id, onclick: async ev => { const b = ev.currentTarget; e.textContent = ''; b.disabled = true;
-      const on = await Backend.oauthProviders().catch(() => ({}));
-      if (!on[p]) { b.disabled = false; e.textContent = `Logging in with ${p === 'azure' ? 'Microsoft' : 'Google'} is not open yet. Please use your e-mail for now.`; return; }
-      Backend.oauthStart(p); } }, el('span', { class: 'oauthlogo', html: OAUTH_LOGO[p] }), t);
-    return el('div', { class: 'oauthrow' }, btn('google', 'oauthGoogle', 'Continue with Google'), el('div', { class: 'oauthor' }, el('span', {}, 'or use your e-mail')));
-  }
   function viewSignin() {
-    const m = $main(); const e = errBox(); setTimeout(() => { UI.kicked = false; }, 0); /* the notice shows once */ if (UI.oauthErr) { e.textContent = `Logging in with Google did not finish: ${UI.oauthErr}`; UI.oauthErr = null; }
+    const m = $main(); const e = errBox(); setTimeout(() => { UI.kicked = false; }, 0); /* the notice shows once */
     const email = el('input', { type: 'text', inputmode: 'email', id: 'siEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' }), pw = el('input', { type: 'password', id: 'siPw', autocomplete: 'current-password' });
     const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
@@ -3817,7 +3846,7 @@
       el('p', { class: 'muted authlead' }, 'Use the email and password of your Camday account.'),
       el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
       UI.kicked ? el('div', { class: 'banner adv', id: 'deviceKick', role: 'alert' }, el('b', {}, 'Signed in on another device. '), 'Your account was just signed in on another device. Each account can be used on one device at a time. Your saved work is kept – log in again here to carry on, and the other device will be signed out.') : null,
-      oauthRow(e), el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
+      el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
       el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
       el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
   }
@@ -4040,8 +4069,6 @@
     document.body.classList.remove('menu-open', 'toc-open');
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
-    if (me && !st && !Core.S.org && !['marker', 'admin'].includes(me.profile && me.profile.role) && !/^(signup|terms|privacy|privacy-kids|cookies|help)$/.test(r)) {
-      if (!(UI.su && UI.su.oauth)) UI.su = { step: 1, oauth: true, name: me.user.name || '' }; location.replace('#signup'); return; }
     const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r);
     const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r);   // course pages are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
@@ -4049,7 +4076,7 @@
     if (!me && !st && (ACCOUNT[r] || needsLearner)) { if (freeTopic) { Core.startGuest(); st = Core.cur(); } else { location.replace('#signin'); return; } }  // a link into topic 3.1 starts a guest session
     if (!me && ACCOUNT[r]) { location.replace('#signin'); return; }
     if (me && !st && needsLearner) { location.replace('#home'); return; }
-    if (me && (r === 'signin' || r === 'signup') && !(r === 'signup' && !st && UI.su && UI.su.oauth)) { location.replace('#home'); return; }   // a provider account still finishing its sign-up stays on #signup
+    if (me && (r === 'signin' || r === 'signup')) { location.replace('#home'); return; }
     // one stage per learner: a student studies only the courses they bought
     const plainStudent = me && st && !isGuest() && !['marker', 'admin'].includes(me.profile.role) && !Core.S.tester;
     if (plainStudent && !Core.myCourses().length && Core.levelOf(Core.STAGE) !== Core.learnerStage()) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }   // free plan: the learner's own stage
@@ -4152,9 +4179,6 @@
     if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => Backend.aiMark({ unit: Core.UNIT, qid: q.id, text: String(text || '') });
     try {
       if (Backend.demo && location.search.includes('reset')) Backend.demo.reset();
-      // back from Google / Microsoft: keep the session (or the error) before anything reads the address
-      const back = Backend.oauthReturn ? await Backend.oauthReturn().catch(() => ({ error: 'sign_in' })) : null;
-      if (back && back.error) { UI.oauthErr = back.error; history.replaceState(null, '', '#signin'); }
       await Core.boot(); C = Core.C;
     } catch (e) { console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
     render().finally(() => Loading.hideSplash());
