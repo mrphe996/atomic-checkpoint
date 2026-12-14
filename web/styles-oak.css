@@ -2924,6 +2924,7 @@ body.exam-mode .tddock{display:none}
 .oauthbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--line,var(--l-CACACA,#CACACA));font-weight:700;color:var(--ink,var(--t-222222,#222222))}
 .oauthbtn:hover:not(:disabled){border-color:var(--ink,var(--l-222222,#222222))}.oauthlogo{display:inline-flex}
 .oauthor{display:flex;align-items:center;gap:10px;color:var(--muted,var(--t-575757,#575757));font-size:13px;margin-top:4px}.oauthor::before,.oauthor::after{content:'';flex:1;height:1.5px;background:var(--line,var(--b-CACACA,#CACACA))}
+.wiztotal{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--band,var(--b-F9F9F9,#F9F9F9));border-radius:6px;padding:12px 16px;margin-top:4px}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

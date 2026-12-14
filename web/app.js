@@ -421,7 +421,12 @@
       const keys = x => ((String(x.message).match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)/) || [])[1] || '').trim().split(' ').map(Number).filter(Boolean);
       if (mine.some(x => x.status === 'fixed' && keys(x).some(g => !Core.enrolled(g)))) { await Core.refreshEnrolments(); toast('Khoá học đã được mở! / Your course is open.'); confetti(); return; }
       const r = mine.find(x => x.status === 'open' && keys(x).some(g => !Core.enrolled(g))), mm = $main();   // a report whose courses SePay already opened is not waiting if (!r || !mm || location.hash !== '#home') return;
-      if (!mm.querySelector('#payWait')) mm.prepend(el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Khoá học sẽ tự mở khi tiền về (thường 1–2 phút). / We are checking your bank transfer.`));
+      const age = Date.now() - Date.parse(r.created_at), sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
+      if (age > 7 * 864e5) return;   // an old report with no money: say nothing any more
+      if (!mm.querySelector('#payWait')) mm.prepend(age < 30 * 60e3
+        ? el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Khoá học sẽ tự mở khi tiền về (thường 1–2 phút). / We are checking your bank transfer.`)
+        : el('div', { class: 'banner adv', id: 'payWait', 'data-missing': '', role: 'status' }, el('b', {}, 'Camday chưa nhận được thanh toán của bạn. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}, nhưng tiền chưa về. Nếu chưa chuyển, hãy thanh toán lại; nếu đã chuyển, gửi ảnh biên lai cho `,
+            el('a', { href: `mailto:${sup}` }, sup), '. ', el('a', { class: 'btn small primary', href: '#plans' }, 'Thanh toán lại')));
       setTimeout(() => { if (document.getElementById('payWait')) payCheck(); }, 60000); }).catch(() => { }); };
     payCheck();
     // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
@@ -2239,9 +2244,16 @@
     } else if (step === 2) {
       const opts = (todo.length >= 2 ? [[todo, 'trophy', `Whole Stage ${lv}`, todo.map(SUBJ_NAME).join(', ')]] : [])
         .concat(todo.map(k => [[k], k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope', `${SUBJ_NAME(k)} · Stage ${lv}`, '']));
-      const same = a => W.keys && a.length === W.keys.length && a.every(k => W.keys.includes(k));
+      // one subject, two (tap each) or the whole stage; the whole stage card is on when every subject is picked
+      const all = todo.length >= 2 && W.keys && W.keys.length === todo.length, has = k => !!(W.keys && W.keys.includes(k));
+      const tap = keys => { if (keys.length > 1) W.keys = all ? null : todo.slice(); else { const k = keys[0], cur = (W.keys || []).filter(x => x !== k); W.keys = has(k) ? cur : todo.filter(x => cur.includes(x) || x === k); }
+        if (W.keys && !W.keys.length) W.keys = null; render(); };
+      const n = W.keys ? W.keys.length : 0;
       sec.append(el('h2', {}, 'Choose your subjects'), el('p', { class: 'muted' }, el('b', {}, TERM_NAME[TERM()]), ' ', el('span', {}, '– one payment, no automatic renewal.')),
-        el('div', { class: 'wizgrid' }, ...opts.map(([keys, ic, t, note]) => pickCard('wizsub', { 'data-pick': keys.join(' '), onclick: () => { W.keys = keys; render(); } }, same(keys), ic, t, planPrice(keys.length, TERM()) + (BANK() ? ' + VAT' : ''), note))),
+        el('p', { class: 'muted' }, 'Tap one subject, two subjects, or the whole stage.'),
+        el('div', { class: 'wizgrid' }, ...opts.map(([keys, ic, t, note]) => pickCard('wizsub', { 'data-pick': keys.join(' '), onclick: () => tap(keys) }, keys.length > 1 ? all : has(keys[0]), ic, t,
+          planPrice(keys.length > 1 ? keys.length : 1, TERM()) + (BANK() ? ' + VAT' : ''), note))),
+        n ? el('div', { class: 'ordrow wiztotal', id: 'wizTotal' }, el('span', {}, el('b', {}, n === todo.length && n > 1 ? `Whole Stage ${lv}` : W.keys.map(SUBJ_NAME).join(' + '))), el('b', {}, planPrice(n, TERM()) + (BANK() ? ' + VAT' : ''))) : null,
         nav(!!W.keys, () => to(3)));
     } else if (step === 3) {
       const usd = TERM() === '12m' ? money(Math.round(priceNum(priceFor(W.keys.length)) * termMul('12m')), PRICE) : priceFor(W.keys.length);
