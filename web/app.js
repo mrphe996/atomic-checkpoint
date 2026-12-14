@@ -2260,7 +2260,7 @@
       el('div', { class: 'wbhero' }, el('div', { class: 'wbglow' }, artIcon('celebrate', 120)), el('span', { class: 'wbbadge' }, artIcon('unlock', 22), 'Khoá học đã mở')),
       el('p', { class: 'wbkick' }, 'Camday đã nhận thanh toán của bạn. Chào mừng bạn vào lớp!'),
       el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, artIcon(subjArt(k), 24), vn(k)))),
-      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Gói học', t === '12m' ? '1 năm · có Tutor' : '6 tháng'), fact('calendar', 'Dùng đến', end.toLocaleDateString('vi-VN'))),
+      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Gói học', t === '12m' ? '1 năm · có Camday Bot AI hỗ trợ' : '6 tháng'), fact('calendar', 'Dùng đến', end.toLocaleDateString('vi-VN'))),
       el('p', { class: 'wbsub' }, 'Bắt đầu thế nào'),
       el('ol', { class: 'wbsteps' }, step(1, 'play', 'Xem video bài đầu tiên', 'Video tự dừng lại để hỏi bạn.'), step(2, 'pencil', 'Luyện tập từng chủ đề', 'Có gợi ý khi bí, câu * Nâng cao khi sẵn sàng.'),
         step(3, 'check', 'Làm bài kiểm tra Unit', 'Đạt 70% là sẵn sàng cho unit tiếp theo.')),
