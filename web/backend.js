@@ -370,7 +370,7 @@
               .sort((x, y) => (y.profile.created_at || '').localeCompare(x.profile.created_at || ''));
             return rows.slice(offset, offset + limit).map(a => ({ id: a.id, email: a.email, role: a.profile.role, display_name: a.profile.display_name, country: a.profile.country, disabled: !!a.profile.disabled, created_at: a.profile.created_at, last_sign_in_at: null, learners: a.learners.length, total: rows.length })); },
           async learners(q = '') { guard(); q = String(q || '').toLowerCase();
-            return allLearners().filter(({ acc, l }) => !q || acc.email.includes(q) || l.nickname.toLowerCase().includes(q)).map(({ acc, l }) => ({ id: l.id, nickname: l.nickname, stage: l.stage, created_at: l.created_at || null, last_active_at: (D.active || {})[l.id] || null, account_id: acc.id, email: acc.email,
+            return allLearners().filter(({ acc, l }) => !q || acc.email.includes(q) || l.nickname.toLowerCase().includes(q)).map(({ acc, l }) => ({ id: l.id, nickname: l.nickname, stage: l.stage, created_at: l.created_at || null, last_active_at: (D.active || {})[l.id] || null, account_id: acc.id, email: acc.email, device: (D.dev || {})[acc.email] ? { agent: navigator.userAgent, at: (D.active || {})[l.id] || new Date().toISOString() } : null,
               tester: !!(A().testers || {})[l.id], enrolments: ((D.enrol || {})[l.id] || []).map(e => e.stage), results: Object.keys(D.results[l.id] || {}).filter(k => !k.includes(':')),
               pending: allAttempts().filter(x => x.lid === l.id && x.at.status === 'pending').length, progress: progOf(l.id) })); },
           async user(id) { guard(); const a = Object.values(D.accounts).find(x => x.id === id); if (!a) throw err('not_found');

@@ -72,6 +72,11 @@
       ];
     }
 
+    // "iPhone · Safari" from a browser's user-agent text (the newest sign-in of the account; one device at a time for learners)
+    const deviceName = ua => { ua = String(ua || ''); if (!ua) return '—';
+      const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android phone' : 'Android tablet') : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'Other';
+      const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+      return br ? `${os} · ${br}` : os; };
     /* ---------- learners: every learner's progress at a glance ---------- */
     async function learners() {
       const q = el('input', { type: 'search', class: 'adsearch', placeholder: 'Search nickname or email', value: A.learnQ || '', id: 'adLearnQ' }); const out = el('div', {});
@@ -79,11 +84,11 @@
         A.learnQ = q.value.trim(); const rows = await B().learners(A.learnQ); out.innerHTML = '';
         const stats = await Promise.all(rows.map(l => Promise.all(l.enrolments.map(g => courseStats(g, l.progress, l.results)))));
         out.append(el('p', { class: 'muted' }, `${rows.length} learner(s) · practice and Unit Tests both at 70% open the next stage`),
-          table(['Learner', 'Stage', 'Courses: practice · Unit Tests', 'Last active', 'To mark', ''], rows.map((l, i) => el('tr', {},
+          table(['Learner', 'Stage', 'Courses: practice · Unit Tests', 'Last active', 'Last device', 'To mark', ''], rows.map((l, i) => el('tr', {},
             el('td', {}, l.nickname + ' ', l.tester ? tag('tester', 'd-H') : null, el('br'), el('small', { class: 'muted' }, l.email || '')),
             el('td', {}, String(l.stage || '—')),
             el('td', {}, stats[i].length ? el('div', { class: 'adcourses' }, ...stats[i].map(c => el('div', {}, el('b', {}, short(c.g) + ' '), bar(c.practice), el('small', {}, ` ${c.qd}/${c.qs} questions · tests ${c.passed}/${c.units}`), c.ready ? tag('ready for next stage', 'd-M') : null))) : el('small', { class: 'muted' }, 'no course')),
-            el('td', {}, day(l.last_active_at)), el('td', {}, l.pending ? tag(String(l.pending), 'd-H') : '—'),
+            el('td', {}, day(l.last_active_at)), el('td', { class: 'addevice' }, l.device ? [deviceName(l.device.agent), el('br'), el('small', { class: 'muted' }, day(l.device.at))] : '—'), el('td', {}, l.pending ? tag(String(l.pending), 'd-H') : '—'),
             el('td', {}, el('button', { class: 'btn small', type: 'button', onclick: () => { A.tab = 'users'; A.userQ = l.email || ''; A.userId = l.account_id; render(); } }, 'Open')))), 'notex'));
       };
       q.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
