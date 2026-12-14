@@ -1,6 +1,7 @@
 # Interface sentences with numbers or names in them. In the English key every {} stands for a part that is copied as it is
 # (a number, a unit title, an e-mail); the translation puts {} in the same order, or {0} {1}… to reorder. (English, vi, ar, hi, zh)
 PATTERNS = [
+    ("Congratulations, {t}!", "Chúc mừng {}!", "مبروك يا {}!", "बधाई हो, {}!", "恭喜你，{}！"),
     ("Save {}%", "Tiết kiệm {}%", "وفّر {}%", "{}% बचाएँ", "节省 {}%"),
     ("Science · Stage {}", "Khoa học · Stage {}", "العلوم · المرحلة {}", "विज्ञान · स्टेज {}", "科学 · {}年级"),
     ("Mathematics · Stage {}", "Toán · Stage {}", "الرياضيات · المرحلة {}", "गणित · स्टेज {}", "数学 · {}年级"),

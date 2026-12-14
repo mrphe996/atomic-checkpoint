@@ -6,7 +6,7 @@ import './test-rules.js';
 export const G = globalThis.GradeCore;
 export const Rules = globalThis.TestRules;
 export const env = (k, d) => { const v = Deno.env.get(k); return v != null && v !== '' ? v : d; };
-export const billingOn = () => env('BILLING', env('PADDLE_API_KEY') ? 'paddle' : 'off') === 'paddle';
+export const billingOn = () => env('BILLING', 'off') !== 'off';   // paywall on: courses are bought (Dodo card or bank transfer)
 const UNIT_RE = /^(stage([1-9]|1[1-9]|2[1-9])-(unit\d{2}|final|cp)|ch-[a-z]+)$/;   // Science 1–9, Maths 11–19, ESL 21–29 (Stages 1–9), Maths Challenge
 // answer keys are not in this shared (public) file: the deployed function passes them in with setUnits()
 let UNITS = {};
