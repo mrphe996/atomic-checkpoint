@@ -2,6 +2,8 @@
 //   POST …/dodo/checkout  signed-in account: { learner, stages: [course keys], term } → { url } of Dodo's hosted checkout
 //   POST …/dodo/webhook   Dodo, signed (Standard Webhooks): on payment.succeeded the payment is read back from Dodo, the product
 //                         must be the one for that number of courses and plan, then public.card_grant opens the courses once.
+//                         On refund.succeeded / dispute.lost / dispute.accepted the payment is read back too, and public.card_revoke closes
+//                         the courses if the money went back in full (a partial refund is only noted).
 // Secrets: DODO_API_KEY, DODO_WEBHOOK_SECRET (whsec_…); DODO_ENV (test | live, default test); DODO_PRODUCTS = {"6m":[1 course, 2, 3],"12m":[…]} (required for live).
 const STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29];
 const SITE = /^(https:\/\/(camday\.academy|atomic-checkpoint-[a-z0-9-]+-mrphe996s-projects\.vercel\.app)|http:\/\/localhost:\d+)$/;
@@ -73,7 +75,8 @@ export async function webhook(h, raw, env, f = fetch, now = Date.now()) {
   if (!env('DODO_WEBHOOK_SECRET') || !env('DODO_API_KEY')) return [503, { error: 'not configured' }];
   if (!await verify(env('DODO_WEBHOOK_SECRET'), h['webhook-id'], h['webhook-timestamp'], h['webhook-signature'], raw, now)) return [401, { error: 'signature' }];
   let ev; try { ev = JSON.parse(raw); } catch (e) { return [400, { error: 'json' }]; }
-  if (ev.type !== 'payment.succeeded') return [200, { ignored: ev.type || 'no type' }];
+  const back = REVOKE.includes(ev.type);
+  if (ev.type !== 'payment.succeeded' && !back) return [200, { ignored: ev.type || 'no type' }];
   const id = ev.data && ev.data.payment_id;
   if (!id) return [200, { ignored: 'no payment_id' }];
   // only what Dodo holds counts: read the payment back
@@ -81,15 +84,24 @@ export async function webhook(h, raw, env, f = fetch, now = Date.now()) {
   if (pr.status === 404) return [200, { ignored: 'unknown payment' }];   // e.g. the dashboard's sample event: retrying never helps
   if (!pr.ok) return [502, { error: `dodo ${pr.status}` }];   // Dodo retries the webhook
   const p = await pr.json(), md = p.metadata || {};
+  if (back) {
+    const refunds = (p.refunds || []).filter(x => x.status === 'succeeded'), sum = refunds.reduce((t, x) => t + (Number(x.amount) || 0), 0);
+    const full = refunds.some(x => x.is_partial === false) || (p.total_amount > 0 && sum >= p.total_amount)
+      || (p.disputes || []).some(d => ['dispute_lost', 'dispute_accepted'].includes(d.dispute_status));
+    return rpc(env, f, 'card_revoke', { p_txn: String(id), p_full: full, p_note: `${ev.type}${sum ? ' ' + fmt(sum, p.currency) : ''}` });
+  }
   if (p.status !== 'succeeded') return [200, { ignored: `status ${p.status}` }];
   const stages = String(md.stages || '').split(',').filter(Boolean).map(Number), term = md.term === '12m' ? '12m' : '6m';
   const product = productFor(env, stages.length, term), bought = (p.product_cart || []).map(x => x.product_id);
   const ok = !checkCourses(stages, term) && !!product && bought.length === 1 && bought[0] === product && UUID.test(String(md.learner_id || ''));
   const cents = Number.isInteger(p.total_amount) ? p.total_amount : 0, money = fmt(cents, p.currency);
+  return rpc(env, f, 'card_grant', { p_txn: String(id), p_learner: UUID.test(String(md.learner_id || '')) ? md.learner_id : null, p_stages: stages, p_term: term, p_cents: cents, p_amount: money, p_ok: ok,
+      p_note: `${money} · ${bought.join(',')} · ${md.stages || '-'} ${term}${ok ? '' : ' · product or courses do not match'}` });
+}
+const REVOKE = ['refund.succeeded', 'dispute.lost', 'dispute.accepted'];
+async function rpc(env, f, fn, args) {
   const svc = env('SUPABASE_SERVICE_ROLE_KEY');
-  const r = await f(`${env('SUPABASE_URL')}/rest/v1/rpc/card_grant`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_txn: String(id), p_learner: UUID.test(String(md.learner_id || '')) ? md.learner_id : null, p_stages: stages, p_term: term, p_cents: cents, p_amount: money, p_ok: ok,
-      p_note: `${money} · ${bought.join(',')} · ${md.stages || '-'} ${term}${ok ? '' : ' · product or courses do not match'}` }) });
+  const r = await f(`${env('SUPABASE_URL')}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
   if (!r.ok) return [500, { error: `db ${r.status}` }];
   return [200, { result: await r.json() }];
 }
