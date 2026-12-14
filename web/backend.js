@@ -12,6 +12,9 @@
   // school students type the login on their slip (an.nguyen@school); their account e-mail is an.nguyen@school.students.camday.academy
   const STUDENTS = 'students.camday.academy';
   const loginEmail = e => { e = String(e || '').trim().toLowerCase(); return /^[a-z0-9._-]+@[a-z0-9]{3,20}$/.test(e) ? `${e}.${STUDENTS}` : e; };
+  // a card checkout on its way: kept across the trip to Dodo's checkout page so the app can greet the learner when the courses open
+  const cardPending = v => { try { if (v === undefined) { const x = JSON.parse(localStorage.getItem('camday.cardPending') || 'null'); return x && Date.now() - x.at < 36e5 ? x : null; }
+    if (v) localStorage.setItem('camday.cardPending', JSON.stringify(v)); else localStorage.removeItem('camday.cardPending'); } catch (e) { return null; } };
   const demoDevice = () => { try { let d = sessionStorage.getItem('camday.device'); if (!d) { d = uuid(); sessionStorage.setItem('camday.device', d); } return d; } catch (e) { return 'one'; } };
   const unitPack = {};
   async function loadPublic(unit) { if (!unitPack[unit]) unitPack[unit] = await (await fetch(`content/${unit}.json`)).json(); return unitPack[unit]; }
@@ -112,7 +115,7 @@
       async orgRequests() { guard(); return O().reqs.slice(); },
       async orgRequestDone(id) { guard(); const r = O().reqs.find(x => x.id === id); if (r) r.status = 'done'; save(); }
     });
-    return {
+    return { cardPending,
       mode: 'demo', label: 'Preview – data stays in this browser',
       org: ORG,
       async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email, name: a.name || '' }, profile: a.profile } : null; },
@@ -170,6 +173,9 @@
         let n = 0; ((D.enrol || {})[lid] || []).forEach(e => { if (e.status === 'active' && e.method !== 'admin') { e.status = 'expired'; e.expired_at = new Date().toISOString(); n++; } });
         if (n) { note(need(), lid, 'billing', 'Your courses have expired', 'You did not study for a year, so your courses were closed. Buy a course again to continue.'); save(); } return n; },
       devIdle(lid, days) { (D.active = D.active || {})[lid] = new Date(Date.now() - days * 864e5).toISOString(); save(); },   // preview only: pretend the learner last studied `days` ago
+      async buyCourses(lid, stages, amount, term) { if (CFG.cardPay !== 'dodo') { for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok'; }
+        cardPending({ lid, stages, term: term === '12m' ? '12m' : '6m', at: Date.now() }); for (const k of stages) await this.enrol(lid, k, amount, term);
+        location.assign(location.pathname + '?card=back'); return new Promise(() => { }); },   // preview stand-in for Dodo's checkout and webhook
       async enrol(lid, stage, amount, term) { const lr = mine(lid); const T = term === '12m' ? '12m' : '6m', end = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d.toISOString(); }; D.enrol = D.enrol || {}; const l = (D.enrol[lid] = D.enrol[lid] || []);
         // one stage per learner (same rule as enrol_stage): another level only after 70 % of the current level's Unit Tests are passed
         const lv = stage % 10, cur = lr.stage || 7, own = l.filter(e => e.status === 'active');
@@ -451,7 +457,7 @@
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;   // 207: some logins made, j.error names the stop
     }
     let profileCache = null;
-    return {
+    return { cardPending,
       mode: 'live', label: '',
       org: {
         me: () => rpc('org_me'),
@@ -498,6 +504,13 @@
       // one-time purchase. BILLING=paddle: the server checks the order (prepare_checkout), Paddle takes the payment, the webhook opens the courses.
       // Otherwise (test server): the test checkout, no money taken.
       async buyCourses(lid, stages, amount, term) {
+        if (CFG.cardPay === 'dodo') {   // international card: Dodo's hosted checkout; the dodo webhook opens the courses, the app watches for them on the way back (?card=back)
+          const r = await fetch(`${URL_}/functions/v1/dodo/checkout`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ learner: lid, stages, term: term === '12m' ? '12m' : '6m' }) }).catch(() => null);
+          const j = r ? await r.json().catch(() => ({})) : {};
+          if (!r || !r.ok || !j.url) throw err(j.error || 'payments_unavailable');
+          cardPending({ lid, stages, term: term === '12m' ? '12m' : '6m', at: Date.now() }); location.assign(j.url); return new Promise(() => { });   // the page leaves for the checkout
+        }
         if ((CFG.billing || 'off') !== 'paddle') { for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok'; }   // shortcut: Paddle checkout still sells the 6-month prices only; add 1-year price ids before turning Paddle on
         const P = CFG.paddle || {}; const price = { 1: P.prices && P.prices.course, 2: P.prices && P.prices.pair, 3: P.prices && P.prices.bundle }[stages.length];
         if (!P.token || !price) throw err('payments_closed');

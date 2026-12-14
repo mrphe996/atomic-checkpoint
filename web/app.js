@@ -1818,7 +1818,8 @@
   const PRICE = (window.ATOMIC_CONFIG || {}).stagePrice || 'US$49';
   const PAID = ((window.ATOMIC_CONFIG || {}).billing || 'off') === 'paddle';   // real Paddle checkout (one-time prices)
   // no Paddle and real families (production): there is no test checkout (the server refuses it); families pay by bank transfer and an admin opens the course
-  const NOPAY = !PAID && (window.ATOMIC_CONFIG || {}).env === 'production';
+  const CARD = (window.ATOMIC_CONFIG || {}).cardPay === 'dodo';   // international card through Dodo Payments (hosted checkout, every plan)
+  const NOPAY = !PAID && !CARD && (window.ATOMIC_CONFIG || {}).env === 'production';
   const buyErr = x => ({ payments_closed: 'Payments are not open yet.', checkout_closed: 'The payment window was closed – nothing was charged.', payment_pending: 'Payment received – your course opens in a minute. Reload the page if it does not.',
     stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
   const crumbs = (...tail) => el('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '#home' }, 'Dashboard'), ' › ', el('a', { href: '#level' }, Core.levelName(Core.STAGE)), ...tail.flatMap(t => [' › ', t]));
@@ -2228,8 +2229,8 @@
     const W = UI.wiz = UI.wiz || { keys: null, pay: null };
     if (UI.vqrKeys) { W.keys = UI.vqrKeys.filter(k => todo.includes(k)); W.pay = 'vn'; UI.vqrKeys = null; if (W.keys.length) { location.replace('#plans-4'); return; } }   // straight from sign-up: pay for what was just chosen
     if (W.keys && !W.keys.every(k => todo.includes(k))) W.keys = null;
-    const TESTPAY = !PAID && !NOPAY;   // test server: "card" is the test checkout
-    const intlOk = () => TESTPAY || (PAID && TERM() === '6m');   // shortcut: Paddle sells the 6-month prices only, add 1-year Paddle prices to open it for 1 year
+    const TESTPAY = !PAID && !CARD && !NOPAY;   // test server without a card checkout: "card" is the test checkout
+    const intlOk = () => TESTPAY || CARD || (PAID && TERM() === '6m');   // shortcut: Paddle sells the 6-month prices only, add 1-year Paddle prices to open it for 1 year
     let step = UI.wizStep || 1; if (step > 1 && !W.keys) step = 2; if (step > 3 && !(W.pay === 'vn' ? BANK() : W.pay === 'intl' && intlOk())) step = 3;
     if (step !== (UI.wizStep || 1)) { location.replace('#plans-' + step); return; }
     const to = n => { location.hash = 'plans-' + n; };
@@ -2260,8 +2261,8 @@
       sec.append(el('h2', {}, 'How would you like to pay?'),
         el('div', { class: 'wizgrid' },
           pickCard('wizpay', { 'data-pay': 'vn', onclick: () => { W.pay = 'vn'; render(); } }, W.pay === 'vn', 'museum', 'Vietnamese bank transfer', BANK() ? vnd(vndTerm(W.keys.length, TERM())) + ' + VAT' : '', 'VND · scan the VietQR code · your course opens by itself', !BANK()),
-          pickCard('wizpay', { 'data-pay': 'intl', onclick: () => { W.pay = 'intl'; render(); } }, W.pay === 'intl', 'card', TESTPAY ? 'Card (test)' : 'International card or PayPal', intlOk() ? usd : 'Coming soon',
-            TESTPAY ? 'Test server – no money is taken' : PAID ? (intlOk() ? 'USD · Visa, Mastercard, PayPal, Apple Pay' : 'The 1-year plan is paid by bank transfer for now') : 'USD · Visa, Mastercard, PayPal – opening soon', !intlOk())),
+          pickCard('wizpay', { 'data-pay': 'intl', onclick: () => { W.pay = 'intl'; render(); } }, W.pay === 'intl', 'card', TESTPAY ? 'Card (test)' : CARD ? 'International card' : 'International card or PayPal', intlOk() ? usd : 'Coming soon',
+            TESTPAY ? 'Test server – no money is taken' : CARD ? 'USD · Visa, Mastercard and more · your course opens by itself' : PAID ? (intlOk() ? 'USD · Visa, Mastercard, PayPal, Apple Pay' : 'The 1-year plan is paid by bank transfer for now') : 'USD · Visa, Mastercard, PayPal – opening soon', !intlOk())),
         nav((W.pay === 'vn' && BANK()) || (W.pay === 'intl' && intlOk()), () => to(4)));
     } else if (W.pay === 'vn') {
       sec.append(nav(false, null)); m.append(vietqrCard(W.keys, TERM()));
@@ -2270,7 +2271,7 @@
       const btn = el('button', { class: 'btn gold big', type: 'button', id: 'wizPay', onclick: async () => { e.textContent = ''; btn.disabled = true; btn.classList.add('busy');
         try { await Core.buy(W.keys, `${price} · ${TERM_NAME[TERM()]}`, TERM()); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); UI.wiz = null; confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
         catch (x) { btn.disabled = false; btn.classList.remove('busy'); e.textContent = buyErr(x); } } }, TESTPAY ? `Pay ${price} (test)` : `Pay ${price}`);
-      sec.append(el('h2', {}, 'Payment'), planSummary(W.keys, TERM()), TESTPAY ? el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.') : null, e, btn, nav(false, null));
+      sec.append(el('h2', {}, 'Payment'), planSummary(W.keys, TERM()), CARD ? el('p', { class: 'muted', id: 'cardNote' }, 'You pay on the secure page of Dodo Payments, then come back here. Your course opens as soon as the payment goes through.') : null, TESTPAY ? el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.') : null, e, btn, nav(false, null));
     }
   }
   // VietQR bank transfer: the QR carries the amount and a transfer note naming the learner and courses; "I have paid" files a billing report, and an admin enrols the learner (Admin › Learners)
@@ -4181,7 +4182,19 @@
       if (Backend.demo && location.search.includes('reset')) Backend.demo.reset();
       await Core.boot(); C = Core.C;
     } catch (e) { console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
-    render().finally(() => Loading.hideSplash());
+    render().finally(() => { Loading.hideSplash(); cardReturn(); });
+  }
+  // back from Dodo's card checkout (?card=back): wait for the webhook to open the courses, then greet; a cancelled payment says so
+  async function cardReturn() {
+    const p = Backend.cardPending && Backend.cardPending(), q = new URLSearchParams(location.search);
+    if (q.has('card') || q.has('status')) history.replaceState(null, '', location.pathname + location.hash);
+    if (!p || !st || st.id !== p.lid) return;
+    if (q.get('status') && q.get('status') !== 'succeeded') { Backend.cardPending(null); toast('The payment was not completed – nothing was charged.'); return; }
+    if (q.has('card')) toast('Payment received – opening your course…');
+    for (let i = 0; i < 120 && st && st.id === p.lid; i++) {   // 5 s × 120 = 10 min
+      const rows = await Backend.enrolments(p.lid).catch(() => null);
+      if (rows && p.stages.every(k => rows.some(r => String(r.stage) === String(k) && (r.status || 'active') === 'active'))) { Backend.cardPending(null); return welcomePaid(p.stages, p.term, rows); }
+      await new Promise(r => setTimeout(r, 5000)); }
   }
   // one device at a time (learner accounts): a log-in elsewhere removes this device's session; notice it within ~20 s, on coming back to the tab,
   // and before a Unit Test starts or is sent, then sign out with a message. The server also refuses the old session (see claim_device).

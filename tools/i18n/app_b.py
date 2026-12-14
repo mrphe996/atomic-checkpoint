@@ -382,3 +382,11 @@ ROWS += [
     ("Could not save. Please try again.", "Chưa lưu được. Vui lòng thử lại.", "تعذّر الحفظ. يرجى المحاولة مرة أخرى.", "सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।", "保存失败，请重试。"),
     ("Certificates", "Chứng chỉ", "الشهادات", "प्रमाणपत्र", "证书"),
 ]
+# international card through Dodo Payments (15 Dec 2026)
+ROWS += [
+    ("International card", "Thẻ quốc tế", "بطاقة دولية", "अंतरराष्ट्रीय कार्ड", "国际银行卡"),
+    ("USD · Visa, Mastercard and more · your course opens by itself", "USD · Visa, Mastercard và các thẻ khác · khoá học tự mở", "دولار أمريكي · Visa وMastercard وغيرها · تُفتح دورتك تلقائيًا", "USD · Visa, Mastercard और अन्य · आपका कोर्स अपने आप खुल जाता है", "美元 · Visa、Mastercard 等 · 课程自动开通"),
+    ("You pay on the secure page of Dodo Payments, then come back here. Your course opens as soon as the payment goes through.", "Bạn thanh toán trên trang bảo mật của Dodo Payments rồi quay lại đây. Khoá học mở ngay khi thanh toán thành công.", "تدفع على صفحة Dodo Payments الآمنة ثم تعود إلى هنا. تُفتح دورتك فور نجاح الدفع.", "आप Dodo Payments के सुरक्षित पेज पर भुगतान करते हैं, फिर यहाँ लौट आते हैं। भुगतान होते ही आपका कोर्स खुल जाता है।", "你将在 Dodo Payments 的安全页面付款，然后回到这里。付款成功后课程立即开通。"),
+    ("The payment was not completed – nothing was charged.", "Thanh toán chưa hoàn tất – bạn chưa bị trừ tiền.", "لم يكتمل الدفع – لم يُخصم أي مبلغ.", "भुगतान पूरा नहीं हुआ – कोई पैसा नहीं कटा।", "付款未完成，未扣任何费用。"),
+    ("Payment received – opening your course…", "Đã nhận thanh toán – đang mở khoá học…", "تم استلام الدفع – جارٍ فتح دورتك…", "भुगतान मिल गया – आपका कोर्स खुल रहा है…", "已收到付款，正在开通课程…"),
+]
