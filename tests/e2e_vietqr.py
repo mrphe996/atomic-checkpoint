@@ -45,6 +45,13 @@ with sync_playwright() as p:
     pg.click('.modal .btn.primary'); pg.wait_for_timeout(1200)
     en = pg.evaluate("Backend.enrolments(Core.cur().id).then(l => l.map(e => e.stage + ':' + e.term))")
     ok(sorted(en) == ['17:6m', '7:12m'], f'V15 Confirming opens Science for 1 year; the earlier 6-month course keeps its plan ({en})')
+    # SePay confirms on the server: the open payment card notices the course is open, celebrates and leads into it
+    pg.evaluate("Backend.demo.setRole('student'); Core.S.me.profile.role = 'student'; location.hash='checkout-27'"); pg.wait_for_selector('#vietqr'); pg.wait_for_timeout(1500)
+    pg.evaluate("Backend.enrol(Core.cur().id, 27, 1250000, '6m')")
+    pg.wait_for_selector('#paidWelcome', timeout=15000)
+    ok('Tiếng Anh Stage 7' in pg.inner_text('#paidWelcome') and 'Chúc mừng' in pg.inner_text('.modal'), 'V16 Money arrives while the card is open: a greeting names the course')
+    pg.click('.modal .btn.primary'); pg.wait_for_timeout(1200)
+    ok(pg.evaluate("location.hash") == '#stage-27' and pg.evaluate("Core.enrolled(27)"), 'V17 "Vào khoá học" opens the new course')
     ok(not errs, 'V5 No page errors ' + ' | '.join(errs[:3]))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); sys.exit(1 if fails else 0)

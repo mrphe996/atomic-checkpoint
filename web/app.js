@@ -2215,14 +2215,30 @@
       el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 260 }),
       el('p', { class: 'paysub' }, 'Quét mã bằng ứng dụng ngân hàng – số tiền và nội dung đã điền sẵn. Hoặc chuyển đến ', el('b', {}, `${VQR.bank} ${VQR.account}`), VQR.name ? ' (' : '', VQR.name ? el('b', {}, VQR.name) : '', VQR.name ? ')' : '',
         ' với nội dung ', el('b', { id: 'vqrNote' }, note), '.'),
-      el('p', { class: 'paysub' }, 'Sau khi chuyển khoản, bấm nút bên dưới. Camday mở khoá học trong vòng ', el('b', {}, '24 giờ'), ' (thường vài giờ) và báo cho bạn.'), e,
+      el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút) – giữ trang này mở, Camday sẽ đưa bạn vào khoá học.'), e,
       el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
-        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); ok.textContent = 'Đã nhận. Camday sẽ kiểm tra tiền về và mở khoá học.'; }
+        try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); ok.textContent = 'Đã nhận. Đang chờ tiền về – trang sẽ tự chuyển vào khoá học khi khoá học mở.'; }
         catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok));
+    // SePay confirms the transfer on the server: watch this learner's courses while the card is on screen, then celebrate and open the course
+    const sig = rows => keys.map(k => { const r = (rows || []).find(x => String(x.stage) === String(k)); return r ? `${r.status}|${r.expires_at || ''}` : '-'; });
+    const paidNow = (before, rows) => { const now = sig(rows); return keys.every((k, i) => now[i] !== before[i] && now[i].startsWith('active')); };
+    (async () => { const lid = st.id; let before = null;
+      for (let i = 0; i < 360 && (i === 0 || card.isConnected) && st && st.id === lid; i++) {   // 5 s × 360 = 30 min
+        const rows = await Backend.enrolments(lid).catch(() => null);
+        if (rows) { if (!before) before = sig(rows); else if (paidNow(before, rows)) return welcomePaid(keys, t, rows); }
+        await new Promise(r => setTimeout(r, 5000)); } })();
     // already reported and waiting for the admin: say so instead of asking again
     Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;
       const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; }).catch(() => { });
     return card;
+  }
+  // the payment card is Vietnamese only (Vietnamese bank transfer), so this greeting is too
+  async function welcomePaid(keys, t, rows) {
+    await Core.refreshEnrolments().catch(() => { }); confetti();
+    const vn = k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học') + ' Stage ' + Core.levelOf(k);
+    const r = (rows || []).find(x => String(x.stage) === String(keys[0])), end = r && r.expires_at ? new Date(r.expires_at) : planEnd(t);
+    modal('Chúc mừng! Thanh toán đã nhận', el('div', { id: 'paidWelcome', 'data-notr': '' }, el('p', {}, 'Khoá học ', el('b', {}, keys.map(vn).join(', ')), ` đã mở – gói ${t === '12m' ? '1 năm có Tutor' : '6 tháng'}, dùng đến `, el('b', {}, end.toLocaleDateString('vi-VN')), '.'),
+      el('p', { class: 'muted' }, 'Camday đã gửi e-mail xác nhận cho bạn.')), [{ t: 'Vào khoá học', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
   }
   async function viewCheckout(g) {
     const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; }
