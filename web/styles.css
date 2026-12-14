@@ -2921,3 +2921,4 @@ body.exam-mode .tddock{display:none}
 .oauthbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;border:2px solid var(--line,#D3E0F4);font-weight:700;color:var(--ink,#1C2A3A)}
 .oauthbtn:hover:not(:disabled){border-color:var(--ink,#1C2A3A)}.oauthlogo{display:inline-flex}
 .oauthor{display:flex;align-items:center;gap:10px;color:var(--muted,#556377);font-size:13px;margin-top:4px}.oauthor::before,.oauthor::after{content:'';flex:1;height:1.5px;background:var(--line,#D3E0F4)}
+.mslogo{display:grid;grid-template-columns:9px 9px;gap:2px}.mslogo i{width:9px;height:9px;display:block}
