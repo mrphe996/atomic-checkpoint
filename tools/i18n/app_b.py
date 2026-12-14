@@ -317,3 +317,33 @@ ROWS += [
     ("the explorer", "nhà thám hiểm", "المستكشف", "खोजी", "探险家"),
 ]
 ROWS += [("Challenge", "Thử thách", "التحدي", "चुनौती", "挑战")]
+
+# plans page in steps (14 Dec 2026)
+ROWS += [
+    ("Plan", "Gói học", "الخطة", "प्लान", "方案"),
+    ("Payment method", "Cách thanh toán", "طريقة الدفع", "भुगतान का तरीका", "付款方式"),
+    ("Payment", "Thanh toán", "الدفع", "भुगतान", "付款"),
+    ("Choose your subjects", "Chọn môn học", "اختر المواد", "अपने विषय चुनें", "选择学科"),
+    ("How would you like to pay?", "Bạn muốn thanh toán bằng cách nào?", "كيف تريد الدفع؟", "आप कैसे भुगतान करना चाहेंगे?", "您想如何付款？"),
+    ("← Back", "← Quay lại", "→ رجوع", "← वापस", "← 返回"),
+    ("Next →", "Tiếp theo →", "التالي ←", "आगे →", "下一步 →"),
+    ("– one payment, no automatic renewal.", "– trả một lần, không tự động gia hạn.", "– دفعة واحدة، بلا تجديد تلقائي.", "– एक बार भुगतान, अपने-आप नवीनीकरण नहीं।", "– 一次付清，不自动续费。"),
+    ("Vietnamese bank transfer", "Chuyển khoản ngân hàng Việt Nam", "تحويل بنكي فيتنامي", "वियतनामी बैंक ट्रांसफ़र", "越南银行转账"),
+    ("VND · scan the VietQR code · your course opens by itself", "VND · quét mã VietQR · khoá học tự mở", "VND · امسح رمز VietQR · يُفتح المقرر تلقائيًا", "VND · VietQR कोड स्कैन करें · कोर्स अपने-आप खुलता है", "越南盾 · 扫描 VietQR 码 · 课程自动开通"),
+    ("International card or PayPal", "Thẻ quốc tế hoặc PayPal", "بطاقة دولية أو PayPal", "अंतरराष्ट्रीय कार्ड या PayPal", "国际银行卡或 PayPal"),
+    ("Coming soon", "Sắp mở", "قريبًا", "जल्द आ रहा है", "即将开放"),
+    ("USD · Visa, Mastercard, PayPal, Apple Pay", "USD · Visa, Mastercard, PayPal, Apple Pay", "دولار أمريكي · Visa وMastercard وPayPal وApple Pay", "USD · Visa, Mastercard, PayPal, Apple Pay", "美元 · Visa、Mastercard、PayPal、Apple Pay"),
+    ("USD · Visa, Mastercard, PayPal – opening soon", "USD · Visa, Mastercard, PayPal – sắp mở", "دولار أمريكي · Visa وMastercard وPayPal – قريبًا", "USD · Visa, Mastercard, PayPal – जल्द", "美元 · Visa、Mastercard、PayPal – 即将开放"),
+    ("The 1-year plan is paid by bank transfer for now", "Gói 1 năm hiện chỉ thanh toán bằng chuyển khoản", "تُدفع خطة السنة بالتحويل البنكي حاليًا", "1 साल का प्लान अभी बैंक ट्रांसफ़र से ही", "1 年方案目前仅支持银行转账"),
+    ("Card (test)", "Thẻ (thử)", "بطاقة (تجربة)", "कार्ड (परीक्षण)", "银行卡（测试）"),
+    ("Test server – no money is taken", "Máy chủ thử – không trừ tiền", "خادم تجريبي – لا يُخصم أي مبلغ", "परीक्षण सर्वर – कोई पैसा नहीं कटता", "测试服务器 – 不会扣款"),
+]
+ROWS += [
+    ("Choose your plan", "Chọn gói học", "اختر خطتك", "अपना प्लान चुनें", "选择方案"),
+    ("**Tutor Camday** chat", "Trò chuyện với **Tutor Camday**", "محادثة **Tutor Camday**", "**Tutor Camday** से चैट", "**Tutor Camday** 对话"),
+    ("**Speaking** with the Tutor", "**Luyện nói** với Tutor", "**التحدث** مع المعلّم", "ट्यूटर के साथ **बोलना**", "与导师**口语练习**"),
+    ("Science, Mathematics, English (ESL)", "Khoa học, Toán, Tiếng Anh (ESL)", "العلوم، الرياضيات، الإنجليزية (ESL)", "विज्ञान, गणित, अंग्रेज़ी (ESL)", "科学、数学、英语（ESL）"),
+]
+ROWS += [
+    ('Choose what you want to study in your stage.', 'Chọn những gì bạn muốn học trong Stage của mình.', 'اختر ما تريد دراسته في مرحلتك.', 'अपनी स्टेज में क्या पढ़ना है, चुनें।', '选择你在本年级想学的内容。'),
+]

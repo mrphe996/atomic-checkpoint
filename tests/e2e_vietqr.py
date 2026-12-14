@@ -8,8 +8,21 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('https://img.vietqr.io/**', lambda r: r.fulfill(status=200, content_type='image/png', body=b''))
     pg.goto(BASE + '?reset=1'); pg.wait_for_timeout(700)
-    pg.evaluate("""(async()=>{ await Backend.signUp({email:'vn@example.com',password:'password123',name:'Minh Anh',birthYear:2014,grade:'Year 7',country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); location.hash='checkout-17'; })()""")
+    pg.evaluate("""(async()=>{ await Backend.signUp({email:'vn@example.com',password:'password123',name:'Minh Anh',birthYear:2014,grade:'Year 7',country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); location.hash='home'; })()""")
     pg.wait_for_timeout(1500)
+    # the plans page in steps: plan → subjects → payment method → bank transfer
+    pg.evaluate("location.hash='plans'"); pg.wait_for_selector('#planSteps li.on')
+    ok(pg.inner_text('#planSteps li.on').strip().startswith('1') and pg.query_selector('#wizBack') is None, 'V21 Plans start at step 1 (plan), no Back button')
+    pg.click('.termcard[data-term="12m"]'); pg.wait_for_selector('.termcard.on[data-term="12m"]'); pg.click('#wizNext'); pg.wait_for_selector('.wizsub[data-pick="7"]')
+    ok(pg.is_disabled('#wizNext') and '1.750.000đ' in pg.inner_text('.wizsub[data-pick="7"]'), 'V22 Step 2: subjects priced for 1 year; Next waits for a choice')
+    pg.click('.wizsub[data-pick="7"]'); pg.wait_for_selector('.wizsub.on[data-pick="7"]'); pg.click('#wizNext'); pg.wait_for_selector('.wizpay[data-pay="vn"]')
+    ok(pg.query_selector('.wizpay[data-pay="vn"].off') is None and pg.query_selector('.wizpay[data-pay="intl"]') is not None, 'V23 Step 3 offers the two ways to pay')
+    pg.click('.wizpay[data-pay="vn"]'); pg.wait_for_selector('.wizpay.on[data-pay="vn"]'); pg.click('#wizNext'); pg.wait_for_selector('#vietqr')
+    ok(pg.inner_text('#vqrTotal') == '1.925.000đ' and pg.evaluate("location.hash") == '#plans-4', 'V24 Step 4: the bank transfer card for the chosen plan and subject (1.925.000đ)')
+    pg.click('#wizBack'); pg.wait_for_selector('.wizpay.on[data-pay="vn"]')
+    ok(pg.evaluate("location.hash") == '#plans-3', 'V25 Back goes to step 3 and keeps the choice')
+    pg.evaluate("location.hash='plans-1'"); pg.wait_for_selector('.termcard[data-term="6m"]'); pg.click('.termcard[data-term="6m"]'); pg.wait_for_selector('.termcard.on[data-term="6m"]')   # back to 6 months for the checks below
+    pg.evaluate("location.hash='checkout-17'"); pg.wait_for_timeout(1500)
     src = pg.get_attribute('#vietqr img', 'src') or ''; note = pg.inner_text('#vqrNote') if pg.query_selector('#vqrNote') else ''
     ok('img.vietqr.io/image/VCB-0011223344-compact2.png?amount=1375000' in src and note.startswith('CAMDAY ') and note.endswith(' 17'), 'V1 One course: QR for 1.375.000đ (1.250.000đ + 10% VAT) with note "CAMDAY <id> 17"')
     t = pg.inner_text('#vietqr')
