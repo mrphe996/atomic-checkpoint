@@ -358,3 +358,13 @@ ROWS += [
     ("Not you?", "Không phải bạn?", "لست أنت؟", "आप नहीं हैं?", "不是你？"),
 ]
 ROWS += [("Log out", "Đăng xuất", "تسجيل الخروج", "लॉग आउट", "退出登录")]
+# one device at a time (14 Dec 2026)
+ROWS += [
+    ("Signed in on another device.", "Đã đăng nhập trên thiết bị khác.", "تم تسجيل الدخول على جهاز آخر.", "दूसरे डिवाइस पर साइन इन हुआ।", "已在另一台设备上登录。"),
+    ("Your account was just signed in on another device. Each account can be used on one device at a time. Your saved work is kept – log in again here to carry on, and the other device will be signed out.",
+     "Tài khoản của bạn vừa được đăng nhập trên một thiết bị khác. Mỗi tài khoản chỉ được dùng trên 1 thiết bị cùng lúc. Bài đã lưu vẫn còn – đăng nhập lại ở đây để học tiếp, thiết bị kia sẽ bị đăng xuất.",
+     "تم تسجيل الدخول إلى حسابك للتو على جهاز آخر. يمكن استخدام كل حساب على جهاز واحد في كل مرة. عملك المحفوظ باقٍ – سجّل الدخول هنا مجددًا للمتابعة، وسيتم تسجيل خروج الجهاز الآخر.",
+     "आपका खाता अभी किसी दूसरे डिवाइस पर साइन इन हुआ है। हर खाता एक समय में एक ही डिवाइस पर चल सकता है। आपका सहेजा काम सुरक्षित है – जारी रखने के लिए यहाँ फिर से लॉग इन करें, दूसरा डिवाइस साइन आउट हो जाएगा।",
+     "你的账号刚刚在另一台设备上登录。每个账号同一时间只能在一台设备上使用。已保存的内容仍在——在这里重新登录即可继续，另一台设备将被退出。"),
+    ("Your account was signed in on another device.", "Tài khoản của bạn đã đăng nhập trên thiết bị khác.", "تم تسجيل الدخول إلى حسابك على جهاز آخر.", "आपका खाता दूसरे डिवाइस पर साइन इन हुआ।", "你的账号已在另一台设备上登录。"),
+]

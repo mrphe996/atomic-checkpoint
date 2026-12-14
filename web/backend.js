@@ -14,6 +14,7 @@
   const loginEmail = e => { e = String(e || '').trim().toLowerCase(); return /^[a-z0-9._-]+@[a-z0-9]{3,20}$/.test(e) ? `${e}.${STUDENTS}` : e; };
   // Google / Microsoft log-in: the auth server sends the visitor back with #access_token=… or #error=… in the address
   const oauthHash = () => { const h = location.hash.slice(1); if (!/(^|&)(access_token|error)=/.test(h)) return null; const q = new URLSearchParams(h); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } return q; };
+  const demoDevice = () => { try { let d = sessionStorage.getItem('camday.device'); if (!d) { d = uuid(); sessionStorage.setItem('camday.device', d); } return d; } catch (e) { return 'one'; } };
   const unitPack = {};
   async function loadPublic(unit) { if (!unitPack[unit]) unitPack[unit] = await (await fetch(`content/${unit}.json`)).json(); return unitPack[unit]; }
 
@@ -135,17 +136,20 @@
             school_id: form.schoolId || null, school_other: form.schoolId ? null : (form.schoolOther || null), parent_email: pe || null, consent_status: 'not_required', stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(form.stage)) ? Number(form.stage) : 7, leaderboard_opt_in: false, created_at: now }],
           subscription: null, notifications: [], reports: [] };
         if (form.tester) { D.admin = D.admin || { overrides: {}, units: {}, ann: [], audit: [], settings: { mock_payments: 'on' } }; (D.admin.testers = D.admin.testers || {})[D.accounts[email].learners[0].id] = true; }   // preview only (automated tests)
-        D.session = email; save(); return this.me();
+        D.session = email; save(); await this.claimDevice(); return this.me();
       },
       async schools(country) { return (window.ATOMIC_SCHOOLS || []).filter(s => s.country === country); },
-      async signIn({ email, password }) { email = loginEmail(email); const a = D.accounts[email]; if (!a || a.pw !== await sha(password)) throw err('bad_credentials'); if (a.profile.disabled) throw err('account_disabled'); D.session = email; save(); return this.me(); },
+      async signIn({ email, password }) { email = loginEmail(email); const a = D.accounts[email]; if (!a || a.pw !== await sha(password)) throw err('bad_credentials'); if (a.profile.disabled) throw err('account_disabled'); D.session = email; save(); await this.claimDevice(); return this.me(); },
       async signOut() { D.session = null; save(); },
+      // one device at a time (preview): each tab is a "device"; the store keeps the newest one per account (read fresh: another tab may have saved)
+      async claimDevice() { const a = acct(); if (!a || a.profile.role !== 'student') return; D.dev = D.dev || {}; D.dev[a.email] = demoDevice(); save(); },
+      async deviceOk() { const a = acct(); let d = null; try { d = (JSON.parse(localStorage.getItem(KEY)) || {}).dev; } catch (e) { } return !a || !d || !d[a.email] || d[a.email] === demoDevice(); },
       // demo stand-in for Google / Microsoft: a fixed account per provider, no password; D.oauthOff switches the providers off (tests)
       async oauthProviders() { return D.oauthOff ? { google: false, azure: false } : { google: true, azure: true }; },
       oauthStart(p) { const email = (p === 'azure' ? 'demo.microsoft' : 'demo.google') + '@example.com', now = new Date().toISOString();
         if (!D.accounts[email]) { const id = uuid(); D.accounts[email] = { id, email, pw: null, name: p === 'azure' ? 'Minh Le' : 'Lan Pham', profile: { id, role: 'student', display_name: '', country: 'XX', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now },
           consents: [], learners: [], subscription: null, notifications: [], reports: [] }; }
-        D.session = email; save(); location.replace(location.pathname); },   // like the real redirect: a fresh page load
+        D.session = email; save(); this.claimDevice(); location.replace(location.pathname); },   // like the real redirect: a fresh page load
       async oauthReturn() { const q = oauthHash(); return q && q.get('error') ? { error: q.get('error_description') || q.get('error') } : null; },
       async completeSignup(form) { const a = acct(); if (!a) throw err('sign_in'); if (a.learners.length) return { exists: true };
         const name = String(form.name || '').trim().replace(/\s+/g, ' '), y = new Date().getFullYear(), by = Number(form.birthYear), pe = String(form.parentEmail || '').trim().toLowerCase(), now = new Date().toISOString();
@@ -477,16 +481,19 @@
         const r = await fetch(CFG.signupUrl || `${CFG.apiBase || '/api'}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'signup_failed');
         keep(sessionFrom(await auth('token?grant_type=password', { email: form.email, password: form.password })));
-        return this.me();
+        await this.claimDevice(); return this.me();
       },
       async schools(country) { const r = await fetch(`${URL_}/rest/v1/schools?country=eq.${encodeURIComponent(country)}&select=id,name,kind,city&order=name.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
-      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); return this.me(); },
+      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); await this.claimDevice(); return this.me(); },
+      // one device at a time: a fresh log-in removes the account's other sessions (learners only, see claim_device); device_ok is false once this one was removed
+      async claimDevice() { try { await rpc('claim_device'); } catch (e) { } },
+      async deviceOk() { if (!S) return true; try { return (await rpc('device_ok')) !== false; } catch (e) { return !(e && e.code === 'sign_in'); } },
       // Google ('google') / Microsoft ('azure') through the Supabase auth server; switched on and set up in Supabase › Authentication › Providers
       async oauthProviders() { try { const r = await fetch(`${URL_}/auth/v1/settings`, { headers: { apikey: ANON } }); const x = (await r.json()).external || {}; return { google: !!x.google, azure: !!x.azure }; } catch (e) { return { google: false, azure: false }; } },
       oauthStart(p) { location.assign(`${URL_}/auth/v1/authorize?provider=${encodeURIComponent(p)}&redirect_to=${encodeURIComponent(location.origin + location.pathname)}${p === 'azure' ? '&scopes=email' : ''}`); },
       async oauthReturn() { const q = oauthHash(); if (!q) return null; if (q.get('error')) return { error: q.get('error_description') || q.get('error') };
         const tok = q.get('access_token'), r = await fetch(`${URL_}/auth/v1/user`, { headers: { apikey: ANON, Authorization: `Bearer ${tok}` } }); if (!r.ok) return { error: 'sign_in' };
-        keep(sessionFrom({ access_token: tok, refresh_token: q.get('refresh_token'), expires_in: Number(q.get('expires_in')) || 3600, user: await r.json() })); return { ok: true }; },
+        keep(sessionFrom({ access_token: tok, refresh_token: q.get('refresh_token'), expires_in: Number(q.get('expires_in')) || 3600, user: await r.json() })); await this.claimDevice(); return { ok: true }; },
       async completeSignup(f) { try { return await rpc('complete_signup', { p_name: f.name, p_birth_year: Number(f.birthYear), p_grade: f.grade || null, p_stage: Number(f.stage), p_school_other: f.schoolOther || null, p_parent_email: f.parentEmail || null }); }
         catch (x) { const c = /"message":"([a-z_]+)"/.exec((x && x.detail) || ''); throw c ? err(c[1]) : x; } },
       async signOut() { try { await fetch(`${URL_}/auth/v1/logout`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${S && S.access_token}` } }); } catch (e) { } keep(null); },

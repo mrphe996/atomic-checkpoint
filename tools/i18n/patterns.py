@@ -2,7 +2,7 @@
 # (a number, a unit title, an e-mail); the translation puts {} in the same order, or {0} {1}… to reorder. (English, vi, ar, hi, zh)
 PATTERNS = [
     ("Logging in with {t} is not open yet. Please use your e-mail for now.", "Đăng nhập bằng {} chưa mở. Bạn hãy dùng e-mail trước nhé.", "تسجيل الدخول عبر {} غير متاح بعد. استخدم بريدك الإلكتروني حاليًا.", "{} से लॉग इन अभी खुला नहीं है। अभी अपना ई-मेल इस्तेमाल करें।", "{} 登录尚未开放，请先使用电子邮箱。"),
-    ("Logging in with Google or Microsoft did not finish: {t}", "Đăng nhập bằng Google hoặc Microsoft chưa xong: {}", "لم يكتمل تسجيل الدخول عبر Google أو Microsoft: {}", "Google या Microsoft से लॉग इन पूरा नहीं हुआ: {}", "Google 或 Microsoft 登录未完成：{}"),
+    ("Logging in with Google did not finish: {t}", "Đăng nhập bằng Google chưa xong: {}", "لم يكتمل تسجيل الدخول عبر Google: {}", "Google से लॉग इन पूरा नहीं हुआ: {}", "Google 登录未完成：{}"),
     ("Save {}%", "Tiết kiệm {}%", "وفّر {}%", "{}% बचाएँ", "节省 {}%"),
     ("Science · Stage {}", "Khoa học · Stage {}", "العلوم · المرحلة {}", "विज्ञान · स्टेज {}", "科学 · {}年级"),
     ("Mathematics · Stage {}", "Toán · Stage {}", "الرياضيات · المرحلة {}", "गणित · स्टेज {}", "数学 · {}年级"),
