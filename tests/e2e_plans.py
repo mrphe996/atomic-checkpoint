@@ -11,10 +11,11 @@ def signup(pg, email, term):
     pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); pg.wait_for_selector('#termPick')
     pg.click(f'.termcard[data-term="{term}"]'); pg.wait_for_selector(f'.termcard.on[data-term="{term}"]')
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}); errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}, locale='vi-VN')   # a Vietnamese browser still starts in English; errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
     pg.wait_for_selector('#inside .lp-in'); n = len(pg.query_selector_all('#inside .lp-in')); ic = len(pg.query_selector_all('#inside .lp-ini svg, #inside .lp-ini img'))
+    ok(pg.get_attribute('html', 'lang').startswith('en'), 'L0 English is the default language')
     ok(n == 8 and ic == 8 and 'Unit experiments' in pg.inner_text('#inside'), f'L1 Home page lists what is inside every course, experiments included ({n} boxes, {ic} drawings)')
     ok(pg.query_selector('#lpPlans') is None and pg.get_attribute('#lpPrices', 'href') == '#pricing', 'L2 Home page has no plans section, only a quiet link to the prices')
     pg.select_option('#langPick', 'zh'); pg.wait_for_selector('#inside .lp-in'); pg.wait_for_timeout(600)
