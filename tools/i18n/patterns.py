@@ -1,6 +1,8 @@
 # Interface sentences with numbers or names in them. In the English key every {} stands for a part that is copied as it is
 # (a number, a unit title, an e-mail); the translation puts {} in the same order, or {0} {1}… to reorder. (English, vi, ar, hi, zh)
 PATTERNS = [
+    ("One subject {t} · two {t} · all three {t}", "Một môn {} · hai môn {} · cả ba môn {}", "مادة واحدة {} · مادتان {} · المواد الثلاث {}", "एक विषय {} · दो विषय {} · तीनों विषय {}", "一门 {} · 两门 {} · 三门全选 {}"),
+    ("Prices before {}% VAT. Pay by bank transfer (VietQR).", "Giá chưa gồm {}% VAT. Thanh toán bằng chuyển khoản ngân hàng (VietQR).", "الأسعار قبل ضريبة {}%. الدفع بتحويل بنكي (VietQR).", "कीमतें {}% VAT से पहले। बैंक ट्रांसफ़र (VietQR) से भुगतान।", "价格未含 {}% 增值税。通过银行转账（VietQR）付款。"),
     ("Stage {}", "Stage {}", "المرحلة {}", "स्टेज {}", "{}年级"),
     ("Science Stage {}", "Khoa học Stage {}", "العلوم – المرحلة {}", "विज्ञान स्टेज {}", "科学 {}年级"),
     ("Mathematics Stage {}", "Toán Stage {}", "الرياضيات – المرحلة {}", "गणित स्टेज {}", "数学 {}年级"),
