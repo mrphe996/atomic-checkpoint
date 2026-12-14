@@ -347,3 +347,14 @@ ROWS += [
 ROWS += [
     ('Choose what you want to study in your stage.', 'Chọn những gì bạn muốn học trong Stage của mình.', 'اختر ما تريد دراسته في مرحلتك.', 'अपनी स्टेज में क्या पढ़ना है, चुनें।', '选择你在本年级想学的内容。'),
 ]
+# Google / Microsoft log-in (14 Dec 2026)
+ROWS += [
+    ("Continue with Google", "Tiếp tục với Google", "المتابعة باستخدام Google", "Google के साथ जारी रखें", "使用 Google 继续"),
+    ("Continue with Microsoft", "Tiếp tục với Microsoft", "المتابعة باستخدام Microsoft", "Microsoft के साथ जारी रखें", "使用 Microsoft 继续"),
+    ("or use your e-mail", "hoặc dùng e-mail", "أو استخدم بريدك الإلكتروني", "या अपना ई-मेल इस्तेमाल करें", "或使用电子邮箱"),
+    ("Finish your account", "Hoàn tất tài khoản", "أكمل حسابك", "अपना खाता पूरा करें", "完善你的账号"),
+    ("Signed in as", "Đã đăng nhập bằng", "تم تسجيل الدخول باسم", "इस रूप में साइन इन", "已登录："),
+    (". A few details about the learner and you are ready.", ". Điền vài thông tin về học sinh là xong.", ". بعض التفاصيل عن المتعلّم وتكون جاهزًا.", ". विद्यार्थी के बारे में कुछ जानकारी दें, बस।", "。填写几项学习者信息即可开始。"),
+    ("Not you?", "Không phải bạn?", "لست أنت؟", "आप नहीं हैं?", "不是你？"),
+]
+ROWS += [("Log out", "Đăng xuất", "تسجيل الخروج", "लॉग आउट", "退出登录")]
