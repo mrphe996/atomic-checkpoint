@@ -2839,8 +2839,9 @@ body.exam-mode .tddock{display:none}
 .lp-prices{display:block;margin-top:12px;font-size:14px;color:var(--t-575757,#575757);text-decoration:underline;text-underline-offset:3px}.lp-prices:hover{color:var(--t-222222,#222222)}
 .card.narrow#checkout{max-width:900px}
 /* language of the public pages (visitors): a quiet picker in the header */
-.langpick{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--l-CACACA,#CACACA);border-radius:6px;background:transparent;color:inherit;cursor:pointer;max-width:110px}
-.langpick:focus-visible{outline:3px solid var(--l-575757,#575757);outline-offset:2px}
+.langpill{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0 6px 0 14px;height:40px;border:1.5px solid var(--l-222222,#222222);border-radius:999px;background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);cursor:pointer;box-shadow:0 0 0 transparent;transition:transform .12s,box-shadow .12s}
+.langpill:hover{transform:translateY(-1px);box-shadow:0 0 0 transparent}.langpill:focus-within{outline:3px solid var(--l-575757,#575757);outline-offset:2px}
+.langpill select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/12px;font:inherit;font-size:14px;font-weight:600;color:inherit;padding:0 28px 0 0;height:100%;cursor:pointer;outline:0}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
