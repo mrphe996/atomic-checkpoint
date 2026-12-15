@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const S = createRequire(import.meta.url)('../shared/study-core.js');
+
+const units = [1, 2, 3, 4].map(n => ({ unit: `stage7-unit0${n}`, n, t: 'U' + n }));
+const it = (ok, tries) => ({ done: true, ok, tries });
+const states = {
+  'stage7-unit01': { items: { a: it(true, 1), b: it(true, 1), c: it(true, 1), d: it(false, 2), e: it(true, 2) } },   // 3/5 first try = 60
+  'stage7-unit02': { items: { a: it(true, 1) } },                                                                       // too few: no score
+  'stage7-unit03': { items: { a: it(false, 1) } },
+  'stage8-unit01': { items: { z: it(false, 1) } },
+};
+
+test('strengths: Unit Test beats practice, weakest first, no data last', () => {
+  const r = S.strengths(units, states, { 'stage7-unit03': 91 });
+  assert.deepEqual(r.map(x => [x.n, x.score, x.band]), [[1, 60, 'ok'], [3, 91, 'strong'], [2, null, 'none'], [4, null, 'none']]);
+  assert.equal(r[0].missed, 2);
+  assert.deepEqual(S.targets(r).map(x => x.n), [1]);
+  assert.deepEqual(S.targets([{ n: 9, score: 95 }, { n: 8, score: 85 }]).map(x => x.n), [9, 8]);   // all strong: still the lowest
+});
+
+test('cards: missed questions of this course and words still being learnt', () => {
+  const k = S.cards(states, 7, [{ w: 'Cell', known: false }, { w: 'atom', known: true }]);
+  assert.deepEqual(k.sort(), ['q|stage7-unit01|d', 'q|stage7-unit01|e', 'q|stage7-unit03|a', 'w|7|cell']);
+  const r = S.cards(states, 7, [], { 'q|stage7-unit02|a': { b: 1, d: 0 }, 'q|stage7-unit01|d': { b: 2, d: 0 }, 'q|stage8-unit01|z': { b: 1, d: 0 } });
+  assert.deepEqual(r.sort(), ['q|stage7-unit01|d', 'q|stage7-unit01|e', 'q|stage7-unit02|a', 'q|stage7-unit03|a']);   // a Target practice miss stays, no repeats
+});
+
+test('spaced repetition: right moves a box on, wrong goes back to box 1, learnt cards leave', () => {
+  let c = S.grade(undefined, true, 100); assert.deepEqual(c, { b: 1, d: 101 });
+  c = S.grade(c, true, 101); assert.deepEqual(c, { b: 2, d: 104 });
+  assert.deepEqual(S.grade(c, false, 104), { b: 1, d: 105 });
+  let x = { b: 5, d: 0 }; x = S.grade(x, true, 200); assert.equal(x.b, 6);
+  const rev = { a: { b: 2, d: 104 }, b: x, c: { b: 1, d: 99 } };
+  assert.deepEqual(S.dueToday(rev, ['a', 'b', 'c', 'new'], 103), ['c', 'new']);
+  assert.equal(S.dueToday({}, Array.from({ length: 40 }, (_, i) => 'k' + i), 1).length, S.DAILY);
+});
+
+test('today list', () => {
+  assert.deepEqual(S.today({ due: 0, reviewed: false, planUnit: null, target: false }), []);
+  const t = S.today({ due: 4, planUnit: { n: 2 }, target: true, targetDone: true });
+  assert.deepEqual(t.map(x => [x.k, x.done]), [['review', false], ['unit', false], ['target', true]]);
+});
