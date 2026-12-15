@@ -187,6 +187,8 @@
       async allDays(lid) { mine(lid); return [].concat(...Object.values(D.progress[lid] || {}).map(p => (p && p.days) || [])); },
       async allStates(lid) { mine(lid); return JSON.parse(JSON.stringify(D.progress[lid] || {})); },
       async isTester(lid) { return !!((((D.admin || {}).testers) || {})[lid]); },
+      async pushSave(lid, endpoint, p256dh, auth) { mine(lid); D.push = (D.push || []).filter(x => x.endpoint !== endpoint).concat([{ lid, endpoint, p256dh, auth }]); save(); return true; },
+      async pushRemove(endpoint) { D.push = (D.push || []).filter(x => x.endpoint !== endpoint); save(); return true; },
       async myHomework(lid) { const l = mine(lid); if (!l.class_id) return []; return ((D.org || {}).homework || []).filter(h => h.class_id === l.class_id && h.due >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10))
         .map(h => ({ ...h, passed: !!(D.results[lid] || {})[`stage${h.course}-unit${String(h.unit).padStart(2, '0')}`] })); },
       // friend streaks (preview: every learner in this browser; the live rules are in supabase/migrations/20261215000800_study_friends.sql)
@@ -576,6 +578,8 @@
       async markAttempt(attemptId, grades) { return (await api('marking', { method: 'POST', body: { attemptId, grades } })).attempt; },
       async leaderboard(stage = 7) { return rpc('leaderboard', { p_stage: stage }); },
       async myHomework(lid) { return rpc('my_homework', { p_learner: lid }); },
+      async pushSave(lid, endpoint, p256dh, auth) { return rpc('push_save', { p_learner: lid, p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth }); },
+      async pushRemove(endpoint) { return rpc('push_remove', { p_endpoint: endpoint }); },
       async friendCode(lid) { return rpc('friend_code', { p_learner: lid }); },
       async friendAdd(lid, code) { return rpc('friend_add', { p_learner: lid, p_code: code }); },
       async friendRemove(lid, fid) { return rpc('friend_remove', { p_learner: lid, p_friend: fid }); },

@@ -570,3 +570,18 @@ ROWS += [
     ("It may have been removed by your teacher, or its date has passed.", "Có thể thầy cô đã xoá bài, hoặc đã quá hạn.", "ربما حذفه معلمك أو انتهى موعده.", "हो सकता है आपके शिक्षक ने इसे हटा दिया हो, या इसकी तारीख निकल गई हो।", "可能已被老师删除，或已过期。"),
     ("Your teacher can see your score. Well done for finishing!", "Thầy cô sẽ thấy điểm của em. Giỏi lắm, em đã làm xong!", "يمكن لمعلمك رؤية درجتك. أحسنت على الإنهاء!", "आपके शिक्षक आपके अंक देख सकते हैं। पूरा करने के लिए शाबाश!", "老师可以看到你的分数。完成得很好！"),
 ]
+# app install and reminders (15 Dec 2026)
+ROWS += [
+    ("App and reminders", "Ứng dụng và lời nhắc", "التطبيق والتذكيرات", "ऐप और रिमाइंडर", "应用与提醒"),
+    ("Install the app", "Cài ứng dụng", "تثبيت التطبيق", "ऐप इंस्टॉल करें", "安装应用"),
+    ("✓ Camday is installed on this device.", "✓ Camday đã được cài trên thiết bị này.", "✓ تم تثبيت Camday على هذا الجهاز.", "✓ इस डिवाइस पर Camday इंस्टॉल है।", "✓ 此设备已安装 Camday。"),
+    ("Put Camday on the home screen and open it like an app.", "Đưa Camday ra màn hình chính và mở như một ứng dụng.", "ضع Camday على الشاشة الرئيسية وافتحه كتطبيق.", "Camday को होम स्क्रीन पर रखें और ऐप की तरह खोलें।", "把 Camday 放到主屏幕，像应用一样打开。"),
+    ("On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen”.", "Trên iPhone hoặc iPad: bấm nút Chia sẻ trong Safari, rồi chọn “Thêm vào MH chính”.", "على iPhone أو iPad: اضغط زر المشاركة في Safari، ثم «إضافة إلى الشاشة الرئيسية».", "iPhone या iPad पर: Safari में शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें”।", "在 iPhone 或 iPad 上：点按 Safari 的分享按钮，然后选择“添加到主屏幕”。"),
+    ("Daily reminder", "Nhắc học hằng ngày", "تذكير يومي", "रोज़ाना रिमाइंडर", "每日提醒"),
+    ("One notification at 6 pm on days you have not studied yet. Nothing else.", "Một thông báo lúc 18 giờ vào những ngày em chưa học. Không gì khác.", "إشعار واحد في السادسة مساءً في الأيام التي لم تدرس فيها بعد. لا شيء آخر.", "जिन दिनों आपने अभी तक पढ़ाई नहीं की, उस दिन शाम 6 बजे एक सूचना। बस इतना ही।", "在你还没学习的日子，下午 6 点发一条通知。仅此而已。"),
+    ("Turn on daily reminders", "Bật nhắc học hằng ngày", "تشغيل التذكيرات اليومية", "रोज़ाना रिमाइंडर चालू करें", "开启每日提醒"),
+    ("Turn off reminders on this device", "Tắt nhắc học trên thiết bị này", "إيقاف التذكيرات على هذا الجهاز", "इस डिवाइस पर रिमाइंडर बंद करें", "在此设备上关闭提醒"),
+    ("Reminders are off on this device.", "Đã tắt nhắc học trên thiết bị này.", "التذكيرات متوقفة على هذا الجهاز.", "इस डिवाइस पर रिमाइंडर बंद हैं।", "此设备上的提醒已关闭。"),
+    ("Done. On days you have not studied yet, Camday reminds you at 6 pm.", "Xong. Vào những ngày em chưa học, Camday sẽ nhắc lúc 18 giờ.", "تم. في الأيام التي لم تدرس فيها بعد، يذكّرك Camday في السادسة مساءً.", "हो गया। जिन दिनों आपने पढ़ाई नहीं की, Camday शाम 6 बजे याद दिलाएगा।", "完成。在你还没学习的日子，Camday 会在下午 6 点提醒你。"),
+    ("Notifications are blocked. Allow them for Camday in the browser or phone settings, then try again.", "Thông báo đang bị chặn. Hãy cho phép Camday gửi thông báo trong cài đặt trình duyệt hoặc điện thoại, rồi thử lại.", "الإشعارات محظورة. اسمح بها لـ Camday في إعدادات المتصفح أو الهاتف، ثم حاول مرة أخرى.", "सूचनाएँ बंद हैं। ब्राउज़र या फ़ोन की सेटिंग में Camday के लिए इन्हें चालू करें, फिर दोबारा कोशिश करें।", "通知已被阻止。请在浏览器或手机设置中允许 Camday 发送通知，然后再试。"),
+]

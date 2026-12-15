@@ -4165,10 +4165,35 @@
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
         return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : null,
       !LEADERBOARD ? null : el('section', { class: 'card' }, el('h2', {}, 'Leaderboard'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show me on the leaderboard'), el('br'), el('small', { class: 'muted' }, 'Off by default. Only your nickname and ranking score are shown.')))),
+      appCard(),
       el('section', { class: 'card' }, el('h2', {}, 'Your data'), el('p', {}, 'Download a copy of everything we hold about you, or delete your account and all learning records.'),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn small', type: 'button', id: 'exportBtn', onclick: async () => { const d = await Backend.exportData(); const r = await Core.saveFile('atomic-data-export.json', new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); msg3.textContent = r === 'saved' ? 'Downloaded.' : 'Could not download.'; } }, '⬇ Download my data (JSON)'),
           el('button', { class: 'btn small ghost', type: 'button', id: 'deleteBtn', onclick: () => deleteAccountFlow() }, 'Delete account…')), el('p', { class: 'muted', id: 'msg3', 'aria-live': 'polite' })));
     const msg3 = m.querySelector('#msg3');
+  }
+  // install as an app (Android/desktop prompt, iPhone/iPad instructions) and the daily reminder for this device
+  let installEv = null; window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEv = ev; const b = document.getElementById('installBtn'); if (b) b.hidden = false; });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  function appCard() {
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const inst = el('button', { class: 'btn small primary', type: 'button', id: 'installBtn', hidden: !installEv, onclick: async () => { if (!installEv) return; installEv.prompt(); await installEv.userChoice.catch(() => null); installEv = null; inst.hidden = true; } }, 'Install the app');
+    const installRow = el('div', { id: 'installRow' }, el('p', { style: 'margin:0 0 8px' }, standalone ? '✓ Camday is installed on this device.' : 'Put Camday on the home screen and open it like an app.'),
+      standalone ? null : ios ? el('p', { class: 'muted', style: 'margin:0' }, 'On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen”.') : inst);
+    const key = (window.ATOMIC_CONFIG || {}).vapidPublicKey, can = key && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !isGuest();
+    const remMsg = el('p', { class: 'muted', id: 'remMsg', 'aria-live': 'polite', style: 'margin:6px 0 0' }), remBtn = el('button', { class: 'btn small', type: 'button', id: 'remBtn' });
+    const show = on => { remBtn.textContent = on ? 'Turn off reminders on this device' : 'Turn on daily reminders'; remBtn.dataset.on = on ? '1' : ''; };
+    if (can) navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(sub => show(!!sub)).catch(() => show(false)); else show(false);
+    remBtn.onclick = async () => { remBtn.disabled = true; remMsg.textContent = '';
+      try { const reg = await navigator.serviceWorker.ready, cur = await reg.pushManager.getSubscription();
+        if (remBtn.dataset.on) { if (cur) { await Backend.pushRemove(cur.endpoint).catch(() => { }); await cur.unsubscribe(); } show(false); remMsg.textContent = 'Reminders are off on this device.'; }
+        else { if ((await Notification.requestPermission()) !== 'granted') { remMsg.textContent = 'Notifications are blocked. Allow them for Camday in the browser or phone settings, then try again.'; return; }
+          const sub = cur || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(key) }); const j = sub.toJSON();
+          await Backend.pushSave(st.id, j.endpoint, j.keys.p256dh, j.keys.auth); show(true); remMsg.textContent = 'Done. On days you have not studied yet, Camday reminds you at 6 pm.'; } }
+      catch (x) { remMsg.textContent = 'Reminders could not be turned on here. ' + (ios && !standalone ? 'On iPhone and iPad, add Camday to the home screen first.' : errText(x)); }
+      finally { remBtn.disabled = false; } };
+    return el('section', { class: 'card', id: 'appCard' }, el('h2', {}, 'App and reminders'), installRow,
+      can ? el('div', { style: 'margin-top:14px' }, el('p', { style: 'margin:0 0 8px' }, el('b', {}, 'Daily reminder'), el('br'), el('small', { class: 'muted' }, 'One notification at 6 pm on days you have not studied yet. Nothing else.')), remBtn, remMsg) : null);
   }
   function deleteAccountFlow() {
     const inp = el('input', { type: 'text', id: 'delConfirm', placeholder: 'DELETE MY ACCOUNT' }); const e = errBox();
