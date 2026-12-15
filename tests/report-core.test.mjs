@@ -35,6 +35,11 @@ for (const s of ['95 phút học', 'tuần trước: 40 phút', 'Khoa học Stag
 assert.ok(m.html.includes('<html') && m.html.includes('#unsub-tok-1') && !m.html.includes('undefined'));
 m = R.weeklyEmail({ ...d, lang: 'en', mins: 0, tests: [], courses: [{ code: 17, units: units.map(u => ({ ...u, unit: u.unit.replace('stage9', 'stage17'), best: null })) }] }, now);
 assert.ok(m.text.includes('did not study this week') && m.text.includes('End-of-stage estimate') && m.text.includes('Mathematics Stage 7'));
+// a school student's homework: listed with its due date and whether it is done; absent for others
+m = R.weeklyEmail({ ...d, lang: 'en', homework: [{ unit: 'stage9-unit03', n: 3, t: 'Light', due: '2026-12-22', passed: false, started: true }, { unit: 'stage9-unit01', n: 1, t: 'Cells', due: '2026-12-10', passed: true, started: true }] }, now);
+assert.ok(m.text.includes('Homework from school:') && m.text.includes('Unit 3: Light – due 22 Dec: started, not passed yet') && m.text.includes('Unit 1: Cells – due 10 Dec: done'));
+assert.ok(m.html.includes('Homework from school') && !R.weeklyEmail(d, now).text.includes('Bài về nhà'));
+assert.ok(R.weeklyEmail({ ...d, homework: [{ unit: 'stage9-unit03', n: 3, t: 'Light', due: '2026-12-22', passed: false, started: false }] }, now).text.includes('hạn') );
 // html escapes names
 assert.ok(!R.weeklyEmail({ ...d, name: '<b>x' }, now).html.includes('<b>x'));
 

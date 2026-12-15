@@ -223,16 +223,19 @@
     const side = el('aside', { class: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(toc());
     const main = el('div', { class: 'content', id: 'main', tabindex: '-1' });
     const wrap = el('div', { class: 'wrap' + (opts.toc && st ? '' : ' nosidebar'), id: 'wrap' }, el('div', { class: 'layout' }, side, main));
+    // the legal company line, from the site settings (only the parts that are set)
+    const companyLine = () => { const c = (window.ATOMIC_CONFIG || {}).company || {}; return [c.name && el('span', { class: 'fco' }, el('b', {}, c.name)), c.taxId && el('span', { class: 'fco' }, 'Tax code: ', c.taxId), c.address && el('span', { class: 'fco' }, 'Address: ', c.address)].filter(Boolean); };
     const fcol = (h, links) => el('nav', { class: 'fcol', 'aria-label': h }, el('h3', {}, h), el('ul', {}, ...links.map(([l, href]) => el('li', {}, el('a', { href }, l)))));
     const foot = el('footer', { class: 'foot' }, el('div', { class: 'in' },
       el('div', { class: 'fcols footnav' },
         fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
-        fcol('Camday', [['For schools', '#schools'], ['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
+        fcol('Products', [['Camday learning platform', '#courses'], ['Tutor Camday (AI)', '#plans'], ['Camday for schools', '#schools'], ['Experiments & simulations', 'sim/']]),
+        fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
         fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), langPick())),
       el('div', { class: 'fbase' },
         el('p', { class: 'muted disclaimer' }, 'Camday courses and lesson videos are produced by Atomic Education and aligned to Cambridge curriculum frameworks (Primary Science 0097, Lower Secondary Science 0893, Primary Mathematics 0096, Lower Secondary Mathematics 0862). Checkpoint-format papers are written by Camday – they are not Cambridge papers. Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'),
-        el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education'))));
+        el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education', ...companyLine()))));
     app.append(...[demoBar, header, sub, wrap, foot].filter(Boolean));
     lastXp = null;
   }
@@ -3338,6 +3341,21 @@
       el('div', { class: 'skillsum' }, ...rows.map(([k, b]) => el('div', { class: 'skillrow' }, el('b', {}, k), el('span', { class: 'tag d-E' }, `✓ On my own ${b.own}`), el('span', { class: 'tag d-H' }, `💡 After help ${b.hint}`), el('span', { class: 'tag d-VH' }, `↻ Needs practice ${b.redo}`),
         b.at ? el('button', { type: 'button', class: 'btn small', 'data-skill': k, onclick: () => again(b.at) }, 'Practice again →') : el('span', { class: 'muted' }, 'All right first time')))));
   }
+  // ESL: Help on a grammar question opens the grammar part of its lesson video in a window (the question stays open behind it)
+  const secOfQ = q => (C && C.sections || []).find(s => ['req', 'prac', 'adv', 'more', 'grq'].some(k => (s[k] || []).some(x => x === q || x.id === q.id)));
+  QE.grammarHelp = q => { if (!Core.IS_ESL || Core.TAP || !q || !isGramQ(q)) return null; const s = secOfQ(q), g = s && gramOf(s); if (!g || g.from == null) return null;
+    return { name: g.name, open: () => modal(`Grammar · ${g.name}`, el('div', {}, gramVideo(s, g), g.rule ? el('p', { style: 'font-size:17px;margin:10px 0 4px' }, g.rule) : null, ...g.ex.slice(0, 3).map(x => el('p', { class: 'muted', style: 'margin:2px 0' }, x))), [{ t: 'Back to the question', cls: 'primary' }]) }; };
+  // ESL Unit Test: the grammar questions grouped by the lesson that teaches them; a lesson with lost marks gets "Practise this grammar"
+  function grammarResult(a) {
+    const qs = C.tests[a.form] || [], rows = {};
+    for (const q of qs) { if (!isGramQ(q) && !(q.skill && C.sections.some(s => (gramOf(s) || {}).name === q.skill))) continue; const p = (a.per || {})[q.id]; if (!p || p.pts == null) continue;
+      const s = C.sections.find(x => (gramOf(x) || {}).name === q.skill) || Core.sec((C.segments[q.obj] || [])[0]); const g = s && gramOf(s); if (!g) continue;
+      const r = rows[s.id] = rows[s.id] || { s, g, got: 0, max: 0 }; r.got += p.pts; r.max += q.pts; }
+    const list = Object.values(rows); if (!list.length) return null;
+    return el('section', { class: 'card', id: 'grammarResult' }, el('h2', {}, 'Grammar in this Unit Test'),
+      el('div', { class: 'weak' }, ...list.map(r => el('div', { class: 'wk' }, el('b', {}, r.g.name), el('div', { class: 'pbar' + (r.got < r.max ? ' red' : '') }, el('i', { style: `width:${Math.max(2, r.got / r.max * 100)}%` })), el('small', { class: 'muted' }, `${+r.got.toFixed(2)}/${r.max} marks`),
+        r.got < r.max ? el('a', { class: 'btn small', href: '#gr-' + R(r.s.id), style: 'align-self:flex-start' }, `Practise this grammar (lesson ${r.s.id})`, el('span', { class: 'arr' }, ' →')) : el('span', { class: 'tag d-E' }, '✓ All right')))));
+  }
   /* for reflection questions: the most recent typed answer this learner got wrong in this unit (grammar first) */
   QE.lastWrong = () => { let out = null; C.sections.forEach(s => ['req', 'prac', 'adv', 'more'].forEach(k => (s[k] || []).forEach(q => { const r = st.items[q.id];
     if (r && r.firstWrong != null && (q.type === 'short' || q.type === 'cloze') && q.strict && !q.listen) out = { q, said: r.firstWrong }; }))); return out; };
@@ -3350,6 +3368,7 @@
     if (!at.length) { m.append(el('section', { class: 'card' }, el('h2', {}, 'No tests taken yet'), el('a', { class: 'btn primary small', href: '#test' }, 'Go to the Unit Test'))); return; }
     const a = at[at.length - 1];
     if (a.leaves) m.append(el('div', { class: 'banner info' }, leavesNote(a)));
+    if (Core.IS_ESL) { const gr = grammarResult(a); if (gr) m.append(gr); }
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for an Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.'), secScores(a)));
     else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} complete in ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
       el('div', { class: 'btnrow' }, LEADERBOARD ? el('a', { class: 'btn primary small', href: '#board' }, '🏆 Leaderboard') : null, el('a', { class: 'btn small', href: '#cert' }, '🎓 Certificate'))));

@@ -1931,7 +1931,7 @@ body.tiny .lessonbody .qfig svg{max-height:320px}
 .card.narrow.signup:has(.su-form4){max-width:900px}
 /* ---- site footer in columns ---- */
 footer.foot .in{display:block;padding:56px 24px 28px}
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:32px 48px;align-items:start}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:32px 48px;align-items:start}
 .fcol h3{margin:0 0 14px;font-size:18px}
 .fcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .fcol a{font-weight:400;font-size:16px;text-decoration:none;color:inherit}.fcol a:hover{text-decoration:underline}
@@ -3062,3 +3062,4 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   .sphear{padding:10px 0;margin:-6px 0}
 }
 @media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
+.fcopy .fco{display:block;font-size:13px;color:var(--muted)}.fcopy .fco b{color:var(--ink)}

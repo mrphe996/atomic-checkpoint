@@ -47,14 +47,16 @@
       est: c => isCheckpoint(c) ? 'Checkpoint estimate (if sat today)' : 'End-of-stage estimate (if sat today)', estLine: e => `about ${e.scale} / 6.0 (range ${e.low}–${e.high}), from ${e.tested} of ${e.total} Unit Tests`, estRange: e => `range ${e.low}–${e.high}, from ${e.tested} of ${e.total} Unit Tests`,
       weeks: (w, k) => `${w} weeks to the ${k} sitting`, open: 'Open Camday', unsub: 'Stop these weekly e-mails', why: n => `You get this because ${n} added your e-mail address on Camday.`,
       plSub: n => `${n}'s placement quiz result – Camday`, plTitle: n => `${n}'s placement quiz`, plLvl: (s, p) => `Stage ${s} quiz: ${p}%`, plReady: s => `Ready to start Stage ${s}.`, plBack: s => `We suggest studying Stage ${s} first.`,
-      plGaps: 'Units that are not secure yet (below 60%)', plNoGaps: 'Every unit is secure.', plPlan: 'With a Camday plan, your child gets a gap-repair practice set for each of these units, then the full course.', plCta: 'See the plans', est0: 'Estimate' },
+      plGaps: 'Units that are not secure yet (below 60%)', plNoGaps: 'Every unit is secure.', plPlan: 'With a Camday plan, your child gets a gap-repair practice set for each of these units, then the full course.', plCta: 'See the plans', est0: 'Estimate',
+      hw: 'Homework from school', hwDue: d => `due ${d}`, hwDone: 'done', hwStarted: 'started, not passed yet', hwTodo: 'not started' },
     vi: { hi: n => `Kính gửi Quý phụ huynh,`, wk: n => `Tuần học của ${n} trên Camday`, mins: 'phút học', lessons: 'bài học đã xong', qs: 'câu luyện tập đã làm', prev: m => `tuần trước: ${m} phút`, first: 'Tổng từ khi bắt đầu',
       tests: 'Unit Test trong tuần', none: 'Tuần này con chưa làm Unit Test nào.', passed: 'đạt', notyet: 'chưa đạt', weak: 'Cần ôn thêm', allGood: 'Hiện chưa có unit nào yếu – rất tốt.',
       next: 'Tuần tới', cont: u => `Học tiếp ${u}.`, redo: u => `Ôn lại ${u}, rồi làm lại Unit Test.`, idle: n => `Tuần này ${n} chưa học. Mỗi ngày 20 phút là đủ giữ nhịp học.`,
       est: c => isCheckpoint(c) ? 'Dự đoán điểm Checkpoint (nếu thi hôm nay)' : 'Dự đoán bài kiểm tra cuối Stage (nếu thi hôm nay)', estLine: e => `khoảng ${e.scale} / 6.0 (từ ${e.low} đến ${e.high}), dựa trên ${e.tested}/${e.total} Unit Test`, estRange: e => `từ ${e.low} đến ${e.high}, dựa trên ${e.tested}/${e.total} Unit Test`,
       weeks: (w, k) => `còn ${w} tuần đến kỳ thi ${k}`, open: 'Mở Camday', unsub: 'Ngừng nhận email hằng tuần', why: n => `Quý phụ huynh nhận email này vì ${n} đã thêm địa chỉ email của Quý phụ huynh trên Camday.`,
       plSub: n => `Kết quả kiểm tra đầu vào của ${n} – Camday`, plTitle: n => `Kết quả kiểm tra đầu vào của ${n}`, plLvl: (s, p) => `Bài kiểm tra Stage ${s}: ${p}%`, plReady: s => `Con đã sẵn sàng học Stage ${s}.`, plBack: s => `Camday khuyên con nên học Stage ${s} trước.`,
-      plGaps: 'Các unit con chưa vững (dưới 60%)', plNoGaps: 'Con đã vững tất cả các unit.', plPlan: 'Khi đăng ký gói Camday, con có bộ bài tập vá lỗ hổng cho từng unit trên, sau đó học toàn bộ khoá học.', plCta: 'Xem các gói học', est0: 'Dự đoán' }
+      plGaps: 'Các unit con chưa vững (dưới 60%)', plNoGaps: 'Con đã vững tất cả các unit.', plPlan: 'Khi đăng ký gói Camday, con có bộ bài tập vá lỗ hổng cho từng unit trên, sau đó học toàn bộ khoá học.', plCta: 'Xem các gói học', est0: 'Dự đoán',
+      hw: 'Bài về nhà của trường', hwDue: d => `hạn ${d}`, hwDone: 'đã xong', hwStarted: 'đang làm, chưa đạt', hwTodo: 'chưa bắt đầu' }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const unitName = (u, lang) => `${courseName(Math.floor(Number(String(u.unit).match(/stage(\d+)/)[1])), lang)} · Unit ${u.n}${u.t ? ': ' + u.t : ''}`;
@@ -71,7 +73,7 @@
   const btn = (href, t) => `<p style="margin:20px 0 4px"><a href="${esc(href)}" style="display:inline-block;background:#F3BF69;color:#1D2433;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:10px">${esc(t)}</a></p>`;
   const stat = (big, small) => `<td width="33%" align="center" style="padding:12px 6px;background:#F4F8FD;border-radius:12px"><div style="font-size:26px;font-weight:bold">${big}</div><div style="font-size:12px;color:#6B7280">${esc(small)}</div></td>`;
 
-  // d: { lang, name, first, mins, mins_prev, lessons, questions, tests:[{unit,n,t,pct,passed}], current:{unit,n,t}, courses:[{code, units:[{unit,n,t,best}]}], exam, unsub, site }
+  // d: { lang, name, first, mins, homework?:[{unit,n,t,due,passed,started}], mins_prev, lessons, questions, tests:[{unit,n,t,pct,passed}], current:{unit,n,t}, courses:[{code, units:[{unit,n,t,best}]}], exam, unsub, site }
   function weeklyEmail(d, now = new Date()) {
     const L = T[d.lang === 'vi' ? 'vi' : 'en'], lang = d.lang === 'vi' ? 'vi' : 'en', site = d.site || 'https://camday.academy';
     const weak = []; (d.courses || []).forEach(c => c.units.forEach(u => { if (u.best != null && u.best < 70) weak.push(u); }));
@@ -81,8 +83,12 @@
     const ests = (d.courses || []).map(c => ({ c, e: estimate(c.units, Object.fromEntries(c.units.map(u => [u.unit, u.best]))) }));
     const exam = d.exam || sessions(now, 1)[0].key, wl = weeksLeft(exam, now);
     const tline = t => `${unitName(t, lang)} – ${t.pct}% (${t.passed ? L.passed : L.notyet})`;
+    // school homework (only for students of a class): unit, due date, done = its Unit Test passed
+    const hw = d.homework || [], due = x => new Date(x + 'T00:00:00Z').toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const hline = h => `${unitName(h, lang)} – ${L.hwDue(due(h.due))}: ${h.passed ? L.hwDone : h.started ? L.hwStarted : L.hwTodo}`;
     const text = [L.hi(d.name), '', L.wk(d.name) + (d.first ? ` (${L.first})` : ''),
       `${d.mins} ${L.mins}${d.mins_prev != null && !d.first ? ` (${L.prev(d.mins_prev)})` : ''} · ${d.lessons} ${L.lessons} · ${d.questions} ${L.qs}`, '',
+      ...(hw.length ? [L.hw + ':', ...hw.map(h => '- ' + hline(h)), ''] : []),
       L.tests + ':', ...(d.tests.length ? d.tests.map(t => '- ' + tline(t)) : [L.none]), '',
       L.weak + ':', ...(weak.length ? weak.map(u => `- ${unitName(u, lang)} (${u.best}%)`) : [L.allGood]), '',
       ...ests.flatMap(({ c, e }) => [`${L.est(c.code)} – ${courseName(c.code, lang)}: ${L.estLine(e)}; ${L.weeks(wl, sessionLabel(exam, lang))}`]), '',
@@ -91,6 +97,7 @@
       p(esc(L.hi(d.name))), d.first ? p(esc(L.first), 'color:#6B7280;font-size:13px') : '',
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="6"><tr>${stat(d.mins, L.mins)}${stat(d.lessons, L.lessons)}${stat(d.questions, L.qs)}</tr></table>`,
       d.mins_prev != null && !d.first ? p(esc(L.prev(d.mins_prev)), 'color:#6B7280;font-size:13px') : '',
+      hw.length ? h2(L.hw) + `<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${hw.map(h => `<li${h.passed ? '' : ' style="color:#B54708"'}>${esc(hline(h))}</li>`).join('')}</ul>` : '',
       h2(L.tests), d.tests.length ? d.tests.map(t => bar(`${unitName(t, lang)} – ${t.passed ? L.passed : L.notyet}`, Math.round(t.pct), !t.passed)).join('') : p(esc(L.none)),
       h2(L.weak), weak.length ? weak.map(u => bar(unitName(u, lang), u.best, true)).join('') : p(esc(L.allGood)),
       ...ests.map(({ c, e }) => h2(`${L.est(c.code)} – ${courseName(c.code, lang)}`) + p(`<b style="font-size:20px">${e.scale} / 6.0</b> &nbsp;${esc(L.estRange(e))}`) + p(esc(L.weeks(wl, sessionLabel(exam, lang))), 'color:#6B7280;font-size:13px')),

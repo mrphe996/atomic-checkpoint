@@ -92,6 +92,17 @@ with sync_playwright() as p:
         pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:has-text("Submit")'); pg.wait_for_timeout(3000)
         res = pg.inner_text('#main')
         ok('Listening:' in res and 'Reading:' in res and 'writing being marked' in res and 'went wrong' not in res, f'T3 {name}: results show marks per skill and the writing as pending')
+        gr = pg.query_selector('#grammarResult')
+        ok(gr is not None and 'Practise this grammar' in gr.inner_text() and pg.query_selector('#grammarResult a[href^="#gr-"]') is not None, f'GR1 {name}: results show the grammar questions by lesson, with Practise this grammar')
+        # --- Help on a grammar question opens the grammar part of the lesson video
+        pred = "q => QE.grammarHelp(q) && !(Core.cur().items[q.id] || {}).done"
+        if pg.evaluate(f"Core.sec('1.2').req.some({pred})"):
+            open_q(pg, '1.2', 'req', pred)
+            pg.click('.qcard .hintbtn'); pg.wait_for_timeout(300); pg.click('.qcard .grhelp'); pg.wait_for_timeout(800)
+            ok(pg.query_selector('.modal .grvid video') is not None and 'Grammar ·' in pg.inner_text('.modal'), f'GR2 {name}: Help on a grammar question plays the grammar part of the lesson video')
+            pg.click('.modal-bg button:has-text("Back to the question")'); pg.wait_for_timeout(300)
+            ok(pg.query_selector('.qcard') is not None and pg.query_selector('.modal') is None, f'GR3 {name}: closing it goes back to the same question')
+        else: ok(False, f'GR2 {name}: lesson 1.2 has a grammar question')
         ok(not errs, f'E1 {name}: no page errors {errs[:1]}')
         b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]

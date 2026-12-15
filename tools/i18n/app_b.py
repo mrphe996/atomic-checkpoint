@@ -534,3 +534,21 @@ ROWS += [
     ('{} of {} passed the Unit Test · {} started · {} not started', '{} / {} đã đạt Unit Test · {} đã bắt đầu · {} chưa bắt đầu', '{} من {} اجتازوا اختبار الوحدة · {} بدأوا · {} لم يبدأوا', '{1} में से {0} ने यूनिट टेस्ट पास किया · {2} ने शुरू किया · {3} ने शुरू नहीं किया', '{1} 人中 {0} 人通过单元测试 · {2} 人已开始 · {3} 人未开始'),
     ('Who still needs to do it ({})', 'Ai còn phải làm ({})', 'من لا يزال عليه إنجازه ({})', 'किसे अभी करना है ({})', '还需完成的学生（{}）'),
 ]
+# footer products and company line (15 Dec 2026)
+ROWS += [
+    ("Products", "Sản phẩm", "المنتجات", "उत्पाद", "产品"),
+    ("Camday learning platform", "Nền tảng học Camday", "منصة Camday للتعلّم", "Camday लर्निंग प्लेटफ़ॉर्म", "Camday 学习平台"),
+    ("Tutor Camday (AI)", "Tutor Camday (AI)", "Tutor Camday (ذكاء اصطناعي)", "Tutor Camday (AI)", "Tutor Camday（AI）"),
+    ("Experiments & simulations", "Thí nghiệm & mô phỏng", "التجارب والمحاكاة", "प्रयोग और सिमुलेशन", "实验与模拟"),
+    ("Tax code:", "Mã số thuế:", "الرقم الضريبي:", "टैक्स कोड:", "税号："),
+    ("Address:", "Địa chỉ:", "العنوان:", "पता:", "地址："),
+]
+# ESL grammar help and Unit Test grammar (15 Dec 2026)
+ROWS += [
+    ("💡 Help me", "💡 Giúp mình", "💡 ساعدني", "💡 मेरी मदद करें", "💡 帮帮我"),
+    ("▶ Watch the grammar: {t}", "▶ Xem phần ngữ pháp: {t}", "▶ شاهد القواعد: {t}", "▶ व्याकरण देखें: {t}", "▶观看语法讲解：{t}"),
+    ("Back to the question", "Quay lại câu hỏi", "العودة إلى السؤال", "प्रश्न पर वापस जाएँ", "返回题目"),
+    ("Grammar in this Unit Test", "Ngữ pháp trong Unit Test này", "القواعد في اختبار هذه الوحدة", "इस यूनिट टेस्ट में व्याकरण", "本单元测试中的语法"),
+    ("Practise this grammar (lesson {t})", "Luyện phần ngữ pháp này (bài {t})", "تدرّب على هذه القاعدة (الدرس {t})", "यह व्याकरण अभ्यास करें (पाठ {t})", "练习这个语法（第 {t} 课）"),
+    ("✓ All right", "✓ Đúng hết", "✓ كلها صحيحة", "✓ सब सही", "✓ 全对"),
+]
