@@ -1,8 +1,8 @@
-// POST /api/speak  { stage, topic, goal, words: [..], history: [{ r: 'a' | 'u', t }], end }
+// POST /api/speak  { learnerId, stage, topic, goal, words: [..], history: [{ r: 'a' | 'u', t }], end }
 // ESL speaking practice: the learner talks, an AI tutor answers one short turn at a time (Anthropic API, ANTHROPIC_API_KEY secret).
-// Signed-in users only, SPEAK_DAILY turns per user per day. Without a key, over the limit, or if the model fails, it answers
+// Signed-in users only, for a learner of theirs with the 1-year plan (has_tutor) or a tester; SPEAK_DAILY turns per user per day. Without a key, over the limit, or if the model fails, it answers
 // { via: 'none' } and the browser uses its own scripted partner, so the room always works. Nothing the learner says is stored.
-import { send, readJson, getUser, db, env } from './supa.js';
+import { send, readJson, getUser, db, env, ownsLearner } from './supa.js';
 
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>{}`]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const LEVEL = n => (n <= 3 ? 'a complete beginner aged about 7 (CEFR pre-A1 to A1): use sentences of at most 7 very common words'
@@ -46,6 +46,9 @@ export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
   const b = (await readJson(req)) || {};
   if (!b.topic || typeof b.topic !== 'string') return [400, { error: 'bad_request' }];
+  if (!(await ownsLearner(user.id, b.learnerId, f))) return [403, { error: 'not_your_learner' }];
+  // the AI partner belongs to the 1-year plan; without it the browser's scripted partner answers (costs nothing)
+  if (!(await db('rpc/has_tutor', { method: 'POST', body: { p_learner: b.learnerId } }, f))) return [200, { via: 'none', reason: 'plan' }];
   const since = new Date(Date.now() - 864e5).toISOString();
   let used = 0; try { used = ((await db(`ai_marks?user_id=eq.${user.id}&unit=eq.speak&at=gte.${since}&select=id`, {}, f)) || []).length; } catch (e) { used = 0; }
   if (used >= Number(env('SPEAK_DAILY', '80'))) return [200, { via: 'none', limited: true }];

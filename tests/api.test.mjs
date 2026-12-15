@@ -358,3 +358,24 @@ test('show-your-working (steps): either method scores, method marks on a wrong a
   assert.equal(g.ok, false); assert.ok(g.frac > 0 && g.frac < 1, 'method marks for the right first step'); assert.equal(g.fb[0], t.fb);
   assert.equal(G.scoreTest([q], { [q.id]: { w: [], v: '1' } }).auto, 0);
 });
+
+// AI speaking partner: only a learner of yours with the 1-year plan reaches the model (6 months → the free scripted partner)
+test('speak: owner and 1-year plan checked on the server', async () => {
+  const speak = await import(base + 'speak.js');
+  const { f } = fakeSupabase(); let plan = false, ai = 0;
+  const f2 = async (url, opt = {}) => {
+    if (String(url).endsWith('/rest/v1/rpc/has_tutor')) { assert.equal(JSON.parse(opt.body).p_learner, KID); return { ok: true, status: 200, text: async () => JSON.stringify(plan) }; }
+    if (String(url).startsWith('https://api.anthropic.com/')) { ai++; return { ok: true, json: async () => ({ content: [{ type: 'text', text: '{"reply":"Hello!","fix":null}' }] }) }; }
+    if (String(url).includes('/rest/v1/ai_marks')) return { ok: true, status: 201, text: async () => '[]' };
+    return f(url, opt);
+  };
+  process.env.ANTHROPIC_API_KEY = 'k';
+  try {
+    const body = { learnerId: KID, stage: 7, topic: 'Food', history: [] };
+    assert.equal((await speak.handle(req('POST', 'tB', body), f2))[0], 403, 'someone else\'s learner');
+    assert.deepEqual(await speak.handle(req('POST', 'tA', body), f2), [200, { via: 'none', reason: 'plan' }], '6-month plan: no AI');
+    assert.equal(ai, 0);
+    plan = true; const [s, b] = await speak.handle(req('POST', 'tA', body), f2);
+    assert.equal(s, 200); assert.equal(b.via, 'ai'); assert.equal(ai, 1);
+  } finally { delete process.env.ANTHROPIC_API_KEY; }
+});

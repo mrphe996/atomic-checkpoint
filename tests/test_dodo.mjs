@@ -79,5 +79,17 @@ assert.deepStrictEqual(await webhook(await H(raw), raw, E, hook(pay({ status: 'p
 assert.ok(!calls.some(c => /card_grant/.test(c.url)));
 assert.strictEqual((await webhook(await H(raw), raw, E, fake([[/payments/, [500, {}]]]), now))[0], 502, 'Dodo down: let Dodo retry');
 assert.deepStrictEqual(await webhook(await H(raw), raw, E, fake([[/payments/, [404, {}]]]), now), [200, { ignored: 'unknown payment' }]);
+// refunds and disputes: read back, close only when the money went back in full
+const rv = p => fake([[/payments\/pay_1/, [200, p]], [/rpc\/card_revoke/, [200, { revoked: true }]]]);
+const refund = JSON.stringify({ type: 'refund.succeeded', data: { payment_id: 'pay_1', refund_id: 'ref_1' } });
+const revoked = async (p, r = refund) => { calls = []; await webhook(await H(r), r, E, rv(p), now); const c = calls.find(x => /card_revoke/.test(x.url)); return c && JSON.parse(c.o.body); };
+assert.deepStrictEqual(await revoked(pay({ refunds: [{ refund_id: 'ref_1', status: 'succeeded', amount: 13300, is_partial: false }] })), { p_txn: 'pay_1', p_full: true, p_note: 'refund.succeeded 133.00 USD' });
+assert.strictEqual((await revoked(pay({ refunds: [{ status: 'succeeded', amount: 3000, is_partial: true }] }))).p_full, false, 'a partial refund keeps the course');
+assert.strictEqual((await revoked(pay({ refunds: [{ status: 'succeeded', amount: 3000, is_partial: true }, { status: 'succeeded', amount: 10300, is_partial: true }] }))).p_full, true, 'partial refunds adding up to the whole');
+assert.strictEqual((await revoked(pay({ refunds: [{ status: 'pending', amount: 13300, is_partial: false }] }))).p_full, false, 'a refund not yet through');
+const lost = JSON.stringify({ type: 'dispute.lost', data: { payment_id: 'pay_1', dispute_id: 'dsp_1' } });
+assert.strictEqual((await revoked(pay({ disputes: [{ dispute_status: 'dispute_lost' }] }), lost)).p_full, true);
+const opened = JSON.stringify({ type: 'dispute.opened', data: { payment_id: 'pay_1' } });
+assert.deepStrictEqual(await webhook(await H(opened), opened, E, rv(pay()), now), [200, { ignored: 'dispute.opened' }], 'an open dispute changes nothing yet');
 assert.strictEqual(fmt(2573246, 'VND'), '2,573,246 VND'); assert.strictEqual(fmt(10165, 'USD'), '101.65 USD');
 console.log('dodo ok');
