@@ -41,31 +41,44 @@ function page({ path, title, desc, h1, body, crumbs, ld }) {
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/camday_icon.svg">
 <script type="application/ld+json">${JSON.stringify(bc)}</script>
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}<style>
-body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0E1B3D;background:#fff}
-header,main,footer{max-width:960px;margin:0 auto;padding:16px 20px}
-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header img{height:34px;width:auto}
-nav a,footer a{color:#0E1B3D;margin-right:14px;white-space:nowrap}
-.crumbs{font-size:14px;color:#555}.crumbs a{color:#555}
-h1{font-size:32px;line-height:1.2;margin:8px 0 12px}h2{font-size:22px;margin:28px 0 8px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.facts li{background:#F3F7FD;border-radius:8px;padding:8px 14px}
-.cta{display:inline-block;background:#0E1B3D;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 12px 8px 0}
-.cta.alt{background:#fff;color:#0E1B3D;border:2px solid #0E1B3D}
-.units{padding-left:20px}.units li{margin:6px 0}.units small{color:#555}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0;list-style:none}
-.grid a{display:block;border:1px solid #D5DDEA;border-radius:8px;padding:12px;text-decoration:none;color:#0E1B3D}
-footer{font-size:14px;color:#555;border-top:1px solid #E6EAF0;margin-top:40px}
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Camday design system: Lexend, ink #222, yellow #FFE555, mint, cream */
+body{margin:0;font:17px/1.6 Lexend,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#222;background:#fff}
+header,main,footer{max-width:1000px;margin:0 auto;padding:16px 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #E4E4E4;max-width:none;padding:14px max(20px,calc((100% - 1000px)/2))}
+header img{height:34px;width:auto;display:block}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#222;text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px}nav a:hover{background:#FFF7CC}
+nav a.go{background:#222;color:#fff}nav a.go:hover{background:#000}
+.crumbs{font-size:14px;color:#6b6b6b;margin:18px 0 0}.crumbs a{color:#6b6b6b}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:10px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;margin:34px 0 12px;font-weight:600}
+main>p{max-width:720px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.facts li{background:#E8F9E8;border:1px solid #BEF2BD;border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.cta{display:inline-block;background:#FFE555;color:#222;border:2px solid #222;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;margin:10px 12px 8px 0;box-shadow:0 3px 0 #222}
+.cta:hover{transform:translateY(1px);box-shadow:0 2px 0 #222}
+.cta.alt{background:#fff}
+.units{padding-left:22px}.units li{margin:10px 0}.units small{color:#6b6b6b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:0;list-style:none}
+.grid a{display:block;border:1.5px solid #E4E4E4;border-radius:16px;padding:16px;text-decoration:none;color:#222;background:#fff;transition:border-color .15s,background .15s}
+.grid a:hover{border-color:#222;background:#FFF7CC}.grid b{font-size:19px}.grid small{color:#6b6b6b}
+a:focus-visible{outline:3px solid #287C34;outline-offset:2px}
+footer{font-size:14px;color:#6b6b6b;border-top:1px solid #E4E4E4;margin-top:48px}footer a{color:#222;margin-right:14px}
+@media (max-width:560px){nav a{padding:6px 9px;font-size:14px}.grid{grid-template-columns:1fr 1fr}.grid a{padding:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><a href="/"><img src="/camday_logo.svg" alt="Camday" width="145" height="34"></a>
-<nav><a href="/science/">Science</a><a href="/maths/">Maths</a><a href="/english/">English</a><a href="/#pricing">Học phí</a><a href="/#signin">Đăng nhập</a></nav></header>
+<nav><a href="/science/">Science</a><a href="/maths/">Maths</a><a href="/english/">English</a><a href="/#pricing">Học phí</a><a class="go" href="/#signin">Đăng nhập</a></nav></header>
 <main>
 <p class="crumbs">${crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a> › ` : esc(c[0]))).join('')}</p>
 <h1>${esc(h1)}</h1>
 ${body}
 </main>
-<footer><p>Camday – học Cambridge Science, Maths và English Stage 1–9 trực tuyến. <a href="/#help">Trợ giúp</a> <a href="/#terms">Điều khoản</a> <a href="/#privacy">Quyền riêng tư</a></p></footer>
+<footer><p><a href="/"><b>Camday</b></a> – học Cambridge Science, Maths và English Stage 1–9 trực tuyến.</p><p><a href="/">Trang chủ Camday</a><a href="/#help">Trợ giúp</a><a href="/#terms">Điều khoản</a><a href="/#privacy">Quyền riêng tư</a></p><p>Công ty TNHH Công nghệ và Đào tạo Giáo dục Atomic · MST 0110603466</p></footer>
 </body>
 </html>
 `;
@@ -103,9 +116,10 @@ for (const [slug, S] of Object.entries(SUBJ)) {
     desc: `${S.vi} Cambridge Stage 1–9 bằng tiếng Anh cho học sinh Primary và Lower Secondary: bài học video, bài luyện cho từng chủ đề và Unit Test. Chọn Stage để xem nội dung.`,
     h1: `${S.en}: Stage 1 đến 9`,
     body: `<p>${esc(S.blurb)}</p>
+<p><a class="cta" href="/#courses-${slug === 'english' ? 'esl' : slug}">Học thử miễn phí trên Camday</a></p>
 <h2>Chọn Stage</h2>
 <ul class="grid">${live.map(c => `<li><a href="/${slug}/stage-${c.n}/"><b>Stage ${c.n}</b><br><small>${level(c.n)} · ${nf(c.st.lessons)} bài học</small></a></li>`).join('')}</ul>
-<p><a class="cta" href="/#courses-${slug === 'english' ? 'esl' : slug}">Xem trong ứng dụng</a></p>`,
+<p><a class="cta alt" href="/">Trang chủ Camday</a></p>`,
     crumbs: [['Camday', '/'], [S.name, path]] }));
 }
 
