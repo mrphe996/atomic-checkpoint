@@ -1518,7 +1518,7 @@ body.focus-mode .toc,body.focus-mode .tocbtn,body.focus-mode .mainnav,body.focus
 .fleft{font-size:14px;color:var(--t-575757,#575757)}
 .fbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
 .fcard{margin:0}
-.ffoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 4px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(247,250,254,0),var(--b-FFFFFF,#FFFFFF) 35%)}
+.ffoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px 6px;position:sticky;bottom:0;background:var(--b-FFFFFF,#FFFFFF);border-top:1px solid var(--l-E4E4E4,#E4E4E4);box-shadow:0 -6px 14px rgba(34,34,34,.06)}
 .ffoot .btn.big{min-width:160px}
 .ffoot .btn[disabled]{opacity:.45;box-shadow:none}
 .fwords{display:none}.fwords.open{display:block}
@@ -1680,7 +1680,7 @@ select{max-width:100%}
 .chip.on svg.ti-i:not(.ti-art){fill:currentColor}
 @media (max-width:640px){.lbtable .lbrow:not(.trow):not(.srow2){grid-template-columns:32px minmax(0,1fr) auto auto;gap:8px}}
 /* the level toast's animation sets transform, so centre it with margins instead */
-.lvtoast{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.lvtoast{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);text-align:center;transform:none}   /* with reduced motion there is no animation to override the old translateX(-50%) */
 .wstats div{min-width:0;flex:1}
 .mainnav .navlogin{display:none}
 @media (max-width:374px){.top.guest #signInLink{display:none}.top.guest .mainnav .navlogin{display:block}}
@@ -3033,6 +3033,36 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (max-width:640px){.hwfields{grid-template-columns:1fr}.gaprow{grid-template-columns:minmax(0,1fr) 60px 60px}.gaprow .btn{grid-column:1/-1;justify-self:start}}
 /* homework on the learner's Today list */
 .todo li.hw .tt small b{color:var(--t-DD0035,#DD0035)}
+
+/* phones: the practice room header in two short rows (title; tools) and the three levels side by side, so the question shows sooner */
+@media (max-width:640px){
+  .fhead{gap:8px;padding:10px 0 6px}
+  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 0;min-width:0;height:40px;padding:0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
+  .fhead #reportQ{flex:0 0 44px}
+  .fhead .flong{display:none}
+  .flevels{flex-wrap:nowrap;gap:6px}
+  .flevels:has(> .flv:nth-child(4)){flex-wrap:wrap}.flevels:has(> .flv:nth-child(4)) .flv{flex:1 1 calc(50% - 6px)}   /* Maths has four levels: two by two */
+  .flv{min-width:0;padding:6px 8px;column-gap:0;grid-template-columns:1fr}
+  .flv .fdot{display:none}
+  .flv b{font-size:15px}.flv small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* phones: the hero numbers two by two instead of one half-width card per row */
+@media (max-width:640px){
+  .phero-side,.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .phero-side>.dstat,.dstats>.dstat{padding:12px 14px!important;gap:10px;min-width:0}
+  .dstat b{font-size:20px}.dstat small{font-size:12.5px}
+}
+/* tablets: hero numbers share the row evenly (no single card left on a line of its own) */
+@media (min-width:641px) and (max-width:1024px){.dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}}
+/* touch screens: finger-sized hit areas without changing the look (Apple asks for about 44 px) */
+@media (pointer:coarse){
+  .track .mk::after{content:'';position:absolute;inset:-12px;border-radius:50%}
+  .u4crumbs{gap:0 2px}.u4crumbs a{padding:8px}   /* flex rows: taller links, no overlap when the trail wraps */
+  .crumb{line-height:2.6}.crumb a{display:inline-block;padding:8px 2px;margin:-8px 0}
+  #setWeekly{width:22px;height:22px}
+  .sphear{padding:10px 0;margin:-6px 0}
+}
+@media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

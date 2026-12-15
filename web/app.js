@@ -1644,7 +1644,7 @@
       F.head.append(wbtn); F.head.after(drawer);
     }
     if (hasNotes()) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewNotes', onclick: () => openReader(s.id) }, '📖 Notes'));
-    if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, s.pdf[0].kind === 'revision' ? '📄 Revision Note' : '📄 Review the PDF'));
+    if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, ...(s.pdf[0].kind === 'revision' ? ['📄 ', el('span', { class: 'flong' }, 'Revision '), 'Note'] : ['📄 ', el('span', { class: 'flong' }, 'Review the '), 'PDF'])));   // phones show the short label
     const repBtn = el('button', { type: 'button', class: 'btn small ghost fexit', id: 'reportQ', title: 'Report a problem with this question', 'aria-label': 'Report a problem with this question' }, '⚑');
     F.head.append(repBtn, leaveBtn);
     const levels = el('div', { class: 'flevels', role: 'tablist' }); const strip = el('div', { class: 'fstrip' });
