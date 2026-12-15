@@ -3017,3 +3017,18 @@ body.exam-mode .tddock{display:none}
 .tdnudge{max-width:300px;background:#FFFFFF;border:2px solid #222222;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px rgba(34,34,34,.18);animation:deal .45s cubic-bezier(.2,.8,.2,1) both;position:relative}.tdnudge::after{content:"";position:absolute;right:28px;bottom:-9px;width:14px;height:14px;background:#FFFFFF;border-right:2px solid #222222;border-bottom:2px solid #222222;transform:rotate(45deg)}.tdnudge span{font-size:14px;color:#575757}.tdnudge .btnrow{margin-top:6px;gap:6px}
 body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used to cover the Tutor */
 .wkbtn{white-space:nowrap}.wkbox{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:14px;border:1px solid #E4E4E4;border-radius:12px;background:#F9F9F9;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}.wkbox img{width:120px;max-height:160px;object-fit:cover;border-radius:8px;border:1px solid #CACACA;flex:none}.wkbox p{margin:4px 0 0}.wkbox.ok{background:#E8F9E8;border-color:#BEF2BD}.wkbox.busy .wkwait{animation:pulse 1.2s ease-in-out infinite}@media (max-width:560px){.wkbox{flex-direction:column}.wkbox img{width:100%;max-height:220px}}
+/* school homework and class gaps */
+.hwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin:0 0 18px}.hwcard h3{margin:0 0 10px}
+.hwlist{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.hwrow{border:1px solid #E4E4E4;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*70ms)}
+.hwrow.late{border-color:#F08A4B;background:#FDECEC}.hwhead{display:flex;gap:10px;align-items:baseline}.hwhead>span:first-child{flex:1;min-width:0}.hwdue{font-size:13px;font-weight:600;white-space:nowrap}.hwrow.late .hwdue{color:#DD0035}
+.hwnote{margin:0;font-size:14px;color:#575757}
+.hwbar{display:flex;height:10px;border-radius:99px;background:#F2F2F2;overflow:hidden}.hwbar i{display:block;height:100%;transform-origin:left;animation:draw .8s cubic-bezier(.2,.7,.2,1) both}.hwbar i.p{background:#287C34}.hwbar i.s{background:#FFE555}
+.hwrow details summary{cursor:pointer;font-size:13px;font-weight:600}.hwrow details p{margin:6px 0 0;font-size:14px}
+.hwform{border-top:1px solid #E4E4E4;padding-top:12px;display:flex;flex-direction:column;gap:8px}.hwfields{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}.hwfields select,.hwfields input,.hwform>input{min-width:0}
+.gaprow{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px auto;gap:10px;align-items:center;padding:10px 0 10px 12px;border-bottom:1px solid #E4E4E4;border-left:4px solid #E4E4E4;animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*60ms)}
+.gaprow:last-child{border-bottom:0}.gaprow.weak{border-left-color:#F08A4B}.gaprow.ok{border-left-color:#FFE555}.gaprow.strong{border-left-color:#287C34}
+.gapnum{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.gapnum b{font:700 18px Outfit,sans-serif}.gapnum small{font-size:11px;color:#575757}
+@media (max-width:640px){.hwfields{grid-template-columns:1fr}.gaprow{grid-template-columns:minmax(0,1fr) 60px 60px}.gaprow .btn{grid-column:1/-1;justify-self:start}}
+/* homework on the learner's Today list */
+.todo li.hw .tt small b{color:#DD0035}

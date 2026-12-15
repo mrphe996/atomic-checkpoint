@@ -698,16 +698,25 @@
     box.append(head);
     if (Core.freeMode()) { box.append(el('p', { class: 'muted', style: 'margin:0' }, 'A short list of what to do each day comes with the full course.'), el('a', { class: 'btn small gold', href: '#plans' }, 'See plans')); return box; }
     const body = el('div', {}, Loading.skeleton('lines')); box.append(body);
-    bestP().then(best => {
+    const hwP = Core.orgStudent() && Backend.myHomework ? Backend.myHomework(st.id).catch(() => []) : Promise.resolve([]);   // a school student's homework comes first
+    Promise.all([bestP(), hwP]).then(([best, hw]) => {
       const RC = window.ReportCore, rev = revNow(), T = SC.day(), due = SC.dueToday(rev, myCards(rev), T).length, units = readyUnits();
       const exam = ((Core.S.states || {}).plan || {}).exam || RC.sessions(new Date(), 1)[0].key, pl = RC.plan(RC.estimate(units, best), RC.weeksLeft(exam));
       const tg = SC.targets(SC.strengths(units, statesNow(), best));
       const tasks = SC.today({ due, reviewed: rev._r === T, planUnit: ((pl.weeks[0] || {}).units || [])[0], target: tg.length > 0, targetDone: rev._t === T });
       body.innerHTML = '';
+      const td = new Date().toISOString().slice(0, 10), fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      const hwRows = (hw || []).filter(h => !h.passed || h.due >= td).map(h => ({ k: 'hw', done: !!h.passed, h }));
+      tasks.unshift(...hwRows);
       if (!tasks.length) { body.append(el('p', { class: 'muted', style: 'margin:0' }, 'Start a lesson – your daily list fills up as you practise.')); return; }
       const done = tasks.filter(t => t.done).length;
       head.append(el('span', { class: 'tcount', 'aria-label': `${done} of ${tasks.length} done` }, `${done}/${tasks.length}`));
       body.append(el('ul', { class: 'todo' }, ...tasks.map((t, ti) => {
+        if (t.k === 'hw') { const h = t.h, late = !t.done && h.due < td, here = h.course === Core.STAGE;
+          return el('li', { class: 'hw' + (t.done ? ' done' : ''), style: `--d:${ti}` }, el('a', { href: here ? '#u-' + h.unit : '#stage-' + h.course, class: 'trow' }, icTile('school', 4),
+            el('span', { class: 'tt' }, el('b', {}, `Homework: ${here ? '' : RC.courseName(h.course) + ' · '}Unit ${h.unit}`),
+              el('small', {}, t.done ? 'Unit Test passed' : late ? el('b', {}, `Was due ${fmt(h.due)}`) : `Pass the Unit Test by ${fmt(h.due)}`, h.note ? ` · ${h.note}` : '')),
+            el('span', { class: 'tgo', 'aria-hidden': 'true' }, t.done ? '✓' : '›'))); }
         const [href, icon, c, title, sub] = t.k === 'review' ? ['#review', 'repeat', 3, 'Review cards', t.done ? 'Done for today' : t.n === 1 ? '1 card' : `${t.n} cards`]
           : t.k === 'unit' ? ['#u-' + t.u.n, null, 0, `Study Unit ${t.u.n}`, t.u.t]
           : ['#target', 'target-arrow', 1, 'Target practice', t.done ? 'Done for today' : `10 questions · ${tg.map(u => `Unit ${u.n}`).join(', ')}`];

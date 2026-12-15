@@ -11,6 +11,11 @@
     bad_names: 'Write one full name per line (2 to 80 letters), at most 100 names at a time.', manager_only: 'Only the school manager can do this.', not_in_org: 'This account is not part of a school.',
     email_taken: 'This e-mail already has a Camday account. Use another e-mail.', slug_taken: 'This login code is already used by another school.', bad_class: 'Give the class a name and a stage from 1 to 9.',
     bad_teacher: 'Choose a teacher of your school.', seats_below_used: 'Seats cannot be fewer than the students who already have a login.', forbidden: 'You cannot open this class.', bad_request: 'Please check the form.', bad_email: 'Please write a valid e-mail.' };
+  Object.assign(ERRS, { bad_course: 'Choose a subject of this class’s stage.', bad_due: 'Choose a due date from today to 4 months ahead.', too_many: 'This class already has 20 open homework tasks.' });
+  const COURSE = { sci: 0, maths: 10, eng: 20 }, unitKey = (course, unit) => `stage${course}-unit${String(unit).padStart(2, '0')}`;
+  const IDX = {}, unitsOf = course => IDX[course] = IDX[course] || fetch(`content/stage${course}.json`).then(r => r.json()).then(j => (j.units || []).filter(u => u.ready !== false)).catch(() => []);
+  const courseName = c => (window.ReportCore ? ReportCore.courseName(c) : 'Stage ' + (c % 10));
+  const isoDay = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
   const day = t => (t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
   const csv = rows => rows.map(r => r.map(x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const download = (name, text) => { const a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
@@ -57,6 +62,7 @@
         el('h2', { style: 'margin:0 0 4px' }, `${c.name} · Stage ${c.stage}`),
         el('p', { class: 'muted', style: 'margin:0 0 16px' }, `${rows.length} student${rows.length === 1 ? '' : 's'}`, weak.length ? ['. Units to revise with the class: ', el('b', {}, weak.map(w => `${unitName(w[0])} (${Math.round(w[1] * 100)}%)`).join(', '))] : '')];
       const made = madeCard(org, c); if (made) out.push(made);
+      out.push(...(await workCards(org, c)));
       const actions = s => el('td', { class: 'orgacts' },
         el('button', { class: 'btn small ghost', type: 'button', onclick: () => modal('Reset password?', `${s.name} gets a new password. The old one stops working.`, [{ t: 'Cancel', cls: 'ghost' },
           { t: 'Reset', cls: 'primary', on: async () => { try { const r = await Backend.org.resetPassword(s.learner_id); S.made = [{ name: s.name, login: r.login, password: r.password }]; S.madeFor = c.id; render(); } catch (e) { toast(msg(e)); } } }]) }, 'Reset password'),
@@ -80,6 +86,47 @@
       return out;
     }
 
+    // homework with each student's state, and the class's units weakest first (org_class_work)
+    async function workCards(org, c) {
+      let w; try { w = await Backend.org.work(c.id); } catch (e) { return []; }
+      const courses = org.subjects.map(k => c.stage + COURSE[k]), titles = {};
+      await Promise.all(courses.map(async k => { (await unitsOf(k)).forEach(u => { titles[unitKey(k, u.n)] = u.t; }); }));
+      const name = (k, n) => `${courseName(k)} · Unit ${n}`, td = isoDay(0);
+      const hw = w.homework.map((h, i) => { const n = h.students.length, p = h.students.filter(x => x.passed).length, st = h.students.filter(x => x.started && !x.passed).length, late = h.due < td;
+        const left = h.students.filter(x => !x.passed);
+        return el('div', { class: 'hwrow' + (late ? ' late' : ''), style: `--d:${i}` },
+          el('div', { class: 'hwhead' }, el('span', {}, el('b', {}, name(h.course, h.unit)), titles[unitKey(h.course, h.unit)] ? el('span', { class: 'muted' }, ' ' + titles[unitKey(h.course, h.unit)]) : null),
+            el('span', { class: 'hwdue' }, late ? 'Was due ' : 'Due ', day(h.due)),
+            el('button', { class: 'frx', type: 'button', 'aria-label': `Delete homework ${name(h.course, h.unit)}`, onclick: () => modal('Delete this homework?', `${name(h.course, h.unit)} will disappear from your students’ Today list.`, [{ t: 'Keep', cls: 'ghost' },
+              { t: 'Delete', cls: 'danger', on: async () => { try { await Backend.org.deleteHomework(h.id); render(); } catch (e) { toast(msg(e)); } } }]) }, '×')),
+          h.note ? el('p', { class: 'hwnote' }, h.note) : null,
+          el('div', { class: 'hwbar', role: 'img', 'aria-label': `${p} of ${n} passed the Unit Test, ${st} started` }, el('i', { class: 'p', style: `width:${n ? 100 * p / n : 0}%` }), el('i', { class: 's', style: `width:${n ? 100 * st / n : 0}%` })),
+          el('small', { class: 'muted' }, `${p} of ${n} passed the Unit Test · ${st} started · ${n - p - st} not started`),
+          left.length && n ? el('details', {}, el('summary', {}, `Who still needs to do it (${left.length})`), el('p', {}, left.map(x => x.name + (x.started ? ' (started)' : '')).join(', '))) : null); });
+      // the form: subject, unit, due date, a short note
+      const subj = el('select', { id: 'hwCourse', 'aria-label': 'Subject' }, ...courses.map(k => el('option', { value: String(k) }, ['Science', 'Mathematics', 'English'][Math.floor(k / 10)])));
+      const unit = el('select', { id: 'hwUnit', 'aria-label': 'Unit' }), due = el('input', { type: 'date', id: 'hwDue', min: td, max: isoDay(120), value: isoDay(7), 'aria-label': 'Due date' });
+      const note = el('input', { type: 'text', id: 'hwNote', maxlength: 200, placeholder: 'A note for the class (optional)', 'aria-label': 'Note' }), e = errEl();
+      const fill = async () => { const us = await unitsOf(Number(subj.value)); unit.replaceChildren(...us.map(u => el('option', { value: String(u.n) }, `Unit ${u.n}: ${u.t}`))); };
+      subj.onchange = fill; await fill();
+      const form = el('div', { class: 'hwform', id: 'hwForm' }, el('div', { class: 'hwfields' }, subj, unit, due), note, e,
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'hwSet', onclick: async ev => { e.hidden = true; ev.currentTarget.disabled = true;
+          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); toast('Homework set'); render(); } catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Set homework')));
+      const pick = (k, n) => { subj.value = String(k); fill().then(() => { unit.value = String(n); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); unit.focus(); }); };
+      const hwCard = el('section', { class: 'card hwcard', id: 'orgHomework' }, el('h3', {}, 'Homework'),
+        hw.length ? el('div', { class: 'hwlist' }, ...hw) : el('p', { class: 'muted' }, 'No homework yet. Set a unit, and it appears on each student’s Today list.'), form);
+      // the class's units: first-try accuracy in practice and the Unit Test average, weakest first
+      const band = v => (v == null ? '' : v >= 80 ? 'strong' : v >= 60 ? 'ok' : 'weak');
+      const rows = w.units.filter(u => u.first != null || u.tested);
+      const gapCard = el('section', { class: 'card hwcard', id: 'orgGaps' }, el('h3', {}, 'Where the class needs help'),
+        rows.length ? el('p', { class: 'muted' }, 'Right first time in practice, and the average of each student’s best Unit Test. Weakest first.') : el('p', { class: 'muted' }, 'Nothing yet – this fills in once students have practised a unit.'),
+        ...rows.slice(0, 8).map((u, i) => { const m = u.unit.match(/^stage(\d+)-unit(\d+)$/), k = Number(m[1]), n = Number(m[2]);
+          return el('div', { class: 'gaprow ' + band(u.first), style: `--d:${i}` }, el('span', {}, el('b', {}, name(k, n)), titles[u.unit] ? el('small', { class: 'muted' }, ' ' + titles[u.unit]) : null, el('br'), el('small', { class: 'muted' }, `${u.started} started${u.tested ? ` · ${u.tested} took the Unit Test` : ''}`)),
+            el('span', { class: 'gapnum' }, el('b', {}, u.first == null ? '–' : `${u.first}%`), el('small', {}, 'first time')),
+            el('span', { class: 'gapnum' }, el('b', {}, u.test == null ? '–' : `${u.test}%`), el('small', {}, 'Unit Test')),
+            courses.includes(k) ? el('button', { class: 'btn small', type: 'button', onclick: () => pick(k, n) }, 'Set as homework') : null); }));
+      return [el('div', { class: 'hwgrid' }, hwCard, gapCard)];
+    }
     function classesTab(me) {
       const manager = me.role === 'manager', org = me.org;
       const cards = me.classes.map(c => el('button', { class: 'card lift orgclass', type: 'button', onclick: () => { S.cls = c.id; S.made = null; render(); } },

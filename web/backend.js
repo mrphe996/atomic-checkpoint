@@ -64,7 +64,25 @@
     const newAccount = async (email, name, role, country) => { if (D.accounts[email]) throw err('email_taken'); const id = uuid(), pw = newPw(), now = new Date().toISOString();
       D.accounts[email] = { id, email, pw: await sha(pw), profile: { id, role, display_name: name, country: country || 'VN', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now }, consents: [], learners: [], subscription: null, notifications: [], reports: [] };
       return { acc: D.accounts[email], pw }; };
+    // homework (same rules as supabase/migrations/20261215000900_org_homework.sql)
+    const ukey = (course, unit) => `stage${course}-unit${String(unit).padStart(2, '0')}`;
+    const canTeach = cid => { const { a, m, o } = myMem(); const c = O().classes.find(x => x.id === Number(cid) && x.org_id === o.id); if (!c || (m.role === 'teacher' && c.teacher_id !== a.id)) throw err('forbidden'); return c; };
+    const started = (lid, u) => Object.values(((D.progress[lid] || {})[u] || {}).items || {}).some(x => x && x.done);
+    const today0 = () => new Date().toISOString().slice(0, 10), addD = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+    const HW = () => (O().homework = O().homework || []);
     const ORG = {
+      async setHomework(cid, course, unit, due, note) { const c = canTeach(cid); course = Number(course); unit = Number(unit);
+        if (course % 10 !== c.stage || ![c.stage, c.stage + 10, c.stage + 20].includes(course)) throw err('bad_course');
+        if (!due || due < today0() || due > addD(120)) throw err('bad_due');
+        const id = HW().reduce((n, x) => Math.max(n, x.id), 0) + 1; HW().push({ id, class_id: c.id, course, unit, due, note: String(note || '').trim().slice(0, 200) || null }); save(); return id; },
+      async deleteHomework(id) { const h = HW().find(x => x.id === Number(id)); if (!h) throw err('forbidden'); canTeach(h.class_id); O().homework = HW().filter(x => x !== h); save(); },
+      async work(cid) { const c = canTeach(cid), kids = orgLearners(c.org_id).filter(l => l.class_id === c.id);
+        const homework = HW().filter(h => h.class_id === c.id && h.due >= addD(-14)).sort((x, y) => x.due.localeCompare(y.due) || x.id - y.id).map(h => ({ ...h,
+          students: kids.map(l => ({ learner_id: l.id, name: l.certificate_name, passed: !!(D.results[l.id] || {})[ukey(h.course, h.unit)], started: started(l.id, ukey(h.course, h.unit)) })) }));
+        const by = {}; kids.forEach(l => Object.entries(D.progress[l.id] || {}).forEach(([u, st]) => { const m = u.match(/^stage(\d+)-unit\d{2}$/); if (!m || Number(m[1]) % 10 !== c.stage) return;
+          const it = Object.values((st && st.items) || {}).filter(x => x && x.done), b = by[u] = by[u] || { unit: u, started: 0, done: 0, first: 0 }; b.started++; b.done += it.length; b.first += it.filter(x => x.ok && (x.tries || 1) <= 1).length; }));
+        const units = Object.values(by).map(b => ({ unit: b.unit, started: b.started, first: b.done >= 5 ? Math.round(100 * b.first / b.done) : null, test: null, tested: 0 })).sort((x, y) => (x.first == null) - (y.first == null) || x.first - y.first);
+        return { homework, units }; },
       async me() { const a = acct(); const m = a && O().members[a.id]; if (!m) return null; const o = O().orgs.find(x => x.id === m.org_id);
         const cls = O().classes.filter(c => c.org_id === o.id && (m.role === 'manager' || c.teacher_id === a.id)).sort((x, y) => x.stage - y.stage || x.name.localeCompare(y.name));
         return { org: { id: o.id, name: o.name, kind: o.kind, seats: o.seats, term: o.term, subjects: o.subjects.slice(), expires_at: o.expires_at, status: orgActive(o) ? 'active' : 'expired', slug: o.slug, used: orgLearners(o.id).length }, role: m.role,
@@ -164,6 +182,8 @@
       async allDays(lid) { mine(lid); return [].concat(...Object.values(D.progress[lid] || {}).map(p => (p && p.days) || [])); },
       async allStates(lid) { mine(lid); return JSON.parse(JSON.stringify(D.progress[lid] || {})); },
       async isTester(lid) { return !!((((D.admin || {}).testers) || {})[lid]); },
+      async myHomework(lid) { const l = mine(lid); if (!l.class_id) return []; return ((D.org || {}).homework || []).filter(h => h.class_id === l.class_id && h.due >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10))
+        .map(h => ({ ...h, passed: !!(D.results[lid] || {})[`stage${h.course}-unit${String(h.unit).padStart(2, '0')}`] })); },
       // friend streaks (preview: every learner in this browser; the live rules are in supabase/migrations/20261215000800_study_friends.sql)
       async friendCode(lid) { const l = mine(lid); if (!l.friend_code) { l.friend_code = Math.random().toString(36).slice(2, 8).toUpperCase(); save(); } return l.friend_code; },
       async friendAdd(lid, code) { mine(lid); const all = Object.values(D.accounts).flatMap(a => a.learners || []), f = all.find(x => x.friend_code === String(code).trim().toUpperCase()), F = D.friends = D.friends || [];
@@ -471,6 +491,9 @@
       org: {
         me: () => rpc('org_me'),
         cls: id => rpc('org_class', { p_class: Number(id) }),
+        work: id => rpc('org_class_work', { p_class: Number(id) }),
+        setHomework: (cid, course, unit, due, note) => rpc('org_set_homework', { p_class: Number(cid), p_course: Number(course), p_unit: Number(unit), p_due: due, p_note: note || null }),
+        deleteHomework: id => rpc('org_delete_homework', { p_id: Number(id) }),
         saveClass: c => rpc('org_save_class', { p_id: c.id || null, p_name: c.name, p_stage: Number(c.stage), p_teacher: c.teacherId || null }),
         move: (lid, cid) => rpc('org_move_student', { p_learner: lid, p_class: Number(cid) }),
         addStudents: (cid, names) => orgFn('add_students', { class_id: Number(cid), names }),
@@ -546,6 +569,7 @@
       async markingQueue() { return (await api('marking')).queue; },
       async markAttempt(attemptId, grades) { return (await api('marking', { method: 'POST', body: { attemptId, grades } })).attempt; },
       async leaderboard(stage = 7) { return rpc('leaderboard', { p_stage: stage }); },
+      async myHomework(lid) { return rpc('my_homework', { p_learner: lid }); },
       async friendCode(lid) { return rpc('friend_code', { p_learner: lid }); },
       async friendAdd(lid, code) { return rpc('friend_add', { p_learner: lid, p_code: code }); },
       async friendRemove(lid, fid) { return rpc('friend_remove', { p_learner: lid, p_friend: fid }); },
