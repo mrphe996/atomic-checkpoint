@@ -47,5 +47,22 @@
     if (o.target) t.push({ k: 'target', done: !!o.targetDone });
     return t;
   }
-  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today };
+  // ---------- streaks: days are 'YYYY-MM-DD' in the learner's own calendar ----------
+  const addDay = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  // days in a row ending today (or yesterday: today is not over yet)
+  const run = (set, today) => { let d = set.has(today) ? today : addDay(today, -1), n = 0; while (set.has(d)) { n++; d = addDay(d, -1); } return n; };
+  // streak freezes: one is earned on every 7th day in a row (2 kept at most); missed days just before today are covered
+  // by freezes when a streak sits right behind them. fz: { have, used: [days], e: day last earned }
+  function freeze(days, fz, today) {
+    fz = Object.assign({ have: 0, used: [], e: '' }, fz); const all = new Set([...(days || []), ...fz.used]);
+    const gap = []; let d = addDay(today, -1);
+    while (!all.has(d) && gap.length <= fz.have) { gap.push(d); d = addDay(d, -1); }
+    if (gap.length && gap.length <= fz.have && all.has(d)) { fz.used = fz.used.concat(gap).slice(-30); fz.have -= gap.length; gap.forEach(x => all.add(x)); }
+    const n = run(all, today);
+    if (all.has(today) && n > 0 && n % 7 === 0 && fz.e !== today) { fz.have = Math.min(2, fz.have + 1); fz.e = today; }
+    return fz;
+  }
+  // a friend streak: days in a row on which both learners studied (frozen days count)
+  const together = (mine, theirs, today) => { const b = new Set(theirs); return run(new Set([...mine].filter(x => b.has(x))), today); };
+  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together };
 });

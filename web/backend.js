@@ -164,6 +164,15 @@
       async allDays(lid) { mine(lid); return [].concat(...Object.values(D.progress[lid] || {}).map(p => (p && p.days) || [])); },
       async allStates(lid) { mine(lid); return JSON.parse(JSON.stringify(D.progress[lid] || {})); },
       async isTester(lid) { return !!((((D.admin || {}).testers) || {})[lid]); },
+      // friend streaks (preview: every learner in this browser; the live rules are in supabase/migrations/20261215000800_study_friends.sql)
+      async friendCode(lid) { const l = mine(lid); if (!l.friend_code) { l.friend_code = Math.random().toString(36).slice(2, 8).toUpperCase(); save(); } return l.friend_code; },
+      async friendAdd(lid, code) { mine(lid); const all = Object.values(D.accounts).flatMap(a => a.learners || []), f = all.find(x => x.friend_code === String(code).trim().toUpperCase()), F = D.friends = D.friends || [];
+        if (!f) return 'not_found'; if (f.id === lid) return 'self'; if (F.some(p => p.includes(lid) && p.includes(f.id))) return 'already'; if (F.filter(p => p.includes(lid)).length >= 5) return 'full';
+        F.push([lid, f.id]); save(); return 'ok'; },
+      async friendRemove(lid, fid) { mine(lid); D.friends = (D.friends || []).filter(p => !(p.includes(lid) && p.includes(fid))); save(); },
+      async friendList(lid) { mine(lid); const all = Object.values(D.accounts).flatMap(a => a.learners || []);
+        return (D.friends || []).filter(p => p.includes(lid)).map(p => { const id = p[0] === lid ? p[1] : p[0], l = all.find(x => x.id === id) || {}, pr = D.progress[id] || {};
+          return { id, nickname: l.nickname, days: [...new Set([].concat(...Object.values(pr).map(x => (x && x.days) || []), (pr.streak || {}).used || []))] }; }); },
       isMultiStage(lid) { return !!(D.multiStage || {})[lid]; },
       devMultiStage(lid) { (D.multiStage = D.multiStage || {})[lid] = true; save(); },   // preview only: lets automated tests buy courses of several stages (no other rule changes)
       devTester(lid) { D.admin = D.admin || { overrides: {}, units: {}, ann: [], audit: [], settings: { mock_payments: 'on' } }; (D.admin.testers = D.admin.testers || {})[lid] = true; save(); },   // preview only: lets the automated tests study several stages
@@ -534,6 +543,10 @@
       async markingQueue() { return (await api('marking')).queue; },
       async markAttempt(attemptId, grades) { return (await api('marking', { method: 'POST', body: { attemptId, grades } })).attempt; },
       async leaderboard(stage = 7) { return rpc('leaderboard', { p_stage: stage }); },
+      async friendCode(lid) { return rpc('friend_code', { p_learner: lid }); },
+      async friendAdd(lid, code) { return rpc('friend_add', { p_learner: lid, p_code: code }); },
+      async friendRemove(lid, fid) { return rpc('friend_remove', { p_learner: lid, p_friend: fid }); },
+      async friendList(lid) { return rpc('friend_list', { p_learner: lid }); },
       async unitResults(lid) { const r = await rest(`unit_results?learner_id=eq.${lid}`); return Object.fromEntries(r.map(x => [x.unit, { pct: Number(x.first_pass_pct), at: x.first_pass_at, stage: x.stage }])); },
       async issueCertificate(lid, units, stage = 7) { const code = await rpc('issue_certificate', { p_learner: lid, p_stage: stage }); return this.certificate(lid, stage).then(c => c || { code }); },
       async certificate(lid, stage = 7) { const r = await rest(`certificates?learner_id=eq.${lid}&stage=eq.${stage}`); return r[0] ? { code: r[0].code, name: r[0].name_on_certificate, date: r[0].issued_at.slice(0, 10) } : null; },

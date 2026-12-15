@@ -439,6 +439,7 @@
     if (!st && Core.S.me && Core.S.org) { location.replace('#school'); return; }
     if (!st) { if (Core.S.me) { m.append(narrow(el('h1', {}, 'Welcome'), el('p', {}, 'This account has no learner profile.'), ['marker', 'admin'].includes(Core.S.me.profile.role) ? el('a', { class: 'btn primary', href: '#staff' }, 'Open Staff') : el('a', { class: 'btn', href: '#help' }, 'Contact us'))); return; } viewLanding(); return; }
     document.getElementById('wrap').classList.add('landing');
+    if (!isGuest()) applyFreeze();   // before the streak is shown anywhere on the page
     Backend.announcements().then(list => { const mm = $main(); if (!mm) return; (list || []).filter(x => x.audience === 'all' || Number(x.audience) === Core.STAGE).slice(0, 3).reverse()
       .forEach(x => mm.prepend(el('div', { class: 'banner ' + (x.level === 'warn' ? 'adv' : 'info') + ' announce', role: 'status' }, el('b', {}, x.title + (x.body ? ' ' : '')), x.body || ''))); }).catch(() => { });
     // a bank transfer reported and not yet confirmed: tell the family it is being checked
@@ -555,8 +556,9 @@
       rows.slice(0, 4).forEach((r, i) => lbBody.append(el('div', { class: 'lbmini' + (r.me ? ' me' : '') }, el('b', { class: 'rk' }, String(r.rank)), el('span', { class: 'a', style: `background:${['#0149AF', '#F08A4B', '#3FA34D', '#0B2545'][i % 4]}` }, r.alias.slice(0, 1).toUpperCase()), el('span', { class: 'n' }, r.me ? 'You' : r.alias), el('b', { class: 'sc' }, r.score.toFixed(1) + '%')))); }).catch(() => { lbBody.innerHTML = ''; });
     else { lbBody.innerHTML = ''; lbBody.append(el('p', { class: 'muted', style: 'margin:0' }, 'Sign up free to join the leaderboard.')); }
     // aside: this week
-    aside.append(el('section', { class: 'card dside' }, el('b', { class: 'lex' }, 'This week'), el('div', { class: 'dweek', id: 'weekStrip' }, ...Core.week(st).map((d, i) => el('div', { class: 'rise', style: `animation-delay:${i * .06}s` }, el('span', { class: 'wd' + (d.met ? ' met' : '') + (d.today ? ' today' : '') }, d.met ? '✓' : ''), el('small', {}, d.label)))),
-      el('small', { class: 'muted' }, sk ? `${sk}-day streak – learn something every day to keep it going.` : 'Learn something today to start a streak.')));
+    aside.append(el('section', { class: 'card dside', id: 'weekCard' }, el('b', { class: 'lex' }, 'This week'), el('div', { class: 'dweek', id: 'weekStrip' }, ...Core.week(st).map((d, i) => el('div', { class: 'rise', style: `animation-delay:${i * .06}s` }, el('span', { class: 'wd' + (d.met ? ' met' : '') + (d.frozen ? ' frozen' : '') + (d.today ? ' today' : ''), title: d.frozen ? 'Covered by a streak freeze' : null }, d.met ? '✓' : d.frozen ? '❄' : ''), el('small', {}, d.label)))),
+      el('small', { class: 'muted' }, Core.streak(st) ? `${Core.streak(st)}-day streak – learn something every day to keep it going.` : 'Learn something today to start a streak.'),
+      isGuest() ? null : freezeRow(), isGuest() ? null : friendsBox()));
     // aside: worth revising
     const objs = Object.entries(C.objectives).map(([k, o]) => { const qs = C.sections.flatMap(s => s.req.concat(s.prac, s.adv)).filter(q => q.obj === k); const tried = qs.filter(q => (st.items[q.id] || {}).done); const first = tried.filter(q => st.items[q.id].ok && (st.items[q.id].tries || 1) === 1).length;
       return { k, t: o.t, n: tried.length, pct: tried.length ? Math.round(first / tried.length * 100) : null }; }).filter(o => o.n >= 2 && o.pct < 80).sort((a, b) => a.pct - b.pct).slice(0, 3);
@@ -623,6 +625,41 @@
     qs.forEach((q, i) => { const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `${i + 1}/${qs.length}`)); m.append(card);
       QE.practice(q, card, { rec: recs[i], seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first == null) r.first = !!r.ok && r.tries === 1; finish(); } }); });   // the question engine marks rec.done itself
     m.append(result);
+  }
+  // ---- streak freezes and friend streaks (every signed-in learner; rules in shared/study-core.js) ----
+  // shortcut: a freeze is earned when the dashboard opens on the 7th day in a row; move to Core.persist if learners skip the dashboard
+  function applyFreeze() {
+    const S0 = Core.S.states = Core.S.states || {}, before = JSON.stringify(S0.streak || {}), used0 = ((S0.streak || {}).used || []).length;
+    const fz = window.StudyCore.freeze(st.days, S0.streak, Core.today());
+    if (JSON.stringify(fz) === before) return;
+    S0.streak = fz; Backend.saveProgress(st.id, 'streak', fz).catch(() => { });
+    if (fz.used.length > used0) setTimeout(() => toast('A streak freeze kept your streak going.'), 600);
+    else if (fz.e === Core.today()) setTimeout(() => toast('7 days in a row – you earned a streak freeze.'), 600);
+  }
+  function freezeRow() {
+    const have = ((Core.S.states || {}).streak || {}).have || 0;
+    return el('div', { class: 'fzrow', id: 'freezeRow' }, el('span', { class: 'fzice', 'aria-hidden': 'true' }, ...[0, 1].map(i => el('i', { class: i < have ? 'on' : '' }, '❄'))),
+      el('span', {}, el('b', {}, have === 1 ? '1 streak freeze' : `${have} streak freezes`), el('small', {}, 'One for every 7 days in a row. It covers a day you miss.')));
+  }
+  function friendsBox() {
+    const box = el('div', { class: 'frbox', id: 'friendsBox' }), list = el('div', { class: 'frlist' }), form = el('div', { class: 'frform', hidden: true });
+    const T = Core.today(), mine = [...(st.days || []), ...(((Core.S.states || {}).streak || {}).used || [])];
+    const draw = () => Backend.friendList(st.id).then(fs => { list.innerHTML = '';
+      (fs || []).forEach((f, i) => { const n = window.StudyCore.together(mine, f.days || [], T);
+        list.append(el('div', { class: 'frrow', style: `--d:${i}` }, el('span', { class: 'fra', 'aria-hidden': 'true' }, String(f.nickname || '?').slice(0, 1).toUpperCase()),
+          el('span', { class: 'frn' }, el('b', {}, f.nickname), el('small', {}, !n ? 'Study today to start your streak together' : n === 1 ? '1 day together' : `${n} days together`)),
+          el('span', { class: 'frs' + (n ? ' on' : ''), html: FLAME + ` ${n}` }),
+          el('button', { type: 'button', class: 'frx', 'aria-label': `Remove ${f.nickname}`, onclick: async () => { if (!confirm(`Remove ${f.nickname} from your study friends?`)) return; await Backend.friendRemove(st.id, f.id).catch(() => { }); draw(); } }, '×'))); });
+      if (!(fs || []).length) list.append(el('p', { class: 'muted frempty' }, 'Study with a friend: swap codes, and keep a streak going together.')); }).catch(() => { });
+    const codeB = el('b', { class: 'frcode', id: 'myFriendCode' }, '······'), inp = el('input', { type: 'text', maxlength: 6, id: 'friendCodeIn', placeholder: 'ABC234', 'aria-label': 'Your friend’s code', autocomplete: 'off', style: 'text-transform:uppercase' });
+    const msg = el('small', { class: 'frmsg', role: 'status' });
+    const MSG = { not_found: 'No learner has that code. Check it and try again.', self: 'That is your own code.', already: 'You are already study friends.', full: 'One of you has 5 study friends already.' };
+    form.append(el('div', {}, el('small', {}, 'Your code – show it to a friend'), codeB),
+      el('div', { class: 'frin' }, inp, el('button', { type: 'button', class: 'btn small primary', id: 'friendAddBtn', onclick: async () => { const c = inp.value.trim(); if (c.length < 6) { msg.textContent = 'A code has 6 letters and numbers.'; return; }
+        const r = await Backend.friendAdd(st.id, c).catch(() => 'error'); if (r === 'ok') { msg.textContent = 'Added!'; inp.value = ''; form.hidden = true; addB.hidden = false; draw(); } else msg.textContent = MSG[r] || 'Something went wrong. Please try again.'; } }, 'Add')), msg,
+      el('small', { class: 'muted' }, 'Only your nickname and your days in a row are shared.'));
+    const addB = el('button', { type: 'button', class: 'btn small ghost', id: 'friendOpen', onclick: () => { form.hidden = false; addB.hidden = true; Backend.friendCode(st.id).then(c => { codeB.textContent = c; }).catch(() => { }); inp.focus(); } }, 'Add a study friend');
+    box.append(el('b', { class: 'frh' }, 'Study friends'), list, addB, form); draw(); return box;
   }
   // ---- study tools (paid course): strengths and weaknesses, Target practice, review cards and the Today list; the rules are in shared/study-core.js ----
   const SC = window.StudyCore;

@@ -395,15 +395,16 @@
   const pad = n => String(n).padStart(2, '0');
   const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const today = () => dstr(new Date());
+  const frozen = () => ((S.states || {}).streak || {}).used || [];   // days covered by a streak freeze
   function streak(st) {
-    const days = new Set(st.days || []); let n = 0; const d = new Date();
+    const days = new Set([...(st.days || []), ...frozen()]); let n = 0; const d = new Date();
     if (!days.has(dstr(d))) d.setDate(d.getDate() - 1);   // today does not break the streak until it is over
     while (days.has(dstr(d))) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
   function week(st) {   // Monday→Sunday of this week: [{d, label, met, today}]
-    const days = new Set(st.days || []), out = [], d = new Date(); const t = dstr(d); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    for (let i = 0; i < 7; i++) { const k = dstr(d); out.push({ d: k, label: 'MTWTFSS'[i], met: days.has(k), today: k === t }); d.setDate(d.getDate() + 1); }
+    const days = new Set(st.days || []), fz = new Set(frozen()), out = [], d = new Date(); const t = dstr(d); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    for (let i = 0; i < 7; i++) { const k = dstr(d); out.push({ d: k, label: 'MTWTFSS'[i], met: days.has(k), frozen: !days.has(k) && fz.has(k), today: k === t }); d.setDate(d.getDate() + 1); }
     return out;
   }
 
