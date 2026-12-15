@@ -153,7 +153,20 @@
   }
   function confetti() { const c = el('div', { class: 'confetti', 'aria-hidden': 'true' }); const cols = ['#F3BF69', '#0149AF', '#1E8E4E', '#F08A4B', '#8E6CC9']; for (let i = 0; i < 60; i++) c.append(el('i', { style: `left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * .8}s` })); document.body.append(c); setTimeout(() => c.remove(), 3800); }
   const onCheck = (card, q, rec) => (g) => { if (g.ok) burst(card); else { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); } setTimeout(xpTick, 50);
+    if (!g.ok && q && rec && rec.tries >= 2) tutorNudge(q);
     if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: (rec && rec.tries) || 1 }); };
+
+  // wrong twice on a practice question: Tutor Camday offers a hint (only where the Tutor is open to this learner), once per question
+  function tutorNudge(q) {
+    const dock = document.getElementById('tutorDock'), seen = UI.nudged = UI.nudged || {};
+    if (!dock || !UI.tutorAsk || seen[q.id] || document.getElementById('tutorPanel') && !document.getElementById('tutorPanel').hidden) return;
+    seen[q.id] = 1; dock.querySelectorAll('.tdnudge').forEach(x => x.remove());
+    const txt = String(q.prompt || '').replace(/\s+/g, ' ').trim().slice(0, 220);
+    const n = el('div', { class: 'tdnudge', role: 'status' }, el('b', {}, 'Stuck on this one?'), el('span', {}, 'Tutor Camday can give you a hint – not the answer.'),
+      el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn small primary', id: 'nudgeAsk', onclick: () => UI.tutorAsk(`I'm stuck on this question: "${txt}". What I tried: `) }, 'Ask for a hint'),
+        el('button', { type: 'button', class: 'btn small ghost', onclick: () => n.remove() }, 'No thanks')));
+    dock.insertBefore(n, dock.lastChild); setTimeout(() => n.remove(), 15000);
+  }
 
   /* ---------- shell ---------- */
   function navLink(href, label, on) { return el('a', { href: '#' + href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label); }
@@ -4373,6 +4386,7 @@
     const hello = () => say('a', s ? `Hi! Stuck on “${s.title}”? Tell me the question and what you have tried.` : 'Hi! Tell me what you are stuck on and what you have tried.');
     if (T.hist.length) T.hist.forEach(h => say(h.r, h.t)); else hello();
     dock = el('div', { id: 'tutorDock', class: 'tddock' }, panel, fab); document.body.append(dock);
+    UI.tutorAsk = text => { document.querySelectorAll('.tdnudge').forEach(x => x.remove()); toggle(true); input.value = text; input.focus(); input.setSelectionRange(text.length, text.length); };
   }
   window.addEventListener('hashchange', render);
   if (window.Words) {

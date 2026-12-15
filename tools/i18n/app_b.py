@@ -498,4 +498,8 @@ ROWS += [
     ('Only your nickname and your days in a row are shared.', 'Chỉ biệt danh và số ngày học liên tiếp của bạn được chia sẻ.', 'تتم مشاركة اسمك المستعار وأيامك المتتالية فقط.', 'केवल आपका उपनाम और लगातार दिन साझा होते हैं।', '只会分享你的昵称和连续学习天数。'),
     ('Add a study friend', 'Thêm bạn học cùng', 'أضف صديق دراسة', 'पढ़ाई का साथी जोड़ें', '添加学习伙伴'),
     ('Remove {t} from your study friends?', 'Xoá {t} khỏi danh sách bạn học cùng?', 'إزالة {t} من أصدقاء الدراسة؟', '{t} को पढ़ाई के साथियों से हटाएँ?', '将 {t} 从学习伙伴中移除？'),
+    ('Stuck on this one?', 'Bí câu này à?', 'هل علقت في هذا السؤال؟', 'इस पर अटक गए?', '这题卡住了吗？'),
+    ('Tutor Camday can give you a hint – not the answer.', 'Tutor Camday có thể gợi ý cho bạn – không phải đưa đáp án.', 'يمكن لـ Tutor Camday أن يعطيك تلميحًا – لا الإجابة.', 'Tutor Camday आपको संकेत दे सकता है – उत्तर नहीं।', 'Tutor Camday 可以给你提示——而不是答案。'),
+    ('Ask for a hint', 'Xin gợi ý', 'اطلب تلميحًا', 'संकेत माँगें', '请求提示'),
+    ('No thanks', 'Không, cảm ơn', 'لا، شكرًا', 'नहीं, धन्यवाद', '不用了'),
 ]
