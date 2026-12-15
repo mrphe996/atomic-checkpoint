@@ -12,17 +12,31 @@
   const CFG_VIDEO = (window.ATOMIC_CONFIG || {}).videoBase;
   const fmt = t => { t = Math.max(0, Math.round(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
   const lvSrc = V => CFG_VIDEO ? CFG_VIDEO + V.src.replace('media/mv/', '') : V.src;
-  // lesson videos sit in a private bucket: the gate (edge function `media`) checks the account and course and returns a link for a few hours
+  // lesson videos, books, reading packs and experiment media sit in private buckets: the gate (edge function `media`) checks the account and
+  // course and returns a link for a few hours; without a gate (local preview) the plain file is used
   const VGATE = (window.ATOMIC_CONFIG || {}).videoGate, vlinks = {};
-  async function videoUrl(V) {
-    const raw = String((V && V.src) || ''); if (!VGATE || !raw) return raw && !/^(https?:|blob:)/.test(raw) ? lvSrc(V) : raw;
-    const f = raw.replace(CFG_VIDEO || '\u0000', '').replace(/^media\/mv\//, '').split('?')[0]; if (/^(https?:|blob:)/.test(f)) return raw;
+  async function signed(f) {
     const c = vlinks[f]; if (c && c.until > Date.now()) return c.url;
     const tok = await Backend.accessToken().catch(() => null);
     const j = await fetch(VGATE, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ f }) }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
     if (j.url) vlinks[f] = { url: j.url, until: Date.now() + 3 * 3600e3 };
     return j.url || '';
   }
+  async function videoUrl(V) {
+    const raw = String((V && V.src) || ''); if (!VGATE || !raw) return raw && !/^(https?:|blob:)/.test(raw) ? lvSrc(V) : raw;
+    const f = raw.replace(CFG_VIDEO || '\u0000', '').replace(/^media\/mv\//, '').split('?')[0]; if (/^(https?:|blob:)/.test(f)) return raw;
+    return signed(f);
+  }
+  const DOCF = /^media\/((?:books|read|xp)\/[^?#]+\.(?:pdf|webp|jpg|mp4))(?:\?[^#]*)?(#.*)?$/;
+  const docUrl = p => { const m = DOCF.exec(String(p || '')); return VGATE && m ? signed(m[1]).then(u => (u ? u + (m[2] || '') : '')) : Promise.resolve(String(p || '')); };
+  const gsrc = (el, p) => docUrl(p).then(u => { if (u) el.src = u; return u; });
+  window.CamGate = docUrl;   // for web/exp.js (the experiment room)
+  // any link to a book, reading pack or experiment file opens its signed copy in a new tab (the tab opens first so it is not blocked)
+  if (VGATE) document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href'); if (!h || !DOCF.test(h)) return;
+    e.preventDefault(); const w = window.open('', '_blank');
+    docUrl(h).then(u => { if (u && w) w.location = u; else { if (w) w.close(); toast(Core.S.guest ? 'Create a free account to open this.' : 'This is part of a course you have not opened yet.'); } });
+  }, true);
   const setVideo = (v, V, frag) => videoUrl(V).then(u => { if (u) v.src = u + (frag || ''); return u; });
   const fullT = (s, t) => fmt(s.video.offset + t);
   const go = (r, opts) => { if (opts) Object.assign(UI, opts); if (location.hash.slice(1) === r) render(); else location.hash = r; };
@@ -1009,9 +1023,9 @@
     const keys = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(page + 1); else if (e.key === 'ArrowLeft') show(page - 1); };
     const setZoom = z => { zoom = Math.max(1, Math.min(3, z)); img.style.width = `min(${zoom * 100}%, ${Math.round(980 * zoom)}px)`; save(); };   // never wider than the page was drawn for, so it stays sharp
     function save() { try { localStorage.setItem(key, JSON.stringify({ page, zoom })); } catch (e) { } }
-    function show(n) { page = Math.max(1, Math.min(bk.pages, n || 1)); img.src = bookPage(bk, page); img.alt = `${bk.title}, page ${page} of the file`; pg.value = page;
+    function show(n) { page = Math.max(1, Math.min(bk.pages, n || 1)); gsrc(img, bookPage(bk, page)); img.alt = `${bk.title}, page ${page} of the file`; pg.value = page;
       where.textContent = inLesson(page) ? `Lesson pages (${ref.label})` : 'Outside this lesson\'s pages'; where.className = 'bkwhere' + (inLesson(page) ? ' on' : ''); wrap.scrollTop = 0; save();
-      if (page < bk.pages) { const pre = new Image(); pre.src = bookPage(bk, page + 1); } }
+      if (page < bk.pages) { const pre = new Image(); gsrc(pre, bookPage(bk, page + 1)); } }
     const bar = el('div', { class: 'rdbar' }, el('b', { class: 'rdttl' }, '📄 ' + bk.title),
       el('button', { type: 'button', class: 'btn small ghost', id: 'bookPrev', 'aria-label': 'Previous page', onclick: () => show(page - 1) }, '←'), pg, el('span', { class: 'muted' }, `/ ${bk.pages}`),
       el('button', { type: 'button', class: 'btn small ghost', id: 'bookNext', 'aria-label': 'Next page', onclick: () => show(page + 1) }, '→'),
@@ -1038,7 +1052,7 @@
       ...(ref.look || []).map(t => el('p', { class: 'bklook' }, '👀 ', ...rich(t))), nav, view);
     const setOpen = o => { view.hidden = !o; nav.hidden = !o; tog.textContent = o ? 'Hide' : 'Show the document'; tog.setAttribute('aria-expanded', String(o)); vs.docShut = !o; Core.persist(); };
     tog.onclick = () => setOpen(view.hidden);
-    function show(k) { if (!bk) return; page = Math.max(ref.p0, Math.min(ref.p1, k)); img.src = bookPage(bk, page); img.alt = `${ref.title}, page ${page}`;
+    function show(k) { if (!bk) return; page = Math.max(ref.p0, Math.min(ref.p1, k)); gsrc(img, bookPage(bk, page)).then(u => { if (!u) box.remove(); }); img.alt = `${ref.title}, page ${page}`;
       cnt.textContent = `Page ${page - ref.p0 + 1} of ${n}`; prev.disabled = page === ref.p0; next.disabled = page === ref.p1;
       if (page !== ref.p0 && !vs.pdf) { vs.pdf = true; Core.persist(); } }
     bookIndex().then(idx => { bk = idx[ref.book]; if (!bk) { box.remove(); return; } show(ref.p0); if (vs.docShut) setOpen(false);
@@ -3475,7 +3489,7 @@
         } else if (D2.step === 'xp') {
           const cur = xps[0], f = x => `media/xp/${x.m.file}-guide`;
           panel2.append(el('div', { class: 'lp-watch', id: 'cdXp' },
-            el('div', { class: 'lp-screen' }, el('video', { src: f(cur) + '.mp4', poster: f(cur) + '.jpg', controls: true, playsinline: true, preload: 'none', class: 'lp-video', 'aria-label': `Experiment guide video: ${cur.m.title}` })),
+            el('div', { class: 'lp-screen' }, (v => { gsrc(v, f(cur) + '.mp4'); docUrl(f(cur) + '.jpg').then(u => { if (u) v.poster = u; }); return v; })(el('video', { controls: true, playsinline: true, preload: 'none', class: 'lp-video', 'aria-label': `Experiment guide video: ${cur.m.title}` }))),
             el('p', { style: 'margin:0' }, el('b', {}, `Unit ${cur.n} experiment: ${cur.m.title}. `), 'Every Science unit ends with an experiment on screen: predict, set up a fair test, measure and write a conclusion – with a worksheet to print. Passing it opens the Unit Test.'),
             el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This guide video is free to watch. The experiments open with a plan.'), el('a', { class: 'btn gold', href: '#signup' }, 'Sign up to do the experiments'))));
         } else panel2.append(el('div', { class: 'lp-center lp-locked' }, el('span', { class: 'lp-lockic', 'aria-hidden': 'true' }, '🔒'), el('h3', {}, D2.step === 'test' ? 'Unit Tests open with an account' : 'Progress is saved in your account'),
