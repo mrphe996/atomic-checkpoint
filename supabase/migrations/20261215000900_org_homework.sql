@@ -46,7 +46,7 @@ begin
 end $$;
 
 -- the unit key used by progress, attempts and unit_results: stage7-unit03
-create or replace function public.unit_key(p_course int, p_unit int) returns text language sql immutable as $$
+create or replace function public.unit_key(p_course int, p_unit int) returns text language sql immutable set search_path = public as $$
   select 'stage' || p_course || '-unit' || lpad(p_unit::text, 2, '0')
 $$;
 

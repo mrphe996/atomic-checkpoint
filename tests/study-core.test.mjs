@@ -53,6 +53,12 @@ test('streak freezes: earned every 7th day, cover missed days only right after a
   const two = S.freeze(span('2026-12-01', 7), { have: 1 }, '2026-12-10');                   // two days missed, one freeze
   assert.deepEqual([two.have, two.used], [1, []]);
   assert.equal(S.freeze(span('2026-12-01', 14), { have: 2, e: '' }, '2026-12-14').have, 2);  // never more than 2
+  const late = S.freeze(span('2026-12-01', 7), {}, '2026-12-08');                          // the dashboard opened on day 8, before studying
+  assert.equal(late.have, 1, 'the 7th-day freeze is not lost');
+  assert.equal(S.freeze(span('2026-12-01', 7), late, '2026-12-08').have, 1, 'and not given twice');
+  const again = S.freeze(span('2026-12-01', 7).concat(span('2026-12-10', 7)), { have: 0, used: [], r: '2026-12-01', k: 1 }, '2026-12-16');
+  assert.equal(again.have, 1, 'a new run earns again');
+  assert.equal(S.freeze(span('2026-12-01', 8), { have: 1, used: [], e: '2026-12-07' }, '2026-12-08').have, 1, 'a record from the old release is not paid twice');
 });
 
 test('friend streak counts days both studied', () => {

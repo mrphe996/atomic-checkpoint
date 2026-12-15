@@ -34,7 +34,8 @@ def newpage(b, mobile=False):
     ctx = b.new_context(viewport={'width': 390, 'height': 844} if mobile else {'width': 1366, 'height': 860}, is_mobile=mobile, has_touch=mobile, accept_downloads=True, reduced_motion='reduce')
     pg = ctx.new_page(); pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
-    pg.on('response', lambda r: pg.errs.append(f'{r.status} {r.url}') if r.status >= 400 and not r.url.endswith('favicon.ico') else None)
+    # lesson videos are not in the repository (git-ignored; the live site streams them through the media gate), so their 404 here is expected
+    pg.on('response', lambda r: pg.errs.append(f'{r.status} {r.url}') if r.status >= 400 and not r.url.endswith('favicon.ico') and not (r.status == 404 and '/media/mv/' in r.url and '.mp4' in r.url) else None)
     pg.add_init_script(HELPERS)
     return ctx, pg
 
@@ -43,7 +44,7 @@ def go(pg, r):
     pg.evaluate(f"(location.hash==='#{r}') ? AtomicApp.render() : (location.hash='{r}')"); pg.wait_for_timeout(500)
 def txt(pg): return pg.inner_text('body')
 VI = re.compile(r'[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', re.I)
-def no_vi(pg): return not VI.search(txt(pg))
+def no_vi(pg): return not VI.search(txt(pg).replace('Tiếng Việt', ''))   # the language picker names each language in its own language
 
 def signup(pg, email, name='Mai Tran', country='SG', parent=None, school=True):
     go(pg, 'signup'); pg.fill('#suName', name); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1')
@@ -85,7 +86,9 @@ with sync_playwright() as p:
     ok(pg.evaluate('Core.streak(Core.cur())') == 1, '1i Guest activity starts a 1-day streak')
     ok(pg.evaluate("!!localStorage.getItem('atomic.guest.v1')"), '1j Guest progress is kept in this browser')
     lk = pg.evaluate("Core.secLock(Core.cur(), Core.sec('3.2'))"); ok(lk and lk.get('guest'), '1k Topic 3.2 asks a guest to sign up')
-    go(pg, 'test'); ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')
+    go(pg, 'test'); pg.wait_for_timeout(300)
+    if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
+    ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')
     go(pg, 'board'); ok(pg.evaluate('location.hash') == '#home' and 'Leaderboard' not in pg.inner_text('header'), '1m Leaderboard is switched off: no nav link, #board goes to the dashboard')
     go(pg, 'home'); ok(pg.query_selector('#guestBanner') is not None and pg.query_selector('.dcont') is not None and pg.query_selector('#weekStrip') is not None, '1n Guest dashboard shows the guest banner, continue card and this-week streak')
     pg.screenshot(path=f'{SHOTS}/02_guest_home.png', full_page=True)
@@ -189,10 +192,9 @@ with sync_playwright() as p:
     pg.screenshot(path=f'{SHOTS}/06_settings.png', full_page=True)
 
     # ---------- 8. certificate ----------
-    go(pg, 'cert'); ok('Your Cambridge Stage 7 certificate' in txt(pg) and pg.query_selector('#certCode') is None, '8a Certificate locked until 80% of the lessons and Unit Tests are done')
+    # the certificate is awarded when every Unit Test of the course is passed
+    go(pg, 'cert'); ok('Your Cambridge Stage 7 Science certificate' in txt(pg) and pg.query_selector('#certCode') is None and 'pass every Unit Test' in txt(pg), '8a Certificate locked until every Unit Test is passed')
     go(pg, 'profile'); pg.click('#simOthers'); pg.wait_for_timeout(900)
-    go(pg, 'cert'); ok(pg.query_selector('#certCode') is None and '80% of the lessons' in txt(pg), '8a2 Still locked with the Unit Tests passed but fewer than 80% of the lessons finished')
-    go(pg, 'profile'); pg.click('#simLessons'); pg.wait_for_timeout(900)
     go(pg, 'cert'); pg.wait_for_selector('#certCode', timeout=5000); code = pg.inner_text('#certCode')
     ok(code.startswith('AE-S7-'), f'8b Certificate issued with code {code}')
     pg.screenshot(path=f'{SHOTS}/05_cert.png')
