@@ -23,6 +23,13 @@ with sync_playwright() as p:
     ok(pg.query_selector('#guestWall') is None and pg.query_selector('.lockcard') is None, 'L7 Open the course: its first topic opens as a preview, no account')
     pg.evaluate("location.hash='v-2-1'"); pg.wait_for_selector('.lockcard'); ok('choose a plan' in pg.inner_text('.lockcard'), 'L8 Every other topic shows locked: account and plan needed')
     pg.evaluate("location.hash='rd-1-1'"); pg.wait_for_selector('#guestWall'); ok(True, 'L9 Reading, worksheets and other rooms need an account')
+    pg.evaluate("location.hash='u-1'"); pg.wait_for_selector('#readFirst')
+    ok(pg.query_selector('#readLocked') is not None and pg.query_selector('#readPdf') is None and pg.query_selector('#readSite') is None
+       and 'Create a free account' in pg.inner_text('#readFirst'), 'L14 Unit page: a visitor gets no "Read on screen" or "Download PDF", only the sign-up card')
+    pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(800)
+    rn = pg.query_selector('#readNotes')
+    if rn: rn.click(); pg.wait_for_selector('.modal'); ok('Create an account to read' in pg.inner_text('.modal') and pg.query_selector('#reader') is None, 'L15 "Read the notes" in the preview topic asks for an account instead of opening every topic\'s notes'); pg.keyboard.press('Escape')
+    else: ok(True, 'L15 (no "Read the notes" button in this preview topic)')
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash='stage-9'"); pg.wait_for_timeout(3500)
     ok('#stage-9' in pg.url and pg.query_selector('#guestWall') is None and 'Unit 1' in pg.inner_text('#main'), 'L10 A visitor opens a course page from the Stages menu without an account')
     ok(not errs, 'L11 No page errors ' + '; '.join(errs[:3])); b.close()

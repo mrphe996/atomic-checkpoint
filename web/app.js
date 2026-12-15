@@ -744,7 +744,8 @@
       C.unit.read ? el('section', { class: 'card readfirst', id: 'readFirst' }, el('div', { class: 'rfico', 'aria-hidden': 'true' }, '📘'),
         el('div', {}, el('p', { class: 'eyebrow', style: 'margin:0' }, Core.IS_MATHS ? 'Read before the lesson' : Core.STAGE >= 3 && Core.STAGE <= 9 ? 'Notes, practice and experiment' : 'Read before you watch'), el('h3', { style: 'margin:2px 0 4px' }, Core.STAGE >= 3 && Core.STAGE <= 9 ? `Unit ${Core.UNO} lesson book (PDF)` : `Unit ${Core.UNO} pre-reading pack (PDF)`),
           el('p', { class: 'muted', style: 'margin:0' }, Core.IS_MATHS ? 'The key ideas, methods and worked examples of every section, with “Try it” questions. Print it or read it before you start the unit.' : Core.STAGE >= 3 && Core.STAGE <= 9 ? 'The same lesson notes as “Read the lesson”, with words to know, practice on paper (answers at the back) and the unit experiment worksheet. Print it or keep it for revision.' : 'The key ideas of each video, the key words and “Think first” questions. Read a section before you watch its video.')),
-        el('div', { class: 'btnrow', style: 'margin:0' }, hasNotes() ? el('button', { class: 'btn primary small', type: 'button', id: 'readSite', onclick: () => openReader(C.sections[0].id) }, '📖 Read on screen') : null,
+        readLock() ? el('div', { class: 'btnrow', style: 'margin:0', id: 'readLocked' }, el('span', { class: 'muted' }, '🔒 ' + (readLock().guest ? 'Create a free account to read the notes and download the PDF.' : readLock().reason)), el('a', { class: 'btn small gold', href: '#' + readLock().route }, readLock().guest ? 'Sign up free' : 'See plans'))
+          : el('div', { class: 'btnrow', style: 'margin:0' }, hasNotes() ? el('button', { class: 'btn primary small', type: 'button', id: 'readSite', onclick: () => openReader(C.sections[0].id) }, '📖 Read on screen') : null,
           el('a', { class: 'btn small', id: 'readPdf', href: C.unit.read, target: '_blank', rel: 'noopener', download: '', onclick: () => Backend.track('read_pdf', { learner: st.id, unit: Core.UNIT }) }, '⬇ Download PDF'))) : null,
       learningPath(), examBlock(), Core.IS_MATHS ? challengeCard() : null].filter(Boolean));
     m.append(el('div', { class: 'u4two' },
@@ -934,6 +935,11 @@
   let READIDX = null;
   async function readIndex() { if (!READIDX) { try { READIDX = await (await fetch('media/read/index.json')).json(); } catch (e) { READIDX = {}; } } return READIDX; }
   const hasNotes = () => !!(C && C.sections && C.sections.some(s => (s.lesson || []).length));
+  // the unit's notes and PDF cover every topic: they open only when the whole unit is open (not for a visitor's preview or a locked unit)
+  const readLock = () => { for (const x of (C && C.sections) || []) { const l = Core.secLock(st, x); if (l && l.paywall) return l; } return null; };
+  const readGate = () => { const l = readLock(); if (!l) return false;
+    modal(l.guest ? 'Create an account to read' : 'Part of the full course', el('p', {}, l.guest ? 'The lesson notes and the PDF are for Camday learners. Create a free account to keep going, and choose a plan to open every unit.' : l.reason),
+      [{ t: 'Not now', cls: 'ghost' }, { t: l.guest ? 'Sign up free' : 'See plans', cls: 'primary', on: () => go(l.route) }]); return true; };
   /* lesson blocks (Maths notes v3 + v4). v4 adds: hook (Start here), recall (Remember), try (Your turn, a live question),
      error (Spot the mistake: a wrong solution, find the first wrong line), summary (Key points); worked examples can say
      what we know / what we need / the plan, put a diagram next to a step, and end with a check. */
@@ -976,6 +982,7 @@
   async function bookIndex() { if (!BOOKS) { try { BOOKS = await (await fetch('media/books/index.json', { cache: 'no-cache' })).json(); } catch (e) { BOOKS = {}; } } return BOOKS; }
   const bookPage = (bk, n) => `${bk.dir}p${String(n).padStart(4, '0')}.${bk.ext || 'webp'}${bk.v ? '?v=' + bk.v : ''}`;   // v changes with every rebuild, so browsers never show old pages
   async function openBook(s, ref) {
+    if (readGate()) return;
     ref = ref || s.pdf[0]; const idx = await bookIndex(), bk = idx[ref.book];
     if (!bk) { toast('This book is not available yet.'); return; }
     const vs = Core.vstate(st, s.id); vs.pdf = true; Core.persist();
@@ -1148,6 +1155,7 @@
     return fillBlock(card, b);
   }
   async function openReader(sid) {
+    if (readGate()) return;
     const rv = Core.sec(sid); if (rv && rv.pdf && rv.pdf[0] && rv.pdf[0].kind === 'revision') return openBook(rv);   // English 6–9: one reading – the Revision note (the PDF), not the older short notes
     if (!hasNotes()) return;
     const key = `atomic.read.${st ? st.id : 'guest'}.${Core.UNIT}`; let saved = null; try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
