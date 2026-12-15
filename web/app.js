@@ -709,12 +709,19 @@
       const tasks = SC.today({ due, reviewed: rev._r === T, planUnit: ((pl.weeks[0] || {}).units || [])[0], target: tg.length > 0, targetDone: rev._t === T });
       body.innerHTML = '';
       const td = new Date().toISOString().slice(0, 10), fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-      const hwRows = (hw || []).filter(h => !h.passed || h.due >= td).map(h => ({ k: 'hw', done: !!h.passed, h }));
+      // a class test is done when every one of its questions is answered (kept with the unit's practice)
+      const ctDone = h => { const it = (statesNow()[`stage${h.course}-unit${String(h.unit).padStart(2, '0')}`] || {}).items || {}; return h.qids.every(x => it[x] && it[x].done); };
+      const hwRows = (hw || []).map(h => ({ k: 'hw', done: h.qids ? ctDone(h) : !!h.passed, h })).filter(t => !t.done || t.h.due >= td);
       tasks.unshift(...hwRows);
       if (!tasks.length) { body.append(el('p', { class: 'muted', style: 'margin:0' }, 'Start a lesson – your daily list fills up as you practise.')); return; }
       const done = tasks.filter(t => t.done).length;
       head.append(el('span', { class: 'tcount', 'aria-label': `${done} of ${tasks.length} done` }, `${done}/${tasks.length}`));
       body.append(el('ul', { class: 'todo' }, ...tasks.map((t, ti) => {
+        if (t.k === 'hw' && t.h.qids) { const h = t.h, late = !t.done && h.due < td;
+          return el('li', { class: 'hw' + (t.done ? ' done' : ''), style: `--d:${ti}` }, el('a', { href: '#ctest-' + h.id, class: 'trow' }, icTile('school', 4),
+            el('span', { class: 'tt' }, el('b', {}, `Class test: ${h.title}`),
+              el('small', {}, t.done ? 'Finished' : late ? el('b', {}, `Was due ${fmt(h.due)}`) : `${h.qids.length} questions · by ${fmt(h.due)}`)),
+            el('span', { class: 'tgo', 'aria-hidden': 'true' }, t.done ? '✓' : '›'))); }
         if (t.k === 'hw') { const h = t.h, late = !t.done && h.due < td, here = h.course === Core.STAGE;
           return el('li', { class: 'hw' + (t.done ? ' done' : ''), style: `--d:${ti}` }, el('a', { href: here ? '#u-' + h.unit : '#stage-' + h.course, class: 'trow' }, icTile('school', 4),
             el('span', { class: 'tt' }, el('b', {}, `Homework: ${here ? '' : RC.courseName(h.course) + ' · '}Unit ${h.unit}`),
@@ -780,6 +787,26 @@
         prog.children[i].className = r.first ? 'ok' : 'no';
         const k = `q|${u}|${q.id}`; if (!r.first || rev[k]) rev[k] = SC.grade(rev[k], r.first, T); finish(); } }); });
     m.append(result);
+  }
+  // a class test set by the teacher: the chosen practice questions of one unit, answered and kept like practice
+  async function viewClassTest(id) {
+    const m = $main(); const hw = await (Backend.myHomework ? Backend.myHomework(st.id) : Promise.resolve([])).catch(() => []), h = hw.find(x => String(x.id) === String(id) && x.qids);
+    if (!h) { m.append(bar('Class test'), el('section', { class: 'card swempty' }, icTile('school', 4), el('h2', {}, 'This class test is not open'), el('p', {}, 'It may have been removed by your teacher, or its date has passed.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))); return; }
+    try { if (Core.STAGE !== h.course) await Core.switchStage(h.course); if (Core.UNO !== h.unit) await Core.switchUnit(h.unit); } catch (e) { m.append(el('section', { class: 'card' }, el('p', {}, errText(e)))); return; }
+    C = Core.C; st = Core.cur(); if (location.hash !== '#ctest-' + id) return;
+    const all = C.sections.flatMap(s => ['req', 'prac', 'adv'].flatMap(k => s[k] || [])), qs = h.qids.map(x => all.find(q => q.id === x)).filter(Boolean);
+    const recs = qs.map(q => (st.items[q.id] = st.items[q.id] || { tries: 0 })), result = el('div', { 'aria-live': 'polite' });
+    const right = r => !!r.ok && (r.tries || 1) <= 1;
+    const prog = el('div', { class: 'tgprog', 'aria-hidden': 'true' }, ...recs.map(r => el('span', { class: r.done ? (right(r) ? 'ok' : 'no') : '' })));
+    m.append(bar('Class test'), el('section', { class: 'dtest tghead' }, el('div', { class: 'blob drift', 'aria-hidden': 'true' }), el('div', { class: 'dtest-h' }, el('span', { class: 'wobble' }, icTile('school', 4)), el('b', {}, h.title)),
+      el('p', {}, `Unit ${h.unit}: ${C.unit.title} · ${qs.length} questions · by ${new Date(h.due + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}. Your teacher sees how many you get right first time.`), prog));
+    const finish = () => { if (!recs.every(r => r.done)) return; const n = recs.filter(right).length, pct = Math.round(n / recs.length * 100); result.innerHTML = '';
+      result.append(el('section', { class: 'card endcard ' + (pct >= 75 ? 'good' : ''), id: 'ctestResult' }, el('div', { class: 'endbig' }, countUp(el('b', {}, '0'), n), el('span', {}, `/ ${recs.length}`)),
+        el('h2', {}, `${pct}% right first time.`), el('p', {}, 'Your teacher can see your score. Well done for finishing!'), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))));
+      if (pct >= 75) confetti(); };
+    qs.forEach((q, i) => { const card = el('div', { class: 'qcard revq' }); m.append(el('section', { class: 'card tgq', style: `--d:${Math.min(i, 3)}` }, el('p', { class: 'tgsrc' }, el('b', {}, `${i + 1}/${qs.length}`)), card));
+      QE.practice(q, card, { rec: recs[i], seed: st.id, onCheck: onCheck(card, q, recs[i]), save: () => Core.persist(), onDone: () => { recs[i].done = true; prog.children[i].className = right(recs[i]) ? 'ok' : 'no'; Core.persist(); finish(); } }); });
+    m.append(result); finish();
   }
   async function viewReview() {
     const m = $main(); if (Core.freeMode()) { m.append(guestWall('Review cards come with the full course')); return; }
@@ -4344,6 +4371,7 @@
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
       if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
+      else if (r.startsWith('ctest-')) await viewClassTest(r.slice(6));
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   /* old Read links open the Reading round of Practice */ else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (PP && /^ppm?-[0-9a-f-]{36}$/.test(r)) { if (!me) go('signin'); else if (r.startsWith('ppm-')) await PP.markView(r.slice(4)); else await PP.view(r.slice(3)); }
       else if (/^unsub-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(6));

@@ -11,7 +11,8 @@
     bad_names: 'Write one full name per line (2 to 80 letters), at most 100 names at a time.', manager_only: 'Only the school manager can do this.', not_in_org: 'This account is not part of a school.',
     email_taken: 'This e-mail already has a Camday account. Use another e-mail.', slug_taken: 'This login code is already used by another school.', bad_class: 'Give the class a name and a stage from 1 to 9.',
     bad_teacher: 'Choose a teacher of your school.', seats_below_used: 'Seats cannot be fewer than the students who already have a login.', forbidden: 'You cannot open this class.', bad_request: 'Please check the form.', bad_email: 'Please write a valid e-mail.' };
-  Object.assign(ERRS, { bad_course: 'Choose a subject of this class’s stage.', bad_due: 'Choose a due date from today to 4 months ahead.', too_many: 'This class already has 20 open homework tasks.' });
+  Object.assign(ERRS, { bad_course: 'Choose a subject of this class’s stage.', bad_due: 'Choose a due date from today to 4 months ahead.', too_many: 'This class already has 20 open homework tasks.',
+    bad_title: 'Give the class test a title.', no_questions: 'Tick at least one question.', too_many_questions: 'A class test has at most 30 questions.' });
   const COURSE = { sci: 0, maths: 10, eng: 20 }, unitKey = (course, unit) => `stage${course}-unit${String(unit).padStart(2, '0')}`;
   const IDX = {}, unitsOf = course => IDX[course] = IDX[course] || fetch(`content/stage${course}.json`).then(r => r.json()).then(j => (j.units || []).filter(u => u.ready !== false)).catch(() => []);
   const courseName = c => (window.ReportCore ? ReportCore.courseName(c) : 'Stage ' + (c % 10));
@@ -92,7 +93,19 @@
       const courses = org.subjects.map(k => c.stage + COURSE[k]), titles = {};
       await Promise.all(courses.map(async k => { (await unitsOf(k)).forEach(u => { titles[unitKey(k, u.n)] = u.t; }); }));
       const name = (k, n) => `${courseName(k)} · Unit ${n}`, td = isoDay(0);
-      const hw = w.homework.map((h, i) => { const n = h.students.length, p = h.students.filter(x => x.passed).length, st = h.students.filter(x => x.started && !x.passed).length, late = h.due < td;
+      // a class test row: who has finished its questions and how many they got right first time
+      const testRow = (h, i, late) => { const n = h.students.length, q = h.qids.length, fin = h.students.filter(x => (x.qdone || 0) >= q), on = h.students.filter(x => x.qdone);
+        const avg = on.length ? Math.round(100 * on.reduce((a, x) => a + x.qright, 0) / on.reduce((a, x) => a + x.qdone, 0)) : null, left = h.students.filter(x => (x.qdone || 0) < q);
+        return el('div', { class: 'hwrow ctrow' + (late ? ' late' : ''), style: `--d:${i}` },
+          el('div', { class: 'hwhead' }, el('span', {}, el('span', { class: 'cttag' }, 'Class test'), ' ', el('b', {}, h.title), el('span', { class: 'muted' }, ` ${name(h.course, h.unit)} · ${q} questions`)),
+            el('span', { class: 'hwdue' }, late ? 'Was due ' : 'Due ', day(h.due)),
+            el('button', { class: 'frx', type: 'button', 'aria-label': `Delete class test ${h.title}`, onclick: () => modal('Delete this class test?', `${h.title} will disappear from your students’ Today list. Their answers stay in their practice.`, [{ t: 'Keep', cls: 'ghost' },
+              { t: 'Delete', cls: 'danger', on: async () => { try { await Backend.org.deleteHomework(h.id); render(); } catch (e) { toast(msg(e)); } } }]) }, '×')),
+          el('div', { class: 'hwbar', role: 'img', 'aria-label': `${fin.length} of ${n} finished` }, el('i', { class: 'p', style: `width:${n ? 100 * fin.length / n : 0}%` }), el('i', { class: 's', style: `width:${n ? 100 * (on.length - fin.length) / n : 0}%` })),
+          el('small', { class: 'muted' }, `${fin.length} of ${n} finished` + (avg == null ? '' : ` · ${avg}% right first time`)),
+          on.length ? el('details', {}, el('summary', {}, 'Scores'), el('p', {}, h.students.filter(x => x.qdone).map(x => `${x.name}: ${x.qright}/${q}` + (x.qdone < q ? ` (${x.qdone} done)` : '')).join(' · '))) : null,
+          left.length && n ? el('details', {}, el('summary', {}, `Who still needs to finish (${left.length})`), el('p', {}, left.map(x => x.name).join(', '))) : null); };
+      const hw = w.homework.map((h, i) => { if (h.qids) return testRow(h, i, h.due < td); const n = h.students.length, p = h.students.filter(x => x.passed).length, st = h.students.filter(x => x.started && !x.passed).length, late = h.due < td;
         const left = h.students.filter(x => !x.passed);
         return el('div', { class: 'hwrow' + (late ? ' late' : ''), style: `--d:${i}` },
           el('div', { class: 'hwhead' }, el('span', {}, el('b', {}, name(h.course, h.unit)), titles[unitKey(h.course, h.unit)] ? el('span', { class: 'muted' }, ' ' + titles[unitKey(h.course, h.unit)]) : null),
@@ -111,7 +124,28 @@
       subj.onchange = fill; await fill();
       const form = el('div', { class: 'hwform', id: 'hwForm' }, el('div', { class: 'hwfields' }, subj, unit, due), note, e,
         el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'hwSet', onclick: async ev => { e.hidden = true; ev.currentTarget.disabled = true;
-          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); toast('Homework set'); render(); } catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Set homework')));
+          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); toast('Homework set'); render(); } catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Set homework'),
+          el('button', { class: 'btn', type: 'button', id: 'ctOpen', 'aria-expanded': 'false', onclick: ev => { const open = builder.hidden; builder.hidden = !open; ev.currentTarget.setAttribute('aria-expanded', String(open)); if (open) loadQs(); } }, 'Create a class test')));
+      // class test builder: the unit's practice questions (Core, Practice, Challenge), tick up to 30, a title, the same due date
+      const builder = el('div', { class: 'ctbuild', id: 'ctBuilder', hidden: true }), ctTitle = el('input', { type: 'text', id: 'ctTitle', maxlength: 80, 'aria-label': 'Class test title' }), ctErr = errEl();
+      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'Questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0');
+      const LVL = { req: 'Core', prac: 'Practice', adv: 'Challenge' };
+      async function loadQs() {
+        const k = Number(subj.value), n = Number(unit.value); ctTitle.value = ctTitle.value || `Unit ${n} class test`; ctList.replaceChildren(el('p', { class: 'muted' }, 'Loading the questions…'));
+        let u; try { u = await fetch(`content/${unitKey(k, n)}.json`).then(r => r.json()); } catch (x) { ctList.replaceChildren(el('p', { class: 'err' }, 'The questions could not load. Try again.')); return; }
+        const qs = (u.sections || []).flatMap(sc => ['req', 'prac', 'adv'].flatMap(lv => (sc[lv] || []).map(q => ({ q, sid: sc.id, lv }))));
+        const upd = () => { const on = ctList.querySelectorAll('input:checked').length; if (on) ctErr.hidden = true; ctCount.textContent = String(on); ctList.querySelectorAll('input:not(:checked)').forEach(b => { b.disabled = on >= 30; }); };
+        ctList.replaceChildren(...qs.map(({ q, sid, lv }, i) => el('label', { class: 'ctq' }, el('input', { type: 'checkbox', value: q.id, onchange: upd }),
+          el('span', {}, el('small', { class: 'muted' }, `${sid} · ${LVL[lv]}`), el('br'), String(q.prompt || '').replace(/\s+/g, ' ').slice(0, 140)))));
+        upd();
+      }
+      unit.addEventListener('change', () => { if (!builder.hidden) { ctTitle.value = ''; loadQs(); } }); subj.onchange = async () => { await fill(); if (!builder.hidden) { ctTitle.value = ''; loadQs(); } };
+      builder.append(el('p', { class: 'muted' }, 'Pick questions from the unit chosen above. Students answer them in Camday; you see who finished and their scores here.'),
+        el('label', { class: 'ctl' }, 'Title', ctTitle), el('p', { class: 'ctsel' }, ctCount, ' of 30 questions picked'), ctList, ctErr,
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'ctSet', onclick: async ev => { ctErr.hidden = true; ev.currentTarget.disabled = true;
+          try { await Backend.org.setTest(c.id, subj.value, unit.value, due.value, ctTitle.value, [...ctList.querySelectorAll('input:checked')].map(b => b.value)); toast('Class test set'); render(); }
+          catch (x) { ev.currentTarget.disabled = false; fail(ctErr, x); } } }, 'Set class test')));
+      form.append(builder);
       const pick = (k, n) => { subj.value = String(k); fill().then(() => { unit.value = String(n); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); unit.focus(); }); };
       const hwCard = el('section', { class: 'card hwcard', id: 'orgHomework' }, el('h3', {}, 'Homework'),
         hw.length ? el('div', { class: 'hwlist' }, ...hw) : el('p', { class: 'muted' }, 'No homework yet. Set a unit, and it appears on each student’s Today list.'), form);

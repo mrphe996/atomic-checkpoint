@@ -3063,3 +3063,12 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 }
 @media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
 .fcopy .fco{display:block;font-size:13px;color:var(--muted)}.fcopy .fco b{color:var(--ink)}
+/* class tests: the tag on a test row, and the question picker */
+.cttag{display:inline-block;font-size:12px;font-weight:700;background:#E3F5FA;color:#222222;border:1px solid #CACACA;border-radius:999px;padding:1px 9px;vertical-align:2px}
+.ctbuild{margin-top:14px;padding:14px;border:1px dashed #CACACA;border-radius:12px;background:#FFFFFF;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.ctl{display:flex;flex-direction:column;gap:4px;font-weight:600;margin:6px 0 10px}.ctl input{font:inherit;font-weight:400}
+.ctsel{margin:0 0 6px}.ctsel b{display:inline-block;min-width:22px;text-align:center;background:#FFE555;border-radius:6px;padding:0 4px}
+.ctlist{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px}
+.ctq{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #E4E4E4;border-radius:10px;cursor:pointer;line-height:1.35;transition:border-color .2s,background .2s}
+.ctq:hover{border-color:#222222}.ctq:has(input:checked){background:#E8F9E8;border-color:#287C34}.ctq input{margin-top:3px;width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){.ctbuild{animation:none}}

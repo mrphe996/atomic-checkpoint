@@ -552,3 +552,21 @@ ROWS += [
     ("Practise this grammar (lesson {t})", "Luyện phần ngữ pháp này (bài {t})", "تدرّب على هذه القاعدة (الدرس {t})", "यह व्याकरण अभ्यास करें (पाठ {t})", "练习这个语法（第 {t} 课）"),
     ("✓ All right", "✓ Đúng hết", "✓ كلها صحيحة", "✓ सब सही", "✓ 全对"),
 ]
+# class tests (15 Dec 2026)
+ROWS += [
+    ("Create a class test", "Tạo bài kiểm tra cho lớp", "إنشاء اختبار للصف", "कक्षा टेस्ट बनाएँ", "创建班级测验"),
+    ("Pick questions from the unit chosen above. Students answer them in Camday; you see who finished and their scores here.", "Chọn câu hỏi từ unit ở trên. Học sinh làm bài trên Camday; thầy cô xem ai đã làm xong và điểm của từng em ở đây.", "اختر أسئلة من الوحدة المحددة أعلاه. يجيب الطلاب عنها في Camday، وترى هنا من أنهى ودرجاتهم.", "ऊपर चुनी गई यूनिट से प्रश्न चुनें। विद्यार्थी Camday में उत्तर देते हैं; किसने पूरा किया और उनके अंक आप यहाँ देखेंगे।", "从上面选定的单元中挑选题目。学生在 Camday 上作答，你可以在这里看到谁已完成及其分数。"),
+    ("Title", "Tiêu đề", "العنوان", "शीर्षक", "标题"),
+    ("of 30 questions picked", "/ 30 câu đã chọn", "من 30 سؤالًا تم اختيارها", "/ 30 प्रश्न चुने गए", "/ 30 题已选"),
+    ("Set class test", "Giao bài kiểm tra", "تعيين الاختبار", "टेस्ट दें", "布置测验"),
+    ("Class test", "Bài kiểm tra của lớp", "اختبار الصف", "कक्षा टेस्ट", "班级测验"),
+    ("Class test set", "Đã giao bài kiểm tra", "تم تعيين الاختبار", "टेस्ट दे दिया गया", "测验已布置"),
+    ("Scores", "Điểm", "الدرجات", "अंक", "分数"),
+    ("Finished", "Đã xong", "تم", "पूरा हुआ", "已完成"),
+    ("Give the class test a title.", "Hãy đặt tiêu đề cho bài kiểm tra.", "أعطِ الاختبار عنوانًا.", "टेस्ट को शीर्षक दें।", "请给测验加一个标题。"),
+    ("Tick at least one question.", "Hãy chọn ít nhất một câu hỏi.", "اختر سؤالًا واحدًا على الأقل.", "कम से कम एक प्रश्न चुनें।", "请至少勾选一道题。"),
+    ("A class test has at most 30 questions.", "Mỗi bài kiểm tra có tối đa 30 câu.", "يحتوي الاختبار على 30 سؤالًا كحد أقصى.", "एक टेस्ट में अधिकतम 30 प्रश्न होते हैं।", "每个测验最多 30 道题。"),
+    ("This class test is not open", "Bài kiểm tra này không còn mở", "هذا الاختبار غير متاح", "यह टेस्ट खुला नहीं है", "该测验未开放"),
+    ("It may have been removed by your teacher, or its date has passed.", "Có thể thầy cô đã xoá bài, hoặc đã quá hạn.", "ربما حذفه معلمك أو انتهى موعده.", "हो सकता है आपके शिक्षक ने इसे हटा दिया हो, या इसकी तारीख निकल गई हो।", "可能已被老师删除，或已过期。"),
+    ("Your teacher can see your score. Well done for finishing!", "Thầy cô sẽ thấy điểm của em. Giỏi lắm, em đã làm xong!", "يمكن لمعلمك رؤية درجتك. أحسنت على الإنهاء!", "आपके शिक्षक आपके अंक देख सकते हैं। पूरा करने के लिए शाबाश!", "老师可以看到你的分数。完成得很好！"),
+]

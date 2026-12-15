@@ -75,10 +75,15 @@
         if (course % 10 !== c.stage || ![c.stage, c.stage + 10, c.stage + 20].includes(course)) throw err('bad_course');
         if (!due || due < today0() || due > addD(120)) throw err('bad_due');
         const id = HW().reduce((n, x) => Math.max(n, x.id), 0) + 1; HW().push({ id, class_id: c.id, course, unit, due, note: String(note || '').trim().slice(0, 200) || null }); save(); return id; },
+      // a class test: homework with a title and up to 30 practice questions of the unit
+      async setTest(cid, course, unit, due, title, qids) { title = String(title || '').trim(); qids = [...new Set(qids || [])];
+        if (!title) throw err('bad_title'); if (!qids.length) throw err('no_questions'); if (qids.length > 30) throw err('too_many_questions');
+        const id = await this.setHomework(cid, course, unit, due, null), h = HW().find(x => x.id === id); h.title = title.slice(0, 80); h.qids = qids; save(); return id; },
       async deleteHomework(id) { const h = HW().find(x => x.id === Number(id)); if (!h) throw err('forbidden'); canTeach(h.class_id); O().homework = HW().filter(x => x !== h); save(); },
       async work(cid) { const c = canTeach(cid), kids = orgLearners(c.org_id).filter(l => l.class_id === c.id);
         const homework = HW().filter(h => h.class_id === c.id && h.due >= addD(-14)).sort((x, y) => x.due.localeCompare(y.due) || x.id - y.id).map(h => ({ ...h,
-          students: kids.map(l => ({ learner_id: l.id, name: l.certificate_name, passed: !!(D.results[l.id] || {})[ukey(h.course, h.unit)], started: started(l.id, ukey(h.course, h.unit)) })) }));
+          students: kids.map(l => { const it = ((D.progress[l.id] || {})[ukey(h.course, h.unit)] || {}).items || {}, q = (h.qids || []).map(x => it[x]).filter(x => x && x.done);
+            return { learner_id: l.id, name: l.certificate_name, passed: !!(D.results[l.id] || {})[ukey(h.course, h.unit)], started: started(l.id, ukey(h.course, h.unit)), qdone: h.qids ? q.length : null, qright: h.qids ? q.filter(x => x.ok && (x.tries || 1) <= 1).length : null }; }) }));
         const by = {}; kids.forEach(l => Object.entries(D.progress[l.id] || {}).forEach(([u, st]) => { const m = u.match(/^stage(\d+)-unit\d{2}$/); if (!m || Number(m[1]) % 10 !== c.stage) return;
           const it = Object.values((st && st.items) || {}).filter(x => x && x.done), b = by[u] = by[u] || { unit: u, started: 0, done: 0, first: 0 }; b.started++; b.done += it.length; b.first += it.filter(x => x.ok && (x.tries || 1) <= 1).length; }));
         const units = Object.values(by).map(b => ({ unit: b.unit, started: b.started, first: b.done >= 5 ? Math.round(100 * b.first / b.done) : null, test: null, tested: 0 })).sort((x, y) => (x.first == null) - (y.first == null) || x.first - y.first);
@@ -493,6 +498,7 @@
         cls: id => rpc('org_class', { p_class: Number(id) }),
         work: id => rpc('org_class_work', { p_class: Number(id) }),
         setHomework: (cid, course, unit, due, note) => rpc('org_set_homework', { p_class: Number(cid), p_course: Number(course), p_unit: Number(unit), p_due: due, p_note: note || null }),
+        setTest: (cid, course, unit, due, title, qids) => rpc('org_set_test', { p_class: Number(cid), p_course: Number(course), p_unit: Number(unit), p_due: due, p_title: title, p_qids: qids }),
         deleteHomework: id => rpc('org_delete_homework', { p_id: Number(id) }),
         saveClass: c => rpc('org_save_class', { p_id: c.id || null, p_name: c.name, p_stage: Number(c.stage), p_teacher: c.teacherId || null }),
         move: (lid, cid) => rpc('org_move_student', { p_learner: lid, p_class: Number(cid) }),

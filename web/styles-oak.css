@@ -3064,6 +3064,15 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 }
 @media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
 .fcopy .fco{display:block;font-size:13px;color:var(--t-575757,#575757)}.fcopy .fco b{color:var(--t-222222,#222222)}
+/* class tests: the tag on a test row, and the question picker */
+.cttag{display:inline-block;font-size:12px;font-weight:700;background:var(--b-E3F5FA,#E3F5FA);color:var(--t-222222,#222222);border:1px solid var(--l-CACACA,#CACACA);border-radius:999px;padding:1px 9px;vertical-align:2px}
+.ctbuild{margin-top:14px;padding:14px;border:1px dashed var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.ctl{display:flex;flex-direction:column;gap:4px;font-weight:600;margin:6px 0 10px}.ctl input{font:inherit;font-weight:400}
+.ctsel{margin:0 0 6px}.ctsel b{display:inline-block;min-width:22px;text-align:center;background:var(--b-FFE555,#FFE555);border-radius:6px;padding:0 4px}
+.ctlist{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px}
+.ctq{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--l-E4E4E4,#E4E4E4);border-radius:6px;cursor:pointer;line-height:1.35;transition:border-color .2s,background .2s}
+.ctq:hover{border-color:var(--l-222222,#222222)}.ctq:has(input:checked){background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34}.ctq input{margin-top:3px;width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){.ctbuild{animation:none}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
