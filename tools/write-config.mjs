@@ -21,7 +21,9 @@ const cfg = {
   // Vietnamese families pay by bank transfer (VietQR); an admin opens the course after the money arrives. Shown only when the bank and account are set.
   vietqr: { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME'), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')), off12: Number(e('PLAN_YEAR_OFF', '30')) },   // PLAN_YEAR_OFF: percent off two 6-month plans for the 1-year plan;   // VAT_PCT: tax added on top of the price (percent)
   // the company line in the footer (each part shown only when set): COMPANY_NAME, COMPANY_TAX_ID, COMPANY_ADDRESS
-  company: { name: e('COMPANY_NAME'), taxId: e('COMPANY_TAX_ID'), address: e('COMPANY_ADDRESS') },
+  // from the business registration certificate (public company details); env vars override
+  company: { name: e('COMPANY_NAME', 'CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC (Atomic Education Training and Technology Company Limited)'), taxId: e('COMPANY_TAX_ID', '0110603466'),
+    address: e('COMPANY_ADDRESS', 'Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam') },
   // daily study reminders (Web Push): the VAPID public key; empty = the reminder switch is hidden
   vapidPublicKey: e('VAPID_PUBLIC_KEY'),
   supportEmail: e('SUPPORT_EMAIL', 'support@example.com'), legalVersion: '2026-11-draft',

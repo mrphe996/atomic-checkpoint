@@ -44,7 +44,10 @@ def go(pg, r):
     pg.evaluate(f"(location.hash==='#{r}') ? AtomicApp.render() : (location.hash='{r}')"); pg.wait_for_timeout(500)
 def txt(pg): return pg.inner_text('body')
 VI = re.compile(r'[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', re.I)
-def no_vi(pg): return not VI.search(txt(pg).replace('Tiếng Việt', ''))   # the language picker names each language in its own language
+def no_vi(pg):   # the language picker names each language in its own language; the footer's company line is the legal (Vietnamese) name and address
+    t = txt(pg).replace('Tiếng Việt', '')
+    for c in pg.eval_on_selector_all('footer .fco', 'els => els.map(e => e.innerText)'): t = t.replace(c, '')
+    return not VI.search(t)
 
 def signup(pg, email, name='Mai Tran', country='SG', parent=None, school=True):
     go(pg, 'signup'); pg.fill('#suName', name); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1')
