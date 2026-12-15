@@ -42,3 +42,21 @@ test('today list', () => {
   const t = S.today({ due: 4, planUnit: { n: 2 }, target: true, targetDone: true });
   assert.deepEqual(t.map(x => [x.k, x.done]), [['review', false], ['unit', false], ['target', true]]);
 });
+
+test('streak freezes: earned every 7th day, cover missed days only right after a streak', () => {
+  const span = (from, n) => Array.from({ length: n }, (_, i) => S.addDay(from, i));
+  let fz = S.freeze(span('2026-12-01', 7), {}, '2026-12-07'); assert.equal(fz.have, 1);
+  assert.equal(S.freeze(span('2026-12-01', 7), fz, '2026-12-07').have, 1);                 // same day: earned once
+  fz = S.freeze(span('2026-12-01', 7), fz, '2026-12-09');                                   // missed the 8th
+  assert.deepEqual([fz.have, fz.used], [0, ['2026-12-08']]);
+  assert.equal(S.run(new Set([...span('2026-12-01', 7), ...fz.used]), '2026-12-09'), 8);    // the streak lives on
+  const two = S.freeze(span('2026-12-01', 7), { have: 1 }, '2026-12-10');                   // two days missed, one freeze
+  assert.deepEqual([two.have, two.used], [1, []]);
+  assert.equal(S.freeze(span('2026-12-01', 14), { have: 2, e: '' }, '2026-12-14').have, 2);  // never more than 2
+});
+
+test('friend streak counts days both studied', () => {
+  const me = ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'], fr = ['2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14'];
+  assert.equal(S.together(me, fr, '2026-12-14'), 3);
+  assert.equal(S.together(me, ['2026-12-09'], '2026-12-14'), 0);
+});

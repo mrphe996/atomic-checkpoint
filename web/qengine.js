@@ -400,7 +400,11 @@
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });
     const hintBtn = q.hint && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), el('p', {}, q.hint)); hintBtn.remove(); } }, '💡 Hint') : null;
-    actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn); host.append(hintBox, actions, fb);
+    actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
+    // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
+    const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
+    if (camBtn) actions.append(camBtn);
+    host.append(hintBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
     const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
     function showSolved(g) {
       fb.className = 'fb ok'; fb.innerHTML = '';
@@ -429,7 +433,9 @@
     checkBtn.onclick = async () => {
       let g = grade(q, api.get());
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
-      if (q.type === 'para' && g.answered !== false && !g.short && QE.aiMark) {
+      // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI
+      const aiWorth = q.type === 'para' ? g.answered !== false && !g.short : q.type === 'explain' && !g.ok && String(api.get() || '').trim().split(/\s+/).length >= 6;
+      if (aiWorth && QE.aiMark) {
         checkBtn.disabled = true; const t0 = checkBtn.textContent; checkBtn.textContent = 'Marking…';
         try { const r = await QE.aiMark(q, api.get()); if (r && Array.isArray(r.hits)) g = Object.assign({}, g, r, { answered: true }); } catch (e) { /* keyword mark stands */ }
         checkBtn.disabled = false; checkBtn.textContent = t0;
@@ -516,5 +522,24 @@
     sp.textContent = e; return sp; }
   // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave)
   function speak(t) { return new Promise(res => { try { const ss = window.speechSynthesis; if (!ss) return res('spoken-end'); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onend = u.onerror = () => res('spoken-end'); ss.speak(u); } catch (e) { res('spoken-end'); } }); }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, speak, showIds: false, aiMark: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  // the "Check my working" button: take or choose a photo, shrink it, send it, show the teacher-style reply under the question
+  const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', busy: 'The photo could not be read right now. Please try again.' };
+  function shrink(file) { return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.8)); };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error('image')); }; im.src = u; }); }
+  function workingButton(q, host) {
+    const pick = el('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true, 'aria-hidden': 'true', tabindex: '-1' });
+    const out = el('div', { class: 'wkbox', hidden: true, 'aria-live': 'polite' });
+    const btn = el('button', { class: 'btn ghost wkbtn', type: 'button', onclick: () => pick.click() }, '📷 Check my working');
+    pick.onchange = async () => { const fl = pick.files && pick.files[0]; pick.value = ''; if (!fl) return;
+      btn.disabled = true; out.hidden = false; out.className = 'wkbox busy';
+      let img = ''; try { img = await shrink(fl); } catch (e) { out.className = 'wkbox'; out.replaceChildren(el('p', {}, 'That file is not a picture we can read.')); btn.disabled = false; return; }
+      out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('p', { class: 'wkwait' }, 'Reading your working…'));
+      let r = null; try { r = await QE.working.send(q, img); } catch (e) { r = null; }
+      btn.disabled = false; out.className = 'wkbox' + (r && r.via === 'ai' ? ' ok' : '');
+      out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
+    btn.extra = [pick, out]; return btn;
+  }
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();
