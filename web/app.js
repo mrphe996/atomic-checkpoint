@@ -545,7 +545,7 @@
       el('div', { class: 'dsegs' }, ...C.sections.map(s => el('span', { class: Core.secDone(st, s) ? 'on' : (8 - Core.reqLeft(st, s).length) ? 'half' : '' }))),
       el('small', {}, `Core questions: ${totalReq} of ${C.sections.length * 8}`),
       el('a', { class: 'btn gold', href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', id: 'dashTest' }, isGuest() ? 'Sign up to take the test' : ts.state === 'passed' ? 'See my result' : ts.state === 'ready' ? 'Start the test' : 'Preview the test', el('span', { class: 'arr' }, ' →'))));
-    if (!isGuest()) { aside.append(examCard()); const gc = gapCard(); if (gc) aside.append(gc); }
+    if (!isGuest()) { aside.append(todayCard(), examCard()); const gc = gapCard(); if (gc) aside.append(gc); }
     // aside: leaderboard
     const lb = el('section', { class: 'card dside' }, el('div', { class: 'dth' }, el('b', { class: 'lex' }, 'Leaderboard'), el('span', { class: 'bob', html: AtomicIcons.html('trophy', { size: 24, color: '#935A00' }) })));
     const lbBody = el('div', { class: 'dlb' }, Loading.skeleton('lines')); lb.append(lbBody, el('a', { class: 'ul', href: '#board' }, 'Full leaderboard →'));
@@ -621,8 +621,99 @@
       result.innerHTML = ''; result.append(el('div', { class: 'banner ' + (pct >= 75 ? 'info' : 'adv'), id: 'gapResult' }, el('b', {}, `${pct}% right first time. `), pct >= 75 ? 'Gap fixed – well done!' : 'Not yet – look back at the questions you missed, then try again tomorrow.'),
         el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard')); if (pct >= 75) confetti(); };
     qs.forEach((q, i) => { const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `${i + 1}/${qs.length}`)); m.append(card);
-      QE.practice(q, card, { rec: recs[i], seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (!r.done) { r.done = true; r.first = !!r.ok && r.tries === 1; } finish(); } }); });
+      QE.practice(q, card, { rec: recs[i], seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first == null) r.first = !!r.ok && r.tries === 1; finish(); } }); });   // the question engine marks rec.done itself
     m.append(result);
+  }
+  // ---- study tools (paid course): strengths and weaknesses, Target practice, review cards and the Today list; the rules are in shared/study-core.js ----
+  const SC = window.StudyCore;
+  let bestMemo = null;   // one Unit Test lookup serves the dashboard cards for a minute
+  const bestP = () => (bestMemo && bestMemo.id === st.id && Date.now() - bestMemo.at < 6e4 ? bestMemo : (bestMemo = { id: st.id, at: Date.now(), p: Backend.bestScores(st.id) })).p;
+  const readyUnits = () => Core.INDEX.units.filter(u => u.ready).map(u => ({ unit: u.id || Core.unitId(u.n), n: u.n, t: u.t }));
+  const statesNow = () => Object.assign({}, Core.S.states, { [Core.UNIT]: st });   // the open unit's answers may not be saved yet
+  const revNow = () => Object.assign({}, (Core.S.states || {}).review);
+  const saveRev = r => { (Core.S.states = Core.S.states || {}).review = r; Backend.saveProgress(st.id, 'review', r).catch(() => { }); };
+  const myCards = rev => SC.cards(statesNow(), Core.STAGE, window.Words ? Words.list() : [], rev);
+  const markable = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher;   // marked in the browser, no recording
+  const packOf = (() => { const P = {}; return u => P[u] = P[u] || fetch(`content/${u}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); })();
+  const qIn = (pack, id) => pack.sections.flatMap(s => (s.req || []).concat(s.prac || [], s.adv || [])).find(q => q.id === id);
+  function todayCard() {
+    const box = el('section', { class: 'card dside', id: 'todayCard' }, el('b', { class: 'lex' }, 'Today'));
+    if (Core.freeMode()) { box.append(el('p', { class: 'muted', style: 'margin:0' }, 'A short list of what to do each day comes with the full course.'), el('a', { class: 'btn small gold', href: '#plans' }, 'See plans')); return box; }
+    const body = el('div', {}, Loading.skeleton('lines')); box.append(body);
+    bestP().then(best => {
+      const RC = window.ReportCore, rev = revNow(), T = SC.day(), due = SC.dueToday(rev, myCards(rev), T).length, units = readyUnits();
+      const exam = ((Core.S.states || {}).plan || {}).exam || RC.sessions(new Date(), 1)[0].key, pl = RC.plan(RC.estimate(units, best), RC.weeksLeft(exam));
+      const tasks = SC.today({ due, reviewed: rev._r === T, planUnit: ((pl.weeks[0] || {}).units || [])[0], target: SC.targets(SC.strengths(units, statesNow(), best)).length > 0, targetDone: rev._t === T });
+      body.innerHTML = '';
+      if (!tasks.length) body.append(el('p', { class: 'muted', style: 'margin:0' }, 'Start a lesson – your daily list fills up as you practise.'));
+      else body.append(el('ul', { class: 'todo' }, ...tasks.map(t => el('li', { class: t.done ? 'done' : '' }, el('span', { class: 'tick', 'aria-hidden': 'true' }, t.done ? '✓' : ''),
+        t.k === 'review' ? el('a', { href: '#review' }, t.done ? 'Review cards: done' : t.n === 1 ? 'Review 1 card' : `Review ${t.n} cards`)
+          : t.k === 'unit' ? el('a', { href: '#u-' + t.u.n }, `Study Unit ${t.u.n}`, ': ', t.u.t)
+          : el('a', { href: '#target' }, t.done ? 'Target practice: done' : 'Target practice: 10 questions on your weakest units')))));
+      body.append(el('a', { class: 'ul', href: '#strengths', style: 'display:block;margin-top:8px' }, 'Strengths and weaknesses →'));
+    }).catch(() => { body.innerHTML = ''; body.append(el('p', { class: 'muted' }, 'Today’s list could not load.')); });
+    return box;
+  }
+  async function viewStrengths() {
+    const m = $main(); if (Core.freeMode()) { m.append(guestWall('Strengths and weaknesses come with the full course')); return; }
+    const rows = SC.strengths(readyUnits(), statesNow(), await bestP()), tg = SC.targets(rows);
+    const LBL = { strong: 'Strong', ok: 'Getting there', weak: 'Needs work', none: 'Not started' };
+    m.append(bar('Strengths and weaknesses'), el('h1', {}, 'Strengths and weaknesses'),
+      el('p', { class: 'muted' }, 'A unit’s score is your best Unit Test, or your first-try practice score once you have done 5 questions. Weakest first.'),
+      tg.length ? el('a', { class: 'btn primary', href: '#target', id: 'targetBtn', style: 'align-self:flex-start' }, 'Start Target practice') : null,
+      el('section', { class: 'card', id: 'swList' }, ...rows.map(r => el('div', { class: 'swrow ' + r.band },
+        el('a', { href: '#u-' + r.n }, el('b', {}, `Unit ${r.n}`), ' ', r.t),
+        el('span', { class: 'swbar', 'aria-hidden': 'true' }, el('i', { style: `width:${r.score || 0}%` })),
+        el('span', { class: 'swlbl' }, r.score == null ? '' : `${r.score}%`, r.score == null ? '' : ' · ', LBL[r.band]),
+        el('small', { class: 'muted' }, r.test != null ? `Unit Test ${r.test}%` : '', r.test != null && r.done ? ' · ' : '', r.done ? `${r.done} practice questions` : '')))));
+  }
+  async function viewTarget() {
+    const m = $main(); if (Core.freeMode()) { m.append(guestWall('Target practice comes with the full course')); return; }
+    const tg = SC.targets(SC.strengths(readyUnits(), statesNow(), await bestP())), T = SC.day();
+    if (!tg.length) { m.append(bar('Target practice'), el('p', {}, 'Do some practice or a Unit Test first, so we know which units to target.'), el('a', { class: 'btn', href: '#home' }, 'Back to the dashboard')); return; }
+    const per = Math.ceil(10 / tg.length), S0 = statesNow(), qs = [];
+    for (const u of tg) { const pack = await packOf(u.unit), items = (S0[u.unit] || {}).items || {}, all = QE.shuffle(pack.sections.flatMap(s => (s.req || []).concat(s.prac || [])).filter(markable), `${st.id}:tg:${T}:${u.unit}`);
+      qs.push(...all.filter(q => SC.missed(items[q.id])).concat(all.filter(q => !SC.missed(items[q.id]))).slice(0, per).map(q => ({ q, u: u.unit }))); }
+    const recs = qs.map(() => ({ tries: 0 })), rev = revNow(), result = el('div', { 'aria-live': 'polite' });
+    m.append(bar('Target practice'), el('h2', {}, 'Target practice: ', tg.map(u => `Unit ${u.n}`).join(', ')),
+      el('p', { class: 'muted' }, `${qs.length} questions from your weakest units. The ones you miss come back as review cards.`));
+    const finish = () => { if (!recs.every(r => r.done)) return; const pct = Math.round(recs.filter(r => r.first).length / recs.length * 100);
+      rev._t = T; saveRev(rev); result.innerHTML = '';
+      result.append(el('div', { class: 'banner ' + (pct >= 75 ? 'info' : 'adv'), id: 'targetResult' }, el('b', {}, `${pct}% right first time. `), pct >= 75 ? 'Well done!' : 'Your review cards will bring the missed questions back.'),
+        el('a', { class: 'btn primary', href: '#strengths' }, 'See strengths and weaknesses')); if (pct >= 75) confetti(); };
+    qs.forEach(({ q, u }, i) => { const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `${i + 1}/${qs.length}`)); m.append(card);
+      QE.practice(q, card, { rec: recs[i], seed: st.id + 'tg', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first != null) return; r.first = !!r.ok && r.tries === 1;
+        const k = `q|${u}|${q.id}`; if (!r.first || rev[k]) rev[k] = SC.grade(rev[k], r.first, T); finish(); } }); });
+    m.append(result);
+  }
+  async function viewReview() {
+    const m = $main(); if (Core.freeMode()) { m.append(guestWall('Review cards come with the full course')); return; }
+    const rev = revNow(), T = SC.day(), keys = SC.dueToday(rev, myCards(rev), T);
+    m.append(bar('Review cards'), el('h1', {}, 'Review cards'),
+      el('p', { class: 'muted' }, 'Questions you found hard and words you are still learning come back after 1, 3, 7, 16 and 35 days. Get one right and it waits longer; miss it and it comes back tomorrow.'));
+    const host = el('div', { id: 'revHost' }), count = el('p', { class: 'muted', id: 'revCount' }); m.append(count, host);
+    let i = 0, right = 0;
+    const save = (k, ok) => { if (ok) right++; rev[k] = SC.grade(rev[k], ok, T); rev._r = T; saveRev(rev); };
+    const next = async () => {
+      host.innerHTML = '';
+      if (i >= keys.length) { count.textContent = ''; host.append(el('div', { class: 'banner info', id: 'revDone' }, keys.length ? `${right} of ${keys.length} right. ` : '', 'No more cards today – come back tomorrow.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard')); if (keys.length && right === keys.length) confetti(); return; }
+      const k = keys[i++], [kind, a, b] = k.split('|'); count.textContent = `Card ${i} of ${keys.length}`;
+      if (kind === 'w') {
+        const w = Words.list().find(x => x.w.toLowerCase() === b); if (!w) return next();
+        const back = el('div', { class: 'revback', hidden: true }, el('p', {}, w.def || ''), w.note ? el('p', { class: 'muted' }, w.note) : null,
+          el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn primary', id: 'revKnew', onclick: () => { save(k, true); next(); } }, 'I knew it'), el('button', { type: 'button', class: 'btn', id: 'revNot', onclick: () => { save(k, false); next(); } }, 'Not yet')));
+        const show = el('button', { type: 'button', class: 'btn', id: 'revShow', onclick: () => { back.hidden = false; show.remove(); } }, 'Show the meaning');
+        host.append(el('section', { class: 'card revcard' }, el('div', { class: 'revfront' }, el('span', { class: 'emo', 'aria-hidden': 'true' }, w.emoji || '🔤'), el('b', {}, w.w),
+          el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Listen', onclick: () => Words.say(w) }, '🔊')), show, back));
+        return;
+      }
+      let q = null; try { q = qIn(await packOf(a), b); } catch (e) { }
+      if (!q || !markable(q)) { rev[k] = { b: 6, d: 0 }; saveRev(rev); return next(); }   // the question was changed or cannot be marked here: the card retires
+      const rec = { tries: 0 }, card = el('section', { class: 'card qcard' }); host.append(card);
+      QE.practice(q, card, { rec, seed: st.id + 'rev', onCheck: onCheck(card, q, rec), save: () => { }, onDone: () => { if (rec.graded) return; rec.graded = true; save(k, !!rec.ok && rec.tries === 1);
+        card.append(el('button', { type: 'button', class: 'btn primary', id: 'revNext', onclick: next }, 'Next card')); } });
+    };
+    next();
   }
   // the link in every weekly e-mail: switches reports off after one click (a click, so mail scanners that open links do not)
   function viewUnsub(token) {
@@ -4064,7 +4155,7 @@
   const PAPERS_ON = false;   // past papers paused (10 Dec 2026): tab and #pp-/#ppm- pages hidden; code, tables and files kept
   const PP = PAPERS_ON && window.AtomicPapers ? window.AtomicPapers({ modal, toast, errText: e => errText(e), $main, render: () => render(), go }) : null;
   const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin(), school: () => School && School.view() };
-  const LEARNER = { words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
+  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
   const GUEST_WALL = { board: 'Sign up free to join the leaderboard', cert: 'Sign up free to earn a certificate', result: 'Sign up free to take the Unit Test', remedial: 'Sign up free to take the Unit Test', settings: 'Sign up free to get your own account' };
   let renderSeq = 0;
   // Stages 7–9 practice on normal pages: leaving a practice or experiment page with work left shows a reminder.
