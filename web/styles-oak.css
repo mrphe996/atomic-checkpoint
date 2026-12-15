@@ -3074,6 +3074,10 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ctq:hover{border-color:var(--l-222222,#222222)}.ctq:has(input:checked){background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34}.ctq input{margin-top:3px;width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){.ctbuild{animation:none}}
 
+/* DMCA.com protection badge in the footer */
+.dmca{display:inline-flex;margin-top:6px;border:1.5px solid var(--ink,var(--l-222222,#222222));border-radius:6px;overflow:hidden;text-decoration:none;font:700 12px/1 Lexend,sans-serif;letter-spacing:.04em}
+.dmca b{background:var(--b-222222,#222222);color:#FFFFFF;padding:6px 8px}.dmca span{background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);padding:6px 8px}.dmca:hover span{background:var(--b-FFE555,#FFE555)}.dmca:focus-visible{outline:3px solid #287C34;outline-offset:2px}
+
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
 body{background:var(--b-F4F4F1,#F4F4F1);color:var(--t-222222,#222222);line-height:1.55}
