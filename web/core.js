@@ -313,7 +313,7 @@
   async function startClock(unit, form) {
     const r = await Backend.startTest({ learnerId: cur().id, unit, form });
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
-    return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: !!r.fresh };
+    return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
   }
 
   /* ---------- end-of-year exam ---------- */
