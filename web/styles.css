@@ -1517,7 +1517,7 @@ body.focus-mode .toc,body.focus-mode .tocbtn,body.focus-mode .mainnav,body.focus
 .fleft{font-size:14px;color:var(--muted)}
 .fbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
 .fcard{margin:0}
-.ffoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 4px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(247,250,254,0),#F7FAFE 35%)}
+.ffoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px 6px;position:sticky;bottom:0;background:#F7FAFE;border-top:1px solid #E4E4E4;box-shadow:0 -6px 14px rgba(34,34,34,.06)}
 .ffoot .btn.big{min-width:160px}
 .ffoot .btn[disabled]{opacity:.45;box-shadow:none}
 .fwords{display:none}.fwords.open{display:block}
@@ -1679,7 +1679,7 @@ select{max-width:100%}
 .chip.on svg.ti-i:not(.ti-art){fill:currentColor}
 @media (max-width:640px){.lbtable .lbrow:not(.trow):not(.srow2){grid-template-columns:32px minmax(0,1fr) auto auto;gap:8px}}
 /* the level toast's animation sets transform, so centre it with margins instead */
-.lvtoast{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.lvtoast{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);text-align:center;transform:none}   /* with reduced motion there is no animation to override the old translateX(-50%) */
 .wstats div{min-width:0;flex:1}
 .mainnav .navlogin{display:none}
 @media (max-width:374px){.top.guest #signInLink{display:none}.top.guest .mainnav .navlogin{display:block}}
@@ -1931,7 +1931,7 @@ body.tiny .lessonbody .qfig svg{max-height:320px}
 .card.narrow.signup:has(.su-form4){max-width:900px}
 /* ---- site footer in columns ---- */
 footer.foot .in{display:block;padding:56px 24px 28px}
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:32px 48px;align-items:start}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:32px 48px;align-items:start}
 .fcol h3{margin:0 0 14px;font-size:18px}
 .fcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .fcol a{font-weight:400;font-size:16px;text-decoration:none;color:inherit}.fcol a:hover{text-decoration:underline}
@@ -3032,3 +3032,43 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (max-width:640px){.hwfields{grid-template-columns:1fr}.gaprow{grid-template-columns:minmax(0,1fr) 60px 60px}.gaprow .btn{grid-column:1/-1;justify-self:start}}
 /* homework on the learner's Today list */
 .todo li.hw .tt small b{color:#DD0035}
+
+/* phones: the practice room header in two short rows (title; tools) and the three levels side by side, so the question shows sooner */
+@media (max-width:640px){
+  .fhead{gap:8px;padding:10px 0 6px}
+  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 0;min-width:0;height:40px;padding:0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
+  .fhead #reportQ{flex:0 0 44px}
+  .fhead .flong{display:none}
+  .flevels{flex-wrap:nowrap;gap:6px}
+  .flevels:has(> .flv:nth-child(4)){flex-wrap:wrap}.flevels:has(> .flv:nth-child(4)) .flv{flex:1 1 calc(50% - 6px)}   /* Maths has four levels: two by two */
+  .flv{min-width:0;padding:6px 8px;column-gap:0;grid-template-columns:1fr}
+  .flv .fdot{display:none}
+  .flv b{font-size:15px}.flv small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* phones: the hero numbers two by two instead of one half-width card per row */
+@media (max-width:640px){
+  .phero-side,.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .phero-side>.dstat,.dstats>.dstat{padding:12px 14px!important;gap:10px;min-width:0}
+  .dstat b{font-size:20px}.dstat small{font-size:12.5px}
+}
+/* tablets: hero numbers share the row evenly (no single card left on a line of its own) */
+@media (min-width:641px) and (max-width:1024px){.dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}}
+/* touch screens: finger-sized hit areas without changing the look (Apple asks for about 44 px) */
+@media (pointer:coarse){
+  .track .mk::after{content:'';position:absolute;inset:-12px;border-radius:50%}
+  .u4crumbs{gap:0 2px}.u4crumbs a{padding:8px}   /* flex rows: taller links, no overlap when the trail wraps */
+  .crumb{line-height:2.6}.crumb a{display:inline-block;padding:8px 2px;margin:-8px 0}
+  #setWeekly{width:22px;height:22px}
+  .sphear{padding:10px 0;margin:-6px 0}
+}
+@media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
+.fcopy .fco{display:block;font-size:13px;color:var(--muted)}.fcopy .fco b{color:var(--ink)}
+/* class tests: the tag on a test row, and the question picker */
+.cttag{display:inline-block;font-size:12px;font-weight:700;background:#E3F5FA;color:#222222;border:1px solid #CACACA;border-radius:999px;padding:1px 9px;vertical-align:2px}
+.ctbuild{margin-top:14px;padding:14px;border:1px dashed #CACACA;border-radius:12px;background:#FFFFFF;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.ctl{display:flex;flex-direction:column;gap:4px;font-weight:600;margin:6px 0 10px}.ctl input{font:inherit;font-weight:400}
+.ctsel{margin:0 0 6px}.ctsel b{display:inline-block;min-width:22px;text-align:center;background:#FFE555;border-radius:6px;padding:0 4px}
+.ctlist{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px}
+.ctq{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #E4E4E4;border-radius:10px;cursor:pointer;line-height:1.35;transition:border-color .2s,background .2s}
+.ctq:hover{border-color:#222222}.ctq:has(input:checked){background:#E8F9E8;border-color:#287C34}.ctq input{margin-top:3px;width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){.ctbuild{animation:none}}

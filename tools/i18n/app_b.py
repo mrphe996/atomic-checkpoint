@@ -534,3 +534,54 @@ ROWS += [
     ('{} of {} passed the Unit Test · {} started · {} not started', '{} / {} đã đạt Unit Test · {} đã bắt đầu · {} chưa bắt đầu', '{} من {} اجتازوا اختبار الوحدة · {} بدأوا · {} لم يبدأوا', '{1} में से {0} ने यूनिट टेस्ट पास किया · {2} ने शुरू किया · {3} ने शुरू नहीं किया', '{1} 人中 {0} 人通过单元测试 · {2} 人已开始 · {3} 人未开始'),
     ('Who still needs to do it ({})', 'Ai còn phải làm ({})', 'من لا يزال عليه إنجازه ({})', 'किसे अभी करना है ({})', '还需完成的学生（{}）'),
 ]
+# footer products and company line (15 Dec 2026)
+ROWS += [
+    ("Products", "Sản phẩm", "المنتجات", "उत्पाद", "产品"),
+    ("Camday learning platform", "Nền tảng học Camday", "منصة Camday للتعلّم", "Camday लर्निंग प्लेटफ़ॉर्म", "Camday 学习平台"),
+    ("Tutor Camday (AI)", "Tutor Camday (AI)", "Tutor Camday (ذكاء اصطناعي)", "Tutor Camday (AI)", "Tutor Camday（AI）"),
+    ("Experiments & simulations", "Thí nghiệm & mô phỏng", "التجارب والمحاكاة", "प्रयोग और सिमुलेशन", "实验与模拟"),
+    ("Tax code:", "Mã số thuế:", "الرقم الضريبي:", "टैक्स कोड:", "税号："),
+    ("Address:", "Địa chỉ:", "العنوان:", "पता:", "地址："),
+]
+# ESL grammar help and Unit Test grammar (15 Dec 2026)
+ROWS += [
+    ("💡 Help me", "💡 Giúp mình", "💡 ساعدني", "💡 मेरी मदद करें", "💡 帮帮我"),
+    ("▶ Watch the grammar: {t}", "▶ Xem phần ngữ pháp: {t}", "▶ شاهد القواعد: {t}", "▶ व्याकरण देखें: {t}", "▶观看语法讲解：{t}"),
+    ("Back to the question", "Quay lại câu hỏi", "العودة إلى السؤال", "प्रश्न पर वापस जाएँ", "返回题目"),
+    ("Grammar in this Unit Test", "Ngữ pháp trong Unit Test này", "القواعد في اختبار هذه الوحدة", "इस यूनिट टेस्ट में व्याकरण", "本单元测试中的语法"),
+    ("Practise this grammar (lesson {t})", "Luyện phần ngữ pháp này (bài {t})", "تدرّب على هذه القاعدة (الدرس {t})", "यह व्याकरण अभ्यास करें (पाठ {t})", "练习这个语法（第 {t} 课）"),
+    ("✓ All right", "✓ Đúng hết", "✓ كلها صحيحة", "✓ सब सही", "✓ 全对"),
+]
+# class tests (15 Dec 2026)
+ROWS += [
+    ("Create a class test", "Tạo bài kiểm tra cho lớp", "إنشاء اختبار للصف", "कक्षा टेस्ट बनाएँ", "创建班级测验"),
+    ("Pick questions from the unit chosen above. Students answer them in Camday; you see who finished and their scores here.", "Chọn câu hỏi từ unit ở trên. Học sinh làm bài trên Camday; thầy cô xem ai đã làm xong và điểm của từng em ở đây.", "اختر أسئلة من الوحدة المحددة أعلاه. يجيب الطلاب عنها في Camday، وترى هنا من أنهى ودرجاتهم.", "ऊपर चुनी गई यूनिट से प्रश्न चुनें। विद्यार्थी Camday में उत्तर देते हैं; किसने पूरा किया और उनके अंक आप यहाँ देखेंगे।", "从上面选定的单元中挑选题目。学生在 Camday 上作答，你可以在这里看到谁已完成及其分数。"),
+    ("Title", "Tiêu đề", "العنوان", "शीर्षक", "标题"),
+    ("of 30 questions picked", "/ 30 câu đã chọn", "من 30 سؤالًا تم اختيارها", "/ 30 प्रश्न चुने गए", "/ 30 题已选"),
+    ("Set class test", "Giao bài kiểm tra", "تعيين الاختبار", "टेस्ट दें", "布置测验"),
+    ("Class test", "Bài kiểm tra của lớp", "اختبار الصف", "कक्षा टेस्ट", "班级测验"),
+    ("Class test set", "Đã giao bài kiểm tra", "تم تعيين الاختبار", "टेस्ट दे दिया गया", "测验已布置"),
+    ("Scores", "Điểm", "الدرجات", "अंक", "分数"),
+    ("Finished", "Đã xong", "تم", "पूरा हुआ", "已完成"),
+    ("Give the class test a title.", "Hãy đặt tiêu đề cho bài kiểm tra.", "أعطِ الاختبار عنوانًا.", "टेस्ट को शीर्षक दें।", "请给测验加一个标题。"),
+    ("Tick at least one question.", "Hãy chọn ít nhất một câu hỏi.", "اختر سؤالًا واحدًا على الأقل.", "कम से कम एक प्रश्न चुनें।", "请至少勾选一道题。"),
+    ("A class test has at most 30 questions.", "Mỗi bài kiểm tra có tối đa 30 câu.", "يحتوي الاختبار على 30 سؤالًا كحد أقصى.", "एक टेस्ट में अधिकतम 30 प्रश्न होते हैं।", "每个测验最多 30 道题。"),
+    ("This class test is not open", "Bài kiểm tra này không còn mở", "هذا الاختبار غير متاح", "यह टेस्ट खुला नहीं है", "该测验未开放"),
+    ("It may have been removed by your teacher, or its date has passed.", "Có thể thầy cô đã xoá bài, hoặc đã quá hạn.", "ربما حذفه معلمك أو انتهى موعده.", "हो सकता है आपके शिक्षक ने इसे हटा दिया हो, या इसकी तारीख निकल गई हो।", "可能已被老师删除，或已过期。"),
+    ("Your teacher can see your score. Well done for finishing!", "Thầy cô sẽ thấy điểm của em. Giỏi lắm, em đã làm xong!", "يمكن لمعلمك رؤية درجتك. أحسنت على الإنهاء!", "आपके शिक्षक आपके अंक देख सकते हैं। पूरा करने के लिए शाबाश!", "老师可以看到你的分数。完成得很好！"),
+]
+# app install and reminders (15 Dec 2026)
+ROWS += [
+    ("App and reminders", "Ứng dụng và lời nhắc", "التطبيق والتذكيرات", "ऐप और रिमाइंडर", "应用与提醒"),
+    ("Install the app", "Cài ứng dụng", "تثبيت التطبيق", "ऐप इंस्टॉल करें", "安装应用"),
+    ("✓ Camday is installed on this device.", "✓ Camday đã được cài trên thiết bị này.", "✓ تم تثبيت Camday على هذا الجهاز.", "✓ इस डिवाइस पर Camday इंस्टॉल है।", "✓ 此设备已安装 Camday。"),
+    ("Put Camday on the home screen and open it like an app.", "Đưa Camday ra màn hình chính và mở như một ứng dụng.", "ضع Camday على الشاشة الرئيسية وافتحه كتطبيق.", "Camday को होम स्क्रीन पर रखें और ऐप की तरह खोलें।", "把 Camday 放到主屏幕，像应用一样打开。"),
+    ("On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen”.", "Trên iPhone hoặc iPad: bấm nút Chia sẻ trong Safari, rồi chọn “Thêm vào MH chính”.", "على iPhone أو iPad: اضغط زر المشاركة في Safari، ثم «إضافة إلى الشاشة الرئيسية».", "iPhone या iPad पर: Safari में शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें”।", "在 iPhone 或 iPad 上：点按 Safari 的分享按钮，然后选择“添加到主屏幕”。"),
+    ("Daily reminder", "Nhắc học hằng ngày", "تذكير يومي", "रोज़ाना रिमाइंडर", "每日提醒"),
+    ("One notification at 6 pm on days you have not studied yet. Nothing else.", "Một thông báo lúc 18 giờ vào những ngày em chưa học. Không gì khác.", "إشعار واحد في السادسة مساءً في الأيام التي لم تدرس فيها بعد. لا شيء آخر.", "जिन दिनों आपने अभी तक पढ़ाई नहीं की, उस दिन शाम 6 बजे एक सूचना। बस इतना ही।", "在你还没学习的日子，下午 6 点发一条通知。仅此而已。"),
+    ("Turn on daily reminders", "Bật nhắc học hằng ngày", "تشغيل التذكيرات اليومية", "रोज़ाना रिमाइंडर चालू करें", "开启每日提醒"),
+    ("Turn off reminders on this device", "Tắt nhắc học trên thiết bị này", "إيقاف التذكيرات على هذا الجهاز", "इस डिवाइस पर रिमाइंडर बंद करें", "在此设备上关闭提醒"),
+    ("Reminders are off on this device.", "Đã tắt nhắc học trên thiết bị này.", "التذكيرات متوقفة على هذا الجهاز.", "इस डिवाइस पर रिमाइंडर बंद हैं।", "此设备上的提醒已关闭。"),
+    ("Done. On days you have not studied yet, Camday reminds you at 6 pm.", "Xong. Vào những ngày em chưa học, Camday sẽ nhắc lúc 18 giờ.", "تم. في الأيام التي لم تدرس فيها بعد، يذكّرك Camday في السادسة مساءً.", "हो गया। जिन दिनों आपने पढ़ाई नहीं की, Camday शाम 6 बजे याद दिलाएगा।", "完成。在你还没学习的日子，Camday 会在下午 6 点提醒你。"),
+    ("Notifications are blocked. Allow them for Camday in the browser or phone settings, then try again.", "Thông báo đang bị chặn. Hãy cho phép Camday gửi thông báo trong cài đặt trình duyệt hoặc điện thoại, rồi thử lại.", "الإشعارات محظورة. اسمح بها لـ Camday في إعدادات المتصفح أو الهاتف، ثم حاول مرة أخرى.", "सूचनाएँ बंद हैं। ब्राउज़र या फ़ोन की सेटिंग में Camday के लिए इन्हें चालू करें, फिर दोबारा कोशिश करें।", "通知已被阻止。请在浏览器或手机设置中允许 Camday 发送通知，然后再试。"),
+]

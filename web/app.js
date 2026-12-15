@@ -223,16 +223,19 @@
     const side = el('aside', { class: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(toc());
     const main = el('div', { class: 'content', id: 'main', tabindex: '-1' });
     const wrap = el('div', { class: 'wrap' + (opts.toc && st ? '' : ' nosidebar'), id: 'wrap' }, el('div', { class: 'layout' }, side, main));
+    // the legal company line, from the site settings (only the parts that are set)
+    const companyLine = () => { const c = (window.ATOMIC_CONFIG || {}).company || {}; return [c.name && el('span', { class: 'fco' }, el('b', {}, c.name)), c.taxId && el('span', { class: 'fco' }, 'Tax code: ', c.taxId), c.address && el('span', { class: 'fco' }, 'Address: ', c.address)].filter(Boolean); };
     const fcol = (h, links) => el('nav', { class: 'fcol', 'aria-label': h }, el('h3', {}, h), el('ul', {}, ...links.map(([l, href]) => el('li', {}, el('a', { href }, l)))));
     const foot = el('footer', { class: 'foot' }, el('div', { class: 'in' },
       el('div', { class: 'fcols footnav' },
         fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
-        fcol('Camday', [['For schools', '#schools'], ['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
+        fcol('Products', [['Camday learning platform', '#courses'], ['Tutor Camday (AI)', '#plans'], ['Camday for schools', '#schools'], ['Experiments & simulations', 'sim/']]),
+        fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
         fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), langPick())),
       el('div', { class: 'fbase' },
         el('p', { class: 'muted disclaimer' }, 'Camday courses and lesson videos are produced by Atomic Education and aligned to Cambridge curriculum frameworks (Primary Science 0097, Lower Secondary Science 0893, Primary Mathematics 0096, Lower Secondary Mathematics 0862). Checkpoint-format papers are written by Camday – they are not Cambridge papers. Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'),
-        el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education'))));
+        el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education', ...companyLine()))));
     app.append(...[demoBar, header, sub, wrap, foot].filter(Boolean));
     lastXp = null;
   }
@@ -706,12 +709,19 @@
       const tasks = SC.today({ due, reviewed: rev._r === T, planUnit: ((pl.weeks[0] || {}).units || [])[0], target: tg.length > 0, targetDone: rev._t === T });
       body.innerHTML = '';
       const td = new Date().toISOString().slice(0, 10), fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-      const hwRows = (hw || []).filter(h => !h.passed || h.due >= td).map(h => ({ k: 'hw', done: !!h.passed, h }));
+      // a class test is done when every one of its questions is answered (kept with the unit's practice)
+      const ctDone = h => { const it = (statesNow()[`stage${h.course}-unit${String(h.unit).padStart(2, '0')}`] || {}).items || {}; return h.qids.every(x => it[x] && it[x].done); };
+      const hwRows = (hw || []).map(h => ({ k: 'hw', done: h.qids ? ctDone(h) : !!h.passed, h })).filter(t => !t.done || t.h.due >= td);
       tasks.unshift(...hwRows);
       if (!tasks.length) { body.append(el('p', { class: 'muted', style: 'margin:0' }, 'Start a lesson – your daily list fills up as you practise.')); return; }
       const done = tasks.filter(t => t.done).length;
       head.append(el('span', { class: 'tcount', 'aria-label': `${done} of ${tasks.length} done` }, `${done}/${tasks.length}`));
       body.append(el('ul', { class: 'todo' }, ...tasks.map((t, ti) => {
+        if (t.k === 'hw' && t.h.qids) { const h = t.h, late = !t.done && h.due < td;
+          return el('li', { class: 'hw' + (t.done ? ' done' : ''), style: `--d:${ti}` }, el('a', { href: '#ctest-' + h.id, class: 'trow' }, icTile('school', 4),
+            el('span', { class: 'tt' }, el('b', {}, `Class test: ${h.title}`),
+              el('small', {}, t.done ? 'Finished' : late ? el('b', {}, `Was due ${fmt(h.due)}`) : `${h.qids.length} questions · by ${fmt(h.due)}`)),
+            el('span', { class: 'tgo', 'aria-hidden': 'true' }, t.done ? '✓' : '›'))); }
         if (t.k === 'hw') { const h = t.h, late = !t.done && h.due < td, here = h.course === Core.STAGE;
           return el('li', { class: 'hw' + (t.done ? ' done' : ''), style: `--d:${ti}` }, el('a', { href: here ? '#u-' + h.unit : '#stage-' + h.course, class: 'trow' }, icTile('school', 4),
             el('span', { class: 'tt' }, el('b', {}, `Homework: ${here ? '' : RC.courseName(h.course) + ' · '}Unit ${h.unit}`),
@@ -777,6 +787,26 @@
         prog.children[i].className = r.first ? 'ok' : 'no';
         const k = `q|${u}|${q.id}`; if (!r.first || rev[k]) rev[k] = SC.grade(rev[k], r.first, T); finish(); } }); });
     m.append(result);
+  }
+  // a class test set by the teacher: the chosen practice questions of one unit, answered and kept like practice
+  async function viewClassTest(id) {
+    const m = $main(); const hw = await (Backend.myHomework ? Backend.myHomework(st.id) : Promise.resolve([])).catch(() => []), h = hw.find(x => String(x.id) === String(id) && x.qids);
+    if (!h) { m.append(bar('Class test'), el('section', { class: 'card swempty' }, icTile('school', 4), el('h2', {}, 'This class test is not open'), el('p', {}, 'It may have been removed by your teacher, or its date has passed.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))); return; }
+    try { if (Core.STAGE !== h.course) await Core.switchStage(h.course); if (Core.UNO !== h.unit) await Core.switchUnit(h.unit); } catch (e) { m.append(el('section', { class: 'card' }, el('p', {}, errText(e)))); return; }
+    C = Core.C; st = Core.cur(); if (location.hash !== '#ctest-' + id) return;
+    const all = C.sections.flatMap(s => ['req', 'prac', 'adv'].flatMap(k => s[k] || [])), qs = h.qids.map(x => all.find(q => q.id === x)).filter(Boolean);
+    const recs = qs.map(q => (st.items[q.id] = st.items[q.id] || { tries: 0 })), result = el('div', { 'aria-live': 'polite' });
+    const right = r => !!r.ok && (r.tries || 1) <= 1;
+    const prog = el('div', { class: 'tgprog', 'aria-hidden': 'true' }, ...recs.map(r => el('span', { class: r.done ? (right(r) ? 'ok' : 'no') : '' })));
+    m.append(bar('Class test'), el('section', { class: 'dtest tghead' }, el('div', { class: 'blob drift', 'aria-hidden': 'true' }), el('div', { class: 'dtest-h' }, el('span', { class: 'wobble' }, icTile('school', 4)), el('b', {}, h.title)),
+      el('p', {}, `Unit ${h.unit}: ${C.unit.title} · ${qs.length} questions · by ${new Date(h.due + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}. Your teacher sees how many you get right first time.`), prog));
+    const finish = () => { if (!recs.every(r => r.done)) return; const n = recs.filter(right).length, pct = Math.round(n / recs.length * 100); result.innerHTML = '';
+      result.append(el('section', { class: 'card endcard ' + (pct >= 75 ? 'good' : ''), id: 'ctestResult' }, el('div', { class: 'endbig' }, countUp(el('b', {}, '0'), n), el('span', {}, `/ ${recs.length}`)),
+        el('h2', {}, `${pct}% right first time.`), el('p', {}, 'Your teacher can see your score. Well done for finishing!'), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))));
+      if (pct >= 75) confetti(); };
+    qs.forEach((q, i) => { const card = el('div', { class: 'qcard revq' }); m.append(el('section', { class: 'card tgq', style: `--d:${Math.min(i, 3)}` }, el('p', { class: 'tgsrc' }, el('b', {}, `${i + 1}/${qs.length}`)), card));
+      QE.practice(q, card, { rec: recs[i], seed: st.id, onCheck: onCheck(card, q, recs[i]), save: () => Core.persist(), onDone: () => { recs[i].done = true; prog.children[i].className = right(recs[i]) ? 'ok' : 'no'; Core.persist(); finish(); } }); });
+    m.append(result); finish();
   }
   async function viewReview() {
     const m = $main(); if (Core.freeMode()) { m.append(guestWall('Review cards come with the full course')); return; }
@@ -1644,7 +1674,7 @@
       F.head.append(wbtn); F.head.after(drawer);
     }
     if (hasNotes()) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewNotes', onclick: () => openReader(s.id) }, '📖 Notes'));
-    if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, s.pdf[0].kind === 'revision' ? '📄 Revision Note' : '📄 Review the PDF'));
+    if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, ...(s.pdf[0].kind === 'revision' ? ['📄 ', el('span', { class: 'flong' }, 'Revision '), 'Note'] : ['📄 ', el('span', { class: 'flong' }, 'Review the '), 'PDF'])));   // phones show the short label
     const repBtn = el('button', { type: 'button', class: 'btn small ghost fexit', id: 'reportQ', title: 'Report a problem with this question', 'aria-label': 'Report a problem with this question' }, '⚑');
     F.head.append(repBtn, leaveBtn);
     const levels = el('div', { class: 'flevels', role: 'tablist' }); const strip = el('div', { class: 'fstrip' });
@@ -3338,6 +3368,21 @@
       el('div', { class: 'skillsum' }, ...rows.map(([k, b]) => el('div', { class: 'skillrow' }, el('b', {}, k), el('span', { class: 'tag d-E' }, `✓ On my own ${b.own}`), el('span', { class: 'tag d-H' }, `💡 After help ${b.hint}`), el('span', { class: 'tag d-VH' }, `↻ Needs practice ${b.redo}`),
         b.at ? el('button', { type: 'button', class: 'btn small', 'data-skill': k, onclick: () => again(b.at) }, 'Practice again →') : el('span', { class: 'muted' }, 'All right first time')))));
   }
+  // ESL: Help on a grammar question opens the grammar part of its lesson video in a window (the question stays open behind it)
+  const secOfQ = q => (C && C.sections || []).find(s => ['req', 'prac', 'adv', 'more', 'grq'].some(k => (s[k] || []).some(x => x === q || x.id === q.id)));
+  QE.grammarHelp = q => { if (!Core.IS_ESL || Core.TAP || !q || !isGramQ(q)) return null; const s = secOfQ(q), g = s && gramOf(s); if (!g || g.from == null) return null;
+    return { name: g.name, open: () => modal(`Grammar · ${g.name}`, el('div', {}, gramVideo(s, g), g.rule ? el('p', { style: 'font-size:17px;margin:10px 0 4px' }, g.rule) : null, ...g.ex.slice(0, 3).map(x => el('p', { class: 'muted', style: 'margin:2px 0' }, x))), [{ t: 'Back to the question', cls: 'primary' }]) }; };
+  // ESL Unit Test: the grammar questions grouped by the lesson that teaches them; a lesson with lost marks gets "Practise this grammar"
+  function grammarResult(a) {
+    const qs = C.tests[a.form] || [], rows = {};
+    for (const q of qs) { if (!isGramQ(q) && !(q.skill && C.sections.some(s => (gramOf(s) || {}).name === q.skill))) continue; const p = (a.per || {})[q.id]; if (!p || p.pts == null) continue;
+      const s = C.sections.find(x => (gramOf(x) || {}).name === q.skill) || Core.sec((C.segments[q.obj] || [])[0]); const g = s && gramOf(s); if (!g) continue;
+      const r = rows[s.id] = rows[s.id] || { s, g, got: 0, max: 0 }; r.got += p.pts; r.max += q.pts; }
+    const list = Object.values(rows); if (!list.length) return null;
+    return el('section', { class: 'card', id: 'grammarResult' }, el('h2', {}, 'Grammar in this Unit Test'),
+      el('div', { class: 'weak' }, ...list.map(r => el('div', { class: 'wk' }, el('b', {}, r.g.name), el('div', { class: 'pbar' + (r.got < r.max ? ' red' : '') }, el('i', { style: `width:${Math.max(2, r.got / r.max * 100)}%` })), el('small', { class: 'muted' }, `${+r.got.toFixed(2)}/${r.max} marks`),
+        r.got < r.max ? el('a', { class: 'btn small', href: '#gr-' + R(r.s.id), style: 'align-self:flex-start' }, `Practise this grammar (lesson ${r.s.id})`, el('span', { class: 'arr' }, ' →')) : el('span', { class: 'tag d-E' }, '✓ All right')))));
+  }
   /* for reflection questions: the most recent typed answer this learner got wrong in this unit (grammar first) */
   QE.lastWrong = () => { let out = null; C.sections.forEach(s => ['req', 'prac', 'adv', 'more'].forEach(k => (s[k] || []).forEach(q => { const r = st.items[q.id];
     if (r && r.firstWrong != null && (q.type === 'short' || q.type === 'cloze') && q.strict && !q.listen) out = { q, said: r.firstWrong }; }))); return out; };
@@ -3350,6 +3395,7 @@
     if (!at.length) { m.append(el('section', { class: 'card' }, el('h2', {}, 'No tests taken yet'), el('a', { class: 'btn primary small', href: '#test' }, 'Go to the Unit Test'))); return; }
     const a = at[at.length - 1];
     if (a.leaves) m.append(el('div', { class: 'banner info' }, leavesNote(a)));
+    if (Core.IS_ESL) { const gr = grammarResult(a); if (gr) m.append(gr); }
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for an Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.'), secScores(a)));
     else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} complete in ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
       el('div', { class: 'btnrow' }, LEADERBOARD ? el('a', { class: 'btn primary small', href: '#board' }, '🏆 Leaderboard') : null, el('a', { class: 'btn small', href: '#cert' }, '🎓 Certificate'))));
@@ -4119,10 +4165,35 @@
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
         return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : null,
       !LEADERBOARD ? null : el('section', { class: 'card' }, el('h2', {}, 'Leaderboard'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show me on the leaderboard'), el('br'), el('small', { class: 'muted' }, 'Off by default. Only your nickname and ranking score are shown.')))),
+      appCard(),
       el('section', { class: 'card' }, el('h2', {}, 'Your data'), el('p', {}, 'Download a copy of everything we hold about you, or delete your account and all learning records.'),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn small', type: 'button', id: 'exportBtn', onclick: async () => { const d = await Backend.exportData(); const r = await Core.saveFile('atomic-data-export.json', new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); msg3.textContent = r === 'saved' ? 'Downloaded.' : 'Could not download.'; } }, '⬇ Download my data (JSON)'),
           el('button', { class: 'btn small ghost', type: 'button', id: 'deleteBtn', onclick: () => deleteAccountFlow() }, 'Delete account…')), el('p', { class: 'muted', id: 'msg3', 'aria-live': 'polite' })));
     const msg3 = m.querySelector('#msg3');
+  }
+  // install as an app (Android/desktop prompt, iPhone/iPad instructions) and the daily reminder for this device
+  let installEv = null; window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEv = ev; const b = document.getElementById('installBtn'); if (b) b.hidden = false; });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  function appCard() {
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const inst = el('button', { class: 'btn small primary', type: 'button', id: 'installBtn', hidden: !installEv, onclick: async () => { if (!installEv) return; installEv.prompt(); await installEv.userChoice.catch(() => null); installEv = null; inst.hidden = true; } }, 'Install the app');
+    const installRow = el('div', { id: 'installRow' }, el('p', { style: 'margin:0 0 8px' }, standalone ? '✓ Camday is installed on this device.' : 'Put Camday on the home screen and open it like an app.'),
+      standalone ? null : ios ? el('p', { class: 'muted', style: 'margin:0' }, 'On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen”.') : inst);
+    const key = (window.ATOMIC_CONFIG || {}).vapidPublicKey, can = key && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !isGuest();
+    const remMsg = el('p', { class: 'muted', id: 'remMsg', 'aria-live': 'polite', style: 'margin:6px 0 0' }), remBtn = el('button', { class: 'btn small', type: 'button', id: 'remBtn' });
+    const show = on => { remBtn.textContent = on ? 'Turn off reminders on this device' : 'Turn on daily reminders'; remBtn.dataset.on = on ? '1' : ''; };
+    if (can) navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(sub => show(!!sub)).catch(() => show(false)); else show(false);
+    remBtn.onclick = async () => { remBtn.disabled = true; remMsg.textContent = '';
+      try { const reg = await navigator.serviceWorker.ready, cur = await reg.pushManager.getSubscription();
+        if (remBtn.dataset.on) { if (cur) { await Backend.pushRemove(cur.endpoint).catch(() => { }); await cur.unsubscribe(); } show(false); remMsg.textContent = 'Reminders are off on this device.'; }
+        else { if ((await Notification.requestPermission()) !== 'granted') { remMsg.textContent = 'Notifications are blocked. Allow them for Camday in the browser or phone settings, then try again.'; return; }
+          const sub = cur || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(key) }); const j = sub.toJSON();
+          await Backend.pushSave(st.id, j.endpoint, j.keys.p256dh, j.keys.auth); show(true); remMsg.textContent = 'Done. On days you have not studied yet, Camday reminds you at 6 pm.'; } }
+      catch (x) { remMsg.textContent = 'Reminders could not be turned on here. ' + (ios && !standalone ? 'On iPhone and iPad, add Camday to the home screen first.' : errText(x)); }
+      finally { remBtn.disabled = false; } };
+    return el('section', { class: 'card', id: 'appCard' }, el('h2', {}, 'App and reminders'), installRow,
+      can ? el('div', { style: 'margin-top:14px' }, el('p', { style: 'margin:0 0 8px' }, el('b', {}, 'Daily reminder'), el('br'), el('small', { class: 'muted' }, 'One notification at 6 pm on days you have not studied yet. Nothing else.')), remBtn, remMsg) : null);
   }
   function deleteAccountFlow() {
     const inp = el('input', { type: 'text', id: 'delConfirm', placeholder: 'DELETE MY ACCOUNT' }); const e = errBox();
@@ -4325,6 +4396,7 @@
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
       if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
+      else if (r.startsWith('ctest-')) await viewClassTest(r.slice(6));
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   /* old Read links open the Reading round of Practice */ else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (PP && /^ppm?-[0-9a-f-]{36}$/.test(r)) { if (!me) go('signin'); else if (r.startsWith('ppm-')) await PP.markView(r.slice(4)); else await PP.view(r.slice(3)); }
       else if (/^unsub-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(6));

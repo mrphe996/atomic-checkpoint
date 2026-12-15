@@ -399,7 +399,10 @@
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const add = (...k) => fb.append(...k.filter(x => x != null && x !== false)); const actions = el('div', { class: 'btnrow' });
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });
-    const hintBtn = q.hint && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), el('p', {}, q.hint)); hintBtn.remove(); } }, '💡 Hint') : null;
+    // ESL grammar questions: Help also offers the grammar part of the lesson video (set by the app: QE.grammarHelp)
+    const gHelp = window.QE && window.QE.grammarHelp ? window.QE.grammarHelp(q) : null;
+    const gBtn = () => gHelp && el('button', { class: 'btn small ghost grhelp', type: 'button', onclick: () => gHelp.open() }, `▶ Watch the grammar: ${gHelp.name}`);
+    const hintBtn = (q.hint || gHelp) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), q.hint ? el('p', {}, q.hint) : null, gBtn()); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
@@ -449,7 +452,7 @@
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get(); fx('sai');
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
-      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null);
+      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
       checkBtn.textContent = 'Check again'; o.save(rec);
     };
