@@ -395,7 +395,7 @@
     }
     if (q.src) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
     const body = el('div'); host.append(body);
-    const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; } });   // live: practice, so right steps may be shown (never in tests)
+    const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; if (!rec.done && o.save) o.save(rec); } });   // an answer not yet checked is kept too, so leaving and coming back finds it   // live: practice, so right steps may be shown (never in tests)
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const add = (...k) => fb.append(...k.filter(x => x != null && x !== false)); const actions = el('div', { class: 'btnrow' });
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });

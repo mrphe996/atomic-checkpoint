@@ -228,8 +228,10 @@
         if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null, term: T, expires_at: end(T) });
         else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end(T) });
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
-      async startTest({ learnerId, unit, form }) { mine(learnerId); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`; D.starts[k] = D.starts[k] || new Date().toISOString(); save();
-        const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES; return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString() }; },
+      async startTest({ learnerId, unit, form }) { mine(learnerId); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`; 
+        const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES;
+        if (!D.starts[k] || Date.parse(D.starts[k]) + minutes * 60000 + TestRules.GRACE_S * 1000 < Date.now()) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
+        return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(D.starts[k]) < 10000 }; },
       async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
         const first = !((D.progress[lid] || {})[unit]); (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
         if (unit === 'placement' && first && state && state.results && Object.keys(state.results).length)   // same as the queue_placement_email trigger
@@ -478,7 +480,8 @@
     }
     async function rest(path, { method = 'GET', body, prefer } = {}) {
       const h = { apikey: ANON, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }; if (prefer) h.Prefer = prefer;
-      const r = await fetch(`${URL_}/rest/v1/${path}`, { method, headers: h, body: body == null ? undefined : JSON.stringify(body) });
+      const b = body == null ? undefined : JSON.stringify(body);   // keepalive: a save sent as the page closes still arrives (browsers allow it up to 64 KB)
+      const r = await fetch(`${URL_}/rest/v1/${path}`, { method, headers: h, body: b, keepalive: !!b && b.length < 60000 });
       const t = await r.text(); if (!r.ok) throw err('db', { status: r.status, detail: t.slice(0, 200) }); return t ? JSON.parse(t) : null;
     }
     const rpc = (fn, args) => rest(`rpc/${fn}`, { method: 'POST', body: args || {} });
