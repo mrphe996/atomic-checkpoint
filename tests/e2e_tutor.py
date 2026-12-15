@@ -36,6 +36,13 @@ with sync_playwright() as p:
     if pg.query_selector('#nudgeAsk'):
         pg.click('#nudgeAsk'); pg.wait_for_timeout(300)
         ok(pg.is_visible('#tutorPanel') and "I'm stuck on this question" in pg.input_value('#tdInput'), 'T11 "Ask for a hint" opens the tutor with the question filled in')
+    # a photo of the working: shrunk, sent, and the teacher's note shows under the question
+    import base64, tempfile
+    png = tempfile.NamedTemporaryFile(suffix='.png', delete=False); png.write(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')); png.close()
+    pg.evaluate("window.__photos = []; QE.working = { can: () => true, send: async (q, img) => { __photos.push(img.slice(0, 23)); return { via: 'ai', feedback: 'Good start. Look at line 2.' }; } }; location.hash = 'x'; location.hash = 'ex-1-1'")
+    pg.wait_for_selector('.wkbtn', timeout=15000)
+    pg.set_input_files('.qcard input[type=file]', png.name); pg.wait_for_selector('.wkbox.ok', timeout=8000)
+    ok('line 2' in pg.inner_text('.wkbox.ok') and pg.evaluate('__photos[0]') == 'data:image/jpeg;base64,', 'T12 A photo of the working is sent as a JPEG and the note shows under the question')
     pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(300)
     if pg.is_hidden('#tutorPanel'): pg.click('#tutorFab')
     bx = pg.eval_on_selector('#tutorPanel', 'e => e.getBoundingClientRect().toJSON()')

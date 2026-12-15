@@ -533,6 +533,9 @@
         return rows.map(r => ({ id: r.id, n: r.n, form: r.form, ts: Date.parse(r.created_at), answers: r.answers, per: r.per, auto: Number(r.auto), pending: Object.keys(r.per).filter(k => r.per[k].teacher), status: r.status, score: r.score == null ? null : Number(r.score), pct: r.pct == null ? null : Number(r.pct), passed: r.passed, byObj: r.by_obj, weak: r.weak || [], remed: r.remed || [], duration: r.duration_s, overtime: !!r.overtime, leaves: Number(r.leaves || 0), autoSubmitted: !!r.auto_submitted })); },
       async submitTest(b) { return api('submit-test', { method: 'POST', body: b }); },
       async aiMark(b) { return api('ai-mark', { method: 'POST', body: b }); },
+      // the tutor function also checks a photo of working (1-year plan) and AI-marks explain answers the keywords missed
+      async working(b) { return this.tutor(Object.assign({ action: 'working' }, b)); },
+      async explainMark(b) { return this.tutor(Object.assign({ action: 'explain' }, b)); },
       async speak(b) { try { return await api('speak', { method: 'POST', body: b }); } catch (e) { return { via: 'none' }; } },
       async tutor(b) { try { const r = await fetch(`${CFG.supabaseUrl}/functions/v1/tutor`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: CFG.supabaseAnonKey || '', 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
         return r.ok ? await r.json() : { via: 'none', reason: r.status === 401 ? 'sign_in' : 'server' }; } catch (e) { return { via: 'none', reason: 'server' }; } },

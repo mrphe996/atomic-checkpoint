@@ -4404,7 +4404,8 @@
   async function boot() {
     await loadLang();
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in
-    if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => Backend.aiMark({ unit: Core.UNIT, qid: q.id, text: String(text || '') });
+    if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => (q.type === 'explain' ? Backend.explainMark : Backend.aiMark).call(Backend, { unit: Core.UNIT, qid: q.id, text: String(text || '') });
+    if (Backend.working && window.QE) QE.working = { can: () => !!(st && !isGuest() && (Core.hasTutor() || Core.S.tester)), send: (q, image) => Backend.working({ learnerId: st.id, unit: Core.UNIT, qid: q.id, image }) };
     try {
       if (Backend.demo && location.search.includes('reset')) Backend.demo.reset();
       await Core.boot(); C = Core.C;

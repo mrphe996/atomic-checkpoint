@@ -502,4 +502,13 @@ ROWS += [
     ('Tutor Camday can give you a hint – not the answer.', 'Tutor Camday có thể gợi ý cho bạn – không phải đưa đáp án.', 'يمكن لـ Tutor Camday أن يعطيك تلميحًا – لا الإجابة.', 'Tutor Camday आपको संकेत दे सकता है – उत्तर नहीं।', 'Tutor Camday 可以给你提示——而不是答案。'),
     ('Ask for a hint', 'Xin gợi ý', 'اطلب تلميحًا', 'संकेत माँगें', '请求提示'),
     ('No thanks', 'Không, cảm ơn', 'لا، شكرًا', 'नहीं, धन्यवाद', '不用了'),
+    ('📷 Check my working', '📷 Kiểm tra bài làm của mình', '📷 تحقق من خطوات حلّي', '📷 मेरा हल जाँचें', '📷 检查我的解题过程'),
+    ('Check my working', 'Kiểm tra bài làm của mình', 'تحقق من خطوات حلّي', 'मेरा हल जाँचें', '检查我的解题过程'),
+    ('Reading your working…', 'Đang đọc bài làm của bạn…', 'جارٍ قراءة حلّك…', 'आपका हल पढ़ा जा रहा है…', '正在读取你的解题过程…'),
+    ('Tutor Camday’s note', 'Nhận xét của Tutor Camday', 'ملاحظة Tutor Camday', 'Tutor Camday की टिप्पणी', 'Tutor Camday 的点评'),
+    ('That file is not a picture we can read.', 'Tệp này không phải ảnh mà Camday đọc được.', 'هذا الملف ليس صورة يمكننا قراءتها.', 'यह फ़ाइल ऐसी तस्वीर नहीं है जिसे हम पढ़ सकें।', '这个文件不是我们能读取的图片。'),
+    ('Checking your working from a photo is part of the 1-year plan.', 'Kiểm tra bài làm qua ảnh có trong gói 1 năm.', 'التحقق من حلّك عبر صورة متاح في خطة السنة.', 'फ़ोटो से हल जाँचना 1 साल के प्लान में शामिल है।', '拍照检查解题过程包含在一年套餐中。'),
+    ('You have used today’s photo checks. Try again tomorrow.', 'Bạn đã dùng hết lượt kiểm tra ảnh hôm nay. Mai thử lại nhé.', 'استخدمت كل فحوصات الصور لليوم. حاول غدًا.', 'आज की फ़ोटो जाँच खत्म हो गई। कल फिर कोशिश करें।', '今天的拍照检查次数已用完，明天再试。'),
+    ('Photo checks are not switched on yet.', 'Tính năng kiểm tra qua ảnh chưa được bật.', 'فحص الصور غير مفعّل بعد.', 'फ़ोटो जाँच अभी चालू नहीं है।', '拍照检查尚未开启。'),
+    ('The photo could not be read right now. Please try again.', 'Hiện chưa đọc được ảnh. Vui lòng thử lại.', 'تعذّرت قراءة الصورة الآن. حاول مرة أخرى.', 'अभी फ़ोटो नहीं पढ़ी जा सकी। फिर कोशिश करें।', '暂时无法读取照片，请再试一次。'),
 ]
