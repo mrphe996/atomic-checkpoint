@@ -749,7 +749,7 @@
       if (kind === 'w') {
         const w = Words.list().find(x => x.w.toLowerCase() === b); if (!w) return next();
         const flip = el('div', { class: 'flip' }), front = el('div', { class: 'face front' }, el('span', { class: 'emo', 'aria-hidden': 'true' }, w.emoji || '🔤'), el('b', { class: 'revword' }, w.w),
-          el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Listen', onclick: () => Words.say(w) }, '🔊'));
+          (() => { const sb = el('button', { type: 'button', class: 'revsay', 'aria-label': 'Listen', onclick: () => { sb.classList.remove('on'); void sb.offsetWidth; sb.classList.add('on'); Words.say(w); } }); sb.append(AtomicIcons.ic('volume')); return sb; })());
         const choose = ok => { const c = save(k, ok); back.querySelector('.btnrow').replaceWith(after(c)); setTimeout(leave, 900); };
         const back = el('div', { class: 'face back', hidden: true }, el('b', { class: 'revword sm' }, w.w), el('p', { class: 'revdef' }, w.def || ''), w.note ? el('p', { class: 'muted' }, w.note) : null,
           el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn ghost', id: 'revNot', onclick: () => choose(false) }, 'Not yet'), el('button', { type: 'button', class: 'btn gold', id: 'revKnew', onclick: () => choose(true) }, 'I knew it')));
