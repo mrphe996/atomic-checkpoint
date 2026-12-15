@@ -407,3 +407,12 @@ ROWS += [
     ("Later", "Để sau", "لاحقًا", "बाद में", "以后再说"),
     ("Go to the course", "Vào khoá học", "اذهب إلى الدورة", "कोर्स पर जाएँ", "进入课程"),
 ]
+# reading pack locked for visitors and locked units (15 Dec 2026)
+ROWS += [
+    ("Create an account to read", "Tạo tài khoản để đọc", "أنشئ حسابًا للقراءة", "पढ़ने के लिए खाता बनाएँ", "创建账号后即可阅读"),
+    ("Part of the full course", "Thuộc khoá học đầy đủ", "جزء من الدورة الكاملة", "पूरे कोर्स का हिस्सा", "属于完整课程"),
+    ("The lesson notes and the PDF are for Camday learners. Create a free account to keep going, and choose a plan to open every unit.", "Ghi chú bài học và file PDF dành cho học viên Camday. Hãy tạo tài khoản miễn phí để học tiếp, và chọn gói học để mở mọi unit.", "ملاحظات الدروس وملف PDF مخصصة لمتعلمي Camday. أنشئ حسابًا مجانيًا لتتابع، واختر خطة لفتح جميع الوحدات.", "पाठ के नोट्स और PDF Camday के विद्यार्थियों के लिए हैं। आगे बढ़ने के लिए मुफ़्त खाता बनाएँ, और हर यूनिट खोलने के लिए प्लान चुनें।", "课程笔记和 PDF 仅供 Camday 学员使用。创建免费账号继续学习，选择套餐即可开通所有单元。"),
+    ("Not now", "Để sau", "ليس الآن", "अभी नहीं", "暂时不要"),
+    ("See plans", "Xem các gói", "عرض الخطط", "प्लान देखें", "查看套餐"),
+    ("Create a free account to read the notes and download the PDF.", "Tạo tài khoản miễn phí để đọc ghi chú và tải file PDF.", "أنشئ حسابًا مجانيًا لقراءة الملاحظات وتنزيل ملف PDF.", "नोट्स पढ़ने और PDF डाउनलोड करने के लिए मुफ़्त खाता बनाएँ।", "创建免费账号即可阅读笔记并下载 PDF。"),
+]
