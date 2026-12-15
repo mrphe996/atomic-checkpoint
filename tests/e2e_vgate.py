@@ -1,0 +1,29 @@
+"""Lesson videos through the gate (VIDEO_GATE set): the player asks the gate for each video and plays only the signed link it returns;
+a refused video gets no public link. The gate is faked here (tests/test_media.mjs covers its rules). Server on :8765, config:
+VIDEO_BASE=https://bucket.test/ VIDEO_GATE=https://gate.test/media node tools/write-config.mjs"""
+import os, sys, json
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
+asked = []; fetched = []
+def gate(route):
+    f = json.loads(route.request.post_data or '{}').get('f', ''); asked.append(f)
+    if f.startswith('sc7/5-'): return route.fulfill(status=403, content_type='application/json', body='{"error":"not_in_your_courses"}')
+    route.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body=json.dumps({'url': 'https://signed.test/' + f + '?token=t'}))
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1280, 'height': 900}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.route('https://gate.test/**', gate); pg.route('https://signed.test/**', lambda r: (fetched.append(r.request.url), r.fulfill(status=404))); pg.route('https://bucket.test/**', lambda r: r.fulfill(status=404))
+    pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel')
+    ok(pg.evaluate('ATOMIC_CONFIG.videoGate') == 'https://gate.test/media', 'G0 Built with the gate')
+    pg.wait_for_selector('#courseDemo video', timeout=20000, state='attached')
+    src = pg.get_attribute('#courseDemo video', 'src') or ''
+    ok(src.startswith('https://signed.test/sc7/1-1') and 'bucket.test' not in src and any(a.startswith('sc7/1-1') for a in asked), f'G1 Home demo plays the signed link from the gate ({src[:60]})')
+    pg.click('#lpOpenCourse'); pg.wait_for_function("/^#v-\\d+-1$/.test(location.hash)", timeout=20000); pg.wait_for_selector('video', state='attached', timeout=20000); pg.wait_for_timeout(1000)
+    srcs = pg.eval_on_selector_all('video', 'vs => vs.map(v => v.getAttribute("src") || v.currentSrc || "")')
+    ok(any(srcs) and all(s.startswith(('https://signed.test/', 'blob:')) for s in srcs if s) and any('/sc7/1-1' in u for u in fetched[1:] or fetched),
+       f'G2 The preview lesson video comes through the gate (signed link, or the player\'s blob copy of it: {[s[:40] for s in srcs]}, fetched {[u[:45] for u in fetched]})')
+    ok(all('bucket.test' not in s for s in srcs) and 'bucket.test' not in pg.content(), 'G3 No public bucket link anywhere on the page')
+    ok(not errs, f'G4 No page errors {errs[:2]}')
+    b.close()
+print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed"); sys.exit(0 if all(l.startswith('PASS') for l in LOG) else 1)

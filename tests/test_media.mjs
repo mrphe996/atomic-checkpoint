@@ -1,0 +1,45 @@
+// node tests/test_media.mjs — who gets a signed lesson-video link (supabase/functions/media/media.js)
+import assert from 'node:assert';
+import { parse, openToAll, issuer, handle } from '../supabase/functions/media/media.js';
+
+const PROD = 'https://camrubtiydncxqyjmkja.supabase.co', STG = 'https://condufamthngjudcdtgs.supabase.co';
+const env = k => ({ SUPABASE_URL: PROD, SUPABASE_ANON_KEY: 'anon', SUPABASE_SERVICE_ROLE_KEY: 'svc' })[k] || '';
+const jwt = iss => 'x.' + Buffer.from(JSON.stringify({ iss, sub: 'u1' })).toString('base64url') + '.sig';
+let calls = [];
+const fake = ({ user = true, access = false, sign = 200 } = {}) => async (url, o = {}) => {
+  calls.push({ url, o });
+  const res = (status, body) => ({ ok: status < 300, status, json: async () => body });
+  if (url.endsWith('/auth/v1/user')) return res(user ? 200 : 401, { id: 'u1' });
+  if (url.endsWith('/rpc/media_access')) return res(200, access);
+  if (url.includes('/storage/v1/object/sign/')) return res(sign, { signedURL: '/object/sign/lesson-videos/x.mp4?token=t' });
+  return res(404, {});
+};
+
+assert.deepStrictEqual(parse('sc7/3-1-2.mp4'), { stage: 7, unit: 3, sec: 1 });
+assert.deepStrictEqual(parse('s7/5-2.mp4'), { stage: 17, unit: 5, sec: 2 });
+assert.deepStrictEqual(parse('e1g/2-0.mp4'), { stage: 21, unit: 2, sec: 0 });
+for (const bad of ['../secret.mp4', 'sc7/3-1.mp4/../x', 'x7/1-1.mp4', 'sc7/1-1.pdf', 'sc10/1-1.mp4', '']) assert.strictEqual(parse(bad), null, bad);
+assert.ok(openToAll(parse('sc7/1-1.mp4')) && openToAll(parse('s9/3-1-3.mp4')) && !openToAll(parse('sc7/3-2.mp4')) && !openToAll(parse('sc7/5-1.mp4')));
+assert.ok(issuer(jwt(PROD + '/auth/v1'), env) && issuer(jwt(STG + '/auth/v1'), env).url === STG && !issuer(jwt('https://evil.supabase.co/auth/v1'), env) && !issuer('junk', env));
+
+// visitors: the preview topics only
+assert.strictEqual((await handle(null, { f: 'sc7/1-1-2.mp4?v=9' }, env, fake()))[0], 200);
+assert.deepStrictEqual(await handle(null, { f: 'sc7/5-2.mp4' }, env, fake()), [401, { error: 'sign_in' }]);
+assert.deepStrictEqual(await handle(null, { f: '../../etc' }, env, fake()), [400, { error: 'bad_file' }]);
+// a token from another project, or one the project rejects
+assert.strictEqual((await handle('Bearer ' + jwt('https://evil.supabase.co/auth/v1'), { f: 'sc7/5-2.mp4' }, env, fake()))[0], 401);
+assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'sc7/5-2.mp4' }, env, fake({ user: false })))[0], 401);
+// a free account: all of Unit 3, nothing else
+assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'sc7/3-4-1.mp4' }, env, fake()))[0], 200);
+assert.deepStrictEqual(await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'sc7/5-2.mp4' }, env, fake()), [403, { error: 'not_in_your_courses' }]);
+// the course: checked against the project that issued the token, with the learner's own token
+calls = [];
+const [s, b] = await handle('Bearer ' + jwt(STG + '/auth/v1'), { f: 's7/5-2.mp4' }, env, fake({ access: true }));
+assert.strictEqual(s, 200); assert.strictEqual(b.url, PROD + '/storage/v1/object/sign/lesson-videos/x.mp4?token=t');
+const acc = calls.find(c => c.url.endsWith('/rpc/media_access'));
+assert.ok(acc.url.startsWith(STG) && JSON.parse(acc.o.body).p_stage === 17 && acc.o.headers.Authorization.startsWith('Bearer x.'));
+const sg = calls.find(c => c.url.includes('/object/sign/'));
+assert.ok(sg.url === PROD + '/storage/v1/object/sign/lesson-videos/s7/5-2.mp4' && sg.o.headers.Authorization === 'Bearer svc' && JSON.parse(sg.o.body).expiresIn === 14400);
+// a video that is not there
+assert.strictEqual((await handle(null, { f: 'sc7/1-1-9.mp4' }, env, fake({ sign: 400 })))[0], 404);
+console.log('media ok');

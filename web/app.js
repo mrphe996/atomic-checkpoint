@@ -12,6 +12,18 @@
   const CFG_VIDEO = (window.ATOMIC_CONFIG || {}).videoBase;
   const fmt = t => { t = Math.max(0, Math.round(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
   const lvSrc = V => CFG_VIDEO ? CFG_VIDEO + V.src.replace('media/mv/', '') : V.src;
+  // lesson videos sit in a private bucket: the gate (edge function `media`) checks the account and course and returns a link for a few hours
+  const VGATE = (window.ATOMIC_CONFIG || {}).videoGate, vlinks = {};
+  async function videoUrl(V) {
+    const raw = String((V && V.src) || ''); if (!VGATE || !raw) return raw && !/^(https?:|blob:)/.test(raw) ? lvSrc(V) : raw;
+    const f = raw.replace(CFG_VIDEO || '\u0000', '').replace(/^media\/mv\//, '').split('?')[0]; if (/^(https?:|blob:)/.test(f)) return raw;
+    const c = vlinks[f]; if (c && c.until > Date.now()) return c.url;
+    const tok = await Backend.accessToken().catch(() => null);
+    const j = await fetch(VGATE, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ f }) }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    if (j.url) vlinks[f] = { url: j.url, until: Date.now() + 3 * 3600e3 };
+    return j.url || '';
+  }
+  const setVideo = (v, V, frag) => videoUrl(V).then(u => { if (u) v.src = u + (frag || ''); return u; });
   const fullT = (s, t) => fmt(s.video.offset + t);
   const go = (r, opts) => { if (opts) Object.assign(UI, opts); if (location.hash.slice(1) === r) render(); else location.hash = r; };
   const svgI = (name, size = 16, color) => AtomicIcons.ic(name, { size, filled: /^player-/.test(name), color: color && color !== 'currentColor' && color !== '#1C2A3A' ? color : null });
@@ -648,10 +660,10 @@
   }
   // the grammar part of the lesson video, played on the page from its start to its end; the place is remembered per lesson
   function gramVideo(s, g) {
-    const V = g.v || s.lv, src = lvSrc(V); st.grpos = st.grpos || {};
+    const V = g.v || s.lv; st.grpos = st.grpos || {};
     const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
     const cap = el('p', { class: 'cap', style: 'margin:6px 0 0' }); let last = 0;
-    v.src = `${src}#t=${g.from},${g.to}`;
+    setVideo(v, V, `#t=${g.from},${g.to}`);
     v.addEventListener('loadedmetadata', () => { const p = st.grpos[s.id]; v.currentTime = p > g.from && p < g.to - 1 ? p : g.from; });
     v.addEventListener('timeupdate', () => { const t = v.currentTime;
       if (t >= g.to) { v.pause(); v.currentTime = g.from; st.grpos[s.id] = g.from; Core.persist(); return; }
@@ -927,7 +939,7 @@
     v.addEventListener('click', togglePlay);
     let triedBlob = false;
     v.addEventListener('error', async () => { if (triedBlob) return; triedBlob = true; try { const b = await (await fetch(s.video.src)).blob(); v.src = URL.createObjectURL(b); } catch (e) { panel.append(el('p', { class: 'err' }, 'The video could not be loaded.')); } });
-    v.src = s.video.src; drawMarks(); drawSide(); syncUi();
+    setVideo(v, s.video).then(u => { if (u) s.video.src = u; }); drawMarks(); drawSide(); syncUi();
   }
 
   /* ---------- lesson notes reader: the whole unit's notes on the site (the same content as the PDF reading pack).
@@ -3233,7 +3245,7 @@
       if (lock && lock.paywall) { detail.append(el('p', { class: 'muted' }, '🔒 ' + lock.reason), el('a', { class: 'btn small gold', href: '#' + lock.route }, lock.guest ? 'Sign up free' : 'See plans')); return; }
       if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [el('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, `📖 Lesson ${s.id} with check questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
-      else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: s.lv ? lvSrc(s.lv) : null, poster: (s.lv || {}).poster || null });
+      else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: null, poster: (s.lv || {}).poster || null }); if (s.lv) setVideo(vid, s.lv);
       detail.append(el('div', { class: 'cmvid' }, vid), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       if (!st) return;
       if (lock) { detail.append(el('p', { class: 'muted' }, '🔒 Questions for this topic open after: ' + lock.reason)); return; }
@@ -3430,7 +3442,7 @@
     const card = el('div', { class: 'card lp-demo', id: 'courseDemo' }, el('p', { class: 'muted', style: 'padding:28px', role: 'status' }, 'Loading the lesson…')); host.append(card);
     (async () => {
       const idx = await (await fetch(`content/stage${g}.json`)).json(), u = idx.units.find(x => x.ready); if (!u) throw new Error('none');
-      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections[0], V = s.lv ? { src: lvSrc(s.lv), poster: s.lv.poster } : {};
+      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections[0], V = s.lv ? { src: await videoUrl(s.lv), poster: s.lv.poster } : {};
       const qs = (s.req || []).concat(s.prac || []).filter(q => !['say', 'explain', 'para', 'steps'].includes(q.type) && !q.teacher && !JSON.stringify(q).includes('"audio"')).slice(0, 3);
       sub.textContent = `A real lesson from Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}, Unit ${u.n}: ${u.t}. Watch it and try the practice questions.`;
       const panel2 = el('div', { class: 'lp-panel' }), nav2 = el('nav', { class: 'lp-steps', 'aria-label': 'Preview steps' });
