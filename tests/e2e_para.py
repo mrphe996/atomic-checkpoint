@@ -3,7 +3,9 @@ import os
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
-def go(pg, r): pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
+def go(pg, r):
+    pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
+    if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1300, 'height': 900}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -39,6 +41,7 @@ with sync_playwright() as p:
     pg.click('.qbtabs[data-k="tier"] .chip[data-v="ext"]'); pg.wait_for_timeout(250)
     ok(int(pg.inner_text('#bankCount').split()[0]) == 8, 'X9 The Question Bank filters the 8 Extreme questions')
     # Unit Test: the 6-mark paragraph question is written in a large box
+    pg.evaluate("Core.cur().exp = { done: true }; Core.persist()")   # the unit experiment opens the Unit Test
     go(pg, 'test'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_timeout(500)
     pg.evaluate("AtomicApp.UI.testIdx = Core.C.tests.A.findIndex(q=>q.type==='para'); AtomicApp.render()"); pg.wait_for_timeout(500)
     ok(pg.query_selector('textarea.para') is not None and 'checked against the mark scheme' in pg.inner_text('.qcard'), 'X10 Unit Test A has the 6-mark paragraph question')

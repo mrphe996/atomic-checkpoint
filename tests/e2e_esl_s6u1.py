@@ -2,6 +2,7 @@
 writing drafts that survive a reload, practice by skill with "Practice again", and the four-section Unit Test (29 items, 40 marks)."""
 import os
 from playwright.sync_api import sync_playwright
+from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 
@@ -21,7 +22,7 @@ def check(pg, text):
 
 with sync_playwright() as p:
     for name, vp in (('desktop', {'width': 1280, 'height': 900}), ('phone', {'width': 390, 'height': 800})):
-        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = ctx.new_page(); errs = []
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = fakevideo(nostory(ctx.new_page())); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
         pg.evaluate("""(async()=>{ await Backend.signUp({email:'s6u1@example.com',password:'password123',name:'Pia Pilot',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.buy([26], 0).catch(() => {}); await Core.switchStage(26); await Core.switchUnit(1); location.hash='profile'; })()""")
@@ -100,8 +101,8 @@ with sync_playwright() as p:
         ok('listening' in t.lower() and pg.query_selector('.audiobar .listen') is not None and 'Plays left: 2 of 2' in t, f'T2 {name}: Section A shows the recording with two plays')
         ok(len(pg.query_selector_all('.lpics .lpic')) == 4, f'I3 {name}: the exam listening question shows the four photos')
         if name == 'desktop': pg.screenshot(path='/tmp/exam_pics.png')
-        pg.click('.audiobar .listen'); pg.wait_for_timeout(200); pg.click('.audiobar .listen'); pg.wait_for_timeout(200)
-        ok(pg.query_selector('.audiobar .listen').is_disabled(), f'T3 {name}: after two plays the recording is locked')
+        for _ in range(3): pg.click('.audiobar .listen'); pg.wait_for_timeout(400)   # the button plays and pauses: play, pause, second play
+        ok('heard the recording twice' in pg.inner_text('.audiobar') and pg.evaluate("Primary.current()") == 'cup:ge6/track01', f'T3 {name}: after two plays the recording is locked (it can still finish)')
         pg.click('#testNext'); pg.wait_for_timeout(500)
         ok(pg.evaluate("Primary.current()") == 'cup:ge6/track01', f'T3b {name}: the recording keeps playing on the next question of the same track')
         pg.locator('.navgrid button').nth(8).click(); pg.wait_for_timeout(500)
@@ -110,8 +111,9 @@ with sync_playwright() as p:
         pg.on('dialog', lambda d: d.accept())
         pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['nervous', 'x'] : q.type === 'para' ? 'My First Swim. I have never been so scared. Last year I swam in the sea and I felt proud.' : 'nervous'; }); Core.persist(); })()""")
         pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:has-text("Submit")'); pg.wait_for_timeout(3000)
+        if pg.evaluate("location.hash").startswith('#stage-'): pg.evaluate("location.hash='result'"); pg.wait_for_timeout(1500)   # a finished Unit Test: the journey map shows it first
         res = pg.inner_text('#main')
-        ok('Awaiting marking' in res and 'Listening:' in res and 'writing being marked' in res and 'went wrong' not in res, f'T5 {name}: after submitting, the writing waits for a marker and the other sections already show their marks')
+        ok('Awaiting marking' in res and 'Listening:' in res and 'writing being marked' in res and 'went wrong' not in res, f'T5 {name}: after submitting, the writing waits for a marker and the other sections already show their marks ({res[:400]!r})')
         ok(not errs, f'E1 {name}: no page errors {errs[:1]}')
         ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), f'E2 {name}: no sideways scrolling')
         b.close()

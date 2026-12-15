@@ -2,6 +2,7 @@
 no emoji), tap-only Unit Test, and the island journey after a finished lesson. Usage: python3 tests/e2e_maths_book.py (needs npm run dev)."""
 import glob, json, os, re
 from playwright.sync_api import sync_playwright
+from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -17,7 +18,7 @@ for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '
     ok(all(len(u['tests'][f]) == 15 and sum(q['pts'] for q in u['tests'][f]) == 30 for u in units for f in 'AB'), 'M5 every unit has two Unit Test papers of 15 questions, 30 marks')
     ok(all(x.get('lv', {}).get('src') for u in units for x in u['sections']) and not re.search(r'[\U0001F000-\U0001FAFF]', json.dumps([x['stops'] for u in units for x in u['sections']], ensure_ascii=False)), 'M6 every lesson has its video, and no pause question has an emoji')
     with sync_playwright() as p:
-        b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); pg = b.new_page(viewport={'width': 1024, 'height': 720}); errs = []
+        b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); pg = fakevideo(nostory(b.new_page(viewport={'width': 1024, 'height': 720}))); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
         pg.evaluate("""(async()=>{ await Backend.signUp({email:'mKK@example.com',password:'password123',name:'Kit Kid',birthYear:2020,grade:'Year 1',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(KK); })()""".replace('KK', str(K)))
@@ -37,7 +38,10 @@ for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '
                 if i == 0:   # a wrong tap first: the card stays, then the right one
                     pg.click(f'.opt[data-i="{(q["k"] + 1) % 2}"]'); pg.wait_for_timeout(500)
                     ok(pg.query_selector('.opt.no') is not None, f'A3 {sid} a wrong tap is marked and the question stays')
-                pg.click(f'.opt[data-i="{q["k"]}"]'); pg.wait_for_timeout(900)
+                cur = pg.evaluate("(document.querySelector('.qn.on') || {}).textContent || ''")
+                pg.click(f'.opt[data-i="{q["k"]}"]')
+                if i < n - 1: pg.wait_for_function("t => ((document.querySelector('.qn.on') || {}).textContent || '') !== t", arg=cur, timeout=8000)   # the praise plays before the next card
+                pg.wait_for_timeout(300)
             pg.wait_for_timeout(1200)
             ok(pg.evaluate(f"Core.reqLeft(Core.cur(), Core.sec('{sid}')).length") == 0 and figs >= 2, f'A4 {sid} all {n} Core questions done by tapping; figures are drawn ({figs})')
             ok(not pg.evaluate("[...document.querySelectorAll('.tp-room *')].some(e => /@[a-z]{3,}/.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('')))"), f'A5 {sid} no “@name” text is left on screen (drawings shown)')

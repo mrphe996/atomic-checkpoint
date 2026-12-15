@@ -294,7 +294,7 @@ export function writeIndex() {
     const units = list.map(([t, strand], i) => { const id = `stage${stage}-unit${String(i + 1).padStart(2, '0')}`; const f = path.join(ROOT, 'web/content', id + '.json');
       if (!fs.existsSync(f)) return { n: i + 1, id, t, strand, ready: false };
       const c = JSON.parse(fs.readFileSync(f, 'utf8'));
-      return { n: i + 1, id, t, strand, ready: true, est: c.est || null, sections: c.sections.map(x => ({ id: x.id, t: x.title })), qs: c.sections.reduce((a, x) => a + x.req.length + x.prac.length + x.adv.length + (x.ext || []).length, 0) }; });
+      return { n: i + 1, id, t, strand, ready: true, est: c.est || null, sections: c.sections.map(x => ({ id: x.id, t: x.title, r: x.req.length !== 8 ? x.req.length : undefined })), qs: c.sections.reduce((a, x) => a + x.req.length + x.prac.length + x.adv.length + (x.ext || []).length, 0) }; });
     const fin = path.join(ROOT, 'web/content', `stage${stage}-final.json`);
     const final = fs.existsSync(fin) ? (({ minutes, max, pass, level, papers }) => ({ id: `stage${stage}-final`, minutes, max, pass, level, papers: Object.keys(papers).length }))(JSON.parse(fs.readFileSync(fin, 'utf8'))) : null;
     const cpf = path.join(ROOT, 'web/content', `stage${stage}-cp.json`);

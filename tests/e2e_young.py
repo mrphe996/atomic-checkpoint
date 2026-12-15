@@ -2,16 +2,17 @@
 word games inside the course and the stage switcher."""
 import os
 from playwright.sync_api import sync_playwright
+from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce'); pg = ctx.new_page(); errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce'); pg = fakevideo(nostory(ctx.new_page())); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'yy@example.com',password:'password123',name:'Yen Young',birthYear:2019,grade:'Year 1',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(1); await Core.switchUnit(1); location.hash='u-1'; })()""")
     pg.wait_for_timeout(3000)
     ok(all(g in pg.evaluate('Core.STAGES') for g in (1, 2, 11, 12)), 'Y1 Science Stages 1–2 and Mathematics Stages 1–2 are courses on the platform')
-    ok(pg.evaluate("document.body.classList.contains('tiny')") and '1 Read the lesson' in pg.inner_text('.u4steps'), 'Y2 A Stage 1 unit uses the picture-lesson path: read, practice, word games, Unit Test')
+    ok(pg.evaluate("document.body.classList.contains('tiny')") and any(w in pg.inner_text('.u4steps') for w in ('1 Watch', '1 Read the lesson')), 'Y2 A Stage 1 unit uses the young path: watch (or read), practice, word games, Unit Test')
     ok(pg.query_selector('a[href="#gm-1-1"]') is not None, 'Y3 Word games sit inside the course, next to Practice')
     pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(1800)
     # a Stage 1 lesson opens its video; the picture lesson is under it, and the video stops for picture-card questions
@@ -25,7 +26,8 @@ with sync_playwright() as p:
     ok('✓' in pg.inner_text('.stop') or pg.query_selector('.stop .fb.ok, .stop .good, .stop .opt.right') is not None, 'Y6 Tapping the right picture is marked correct')
     pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1500); pg.click('#simAll'); pg.wait_for_timeout(800)
     pg.evaluate("location.hash='ex-1-1'"); pg.wait_for_timeout(1800)
-    ok(pg.query_selector('.readq') is not None and pg.query_selector('input[type=text], .mqf') is None, 'Y7 Practice questions can be read aloud and never need typing')
+    if pg.query_selector('.tp-play'): pg.click('.tp-play'); pg.wait_for_timeout(800)   # young practice runs in the tap room
+    ok(pg.query_selector('.readq, .tp-room .spk') is not None and pg.query_selector('input[type=text], .mqf') is None, 'Y7 Practice questions can be read aloud and never need typing')
     # every new unit: tap-only, word bank, two picture questions in Core, 15-question tests on the server only
     st = pg.evaluate("""(async()=>{ const out={units:0,typing:0,vocab:0,core:0,keys:0}; const TAP=['mcq','multi','grid','match','order'];
       for (const [k,n] of [[1,6],[2,6],[11,16],[12,15]]) for (let i=1;i<=n;i++) { const u = await fetch(`content/stage${k}-unit${String(i).padStart(2,'0')}.json`).then(r=>r.json()); out.units++;
@@ -41,7 +43,8 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='v-8-1'"); pg.wait_for_timeout(1800)
     ok(pg.query_selector('.lessonbody .qfig svg circle') is not None and 'o\'clock' in pg.inner_text('.lessonbody'), 'Y11 Maths Stage 1 Time: the lesson draws clocks')
     pg.evaluate("location.hash='ex-8-1'"); pg.wait_for_timeout(1800)
-    ok(pg.query_selector('.qcard .opt, .tp-q') is not None and pg.query_selector('.mqf, input[type=text]') is None, 'Y12 Maths Stage 1 practice is tap-only (no keypad)')
+    if pg.query_selector('.tp-play'): pg.click('.tp-play'); pg.wait_for_timeout(800)
+    ok(pg.query_selector('.qcard .opt, .tp-q, .tp-room .opt, .tp-room .tile') is not None and pg.query_selector('.mqf, input[type=text]') is None, 'Y12 Maths Stage 1 practice is tap-only (no keypad)')
     ok(pg.query_selector('#lv-more') is None and not any(s['more'] for s in pg.evaluate("Core.C.sections.map(s => ({more: (s.more||[]).length}))")), 'Y12b Stages 1–5 have no More practice (Extra) level')
     pg.evaluate("(async()=>{ await Core.switchStage(12); await Core.switchUnit(5); location.hash='u-5'; })()"); pg.wait_for_timeout(2500)
     ok('Multiplication' in pg.evaluate('document.body.innerText') and pg.query_selector('a[href="#gm-5-1"]') is not None, 'Y13 Maths Stage 2 unit page opens with its word games')
