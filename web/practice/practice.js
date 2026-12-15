@@ -122,7 +122,6 @@
     ] },
   };
   const main = document.getElementById('pp'), store = 'camday.s1.practice';
-  const VIDEO = ((window.ATOMIC_CONFIG || {}).videoBase || '../media/mv/') + 'e1/';   // same lesson-videos bucket as the app
 
   /* ---------- voice: recorded clips in the Stage 1 guide voice (same voice as the Stage 1 videos), one file per line ---------- */
   const clip = t => '../media/practice/s21/' + t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.mp3';
@@ -171,9 +170,10 @@
   }
   function video(id) {
     const v = id.replace('.', '-');
-    h(`<div class="pp-video"><video controls playsinline autoplay preload="auto" poster="../media/mv/e1/${v}_poster.jpg" src="${VIDEO}${v}.mp4?v=${(window.ATOMIC_CONFIG || {}).release || 1}"></video>
+    h(`<div class="pp-video"><video controls playsinline autoplay preload="auto" poster="../media/mv/e1/${v}_poster.jpg"></video>
       <div class="pp-endbtns"><a class="pp-home-btn" href="#${id}" aria-label="Back">←</a><a class="pp-next" href="#${id}/practice" aria-label="Practice">${pic('pointhand', 60)}</a></div></div>`);
     main.querySelector('video').onended = () => { location.hash = id + '/practice'; };
+    vgate(`e1/${v}.mp4`).then(u => { const el = main.querySelector('video'); if (u && el) el.src = u; });   // same private bucket and gate as the app
   }
 
   function lesson(id) {

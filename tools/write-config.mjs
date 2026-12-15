@@ -16,6 +16,8 @@ const cfg = {
   lockedStages: e('LOCKED_STAGES', '').split(',').map(x => Number(x.trim())).filter(Boolean),
   // lesson videos live outside the repo: VIDEO_BASE=https://<ref>.supabase.co/storage/v1/object/public/lesson-videos/ (default on Vercel; empty elsewhere = the local web/media/mv files)
   videoBase: e('VIDEO_BASE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/storage/v1/object/public/lesson-videos/' : ''),
+  // the private bucket's gate: signed links for the videos the account may watch (supabase/functions/media); empty = plain links (local preview)
+  videoGate: e('VIDEO_GATE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/functions/v1/media' : ''),
   // Vietnamese families pay by bank transfer (VietQR); an admin opens the course after the money arrives. Shown only when the bank and account are set.
   vietqr: { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME'), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')), off12: Number(e('PLAN_YEAR_OFF', '30')) },   // PLAN_YEAR_OFF: percent off two 6-month plans for the 1-year plan;   // VAT_PCT: tax added on top of the price (percent)
   supportEmail: e('SUPPORT_EMAIL', 'support@example.com'), legalVersion: '2026-11-draft',

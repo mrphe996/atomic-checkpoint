@@ -4,7 +4,8 @@
   const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => n.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : c))); return n; };
   const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   // a lesson video's address: the video storage on the live site (keys without media/mv/), the local file elsewhere
-  const vurl = (src, t) => ((window.ATOMIC_CONFIG || {}).videoBase ? ATOMIC_CONFIG.videoBase + src.replace(/^media\/mv\//, '') : '../' + src) + (t != null ? '#t=' + t : '');
+  // videos open through the gate (signed link) in a new tab; the tab opens first so the browser does not block it
+  const openVid = (src, t) => e => { e.preventDefault(); const w = window.open('', '_blank'); vgate(src).then(u => { if (u) w.location = u + (t != null ? '#t=' + t : ''); else { w.close(); alert('This video needs a signed-in account with the course.'); } }); };
   const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
   const groupOf = s => s <= 3 ? '1–3' : s <= 6 ? '4–6' : '7–9';
   const SHEET = [['place', 'Vị trí trong bài'], ['source', 'Nguồn'], ['task', 'Nhiệm vụ của học sinh'], ['context', 'Bối cảnh'], ['exact', 'Chi tiết phải đúng'], ['order', 'Thứ tự xuất hiện'], ['stage', 'Phù hợp Stage'], ['check', 'Cần kiểm tra']];
@@ -201,7 +202,7 @@
       h('table', { class: 'inv' }, h('thead', {}, h('tr', {}, ...['Bài học', 'Vị trí', 'Hình hiện tại', 'Ngữ cảnh tại vị trí đó', 'Hình thay thế', 'Trạng thái'].map(x => h('th', {}, x)))),
         h('tbody', {}, ...list.slice(P * N, P * N + N).map(r => h('tr', {},
           h('td', {}, r.subject ? `${r.subject} S${r.stage} · U${r.unit} · ${r.lesson || r.q || ''}` : (r.file || r.where || ''), r.activity ? h('div', { class: 'muted' }, r.activity) : ''),
-          h('td', {}, r.video ? h('a', { href: vurl(r.video, r.t), target: '_blank', rel: 'noopener' }, r.t != null ? fmt(r.t) : '?') : r.line ? `dòng ${r.line}` : (r.field || ''), r.scene ? h('div', { class: 'muted' }, r.scene) : '', r.t_note ? h('div', { class: 'msg' }, r.t_note) : ''),
+          h('td', {}, r.video ? h('a', { href: '#', onclick: openVid(r.video, r.t) }, r.t != null ? fmt(r.t) : '?') : r.line ? `dòng ${r.line}` : (r.field || ''), r.scene ? h('div', { class: 'muted' }, r.scene) : '', r.t_note ? h('div', { class: 'msg' }, r.t_note) : ''),
           h('td', { class: 'cur' }, h('span', { class: 'g' }, r.current || ''), h('div', { class: 'muted' }, r.how || r.field || '')),
           h('td', {}, r.say || r.prompt || r.text || ''),
           h('td', {}, repCell(r)),
@@ -230,7 +231,7 @@
     const byT = {}; rows.forEach(r => (byT[r.t] = byT[r.t] || []).push(r));
     M.append(h('p', {}, `${V[vid].uses} lượt đã thay và kiểm tra · bản xuất `, h('code', {}, V[vid].export)));
     Object.keys(byT).map(Number).sort((a, b) => a - b).forEach(t => { const rs = byT[t], R = rs[0].replacement;
-      const box = h('section', { class: 'pair', id: 't' + t }, h('div', { class: 'ph' }, h('a', { href: vurl(`media/mv/${vid}.mp4`, t), target: '_blank', rel: 'noopener' }, 'Mở video lúc ' + fmt(t)), ' ', h('b', {}, rs[0].scene || '')),
+      const box = h('section', { class: 'pair', id: 't' + t }, h('div', { class: 'ph' }, h('a', { href: '#', onclick: openVid(`media/mv/${vid}.mp4`, t) }, 'Mở video lúc ' + fmt(t)), ' ', h('b', {}, rs[0].scene || '')),
         h('div', { class: 'two' }, h('figure', {}, h('img', { src: R.before, alt: 'Trước', loading: 'lazy' }), h('figcaption', {}, 'Trước')), h('figure', {}, h('img', { src: R.after, alt: 'Sau', loading: 'lazy' }), h('figcaption', {}, 'Sau'))),
         h('p', { class: 'say' }, '“' + rs[0].say + '”'),
         h('ul', {}, ...rs.map(r => h('li', {}, h('span', { class: 'g' }, r.current), ' thay bằng ', h('code', {}, 'art/' + r.replacement.asset), ' · ', r.replacement.why))));

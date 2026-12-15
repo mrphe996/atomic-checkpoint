@@ -115,7 +115,7 @@
       async orgRequests() { guard(); return O().reqs.slice(); },
       async orgRequestDone(id) { guard(); const r = O().reqs.find(x => x.id === id); if (r) r.status = 'done'; save(); }
     });
-    return { cardPending,
+    return { cardPending, accessToken: async () => null,
       mode: 'demo', label: 'Preview – data stays in this browser',
       org: ORG,
       async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email, name: a.name || '' }, profile: a.profile } : null; },
@@ -457,7 +457,7 @@
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;   // 207: some logins made, j.error names the stop
     }
     let profileCache = null;
-    return { cardPending,
+    return { cardPending, async accessToken() { try { return await token(); } catch (e) { return null; } },
       mode: 'live', label: '',
       org: {
         me: () => rpc('org_me'),
