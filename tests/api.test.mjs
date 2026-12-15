@@ -201,6 +201,20 @@ test('exam room: the server times the paper from when it was opened', async () =
   } finally { process.env.BILLING = 'on'; }
 });
 
+test('exam room: a paper opened long ago and never handed in starts a fresh clock', async () => {
+  const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
+  try {
+    await start.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A' }), f);
+    T.test_starts[0].started_at = new Date(Date.now() - 3 * 864e5).toISOString();   // opened 3 days ago, abandoned
+    const [s, b] = await start.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A' }), f);
+    assert.equal(s, 200); assert.ok(Date.parse(b.deadline) > Date.now() + 44 * 60000, 'a full 45 minutes, not an expired clock');
+    assert.equal(b.fresh, true);
+    T.test_starts[0].started_at = new Date(Date.now() - 10 * 60000).toISOString();   // still running: keep it
+    const [, b2] = await start.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A' }), f);
+    assert.ok(Date.parse(b2.deadline) < Date.now() + 36 * 60000); assert.equal(b2.fresh, false);
+  } finally { process.env.BILLING = 'on'; }
+});
+
 test('end-of-year exam: needs Level 10, one attempt per paper, marked out of 50', async () => {
   const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
   const fk = JSON.parse(fs.readFileSync(new URL('../server/private/stage7-final.tests.json', import.meta.url))).papers;

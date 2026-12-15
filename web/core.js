@@ -195,7 +195,7 @@
     if (S.guest) { try { localStorage.setItem(gkey(), JSON.stringify(strip(st))); } catch (e) { } return; }
     Backend.saveProgress(st.id, UNIT(), strip(st)).catch(() => { dirty = true; }); // attempts live on the server
   }
-  window.addEventListener('pagehide', flush);
+  window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
   /* ---------- access ---------- */
   const canOpen = secId => (S.guest ? FREE_SECTIONS.includes(secId) : freeMode() ? UNO === FREE_UNIT : !!S.sub.active);
@@ -313,7 +313,7 @@
   async function startClock(unit, form) {
     const r = await Backend.startTest({ learnerId: cur().id, unit, form });
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
-    return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes };
+    return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
   }
 
   /* ---------- end-of-year exam ---------- */

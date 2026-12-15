@@ -11,10 +11,13 @@ export async function handle(req, f = fetch) {
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
   if (!pack.papers[form]) return [400, { error: 'wrong_paper' }];
   await db('test_starts?on_conflict=learner_id,unit,form', { method: 'POST', body: { learner_id: learnerId, unit, form }, prefer: 'resolution=ignore-duplicates' }, f);
-  const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=started_at`, {}, f);
+  const q = `test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`;
+  const r = await db(`${q}&select=started_at`, {}, f);
   const minutes = pack.final ? pack.minutes : Rules.UNIT_MINUTES;
-  const started = r[0].started_at;
-  return [200, { startedAt: started, minutes, deadline: new Date(Date.parse(started) + minutes * 60000).toISOString(), now: new Date().toISOString() }];
+  let started = r[0].started_at;
+  // a paper opened earlier whose time ran out without being handed in (page closed, abandoned): this is a new sitting with a full clock
+  if (Date.parse(started) + minutes * 60000 + Rules.GRACE_S * 1000 < Date.now()) { started = new Date().toISOString(); await db(q, { method: 'PATCH', body: { started_at: started } }, f); }
+  return [200, { startedAt: started, minutes, deadline: new Date(Date.parse(started) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(started) < 10000 }];
 }
 
 export default async function handler(req, res) {
