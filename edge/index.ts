@@ -45,8 +45,9 @@ Deno.serve(async (req: Request) => {
   }
 });
 
-// Licensed audio (Cambridge Global English): signed-in users only; decrypted from the commit-pinned sealed copy, never public.
-const SEALED = '__SEALED__';
+// Licensed audio (Cambridge Global English): signed-in users only; decrypted from the sealed copy (private bucket), never public.
+const SEALED_FROM = '__SEALED__';   // 'storage' = the private bucket `sealed` of this project
+const SEALED = SEALED_FROM === 'storage' ? `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/sealed` : SEALED_FROM;
 const AUDIO: Record<string, Uint8Array> = {};
 async function audio(req: Request, url: URL, h: Record<string, string>) {
   const f = url.searchParams.get('f') || '';

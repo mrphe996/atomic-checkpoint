@@ -24,7 +24,11 @@ wr('_shared/signup.js', handler(rd('api/signup.js'), 'mini.js'));
 // EDGE_SEALED=1 (with EDGE_LIB): keys are not uploaded; api/sealed.js fetches supabase/sealed/units.enc from the same
 // commit and decrypts it with the UNITS_KEY secret (see tools/seal-keys.mjs).
 const SEALED = process.env.EDGE_SEALED === '1' && LIB.startsWith('http');
-wr('api/index.ts', rd('edge/index.ts').replaceAll('__LIB__', LIB).replaceAll('__UNITS__', SEALED ? './sealed.js' : './units.js').replaceAll('__SEALED__', SEALED ? LIB.replace(/\/functions\/_shared\/?$/, '/sealed') : ''));
+// EDGE_SEALED=storage (any EDGE_LIB, e.g. ./lib): the keys and audio come from this project's private bucket `sealed` (copied by
+// supabase/functions/copy-in); the deploy uploads index.ts, sealed.js, loader.js and the lib files, so nothing is read from GitHub.
+const STORE = process.env.EDGE_SEALED === 'storage';
+wr('api/index.ts', rd('edge/index.ts').replaceAll('__LIB__', LIB).replaceAll('__UNITS__', SEALED || STORE ? './sealed.js' : './units.js').replaceAll('__SEALED__', STORE ? 'storage' : SEALED ? LIB.replace(/\/functions\/_shared\/?$/, '/sealed') : ''));
+if (STORE) { wr('api/loader.js', rd('supabase/sealed/loader.js')); wr('api/sealed.js', "import { loadUnits } from './loader.js';\nexport { openSealed } from './loader.js';\nexport const UNITS = await loadUnits(`${Deno.env.get('SUPABASE_URL')}/storage/v1/object/sealed/units.enc`);\n"); }
 if (SEALED) { const base = LIB.replace(/\/functions\/_shared\/?$/, ''); wr('api/sealed.js', `import { loadUnits } from '${base}/sealed/loader.js';\nexport { openSealed } from '${base}/sealed/loader.js';\nexport const UNITS = await loadUnits('${base}/sealed/units.enc');\n`); }
 wr('signup/index.ts', rd('edge/signup-index.ts').replaceAll('__LIB__', LIB));
 const units = fs.existsSync(path.join(ROOT, 'server/private')) ? fs.readdirSync(path.join(ROOT, 'server/private')).filter((f) => f.endsWith('.tests.json')).map((f) => f.replace('.tests.json', '')) : [];

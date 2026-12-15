@@ -11,9 +11,9 @@ def gate(route):
     if f.startswith('sc7/5-'): return route.fulfill(status=403, content_type='application/json', body='{"error":"not_in_your_courses"}')
     route.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body=json.dumps({'url': 'https://signed.test/' + f + '?token=t'}))
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1280, 'height': 900}); errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.route('https://gate.test/**', gate); pg.route('https://signed.test/**', lambda r: (fetched.append(r.request.url), r.fulfill(status=404))); pg.route('https://bucket.test/**', lambda r: r.fulfill(status=404))
+    ctx.route('https://gate.test/**', gate); ctx.route('https://signed.test/**', lambda r: (fetched.append(r.request.url), r.fulfill(status=200, content_type='application/pdf', body=b'%PDF-1.4'))); ctx.route('https://bucket.test/**', lambda r: r.fulfill(status=404))
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel')
     ok(pg.evaluate('ATOMIC_CONFIG.videoGate') == 'https://gate.test/media', 'G0 Built with the gate')
     pg.wait_for_selector('#courseDemo video', timeout=20000, state='attached')
@@ -24,6 +24,17 @@ with sync_playwright() as p:
     ok(any(srcs) and all(s.startswith(('https://signed.test/', 'blob:')) for s in srcs if s) and any('/sc7/1-1' in u for u in fetched[1:] or fetched),
        f'G2 The preview lesson video comes through the gate (signed link, or the player\'s blob copy of it: {[s[:40] for s in srcs]}, fetched {[u[:45] for u in fetched]})')
     ok(all('bucket.test' not in s for s in srcs) and 'bucket.test' not in pg.content(), 'G3 No public bucket link anywhere on the page')
+    # documents: a free account on its free unit (3) opens the reading pack through the gate; book pages too
+    pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core')
+    pg.evaluate("(async()=>{ await Backend.signUp({email:'gate7@example.com',password:'password123',name:'Gate Kid',birthYear:2013,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); location.hash='u-3'; })()")
+    pg.wait_for_selector('#readPdf', timeout=20000)
+    with pg.expect_popup() as pop: pg.click('#readPdf')
+    tab = pop.value; tab.wait_for_load_state('domcontentloaded', timeout=10000) if tab.url == 'about:blank' else None; pg.wait_for_timeout(800)
+    ok(tab.url.startswith('https://signed.test/books/s7u03.pdf') or tab.url.startswith('https://signed.test/read/'), f'G5 Download PDF opens the signed copy ({tab.url[:60]})')
+    pg.bring_to_front()
+    u = pg.evaluate("CamGate('media/books/s7u03/p0001.webp?v=3')")
+    ok(u == 'https://signed.test/books/s7u03/p0001.webp?token=t', f'G6 Book pages come through the gate ({u})')
+    ok(pg.evaluate("CamGate('media/books/index.json')") == 'media/books/index.json', 'G7 Index files stay plain (not secret)')
     ok(not errs, f'G4 No page errors {errs[:2]}')
     b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed"); sys.exit(0 if all(l.startswith('PASS') for l in LOG) else 1)

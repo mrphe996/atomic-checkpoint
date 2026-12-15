@@ -88,7 +88,8 @@
     function intro() {   // the task, what to do and not do, and the guide video – first time in, and any time from the button
       play.hidden = true; introBox.hidden = false; introBox.innerHTML = '';
       const b = def.brief || {};
-      const vid = def.video ? H('video', { class: 'xp-video', src: def.video, controls: '', playsinline: '', preload: 'metadata', poster: def.poster || null }) : null;
+      const vid = def.video ? H('video', { class: 'xp-video', controls: '', playsinline: '', preload: 'metadata' }) : null;
+    if (vid) { const g = window.CamGate || (p => Promise.resolve(p)); g(def.video).then(u => { if (u) vid.src = u; }); if (def.poster) g(def.poster).then(u => { if (u) vid.poster = u; }); }   // private bucket: signed links (app.js)
       if (vid) vid.addEventListener('error', () => { vid.replaceWith(H('p', { class: 'muted' }, 'The video could not load. Press "Play the guide" to see the steps on the bench.')); guideBtn.hidden = false; });
       const guideBtn = H('button', { type: 'button', class: 'btn small', onclick: () => demo() }, '▶ Play the guide on the bench'); guideBtn.hidden = !!vid;
       introBox.append(H('div', { class: 'xp-brief' },

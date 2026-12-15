@@ -42,4 +42,17 @@ const sg = calls.find(c => c.url.includes('/object/sign/'));
 assert.ok(sg.url === PROD + '/storage/v1/object/sign/lesson-videos/s7/5-2.mp4' && sg.o.headers.Authorization === 'Bearer svc' && JSON.parse(sg.o.body).expiresIn === 14400);
 // a video that is not there
 assert.strictEqual((await handle(null, { f: 'sc7/1-1-9.mp4' }, env, fake({ sign: 400 })))[0], 404);
+// documents: books, page images, reading packs, experiment media (bucket lesson-docs)
+assert.deepStrictEqual(parse('books/c7u03.pdf'), { stage: 17, unit: 3, doc: 'books' });
+assert.deepStrictEqual(parse('books/e8u12/p0005.webp'), { stage: 28, unit: 12, doc: 'books' });
+assert.deepStrictEqual(parse('read/m5u02.pdf'), { stage: 15, unit: 2, doc: 'read' });
+assert.deepStrictEqual(parse('xp/s7u05-guide.mp4'), { stage: 7, unit: 5, doc: 'xp' });
+for (const bad of ['books/c7u03.exe', 'books/x7u03.pdf', 'books/c7u03/../../a.pdf', 'read/c7u03.pdf', 'xp/s7u05-other.mp4', 'books/index.json']) assert.strictEqual(parse(bad), null, bad);
+assert.ok(openToAll(parse('xp/s4u01-guide.mp4')) && !openToAll(parse('xp/s4u03-guide.mp4')) && !openToAll(parse('books/s7u01.pdf')) && !openToAll(parse('read/m7u01.pdf')));
+assert.strictEqual((await handle(null, { f: 'books/s7u01.pdf' }, env, fake()))[0], 401, 'a visitor never gets a book');
+calls = [];
+assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'books/c7u03/p0002.webp' }, env, fake()))[0], 200, 'free plan: Unit 3 book pages');
+assert.ok(calls.find(c => c.url.includes('/object/sign/')).url.endsWith('/sign/lesson-docs/books/c7u03/p0002.webp'));
+assert.deepStrictEqual(await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'read/m7u05.pdf' }, env, fake()), [403, { error: 'not_in_your_courses' }]);
+assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'read/m7u05.pdf' }, env, fake({ access: true })))[0], 200);
 console.log('media ok');

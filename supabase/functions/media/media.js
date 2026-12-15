@@ -1,18 +1,24 @@
-// Lesson videos live in the private bucket `lesson-videos` (production project). POST /functions/v1/media { f: "sc7/3-1-2.mp4" },
+// Lesson videos live in the private bucket `lesson-videos`, lesson books, reading packs and experiment media in `lesson-docs` (production project).
+// POST /functions/v1/media { f: "sc7/3-1-2.mp4" | "books/c7u03.pdf" | "books/c7u03/p0005.webp" | "read/m7u03.pdf" | "xp/s7u05-guide.mp4" },
 // with the learner's login token when signed in (either Camday project: production or staging). Answers { url } signed for 4 hours, or 401/403.
 // Who may watch what (the same rules as the app):
-//   anyone, no account   topic x.1 of Unit 1 and Unit 3 (the visitor preview and the home-page demo)
+//   anyone, no account   videos: topic x.1 of Unit 1 and Unit 3 (the visitor preview and the home-page demo); documents: the Unit 1 experiment guide (home page)
 //   any account          all of Unit 3 (the free plan)
 //   the course itself    an active, unexpired enrolment of one of the account's learners, a tester, admin, marker or school staff (public.media_access)
 const PATH = /^(sc|s|e)([1-9])(g?)\/(\d{1,2})-(\d{1,2})(?:-\d{1,2})?\.mp4$/;
 const STAGING = { url: 'https://condufamthngjudcdtgs.supabase.co', key: 'sb_publishable_4qi61SaPrMO_cDsEWcfOag_QJac0izy' };   // public key
 
-// "sc7/3-1-2.mp4" → { stage: 7, unit: 3, sec: 1 }; course keys: Science n, Mathematics 10+n, English 20+n
+// books: c = Mathematics, s = Science, e = English; reading packs: m = Mathematics; experiments: s = Science
+const DOC = /^(?:books\/([cse])([1-9])u(\d{2})(?:\.pdf|\/p\d{4}\.webp)|read\/(m)([1-9])u(\d{2})\.pdf|xp\/(s)([1-9])u(\d{2})-(?:guide\.(?:mp4|jpg)|bench\.webp))$/;
+// "sc7/3-1-2.mp4" → { stage: 7, unit: 3, sec: 1 }; "books/c7u03.pdf" → { stage: 17, unit: 3, doc: 'books' }; course keys: Science n, Mathematics 10+n, English 20+n
 export function parse(f) {
-  const m = PATH.exec(String(f || '')); if (!m) return null;
+  f = String(f || '');
+  const d = DOC.exec(f);
+  if (d) { const [k, n, u] = d[1] ? d.slice(1, 4) : d[4] ? d.slice(4, 7) : d.slice(7, 10); return { stage: (k === 'c' || k === 'm' ? 10 : k === 'e' ? 20 : 0) + Number(n), unit: Number(u), doc: f.split('/')[0] }; }
+  const m = PATH.exec(f); if (!m) return null;
   return { stage: (m[1] === 's' ? 10 : m[1] === 'e' ? 20 : 0) + Number(m[2]), unit: Number(m[4]), sec: Number(m[5]) };
 }
-export const openToAll = v => (v.unit === 1 || v.unit === 3) && v.sec <= 1;
+export const openToAll = v => (v.doc ? v.doc === 'xp' && v.unit === 1 : (v.unit === 1 || v.unit === 3) && v.sec <= 1);
 
 // the project that issued the login token (its "iss"): production or staging only
 export function issuer(tok, env) {
@@ -43,7 +49,7 @@ export async function handle(auth, body, env, f = fetch) {
     if (!ok) return [403, { error: 'not_in_your_courses' }];
   }
   const svc = env('SUPABASE_SERVICE_ROLE_KEY');
-  const s = await f(`${env('SUPABASE_URL')}/storage/v1/object/sign/lesson-videos/${path}`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 4 * 3600 }) });
+  const s = await f(`${env('SUPABASE_URL')}/storage/v1/object/sign/${v.doc ? 'lesson-docs' : 'lesson-videos'}/${path}`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 4 * 3600 }) });
   if (!s.ok) return [s.status === 404 || s.status === 400 ? 404 : 502, { error: 'no_video' }];
   const j = await s.json();
   return [200, { url: `${env('SUPABASE_URL')}/storage/v1${j.signedURL}` }];
