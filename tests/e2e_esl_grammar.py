@@ -3,6 +3,7 @@ the grammar part of the lesson video on the page (no new video for Stages 2, 4â€
 practice room on the Grammar level, with the same video above the questions. Phone and tablet. Needs npm run dev."""
 import os
 from playwright.sync_api import sync_playwright
+from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
@@ -10,14 +11,14 @@ with sync_playwright() as p:
     for dev, vp in (('phone', {'width': 390, 'height': 844}), ('tablet', {'width': 820, 'height': 1180})):
         errs = []
         for stg in (23, 24, 25, 26, 27, 28, 29):   # Stages 1-2 use the kids grammar game (e2e_esl_grammar_kids.py); a fresh learner per stage: the practice room keeps a learner inside until Core is done
-            pg = b.new_context(viewport=vp, has_touch=True).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+            pg = fakevideo(nostory(b.new_context(viewport=vp, has_touch=True).new_page())); pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
             pg.evaluate(f"(async()=>{{ await Backend.signUp({{email:'gr{dev}{stg}@example.com',password:'password123',name:'Gia Test',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}}); await Core.boot(Core.C); }})()")
             pg.wait_for_timeout(1500)
             pg.evaluate(f"(async()=>{{ await Core.switchStage({stg}); await Core.switchUnit(1); }})()"); pg.wait_for_timeout(1500)
             pg.evaluate("Core.C.sections.forEach(s => { const vs = Core.vstate(Core.cur(), s.id); vs.completed = true; s.stops.forEach(x => vs.stops[x.id] = { done: true, ok: true, tries: 1 }); }); Core.persist()")
             pg.evaluate("location.hash = 'home'"); pg.wait_for_timeout(600); pg.evaluate("location.hash = 'u-1'"); pg.wait_for_timeout(1500)
-            tiles = pg.evaluate("[...document.querySelectorAll('a.u4tile')].filter(a => /^Grammar/.test(a.innerText.trim())).length"); n = pg.evaluate("Core.C.sections.length")
+            tiles = pg.evaluate("[...document.querySelectorAll('a.u4tile[href^=\"#gr-\"]')].filter(a => /Grammar/.test(a.innerText)).length"); n = pg.evaluate("Core.C.sections.length")   # the tile starts with its 'abc' icon
             ok(tiles == n, f'{dev} stage {stg - 20}: Grammar tile on {tiles}/{n} lessons')
             sid = pg.evaluate("Core.C.sections[0].id"); r = sid.replace('.', '-')
             pg.evaluate(f"location.hash = 'gr-{r}'"); pg.wait_for_timeout(1200)

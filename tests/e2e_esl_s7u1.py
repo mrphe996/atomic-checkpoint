@@ -3,6 +3,7 @@ strict typed grammar with targeted feedback, the Read lesson with evidence parag
 a writing draft that survives leaving the page, and the four-section Unit Test open without finishing every lesson first."""
 import os
 from playwright.sync_api import sync_playwright
+from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 
@@ -24,7 +25,7 @@ def pick(pg, card, oi):
 
 with sync_playwright() as p:
     for name, vp in (('desktop', {'width': 1280, 'height': 900}), ('phone', {'width': 390, 'height': 800})):
-        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = ctx.new_page(); errs = []
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = fakevideo(nostory(ctx.new_page())); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept())
         pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
         pg.evaluate("""(async()=>{ await Backend.signUp({email:'s7u1-%s@example.com',password:'password123',name:'Sam Seven',birthYear:2013,grade:'Year 7',country:'VN',schoolOther:'Camday'});

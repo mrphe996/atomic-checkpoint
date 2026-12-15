@@ -209,6 +209,7 @@
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)
   const videoDone = (st, s) => vstate(st, s.id).completed && stopsLeft(st, s).length === 0;
   const reqLeft = (st, s) => s.req.filter(q => !((st.items[q.id] || {}).done));
+  const reqDone = (st, s) => s.req.length - reqLeft(st, s).length;   // ESL Stages 1-2 have 9-15 Core questions a topic, not 8
   const secDone = (st, s) => videoDone(st, s) && reqLeft(st, s).length === 0;
   const secIndex = sid => C.sections.findIndex(s => s.id === sid);
   function secLock(st, s) {
@@ -458,7 +459,7 @@
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
     xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
-    sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, secDone, secLock, firstMissingIn, missingForTest,
+    sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,
     week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile

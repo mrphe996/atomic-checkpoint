@@ -20,6 +20,12 @@ def signup(pg):
 FILL = """(sid)=>{const st=Core.cur(); for (const s of Core.C.sections){ if (s.id===sid) break; const vs=Core.vstate(st,s.id);
   s.stops.forEach(x=>vs.stops[x.id]={done:true,ok:true,tries:1,sim:true}); vs.completed=true; vs.pos=0;
   s.req.forEach(q=>st.items[q.id]={done:true,ok:true,tries:1,score:1,sim:true}); } Core.persist();}"""
+# the lesson videos live in the media bucket, not in git: skip when this machine does not have them
+def _srcs(stage, unit):
+    c = json.load(open(os.path.join(WEB, 'content', f'stage{stage}-unit{unit:02d}.json')))
+    return [(x.get('lv') or x['video']).get('src') for x in c['sections']]
+_gone = [v for st_, un_ in UNITS for v in _srcs(st_, un_) if not v or not os.path.exists(os.path.join(WEB, v.split('?')[0]))]
+if _gone: print(f'skipped: {len(_gone)} lesson video file(s) are not on this machine (e.g. {_gone[0]})'); raise SystemExit(0)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 1300, 'height': 900}); errs = []
@@ -33,7 +39,7 @@ with sync_playwright() as p:
         pg.evaluate(f"location.hash='checkout-{stage}'"); pg.wait_for_timeout(500)
         if pg.query_selector('#payBtn'): pg.click('#payBtn'); pg.wait_for_timeout(800)
         pg.evaluate(f"Core.switchUnit({unit})"); pg.wait_for_function(f"Core.UNO==={unit}", timeout=8000)
-        secs = pg.evaluate("Core.C.sections.map(s=>({id:s.id,video:s.video,stops:s.stops.map(x=>({id:x.id,t:x.t}))}))")
+        secs = pg.evaluate("Core.C.sections.map(s=>({id:s.id,video:s.lv||s.video,stops:s.stops.map(x=>({id:x.id,t:x.t}))}))")
         for s in secs:
             tag = f"S{stage} U{unit} {s['id']}"; path = os.path.join(WEB, s['video']['src'].split('?')[0])
             real = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout)

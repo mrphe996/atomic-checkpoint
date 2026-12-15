@@ -58,8 +58,10 @@ with sync_playwright() as p:
     pg.evaluate("(async()=>{ await Core.switchUnit(1); location.hash='v-1-1'; })()"); pg.wait_for_timeout(2500)
     ok(pg.query_selector('.player video') is not None and pg.query_selector('#sciRead') is not None, 'M18 Lesson 1.1 opens on the video lesson, like Science')
     v = pg.evaluate("(()=>{ const v=document.querySelector('video'); return v && { src: v.currentSrc || v.src, dur: v.duration, h: v.videoHeight } })()")
-    cc = pg.is_visible('.cap'); pg.click('button.chip:has-text("CC")'); cc = cc and pg.is_hidden('.cap'); pg.click('button.chip:has-text("CC")'); cc = cc and pg.is_visible('.cap')
-    ok(v and v['src'].endswith('1-1.mp4') and v['dur'] > 200 and v['h'] == 1080 and cc, f'M19 The video lesson plays in the app player ({v}), Full HD, and CC turns the captions off and on')
+    # the reframed maths videos carry their captions in the picture, so the app's own CC line and button stay hidden
+    cc = pg.is_hidden('.cap') and pg.is_hidden('button.chip:has-text("CC")')
+    lv = pg.evaluate("Core.sec('1.1').lv.src")  # video files live in the media bucket, not in git, so check the address, not playback
+    ok(v and lv.split('?')[0].endswith('mv/s7/1-1.mp4') and cc, f'M19 The video lesson loads its own video in the app player ({v}); captions are in the picture, no CC button')
     ok(not errs, 'M15 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]
