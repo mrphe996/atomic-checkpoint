@@ -6,7 +6,7 @@ def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 SIGNUP = """(async(e,n)=>{ await Backend.signUp({email:e,password:'password123',name:n,birthYear:2013,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); })"""
 # 7 days in a row ending the day before yesterday, and one freeze in hand
 SEVEN = """(() => { const st = Core.cur(), d = new Date(); st.days = []; for (let i = 8; i >= 2; i--) { const x = new Date(d); x.setDate(d.getDate() - i); st.days.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`); }
-  Core.S.states.streak = { have: 1, used: [], e: '' }; Core.persist(); })()"""
+  Core.S.states.streak = { have: 1, used: [], e: '2026-01-01' }; Core.persist(); })()"""
 def home(pg): pg.evaluate("location.hash='x';location.hash='home'"); pg.wait_for_selector('#weekCard'); pg.wait_for_timeout(900)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(); errs = []

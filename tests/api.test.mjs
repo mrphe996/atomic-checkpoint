@@ -69,7 +69,7 @@ const right = q => { switch (q.type) { case 'mcq': return q.options.findIndex(o 
   case 'graph': return { pts: (q.plot || q.pts).map(p => p.slice()), f: q.follow ? q.follow.options.findIndex(o => o.ok) : null }; } };
 
 test('submit-test: auth, ownership, subscription and unlock rules', async () => {
-  const { T, f } = fakeSupabase();
+  const { T, f } = fakeSupabase(); T.enrolments.length = 0;   // the fake starts with a course; this test starts without one
   const body = { learnerId: KID, unit: 'stage7-unit04', form: 'A', answers: {}, clientKey: 'k1' };
   assert.equal((await submit.handle(req('POST', null, body), f))[0], 401);
   assert.equal((await submit.handle(req('POST', 'tB', body), f))[0], 403, 'another parent cannot submit for this child');
@@ -330,7 +330,7 @@ test('challenge: practice marks one question with its solution, keeps the first 
   const [, st] = await call({ action: 'state' }); assert.equal(st.done.length, 1); assert.ok(st.solutions[q.id]);
   assert.equal((await call({ action: 'solutions', form: '02' }))[1].error, 'not_taken', 'all solutions only after sitting the paper');
   const sub = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '02', answers: {}, clientKey: 'c1' }), f);
-  assert.equal(sub[0], 409); assert.equal(sub[1].error, 'practiced');
+  assert.equal(sub[0], 409); assert.equal(sub[1].error, 'practised');
   const all = Object.fromEntries(ck['01'].map(x => [x.id, x.options.findIndex(o => o.ok)]));
   const [s3, r3] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '01', answers: all, clientKey: 'c2' }), f);
   assert.equal(s3, 201); assert.equal(r3.attempt.score, 135); assert.equal(T.unit_results.length, 0);

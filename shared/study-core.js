@@ -51,15 +51,19 @@
   const addDay = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   // days in a row ending today (or yesterday: today is not over yet)
   const run = (set, today) => { let d = set.has(today) ? today : addDay(today, -1), n = 0; while (set.has(d)) { n++; d = addDay(d, -1); } return n; };
-  // streak freezes: one is earned on every 7th day in a row (2 kept at most); missed days just before today are covered
-  // by freezes when a streak sits right behind them. fz: { have, used: [days], e: day last earned }
+  // streak freezes: one for every 7 days in a row (2 kept at most), counted per run so a learner who does not open the
+  // dashboard on the 7th day still gets it next time; missed days just before today are covered by freezes when a streak sits
+  // right behind them. fz: { have, used: [days], r: first day of the current run, k: freezes earned in it, e: day last earned }
   function freeze(days, fz, today) {
-    fz = Object.assign({ have: 0, used: [], e: '' }, fz); const all = new Set([...(days || []), ...fz.used]);
+    fz = Object.assign({ have: 0, used: [], e: '', r: '', k: 0 }, fz); const all = new Set([...(days || []), ...fz.used]);
     const gap = []; let d = addDay(today, -1);
     while (!all.has(d) && gap.length <= fz.have) { gap.push(d); d = addDay(d, -1); }
     if (gap.length && gap.length <= fz.have && all.has(d)) { fz.used = fz.used.concat(gap).slice(-30); fz.have -= gap.length; gap.forEach(x => all.add(x)); }
-    const n = run(all, today);
-    if (all.has(today) && n > 0 && n % 7 === 0 && fz.e !== today) { fz.have = Math.min(2, fz.have + 1); fz.e = today; }
+    const n = run(all, today); if (!n) return fz;
+    const start = addDay(all.has(today) ? today : addDay(today, -1), 1 - n);
+    if (fz.r !== start) { fz.k = !fz.r && fz.e ? Math.floor(n / 7) : 0; fz.r = start; } // old records (no r) that already earned count as paid
+    const due = Math.floor(n / 7) - fz.k;
+    if (due > 0) { fz.k += due; if (fz.have < 2) { fz.have = Math.min(2, fz.have + due); fz.e = today; } }
     return fz;
   }
   // a friend streak: days in a row on which both learners studied (frozen days count)

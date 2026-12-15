@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='chx-junior-02'"); pg.wait_for_timeout(1200)
     ok('You have practiced this paper' in pg.inner_text('#main'), 'C13 A practiced paper cannot be opened as a timed paper')
     err = pg.evaluate("""(async()=>{ try { await Backend.startTest({ learnerId: Core.cur().id, unit: 'ch-junior', form: '02' }); await Backend.submitTest({ learnerId: Core.cur().id, unit: 'ch-junior', form: '02', answers: {}, clientKey: 'x1', meta: {} }); return 'none'; } catch (e) { return e.code; } })()""")
-    ok(err == 'practiced', f'C14 The server refuses a timed attempt after practice ({err})')
+    ok(err == 'practised', f'C14 The server refuses a timed attempt after practice ({err})')
     # Kangaroo: typed whole-number answers
     pg.evaluate("location.hash='chp-kangaroo-01'"); pg.wait_for_timeout(1200); pg.click('#chPracGo'); pg.wait_for_timeout(800)
     kq = KANG['papers']['01'][0]

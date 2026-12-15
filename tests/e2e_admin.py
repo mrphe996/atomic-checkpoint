@@ -31,7 +31,9 @@ with sync_playwright() as p:
     # edit a lesson check question → the learner sees the change
     pg.evaluate("""(async()=>{ await Backend.admin.saveQuestion('m9u01s1k01','stage19-unit01',false,false,{prompt:'EDITED CHECK'},{prompt:'EDITED CHECK'}); await Core.dropCache(); })()"""); pg.wait_for_timeout(600)
     pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(1500)
-    ok('EDITED CHECK' in pg.inner_text('#main'), 'A4 An edited question reaches the learner')
+    # a pause question shows only when the video reaches it, and lesson videos are not in the repository: check the lesson the learner loaded
+    seen = pg.evaluate("(Core.sec('1.1').stops || []).map(x => (x.q || x).prompt || '').join(' | ')")
+    ok('EDITED CHECK' in seen or 'EDITED CHECK' in pg.inner_text('#main'), 'A4 An edited question reaches the learner')
     # hide a unit, publish an announcement
     pg.evaluate("""(async()=>{ await Backend.admin.setUnit('stage19-unit15', true); await Backend.admin.announce('Maintenance tonight', 'Slow from 21:00.', '19', 'warn'); })()"""); pg.wait_for_timeout(400)
     pg.goto(BASE + '#home'); pg.wait_for_timeout(2500)
