@@ -11,6 +11,9 @@ const TYPES: Record<string, string> = { pdf: 'application/pdf', webp: 'image/web
 async function copy(ref: string, file: string) {
   const rule = RULES.find(([re]) => re.test(file || ''));
   if (!rule || String(file).includes('..')) return { file, error: 'bad file' };
+  const name0 = String(file).slice(rule[2]), sk0 = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;   // already there (an earlier batch): skip
+  const has = await fetch(`${Deno.env.get('SUPABASE_URL')}/storage/v1/object/info/${rule[1]}/${name0}`, { headers: { apikey: sk0, Authorization: `Bearer ${sk0}` } });
+  if (has.ok) return { file, bytes: 0, skipped: true };
   const r = await fetch(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${ref}/${file}`);
   if (!r.ok) return { file, error: 'fetch ' + r.status };
   const body = await r.arrayBuffer(), name = String(file).slice(rule[2]), sk = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -25,7 +28,7 @@ Deno.serve(async (req: Request) => {
   if (!l.ok) return Response.json({ error: 'list ' + l.status }, { status: 502 });
   const all = (await l.text()).split('\n').filter(Boolean).filter(f => !only || RULES.find(([re]) => re.test(f))?.[1] === only);
   const part = all.slice(Number(from), Number(from) + Math.min(Number(n), 60)), out = [];
-  for (let i = 0; i < part.length; i += 4) out.push(...await Promise.all(part.slice(i, i + 4).map(f => copy(ref, f).catch(e => ({ file: f, error: String(e) })))));
+  for (let i = 0; i < part.length; i += 2) out.push(...await Promise.all(part.slice(i, i + 2).map(f => copy(ref, f).catch(e => ({ file: f, error: String(e) })))));
   const bad = out.filter(x => x.error);
   return Response.json({ total: all.length, from, done: out.length - bad.length, bytes: out.reduce((t, x) => t + (x.bytes || 0), 0), bad }, { status: bad.length ? 207 : 200 });
 });
