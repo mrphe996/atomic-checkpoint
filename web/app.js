@@ -3323,11 +3323,16 @@
         el('span', {}, `© ${new Date().getFullYear()} Atomic Education Training and Technology Company Limited · camday.academy · For personal practice only. All questions are Camday originals.`)),
       el('div', { class: 'pcfmicro', 'aria-hidden': 'true' }, `CAMDAY·${info.code}·VERIFIED·`.repeat(30)));
     const wm = `${info.name} · ${info.code} · ${info.when}`.replace(/[&<>"]/g, ''), tile = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-30 180 110)' font-family='Arial' font-weight='700' fill='%230149AF' fill-opacity='.07'><text x='10' y='90' font-size='13'>${encodeURIComponent(wm)}</text><text x='60' y='170' font-size='22' letter-spacing='4'>CAMDAY</text></g></svg>`;
+    // on every printed page (fixed elements repeat on each sheet): microprint down both edges, a small seal and the code in the margin
+    const mp = `CAMDAY·${info.code}·${info.lid}·VERIFIED·`.repeat(40);
+    const guard = el('div', { class: 'pcsec', 'aria-hidden': 'true' }, el('div', { class: 'pcsm l' }, mp), el('div', { class: 'pcsm r' }, mp),
+      el('div', { class: 'pcsseal', html: Paper.seal(info.code) }), el('div', { class: 'pcscode' }, `${info.code} · ${info.name} · Copy #${info.serial}`));
+    document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(guard);   // straight under <body>: fixed only repeats on every sheet outside the app's containers
     body = el('div', { class: 'pcprint' + (ms ? ' ms' : ''), style: `background-image:url("data:image/svg+xml;utf8,${tile}")` }, front, body, foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
-    pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
+    pageCss.textContent = `@page pcpaper{@top-center{content:${q(mp.slice(0, 900))};font:600 3.6pt Arial,sans-serif;color:#6E86B8;width:182mm;white-space:nowrap;overflow:hidden}@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
     document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
     m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: '#pc-' + P.stage }, '← All papers'),

@@ -3285,3 +3285,12 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .pcfoot{break-inside:avoid}
 }
 @page pcpaper{size:A4;margin:12mm 0 16mm}
+/* anti-copy on every page of a Progress Check download (print only: fixed elements repeat on each sheet) */
+.pcsec{display:none}
+@media print{
+  body.pc-print .pcsec{display:block}
+  body.pc-print .pcsm{position:fixed;top:0;bottom:0;width:3mm;font:600 3.6pt/1 Arial,sans-serif;letter-spacing:.2pt;color:#6E86B8;white-space:nowrap;overflow:hidden;writing-mode:vertical-rl}
+  body.pc-print .pcsm.l{left:5mm}body.pc-print .pcsm.r{right:5mm}
+  body.pc-print .pcsseal{position:fixed;right:1.5mm;top:6mm;z-index:5;width:11mm;height:11mm}body.pc-print .pcsseal svg{width:11mm;height:11mm;display:block}
+  body.pc-print .pcscode{position:fixed;right:1.8mm;top:30mm;z-index:5;writing-mode:vertical-rl;font:700 6.5pt "Courier New",monospace;color:#0149AF;white-space:nowrap;letter-spacing:.5pt}
+}

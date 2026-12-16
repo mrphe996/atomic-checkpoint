@@ -3286,6 +3286,15 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .pcfoot{break-inside:avoid}
 }
 @page pcpaper{size:A4;margin:12mm 0 16mm}
+/* anti-copy on every page of a Progress Check download (print only: fixed elements repeat on each sheet) */
+.pcsec{display:none}
+@media print{
+  body.pc-print .pcsec{display:block}
+  body.pc-print .pcsm{position:fixed;top:0;bottom:0;width:3mm;font:600 3.6pt/1 Arial,sans-serif;letter-spacing:.2pt;color:var(--t-939393,#939393);white-space:nowrap;overflow:hidden;writing-mode:vertical-rl}
+  body.pc-print .pcsm.l{left:5mm}body.pc-print .pcsm.r{right:5mm}
+  body.pc-print .pcsseal{position:fixed;right:1.5mm;top:6mm;z-index:5;width:11mm;height:11mm}body.pc-print .pcsseal svg{width:11mm;height:11mm;display:block}
+  body.pc-print .pcscode{position:fixed;right:1.8mm;top:30mm;z-index:5;writing-mode:vertical-rl;font:700 6.5pt "Courier New",monospace;color:var(--t-222222,#222222);white-space:nowrap;letter-spacing:.5pt}
+}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
