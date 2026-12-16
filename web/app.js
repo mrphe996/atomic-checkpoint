@@ -3291,7 +3291,10 @@
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
       el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: '#pc' }, 'All papers')))); return; }
-    const copy = `Camday · ${st.name || st.alias || ''} · ${new Date().toLocaleDateString('en-GB')} · for personal practice only`;
+    // anti-copy (same tools as the worksheets): a personal code, copy number and time on every page, a seal, a watermark and microprint
+    const L = wsLearner(), ck = `atomic.pcdl.${st.id}.${id}${ms ? '.ms' : ''}`; let serial = 1; try { serial = Number(localStorage.getItem(ck) || 0) + 1; localStorage.setItem(ck, String(serial)); } catch (e) { }
+    const info = Paper.copyInfo(`PC-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
+    const copy = `Issued to ${info.name} (${info.lid}) · ${info.when} · Copy #${info.serial}`;
     let body;
     if (!ms) body = pcSheet(P, (q, host) => {   // write-on lines like the printed paper
       if (q.type === 'cloze') { let i = 0; host.append(el('p', { class: 'pcclozep' }, ...String(q.text).split(/(\{\d+\})/).map(t => /^\{\d+\}$/.test(t) ? el('span', { class: 'pcgap' }, '') : t))); i++; }
@@ -3306,14 +3309,27 @@
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
     const tag = `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`;
     if (!ms) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
-    const front = el('section', { class: 'pcfront' }, el('div', { class: 'pcfhead' }, el('img', { src: 'camday_logo.svg', alt: 'Camday', class: 'pcflogo', width: 162, height: 38 }), el('p', { class: 'pcfbrand' }, 'Progress Check')), el('h1', {}, P.subject), el('p', { class: 'pcfsub' }, `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`),
+    const front = el('section', { class: 'pcfront' }, el('div', { class: 'pcfhead' }, el('div', { class: 'pcflogo' }, el('img', { src: 'camday_logo.svg', alt: 'Camday', width: 162, height: 38 })), el('div', { class: 'pcfhr' }, el('b', {}, ms ? 'MARK SCHEME' : 'PROGRESS CHECK'), el('span', {}, info.code))), el('h1', {}, P.subject), el('p', { class: 'pcfsub' }, `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`),
       el('p', { class: 'pcftime' }, ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`),
       ms ? null : el('div', { class: 'pcfname' }, ...['Name', 'Class', 'Date'].map(x => el('p', {}, el('b', {}, x), el('i')))),
       ms ? el('div', { class: 'pcfbox' }, el('b', {}, 'HOW TO USE THIS MARK SCHEME'), el('ul', {}, el('li', {}, 'Award one mark for each marking point, up to the marks shown for the part.'), el('li', {}, 'Accept answers that mean the same as the answer given, and small spelling mistakes.'), el('li', {}, 'Answers separated by / are different ways to earn the same mark.')))
         : el('div', { class: 'pcfbox' }, el('b', {}, 'INSTRUCTIONS'), el('ul', {}, el('li', {}, 'Answer all the questions.'), el('li', {}, 'Write your answers in the spaces on the paper.'), el('li', {}, 'Show your working for any calculation.'), el('li', {}, 'You may use a calculator and a ruler.')),
           el('b', {}, 'INFORMATION'), el('ul', {}, el('li', {}, `The total mark for this paper is ${P.max}.`), el('li', {}, 'The number of marks for each question or part question is shown in brackets [ ].'))),
-      el('p', { class: 'pcfcopy' }, 'This paper is written by Camday. ' + copy));
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') }, front, body, el('p', { class: 'pcfoot' }, el('img', { src: 'camday_icon.svg', alt: '', class: 'pcficon', width: 16, height: 16 }), tag));
+      el('div', { class: 'pcfverify' }, el('span', { html: Paper.seal(info.code) }), el('div', {}, el('small', {}, 'Verification code'), el('b', {}, info.code), el('small', {}, copy),
+        el('small', {}, 'This copy is tied to the learner, the paper and the time it was downloaded. Copying, selling or sharing it is not allowed.'))),
+      el('div', { html: Paper.waves() }));
+    const foot = el('div', { class: 'pcfoot' }, el('img', { src: 'camday_icon.svg', alt: '', class: 'pcficon', width: 18, height: 18 }),
+      el('div', {}, el('b', {}, `Camday Progress Check · ${tag}${ms ? ' · Mark scheme' : ''}`), el('span', {}, `Code ${info.code} · ${copy}`),
+        el('span', {}, `© ${new Date().getFullYear()} Atomic Education Training and Technology Company Limited · camday.academy · For personal practice only. All questions are Camday originals.`)),
+      el('div', { class: 'pcfmicro', 'aria-hidden': 'true' }, `CAMDAY·${info.code}·VERIFIED·`.repeat(30)));
+    const wm = `${info.name} · ${info.code} · ${info.when}`.replace(/[&<>"]/g, ''), tile = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-30 180 110)' font-family='Arial' font-weight='700' fill='%230149AF' fill-opacity='.07'><text x='10' y='90' font-size='13'>${encodeURIComponent(wm)}</text><text x='60' y='170' font-size='22' letter-spacing='4'>CAMDAY</text></g></svg>`;
+    body = el('div', { class: 'pcprint' + (ms ? ' ms' : ''), style: `background-image:url("data:image/svg+xml;utf8,${tile}")` }, front, body, foot);
+    Paper.guard(body, () => document.getElementById('pcPrintGo').click());
+    // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
+    const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
+    pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
+      `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
+    document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
     m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: '#pc-' + P.stage }, '← All papers'),
       el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { document.body.classList.add('pc-print'); setTimeout(() => { try { window.print(); } catch (e) { } document.body.classList.remove('pc-print'); }, 80); } }, svgI('download', 16), ms ? 'Download mark scheme (PDF)' : 'Download paper (PDF)'),
       el('small', { class: 'muted' }, 'Choose "Save as PDF" in the print window.')),

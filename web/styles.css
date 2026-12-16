@@ -3253,7 +3253,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcfsub{font:700 18px Arial,sans-serif;margin:2px 0}.pcftime{margin:0 0 14px}
 .pcfname{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px;margin:10px 0 16px}.pcfname p{display:flex;align-items:flex-end;gap:8px;margin:0}.pcfname i{flex:1;border-bottom:1px solid #000;height:22px}
 .pcfbox{border:1px solid #000;padding:10px 16px}.pcfbox ul{margin:4px 0 10px;padding-left:20px}
-.pcfcopy,.pcfoot{font-size:12px;color:#444;margin:10px 0 0}.pcfoot{text-align:center;border-top:1px solid #000;padding-top:6px;margin-top:20px}
+.pcfcopy{font-size:12px;color:#444;margin:10px 0 0}
 .pcmstab{width:100%;border-collapse:collapse;font:14px/1.4 Arial,sans-serif}.pcmstab th,.pcmstab td{border:1px solid #000;padding:6px 8px;vertical-align:top;text-align:left}.pcmstab th{background:#F4F4F4}
 .pcmstab td:nth-child(1),.pcmstab td:nth-child(3){white-space:nowrap;font-weight:700;text-align:center}
 @media print{
@@ -3267,6 +3267,21 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcdlb:hover{background:#FFF7CC}.pcdlb.off{border-color:#CACACA;color:#888}
 .pcprint .pcqn{align-self:start;padding-top:2px}
 @media print{body.pc-print .pcprint.ms .pcfront{break-after:auto}}
-.pcfhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:10px;margin-bottom:12px}.pcflogo{height:38px;width:auto}
-.pcfhead .pcfbrand{font:700 14px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.pcfoot{display:flex;align-items:center;justify-content:center;gap:6px}.pcficon{width:16px;height:16px}
+
+/* Progress Check downloads: header, verification panel and document footer */
+.pcprint{position:relative;background-repeat:repeat;background-size:360px 220px}
+.pcfhead{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #000;padding:0 0 10px;margin:0 0 14px}
+.pcflogo{flex:none;line-height:0}.pcflogo img{display:block;height:38px;width:auto}
+.pcfhr{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.pcfhr b{font:700 13px Arial,sans-serif;letter-spacing:.08em}.pcfhr span{font:700 12px "Courier New",monospace;letter-spacing:.06em;color:#0149AF}
+.pcfverify{display:flex;gap:14px;align-items:center;border:1px dashed #6E86B8;border-radius:6px;padding:10px 14px;margin:14px 0 6px;color:#3E4558}
+.pcfverify .pseal{width:80px;height:80px;display:block}.pcfverify div{display:flex;flex-direction:column;gap:2px}.pcfverify small{font-size:11px}
+.pcfverify b{font:800 18px "Courier New",monospace;letter-spacing:.1em;color:#0E1B3D}
+.pcfoot{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;border-top:1.5px solid #000;margin-top:24px;padding-top:8px;font:11px/1.45 Arial,sans-serif;color:#333}
+.pcfoot>div{display:flex;flex-direction:column}.pcfoot b{font-size:11px;color:#000}.pcficon{width:18px;height:18px;display:block;margin-top:1px}
+.pcfmicro{grid-column:1/-1;font:600 4.5px/1 Arial,sans-serif;letter-spacing:.3px;color:#6E86B8;white-space:nowrap;overflow:hidden}
+@media print{
+  body.pc-print{page:pcpaper}body.pc-print .pcprint{background-size:95mm 58mm}
+  body.pc-print .pcprint{padding:0 14mm}
+  body.pc-print .pcfoot{break-inside:avoid}
+}
+@page pcpaper{size:A4;margin:12mm 0 16mm}
