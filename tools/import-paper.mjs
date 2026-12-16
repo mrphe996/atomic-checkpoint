@@ -19,11 +19,15 @@ for (const f of files) {
   const demo = path.join(ROOT, 'web/content/demo/papers'); fs.mkdirSync(demo, { recursive: true });
   fs.writeFileSync(path.join(demo, P.id + '.json'), JSON.stringify(P));
   const ix = path.join(demo, 'index.json'), list = (fs.existsSync(ix) ? JSON.parse(fs.readFileSync(ix, 'utf8')) : []).filter(x => x.id !== P.id);
-  list.push({ id: P.id, subject: P.subject, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max }); fs.writeFileSync(ix, JSON.stringify(list.sort((x, y) => x.stage - y.stage || x.number - y.number)));
+  list.push({ id: P.id, subject: P.subject, set_code: P.set, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max }); fs.writeFileSync(ix, JSON.stringify(list.sort((x, y) => x.stage - y.stage || String(x.subject).localeCompare(y.subject) || String(x.set_code).localeCompare(y.set_code) || x.number - y.number)));
+  // the public list (no keys) that tools/build-seo.mjs turns into one search page per paper
+  const pub = path.join(ROOT, 'web/content/pc-papers.json'), pl = (fs.existsSync(pub) ? JSON.parse(fs.readFileSync(pub, 'utf8')) : []).filter(x => x.id !== P.id);
+  pl.push({ id: P.id, subject: P.subject, set: P.set, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max, questions: new Set(P.items.map(q => q.qn)).size });
+  fs.writeFileSync(pub, JSON.stringify(pl.sort((x, y) => x.stage - y.stage || String(x.subject).localeCompare(y.subject) || String(x.set).localeCompare(y.set) || x.number - y.number), null, 1) + '\n');
   const out = path.join(ROOT, 'content/private/papers/out'); fs.mkdirSync(out, { recursive: true });
   const q = s => "'" + String(s).replace(/'/g, "''") + "'";
-  fs.writeFileSync(path.join(out, P.id + '.sql'), `insert into public.pc_papers (id, subject, stage, number, title, minutes, max, live, body) values (${q(P.id)}, ${q(P.subject)}, ${P.stage}, ${P.number}, ${q(P.title)}, ${P.minutes}, ${P.max}, true, ${q(JSON.stringify(P))}::jsonb)
-on conflict (id) do update set subject = excluded.subject, stage = excluded.stage, number = excluded.number, title = excluded.title, minutes = excluded.minutes, max = excluded.max, body = excluded.body, updated_at = now();\n`);
+  fs.writeFileSync(path.join(out, P.id + '.sql'), `insert into public.pc_papers (id, subject, set_code, stage, number, title, minutes, max, live, body) values (${q(P.id)}, ${q(P.subject)}, ${q(P.set)}, ${P.stage}, ${P.number}, ${q(P.title)}, ${P.minutes}, ${P.max}, true, ${q(JSON.stringify(P))}::jsonb)
+on conflict (id) do update set subject = excluded.subject, set_code = excluded.set_code, stage = excluded.stage, number = excluded.number, title = excluded.title, minutes = excluded.minutes, max = excluded.max, body = excluded.body, updated_at = now();\n`);
   const types = {}; P.items.forEach(x => { types[x.type] = (types[x.type] || 0) + 1; });
   console.log(`${P.id}: ${new Set(P.items.map(x => x.qn)).size} questions, ${P.items.length} parts, ${P.max} marks, ${P.minutes} min · ${JSON.stringify(types)}`);
 }

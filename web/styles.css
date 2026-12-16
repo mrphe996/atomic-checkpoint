@@ -3212,3 +3212,19 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcms{border-left:0;border-radius:14px;background:#F7FBF7;border:1.5px dashed #287C34}
 @media (max-width:700px){.pcrhero{grid-template-columns:auto 1fr}.pcstats{grid-column:1/-1;justify-content:space-between}.pcstat{flex:1;min-width:0}
   .pcsheet{padding:0 14px 8px}.pccover{margin:0 -14px 8px;padding:16px 14px}.pcq{grid-template-columns:40px 1fr}.pcpart{padding:10px 6px}}
+/* Progress Check: how you compare + leaderboard */
+.pcboard{background:#fff;border:2px solid #222;border-radius:22px;box-shadow:0 6px 0 #222;padding:20px 24px;margin-bottom:20px}
+.pcboard h2{margin:0 0 12px;font:700 20px Lexend,sans-serif}.pcboard h3{margin:20px 0 10px;font:700 16px Lexend,sans-serif}
+.pcbstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pcbstat{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid #E4E4E4;border-radius:14px;background:#fff}
+.pcbstat b{font:800 24px/1.1 Lexend,sans-serif}.pcbstat small{font-size:12px;color:#555}.pcbstat.you{background:#FFF7CC;border-color:#222}
+.pcbline{margin:12px 0 0;font-weight:600}
+.pcbtable{border:1.5px solid #E4E4E4;border-radius:14px;overflow:hidden}
+.pcbrow{display:grid;grid-template-columns:56px 1fr 110px 70px;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #E4E4E4;font-size:15px}
+.pcbrow:first-child{border-top:0}.pcbrow.h{background:#F4F4F4;font:600 12px Lexend,sans-serif;color:#555}
+.pcbrow.me{background:#FFF7CC;font-weight:700}.pcbrow .sc{font-weight:700}.pcbrow .tm{color:#555;font-variant-numeric:tabular-nums}
+.pcbrow .rk{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#F4F4F4;font:700 14px Lexend,sans-serif}
+.pcbrow .rk.top1{background:#FFE555;border:1.5px solid #222}.pcbrow .rk.top2{background:#E4E4E4;border:1.5px solid #222}.pcbrow .rk.top3{background:#F7C9A6;border:1.5px solid #222}
+.pcbgap{text-align:center;color:#555;padding:2px 0;border-top:1px solid #E4E4E4}
+@media (max-width:700px){.pcbstats{grid-template-columns:1fr 1fr}.pcboard{padding:16px}.pcbrow{grid-template-columns:40px 1fr 76px 52px;padding:9px 10px;font-size:14px}}
+.pcset{margin:0 0 8px}.pcset>h2{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;font:700 20px Lexend,sans-serif}.pcset>h2 small{font:500 13px Lexend,sans-serif;color:#555}

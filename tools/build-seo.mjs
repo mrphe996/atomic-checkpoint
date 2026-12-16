@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Addresses Google can list under "Camday" (sitelinks): /science/, /maths/, /english/, /pricing/, /schools/, /refund/, /contact/, /signin/.
+// Addresses Google can list under "Camday" (sitelinks): /science/, /maths/, /english/, /pricing/, /schools/, /refund/, /contact/, /signin/,
+// plus /progress-check/ and one page per Progress Check paper.
 // Each is a copy of the home page (the real app, not a separate site) with its own title, description, canonical and
 // crawlable heading; web/route.js turns it into the app at that section. Plus sitemap.xml and robots.txt.
 // The old stage pages (/maths/stage-7/ …) are sent to their subject by vercel.json (301).
@@ -18,6 +19,15 @@ const PAGES = [
   ['contact', 'contact', 'Contact Camday', 'Contact Atomic Education Training and Technology Company Limited: hotline 0333 373 106, support@camday.academy, billing@camday.academy, legal@camday.academy, privacy@camday.academy.'],
   ['signin', 'signin', 'Log in – Camday', 'Log in to Camday to continue your lessons, practice and Unit Tests.'],
 ];
+// Progress Check: a hub page and one page per paper (web/content/pc-papers.json, written by tools/import-paper.mjs), so a search
+// such as "stage 7 science end of year paper 1" can find the paper. Each opens the paper list for its stage (route pc-<stage>).
+const PCP = fs.existsSync(W + 'content/pc-papers.json') ? JSON.parse(fs.readFileSync(W + 'content/pc-papers.json', 'utf8')) : [];
+const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
+PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 3 to 9 – Camday',
+  'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2), timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
+for (const p of PCP) PAGES.push([`progress-check/stage-${p.stage}-${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}-paper-${p.number}`, `pc-${p.stage}`,
+  `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${p.number} (Set ${p.set}) – Camday`,
+  `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${p.number}, Set ${p.set}. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
 const home = fs.readFileSync(W + 'index.html', 'utf8');
 const put = (h, re, to) => { if (!re.test(h)) throw new Error('build-seo: index.html no longer has ' + re); return h.replace(re, to); };
 for (const [slug, route, title, desc] of PAGES) {
@@ -31,7 +41,7 @@ for (const [slug, route, title, desc] of PAGES) {
   h = put(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
   h = put(h, /<h1>[^<]*<\/h1>\n<p>[^<]*<\/p>/, `<h1>${esc(title)}</h1>\n<p>${esc(desc)}</p>`);
   h = h.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)/g, '$1="/');   // the page sits at /slug/: its files must load from the site root
-  fs.rmSync(W + slug, { recursive: true, force: true }); fs.mkdirSync(W + slug); fs.writeFileSync(W + slug + '/index.html', h);
+  if (!slug.includes('/')) fs.rmSync(W + slug, { recursive: true, force: true }); fs.mkdirSync(W + slug, { recursive: true }); fs.writeFileSync(W + slug + '/index.html', h);
 }
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(W + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...PAGES.map(p => p[0] + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

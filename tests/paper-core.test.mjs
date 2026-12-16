@@ -63,4 +63,9 @@ t('mistakes in a paper file are reported with the line', () => {
   assert.throws(() => PC.parse('paper: x-1\n=== 1\n--- a [1] cloze\ntext: {1} {2}\ngap: a'), /gap/);
   assert.throws(() => PC.parse('paper: x-1\n--- a [1] mcq'), /line 2/);
 });
+t('sets: a paper belongs to Set A unless it says otherwise, and the title names the set', () => {
+  const a = PC.parse(SRC); assert.equal(a.set, 'A'); assert.equal(a.title, 'Science · Stage 7 · Set A · Paper 1'); assert.equal(PC.publicPaper(a).set, 'A');
+  const b = PC.parse(SRC.replace('stage: 7', 'set: b\nstage: 7\nnumber: 2')); assert.equal(b.set, 'B'); assert.equal(b.title, 'Science · Stage 7 · Set B · Paper 2');
+  assert.throws(() => PC.parse(SRC.replace('stage: 7', 'set: AB\nstage: 7')), /set: one letter/);
+});
 console.log(`${n} passed`);

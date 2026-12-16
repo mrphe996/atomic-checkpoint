@@ -193,7 +193,7 @@ with sync_playwright() as p:
     go(pg, 'home'); ok(pg.query_selector('.dlb') is None and pg.query_selector('a[href="#board"]') is None, '7a No leaderboard card or link on the dashboard')
     pg.click('#whoBtn'); pg.wait_for_timeout(200); ok(pg.is_visible('#userMenu') and pg.query_selector('#userMenu #signOut') is not None, '7b Avatar opens the account menu')
     go(pg, 'settings'); pg.wait_for_selector('#setNick')
-    ok(pg.query_selector('#setBoard') is None and 'leaderboard' not in txt(pg).lower(), '7c Settings has no leaderboard switch')
+    ok(pg.query_selector('#setBoard') is not None and not pg.is_checked('#setBoard') and 'Show my nickname on leaderboards' in txt(pg), '7c Settings has the leaderboard nickname switch, off by default (Progress Check leaderboards)')
     pg.fill('#setParent', ''); pg.fill('#setNick', 'Maisy'); pg.click('#setSave'); pg.wait_for_timeout(500)
     l0 = pg.evaluate("Backend.learners().then(l=>l[0])"); ok(l0['parent_email'] is None and l0['nickname'] == 'Maisy', '7e Student can remove the parent email and change nickname')
     pg.screenshot(path=f'{SHOTS}/06_settings.png', full_page=True)

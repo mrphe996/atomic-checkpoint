@@ -3,7 +3,7 @@
    in the shapes grade-core already marks, plus the paper layout (question number, part letter, lead-in, picture).
 
    Atomic Paper Format
-     paper: sci7-p1            first lines: paper fields (paper, subject, stage, number, title, minutes, note)
+     paper: sci7-p1            first lines: paper fields (paper, subject, set, stage, number, title, minutes, note); set A, B… holds Paper 1 and Paper 2
      === 3                     a question; the lines under it are its lead-in, `img: file.svg | caption` a picture
      --- a [2] cloze PHY        a part: letter, marks, type, strand; prompt lines follow
      key: value                part fields: img, text, gap, accept, point, need, model, answer, reason, lines
@@ -14,7 +14,7 @@
 })(typeof self !== 'undefined' ? self : this, function (G) {
   const TYPES = ['short', 'cloze', 'explain'];   // Progress Check answers are all written: no choices, no drop-downs
   const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict'];
-  const HEAD_KEYS = ['paper', 'subject', 'stage', 'number', 'title', 'minutes', 'note'];
+  const HEAD_KEYS = ['paper', 'subject', 'set', 'stage', 'number', 'title', 'minutes', 'note'];   // set: A, B, C… each set has Paper 1 and Paper 2
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
   function parse(src) {
@@ -38,7 +38,9 @@
     const id = head.paper; if (!/^[a-z0-9-]{3,40}$/.test(id || '')) throw new Error('paper: needs an id like sci7-p1');
     const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k))));
     const max = items.reduce((a, x) => a + x.pts, 0);
-    return { id, subject: head.subject || 'Science', stage: Number(head.stage) || 0, number: Number(head.number) || 1, title: head.title || id,
+    const set = String(head.set || 'A').trim().toUpperCase(); if (!/^[A-Z]$/.test(set)) throw new Error('set: one letter, A to Z');
+    const subject = head.subject || 'Science', stage = Number(head.stage) || 0, number = Number(head.number) || 1;
+    return { id, subject, set, stage, number, title: head.title || `${subject} · Stage ${stage} · Set ${set} · Paper ${number}`,
       minutes: Number(head.minutes) || 45, note: head.note || '', max, items };
   }
 
@@ -62,7 +64,7 @@
   }
 
   /* what the learner gets before handing in: the paper without keys */
-  const publicPaper = P => ({ id: P.id, subject: P.subject, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
+  const publicPaper = P => ({ id: P.id, subject: P.subject, set: P.set || 'A', stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
     items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines']))) });
   function pick(o, ks) { const r = {}; ks.forEach(k => { if (o[k] != null) r[k] = o[k]; }); if (o.type === 'cloze') r.n = o.blanks.length; return r; }
 
