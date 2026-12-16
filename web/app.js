@@ -695,7 +695,7 @@
   const icTile = (name, c) => { const sp = el('span', { class: 'ic tic c' + c, 'aria-hidden': 'true' }); sp.append(AtomicIcons.ic(name)); return sp; };
   const unitOf = key => readyUnits().find(u => u.unit === key);
   // where a card stands on the 1-3-7-16-35 day ladder; the step it lands on is lit
-  const ladder = (b, label) => el('div', { class: 'ladder', role: 'img', 'aria-label': label },
+  const ladder = (b, label) => el('div', { class: 'boxladder', role: 'img', 'aria-label': label },
     ...SC.GAP.slice(1).map((d, i) => el('span', { class: i + 1 < b ? 'past' : i + 1 === b ? 'on' : '' }, el('i'), el('small', {}, `${d}d`))));
   function todayCard() {
     const box = el('section', { class: 'card dside today', id: 'todayCard' });
