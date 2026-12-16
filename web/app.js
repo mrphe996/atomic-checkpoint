@@ -3190,14 +3190,21 @@
       pt: '<rect x="3" y="4" width="5" height="5" rx="1"/><rect x="16" y="4" width="5" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/><path d="M5 18h14"/>',
       words: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
       notes: '<path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/>', big: '<path d="M3 19L8.5 5 14 19M5 14.5h7"/><path d="M15 19l3-8 3 8M16 16.5h4"/>', leave: '<path d="M10 6L4 12l6 6M4 12h11a5 5 0 0 1 5 5v1"/>' };
-    const dockBtn = (idn, ic, label, on, extra, cls) => { const t = el('span', { class: 'pcdi' }); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PCI[ic]}</svg>`; if (extra) t.append(extra);
-      return el('button', { type: 'button', id: idn, class: 'pcdbtn ' + ic + (cls || ''), title: label, onclick: on }, t, el('span', { class: 'pcdl' }, label)); };
-    const drawTools = () => { dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length;
-      dock.append(dockBtn('pcNav', 'nav', 'Questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null));
-      if (P.subject === 'Science') dock.append(dockBtn('pcPeriodic', 'pt', 'Periodic table', () => openDrawer('Periodic Table', periodicTable())));
-      dock.append(dockBtn('pcWords', 'words', 'My words', showWords, nW ? el('em', {}, String(nW)) : null), dockBtn('pcNotes', 'notes', 'Notes', showNotes),
-        Object.assign(dockBtn('pcBig', 'big', big ? 'Normal text' : 'Bigger text', () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); }, null, big ? ' on' : ''), { ariaPressed: String(big) }),
-        dockBtn('pcQuitTop', 'leave', 'Leave', () => quit())); };
+    PCI.tools = '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16v4h4l5.5-5.5a4 4 0 0 0 5-5L16 12l-4-4z"/>';
+    const pcSvg = ic => { const t = el('span', { class: 'pcdi' }); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PCI[ic]}</svg>`; return t; };
+    // one Tools button; the list opens above it, and picking a tool closes the list
+    let toolsOpen = false; const setTools = v => { toolsOpen = v; dock.classList.toggle('open', v); const f = document.getElementById('pcTools'); if (f) f.setAttribute('aria-expanded', String(v)); };
+    const dockBtn = (idn, ic, label, on, extra, cls, hint) => el('button', { type: 'button', id: idn, class: 'pcdbtn t-' + ic + (cls || ''), role: 'menuitem', onclick: () => { setTools(false); on(); } }, pcSvg(ic), el('span', { class: 'pcdl' }, label, hint ? el('small', {}, hint) : null), extra || null);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && toolsOpen) setTools(false); });
+    document.addEventListener('click', e => { if (toolsOpen && !dock.contains(e.target)) setTools(false); });
+    const drawTools = () => { dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length, menu = el('div', { class: 'pcmenu', role: 'menu', 'aria-label': 'Exam tools' });
+      menu.append(dockBtn('pcNav', 'nav', 'Questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null, '', 'Jump to any part'));
+      if (P.subject === 'Science') menu.append(dockBtn('pcPeriodic', 'pt', 'Periodic table', () => openDrawer('Periodic Table', periodicTable()), null, '', 'Elements 1 to 54'));
+      menu.append(dockBtn('pcWords', 'words', 'My words', showWords, nW ? el('em', {}, String(nW)) : null, '', 'Words to look up later'), dockBtn('pcNotes', 'notes', 'Rough notes', showNotes, null, '', 'Not marked'),
+        Object.assign(dockBtn('pcBig', 'big', big ? 'Normal text' : 'Bigger text', () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); }, null, big ? ' on' : '', big ? 'On' : 'Easier to read'), { ariaPressed: String(big) }),
+        dockBtn('pcQuitTop', 'leave', 'Leave the paper', () => quit(), null, '', 'Start again next time'));
+      const fab = el('button', { type: 'button', id: 'pcTools', class: 'pcfab', 'aria-haspopup': 'menu', 'aria-expanded': String(toolsOpen), onclick: e => { e.stopPropagation(); setTools(!toolsOpen); } }, pcSvg('tools'), el('span', {}, 'Tools'), savedN() + nW ? el('em', {}, String(savedN() + nW)) : null);
+      dock.append(menu, fab); dock.classList.toggle('open', toolsOpen); };
     drawTools();
     const sheet = pcSheet(P, (q, host) => { QE.renderBody(q, host, { seed: st.id + 'P' + id, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); save(); saved.textContent = 'Saved ' + new Date().toLocaleTimeString(); drawProg(); } });
       host.querySelectorAll('textarea').forEach(x => { x.placeholder = 'Write your answer here'; });

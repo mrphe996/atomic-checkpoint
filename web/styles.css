@@ -3104,7 +3104,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcms{margin-top:6px;padding:8px 12px;border-left:3px solid #287C34;background:#F7FBF7;border-radius:0}
 @media (max-width:640px){.pcsheet{padding:16px 14px;border-radius:14px}.pcq{grid-template-columns:28px 1fr}.pcpart{grid-template-columns:28px 1fr 30px}}
 /* Progress Check exam tools */
-.pcdrawer{position:fixed;right:108px;top:140px;max-height:calc(100vh - 156px);width:min(760px,calc(100vw - 140px));overflow:auto;z-index:60;background:#fff;border:2px solid #222;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pcdrawer{position:fixed;right:24px;top:140px;max-height:calc(100vh - 236px);width:min(760px,calc(100vw - 48px));overflow:auto;z-index:60;background:#fff;border:2px solid #222;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .pcdrawer[hidden]{display:none}
 .pcdhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .pcsave{display:inline-block;margin-top:8px;padding:4px 10px;border:1.5px solid #CACACA;border-radius:99px;background:#fff;font:600 13px Lexend,sans-serif;color:#555;cursor:pointer}
@@ -3127,31 +3127,39 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pchrow.h{border:0;padding:0 10px;font-size:12px;font-weight:600;color:#666}
 @media (max-width:640px){.pchrow{grid-template-columns:1fr auto}.pchrow.h{display:none}.pchrow span:nth-child(2),.pchrow span:nth-child(4){font-size:12px;color:#666}}
 /* the exam dock: fixed, always in reach */
-.pcdock{position:fixed;right:16px;top:0;bottom:0;margin:auto 0;height:max-content;max-height:calc(100vh - 24px);overflow-y:auto;z-index:61;display:flex;flex-direction:column;gap:4px;padding:10px 8px;background:#fff;border:2px solid #222;border-radius:24px;box-shadow:0 6px 0 #222}
-.pcdbtn{display:flex;flex-direction:column;align-items:center;gap:5px;width:78px;padding:6px 2px;border:0;border-radius:16px;background:none;font:600 11px/1.2 Lexend,sans-serif;color:#222;cursor:pointer}
-.pcdi{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;border:1.5px solid #222;background:#FFF7CC;transition:transform .15s,box-shadow .15s}
+.pcdock{position:fixed;right:24px;bottom:24px;z-index:61;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.pcfab{position:relative;display:flex;align-items:center;gap:8px;height:56px;padding:0 22px 0 8px;border:2px solid #222;border-radius:28px;background:#FFE555;box-shadow:0 5px 0 #222;font:700 16px Lexend,sans-serif;color:#222;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pcfab .pcdi{width:40px;height:40px;border-radius:50%;background:#222;color:#FFE555;border:0}
+.pcfab:hover{transform:translateY(-2px);box-shadow:0 7px 0 #222}.pcfab:active{transform:translateY(3px);box-shadow:0 2px 0 #222}
+.pcfab:focus-visible{outline:3px solid #222;outline-offset:3px}
+.pcdock.open .pcfab{background:#222;color:#FFE555}.pcdock.open .pcfab .pcdi{background:#FFE555;color:#222}
+.pcfab em,.pcdbtn em{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#F08A4B;color:#fff;font:700 12px/22px Lexend,sans-serif;font-style:normal;text-align:center}
+.pcfab em{position:absolute;top:-9px;right:-6px;border:2px solid #fff}
+.pcmenu{display:none;width:288px;padding:10px;background:#fff;border:2px solid #222;border-radius:22px;box-shadow:0 6px 0 #222;transform-origin:bottom right}
+.pcdock.open .pcmenu{display:grid;gap:4px;animation:pcpop .18s ease-out}
+@keyframes pcpop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.pcdbtn{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:14px;background:none;font:600 15px/1.2 Lexend,sans-serif;color:#222;text-align:left;cursor:pointer}
+.pcdl{display:flex;flex-direction:column;flex:1}.pcdl small{font-size:12px;font-weight:400;color:#555;margin-top:2px}
+.pcdi{display:flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;border:1.5px solid #222}
 .pcdi svg{width:22px;height:22px}
-.pcdbtn.nav .pcdi{background:#E3F5FA}.pcdbtn.pt .pcdi{background:#E8F9E8}.pcdbtn.words .pcdi{background:#FFEAF5}.pcdbtn.notes .pcdi{background:#FFF7CC}.pcdbtn.big .pcdi{background:#fff}
-.pcdbtn.on .pcdi{background:#FFE555}
-.pcdbtn:hover .pcdi,.pcdbtn:focus-visible .pcdi{transform:translateY(-2px);box-shadow:0 3px 0 #222}
-.pcdbtn:focus-visible{outline:3px solid #FFE555;outline-offset:1px}
-.pcdbtn.leave{margin-top:4px;padding-top:12px;border-top:1.5px dashed #CACACA;border-radius:0}
-.pcdbtn.leave .pcdi{background:#fff;border-color:#DD0035;color:#DD0035}.pcdbtn.leave .pcdl{color:#DD0035}
-.pcdi em{position:absolute;top:-8px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;border:2px solid #fff;background:#F08A4B;color:#fff;font:700 11px/16px Lexend,sans-serif;font-style:normal;text-align:center}
-@media (prefers-reduced-motion:reduce){.pcdi{transition:none}.pcdbtn:hover .pcdi{transform:none}}
+.pcdbtn.t-nav .pcdi{background:#A8DFF0}.pcdbtn.t-pt .pcdi{background:#BEF2BD}.pcdbtn.t-words .pcdi{background:#FFC2E2}.pcdbtn.t-notes .pcdi{background:#FFE555}.pcdbtn.t-big .pcdi{background:#FFC9A6}
+.pcdbtn.t-nav:hover,.pcdbtn.t-nav:focus-visible{background:#E3F5FA}.pcdbtn.t-pt:hover,.pcdbtn.t-pt:focus-visible{background:#E8F9E8}.pcdbtn.t-words:hover,.pcdbtn.t-words:focus-visible{background:#FFEAF5}
+.pcdbtn.t-notes:hover,.pcdbtn.t-notes:focus-visible{background:#FFF7CC}.pcdbtn.t-big:hover,.pcdbtn.t-big:focus-visible{background:#FFF0E6}
+.pcdbtn.on{background:#FFF0E6}.pcdbtn.on .pcdl small{color:#287C34;font-weight:600}
+.pcdbtn:focus-visible{outline:2px solid #222;outline-offset:-2px}
+.pcdbtn.t-leave{margin-top:4px;border-top:1.5px dashed #E4E4E4;border-radius:0 0 14px 14px;padding-top:12px;color:#DD0035}
+.pcdbtn.t-leave .pcdi{background:#FFEAF5;border-color:#DD0035;color:#DD0035}.pcdbtn.t-leave:hover,.pcdbtn.t-leave:focus-visible{background:#FFF5F8}
+@media (prefers-reduced-motion:reduce){.pcfab{transition:none}.pcfab:hover,.pcfab:active{transform:none}.pcdock.open .pcmenu{animation:none}}
 .pcsheet.pcbig{font-size:1.18em}.pcsheet.pcbig input,.pcsheet.pcbig textarea{font-size:1.1em}
-#main:has(.pcdock) .pcsheet,#main:has(.pcdock) .pcend,#main:has(.pcdock) .exprog{margin-right:104px}
+#main:has(.pcdock) .pcend{margin-bottom:96px}
 .pcnav{display:flex;flex-direction:column;gap:6px}.pcnavq{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pcnavq b{width:26px}
 .pcnavq button{min-width:40px;height:36px;border:1.5px solid #CACACA;border-radius:10px;background:#fff;font:600 14px Lexend,sans-serif;cursor:pointer}
 .pcnavq button.ans{background:#E8F9E8;border-color:#287C34}.pcnavq button.saved{border-bottom:5px solid #F08A4B}
 .pcnavkey{font-size:12px;color:#555;margin:10px 0 0}.pcnavkey i{display:inline-block;width:14px;height:14px;border:1.5px solid #CACACA;border-radius:4px;vertical-align:middle}.pcnavkey i.ans{background:#E8F9E8;border-color:#287C34}.pcnavkey i.saved{border-bottom:4px solid #F08A4B}
 #pcNotesPad{width:100%;min-height:220px}
 @media (max-width:700px){
-  .pcdock{top:auto;bottom:0;height:auto;margin:0;overflow:visible;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;border-radius:20px 20px 0 0;border-bottom:0;box-shadow:0 -4px 0 rgba(34,34,34,.08);padding:8px 4px calc(6px + env(safe-area-inset-bottom))}
-  .pcdbtn{width:auto;flex:1;padding:4px 0;font-size:10px;gap:3px}.pcdi{width:38px;height:38px;border-radius:12px}.pcdbtn.leave{margin:0;padding-top:4px;border-top:0;border-left:1.5px dashed #CACACA}
-  #main:has(.pcdock) .pcsheet,#main:has(.pcdock) .pcend,#main:has(.pcdock) .exprog{margin-right:auto}
-  #main:has(.pcdock) .pcend{margin-bottom:90px}
-  .pcdrawer{top:auto;bottom:74px;right:6px;left:6px;width:auto;max-height:65vh}
+  .pcdock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.pcfab{height:52px}.pcmenu{width:min(300px,calc(100vw - 28px))}
+  .pcdrawer{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));right:6px;left:6px;width:auto;max-height:62vh}
 }
 /* ---- Progress Check: design system pass (Lexend, ink #222, yellow #FFE555, mint, cream, sky, orange, lines #E4E4E4) ---- */
 .pctag{display:inline-block;padding:3px 10px;border-radius:99px;font:700 11px/1.4 Lexend,sans-serif;letter-spacing:.06em;background:#FFE555;color:#222}
