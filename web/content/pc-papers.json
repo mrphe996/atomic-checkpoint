@@ -96,6 +96,30 @@
   "questions": 14
  },
  {
+  "id": "sci7-e-p1",
+  "subject": "Science",
+  "set": "E",
+  "level": "normal",
+  "stage": 7,
+  "number": 1,
+  "title": "Science · Stage 7 · Set E · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
+ },
+ {
+  "id": "sci7-e-p2",
+  "subject": "Science",
+  "set": "E",
+  "level": "normal",
+  "stage": 7,
+  "number": 2,
+  "title": "Science · Stage 7 · Set E · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
+ },
+ {
   "id": "sci7-f-p1",
   "subject": "Science",
   "set": "F",
