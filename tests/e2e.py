@@ -73,7 +73,11 @@ with sync_playwright() as p:
     go(pg, 'pricing'); t = txt(pg)
     ok('One payment' in t.replace('one payment', 'One payment') and 'US$49' in t and 'US$119' in t and 'VAT' in t and 'Dodo Payments' in t, '1c Pricing shows the 6-month and 1-year plans, VAT/GST note and Dodo Payments as reseller')
     go(pg, 'privacy'); t = txt(pg)
-    ok('Draft for legal review' in t and "Children’s code" in t and 'parent or guardian email' in t, '1d Privacy notice covers the Children’s code and the optional parent email')
+    ok('In force from 16 December 2026' in t and "Children’s code" in t and 'parent or guardian email' in t, '1d Privacy notice covers the Children’s code and the optional parent email')
+    pg.evaluate("location.hash='refund'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
+    ok('No refunds for a change of mind' in t and 'billing@camday.academy' in t and '7 working days' in t, '1d2 Refund and after-sales policy: no refund for a change of mind, refund cases, billing@ and 7 working days')
+    pg.evaluate("location.hash='contact'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
+    ok(all(a in t for a in ['support@camday.academy', 'billing@camday.academy', 'legal@camday.academy', 'privacy@camday.academy', '0333 373 106', '0110603466']), '1d3 Contact page: company, tax code, hotline and the four email addresses')
     go(pg, 'parent'); ok(h(pg) == '#home', '1e Old parent-area link goes to the home page')
     go(pg, 'test'); ok(h(pg) == '#signin', '1f Unit Test needs an account when logged out')
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Addresses Google can list under "Camday" (sitelinks): /science/, /maths/, /english/, /pricing/, /schools/, /signin/.
+// Addresses Google can list under "Camday" (sitelinks): /science/, /maths/, /english/, /pricing/, /schools/, /refund/, /contact/, /signin/.
 // Each is a copy of the home page (the real app, not a separate site) with its own title, description, canonical and
 // crawlable heading; web/route.js turns it into the app at that section. Plus sitemap.xml and robots.txt.
 // The old stage pages (/maths/stage-7/ …) are sent to their subject by vercel.json (301).
@@ -14,6 +14,8 @@ const PAGES = [
   ['english', 'courses-esl', 'Cambridge English (ESL) online, Stages 1 to 9 – Camday', 'Cambridge English as a Second Language, Stages 1 to 9: listening, speaking, reading, writing and grammar practice for every unit.'],
   ['pricing', 'pricing', 'Prices and plans – Camday', 'Camday plans: 6 months or 1 year per stage, Science, Mathematics and English, with a free trial unit.'],
   ['schools', 'schools', 'Camday for schools and tutors', 'Camday for schools, centres and tutors: classes, homework, class tests and progress for every student.'],
+  ['refund', 'refund', 'Refund and after-sales policy – Camday', 'When Camday refunds a payment, how plans are activated, and the support every learner gets after buying a plan.'],
+  ['contact', 'contact', 'Contact Camday', 'Contact Atomic Education Training and Technology Company Limited: hotline 0333 373 106, support@camday.academy, billing@camday.academy, legal@camday.academy, privacy@camday.academy.'],
   ['signin', 'signin', 'Log in – Camday', 'Log in to Camday to continue your lessons, practice and Unit Tests.'],
 ];
 const home = fs.readFileSync(W + 'index.html', 'utf8');
