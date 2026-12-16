@@ -286,5 +286,17 @@
   "minutes": 45,
   "max": 50,
   "questions": 14
+ },
+ {
+  "id": "sci8-c-p1",
+  "subject": "Science",
+  "set": "C",
+  "level": "normal",
+  "stage": 8,
+  "number": 1,
+  "title": "Science · Stage 8 · Set C · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
  }
 ]
