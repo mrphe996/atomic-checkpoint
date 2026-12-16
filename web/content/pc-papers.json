@@ -9,5 +9,16 @@
   "minutes": 45,
   "max": 50,
   "questions": 10
+ },
+ {
+  "id": "sci7-a-p2",
+  "subject": "Science",
+  "set": "A",
+  "stage": 7,
+  "number": 2,
+  "title": "Science · Stage 7 · Set A · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 10
  }
 ]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+<circle cx="200" cy="160" r="130" fill="#C98B5A" stroke="#222" stroke-width="2"/>
+<circle cx="200" cy="160" r="122" fill="#F08A4B" stroke="#222" stroke-width="1.5"/>
+<circle cx="200" cy="160" r="70" fill="#FFC83D" stroke="#222" stroke-width="1.5"/>
+<circle cx="200" cy="160" r="34" fill="#FFF3A6" stroke="#222" stroke-width="1.5"/>
+<path d="M200 160 L330 160" stroke="#222" stroke-width="1"/>
+<path d="M326 120 L380 70" stroke="#222" stroke-width="1.5"/><text x="392" y="74" fill="#222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">1</text>
+<path d="M300 120 L380 120" stroke="#222" stroke-width="1.5"/><text x="392" y="126" fill="#222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">2</text>
+<path d="M250 190 L380 200" stroke="#222" stroke-width="1.5"/><text x="392" y="206" fill="#222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">3</text>
+<path d="M210 170 L380 260" stroke="#222" stroke-width="1.5"/><text x="392" y="266" fill="#222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">4</text>
+</svg>

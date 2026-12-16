@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55 230 v-110 q0 -20 20 -30 v-25 h30 v25 q20 10 20 30 v110 z" fill="#fff" stroke="#222" stroke-width="2"/>
+<path d="M57 228 v-70 h66 v70 z" fill="#FFE7C2" stroke="none"/><path d="M55 158 h70" stroke="#222" stroke-width="1"/>
+<path d="M73 65 q-6 -22 17 -26 q23 4 17 26 z" fill="#FFEAF5" stroke="#222" stroke-width="2"/>
+<text x="90" y="262" fill="#222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">A</text><path d="M175 230 v-110 q0 -20 20 -30 v-25 h30 v25 q20 10 20 30 v110 z" fill="#fff" stroke="#222" stroke-width="2"/>
+<path d="M177 228 v-70 h66 v70 z" fill="#FFE7C2" stroke="none"/><path d="M175 158 h70" stroke="#222" stroke-width="1"/>
+<path d="M193 65 q-6 -22 17 -26 q23 4 17 26 z" fill="#FFEAF5" stroke="#222" stroke-width="2"/>
+<text x="210" y="262" fill="#222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">B</text><path d="M295 230 v-110 q0 -20 20 -30 v-25 h30 v25 q20 10 20 30 v110 z" fill="#fff" stroke="#222" stroke-width="2"/>
+<path d="M297 228 v-70 h66 v70 z" fill="#E3F5FA" stroke="none"/><path d="M295 158 h70" stroke="#222" stroke-width="1"/>
+<path d="M313 65 q-6 -22 17 -26 q23 4 17 26 z" fill="#FFEAF5" stroke="#222" stroke-width="2"/>
+<text x="330" y="262" fill="#222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">C</text></svg>

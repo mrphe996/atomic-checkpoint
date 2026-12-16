@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+<circle cx="150" cy="140" r="14" fill="#FFE0B8" stroke="#222" stroke-width="2"/>
+<path d="M150 154 v40 M150 166 l-32 -18 M150 166 l32 -18 M150 194 l-22 34 M150 194 l22 34" stroke="#222" stroke-width="6"/>
+<path d="M150 154 v40" stroke="#287C34" stroke-width="12"/>
+<path d="M150 60 V118 M138 74 L150 60 L162 74" stroke="#DD0035" stroke-width="3"/><text x="172" y="80" fill="#222" stroke="none" text-anchor="start" font-size="17" font-weight="700">F2</text>
+<path d="M150 236 V294 M138 280 L150 294 L162 280" stroke="#DD0035" stroke-width="3"/><text x="172" y="280" fill="#222" stroke="none" text-anchor="start" font-size="17" font-weight="700">F1</text>
+</svg>
