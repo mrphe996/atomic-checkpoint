@@ -51,6 +51,23 @@ def build(course):
                                  "description": (fig["kind"] + (": " + " · ".join(dict.fromkeys(w)) if w else ""))[:160],
                                  "version": old.get(pid, {}).get("version", 1), "fig": fig, "usedBy": []}
             p["usedBy"].append({"q": q["id"], "where": place})
+    # Progress Check papers: their pictures are SVG files in web/media/papers/<paper>/ (only the picture, caption and question id are read)
+    pcl = C("web/content/pc-papers.json")
+    for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []):
+        if pp.get("subject") != subj or pp.get("stage") != stage: continue
+        pf = C(f"web/content/demo/papers/{pp['id']}.json")
+        if not os.path.exists(pf): continue
+        for q in json.load(open(pf, encoding="utf-8"))["items"]:
+            if not q.get("img"): continue
+            src = f"media/papers/{pp['id']}/{q['img']}"
+            if not os.path.exists(C("web", src)): continue
+            pid = "qf-" + hashlib.sha1(open(C("web", src), "rb").read()).hexdigest()[:10]
+            p = pics.get(pid)
+            if p is None:
+                p = pics[pid] = {"id": pid, "subject": subj, "stage": stage, "group": "1–3" if stage <= 3 else "4–6" if stage <= 6 else "7–9",
+                                 "unit": 0, "unitTitle": "Progress Check", "topic": f"Progress Check · Set {pp.get('set', 'A')} · Paper {pp.get('number', 1)}", "kind": "file",
+                                 "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": []}
+            p["usedBy"].append({"q": q["id"], "where": "Progress Check " + pp["id"]})
     out = sorted(pics.values(), key=lambda p: (p["unit"], p["topic"], p["id"]))
     json.dump({"course": course, "subject": subj, "stage": stage, "count": len(out), "uses": sum(len(p["usedBy"]) for p in out), "pictures": out},
               open(f"{OUT}/stage{course}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

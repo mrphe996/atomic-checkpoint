@@ -77,5 +77,6 @@ t('a key word may hold "=", and a pattern that does not compile is refused at im
   const ok = PC.parse(SRC.replace(/point: [^\n]*/, 'point: in equals out = in ?= ?out'));
   assert.equal(ok.items.find(q => q.type === 'explain').rubric[0].kw[0], 'in ?= ?out');
   assert.throws(() => PC.parse(SRC.replace(/point: [^\n]*/, 'point: broken = (open')), /bad pattern/);
+  assert.throws(() => PC.parse(SRC.replace(/point: [^\n]*/, 'point: 2 × 5 = 10 = \\b10\\b')), /second " = "/);
 });
 console.log(`${n} passed`);
