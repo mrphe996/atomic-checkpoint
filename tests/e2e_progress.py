@@ -57,6 +57,7 @@ with sync_playwright() as p:
         # leave the paper: the next sitting starts from the beginning
         pg.click('[data-pc="sci7-p1"]'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000)
         pg.fill('#pcp-sci7-p1-q2a input', 'spider'); pg.wait_for_timeout(300); pg.click('#pcQuit'); pg.click('.modal .btn.danger'); pg.wait_for_selector('#pcList', timeout=15000)
+        ok(pg.evaluate('location.hash') == '#pc-7', f'[{tag}] Q4 Leaving goes back to the paper\'s own stage list ({pg.evaluate("location.hash")})')
         ok(not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Sit again' in pg.inner_text('#pcList'), f'[{tag}] Q1 Leave the paper goes back to the list and the site opens again')
         pg.click('[data-pc="sci7-p1"]'); pg.wait_for_selector('#startTest'); ok(pg.query_selector('#draftNote') is None, f'[{tag}] Q2 After leaving, the paper starts again (not "already running")')
         pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); ok(pg.input_value('#pcp-sci7-p1-q2a input') == '' and '45:' in pg.inner_text('#examClock'), f'[{tag}] Q3 Answers are cleared and the full time is back')
