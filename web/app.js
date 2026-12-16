@@ -62,6 +62,7 @@
   // { t: { English text: translation }, p: [[English with {} for a number and {t} for a name or title, translation], …] }
   // shortcut: the page is translated after it is drawn, by exact text; lesson content (questions, notes, titles) and the staff pages stay English; move to keyed strings if a string is missed often
   const LANGS = { en: 'English', vi: 'Tiếng Việt', ar: 'العربية', hi: 'हिन्दी', zh: '中文' };
+  const FLAG_EMOJI = { en: '🇬🇧', vi: '🇻🇳', ar: '🇸🇦', hi: '🇮🇳', zh: '🇨🇳' };   // shortcut: Windows shows emoji flags as letters (GB, VN); draw SVG flags in a custom menu if that matters
   const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } return LANGS[l] ? l : 'en'; })();   // English unless the visitor picked another language (the browser language is not used)
   let DICT = null, PATS = [], trBusy = false; const TRC = new Map();
   const SKIP = '.qp, .opt, .opts, .why, .stepwhy, .notes, .reader, .tmsg, [data-notr], script, style, svg, textarea, input, code, .katex';
@@ -86,8 +87,8 @@
       new MutationObserver(() => { if (!trBusy) { trBusy = true; requestAnimationFrame(trDom); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] }); } catch (e) { DICT = null; }
   }
   const langPick = () => { const sel = el('select', { id: 'langPick', 'aria-label': 'Language', onchange: () => { try { localStorage.setItem('camday.lang', sel.value); } catch (e) { } location.reload(); } },
-    ...Object.entries(LANGS).map(([k, v]) => el('option', { value: k, lang: k }, v))); sel.value = LANG;
-    return el('label', { class: 'langpill', html: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>' }, sel); };
+    ...Object.entries(LANGS).map(([k, v]) => el('option', { value: k, lang: k }, `${FLAG_EMOJI[k]} ${v}`))); sel.value = LANG;
+    return el('label', { class: 'langpill' }, sel); };
   /* light / dark switch (new design only): the choice is remembered on this device */
   function modeBtn() {
     const T = window.AtomicTheme; if (!T || T.name !== 'oak') return '';
@@ -236,7 +237,6 @@
         fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), langPick(), dmcaBadge())),
       el('div', { class: 'fbase' },
-        el('p', { class: 'muted disclaimer' }, 'Camday courses and lesson videos are produced by Atomic Education and aligned to Cambridge curriculum frameworks (Primary Science 0097, Lower Secondary Science 0893, Primary Mathematics 0096, Lower Secondary Mathematics 0862). Checkpoint-format papers are written by Camday – they are not Cambridge papers. Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'),
         el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education', ...companyLine()))));
     app.append(...[demoBar, header, sub, wrap, foot].filter(Boolean));
     lastXp = null;
