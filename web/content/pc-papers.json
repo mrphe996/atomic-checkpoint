@@ -214,5 +214,29 @@
   "minutes": 45,
   "max": 50,
   "questions": 14
+ },
+ {
+  "id": "sci7-j-p1",
+  "subject": "Science",
+  "set": "J",
+  "level": "hard",
+  "stage": 7,
+  "number": 1,
+  "title": "Science · Stage 7 · Set J · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
+ },
+ {
+  "id": "sci7-j-p2",
+  "subject": "Science",
+  "set": "J",
+  "level": "hard",
+  "stage": 7,
+  "number": 2,
+  "title": "Science · Stage 7 · Set J · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
  }
 ]
