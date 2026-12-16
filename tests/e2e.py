@@ -64,7 +64,7 @@ with sync_playwright() as p:
     # ---------- 1. public pages ----------
     pg.goto(BASE); pg.wait_for_selector('#heroStart')
     t = txt(pg)
-    ok('Try the whole course' in t and 'No sign-up' in t and pg.query_selector('.lp-step') is not None and len(pg.query_selector_all('.lp-unit')) == 14 and 'not affiliated with or endorsed by Cambridge' in t, '1a Landing page: designed hero, 4-step demo boxes, 14 unit boxes, disclaimer')
+    ok('Try the whole course' in t and 'No sign-up' in t and pg.query_selector('.lp-step') is not None and len(pg.query_selector_all('.lp-unit')) == 14 and 'not affiliated with or endorsed by Cambridge' not in t, '1a Landing page: designed hero, 4-step demo boxes, 14 unit boxes, no footer disclaimer (removed 16 Dec)')
     ok("Learner's Book" not in t and "LET'S MAP" not in t and not re.search(r'\bp\.\s?\d', t), '1b No textbook names or page numbers on the landing page')
     ok('Compiled by' not in t and 'Written by the Camday teaching team' in t, '1b2 Footer credits the Camday teaching team only')
     pg.screenshot(path=f'{SHOTS}/01_landing.png')
