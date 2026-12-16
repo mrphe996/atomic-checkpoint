@@ -3188,7 +3188,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcpl{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:#E3F5FA;font:700 14px Lexend,sans-serif}
 .pcprompt{font-size:16px;font-weight:500;padding-top:3px}
 .pcmk{align-self:start;justify-self:end;padding:3px 9px;border-radius:99px;background:#FFF7CC;border:1.5px solid #222;font:700 13px Lexend,sans-serif;color:#222}
-.pcpbody input[type=text],.pcpbody textarea{border:1.5px solid #CACACA;border-radius:12px;font:500 16px Lexend,sans-serif}
+.pcpbody input[type=text],.pcpbody textarea{border:2px solid #575757;border-radius:12px;background:#fff;font:500 16px Lexend,sans-serif}
 .pcpbody input[type=text]:focus,.pcpbody textarea:focus{border-color:#222;outline:3px solid #FFE555;outline-offset:1px}
 .pcend{padding:16px 0}
 /* results */
