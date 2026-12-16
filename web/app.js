@@ -2489,7 +2489,7 @@
   // choose (or complete) a plan for the learner's stage: one subject, or every subject of the stage
   async function viewPlans() {
     const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; } const lv = Core.learnerStage(); const e = errBox();
-    const avail = Core.subjectKeys(lv).filter(k => !Core.stageLocked(k)), todo = avail.filter(k => !Core.enrolled(k));
+    const avail = Core.subjectKeys(lv).filter(k => !Core.stageLocked(k)), todo = isGuest() ? avail : avail.filter(k => !Core.enrolled(k));   // a guest "has" Science 7 only as the free try-out
     pageHero('YOUR PLAN', `Cambridge Stage ${lv}`, Core.myCourses().length ? 'Add another subject of your stage.' : 'Choose what you want to study in your stage.');
     if (!todo.length) { m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ You have every subject of Stage ${lv}`), el('a', { class: 'btn primary small', href: '#home' }, 'Go to my dashboard'))); return; }
     // one screen per step: ① plan → ② subjects → ③ payment method → ④ payment; the step is in the address (#plans-2 …) so Back works
@@ -2521,7 +2521,7 @@
         el('p', { class: 'muted' }, 'Tap one subject, two subjects, or the whole stage.'),
         el('div', { class: 'wizgrid' }, ...opts.map(([keys, ic, t, note]) => pickCard('wizsub', { 'data-pick': keys.join(' '), onclick: () => tap(keys) }, keys.length > 1 ? all : has(keys[0]), ic, t,
           planPrice(keys.length > 1 ? keys.length : 1, TERM()) + (BANK() ? ' + VAT' : ''), note))),
-        n ? el('div', { class: 'ordrow wiztotal', id: 'wizTotal' }, el('span', {}, el('b', {}, n === todo.length && n > 1 ? `Whole Stage ${lv}` : W.keys.map(SUBJ_NAME).join(' + '))), el('b', {}, planPrice(n, TERM()) + (BANK() ? ' + VAT' : ''))) : null,
+        n ? el('div', { class: 'ordrow wiztotal', id: 'wizTotal' }, el('span', {}, el('b', {}, n === todo.length && n > 1 ? `Whole Stage ${lv}` : W.keys.map(SUBJ_NAME).join(' + '))), el('b', {}, planPrice(n, TERM()) + (BANK() ? ' + VAT' : ''))) : '',   // native append writes null as text
         nav(!!W.keys, () => to(3)));
     } else if (step === 3) {
       const usd = TERM() === '12m' ? money(Math.round(priceNum(priceFor(W.keys.length)) * termMul('12m')), PRICE) : priceFor(W.keys.length);
@@ -2538,7 +2538,7 @@
       const btn = el('button', { class: 'btn gold big', type: 'button', id: 'wizPay', onclick: async () => { e.textContent = ''; btn.disabled = true; btn.classList.add('busy');
         try { await Core.buy(W.keys, `${price} · ${TERM_NAME[TERM()]}`, TERM()); await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); UI.wiz = null; confetti(); toast(`You are enrolled in Stage ${lv}.`); go('home'); }
         catch (x) { btn.disabled = false; btn.classList.remove('busy'); e.textContent = buyErr(x); } } }, TESTPAY ? `Pay ${price} (test)` : `Pay ${price}`);
-      sec.append(el('h2', {}, 'Payment'), planSummary(W.keys, TERM()), CARD ? el('p', { class: 'muted', id: 'cardNote' }, 'You pay on the secure page of Dodo Payments, then come back here. Your course opens as soon as the payment goes through.') : null, TESTPAY ? el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.') : null, e, btn, nav(false, null));
+      sec.append(el('h2', {}, 'Payment'), planSummary(W.keys, TERM()), CARD ? el('p', { class: 'muted', id: 'cardNote' }, 'You pay on the secure page of Dodo Payments, then come back here. Your course opens as soon as the payment goes through.') :'', TESTPAY ? el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'No money is taken on the test server.') :'', e, btn, nav(false, null));
     }
   }
   // VietQR bank transfer: the QR carries the amount and a transfer note naming the learner and courses; "I have paid" files a billing report, and an admin enrols the learner (Admin › Learners)
