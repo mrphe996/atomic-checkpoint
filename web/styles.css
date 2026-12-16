@@ -3123,3 +3123,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ptel.mini{display:inline-block;width:14px;min-height:14px;vertical-align:middle}
 .ptkey{font-size:12px;color:#555;margin:8px 0 0}
 @media (max-width:640px){.pcdrawer{top:auto;height:70vh;right:8px;left:8px;width:auto}}
+.pchist{display:flex;flex-direction:column;gap:6px}
+.pchrow{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr auto;gap:10px;align-items:center;padding:8px 10px;border:1.5px solid #E4E4E4;border-radius:12px}
+.pchrow.h{border:0;padding:0 10px;font-size:12px;font-weight:600;color:#666}
+@media (max-width:640px){.pchrow{grid-template-columns:1fr auto}.pchrow.h{display:none}.pchrow span:nth-child(2),.pchrow span:nth-child(4){font-size:12px;color:#666}}

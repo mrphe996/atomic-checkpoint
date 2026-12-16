@@ -1,5 +1,5 @@
 // Edge Function `paper`: Progress Check papers (public.pc_papers), sat in the exam room and marked here, so keys never reach the browser.
-// POST { action, ... }: list {stage} · get {id, learnerId} · start {id, learnerId} · submit {id, learnerId, answers, clientKey, meta} · mine {learnerId} · result {id, learnerId}
+// POST { action, ... }: list {stage} · get {id, learnerId} · start {id, learnerId} · quit {id, learnerId} · submit {id, learnerId, answers, clientKey, meta} · mine {learnerId} · result {id, learnerId, n?}
 // Deploy: index.ts + grade-core.js + paper-core.js (copies of shared/), verify_jwt off (the user is checked here).
 import './grade-core.js';
 import './paper-core.js';
@@ -70,8 +70,12 @@ Deno.serve(async (req) => {
       if (at) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
       return out(201, { attempt: summary(saved[0]), result: r });
     }
-    if (b.action === 'result') {
-      const a = await db(`attempts?learner_id=eq.${L.id}&unit=eq.${unit}&order=n.desc&limit=1`); if (!a || !a[0]) return out(404, { error: 'no_attempt' });
+    if (b.action === 'quit') {   // the learner left the paper: the next sitting starts again from the beginning
+      await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' }); return out(200, { ok: true });
+    }
+    if (b.action === 'result') {   // the latest attempt, or attempt n
+      const nth = Number.isInteger(b.n) && b.n > 0 ? `&n=eq.${b.n}` : '';
+      const a = await db(`attempts?learner_id=eq.${L.id}&unit=eq.${unit}${nth}&order=n.desc&limit=1`); if (!a || !a[0]) return out(404, { error: 'no_attempt' });
       return out(200, { attempt: summary(a[0]), answers: a[0].answers, result: PC.mark(P, a[0].answers), paper: PC.publicPaper(P) });
     }
     return out(400, { error: 'action' });

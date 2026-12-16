@@ -3124,6 +3124,10 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ptel.mini{display:inline-block;width:14px;min-height:14px;vertical-align:middle}
 .ptkey{font-size:12px;color:var(--t-555555,#555555);margin:8px 0 0}
 @media (max-width:640px){.pcdrawer{top:auto;height:70vh;right:8px;left:8px;width:auto}}
+.pchist{display:flex;flex-direction:column;gap:6px}
+.pchrow{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr auto;gap:10px;align-items:center;padding:8px 10px;border:1.5px solid var(--l-E4E4E4,#E4E4E4);border-radius:6px}
+.pchrow.h{border:0;padding:0 10px;font-size:12px;font-weight:600;color:var(--t-666666,#666666)}
+@media (max-width:640px){.pchrow{grid-template-columns:1fr auto}.pchrow.h{display:none}.pchrow span:nth-child(2),.pchrow span:nth-child(4){font-size:12px;color:var(--t-666666,#666666)}}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
