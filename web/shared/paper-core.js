@@ -6,15 +6,14 @@
      paper: sci7-p1            first lines: paper fields (paper, subject, stage, number, title, minutes, note)
      === 3                     a question; the lines under it are its lead-in, `img: file.svg | caption` a picture
      --- a [2] cloze PHY        a part: letter, marks, type, strand; prompt lines follow
-     key: value                part fields: img, text, gap, accept, point, need, model, answer, unit, tol, pair, reason, lines
-     - option *                options of mcq / multi; ` *` marks a right one
-   Types: mcq, multi, short, cloze, num, explain, match. A line starting with two spaces continues the field above. */
+     key: value                part fields: img, text, gap, accept, point, need, model, answer, reason, lines
+   Types: short, cloze, explain (every answer is written, as on the printed paper). A line starting with two spaces continues the field above. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.PaperCore = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
-  const TYPES = ['mcq', 'multi', 'short', 'cloze', 'num', 'explain', 'match'];
-  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'unit', 'tol', 'pair', 'reason', 'lines', 'strict'];
+  const TYPES = ['short', 'cloze', 'explain'];   // Progress Check answers are all written: no choices, no drop-downs
+  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict'];
   const HEAD_KEYS = ['paper', 'subject', 'stage', 'number', 'title', 'minutes', 'note'];
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
@@ -28,12 +27,11 @@
       let m;
       if ((m = line.match(/^===\s*(\d+)\s*$/))) { q = { n: Number(m[1]), lead: [], img: null, parts: [] }; qs.push(q); p = null; last = q.lead; return; }
       if ((m = line.match(/^---\s*([a-z])\s*\[(\d+)\]\s*([a-z]+)(?:\s+([A-Z]{2,4}))?\s*$/))) {
-        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `unknown type "${m[3]}"`);
-        p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {}, options: [] }; q.parts.push(p); last = p.prompt; return;
+        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use short, cloze or explain (answers are written, no choices)`);
+        p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {} }; q.parts.push(p); last = p.prompt; return;
       }
       if (!q) { if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && HEAD_KEYS.includes(m[1])) { head[m[1]] = m[2]; last = null; return; } err(n, 'expected a paper field'); }
       if (!p) { if ((m = line.match(/^img:\s*(.+)$/))) { q.img = m[1]; last = null; return; } q.lead.push(line.trim()); last = q.lead; return; }
-      if ((m = line.match(/^- (.+?)(\s\*)?$/))) { p.options.push({ t: m[1].trim(), ok: !!m[2] }); last = null; return; }
       if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && PART_KEYS.includes(m[1])) { const arr = (p.f[m[1]] = p.f[m[1]] || []); arr.push(m[2]); last = { push: t => { arr[arr.length - 1] += ' ' + t; } }; return; }
       p.prompt.push(line.trim()); last = p.prompt;
     });
@@ -52,20 +50,14 @@
     if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model');
     const bad = m => { throw new Error(`${o.id}: ${m}`); };
     switch (x.type) {
-      case 'mcq': case 'multi': o.options = x.options; o.fixed = true;
-        if (x.options.length < 2 || !x.options.some(y => y.ok)) bad('needs options and a right one ( * )');
-        if (x.type === 'mcq' && x.options.filter(y => y.ok).length !== 1) bad('mcq needs exactly one right option'); break;
       case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines')); if (one('strict')) o.strict = true; break;
       case 'cloze': o.text = one('text') || bad('needs text: with {1}, {2}…'); o.blanks = (f.gap || []).map(alts);
         if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
-      case 'num': o.answer = Number(one('answer')); if (!isFinite(o.answer)) bad('needs answer: <number>'); o.unit = one('unit') || ''; if (!o.unit) o.bare = true;
-        o.units = o.unit ? [o.unit] : []; o.tol = Number(one('tol')) || 0; break;
       case 'explain': o.rubric = (f.point || []).map(s => { const [pt, kw] = s.split(/\s*=\s*/); return { pt, kw: alts(kw || pt) }; });
         if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
         if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
-      case 'match': o.pairs = (f.pair || []).map(s => { const [l, r] = s.split(/\s*=\s*/); return { l, r }; }); if (o.pairs.length < 2) bad('needs pair: lines'); break;
     }
-    if (one('answer') && x.type !== 'num') o.model = o.model || one('answer');
+    if (one('answer')) o.model = o.model || one('answer');
     return o;
   }
 

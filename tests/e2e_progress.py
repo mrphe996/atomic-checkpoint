@@ -21,9 +21,10 @@ with sync_playwright() as p:
         ok(pg.locator('.pcq').count() == 10 and pg.locator('.pcpart').count() == 32, f'[{tag}] P3 One sheet: 10 questions, 32 parts')
         ok(pg.inner_text('#pcp-sci7-p1-q1a .pcmk') == '[3]' and pg.inner_text('#pcq1 .pcqn') == '1' and '(a)' in pg.inner_text('#pcp-sci7-p1-q1a'), f'[{tag}] P4 Question number, part letter and [marks] as on the printed paper')
         ok(pg.locator('#pcq6 table.pctable tr').count() == 5 and pg.locator('#pcq1 .pcfig img').count() == 1, f'[{tag}] P5 Tables and diagrams in the lead-in')
+        ok(pg.locator('#pcSheet select, #pcSheet .opt, #pcSheet button.chip').count() == 0, f'[{tag}] P5b Every answer is written: no drop-downs, no A/B/C/D choices')
         ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f'[{tag}] P6 No sideways scrolling')
         # answer: 1b right (cell membrane, first option), 2a spider, 3b friction, 9c a slip in "gravity", 6d a short two-point answer
-        pg.locator('#pcp-sci7-p1-q1b .opt').first.click()
+        pg.fill('#pcp-sci7-p1-q1b input', 'cell membrane')
         pg.fill('#pcp-sci7-p1-q2a input', 'spider'); pg.fill('#pcp-sci7-p1-q3b input', 'friction'); pg.fill('#pcp-sci7-p1-q9c input', 'gravty')
         pg.fill('#pcp-sci7-p1-q6d textarea', 'neutralisation, the acid is cancelled'); pg.wait_for_timeout(400)
         ok('5 of 32' in pg.inner_text('.exprog'), f'[{tag}] P7 Progress counts answered parts')

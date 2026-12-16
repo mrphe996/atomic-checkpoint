@@ -14,10 +14,9 @@ Look at the table.
 | a | b |
 | 1 | 2 |
 img: x.svg | a picture
---- a [1] mcq BIO
+--- a [1] short BIO
 Which one?
-- right *
-- wrong
+accept: right
 --- b [2] cloze PHY
 Fill the gaps.
 text: Energy is {1} and {2}.
@@ -32,10 +31,11 @@ need: 2
 --- b [1] short CHE
 Name it.
 accept: filtrate | /filtrat/
---- c [2] num TWS
-Mean?
-answer: 100
-unit: cm
+--- c [2] explain TWS
+Mean? Show your working.
+point: divides by 3 = ÷ ?3 | / ?3
+point: 100 = \\b100\\b
+need: 2
 `;
 const P = PC.parse(SRC);
 t('reads the paper fields and parts', () => {
@@ -45,21 +45,21 @@ t('reads the paper fields and parts', () => {
 });
 t('the public paper has no answers', () => {
   const s = JSON.stringify(PC.publicPaper(P));
-  for (const secret of ['"ok"', 'kinetic', 'filtrat', 'rubric', '"answer"', 'evaporat']) assert.ok(!s.includes(secret), secret);
+  for (const secret of ['accept', 'kinetic', 'filtrat', 'rubric', 'right', 'evaporat']) assert.ok(!s.includes(secret), secret);
   assert.ok(s.includes('"qn":1') && s.includes('{1}'));
 });
 t('all right = full marks', () => {
-  const r = PC.mark(P, { 'test-p1-q1a': 0, 'test-p1-q1b': ['kinetc', 'stored'], 'test-p1-q2a': 'it gets warm and particles escape', 'test-p1-q2b': 'Filtrate', 'test-p1-q2c': { v: '100', u: 'cm' } });
+  const r = PC.mark(P, { 'test-p1-q1a': 'right', 'test-p1-q1b': ['kinetc', 'stored'], 'test-p1-q2a': 'it gets warm and particles escape', 'test-p1-q2b': 'Filtrate', 'test-p1-q2c': '300 ÷ 3 = 100 cm' });
   assert.equal(r.score, 8); assert.equal(r.pct, 100); assert.deepEqual(r.byQ[2], { got: 5, max: 5 });
 });
 t('a short exam answer still scores its points (no 6-word rule)', () => {
   const r = PC.mark(P, { 'test-p1-q2a': 'heat' }); assert.equal(r.per['test-p1-q2a'].pts, 1);
 });
 t('blank or wrong = 0, and the mark scheme comes back', () => {
-  const r = PC.mark(P, { 'test-p1-q1a': 1 }); assert.equal(r.score, 0); assert.equal(r.scheme['test-p1-q1a'].answer, 'right'); assert.match(r.scheme['test-p1-q2a'].answer, /heat/);
+  const r = PC.mark(P, { 'test-p1-q1a': 'wrong' }); assert.equal(r.score, 0); assert.equal(r.scheme['test-p1-q1a'].answer, 'right'); assert.match(r.scheme['test-p1-q2a'].answer, /heat/);
 });
 t('mistakes in a paper file are reported with the line', () => {
-  assert.throws(() => PC.parse('paper: x-1\n=== 1\n--- a [1] mcq\nQ\n- a\n- b'), /right one/);
+  assert.throws(() => PC.parse('paper: x-1\n=== 1\n--- a [1] mcq\nQ\n- a\n- b *'), /answers are written/);
   assert.throws(() => PC.parse('paper: x-1\n=== 1\n--- a [1] cloze\ntext: {1} {2}\ngap: a'), /gap/);
   assert.throws(() => PC.parse('paper: x-1\n--- a [1] mcq'), /line 2/);
 });
