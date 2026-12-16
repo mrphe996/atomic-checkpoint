@@ -69,17 +69,32 @@
   },
   "redirects": [
     {
-      "source": "/science/:path*",
+      "source": "/science",
       "destination": "/#courses-science",
       "permanent": true
     },
     {
-      "source": "/maths/:path*",
+      "source": "/science/(.*)",
+      "destination": "/#courses-science",
+      "permanent": true
+    },
+    {
+      "source": "/maths",
       "destination": "/#courses-maths",
       "permanent": true
     },
     {
-      "source": "/english/:path*",
+      "source": "/maths/(.*)",
+      "destination": "/#courses-maths",
+      "permanent": true
+    },
+    {
+      "source": "/english",
+      "destination": "/#courses-esl",
+      "permanent": true
+    },
+    {
+      "source": "/english/(.*)",
       "destination": "/#courses-esl",
       "permanent": true
     }
