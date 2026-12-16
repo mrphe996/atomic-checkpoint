@@ -3128,19 +3128,19 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (max-width:640px){.pchrow{grid-template-columns:1fr auto}.pchrow.h{display:none}.pchrow span:nth-child(2),.pchrow span:nth-child(4){font-size:12px;color:#666}}
 /* the exam dock: fixed, always in reach */
 .pcdock{position:fixed;right:24px;bottom:24px;z-index:61;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.pcfab{position:relative;display:flex;align-items:center;gap:6px;height:52px;padding:0 20px 0 10px;border:2px solid #222;border-radius:28px;background:#fff;box-shadow:0 5px 0 #222;font:700 16px Lexend,sans-serif;color:#222;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.pcfab .pcdi{width:32px;height:32px}
+.pcfab{position:relative;display:flex;align-items:center;gap:8px;height:54px;padding:0 24px 0 18px;border:2px solid #222;border-radius:28px;background:#FFE555;box-shadow:0 5px 0 #222;font:700 16px Lexend,sans-serif;color:#222;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pcfab .pcdi{width:24px;height:24px}
 .pcfab:hover{transform:translateY(-2px);box-shadow:0 7px 0 #222}.pcfab:active{transform:translateY(3px);box-shadow:0 2px 0 #222}
 .pcfab:focus-visible{outline:3px solid #222;outline-offset:3px}
-.pcdock.open .pcfab{background:#222;color:#fff}
+
 .pcfab em,.pcdbtn em{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#F08A4B;color:#fff;font:700 12px/22px Lexend,sans-serif;font-style:normal;text-align:center}
 .pcfab em{position:absolute;top:-9px;right:-6px;border:2px solid #fff}
-.pcmenu{display:none;width:288px;padding:10px;background:#fff;border:2px solid #222;border-radius:22px;box-shadow:0 6px 0 #222;transform-origin:bottom right}
+.pcmenu{display:none;width:250px;padding:8px;background:#fff;border:2px solid #222;border-radius:22px;box-shadow:0 6px 0 #222;transform-origin:bottom right}
 .pcdock.open .pcmenu{display:grid;gap:4px;animation:pcpop .18s ease-out}
 @keyframes pcpop{from{opacity:0;transform:translateY(8px) scale(.97)}}
-.pcdbtn{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:14px;background:none;font:600 15px/1.2 Lexend,sans-serif;color:#222;text-align:left;cursor:pointer}
+.pcdbtn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;font:600 15px/1.2 Lexend,sans-serif;color:#222;text-align:left;cursor:pointer}
 .pcdl{display:flex;flex-direction:column;flex:1}.pcdl small{font-size:12px;font-weight:400;color:#555;margin-top:2px}
-.pcdi{display:flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px}
+.pcdi{display:flex;flex:none;align-items:center;justify-content:center;width:26px;height:26px}
 .pcdi svg{width:22px;height:22px}
 .pcdbtn:hover,.pcdbtn:focus-visible{background:#F4F4F4}
 .pcdbtn.on{background:#F4F4F4}.pcdbtn.on .pcdl small{color:#287C34;font-weight:600}
