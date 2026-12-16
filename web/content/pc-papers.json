@@ -48,6 +48,30 @@
   "questions": 10
  },
  {
+  "id": "sci7-c-p1",
+  "subject": "Science",
+  "set": "C",
+  "level": "normal",
+  "stage": 7,
+  "number": 1,
+  "title": "Science · Stage 7 · Set C · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 10
+ },
+ {
+  "id": "sci7-c-p2",
+  "subject": "Science",
+  "set": "C",
+  "level": "normal",
+  "stage": 7,
+  "number": 2,
+  "title": "Science · Stage 7 · Set C · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 10
+ },
+ {
   "id": "sci7-f-p1",
   "subject": "Science",
   "set": "F",
@@ -91,6 +115,30 @@
   "stage": 7,
   "number": 2,
   "title": "Science · Stage 7 · Set G · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 10
+ },
+ {
+  "id": "sci7-h-p1",
+  "subject": "Science",
+  "set": "H",
+  "level": "hard",
+  "stage": 7,
+  "number": 1,
+  "title": "Science · Stage 7 · Set H · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 10
+ },
+ {
+  "id": "sci7-h-p2",
+  "subject": "Science",
+  "set": "H",
+  "level": "hard",
+  "stage": 7,
+  "number": 2,
+  "title": "Science · Stage 7 · Set H · Paper 2",
   "minutes": 45,
   "max": 50,
   "questions": 10
