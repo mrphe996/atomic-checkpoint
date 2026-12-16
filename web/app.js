@@ -3120,6 +3120,19 @@
       sheet.append(qe); });
     return sheet;
   }
+  // exam-room tools: words to learn, questions to come back to (kept with the learner, like the games), and a Periodic Table
+  const pcNotesKey = () => 'atomic.pcnotes.' + (st ? st.id : '');
+  function pcNotes() { let n = (Core.S.states || {}).pcnotes; if (!n) { try { n = JSON.parse(localStorage.getItem(pcNotesKey()) || 'null'); } catch (e) { } } n = n || {}; n.words = n.words || []; n.qs = n.qs || {}; return n; }
+  function pcNotesSave(n) { try { localStorage.setItem(pcNotesKey(), JSON.stringify(n)); } catch (e) { } if (st && !isGuest()) { Core.S.states = Core.S.states || {}; Core.S.states.pcnotes = n; Backend.saveProgress(st.id, 'pcnotes', n).catch(() => { }); } }
+  const PT_ROWS = ['H,,,,,,,,,,,,,,,,,He', 'Li,Be,,,,,,,,,,,B,C,N,O,F,Ne', 'Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar', 'K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr', 'Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe'].map(r => r.split(','));
+  const PT_NAMES = 'Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon'.split(' ');
+  const PT_NONMETAL = 'H,He,B,C,N,O,F,Ne,Si,P,S,Cl,Ar,As,Se,Br,Kr,Te,I,Xe'.split(',');
+  function periodicTable() {
+    let z = 0; const grid = el('div', { class: 'ptgrid', role: 'table', 'aria-label': 'Periodic Table, elements 1 to 54' });
+    PT_ROWS.forEach(row => row.forEach(sym => { if (!sym) { grid.append(el('span', { class: 'ptgap', 'aria-hidden': 'true' })); return; } z++;
+      grid.append(el('span', { class: 'ptel' + (PT_NONMETAL.includes(sym) ? ' nm' : ''), role: 'cell', title: `${PT_NAMES[z - 1]} (${z})` }, el('small', {}, String(z)), el('b', {}, sym), el('i', {}, PT_NAMES[z - 1]))); }));
+    return el('div', { class: 'ptwrap' }, grid, el('p', { class: 'ptkey' }, el('span', { class: 'ptel mini' }), ' metal ', el('span', { class: 'ptel mini nm' }), ' non-metal · elements 1–54 (atomic number, symbol, name)'));
+  }
   async function viewPcExam(id) {
     const m = $main(); if (isGuest()) { m.append(guestWall('Sign up free to sit a Progress Check paper')); return; }
     let P; try { P = (await Backend.paper('get', { id, learnerId: st.id })).paper; } catch (x) { m.append(el('section', { class: 'card' }, el('h2', {}, 'This paper is not open for you'), el('p', {}, x && x.code === 'not_enrolled' ? 'Progress Check papers are part of the course for this stage.' : errText(x)), el('a', { class: 'btn small', href: '#pc' }, '← Progress Check'))); return; }
@@ -3142,13 +3155,38 @@
     const answered = q => { const r = draft.answers[q.id]; return r != null && r !== '' && !(Array.isArray(r) && !r.some(x => x != null && String(x).trim() !== '')) && !(r && typeof r === 'object' && !Array.isArray(r) && 'v' in r && !String(r.v).trim()); };
     const prog = el('div', { class: 'exprog', role: 'progressbar', 'aria-label': 'Parts answered', 'aria-valuemin': '0', 'aria-valuemax': String(P.items.length) }, el('i'), el('span'));
     const drawProg = () => { const n = P.items.filter(answered).length; prog.firstChild.style.width = (n / P.items.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${P.items.length} parts answered`; prog.setAttribute('aria-valuenow', String(n)); };
+    const N = pcNotes(), drawer = el('aside', { class: 'pcdrawer', id: 'pcDrawer', hidden: true, 'aria-live': 'polite' });
+    const tools = el('div', { class: 'pctools', id: 'pcTools' });
+    const openDrawer = (title, body) => { drawer.innerHTML = ''; drawer.append(el('div', { class: 'pcdhead' }, el('b', {}, title), el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Close', onclick: () => { drawer.hidden = true; } }, 'Close')), body); drawer.hidden = false; };
+    const wordsList = () => { const mine = N.words.filter(w => w.paper === id); return mine.length ? el('ul', { class: 'pcwords' }, ...mine.map(w => el('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null,
+      el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Remove ' + w.w, onclick: () => { N.words.splice(N.words.indexOf(w), 1); pcNotesSave(N); drawTools(); showWords(); } }, 'Remove')))) : el('p', { class: 'muted' }, 'No words yet. Select a word in the paper and press "Save word", or type it here.'); };
+    const addWord = (w, ctx) => { w = String(w || '').trim().replace(/^[^\w]+|[^\w]+$/g, '').slice(0, 40); if (!w || N.words.some(x => x.paper === id && x.w.toLowerCase() === w.toLowerCase())) return false;
+      N.words.push({ w, ctx: String(ctx || '').trim().slice(0, 160), paper: id, at: Date.now() }); pcNotesSave(N); drawTools(); return true; };
+    const showWords = () => { const inp = el('input', { type: 'text', id: 'pcWordIn', placeholder: 'Type a word to learn', maxlength: '40' });
+      openDrawer('My words', el('div', {}, el('form', { class: 'pcwordadd', onsubmit: ev => { ev.preventDefault(); if (addWord(inp.value)) { inp.value = ''; showWords(); } } }, inp, el('button', { class: 'btn small primary', type: 'submit' }, 'Save')), wordsList())); };
+    const savedN = () => Object.values(N.qs).filter(x => x.paper === id).length;
+    const drawTools = () => { tools.innerHTML = '';
+      if (P.subject === 'Science') tools.append(el('button', { class: 'btn small', type: 'button', id: 'pcPeriodic', onclick: () => openDrawer('Periodic Table', periodicTable()) }, 'Periodic Table'));
+      tools.append(el('button', { class: 'btn small', type: 'button', id: 'pcWords', onclick: showWords }, `My words (${N.words.filter(w => w.paper === id).length})`),
+        el('span', { class: 'muted', id: 'pcSavedN' }, `${savedN()} question${savedN() === 1 ? '' : 's'} saved for later`)); };
+    drawTools();
     const sheet = pcSheet(P, (q, host) => { QE.renderBody(q, host, { seed: st.id + 'P' + id, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); save(); saved.textContent = 'Saved ' + new Date().toLocaleTimeString(); drawProg(); } });
-      host.querySelectorAll('textarea').forEach(x => { x.placeholder = 'Write your answer here'; }); });
+      host.querySelectorAll('textarea').forEach(x => { x.placeholder = 'Write your answer here'; });
+      const on = () => !!N.qs[q.id], b = el('button', { class: 'pcsave' + (on() ? ' on' : ''), type: 'button', 'data-save': q.id, 'aria-pressed': String(on()) });
+      const draw = () => { b.className = 'pcsave' + (on() ? ' on' : ''); b.setAttribute('aria-pressed', String(on())); b.textContent = on() ? '★ Saved for later' : '☆ Save for later'; }; draw();
+      b.onclick = () => { if (on()) delete N.qs[q.id]; else N.qs[q.id] = { paper: id, at: Date.now() }; pcNotesSave(N); draw(); drawTools(); }; host.append(b); });
+    // select a word in the paper → "Save word"
+    const pick = el('button', { class: 'btn small primary pcpick', id: 'pcPick', type: 'button', hidden: true }, 'Save word');
+    const onSel = () => setTimeout(() => { const sel = window.getSelection(), w = sel ? String(sel).trim() : '';
+      if (!w || w.length > 40 || /\s{2,}|\n/.test(w) || (sel.anchorNode && sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest('input,textarea'))) { pick.hidden = true; return; }
+      const r = sel.getRangeAt(0).getBoundingClientRect(); pick.style.left = Math.max(8, r.left + window.scrollX) + 'px'; pick.style.top = (r.bottom + window.scrollY + 6) + 'px'; pick.hidden = false;
+      pick.onclick = () => { const ctx = sel.anchorNode && sel.anchorNode.parentElement ? sel.anchorNode.parentElement.textContent : ''; if (addWord(w, ctx)) toast(`“${w}” saved to My words`); pick.hidden = true; sel.removeAllRanges(); }; }, 0);
+    sheet.addEventListener('mouseup', onSel); sheet.addEventListener('touchend', () => setTimeout(onSel, 350));   // phones: the selection settles after the long press
     async function send(reason) {
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); guardOff(); await Backend.paper('submit', { id, learnerId: st.id, answers: draft.answers, clientKey: draft.key, meta: { leaves: draft.leaves || 0, auto: reason !== 'student', reason } });
+      try { clearInterval(timer); guardOff(); pick.remove(); await Backend.paper('submit', { id, learnerId: st.id, answers: draft.answers, clientKey: draft.key, meta: { leaves: draft.leaves || 0, auto: reason !== 'student', reason } });
         try { localStorage.removeItem(fdKey(dk)); } catch (e) { } UI.testOn = false; UI.examKey = null; wait(); go('pcr-' + id); }
       catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
@@ -3160,7 +3198,7 @@
     const tick = () => { const left = draft.deadline - Date.now(); clock.textContent = '⏱ ' + mmss(left) + ' left'; clock.classList.toggle('warn', left < 5 * 60000); clock.classList.toggle('crit', left < 60000);
       if (left < 5 * 60000 && !warned) { warned = true; toast('5 minutes left – check your answers.'); } if (left <= 0 && !done) { done = true; clearInterval(timer); finish(true); } };
     clearInterval(timer); timer = setInterval(tick, 1000); tick(); drawProg();
-    m.append(prog, sheet, el('div', { class: 'pcend' }, el('p', { class: 'muted' }, 'End of paper. ', saved), el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in')));
+    document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); m.append(prog, tools, drawer, sheet, el('div', { class: 'pcend' }, el('p', { class: 'muted' }, 'End of paper. ', saved), el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in')));
   }
   // what the learner wrote, as text, for the mark scheme page
   function pcSaid(q, r) {
@@ -3175,7 +3213,7 @@
     }
   }
   async function viewPcResult(id) {
-    const m = $main(); let R; try { R = await Backend.paper('result', { id, learnerId: st.id }); } catch (x) { return go('pcx-' + id); }
+    document.querySelectorAll('.pcpick').forEach(x => x.remove()); const m = $main(); let R; try { R = await Backend.paper('result', { id, learnerId: st.id }); } catch (x) { return go('pcx-' + id); }
     const P = R.paper, res = R.result, a = R.attempt;
     m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: '#pc' }, 'Progress Check'), ` › ${P.title}`));
     m.append(el('section', { class: 'card', id: 'pcResult' }, el('div', { class: 'resultbig' }, ring(res.pct, res.pct >= 50), el('div', {}, el('span', { class: 'eyebrow' }, `PROGRESS CHECK · ${P.title.toUpperCase()}`),
@@ -3184,9 +3222,15 @@
       el('div', { class: 'weak' }, ...Object.entries(res.byObj).map(([o, b]) => { const pct = b.max ? b.got / b.max * 100 : 0;
         return el('div', { class: 'wk' }, el('b', {}, PC_AREA[o] || o), el('div', { class: 'pbar' + (pct < 50 ? ' red' : '') }, el('i', { style: `width:${Math.max(2, pct)}%` })), el('small', { class: 'muted' }, `${+b.got.toFixed(2)}/${b.max} marks`)); })),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit this paper again'), el('a', { class: 'btn small', href: '#pc' }, 'All papers'))));
+    const N = pcNotes(), savedQs = P.items.filter(q => N.qs[q.id]), words = N.words.filter(w => w.paper === id);
+    if (savedQs.length || words.length) m.append(el('section', { class: 'card', id: 'pcNotes' },
+      savedQs.length ? el('div', {}, el('h2', { style: 'margin:0 0 6px' }, 'Questions you saved for later'), el('div', { class: 'btnrow', style: 'flex-wrap:wrap' }, ...savedQs.map(q => { const p = res.per[q.id] || {};
+        return el('a', { class: 'chip', href: '#pcr-' + id, onclick: ev => { ev.preventDefault(); const t = document.getElementById('pcp-' + q.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, `Question ${q.qn}${q.part ? '(' + q.part + ')' : ''} · ${+(p.pts || 0).toFixed(1)}/${q.pts}`); }))) : null,
+      words.length ? el('div', {}, el('h2', { style: 'margin:12px 0 6px' }, 'My words from this paper'), el('ul', { class: 'pcwords' }, ...words.map(w => el('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null)))) : null));
     m.append(el('h2', { style: 'margin:18px 0 8px' }, 'Your paper with the mark scheme'), pcSheet(P, (q, host) => { const p = res.per[q.id] || { pts: 0, max: q.pts }, s = res.scheme[q.id] || {}, full = p.pts >= p.max, none = !p.pts;
       host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), el('p', {}, pcSaid(q, R.answers[q.id]))),
         el('b', { class: 'pcgot' }, `${+(p.pts || 0).toFixed(2)}/${p.max}`)),
+        N.qs[q.id] ? el('span', { class: 'pcsave on' }, '★ Saved for later') : '',
         el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || ''), s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null)); }));
   }
 
