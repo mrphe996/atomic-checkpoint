@@ -1,0 +1,80 @@
+/* Camday — Progress Check papers (browser, Node and the `paper` edge function).
+   A paper is written once as text in the Atomic Paper Format and read by parse(); the result is a list of parts
+   in the shapes grade-core already marks, plus the paper layout (question number, part letter, lead-in, picture).
+
+   Atomic Paper Format
+     paper: sci7-p1            first lines: paper fields (paper, subject, stage, number, title, minutes, note)
+     === 3                     a question; the lines under it are its lead-in, `img: file.svg | caption` a picture
+     --- a [2] cloze PHY        a part: letter, marks, type, strand; prompt lines follow
+     key: value                part fields: img, text, gap, accept, point, need, model, answer, reason, lines
+   Types: short, cloze, explain (every answer is written, as on the printed paper). A line starting with two spaces continues the field above. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
+  else root.PaperCore = factory(root.GradeCore);
+})(typeof self !== 'undefined' ? self : this, function (G) {
+  const TYPES = ['short', 'cloze', 'explain'];   // Progress Check answers are all written: no choices, no drop-downs
+  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict'];
+  const HEAD_KEYS = ['paper', 'subject', 'stage', 'number', 'title', 'minutes', 'note'];
+  const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
+
+  function parse(src) {
+    const head = {}, qs = []; let q = null, p = null, last = null;
+    const err = (n, m) => { throw new Error(`line ${n}: ${m}`); };
+    String(src).replace(/\r/g, '').split('\n').forEach((raw, i) => {
+      const n = i + 1, line = raw.replace(/\s+$/, '');
+      if (!line.trim() || line.trim().startsWith('#')) return;
+      if (/^  \S/.test(raw) && last) { last.push(line.trim()); return; }   // continues the field above
+      let m;
+      if ((m = line.match(/^===\s*(\d+)\s*$/))) { q = { n: Number(m[1]), lead: [], img: null, parts: [] }; qs.push(q); p = null; last = q.lead; return; }
+      if ((m = line.match(/^---\s*([a-z])\s*\[(\d+)\]\s*([a-z]+)(?:\s+([A-Z]{2,4}))?\s*$/))) {
+        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use short, cloze or explain (answers are written, no choices)`);
+        p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {} }; q.parts.push(p); last = p.prompt; return;
+      }
+      if (!q) { if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && HEAD_KEYS.includes(m[1])) { head[m[1]] = m[2]; last = null; return; } err(n, 'expected a paper field'); }
+      if (!p) { if ((m = line.match(/^img:\s*(.+)$/))) { q.img = m[1]; last = null; return; } q.lead.push(line.trim()); last = q.lead; return; }
+      if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && PART_KEYS.includes(m[1])) { const arr = (p.f[m[1]] = p.f[m[1]] || []); arr.push(m[2]); last = { push: t => { arr[arr.length - 1] += ' ' + t; } }; return; }
+      p.prompt.push(line.trim()); last = p.prompt;
+    });
+    const id = head.paper; if (!/^[a-z0-9-]{3,40}$/.test(id || '')) throw new Error('paper: needs an id like sci7-p1');
+    const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k))));
+    const max = items.reduce((a, x) => a + x.pts, 0);
+    return { id, subject: head.subject || 'Science', stage: Number(head.stage) || 0, number: Number(head.number) || 1, title: head.title || id,
+      minutes: Number(head.minutes) || 45, note: head.note || '', max, items };
+  }
+
+  function item(pid, q, x, k) {
+    const one = key => (x.f[key] || [])[0], f = x.f;
+    const o = { id: `${pid}-q${q.n}${x.part}`, qn: q.n, part: x.part, type: x.type, pts: x.pts, obj: x.obj || 'GEN', diff: 'M', skill: 'Exam', prompt: x.prompt.join(' ') };
+    if (k === 0 && q.lead.length) o.lead = q.lead.join('\n');
+    const pic = k === 0 && q.img ? q.img : one('img'); if (pic) { const [src, cap] = pic.split(/\s*\|\s*/); o.img = src; if (cap) o.cap = cap; }
+    if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model');
+    const bad = m => { throw new Error(`${o.id}: ${m}`); };
+    switch (x.type) {
+      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines')); if (one('strict')) o.strict = true; break;
+      case 'cloze': o.text = one('text') || bad('needs text: with {1}, {2}…'); o.blanks = (f.gap || []).map(alts);
+        if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
+      case 'explain': o.rubric = (f.point || []).map(s => { const [pt, kw] = s.split(/\s*=\s*/); return { pt, kw: alts(kw || pt) }; });
+        if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
+        if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
+    }
+    if (one('answer')) o.model = o.model || one('answer');
+    return o;
+  }
+
+  /* what the learner gets before handing in: the paper without keys */
+  const publicPaper = P => ({ id: P.id, subject: P.subject, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
+    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines']))) });
+  function pick(o, ks) { const r = {}; ks.forEach(k => { if (o[k] != null) r[k] = o[k]; }); if (o.type === 'cloze') r.n = o.blanks.length; return r; }
+
+  /* marks, by question, and the mark scheme to show afterwards */
+  function mark(P, answers) {
+    const r = G.scoreTest(P.items, answers || {});
+    const score = Math.round(Object.values(r.per).reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100;
+    const byQ = {}; P.items.forEach(q => { const b = (byQ[q.qn] = byQ[q.qn] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
+    const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
+    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' ? q.rubric.map(p => p.pt).join(' / ') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
+    return { score, max: P.max, pct: Math.round(score / P.max * 1000) / 10, per: r.per, byQ, byObj, scheme };
+  }
+
+  return { parse, publicPaper, mark, TYPES };
+});

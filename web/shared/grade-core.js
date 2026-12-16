@@ -126,7 +126,8 @@
       case 'explain': {
         const txt = String(r || ''); const hits = q.rubric.map(p => p.kw.some(k => new RegExp(k, 'i').test(txt)));
         const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = n >= q.need;
-        if (txt.trim().split(/\s+/).length < 6) { out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
+        if (!q.brief && txt.trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
+         out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
         break;
       }

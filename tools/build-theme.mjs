@@ -135,6 +135,17 @@ footer.foot::before{display:none}
 .mainnav .stmenu a.stm-pill.on,.stm-pill.on{background:#222;border-color:#222;color:#fff}
 html.theme-oak #splash{background:#fff}
 html.theme-oak #splash .sp-in{color:#222}
+/* Progress Check Tools button: chosen look (style F), kept round with its ink ledge */
+.pcfab{border-radius:28px;background:#FFE555;color:#222;box-shadow:0 4px 0 #222}.pcfab:hover{box-shadow:0 6px 0 #222}.pcfab:active{box-shadow:0 1px 0 #222}
+.pcdock.open .pcfab{background:#FFE555;color:#222}
+.pcmenu{border-radius:18px;box-shadow:0 5px 0 #222}
+.pcdbtn{border-radius:12px}.pcdbtn:hover,.pcdbtn:focus-visible,.pcdbtn.on{background:#FFF7CC}
+.pcdbtn.t-leave{border-radius:0 0 12px 12px}.pcdbtn.t-leave:hover,.pcdbtn.t-leave:focus-visible{background:#FFF5F8}
+.pcfab em,.pcdbtn em{border-radius:11px}
+/* Progress Check answer boxes: clear outline, and a written box turns cream with a darker edge */
+.pcpbody input[type=text],.pcpbody textarea{border:2px solid #575757;box-shadow:inset 0 2px 0 rgba(34,34,34,.08)}
+.pcpbody input[type=text]:not(:placeholder-shown),.pcpbody textarea:not(:placeholder-shown){background:#FFF7CC;border-color:#222;box-shadow:0 3px 0 #222}
+.pcpbody input[type=text]:focus,.pcpbody textarea:focus{border-color:#222;background:#fff}
 `;
 // resolve the :root colour variables to literals, so each use can take the right light / dark role
 let all = css + extra;

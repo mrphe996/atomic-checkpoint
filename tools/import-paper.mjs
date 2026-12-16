@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+// Reads a paper written in the Atomic Paper Format (shared/paper-core.js) and gets it ready for the platform:
+//   web/content/demo/papers/<id>.json      the full paper for the local demo backend (git-ignored: it holds the keys)
+//   content/private/papers/out/<id>.sql    an upsert into public.pc_papers (run it on the Supabase project; git-ignored)
+// Pictures are web/media/papers/<id>/<file>. Usage: node tools/import-paper.mjs content/private/papers/sci7-p1.paper.txt
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PC = createRequire(import.meta.url)(path.join(ROOT, 'shared/paper-core.js'));
+
+const files = process.argv.slice(2); if (!files.length) { console.error('usage: node tools/import-paper.mjs <file.paper.txt> …'); process.exit(1); }
+let bad = 0;
+for (const f of files) {
+  let P; try { P = PC.parse(fs.readFileSync(f, 'utf8')); } catch (e) { console.error(`${f}: ${e.message}`); bad++; continue; }
+  const miss = P.items.filter(q => q.img && !fs.existsSync(path.join(ROOT, 'web/media/papers', P.id, q.img))).map(q => q.img);
+  if (miss.length) { console.error(`${f}: missing pictures in web/media/papers/${P.id}/: ${miss.join(', ')}`); bad++; continue; }
+  const demo = path.join(ROOT, 'web/content/demo/papers'); fs.mkdirSync(demo, { recursive: true });
+  fs.writeFileSync(path.join(demo, P.id + '.json'), JSON.stringify(P));
+  const ix = path.join(demo, 'index.json'), list = (fs.existsSync(ix) ? JSON.parse(fs.readFileSync(ix, 'utf8')) : []).filter(x => x.id !== P.id);
+  list.push({ id: P.id, subject: P.subject, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max }); fs.writeFileSync(ix, JSON.stringify(list.sort((x, y) => x.stage - y.stage || x.number - y.number)));
+  const out = path.join(ROOT, 'content/private/papers/out'); fs.mkdirSync(out, { recursive: true });
+  const q = s => "'" + String(s).replace(/'/g, "''") + "'";
+  fs.writeFileSync(path.join(out, P.id + '.sql'), `insert into public.pc_papers (id, subject, stage, number, title, minutes, max, live, body) values (${q(P.id)}, ${q(P.subject)}, ${P.stage}, ${P.number}, ${q(P.title)}, ${P.minutes}, ${P.max}, true, ${q(JSON.stringify(P))}::jsonb)
+on conflict (id) do update set subject = excluded.subject, stage = excluded.stage, number = excluded.number, title = excluded.title, minutes = excluded.minutes, max = excluded.max, body = excluded.body, updated_at = now();\n`);
+  const types = {}; P.items.forEach(x => { types[x.type] = (types[x.type] || 0) + 1; });
+  console.log(`${P.id}: ${new Set(P.items.map(x => x.qn)).size} questions, ${P.items.length} parts, ${P.max} marks, ${P.minutes} min · ${JSON.stringify(types)}`);
+}
+process.exit(bad ? 1 : 0);

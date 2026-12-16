@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" font-family="Lexend, Arial, sans-serif" font-size="15">
+<g transform="translate(20 30)"><path d="M10 70 C30 40 60 100 85 60 C100 40 110 70 105 80" fill="none" stroke="#C97B63" stroke-width="12" stroke-linecap="round"/><text x="25" y="120">earthworm</text></g>
+<g transform="translate(170 20)" stroke="#222" stroke-width="3" fill="none"><ellipse cx="50" cy="62" rx="18" ry="14" fill="#555"/><circle cx="50" cy="40" r="10" fill="#555"/>
+<path d="M36 55 L10 35 M36 60 L6 58 M36 66 L8 82 M38 72 L16 100 M64 55 L90 35 M64 60 L94 58 M64 66 L92 82 M62 72 L84 100"/></g><text x="198" y="140">spider</text>
+<g transform="translate(320 25)" stroke="#222" stroke-width="2.5"><ellipse cx="55" cy="60" rx="26" ry="15" fill="#FFE555"/><path d="M42 47 V73 M55 45 V75 M68 47 V73" stroke-width="5" stroke="#222"/><circle cx="24" cy="58" r="9" fill="#222"/>
+<ellipse cx="48" cy="32" rx="16" ry="11" fill="#E3F5FA" opacity=".9"/><ellipse cx="66" cy="32" rx="16" ry="11" fill="#E3F5FA" opacity=".9"/><path d="M40 72 L32 92 M55 74 L55 94 M70 72 L78 92" fill="none"/></g><text x="358" y="140">bee</text>
+<g transform="translate(450 40)" stroke="#222" stroke-width="2.5" fill="#7A3E1D"><circle cx="18" cy="40" r="9"/><ellipse cx="40" cy="42" rx="10" ry="8"/><ellipse cx="66" cy="44" rx="16" ry="12"/>
+<path d="M36 48 L24 70 M40 50 L40 72 M44 48 L56 70 M14 34 L4 18" fill="none"/></g><text x="482" y="140">ant</text>
+</svg>

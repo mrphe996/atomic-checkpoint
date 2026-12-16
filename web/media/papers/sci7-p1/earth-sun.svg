@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" font-family="Lexend, Arial, sans-serif" font-size="15">
+<ellipse cx="240" cy="120" rx="200" ry="90" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="6 6"/>
+<circle cx="240" cy="120" r="42" fill="#FFE555" stroke="#F08A4B" stroke-width="4"/><text x="224" y="125" font-weight="700">Sun</text>
+<circle cx="415" cy="78" r="18" fill="#3B82C4"/><text x="384" y="50">Earth</text>
+<circle cx="448" cy="98" r="6" fill="#999"/><text x="440" y="125" font-size="13">Moon</text>
+<path d="M150 205 l18 4 l-14 10" fill="none" stroke="#222" stroke-width="2"/><text x="60" y="232" font-size="13">orbit (not to scale)</text>
+</svg>
