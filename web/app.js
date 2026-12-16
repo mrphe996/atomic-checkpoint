@@ -3098,6 +3098,7 @@
         el('span', {}, `${+Number(a.score).toFixed(1)} (${Math.round(a.pct)}%)`), el('span', {}, a.duration != null ? `${Math.floor(a.duration / 60)} min` : '—'),
         el('a', { class: 'btn small', href: `#pcr-${a.paper}~${a.n}` }, 'Open'))));
   }
+  const pcLevel = l => el('span', { class: 'pclevel ' + (l === 'hard' ? 'hard' : 'normal') }, l === 'hard' ? 'Hard' : 'Normal');   // Sets A–E Normal, F–J Hard
   const pcTime = s => s == null ? '–' : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   // the average of every learner's best and the top 10 (public.pc_board); nicknames only for learners who chose to show them
   function pcBoard(box, B, P, st) {
@@ -3126,15 +3127,15 @@
     if (guest) m.append(guestWall('Sign up free to sit a Progress Check paper'));
     if (!list.length) { m.append(el('section', { class: 'card' }, el('p', {}, 'There are no Progress Check papers for this stage yet.'))); return; }
     const card = p => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now();
-      return el('article', { class: 'pcpaper' }, el('div', { class: 'pcptop' }, el('span', { class: 'pctag ' + String(p.subject).toLowerCase().slice(0, 3) }, String(p.subject).toUpperCase()), el('span', { class: 'pcpno' }, `Set ${p.set_code || 'A'} · Paper ${p.number}`)),
+      return el('article', { class: 'pcpaper' }, el('div', { class: 'pcptop' }, el('span', { class: 'pctag ' + String(p.subject).toLowerCase().slice(0, 3) }, String(p.subject).toUpperCase()), el('span', { class: 'pcpno' }, pcLevel(p.level), ` Set ${p.set_code || 'A'} · Paper ${p.number}`)),
         el('h3', {}, p.title), el('div', { class: 'pcmeta' }, el('span', {}, svgI('clock', 16), `${p.minutes} min`), el('span', {}, svgI('star', 16), `${p.max} marks`), el('span', {}, svgI('pencil', 16), 'Written answers')),
         el('div', { class: 'pcpfoot' }, last ? el('div', { class: 'pcpscore' }, el('b', {}, `${Math.round(last.pct)}%`), el('small', {}, `Last: ${+last.score.toFixed(1)}/${p.max} · best ${Math.round(best)}% · ${a.length} attempt${a.length > 1 ? 's' : ''}`))
           : el('div', { class: 'pcpscore' }, el('small', {}, guest ? 'Free account needed' : going ? 'In progress – the clock is running' : 'Not taken yet')),
           el('span', { class: 'btnrow', style: 'margin:0;gap:8px' }, last ? el('a', { class: 'btn small', href: '#pcr-' + p.id }, 'Results') : null,
             guest ? el('a', { class: 'btn small primary', href: '#signup' }, 'Sign up to start') : el('a', { class: 'btn small primary', href: '#pcx-' + p.id, 'data-pc': p.id }, going ? 'Continue' : last ? 'Sit again' : 'Start', el('span', { class: 'arr' }, ' →'))))); };
     // one block per subject and set: Set A holds Paper 1 and Paper 2, then Set B…
-    const groups = []; list.forEach(p => { const k = p.subject + '|' + (p.set_code || 'A'); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, subject: p.subject, set: p.set_code || 'A', papers: [] }); g.papers.push(p); });
-    m.append(el('div', { id: 'pcList' }, ...groups.map(g => el('section', { class: 'pcset' }, el('h2', {}, `${g.subject} · Set ${g.set}`, el('small', {}, `${g.papers.length} of 2 papers`)), el('div', { class: 'pcpapers' }, ...g.papers.map(card))))));
+    const groups = []; list.forEach(p => { const k = p.subject + '|' + (p.set_code || 'A'); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, subject: p.subject, set: p.set_code || 'A', level: p.level, papers: [] }); g.papers.push(p); });
+    m.append(el('div', { id: 'pcList' }, ...groups.map(g => el('section', { class: 'pcset' }, el('h2', {}, `${g.subject} · Set ${g.set}`, pcLevel(g.level), el('small', {}, `${g.papers.length} of 2 papers`)), el('div', { class: 'pcpapers' }, ...g.papers.map(card))))));
     if (mine.length) m.append(el('section', { class: 'card pchistcard', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 10px' }, 'History'), pcHistory(mine, list)));
   }
 

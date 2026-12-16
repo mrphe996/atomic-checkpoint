@@ -3228,3 +3228,6 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcbgap{text-align:center;color:#555;padding:2px 0;border-top:1px solid #E4E4E4}
 @media (max-width:700px){.pcbstats{grid-template-columns:1fr 1fr}.pcboard{padding:16px}.pcbrow{grid-template-columns:40px 1fr 76px 52px;padding:9px 10px;font-size:14px}}
 .pcset{margin:0 0 8px}.pcset>h2{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;font:700 20px Lexend,sans-serif}.pcset>h2 small{font:500 13px Lexend,sans-serif;color:#555}
+.pclevel{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:99px;font:700 11px/1.5 Lexend,sans-serif;letter-spacing:.02em;vertical-align:middle;border:1.5px solid #222}
+.pclevel.normal{background:#E8F9E8;color:#287C34;border-color:#287C34}.pclevel.hard{background:#FFEAF5;color:#DD0035;border-color:#DD0035}
+.pcset>h2 .pclevel{margin:0}

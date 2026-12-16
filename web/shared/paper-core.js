@@ -3,7 +3,7 @@
    in the shapes grade-core already marks, plus the paper layout (question number, part letter, lead-in, picture).
 
    Atomic Paper Format
-     paper: sci7-p1            first lines: paper fields (paper, subject, set, stage, number, title, minutes, note); set A, B… holds Paper 1 and Paper 2
+     paper: sci7-p1            first lines: paper fields (paper, subject, set, level, stage, number, title, minutes, note); set A, B… holds Paper 1 and Paper 2, level normal or hard
      === 3                     a question; the lines under it are its lead-in, `img: file.svg | caption` a picture
      --- a [2] cloze PHY        a part: letter, marks, type, strand; prompt lines follow
      key: value                part fields: img, text, gap, accept, point, need, model, answer, reason, lines
@@ -14,7 +14,7 @@
 })(typeof self !== 'undefined' ? self : this, function (G) {
   const TYPES = ['short', 'cloze', 'explain'];   // Progress Check answers are all written: no choices, no drop-downs
   const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict'];
-  const HEAD_KEYS = ['paper', 'subject', 'set', 'stage', 'number', 'title', 'minutes', 'note'];   // set: A, B, C… each set has Paper 1 and Paper 2
+  const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
   function parse(src) {
@@ -39,8 +39,9 @@
     const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k))));
     const max = items.reduce((a, x) => a + x.pts, 0);
     const set = String(head.set || 'A').trim().toUpperCase(); if (!/^[A-Z]$/.test(set)) throw new Error('set: one letter, A to Z');
+    const level = String(head.level || 'normal').trim().toLowerCase(); if (!['normal', 'hard'].includes(level)) throw new Error('level: normal or hard');
     const subject = head.subject || 'Science', stage = Number(head.stage) || 0, number = Number(head.number) || 1;
-    return { id, subject, set, stage, number, title: head.title || `${subject} · Stage ${stage} · Set ${set} · Paper ${number}`,
+    return { id, subject, set, level, stage, number, title: head.title || `${subject} · Stage ${stage} · Set ${set} · Paper ${number}`,
       minutes: Number(head.minutes) || 45, note: head.note || '', max, items };
   }
 
@@ -55,16 +56,19 @@
       case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines')); if (one('strict')) o.strict = true; break;
       case 'cloze': o.text = one('text') || bad('needs text: with {1}, {2}…'); o.blanks = (f.gap || []).map(alts);
         if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
-      case 'explain': o.rubric = (f.point || []).map(s => { const [pt, kw] = s.split(/\s*=\s*/); return { pt, kw: alts(kw || pt) }; });
+      case 'explain': o.rubric = (f.point || []).map(s => { const k = s.indexOf(' = '), pt = k < 0 ? s : s.slice(0, k), kw = k < 0 ? '' : s.slice(k + 3); return { pt, kw: alts(kw || pt) }; });   // only the first " = " splits: a key word may hold "="
         if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
         if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
     }
     if (one('answer')) o.model = o.model || one('answer');
+    // every key word and /regex/ answer must compile: a bad pattern would stop the paper being marked
+    const re = (src, flags) => { try { new RegExp(src, flags); } catch (e) { bad(`bad pattern ${src}: ${e.message}`); } };
+    (o.rubric || []).forEach(r => r.kw.forEach(k => re(k, 'i'))); (o.accept || []).concat(...(o.blanks || [])).forEach(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) re(a.slice(1, a.lastIndexOf('/')), 'i'); });
     return o;
   }
 
   /* what the learner gets before handing in: the paper without keys */
-  const publicPaper = P => ({ id: P.id, subject: P.subject, set: P.set || 'A', stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
+  const publicPaper = P => ({ id: P.id, subject: P.subject, set: P.set || 'A', level: P.level || 'normal', stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
     items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines']))) });
   function pick(o, ks) { const r = {}; ks.forEach(k => { if (o[k] != null) r[k] = o[k]; }); if (o.type === 'cloze') r.n = o.blanks.length; return r; }
 

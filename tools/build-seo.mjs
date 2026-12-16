@@ -24,10 +24,10 @@ const PAGES = [
 const PCP = fs.existsSync(W + 'content/pc-papers.json') ? JSON.parse(fs.readFileSync(W + 'content/pc-papers.json', 'utf8')) : [];
 const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
 PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 3 to 9 – Camday',
-  'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2), timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
+  'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2) at Normal and Hard level, timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
 for (const p of PCP) PAGES.push([`progress-check/stage-${p.stage}-${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}-paper-${p.number}`, `pc-${p.stage}`,
-  `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${p.number} (Set ${p.set}) – Camday`,
-  `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${p.number}, Set ${p.set}. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
+  `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${p.number}, Set ${p.set} (${p.level === 'hard' ? 'Hard' : 'Normal'}) – Camday`,
+  `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${p.number}, Set ${p.set}, ${p.level === 'hard' ? 'Hard' : 'Normal'} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
 const home = fs.readFileSync(W + 'index.html', 'utf8');
 const put = (h, re, to) => { if (!re.test(h)) throw new Error('build-seo: index.html no longer has ' + re); return h.replace(re, to); };
 for (const [slug, route, title, desc] of PAGES) {

@@ -68,4 +68,14 @@ t('sets: a paper belongs to Set A unless it says otherwise, and the title names 
   const b = PC.parse(SRC.replace('stage: 7', 'set: b\nstage: 7\nnumber: 2')); assert.equal(b.set, 'B'); assert.equal(b.title, 'Science · Stage 7 · Set B · Paper 2');
   assert.throws(() => PC.parse(SRC.replace('stage: 7', 'set: AB\nstage: 7')), /set: one letter/);
 });
+t('levels: normal unless the paper says hard', () => {
+  assert.equal(PC.parse(SRC).level, 'normal'); assert.equal(PC.parse(SRC.replace('stage: 7', 'level: Hard\nstage: 7')).level, 'hard');
+  assert.equal(PC.publicPaper(PC.parse(SRC.replace('stage: 7', 'level: hard\nstage: 7'))).level, 'hard');
+  assert.throws(() => PC.parse(SRC.replace('stage: 7', 'level: easy\nstage: 7')), /level: normal or hard/);
+});
+t('a key word may hold "=", and a pattern that does not compile is refused at import', () => {
+  const ok = PC.parse(SRC.replace(/point: [^\n]*/, 'point: in equals out = in ?= ?out'));
+  assert.equal(ok.items.find(q => q.type === 'explain').rubric[0].kw[0], 'in ?= ?out');
+  assert.throws(() => PC.parse(SRC.replace(/point: [^\n]*/, 'point: broken = (open')), /bad pattern/);
+});
 console.log(`${n} passed`);
