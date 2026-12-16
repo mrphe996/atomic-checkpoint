@@ -3147,3 +3147,56 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   #main:has(.pcdock) .pcend{margin-bottom:90px}
   .pcdrawer{top:auto;bottom:74px;right:6px;left:6px;width:auto;max-height:65vh}
 }
+/* ---- Progress Check: design system pass (Lexend, ink #222, yellow #FFE555, mint, cream, sky, orange, lines #E4E4E4) ---- */
+.pctag{display:inline-block;padding:3px 10px;border-radius:99px;font:700 11px/1.4 Lexend,sans-serif;letter-spacing:.06em;background:#FFE555;color:#222}
+.pctag.sci{background:#BEF2BD}.pctag.mat{background:#E3F5FA}.pctag.eng{background:#FFEAF5}
+.pcpapers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:0 0 18px}
+.pcpaper{background:#fff;border:2px solid #222;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 0 #222}
+.pcptop{display:flex;justify-content:space-between;align-items:center}.pcpno{font:600 13px Lexend,sans-serif;color:#555}
+.pcpaper h3{margin:0;font:700 20px/1.25 Lexend,sans-serif}
+.pcmeta{display:flex;flex-wrap:wrap;gap:8px}.pcmeta span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#FFF7CC;font:600 13px Lexend,sans-serif}
+.pcpfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1.5px dashed #E4E4E4}
+.pcpscore b{display:block;font:800 28px/1 Lexend,sans-serif;color:#287C34}.pcpscore small{color:#555;font-size:12px}
+.pchistcard{border:2px solid #222;box-shadow:0 5px 0 #222;border-radius:20px}
+.pchrow{background:#fff}.pchrow:not(.h):hover{border-color:#222}
+/* the sheet */
+.pcsheet{border:2px solid #222;border-radius:20px;box-shadow:0 6px 0 #222;padding:0 30px 10px;overflow:hidden}
+.pccover{margin:0 -30px 8px;padding:20px 30px;background:#FFF7CC;border-bottom:2px solid #222;align-items:center}
+.pccover b{font:800 26px/1.2 Lexend,sans-serif;margin-top:6px}.pccover-r{gap:8px}
+.pcchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#fff;border:1.5px solid #222;font:600 14px Lexend,sans-serif;color:#222}
+.pcq{padding:22px 0;border-bottom:1.5px dashed #E4E4E4;grid-template-columns:48px 1fr}
+.pcqn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#222;color:#FFE555;font:800 17px/1 Lexend,sans-serif}
+.pclead p{font-size:16px}
+.pctable{border:2px solid #222;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.pctable th,.pctable td{border:0;border-right:1px solid #E4E4E4;border-bottom:1px solid #E4E4E4}.pctable th{background:#FFE555}
+.pctable tr:last-child td{border-bottom:0}.pctable th:last-child,.pctable td:last-child{border-right:0}
+.pcfig img{border:1.5px solid #E4E4E4;border-radius:14px;padding:10px;background:#fff}
+.pcpart{padding:12px 14px;margin-top:6px;border-radius:14px;transition:background .2s}
+.pcpart:focus-within{background:#F7FBFF;box-shadow:inset 0 0 0 1.5px #E3F5FA}
+.pcpl{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:#E3F5FA;font:700 14px Lexend,sans-serif}
+.pcprompt{font-size:16px;font-weight:500;padding-top:3px}
+.pcmk{align-self:start;justify-self:end;padding:3px 9px;border-radius:99px;background:#FFF7CC;border:1.5px solid #222;font:700 13px Lexend,sans-serif;color:#222}
+.pcpbody input[type=text],.pcpbody textarea{border:1.5px solid #CACACA;border-radius:12px;font:500 16px Lexend,sans-serif}
+.pcpbody input[type=text]:focus,.pcpbody textarea:focus{border-color:#222;outline:3px solid #FFE555;outline-offset:1px}
+.pcend{padding:16px 0}
+/* results */
+.pcresult{background:#fff;border:2px solid #222;border-radius:22px;box-shadow:0 6px 0 #222;padding:22px 24px;margin-bottom:20px}
+.pcresult h3{font:700 16px Lexend,sans-serif;margin:20px 0 10px}
+.pcrhero{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:18px;border-radius:18px;background:#FFF7CC}
+.pcrhero h2{margin:8px 0 2px;font:800 30px/1.1 Lexend,sans-serif}.pcband{margin:0;font:600 16px Lexend,sans-serif;color:#287C34}
+.pcstats{display:flex;gap:10px}.pcstat{display:flex;flex-direction:column;align-items:center;min-width:88px;padding:10px;border-radius:14px;background:#fff;border:1.5px solid #222}
+.pcstat b{font:800 20px/1.1 Lexend,sans-serif;margin-top:4px}.pcstat small{font-size:11px;color:#555}
+.pcqstrip{display:flex;flex-wrap:wrap;gap:8px}
+.pcqchip{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 6px;border-radius:14px;border:1.5px solid #222;text-decoration:none;color:#222;font:600 12px Lexend,sans-serif}
+.pcqchip b{font-size:15px}.pcqchip.ok{background:#BEF2BD}.pcqchip.part{background:#FFF7CC}.pcqchip.no{background:#FFEAF5}
+.pcareas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pcarea{padding:12px 14px;border-radius:14px;border:1.5px solid #E4E4E4;background:#fff}.pcarea-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pcarea-h b{font:600 14px Lexend,sans-serif}.pcarea-h small{color:#555}
+.pcbar{height:10px;border-radius:99px;background:#E8F9E8;overflow:hidden}.pcbar i{display:block;height:100%;border-radius:99px;background:#287C34}
+.pcarea.low .pcbar{background:#FFEAF5}.pcarea.low .pcbar i{background:#F08A4B}
+#pcNotes.card{border:2px solid #222;box-shadow:0 5px 0 #222;border-radius:20px}
+.pcmark{border-radius:14px;border-width:1.5px}.pcmark.ok{background:#E8F9E8;border-color:#287C34}.pcmark.part{background:#FFF7CC;border-color:#E0A800}.pcmark.no{background:#FFEAF5;border-color:#DD0035}
+.pcgot{padding:3px 10px;border-radius:99px;background:#fff;border:1.5px solid #222;font-size:14px}
+.pcms{border-left:0;border-radius:14px;background:#F7FBF7;border:1.5px dashed #287C34}
+@media (max-width:700px){.pcrhero{grid-template-columns:auto 1fr}.pcstats{grid-column:1/-1;justify-content:space-between}.pcstat{flex:1;min-width:0}
+  .pcsheet{padding:0 14px 8px}.pccover{margin:0 -14px 8px;padding:16px 14px}.pcq{grid-template-columns:40px 1fr}.pcpart{padding:10px 6px}}
