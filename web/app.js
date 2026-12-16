@@ -3186,13 +3186,18 @@
     const showNotes = () => { const ta = el('textarea', { id: 'pcNotesPad', rows: 10, placeholder: 'Rough work and notes. This is not marked and is deleted when you hand in.' }); ta.value = draft.notes || '';
       ta.oninput = () => { draft.notes = ta.value; save(); }; openDrawer('Rough notes', ta); setTimeout(() => ta.focus(), 50); };
     let big = (() => { try { return localStorage.getItem('atomic.pcbig') === '1'; } catch (e) { return false; } })();
-    const dockBtn = (idn, icon, label, on, extra) => el('button', { type: 'button', id: idn, class: 'pcdbtn', title: label, onclick: on }, svgI(icon, 20), el('span', {}, label), extra || null);
+    const PCI = { nav: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+      pt: '<rect x="3" y="4" width="5" height="5" rx="1"/><rect x="16" y="4" width="5" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/><path d="M5 18h14"/>',
+      words: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+      notes: '<path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/>', big: '<path d="M3 19L8.5 5 14 19M5 14.5h7"/><path d="M15 19l3-8 3 8M16 16.5h4"/>', leave: '<path d="M10 6L4 12l6 6M4 12h11a5 5 0 0 1 5 5v1"/>' };
+    const dockBtn = (idn, ic, label, on, extra, cls) => { const t = el('span', { class: 'pcdi' }); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PCI[ic]}</svg>`; if (extra) t.append(extra);
+      return el('button', { type: 'button', id: idn, class: 'pcdbtn ' + ic + (cls || ''), title: label, onclick: on }, t, el('span', { class: 'pcdl' }, label)); };
     const drawTools = () => { dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length;
-      dock.append(dockBtn('pcNav', 'list-numbers', 'Questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null));
-      if (P.subject === 'Science') dock.append(dockBtn('pcPeriodic', 'atom', 'Periodic Table', () => openDrawer('Periodic Table', periodicTable())));
-      dock.append(dockBtn('pcWords', 'book', 'My words', showWords, nW ? el('em', {}, String(nW)) : null), dockBtn('pcNotes', 'pencil', 'Notes', showNotes),
-        el('button', { type: 'button', id: 'pcBig', class: 'pcdbtn' + (big ? ' on' : ''), title: 'Bigger text', 'aria-pressed': String(big), onclick: () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); } }, el('b', { class: 'pcaa' }, 'A', el('small', {}, 'A')), el('span', {}, big ? 'Normal text' : 'Bigger text')),
-        dockBtn('pcQuitTop', 'arrow-left', 'Leave', () => quit())); };
+      dock.append(dockBtn('pcNav', 'nav', 'Questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null));
+      if (P.subject === 'Science') dock.append(dockBtn('pcPeriodic', 'pt', 'Periodic table', () => openDrawer('Periodic Table', periodicTable())));
+      dock.append(dockBtn('pcWords', 'words', 'My words', showWords, nW ? el('em', {}, String(nW)) : null), dockBtn('pcNotes', 'notes', 'Notes', showNotes),
+        Object.assign(dockBtn('pcBig', 'big', big ? 'Normal text' : 'Bigger text', () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); }, null, big ? ' on' : ''), { ariaPressed: String(big) }),
+        dockBtn('pcQuitTop', 'leave', 'Leave', () => quit())); };
     drawTools();
     const sheet = pcSheet(P, (q, host) => { QE.renderBody(q, host, { seed: st.id + 'P' + id, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); save(); saved.textContent = 'Saved ' + new Date().toLocaleTimeString(); drawProg(); } });
       host.querySelectorAll('textarea').forEach(x => { x.placeholder = 'Write your answer here'; });

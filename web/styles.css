@@ -3127,12 +3127,18 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pchrow.h{border:0;padding:0 10px;font-size:12px;font-weight:600;color:#666}
 @media (max-width:640px){.pchrow{grid-template-columns:1fr auto}.pchrow.h{display:none}.pchrow span:nth-child(2),.pchrow span:nth-child(4){font-size:12px;color:#666}}
 /* the exam dock: fixed, always in reach */
-.pcdock{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:61;display:flex;flex-direction:column;gap:6px;padding:8px;background:#fff;border:2px solid #222;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
-.pcdbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:76px;padding:8px 4px;border:0;border-radius:12px;background:none;font:600 11px/1.2 Lexend,sans-serif;color:#222;cursor:pointer}
-.pcdbtn:hover,.pcdbtn:focus-visible{background:#FFF7CC}.pcdbtn.on{background:#FFE555}
-.pcdbtn em{position:absolute;top:2px;right:8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#F08A4B;color:#fff;font:700 11px/18px Lexend,sans-serif;font-style:normal}
-.pcaa{font-size:18px;line-height:22px}.pcaa small{font-size:12px}
-.pcdbtn svg,.pcdbtn img{width:24px!important;height:24px!important}
+.pcdock{position:fixed;right:16px;top:0;bottom:0;margin:auto 0;height:max-content;max-height:calc(100vh - 24px);overflow-y:auto;z-index:61;display:flex;flex-direction:column;gap:4px;padding:10px 8px;background:#fff;border:2px solid #222;border-radius:24px;box-shadow:0 6px 0 #222}
+.pcdbtn{display:flex;flex-direction:column;align-items:center;gap:5px;width:78px;padding:6px 2px;border:0;border-radius:16px;background:none;font:600 11px/1.2 Lexend,sans-serif;color:#222;cursor:pointer}
+.pcdi{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;border:1.5px solid #222;background:#FFF7CC;transition:transform .15s,box-shadow .15s}
+.pcdi svg{width:22px;height:22px}
+.pcdbtn.nav .pcdi{background:#E3F5FA}.pcdbtn.pt .pcdi{background:#E8F9E8}.pcdbtn.words .pcdi{background:#FFEAF5}.pcdbtn.notes .pcdi{background:#FFF7CC}.pcdbtn.big .pcdi{background:#fff}
+.pcdbtn.on .pcdi{background:#FFE555}
+.pcdbtn:hover .pcdi,.pcdbtn:focus-visible .pcdi{transform:translateY(-2px);box-shadow:0 3px 0 #222}
+.pcdbtn:focus-visible{outline:3px solid #FFE555;outline-offset:1px}
+.pcdbtn.leave{margin-top:4px;padding-top:12px;border-top:1.5px dashed #CACACA;border-radius:0}
+.pcdbtn.leave .pcdi{background:#fff;border-color:#DD0035;color:#DD0035}.pcdbtn.leave .pcdl{color:#DD0035}
+.pcdi em{position:absolute;top:-8px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;border:2px solid #fff;background:#F08A4B;color:#fff;font:700 11px/16px Lexend,sans-serif;font-style:normal;text-align:center}
+@media (prefers-reduced-motion:reduce){.pcdi{transition:none}.pcdbtn:hover .pcdi{transform:none}}
 .pcsheet.pcbig{font-size:1.18em}.pcsheet.pcbig input,.pcsheet.pcbig textarea{font-size:1.1em}
 #main:has(.pcdock) .pcsheet,#main:has(.pcdock) .pcend,#main:has(.pcdock) .exprog{margin-right:104px}
 .pcnav{display:flex;flex-direction:column;gap:6px}.pcnavq{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pcnavq b{width:26px}
@@ -3141,8 +3147,8 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcnavkey{font-size:12px;color:#555;margin:10px 0 0}.pcnavkey i{display:inline-block;width:14px;height:14px;border:1.5px solid #CACACA;border-radius:4px;vertical-align:middle}.pcnavkey i.ans{background:#E8F9E8;border-color:#287C34}.pcnavkey i.saved{border-bottom:4px solid #F08A4B}
 #pcNotesPad{width:100%;min-height:220px}
 @media (max-width:700px){
-  .pcdock{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;border-radius:16px 16px 0 0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-  .pcdbtn{width:auto;flex:1;padding:6px 2px;font-size:10px}
+  .pcdock{top:auto;bottom:0;height:auto;margin:0;overflow:visible;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;border-radius:20px 20px 0 0;border-bottom:0;box-shadow:0 -4px 0 rgba(34,34,34,.08);padding:8px 4px calc(6px + env(safe-area-inset-bottom))}
+  .pcdbtn{width:auto;flex:1;padding:4px 0;font-size:10px;gap:3px}.pcdi{width:38px;height:38px;border-radius:12px}.pcdbtn.leave{margin:0;padding-top:4px;border-top:0;border-left:1.5px dashed #CACACA}
   #main:has(.pcdock) .pcsheet,#main:has(.pcdock) .pcend,#main:has(.pcdock) .exprog{margin-right:auto}
   #main:has(.pcdock) .pcend{margin-bottom:90px}
   .pcdrawer{top:auto;bottom:74px;right:6px;left:6px;width:auto;max-height:65vh}
