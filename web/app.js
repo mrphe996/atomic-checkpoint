@@ -3165,7 +3165,6 @@
     const prog = el('div', { class: 'exprog', role: 'progressbar', 'aria-label': 'Parts answered', 'aria-valuemin': '0', 'aria-valuemax': String(P.items.length) }, el('i'), el('span'));
     const drawProg = () => { const n = P.items.filter(answered).length; prog.firstChild.style.width = (n / P.items.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${P.items.length} parts answered`; prog.setAttribute('aria-valuenow', String(n)); };
     const N = pcNotes(), drawer = el('aside', { class: 'pcdrawer', id: 'pcDrawer', hidden: true, 'aria-live': 'polite' });
-    const tools = el('div', { class: 'pctools', id: 'pcTools' });
     const openDrawer = (title, body) => { drawer.innerHTML = ''; drawer.append(el('div', { class: 'pcdhead' }, el('b', {}, title), el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Close', onclick: () => { drawer.hidden = true; } }, 'Close')), body); drawer.hidden = false; };
     const wordsList = () => { const mine = N.words.filter(w => w.paper === id); return mine.length ? el('ul', { class: 'pcwords' }, ...mine.map(w => el('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null,
       el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Remove ' + w.w, onclick: () => { N.words.splice(N.words.indexOf(w), 1); pcNotesSave(N); drawTools(); showWords(); } }, 'Remove')))) : el('p', { class: 'muted' }, 'No words yet. Select a word in the paper and press "Save word", or type it here.'); };
@@ -3174,10 +3173,23 @@
     const showWords = () => { const inp = el('input', { type: 'text', id: 'pcWordIn', placeholder: 'Type a word to learn', maxlength: '40' });
       openDrawer('My words', el('div', {}, el('form', { class: 'pcwordadd', onsubmit: ev => { ev.preventDefault(); if (addWord(inp.value)) { inp.value = ''; showWords(); } } }, inp, el('button', { class: 'btn small primary', type: 'submit' }, 'Save')), wordsList())); };
     const savedN = () => Object.values(N.qs).filter(x => x.paper === id).length;
-    const drawTools = () => { tools.innerHTML = '';
-      if (P.subject === 'Science') tools.append(el('button', { class: 'btn small', type: 'button', id: 'pcPeriodic', onclick: () => openDrawer('Periodic Table', periodicTable()) }, 'Periodic Table'));
-      tools.append(el('button', { class: 'btn small', type: 'button', id: 'pcWords', onclick: showWords }, `My words (${N.words.filter(w => w.paper === id).length})`),
-        el('span', { class: 'muted', id: 'pcSavedN' }, `${savedN()} question${savedN() === 1 ? '' : 's'} saved for later`), el('button', { class: 'btn small ghost', type: 'button', id: 'pcQuitTop', style: 'margin-left:auto', onclick: () => quit() }, 'Leave the paper')); };
+    // the dock: always on screen (right edge on a computer, bottom bar on a phone), so no tool needs scrolling to
+    const dock = el('nav', { class: 'pcdock', id: 'pcDock', 'aria-label': 'Exam tools' });
+    const answeredPart = q => { const r = draft.answers[q.id]; return r != null && r !== '' && !(Array.isArray(r) && !r.some(x => x != null && String(x).trim() !== '')); };
+    const jump = q => { const t = document.getElementById('pcp-' + q.id); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = t.querySelector('input,textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400); } if (window.innerWidth < 700) drawer.hidden = true; };
+    const showNav = () => openDrawer('Questions', el('div', {}, el('div', { class: 'pcnav' }, ...pcGroups(P.items).map(g => el('div', { class: 'pcnavq' }, el('b', {}, String(g.qn)),
+        ...g.parts.map(q => el('button', { type: 'button', class: (answeredPart(q) ? 'ans' : '') + (N.qs[q.id] ? ' saved' : ''), 'aria-label': `Question ${q.qn}${g.parts.length > 1 ? '(' + q.part + ')' : ''}${answeredPart(q) ? ', answered' : ''}${N.qs[q.id] ? ', saved for later' : ''}`, onclick: () => jump(q) }, g.parts.length > 1 ? q.part : '✓'))))),
+      el('p', { class: 'pcnavkey' }, el('i', { class: 'ans' }), ' answered ', el('i', { class: 'saved' }), ' saved for later ', el('i'), ' not answered')));
+    const showNotes = () => { const ta = el('textarea', { id: 'pcNotesPad', rows: 10, placeholder: 'Rough work and notes. This is not marked and is deleted when you hand in.' }); ta.value = draft.notes || '';
+      ta.oninput = () => { draft.notes = ta.value; save(); }; openDrawer('Rough notes', ta); setTimeout(() => ta.focus(), 50); };
+    let big = (() => { try { return localStorage.getItem('atomic.pcbig') === '1'; } catch (e) { return false; } })();
+    const dockBtn = (idn, icon, label, on, extra) => el('button', { type: 'button', id: idn, class: 'pcdbtn', title: label, onclick: on }, svgI(icon, 20), el('span', {}, label), extra || null);
+    const drawTools = () => { dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length;
+      dock.append(dockBtn('pcNav', 'list-numbers', 'Questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null));
+      if (P.subject === 'Science') dock.append(dockBtn('pcPeriodic', 'atom', 'Periodic Table', () => openDrawer('Periodic Table', periodicTable())));
+      dock.append(dockBtn('pcWords', 'book', 'My words', showWords, nW ? el('em', {}, String(nW)) : null), dockBtn('pcNotes', 'pencil', 'Notes', showNotes),
+        el('button', { type: 'button', id: 'pcBig', class: 'pcdbtn' + (big ? ' on' : ''), title: 'Bigger text', 'aria-pressed': String(big), onclick: () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); } }, el('b', { class: 'pcaa' }, 'A', el('small', {}, 'A')), el('span', {}, big ? 'Normal text' : 'Bigger text')),
+        dockBtn('pcQuitTop', 'arrow-left', 'Leave', () => quit())); };
     drawTools();
     const sheet = pcSheet(P, (q, host) => { QE.renderBody(q, host, { seed: st.id + 'P' + id, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); save(); saved.textContent = 'Saved ' + new Date().toLocaleTimeString(); drawProg(); } });
       host.querySelectorAll('textarea').forEach(x => { x.placeholder = 'Write your answer here'; });
@@ -3210,7 +3222,7 @@
     const tick = () => { const left = draft.deadline - Date.now(); clock.textContent = '⏱ ' + mmss(left) + ' left'; clock.classList.toggle('warn', left < 5 * 60000); clock.classList.toggle('crit', left < 60000);
       if (left < 5 * 60000 && !warned) { warned = true; toast('5 minutes left – check your answers.'); } if (left <= 0 && !done) { done = true; clearInterval(timer); finish(true); } };
     clearInterval(timer); timer = setInterval(tick, 1000); tick(); drawProg();
-    document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); m.append(prog, tools, drawer, sheet, el('div', { class: 'pcend' }, el('p', { class: 'muted' }, 'End of paper. ', saved), el('span', { class: 'btnrow', style: 'margin:0' }, el('button', { class: 'btn ghost', type: 'button', id: 'pcQuit', onclick: quit }, 'Leave the paper'), el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
+    document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); sheet.classList.toggle('pcbig', big); m.append(prog, dock, drawer, sheet, el('div', { class: 'pcend' }, el('p', { class: 'muted' }, 'End of paper. ', saved), el('span', { class: 'btnrow', style: 'margin:0' }, el('button', { class: 'btn ghost', type: 'button', id: 'pcQuit', onclick: quit }, 'Leave the paper'), el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
   }
   // what the learner wrote, as text, for the mark scheme page
   function pcSaid(q, r) {

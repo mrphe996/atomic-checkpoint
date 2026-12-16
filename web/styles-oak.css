@@ -3105,8 +3105,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcms{margin-top:6px;padding:8px 12px;border-left:3px solid #287C34;background:var(--b-F7FBF7,#F7FBF7);border-radius:0}
 @media (max-width:640px){.pcsheet{padding:16px 14px;border-radius:6px}.pcq{grid-template-columns:28px 1fr}.pcpart{grid-template-columns:28px 1fr 30px}}
 /* Progress Check exam tools */
-.pctools{max-width:860px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.pcdrawer{position:fixed;right:16px;top:140px;max-height:calc(100vh - 156px);width:min(760px,calc(100vw - 32px));overflow:auto;z-index:60;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pcdrawer{position:fixed;right:108px;top:140px;max-height:calc(100vh - 156px);width:min(760px,calc(100vw - 140px));overflow:auto;z-index:60;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .pcdrawer[hidden]{display:none}
 .pcdhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .pcsave{display:inline-block;margin-top:8px;padding:4px 10px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:99px;background:var(--b-FFFFFF,#FFFFFF);font:600 13px Lexend,sans-serif;color:var(--t-555555,#555555);cursor:pointer}
@@ -3123,11 +3122,32 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ptel small{font-size:8px;color:var(--t-555555,#555555)}.ptel b{font-size:13px}.ptel i{font-style:normal;font-size:7px;color:var(--t-444444,#444444);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ptel.mini{display:inline-block;width:14px;min-height:14px;vertical-align:middle}
 .ptkey{font-size:12px;color:var(--t-555555,#555555);margin:8px 0 0}
-@media (max-width:640px){.pcdrawer{top:auto;height:70vh;right:8px;left:8px;width:auto}}
+
 .pchist{display:flex;flex-direction:column;gap:6px}
 .pchrow{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr auto;gap:10px;align-items:center;padding:8px 10px;border:1.5px solid var(--l-E4E4E4,#E4E4E4);border-radius:6px}
 .pchrow.h{border:0;padding:0 10px;font-size:12px;font-weight:600;color:var(--t-666666,#666666)}
 @media (max-width:640px){.pchrow{grid-template-columns:1fr auto}.pchrow.h{display:none}.pchrow span:nth-child(2),.pchrow span:nth-child(4){font-size:12px;color:var(--t-666666,#666666)}}
+/* the exam dock: fixed, always in reach */
+.pcdock{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:61;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.pcdbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:76px;padding:8px 4px;border:0;border-radius:6px;background:none;font:600 11px/1.2 Lexend,sans-serif;color:var(--t-222222,#222222);cursor:pointer}
+.pcdbtn:hover,.pcdbtn:focus-visible{background:var(--b-FFF7CC,#FFF7CC)}.pcdbtn.on{background:var(--b-FFE555,#FFE555)}
+.pcdbtn em{position:absolute;top:2px;right:8px;min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:var(--b-F08A4B,#F08A4B);color:#FFFFFF;font:700 11px/18px Lexend,sans-serif;font-style:normal}
+.pcaa{font-size:18px;line-height:22px}.pcaa small{font-size:12px}
+.pcdbtn svg,.pcdbtn img{width:24px!important;height:24px!important}
+.pcsheet.pcbig{font-size:1.18em}.pcsheet.pcbig input,.pcsheet.pcbig textarea{font-size:1.1em}
+#main:has(.pcdock) .pcsheet,#main:has(.pcdock) .pcend,#main:has(.pcdock) .exprog{margin-right:104px}
+.pcnav{display:flex;flex-direction:column;gap:6px}.pcnavq{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pcnavq b{width:26px}
+.pcnavq button{min-width:40px;height:36px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);font:600 14px Lexend,sans-serif;cursor:pointer}
+.pcnavq button.ans{background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34}.pcnavq button.saved{border-bottom:5px solid var(--l-F08A4B,#F08A4B)}
+.pcnavkey{font-size:12px;color:var(--t-555555,#555555);margin:10px 0 0}.pcnavkey i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:4px;vertical-align:middle}.pcnavkey i.ans{background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34}.pcnavkey i.saved{border-bottom:4px solid var(--l-F08A4B,#F08A4B)}
+#pcNotesPad{width:100%;min-height:220px}
+@media (max-width:700px){
+  .pcdock{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;border-radius:16px 16px 0 0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .pcdbtn{width:auto;flex:1;padding:6px 2px;font-size:10px}
+  #main:has(.pcdock) .pcsheet,#main:has(.pcdock) .pcend,#main:has(.pcdock) .exprog{margin-right:auto}
+  #main:has(.pcdock) .pcend{margin-bottom:90px}
+  .pcdrawer{top:auto;bottom:74px;right:6px;left:6px;width:auto;max-height:65vh}
+}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
