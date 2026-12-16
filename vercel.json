@@ -66,5 +66,22 @@
     "deploymentEnabled": {
       "mv-*": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/science/:path*",
+      "destination": "/#courses-science",
+      "permanent": true
+    },
+    {
+      "source": "/maths/:path*",
+      "destination": "/#courses-maths",
+      "permanent": true
+    },
+    {
+      "source": "/english/:path*",
+      "destination": "/#courses-esl",
+      "permanent": true
+    }
+  ]
 }
