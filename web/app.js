@@ -3003,6 +3003,7 @@
     m.append(el('section', { class: 'card lbtable', id: 'testsTable' }, el('div', { class: 'lbrow h trow' }, el('span', {}, ''), el('span', {}, 'UNIT TEST'), el('span', {}, 'TIME'), el('span', {}, 'READINESS'), el('span', {}, '')), ...rows));
     if (F) m.append(finalCard(F, li));
     const P = await Core.loadCp(); if (P) { await Core.refreshCp().catch(() => { }); m.append(checkpointCard(P)); }
+    const PCs = await pcList(); if (PCs.length) m.append(progressCard(PCs));
     if (Core.IS_MATHS) m.append(challengeCard());
   }
   // Maths Challenge sits inside the Maths course (Tests & exams, unit pages), not in the top menu
@@ -3078,6 +3079,114 @@
     m.append(el('section', { class: 'card' }, el('h2', {}, 'Marks by area of science'), el('div', { class: 'weak' }, ...byS.map(([o, b]) => { const pct = b.max ? b.got / b.max * 100 : 0;
       return el('div', { class: 'wk' }, el('b', {}, CP_STRAND[o] || o), el('div', { class: 'pbar' + (pct < 50 ? ' red' : '') }, el('i', { style: `width:${Math.max(2, pct)}%` })), el('small', { class: 'muted' }, `${+b.got.toFixed(2)}/${b.max} marks`)); })),
       el('a', { class: 'btn small primary', href: '#checkpoint' }, 'Back to the Checkpoint exam room')));
+  }
+
+  /* ---------- Progress Check: end-of-year papers read from the Atomic Paper Format (public.pc_papers), laid out like a Cambridge paper ---------- */
+  const PC_AREA = Object.assign({ GEN: 'General' }, CP_STRAND);
+  async function pcList() { try { return (await Backend.paper('list', { stage: Core.STAGE })).papers || []; } catch (e) { return []; } }
+  async function pcMine() { if (!st || isGuest()) return []; try { return (await Backend.paper('mine', { learnerId: st.id })).attempts || []; } catch (e) { return []; } }
+  function progressCard(list) {
+    return el('section', { class: 'card finalcard', id: 'pcCard' }, el('span', { class: 'eyebrow' }, 'END OF YEAR · PROGRESS CHECK'), el('h2', { style: 'margin:2px 0' }, 'Progress Check papers'),
+      el('p', {}, `Full papers laid out like the Cambridge end-of-year test: numbered questions, parts (a), (b), (c) and the marks for each part. ${list.length} paper${list.length > 1 ? 's' : ''} for this stage. Marked the moment you hand in.`),
+      el('a', { class: 'btn gold', href: '#pc', id: 'openPc' }, 'Open Progress Check', el('span', { class: 'arr' }, ' →')));
+  }
+  async function viewPc() {
+    const m = $main(); const [list, mine] = await Promise.all([pcList(), pcMine()]);
+    pageHero(`CAMBRIDGE ${Core.stageName(Core.STAGE).toUpperCase()} · END OF YEAR`, 'Progress Check', 'Sit a whole paper the way you will in the real test: the same layout, timing and marks. Every part is marked when you hand in, and you see the mark scheme afterwards.');
+    if (isGuest()) { m.append(guestWall('Sign up free to sit a Progress Check paper')); return; }
+    if (!list.length) { m.append(el('section', { class: 'card' }, el('p', {}, 'There are no Progress Check papers for this stage yet.'))); return; }
+    m.append(el('section', { class: 'card', id: 'pcList' }, ...list.map(p => { const a = mine.filter(x => x.paper === p.id), last = a[0], d = fdLoad('pc' + p.id);
+      return el('div', { class: 'cprow' }, el('span', { class: 'cpcode' }, `P${p.number}`), el('span', {}, el('b', {}, p.title), el('br'), el('small', { class: 'muted' }, `${p.minutes} minutes · ${p.max} marks${a.length ? ` · taken ${a.length} time${a.length > 1 ? 's' : ''}` : ''}`)),
+        last ? el('span', { class: 'status done' }, `${+last.score.toFixed(1)}/${p.max} · ${Math.round(last.pct)}%`) : d && d.deadline > Date.now() ? el('span', { class: 'status cur' }, 'In progress') : el('span', { class: 'status todo' }, 'Not taken'),
+        el('span', { class: 'btnrow', style: 'margin:0;gap:8px' }, last ? el('a', { class: 'btn small', href: '#pcr-' + p.id }, 'Results') : null,
+          el('a', { class: 'btn small primary', href: '#pcx-' + p.id, 'data-pc': p.id }, d && d.deadline > Date.now() ? 'Continue' : last ? 'Sit again' : 'Start', el('span', { class: 'arr' }, ' →')))); })));
+  }
+  // lead-in text: plain lines, and lines starting with | are a table (first row = heading)
+  function pcLead(txt) {
+    const box = el('div', { class: 'pclead' }); let rows = null;
+    const flush = () => { if (!rows) return; const [h, ...b] = rows; box.append(el('table', { class: 'pctable' }, el('thead', {}, el('tr', {}, ...h.map(c => el('th', {}, c)))), el('tbody', {}, ...b.map(r => el('tr', {}, ...r.map(c => el('td', {}, c))))))); rows = null; };
+    String(txt || '').split('\n').forEach(l => { if (/^\|/.test(l)) (rows = rows || []).push(l.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); else { flush(); if (l.trim()) box.append(el('p', {}, l)); } });
+    flush(); return box;
+  }
+  const pcImg = (P, q) => q.img ? el('figure', { class: 'pcfig' }, el('img', { src: `media/papers/${P.id}/${q.img}`, alt: q.cap || 'diagram', loading: 'lazy' }), q.cap ? el('figcaption', {}, q.cap) : null) : null;
+  const pcGroups = items => { const g = []; items.forEach(q => { const l = g[g.length - 1]; if (l && l.qn === q.qn) l.parts.push(q); else g.push({ qn: q.qn, parts: [q] }); }); return g; };
+  function pcSheet(P, partBody) {   // the paper: cover line, then each question with its parts and marks
+    const sheet = el('article', { class: 'pcsheet', id: 'pcSheet' }, el('header', { class: 'pccover' }, el('div', {}, el('b', {}, P.subject), el('span', {}, `Stage ${Core.stageNo(P.stage)} · Paper ${P.number}`)), el('div', { class: 'pccover-r' }, el('span', {}, `${P.minutes} minutes`), el('span', {}, `Total ${P.max} marks`))));
+    pcGroups(P.items).forEach(g => { const first = g.parts[0];
+      const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.lead ? pcLead(first.lead) : null, pcImg(P, first)));
+      g.parts.forEach((q, k) => { const solo = g.parts.length === 1;
+        const pe = el('div', { class: 'pcpart', id: 'pcp-' + q.id }, solo ? null : el('span', { class: 'pcpl' }, `(${q.part})`), el('div', { class: 'pcpbody' }, k > 0 ? pcImg(P, q) : null, el('p', { class: 'pcprompt' }, q.prompt)), el('span', { class: 'pcmk' }, `[${q.pts}]`));
+        partBody(q, pe.querySelector('.pcpbody')); qe.querySelector('.pcqbody').append(pe); });
+      sheet.append(qe); });
+    return sheet;
+  }
+  async function viewPcExam(id) {
+    const m = $main(); if (isGuest()) { m.append(guestWall('Sign up free to sit a Progress Check paper')); return; }
+    let P; try { P = (await Backend.paper('get', { id, learnerId: st.id })).paper; } catch (x) { m.append(el('section', { class: 'card' }, el('h2', {}, 'This paper is not open for you'), el('p', {}, x && x.code === 'not_enrolled' ? 'Progress Check papers are part of the course for this stage.' : errText(x)), el('a', { class: 'btn small', href: '#pc' }, '← Progress Check'))); return; }
+    const dk = 'pc' + id, draft = fdLoad(dk) || { answers: {}, ts: Date.now() }, save = () => fdSave(dk, draft);
+    const title = `${P.title} · Progress Check`, nQ = pcGroups(P.items).length;
+    if (!UI.testOn || UI.examKey !== 'P' + id) {
+      UI.testOn = false;
+      m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, passTxt: 'Score', resume: draft.deadline > Date.now(),
+        extra: [`${P.note || 'A Camday paper.'} The whole paper is on one page, like the printed test. Every part is marked when you hand in, and you then see the mark scheme.`],
+        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); sitting(draft, { fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
+          catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+      return;
+    }
+    const route = location.hash.slice(1);
+    if (!Guard.on || Guard.route !== route) { if (draft.inRoom) { draft.leaves = (draft.leaves || 0) + 1; (draft.leaveLog = draft.leaveLog || []).push({ kind: 'reopened', at: new Date().toISOString() }); }
+      draft.inRoom = true; save(); guardOn(route, draft, save); if ((draft.leaves || 0) > 0 && draft.leaves < EXAM_MAX_LEAVES) setTimeout(() => leaveWarn(draft), 50); }
+    const clock = el('span', { class: 'examclock', id: 'examClock', role: 'timer', 'aria-live': 'off' }), saved = el('span', { class: 'muted', 'aria-live': 'polite' });
+    subbar('', el('span', { class: 'ttl' }, title), el('span', { class: 'exam-badge' }, 'PROGRESS CHECK'), clock);
+    let warned = false, done = false;
+    const answered = q => { const r = draft.answers[q.id]; return r != null && r !== '' && !(Array.isArray(r) && !r.some(x => x != null && String(x).trim() !== '')) && !(r && typeof r === 'object' && !Array.isArray(r) && 'v' in r && !String(r.v).trim()); };
+    const prog = el('div', { class: 'exprog', role: 'progressbar', 'aria-label': 'Parts answered', 'aria-valuemin': '0', 'aria-valuemax': String(P.items.length) }, el('i'), el('span'));
+    const drawProg = () => { const n = P.items.filter(answered).length; prog.firstChild.style.width = (n / P.items.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${P.items.length} parts answered`; prog.setAttribute('aria-valuenow', String(n)); };
+    const sheet = pcSheet(P, (q, host) => QE.renderBody(q, host, { seed: st.id + 'P' + id, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); save(); saved.textContent = 'Saved ' + new Date().toLocaleTimeString(); drawProg(); } }));
+    async function send(reason) {
+      if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
+      draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
+      const wait = modal('Marking…', 'Please keep this page open.', []);
+      try { clearInterval(timer); guardOff(); await Backend.paper('submit', { id, learnerId: st.id, answers: draft.answers, clientKey: draft.key, meta: { leaves: draft.leaves || 0, auto: reason !== 'student', reason } });
+        try { localStorage.removeItem(fdKey(dk)); } catch (e) { } UI.testOn = false; UI.examKey = null; wait(); go('pcr-' + id); }
+      catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      finally { UI.submitting = false; }
+    }
+    Guard.submit = r => send(r); if ((draft.leaves || 0) >= EXAM_MAX_LEAVES) setTimeout(() => send('leaves'), 50);
+    const finish = timeUp => { if (timeUp) { modal('Time is up', 'Your paper is being handed in now.', []); setTimeout(() => { document.querySelectorAll('.modal-bg').forEach(b => b.remove()); send('time'); }, 900); return; }
+      const blank = P.items.filter(q => !answered(q)).length;
+      modal('Hand in your paper?', blank ? `${blank} part${blank > 1 ? 's are' : ' is'} not answered and ${mmss(draft.deadline - Date.now())} is left. Hand in now?` : 'After you hand in you will see your marks and the mark scheme.', [{ t: 'Go back', cls: 'ghost' }, { t: 'Hand in', cls: 'primary', on: send }]); };
+    const tick = () => { const left = draft.deadline - Date.now(); clock.textContent = '⏱ ' + mmss(left) + ' left'; clock.classList.toggle('warn', left < 5 * 60000); clock.classList.toggle('crit', left < 60000);
+      if (left < 5 * 60000 && !warned) { warned = true; toast('5 minutes left – check your answers.'); } if (left <= 0 && !done) { done = true; clearInterval(timer); finish(true); } };
+    clearInterval(timer); timer = setInterval(tick, 1000); tick(); drawProg();
+    m.append(prog, sheet, el('div', { class: 'pcend' }, el('p', { class: 'muted' }, 'End of paper. ', saved), el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in')));
+  }
+  // what the learner wrote, as text, for the mark scheme page
+  function pcSaid(q, r) {
+    if (r == null || r === '') return '—';
+    switch (q.type) {
+      case 'mcq': return (q.options[r] || {}).t || '—';
+      case 'multi': return (r || []).map(i => (q.options[i] || {}).t).filter(Boolean).join(' • ') || '—';
+      case 'cloze': return (r || []).map(x => x || '…').join(' / ');
+      case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${r.u ? ' ' + r.u : q.unit ? ' ' + q.unit : ''}` : '—';
+      case 'match': return Object.entries(r || {}).map(([l, x]) => `${l} → ${x}`).join('; ') || '—';
+      default: return String(r);
+    }
+  }
+  async function viewPcResult(id) {
+    const m = $main(); let R; try { R = await Backend.paper('result', { id, learnerId: st.id }); } catch (x) { return go('pcx-' + id); }
+    const P = R.paper, res = R.result, a = R.attempt;
+    m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: '#pc' }, 'Progress Check'), ` › ${P.title}`));
+    m.append(el('section', { class: 'card', id: 'pcResult' }, el('div', { class: 'resultbig' }, ring(res.pct, res.pct >= 50), el('div', {}, el('span', { class: 'eyebrow' }, `PROGRESS CHECK · ${P.title.toUpperCase()}`),
+      el('h2', { style: 'margin:0', id: 'pcScore' }, `${+res.score.toFixed(2)}/${res.max} (${res.pct.toFixed(1)}%)`),
+      el('p', { style: 'margin:4px 0' }, a.duration != null ? `Time taken: ${Math.floor(a.duration / 60)} min ${a.duration % 60} s of ${P.minutes} min` : ''), leavesNote(a))),
+      el('div', { class: 'weak' }, ...Object.entries(res.byObj).map(([o, b]) => { const pct = b.max ? b.got / b.max * 100 : 0;
+        return el('div', { class: 'wk' }, el('b', {}, PC_AREA[o] || o), el('div', { class: 'pbar' + (pct < 50 ? ' red' : '') }, el('i', { style: `width:${Math.max(2, pct)}%` })), el('small', { class: 'muted' }, `${+b.got.toFixed(2)}/${b.max} marks`)); })),
+      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit this paper again'), el('a', { class: 'btn small', href: '#pc' }, 'All papers'))));
+    m.append(el('h2', { style: 'margin:18px 0 8px' }, 'Your paper with the mark scheme'), pcSheet(P, (q, host) => { const p = res.per[q.id] || { pts: 0, max: q.pts }, s = res.scheme[q.id] || {}, full = p.pts >= p.max, none = !p.pts;
+      host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), el('p', {}, pcSaid(q, R.answers[q.id]))),
+        el('b', { class: 'pcgot' }, `${+(p.pts || 0).toFixed(2)}/${p.max}`)),
+        el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || ''), s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null)); }));
   }
 
   /* ---------- word games (Stages 1–6, every subject): one player level, saved with the learner ---------- */
@@ -4398,11 +4507,11 @@
     if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));
     document.body.classList.toggle('tiny', !!(C && C.unit && C.unit.tiny));   // Stages 1–2: picture lessons, questions read aloud   // Stages 3–4: bigger, simpler question cards
-    if (r !== 'test' && !/^(fx|cpx|chx)-/.test(r)) UI.testOn = false;
+    if (r !== 'test' && !/^(fx|cpx|chx|pcx)-/.test(r)) UI.testOn = false;
     document.body.classList.remove('menu-open', 'toc-open');
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
-    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r);
+    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^(pcx|pcr)-[a-z0-9-]{3,40}$/.test(r) || r === 'pc' || /^ch[xpr]-[a-z]+-\d{2}$/.test(r);
     const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r);   // course pages are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
     if (r === 'board' && !LEADERBOARD) { location.replace('#home'); return; }   // old parent-area links
@@ -4420,7 +4529,7 @@
     let skel = null; const skT = setTimeout(() => { if (seq !== renderSeq || m.children.length) return; skel = Loading.skeleton(/^stage-|^(bank|board|tests|checkpoint|final|profile)$/.test(r) ? 'rows' : 'cards'); m.append(skel); }, 140);
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
-      const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
+      const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const pcm = r.match(/^(pcx|pcr)-([a-z0-9-]{3,40})$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
       if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
       else if (r.startsWith('ctest-')) await viewClassTest(r.slice(6));
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   /* old Read links open the Reading round of Practice */ else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
@@ -4430,6 +4539,8 @@
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }
+      else if (pcm && st) { if (pcm[1] === 'pcx') await viewPcExam(pcm[2]); else await viewPcResult(pcm[2]); }
+      else if (r === 'pc' && st) await viewPc();
       else if (/^game-[a-z]+$/.test(r)) await viewGame(r.slice(5));
       else if (chm) { if (chm[1] === 'chl') await viewChList(chm[2]); else if (!st) go('signin'); else if (chm[1] === 'chx') await viewChExam(chm[2], chm[3]); else if (chm[1] === 'chp') await viewChPractice(chm[2], chm[3]); else await viewChResult(chm[2], chm[3]); }
       else if (pm && st) { if (isGuest() && pm[1] !== 'stage') m.append(guestWall('Sign up free to continue')); else if (pm[1] === 'stage') await viewStage(+pm[2]); else if (pm[1] === 'checkout') await viewCheckout(+pm[2]); else if (pm[1] === 'fx') await viewFinalExam(pm[2]); else await viewFinalResult(pm[2]); }

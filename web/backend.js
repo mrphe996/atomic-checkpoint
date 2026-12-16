@@ -232,6 +232,21 @@
         const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES;
         if (!D.starts[k] || Date.parse(D.starts[k]) + minutes * 60000 + TestRules.GRACE_S * 1000 < Date.now()) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
         return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(D.starts[k]) < 10000 }; },
+      // Progress Check papers (live: edge function `paper`); the demo keeps the keys in content/demo/papers/ (git-ignored)
+      async paper(action, b) { b = b || {}; const full = async id => { const r = await fetch(`content/demo/papers/${id}.json`); if (!r.ok) throw err('no_paper'); return r.json(); };
+        if (action === 'list') { const r = await fetch('content/demo/papers/index.json'); const all = r.ok ? await r.json() : []; return { papers: all.filter(p => p.stage === Number(b.stage)) }; }
+        mine(b.learnerId); const A = (D.pcAttempts = D.pcAttempts || {})[b.learnerId] = (D.pcAttempts || {})[b.learnerId] || [];
+        if (action === 'mine') return { attempts: A.map(a => a.sum).reverse() };
+        const P = await full(b.id), unit = 'pc-' + P.id, k = `${b.learnerId}|${unit}|1`; D.starts = D.starts || {};
+        if (action === 'get') return { paper: PaperCore.publicPaper(P) };
+        if (action === 'start') { const live = D.starts[k] && Date.parse(D.starts[k]) + (P.minutes + 2) * 60000 > Date.now(); if (!live) D.starts[k] = new Date().toISOString(); save();
+          return { startedAt: D.starts[k], now: new Date().toISOString(), deadline: Date.parse(D.starts[k]) + P.minutes * 60000, fresh: !live }; }
+        if (action === 'submit') { const same = A.find(a => a.key === b.clientKey); if (same) return { attempt: same.sum, result: PaperCore.mark(P, same.answers), duplicate: true };
+          const r = PaperCore.mark(P, b.answers), at = D.starts[k], m = b.meta || {};
+          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: at ? Math.round((Date.now() - Date.parse(at)) / 1000) : null, leaves: m.leaves || 0, auto: !!m.auto };
+          A.push({ key: b.clientKey, answers: b.answers, sum }); delete D.starts[k]; save(); return { attempt: sum, result: r }; }
+        if (action === 'result') { const a = A.filter(x => x.sum.paper === P.id).pop(); if (!a) throw err('no_attempt'); return { attempt: a.sum, answers: a.answers, result: PaperCore.mark(P, a.answers), paper: PaperCore.publicPaper(P) }; }
+        throw err('action'); },
       async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
         const first = !((D.progress[lid] || {})[unit]); (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
         if (unit === 'placement' && first && state && state.results && Object.keys(state.results).length)   // same as the queue_placement_email trigger
@@ -571,6 +586,8 @@
       async working(b) { return this.tutor(Object.assign({ action: 'working' }, b)); },
       async explainMark(b) { return this.tutor(Object.assign({ action: 'explain' }, b)); },
       async speak(b) { try { return await api('speak', { method: 'POST', body: b }); } catch (e) { return { via: 'none' }; } },
+      async paper(action, b) { const r = await fetch(`${URL_}/functions/v1/paper`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...(b || {}) }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j; },
       async tutor(b) { try { const r = await fetch(`${CFG.supabaseUrl}/functions/v1/tutor`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: CFG.supabaseAnonKey || '', 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
         return r.ok ? await r.json() : { via: 'none', reason: r.status === 401 ? 'sign_in' : 'server' }; } catch (e) { return { via: 'none', reason: 'server' }; } },
       // licensed audio: only for signed-in users, fetched with the login token and played from memory (never a public URL)

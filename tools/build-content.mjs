@@ -227,7 +227,7 @@ export function build(file, { check = false } = {}) {
   }
   if (!check) { // the browser uses the same marking/test rules as the server
     const out = path.join(ROOT, 'web/shared'); fs.mkdirSync(out, { recursive: true });
-    for (const f of ['grade-core.js', 'test-rules.js', 'report-core.js', 'study-core.js']) fs.copyFileSync(path.join(ROOT, 'shared', f), path.join(out, f));
+    for (const f of ['grade-core.js', 'test-rules.js', 'report-core.js', 'study-core.js', 'paper-core.js']) fs.copyFileSync(path.join(ROOT, 'shared', f), path.join(out, f));
   }
   return { name, errs, warn };
 }

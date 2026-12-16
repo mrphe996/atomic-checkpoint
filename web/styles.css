@@ -3077,3 +3077,29 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .dmca{display:inline-flex;margin-top:6px;border:1.5px solid var(--ink,#222);border-radius:6px;overflow:hidden;text-decoration:none;font:700 12px/1 Lexend,sans-serif;letter-spacing:.04em}
 .dmca b{background:#222;color:#fff;padding:6px 8px}.dmca span{background:#fff;color:#222;padding:6px 8px}.dmca:hover span{background:#FFE555}.dmca:focus-visible{outline:3px solid #287C34;outline-offset:2px}
 
+/* Progress Check paper: one sheet like the printed test – question number in the margin, parts (a) (b), marks [n] on the right */
+.pcsheet{max-width:860px;margin:0 auto 18px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;gap:6px}
+.pccover{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:6px;border-bottom:2px solid #222}
+.pccover b{display:block;font-size:22px}.pccover span{color:#555}.pccover-r{display:flex;flex-direction:column;align-items:flex-end;font-weight:600}
+.pcq{display:grid;grid-template-columns:40px 1fr;gap:6px;padding:18px 0;border-bottom:1px solid #E4E4E4}
+.pcq:last-child{border-bottom:0}
+.pcqn{font:700 20px/1.3 Lexend,sans-serif}
+.pcqbody{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pclead p{margin:0 0 6px}
+.pctable{border-collapse:collapse;margin:8px 0;font-size:15px}
+.pctable th,.pctable td{border:1px solid #CACACA;padding:6px 10px;text-align:center}.pctable th{background:#FFF7CC;font-weight:600}
+.pcfig{margin:4px 0;text-align:center}.pcfig img{max-width:min(100%,440px);height:auto}.pcfig figcaption{font-size:13px;color:#666}
+.pcpart{display:grid;grid-template-columns:34px 1fr 36px;gap:6px;align-items:start;padding-top:6px}
+.pcpart:has(> .pcpbody:first-child){grid-template-columns:1fr 36px}
+.pcpl{font-weight:600;padding-top:1px}
+.pcpbody{min-width:0}.pcpbody .qbody{margin-top:6px}
+.pcprompt{margin:0}
+.pcmk{text-align:right;font-weight:600;color:#444;align-self:end}
+.pcpbody textarea{min-height:110px}
+.pcend{max-width:860px;margin:0 auto 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pcmark{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px solid #E4E4E4}
+.pcmark.ok{background:#E8F9E8;border-color:#BEF2BD}.pcmark.part{background:#FFF7CC;border-color:#FFE555}.pcmark.no{background:#FFEAF5;border-color:#f5c2d9}
+.pcmark small,.pcms small{display:block;font-size:12px;color:#666;font-weight:600}.pcmark p,.pcms p{margin:2px 0}
+.pcgot{white-space:nowrap;font-size:16px}
+.pcms{margin-top:6px;padding:8px 12px;border-left:3px solid #287C34;background:#F7FBF7;border-radius:0}
+@media (max-width:640px){.pcsheet{padding:16px 14px;border-radius:14px}.pcq{grid-template-columns:28px 1fr}.pcpart{grid-template-columns:28px 1fr 30px}}

@@ -1,0 +1,66 @@
+// node tests/paper-core.test.mjs — the Atomic Paper Format reader and Progress Check marking
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const PC = require('../shared/paper-core.js');
+let n = 0; const t = (name, f) => { f(); n++; console.log('ok', name); };
+
+const SRC = `paper: test-p1
+subject: Science
+stage: 7
+minutes: 30
+=== 1
+Look at the table.
+| a | b |
+| 1 | 2 |
+img: x.svg | a picture
+--- a [1] mcq BIO
+Which one?
+- right *
+- wrong
+--- b [2] cloze PHY
+Fill the gaps.
+text: Energy is {1} and {2}.
+gap: kinetic | movement
+gap: stored
+=== 2
+--- a [2] explain CHE
+Explain.
+point: heat = heat|warm
+point: escape = escape|evaporat
+need: 2
+--- b [1] short CHE
+Name it.
+accept: filtrate | /filtrat/
+--- c [2] num TWS
+Mean?
+answer: 100
+unit: cm
+`;
+const P = PC.parse(SRC);
+t('reads the paper fields and parts', () => {
+  assert.equal(P.id, 'test-p1'); assert.equal(P.minutes, 30); assert.equal(P.items.length, 5); assert.equal(P.max, 8);
+  const a = P.items[0]; assert.equal(a.id, 'test-p1-q1a'); assert.equal(a.qn, 1); assert.equal(a.part, 'a'); assert.equal(a.img, 'x.svg'); assert.equal(a.cap, 'a picture');
+  assert.match(a.lead, /\| 1 \| 2 \|/); assert.equal(P.items[1].lead, undefined);
+});
+t('the public paper has no answers', () => {
+  const s = JSON.stringify(PC.publicPaper(P));
+  for (const secret of ['"ok"', 'kinetic', 'filtrat', 'rubric', '"answer"', 'evaporat']) assert.ok(!s.includes(secret), secret);
+  assert.ok(s.includes('"qn":1') && s.includes('{1}'));
+});
+t('all right = full marks', () => {
+  const r = PC.mark(P, { 'test-p1-q1a': 0, 'test-p1-q1b': ['kinetc', 'stored'], 'test-p1-q2a': 'it gets warm and particles escape', 'test-p1-q2b': 'Filtrate', 'test-p1-q2c': { v: '100', u: 'cm' } });
+  assert.equal(r.score, 8); assert.equal(r.pct, 100); assert.deepEqual(r.byQ[2], { got: 5, max: 5 });
+});
+t('a short exam answer still scores its points (no 6-word rule)', () => {
+  const r = PC.mark(P, { 'test-p1-q2a': 'heat' }); assert.equal(r.per['test-p1-q2a'].pts, 1);
+});
+t('blank or wrong = 0, and the mark scheme comes back', () => {
+  const r = PC.mark(P, { 'test-p1-q1a': 1 }); assert.equal(r.score, 0); assert.equal(r.scheme['test-p1-q1a'].answer, 'right'); assert.match(r.scheme['test-p1-q2a'].answer, /heat/);
+});
+t('mistakes in a paper file are reported with the line', () => {
+  assert.throws(() => PC.parse('paper: x-1\n=== 1\n--- a [1] mcq\nQ\n- a\n- b'), /right one/);
+  assert.throws(() => PC.parse('paper: x-1\n=== 1\n--- a [1] cloze\ntext: {1} {2}\ngap: a'), /gap/);
+  assert.throws(() => PC.parse('paper: x-1\n--- a [1] mcq'), /line 2/);
+});
+console.log(`${n} passed`);

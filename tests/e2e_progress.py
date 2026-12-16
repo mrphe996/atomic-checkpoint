@@ -1,0 +1,41 @@
+"""Progress Check: a paper written in the Atomic Paper Format is listed in Tests & exams, sat on one page laid out like the
+Cambridge test (question numbers, parts, [marks]), handed in, marked, and shown back with the mark scheme. Server on :8765."""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from playwright.sync_api import sync_playwright
+from _nostory import nostory
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
+def go(pg, h, sel): pg.evaluate(f"location.hash='x';location.hash='{h}'"); pg.wait_for_selector(sel, timeout=15000)
+SIGNUP = """(async()=>{ await Backend.signUp({email:'pc1@example.com',password:'password123',name:'Pc Kid',birthYear:2013,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); })()"""
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
+    for size in [(1280, 900), (390, 844)]:
+        pg = b.new_page(viewport={'width': size[0], 'height': size[1]}); errs = []; tag = 'desktop' if size[0] > 500 else 'phone'
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core'); nostory(pg)
+        pg.evaluate(SIGNUP); pg.wait_for_timeout(2000); pg.evaluate("Core.enrol(7, '0')"); pg.wait_for_timeout(1200)
+        go(pg, 'tests', '#pcCard'); ok(True, f'[{tag}] P1 Tests & exams shows the Progress Check card')
+        go(pg, 'pc', '#pcList'); ok('Science · Stage 7 · Paper 1' in pg.inner_text('#pcList'), f'[{tag}] P2 The paper is listed with its marks')
+        pg.click('[data-pc="sci7-p1"]'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(500)
+        ok(pg.locator('.pcq').count() == 10 and pg.locator('.pcpart').count() == 32, f'[{tag}] P3 One sheet: 10 questions, 32 parts')
+        ok(pg.inner_text('#pcp-sci7-p1-q1a .pcmk') == '[3]' and pg.inner_text('#pcq1 .pcqn') == '1' and '(a)' in pg.inner_text('#pcp-sci7-p1-q1a'), f'[{tag}] P4 Question number, part letter and [marks] as on the printed paper')
+        ok(pg.locator('#pcq6 table.pctable tr').count() == 5 and pg.locator('#pcq1 .pcfig img').count() == 1, f'[{tag}] P5 Tables and diagrams in the lead-in')
+        ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f'[{tag}] P6 No sideways scrolling')
+        # answer: 1b right (cell membrane, first option), 2a spider, 3b friction, 9c a slip in "gravity", 6d a short two-point answer
+        pg.locator('#pcp-sci7-p1-q1b .opt').first.click()
+        pg.fill('#pcp-sci7-p1-q2a input', 'spider'); pg.fill('#pcp-sci7-p1-q3b input', 'friction'); pg.fill('#pcp-sci7-p1-q9c input', 'gravty')
+        pg.fill('#pcp-sci7-p1-q6d textarea', 'neutralisation, the acid is cancelled'); pg.wait_for_timeout(400)
+        ok('5 of 32' in pg.inner_text('.exprog'), f'[{tag}] P7 Progress counts answered parts')
+        pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000)
+        ok(pg.inner_text('#pcScore').startswith('6/50'), f'[{tag}] P8 Marked on hand-in: 6/50 ({pg.inner_text("#pcScore")})')
+        ok('cell membrane' in pg.inner_text('#pcp-sci7-p1-q1b') and '1/1' in pg.inner_text('#pcp-sci7-p1-q1b .pcgot'), f'[{tag}] P9 Each part shows the answer, the marks and the mark scheme')
+        ok('neutralisation' in pg.inner_text('#pcp-sci7-p1-q6d .pcms').lower(), f'[{tag}] P10 The mark scheme shows the marking points')
+        ok('null' not in pg.inner_text('#pcSheet') + pg.inner_text('#pcResult'), f'[{tag}] P11 No stray "null" text')
+        go(pg, 'pc', '#pcList'); ok('6/50' in pg.inner_text('#pcList'), f'[{tag}] P12 The list shows the score')
+        ok(not errs, f'[{tag}] P13 No page errors {errs[:2]}')
+        if tag == 'desktop': pg.goto(BASE + '#pcr-sci7-p1'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.screenshot(path='/tmp/pc-result.png', full_page=False)
+        pg.close()
+    b.close()
+fails = [l for l in LOG if l.startswith('FAIL')]
+print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); sys.exit(1 if fails else 0)
