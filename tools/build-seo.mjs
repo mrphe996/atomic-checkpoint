@@ -1,18 +1,37 @@
 #!/usr/bin/env node
-// robots.txt and sitemap.xml. Search engines get one address: the home page (the app). The old plain course pages
-// (/science/, /maths/, /english/ and /…/stage-N/) are gone and vercel.json sends them to the app with a 301,
-// so Google replaces them with the home page. Runs in `npm run build`; SITE_URL sets the address (default https://camday.academy).
+// Addresses Google can list under "Camday" (sitelinks): /science/, /maths/, /english/, /pricing/, /schools/, /signin/.
+// Each is a copy of the home page (the real app, not a separate site) with its own title, description, canonical and
+// crawlable heading; web/route.js turns it into the app at that section. Plus sitemap.xml and robots.txt.
+// The old stage pages (/maths/stage-7/ …) are sent to their subject by vercel.json (301).
+// Runs in `npm run build` after build-bundle, so the copies load the bundled app. SITE_URL sets the address.
 import fs from 'node:fs';
 const W = new URL('../web/', import.meta.url).pathname;
 const SITE = (process.env.SITE_URL || 'https://camday.academy').replace(/\/$/, '');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const PAGES = [
+  ['science', 'courses-science', 'Cambridge Science online, Stages 1 to 9 – Camday', 'Cambridge Primary and Lower Secondary Science, Stages 1 to 9: lesson videos that ask questions, virtual experiments, practice for every topic and Unit Tests.'],
+  ['maths', 'courses-maths', 'Cambridge Mathematics online, Stages 1 to 9 – Camday', 'Cambridge Primary and Lower Secondary Mathematics, Stages 1 to 9: lesson videos, practice with worked steps for every topic, Unit Tests and Checkpoint-style papers.'],
+  ['english', 'courses-esl', 'Cambridge English (ESL) online, Stages 1 to 9 – Camday', 'Cambridge English as a Second Language, Stages 1 to 9: listening, speaking, reading, writing and grammar practice for every unit.'],
+  ['pricing', 'pricing', 'Prices and plans – Camday', 'Camday plans: 6 months or 1 year per stage, Science, Mathematics and English, with a free trial unit.'],
+  ['schools', 'schools', 'Camday for schools and tutors', 'Camday for schools, centres and tutors: classes, homework, class tests and progress for every student.'],
+  ['signin', 'signin', 'Log in – Camday', 'Log in to Camday to continue your lessons, practice and Unit Tests.'],
+];
+const home = fs.readFileSync(W + 'index.html', 'utf8');
+const put = (h, re, to) => { if (!re.test(h)) throw new Error('build-seo: index.html no longer has ' + re); return h.replace(re, to); };
+for (const [slug, route, title, desc] of PAGES) {
+  const url = `${SITE}/${slug}/`;
+  let h = put(home, /<meta charset="utf-8">/, `<meta charset="utf-8">\n<meta name="camday-route" content="${route}">\n<script src="/route.js"></script>`);
+  h = put(h, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  h = put(h, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  h = put(h, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
+  h = put(h, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
+  h = put(h, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+  h = put(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
+  h = put(h, /<h1>[^<]*<\/h1>\n<p>[^<]*<\/p>/, `<h1>${esc(title)}</h1>\n<p>${esc(desc)}</p>`);
+  h = h.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)/g, '$1="/');   // the page sits at /slug/: its files must load from the site root
+  fs.rmSync(W + slug, { recursive: true, force: true }); fs.mkdirSync(W + slug); fs.writeFileSync(W + slug + '/index.html', h);
+}
 const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(W + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`);
+fs.writeFileSync(W + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...PAGES.map(p => p[0] + '/')].map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(W + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-// the old course addresses Google already knows: each answers with a page that sends the visitor straight to the app,
-// is marked noindex and names the home page as canonical, so Google drops it and keeps the home page
-// (vercel.json also has 301 redirects for them; this covers hosts where those do not apply)
-const stub = to => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/"><meta http-equiv="refresh" content="0; url=${to}"><title>Camday</title></head><body><p><a href="${to}">Camday</a></p></body></html>\n`;
-for (const [slug, hash] of [['science', 'science'], ['maths', 'maths'], ['english', 'esl']])
-  for (const sub of ['', ...Array.from({ length: 9 }, (_, i) => `stage-${i + 1}/`)]) {
-    const dir = W + `${slug}/${sub}`; fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(dir + 'index.html', stub(`/#courses-${hash}`)); }
-console.log(`seo: sitemap.xml (home page only), robots.txt (${SITE})`);
+console.log(`seo: ${PAGES.length} section pages, sitemap.xml, robots.txt (${SITE})`);
