@@ -227,14 +227,14 @@
     // the legal company line, from the site settings (only the parts that are set)
     // DMCA.com protection badge: the link to our certificate is what DMCA.com checks (refurl = this page); drawn here because the site CSP blocks DMCA's script and CSS
     const dmcaBadge = () => el('a', { class: 'dmca', id: 'DMCA-badge', href: `https://www.dmca.com/Protection/Status.aspx?ID=cd6210fe-d3a0-428c-867e-281a0a6e3569&refurl=${encodeURIComponent(location.origin + location.pathname)}`, title: 'DMCA.com Protection Status', target: '_blank', rel: 'noopener' }, el('b', {}, 'DMCA'), el('span', {}, 'PROTECTED'));
-    const companyLine = () => { const c = (window.ATOMIC_CONFIG || {}).company || {}; return [c.name && el('span', { class: 'fco' }, el('b', {}, c.name)), c.taxId && el('span', { class: 'fco' }, 'Tax code: ', c.taxId), c.address && el('span', { class: 'fco' }, 'Address: ', c.address)].filter(Boolean); };
+    const companyLine = () => { const c = (window.ATOMIC_CONFIG || {}).company || {}; return [c.name && el('span', { class: 'fco' }, el('b', {}, c.name)), c.taxId && el('span', { class: 'fco' }, 'Tax code: ', c.taxId), c.address && el('span', { class: 'fco' }, 'Address: ', c.address), c.phone && el('span', { class: 'fco' }, 'Hotline: ', el('a', { href: 'tel:' + c.phone.replace(/\s/g, '') }, c.phone)), c.email && el('span', { class: 'fco' }, 'Email: ', el('a', { href: 'mailto:' + c.email }, c.email))].filter(Boolean); };
     const fcol = (h, links) => el('nav', { class: 'fcol', 'aria-label': h }, el('h3', {}, h), el('ul', {}, ...links.map(([l, href]) => el('li', {}, el('a', { href }, l)))));
     const foot = el('footer', { class: 'foot' }, el('div', { class: 'in' },
       el('div', { class: 'fcols footnav' },
         fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
         fcol('Products', [['Camday learning platform', '#courses'], ['Tutor Camday (AI)', '#plans'], ['Camday for schools', '#schools'], ['Experiments & simulations', 'sim/']]),
-        fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help']]),
-        fcol('Legal', [['Terms & conditions', '#terms'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
+        fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help'], ['Contact', '#contact']]),
+        fcol('Legal', [['Terms & conditions', '#terms'], ['Refund & after-sales policy', '#refund'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), langPick(), dmcaBadge())),
       el('div', { class: 'fbase' },
         el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education', ...companyLine()))));
@@ -4241,7 +4241,8 @@
     m.append(el('div', {}, el('span', { class: 'eyebrow' }, 'HELP CENTRE'), el('h1', { style: 'margin:4px 0' }, 'How can we help?')), faq(),
       el('section', { class: 'card' }, el('h2', {}, 'Contact us'),
         Core.S.me ? el('div', { class: 'form' }, field('Topic', kind), field('Message', msg), e, el('button', { class: 'btn primary', type: 'button', id: 'helpSend', onclick: async () => { try { await Backend.report({ kind: kind.value, message: msg.value.trim() }); msg.value = ''; ok.textContent = 'Thanks – we have your message and will reply by email.'; } catch (x) { e.textContent = errText(x); } } }, 'Send'), ok)
-          : el('p', {}, 'Email ', el('b', {}, ((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com'), ' or ', el('a', { href: '#signin' }, 'sign in'), ' to send a message from here.')));
+          : el('p', {}, 'Email ', el('b', {}, ((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com'), ' or ', el('a', { href: '#signin' }, 'sign in'), ' to send a message from here.'),
+        el('p', { class: 'muted' }, 'Hotline 0333 373 106 · ', el('a', { href: '#contact' }, 'All contact details'), ' · ', el('a', { href: '#refund' }, 'Refund and after-sales policy'))));
   }
   function reportQuestion(q) {
     const kind = el('select', {}, ...[['wrong_answer', 'The marked answer looks wrong'], ['unclear', 'The question is unclear'], ['typo', 'Spelling or typing mistake'], ['video', 'Problem with the video'], ['other', 'Something else']].map(([v, t]) => el('option', { value: v }, t)));
@@ -4257,25 +4258,25 @@
       el('button', { class: 'btn primary', type: 'button', id: 'vfBtn', onclick: async () => { const r = await Backend.verifyCertificate(code.value); out.innerHTML = ''; out.append(r ? el('div', { class: 'banner ok' }, `✓ Genuine: ${r.name_on_certificate} completed the Camday course for Cambridge Stage ${r.stage} Science on ${String(r.issued_at).slice(0, 10)}.`) : el('div', { class: 'banner adv' }, 'No certificate has this code.')); } }, 'Check'), out)));
   }
 
-  /* ---------- legal (drafts – to be reviewed by a lawyer before launch) ---------- */
+  /* ---------- legal: terms, refund and after-sales, privacy, cookies, contact (in force from 16 Dec 2026) ---------- */
   function li(items) { // a string, or a run [text, ['a', route, label], text] that ends at a closing ')' item
     const out = []; let cur = null;
-    items.forEach(x => { if (Array.isArray(x)) { cur.append(el('a', { href: '#' + x[1] }, x[2])); } else if (cur && x === ').') { cur.append(x); cur = null; } else { cur = el('li', {}, x); out.push(cur); } });
+    items.forEach(x => { if (Array.isArray(x)) { cur.append(el('a', { href: '#' + x[1] }, x[2])); } else if (cur && (x === ').' || x === '.')) { cur.append(x); cur = null; } else { cur = el('li', {}, x); out.push(cur); } });
     return out;
   }
   function legal(title, sections) {
     const m = $main();
-    m.append(el('article', { class: 'card legal' }, el('div', { class: 'banner adv' }, 'Draft for legal review – not yet in force. Version ' + ((window.ATOMIC_CONFIG || {}).legalVersion || '2026-11-draft') + '.'), LANG !== 'en' ? el('div', { class: 'banner info', id: 'legalLangNote' }, 'This translation is for reference. The English version is the one that applies.') : null,
+    m.append(el('article', { class: 'card legal' }, el('p', { class: 'muted', id: 'legalVer' }, 'In force from 16 December 2026.'), LANG !== 'en' ? el('div', { class: 'banner info', id: 'legalLangNote' }, 'This translation is for reference. The English version is the one that applies.') : null,
       el('h1', {}, title), ...sections.flatMap(([h, ...ps]) => [el('h2', {}, h), ...ps.map(p => Array.isArray(p) ? el('ul', {}, ...li(p)) : el('p', {}, p))])));
   }
   const viewPrivacy = () => legal('Privacy notice', [
-    ['Who we are', 'Camday (“Camday”, “we”) runs the Camday Checkpoint courses. Contact: ' + (((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com') + '.'],
+    ['Who we are', 'Camday is run by Atomic Education Training and Technology Company Limited (tax code 0110603466), which decides how your personal data is used. Privacy questions and requests: privacy@camday.academy.'],
     ['Who this notice is for', 'Learners who use Camday and their parents or guardians.', ['A short version written for learners (see ', ['a', 'privacy-kids', 'For learners'], ').']],
     ['What we collect and why', ['Guests: nothing is sent to us. A guest’s progress is kept only in their own browser until they create an account.',
       'Account: name, email, password (stored hashed by our authentication provider), year of birth, school year, country and school – to run the account, check the course suits you and apply the right law.',
       'Optional parent or guardian email: used only to send one short email when the learner finishes a unit. It can be changed or removed at any time in Settings.',
       'Learning records: answers, progress, test results – to give feedback, mark tests, show progress and issue certificates.',
-      'Payments: card payments are handled by Dodo Payments as Merchant of Record; we receive only the payment status, never card details.']],
+      'Payments: plans are paid by bank transfer. To confirm your order we receive the details our bank shows us – payer name, amount, time and transfer message. We never see your card or your bank login.']],
     ['High privacy by default', 'We follow the UK Age Appropriate Design Code (Children’s code): we collect the minimum, there is no advertising and no profiling for advertising, no geolocation and no public profile.'],
     ['Where data is stored', 'Our database and authentication run on Supabase; the website runs on Vercel; emails will be sent by an email provider such as Resend. Data may be processed outside your country; we use contractual safeguards for international transfers.'],
     ['How long we keep data', 'While the account is open. When you delete the account, all your data is deleted at once; backups are overwritten within 30 days.'],
@@ -4294,16 +4295,37 @@
       el('p', { class: 'muted' }, 'This is a short summary of our ', el('a', { href: '#privacy' }, 'Privacy notice'), '.')));
   }
   const viewTerms = () => legal('Terms of use', [
-    ['The service', 'Camday provides online courses for Cambridge Primary and Lower Secondary learners: Science Stages 3 to 9 and Mathematics Stages 3 to 9. Courses are written by Camday and aligned to the Cambridge Primary Science (0097), Lower Secondary Science (0893), Primary Mathematics (0096) and Lower Secondary Mathematics (0862) curriculum frameworks. Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'],
-    ['Who the course is for', 'The courses are designed for learners aged about 11 to 14. Anyone can try topic 3.1 of Science Stage 7 as a guest. Learners create their own free account to save progress; each course is a separate enrolment.'],
+    ['The service', 'Camday is an online learning platform owned and run by Atomic Education Training and Technology Company Limited (CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC), tax code 0110603466. It offers Science, Mathematics and English as a Second Language courses for Cambridge Primary and Lower Secondary learners, Stages 1 to 9: lesson videos, practice, Unit Tests and certificates. Courses are written by Camday and follow the Cambridge curriculum frameworks; Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'],
+    ['Who the courses are for', 'Learners aged about 5 to 14, their parents or guardians, and schools, centres and tutors. A parent or guardian should create or approve the account of a younger child.'],
     ['Accounts', 'One account per learner. Keep your password private. If you are under the age of digital consent where you live, ask a parent or guardian before you sign up.'],
-    ['Plans and payment', 'A plan is bought with one payment for 6 months or for 1 year, for one, two or all three subjects of a stage. Plans do not renew automatically. When a plan ends the course closes; your learning records are kept and open again when you buy a new plan. The 1-year plan includes Tutor Camday and speaking with the Tutor; the 6-month plan does not. Prices are shown before VAT, and the VAT is added at payment. For a question about a payment or a refund, write to us at the support address below.'],
+    ['Plans and prices', 'A plan is bought with one payment for 6 months or for 1 year, for one, two or all three subjects of a stage. Prices are shown on the Prices page in Vietnamese dong before VAT; 10% VAT is added and shown before you pay. The 1-year plan includes Tutor Camday; the 6-month plan does not. Plans do not renew and never charge you automatically.'],
+    ['Payment and activation', 'Payment is by bank transfer with the VietQR code shown at checkout; the transfer message identifies your order. The course opens as soon as the payment is confirmed – usually within a few minutes and at the latest within 1 working day. When a plan ends the course closes; your learning records are kept and open again with a new plan.'],
+    ['Refunds and support', ['Refunds, activation and after-sales support are set out in our ', ['a', 'refund', 'Refund and after-sales policy'], '.']],
     ['Fair use', 'Course content is for your own personal learning. Do not copy, share or resell videos, questions, tests or worksheets.'],
-    ['Tests and certificates', 'Unit Tests and exams are marked automatically, including typed answers. A certificate confirms completion of an Camday course; it is not a Cambridge qualification.'],
-    ['Changes and contact', 'We will tell you about important changes by email. Questions: ' + (((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com') + '.']]);
+    ['Tests and certificates', 'Unit Tests and exams are marked automatically, including typed answers. A certificate confirms completion of a Camday course; it is not a Cambridge qualification.'],
+    ['Changes and contact', 'We tell you about important changes by email, and each policy shows the date from which it applies. Questions: support@camday.academy or 0333 373 106.', ['All addresses and phone numbers are on our ', ['a', 'contact', 'Contact page'], '.']]]);
+  const viewRefund = () => legal('Refund and after-sales policy', [
+    ['Try before you buy', 'Every subject has a free part: a guest can try one topic without an account, and a free account opens Unit 3 of each course with every lesson video and its Core practice. Please use it to check that Camday suits the learner before you buy a plan.'],
+    ['No refunds for a change of mind', 'Plans are digital services that open at once. Once a plan is active we do not refund it because the learner changed their mind, studied less than planned or no longer needs the course.'],
+    ['When we refund', ['You paid twice for the same plan, or paid more than the price shown.', 'You paid, but the course did not open within 1 working day and we cannot open it.', 'You were charged for a course or plan you did not choose.', 'Camday can no longer provide the course you bought – we then refund the unused part of the plan.']],
+    ['How to ask for a refund', 'Email billing@camday.academy within 30 days of the payment with the learner’s account email, the amount, the date and time of the transfer, the bank and the transfer message (a screenshot of the transfer is enough).'],
+    ['How refunds are paid', 'We reply within 2 working days. An approved refund is sent by bank transfer to the account the payment came from, within 7 working days of approval. We do not refund in cash or to another person’s account.'],
+    ['After-sales support', ['Help with your account, payments and lessons: support@camday.academy or 0333 373 106. We reply within 1 working day.', 'A question with a wrong answer or unclear wording can be reported from the question itself; our teaching team checks every report.', 'Your learning records are kept when a plan ends and open again when you buy a new plan.', 'If Camday is unavailable through our fault for more than 24 hours in a row, we extend the plans of the learners affected by the time lost.', 'The app reminds you before a plan ends. Plans never renew or charge you automatically.']],
+    ['Complaints', 'If you are not happy with how we handled a request, write to legal@camday.academy. We confirm receipt within 2 working days and give our answer within 15 working days. You can also contact the consumer protection authority of the Ministry of Industry and Trade of Vietnam.']]);
+  function viewContact() {
+    const c = (window.ATOMIC_CONFIG || {}).company || {}, row = (k, v) => el('li', {}, el('b', {}, k), ' ', v);
+    const mail = a => el('a', { href: 'mailto:' + a }, a);
+    $main().append(el('article', { class: 'card legal', id: 'contactPage' }, el('h1', {}, 'Contact Camday'),
+      el('h2', {}, 'Company'), el('ul', {}, c.name ? el('li', { class: 'fco' }, el('b', {}, c.name)) : null, row('Tax code:', c.taxId || '0110603466'), row('Address:', c.address || ''),
+        row('Hotline:', el('a', { href: 'tel:0333373106' }, '0333 373 106'))),
+      el('h2', {}, 'Email'), el('ul', {}, row('Learner support:', mail('support@camday.academy')), row('Payments, invoices and refunds:', mail('billing@camday.academy')),
+        row('Complaints and legal matters:', mail('legal@camday.academy')), row('Personal data:', mail('privacy@camday.academy'))),
+      el('p', {}, 'We reply to emails and calls within 1 working day.'),
+      el('p', {}, el('a', { href: '#refund' }, 'Refund and after-sales policy'), ' · ', el('a', { href: '#terms' }, 'Terms of use'), ' · ', el('a', { href: '#privacy' }, 'Privacy notice'))));
+  }
   const viewCookies = () => legal('Cookies and local storage', [
     ['What we use', 'Only what the site needs to work: keeping you signed in, and keeping a guest’s progress on this device until they sign up. We do not use advertising or third-party tracking cookies, so we do not show a cookie banner.'],
-    ['Payments', 'When you open checkout, Dodo Payments may set cookies needed for secure payment and fraud prevention. See Dodo Payments’ own cookie notice.']]);
+    ['Payments', 'Paying by bank transfer sets no cookies on Camday.']]);
 
   /* ---------- staff: marking, reports, item statistics ---------- */
   async function viewStaff() {
@@ -4334,7 +4356,7 @@
 
   /* ---------- router ---------- */
   const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'xp', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
-  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
+  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, refund: viewRefund, contact: viewContact, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
   const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
   const School = window.AtomicSchool ? window.AtomicSchool({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;   // web/school.js
   window.CamdaySchool = School;   // the admin console's Schools tab
@@ -4424,7 +4446,7 @@
   // the browser tab names the page itself; course pages name their own course, not the one last opened
   const PAGE_TITLES = { welcome: 'Camday – Science, Mathematics and English for Cambridge Stages 1 to 9', pricing: 'Camday – Prices', help: 'Camday – Help',
     signin: 'Camday – Log in', signup: 'Camday – Sign up', courses: 'Camday – Courses', terms: 'Camday – Terms', privacy: 'Camday – Privacy', 'privacy-kids': 'Camday – Privacy for children',
-    cookies: 'Camday – Cookies', news: 'Camday – News', verify: 'Camday – Check a certificate', admin: 'Camday – Admin', staff: 'Camday – Staff' };
+    cookies: 'Camday – Cookies', refund: 'Camday – Refund and after-sales policy', contact: 'Camday – Contact', news: 'Camday – News', verify: 'Camday – Check a certificate', admin: 'Camday – Admin', staff: 'Camday – Staff' };
   function pageTitle(r) {
     if (PAGE_TITLES[r]) return PAGE_TITLES[r];
     const g = (r.match(/^(?:stage|checkout)-(\d+)$/) || [])[1];
