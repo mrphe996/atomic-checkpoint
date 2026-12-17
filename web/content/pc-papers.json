@@ -192,6 +192,18 @@
   "questions": 13
  },
  {
+  "id": "sci3-i-p1",
+  "subject": "Science",
+  "set": "I",
+  "level": "hard",
+  "stage": 3,
+  "number": 1,
+  "title": "Science · Stage 3 · Set I · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 13
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
