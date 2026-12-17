@@ -432,6 +432,18 @@
   "questions": 11
  },
  {
+  "id": "sci4-i-p1",
+  "subject": "Science",
+  "set": "I",
+  "level": "hard",
+  "stage": 4,
+  "number": 1,
+  "title": "Science · Stage 4 · Set I · Paper 1",
+  "minutes": 30,
+  "max": 30,
+  "questions": 12
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
