@@ -3307,7 +3307,8 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 }
 
 /* Progress Check list: one card per paper (learners who took it, your last score, one big Start button) */
-.pcswitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;color:var(--t-555555,#555555)}.pcswitch a{padding:6px 12px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:999px;color:var(--t-222222,#222222);text-decoration:none;font-weight:600}.pcswitch a.on{background:var(--b-222222,#222222);border-color:var(--l-222222,#222222);color:#FFFFFF}
+.pcfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}.pcflabel{padding:8px 14px;border-radius:6px;background:var(--b-222222,#222222);color:#FFFFFF;font-weight:700;font-size:14px}
+.pctabs a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:6px;font:600 14px Lexend,sans-serif;color:var(--t-555555,#555555);text-decoration:none}.pctabs a.on{background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pctoolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
 .pctabs{display:inline-flex;gap:4px;padding:4px;border-radius:6px;background:var(--b-F2F2F2,#F2F2F2)}
 .pctabs button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:6px;background:none;font:600 14px Lexend,sans-serif;color:var(--t-555555,#555555);cursor:pointer}

@@ -3126,14 +3126,12 @@
     const S = stage || Core.STAGE, guest = isGuest(), tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main();
     const [list, mine] = await Promise.all([pcList(S), guest ? [] : pcMine()]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
     pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
-    // the learner's other courses: one tap to their papers
-    const others = guest ? [] : Core.myCourses().filter(g => g !== S && !Core.stageLocked(g));
-    if (others.length) m.append(el('nav', { class: 'pcswitch', 'aria-label': 'Other courses' }, el('span', {}, 'Your courses:'), el('a', { class: 'on', href: '#pc-' + S, 'aria-current': 'page' }, `${Core.subjectOf(S)} ${Core.levelOf(S)}`), ...others.map(g => el('a', { href: '#pc-' + g }, `${Core.subjectOf(g)} ${Core.levelOf(g)}`))));
+    // subject filter: only the stage being studied (the level of this course), one tab per subject the learner has at that stage
+    const lv = Core.levelOf(S), subs = Core.subjectKeys(lv).filter(g => g === S || !guest && !Core.stageLocked(g) && (Core.enrolled(g) || Core.S.tester)), short = g => ({ Science: 'Science', Mathematics: 'Mathematics' }[Core.subjectOf(g)] || 'English');
+    m.append(el('div', { class: 'pcfilter' }, el('span', { class: 'pcflabel' }, `Stage ${lv}`), el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
+      ...subs.map(g => el('a', { href: '#pc-' + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
     if (guest) m.append(guestWall('Sign up free to sit a Progress Check paper'));
-    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `There are no Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} yet.`)); m.append(box);
-      // point to the courses that do have papers (the public list written by the importer)
-      try { const all = await (await fetch('content/pc-papers.json')).json(), have = [...new Set(all.map(pcKey))].filter(x => x !== S).sort((a, b) => a - b);
-        if (have.length) box.append(el('p', {}, 'Papers are ready for: '), el('div', { class: 'btnrow' }, ...have.map(x => el('a', { class: 'btn small', href: '#pc-' + x }, `${Core.subjectOf(x)} Stage ${Core.levelOf(x)}`)))); } catch (e) { }
+    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
       return; }
     const fdate = t => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
     const card = p => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now(), hard = p.level === 'hard';
