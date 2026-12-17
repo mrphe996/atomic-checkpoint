@@ -3128,7 +3128,11 @@
     pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
     // subject filter: only the stage being studied (the level of this course), one tab per subject the learner has at that stage
     const lv = Core.levelOf(S), subs = Core.subjectKeys(lv).filter(g => g === S || !guest && !Core.stageLocked(g) && (Core.enrolled(g) || Core.S.tester)), short = g => ({ Science: 'Science', Mathematics: 'Mathematics' }[Core.subjectOf(g)] || 'English');
-    m.append(el('div', { class: 'pcfilter' }, el('span', { class: 'pcflabel' }, `Stage ${lv}`), el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
+    // stage picker: only the stages the learner studies (most learners have one); switching keeps the subject when they have it there
+    const mineK = guest ? [S] : [S, ...Core.myCourses().filter(g => !Core.stageLocked(g))], lvs = [...new Set(mineK.map(g => Core.levelOf(g)))].sort((a, b) => a - b);
+    const toLv = L => { const ks = mineK.filter(g => Core.levelOf(g) === L); return ks.find(g => Core.subjectOf(g) === Core.subjectOf(S)) || ks.sort((a, b) => a - b)[0]; };
+    const stagePick = lvs.length > 1 ? el('label', { class: 'pcflabel pcfsel' }, el('span', { class: 'sr' }, 'Stage'), el('select', { 'aria-label': 'Stage', onchange: ev => go('pc-' + toLv(Number(ev.target.value))) }, ...lvs.map(L => el('option', { value: String(L), selected: L === lv ? '' : null }, `Stage ${L}`)))) : el('span', { class: 'pcflabel' }, `Stage ${lv}`);
+    m.append(el('div', { class: 'pcfilter' }, stagePick, el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
       ...subs.map(g => el('a', { href: '#pc-' + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
     if (guest) m.append(guestWall('Sign up free to sit a Progress Check paper'));
     if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
