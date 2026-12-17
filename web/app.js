@@ -3163,7 +3163,7 @@
     const tabs = el('div', { class: 'pctabs', role: 'tablist', 'aria-label': 'Paper level' }, ...[['all', 'All papers'], ['normal', 'Normal'], ['hard', 'Hard']].map(([k, t], i) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(i === 0), class: i === 0 ? 'on' : '', onclick: ev => {
       tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === ev.currentTarget); b.setAttribute('aria-selected', String(b === ev.currentTarget)); });
       grid.querySelectorAll('.pcc').forEach(c => { c.hidden = k !== 'all' && c.dataset.level !== k; }); } }, t, el('small', {}, String(k === 'all' ? list.length : list.filter(p => (p.level === 'hard' ? 'hard' : 'normal') === k).length)))));
-    m.append(el('div', { class: 'pctoolbar' }, tabs, el('small', { class: 'muted' }, `${list.length} papers · 45 minutes each · written answers`)), grid);
+    m.append(el('div', { class: 'pctoolbar' }, tabs, el('small', { class: 'muted' }, `${list.length} papers · ${[...new Set(list.map(p => p.minutes))].join(' or ')} minutes each · written answers`)), grid);
     if (mine.length) m.append(el('section', { class: 'card pchistcard', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 10px' }, 'History'), pcHistory(mine, list)));
   }
 
