@@ -92,6 +92,7 @@
 
   /* ---------- 2. maths inside text ---------- */
   const SKIP = 'input,textarea,select,svg,script,style,.katex,.mt,.notex,.mathprev,.mxin,.mkpad,.mqf,.chip,.tag,code';
+  const FORCE = '[data-maths]';   // a Maths paper shown on any course (Progress Check) is typeset too
   const OK = '.qp,.qctx,.qbody,.opt,.fb,.reason,.hint,.rubric,.match,.order,.grid,.tablewrap,.lblock,.lcheck,.lans,.solx,.mrow,.qdata,table';
   const TOK = /(\d{1,3}(?: \d{3})+(?!\d)|\d+(?:\.\d+)?\u0307?\d*\u0307?)|([A-Za-z]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([ \u00a0]+)|([+−\-×÷=<>≤≥≠±()√∛π°\/^])|([\s\S])/g;
   const OPS = '+−-×÷=<>≤≥≠±';
@@ -134,7 +135,7 @@
   }
   function typesetText(node) {
     const t = node.nodeValue; if (!t || !CUE.test(t)) return;
-    const p = node.parentElement; if (!p || p.closest(SKIP) || !p.closest(OK)) return;
+    const p = node.parentElement; if (!p || p.closest(SKIP) || !(p.closest(FORCE) || (Core.IS_MATHS && p.closest(OK)))) return;
     const rs = runs(t); if (!rs.length) return;
     const frag = document.createDocumentFragment(); let last = 0, any = false;
     rs.forEach(r => {
@@ -150,7 +151,7 @@
     node.replaceWith(frag);
   }
   function typeset(root) {
-    if (!root || !(window.Core && Core.IS_MATHS) || !K()) return;
+    if (!root || !window.Core || !K()) return;
     if (root.nodeType === 3) { typesetText(root); return; }
     if (root.nodeType !== 1 || (root.closest && root.closest(SKIP))) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const list = []; let n;
@@ -421,7 +422,7 @@
     return { el: box, input: hidden, focus, set: v => { root = fromPlain(v); cur = { r: root, i: root.length }; index(); draw(); } };
   }
 
-  const obs = new MutationObserver(ms => { if (!(window.Core && Core.IS_MATHS)) return; ms.forEach(m => m.addedNodes.forEach(typeset)); });
+  const obs = new MutationObserver(ms => { if (!(window.Core && (Core.IS_MATHS || document.querySelector(FORCE)))) return; ms.forEach(m => m.addedNodes.forEach(typeset)); });
   function start() { obs.observe(document.body, { childList: true, subtree: true }); typeset(document.body); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.AtomicMath = { typeset, tex, render, input, field, toPlain, fromPlain, runs };
