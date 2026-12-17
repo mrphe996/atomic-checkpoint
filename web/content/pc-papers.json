@@ -288,6 +288,18 @@
   "questions": 14
  },
  {
+  "id": "sci4-c-p1",
+  "subject": "Science",
+  "set": "C",
+  "level": "normal",
+  "stage": 4,
+  "number": 1,
+  "title": "Science · Stage 4 · Set C · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
