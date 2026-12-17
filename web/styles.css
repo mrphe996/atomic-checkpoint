@@ -3304,3 +3304,27 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .pcsseal{position:fixed;right:1.5mm;top:6mm;z-index:5;width:11mm;height:11mm}body.pc-print .pcsseal svg{width:11mm;height:11mm;display:block}
   body.pc-print .pcscode{position:fixed;right:1.8mm;top:30mm;z-index:5;writing-mode:vertical-rl;font:700 6.5pt "Courier New",monospace;color:#0149AF;white-space:nowrap;letter-spacing:.5pt}
 }
+
+/* Progress Check list: one card per paper (learners who took it, your last score, one big Start button) */
+.pcswitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;color:#555}.pcswitch a{padding:6px 12px;border:1.5px solid #CACACA;border-radius:999px;color:#222;text-decoration:none;font-weight:600}.pcswitch a.on{background:#222;border-color:#222;color:#fff}
+.pctoolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.pctabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#F2F2F2}
+.pctabs button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:9px;background:none;font:600 14px Lexend,sans-serif;color:#555;cursor:pointer}
+.pctabs button small{font-size:11px;padding:1px 7px;border-radius:999px;background:#E4E4E4;color:#555}
+.pctabs button.on{background:#fff;color:#222;box-shadow:0 1px 3px rgba(0,0,0,.12)}.pctabs button.on small{background:#FFE555;color:#222}
+.pcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:24px}
+.pcc{display:flex;flex-direction:column;gap:14px;padding:20px;border:1.5px solid #E4E4E4;border-radius:18px;background:#fff linear-gradient(135deg,#fff 55%,#FFF7CC);transition:border-color .15s,box-shadow .15s}
+.pcc[data-level=hard]{background:#fff linear-gradient(135deg,#fff 55%,#FFEAF5)}
+.pcc:hover{border-color:#222;box-shadow:0 8px 22px rgba(0,0,0,.08)}.pcc.going{border:2px solid #222}.pcc[hidden]{display:none}
+.pcchead{display:flex;align-items:center;gap:12px}.pcchead h3{margin:0;font-size:18px}.pcchead small{color:#555;font-size:13px}
+.pccic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:12px;background:#F2F2F2;color:#222}
+.pcctags{display:flex;flex-wrap:wrap;gap:6px}
+.pcctag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid #E4E4E4;border-radius:999px;background:#fff;font-size:12px;font-weight:600;color:#555}
+.pcctag.normal{border-color:#BEF2BD;background:#E8F9E8;color:#287C34}.pcctag.hard{border-color:#F9C9DF;background:#FFEAF5;color:#DD0035}
+.pccstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pccstat{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #E4E4E4;border-radius:12px;background:rgba(255,255,255,.85)}
+.pccstat small{font-size:12px;color:#555}.pccstat b{font-size:18px;line-height:1.2}.pccstat span{font-size:11px;color:#555}
+.pccgo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:12px;border-radius:12px;background:#222;color:#fff;font-weight:700;text-decoration:none}
+.pccgo:hover{background:#000;color:#FFE555}.pccgo:focus-visible{outline:3px solid #FFE555;outline-offset:2px}
+.pccmore{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:13px}
+.pccmore a{display:inline-flex;align-items:center;gap:4px;color:#222;font-weight:600;text-decoration:none}.pccmore a:hover{text-decoration:underline}.pccmore a.off{opacity:.45}

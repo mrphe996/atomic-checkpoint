@@ -198,7 +198,7 @@
         document.addEventListener('click', () => { menu.hidden = true; }, { once: true });
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
       }
-      nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
+      nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), navLink('pc-' + Core.STAGE, 'Progress Check', /^pc(-\d+)?$|^pc(x|r|d|ms)-/.test(r)), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
       if (Core.IS_PRIMARY) { nav.splice(2, 0, navLink('words', '📒 My words', area === 'words')); nav[3].textContent = 'Questions'; nav[4].textContent = 'Tests'; }
     } else if (me) {
       right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('welcome'); } }, 'Sign out'));
@@ -2210,6 +2210,7 @@
     m.append(el('section', { class: 'card lbtable', id: 'stageUnits' }, el('div', { class: 'lbrow h srow2' }, el('span', {}, ''), el('span', {}, 'UNIT'), el('span', {}, 'ESTIMATED'), el('span', {}, 'YOUR TIME'), el('span', {}, 'STATUS')), ...rows,
       el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course (with 2 end-of-year papers)'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {}))));
     Core.loadFinal().then(F => { if (F) m.append(finalCard(F, Core.levelInfo())); });
+    pcList().then(L => { if (L.length && $main() === m) m.append(progressCard(L)); });
   }
   /* ---------- Science Explorers: the island game map (experiment, Science Stage 4) ----------
      Lesson = island with up to 3 stars; the learner may sail to any island; the Unit Test is the expedition after each cluster.
@@ -3083,12 +3084,13 @@
 
   /* ---------- Progress Check: end-of-year papers read from the Atomic Paper Format (public.pc_papers), laid out like a Cambridge paper ---------- */
   const PC_AREA = Object.assign({ GEN: 'General' }, CP_STRAND);
-  async function pcList(stage) { try { return (await Backend.paper('list', { stage: stage || Core.STAGE })).papers || []; } catch (e) { return []; } }
+  const pcKey = p => Core.levelOf(p.stage) + ({ Mathematics: 10, Maths: 10, 'English as a Second Language': 20 }[p.subject] || 0);   // papers store the level; course keys are 1–9 Science, 11–19 Maths, 21–29 ESL
+  async function pcList(g) { g = g || Core.STAGE; try { return ((await Backend.paper('list', { stage: Core.levelOf(g) })).papers || []).filter(p => pcKey(p) === g); } catch (e) { return []; } }
   async function pcMine() { if (!st || isGuest()) return []; try { return (await Backend.paper('mine', { learnerId: st.id })).attempts || []; } catch (e) { return []; } }
   function progressCard(list) {
     return el('section', { class: 'card finalcard', id: 'pcCard' }, el('span', { class: 'eyebrow' }, 'END OF YEAR · PROGRESS CHECK'), el('h2', { style: 'margin:2px 0' }, 'Progress Check papers'),
       el('p', {}, `Full papers laid out like the Cambridge end-of-year test: numbered questions, parts (a), (b), (c) and the marks for each part. ${list.length} paper${list.length > 1 ? 's' : ''} for this stage. Marked the moment you hand in.`),
-      el('a', { class: 'btn gold', href: '#pc', id: 'openPc' }, 'Open Progress Check', el('span', { class: 'arr' }, ' →')));
+      el('a', { class: 'btn gold', href: '#pc-' + Core.STAGE, id: 'openPc' }, 'Open Progress Check', el('span', { class: 'arr' }, ' →')));
   }
   // every paper handed in: when, score, time taken; each opens its own results and mark scheme
   function pcHistory(att, papers) {
@@ -3123,25 +3125,33 @@
   async function viewPc(stage) {
     const S = stage || Core.STAGE, guest = isGuest(), tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main();
     const [list, mine] = await Promise.all([pcList(S), guest ? [] : pcMine()]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
-    pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, 'Progress Check', 'Sit a whole paper the way you will in the real test: the same layout, timing and marks. Every part is marked when you hand in, you see the mark scheme afterwards, and you can compare your score with the average and the leaderboard.');
+    pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
+    // the learner's other courses: one tap to their papers
+    const others = guest ? [] : Core.myCourses().filter(g => g !== S && !Core.stageLocked(g));
+    if (others.length) m.append(el('nav', { class: 'pcswitch', 'aria-label': 'Other courses' }, el('span', {}, 'Your courses:'), el('a', { class: 'on', href: '#pc-' + S, 'aria-current': 'page' }, `${Core.subjectOf(S)} ${Core.levelOf(S)}`), ...others.map(g => el('a', { href: '#pc-' + g }, `${Core.subjectOf(g)} ${Core.levelOf(g)}`))));
     if (guest) m.append(guestWall('Sign up free to sit a Progress Check paper'));
-    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `There are no Progress Check papers for ${Core.stageName(S)} yet.`)); m.append(box);
-      // point to the stages that do have papers (the public list written by the importer)
-      try { const all = await (await fetch('content/pc-papers.json')).json(), have = [...new Set(all.map(p => p.stage))].filter(x => x !== S).sort((a, b) => a - b);
-        if (have.length) box.append(el('p', {}, 'Papers are ready for: '), el('div', { class: 'btnrow' }, ...have.map(x => el('a', { class: 'btn small', href: '#pc-' + x }, Core.stageName(x))))); } catch (e) { }
+    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `There are no Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} yet.`)); m.append(box);
+      // point to the courses that do have papers (the public list written by the importer)
+      try { const all = await (await fetch('content/pc-papers.json')).json(), have = [...new Set(all.map(pcKey))].filter(x => x !== S).sort((a, b) => a - b);
+        if (have.length) box.append(el('p', {}, 'Papers are ready for: '), el('div', { class: 'btnrow' }, ...have.map(x => el('a', { class: 'btn small', href: '#pc-' + x }, `${Core.subjectOf(x)} Stage ${Core.levelOf(x)}`)))); } catch (e) { }
       return; }
-    const card = p => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now();
-      return el('article', { class: 'pcpaper' }, el('div', { class: 'pcptop' }, el('span', { class: 'pctag ' + String(p.subject).toLowerCase().slice(0, 3) }, String(p.subject).toUpperCase()), el('span', { class: 'pcpno' }, pcLevel(p.level), ` Set ${p.set_code || 'A'} · Paper ${p.number}`)),
-        el('h3', {}, p.title), el('div', { class: 'pcmeta' }, el('span', {}, svgI('clock', 16), `${p.minutes} min`), el('span', {}, svgI('star', 16), `${p.max} marks`), el('span', {}, svgI('pencil', 16), 'Written answers')),
-        el('div', { class: 'pcpfoot' }, last ? el('div', { class: 'pcpscore' }, el('b', {}, `${Math.round(last.pct)}%`), el('small', {}, `Last: ${+last.score.toFixed(1)}/${p.max} · best ${Math.round(best)}% · ${a.length} attempt${a.length > 1 ? 's' : ''}`))
-          : el('div', { class: 'pcpscore' }, el('small', {}, guest ? 'Free account needed' : going ? 'In progress – the clock is running' : 'Not taken yet')),
-          guest ? null : el('span', { class: 'pcdls' }, el('a', { class: 'pcdlb', href: '#pcd-' + p.id, 'data-dl': 'paper', title: 'Download the question paper (PDF)' }, svgI('download', 14), 'Paper'),
-            el('a', { class: 'pcdlb' + (last ? '' : ' off'), href: '#pcms-' + p.id, 'data-dl': 'ms', title: last ? 'Download the mark scheme (PDF)' : 'The mark scheme opens after you have sat this paper once' }, svgI('download', 14), 'MS')),
-          el('span', { class: 'btnrow', style: 'margin:0;gap:8px' }, last ? el('a', { class: 'btn small', href: '#pcr-' + p.id }, 'Results') : null,
-            guest ? el('a', { class: 'btn small primary', href: '#signup' }, 'Sign up to start') : el('a', { class: 'btn small primary', href: '#pcx-' + p.id, 'data-pc': p.id }, going ? 'Continue' : last ? 'Sit again' : 'Start', el('span', { class: 'arr' }, ' →'))))); };
-    // one block per subject and set: Set A holds Paper 1 and Paper 2, then Set B…
-    const groups = []; list.forEach(p => { const k = p.subject + '|' + (p.set_code || 'A'); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, subject: p.subject, set: p.set_code || 'A', level: p.level, papers: [] }); g.papers.push(p); });
-    m.append(el('div', { id: 'pcList' }, ...groups.map(g => el('section', { class: 'pcset' }, el('h2', {}, `${g.subject} · Set ${g.set}`, pcLevel(g.level), el('small', {}, `${g.papers.length} of 2 papers`)), el('div', { class: 'pcpapers' }, ...g.papers.map(card))))));
+    const fdate = t => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+    const card = p => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now(), hard = p.level === 'hard';
+      const stat = (l, v, sub) => el('div', { class: 'pccstat' }, el('small', {}, l), el('b', {}, v), sub ? el('span', {}, sub) : null);
+      return el('article', { class: 'pcc' + (going ? ' going' : ''), 'data-level': hard ? 'hard' : 'normal' },
+        el('div', { class: 'pcchead' }, el('span', { class: 'pccic' }, svgI('file-text', 22)), el('div', {}, el('h3', {}, `Set ${p.set_code || 'A'} · Paper ${p.number}`), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.stage)}`))),
+        el('div', { class: 'pcctags' }, el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
+        el('div', { class: 'pccstats' }, stat('Learners took', p.takers != null ? String(p.takers) : '–'),
+          guest ? stat('Your last score', '–', 'Free account needed') : going ? stat('Your last score', 'In progress', 'The clock is running') : last ? stat('Your last score', `${+Number(last.score).toFixed(1)}/${p.max}`, `${fdate(last.at)} · best ${Math.round(best)}%`) : stat('Your last score', 'Not taken')),
+        guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start') : el('a', { class: 'pccgo', href: '#pcx-' + p.id, 'data-pc': p.id }, svgI('player-play', 16, '#fff'), going ? 'Continue' : last ? 'Sit again' : 'Start test'),
+        guest ? null : el('div', { class: 'pccmore' }, last ? el('a', { href: '#pcr-' + p.id }, 'Results') : null, el('a', { href: '#pcd-' + p.id, 'data-dl': 'paper', title: 'Download the question paper (PDF)' }, svgI('download', 14), 'Paper'),
+          el('a', { class: last ? '' : 'off', href: '#pcms-' + p.id, 'data-dl': 'ms', title: last ? 'Download the mark scheme (PDF)' : 'The mark scheme opens after you have sat this paper once' }, svgI('download', 14), 'Mark scheme'))); };
+    // filter: all, Normal (Sets A–E) or Hard (Sets F–J); papers in set order, Paper 1 before Paper 2
+    const grid = el('div', { class: 'pcgrid', id: 'pcList' }, ...list.slice().sort((x, y) => String(x.set_code).localeCompare(String(y.set_code)) || x.number - y.number).map(card));
+    const tabs = el('div', { class: 'pctabs', role: 'tablist', 'aria-label': 'Paper level' }, ...[['all', 'All papers'], ['normal', 'Normal'], ['hard', 'Hard']].map(([k, t], i) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(i === 0), class: i === 0 ? 'on' : '', onclick: ev => {
+      tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === ev.currentTarget); b.setAttribute('aria-selected', String(b === ev.currentTarget)); });
+      grid.querySelectorAll('.pcc').forEach(c => { c.hidden = k !== 'all' && c.dataset.level !== k; }); } }, t, el('small', {}, String(k === 'all' ? list.length : list.filter(p => (p.level === 'hard' ? 'hard' : 'normal') === k).length)))));
+    m.append(el('div', { class: 'pctoolbar' }, tabs, el('small', { class: 'muted' }, `${list.length} papers · 45 minutes each · written answers`)), grid);
     if (mine.length) m.append(el('section', { class: 'card pchistcard', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 10px' }, 'History'), pcHistory(mine, list)));
   }
 
@@ -3265,7 +3275,7 @@
     Guard.submit = r => send(r); if ((draft.leaves || 0) >= EXAM_MAX_LEAVES) setTimeout(() => send('leaves'), 50);
     const quit = () => modal('Leave the paper?', 'Your answers will not be marked and will be deleted. Next time you start this paper again from the beginning, with the full time.', [{ t: 'Stay in the exam', cls: 'ghost' }, { t: 'Leave the paper', cls: 'danger', on: async () => {
       clearInterval(timer); guardOff(); pick.remove(); try { await Backend.paper('quit', { id, learnerId: st.id }); } catch (e) { }
-      try { localStorage.removeItem(fdKey(dk)); } catch (e) { } UI.testOn = false; UI.examKey = null; go('pc-' + P.stage); } }]);   // back to this paper's stage, not the learner's current one
+      try { localStorage.removeItem(fdKey(dk)); } catch (e) { } UI.testOn = false; UI.examKey = null; go('pc-' + pcKey(P)); } }]);   // back to this paper's stage, not the learner's current one
     const finish = timeUp => { if (timeUp) { modal('Time is up', 'Your paper is being handed in now.', []); setTimeout(() => { document.querySelectorAll('.modal-bg').forEach(b => b.remove()); send('time'); }, 900); return; }
       const blank = P.items.filter(q => !answered(q)).length;
       modal('Hand in your paper?', blank ? `${blank} part${blank > 1 ? 's are' : ' is'} not answered and ${mmss(draft.deadline - Date.now())} is left. Hand in now?` : 'After you hand in you will see your marks and the mark scheme.', [{ t: 'Go back', cls: 'ghost' }, { t: 'Hand in', cls: 'primary', on: send }]); };
@@ -3338,7 +3348,7 @@
     pageCss.textContent = `@page pcpaper{@top-center{content:${q(mp.slice(0, 900))};font:600 3.6pt Arial,sans-serif;color:#6E86B8;width:182mm;white-space:nowrap;overflow:hidden}@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
     document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
-    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: '#pc-' + P.stage }, '← All papers'),
+    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: '#pc-' + pcKey(P) }, '← All papers'),
       el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { document.body.classList.add('pc-print'); setTimeout(() => { try { window.print(); } catch (e) { } document.body.classList.remove('pc-print'); }, 80); } }, svgI('download', 16), ms ? 'Download mark scheme (PDF)' : 'Download paper (PDF)'),
       el('small', { class: 'muted' }, 'Choose "Save as PDF" in the print window.')),
       body);
@@ -3347,7 +3357,7 @@
     document.querySelectorAll('.pcpick').forEach(x => x.remove()); const tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main(); let R; try { R = await Backend.paper('result', { id, learnerId: st.id, n: n || undefined }); } catch (x) { return go('pcx-' + id); }
     if (tok !== UI.pcTok || $main() !== m) return;
     const P = R.paper, res = R.result, a = R.attempt;
-    m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: '#pc-' + P.stage }, 'Progress Check'), ` › ${P.title}`));
+    m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: '#pc-' + pcKey(P) }, 'Progress Check'), ` › ${P.title}`));
     const byQ = pcGroups(P.items).map(g => ({ qn: g.qn, first: g.parts[0], got: g.parts.reduce((t, q) => t + ((res.per[q.id] || {}).pts || 0), 0), max: g.parts.reduce((t, q) => t + q.pts, 0) }));
     const stat = (icon, v, l) => el('div', { class: 'pcstat' }, svgI(icon, 18), el('b', {}, v), el('small', {}, l));
     m.append(el('section', { class: 'pcresult', id: 'pcResult' },
@@ -3358,7 +3368,7 @@
       el('h3', {}, 'Marks by question'), el('div', { class: 'pcqstrip' }, ...byQ.map(x => el('a', { href: '#pcr-' + id, class: 'pcqchip ' + (x.got >= x.max ? 'ok' : x.got > 0 ? 'part' : 'no'), onclick: ev => { ev.preventDefault(); const t = document.getElementById('pcq' + x.qn); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, el('b', {}, `Q${x.qn}`), el('small', {}, `${+x.got.toFixed(1)}/${x.max}`)))),
       el('h3', {}, 'Marks by area'), el('div', { class: 'pcareas' }, ...Object.entries(res.byObj).map(([o, b]) => { const pct = b.max ? b.got / b.max * 100 : 0;
         return el('div', { class: 'pcarea' + (pct < 50 ? ' low' : '') }, el('div', { class: 'pcarea-h' }, el('b', {}, PC_AREA[o] || o), el('small', {}, `${+b.got.toFixed(2)}/${b.max}`)), el('div', { class: 'pcbar' }, el('i', { style: `width:${Math.max(3, pct)}%` }))); })),
-      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit this paper again'), el('a', { class: 'btn small', href: '#pcd-' + id }, 'Download paper'), el('a', { class: 'btn small', href: '#pcms-' + id }, 'Download MS'), el('a', { class: 'btn small', href: '#pc-' + P.stage }, 'All papers'))));
+      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit this paper again'), el('a', { class: 'btn small', href: '#pcd-' + id }, 'Download paper'), el('a', { class: 'btn small', href: '#pcms-' + id }, 'Download MS'), el('a', { class: 'btn small', href: '#pc-' + pcKey(P) }, 'All papers'))));
     const boardBox = el('section', { class: 'pcboard', id: 'pcBoard', 'aria-live': 'polite' }, el('h2', {}, 'How you compare'), Loading.skeleton('lines')); m.append(boardBox);
     Backend.paper('board', { id, learnerId: st.id }).then(x => pcBoard(boardBox, x.board, P, st)).catch(() => boardBox.remove());
     const mine = (await pcMine()).filter(x => x.paper === id); if (mine.length > 1) m.append(el('section', { class: 'card', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 8px' }, `Your attempts at this paper (showing attempt ${a.n})`), pcHistory(mine, [P])));
