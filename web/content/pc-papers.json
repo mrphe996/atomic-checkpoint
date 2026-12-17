@@ -912,6 +912,18 @@
   "questions": 9
  },
  {
+  "id": "sci6-i-p1",
+  "subject": "Science",
+  "set": "I",
+  "level": "hard",
+  "stage": 6,
+  "number": 1,
+  "title": "Science · Stage 6 · Set I · Paper 1",
+  "minutes": 35,
+  "max": 40,
+  "questions": 9
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
