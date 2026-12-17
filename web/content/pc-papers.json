@@ -334,5 +334,17 @@
   "minutes": 45,
   "max": 50,
   "questions": 14
+ },
+ {
+  "id": "sci8-e-p1",
+  "subject": "Science",
+  "set": "E",
+  "level": "normal",
+  "stage": 8,
+  "number": 1,
+  "title": "Science · Stage 8 · Set E · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 13
  }
 ]
