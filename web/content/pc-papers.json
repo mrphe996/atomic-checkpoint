@@ -91,9 +91,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set D · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 14
+  "minutes": 30,
+  "max": 30,
+  "questions": 11
  },
  {
   "id": "sci3-e-p1",
@@ -103,9 +103,9 @@
   "stage": 3,
   "number": 1,
   "title": "Science · Stage 3 · Set E · Paper 1",
-  "minutes": 45,
-  "max": 50,
-  "questions": 14
+  "minutes": 30,
+  "max": 30,
+  "questions": 11
  },
  {
   "id": "sci3-e-p2",
@@ -115,9 +115,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set E · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 14
+  "minutes": 30,
+  "max": 30,
+  "questions": 11
  },
  {
   "id": "sci3-f-p1",
@@ -127,9 +127,9 @@
   "stage": 3,
   "number": 1,
   "title": "Science · Stage 3 · Set F · Paper 1",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 9
  },
  {
   "id": "sci3-f-p2",
@@ -139,9 +139,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set F · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 9
  },
  {
   "id": "sci3-g-p1",
