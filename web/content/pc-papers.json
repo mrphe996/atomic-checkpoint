@@ -259,9 +259,9 @@
   "stage": 4,
   "number": 2,
   "title": "Science · Stage 4 · Set A · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 14
+  "minutes": 30,
+  "max": 30,
+  "questions": 11
  },
  {
   "id": "sci4-b-p1",
