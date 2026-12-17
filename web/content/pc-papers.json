@@ -151,9 +151,9 @@
   "stage": 3,
   "number": 1,
   "title": "Science · Stage 3 · Set G · Paper 1",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 9
  },
  {
   "id": "sci3-g-p2",
@@ -163,9 +163,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set G · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 10
  },
  {
   "id": "sci3-h-p1",
@@ -175,9 +175,9 @@
   "stage": 3,
   "number": 1,
   "title": "Science · Stage 3 · Set H · Paper 1",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 10
  },
  {
   "id": "sci3-h-p2",
@@ -187,9 +187,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set H · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 9
  },
  {
   "id": "sci3-i-p1",
@@ -199,9 +199,9 @@
   "stage": 3,
   "number": 1,
   "title": "Science · Stage 3 · Set I · Paper 1",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 11
  },
  {
   "id": "sci3-i-p2",
@@ -211,9 +211,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set I · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 10
  },
  {
   "id": "sci3-j-p1",
@@ -223,9 +223,9 @@
   "stage": 3,
   "number": 1,
   "title": "Science · Stage 3 · Set J · Paper 1",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 10
  },
  {
   "id": "sci3-j-p2",
@@ -235,9 +235,9 @@
   "stage": 3,
   "number": 2,
   "title": "Science · Stage 3 · Set J · Paper 2",
-  "minutes": 45,
-  "max": 50,
-  "questions": 13
+  "minutes": 30,
+  "max": 30,
+  "questions": 10
  },
  {
   "id": "sci4-a-p1",
