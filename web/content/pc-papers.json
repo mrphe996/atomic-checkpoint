@@ -526,5 +526,17 @@
   "minutes": 45,
   "max": 50,
   "questions": 14
+ },
+ {
+  "id": "sci9-c-p1",
+  "subject": "Science",
+  "set": "C",
+  "level": "normal",
+  "stage": 9,
+  "number": 1,
+  "title": "Science · Stage 9 · Set C · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 16
  }
 ]
