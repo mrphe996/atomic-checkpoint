@@ -612,6 +612,18 @@
   "questions": 9
  },
  {
+  "id": "sci5-f-p2",
+  "subject": "Science",
+  "set": "F",
+  "level": "hard",
+  "stage": 5,
+  "number": 2,
+  "title": "Science · Stage 5 · Set F · Paper 2",
+  "minutes": 35,
+  "max": 40,
+  "questions": 9
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
