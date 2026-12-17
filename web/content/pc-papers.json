@@ -648,6 +648,18 @@
   "questions": 10
  },
  {
+  "id": "sci5-h-p1",
+  "subject": "Science",
+  "set": "H",
+  "level": "hard",
+  "stage": 5,
+  "number": 1,
+  "title": "Science · Stage 5 · Set H · Paper 1",
+  "minutes": 35,
+  "max": 40,
+  "questions": 10
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
