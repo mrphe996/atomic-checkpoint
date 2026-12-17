@@ -3138,18 +3138,28 @@
     if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
       return; }
     const fdate = t => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
-    const card = p => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now(), hard = p.level === 'hard';
+    // Sets A and B are free; the other sets come with the course (the paper function checks the same rule)
+    const PC_FREE = ['A', 'B'], owns = !guest && (Core.enrolled(S) || Core.S.tester || ((Core.S.me || {}).profile || {}).role === 'admin');
+    const card = (p, i) => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now(), hard = p.level === 'hard';
+      const free = PC_FREE.includes(String(p.set_code || 'A')), open = free || owns;
       const stat = (l, v, sub) => el('div', { class: 'pccstat' }, el('small', {}, l), el('b', {}, v), sub ? el('span', {}, sub) : null);
-      return el('article', { class: 'pcc' + (going ? ' going' : ''), 'data-level': hard ? 'hard' : 'normal' },
-        el('div', { class: 'pcchead' }, el('span', { class: 'pccic' }, svgI('file-text', 22)), el('div', {}, el('h3', {}, `Set ${p.set_code || 'A'} · Paper ${p.number}`), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.stage)}`))),
+      return el('article', { class: 'pcc' + (going ? ' going' : '') + (open ? '' : ' locked'), 'data-level': hard ? 'hard' : 'normal' },
+        el('div', { class: 'pcchead' }, el('span', { class: 'pccno', 'aria-label': `Paper number ${i + 1}` }, String(i + 1).padStart(2, '0')),
+          el('div', {}, el('h3', {}, `Set ${p.set_code || 'A'} · Paper ${p.number}`), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.stage)}`)),
+          el('span', { class: 'pccprice ' + (free ? 'free' : 'paid'), title: free ? 'Free for every learner' : 'Included when you buy this course' }, free ? 'Free' : 'Paid')),
         el('div', { class: 'pcctags' }, el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
         el('div', { class: 'pccstats' }, stat('Learners took', p.takers != null ? String(p.takers) : '–'),
           guest ? stat('Your last score', '–', 'Free account needed') : going ? stat('Your last score', 'In progress', 'The clock is running') : last ? stat('Your last score', `${+Number(last.score).toFixed(1)}/${p.max}`, `${fdate(last.at)} · best ${Math.round(best)}%`) : stat('Your last score', 'Not taken')),
-        guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start') : el('a', { class: 'pccgo', href: '#pcx-' + p.id, 'data-pc': p.id }, svgI('player-play', 16, '#fff'), going ? 'Continue' : last ? 'Sit again' : 'Start test'),
-        guest ? null : el('div', { class: 'pccmore' }, last ? el('a', { href: '#pcr-' + p.id }, 'Results') : null, el('a', { href: '#pcd-' + p.id, 'data-dl': 'paper', title: 'Download the question paper (PDF)' }, svgI('download', 14), 'Paper'),
-          el('a', { class: last ? '' : 'off', href: '#pcms-' + p.id, 'data-dl': 'ms', title: last ? 'Download the mark scheme (PDF)' : 'The mark scheme opens after you have sat this paper once' }, svgI('download', 14), 'Mark scheme'))); };
+        guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start')
+          : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + S }, svgI('lock', 16), 'Unlock with the course')
+          : el('a', { class: 'pccgo', href: '#pcx-' + p.id, 'data-pc': p.id }, svgI('player-play', 16, '#fff'), going ? 'Continue' : last ? 'Sit again' : 'Start test'),
+        guest || !open ? null : el('div', { class: 'pccmore' },
+          el('a', { class: 'pccdl pdf', href: '#pcd-' + p.id, 'data-dl': 'paper', title: 'Download the question paper (PDF)' }, svgI('download', 16), 'Paper PDF'),
+          last ? el('a', { class: 'pccdl ms', href: '#pcms-' + p.id, 'data-dl': 'ms', title: 'Download the mark scheme (PDF)' }, svgI('download', 16), 'Mark scheme')
+            : el('span', { class: 'pccdl off', title: 'The mark scheme opens after you have sat this paper once' }, svgI('lock', 16), 'Mark scheme'),
+          last ? el('a', { class: 'pccdl res', href: '#pcr-' + p.id }, svgI('chart-bar', 16), 'Results') : null)); };
     // filter: all, Normal (Sets A–E) or Hard (Sets F–J); papers in set order, Paper 1 before Paper 2
-    const grid = el('div', { class: 'pcgrid', id: 'pcList' }, ...list.slice().sort((x, y) => String(x.set_code).localeCompare(String(y.set_code)) || x.number - y.number).map(card));
+    const grid = el('div', { class: 'pcgrid', id: 'pcList' }, ...list.slice().sort((x, y) => String(x.set_code).localeCompare(String(y.set_code)) || x.number - y.number).map((p, i) => card(p, i)));
     const tabs = el('div', { class: 'pctabs', role: 'tablist', 'aria-label': 'Paper level' }, ...[['all', 'All papers'], ['normal', 'Normal'], ['hard', 'Hard']].map(([k, t], i) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(i === 0), class: i === 0 ? 'on' : '', onclick: ev => {
       tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === ev.currentTarget); b.setAttribute('aria-selected', String(b === ev.currentTarget)); });
       grid.querySelectorAll('.pcc').forEach(c => { c.hidden = k !== 'all' && c.dataset.level !== k; }); } }, t, el('small', {}, String(k === 'all' ? list.length : list.filter(p => (p.level === 'hard' ? 'hard' : 'normal') === k).length)))));

@@ -25,8 +25,14 @@ async function learner(uid: string, id: string) {
   if (!UUID.test(String(id))) return null;
   const r = await db(`learners?id=eq.${id}&or=(parent_id.eq.${uid},and(user_id.eq.${uid},consent_status.neq.pending))&select=id`); return r && r[0] ? r[0] : null;
 }
-// a paper is part of the course: an active enrolment in its stage, a tester account or an admin
-async function mayUse(uid: string, lid: string, stage: number) {
+// Sets A and B are free for every signed-in learner; the rest are part of the course: an active enrolment, a tester account or an admin
+const FREE_SETS = ['A', 'B'];
+// papers store the level; enrolments use the course key (Science 1-9, Maths 11-19, ESL 21-29)
+const SUBJECT_OFFSET: Record<string, number> = { Mathematics: 10, Maths: 10, 'English as a Second Language': 20 };
+const courseKey = (P: any) => Number(P.stage) % 10 + (SUBJECT_OFFSET[P.subject] || 0);
+async function mayUse(uid: string, lid: string, P: any) {
+  if (FREE_SETS.includes(String(P.set || 'A'))) return true;
+  const stage = courseKey(P);
   const [e, t, p] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&stage=eq.${stage}&status=eq.active&select=stage`), db(`testers?learner_id=eq.${lid}&select=learner_id`).catch(() => []), db(`profiles?id=eq.${uid}&select=role`)]);
   return (e && e.length) || (t && t.length) || (p && p[0] && p[0].role === 'admin');
 }
@@ -44,7 +50,7 @@ Deno.serve(async (req) => {
     const L = await learner(u.id, b.learnerId); if (!L) return out(403, { error: 'not_your_learner' });
     if (b.action === 'mine') return out(200, { attempts: (await db(`attempts?learner_id=eq.${L.id}&unit=like.pc-*&order=created_at.desc&limit=100`)).map(summary) });
     const P = await paper(b.id); if (!P) return out(404, { error: 'no_paper' });
-    if (!(await mayUse(u.id, L.id, P.stage))) return out(402, { error: 'not_enrolled' });
+    if (!(await mayUse(u.id, L.id, P))) return out(402, { error: 'not_enrolled' });
     const unit = 'pc-' + P.id;
     if (b.action === 'get') return out(200, { paper: PC.publicPaper(P) });
     if (b.action === 'start') {
