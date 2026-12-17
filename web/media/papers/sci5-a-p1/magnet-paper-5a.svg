@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 50 h60 v80 h-30 v-60 h-30z" fill="#DD0035" stroke="#222" stroke-width="2"/><path d="M60 50 h30 v80 h-30z" fill="#3F8FC4" stroke="#222" stroke-width="2"/><rect x="160" y="30" width="8" height="130" fill="#fff" stroke="#222" stroke-width="2"/><path d="M220 90 h60 a10 10 0 0 1 0 20 h-50 a8 8 0 0 1 0 -14 h40" fill="none" stroke="#888" stroke-width="3"/></svg>
