@@ -406,5 +406,17 @@
   "minutes": 45,
   "max": 50,
   "questions": 14
+ },
+ {
+  "id": "sci8-h-p1",
+  "subject": "Science",
+  "set": "H",
+  "level": "hard",
+  "stage": 8,
+  "number": 1,
+  "title": "Science · Stage 8 · Set H · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
  }
 ]
