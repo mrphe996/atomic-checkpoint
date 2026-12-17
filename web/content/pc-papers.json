@@ -888,6 +888,18 @@
   "questions": 9
  },
  {
+  "id": "sci6-h-p1",
+  "subject": "Science",
+  "set": "H",
+  "level": "hard",
+  "stage": 6,
+  "number": 1,
+  "title": "Science · Stage 6 · Set H · Paper 1",
+  "minutes": 35,
+  "max": 40,
+  "questions": 9
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
