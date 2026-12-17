@@ -720,6 +720,18 @@
   "questions": 10
  },
  {
+  "id": "sci6-a-p1",
+  "subject": "Science",
+  "set": "A",
+  "level": "normal",
+  "stage": 6,
+  "number": 1,
+  "title": "Science · Stage 6 · Set A · Paper 1",
+  "minutes": 35,
+  "max": 40,
+  "questions": 11
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
