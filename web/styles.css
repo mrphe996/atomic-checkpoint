@@ -3150,14 +3150,24 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (prefers-reduced-motion:reduce){.pcfab{transition:none}.pcfab:hover,.pcfab:active{transform:none}.pcdock.open .pcmenu{animation:none}}
 .pcsheet.pcbig{font-size:1.18em}.pcsheet.pcbig input,.pcsheet.pcbig textarea{font-size:1.1em}
 #main:has(.pcdock) .pcend{margin-bottom:96px}
-.pcnav{display:flex;flex-direction:column;gap:6px}.pcnavq{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pcnavq b{width:26px}
-.pcnavq button{min-width:40px;height:36px;border:1.5px solid #CACACA;border-radius:10px;background:#fff;font:600 14px Lexend,sans-serif;cursor:pointer}
-.pcnavq button.ans{background:#E8F9E8;border-color:#287C34}.pcnavq button.saved{border-bottom:5px solid #F08A4B}
-.pcnavkey{font-size:12px;color:#555;margin:10px 0 0}.pcnavkey i{display:inline-block;width:14px;height:14px;border:1.5px solid #CACACA;border-radius:4px;vertical-align:middle}.pcnavkey i.ans{background:#E8F9E8;border-color:#287C34}.pcnavkey i.saved{border-bottom:4px solid #F08A4B}
+.pcdrawer.pcdnav{width:min(340px,calc(100vw - 48px));padding:12px 14px}
+.pcnavsum{margin:0 0 10px;font-size:13px;color:#555}.pcnavsum b{font-size:15px;color:#222}
+.pcnavbar{display:block;height:6px;margin-top:6px;border-radius:3px;background:#E4E4E4;overflow:hidden}.pcnavbar i{display:block;height:100%;background:#287C34}
+.pcnav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pcnavq{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:10px;background:#F7F7F7}.pcnavq.done{background:#E8F9E8}
+.pcnavq b{min-width:20px;font-size:13px;text-align:center}
+.pcnavq button{position:relative;min-width:28px;height:28px;padding:0 6px;border:1.5px solid #CACACA;border-radius:8px;background:#fff;font:600 12px Lexend,sans-serif;color:#222;cursor:pointer}
+.pcnavq button:hover{border-color:#222}.pcnavq button:focus-visible{outline:3px solid #FFE555;outline-offset:1px}
+.pcnavq button.ans{background:#287C34;border-color:#287C34;color:#fff}
+.pcnavq button.saved::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:#F08A4B;border:1.5px solid #fff}
+.pcnavkey{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#555;margin:10px 0 0}.pcnavkey span{display:inline-flex;align-items:center;gap:5px}
+.pcnavkey i{position:relative;display:inline-block;width:12px;height:12px;border:1.5px solid #CACACA;border-radius:4px;background:#fff}.pcnavkey i.ans{background:#287C34;border-color:#287C34}
+.pcnavkey i.saved::after{content:"";position:absolute;top:-4px;right:-4px;width:7px;height:7px;border-radius:50%;background:#F08A4B}
 #pcNotesPad{width:100%;min-height:220px}
 @media (max-width:700px){
   .pcdock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.pcfab{height:52px}.pcmenu{width:min(300px,calc(100vw - 28px))}
   .pcdrawer{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));right:6px;left:6px;width:auto;max-height:62vh}
+  .pcdrawer.pcdnav{width:auto}
 }
 /* ---- Progress Check: design system pass (Lexend, ink #222, yellow #FFE555, mint, cream, sky, orange, lines #E4E4E4) ---- */
 .pctag{display:inline-block;padding:3px 10px;border-radius:99px;font:700 11px/1.4 Lexend,sans-serif;letter-spacing:.06em;background:#FFE555;color:#222}
