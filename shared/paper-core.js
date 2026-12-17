@@ -50,10 +50,11 @@
     const o = { id: `${pid}-q${q.n}${x.part}`, qn: q.n, part: x.part, type: x.type, pts: x.pts, obj: x.obj || 'GEN', diff: 'M', skill: 'Exam', prompt: x.prompt.join(' ') };
     if (k === 0 && q.lead.length) o.lead = q.lead.join('\n');
     const pic = k === 0 && q.img ? q.img : one('img'); if (pic) { const [src, cap] = pic.split(/\s*\|\s*/); o.img = src; if (cap) o.cap = cap; }
+    if (one('strict')) o.strict = true;   // no spelling slips (near-opposites such as conduction / convection)
     if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model');
     const bad = m => { throw new Error(`${o.id}: ${m}`); };
     switch (x.type) {
-      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines')); if (one('strict')) o.strict = true;
+      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines'));
         if (!one('model') && o.accept.every(a => a[0] === '/' && a.lastIndexOf('/') > 0)) bad('a short answer given only as /patterns/ needs model: (the mark scheme shows it)'); break;
       case 'cloze': o.text = one('text') || bad('needs text: with {1}, {2}…'); o.blanks = (f.gap || []).map(alts);
         if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
