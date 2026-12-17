@@ -180,6 +180,18 @@
   "questions": 13
  },
  {
+  "id": "sci3-h-p2",
+  "subject": "Science",
+  "set": "H",
+  "level": "hard",
+  "stage": 3,
+  "number": 2,
+  "title": "Science · Stage 3 · Set H · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 13
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
