@@ -468,6 +468,18 @@
   "questions": 12
  },
  {
+  "id": "sci4-j-p2",
+  "subject": "Science",
+  "set": "J",
+  "level": "hard",
+  "stage": 4,
+  "number": 2,
+  "title": "Science · Stage 4 · Set J · Paper 2",
+  "minutes": 30,
+  "max": 30,
+  "questions": 12
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
