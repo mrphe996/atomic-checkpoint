@@ -36,6 +36,18 @@
   "questions": 14
  },
  {
+  "id": "sci3-b-p2",
+  "subject": "Science",
+  "set": "B",
+  "level": "normal",
+  "stage": 3,
+  "number": 2,
+  "title": "Science · Stage 3 · Set B · Paper 2",
+  "minutes": 45,
+  "max": 50,
+  "questions": 14
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
