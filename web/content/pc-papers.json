@@ -489,7 +489,7 @@
   "title": "Science · Stage 9 · Set A · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 16
  },
  {
   "id": "sci9-a-p2",
@@ -501,7 +501,7 @@
   "title": "Science · Stage 9 · Set A · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 16
  },
  {
   "id": "sci9-b-p1",
@@ -513,7 +513,7 @@
   "title": "Science · Stage 9 · Set B · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 16
  },
  {
   "id": "sci9-b-p2",
@@ -525,7 +525,7 @@
   "title": "Science · Stage 9 · Set B · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 16
  },
  {
   "id": "sci9-c-p1",
