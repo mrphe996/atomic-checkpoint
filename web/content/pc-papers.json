@@ -492,6 +492,18 @@
   "questions": 12
  },
  {
+  "id": "sci5-a-p2",
+  "subject": "Science",
+  "set": "A",
+  "level": "normal",
+  "stage": 5,
+  "number": 2,
+  "title": "Science · Stage 5 · Set A · Paper 2",
+  "minutes": 35,
+  "max": 40,
+  "questions": 12
+ },
+ {
   "id": "sci7-p1",
   "subject": "Science",
   "set": "A",
