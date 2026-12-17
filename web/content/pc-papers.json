@@ -574,5 +574,17 @@
   "minutes": 45,
   "max": 50,
   "questions": 16
+ },
+ {
+  "id": "sci9-e-p1",
+  "subject": "Science",
+  "set": "E",
+  "level": "normal",
+  "stage": 9,
+  "number": 1,
+  "title": "Science · Stage 9 · Set E · Paper 1",
+  "minutes": 45,
+  "max": 50,
+  "questions": 16
  }
 ]
