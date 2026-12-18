@@ -19,5 +19,5 @@
 <line x1="30.0" y1="170.0" x2="30.0" y2="186.0" stroke="#222222" stroke-width="1.5"/>
 <line x1="642.0" y1="170.0" x2="642.0" y2="186.0" stroke="#222222" stroke-width="1.5"/>
 <text x="336.0" y="204.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Screen 2 is free for 6 hours</text>
-<text x="30.0" y="30.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">Screen 2, Saturday (running times rounded to the nearest 10 minutes)</text>
+<text x="30.0" y="30.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">Screen 2, Saturday</text>
 </svg>
