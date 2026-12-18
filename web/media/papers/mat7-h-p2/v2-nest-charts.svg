@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="400" fill="#fff"/>
+<line x1="70.0" y1="320.0" x2="330.0" y2="320.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="70.0" y1="302.1" x2="330.0" y2="302.1" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="284.3" x2="330.0" y2="284.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="289.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">20</text>
+<line x1="70.0" y1="266.4" x2="330.0" y2="266.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="248.6" x2="330.0" y2="248.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="253.6" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">40</text>
+<line x1="70.0" y1="230.7" x2="330.0" y2="230.7" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="212.9" x2="330.0" y2="212.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="217.9" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">60</text>
+<line x1="70.0" y1="195.0" x2="330.0" y2="195.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="177.1" x2="330.0" y2="177.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="182.1" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">80</text>
+<line x1="70.0" y1="159.3" x2="330.0" y2="159.3" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="141.4" x2="330.0" y2="141.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="146.4" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">100</text>
+<line x1="70.0" y1="123.6" x2="330.0" y2="123.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="105.7" x2="330.0" y2="105.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="110.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">120</text>
+<line x1="70.0" y1="87.9" x2="330.0" y2="87.9" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="70.0" y1="70.0" x2="330.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="62.0" y="75.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">140</text>
+<rect x="78.5" y="266.4" width="22.0" height="53.6" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="104.5" y="239.6" width="22.0" height="80.4" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="102.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Sep</text>
+<rect x="143.5" y="221.8" width="22.0" height="98.2" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="169.5" y="248.6" width="22.0" height="71.4" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="167.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Oct</text>
+<rect x="208.5" y="195.0" width="22.0" height="125.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="234.5" y="212.9" width="22.0" height="107.1" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="232.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Nov</text>
+<rect x="273.5" y="284.3" width="22.0" height="35.7" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="299.5" y="203.9" width="22.0" height="116.1" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="297.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Dec</text>
+<line x1="70.0" y1="320.0" x2="330.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="70.0" y1="320.0" x2="70.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="200.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Chart 1: dual bar chart</text>
+<text x="28.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 28.0 195.0)">number of nests</text>
+<line x1="420.0" y1="320.0" x2="680.0" y2="320.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="420.0" y1="302.1" x2="680.0" y2="302.1" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="284.3" x2="680.0" y2="284.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="289.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">20</text>
+<line x1="420.0" y1="266.4" x2="680.0" y2="266.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="248.6" x2="680.0" y2="248.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="253.6" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">40</text>
+<line x1="420.0" y1="230.7" x2="680.0" y2="230.7" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="212.9" x2="680.0" y2="212.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="217.9" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">60</text>
+<line x1="420.0" y1="195.0" x2="680.0" y2="195.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="177.1" x2="680.0" y2="177.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="182.1" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">80</text>
+<line x1="420.0" y1="159.3" x2="680.0" y2="159.3" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="141.4" x2="680.0" y2="141.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="146.4" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">100</text>
+<line x1="420.0" y1="123.6" x2="680.0" y2="123.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="105.7" x2="680.0" y2="105.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="110.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">120</text>
+<line x1="420.0" y1="87.9" x2="680.0" y2="87.9" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="420.0" y1="70.0" x2="680.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.0" y="75.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">140</text>
+<rect x="434.5" y="266.4" width="36.0" height="53.6" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="434.5" y="186.1" width="36.0" height="80.4" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="452.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Sep</text>
+<rect x="499.5" y="221.8" width="36.0" height="98.2" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="499.5" y="150.4" width="36.0" height="71.4" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="517.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Oct</text>
+<rect x="564.5" y="195.0" width="36.0" height="125.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="564.5" y="87.9" width="36.0" height="107.1" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="582.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Nov</text>
+<rect x="629.5" y="284.3" width="36.0" height="35.7" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="629.5" y="168.2" width="36.0" height="116.1" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="647.5" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Dec</text>
+<line x1="420.0" y1="320.0" x2="680.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="420.0" y1="320.0" x2="420.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="550.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Chart 2: compound bar chart</text>
+<text x="378.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 378.0 195.0)">number of nests</text>
+<rect x="250.0" y="362.0" width="18.0" height="18.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<text x="276.0" y="376.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">North beach</text>
+<rect x="420.0" y="362.0" width="18.0" height="18.0" rx="0" fill="#F9C9A6" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="446.0" y="376.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">South beach</text>
+</svg>
