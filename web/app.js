@@ -3338,7 +3338,7 @@
       if (q.type === 'cloze') { let i = 0; host.append(el('p', { class: 'pcclozep' }, ...String(q.text).split(/(\{\d+\})/).map(t => /^\{\d+\}$/.test(t) ? el('span', { class: 'pcgap' }, '') : t))); i++; }
       else if (q.type === 'table') host.append(el('table', { class: 'pcmstab pcfill' }, el('thead', {}, el('tr', {}, ...q.head.map(h => el('th', {}, h)))), el('tbody', {}, ...q.rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c && c.blank ? '' : String(c))))))));
       else if (q.type === 'graph') host.append(pcGrid(q));
-      else if (q.type === 'order') host.append(el('p', {}, q.items.join('     ')), el('div', { class: 'pclines' }, el('i')));
+      else if (q.type === 'order') host.append(el('p', {}, q.items.join(',   ')), el('div', { class: 'pclines' }, el('i')));
       else host.append(el('div', { class: 'pclines' }, ...Array.from({ length: q.type === 'explain' || q.type === 'steps' ? Math.max(2, q.pts + 1) : 1 }, () => el('i'))));
     });
     else { const res = R.result; body = el('article', { class: 'pcsheet pcms', id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag sci' }, 'MARK SCHEME'), el('b', {}, P.subject),

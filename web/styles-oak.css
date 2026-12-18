@@ -2646,8 +2646,8 @@ body:has(.isle-sea){overflow-x:hidden}
 /* every pop-up box: a close X in the corner, and the box scrolls instead of running off the screen */
 .modal{position:relative;max-height:calc(100vh - 32px);overflow:auto}
 .modal h3{padding-right:40px}
-.mclose{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--l-DBDBDB,#DBDBDB);background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:700 16px/1 Lexend,sans-serif;cursor:pointer;display:grid;place-items:center}
-.mclose:hover{border-color:var(--l-222222,#222222)}.mclose:focus-visible{outline:3px solid var(--l-222222,#222222);outline-offset:2px}
+button.mclose{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--l-DBDBDB,#DBDBDB);background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:700 16px/1 Lexend,sans-serif;cursor:pointer;display:grid;place-items:center}
+button.mclose:hover{border-color:var(--l-222222,#222222)}button.mclose:focus-visible{outline:3px solid var(--l-222222,#222222);outline-offset:2px}
 .modal>.mclose{position:sticky;float:right;top:0;margin:-12px -12px 0 0}
 .rpbox,.storybox{position:relative}.storybox{max-height:calc(100vh - 32px);overflow:auto}
 

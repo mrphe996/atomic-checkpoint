@@ -29,9 +29,9 @@ try:
         ok(pg.locator(S + 'circle.pt').count() == 3, 'T2 three points plotted on the grid')
         # order: move items until they match, using the up buttons
         want = ['−0.5', '−1/3', '0.2', '3/4']
-        # a typeset fraction reads denominator first in the page text (−1/3 shows as "3−1"); map it back
+        # a typeset fraction reads denominator first in the page text (−1/3 shows as "−31", the minus outside the fraction); map it back
         READ = "() => [...document.querySelectorAll('#pcSheet ol.order li > span:first-child')].map(s => s.textContent.replace(/\\u200b/g, ''))"
-        SHOWN = {'−0.5': '−0.5', '−1/3': '3−1', '0.2': '0.2', '3/4': '43'}
+        SHOWN = {'−0.5': '−0.5', '−1/3': '−31', '0.2': '0.2', '3/4': '43'}
         for k, w in enumerate(want):
             items = pg.evaluate(READ); w = SHOWN[w]; i = items.index(w)
             for _ in range(i - k): pg.locator(S + 'ol.order li').nth(items.index(w)).locator('button[aria-label=Up]').click(); items = pg.evaluate(READ)
@@ -50,7 +50,8 @@ try:
         ok('[object Object]' not in body, 'T8 no "[object Object]" on the result page')
         pg.evaluate(f"location.hash='pcd-{PID}'"); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(800)
         ok(pg.locator('#pcSheet .pcfill td').count() == 6 and pg.locator('#pcSheet .pcgrid svg').count() == 1, 'T9 the printed paper has an empty table and a grid')
-        ok('3/4' in pg.inner_text('#pcSheet'), 'T10 the printed paper lists the numbers to order')
+        lst = pg.locator('#pcq2 p', has_text='0.2').first   # the numbers to order, comma separated, fractions typeset
+        ok(lst.count() == 1 and lst.locator('.mfrac').count() == 2 and '0.2,' in lst.inner_text(), 'T10 the printed paper lists the numbers to order')
         ok(not errs, 'T11 no page errors ' + '; '.join(errs[:2]))
         b.close()
 finally:

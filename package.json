@@ -17,6 +17,7 @@
     "test:e2e": "python3 tests/e2e.py",
     "test:ui": "python3 tests/e2e_ui.py",
     "dev": "node tools/write-config.mjs && node tools/dev-server.mjs",
-    "test:keys": "node tools/check-keys.mjs"
+    "test:keys": "node tools/check-keys.mjs",
+    "check:papers": "python3 tools/pc_render_check.py"
   }
 }

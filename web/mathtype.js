@@ -63,7 +63,7 @@
         const x = peek(); if (!x) return pre + last;
         if (x.k === '*' || x.k === '·' || x.k === '×') { p++; pre += last + ' \\times '; last = unary(); continue; }
         if (x.k === '÷') { p++; pre += last + ' \\div '; last = unary(); continue; }
-        if (x.k === '/') { p++; last = `\\frac{${bare(last)}}{${bare(unary())}}`; continue; }
+        if (x.k === '/') { p++; const neg = last[0] === '-' ? '-' : ''; last = `${neg}\\frac{${bare(neg ? last.slice(1) : last)}}{${bare(unary())}}`; continue; }   // −3/4 is −¾, the sign outside the fraction
         if (x.k === 'n' || x.k === 'v' || x.k === '(' || x.k === '√' || x.k === '∛' || x.k === 'π') {
           const prev = t[p - 1];
           // two numbers side by side: a mixed number 2 1/2, otherwise not maths
@@ -118,7 +118,14 @@
       else if (cur) { out.push(cur); cur = null; }
     });
     if (cur) out.push(cur);
-    return out.map(r => {
+    // a bracket the sentence opens or closes ("4/12 (1, 3…", "2.25 (6 × 3/8, multiplying…") splits the run: maths on each side of it
+    // an English word ("(or 1 440 000 cm³)", "(no ÷ 2") splits it too; units, letters after a number (3ab) and labels (AB²) stay
+    const word = (x, k, t) => x.k === 'w' && x.s.length > 1 && /[a-z]/.test(x.s) && !UNITS.has(x.s) && !(t[k - 1] && t[k - 1].k === 'n');
+    return out.flatMap(r => { const segs = [[]]; r.toks.forEach((x, k) => word(x, k, r.toks) ? segs.push([]) : segs[segs.length - 1].push(x));
+      return segs.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).flatMap(r => { const open = [], lone = new Set();
+      r.toks.forEach((x, k) => { if (x.s === '(') open.push(k); else if (x.s === ')') { if (open.length) open.pop(); else lone.add(k); } }); open.forEach(k => lone.add(k));
+      const parts = [[]]; r.toks.forEach((x, k) => lone.has(k) ? parts.push([]) : parts[parts.length - 1].push(x));
+      return parts.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).map(r => {
       // a run cut off by bold text or punctuation: leave hanging signs (3 × n = **3n**) as text
       while (r.toks.length && (r.toks[r.toks.length - 1].k === 'sp' || /^[=+−\-×÷<>≤≥≠±(√∛\/^]$/.test(r.toks[r.toks.length - 1].s))) r.toks.pop();
       while (r.toks.length && (r.toks[0].k === 'sp' || /^[=+×÷<>≤≥≠)\/^]$/.test(r.toks[0].s))) { r.a += r.toks[0].s.length; r.toks.shift(); }
@@ -129,6 +136,7 @@
     return s.replace(/(\d)(\s+)(mm|cm|km|kg|ml|mg|ha|m|g|l)(?![A-Za-z])/g, '$1$2⟦$3⟧');
   }
   function runTex(s) {
+    const whole = parse(s); if (whole != null) return whole;   // parse knows units itself ("= 1 440 000 cm³ = 1.44 m³")
     const u = unitsIn(s);
     if (u.includes('⟦')) { const parts = u.split(/⟦(\w+)⟧/); let outT = ''; for (let i = 0; i < parts.length; i++) { if (i % 2) outT += `\\,\\mathrm{${parts[i]}}`; else if (parts[i].trim()) { const sup = parts[i].match(/^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)(.*)$/s); if (sup && i) { outT += '^{' + sup[1].split('').map(x => SUPN[SUP.indexOf(x)]).join('') + '}'; if (sup[2].trim()) { const r = parse(sup[2]); if (r == null) return null; outT += ' ' + r; } } else { const r = parse(parts[i]); if (r == null) return null; outT += r; } } } return outT; }
     return parse(s);
