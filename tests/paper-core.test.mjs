@@ -188,4 +188,8 @@ t('ordinal answers and the typed minus in an expression form check', () => {
   const q = { type: 'expr', expr: '4n-4', vars: 'n', must: ['^(4n-4|-4\\+4n)$'] };
   assert.ok(G.grade(q, '4n − 4').ok); assert.ok(!G.grade(q, '4(n − 1)').ok);
 });
+t('explain points ignore a full stop after a number', () => {
+  const q = { type: 'explain', brief: 1, need: 1, rubric: [{ pt: 'value', kw: ['\\b36(?![\\d.])'] }] };
+  assert.ok(G.grade(q, 'The total is 36.').ok); assert.ok(!G.grade(q, 'The total is 36.5').ok);
+});
 console.log(`${n} passed`);

@@ -18,6 +18,7 @@ export function patternBugs(re, model = '', explain = true) {
   if (r && /\[\^\.\]/.test(s) && /\d\.\d/.test(model) && !r.test(model) && r.test(flat)) out.push('"[^.]" stops at the decimal point in the model answer: use (?:[^.]|\\.\\d) instead');
   const bal = 'He is right that it changes, but ' + model;   // a balanced answer must still earn what the model earns
   if (explain && r && model && r.test(model) && !r.test(bal) && !r.test(bal.replace('He', 'She'))) out.push('WARN blocks the balanced answer "X is right that…, but <model>" (fine only if the question demands a bare yes/no first)');
+  else if (explain && r && model && r.test(model) && !r.test('He is right, but ' + model) && !r.test('She is right, but ' + model)) out.push('WARN blocks the balanced answer "X is right, but <model>" (sci7 final QA: put (?!\\s*,?\\s*but) after right)');
   return out;
 }
 export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{qn, text}]}]

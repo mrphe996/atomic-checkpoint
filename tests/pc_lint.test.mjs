@@ -6,7 +6,9 @@ assert.equal(patternBugs('both[^.]{0,20}deep', 'both are 1.5 m deep').length, 1)
 assert.equal(patternBugs('both(?:[^.]|\\.\\d){0,20}deep', 'both are 1.5 m deep').length, 0);
 // blocking every "is right" also blocks the balanced answer (sci8-j-p1 2a)
 assert.equal(patternBugs('^(?![\\s\\S]*\\b(he|she) is right\\b)[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 1);
-assert.equal(patternBugs('^(?![\\s\\S]*\\b(he|she) is right\\b(?! that))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 0);
+assert.equal(patternBugs('^(?![\\s\\S]*\\b(he|she) is right\\b(?! that|,? but))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 0);
+// "He is right, but <model>" is balanced too (sci7 final QA, 19 Dec)
+assert.equal(patternBugs('^(?![\\s\\S]*\\b(he|she) is right\\b(?! that))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 1);
 // two papers using the same setting (sci8-c-p1 Q9 Pinatubo / h-p2 Q4 Tambora)
 const P = (id, t) => ({ id, qs: [{ qn: 1, text: t }] });
 const pairs = contextPairs([P('x-a', 'A volcano eruption threw sulfur haze into the stratosphere and cooled summers'), P('x-b', 'After the eruption the sulfur haze in the stratosphere cooled the planet'), P('x-c', 'A cyclist rides up a hill at steady speed'), P('x-d', 'A kettle boils water in the kitchen')]);
