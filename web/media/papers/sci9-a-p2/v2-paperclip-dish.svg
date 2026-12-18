@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="300" fill="#fff"/>
+<ellipse cx="170.0" cy="190.0" rx="130.0" ry="34.0" fill="#3F86D9" stroke="none" stroke-width="0"/>
+<path d="M 30 150 L 40 215 Q 170 245 300 215 L 310 150" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="170.0" cy="150.0" rx="140.0" ry="30.0" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="170.0" cy="168.0" rx="128.0" ry="24.0" fill="#3F86D9" stroke="#0149AF" stroke-width="1.2"/>
+<path d="M 120 172 L 210 172 Q 226 172 226 164 Q 226 156 210 156 L 130 156 Q 120 156 120 162 Q 120 166 130 166 L 200 166" fill="none" stroke="#8C8C8C" stroke-width="5"/>
+<text x="170.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">at the start</text>
+<ellipse cx="510.0" cy="190.0" rx="130.0" ry="34.0" fill="#A9CBEB" stroke="none" stroke-width="0"/>
+<path d="M 370 150 L 380 215 Q 510 245 640 215 L 650 150" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="510.0" cy="150.0" rx="140.0" ry="30.0" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="510.0" cy="168.0" rx="128.0" ry="24.0" fill="#A9CBEB" stroke="#0149AF" stroke-width="1.2"/>
+<path d="M 460 172 L 550 172 Q 566 172 566 164 Q 566 156 550 156 L 470 156 Q 460 156 460 162 Q 460 166 470 166 L 540 166" fill="none" stroke="#B5651D" stroke-width="5"/>
+<text x="510.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the next morning</text>
+<text x="170.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">shiny grey paperclip</text>
+<text x="170.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in blue solution</text>
+<text x="510.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">brown-pink coating on the clip;</text>
+<text x="510.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the solution is paler</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="390" viewBox="0 0 740 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="390" fill="#fff"/>
+<path d="M40 330 L40 170 Q40 130 80 120 L80 80 L120 80 L120 120 Q160 130 160 170 L160 330 Z" fill="#F2F8FB" stroke="#222222" stroke-width="2"/>
+<rect x="76.0" y="66.0" width="48.0" height="16.0" rx="3" fill="#C49A6C" stroke="#222222" stroke-width="1.5"/>
+<path d="M42 328 L42 290 L158 290 L158 328 Z" fill="#8B6B4A" stroke="none" stroke-width="0"/>
+<path d="M70 290 C 66 250 74 220 80 200" fill="none" stroke="#287C34" stroke-width="3"/>
+<ellipse cx="72.0" cy="220.0" rx="14.0" ry="6.0" fill="#5DAA66" stroke="#287C34" stroke-width="1" transform="rotate(-30 72.0 220.0)"/>
+<ellipse cx="90.0" cy="240.0" rx="14.0" ry="6.0" fill="#5DAA66" stroke="#287C34" stroke-width="1" transform="rotate(25 90.0 240.0)"/>
+<path d="M120 290 C 122 260 116 240 112 220" fill="none" stroke="#287C34" stroke-width="3"/>
+<ellipse cx="124.0" cy="250.0" rx="12.0" ry="5.0" fill="#5DAA66" stroke="#287C34" stroke-width="1" transform="rotate(-20 124.0 250.0)"/>
+<ellipse cx="104.0" cy="232.0" rx="12.0" ry="5.0" fill="#5DAA66" stroke="#287C34" stroke-width="1" transform="rotate(30 104.0 232.0)"/>
+<rect x="130.0" y="268.0" width="22.0" height="16.0" rx="2" fill="#DDDDDD" stroke="#222222" stroke-width="1.2"/>
+<text x="100.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">sealed terrarium</text>
+<text x="100.0" y="378.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">with a carbon dioxide sensor</text>
+<line x1="169.0" y1="243.0" x2="152.0" y2="272.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="152.0" cy="272.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="178.0" y="248.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">sensor</text>
+<rect x="330.0" y="50.0" width="95.0" height="270.0" rx="0" fill="#E4E4EC" stroke="none" stroke-width="0"/>
+<rect x="615.0" y="50.0" width="95.0" height="270.0" rx="0" fill="#E4E4EC" stroke="none" stroke-width="0"/>
+<text x="377.5" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">dark</text>
+<text x="520.0" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">light</text>
+<text x="662.5" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">dark</text>
+<line x1="330.0" y1="320.0" x2="710.0" y2="320.0" stroke="#222222" stroke-width="1.5"/>
+<text x="322.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">300</text>
+<line x1="330.0" y1="275.0" x2="710.0" y2="275.0" stroke="#CFCFCF" stroke-width="1"/>
+<text x="322.0" y="280.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">400</text>
+<line x1="330.0" y1="230.0" x2="710.0" y2="230.0" stroke="#CFCFCF" stroke-width="1"/>
+<text x="322.0" y="235.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">500</text>
+<line x1="330.0" y1="185.0" x2="710.0" y2="185.0" stroke="#CFCFCF" stroke-width="1"/>
+<text x="322.0" y="190.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">600</text>
+<line x1="330.0" y1="140.0" x2="710.0" y2="140.0" stroke="#CFCFCF" stroke-width="1"/>
+<text x="322.0" y="145.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">700</text>
+<line x1="330.0" y1="95.0" x2="710.0" y2="95.0" stroke="#CFCFCF" stroke-width="1"/>
+<text x="322.0" y="100.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">800</text>
+<line x1="330.0" y1="50.0" x2="710.0" y2="50.0" stroke="#CFCFCF" stroke-width="1"/>
+<text x="322.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">900</text>
+<line x1="330.0" y1="320.0" x2="330.0" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="330.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">00:00</text>
+<line x1="393.3" y1="320.0" x2="393.3" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="393.3" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">04:00</text>
+<line x1="456.7" y1="320.0" x2="456.7" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="456.7" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">08:00</text>
+<line x1="520.0" y1="320.0" x2="520.0" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="520.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">12:00</text>
+<line x1="583.3" y1="320.0" x2="583.3" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="583.3" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">16:00</text>
+<line x1="646.7" y1="320.0" x2="646.7" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="646.7" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">20:00</text>
+<line x1="710.0" y1="320.0" x2="710.0" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<text x="710.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">24:00</text>
+<line x1="330.0" y1="320.0" x2="330.0" y2="50.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M330.0 185.0 L361.7 155.8 L393.3 126.5 L425.0 99.5 L432.9 97.2 L440.8 99.5 L456.7 115.2 L488.3 158.0 L520.0 200.8 L551.7 239.0 L567.5 257.0 L577.0 265.1 L583.3 266.9 L599.2 266.9 L615.0 266.9 L624.5 262.4 L646.7 239.0 L678.3 212.0 L710.0 185.0" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<text x="520.0" y="366.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">time of day</text>
+<text x="268" y="185" fill="#222222" stroke="none" text-anchor="middle" font-size="14" transform="rotate(-90 268 185)">carbon dioxide in ppm</text>
+</svg>

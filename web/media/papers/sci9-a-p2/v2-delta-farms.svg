@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="440" fill="#fff"/>
+<rect x="20.0" y="20.0" width="680.0" height="400.0" rx="0" fill="#EAF3E2" stroke="#222222" stroke-width="1.5"/>
+<path d="M 20 330 C 120 310 200 345 300 320 C 400 295 480 330 560 312 C 620 300 670 318 700 310 L 700 420 L 20 420 Z" fill="#BFDAF2" stroke="#0149AF" stroke-width="1.5"/>
+<text x="360.0" y="390.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Bay of Bengal (sea)</text>
+<path d="M 330 20 C 320 90 360 140 340 200 C 325 250 300 280 290 322" fill="none" stroke="#7FB2E5" stroke-width="14"/>
+<text x="372.0" y="70.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="14" font-weight="400">river</text>
+<rect x="158.0" y="274.0" width="44.0" height="32.0" rx="3" fill="#F8F0C8" stroke="#222222" stroke-width="1.5"/>
+<text x="180.0" y="296.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">A</text>
+<text x="210.0" y="295.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">0.3 m</text>
+<rect x="498.0" y="234.0" width="44.0" height="32.0" rx="3" fill="#F8F0C8" stroke="#222222" stroke-width="1.5"/>
+<text x="520.0" y="256.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">B</text>
+<text x="550.0" y="255.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">1.2 m</text>
+<rect x="448.0" y="64.0" width="44.0" height="32.0" rx="3" fill="#F8F0C8" stroke="#222222" stroke-width="1.5"/>
+<text x="470.0" y="86.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">C</text>
+<text x="500.0" y="85.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">4.0 m</text>
+<rect x="40.0" y="40.0" width="250.0" height="74.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="52.0" y="62.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">farm, with its height</text>
+<text x="52.0" y="80.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">above today's highest tide</text>
+<text x="52.0" y="100.0" fill="#287C34" stroke="none" text-anchor="start" font-size="13" font-weight="400">land: rice fields</text>
+<line x1="600.0" y1="60.0" x2="600.0" y2="110.0" stroke="#222222" stroke-width="2"/>
+<path d="M 594 72 L 600 56 L 606 72 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="600.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">N</text>
+</svg>

@@ -3,27 +3,27 @@
 <ellipse cx="270.0" cy="200.0" rx="200.0" ry="160.0" fill="#FCEFEF" stroke="#DD0035" stroke-width="5" transform="rotate(0 270.0 200.0)"/>
 <ellipse cx="270.0" cy="200.0" rx="186.0" ry="146.0" fill="#EEF6FC" stroke="none" stroke-width="1" transform="rotate(0 270.0 200.0)"/>
 <path d="M440 110 C 410 150 410 250 440 290 C 470 250 470 150 440 110 Z" fill="#C2454F" stroke="#8E1C2A" stroke-width="2"/>
-<path d="M455 150 C 500 140 540 150 600 140" fill="none" stroke="#DD0035" stroke-width="6"/>
-<path d="M455 250 C 500 260 540 250 600 262" fill="none" stroke="#0149AF" stroke-width="6"/>
+<path d="M455 150 C 500 140 540 150 610 140" fill="none" stroke="#DD0035" stroke-width="6"/>
+<path d="M455 250 C 500 260 540 250 610 262" fill="none" stroke="#0149AF" stroke-width="6"/>
 <circle cx="210.0" cy="140.0" r="46.0" fill="#F6D7C3" stroke="#222222" stroke-width="2"/>
 <ellipse cx="240.0" cy="235.0" rx="62.0" ry="52.0" fill="#F6D7C3" stroke="#222222" stroke-width="2" transform="rotate(-20 240.0 235.0)"/>
 <path d="M190 260 C 170 300 200 320 230 300" fill="#F6D7C3" stroke="#222222" stroke-width="2"/>
 <path d="M262 190 C 290 190 300 210 290 228" fill="none" stroke="#222222" stroke-width="2"/>
 <path d="M285 245 C 330 300 380 280 400 230 C 415 200 420 200 432 200" fill="none" stroke="#7A6A9E" stroke-width="7"/>
-<line x1="617.0" y1="55.0" x2="380.0" y2="70.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="557.0" y1="35.0" x2="380.0" y2="70.0" stroke="#222222" stroke-width="1.2"/>
 <circle cx="380.0" cy="70.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
-<text x="626.0" y="60.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">wall of the uterus</text>
-<line x1="617.0" y1="105.0" x2="452.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
+<text x="566.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">wall of the uterus</text>
+<line x1="557.0" y1="95.0" x2="452.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
 <circle cx="452.0" cy="150.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
-<text x="626.0" y="110.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">placenta</text>
-<line x1="617.0" y1="195.0" x2="560.0" y2="146.0" stroke="#222222" stroke-width="1.2"/>
-<circle cx="560.0" cy="146.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
-<text x="626.0" y="200.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">mother's blood vessels</text>
-<line x1="612.0" y1="208.0" x2="560.0" y2="256.0" stroke="#222222" stroke-width="1.2"/>
-<circle cx="560.0" cy="256.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
-<line x1="617.0" y1="325.0" x2="360.0" y2="289.0" stroke="#222222" stroke-width="1.2"/>
+<text x="566.0" y="100.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">placenta</text>
+<line x1="567.0" y1="200.0" x2="585.0" y2="146.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="585.0" cy="146.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="576.0" y="205.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">mother's blood vessels</text>
+<line x1="570.0" y1="210.0" x2="585.0" y2="256.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="585.0" cy="256.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="557.0" y1="335.0" x2="360.0" y2="289.0" stroke="#222222" stroke-width="1.2"/>
 <circle cx="360.0" cy="289.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
-<text x="626.0" y="330.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">umbilical cord</text>
+<text x="566.0" y="340.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">umbilical cord</text>
 <line x1="83.0" y1="355.0" x2="160.0" y2="290.0" stroke="#222222" stroke-width="1.2"/>
 <circle cx="160.0" cy="290.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
 <text x="74.0" y="360.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">fetus</text>
