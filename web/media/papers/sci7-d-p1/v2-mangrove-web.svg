@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="420" fill="#fff"/>
+<line x1="592.0" y1="366.0" x2="598.0" y2="294.0" stroke="#222222" stroke-width="2.2"/><path d="M 602.3 305.2 L 598.0 294.0 L 591.9 304.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="210.0" y1="366.0" x2="150.0" y2="294.0" stroke="#222222" stroke-width="2.2"/><path d="M 160.9 299.0 L 150.0 294.0 L 152.9 305.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="258.0" y1="366.0" x2="342.0" y2="294.0" stroke="#222222" stroke-width="2.2"/><path d="M 337.2 305.0 L 342.0 294.0 L 330.4 297.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="580.0" y1="246.0" x2="520.0" y2="174.0" stroke="#0149AF" stroke-width="2.2" stroke-dasharray="7 6"/>
+<circle cx="568.0" cy="216.0" r="11.0" fill="#fff" stroke="#0149AF" stroke-width="1.5"/>
+<text x="568.0" y="221.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<line x1="396.0" y1="246.0" x2="474.0" y2="174.0" stroke="#0149AF" stroke-width="2.2" stroke-dasharray="7 6"/>
+<circle cx="417.0" cy="214.0" r="11.0" fill="#fff" stroke="#0149AF" stroke-width="1.5"/>
+<text x="417.0" y="219.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="700">2</text>
+<line x1="147.7" y1="246.0" x2="282.3" y2="64.0" stroke="#0149AF" stroke-width="2.2" stroke-dasharray="7 6"/>
+<circle cx="197.0" cy="153.0" r="11.0" fill="#fff" stroke="#0149AF" stroke-width="1.5"/>
+<text x="197.0" y="158.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="700">3</text>
+<line x1="456.4" y1="126.0" x2="343.6" y2="64.0" stroke="#0149AF" stroke-width="2.2" stroke-dasharray="7 6"/>
+<circle cx="412.0" cy="111.0" r="11.0" fill="#fff" stroke="#0149AF" stroke-width="1.5"/>
+<text x="412.0" y="116.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="700">4</text>
+<line x1="199.0" y1="270.0" x2="301.0" y2="270.0" stroke="#0149AF" stroke-width="2.2" stroke-dasharray="7 6"/>
+<circle cx="250.0" cy="254.0" r="11.0" fill="#fff" stroke="#0149AF" stroke-width="1.5"/>
+<text x="250.0" y="259.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="700">5</text>
+<rect x="200.0" y="20.0" width="200.0" height="40.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">water monitor lizard</text>
+<rect x="435.0" y="130.0" width="130.0" height="40.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="500.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">archerfish</text>
+<rect x="65.0" y="250.0" width="130.0" height="40.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="130.0" y="275.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">snail</text>
+<rect x="305.0" y="250.0" width="130.0" height="40.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="275.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">shrimp</text>
+<rect x="535.0" y="250.0" width="130.0" height="40.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="600.0" y="275.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">leaf beetle</text>
+<rect x="165.0" y="370.0" width="130.0" height="40.0" rx="8" fill="#DCEFD9" stroke="#222222" stroke-width="2"/>
+<text x="230.0" y="395.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">algae</text>
+<rect x="505.0" y="370.0" width="170.0" height="40.0" rx="8" fill="#DCEFD9" stroke="#222222" stroke-width="2"/>
+<text x="590.0" y="395.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">mangrove leaves</text>
+</svg>

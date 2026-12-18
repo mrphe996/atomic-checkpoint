@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="430" viewBox="0 0 740 430" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="430" fill="#fff"/>
+<path d="M 190 210 L 190.0 70.0 A 140 140 0 0 1 330.0 210.0 Z" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="247.4" y="149.6" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">rowing boat</text>
+<text x="247.4" y="167.6" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">90°</text>
+<path d="M 190 210 L 330.0 210.0 A 140 140 0 0 1 120.0 331.2 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="230.6" y="277.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">motor boat</text>
+<text x="230.6" y="295.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">120°</text>
+<path d="M 190 210 L 120.0 331.2 A 140 140 0 0 1 190.0 70.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="111.6" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">school boat</text>
+<text x="111.6" y="204.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">150°</text>
+<circle cx="190.0" cy="210.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="190.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">School P: 120 learners</text>
+<path d="M 540 210 L 540.0 70.0 A 140 140 0 0 1 540.0 350.0 Z" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="621.2" y="207.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">rowing boat</text>
+<text x="621.2" y="225.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">180°</text>
+<path d="M 540 210 L 540.0 350.0 A 140 140 0 0 1 441.0 111.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="465.0" y="238.1" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">motor boat</text>
+<text x="465.0" y="256.1" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">135°</text>
+<path d="M 540 210 L 441.0 111.0 A 140 140 0 0 1 540.0 70.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<line x1="497.1" y1="106.5" x2="473.4" y2="45.2" stroke="#222222" stroke-width="1.2"/>
+<text x="469.4" y="43.2" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">school boat</text>
+<text x="469.4" y="61.2" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">45°</text>
+<circle cx="540.0" cy="210.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="540.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">School Q: 40 learners</text>
+</svg>

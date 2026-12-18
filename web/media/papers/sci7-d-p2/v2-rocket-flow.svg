@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="310" viewBox="0 0 700 310" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="310" fill="#fff"/>
+<rect x="20.0" y="120.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="85.0" y="156.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 1</text>
+<text x="85.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">store at the start</text>
+<line x1="150.0" y1="150.0" x2="220.0" y2="150.0" stroke="#222222" stroke-width="2.5"/><path d="M 211.0 154.3 L 220.0 150.0 L 211.0 145.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="220.0" y="112.0" width="150.0" height="76.0" rx="38" fill="#FCE3D3" stroke="#222222" stroke-width="2"/>
+<text x="295.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">rocket</text>
+<text x="295.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">going up</text>
+<line x1="370.0" y1="140.0" x2="520.0" y2="52.0" stroke="#222222" stroke-width="2.5"/><path d="M 514.4 60.3 L 520.0 52.0 L 510.0 52.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="370.0" y1="150.0" x2="520.0" y2="150.0" stroke="#222222" stroke-width="2.5"/><path d="M 511.0 154.3 L 520.0 150.0 L 511.0 145.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="370.0" y1="162.0" x2="520.0" y2="250.0" stroke="#222222" stroke-width="2.5"/><path d="M 510.0 249.2 L 520.0 250.0 L 514.4 241.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="520.0" y="22.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="585.0" y="58.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 2</text>
+<text x="585.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">useful: as it moves faster</text>
+<rect x="520.0" y="120.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="585.0" y="156.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 3</text>
+<text x="585.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">useful: as it gets higher</text>
+<rect x="520.0" y="220.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="585.0" y="256.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 4</text>
+<text x="585.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">wasted: in the surroundings</text>
+</svg>

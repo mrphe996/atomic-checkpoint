@@ -1993,27 +1993,27 @@
  },
  {
   "id": "mat7-d-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 7,
   "number": 1,
-  "title": "Maths · Stage 7 · Set D · Paper 1",
+  "title": "Mathematics · Stage 7 · Set D · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 22
  },
  {
   "id": "mat7-d-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 7,
   "number": 2,
-  "title": "Maths · Stage 7 · Set D · Paper 2",
+  "title": "Mathematics · Stage 7 · Set D · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 22
  },
  {
   "id": "mat7-e-p1",
@@ -2253,7 +2253,7 @@
   "title": "Science · Stage 7 · Set D · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 15
  },
  {
   "id": "sci7-d-p2",
@@ -2265,7 +2265,7 @@
   "title": "Science · Stage 7 · Set D · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 15
  },
  {
   "id": "sci7-e-p1",

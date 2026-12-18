@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="180" viewBox="0 0 680 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="180" fill="#fff"/>
+<rect x="40.0" y="70.0" width="250.0" height="60.0" rx="0" fill="#F3E2CE" stroke="#B97B45" stroke-width="2"/>
+<text x="165.0" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">1/2</text>
+<rect x="290.0" y="70.0" width="160.0" height="60.0" rx="0" fill="#F3E2CE" stroke="#B97B45" stroke-width="2"/>
+<text x="370.0" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">1/5</text>
+<rect x="450.0" y="70.0" width="190.0" height="60.0" rx="0" fill="#F3E2CE" stroke="#B97B45" stroke-width="2"/>
+<text x="545.0" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">?</text>
+<line x1="340.0" y1="40.0" x2="40.0" y2="40.0" stroke="#222222" stroke-width="1.5"/><path d="M 48.1 36.1 L 40.0 40.0 L 48.1 43.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="340.0" y1="40.0" x2="640.0" y2="40.0" stroke="#222222" stroke-width="1.5"/><path d="M 631.9 43.9 L 640.0 40.0 L 631.9 36.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="340.0" y="34.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">1 metre</text>
+<text x="640.0" y="160.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>

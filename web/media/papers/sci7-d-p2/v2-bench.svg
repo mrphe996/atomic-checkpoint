@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="345" viewBox="0 0 760 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="345" fill="#fff"/>
+<rect x="20.0" y="300.0" width="720.0" height="16.0" rx="0" fill="#C9A46B" stroke="#222222" stroke-width="2"/>
+<rect x="300.0" y="288.0" width="60.0" height="12.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="323.0" y="210.0" width="14.0" height="78.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<path d="M 330 210 C 314 196 318 174 330 156 C 342 174 346 196 330 210 Z" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 449.9 137.4 L 301.7 160.9 A 11 11 0 0 1 298.3 139.1 L 446.4 115.7" fill="#fff" stroke="#222222" stroke-width="2.2"/>
+<path d="M 412.5 141.3 L 301.4 158.9 A 9 9 0 0 1 298.6 141.1 L 409.7 123.5 Z" fill="#DCE7F7" stroke="none" stroke-width="0"/>
+<ellipse cx="425.9" cy="134.1" rx="18.0" ry="14.0" fill="#E8B48A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 150 175 L 411.93026342588007 138.05460570737057" fill="none" stroke="#222222" stroke-width="7"/>
+<path d="M 150 175 L 411.93026342588007 138.05460570737057" fill="none" stroke="#DCE7F7" stroke-width="4"/>
+<circle cx="110.0" cy="120.0" r="32.0" fill="#E8B48A" stroke="#222222" stroke-width="2"/>
+<circle cx="120.0" cy="114.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 82 104 Q 66 150 74 206 L 88 206 Q 84 150 92 120 Z" fill="#4A3A2A" stroke="#222222" stroke-width="1.2"/>
+<path d="M 80 100 Q 110 70 142 100" fill="#4A3A2A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 70 160 L 150 160 L 160 296 L 60 296 Z" fill="#DCE7F7" stroke="#222222" stroke-width="2"/>
+<text x="110.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Musa</text>
+<circle cx="640.0" cy="110.0" r="32.0" fill="#C98E62" stroke="#222222" stroke-width="2"/>
+<circle cx="628.0" cy="104.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 600 150 L 680 150 L 690 296 L 590 296 Z" fill="#FCE3D3" stroke="#222222" stroke-width="2"/>
+<text x="640.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Lina</text>
+</svg>

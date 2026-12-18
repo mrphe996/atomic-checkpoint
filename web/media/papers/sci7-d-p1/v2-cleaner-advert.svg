@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="370" fill="#fff"/>
+<line x1="110.0" y1="330.0" x2="670.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">98.5</text>
+<line x1="110.0" y1="308.3" x2="670.0" y2="308.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="313.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">98.6</text>
+<line x1="110.0" y1="286.7" x2="670.0" y2="286.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="291.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">98.7</text>
+<line x1="110.0" y1="265.0" x2="670.0" y2="265.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="270.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">98.8</text>
+<line x1="110.0" y1="243.3" x2="670.0" y2="243.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="248.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">98.9</text>
+<line x1="110.0" y1="221.7" x2="670.0" y2="221.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="226.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.0</text>
+<line x1="110.0" y1="200.0" x2="670.0" y2="200.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="205.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.1</text>
+<line x1="110.0" y1="178.3" x2="670.0" y2="178.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="183.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.2</text>
+<line x1="110.0" y1="156.7" x2="670.0" y2="156.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="161.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.3</text>
+<line x1="110.0" y1="135.0" x2="670.0" y2="135.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="140.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.4</text>
+<line x1="110.0" y1="113.3" x2="670.0" y2="113.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="118.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.5</text>
+<line x1="110.0" y1="91.7" x2="670.0" y2="91.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="96.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.6</text>
+<line x1="110.0" y1="70.0" x2="670.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="75.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">99.7</text>
+<rect x="160.0" y="91.7" width="100.0" height="238.3" rx="0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="354.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">SparkMax</text>
+<rect x="340.0" y="243.3" width="100.0" height="86.7" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="390.0" y="354.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Brand B</text>
+<rect x="520.0" y="221.7" width="100.0" height="108.3" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="570.0" y="354.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Brand C</text>
+<line x1="110.0" y1="330.0" x2="670.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="330.0" x2="110.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="44.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 44.0 200.0)">germs killed in %</text>
+<text x="390.0" y="40.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="20" font-weight="700">SparkMax kills 3 times more germs!</text>
+</svg>

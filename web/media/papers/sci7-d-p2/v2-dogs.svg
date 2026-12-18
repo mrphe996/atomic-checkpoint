@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="340" fill="#fff"/>
+<line x1="20.0" y1="300.0" x2="740.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<path d="M 110 140.4 Q 68.2 110.0 60.6 72.0" fill="none" stroke="#222222" stroke-width="5.699999999999999"/>
+<rect x="121.4" y="174.6" width="17.1" height="125.4" rx="5.699999999999999" fill="#C9B79C" stroke="#222222" stroke-width="1.8"/>
+<rect x="151.8" y="174.6" width="17.1" height="125.4" rx="5.699999999999999" fill="#C9B79C" stroke="#222222" stroke-width="1.8"/>
+<rect x="243.0" y="174.6" width="17.1" height="125.4" rx="5.699999999999999" fill="#C9B79C" stroke="#222222" stroke-width="1.8"/>
+<rect x="273.4" y="174.6" width="17.1" height="125.4" rx="5.699999999999999" fill="#C9B79C" stroke="#222222" stroke-width="1.8"/>
+<rect x="110.0" y="121.4" width="190.0" height="64.6" rx="30.4" fill="#C9B79C" stroke="#222222" stroke-width="2"/>
+<path d="M 258.2 132.8 L 296.2 64.4 L 330.4 72.0 L 311.4 148.0 Z" fill="#C9B79C" stroke="#222222" stroke-width="1.8"/>
+<rect x="284.8" y="34.0" width="57.0" height="41.8" rx="17.099999999999998" fill="#C9B79C" stroke="#222222" stroke-width="2"/>
+<rect x="330.4" y="49.2" width="38.0" height="22.8" rx="9.5" fill="#C9B79C" stroke="#222222" stroke-width="2"/>
+<circle cx="366.5" cy="56.8" r="4.2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="322.8" cy="45.4" r="3.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 292.4 37.80000000000001 Q 273.4 45.400000000000006 284.8 72.0 Q 300.0 64.4 303.8 37.80000000000001 Z" fill="#C9B79C" stroke="#222222" stroke-width="1.5"/>
+<path d="M 560 260.1 Q 549.55 252.5 547.65 243.0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="562.9" y="268.6" width="4.3" height="31.4" rx="1.4249999999999998" fill="#E9C9A0" stroke="#222222" stroke-width="1.8"/>
+<rect x="570.5" y="268.6" width="4.3" height="31.4" rx="1.4249999999999998" fill="#E9C9A0" stroke="#222222" stroke-width="1.8"/>
+<rect x="593.2" y="268.6" width="4.3" height="31.4" rx="1.4249999999999998" fill="#E9C9A0" stroke="#222222" stroke-width="1.8"/>
+<rect x="600.9" y="268.6" width="4.3" height="31.4" rx="1.4249999999999998" fill="#E9C9A0" stroke="#222222" stroke-width="1.8"/>
+<rect x="560.0" y="255.3" width="47.5" height="16.1" rx="7.6" fill="#E9C9A0" stroke="#222222" stroke-width="2"/>
+<path d="M 597.05 258.2 L 606.55 241.1 L 615.1 243.0 L 610.35 262.0 Z" fill="#E9C9A0" stroke="#222222" stroke-width="1.8"/>
+<rect x="603.7" y="233.5" width="14.2" height="10.4" rx="4.2749999999999995" fill="#E9C9A0" stroke="#222222" stroke-width="2"/>
+<rect x="615.1" y="237.3" width="9.5" height="5.7" rx="2.375" fill="#E9C9A0" stroke="#222222" stroke-width="2"/>
+<circle cx="624.1" cy="239.2" r="1.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="613.2" cy="236.3" r="0.9" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 604.65 235.4 L 600.85 223.05 L 610.35 233.5 Z" fill="#E9C9A0" stroke="#222222" stroke-width="1.5"/>
+<line x1="80.0" y1="300.0" x2="80.0" y2="121.4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="74.0" y1="121.4" x2="86.0" y2="121.4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="74.0" y1="300.0" x2="86.0" y2="300.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="70.0" y="215.7" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="400">80 cm</text>
+<line x1="530.0" y1="300.0" x2="530.0" y2="255.3" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="524.0" y1="255.3" x2="536.0" y2="255.3" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="524.0" y1="300.0" x2="536.0" y2="300.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="520.0" y="282.7" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="400">20 cm</text>
+<line x1="80.0" y1="121.4" x2="110.0" y2="121.4" stroke="#0149AF" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="530.0" y1="255.3" x2="560.0" y2="255.3" stroke="#0149AF" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="260.0" y="325.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Thor, a Great Dane</text>
+<text x="610.0" y="325.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Pipoca, a Chihuahua</text>
+<text x="740.0" y="30.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">heights measured at the shoulder</text>
+</svg>

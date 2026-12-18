@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="0 0 760 365" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="365" fill="#fff"/>
+<rect x="120.0" y="80.0" width="480.0" height="200.0" rx="0" fill="#EAF2FC" stroke="none" stroke-width="0"/>
+<path d="M 120 60 L 120 280 L 600 280 L 600 60" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="120.0" y1="80.0" x2="600.0" y2="80.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 350 250 C 350 140 320 100 220 104 C 140 106 140 240 240 254" fill="none" stroke="#DD0035" stroke-width="2.5" stroke-dasharray="1 0"/>
+<line x1="250.0" y1="104.0" x2="210.0" y2="104.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 219.0 99.7 L 210.0 104.0 L 219.0 108.3 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="155.0" y1="190.0" x2="155.0" y2="220.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 150.7 211.0 L 155.0 220.0 L 159.3 211.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="220.0" y1="252.0" x2="260.0" y2="254.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 250.8 257.9 L 260.0 254.0 L 251.2 249.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="282.0" y="72.0" width="60.0" height="10.0" rx="1" fill="#C9A46B" stroke="#222222" stroke-width="1.5"/>
+<line x1="278.0" y1="62.0" x2="240.0" y2="62.0" stroke="#222222" stroke-width="2"/><path d="M 249.0 57.7 L 240.0 62.0 L 249.0 66.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 370 250 C 370 140 400 100 500 104 C 580 106 580 240 480 254" fill="none" stroke="#DD0035" stroke-width="2.5" stroke-dasharray="1 0"/>
+<line x1="470.0" y1="104.0" x2="510.0" y2="104.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 501.0 108.3 L 510.0 104.0 L 501.0 99.7 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="565.0" y1="190.0" x2="565.0" y2="220.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 560.7 211.0 L 565.0 220.0 L 569.3 211.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="500.0" y1="252.0" x2="460.0" y2="254.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 468.8 249.2 L 460.0 254.0 L 469.2 257.9 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="378.0" y="72.0" width="60.0" height="10.0" rx="1" fill="#C9A46B" stroke="#222222" stroke-width="1.5"/>
+<line x1="442.0" y1="62.0" x2="480.0" y2="62.0" stroke="#222222" stroke-width="2"/><path d="M 471.0 66.3 L 480.0 62.0 L 471.0 57.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="360.0" y1="240.0" x2="360.0" y2="150.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 364.3 159.0 L 360.0 150.0 L 355.7 159.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 360 330 C 344 318 346 300 360 286 C 374 300 376 318 360 330 Z" fill="#F08A4B" stroke="#DD0035" stroke-width="1.5"/>
+<rect x="345.0" y="330.0" width="30.0" height="26.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<text x="640.0" y="70.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pieces of card</text>
+<line x1="636.0" y1="66.0" x2="486.0" y2="66.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="640.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">water</text>
+<line x1="636.0" y1="156.0" x2="602.0" y2="156.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">food</text>
+<text x="60.0" y="246.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">colouring</text>
+<line x1="96.0" y1="236.0" x2="200.0" y2="254.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="400.0" y="348.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">small flame</text>
+</svg>

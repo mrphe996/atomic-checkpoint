@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="270" fill="#fff"/>
+<text x="185.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">at the start</text>
+<rect x="70.0" y="200.0" width="230.0" height="60.0" rx="8" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="135.0" y="216.0" width="100.0" height="30.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="185.0" y="238.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">2.40 kg</text>
+<line x1="185.0" y1="200.0" x2="185.0" y2="188.0" stroke="#222222" stroke-width="4"/>
+<rect x="95.0" y="180.0" width="180.0" height="8.0" rx="3" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 120 180 Q 110 110 150 66 L 220 66 Q 260 110 250 180 Z" fill="#F5FAFF" stroke="#222222" stroke-width="2"/>
+<rect x="128.0" y="139.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="158.0" y="147.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="190.0" y="139.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="218.0" y="147.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="143.0" y="111.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="176.0" y="115.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="206.0" y="109.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="158.0" y="83.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="190.0" y="81.0" width="24.0" height="22.0" rx="3" fill="#DCE7F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="170.0" y="56.0" width="30.0" height="10.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="185.0" y="50.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">sealed</text>
+<text x="555.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">after all the ice has melted</text>
+<rect x="440.0" y="200.0" width="230.0" height="60.0" rx="8" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="505.0" y="216.0" width="100.0" height="30.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="555.0" y="238.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">2.41 kg</text>
+<line x1="555.0" y1="200.0" x2="555.0" y2="188.0" stroke="#222222" stroke-width="4"/>
+<rect x="465.0" y="180.0" width="180.0" height="8.0" rx="3" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 490 180 Q 480 110 520 66 L 590 66 Q 630 110 620 180 Z" fill="#F5FAFF" stroke="#222222" stroke-width="2"/>
+<path d="M 486 130 Q 555 136 624 130 Q 630 160 620 178 L 490 178 Q 480 160 486 130 Z" fill="#DCE7F7" stroke="none" stroke-width="0"/>
+<path d="M 484 94 Q 489 102 484 105 Q 479 102 484 94 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 478 134 Q 483 142 478 145 Q 473 142 478 134 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 630 90 Q 635 98 630 101 Q 625 98 630 90 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 636 144 Q 641 152 636 155 Q 631 152 636 144 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 500 162 Q 505 170 500 173 Q 495 170 500 162 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 616 162 Q 621 170 616 173 Q 611 170 616 162 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 556 54 Q 561 62 556 65 Q 551 62 556 54 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<rect x="540.0" y="56.0" width="30.0" height="10.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="555.0" y="50.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">sealed</text>
+</svg>

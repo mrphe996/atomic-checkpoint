@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="290" viewBox="0 0 620 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="290" fill="#fff"/>
+<text x="30.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">A</text>
+<text x="105.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">input</text>
+<line x1="140.0" y1="50.0" x2="190.0" y2="50.0" stroke="#222222" stroke-width="2"/><path d="M 181.9 53.9 L 190.0 50.0 L 181.9 46.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="195.0" y="24.0" width="110.0" height="52.0" rx="6" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="250.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="600">× 3</text>
+<line x1="305.0" y1="50.0" x2="355.0" y2="50.0" stroke="#222222" stroke-width="2"/><path d="M 346.9 53.9 L 355.0 50.0 L 346.9 46.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="360.0" y="24.0" width="110.0" height="52.0" rx="6" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="415.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="600">− 6</text>
+<line x1="470.0" y1="50.0" x2="520.0" y2="50.0" stroke="#222222" stroke-width="2"/><path d="M 511.9 53.9 L 520.0 50.0 L 511.9 46.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="530.0" y="56.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">output</text>
+<text x="30.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">B</text>
+<text x="105.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">input</text>
+<line x1="140.0" y1="140.0" x2="190.0" y2="140.0" stroke="#222222" stroke-width="2"/><path d="M 181.9 143.9 L 190.0 140.0 L 181.9 136.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="195.0" y="114.0" width="110.0" height="52.0" rx="6" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="250.0" y="147.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="600">− 2</text>
+<line x1="305.0" y1="140.0" x2="355.0" y2="140.0" stroke="#222222" stroke-width="2"/><path d="M 346.9 143.9 L 355.0 140.0 L 346.9 136.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="360.0" y="114.0" width="110.0" height="52.0" rx="6" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="415.0" y="147.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="600">× 3</text>
+<line x1="470.0" y1="140.0" x2="520.0" y2="140.0" stroke="#222222" stroke-width="2"/><path d="M 511.9 143.9 L 520.0 140.0 L 511.9 136.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="530.0" y="146.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">output</text>
+<text x="30.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">C</text>
+<text x="105.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">input</text>
+<line x1="140.0" y1="230.0" x2="190.0" y2="230.0" stroke="#222222" stroke-width="2"/><path d="M 181.9 233.9 L 190.0 230.0 L 181.9 226.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="195.0" y="204.0" width="110.0" height="52.0" rx="6" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="250.0" y="237.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="600">− 6</text>
+<line x1="305.0" y1="230.0" x2="355.0" y2="230.0" stroke="#222222" stroke-width="2"/><path d="M 346.9 233.9 L 355.0 230.0 L 346.9 226.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="360.0" y="204.0" width="110.0" height="52.0" rx="6" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="415.0" y="237.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="600">× 3</text>
+<line x1="470.0" y1="230.0" x2="520.0" y2="230.0" stroke="#222222" stroke-width="2"/><path d="M 511.9 233.9 L 520.0 230.0 L 511.9 226.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="530.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">output</text>
+</svg>

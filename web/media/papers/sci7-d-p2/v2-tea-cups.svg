@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="250" fill="#fff"/>
+<path d="M 30 110 L 130 110 L 122 210 L 38 210 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M 34 130 L 126 130 L 122 208 L 38 208 Z" fill="#E7C9A6" stroke="none" stroke-width="0"/>
+<line x1="34.0" y1="130.0" x2="126.0" y2="130.0" stroke="#8A6A3A" stroke-width="1.5"/>
+<text x="80.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">30 °C</text>
+<path d="M 180 110 L 280 110 L 272 210 L 188 210 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M 184 130 L 276 130 L 272 208 L 188 208 Z" fill="#E7C9A6" stroke="none" stroke-width="0"/>
+<line x1="184.0" y1="130.0" x2="276.0" y2="130.0" stroke="#8A6A3A" stroke-width="1.5"/>
+<text x="230.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">50 °C</text>
+<path d="M 330 110 L 430 110 L 422 210 L 338 210 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M 334 130 L 426 130 L 422 208 L 338 208 Z" fill="#E7C9A6" stroke="none" stroke-width="0"/>
+<line x1="334.0" y1="130.0" x2="426.0" y2="130.0" stroke="#8A6A3A" stroke-width="1.5"/>
+<text x="380.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">70 °C</text>
+<path d="M 480 110 L 580 110 L 572 210 L 488 210 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M 484 130 L 576 130 L 572 208 L 488 208 Z" fill="#E7C9A6" stroke="none" stroke-width="0"/>
+<line x1="484.0" y1="130.0" x2="576.0" y2="130.0" stroke="#8A6A3A" stroke-width="1.5"/>
+<text x="530.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">90 °C</text>
+<rect x="546.0" y="50.0" width="10.0" height="150.0" rx="5" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="551.0" cy="198.0" r="7.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<line x1="551.0" y1="195.0" x2="551.0" y2="120.0" stroke="#DD0035" stroke-width="3.5"/>
+<line x1="40.0" y1="60.0" x2="100.0" y2="90.0" stroke="#8A8A8A" stroke-width="4"/>
+<ellipse cx="108.0" cy="94.0" rx="16.0" ry="8.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<rect x="100.0" y="76.0" width="16.0" height="16.0" rx="2" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="150.0" y="70.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">sugar cube</text>
+<circle cx="670.0" cy="160.0" r="34.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="663.0" y="118.0" width="14.0" height="10.0" rx="2" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<line x1="670.0" y1="160.0" x2="686.0" y2="140.0" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="670.0" cy="160.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>
