@@ -1,5 +1,5 @@
 {
- "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026. Science only; Maths stage limits are enforced by the families in the blueprint (offStage).",
+ "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026; \"6\" added 19 Dec 2026 from objectives-sci6.md (Stage 7+ words). Science only; Maths stage limits are enforced by the families in the blueprint (offStage).",
  "sci": {
   "7": [
    [
@@ -69,6 +69,76 @@
     "salt preparation is Stage 9"
    ]
   ],
-  "9": []
+  "9": [],
+  "6": [
+   [
+    "\\b(nucleus|nuclei|cytoplasm|cell (membrane|wall)s?|mitochondri\\w*|chloroplasts?|vacuoles?|tissues?|specialised cells?|(plant|animal|root hair|red blood|white blood|nerve|egg|sperm) cells?)\\b",
+    "cells and cell structures are Stage 7 (circuit 'cells' are fine)"
+   ],
+   [
+    "\\b(decompos\\w*|species|seven characteristics|life processes of all organisms)\\b",
+    "decomposers, species and the 7 characteristics are Stage 7"
+   ],
+   [
+    "\\b(atoms?|elements?|compounds?|periodic table|alloys?)\\b",
+    "atoms, elements, compounds and alloys are Stage 7 (check: 'heating element' is fine)"
+   ],
+   [
+    "\\b(ph( value| scale|\\s*\\d)|acidic|acidity|alkal\\w*|indicators?|litmus|neutralis\\w*)\\b",
+    "pH, indicators and neutralisation are Stage 7 (stomach acid as a body defence is Stage 6)"
+   ],
+   [
+    "\\b(precipitates?|limewater|glowing splint|squeaky pop|particle model of (a )?reactions?)\\b",
+    "precipitates, gas tests and the particle model of reactions are Stage 7"
+   ],
+   [
+    "\\b(electrons?|ammeters?|amps?|amperes?|milliamps?)\\b",
+    "electron flow and measuring current are Stage 7"
+   ],
+   [
+    "\\b(dissipat\\w*|sankey|echo(es)?|vacuum)\\b",
+    "energy dissipation, echoes and sound/air resistance in a vacuum are Stage 7"
+   ],
+   [
+    "\\b(tectonic\\w*|plate boundar\\w*|fold mountains?|tides?|tidal|eclipses?|nebula|planets? form(ed)? from)\\b",
+    "plate tectonics, tides, eclipses and planet formation are Stage 7"
+   ],
+   [
+    "\\b(78 ?%|21 ?%) ?(of the air|nitrogen|oxygen)",
+    "the composition of air in % is Stage 7"
+   ],
+   [
+    "\\b(law of reflection|angles? of (incidence|reflection|refraction)|the normal|dispersion|spectrum)\\b",
+    "reflection angles and dispersion are Stage 8 (Stage 6 only says light changes direction)"
+   ],
+   [
+    "\\b(magnetic field|electromagnet\\w*)",
+    "magnetic fields and electromagnets are Stage 8"
+   ],
+   [
+    "\\b(moments?|pivot|turning (force|effect)|fulcrum|levers?)\\b",
+    "moments and levers are Stage 8"
+   ],
+   [
+    "\\b(?<!heat and )pressure\\b",
+    "pressure is Stage 8 (heat and pressure in the rock cycle is Stage 6)"
+   ],
+   [
+    "\\b(distance.time graph|speed\\s*=|average speed)\\b",
+    "speed calculations are Stage 8"
+   ],
+   [
+    "\\b(alveol\\w*|intercostal|bronchiol\\w*|aerobic|anaerobic|respiration)\\b",
+    "alveoli and respiration are Stage 8 (Stage 6: lungs, air sacs, 'respiratory system')"
+   ],
+   [
+    "\\b(diffus\\w*|chromatogra\\w*|endothermic|exothermic|word equations?|bioaccumulat\\w*|rutherford|protons?|neutrons?|galax\\w*|asteroids?|renewable)",
+    "Stage 8 topic (toxins building up along a food chain is Stage 6, the word 'bioaccumulation' is not)"
+   ],
+   [
+    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes\\w*|symbol equation|group 1|conservation of mass|crystallis\\w*|xylem|transpiration|dna|genes?|chromosomes?|natural selection|kidneys?)\\b",
+    "Stage 9 topic (parallel circuits are Stage 6)"
+   ]
+  ]
  }
 }

@@ -164,5 +164,6 @@ t('typed patterns: a final full stop and the typed minus sign do not lose the ma
   const re = ['/^\\s*8\\s*(km)?\\s*$/i'], neg = ['/^-3$/'];
   assert.ok(G.typedOk('8 km.', re)); assert.ok(G.typedOk('8 km', re)); assert.ok(!G.typedOk('80 km.', re));
   assert.ok(G.typedOk('−3', neg)); assert.ok(G.typedOk('−3', neg, 1)); assert.ok(!G.typedOk('3', neg));
+  const p = ['/^\\s*0?\\.85\\s*$/']; assert.ok(G.typedOk('1 − 0.15 = 0.85', p)); assert.ok(!G.typedOk('0.85 = 1 − 0.15', p));   // the answer is what comes after the last =
 });
 console.log(`${n} passed`);

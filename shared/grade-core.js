@@ -72,7 +72,8 @@
   const CONTR = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/\bshan't\b/g, 'shall not'], [/n't\b/g, ' not'], [/'ve\b/g, ' have'], [/'re\b/g, ' are'], [/'m\b/g, ' am'], [/'ll\b/g, ' will'], [/'d\b/g, ' would']];
   const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s)).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
   // a pattern sees what was typed, then (if that fails) the same text with the typed minus as "-" and a final full stop dropped
-  const reOk = (re, raw) => re.test(raw) || re.test(String(raw).replace(/[−–]/g, '-').trim().replace(/[.!]+$/, '').trim());
+  // and, for an answer typed with its working ("1 − 0.15 = 0.85"), what comes after the last "="
+  const reOk = (re, raw) => { const c = String(raw).replace(/[−–]/g, '-').trim().replace(/[.!]+$/, '').trim(); return re.test(raw) || re.test(c) || (c.includes('=') && re.test(c.split('=').pop().trim())); };
   function typedOk(raw, accept, strict) {
     if (strict) { const t = expand(raw); if (!t) return false;
       return (accept || []).some(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return reOk(new RegExp(a.slice(1, k), a.slice(k + 1) || 'i'), String(raw).replace(/[‘’]/g, "'")); } catch (e) { return false; } } return expand(a) === t; }); }
