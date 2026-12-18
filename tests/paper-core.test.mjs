@@ -200,4 +200,8 @@ t('a short answer followed by its reason is read before the reason', () => {
   const re = ['/^\\s*(day\\s*)?8\\s*$/i'];
   assert.ok(G.typedOk('Day 8 because 67 > 60', re)); assert.ok(G.typedOk('8, since 67 > 60', re)); assert.ok(!G.typedOk('Day 9 because 67 > 60', re));
 });
+t('expression mark scheme never shows a pattern left-hand side', () => {
+  assert.equal(G.answerText({ type: 'expr', expr: '(x-30)/2', show: 'f⁻¹(x) = (x − 30)/2', lhs: '(f\\s*⁻¹|y)' }), 'f⁻¹(x) = (x − 30)/2');
+  assert.equal(G.answerText({ type: 'expr', expr: '2x+1', lhs: 'y' }), 'y = 2x+1');
+});
 console.log(`${n} passed`);

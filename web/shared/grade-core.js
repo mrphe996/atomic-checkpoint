@@ -274,7 +274,7 @@
       case 'graph': return 'Points: ' + (q.plot || q.pts).map(p => `(${p[0]}, ${p[1]})`).join(' ') + (q.follow ? ' — ' + q.follow.options.find(o => o.ok).t : '');
       case 'short': return plainOf(q.accept);
       case 'say': return q.word;
-      case 'expr': return (q.lhs ? q.lhs + ' = ' : '') + (q.show || q.expr);
+      case 'expr': { const sh = q.show || q.expr; return sh.includes('=') || !q.lhs || /[\\|(]/.test(q.lhs) ? sh : q.lhs + ' = ' + sh; }   // a pattern lhs (f⁻¹(x) or y) is never shown
       case 'steps': return (q.model || []).concat(q.model && q.model.length ? [] : [String(q.answer)]).join('  →  ') + (q.model && q.model.length ? '' : (q.unit || ''));
       case 'cloze': { let i = 0; return String(q.text).replace(/\{\d+\}/g, () => '[' + plainOf(q.blanks[i++]) + ']'); }
       case 'sim': return '×4 ≈ 12 cells, ×10 ≈ 5 cells, ×40 ≈ 1 cell across the line → higher magnification: cells look bigger, fewer fit across the field of view.';
