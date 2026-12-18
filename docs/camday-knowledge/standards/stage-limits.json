@@ -1,0 +1,74 @@
+{
+ "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026. Science only; Maths stage limits are enforced by the families in the blueprint (offStage).",
+ "sci": {
+  "7": [
+   [
+    "\\b(rutherford|protons?|neutrons?|nucleus of (an|the) atom)\\b",
+    "atom structure is Stage 8"
+   ],
+   [
+    "\\bword equations?\\b",
+    "word equations are Stage 8"
+   ],
+   [
+    "\\b(endothermic|exothermic)\\b",
+    "Stage 8"
+   ],
+   [
+    "\\bchromatogra",
+    "chromatography is Stage 8"
+   ],
+   [
+    "\\bdiffus",
+    "diffusion is Stage 8"
+   ],
+   [
+    "\\b(moments?|pivot|turning (force|effect))\\b",
+    "moments are Stage 8"
+   ],
+   [
+    "\\bpressure\\b",
+    "pressure is Stage 8 (check: air pressure in weather is fine)"
+   ],
+   [
+    "\\b(distance.time graph|speed\\s*=|average speed)\\b",
+    "speed calculations are Stage 8"
+   ],
+   [
+    "\\b(refract|law of reflection|dispersion|angle of (incidence|reflection))",
+    "light is Stage 8"
+   ],
+   [
+    "\\b(magnetic field|electromagnet)",
+    "magnetism is Stage 8"
+   ],
+   [
+    "\\b(alveol|diaphragm|intercostal|antagonistic|ball.and.socket|hinge joint)",
+    "body systems are Stage 8"
+   ],
+   [
+    "\\b(bioaccumulat|invasive species)",
+    "Stage 8"
+   ],
+   [
+    "\\b(galax|asteroid|ice ages?|renewable)",
+    "Stage 8 Earth and Space"
+   ],
+   [
+    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes|chloroplast|symbol equation|parallel circuit|group 1|conservation of mass|crystallis|xylem|transpiration|dna|genes?|chromosome|natural selection|kidneys?)\\b",
+    "Stage 9 topic"
+   ]
+  ],
+  "8": [
+   [
+    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes|chloroplast|symbol equation|parallel circuit|group 1|conservation of mass|crystallis|xylem|transpiration|dna|genes?|chromosome|natural selection|kidneys?)\\b",
+    "Stage 9 topic"
+   ],
+   [
+    "\\b(prepar(e|ing) (a |the )?salt|filter off the excess|evaporate (the solution )?to (get|leave) crystals)",
+    "salt preparation is Stage 9"
+   ]
+  ],
+  "9": []
+ }
+}

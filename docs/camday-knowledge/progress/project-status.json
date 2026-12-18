@@ -1,0 +1,18 @@
+{
+  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
+  "updated": "2026-12-18",
+  "goldenReferenceStage": 8,
+  "readOnlyStages": [8],
+  "excludedStages": [1],
+  "order": [7, 9, 6, 5, 4, 3, 2],
+  "maxConcurrentAgents": 3,
+  "stages": {
+    "mat8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
+    "sci8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
+    "mat7": "BLUEPRINT_READY (20 papers planned; old v1 papers on staging to be replaced)",
+    "sci7": "BLUEPRINT_READY (20 papers planned)",
+    "mat9": "BLUEPRINT_READY",
+    "sci9": "BLUEPRINT_READY (15-16 questions per paper)"
+  },
+  "statusWords": ["NOT_STARTED", "RESEARCHED", "BLUEPRINT_READY", "GENERATED", "QA_FAILED", "QA_PASSED", "IMPLEMENTED", "APPROVED", "PUBLISHED"]
+}

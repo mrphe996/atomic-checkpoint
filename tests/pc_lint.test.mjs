@@ -1,0 +1,15 @@
+// node tests/pc_lint.test.mjs: the cheap checks catch the Stage 8 mistakes they were written for
+import assert from 'node:assert/strict';
+import { patternBugs, contextPairs } from '../tools/pc_lint.mjs';
+// a "[^.]" span that the model's own 1.5 cuts in two (sci8-h-p1 9b, 18 Dec 2026)
+assert.equal(patternBugs('both[^.]{0,20}deep', 'both are 1.5 m deep').length, 1);
+assert.equal(patternBugs('both(?:[^.]|\\.\\d){0,20}deep', 'both are 1.5 m deep').length, 0);
+// blocking every "is right" also blocks the balanced answer (sci8-j-p1 2a)
+assert.equal(patternBugs('^(?![\\s\\S]*\\b(he|she) is right\\b)[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 1);
+assert.equal(patternBugs('^(?![\\s\\S]*\\b(he|she) is right\\b(?! that))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 0);
+// two papers using the same setting (sci8-c-p1 Q9 Pinatubo / h-p2 Q4 Tambora)
+const P = (id, t) => ({ id, qs: [{ qn: 1, text: t }] });
+const pairs = contextPairs([P('x-a', 'A volcano eruption threw sulfur haze into the stratosphere and cooled summers'), P('x-b', 'After the eruption the sulfur haze in the stratosphere cooled the planet'), P('x-c', 'A cyclist rides up a hill at steady speed'), P('x-d', 'A kettle boils water in the kitchen')]);
+assert.ok(pairs.some(p => p.a === 'x-a Q1' && p.b === 'x-b Q1'));
+assert.ok(!pairs.some(p => [p.a, p.b].includes('x-c Q1')));
+console.log('pc_lint tests passed');

@@ -2,7 +2,7 @@
   "name": "atomic-checkpoint",
   "private": true,
   "type": "module",
-  "description": "Camday Checkpoint \u2013 Cambridge Lower Secondary Science self-study platform (static web app on Vercel + Supabase database, auth and edge functions).",
+  "description": "Camday Checkpoint – Cambridge Lower Secondary Science self-study platform (static web app on Vercel + Supabase database, auth and edge functions).",
   "engines": {
     "node": ">=20"
   },
@@ -18,6 +18,12 @@
     "test:ui": "python3 tests/e2e_ui.py",
     "dev": "node tools/write-config.mjs && node tools/dev-server.mjs",
     "test:keys": "node tools/check-keys.mjs",
-    "check:papers": "python3 tools/pc_render_check.py"
+    "check:papers": "python3 tools/pc_render_check.py",
+    "audit": "node tools/pc_audit.mjs",
+    "audit:lint": "node tools/pc_lint.mjs",
+    "audit:duplicates": "python3 tools/pc_diversity.py",
+    "audit:visuals": "python3 tools/pc_render_check.py",
+    "audit:regression": "node tests/paper-core.test.mjs && node tests/pc_lint.test.mjs && python3 tests/pc_diversity_test.py",
+    "report:progress": "node tools/pc_audit.mjs status"
   }
 }
