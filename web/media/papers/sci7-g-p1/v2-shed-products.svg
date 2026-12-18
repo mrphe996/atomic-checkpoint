@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="345" viewBox="0 0 720 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="345" fill="#fff"/>
+<rect x="73.0" y="40.0" width="44.0" height="22.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="30.0" y="62.0" width="130.0" height="236.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="40.0" y="86.0" width="110.0" height="196.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="95.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">barbecue</text>
+<text x="95.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">lighter fluid</text>
+<path d="M 95 164 L 137 206 L 95 248 L 53 206 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<path d="M 85 220 C 79 208 87 202 91 188 C 94 198 99 196 100 190 C 107 202 109 210 105 220 C 101 212 97 212 95 220 C 92 214 88 214 85 220 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="82.0" y1="224.0" x2="108.0" y2="224.0" stroke="#222222" stroke-width="2.5"/>
+<text x="95.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">P</text>
+<rect x="248.0" y="40.0" width="44.0" height="22.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="205.0" y="62.0" width="130.0" height="236.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="215.0" y="86.0" width="110.0" height="196.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="270.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">rat</text>
+<text x="270.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">poison</text>
+<path d="M 270 164 L 312 206 L 270 248 L 228 206 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<line x1="253.0" y1="218.0" x2="287.0" y2="198.0" stroke="#222222" stroke-width="4"/>
+<line x1="253.0" y1="198.0" x2="287.0" y2="218.0" stroke="#222222" stroke-width="4"/>
+<circle cx="270.0" cy="198.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="264.0" y="205.0" width="12.0" height="8.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="265.5" cy="197.0" r="3.2" fill="#fff" stroke="#fff" stroke-width="1"/>
+<circle cx="274.5" cy="197.0" r="3.2" fill="#fff" stroke="#fff" stroke-width="1"/>
+<text x="270.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Q</text>
+<rect x="423.0" y="40.0" width="44.0" height="22.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="380.0" y="62.0" width="130.0" height="236.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="390.0" y="86.0" width="110.0" height="196.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="445.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">weedkiller</text>
+<path d="M 445 164 L 487 206 L 445 248 L 403 206 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<line x1="433.0" y1="220.0" x2="433.0" y2="190.0" stroke="#222222" stroke-width="3"/>
+<line x1="433.0" y1="200.0" x2="423.0" y2="192.0" stroke="#222222" stroke-width="2"/>
+<line x1="433.0" y1="204.0" x2="442.0" y2="194.0" stroke="#222222" stroke-width="2"/>
+<line x1="421.0" y1="220.0" x2="469.0" y2="220.0" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="455.0" cy="211.0" rx="9.0" ry="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 463 211 L 470 206 L 470 216 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="445.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">R</text>
+<rect x="598.0" y="40.0" width="44.0" height="22.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="555.0" y="62.0" width="130.0" height="236.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="565.0" y="86.0" width="110.0" height="196.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="620.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">wood</text>
+<text x="620.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">preservative</text>
+<path d="M 620 164 L 662 206 L 620 248 L 578 206 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<circle cx="620.0" cy="188.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 606 226 L 608 200 Q 620 194 632 200 L 634 226 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 627.0 210.0 L 622.8 211.1 L 624.9 214.9 L 621.1 212.8 L 620.0 217.0 L 618.9 212.8 L 615.1 214.9 L 617.2 211.1 L 613.0 210.0 L 617.2 208.9 L 615.1 205.1 L 618.9 207.2 L 620.0 203.0 L 621.1 207.2 L 624.9 205.1 L 622.8 208.9 Z" fill="#fff" stroke="#fff" stroke-width="1"/>
+<text x="620.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">S</text>
+</svg>
