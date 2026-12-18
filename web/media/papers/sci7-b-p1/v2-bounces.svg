@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="420" fill="#fff"/>
+<line x1="90.0" y1="330.0" x2="570.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="315.5" x2="570.0" y2="315.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="301.0" x2="570.0" y2="301.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="286.5" x2="570.0" y2="286.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="272.0" x2="570.0" y2="272.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="257.5" x2="570.0" y2="257.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="243.0" x2="570.0" y2="243.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="228.5" x2="570.0" y2="228.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="214.0" x2="570.0" y2="214.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="199.5" x2="570.0" y2="199.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="185.0" x2="570.0" y2="185.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="170.5" x2="570.0" y2="170.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="156.0" x2="570.0" y2="156.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="141.5" x2="570.0" y2="141.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="127.0" x2="570.0" y2="127.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="112.5" x2="570.0" y2="112.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="98.0" x2="570.0" y2="98.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="83.5" x2="570.0" y2="83.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="69.0" x2="570.0" y2="69.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="54.5" x2="570.0" y2="54.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="40.0" x2="570.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="82.0" y="262.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<text x="82.0" y="190.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<text x="82.0" y="117.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">150</text>
+<text x="82.0" y="45.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">200</text>
+<rect x="109.2" y="40.0" width="57.6" height="290.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="138.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">dropped</text>
+<text x="138.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">from</text>
+<rect x="205.2" y="170.5" width="57.6" height="159.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="234.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">bounce</text>
+<text x="234.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<rect x="301.2" y="241.6" width="57.6" height="88.4" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="330.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">bounce</text>
+<text x="330.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<rect x="397.2" y="280.7" width="57.6" height="49.3" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="426.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">bounce</text>
+<text x="426.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<rect x="493.2" y="302.4" width="57.6" height="27.6" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="522.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">bounce</text>
+<text x="522.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<line x1="90.0" y1="330.0" x2="570.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="90.0" y1="330.0" x2="90.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<text x="330.0" y="396.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">drop and bounce number</text>
+<text x="38.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 38.0 185.0)">highest point in cm</text>
+<text x="138.0" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">200 cm</text>
+<text x="234.0" y="162.5" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">110 cm</text>
+<text x="330.0" y="233.6" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">61 cm</text>
+<text x="426.0" y="272.7" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">34 cm</text>
+<text x="522.0" y="294.4" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">19 cm</text>
+</svg>

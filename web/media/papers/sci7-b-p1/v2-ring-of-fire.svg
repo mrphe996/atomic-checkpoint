@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="520" fill="#fff"/>
+<rect x="0.0" y="0.0" width="760.0" height="470.0" rx="0" fill="#EAF2FB" stroke="none" stroke-width="0"/>
+<path d="M 0.0 0.0 L 255.0 0.0 L 262.0 30.0 L 240.0 60.0 L 215.0 95.0 L 200.0 135.0 L 182.0 175.0 L 155.0 205.0 L 120.0 222.0 L 60.0 232.0 L 0.0 238.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 268.0 92.0 L 282.0 100.0 L 276.0 140.0 L 262.0 158.0 L 254.0 150.0 L 262.0 120.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 120.0 262.0 L 165.0 255.0 L 178.0 268.0 L 130.0 276.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 185.0 270.0 L 230.0 262.0 L 238.0 276.0 L 192.0 282.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 205.0 238.0 L 220.0 232.0 L 224.0 252.0 L 208.0 256.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 95.0 340.0 L 170.0 318.0 L 235.0 330.0 L 262.0 370.0 L 250.0 420.0 L 200.0 440.0 L 120.0 430.0 L 85.0 395.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 330.0 400.0 L 342.0 392.0 L 350.0 418.0 L 338.0 430.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 322.0 432.0 L 334.0 428.0 L 330.0 458.0 L 316.0 462.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 470.0 0.0 L 760.0 0.0 L 760.0 262.0 L 712.0 268.0 L 690.0 248.0 L 652.0 205.0 L 618.0 158.0 L 585.0 112.0 L 555.0 78.0 L 520.0 58.0 L 480.0 42.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 712.0 268.0 L 725.0 286.0 L 760.0 296.0 L 760.0 470.0 L 712.0 470.0 L 692.0 420.0 L 676.0 360.0 L 672.0 318.0 L 690.0 290.0 Z" fill="#EFEBE1" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 352 470 L 316 390 L 285 330 L 252 296 L 240 262 L 238 215 L 250 175 L 290 112 L 300 70 L 340 52 L 420 44 L 480 52 L 528 78 L 568 125 L 608 175 L 648 228 L 676 268 L 662 320 L 668 380 L 680 470" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 650 250 L 612 300 L 585 360 L 560 470" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 0 300 L 120 300 L 238 262" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 304.0 391.0 L 298.0 403.0 L 310.0 403.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 276.0 323.0 L 270.0 335.0 L 282.0 335.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 232.0 265.0 L 226.0 277.0 L 238.0 277.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 206.0 240.0 L 200.0 252.0 L 212.0 252.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 150.0 261.0 L 144.0 273.0 L 156.0 273.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 256.0 158.0 L 250.0 170.0 L 262.0 170.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 274.0 121.0 L 268.0 133.0 L 280.0 133.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 292.0 75.0 L 286.0 87.0 L 298.0 87.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 360.0 51.0 L 354.0 63.0 L 366.0 63.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 430.0 49.0 L 424.0 61.0 L 436.0 61.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 500.0 53.0 L 494.0 65.0 L 506.0 65.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 580.0 113.0 L 574.0 125.0 L 586.0 125.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 618.0 161.0 L 612.0 173.0 L 624.0 173.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 655.0 215.0 L 649.0 227.0 L 661.0 227.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 686.0 293.0 L 680.0 305.0 L 692.0 305.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 684.0 363.0 L 678.0 375.0 L 690.0 375.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 692.0 423.0 L 686.0 435.0 L 698.0 435.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 452.0 221.0 L 446.0 233.0 L 458.0 233.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 462.0 231.0 L 456.0 243.0 L 468.0 243.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="338.8" cy="443.7" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="323.3" cy="404.5" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="301.3" cy="373.4" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="299.4" cy="349.8" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="281.0" cy="317.1" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="260.8" cy="300.9" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="243.8" cy="281.2" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="238.4" cy="277.3" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="244.8" cy="255.2" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="243.3" cy="221.8" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="238.0" cy="207.0" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="250.7" cy="190.7" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="266.1" cy="152.6" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="281.7" cy="130.5" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="292.6" cy="96.3" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="297.1" cy="73.9" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="317.0" cy="71.3" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="330.8" cy="53.3" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="366.5" cy="51.2" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="406.1" cy="51.6" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="435.1" cy="44.6" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="466.6" cy="48.9" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="486.6" cy="55.4" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="521.0" cy="64.2" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="530.7" cy="91.8" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="554.5" cy="113.8" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="577.5" cy="135.0" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="606.0" cy="157.6" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="616.6" cy="183.5" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="640.1" cy="211.2" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="652.7" cy="242.0" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="666.1" cy="258.9" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="679.0" cy="274.6" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="658.5" cy="302.7" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="667.7" cy="336.8" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="662.3" cy="362.3" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="665.8" cy="401.8" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="669.7" cy="450.7" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="634.2" cy="278.6" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="600.4" cy="333.7" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="568.6" cy="413.3" r="3.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="292.0" y="150.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="600">Japan</text>
+<text x="150.0" y="298.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="600">Indonesia</text>
+<text x="372.0" y="440.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="600">New Zealand</text>
+<text x="520.0" y="32.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="600">Alaska</text>
+<text x="640.0" y="150.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="600">California</text>
+<text x="735.0" y="400.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="14" font-weight="600">Chile</text>
+<text x="172.0" y="385.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="600">Australia</text>
+<text x="455.0" y="262.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="600">Hawaii</text>
+<text x="470.0" y="380.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="17" font-weight="400" font-style="italic">Pacific Ocean</text>
+<line x1="20.0" y1="493.0" x2="60.0" y2="493.0" stroke="#F08A4B" stroke-width="3"/>
+<text x="68.0" y="498.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">plate boundary</text>
+<path d="M 240.0 486.0 L 234.0 498.0 L 246.0 498.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="254.0" y="498.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">active volcano</text>
+<circle cx="420.0" cy="493.0" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="432.0" y="498.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">many strong earthquakes</text>
+<text x="750.0" y="498.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="12" font-weight="400">not to scale</text>
+</svg>

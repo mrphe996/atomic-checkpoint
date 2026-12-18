@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="400" fill="#fff"/>
+<rect x="0.0" y="0.0" width="760.0" height="400.0" rx="0" fill="#16243F" stroke="none" stroke-width="0"/>
+<path d="M 0 330 Q 200 310 380 328 T 760 320 L 760 400 L 0 400 Z" fill="#3A3530" stroke="none" stroke-width="0"/>
+<path d="M 300 330 L 318 170 L 330 150 L 352 150 L 362 172 L 382 330 Z" fill="#4E4A45" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 330 150 C 310 110 350 80 325 40 C 345 70 370 90 352 150 Z" fill="#6D7A8C" stroke="none" stroke-width="0"/>
+<text x="390.0" y="70.0" fill="#FFFFFF" stroke="none" text-anchor="start" font-size="13" font-weight="400">hot water with dissolved chemicals</text>
+<text x="340.0" y="360.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">vent chimney</text>
+<rect x="135.0" y="220.0" width="10.0" height="110.0" rx="4" fill="#EDEDED" stroke="#BDBDBD" stroke-width="1"/>
+<ellipse cx="140.0" cy="214.0" rx="8.0" ry="10.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="151.0" y="202.0" width="10.0" height="128.0" rx="4" fill="#EDEDED" stroke="#BDBDBD" stroke-width="1"/>
+<ellipse cx="156.0" cy="196.0" rx="8.0" ry="10.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="167.0" y="184.0" width="10.0" height="146.0" rx="4" fill="#EDEDED" stroke="#BDBDBD" stroke-width="1"/>
+<ellipse cx="172.0" cy="178.0" rx="8.0" ry="10.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="183.0" y="220.0" width="10.0" height="110.0" rx="4" fill="#EDEDED" stroke="#BDBDBD" stroke-width="1"/>
+<ellipse cx="188.0" cy="214.0" rx="8.0" ry="10.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="199.0" y="202.0" width="10.0" height="128.0" rx="4" fill="#EDEDED" stroke="#BDBDBD" stroke-width="1"/>
+<ellipse cx="204.0" cy="196.0" rx="8.0" ry="10.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="172.0" y="160.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">tube worms</text>
+<ellipse cx="420.0" cy="320.0" rx="13.0" ry="7.0" fill="#2E3A2E" stroke="#9DB8A0" stroke-width="1.2" transform="rotate(-20 420.0 320.0)"/>
+<ellipse cx="440.0" cy="326.0" rx="13.0" ry="7.0" fill="#2E3A2E" stroke="#9DB8A0" stroke-width="1.2" transform="rotate(-20 440.0 326.0)"/>
+<ellipse cx="462.0" cy="318.0" rx="13.0" ry="7.0" fill="#2E3A2E" stroke="#9DB8A0" stroke-width="1.2" transform="rotate(-20 462.0 318.0)"/>
+<ellipse cx="484.0" cy="325.0" rx="13.0" ry="7.0" fill="#2E3A2E" stroke="#9DB8A0" stroke-width="1.2" transform="rotate(-20 484.0 325.0)"/>
+<ellipse cx="452.0" cy="308.0" rx="13.0" ry="7.0" fill="#2E3A2E" stroke="#9DB8A0" stroke-width="1.2" transform="rotate(-20 452.0 308.0)"/>
+<text x="452.0" y="352.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">vent mussels</text>
+<ellipse cx="560.0" cy="300.0" rx="24.0" ry="15.0" fill="#F4F4F4" stroke="#BDBDBD" stroke-width="1.5"/>
+<line x1="542.0" y1="300.0" x2="520.0" y2="312.0" stroke="#F4F4F4" stroke-width="2"/>
+<line x1="542.0" y1="305.0" x2="520.0" y2="318.0" stroke="#F4F4F4" stroke-width="2"/>
+<line x1="542.0" y1="310.0" x2="520.0" y2="324.0" stroke="#F4F4F4" stroke-width="2"/>
+<circle cx="526.0" cy="284.0" r="6.0" fill="#F4F4F4" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="578.0" y1="300.0" x2="600.0" y2="312.0" stroke="#F4F4F4" stroke-width="2"/>
+<line x1="578.0" y1="305.0" x2="600.0" y2="318.0" stroke="#F4F4F4" stroke-width="2"/>
+<line x1="578.0" y1="310.0" x2="600.0" y2="324.0" stroke="#F4F4F4" stroke-width="2"/>
+<circle cx="594.0" cy="284.0" r="6.0" fill="#F4F4F4" stroke="#BDBDBD" stroke-width="1"/>
+<text x="560.0" y="352.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">vent crab</text>
+<path d="M 520 200 C 560 182 640 186 690 200 C 640 214 560 218 520 200 Z" fill="#E7C9A9" stroke="#B08A5A" stroke-width="1.5"/>
+<path d="M 690 200 L 708 188 L 708 212 Z" fill="#E7C9A9" stroke="#B08A5A" stroke-width="1.5"/>
+<circle cx="534.0" cy="197.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="612.0" y="236.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">eelpout fish</text>
+<path d="M 58.0 140 C 36.0 170 28.0 200 40.0 214 C 48.0 222 52.0 212 46.0 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 64.5 140 C 42.5 170 34.5 200 46.5 214 C 54.5 222 58.5 212 52.5 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 71.0 140 C 49.0 170 41.0 200 53.0 214 C 61.0 222 65.0 212 59.0 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 77.5 140 C 55.5 170 47.5 200 59.5 214 C 67.5 222 71.5 212 65.5 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 84.0 140 C 106.0 170 114.0 200 102.0 214 C 94.0 222 90.0 212 96.0 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 90.5 140 C 112.5 170 120.5 200 108.5 214 C 100.5 222 96.5 212 102.5 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 97.0 140 C 119.0 170 127.0 200 115.0 214 C 107.0 222 103.0 212 109.0 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<path d="M 103.5 140 C 125.5 170 133.5 200 121.5 214 C 113.5 222 109.5 212 115.5 206" fill="none" stroke="#C98BB9" stroke-width="4"/>
+<ellipse cx="80.0" cy="112.0" rx="26.0" ry="36.0" fill="#C98BB9" stroke="#8E5A80" stroke-width="1.5"/>
+<circle cx="70.0" cy="128.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="90.0" cy="128.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="80.0" y="64.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">octopus</text>
+<text x="750.0" y="390.0" fill="#BDBDBD" stroke="none" text-anchor="end" font-size="12" font-weight="400">not to scale</text>
+</svg>

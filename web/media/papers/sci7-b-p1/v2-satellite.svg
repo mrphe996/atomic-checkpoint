@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="455" viewBox="0 0 600 455" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="455" fill="#fff"/>
+<circle cx="300.0" cy="260.0" r="150.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="300.0" cy="260.0" r="62.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="300.0" y="266.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Earth</text>
+<line x1="300.0" y1="102.0" x2="300.0" y2="18.0" stroke="#222222" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="312.0" y="36.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">Ali's dashed line</text>
+<rect x="291.0" y="103.0" width="18.0" height="14.0" rx="2" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="270.0" y="106.0" width="18.0" height="8.0" rx="1" fill="#9DB8E4" stroke="#222222" stroke-width="1"/>
+<rect x="312.0" y="106.0" width="18.0" height="8.0" rx="1" fill="#9DB8E4" stroke="#222222" stroke-width="1"/>
+<line x1="264.0" y1="84.0" x2="180.0" y2="84.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 189.9 79.2 L 180.0 84.0 L 189.9 88.8 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="222.0" y="72.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="13" font-weight="400">direction of motion</text>
+<text x="324.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">X</text>
+<text x="458.0" y="265.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">orbit</text>
+<text x="590.0" y="445.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="12" font-weight="400">not to scale</text>
+</svg>
