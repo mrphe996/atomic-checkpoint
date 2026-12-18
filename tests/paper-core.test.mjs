@@ -125,6 +125,7 @@ t('working lines: mixed numbers, inequalities and lists earn method marks', () =
   assert.equal(m({ answer: 2.15, methods: [[2.65]] }, ['6 8/20 − 3 15/20 = 5 28/20 − 3 15/20'], '2 1/20'), 0.5);
   assert.equal(m({ answer: 10, methods: [[126]] }, ['74 + 12n ≤ 200', '12n ≤ 126'], '10.5'), 0.5);
   assert.equal(m({ answer: 6, methods: [[216]] }, ['36, 72, 108, 144, 180, 216'], '5'), 0.5);
+  assert.equal(m({ answer: 5, methods: [[12, 20]] }, ['12 and 20'], '4'), 0.5);
   assert.equal(m({ answer: 1250, methods: [[1250]] }, ['1,250 + 0 = 1,250'], '1250'), 1);
   assert.equal(m({ answer: 41, methods: [[216]] }, ['216 - 175'], '216-175=41'), 1);   // the last line typed into the answer box
 });
