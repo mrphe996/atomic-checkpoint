@@ -190,7 +190,7 @@
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
-        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).replace(/[°%]|\s*[a-z]+[²³]?\s*$/gi, ''));
+        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).replace(/[°%]|\s*[a-z]+[²³]?(\s*(\/|per)\s*[a-z]+[²³]?)?\s*$/gi, ''));
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
         const vals = []; lines.forEach(l => l.split('=').forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
         const has = x => vals.some(y => near(y, x, q.tol));

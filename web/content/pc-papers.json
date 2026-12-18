@@ -2529,7 +2529,7 @@
   "title": "Maths · Stage 8 · Set F · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 17
  },
  {
   "id": "mat8-f-p2",
@@ -2541,7 +2541,7 @@
   "title": "Maths · Stage 8 · Set F · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "mat8-g-p1",
@@ -2553,7 +2553,7 @@
   "title": "Maths · Stage 8 · Set G · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 19
  },
  {
   "id": "mat8-g-p2",
@@ -2649,7 +2649,7 @@
   "title": "Science · Stage 8 · Set A · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 16
  },
  {
   "id": "sci8-a-p2",
@@ -2661,7 +2661,7 @@
   "title": "Science · Stage 8 · Set A · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 15
  },
  {
   "id": "sci8-b-p1",
@@ -2673,7 +2673,7 @@
   "title": "Science · Stage 8 · Set B · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 15
  },
  {
   "id": "sci8-b-p2",
@@ -2781,7 +2781,7 @@
   "title": "Science · Stage 8 · Set F · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 13
  },
  {
   "id": "sci8-g-p1",
