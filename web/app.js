@@ -3345,7 +3345,7 @@
         el('span', {}, `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number}`)), el('div', { class: 'pccover-r' }, pcLevel(P.level), el('span', { class: 'pcchip' }, `${P.max} marks`))),
       el('table', { class: 'pcmstab' }, el('thead', {}, el('tr', {}, el('th', {}, 'Question'), el('th', {}, 'Answer'), el('th', {}, 'Marks'), el('th', {}, 'Guidance'))),
         el('tbody', {}, ...P.items.map(q => { const s = res.scheme[q.id] || {};   // a pattern-only answer shows its model answer
-          return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', {}, s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, s.answer && s.model && s.model !== s.answer ? s.model : '')); })))); }
+          return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', {}, s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); })))); }
     body.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
     const tag = `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`;
@@ -3409,7 +3409,7 @@
       host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), el('p', {}, pcSaid(q, R.answers[q.id]))),
         el('b', { class: 'pcgot' }, `${+(p.pts || 0).toFixed(2)}/${p.max}`)),
         N.qs[q.id] ? el('span', { class: 'pcsave on' }, '★ Saved for later') : '',
-        el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null)); }));
+        el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); }));
   }
 
   /* ---------- word games (Stages 1–6, every subject): one player level, saved with the learner ---------- */
