@@ -55,13 +55,13 @@
     "Stage 8 Earth and Space"
    ],
    [
-    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes|chloroplast|symbol equation|parallel circuit|group 1|conservation of mass|crystallis|xylem|transpiration|dna|genes?|chromosome|natural selection|kidneys?)\\b",
+    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes|symbol equation|parallel circuit|group 1|conservation of mass|crystallis|xylem|transpiration|dna|genes?|chromosome|natural selection|kidneys?)\\b",
     "Stage 9 topic"
    ]
   ],
   "8": [
    [
-    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes|chloroplast|symbol equation|parallel circuit|group 1|conservation of mass|crystallis|xylem|transpiration|dna|genes?|chromosome|natural selection|kidneys?)\\b",
+    "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes|symbol equation|parallel circuit|group 1|conservation of mass|crystallis|xylem|transpiration|dna|genes?|chromosome|natural selection|kidneys?)\\b",
     "Stage 9 topic"
    ],
    [
