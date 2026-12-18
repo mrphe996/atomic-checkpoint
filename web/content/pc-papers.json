@@ -2065,27 +2065,27 @@
  },
  {
   "id": "mat7-g-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "G",
   "level": "hard",
   "stage": 7,
   "number": 1,
-  "title": "Maths · Stage 7 · Set G · Paper 1",
+  "title": "Mathematics · Stage 7 · Set G · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "mat7-g-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "G",
   "level": "hard",
   "stage": 7,
   "number": 2,
-  "title": "Maths · Stage 7 · Set G · Paper 2",
+  "title": "Mathematics · Stage 7 · Set G · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "mat7-h-p1",
