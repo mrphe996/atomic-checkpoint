@@ -84,6 +84,22 @@
     s.innerHTML = (SHAPES[kind] || SHAPES.cards)();
     return s;
   }
+  // the placeholder shape for each page (route), the same for the first load and for a slow page
+  const kindFor = r =>
+    /^(pcx|cpx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
+      : /^(pcr|cpr|chr|fres|ppm)-|^(result|remedial)$/.test(r) ? 'result'
+      : /^(pcd|pcms|pp)-/.test(r) ? 'print'
+      : /^(v|vw)-/.test(r) || r === 'xp' ? 'video'
+      : /^(rd|gr|ws|sp|lab|gm)-/.test(r) ? 'reading'
+      : /^(profile|cert)$/.test(r) ? 'profile'
+      : /^(signin|signup|forgot|verify|contact|settings)$|^(checkout|unsub)-/.test(r) ? 'form'
+      : /^(admin|staff|teacher|school)$/.test(r) ? 'console'
+      : /^(welcome|schools)$/.test(r) ? 'landing'
+      : /^(pricing|plans)$/.test(r) ? 'plans'
+      : /^(unit|u-\d+)$/.test(r) ? 'unit'
+      : r === 'map' ? 'map'
+      : /^(terms|privacy|privacy-kids|cookies|refund|help|news)$/.test(r) ? 'article'
+      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|target)$/.test(r) ? 'rows' : 'cards';
   // a spinner inside a button until the work behind it ends
   function busy(btn, p) {
     if (!btn) return Promise.resolve(p);
@@ -122,5 +138,5 @@
     const s = doc.getElementById('splash'); if (!s) return;
     s.classList.add('out'); setTimeout(() => s.remove(), 450);
   }
-  window.Loading = { track, start, stop, overlay, skeleton, busy, atom, hideSplash, bootSkeleton };
+  window.Loading = { track, start, stop, overlay, skeleton, busy, atom, hideSplash, bootSkeleton, kindFor };
 })();

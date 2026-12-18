@@ -4734,7 +4734,7 @@
     document.querySelectorAll('.modal-bg').forEach(x => x.remove());   // a dialog never outlives its page
     shell({ toc: TOC_ROUTES(r) }); const m = $main();
     // a placeholder in the shape of the page if it takes a moment (removed as soon as real content arrives)
-    let skel = null; const skT = setTimeout(() => { if (seq !== renderSeq || m.children.length) return; skel = Loading.skeleton(skelKind(r)); m.append(skel); }, 140);
+    let skel = null; const skT = setTimeout(() => { if (seq !== renderSeq || m.children.length) return; skel = Loading.skeleton(Loading.kindFor(r)); m.append(skel); }, 140);
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const pcm = r.match(/^(pcx|pcr|pcd|pcms)-([a-z0-9-]{3,40})(?:~(\d+))?$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
@@ -4828,29 +4828,13 @@
     window.addEventListener('pagehide', () => Words.flush());
     window.toastWord = t => toast(t);
   }
-  // the placeholder shape for a page: lists of rows, or cards
-  const skelKind = r =>
-    /^(pcx|cpx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
-      : /^(pcr|cpr|chr|fres|ppm)-|^(result|remedial)$/.test(r) ? 'result'
-      : /^(pcd|pcms|pp)-/.test(r) ? 'print'
-      : /^(v|vw)-/.test(r) || r === 'xp' ? 'video'
-      : /^(rd|gr|ws|sp|lab|gm)-/.test(r) ? 'reading'
-      : /^(profile|cert)$/.test(r) ? 'profile'
-      : /^(signin|signup|forgot|verify|contact|settings)$|^(checkout|unsub)-/.test(r) ? 'form'
-      : /^(admin|staff|teacher|school)$/.test(r) ? 'console'
-      : /^(welcome|schools)$/.test(r) ? 'landing'
-      : /^(pricing|plans)$/.test(r) ? 'plans'
-      : /^(unit|u-\d+)$/.test(r) ? 'unit'
-      : r === 'map' ? 'map'
-      : /^(terms|privacy|privacy-kids|cookies|refund|help|news)$/.test(r) ? 'article'
-      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|target)$/.test(r) ? 'rows' : 'cards';
   async function boot() {
     await loadLang();
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in
     if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => (q.type === 'explain' ? Backend.explainMark : Backend.aiMark).call(Backend, { unit: Core.UNIT, qid: q.id, text: String(text || '') });
     if (Backend.working && window.QE) QE.working = { can: () => !!(st && !isGuest() && (Core.hasTutor() || Core.S.tester)), send: (q, image) => Backend.working({ learnerId: st.id, unit: Core.UNIT, qid: q.id, image }) };
     // a slow first load: once the splash logo has been written once, show the page's shape instead
-    const bootSk = setTimeout(() => { Loading.bootSkeleton(skelKind(location.hash.slice(1) || 'home')); Loading.hideSplash(); }, Math.max(250, 1100 - performance.now()));
+    const bootSk = setTimeout(() => { Loading.bootSkeleton(Loading.kindFor(location.hash.slice(1) || 'home')); Loading.hideSplash(); }, Math.max(250, 1100 - performance.now()));
     try {
       if (Backend.demo && location.search.includes('reset')) Backend.demo.reset();
       await Core.boot(); C = Core.C; clearTimeout(bootSk);
