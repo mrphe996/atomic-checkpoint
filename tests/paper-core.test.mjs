@@ -113,7 +113,7 @@ t('units after a working answer (cm3, cm^3) and after an expression (2n + 6 kg)'
   assert.ok(G.grade({ type: 'expr', expr: '2n+6', vars: 'n' }, '2n + 6 kg').ok);
 });
 t('comparison signs are kept; a small slip in a table word is forgiven, an opposite is not', () => {
-  assert.ok(G.typedOk('−0.7>−3/4', ['-0.7 > -3/4'])); assert.ok(!G.typedOk('-0.7 < -3/4', ['-0.7 > -3/4']));
+  assert.ok(G.typedOk('−0.7>−3/4', ['-0.7 > -3/4'])); assert.ok(G.typedOk('74 + 12n <= 200', ['74 + 12n ≤ 200'])); assert.ok(!G.typedOk('-0.7 < -3/4', ['-0.7 > -3/4']));
   const t = { type: 'table', rows: [['a', { ans: 'different' }], ['b', { ans: 'increase' }]] };
   assert.ok(G.grade(t, { 0: { 1: 'diffrent' }, 1: { 1: 'increase' } }).ok);
   assert.ok(!G.grade(t, { 0: { 1: 'different' }, 1: { 1: 'decrease' } }).ok);
