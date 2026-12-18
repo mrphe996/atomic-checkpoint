@@ -25,8 +25,10 @@
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <style>
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#FFFFFF;font-family:Lexend,system-ui,Segoe UI,Arial,sans-serif;transition:opacity .4s ease,visibility .4s;--sp-ink:#222222;--sp-c:#FFFFFF;--sp-tile:#222222;--sp-spark:#FFE555;--sp-ghost:#E4E4E4}
-html.dark #splash{background:#222222;--sp-ink:#FFFFFF;--sp-c:#222222;--sp-tile:#FFE555;--sp-spark:#222222;--sp-ghost:#4A4A4A}
+#splash,.loadover{--sp-ink:#222222;--sp-c:#FFFFFF;--sp-tile:#222222;--sp-spark:#FFE555;--sp-ghost:#E4E4E4}
+html.dark #splash,html.dark .loadover{--sp-ink:#FFFFFF;--sp-c:#222222;--sp-tile:#FFE555;--sp-spark:#222222;--sp-ghost:#4A4A4A}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#FFFFFF;font-family:Lexend,system-ui,Segoe UI,Arial,sans-serif;transition:opacity .4s ease,visibility .4s}
+html.dark #splash{background:#222222}
 #splash.out{opacity:0;visibility:hidden}
 #splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:22px}
 .sp-logo{height:46px;width:auto;overflow:visible}

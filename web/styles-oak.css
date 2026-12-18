@@ -3334,6 +3334,11 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pccdl{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:120px;padding:10px 12px;border:1.5px solid;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .pccdl.pdf{background:var(--b-E3F5FA,#E3F5FA);border-color:var(--l-222222,#222222);color:var(--t-222222,#222222)}.pccdl.ms{background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34;color:var(--t-287C34,#287C34)}.pccdl.res{background:var(--b-FFF7CC,#FFF7CC);border-color:var(--l-222222,#222222);color:var(--t-222222,#222222)}
 .pccdl:hover{filter:brightness(.95);text-decoration:underline}.pccdl:focus-visible{outline:3px solid var(--l-FFE555,#FFE555);outline-offset:2px}.pccdl.off{background:var(--b-F2F2F2,#F2F2F2);border-color:var(--l-CACACA,#CACACA);color:var(--t-888888,#888888);cursor:not-allowed}
+/* first load: the top bar of the page-shaped placeholder shown while the course arrives */
+.bootbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:var(--b-FFFFFF,#FFFFFF);border-bottom:1px solid var(--l-CACACA,#CACACA)}
+.bootbar img{height:34px;width:auto}
+.bootbar span{display:flex;align-items:center;gap:14px}
+.loadover .sp-logo{height:46px;width:auto}
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}

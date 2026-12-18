@@ -4833,10 +4833,12 @@
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in
     if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => (q.type === 'explain' ? Backend.explainMark : Backend.aiMark).call(Backend, { unit: Core.UNIT, qid: q.id, text: String(text || '') });
     if (Backend.working && window.QE) QE.working = { can: () => !!(st && !isGuest() && (Core.hasTutor() || Core.S.tester)), send: (q, image) => Backend.working({ learnerId: st.id, unit: Core.UNIT, qid: q.id, image }) };
+    // a slow first load: once the splash logo has been written once, show the page's shape instead
+    const bootSk = setTimeout(() => { Loading.bootSkeleton(); Loading.hideSplash(); }, Math.max(250, 1100 - performance.now()));
     try {
       if (Backend.demo && location.search.includes('reset')) Backend.demo.reset();
-      await Core.boot(); C = Core.C;
-    } catch (e) { console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
+      await Core.boot(); C = Core.C; clearTimeout(bootSk);
+    } catch (e) { clearTimeout(bootSk); console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
     render().finally(() => { Loading.hideSplash(); cardReturn(); });
   }
   // back from Dodo's card checkout (?card=back): wait for the webhook to open the courses, then greet; a cancelled payment says so

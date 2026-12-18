@@ -35,7 +35,7 @@
   // a full-page panel for switches that replace the whole course on screen
   function overlay(text, p) {
     const o = doc.createElement('div'); o.className = 'loadover'; o.setAttribute('role', 'status'); o.setAttribute('aria-label', text || 'Loading');   // only the Camday logo shows; the words are for screen readers
-    o.innerHTML = '<img class="lo-logo" src="camday_logo.svg" alt="" width="196" height="46">';
+    o.innerHTML = MARK || '<img class="lo-logo" src="camday_logo.svg" alt="" width="196" height="46">';
     const t = setTimeout(() => { doc.body.appendChild(o); requestAnimationFrame(() => o.classList.add('in')); }, 120);
     return Promise.resolve(p).finally(() => { clearTimeout(t); o.classList.remove('in'); setTimeout(() => o.remove(), 220); });
   }
@@ -63,6 +63,16 @@
     btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); const was = btn.disabled; btn.disabled = true;
     return Promise.resolve(p).finally(() => { btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); btn.disabled = was; });
   }
+  // the animated logo from the splash, kept for the stage-switch screen once the splash is gone
+  const MARK = (doc.querySelector('#splash .sp-logo') || {}).outerHTML || '';
+  // the first load: a placeholder in the shape of the page (top bar and cards) instead of the splash
+  function bootSkeleton() {
+    const app = doc.getElementById('app'); if (!app) return;
+    const bar = doc.createElement('header'); bar.className = 'bootbar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span><i class="sk" style="width:44px;height:44px"></i><img src="camday_icon.svg" alt="" width="34" height="34"></span><span><i class="sk" style="width:64px;height:40px"></i><i class="sk" style="width:96px;height:40px"></i></span>';
+    const wrap = doc.createElement('div'); wrap.className = 'wrap'; wrap.append(skeleton('cards'));
+    app.replaceChildren(bar, wrap);
+  }
   // words under the splash logo: only for waits a person notices, then a new line every 1.8 s
   const SAY = {
     en: ['Getting your lessons ready…', 'Finding where you left off…', "Choosing today's practice…"],
@@ -85,5 +95,5 @@
     const s = doc.getElementById('splash'); if (!s) return;
     s.classList.add('out'); setTimeout(() => s.remove(), 450);
   }
-  window.Loading = { track, start, stop, overlay, skeleton, busy, atom, hideSplash };
+  window.Loading = { track, start, stop, overlay, skeleton, busy, atom, hideSplash, bootSkeleton };
 })();

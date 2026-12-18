@@ -3333,3 +3333,8 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pccdl{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:120px;padding:10px 12px;border:1.5px solid;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .pccdl.pdf{background:#E3F5FA;border-color:#0149AF;color:#0149AF}.pccdl.ms{background:#E8F9E8;border-color:#287C34;color:#287C34}.pccdl.res{background:#FFF7CC;border-color:#222;color:#222}
 .pccdl:hover{filter:brightness(.95);text-decoration:underline}.pccdl:focus-visible{outline:3px solid #FFE555;outline-offset:2px}.pccdl.off{background:#F2F2F2;border-color:#CACACA;color:#888;cursor:not-allowed}
+/* first load: the top bar of the page-shaped placeholder shown while the course arrives */
+.bootbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.bootbar img{height:34px;width:auto}
+.bootbar span{display:flex;align-items:center;gap:14px}
+.loadover .sp-logo{height:46px;width:auto}
