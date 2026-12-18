@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="290" fill="#fff"/>
+<text x="360.0" y="34.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="20" font-weight="700">From flower to cured vanilla</text>
+<rect x="20.0" y="56.0" width="160.0" height="210.0" rx="12" fill="#FBFBF6" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="100.0" cy="96.0" rx="11.0" ry="7.0" fill="#FFF3B0" stroke="#F08A4B" stroke-width="1.5"/>
+<ellipse cx="84.8" cy="107.1" rx="11.0" ry="7.0" fill="#FFF3B0" stroke="#F08A4B" stroke-width="1.5" transform="rotate(-72 84.8 107.1)"/>
+<ellipse cx="90.6" cy="124.9" rx="11.0" ry="7.0" fill="#FFF3B0" stroke="#F08A4B" stroke-width="1.5" transform="rotate(-144 90.6 124.9)"/>
+<ellipse cx="109.4" cy="124.9" rx="11.0" ry="7.0" fill="#FFF3B0" stroke="#F08A4B" stroke-width="1.5" transform="rotate(-216 109.4 124.9)"/>
+<ellipse cx="115.2" cy="107.1" rx="11.0" ry="7.0" fill="#FFF3B0" stroke="#F08A4B" stroke-width="1.5" transform="rotate(-288 115.2 107.1)"/>
+<circle cx="100.0" cy="112.0" r="6.0" fill="#F08A4B" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="100.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1 flower</text>
+<text x="100.0" y="200.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="17" font-weight="700">1 bean</text>
+<text x="100.0" y="228.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">Every flower is pollinated</text>
+<text x="100.0" y="245.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">by hand.</text>
+<rect x="192.0" y="56.0" width="160.0" height="210.0" rx="12" fill="#FBFBF6" stroke="#287C34" stroke-width="2"/>
+<path d="M 227 108 Q 272 88 317 104" fill="none" stroke="#287C34" stroke-width="6"/>
+<line x1="232.0" y1="126.0" x2="312.0" y2="126.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="272.0" y1="126.0" x2="272.0" y2="140.0" stroke="#222222" stroke-width="2.5"/>
+<text x="272.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1 green bean</text>
+<text x="272.0" y="200.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="17" font-weight="700">about 15 g</text>
+<text x="272.0" y="228.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">Mass of one</text>
+<text x="272.0" y="245.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">green bean</text>
+<rect x="364.0" y="56.0" width="160.0" height="210.0" rx="12" fill="#FBFBF6" stroke="#287C34" stroke-width="2"/>
+<rect x="386.0" y="96.0" width="44.0" height="40.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="1.5"/>
+<line x1="436.0" y1="116.0" x2="462.0" y2="116.0" stroke="#222222" stroke-width="2"/><path d="M 453.9 119.9 L 462.0 116.0 L 453.9 112.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="470.0" y="112.0" width="24.0" height="24.0" rx="0" fill="#C9A27A" stroke="#7A5230" stroke-width="1.5"/>
+<text x="444.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">6 kg green</text>
+<text x="444.0" y="200.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="17" font-weight="700">1 kg cured</text>
+<text x="444.0" y="228.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">Green beans shrink as</text>
+<text x="444.0" y="245.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">they cure.</text>
+<rect x="536.0" y="56.0" width="160.0" height="210.0" rx="12" fill="#FBFBF6" stroke="#287C34" stroke-width="2"/>
+<rect x="586.0" y="90.0" width="60.0" height="50.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<rect x="586.0" y="90.0" width="60.0" height="14.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="1.8"/>
+<rect x="594.0" y="110.0" width="10.0" height="9.0" rx="0" fill="#E6E6E6" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="610.0" y="110.0" width="10.0" height="9.0" rx="0" fill="#E6E6E6" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="626.0" y="110.0" width="10.0" height="9.0" rx="0" fill="#E6E6E6" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="594.0" y="124.0" width="10.0" height="9.0" rx="0" fill="#E6E6E6" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="610.0" y="124.0" width="10.0" height="9.0" rx="0" fill="#E6E6E6" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="626.0" y="124.0" width="10.0" height="9.0" rx="0" fill="#E6E6E6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="616.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Curing</text>
+<text x="616.0" y="200.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="17" font-weight="700">about 4 months</text>
+<text x="616.0" y="228.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">Sun, sweating and</text>
+<text x="616.0" y="245.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">drying</text>
+</svg>
