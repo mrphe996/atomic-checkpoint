@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="360" fill="#fff"/>
+<line x1="140.0" y1="70.0" x2="140.0" y2="160.0" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="220.0" x2="140.0" y2="310.0" stroke="#222222" stroke-width="2"/>
+<rect x="95.0" y="160.0" width="90.0" height="60.0" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="140.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">dynamo</text>
+<line x1="140.0" y1="70.0" x2="330.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<line x1="370.0" y1="70.0" x2="560.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<circle cx="330.0" cy="70.0" r="4.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="370.0" cy="70.0" r="4.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="54.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<line x1="560.0" y1="70.0" x2="560.0" y2="175.0" stroke="#222222" stroke-width="2"/>
+<line x1="560.0" y1="205.0" x2="560.0" y2="310.0" stroke="#222222" stroke-width="2"/>
+<circle cx="560.0" cy="190.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="549.0" y1="179.0" x2="571.0" y2="201.0" stroke="#222222" stroke-width="2"/>
+<line x1="549.0" y1="201.0" x2="571.0" y2="179.0" stroke="#222222" stroke-width="2"/>
+<circle cx="560.0" cy="135.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="576.0" y="141.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="700">Q</text>
+<circle cx="560.0" cy="245.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="576.0" y="251.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="700">Q</text>
+<line x1="140.0" y1="310.0" x2="560.0" y2="310.0" stroke="#222222" stroke-width="2"/>
+<circle cx="290.0" cy="310.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="290.0" y="338.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">R</text>
+<circle cx="410.0" cy="310.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="410.0" y="338.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">R</text>
+<text x="586.0" y="196.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">lamp</text>
+</svg>
