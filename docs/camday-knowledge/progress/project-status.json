@@ -42,6 +42,7 @@
   "scope": "Mathematics and Science, Stages 2-7 and 9 (no ESL, no video edits)",
   "oldBank": "content/private/pc2/v1/<id>.json for Stage 7 and 9 (exported from staging 19 Dec); Stages 3-6 still only on staging (pc_papers)",
   "notes": [
-    "19 Dec: Stage 6 research done (mat6 299 families, sci6 210; blueprints pass checks; Maths 21/17 questions)."
+    "19 Dec: Stage 6 research done (mat6 299 families, sci6 210; blueprints pass checks; Maths 21/17 questions).",
+    "19 Dec 05:00: Stage 7 Maths + Science 40/40 papers written, per-paper QA applied, set audit (Agent 5) fixes applied, library 100%, render 40/40 clean; final QA re-measure running; not yet loaded to staging DB. Science family labels used 3-4 times are labels only (content differs)."
   ]
 }
