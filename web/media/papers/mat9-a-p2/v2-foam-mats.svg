@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="800" height="340" fill="#fff"/>
+<path d="M 370 70 L 670 70 A 75.0 75.0 0 0 1 670 220 L 370 220 A 75.0 75.0 0 0 0 370 70" fill="#F3F3F3" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M 70 70 L 370 70 A 75.0 75.0 0 0 1 370 220 L 70 220 A 75.0 75.0 0 0 0 70 70" fill="#F6C9A8" stroke="#222222" stroke-width="2.5"/>
+<text x="240.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">one mat</text>
+<text x="550.0" y="150.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">next mat</text>
+<line x1="70.0" y1="48.0" x2="370.0" y2="48.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="70.0" y1="43.0" x2="70.0" y2="53.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="370.0" y1="43.0" x2="370.0" y2="53.0" stroke="#222222" stroke-width="1.2"/>
+<text x="220.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">50 cm</text>
+<line x1="70.0" y1="48.0" x2="70.0" y2="66.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="370.0" y1="48.0" x2="370.0" y2="66.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="70.0" y1="242.0" x2="370.0" y2="242.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="70.0" y1="237.0" x2="70.0" y2="247.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="370.0" y1="237.0" x2="370.0" y2="247.0" stroke="#222222" stroke-width="1.2"/>
+<text x="220.0" y="263.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">50 cm</text>
+<line x1="70.0" y1="224.0" x2="70.0" y2="242.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="370.0" y1="224.0" x2="370.0" y2="242.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="85.0" y1="285.0" x2="103.8" y2="175.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="103.8" cy="175.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="94.0" y="290.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">notch</text>
+<line x1="407.0" y1="285.0" x2="422.5" y2="185.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="422.5" cy="185.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="416.0" y="290.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">tab</text>
+<text x="400.0" y="324.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400" font-style="italic">Not drawn to scale</text>
+</svg>

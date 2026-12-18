@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="310" fill="#fff"/>
+<rect x="250.0" y="120.0" width="180.0" height="90.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="171.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">toothbrush</text>
+<line x1="40.0" y1="165.0" x2="246.0" y2="165.0" stroke="#0149AF" stroke-width="6"/><path d="M 231.6 172.0 L 246.0 165.0 L 231.6 158.0 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="130.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">electrical energy</text>
+<text x="130.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">20 J</text>
+<path d="M 432 165 C 470 165 470 70 510 70" fill="none" stroke="#F08A4B" stroke-width="4"/>
+<line x1="505.0" y1="70.0" x2="530.0" y2="70.0" stroke="#F08A4B" stroke-width="4"/><path d="M 519.2 75.2 L 530.0 70.0 L 519.2 64.8 Z" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<text x="540.0" y="66.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">kinetic energy of the brush head</text>
+<text x="540.0" y="86.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">7 J</text>
+<path d="M 432 165 C 470 165 470 165 510 165" fill="none" stroke="#F08A4B" stroke-width="4"/>
+<line x1="505.0" y1="165.0" x2="530.0" y2="165.0" stroke="#F08A4B" stroke-width="4"/><path d="M 519.2 170.2 L 530.0 165.0 L 519.2 159.8 Z" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<text x="540.0" y="161.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">sound</text>
+<text x="540.0" y="181.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">2 J</text>
+<path d="M 432 165 C 470 165 470 260 510 260" fill="none" stroke="#F08A4B" stroke-width="4"/>
+<line x1="505.0" y1="260.0" x2="530.0" y2="260.0" stroke="#F08A4B" stroke-width="4"/><path d="M 519.2 265.2 L 530.0 260.0 L 519.2 254.8 Z" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<text x="540.0" y="256.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">thermal energy</text>
+<text x="540.0" y="276.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">? J</text>
+</svg>

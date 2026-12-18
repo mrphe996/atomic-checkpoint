@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="410" fill="#fff"/>
+<rect x="90.0" y="120.0" width="600.0" height="210.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="90.0" y="330.0" width="600.0" height="60.0" rx="0" fill="#F6C9A8" stroke="none" stroke-width="0"/>
+<rect x="90.0" y="90.0" width="166.0" height="30.0" rx="0" fill="#D8CFC0" stroke="#222222" stroke-width="1.5"/>
+<path d="M 264 90 L 520 90 L 590 210 L 566 218 L 514 120 L 264 120 Z" fill="#D8CFC0" stroke="#222222" stroke-width="1.5"/>
+<path d="M 528 90 L 690 90 L 690 120 L 554 120 Z" fill="#D8CFC0" stroke="#222222" stroke-width="1.5"/>
+<path d="M 550.0 90.0 L 578.0 54.0 L 590.0 54.0 L 618.0 90.0 Z" fill="#B9B2A6" stroke="#222222" stroke-width="1.5"/>
+<line x1="240.0" y1="72.0" x2="170.0" y2="72.0" stroke="#222222" stroke-width="3"/><path d="M 179.9 67.2 L 170.0 72.0 L 179.9 76.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="280.0" y1="72.0" x2="350.0" y2="72.0" stroke="#222222" stroke-width="3"/><path d="M 340.1 76.8 L 350.0 72.0 L 340.1 67.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="430.0" y1="72.0" x2="496.0" y2="72.0" stroke="#222222" stroke-width="3"/><path d="M 486.1 76.8 L 496.0 72.0 L 486.1 67.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="680.0" y1="72.0" x2="620.0" y2="72.0" stroke="#222222" stroke-width="3"/><path d="M 629.9 67.2 L 620.0 72.0 L 629.9 76.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="260.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<text x="520.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">Q</text>
+<line x1="90.0" y1="330.0" x2="690.0" y2="330.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="90.0" y="90.0" width="600.0" height="300.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="76.0" y="111.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">J</text>
+<text x="76.0" y="231.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">K</text>
+<text x="76.0" y="366.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">L</text>
+</svg>

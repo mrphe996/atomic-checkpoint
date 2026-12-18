@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="440" fill="#fff"/>
+<circle cx="300.0" cy="230.0" r="44.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">12 protons</text>
+<text x="300.0" y="244.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">12 neutrons</text>
+<circle cx="300.0" cy="230.0" r="80.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="380.0" cy="230.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="220.0" cy="230.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="300.0" cy="230.0" r="130.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="420.1" cy="279.7" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="349.7" cy="350.1" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="250.3" cy="350.1" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="179.9" cy="279.7" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="179.9" cy="180.3" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="250.3" cy="109.9" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="349.7" cy="109.9" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="420.1" cy="180.3" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="300.0" cy="230.0" r="180.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="300.0" cy="410.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="300.0" cy="50.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="520.0" cy="400.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<text x="534.0" y="405.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">electron</text>
+</svg>

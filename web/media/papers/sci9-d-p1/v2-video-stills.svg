@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="230" viewBox="0 0 740 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="230" fill="#fff"/>
+<rect x="20.0" y="20.0" width="220.0" height="190.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="40.0" y="110.0" width="180.0" height="70.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="40.0" y1="110.0" x2="220.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 34 90 L 34 184 L 226 184 L 226 90" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="121.0" y="101.0" width="18.0" height="12.0" rx="0" fill="#C9CED6" stroke="#222222" stroke-width="1.5"/>
+<circle cx="116.0" cy="120.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="125.0" cy="126.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="134.0" cy="120.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="143.0" cy="126.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<text x="130.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">lithium</text>
+<rect x="260.0" y="20.0" width="220.0" height="190.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="280.0" y="110.0" width="180.0" height="70.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="280.0" y1="110.0" x2="460.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 274 90 L 274 184 L 466 184 L 466 90" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="370.0" cy="106.0" r="8.0" fill="#C9CED6" stroke="#222222" stroke-width="1.5"/>
+<circle cx="352.0" cy="112.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="342.0" cy="116.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="332.0" cy="112.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="322.0" cy="116.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="312.0" cy="112.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="302.0" cy="116.0" r="2.5" fill="#FFFFFF" stroke="#0149AF" stroke-width="1"/>
+<text x="370.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">sodium</text>
+<rect x="500.0" y="20.0" width="220.0" height="190.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="520.0" y="110.0" width="180.0" height="70.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="520.0" y1="110.0" x2="700.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 514 90 L 514 184 L 706 184 L 706 90" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="610.0" cy="106.0" r="7.0" fill="#C9CED6" stroke="#222222" stroke-width="1.5"/>
+<path d="M 600 100 C 594 80 606 66 610 52 C 614 66 626 80 620 100 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="610.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">potassium</text>
+</svg>

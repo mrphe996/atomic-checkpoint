@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="340" fill="#fff"/>
+<rect x="42.0" y="155.0" width="116.0" height="103.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="42.0" y1="155.0" x2="158.0" y2="155.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 32.0 102 L 40.0 110 L 40.0 250 Q 40.0 260 50.0 260 L 150.0 260 Q 160.0 260 160.0 250 L 160.0 110" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="52.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="62.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="73.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="83.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="94.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="104.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="115.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="125.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="136.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="146.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<text x="100.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">no nitrate</text>
+<rect x="212.0" y="155.0" width="116.0" height="103.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="212.0" y1="155.0" x2="328.0" y2="155.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 202.0 102 L 210.0 110 L 210.0 250 Q 210.0 260 220.0 260 L 320.0 260 Q 330.0 260 330.0 250 L 330.0 110" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="222.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="232.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="243.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="253.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="264.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="274.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="285.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="295.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="306.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="316.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<text x="270.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.5 g nitrate</text>
+<rect x="382.0" y="155.0" width="116.0" height="103.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="382.0" y1="155.0" x2="498.0" y2="155.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 372.0 102 L 380.0 110 L 380.0 250 Q 380.0 260 390.0 260 L 490.0 260 Q 500.0 260 500.0 250 L 500.0 110" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="392.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="402.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="413.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="423.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="434.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="444.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="455.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="465.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="476.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="486.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<text x="440.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1 g nitrate</text>
+<rect x="552.0" y="155.0" width="116.0" height="103.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="552.0" y1="155.0" x2="668.0" y2="155.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 542.0 102 L 550.0 110 L 550.0 250 Q 550.0 260 560.0 260 L 660.0 260 Q 670.0 260 670.0 250 L 670.0 110" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="562.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="572.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="583.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="593.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="604.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="614.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="625.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="635.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="646.0" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<ellipse cx="656.5" cy="154.0" rx="5.0" ry="3.0" fill="#9ACB8C" stroke="#287C34" stroke-width="1"/>
+<text x="610.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2 g nitrate</text>
+<text x="355.0" y="320.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">each beaker: 500 cm³ of pond water</text>
+</svg>
