@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="440" viewBox="0 0 700 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="440" fill="#fff"/>
+<rect x="0.0" y="0.0" width="700.0" height="440.0" rx="0" fill="#EAF3FB" stroke="none" stroke-width="0"/>
+<path d="M 120 90 L 560 80 L 600 150 L 590 300 L 520 380 L 300 390 L 160 350 L 100 250 Z" fill="#F3F7EF" stroke="#6E8B4E" stroke-width="2.5"/>
+<line x1="60.0" y1="110.0" x2="640.0" y2="100.0" stroke="#DD0035" stroke-width="4"/>
+<path d="M 140 138 L 154 116 L 168 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 180 138 L 194 116 L 208 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 220 138 L 234 116 L 248 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 260 138 L 274 116 L 288 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 300 138 L 314 116 L 328 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 340 138 L 354 116 L 368 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 380 138 L 394 116 L 408 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 420 138 L 434 116 L 448 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 460 138 L 474 116 L 488 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 500 138 L 514 116 L 528 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<path d="M 540 138 L 554 116 L 568 138" fill="#D8CBB5" stroke="#7A6A55" stroke-width="1.5"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="92.0" stroke="#222222" stroke-width="2.5"/><path d="M 295.7 83.0 L 300.0 92.0 L 304.3 83.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="300.0" y1="175.0" x2="300.0" y2="125.0" stroke="#222222" stroke-width="2.5"/><path d="M 304.3 134.0 L 300.0 125.0 L 295.7 134.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="540.0" y1="60.0" x2="520.0" y2="420.0" stroke="#DD0035" stroke-width="4"/>
+<path d="M 523.3333333333334 188 L 533.3333333333334 170 L 543.3333333333334 188 Z" fill="#F08A4B" stroke="#222222" stroke-width="1.5"/>
+<path d="M 520.0 248 L 530.0 230 L 540.0 248 Z" fill="#F08A4B" stroke="#222222" stroke-width="1.5"/>
+<path d="M 516.6666666666666 308 L 526.6666666666666 290 L 536.6666666666666 308 Z" fill="#F08A4B" stroke="#222222" stroke-width="1.5"/>
+<path d="M 513.8888888888889 358 L 523.8888888888889 340 L 533.8888888888889 358 Z" fill="#F08A4B" stroke="#222222" stroke-width="1.5"/>
+<line x1="510.0" y1="230.0" x2="470.0" y2="230.0" stroke="#222222" stroke-width="2.5"/><path d="M 479.0 225.7 L 470.0 230.0 L 479.0 234.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="555.0" y1="230.0" x2="600.0" y2="230.0" stroke="#222222" stroke-width="2.5"/><path d="M 591.0 234.3 L 600.0 230.0 L 591.0 225.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="60.0" y1="200.0" x2="300.0" y2="430.0" stroke="#DD0035" stroke-width="4"/>
+<circle cx="240.0" cy="150.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="252.0" y="156.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">P</text>
+<circle cx="178.0" cy="290.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="190.0" y="296.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">Q</text>
+<circle cx="490.0" cy="300.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="502.0" y="306.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">R</text>
+<circle cx="330.0" cy="260.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="342.0" y="266.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">S</text>
+<line x1="30.0" y1="420.0" x2="130.0" y2="420.0" stroke="#222222" stroke-width="3"/>
+<line x1="30.0" y1="414.0" x2="30.0" y2="426.0" stroke="#222222" stroke-width="2"/>
+<line x1="130.0" y1="414.0" x2="130.0" y2="426.0" stroke="#222222" stroke-width="2"/>
+<text x="80.0" y="410.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">100 km</text>
+<line x1="560.0" y1="395.0" x2="600.0" y2="395.0" stroke="#DD0035" stroke-width="4"/>
+<text x="608.0" y="400.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">plate edge</text>
+<path d="M 568 425 L 578 407 L 588 425 Z" fill="#F08A4B" stroke="#222222" stroke-width="1.5"/>
+<text x="608.0" y="422.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">volcano</text>
+<text x="620.0" y="20.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">N</text>
+<line x1="620.0" y1="55.0" x2="620.0" y2="28.0" stroke="#222222" stroke-width="2"/><path d="M 623.9 36.1 L 620.0 28.0 L 616.1 36.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

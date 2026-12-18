@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="312" viewBox="0 0 740 312" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="312" fill="#fff"/>
+<path d="M 92 170 C 70 128.0 114 92.0 92 50 C 106 98.0 82 128.0 98 170 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<path d="M 110 170 C 88 121.0 132 79.0 110 30 C 124 86.0 100 121.0 116 170 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<path d="M 128 170 C 106 130.8 150 97.2 128 58 C 142 102.8 118 130.8 134 170 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="113.0" cy="172.0" rx="24.0" ry="6.0" fill="#CFE5CF" stroke="#287C34" stroke-width="2"/>
+<line x1="324.0" y1="125.0" x2="342.0" y2="125.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="323.4" y1="130.3" x2="340.9" y2="134.3" stroke="#DD0035" stroke-width="2"/>
+<line x1="321.6" y1="135.4" x2="337.8" y2="143.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="318.8" y1="140.0" x2="332.8" y2="151.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="315.0" y1="143.8" x2="326.2" y2="157.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="310.4" y1="146.6" x2="318.2" y2="162.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="305.3" y1="148.4" x2="309.3" y2="165.9" stroke="#DD0035" stroke-width="2"/>
+<line x1="300.0" y1="149.0" x2="300.0" y2="167.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="294.7" y1="148.4" x2="290.7" y2="165.9" stroke="#DD0035" stroke-width="2"/>
+<line x1="289.6" y1="146.6" x2="281.8" y2="162.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="285.0" y1="143.8" x2="273.8" y2="157.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="281.2" y1="140.0" x2="267.2" y2="151.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="278.4" y1="135.4" x2="262.2" y2="143.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="276.6" y1="130.3" x2="259.1" y2="134.3" stroke="#DD0035" stroke-width="2"/>
+<line x1="276.0" y1="125.0" x2="258.0" y2="125.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="276.6" y1="119.7" x2="259.1" y2="115.7" stroke="#DD0035" stroke-width="2"/>
+<line x1="278.4" y1="114.6" x2="262.2" y2="106.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="281.2" y1="110.0" x2="267.2" y2="98.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="285.0" y1="106.2" x2="273.8" y2="92.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="289.6" y1="103.4" x2="281.8" y2="87.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="294.7" y1="101.6" x2="290.7" y2="84.1" stroke="#DD0035" stroke-width="2"/>
+<line x1="300.0" y1="101.0" x2="300.0" y2="83.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="305.3" y1="101.6" x2="309.3" y2="84.1" stroke="#DD0035" stroke-width="2"/>
+<line x1="310.4" y1="103.4" x2="318.2" y2="87.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="315.0" y1="106.2" x2="326.2" y2="92.2" stroke="#DD0035" stroke-width="2"/>
+<line x1="318.8" y1="110.0" x2="332.8" y2="98.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="321.6" y1="114.6" x2="337.8" y2="106.8" stroke="#DD0035" stroke-width="2"/>
+<line x1="323.4" y1="119.7" x2="340.9" y2="115.7" stroke="#DD0035" stroke-width="2"/>
+<circle cx="300.0" cy="125.0" r="26.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.5"/>
+<path d="M 446 130 C 462 104 540 100 566 118 C 580 128 576 142 560 146 C 520 152 470 150 450 144 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="446.0" cy="124.0" r="17.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="436.0" cy="110.0" r="5.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="440.0" cy="121.0" r="2.2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="430.0" cy="128.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 566 132 C 592 132 602 124 608 116" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 488 112 C 494 98 504 98 508 108" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="646.0" cy="224.0" rx="13.0" ry="5.5" fill="#DDDDDD" stroke="#222222" stroke-width="1.5" transform="rotate(20 646.0 224.0)"/>
+<ellipse cx="676.0" cy="236.0" rx="13.0" ry="5.5" fill="#DDDDDD" stroke="#222222" stroke-width="1.5" transform="rotate(-30 676.0 236.0)"/>
+<ellipse cx="660.0" cy="254.0" rx="13.0" ry="5.5" fill="#DDDDDD" stroke="#222222" stroke-width="1.5" transform="rotate(70 660.0 254.0)"/>
+<ellipse cx="698.0" cy="214.0" rx="13.0" ry="5.5" fill="#DDDDDD" stroke="#222222" stroke-width="1.5" transform="rotate(5 698.0 214.0)"/>
+<ellipse cx="706.0" cy="252.0" rx="13.0" ry="5.5" fill="#DDDDDD" stroke="#222222" stroke-width="1.5" transform="rotate(-60 706.0 252.0)"/>
+<line x1="168.0" y1="120.0" x2="246.0" y2="120.0" stroke="#222222" stroke-width="2.5"/><path d="M 235.2 125.2 L 246.0 120.0 L 235.2 114.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="352.0" y1="120.0" x2="418.0" y2="120.0" stroke="#222222" stroke-width="2.5"/><path d="M 407.2 125.2 L 418.0 120.0 L 407.2 114.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="110.0" y1="222.0" x2="618.0" y2="236.0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M 608.9 240.1 L 618.0 236.0 L 609.1 231.4 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="300.0" y1="210.0" x2="620.0" y2="228.0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M 610.8 231.8 L 620.0 228.0 L 611.3 223.2 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="560.0" y1="198.0" x2="630.0" y2="214.0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M 620.3 216.2 L 630.0 214.0 L 622.2 207.8 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<text x="110.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">seaweed</text>
+<text x="300.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">sea urchin</text>
+<text x="510.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">sea otter</text>
+<text x="676.0" y="286.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">bacteria</text>
+<text x="20.0" y="300.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400" font-style="italic">not to scale</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="310" viewBox="0 0 320 310" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="320" height="310" fill="#fff"/>
+<line x1="40.0" y1="280.0" x2="40.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="280.0" x2="100.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="160.0" y1="280.0" x2="160.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="220.0" y1="280.0" x2="220.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="280.0" y1="280.0" x2="280.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="40.0" y1="280.0" x2="280.0" y2="280.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="40.0" y1="220.0" x2="280.0" y2="220.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="40.0" y1="160.0" x2="280.0" y2="160.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="40.0" y1="100.0" x2="280.0" y2="100.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="40.0" y1="40.0" x2="280.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="40.0" y="220.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="40.0" y="160.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="40.0" y="100.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="40.0" y="40.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="100.0" y="220.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="100.0" y="160.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="100.0" y="100.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="100.0" y="40.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="160.0" y="220.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="160.0" y="160.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="220.0" y="220.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="220.0" y="160.0" width="60.0" height="60.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 40.0 280.0 L 280.0 280.0 L 280.0 160.0 L 160.0 160.0 L 160.0 40.0 L 40.0 40.0 Z" fill="none" stroke="#F08A4B" stroke-width="3.5"/>
+</svg>

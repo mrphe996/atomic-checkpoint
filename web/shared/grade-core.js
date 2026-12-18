@@ -204,12 +204,14 @@
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
-        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = wordNum(String(r.v == null ? '' : r.v).split('=').pop()) >= 0 ? parseNum(String(r.v).split('=').pop()) : parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%]|\s*[a-z]+(\^?[23²³])?(\s*(\/|per)\s*[a-z]+(\^?[23²³])?)?\s*$/gi, ''));
+        const cur = x => String(x == null ? '' : x).replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
+        r = { ...r, v: r.v == null ? r.v : cur(r.v) };
+        const lines = (Array.isArray(r.w) ? r.w : []).map(cur).filter(x => x.trim()), v = wordNum(String(r.v == null ? '' : r.v).split('=').pop()) >= 0 ? parseNum(String(r.v).split('=').pop()) : parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%]|\s*[a-z]+(\^?[23²³])?(\s*(\/|per)\s*[a-z]+(\^?[23²³])?)?\s*$/gi, ''));
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
         // the answer box may hold the last line of working ("216 - 175 = 41"): its value is after the last =
         // working lines: a label ("P:"), x for times ("4 x 12"), mixed numbers ("6 8/20"), inequalities ("12n ≤ 126") and lists ("36, 72, 108")
-        const vals = []; lines.forEach(l => l.replace(/(?<![\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, a, b) => a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(?<![\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
-        const has = x => vals.some(y => near(y, x, q.tol));
+        const vals = []; lines.forEach(l => l.replace(/(?<![\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, a, b) => a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(?<![\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
+        const has = x => vals.some(y => near(y, x, q.mtol != null ? q.mtol : q.tol));   // mtol: method values may need a tighter tolerance than the answer (MARKER-007)
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
         const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;
         out.work = { method: bm, frac: best, lines: lines.length };

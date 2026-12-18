@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="482" viewBox="0 0 740 482" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="482" fill="#fff"/>
+<rect x="10.0" y="10.0" width="720.0" height="462.0" rx="0" fill="#E3EEF9" stroke="none" stroke-width="0"/>
+<path d="M 52.3 155.7 L 75.8 136.9 L 118.1 144.0 L 132.2 153.3 L 169.8 169.8 L 179.2 193.3 L 207.4 205.1 L 249.7 216.8 L 249.7 235.6 L 230.9 263.8 L 226.2 296.7 L 188.6 315.5 L 165.1 353.1 L 141.6 371.9 L 122.8 381.3 L 108.7 404.8 L 94.6 428.3 L 89.9 451.8 L 71.1 442.4 L 61.7 414.2 L 71.1 381.3 L 75.8 334.3 L 85.2 277.9 L 57.0 259.1 L 33.5 216.8 L 38.2 193.3 L 42.9 179.2 Z" fill="#F4F1EA" stroke="#222222" stroke-width="2"/>
+<path d="M 334.3 122.8 L 334.3 94.6 L 353.1 66.4 L 367.2 52.3 L 386.0 26.4 L 461.2 19.4 L 465.9 38.2 L 508.2 47.6 L 564.6 47.6 L 574.0 61.7 L 592.8 99.3 L 616.3 136.9 L 653.9 136.9 L 653.9 146.3 L 625.7 183.9 L 602.2 207.4 L 602.2 240.3 L 578.7 287.3 L 569.3 320.2 L 545.8 348.4 L 508.2 357.8 L 498.8 343.7 L 484.7 320.2 L 470.6 273.2 L 475.3 240.3 L 456.5 198.0 L 456.5 174.5 L 437.7 172.2 L 400.1 169.8 L 376.6 172.2 L 357.8 160.4 L 343.7 141.6 Z" fill="#F4F1EA" stroke="#222222" stroke-width="2"/>
+<ellipse cx="198.0" cy="209.8" rx="16.0" ry="9.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2" transform="rotate(10 198.0 209.8)"/>
+<ellipse cx="395.4" cy="155.7" rx="22.0" ry="10.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2" transform="rotate(-5 395.4 155.7)"/>
+<ellipse cx="233.2" cy="230.9" rx="22.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="2" transform="rotate(70 233.2 230.9)"/>
+<ellipse cx="465.9" cy="169.8" rx="24.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="2" transform="rotate(60 465.9 169.8)"/>
+<ellipse cx="212.1" cy="282.6" rx="26.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="2" transform="rotate(60 212.1 282.6)"/>
+<ellipse cx="480.0" cy="230.9" rx="26.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="2" transform="rotate(75 480.0 230.9)"/>
+<ellipse cx="169.8" cy="315.5" rx="20.0" ry="13.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<circle cx="178.8" cy="315.5" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="172.6" cy="321.1" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="162.5" cy="318.9" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="162.5" cy="312.1" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="172.6" cy="309.9" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="487.1" cy="289.7" rx="12.0" ry="9.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<circle cx="492.4" cy="289.7" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="488.7" cy="293.5" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="482.7" cy="292.0" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="482.7" cy="287.3" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="488.7" cy="285.8" r="1.8" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="122.8" y="249.7" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">SOUTH</text>
+<text x="122.8" y="267.7" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">AMERICA</text>
+<text x="517.6" y="122.8" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">AFRICA</text>
+<text x="310.8" y="277.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" font-style="italic">Atlantic</text>
+<text x="310.8" y="295.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" font-style="italic">Ocean</text>
+<rect x="418.0" y="356.0" width="300.0" height="96.0" rx="6" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<ellipse cx="440.0" cy="380.0" rx="12.0" ry="7.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="460.0" y="385.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">rocks 2000 million years old</text>
+<ellipse cx="440.0" cy="404.0" rx="12.0" ry="5.0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<text x="460.0" y="409.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">mountain belt rocks 550 million years old</text>
+<ellipse cx="440.0" cy="428.0" rx="12.0" ry="7.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="460.0" y="433.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">lava rocks 130 million years old</text>
+</svg>

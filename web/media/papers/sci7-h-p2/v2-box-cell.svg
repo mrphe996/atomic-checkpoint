@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="320" fill="#fff"/>
+<rect x="30.0" y="50.0" width="380.0" height="210.0" rx="4" fill="#F8FBFF" stroke="#222222" stroke-width="3"/>
+<rect x="38.0" y="58.0" width="364.0" height="194.0" rx="10" fill="#F3F7EF" stroke="#7A9A5A" stroke-width="1.5" stroke-dasharray="5 4"/>
+<ellipse cx="240.0" cy="160.0" rx="110.0" ry="65.0" fill="#DCEBFA" stroke="#0149AF" stroke-width="2"/>
+<circle cx="95.0" cy="110.0" r="9.0" fill="#B07A4A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="85.0" cy="210.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="130.0" cy="232.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="195.0" cy="240.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="305.0" cy="240.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="370.0" cy="215.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="375.0" cy="105.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="330.0" cy="78.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="140.0" cy="78.0" rx="14.0" ry="7.0" fill="#7BB662" stroke="#287C34" stroke-width="1.2"/>
+<line x1="410.0" y1="150.0" x2="432.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="432.0" cy="150.0" r="11.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="432.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">1</text>
+<text x="450.0" y="70.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">1  box: cell wall</text>
+<line x1="402.0" y1="200.0" x2="432.0" y2="200.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="432.0" cy="200.0" r="11.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="432.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">2</text>
+<text x="450.0" y="104.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">2  thin plastic bag lining the box: cell membrane</text>
+<circle cx="70.0" cy="170.0" r="11.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="70.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">3</text>
+<text x="450.0" y="138.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">3  clear jelly: cytoplasm</text>
+<circle cx="240.0" cy="160.0" r="11.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="240.0" y="165.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">4</text>
+<text x="450.0" y="172.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">4  large water balloon: vacuole</text>
+<line x1="95.0" y1="110.0" x2="95.0" y2="82.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="95.0" cy="82.0" r="11.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="95.0" y="87.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">5</text>
+<text x="450.0" y="206.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">5  one bead, 1 cm across: nucleus</text>
+<line x1="375.0" y1="105.0" x2="375.0" y2="135.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="375.0" cy="135.0" r="11.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="375.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">6</text>
+<text x="450.0" y="240.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">6  green beads, each 1.5 cm long: chloroplasts</text>
+<line x1="30.0" y1="280.0" x2="410.0" y2="280.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="30.0" y1="274.0" x2="30.0" y2="286.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="410.0" y1="274.0" x2="410.0" y2="286.0" stroke="#222222" stroke-width="1.5"/>
+<text x="220.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">30 cm</text>
+</svg>

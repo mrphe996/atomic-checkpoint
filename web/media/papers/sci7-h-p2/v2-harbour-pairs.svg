@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="360" fill="#fff"/>
+<rect x="0.0" y="170.0" width="760.0" height="50.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="0.0" y1="170.0" x2="760.0" y2="170.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 60.0 145 L 240.0 145 L 222.0 190 L 74.0 190 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="105.0" y="117.0" width="90.0" height="28.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<rect x="127.5" y="97.0" width="22.5" height="20.0" rx="0" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<path d="M 310.0 140 L 510.0 140 L 492.0 190 L 324.0 190 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="360.0" y="112.0" width="100.0" height="28.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<rect x="385.0" y="92.0" width="25.0" height="20.0" rx="0" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<path d="M 630 172 L 690 172 L 682 186 L 638 186 Z" fill="#E9D3B5" stroke="#222222" stroke-width="2"/>
+<text x="150.0" y="235.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">ship B</text>
+<text x="150.0" y="254.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">40 000 tonnes</text>
+<text x="410.0" y="235.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">ship A</text>
+<text x="410.0" y="254.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">50 000 tonnes</text>
+<text x="660.0" y="235.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">rowing boat</text>
+<text x="660.0" y="254.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.2 tonnes</text>
+<line x1="270.0" y1="110.0" x2="240.0" y2="110.0" stroke="#222222" stroke-width="1.5"/><path d="M 247.2 106.5 L 240.0 110.0 L 247.2 113.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="280.0" y1="110.0" x2="310.0" y2="110.0" stroke="#222222" stroke-width="1.5"/><path d="M 302.8 113.5 L 310.0 110.0 L 302.8 106.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="270.0" y1="110.0" x2="280.0" y2="110.0" stroke="#222222" stroke-width="1.5"/>
+<text x="275.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100 m</text>
+<line x1="540.0" y1="110.0" x2="510.0" y2="110.0" stroke="#222222" stroke-width="1.5"/><path d="M 517.2 106.5 L 510.0 110.0 L 517.2 113.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="600.0" y1="110.0" x2="630.0" y2="110.0" stroke="#222222" stroke-width="1.5"/><path d="M 622.8 113.5 L 630.0 110.0 L 622.8 106.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="540.0" y1="110.0" x2="600.0" y2="110.0" stroke="#222222" stroke-width="1.5"/>
+<text x="570.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100 m</text>
+<path d="M 0 330 Q 380 270 760 330 L 760 360 L 0 360 Z" fill="#E9F2DF" stroke="#6E8B4E" stroke-width="2"/>
+<text x="380.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the Earth (not to scale)</text>
+</svg>

@@ -175,4 +175,11 @@ t('working reads a space as a thousands separator, not a mixed number', () => {
   assert.equal(G.grade(q, { w: ['450 × 240 = 108 000 m²', '= 10.8 ha'], v: '34' }).work.frac, 1);
   assert.equal(G.grade({ ...q, methods: [[6.4]] }, { w: ['6 8/20 = 6.4'], v: '1' }).work.frac, 1);
 });
+t('working: cm2 / m3 / litres, a currency before the number, and mtol for method values', () => {
+  const q = { type: 'steps', answer: 116, tol: 0.5, pts: 2, methods: [[48, 0.5]] };
+  assert.equal(G.grade(q, { w: ['area 48 cm2', '0.5 litres'], v: 'Q116' }).frac, 1);
+  assert.equal(G.grade({ ...q, answer: 99 }, { w: ['48m2', '= 0.5 l'], v: 'Q116' }).work.frac, 1);
+  const t = { type: 'steps', answer: 44, tol: 0.5, mtol: 0.001, pts: 3, methods: [[0.477]] };
+  assert.equal(G.grade(t, { w: ['0.5'], v: '40' }).work.frac, 0); assert.equal(G.grade(t, { w: ['0.477'], v: '40' }).work.frac, 1);
+});
 console.log(`${n} passed`);

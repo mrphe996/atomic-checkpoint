@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="280" viewBox="0 0 680 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="280" fill="#fff"/>
+<line x1="335.0" y1="42.0" x2="335.0" y2="78.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="345.0" y1="51.0" x2="345.0" y2="69.0" stroke="#222222" stroke-width="5"/>
+<line x1="120.0" y1="60.0" x2="335.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<line x1="345.0" y1="60.0" x2="560.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">cell</text>
+<circle cx="120.0" cy="135.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="109.0" y1="124.0" x2="131.0" y2="146.0" stroke="#222222" stroke-width="2"/>
+<line x1="109.0" y1="146.0" x2="131.0" y2="124.0" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="60.0" x2="120.0" y2="120.0" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="150.0" x2="120.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<text x="94.0" y="140.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">lamp</text>
+<line x1="120.0" y1="210.0" x2="270.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<line x1="560.0" y1="60.0" x2="560.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<line x1="560.0" y1="210.0" x2="410.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<path d="M 270 204 L 304 200 L 304 220 L 270 216 Z" fill="#DDDDDD" stroke="#222222" stroke-width="1.8"/>
+<line x1="304.0" y1="200.0" x2="314.0" y2="206.0" stroke="#222222" stroke-width="2"/>
+<line x1="304.0" y1="220.0" x2="314.0" y2="214.0" stroke="#222222" stroke-width="2"/>
+<path d="M 410 204 L 376 200 L 376 220 L 410 216 Z" fill="#DDDDDD" stroke="#222222" stroke-width="1.8"/>
+<line x1="376.0" y1="200.0" x2="366.0" y2="206.0" stroke="#222222" stroke-width="2"/>
+<line x1="376.0" y1="220.0" x2="366.0" y2="214.0" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="214.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">gap</text>
+<text x="340.0" y="254.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the item is clipped in here</text>
+<text x="250.0" y="240.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">crocodile clip</text>
+<text x="430.0" y="240.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">crocodile clip</text>
+</svg>

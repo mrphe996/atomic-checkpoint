@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="262" viewBox="0 0 740 262" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="262" fill="#fff"/>
+<rect x="28.0" y="20.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="47.0" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">H</text>
+<text x="47.0" y="60.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">10</text>
+<rect x="674.0" y="20.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="693.0" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">He</text>
+<rect x="28.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="47.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Li</text>
+<rect x="66.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="85.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Be</text>
+<rect x="484.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="503.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">B</text>
+<rect x="522.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="541.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">C</text>
+<text x="541.0" y="108.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">18</text>
+<rect x="560.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="579.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">N</text>
+<text x="579.0" y="108.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">3</text>
+<rect x="598.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="617.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">O</text>
+<text x="617.0" y="108.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">65</text>
+<rect x="636.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="655.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">F</text>
+<rect x="674.0" y="68.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="693.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ne</text>
+<rect x="28.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="47.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Na</text>
+<text x="47.0" y="156.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">0.2</text>
+<rect x="66.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="85.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Mg</text>
+<text x="85.0" y="156.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">0.1</text>
+<rect x="484.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="503.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Al</text>
+<rect x="522.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="541.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Si</text>
+<rect x="560.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="579.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">P</text>
+<text x="579.0" y="156.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">1.0</text>
+<rect x="598.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="617.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">S</text>
+<text x="617.0" y="156.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">0.3</text>
+<rect x="636.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="655.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Cl</text>
+<text x="655.0" y="156.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">0.2</text>
+<rect x="674.0" y="116.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="693.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ar</text>
+<rect x="28.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="47.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">K</text>
+<text x="47.0" y="204.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">0.4</text>
+<rect x="66.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="85.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ca</text>
+<text x="85.0" y="204.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="12" font-weight="600">1.5</text>
+<rect x="104.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="123.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Sc</text>
+<rect x="142.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="161.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ti</text>
+<rect x="180.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="199.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">V</text>
+<rect x="218.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="237.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Cr</text>
+<rect x="256.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="275.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Mn</text>
+<rect x="294.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="313.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Fe</text>
+<rect x="332.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="351.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Co</text>
+<rect x="370.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="389.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ni</text>
+<rect x="408.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="427.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Cu</text>
+<rect x="446.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="465.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Zn</text>
+<rect x="484.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="503.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ga</text>
+<rect x="522.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="541.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ge</text>
+<rect x="560.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="579.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">As</text>
+<rect x="598.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="617.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Se</text>
+<rect x="636.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="655.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Br</text>
+<rect x="674.0" y="164.0" width="38.0" height="48.0" rx="0" fill="#fff" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="693.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Kr</text>
+<path d="M 484.0 68.0 L 484.0 116.0 L 522.0 116.0 L 522.0 164.0 L 560.0 164.0 L 560.0 212.0" fill="none" stroke="#DD0035" stroke-width="5"/>
+<rect x="28.0" y="230.0" width="16.0" height="16.0" rx="0" fill="#D9EED9" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="52.0" y="243.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">number = percentage of the mass of a human body</text>
+</svg>
