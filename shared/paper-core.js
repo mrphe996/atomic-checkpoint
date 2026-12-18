@@ -82,6 +82,7 @@
   /* marks, by question, and the mark scheme to show afterwards */
   function mark(P, answers) {
     const r = G.scoreTest(P.items, answers || {});
+    Object.values(r.per).forEach(x => { if (x.pts != null && !x.voided) x.pts = Math.floor(x.pts + 1e-6); });   // a paper gives whole marks per part, like a printed mark scheme
     const score = Math.round(Object.values(r.per).reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100;
     const byQ = {}; P.items.forEach(q => { const b = (byQ[q.qn] = byQ[q.qn] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });

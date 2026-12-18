@@ -86,7 +86,9 @@ t('placed answers (table, graph, order, steps, expr): keys stay on the server, p
   const full = { [id('1a')]: { 0: { 1: '-1' }, 1: { 1: '1' }, 2: { 1: '3' } }, [id('1b')]: { pts: [[0, -1], [1, 1], [2, 3]] }, [id('2a')]: ['−0.5', '−1/3', '0.2', '3/4'], [id('2b')]: { w: ['3x = 15', 'x = 5'], v: '5' }, [id('2c')]: '2x+6' };
   assert.equal(PC.mark(P, full).score, P.max);
   const part = PC.mark(P, { [id('2b')]: { w: ['3x = 15'], v: '4' }, [id('2c')]: '2(x+3)' });
-  assert.equal(part.per[id('2b')].pts, 0.75); assert.equal(part.per[id('2c')].pts, 0); assert.equal(part.scheme[id('2b')].answer, '5');
+  assert.equal(part.per[id('2b')].pts, 0);   // whole marks: half a method is no mark
+  assert.equal(PC.mark(P, { [id('2b')]: { w: ['3x = 15', 'x = 5'], v: '4' } }).per[id('2b')].pts, 1);   // full method, wrong answer: M1
+  assert.equal(PC.mark(P, { [id('2b')]: { w: ['3x = 15'], v: '5 cm²' } }).per[id('2b')].pts, 3);   // a unit after the answer is fine assert.equal(part.per[id('2c')].pts, 0); assert.equal(part.scheme[id('2b')].answer, '5');
   const one = s => 'paper: t-p2\n=== 1\n--- a [1] ' + s;
   assert.throws(() => PC.parse(one('order\nx\nspec: {"foo":1}')), /spec needs "items"/);
   assert.throws(() => PC.parse(one('order\nx\nspec: {bad')), /spec:/);
