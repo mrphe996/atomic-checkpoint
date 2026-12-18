@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="360" fill="#fff"/>
+<rect x="240.0" y="174.0" width="120.0" height="32.0" rx="10" fill="#E6E6E6" stroke="#222222" stroke-width="2.5"/>
+<line x1="240.0" y1="182.0" x2="200.0" y2="164.0" stroke="#222222" stroke-width="3"/>
+<ellipse cx="200.0" cy="160.0" rx="36.0" ry="6.0" fill="#fff" stroke="#222222" stroke-width="2" transform="rotate(0 200.0 160.0)"/>
+<line x1="360.0" y1="182.0" x2="400.0" y2="164.0" stroke="#222222" stroke-width="3"/>
+<ellipse cx="400.0" cy="160.0" rx="36.0" ry="6.0" fill="#fff" stroke="#222222" stroke-width="2" transform="rotate(0 400.0 160.0)"/>
+<rect x="278.0" y="206.0" width="44.0" height="22.0" rx="3" fill="#FBE6D9" stroke="#F08A4B" stroke-width="2"/>
+<line x1="300.0" y1="172.0" x2="300.0" y2="72.0" stroke="#0149AF" stroke-width="4"/>
+<polygon points="300.0,60.0 294.0,72.0 306.0,72.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="314.0" y="80.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="15" font-weight="600">lift 45 N</text>
+<line x1="300.0" y1="230.0" x2="300.0" y2="330.0" stroke="#0149AF" stroke-width="4"/>
+<polygon points="300.0,342.0 306.0,330.0 294.0,330.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="314.0" y="330.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="15" font-weight="600">weight 45 N</text>
+<line x1="362.0" y1="190.0" x2="448.0" y2="190.0" stroke="#0149AF" stroke-width="4"/>
+<polygon points="460.0,190.0 448.0,184.0 448.0,196.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="412.0" y="220.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="600">thrust 12 N</text>
+<line x1="520.0" y1="60.0" x2="590.0" y2="60.0" stroke="#8A8A8A" stroke-width="2"/>
+<polygon points="600.0,60.0 590.0,55.0 590.0,65.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<text x="560.0" y="45.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">direction of motion</text>
+</svg>
