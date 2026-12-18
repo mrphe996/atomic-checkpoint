@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="412" viewBox="0 0 680 412" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="412" fill="#fff"/>
+<rect x="60.0" y="250.0" width="560.0" height="130.0" rx="6" fill="#DCEBFA" stroke="#0149AF" stroke-width="2.5"/>
+<path d="M 175 362 L 175 232 Q 175 202 204 194 L 204 166 L 236 166 L 236 194 Q 265 202 265 232 L 265 362 Z" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<rect x="178.0" y="267.0" width="84.0" height="92.0" rx="0" fill="#F3E7C9" stroke="none" stroke-width="0"/>
+<line x1="178.0" y1="267.0" x2="262.0" y2="267.0" stroke="#F08A4B" stroke-width="2"/>
+<ellipse cx="220.0" cy="100.0" rx="54.0" ry="64.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.5"/>
+<path d="M 204 166 L 198 156 Q 220 148 242 156 L 236 166 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<path d="M 415 362 L 415 232 Q 415 202 444 194 L 444 166 L 476 166 L 476 194 Q 505 202 505 232 L 505 362 Z" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<rect x="418.0" y="267.0" width="84.0" height="92.0" rx="0" fill="#F3E7C9" stroke="none" stroke-width="0"/>
+<line x1="418.0" y1="267.0" x2="502.0" y2="267.0" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 443 166 L 443 150 Q 456 136 462 148 Q 470 130 477 150 L 477 166 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="220.0" y="398.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<text x="460.0" y="398.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<text x="340.0" y="400.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="600">water bath at 35 °C</text>
+</svg>

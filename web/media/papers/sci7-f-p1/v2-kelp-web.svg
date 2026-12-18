@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="400" fill="#fff"/>
+<rect x="312.5" y="21.0" width="135.0" height="48.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="380.0" y="51.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">sea otter</text>
+<rect x="82.5" y="126.0" width="135.0" height="48.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="150.0" y="156.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">crab</text>
+<rect x="547.5" y="126.0" width="135.0" height="48.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="615.0" y="156.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">sea star</text>
+<rect x="172.5" y="231.0" width="135.0" height="48.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="240.0" y="261.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">sea urchin</text>
+<rect x="452.5" y="231.0" width="135.0" height="48.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="520.0" y="261.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">abalone</text>
+<rect x="312.5" y="331.0" width="135.0" height="48.0" rx="12" fill="#F3F7EF" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="380.0" y="361.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">kelp</text>
+<line x1="346.4" y1="331.0" x2="273.6" y2="279.0" stroke="#222222" stroke-width="2"/><path d="M 284.4 280.9 L 273.6 279.0 L 278.9 288.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="413.6" y1="331.0" x2="486.4" y2="279.0" stroke="#222222" stroke-width="2"/><path d="M 481.1 288.7 L 486.4 279.0 L 475.6 280.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="219.4" y1="231.0" x2="170.6" y2="174.0" stroke="#222222" stroke-width="2"/><path d="M 180.7 178.4 L 170.6 174.0 L 173.4 184.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="307.5" y1="236.1" x2="547.5" y2="168.9" stroke="#222222" stroke-width="2"/><path d="M 539.2 176.2 L 547.5 168.9 L 536.7 167.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="256.0" y1="231.0" x2="364.0" y2="69.0" stroke="#222222" stroke-width="2"/><path d="M 362.5 79.9 L 364.0 69.0 L 354.5 74.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="541.7" y1="231.0" x2="593.3" y2="174.0" stroke="#222222" stroke-width="2"/><path d="M 590.2 184.6 L 593.3 174.0 L 583.1 178.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="504.0" y1="231.0" x2="396.0" y2="69.0" stroke="#222222" stroke-width="2"/><path d="M 405.5 74.6 L 396.0 69.0 L 397.5 79.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="202.6" y1="126.0" x2="327.4" y2="69.0" stroke="#222222" stroke-width="2"/><path d="M 320.4 77.5 L 327.4 69.0 L 316.4 68.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>
