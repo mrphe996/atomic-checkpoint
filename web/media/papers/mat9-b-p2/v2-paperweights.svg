@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 680 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="320" fill="#fff"/>
+<path d="M 148.8 109.6 L 218.8 109.6 L 218.8 179.6 L 148.8 179.6 Z" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="40.0" y1="180.0" x2="148.8" y2="109.6" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="110.0" y1="180.0" x2="218.8" y2="109.6" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="110.0" y1="250.0" x2="218.8" y2="179.6" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="40.0" y1="250.0" x2="148.8" y2="179.6" stroke="#0149AF" stroke-width="1.8"/>
+<path d="M 40.0 180.0 L 110.0 180.0 L 110.0 250.0 L 40.0 250.0 Z" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.2"/>
+<path d="M 418.4 147.8 L 398.4 182.4 L 358.4 182.4 L 338.4 147.8 L 358.4 113.2 L 398.4 113.2 Z" fill="#D9EED9" stroke="#287C34" stroke-width="1.8"/>
+<line x1="330.0" y1="205.0" x2="418.4" y2="147.8" stroke="#287C34" stroke-width="1.8"/>
+<line x1="310.0" y1="239.6" x2="398.4" y2="182.4" stroke="#287C34" stroke-width="1.8"/>
+<line x1="270.0" y1="239.6" x2="358.4" y2="182.4" stroke="#287C34" stroke-width="1.8"/>
+<line x1="250.0" y1="205.0" x2="338.4" y2="147.8" stroke="#287C34" stroke-width="1.8"/>
+<line x1="270.0" y1="170.4" x2="358.4" y2="113.2" stroke="#287C34" stroke-width="1.8"/>
+<line x1="310.0" y1="170.4" x2="398.4" y2="113.2" stroke="#287C34" stroke-width="1.8"/>
+<path d="M 330.0 205.0 L 310.0 239.6 L 270.0 239.6 L 250.0 205.0 L 270.0 170.4 L 310.0 170.4 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2.2"/>
+<path d="M 470.0 250.0 L 590.0 250.0 L 630.0 215.0 L 510.0 215.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.8"/>
+<line x1="470.0" y1="250.0" x2="550.0" y2="95.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="590.0" y1="250.0" x2="550.0" y2="95.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="630.0" y1="215.0" x2="550.0" y2="95.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="510.0" y1="215.0" x2="550.0" y2="95.0" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 470.0 250.0 L 590.0 250.0 L 550.0 95.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 590.0 250.0 L 630.0 215.0 L 550.0 95.0 Z" fill="#F9D2B8" stroke="#F08A4B" stroke-width="2.2"/>
+<text x="120.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<text x="330.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<text x="550.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">R</text>
+</svg>

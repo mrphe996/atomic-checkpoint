@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="420" fill="#fff"/>
+<circle cx="230.0" cy="200.0" r="160.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<circle cx="230.0" cy="200.0" r="142.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="230.0" y="206.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="17" font-weight="700">pool</text>
+<line x1="353.0" y1="271.0" x2="368.6" y2="280.0" stroke="#222222" stroke-width="2"/>
+<line x1="368.6" y1="280.0" x2="428.6" y2="302.0" stroke="#8A8A8A" stroke-width="1"/>
+<text x="432.6" y="308.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">20 cm</text>
+<text x="420.0" y="70.0" fill="#F08A4B" stroke="none" text-anchor="start" font-size="15" font-weight="700">cover: area 9.62 m²</text>
+<line x1="416.0" y1="66.0" x2="345.2" y2="89.6" stroke="#8A8A8A" stroke-width="1"/>
+<text x="230.0" y="390.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400" font-style="italic">Not drawn to scale</text>
+</svg>

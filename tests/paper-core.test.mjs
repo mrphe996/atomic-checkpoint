@@ -192,4 +192,8 @@ t('explain points ignore a full stop after a number', () => {
   const q = { type: 'explain', brief: 1, need: 1, rubric: [{ pt: 'value', kw: ['\\b36(?![\\d.])'] }] };
   assert.ok(G.grade(q, 'The total is 36.').ok); assert.ok(!G.grade(q, 'The total is 36.5').ok);
 });
+t('working lines read π', () => {
+  const q = { type: 'steps', answer: 99, tol: 0.05, pts: 2, methods: [[9.74]] };
+  assert.equal(G.grade(q, { w: ['2 × π × 1.55'], v: '1' }).work.frac, 1); assert.equal(G.grade(q, { w: ['3.1π'], v: '1' }).work.frac, 1);
+});
 console.log(`${n} passed`);
