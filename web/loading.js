@@ -63,7 +63,25 @@
     btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); const was = btn.disabled; btn.disabled = true;
     return Promise.resolve(p).finally(() => { btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); btn.disabled = was; });
   }
+  // words under the splash logo: only for waits a person notices, then a new line every 1.8 s
+  const SAY = {
+    en: ['Getting your lessons ready…', 'Finding where you left off…', "Choosing today's practice…"],
+    vi: ['Đang chuẩn bị bài học…', 'Đang tìm chỗ bạn học dở…', 'Đang chọn bài luyện hôm nay…'],
+  };
+  let sayT = null;
+  (function splashWords() {
+    const p = doc.querySelector('#splash .sp-say'); if (!p) return;
+    let lang = 'en'; try { if (localStorage.getItem('camday.lang') === 'vi') lang = 'vi'; } catch (e) { }
+    const lines = SAY[lang]; let i = 0;
+    const show = () => { p.textContent = lines[i++ % lines.length]; p.classList.add('on'); };
+    sayT = setTimeout(function next() {
+      if (!p.classList.contains('on')) show();
+      else { p.classList.remove('on'); setTimeout(show, 350); }
+      sayT = setTimeout(next, 1800);
+    }, 700);
+  })();
   function hideSplash() {
+    clearTimeout(sayT);
     const s = doc.getElementById('splash'); if (!s) return;
     s.classList.add('out'); setTimeout(() => s.remove(), 450);
   }
