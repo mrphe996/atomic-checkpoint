@@ -99,4 +99,12 @@ t('numbers with thousands commas and units with a plain 2 or 3', () => {
   for (const [s, v] of [['16,000', 16000], ['1,25', 1.25], ['12,345.6', 12345.6], ['1,250', 1250], ['-3,000', -3000], ['0,5', 0.5]]) assert.equal(G.parseNum(s), v, s);
   assert.ok(G.grade({ type: 'table', rows: [['x', { ans: 16000 }], ['y', { ans: 46 }]] }, { 0: { 1: '16,000 N/m2' }, 1: { 1: '46 cm3' } }).ok);
 });
+t('learner typing: minus signs, leaves with commas, labels and x in working', () => {
+  assert.ok(!G.typedOk('−5', ['5'])); assert.ok(G.typedOk('−5', ['-5']));   // the sign counts
+  const tab = { type: 'table', rows: [['3', { ans: '3 3 6' }]] };
+  for (const r of ['3, 3, 6', '336', '3 3 6']) assert.ok(G.grade(tab, { 0: { 1: r } }).ok, r);
+  assert.ok(!G.grade(tab, { 0: { 1: '3 6 3' } }).ok);
+  const s = { type: 'steps', pts: 3, answer: 48, tol: 0.01, methods: [[48, 96]] };
+  assert.equal(G.grade(s, { w: ['P: 4 x 12 = 48', '48 × 2 = 96'], v: '50' }).frac, 2 / 3);
+});
 console.log(`${n} passed`);

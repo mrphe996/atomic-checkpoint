@@ -52,7 +52,7 @@
 
   /* typed answers: case, spaces, punctuation and a leading "the/a/an" are ignored; a small spelling slip is accepted
      (1 letter in words of 5+ letters, 2 in words of 9+). Accepted answers starting and ending with "/" are regular expressions. */
-  const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
+  const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/[−–]/g, '-').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
     .replace(/[^a-z0-9+\-./'%° ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '').replace(/[.]+$/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
   function lev(a, b) { // edit distance; swapping two neighbouring letters counts as one slip
     if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return m || n; const d = Array.from({ length: m + 1 }, (_, i) => [i]);
@@ -161,7 +161,8 @@
       case 'table': {
         let good = 0, tot = 0;
         q.rows.forEach((row, ri) => row.forEach((c, ci) => { if (c && typeof c === 'object') { tot++; const raw = (r[ri] || {})[ci];
-          if (typeof c.ans === 'string') { const w = x => String(x || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/[.!]$/, ''); if (w(raw) === w(c.ans)) good++; }   // "a habitat." = "habitat"
+          if (typeof c.ans === 'string') { const w = x => String(x || '').trim().toLowerCase().replace(/[,;]/g, ' ').replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/[.!]$/, ''), d = x => w(x).replace(/ /g, '');
+            if (w(raw) === w(c.ans) || (/^[\d ]+$/.test(w(c.ans)) && d(raw) === d(c.ans))) good++; }   // "a habitat." = "habitat"; stem-and-leaf leaves "3, 3, 6" = "3 3 6" = "336"
           else { const v = parseNum(String(raw == null ? '' : raw).replace(/\s*(°\s*c|[a-zµ°%$£€][a-zµ²³\/ ]*[23]?)$/i, '')); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
         if (!out.ok) out.fb.push(q.hint || 'Find the pattern between the columns in the complete rows, then apply it to the blank cells.'); break;
@@ -193,7 +194,8 @@
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
         const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).replace(/[°%]|\s*[a-z]+[²³]?(\s*(\/|per)\s*[a-z]+[²³]?)?\s*$/gi, ''));
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
-        const vals = []; lines.forEach(l => l.split('=').forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
+        // working lines: a label ("P:") and x for times ("4 x 12") are allowed
+        const vals = []; lines.forEach(l => l.replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').split('=').forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
         const has = x => vals.some(y => near(y, x, q.tol));
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
         const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;
