@@ -145,5 +145,6 @@ t('number words past twenty, "about 12", and yes/no cells with a reason', () => 
   const m = (q, w, v) => G.grade({ type: 'steps', pts: 2, ...q }, { w, v }).frac;
   assert.equal(m({ answer: 80, tol: 1, methods: [[160]] }, ['160 / 2'], 'about 80 °C'), 1);
   assert.equal(m({ answer: 45, methods: [[90]] }, ['90 / 2'], 'forty five'), 1);
+  assert.equal(G.grade({ type: 'table', rows: [['p', { ans: 6000 }]] }, [{ 1: '6000 N/m^2' }]).frac, 1);
 });
 console.log(`${n} passed`);

@@ -171,7 +171,7 @@
         q.rows.forEach((row, ri) => row.forEach((c, ci) => { if (c && typeof c === 'object') { tot++; const raw = (r[ri] || {})[ci];
           if (typeof c.ans === 'string') { const w = x => String(x || '').trim().toLowerCase().replace(/[,;]/g, ' ').replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/[.!]$/, ''), d = x => w(x).replace(/ /g, '');
             if (w(raw) === w(c.ans) || (/^(yes|no)$/i.test(c.ans) && w(raw).split(' ')[0] === w(c.ans) && !/\b(yes|no)\b/.test(w(raw).split(' ').slice(1).join(' '))) || (/^[\d ./-]+$/.test(w(c.ans)) && d(raw) === d(c.ans)) || (!/\d/.test(c.ans) && typedOk(w(raw), [c.ans], q.strict))) good++; }   // "a habitat." = "habitat"; stem-and-leaf leaves "3, 3, 6" = "3 3 6" = "336"
-          else { const v = wordNum(String(raw == null ? '' : raw)) >= 0 ? parseNum(raw) : parseNum(String(raw == null ? '' : raw).replace(/\s*(°\s*c|[a-zµ°%$£€][a-zµ²³\/ ]*[23]?)$/i, '')); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
+          else { const v = wordNum(String(raw == null ? '' : raw)) >= 0 ? parseNum(raw) : parseNum(String(raw == null ? '' : raw).replace(/\s*(°\s*c|[a-zµ°%$£€][a-zµ²³\/ ^]*[23]?)$/i, '')); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
         if (!out.ok) out.fb.push(q.hint || 'Find the pattern between the columns in the complete rows, then apply it to the blank cells.'); break;
       }
