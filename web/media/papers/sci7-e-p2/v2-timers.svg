@@ -95,6 +95,5 @@
 <path d="M 510 210 Q 510 195 540 182" fill="none" stroke="#222222" stroke-width="1.5"/>
 <path d="M 660 200 Q 660 190 640 182" fill="none" stroke="#222222" stroke-width="1.5"/>
 <text x="590.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Z  computer timer</text>
-<text x="590.0" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">starts when the lamp lights and stops</text>
-<text x="590.0" y="327.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">when the button is pressed</text>
+<text x="590.0" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">joined to the lamp and the button</text>
 </svg>
