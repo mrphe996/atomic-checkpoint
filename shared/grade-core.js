@@ -170,7 +170,7 @@
       case 'graph': {
         const want = new Set((q.plot || q.pts).map(p => p.join(','))), got = new Set((r.pts || []).map(p => p.join(',')));
         let good = 0, extra = 0; got.forEach(k => want.has(k) ? good++ : extra++);
-        const plotFrac = Math.max(0, (good - extra) / want.size);
+        const plotFrac = Math.max(0, (good - Math.max(0, got.size - want.size)) / want.size);   // a wrong point in place of a right one costs that point once; only points beyond the number asked for count against
         let fOk = true; if (q.follow) { const o = q.follow.options[r.f]; fOk = !!(o && o.ok); if (o && !o.ok && o.fb) out.fb.push(o.fb); if (r.f == null) out.fb.push('Please answer the question about the trend shown by your graph.'); }
         out.frac = q.follow ? (plotFrac * 0.5 + (fOk ? 0.5 : 0)) : plotFrac; out.ok = plotFrac === 1 && fOk;
         if (plotFrac < 1) out.fb.push(`Correct points: ${good}/${want.size}${extra ? `, ${extra} extra point(s)` : ''}. For each row of the table: go along the x-axis to the value, then up to the y value.`); break;

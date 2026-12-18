@@ -128,4 +128,10 @@ t('working lines: mixed numbers, inequalities and lists earn method marks', () =
   assert.equal(m({ answer: 1250, methods: [[1250]] }, ['1,250 + 0 = 1,250'], '1250'), 1);
   assert.equal(m({ answer: 41, methods: [[216]] }, ['216 - 175'], '216-175=41'), 1);   // the last line typed into the answer box
 });
+t('graph: one wrong point costs one point; extra points beyond the number asked for count against', () => {
+  const q = { type: 'graph', plot: [[1, 2], [2, 4], [3, 6], [4, 8]] };
+  assert.equal(G.grade(q, { pts: [[1, 2], [2, 4], [3, 6], [4, 9]] }).frac, 0.75);
+  assert.equal(G.grade(q, { pts: [[1, 2], [2, 4], [3, 6], [4, 8], [5, 1]] }).frac, 0.75);
+  assert.ok(G.grade(q, { pts: [[1, 2], [2, 4], [3, 6], [4, 8]] }).ok);
+});
 console.log(`${n} passed`);
