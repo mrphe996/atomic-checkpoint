@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="350" fill="#fff"/>
+<rect x="72.0" y="46.0" width="56.0" height="24.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="40.0" y="70.0" width="120.0" height="230.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="50.0" y="100.0" width="100.0" height="180.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="100.0" y="126.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">ethanol</text>
+<path d="M 100 170 L 142 212 L 100 254 L 58 212 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<path d="M 90 226 C 84 214 92 208 96 194 C 99 204 104 202 105 196 C 112 208 114 216 110 226 C 106 218 102 218 100 226 C 97 220 93 220 90 226 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="87.0" y1="230.0" x2="113.0" y2="230.0" stroke="#222222" stroke-width="2.5"/>
+<text x="100.0" y="334.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">W</text>
+<rect x="252.0" y="46.0" width="56.0" height="24.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="220.0" y="70.0" width="120.0" height="230.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="230.0" y="100.0" width="100.0" height="180.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="280.0" y="126.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">sodium</text>
+<text x="280.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">hydroxide</text>
+<path d="M 280 170 L 322 212 L 280 254 L 238 212 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<path d="M 260 192 L 272 186 L 276 194 L 264 200 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 284 186 L 296 192 L 292 200 L 280 194 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="265.0" cy="207.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="265.0" cy="214.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="293.0" cy="207.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="293.0" cy="214.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 256 222 L 262 222 Q 265 227 268 222 L 276 222 L 276 230 L 256 230 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 282 230 L 282 221 L 286 221 Q 289 226 292 221 L 302 221 L 302 225 L 292 225 L 292 230 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="252.0" y1="234.0" x2="308.0" y2="234.0" stroke="#222222" stroke-width="2.5"/>
+<text x="280.0" y="334.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">X</text>
+<rect x="432.0" y="46.0" width="56.0" height="24.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="400.0" y="70.0" width="120.0" height="230.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="410.0" y="100.0" width="100.0" height="180.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="460.0" y="126.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">lead</text>
+<text x="460.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">nitrate</text>
+<path d="M 460 170 L 502 212 L 460 254 L 418 212 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<line x1="443.0" y1="224.0" x2="477.0" y2="204.0" stroke="#222222" stroke-width="4"/>
+<circle cx="443.0" cy="224.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="477.0" cy="204.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="443.0" y1="204.0" x2="477.0" y2="224.0" stroke="#222222" stroke-width="4"/>
+<circle cx="443.0" cy="204.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="477.0" cy="224.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="460.0" cy="204.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="454.0" y="211.0" width="12.0" height="8.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="455.5" cy="203.0" r="3.2" fill="#fff" stroke="#fff" stroke-width="1"/>
+<circle cx="464.5" cy="203.0" r="3.2" fill="#fff" stroke="#fff" stroke-width="1"/>
+<text x="460.0" y="334.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Y</text>
+<rect x="612.0" y="46.0" width="56.0" height="24.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="580.0" y="70.0" width="120.0" height="230.0" rx="14" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="590.0" y="100.0" width="100.0" height="180.0" rx="4" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<text x="640.0" y="126.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">copper</text>
+<text x="640.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">sulfate</text>
+<path d="M 640 170 L 682 212 L 640 254 L 598 212 Z" fill="#fff" stroke="#DD0035" stroke-width="3.5"/>
+<path d="M 636 192 L 644 192 L 642 218 L 638 218 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="640.0" cy="226.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="640.0" y="334.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Z</text>
+</svg>

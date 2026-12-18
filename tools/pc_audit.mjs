@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // npm run audit -- sci7         structure + keys (check.cjs) and pc_lint for every paper of a prefix, one line each
 // npm run audit -- status       how far each subject/stage is (papers written, reviewed, fixed, imported)
 // Use this before asking an agent to look: it catches what a script can, so QA reads only what needs judgement.
@@ -22,8 +23,10 @@ for (const f of files) {
 }
 // every picture of every checked paper must already be in the visual library (owner rule: save immediately)
 for (const f of files) { const id = path.basename(f, '.paper.txt'), course = (id.startsWith('mat') ? 10 : 0) + Number(id[3]), lib = path.join(ROOT, `web/library/qfigs/stage${course}.json`);
-  const used = fs.existsSync(lib) ? new Set(JSON.parse(fs.readFileSync(lib, 'utf8')).pictures.filter(p => p.fig && p.fig.src).map(p => p.fig.src)) : new Set();
-  const need = [...new Set([...fs.readFileSync(f, 'utf8').matchAll(/^img:\s*([^|\s]+)/gm)].map(m => `/media/papers/${id}/${m[1]}`))].filter(s => !used.has(s));
+  const pics = fs.existsSync(lib) ? JSON.parse(fs.readFileSync(lib, 'utf8')).pictures : [], used = new Set(pics.filter(p => p.fig && p.fig.src).map(p => p.fig.src)), ids = new Set(pics.map(p => p.id));
+  // an identical picture is stored once under the hash id build_qfigs gives it, so a byte-equal copy counts as saved
+  const saved = s => used.has(s) || (fs.existsSync(path.join(ROOT, 'web', s)) && ids.has('qf-' + crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'web', s))).digest('hex').slice(0, 10)));
+  const need = [...new Set([...fs.readFileSync(f, 'utf8').matchAll(/^img:\s*([^|\s]+)/gm)].map(m => `/media/papers/${id}/${m[1]}`))].filter(s => !saved(s));
   if (need.length) console.log(`LIBRARY ${id}: ${need.length} picture(s) not in the library yet (import, then python3 tools/build_qfigs.py ${course})`); }
 const lint = spawnSync('node', [path.join(ROOT, 'tools/pc_lint.mjs'), arg], { encoding: 'utf8' }); process.stdout.write(lint.stdout);
 console.log(`audit ${arg}: ${files.length} papers, ${bad} failing check.cjs${lint.status ? ', pattern bugs found' : ''}`); process.exit(bad || lint.status ? 1 : 0);
