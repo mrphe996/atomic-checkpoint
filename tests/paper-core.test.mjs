@@ -128,6 +128,7 @@ t('working lines: mixed numbers, inequalities and lists earn method marks', () =
   assert.equal(m({ answer: 5, methods: [[12, 20]] }, ['12 and 20'], '4'), 0.5);
   assert.equal(m({ answer: 1250, methods: [[1250]] }, ['1,250 + 0 = 1,250'], '1250'), 1);
   assert.equal(m({ answer: 41, methods: [[216]] }, ['216 - 175'], '216-175=41'), 1);   // the last line typed into the answer box
+  assert.equal(m({ answer: 15, methods: [[30]] }, [], 'fifteen'), 1); assert.equal(G.parseNum('Twelve.'), 12); assert.equal(G.parseNum('twelve apples'), null);
 });
 t('graph: one wrong point costs one point; extra points beyond the number asked for count against', () => {
   const q = { type: 'graph', plot: [[1, 2], [2, 4], [3, 6], [4, 8]] };
