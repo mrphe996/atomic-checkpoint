@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="460" viewBox="0 0 660 460" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="460" fill="#fff"/>
+<rect x="70.0" y="40.0" width="544.0" height="340.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="5"/>
+<rect x="70.0" y="291.6" width="102.0" height="88.4" rx="0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.5"/>
+<text x="121.0" y="341.8" fill="#DD0035" stroke="none" text-anchor="middle" font-size="15" font-weight="600">furnace</text>
+<line x1="314.8" y1="380.0" x2="382.8" y2="380.0" stroke="#FFFFFF" stroke-width="7"/>
+<line x1="314.8" y1="380.0" x2="314.8" y2="312.0" stroke="#222222" stroke-width="2"/>
+<path d="M 314.8 312.0 A 68 68 0 0 1 382.8 380.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="354.8" y="302.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">door</text>
+<line x1="172.0" y1="410.0" x2="314.8" y2="410.0" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="172.0" y1="402.0" x2="172.0" y2="418.0" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="314.8" y1="402.0" x2="314.8" y2="418.0" stroke="#0149AF" stroke-width="1.8"/>
+<text x="243.4" y="434.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">4.2 cm</text>
+<text x="610.0" y="406.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="700">wall W</text>
+<rect x="376.0" y="40.0" width="204.0" height="54.4" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<text x="478.0" y="73.2" fill="#287C34" stroke="none" text-anchor="middle" font-size="14" font-weight="600">workbench</text>
+<text x="342.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">16 cm</text>
+<text x="58.0" y="210.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">10 cm</text>
+<text x="342.0" y="216.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Scale 1 : 50</text>
+</svg>

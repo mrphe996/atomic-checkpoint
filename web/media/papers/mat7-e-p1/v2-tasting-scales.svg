@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="205" viewBox="0 0 720 205" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="205" fill="#fff"/>
+<text x="125.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Scale 1</text>
+<rect x="62.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="81.0" y="78.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="18" font-weight="700">T</text>
+<rect x="106.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="125.0" y="78.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<rect x="150.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="169.0" y="78.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="18" font-weight="700">G</text>
+<line x1="25.0" y1="94.0" x2="225.0" y2="94.0" stroke="#222222" stroke-width="4"/>
+<rect x="117.0" y="94.0" width="16.0" height="22.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<path d="M 35.0 116.0 L 215.0 116.0 L 229.0 186.0 L 21.0 186.0 Z" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="79.0" y="132.0" width="92.0" height="38.0" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="125.0" y="158.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">35 g</text>
+<text x="365.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Scale 2</text>
+<rect x="280.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="299.0" y="78.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="18" font-weight="700">T</text>
+<rect x="324.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="343.0" y="78.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<rect x="368.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="387.0" y="78.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="18" font-weight="700">G</text>
+<rect x="412.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="431.0" y="78.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="18" font-weight="700">G</text>
+<line x1="265.0" y1="94.0" x2="465.0" y2="94.0" stroke="#222222" stroke-width="4"/>
+<rect x="357.0" y="94.0" width="16.0" height="22.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<path d="M 275.0 116.0 L 455.0 116.0 L 469.0 186.0 L 261.0 186.0 Z" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="319.0" y="132.0" width="92.0" height="38.0" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="365.0" y="158.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">44 g</text>
+<text x="605.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Scale 3</text>
+<rect x="542.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="561.0" y="78.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="18" font-weight="700">T</text>
+<rect x="586.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="605.0" y="78.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="18" font-weight="700">T</text>
+<rect x="630.0" y="52.0" width="38.0" height="38.0" rx="8" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="649.0" y="78.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="18" font-weight="700">G</text>
+<line x1="505.0" y1="94.0" x2="705.0" y2="94.0" stroke="#222222" stroke-width="4"/>
+<rect x="597.0" y="94.0" width="16.0" height="22.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<path d="M 515.0 116.0 L 695.0 116.0 L 709.0 186.0 L 501.0 186.0 Z" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="559.0" y="132.0" width="92.0" height="38.0" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="605.0" y="158.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">37 g</text>
+</svg>

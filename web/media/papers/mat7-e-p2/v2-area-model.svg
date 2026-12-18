@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="300" fill="#fff"/>
+<rect x="120.0" y="70.0" width="230.0" height="180.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<rect x="350.0" y="70.0" width="200.0" height="180.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="235.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700" font-style="italic">x</text>
+<text x="450.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">?</text>
+<text x="106.0" y="167.0" fill="#222222" stroke="none" text-anchor="end" font-size="20" font-weight="700">4</text>
+<text x="450.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">28 cm²</text>
+<text x="550.0" y="280.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400" font-style="italic">Not drawn to scale</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="400" fill="#fff"/>
+<path d="M 320 200 L 320.0 40.0 A 160 160 0 0 1 414.0 70.6 Z" fill="#F6B3C3" stroke="#222222" stroke-width="2"/>
+<text x="353.6" y="104.5" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<path d="M 320 200 L 414.0 70.6 A 160 160 0 0 1 472.2 150.6 Z" fill="#B9CCEE" stroke="#222222" stroke-width="2"/>
+<text x="408.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">2</text>
+<path d="M 320 200 L 472.2 150.6 A 160 160 0 0 1 472.2 249.4 Z" fill="#B9CCEE" stroke="#222222" stroke-width="2"/>
+<text x="428.8" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">3</text>
+<path d="M 320 200 L 472.2 249.4 A 160 160 0 0 1 414.0 329.4 Z" fill="#F6B3C3" stroke="#222222" stroke-width="2"/>
+<text x="408.0" y="272.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">4</text>
+<path d="M 320 200 L 414.0 329.4 A 160 160 0 0 1 320.0 360.0 Z" fill="#FBE38A" stroke="#222222" stroke-width="2"/>
+<text x="353.6" y="311.5" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">5</text>
+<path d="M 320 200 L 320.0 360.0 A 160 160 0 0 1 226.0 329.4 Z" fill="#F6B3C3" stroke="#222222" stroke-width="2"/>
+<text x="286.4" y="311.5" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">6</text>
+<path d="M 320 200 L 226.0 329.4 A 160 160 0 0 1 167.8 249.4 Z" fill="#FBE38A" stroke="#222222" stroke-width="2"/>
+<text x="232.0" y="272.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">7</text>
+<path d="M 320 200 L 167.8 249.4 A 160 160 0 0 1 167.8 150.6 Z" fill="#B9CCEE" stroke="#222222" stroke-width="2"/>
+<text x="211.2" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">8</text>
+<path d="M 320 200 L 167.8 150.6 A 160 160 0 0 1 226.0 70.6 Z" fill="#F6B3C3" stroke="#222222" stroke-width="2"/>
+<text x="232.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">9</text>
+<path d="M 320 200 L 226.0 70.6 A 160 160 0 0 1 320.0 40.0 Z" fill="#FBE38A" stroke="#222222" stroke-width="2"/>
+<text x="286.4" y="104.5" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">10</text>
+<circle cx="320.0" cy="200.0" r="10.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="320.0" y1="200.0" x2="263.0" y2="159.0" stroke="#222222" stroke-width="5"/><path d="M 278.8 161.8 L 263.0 159.0 L 270.6 173.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="520.0" y="136.0" width="26.0" height="26.0" rx="0" fill="#F6B3C3" stroke="#222222" stroke-width="1.5"/>
+<text x="556.0" y="155.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">red</text>
+<rect x="520.0" y="176.0" width="26.0" height="26.0" rx="0" fill="#B9CCEE" stroke="#222222" stroke-width="1.5"/>
+<text x="556.0" y="195.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">blue</text>
+<rect x="520.0" y="216.0" width="26.0" height="26.0" rx="0" fill="#FBE38A" stroke="#222222" stroke-width="1.5"/>
+<text x="556.0" y="235.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">yellow</text>
+</svg>
