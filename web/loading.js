@@ -66,11 +66,11 @@
   // the animated logo from the splash, kept for the stage-switch screen once the splash is gone
   const MARK = (doc.querySelector('#splash .sp-logo') || {}).outerHTML || '';
   // the first load: a placeholder in the shape of the page (top bar and cards) instead of the splash
-  function bootSkeleton() {
+  function bootSkeleton(kind) {
     const app = doc.getElementById('app'); if (!app) return;
     const bar = doc.createElement('header'); bar.className = 'bootbar'; bar.setAttribute('aria-hidden', 'true');
     bar.innerHTML = '<span><i class="sk" style="width:44px;height:44px"></i><img src="camday_icon.svg" alt="" width="34" height="34"></span><span><i class="sk" style="width:64px;height:40px"></i><i class="sk" style="width:96px;height:40px"></i></span>';
-    const wrap = doc.createElement('div'); wrap.className = 'wrap'; wrap.append(skeleton('cards'));
+    const wrap = doc.createElement('div'); wrap.className = 'wrap'; wrap.append(skeleton(kind || 'cards'));
     app.replaceChildren(bar, wrap);
   }
   // words under the splash logo: only for waits a person notices, then a new line every 1.8 s
