@@ -52,9 +52,26 @@
     const s = doc.createElement('div'); s.className = 'skel'; s.setAttribute('aria-busy', 'true'); s.setAttribute('aria-label', 'Loading');
     const line = (wd, h) => `<i class="sk" style="width:${wd};height:${h || 14}px"></i>`;
     const card = inner => `<div class="skcard">${inner}</div>`;
-    if (kind === 'rows') s.innerHTML = card(Array.from({ length: 6 }, () => `<div class="skrow"><i class="sk sq"></i><span>${line('62%', 15)}${line('38%', 11)}</span>${line('80px', 22)}</div>`).join(''));
-    else if (kind === 'lines') s.innerHTML = `<div class="skinline">${line('70%')}${line('92%')}${line('54%')}</div>`;
-    else s.innerHTML = `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}${line('60%')}`)).join('')}</div>` + card(`${line('30%', 18)}${line('96%')}${line('88%')}${line('72%')}`);
+    const lines = (...ws) => ws.map(x => line(x)).join('');
+    const rowList = n => card(Array.from({ length: n }, () => `<div class="skrow"><i class="sk sq"></i><span>${line('62%', 15)}${line('38%', 11)}</span>${line('80px', 22)}</div>`).join(''));
+    const question = () => card(`<div class="skq"><i class="sk sq"></i><span>${lines('92%', '84%', '48%')}<i class="sk skans"></i></span></div>`);
+    const SHAPES = {
+      rows: () => rowList(6),
+      lines: () => `<div class="skinline">${lines('70%', '92%', '54%')}</div>`,
+      // an exam or practice page: the title bar with the clock, then questions with an answer box each
+      exam: () => card(`<div class="skhead">${line('46%', 22)}<i class="sk skpill"></i></div>`) + question() + question() + question(),
+      // a result: the score first, then every question
+      result: () => card(`<div class="skscore"><i class="sk skring"></i><span>${line('50%', 22)}${line('70%')}${line('36%')}</span></div>`) + rowList(5),
+      // a printed paper or mark scheme: one A4 page
+      print: () => `<div class="skpaper">${line('40%', 24)}${line('60%')}<i class="sk skrule"></i>${lines('94%', '88%', '72%')}<i class="sk skans"></i>${lines('90%', '64%')}<i class="sk skans"></i></div>`,
+      video: () => `<i class="sk skvideo"></i>` + card(line('44%', 22) + lines('94%', '80%')),
+      reading: () => card(line('50%', 26) + lines('96%', '92%', '88%', '94%', '60%')) + question(),
+      profile: () => card(`<div class="skscore"><i class="sk skavatar"></i><span>${line('40%', 22)}${line('28%')}</span></div>`) + `<div class="skgrid sktiles">${Array.from({ length: 3 }, () => card(line('40%', 26) + line('70%'))).join('')}</div>` + rowList(4),
+      form: () => `<div class="skform">${card(line('60%', 26) + line('80%') + '<i class="sk skfield"></i><i class="sk skfield"></i><i class="sk skfield"></i><i class="sk skbtn"></i>')}</div>`,
+      article: () => card(line('54%', 28) + line('30%', 12) + lines('96%', '92%', '94%', '70%') + line('40%', 20) + lines('95%', '90%', '62%')),
+      cards: () => `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}${line('60%')}`)).join('')}</div>` + card(`${line('30%', 18)}${line('96%')}${line('88%')}${line('72%')}`),
+    };
+    s.innerHTML = (SHAPES[kind] || SHAPES.cards)();
     return s;
   }
   // a spinner inside a button until the work behind it ends

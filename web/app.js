@@ -4829,7 +4829,16 @@
     window.toastWord = t => toast(t);
   }
   // the placeholder shape for a page: lists of rows, or cards
-  const skelKind = r => /^stage-|^(bank|board|tests|checkpoint|final|profile)$/.test(r) ? 'rows' : 'cards';
+  const skelKind = r =>
+    /^(pcx|cpx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
+      : /^(pcr|cpr|chr|fres|ppm)-|^(result|remedial)$/.test(r) ? 'result'
+      : /^(pcd|pcms|pp)-/.test(r) ? 'print'
+      : /^(v|vw)-/.test(r) ? 'video'
+      : /^(rd|gr|ws|sp|lab|gm)-/.test(r) ? 'reading'
+      : /^(profile|cert)$/.test(r) ? 'profile'
+      : /^(signin|signup|forgot|verify|contact|settings)$|^checkout-/.test(r) ? 'form'
+      : /^(terms|privacy|privacy-kids|cookies|refund|help|news)$/.test(r) ? 'article'
+      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|plans|pricing)$/.test(r) ? 'rows' : 'cards';
   async function boot() {
     await loadLang();
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in
