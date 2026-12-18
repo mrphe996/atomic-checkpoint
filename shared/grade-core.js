@@ -195,7 +195,7 @@
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
-        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%]|\s*[a-z]+(\^?[23²³])?(\s*(\/|per)\s*[a-z]+(\^?[23²³])?)?\s*$/gi, ''));
+        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = WORDS.includes(String(r.v == null ? '' : r.v).split('=').pop().trim().toLowerCase().replace(/[.!]$/, '')) ? parseNum(String(r.v).split('=').pop()) : parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%]|\s*[a-z]+(\^?[23²³])?(\s*(\/|per)\s*[a-z]+(\^?[23²³])?)?\s*$/gi, ''));
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
         // the answer box may hold the last line of working ("216 - 175 = 41"): its value is after the last =
         // working lines: a label ("P:"), x for times ("4 x 12"), mixed numbers ("6 8/20"), inequalities ("12n ≤ 126") and lists ("36, 72, 108")
