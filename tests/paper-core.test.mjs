@@ -1,5 +1,6 @@
 // node tests/paper-core.test.mjs — the Atomic Paper Format reader and Progress Check marking
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const PC = require('../shared/paper-core.js');
@@ -78,5 +79,18 @@ t('a key word may hold "=", and a pattern that does not compile is refused at im
   assert.equal(ok.items.find(q => q.type === 'explain').rubric[0].kw[0], 'in ?= ?out');
   assert.throws(() => PC.parse(SRC.replace(/point: [^\n]*/, 'point: broken = (open')), /bad pattern/);
   assert.throws(() => PC.parse(SRC.replace(/point: [^\n]*/, 'point: 2 × 5 = 10 = \\b10\\b')), /second " = "/);
+});
+t('placed answers (table, graph, order, steps, expr): keys stay on the server, part marks count, bad specs are refused', () => {
+  const P = PC.parse(fs.readFileSync(new URL('./fixtures/mat8-zz-p1.paper.txt', import.meta.url), 'utf8')), id = k => 'mat8-zz-p1-q' + k;
+  assert.doesNotMatch(JSON.stringify(PC.publicPaper(P)), /"ans"|"plot"|"answer"|"methods"|"expr":|"show"|2\*x/);
+  const full = { [id('1a')]: { 0: { 1: '-1' }, 1: { 1: '1' }, 2: { 1: '3' } }, [id('1b')]: { pts: [[0, -1], [1, 1], [2, 3]] }, [id('2a')]: ['−0.5', '−1/3', '0.2', '3/4'], [id('2b')]: { w: ['3x = 15', 'x = 5'], v: '5' }, [id('2c')]: '2x+6' };
+  assert.equal(PC.mark(P, full).score, P.max);
+  const part = PC.mark(P, { [id('2b')]: { w: ['3x = 15'], v: '4' }, [id('2c')]: '2(x+3)' });
+  assert.equal(part.per[id('2b')].pts, 0.75); assert.equal(part.per[id('2c')].pts, 0); assert.equal(part.scheme[id('2b')].answer, '5');
+  const one = s => 'paper: t-p2\n=== 1\n--- a [1] ' + s;
+  assert.throws(() => PC.parse(one('order\nx\nspec: {"foo":1}')), /spec needs "items"/);
+  assert.throws(() => PC.parse(one('order\nx\nspec: {bad')), /spec:/);
+  assert.throws(() => PC.parse(one('mcq\nx')), /no choices/);
+  assert.equal(PC.parse(one('order\nx\nspec: {"items":["a","b"],"pts":9,"options":[1]}')).items[0].pts, 1);   // a spec cannot change the marks or add choices
 });
 console.log(`${n} passed`);

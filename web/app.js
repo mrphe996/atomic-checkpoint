@@ -3297,6 +3297,14 @@
     clearInterval(timer); timer = setInterval(tick, 1000); tick(); drawProg();
     document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); sheet.classList.toggle('pcbig', big); m.append(prog, dock, drawer, sheet, el('div', { class: 'pcend' }, el('p', { class: 'muted' }, 'End of paper. ', saved), el('span', { class: 'btnrow', style: 'margin:0' }, el('button', { class: 'btn ghost', type: 'button', id: 'pcQuit', onclick: quit }, 'Leave the paper'), el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
   }
+  // printed graph part: an empty square grid with the axes and their numbers, to plot on by hand
+  function pcGrid(q) {
+    const X = q.x, Y = q.y, nx = Math.round((X.max - X.min) / X.step), ny = Math.round((Y.max - Y.min) / Y.step), c = Math.min(28, 420 / Math.max(nx, ny)), W = nx * c + 60, H = ny * c + 50;
+    const px = v => 40 + (v - X.min) / X.step * c, py = v => 10 + (Y.max - v) / Y.step * c; let g = '';
+    for (let i = 0; i <= nx; i++) { const v = X.min + i * X.step, x = px(v); g += `<line x1="${x}" y1="10" x2="${x}" y2="${py(Y.min)}" stroke="${v === 0 ? '#222222' : '#CACACA'}"/><text x="${x}" y="${py(Y.min) + 16}" text-anchor="middle" font-size="11">${+v.toFixed(3)}</text>`; }
+    for (let j = 0; j <= ny; j++) { const v = Y.min + j * Y.step, y = py(v); g += `<line x1="40" y1="${y}" x2="${px(X.max)}" y2="${y}" stroke="${v === 0 ? '#222222' : '#CACACA'}"/><text x="34" y="${y + 4}" text-anchor="end" font-size="11">${+v.toFixed(3)}</text>`; }
+    const box = el('div', { class: 'pcgrid' }); box.innerHTML = `<svg viewBox="0 0 ${W} ${H + 14}" width="${W}" role="img" aria-label="Grid to plot on">${g}<text x="${px(X.max)}" y="${H + 12}" text-anchor="end" font-size="12">${X.label || 'x'}</text><text x="40" y="8" font-size="12">${Y.label || 'y'}</text></svg>`; return box;
+  }
   // what the learner wrote, as text, for the mark scheme page
   function pcSaid(q, r) {
     if (r == null || r === '') return '—';
@@ -3306,6 +3314,10 @@
       case 'cloze': return (r || []).map(x => x || '…').join(' / ');
       case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${r.u ? ' ' + r.u : q.unit ? ' ' + q.unit : ''}` : '—';
       case 'match': return Object.entries(r || {}).map(([l, x]) => `${l} → ${x}`).join('; ') || '—';
+      case 'order': return (r || []).join(' → ') || '—';
+      case 'table': return (q.rows || []).map((row, i) => row.map((c, j) => c && c.blank ? `[${((r || {})[i] || {})[j] || '…'}]` : c).join(' | ')).join(' ; ');
+      case 'graph': return (r.pts || []).map(p => `(${p[0]}, ${p[1]})`).join(' ') || '—';
+      case 'steps': return [].concat(r.w || []).filter(x => String(x).trim()).concat(r.v != null && String(r.v).trim() ? ['Answer: ' + r.v] : []).join('  →  ') || '—';
       default: return String(r);
     }
   }
@@ -3324,7 +3336,10 @@
     let body;
     if (!ms) body = pcSheet(P, (q, host) => {   // write-on lines like the printed paper
       if (q.type === 'cloze') { let i = 0; host.append(el('p', { class: 'pcclozep' }, ...String(q.text).split(/(\{\d+\})/).map(t => /^\{\d+\}$/.test(t) ? el('span', { class: 'pcgap' }, '') : t))); i++; }
-      else host.append(el('div', { class: 'pclines' }, ...Array.from({ length: q.type === 'explain' ? Math.max(2, q.pts + 1) : 1 }, () => el('i'))));
+      else if (q.type === 'table') host.append(el('table', { class: 'pcmstab pcfill' }, el('thead', {}, el('tr', {}, ...q.head.map(h => el('th', {}, h)))), el('tbody', {}, ...q.rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c && c.blank ? '' : String(c))))))));
+      else if (q.type === 'graph') host.append(pcGrid(q));
+      else if (q.type === 'order') host.append(el('p', {}, q.items.join('     ')), el('div', { class: 'pclines' }, el('i')));
+      else host.append(el('div', { class: 'pclines' }, ...Array.from({ length: q.type === 'explain' || q.type === 'steps' ? Math.max(2, q.pts + 1) : 1 }, () => el('i'))));
     });
     else { const res = R.result; body = el('article', { class: 'pcsheet pcms', id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag sci' }, 'MARK SCHEME'), el('b', {}, P.subject),
         el('span', {}, `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number}`)), el('div', { class: 'pccover-r' }, pcLevel(P.level), el('span', { class: 'pcchip' }, `${P.max} marks`))),

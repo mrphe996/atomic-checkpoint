@@ -7,13 +7,15 @@
      === 3                     a question; the lines under it are its lead-in, `img: file.svg | caption` a picture
      --- a [2] cloze PHY        a part: letter, marks, type, strand; prompt lines follow
      key: value                part fields: img, text, gap, accept, point, need, model, answer, reason, lines
-   Types: short, cloze, explain (every answer is written, as on the printed paper). A line starting with two spaces continues the field above. */
+   Types: short, cloze, explain, and table, graph, order, steps, expr whose grade-core fields go in `spec: {json}` (every answer is
+   written or placed by the learner: never a choice of A/B/C/D). A line starting with two spaces continues the field above. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.PaperCore = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
-  const TYPES = ['short', 'cloze', 'explain'];   // Progress Check answers are all written: no choices, no drop-downs
-  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict'];
+  const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr'];   // all answers written or placed: no choices, no drop-downs
+  const SPEC = { table: ['head', 'rows'], graph: ['x', 'y', 'plot'], order: ['items'], steps: ['answer'], expr: ['expr'] };   // fields each spec must have
+  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec'];
   const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
@@ -27,7 +29,7 @@
       let m;
       if ((m = line.match(/^===\s*(\d+)\s*$/))) { q = { n: Number(m[1]), lead: [], img: null, parts: [] }; qs.push(q); p = null; last = q.lead; return; }
       if ((m = line.match(/^---\s*([a-z])\s*\[(\d+)\]\s*([a-z]+)(?:\s+([A-Z]{2,4}))?\s*$/))) {
-        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use short, cloze or explain (answers are written, no choices)`);
+        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use ${TYPES.join(', ')} (answers are written, no choices)`);
         p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {} }; q.parts.push(p); last = p.prompt; return;
       }
       if (!q) { if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && HEAD_KEYS.includes(m[1])) { head[m[1]] = m[2]; last = null; return; } err(n, 'expected a paper field'); }
@@ -50,16 +52,20 @@
     const o = { id: `${pid}-q${q.n}${x.part}`, qn: q.n, part: x.part, type: x.type, pts: x.pts, obj: x.obj || 'GEN', diff: 'M', skill: 'Exam', prompt: x.prompt.join(' ') };
     if (k === 0 && q.lead.length) o.lead = q.lead.join('\n');
     const pic = k === 0 && q.img ? q.img : one('img'); if (pic) { const [src, cap] = pic.split(/\s*\|\s*/); o.img = src; if (cap) o.cap = cap; }
+    if (one('strict')) o.strict = true;   // no spelling slips (near-opposites such as conduction / convection)
     if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model');
     const bad = m => { throw new Error(`${o.id}: ${m}`); };
     switch (x.type) {
-      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines')); if (one('strict')) o.strict = true;
+      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines'));
         if (!one('model') && o.accept.every(a => a[0] === '/' && a.lastIndexOf('/') > 0)) bad('a short answer given only as /patterns/ needs model: (the mark scheme shows it)'); break;
       case 'cloze': o.text = one('text') || bad('needs text: with {1}, {2}…'); o.blanks = (f.gap || []).map(alts);
         if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
       case 'explain': o.rubric = (f.point || []).map(s => { const k = s.indexOf(' = '), pt = k < 0 ? s : s.slice(0, k), kw = k < 0 ? '' : s.slice(k + 3); if (kw.includes(' = ')) bad(`point "${pt}": a second " = " means the label holds one; write the label without " = "`); return { pt, kw: alts(kw || pt) }; });   // only the first " = " splits: a key word may hold "="
         if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
         if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
+      default: { let sp; try { sp = JSON.parse(f.spec ? f.spec.join(' ') : bad('needs spec: {json}')); } catch (e) { bad('spec: ' + e.message); }
+        SPEC[x.type].forEach(k => sp[k] == null && bad(`spec needs "${k}"`)); ['id', 'pts', 'type', 'why', 'follow', 'options'].forEach(k => delete sp[k]);   // marks stay in [n]; no choice lists
+        Object.assign(o, sp); }
     }
     if (one('answer')) o.model = o.model || one('answer');
     // every key word and /regex/ answer must compile: a bad pattern would stop the paper being marked
@@ -79,7 +85,7 @@
     const score = Math.round(Object.values(r.per).reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100;
     const byQ = {}; P.items.forEach(q => { const b = (byQ[q.qn] = byQ[q.qn] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
-    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' ? q.rubric.map(p => p.pt).join(' / ') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
+    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' ? q.rubric.map(p => p.pt).join(' / ') : q.type === 'steps' ? G.numShow(q.answer) + (q.unit ? ' ' + q.unit : '') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
     return { score, max: P.max, pct: Math.round(score / P.max * 1000) / 10, per: r.per, byQ, byObj, scheme };
   }
 

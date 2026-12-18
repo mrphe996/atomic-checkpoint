@@ -1,0 +1,25 @@
+# test paper for the placed answer types (tests/paper-core.test.mjs, tests/e2e_pc_types.py); not a real paper
+paper: mat8-zz-p1
+subject: Mathematics
+set: A
+stage: 8
+number: 1
+minutes: 20
+=== 1
+A rule is y = 2x − 1.
+--- a [2] table
+Complete the table.
+spec: {"head":["x","y"],"rows":[[0,{"ans":-1}],[1,{"ans":1}],[2,{"ans":3}]]}
+--- b [2] graph
+Plot the points from your table on the grid.
+spec: {"x":{"min":-1,"max":3,"step":1,"label":"x"},"y":{"min":-2,"max":6,"step":1,"label":"y"},"plot":[[0,-1],[1,1],[2,3]]}
+=== 2
+--- a [1] order
+Write these numbers in order, smallest first.
+spec: {"items":["−0.5","−1/3","0.2","3/4"]}
+--- b [3] steps
+Solve 3x + 4 = 19. Show your working.
+spec: {"answer":5,"methods":[[15,5]],"tol":0.001,"vars":"x"}
+--- c [1] expr
+Expand 2(x + 3).
+spec: {"expr":"2*x+6","show":"2x + 6","vars":"x","must":["^[^()]*$"]}
