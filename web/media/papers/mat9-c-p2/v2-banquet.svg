@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="190" viewBox="0 0 680 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="190" fill="#fff"/>
+<rect x="50.0" y="70.0" width="70.0" height="46.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="60.6" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="60.6" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="91.4" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="91.4" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="26.0" y="84.0" width="16.0" height="18.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="128.0" y="84.0" width="16.0" height="18.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="85.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">1 table</text>
+<rect x="200.0" y="70.0" width="140.0" height="46.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<line x1="270.0" y1="70.0" x2="270.0" y2="116.0" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="210.6" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="210.6" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="241.4" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="241.4" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="280.6" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="280.6" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="311.4" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="311.4" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="176.0" y="84.0" width="16.0" height="18.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="348.0" y="84.0" width="16.0" height="18.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="270.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">2 tables</text>
+<rect x="420.0" y="70.0" width="210.0" height="46.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<line x1="490.0" y1="70.0" x2="490.0" y2="116.0" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="560.0" y1="70.0" x2="560.0" y2="116.0" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="430.6" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="430.6" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="461.4" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="461.4" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="500.6" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="500.6" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="531.4" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="531.4" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="570.6" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="570.6" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="601.4" y="46.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="601.4" y="124.0" width="18.0" height="16.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="396.0" y="84.0" width="16.0" height="18.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<rect x="638.0" y="84.0" width="16.0" height="18.0" rx="3" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="525.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">3 tables</text>
+</svg>

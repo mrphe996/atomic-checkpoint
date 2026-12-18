@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="315" viewBox="0 0 680 315" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="315" fill="#fff"/>
+<path d="M 40.0 190.0 L 40.0 160.0 L 80.0 150.0 L 120.0 110.0 L 210.0 108.0 L 250.0 150.0 L 300.0 156.0 L 300.0 190.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<path d="M 128.0 118.0 L 165.0 116.0 L 165.0 148.0 L 98.0 150.0 Z" fill="#FFFFFF" stroke="#DD0035" stroke-width="1.5"/>
+<path d="M 175.0 116.0 L 205.0 116.0 L 238.0 150.0 L 175.0 150.0 Z" fill="#FFFFFF" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="90.0" cy="192.0" r="22.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="90.0" cy="192.0" r="9.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="250.0" cy="192.0" r="22.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="250.0" cy="192.0" r="9.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="170.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">real car</text>
+<text x="170.0" y="272.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4.6 m long, 1.8 m wide, 1.5 m tall</text>
+<path d="M 380.0 210.0 L 580.0 210.0 L 580.0 140.0 L 380.0 140.0 Z" fill="#F8FBFF" stroke="#0149AF" stroke-width="2"/>
+<path d="M 380.0 140.0 L 415.0 112.0 L 615.0 112.0 L 580.0 140.0 Z" fill="#F8FBFF" stroke="#0149AF" stroke-width="2"/>
+<path d="M 580.0 210.0 L 615.0 182.0 L 615.0 112.0 L 580.0 140.0 Z" fill="#F8FBFF" stroke="#0149AF" stroke-width="2"/>
+<text x="480.0" y="232.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">20 cm</text>
+<text x="372.0" y="180.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="700">7 cm</text>
+<text x="609.5" y="210.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">7 cm</text>
+<text x="480.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">empty box (inside sizes)</text>
+<text x="660.0" y="300.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>

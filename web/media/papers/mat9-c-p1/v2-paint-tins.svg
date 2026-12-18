@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="365" viewBox="0 0 680 365" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="365" fill="#fff"/>
+<path d="M 80.0 270.0 L 230.0 270.0 L 230.0 120.0 L 80.0 120.0 Z" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<path d="M 80.0 120.0 L 140.0 75.0 L 290.0 75.0 L 230.0 120.0 Z" fill="#EAF0FA" stroke="#0149AF" stroke-width="2"/>
+<path d="M 230.0 270.0 L 290.0 225.0 L 290.0 75.0 L 230.0 120.0 Z" fill="#C9D8F0" stroke="#0149AF" stroke-width="2"/>
+<text x="155.0" y="294.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">8 cm</text>
+<text x="72.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="700">8 cm</text>
+<text x="270.0" y="259.5" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">8 cm</text>
+<text x="175.0" y="326.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Design A</text>
+<path d="M 385 95 L 385 255 A 85 24 0 0 0 555 255 L 555 95" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<ellipse cx="470.0" cy="95.0" rx="85.0" ry="24.0" fill="#FEEFE4" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 385 255 A 85 24 0 0 1 555 255" fill="none" stroke="#F08A4B" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="470.0" y1="95.0" x2="555.0" y2="95.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="470.0" cy="95.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="512.5" y="87.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="700">5 cm</text>
+<line x1="577.0" y1="95.0" x2="577.0" y2="255.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="571.0" y1="95.0" x2="583.0" y2="95.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="571.0" y1="255.0" x2="583.0" y2="255.0" stroke="#222222" stroke-width="1.2"/>
+<text x="589.0" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">7 cm</text>
+<text x="470.0" y="326.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Design B</text>
+<text x="670.0" y="352.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>

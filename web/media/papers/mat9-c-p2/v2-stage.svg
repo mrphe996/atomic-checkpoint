@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="320" fill="#fff"/>
+<path d="M 110 90 A 190 190 0 0 0 490 90 Z" fill="#F3E9DA" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="110.0" y1="90.0" x2="490.0" y2="90.0" stroke="#222222" stroke-width="3"/>
+<text x="300.0" y="78.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">back of the stage</text>
+<text x="300.0" y="310.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">audience</text>
+<text x="300.0" y="185.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="16" font-weight="700">stage</text>
+</svg>
