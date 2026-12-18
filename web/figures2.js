@@ -383,8 +383,9 @@
   F.linegraph = (o) => {
     const X = o.x || { min: 0, max: 10, step: 2, label: 'x' }, Y = o.y || { min: 0, max: 10, step: 2, label: 'y' }, px0 = 70, px1 = 450, py0 = 270, py1 = 20;
     const sx = v => px0 + (v - X.min) / (X.max - X.min) * (px1 - px0), sy = v => py0 - (v - Y.min) / (Y.max - Y.min) * (py0 - py1);
-    let s = ''; for (let v = X.min; v <= X.max + 1e-9; v += X.step) s += L(sx(v), py0, sx(v), py1, { w: 0.6, c: '#D6E0EE' }) + T(sx(v), py0 + 18, +v.toFixed(3), { size: 11 });
-    for (let v = Y.min; v <= Y.max + 1e-9; v += Y.step) s += L(px0, sy(v), px1, sy(v), { w: 0.6, c: '#D6E0EE' }) + T(px0 - 8, sy(v) + 4, +v.toFixed(3), { size: 11, anchor: 'end' });
+    const G = window.GradeCore, kx = G.tickEvery(sx(X.min + X.step) - sx(X.min), [X.min, X.max]), ky = G.tickEvery(sy(Y.min) - sy(Y.min + Y.step), [], 11, true);
+    let s = ''; for (let i = 0, v = X.min; v <= X.max + 1e-9; i++, v += X.step) s += L(sx(v), py0, sx(v), py1, { w: 0.6, c: '#D6E0EE' }) + (i % kx ? '' : T(sx(v), py0 + 18, +v.toFixed(3), { size: 11 }));
+    for (let j = 0, v = Y.min; v <= Y.max + 1e-9; j++, v += Y.step) s += L(px0, sy(v), px1, sy(v), { w: 0.6, c: '#D6E0EE' }) + (j % ky ? '' : T(px0 - 8, sy(v) + 4, +v.toFixed(3), { size: 11, anchor: 'end' }));
     s += L(px0, py0, px1, py0) + L(px0, py0, px0, py1) + T((px0 + px1) / 2, 314, X.label, { size: 12, bold: true }) + T(16, (py0 + py1) / 2, Y.label, { size: 12, bold: true, rot: -90 });
     const cols = [C.blue, C.red, C.dgreen, C.orange];
     (o.series || []).forEach((sr, k) => { const c = sr.c || cols[k % 4]; if (sr.line !== false) s += `<path d="${sr.pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5" ${sr.dash ? 'stroke-dasharray="7 5"' : ''}/>`;

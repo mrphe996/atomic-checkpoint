@@ -50,6 +50,10 @@ PAGE_JS = r"""(maths) => {
   S.querySelectorAll('p,li,td,.katex-display,.mt,figure').forEach(e => { if (!vis(e) || getComputedStyle(e).overflowX === 'auto') return;
     const box = e.parentElement.getBoundingClientRect(), r = e.getBoundingClientRect();
     if (r.right > box.right + 3 && r.width > 0) out.push(`PAGE ${where(e)} runs ${Math.round(r.right - box.right)}px out of its box: ${JSON.stringify(e.textContent.trim().slice(0, 40))}`); });
+  // graphs drawn into the page (plotting grids): their axis numbers must not touch
+  S.querySelectorAll('svg').forEach(sv => { if (!vis(sv)) return; const T = [...sv.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => ({ s: t.textContent.trim(), r: t.getBoundingClientRect() }));
+    for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const a = T[i].r, b = T[j].r, x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (x > 1 && y > 1) out.push(`PAGE ${where(sv)} graph labels on top of each other: ${JSON.stringify(T[i].s)} and ${JSON.stringify(T[j].s)}`); } });
   return [...new Set(out)];
 }"""
 

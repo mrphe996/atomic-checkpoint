@@ -3299,11 +3299,13 @@
   }
   // printed graph part: an empty square grid with the axes and their numbers, to plot on by hand
   function pcGrid(q) {
-    const X = q.x, Y = q.y, nx = Math.round((X.max - X.min) / X.step), ny = Math.round((Y.max - Y.min) / Y.step), c = Math.min(28, 420 / Math.max(nx, ny)), W = nx * c + 60, H = ny * c + 50;
-    const px = v => 40 + (v - X.min) / X.step * c, py = v => 10 + (Y.max - v) / Y.step * c; let g = '';
-    for (let i = 0; i <= nx; i++) { const v = X.min + i * X.step, x = px(v); g += `<line x1="${x}" y1="10" x2="${x}" y2="${py(Y.min)}" stroke="${v === 0 ? '#222222' : '#CACACA'}"/><text x="${x}" y="${py(Y.min) + 16}" text-anchor="middle" font-size="11">${+v.toFixed(3)}</text>`; }
-    for (let j = 0; j <= ny; j++) { const v = Y.min + j * Y.step, y = py(v); g += `<line x1="40" y1="${y}" x2="${px(X.max)}" y2="${y}" stroke="${v === 0 ? '#222222' : '#CACACA'}"/><text x="34" y="${y + 4}" text-anchor="end" font-size="11">${+v.toFixed(3)}</text>`; }
-    const box = el('div', { class: 'pcgrid' }); box.innerHTML = `<svg viewBox="0 0 ${W} ${H + 14}" width="${W}" role="img" aria-label="Grid to plot on">${g}<text x="${px(X.max)}" y="${H + 12}" text-anchor="end" font-size="12">${X.label || 'x'}</text><text x="40" y="8" font-size="12">${Y.label || 'y'}</text></svg>`; return box;
+    const X = q.x, Y = q.y, nx = Math.round((X.max - X.min) / X.step), ny = Math.round((Y.max - Y.min) / Y.step), c = Math.min(28, 420 / Math.max(nx, ny));
+    const yv = j => +(Y.min + j * Y.step).toFixed(3), L = Math.max(40, Math.max(...[0, ny].map(j => String(yv(j)).length)) * 6.6 + 12), T = 24;   // room for the widest y number and the y-axis title
+    const kx = GradeCore.tickEvery(c, [X.min, X.max]), ky = GradeCore.tickEvery(c, [], 11, true), W = nx * c + L + 20, H = ny * c + T + 40;
+    const px = v => L + (v - X.min) / X.step * c, py = v => T + (Y.max - v) / Y.step * c; let g = '';
+    for (let i = 0; i <= nx; i++) { const v = +(X.min + i * X.step).toFixed(3), x = px(v); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${py(Y.min)}" stroke="${i === 0 || v === 0 ? '#222222' : '#CACACA'}"/>` + (i % kx ? '' : `<text x="${x}" y="${py(Y.min) + 16}" text-anchor="middle" font-size="11">${v}</text>`); }
+    for (let j = 0; j <= ny; j++) { const v = yv(j), y = py(v); g += `<line x1="${L}" y1="${y}" x2="${px(X.max)}" y2="${y}" stroke="${j === 0 || v === 0 ? '#222222' : '#CACACA'}"/>` + (j % ky ? '' : `<text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11">${v}</text>`); }
+    const box = el('div', { class: 'pcgrid' }); box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Grid to plot on">${g}<text x="${px(X.max)}" y="${py(Y.min) + 34}" text-anchor="end" font-size="12">${X.label || 'x'}</text><text x="${L}" y="${T - 10}" font-size="12">${Y.label || 'y'}</text></svg>`; return box;
   }
   // what the learner wrote, as text, for the mark scheme page
   function pcSaid(q, r) {

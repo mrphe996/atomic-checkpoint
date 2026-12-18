@@ -147,4 +147,10 @@ t('number words past twenty, "about 12", and yes/no cells with a reason', () => 
   assert.equal(m({ answer: 45, methods: [[90]] }, ['90 / 2'], 'forty five'), 1);
   assert.equal(G.grade({ type: 'table', rows: [['p', { ans: 6000 }]] }, [{ 1: '6000 N/m^2' }]).frac, 1);
 });
+t('axis labels: only every n-th label when they would touch', () => {
+  assert.equal(G.tickEvery(21, [1930, 2010]), 2);   // "1930" is ~30 px wide, ticks 21 px apart
+  assert.equal(G.tickEvery(40, [1930, 2010]), 1);
+  assert.equal(G.tickEvery(12.5, [0, 2000], 11, true), 2);   // vertical: 11 px text needs 14 px
+  assert.equal(G.tickEvery(25, [0, 10], 11, true), 1);
+});
 console.log(`${n} passed`);
