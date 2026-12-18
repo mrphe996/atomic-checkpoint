@@ -14,7 +14,7 @@
   // numbers: plain, decimal comma, fractions (3/4, -1 2/3), standard form (3.2 × 10^5, 3.2e5, 3.2×10⁵), and "x = 4" answers
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   const parseNum = s => { if (s == null) return null;
-    let t = String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-');
+    let t = String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '');
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
     t = t.replace(/[×x,\s]/gi, c => c === ',' ? '.' : ''); if (t === '') return null; const v = Number(t); return isFinite(v) ? v : null; };
@@ -192,7 +192,7 @@
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
         const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).replace(/[°%]|\s*[a-z]+[²³]?\s*$/gi, ''));
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
-        const vals = []; lines.forEach(l => l.split('=').forEach(side => { const f = exprFn(side.replace(/[°%]/g, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
+        const vals = []; lines.forEach(l => l.split('=').forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
         const has = x => vals.some(y => near(y, x, q.tol));
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
         const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;
