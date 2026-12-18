@@ -153,4 +153,11 @@ t('axis labels: only every n-th label when they would touch', () => {
   assert.equal(G.tickEvery(12.5, [0, 2000], 11, true), 2);   // vertical: 11 px text needs 14 px
   assert.equal(G.tickEvery(25, [0, 10], 11, true), 1);
 });
+t('table word cells: a /regex/ answer with digits in it (co2, h2) is checked', () => {
+  const tbl = { type: 'table', rows: [['gas', { ans: '/^\\s*(carbon dioxide|co2)\\s*$/i' }]] };
+  assert.equal(G.grade(tbl, [{ 1: 'CO2' }]).frac, 1);
+  assert.equal(G.grade(tbl, [{ 1: 'carbon dioxide' }]).frac, 1);
+  assert.equal(G.grade(tbl, [{ 1: 'oxygen' }]).frac, 0);
+  assert.equal(G.answerText({ ...tbl, model: 'carbon dioxide' }), 'carbon dioxide');   // the mark scheme shows words, not the pattern
+});
 console.log(`${n} passed`);

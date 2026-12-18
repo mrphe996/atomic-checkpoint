@@ -23,6 +23,12 @@ def words(f, out):
     return out
 
 
+STOPW = set("with from that this they their there which shows showing each into onto over under than then when where what about along between labelled marked drawn using".split())
+def tags(cap):   # search words for a picture: the content words of its caption
+    return list(dict.fromkeys(w for w in re.findall(r"[a-z]{4,}", cap.lower()) if w not in STOPW))[:8]
+# a stage is approved when the owner approved its papers (docs/camday-knowledge/progress/project-status.json readOnlyStages); others are draft
+APPROVED = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../docs/camday-knowledge/progress/project-status.json"))).get("readOnlyStages", []))
+
 def build(course):
     ix = C(f"web/content/stage{course}.json")
     if not os.path.exists(ix): return None
@@ -54,9 +60,10 @@ def build(course):
     # Progress Check papers: their pictures are SVG files in web/media/papers/<paper>/ (only the picture, caption and question id are read)
     pcl = C("web/content/pc-papers.json")
     for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []):
-        if pp.get("subject") != subj or pp.get("stage") != stage: continue
+        if {"Mathematics": "Maths"}.get(pp.get("subject"), pp.get("subject")) != subj or pp.get("stage") != stage: continue   # papers say Maths or Mathematics
         pf = C(f"web/content/demo/papers/{pp['id']}.json")
-        if not os.path.exists(pf): continue
+        if not os.path.exists(pf): pf = C(f"content/private/pc2/v1/{pp['id']}.json")   # the live (older) version when this workspace has not imported it
+        if not os.path.exists(pf): print(f"  skip {pp['id']}: no paper file here (library links for it are not rebuilt)"); continue
         for q in json.load(open(pf, encoding="utf-8"))["items"]:
             if not q.get("img"): continue
             src = f"media/papers/{pp['id']}/{q['img']}"
@@ -66,7 +73,8 @@ def build(course):
             if p is None:
                 p = pics[pid] = {"id": pid, "subject": subj, "stage": stage, "group": "1–3" if stage <= 3 else "4–6" if stage <= 6 else "7–9",
                                  "unit": 0, "unitTitle": "Progress Check", "topic": f"Progress Check · Set {pp.get('set', 'A')} · Paper {pp.get('number', 1)}", "kind": "file",
-                                 "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": []}
+                                 "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": [],
+                                 "status": "approved" if stage in APPROVED else "draft", "tags": tags(q.get("cap") or "")}
             p["usedBy"].append({"q": q["id"], "where": "Progress Check " + pp["id"]})
     out = sorted(pics.values(), key=lambda p: (p["unit"], p["topic"], p["id"]))
     json.dump({"course": course, "subject": subj, "stage": stage, "count": len(out), "uses": sum(len(p["usedBy"]) for p in out), "pictures": out},

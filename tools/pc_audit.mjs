@@ -20,5 +20,10 @@ for (const f of files) {
   const lv = (out.find(l => l.includes('levels by marks')) || '').replace(/^.*levels by marks: /, ''), ok = out.some(l => /: OK \(/.test(l));
   if (!ok) bad++; console.log(`${path.basename(f, '.paper.txt').padEnd(10)} ${ok ? 'OK  ' : 'FAIL'} ${lv}${ok ? '' : '  ' + out.filter(l => /^\s+- /.test(l)).join(' ').trim()}`);
 }
+// every picture of every checked paper must already be in the visual library (owner rule: save immediately)
+for (const f of files) { const id = path.basename(f, '.paper.txt'), course = (id.startsWith('mat') ? 10 : 0) + Number(id[3]), lib = path.join(ROOT, `web/library/qfigs/stage${course}.json`);
+  const used = fs.existsSync(lib) ? new Set(JSON.parse(fs.readFileSync(lib, 'utf8')).pictures.filter(p => p.fig && p.fig.src).map(p => p.fig.src)) : new Set();
+  const need = [...new Set([...fs.readFileSync(f, 'utf8').matchAll(/^img:\s*([^|\s]+)/gm)].map(m => `/media/papers/${id}/${m[1]}`))].filter(s => !used.has(s));
+  if (need.length) console.log(`LIBRARY ${id}: ${need.length} picture(s) not in the library yet (import, then python3 tools/build_qfigs.py ${course})`); }
 const lint = spawnSync('node', [path.join(ROOT, 'tools/pc_lint.mjs'), arg], { encoding: 'utf8' }); process.stdout.write(lint.stdout);
 console.log(`audit ${arg}: ${files.length} papers, ${bad} failing check.cjs${lint.status ? ', pattern bugs found' : ''}`); process.exit(bad || lint.status ? 1 : 0);

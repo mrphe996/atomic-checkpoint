@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="530" viewBox="0 0 720 530" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="530" fill="#fff"/>
+<path d="M 39.5 130.4 L 49.0 186.2 L 125.0 232.7 L 248.5 223.4 L 286.5 235.8 L 291.2 266.8 L 315.0 297.8 L 324.5 335.0 L 315.0 366.0 L 343.5 428.0 L 376.8 474.5 L 438.5 471.4 L 505.0 437.3 L 533.5 409.4 L 538.2 378.4 L 585.8 353.6 L 581.0 322.6 L 576.2 291.6 L 609.5 266.8 L 685.5 192.4 L 614.2 189.3 L 571.5 161.4 L 552.5 130.4 L 524.0 90.1 L 509.8 74.6 L 438.5 65.3 L 391.0 68.4 L 343.5 62.2 L 296.0 32.4 L 201.0 37.4 L 144.0 38.6 L 106.0 74.6 Z" fill="#F3F7EF" stroke="#287C34" stroke-width="1.8"/>
+<ellipse cx="510.7" cy="258.7" rx="205.0" ry="112.0" fill="rgba(120,120,120,0.35)" stroke="#8A8A8A" stroke-width="1.5"/>
+<ellipse cx="510.7" cy="258.7" rx="26.0" ry="15.0" fill="rgba(40,40,40,0.85)" stroke="#222222" stroke-width="1.5"/>
+<circle cx="497.4" cy="74.6" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="507.4" y="79.6" fill="#222222" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="600">Cairo</text>
+<circle cx="346.3" cy="287.3" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="336.3" y="292.3" fill="#222222" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="600">Kinshasa</text>
+<circle cx="510.7" cy="258.7" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="506.7" y1="254.7" x2="482.7" y2="246.7" stroke="#222222" stroke-width="1"/>
+<text x="478.7" y="242.7" fill="#222222" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="600">Kampala</text>
+<circle cx="550.6" cy="268.7" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="560.6" y="286.7" fill="#222222" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="600">Nairobi</text>
+<circle cx="467.0" cy="423.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="477.0" y="428.0" fill="#222222" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="600">Johannesburg</text>
+<rect x="20.0" y="440.0" width="300.0" height="76.0" rx="6" fill="#fff" stroke="#E6E6E6" stroke-width="1.5"/>
+<ellipse cx="48.0" cy="462.0" rx="16.0" ry="9.0" fill="#444444" stroke="#222222" stroke-width="1.5"/>
+<text x="74.0" y="467.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">dark part of the Moon's shadow</text>
+<ellipse cx="48.0" cy="494.0" rx="16.0" ry="9.0" fill="rgba(120,120,120,0.35)" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="74.0" y="499.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pale part of the Moon's shadow</text>
+<text x="560.0" y="510.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">not to scale</text>
+</svg>

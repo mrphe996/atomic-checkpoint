@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="275" viewBox="0 0 720 275" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="275" fill="#fff"/>
+<path d="M 30 110 L 120 110 L 120 132 L 230 132 Q 240 138 230 146 L 120 146 L 120 190 L 30 190 Z" fill="#F3F7EF" stroke="#287C34" stroke-width="4"/>
+<path d="M 36 116 L 114 116 L 114 138 L 226 138 Q 232 139 226 140 L 114 140 L 114 184 L 36 184 Z" fill="none" stroke="#287C34" stroke-width="1.2"/>
+<ellipse cx="70.0" cy="150.0" rx="14.0" ry="11.0" fill="#A9D2B0" stroke="#287C34" stroke-width="1.5"/>
+<text x="120.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">X</text>
+<ellipse cx="320.0" cy="150.0" rx="22.0" ry="15.0" fill="#E3ECF8" stroke="#0149AF" stroke-width="2"/>
+<ellipse cx="316.0" cy="150.0" rx="12.0" ry="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="342.0" y="144.0" width="30.0" height="12.0" rx="5" fill="#E3ECF8" stroke="#0149AF" stroke-width="1.8"/>
+<path d="M 372 150 C 392 130 402 170 422 150 C 442 130 452 170 472 150 C 487 136 494 160 505 150" fill="none" stroke="#0149AF" stroke-width="2.2"/>
+<text x="400.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Y</text>
+<circle cx="620.0" cy="150.0" r="76.0" fill="#FBF3EA" stroke="#F6C08F" stroke-width="8"/>
+<circle cx="620.0" cy="150.0" r="68.0" fill="#FDF7F0" stroke="#F08A4B" stroke-width="2"/>
+<circle cx="605.0" cy="140.0" r="16.0" fill="#F6C08F" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="620.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Z</text>
+<text x="360.0" y="262.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Drawings are not to the same scale.</text>
+</svg>

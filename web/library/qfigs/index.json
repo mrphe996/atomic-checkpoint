@@ -46,8 +46,8 @@
    "course": 7,
    "subject": "Science",
    "stage": 7,
-   "count": 1290,
-   "uses": 2328
+   "count": 1297,
+   "uses": 2335
   },
   {
    "course": 8,
@@ -109,15 +109,15 @@
    "course": 17,
    "subject": "Maths",
    "stage": 7,
-   "count": 1545,
-   "uses": 1720
+   "count": 1565,
+   "uses": 1735
   },
   {
    "course": 18,
    "subject": "Maths",
    "stage": 8,
-   "count": 1505,
-   "uses": 1603
+   "count": 1649,
+   "uses": 1747
   },
   {
    "course": 19,
