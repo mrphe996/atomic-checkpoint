@@ -3356,3 +3356,10 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .skform .skcard{gap:14px}
 .sk.skfield{width:100%;height:46px;border-radius:12px}
 .sk.skbtn{width:50%;height:48px;border-radius:12px;margin-top:6px}
+.sktabs{display:flex;flex-wrap:wrap;gap:10px}
+.sk.skchip{height:36px;border-radius:999px}
+.sktr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line2)}.sktr:first-child{border-top:0}
+.skth .sk{height:12px;opacity:.7}
+.skhero{display:flex;flex-direction:column;gap:14px;padding:28px 24px;border-radius:20px;background:#E8F9E8}
+.skhero span{display:flex;gap:12px;flex-wrap:wrap}.skhero .skbtn{width:160px}
+.sk.skmap{width:100%;aspect-ratio:4/3;height:auto;border-radius:20px}

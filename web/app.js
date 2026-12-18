@@ -4833,12 +4833,17 @@
     /^(pcx|cpx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
       : /^(pcr|cpr|chr|fres|ppm)-|^(result|remedial)$/.test(r) ? 'result'
       : /^(pcd|pcms|pp)-/.test(r) ? 'print'
-      : /^(v|vw)-/.test(r) ? 'video'
+      : /^(v|vw)-/.test(r) || r === 'xp' ? 'video'
       : /^(rd|gr|ws|sp|lab|gm)-/.test(r) ? 'reading'
       : /^(profile|cert)$/.test(r) ? 'profile'
-      : /^(signin|signup|forgot|verify|contact|settings)$|^checkout-/.test(r) ? 'form'
+      : /^(signin|signup|forgot|verify|contact|settings)$|^(checkout|unsub)-/.test(r) ? 'form'
+      : /^(admin|staff|teacher|school)$/.test(r) ? 'console'
+      : /^(welcome|schools)$/.test(r) ? 'landing'
+      : /^(pricing|plans)$/.test(r) ? 'plans'
+      : /^(unit|u-\d+)$/.test(r) ? 'unit'
+      : r === 'map' ? 'map'
       : /^(terms|privacy|privacy-kids|cookies|refund|help|news)$/.test(r) ? 'article'
-      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|plans|pricing)$/.test(r) ? 'rows' : 'cards';
+      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|target)$/.test(r) ? 'rows' : 'cards';
   async function boot() {
     await loadLang();
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in

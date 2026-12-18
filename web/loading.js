@@ -69,6 +69,16 @@
       profile: () => card(`<div class="skscore"><i class="sk skavatar"></i><span>${line('40%', 22)}${line('28%')}</span></div>`) + `<div class="skgrid sktiles">${Array.from({ length: 3 }, () => card(line('40%', 26) + line('70%'))).join('')}</div>` + rowList(4),
       form: () => `<div class="skform">${card(line('60%', 26) + line('80%') + '<i class="sk skfield"></i><i class="sk skfield"></i><i class="sk skfield"></i><i class="sk skbtn"></i>')}</div>`,
       article: () => card(line('54%', 28) + line('30%', 12) + lines('96%', '92%', '94%', '70%') + line('40%', 20) + lines('95%', '90%', '62%')),
+      // staff, admin and school consoles: the title, a row of tabs and a table
+      console: () => line('24%', 28) + `<div class="sktabs">${['84px', '96px', '72px', '90px'].map(w => `<i class="sk skchip" style="width:${w}"></i>`).join('')}</div>` + card(`<div class="sktr skth">${line('70%', 12).repeat(4)}</div>` + Array.from({ length: 7 }, () => `<div class="sktr">${line('80%').repeat(4)}</div>`).join('')),
+      // the welcome and schools pages: a big headline with two buttons, then cards
+      landing: () => `<div class="skhero">${line('88%', 40)}${line('64%', 40)}${line('78%')}${line('56%')}<span><i class="sk skbtn"></i><i class="sk skbtn"></i></span></div>` + `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}`)).join('')}</div>`,
+      // prices and plans: three tall cards side by side
+      plans: () => line('40%', 28) + `<div class="skgrid">${Array.from({ length: 3 }, () => card(line('50%', 18) + line('60%', 34) + lines('90%', '84%', '76%', '88%') + '<i class="sk skbtn"></i>')).join('')}</div>`,
+      // one unit: its header, then the list of activities
+      unit: () => `<div class="skhero">${line('30%', 12)}${line('70%', 34)}${line('86%')}${line('40%', 10)}</div>` + rowList(6),
+      // the concept map: zoom buttons and the map
+      map: () => `<div class="sktabs">${['96px', '96px', '80px'].map(w => `<i class="sk skchip" style="width:${w}"></i>`).join('')}</div><i class="sk skmap"></i>`,
       cards: () => `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}${line('60%')}`)).join('')}</div>` + card(`${line('30%', 18)}${line('96%')}${line('88%')}${line('72%')}`),
     };
     s.innerHTML = (SHAPES[kind] || SHAPES.cards)();
