@@ -107,4 +107,9 @@ t('learner typing: minus signs, leaves with commas, labels and x in working', ()
   const s = { type: 'steps', pts: 3, answer: 48, tol: 0.01, methods: [[48, 96]] };
   assert.equal(G.grade(s, { w: ['P: 4 x 12 = 48', '48 × 2 = 96'], v: '50' }).frac, 2 / 3);
 });
+t('units after a working answer (cm3, cm^3) and after an expression (2n + 6 kg)', () => {
+  const s = { type: 'steps', pts: 2, answer: 4500, tol: 0.01, methods: [[9000]] };
+  for (const v of ['4500 cm3', '4500 cm^3', '4500 cm³', '4,500 cm3']) assert.ok(G.grade(s, { w: [], v }).ok, v);
+  assert.ok(G.grade({ type: 'expr', expr: '2n+6', vars: 'n' }, '2n + 6 kg').ok);
+});
 console.log(`${n} passed`);
