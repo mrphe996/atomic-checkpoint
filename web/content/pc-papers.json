@@ -2041,27 +2041,27 @@
  },
  {
   "id": "mat7-f-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "F",
   "level": "hard",
   "stage": 7,
   "number": 1,
-  "title": "Maths · Stage 7 · Set F · Paper 1",
+  "title": "Mathematics · Stage 7 · Set F · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "mat7-f-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "F",
   "level": "hard",
   "stage": 7,
   "number": 2,
-  "title": "Maths · Stage 7 · Set F · Paper 2",
+  "title": "Mathematics · Stage 7 · Set F · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "mat7-g-p1",

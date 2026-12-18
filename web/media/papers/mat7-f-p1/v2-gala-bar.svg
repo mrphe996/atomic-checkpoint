@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="200" viewBox="0 0 680 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="200" fill="#fff"/>
+<rect x="60.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="130.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="200.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="270.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2"/>
+<rect x="340.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2"/>
+<rect x="410.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2"/>
+<rect x="480.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2"/>
+<rect x="550.0" y="90.0" width="70.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2"/>
+<path d="M 60 80 L 60 70 L 270.0 70 L 270.0 80" fill="none" stroke="#222222" stroke-width="1.8"/>
+<text x="165.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">backstroke: 27 swimmers</text>
+<path d="M 270.0 156 L 270.0 166 L 620 166 L 620 156" fill="none" stroke="#222222" stroke-width="1.8"/>
+<text x="445.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">other swimmers: ?</text>
+</svg>

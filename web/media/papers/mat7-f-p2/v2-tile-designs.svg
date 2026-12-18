@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="230" viewBox="0 0 730 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="730" height="230" fill="#fff"/>
+<path d="M 30.0 170.0 L 150.0 170.0 L 200.0 80.0 L 80.0 80.0 Z" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="115.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<path d="M 255.0 170.0 L 385.0 170.0 L 320.0 57.4 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="320.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">Q</text>
+<path d="M 480.0 50.0 L 530.0 100.0 L 480.0 180.0 L 430.0 100.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="480.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">R</text>
+<path d="M 640.0 115.0 L 640.0 53.0 L 674.0 53.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.2"/>
+<path d="M 640.0 115.0 L 702.0 115.0 L 702.0 149.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.2"/>
+<path d="M 640.0 115.0 L 640.0 177.0 L 606.0 177.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.2"/>
+<path d="M 640.0 115.0 L 578.0 115.0 L 578.0 81.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.2"/>
+<text x="640.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">S</text>
+</svg>
