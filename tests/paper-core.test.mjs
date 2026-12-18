@@ -136,4 +136,14 @@ t('graph: one wrong point costs one point; extra points beyond the number asked 
   assert.equal(G.grade(q, { pts: [[1, 2], [2, 4], [3, 6], [4, 8], [5, 1]] }).frac, 0.75);
   assert.ok(G.grade(q, { pts: [[1, 2], [2, 4], [3, 6], [4, 8]] }).ok);
 });
+t('number words past twenty, "about 12", and yes/no cells with a reason', () => {
+  for (const [s, v] of [['forty', 40], ['Forty-five.', 45], ['forty five', 45], ['one hundred', 100], ['two hundred and forty', 240], ['about 12', 12], ['~12', 12], ['approximately 0.5', 0.5], ['about forty', 40]]) assert.equal(G.parseNum(s), v, s);
+  for (const s of ['five five', 'twelve apples', 'forty twenty', 'about']) assert.equal(G.parseNum(s), null, s);
+  const tbl = { type: 'table', rows: [['a', { ans: 12, tol: 1 }, { ans: 'no' }], ['b', { ans: 40 }, { ans: 'yes' }]] };
+  assert.equal(G.grade(tbl, [{ 1: 'about 12 g', 2: 'No it doesnt' }, { 1: 'forty', 2: 'yes, it sinks' }]).frac, 1);
+  assert.equal(G.grade(tbl, [{ 1: '12', 2: 'yes no' }, { 1: '40', 2: 'no, yes' }]).frac, 0.5);
+  const m = (q, w, v) => G.grade({ type: 'steps', pts: 2, ...q }, { w, v }).frac;
+  assert.equal(m({ answer: 80, tol: 1, methods: [[160]] }, ['160 / 2'], 'about 80 °C'), 1);
+  assert.equal(m({ answer: 45, methods: [[90]] }, ['90 / 2'], 'forty five'), 1);
+});
 console.log(`${n} passed`);
