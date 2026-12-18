@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="450" viewBox="0 0 740 450" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="450" fill="#fff"/>
+<text x="20.0" y="80.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">North hillside</text>
+<line x1="110.0" y1="150.0" x2="702.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="145.0" x2="120.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="120.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">16</text>
+<line x1="146.0" y1="145.0" x2="146.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="172.0" y1="145.0" x2="172.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="172.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">18</text>
+<line x1="198.0" y1="145.0" x2="198.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="224.0" y1="145.0" x2="224.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="224.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">20</text>
+<line x1="250.0" y1="145.0" x2="250.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="276.0" y1="145.0" x2="276.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="276.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">22</text>
+<line x1="302.0" y1="145.0" x2="302.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="328.0" y1="145.0" x2="328.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="328.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">24</text>
+<line x1="354.0" y1="145.0" x2="354.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="380.0" y1="145.0" x2="380.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="380.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">26</text>
+<line x1="406.0" y1="145.0" x2="406.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="432.0" y1="145.0" x2="432.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="432.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">28</text>
+<line x1="458.0" y1="145.0" x2="458.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="484.0" y1="145.0" x2="484.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="484.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">30</text>
+<line x1="510.0" y1="145.0" x2="510.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="536.0" y1="145.0" x2="536.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="536.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">32</text>
+<line x1="562.0" y1="145.0" x2="562.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="588.0" y1="145.0" x2="588.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="588.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">34</text>
+<line x1="614.0" y1="145.0" x2="614.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="640.0" y1="145.0" x2="640.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="640.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">36</text>
+<line x1="666.0" y1="145.0" x2="666.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="692.0" y1="145.0" x2="692.0" y2="155.0" stroke="#222222" stroke-width="1.2"/>
+<text x="692.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">38</text>
+<circle cx="380.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="432.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="458.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="484.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="484.0" cy="118.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="510.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="510.0" cy="118.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="510.0" cy="100.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="536.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="562.0" cy="136.0" r="7.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="406.0" y="198.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">thickness of cork (mm)</text>
+<text x="20.0" y="270.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">South hillside</text>
+<line x1="110.0" y1="340.0" x2="702.0" y2="340.0" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="335.0" x2="120.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="120.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">16</text>
+<line x1="146.0" y1="335.0" x2="146.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="172.0" y1="335.0" x2="172.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="172.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">18</text>
+<line x1="198.0" y1="335.0" x2="198.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="224.0" y1="335.0" x2="224.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="224.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">20</text>
+<line x1="250.0" y1="335.0" x2="250.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="276.0" y1="335.0" x2="276.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="276.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">22</text>
+<line x1="302.0" y1="335.0" x2="302.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="328.0" y1="335.0" x2="328.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="328.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">24</text>
+<line x1="354.0" y1="335.0" x2="354.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="380.0" y1="335.0" x2="380.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="380.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">26</text>
+<line x1="406.0" y1="335.0" x2="406.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="432.0" y1="335.0" x2="432.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="432.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">28</text>
+<line x1="458.0" y1="335.0" x2="458.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="484.0" y1="335.0" x2="484.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="484.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">30</text>
+<line x1="510.0" y1="335.0" x2="510.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="536.0" y1="335.0" x2="536.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="536.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">32</text>
+<line x1="562.0" y1="335.0" x2="562.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="588.0" y1="335.0" x2="588.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="588.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">34</text>
+<line x1="614.0" y1="335.0" x2="614.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="640.0" y1="335.0" x2="640.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="640.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">36</text>
+<line x1="666.0" y1="335.0" x2="666.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="692.0" y1="335.0" x2="692.0" y2="345.0" stroke="#222222" stroke-width="1.2"/>
+<text x="692.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">38</text>
+<circle cx="172.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="328.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="406.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="484.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="536.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="562.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="588.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="588.0" cy="308.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="614.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="640.0" cy="326.0" r="7.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<text x="406.0" y="388.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">thickness of cork (mm)</text>
+</svg>

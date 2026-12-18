@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="486" viewBox="0 0 640 486" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="486" fill="#fff"/>
+<path d="M 144 40 L 196 40 L 196 330 Q 196 350 182 360 L 176 400 L 164 400 L 158 360 Q 144 350 144 330 Z" fill="#FDF3F5" stroke="#222222" stroke-width="2.5"/>
+<line x1="150.0" y1="48.0" x2="190.0" y2="48.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="54.0" x2="190.0" y2="54.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="60.0" x2="190.0" y2="60.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="66.0" x2="190.0" y2="66.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="72.0" x2="190.0" y2="72.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="78.0" x2="190.0" y2="78.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="84.0" x2="190.0" y2="84.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="90.0" x2="190.0" y2="90.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="96.0" x2="190.0" y2="96.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="102.0" x2="190.0" y2="102.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="108.0" x2="190.0" y2="108.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="114.0" x2="190.0" y2="114.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="120.0" x2="190.0" y2="120.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="126.0" x2="190.0" y2="126.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="132.0" x2="190.0" y2="132.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="138.0" x2="190.0" y2="138.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="144.0" x2="190.0" y2="144.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="150.0" x2="190.0" y2="150.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="156.0" x2="190.0" y2="156.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="162.0" x2="190.0" y2="162.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="168.0" x2="190.0" y2="168.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="174.0" x2="190.0" y2="174.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="180.0" x2="190.0" y2="180.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="186.0" x2="190.0" y2="186.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="192.0" x2="190.0" y2="192.0" stroke="#0149AF" stroke-width="2.2"/>
+<line x1="150.0" y1="198.0" x2="190.0" y2="198.0" stroke="#0149AF" stroke-width="2.2"/>
+<ellipse cx="156.5" cy="214.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(14.507219355643763 156.5 214.0)"/>
+<ellipse cx="171.2" cy="214.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(26.547017026623017 171.2 214.0)"/>
+<ellipse cx="185.0" cy="214.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(25.339499799925022 185.0 214.0)"/>
+<ellipse cx="154.1" cy="226.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-2.0626407373136786 154.1 226.0)"/>
+<ellipse cx="171.8" cy="226.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(8.938473188215454 171.8 226.0)"/>
+<ellipse cx="185.6" cy="226.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-23.207642120811336 185.6 226.0)"/>
+<ellipse cx="155.9" cy="238.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-15.205630042810181 155.9 238.0)"/>
+<ellipse cx="170.2" cy="238.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(4.436471275686046 170.2 238.0)"/>
+<ellipse cx="182.1" cy="238.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-16.99621197216911 182.1 238.0)"/>
+<ellipse cx="155.1" cy="250.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(24.980722308513116 155.1 250.0)"/>
+<ellipse cx="171.1" cy="250.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-20.423747258517707 171.1 250.0)"/>
+<ellipse cx="185.2" cy="250.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-21.67395489606581 185.2 250.0)"/>
+<ellipse cx="156.5" cy="262.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(-22.398046046983815 156.5 262.0)"/>
+<ellipse cx="168.0" cy="262.0" rx="6.0" ry="3.5" fill="#FDE3D2" stroke="#222222" stroke-width="1" transform="rotate(22.284284683456924 168.0 262.0)"/>
+<ellipse cx="170.0" cy="300.0" rx="16.0" ry="22.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<path d="M 140 404 Q 170 396 200 404 L 210 430 L 130 430 Z" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<text x="236.0" y="444.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">nerve cell</text>
+<line x1="232.0" y1="440.0" x2="206.0" y2="420.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="237.0" y1="95.0" x2="192.0" y2="100.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="192.0" cy="100.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="246.0" y="100.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">stack of about 1000 thin discs; they hold a</text>
+<text x="246.0" y="118.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">substance that changes when light hits it</text>
+<line x1="237.0" y1="231.0" x2="192.0" y2="236.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="192.0" cy="236.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="246.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">many mitochondria</text>
+<line x1="237.0" y1="295.0" x2="186.0" y2="300.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="186.0" cy="300.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="246.0" y="300.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">nucleus</text>
+<line x1="237.0" y1="375.0" x2="178.0" y2="384.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="178.0" cy="384.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="246.0" y="380.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">narrow end touching a nerve cell</text>
+<text x="20.0" y="472.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400" font-style="italic">drawn very large: the real cell is about 0.06 mm long and 0.002 mm wide</text>
+</svg>

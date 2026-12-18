@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="195" viewBox="0 0 740 195" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="195" fill="#fff"/>
+<rect x="40.0" y="60.0" width="260.0" height="70.0" rx="2" fill="#CFCFCF" stroke="#222222" stroke-width="2.5"/>
+<circle cx="70.0" cy="80.0" r="5.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="270.0" cy="80.0" r="5.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<line x1="70.0" y1="80.0" x2="270.0" y2="80.0" stroke="#222222" stroke-width="1.6"/>
+<text x="170.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">set-up 1: concrete post</text>
+<path d="M 420 95 C 420 45 500 45 520 70 C 540 45 620 45 640 70 C 700 60 700 130 640 125 C 620 150 540 150 520 125 C 500 150 420 145 420 95 Z" fill="#F6E2C2" stroke="#222222" stroke-width="2.5"/>
+<circle cx="560.0" cy="95.0" r="16.0" fill="#6B4A2B" stroke="#222222" stroke-width="1.5"/>
+<rect x="640.0" y="82.0" width="90.0" height="18.0" rx="3" fill="#D8B98C" stroke="#222222" stroke-width="2"/>
+<line x1="450.0" y1="91.0" x2="725.0" y2="91.0" stroke="#222222" stroke-width="1.6"/>
+<text x="575.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">set-up 2: guitar (hollow box)</text>
+<text x="170.0" y="160.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">string between nails</text>
+<text x="575.0" y="175.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">string over a thin wooden top</text>
+</svg>

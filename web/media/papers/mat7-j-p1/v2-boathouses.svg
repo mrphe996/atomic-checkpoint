@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="290" viewBox="0 0 600 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="290" fill="#fff"/>
+<line x1="30.0" y1="230.0" x2="30.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="76.0" y1="230.0" x2="76.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="30.0" y1="230.0" x2="76.0" y2="230.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="30.0" y1="184.0" x2="76.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="30.0" y1="184.0" x2="53.0" y2="144.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="53.0" y1="144.0" x2="76.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<text x="53.0" y="266.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1 boathouse</text>
+<line x1="146.0" y1="230.0" x2="146.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="192.0" y1="230.0" x2="192.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="238.0" y1="230.0" x2="238.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="146.0" y1="230.0" x2="192.0" y2="230.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="146.0" y1="184.0" x2="192.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="146.0" y1="184.0" x2="169.0" y2="144.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="169.0" y1="144.0" x2="192.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="192.0" y1="230.0" x2="238.0" y2="230.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="192.0" y1="184.0" x2="238.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="192.0" y1="184.0" x2="215.0" y2="144.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="215.0" y1="144.0" x2="238.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<text x="192.0" y="266.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">2 boathouses</text>
+<line x1="308.0" y1="230.0" x2="308.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="354.0" y1="230.0" x2="354.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="400.0" y1="230.0" x2="400.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="446.0" y1="230.0" x2="446.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="308.0" y1="230.0" x2="354.0" y2="230.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="308.0" y1="184.0" x2="354.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="308.0" y1="184.0" x2="331.0" y2="144.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="331.0" y1="144.0" x2="354.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="354.0" y1="230.0" x2="400.0" y2="230.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="354.0" y1="184.0" x2="400.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="354.0" y1="184.0" x2="377.0" y2="144.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="377.0" y1="144.0" x2="400.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="400.0" y1="230.0" x2="446.0" y2="230.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="400.0" y1="184.0" x2="446.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="400.0" y1="184.0" x2="423.0" y2="144.0" stroke="#F08A4B" stroke-width="5"/>
+<line x1="423.0" y1="144.0" x2="446.0" y2="184.0" stroke="#F08A4B" stroke-width="5"/>
+<text x="377.0" y="266.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">3 boathouses</text>
+</svg>
