@@ -1,6 +1,6 @@
 """Progress Check render check: opens every paper in a real browser and fails if anything a learner sees is broken.
   python3 tools/pc_render_check.py [paper-id ...]      (default: every paper in web/content/demo/papers; server on :8765)
-Pages checked per paper: the printed paper (#pcd-) and the mark scheme (#pcms-); and every picture file on its own.
+Pages checked per paper: the paper (#pcd-) and the mark scheme (#pcms-), on screen and in print mode,; and every picture file on its own.
   MATH   a formula KaTeX could not build, raw TeX left in the text, site CSS leaking into a formula (the .mclose bug of
          18 Dec 2026: a round close button drawn over ")" and grey bars beside fractions), maths left untypeset in a
          Maths paper (√, ², 3/4 as plain text)
@@ -120,6 +120,10 @@ def run(ids):
                 pg.wait_for_function("[...document.querySelectorAll('#pcSheet img')].every(i => i.complete)", timeout=20000)
                 pg.wait_for_timeout(600)   # typesetting runs from a MutationObserver
                 bad += [f'{view}: {x}' for x in pg.evaluate(PAGE_JS, maths)] + [f'{view}: PAGE error {e}' for e in errs]
+                # the same page as the printer gets it (print CSS, the pc-print class the Download button adds)
+                pg.evaluate("document.body.classList.add('pc-print')"); pg.emulate_media(media='print')
+                bad += [f'{view} printed: {x}' for x in pg.evaluate(PAGE_JS, maths) if 'out of its box' not in x]
+                pg.emulate_media(media='screen'); pg.evaluate("document.body.classList.remove('pc-print')")
                 if not checked and maths and view == 'pcd': selftest(pg); checked = True
             for f in sorted({q['img'] for q in P[pid]['items'] if q.get('img')}):
                 if not f.endswith('.svg'): continue
