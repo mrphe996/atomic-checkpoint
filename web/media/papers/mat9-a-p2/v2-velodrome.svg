@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="350" viewBox="0 0 700 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="350" fill="#fff"/>
+<path d="M 220 56 L 470 56 A 114 114 0 0 1 470 284 L 220 284 A 114 114 0 0 1 220 56 Z" fill="#EFE6D6" stroke="none" stroke-width="0"/>
+<path d="M 220 90 L 470 90 A 80 80 0 0 1 470 250 L 220 250 A 80 80 0 0 1 220 90 Z" fill="#E3F1E3" stroke="none" stroke-width="0"/>
+<path d="M 220 82 L 470 82 A 88 88 0 0 1 470 258 L 220 258 A 88 88 0 0 1 220 82 Z" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<path d="M 220 70 L 470 70 A 100 100 0 0 1 470 270 L 220 270 A 100 100 0 0 1 220 70 Z" fill="none" stroke="#DD0035" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="470.0" y1="170.0" x2="546.2" y2="126.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="470.0" cy="170.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="506.0" y="142.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="700">22 m</text>
+<line x1="132.0" y1="170.0" x2="120.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<text x="112.0" y="175.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="700">3 m</text>
+<circle cx="220.0" cy="170.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="220.0" y1="56.0" x2="220.0" y2="284.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="470.0" y1="56.0" x2="470.0" y2="284.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="60.0" y1="330.0" x2="100.0" y2="330.0" stroke="#0149AF" stroke-width="2.5"/>
+<text x="108.0" y="335.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">inside line (Ana)</text>
+<line x1="300.0" y1="330.0" x2="340.0" y2="330.0" stroke="#DD0035" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="348.0" y="335.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">line 3 m further out on the bends (Ben)</text>
+</svg>

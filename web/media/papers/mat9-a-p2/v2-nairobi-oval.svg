@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="350" viewBox="0 0 680 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="350" fill="#fff"/>
+<path d="M 210 30 L 460 30 A 130 130 0 0 1 460 290 L 210 290 A 130 130 0 0 1 210 30 Z" fill="#E7B49A" stroke="none" stroke-width="0"/>
+<path d="M 210 60 L 460 60 A 100 100 0 0 1 460 260 L 210 260 A 100 100 0 0 1 210 60 Z" fill="#CFE8C9" stroke="#222222" stroke-width="2.5"/>
+<text x="335.0" y="165.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">grass</text>
+<line x1="210.0" y1="312.0" x2="460.0" y2="312.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="210.0" y1="307.0" x2="210.0" y2="317.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="460.0" y1="307.0" x2="460.0" y2="317.0" stroke="#222222" stroke-width="1.2"/>
+<text x="335.0" y="333.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">85 m</text>
+<line x1="210.0" y1="260.0" x2="210.0" y2="312.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="460.0" y1="260.0" x2="460.0" y2="312.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="600.0" y="50.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">track</text>
+</svg>

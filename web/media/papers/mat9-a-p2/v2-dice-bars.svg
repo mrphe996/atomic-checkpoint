@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="400" viewBox="0 0 610 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="610" height="400" fill="#fff"/>
+<line x1="90.0" y1="320.0" x2="570.0" y2="320.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="305.6" x2="570.0" y2="305.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="291.1" x2="570.0" y2="291.1" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="276.7" x2="570.0" y2="276.7" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="262.2" x2="570.0" y2="262.2" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="247.8" x2="570.0" y2="247.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="233.3" x2="570.0" y2="233.3" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="218.9" x2="570.0" y2="218.9" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="204.4" x2="570.0" y2="204.4" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="190.0" x2="570.0" y2="190.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="175.6" x2="570.0" y2="175.6" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="161.1" x2="570.0" y2="161.1" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="146.7" x2="570.0" y2="146.7" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="132.2" x2="570.0" y2="132.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="117.8" x2="570.0" y2="117.8" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="103.3" x2="570.0" y2="103.3" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="88.9" x2="570.0" y2="88.9" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="74.4" x2="570.0" y2="74.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="60.0" x2="570.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="82.0" y="296.1" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<text x="82.0" y="267.2" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<text x="82.0" y="238.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<text x="82.0" y="209.4" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<text x="82.0" y="180.6" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<text x="82.0" y="151.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<text x="82.0" y="122.8" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">70</text>
+<text x="82.0" y="93.9" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">80</text>
+<text x="82.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">90</text>
+<rect x="106.0" y="83.1" width="48.0" height="236.9" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="130.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<rect x="186.0" y="201.6" width="48.0" height="118.4" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="210.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<rect x="266.0" y="190.0" width="48.0" height="130.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="290.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<rect x="346.0" y="181.3" width="48.0" height="138.7" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="370.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<rect x="426.0" y="207.3" width="48.0" height="112.7" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="450.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<rect x="506.0" y="190.0" width="48.0" height="130.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="530.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">6</text>
+<line x1="90.0" y1="320.0" x2="570.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="330.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">number on the dice</text>
+<text x="46.6" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 46.6 190.0)">frequency</text>
+<text x="130.0" y="75.1" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">82</text>
+<text x="210.0" y="193.6" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">41</text>
+<text x="290.0" y="182.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">45</text>
+<text x="370.0" y="173.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">48</text>
+<text x="450.0" y="199.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">39</text>
+<text x="530.0" y="182.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">45</text>
+</svg>

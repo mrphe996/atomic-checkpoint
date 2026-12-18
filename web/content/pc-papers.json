@@ -2880,6 +2880,30 @@
   "questions": 14
  },
  {
+  "id": "mat9-a-p1",
+  "subject": "Mathematics",
+  "set": "A",
+  "level": "normal",
+  "stage": 9,
+  "number": 1,
+  "title": "Mathematics · Stage 9 · Set A · Paper 1",
+  "minutes": 60,
+  "max": 50,
+  "questions": 22
+ },
+ {
+  "id": "mat9-a-p2",
+  "subject": "Mathematics",
+  "set": "A",
+  "level": "normal",
+  "stage": 9,
+  "number": 2,
+  "title": "Mathematics · Stage 9 · Set A · Paper 2",
+  "minutes": 60,
+  "max": 50,
+  "questions": 22
+ },
+ {
   "id": "mat9-b-p1",
   "subject": "Mathematics",
   "set": "B",
@@ -2899,30 +2923,6 @@
   "stage": 9,
   "number": 2,
   "title": "Mathematics · Stage 9 · Set B · Paper 2",
-  "minutes": 60,
-  "max": 50,
-  "questions": 23
- },
- {
-  "id": "mat9-a-p1",
-  "subject": "Maths",
-  "set": "A",
-  "level": "normal",
-  "stage": 9,
-  "number": 1,
-  "title": "Maths · Stage 9 · Set A · Paper 1",
-  "minutes": 60,
-  "max": 50,
-  "questions": 23
- },
- {
-  "id": "mat9-a-p2",
-  "subject": "Maths",
-  "set": "A",
-  "level": "normal",
-  "stage": 9,
-  "number": 2,
-  "title": "Maths · Stage 9 · Set A · Paper 2",
   "minutes": 60,
   "max": 50,
   "questions": 23

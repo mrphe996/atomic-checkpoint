@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="308" viewBox="0 0 516 308" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="516" height="308" fill="#fff"/>
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#287C34" stroke-width="3"/></pattern></defs>
+<rect x="60.0" y="30.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="30.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="30.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="126.0" y="30.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="30.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="30.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="192.0" y="30.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="30.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="30.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="258.0" y="30.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="30.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="30.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="324.0" y="30.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="324.0" y="30.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="390.0" y="30.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="390.0" y="30.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="60.0" y="82.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="82.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="82.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="126.0" y="82.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="82.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="82.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="192.0" y="82.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="82.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="82.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="258.0" y="82.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="82.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="82.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="324.0" y="82.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="324.0" y="82.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="390.0" y="82.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="390.0" y="82.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="60.0" y="134.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="134.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="134.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="126.0" y="134.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="134.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="134.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="192.0" y="134.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="134.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="134.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="258.0" y="134.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="134.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="134.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="324.0" y="134.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="324.0" y="134.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="390.0" y="134.0" width="66.0" height="52.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="390.0" y="134.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="60.0" y="186.0" width="66.0" height="52.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="186.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="186.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="126.0" y="186.0" width="66.0" height="52.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="186.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="126.0" y="186.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="192.0" y="186.0" width="66.0" height="52.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="186.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="192.0" y="186.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="258.0" y="186.0" width="66.0" height="52.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="186.0" width="66.0" height="52.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0"/>
+<rect x="258.0" y="186.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="324.0" y="186.0" width="66.0" height="52.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="324.0" y="186.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="390.0" y="186.0" width="66.0" height="52.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="390.0" y="186.0" width="66.0" height="52.0" rx="0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<rect x="60.0" y="30.0" width="396.0" height="208.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<rect x="60.0" y="268.0" width="34.0" height="22.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="1"/>
+<text x="104.0" y="284.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">syrup</text>
+<rect x="210.0" y="268.0" width="34.0" height="22.0" rx="0" fill="url(#hatch)" stroke="#222222" stroke-width="1"/>
+<text x="254.0" y="284.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pistachio</text>
+</svg>
