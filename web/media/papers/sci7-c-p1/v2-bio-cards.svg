@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="440" fill="#fff"/>
+<rect x="10.0" y="10.0" width="236.0" height="200.0" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="30.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">A</text>
+<ellipse cx="128.0" cy="96.0" rx="40.0" ry="40.0" fill="#F2A3A3" stroke="#DD0035" stroke-width="2"/>
+<ellipse cx="128.0" cy="96.0" rx="18.0" ry="18.0" fill="#F7C6C6" stroke="none" stroke-width="0"/>
+<text x="128.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">about 0.008 mm across;</text>
+<text x="128.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">carries oxygen</text>
+<rect x="260.0" y="10.0" width="236.0" height="200.0" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="280.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">B</text>
+<ellipse cx="313.0" cy="64.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="313.0" cy="64.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="373.0" cy="64.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="373.0" cy="64.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="433.0" cy="64.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="433.0" cy="64.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="331.0" cy="82.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="331.0" cy="82.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="391.0" cy="82.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="391.0" cy="82.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="451.0" cy="82.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="451.0" cy="82.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="313.0" cy="100.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="313.0" cy="100.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="373.0" cy="100.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="373.0" cy="100.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="433.0" cy="100.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="433.0" cy="100.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="331.0" cy="118.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="331.0" cy="118.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="391.0" cy="118.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="391.0" cy="118.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="451.0" cy="118.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="451.0" cy="118.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="313.0" cy="136.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="313.0" cy="136.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="373.0" cy="136.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="373.0" cy="136.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<ellipse cx="433.0" cy="136.0" rx="28.0" ry="8.0" fill="#F4B3B3" stroke="#DD0035" stroke-width="1.2"/>
+<circle cx="433.0" cy="136.0" r="2.2" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="378.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">many muscle cells of the</text>
+<text x="378.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">same kind, side by side</text>
+<rect x="510.0" y="10.0" width="236.0" height="200.0" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="530.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">C</text>
+<path d="M 628 141.0 C 558.0 91.0 583.0 41.0 628 71.0 C 673.0 41.0 698.0 91.0 628 141.0 Z" fill="#E86A7A" stroke="#DD0035" stroke-width="2"/>
+<text x="628.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">pumps blood; has muscle,</text>
+<text x="628.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">nerve and fat tissue</text>
+<rect x="10.0" y="224.0" width="236.0" height="200.0" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="30.0" y="254.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">D</text>
+<path d="M 128 310 Q 83.0 305.5 38 265" fill="none" stroke="#DD0035" stroke-width="3"/>
+<path d="M 128 316 Q 83.0 313.5 38 273" fill="none" stroke="#0149AF" stroke-width="3"/>
+<path d="M 128 310 Q 173.0 305.5 218 265" fill="none" stroke="#DD0035" stroke-width="3"/>
+<path d="M 128 316 Q 173.0 313.5 218 273" fill="none" stroke="#0149AF" stroke-width="3"/>
+<path d="M 128 310 Q 83.0 314.5 38 355" fill="none" stroke="#DD0035" stroke-width="3"/>
+<path d="M 128 316 Q 83.0 322.5 38 363" fill="none" stroke="#0149AF" stroke-width="3"/>
+<path d="M 128 310 Q 173.0 314.5 218 355" fill="none" stroke="#DD0035" stroke-width="3"/>
+<path d="M 128 316 Q 173.0 322.5 218 363" fill="none" stroke="#0149AF" stroke-width="3"/>
+<path d="M 128 310 Q 128.0 304.0 128 250" fill="none" stroke="#DD0035" stroke-width="3"/>
+<path d="M 128 316 Q 128.0 312.0 128 258" fill="none" stroke="#0149AF" stroke-width="3"/>
+<path d="M 128 330.25 C 96.5 307.75 107.75 285.25 128 298.75 C 148.25 285.25 159.5 307.75 128 330.25 Z" fill="#E86A7A" stroke="#DD0035" stroke-width="2"/>
+<text x="128.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">heart and blood vessels</text>
+<text x="128.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">working together</text>
+<rect x="260.0" y="224.0" width="236.0" height="200.0" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="280.0" y="254.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">E</text>
+<circle cx="378.0" cy="310.0" r="42.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="396.0" cy="310.0" r="17.0" fill="#6FA6D9" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="400.0" cy="310.0" r="8.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 336 310 L 308 316" fill="none" stroke="#F08A4B" stroke-width="5"/>
+<text x="378.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">lets you see; made of</text>
+<text x="378.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">several kinds of tissue</text>
+<rect x="510.0" y="224.0" width="236.0" height="200.0" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="530.0" y="254.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">F</text>
+<circle cx="552.0" cy="294.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="588.0" cy="294.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="624.0" cy="294.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="660.0" cy="294.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="696.0" cy="294.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="568.0" cy="326.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="604.0" cy="326.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="640.0" cy="326.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="676.0" cy="326.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<circle cx="712.0" cy="326.0" r="16.0" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/>
+<text x="628.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">a layer of fat cells, all</text>
+<text x="628.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">alike, under the skin</text>
+</svg>
