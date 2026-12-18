@@ -182,4 +182,10 @@ t('working: cm2 / m3 / litres, a currency before the number, and mtol for method
   const t = { type: 'steps', answer: 44, tol: 0.5, mtol: 0.001, pts: 3, methods: [[0.477]] };
   assert.equal(G.grade(t, { w: ['0.5'], v: '40' }).work.frac, 0); assert.equal(G.grade(t, { w: ['0.477'], v: '40' }).work.frac, 1);
 });
+t('ordinal answers and the typed minus in an expression form check', () => {
+  assert.equal(G.grade({ type: 'steps', answer: 20, tol: 0.01, pts: 2, methods: [] }, { w: [], v: '20th' }).ok, true);
+  assert.equal(G.grade({ type: 'steps', answer: 3, tol: 0.01, pts: 2, methods: [] }, { w: [], v: '3rd term' }).ok, true);
+  const q = { type: 'expr', expr: '4n-4', vars: 'n', must: ['^(4n-4|-4\\+4n)$'] };
+  assert.ok(G.grade(q, '4n − 4').ok); assert.ok(!G.grade(q, '4(n − 1)').ok);
+});
 console.log(`${n} passed`);
