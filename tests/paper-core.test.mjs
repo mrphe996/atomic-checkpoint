@@ -208,4 +208,8 @@ t('a worded working line still gives its number', () => {
   const q = { type: 'steps', answer: 16, tol: 0.01, pts: 2, methods: [[41]] };
   assert.equal(G.grade(q, { w: ['41 tonnes removed'], v: '20' }).work.frac, 1);
 });
+t('a steps answer with a two-word unit', () => {
+  const q = { type: 'steps', answer: 10, tol: 0.01, pts: 2, methods: [] };
+  assert.ok(G.grade(q, { w: [], v: '10 snow leopards' }).ok); assert.ok(!G.grade(q, { w: [], v: '12 snow leopards' }).ok);
+});
 console.log(`${n} passed`);

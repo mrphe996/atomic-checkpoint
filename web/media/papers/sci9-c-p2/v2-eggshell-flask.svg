@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="390" viewBox="0 0 740 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="390" fill="#fff"/>
+<rect x="20.0" y="250.0" width="170.0" height="80.0" rx="8" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<rect x="45.0" y="270.0" width="120.0" height="40.0" rx="4" fill="#20302A" stroke="#222222" stroke-width="1.5"/>
+<text x="105.0" y="298.0" fill="#9BF0A8" stroke="none" text-anchor="middle" font-size="22" font-weight="600">186.52 g</text>
+<rect x="40.0" y="235.0" width="130.0" height="10.0" rx="3" fill="#CFCFCF" stroke="#222222" stroke-width="1.5"/>
+<line x1="105.0" y1="245.0" x2="105.0" y2="250.0" stroke="#222222" stroke-width="3"/>
+<path d="M 87 140 L 87 175 L 45 235 L 165 235 L 123 175 L 123 140" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="83.0" y="126.0" width="44.0" height="18.0" rx="3" fill="#7A5230" stroke="#222222" stroke-width="1.5"/>
+<path d="M 53 233 L 157 233 L 145 216 L 65 216 Z" fill="#F6EFD8" stroke="none" stroke-width="0"/>
+<rect x="97.0" y="180.0" width="16.0" height="50.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<rect x="99.0" y="200.0" width="12.0" height="28.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<path d="M 75 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 93 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 111 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 129 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<text x="105.0" y="370.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">1: sealed, at the start</text>
+<rect x="270.0" y="250.0" width="170.0" height="80.0" rx="8" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<rect x="295.0" y="270.0" width="120.0" height="40.0" rx="4" fill="#20302A" stroke="#222222" stroke-width="1.5"/>
+<text x="355.0" y="298.0" fill="#9BF0A8" stroke="none" text-anchor="middle" font-size="22" font-weight="600">?</text>
+<rect x="290.0" y="235.0" width="130.0" height="10.0" rx="3" fill="#CFCFCF" stroke="#222222" stroke-width="1.5"/>
+<line x1="355.0" y1="245.0" x2="355.0" y2="250.0" stroke="#222222" stroke-width="3"/>
+<path d="M 337 140 L 337 175 L 295 235 L 415 235 L 373 175 L 373 140" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="333.0" y="126.0" width="44.0" height="18.0" rx="3" fill="#7A5230" stroke="#222222" stroke-width="1.5"/>
+<path d="M 303 233 L 407 233 L 395 216 L 315 216 Z" fill="#F6EFD8" stroke="none" stroke-width="0"/>
+<rect x="347.0" y="180.0" width="16.0" height="50.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<rect x="349.0" y="200.0" width="12.0" height="28.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<path d="M 325 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 343 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 361 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 379 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<text x="355.0" y="370.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">2: sealed, fizzing over</text>
+<rect x="520.0" y="250.0" width="170.0" height="80.0" rx="8" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<rect x="545.0" y="270.0" width="120.0" height="40.0" rx="4" fill="#20302A" stroke="#222222" stroke-width="1.5"/>
+<text x="605.0" y="298.0" fill="#9BF0A8" stroke="none" text-anchor="middle" font-size="22" font-weight="600">186.44 g</text>
+<rect x="540.0" y="235.0" width="130.0" height="10.0" rx="3" fill="#CFCFCF" stroke="#222222" stroke-width="1.5"/>
+<line x1="605.0" y1="245.0" x2="605.0" y2="250.0" stroke="#222222" stroke-width="3"/>
+<path d="M 587 140 L 587 175 L 545 235 L 665 235 L 623 175 L 623 140" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="583.0" y="126.0" width="44.0" height="18.0" rx="3" fill="#7A5230" stroke="#222222" stroke-width="1.5"/>
+<path d="M 553 233 L 657 233 L 645 216 L 565 216 Z" fill="#F6EFD8" stroke="none" stroke-width="0"/>
+<rect x="597.0" y="180.0" width="16.0" height="50.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<rect x="599.0" y="200.0" width="12.0" height="28.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<path d="M 575 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 593 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 611 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<path d="M 629 230 l 6 -6 l 6 6 Z" fill="#F2EEE6" stroke="#222222" stroke-width="1"/>
+<text x="605.0" y="370.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">3: after the stopper was out</text>
+</svg>

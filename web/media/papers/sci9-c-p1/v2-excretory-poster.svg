@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="540" viewBox="0 0 560 540" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="540" fill="#fff"/>
+<rect x="10.0" y="10.0" width="540.0" height="520.0" rx="14" fill="#FFFDF7" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="46.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="22" font-weight="600">Know your body</text>
+<circle cx="280.0" cy="100.0" r="34.0" fill="#FBE9DC" stroke="#222222" stroke-width="2"/>
+<path d="M 262 132 L 298 132 L 300 150 Q 370 160 380 200 L 372 470 L 300 470 L 290 380 L 270 380 L 260 470 L 188 470 L 180 200 Q 190 160 260 150 Z" fill="#FBE9DC" stroke="#222222" stroke-width="2"/>
+<path d="M 232 218 C 198 214 196 282 232 280 C 246 276 236 262 242 250 C 236 238 246 222 232 218 Z" fill="#C9473E" stroke="#222222" stroke-width="2"/>
+<path d="M 241 252 C 252 300 258 320 266 352" fill="none" stroke="#E0A33A" stroke-width="4"/>
+<path d="M 328 218 C 362 214 364 282 328 280 C 314 276 324 262 318 250 C 324 238 314 222 328 218 Z" fill="#C9473E" stroke="#222222" stroke-width="2"/>
+<path d="M 319 252 C 308 300 302 320 294 352" fill="none" stroke="#E0A33A" stroke-width="4"/>
+<path d="M 252 352 Q 248 395 280 398 Q 312 395 308 352 Q 280 340 252 352 Z" fill="#F4D27A" stroke="#222222" stroke-width="2"/>
+<line x1="280.0" y1="398.0" x2="280.0" y2="430.0" stroke="#E0A33A" stroke-width="4"/>
+<line x1="437.0" y1="231.0" x2="352.0" y2="250.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="352.0" cy="250.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="446.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="400">P</text>
+<line x1="437.0" y1="311.0" x2="302.0" y2="320.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="302.0" cy="320.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="446.0" y="316.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="400">Q</text>
+<line x1="123.0" y1="367.0" x2="254.0" y2="372.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="254.0" cy="372.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="114.0" y="372.0" fill="#222222" stroke="none" text-anchor="end" font-size="20" font-weight="400">R</text>
+<line x1="123.0" y1="427.0" x2="280.0" y2="420.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="280.0" cy="420.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="114.0" y="432.0" fill="#222222" stroke="none" text-anchor="end" font-size="20" font-weight="400">S</text>
+<text x="280.0" y="512.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Drink plenty of water every day!</text>
+</svg>
