@@ -136,7 +136,7 @@
         out.frac = good / q.pairs.length; out.ok = good === q.pairs.length; out.detail = `${good}/${q.pairs.length} pairs correct`; break;
       }
       case 'explain': {
-        const txt = String(r || ''); const hits = q.rubric.map(p => p.kw.some(k => new RegExp(k, 'i').test(txt)));
+        const txt = String(r || ''), txt2 = txt.replace(/[−–]/g, '-'); const hits = q.rubric.map(p => p.kw.some(k => { const re = new RegExp(k, 'i'); return re.test(txt) || re.test(txt2); }));
         const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = n >= q.need;
         if (!q.brief && txt.trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }

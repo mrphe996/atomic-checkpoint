@@ -166,4 +166,8 @@ t('typed patterns: a final full stop and the typed minus sign do not lose the ma
   assert.ok(G.typedOk('−3', neg)); assert.ok(G.typedOk('−3', neg, 1)); assert.ok(!G.typedOk('3', neg));
   const p = ['/^\\s*0?\\.85\\s*$/']; assert.ok(G.typedOk('1 − 0.15 = 0.85', p)); assert.ok(!G.typedOk('0.85 = 1 − 0.15', p));   // the answer is what comes after the last =
 });
+t('explain points read the typed minus sign as -', () => {
+  const q = { type: 'explain', brief: 1, need: 1, rubric: [{ pt: 'compare', kw: ['-7\\s*<\\s*-4'] }] };
+  assert.ok(G.grade(q, '−7 < −4').ok); assert.ok(!G.grade(q, '−7 > −4').ok);
+});
 console.log(`${n} passed`);
