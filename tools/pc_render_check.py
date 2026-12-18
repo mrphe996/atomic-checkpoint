@@ -65,7 +65,8 @@ SVG_JS = r"""() => {
   for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const a = T[i], b = T[j];
     const x = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1), y = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1);
     const small = Math.min((a.x2 - a.x1) * (a.y2 - a.y1), (b.x2 - b.x1) * (b.y2 - b.y1));
-    if (x > 1 && y > 1 && x * y > 0.15 * small) out.push(`IMG labels on top of each other: ${JSON.stringify(a.s)} and ${JSON.stringify(b.s)}`); }
+    const same = a.s === b.s && Math.abs(a.x1 - b.x1) < 1 && Math.abs(a.y1 - b.y1) < 1;   // a label drawn twice in one place (a halo copy on top) is one label
+    if (!same && x > 1 && y > 1 && x * y > 0.15 * small) out.push(`IMG labels on top of each other: ${JSON.stringify(a.s)} and ${JSON.stringify(b.s)}`); }
   return out;
 }"""
 
