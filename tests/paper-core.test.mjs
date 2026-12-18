@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const PC = require('../shared/paper-core.js');
+const PC = require('../shared/paper-core.js'), G = require('../shared/grade-core.js');
 let n = 0; const t = (name, f) => { f(); n++; console.log('ok', name); };
 
 const SRC = `paper: test-p1
@@ -94,5 +94,9 @@ t('placed answers (table, graph, order, steps, expr): keys stay on the server, p
   assert.throws(() => PC.parse(one('order\nx\nspec: {bad')), /spec:/);
   assert.throws(() => PC.parse(one('mcq\nx')), /no choices/);
   assert.equal(PC.parse(one('order\nx\nspec: {"items":["a","b"],"pts":9,"options":[1]}')).items[0].pts, 1);   // a spec cannot change the marks or add choices
+});
+t('numbers with thousands commas and units with a plain 2 or 3', () => {
+  for (const [s, v] of [['16,000', 16000], ['1,25', 1.25], ['12,345.6', 12345.6], ['1,250', 1250], ['-3,000', -3000], ['0,5', 0.5]]) assert.equal(G.parseNum(s), v, s);
+  assert.ok(G.grade({ type: 'table', rows: [['x', { ans: 16000 }], ['y', { ans: 46 }]] }, { 0: { 1: '16,000 N/m2' }, 1: { 1: '46 cm3' } }).ok);
 });
 console.log(`${n} passed`);

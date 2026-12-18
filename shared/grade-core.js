@@ -17,6 +17,7 @@
     let t = String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '');
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
+    if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, '');   // 16,000 and 12,345.6 use commas for thousands; 1,25 stays a decimal comma
     t = t.replace(/[×x,\s]/gi, c => c === ',' ? '.' : ''); if (t === '') return null; const v = Number(t); return isFinite(v) ? v : null; };
   /* algebra: a small, safe expression evaluator used to mark typed expressions by value.
      Supports numbers, single-letter variables, + − × ÷ * / ^ ² ³, brackets, implicit multiplication (2x, 3(x+1), (a+b)(a−b)) and √. */
@@ -161,7 +162,7 @@
         let good = 0, tot = 0;
         q.rows.forEach((row, ri) => row.forEach((c, ci) => { if (c && typeof c === 'object') { tot++; const raw = (r[ri] || {})[ci];
           if (typeof c.ans === 'string') { const w = x => String(x || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/[.!]$/, ''); if (w(raw) === w(c.ans)) good++; }   // "a habitat." = "habitat"
-          else { const v = parseNum(String(raw == null ? '' : raw).replace(/\s*(°\s*c|[a-zµ°%$£€][a-zµ²³\/ ]*)$/i, '')); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
+          else { const v = parseNum(String(raw == null ? '' : raw).replace(/\s*(°\s*c|[a-zµ°%$£€][a-zµ²³\/ ]*[23]?)$/i, '')); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
         if (!out.ok) out.fb.push(q.hint || 'Find the pattern between the columns in the complete rows, then apply it to the blank cells.'); break;
       }
