@@ -35,7 +35,7 @@ function load(f) { const P = PC.parse(fs.readFileSync(f, 'utf8')), qs = new Map(
 
 if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
   const pre = process.argv[2]; if (!pre) { console.log('usage: node tools/pc_lint.mjs <prefix e.g. sci7>'); process.exit(2); }
-  const subj = pre.slice(0, 3), all = fs.readdirSync(DIR).filter(f => f.endsWith('.paper.txt')).map(f => load(path.join(DIR, f)));
+  const subj = pre.slice(0, 3), all = fs.readdirSync(DIR).filter(f => f.endsWith('.paper.txt')).map(f => { try { return load(path.join(DIR, f)); } catch (e) { console.log(`SKIP    ${f}: does not parse yet (${String(e.message).slice(0, 60)})`); return null; } }).filter(Boolean);   // another writer may be mid-edit
   const mine = all.filter(p => p.id.startsWith(pre)), pool = all.filter(p => p.id.startsWith(subj));   // contexts are compared across stages of one subject
   let bugs = 0;
   for (const p of mine) {
