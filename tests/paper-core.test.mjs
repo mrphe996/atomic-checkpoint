@@ -117,5 +117,6 @@ t('comparison signs are kept; a small slip in a table word is forgiven, an oppos
   const t = { type: 'table', rows: [['a', { ans: 'different' }], ['b', { ans: 'increase' }]] };
   assert.ok(G.grade(t, { 0: { 1: 'diffrent' }, 1: { 1: 'increase' } }).ok);
   assert.ok(!G.grade(t, { 0: { 1: 'different' }, 1: { 1: 'decrease' } }).ok);
+  assert.ok(G.grade({ type: 'table', rows: [['a', { ans: '5/11' }]] }, { 0: { 1: '5 / 11' } }).ok);
 });
 console.log(`${n} passed`);
