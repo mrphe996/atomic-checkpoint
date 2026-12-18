@@ -78,6 +78,7 @@ def selftest(pg):
     """the check must catch the bug it was built for, and the typesetter keeps the rules fixed on 18 Dec 2026"""
     assert pg.evaluate("AtomicMath.tex('−3/4')").startswith('-\\frac{3}'), 'a minus goes outside the fraction'
     assert pg.evaluate("AtomicMath.runs('Common mistake: 2.25 (6 × 3/8, multiplying').map(r => r.s)") == ['6 × 3/8'] and pg.evaluate("AtomicMath.runs('mistake: 5⁰ = 0 (thinking').map(r => r.s)") == ['5⁰ = 0'] and pg.evaluate("AtomicMath.runs('1.44 m³ (or 1 440 000 cm³); $273.60 (no ÷ 2 for AB² = 9').map(r => r.s)") == ['1.44 m³', '1 440 000 cm³', 'AB² = 9'], 'an open bracket in a sentence does not stop the maths'
+    assert pg.evaluate("AtomicMath.runs('mistake: √20.25 (= 4.5). Misconception').map(r => r.s)")[0] == '√20.25', 'an aside "(= 4.5)" does not stop the maths before it (mat9-b-p2, 19 Dec)'
     found = pg.evaluate("(js) => { const st = document.createElement('style'); st.textContent = '.mclose{border-radius:50%;border:1.5px solid #ccc;background:#fff}'; document.head.append(st);"
                         " const r = eval(js)(true); st.remove(); return r.some(x => x.includes('site CSS styles the formula')); }", PAGE_JS)
     assert found, 'the check finds site CSS drawn over a formula'

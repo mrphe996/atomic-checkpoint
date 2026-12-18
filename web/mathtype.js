@@ -123,7 +123,7 @@
     const word = (x, k, t) => x.k === 'w' && x.s.length > 1 && /[a-z]/.test(x.s) && !UNITS.has(x.s) && !(t[k - 1] && t[k - 1].k === 'n');
     return out.flatMap(r => { const segs = [[]]; r.toks.forEach((x, k) => word(x, k, r.toks) ? segs.push([]) : segs[segs.length - 1].push(x));
       return segs.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).flatMap(r => { const open = [], lone = new Set();
-      r.toks.forEach((x, k) => { if (x.s === '(') open.push(k); else if (x.s === ')') { if (open.length) open.pop(); else lone.add(k); } }); open.forEach(k => lone.add(k));
+      r.toks.forEach((x, k) => { if (x.s === '(') open.push(k); else if (x.s === ')') { if (open.length) { const o = open.pop(); const n = r.toks.slice(o + 1).find(y => y.k !== 'sp'); if (n && n.s === '=') lone.add(o).add(k); } else lone.add(k); } }); open.forEach(k => lone.add(k));   // "√20.25 (= 4.5)": an aside in brackets is its own run
       const parts = [[]]; r.toks.forEach((x, k) => lone.has(k) ? parts.push([]) : parts[parts.length - 1].push(x));
       return parts.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).map(r => {
       // a run cut off by bold text or punctuation: leave hanging signs (3 × n = **3n**) as text
