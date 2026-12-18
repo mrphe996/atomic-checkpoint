@@ -6,7 +6,7 @@
   },
   "questionFamilies": "content/private/pc2/plan/{mat,sci}{7,8,9}-library.json: families with id, strand, thinking skill, offStage flags (stage:9 = never plan for Stage 8)",
   "blueprints": "content/private/pc2/plan/{mat,sci}{7,8,9}-blueprint.json: 20 papers per subject-stage, each question's family, marks, level, context, avoidContexts",
-  "contextRegistry": "content/private/pc2/reviews/sci8-claims.txt (Stage 8 science contexts in use). Add a line BEFORE using a new context; tools/pc_lint.mjs also flags shared settings across stages.",
+  "contextRegistry": "content/private/pc2/reviews/claims.txt (contexts in use, all stages; Stage 8 science lines first). Add a line BEFORE using a new context; tools/pc_lint.mjs also flags shared settings across stages.",
   "pictures": "web/library/qfigs (all paper pictures by course, python3 tools/build_qfigs.py <course>); drawing helpers in content/private/pc2/figs/*.py; on-page graphs in web/app.js pcGrid and web/qengine.js",
   "guides": "content/private/pc2/{AUTHORING,PLANNER,REVIEW,FIX}.md",
   "cambridgeSamples": "frame and format only (never content): see claude/pc-paper-spec.md in the claude.ai project"
