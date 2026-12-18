@@ -12,10 +12,10 @@
 <line x1="370.0" y1="162.0" x2="520.0" y2="250.0" stroke="#222222" stroke-width="2.5"/><path d="M 510.0 249.2 L 520.0 250.0 L 514.4 241.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
 <rect x="520.0" y="22.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
 <text x="585.0" y="58.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 2</text>
-<text x="585.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">useful: as it moves faster</text>
+<text x="585.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">useful</text>
 <rect x="520.0" y="120.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
 <text x="585.0" y="156.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 3</text>
-<text x="585.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">useful: as it gets higher</text>
+<text x="585.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">useful</text>
 <rect x="520.0" y="220.0" width="130.0" height="60.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
 <text x="585.0" y="256.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="20" font-weight="700">box 4</text>
 <text x="585.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">wasted: in the surroundings</text>
