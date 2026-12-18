@@ -204,4 +204,8 @@ t('expression mark scheme never shows a pattern left-hand side', () => {
   assert.equal(G.answerText({ type: 'expr', expr: '(x-30)/2', show: 'f⁻¹(x) = (x − 30)/2', lhs: '(f\\s*⁻¹|y)' }), 'f⁻¹(x) = (x − 30)/2');
   assert.equal(G.answerText({ type: 'expr', expr: '2x+1', lhs: 'y' }), 'y = 2x+1');
 });
+t('a worded working line still gives its number', () => {
+  const q = { type: 'steps', answer: 16, tol: 0.01, pts: 2, methods: [[41]] };
+  assert.equal(G.grade(q, { w: ['41 tonnes removed'], v: '20' }).work.frac, 1);
+});
 console.log(`${n} passed`);
