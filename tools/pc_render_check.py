@@ -33,7 +33,7 @@ PAGE_JS = r"""(maths) => {
   const walk = document.createTreeWalker(S, NodeFilter.SHOW_TEXT); let n;
   while ((n = walk.nextNode())) { const t = n.nodeValue, p = n.parentElement; if (!t.trim() || !p || p.closest('.katex,script,style,svg') || !vis(p)) continue;
     const w = where(p), bit = s => JSON.stringify(s.trim().slice(0, 60));
-    if (/\\(frac|sqrt|left|right|times|div|text|mathrm)\b|\$[^$\d\s(][^$]*\$/.test(t)) out.push(`MATH ${w} raw TeX in the text: ${bit(t)}`);
+    if (/\\(frac|sqrt|left|right|times|div|text|mathrm)\b|\$[^$]*[\\^_{][^$]*\$/.test(t)) out.push(`MATH ${w} raw TeX in the text: ${bit(t)}`);
     if (maths && !p.closest('.pcms-model,[data-notex],.notex') && /[√∛⁰¹²³⁴⁵⁶⁷⁸⁹]|\d\s*\/\s*\d/.test(t)) out.push(`MATH ${w} maths left as plain text: ${bit(t)}`);
     if (/\ufffd|Ã.|â€|Â[^\w]/.test(t)) out.push(`TEXT ${w} broken characters: ${bit(t)}`);
     if (/\b(undefined|NaN)\b|\[object Object\]|\bnull\b/.test(t)) out.push(`TEXT ${w} program value shown: ${bit(t)}`);
