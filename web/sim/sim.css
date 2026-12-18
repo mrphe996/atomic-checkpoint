@@ -44,3 +44,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, .drag:focus-visible 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips button { padding: 5px 10px; }
 .ch-body > .board { max-height: 380px; }
 button.link { border: 0; background: none; padding: 0 4px; color: var(--pri); }
+.ans { font: inherit; font-size: 18px; font-weight: 700; padding: 6px 10px; border: 2px solid var(--ink); border-radius: 10px; text-align: center; }
+.qrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 17px; margin: 8px 0; }
