@@ -55,7 +55,7 @@
     let tried = 0; for (const p of PTS) { const sc = {}; vs.forEach((v, i) => sc[v] = p[i % 3] + i * 0.31); const u = fa(sc), w = fb(sc); if (!isFinite(u) || !isFinite(w)) continue; tried++; if (Math.abs(u - w) > 1e-6 * Math.max(1, Math.abs(w))) return false; }
     return tried >= 3;
   }
-  const exprClean = (raw, lhs) => { let t = String(raw || '').trim(); if (lhs) t = t.replace(new RegExp('^\\s*' + lhs + '\\s*=\\s*', 'i'), ''); return t.replace(/\s+(mm|cm|km|m|kg|g|ml|l|cents?|dollars?|minutes?|hours?|seconds?|degrees?)(\^?[23²³])?$/i, ''); };   // "2n + 6 kg": a unit after a space is not part of the expression
+  const exprClean = (raw, lhs) => { let t = String(raw || '').trim(); if (lhs) t = t.replace(new RegExp('^\\s*' + lhs + '\\s*=\\s*', 'i'), ''); return t.replace(/\s+(mm|cm|km|m|kg|g|ml|l|ha|hectares?|cents?|dollars?|minutes?|hours?|seconds?|degrees?)(\^?[23²³])?$/i, ''); };   // "2n + 6 kg": a unit after a space is not part of the expression
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
 
   /* typed answers: case, spaces, punctuation and a leading "the/a/an" are ignored; a small spelling slip is accepted
@@ -208,7 +208,7 @@
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
         // the answer box may hold the last line of working ("216 - 175 = 41"): its value is after the last =
         // working lines: a label ("P:"), x for times ("4 x 12"), mixed numbers ("6 8/20"), inequalities ("12n ≤ 126") and lists ("36, 72, 108")
-        const vals = []; lines.forEach(l => l.replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(?<![\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
+        const vals = []; lines.forEach(l => l.replace(/(?<![\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, a, b) => a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(?<![\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s+(mm|cm|km|m|kg|g|mg|ml|l|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)[²³]?\s*$/i, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
         const has = x => vals.some(y => near(y, x, q.tol));
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
         const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;

@@ -170,4 +170,9 @@ t('explain points read the typed minus sign as -', () => {
   const q = { type: 'explain', brief: 1, need: 1, rubric: [{ pt: 'compare', kw: ['-7\\s*<\\s*-4'] }] };
   assert.ok(G.grade(q, '−7 < −4').ok); assert.ok(!G.grade(q, '−7 > −4').ok);
 });
+t('working reads a space as a thousands separator, not a mixed number', () => {
+  const q = { type: 'steps', answer: 33, tol: 0.5, pts: 3, methods: [[108000, 10.8]] };
+  assert.equal(G.grade(q, { w: ['450 × 240 = 108 000 m²', '= 10.8 ha'], v: '34' }).work.frac, 1);
+  assert.equal(G.grade({ ...q, methods: [[6.4]] }, { w: ['6 8/20 = 6.4'], v: '1' }).work.frac, 1);
+});
 console.log(`${n} passed`);
