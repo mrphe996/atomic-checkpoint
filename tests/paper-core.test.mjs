@@ -111,6 +111,7 @@ t('units after a working answer (cm3, cm^3) and after an expression (2n + 6 kg)'
   const s = { type: 'steps', pts: 2, answer: 4500, tol: 0.01, methods: [[9000]] };
   for (const v of ['4500 cm3', '4500 cm^3', '4500 cm³', '4,500 cm3']) assert.ok(G.grade(s, { w: [], v }).ok, v);
   assert.ok(G.grade({ type: 'expr', expr: '2n+6', vars: 'n' }, '2n + 6 kg').ok);
+  assert.ok(G.grade({ type: 'expr', expr: 'n(n+1)', vars: 'n' }, 'n x (n + 1)').ok);   // x is times when x is not a variable
 });
 t('comparison signs are kept; a small slip in a table word is forgiven, an opposite is not', () => {
   assert.ok(G.typedOk('−0.7>−3/4', ['-0.7 > -3/4'])); assert.ok(G.typedOk('74 + 12n <= 200', ['74 + 12n ≤ 200'])); assert.ok(!G.typedOk('-0.7 < -3/4', ['-0.7 > -3/4']));
