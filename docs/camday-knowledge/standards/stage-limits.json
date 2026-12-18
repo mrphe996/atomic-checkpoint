@@ -1,5 +1,5 @@
 {
- "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026; \"6\" added 19 Dec 2026 from objectives-sci6.md (Stage 7+ words). Science only; Maths stage limits are enforced by the families in the blueprint (offStage).",
+ "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026; \"6\" added 19 Dec 2026 from objectives-sci6.md (Stage 7+ words). Maths: stage limits are enforced by the families in the blueprint (offStage); \"mat.9\" (added 19 Dec 2026) lists IGCSE words for Stage 9. \"sci.9\" (added 19 Dec 2026) lists IGCSE words beyond the 0893 Stage 9 framework (objectives-sci9.md). Both are used by tools/pc_lint.mjs and plan/{mat,sci}9-check.py.",
  "sci": {
   "7": [
    [
@@ -69,7 +69,28 @@
     "salt preparation is Stage 9"
    ]
   ],
-  "9": [],
+  "9": [
+   [
+    "\\b(alleles?|genotypes?|phenotypes?|homozygous|heterozygous|recessive|punnett|mitosis|meiosis)\\b",
+    "inheritance beyond XX/XY and cell division are IGCSE"
+   ],
+   [
+    "\\b(osmosis|active transport|phloem|translocation|limiting factors?|nephrons?|glomerul\\w*|ultrafiltration|deamination)\\b",
+    "IGCSE biology"
+   ],
+   [
+    "\\b(moles? of|mol|avogadro|relative (formula|atomic|molecular) mass|electrolys\\w*|electrodes?|cathode|anode|catalysts?|activation energy|reversible reactions?|isotopes?|titrat\\w*|alkenes?|metallic bond\\w*)\\b",
+    "IGCSE chemistry (Stage 9 rate: concentration, surface area, temperature only)"
+   ],
+   [
+    "\\b(specific heat capacity|latent heat|momentum|kilowatt.?hours?|kwh|half.?life|radioactiv\\w*|electromagnetic induction|resistivity|refractive index|critical angle|total internal reflection|transverse wave|longitudinal wave|combined resistance)\\b",
+    "IGCSE physics"
+   ],
+   [
+    "\\b(red giants?|white dwarfs?|supernova\\w*|black holes?|main.sequence star|red.?shift|big bang)\\b",
+    "IGCSE space physics (Stage 9: nebulae as stellar nurseries only)"
+   ]
+  ],
   "6": [
    [
     "\\b(nucleus|nuclei|cytoplasm|cell (membrane|wall)s?|mitochondri\\w*|chloroplasts?|vacuoles?|tissues?|specialised cells?|(plant|animal|root hair|red blood|white blood|nerve|egg|sperm) cells?)\\b",
@@ -138,6 +159,26 @@
    [
     "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes\\w*|symbol equation|group 1|conservation of mass|crystallis\\w*|xylem|transpiration|dna|genes?|chromosomes?|natural selection|kidneys?)\\b",
     "Stage 9 topic (parallel circuits are Stage 6)"
+   ]
+  ]
+ },
+ "mat": {
+  "9": [
+   [
+    "\\b(sine|cosine|trigonometr\\w*|tangent ratio|(sin|cos|tan) ?\\(|(sin|cos|tan) [a-z0-9]+ ?=)",
+    "trigonometry is IGCSE"
+   ],
+   [
+    "\\b(quadratic formula|completing the square|factori[sz]\\w* (a |the )?quadratic|solve (a |the )?quadratic)",
+    "quadratic equations are IGCSE (Stage 9 expands only)"
+   ],
+   [
+    "\\b(histograms?|frequency density|cumulative frequency|box.?(and.?whisker )?plots?|quartiles?|interquartile)\\b",
+    "IGCSE statistics"
+   ],
+   [
+    "\\b(circle theorems?|sector area|area of (a|the) sector|volume of (a|the) (sphere|cone)|similar triangles|conditional probability|rationalis\\w*)\\b",
+    "IGCSE content"
    ]
   ]
  }
