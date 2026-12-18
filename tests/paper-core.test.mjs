@@ -120,4 +120,11 @@ t('comparison signs are kept; a small slip in a table word is forgiven, an oppos
   assert.ok(!G.grade(t, { 0: { 1: 'different' }, 1: { 1: 'decrease' } }).ok);
   assert.ok(G.grade({ type: 'table', rows: [['a', { ans: '5/11' }]] }, { 0: { 1: '5 / 11' } }).ok);
 });
+t('working lines: mixed numbers, inequalities and lists earn method marks', () => {
+  const m = (q, w, v) => G.grade(Object.assign({ type: 'steps', pts: 2, tol: 0.001 }, q), { w, v }).frac;
+  assert.equal(m({ answer: 2.15, methods: [[2.65]] }, ['6 8/20 − 3 15/20 = 5 28/20 − 3 15/20'], '2 1/20'), 0.5);
+  assert.equal(m({ answer: 10, methods: [[126]] }, ['74 + 12n ≤ 200', '12n ≤ 126'], '10.5'), 0.5);
+  assert.equal(m({ answer: 6, methods: [[216]] }, ['36, 72, 108, 144, 180, 216'], '5'), 0.5);
+  assert.equal(m({ answer: 1250, methods: [[1250]] }, ['1,250 + 0 = 1,250'], '1250'), 1);
+});
 console.log(`${n} passed`);
