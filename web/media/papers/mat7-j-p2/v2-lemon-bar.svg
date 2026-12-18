@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="670" height="150" viewBox="0 0 670 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="670" height="150" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="200" viewBox="0 0 670 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="670" height="200" fill="#fff"/>
 <rect x="40.0" y="70.0" width="84.0" height="56.0" rx="0" fill="#FCEFB4" stroke="#F08A4B" stroke-width="2"/>
 <rect x="124.0" y="70.0" width="84.0" height="56.0" rx="0" fill="#FCEFB4" stroke="#F08A4B" stroke-width="2"/>
 <rect x="208.0" y="70.0" width="84.0" height="56.0" rx="0" fill="#FCEFB4" stroke="#F08A4B" stroke-width="2"/>
@@ -7,8 +7,10 @@
 <rect x="376.0" y="70.0" width="84.0" height="56.0" rx="0" fill="#FCEFB4" stroke="#F08A4B" stroke-width="2"/>
 <rect x="460.0" y="70.0" width="84.0" height="56.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
 <rect x="544.0" y="70.0" width="84.0" height="56.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
-<text x="250.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">juice</text>
-<text x="544.0" y="105.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">market</text>
 <path d="M 40 58 L 40 48 L 628 48 L 628 58" fill="none" stroke="#222222" stroke-width="1.5"/>
 <text x="334.0" y="38.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">1260 kg of lemons</text>
+<path d="M 44 138 L 44 148 L 456 148 L 456 138" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="250.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">juice</text>
+<path d="M 464 138 L 464 148 L 624 148 L 624 138" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="544.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">market</text>
 </svg>

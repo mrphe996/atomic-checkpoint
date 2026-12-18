@@ -83,22 +83,6 @@
 <circle cx="316.0" cy="184.0" r="1.6" fill="#222222" stroke="#222222" stroke-width="1"/>
 <circle cx="320.0" cy="187.0" r="1.6" fill="#222222" stroke="#222222" stroke-width="1"/>
 <circle cx="324.0" cy="184.0" r="1.6" fill="#222222" stroke="#222222" stroke-width="1"/>
-<circle cx="165.0" cy="190.0" r="9.0" fill="#DCEBFA" stroke="#0149AF" stroke-width="2"/>
-<line x1="174.0" y1="190.0" x2="187.0" y2="190.0" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="170.6" y1="197.0" x2="178.7" y2="207.2" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="163.0" y1="198.8" x2="160.1" y2="211.4" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="156.9" y1="193.9" x2="145.2" y2="199.5" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="156.9" y1="186.1" x2="145.2" y2="180.5" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="163.0" y1="181.2" x2="160.1" y2="168.6" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="170.6" y1="183.0" x2="178.7" y2="172.8" stroke="#0149AF" stroke-width="2.5"/>
-<circle cx="435.0" cy="190.0" r="9.0" fill="#DCEBFA" stroke="#0149AF" stroke-width="2"/>
-<line x1="444.0" y1="190.0" x2="457.0" y2="190.0" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="440.6" y1="197.0" x2="448.7" y2="207.2" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="433.0" y1="198.8" x2="430.1" y2="211.4" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="426.9" y1="193.9" x2="415.2" y2="199.5" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="426.9" y1="186.1" x2="415.2" y2="180.5" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="433.0" y1="181.2" x2="430.1" y2="168.6" stroke="#0149AF" stroke-width="2.5"/>
-<line x1="440.6" y1="183.0" x2="448.7" y2="172.8" stroke="#0149AF" stroke-width="2.5"/>
 <ellipse cx="380.0" cy="220.0" rx="30.0" ry="20.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
 <line x1="150.0" y1="60.0" x2="188.2" y2="109.2" stroke="#222222" stroke-width="1.2"/>
 <circle cx="188.2" cy="109.2" r="2.2" fill="#222222" stroke="#222222" stroke-width="1"/>
@@ -109,10 +93,7 @@
 <line x1="360.0" y1="60.0" x2="360.0" y2="136.0" stroke="#222222" stroke-width="1.2"/>
 <circle cx="360.0" cy="136.0" r="2.2" fill="#222222" stroke="#222222" stroke-width="1"/>
 <text x="360.0" y="56.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="18" font-weight="700">R</text>
-<line x1="560.0" y1="120.0" x2="450.0" y2="182.0" stroke="#222222" stroke-width="1.2"/>
-<circle cx="450.0" cy="182.0" r="2.2" fill="#222222" stroke="#222222" stroke-width="1"/>
-<text x="568.0" y="116.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">S</text>
 <line x1="500.0" y1="300.0" x2="400.0" y2="234.0" stroke="#222222" stroke-width="1.2"/>
 <circle cx="400.0" cy="234.0" r="2.2" fill="#222222" stroke="#222222" stroke-width="1"/>
-<text x="508.0" y="306.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">T</text>
+<text x="508.0" y="306.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">S</text>
 </svg>

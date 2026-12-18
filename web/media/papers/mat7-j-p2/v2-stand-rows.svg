@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="320" fill="#fff"/>
+<rect x="60.0" y="50.0" width="208.0" height="62.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="60.0" y="112.0" width="286.0" height="62.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="60.0" y="174.0" width="364.0" height="62.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="164.0" y="87.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400"><tspan font-style="italic">x</tspan> m</text>
+<text x="280.0" y="87.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">2 m</text>
+<text x="203.0" y="149.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">(<tspan font-style="italic">x</tspan> + 3) m</text>
+<text x="358.0" y="149.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">2 m</text>
+<text x="242.0" y="211.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">(<tspan font-style="italic">x</tspan> + 6) m</text>
+<text x="436.0" y="211.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">2 m</text>
+<text x="242.0" y="266.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">front of the stand</text>
+<text x="242.0" y="288.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400" font-style="italic">Not drawn to scale.</text>
+</svg>

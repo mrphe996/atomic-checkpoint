@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="400" fill="#fff"/>
+<rect x="385.0" y="367.0" width="70.0" height="13.0" rx="3" fill="#D9D9D9" stroke="#222222" stroke-width="1.5"/>
+<rect x="411.0" y="262.0" width="18.0" height="105.0" rx="0" fill="#D9D9D9" stroke="#222222" stroke-width="1.5"/>
+<rect x="409.0" y="337.0" width="22.0" height="14.0" rx="0" fill="#BDBDBD" stroke="#222222" stroke-width="1.2"/>
+<line x1="455.0" y1="374.0" x2="490.0" y2="374.0" stroke="#222222" stroke-width="3"/>
+<text x="472.0" y="365.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">gas</text>
+<path d="M 408 262 C 398 222 414 187 420 162 C 426 187 442 222 432 262 Z" fill="#DCE8FA" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 414 262 C 410 242 417 222 420 210 C 423 222 430 242 426 262 Z" fill="#B8CDF0" stroke="#0149AF" stroke-width="1"/>
+<rect x="590.0" y="60.0" width="14.0" height="320.0" rx="3" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="550.0" y="372.0" width="100.0" height="10.0" rx="3" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="480.0" y="136.0" width="124.0" height="10.0" rx="2" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="330.0" y="140.0" width="180.0" height="22.0" rx="3" fill="#DDEBF7" stroke="#6E9AC8" stroke-width="2"/>
+<rect x="390.0" y="116.0" width="64.0" height="22.0" rx="10" fill="#F08A4B" stroke="#222222" stroke-width="2"/>
+<line x1="253.0" y1="105.0" x2="405.0" y2="124.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="405.0" cy="124.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="244.0" y="110.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">crayon</text>
+<line x1="253.0" y1="185.0" x2="345.0" y2="156.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="345.0" cy="156.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="244.0" y="190.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">aerogel layer, 1 cm thick</text>
+<line x1="253.0" y1="265.0" x2="410.0" y2="230.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="410.0" cy="230.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="244.0" y="270.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">gas flame</text>
+</svg>
