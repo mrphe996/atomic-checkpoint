@@ -16,9 +16,14 @@ const toRe = s => { const m = String(s).match(/^\/([\s\S]*)\/([a-z]*)$/); try { 
 export function patternBugs(re, model = '', explain = true) {
   const out = [], s = String(re), r = toRe(s), flat = String(model).replace(/(\d)\.(\d)/g, '$1$2');
   if (r && /\[\^\.\]/.test(s) && /\d\.\d/.test(model) && !r.test(model) && r.test(flat)) out.push('"[^.]" stops at the decimal point in the model answer: use (?:[^.]|\\.\\d) instead');
-  const bal = 'He is right that it changes, but ' + model;   // a balanced answer must still earn what the model earns
-  if (explain && r && model && r.test(model) && !r.test(bal) && !r.test(bal.replace('He', 'She'))) out.push('WARN blocks the balanced answer "X is right that…, but <model>" (fine only if the question demands a bare yes/no first)');
-  else if (explain && r && model && r.test(model) && !r.test('He is right, but ' + model) && !r.test('She is right, but ' + model)) out.push('WARN blocks the balanced answer "X is right, but <model>" (sci7 final QA: put (?!\\s*,?\\s*but) after right)');
+  // a balanced answer must still earn what the model earns; guards that name the learner ("\\b(ravi|he) (is|was) right") are probed with that name too
+  const who = ((s.match(/\\b\(([a-z|]+)\)\s*\(is\|was\)/i) || [])[1] || '').split('|').find(w => w && !/^(he|she|they|friend)$/.test(w));
+  const names = ['He', 'She'].concat(who ? [who[0].toUpperCase() + who.slice(1)] : []);
+  // flag when every probe fails, or when the learner's own name fails although "He" passes (the guard names them)
+  const okAll = t => names.some(n => r.test(t.replace('He', n))) && (!r.test(t) || names.every(n => r.test(t.replace('He', n))));
+  const bal = 'He is right that it changes, but ' + model;
+  if (explain && r && model && r.test(model) && !okAll(bal)) out.push('WARN blocks the balanced answer "X is right that…, but <model>" (fine only if the question demands a bare yes/no first)');
+  else if (explain && r && model && r.test(model) && !okAll('He is right, but ' + model)) out.push('WARN blocks the balanced answer "X is right, but <model>" (sci7 final QA: put (?!\\s*,?\\s*but) after right)');
   return out;
 }
 export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{qn, text}]}]

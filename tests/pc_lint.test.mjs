@@ -14,4 +14,7 @@ const P = (id, t) => ({ id, qs: [{ qn: 1, text: t }] });
 const pairs = contextPairs([P('x-a', 'A volcano eruption threw sulfur haze into the stratosphere and cooled summers'), P('x-b', 'After the eruption the sulfur haze in the stratosphere cooled the planet'), P('x-c', 'A cyclist rides up a hill at steady speed'), P('x-d', 'A kettle boils water in the kitchen')]);
 assert.ok(pairs.some(p => p.a === 'x-a Q1' && p.b === 'x-b Q1'));
 assert.ok(!pairs.some(p => [p.a, p.b].includes('x-c Q1')));
+// a guard that names the learner must still let "<Name> is right, but …" through (sci9-b QA, 19 Dec)
+assert.equal(patternBugs('^(?!\\s*(yes|ravi is right)\\b)(?![\\s\\S]*\\b(ravi|he) (is|was) right(?! that|,? but))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 1);
+assert.equal(patternBugs('^(?!\\s*(yes|ravi is right(?! that|,? but))\\b)(?![\\s\\S]*\\b(ravi|he) (is|was) right(?! that|,? but))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 0);
 console.log('pc_lint tests passed');

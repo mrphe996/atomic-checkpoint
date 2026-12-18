@@ -196,4 +196,8 @@ t('working lines read π', () => {
   const q = { type: 'steps', answer: 99, tol: 0.05, pts: 2, methods: [[9.74]] };
   assert.equal(G.grade(q, { w: ['2 × π × 1.55'], v: '1' }).work.frac, 1); assert.equal(G.grade(q, { w: ['3.1π'], v: '1' }).work.frac, 1);
 });
+t('a short answer followed by its reason is read before the reason', () => {
+  const re = ['/^\\s*(day\\s*)?8\\s*$/i'];
+  assert.ok(G.typedOk('Day 8 because 67 > 60', re)); assert.ok(G.typedOk('8, since 67 > 60', re)); assert.ok(!G.typedOk('Day 9 because 67 > 60', re));
+});
 console.log(`${n} passed`);
