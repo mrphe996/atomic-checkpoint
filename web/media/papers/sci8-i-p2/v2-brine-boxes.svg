@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="360" fill="#fff"/>
+<rect x="40.0" y="45.0" width="200.0" height="210.0" rx="0" fill="#EEF5FC" stroke="#222222" stroke-width="2"/>
+<circle cx="58.0" cy="78.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="112.0" cy="62.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="170.0" cy="88.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="205.0" cy="140.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="80.0" cy="150.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="140.0" cy="125.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="60.0" cy="205.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="120.0" cy="190.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="185.0" cy="210.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="215.0" cy="75.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="150.0" cy="235.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="95.0" cy="240.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="140.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">stock solution</text>
+<text x="140.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100 cm³</text>
+<rect x="400.0" y="45.0" width="200.0" height="210.0" rx="0" fill="#EEF5FC" stroke="#222222" stroke-width="2"/>
+<text x="500.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">hatching solution</text>
+<text x="500.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100 cm³</text>
+<circle cx="300.0" cy="335.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="315.0" y="340.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">= a fixed mass of salt particles</text>
+</svg>

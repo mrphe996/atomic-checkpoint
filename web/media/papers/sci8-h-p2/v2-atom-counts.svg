@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="385" viewBox="0 0 640 385" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="385" fill="#fff"/>
+<circle cx="300.0" cy="190.0" r="150.0" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="300.0" cy="190.0" r="95.0" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="300.0" cy="190.0" r="52.0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="289.0" cy="157.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="289.0" y="161.5" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">X</text>
+<circle cx="311.0" cy="157.0" r="11.0" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<text x="311.0" y="161.5" fill="#fff" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Y</text>
+<circle cx="278.0" cy="179.0" r="11.0" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<text x="278.0" y="183.5" fill="#fff" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Y</text>
+<circle cx="300.0" cy="179.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="300.0" y="183.5" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">X</text>
+<circle cx="322.0" cy="179.0" r="11.0" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<text x="322.0" y="183.5" fill="#fff" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Y</text>
+<circle cx="267.0" cy="201.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="267.0" y="205.5" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">X</text>
+<circle cx="289.0" cy="201.0" r="11.0" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<text x="289.0" y="205.5" fill="#fff" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Y</text>
+<circle cx="311.0" cy="201.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="311.0" y="205.5" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">X</text>
+<circle cx="333.0" cy="201.0" r="11.0" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<text x="333.0" y="205.5" fill="#fff" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Y</text>
+<circle cx="289.0" cy="223.0" r="11.0" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<text x="289.0" y="227.5" fill="#fff" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Y</text>
+<circle cx="311.0" cy="223.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="311.0" y="227.5" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">X</text>
+<circle cx="372.8" cy="251.1" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.5"/>
+<text x="372.8" y="255.1" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Z</text>
+<circle cx="227.2" cy="128.9" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.5"/>
+<text x="227.2" y="132.9" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Z</text>
+<circle cx="286.9" cy="339.4" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.5"/>
+<text x="286.9" y="343.4" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Z</text>
+<circle cx="177.1" cy="104.0" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.5"/>
+<text x="177.1" y="108.0" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Z</text>
+<circle cx="435.9" cy="126.6" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.5"/>
+<text x="435.9" y="130.6" fill="#222222" stroke="none" text-anchor="middle" font-size="11" font-weight="600">Z</text>
+<text x="300.0" y="370.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">not to scale</text>
+<text x="500.0" y="60.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">This atom has</text>
+<text x="500.0" y="78.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">no overall charge.</text>
+</svg>

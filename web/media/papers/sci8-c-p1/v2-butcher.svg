@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="350" viewBox="0 0 740 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="350" fill="#fff"/>
+<line x1="370.0" y1="0.0" x2="370.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<path d="M 300 80 L 330 40 L 410 40 L 440 80 Z" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<path d="M 345 80 A 25 18 0 0 0 395 80" fill="none" stroke="#DD0035" stroke-width="3"/>
+<text x="470.0" y="58.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">lamp: gives out only red light</text>
+<path d="M 353.2 100 L 230 205" fill="none" stroke="#DD0035" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M 365.2 100 L 330 205" fill="none" stroke="#DD0035" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M 378.4 100 L 440 200" fill="none" stroke="#DD0035" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M 387.4 100 L 515 192" fill="none" stroke="#DD0035" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="60.0" y="290.0" width="620.0" height="22.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="336.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">counter</text>
+<path d="M 110 288 L 630 288 L 610 272 L 130 272 Z" fill="none" stroke="#222222" stroke-width="1.5"/>
+<path d="M 170 268 C 160 240 190 222 240 222 L 380 222 C 420 222 430 245 420 268 Z" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 178 236 C 195 226 215 224 240 224 L 380 224 C 400 224 412 228 418 236" fill="none" stroke="#222222" stroke-width="9"/>
+<path d="M 178 236 C 195 226 215 224 240 224 L 380 224 C 400 224 412 228 418 236" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+<text x="300.0" y="255.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">meat</text>
+<line x1="182.0" y1="232.0" x2="130.0" y2="200.0" stroke="#222222" stroke-width="1"/>
+<text x="126.0" y="194.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">strip of fat</text>
+<line x1="505.0" y1="268.0" x2="496.0" y2="232.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="520.0" y1="268.0" x2="520.0" y2="232.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="535.0" y1="268.0" x2="544.0" y2="232.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="496.0" cy="226.0" r="11.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="520.0" cy="218.0" r="11.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="544.0" cy="226.0" r="11.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="508.0" cy="210.0" r="11.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="532.0" cy="210.0" r="11.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<line x1="548.0" y1="214.0" x2="585.0" y2="190.0" stroke="#222222" stroke-width="1"/>
+<text x="590.0" y="184.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">parsley</text>
+</svg>

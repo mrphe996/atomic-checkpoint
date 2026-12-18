@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="370" fill="#fff"/>
+<line x1="90.0" y1="300.0" x2="90.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="90.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1950</text>
+<line x1="152.5" y1="300.0" x2="152.5" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="152.5" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1960</text>
+<line x1="215.0" y1="300.0" x2="215.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="215.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1970</text>
+<line x1="277.5" y1="300.0" x2="277.5" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="277.5" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1980</text>
+<line x1="340.0" y1="300.0" x2="340.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="340.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1990</text>
+<line x1="90.0" y1="300.0" x2="340.0" y2="300.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="90.0" y1="263.3" x2="340.0" y2="263.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="268.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="90.0" y1="226.7" x2="340.0" y2="226.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="231.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="90.0" y1="190.0" x2="340.0" y2="190.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="195.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="90.0" y1="153.3" x2="340.0" y2="153.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="158.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="90.0" y1="116.7" x2="340.0" y2="116.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="121.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<line x1="90.0" y1="80.0" x2="340.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="85.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<line x1="90.0" y1="300.0" x2="340.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="90.0" y1="300.0" x2="90.0" y2="80.0" stroke="#222222" stroke-width="2"/>
+<text x="215.0" y="344.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">year</text>
+<text x="38.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 38.0 190.0)">snakes per hectare</text>
+<text x="215.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Brown tree snakes</text>
+<path d="M 90.0 300.0 L 121.2 296.3 L 152.5 281.7 L 183.8 245.0 L 215.0 190.0 L 246.2 135.0 L 277.5 98.3 L 308.8 80.0 L 340.0 80.0" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="90.0" cy="300.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="121.2" cy="296.3" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="152.5" cy="281.7" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="183.8" cy="245.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="215.0" cy="190.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="246.2" cy="135.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="277.5" cy="98.3" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="308.8" cy="80.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="340.0" cy="80.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<line x1="265.0" y1="300.0" x2="265.0" y2="80.0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="259.0" y="96.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">road built</text>
+<line x1="480.0" y1="300.0" x2="480.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="480.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1950</text>
+<line x1="542.5" y1="300.0" x2="542.5" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="542.5" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1960</text>
+<line x1="605.0" y1="300.0" x2="605.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="605.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1970</text>
+<line x1="667.5" y1="300.0" x2="667.5" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="667.5" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1980</text>
+<line x1="730.0" y1="300.0" x2="730.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="730.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1990</text>
+<line x1="480.0" y1="300.0" x2="730.0" y2="300.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="472.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="480.0" y1="256.0" x2="730.0" y2="256.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="472.0" y="261.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<line x1="480.0" y1="212.0" x2="730.0" y2="212.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="472.0" y="217.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<line x1="480.0" y1="168.0" x2="730.0" y2="168.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="472.0" y="173.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">150</text>
+<line x1="480.0" y1="124.0" x2="730.0" y2="124.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="472.0" y="129.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">200</text>
+<line x1="480.0" y1="80.0" x2="730.0" y2="80.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="472.0" y="85.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">250</text>
+<line x1="480.0" y1="300.0" x2="730.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="480.0" y1="300.0" x2="480.0" y2="80.0" stroke="#222222" stroke-width="2"/>
+<text x="605.0" y="344.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">year</text>
+<text x="428.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 428.0 190.0)">birds counted on the walk</text>
+<text x="605.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Forest birds</text>
+<path d="M 480.0 106.4 L 511.2 108.2 L 542.5 115.2 L 573.8 132.8 L 605.0 176.8 L 636.2 229.6 L 667.5 269.2 L 698.8 291.2 L 730.0 297.4" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="480.0" cy="106.4" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="511.2" cy="108.2" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="542.5" cy="115.2" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="573.8" cy="132.8" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="605.0" cy="176.8" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="636.2" cy="229.6" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="667.5" cy="269.2" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="698.8" cy="291.2" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="730.0" cy="297.4" r="3.5" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="655.0" y1="300.0" x2="655.0" y2="80.0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="661.0" y="96.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">road built</text>
+</svg>

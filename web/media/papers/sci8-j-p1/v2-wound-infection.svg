@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="560" fill="#fff"/>
+<line x1="100.0" y1="220.0" x2="680.0" y2="220.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="224.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="100.0" y1="191.7" x2="680.0" y2="191.7" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="163.3" x2="680.0" y2="163.3" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="167.3" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">20</text>
+<line x1="100.0" y1="135.0" x2="680.0" y2="135.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="106.7" x2="680.0" y2="106.7" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="110.7" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">40</text>
+<line x1="100.0" y1="78.3" x2="680.0" y2="78.3" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="50.0" x2="680.0" y2="50.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="54.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">60</text>
+<path d="M 122.3 214.3 L 166.9 191.7 L 211.5 135.0 L 256.2 64.2 L 300.8 84.0 L 345.4 135.0 L 390.0 177.5 L 434.6 203.0 L 479.2 214.3 L 523.8 217.2 L 568.5 220.0 L 613.1 220.0 L 657.7 220.0" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="122.3" cy="214.3" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="166.9" cy="191.7" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="211.5" cy="135.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="256.2" cy="64.2" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="300.8" cy="84.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="345.4" cy="135.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="390.0" cy="177.5" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="434.6" cy="203.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="479.2" cy="214.3" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="523.8" cy="217.2" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="568.5" cy="220.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="613.1" cy="220.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="657.7" cy="220.0" r="3.5" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="100.0" y1="220.0" x2="680.0" y2="220.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="220.0" x2="100.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="24.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400" transform="rotate(-90 24.0 135.0)">bacteria in a swab</text>
+<text x="42.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400" transform="rotate(-90 42.0 135.0)">from the wound</text>
+<text x="60.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400" transform="rotate(-90 60.0 135.0)">(thousands)</text>
+<rect x="100.0" y="379.0" width="580.0" height="77.0" rx="0" fill="#E4F0E6" stroke="none" stroke-width="0"/>
+<line x1="100.0" y1="500.0" x2="680.0" y2="500.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="504.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="100.0" y1="478.0" x2="680.0" y2="478.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="456.0" x2="680.0" y2="456.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="460.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">4</text>
+<line x1="100.0" y1="434.0" x2="680.0" y2="434.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="412.0" x2="680.0" y2="412.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="416.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">8</text>
+<line x1="100.0" y1="390.0" x2="680.0" y2="390.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="368.0" x2="680.0" y2="368.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="372.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">12</text>
+<line x1="100.0" y1="346.0" x2="680.0" y2="346.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="324.0" x2="680.0" y2="324.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="328.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">16</text>
+<line x1="100.0" y1="302.0" x2="680.0" y2="302.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="280.0" x2="680.0" y2="280.0" stroke="#C8C8C8" stroke-width="1"/>
+<text x="92.0" y="284.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">20</text>
+<rect x="108.3" y="423.0" width="28.0" height="77.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="122.3" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">0</text>
+<rect x="152.9" y="423.0" width="28.0" height="77.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="166.9" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">1</text>
+<rect x="197.5" y="401.0" width="28.0" height="99.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="211.5" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">2</text>
+<rect x="242.2" y="357.0" width="28.0" height="143.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="256.2" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">3</text>
+<rect x="286.8" y="313.0" width="28.0" height="187.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="300.8" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">4</text>
+<rect x="331.4" y="291.0" width="28.0" height="209.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="345.4" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">5</text>
+<rect x="376.0" y="302.0" width="28.0" height="198.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="390.0" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">6</text>
+<rect x="420.6" y="335.0" width="28.0" height="165.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="434.6" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">7</text>
+<rect x="465.2" y="368.0" width="28.0" height="132.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="479.2" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">8</text>
+<rect x="509.8" y="401.0" width="28.0" height="99.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="523.8" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">9</text>
+<rect x="554.5" y="412.0" width="28.0" height="88.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="568.5" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">10</text>
+<rect x="599.1" y="423.0" width="28.0" height="77.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="613.1" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">11</text>
+<rect x="643.7" y="423.0" width="28.0" height="77.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="657.7" y="518.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">12</text>
+<line x1="100.0" y1="500.0" x2="680.0" y2="500.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="500.0" x2="100.0" y2="280.0" stroke="#222222" stroke-width="2"/>
+<text x="390.0" y="544.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day after the cut</text>
+<text x="40.0" y="390.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400" transform="rotate(-90 40.0 390.0)">white cells in 1 mm³ of</text>
+<text x="58.0" y="390.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400" transform="rotate(-90 58.0 390.0)">blood (thousands)</text>
+<rect x="490.0" y="256.0" width="14.0" height="12.0" rx="0" fill="#E4F0E6" stroke="#287C34" stroke-width="1"/>
+<text x="510.0" y="267.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">normal range for adults</text>
+</svg>

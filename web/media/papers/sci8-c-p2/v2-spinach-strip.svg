@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="340" viewBox="0 0 700 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="340" fill="#fff"/>
+<text x="130.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">at the start</text>
+<line x1="50.0" y1="50.0" x2="210.0" y2="50.0" stroke="#222222" stroke-width="4"/>
+<path d="M 60 90 L 60 300 Q 60 318 78 318 L 182 318 Q 200 318 200 300 L 200 90" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="66.0" y="284.0" width="128.0" height="32.0" rx="0" fill="#DCE6F5" stroke="none" stroke-width="0"/>
+<line x1="62.0" y1="284.0" x2="198.0" y2="284.0" stroke="#0149AF" stroke-width="2"/>
+<rect x="80.0" y="52.0" width="100.0" height="244.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="80.0" y1="237.0" x2="180.0" y2="237.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="130.0" cy="237.0" r="18.0" fill="#287C34" stroke="#287C34" stroke-width="1"/>
+<line x1="80.0" y1="52.0" x2="80.0" y2="296.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="180.0" y1="52.0" x2="180.0" y2="296.0" stroke="#222222" stroke-width="1.8"/>
+<text x="470.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">after 20 minutes</text>
+<line x1="390.0" y1="50.0" x2="550.0" y2="50.0" stroke="#222222" stroke-width="4"/>
+<path d="M 400 90 L 400 300 Q 400 318 418 318 L 522 318 Q 540 318 540 300 L 540 90" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="406.0" y="284.0" width="128.0" height="32.0" rx="0" fill="#DCE6F5" stroke="none" stroke-width="0"/>
+<line x1="402.0" y1="284.0" x2="538.0" y2="284.0" stroke="#0149AF" stroke-width="2"/>
+<rect x="420.0" y="52.0" width="100.0" height="244.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="420.0" y1="237.0" x2="520.0" y2="237.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="420.0" y1="92.0" x2="520.0" y2="92.0" stroke="#0149AF" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 452 237 C 450 200, 454 150, 460 124 Q 470 112 480 124 C 486 150, 490 200, 488 237 Z" fill="#BFD9C3" stroke="#287C34" stroke-width="1.5"/>
+<path d="M 456 180 C 464 176, 476 176, 484 180 L 486 214 C 476 210, 464 210, 454 214 Z" fill="#8DBE96" stroke="none" stroke-width="0"/>
+<line x1="420.0" y1="52.0" x2="420.0" y2="296.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="520.0" y1="52.0" x2="520.0" y2="296.0" stroke="#222222" stroke-width="1.8"/>
+<text x="250.0" y="200.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pencil line</text>
+<line x1="246.0" y1="204.0" x2="172.0" y2="237.0" stroke="#222222" stroke-width="1"/>
+<text x="250.0" y="258.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">spot of spinach</text>
+<text x="250.0" y="275.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">extract</text>
+<line x1="246.0" y1="260.0" x2="144.0" y2="248.0" stroke="#222222" stroke-width="1"/>
+<text x="250.0" y="314.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">ethanol</text>
+<line x1="246.0" y1="310.0" x2="196.0" y2="298.0" stroke="#222222" stroke-width="1"/>
+<text x="560.0" y="88.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">ethanol has</text>
+<text x="560.0" y="105.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">soaked up to here</text>
+<line x1="556.0" y1="92.0" x2="522.0" y2="92.0" stroke="#222222" stroke-width="1"/>
+<text x="560.0" y="170.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">one long green</text>
+<text x="560.0" y="187.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">smear</text>
+<line x1="556.0" y1="176.0" x2="487.0" y2="176.0" stroke="#222222" stroke-width="1"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="380" fill="#fff"/>
+<text x="170.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">top view</text>
+<circle cx="170.0" cy="160.0" r="110.0" fill="#EEF4FB" stroke="#222222" stroke-width="2.5"/>
+<circle cx="170.0" cy="160.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="330.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">drop of food colouring</text>
+<line x1="326.0" y1="96.0" x2="177.0" y2="156.0" stroke="#222222" stroke-width="1"/>
+<text x="330.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">edge of the dish</text>
+<line x1="326.0" y1="232.0" x2="262.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<text x="500.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">side view</text>
+<path d="M 420 300 L 420 340 L 600 340 L 600 300" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="422.0" y="314.0" width="176.0" height="24.0" rx="0" fill="#EEF4FB" stroke="none" stroke-width="0"/>
+<line x1="422.0" y1="314.0" x2="598.0" y2="314.0" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="560.0" y="200.0" width="10.0" height="130.0" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<circle cx="565.0" cy="330.0" r="7.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<line x1="565.0" y1="326.0" x2="565.0" y2="270.0" stroke="#DD0035" stroke-width="4"/>
+<text x="578.0" y="214.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">thermometer</text>
+<text x="510.0" y="366.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">water at a measured temperature</text>
+</svg>

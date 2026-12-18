@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="345" viewBox="0 0 760 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="345" fill="#fff"/>
+<circle cx="120.0" cy="70.0" r="46.0" fill="#EAF2FB" stroke="#0149AF" stroke-width="2"/>
+<path d="M74 70 Q120 92 166 70" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<path d="M120 24 Q98 70 120 116" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="98.0" y="116.0" width="44.0" height="12.0" rx="2" fill="#DDDDDD" stroke="#222222" stroke-width="2"/>
+<rect x="60.0" y="230.0" width="120.0" height="30.0" rx="4" fill="#DDDDDD" stroke="#222222" stroke-width="2"/>
+<rect x="94.0" y="218.0" width="52.0" height="12.0" rx="2" fill="#BBBBBB" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="132.0" x2="120.0" y2="212.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="120.0" y="288.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">the display</text>
+<text x="182.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">gap</text>
+<line x1="178.0" y1="156.0" x2="130.0" y2="170.0" stroke="#222222" stroke-width="1"/>
+<rect x="400.0" y="70.0" width="140.0" height="40.0" rx="3" fill="#E9E9E9" stroke="#222222" stroke-width="2.5"/>
+<rect x="400.0" y="210.0" width="140.0" height="40.0" rx="3" fill="#E9E9E9" stroke="#222222" stroke-width="2.5"/>
+<text x="552.0" y="95.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">magnet in the globe</text>
+<text x="552.0" y="235.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">magnet in the stand</text>
+<path d="M415.0 210.0 C415.0 168.0 355.0 168.0 265.0 168.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="391.9,178.5 398.3,186.2 401.9,178.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M415.0 110.0 C415.0 152.0 355.0 152.0 265.0 152.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="391.9,141.5 401.9,142.0 398.3,133.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M435.0 210.0 C435.0 168.0 387.0 168.0 315.0 168.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="416.5,178.5 422.2,186.8 426.6,178.9" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M435.0 110.0 C435.0 152.0 387.0 152.0 315.0 152.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="416.5,141.5 426.6,141.1 422.2,133.2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M455.0 210.0 C455.0 168.0 417.0 168.0 360.0 168.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="440.4,178.5 445.2,187.3 450.3,179.9" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M455.0 110.0 C455.0 152.0 417.0 152.0 360.0 152.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="440.4,141.5 450.3,140.1 445.2,132.7" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M485.0 210.0 C485.0 168.0 523.0 168.0 580.0 168.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="499.6,178.5 489.7,179.9 494.8,187.3" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M485.0 110.0 C485.0 152.0 523.0 152.0 580.0 152.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="499.6,141.5 494.8,132.7 489.7,140.1" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M505.0 210.0 C505.0 168.0 553.0 168.0 625.0 168.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="523.5,178.5 513.4,178.9 517.8,186.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M505.0 110.0 C505.0 152.0 553.0 152.0 625.0 152.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="523.5,141.5 517.8,133.2 513.4,141.1" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M525.0 210.0 C525.0 168.0 585.0 168.0 675.0 168.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="548.1,178.5 538.1,178.0 541.7,186.2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M525.0 110.0 C525.0 152.0 585.0 152.0 675.0 152.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="548.1,141.5 541.7,133.8 538.1,142.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="470.0" y1="210.0" x2="470.0" y2="181.2" stroke="#222222" stroke-width="1.6"/>
+<polygon points="470.0,174.0 465.5,183.0 474.5,183.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="470.0" y1="110.0" x2="470.0" y2="138.8" stroke="#222222" stroke-width="1.6"/>
+<polygon points="470.0,146.0 474.5,137.0 465.5,137.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M532.0 250.0 C532.0 296.0 592.0 296.0 642.0 286.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="532.0,264.0 527.5,273.0 536.5,273.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M408.0 250.0 C408.0 296.0 348.0 296.0 298.0 286.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="408.0,264.0 403.5,273.0 412.5,273.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M532.0 70.0 C532.0 24.0 592.0 24.0 642.0 34.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="532.0,56.0 536.5,47.0 527.5,47.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M408.0 70.0 C408.0 24.0 348.0 24.0 298.0 34.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<polygon points="408.0,56.0 412.5,47.0 403.5,47.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="470.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">close-up of the two magnets (side view)</text>
+</svg>

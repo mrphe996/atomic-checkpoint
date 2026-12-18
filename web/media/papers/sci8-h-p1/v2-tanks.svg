@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="380" fill="#fff"/>
+<rect x="60.0" y="60.0" width="260.0" height="300.0" rx="4" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="62.0" y="80.0" width="256.0" height="278.0" rx="0" fill="#DCE8FA" stroke="none" stroke-width="0"/>
+<line x1="62.0" y1="80.0" x2="318.0" y2="80.0" stroke="#0149AF" stroke-width="2"/>
+<rect x="316.0" y="132.0" width="8.0" height="16.0" rx="2" fill="#F6D7BF" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="338.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">X</text>
+<rect x="316.0" y="207.0" width="8.0" height="16.0" rx="2" fill="#F6D7BF" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="338.0" y="220.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Y</text>
+<rect x="316.0" y="292.0" width="8.0" height="16.0" rx="2" fill="#F6D7BF" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="338.0" y="305.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Z</text>
+<text x="190.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">tank A (wide)</text>
+<rect x="500.0" y="60.0" width="50.0" height="300.0" rx="4" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="502.0" y="80.0" width="46.0" height="278.0" rx="0" fill="#DCE8FA" stroke="none" stroke-width="0"/>
+<line x1="502.0" y1="80.0" x2="548.0" y2="80.0" stroke="#0149AF" stroke-width="2"/>
+<rect x="546.0" y="132.0" width="8.0" height="16.0" rx="2" fill="#F6D7BF" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="568.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">X</text>
+<rect x="546.0" y="207.0" width="8.0" height="16.0" rx="2" fill="#F6D7BF" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="568.0" y="220.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Y</text>
+<rect x="546.0" y="292.0" width="8.0" height="16.0" rx="2" fill="#F6D7BF" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="568.0" y="305.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Z</text>
+<text x="525.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">pipe B (narrow)</text>
+<line x1="20.0" y1="360.0" x2="700.0" y2="360.0" stroke="#222222" stroke-width="2"/>
+<line x1="420.0" y1="80.0" x2="420.0" y2="360.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="412.0" y1="80.0" x2="428.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="412.0" y1="360.0" x2="428.0" y2="360.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="328.0" y1="80.0" x2="412.0" y2="80.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="428.0" y1="80.0" x2="498.0" y2="80.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="430.0" y="228.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">1.5 m</text>
+<text x="640.0" y="210.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="13" font-weight="400">holes covered</text>
+<text x="640.0" y="228.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="13" font-weight="400">with tape</text>
+</svg>

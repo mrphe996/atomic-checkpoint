@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="400" fill="#fff"/>
+<line x1="110.0" y1="330.0" x2="110.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="110.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'86</text>
+<line x1="160.9" y1="330.0" x2="160.9" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="160.9" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'87</text>
+<line x1="211.8" y1="330.0" x2="211.8" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="211.8" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'88</text>
+<line x1="262.7" y1="330.0" x2="262.7" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="262.7" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'89</text>
+<line x1="313.6" y1="330.0" x2="313.6" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="313.6" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'90</text>
+<line x1="364.5" y1="330.0" x2="364.5" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="364.5" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'91</text>
+<line x1="415.5" y1="330.0" x2="415.5" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="415.5" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'92</text>
+<line x1="466.4" y1="330.0" x2="466.4" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="466.4" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'93</text>
+<line x1="517.3" y1="330.0" x2="517.3" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="517.3" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'94</text>
+<line x1="568.2" y1="330.0" x2="568.2" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="568.2" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'95</text>
+<line x1="619.1" y1="330.0" x2="619.1" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="619.1" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'96</text>
+<line x1="670.0" y1="330.0" x2="670.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="670.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">'97</text>
+<line x1="110.0" y1="330.0" x2="670.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="110.0" y1="285.0" x2="670.0" y2="285.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="290.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.1</text>
+<line x1="110.0" y1="240.0" x2="670.0" y2="240.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="245.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.2</text>
+<line x1="110.0" y1="195.0" x2="670.0" y2="195.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.3</text>
+<line x1="110.0" y1="150.0" x2="670.0" y2="150.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="155.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.4</text>
+<line x1="110.0" y1="105.0" x2="670.0" y2="105.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="110.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.5</text>
+<line x1="110.0" y1="60.0" x2="670.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.6</text>
+<line x1="110.0" y1="330.0" x2="670.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="330.0" x2="110.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="390.0" y="374.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">year</text>
+<text x="58.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 195.0)">difference from long-term average in °C</text>
+<path d="M 110.0 249.0 L 160.9 186.0 L 211.8 154.5 L 262.7 208.5 L 313.6 127.5 L 364.5 145.5 L 415.5 231.0 L 466.4 222.0 L 517.3 190.5 L 568.2 127.5 L 619.1 181.5 L 670.0 118.5" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="110.0" cy="249.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="160.9" cy="186.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="211.8" cy="154.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="262.7" cy="208.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="313.6" cy="127.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="364.5" cy="145.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="415.5" cy="231.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="466.4" cy="222.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="517.3" cy="190.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="568.2" cy="127.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="619.1" cy="181.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="670.0" cy="118.5" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="387.5" y1="40.0" x2="387.5" y2="126.5" stroke="#222222" stroke-width="2"/><path d="M 383.6 117.3 L 387.5 126.5 L 391.3 117.3" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="387.5" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">volcano erupts (June 1991)</text>
+</svg>

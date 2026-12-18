@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="410" fill="#fff"/>
+<path d="M 120 90 L 260 54 L 420 70 L 540 130 L 560 230 L 470 320 L 300 340 L 150 300 L 96 200 Z" fill="#BFC3C9" stroke="#222222" stroke-width="2.5"/>
+<circle cx="311.9" cy="212.0" r="12.4" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="210.2" cy="202.4" r="10.0" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="441.3" cy="118.8" r="7.4" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="174.5" cy="261.9" r="10.5" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="155.9" cy="296.4" r="12.7" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="388.5" cy="223.1" r="6.3" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="145.7" cy="205.7" r="5.5" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="212.3" cy="148.4" r="5.2" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="337.3" cy="228.1" r="9.0" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="391.7" cy="191.5" r="7.2" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="409.0" cy="163.1" r="6.8" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="249.8" cy="114.0" r="11.1" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="292.2" cy="269.3" r="8.1" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="504.1" cy="269.5" r="5.0" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="219.7" cy="282.1" r="8.8" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="512.5" cy="179.5" r="5.6" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="379.2" cy="255.7" r="7.2" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="173.1" cy="166.5" r="12.7" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="178.4" cy="112.0" r="11.4" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="212.5" cy="246.4" r="6.0" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="384.6" cy="123.3" r="8.4" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="445.3" cy="160.8" r="12.1" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="265.0" cy="159.3" r="5.6" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="174.2" cy="216.5" r="6.9" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="368.5" cy="174.3" r="8.6" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="469.3" cy="136.6" r="6.2" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="485.2" cy="263.6" r="7.0" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="413.7" cy="113.8" r="6.8" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="352.6" cy="270.5" r="9.9" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="246.5" cy="283.5" r="6.6" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="146.3" cy="153.8" r="8.6" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="163.0" cy="135.3" r="8.0" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="357.4" cy="126.3" r="7.9" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="406.4" cy="292.6" r="5.2" fill="#E9E2D0" stroke="#222222" stroke-width="1.2"/>
+<line x1="516.4" y1="175.6" x2="610.0" y2="96.0" stroke="#222222" stroke-width="1"/>
+<text x="614.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">small round grains</text>
+<text x="330.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">slice of the meteorite</text>
+<line x1="140.0" y1="370.0" x2="240.0" y2="370.0" stroke="#222222" stroke-width="3"/>
+<line x1="140.0" y1="362.0" x2="140.0" y2="378.0" stroke="#222222" stroke-width="2"/>
+<line x1="240.0" y1="362.0" x2="240.0" y2="378.0" stroke="#222222" stroke-width="2"/>
+<text x="190.0" y="394.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1 cm</text>
+</svg>

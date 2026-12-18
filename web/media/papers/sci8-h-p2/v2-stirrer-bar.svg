@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="345" viewBox="0 0 800 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="800" height="345" fill="#fff"/>
+<rect x="30.0" y="40.0" width="470.0" height="260.0" rx="14" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="265.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">On the plate, seen from above</text>
+<rect x="155.0" y="155.0" width="220.0" height="30.0" rx="4" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="143.0" y="176.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">J</text>
+<text x="387.0" y="176.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">K</text>
+<text x="265.0" y="220.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">hidden magnet under the plate</text>
+<rect x="167.0" y="160.0" width="196.0" height="20.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 177 160 L 265 160 L 265 180 L 177 180 A 10 10 0 0 1 177 160 Z" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<text x="265.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">stirrer bar (lying on the plate)</text>
+<text x="660.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">The compass test</text>
+<rect x="578.0" y="150.0" width="196.0" height="20.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 588 150 L 676 150 L 676 170 L 588 170 A 10 10 0 0 1 588 150 Z" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<circle cx="545.0" cy="160.0" r="19.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="560.0,160.0 545.0,155.0 545.0,165.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="530.0,160.0 545.0,155.0 545.0,165.0" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<text x="518.0" y="205.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">plotting compass</text>
+<text x="415.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">orange end of the needle = north-seeking end</text>
+</svg>

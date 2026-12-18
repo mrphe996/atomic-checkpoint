@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400" viewBox="0 0 700 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="400" fill="#fff"/>
+<rect x="75.0" y="150.0" width="90.0" height="110.0" rx="4" fill="#F3F3F3" stroke="#222222" stroke-width="2.5"/>
+<line x1="120.0" y1="150.0" x2="120.0" y2="40.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="102.0" y1="150.0" x2="102.0" y2="95.0" stroke="#0149AF" stroke-width="4"/>
+<polygon points="102.0,82.0 95.5,95.0 108.5,95.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="96.0" y="86.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="600">6800 N</text>
+<line x1="120.0" y1="260.0" x2="120.0" y2="327.0" stroke="#DD0035" stroke-width="4"/>
+<polygon points="120.0,340.0 126.5,327.0 113.5,327.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="130.0" y="335.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="14" font-weight="600">8000 N</text>
+<line x1="190.0" y1="170.0" x2="190.0" y2="226.0" stroke="#222222" stroke-width="2"/>
+<polygon points="190.0,235.0 194.5,226.0 185.5,226.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="190.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">moving</text>
+<text x="190.0" y="273.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">down</text>
+<text x="120.0" y="385.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">stage 1</text>
+<rect x="305.0" y="150.0" width="90.0" height="110.0" rx="4" fill="#F3F3F3" stroke="#222222" stroke-width="2.5"/>
+<line x1="350.0" y1="150.0" x2="350.0" y2="40.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="332.0" y1="150.0" x2="332.0" y2="83.0" stroke="#0149AF" stroke-width="4"/>
+<polygon points="332.0,70.0 325.5,83.0 338.5,83.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="326.0" y="74.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="600">8000 N</text>
+<line x1="350.0" y1="260.0" x2="350.0" y2="327.0" stroke="#DD0035" stroke-width="4"/>
+<polygon points="350.0,340.0 356.5,327.0 343.5,327.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="360.0" y="335.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="14" font-weight="600">8000 N</text>
+<line x1="420.0" y1="170.0" x2="420.0" y2="226.0" stroke="#222222" stroke-width="2"/>
+<polygon points="420.0,235.0 424.5,226.0 415.5,226.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="420.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">moving</text>
+<text x="420.0" y="273.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">down</text>
+<text x="350.0" y="385.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">stage 2</text>
+<rect x="535.0" y="150.0" width="90.0" height="110.0" rx="4" fill="#F3F3F3" stroke="#222222" stroke-width="2.5"/>
+<line x1="580.0" y1="150.0" x2="580.0" y2="40.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="562.0" y1="150.0" x2="562.0" y2="71.0" stroke="#0149AF" stroke-width="4"/>
+<polygon points="562.0,58.0 555.5,71.0 568.5,71.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="556.0" y="62.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="600">9200 N</text>
+<line x1="580.0" y1="260.0" x2="580.0" y2="327.0" stroke="#DD0035" stroke-width="4"/>
+<polygon points="580.0,340.0 586.5,327.0 573.5,327.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="590.0" y="335.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="14" font-weight="600">8000 N</text>
+<line x1="650.0" y1="170.0" x2="650.0" y2="226.0" stroke="#222222" stroke-width="2"/>
+<polygon points="650.0,235.0 654.5,226.0 645.5,226.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="650.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">moving</text>
+<text x="650.0" y="273.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">down</text>
+<text x="580.0" y="385.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">stage 3</text>
+<text x="20.0" y="20.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="13" font-weight="400">blue arrow: pull of the cable</text>
+<text x="250.0" y="20.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="13" font-weight="400">red arrow: weight</text>
+</svg>

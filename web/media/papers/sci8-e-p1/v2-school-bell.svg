@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 680 425" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="425" fill="#fff"/>
+<rect x="60.0" y="330.0" width="560.0" height="16.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<circle cx="205.0" cy="92.0" r="52.0" fill="#FFF4EC" stroke="#222222" stroke-width="2.5"/>
+<circle cx="205.0" cy="92.0" r="8.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="205.0" y1="144.0" x2="205.0" y2="330.0" stroke="#222222" stroke-width="3"/>
+<rect x="230.0" y="205.0" width="120.0" height="30.0" rx="0" fill="#C9CCD1" stroke="#222222" stroke-width="2"/>
+<path d="M 250 197 C 257 210 257 232 253 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 260 197 C 267 210 267 232 263 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 270 197 C 277 210 277 232 273 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 280 197 C 287 210 287 232 283 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 290 197 C 297 210 297 232 293 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 300 197 C 307 210 307 232 303 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 310 197 C 317 210 317 232 313 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 320 197 C 327 210 327 232 323 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 330 197 C 337 210 337 232 333 243" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<rect x="224.0" y="190.0" width="8.0" height="60.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<line x1="228.0" y1="250.0" x2="228.0" y2="330.0" stroke="#222222" stroke-width="3"/>
+<rect x="362.0" y="150.0" width="14.0" height="120.0" rx="0" fill="#9AA0A8" stroke="#222222" stroke-width="2"/>
+<path d="M 369 270 L 369 330" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="358.0" y="318.0" width="22.0" height="12.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<line x1="369.0" y1="152.0" x2="281.0" y2="101.0" stroke="#222222" stroke-width="3"/>
+<circle cx="275.0" cy="98.0" r="10.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<rect x="480.0" y="200.0" width="14.0" height="130.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<line x1="376.0" y1="216.0" x2="480.0" y2="216.0" stroke="#222222" stroke-width="3"/>
+<path d="M 376 211 L 376 221" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="415.0" y1="210.0" x2="420.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<line x1="425.0" y1="210.0" x2="430.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<line x1="435.0" y1="210.0" x2="440.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<line x1="445.0" y1="210.0" x2="450.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<line x1="455.0" y1="210.0" x2="460.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<line x1="465.0" y1="210.0" x2="470.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<path d="M 250 197 L 250 176 L 140 176 L 140 380 L 250 380" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 340 243 L 340 300 L 369 300" fill="none" stroke="#222222" stroke-width="1.6"/>
+<line x1="250.0" y1="380.0" x2="300.0" y2="380.0" stroke="#222222" stroke-width="1.6"/>
+<line x1="300.0" y1="366.0" x2="300.0" y2="394.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="310.0" y1="372.0" x2="310.0" y2="388.0" stroke="#222222" stroke-width="4"/>
+<line x1="320.0" y1="366.0" x2="320.0" y2="394.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="330.0" y1="372.0" x2="330.0" y2="388.0" stroke="#222222" stroke-width="4"/>
+<line x1="330.0" y1="380.0" x2="470.0" y2="380.0" stroke="#222222" stroke-width="1.6"/>
+<circle cx="470.0" cy="380.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="510.0" cy="380.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="466.0" y1="368.0" x2="514.0" y2="368.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="490.0" y1="368.0" x2="490.0" y2="356.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M 510 380 L 580 380 L 580 260 L 494 260" fill="none" stroke="#222222" stroke-width="1.6"/>
+<text x="140.0" y="97.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">gong</text>
+<line x1="144.0" y1="92.0" x2="152.0" y2="92.0" stroke="#222222" stroke-width="1"/>
+<text x="300.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">hammer</text>
+<line x1="298.0" y1="52.0" x2="279.0" y2="87.0" stroke="#222222" stroke-width="1"/>
+<text x="420.0" y="140.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">iron armature</text>
+<line x1="416.0" y1="136.0" x2="377.0" y2="156.0" stroke="#222222" stroke-width="1"/>
+<text x="300.0" y="187.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">coil of wire</text>
+<text x="290.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">iron core</text>
+<line x1="290.0" y1="265.0" x2="290.0" y2="236.0" stroke="#222222" stroke-width="1"/>
+<text x="384.0" y="248.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">contact</text>
+<text x="384.0" y="264.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">screw</text>
+<line x1="420.0" y1="236.0" x2="432.0" y2="222.0" stroke="#222222" stroke-width="1"/>
+<text x="384.0" y="296.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">springy</text>
+<text x="384.0" y="312.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">metal strip</text>
+<text x="315.0" y="412.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">battery</text>
+<text x="490.0" y="412.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">push switch</text>
+</svg>

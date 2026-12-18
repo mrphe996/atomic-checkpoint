@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="420" fill="#fff"/>
+<rect x="120.0" y="60.0" width="540.0" height="330.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="120.0" y1="60.0" x2="660.0" y2="60.0" stroke="#0149AF" stroke-width="2.5"/>
+<text x="130.0" y="50.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">surface of the lake</text>
+<line x1="80.0" y1="60.0" x2="80.0" y2="380.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="72.0" y1="60.0" x2="88.0" y2="60.0" stroke="#222222" stroke-width="1.5"/>
+<text x="64.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0 m</text>
+<line x1="72.0" y1="220.0" x2="88.0" y2="220.0" stroke="#222222" stroke-width="1.5"/>
+<text x="64.0" y="225.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10 m</text>
+<line x1="72.0" y1="380.0" x2="88.0" y2="380.0" stroke="#222222" stroke-width="1.5"/>
+<text x="64.0" y="385.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20 m</text>
+<text x="30.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">depth</text>
+<path d="M210,186 L210,66 L310,66 L310,186" fill="none" stroke="#222222" stroke-width="3"/>
+<rect x="212.0" y="68.0" width="96.0" height="118.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<line x1="212.0" y1="186.0" x2="308.0" y2="186.0" stroke="#0149AF" stroke-width="2"/>
+<text x="260.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air</text>
+<text x="322.0" y="106.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">200 cm³ of air</text>
+<text x="260.0" y="205.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">just under the surface</text>
+<path d="M430,340 L430,220 L530,220 L530,340" fill="none" stroke="#222222" stroke-width="3"/>
+<rect x="432.0" y="222.0" width="96.0" height="59.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<line x1="432.0" y1="281.0" x2="528.0" y2="281.0" stroke="#0149AF" stroke-width="2"/>
+<text x="480.0" y="256.5" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air</text>
+<text x="542.0" y="260.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">100 cm³ of air</text>
+<text x="480.0" y="360.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">top of the glass at 10 m</text>
+<text x="120.0" y="412.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">the glasses are not drawn to scale</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="400" fill="#fff"/>
+<line x1="100.0" y1="330.0" x2="100.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="100.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.0</text>
+<line x1="180.0" y1="330.0" x2="180.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="180.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.1</text>
+<line x1="260.0" y1="330.0" x2="260.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="260.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.2</text>
+<line x1="340.0" y1="330.0" x2="340.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="340.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.3</text>
+<line x1="420.0" y1="330.0" x2="420.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="420.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.4</text>
+<line x1="500.0" y1="330.0" x2="500.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="500.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.5</text>
+<line x1="580.0" y1="330.0" x2="580.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="580.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.6</text>
+<line x1="100.0" y1="330.0" x2="580.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="100.0" y1="285.0" x2="580.0" y2="285.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="290.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5</text>
+<line x1="100.0" y1="240.0" x2="580.0" y2="240.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="245.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="100.0" y1="195.0" x2="580.0" y2="195.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">15</text>
+<line x1="100.0" y1="150.0" x2="580.0" y2="150.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="155.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="100.0" y1="105.0" x2="580.0" y2="105.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="110.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">25</text>
+<line x1="100.0" y1="60.0" x2="580.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="100.0" y1="330.0" x2="580.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="330.0" x2="100.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="374.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">mass of magnesium powder in g</text>
+<text x="48.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 48.0 195.0)">temperature rise in °C</text>
+<path d="M 100.0 330.0 L 580.0 60.0" fill="none" stroke="#0149AF" stroke-width="2.5" stroke-dasharray="9 6"/>
+<line x1="174.0" y1="279.0" x2="186.0" y2="291.0" stroke="#DD0035" stroke-width="2"/><line x1="174.0" y1="291.0" x2="186.0" y2="279.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="254.0" y1="234.0" x2="266.0" y2="246.0" stroke="#DD0035" stroke-width="2"/><line x1="254.0" y1="246.0" x2="266.0" y2="234.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="334.0" y1="189.0" x2="346.0" y2="201.0" stroke="#DD0035" stroke-width="2"/><line x1="334.0" y1="201.0" x2="346.0" y2="189.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="414.0" y1="153.0" x2="426.0" y2="165.0" stroke="#DD0035" stroke-width="2"/><line x1="414.0" y1="165.0" x2="426.0" y2="153.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="494.0" y1="144.0" x2="506.0" y2="156.0" stroke="#DD0035" stroke-width="2"/><line x1="494.0" y1="156.0" x2="506.0" y2="144.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="574.0" y1="144.0" x2="586.0" y2="156.0" stroke="#DD0035" stroke-width="2"/><line x1="574.0" y1="156.0" x2="586.0" y2="144.0" stroke="#DD0035" stroke-width="2"/>
+<line x1="130.0" y1="46.0" x2="170.0" y2="46.0" stroke="#0149AF" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="178.0" y="51.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">Zara's prediction</text>
+<line x1="340.0" y1="40.0" x2="352.0" y2="52.0" stroke="#DD0035" stroke-width="2"/><line x1="340.0" y1="52.0" x2="352.0" y2="40.0" stroke="#DD0035" stroke-width="2"/>
+<text x="362.0" y="51.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">her results</text>
+</svg>

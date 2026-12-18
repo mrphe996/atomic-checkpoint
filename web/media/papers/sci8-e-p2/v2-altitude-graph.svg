@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="390" viewBox="0 0 680 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="390" fill="#fff"/>
+<rect x="100.0" y="70.0" width="216.0" height="250.0" rx="0" fill="#EEF5EF" stroke="none" stroke-width="0"/>
+<line x1="100.0" y1="320.0" x2="100.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="100.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<line x1="154.0" y1="320.0" x2="154.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="154.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<line x1="208.0" y1="320.0" x2="208.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="208.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<line x1="262.0" y1="320.0" x2="262.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="262.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<line x1="316.0" y1="320.0" x2="316.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="316.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<line x1="370.0" y1="320.0" x2="370.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="370.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<line x1="424.0" y1="320.0" x2="424.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="424.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">6</text>
+<line x1="478.0" y1="320.0" x2="478.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="478.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">7</text>
+<line x1="532.0" y1="320.0" x2="532.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="532.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<line x1="586.0" y1="320.0" x2="586.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="586.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">9</text>
+<line x1="640.0" y1="320.0" x2="640.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="640.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<line x1="100.0" y1="320.0" x2="640.0" y2="320.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">4.8</text>
+<line x1="100.0" y1="270.0" x2="640.0" y2="270.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="275.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5.0</text>
+<line x1="100.0" y1="220.0" x2="640.0" y2="220.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="225.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5.2</text>
+<line x1="100.0" y1="170.0" x2="640.0" y2="170.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="175.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5.4</text>
+<line x1="100.0" y1="120.0" x2="640.0" y2="120.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="125.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5.6</text>
+<line x1="100.0" y1="70.0" x2="640.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="75.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5.8</text>
+<line x1="100.0" y1="320.0" x2="640.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="320.0" x2="100.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="364.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">time from the start of the camp in weeks</text>
+<text x="48.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 48.0 195.0)">red blood cells in millions per mm³</text>
+<text x="208.0" y="92.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="13" font-weight="400">at the mountain camp</text>
+<text x="208.0" y="110.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="13" font-weight="400">(2600 m above sea level)</text>
+<text x="478.0" y="92.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">back home at sea level</text>
+<path d="M 100.0 270.0 L 154.0 245.0 L 208.0 195.0 L 262.0 145.0 L 316.0 120.0 L 370.0 145.0 L 424.0 195.0 L 478.0 220.0 L 532.0 245.0 L 586.0 270.0 L 640.0 270.0" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="100.0" cy="270.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="154.0" cy="245.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="208.0" cy="195.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="262.0" cy="145.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="316.0" cy="120.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="370.0" cy="145.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="424.0" cy="195.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="478.0" cy="220.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="532.0" cy="245.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="586.0" cy="270.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="640.0" cy="270.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<text x="370.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Average red blood cell count of the team</text>
+</svg>

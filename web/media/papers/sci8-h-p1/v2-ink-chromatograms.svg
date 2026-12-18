@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="450" fill="#fff"/>
+<text x="265.0" y="34.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">run in water</text>
+<rect x="125.0" y="50.0" width="280.0" height="300.0" rx="0" fill="#FCFCFC" stroke="#222222" stroke-width="2"/>
+<line x1="133.0" y1="80.0" x2="397.0" y2="80.0" stroke="#0149AF" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="135.0" y1="330.0" x2="395.0" y2="330.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<ellipse cx="165.0" cy="330.0" rx="6.0" ry="4.5" fill="#222222" stroke="#222222" stroke-width="1" transform="rotate(0 165.0 330.0)"/>
+<text x="165.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">N</text>
+<ellipse cx="232.0" cy="330.0" rx="6.0" ry="4.5" fill="#222222" stroke="#222222" stroke-width="1" transform="rotate(0 232.0 330.0)"/>
+<text x="232.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<ellipse cx="299.0" cy="175.0" rx="8.0" ry="6.0" fill="#fff" stroke="#0149AF" stroke-width="3" transform="rotate(0 299.0 175.0)"/>
+<text x="299.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">2</text>
+<ellipse cx="366.0" cy="330.0" rx="6.0" ry="4.5" fill="#222222" stroke="#222222" stroke-width="1" transform="rotate(0 366.0 330.0)"/>
+<text x="366.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">3</text>
+<text x="565.0" y="34.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">run in ethanol</text>
+<rect x="425.0" y="50.0" width="280.0" height="300.0" rx="0" fill="#FCFCFC" stroke="#222222" stroke-width="2"/>
+<line x1="433.0" y1="80.0" x2="697.0" y2="80.0" stroke="#0149AF" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="435.0" y1="330.0" x2="695.0" y2="330.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<ellipse cx="465.0" cy="135.0" rx="9.0" ry="7.0" fill="#7A3FA0" stroke="#7A3FA0" stroke-width="1" transform="rotate(0 465.0 135.0)"/>
+<ellipse cx="465.0" cy="220.0" rx="8.0" ry="6.0" fill="#fff" stroke="#0149AF" stroke-width="3" transform="rotate(0 465.0 220.0)"/>
+<text x="465.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">N</text>
+<ellipse cx="532.0" cy="135.0" rx="9.0" ry="7.0" fill="#7A3FA0" stroke="#7A3FA0" stroke-width="1" transform="rotate(0 532.0 135.0)"/>
+<ellipse cx="532.0" cy="220.0" rx="8.0" ry="6.0" fill="#fff" stroke="#0149AF" stroke-width="3" transform="rotate(0 532.0 220.0)"/>
+<text x="532.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1</text>
+<ellipse cx="599.0" cy="330.0" rx="6.0" ry="4.5" fill="#222222" stroke="#222222" stroke-width="1" transform="rotate(0 599.0 330.0)"/>
+<text x="599.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">2</text>
+<ellipse cx="666.0" cy="220.0" rx="8.0" ry="6.0" fill="#fff" stroke="#0149AF" stroke-width="3" transform="rotate(0 666.0 220.0)"/>
+<text x="666.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">3</text>
+<line x1="116.0" y1="80.0" x2="133.0" y2="80.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="133.0" cy="80.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="112.0" y="85.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">solvent front</text>
+<line x1="116.0" y1="330.0" x2="135.0" y2="330.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="135.0" cy="330.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="112.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">start line</text>
+<text x="125.0" y="400.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">N = ink from the note;  1, 2, 3 = inks from three pens</text>
+<ellipse cx="135.0" cy="427.0" rx="9.0" ry="7.0" fill="#7A3FA0" stroke="#7A3FA0" stroke-width="1" transform="rotate(0 135.0 427.0)"/>
+<text x="150.0" y="432.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">purple dye (solid spot)</text>
+<ellipse cx="335.0" cy="427.0" rx="8.0" ry="6.0" fill="#fff" stroke="#0149AF" stroke-width="3" transform="rotate(0 335.0 427.0)"/>
+<text x="350.0" y="432.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">blue dye (open ring)</text>
+<ellipse cx="520.0" cy="427.0" rx="6.0" ry="4.5" fill="#222222" stroke="#222222" stroke-width="1" transform="rotate(0 520.0 427.0)"/>
+<text x="533.0" y="432.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">ink that did not move</text>
+</svg>

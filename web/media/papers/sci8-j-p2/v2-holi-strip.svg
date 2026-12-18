@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="420" fill="#fff"/>
+<rect x="200.0" y="30.0" width="260.0" height="330.0" rx="0" fill="#EAF2FB" stroke="#222222" stroke-width="2"/>
+<line x1="212.0" y1="320.0" x2="448.0" y2="320.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="275.0" y1="315.0" x2="285.0" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="275.0" y1="325.0" x2="285.0" y2="315.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M264 32 Q280 60 296 32 Z" fill="#E0559A" stroke="none" stroke-width="0"/>
+<text x="280.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">P</text>
+<text x="280.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Holi powder</text>
+<line x1="375.0" y1="315.0" x2="385.0" y2="325.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="375.0" y1="325.0" x2="385.0" y2="315.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M364 32 Q380 60 396 32 Z" fill="#E0559A" stroke="none" stroke-width="0"/>
+<text x="380.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">R</text>
+<text x="380.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">banned dye R</text>
+<text x="474.0" y="325.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">start line</text>
+<text x="474.0" y="42.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">top edge</text>
+<line x1="470.0" y1="38.0" x2="456.0" y2="32.0" stroke="#222222" stroke-width="1"/>
+<text x="186.0" y="150.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">the whole paper</text>
+<text x="186.0" y="168.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">is wet</text>
+</svg>

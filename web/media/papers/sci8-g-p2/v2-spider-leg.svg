@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="360" fill="#fff"/>
+<rect x="60.0" y="110.0" width="285.0" height="60.0" rx="28" fill="#FBE3E8" stroke="#222222" stroke-width="2.5"/>
+<path d="M 388.3 111.8 L 623.2 197.3 Q 633.6 233.0 602.7 253.7 L 367.7 168.2 Z" fill="#FBE3E8" stroke="#222222" stroke-width="2.5"/>
+<line x1="330.0" y1="110.0" x2="362.0" y2="110.0" stroke="#222222" stroke-width="4"/>
+<line x1="362.0" y1="110.0" x2="394.3" y2="113.8" stroke="#222222" stroke-width="4"/>
+<circle cx="362.0" cy="110.0" r="7.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="362.0" cy="110.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 332 168 Q 345.9 208.0 367.7 168.2" fill="#FBE3E8" stroke="#F08A4B" stroke-width="3"/>
+<ellipse cx="205.0" cy="153.0" rx="105.0" ry="11.0" fill="#F08A4B" stroke="#222222" stroke-width="1.8" transform="rotate(0 205.0 153.0)"/>
+<path d="M 310 153 Q 350 160 394.4 165.1" fill="none" stroke="#222222" stroke-width="2.5"/>
+<circle cx="394.4" cy="165.1" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="114.0" y1="245.0" x2="190.0" y2="160.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="190.0" cy="160.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="110.0" y="250.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">muscle M</text>
+<line x1="304.0" y1="275.0" x2="352.0" y2="160.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="352.0" cy="160.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="300.0" y="280.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">tendon</text>
+<line x1="446.0" y1="55.0" x2="366.0" y2="106.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="366.0" cy="106.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="450.0" y="60.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">hinge (pivot)</text>
+<line x1="556.0" y1="285.0" x2="363.7" y2="178.2" stroke="#222222" stroke-width="1.2"/>
+<circle cx="363.7" cy="178.2" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="560.0" y="290.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">soft, bendy skin</text>
+<line x1="126.0" y1="55.0" x2="160.0" y2="128.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="160.0" cy="128.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="130.0" y="60.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">blood fills the inside of the leg</text>
+<text x="350.0" y="345.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">part of a spider's leg, cut open to show the inside</text>
+</svg>

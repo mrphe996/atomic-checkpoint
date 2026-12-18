@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="340" fill="#fff"/>
+<rect x="40.0" y="250.0" width="560.0" height="26.0" rx="0" fill="#E9D8C0" stroke="#222222" stroke-width="2"/>
+<path d="M 60 258 q 30 6 60 0" fill="none" stroke="#B08A5A" stroke-width="1"/>
+<path d="M 150 258 q 30 6 60 0" fill="none" stroke="#B08A5A" stroke-width="1"/>
+<path d="M 240 258 q 30 6 60 0" fill="none" stroke="#B08A5A" stroke-width="1"/>
+<path d="M 330 258 q 30 6 60 0" fill="none" stroke="#B08A5A" stroke-width="1"/>
+<path d="M 420 258 q 30 6 60 0" fill="none" stroke="#B08A5A" stroke-width="1"/>
+<path d="M 510 258 q 30 6 60 0" fill="none" stroke="#B08A5A" stroke-width="1"/>
+<rect x="40.0" y="276.0" width="560.0" height="40.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<path d="M 150 250 L 150 205 Q 152 180 180 178 L 215 176 Q 235 196 262 204 L 318 214 Q 345 222 345 240 L 345 250 Z" fill="#F7F7F7" stroke="#222222" stroke-width="2"/>
+<rect x="148.0" y="244.0" width="200.0" height="8.0" rx="0" fill="#555" stroke="#222222" stroke-width="1"/>
+<line x1="200.0" y1="186.0" x2="210.0" y2="198.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="214.0" y1="191.0" x2="224.0" y2="202.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="228.0" y1="196.0" x2="238.0" y2="206.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="242.0" y1="201.0" x2="252.0" y2="210.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="345.0" y1="236.0" x2="470.0" y2="236.0" stroke="#222222" stroke-width="1.8"/>
+<path d="M 470 226 q 30 -6 48 2 q 14 8 0 16 q -18 6 -48 2 Z" fill="#F2D4BC" stroke="#222222" stroke-width="2"/>
+<line x1="490.0" y1="200.0" x2="560.0" y2="200.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 551.9 203.9 L 560.0 200.0 L 551.9 196.1" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<text x="525.0" y="190.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="400">pull</text>
+<line x1="250.0" y1="182.0" x2="230.0" y2="130.0" stroke="#222222" stroke-width="1"/>
+<text x="230.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">trainer</text>
+<line x1="400.0" y1="236.0" x2="410.0" y2="170.0" stroke="#222222" stroke-width="1"/>
+<text x="410.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">string</text>
+<line x1="110.0" y1="262.0" x2="80.0" y2="200.0" stroke="#222222" stroke-width="1"/>
+<text x="80.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">wooden board</text>
+</svg>

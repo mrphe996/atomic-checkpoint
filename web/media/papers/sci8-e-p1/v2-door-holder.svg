@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="365" viewBox="0 0 640 365" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="365" fill="#fff"/>
+<rect x="40.0" y="40.0" width="50.0" height="280.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<line x1="42.0" y1="64.0" x2="88.0" y2="44.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="82.0" x2="88.0" y2="62.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="100.0" x2="88.0" y2="80.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="118.0" x2="88.0" y2="98.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="136.0" x2="88.0" y2="116.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="154.0" x2="88.0" y2="134.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="172.0" x2="88.0" y2="152.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="190.0" x2="88.0" y2="170.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="208.0" x2="88.0" y2="188.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="226.0" x2="88.0" y2="206.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="244.0" x2="88.0" y2="224.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="262.0" x2="88.0" y2="242.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="280.0" x2="88.0" y2="260.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="298.0" x2="88.0" y2="278.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="42.0" y1="316.0" x2="88.0" y2="296.0" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="90.0" y="140.0" width="30.0" height="80.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="120.0" y="165.0" width="110.0" height="30.0" rx="0" fill="#C9CCD1" stroke="#222222" stroke-width="2"/>
+<path d="M 136 157 C 144 170 144 192 139 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 147 157 C 155 170 155 192 150 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 158 157 C 166 170 166 192 161 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 169 157 C 177 170 177 192 172 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 180 157 C 188 170 188 192 183 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 191 157 C 199 170 199 192 194 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 202 157 C 210 170 210 192 205 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<path d="M 213 157 C 221 170 221 192 216 203" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<rect x="232.0" y="150.0" width="12.0" height="60.0" rx="0" fill="#9AA0A8" stroke="#222222" stroke-width="2"/>
+<rect x="244.0" y="50.0" width="46.0" height="270.0" rx="0" fill="#FBF6EE" stroke="#222222" stroke-width="2.5"/>
+<line x1="300.0" y1="110.0" x2="380.0" y2="110.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 371.9 113.9 L 380.0 110.0 L 371.9 106.1" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<text x="388.0" y="106.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="14" font-weight="400">the door closer pulls</text>
+<text x="388.0" y="124.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="14" font-weight="400">the door this way</text>
+<path d="M 105 140 L 105 20 L 520 20 L 520 230" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 112 220 L 112 345 L 540 345 L 540 290" fill="none" stroke="#222222" stroke-width="1.6"/>
+<rect x="470.0" y="230.0" width="130.0" height="60.0" rx="6" fill="#F4F7FC" stroke="#222222" stroke-width="2"/>
+<text x="535.0" y="255.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fire alarm</text>
+<text x="535.0" y="273.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">control panel</text>
+<text x="330.0" y="190.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">steel plate on the door</text>
+<line x1="326.0" y1="186.0" x2="244.0" y2="178.0" stroke="#222222" stroke-width="1"/>
+<text x="330.0" y="225.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">door (open)</text>
+<line x1="326.0" y1="221.0" x2="290.0" y2="230.0" stroke="#222222" stroke-width="1"/>
+<text x="170.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">iron core</text>
+<line x1="170.0" y1="238.0" x2="180.0" y2="196.0" stroke="#222222" stroke-width="1"/>
+<text x="176.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">coil of wire</text>
+<line x1="176.0" y1="126.0" x2="170.0" y2="156.0" stroke="#222222" stroke-width="1"/>
+<text x="65.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">wall</text>
+</svg>

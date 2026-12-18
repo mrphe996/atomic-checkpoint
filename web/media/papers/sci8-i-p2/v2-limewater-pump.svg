@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="290" viewBox="0 0 700 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="290" fill="#fff"/>
+<path d="M40,90 Q30,60 70,55 L170,55 Q205,60 200,95 L200,165 Q205,200 170,200 L70,200 Q30,195 40,165 Z" fill="#F3F3F3" stroke="#222222" stroke-width="2"/>
+<text x="120.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">bag of</text>
+<text x="120.0" y="143.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">breathed-out</text>
+<text x="120.0" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air</text>
+<path d="M200,110 L300,110 L300,80 L330,80 L330,215" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M300,120 L300,235 Q300,262 340,262 Q380,262 380,235 L380,120" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M302,175 L378,175 L378,235 Q378,260 340,260 Q302,260 302,235 Z" fill="#F6F2E4" stroke="none" stroke-width="0"/>
+<line x1="302.0" y1="175.0" x2="378.0" y2="175.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="292.0" y="100.0" width="96.0" height="20.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="334.0" cy="222.0" r="4.0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<circle cx="338.0" cy="205.0" r="4.0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<circle cx="332.0" cy="190.0" r="4.0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<path d="M355,100 L355,80 L470,80" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="416.0" y1="220.0" x2="378.0" y2="215.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="378.0" cy="215.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="420.0" y="225.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">limewater</text>
+<rect x="470.0" y="55.0" width="120.0" height="50.0" rx="6" fill="#F3F3F3" stroke="#222222" stroke-width="2"/>
+<text x="530.0" y="86.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">pump</text>
+<line x1="590.0" y1="80.0" x2="640.0" y2="80.0" stroke="#222222" stroke-width="3"/>
+<line x1="220.0" y1="140.0" x2="270.0" y2="140.0" stroke="#0149AF" stroke-width="2.5"/>
+<polygon points="280.0,140.0 270.0,135.0 270.0,145.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<line x1="600.0" y1="110.0" x2="650.0" y2="110.0" stroke="#0149AF" stroke-width="2.5"/>
+<polygon points="660.0,110.0 650.0,105.0 650.0,115.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="250.0" y="165.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">air flow</text>
+<text x="630.0" y="132.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">air out</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="395" viewBox="0 0 720 395" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="395" fill="#fff"/>
+<rect x="110.0" y="50.0" width="500.0" height="300.0" rx="14" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="250.0" y="185.0" width="220.0" height="30.0" rx="4" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="240.0" y="205.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">J</text>
+<text x="480.0" y="205.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">K</text>
+<text x="360.0" y="238.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">hidden magnet under the plate</text>
+<circle cx="175.0" cy="200.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="192.0,200.0 175.0,205.0 175.0,195.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="158.0,200.0 175.0,205.0 175.0,195.0" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="545.0" cy="200.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="562.0,200.0 545.0,205.0 545.0,195.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="528.0,200.0 545.0,205.0 545.0,195.0" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="360.0" cy="110.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="343.0,110.0 360.0,105.0 360.0,115.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="377.0,110.0 360.0,105.0 360.0,115.0" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="360.0" cy="300.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="343.0,300.0 360.0,295.0 360.0,305.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="377.0,300.0 360.0,295.0 360.0,305.0" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="215.0" cy="110.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="219.5,126.4 210.2,111.3 219.8,108.7" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="210.5,93.6 210.2,111.3 219.8,108.7" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="505.0" cy="110.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="509.5,93.6 509.8,111.3 500.2,108.7" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="500.5,126.4 509.8,111.3 500.2,108.7" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="215.0" cy="295.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="219.0,278.5 219.9,296.2 210.1,293.8" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="211.0,311.5 219.9,296.2 210.1,293.8" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<circle cx="505.0" cy="295.0" r="22.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<polygon points="509.0,311.5 500.1,296.2 509.9,293.8" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<polygon points="501.0,278.5 500.1,296.2 509.9,293.8" fill="#BDBDBD" stroke="#222222" stroke-width="1"/>
+<text x="360.0" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">seen from above · orange end of a needle = north-seeking end</text>
+</svg>

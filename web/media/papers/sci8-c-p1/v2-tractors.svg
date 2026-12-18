@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="262" viewBox="0 0 700 262" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="262" fill="#fff"/>
+<rect x="100.0" y="62.0" width="130.0" height="50.0" rx="6" fill="#F7D9C6" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="22.0" width="50.0" height="42.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="190.0" y="218.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">version W (four wheels)</text>
+<rect x="50.0" y="172.0" width="280.0" height="22.0" rx="0" fill="#B59A7A" stroke="none" stroke-width="0"/>
+<rect x="440.0" y="62.0" width="130.0" height="50.0" rx="6" fill="#F7D9C6" stroke="#222222" stroke-width="2"/>
+<rect x="520.0" y="22.0" width="50.0" height="42.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="530.0" y="218.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">version T (two tracks)</text>
+<rect x="390.0" y="172.0" width="280.0" height="22.0" rx="0" fill="#B59A7A" stroke="none" stroke-width="0"/>
+<circle cx="120.0" cy="146.0" r="26.0" fill="#555555" stroke="#222222" stroke-width="2"/>
+<circle cx="120.0" cy="146.0" r="11.7" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="240.0" cy="146.0" r="26.0" fill="#555555" stroke="#222222" stroke-width="2"/>
+<circle cx="240.0" cy="146.0" r="11.7" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<text x="190.0" y="240.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">side view: 2 of the 4 wheels show</text>
+<path d="M 440 126 L 620 126 Q 646 126 646 149 Q 646 172 620 172 L 440 172 Q 414 172 414 149 Q 414 126 440 126 Z" fill="#555555" stroke="#222222" stroke-width="2"/>
+<circle cx="440.0" cy="149.0" r="13.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="485.0" cy="149.0" r="13.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="530.0" cy="149.0" r="13.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="575.0" cy="149.0" r="13.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="620.0" cy="149.0" r="13.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<text x="530.0" y="240.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">side view: 1 of the 2 tracks shows</text>
+<text x="170.0" y="189.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">soft mud</text>
+<text x="530.0" y="189.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">soft mud</text>
+</svg>
