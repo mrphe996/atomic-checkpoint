@@ -160,4 +160,9 @@ t('table word cells: a /regex/ answer with digits in it (co2, h2) is checked', (
   assert.equal(G.grade(tbl, [{ 1: 'oxygen' }]).frac, 0);
   assert.equal(G.answerText({ ...tbl, model: 'carbon dioxide' }), 'carbon dioxide');   // the mark scheme shows words, not the pattern
 });
+t('typed patterns: a final full stop and the typed minus sign do not lose the mark', () => {
+  const re = ['/^\\s*8\\s*(km)?\\s*$/i'], neg = ['/^-3$/'];
+  assert.ok(G.typedOk('8 km.', re)); assert.ok(G.typedOk('8 km', re)); assert.ok(!G.typedOk('80 km.', re));
+  assert.ok(G.typedOk('−3', neg)); assert.ok(G.typedOk('−3', neg, 1)); assert.ok(!G.typedOk('3', neg));
+});
 console.log(`${n} passed`);
