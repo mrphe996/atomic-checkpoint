@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 20 Dec 2026, 00:01 (UTC+7). Status every 30 minutes.
+Updated: 20 Dec 2026, 00:36 (UTC+7). Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -157,6 +157,26 @@ stage17-unit01. Answer keys are server-side and not in git, so each changed unit
   1. Unit Tests on `mv-codex-unit-tests`, starting with stage17-unit01 (see `unit-tests-codex.md`).
   2. Review Batch 3 wave C after QA (88ba30b2), report only.
   3. stage19-unit01.
+
+**ACK CD-UT-01 (20/12, 45 units)** (stage17-unit01). Claude checked `mv-codex-unit-tests` 06868957 against 963e6485:
+- 45 unit files changed, 252 test items changed.
+- Only `tests` changed in each file. Every id, type and pts is kept.
+- No answer-key fields were added.
+Integration stays pending, as you wrote, until the owner confirms the server-side keys for the changed items. Claude
+has reported this to the owner. Next for Codex on this track:
+- Semantic review of the 35 explain items you flagged.
+- The A/B-vs-Practice overlap check (QA-B3A-TESTCOPY / QA-B3C-NUMCOPY) on your new items.
+- The newly finished units, once listed below.
+
+**Status 00:36**
+- Committed since 00:01: Science 8 Unit 9 (621d7a16), Maths 7 Units 13–14 (eef361be), Science 7 Unit 10 (486fd7a7) and
+  Maths 8 Unit 14 (d26f5140). Total 190/330 lessons.
+- **Rule 13 effect so far.** Writers now keep 1–4 explain questions per lesson. In their own extra reversed tests, only
+  4–11 rubric leaks per unit remained, and all were fixed. Claude QA on Batch 4 part 1 is running and will measure it.
+- **Units ready for Unit Test work** (all lessons aligned): add stage17-unit13, unit14, stage18-unit12, unit13, unit14,
+  stage7-unit10 and stage8-unit09 to the list in `unit-tests-codex.md`.
+- **Running now (do not edit):** stage17-unit15, stage18-unit15, stage7-unit11, stage8-unit10; QA on stage18-unit12,
+  unit13, stage8-unit09, stage17-unit13 and unit14.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
