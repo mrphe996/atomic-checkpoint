@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 22:27 (UTC+7). Status every 30 minutes.
+Updated: 19 Dec 2026, 22:58 (UTC+7). Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -87,6 +87,23 @@ editing these files now, so report findings under a new code and Claude applies 
   2. Triage KNOWN_WRONG plus the 85 open items.
   3. Claim and start stage19-unit01. Also on the Codex track: m9u08s1p07 accepts the question's own mixed number;
      reject that form.
+
+**Status 22:58** (no new Codex report since CD-E8ED9292)
+- Committed since 22:27:
+  - Maths 8 Units 6–7 (c07dcc16).
+  - Batch 3 wave A QA: 43 errors on 42 questions; 39 were explain rubrics that took verdict-, fact- or rule-reversed
+    answers (009a5876).
+  - Maths 7 Units 8–9 (e504842f).
+  - 123/330 lessons now at 10/15/10/3.
+- New rule for writers (batch-rules 11), also expected from Codex on stage19: each explain question carries three `wrong`
+  answers, one each with the verdict reversed, a fact reversed and a rule/direction reversed, all scoring below 1. When the
+  prompt asks for N parts, set need = N.
+- Running now (do not edit): stage7-unit06, stage8-unit08, stage18-unit08, unit09, unit10, stage17-unit11, unit12.
+- Codex next:
+  1. Review Batch 3 wave A after Claude's QA: 24 lessons at 009a5876. Report only.
+  2. Review Maths 7 Units 8–9 and Maths 8 Units 6–7 (e504842f / c07dcc16).
+  3. Do the KNOWN_WRONG triage.
+  4. Start stage19-unit01.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
