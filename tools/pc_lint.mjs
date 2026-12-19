@@ -24,6 +24,10 @@ export function patternBugs(re, model = '', explain = true) {
   const bal = 'He is right that it changes, but ' + model;
   if (explain && r && model && r.test(model) && !okAll(bal)) out.push('WARN blocks the balanced answer "X is right that…, but <model>" (fine only if the question demands a bare yes/no first)');
   else if (explain && r && model && r.test(model) && !okAll('He is right, but ' + model)) out.push('WARN blocks the balanced answer "X is right, but <model>" (sci7 final QA: put (?!\\s*,?\\s*but) after right)');
+  // a leading lookahead without ^ is tried at every position, so it only sees the text after the match (sci9-e-p2 16a, 19 Dec)
+  const body = (s.match(/^\/([\s\S]*)\/[a-z]*$/) || [, s])[1]; let k = 0;
+  while (body.startsWith('(?=', k) || body.startsWith('(?!', k)) { let d = 0, i = k; for (; i < body.length; i++) { if (body[i] === '\\') { i++; continue; } if (body[i] === '(') d++; else if (body[i] === ')' && --d === 0) break; } k = i + 1; }
+  if (r && k > 0 && k < body.length && !/^(\[\\s\\S\][*+]|\.[*+]|\[\^\.\][*+]|\|)/.test(body.slice(k))) out.push('ANCHOR a leading lookahead without ^ only sees the text after the match: write ^(?=…)[\\s\\S]*(…)');
   return out;
 }
 export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{qn, text}]}]
@@ -48,7 +52,7 @@ if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
   for (const p of mine) {
     const lim = (LIMITS[subj] || {})[String(p.stage % 10)] || [];
     p.qs.forEach(q => { lim.forEach(([re, why]) => { const m = (q.text + ' ' + q.model).match(new RegExp(re, 'i')); if (m) console.log(`STAGE   ${p.id} Q${q.qn}: "${m[0]}" (${why})`); });
-      [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '); if (!w) bugs++; console.log(`${w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ')}`); }); });
+      [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '), an = b.includes(': ANCHOR '); if (!w && !an) bugs++; console.log(`${an ? 'ANCHOR ' : w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ').replace(': ANCHOR ', ': ')}`); }); });
   }
   contextPairs(pool).filter(x => x.a.startsWith(pre) || x.b.startsWith(pre)).slice(0, 40).forEach(x => console.log(`CONTEXT ${x.a} ~ ${x.b}: ${x.shared.slice(0, 6).join(', ')}`));
   console.log(`pc_lint ${pre}: ${mine.length} papers checked, ${bugs} pattern bug(s)`); process.exit(bugs ? 1 : 0);

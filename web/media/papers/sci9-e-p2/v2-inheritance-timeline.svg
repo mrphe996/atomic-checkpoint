@@ -17,12 +17,11 @@
 <text x="150.0" y="286.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">in the nucleus of dividing cells.</text>
 <circle cx="390.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
 <line x1="390.0" y1="210.0" x2="390.0" y2="188.0" stroke="#222222" stroke-width="1.2"/>
-<rect x="280.0" y="94.0" width="220.0" height="94.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
-<text x="290.0" y="113.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1902  Sutton and Boveri</text>
-<text x="290.0" y="131.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Chromosomes come in pairs.</text>
-<text x="290.0" y="148.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">A sex cell gets only one</text>
-<text x="290.0" y="165.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">chromosome from each pair.</text>
-<text x="290.0" y="182.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Fertilisation makes pairs again.</text>
+<rect x="280.0" y="111.0" width="220.0" height="77.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
+<text x="290.0" y="130.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1902  Sutton and Boveri</text>
+<text x="290.0" y="148.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Chromosomes in body cells</text>
+<text x="290.0" y="165.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">come in pairs. Sex cells have</text>
+<text x="290.0" y="182.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">half as many chromosomes.</text>
 <circle cx="530.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
 <line x1="530.0" y1="210.0" x2="530.0" y2="232.0" stroke="#222222" stroke-width="1.2"/>
 <rect x="420.0" y="232.0" width="220.0" height="60.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>

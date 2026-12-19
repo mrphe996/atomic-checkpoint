@@ -17,4 +17,9 @@ assert.ok(!pairs.some(p => [p.a, p.b].includes('x-c Q1')));
 // a guard that names the learner must still let "<Name> is right, but …" through (sci9-b QA, 19 Dec)
 assert.equal(patternBugs('^(?!\\s*(yes|ravi is right)\\b)(?![\\s\\S]*\\b(ravi|he) (is|was) right(?! that|,? but))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 1);
 assert.equal(patternBugs('^(?!\\s*(yes|ravi is right(?! that|,? but))\\b)(?![\\s\\S]*\\b(ravi|he) (is|was) right(?! that|,? but))[\\s\\S]*\\bsteel\\b', 'Use steel because it is strong').length, 0);
+// a leading lookahead without ^ only sees the text after the match (sci9-e-p2 16a, 19 Dec)
+assert.equal(patternBugs('(?=[\\s\\S]*mendel)(chromosomes?[^.]{0,60}pairs?)', '').filter(b => b.startsWith('ANCHOR')).length, 1);
+assert.equal(patternBugs('^(?=[\\s\\S]*mendel)[\\s\\S]*(chromosomes?[^.]{0,60}pairs?)', '').filter(b => b.startsWith('ANCHOR')).length, 0);
+assert.equal(patternBugs('(?=[\\s\\S]*coal)[\\s\\S]*(warm)', '').filter(b => b.startsWith('ANCHOR')).length, 0);
+assert.equal(patternBugs('/(?=[\\s\\S]*\\ba1\\b)(?=[\\s\\S]*\\ba5\\b)/', '').filter(b => b.startsWith('ANCHOR')).length, 0);
 console.log('pc_lint tests passed');
