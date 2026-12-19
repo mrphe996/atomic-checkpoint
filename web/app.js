@@ -1916,7 +1916,7 @@
   const newDocs = () => window.CamDocs && CamDocs.enabled() && PracticeLevels.applies(Core.STAGE);
   function docsCtx(s, lvl, mount, info, doc, what) {
     return { sec: s, items: wsQs(s, lvl), level: lvl, mount, maths: Core.IS_MATHS, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE > 10 ? Core.STAGE - 10 : Core.STAGE,
-      unit: { n: Core.UNO, title: C.unit.title }, logo: 'camday_logo.svg', learner: info.name, date: info.when.slice(0, 10),
+      unit: { n: Core.UNO, title: C.unit.title }, code: info.code, copy: `${what === 'Copy #' + info.serial ? 'Printed for' : 'Opened by'} ${info.name} (${info.lid}) · ${info.when} · Copy #${info.serial}`,
       note: `${doc} · ${what} · ${info.code} · ${what === 'Copy #' + info.serial ? 'Printed for' : 'Opened by'} ${info.name} (${info.lid}) on ${info.when}. Not for sharing or resale.`,
       decorate: pg => { pg.classList.add('a4', 'paper4'); pg.insertAdjacentHTML('afterbegin', Paper.frame() + Paper.watermark(info)); } };
   }
@@ -3473,19 +3473,12 @@
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
     const tag = `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`;
     if (!ms) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
-    const front = el('section', { class: 'pcfront' }, el('div', { class: 'pcfhead' }, el('div', { class: 'pcflogo' }, el('img', { src: 'camday_logo.svg', alt: 'Camday', width: 162, height: 38 })), el('div', { class: 'pcfhr' }, el('b', {}, ms ? 'MARK SCHEME' : 'PROGRESS CHECK'), el('span', {}, info.code))), el('h1', {}, P.subject), el('p', { class: 'pcfsub' }, `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`),
-      el('p', { class: 'pcftime' }, ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`),
-      ms ? null : el('div', { class: 'pcfname' }, ...['Name', 'Class', 'Date'].map(x => el('p', {}, el('b', {}, x), el('i')))),
-      ms ? el('div', { class: 'pcfbox' }, el('b', {}, 'HOW TO USE THIS MARK SCHEME'), el('ul', {}, el('li', {}, 'Award one mark for each marking point, up to the marks shown for the part.'), el('li', {}, 'Accept answers that mean the same as the answer given, and small spelling mistakes.'), el('li', {}, 'Answers separated by / are different ways to earn the same mark.')))
-        : el('div', { class: 'pcfbox' }, el('b', {}, 'INSTRUCTIONS'), el('ul', {}, el('li', {}, 'Answer all the questions.'), el('li', {}, 'Write your answers in the spaces on the paper.'), el('li', {}, 'Show your working for any calculation.'), el('li', {}, 'You may use a calculator and a ruler.')),
-          el('b', {}, 'INFORMATION'), el('ul', {}, el('li', {}, `The total mark for this paper is ${P.max}.`), el('li', {}, 'The number of marks for each question or part question is shown in brackets [ ].'))),
-      el('div', { class: 'pcfverify' }, el('span', { html: Paper.seal(info.code) }), el('div', {}, el('small', {}, 'Verification code'), el('b', {}, info.code), el('small', {}, copy),
-        el('small', {}, 'This copy is tied to the learner, the paper and the time it was downloaded. Copying, selling or sharing it is not allowed.'))),
-      el('div', { html: Paper.waves() }));
-    const foot = el('div', { class: 'pcfoot' }, el('img', { src: 'camday_icon.svg', alt: '', class: 'pcficon', width: 18, height: 18 }),
-      el('div', {}, el('b', {}, `Camday Progress Check · ${tag}${ms ? ' · Mark scheme' : ''}`), el('span', {}, `Code ${info.code} · ${copy}`),
-        el('span', {}, `© ${new Date().getFullYear()} Atomic Education Training and Technology Company Limited · camday.academy · For personal practice only. All questions are Camday originals.`)),
-      el('div', { class: 'pcfmicro', 'aria-hidden': 'true' }, `CAMDAY·${info.code}·VERIFIED·`.repeat(30)));
+    // the front page and the document foot come from CamDocs (web/docs.js): one builder for Check Progress papers and the lesson worksheets
+    const front = CamDocs.paperFront({ kind: ms ? 'MARK SCHEME' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
+      time: ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`, names: !ms, copy,
+      box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
+        : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'Show your working for any calculation.', 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
+    const foot = CamDocs.paperFoot({ line: `Camday Progress Check · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     const wm = `${info.name} · ${info.code} · ${info.when}`.replace(/[&<>"]/g, ''), tile = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-30 180 110)' font-family='Arial' font-weight='700' fill='%230149AF' fill-opacity='.07'><text x='10' y='90' font-size='13'>${encodeURIComponent(wm)}</text><text x='60' y='170' font-size='22' letter-spacing='4'>CAMDAY</text></g></svg>`;
     // on every printed page (fixed elements repeat on each sheet): microprint down both edges, a small seal and the code in the margin
     const mp = `CAMDAY·${info.code}·${info.lid}·VERIFIED·`.repeat(40);

@@ -5,7 +5,7 @@
    Needs: PracticeLevels, GradeCore, AtomicFig (figures*.js); AtomicMath (mathtype.js) for Maths, if loaded. */
 window.CamDocs = (function () {
   'use strict';
-  const LIVE = false;   // the new worksheet in the app waits for the owner's approval of the pilot; ?docs=2 previews it
+  const LIVE = true;   // the worksheet and its mark scheme in the app use this renderer (owner, 19 Dec: the Check Progress paper design); set false to fall back to the old print
   const enabled = () => LIVE || /[?&]docs=2\b/.test(location.search);
   const LEVEL = { E: 'Easy', M: 'Medium', H: 'Hard', C: 'Challenge' }, SECT = { E: 'A', M: 'B', H: 'C', C: 'D' };
   const KIND = { hook: 'Starting point', recall: 'Remember', idea: 'Key idea', method: 'Method', use: 'In real life', ext: 'Extension' };
@@ -21,39 +21,38 @@ window.CamDocs = (function () {
 .cd-page.cd-page{width:210mm;height:297mm;min-height:0;padding:0;position:relative;overflow:hidden;box-sizing:border-box;background:#fff;color:#222;
   font:400 11.5pt/1.4 Lexend,CamdayLexend,CamdaySymbols,Arial,sans-serif;box-shadow:0 10px 30px rgba(34,34,34,.14)}
 .cd-page *{box-sizing:border-box}
+.cd-page.pcprint{max-width:none;margin:0;border:0;padding:0;font:15px/1.5 Arial,Helvetica,CamdaySymbols,sans-serif;color:#000}
+.cd-page.pcprint .cd-fig{margin:4px auto}.cd-page.pcprint .cd-fig svg text,.cd-page.pcprint .cd-fig svg tspan{font-family:Arial,Helvetica,CamdaySymbols,sans-serif!important}
+.cd-page.pcprint .cd-foot{font-family:Arial,sans-serif;color:#333;border-top:0}.cd-page.pcprint .pcfront{border-bottom:0}
+.cd-page.pcprint .pcq{break-inside:avoid}.cd-page.pcprint .pclead{display:flex;flex-direction:column;gap:6px}
+.cd-page.pcprint .cd-lvl{border-bottom:2px solid #000;margin:10px 0 0}.cd-page.pcprint .cd-lvl b{font:700 17px Arial,sans-serif}.cd-page.pcprint .cd-lvl b:before{background:#FFE555;border-color:#000}.cd-page.pcprint .cd-lvl span{font-size:14px;color:#333}
+.cd-page .pcmstab+.pcmstab{margin-top:-1px}.cd-page .cd-msq .cd-mrow td{font-weight:400;border-top-style:dotted}.cd-page .cd-msq .cd-mrow td:nth-child(3){font-weight:700}.cd-page .cd-msq p{margin:0 0 3px}.cd-page .cd-msq .cd-steps{margin:2px 0}
+.cd-page .pcmstab td:nth-child(2){white-space:normal}.cd-page .cd-ansv{font-weight:700}
 .cd-body{position:absolute;left:16mm;right:16mm;top:15mm;bottom:19mm;z-index:1}
 .cd-foot{position:absolute;left:16mm;right:16mm;bottom:9mm;z-index:1;border-top:.6pt solid #222;padding-top:1.4mm;font-size:8.5pt;line-height:1.3;color:#3a3a3a;display:flex;justify-content:space-between;gap:6mm}
 .cd-foot b{color:#222;font-weight:600}.cd-foot .cd-pg{white-space:nowrap;font-weight:600;color:#222}.cd-foot .cd-note{display:block;font-size:8pt;color:#555}
-.cd-page p{margin:0 0 1.6mm}.cd-page b,.cd-page strong{font-weight:600}
+.cd-page:not(.pcprint) p{margin:0 0 1.6mm}.cd-page:not(.pcprint) b,.cd-page:not(.pcprint) strong{font-weight:600}
 .cd-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2mm 8mm;padding-bottom:2.5mm;border-bottom:1.2pt solid #222;margin-bottom:3mm}
 .cd-brand{display:flex;align-items:center;gap:2mm;font-weight:700;letter-spacing:.06em;font-size:10pt}.cd-brand img{height:6.5mm}
 .cd-brand i{display:inline-block;width:2.2mm;height:2.2mm;background:#FFE555;border:.5pt solid #222;font-style:normal}
 .cd-kind{font-size:10pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#444;text-align:right}
 .cd-title{font-size:22pt;font-weight:600;line-height:1.15;margin:1mm 0 0;letter-spacing:-.01em}
 .cd-sub{font-size:10.5pt;color:#444;text-align:right;line-height:1.35}
-.cd-fields{display:grid;grid-template-columns:2.4fr 1.2fr 1fr .9fr;gap:4mm;font-size:10.5pt;margin:0 0 2.5mm}
-.cd-fields span{border-bottom:.6pt solid #222;padding:0 0 .6mm;white-space:nowrap;overflow:hidden}.cd-fields b{font-weight:600;margin-right:1.5mm}
-.cd-instr{font-size:10pt;color:#333;margin:0 0 1mm;line-height:1.4}
 .cd-h{font-size:15pt;font-weight:600;margin:5mm 0 2mm;padding-left:2.6mm;border-left:2.2mm solid #FFE555;line-height:1.2;break-after:avoid}
 .cd-h small{font-size:10pt;font-weight:400;color:#555;margin-left:2mm}
 .cd-h3{font-size:12.5pt;font-weight:600;margin:3mm 0 1mm}
 .cd-lvl{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.8pt solid #222;margin:5mm 0 2mm;padding-bottom:1mm}
 .cd-lvl b{font-size:14pt;font-weight:600}.cd-lvl b:before{content:'';display:inline-block;width:2.4mm;height:2.4mm;background:#FFE555;border:.6pt solid #222;margin-right:2mm;vertical-align:.3mm}
 .cd-lvl span{font-size:10pt;color:#444}
-.cd-q{display:grid;grid-template-columns:9mm minmax(0,1fr) 12mm;column-gap:1.5mm;margin:0 0 4.5mm}
-.cd-q>.n{font-weight:600}.cd-q>.mk{align-self:end;text-align:right;font-weight:600;font-size:11.5pt;white-space:nowrap}
-.cd-q .qb>p{margin:0 0 1.4mm}
-.cd-ctx{border-left:1pt solid #222;padding:.5mm 0 .5mm 3mm;margin:0 0 2mm}
 .cd-fig{margin:1.5mm 0 2mm;max-width:72mm}.cd-fig svg{width:100%;height:auto;max-height:52mm;display:block}.cd-fig img{max-width:100%}
 .cd-fig.sm{max-width:55mm}.cd-fig.side{float:right;margin:0 0 2mm 6mm;max-width:62mm}.cd-fig.side svg{max-height:46mm}
-.cd-q .qb{display:flow-root}.cd-q .qb>.cd-lines,.cd-q .qb>.cd-ansl,.cd-q .qb>table{overflow:hidden}.cd-fig.wide{max-width:110mm}.cd-fig.wide svg{max-height:75mm}
-.cd-lines{margin:1mm 0 0}.cd-lines i{display:block;height:8.5mm;border-bottom:.6pt dotted #555}
+.cd-fig.wide{max-width:110mm}.cd-fig.wide svg{max-height:75mm}
 .cd-ansl{margin:2.5mm 0 0;text-align:right;font-size:11.5pt;white-space:nowrap}.cd-ansl em{font-style:normal;display:inline-block;min-width:48mm;border-bottom:.6pt dotted #222;margin-left:1.5mm}
 .cd-opts{list-style:none;margin:1mm 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:1.6mm 6mm}.cd-opts.two{grid-template-columns:1fr 1fr}
 .cd-opts li{display:flex;gap:2.2mm;align-items:baseline}.cd-opts li b{min-width:3.5mm}
 .cd-box{display:inline-block;width:3.6mm;height:3.6mm;border:.7pt solid #222;flex:none;vertical-align:-.5mm}
-.cd-page table{max-width:100%;border-collapse:collapse;font-size:10.5pt;margin:1mm 0 2mm}.cd-page td,.cd-page th{border:.5pt solid #777;padding:1mm 2.2mm;text-align:left;vertical-align:top}
-.cd-page th{font-weight:600;background:#F2F2F2}.cd-page table.cd-ws td{height:8mm;min-width:22mm}
+.cd-page table{max-width:100%}.cd-page:not(.pcprint) table{border-collapse:collapse;font-size:10.5pt;margin:1mm 0 2mm}.cd-page:not(.pcprint) td,.cd-page:not(.pcprint) th{border:.5pt solid #777;padding:1mm 2.2mm;text-align:left;vertical-align:top}
+.cd-page:not(.pcprint) th{font-weight:600;background:#F2F2F2}.cd-page table.cd-ws td{height:8mm;min-width:22mm}
 .cd-graph{width:120mm;margin:1mm 0}.cd-graph svg{width:100%;height:auto;max-height:80mm;display:block}
 .cd-axis{font-size:10pt;color:#444}
 .cd-muted{color:#555}.cd-small{font-size:10.5pt}
@@ -77,13 +76,7 @@ window.CamDocs = (function () {
 .cd-rev{border:.9pt solid #222;border-radius:2mm;padding:2.5mm 4mm 1.5mm;margin:2mm 0}.cd-rev ul{margin:0;padding-left:4.5mm}.cd-rev li{margin:0 0 .8mm}
 .cd-self{list-style:none;padding:0;margin:1mm 0}.cd-self li{display:flex;gap:2.5mm;margin:0 0 1.2mm;align-items:baseline}
 .cd-cmd{width:100%}.cd-cmd td:first-child{font-weight:600;width:24%}
-.cd-sol{margin:0 0 4mm;break-inside:avoid}
-.cd-sol .sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5pt solid #999;margin-bottom:1.2mm;padding-bottom:.6mm}.cd-sol .sh b{font-size:11.5pt}.cd-sol .sh span{font-size:10pt;color:#444}
-.cd-sol .qt{font-size:10.5pt;color:#444;margin:0 0 1.2mm}
-.cd-ms{width:100%}.cd-ms td:last-child,.cd-ms th:last-child{text-align:right;width:16mm;white-space:nowrap}.cd-ms tr.tot td{font-weight:600;border-top:1pt solid #222}
-.cd-quick{width:100%}.cd-quick td:first-child{width:9mm;font-weight:600}.cd-quick td:nth-child(2){width:40%}
-.cd-end{text-align:center;font-size:10pt;color:#444;margin-top:4mm}
-.cd-page .katex{font-size:1.1em}.cd-page .katex .root .sizing{font-size:.75em!important}   /* the ∛ index: KaTeX's 0.5 em would print at 5.8 pt (DOCS-CUBEROOT-01) */
+.cd-page .katex{font-size:1.1em}.cd-page .pcmstab .katex{font-size:1.2em}   /* the mark-scheme table is 14 px: its scripts (°, powers) stay at 8 pt or more */.cd-page .katex .root .sizing{font-size:.75em!important}   /* the ∛ index: KaTeX's 0.5 em would print at 5.8 pt (DOCS-CUBEROOT-01) */
 @media print{.cd-doc{display:block;gap:0}.cd-page.cd-page{box-shadow:none;margin:0;break-after:page}.cd-page.cd-page:last-child{break-after:auto}
   .cd-page,.cd-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
@@ -93,9 +86,11 @@ window.CamDocs = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // spaced operators bind to their neighbours, so '5(y − 2)' or '60 × 40' never breaks at a line end
   const md = t => esc(t).replace(/ ([−+=×÷<>≤≥≠≈]|&lt;|&gt;) (?=\S)/g, '\u00a0$1\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  // inline colours follow the theme, as in the app's el() (web/qengine.js), so the shared paper front is identical wherever it is drawn
+  const TH = window.AtomicTheme && window.AtomicTheme.name === 'oak' ? window.AtomicTheme.mapText : null;
   function h(tag, a, ...kids) {
     const e = document.createElement(tag);
-    Object.entries(a || {}).forEach(([k, v]) => { if (v == null || v === false) return; if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); });
+    Object.entries(a || {}).forEach(([k, v]) => { if (v == null || v === false) return; if (k === 'html') e.innerHTML = TH ? TH(v) : v; else e.setAttribute(k, v); });
     kids.flat(9).forEach(k => { if (k != null && k !== false && k !== '') e.append(k.nodeType ? k : document.createTextNode(String(k))); });
     return e;
   }
@@ -124,7 +119,7 @@ window.CamDocs = (function () {
 
   /* ---------- answer space (brief 10.4): by question type and marks ---------- */
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const lines = k => h('div', { class: 'cd-lines', 'data-lines': k }, Array.from({ length: k }, () => h('i')));
+  const lines = k => h('div', { class: 'pclines', 'data-lines': k }, Array.from({ length: k }, () => h('i')));   // Check Progress write-on lines
   const ansLine = (label, unit) => h('div', { class: 'cd-ansl' }, label, h('em'), unit ? h('span', {}, ' ', unit, ' ', h('em', { style: 'min-width:14mm' })) : null);
   function answerSpace(q, mk, maths) {
     const t = q.type, out = [];
@@ -142,18 +137,18 @@ window.CamDocs = (function () {
       case 'para': if (q.frame) out.push(rich('Writing frame: ' + q.frame, 'p', { class: 'cd-small cd-muted' })); out.push(lines(clamp((q.sentences || [4])[0] * 2, 6, 10))); break;
       case 'cloze': break;   // the blanks are in the text
       case 'grid': { const tick = window.GradeCore && GradeCore.isTick ? GradeCore.isTick(q) : true, cols = tick ? q.cols : ['Answer (' + q.cols.join(' / ') + ')'];
-        out.push(h('table', { class: 'cd-ws' }, h('tr', {}, h('th', {}, ''), cols.map(c => rich(c, 'th'))), q.rows.map(r => h('tr', {}, rich(r.l, 'th'), cols.map(() => h('td')))))); break; }
-      case 'table': out.push(h('table', { class: 'cd-ws' }, h('tr', {}, q.head.map(c => rich(c, 'th'))), q.rows.map(r => h('tr', {}, r.map(c => c && typeof c === 'object' ? h('td') : rich(c, 'td')))))); break;
+        out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, h('th', {}, ''), cols.map(c => rich(c, 'th'))), q.rows.map(r => h('tr', {}, rich(r.l, 'th'), cols.map(() => h('td')))))); break; }
+      case 'table': out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, q.head.map(c => rich(c, 'th'))), q.rows.map(r => h('tr', {}, r.map(c => c && typeof c === 'object' ? h('td') : rich(c, 'td')))))); break;
       case 'order': out.push(rich('Number the boxes 1–' + q.items.length + '.', 'p', { class: 'cd-small' }), h('ul', { class: 'cd-opts' }, shuffle(q.items, 'p' + q.id).map(t => h('li', {}, h('span', { class: 'cd-box' }), rich(t))))); break;
       case 'match': { const rs = shuffle(q.pairs.map(p => p.r), 'p' + q.id);
         out.push(h('table', { class: 'cd-match' }, q.pairs.map((p, i) => h('tr', {}, rich(p.l + '   •', 'td'), h('td', { style: 'width:14mm;border:0' }), rich('•   ' + 'ABCDEFGH'[i] + '  ' + rs[i], 'td'))))); break; }
       case 'label': { const keys = Object.keys(q.spots || {});
         out.push(rich('Labels: ' + shuffle(Object.values(q.spots), 'p' + q.id).join(' · '), 'p', { class: 'cd-small' }), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm' }, keys.map((k, i) => h('div', {}, `${i + 1}. `, h('span', { class: 'cd-ansl', style: 'display:inline' }, h('em', { style: 'min-width:50mm' })))))); break; }
       case 'scale': out.push(ansLine('Reading', 'unit')); break;
-      case 'graph': if (q.table_rows) out.push(h('table', {}, h('tr', {}, rich(q.x.label, 'th'), rich(q.y.label, 'th')), q.table_rows.map(r => h('tr', {}, rich(r[0], 'td'), rich(r[1], 'td')))));
+      case 'graph': if (q.table_rows) out.push(h('table', { class: 'pctable' }, h('tr', {}, rich(q.x.label, 'th'), rich(q.y.label, 'th')), q.table_rows.map(r => h('tr', {}, rich(r[0], 'td'), rich(r[1], 'td')))));
         out.push(h('div', { class: 'cd-graph', 'data-grid': '1', html: q.x && q.y && q.x.step && q.y.step ? axes(q.x, q.y) : grid(22, 14) }));
         if (q.follow) out.push(rich(q.follow.prompt, 'p'), lines(2)); break;
-      case 'sim': out.push(h('table', { class: 'cd-ws' }, h('tr', {}, h('th', {}, 'Trial'), h('th', {}, 'Total magnification'), h('th', {}, 'Cells across the line')), [1, 2, 3].map(i => h('tr', {}, h('td', {}, i), h('td'), h('td')))), rich('Conclusion:', 'p'), lines(2)); break;
+      case 'sim': out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, h('th', {}, 'Trial'), h('th', {}, 'Total magnification'), h('th', {}, 'Cells across the line')), [1, 2, 3].map(i => h('tr', {}, h('td', {}, i), h('td'), h('td')))), rich('Conclusion:', 'p'), lines(2)); break;
       default: out.push(lines(3));
     }
     return out;
@@ -172,19 +167,40 @@ window.CamDocs = (function () {
   }
   function shuffle(a, seed) { return window.GradeCore && GradeCore.shuffle ? GradeCore.shuffle(a, seed) : a.slice(); }
 
-  // one worksheet question: number | question + answer space | marks (fixed right column)
+  // one worksheet question in the Check Progress layout (pcSheet in web/app.js, styled by its .pc* CSS): number in the left column,
+  // the part with its answer space and [marks] on the right, then [Total: n] — one design for papers and worksheets
   function question(q, n, maths) {
-    const mk = marksOf(q), body = h('div', { class: 'qb' }), t = q.type;
-    if (t === 'cloze') body.append(rich(String(q.text || '').replace(/\{\d+\}/g, ' ______________ '), 'p'));
-    const pr = cleanPrompt(q.prompt); if (t !== 'cloze' || pr) body.append(...paras(pr));
-    if (q.ctx || q.data) { const cx = h('div', { class: 'cd-ctx' }, paras(q.ctx)); if (q.fig && t !== 'scale') cx.append(fig(q.fig) || ''); if (q.data) cx.append(dataTable(q.data)); body.prepend(cx); }
+    const mk = marksOf(q), t = q.type, pb = h('div', { class: 'pcpbody' }), qb = h('div', { class: 'pcqbody' });
+    if (q.ctx || q.data) qb.append(h('div', { class: 'pclead' }, paras(q.ctx), q.fig && t !== 'scale' ? fig(q.fig) : null, q.data ? [q.data.caption ? rich(q.data.caption, 'p') : null, table(q.data, 'pctable')] : null));
+    if (t === 'cloze') pb.append(rich(String(q.text || '').replace(/\{\d+\}/g, ' ______________ '), 'p', { class: 'pcclozep' }));
+    const pr = cleanPrompt(q.prompt); if (t !== 'cloze' || pr) pb.append(...String(pr).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })));
+    if (q.ctx || q.data) { /* picture already in the lead */ }
     else if (q.fig && t === 'label') { const f = fig(q.fig); const svg = f && f.querySelector('svg'); let a = {}; try { a = AtomicFig.get(q.fig).a || {}; } catch (e) { }
       if (svg) Object.keys(q.spots || {}).forEach((k, i) => { const [x, y] = a[k] || [0, 0]; svg.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#222" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700">${i + 1}</text>`); });
-      if (f) body.append(f); }
-    // a picture sits beside the answer lines (they get shorter), so it does not add a block of empty paper
-    else if (q.fig) body.append(fig(q.fig, t === 'mcq' || t === 'multi' ? 'sm' : ['num', 'expr', 'short', 'explain', 'steps'].includes(t) ? 'side' : '') || '');
-    body.append(...answerSpace(q, mk, maths));
-    return h('div', { class: 'cd-q', 'data-qid': q.id, 'data-marks': mk, 'data-type': t }, h('div', { class: 'n' }, n), body, h('div', { class: 'mk' }, `[${mk}]`));
+      if (f) pb.append(f); }
+    else if (q.fig) pb.append(fig(q.fig, t === 'mcq' || t === 'multi' ? 'sm' : '') || '');
+    pb.append(...answerSpace(q, mk, maths));
+    qb.append(h('div', { class: 'pcpart' }, pb, h('span', { class: 'pcmk' }, `[${mk}]`)), h('p', { class: 'pctotal' }, `[Total: ${mk}]`));
+    return h('section', { class: 'pcq', 'data-qid': q.id, 'data-marks': mk, 'data-type': t }, h('span', { class: 'pcqn' }, String(n)), qb);
+  }
+
+  /* ---------- the Check Progress front page and document foot: one builder, used by viewPcPrint (web/app.js) and the worksheet / mark scheme ---------- */
+  // o: { kind ('PROGRESS CHECK'…), code, title, sub, time, names (Name/Class/Date lines), box: [[heading, [items]]], copy, logo }
+  function paperFront(o) {
+    return h('section', { class: 'pcfront' }, h('div', { class: 'pcfhead' }, h('div', { class: 'pcflogo' }, h('img', { src: o.logo || 'camday_logo.svg', alt: 'Camday', width: 162, height: 38 })), h('div', { class: 'pcfhr' }, h('b', {}, o.kind), h('span', {}, o.code))),
+      h('h1', {}, o.title), h('p', { class: 'pcfsub' }, o.sub), h('p', { class: 'pcftime' }, o.time),
+      o.names ? h('div', { class: 'pcfname' }, ['Name', 'Class', 'Date'].map(x => h('p', {}, h('b', {}, x), h('i')))) : null,
+      h('div', { class: 'pcfbox' }, o.box.map(([t, li]) => [h('b', {}, t), h('ul', {}, li.map(x => h('li', {}, x)))])),
+      h('div', { class: 'pcfverify' }, h('span', { html: window.Paper ? Paper.seal(o.code) : '' }), h('div', {}, h('small', {}, 'Verification code'), h('b', {}, o.code), h('small', {}, o.copy),
+        h('small', {}, o.notice || 'This copy is tied to the learner, the paper and the time it was downloaded. Copying, selling or sharing it is not allowed.'))),
+      h('div', { html: window.Paper ? Paper.waves() : '' }));
+  }
+  // o: { line, codeLine, code, icon }
+  function paperFoot(o) {
+    return h('div', { class: 'pcfoot' }, h('img', { src: o.icon || 'camday_icon.svg', alt: '', class: 'pcficon', width: 18, height: 18 }),
+      h('div', {}, h('b', {}, o.line), h('span', {}, o.codeLine),
+        h('span', {}, `© ${new Date().getFullYear()} Atomic Education Training and Technology Company Limited · camday.academy · For personal practice only. All questions are Camday originals.`)),
+      h('div', { class: 'pcfmicro', 'aria-hidden': 'true' }, `CAMDAY·${o.code}·VERIFIED·`.repeat(30)));
   }
 
   // brief 10.3: picture labels print at 9 pt or more. Grow the picture up to a cap (beside answer lines 70 mm, in a question 100 mm, in notes 120 mm),
@@ -197,8 +213,8 @@ window.CamDocs = (function () {
       const eff = t => { const m = t.getScreenCTM(); return m ? parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) / zoom : 99; };
       const ts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()); if (!ts.length) return;
       const small = Math.min(...ts.map(eff)); if (!(small < PX9 - 0.05)) return;
-      const avail = (box.parentElement.closest('.qb, .cd-ctx, .cd-body') || box.parentElement).clientWidth;
-      const cap = Math.min(avail, (box.classList.contains('side') ? 70 : box.closest('.qb') ? 100 : 120) * MM), w = box.offsetWidth;
+      const avail = (box.parentElement.closest('.pcpbody, .pclead, .cd-body') || box.parentElement).clientWidth;
+      const cap = Math.min(avail, (box.classList.contains('side') ? 70 : box.closest('.pcpbody, .pclead') ? 100 : 120) * MM), w = box.offsetWidth;
       const want = Math.min(cap, w * PX9 / small);
       if (want > w) { Object.assign(box.style, { maxWidth: 'none', width: want + 'px' }); svg.style.maxHeight = 'none'; }
       ts.forEach(t => { const e = eff(t); if (e < PX9 - 0.05) t.style.setProperty('font-size', parseFloat(getComputedStyle(t).fontSize) * PX9 / e + 'px', 'important'); });
@@ -225,23 +241,25 @@ window.CamDocs = (function () {
   function paginate(blocks, o) {
     const doc = h('div', { class: 'cd-doc' }); (o.mount || document.body).append(doc);
     const pages = [];
-    const newPage = () => { const pg = h('div', { class: 'cd-page' }), body = h('div', { class: 'cd-body' }); pg.append(body, h('div', { class: 'cd-foot' })); if (o.decorate) o.decorate(pg); doc.append(pg); pages.push(pg); return body; };
+    const newPage = () => { const pg = h('div', { class: 'cd-page' + (o.cls ? ' ' + o.cls : '') }), body = h('div', { class: 'cd-body' }); pg.append(body, h('div', { class: 'cd-foot' })); if (o.decorate) o.decorate(pg); doc.append(pg); pages.push(pg);
+      if (o.pageTop && pages.length > (o.front ? 1 : 0)) body.append(o.pageTop()); return body; };
     const over = b => b.scrollHeight > b.clientHeight + 1;
     let body = newPage(); if (o.header) body.append(o.header);
+    if (o.front) { body.append(o.front); body = newPage(); }   // like the printed paper: the front page stands alone
     blocks.forEach((b, i) => {
       if (window.AtomicMath && o.maths) try { AtomicMath.typeset(b.el); } catch (e) { }
       body.append(b.el); fitFigs(b.el);
       if (!over(body)) return;
       // move this block (and the keep-with-next blocks just before it) to a new page, unless they already start the page
       const moving = [b.el]; let j = i - 1; while (j >= 0 && blocks[j].keep && blocks[j].el.parentNode === body) { moving.unshift(blocks[j].el); j--; }
-      const first = body.firstElementChild === moving[0] || (o.header && body.firstElementChild === o.header && moving[0] === o.header.nextElementSibling);
+      const lead = [...body.children].filter(c => !c.classList.contains('cd-top')), first = lead[0] === moving[0] || (o.header && lead[0] === o.header && moving[0] === o.header.nextElementSibling);
       if (!first) { body = newPage(); body.append(...moving); }
-      while (over(body)) { const ls = [...b.el.querySelectorAll('.cd-lines')].find(l => l.children.length > 2); if (!ls) break; ls.lastElementChild.remove(); ls.dataset.lines = ls.children.length; b.el.dataset.trimmed = '1'; }
+      while (over(body)) { const ls = [...b.el.querySelectorAll('.pclines')].find(l => l.children.length > 2); if (!ls) break; ls.lastElementChild.remove(); ls.dataset.lines = ls.children.length; b.el.dataset.trimmed = '1'; }
     });
     if (o.end) { body.append(o.end); if (over(body)) o.end.remove(); }
     pages.forEach((pg, i) => {
       const f = pg.querySelector('.cd-foot');
-      f.append(h('div', {}, h('b', {}, 'Camday'), ` · ${o.subject} Stage ${o.stage} · ${o.ref} · ${o.kind}`, o.note ? h('span', { class: 'cd-note' }, o.note) : null), h('div', { class: 'cd-pg' }, `Page ${i + 1} of ${pages.length}`));
+      f.append(h('div', {}, o.footLine ? o.footLine() : [h('b', {}, 'Camday'), ` · ${o.subject} Stage ${o.stage} · ${o.ref} · ${o.kind}`], o.note ? h('span', { class: 'cd-note' }, o.note) : null), h('div', { class: 'cd-pg' }, `Page ${i + 1} of ${pages.length}`));
     });
     doc.dataset.pages = pages.length;
     return doc;
@@ -259,15 +277,21 @@ window.CamDocs = (function () {
   const lvlHead = (k, xs) => h('div', { class: 'cd-lvl', 'data-level': k }, h('b', {}, `Section ${SECT[k]} · ${LEVEL[k]}`), h('span', {}, `Questions ${xs[0].n}–${xs[xs.length - 1].n} · ${xs.reduce((a, x) => a + marksOf(x.q), 0)} marks`));
   const minutes = n => Math.max(15, Math.ceil(n * 2.5 / 5) * 5);   // = the old worksheet's suggested time
 
-  /* ---------- 1. Practice worksheet (brief 10) ---------- */
+  /* ---------- 1. Practice worksheet (brief 10), in the Check Progress paper design ---------- */
+  const unitLine = o => `Stage ${o.stage} · Unit ${o.unit.n} · Lesson ${o.sec.id} ${o.sec.title}`;
+  const copyOf = o => o.copy || 'Sample copy · every printed copy carries the learner’s name, ID, date and copy number.';
+  const codeOf = (o, x) => o.code || (window.Paper ? Paper.code(`${o.subject}|${o.stage}|${o.sec.id}|${x}`) : '');
+  const docFoot = (o, kind, code) => ({ footLine: () => [h('b', {}, `Camday ${kind}`), ` · ${o.subject} · Stage ${o.stage} · Lesson ${o.sec.id} · ${code}`] });   // a fresh node per page
   function worksheet(o) {
-    ensureCss(); const list = items(o), tot = list.reduce((a, x) => a + marksOf(x.q), 0), kind = 'Practice Worksheet' + (o.level ? ' · ' + LEVEL[o.level] : '');
-    const hd = header(o, kind, h('div', {},
-      h('div', { class: 'cd-fields' }, h('span', {}, h('b', {}, 'Name'), o.learner || ''), h('span', {}, h('b', {}, 'Date'), o.date || ''), h('span', {}, h('b', {}, 'Score'), `     / ${tot}`), h('span', {}, h('b', {}, 'Time'), `${minutes(list.length)} min`)),
-      h('p', { class: 'cd-instr' }, `Answer all ${list.length} questions in the spaces provided. Show your working. The marks for each question are shown in brackets [ ].` + (list[0] && list[0].lvl ? ' The questions go from Easy (Section A) to Challenge (Section D).' : ''))));
+    ensureCss(); const list = items(o), tot = list.reduce((a, x) => a + marksOf(x.q), 0), kind = 'Practice Worksheet' + (o.level ? ' · ' + LEVEL[o.level] : ''), code = codeOf(o, 'W' + (o.level || ''));
+    const lv = list[0] && list[0].lvl, front = paperFront({ kind: kind.toUpperCase(), code, title: o.subject, sub: unitLine(o), time: `${minutes(list.length)} minutes (suggested)`, names: true, copy: copyOf(o), logo: o.logo,
+      box: [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the worksheet.', 'Show your working for any calculation.', ...(o.maths ? ['You may use a ruler. Use a calculator only if a question says so.'] : [])]],
+        ['INFORMATION', [`This worksheet has ${list.length} questions. The total mark is ${tot}.`, 'The number of marks for each question is shown in brackets [ ].',
+          ...(lv ? ['Section A is Easy, Section B Medium, Section C Hard and Section D Challenge.'] : []), `When you finish, check your answers on Camday (Lesson ${o.sec.id}, worked solutions).`]]] });
     const blocks = [];
     byLevel(list).forEach(g => { if (g.k) blocks.push({ el: lvlHead(g.k, g.xs), keep: true }); g.xs.forEach(x => blocks.push({ el: question(x.q, x.n, o.maths) })); });
-    return paginate(blocks, Object.assign(base(o, kind), { header: hd, end: h('p', { class: 'cd-end' }, `End of worksheet · ${list.length} questions · ${tot} marks`) }));
+    const end = paperFoot({ line: `Camday ${kind} · ${o.subject} · ${unitLine(o)}`, codeLine: `Code ${code} · ${copyOf(o)}`, code, icon: o.icon });
+    return paginate(blocks, Object.assign(base(o, kind), { cls: 'pcprint', front, end }, docFoot(o, kind, code)));
   }
 
   /* ---------- 2. Worked solutions & mark scheme (brief 13), or the short answer key ---------- */
@@ -303,51 +327,42 @@ window.CamDocs = (function () {
     sentences(q.reason).filter(s => /^common (mistake|error)/i.test(s)).forEach(s => out.push(s.replace(/^common (mistake|error)s?:?\s*/i, '')));
     return out.slice(0, 3);
   }
+  // one question = one block of the Check Progress mark-scheme table (.pcmstab): Question | Answer | Marks | Guidance,
+  // then one row per marking point (M1/A1/B1 from explicit tags, or rubric points). Short answers are a single row, so length follows the marks.
+  const COLS = () => h('colgroup', {}, h('col', { style: 'width:11%' }), h('col', { style: 'width:47%' }), h('col', { style: 'width:10%' }), h('col', { style: 'width:32%' }));
+  const msHead = () => h('table', { class: 'pcmstab cd-top' }, COLS(), h('thead', {}, h('tr', {}, h('th', {}, 'Question'), h('th', {}, 'Answer'), h('th', {}, 'Marks'), h('th', {}, 'Guidance'))));
   function solution(q, n, lvl, o) {
     const mk = marksOf(q), ans = answerOf(q, o.maths);
     const work = [].concat(q.model || []).filter(Boolean), why = sentences(q.reason).filter(s => !/^common (mistake|error)/i.test(s));
     const steps = work.length > 1 ? work : work.length ? sentences(work[0]) : why;
     const alt = (q.accept || []).slice(1).filter(a => !isPattern(a));
     const ms = o.full ? markRows(q, mk, o.maths) : null, mist = o.full ? mistakesOf(q) : [], long = String(ans).length > 60;
-    const el = h('div', { class: 'cd-sol', 'data-qid': q.id, 'data-marks': mk, 'data-answer': ans ? '1' : '0' },
-      h('div', { class: 'sh' }, h('b', {}, `Question ${n}`), h('span', {}, `${lvl ? LEVEL[lvl] + ' · ' : ''}${mk} mark${mk > 1 ? 's' : ''}`)),
-      h('p', { class: 'qt' }, rich(cleanPrompt(q.prompt || q.text))),
-      // a long model answer is not boxed, and is not printed again when its steps (or the mark scheme rows) say the same
-      long && o.full && o.maths && (steps.length > 1 || ms) ? null : h('p', {}, h('span', { class: 'cd-lbl', style: 'display:inline;margin-right:2mm' }, o.maths || !long ? 'Answer' : 'Model answer'), rich(ans, 'span', { class: long ? '' : 'cd-ans' })));
-    // Science working (not explain) prints as numbered steps above the marking points, never as one paragraph; '1 mark each' notes are for the author
     const norm = x => String(x).toLowerCase().replace(/^step \d+\s*[.:]?/, '').replace(/[^a-z0-9]/g, ''), inRows = x => ms && ms.rows.some(r => norm(r[0]).includes(norm(x)) || norm(x).includes(norm(r[0])));
+    // Science working (not explain) prints as numbered steps, never as one paragraph, and not when the marking points already say it
     let sciSteps = !o.maths && q.type !== 'explain' ? why.filter(x => !/^\d+ marks?\b|^1 point:/i.test(x)) : [];
-    if (sciSteps.every(inRows)) sciSteps = [];   // the marking points already say it: no second copy
-    const showSteps = (!ms && steps.length > 1 && (o.maths || q.type !== 'explain')) || sciSteps.length > 1;
-    if (o.full && showSteps) el.append(h('ol', { class: 'cd-steps' }, (sciSteps.length > 1 ? sciSteps : steps).map(s => rich(s.replace(/^Step \d+\s*(\([MABC]\d\))?[.:]?\s*/i, ''), 'li'))));
-    else if (o.full && !o.maths && why.length && q.type !== 'explain' && !(ms && why.filter(x => !/^\d+ marks?\b|^1 point:/i.test(x)).every(inRows))) el.append(rich(why.join(' '), 'p', { class: 'cd-small' }));
-    else if (o.full && !o.maths && q.type === 'explain' && !ms && why.length && why.join(' ') !== work.join(' ')) el.append(h('p', { class: 'cd-small' }, h('b', {}, 'Why: '), rich(why.join(' '))));
-    if (ms) el.append(h('table', { class: 'cd-ms' }, h('tr', {}, h('th', {}, o.maths ? 'Mark scheme' : 'Marking points'), h('th', {}, 'Marks')), ms.rows.map(r => h('tr', { 'data-src': ms.src }, rich(r[0], 'td'), h('td', {}, r[1]))),
-      h('tr', { class: 'tot' }, h('td', {}, 'Total' + (ms.note ? ' — ' + ms.note : '')), h('td', {}, String(mk)))));
-    if (o.full && ms && ms.rest.length) el.append(h('p', { class: 'cd-small cd-muted' }, rich(ms.rest.join(' '))));   // e.g. the "Check …" line: shown, never marked
-    if (o.full && !ms && mk >= 2) el.append(h('p', { class: 'cd-small' }, h('b', {}, `Total: ${mk} marks`), ' for a fully correct answer with working.'));
-    if (alt.length) el.append(h('p', { class: 'cd-small' }, h('b', {}, 'Also accept: '), alt.join(' · ')));
-    if (mist.length) el.append(h('div', { class: 'cd-mist cd-small' }, h('span', { class: 'cd-lbl' }, 'Common mistakes'), mist.map(m => rich(m, 'p'))));
-    return el;
-  }
-  // 1-mark questions with a short answer go in one compact table, so the length follows the marks (brief 13: no mechanical long solutions)
-  function quickRows(xs, o) {
-    return h('table', { class: 'cd-quick' }, h('tr', {}, h('th', {}, 'Q'), h('th', {}, 'Answer'), h('th', {}, o.full ? 'Why' : '')),
-      xs.map(x => h('tr', { 'data-qid': x.q.id, 'data-marks': 1, 'data-answer': '1' }, h('td', {}, x.n), rich(answerOf(x.q, o.maths), 'td'), rich(o.full ? sentences(x.q.reason).filter(s => !/^common/i.test(s)).join(' ') : '', 'td', { class: 'cd-small' }))));
+    if (sciSteps.every(inRows)) sciSteps = [];
+    const showSteps = o.full && ((!ms && steps.length > 1 && (o.maths || q.type !== 'explain')) || sciSteps.length > 1);
+    const answer = h('td', {}, long && o.full && o.maths && (steps.length > 1 || ms) ? null : rich(ans, 'p', { class: 'cd-ansv' }),
+      showSteps ? h('ol', { class: 'cd-steps' }, (sciSteps.length > 1 ? sciSteps : steps).map(s => rich(s.replace(/^Step \d+\s*(\([MABC]\d\))?[.:]?\s*/i, ''), 'li'))) : null,
+      o.full && !showSteps && !o.maths && q.type === 'explain' && !ms && why.length && why.join(' ') !== work.join(' ') ? rich(why.join(' '), 'p', { class: 'cd-small' }) : null);
+    const guide = h('td', { class: 'cd-small' }, ms && ms.note ? h('p', {}, ms.note) : null, o.full && ms && ms.rest.length ? rich(ms.rest.join(' '), 'p') : null,
+      o.full && !ms && mk >= 2 ? h('p', {}, `${mk} marks for a fully correct answer with working.`) : null,
+      alt.length ? h('p', {}, h('b', {}, 'Also accept: '), alt.join(' · ')) : null,
+      mist.length ? [h('b', {}, 'Common mistakes'), mist.map(m => rich(m, 'p'))] : null,
+      !o.full || ms || mist.length || alt.length || q.type === 'explain' ? null : rich(sentences(q.reason).filter(s => !/^common/i.test(s)).join(' '), 'p'));
+    return h('table', { class: 'pcmstab cd-msq', 'data-qid': q.id, 'data-marks': mk, 'data-answer': ans ? '1' : '0' }, COLS(),
+      h('tbody', {}, h('tr', {}, h('td', {}, String(n)), answer, h('td', {}, String(mk)), guide),
+        ms ? ms.rows.map(r => h('tr', { 'data-src': ms.src, class: 'cd-mrow' }, h('td', {}, ''), rich(r[0], 'td'), h('td', {}, r[1]), h('td', {}, ''))) : null));
   }
   function solutions(o) {
-    ensureCss(); const list = items(o), kind = o.full ? 'Worked Solutions & Mark Scheme' : 'Answer Key';
+    ensureCss(); const list = items(o), kind = o.full ? 'Mark Scheme' : 'Answer Key', code = codeOf(o, o.full ? 'MS' : 'AK'), tot = list.reduce((a, x) => a + marksOf(x.q), 0);
+    const front = paperFront({ kind: o.full ? 'WORKED SOLUTIONS & MARK SCHEME' : 'ANSWER KEY', code, title: o.subject, sub: unitLine(o) + ` · ${o.full ? 'Mark scheme' : 'Answer key'}`, time: `Maximum mark: ${tot}`, copy: copyOf(o), logo: o.logo,
+      box: [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the question.', ...(o.maths ? ['M1 = method mark; A1 = accuracy mark, which depends on the M marks before it; B1 = an independent mark.'] : ['B1 = one marking point (one mark). "Any 2 of 3" means award up to the marks shown.']),
+        'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.', 'Mark your worksheet with a different coloured pen.']]] });
     const blocks = [];
-    byLevel(list).forEach(g => {
-      if (g.k) blocks.push({ el: lvlHead(g.k, g.xs), keep: true });
-      let run = [];
-      const flush = () => { for (let i = 0; i < run.length; i += 8) blocks.push({ el: quickRows(run.slice(i, i + 8), o) }); run = []; };
-      g.xs.forEach(x => { const q = x.q, short = marksOf(q) <= 1 && !q.rubric && (!o.full || mistakesOf(q).length === 0) && String(GradeCore.answerText(q)).length < 70;
-        if (short || !o.full) run.push(x); else { flush(); blocks.push({ el: solution(q, x.n, g.k, o) }); } });
-      flush();
-    });
-    const hd = header(o, kind, h('p', { class: 'cd-instr' }, o.full ? 'Mark your worksheet with a different coloured pen. M1 = method mark, A1 = accuracy mark (it depends on the method marks before it). One-mark answers are in the short tables.' : 'Check your answers, then read the worked solutions for anything you got wrong.'));
-    return paginate(blocks, Object.assign(base(o, kind), { header: hd, end: h('p', { class: 'cd-end' }, `End of ${o.full ? 'worked solutions' : 'answer key'}`) }));
+    byLevel(list).forEach(g => { if (g.k) blocks.push({ el: lvlHead(g.k, g.xs), keep: true }); g.xs.forEach(x => blocks.push({ el: solution(x.q, x.n, g.k, o) })); });
+    const end = paperFoot({ line: `Camday ${kind} · ${o.subject} · ${unitLine(o)}`, codeLine: `Code ${code} · ${copyOf(o)}`, code, icon: o.icon });
+    return paginate(blocks, Object.assign(base(o, kind), { cls: 'pcprint ms', front, end, pageTop: msHead }, docFoot(o, kind, code)));
   }
 
   /* ---------- 3. Lesson notes (brief 11): adapted to the lesson's own blocks, condensed in the renderer ---------- */
@@ -475,14 +490,16 @@ window.CamDocs = (function () {
 
   // what a rendered document holds, for tools/check_docs.py (ids in order, marks, answer present, figures drawn, trimmed answer space)
   function manifest(doc) {
-    const q = [...doc.querySelectorAll('[data-qid]')].map(e => ({ id: e.dataset.qid, marks: +e.dataset.marks || 0, answer: e.dataset.answer !== '0', lines: [...e.querySelectorAll('.cd-lines')].reduce((a, l) => a + l.children.length, 0), type: e.dataset.type || '', trimmed: !!e.dataset.trimmed, grid: !!e.querySelector('[data-grid] svg line'), figs: e.querySelectorAll('.cd-fig').length, steps: e.querySelectorAll('.cd-steps li').length, ms: [...e.querySelectorAll('.cd-ms tr:not(.tot)')].filter(tr => tr.dataset.src).map(tr => ({ t: tr.firstElementChild.textContent, src: tr.dataset.src })) }));
+    const q = [...doc.querySelectorAll('[data-qid]')].map(e => ({ id: e.dataset.qid, marks: +e.dataset.marks || 0, answer: e.dataset.answer !== '0', lines: [...e.querySelectorAll('.pclines')].reduce((a, l) => a + l.children.length, 0), type: e.dataset.type || '', trimmed: !!e.dataset.trimmed, grid: !!e.querySelector('[data-grid] svg line'), figs: e.querySelectorAll('.cd-fig').length, steps: e.querySelectorAll('.cd-steps li').length, ms: [...e.querySelectorAll('tr[data-src]')].filter(tr => tr.dataset.src).map(tr => ({ t: tr.firstElementChild.textContent, src: tr.dataset.src })) }));
     const pages = [...doc.querySelectorAll('.cd-page')], pt = 72 / 96;
     const box = f => { const pg = f.closest('.cd-page'), r = f.getBoundingClientRect(), p = pg.getBoundingClientRect(); return { page: pages.indexOf(pg) + 1, x0: (r.left - p.left) * pt, top: (r.top - p.top) * pt, x1: (r.right - p.left) * pt, bottom: (r.bottom - p.top) * pt }; };
     const figs = [...doc.querySelectorAll('.cd-fig')].map(f => ({ fig: f.dataset.fig, ok: !f.dataset.missing && !!f.querySelector('svg *, img'), empty: !!f.querySelector('.vfig[data-f]'), fit: +f.dataset.fit || 1, box: box(f) }));
     const grids = [...doc.querySelectorAll('.cd-graph')].map(box);
-    return { pages: +doc.dataset.pages, questions: q, figs, grids };
+    // security print: the seal and microprint have no size rule; the code, copy line and document foot of the front page and foot are held to 8 pt (like the page footer)
+    const security = [...doc.querySelectorAll('.pseal, .pcfmicro, .pwaves')].map(box), small = [...doc.querySelectorAll('.pcfhr, .pcfverify, .pcfoot')].map(box);
+    return { pages: +doc.dataset.pages, questions: q, figs, grids, security, small };
   }
   // pages are measured: wait for the fonts first, or a late font swap overfills pages that were measured with the fallback font
   const ready = () => { ensureCss(); return Promise.all(['400', '600'].flatMap(w => [`${w} 11pt Lexend`, `${w} 11pt CamdayLexend`]).map(f => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready); };
-  return { LIVE, enabled, ready, fitFigs, CSS, ensureCss, h, md, fig, preload, question, answerSpace, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
+  return { LIVE, enabled, ready, fitFigs, paperFront, paperFoot, CSS, ensureCss, h, md, fig, preload, question, answerSpace, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
 })();

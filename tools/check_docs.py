@@ -15,7 +15,7 @@ from align_inventory import first_level, POOLS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MM = 72 / 25.4
 MARGIN_X, TOP, FOOT_GAP = 15 * MM, 12 * MM, 7 * MM   # docs.js: 16 mm sides, 15 mm top, footer 9-15 mm from the bottom
-FONTS_OK = re.compile(r"Lexend|KaTeX|DejaVu")
+FONTS_OK = re.compile(r"Lexend|KaTeX|DejaVu|Liberation|Arial|Helvetica|Courier")   # Notes: Lexend; worksheet and mark scheme: the Check Progress paper (Arial)
 MIN_LINES = {"explain": 3, "num": 2, "expr": 2, "steps": 4, "para": 6}
 LEVELS = "EMHC"
 
@@ -53,7 +53,7 @@ def check_pdf(path, out):
             if len(p.chars) < 40: fails.append(f"p{i}: empty page ({len(p.chars)} characters)")
             txt = p.extract_text() or ""
             if f"Page {i} of {n}" not in txt: fails.append(f"p{i}: no 'Page {i} of {n}'")
-            if man and not all(x in txt for x in ("Camday", f"{man['subject']} Stage {man['stage']}")): fails.append(f"p{i}: footer line incomplete")
+            if man and not ("Camday" in txt and re.search(rf"{man['subject']}( ·)? Stage {man['stage']}", txt)): fails.append(f"p{i}: footer line incomplete")
             pgw = [w for w in words if w["text"] == "Page"]; foot_top = min((w["top"] for w in pgw if w["top"] > H - 25 * MM), default=H - FOOT_GAP - 8)
             out_x = [w["text"] for w in words if w["x0"] < MARGIN_X - 0.5 or w["x1"] > W - MARGIN_X + 0.5]
             out_y = [w["text"] for w in words if w["top"] < TOP or w["bottom"] > H - FOOT_GAP]
@@ -62,16 +62,19 @@ def check_pdf(path, out):
             if into_foot: fails.append(f"p{i}: body text runs into the footer: {into_foot[:6]}")
             # type sizes (brief 10.3): body >= 10 pt, picture text >= 8 pt (fitted to 9 pt by docs.js), footer >= 8 pt; KaTeX scripts count as picture-size text
             boxes = [f["box"] for f in man.get("figs", []) if f.get("box", {}).get("page") == i] + [g for g in man.get("grids", []) if g.get("page") == i]
-            inbox = lambda c: any(b["x0"] - 6 <= c["x0"] and c["x1"] <= b["x1"] + 6 and b["top"] - 6 <= c["top"] and c["bottom"] <= b["bottom"] + 6 for b in boxes)   # labels may overhang their SVG box a little
+            on = lambda zs: [z for z in man.get(zs, []) if z.get("page") == i]
+            within = lambda c, zs: any(z["x0"] - 2 <= c["x0"] and c["x1"] <= z["x1"] + 2 and z["top"] - 2 <= c["top"] and c["bottom"] <= z["bottom"] + 2 for z in zs)
+            sec_z, small_z = on("security"), on("small")   # seal / microprint: no size rule; front-page code, verification text and document foot: 8 pt like the footer
+            inbox = lambda c: within(c, small_z) or any(b["x0"] - 6 <= c["x0"] and c["x1"] <= b["x1"] + 6 and b["top"] - 6 <= c["top"] and c["bottom"] <= b["bottom"] + 6 for b in boxes)   # labels may overhang their SVG box a little
             tiny, small_body = [], []
             for c in p.chars:
-                if not c["text"].strip(): continue
+                if not c["text"].strip() or any(z["top"] - 2 <= c["top"] and c["bottom"] <= z["bottom"] + 2 for z in sec_z): continue   # microprint runs on past its clipped box
                 if not c["upright"]: c = dict(c, size=c["x1"] - c["x0"])   # a 90°-rotated glyph: pdfplumber's size is its advance; the em box is horizontal
                 if c["size"] < 7.95: tiny.append(f"{c['text']}@{c['size']:.1f}")
                 elif c["size"] < 9.95 and c["top"] < foot_top - 1 and "KaTeX" not in c["fontname"] and not inbox(c): small_body.append(f"{c['text']}@{c['size']:.1f}")
             if tiny: fails.append(f"p{i}: {len(tiny)} characters under 8 pt: {''.join(x[0] for x in tiny[:20])} ({tiny[0]})")
             if small_body: fails.append(f"p{i}: {len(small_body)} body characters under 10 pt: {''.join(x[0] for x in small_body[:20])} ({small_body[0]})")
-            ov = overlaps(words)
+            ov = overlaps([w for w in words if not within(w, sec_z)])
             if ov: fails.append(f"p{i}: overlapping text {ov[:4]}")
             if man.get("kind") == "solutions":
                 for ln in txt.splitlines():
@@ -79,7 +82,8 @@ def check_pdf(path, out):
             if "\ufffd" in txt: fails.append(f"p{i}: missing glyph (U+FFFD)")
             if re.search(r"/\^|\(\?[!:=<]|\\[sdwb]", txt): fails.append(f"p{i}: a marker pattern (regex) is printed")   # DOCS-ACCEPT-01
             if i == 1 and man and man.get("kind") in ("worksheet",) and "Practice Worksheet" not in txt.replace("PRACTICE WORKSHEET", "Practice Worksheet"): fails.append("p1: no document header")
-        if not any("Lexend" in f for f in fonts): fails.append(f"Lexend is not embedded (fonts: {list(fonts)[:5]})")
+        want = "Lexend" if man.get("kind") in ("notes", "revision", "summary") else "Liberation|Arial|Helvetica"   # the paper design is set in Arial
+        if not any(re.search(want, f) for f in fonts): fails.append(f"{want} is not embedded (fonts: {list(fonts)[:5]})")
         other = {f.split('+')[-1]: ''.join(sorted(k))[:30] for f, k in fonts.items() if not FONTS_OK.search(f)}
         if other: warns.append(f"fallback fonts (picture labels use Arial; symbols not in Lexend): {other}")
     if man.get("kind") in ("worksheet", "solutions", "answers"):
