@@ -431,9 +431,9 @@
   F.sciTare = (o = {}) => {
     const g = o.g == null ? 36.5 : o.g, beak = o.beaker == null ? 52.4 : o.beaker;
     const bal = (x, read, fill, lab, note) => `<rect x="${x - 62}" y="216" width="124" height="44" rx="8" fill="#ECEFF1" stroke="${INK}" stroke-width="2"/><rect x="${x - 70}" y="206" width="140" height="10" rx="3" fill="${GREY}"/>`
-      + `<rect x="${x - 40}" y="226" width="56" height="24" rx="4" fill="${INK}"/>` + T(x - 12, 243, read, { size: 13, bold: true, fill: '#7CFC9A' }) + `<circle cx="${x + 38}" cy="238" r="10" fill="${note ? ORANGE : '#B0BEC5'}" stroke="${INK}" stroke-width="1.5"${note ? ' class="sa a-pulse" style="--o:' + (x + 38) + 'px 238px"' : ''}/>` + T(x + 38, 266, 'tare', { size: 10 })
+      + `<rect x="${x - 40}" y="226" width="56" height="24" rx="4" fill="${INK}"/>` + T(x - 12, 243, read, { size: 13, bold: true, fill: '#7CFC9A' }) + `<circle cx="${x + 38}" cy="238" r="10" fill="${note ? ORANGE : '#B0BEC5'}" stroke="${INK}" stroke-width="1.5"${note ? ' class="sa a-pulse" style="--o:' + (x + 38) + 'px 238px"' : ''}/>` + T(x + 38, 276, 'tare', { size: 12 })
       + `<path d="M${x - 28} 130 V200 Q${x - 28} 206 ${x - 22} 206 H${x + 22} Q${x + 28} 206 ${x + 28} 200 V130" fill="#fff" stroke="${INK}" stroke-width="2.2"/>` + (fill ? `<path d="M${x - 26} 176 Q${x} 166 ${x + 26} 176 V200 Q${x + 26} 204 ${x + 22} 204 H${x - 22} Q${x - 26} 204 ${x - 26} 200Z" fill="#E0C48A"/>` : '')
-      + lines(x, 290, lab, 18, { size: 12, bold: true });
+      + lines(x, 298, lab, 18, { size: 12, bold: true });
     let s = T(240, 30, 'Using the tare button', { size: 16, bold: true }) + bal(80, beak.toFixed(1) + ' g', false, '1 empty beaker') + bal(240, '0.0 g', false, '2 press tare', true) + bal(400, g.toFixed(1) + ' g', true, '3 add the sand: only its mass');
     s += arrow(150, 160, 170, 160, GREY) + arrow(310, 160, 330, 160, GREY);
     return { svg: W(s), a: {} };

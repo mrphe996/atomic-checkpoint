@@ -97,6 +97,10 @@ def check_pdf(path, out):
                 if q["trimmed"]: warns.append(f"{q['id']}: answer space trimmed to fit a page")
             else:
                 if not q["answer"]: fails.append(f"{q['id']}: no answer in the {man['kind']}")
+                if man["kind"] == "solutions" and man["subject"] == "Science" and q["marks"] >= 2 and "ms" in q:
+                    # Science (batch-rules step 5): marking points one per row (rubric[].pt, B1 each) or tagged steps that add up to the marks
+                    src = Q.get(q["id"], {}); need = min(q["marks"], src.get("need") or q["marks"])
+                    if len(q["ms"]) < need: fails.append(f"{q['id']}: {q['marks']}-mark Science solution has {len(q['ms'])} marking-point rows (needs {need})")
                 for r in q.get("ms", []):   # a mark row is one tagged step; a "Check" line is never marked (DOCS-MS-01)
                     t = r["t"].strip()
                     if len(re.findall(r"\((?:M|A|B|C)\d", t)) > 1: fails.append(f"{q['id']}: mark row holds two mark tags: {t[:60]}")

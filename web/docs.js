@@ -83,7 +83,7 @@ window.CamDocs = (function () {
 .cd-ms{width:100%}.cd-ms td:last-child,.cd-ms th:last-child{text-align:right;width:16mm;white-space:nowrap}.cd-ms tr.tot td{font-weight:600;border-top:1pt solid #222}
 .cd-quick{width:100%}.cd-quick td:first-child{width:9mm;font-weight:600}.cd-quick td:nth-child(2){width:40%}
 .cd-end{text-align:center;font-size:10pt;color:#444;margin-top:4mm}
-.cd-page .katex{font-size:1.1em}
+.cd-page .katex{font-size:1.1em}.cd-page .katex .root .sizing{font-size:.75em!important}   /* the ∛ index: KaTeX's 0.5 em would print at 5.8 pt (DOCS-CUBEROOT-01) */
 @media print{.cd-doc{display:block;gap:0}.cd-page.cd-page{box-shadow:none;margin:0;break-after:page}.cd-page.cd-page:last-child{break-after:auto}
   .cd-page,.cd-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
@@ -203,9 +203,12 @@ window.CamDocs = (function () {
       ts.forEach(t => { const e = eff(t); if (e < PX9 - 0.05) t.style.setProperty('font-size', parseFloat(getComputedStyle(t).fontSize) * PX9 / e + 'px', 'important'); });
       // larger labels can now touch their neighbours (line-end labels, legends): move the lower one down (or the upper one up) until they clear
       const R = t => t.getBoundingClientRect(), hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      // always downward: pushing a label up lands it on the one above (sciTare 'tare' / 'only its mass'); past the bottom, the canvas grows instead
       ts.sort((a, b) => R(a).top - R(b).top).forEach((t, i) => ts.slice(0, i).forEach(u => { const a = R(u), r = R(t); if (!hit(a, r)) return;
-        const k = Math.hypot(t.getScreenCTM().a, t.getScreenCTM().b) || 1, dy = (a.bottom - r.top + 1.5) / k, down = r.bottom + dy * k < svg.getBoundingClientRect().bottom;
-        t.setAttribute('transform', `translate(0 ${down ? dy : -(r.bottom - a.top + 1.5) / k}) ` + (t.getAttribute('transform') || '')); }));
+        const k = Math.hypot(t.getScreenCTM().a, t.getScreenCTM().b) || 1, dy = (a.bottom - r.top + 1.5) / k;
+        t.setAttribute('transform', `translate(0 ${dy}) ` + (t.getAttribute('transform') || ''));
+        const over = (R(t).bottom - svg.getBoundingClientRect().bottom) / k, vb = svg.viewBox.baseVal;
+        if (over > 0 && vb && vb.height) svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.width} ${vb.height + over + 2}`); }));
       box.dataset.fit = (box.offsetWidth / w).toFixed(2);
     });
   }
@@ -274,18 +277,19 @@ window.CamDocs = (function () {
     });
     return { rows, rest, total: rows.reduce((a, r) => a + r[2], 0), bad: segs.some(g => [...g.matchAll(TAG)].length > 1) };
   }
-  function markRows(q, mk) {
+  function markRows(q, mk, maths) {
     const t = tagged(q);
     if (t.rows.length && t.total === mk && !t.bad) return { rows: t.rows.map(r => [r[0], r[1]]), note: '', rest: t.rest, src: 'tag' };
     if (q.rubric && q.rubric.length) {
       const n = q.rubric.length, need = q.need || n;
-      return { rows: q.rubric.map(r => [r.pt, '1']), note: need < n ? `Award 1 mark for each point, up to ${need} marks (any ${need} of ${n}).` : '', rest: [], src: 'rubric' };
+      return { rows: q.rubric.map(r => [r.pt, maths ? '1' : 'B1']), note: need < n ? `Award 1 mark for each point, up to ${need} marks (any ${need} of ${n}).` : '', rest: [], src: 'rubric' };
     }
     return null;
   }
   // answers in the same style as the question text: spaces round + and =, a real minus sign ("10x+14" → "10x + 14", "-1" → "−1")
   const fmt = t => String(t).replace(/-/g, '−').replace(/\s*([+=<>≤≥])\s*/g, ' $1 ').replace(/([^\s(=,^])\s*−\s*/g, '$1 − ').replace(/\s+/g, ' ').trim();
-  const answerOf = (q, maths) => { const a = window.GradeCore ? GradeCore.answerText(q) : ''; return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
+  // (a grid row label ending in '.' gave '.:')
+  const answerOf = (q, maths) => { const a = (window.GradeCore ? GradeCore.answerText(q) : '').replace(/\.: /g, ': '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
   function mistakesOf(q) {
     const out = (q.errs || []).filter(e => e.fb).map(e => `${typeof e.v === 'number' || q.type === 'expr' ? fmt(e.v) : e.v} – ${e.fb}`);
     (q.options || []).filter(x => !x.ok && x.fb).slice(0, 2).forEach(x => out.push(`${x.t} – ${x.fb}`));
@@ -297,15 +301,19 @@ window.CamDocs = (function () {
     const work = [].concat(q.model || []).filter(Boolean), why = sentences(q.reason).filter(s => !/^common (mistake|error)/i.test(s));
     const steps = work.length > 1 ? work : work.length ? sentences(work[0]) : why;
     const alt = (q.accept || []).slice(1).filter(a => !isPattern(a));
-    const ms = o.full ? markRows(q, mk) : null, mist = o.full ? mistakesOf(q) : [], long = String(ans).length > 60;
+    const ms = o.full ? markRows(q, mk, o.maths) : null, mist = o.full ? mistakesOf(q) : [], long = String(ans).length > 60;
     const el = h('div', { class: 'cd-sol', 'data-qid': q.id, 'data-marks': mk, 'data-answer': ans ? '1' : '0' },
       h('div', { class: 'sh' }, h('b', {}, `Question ${n}`), h('span', {}, `${lvl ? LEVEL[lvl] + ' · ' : ''}${mk} mark${mk > 1 ? 's' : ''}`)),
       h('p', { class: 'qt' }, rich(cleanPrompt(q.prompt || q.text))),
       // a long model answer is not boxed, and is not printed again when its steps (or the mark scheme rows) say the same
       long && o.full && o.maths && (steps.length > 1 || ms) ? null : h('p', {}, h('span', { class: 'cd-lbl', style: 'display:inline;margin-right:2mm' }, o.maths || !long ? 'Answer' : 'Model answer'), rich(ans, 'span', { class: long ? '' : 'cd-ans' })));
-    const showSteps = !ms && steps.length > 1 && (o.maths || q.type !== 'explain');
-    if (o.full && showSteps) el.append(h('ol', { class: 'cd-steps' }, steps.map(s => rich(s.replace(/^Step \d+[.:]\s*/i, ''), 'li'))));
-    else if (o.full && !o.maths && why.length && q.type !== 'explain') el.append(rich(why.join(' '), 'p', { class: 'cd-small' }));
+    // Science working (not explain) prints as numbered steps above the marking points, never as one paragraph; '1 mark each' notes are for the author
+    const norm = x => String(x).toLowerCase().replace(/^step \d+\s*[.:]?/, '').replace(/[^a-z0-9]/g, ''), inRows = x => ms && ms.rows.some(r => norm(r[0]).includes(norm(x)) || norm(x).includes(norm(r[0])));
+    let sciSteps = !o.maths && q.type !== 'explain' ? why.filter(x => !/^\d+ marks?\b|^1 point:/i.test(x)) : [];
+    if (sciSteps.every(inRows)) sciSteps = [];   // the marking points already say it: no second copy
+    const showSteps = (!ms && steps.length > 1 && (o.maths || q.type !== 'explain')) || sciSteps.length > 1;
+    if (o.full && showSteps) el.append(h('ol', { class: 'cd-steps' }, (sciSteps.length > 1 ? sciSteps : steps).map(s => rich(s.replace(/^Step \d+\s*(\([MABC]\d\))?[.:]?\s*/i, ''), 'li'))));
+    else if (o.full && !o.maths && why.length && q.type !== 'explain' && !(ms && why.filter(x => !/^\d+ marks?\b|^1 point:/i.test(x)).every(inRows))) el.append(rich(why.join(' '), 'p', { class: 'cd-small' }));
     else if (o.full && !o.maths && q.type === 'explain' && !ms && why.length && why.join(' ') !== work.join(' ')) el.append(h('p', { class: 'cd-small' }, h('b', {}, 'Why: '), rich(why.join(' '))));
     if (ms) el.append(h('table', { class: 'cd-ms' }, h('tr', {}, h('th', {}, o.maths ? 'Mark scheme' : 'Marking points'), h('th', {}, 'Marks')), ms.rows.map(r => h('tr', { 'data-src': ms.src }, rich(r[0], 'td'), h('td', {}, r[1]))),
       h('tr', { class: 'tot' }, h('td', {}, 'Total' + (ms.note ? ' — ' + ms.note : '')), h('td', {}, String(mk)))));
@@ -460,7 +468,7 @@ window.CamDocs = (function () {
 
   // what a rendered document holds, for tools/check_docs.py (ids in order, marks, answer present, figures drawn, trimmed answer space)
   function manifest(doc) {
-    const q = [...doc.querySelectorAll('[data-qid]')].map(e => ({ id: e.dataset.qid, marks: +e.dataset.marks || 0, answer: e.dataset.answer !== '0', lines: [...e.querySelectorAll('.cd-lines')].reduce((a, l) => a + l.children.length, 0), type: e.dataset.type || '', trimmed: !!e.dataset.trimmed, grid: !!e.querySelector('[data-grid] svg line'), figs: e.querySelectorAll('.cd-fig').length, ms: [...e.querySelectorAll('.cd-ms tr:not(.tot)')].filter(tr => tr.dataset.src).map(tr => ({ t: tr.firstElementChild.textContent, src: tr.dataset.src })) }));
+    const q = [...doc.querySelectorAll('[data-qid]')].map(e => ({ id: e.dataset.qid, marks: +e.dataset.marks || 0, answer: e.dataset.answer !== '0', lines: [...e.querySelectorAll('.cd-lines')].reduce((a, l) => a + l.children.length, 0), type: e.dataset.type || '', trimmed: !!e.dataset.trimmed, grid: !!e.querySelector('[data-grid] svg line'), figs: e.querySelectorAll('.cd-fig').length, steps: e.querySelectorAll('.cd-steps li').length, ms: [...e.querySelectorAll('.cd-ms tr:not(.tot)')].filter(tr => tr.dataset.src).map(tr => ({ t: tr.firstElementChild.textContent, src: tr.dataset.src })) }));
     const pages = [...doc.querySelectorAll('.cd-page')], pt = 72 / 96;
     const box = f => { const pg = f.closest('.cd-page'), r = f.getBoundingClientRect(), p = pg.getBoundingClientRect(); return { page: pages.indexOf(pg) + 1, x0: (r.left - p.left) * pt, top: (r.top - p.top) * pt, x1: (r.right - p.left) * pt, bottom: (r.bottom - p.top) * pt }; };
     const figs = [...doc.querySelectorAll('.cd-fig')].map(f => ({ fig: f.dataset.fig, ok: !f.dataset.missing && !!f.querySelector('svg *, img'), empty: !!f.querySelector('.vfig[data-f]'), fit: +f.dataset.fit || 1, box: box(f) }));
@@ -469,5 +477,5 @@ window.CamDocs = (function () {
   }
   // pages are measured: wait for the fonts first, or a late font swap overfills pages that were measured with the fallback font
   const ready = () => { ensureCss(); return Promise.all(['400', '600'].flatMap(w => [`${w} 11pt Lexend`, `${w} 11pt CamdayLexend`]).map(f => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready); };
-  return { LIVE, enabled, ready, CSS, ensureCss, h, md, fig, preload, question, answerSpace, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
+  return { LIVE, enabled, ready, fitFigs, CSS, ensureCss, h, md, fig, preload, question, answerSpace, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
 })();
