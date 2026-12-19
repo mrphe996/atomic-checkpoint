@@ -100,3 +100,10 @@ test('short answers: symbols ≠ are kept', () => {
   assert.ok(ok({ type: 'short', prompt: 'Fill in = or ≠: 6.200 ☐ 6.02', accept: ['≠'] }, '≠'));
   assert.ok(!ok({ type: 'short', prompt: 'Fill in = or ≠: 6.200 ☐ 6.02', accept: ['≠'] }, '='));
 });
+test('factorise means factorise fully', () => {
+  const q = { type: 'expr', prompt: 'Factorise 6x + 12', expr: '6*(x+2)', vars: 'x' };
+  for (const a of ['6(x+2)', '6(x + 2)', '(x+2)6']) assert.ok(ok(q, a), a);
+  for (const a of ['2(3x+6)', '3(2x+4)', '6x+12']) assert.ok(!ok(q, a), a);
+  const r = { type: 'expr', prompt: 'Factorise x² + 3x', expr: 'x*(x+3)', vars: 'x' };
+  assert.ok(ok(r, 'x(x+3)')); assert.ok(!ok(r, '1(x^2+3x)'));
+});

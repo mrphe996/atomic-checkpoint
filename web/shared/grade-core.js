@@ -80,7 +80,6 @@
   }
   // the form a number answer must be typed in: q.form, else the prompt ("as a fraction in its simplest form", "as a decimal")
   const numForm = q => q.form || (/simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
-  const gcd = (a, b) => b ? gcd(b, a % b) : a;
   /* algebra form: top-level terms of a typed expression ("3x + 6" → 2, "3(x + 2)" → 1) */
   const signsOf = s => (s.match(/(?<=[a-z0-9).²³])[+-]/gi) || []).length;   // + and − between terms, at any depth
   const termsOf = s => { let d = 0, n = 1, prev = ''; for (const c of s) { if (c === '(') d++; else if (c === ')') d--; else if ((c === '+' || c === '-') && d === 0 && prev && !/[*/^(+\-]/.test(prev)) n++; prev = c; } return n; };
@@ -89,10 +88,15 @@
   const exprForms = q => { if (q.form) return [q.form]; const p = String(q.prompt || ''), f = [];
     const fac = /\bfactori[sz]/i.test(p), exp = /\b(expand|multiply out|remove the brackets|without brackets)/i.test(p);
     if (fac && !exp) f.push('factorised'); if (exp && !fac && !(q.must || q.mustNot)) f.push('expanded'); if (/\bsimplif|like terms/i.test(p)) f.push('simplified'); return f; };
+  // factorised fully: no bracket of 2+ terms whose terms still share a number (2(3x+6)) or a letter (2(x²+x))
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const fullyOk = c => [...c.matchAll(/\(([^()]*)\)/g)].every(([, b]) => { const ts = b.replace(/^\+/, '').split(/(?<=[^*/^(+\-])[+-]/).filter(Boolean); if (ts.length < 2) return true;
+    let g = 0, L = null; for (const t of ts) { const m = t.replace(/^[+-]/, '').match(/^(\d+)?(.*)$/); g = gcd(g, m[1] ? +m[1] : 1); const ls = new Set(m[2].replace(/[^a-z]/g, '')); L = L ? new Set([...L].filter(x => ls.has(x))) : ls; }
+    return g === 1 && L.size === 0; });
   function formOk(q, compact) {
     const model = String(q.show || q.expr).toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '');
     return exprForms(q).every(f => f === 'expanded' ? !/[()]/.test(compact)
-      : f === 'factorised' ? /\(/.test(compact) && termsOf(compact) === 1   // shortcut: "fully" is not checked (2(3x + 6) passes), add q.must when a question needs it
+      : f === 'factorised' ? /\(/.test(compact) && termsOf(compact) === 1 && fullyOk(compact)
       : f === 'simplified' ? /[()]/.test(model) || ((!/[()]/.test(compact) || termsOf(compact) === 1) && (!/[/÷]/.test(compact) || /\//.test(model)) && signsOf(compact) <= signsOf(model)) : true);   // 2(a + b) is simplified, a + b + a + b is not
   }
   /* answers with several unknowns ("x = 3, y = 5"): any order, or a point "(3, 5)" for x and y */
