@@ -21,10 +21,10 @@
   "stages": {
     "mat8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
     "sci8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
-    "mat7": "GENERATED (set A) / writing set B",
-    "sci7": "GENERATED (set A)",
-    "mat9": "BLUEPRINT_READY",
-    "sci9": "BLUEPRINT_READY (15-16 questions per paper)",
+    "mat7": "LOADED (40 Stage 7 papers on staging 18-19 Dec; mat7-e-p1, mat7-i-p1, mat7-j-p2 changed after loading, reload with Stage 9)",
+    "sci7": "LOADED (on staging; sci7-e-p1, sci7-h-p2, sci7-c-p2 changed after loading, reload with Stage 9)",
+    "mat9": "WRITTEN + QA + FIXED (20 papers, A-J); diversity audit running; not yet loaded",
+    "sci9": "WRITTEN + QA + FIXED (20 papers, A-J, 15-16 questions); diversity audit running; not yet loaded",
     "mat6": "NOT_STARTED (old v1 papers live)",
     "sci6": "NOT_STARTED (old v1 papers live)"
   },
