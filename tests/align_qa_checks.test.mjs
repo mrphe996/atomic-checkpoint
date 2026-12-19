@@ -46,7 +46,7 @@ const testCopy = (q, tests) => { const qo = new Set((q.options || []).map(o => n
 const mixedNum = q => q.type === 'num' && /\bas an? (mixed number|improper fraction)\b/i.test(q.prompt || '');
 // MARKING-PCT-01 (aligned lessons): a percentage answer with unit × gave "42%" half marks ("wrong unit"); use unit '%'
 // QA-B4-ANSREASON (aligned Maths lessons): a num answer (whole number or ≤ 3 d.p.) appears in its worked solution, as a number, a fraction or a mixed number (m8u07s4a03 stored 3.85 for 4 11/20).
-const KNOWN_ANSREASON = new Set(['m8u07s4a03']);   // shortcut: Maths B's file, reported to the lead (key should be 4.55); remove once fixed
+const KNOWN_ANSREASON = new Set([]);   // shortcut: Maths B's file, reported to the lead (key should be 4.55); remove once fixed
 const WORDN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const ansReason = q => { if (q.type !== 'num' || typeof q.answer !== 'number' || [0, 1].includes(q.answer) || !/^-?\d+(\.\d{1,3})?$/.test(String(q.answer))) return true;
   const r = String(q.reason || '').replace(/[−–]/g, '-').replace(/(\d)[ ,\u202f](?=\d{3}\b)/g, '$1');
@@ -97,7 +97,7 @@ WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Sci
 WRONG3['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4', '10.5'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
-WRONG3['stage17-unit15'] = ['15.1', '15.2', '15.3', '15.4'];   // Batch 4, Maths A unit 15 (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit15'] = ['15.1', '15.2', '15.3', '15.4', '15.5'];   // Batch 4, Maths A unit 15 (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
