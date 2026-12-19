@@ -117,3 +117,8 @@ test('a point answer also takes x = …, y = … (QA-B1-COORD)', () => {
   for (const a of ['x = 3, y = 9', 'y=9, x=3', '(3, 9)']) assert.ok(ok(q, a), a);
   for (const a of ['x = 9, y = 3', 'a = 3, b = 9', 'x = 3']) assert.ok(!ok(q, a), a);
 });
+test('powers: a raised digit is part of the answer', () => {
+  const q = { type: 'short', prompt: 'Write as a single power', accept: ['3⁸'] };
+  for (const a of ['3⁸', '3^8', '3 ^ 8']) assert.ok(G.grade(q, a).ok, a);
+  for (const a of ['3', '38']) assert.ok(!G.grade(q, a).ok, a);
+});

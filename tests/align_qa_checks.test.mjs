@@ -5,10 +5,14 @@
 // 3. QA-B1-ORDER: no two order items differ only by a pronoun ("blood" / "it"), or a right answer is marked wrong.
 // 4. QA-B1-REPEAT: no two questions in a lesson share a prompt once numbers and their signs are blanked, unless both are Easy
 //    (tools/align_inventory.py shape() plus signs; Easy skill practice may change numbers).
+// 5. MARKING-SUP-01 (Maths units, every short answer incl. lesson tries, video stops, tests): no plain accept holds a superscript
+//    digit; grade-core normText drops them, so the accept "3⁸" also took "3". Write "3^8" and put the ⁸ form in a /regex/.
+// 6. MARKING-NE-01 (same scope): no plain accept holds "!"; normText drops it, so the accept "!=" also took "=". Use a /regex/.
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
-const KNOWN = new Set(['m7u02s1a02']);   // pilot lesson outside Batch 1, open for the owner (area model shows 2(x + 1) = 2x + 2)
+const KNOWN = new Set();   // m7u02s1a02 (area model showed 2(x + 1) = 2x + 2) fixed in Batch 2: picture removed
+const KNOWN_BRAND = new Set(['stage9-unit04.json']);   // shortcut: not Science A's file (8 hits + content/authoring s9u04.py, s9_hard_bank.py); remove once its owner fixes it
 const norm = s => String(s).replace(/[−–]/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1');
 const tok = (s, v) => new RegExp('(^|[^\\d.])' + String(v).replace('.', '\\.').replace('-', '-?') + '(?![\\d.]*\\d)').test(norm(s));
 const strs = (v, o = []) => { if (typeof v === 'string') o.push(v); else if (Array.isArray(v)) v.forEach(x => strs(x, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['kind', 'src', 'f'].includes(k)) strs(x, o); return o; };
@@ -34,9 +38,16 @@ function orderDup(items) {
   }
   return null;
 }
+const supPlain = (o, out = []) => { if (Array.isArray(o)) o.forEach(x => supPlain(x, out)); else if (o && typeof o === 'object') {
+  if (o.type === 'short' && (o.accept || []).some(a => !/^\/.+\/[a-z]*$/.test(a) && /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(a))) out.push(o); Object.values(o).forEach(x => supPlain(x, out)); } return out; };
+const nePlain = (o, out = []) => { if (o && typeof o === 'object') { if (o.type === 'short' && (o.accept || []).some(a => !/^\/.+\/[a-z]*$/.test(a) && /!/.test(a))) out.push(o); Object.values(o).forEach(x => nePlain(x, out)); } return out; };
 const bad = [];
 for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|17|18|19)-unit\d+\.json$/.test(f))) {
-  const U = JSON.parse(fs.readFileSync(ROOT + 'web/content/' + f, 'utf8'));
+  const raw = fs.readFileSync(ROOT + 'web/content/' + f, 'utf8'), U = JSON.parse(raw);
+  // QA-B2-BRAND: the Atomic → Camday rename turned "Atomic number" into "Camday number" (whole file: tests, mind map too)
+  if (/Camday (number|mass)/.test(raw) && !KNOWN_BRAND.has(f)) bad.push(`${f} QA-B2-BRAND: "Camday number" (the rename hit "Atomic number")`);
+  if (/^stage1[789]-/.test(f)) for (const q of supPlain(U)) bad.push(`${f} ${q.id} MARKING-SUP-01: plain accept with a superscript digit`);
+  if (/^stage1[789]-/.test(f)) for (const q of nePlain(U)) bad.push(`${f} ${q.id} MARKING-NE-01: plain accept with "!" (normText drops it: "!=" took "=")`);
   for (const s of U.sections) { if (!(s.prac || []).some(q => q.lvl)) continue;
     const seen = new Map(); for (const p of [...POOLS, 'ext']) for (const q of s[p] || []) { const sh = String(q.prompt || q.q || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[−-]?\d+(?:[.,]\d+)?/g, '#');   // a sign change is a number swap too
       const o = seen.get(sh); if (o && (o.lvl !== 'E' || q.lvl !== 'E')) bad.push(`${f} ${q.id} QA-B1-REPEAT: number-only repeat of ${o.id}`); else if (!o) seen.set(sh, q); }   // Easy may repeat a skill with new numbers
@@ -50,7 +61,9 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   figShowsAnswer({ lvl: 'M', type: 'num', answer: 1000, prompt: '48 ÷ ☐ = 0.048', fig: { kind: 'pvchart', move: { text: '÷ ☐: the digits move 3 places right' } } }),
   orderDup(['A vein brings blood back to the heart', 'The left side pumps it', 'A vein brings it back to the heart'])].every(Boolean)
   && !orderDup(['The right side of the heart pumps it', 'The left side of the heart pumps it'])
-  && !figShowsAnswer({ lvl: 'E', type: 'num', answer: 6, prompt: 'Which integer is closest to √40?', fig: { kind: 'numline', ticks: [[36, '36 = 6²']] } });
+  && !figShowsAnswer({ lvl: 'E', type: 'num', answer: 6, prompt: 'Which integer is closest to √40?', fig: { kind: 'numline', ticks: [[36, '36 = 6²']] } })
+  && supPlain({ q: { type: 'short', accept: ['3^8', '3⁸'] } }).length === 1 && !supPlain({ type: 'short', accept: ['3^8', '/^3\\s*(?:\\^8|⁸)$/'] }).length
+  && nePlain({ type: 'short', accept: ['≠', '!='] }).length === 1 && !nePlain({ type: 'short', accept: ['≠', '/^\\s*!=\\s*$/'] }).length;
 bad.forEach(b => console.log('✗', b));
 console.log(`aligned-lesson QA checks: ${bad.length} problems, self-check ${self ? 'ok' : 'FAILED'}`);
 process.exit(bad.length || !self ? 1 : 0);
