@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="380" fill="#fff"/>
+<path d="M 150.0 320.0 L 450.0 320.0 L 479.2 112.0 L 347.1 5.1 L 99.0 115.5 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<path d="M 174.0 320.0 L 173.8 317.3 L 173.4 314.6 L 172.6 312.0 L 171.6 309.5 L 170.2 307.1 L 168.7 304.9 L 166.8 302.9 L 164.8 301.1 L 162.5 299.5 L 160.1 298.2 L 157.6 297.2 L 155.0 296.5 L 152.3 296.1 L 149.6 296.0 L 146.9 296.2 L 144.2 296.7" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="178.3" y="288.8" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">104°</text>
+<path d="M 453.3 296.2 L 450.8 296.0 L 448.2 296.1 L 445.7 296.4 L 443.2 297.0 L 440.8 297.8 L 438.5 299.0 L 436.3 300.3 L 434.3 301.9 L 432.4 303.7 L 430.8 305.6 L 429.3 307.8 L 428.2 310.0 L 427.2 312.4 L 426.5 314.9 L 426.1 317.4 L 426.0 320.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="419.8" y="290.3" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">98°</text>
+<path d="M 460.6 96.9 L 458.7 99.5 L 457.3 102.3 L 456.2 105.3 L 455.5 108.4 L 455.2 111.5 L 455.4 114.7 L 455.9 117.8 L 456.9 120.8 L 458.2 123.7 L 460.0 126.4 L 462.0 128.8 L 464.4 130.9 L 467.0 132.7 L 469.8 134.1 L 472.8 135.2 L 475.9 135.8" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="436.4" y="133.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">121°</text>
+<path d="M 325.2 14.8 L 326.6 17.5 L 328.4 20.0 L 330.4 22.3 L 332.8 24.3 L 335.3 26.0 L 338.1 27.3 L 341.0 28.3 L 344.0 28.9 L 347.0 29.1 L 350.1 28.9 L 353.1 28.3 L 356.0 27.4 L 358.8 26.0 L 361.3 24.4 L 363.7 22.4 L 365.8 20.2" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="341.1" y="55.7" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">117°</text>
+<path d="M 104.8 138.8 L 107.3 138.0 L 109.7 137.0 L 112.0 135.7 L 114.1 134.2 L 116.1 132.4 L 117.8 130.5 L 119.3 128.3 L 120.6 126.0 L 121.6 123.6 L 122.4 121.1 L 122.8 118.5 L 123.0 115.9 L 122.9 113.3 L 122.5 110.7 L 121.9 108.2 L 120.9 105.8" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="140.4" y="140.7" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">105°</text>
+<text x="586.0" y="368.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>

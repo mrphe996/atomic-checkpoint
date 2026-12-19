@@ -28,6 +28,8 @@ export function patternBugs(re, model = '', explain = true) {
   const body = (s.match(/^\/([\s\S]*)\/[a-z]*$/) || [, s])[1]; let k = 0;
   while (body.startsWith('(?=', k) || body.startsWith('(?!', k)) { let d = 0, i = k; for (; i < body.length; i++) { if (body[i] === '\\') { i++; continue; } if (body[i] === '(') d++; else if (body[i] === ')' && --d === 0) break; } k = i + 1; }
   if (r && k > 0 && k < body.length && !/^(\[\\s\\S\][*+]|\.[*+]|\[\^\.\][*+]|\|)/.test(body.slice(k))) out.push('ANCHOR a leading lookahead without ^ only sees the text after the match: write ^(?=…)[\\s\\S]*(…)');
+  // ₂ is not a word character, so \b right after it fails when the answer ends there (sci9-i-p1 6b, 19 Dec)
+  if (/[₀-₉⁰-⁹¹²³⁺⁻]\]?\\b/.test(s)) out.push('a \\b straight after a subscript or superscript never matches at the end of an answer: use (?!\\w)');
   return out;
 }
 export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{qn, text}]}]

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="390" fill="#fff"/>
+<line x1="90.0" y1="330.0" x2="690.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="90.0" y1="316.5" x2="690.0" y2="316.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="303.0" x2="690.0" y2="303.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="289.5" x2="690.0" y2="289.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="276.0" x2="690.0" y2="276.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="262.5" x2="690.0" y2="262.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="267.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">5</text>
+<line x1="90.0" y1="249.0" x2="690.0" y2="249.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="235.5" x2="690.0" y2="235.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="222.0" x2="690.0" y2="222.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="208.5" x2="690.0" y2="208.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="195.0" x2="690.0" y2="195.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="90.0" y1="181.5" x2="690.0" y2="181.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="168.0" x2="690.0" y2="168.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="154.5" x2="690.0" y2="154.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="141.0" x2="690.0" y2="141.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="127.5" x2="690.0" y2="127.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="132.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">15</text>
+<line x1="90.0" y1="114.0" x2="690.0" y2="114.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="100.5" x2="690.0" y2="100.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="87.0" x2="690.0" y2="87.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="73.5" x2="690.0" y2="73.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="60.0" x2="690.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<rect x="132.0" y="127.5" width="54.0" height="202.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="194.0" y="127.5" width="54.0" height="202.5" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="190.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">mothers who</text>
+<text x="190.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">smoked</text>
+<rect x="332.0" y="262.5" width="54.0" height="67.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="394.0" y="262.5" width="54.0" height="67.5" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="390.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">mothers who did</text>
+<text x="390.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">not smoke</text>
+<rect x="532.0" y="208.5" width="54.0" height="121.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="594.0" y="249.0" width="54.0" height="81.0" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="590.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">all</text>
+<text x="590.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">mothers</text>
+<line x1="90.0" y1="330.0" x2="690.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="90.0" y1="330.0" x2="90.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="46.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 46.0 195.0)">babies with a low birth mass in %</text>
+<rect x="500.0" y="22.0" width="22.0" height="16.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="530.0" y="36.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">City P</text>
+<rect x="600.0" y="22.0" width="22.0" height="16.0" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="630.0" y="36.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">City Q</text>
+</svg>

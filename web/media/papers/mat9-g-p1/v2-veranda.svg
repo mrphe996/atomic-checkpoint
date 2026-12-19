@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="370" viewBox="0 0 620 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="370" fill="#fff"/>
+<path d="M 80.0 320.0 L 540.0 320.0 L 540.0 170.0 L 350.0 170.0 L 350.0 70.0 L 80.0 70.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="310.0" y="348.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">3x + 4</text>
+<text x="68.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="600">3x</text>
+<text x="215.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">2x</text>
+<text x="338.0" y="126.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="600">x</text>
+<path d="M 92 320 L 92 308 L 80 308" fill="none" stroke="#222222" stroke-width="1.2"/>
+<path d="M 528 320 L 528 308 L 540 308" fill="none" stroke="#222222" stroke-width="1.2"/>
+<path d="M 528 170 L 528 182 L 540 182" fill="none" stroke="#222222" stroke-width="1.2"/>
+<path d="M 338 70 L 338 82 L 350 82" fill="none" stroke="#222222" stroke-width="1.2"/>
+<path d="M 92 70 L 92 82 L 80 82" fill="none" stroke="#222222" stroke-width="1.2"/>
+<text x="606.0" y="24.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>

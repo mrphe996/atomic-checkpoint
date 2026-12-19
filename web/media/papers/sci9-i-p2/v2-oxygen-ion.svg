@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="365" viewBox="0 0 720 365" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="365" fill="#fff"/>
+<circle cx="150.0" cy="190.0" r="110.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="150.0" cy="190.0" r="65.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="150.0" cy="190.0" r="34.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="150.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">8 protons</text>
+<text x="150.0" y="202.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">8 neutrons</text>
+<circle cx="150.0" cy="255.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="150.0" cy="125.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="150.0" cy="300.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="54.7" cy="245.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="54.7" cy="135.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="150.0" cy="80.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="245.3" cy="135.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="245.3" cy="245.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="150.0" y="345.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">oxygen atom</text>
+<line x1="300.0" y1="190.0" x2="400.0" y2="190.0" stroke="#222222" stroke-width="2.5"/><path d="M 391.9 193.9 L 400.0 190.0 L 391.9 186.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="560.0" cy="190.0" r="110.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="560.0" cy="190.0" r="65.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="560.0" cy="190.0" r="34.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="560.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">8 protons</text>
+<text x="560.0" y="202.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">8 neutrons</text>
+<text x="560.0" y="345.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">oxide ion</text>
+<text x="690.0" y="70.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">charge: ?</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="380" fill="#fff"/>
+<circle cx="280.0" cy="195.0" r="140.0" fill="none" stroke="#222222" stroke-width="2.2"/>
+<circle cx="280.0" cy="195.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="292.0" y="213.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">O</text>
+<path d="M 205.4 115.0 L 200.9 113.1 L 196.3 111.3 L 191.7 109.7 L 187.0 108.3 L 182.3 107.0 L 177.6 105.9 L 172.8 105.0 L 167.9 104.2 L 163.1 103.6 L 158.2 103.2 L 153.3 103.0 L 148.4 102.9 L 143.6 103.0 L 138.7 103.2" fill="none" stroke="#0149AF" stroke-width="1.8"/>
+<path d="M 312.0 90.4 L 311.4 85.5 L 310.6 80.7 L 309.7 75.9 L 308.6 71.1 L 307.3 66.4 L 305.9 61.7 L 304.3 57.1 L 302.6 52.6 L 300.7 48.1 L 298.6 43.6 L 296.4 39.3 L 294.0 35.0 L 291.5 30.8 L 288.8 26.7" fill="none" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="280.0" y1="195.0" x2="148.4" y2="242.9" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="280.0" y1="195.0" x2="172.8" y2="105.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="148.4" cy="242.9" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="128.4" y="250.9" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">A</text>
+<circle cx="172.8" cy="105.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="154.8" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">B</text>
+<circle cx="304.3" cy="57.1" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="308.3" y="43.1" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">C</text>
+</svg>
