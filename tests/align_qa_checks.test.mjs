@@ -20,6 +20,7 @@
 // 11. QA-CD-TABLE (aligned lessons): a prompt that says "your table/graph" carries its own data (q.data); it may print without the other question.
 // 12. QA-B3A-TESTCOPY (aligned lessons): no Practice mcq shares 3+ worded options and most of its prompt with a unit test item (u4s2r1 copied s7u04v3Aq03).
 // 13. QA-B3B-SHAPECAP (aligned lessons): a row shape captioned rhombus/square has 4 equal sides (m7u08s2p08).
+// 14. QA-B3C-FIGSTALE (aligned lessons): a machine step or a "+N%" / "−N%" bar label in the picture appears in the prompt (m8u09s4p01 kept the machine of its old prompt; m8u10s2r06 printed the answer −7%).
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
@@ -59,11 +60,20 @@ Object.assign(WRONG3, { 'stage17-unit08': ['8.1', '8.2', '8.3', '8.4'], 'stage17
 // QA-B3B-SHAPECAP: a row picture captioned "rhombus" or "square" draws 4 equal sides (m7u08s2p08 drew sides 4 and 3.35 as a rhombus)
 const capShape = q => { const f = q.fig; if (!f || f.kind !== 'row') return null; return (f.items || []).map((it, i) => [it, (f.caps || [])[i] || '']).find(([it, c]) => /rhomb|square/i.test(c) && it.kind === 'shape' && (it.pts || []).length === 4
   && (s => Math.max(...s) / Math.min(...s) > 1.02)(it.pts.map((p, j, a) => Math.hypot(p[0] - a[(j + 1) % 4][0], p[1] - a[(j + 1) % 4][1])))) ? 'shape captioned rhombus/square has unequal sides' : null; };
+// QA-B3C-FIGSTALE: a rewritten prompt kept its old picture (m8u09s4p01 'y = (x + 6)/2' drew × 3, − 5; m8u10s2a02 '20% then 10%' drew '85% = $68'). Steps 1 and 2 are skipped ('doubles', '6 − x').
+const figNums = s => String(s).replace(/[−–]/g, '-').match(/\d+(?:\.\d+)?/g) || [];
+const figWalk = (f, fn) => { if (Array.isArray(f)) f.forEach(x => figWalk(x, fn)); else if (f && typeof f === 'object') { fn(f); Object.values(f).forEach(x => figWalk(x, fn)); } };
+const figStale = q => { if (!q.fig) return null; const pn = new Set(figNums((q.prompt || '') + ' ' + JSON.stringify(q.data || ''))); if (!pn.size) return null; let r = null;
+  figWalk(q.fig, o => { if (r) return; if (o.kind === 'machine') { const m = (o.ops || []).flatMap(figNums).filter(n => !pn.has(n) && !['1', '2'].includes(n)); if (m.length) r = `machine step ${m.join(', ')} is not in the prompt`; }
+    for (const v of Object.values(o)) { const m = typeof v === 'string' && v.match(/^[+−-]\s*(\d+(?:\.\d+)?)\s*%$/); if (!r && m && !pn.has(m[1])) r = `bar label ${v} is not in the prompt`; } }); return r; };
 const NEED_ANY = new Set(['m7u09s1p09', 'm8u06s1n07', 'm8u06s1n17']);   // "any N of M" by design: the prompt names no N parts (rule 11 asks need = N only when it does)
 WRONG3['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Science A (a lesson is added when its rewrite is done)
 WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B (a lesson is added when its rewrite is done)
-WRONG3['stage7-unit09'] = ['9.1'];   // Batch 3 wave C, Science B, Unit 9 (a lesson is added when its rewrite is done)
+WRONG3['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B, Unit 9 (a lesson is added when its rewrite is done)
+WRONG3['stage18-unit12'] = ['12.1', '12.2', '12.3']; WRONG3['stage18-unit13'] = ['13.1', '13.2'];   // Batch 4, Maths B (a lesson is added when its rewrite is done)
+WRONG3['stage8-unit09'] = ['9.1', '9.2'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = [];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
@@ -77,7 +87,7 @@ const KNOWN_TOL = new Set();   // m7u04s1r08 now tol 0 + accept 3.41…3.49 (QA 
 const tolBetween = q => q.type === 'num' && q.tol > 0 && /\bbetween\s+[−-]?\d[\d.]*\s+and\s+[−-]?\d/i.test(q.prompt || '') && !/\b(estimate|nearest|round|correct to)\b/i.test(q.prompt || '');
 const KNOWN_BRAND = new Set();   // stage9-unit04.json fixed in Batch 2 (lead commit 40ab6008), checked again in wave B
 const KNOWN_NM = new Set(fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9)-unit\d+\.json$/.test(f) && G.grade({ type: 'num', answer: 1, unit: 'Nm', units: ['Nm'], tol: 0, prompt: '' }, { v: '1 N m' }).frac < 1));   // shortcut: MARKING-NM-01 is a grade-core alias gap (A1's file); this set is every Science unit while the gap exists and empty once it is fixed
-const KNOWN_TONNE = new Set(['u8s4a3']);   // stage7-unit08 (not yet aligned): unit "tonnes" refuses "… t"; remove once grade-core aliases t = tonnes
+const KNOWN_TONNE = new Set();   // u8s4a3 removed by QA 3c: it is in reserve and grade-core accepts "… t" and "… tonnes" (350c2707)
 const norm = s => String(s).replace(/[−–]/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1');
 const tok = (s, v) => new RegExp('(^|[^\\d.])' + String(v).replace('.', '\\.').replace('-', '-?') + '(?![\\d.]*\\d)').test(norm(s));
 const strs = (v, o = []) => { if (typeof v === 'string') o.push(v); else if (Array.isArray(v)) v.forEach(x => strs(x, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['kind', 'src', 'f'].includes(k)) strs(x, o); return o; };
@@ -112,6 +122,11 @@ const nePlain = (o, out = []) => { if (o && typeof o === 'object') { if (o.type 
 // SCI-DISTIL-01 (Science 7–9): simple distillation of two liquids never gives one pure liquid and then the other (s8u05s2n02, review CD-3644B43D)
 const DISTIL = /\b(ethanol|alcohol)\b[^.]{0,40}\b(boils|evaporates|comes off|collects)\b[^.]{0,10}\bfirst\b|\bwater (follows|comes (off|over) (next|second|after))|\bpure (ethanol|alcohol) (collects|comes off|distils)/i;
 const distil = q => DISTIL.test(strs(q).join(' | '));
+// QA-B3C-NUMCOPY (files in NUMCOPY): a Practice item whose prompt has the same 2+ numbers ≥ 10 as a unit test item copies it in another format
+// (S7 9.2 Core r7 '12 g carbon + 32 g oxygen' = unit test B q23 as num). shortcut: whole course gives 18 hits to read by hand, so only listed units; add a unit once its hits are read
+const NUMCOPY = new Set(['stage7-unit09.json']);
+const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => parseFloat(x) >= 10).sort().join(' ');
+const numCopy = (q, tests) => { const k = bigNums(q.prompt); return k.includes(' ') ? (tests.find(t => bigNums(t.prompt + ' ' + (t.ctx || '')) === k) || {}).id : undefined; };
 const bad = [];
 for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|17|18|19)-unit\d+\.json$/.test(f))) {
   const raw = fs.readFileSync(ROOT + 'web/content/' + f, 'utf8'), U = JSON.parse(raw);
@@ -135,9 +150,11 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
     for (const p of POOLS) for (const q of s[p] || []) { if (KNOWN.has(q.id)) continue;
       const fa = figShowsAnswer(q); if (fa) bad.push(`${f} ${q.id} QA-B1-FIG: ${fa}`);
       if (capShape(q)) bad.push(`${f} ${q.id} QA-B3B-SHAPECAP: ${capShape(q)}`);
+      if (figStale(q)) bad.push(`${f} ${q.id} QA-B3C-FIGSTALE: ${figStale(q)}`);
       if (figCount(q)) bad.push(`${f} ${q.id} QA-B2-FIGCOUNT: bars of repeated factors give the index away`);
       if (mixedNum(q)) bad.push(`${f} ${q.id} MARKING-MIXED-01: num "as a mixed number / improper fraction" accepts the question's own number`);
       const tc = testCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (tc) bad.push(`${f} ${q.id} QA-B3A-TESTCOPY: copies unit test item ${tc}`);
+      const nc = NUMCOPY.has(f) && numCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (nc) bad.push(`${f} ${q.id} QA-B3C-NUMCOPY: same numbers (≥ 10) as unit test item ${nc}`);
       if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
       if (lineEq(q)) bad.push(`${f} ${q.id} MARKING-LINEEQ-01: short line answer "${q.accept[0]}" also takes the other letter (use mcq)`);
       if (!ownData(q)) bad.push(`${f} ${q.id} QA-CD-TABLE: "your table/graph" without its own data (prints alone without it)`);
@@ -162,7 +179,11 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
     [{ id: 'T', prompt: 'What is a virus made of?', options: [{ t: 'A nucleus, cytoplasm and cell membrane' }, { t: 'A cell wall and chloroplasts' }, { t: 'Genetic material inside a protein coat' }, { t: 'Many cells joined together' }] }]) === 'T'
   && !testCopy({ prompt: 'Which is the word equation for photosynthesis?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] },
     [{ id: 'T', prompt: 'A student summarises what happens inside a chloroplast in sunlight. Which summary is right?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] }])
+  && !!figStale({ prompt: 'Find the inverse of y = (x + 6)/2.', fig: { kind: 'machine', inp: 'x', ops: ['× 3', '− 5'], out: 'y' } }) && !figStale({ prompt: 'Find the inverse of y = (x + 6)/2.', fig: { kind: 'machine', inp: 'x', ops: ['+ 6', '÷ 2'], out: 'y' } })
+  && !!figStale({ prompt: 'A shop multiplies every price by 0.93. What percentage is taken off?', fig: { kind: 'bars', rows: [{ segs: [{ t: '93% = ?' }, { t: '−7%' }] }] } })
   && capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [5.5, 3], [1.5, 3]] }], caps: ['rhombus'] } }) && !capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [6.4, 3.2], [2.4, 3.2]] }], caps: ['rhombus'] } })
+  && numCopy({ prompt: '12 g of carbon reacts with 32 g of oxygen. Mass of carbon dioxide?' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }]) === 'T'
+  && !numCopy({ prompt: 'A sealed flask holds 6 g of carbon and 16 g of oxygen.' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }])
   && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
   && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
