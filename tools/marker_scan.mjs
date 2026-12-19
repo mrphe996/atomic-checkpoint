@@ -41,6 +41,7 @@ function alts(q) {   // [label, answer] pairs that must be accepted
     const a0 = String((q.accept || []).find(plain) || ''), pairs = [...a0.matchAll(/([a-z])\s*=\s*(-?[\d./]+)/gi)];
     if (pairs.length >= 2 && a0.replace(/([a-z])\s*=\s*(-?[\d./]+)|[,;&\s]|and/gi, '') === '') { out.push(['order', pairs.slice().reverse().map(m => `${m[1]} = ${m[2]}`).join(', ')]);
       if (pairs.length === 2 && pairs.map(m => m[1].toLowerCase()).join('') === 'xy') out.push(['point', `(${pairs[0][2]}, ${pairs[1][2]})`]); }
+    const pt = a0.match(/^\(\s*(-?[\d./]+)\s*,\s*(-?[\d./]+)\s*\)$/); if (pt && q.qn == null) out.push(['x = , y =', `x = ${pt[1]}, y = ${pt[2]}`]);   // a point answer typed as two unknowns
     const v = G.parseNum(a0); if (v != null && /^-?[\d./ ]+$/.test(a0.trim()) && !FORMW.test(q.prompt)) { const f = !Number.isInteger(v) && frac(v); if (f && f !== a0.replace(/\s/g, '')) out.push(['fraction', f]); if (/\//.test(a0) && Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9) out.push(['decimal', String(v)]); }
   }
   if (q.type === 'num' && typeof q.answer === 'number') {

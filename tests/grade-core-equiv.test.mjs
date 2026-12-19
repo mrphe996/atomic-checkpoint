@@ -112,3 +112,8 @@ test('bare-number answers accept a unit the question uses', () => {
   for (const a of ['60', '60 km/h', '60km/h']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
   assert.equal(G.grade(q, { v: '60 m/s' }).frac, 0.5);
 });
+test('a point answer also takes x = …, y = … (QA-B1-COORD)', () => {
+  const q = { type: 'short', prompt: 'Give the coordinates of the crossing point.', accept: ['(3, 9)'] };
+  for (const a of ['x = 3, y = 9', 'y=9, x=3', '(3, 9)']) assert.ok(ok(q, a), a);
+  for (const a of ['x = 9, y = 3', 'a = 3, b = 9', 'x = 3']) assert.ok(!ok(q, a), a);
+});

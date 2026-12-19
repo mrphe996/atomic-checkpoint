@@ -111,6 +111,7 @@
     if (q.qn != null) return false; const t = pairsOf(txt);
     return (q.accept || []).some(a => { a = String(a); if (a[0] === '/' && a.lastIndexOf('/') > 0) return false;
       const w = pairsOf(a); if (w && t && !w.pt) { const ks = Object.keys(w); return (t.pt ? ks.join('') === 'xy' : Object.keys(t).length === ks.length) && ks.every(k => t[k] != null && near(t[k], w[k], 1e-9)); }
+      if (w && w.pt && t && !t.pt) return Object.keys(t).sort().join('') === 'xy' && near(t.x, w.x, 1e-9) && near(t.y, w.y, 1e-9);   // a point "(3, 9)" also takes "x = 3, y = 9"
       if (FORMW.test(q.prompt) || !NUMONLY.test(a) || !NUMONLY.test(txt)) return false; const u = parseNum(a), v = parseNum(txt); return u != null && v != null && near(v, u, 1e-9); });
   }
   /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
