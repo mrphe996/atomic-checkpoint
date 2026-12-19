@@ -234,4 +234,10 @@ t('a steps answer of 11.8% for 0.118', () => {
   const q = { type: 'steps', answer: 0.118, tol: 0.001, pts: 2, methods: [] };
   assert.ok(G.grade(q, { w: [], v: '11.8%' }).ok); assert.ok(G.grade(q, { w: [], v: '0.118' }).ok); assert.ok(!G.grade(q, { w: [], v: '11.8' }).ok);
 });
+t('vulgar fraction characters are read', () => {
+  const q = { type: 'steps', answer: -0.5, tol: 0.001, pts: 2, methods: [] };
+  assert.ok(G.grade(q, { w: [], v: '−½' }).ok); assert.ok(!G.grade(q, { w: [], v: '½' }).ok);
+  const r = { type: 'steps', answer: 2.75, tol: 0.001, pts: 2, methods: [] };
+  assert.ok(G.grade(r, { w: [], v: '2¾' }).ok);
+});
 console.log(`${n} passed`);

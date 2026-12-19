@@ -22,7 +22,7 @@
     return n; };
   const parseNum = s => { if (s == null) return null;
     const wd = wordNum(s); if (wd >= 0) return wd;
-    let t = approx(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
+    let t = approx(String(s).replace(/(\d?)\s*([½⅓⅔¼¾⅛⅜⅝⅞])/g, (m, w, f) => (w ? w + ' ' : '') + ({'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'})[f])).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
     if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, '');   // 16,000 and 12,345.6 use commas for thousands; 1,25 stays a decimal comma
