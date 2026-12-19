@@ -81,7 +81,7 @@
     if (/\b(?:give|round|write|correct|answer)\b[^.?]*nearest (whole number|integer)/i.test(p)) return { dp: 0 }; return {};
   }
   // the form a number answer must be typed in: q.form, else the prompt ("as a fraction in its simplest form", "as a decimal")
-  const numForm = q => q.form || (/simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
+  const numForm = q => q.form || (/\bfraction or (?:a )?decimal|decimal or (?:a )?fraction/i.test(q.prompt) ? '' : /simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
   /* algebra form: top-level terms of a typed expression ("3x + 6" → 2, "3(x + 2)" → 1) */
   const signsOf = s => (s.match(/(?<=[a-z0-9).²³])[+-]/gi) || []).length;   // + and − between terms, at any depth
   const termsOf = s => { let d = 0, n = 1, prev = ''; for (const c of s) { if (c === '(') d++; else if (c === ')') d--; else if ((c === '+' || c === '-') && d === 0 && prev && !/[*/^(+\-]/.test(prev)) n++; prev = c; } return n; };

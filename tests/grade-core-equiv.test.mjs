@@ -142,3 +142,7 @@ test('a named line keeps its letter', () => {
   assert.ok(G.grade(q, 'x=4').ok); assert.ok(!G.grade(q, 'y = 4').ok); assert.ok(!G.grade(q, '4').ok);
   const r = { type: 'short', prompt: 'Solve 2x = 8.', accept: ['x = 4'] }; assert.ok(G.grade(r, '4').ok);
 });
+test('"as a fraction or a decimal" takes either', () => {
+  const q = { type: 'num', prompt: 'Give the probability as a fraction or a decimal.', answer: 0.25, unit: '×' };
+  for (const a of ['1/4', '0.25']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
+});
