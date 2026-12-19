@@ -217,7 +217,8 @@
         const vals = []; lines.forEach(l => l.replace(/(?<![\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, a, b) => a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(?<![\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); const x = f ? f({}) : NaN; if (isFinite(x)) vals.push(x); else if (!/[=<>≤≥]/.test(side)) (side.match(/-?\d+(?:\.\d+)?/g) || []).forEach(n => vals.push(Number(n))); }));   // "41 tonnes removed": a worded line still shows its value
         const has = x => vals.some(y => near(y, x, q.mtol != null ? q.mtol : q.tol));   // mtol: method values may need a tighter tolerance than the answer (MARKER-007)
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
-        const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;
+        const pct = v != null && Math.abs(q.answer) < 1 && /%\s*$/.test(String(r.v));   // "11.8%" for an answer of 0.118
+        const fin = v != null && (near(v, q.answer, q.tol) || (pct && near(v / 100, q.answer, q.tol))), whyOk = !q.why || r.why === q.why.ok;
         out.work = { method: bm, frac: best, lines: lines.length };
         if (fin) { out.ok = whyOk; out.frac = whyOk ? 1 : 0.75; if (!whyOk) out.fb.push('Your answer is right. Check the reason you chose.'); break; }
         out.frac = q.pts > 1 ? best * (q.pts - 1) / q.pts : Math.round(best * 50) / 100;   // a wrong answer keeps the method marks: all but the answer mark for a full method (M2 A0 of 3), less for part of it; practice items (no marks) keep half

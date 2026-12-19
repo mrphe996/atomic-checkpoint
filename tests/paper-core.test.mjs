@@ -230,4 +230,8 @@ t('a steps answer written as a sentence', () => {
   assert.ok(G.grade(q, { w: [], v: 'The atlas costs $15' }).ok); assert.ok(G.grade(q, { w: [], v: 'The answer is 15' }).ok);
   assert.ok(!G.grade(q, { w: [], v: 'The answer is 16' }).ok);
 });
+t('a steps answer of 11.8% for 0.118', () => {
+  const q = { type: 'steps', answer: 0.118, tol: 0.001, pts: 2, methods: [] };
+  assert.ok(G.grade(q, { w: [], v: '11.8%' }).ok); assert.ok(G.grade(q, { w: [], v: '0.118' }).ok); assert.ok(!G.grade(q, { w: [], v: '11.8' }).ok);
+});
 console.log(`${n} passed`);

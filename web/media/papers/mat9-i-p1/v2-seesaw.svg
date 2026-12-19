@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="250" viewBox="0 0 680 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="250" fill="#fff"/>
+<path d="M 340.0 126.0 L 306.0 200.0 L 374.0 200.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<line x1="40.0" y1="200.0" x2="640.0" y2="200.0" stroke="#222222" stroke-width="2"/>
+<rect x="65.0" y="114.0" width="550.0" height="12.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="224.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">pivot</text>
+<line x1="65.0" y1="76.0" x2="340.0" y2="76.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="65.0" y1="70.0" x2="65.0" y2="82.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="340.0" y1="70.0" x2="340.0" y2="82.0" stroke="#222222" stroke-width="1.4"/>
+<text x="202.5" y="68.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">2.5 m</text>
+<line x1="340.0" y1="76.0" x2="615.0" y2="76.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="340.0" y1="70.0" x2="340.0" y2="82.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="615.0" y1="70.0" x2="615.0" y2="82.0" stroke="#222222" stroke-width="1.4"/>
+<text x="477.5" y="68.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">2.5 m</text>
+<circle cx="120.0" cy="90.0" r="12.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<line x1="120.0" y1="102.0" x2="120.0" y2="114.0" stroke="#0149AF" stroke-width="3"/>
+<text x="120.0" y="156.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="700">Amara, 36 kg</text>
+<line x1="120.0" y1="134.0" x2="120.0" y2="142.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="340.0" y1="134.0" x2="340.0" y2="142.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="120.0" y1="138.0" x2="340.0" y2="138.0" stroke="#222222" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="260.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">2 m</text>
+<line x1="260.0" y1="164.0" x2="260.0" y2="144.0" stroke="#8A8A8A" stroke-width="1"/>
+<text x="666.0" y="238.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>
