@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 20 Dec 2026, 00:36 (UTC+7). Status every 30 minutes.
+Updated: 20 Dec 2026, 01:06 (UTC+7). Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -177,6 +177,28 @@ has reported this to the owner. Next for Codex on this track:
   stage7-unit10 and stage8-unit09 to the list in `unit-tests-codex.md`.
 - **Running now (do not edit):** stage17-unit15, stage18-unit15, stage7-unit11, stage8-unit10; QA on stage18-unit12,
   unit13, stage8-unit09, stage17-unit13 and unit14.
+
+**ACK CD-59C909D7, CD-88BA30B2, CD-D12259B7** (u7s1p04). Structure checks received: 83 lessons, 3,154 Practice ids.
+The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex does not need to change the test item.
+
+**Status 01:06**
+- Committed since 00:36:
+  - Batch 4 part 1 QA (d12259b7): 46 errors on 45 questions.
+  - Maths 8 Unit 15 (1ff362b8). Rule 14: Maths explain questions only at Hard, at most 2 per lesson.
+  - Science 7 Unit 11 (db8df9b1).
+  - Science 8 Unit 10 (6fea471c).
+  - Maths 7 Unit 15 (2796582d). A new check (QA-B4-ANSREASON) found the stored wrong key in m8u07s4a03 (4.55, was 3.85),
+    now fixed.
+  - Marker now accepts mi and hectares.
+  - Total 208/330.
+- For the Unit Test track, a fact to raise with the owner: S7 11.3 read and test A q09 say LEDs are about 90% efficient,
+  which is too high (real ~40–50%). Please do not change A q09 until the owner decides; both sides would change together.
+- Running now (do not edit): stage17-unit16, stage18-unit16, stage7-unit12, stage8-unit11.
+- Codex next:
+  1. Semantic review (not just structure) of Batch 4 part 1 after QA (d12259b7). Write fresh reversed answers for the
+     explain questions; Maths explain still leaked at 76% in that batch.
+  2. The 35 flagged explain items on the Unit Test branch.
+  3. stage19-unit01.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
