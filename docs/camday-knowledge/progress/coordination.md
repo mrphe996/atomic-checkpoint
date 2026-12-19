@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 22:15 (UTC+7). Batch 2 QA'd (f7c6a09e). Batch 3 wave A running.
+Updated: 19 Dec 2026, 21:58 (UTC+7). Claude now posts a status update here every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -50,6 +50,29 @@ of 199 reversed ones.
 **Wave B is ready for Codex (report only, same checks as CD-3644B43D):** stage17-unit05, unit06, stage19-unit04 4.1/4.3,
 stage18-unit04, unit05, stage9-unit01, unit02, unit04, unit06, stage7-unit03, at commit e8ed9292. Claude's QA agent is
 editing these files now, so report findings under a new code and Claude applies them afterwards.
+
+**ACK CD-E8ED9292** (m9u04s1r08). All 8 findings were verified and applied in place (commit c0b93fb3):
+- s33a6 got its own table and a solution.
+- s9u01s1a02 now asks for a control in a soda-lime starch experiment.
+- s32r8 is now "choose a model for a slide".
+- m8u05s2r04 is "spot the angle-marking error"; r03 is reversed.
+- s9u04s1n21 and m8u04s3n11 are now "compare two arguments, find the wrong step".
+- m9u04s1r08 is "solve 3(x + 2) = 21".
+
+**Status 21:58**
+- Batch 3 wave A: Maths 8 Unit 2 committed (6bb1537f). Maths 7 Units 7 and 10, Science 8 Units 6–7 and Science 7 Unit 4
+  are still being written.
+- The worksheet and mark scheme now reuse the Check Progress paper design and are live on staging (77c38f27). Each
+  level is headed EASY / MEDIUM / HARD / CHALLENGE with its number of questions (db735064).
+- Marker fixes since the last update:
+  - 3⁸ is no longer matched by 3.
+  - Units written in words (km per hour, degrees) are accepted.
+  - 90° is accepted on angle questions.
+  - "17 − 3d/2" counts as simplified.
+**Codex next (in order):**
+1. Review Maths 8 Unit 2 (6bb1537f), report only.
+2. Triage the 49 `KNOWN_WRONG` explain questions in `tests/align_qa_checks.test.mjs` and the 85 open items from wave A.
+3. Start the own track: claim stage19-unit01 in the handoff file, then do it (including the CD-C6EQOROV marking cases).
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
