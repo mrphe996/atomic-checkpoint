@@ -33,3 +33,38 @@ Hai lệnh kiểm tra hiện hành đều đạt nhưng chưa phát hiện các 
 - Hai Unit cũ có thay đổi đúng hai mã đã phân công, `m7u02s1a02` và `m8u11s3n06`. Không tính vào 18 bài trên.
 - Chưa có thay đổi trong JSON của 7 bài Khoa học 8 Unit 3–5 ở commit này. Chưa thể kết luận cả đợt đã xong.
 - Chỉ kiểm tra phạm vi và cấu trúc. Chưa thẩm định độ khó, trùng ý, hình, đáp án hay hành vi chấm điểm.
+
+## CD-3644B43D | Batch 2 A, đối chiếu học thuật theo yêu cầu mới
+
+Mốc staging `3644b43d86f70802af9a085672b9ba82c9165815`, gồm cả 7 bài Science 8 bổ sung tại `40ab6008c1447494adbb2002c0b273f40dec6b91`. Đủ 25 bài (12 Math, 13 Science), mỗi bài 10/15/10/3. Đã sàng lọc 950 câu Practice so với 450 câu A/B trong 9 Unit tương ứng, sau đó đọc các cặp nghi vấn, lựa chọn và yêu cầu tư duy. Chưa đọc chuyên sâu toàn bộ, chưa đối chiếu đề riêng, chạy bộ chấm hay xem bản in. Chỉ báo cáo để Claude xử lý sau khi so với phần QA đang sửa.
+
+### Cần xử lý trước khi phát hành
+
+- `s8u05s2n02` (Science 8, 5.2). Lời giải mô tả hai chất trong hỗn hợp bay hơi hoàn toàn lần lượt theo nhiệt độ sôi của chất tinh khiết. Đổi sang hỗn hợp loãng với nồng độ ban đầu xác định, hỏi so sánh thành phần phần cất đầu với hỗn hợp ban đầu. Sửa cả lựa chọn, lý do và phản hồi. Tránh ngụ ý thu ngay chất tinh khiết. Đối chiếu [Nichols, Separation Theory](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_%28Nichols%29/05%3A_Distillation/5.02%3A_Simple_Distillation/5.2B%3A_Separation_Theory).
+
+
+### Bốn cặp gần trùng nhiệm vụ và cách trả lời
+
+| Practice | Unit Test | Nhận xét và cách thay trong Practice |
+|---|---|---|
+| u1s2r1 | s7u01v3Aq19 | Cùng sắp thứ tự quy trình điều tra, chỉ tách/gộp hai bước. Cho một nhật ký thiếu một bước, yêu cầu chọn bước bị bỏ qua. |
+| u1s3r5 | s7u01v3Aq07 | Cùng chọn dụng cụ đo nước chính xác nhất, đổi thể tích và phương án nhiễu. Dùng thang chia để đọc thể tích. Giữ u1s3p23 vì phải phân biệt độ chia giữa hai dụng cụ. |
+| u5s2r4 | s7u05v3Aq24 | Cùng hỏi lý do sinh vật sản xuất đứng đầu chuỗi, phương án nhiễu về kích thước cũng trùng. Dùng lưới thức ăn để chọn mắt xích nhận năng lượng trực tiếp từ ánh sáng. Tránh khẳng định tuyệt đối về mọi chuỗi thức ăn. |
+| s8u03s2r08 | s8u03v3Bq23 | Cùng hỏi tích lũy chất độc ở đỉnh chuỗi, trùng cả phương án nhiễu về uống nước. Cho bảng đo ở ba bậc dinh dưỡng và yêu cầu ghép mẫu với bậc dựa trên dữ liệu. |
+
+Hai cặp Toán chỉ trùng dạng kỹ năng nền ở mức E, không tính là lộ đề. Với `m7u03s2r04` / `m7u03v3Aq02`, có thể hỏi chọn chữ số quyết định việc làm tròn. Với `m8u01s1r02` / `m8u01v3Aq10`, cho cây thừa số dở dang và hỏi nhánh nào chưa phân tích xong.
+
+### Sáu câu có mức gắn cao hơn thao tác thực tế
+
+Mức trong ngoặc là đánh giá câu hiện tại. Đề xuất viết lại tại vị trí cũ để giữ cơ cấu và lịch sử.
+
+| ID | Mức | Lý do và đề xuất |
+|---|---|---|
+| m7u04s2a03 | H → M | Thực hiện tuần tự phép trừ số có dấu. Cho hai cách bỏ ngoặc, yêu cầu chỉ bước sai đầu tiên và tạo phản ví dụ. |
+| m7u04s3n12 | H → M | Có thể thử các cặp từ bốn số. Thay bằng tìm chữ số bị che trong cặp số thập phân và chứng minh nghiệm duy nhất. |
+| m7u04s5n12 | H → M | Đảo một phép nhân. Cho hai phương án chia gói, thêm giới hạn và yêu cầu kiểm tra phương án khả thi. |
+| m7u04s5n18 | C → H | Chỉ tính tích bằng ghép cặp. Cho phép phân nhóm theo nhiều cách, yêu cầu tìm số phép nhân ít nhất theo luật nêu rõ và bảo vệ kết quả. |
+| m8u01s2a01 | H → M | Áp dụng chẵn lẻ với hai số mũ liên tiếp. Đổi sang xét nhận định với mọi cặp số mũ, yêu cầu nêu điều kiện và phản ví dụ. |
+| s8u05s3n03 | M → E | Nhận diện trực tiếp một thay đổi nồng độ. Cho hai cốc thay đổi cả lượng chất tan và thể tích, yêu cầu so sánh rồi giải thích. |
+
+Tổng cộng 11 câu ưu tiên riêng biệt và 2 gợi ý tùy chọn. Khi sửa cần giữ nguyên ID, không thay Unit Test, kiểm tra lại lựa chọn, hướng dẫn chấm, Practice và Worksheet. Không có thay đổi nội dung trong báo cáo này.
