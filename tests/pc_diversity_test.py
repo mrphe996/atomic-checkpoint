@@ -3,7 +3,7 @@ import json, os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'tools')); import pc_diversity as D
 def paper(pid, qs):
     return {'id': pid, 'items': [{'qn': i + 1, 'part': 'a', 'prompt': t, 'id': f'{pid}-q{i+1}a'} for i, t in enumerate(qs)]}
-def meta(fams): return {'questions': [{'qn': i + 1, 'family': f, 'thinkingSkill': 'S', 'questionFormat': 'F', 'solutionStrategy': f + ' steps', 'structuralFingerprint': f + '|x'} for i, f in enumerate(fams)]}
+def meta(fams): return {'questions': [{'qn': i + 1, 'family': f.rstrip('!'), **({'repeatOk': 'new angle'} if f.endswith('!') else {}), 'thinkingSkill': 'S', 'questionFormat': 'F', 'solutionStrategy': f + ' steps', 'structuralFingerprint': f + '|x'} for i, f in enumerate(fams)]}
 def run(papers):
     with tempfile.TemporaryDirectory() as d:
         D.DEMO, D.META, D.MEDIA = d, os.path.join(d, 'm'), d; os.makedirs(D.META)
@@ -21,4 +21,6 @@ rc, r = run({'zz8-a': ([C], ['P1']), 'zz8-b': ([C.replace('Daniel', 'Amira')], [
 assert rc == 1 and 'context' in r, r
 rc, r = run({'zz8-a': ([A], ['P1']), 'zz8-b': ([B], ['P1']), 'zz8-c': ([C], ['P1'])})
 assert rc == 1 and 'family P1 used in 3 papers' in r, r
-print('pc_diversity: 4/4 cases ok')
+rc, r = run({'zz8-a': ([A], ['P1']), 'zz8-b': ([B], ['P1']), 'zz8-c': ([C], ['P1!'])})
+assert 'family P1 used in' not in r, r   # a third use marked repeatOk is reported, not failed
+print('pc_diversity: 5/5 cases ok')

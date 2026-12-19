@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="360" fill="#fff"/>
+<path d="M 90.0 150.0 L 240.0 150.0 L 450.0 55.0 L 300.0 55.0 Z" fill="#EEF3FB" stroke="#222222" stroke-width="2"/>
+<path d="M 240.0 150.0 L 240.0 225.0 L 450.0 130.0 L 450.0 55.0 Z" fill="#E3EAF6" stroke="#222222" stroke-width="2"/>
+<path d="M 240.0 225.0 L 390.0 225.0 L 600.0 130.0 L 450.0 130.0 Z" fill="#EEF3FB" stroke="#222222" stroke-width="2"/>
+<path d="M 390.0 225.0 L 390.0 300.0 L 600.0 205.0 L 600.0 130.0 Z" fill="#E3EAF6" stroke="#222222" stroke-width="2"/>
+<path d="M 90.0 300.0 L 390.0 300.0 L 390.0 225.0 L 240.0 225.0 L 240.0 150.0 L 90.0 150.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="240.0" y="326.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">60 cm</text>
+<text x="78.0" y="231.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">30 cm</text>
+<text x="382.0" y="268.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="16" font-weight="600">15 cm</text>
+<text x="165.0" y="140.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="600">30 cm</text>
+<text x="511.0" y="274.5" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">80 cm</text>
+<text x="620.0" y="346.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

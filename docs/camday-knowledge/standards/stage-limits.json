@@ -1,5 +1,5 @@
 {
- "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026; \"6\" added 19 Dec 2026 from objectives-sci6.md (Stage 7+ words). Maths: stage limits are enforced by the families in the blueprint (offStage); \"mat.9\" (added 19 Dec 2026) lists IGCSE words for Stage 9. \"sci.9\" (added 19 Dec 2026) lists IGCSE words beyond the 0893 Stage 9 framework (objectives-sci9.md). Both are used by tools/pc_lint.mjs and plan/{mat,sci}9-check.py. mat.9 two-variable inequality line added 19 Dec 2026 (mat9-f-p2 Q17, family A-S39 now offStage).",
+ "_note": "Words that usually mean content from a LATER stage. pc_lint prints them as STAGE warnings; QA decides. Built from content/private/pc2/plan/objectives-sci7/8/9.md on 18 Dec 2026; \"6\" added 19 Dec 2026 from objectives-sci6.md (Stage 7+ words). Maths: stage limits are enforced by the families in the blueprint (offStage); \"mat.9\" (added 19 Dec 2026) lists IGCSE words for Stage 9. \"sci.9\" (added 19 Dec 2026) lists IGCSE words beyond the 0893 Stage 9 framework (objectives-sci9.md). Both are used by tools/pc_lint.mjs and plan/{mat,sci}9-check.py. mat.9 two-variable inequality line added 19 Dec 2026 (mat9-f-p2 Q17, family A-S39 now offStage). mat.9 without-replacement line added 19 Dec 2026 (dependent events in mat9-g-p1 Q8 and mat9-i-p2 Q11; ACADEMIC-MAT9FG-01 in experience/mistakes.jsonl).",
  "sci": {
   "7": [
    [
@@ -183,6 +183,10 @@
    [
     "\\b(shade[sd]? (in )?the region|regions? (that|which|where) (satisf|obey)|region (on|of) (a|the) (graph|grid)|inequalit\\w* in (two|2) variables|[xy] ?[<>≤≥] ?-?\\d*\\.?\\d* ?[xy]\\b|[xy] ?\\+ ?[xy] ?[<>≤≥])",
     "inequalities in two variables / regions on a graph are IGCSE (Stage 9 9Ae.09 is one variable on a number line)"
+   ],
+   [
+    "\\b(without (replac\\w*|putting (it|them) back)|not (put|placed|returned|replaced) back|(is|are|was|were) not replaced|(eats|ate|keeps|kept) (it|the (first |second )?(sweet|card|ball|counter|bead|marble|chocolate)s?)\\b|before the second is (taken|drawn|picked))",
+    "without replacement (dependent events, the second probability changes) is IGCSE: Stage 9 9Sp.02 multiplies independent events only"
    ]
   ]
  }

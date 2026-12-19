@@ -89,7 +89,7 @@ def main(prefix, md=None):
     for pid in ids:
         for q in P[pid]['Q']:
             f = q['meta'].get('family')
-            if f: fam.setdefault(f, set()).add(pid)
+            if f and not q['meta'].get('repeatOk'): fam.setdefault(f, set()).add(pid)   # a use marked repeatOk (new angle, reason given) is reported, not counted
     over = {f: sorted(s) for f, s in fam.items() if len(s) > 2}
     for f, s in over.items(): fails.append(f'family {f} used in {len(s)} papers: {", ".join(s)}')
     allowed = []

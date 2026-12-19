@@ -34,6 +34,13 @@ assert.equal(patternBugs('/(?<![\\d.])40\\s*(π|pi\\b)/i', '').filter(b => b.inc
   const hit = t => lim.some(([re]) => new RegExp(re, 'i').test(t));
   assert.ok(hit('Write the two inequalities: y < x + 1 and x + y > 7')); assert.ok(hit('Shade the region where both are true'));
   assert.ok(!hit('Solve 10 − 3x > −2 and show it on a number line')); assert.ok(!hit('The stream is y = x + 1 and the path is x + y = 7')); }
+// taking without replacement (dependent events) is IGCSE, not Stage 9 9Sp.02 (mat9-g-p1 Q8 / mat9-i-p2 Q11, 19 Dec, ACADEMIC-MAT9FG-01)
+{ const { readFileSync } = await import('node:fs'); const lim = JSON.parse(readFileSync(new URL('../docs/camday-knowledge/standards/stage-limits.json', import.meta.url))).mat['9'];
+  const hit = t => lim.some(([re]) => new RegExp(re, 'i').test(t));
+  assert.ok(hit('Two cards are taken at random. The first card is not put back before the second is taken.'));
+  assert.ok(hit('Kim takes a sweet at random and eats it. Then she takes a second sweet.')); assert.ok(hit('Two beads are drawn without replacement.'));
+  assert.ok(!hit('Kim takes a sweet, writes down its flavour and puts it back in the bag.')); assert.ok(!hit('A player takes a counter, looks at it and puts it back.'));
+  assert.ok(!hit('The first token is put back, so the same letter can come up twice.')); }
 // a [^.]{n} span next to a decimal anchor breaks on another decimal in the answer: "add to 0.42 A but A1 reads 0.36" (sci9-g-p1 3a, MARKING-011)
 assert.equal(patternBugs('(add|sum)[^.]{0,80}(a1|0?\\.36)', 'They add up to the main current.').filter(b => b.includes('next to a decimal')).length, 1);
 assert.equal(patternBugs('(add|sum)(?:[^.]|\\.\\d){0,80}(a1|0?\\.36)', 'They add up to the main current.').filter(b => b.includes('next to a decimal')).length, 0);
