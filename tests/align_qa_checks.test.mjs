@@ -94,7 +94,7 @@ WRONG3['stage18-unit12'] = ['12.1', '12.2', '12.3']; WRONG3['stage18-unit13'] = 
 WRONG3['stage18-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths B unit 14 (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit15'] = ['15.1', '15.2', '15.3', '15.4'];   // Batch 4, Maths B unit 15 (a lesson is added when its rewrite is done)
 WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
-WRONG3['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
+WRONG3['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4', '10.5'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit15'] = ['15.1', '15.2', '15.3', '15.4'];   // Batch 4, Maths A unit 15 (a lesson is added when its rewrite is done)

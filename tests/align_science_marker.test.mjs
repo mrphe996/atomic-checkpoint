@@ -27,7 +27,7 @@ ALIGNED['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Sc
 ALIGNED['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B: add each lesson as it is aligned
 Object.assign(ALIGNED, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A: add each lesson as it is aligned
 ALIGNED['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A: add each lesson as it is aligned
-ALIGNED['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science A, Unit 10: add each lesson as it is aligned
+ALIGNED['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4', '10.5'];   // Batch 4, Science A, Unit 10: add each lesson as it is aligned
 ALIGNED['stage7-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science B: add each lesson as it is aligned
 ALIGNED['stage7-unit11'] = ['11.1', '11.2', '11.3', '11.4'];   // Batch 4, Science B, Unit 11: add each lesson as it is aligned
 // stage-limits words are "usually later stage"; these lessons teach the word in-stage (alveoli surface area: 8Bs gas exchange, CP sci8-a-p1-q9b)
