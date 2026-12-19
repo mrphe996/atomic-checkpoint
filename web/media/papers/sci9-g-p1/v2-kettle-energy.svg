@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <rect width="720" height="370" fill="#fff"/>
-<line x1="110.0" y1="330.0" x2="520.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="330.0" x2="520.0" y2="330.0" stroke="#9A9A9A" stroke-width="1"/>
 <text x="102.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
-<line x1="110.0" y1="303.0" x2="520.0" y2="303.0" stroke="#F1F1F1" stroke-width="1"/>
-<line x1="110.0" y1="276.0" x2="520.0" y2="276.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="303.0" x2="520.0" y2="303.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="276.0" x2="520.0" y2="276.0" stroke="#9A9A9A" stroke-width="1"/>
 <text x="102.0" y="281.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
-<line x1="110.0" y1="249.0" x2="520.0" y2="249.0" stroke="#F1F1F1" stroke-width="1"/>
-<line x1="110.0" y1="222.0" x2="520.0" y2="222.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="249.0" x2="520.0" y2="249.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="222.0" x2="520.0" y2="222.0" stroke="#9A9A9A" stroke-width="1"/>
 <text x="102.0" y="227.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">200</text>
-<line x1="110.0" y1="195.0" x2="520.0" y2="195.0" stroke="#F1F1F1" stroke-width="1"/>
-<line x1="110.0" y1="168.0" x2="520.0" y2="168.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="195.0" x2="520.0" y2="195.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="168.0" x2="520.0" y2="168.0" stroke="#9A9A9A" stroke-width="1"/>
 <text x="102.0" y="173.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">300</text>
-<line x1="110.0" y1="141.0" x2="520.0" y2="141.0" stroke="#F1F1F1" stroke-width="1"/>
-<line x1="110.0" y1="114.0" x2="520.0" y2="114.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="141.0" x2="520.0" y2="141.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="114.0" x2="520.0" y2="114.0" stroke="#9A9A9A" stroke-width="1"/>
 <text x="102.0" y="119.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">400</text>
-<line x1="110.0" y1="87.0" x2="520.0" y2="87.0" stroke="#F1F1F1" stroke-width="1"/>
-<line x1="110.0" y1="60.0" x2="520.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="87.0" x2="520.0" y2="87.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="60.0" x2="520.0" y2="60.0" stroke="#9A9A9A" stroke-width="1"/>
 <text x="102.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">500</text>
 <rect x="175.0" y="135.6" width="90.0" height="194.4" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
 <rect x="175.0" y="87.0" width="90.0" height="48.6" rx="0" fill="#FBD3BC" stroke="#F08A4B" stroke-width="1.5"/>
