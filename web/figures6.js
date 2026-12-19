@@ -621,10 +621,10 @@
   F.sciGoldFoil = () => {
     let s = T(240, 24, 'Firing alpha particles at thin gold foil', { size: 14, bold: true });
     s += `<rect x="20" y="140" width="56" height="40" rx="6" fill="#B0BEC5" stroke="${INK}"/>` + T(48, 200, 'source', { size: 11 }) + `<rect x="232" y="70" width="8" height="180" fill="${GOLD}" stroke="#B8860B"/>` + T(236, 266, 'gold foil', { size: 11, bold: true });
-    s += `<path d="M380 40 A190 190 0 0 1 380 280" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="6 4"/>` + T(420, 160, 'screen', { size: 11, fill: GREY });
+    s += `<path d="M380 40 A190 190 0 0 1 380 280" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="6 4"/>` + T(452, 160, 'screen', { size: 11, fill: GREY });
     [130, 145, 160, 175, 190].forEach((y, i) => { s += `<line x1="76" y1="${y}" x2="380" y2="${y}" stroke="${BLUE}" stroke-width="2" class="sa a-flow" style="animation-delay:${i * 0.2}s"/>`; });
     s += `<path d="M76 152 L236 152 L370 80" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M76 168 L236 168 L360 250" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M76 158 L234 158 L110 120" fill="none" stroke="${RED}" stroke-width="2.4"/>`;
-    s += T(240, 290, 'blue: most go straight through · orange: a few are deflected', { size: 11, fill: INK }) + T(240, 306, 'red: a very few bounce back', { size: 11, fill: RED });
+    s += T(240, 282, 'blue: most go straight through', { size: 11, fill: INK }) + T(240, 297, 'orange: a few are deflected', { size: 11, fill: INK }) + T(240, 312, 'red: a very few bounce back', { size: 11, fill: RED });   // short lines: one long caption ran off the canvas when printed at 9 pt
     return { svg: W(s), a: {} };
   };
 

@@ -204,6 +204,12 @@ window.CamDocs = (function () {
       ts.forEach(t => { const e = eff(t); if (e < PX9 - 0.05) t.style.setProperty('font-size', parseFloat(getComputedStyle(t).fontSize) * PX9 / e + 'px', 'important'); });
       // larger labels can now touch their neighbours (line-end labels, legends): move the lower one down (or the upper one up) until they clear
       const R = t => t.getBoundingClientRect(), hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      // a label that now runs past the canvas sideways: the picture leaves the side column (more width), then the canvas widens to hold it
+      const off = () => { const b = svg.getBoundingClientRect(); return ts.some(t => { const r = R(t); return r.left < b.left - 0.5 || r.right > b.right + 0.5; }); };
+      if (off() && box.classList.contains('side')) { box.classList.remove('side'); box.style.width = Math.min(avail, 100 * MM, w * PX9 / small) + 'px'; }
+      if (off()) { const b = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, k = vb && vb.width ? b.width / vb.width : 1,
+        l = Math.max(0, b.left - Math.min(...ts.map(t => R(t).left))) / k + 2, r = Math.max(0, Math.max(...ts.map(t => R(t).right)) - b.right) / k + 2;
+        if (vb && vb.width) svg.setAttribute('viewBox', `${vb.x - l} ${vb.y} ${vb.width + l + r} ${vb.height}`); }
       // always downward: pushing a label up lands it on the one above (sciTare 'tare' / 'only its mass'); past the bottom, the canvas grows instead
       ts.sort((a, b) => R(a).top - R(b).top).forEach((t, i) => ts.slice(0, i).forEach(u => { const a = R(u), r = R(t); if (!hit(a, r)) return;
         const k = Math.hypot(t.getScreenCTM().a, t.getScreenCTM().b) || 1, dy = (a.bottom - r.top + 1.5) / k;
