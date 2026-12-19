@@ -22,10 +22,13 @@ for (const w of ['photosynthesis', 'chromosomes', 'crystallisation']) if (!LIM['
 const ALIGNED = { 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage8-unit02': ['2.1', '2.2', '2.3'], 'stage8-unit03': ['3.1', '3.2'], 'stage8-unit04': ['4.1', '4.2'], 'stage8-unit05': ['5.1', '5.2', '5.3'],'stage7-unit02': ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'], 'stage9-unit08': ['8.1', '8.2', '8.3'], 'stage7-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage7-unit05': ['5.1', '5.2'], 'stage7-unit03': ['3.1', '3.2', '3.3', '3.4'], 'stage9-unit01': ['1.1', '1.2'], 'stage9-unit02': ['2.1'], 'stage9-unit04': ['4.1', '4.2'], 'stage9-unit06': ['6.1', '6.2'] };   // fixed lessons; add each lesson as it is aligned
 ALIGNED['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 wave A, Science B: add each lesson as it is aligned
 ALIGNED['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B: add each lesson as it is aligned
+ALIGNED['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B: add each lesson as it is aligned
+ALIGNED['stage7-unit08'] = ['8.1', '8.2'];   // Batch 3 wave C, Science A: add each lesson as it is aligned
 Object.assign(ALIGNED, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A: add each lesson as it is aligned
 // stage-limits words are "usually later stage"; these lessons teach the word in-stage (alveoli surface area: 8Bs gas exchange, CP sci8-a-p1-q9b)
 const IN_STAGE = { 'stage8-unit02 2.2': ['surface area'], 'stage8-unit02 2.3': ['surface area'], 'stage7-unit01 1.1': ['dna'], 'stage7-unit03 3.1': ['diaphragm'], 'stage7-unit03 3.3': ['surface area'] };   // 2.3: red blood cell shape; S7 1.1: Franklin's DNA picture is a history-of-science example (7SIC.01), not the DNA topic; S7 3.1: the microscope's diaphragm (light control), not the breathing muscle; S7 3.3: root hair cells' large surface (7Bs.03 specialised cells)
 IN_STAGE['stage7-unit06 6.5'] = ['conservation of mass'];   // S7 6.5 (Science B): the unit's own objective O6 and unit test A q15/q16, B q18/q19 ask it; word equations moved to an ext block
+IN_STAGE['stage7-unit07 7.1'] = ['density'];   // S7 7.1 (Science B): objective O1 names density and unit test A q09/q11/q12, B q03 ask it (owner to confirm)
 IN_STAGE['stage7-unit04 4.3'] = ['dna'];   // S7 4.3 (Science B): DNA evidence named as how classification developed (7SIC.01; unit test B q23 asks it), not the DNA topic
 const shown = o => JSON.stringify(o, (k, v) => ['kw', 'accept', 'model', 'src', 'note', 'fig'].includes(k) || (k === 'options' && Array.isArray(v)) ? (k === 'options' ? v.filter(x => x.ok).map(x => x.t) : undefined) : v).replace(/also accept[^".;)]*/gi, '');
 for (const [u, sids] of Object.entries(ALIGNED)) for (const s of unit(u).sections) if (sids.includes(s.id)) {
@@ -40,6 +43,8 @@ for (const [u, sids] of Object.entries(ALIGNED)) for (const s of unit(u).section
 const KW_WRONG = { 'stage7-unit03': ['3.1', '3.2', '3.3', '3.4'], 'stage9-unit01': ['1.1', '1.2'], 'stage9-unit02': ['2.1'], 'stage9-unit04': ['4.1', '4.2'], 'stage9-unit06': ['6.1', '6.2'] };   // add each lesson as it is aligned
 KW_WRONG['stage7-unit04'] = ALIGNED['stage7-unit04'];   // Batch 3 wave A, Science B (ALIGNED line above)
 KW_WRONG['stage7-unit06'] = ALIGNED['stage7-unit06'];   // Batch 3 wave B, Science B (ALIGNED line above)
+KW_WRONG['stage7-unit07'] = ALIGNED['stage7-unit07'];   // Batch 3 wave C, Science B (ALIGNED line above)
+KW_WRONG['stage7-unit08'] = ALIGNED['stage7-unit08'];   // Batch 3 wave C, Science A (ALIGNED line above)
 Object.assign(KW_WRONG, { 'stage8-unit06': ALIGNED['stage8-unit06'], 'stage8-unit07': ALIGNED['stage8-unit07'], 'stage8-unit08': ALIGNED['stage8-unit08'] });   // Batch 3 wave A, Science A (ALIGNED line above)
 const STOP = new Set('that this with from have they them their there which will would into than then also when what were been does each some your about these those such'.split(' '));
 const cw = s => new Set((String(s).toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !STOP.has(w)));
