@@ -1,0 +1,125 @@
+# Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
+
+Updated: 19 Dec 2026, 18:55 (UTC+7), after Batch 1 and at the start of Batch 2 wave A. Branch: `staging`.
+Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
+
+Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
+research of new question families, and the units assigned to it below.
+
+## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
+
+| Course | File | Lessons |
+|---|---|---|
+| Maths 7 | stage17-unit01 | 1.1–1.6 |
+| Maths 7 | stage17-unit02 | 2.1–2.6 (pilot) |
+| Maths 7 | stage17-unit03 | 3.1 |
+| Maths 8 | stage18-unit11 | 11.1–11.4 (11.3 pilot) |
+| Maths 9 | stage19-unit04 | 4.2 (pilot) |
+| Science 7 | stage7-unit02 | 2.1–2.6 (2.2 pilot) |
+| Science 8 | stage8-unit01 | 1.1–1.3 (pilot) |
+| Science 8 | stage8-unit02 | 2.1–2.3 |
+| Science 9 | stage9-unit08 | 8.1–8.3 (8.3 pilot) |
+
+Check a lesson with `python3 tools/align_inventory.py <unit file>`: 10/15/10/3 and 0 number-only repeats.
+
+## 2. In progress now (Batch 2 wave A, Claude agents): do not edit these files
+
+| Agent | Files | Lessons |
+|---|---|---|
+| Maths A | stage17-unit03 (3.2), stage17-unit04; one fix in stage17-unit02 (m7u02s1a02 figure) | 6 |
+| Maths B | stage18-unit01, stage18-unit03; one fix in stage18-unit11 (m8u11s3n06) | 6 |
+| Science A | stage8-unit03, stage8-unit04, stage8-unit05 | 7 |
+| Science B | stage7-unit01, stage7-unit05 | 6 |
+
+Then Claude's QA agent reviews wave A.
+
+## 3. Next two batches
+
+- **Batch 2 wave B (Claude, 25 lessons):** stage17-unit05, stage17-unit06, stage19-unit04 (4.1, 4.3), stage18-unit04,
+  stage18-unit05, stage9-unit01, stage9-unit02, stage9-unit04, stage9-unit06, stage7-unit03.
+- **Batch 3 (80 lessons), proposed split:**
+  - Claude: stage17-unit07…unit12, stage18-unit02, unit06…unit10, stage7-unit04, unit06…unit09,
+    stage8-unit06…unit10.
+  - **Codex:** all of Maths Stage 9 except unit04 (stage19-unit01…unit03, unit05…unit15), see section 5.
+
+## 4. Edited but not committed (at the time of writing)
+
+- `web/content/stage18-unit11.json`: Maths B agent, in progress.
+- Wave A agents are writing the files in section 2. Claude commits each wave once it has passed its checks.
+
+## 5. Work Codex can own completely
+
+1. **Independent QA of each Claude wave**, after Claude commits it. Method:
+   - Read 100% of questions with origin CREATE NEW / IMPROVE / REPLACE.
+   - Sample 10% of kept questions per lesson and level.
+   - Recompute every answer, and try typed variants against `shared/grade-core.js`.
+   - Check the figure does not give the answer, and nothing is copied or number-swapped from `tests.A/B`.
+   - Report errors **and** affected questions separately.
+   - Codex may fix content errors in a QA'd unit file only after Claude has committed that wave. Say so here first.
+2. **Maths Stage 9 rollout** (stage19-* except unit04), using the same rules. The rules are in
+   `docs/camday-knowledge/standards/practice-levels.md` (levels, fields, the marking fields form/accept/dp/sf/ft/syn/pts/rubric).
+   Pilot lesson stage19-unit04 4.2 is the quality example.
+   Required checks before committing:
+   - `node tools/marker_scan.mjs <unit>`: 0 own-answer failures.
+   - `node tests/align_maths_marker.test.mjs`
+   - `node tests/practice-levels.test.mjs`
+   - `node tests/align_qa_checks.test.mjs`
+   - `node tests/align_coord_figs.test.mjs`
+3. **Research**: new question families for Hard and Challenge, Stage-limit checks against the Cambridge framework
+   (open items in section 7). Write findings to `docs/camday-knowledge/research/`.
+
+## 6. Private data that only exists on Claude's machine (git-ignored, Codex cannot see it)
+
+- `content/private/pc2/`: the 120 Check Progress papers with answer keys. `tests/pc-grade-snapshot.test.mjs` and the
+  e2e Check Progress tests skip or fail without it.
+- `content/private/align/`: batch rules, agent logs, QA logs and marker cases.
+  - The rules Codex needs are summarised in this file and in `standards/practice-levels.md`.
+  - Marker cases are inside the align tests' fixtures where public.
+- Unit-test answer keys (`server/private/`, `supabase/functions/api/units.js`) are **not on this machine either**.
+  For that reason the `api` edge function cannot be rebuilt here. `tests/api.test.mjs` fails on a clean checkout.
+- `content/src/`, `web/content/demo/` and `web/progress-check/` are ignored too.
+- Unit JSON files in `web/content/` do contain `tests.A/B` **without keys**. Never add keys to any tracked file.
+
+## 7. Open issues
+
+Academic (waiting for the owner unless noted):
+- Maths 7 2.2: the lesson substitutes negative numbers, but the objective says positive integers.
+- Maths 7 Unit 1 unit test Aq07/Aq08: negative × negative, above 7Ni.02 (the test is not edited).
+- Science 9 8.2: unit-test questions Bq07/Bq22 still test activation energy.
+- Out-of-stage terms not yet handled:
+  - Science 9: 1.1 phloem / limiting factor, 2.1 nephrons, 5.4 electrodes, 14.2 isotopes.
+  - Science 7: 12.1 protons/neutrons, 11.1 nucleus, 14.4 galaxies.
+  - Whole topics to check against the framework: Science 7 density, word equations / conservation of mass; Science 8
+    displacement reactions.
+- 22 Science "plot the points" questions outside Batch 1 have no data in the prompt. They are listed in the Science A
+  log, and `tests/align_science_marker.test.mjs` flags them in aligned lessons.
+- Several Maths 7 lessons fail the old `validate()` rule asking for a diagram/data or a written question in Core.
+  Changing it would change completion, so it is left as is.
+- Lesson Notes text is only 1–14% shorter. Cutting lesson text needs the owner's approval.
+
+Technical:
+- **"Ω" typed alone scores 0.** In `grade-core` the text normaliser drops it before the accept patterns run. The fix is
+  one line, but it changes Check Progress sci9-a-p1 q14b, so it waits for the owner.
+- The `api` edge function still has the old grade-core (see section 6). Unit tests on staging mark with the old rules.
+- New documents (`web/docs.js`, `CamDocs.LIVE = false`) wait for the owner's approval of the 18 sample PDFs. Preview
+  them with `?docs=2`.
+- Undecided: Learning Materials download area vs the print-only, watermarked worksheet.
+- `tests/e2e_progress.py` is built on a paper that no longer exists. It has failed since before the rollout.
+- The rollback switch for the shared exam room is `EUT_PAPER_ROOM` in `web/app.js`.
+
+## 8. Shared files Codex should not edit (Claude owns them; propose changes here instead)
+
+- **Marking:** `shared/grade-core.js`, `web/shared/grade-core.js`, `shared/paper-core.js` (+ web copy).
+  `tests/fixtures/pc-grade-snapshot.json` can only be regenerated with the private papers.
+- **Levels and progress:** `shared/practice-levels.js`, `shared/exam-tools.js` (+ web copies).
+- **App and documents:** `web/app.js`, `web/core.js`, `web/admin.js`, `web/docs.js`, `web/figures*.js`, `web/styles*.css`.
+  Edit CSS only through `web/styles.css`, then run `node tools/build-theme.mjs`.
+- **Tools:** `tools/build-content.mjs`, `tools/marker_scan.mjs`, `tools/build_docs.py`, `tools/check_docs.py`,
+  `tools/align_inventory.py`.
+- **Generated files** (rebuild, do not hand-edit): `web/library/qfigs/*` (`python3 tools/build_qfigs.py <course>`),
+  `web/content/stage*.json` indexes, `web/content/stats.json`.
+- **Logs and status:**
+  - `docs/camday-knowledge/experience/mistakes.jsonl`: Codex may **append** lines with unique ids.
+  - `docs/camday-knowledge/progress/project-status.json`: Claude only.
+- **Never edit (owner rule):** videos, Science experiments, Check Progress papers, learner data, Supabase functions
+  (no deletes, no production deploys).
