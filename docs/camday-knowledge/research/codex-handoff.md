@@ -68,3 +68,16 @@ Mức trong ngoặc là đánh giá câu hiện tại. Đề xuất viết lại
 | s8u05s3n03 | M → E | Nhận diện trực tiếp một thay đổi nồng độ. Cho hai cốc thay đổi cả lượng chất tan và thể tích, yêu cầu so sánh rồi giải thích. |
 
 Tổng cộng 11 câu ưu tiên riêng biệt và 2 gợi ý tùy chọn. Khi sửa cần giữ nguyên ID, không thay Unit Test, kiểm tra lại lựa chọn, hướng dẫn chấm, Practice và Worksheet. Không có thay đổi nội dung trong báo cáo này.
+
+## CD-E8ED9292 | Batch 2 B, kiểm tra sơ bộ
+
+Đợt B chốt tại `e8ed9292724df5a8a913638407609a6b860138d7`. Đã đối chiếu với `93b61a1946d3d49ca59cd79282ee0b0ead2359df` và xác minh 10 file Unit tương ứng không đổi ở `9f7291e118d1681adb4c773eb65956a275fb2612`.
+
+- Math 7 U05–06, Math 8 U04–05, Math 9 bài 4.1 và 4.3, Science 7 U03, Science 9 U01, U02, U04, U06. Đúng 14 bài Math và 11 bài Science. Bài 4.2 Math 9 không đổi, không tính lại.
+- 25/25 bài đạt 10/15/10/3. Có 950 mã câu Practice riêng biệt và đủ lời dẫn. Trường video của các bài không đổi. So với mốc đầu, phần A/B chỉ khác nhãn cột dữ liệu ở 4 câu Science 9 U04.
+- Science 7 `s33a6` thiếu trường `reason`. Có phản hồi theo lựa chọn, nhưng câu nhắc tới bảng mà bản thân câu chỉ kèm hình. Cần kiểm tra khi in riêng mức H, bổ sung lời giải độc lập và kèm bảng nếu cần.
+- Có nguy cơ tiết lộ trực tiếp nội dung kiểm tra ở `s9u01s1a02` so với `s9u01v3Bq25`. Cùng cấu hình hình lá, lời dẫn Practice nêu trước kết quả mà đề hỏi. Gợi ý chuyển trọng tâm sang chọn đối chứng trong một thí nghiệm khác.
+- Cặp gần trùng `s32r8` / `s7u03v3Bq19` cùng hình và cùng nhận xét về hạn chế mô hình. Có thể thay Practice bằng việc chọn mô hình phù hợp cho một mục tiêu quan sát. Hai cặp E `m8u05s2r03` / `m8u05v3Aq07` và `m8u05s2r04` / `m8u05v3Aq11` cùng cách đặt góc chưa biết và cùng phép suy luận, khác số. Ưu tiên đổi một câu sang nhận diện lỗi đánh dấu góc.
+- Mức H cần xem lại ở `s9u04s1n21` (chỉ nhận biết một quy tắc) và `m8u04s3n11` (thực hiện phép tính theo thứ tự có sẵn). Có thể thêm nhiệm vụ so sánh hai lập luận và chỉ ra bước sai. Ngược lại `m9u04s1r08` đang ở E nhưng cần khai triển hai vế rồi giải, nên cân nhắc M.
+
+Đã đếm toàn bộ và sàng lọc lời dẫn với 500 câu A/B theo từng Unit, đọc chọn lọc các cặp nghi vấn. Chưa kiểm định học thuật toàn bộ, bộ chấm, hình hiển thị, bản in, đề riêng hoặc các sửa đổi chưa commit. Các mục trên là phát hiện và đề xuất, chưa xác nhận đã sửa.
