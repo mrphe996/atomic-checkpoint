@@ -22,7 +22,9 @@ assert.equal(patternBugs('(?=[\\s\\S]*mendel)(chromosomes?[^.]{0,60}pairs?)', ''
 assert.equal(patternBugs('^(?=[\\s\\S]*mendel)[\\s\\S]*(chromosomes?[^.]{0,60}pairs?)', '').filter(b => b.startsWith('ANCHOR')).length, 0);
 assert.equal(patternBugs('(?=[\\s\\S]*coal)[\\s\\S]*(warm)', '').filter(b => b.startsWith('ANCHOR')).length, 0);
 assert.equal(patternBugs('/(?=[\\s\\S]*\\ba1\\b)(?=[\\s\\S]*\\ba5\\b)/', '').filter(b => b.startsWith('ANCHOR')).length, 0);
-assert.equal(patternBugs('/(sa|as)\u0008\\s*=/i', '').filter(b => b.includes('control character')).length, 1);   // MARKING-018: backspace from a non-raw Python "\b"
+assert.equal(patternBugs('/(sa|as)\u0008\\s*=/i', '').filter(b => b.includes('control character')).length, 1);
+assert.equal(patternBugs('/smoke[^.]{0,60}(can ?n.?t|cannot) be made/i', '').filter(b => b.startsWith('CANT')).length, 1);   // MARKING-022: no second n in can't
+assert.equal(patternBugs('/smoke[^.]{0,60}(can.?t|cannot) be made/i', '').filter(b => b.startsWith('CANT')).length, 0);   // MARKING-018: backspace from a non-raw Python "\b"
 assert.equal(patternBugs('/3 ?mg ?\\+ ?n[2₂] ?→ ?mg[3₃] ?n[2₂]\\b/i', '').filter(b => b.includes('subscript')).length, 1);   // MARKING-010
 assert.equal(patternBugs('/3 ?mg ?\\+ ?n[2₂] ?→ ?mg[3₃] ?n[2₂](?!\\w)/i', '').filter(b => b.includes('subscript')).length, 0);
 assert.equal(patternBugs('/(?<![\\d.])40\\s*(π|pi)\\b/i', '').filter(b => b.includes('subscript')).length, 1);   // MARKING-017

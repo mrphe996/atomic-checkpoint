@@ -29,6 +29,8 @@ export function patternBugs(re, model = '', explain = true) {
   while (body.startsWith('(?=', k) || body.startsWith('(?!', k)) { let d = 0, i = k; for (; i < body.length; i++) { if (body[i] === '\\') { i++; continue; } if (body[i] === '(') d++; else if (body[i] === ')' && --d === 0) break; } k = i + 1; }
   if (r && k > 0 && k < body.length && !/^(\[\\s\\S\][*+]|\.[*+]|\[\^\.\][*+]|\|)/.test(body.slice(k))) out.push('ANCHOR a leading lookahead without ^ only sees the text after the match: write ^(?=…)[\\s\\S]*(…)');
   // a control character in a pattern ("\b" written in a non-raw Python string becomes a backspace) silently never matches (MARKING-018, mat9-j)
+  // "can ?n.?t" needs a second n, so it never matches can't or cant (sci9-j-p1 12b draft, MARKING-022)
+  if (/can \?n\.\?t/.test(s)) out.push('CANT "can ?n.?t" never matches can\'t or cant (no second n): write can.?t|cannot');
   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s)) out.push('a control character (often a backspace from "\\b" in a non-raw Python string) is in the pattern: it never matches');
   // ₂, π, ° and % are not word characters, so \b right after them (also "(π|pi)\b") fails before a space or the end (sci9-i-p1 6b; mat9-g-p2 2a, MARKING-017)
   if (/[₀-₉⁰-⁹¹²³⁺⁻π°%](\|[^()\\]*\))?\)?\]?\\b/.test(s)) out.push('a \\b straight after a subscript, superscript, π, ° or % never matches before a space or at the end of an answer: use (?!\\w)');
@@ -68,7 +70,7 @@ if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
   for (const p of mine) {
     const lim = (LIMITS[subj] || {})[String(p.stage % 10)] || [];
     p.qs.forEach(q => { lim.forEach(([re, why]) => { const m = (q.text + ' ' + q.model).match(new RegExp(re, 'i')); if (m) console.log(`STAGE   ${p.id} Q${q.qn}: "${m[0]}" (${why})`); });
-      [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '), an = b.includes(': ANCHOR '); if (!w && !an) bugs++; console.log(`${an ? 'ANCHOR ' : w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ').replace(': ANCHOR ', ': ')}`); }); });
+      [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '), an = b.includes(': ANCHOR '), ct = b.includes(': CANT '); if (!w && !an && !ct) bugs++; console.log(`${an ? 'ANCHOR ' : ct ? 'CANT   ' : w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ').replace(': ANCHOR ', ': ').replace(': CANT ', ': ')}`); }); });
   }
   contextPairs(pool).filter(x => x.a.startsWith(pre) || x.b.startsWith(pre)).slice(0, 40).forEach(x => console.log(`CONTEXT ${x.a} ~ ${x.b}: ${x.shared.slice(0, 6).join(', ')}`));
   console.log(`pc_lint ${pre}: ${mine.length} papers checked, ${bugs} pattern bug(s)`); process.exit(bugs ? 1 : 0);
