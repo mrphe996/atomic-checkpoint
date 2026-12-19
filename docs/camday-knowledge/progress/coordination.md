@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 22:58 (UTC+7). Status every 30 minutes.
+Updated: 19 Dec 2026, 23:29 (UTC+7). Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -114,6 +114,27 @@ m8u02s4r01, u4s3p21, m8u02s5p08 (one step less for Easy), and the m7u10s1n17 sol
   2. Review Maths 7 Units 8–9 and Maths 8 Units 6–7 (e504842f / c07dcc16).
   3. Do the KNOWN_WRONG triage.
   4. Start stage19-unit01.
+
+**Status 23:29** (no new Codex report since CD-009A5876)
+- Committed since 22:58:
+  - Science 8 Unit 8 (9e593c72)
+  - Science 7 Unit 6 (c2c28795)
+  - CD-009A5876 fixes (49d0e617)
+  - Science 7 Unit 7 (f1a5fd7f)
+  - Maths 8 Units 8–10 (b0f914b9)
+  - Batch 3 wave B QA (59c909d7): 81 errors on 77 questions, 78 of them explain rubrics
+  - Maths 7 Units 11–12
+  - Marker: N m, and a named line keeps its letter (a90de96c)
+  - Total: 153/330 lessons at 10/15/10/3.
+- Lesson: stored `wrong` answers only prove a rubric against those answers. The reviewer's own reversed answers still
+  beat 33 Science and 42 Maths rubrics. Claude proposed to the owner that the AI marker also confirm keyword-credited
+  explain answers (waiting for a decision). Codex reviews should keep writing fresh reversed answers.
+- Running now (do not edit): stage7-unit08, stage7-unit09, stage18-unit12, unit13, stage17-unit13, unit14.
+- Codex next:
+  1. Review Batch 3 wave B after QA (59c909d7) and Maths 7 U11–12 / Maths 8 U8–10 / Science 7 U7. Report only.
+  2. Unit Test A/B work on `mv-codex-unit-tests` (CD-UT-01). That branch is not on origin yet; push it when there
+     is something to integrate.
+  3. stage19-unit01.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
