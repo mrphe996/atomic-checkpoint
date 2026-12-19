@@ -25,7 +25,7 @@ window.CamDocs = (function () {
 .cd-page.pcprint .cd-fig{margin:4px auto}.cd-page.pcprint .cd-fig svg text,.cd-page.pcprint .cd-fig svg tspan{font-family:Arial,Helvetica,CamdaySymbols,sans-serif!important}
 .cd-page.pcprint .cd-foot{font-family:Arial,sans-serif;color:#333;border-top:0}.cd-page.pcprint .pcfront{border-bottom:0}
 .cd-page.pcprint .pcq{break-inside:avoid}.cd-page.pcprint .pclead{display:flex;flex-direction:column;gap:6px}
-.cd-page.pcprint .cd-lvl{border-bottom:2px solid #000;margin:10px 0 0}.cd-page.pcprint .cd-lvl b{font:700 17px Arial,sans-serif}.cd-page.pcprint .cd-lvl b:before{background:#FFE555;border-color:#000}.cd-page.pcprint .cd-lvl span{font-size:14px;color:#333}
+.cd-page.pcprint .cd-lvl{border-bottom:2px solid #000;margin:10px 0 0}.cd-page.pcprint .cd-lvl b{font:700 22px Arial,sans-serif;letter-spacing:.04em}.cd-page.pcprint .cd-lvl b:before{background:#FFE555;border-color:#000}.cd-page.pcprint .cd-lvl span{font:700 15px Arial,sans-serif;color:#222}
 .cd-page .pcmstab+.pcmstab{margin-top:-1px}.cd-page .cd-msq .cd-mrow td{font-weight:400;border-top-style:dotted}.cd-page .cd-msq .cd-mrow td:nth-child(3){font-weight:700}.cd-page .cd-msq p{margin:0 0 3px}.cd-page .cd-msq .cd-steps{margin:2px 0}
 .cd-page .pcmstab td:nth-child(2){white-space:normal}.cd-page .cd-ansv{font-weight:700}
 .cd-body{position:absolute;left:16mm;right:16mm;top:15mm;bottom:19mm;z-index:1}
@@ -274,7 +274,7 @@ window.CamDocs = (function () {
   // the list the worksheet and the solutions share: the lesson's Practice list in level order (same as web/app.js wsQs)
   const items = o => o.items || PracticeLevels.practiceList(o.sec).filter(x => !o.level || x.lvl === o.level);
   function byLevel(list) { const g = []; list.forEach((x, i) => { const k = x.lvl || ''; if (!g.length || g[g.length - 1].k !== k) g.push({ k, xs: [] }); g[g.length - 1].xs.push({ q: x.q, n: i + 1 }); }); return g; }
-  const lvlHead = (k, xs) => h('div', { class: 'cd-lvl', 'data-level': k }, h('b', {}, `Section ${SECT[k]} · ${LEVEL[k]}`), h('span', {}, `Questions ${xs[0].n}–${xs[xs.length - 1].n} · ${xs.reduce((a, x) => a + marksOf(x.q), 0)} marks`));
+  const lvlHead = (k, xs) => h('div', { class: 'cd-lvl', 'data-level': k }, h('b', {}, LEVEL[k].toUpperCase()), h('span', {}, `${xs.length} question${xs.length === 1 ? '' : 's'}`));
   const minutes = n => Math.max(15, Math.ceil(n * 2.5 / 5) * 5);   // = the old worksheet's suggested time
 
   /* ---------- 1. Practice worksheet (brief 10), in the Check Progress paper design ---------- */
@@ -287,7 +287,7 @@ window.CamDocs = (function () {
     const lv = list[0] && list[0].lvl, front = paperFront({ kind: kind.toUpperCase(), code, title: o.subject, sub: unitLine(o), time: `${minutes(list.length)} minutes (suggested)`, names: true, copy: copyOf(o), logo: o.logo,
       box: [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the worksheet.', 'Show your working for any calculation.', ...(o.maths ? ['You may use a ruler. Use a calculator only if a question says so.'] : [])]],
         ['INFORMATION', [`This worksheet has ${list.length} questions. The total mark is ${tot}.`, 'The number of marks for each question is shown in brackets [ ].',
-          ...(lv ? ['Section A is Easy, Section B Medium, Section C Hard and Section D Challenge.'] : []), `When you finish, check your answers on Camday (Lesson ${o.sec.id}, worked solutions).`]]] });
+          ...(lv ? [byLevel(list).filter(g => g.k).map(g => `${LEVEL[g.k]}: ${g.xs.length} questions`).join(' · ')] : []), `When you finish, check your answers on Camday (Lesson ${o.sec.id}, worked solutions).`]]] });
     const blocks = [];
     byLevel(list).forEach(g => { if (g.k) blocks.push({ el: lvlHead(g.k, g.xs), keep: true }); g.xs.forEach(x => blocks.push({ el: question(x.q, x.n, o.maths) })); });
     const end = paperFoot({ line: `Camday ${kind} · ${o.subject} · ${unitLine(o)}`, codeLine: `Code ${code} · ${copyOf(o)}`, code, icon: o.icon });
