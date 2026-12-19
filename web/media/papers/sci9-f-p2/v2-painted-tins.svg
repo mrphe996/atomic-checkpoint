@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="330" viewBox="0 0 740 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="330" fill="#fff"/>
+<rect x="20.0" y="270.0" width="700.0" height="16.0" rx="0" fill="#EDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="60.0" cy="50.0" r="26.0" fill="#FCE7A1" stroke="#F08A4B" stroke-width="2"/>
+<line x1="93.0" y1="50.0" x2="106.0" y2="50.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="83.3" y1="73.3" x2="92.5" y2="82.5" stroke="#F08A4B" stroke-width="2"/>
+<line x1="60.0" y1="83.0" x2="60.0" y2="96.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="36.7" y1="73.3" x2="27.5" y2="82.5" stroke="#F08A4B" stroke-width="2"/>
+<line x1="27.0" y1="50.0" x2="14.0" y2="50.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="36.7" y1="26.7" x2="27.5" y2="17.5" stroke="#F08A4B" stroke-width="2"/>
+<line x1="60.0" y1="17.0" x2="60.0" y2="4.0" stroke="#F08A4B" stroke-width="2"/>
+<line x1="83.3" y1="26.7" x2="92.5" y2="17.5" stroke="#F08A4B" stroke-width="2"/>
+<rect x="125.0" y="150.0" width="90.0" height="120.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="120.0" y="140.0" width="100.0" height="12.0" rx="3" fill="#B9BEC4" stroke="#222222" stroke-width="2"/>
+<rect x="166.0" y="80.0" width="8.0" height="120.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="170.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">white</text>
+<rect x="275.0" y="150.0" width="90.0" height="120.0" rx="4" fill="#C8C8C8" stroke="#222222" stroke-width="2"/>
+<rect x="270.0" y="140.0" width="100.0" height="12.0" rx="3" fill="#B9BEC4" stroke="#222222" stroke-width="2"/>
+<rect x="316.0" y="80.0" width="8.0" height="120.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="320.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">light grey</text>
+<rect x="425.0" y="150.0" width="90.0" height="120.0" rx="4" fill="#6E6E6E" stroke="#222222" stroke-width="2"/>
+<rect x="420.0" y="140.0" width="100.0" height="12.0" rx="3" fill="#B9BEC4" stroke="#222222" stroke-width="2"/>
+<rect x="466.0" y="80.0" width="8.0" height="120.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="470.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">dark grey</text>
+<rect x="575.0" y="150.0" width="90.0" height="120.0" rx="4" fill="#1E1E1E" stroke="#222222" stroke-width="2"/>
+<rect x="616.0" y="80.0" width="8.0" height="120.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="620.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">black</text>
+</svg>

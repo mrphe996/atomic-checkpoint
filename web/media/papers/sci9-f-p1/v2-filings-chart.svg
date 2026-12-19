@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="380" fill="#fff"/>
+<line x1="110.0" y1="300.0" x2="630.0" y2="300.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="287.5" x2="630.0" y2="287.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="275.0" x2="630.0" y2="275.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="262.5" x2="630.0" y2="262.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="250.0" x2="630.0" y2="250.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="237.5" x2="630.0" y2="237.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="225.0" x2="630.0" y2="225.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="212.5" x2="630.0" y2="212.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="200.0" x2="630.0" y2="200.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="187.5" x2="630.0" y2="187.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="175.0" x2="630.0" y2="175.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="162.5" x2="630.0" y2="162.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="150.0" x2="630.0" y2="150.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="137.5" x2="630.0" y2="137.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="125.0" x2="630.0" y2="125.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="112.5" x2="630.0" y2="112.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="100.0" x2="630.0" y2="100.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="87.5" x2="630.0" y2="87.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="75.0" x2="630.0" y2="75.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="62.5" x2="630.0" y2="62.5" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="50.0" x2="630.0" y2="50.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="102.0" y="242.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<text x="102.0" y="180.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<text x="102.0" y="117.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<text x="102.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<rect x="140.0" y="62.5" width="70.0" height="237.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="175.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">magnesium</text>
+<rect x="270.0" y="243.8" width="70.0" height="56.2" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="305.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">zinc</text>
+<rect x="400.0" y="225.0" width="70.0" height="75.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="435.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">iron</text>
+<rect x="530.0" y="300.0" width="70.0" height="0.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="565.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">copper</text>
+<line x1="110.0" y1="300.0" x2="630.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="300.0" x2="110.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="349.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">metal added to copper sulfate solution</text>
+<text x="66.6" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 66.6 175.0)">temperature rise in °C</text>
+</svg>

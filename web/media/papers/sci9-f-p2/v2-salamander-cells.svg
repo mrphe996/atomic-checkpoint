@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="390" viewBox="0 0 700 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="390" fill="#fff"/>
+<circle cx="120.0" cy="80.0" r="42.0" fill="#F4F8F4" stroke="#222222" stroke-width="2"/>
+<circle cx="120.0" cy="80.0" r="16.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">body cell of male</text>
+<text x="120.0" y="162.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">? chromosomes</text>
+<circle cx="120.0" cy="280.0" r="42.0" fill="#F4F8F4" stroke="#222222" stroke-width="2"/>
+<circle cx="120.0" cy="280.0" r="16.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="344.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">body cell of female</text>
+<text x="120.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700"></text>
+<circle cx="330.0" cy="80.0" r="22.0" fill="#F4F8F4" stroke="#222222" stroke-width="2"/>
+<circle cx="330.0" cy="80.0" r="8.4" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="330.0" y="124.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">sperm cell</text>
+<text x="330.0" y="142.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">14 chromosomes</text>
+<circle cx="330.0" cy="280.0" r="34.0" fill="#F4F8F4" stroke="#222222" stroke-width="2"/>
+<circle cx="330.0" cy="280.0" r="12.9" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="330.0" y="336.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">egg cell</text>
+<text x="330.0" y="354.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">? chromosomes</text>
+<circle cx="580.0" cy="180.0" r="44.0" fill="#F4F8F4" stroke="#222222" stroke-width="2"/>
+<circle cx="580.0" cy="180.0" r="16.7" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="580.0" y="246.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fertilised egg</text>
+<text x="580.0" y="264.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">? chromosomes</text>
+<line x1="168.0" y1="80.0" x2="300.0" y2="80.0" stroke="#222222" stroke-width="2"/><path d="M 291.9 83.9 L 300.0 80.0 L 291.9 76.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="168.0" y1="280.0" x2="290.0" y2="280.0" stroke="#222222" stroke-width="2"/><path d="M 281.9 283.9 L 290.0 280.0 L 281.9 276.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="358.0" y1="95.0" x2="528.0" y2="165.0" stroke="#222222" stroke-width="2"/><path d="M 519.0 165.5 L 528.0 165.0 L 522.0 158.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="370.0" y1="270.0" x2="528.0" y2="200.0" stroke="#222222" stroke-width="2"/><path d="M 522.2 206.9 L 528.0 200.0 L 519.0 199.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>
