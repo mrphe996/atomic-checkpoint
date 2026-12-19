@@ -74,7 +74,12 @@ def main(courses):
             units.append({'file': os.path.basename(f), 'title': (U.get('unit') or {}).get('title') if isinstance(U.get('unit'), dict) else U.get('unit'),
                           'tests': len(tests), 'lessons': lessons})
         inv[c] = {'name': COURSES[c], 'units': units, 'cpQuestions': len(cp)}
-    json.dump(inv, open(os.path.join(OUT, 'inventory.json'), 'w'), indent=1, ensure_ascii=False)
+    path = os.path.join(OUT, 'inventory.json')
+    if set(courses) != set(COURSES) and os.path.exists(path):   # a partial run keeps the other courses' rows
+        old = json.load(open(path)); old.update(inv); inv = {c: old[c] for c in COURSES if c in old}
+        rows = [(v['name'], u['file'][:-5], l['id'], l['title'], l['count'], collections.Counter(l['levels']), l['need'], l['spare'], l['duplicates'])
+                for v in inv.values() for u in v['units'] for l in u['lessons']]
+    json.dump(inv, open(path, 'w'), indent=1, ensure_ascii=False)
     L = ['| Course | Unit | Lesson | Now | E/M/H/C (first pass) | Missing E/M/H/C | Spare | Number-only repeats |', '|---|---|---|---:|---|---|---:|---:|']
     for co, u, sid, t, n, cnt, need, spare, dup in rows:
         L.append(f"| {co} | {u} | {sid} {t} | {n} | {'/'.join(str(cnt[k]) for k in 'EMHC')} | {'/'.join(str(need[k]) for k in 'EMHC')} | {sum(spare.values())} | {dup} |")
@@ -88,6 +93,7 @@ def main(courses):
 
 if __name__ == '__main__':
     rows = main(sys.argv[1:] or list(COURSES))
+    if sys.argv[1:]: assert len(rows) == 330 or not os.path.exists(os.path.join(OUT, 'inventory.json')), len(rows)   # partial runs keep all rows
     # self-check: the level rule is total and every lesson row adds up
     assert all(sum(r[5].values()) == r[4] for r in rows)
     assert first_level({'diff': 'M', 'type': 'num', 'prompt': 'Find 3 + 4.'}, 'req')[0] == 'E'

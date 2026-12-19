@@ -27,7 +27,8 @@
     "sci9": "LOADED (20 papers, A-J, 15-16 questions: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
     "mat6": "NOT_STARTED (old v1 papers live)",
     "sci6": "NOT_STARTED (old v1 papers live)",
-    "courseAlignment": "PILOT started 19 Dec: Maths 7 unit 2 (6 lessons), Science 8 unit 1 (3), Maths 8 11.3, Maths 9 4.2, Science 7 2.2, Science 9 8.3"
+    "courseAlignment": "PILOT started 19 Dec: Maths 7 unit 2 (6 lessons), Science 8 unit 1 (3), Maths 8 11.3, Maths 9 4.2, Science 7 2.2, Science 9 8.3",
+    "courseAlignmentMaths": "PILOT DONE on staging 19 Dec (Agent 1): Maths 7 2.1-2.6, Maths 8 11.3, Maths 9 4.2 at 10/15/10/3, 0 number-only repeats, 618 marker cases pass (tests/align_maths_marker.test.mjs); log content/private/align/log-maths.md; awaiting QA/owner review"
   },
   "statusWords": [
     "NOT_STARTED",
