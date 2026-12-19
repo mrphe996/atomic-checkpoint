@@ -98,6 +98,8 @@ def boxes(root):
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     bad = []
+    if '&amp;' not in T(0, 0, 'A & B') or '&amp;amp;' in T(0, 0, 'A &amp; B'):   # VISUAL-009
+        bad.append('T(): a bare & is not escaped (or an entity is escaped twice)')
     for name, w, h, body in G:
         path = svg(name, w, h, body, OUT)
         try:

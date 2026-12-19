@@ -28,5 +28,11 @@ for (const f of files) { const id = path.basename(f, '.paper.txt'), course = (id
   const saved = s => used.has(s) || (fs.existsSync(path.join(ROOT, 'web', s)) && ids.has('qf-' + crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'web', s))).digest('hex').slice(0, 10)));
   const need = [...new Set([...fs.readFileSync(f, 'utf8').matchAll(/^img:\s*([^|\s]+)/gm)].map(m => `/media/papers/${id}/${m[1]}`))].filter(s => !saved(s));
   if (need.length) console.log(`LIBRARY ${id}: ${need.length} picture(s) not in the library yet (import, then python3 tools/build_qfigs.py ${course})`); }
+// a graph whose gridlines are all lighter than #D0D0D0 cannot be read on paper (sci9-h-p1 hiker chart, VISUAL-007); warning only
+const lum = h => { const n = parseInt(h.slice(1), 16); return 0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255); };
+for (const f of files) { const id = path.basename(f, '.paper.txt');
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/^img:\s*([^|\s]+)/gm)) { const s = path.join(ROOT, 'web/media/papers', id, m[1]); if (!fs.existsSync(s)) continue;
+    const grid = [...fs.readFileSync(s, 'utf8').matchAll(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="(#[0-9A-Fa-f]{6})"/g)].filter(x => x[2] === x[4] && Math.abs(x[3] - x[1]) >= 150 && lum(x[5]) > 150);
+    if (grid.length >= 5 && Math.min(...grid.map(x => lum(x[5]))) > 0xD0) console.log(`GRID    ${id} ${m[1]}: every gridline is lighter than #D0D0D0 and will not print; draw read-off lines #BDBDBD or darker`); } }
 const lint = spawnSync('node', [path.join(ROOT, 'tools/pc_lint.mjs'), arg], { encoding: 'utf8' }); process.stdout.write(lint.stdout);
 console.log(`audit ${arg}: ${files.length} papers, ${bad} failing check.cjs${lint.status ? ', pattern bugs found' : ''}`); process.exit(bad || lint.status ? 1 : 0);

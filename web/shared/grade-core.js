@@ -30,7 +30,7 @@
   /* algebra: a small, safe expression evaluator used to mark typed expressions by value.
      Supports numbers, single-letter variables, + − × ÷ * / ^ ² ³, brackets, implicit multiplication (2x, 3(x+1), (a+b)(a−b)) and √. */
   function exprFn(src) {
-    let s = String(src == null ? '' : src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
+    let s = String(src == null ? '' : src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷\s*(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)/g, '/($1)').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
     if (!s || /[^0-9a-z.+\-*/^()√]/.test(s)) return null;
     const tk = []; for (let i = 0; i < s.length;) { const c = s[i];
       if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; tk.push({ n: Number(s.slice(i, j)) }); i = j; }

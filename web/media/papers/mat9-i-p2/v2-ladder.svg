@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="400" viewBox="0 0 460 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="460" height="400" fill="#fff"/>
+<rect x="330.0" y="40.0" width="40.0" height="320.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<line x1="20.0" y1="360.0" x2="440.0" y2="360.0" stroke="#222222" stroke-width="2"/>
+<line x1="241.3" y1="357.6" x2="317.3" y2="67.6" stroke="#F08A4B" stroke-width="3"/>
+<line x1="258.7" y1="362.4" x2="334.7" y2="72.4" stroke="#F08A4B" stroke-width="3"/>
+<line x1="248.0" y1="333.4" x2="265.3" y2="338.2" stroke="#F08A4B" stroke-width="2"/>
+<line x1="254.7" y1="309.3" x2="272.0" y2="314.1" stroke="#F08A4B" stroke-width="2"/>
+<line x1="261.3" y1="285.1" x2="278.7" y2="289.9" stroke="#F08A4B" stroke-width="2"/>
+<line x1="268.0" y1="260.9" x2="285.3" y2="265.7" stroke="#F08A4B" stroke-width="2"/>
+<line x1="274.7" y1="236.8" x2="292.0" y2="241.6" stroke="#F08A4B" stroke-width="2"/>
+<line x1="281.3" y1="212.6" x2="298.7" y2="217.4" stroke="#F08A4B" stroke-width="2"/>
+<line x1="288.0" y1="188.4" x2="305.3" y2="193.2" stroke="#F08A4B" stroke-width="2"/>
+<line x1="294.7" y1="164.3" x2="312.0" y2="169.1" stroke="#F08A4B" stroke-width="2"/>
+<line x1="301.3" y1="140.1" x2="318.7" y2="144.9" stroke="#F08A4B" stroke-width="2"/>
+<line x1="308.0" y1="115.9" x2="325.3" y2="120.7" stroke="#F08A4B" stroke-width="2"/>
+<line x1="314.7" y1="91.8" x2="332.0" y2="96.6" stroke="#F08A4B" stroke-width="2"/>
+<rect x="304.0" y="54.0" width="26.0" height="12.0" rx="0" fill="#CFD6E2" stroke="#222222" stroke-width="1.2"/>
+<text x="300.0" y="50.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">gutter</text>
+<path d="M 316 360 L 316 346 L 330 346" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="180.0" y="215.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">ladder</text>
+<line x1="187.0" y1="205.0" x2="278.0" y2="215.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="278.0" cy="215.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="178.0" y="210.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400"></text>
+<text x="446.0" y="388.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

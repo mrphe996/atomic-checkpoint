@@ -29,4 +29,13 @@ assert.equal(patternBugs('/3 ?mg ?\\+ ?n[2₂] ?→ ?mg[3₃] ?n[2₂](?!\\w)/i'
   const hit = t => lim.some(([re]) => new RegExp(re, 'i').test(t));
   assert.ok(hit('Write the two inequalities: y < x + 1 and x + y > 7')); assert.ok(hit('Shade the region where both are true'));
   assert.ok(!hit('Solve 10 − 3x > −2 and show it on a number line')); assert.ok(!hit('The stream is y = x + 1 and the path is x + y = 7')); }
+// a [^.]{n} span next to a decimal anchor breaks on another decimal in the answer: "add to 0.42 A but A1 reads 0.36" (sci9-g-p1 3a, MARKING-011)
+assert.equal(patternBugs('(add|sum)[^.]{0,80}(a1|0?\\.36)', 'They add up to the main current.').filter(b => b.includes('next to a decimal')).length, 1);
+assert.equal(patternBugs('(add|sum)(?:[^.]|\\.\\d){0,80}(a1|0?\\.36)', 'They add up to the main current.').filter(b => b.includes('next to a decimal')).length, 0);
+assert.equal(patternBugs('(roots?)[^.]{0,40}(water)', 'Roots take in water.').filter(b => b.includes('next to a decimal')).length, 0);
+// a first-word guard blocks a right answer that starts by ruling the word out: "Plastic melts at 110 °C, so steel" (sci9-g-p2 2a/4a, MARKING-012)
+assert.equal(patternBugs('^(?!\\W*(the )?(plastic|silver)\\b)[\\s\\S]*steel', 'Use steel because it stays cool').filter(b => b.includes('starts with')).length, 1);
+assert.equal(patternBugs('^(?!\\W*(the )?(plastic|silver)\\W*(because|so|\\.|,|$))[\\s\\S]*steel', 'Use steel because it stays cool').filter(b => b.includes('starts with')).length, 0);
+assert.equal(patternBugs('^(?!\\W*(yes|true)\\b)[\\s\\S]*steel', 'Use steel because it stays cool').filter(b => b.includes('starts with')).length, 0);
+assert.equal(patternBugs('/^\\W*(call )?b\\b(?!\\s*(or|and)\\b)/i', 'B').filter(b => b.includes('starts with')).length, 0);   // a lookahead after the anchor is not a first-word guard
 console.log('pc_lint tests passed');

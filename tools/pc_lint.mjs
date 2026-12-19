@@ -30,6 +30,18 @@ export function patternBugs(re, model = '', explain = true) {
   if (r && k > 0 && k < body.length && !/^(\[\\s\\S\][*+]|\.[*+]|\[\^\.\][*+]|\|)/.test(body.slice(k))) out.push('ANCHOR a leading lookahead without ^ only sees the text after the match: write ^(?=…)[\\s\\S]*(…)');
   // ₂ is not a word character, so \b right after it fails when the answer ends there (sci9-i-p1 6b, 19 Dec)
   if (/[₀-₉⁰-⁹¹²³⁺⁻]\]?\\b/.test(s)) out.push('a \\b straight after a subscript or superscript never matches at the end of an answer: use (?!\\w)');
+  // a [^.]{n} span next to a decimal anchor (0?\.36, 4\.5) breaks on any other decimal inside it: "add to 0.42 A but A1 reads 0.36" (MARKING-011)
+  for (const m of body.matchAll(/\[\^\.\]\{\d*,?\d*\}/g)) {
+    const after = body.slice(m.index + m[0].length); let g = after.slice(0, 12);
+    if (after[0] === '(') { let d = 0, i = 0; for (; i < after.length; i++) { if (after[i] === '\\') { i++; continue; } if (after[i] === '(') d++; else if (after[i] === ')' && --d === 0) break; } g = after.slice(0, i + 1); }
+    if (/\\\.\d|\d\\\./.test(g + body.slice(Math.max(0, m.index - 12), m.index))) { out.push('WARN a [^.]{n} span next to a decimal stops at any other decimal in the answer: use (?:[^.]|\\.\\d)'); break; }
+  }
+  // a guard on the first word ("^(?!\\W*(plastic|magnesium)\\b)") also blocks a right answer that starts by ruling that word out (MARKING-012)
+  const verdict = /^(yes|no|nope|true|false|correct|right|wrong|agree|i)$/;
+  let j = body[0] === '^' ? 1 : 0; const j0 = j;   // the run of lookaheads right after ^: only there does (?!\W*word) test the first word
+  while (body.startsWith('(?=', j) || body.startsWith('(?!', j)) { let d = 0, i = j; for (; i < body.length; i++) { if (body[i] === '\\') { i++; continue; } if (body[i] === '(') d++; else if (body[i] === ')' && --d === 0) break; } j = i + 1; }
+  const firsts = [...body.slice(j0, j).matchAll(/\(\?!\\[Ws]\*(?:\(the \)\?)?(?:\(([a-z|\\*]+)\)|([a-z]+))/gi)].flatMap(m => (m[1] || m[2]).split('|')).map(w => w.replace(/\\w\*/g, '')).filter(w => /^[a-z]+$/i.test(w) && !verdict.test(w));
+  if (r && model && r.test(model)) { const w = firsts.find(w => !r.test(w[0].toUpperCase() + w.slice(1) + ' is not the answer. ' + model)); if (w) out.push(`WARN blocks every answer that starts with "${w}", also "${w} is not the answer, …": guard the choice (the word then because/so/./,), not the first word`); }
   return out;
 }
 export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{qn, text}]}]

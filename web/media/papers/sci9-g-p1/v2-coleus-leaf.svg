@@ -11,13 +11,13 @@
 <path d="M 300 175 q 40 -10 85 -45" fill="none" stroke="#2E2E2E" stroke-width="1"/>
 <path d="M 300 235 q 40 -10 85 -45" fill="none" stroke="#2E2E2E" stroke-width="1"/>
 <path d="M 300 295 q 40 -10 85 -45" fill="none" stroke="#2E2E2E" stroke-width="1"/>
-<line x1="557.0" y1="100.0" x2="430.0" y2="145.0" stroke="#222222" stroke-width="1.2"/>
-<circle cx="430.0" cy="145.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="557.0" y1="100.0" x2="400.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="400.0" cy="150.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
 <text x="566.0" y="105.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pale edge</text>
-<line x1="557.0" y1="210.0" x2="405.0" y2="230.0" stroke="#222222" stroke-width="1.2"/>
-<circle cx="405.0" cy="230.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="557.0" y1="210.0" x2="366.0" y2="230.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="366.0" cy="230.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
 <text x="566.0" y="215.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">green band</text>
-<line x1="557.0" y1="310.0" x2="335.0" y2="270.0" stroke="#222222" stroke-width="1.2"/>
-<circle cx="335.0" cy="270.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="557.0" y1="310.0" x2="322.0" y2="248.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="322.0" cy="248.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
 <text x="566.0" y="315.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">purple centre</text>
 </svg>
