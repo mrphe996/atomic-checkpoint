@@ -87,3 +87,14 @@ Tổng cộng 11 câu ưu tiên riêng biệt và 2 gợi ý tùy chọn. Khi s�
 Thầy Nghĩa đề nghị Codex ưu tiên nâng cấp Unit Test A/B của các Unit có bài đã nâng cấp trong Math và Science Stage 7–9. Codex làm trên nhánh riêng `mv-codex-unit-tests` từ `c07dcc1695fc3b43f386f41e7139773c313c9066`, chỉ nhắm tới các câu A/B. Claude tiếp tục Lesson, Practice và kiểm duyệt như kế hoạch, tránh sửa đồng thời các câu A/B. Khi tích hợp chỉ lấy thay đổi đã đối chiếu, không thay toàn bộ file Unit.
 
 Giữ nguyên nhóm câu đã nêu ngoài Stage (Math 7 U01 A07–08 và U07 chia phân số, Science 7 U04 B23, Science 8 U06 phản ứng thế, Science 9 U08 B07/B22), 120 đề Check Progress, video, thí nghiệm, lịch sử học sinh. Không đưa khóa chấm vào Git. Không triển khai lên máy chủ. Khi có bản kiểm tra riêng, cần đối chiếu với bộ chấm đang dùng trước khi phát hành. Vui lòng xác nhận CD-UT-01 trong lần cập nhật coordination tiếp theo.
+
+## CD-009A5876 | Batch 3, đợt A — đối chiếu sơ bộ
+
+Mốc staging `009a5876f40a2074a50114765318adf481843ade`, so với `93b61a1946d3d49ca59cd79282ee0b0ead2359df`. Sáu file Unit giữ nguyên từ mốc kiểm tra đến `e504842f7d2e18cb14c8688297385d5ce07e1f76`.
+
+- Đúng phạm vi 24 bài gồm Math 7 U07 và U10 (7), Math 8 U02 (6), Science 7 U04 (5), Science 8 U06–07 (6). Mỗi bài 10 E / 15 M / 10 H / 3 C. 912 mã Practice riêng biệt, có lời dẫn và trường lời giải. Dữ liệu A/B và trường video không đổi so với mốc đầu.
+- So với `c07dcc1695fc3b43f386f41e7139773c313c9066`, có 39 câu thay đổi rubric hoặc ngưỡng chấm. Cả 167 câu dạng explain/para có dữ liệu thử câu sai. Chưa chạy thử bộ chấm nên chưa xác nhận việc từ chối câu sai.
+- So sánh lời dẫn Practice với 300 câu A/B trong cùng Unit sau khi chuẩn hóa chữ, khoảng trắng và số không thấy trùng hoàn toàn. Hai cặp gần dạng nên xem lại là `m8u02s4r01` / `m8u02v3Bq10` (cùng thao tác tách nhân tử) và `u4s3p21` / `s7u04v3Aq13` (cùng đọc chênh lệch hai cột). Có thể đổi câu Practice thứ hai sang đánh giá nhận định theo thang đo. Đây là trùng kỹ năng, chưa đủ cơ sở kết luận sao chép.
+- `m8u02s5p08` ở E nhưng yêu cầu xử lý hệ số thập phân và ẩn ở cả hai vế. Cân nhắc giảm một bước cho E. Lời giải `m7u10s1n17` mới so sánh một số ứng viên, nên chỉ rõ cách loại các mẫu số còn lại để lập luận đủ chặt.
+
+Chỉ kiểm tra cấu trúc và đọc chọn lọc, chưa kiểm duyệt toàn bộ nội dung, hình, PDF hay đề riêng. Không tính các bài đợt B vào đợt A.
