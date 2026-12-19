@@ -18,6 +18,7 @@
 // 10. MARKING-MIXED-01 (aligned lessons): no num question asks for "a mixed number / an improper fraction" (it takes the question's own number).
 // 11. MARKING-PCT-01 (aligned lessons): a "… as a percentage" num answer has unit '%', not '×' (grade-core gave "42%" half marks for a wrong unit).
 // 11. QA-CD-TABLE (aligned lessons): a prompt that says "your table/graph" carries its own data (q.data); it may print without the other question.
+// 12. QA-B3A-TESTCOPY (aligned lessons): no Practice mcq shares 3+ worded options and most of its prompt with a unit test item (u4s2r1 copied s7u04v3Aq03).
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
@@ -32,7 +33,11 @@ const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', 
   'stage7-unit02': ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'], 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage8-unit02': ['2.1', '2.2', '2.3'], 'stage9-unit08': ['8.1', '8.2', '8.3'] };
 WRONG_REQ['stage17-unit03'].push('3.1'); WRONG_REQ['stage19-unit04'].push('4.2');
 Object.assign(WRONG_REQ, { 'stage17-unit07': ['7.1', '7.2', '7.3', '7.4', '7.5'], 'stage17-unit10': ['10.1', '10.2'] });   // Batch 3 wave A, Maths A
-Object.assign(WRONG_REQ, { 'stage17-unit08': ['8.1', '8.2'], 'stage17-unit09': [] });   // Batch 3 wave B, Maths A (a lesson is added when its rewrite is done)
+Object.assign(WRONG_REQ, { 'stage17-unit08': ['8.1', '8.2', '8.3', '8.4'], 'stage17-unit09': ['9.1', '9.2', '9.3'] });   // Batch 3 wave B, Maths A (a lesson is added when its rewrite is done)
+// QA-B3A-TESTCOPY: options of 2+ real words (not "<", "W and Z" or a metal name) and 60 % of the prompt's words; word equations alone differ in prompt, so pass
+const ntc = s => String(s || '').toLowerCase().replace(/[−–]/g, '-').replace(/[^a-z0-9.\-/ ]+/g, ' ').replace(/\s+/g, ' ').trim(), wds = s => new Set(ntc(s).split(' ').filter(w => w.length > 2));
+const testCopy = (q, tests) => { const qo = new Set((q.options || []).map(o => ntc(o.t)).filter(x => x.split(' ').filter(w => w.length > 2).length >= 2)), qw = wds(q.prompt);
+  return (tests.find(t => { const tw = wds(t.prompt); return (t.options || []).filter(o => qo.has(ntc(o.t))).length >= 3 && [...qw].filter(w => tw.has(w)).length / Math.min(qw.size, tw.size || 1) >= 0.6; }) || {}).id; };
 // MARKING-MIXED-01 (aligned lessons): grade-core num has no mixed/improper form, so "Write 17/3 as a mixed number" as num took "17/3" itself; use type short with accept
 const mixedNum = q => q.type === 'num' && /\bas an? (mixed number|improper fraction)\b/i.test(q.prompt || '');
 // MARKING-PCT-01 (aligned lessons): a percentage answer with unit × gave "42%" half marks ("wrong unit"); use unit '%'
@@ -41,9 +46,9 @@ const pctX = q => q.type === 'num' && q.unit === '×' && /\b(as a percentage|wha
 const ownData = q => !/\byour (results )?(table|graph|chart|bar chart)\b/i.test((q.prompt || '') + ' ' + (q.ctx || '')) || !!q.data;
 WRONG_REQ['stage18-unit02'] = ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'];   // Batch 3 wave A, Maths B (a lesson is added when its rewrite is done)
 WRONG_REQ['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 wave A, Science B (a lesson is added when its rewrite is done)
-WRONG_REQ['stage7-unit06'] = ['6.1'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
-WRONG_REQ['stage18-unit06'] = ['6.1', '6.2']; WRONG_REQ['stage18-unit07'] = ['7.1'];   // Batch 3 wave B, Maths B (a lesson is added when its rewrite is done)
-Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
+WRONG_REQ['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
+WRONG_REQ['stage18-unit06'] = ['6.1', '6.2']; WRONG_REQ['stage18-unit07'] = ['7.1', '7.2', '7.3', '7.4', '7.5', '7.6'];   // Batch 3 wave B, Maths B (a lesson is added when its rewrite is done)
+Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
 // each needs a hand rubric fix (list in content/private/align/qa-batch2b.md). Remove an id once its rubric is fixed and a wrong answer is stored.
 const KNOWN_WRONG = new Set('m7u01s2p09 m7u01s4r08 m7u01s5r08 m7u01s5n14 m7u01s5n16 m7u02s1a04 m7u02s2a04 m7u02s6p06 m7u02s6n09 m7u02s6a03 m8u11s1p04 m8u11s1n12 m8u11s2n14 m8u11s2n19 m8u11s3p06 m9u04s2a03 u2s1r6 u2s1n06 u2s1n13 u2s1n19 u2s1a1 u2s2r7 u2s2n04 u2s4n19 u2s6r6 s8u01s1n03 s8u01s1n06 s8u01s1n07 s8u01s1a01 s8u01s1a04 s8u01s1n20 s8u01s2r04 s8u01s2n03 s8u01s2n08 s8u01s2n12 s8u01s2n14 s8u01s2a01 s8u01s3n07 s8u01s3n14 s8u01s3n17 s8u01s3a01 s8u02s1r05 s8u02s1n13 s8u02s1a01 s8u02s2r04 s8u02s2n16 s9u08s1a01 s9u08s2a01 s9u08s3a01'.split(' '));   // Batch 2 wave A; wave B Maths A and Science A wrote their own; add lessons as their QA writes wrong answers
@@ -66,6 +71,9 @@ function figShowsAnswer(q) {
   if (q.type === 'num' && typeof q.answer === 'number' && !tok(pr, q.answer)) {
     if (tok(fig, q.answer)) return `answer ${q.answer} printed in the figure`;
     if (new RegExp('(^|[^\\d])' + q.answer + '\\s*[²³]').test(fig)) return `figure labels ${q.answer}²/³`;
+    // QA-B3-NUMLINE: a numline's dots and hop starts are numbers, not text, so the check above missed m7u09s1a02 (hops from 12 = the answer)
+    const nl = []; JSON.stringify(f, (k, v) => { if (v && v.kind === 'numline') nl.push(...(v.marks || []), ...(v.hops || []).map(h => h.from), ...(v.mark != null ? [v.mark] : [])); return v; });
+    if (nl.some(v => Math.abs(v - q.answer) < 1e-9)) return `numline dot or hop start at the answer ${q.answer}`;
   }
   if (q.type === 'mcq') { const o = (q.options || []).find(o => o.ok), n = o && norm(o.t).match(/-?\d+(\.\d+)?/g);
     if (n && n.every(x => tok(fig, x) && !tok(pr, x))) return 'every number of the correct option is in the figure'; }
@@ -107,6 +115,7 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
       const fa = figShowsAnswer(q); if (fa) bad.push(`${f} ${q.id} QA-B1-FIG: ${fa}`);
       if (figCount(q)) bad.push(`${f} ${q.id} QA-B2-FIGCOUNT: bars of repeated factors give the index away`);
       if (mixedNum(q)) bad.push(`${f} ${q.id} MARKING-MIXED-01: num "as a mixed number / improper fraction" accepts the question's own number`);
+      const tc = testCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (tc) bad.push(`${f} ${q.id} QA-B3A-TESTCOPY: copies unit test item ${tc}`);
       if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
       if (!ownData(q)) bad.push(`${f} ${q.id} QA-CD-TABLE: "your table/graph" without its own data (prints alone without it)`);
       if (q.origin === 'CREATE_NEW' && !q.src) bad.push(`${f} ${q.id} QA-B1-SRC: CREATE_NEW without src`);
@@ -119,12 +128,17 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   orderDup(['A vein brings blood back to the heart', 'The left side pumps it', 'A vein brings it back to the heart'])].every(Boolean)
   && !orderDup(['The right side of the heart pumps it', 'The left side of the heart pumps it'])
   && !figShowsAnswer({ lvl: 'E', type: 'num', answer: 6, prompt: 'Which integer is closest to √40?', fig: { kind: 'numline', ticks: [[36, '36 = 6²']] } })
+  && !!figShowsAnswer({ lvl: 'M', type: 'num', answer: 12, prompt: "The rule is 'add 5'. The 6th term is 37. What is the 1st term?", fig: { kind: 'numline', marks: [37], hops: [{ from: 12, by: 5, n: 5 }] } })
   && supPlain({ q: { type: 'short', accept: ['3^8', '3⁸'] } }).length === 1 && !supPlain({ type: 'short', accept: ['3^8', '/^3\\s*(?:\\^8|⁸)$/'] }).length
   && tolBetween({ type: 'num', tol: 0.045, answer: -0.65, prompt: 'Write a number between −0.6 and −0.7 with 2 d.p.' }) && !tolBetween({ type: 'num', tol: 0, answer: -0.65, prompt: 'Write a number between −0.6 and −0.7 with 2 d.p.' })
   && nePlain({ type: 'short', accept: ['≠', '!='] }).length === 1 && !nePlain({ type: 'short', accept: ['≠', '/^\\s*!=\\s*$/'] }).length
   && figCount({ lvl: 'H', prompt: 'Write 8 × 2⁵ as a single power of 2.', fig: { kind: 'bars', rows: [{ label: '8', segs: [{ t: '2' }, { t: '2' }, { t: '2' }] }] } })
   && !figCount({ lvl: 'E', prompt: 'Simplify 3² × 3⁶.', fig: { kind: 'bars', rows: [{ segs: [{ t: '3' }, { t: '3' }] }] } })
   && mixedNum({ type: 'num', prompt: 'Write 4 3/5 as an improper fraction.' }) && !mixedNum({ type: 'short', prompt: 'Write the mixed number 4 3/5 as an improper fraction.' })
+  && testCopy({ prompt: 'What is a virus particle made of?', options: [{ t: 'A nucleus, cytoplasm and cell membrane' }, { t: 'Many cells joined together' }, { t: 'Genetic material inside a protein coat' }, { t: 'Chloroplasts' }] },
+    [{ id: 'T', prompt: 'What is a virus made of?', options: [{ t: 'A nucleus, cytoplasm and cell membrane' }, { t: 'A cell wall and chloroplasts' }, { t: 'Genetic material inside a protein coat' }, { t: 'Many cells joined together' }] }]) === 'T'
+  && !testCopy({ prompt: 'Which is the word equation for photosynthesis?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] },
+    [{ id: 'T', prompt: 'A student summarises what happens inside a chloroplast in sunlight. Which summary is right?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] }])
   && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
   && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
