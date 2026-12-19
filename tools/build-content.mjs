@@ -132,7 +132,7 @@ export function validate(c) {
       if (!s.req.some(WRITTEN)) errs.push(`section ${s.id}: Core needs a written-reasoning question`);
       s.req.forEach(q => { if (!q.twin && q.type !== 'sim') warn.push(`section ${s.id} ${q.id}: Core question without a similar (twin) question`); });
     }
-    s.adv.forEach(q => { if (!/^\* Advanced\./.test(q.prompt)) errs.push(`section ${s.id} ${q.id}: advanced prompt must start "* Advanced."`); });
+    s.adv.forEach(q => { if ((!q.lvl || q.lvl === 'C') && !/^\* Advanced\./.test(q.prompt)) errs.push(`section ${s.id} ${q.id}: advanced prompt must start "* Advanced."`); });
     [...s.req, ...s.prac, ...s.adv, ...(s.more || []), ...(s.retired || []), ...(s.rd ? [s.rd.first, ...s.rd.close, ...s.rd.lang, s.rd.write] : [])].forEach(q => checkQ(q, `section ${s.id}`));
     ext.forEach(q => { checkQ({ ...q, tier: 'ext' }, `section ${s.id} extreme`); if (q.diff !== 'VH') errs.push(`section ${s.id} ${q.id}: Extreme questions are Very hard (VH)`); });
     if (ext.length && c.unit && !c.unit.young && c.unit.stage >= 5 && !ext.some(q => q.type === 'para')) errs.push(`section ${s.id}: Extreme needs a paragraph question from Stage 5`);
