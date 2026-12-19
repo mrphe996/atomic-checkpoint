@@ -137,3 +137,8 @@ test('simplify accepts a coefficient written as a fraction', () => {
   for (const a of ['17 - 3d/2', '17-1.5d']) assert.ok(G.grade(q, a).ok, a);
   assert.ok(!G.grade(q, '20-3-3d/2').ok);
 });
+test('a named line keeps its letter', () => {
+  const q = { type: 'short', prompt: 'Write the equation of the line of symmetry.', accept: ['x = 4'] };
+  assert.ok(G.grade(q, 'x=4').ok); assert.ok(!G.grade(q, 'y = 4').ok); assert.ok(!G.grade(q, '4').ok);
+  const r = { type: 'short', prompt: 'Solve 2x = 8.', accept: ['x = 4'] }; assert.ok(G.grade(r, '4').ok);
+});
