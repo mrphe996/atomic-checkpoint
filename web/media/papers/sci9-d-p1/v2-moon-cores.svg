@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="490" viewBox="0 0 720 490" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="490" fill="#fff"/>
+<circle cx="210.0" cy="220.0" r="191.1" fill="#F2C98F" stroke="#222222" stroke-width="2"/>
+<circle cx="210.0" cy="220.0" r="187.1" fill="none" stroke="#8D6E4A" stroke-width="3"/>
+<circle cx="210.0" cy="220.0" r="104.4" fill="#A9AEB6" stroke="#222222" stroke-width="1.5"/>
+<circle cx="560.0" cy="220.0" r="52.1" fill="#F2C98F" stroke="#222222" stroke-width="2"/>
+<circle cx="560.0" cy="220.0" r="48.1" fill="none" stroke="#8D6E4A" stroke-width="3"/>
+<circle cx="560.0" cy="220.0" r="10.5" fill="#A9AEB6" stroke="#222222" stroke-width="1.5"/>
+<line x1="337.0" y1="35.0" x2="290.0" y2="49.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="290.0" cy="49.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="346.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">crust</text>
+<line x1="357.0" y1="87.0" x2="300.0" y2="110.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="300.0" cy="110.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="366.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">mantle</text>
+<line x1="377.0" y1="325.0" x2="260.0" y2="280.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="260.0" cy="280.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="386.0" y="330.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">iron core</text>
+<line x1="627.0" y1="125.0" x2="585.0" y2="195.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="585.0" cy="195.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="636.0" y="130.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">mantle</text>
+<line x1="637.0" y1="295.0" x2="566.0" y2="228.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="566.0" cy="228.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="646.0" y="300.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">iron core</text>
+<text x="210.0" y="440.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Earth</text>
+<text x="560.0" y="305.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Moon</text>
+<text x="380.0" y="470.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">drawn to the same scale</text>
+</svg>
