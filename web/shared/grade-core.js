@@ -74,7 +74,8 @@
   // a pattern sees what was typed, then (if that fails) the same text with the typed minus as "-" and a final full stop dropped
   // and, for an answer typed with its working ("1 − 0.15 = 0.85"), what comes after the last "="
   const reOk = (re, raw) => { const c = String(raw).replace(/[−–]/g, '-').trim().replace(/[.!]+$/, '').trim(); const lead = c.replace(/\s*[,;:(-]?\s*\b(because|since|as|so)\b[\s\S]*$/i, '').trim();   // "Day 8 because 67 > 60": the answer comes before its reason
-    return re.test(raw) || re.test(c) || (c.includes('=') && re.test(c.split('=').pop().trim())) || (lead !== c && lead !== '' && re.test(lead)); };
+    const tail = (c.match(/\b(?:so|therefore|answer:?)\s+([^=]*)$/i) || [])[1];   // "5 ÷ 8 = 0.625 m so 62.5 cm": the answer comes after its working
+    return re.test(raw) || re.test(c) || (c.includes('=') && re.test(c.split('=').pop().trim())) || (lead !== c && lead !== '' && re.test(lead)) || (!!tail && re.test(tail.trim())); };
   function typedOk(raw, accept, strict) {
     if (strict) { const t = expand(raw); if (!t) return false;
       return (accept || []).some(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return reOk(new RegExp(a.slice(1, k), a.slice(k + 1) || 'i'), String(raw).replace(/[‘’]/g, "'")); } catch (e) { return false; } } return expand(a) === t; }); }

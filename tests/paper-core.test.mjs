@@ -217,4 +217,8 @@ t('a steps answer with a word before the number', () => {
   assert.ok(G.grade(q, { w: [], v: 'week 25' }).ok); assert.ok(G.grade(q, { w: [], v: 'Week 25' }).ok); assert.ok(!G.grade(q, { w: [], v: 'week 24' }).ok);
   assert.ok(G.grade(q, { w: [], v: 'about 25' }).ok);
 });
+t('a short answer after its working and "so" is read', () => {
+  const re = ['/^\\s*62\\.5\\s*(cm)?\\s*$/i'];
+  assert.ok(G.typedOk('5 ÷ 8 = 0.625 m so 62.5 cm', re)); assert.ok(!G.typedOk('5 ÷ 8 = 0.625 m so 0.625', re)); assert.ok(!G.typedOk('0.625', re));
+});
 console.log(`${n} passed`);
