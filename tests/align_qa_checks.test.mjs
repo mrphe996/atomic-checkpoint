@@ -49,10 +49,10 @@ WRONG_REQ['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 w
 WRONG_REQ['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
 WRONG_REQ['stage18-unit06'] = ['6.1', '6.2']; WRONG_REQ['stage18-unit07'] = ['7.1', '7.2', '7.3', '7.4', '7.5', '7.6'];   // Batch 3 wave B, Maths B (a lesson is added when its rewrite is done)
 // batch-rules 11 (wave C on): explain/para in these lessons carry 3 wrong answers (verdict, fact, rule reversed), all checked below full above
-const WRONG3 = { 'stage18-unit08': ['8.1', '8.2', '8.3'] };   // Batch 3 wave C, Maths B (a lesson is added when its rewrite is done)
+const WRONG3 = { 'stage18-unit08': ['8.1', '8.2', '8.3'], 'stage18-unit09': ['9.1'] };   // Batch 3 wave C, Maths B (a lesson is added when its rewrite is done)
 WRONG3['stage8-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave B, Science A (rule 11 applied to finished lessons too; a lesson is added when its rewrite is done)
 WRONG3['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B (rule 11 applied to all six lessons)
-WRONG3['stage17-unit11'] = ['11.1', '11.2']; WRONG3['stage17-unit12'] = [];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3']; WRONG3['stage17-unit12'] = [];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
