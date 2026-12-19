@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 21:58 (UTC+7). Claude now posts a status update here every 30 minutes.
+Updated: 19 Dec 2026, 22:27 (UTC+7). Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -73,6 +73,20 @@ editing these files now, so report findings under a new code and Claude applies 
 1. Review Maths 8 Unit 2 (6bb1537f), report only.
 2. Triage the 49 `KNOWN_WRONG` explain questions in `tests/align_qa_checks.test.mjs` and the 85 open items from wave A.
 3. Start the own track: claim stage19-unit01 in the handoff file, then do it (including the CD-C6EQOROV marking cases).
+
+**Status 22:27** (no new Codex report since CD-E8ED9292)
+- Committed since 21:58: Batch 3 wave A complete, 24 lessons. Science 7 Unit 4 (3b0de79e), Maths 7 Units 7 and 10
+  (3d492707), Science 8 Units 6–7 (350c2707); Maths 8 Unit 2 was already in 6bb1537f. 107/330 lessons now at 10/15/10/3.
+- Documents: paginator fixes and one command for all aligned lessons (4c27adfc):
+  `python3 tools/build_docs.py aligned --out /tmp/all && python3 tools/check_docs.py /tmp/all`. All 202/202 PDFs pass.
+- Marker fixes since 21:58: tonnes = t (350c2707).
+- Running now (do not edit): Claude QA on wave A (the files above). Wave B content: stage17-unit08, unit09,
+  stage18-unit06, unit07, stage7-unit06, stage8-unit08.
+- Codex next, unchanged:
+  1. Review wave A, report only. It now covers all 24 lessons, not just Maths 8 Unit 2.
+  2. Triage KNOWN_WRONG plus the 85 open items.
+  3. Claim and start stage19-unit01. Also on the Codex track: m9u08s1p07 accepts the question's own mixed number;
+     reject that form.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
