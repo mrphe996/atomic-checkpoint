@@ -71,10 +71,10 @@ WRONG3['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Sci
 WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B (a lesson is added when its rewrite is done)
 WRONG3['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B, Unit 9 (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit12'] = ['12.1', '12.2', '12.3']; WRONG3['stage18-unit13'] = ['13.1', '13.2'];   // Batch 4, Maths B (a lesson is added when its rewrite is done)
-WRONG3['stage18-unit14'] = ['14.1', '14.2'];   // Batch 4, Maths B unit 14 (a lesson is added when its rewrite is done)
+WRONG3['stage18-unit14'] = ['14.1', '14.2', '14.3', '14.4'];   // Batch 4, Maths B unit 14 (a lesson is added when its rewrite is done)
 WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
-WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
@@ -126,8 +126,9 @@ const distil = q => DISTIL.test(strs(q).join(' | '));
 // QA-B3C-NUMCOPY (files in NUMCOPY): a Practice item whose prompt has the same 2+ numbers ≥ 10 as a unit test item copies it in another format
 // (S7 9.2 Core r7 '12 g carbon + 32 g oxygen' = unit test B q23 as num). shortcut: whole course gives 18 hits to read by hand, so only listed units; add a unit once its hits are read
 const NUMCOPY = new Set(['stage7-unit09.json', 'stage7-unit10.json']);
-WRONG3['stage7-unit10'] = ['10.1', '10.2', '10.3'];   // Batch 4, Science B, Unit 10 (a lesson is added when its rewrite is done)
-const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => parseFloat(x) >= 10).sort().join(' ');
+WRONG3['stage7-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science B, Unit 10 (a lesson is added when its rewrite is done)
+// QA-B4-NUMCOPY-SMALL: numbers below 10 count too (S7 10.3 Core r6 '5 kg bag, 9.8 N per kg' = unit test B q25); only 0, 1, 10 and 100 are too common to count
+const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => !['0', '1', '10', '100'].includes(x)).sort().join(' ');
 const numCopy = (q, tests) => { const k = bigNums(q.prompt); return k.includes(' ') ? (tests.find(t => bigNums(t.prompt + ' ' + (t.ctx || '')) === k) || {}).id : undefined; };
 const bad = [];
 for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|17|18|19)-unit\d+\.json$/.test(f))) {
@@ -186,6 +187,7 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [5.5, 3], [1.5, 3]] }], caps: ['rhombus'] } }) && !capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [6.4, 3.2], [2.4, 3.2]] }], caps: ['rhombus'] } })
   && numCopy({ prompt: '12 g of carbon reacts with 32 g of oxygen. Mass of carbon dioxide?' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }]) === 'T'
   && !numCopy({ prompt: 'A sealed flask holds 6 g of carbon and 16 g of oxygen.' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }])
+  && numCopy({ prompt: 'On Earth, 1 kg weighs about 9.8 N. Weight of a 5 kg bag?' }, [{ id: 'T', prompt: 'A bag of rice has a mass of 5 kg. What would it weigh on Earth? (g = 9.8 N/kg)' }]) === 'T'
   && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
   && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
