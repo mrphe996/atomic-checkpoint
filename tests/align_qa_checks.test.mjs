@@ -60,9 +60,9 @@ Object.assign(WRONG3, { 'stage17-unit08': ['8.1', '8.2', '8.3', '8.4'], 'stage17
 const capShape = q => { const f = q.fig; if (!f || f.kind !== 'row') return null; return (f.items || []).map((it, i) => [it, (f.caps || [])[i] || '']).find(([it, c]) => /rhomb|square/i.test(c) && it.kind === 'shape' && (it.pts || []).length === 4
   && (s => Math.max(...s) / Math.min(...s) > 1.02)(it.pts.map((p, j, a) => Math.hypot(p[0] - a[(j + 1) % 4][0], p[1] - a[(j + 1) % 4][1])))) ? 'shape captioned rhombus/square has unequal sides' : null; };
 const NEED_ANY = new Set(['m7u09s1p09', 'm8u06s1n07', 'm8u06s1n17']);   // "any N of M" by design: the prompt names no N parts (rule 11 asks need = N only when it does)
-WRONG3['stage7-unit08'] = ['8.1', '8.2'];   // Batch 3 wave C, Science A (a lesson is added when its rewrite is done)
+WRONG3['stage7-unit08'] = ['8.1', '8.2', '8.3'];   // Batch 3 wave C, Science A (a lesson is added when its rewrite is done)
 WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B (a lesson is added when its rewrite is done)
-WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
