@@ -122,3 +122,8 @@ test('powers: a raised digit is part of the answer', () => {
   for (const a of ['3⁸', '3^8', '3 ^ 8']) assert.ok(G.grade(q, a).ok, a);
   for (const a of ['3', '38']) assert.ok(!G.grade(q, a).ok, a);
 });
+test('spelled-out units count as the unit (QA-B2-UNITW)', () => {
+  const n = (unit, answer) => ({ type: 'num', prompt: 'How long is it?', answer, unit });
+  for (const [u, a, r] of [['cm', 14.3, '14.3 centimetres'], ['mm', 5, '5 millimetres'], ['km', 2, '2 kilometres'], ['ml', 250, '250 millilitres'], ['°C', 8.8, '8.8 degrees'], ['°C', -3, '-3 degrees C'], ['°', 50, '50 degrees']]) assert.ok(ok(n(u, a), { v: r }), r);
+  assert.ok(!ok(n('°', 50), { v: '50 °C' })); assert.ok(!ok(n('°C', 5), { v: '5 kg' }));
+});

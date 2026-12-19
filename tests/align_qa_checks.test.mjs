@@ -8,11 +8,26 @@
 // 5. MARKING-SUP-01 (Maths units, every short answer incl. lesson tries, video stops, tests): no plain accept holds a superscript
 //    digit; grade-core normText drops them, so the accept "3⁸" also took "3". Write "3^8" and put the ⁸ form in a /regex/.
 // 6. MARKING-NE-01 (same scope): no plain accept holds "!"; normText drops it, so the accept "!=" also took "=". Use a /regex/.
+// 7. MARKING-TOL-01 (aligned lessons): a "number between two limits" answer has tol 0 and lists the right values in accept;
+//    a tolerance band took the limits themselves (m8u04s1r08 tol 0.045 took −0.6 and −0.71).
+// 8. QA-B2-WRONG (every unit): each string in a question's `wrong` array (a known-wrong answer that reuses the model's keywords:
+//    right words with the wrong conclusion, swapped roles, a missing reason) scores below full marks on shared/grade-core.js.
+//    In the WRONG_REQ lessons every explain/para Practice question carries at least one.
+// 9. QA-B2-FIGCOUNT (aligned lessons): a Medium/Hard/Challenge index question has no bars picture of repeated factors
+//    (2, 2, 2 …): counting the boxes gives the index (m8u01s4a01 drew 8 as 2, 2, 2 beside 2⁵).
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
-import fs from 'node:fs';
+import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
+const G = createRequire(import.meta.url)(ROOT + 'shared/grade-core.js');
+const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', '4.3', '4.4', '4.5'], 'stage18-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage18-unit03': ['3.1', '3.2'],
+  'stage7-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage7-unit05': ['5.1', '5.2'], 'stage8-unit03': ['3.1', '3.2'], 'stage8-unit04': ['4.1', '4.2'], 'stage8-unit05': ['5.1', '5.2', '5.3'] };   // Batch 2 wave A; add lessons as their QA writes wrong answers
+const wrongFull = q => (q.wrong || []).filter(w => G.grade(q, w).ok);
+const figCount = q => q.fig && q.fig.kind === 'bars' && ['M', 'H', 'C'].includes(q.lvl) && /[⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐⁿˣ]|\^|\bpowers?\b|\bind(ex|ices)\b/i.test(q.prompt || '')
+  && (q.fig.rows || []).some(r => (r.segs || []).some((g, i, a) => g.t !== '?' && a.findIndex(h => h.t === g.t) !== i));
 const KNOWN = new Set();   // m7u02s1a02 (area model showed 2(x + 1) = 2x + 2) fixed in Batch 2: picture removed
-const KNOWN_BRAND = new Set(['stage9-unit04.json']);   // shortcut: not Science A's file (8 hits + content/authoring s9u04.py, s9_hard_bank.py); remove once its owner fixes it
+const KNOWN_TOL = new Set();   // m7u04s1r08 now tol 0 + accept 3.41…3.49 (QA Batch 2a)
+const tolBetween = q => q.type === 'num' && q.tol > 0 && /\bbetween\s+[−-]?\d[\d.]*\s+and\s+[−-]?\d/i.test(q.prompt || '') && !/\b(estimate|nearest|round|correct to)\b/i.test(q.prompt || '');
+const KNOWN_BRAND = new Set();   // stage9-unit04.json fixed in Batch 2 (lead commit 40ab6008), checked again in wave B
 const norm = s => String(s).replace(/[−–]/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1');
 const tok = (s, v) => new RegExp('(^|[^\\d.])' + String(v).replace('.', '\\.').replace('-', '-?') + '(?![\\d.]*\\d)').test(norm(s));
 const strs = (v, o = []) => { if (typeof v === 'string') o.push(v); else if (Array.isArray(v)) v.forEach(x => strs(x, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['kind', 'src', 'f'].includes(k)) strs(x, o); return o; };
@@ -48,12 +63,18 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
   if (/Camday (number|mass)/.test(raw) && !KNOWN_BRAND.has(f)) bad.push(`${f} QA-B2-BRAND: "Camday number" (the rename hit "Atomic number")`);
   if (/^stage1[789]-/.test(f)) for (const q of supPlain(U)) bad.push(`${f} ${q.id} MARKING-SUP-01: plain accept with a superscript digit`);
   if (/^stage1[789]-/.test(f)) for (const q of nePlain(U)) bad.push(`${f} ${q.id} MARKING-NE-01: plain accept with "!" (normText drops it: "!=" took "=")`);
+  const unit = f.slice(0, -5);
+  for (const s of U.sections) for (const p of [...POOLS, 'reserve']) for (const q of s[p] || []) {
+    for (const w of wrongFull(q)) bad.push(`${f} ${q.id} QA-B2-WRONG: known-wrong answer scores full: "${w.slice(0, 80)}"`);
+    if ((WRONG_REQ[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && !(q.wrong || []).length) bad.push(`${f} ${q.id} QA-B2-WRONG: explain/para without a wrong answer`); }
   for (const s of U.sections) { if (!(s.prac || []).some(q => q.lvl)) continue;
     const seen = new Map(); for (const p of [...POOLS, 'ext']) for (const q of s[p] || []) { const sh = String(q.prompt || q.q || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[−-]?\d+(?:[.,]\d+)?/g, '#');   // a sign change is a number swap too
       const o = seen.get(sh); if (o && (o.lvl !== 'E' || q.lvl !== 'E')) bad.push(`${f} ${q.id} QA-B1-REPEAT: number-only repeat of ${o.id}`); else if (!o) seen.set(sh, q); }   // Easy may repeat a skill with new numbers
     for (const p of POOLS) for (const q of s[p] || []) { if (KNOWN.has(q.id)) continue;
       const fa = figShowsAnswer(q); if (fa) bad.push(`${f} ${q.id} QA-B1-FIG: ${fa}`);
+      if (figCount(q)) bad.push(`${f} ${q.id} QA-B2-FIGCOUNT: bars of repeated factors give the index away`);
       if (q.origin === 'CREATE_NEW' && !q.src) bad.push(`${f} ${q.id} QA-B1-SRC: CREATE_NEW without src`);
+      if (tolBetween(q) && !KNOWN_TOL.has(q.id)) bad.push(`${f} ${q.id} MARKING-TOL-01: "between" answer with tol ${q.tol} (accepts the limits)`);
       const od = q.type === 'order' && orderDup(q.items || []); if (od) bad.push(`${f} ${q.id} QA-B1-ORDER: "${od[0]}" / "${od[1]}"`); } }
 }
 // self-checks: each rule catches the Batch 1 case it was written for
@@ -63,7 +84,12 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && !orderDup(['The right side of the heart pumps it', 'The left side of the heart pumps it'])
   && !figShowsAnswer({ lvl: 'E', type: 'num', answer: 6, prompt: 'Which integer is closest to √40?', fig: { kind: 'numline', ticks: [[36, '36 = 6²']] } })
   && supPlain({ q: { type: 'short', accept: ['3^8', '3⁸'] } }).length === 1 && !supPlain({ type: 'short', accept: ['3^8', '/^3\\s*(?:\\^8|⁸)$/'] }).length
-  && nePlain({ type: 'short', accept: ['≠', '!='] }).length === 1 && !nePlain({ type: 'short', accept: ['≠', '/^\\s*!=\\s*$/'] }).length;
+  && tolBetween({ type: 'num', tol: 0.045, answer: -0.65, prompt: 'Write a number between −0.6 and −0.7 with 2 d.p.' }) && !tolBetween({ type: 'num', tol: 0, answer: -0.65, prompt: 'Write a number between −0.6 and −0.7 with 2 d.p.' })
+  && nePlain({ type: 'short', accept: ['≠', '!='] }).length === 1 && !nePlain({ type: 'short', accept: ['≠', '/^\\s*!=\\s*$/'] }).length
+  && figCount({ lvl: 'H', prompt: 'Write 8 × 2⁵ as a single power of 2.', fig: { kind: 'bars', rows: [{ label: '8', segs: [{ t: '2' }, { t: '2' }, { t: '2' }] }] } })
+  && !figCount({ lvl: 'E', prompt: 'Simplify 3² × 3⁶.', fig: { kind: 'bars', rows: [{ segs: [{ t: '3' }, { t: '3' }] }] } })
+  && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
+  && !wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['^(?![\\s\\S]*not support)[\\s\\S]*support'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length;
 bad.forEach(b => console.log('✗', b));
 console.log(`aligned-lesson QA checks: ${bad.length} problems, self-check ${self ? 'ok' : 'FAILED'}`);
 process.exit(bad.length || !self ? 1 : 0);
