@@ -20,7 +20,8 @@ import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
 const G = createRequire(import.meta.url)(ROOT + 'shared/grade-core.js');
 const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', '4.3', '4.4', '4.5'], 'stage18-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage18-unit03': ['3.1', '3.2'],
-  'stage7-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage7-unit05': ['5.1', '5.2'], 'stage8-unit03': ['3.1', '3.2'], 'stage8-unit04': ['4.1', '4.2'], 'stage8-unit05': ['5.1', '5.2', '5.3'] };   // Batch 2 wave A; add lessons as their QA writes wrong answers
+  'stage7-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage7-unit05': ['5.1', '5.2'], 'stage8-unit03': ['3.1', '3.2'], 'stage8-unit04': ['4.1', '4.2'], 'stage8-unit05': ['5.1', '5.2', '5.3'],
+  'stage17-unit05': ['5.1', '5.2', '5.3'], 'stage17-unit06': ['6.1', '6.2'], 'stage19-unit04': ['4.1', '4.3'] };   // Batch 2 wave A; wave B Maths A wrote its own; add lessons as their QA writes wrong answers
 const wrongFull = q => (q.wrong || []).filter(w => G.grade(q, w).ok);
 const figCount = q => q.fig && q.fig.kind === 'bars' && ['M', 'H', 'C'].includes(q.lvl) && /[⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐⁿˣ]|\^|\bpowers?\b|\bind(ex|ices)\b/i.test(q.prompt || '')
   && (q.fig.rows || []).some(r => (r.segs || []).some((g, i, a) => g.t !== '?' && a.findIndex(h => h.t === g.t) !== i));
@@ -56,6 +57,9 @@ function orderDup(items) {
 const supPlain = (o, out = []) => { if (Array.isArray(o)) o.forEach(x => supPlain(x, out)); else if (o && typeof o === 'object') {
   if (o.type === 'short' && (o.accept || []).some(a => !/^\/.+\/[a-z]*$/.test(a) && /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(a))) out.push(o); Object.values(o).forEach(x => supPlain(x, out)); } return out; };
 const nePlain = (o, out = []) => { if (o && typeof o === 'object') { if (o.type === 'short' && (o.accept || []).some(a => !/^\/.+\/[a-z]*$/.test(a) && /!/.test(a))) out.push(o); Object.values(o).forEach(x => nePlain(x, out)); } return out; };
+// SCI-DISTIL-01 (Science 7–9): simple distillation of two liquids never gives one pure liquid and then the other (s8u05s2n02, review CD-3644B43D)
+const DISTIL = /\b(ethanol|alcohol)\b[^.]{0,40}\b(boils|evaporates|comes off|collects)\b[^.]{0,10}\bfirst\b|\bwater (follows|comes (off|over) (next|second|after))|\bpure (ethanol|alcohol) (collects|comes off|distils)/i;
+const distil = q => DISTIL.test(strs(q).join(' | '));
 const bad = [];
 for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|17|18|19)-unit\d+\.json$/.test(f))) {
   const raw = fs.readFileSync(ROOT + 'web/content/' + f, 'utf8'), U = JSON.parse(raw);
@@ -65,6 +69,7 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
   if (/^stage1[789]-/.test(f)) for (const q of nePlain(U)) bad.push(`${f} ${q.id} MARKING-NE-01: plain accept with "!" (normText drops it: "!=" took "=")`);
   const unit = f.slice(0, -5);
   for (const s of U.sections) for (const p of [...POOLS, 'reserve']) for (const q of s[p] || []) {
+    if (/^stage[789]-/.test(f) && distil(q)) bad.push(`${f} ${q.id} SCI-DISTIL-01: a liquid mixture distilled as if into pure liquids in turn`);
     for (const w of wrongFull(q)) bad.push(`${f} ${q.id} QA-B2-WRONG: known-wrong answer scores full: "${w.slice(0, 80)}"`);
     if ((WRONG_REQ[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && !(q.wrong || []).length) bad.push(`${f} ${q.id} QA-B2-WRONG: explain/para without a wrong answer`); }
   for (const s of U.sections) { if (!(s.prac || []).some(q => q.lvl)) continue;
@@ -89,6 +94,8 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && figCount({ lvl: 'H', prompt: 'Write 8 × 2⁵ as a single power of 2.', fig: { kind: 'bars', rows: [{ label: '8', segs: [{ t: '2' }, { t: '2' }, { t: '2' }] }] } })
   && !figCount({ lvl: 'E', prompt: 'Simplify 3² × 3⁶.', fig: { kind: 'bars', rows: [{ segs: [{ t: '3' }, { t: '3' }] }] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
+  && distil({ reason: 'Step 2: ethanol boils first, its vapour cools in the condenser. Step 3: water follows only at a higher temperature.' })
+  && !distil({ reason: 'Ethanol evaporates more easily, so the first liquid is richer in ethanol but not pure.' })
   && !wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['^(?![\\s\\S]*not support)[\\s\\S]*support'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length;
 bad.forEach(b => console.log('✗', b));
 console.log(`aligned-lesson QA checks: ${bad.length} problems, self-check ${self ? 'ok' : 'FAILED'}`);
