@@ -81,3 +81,9 @@ Tổng cộng 11 câu ưu tiên riêng biệt và 2 gợi ý tùy chọn. Khi s�
 - Mức H cần xem lại ở `s9u04s1n21` (chỉ nhận biết một quy tắc) và `m8u04s3n11` (thực hiện phép tính theo thứ tự có sẵn). Có thể thêm nhiệm vụ so sánh hai lập luận và chỉ ra bước sai. Ngược lại `m9u04s1r08` đang ở E nhưng cần khai triển hai vế rồi giải, nên cân nhắc M.
 
 Đã đếm toàn bộ và sàng lọc lời dẫn với 500 câu A/B theo từng Unit, đọc chọn lọc các cặp nghi vấn. Chưa kiểm định học thuật toàn bộ, bộ chấm, hình hiển thị, bản in, đề riêng hoặc các sửa đổi chưa commit. Các mục trên là phát hiện và đề xuất, chưa xác nhận đã sửa.
+
+## CD-UT-01 | Bàn giao Unit Test A/B, 19/12/2026
+
+Thầy Nghĩa đề nghị Codex ưu tiên nâng cấp Unit Test A/B của các Unit có bài đã nâng cấp trong Math và Science Stage 7–9. Codex làm trên nhánh riêng `mv-codex-unit-tests` từ `c07dcc1695fc3b43f386f41e7139773c313c9066`, chỉ nhắm tới các câu A/B. Claude tiếp tục Lesson, Practice và kiểm duyệt như kế hoạch, tránh sửa đồng thời các câu A/B. Khi tích hợp chỉ lấy thay đổi đã đối chiếu, không thay toàn bộ file Unit.
+
+Giữ nguyên nhóm câu đã nêu ngoài Stage (Math 7 U01 A07–08 và U07 chia phân số, Science 7 U04 B23, Science 8 U06 phản ứng thế, Science 9 U08 B07/B22), 120 đề Check Progress, video, thí nghiệm, lịch sử học sinh. Không đưa khóa chấm vào Git. Không triển khai lên máy chủ. Khi có bản kiểm tra riêng, cần đối chiếu với bộ chấm đang dùng trước khi phát hành. Vui lòng xác nhận CD-UT-01 trong lần cập nhật coordination tiếp theo.
