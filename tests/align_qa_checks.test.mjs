@@ -15,6 +15,9 @@
 //    In the WRONG_REQ lessons every explain/para Practice question carries at least one (KNOWN_WRONG: open rubric fixes).
 // 9. QA-B2-FIGCOUNT (aligned lessons): a Medium/Hard/Challenge index question has no bars picture of repeated factors
 //    (2, 2, 2 …): counting the boxes gives the index (m8u01s4a01 drew 8 as 2, 2, 2 beside 2⁵).
+// 10. MARKING-MIXED-01 (aligned lessons): no num question asks for "a mixed number / an improper fraction" (it takes the question's own number).
+// 11. MARKING-PCT-01 (aligned lessons): a "… as a percentage" num answer has unit '%', not '×' (grade-core gave "42%" half marks for a wrong unit).
+// 11. QA-CD-TABLE (aligned lessons): a prompt that says "your table/graph" carries its own data (q.data); it may print without the other question.
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
@@ -28,6 +31,16 @@ const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', 
   'stage17-unit01': ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6'], 'stage17-unit02': ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'], 'stage18-unit11': ['11.1', '11.2', '11.3', '11.4'],
   'stage7-unit02': ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'], 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage8-unit02': ['2.1', '2.2', '2.3'], 'stage9-unit08': ['8.1', '8.2', '8.3'] };
 WRONG_REQ['stage17-unit03'].push('3.1'); WRONG_REQ['stage19-unit04'].push('4.2');
+Object.assign(WRONG_REQ, { 'stage17-unit07': ['7.1', '7.2', '7.3', '7.4', '7.5'], 'stage17-unit10': ['10.1', '10.2'] });   // Batch 3 wave A, Maths A
+// MARKING-MIXED-01 (aligned lessons): grade-core num has no mixed/improper form, so "Write 17/3 as a mixed number" as num took "17/3" itself; use type short with accept
+const mixedNum = q => q.type === 'num' && /\bas an? (mixed number|improper fraction)\b/i.test(q.prompt || '');
+// MARKING-PCT-01 (aligned lessons): a percentage answer with unit × gave "42%" half marks ("wrong unit"); use unit '%'
+const pctX = q => q.type === 'num' && q.unit === '×' && /\b(as a percentage|what percentage|percentage (of|is)|(to|into) a percentage)\b/i.test(q.prompt || '');
+// QA-CD-TABLE (CD-E8ED9292): "Use your table/graph" leans on another question's data, which a printed level set may not hold (s33a6 needed s33a5); put the data in q.data
+const ownData = q => !/\byour (results )?(table|graph|chart|bar chart)\b/i.test((q.prompt || '') + ' ' + (q.ctx || '')) || !!q.data;
+WRONG_REQ['stage18-unit02'] = ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'];   // Batch 3 wave A, Maths B (a lesson is added when its rewrite is done)
+WRONG_REQ['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 wave A, Science B (a lesson is added when its rewrite is done)
+Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': [] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
 // each needs a hand rubric fix (list in content/private/align/qa-batch2b.md). Remove an id once its rubric is fixed and a wrong answer is stored.
 const KNOWN_WRONG = new Set('m7u01s2p09 m7u01s4r08 m7u01s5r08 m7u01s5n14 m7u01s5n16 m7u02s1a04 m7u02s2a04 m7u02s6p06 m7u02s6n09 m7u02s6a03 m8u11s1p04 m8u11s1n12 m8u11s2n14 m8u11s2n19 m8u11s3p06 m9u04s2a03 u2s1r6 u2s1n06 u2s1n13 u2s1n19 u2s1a1 u2s2r7 u2s2n04 u2s4n19 u2s6r6 s8u01s1n03 s8u01s1n06 s8u01s1n07 s8u01s1a01 s8u01s1a04 s8u01s1n20 s8u01s2r04 s8u01s2n03 s8u01s2n08 s8u01s2n12 s8u01s2n14 s8u01s2a01 s8u01s3n07 s8u01s3n14 s8u01s3n17 s8u01s3a01 s8u02s1r05 s8u02s1n13 s8u02s1a01 s8u02s2r04 s8u02s2n16 s9u08s1a01 s9u08s2a01 s9u08s3a01'.split(' '));   // Batch 2 wave A; wave B Maths A and Science A wrote their own; add lessons as their QA writes wrong answers
@@ -38,6 +51,7 @@ const KNOWN = new Set();   // m7u02s1a02 (area model showed 2(x + 1) = 2x + 2) f
 const KNOWN_TOL = new Set();   // m7u04s1r08 now tol 0 + accept 3.41…3.49 (QA Batch 2a)
 const tolBetween = q => q.type === 'num' && q.tol > 0 && /\bbetween\s+[−-]?\d[\d.]*\s+and\s+[−-]?\d/i.test(q.prompt || '') && !/\b(estimate|nearest|round|correct to)\b/i.test(q.prompt || '');
 const KNOWN_BRAND = new Set();   // stage9-unit04.json fixed in Batch 2 (lead commit 40ab6008), checked again in wave B
+const KNOWN_TONNE = new Set(['u8s4a3']);   // stage7-unit08 (not yet aligned): unit "tonnes" refuses "… t"; remove once grade-core aliases t = tonnes
 const norm = s => String(s).replace(/[−–]/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1');
 const tok = (s, v) => new RegExp('(^|[^\\d.])' + String(v).replace('.', '\\.').replace('-', '-?') + '(?![\\d.]*\\d)').test(norm(s));
 const strs = (v, o = []) => { if (typeof v === 'string') o.push(v); else if (Array.isArray(v)) v.forEach(x => strs(x, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['kind', 'src', 'f'].includes(k)) strs(x, o); return o; };
@@ -80,6 +94,8 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
   for (const s of U.sections) for (const p of [...POOLS, 'reserve']) for (const q of s[p] || []) {
     if (/^stage[789]-/.test(f) && distil(q)) bad.push(`${f} ${q.id} SCI-DISTIL-01: a liquid mixture distilled as if into pure liquids in turn`);
     for (const w of wrongFull(q)) bad.push(`${f} ${q.id} QA-B2-WRONG: known-wrong answer scores full: "${w.slice(0, 80)}"`);
+    // MARKING-TONNE-01: grade-core has no t/tonnes alias, so "450 tonnes" got half on unit t (s8u06s1n05 now uses ×); clears itself once the alias exists
+    if (q.type === 'num' && /^(t|tonnes?)$/i.test(q.unit || '') && !KNOWN_TONNE.has(q.id) && !['t', 'tonnes'].every(w => G.grade(q, { v: `${q.answer} ${w}` }).ok)) bad.push(`${f} ${q.id} MARKING-TONNE-01: "${q.answer} t" and "${q.answer} tonnes" are not both accepted`);
     if ((WRONG_REQ[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && !(q.wrong || []).length && !KNOWN_WRONG.has(q.id)) bad.push(`${f} ${q.id} QA-B2-WRONG: explain/para without a wrong answer`); }
   for (const s of U.sections) { if (!(s.prac || []).some(q => q.lvl)) continue;
     const seen = new Map(); for (const p of [...POOLS, 'ext']) for (const q of s[p] || []) { const sh = String(q.prompt || q.q || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[−-]?\d+(?:[.,]\d+)?/g, '#');   // a sign change is a number swap too
@@ -87,6 +103,9 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
     for (const p of POOLS) for (const q of s[p] || []) { if (KNOWN.has(q.id)) continue;
       const fa = figShowsAnswer(q); if (fa) bad.push(`${f} ${q.id} QA-B1-FIG: ${fa}`);
       if (figCount(q)) bad.push(`${f} ${q.id} QA-B2-FIGCOUNT: bars of repeated factors give the index away`);
+      if (mixedNum(q)) bad.push(`${f} ${q.id} MARKING-MIXED-01: num "as a mixed number / improper fraction" accepts the question's own number`);
+      if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
+      if (!ownData(q)) bad.push(`${f} ${q.id} QA-CD-TABLE: "your table/graph" without its own data (prints alone without it)`);
       if (q.origin === 'CREATE_NEW' && !q.src) bad.push(`${f} ${q.id} QA-B1-SRC: CREATE_NEW without src`);
       if (tolBetween(q) && !KNOWN_TOL.has(q.id)) bad.push(`${f} ${q.id} MARKING-TOL-01: "between" answer with tol ${q.tol} (accepts the limits)`);
       const od = q.type === 'order' && orderDup(q.items || []); if (od) bad.push(`${f} ${q.id} QA-B1-ORDER: "${od[0]}" / "${od[1]}"`); } }
@@ -102,6 +121,9 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && nePlain({ type: 'short', accept: ['≠', '!='] }).length === 1 && !nePlain({ type: 'short', accept: ['≠', '/^\\s*!=\\s*$/'] }).length
   && figCount({ lvl: 'H', prompt: 'Write 8 × 2⁵ as a single power of 2.', fig: { kind: 'bars', rows: [{ label: '8', segs: [{ t: '2' }, { t: '2' }, { t: '2' }] }] } })
   && !figCount({ lvl: 'E', prompt: 'Simplify 3² × 3⁶.', fig: { kind: 'bars', rows: [{ segs: [{ t: '3' }, { t: '3' }] }] } })
+  && mixedNum({ type: 'num', prompt: 'Write 4 3/5 as an improper fraction.' }) && !mixedNum({ type: 'short', prompt: 'Write the mixed number 4 3/5 as an improper fraction.' })
+  && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
+  && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
   && distil({ reason: 'Step 2: ethanol boils first, its vapour cools in the condenser. Step 3: water follows only at a higher temperature.' })
   && !distil({ reason: 'Ethanol evaporates more easily, so the first liquid is richer in ethanol but not pure.' })
