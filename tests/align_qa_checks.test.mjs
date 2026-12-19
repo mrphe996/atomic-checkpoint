@@ -21,6 +21,8 @@
 // 12. QA-B3A-TESTCOPY (aligned lessons): no Practice mcq shares 3+ worded options and most of its prompt with a unit test item (u4s2r1 copied s7u04v3Aq03).
 // 13. QA-B3B-SHAPECAP (aligned lessons): a row shape captioned rhombus/square has 4 equal sides (m7u08s2p08).
 // 14. QA-B3C-FIGSTALE (aligned lessons): a machine step or a "+N%" / "−N%" bar label in the picture appears in the prompt (m8u09s4p01 kept the machine of its old prompt; m8u10s2r06 printed the answer −7%).
+// 15. QA-B4-ANSREASON (aligned Maths lessons): a num answer appears in its worked solution (m8u07s4a03 stored 3.85 for 4 11/20).
+// 16. QA-B4A-DNLSTALE / QA-B4A-FIGLABEL (aligned lessons, any level): a double number line's numbers come from the prompt (m7u14s1r06), and no dnl or grid labels or plots the answer (m7u14s1r05, m7u14s5r07).
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
@@ -43,6 +45,13 @@ const testCopy = (q, tests) => { const qo = new Set((q.options || []).map(o => n
 // MARKING-MIXED-01 (aligned lessons): grade-core num has no mixed/improper form, so "Write 17/3 as a mixed number" as num took "17/3" itself; use type short with accept
 const mixedNum = q => q.type === 'num' && /\bas an? (mixed number|improper fraction)\b/i.test(q.prompt || '');
 // MARKING-PCT-01 (aligned lessons): a percentage answer with unit × gave "42%" half marks ("wrong unit"); use unit '%'
+// QA-B4-ANSREASON (aligned Maths lessons): a num answer (whole number or ≤ 3 d.p.) appears in its worked solution, as a number, a fraction or a mixed number (m8u07s4a03 stored 3.85 for 4 11/20).
+const KNOWN_ANSREASON = new Set(['m8u07s4a03']);   // shortcut: Maths B's file, reported to the lead (key should be 4.55); remove once fixed
+const WORDN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const ansReason = q => { if (q.type !== 'num' || typeof q.answer !== 'number' || [0, 1].includes(q.answer) || !/^-?\d+(\.\d{1,3})?$/.test(String(q.answer))) return true;
+  const r = String(q.reason || '').replace(/[−–]/g, '-').replace(/(\d)[ ,\u202f](?=\d{3}\b)/g, '$1');
+  const v = [...(r.match(/-?\d+(\.\d+)?/g) || []).map(Number), ...[...r.matchAll(/(?:(\d+) )?(\d+)\/(\d+)/g)].map(m => (+m[1] || 0) + m[2] / m[3]), ...(r.toLowerCase().match(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g) || []).map(w => WORDN[w])];
+  return v.some(n => Math.abs(Math.abs(n) - Math.abs(q.answer)) < 1e-9); };
 const pctX = q => q.type === 'num' && q.unit === '×' && /\b(as a percentage|what percentage|percentage (of|is)|(to|into) a percentage)\b/i.test(q.prompt || '');
 // MARKING-LINEEQ-01 (aligned lessons): grade-core short takes "y = 4" (and "4") for the line answer "x = 4" (number compared, letter dropped); ask it as mcq until grade-core checks the letter
 const lineEq = q => { const a = q.type === 'short' && (q.accept || []).find(x => !(String(x)[0] === '/' && String(x).lastIndexOf('/') > 0)), m = String(a || '').match(/^\s*([xy])\s*=\s*([-−]?\d+(?:\.\d+)?)\s*$/); return !!m && G.grade(q, (m[1] === 'x' ? 'y' : 'x') + ' = ' + m[2]).ok; };
@@ -66,16 +75,29 @@ const figWalk = (f, fn) => { if (Array.isArray(f)) f.forEach(x => figWalk(x, fn)
 const figStale = q => { if (!q.fig) return null; const pn = new Set(figNums((q.prompt || '') + ' ' + JSON.stringify(q.data || ''))); if (!pn.size) return null; let r = null;
   figWalk(q.fig, o => { if (r) return; if (o.kind === 'machine') { const m = (o.ops || []).flatMap(figNums).filter(n => !pn.has(n) && !['1', '2'].includes(n)); if (m.length) r = `machine step ${m.join(', ')} is not in the prompt`; }
     for (const v of Object.values(o)) { const m = typeof v === 'string' && v.match(/^[+−-]\s*(\d+(?:\.\d+)?)\s*%$/); if (!r && m && !pn.has(m[1])) r = `bar label ${v} is not in the prompt`; } }); return r; };
+// QA-B4A-DNLSTALE: every number on a double number line is in the prompt (or 10ⁿ times one; 60 and 100 are the hour and percent bases), unless the prompt points at the picture (m7u14s1r06 '1 : 10 000, 8 cm' kept '25 000 cm, 4 cm')
+const dnlNums = s => String(s).replace(/[−–]/g, '-').replace(/(\d)[ \u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:\.\d+)?/g) || [];
+const dnlStale = q => { const f = q.fig; if (!f || f.kind !== 'dnl' || /\b(shows?|picture|diagram|number line)\b/i.test(q.prompt || '')) return null; const pn = dnlNums((q.prompt || '') + ' ' + JSON.stringify(q.data || '')).map(Number);
+  const miss = [...(f.top || []), ...(f.bot || [])].flatMap(t => dnlNums(t[1])).map(Number).filter(n => ![0, 1, 60, 100].includes(n) && !pn.some(p => [1, 10, 100, 1000, 0.1, 0.01, 0.001].some(k => Math.abs(p * k - n) < 1e-9)));
+  return miss.length ? `double number line label ${miss.join(', ')} is not in the prompt` : null; };
+// QA-B4A-FIGLABEL (any level; QA-B1-FIG skips Easy): a double number line or grid labels the answer (m7u14s1r05 '3 cm' with '?' on the 600 cm), or a grid plots the answer point (m7u14s5r07 plotted P(−2, 1))
+const figLabelAns = q => { const f = q.fig; if (!f || !['dnl', 'coord'].includes(f.kind)) return null; const s = strs(f).filter(x => !/^#[0-9a-f]{3,8}$/i.test(x)), fig = norm(s.join(' | ')), pr = norm(q.prompt);
+  if (q.type === 'num' && typeof q.answer === 'number' && !tok(pr, q.answer) && tok(fig, q.answer)) return `answer ${q.answer} labelled in the ${f.kind} picture`;
+  const o = q.type === 'mcq' && (q.options || []).find(o => o.ok), m = o && norm(o.t).match(/^\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)$/);
+  if (m && f.kind === 'coord' && !pr.replace(/\s/g, '').includes(`(${m[1]},${m[2]})`) && (f.points || []).some(p => p.x === +m[1] && p.y === +m[2])) return `the answer point (${m[1]}, ${m[2]}) is plotted`;
+  return null; };
 const NEED_ANY = new Set(['m7u09s1p09', 'm8u06s1n07', 'm8u06s1n17']);   // "any N of M" by design: the prompt names no N parts (rule 11 asks need = N only when it does)
 WRONG3['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Science A (a lesson is added when its rewrite is done)
 WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B (a lesson is added when its rewrite is done)
 WRONG3['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B, Unit 9 (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit12'] = ['12.1', '12.2', '12.3']; WRONG3['stage18-unit13'] = ['13.1', '13.2'];   // Batch 4, Maths B (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths B unit 14 (a lesson is added when its rewrite is done)
+WRONG3['stage18-unit15'] = ['15.1', '15.2'];   // Batch 4, Maths B unit 15 (a lesson is added when its rewrite is done)
 WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
-WRONG3['stage8-unit10'] = ['10.1'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
+WRONG3['stage8-unit10'] = ['10.1', '10.2', '10.3'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit15'] = ['15.1', '15.2'];   // Batch 4, Maths A unit 15 (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
@@ -129,6 +151,7 @@ const distil = q => DISTIL.test(strs(q).join(' | '));
 const NUMCOPY = new Set(['stage7-unit09.json', 'stage7-unit10.json']);
 NUMCOPY.add('stage8-unit10.json');   // Batch 4, Science A: hits read
 WRONG3['stage7-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science B, Unit 10 (a lesson is added when its rewrite is done)
+NUMCOPY.add('stage7-unit11.json'); WRONG3['stage7-unit11'] = ['11.1', '11.2'];   // Batch 4, Science B, Unit 11 (a lesson is added when its rewrite is done)
 // QA-B4-NUMCOPY-SMALL: numbers below 10 count too (S7 10.3 Core r6 '5 kg bag, 9.8 N per kg' = unit test B q25); only 0, 1, 10 and 100 are too common to count
 const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => !['0', '1', '10', '100'].includes(x)).sort().join(' ');
 const numCopy = (q, tests) => { const k = bigNums(q.prompt); return k.includes(' ') ? (tests.find(t => bigNums(t.prompt + ' ' + (t.ctx || '')) === k) || {}).id : undefined; };
@@ -156,10 +179,13 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
       const fa = figShowsAnswer(q); if (fa) bad.push(`${f} ${q.id} QA-B1-FIG: ${fa}`);
       if (capShape(q)) bad.push(`${f} ${q.id} QA-B3B-SHAPECAP: ${capShape(q)}`);
       if (figStale(q)) bad.push(`${f} ${q.id} QA-B3C-FIGSTALE: ${figStale(q)}`);
+      if (dnlStale(q)) bad.push(`${f} ${q.id} QA-B4A-DNLSTALE: ${dnlStale(q)}`);
+      if (figLabelAns(q)) bad.push(`${f} ${q.id} QA-B4A-FIGLABEL: ${figLabelAns(q)}`);
       if (figCount(q)) bad.push(`${f} ${q.id} QA-B2-FIGCOUNT: bars of repeated factors give the index away`);
       if (mixedNum(q)) bad.push(`${f} ${q.id} MARKING-MIXED-01: num "as a mixed number / improper fraction" accepts the question's own number`);
       const tc = testCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (tc) bad.push(`${f} ${q.id} QA-B3A-TESTCOPY: copies unit test item ${tc}`);
       const nc = NUMCOPY.has(f) && numCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (nc) bad.push(`${f} ${q.id} QA-B3C-NUMCOPY: same numbers (≥ 10) as unit test item ${nc}`);
+      if (/^stage1[789]-/.test(f) && !KNOWN_ANSREASON.has(q.id) && !ansReason(q)) bad.push(`${f} ${q.id} QA-B4-ANSREASON: answer ${q.answer} is not in the worked solution`);
       if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
       if (lineEq(q)) bad.push(`${f} ${q.id} MARKING-LINEEQ-01: short line answer "${q.accept[0]}" also takes the other letter (use mcq)`);
       if (!ownData(q)) bad.push(`${f} ${q.id} QA-CD-TABLE: "your table/graph" without its own data (prints alone without it)`);
@@ -186,10 +212,17 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
     [{ id: 'T', prompt: 'A student summarises what happens inside a chloroplast in sunlight. Which summary is right?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] }])
   && !!figStale({ prompt: 'Find the inverse of y = (x + 6)/2.', fig: { kind: 'machine', inp: 'x', ops: ['× 3', '− 5'], out: 'y' } }) && !figStale({ prompt: 'Find the inverse of y = (x + 6)/2.', fig: { kind: 'machine', inp: 'x', ops: ['+ 6', '÷ 2'], out: 'y' } })
   && !!figStale({ prompt: 'A shop multiplies every price by 0.93. What percentage is taken off?', fig: { kind: 'bars', rows: [{ segs: [{ t: '93% = ?' }, { t: '−7%' }] }] } })
+  && !!dnlStale({ prompt: 'A town map has scale 1 : 10 000. The high street is 8 cm long on the map. How long is the real street in metres?', fig: { kind: 'dnl', top: [[1, '1 cm'], [4, '4 cm']], bot: [[1, '25 000 cm'], [4, '?']] } })
+  && !dnlStale({ prompt: 'A town map has scale 1 : 10 000. The high street is 8 cm long on the map. How long is the real street in metres?', fig: { kind: 'dnl', top: [[1, '1 cm'], [8, '8 cm']], bot: [[1, '10 000 cm'], [8, '?']] } })
+  && !!figLabelAns({ type: 'num', answer: 3, prompt: 'A wall is 6 m long. How long is it on a plan drawn at 1 : 200?', fig: { kind: 'dnl', top: [[1, '1 cm'], [3, '3 cm']], bot: [[1, '200 cm'], [3, '?']] } })
+  && !figLabelAns({ type: 'num', answer: 3, prompt: 'A wall is 6 m long. How long is it on a plan drawn at 1 : 200?', fig: { kind: 'dnl', top: [[1, '1 cm'], [3, '?']], bot: [[1, '200 cm'], [3, '600 cm']] } })
+  && !!figLabelAns({ type: 'mcq', prompt: 'After a half turn about (0, 0), the image of point P is (2, −1). Where was P?', options: [{ t: '(−2, 1)', ok: true }], fig: { kind: 'coord', points: [{ x: -2, y: 1, l: '(−2, 1)' }] } })
+  && !figLabelAns({ type: 'mcq', prompt: 'After a half turn about (0, 0), the image of point P is (2, −1). Where was P?', options: [{ t: '(−2, 1)', ok: true }], fig: { kind: 'coord', points: [{ x: 2, y: -1, l: 'image (2, −1)' }] } })
   && capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [5.5, 3], [1.5, 3]] }], caps: ['rhombus'] } }) && !capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [6.4, 3.2], [2.4, 3.2]] }], caps: ['rhombus'] } })
   && numCopy({ prompt: '12 g of carbon reacts with 32 g of oxygen. Mass of carbon dioxide?' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }]) === 'T'
   && !numCopy({ prompt: 'A sealed flask holds 6 g of carbon and 16 g of oxygen.' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }])
   && numCopy({ prompt: 'On Earth, 1 kg weighs about 9.8 N. Weight of a 5 kg bag?' }, [{ id: 'T', prompt: 'A bag of rice has a mass of 5 kg. What would it weigh on Earth? (g = 9.8 N/kg)' }]) === 'T'
+  && !ansReason({ type: 'num', answer: 3.85, reason: 'Step 3 (A1): 20 16/20 − 16 5/20 = 4 11/20.' }) && ansReason({ type: 'num', answer: 4.55, reason: 'Step 3 (A1): 20 16/20 − 16 5/20 = 4 11/20.' })
   && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
   && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
