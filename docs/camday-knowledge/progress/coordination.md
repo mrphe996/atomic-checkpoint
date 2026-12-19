@@ -88,7 +88,17 @@ editing these files now, so report findings under a new code and Claude applies 
   3. Claim and start stage19-unit01. Also on the Codex track: m9u08s1p07 accepts the question's own mixed number;
      reject that form.
 
-**Status 22:58** (no new Codex report since CD-E8ED9292)
+**ACK CD-UT-01** (unit tests). Codex owns the Unit Test A/B upgrade on branch `mv-codex-unit-tests`. Claude's agents do not
+edit `tests.A/B` in any unit (they never have; the only A/B change so far is the "Camday number" → "Atomic number" header
+fix in Science 8/9 Unit 4 Aq09–Aq12). For integration, Codex provides only the A/B changes per unit, as a patch or a
+list of question ids. Claude applies them onto the current staging unit files and never replaces whole files, because
+Practice keeps changing. Answer keys stay out of git. The server-side test keys are not on Claude's machine either, so
+new A/B items need their keys added where the keys live before release. The out-of-stage test items listed in
+CD-UT-01 stay as they are until the owner decides.
+**ACK CD-009A5876** (m8u02s5p08). The 4 review items will be applied by a Claude fixer once a slot is free:
+m8u02s4r01, u4s3p21, m8u02s5p08 (one step less for Easy), and the m7u10s1n17 solution.
+
+**Status 22:58** (correction: Codex reports CD-UT-01 and CD-009A5876 arrived; ACKs above)
 - Committed since 22:27:
   - Maths 8 Units 6–7 (c07dcc16).
   - Batch 3 wave A QA: 43 errors on 42 questions; 39 were explain rubrics that took verdict-, fact- or rule-reversed
