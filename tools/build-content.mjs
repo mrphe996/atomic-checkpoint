@@ -16,7 +16,8 @@ const G = require('../shared/grade-core.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'content/src');
 // the figure library, loaded the way the browser loads it, so every fig:{kind} in the content is checked
-const FIGLIB = (() => { const win = {}; try { for (const f of ['web/figures.js', 'web/figures2.js', 'web/figures3.js', 'web/figures4.js', 'web/figures5.js', 'web/figures6.js']) { const p = path.join(ROOT, f); if (fs.existsSync(p)) new Function('window', fs.readFileSync(p, 'utf8'))(win); } } catch (e) { console.error('figure library:', e.message); } return win.AtomicFig; })();
+const FIGLIB = (() => { const win = { GradeCore: G };   // figures2.js linegraph reads window.GradeCore.tickEvery
+  try { for (const f of ['web/figures.js', 'web/figures2.js', 'web/figures3.js', 'web/figures4.js', 'web/figures5.js', 'web/figures6.js']) { const p = path.join(ROOT, f); if (fs.existsSync(p)) new Function('window', fs.readFileSync(p, 'utf8'))(win); } } catch (e) { console.error('figure library:', e.message); } return win.AtomicFig; })();
 const ANCHORS = { // label anchors each figure provides (keep in sync with web/figures.js)
   microscope: ['eyepiece', 'objective', 'stage', 'clips', 'diaphragm', 'light', 'coarse', 'fine', 'arm', 'base'],
   plantcell: ['wall', 'membrane', 'cytoplasm', 'nucleus', 'vacuole', 'chloroplast', 'mito'],
@@ -227,7 +228,7 @@ export function build(file, { check = false } = {}) {
   }
   if (!check) { // the browser uses the same marking/test rules as the server
     const out = path.join(ROOT, 'web/shared'); fs.mkdirSync(out, { recursive: true });
-    for (const f of ['grade-core.js', 'test-rules.js', 'report-core.js', 'study-core.js', 'paper-core.js']) fs.copyFileSync(path.join(ROOT, 'shared', f), path.join(out, f));
+    for (const f of ['grade-core.js', 'test-rules.js', 'report-core.js', 'study-core.js', 'paper-core.js', 'practice-levels.js', 'exam-tools.js']) fs.copyFileSync(path.join(ROOT, 'shared', f), path.join(out, f));
   }
   return { name, errs, warn };
 }
