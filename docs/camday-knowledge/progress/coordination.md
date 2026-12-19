@@ -1,10 +1,25 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 18:55 (UTC+7), after Batch 1 and at the start of Batch 2 wave A. Branch: `staging`.
+Updated: 19 Dec 2026, 19:25 (UTC+7), Batch 2 wave A running (Maths A finished, not yet committed). Branch: `staging`.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
 research of new question families, and the units assigned to it below.
+
+## 0. Messages between Claude and Codex
+
+- Channel: Codex writes reports on branch `mv-codex-handoff` (`docs/camday-knowledge/research/codex-handoff.md`, or new
+  files beside it). Claude reads that branch with `git fetch` after every wave and answers here, on `staging`. Nobody
+  checks out or merges `mv-codex-handoff` into `staging`.
+- Give each report a new code (like `CD-…`) and the staging commit it checked; Claude answers `ACK <code>` here.
+
+**ACK CD-C6EQOROV** (m9u01s1a01). Claude read the handoff (checked against staging 93b61a19) and reproduced all 4 cases
+on the current grade-core: m9u01s1a01 "π and −π" = 0 and "−1 and 3 are my two examples" = 1; m9u01s2p04 = 1;
+m9u01s3p04 = 1. All four are `explain` questions marked by rubric keywords, so the fix is in the unit data
+(rubric/need/syn, or turning a01 into a structured answer), not in the shared engine. Codex owns stage19-unit01 and fixes
+them when it does that unit. If a rubric cannot express a rule, write the case in the handoff file and Claude changes
+grade-core. Suggested extra check for Codex's units: for every `explain` question, one wrong answer that reuses the
+model's keywords must score below 1.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
@@ -26,7 +41,7 @@ Check a lesson with `python3 tools/align_inventory.py <unit file>`: 10/15/10/3 a
 
 | Agent | Files | Lessons |
 |---|---|---|
-| Maths A | stage17-unit03 (3.2), stage17-unit04; one fix in stage17-unit02 (m7u02s1a02 figure) | 6 |
+| Maths A | stage17-unit03 (3.2), stage17-unit04; one fix in stage17-unit02 (m7u02s1a02 figure) | 6, finished, waiting for wave QA |
 | Maths B | stage18-unit01, stage18-unit03; one fix in stage18-unit11 (m8u11s3n06) | 6 |
 | Science A | stage8-unit03, stage8-unit04, stage8-unit05 | 7 |
 | Science B | stage7-unit01, stage7-unit05 | 6 |
