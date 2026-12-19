@@ -225,4 +225,9 @@ t('working "80 ÷ 9/10" divides by the fraction', () => {
   const q = { type: 'steps', answer: 1, tol: 0.01, pts: 2, methods: [[88.889]] };
   assert.equal(G.grade(q, { w: ['80 ÷ 9/10'], v: '1' }).work.frac, 1); assert.equal(G.grade(q, { w: ['80 ÷ 9'], v: '1' }).work.frac, 0);
 });
+t('a steps answer written as a sentence', () => {
+  const q = { type: 'steps', answer: 15, tol: 0.01, pts: 2, methods: [] };
+  assert.ok(G.grade(q, { w: [], v: 'The atlas costs $15' }).ok); assert.ok(G.grade(q, { w: [], v: 'The answer is 15' }).ok);
+  assert.ok(!G.grade(q, { w: [], v: 'The answer is 16' }).ok);
+});
 console.log(`${n} passed`);
