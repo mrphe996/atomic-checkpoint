@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="340" viewBox="0 0 660 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="340" fill="#fff"/>
+<rect x="0.0" y="150.0" width="660.0" height="190.0" rx="0" fill="#EFE6D6" stroke="none" stroke-width="0"/>
+<line x1="0.0" y1="150.0" x2="660.0" y2="150.0" stroke="#7A6A4F" stroke-width="2.5"/>
+<path d="M 510.0 150.0 L 509.4 157.5 L 507.8 164.9 L 505.0 172.2 L 501.2 179.4 L 496.3 186.4 L 490.4 193.1 L 483.5 199.6 L 475.6 205.8 L 466.9 211.7 L 457.3 217.2 L 446.9 222.2 L 435.8 226.9 L 424.0 231.0 L 411.7 234.6 L 398.9 237.8 L 385.6 240.4 L 372.0 242.4 L 358.2 243.8 L 344.1 244.7 L 330.0 245.0 L 315.9 244.7 L 301.8 243.8 L 288.0 242.4 L 274.4 240.4 L 261.1 237.8 L 248.3 234.6 L 236.0 231.0 L 224.2 226.9 L 213.1 222.2 L 202.7 217.2 L 193.1 211.7 L 184.4 205.8 L 176.5 199.6 L 169.6 193.1 L 163.7 186.4 L 158.8 179.4 L 155.0 172.2 L 152.2 164.9 L 150.6 157.5 L 150.0 150.0 Z" fill="#DCEBFA" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="150.0" y1="151.0" x2="510.0" y2="151.0" stroke="#0149AF" stroke-width="2"/>
+<path d="M 300 254 q 6 10 0 14 q -6 -4 0 -14" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 300 276 q 6 10 0 14 q -6 -4 0 -14" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<path d="M 300 298 q 6 10 0 14 q -6 -4 0 -14" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="318.0" y="282.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="600">every night: loses 1/4 of its water</text>
+<rect x="560.0" y="90.0" width="56.0" height="60.0" rx="6" fill="#D9D9D9" stroke="#222222" stroke-width="2"/>
+<text x="588.0" y="126.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">pump</text>
+<path d="M 560 110 L 470 110 L 470 140" fill="none" stroke="#8A8A8A" stroke-width="6"/>
+<line x1="470.0" y1="138.0" x2="470.0" y2="168.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 466.1 159.9 L 470.0 168.0 L 473.9 159.9 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="640.0" y="40.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="600">every morning: adds 300 litres</text>
+</svg>

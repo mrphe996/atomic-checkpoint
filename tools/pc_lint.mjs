@@ -28,8 +28,10 @@ export function patternBugs(re, model = '', explain = true) {
   const body = (s.match(/^\/([\s\S]*)\/[a-z]*$/) || [, s])[1]; let k = 0;
   while (body.startsWith('(?=', k) || body.startsWith('(?!', k)) { let d = 0, i = k; for (; i < body.length; i++) { if (body[i] === '\\') { i++; continue; } if (body[i] === '(') d++; else if (body[i] === ')' && --d === 0) break; } k = i + 1; }
   if (r && k > 0 && k < body.length && !/^(\[\\s\\S\][*+]|\.[*+]|\[\^\.\][*+]|\|)/.test(body.slice(k))) out.push('ANCHOR a leading lookahead without ^ only sees the text after the match: write ^(?=…)[\\s\\S]*(…)');
-  // ₂ is not a word character, so \b right after it fails when the answer ends there (sci9-i-p1 6b, 19 Dec)
-  if (/[₀-₉⁰-⁹¹²³⁺⁻]\]?\\b/.test(s)) out.push('a \\b straight after a subscript or superscript never matches at the end of an answer: use (?!\\w)');
+  // a control character in a pattern ("\b" written in a non-raw Python string becomes a backspace) silently never matches (MARKING-018, mat9-j)
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s)) out.push('a control character (often a backspace from "\\b" in a non-raw Python string) is in the pattern: it never matches');
+  // ₂, π, ° and % are not word characters, so \b right after them (also "(π|pi)\b") fails before a space or the end (sci9-i-p1 6b; mat9-g-p2 2a, MARKING-017)
+  if (/[₀-₉⁰-⁹¹²³⁺⁻π°%](\|[^()\\]*\))?\)?\]?\\b/.test(s)) out.push('a \\b straight after a subscript, superscript, π, ° or % never matches before a space or at the end of an answer: use (?!\\w)');
   // a [^.]{n} span next to a decimal anchor (0?\.36, 4\.5) breaks on any other decimal inside it: "add to 0.42 A but A1 reads 0.36" (MARKING-011)
   for (const m of body.matchAll(/\[\^\.\]\{\d*,?\d*\}/g)) {
     const after = body.slice(m.index + m[0].length); let g = after.slice(0, 12);

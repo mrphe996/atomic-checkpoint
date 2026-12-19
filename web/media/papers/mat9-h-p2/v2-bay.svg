@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="360" fill="#fff"/>
+<path d="M 230.0 290.0 L 530.0 290.0 L 451.3 73.9 L 151.3 73.9 Z" fill="#F2F2F2" stroke="#222222" stroke-width="3"/>
+<text x="220.0" y="314.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">A</text>
+<text x="542.0" y="314.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">B</text>
+<text x="463.3" y="65.9" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">C</text>
+<text x="137.3" y="65.9" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">D</text>
+<text x="244.0" y="274.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="16" font-weight="700">(3x − y)°</text>
+<text x="496.0" y="274.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="16" font-weight="700">(x + 3y)°</text>
+<text x="441.3" y="103.9" fill="#0149AF" stroke="none" text-anchor="end" font-size="16" font-weight="700">(2x + y + 20)°</text>
+<text x="644.0" y="346.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

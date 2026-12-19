@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="400" fill="#fff"/>
+<line x1="110.0" y1="340.0" x2="590.0" y2="340.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="345.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="110.0" y1="325.5" x2="590.0" y2="325.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="311.0" x2="590.0" y2="311.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="316.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="110.0" y1="296.5" x2="590.0" y2="296.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="282.0" x2="590.0" y2="282.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="287.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="110.0" y1="267.5" x2="590.0" y2="267.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="253.0" x2="590.0" y2="253.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="258.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="110.0" y1="238.5" x2="590.0" y2="238.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="224.0" x2="590.0" y2="224.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="229.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="110.0" y1="209.5" x2="590.0" y2="209.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="195.0" x2="590.0" y2="195.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<line x1="110.0" y1="180.5" x2="590.0" y2="180.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="166.0" x2="590.0" y2="166.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="171.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<line x1="110.0" y1="151.5" x2="590.0" y2="151.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="137.0" x2="590.0" y2="137.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="142.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">70</text>
+<line x1="110.0" y1="122.5" x2="590.0" y2="122.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="108.0" x2="590.0" y2="108.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="113.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">80</text>
+<line x1="110.0" y1="93.5" x2="590.0" y2="93.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="79.0" x2="590.0" y2="79.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="84.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">90</text>
+<line x1="110.0" y1="64.5" x2="590.0" y2="64.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="50.0" x2="590.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<rect x="145.0" y="325.5" width="90.0" height="14.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="190.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">hatched in the forest,</text>
+<text x="190.0" y="379.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">no stoat trapping</text>
+<rect x="305.0" y="209.5" width="90.0" height="130.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="350.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">hatched in the forest,</text>
+<text x="350.0" y="379.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">stoats trapped</text>
+<rect x="465.0" y="151.5" width="90.0" height="188.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="510.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">raised in the pen,</text>
+<text x="510.0" y="379.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">released at 1.2 kg</text>
+<line x1="110.0" y1="340.0" x2="590.0" y2="340.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="340.0" x2="110.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 60.0 195.0)">chicks alive at 1 year old in %</text>
+</svg>

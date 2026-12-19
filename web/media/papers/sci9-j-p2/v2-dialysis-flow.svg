@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="450" fill="#fff"/>
+<text x="30.0" y="32.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">Test 1: fluid flows the same way as the blood</text>
+<rect x="120.0" y="50.0" width="520.0" height="50.0" rx="0" fill="#FBE3E3" stroke="#222222" stroke-width="1.5"/>
+<rect x="120.0" y="112.0" width="520.0" height="50.0" rx="0" fill="#E3EEFB" stroke="#222222" stroke-width="1.5"/>
+<line x1="120.0" y1="106.0" x2="640.0" y2="106.0" stroke="#222222" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="110.0" y="80.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">blood</text>
+<text x="110.0" y="142.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">fluid</text>
+<line x1="648.0" y1="75.0" x2="688.0" y2="75.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 679.9 78.9 L 688.0 75.0 L 679.9 71.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="648.0" y1="137.0" x2="688.0" y2="137.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 679.9 140.9 L 688.0 137.0 L 679.9 133.1 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="170.0" y="81.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1.2</text>
+<text x="170.0" y="143.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0</text>
+<text x="380.0" y="81.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.8</text>
+<text x="380.0" y="143.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.4</text>
+<text x="590.0" y="81.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.6</text>
+<text x="590.0" y="143.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.6</text>
+<text x="170.0" y="182.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">start</text>
+<text x="380.0" y="182.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">middle</text>
+<text x="590.0" y="182.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">end</text>
+<text x="30.0" y="232.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">Test 2: fluid flows the opposite way</text>
+<rect x="120.0" y="250.0" width="520.0" height="50.0" rx="0" fill="#FBE3E3" stroke="#222222" stroke-width="1.5"/>
+<rect x="120.0" y="312.0" width="520.0" height="50.0" rx="0" fill="#E3EEFB" stroke="#222222" stroke-width="1.5"/>
+<line x1="120.0" y1="306.0" x2="640.0" y2="306.0" stroke="#222222" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="110.0" y="280.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">blood</text>
+<text x="110.0" y="342.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">fluid</text>
+<line x1="648.0" y1="275.0" x2="688.0" y2="275.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 679.9 278.9 L 688.0 275.0 L 679.9 271.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="688.0" y1="337.0" x2="648.0" y2="337.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 656.1 333.1 L 648.0 337.0 L 656.1 340.9 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="170.0" y="281.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1.2</text>
+<text x="170.0" y="343.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1.0</text>
+<text x="380.0" y="281.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.6</text>
+<text x="380.0" y="343.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.4</text>
+<text x="590.0" y="281.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.2</text>
+<text x="590.0" y="343.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0</text>
+<text x="170.0" y="382.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">start</text>
+<text x="380.0" y="382.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">middle</text>
+<text x="590.0" y="382.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">end</text>
+<text x="380.0" y="430.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">numbers: urea in g per litre; the membrane is the dashed line</text>
+</svg>

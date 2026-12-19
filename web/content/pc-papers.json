@@ -3097,27 +3097,27 @@
  },
  {
   "id": "mat9-j-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "J",
   "level": "hard",
   "stage": 9,
   "number": 1,
-  "title": "Maths · Stage 9 · Set J · Paper 1",
+  "title": "Mathematics · Stage 9 · Set J · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "mat9-j-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "J",
   "level": "hard",
   "stage": 9,
   "number": 2,
-  "title": "Maths · Stage 9 · Set J · Paper 2",
+  "title": "Mathematics · Stage 9 · Set J · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 18
  },
  {
   "id": "sci9-a-p1",
@@ -3345,7 +3345,7 @@
   "title": "Science · Stage 9 · Set J · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 15
  },
  {
   "id": "sci9-j-p2",

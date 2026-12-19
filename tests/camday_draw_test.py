@@ -155,6 +155,11 @@ def main():
             sheet.save(os.path.join(OUT, 'gallery.png'))
         except ImportError:
             pass
+    try:   # VISUAL-011: a string component added with += must be refused, not written as an unreadable SVG
+        svg('selftest-bad', 10, 10, ['<line/>'] + list(arrow(0, 0, 5, 5)), '/tmp/camday_draw_selftest')
+        bad.append('svg() accepted single characters in the body (VISUAL-011)')
+    except ValueError:
+        pass
     for m in bad:
         print('FAIL', m)
     print(f'{len(G)} gallery pictures, {len(idx["components"])} registered components, {len(bad)} problems -> {OUT}')

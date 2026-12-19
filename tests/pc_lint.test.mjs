@@ -22,8 +22,11 @@ assert.equal(patternBugs('(?=[\\s\\S]*mendel)(chromosomes?[^.]{0,60}pairs?)', ''
 assert.equal(patternBugs('^(?=[\\s\\S]*mendel)[\\s\\S]*(chromosomes?[^.]{0,60}pairs?)', '').filter(b => b.startsWith('ANCHOR')).length, 0);
 assert.equal(patternBugs('(?=[\\s\\S]*coal)[\\s\\S]*(warm)', '').filter(b => b.startsWith('ANCHOR')).length, 0);
 assert.equal(patternBugs('/(?=[\\s\\S]*\\ba1\\b)(?=[\\s\\S]*\\ba5\\b)/', '').filter(b => b.startsWith('ANCHOR')).length, 0);
+assert.equal(patternBugs('/(sa|as)\u0008\\s*=/i', '').filter(b => b.includes('control character')).length, 1);   // MARKING-018: backspace from a non-raw Python "\b"
 assert.equal(patternBugs('/3 ?mg ?\\+ ?n[2₂] ?→ ?mg[3₃] ?n[2₂]\\b/i', '').filter(b => b.includes('subscript')).length, 1);   // MARKING-010
 assert.equal(patternBugs('/3 ?mg ?\\+ ?n[2₂] ?→ ?mg[3₃] ?n[2₂](?!\\w)/i', '').filter(b => b.includes('subscript')).length, 0);
+assert.equal(patternBugs('/(?<![\\d.])40\\s*(π|pi)\\b/i', '').filter(b => b.includes('subscript')).length, 1);   // MARKING-017
+assert.equal(patternBugs('/(?<![\\d.])40\\s*(π|pi\\b)/i', '').filter(b => b.includes('subscript')).length, 0);
 // two-variable inequality regions are IGCSE, not Stage 9 (mat9-f-p2 Q17 / family A-S39, 19 Dec)
 { const { readFileSync } = await import('node:fs'); const lim = JSON.parse(readFileSync(new URL('../docs/camday-knowledge/standards/stage-limits.json', import.meta.url))).mat['9'];
   const hit = t => lim.some(([re]) => new RegExp(re, 'i').test(t));

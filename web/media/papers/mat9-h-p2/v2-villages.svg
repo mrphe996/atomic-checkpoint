@@ -56,8 +56,12 @@
 <text x="245.0" y="128.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">4</text>
 <text x="245.0" y="96.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">5</text>
 <text x="245.0" y="64.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">6</text>
+<line x1="204.0" y1="380.0" x2="364.0" y2="60.0" stroke="#287C34" stroke-width="3"/>
+<text x="245.0" y="288.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">−1</text>
+<text x="245.0" y="320.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">−2</text>
+<text x="370.4" y="79.2" fill="#287C34" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="700">main road</text>
+<line x1="476.0" y1="380.0" x2="476.0" y2="60.0" stroke="#0149AF" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="482.4" y="111.2" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="700">track</text>
 <circle cx="92.0" cy="124.0" r="6.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
 <text x="80.0" y="114.0" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700">A</text>
-<circle cx="476.0" cy="316.0" r="6.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
-<text x="490.0" y="306.0" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700">B</text>
 </svg>

@@ -2,7 +2,7 @@
 <rect width="750" height="390" fill="#fff"/>
 <text x="190.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">A: open bed, full sun</text>
 <text x="560.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">B: under the shade net</text>
-<line x1="375.0" y1="15.0" x2="375.0" y2="380.0" stroke="#E6E6E6" stroke-width="2"/>
+<line x1="375.0" y1="15.0" x2="375.0" y2="350.0" stroke="#E6E6E6" stroke-width="2"/>
 <circle cx="290.0" cy="72.0" r="20.0" fill="#FFE08A" stroke="#F08A4B" stroke-width="2"/>
 <line x1="316.0" y1="72.0" x2="324.0" y2="72.0" stroke="#F08A4B" stroke-width="2"/>
 <line x1="308.4" y1="90.4" x2="314.0" y2="96.0" stroke="#F08A4B" stroke-width="2"/>
