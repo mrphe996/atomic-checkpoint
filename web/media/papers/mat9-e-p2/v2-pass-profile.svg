@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="330" viewBox="0 0 700 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="330" fill="#fff"/>
+<path d="M 60.0 300 L 60.0 238.8 L 284.0 188.8 L 452.0 95.0 L 620.0 170.0 L 620.0 300 Z" fill="#EEF3E8" stroke="none" stroke-width="0"/>
+<path d="M 60.0 238.8 L 284.0 188.8 L 452.0 95.0 L 620.0 170.0" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="40.0" y1="300.0" x2="660.0" y2="300.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="60.0" cy="238.8" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="54.0" y="264.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="700">A (0, 1200)</text>
+<circle cx="284.0" cy="188.8" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="284.0" y="214.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="700">B (800, 1280)</text>
+<circle cx="452.0" cy="95.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="452.0" y="79.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="700">C (1400, 1430)</text>
+<circle cx="620.0" cy="170.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="626.0" y="198.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="700">D (2000, 1310)</text>
+<text x="688.0" y="322.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

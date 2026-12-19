@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="370" fill="#fff"/>
+<path d="M 70.0 70.0 L 455.0 70.0 L 455.0 290.0 L 70.0 290.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2.5"/>
+<path d="M 455.0 70.0 L 587.0 125.0 L 587.0 235.0 L 455.0 290.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2.5"/>
+<line x1="455.0" y1="70.0" x2="455.0" y2="290.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="52.0" y1="70.0" x2="52.0" y2="290.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="46.0" y1="70.0" x2="58.0" y2="70.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="46.0" y1="290.0" x2="58.0" y2="290.0" stroke="#222222" stroke-width="1.3"/>
+<text x="42.0" y="185.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">2 m</text>
+<line x1="605.0" y1="125.0" x2="605.0" y2="235.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="599.0" y1="125.0" x2="611.0" y2="125.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="599.0" y1="235.0" x2="611.0" y2="235.0" stroke="#222222" stroke-width="1.3"/>
+<text x="615.0" y="185.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">1 m</text>
+<line x1="455.0" y1="312.0" x2="587.0" y2="312.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="455.0" y1="306.0" x2="455.0" y2="318.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="587.0" y1="306.0" x2="587.0" y2="318.0" stroke="#222222" stroke-width="1.3"/>
+<text x="521.0" y="332.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1.2 m</text>
+<line x1="70.0" y1="42.0" x2="587.0" y2="42.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="70.0" y1="36.0" x2="70.0" y2="48.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="587.0" y1="36.0" x2="587.0" y2="48.0" stroke="#222222" stroke-width="1.3"/>
+<text x="328.5" y="34.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">4.7 m</text>
+<text x="262.5" y="185.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="400" font-style="italic">pond</text>
+<text x="521.0" y="185.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="400" font-style="italic">shelf</text>
+<text x="668.0" y="358.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>
