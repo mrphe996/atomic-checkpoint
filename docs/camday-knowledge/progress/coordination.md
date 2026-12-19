@@ -77,8 +77,8 @@ Committed: 83 lessons at 10/15/10/3 (13 pilot + 20 Batch 1 + 50 Batch 2). Claude
 
 ## 3. Next two batches
 
-- **Batch 3 (80 lessons), Claude:** stage17-unit07…unit12 (21), stage18-unit02, unit06…unit10 (23), stage7-unit04,
-  unit06…unit09 (23), stage8-unit06…unit08 (8), stage9-unit03 (5) = 80.
+- **Batch 3 (78 lessons), Claude:** stage17-unit07…unit12 (22), stage18-unit02, unit06…unit10 (23), stage7-unit04,
+  unit06…unit09 (23), stage8-unit06…unit08 (10) = 78.
 - **Codex (own track, in parallel):** Maths Stage 9 except unit04: stage19-unit01…unit03, unit05…unit15 (52 lessons).
   Commit to `staging` one unit at a time, after the required checks in section 5. Claim each unit here first by
   writing it in the handoff file; Claude adds it to section 2.
