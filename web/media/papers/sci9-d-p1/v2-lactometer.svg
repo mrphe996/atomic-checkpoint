@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="520" fill="#fff"/>
+<rect x="52.0" y="120.0" width="116.0" height="348.0" rx="0" fill="#FBF7EC" stroke="none" stroke-width="0"/>
+<line x1="52.0" y1="120.0" x2="168.0" y2="120.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 50 50 L 50 460 Q 50 470 60 470 L 160 470 Q 170 470 170 460 L 170 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="104.0" y="28.0" width="12.0" height="190.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="104.0" y1="48.0" x2="111.0" y2="48.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="68.0" x2="111.0" y2="68.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="88.0" x2="111.0" y2="88.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="108.0" x2="111.0" y2="108.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="128.0" x2="111.0" y2="128.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="148.0" x2="111.0" y2="148.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="168.0" x2="111.0" y2="168.0" stroke="#222222" stroke-width="1"/>
+<line x1="104.0" y1="188.0" x2="111.0" y2="188.0" stroke="#222222" stroke-width="1"/>
+<ellipse cx="110.0" cy="258.0" rx="24.0" ry="46.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="110.0" cy="294.0" r="12.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="110.0" y="500.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">farm X</text>
+<rect x="272.0" y="120.0" width="116.0" height="348.0" rx="0" fill="#FBF7EC" stroke="none" stroke-width="0"/>
+<line x1="272.0" y1="120.0" x2="388.0" y2="120.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 270 50 L 270 460 Q 270 470 280 470 L 380 470 Q 390 470 390 460 L 390 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="324.0" y="78.0" width="12.0" height="190.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="324.0" y1="98.0" x2="331.0" y2="98.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="118.0" x2="331.0" y2="118.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="138.0" x2="331.0" y2="138.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="158.0" x2="331.0" y2="158.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="178.0" x2="331.0" y2="178.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="198.0" x2="331.0" y2="198.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="218.0" x2="331.0" y2="218.0" stroke="#222222" stroke-width="1"/>
+<line x1="324.0" y1="238.0" x2="331.0" y2="238.0" stroke="#222222" stroke-width="1"/>
+<ellipse cx="330.0" cy="308.0" rx="24.0" ry="46.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="330.0" cy="344.0" r="12.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="330.0" y="500.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">farm Y</text>
+<rect x="492.0" y="120.0" width="116.0" height="348.0" rx="0" fill="#FBF7EC" stroke="none" stroke-width="0"/>
+<line x1="492.0" y1="120.0" x2="608.0" y2="120.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 490 50 L 490 460 Q 490 470 500 470 L 600 470 Q 610 470 610 460 L 610 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="544.0" y="16.0" width="12.0" height="190.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="544.0" y1="36.0" x2="551.0" y2="36.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="56.0" x2="551.0" y2="56.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="76.0" x2="551.0" y2="76.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="96.0" x2="551.0" y2="96.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="116.0" x2="551.0" y2="116.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="136.0" x2="551.0" y2="136.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="156.0" x2="551.0" y2="156.0" stroke="#222222" stroke-width="1"/>
+<line x1="544.0" y1="176.0" x2="551.0" y2="176.0" stroke="#222222" stroke-width="1"/>
+<ellipse cx="550.0" cy="246.0" rx="24.0" ry="46.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="550.0" cy="282.0" r="12.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="550.0" y="500.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">farm Z</text>
+<line x1="625.0" y1="83.0" x2="602.0" y2="120.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="602.0" cy="120.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="634.0" y="88.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">milk surface</text>
+</svg>
