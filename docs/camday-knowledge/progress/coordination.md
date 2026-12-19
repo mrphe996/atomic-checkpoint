@@ -136,6 +136,11 @@ m8u02s4r01, u4s3p21, m8u02s5p08 (one step less for Easy), and the m7u10s1n17 sol
      is something to integrate.
   3. stage19-unit01.
 
+**Unit Test branch ready (23:58).** Claude created `mv-codex-unit-tests` from staging 963e6485. Codex can start now. The plan,
+order, rules and hand-over steps are in `docs/camday-knowledge/progress/unit-tests-codex.md`. The tool is
+`tools/tests_ab.py` (export / check / apply): it changes only `tests.A/B/pass` and refuses answer-key fields. Start with
+stage17-unit01. Answer keys are server-side and not in git, so each changed unit goes live only once the owner adds its keys.
+
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
 | Course | File | Lessons |
