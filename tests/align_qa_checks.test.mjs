@@ -46,9 +46,15 @@ const pctX = q => q.type === 'num' && q.unit === '×' && /\b(as a percentage|wha
 const ownData = q => !/\byour (results )?(table|graph|chart|bar chart)\b/i.test((q.prompt || '') + ' ' + (q.ctx || '')) || !!q.data;
 WRONG_REQ['stage18-unit02'] = ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'];   // Batch 3 wave A, Maths B (a lesson is added when its rewrite is done)
 WRONG_REQ['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 wave A, Science B (a lesson is added when its rewrite is done)
-WRONG_REQ['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
+WRONG_REQ['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
 WRONG_REQ['stage18-unit06'] = ['6.1', '6.2']; WRONG_REQ['stage18-unit07'] = ['7.1', '7.2', '7.3', '7.4', '7.5', '7.6'];   // Batch 3 wave B, Maths B (a lesson is added when its rewrite is done)
-Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
+// batch-rules 11 (wave C on): explain/para in these lessons carry 3 wrong answers (verdict, fact, rule reversed), all checked below full above
+const WRONG3 = { 'stage18-unit08': ['8.1', '8.2', '8.3'] };   // Batch 3 wave C, Maths B (a lesson is added when its rewrite is done)
+WRONG3['stage8-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave B, Science A (rule 11 applied to finished lessons too; a lesson is added when its rewrite is done)
+WRONG3['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B (rule 11 applied to all six lessons)
+WRONG3['stage17-unit11'] = ['11.1', '11.2']; WRONG3['stage17-unit12'] = [];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
+for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
+Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
 // each needs a hand rubric fix (list in content/private/align/qa-batch2b.md). Remove an id once its rubric is fixed and a wrong answer is stored.
 const KNOWN_WRONG = new Set('m7u01s2p09 m7u01s4r08 m7u01s5r08 m7u01s5n14 m7u01s5n16 m7u02s1a04 m7u02s2a04 m7u02s6p06 m7u02s6n09 m7u02s6a03 m8u11s1p04 m8u11s1n12 m8u11s2n14 m8u11s2n19 m8u11s3p06 m9u04s2a03 u2s1r6 u2s1n06 u2s1n13 u2s1n19 u2s1a1 u2s2r7 u2s2n04 u2s4n19 u2s6r6 s8u01s1n03 s8u01s1n06 s8u01s1n07 s8u01s1a01 s8u01s1a04 s8u01s1n20 s8u01s2r04 s8u01s2n03 s8u01s2n08 s8u01s2n12 s8u01s2n14 s8u01s2a01 s8u01s3n07 s8u01s3n14 s8u01s3n17 s8u01s3a01 s8u02s1r05 s8u02s1n13 s8u02s1a01 s8u02s2r04 s8u02s2n16 s9u08s1a01 s9u08s2a01 s9u08s3a01'.split(' '));   // Batch 2 wave A; wave B Maths A and Science A wrote their own; add lessons as their QA writes wrong answers
@@ -59,6 +65,7 @@ const KNOWN = new Set();   // m7u02s1a02 (area model showed 2(x + 1) = 2x + 2) f
 const KNOWN_TOL = new Set();   // m7u04s1r08 now tol 0 + accept 3.41…3.49 (QA Batch 2a)
 const tolBetween = q => q.type === 'num' && q.tol > 0 && /\bbetween\s+[−-]?\d[\d.]*\s+and\s+[−-]?\d/i.test(q.prompt || '') && !/\b(estimate|nearest|round|correct to)\b/i.test(q.prompt || '');
 const KNOWN_BRAND = new Set();   // stage9-unit04.json fixed in Batch 2 (lead commit 40ab6008), checked again in wave B
+const KNOWN_NM = new Set(fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9)-unit\d+\.json$/.test(f) && G.grade({ type: 'num', answer: 1, unit: 'Nm', units: ['Nm'], tol: 0, prompt: '' }, { v: '1 N m' }).frac < 1));   // shortcut: MARKING-NM-01 is a grade-core alias gap (A1's file); this set is every Science unit while the gap exists and empty once it is fixed
 const KNOWN_TONNE = new Set(['u8s4a3']);   // stage7-unit08 (not yet aligned): unit "tonnes" refuses "… t"; remove once grade-core aliases t = tonnes
 const norm = s => String(s).replace(/[−–]/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1');
 const tok = (s, v) => new RegExp('(^|[^\\d.])' + String(v).replace('.', '\\.').replace('-', '-?') + '(?![\\d.]*\\d)').test(norm(s));
@@ -105,9 +112,12 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
   for (const s of U.sections) for (const p of [...POOLS, 'reserve']) for (const q of s[p] || []) {
     if (/^stage[789]-/.test(f) && distil(q)) bad.push(`${f} ${q.id} SCI-DISTIL-01: a liquid mixture distilled as if into pure liquids in turn`);
     for (const w of wrongFull(q)) bad.push(`${f} ${q.id} QA-B2-WRONG: known-wrong answer scores full: "${w.slice(0, 80)}"`);
+    // MARKING-NM-01: the lessons write "N m", the unit field "Nm"; grade-core gives half for "3 N m" / "3 newton metres" on unit Nm (no alias). Known for every moment item until A1 adds the alias, then KNOWN_NM empties
+    if (q.type === 'num' && /^n ?m$/i.test(q.unit || '') && !KNOWN_NM.has(f) && !['Nm', 'N m', 'newton metres'].every(w => G.grade(q, { v: `${q.answer} ${w}` }).ok)) bad.push(`${f} ${q.id} MARKING-NM-01: "${q.answer} Nm", "N m" and "newton metres" are not all accepted`);
     // MARKING-TONNE-01: grade-core has no t/tonnes alias, so "450 tonnes" got half on unit t (s8u06s1n05 now uses ×); clears itself once the alias exists
     if (q.type === 'num' && /^(t|tonnes?)$/i.test(q.unit || '') && !KNOWN_TONNE.has(q.id) && !['t', 'tonnes'].every(w => G.grade(q, { v: `${q.answer} ${w}` }).ok)) bad.push(`${f} ${q.id} MARKING-TONNE-01: "${q.answer} t" and "${q.answer} tonnes" are not both accepted`);
-    if ((WRONG_REQ[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && !(q.wrong || []).length && !KNOWN_WRONG.has(q.id)) bad.push(`${f} ${q.id} QA-B2-WRONG: explain/para without a wrong answer`); }
+    if ((WRONG_REQ[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && !(q.wrong || []).length && !KNOWN_WRONG.has(q.id)) bad.push(`${f} ${q.id} QA-B2-WRONG: explain/para without a wrong answer`);
+    if ((WRONG3[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && ((q.wrong || []).length < 3 || q.need < q.rubric.length)) bad.push(`${f} ${q.id} QA-B3-WRONG3: fewer than 3 wrong answers or need < points (batch-rules 11)`); }
   for (const s of U.sections) { if (!(s.prac || []).some(q => q.lvl)) continue;
     const seen = new Map(); for (const p of [...POOLS, 'ext']) for (const q of s[p] || []) { const sh = String(q.prompt || q.q || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[−-]?\d+(?:[.,]\d+)?/g, '#');   // a sign change is a number swap too
       const o = seen.get(sh); if (o && (o.lvl !== 'E' || q.lvl !== 'E')) bad.push(`${f} ${q.id} QA-B1-REPEAT: number-only repeat of ${o.id}`); else if (!o) seen.set(sh, q); }   // Easy may repeat a skill with new numbers
@@ -146,5 +156,6 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && !distil({ reason: 'Ethanol evaporates more easily, so the first liquid is richer in ethanol but not pure.' })
   && !wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['^(?![\\s\\S]*not support)[\\s\\S]*support'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length;
 bad.forEach(b => console.log('✗', b));
+if (KNOWN_NM.size) console.log('note: MARKING-NM-01 open: grade-core gives half for "N m" / "newton metres" on unit Nm (A1: add the UNITW alias)');
 console.log(`aligned-lesson QA checks: ${bad.length} problems, self-check ${self ? 'ok' : 'FAILED'}`);
 process.exit(bad.length || !self ? 1 : 0);
