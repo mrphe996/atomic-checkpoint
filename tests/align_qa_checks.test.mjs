@@ -21,7 +21,8 @@ const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'a
 const G = createRequire(import.meta.url)(ROOT + 'shared/grade-core.js');
 const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', '4.3', '4.4', '4.5'], 'stage18-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage18-unit03': ['3.1', '3.2'],
   'stage7-unit01': ['1.1', '1.2', '1.3', '1.4'], 'stage7-unit05': ['5.1', '5.2'], 'stage8-unit03': ['3.1', '3.2'], 'stage8-unit04': ['4.1', '4.2'], 'stage8-unit05': ['5.1', '5.2', '5.3'],
-  'stage17-unit05': ['5.1', '5.2', '5.3'], 'stage17-unit06': ['6.1', '6.2'], 'stage19-unit04': ['4.1', '4.3'] };   // Batch 2 wave A; wave B Maths A wrote its own; add lessons as their QA writes wrong answers
+  'stage17-unit05': ['5.1', '5.2', '5.3'], 'stage17-unit06': ['6.1', '6.2'], 'stage19-unit04': ['4.1', '4.3'],
+  'stage9-unit01': ['1.1', '1.2'], 'stage9-unit02': ['2.1'], 'stage9-unit04': ['4.1', '4.2'], 'stage9-unit06': ['6.1', '6.2'] };   // Batch 2 wave A; wave B Maths A and Science A wrote their own; add lessons as their QA writes wrong answers
 const wrongFull = q => (q.wrong || []).filter(w => G.grade(q, w).ok);
 const figCount = q => q.fig && q.fig.kind === 'bars' && ['M', 'H', 'C'].includes(q.lvl) && /[⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐⁿˣ]|\^|\bpowers?\b|\bind(ex|ices)\b/i.test(q.prompt || '')
   && (q.fig.rows || []).some(r => (r.segs || []).some((g, i, a) => g.t !== '?' && a.findIndex(h => h.t === g.t) !== i));
