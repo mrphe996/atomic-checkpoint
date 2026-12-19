@@ -23,7 +23,8 @@ const ALIGNED = { 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage8-unit02': ['2.1
 ALIGNED['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 wave A, Science B: add each lesson as it is aligned
 ALIGNED['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B: add each lesson as it is aligned
 ALIGNED['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B: add each lesson as it is aligned
-ALIGNED['stage7-unit08'] = ['8.1', '8.2'];   // Batch 3 wave C, Science A: add each lesson as it is aligned
+ALIGNED['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Science A: add each lesson as it is aligned
+ALIGNED['stage7-unit09'] = ['9.1'];   // Batch 3 wave C, Science B: add each lesson as it is aligned
 Object.assign(ALIGNED, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A: add each lesson as it is aligned
 // stage-limits words are "usually later stage"; these lessons teach the word in-stage (alveoli surface area: 8Bs gas exchange, CP sci8-a-p1-q9b)
 const IN_STAGE = { 'stage8-unit02 2.2': ['surface area'], 'stage8-unit02 2.3': ['surface area'], 'stage7-unit01 1.1': ['dna'], 'stage7-unit03 3.1': ['diaphragm'], 'stage7-unit03 3.3': ['surface area'] };   // 2.3: red blood cell shape; S7 1.1: Franklin's DNA picture is a history-of-science example (7SIC.01), not the DNA topic; S7 3.1: the microscope's diaphragm (light control), not the breathing muscle; S7 3.3: root hair cells' large surface (7Bs.03 specialised cells)
@@ -45,6 +46,7 @@ KW_WRONG['stage7-unit04'] = ALIGNED['stage7-unit04'];   // Batch 3 wave A, Scien
 KW_WRONG['stage7-unit06'] = ALIGNED['stage7-unit06'];   // Batch 3 wave B, Science B (ALIGNED line above)
 KW_WRONG['stage7-unit07'] = ALIGNED['stage7-unit07'];   // Batch 3 wave C, Science B (ALIGNED line above)
 KW_WRONG['stage7-unit08'] = ALIGNED['stage7-unit08'];   // Batch 3 wave C, Science A (ALIGNED line above)
+KW_WRONG['stage7-unit09'] = ALIGNED['stage7-unit09'];   // Batch 3 wave C, Science B (ALIGNED line above)
 Object.assign(KW_WRONG, { 'stage8-unit06': ALIGNED['stage8-unit06'], 'stage8-unit07': ALIGNED['stage8-unit07'], 'stage8-unit08': ALIGNED['stage8-unit08'] });   // Batch 3 wave A, Science A (ALIGNED line above)
 const STOP = new Set('that this with from have they them their there which will would into than then also when what were been does each some your about these those such'.split(' '));
 const cw = s => new Set((String(s).toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !STOP.has(w)));
