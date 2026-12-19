@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="380" fill="#fff"/>
+<rect x="20.0" y="40.0" width="300.0" height="280.0" rx="10" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<rect x="440.0" y="40.0" width="300.0" height="280.0" rx="10" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">before the reaction</text>
+<text x="590.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">after the reaction</text>
+<line x1="345.0" y1="180.0" x2="415.0" y2="180.0" stroke="#222222" stroke-width="2.5"/><path d="M 406.0 184.3 L 415.0 180.0 L 406.0 175.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="78.0" cy="100.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="102.0" cy="100.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="218.0" cy="240.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="242.0" cy="240.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="183.0" cy="85.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="197.0" cy="85.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="263.0" cy="120.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="277.0" cy="120.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="63.0" cy="175.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="77.0" cy="175.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="153.0" cy="160.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="167.0" cy="160.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="243.0" cy="185.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="257.0" cy="185.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="83.0" cy="270.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="97.0" cy="270.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="153.0" cy="230.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="167.0" cy="230.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="268.0" cy="290.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="282.0" cy="290.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="510.0" cy="83.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="490.9" cy="116.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="529.1" cy="116.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="510.0" cy="105.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="650.0" cy="73.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="630.9" cy="106.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="669.1" cy="106.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="650.0" cy="95.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="530.0" cy="213.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="510.9" cy="246.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="549.1" cy="246.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="530.0" cy="235.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="670.0" cy="228.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="650.9" cy="261.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="689.1" cy="261.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="670.0" cy="250.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="593.0" cy="170.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="607.0" cy="170.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="593.0" cy="290.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="607.0" cy="290.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="250.0" cy="350.0" r="17.0" fill="#6E95D8" stroke="#222222" stroke-width="1.8"/>
+<text x="275.0" y="355.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">nitrogen atom</text>
+<circle cx="440.0" cy="350.0" r="10.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="458.0" y="355.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">hydrogen atom</text>
+</svg>

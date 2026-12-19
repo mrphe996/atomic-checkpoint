@@ -2953,24 +2953,24 @@
  },
  {
   "id": "mat9-d-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 9,
   "number": 1,
-  "title": "Maths · Stage 9 · Set D · Paper 1",
+  "title": "Mathematics · Stage 9 · Set D · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 21
  },
  {
   "id": "mat9-d-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 9,
   "number": 2,
-  "title": "Maths · Stage 9 · Set D · Paper 2",
+  "title": "Mathematics · Stage 9 · Set D · Paper 2",
   "minutes": 60,
   "max": 50,
   "questions": 23
@@ -3225,7 +3225,7 @@
   "title": "Science · Stage 9 · Set E · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 15
  },
  {
   "id": "sci9-e-p2",

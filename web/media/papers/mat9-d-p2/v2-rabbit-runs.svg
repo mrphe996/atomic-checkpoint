@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="260" viewBox="0 0 660 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="260" fill="#fff"/>
+<text x="150.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Run A</text>
+<text x="485.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Run B</text>
+<rect x="60.0" y="70.0" width="180.0" height="130.0" rx="0" fill="#EEF6EE" stroke="#287C34" stroke-width="3" stroke-dasharray="10 5"/>
+<rect x="360.0" y="62.0" width="250.0" height="14.0" rx="0" fill="#C9B79C" stroke="#222222" stroke-width="1.5"/>
+<text x="485.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">wall of shed</text>
+<path d="M 400 76 L 400 200 L 570 200 L 570 76" fill="#EEF6EE" stroke="#287C34" stroke-width="3" stroke-dasharray="10 5"/>
+<text x="150.0" y="232.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fence on all four sides</text>
+<text x="485.0" y="232.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fence on three sides</text>
+</svg>

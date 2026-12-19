@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="340" viewBox="0 0 750 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="750" height="340" fill="#fff"/>
+<line x1="30.0" y1="210.0" x2="730.0" y2="210.0" stroke="#222222" stroke-width="3"/>
+<circle cx="110.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<line x1="110.0" y1="210.0" x2="110.0" y2="188.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="10.0" y="94.0" width="220.0" height="94.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
+<text x="20.0" y="113.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1866  Mendel</text>
+<text x="20.0" y="131.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Features of pea plants are passed</text>
+<text x="20.0" y="148.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">on by "factors". Each plant has</text>
+<text x="20.0" y="165.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">two factors for each feature,</text>
+<text x="20.0" y="182.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">one from each parent.</text>
+<circle cx="250.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<line x1="250.0" y1="210.0" x2="250.0" y2="232.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="140.0" y="232.0" width="220.0" height="60.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
+<text x="150.0" y="251.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1879  Flemming</text>
+<text x="150.0" y="269.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Sees thread-like chromosomes</text>
+<text x="150.0" y="286.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">in the nucleus of dividing cells.</text>
+<circle cx="390.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<line x1="390.0" y1="210.0" x2="390.0" y2="188.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="280.0" y="94.0" width="220.0" height="94.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
+<text x="290.0" y="113.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1902  Sutton and Boveri</text>
+<text x="290.0" y="131.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Chromosomes come in pairs.</text>
+<text x="290.0" y="148.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">A sex cell gets only one</text>
+<text x="290.0" y="165.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">chromosome from each pair.</text>
+<text x="290.0" y="182.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">Fertilisation makes pairs again.</text>
+<circle cx="530.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<line x1="530.0" y1="210.0" x2="530.0" y2="232.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="420.0" y="232.0" width="220.0" height="60.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
+<text x="430.0" y="251.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1944  Avery</text>
+<text x="430.0" y="269.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">DNA, not protein, carries</text>
+<text x="430.0" y="286.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">the genetic information.</text>
+<circle cx="640.0" cy="210.0" r="7.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<line x1="640.0" y1="210.0" x2="640.0" y2="188.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="520.0" y="128.0" width="220.0" height="60.0" rx="6" fill="#F7FAF5" stroke="#222222" stroke-width="1.2"/>
+<text x="530.0" y="147.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="600">1953  Franklin, Watson and Crick</text>
+<text x="530.0" y="165.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">DNA is a double helix: two</text>
+<text x="530.0" y="182.0" fill="#222222" stroke="none" text-anchor="start" font-size="12" font-weight="400">strands that can be copied.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="330" fill="#fff"/>
+<text x="150.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">round 1 (box 1)</text>
+<text x="400.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">round 2 (box 2)</text>
+<line x1="50.0" y1="170.0" x2="210.0" y2="95.0" stroke="#222222" stroke-width="2"/>
+<text x="216.0" y="100.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">blue</text>
+<text x="130.0" y="122.5" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">0.7</text>
+<line x1="280.0" y1="95.0" x2="470.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="478.0" y="55.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">blue</text>
+<text x="375.0" y="62.5" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">0.8</text>
+<line x1="280.0" y1="95.0" x2="470.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<text x="478.0" y="145.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">yellow</text>
+<text x="375.0" y="139.5" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">0.2</text>
+<line x1="50.0" y1="170.0" x2="210.0" y2="245.0" stroke="#222222" stroke-width="2"/>
+<text x="216.0" y="250.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">yellow</text>
+<text x="130.0" y="229.5" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">0.3</text>
+<line x1="280.0" y1="245.0" x2="470.0" y2="200.0" stroke="#222222" stroke-width="2"/>
+<text x="478.0" y="205.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">blue</text>
+<text x="375.0" y="212.5" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">0.8</text>
+<line x1="280.0" y1="245.0" x2="470.0" y2="290.0" stroke="#222222" stroke-width="2"/>
+<text x="478.0" y="295.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">yellow</text>
+<text x="375.0" y="289.5" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">0.2</text>
+</svg>

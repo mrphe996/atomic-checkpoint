@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="330" fill="#fff"/>
+<rect x="80.0" y="30.0" width="120.0" height="120.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="200.0" y="30.0" width="120.0" height="120.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="320.0" y="30.0" width="120.0" height="120.0" rx="0" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="80.0" y="150.0" width="120.0" height="120.0" rx="0" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="200.0" y="150.0" width="120.0" height="120.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="320.0" y="150.0" width="120.0" height="120.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="260.0" y="304.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">total area 54a⁶ m²</text>
+</svg>

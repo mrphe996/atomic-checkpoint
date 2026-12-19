@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="370" fill="#fff"/>
+<text x="320.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Why our customers choose SparkWhite</text>
+<path d="M 320 195 L 320.0 55.0 A 140 140 0 0 1 340.2 333.5 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<path d="M 320 195 L 340.2 333.5 A 140 140 0 0 1 184.9 158.2 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M 320 195 L 184.9 158.2 A 140 140 0 0 1 320.0 55.0 Z" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<line x1="424.7" y1="187.4" x2="485.6" y2="183.0" stroke="#222222" stroke-width="1.2"/>
+<text x="491.6" y="188.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">whitening 62%</text>
+<line x1="241.4" y1="264.6" x2="195.7" y2="305.1" stroke="#222222" stroke-width="1.2"/>
+<text x="189.7" y="310.1" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">fresh breath 41%</text>
+<line x1="256.2" y1="111.6" x2="219.2" y2="63.1" stroke="#222222" stroke-width="1.2"/>
+<text x="213.2" y="68.1" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">price 27%</text>
+</svg>

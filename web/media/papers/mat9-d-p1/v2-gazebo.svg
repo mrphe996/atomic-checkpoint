@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="551" height="362" viewBox="0 0 551 362" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="551" height="362" fill="#fff"/>
+<path d="M 90.0 302.1 L 340.0 302.1 L 401.0 165.1 L 289.9 50.0 L 90.0 130.8 Z" fill="#D9EED9" stroke="#222222" stroke-width="2.5"/>
+<path d="M 106.0 302.1 L 106.0 286.1 L 90.0 286.1" fill="none" stroke="#222222" stroke-width="1.5"/>
+<line x1="340.0" y1="302.1" x2="430.0" y2="302.1" stroke="#222222" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M 370.0 302.1 A 30 30 0 0 0 352.2 274.7" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="383.6" y="278.8" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">66°</text>
+<text x="0.0" y="0.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400"></text>
+<text x="363.6" y="176.7" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">x</text>
+<text x="0.0" y="0.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400"></text>
+<text x="282.0" y="92.2" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">x</text>
+<text x="0.0" y="0.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400"></text>
+<text x="121.5" y="157.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">x</text>
+<text x="73.9" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">A</text>
+<text x="353.1" y="323.2" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">B</text>
+<text x="420.8" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">C</text>
+<text x="296.3" y="37.1" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">D</text>
+<text x="71.4" y="129.5" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">E</text>
+<text x="242.2" y="195.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="15" font-weight="400" font-style="italic">roof</text>
+<text x="539.0" y="350.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn accurately</text>
+</svg>
