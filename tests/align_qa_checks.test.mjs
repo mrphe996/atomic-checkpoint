@@ -32,6 +32,7 @@ const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', 
   'stage7-unit02': ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'], 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage8-unit02': ['2.1', '2.2', '2.3'], 'stage9-unit08': ['8.1', '8.2', '8.3'] };
 WRONG_REQ['stage17-unit03'].push('3.1'); WRONG_REQ['stage19-unit04'].push('4.2');
 Object.assign(WRONG_REQ, { 'stage17-unit07': ['7.1', '7.2', '7.3', '7.4', '7.5'], 'stage17-unit10': ['10.1', '10.2'] });   // Batch 3 wave A, Maths A
+Object.assign(WRONG_REQ, { 'stage17-unit08': ['8.1', '8.2'], 'stage17-unit09': [] });   // Batch 3 wave B, Maths A (a lesson is added when its rewrite is done)
 // MARKING-MIXED-01 (aligned lessons): grade-core num has no mixed/improper form, so "Write 17/3 as a mixed number" as num took "17/3" itself; use type short with accept
 const mixedNum = q => q.type === 'num' && /\bas an? (mixed number|improper fraction)\b/i.test(q.prompt || '');
 // MARKING-PCT-01 (aligned lessons): a percentage answer with unit × gave "42%" half marks ("wrong unit"); use unit '%'
@@ -40,7 +41,9 @@ const pctX = q => q.type === 'num' && q.unit === '×' && /\b(as a percentage|wha
 const ownData = q => !/\byour (results )?(table|graph|chart|bar chart)\b/i.test((q.prompt || '') + ' ' + (q.ctx || '')) || !!q.data;
 WRONG_REQ['stage18-unit02'] = ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'];   // Batch 3 wave A, Maths B (a lesson is added when its rewrite is done)
 WRONG_REQ['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 wave A, Science B (a lesson is added when its rewrite is done)
-Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': [] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
+WRONG_REQ['stage7-unit06'] = ['6.1'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
+WRONG_REQ['stage18-unit06'] = ['6.1', '6.2']; WRONG_REQ['stage18-unit07'] = ['7.1'];   // Batch 3 wave B, Maths B (a lesson is added when its rewrite is done)
+Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
 // each needs a hand rubric fix (list in content/private/align/qa-batch2b.md). Remove an id once its rubric is fixed and a wrong answer is stored.
 const KNOWN_WRONG = new Set('m7u01s2p09 m7u01s4r08 m7u01s5r08 m7u01s5n14 m7u01s5n16 m7u02s1a04 m7u02s2a04 m7u02s6p06 m7u02s6n09 m7u02s6a03 m8u11s1p04 m8u11s1n12 m8u11s2n14 m8u11s2n19 m8u11s3p06 m9u04s2a03 u2s1r6 u2s1n06 u2s1n13 u2s1n19 u2s1a1 u2s2r7 u2s2n04 u2s4n19 u2s6r6 s8u01s1n03 s8u01s1n06 s8u01s1n07 s8u01s1a01 s8u01s1a04 s8u01s1n20 s8u01s2r04 s8u01s2n03 s8u01s2n08 s8u01s2n12 s8u01s2n14 s8u01s2a01 s8u01s3n07 s8u01s3n14 s8u01s3n17 s8u01s3a01 s8u02s1r05 s8u02s1n13 s8u02s1a01 s8u02s2r04 s8u02s2n16 s9u08s1a01 s9u08s2a01 s9u08s3a01'.split(' '));   // Batch 2 wave A; wave B Maths A and Science A wrote their own; add lessons as their QA writes wrong answers
