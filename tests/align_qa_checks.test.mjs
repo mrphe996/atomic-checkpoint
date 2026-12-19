@@ -71,9 +71,10 @@ WRONG3['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Sci
 WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B (a lesson is added when its rewrite is done)
 WRONG3['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B, Unit 9 (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit12'] = ['12.1', '12.2', '12.3']; WRONG3['stage18-unit13'] = ['13.1', '13.2'];   // Batch 4, Maths B (a lesson is added when its rewrite is done)
-WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
+WRONG3['stage18-unit14'] = ['14.1', '14.2'];   // Batch 4, Maths B unit 14 (a lesson is added when its rewrite is done)
+WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
-WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = [];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
@@ -124,7 +125,8 @@ const DISTIL = /\b(ethanol|alcohol)\b[^.]{0,40}\b(boils|evaporates|comes off|col
 const distil = q => DISTIL.test(strs(q).join(' | '));
 // QA-B3C-NUMCOPY (files in NUMCOPY): a Practice item whose prompt has the same 2+ numbers ≥ 10 as a unit test item copies it in another format
 // (S7 9.2 Core r7 '12 g carbon + 32 g oxygen' = unit test B q23 as num). shortcut: whole course gives 18 hits to read by hand, so only listed units; add a unit once its hits are read
-const NUMCOPY = new Set(['stage7-unit09.json']);
+const NUMCOPY = new Set(['stage7-unit09.json', 'stage7-unit10.json']);
+WRONG3['stage7-unit10'] = ['10.1', '10.2', '10.3'];   // Batch 4, Science B, Unit 10 (a lesson is added when its rewrite is done)
 const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => parseFloat(x) >= 10).sort().join(' ');
 const numCopy = (q, tests) => { const k = bigNums(q.prompt); return k.includes(' ') ? (tests.find(t => bigNums(t.prompt + ' ' + (t.ctx || '')) === k) || {}).id : undefined; };
 const bad = [];
