@@ -387,7 +387,8 @@
     C.sections.forEach(s => {
       const vs = vstate(st, s.id); s.stops.forEach(t => { const r = vs.stops[t.id]; if (r && r.done) x += r.ok && r.tries === 1 ? 10 : 5; });
       if (vs.completed) x += 20;
-      s.req.concat(s.prac, s.adv).forEach(q => { const r = st.items[q.id]; if (r && r.done) x += Math.round((r.score || 0) * 10) + 2 + (q.adv && r.ok ? 10 : 0); });
+      s.req.concat(s.prac, s.adv, (s.reserve || []).filter(q => q.pool !== 'more')).forEach(q => {   // a question moved to reserve keeps its XP
+      const r = st.items[q.id]; if (r && r.done) x += Math.round((r.score || 0) * 10) + 2 + (q.adv && r.ok ? 10 : 0); });
     });
     if (passed(st)) x += 100; x += (st.ws || []).length * 5;
     return x;

@@ -78,7 +78,7 @@ with sync_playwright() as p:
     # Stage 7 practice opens in the full-screen practice room: leaving with Core questions left asks first, then lets the learner go
     pg.evaluate("(()=>{const st=Core.cur(); const s=Core.C.sections[0]; const vs=Core.vstate(st,s.id); vs.completed=true; s.stops.forEach(x=>vs.stops[x.id]={done:true,tries:1}); Core.persist();})()")
     pg.evaluate("location.hash='ex-1-1'"); pg.wait_for_timeout(900)
-    room = pg.query_selector('.froom') is not None and pg.query_selector('#lv-req') is not None and pg.query_selector('#reportQ') is not None
+    room = pg.query_selector('.froom') is not None and pg.query_selector('#lv-E') is not None and pg.query_selector('#reportQ') is not None
     pg.evaluate("location.hash='home'"); pg.wait_for_timeout(500)
     asked = pg.query_selector('#leaveAnyway') is not None and 'Not finished yet' in pg.inner_text('.modal')
     pg.click('#leaveAnyway'); pg.wait_for_timeout(500)

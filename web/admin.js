@@ -197,7 +197,7 @@
       const items = [];
       (pub.sections || []).forEach(s => {
         (s.stops || []).forEach(x => x.q && items.push({ pool: 'Check / pause', sec: s.id, q: x.q, test: false }));
-        ['req', 'prac', 'adv'].forEach(k => (s[k] || []).forEach(q => items.push({ pool: { req: 'Core', prac: 'Practice', adv: 'Advanced' }[k], sec: s.id, q, test: false })));
+        ['req', 'prac', 'adv', 'reserve'].forEach(k => (s[k] || []).forEach(q => items.push({ pool: { req: 'Core', prac: 'Practice', adv: 'Advanced', reserve: 'Reserve (not in Practice)' }[k], sec: s.id, q, test: false })));
       });
       const papers = (keyed && keyed.papers) || pub.papers || pub.tests || {};
       Object.entries(papers).forEach(([k, list]) => (list || []).forEach(q => items.push({ pool: pub.papers ? `Paper ${k}` : `Unit Test ${k}`, sec: '', q, test: true, keyed: !!(keyed && keyed.papers) })));

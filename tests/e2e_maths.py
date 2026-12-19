@@ -10,11 +10,11 @@ with sync_playwright() as p:
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'mx@example.com',password:'password123',name:'Max Maths',birthYear:2013,grade:'Year 7',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(17); await Core.switchUnit(2); location.hash='profile'; })()""")
     pg.wait_for_timeout(3500); pg.click('#simAll'); pg.wait_for_timeout(800)
-    sec = pg.evaluate("(()=>{ const s=Core.sec('2.3'); return { kinds: s.lesson.map(b=>b.k), figs: s.lesson.filter(b=>b.fig).map(b=>b.fig.kind), checks: s.stops.length, prac: s.prac.map(q=>q.prompt), deep: s.prac.concat(s.adv||[]).filter(q=>q.type==='explain'||/Test|missing|TWO|mistake|statement|says|magic/i.test(q.prompt)).length + s.lesson.filter(b=>b.k==='error').length, more: (s.more||[]).length } })()")
+    sec = pg.evaluate("(()=>{ const s=Core.sec('2.3'); return { kinds: s.lesson.map(b=>b.k), figs: s.lesson.filter(b=>b.fig).map(b=>b.fig.kind), checks: s.stops.length, prac: s.prac.map(q=>q.prompt), deep: s.prac.concat(s.adv||[]).filter(q=>q.type==='explain'||/Test|missing|TWO|mistake|statement|says|magic/i.test(q.prompt)).length + s.lesson.filter(b=>b.k==='error').length, more: (s.more||[]).length + (s.reserve||[]).filter(q=>q.pool==='more').length } })()")
     ok('example' in sec['kinds'] and 'method' in sec['kinds'] and 'tiles' in sec['figs'] and sec['checks'] >= 2, f"M1 Lesson 2.3 explains with tiles, a worked contrast example, a method and {sec['checks']} prediction checks")
     shape = [re.sub(r'[−-]?\d+', '#', t) for t in sec['prac']]
     ok(len(shape) == len(set(shape)), f"M2 Main Practice has one question of each kind ({len(shape)} different kinds, no number-swapped repeats)")
-    ok(sec['more'] >= 6, f"M3 The extra variants are kept as More practice ({sec['more']})")
+    ok(sec['more'] >= 6, f"M3 The extra variants are kept (More practice or the reserve bank) ({sec['more']})")
     deep = sec['deep']
     ok(deep >= 4, f"M4 Lesson + Practice include reasoning tasks: explain, missing term, test a claim, spot the mistake ({deep})")
     # stage 3–8 units that are not rewritten yet also stop repeating one method
@@ -39,10 +39,10 @@ with sync_playwright() as p:
     pg.click('#readerClose')
     # practice: a typed answer survives opening the notes
     pg.evaluate("location.hash='ex-2-3'"); pg.wait_for_timeout(1500)
-    pg.click('#lv-prac'); pg.wait_for_timeout(500)   # Maths practices in the full-screen practice room
-    ok(pg.query_selector('#lv-more') is not None, 'M12 Maths practice room has a More practice level')
-    i = pg.evaluate("Core.sec('2.3').prac.findIndex(q => q.type === 'expr')")
-    pg.locator('.fqs .fq').nth(i).click(); pg.wait_for_timeout(400)
+    at = pg.evaluate("(s => { const b = PracticeLevels.byLevel(s), q = s.prac.find(q => q.type === 'expr'); const k = 'EMHC'.split('').find(k => b[k].includes(q)); return { k, i: b[k].indexOf(q), more: s.more.every(m => 'EMHC'.split('').some(k => b[k].includes(m))) }; })(Core.sec('2.3'))")
+    pg.click('#lv-' + at['k']); pg.wait_for_timeout(500)   # Maths practices in the full-screen practice room, in four levels
+    ok(at['more'] and pg.query_selector('#lv-more') is None, 'M12 Maths More practice questions sit inside the four levels')
+    pg.locator('.fqs .fq').nth(at['i']).click(); pg.wait_for_timeout(400)
     pg.click('.qcard .mqf'); pg.keyboard.type('4a'); pg.wait_for_timeout(200)
     before = pg.inner_text('.qcard .mqf')
     pg.click('#reviewNotes'); pg.wait_for_timeout(700); pg.click('#readerClose'); pg.wait_for_timeout(300)

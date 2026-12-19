@@ -396,6 +396,7 @@ footer.foot .tag2 b{color:var(--navy);letter-spacing:.06em}
 .a4h img{height:34px;grid-row:span 2}
 .a4name{grid-column:1/-1;font-size:10pt;margin-top:4px}
 .pq{margin:8px 0 12px;break-inside:avoid}.pq p{margin:.2em 0}
+.pmk{float:right;margin-left:8px;font-weight:700;white-space:nowrap}.ans .pmk{float:none;margin-left:6px}
 .pfig{max-width:105mm}.pfig svg{width:100%;height:auto}
 .lines .ln{border-bottom:1px solid #999;height:9mm}
 .abc{margin:4px 0;padding-left:18px;list-style:none}
@@ -1582,6 +1583,7 @@ body.focus-mode .toast{z-index:950;top:auto!important;bottom:96px;left:50%;right
 .fq{flex:none;min-width:48px;height:40px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:800 14px Outfit,Figtree,sans-serif;color:var(--navy);cursor:pointer}
 .fq.ok{background:var(--okbg);border-color:var(--ok);color:var(--okt)}.fq.half{background:var(--warnbg);border-color:var(--gold)}.fq.bad{background:var(--badbg);border-color:var(--bad)}
 .fq.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fq.core{border-bottom:4px solid var(--gold)}
 .fexit{flex:none}.fexit.locked{opacity:.5}
 .fprog{flex-direction:column;align-items:stretch}
 .autogo b{font-size:1.2em}
@@ -3114,13 +3116,36 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcwords{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .pcwords li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border:1.5px solid #E4E4E4;border-radius:12px}
 .pcwords li small{grid-column:1;color:#666;font-size:12px}.pcwords li button{grid-row:1/3;grid-column:2}
-.ptwrap{overflow-x:auto}
-.ptgrid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;min-width:560px}
-.ptel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 1px;border:1px solid #9FB3CC;border-radius:4px;background:#E3F5FA;line-height:1.05;min-height:42px}
-.ptel.nm{background:#E8F9E8;border-color:#8CC98A}
-.ptel small{font-size:8px;color:#555}.ptel b{font-size:13px}.ptel i{font-style:normal;font-size:7px;color:#444;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ptel.mini{display:inline-block;width:14px;min-height:14px;vertical-align:middle}
-.ptkey{font-size:12px;color:#555;margin:8px 0 0}
+.ptwrap{overflow:auto;--ptz:1}
+.ptgrid{display:grid;grid-template-columns:repeat(18,calc(48px*var(--ptz)));justify-content:center;grid-template-rows:auto repeat(7,auto) 10px auto auto;gap:2px;font-size:calc(10px*var(--ptz))}
+.ptel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 1px;border:1px solid #8A94A6;border-radius:4px;background:#fff;line-height:1.1;min-height:calc(48px*var(--ptz));font:inherit;color:#222;cursor:pointer}
+.ptel small{font-size:.8em;color:#444}.ptel b{font-size:1.35em}.ptel i{font-style:normal;font-size:.7em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptel em{font-style:normal;font-size:.75em;color:#333}
+.ptel.on{outline:3px solid #222;outline-offset:-1px}.ptel:focus-visible{outline:3px solid #222}
+.ptel.ptref{cursor:default;font-size:.8em}.ptgn{font-size:.8em;color:#555;text-align:center;align-self:end}
+.ptel.mini{display:inline-block;width:14px;height:14px;min-height:14px;padding:0;cursor:default}
+.f-alkali{background:#FFD9D9}.f-alkaline{background:#FFE7C2}.f-transition{background:#FFF4B8}.f-lanthanoid{background:#F7DDF6}.f-actinoid{background:#E7D9FB}
+.f-metal{background:#E2E5EA}.f-metalloid{background:#D6F1EA}.f-nonmetal{background:#DFF5D6}.f-halogen{background:#BFE8F7}.f-noble{background:#E9E3FA}
+.ptbar{margin:0 0 6px}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
+.ptbig{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #222;border-radius:8px;font-size:22px}
+.ptkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#444;margin:8px 0 0}.ptkey span{display:inline-flex;align-items:center;gap:5px}
+.pcdrawer.pcdpt{width:min(1040px,calc(100vw - 48px))}
+.pcdrawer.ptfull{position:fixed;inset:8px!important;width:auto!important;max-height:none!important;z-index:80}
+/* exam calculator: floating, draggable */
+#main>.calchost{animation:none}   /* an animated parent would hold the fixed calculator inside it */
+.calc{position:fixed;right:24px;bottom:96px;z-index:62;width:300px;background:#fff;border:2px solid #222;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 15px Lexend,sans-serif}
+.calchead{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1.5px solid #E4E4E4;cursor:move;touch-action:none;user-select:none}
+.calchead b{flex:1}.calchead .btn{min-width:36px;padding:2px 8px}.calchead .muted{font-size:12px;font-weight:400}
+.calc.min .calcbody{display:none}.calc.min .calchead{border-bottom:0}
+.calcbody{padding:10px}
+.calcexpr{min-height:22px;font-size:14px;color:#555;text-align:right;word-break:break-all}
+.calcout{font-size:26px;text-align:right;min-height:34px;margin-bottom:8px;overflow-x:auto;white-space:nowrap}
+.calckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.ck{height:40px;border:1.5px solid #CACACA;border-radius:10px;background:#F4F4F4;font:600 14px Lexend,sans-serif;color:#222;cursor:pointer}
+.ck.n{background:#fff}.ck.eq{background:#FFE555;border-color:#222}.ck.cl{background:#FFEAF5}
+.ck.sd{grid-column:1/-1}.ck.sd[aria-pressed=true]{background:#E8F9E8;border-color:#287C34}
+.ck:focus-visible{outline:3px solid #222;outline-offset:1px}
+.pcdbtn:disabled{opacity:.55;cursor:not-allowed}.pcdbtn:disabled:hover{background:none}
+@media (max-width:700px){.calc{right:8px;bottom:84px;width:min(300px,calc(100vw - 16px))}}
 
 .pchist{display:flex;flex-direction:column;gap:6px}
 .pchrow{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr auto;gap:10px;align-items:center;padding:8px 10px;border:1.5px solid #E4E4E4;border-radius:12px}

@@ -10,7 +10,7 @@ const MAX_TEXT = 3000;
 export function findPara(content, id) {
   if (!content) return null;
   if (content.paras && content.paras[id]) return content.paras[id];
-  for (const s of content.sections || []) for (const k of ['req', 'prac', 'adv', 'ext']) for (const q of s[k] || []) if (q.id === id && q.type === 'para') return q;
+  for (const s of content.sections || []) for (const k of ['req', 'prac', 'adv', 'ext', 'more', 'reserve']) for (const q of s[k] || []) if (q.id === id && q.type === 'para') return q;
   return null;
 }
 

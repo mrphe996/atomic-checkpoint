@@ -265,10 +265,13 @@
   };
   // vfig: a still from a Science 7–9 lesson video (tools/video_figs.py), fetched once and drawn inline so it uses the page font
   const VSRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '', VBASE = /figures6\.js/.test(VSRC) ? VSRC.replace(/figures6\.js.*$/, '') : '';   // the site root, also from /library/
-  const VF = {}, vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
-    (VF[f] = VF[f] || fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '')).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
+  const VF = {}, VT = {}, vload = f => VF[f] = VF[f] || fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '').then(t => (VT[f] = t)),
+    vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
+    vload(f).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
   if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true });
-  F.vfig = (o = {}) => ({ svg: `<div class="vfig" data-f="${String(o.f || '').replace(/[^\w/]/g, '')}"></div>`, a: {} });
+  F.vfig = (o = {}) => { const f = String(o.f || '').replace(/[^\w/]/g, ''), t = VT[f] || '';   // already loaded: drawn at once, so a printed page can measure it
+    return { svg: t.startsWith('<svg') ? `<div class="vfig">${t}</div>` : `<div class="vfig" data-f="${f}"></div>`, a: {} }; };
+  F.vfig.load = f => /^sc\d\/[0-9a-f]{12}$/.test(f || '') ? vload(f) : Promise.resolve('');
   F.sciCards = (o = {}) => {
     const C = o.cards || [], n = C.length, cols = o.cols || Math.min(n, 4), rows = Math.ceil(n / cols), top = o.title ? 34 : 8;
     const cw = (464 - (cols - 1) * 8) / cols, ch0 = (312 - top - (rows - 1) * 8) / rows, ch = C.some(c => c.icon) ? ch0 : Math.min(ch0, 120), small = ch < 140;

@@ -18,9 +18,10 @@ with sync_playwright() as p:
     pg.evaluate("Core.switchUnit(7)"); pg.wait_for_function("Core.UNO===7 && Core.C && Core.C.sections[0].ext", timeout=8000)
     go(pg, 'profile'); pg.click('#simAll'); pg.wait_for_timeout(900)
     go(pg, 'ex-7-1'); pg.wait_for_selector('.qcard')
-    tab = pg.query_selector('#lv-ext')
-    ok(tab is not None, 'X1 Stage 8 Unit 7 practice room has an Extreme level')
+    tab = pg.query_selector('#lv-C')   # Stages 7–9: Extreme questions sit in the Challenge level (shared/practice-levels.js)
+    ok(tab is not None, 'X1 Stage 8 Unit 7 practice room has a Challenge level')
     tab.click(); pg.wait_for_timeout(500)
+    pg.locator('.fqs .fq').nth(pg.evaluate("(s => PracticeLevels.byLevel(s).C.indexOf(s.ext[0]))(Core.C.sections[0])")).click(); pg.wait_for_timeout(400)
     ok(pg.query_selector('textarea.para') is not None and pg.query_selector('.pcount') is not None, 'X2 The first Extreme question is a paragraph with a word and sentence counter')
     pg.fill('textarea.para', 'It gets hotter.'); pg.wait_for_timeout(150)
     ok('3 words' in pg.inner_text('.pcount') and '1 sentence' in pg.inner_text('.pcount'), 'X3 The counter counts words and sentences as you type')
@@ -33,7 +34,7 @@ with sync_playwright() as p:
     pg.fill('textarea.para', model); pg.wait_for_timeout(150); pg.click('.qcard .btn.primary'); pg.wait_for_timeout(500)
     ok(pg.query_selector('.fb.ok') is not None and pg.query_selector('.rubric li.hit') is not None, 'X7 A full answer is marked correct against the mark scheme (keywords in preview mode)')
     # Hard tab carries paragraph questions too
-    pg.click('#lv-adv'); pg.wait_for_timeout(400)
+    pg.click('#lv-H'); pg.wait_for_timeout(400)
     ok(pg.evaluate("Core.C.sections[0].adv.filter(q=>q.type==='para').length") >= 2, 'X8 Hard (* Advanced) has paragraph questions with data')
     # Question Bank: Extreme set filter
     go(pg, 'bank'); pg.wait_for_timeout(600)
