@@ -127,3 +127,8 @@ test('spelled-out units count as the unit (QA-B2-UNITW)', () => {
   for (const [u, a, r] of [['cm', 14.3, '14.3 centimetres'], ['mm', 5, '5 millimetres'], ['km', 2, '2 kilometres'], ['ml', 250, '250 millilitres'], ['°C', 8.8, '8.8 degrees'], ['°C', -3, '-3 degrees C'], ['°', 50, '50 degrees']]) assert.ok(ok(n(u, a), { v: r }), r);
   assert.ok(!ok(n('°', 50), { v: '50 °C' })); assert.ok(!ok(n('°C', 5), { v: '5 kg' }));
 });
+test('angle answers stored as bare numbers accept a degree sign', () => {
+  const q = { type: 'num', prompt: 'Work out the size of angle x.', answer: 90, unit: '×' };
+  for (const a of ['90', '90°', '90 degrees']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
+  assert.equal(G.grade({ ...q, prompt: 'How many pupils?' }, { v: '90°' }).frac, 0.5);
+});
