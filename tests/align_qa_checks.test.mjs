@@ -33,7 +33,7 @@ const WRONG_REQ = { 'stage17-unit03': ['3.2'], 'stage17-unit04': ['4.1', '4.2', 
   'stage7-unit02': ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'], 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage8-unit02': ['2.1', '2.2', '2.3'], 'stage9-unit08': ['8.1', '8.2', '8.3'] };
 WRONG_REQ['stage17-unit03'].push('3.1'); WRONG_REQ['stage19-unit04'].push('4.2');
 Object.assign(WRONG_REQ, { 'stage17-unit07': ['7.1', '7.2', '7.3', '7.4', '7.5'], 'stage17-unit10': ['10.1', '10.2'] });   // Batch 3 wave A, Maths A
-Object.assign(WRONG_REQ, { 'stage17-unit08': ['8.1', '8.2', '8.3', '8.4'], 'stage17-unit09': ['9.1', '9.2', '9.3'] });   // Batch 3 wave B, Maths A (a lesson is added when its rewrite is done)
+Object.assign(WRONG_REQ, { 'stage17-unit08': ['8.1', '8.2', '8.3', '8.4'], 'stage17-unit09': ['9.1', '9.2', '9.3', '9.4'] });   // Batch 3 wave B, Maths A (a lesson is added when its rewrite is done)
 // QA-B3A-TESTCOPY: options of 2+ real words (not "<", "W and Z" or a metal name) and 60 % of the prompt's words; word equations alone differ in prompt, so pass
 const ntc = s => String(s || '').toLowerCase().replace(/[−–]/g, '-').replace(/[^a-z0-9.\-/ ]+/g, ' ').replace(/\s+/g, ' ').trim(), wds = s => new Set(ntc(s).split(' ').filter(w => w.length > 2));
 const testCopy = (q, tests) => { const qo = new Set((q.options || []).map(o => ntc(o.t)).filter(x => x.split(' ').filter(w => w.length > 2).length >= 2)), qw = wds(q.prompt);
