@@ -98,3 +98,60 @@ Mốc staging `009a5876f40a2074a50114765318adf481843ade`, so với `93b61a1946d3
 - `m8u02s5p08` ở E nhưng yêu cầu xử lý hệ số thập phân và ẩn ở cả hai vế. Cân nhắc giảm một bước cho E. Lời giải `m7u10s1n17` mới so sánh một số ứng viên, nên chỉ rõ cách loại các mẫu số còn lại để lập luận đủ chặt.
 
 Chỉ kiểm tra cấu trúc và đọc chọn lọc, chưa kiểm duyệt toàn bộ nội dung, hình, PDF hay đề riêng. Không tính các bài đợt B vào đợt A.
+
+
+## CD-UT-01 · 20/12/2026 · Unit Test A/B, 45 Unit đã có bản sửa trên nhánh riêng
+
+Codex đã sửa trên `mv-codex-unit-tests` từ `963e6485e4b516a39f1eba7dd64cd03969d1d53a` đến `06868957ede9321f0c6f686314f52e8a19ce79f2`. Dùng mốc cuối cho cả 45 Unit vì có lượt sửa tiếp đề B. Chỉ thay nội dung trong tests.A và tests.B của các Unit dưới đây. Cả 90 đề giữ 25 câu/đề. Tổng 252 câu chỉnh sửa, 0 thêm, 0 xóa trong từng Unit. Giữ mã câu, loại câu, điểm, ngưỡng đạt và nội dung ngoài đề. Giữ nguyên các câu vượt Stage đã đánh dấu, gồm Toán 7 U01 A07–08, U07 chia cho phân số, U09 quy tắc hai bước, Science 7 U04 B23, U06/U09 bảo toàn khối lượng, U07 khối lượng riêng, Science 8 U06 phản ứng thế và Science 9 U08 B07/B22.
+
+Cột A và B là số thứ tự câu đã sửa. Tất cả các Unit cùng trạng thái chờ đối chiếu khóa chấm riêng trước khi tích hợp. Bản đề trên Git không kèm dữ liệu chấm riêng.
+
+| Unit | Đề A | Đề B |
+|---|---|---|
+| stage17-unit01 | 05, 10, 13, 16, 19, 25 | 04, 08, 10, 15, 17, 18, 20, 23, 25 |
+| stage17-unit02 | 24, 25 | 15, 17, 24, 25 |
+| stage17-unit03 | 24, 25 | 15, 16, 19, 20, 23, 25 |
+| stage17-unit04 | 24, 25 | 18, 19, 23, 25 |
+| stage17-unit05 | 25 | 15, 17, 18, 23, 25 |
+| stage17-unit06 | 23, 25 | 16, 17, 19, 20, 23, 24, 25 |
+| stage17-unit07 | 24, 25 | 19, 23, 25 |
+| stage17-unit08 | 23, 25 | 15, 18, 19, 20, 22, 23, 24, 25 |
+| stage17-unit09 | 24 | 24, 25 |
+| stage17-unit10 | 23, 24, 25 | 17, 18, 19, 20, 23, 24, 25 |
+| stage17-unit11 | 23, 24 | 23, 24 |
+| stage17-unit12 | 23, 25 | 16, 17, 20, 23, 24, 25 |
+| stage18-unit01 | 24 | 23, 24, 25 |
+| stage18-unit02 | 25 | 20, 23, 25 |
+| stage18-unit03 | 24, 25 | 15, 18, 23, 24 |
+| stage18-unit04 | 23, 24 | 16, 17, 23, 25 |
+| stage18-unit05 | 23 | 15, 17, 18, 19, 20, 23, 25 |
+| stage18-unit06 | 17, 18, 23, 25 | 15, 16, 17, 19, 23, 24, 25 |
+| stage18-unit07 | 24 | 16, 18, 20, 23, 25 |
+| stage18-unit08 | 25 | 15, 16, 17, 19, 23, 24, 25 |
+| stage18-unit09 | 25 | 15, 16, 17, 18, 19, 20, 23, 24 |
+| stage18-unit10 | 24 | 15, 18, 19, 23, 25 |
+| stage18-unit11 | 25 | 16, 18, 19, 23, 25 |
+| stage7-unit01 | 23, 24 | 23, 24 |
+| stage7-unit02 | 23, 24 | 23, 24 |
+| stage7-unit03 | 01, 25 | 01, 23 |
+| stage7-unit04 | 24, 25 | 24, 25 |
+| stage7-unit05 | 23, 24 | 24, 25 |
+| stage7-unit06 | 24, 25 | 24, 25 |
+| stage7-unit07 | 24, 25 | 24, 25 |
+| stage7-unit08 | 24, 25 | 23, 24 |
+| stage7-unit09 | 24, 25 | 24, 25 |
+| stage8-unit01 | 23, 25 | 23, 24 |
+| stage8-unit02 | 24, 25 | 23, 24 |
+| stage8-unit03 | 23, 24 | 24, 25 |
+| stage8-unit04 | 23, 25 | 24, 25 |
+| stage8-unit05 | 24, 25 | 23, 24 |
+| stage8-unit06 | 24, 25 | 23, 25 |
+| stage8-unit08 | 24, 25 | 24, 25 |
+| stage9-unit01 | 24, 25 | 24, 25 |
+| stage9-unit02 | 24, 25 | 24, 25 |
+| stage9-unit04 | 23, 25 | 24, 25 |
+| stage9-unit06 | 23, 24 | 24, 25 |
+| stage9-unit08 | 24, 25 | 24, 25 |
+| stage19-unit04 | 24, 25 | 23, 25 |
+
+Kiểm tra cấu trúc bằng tests_ab.py, đối chiếu mã câu, loại, điểm và dữ liệu ngoài đề, đọc lại các commit. Đã thử cục bộ 252 câu sửa với bộ chấm dùng chung và bản tiêu chí riêng. Có 35 câu giải thích cần duyệt ý nghĩa và cách diễn đạt. Chưa kiểm duyệt học thuật toàn bộ 2.250 câu, chưa thử giao diện, nộp bài, làm lại hay chấm trên máy chủ. Chưa thay đổi staging. Khi tích hợp cần lấy riêng tests, kiểm tra phiên bản và khóa chấm từng Unit trước khi cho học sinh sử dụng.
