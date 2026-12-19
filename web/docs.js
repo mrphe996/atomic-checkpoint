@@ -76,7 +76,7 @@ window.CamDocs = (function () {
 .cd-rev{border:.9pt solid #222;border-radius:2mm;padding:2.5mm 4mm 1.5mm;margin:2mm 0}.cd-rev ul{margin:0;padding-left:4.5mm}.cd-rev li{margin:0 0 .8mm}
 .cd-self{list-style:none;padding:0;margin:1mm 0}.cd-self li{display:flex;gap:2.5mm;margin:0 0 1.2mm;align-items:baseline}
 .cd-cmd{width:100%}.cd-cmd td:first-child{font-weight:600;width:24%}
-.cd-page .katex{font-size:1.1em}.cd-page .pcmstab .katex{font-size:1.2em}   /* the mark-scheme table is 14 px: its scripts (°, powers) stay at 8 pt or more */.cd-page .katex .root .sizing{font-size:.75em!important}   /* the ∛ index: KaTeX's 0.5 em would print at 5.8 pt (DOCS-CUBEROOT-01) */
+.cd-page .katex{font-size:1.1em}.cd-page td,.cd-page p,.cd-page li{overflow-wrap:anywhere}.cd-page .katex{overflow-wrap:normal}   /* long words may break; maths never: KaTeX's min-content .base would break between every glyph (DOCS-MATH-01) */.cd-page .pcmstab .katex{font-size:1.2em}   /* the mark-scheme table is 14 px: its scripts (°, powers) stay at 8 pt or more */.cd-page .katex .root .sizing{font-size:.75em!important}   /* the ∛ index: KaTeX's 0.5 em would print at 5.8 pt (DOCS-CUBEROOT-01) */
 @media print{.cd-doc{display:block;gap:0}.cd-page.cd-page{box-shadow:none;margin:0;break-after:page}.cd-page.cd-page:last-child{break-after:auto}
   .cd-page,.cd-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
@@ -100,7 +100,7 @@ window.CamDocs = (function () {
   const marksOf = q => typeof q.pts === 'number' ? q.pts : typeof q.need === 'number' ? q.need : 1;   // = qMarks in web/app.js
   const cleanPrompt = p => String(p || '').replace(/^\* Advanced\.\s*/, '').replace(/ Choose a label, then tap.*$/, '').replace(/\(tap the grid;.*?\)/, '').trim();
   // sentences of a worked reason, for steps ("Common mistake: …" sentences go to the mistakes list instead)
-  const sentences = t => String(t || '').split(/(?<=[.!?✓])\s+(?=[A-Z0-9(−-])/).map(s => s.trim()).filter(Boolean);
+  const sentences = t => String(t || '').split(/(?<!\b(?:e\.g|i\.e|approx|cf)\.)(?<=[.!?✓])\s+(?=[A-Z0-9(−-])/).map(s => s.trim()).filter(s => s && !/^full solution[.:]?$/i.test(s));   // not after 'e.g.' / 'i.e.'; a bare 'Full solution.' label is no step
 
   /* ---------- figures ---------- */
   function fig(f, cls) {
@@ -159,11 +159,11 @@ window.CamDocs = (function () {
   function axes(X, Y) {
     const nx = Math.round((X.max - X.min) / X.step), ny = Math.round((Y.max - Y.min) / Y.step), u = 10, L = 17, T = 4, Wd = nx * u * 2 > 150 ? 150 : nx * u * 2, Ht = Math.min(80, ny * u * 2), sx = Wd / nx, sy = Ht / ny;
     let g = '';
-    for (let i = 0; i <= nx * 2; i++) g += `<line x1="${L + i * sx / 2}" y1="${T}" x2="${L + i * sx / 2}" y2="${T + Ht}" class="${i % 2 ? 'mi' : 'ma'}"/>` + (i % 2 ? '' : `<text x="${L + i * sx / 2}" y="${T + Ht + 4.5}" text-anchor="middle">${+(X.min + i / 2 * X.step).toFixed(6)}</text>`);
-    for (let j = 0; j <= ny * 2; j++) g += `<line x1="${L}" y1="${T + Ht - j * sy / 2}" x2="${L + Wd}" y2="${T + Ht - j * sy / 2}" class="${j % 2 ? 'mi' : 'ma'}"/>` + (j % 2 ? '' : `<text x="${L - 1.5}" y="${T + Ht - j * sy / 2 + 1.2}" text-anchor="end">${+(Y.min + j / 2 * Y.step).toFixed(6)}</text>`);
-    return `<svg class="cd-ax" viewBox="0 0 ${L + Wd + 4} ${T + Ht + 14}" xmlns="http://www.w3.org/2000/svg"><style>.cd-ax line{stroke:#aaa;stroke-width:.15}.cd-ax .ma{stroke:#777;stroke-width:.25}.cd-ax text{font:4.8px Lexend,CamdayLexend,Arial;fill:#222}</style>${g}`
+    for (let i = 0; i <= nx * 2; i++) g += `<line x1="${L + i * sx / 2}" y1="${T}" x2="${L + i * sx / 2}" y2="${T + Ht}" class="${i % 2 ? 'mi' : 'ma'}"/>` + (i % 2 ? '' : `<text x="${L + i * sx / 2}" y="${T + Ht + 7.5}" text-anchor="middle">${+(X.min + i / 2 * X.step).toFixed(6)}</text>`);
+    for (let j = 0; j <= ny * 2; j++) g += `<line x1="${L}" y1="${T + Ht - j * sy / 2}" x2="${L + Wd}" y2="${T + Ht - j * sy / 2}" class="${j % 2 ? 'mi' : 'ma'}"/>` + (j % 2 ? '' : `<text x="${L - 1.5}" y="${T + Ht - j * sy / 2}" text-anchor="end" dominant-baseline="middle">${+(Y.min + j / 2 * Y.step).toFixed(6)}</text>`);
+    return `<svg class="cd-ax" viewBox="0 0 ${L + Wd + 6} ${T + Ht + 16}" xmlns="http://www.w3.org/2000/svg"><style>.cd-ax line{stroke:#aaa;stroke-width:.15}.cd-ax .ma{stroke:#777;stroke-width:.25}.cd-ax text{font:4.8px Lexend,CamdayLexend,Arial;fill:#222}</style>${g}`
       + `<line x1="${L}" y1="${T + Ht}" x2="${L + Wd}" y2="${T + Ht}" style="stroke:#222;stroke-width:.4"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T + Ht}" style="stroke:#222;stroke-width:.4"/>`
-      + `<text x="${L + Wd / 2}" y="${T + Ht + 11.5}" text-anchor="middle">${esc(X.label)}</text><text transform="translate(4.5 ${T + Ht / 2}) rotate(-90)" text-anchor="middle">${esc(Y.label)}</text></svg>`;
+      + `<text x="${L + Wd / 2}" y="${T + Ht + 13.5}" text-anchor="middle">${esc(X.label)}</text><text transform="translate(4.5 ${T + Ht / 2}) rotate(-90)" text-anchor="middle">${esc(Y.label)}</text></svg>`;
   }
   function shuffle(a, seed) { return window.GradeCore && GradeCore.shuffle ? GradeCore.shuffle(a, seed) : a.slice(); }
 
@@ -235,6 +235,11 @@ window.CamDocs = (function () {
       box.dataset.fit = (box.offsetWidth / w).toFixed(2);
     });
   }
+  // a maths run wider than its cell or line is scaled down to fit (at least 85%, so scripts stay at 8 pt); never wrapped inside, which scrambles it (DOCS-MATH-01)
+  function fitMaths(root) {
+    root.querySelectorAll('.katex').forEach(k => { const host = k.parentElement.closest('td, p, li, .pcpbody, .cd-body') || k.parentElement, w = k.getBoundingClientRect().width, room = host.clientWidth;
+      if (room && w > room + 1) k.style.fontSize = Math.max(0.85, 1.1 * room / w).toFixed(3) + 'em'; });
+  }
   /* ---------- pages ---------- */
   // blocks: [{ el, keep }] — keep: stays with the next block (headings). A block never splits; a block taller than a page has its answer lines
   // trimmed to fit. shortcut: no mid-question page split with a "continued" label; none of the pilot questions needs one, add it if check_docs flags a tall block.
@@ -248,13 +253,25 @@ window.CamDocs = (function () {
     if (o.front) { body.append(o.front); body = newPage(); }   // like the printed paper: the front page stands alone
     blocks.forEach((b, i) => {
       if (window.AtomicMath && o.maths) try { AtomicMath.typeset(b.el); } catch (e) { }
-      body.append(b.el); fitFigs(b.el);
+      body.append(b.el); fitFigs(b.el); fitMaths(b.el);
       if (!over(body)) return;
       // move this block (and the keep-with-next blocks just before it) to a new page, unless they already start the page
       const moving = [b.el]; let j = i - 1; while (j >= 0 && blocks[j].keep && blocks[j].el.parentNode === body) { moving.unshift(blocks[j].el); j--; }
       const lead = [...body.children].filter(c => !c.classList.contains('cd-top')), first = lead[0] === moving[0] || (o.header && lead[0] === o.header && moving[0] === o.header.nextElementSibling);
       if (!first) { body = newPage(); body.append(...moving); }
       while (over(body)) { const ls = [...b.el.querySelectorAll('.pclines')].find(l => l.children.length > 2); if (!ls) break; ls.lastElementChild.remove(); ls.dataset.lines = ls.children.length; b.el.dataset.trimmed = '1'; }
+      // a table that starts the page and still does not fit (a long model answer and its marking points): split between rows; the rest goes on
+      // the next page under the page head, its first cell "n (cont.)". Before this, such a block ran into the footer (S9 1.1 h02, DOCS-PAGE-01).
+      let t = b.el;
+      while (over(body) && t.tagName === 'TABLE' && t.tBodies[0] && t.tBodies[0].rows.length > 1) {
+        const cont = t.cloneNode(false), tb = document.createElement('tbody'), rows = t.tBodies[0].rows;
+        ['data-qid', 'data-marks', 'data-answer'].forEach(k => cont.removeAttribute(k)); cont.dataset.cont = t.dataset.qid || t.dataset.cont || '';
+        if (t.querySelector('colgroup')) cont.append(t.querySelector('colgroup').cloneNode(true)); cont.append(tb);
+        while (over(body) && rows.length > 1) tb.prepend(rows[rows.length - 1]);
+        if (!tb.rows.length) break;
+        const n = (t.tBodies[0].rows[0].cells[0] || {}).textContent || ''; if (tb.rows[0].cells[0] && !tb.rows[0].cells[0].textContent) tb.rows[0].cells[0].textContent = `${n.replace(/ \(cont\.\)$/, '')} (cont.)`;
+        body = newPage(); body.append(cont); t = cont;
+      }
     });
     if (o.end) { body.append(o.end); if (over(body)) o.end.remove(); }
     pages.forEach((pg, i) => {
@@ -320,9 +337,14 @@ window.CamDocs = (function () {
   // answers in the same style as the question text: spaces round + and =, a real minus sign ("10x+14" → "10x + 14", "-1" → "−1")
   const fmt = t => String(t).replace(/-/g, '−').replace(/\s*([+=<>≤≥])\s*/g, ' $1 ').replace(/([^\s(=,^])\s*−\s*/g, '$1 − ').replace(/\s+/g, ' ').trim();
   // (a grid row label ending in '.' gave '.:')
-  const answerOf = (q, maths) => { const a = (window.GradeCore ? GradeCore.answerText(q) : '').replace(/\.: /g, ': '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
+  // a cell answer that is only a marker pattern ("/^\\+?\\s*4\\s*x$/") is shown as its literal ("4x"); GradeCore.answerText prints the pattern itself (DOCS-ACCEPT-02)
+  const readable = a => { if (!isPattern(a)) return typeof a === 'number' ? fmt(a) : String(a);
+    const t = String(a).replace(/^\/\^?|\$?\/[a-z]*$/g, '').replace(/\\s[*?]/g, '').replace(/\\s\+?/g, ' ').replace(/(\\.|[^\\])\?/g, '').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim();
+    return /[()[\]|{}*?^$\\]/.test(t) || !t ? '' : fmt(t); };
+  const tableAnswer = q => q.rows.map(r => r.map(c => c && typeof c === 'object' ? `[${[].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working'}]` : c).join(' | ')).join(' ; ');
+  const answerOf = (q, maths) => { const a = (q.type === 'table' ? tableAnswer(q) : window.GradeCore ? GradeCore.answerText(q) : '').replace(/\.: /g, ': '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
   function mistakesOf(q) {
-    const out = (q.errs || []).filter(e => e.fb).map(e => `${typeof e.v === 'number' || q.type === 'expr' ? fmt(e.v) : e.v} – ${e.fb}`);
+    const out = (q.errs || []).filter(e => e.fb).map(e => `${typeof e.v === 'number' ? fmt(window.GradeCore ? GradeCore.numShow(e.v) : e.v) : q.type === 'expr' ? fmt(e.v) : e.v} – ${e.fb}`);   // numShow: a recurring err (17/12) prints as a fraction, not 1.4166666666666667
     (q.options || []).filter(x => !x.ok && x.fb).slice(0, 2).forEach(x => out.push(`${x.t} – ${x.fb}`));
     sentences(q.reason).filter(s => /^common (mistake|error)/i.test(s)).forEach(s => out.push(s.replace(/^common (mistake|error)s?:?\s*/i, '')));
     return out.slice(0, 3);
@@ -343,7 +365,7 @@ window.CamDocs = (function () {
     if (sciSteps.every(inRows)) sciSteps = [];
     const showSteps = o.full && ((!ms && steps.length > 1 && (o.maths || q.type !== 'explain')) || sciSteps.length > 1);
     const answer = h('td', {}, long && o.full && o.maths && (steps.length > 1 || ms) ? null : rich(ans, 'p', { class: 'cd-ansv' }),
-      showSteps ? h('ol', { class: 'cd-steps' }, (sciSteps.length > 1 ? sciSteps : steps).map(s => rich(s.replace(/^Step \d+\s*(\([MABC]\d\))?[.:]?\s*/i, ''), 'li'))) : null,
+      showSteps ? h('ol', { class: 'cd-steps' }, (sciSteps.length > 1 ? sciSteps : steps).map(s => rich(s.replace(/^Step \d+\s*(\([MABC]\d\))?[.:,]?\s*/i, ''), 'li'))) : null,
       o.full && !showSteps && !o.maths && q.type === 'explain' && !ms && why.length && why.join(' ') !== work.join(' ') ? rich(why.join(' '), 'p', { class: 'cd-small' }) : null);
     const guide = h('td', { class: 'cd-small' }, ms && ms.note ? h('p', {}, ms.note) : null, o.full && ms && ms.rest.length ? rich(ms.rest.join(' '), 'p') : null,
       o.full && !ms && mk >= 2 ? h('p', {}, `${mk} marks for a fully correct answer with working.`) : null,
@@ -490,16 +512,25 @@ window.CamDocs = (function () {
 
   // what a rendered document holds, for tools/check_docs.py (ids in order, marks, answer present, figures drawn, trimmed answer space)
   function manifest(doc) {
-    const q = [...doc.querySelectorAll('[data-qid]')].map(e => ({ id: e.dataset.qid, marks: +e.dataset.marks || 0, answer: e.dataset.answer !== '0', lines: [...e.querySelectorAll('.pclines')].reduce((a, l) => a + l.children.length, 0), type: e.dataset.type || '', trimmed: !!e.dataset.trimmed, grid: !!e.querySelector('[data-grid] svg line'), figs: e.querySelectorAll('.cd-fig').length, steps: e.querySelectorAll('.cd-steps li').length, ms: [...e.querySelectorAll('tr[data-src]')].filter(tr => tr.dataset.src).map(tr => ({ t: tr.firstElementChild.textContent, src: tr.dataset.src })) }));
+    const q = [...doc.querySelectorAll('[data-qid]')].map(e => ({ id: e.dataset.qid, marks: +e.dataset.marks || 0, answer: e.dataset.answer !== '0', lines: [...e.querySelectorAll('.pclines')].reduce((a, l) => a + l.children.length, 0), type: e.dataset.type || '', trimmed: !!e.dataset.trimmed, grid: !!e.querySelector('[data-grid] svg line'), figs: e.querySelectorAll('.cd-fig').length, steps: e.querySelectorAll('.cd-steps li').length, ms: [...e.querySelectorAll('tr[data-src]'), ...doc.querySelectorAll(`[data-cont="${e.dataset.qid}"] tr[data-src]`)].filter(tr => tr.dataset.src).map(tr => ({ t: tr.firstElementChild.textContent, src: tr.dataset.src })) }));
     const pages = [...doc.querySelectorAll('.cd-page')], pt = 72 / 96;
     const box = f => { const pg = f.closest('.cd-page'), r = f.getBoundingClientRect(), p = pg.getBoundingClientRect(); return { page: pages.indexOf(pg) + 1, x0: (r.left - p.left) * pt, top: (r.top - p.top) * pt, x1: (r.right - p.left) * pt, bottom: (r.bottom - p.top) * pt }; };
     const figs = [...doc.querySelectorAll('.cd-fig')].map(f => ({ fig: f.dataset.fig, ok: !f.dataset.missing && !!f.querySelector('svg *, img'), empty: !!f.querySelector('.vfig[data-f]'), fit: +f.dataset.fit || 1, box: box(f) }));
     const grids = [...doc.querySelectorAll('.cd-graph')].map(box);
     // security print: the seal and microprint have no size rule; the code, copy line and document foot of the front page and foot are held to 8 pt (like the page footer)
     const security = [...doc.querySelectorAll('.pseal, .pcfmicro, .pwaves')].map(box), small = [...doc.querySelectorAll('.pcfhr, .pcfverify, .pcfoot')].map(box);
-    return { pages: +doc.dataset.pages, questions: q, figs, grids, security, small };
+    // maths that wrapped inside one KaTeX run (glyphs scattered over several lines): taller than the strut KaTeX gives it (DOCS-MATH-01)
+    // scrambled = full-size glyphs of one KaTeX run on different lines (scripts and fractions use smaller boxes, so they do not count)
+    const wrapped = b => { const rs = [], w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), r = document.createRange(); let n;
+      while ((n = w.nextNode())) { if (!n.nodeValue.trim() || n.parentElement.closest('.mfrac')) continue; r.selectNodeContents(n); for (const x of r.getClientRects()) rs.push([Math.round(x.height), x.top]); }   // a fraction stacks by design
+      if (rs.length < 2) return false; const cnt = {}; rs.forEach(([hh]) => { cnt[hh] = (cnt[hh] || 0) + 1; }); const H = +Object.keys(cnt).sort((a, c) => cnt[c] - cnt[a] || c - a)[0];
+      const tops = rs.filter(([hh]) => Math.abs(hh - H) <= 1).map(x => x[1]); return Math.max(...tops) - Math.min(...tops) > 0.6 * H; };
+    const mathWrap = [...doc.querySelectorAll('.katex .base')].filter(wrapped).map(b => b.textContent.slice(0, 40));
+    return { pages: +doc.dataset.pages, questions: q, figs, grids, security, small, mathWrap };
   }
   // pages are measured: wait for the fonts first, or a late font swap overfills pages that were measured with the fallback font
-  const ready = () => { ensureCss(); return Promise.all(['400', '600'].flatMap(w => [`${w} 11pt Lexend`, `${w} 11pt CamdayLexend`]).map(f => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready); };
+  // KaTeX's own faces load on first use: measured before they arrive, maths lines grow after pagination and run into the footer (DOCS-PAGE-01)
+  const KATEX = ['400 12px KaTeX_Main', '700 12px KaTeX_Main', 'italic 400 12px KaTeX_Main', 'italic 400 12px KaTeX_Math', 'italic 700 12px KaTeX_Math', '400 12px KaTeX_AMS', '400 12px KaTeX_Size1', '400 12px KaTeX_Size2', '400 12px KaTeX_Size3', '400 12px KaTeX_Size4'];
+  const ready = () => { ensureCss(); return Promise.all([...['400', '600'].flatMap(w => [`${w} 11pt Lexend`, `${w} 11pt CamdayLexend`]), ...KATEX, '400 12px CamdaySymbols'].map(f => document.fonts.load(f, 'x2+=').catch(() => null))).then(() => document.fonts.ready); };
   return { LIVE, enabled, ready, fitFigs, paperFront, paperFoot, CSS, ensureCss, h, md, fig, preload, question, answerSpace, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
 })();

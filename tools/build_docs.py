@@ -4,9 +4,12 @@ The pages are drawn by web/docs.js — the same components and paginator as the 
 (web/content/stageNN-unitUU.json) and the lesson book's key words and checklist (content/authoring, as tools/build_books.py reads them).
 Each PDF carries a /CamdayManifest (question ids, marks, figures) for tools/check_docs.py.
 Usage: python3 tools/build_docs.py pilot                      the 6 design-pilot lessons (owner brief section 16)
+       python3 tools/build_docs.py aligned [--working] [kinds]  every aligned lesson (Practice 10 E / 15 M / 10 H / 3 C) as committed in git HEAD
+                                                       (--working: the working tree); default kinds worksheet,solutions
+       then: python3 tools/check_docs.py <out>         one command for the whole set
        python3 tools/build_docs.py stage17-unit02 2.4 [kinds]  one lesson; kinds = notes,worksheet,solutions,answers,revision,summary
 Output: content/private/align/pdf-pilot/ (or --out DIR). Not for mass rendering until the owner approves the pilot."""
-import importlib, json, mimetypes, os, re, sys
+import collections, glob, importlib, json, mimetypes, os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,8 +25,7 @@ PAGE = ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;m
         + "</body></html>")
 RENDER = """async o => {
   const figs = []; const walk = v => { if (v && typeof v === 'object') { if (v.kind) figs.push(v); Object.values(v).forEach(walk); } }; walk(o.sec);
-  await CamDocs.preload(figs); CamDocs.ensureCss();
-  await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 11pt CamdayLexend`))); await document.fonts.ready;
+  await CamDocs.preload(figs); await CamDocs.ready();   // every face the pages use (Lexend, KaTeX, symbols) before anything is measured
   document.querySelectorAll('.cd-doc').forEach(d => d.remove());
   const doc = CamDocs[o.fn](o); await document.fonts.ready; return CamDocs.manifest(doc);
 }"""
@@ -57,8 +59,25 @@ def serve(route):
     route.fulfill(body=open(path, "rb").read(), content_type=mimetypes.guess_type(path)[0] or "application/octet-stream")
 
 
-def render(pg, stem, sid, kinds, out):
-    d = json.load(open(os.path.join(WEB, "content", stem + ".json"), encoding="utf-8"))
+def aligned(head=True):
+    """(stem, sid, unit JSON) for every Stage 7-9 / 17-19 lesson whose Practice is 10 E / 15 M / 10 H / 3 C; from git HEAD unless head=False"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(WEB, "content", "stage*-unit[0-9][0-9].json"))):
+        stem = os.path.basename(f)[:-5]
+        if int(re.match(r"stage(\d+)", stem).group(1)) not in (7, 8, 9, 17, 18, 19): continue
+        if head:
+            r = subprocess.run(["git", "show", f"HEAD:web/content/{stem}.json"], cwd=ROOT, capture_output=True, text=True)
+            if r.returncode: continue
+            d = json.loads(r.stdout)
+        else: d = json.load(open(f, encoding="utf-8"))
+        for s in d["sections"]:
+            n = collections.Counter(q.get("lvl") for p in ("req", "prac", "adv", "more", "ext") for q in s.get(p) or [])
+            if n == {"E": 10, "M": 15, "H": 10, "C": 3}: out.append((stem, s["id"], d))
+    return out
+
+
+def render(pg, stem, sid, kinds, out, d=None):
+    d = d or json.load(open(os.path.join(WEB, "content", stem + ".json"), encoding="utf-8"))
     sec = next(s for s in d["sections"] if s["id"] == sid); subj, st = subject(stem); maths = subj == "Mathematics"
     pg.goto(f"{ORIGIN}__docs.html?maths={int(maths)}"); pg.wait_for_function("window.CamDocs && window.AtomicFig")
     o = {"sec": sec, "objectives": d["objectives"], "book": book(stem, sid), "subject": subj, "stage": st, "maths": maths, "logo": LOGO,
@@ -83,12 +102,17 @@ def main(argv):
     out = OUT
     if "--out" in argv: i = argv.index("--out"); out = argv[i + 1]; del argv[i:i + 2]
     os.makedirs(out, exist_ok=True)
-    jobs = [(s, x, ["notes", "worksheet", "solutions"]) for s, x in PILOT] if argv[:1] == ["pilot"] else [(argv[0], argv[1], (argv[2] if len(argv) > 2 else "notes,worksheet,solutions").split(","))]
+    if argv[:1] == ["aligned"]:
+        work = "--working" in argv; rest = [a for a in argv[1:] if a != "--working"]
+        jobs = [(s, x, (rest[0] if rest else "worksheet,solutions").split(","), d) for s, x, d in aligned(not work)]
+        print(f"{len(jobs)} aligned lessons ({'working tree' if work else 'git HEAD'})")
+    elif argv[:1] == ["pilot"]: jobs = [(s, x, ["notes", "worksheet", "solutions"], None) for s, x in PILOT]
+    else: jobs = [(argv[0], argv[1], (argv[2] if len(argv) > 2 else "notes,worksheet,solutions").split(","), None)]
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1000, "height": 1400})
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route(ORIGIN + "**", serve)
-        for stem, sid, kinds in jobs: render(pg, stem, sid, kinds, out)
+        for stem, sid, kinds, d in jobs: render(pg, stem, sid, kinds, out, d)
         br.close()
     if errs: print("page errors:", *errs[:10], sep="\n  "); sys.exit(1)
 

@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MM = 72 / 25.4
 MARGIN_X, TOP, FOOT_GAP = 15 * MM, 12 * MM, 7 * MM   # docs.js: 16 mm sides, 15 mm top, footer 9-15 mm from the bottom
 FONTS_OK = re.compile(r"Lexend|KaTeX|DejaVu|Liberation|Arial|Helvetica|Courier")   # Notes: Lexend; worksheet and mark scheme: the Check Progress paper (Arial)
+PAGES = {}
 MIN_LINES = {"explain": 3, "num": 2, "expr": 2, "steps": 4, "para": 6}
 LEVELS = "EMHC"
 
@@ -111,14 +112,15 @@ def check_pdf(path, out):
                     if t.lower().startswith("check"):
                         # from a tagged worked step: a renderer bug. An authored rubric point that starts "check" may be a real marking point: flag it for the author
                         (fails if r["src"] == "tag" else warns).append(f"{q['id']}: {'a Check line is a mark row' if r['src'] == 'tag' else 'rubric point starts with Check (author to confirm or reword)'}: {t[:60]}")
-        if out is not None: out[(man["unit"], man["sid"], man["kind"])] = man["questions"]
+        if out is not None: out[(man["unit"], man["sid"], man["kind"])] = man["questions"]; PAGES[(man["unit"], man["sid"], man["kind"])] = n
+    if man.get("mathWrap"): fails.append(f"{len(man['mathWrap'])} maths expressions wrapped inside themselves (scrambled): {man['mathWrap'][:3]}")   # DOCS-MATH-01
     broken = [f["fig"] for f in man.get("figs", []) if not f["ok"] or f["empty"]]
     if broken: fails.append(f"pictures not drawn: {broken[:5]}")
     return n, fails, warns
 
 
-def pair_check(found):
-    """worksheet ↔ solutions: same questions, same numbers, same marks"""
+def pair_check(found, pages={}):
+    """worksheet ↔ solutions: same questions, same numbers, same marks; solutions far longer than the worksheet = runaway layout"""
     fails = []
     for (u, s, k), qs in found.items():
         if k != "worksheet": continue
@@ -126,6 +128,7 @@ def pair_check(found):
             other = found.get((u, s, k2))
             if other is None: continue
             if [q["id"] for q in qs] != [q["id"] for q in other]: fails.append(f"{s}: worksheet and {k2} list different questions")
+            if k2 == "solutions" and pages.get((u, s, k2), 0) > 1.4 * pages.get((u, s, k), 1) + 2: fails.append(f"{s}: solutions run to {pages[(u, s, k2)]} pages against a {pages[(u, s, k)]}-page worksheet (scrambled maths or runaway layout?)")
             diff = [q["id"] for q, r in zip(qs, other) if q["marks"] != r["marks"]]
             if diff: fails.append(f"{s}: marks differ between worksheet and {k2}: {diff[:5]}")
     return fails
@@ -158,7 +161,7 @@ def main(argv):
         for x in warns: print("   warn", x)
         bad += bool(fails)
         if png: previews(f, png)
-    pf = pair_check(found)
+    pf = pair_check(found, PAGES)
     for x in pf: print("FAIL", x)
     print(f"{len(files) - bad}/{len(files)} documents pass" + (f"; {len(pf)} worksheet/solution mismatches" if pf else "; worksheet = solutions for every lesson"))
     sys.exit(1 if bad or pf else 0)
