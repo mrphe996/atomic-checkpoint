@@ -109,6 +109,7 @@ window.CamDocs = (function () {
 
   /* ---------- figures ---------- */
   function fig(f, cls) {
+    if (typeof f === 'string') f = { kind: f };   // label questions name their picture
     if (!f || !f.kind || !window.AtomicFig) return null;
     let g = null; try { g = AtomicFig.get(f.kind, f); } catch (e) { g = null; }
     const d = h('div', { class: 'cd-fig' + (cls ? ' ' + cls : ''), 'data-fig': f.kind + (f.f ? ':' + f.f : '') });
