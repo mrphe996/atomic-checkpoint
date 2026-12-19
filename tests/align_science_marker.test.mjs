@@ -27,12 +27,15 @@ ALIGNED['stage7-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave C, Sc
 ALIGNED['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B: add each lesson as it is aligned
 Object.assign(ALIGNED, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A: add each lesson as it is aligned
 ALIGNED['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A: add each lesson as it is aligned
+ALIGNED['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science A, Unit 10: add each lesson as it is aligned
 ALIGNED['stage7-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science B: add each lesson as it is aligned
+ALIGNED['stage7-unit11'] = ['11.1', '11.2', '11.3', '11.4'];   // Batch 4, Science B, Unit 11: add each lesson as it is aligned
 // stage-limits words are "usually later stage"; these lessons teach the word in-stage (alveoli surface area: 8Bs gas exchange, CP sci8-a-p1-q9b)
 const IN_STAGE = { 'stage8-unit02 2.2': ['surface area'], 'stage8-unit02 2.3': ['surface area'], 'stage7-unit01 1.1': ['dna'], 'stage7-unit03 3.1': ['diaphragm'], 'stage7-unit03 3.3': ['surface area'] };   // 2.3: red blood cell shape; S7 1.1: Franklin's DNA picture is a history-of-science example (7SIC.01), not the DNA topic; S7 3.1: the microscope's diaphragm (light control), not the breathing muscle; S7 3.3: root hair cells' large surface (7Bs.03 specialised cells)
 IN_STAGE['stage7-unit06 6.5'] = ['conservation of mass'];   // S7 6.5 (Science B): the unit's own objective O6 and unit test A q15/q16, B q18/q19 ask it; word equations moved to an ext block
 IN_STAGE['stage7-unit07 7.1'] = ['density'];   // S7 7.1 (Science B): objective O1 names density and unit test A q09/q11/q12, B q03 ask it (owner to confirm)
 IN_STAGE['stage7-unit09 9.2'] = ['word equation', 'word equations', 'conservation of mass'];   // S7 9.2 (Science B): the unit's own objective O2 names both and unit test A q03, A q22, B q03/q04, B q09–q11, B q23 ask them (owner to confirm)
+IN_STAGE['stage7-unit11 11.4'] = ['renewable'];   // S7 11.4 (Science B): objective O4 (7SIC.05 'why we need renewable energy') and unit test A q08, B q24 ask it (owner to confirm)
 IN_STAGE['stage7-unit04 4.3'] = ['dna'];   // S7 4.3 (Science B): DNA evidence named as how classification developed (7SIC.01; unit test B q23 asks it), not the DNA topic
 const shown = o => JSON.stringify(o, (k, v) => ['kw', 'accept', 'model', 'src', 'note', 'fig'].includes(k) || (k === 'options' && Array.isArray(v)) ? (k === 'options' ? v.filter(x => x.ok).map(x => x.t) : undefined) : v).replace(/also accept[^".;)]*/gi, '');
 for (const [u, sids] of Object.entries(ALIGNED)) for (const s of unit(u).sections) if (sids.includes(s.id)) {
@@ -52,7 +55,9 @@ KW_WRONG['stage7-unit08'] = ALIGNED['stage7-unit08'];   // Batch 3 wave C, Scien
 KW_WRONG['stage7-unit09'] = ALIGNED['stage7-unit09'];   // Batch 3 wave C, Science B (ALIGNED line above)
 Object.assign(KW_WRONG, { 'stage8-unit06': ALIGNED['stage8-unit06'], 'stage8-unit07': ALIGNED['stage8-unit07'], 'stage8-unit08': ALIGNED['stage8-unit08'] });   // Batch 3 wave A, Science A (ALIGNED line above)
 KW_WRONG['stage8-unit09'] = ALIGNED['stage8-unit09'];   // Batch 4, Science A (ALIGNED line above)
+KW_WRONG['stage8-unit10'] = ALIGNED['stage8-unit10'];   // Batch 4, Science A, Unit 10 (ALIGNED line above)
 KW_WRONG['stage7-unit10'] = ALIGNED['stage7-unit10'];   // Batch 4, Science B (ALIGNED line above)
+KW_WRONG['stage7-unit11'] = ALIGNED['stage7-unit11'];   // Batch 4, Science B, Unit 11 (ALIGNED line above)
 const STOP = new Set('that this with from have they them their there which will would into than then also when what were been does each some your about these those such'.split(' '));
 const cw = s => new Set((String(s).toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !STOP.has(w)));
 const reuse = (ans, model) => { const m = cw(model), a = cw(ans); return m.size ? [...m].filter(w => a.has(w)).length / m.size : 0; };

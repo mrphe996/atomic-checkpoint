@@ -23,7 +23,7 @@ def text(q):
 
 def shape(q):
     """number-only fingerprint: same words, numbers blanked"""
-    return re.sub(r'\d+(?:[.,]\d+)?', '#', text(q).lower())
+    return re.sub(r'\d+(?:[.,]\d+)?', '#', re.sub(r'\s*\b(fully|completely)\b', '', text(q).lower()))   # 'Factorise fully 4x + 20' = 'Factorise 5x + 10'
 
 
 def first_level(q, pool):
@@ -98,5 +98,6 @@ if __name__ == '__main__':
     assert all(sum(r[5].values()) == r[4] for r in rows)
     assert first_level({'diff': 'M', 'type': 'num', 'prompt': 'Find 3 + 4.'}, 'req')[0] == 'E'
     assert first_level({'diff': 'VH', 'type': 'explain', 'prompt': 'x'}, 'adv')[0] == 'C'
+    assert shape({'prompt': 'Factorise fully 4x + 20.'}) == shape({'prompt': 'Factorise 5x + 10.'})   # QA-CD-009A5876
     assert first_level({'lvl': 'M', 'diff': 'VH'}, 'adv')[0] == 'M'
     print(len(rows), 'lessons ->', os.path.join(OUT, 'worktable.md'))

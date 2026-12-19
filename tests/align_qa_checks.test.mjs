@@ -92,12 +92,12 @@ WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Sci
 WRONG3['stage7-unit09'] = ['9.1', '9.2', '9.3', '9.4'];   // Batch 3 wave C, Science B, Unit 9 (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit12'] = ['12.1', '12.2', '12.3']; WRONG3['stage18-unit13'] = ['13.1', '13.2'];   // Batch 4, Maths B (a lesson is added when its rewrite is done)
 WRONG3['stage18-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths B unit 14 (a lesson is added when its rewrite is done)
-WRONG3['stage18-unit15'] = ['15.1', '15.2'];   // Batch 4, Maths B unit 15 (a lesson is added when its rewrite is done)
+WRONG3['stage18-unit15'] = ['15.1', '15.2', '15.3', '15.4'];   // Batch 4, Maths B unit 15 (a lesson is added when its rewrite is done)
 WRONG3['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Science A (a lesson is added when its rewrite is done)
-WRONG3['stage8-unit10'] = ['10.1', '10.2', '10.3'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
+WRONG3['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science A, Unit 10 (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2', '12.3'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 WRONG3['stage17-unit13'] = ['13.1', '13.2', '13.3']; WRONG3['stage17-unit14'] = ['14.1', '14.2', '14.3', '14.4', '14.5', '14.6'];   // Batch 4, Maths A (a lesson is added when its rewrite is done)
-WRONG3['stage17-unit15'] = ['15.1', '15.2'];   // Batch 4, Maths A unit 15 (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit15'] = ['15.1', '15.2', '15.3', '15.4'];   // Batch 4, Maths A unit 15 (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
@@ -151,10 +151,17 @@ const distil = q => DISTIL.test(strs(q).join(' | '));
 const NUMCOPY = new Set(['stage7-unit09.json', 'stage7-unit10.json']);
 NUMCOPY.add('stage8-unit10.json');   // Batch 4, Science A: hits read
 WRONG3['stage7-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science B, Unit 10 (a lesson is added when its rewrite is done)
-NUMCOPY.add('stage7-unit11.json'); WRONG3['stage7-unit11'] = ['11.1', '11.2'];   // Batch 4, Science B, Unit 11 (a lesson is added when its rewrite is done)
+NUMCOPY.add('stage7-unit11.json'); WRONG3['stage7-unit11'] = ['11.1', '11.2', '11.3', '11.4'];   // Batch 4, Science B, Unit 11 (a lesson is added when its rewrite is done)
 // QA-B4-NUMCOPY-SMALL: numbers below 10 count too (S7 10.3 Core r6 '5 kg bag, 9.8 N per kg' = unit test B q25); only 0, 1, 10 and 100 are too common to count
 const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => !['0', '1', '10', '100'].includes(x)).sort().join(' ');
 const numCopy = (q, tests) => { const k = bigNums(q.prompt); return k.includes(' ') ? (tests.find(t => bigNums(t.prompt + ' ' + (t.ctx || '')) === k) || {}).id : undefined; };
+// QA-B4-NUMCOPY-ROWS: a test's numbers ≥ 10 (prompt, ctx, chart values; 2+ of them) all reappear in a Practice item's prompt, table rows or answer
+// (S7 11.3 Core r1 table 15/80/90 % = A q09 chart; r7 '200 J … 90%' → 180 J = A q12 '200 kJ … 180 kJ'). Small numbers skipped: 'tubes 1, 2 and 3' is not a copy
+const n10 = s => bigNums(s).split(' ').filter(x => x && +x >= 10);
+const numCopyRows = (q, tests) => { const a = new Set(n10([q.prompt, JSON.stringify(q.rows || ''), q.answer ?? ''].join(' ')));
+  return (tests.find(t => { const b = n10([t.prompt, t.ctx || '', JSON.stringify((t.fig && t.fig.values) || '')].join(' ')); return b.length >= 2 && b.every(x => a.has(x)); }) || {}).id; };
+// MARKING-KWB-01: \b just before a symbol (÷ × % / + = …) needs a word character on its left, so after a space it never matches (S7 11.4 p23 '\b(?:halv\w*|÷\s*2)' refused "speed × time ÷ 2")
+const kwB = q => (q.rubric || []).flatMap(p => p.kw || []).find(k => /\\b[÷×%+\-−\/=<>]/.test(k) || /\\b\(\?:(?:[^()|]*\|)*[÷×%\/]/.test(k));
 const bad = [];
 for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|17|18|19)-unit\d+\.json$/.test(f))) {
   const raw = fs.readFileSync(ROOT + 'web/content/' + f, 'utf8'), U = JSON.parse(raw);
@@ -166,6 +173,7 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
   for (const s of U.sections) for (const p of [...POOLS, 'reserve']) for (const q of s[p] || []) {
     if (/^stage[789]-/.test(f) && distil(q)) bad.push(`${f} ${q.id} SCI-DISTIL-01: a liquid mixture distilled as if into pure liquids in turn`);
     for (const w of wrongFull(q)) bad.push(`${f} ${q.id} QA-B2-WRONG: known-wrong answer scores full: "${w.slice(0, 80)}"`);
+    if (kwB(q)) bad.push(`${f} ${q.id} MARKING-KWB-01: \\b before a symbol never matches after a space: "${kwB(q).slice(0, 60)}"`);
     // MARKING-NM-01: the lessons write "N m", the unit field "Nm"; grade-core gives half for "3 N m" / "3 newton metres" on unit Nm (no alias). Known for every moment item until A1 adds the alias, then KNOWN_NM empties
     if (q.type === 'num' && /^n ?m$/i.test(q.unit || '') && !KNOWN_NM.has(f) && !['Nm', 'N m', 'newton metres'].every(w => G.grade(q, { v: `${q.answer} ${w}` }).ok)) bad.push(`${f} ${q.id} MARKING-NM-01: "${q.answer} Nm", "N m" and "newton metres" are not all accepted`);
     // MARKING-TONNE-01: grade-core has no t/tonnes alias, so "450 tonnes" got half on unit t (s8u06s1n05 now uses ×); clears itself once the alias exists
@@ -185,6 +193,7 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
       if (mixedNum(q)) bad.push(`${f} ${q.id} MARKING-MIXED-01: num "as a mixed number / improper fraction" accepts the question's own number`);
       const tc = testCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (tc) bad.push(`${f} ${q.id} QA-B3A-TESTCOPY: copies unit test item ${tc}`);
       const nc = NUMCOPY.has(f) && numCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (nc) bad.push(`${f} ${q.id} QA-B3C-NUMCOPY: same numbers (≥ 10) as unit test item ${nc}`);
+      const nr = NUMCOPY.has(f) && numCopyRows(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (nr) bad.push(`${f} ${q.id} QA-B4-NUMCOPY-ROWS: a unit test item's numbers (${nr}) reappear in the prompt, table or answer`);
       if (/^stage1[789]-/.test(f) && !KNOWN_ANSREASON.has(q.id) && !ansReason(q)) bad.push(`${f} ${q.id} QA-B4-ANSREASON: answer ${q.answer} is not in the worked solution`);
       if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
       if (lineEq(q)) bad.push(`${f} ${q.id} MARKING-LINEEQ-01: short line answer "${q.accept[0]}" also takes the other letter (use mcq)`);
@@ -228,7 +237,11 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
   && distil({ reason: 'Step 2: ethanol boils first, its vapour cools in the condenser. Step 3: water follows only at a higher temperature.' })
   && !distil({ reason: 'Ethanol evaporates more easily, so the first liquid is richer in ethanol but not pure.' })
-  && !wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['^(?![\\s\\S]*not support)[\\s\\S]*support'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length;
+  && !wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['^(?![\\s\\S]*not support)[\\s\\S]*support'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length
+  && !!kwB({ rubric: [{ kw: ['\\b(?:halv\\w*|÷\\s*2)\\b'] }] }) && !!kwB({ rubric: [{ kw: ['\\b÷'] }] }) && !kwB({ rubric: [{ kw: ['(?:\\bhalv\\w*|÷\\s*2\\b)', '\\btime\\s*÷\\s*speed\\b'] }] })
+  && numCopyRows({ prompt: 'A lamp is given 200 J. It is 90% efficient. How much light energy?', answer: 180 }, [{ id: 'T', prompt: 'How much energy is wasted?', ctx: 'A kettle uses 200 kJ to boil some water. 180 kJ goes into the water.' }]) === 'T'
+  && numCopyRows({ prompt: 'Complete.', rows: [['Tungsten', '15', { ans: 85 }], ['Fluorescent', '80', { ans: 20 }], ['LED', '90', { ans: 10 }]] }, [{ id: 'T', prompt: 'Waste?', fig: { values: [15, 80, 90] } }]) === 'T'
+  && !numCopyRows({ prompt: 'Before a reaction there are 4 hydrogen atoms and 2 oxygen atoms; the drawing shows 3.' }, [{ id: 'T', prompt: 'What do tubes 1, 2 and 3 show together?' }]);
 bad.forEach(b => console.log('✗', b));
 if (KNOWN_NM.size) console.log('note: MARKING-NM-01 open: grade-core gives half for "N m" / "newton metres" on unit Nm (A1: add the UNITW alias)');
 console.log(`aligned-lesson QA checks: ${bad.length} problems, self-check ${self ? 'ok' : 'FAILED'}`);
