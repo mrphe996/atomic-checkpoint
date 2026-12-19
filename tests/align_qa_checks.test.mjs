@@ -19,6 +19,7 @@
 // 11. MARKING-PCT-01 (aligned lessons): a "… as a percentage" num answer has unit '%', not '×' (grade-core gave "42%" half marks for a wrong unit).
 // 11. QA-CD-TABLE (aligned lessons): a prompt that says "your table/graph" carries its own data (q.data); it may print without the other question.
 // 12. QA-B3A-TESTCOPY (aligned lessons): no Practice mcq shares 3+ worded options and most of its prompt with a unit test item (u4s2r1 copied s7u04v3Aq03).
+// 13. QA-B3B-SHAPECAP (aligned lessons): a row shape captioned rhombus/square has 4 equal sides (m7u08s2p08).
 // Run: node tests/align_qa_checks.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const ROOT = new URL('..', import.meta.url).pathname, POOLS = ['req', 'prac', 'adv', 'more'];
@@ -42,6 +43,8 @@ const testCopy = (q, tests) => { const qo = new Set((q.options || []).map(o => n
 const mixedNum = q => q.type === 'num' && /\bas an? (mixed number|improper fraction)\b/i.test(q.prompt || '');
 // MARKING-PCT-01 (aligned lessons): a percentage answer with unit × gave "42%" half marks ("wrong unit"); use unit '%'
 const pctX = q => q.type === 'num' && q.unit === '×' && /\b(as a percentage|what percentage|percentage (of|is)|(to|into) a percentage)\b/i.test(q.prompt || '');
+// MARKING-LINEEQ-01 (aligned lessons): grade-core short takes "y = 4" (and "4") for the line answer "x = 4" (number compared, letter dropped); ask it as mcq until grade-core checks the letter
+const lineEq = q => { const a = q.type === 'short' && (q.accept || []).find(x => !(String(x)[0] === '/' && String(x).lastIndexOf('/') > 0)), m = String(a || '').match(/^\s*([xy])\s*=\s*([-−]?\d+(?:\.\d+)?)\s*$/); return !!m && G.grade(q, (m[1] === 'x' ? 'y' : 'x') + ' = ' + m[2]).ok; };
 // QA-CD-TABLE (CD-E8ED9292): "Use your table/graph" leans on another question's data, which a printed level set may not hold (s33a6 needed s33a5); put the data in q.data
 const ownData = q => !/\byour (results )?(table|graph|chart|bar chart)\b/i.test((q.prompt || '') + ' ' + (q.ctx || '')) || !!q.data;
 WRONG_REQ['stage18-unit02'] = ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6'];   // Batch 3 wave A, Maths B (a lesson is added when its rewrite is done)
@@ -49,10 +52,17 @@ WRONG_REQ['stage7-unit04'] = ['4.1', '4.2', '4.3', '4.4', '4.5'];   // Batch 3 w
 WRONG_REQ['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B (a lesson is added when its rewrite is done)
 WRONG_REQ['stage18-unit06'] = ['6.1', '6.2']; WRONG_REQ['stage18-unit07'] = ['7.1', '7.2', '7.3', '7.4', '7.5', '7.6'];   // Batch 3 wave B, Maths B (a lesson is added when its rewrite is done)
 // batch-rules 11 (wave C on): explain/para in these lessons carry 3 wrong answers (verdict, fact, rule reversed), all checked below full above
-const WRONG3 = { 'stage18-unit08': ['8.1', '8.2', '8.3'], 'stage18-unit09': ['9.1'] };   // Batch 3 wave C, Maths B (a lesson is added when its rewrite is done)
+const WRONG3 = { 'stage18-unit08': ['8.1', '8.2', '8.3'], 'stage18-unit09': ['9.1', '9.2', '9.3', '9.4'], 'stage18-unit10': ['10.1', '10.2'] };   // Batch 3 wave C, Maths B (a lesson is added when its rewrite is done)
 WRONG3['stage8-unit08'] = ['8.1', '8.2', '8.3', '8.4'];   // Batch 3 wave B, Science A (rule 11 applied to finished lessons too; a lesson is added when its rewrite is done)
 WRONG3['stage7-unit06'] = ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];   // Batch 3 wave B, Science B (rule 11 applied to all six lessons)
-WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3']; WRONG3['stage17-unit12'] = [];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
+Object.assign(WRONG3, { 'stage17-unit08': ['8.1', '8.2', '8.3', '8.4'], 'stage17-unit09': ['9.1', '9.2', '9.3', '9.4'], 'stage18-unit06': ['6.1', '6.2'], 'stage18-unit07': ['7.1', '7.2', '7.3', '7.4', '7.5', '7.6'] });   // Batch 3 wave B Maths, filled to 3 by QA 3b
+// QA-B3B-SHAPECAP: a row picture captioned "rhombus" or "square" draws 4 equal sides (m7u08s2p08 drew sides 4 and 3.35 as a rhombus)
+const capShape = q => { const f = q.fig; if (!f || f.kind !== 'row') return null; return (f.items || []).map((it, i) => [it, (f.caps || [])[i] || '']).find(([it, c]) => /rhomb|square/i.test(c) && it.kind === 'shape' && (it.pts || []).length === 4
+  && (s => Math.max(...s) / Math.min(...s) > 1.02)(it.pts.map((p, j, a) => Math.hypot(p[0] - a[(j + 1) % 4][0], p[1] - a[(j + 1) % 4][1])))) ? 'shape captioned rhombus/square has unequal sides' : null; };
+const NEED_ANY = new Set(['m7u09s1p09', 'm8u06s1n07', 'm8u06s1n17']);   // "any N of M" by design: the prompt names no N parts (rule 11 asks need = N only when it does)
+WRONG3['stage7-unit08'] = ['8.1', '8.2'];   // Batch 3 wave C, Science A (a lesson is added when its rewrite is done)
+WRONG3['stage7-unit07'] = ['7.1', '7.2', '7.3', '7.4'];   // Batch 3 wave C, Science B (a lesson is added when its rewrite is done)
+WRONG3['stage17-unit11'] = ['11.1', '11.2', '11.3', '11.4']; WRONG3['stage17-unit12'] = ['12.1', '12.2'];   // Batch 3 wave C, Maths A (a lesson is added when its rewrite is done)
 for (const [u, l] of Object.entries(WRONG3)) WRONG_REQ[u] = [...(WRONG_REQ[u] || []), ...l];
 Object.assign(WRONG_REQ, { 'stage8-unit06': ['6.1', '6.2', '6.3', '6.4'], 'stage8-unit07': ['7.1', '7.2'], 'stage8-unit08': ['8.1', '8.2', '8.3', '8.4'] });   // Batch 3 wave A, Science A (a lesson is added when its rewrite is done)
 // shortcut: QA 2b wrote a keyword-reusing wrong answer for these too, but it scored full and no safe sentence-level tightening passed the marker cases;
@@ -117,16 +127,18 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
     // MARKING-TONNE-01: grade-core has no t/tonnes alias, so "450 tonnes" got half on unit t (s8u06s1n05 now uses ×); clears itself once the alias exists
     if (q.type === 'num' && /^(t|tonnes?)$/i.test(q.unit || '') && !KNOWN_TONNE.has(q.id) && !['t', 'tonnes'].every(w => G.grade(q, { v: `${q.answer} ${w}` }).ok)) bad.push(`${f} ${q.id} MARKING-TONNE-01: "${q.answer} t" and "${q.answer} tonnes" are not both accepted`);
     if ((WRONG_REQ[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && !(q.wrong || []).length && !KNOWN_WRONG.has(q.id)) bad.push(`${f} ${q.id} QA-B2-WRONG: explain/para without a wrong answer`);
-    if ((WRONG3[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && ((q.wrong || []).length < 3 || q.need < q.rubric.length)) bad.push(`${f} ${q.id} QA-B3-WRONG3: fewer than 3 wrong answers or need < points (batch-rules 11)`); }
+    if ((WRONG3[unit] || []).includes(s.id) && POOLS.includes(p) && ['explain', 'para'].includes(q.type) && ((q.wrong || []).length < 3 || (q.need < q.rubric.length && !NEED_ANY.has(q.id)))) bad.push(`${f} ${q.id} QA-B3-WRONG3: fewer than 3 wrong answers or need < points (batch-rules 11)`); }
   for (const s of U.sections) { if (!(s.prac || []).some(q => q.lvl)) continue;
     const seen = new Map(); for (const p of [...POOLS, 'ext']) for (const q of s[p] || []) { const sh = String(q.prompt || q.q || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[−-]?\d+(?:[.,]\d+)?/g, '#');   // a sign change is a number swap too
       const o = seen.get(sh); if (o && (o.lvl !== 'E' || q.lvl !== 'E')) bad.push(`${f} ${q.id} QA-B1-REPEAT: number-only repeat of ${o.id}`); else if (!o) seen.set(sh, q); }   // Easy may repeat a skill with new numbers
     for (const p of POOLS) for (const q of s[p] || []) { if (KNOWN.has(q.id)) continue;
       const fa = figShowsAnswer(q); if (fa) bad.push(`${f} ${q.id} QA-B1-FIG: ${fa}`);
+      if (capShape(q)) bad.push(`${f} ${q.id} QA-B3B-SHAPECAP: ${capShape(q)}`);
       if (figCount(q)) bad.push(`${f} ${q.id} QA-B2-FIGCOUNT: bars of repeated factors give the index away`);
       if (mixedNum(q)) bad.push(`${f} ${q.id} MARKING-MIXED-01: num "as a mixed number / improper fraction" accepts the question's own number`);
       const tc = testCopy(q, [...(U.tests?.A || []), ...(U.tests?.B || [])]); if (tc) bad.push(`${f} ${q.id} QA-B3A-TESTCOPY: copies unit test item ${tc}`);
       if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
+      if (lineEq(q)) bad.push(`${f} ${q.id} MARKING-LINEEQ-01: short line answer "${q.accept[0]}" also takes the other letter (use mcq)`);
       if (!ownData(q)) bad.push(`${f} ${q.id} QA-CD-TABLE: "your table/graph" without its own data (prints alone without it)`);
       if (q.origin === 'CREATE_NEW' && !q.src) bad.push(`${f} ${q.id} QA-B1-SRC: CREATE_NEW without src`);
       if (tolBetween(q) && !KNOWN_TOL.has(q.id)) bad.push(`${f} ${q.id} MARKING-TOL-01: "between" answer with tol ${q.tol} (accepts the limits)`);
@@ -149,6 +161,7 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
     [{ id: 'T', prompt: 'What is a virus made of?', options: [{ t: 'A nucleus, cytoplasm and cell membrane' }, { t: 'A cell wall and chloroplasts' }, { t: 'Genetic material inside a protein coat' }, { t: 'Many cells joined together' }] }]) === 'T'
   && !testCopy({ prompt: 'Which is the word equation for photosynthesis?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] },
     [{ id: 'T', prompt: 'A student summarises what happens inside a chloroplast in sunlight. Which summary is right?', options: [{ t: 'carbon dioxide + water → glucose + oxygen' }, { t: 'glucose + oxygen → carbon dioxide + water' }, { t: 'oxygen + water → glucose + carbon dioxide' }] }])
+  && capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [5.5, 3], [1.5, 3]] }], caps: ['rhombus'] } }) && !capShape({ fig: { kind: 'row', items: [{ kind: 'shape', pts: [[0, 0], [4, 0], [6.4, 3.2], [2.4, 3.2]] }], caps: ['rhombus'] } })
   && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
   && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
