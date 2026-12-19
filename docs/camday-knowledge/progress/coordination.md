@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 21:40 (UTC+7). Batch 2 content complete (50 lessons, last commit e8ed9292); Claude QA of wave B running.
+Updated: 19 Dec 2026, 22:15 (UTC+7). Batch 2 QA'd (f7c6a09e). Batch 3 wave A running.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -69,11 +69,18 @@ Check a lesson with `python3 tools/align_inventory.py <unit file>`: 10/15/10/3 a
 
 ## 2. In progress now: do not edit these files
 
-| Agent | Files |
-|---|---|
-| Claude QA (wave B) | stage17-unit05, unit06, stage19-unit04, stage18-unit04, unit05, stage9-unit01, unit02, unit04, unit06, stage7-unit03; plus `wrong`-case backfill in stage17-unit01, unit02, unit03, stage18-unit11, stage7-unit02, stage8-unit01, unit02, stage9-unit08 |
+| Agent | Files | Lessons |
+|---|---|---|
+| Maths A (Batch 3 wave A) | stage17-unit07, stage17-unit10 | 7 |
+| Maths B (Batch 3 wave A) | stage18-unit02 | 6 |
+| Science A (Batch 3 wave A) | stage8-unit06, stage8-unit07 | 6 |
+| Science B (Batch 3 wave A) | stage7-unit04 | 5 |
+| Visual designer | web/docs.js, web/app.js worksheet code, print CSS: the worksheet now reuses the Check Progress paper design (owner request) | — |
 
-Committed: 83 lessons at 10/15/10/3 (13 pilot + 20 Batch 1 + 50 Batch 2). Claude-QA'd: 58 so far; wave B QA in progress.
+Committed and Claude-QA'd: 83 lessons at 10/15/10/3 (13 pilot + 20 Batch 1 + 50 Batch 2).
+Batch 2 wave B QA: 23 errors on 23 questions (3.0%). 283 pilot/Batch 1 explain questions got a `wrong` case; 49 still
+score full and are listed as `KNOWN_WRONG` in `tests/align_qa_checks.test.mjs` for hand fixes. Codex can take these
+(report-only triage, like the 85 from wave A).
 
 ## 3. Next two batches
 
