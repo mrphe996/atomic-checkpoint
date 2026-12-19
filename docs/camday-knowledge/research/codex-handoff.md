@@ -155,3 +155,19 @@ Cột A và B là số thứ tự câu đã sửa. Tất cả các Unit cùng tr
 | stage19-unit04 | 24, 25 | 23, 25 |
 
 Kiểm tra cấu trúc bằng tests_ab.py, đối chiếu mã câu, loại, điểm và dữ liệu ngoài đề, đọc lại các commit. Đã thử cục bộ 252 câu sửa với bộ chấm dùng chung và bản tiêu chí riêng. Có 35 câu giải thích cần duyệt ý nghĩa và cách diễn đạt. Chưa kiểm duyệt học thuật toàn bộ 2.250 câu, chưa thử giao diện, nộp bài, làm lại hay chấm trên máy chủ. Chưa thay đổi staging. Khi tích hợp cần lấy riêng tests, kiểm tra phiên bản và khóa chấm từng Unit trước khi cho học sinh sử dụng.
+
+## CD-59C909D7 · Batch 3 B
+
+Mốc `59c909d7a9c69aa899617439d158c1b84282d41f`. Math 7 U08–09, Math 8 U06–07, Science 7 U06 và Science 8 U08. Cả 26 bài (16 Math, 10 Science) đủ 10/15/10/3, có 988 mã Practice riêng biệt.
+
+## CD-88BA30B2 · Batch 3 C
+
+Mốc `88ba30b25ebd9df4a6a9d9c24eecc54c822c2baa`. Math 7 U11–12, Math 8 U08–10, Science 7 U07–09. Cả 28 bài (16 Math, 12 Science) đủ 10/15/10/3, có 1.064 mã Practice riêng biệt. Một cặp gần dạng cần cân nhắc khi rà đề là `u7s1p04` và `s7u07v3Aq01`. Cùng nhận diện tính chất vật liệu từ thao tác tạo lá mỏng và dùng chung ba lựa chọn. Chưa đủ căn cứ kết luận sao chép.
+
+## CD-D12259B7 · Batch 4 phần 1 và hai Unit đã commit riêng
+
+Mốc staging `d12259b743dfbfa67b2ccb9010b25531defba22d`, so với `93b61a1946d3d49ca59cd79282ee0b0ead2359df` và phiếu CD-009A5876. Năm file trong commit QA gồm Math 7 U13–14, Math 8 U12–13, Science 8 U09. Cả 19 bài đủ 10/15/10/3, có 722 mã Practice riêng biệt. So với commit cha, ba câu Math 7 `m7u13s3r01`, `m7u13s3r02`, `m7u13s3r04` đã thay trường chấm. Chưa thử hành vi bộ chấm.
+
+Đã kiểm riêng Science 7 U10 (`486fd7a7e445c907e2f13625e84de580739a9d16`) và Math 8 U14 (`d26f5140bd9af0655fdb61ba8936269f6bd7ea6c`). Thêm 10 bài đủ cơ cấu, 380 mã Practice riêng biệt. Hai Unit này nằm ngoài năm file QA trên.
+
+Tổng ba mục mới gồm 83 bài khác nhau, 3.154 mã Practice. Tại mốc staging trên, 14 file Batch 3 B/C không đổi kể từ mốc QA tương ứng. Trong cả 21 file đã kiểm, trường video và đề A/B trên staging giữ nguyên so với mốc ban đầu. Không thấy thiếu lời dẫn, trường lời giải hoặc trùng nguyên lời dẫn Practice với A/B cùng Unit sau khi chuẩn hóa số và khoảng trắng. Chỉ kiểm tra cấu trúc, đối chiếu trường dữ liệu và đọc chọn lọc. Chưa kiểm duyệt học thuật toàn bộ, hình hiển thị, PDF, bộ chấm, đề riêng hay bản A/B trên nhánh Unit Test.
