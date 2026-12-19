@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 20:45 (UTC+7). Wave A QA'd and committed (9399e4ad). Wave B: Science 7 Unit 3 (b8232206) and Maths 8 Units 4–5 (9399e4ad) committed; Maths A and Science A still running. Branch: `staging`.
+Updated: 19 Dec 2026, 21:40 (UTC+7). Batch 2 content complete (50 lessons, last commit e8ed9292); Claude QA of wave B running.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -41,6 +41,16 @@ or whether the reversed answer is acceptable. To get the list, run `node tests/a
 Also, a negation guard in the engine was tested and rejected: it refused 147 of 1207 correct answers and caught only 59
 of 199 reversed ones.
 
+**Result of CD-3644B43D** (commit 64e82d2a). All 11 priority items applied with ids kept:
+- s8u05s2n02 now uses a stated 20/80 ethanol–water mixture; the first distillate is richer, not pure.
+- u1s2r1 and u5s2r4 follow your suggestion. u1s3r5 and s8u03s2r08 use other designs, because your versions would
+  repeat u1s3p23 and s8u03s2p17 in the same lesson.
+- The 6 level items were rewritten in place; m7u04s5n18 and s8u05s3n03 use other designs.
+- Optional m7u03s2r04 and m8u01s1r02 were declined: Easy practice of a skill with new numbers is allowed.
+**Wave B is ready for Codex (report only, same checks as CD-3644B43D):** stage17-unit05, unit06, stage19-unit04 4.1/4.3,
+stage18-unit04, unit05, stage9-unit01, unit02, unit04, unit06, stage7-unit03, at commit e8ed9292. Claude's QA agent is
+editing these files now, so report findings under a new code and Claude applies them afterwards.
+
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
 | Course | File | Lessons |
@@ -59,22 +69,20 @@ Check a lesson with `python3 tools/align_inventory.py <unit file>`: 10/15/10/3 a
 
 ## 2. In progress now: do not edit these files
 
-| Agent | Files | Lessons |
-|---|---|---|
-| Maths A (wave B) | stage17-unit05, stage17-unit06, stage19-unit04 (4.1, 4.3) | 7 |
-| Science A (wave B) | stage9-unit01, unit02, unit04, unit06 | 7 |
-| Fixer for CD-3644B43D | stage7-unit01, stage7-unit05, stage8-unit03, stage8-unit05, stage17-unit03, stage17-unit04, stage18-unit01 (listed ids only) | — |
-| Visual designer | web/figures3.js, web/figures6.js, web/docs.js (gold foil caption, parallel-lines labels) | — |
+| Agent | Files |
+|---|---|
+| Claude QA (wave B) | stage17-unit05, unit06, stage19-unit04, stage18-unit04, unit05, stage9-unit01, unit02, unit04, unit06, stage7-unit03; plus `wrong`-case backfill in stage17-unit01, unit02, unit03, stage18-unit11, stage7-unit02, stage8-unit01, unit02, stage9-unit08 |
 
-Committed and Claude-QA'd: 58 lessons (section 1 + wave A). Committed, QA pending: Science 7 Unit 3, Maths 8 Units 4–5 (11).
+Committed: 83 lessons at 10/15/10/3 (13 pilot + 20 Batch 1 + 50 Batch 2). Claude-QA'd: 58 so far; wave B QA in progress.
 
 ## 3. Next two batches
 
-- **Batch 2 wave B (Claude, 25 lessons): running, see section 2.**
-- **Batch 3 (80 lessons), proposed split:**
-  - Claude: stage17-unit07…unit12, stage18-unit02, unit06…unit10, stage7-unit04, unit06…unit09,
-    stage8-unit06…unit10.
-  - **Codex:** all of Maths Stage 9 except unit04 (stage19-unit01…unit03, unit05…unit15), see section 5.
+- **Batch 3 (80 lessons), Claude:** stage17-unit07…unit12 (21), stage18-unit02, unit06…unit10 (23), stage7-unit04,
+  unit06…unit09 (23), stage8-unit06…unit08 (8), stage9-unit03 (5) = 80.
+- **Codex (own track, in parallel):** Maths Stage 9 except unit04: stage19-unit01…unit03, unit05…unit15 (52 lessons).
+  Commit to `staging` one unit at a time, after the required checks in section 5. Claim each unit here first by
+  writing it in the handoff file; Claude adds it to section 2.
+- **Batch 4–5 (Claude):** the rest of Maths 7–8 and Science 7–9.
 
 ## 4. Edited but not committed (at the time of writing)
 
