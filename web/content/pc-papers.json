@@ -2976,6 +2976,30 @@
   "questions": 23
  },
  {
+  "id": "mat9-f-p1",
+  "subject": "Mathematics",
+  "set": "F",
+  "level": "hard",
+  "stage": 9,
+  "number": 1,
+  "title": "Mathematics · Stage 9 · Set F · Paper 1",
+  "minutes": 60,
+  "max": 50,
+  "questions": 18
+ },
+ {
+  "id": "mat9-f-p2",
+  "subject": "Mathematics",
+  "set": "F",
+  "level": "hard",
+  "stage": 9,
+  "number": 2,
+  "title": "Mathematics · Stage 9 · Set F · Paper 2",
+  "minutes": 60,
+  "max": 50,
+  "questions": 18
+ },
+ {
   "id": "mat9-e-p1",
   "subject": "Maths",
   "set": "E",
@@ -2995,30 +3019,6 @@
   "stage": 9,
   "number": 2,
   "title": "Maths · Stage 9 · Set E · Paper 2",
-  "minutes": 60,
-  "max": 50,
-  "questions": 23
- },
- {
-  "id": "mat9-f-p1",
-  "subject": "Maths",
-  "set": "F",
-  "level": "hard",
-  "stage": 9,
-  "number": 1,
-  "title": "Maths · Stage 9 · Set F · Paper 1",
-  "minutes": 60,
-  "max": 50,
-  "questions": 23
- },
- {
-  "id": "mat9-f-p2",
-  "subject": "Maths",
-  "set": "F",
-  "level": "hard",
-  "stage": 9,
-  "number": 2,
-  "title": "Maths · Stage 9 · Set F · Paper 2",
   "minutes": 60,
   "max": 50,
   "questions": 23

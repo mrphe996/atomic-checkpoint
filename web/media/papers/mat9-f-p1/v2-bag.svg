@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="250" fill="#fff"/>
+<path d="M 120 70 Q 90 230 210 232 Q 330 230 300 70 Z" fill="#F3E9D6" stroke="#222222" stroke-width="2.5"/>
+<path d="M 150 70 Q 210 40 270 70" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="210.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">20 counters</text>
+<text x="210.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">gold and silver</text>
+<text x="210.0" y="26.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Take one, look, put it back, take one again.</text>
+</svg>

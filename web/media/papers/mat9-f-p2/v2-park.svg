@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474" height="392" viewBox="0 0 474 392" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="474" height="392" fill="#fff"/>
+<rect x="40.0" y="92.0" width="312.0" height="260.0" rx="0" fill="#EEF6EC" stroke="none" stroke-width="0"/>
+<line x1="40.0" y1="352.0" x2="40.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="92.0" y1="352.0" x2="92.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="144.0" y1="352.0" x2="144.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="196.0" y1="352.0" x2="196.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="248.0" y1="352.0" x2="248.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="300.0" y1="352.0" x2="300.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="352.0" y1="352.0" x2="352.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="404.0" y1="352.0" x2="404.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="352.0" x2="404.0" y2="352.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="300.0" x2="404.0" y2="300.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="248.0" x2="404.0" y2="248.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="196.0" x2="404.0" y2="196.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="144.0" x2="404.0" y2="144.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="92.0" x2="404.0" y2="92.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="40.0" x2="404.0" y2="40.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="40.0" y1="352.0" x2="414.0" y2="352.0" stroke="#222222" stroke-width="2"/>
+<line x1="40.0" y1="352.0" x2="40.0" y2="30.0" stroke="#222222" stroke-width="2"/>
+<text x="422.0" y="357.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">x</text>
+<text x="40.0" y="24.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">y</text>
+<text x="32.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="92.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">1</text>
+<text x="144.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">2</text>
+<text x="196.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">3</text>
+<text x="248.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">4</text>
+<text x="300.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="352.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">6</text>
+<text x="404.0" y="369.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">7</text>
+<text x="33.0" y="304.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">1</text>
+<text x="33.0" y="252.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">2</text>
+<text x="33.0" y="200.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">3</text>
+<text x="33.0" y="148.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">4</text>
+<text x="33.0" y="96.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">5</text>
+<text x="33.0" y="44.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="12" font-weight="400">6</text>
+<rect x="40.0" y="92.0" width="312.0" height="260.0" rx="0" fill="none" stroke="#287C34" stroke-width="3"/>
+<line x1="40.0" y1="300.0" x2="248.0" y2="92.0" stroke="#0149AF" stroke-width="3"/>
+<line x1="144.0" y1="92.0" x2="352.0" y2="300.0" stroke="#F08A4B" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="86.8" y="216.8" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="700">stream</text>
+<text x="307.8" y="209.0" fill="#F08A4B" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="700">cycle path</text>
+<text x="196.0" y="79.0" fill="#287C34" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="13" font-weight="600">edge of park</text>
+</svg>

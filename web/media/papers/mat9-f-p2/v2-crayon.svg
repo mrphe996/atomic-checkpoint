@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="250" viewBox="0 0 620 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="250" fill="#fff"/>
+<path d="M 165.0 126.0 L 120.0 152.0 L 75.0 126.0 L 75.0 74.0 L 120.0 48.0 L 165.0 74.0 Z" fill="#F0AE88" stroke="#222222" stroke-width="2"/>
+<path d="M 500.0 192.0 L 455.0 166.0 L 75.0 126.0 L 120.0 152.0 Z" fill="#F0AE88" stroke="#222222" stroke-width="2"/>
+<path d="M 455.0 166.0 L 455.0 114.0 L 75.0 74.0 L 75.0 126.0 Z" fill="#F4BFA0" stroke="#222222" stroke-width="2"/>
+<path d="M 455.0 114.0 L 500.0 88.0 L 120.0 48.0 L 75.0 74.0 Z" fill="#F7D2BC" stroke="#222222" stroke-width="2"/>
+<path d="M 545.0 166.0 L 500.0 192.0 L 455.0 166.0 L 455.0 114.0 L 500.0 88.0 L 545.0 114.0 Z" fill="#FBE6D9" stroke="#222222" stroke-width="2.5"/>
+<text x="500.0" y="140.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">regular</text>
+<text x="500.0" y="157.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">hexagon</text>
+<text x="310.0" y="236.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">The crayon is much longer than it is wide.</text>
+</svg>
