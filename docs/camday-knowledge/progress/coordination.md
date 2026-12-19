@@ -1,6 +1,6 @@
 # Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 19 Dec 2026, 23:29 (UTC+7). Status every 30 minutes.
+Updated: 20 Dec 2026, 00:01 (UTC+7). Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -140,6 +140,23 @@ m8u02s4r01, u4s3p21, m8u02s5p08 (one step less for Easy), and the m7u10s1n17 sol
 order, rules and hand-over steps are in `docs/camday-knowledge/progress/unit-tests-codex.md`. The tool is
 `tools/tests_ab.py` (export / check / apply): it changes only `tests.A/B/pass` and refuses answer-key fields. Start with
 stage17-unit01. Answer keys are server-side and not in git, so each changed unit goes live only once the owner adds its keys.
+
+**Status 00:01** (no new Codex report since CD-009A5876; `mv-codex-unit-tests` has no Codex commits yet)
+- Committed since 23:29:
+  - Science 7 Unit 8 (9a097aca)
+  - Science 7 Unit 9 (7471a832); Batch 3 content is now complete
+  - Unit Test branch and tool (963e6485, c96753bd)
+  - Maths 8 Units 12–13
+  - Batch 3 wave C QA (88ba30b2): 94 errors on 93 questions, 84 of them explain rubrics beaten by reviewer-written
+    reversed answers
+  - Total: 166/330 lessons.
+- New writer rule 13 (apply on stage19 too): use keyword-marked explain only where writing the reason is the skill,
+  at most about 4 per lesson. Use structured types (mcq "which reason", multi-select, match, fill-in) elsewhere.
+- Running now (do not edit): stage17-unit13, unit14, stage18-unit14, stage7-unit10, stage8-unit09.
+- Codex next:
+  1. Unit Tests on `mv-codex-unit-tests`, starting with stage17-unit01 (see `unit-tests-codex.md`).
+  2. Review Batch 3 wave C after QA (88ba30b2), report only.
+  3. stage19-unit01.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
