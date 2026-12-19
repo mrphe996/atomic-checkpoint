@@ -132,3 +132,8 @@ test('angle answers stored as bare numbers accept a degree sign', () => {
   for (const a of ['90', '90°', '90 degrees']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
   assert.equal(G.grade({ ...q, prompt: 'How many pupils?' }, { v: '90°' }).frac, 0.5);
 });
+test('simplify accepts a coefficient written as a fraction', () => {
+  const q = { type: 'expr', prompt: 'Simplify 20 - 3 - 3d/2', expr: '17-1.5*d', vars: 'd' };
+  for (const a of ['17 - 3d/2', '17-1.5d']) assert.ok(G.grade(q, a).ok, a);
+  assert.ok(!G.grade(q, '20-3-3d/2').ok);
+});

@@ -99,7 +99,7 @@
     const model = String(q.show || q.expr).toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '');
     return exprForms(q).every(f => f === 'expanded' ? !/[()]/.test(compact)
       : f === 'factorised' ? /\(/.test(compact) && termsOf(compact) === 1 && fullyOk(compact)
-      : f === 'simplified' ? /[()]/.test(model) || ((!/[()]/.test(compact) || termsOf(compact) === 1) && (!/[/÷]/.test(compact) || /\//.test(model)) && signsOf(compact) <= signsOf(model)) : true);   // 2(a + b) is simplified, a + b + a + b is not
+      : f === 'simplified' ? /[()]/.test(model) || ((!/[()]/.test(compact) || termsOf(compact) === 1) && (!/[/÷]\s*[(a-z]/.test(compact) || /\//.test(model)) && signsOf(compact) <= signsOf(model)) : true);   // 2(a + b) is simplified, a + b + a + b is not
   }
   /* answers with several unknowns ("x = 3, y = 5"): any order, or a point "(3, 5)" for x and y */
   function pairsOf(s) { const t = String(s == null ? '' : s).replace(/[−–]/g, '-').trim(), m = [...t.matchAll(/([a-z])\s*=\s*(-?[\d.]+(?:\s*\/\s*\d+)?)/gi)];
