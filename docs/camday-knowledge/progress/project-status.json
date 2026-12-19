@@ -21,10 +21,10 @@
   "stages": {
     "mat8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
     "sci8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
-    "mat7": "LOADED (40 Stage 7 papers on staging 18-19 Dec; mat7-e-p1, mat7-i-p1, mat7-j-p2 changed after loading, reload with Stage 9)",
-    "sci7": "LOADED (on staging; sci7-e-p1, sci7-h-p2, sci7-c-p2 changed after loading, reload with Stage 9)",
-    "mat9": "WRITTEN + QA + FIXED (20 papers, A-J); diversity audit running; not yet loaded",
-    "sci9": "WRITTEN + QA + FIXED (20 papers, A-J, 15-16 questions); diversity audit running; not yet loaded",
+    "mat7": "LOADED (20 papers on staging; e-p1, i-p1, j-p2 reloaded 19 Dec)",
+    "sci7": "LOADED (20 papers on staging; c-p2, e-p1, h-p2 reloaded 19 Dec)",
+    "mat9": "LOADED (20 papers, A-J: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
+    "sci9": "LOADED (20 papers, A-J, 15-16 questions: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
     "mat6": "NOT_STARTED (old v1 papers live)",
     "sci6": "NOT_STARTED (old v1 papers live)"
   },
@@ -44,6 +44,7 @@
   "notes": [
     "19 Dec: Stage 6 research done (mat6 299 families, sci6 210; blueprints pass checks; Maths 21/17 questions).",
     "19 Dec 05:00: Stage 7 Maths + Science 40/40 papers written, per-paper QA applied, set audit (Agent 5) fixes applied, library 100%, render 40/40 clean; final QA re-measure running; not yet loaded to staging DB. Science family labels used 3-4 times are labels only (content differs).",
-    "19 Dec 07:40: Stage 7 Maths + Science 40/40 loaded to staging pc_papers (md5 40/40), paper function v7 with latest grade-core; old row sci7-p1 (pilot Set A Paper 1) set live=false, number 91. Loader functions pc-load-s7-0..39, a1..a3 are 410 stubs: delete in the dashboard."
+    "19 Dec 07:40: Stage 7 Maths + Science 40/40 loaded to staging pc_papers (md5 40/40), paper function v7 with latest grade-core; old row sci7-p1 (pilot Set A Paper 1) set live=false, number 91. Loader functions pc-load-s7-0..39, a1..a3 are 410 stubs: delete in the dashboard.",
+    "19 Dec: paper edge function v8 (grade-core with MARKER-020..025). Temporary loaders pc-load-s9-0 and pc-load-s9-a are 410 stubs; owner to delete in the dashboard. Owner stopped work after Stage 9."
   ]
 }
