@@ -158,14 +158,14 @@ window.CamDocs = (function () {
     return out;
   }
   // drawing grid as SVG lines: CSS background hairlines are dropped by some PDF/print engines
-  const grid = (c, r) => `<svg viewBox="0 0 ${c * 5} ${r * 5}" xmlns="http://www.w3.org/2000/svg">${Array.from({ length: c + 1 }, (_, i) => `<line x1="${i * 5}" y1="0" x2="${i * 5}" y2="${r * 5}"/>`).join('')}${Array.from({ length: r + 1 }, (_, i) => `<line x1="0" y1="${i * 5}" x2="${c * 5}" y2="${i * 5}"/>`).join('')}<style>line{stroke:#999;stroke-width:.18}</style></svg>`;
+  const grid = (c, r) => `<svg class="cd-ax" viewBox="0 0 ${c * 5} ${r * 5}" xmlns="http://www.w3.org/2000/svg">${Array.from({ length: c + 1 }, (_, i) => `<line x1="${i * 5}" y1="0" x2="${i * 5}" y2="${r * 5}"/>`).join('')}${Array.from({ length: r + 1 }, (_, i) => `<line x1="0" y1="${i * 5}" x2="${c * 5}" y2="${i * 5}"/>`).join('')}<style>.cd-ax line{stroke:#999;stroke-width:.18}</style></svg>`;
   // scaled axes for a graph question (q.x / q.y: label, min, max, step), 2 small squares per step, as on the app's plotting grid
   function axes(X, Y) {
     const nx = Math.round((X.max - X.min) / X.step), ny = Math.round((Y.max - Y.min) / Y.step), u = 10, L = 17, T = 4, Wd = nx * u * 2 > 150 ? 150 : nx * u * 2, Ht = Math.min(80, ny * u * 2), sx = Wd / nx, sy = Ht / ny;
     let g = '';
     for (let i = 0; i <= nx * 2; i++) g += `<line x1="${L + i * sx / 2}" y1="${T}" x2="${L + i * sx / 2}" y2="${T + Ht}" class="${i % 2 ? 'mi' : 'ma'}"/>` + (i % 2 ? '' : `<text x="${L + i * sx / 2}" y="${T + Ht + 4.5}" text-anchor="middle">${+(X.min + i / 2 * X.step).toFixed(6)}</text>`);
     for (let j = 0; j <= ny * 2; j++) g += `<line x1="${L}" y1="${T + Ht - j * sy / 2}" x2="${L + Wd}" y2="${T + Ht - j * sy / 2}" class="${j % 2 ? 'mi' : 'ma'}"/>` + (j % 2 ? '' : `<text x="${L - 1.5}" y="${T + Ht - j * sy / 2 + 1.2}" text-anchor="end">${+(Y.min + j / 2 * Y.step).toFixed(6)}</text>`);
-    return `<svg viewBox="0 0 ${L + Wd + 4} ${T + Ht + 14}" xmlns="http://www.w3.org/2000/svg"><style>line{stroke:#aaa;stroke-width:.15}.ma{stroke:#777;stroke-width:.25}text{font:4.8px Lexend,CamdayLexend,Arial;fill:#222}</style>${g}`
+    return `<svg class="cd-ax" viewBox="0 0 ${L + Wd + 4} ${T + Ht + 14}" xmlns="http://www.w3.org/2000/svg"><style>.cd-ax line{stroke:#aaa;stroke-width:.15}.cd-ax .ma{stroke:#777;stroke-width:.25}.cd-ax text{font:4.8px Lexend,CamdayLexend,Arial;fill:#222}</style>${g}`
       + `<line x1="${L}" y1="${T + Ht}" x2="${L + Wd}" y2="${T + Ht}" style="stroke:#222;stroke-width:.4"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T + Ht}" style="stroke:#222;stroke-width:.4"/>`
       + `<text x="${L + Wd / 2}" y="${T + Ht + 11.5}" text-anchor="middle">${esc(X.label)}</text><text transform="translate(4.5 ${T + Ht / 2}) rotate(-90)" text-anchor="middle">${esc(Y.label)}</text></svg>`;
   }

@@ -41,7 +41,7 @@ def build(course):
         f = C(f"web/content/{u['id']}.json")
         if not os.path.exists(f): continue
         d = json.load(open(f, encoding="utf-8"))
-        where = [(s, "Practice " + s["id"], q) for s in d["sections"] for k in ("req", "prac", "adv", "more") for q in s.get(k, []) if isinstance(q, dict)]
+        where = [(s, "Practice " + s["id"], q) for s in d["sections"] for k in ("req", "prac", "adv", "more", "reserve") for q in s.get(k, []) if isinstance(q, dict)]
         where += [(None, f"Unit Test {form}", q) for form, paper in d.get("tests", {}).items() if isinstance(paper, list) for q in paper]
         for s, place, q in where:
             fig = q.get("fig")

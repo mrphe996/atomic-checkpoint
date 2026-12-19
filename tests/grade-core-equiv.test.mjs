@@ -107,3 +107,8 @@ test('factorise means factorise fully', () => {
   const r = { type: 'expr', prompt: 'Factorise x² + 3x', expr: 'x*(x+3)', vars: 'x' };
   assert.ok(ok(r, 'x(x+3)')); assert.ok(!ok(r, '1(x^2+3x)'));
 });
+test('bare-number answers accept a unit the question uses', () => {
+  const q = { type: 'num', prompt: 'A car travels 120 km in 2 hours. What is its average speed in km/h?', answer: 60, unit: '×' };
+  for (const a of ['60', '60 km/h', '60km/h']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
+  assert.equal(G.grade(q, { v: '60 m/s' }).frac, 0.5);
+});
