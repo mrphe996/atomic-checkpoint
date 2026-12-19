@@ -70,3 +70,14 @@ test('reserve: never in Practice or the worksheet, always found by id, keeps its
   assert.match(app, /const allQs = past => [^\n]*past \? s\.reserve/);
   assert.match(core, /s\.req\.concat\(s\.prac, s\.adv, \(s\.reserve \|\| \[\]\)\.filter/, 'XP keeps counting a question moved to reserve');
 });
+
+test('progress: required = Core (req), the rest optional, every pool counted once', () => {
+  const s = { req: [{ id: 'r1' }, { id: 'r2' }], prac: [{ id: 'p1' }], adv: [{ id: 'a1' }], ext: [{ id: 'x1' }], reserve: [{ id: 'z1' }] };
+  const p = PL.progress(s, { r1: { done: true, ok: true, tries: 1 }, p1: { tries: 1 }, a1: { done: true, ok: false }, z1: { done: true, ok: true } });
+  assert.deepEqual([p.total, p.done, p.attempted, p.correct, p.required, p.requiredDone, p.optional, p.complete, p.mastery], [5, 2, 3, 1, 2, 1, 3, false, 20]);
+  assert.deepEqual(p.requiredLeft.map(q => q.id), ['r2']);
+  assert.equal(Object.values(p.levels).reduce((a, l) => a + l.n, 0), 5);
+  assert.ok(PL.progress(s, { r1: { done: true }, r2: { done: true } }).complete);
+  units.forEach(U => U.sections.forEach(x => { const q = PL.progress(x, {}); assert.equal(q.total, PL.practiceList(x).length); assert.equal(q.required, x.req.length); }));
+  assert.match(PL.rule(p), /^Complete the 2 required questions to finish this lesson · 5 practice questions in 4 levels$/);
+});

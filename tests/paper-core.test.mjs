@@ -240,4 +240,13 @@ t('vulgar fraction characters are read', () => {
   const r = { type: 'steps', answer: 2.75, tol: 0.001, pts: 2, methods: [] };
   assert.ok(G.grade(r, { w: [], v: '2¾' }).ok);
 });
+t('eoy: best paper and best complete set, Standard vs Advanced, one paper is not a set', () => {
+  const papers = [{ id: 'sci7-a-p1', level: 'normal', number: 1, max: 50 }, { id: 'sci7-a-p2', level: 'normal', number: 2, max: 50 }, { id: 'sci7-f-p1', level: 'hard', number: 1, max: 60 }, { id: 'sci7-f-p2', level: 'hard', number: 2, max: 60 }];
+  assert.deepEqual(PC.eoy(papers, []), { paper: null, set: null, complete: 0, sat: 0 });
+  let r = PC.eoy(papers, [{ paper: 'sci7-f-p1', score: 54, pct: 90 }]);
+  assert.deepEqual([r.paper.pct, r.paper.tier, r.set, r.complete], [90, 'Advanced', null, 0]);
+  r = PC.eoy(papers, [{ paper: 'sci7-a-p1', score: 30, pct: 60 }, { paper: 'sci7-a-p1', score: 40, pct: 80 }, { paper: 'sci7-a-p2', score: 35, pct: 70 }, { paper: 'sci7-f-p1', score: 54, pct: 90 }, { paper: 'mat7-a-p1', score: 50, pct: 100 }]);
+  assert.deepEqual(r.set, { set: 'sci7-a', pct: 75, tier: 'Standard' });   // best attempt per paper: (40 + 35) / 100
+  assert.deepEqual([r.paper.id, r.complete, r.sat], ['sci7-f-p1', 1, 3]);   // another subject's paper is not counted
+});
 console.log(`${n} passed`);

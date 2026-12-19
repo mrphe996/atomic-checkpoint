@@ -90,5 +90,22 @@
     return { score, max: P.max, pct: Math.round(score / P.max * 1000) / 10, per: r.per, byQ, byObj, scheme };
   }
 
-  return { parse, publicPaper, mark, TYPES };
+  // End of Year = Check Progress (the certificate's End of Year line, 19 Dec 2026). papers: one stage and subject's list
+  // ({ id, level, number, max }); attempts: the learner's 'mine' summaries ({ paper, score, pct }). Best single paper and best
+  // complete set (Paper 1 and Paper 2 of one set both sat; set % = marks / marks), each Standard (normal sets) or Advanced (hard sets).
+  // Nothing here is a pass mark: the certificate rule (every Unit Test passed) does not change.
+  function eoy(papers, attempts) {
+    const best = {}, sets = {}, tier = p => (p.level === 'hard' ? 'Advanced' : 'Standard'); let paper = null, set = null;
+    (attempts || []).forEach(a => { if (!best[a.paper] || a.score > best[a.paper].score) best[a.paper] = a; });
+    (papers || []).forEach(p => { const a = best[p.id]; if (!a) return;
+      if (!paper || a.pct > paper.pct) paper = { id: p.id, number: p.number, pct: a.pct, tier: tier(p) };
+      const k = String(p.id).replace(/-p\d+$/, ''); (sets[k] = sets[k] || []).push({ p, a }); });
+    let complete = 0;
+    Object.entries(sets).forEach(([k, L]) => { if (new Set(L.map(x => Number(x.p.number))).size < 2) return; complete++;
+      const got = L.reduce((t, x) => t + x.a.score, 0), max = L.reduce((t, x) => t + x.p.max, 0), pct = Math.round(got / max * 1000) / 10;
+      if (!set || pct > set.pct) set = { set: k, pct, tier: tier(L[0].p) }; });
+    return { paper, set, complete, sat: Object.keys(best).filter(id => (papers || []).some(p => p.id === id)).length };
+  }
+
+  return { parse, publicPaper, mark, TYPES, eoy };
 });

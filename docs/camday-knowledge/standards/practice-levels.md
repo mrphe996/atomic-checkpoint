@@ -28,3 +28,22 @@ Owner decision, 19 Dec 2026: every Maths and Science lesson in Stages 7–9 has 
 - Video, Science experiments, Check Progress papers and learners' history are never changed.
 
 Inventory and per-lesson work table: `python3 tools/align_inventory.py` → content/private/align/worktable.md.
+
+## Marking fields (shared/grade-core.js, 19 Dec 2026)
+The marker accepts equivalent answers by itself; data only states what the question requires.
+- Algebra (`expr`): the command word sets the form: Expand → no brackets, Factorise → a product with a bracket,
+  Simplify / like terms → no more terms than the model. `form: 'expanded' | 'factorised' | 'simplified' | 'any'` overrides it;
+  `must` / `mustNot` patterns still apply on top. Any term order and a leading `w =` are accepted.
+- Several unknowns (`short`, accept `x = 3, y = 5`): any order and `(3, 5)` are accepted. A plain number accept also takes the
+  equal fraction or decimal unless the prompt asks for a form (fraction, decimal, simplest, d.p., s.f., nearest, round).
+  Check Progress papers (items with `qn`) keep their reviewed markers.
+- Numbers (`num`): `accept: [other right values]`; the unit may be typed in the box; another unit of the same quantity is converted
+  unless the prompt says "convert" or "in <unit>". Accuracy: `dp` / `sf`, else "Give/Round/Write … to 2 d.p." or "(decimal, 3 d.p.)?"
+  in the prompt; a right but unrounded value gets half (`accErr`). Form: `form: 'fraction' | 'simplest' | 'decimal'`, else the prompt.
+- Show your working (`steps`): `methods` give method marks; `ft: "a * 4"` (the last step as an expression in `a`) gives
+  follow-through: a wrong earlier value carried through correctly keeps all but the answer mark.
+- Explanations (`explain`, `para`): `syn: [["subtract", "take away", "minus"], …]`: a rubric keyword containing one word of a
+  group matches the others. Write rubric points from the idea, not one model wording (ALIGN-QA-01).
+- Marks: `pts` (the worksheet and tests total it). Mark-scheme lines go in `reason` as "M1 …", "A1 …".
+- Check: `node tools/marker_scan.mjs --strict` (model answer passes its own marker, typed alternatives pass, Expand/Simplify refuse
+  the expression copied from the question), `node tests/grade-core-equiv.test.mjs`, `node tests/pc-grade-snapshot.test.mjs`.

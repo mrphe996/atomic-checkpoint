@@ -1,0 +1,102 @@
+// Marking engine rules (owner brief 19 Dec, section 6): equivalent answers are accepted, the form or accuracy a question
+// asks for is still required. Usage: node tests/grade-core-equiv.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module';
+const G = createRequire(import.meta.url)('../shared/grade-core.js');
+const ok = (q, r) => G.grade(q, r).ok;
+
+test('expand: equivalent expanded forms pass, the bracket form does not', () => {
+  const q = { type: 'expr', prompt: 'Expand 3(x + 2).', expr: '3x+6', vars: 'x' };
+  for (const r of ['3x+6', '6+3x', '3x + 6', '3*x+6']) assert.ok(ok(q, r), r);
+  for (const r of ['3(x+2)', '3(2+x)', '3x+5']) assert.ok(!ok(q, r), r);
+  assert.ok(G.grade(q, '3(x+2)').formErr);
+});
+test('factorise: only a product with a bracket passes', () => {
+  const q = { type: 'expr', prompt: 'Factorise 6x + 9.', expr: '3(2x+3)', vars: 'x' };
+  for (const r of ['3(2x+3)', '3(3+2x)', '(2x+3)*3']) assert.ok(ok(q, r), r);
+  for (const r of ['6x+9', '9+6x', '3(2x)+9']) assert.ok(!ok(q, r), r);
+});
+test('simplify: collected like terms in any order; uncollected or copied forms fail', () => {
+  const q = { type: 'expr', prompt: 'Simplify 5p + 7 − 2p + 3.', expr: '3p+10', vars: 'p' };
+  for (const r of ['3p+10', '10+3p']) assert.ok(ok(q, r), r);
+  for (const r of ['5p+7-2p+3', '3p+7+3']) assert.ok(!ok(q, r), r);
+  const per = { type: 'expr', prompt: 'Write an expression for the perimeter. Simplify your answer.', expr: '2a+2b', vars: 'ab' };
+  assert.ok(ok(per, '2(a+b)')); assert.ok(!ok(per, 'a+b+a+b'));
+  const pw = { type: 'expr', prompt: 'Simplify (2a³b)⁴ ÷ (4a⁵b²).', expr: '4a^7b^2', vars: 'ab' };
+  assert.ok(ok(pw, '4a^7b^2')); assert.ok(!ok(pw, '(2a^3b)^4÷(4a^5b^2)'));
+  assert.ok(ok({ ...q, form: 'any' }, '5p+7-2p+3'));   // q.form overrides the prompt
+});
+test('expr: a subject letter in front and a variable that looks like a unit', () => {
+  const q = { type: 'expr', prompt: 'Write w in terms of l.', expr: '20-l', vars: 'l' };
+  for (const r of ['20 - l', 'w = 20 - l', '-l+20']) assert.ok(ok(q, r), r);
+  assert.ok(ok({ type: 'expr', expr: '2n+6', vars: 'n' }, '2n + 6 kg'));
+});
+test('several unknowns: any order, or a point for x and y (Practice and unit tests)', () => {
+  const q = { type: 'short', prompt: 'Solve the simultaneous equations.', accept: ['x = 3, y = 5'] };
+  for (const r of ['x = 3, y = 5', 'y = 5, x = 3', 'y=5 and x=3', '(3, 5)', 'x = 3; y = 5', 'x = 6/2, y = 5']) assert.ok(ok(q, r), r);
+  for (const r of ['x = 5, y = 3', '(5, 3)', 'x = 3', 'x = 3, y = 5, z = 1']) assert.ok(!ok(q, r), r);
+  assert.ok(!ok({ ...q, qn: 1 }, 'y = 5, x = 3'));   // Check Progress papers keep their reviewed markers
+});
+test('equivalent fractions and decimals unless the question asks for a form', () => {
+  const s = { type: 'short', prompt: 'What is the probability?', accept: ['0.75'] };
+  for (const r of ['0.75', '3/4', '6/8', '.75']) assert.ok(ok(s, r), r);
+  assert.ok(!ok({ ...s, prompt: 'Write 3/4 as a decimal.' }, '3/4'));
+  assert.ok(!ok({ ...s, accept: ['21,28'] }, '532/25'));   // a list, not a decimal comma
+  const n = { type: 'num', prompt: 'What fraction is shaded?', answer: 0.75, unit: '×', tol: 1e-6 };
+  for (const v of ['0.75', '3/4', '6/8']) assert.ok(ok(n, { v }), v);
+  const fr = { ...n, prompt: 'Write 0.75 as a fraction in its simplest form.' };
+  assert.ok(ok(fr, { v: '3/4' })); assert.ok(!ok(fr, { v: '6/8' })); assert.ok(!ok(fr, { v: '0.75' })); assert.equal(G.grade(fr, { v: '6/8' }).frac, 0.5);
+  const dec = { ...n, prompt: 'Write 3/4 as a decimal.' }; assert.ok(ok(dec, { v: '0.75' })); assert.ok(!ok(dec, { v: '3/4' }));
+  assert.ok(ok({ ...n, prompt: 'What fraction of 12 is 3 (decimal, 2 d.p.)?', answer: 0.25 }, { v: '0.25' }));
+});
+test('alternative correct answers on a number question (accept)', () => {
+  const q = { type: 'num', prompt: 'Give one value of x with x² = 9.', answer: 3, accept: [-3], unit: '×', tol: 0 };
+  assert.ok(ok(q, { v: '3' })); assert.ok(ok(q, { v: '-3' })); assert.ok(!ok(q, { v: '9' }));
+});
+test('units: typed in the box, converted unless the question names its unit', () => {
+  const q = { type: 'num', prompt: 'How long is the rod?', answer: 150, unit: 'cm', tol: 0 };
+  for (const v of ['150 cm', '150cm', '150']) assert.ok(ok(q, { v }), v);
+  assert.ok(ok(q, { v: '1.5', u: 'm' })); assert.ok(ok(q, { v: '1.5 m' })); assert.ok(ok(q, { v: '1500', u: 'mm' }));
+  const asked = { ...q, prompt: 'Give the length in cm.' }; assert.ok(!ok(asked, { v: '1.5', u: 'm' })); assert.ok(G.grade(asked, { v: '1.5', u: 'm' }).frac < 1);
+  assert.ok(!ok({ ...q, prompt: 'Convert 1.5 m to cm.' }, { v: '1.5 m' }));
+  assert.ok(ok({ type: 'num', prompt: 'How many?', answer: 22, unit: 'pupils', tol: 0 }, { v: '22 pupils' }));
+  assert.ok(ok({ type: 'num', prompt: 'Volume?', answer: 46, unit: 'cm³', tol: 0 }, { v: '46 cm3' }));
+  assert.ok(ok({ type: 'num', prompt: 'Mass?', answer: 2.5, unit: 'kg', tol: 0 }, { v: '2500 g' }));
+  const g = G.grade({ type: 'num', prompt: 'Mass?', answer: 5, unit: 'g', tol: 0 }, { v: '5', u: 'N' }); assert.ok(!g.ok && g.unitErr);
+});
+test('decimal places, significant figures and rounding tolerance', () => {
+  const dp = { type: 'num', prompt: 'After how many minutes is it empty? Give your answer to 1 decimal place.', answer: 26.7, unit: 'minutes', tol: 0.06 };
+  assert.ok(ok(dp, { v: '26.7' })); assert.ok(ok(dp, { v: '26.7 minutes' }));
+  for (const v of ['26.67', '26.667', '26 2/3']) { const g = G.grade(dp, { v }); assert.ok(!g.ok && g.accErr && g.frac === 0.5, v); }
+  assert.ok(!ok(dp, { v: '27' }));
+  const strict = { type: 'num', prompt: 'Round 3.14159 to 2 d.p.', answer: 3.14, unit: '×', tol: 0 };
+  assert.ok(ok(strict, { v: '3.14' })); assert.equal(G.grade(strict, { v: '3.1416' }).frac, 0.5);   // right value, not rounded
+  const sf = { type: 'num', prompt: 'Write 48 723 correct to 2 significant figures.', answer: 49000, unit: '×', tol: 0 };
+  assert.ok(ok(sf, { v: '49000' })); assert.ok(ok(sf, { v: '49 000' })); assert.ok(!ok(sf, { v: '48723' }));
+  assert.ok(ok({ type: 'num', prompt: 'Round 7.6 to the nearest whole number.', answer: 8, unit: '×', tol: 0 }, { v: '8' }));
+  // a description of a given number is not an instruction for the answer
+  for (const p of ['5.6 to 1 d.p. Lower bound?', 'What is the smallest number with 2 d.p. that rounds to 7.4 (1 d.p.)?']) assert.deepEqual(G.accuracy({ prompt: p }), {}, p);
+  assert.deepEqual(G.accuracy({ prompt: 'Probability (decimal, 3 d.p.)?' }), { dp: 3 });
+  assert.deepEqual(G.accuracy({ prompt: 'x', sf: 3 }), { dp: undefined, sf: 3 });
+  // a test paper: the method mark of a 2-mark question, nothing on a 1-mark one
+  assert.equal(G.scoreTest([{ ...dp, id: 'a', pts: 2 }, { ...dp, id: 'b', pts: 1 }], { a: { v: '26.67' }, b: { v: '26.67' } }).auto, 1);
+});
+test('steps: method marks and follow-through', () => {
+  // 3 boxes of 12 pens, then 4 pens each: total = 3 × 12 × 4 = 144; ft = the last step as an expression in a
+  const q = { type: 'steps', pts: 3, answer: 144, tol: 0, methods: [[36, 144]], ft: 'a * 4' };
+  assert.equal(G.grade(q, { w: ['3 × 12 = 36', '36 × 4 = 144'], v: '144' }).frac, 1);
+  const ft = G.grade(q, { w: ['3 × 12 = 38', '38 × 4 = 152'], v: '152' }); assert.ok(ft.ft && !ft.ok); assert.equal(ft.frac, 2 / 3);
+  assert.ok(!G.grade(q, { w: ['3 × 12 = 38'], v: '150' }).ft);
+  assert.equal(G.grade({ ...q, ft: undefined }, { w: ['3 × 12 = 38', '38 × 4 = 152'], v: '152' }).frac, 1 / 3);   // only the method mark for 3 × 12
+});
+test('explain rubrics: synonyms listed in q.syn', () => {
+  const q = { type: 'explain', need: 2, brief: true, prompt: 'Explain the expression.', rubric: [{ kw: ['subtract 3'], pt: 'subtract 3' }, { kw: ['from 2y|2y'], pt: 'from 2y' }], syn: [['subtract', 'take away', 'minus', 'take']] };
+  for (const r of ['subtract 3 from 2y', 'take away 3 from 2y', 'take 3 away from 2y', 'minus 3 from 2y']) assert.ok(ok(q, r), r);
+  assert.ok(!ok({ ...q, syn: undefined }, 'take away 3 from 2y'));
+  assert.ok(!ok(q, 'add 3 to 2y'));
+  const p = { type: 'para', need: 1, rubric: [{ kw: ['increases'], pt: 'increases' }], syn: [['increases', 'goes up', 'rises']] };
+  assert.ok(ok(p, 'The rate goes up when it is warmer.'));
+});
+test('short answers: symbols ≠ are kept', () => {
+  assert.ok(ok({ type: 'short', prompt: 'Fill in = or ≠: 6.200 ☐ 6.02', accept: ['≠'] }, '≠'));
+  assert.ok(!ok({ type: 'short', prompt: 'Fill in = or ≠: 6.200 ☐ 6.02', accept: ['≠'] }, '='));
+});

@@ -44,8 +44,9 @@ with sync_playwright() as p:
     # Unit Test: the 6-mark paragraph question is written in a large box
     pg.evaluate("Core.cur().exp = { done: true }; Core.persist()")   # the unit experiment opens the Unit Test
     go(pg, 'test'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_timeout(500)
-    pg.evaluate("AtomicApp.UI.testIdx = Core.C.tests.A.findIndex(q=>q.type==='para'); AtomicApp.render()"); pg.wait_for_timeout(500)
-    ok(pg.query_selector('textarea.para') is not None and 'checked against the mark scheme' in pg.inner_text('.qcard'), 'X10 Unit Test A has the 6-mark paragraph question')
+    pg.wait_for_selector('#pcSheet')   # Stage 7–9: the whole paper on one page (paperRoom; rollback switch EUT_PAPER_ROOM)
+    k = pg.evaluate("Core.C.tests.A.findIndex(q=>q.type==='para') + 1")
+    ok(pg.query_selector(f'#pcq{k} textarea.para') is not None and 'checked against the mark scheme' in pg.inner_text(f'#pcq{k}') and '[6]' in pg.inner_text(f'#pcq{k}'), 'X10 Unit Test A has the 6-mark paragraph question')
     pub = pg.evaluate("JSON.stringify(Core.C.tests)")
     ok('"rubric"' not in pub and '"partial"' not in pub and '"model"' not in pub, 'X11 The paper sent to the browser has no mark scheme or examples')
     ok(not errs, 'X12 No page errors ' + '; '.join(errs[:3])); b.close()

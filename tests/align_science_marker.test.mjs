@@ -15,4 +15,12 @@ for (const u of Object.keys(units)) for (const s of units[u].sections) for (cons
   if (!['CREATE_NEW', 'IMPROVE'].includes(q.origin)) continue;
   const model = q.type === 'explain' ? q.model : q.type === 'short' ? G.answerText(q) : q.type === 'num' ? { v: String(q.answer), u: q.unit } : undefined;
   if (model !== undefined && !G.grade(q, model).ok) { bad++; console.log('✗ model answer fails', u, q.id); } }
+// beyond-stage terms (docs/camday-knowledge/standards/stage-limits.json) only in a k:"ext" read block, Challenge (adv) or reserve,
+// never in Core (req) or the lesson's other read blocks; keywords and model answers may still accept them as alternatives
+const LIM = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/camday-knowledge/standards/stage-limits.json'), 'utf8')).sci;
+const ALIGNED = { 'stage8-unit01': ['1.1', '1.2', '1.3'], 'stage7-unit02': ['2.2'], 'stage9-unit08': ['8.2', '8.3'] };   // fixed lessons; add each lesson as it is aligned
+const shown = o => JSON.stringify(o, (k, v) => ['kw', 'accept', 'model', 'src', 'note', 'fig'].includes(k) || (k === 'options' && Array.isArray(v)) ? (k === 'options' ? v.filter(x => x.ok).map(x => x.t) : undefined) : v).replace(/also accept[^".;)]*/gi, '');
+for (const [u, sids] of Object.entries(ALIGNED)) for (const s of unit(u).sections) if (sids.includes(s.id)) {
+  const parts = [...(s.read || []).filter(b => b.k !== 'ext'), ...s.req];
+  for (const [re, why] of LIM[u.match(/stage(\d)/)[1]]) for (const p of parts) { const m = shown(p).match(new RegExp(re, 'i')); if (m) { bad++; console.log(`✗ beyond-stage "${m[0]}" in ${u} ${s.id} ${p.id || 'read: ' + p.t} (${why})`); } } }
 console.log(`${cases.length} marker cases, ${bad} failures`); process.exit(bad ? 1 : 0);

@@ -2024,6 +2024,8 @@ a.pt-row:hover{background:#FFF7CC}
 .lbcount{font-weight:600;color:#575757}
 .lb-example .lbtop{background:#FFF7CC}.lb-method .lbtop{background:#F5E9F2}.lb-tip .lbtop{background:#E8F9E8}.lb-mistake .lbtop{background:#FDE3E3}
 .lb-example,.lb-mistake{background:#fff}
+.lb-ext{background:#FAFAF7;border-style:dashed!important;border-color:#B9B2A0!important}.lb-ext .lbtop{background:#F1EEE6;color:#5B5340}   /* extension (beyond the stage, optional): quiet, set apart */
+.u4rule{margin:4px 0 8px;font-size:14px}.leftqs{margin:4px 0 8px;padding-left:22px;columns:2;font-weight:600}.pt-rule{margin:8px 24px 0;font-size:14px}
 .lblock h2{font-size:26px}
 .lblock .lp{font-size:19px;font-weight:300}
 .lblock .lp b{font-weight:600;background:linear-gradient(transparent 62%,#FFE555 62%)}

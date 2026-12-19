@@ -12,7 +12,7 @@ for g in [s + k for k in (0, 10, 20) for s in range(1, 10)]:
     for u in units:
         try: d = json.load(open(f"{D}/{u['id']}.json"))
         except FileNotFoundError: continue
-        for s in d.get('sections', []): les += 1; qs += sum(len(s.get(k) or []) for k in ('req', 'prac', 'adv'))
+        for s in d.get('sections', []): les += 1; qs += sum(len(s.get(k) or []) for k in ('req', 'prac', 'adv', 'more', 'ext'))   # = PracticeLevels.POOLS (reserve is never shown)
     cp = len((idx.get('cp') or {}).get('papers') or [])
     out[g] = {'units': len(units), 'lessons': les, 'questions': qs, 'tests': len(units), 'cp': cp}
     tot['lessons'] += les; tot['questions'] += qs; tot['tests'] += len(units); tot['courses'] += 1

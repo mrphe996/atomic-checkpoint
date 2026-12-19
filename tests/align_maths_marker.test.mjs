@@ -18,4 +18,8 @@ for (const u of Object.keys(units)) for (const s of units[u].sections) for (cons
     if (model !== undefined && !G.grade(q, model).ok) { bad++; console.log('✗ model answer fails', u, q.id); } }
   const m = q.type === 'short' && String((q.accept || [])[0]).match(/^\s*x\s*=\s*(\S+?)\s*,\s*y\s*=\s*(\S+)\s*$/);   // MARKING-026
   if (m && !G.grade(q, `y = ${m[2]}, x = ${m[1]}`).ok) { bad++; console.log('✗ pair answer refuses the y-first order', u, q.id); } }
+// Stage 7 limit (ALIGN-A1-01): a letter outside a bracket and factorising are Stage 8 (8Ae.04): never in the 38 Practice questions of stage17
+const PL = createRequire(import.meta.url)(path.join(ROOT, 'shared/practice-levels.js'));
+for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage17-unit\d+\.json$/.test(f))) for (const s of unit(f.slice(0, -5)).sections)
+  for (const { q } of PL.practiceList(s)) if (/factori[sz]/i.test(q.prompt) || /\b(expand|multiply out)\b[^.?]*?(?<![a-z])[a-z]\s?\(/i.test(q.prompt)) { bad++; console.log('✗ beyond Stage 7 in Practice', f, q.id); }
 console.log(`${cases.length} marker cases, ${bad} failures`); process.exit(bad ? 1 : 0);
