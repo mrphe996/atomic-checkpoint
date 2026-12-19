@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="360" viewBox="0 0 740 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="360" fill="#fff"/>
+<line x1="60.0" y1="320.0" x2="430.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="312.0" x2="410.0" y2="312.0" stroke="#222222" stroke-width="6"/>
+<line x1="230.0" y1="312.0" x2="222.0" y2="172.0" stroke="#222222" stroke-width="5"/>
+<line x1="372.0" y1="312.0" x2="360.0" y2="150.0" stroke="#222222" stroke-width="5"/>
+<rect x="196.0" y="160.0" width="60.0" height="12.0" rx="5" fill="#555555" stroke="#222222" stroke-width="1.5"/>
+<line x1="345.0" y1="146.0" x2="392.0" y2="136.0" stroke="#222222" stroke-width="5"/>
+<circle cx="318.0" cy="266.0" r="34.0" fill="#E2E6EA" stroke="#222222" stroke-width="2.5"/>
+<circle cx="318.0" cy="266.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="318.0" y="344.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">flywheel</text>
+<circle cx="250.0" cy="258.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="250.0" y1="258.0" x2="262.0" y2="276.0" stroke="#222222" stroke-width="3"/>
+<line x1="255.0" y1="276.0" x2="272.0" y2="276.0" stroke="#222222" stroke-width="4"/>
+<circle cx="232.0" cy="86.0" r="17.0" fill="#F2D3B8" stroke="#222222" stroke-width="2"/>
+<line x1="230.0" y1="103.0" x2="226.0" y2="160.0" stroke="#222222" stroke-width="4"/>
+<line x1="229.0" y1="118.0" x2="300.0" y2="132.0" stroke="#222222" stroke-width="3.5"/>
+<line x1="300.0" y1="132.0" x2="350.0" y2="144.0" stroke="#222222" stroke-width="3.5"/>
+<line x1="226.0" y1="160.0" x2="280.0" y2="206.0" stroke="#222222" stroke-width="4"/>
+<line x1="280.0" y1="206.0" x2="264.0" y2="274.0" stroke="#222222" stroke-width="4"/>
+<rect x="380.0" y="98.0" width="40.0" height="26.0" rx="4" fill="#1F2A33" stroke="#222222" stroke-width="1.5"/>
+<line x1="420.0" y1="106.0" x2="470.0" y2="92.0" stroke="#222222" stroke-width="1.2"/>
+<rect x="470.0" y="40.0" width="250.0" height="120.0" rx="10" fill="#1F2A33" stroke="#222222" stroke-width="2"/>
+<text x="595.0" y="68.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="14" font-weight="600">bike display</text>
+<text x="490.0" y="102.0" fill="#9FE3A3" stroke="none" text-anchor="start" font-size="15" font-weight="400">energy to pedals</text>
+<text x="700.0" y="102.0" fill="#9FE3A3" stroke="none" text-anchor="end" font-size="17" font-weight="700">600 kJ</text>
+<text x="490.0" y="136.0" fill="#9FE3A3" stroke="none" text-anchor="start" font-size="15" font-weight="400">time</text>
+<text x="700.0" y="136.0" fill="#9FE3A3" stroke="none" text-anchor="end" font-size="17" font-weight="700">60 min</text>
+<rect x="470.0" y="196.0" width="250.0" height="120.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="595.0" y="224.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Amani's body temperature</text>
+<text x="490.0" y="260.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">at the start</text>
+<text x="700.0" y="260.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="700">37.0 °C</text>
+<text x="490.0" y="294.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">after 1 hour</text>
+<text x="700.0" y="294.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="700">37.0 °C</text>
+</svg>
