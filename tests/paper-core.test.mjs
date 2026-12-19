@@ -212,4 +212,9 @@ t('a steps answer with a two-word unit', () => {
   const q = { type: 'steps', answer: 10, tol: 0.01, pts: 2, methods: [] };
   assert.ok(G.grade(q, { w: [], v: '10 snow leopards' }).ok); assert.ok(!G.grade(q, { w: [], v: '12 snow leopards' }).ok);
 });
+t('a steps answer with a word before the number', () => {
+  const q = { type: 'steps', answer: 25, tol: 0.01, pts: 2, methods: [] };
+  assert.ok(G.grade(q, { w: [], v: 'week 25' }).ok); assert.ok(G.grade(q, { w: [], v: 'Week 25' }).ok); assert.ok(!G.grade(q, { w: [], v: 'week 24' }).ok);
+  assert.ok(G.grade(q, { w: [], v: 'about 25' }).ok);
+});
 console.log(`${n} passed`);
