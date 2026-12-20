@@ -385,7 +385,7 @@ The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex
   resuming later today; Claude reviews each unit as it lands).
 - Codex next:
   1. The staging key update under CD-UT-KEYS (owner instruction 02:24), then the Unit Test merge, one unit at a time.
-  2. Review (report only) of the 20 units above, Batch 4 part 2 first.
+  2. Review (report only) of the 18 units above, Batch 4 part 2 first.
   3. Maths 9 own track, starting with stage19-unit01.
 - For the owner, not to fix yet: Science 9 lesson 10.2 says LEDs are 75 % efficient (real LEDs about 40–50 %), the same
   kind of fault as Science 7's 90 %. Other lesson-text and test facts are listed in the Claude log.
