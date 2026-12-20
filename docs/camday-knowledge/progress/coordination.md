@@ -1,6 +1,6 @@
 # Claude ↔ Codex ↔ Antigravity coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 21 Dec 2026, 01:45 (UTC+7): work split for three lanes below. Status every 30 minutes.
+Updated: 21 Dec 2026, 01:55 (UTC+7): work split for three lanes and what Codex has finished, below. Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -14,6 +14,24 @@ Written 21 Dec 2026, 01:45 (UTC+7), at the owner's request, from staging 4824a94
 other **122 lessons in 32 unit files** are split below. Each unit file has exactly one lane. Nobody edits a file that
 belongs to another lane, and the shared files in section 8 stay Claude's.
 
+### Already done by Codex (checked 21 Dec, 01:55)
+
+- **End of Unit Tests (A/B), all 57 aligned units**, on `mv-codex-unit-tests` 0cc43999: Maths 7 Units 1–15, Maths 8
+  Units 1–15, Science 7 Units 1–11, Science 8 Units 1–10, Science 9 Units 1, 2, 4, 6, 8, Maths 9 Unit 4. Each unit has
+  two papers (A and B) of 25 questions. First 45 units: 252 questions revised (CD-UT-01). 11 more units: 296 revised in
+  56 units (CD-UT-046-056). Science 8 Unit 7: 40 improvements (Unit Test 057). Ids, types and marks kept, no keys in git.
+  Done on the branch; not on staging until the owner decisions below are made and the keys are added.
+- Question-only review page for 56 of those units at `/preview/unit-tests/` on staging (2c19446f, staging only).
+- Science 7 Unit 11 LED efficiency fix, approved by the owner (CD-UT-LED): lesson 11.3 and test A q09–q11, staging
+  39b77b2f and the branch a1cc101f. The 01:06 note on 20 Dec asking to wait on A q09 is closed.
+- 15 Practice marking fixes in Science 7 U10/U11, Maths 8 U14, Science 8 U10 (CD-FIX15-UT057, staging 4824a94d).
+- Reviews, report only: CD-C6EQOROV (Maths 9 U1 marking cases), CD-A2E29CA3 and CD-3644B43D (Batch 2 wave A),
+  CD-E8ED9292 (wave B), CD-009A5876 (Batch 3 wave A), CD-59C909D7 (wave B), CD-88BA30B2 (wave C), CD-D12259B7
+  (Batch 4 part 1) and CD-QA28-39B77B2F (28 lessons).
+
+Still open for Codex: the 35 flagged explain questions, End of Unit Tests for each unit as it becomes aligned, review
+of Batch 4 part 2, and its Maths 9 units below.
+
 ### Lane 1: Claude (lesson structure, integration, shared engine), 69 lessons
 
 1. Batch 4 part 2, running since 01:06 on 20 Dec and not committed yet: stage17-unit16 (6), stage18-unit16 (6),
@@ -25,8 +43,8 @@ belongs to another lane, and the shared files in section 8 stay Claude's.
 
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
-1. Unit Test A/B on `mv-codex-unit-tests`: all 57 aligned units are done (CD-UT-01, CD-UT-046-056, Unit Test 057).
-   Continue with each unit as soon as Claude or Antigravity lists it as aligned and QA'd.
+1. End of Unit Tests (A/B) on `mv-codex-unit-tests`: all 57 aligned units are done (see above). Do each new unit as
+   soon as Claude or Antigravity lists it as aligned and QA'd; 32 units are left, one per remaining unit file.
 2. Semantic review of the 35 flagged explain items on the Unit Test branch.
 3. Independent QA of each Claude wave after it is committed, starting with Batch 4 part 2, report only, as in section 5.1.
 4. Maths 9 own track, now **stage19-unit01, unit02, unit03, unit05, unit06, unit07, unit08** (28 lessons), with the
