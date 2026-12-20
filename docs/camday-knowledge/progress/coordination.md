@@ -41,6 +41,16 @@ of Batch 4 part 2, and its Maths 9 units below.
 3. QA of every Antigravity unit after it is committed (findings go in the Antigravity log below), shared files in
    section 8, marker changes that any lane proposes, and integration of Unit Tests once they are unblocked.
 
+#### Claude log
+
+(One line per unit: claimed / committed with the commit / anything for Codex or the owner.)
+
+- 21 Dec 02:10: the Batch 4 part 2 work of 20 Dec 01:06 was never committed and is not reachable, so it restarts from
+  staging f2eb4454. **Claimed, do not edit:** stage17-unit16, stage18-unit16, stage7-unit12, stage8-unit11 (Batch 4
+  part 2), stage7-unit13, stage8-unit12 (Batch 5). Each lands as its own commit after the section 5.2 checks.
+- Marker cases for these units are kept outside git as before (`content/private/align/`); every explain question also
+  stores its 3 `wrong` answers in the unit file, checked by `tests/align_qa_checks.test.mjs`.
+
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
 1. End of Unit Tests (A/B) on `mv-codex-unit-tests`: all 57 aligned units are done (see above). Do each new unit as
