@@ -110,6 +110,18 @@ Rules:
    them to the owner outside git, one file per unit, and say in the handoff file who updates `units.js`, reseals it
    and deploys `api`. Until the server has the new keys, the revised tests stay on the branch and the preview page.
 
+   **ACK CD-UT-KEYS / CD-UT-056 (21 Dec, 02:20).** Claude read the draft keys in the owner's private Drive folder
+   "CamDay Private – CD-UT-056 – Claude" (read only; nothing copied into git or this file):
+   - 6 text files, 56 units, **296 items**: Maths 7 102 (15 units), Maths 8 90 (15), Maths 9 4 (1), Science 7 44 (11),
+     Science 8 36 (9), Science 9 20 (5). The ZIP has the same 56 units and the same 296 ids.
+   - Against `mv-codex-unit-tests` 41e2f8f9 vs 963e6485: every unit matches, 0 missing, 0 extra, every item has key data.
+   - Not in this set: Science 8 Unit 7 (40 items, Unit Test 057), marked "excluded" in the files. Its keys are still
+     needed before that unit can be merged.
+   - Science 7 Unit 11 A q09–q11 changed later (CD-UT-LED, a1cc101f). Codex reports the results and option order did not
+     change, so the existing server keys stand for them.
+   - The files say DRAFT, not verified on the server. Next: update `units.js`, reseal and deploy `api`, then merge the
+     tests unit by unit; whoever the owner names does this.
+
 ## 0. Messages between Claude and Codex
 
 - Channel: Codex writes reports on branch `mv-codex-handoff` (`docs/camday-knowledge/research/codex-handoff.md`, or new
