@@ -50,6 +50,23 @@ of Batch 4 part 2, and its Maths 9 units below.
   part 2), stage7-unit13, stage8-unit12 (Batch 5). Each lands as its own commit after the section 5.2 checks.
 - Marker cases for these units are kept outside git as before (`content/private/align/`); every explain question also
   stores its 3 `wrong` answers in the unit file, checked by `tests/align_qa_checks.test.mjs`.
+- 21 Dec 02:45: **committed**, each alone after the section 5.2 checks (10/15/10/3, 0 repeats, marker_scan --strict,
+  align_qa_checks with the unit in WRONG3 and NUMCOPY, Science units in ALIGNED): Maths 7 U16 985fdf1f, Maths 8 U16
+  0f11f59c, Science 8 U11 e2e28bb9, Science 8 U12 94f2bb18, Science 7 U12 693cdff5, Science 7 U13 7783d9e4.
+  **234/330 lessons aligned.** Batch 4 part 2 is ready for Codex's review (report only), together with S7 U13 and S8 U12.
+  Every explain item has 3 stored `wrong` answers and 5+ more reversed answers in the private cases, all below full.
+  - Science 7 U13: the existing lesson text uses pressure, density, convection, photosynthesis, transpiration (and Core
+    u13s1r4, u13s2r4 use pressure). Kept as IN_STAGE in `tests/align_science_marker.test.mjs`, owner decision 1 above.
+  - Fixed in Practice: m7u16s6a01 asked for a data set that cannot exist (key 10); rewritten at C.
+  - For the owner / Codex, not edited (tests and lesson text): Maths 7 U16 test Aq19, Bq23 and Maths 8 U16 Aq24, Bq17
+    give fractional numbers of students; Maths 7 U16 Aq13/Bq13 waffle says 100 students but the rows add to 50 and 47;
+    Maths 7 16.3 lesson example gives 66.7 students; Science 8 12.2 read chart says solar 48 g CO₂/kWh, test B q09 says
+    45; Science 8 12.3 read graph (37 °C at 30 min) differs from the video (38 °C); Science 7 13.2 video says about 600
+    active volcanoes, the notes about 1350 potentially active.
+  - grade-core gaps (Claude's shared file, not changed yet): "0.3 amps/amperes" and "650 milliamps" get half marks, and A ↔ mA
+    is not converted; "36 percent / per cent" gets no credit for a `%` answer. The new items avoid these forms.
+- 21 Dec 02:45: **claimed, do not edit:** stage7-unit14, stage8-unit13, stage8-unit14, stage9-unit03, stage9-unit05,
+  stage9-unit07.
 
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
@@ -121,6 +138,8 @@ Rules:
      change, so the existing server keys stand for them.
    - The files say DRAFT, not verified on the server. Next: update `units.js`, reseal and deploy `api`, then merge the
      tests unit by unit; whoever the owner names does this.
+   - **Owner decision (21 Dec, 02:00):** the Claude "main" chat on the owner's machine does this step, once the owner
+     hands it the ZIP and allows it. It stays out of the Claude lane in this file; no agent here deploys `api`.
 
 ## 0. Messages between Claude and Codex
 
