@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>CamDay · Unit Test Review</title>
+<link rel="icon" href="/camday_icon.svg">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<style>
+body{background:#f3f7fc}.review-top{background:#0b2545;color:white;padding:18px 0}.review-wrap{max-width:1020px;margin:auto;padding:0 20px}
+.review-brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.review-brand strong{font-size:22px;letter-spacing:-.03em}.review-brand a{color:#fff;font-size:14px}
+.review-page{padding-top:24px;padding-bottom:50px}.review-page h1{font-size:clamp(25px,4vw,38px);line-height:1.2;letter-spacing:-.03em;margin:0 0 7px;color:var(--navy)}
+.review-intro{margin:0 0 18px;color:var(--muted)}.review-note{background:#fff6e0;color:#67460d;border:1px solid #ecd5a7;border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.review-controls{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(80px,.55fr);gap:12px;align-items:end}
+.review-controls label{display:block;font-size:13px;font-weight:700;color:var(--muted)}.review-controls select{display:block;width:100%;min-width:0;background:white;border:1px solid #9bb5d6;border-radius:9px;padding:10px;margin-top:4px;color:var(--navy)}
+.review-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:17px 0}.review-actions label{display:flex;align-items:center;gap:8px}
+.review-summary{margin:0;font-weight:700;color:var(--navy)}.review-cards{display:grid;gap:16px}.review-cards .qcard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 22px;overflow:visible}
+.review-cards .qcard.revised{border-left:4px solid #19804b}.review-cards .qp{font-size:18px;white-space:pre-wrap}.review-cards .qctx{white-space:pre-wrap}.review-cards .qhead{justify-content:space-between;gap:8px}.review-label{font-weight:700;color:var(--navy);font-size:14px}.review-label small{font-weight:500;color:var(--muted);margin-left:8px}.review-mark{font-size:13px;color:var(--muted)}.review-badge{font-size:12px;background:#e5f5eb;color:#16603b;border-radius:99px;padding:3px 9px;font-weight:700;margin:0 7px}
+.review-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}.review-jump a{border:1px solid var(--line);background:white;border-radius:7px;text-decoration:none;color:var(--navy);padding:3px 8px}.review-jump a.revised{background:#e5f5eb;border-color:#93c9a9;color:#165f38;font-weight:700}
+.review-cards .qcard{scroll-margin-top:20px}.review-cards .grid{max-width:100%}.review-cards .qbody{overflow-x:auto}.review-error{color:#b42318;background:#fff;border:1px solid #e7aead;padding:15px;border-radius:12px}.review-source{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:690px){.review-controls{grid-template-columns:1fr}.review-cards .qcard{padding:15px}.review-label small{display:block;margin-left:0}.review-cards .qp{font-size:17px}}
+</style>
+</head><body>
+<header class="review-top"><div class="review-wrap review-brand"><strong>CamDay · Unit Test</strong><a href="/">Về CamDay</a></div></header>
+<main class="review-wrap review-page">
+<h1>Kiểm tra đề cuối Unit</h1>
+<p class="review-intro">Math &amp; Science · Stage 7–9 · 56 Unit · 112 đề A/B · 296 câu chỉnh sửa</p>
+<p class="review-note"><strong>Bản xem thử trên staging.</strong> Có thể nhập câu trả lời để kiểm tra giao diện, nhưng không nộp bài, không chấm điểm và không lưu tiến độ. Đề chính thức vẫn giữ nguyên cho đến khi khóa chấm mới được xác minh.</p>
+<div class="review-controls">
+<label for="course">Khóa học<select id="course"></select></label>
+<label for="unit">Unit<select id="unit"></select></label>
+<label for="form">Đề<select id="form"><option value="A">A</option><option value="B">B</option></select></label>
+</div>
+<div class="review-actions"><p id="summary" class="review-summary" aria-live="polite">Đang tải đề…</p><label for="changed"><input type="checkbox" id="changed"> Chỉ xem câu đã chỉnh sửa</label></div>
+<nav id="jump" class="review-jump" aria-label="Chọn câu hỏi"></nav>
+<div id="questions" class="review-cards"></div>
+<p class="review-source">Nguồn đề: <a href="https://github.com/mrphe996/atomic-checkpoint/commit/41e2f8f93f887648ae8c91645a2e0f991175bfc5">41e2f8f9</a> · đối chiếu với bản gốc 963e6485. Nội dung xem thử, không phải kỳ thi có chấm điểm.</p>
+</main>
+<script src="/shared/grade-core.js"></script>
+<script src="/figures.js"></script><script src="/figures2.js"></script><script src="/figures3.js"></script><script src="/figures4.js"></script><script src="/figures5.js"></script><script src="/figures6.js"></script>
+<script src="/vendor/katex/katex.min.js"></script><script src="/mathtype.js"></script><script src="/qengine.js"></script>
+<script src="/preview/unit-tests/review.js"></script>
+</body></html>
