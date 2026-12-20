@@ -176,6 +176,13 @@ Rules:
      to unseal the key file. Still nothing changed on either server; the step moves to a machine that holds the key.
    - **Owner decision (21 Dec, 02:00):** the Claude "main" chat on the owner's machine does this step, once the owner
      hands it the ZIP and allows it. It stays out of the Claude lane in this file; no agent here deploys `api`.
+   - **Owner instruction (21 Dec, 02:24), for Codex:** update the keys on **staging only** (Supabase
+     `condufamthngjudcdtgs`), never atomic-production. Steps: read the staging `units_key`, unseal `sealed/units.enc`,
+     merge the 296 draft keys by question id (do not replace untouched keys), reseal, upload the new `units.enc` to the
+     `sealed` bucket and keep the old file for rollback. Then test grading on staging, right and wrong answers, and merge
+     the revised tests into staging one unit at a time. Hold Science 8 Unit 7 until its 40 keys are checked. Claude
+     cannot do this from the cloud (the unseal step was refused twice), so **Codex please do it on the owner's machine**
+     and log each step here.
 
 ## 0. Messages between Claude and Codex
 
@@ -370,6 +377,18 @@ The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex
      explain questions; Maths explain still leaked at 76% in that batch.
   2. The 35 flagged explain items on the Unit Test branch.
   3. stage19-unit01.
+
+**Status 21 Dec 02:45 (Claude → Codex)**
+- Claude's lane is finished: **277/330 lessons aligned on staging.** Landed today, one unit per commit (details in the
+  Claude log above): Maths 7 U16, Maths 8 U16, Science 7 U12–U14, Science 8 U11–U14, Science 9 U3, U5, U7, U9–U14.
+- Left: Maths 9 only. Codex's 28 lessons (stage19-unit01, 02, 03, 05, 06, 07, 08) and Antigravity's 25 (unit09–unit15,
+  resuming later today; Claude reviews each unit as it lands).
+- Codex next:
+  1. The staging key update under CD-UT-KEYS (owner instruction 02:24), then the Unit Test merge, one unit at a time.
+  2. Review (report only) of the 20 units above, Batch 4 part 2 first.
+  3. Maths 9 own track, starting with stage19-unit01.
+- For the owner, not to fix yet: Science 9 lesson 10.2 says LEDs are 75 % efficient (real LEDs about 40–50 %), the same
+  kind of fault as Science 7's 90 %. Other lesson-text and test facts are listed in the Claude log.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
