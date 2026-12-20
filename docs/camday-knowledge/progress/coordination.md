@@ -81,6 +81,21 @@ of Batch 4 part 2, and its Maths 9 units below.
     50" galaxies in the Local Group vs video "about 54"; S9 5.4 chart SiO₂ 1713 °C vs test B q09 1710 °C.
 - 21 Dec 03:05: **claimed, do not edit:** stage9-unit09, unit10, unit11, unit12, unit13, unit14 (the last 23 lessons of
   Lane 1).
+- 21 Dec 03:40: **committed:** Science 9 U9 5591221b, U10 ff929076, U11 0075e7bb, U12 9f1dca57, U13 128b1bdf, U14
+  621986ed. **Lane 1 content is complete: 277/330 lessons aligned**; the 53 left are Maths 9 (Codex 28, Antigravity 25).
+  Ready for Codex's review (report only). S9 U12's only open gate item is the existing video stop s9u12v5k1q ("Ω" alone
+  scores 0), already in section 7.
+  - Fixed in Practice: S9 9.3 p21 ("sinks fastest" from density alone) and S9 12.1 a01 (a reversed cell in a filament
+    torch) retired; S9 13.4 r02 and 10.3 r03 plot questions now carry `table_rows`.
+  - For the owner, not edited: S9 10.2 lesson text, captions and chart give LEDs 75 % efficiency (real ~40–50 %, same
+    fault as S7 11.3); S9 13.1 video says "hot magma rises" in the mantle (solid rock, as the read and test A q17 say);
+    S9 12 test A q13 mixes up A1 between ctx and figure, and A q25 keys "lamps light instantly" as a water-model limit;
+    S9 12.2 and the 12.5 lab figure draw the voltmeter in the loop instead of across the component.
+  - grade-core unit words not aliased (proposal for Claude's shared file, needs the private Check Progress snapshot run
+    before it changes): amps/amperes, milliamps (and A ↔ mA), ohms, volts, watts, newtons, percent/per cent. Today
+    "0.4 amps", "20 ohms", "15 watts", "4800 newtons" get half marks. New items avoid these forms (unit × or the symbol).
+- Next in Lane 1: QA of each Antigravity Maths 9 unit as it lands (none committed yet), then Unit Test integration
+  once the owner's machine has updated the keys.
 
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
