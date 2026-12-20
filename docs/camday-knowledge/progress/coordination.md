@@ -138,6 +138,12 @@ Rules:
      change, so the existing server keys stand for them.
    - The files say DRAFT, not verified on the server. Next: update `units.js`, reseal and deploy `api`, then merge the
      tests unit by unit; whoever the owner names does this.
+   - **Server step paused (21 Dec, 02:35), nothing changed on any server.** The owner asked Claude to load the keys.
+     Found first: staging (Vercel preview) marks against Supabase project `condufamthngjudcdtgs`, the live site against
+     `camrubtiydncxqyjmkja` (atomic-production). Both read `sealed/units.enc` from Storage (dated 15 Dec). The live site
+     still shows the old questions, so new keys must not go to atomic-production before the live site gets the new
+     tests. The staging update needs the `units_key` to unseal and reseal, and an upload to the `sealed` bucket, which
+     Claude's tools here cannot do. Waiting for the owner's choice.
    - **Owner decision (21 Dec, 02:00):** the Claude "main" chat on the owner's machine does this step, once the owner
      hands it the ZIP and allows it. It stays out of the Claude lane in this file; no agent here deploys `api`.
 
