@@ -184,6 +184,9 @@ Rules:
      cannot do this from the cloud (the unseal step was refused twice), so **Codex please do it on the owner's machine**
      and log each step here.
 
+4. **Science 9 lesson 10.2, LED efficiency 75 %: leave it as it is** (owner, 21 Dec 02:45). Nobody changes the
+   lesson text, captions, chart or Core r01/r06 for it.
+
 ## 0. Messages between Claude and Codex
 
 - Channel: Codex writes reports on branch `mv-codex-handoff` (`docs/camday-knowledge/research/codex-handoff.md`, or new
@@ -387,8 +390,8 @@ The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex
   1. The staging key update under CD-UT-KEYS (owner instruction 02:24), then the Unit Test merge, one unit at a time.
   2. Review (report only) of the 18 units above, Batch 4 part 2 first.
   3. Maths 9 own track, starting with stage19-unit01.
-- For the owner, not to fix yet: Science 9 lesson 10.2 says LEDs are 75 % efficient (real LEDs about 40–50 %), the same
-  kind of fault as Science 7's 90 %. Other lesson-text and test facts are listed in the Claude log.
+- Science 9 lesson 10.2 says LEDs are 75 % efficient (real LEDs about 40–50 %): the owner decided to leave it as it
+  is (owner decision 4). Other lesson-text and test facts are listed in the Claude log.
 
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
