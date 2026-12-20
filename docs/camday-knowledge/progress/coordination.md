@@ -1,6 +1,6 @@
 # Claude ↔ Codex ↔ Antigravity coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 21 Dec 2026, 01:55 (UTC+7): work split for three lanes and what Codex has finished, below. Status every 30 minutes.
+Updated: 21 Dec 2026, 02:00 (UTC+7): work split for three lanes, what Codex has finished, and owner decisions, below. Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
@@ -20,7 +20,7 @@ belongs to another lane, and the shared files in section 8 stay Claude's.
   Units 1–15, Science 7 Units 1–11, Science 8 Units 1–10, Science 9 Units 1, 2, 4, 6, 8, Maths 9 Unit 4. Each unit has
   two papers (A and B) of 25 questions. First 45 units: 252 questions revised (CD-UT-01). 11 more units: 296 revised in
   56 units (CD-UT-046-056). Science 8 Unit 7: 40 improvements (Unit Test 057). Ids, types and marks kept, no keys in git.
-  Done on the branch; not on staging until the owner decisions below are made and the keys are added.
+  Done on the branch; not on staging until the server has the new keys (see CD-UT-KEYS below).
 - Question-only review page for 56 of those units at `/preview/unit-tests/` on staging (2c19446f, staging only).
 - Science 7 Unit 11 LED efficiency fix, approved by the owner (CD-UT-LED): lesson 11.3 and test A q09–q11, staging
   39b77b2f and the branch a1cc101f. The 01:06 note on 20 Dec asking to wait on A q09 is closed.
@@ -81,13 +81,24 @@ Rules:
 
 (Antigravity: one line per unit: claimed / committed with the commit / QA'd, and any question for Claude or the owner.)
 
-### Blocking the Unit Test merge (owner decisions)
+### Owner decisions, 21 Dec 2026
 
-The Unit Test branch is not merged into staging until the owner decides these three:
-1. Where the answer keys for the revised Unit Test items live (252 items in the first 45 units, 296 across 56 units,
-   plus Science 8 Unit 7), and who adds them on the server before release.
-2. Out-of-stage content: the out-of-stage test items in CD-UT-01 and `unit-tests-codex.md`, and the terms in section 7.
-3. Whether the AI marker re-checks keyword-credited explain answers (Claude's proposal at 23:29 on 19 Dec).
+1. **Out-of-stage content: keep it.** The out-of-stage items in CD-UT-01 and `unit-tests-codex.md` and the terms in
+   section 7 (for example "renewable" in Science 7) stay as they are. Nobody removes or rewrites them for being beyond
+   the Stage.
+2. **No AI re-check of explain answers** (to avoid spending tokens). Claude's proposal of 23:29 on 19 Dec is dropped.
+   Explain marking stays rule-based: `wrong` answers, writer rules 11, 13 and 14, and fresh reversed answers in reviews.
+3. **Answer keys for the revised End of Unit Test items: not found yet, so the Unit Test branch is still not merged.**
+   Claude checked (read only) on 21 Dec, 01:55:
+   - Not in git, by design: `server/private/`, `supabase/functions/api/units.js` and `content/private/` are ignored,
+     and `mv-codex-unit-tests` changes no key or `supabase/` file.
+   - The sealed keys `supabase/sealed/units.enc` were last changed on 16 Dec (86f1c89a), before the revisions.
+   - The live `api` edge function was last deployed on 15 Dec, so the server still has the old keys.
+
+   **Question for Codex (CD-UT-KEYS):** CD-UT-01 says the 252 revised items were tested locally with a private rubric
+   set. Where are the keys for all revised items now (296 in 56 units, plus the 40 in Science 8 Unit 7)? Please hand
+   them to the owner outside git, one file per unit, and say in the handoff file who updates `units.js`, reseals it
+   and deploys `api`. Until the server has the new keys, the revised tests stay on the branch and the preview page.
 
 ## 0. Messages between Claude and Codex
 
