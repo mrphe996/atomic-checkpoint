@@ -30,6 +30,8 @@ ALIGNED['stage8-unit09'] = ['9.1', '9.2', '9.3', '9.4', '9.5'];   // Batch 4, Sc
 ALIGNED['stage8-unit10'] = ['10.1', '10.2', '10.3', '10.4', '10.5'];   // Batch 4, Science A, Unit 10: add each lesson as it is aligned
 ALIGNED['stage7-unit10'] = ['10.1', '10.2', '10.3', '10.4'];   // Batch 4, Science B: add each lesson as it is aligned
 ALIGNED['stage7-unit11'] = ['11.1', '11.2', '11.3', '11.4'];   // Batch 4, Science B, Unit 11: add each lesson as it is aligned
+ALIGNED['stage7-unit12'] = ["12.1", "12.2", "12.3", "12.4"];   // Claude lane (21 Dec); KW-WRONG cases for it are in the Claude lane's private cases
+ALIGNED['stage8-unit11'] = ["11.1", "11.2", "11.3"];   // Claude lane (21 Dec); KW-WRONG cases for it are in the Claude lane's private cases
 // stage-limits words are "usually later stage"; these lessons teach the word in-stage (alveoli surface area: 8Bs gas exchange, CP sci8-a-p1-q9b)
 const IN_STAGE = { 'stage8-unit02 2.2': ['surface area'], 'stage8-unit02 2.3': ['surface area'], 'stage7-unit01 1.1': ['dna'], 'stage7-unit03 3.1': ['diaphragm'], 'stage7-unit03 3.3': ['surface area'] };   // 2.3: red blood cell shape; S7 1.1: Franklin's DNA picture is a history-of-science example (7SIC.01), not the DNA topic; S7 3.1: the microscope's diaphragm (light control), not the breathing muscle; S7 3.3: root hair cells' large surface (7Bs.03 specialised cells)
 IN_STAGE['stage7-unit06 6.5'] = ['conservation of mass'];   // S7 6.5 (Science B): the unit's own objective O6 and unit test A q15/q16, B q18/q19 ask it; word equations moved to an ext block
