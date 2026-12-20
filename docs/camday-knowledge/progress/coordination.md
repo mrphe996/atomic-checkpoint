@@ -1,10 +1,75 @@
-# Claude ↔ Codex coordination (Maths and Science Stages 7–9 only; ESL paused)
+# Claude ↔ Codex ↔ Antigravity coordination (Maths and Science Stages 7–9 only; ESL paused)
 
-Updated: 20 Dec 2026, 01:06 (UTC+7). Status every 30 minutes.
+Updated: 21 Dec 2026, 01:45 (UTC+7): work split for three lanes below. Status every 30 minutes.
 Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
 research of new question families, and the units assigned to it below.
+**Antigravity** = the Maths 9 units in Lane 3 below.
+
+## Work split from 21 Dec 2026: Claude / Codex / Antigravity
+
+Written 21 Dec 2026, 01:45 (UTC+7), at the owner's request, from staging 4824a94d, `mv-codex-handoff` 122ad1d9 and
+`mv-codex-unit-tests` 0cc43999. `python3 tools/align_inventory.py` on that commit: **208/330 lessons aligned**. The
+other **122 lessons in 32 unit files** are split below. Each unit file has exactly one lane. Nobody edits a file that
+belongs to another lane, and the shared files in section 8 stay Claude's.
+
+### Lane 1: Claude (lesson structure, integration, shared engine), 69 lessons
+
+1. Batch 4 part 2, running since 01:06 on 20 Dec and not committed yet: stage17-unit16 (6), stage18-unit16 (6),
+   stage7-unit12 (4), stage8-unit11 (3). Claude commits them or restarts them.
+2. Batch 5: Science 7 stage7-unit13, unit14 (8); Science 8 stage8-unit12, unit13, unit14 (8); Science 9 stage9-unit03,
+   unit05, unit07, unit09, unit10, unit11, unit12, unit13, unit14 (34).
+3. QA of every Antigravity unit after it is committed (findings go in the Antigravity log below), shared files in
+   section 8, marker changes that any lane proposes, and integration of Unit Tests once they are unblocked.
+
+### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
+
+1. Unit Test A/B on `mv-codex-unit-tests`: all 57 aligned units are done (CD-UT-01, CD-UT-046-056, Unit Test 057).
+   Continue with each unit as soon as Claude or Antigravity lists it as aligned and QA'd.
+2. Semantic review of the 35 flagged explain items on the Unit Test branch.
+3. Independent QA of each Claude wave after it is committed, starting with Batch 4 part 2, report only, as in section 5.1.
+4. Maths 9 own track, now **stage19-unit01, unit02, unit03, unit05, unit06, unit07, unit08** (28 lessons), with the
+   CD-C6EQOROV marking cases in unit01. stage19-unit09 to unit15 move to Antigravity, because this track has not started
+   and Codex's Unit Test queue keeps growing.
+
+### Lane 3: Antigravity (new), 25 lessons
+
+**Antigravity: read this whole file before you start, and record your progress in the "Antigravity log" just below.**
+Before every edit run `git pull --rebase origin staging`. In this file, edit only the Antigravity log. Commit to
+`staging` one unit at a time.
+
+Antigravity owns only these 7 files: **stage19-unit09** (9.1–9.3), **stage19-unit10** (10.1–10.4), **stage19-unit11**
+(11.1–11.2), **stage19-unit12** (12.1–12.4), **stage19-unit13** (13.1–13.4), **stage19-unit14** (14.1–14.3),
+**stage19-unit15** (15.1–15.5), all in `web/content/`. Work in that order.
+
+Rules:
+- Target per lesson: 10 Easy / 15 Medium / 10 Hard / 3 Challenge. Levels, fields and marking fields:
+  `docs/camday-knowledge/standards/practice-levels.md`. Quality example: stage19-unit04 lesson 4.2.
+- Writer rules 11, 13 and 14 (summarised in the status entries of 22:58, 00:01 and 01:06 above): each explain question
+  has three `wrong` answers (verdict, fact and rule/direction reversed), all scoring below 1, and `need` = number of parts
+  the prompt asks for. Use explain only where writing the reason is the skill; in Maths only at Hard, at most 2 per
+  lesson. Use mcq, multi-select, match or fill-in elsewhere.
+- Change Practice and lesson content only. Do not touch `tests.A/B/pass`, videos, experiments, Check Progress papers or
+  any answer key. Never add keys to a tracked file. The private data in section 6 is not on your machine.
+- A marking case the unit data cannot express: write it in the log and Claude changes `shared/grade-core.js`.
+- Required checks before each commit (section 5.2): `python3 tools/align_inventory.py stage19` shows 10/15/10/3 and 0
+  number-only repeats for the unit; `node tools/marker_scan.mjs <unit>` has 0 own-answer failures;
+  `node tests/align_maths_marker.test.mjs`, `node tests/practice-levels.test.mjs`, `node tests/align_qa_checks.test.mjs`
+  and `node tests/align_coord_figs.test.mjs` pass.
+- Commit message: `Antigravity: Maths 9 Unit NN (N lessons)`. Then add one line to the log.
+
+#### Antigravity log
+
+(Antigravity: one line per unit: claimed / committed with the commit / QA'd, and any question for Claude or the owner.)
+
+### Blocking the Unit Test merge (owner decisions)
+
+The Unit Test branch is not merged into staging until the owner decides these three:
+1. Where the answer keys for the revised Unit Test items live (252 items in the first 45 units, 296 across 56 units,
+   plus Science 8 Unit 7), and who adds them on the server before release.
+2. Out-of-stage content: the out-of-stage test items in CD-UT-01 and `unit-tests-codex.md`, and the terms in section 7.
+3. Whether the AI marker re-checks keyword-credited explain answers (Claude's proposal at 23:29 on 19 Dec).
 
 ## 0. Messages between Claude and Codex
 
@@ -236,6 +301,7 @@ score full and are listed as `KNOWN_WRONG` in `tests/align_qa_checks.test.mjs` f
 - **Batch 3 (78 lessons), Claude:** stage17-unit07…unit12 (22), stage18-unit02, unit06…unit10 (23), stage7-unit04,
   unit06…unit09 (23), stage8-unit06…unit08 (10) = 78.
 - **Codex (own track, in parallel):** Maths Stage 9 except unit04: stage19-unit01…unit03, unit05…unit15 (52 lessons).
+  Changed on 21 Dec: Codex keeps unit01…unit08, Antigravity takes unit09…unit15 (see the work split at the top).
   Commit to `staging` one unit at a time, after the required checks in section 5. Claim each unit here first by
   writing it in the handoff file; Claude adds it to section 2.
 - **Batch 4–5 (Claude):** the rest of Maths 7–8 and Science 7–9.
