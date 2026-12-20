@@ -67,6 +67,20 @@ of Batch 4 part 2, and its Maths 9 units below.
     is not converted; "36 percent / per cent" gets no credit for a `%` answer. The new items avoid these forms.
 - 21 Dec 02:45: **claimed, do not edit:** stage7-unit14, stage8-unit13, stage8-unit14, stage9-unit03, stage9-unit05,
   stage9-unit07.
+- 21 Dec 03:05: **committed:** Science 7 U14 9ff9a218, Science 8 U13 fa3b44b6, Science 8 U14 e44faeee, Science 9 U3
+  39908e80, Science 9 U5 b286988a, Science 9 U7 290af910. **254/330 lessons aligned.** Ready for Codex's review (report
+  only). IN_STAGE added for existing lesson text: S7 14.1 asteroid, S7 14.4 galaxies, S8 13.2 photosynthesis (also Core
+  r08), S9 5.4 electrodes (owner decision 1).
+  - Fixed in Practice: S7 14.2 Core r4 now explains the far-side tide bulge by the Moon's weaker pull; S9 5.2 p21
+    (nitrogen "shares 3 electrons") retired; S8 14.2/14.3 shown items had `obj: "O1"`, now their lesson's objective.
+  - For the owner, not edited (lesson text, video, tests): S7 14.2 read and video give the Earth's rotation as the cause
+    of the far-side bulge (wrong) and disagree on the first high tide (about 05:00 vs just after 06:00); S7 14.4 video
+    says Ptolemy about 100 CE (read: 150 CE) and Chinese eclipse predictions about 2300 BCE (not supported); S8 13.2
+    video says the average temperature cycled between about 4.5 and 12 °C (today's mean is about 15 °C), and its jar
+    readings differ from the lesson table; S8 13.1 video 4 °C / 19 °C vs the graph 3 °C / 20 °C; S8 14.1 read "about
+    50" galaxies in the Local Group vs video "about 54"; S9 5.4 chart SiO₂ 1713 °C vs test B q09 1710 °C.
+- 21 Dec 03:05: **claimed, do not edit:** stage9-unit09, unit10, unit11, unit12, unit13, unit14 (the last 23 lessons of
+  Lane 1).
 
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
