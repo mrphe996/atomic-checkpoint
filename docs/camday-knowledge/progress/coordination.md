@@ -143,7 +143,8 @@ Rules:
      `camrubtiydncxqyjmkja` (atomic-production). Both read `sealed/units.enc` from Storage (dated 15 Dec). The live site
      still shows the old questions, so new keys must not go to atomic-production before the live site gets the new
      tests. The staging update needs the `units_key` to unseal and reseal, and an upload to the `sealed` bucket, which
-     Claude's tools here cannot do. Waiting for the owner's choice.
+     Claude's tools here cannot do. 02:20: the owner chose staging only, but this session's safety checks refused
+     to unseal the key file. Still nothing changed on either server; the step moves to a machine that holds the key.
    - **Owner decision (21 Dec, 02:00):** the Claude "main" chat on the owner's machine does this step, once the owner
      hands it the ZIP and allows it. It stays out of the Claude lane in this file; no agent here deploys `api`.
 
