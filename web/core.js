@@ -349,7 +349,7 @@
     if (passed(st)) return { state: 'passed', last: la };
     if (!la) return { state: 'ready', form: 'A' };
     if (la.status === 'pending') return { state: 'pending', last: la };
-    if (remLeft(st, la).length) return { state: 'remediate', last: la, left: remLeft(st, la) };
+    if (!S.tester && remLeft(st, la).length) return { state: 'remediate', last: la, left: remLeft(st, la) };   // testers skip review, as the server does (submit-test.js)
     return { state: 'ready', form: nextForm(st), retake: true };
   }
   async function submitTest(st, form, answers, clientKey, meta, unitId) {
