@@ -3011,11 +3011,21 @@
         rule('help-circle', '#E5484D', 'Exam conditions', `The paper opens full screen and the rest of the site is closed. After ${EXAM_MAX_LEAVES - 1} warnings for leaving, the ${EXAM_MAX_LEAVES === 3 ? 'third' : EXAM_MAX_LEAVES + 'th'} time hands your paper in.`),
         ...(t.extra || []).map(x => rule('trophy', '#9B5DE5', 'Marking', x))),
       t.resume ? el('div', { class: 'banner info', id: 'draftNote' }, 'This paper is already running – carry on where you stopped. The clock has not stopped.') : null,
-      el('button', { class: 'btn primary big shine exstart', type: 'button', id: 'startTest', onclick: ev => { fsOn(); t.start(ev); } }, t.resume ? 'Back to the exam room' : 'Start – the clock begins', el('span', { class: 'arr' }, '→')));
+      el('button', { class: 'btn primary big shine exstart', type: 'button', id: 'startTest', onclick: ev => { fsOn(); t.start(ev); } }, t.resume ? 'Back to the exam room' : 'Start – the clock begins', el('span', { class: 'arr' }, '→')),
+      t.print ? el('a', { class: 'btn small', id: 'utPrint', href: t.print }, svgI('download', 16), 'Download paper (PDF) to do on paper') : null);
   }
 
   /* ---------- Unit Test ---------- */
   const EUT_PAPER_ROOM = true;   // rollback switch (owner approval pending): false = End of Unit Tests use the old one-question-a-page examRoom again
+  // the Unit Test as a Check Progress paper: the exam room and the print view use the same object
+  const utPaper = (form, qs) => ({ id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: form, calculator: !!C.tests.calc, tag: 'UNIT TEST', kind: 'unit',
+    line: `Unit ${Core.UNO} · ${C.unit.title} · Paper ${form}`, minutes: TestRules.UNIT_MINUTES, max: TestRules.paperMax(qs), items: qs.map((q, i) => ({ ...q, qn: i + 1, part: '' })) });   // qn/part in memory only: each question is a solo part
+  const utPrintable = qs => EUT_PAPER_ROOM && PracticeLevels.applies(Core.STAGE) && !qs.some(q => q.listen || q.tap);
+  async function viewTestPrint() {   // students may print the Unit Test and do it on paper, like a worksheet (owner 21 Dec); public items only, no keys
+    const ts = Core.testState(st), form = ts.form || (ts.last && ts.last.form) || 'A', qs = C.tests[form];
+    if (ts.state !== 'ready' || !utPrintable(qs)) return go('test');
+    await viewPcPrint(null, false, utPaper(form, qs));
+  }
   function viewTest() {
     const m = $main(); const ts = Core.testState(st);
     const form = ts.form || (ts.last && ts.last.form) || 'A';
@@ -3032,16 +3042,15 @@
     const draft = st.test.drafts[form] = st.test.drafts[form] || { answers: {}, ts: Date.now() };
     const running = draft.deadline > Date.now();   // a sitting whose time ran out unsubmitted starts again
     if (!UI.testOn) {
-      m.append(bar(where), examIntro({ title: `Unit Test ${Core.UNO} · Paper ${form}${ts.retake ? ' (equivalent paper)' : ''}`, n: qs.length, max: TestRules.paperMax(qs), secs: paperSecs(qs), minutes: TestRules.UNIT_MINUTES, passTxt: '> 70%', resume: running,
+      m.append(bar(where), examIntro({ title: `Unit Test ${Core.UNO} · Paper ${form}${ts.retake ? ' (equivalent paper)' : ''}`, n: qs.length, max: TestRules.paperMax(qs), secs: paperSecs(qs), minutes: TestRules.UNIT_MINUTES, passTxt: '> 70%', resume: running, print: utPrintable(qs) ? '#utprint' : null,
         extra: [`Pass to complete Unit ${Core.UNO}${document.body.classList.contains('plain') ? '' : ' and earn +100 XP'}. ${qs.some(q => q.teacher) ? 'Chosen and typed answers are marked the moment you hand the paper in; written answers are checked against the mark scheme, and a teacher marks them if needed.' : 'Every answer – chosen or typed – is marked automatically the moment you hand the paper in.'}`],
         start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(Core.UNIT, form); sitting(draft, c); Core.persist(); UI.testOn = true; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
     const onSubmit = async (answers, key, meta) => { const r = await Core.submitTest(st, form, answers, key, meta); delete st.test.drafts[form]; Core.persist(); Core.flush(); if (r.attempt.status === 'final' && r.attempt.passed) { confetti(); if (window.Sfx && Core.levelOf(Core.STAGE) >= 7) Sfx.once('xong-unit-lon', 'unit:' + st.id + ':' + Core.UNIT, { keep: true }); } };
     // Science and Maths 7–9: the Check Progress exam room (paperRoom), same data, start/submit calls, attempts, remediation and results; ESL listening and the tap room keep examRoom
-    if (EUT_PAPER_ROOM && PracticeLevels.applies(Core.STAGE) && !qs.some(q => q.listen || q.tap)) return paperRoom({ key: 'U' + Core.UNIT + form, title: `Unit Test ${Core.UNO} · ${C.unit.title} · Paper ${form}`, badge: 'UNIT TEST',
-      P: { id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: form, calculator: !!C.tests.calc, tag: 'UNIT TEST', line: `Unit ${Core.UNO} · ${C.unit.title} · Paper ${form}`,
-        minutes: TestRules.UNIT_MINUTES, max: TestRules.paperMax(qs), items: qs.map((q, i) => ({ ...q, qn: i + 1, part: '' })) },   // qn/part in memory only: each question is a solo part
+    if (utPrintable(qs)) return paperRoom({ key: 'U' + Core.UNIT + form, title: `Unit Test ${Core.UNO} · ${C.unit.title} · Paper ${form}`, badge: 'UNIT TEST',
+      P: utPaper(form, qs),
       draft, save: () => Core.persist(), seed: st.id + form,
       submit: async (answers, key, meta) => { await onSubmit(answers, key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + key, { keep: true }); UI.testIdx = 0; UI.flags = {}; }, done: () => go('result') });
     examRoom({ title: `Unit Test ${Core.UNO} · ${C.unit.title} · Paper ${form}`, qs, max: TestRules.paperMax(qs), draft, save: () => Core.persist(), seed: st.id + form, deadline: draft.deadline,
@@ -3439,18 +3448,21 @@
   }
   // Download: the question paper (anyone who may sit it) or the mark scheme (only after one hand-in: the keys come from the
   // server's `result`, never sooner). Printed through the browser's "Save as PDF", with a copy line on every page.
-  async function viewPcPrint(id, ms) {
-    const m = $main(); let P, R;
-    try { if (ms) { R = await Backend.paper('result', { id, learnerId: st.id }); P = R.paper; } else P = (await Backend.paper('get', { id, learnerId: st.id })).paper; }
+  async function viewPcPrint(id, ms, P0) {   // P0: a paper already in hand (the Unit Test), printed the same way
+    const m = $main(); let P = P0, R, ut = !!P0; if (ut) id = P0.id + '-' + P0.number;
+    try { if (ut) { } else if (ms) { R = await Backend.paper('result', { id, learnerId: st.id }); P = R.paper; } else P = (await Backend.paper('get', { id, learnerId: st.id })).paper; }
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
       el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: '#pc' }, 'All papers')))); return; }
     // anti-copy (same as the worksheets): the verification box on the front page, the code and copy line in every page footer, a faint brand mark
     const L = wsLearner(), ck = `atomic.pcdl.${st.id}.${id}${ms ? '.ms' : ''}`; let serial = 1; try { serial = Number(localStorage.getItem(ck) || 0) + 1; localStorage.setItem(ck, String(serial)); } catch (e) { }
-    const info = Paper.copyInfo(`PC-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
+    const info = Paper.copyInfo(`${ut ? 'UT' : 'PC'}-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : ut ? 'ut_paper_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
     const copy = `Issued to ${info.name} (${info.lid}) · ${info.when} · Copy #${info.serial}`;
     let body;
-    if (!ms) body = pcSheet(P, (q, host) => {   // write-on lines like the printed paper
+    if (ut) {   // Unit Test items carry drawn figures, options, grids and tables: the worksheet's paper renderer (web/docs.js) draws each one
+      await CamDocs.ready(); await CamDocs.preload(P.items.map(q => q.fig));
+      body = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, ...P.items.map((q, i) => CamDocs.question(q, i + 1, Core.IS_MATHS)));
+    } else if (!ms) body = pcSheet(P, (q, host) => {   // write-on lines like the printed paper
       if (q.type === 'cloze') { let i = 0; host.append(el('p', { class: 'pcclozep' }, ...String(q.text).split(/(\{\d+\})/).map(t => /^\{\d+\}$/.test(t) ? el('span', { class: 'pcgap' }, '') : t))); i++; }
       else if (q.type === 'table') host.append(el('table', { class: 'pcmstab pcfill' }, el('thead', {}, el('tr', {}, ...q.head.map(h => el('th', {}, h)))), el('tbody', {}, ...q.rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c && c.blank ? '' : String(c))))))));
       else if (q.type === 'graph') host.append(pcGrid(q));
@@ -3464,24 +3476,24 @@
           return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', {}, s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); })))); }
     body.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
-    const tag = `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`;
-    if (!ms) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
+    const tag = ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`, doc = ut ? 'Camday Unit Test' : 'Camday Progress Check';
+    if (!ms && !ut) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
     // the front page and the document foot come from CamDocs (web/docs.js): one builder for Check Progress papers and the lesson worksheets
-    const front = CamDocs.paperFront({ kind: ms ? 'MARK SCHEME' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
+    const front = CamDocs.paperFront({ kind: ms ? 'MARK SCHEME' : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
       time: ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`, names: !ms, copy,
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
-        : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'Show your working for any calculation.', 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
-    const foot = CamDocs.paperFoot({ line: `Camday Progress Check · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
+        : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'Show your working for any calculation.', ut && !P.calculator ? 'You may use a ruler. Do not use a calculator.' : 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
+    const foot = CamDocs.paperFoot({ line: `${doc} · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
     body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') }, front, body, foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
-    pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
+    pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`${doc} · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
     document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
-    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: '#pc-' + pcKey(P) }, '← All papers'),
+    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: ut ? '#test' : '#pc-' + pcKey(P) }, ut ? '← Unit Test' : '← All papers'),
       el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { document.body.classList.add('pc-print'); setTimeout(() => { try { window.print(); } catch (e) { } document.body.classList.remove('pc-print'); }, 80); } }, svgI('download', 16), ms ? 'Download mark scheme (PDF)' : 'Download paper (PDF)'),
       el('small', { class: 'muted' }, 'Choose "Save as PDF" in the print window.')),
       body);
@@ -4775,7 +4787,7 @@
   const PAPERS_ON = false;   // past papers paused (10 Dec 2026): tab and #pp-/#ppm- pages hidden; code, tables and files kept
   const PP = PAPERS_ON && window.AtomicPapers ? window.AtomicPapers({ modal, toast, errText: e => errText(e), $main, render: () => render(), go }) : null;
   const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin(), school: () => School && School.view() };
-  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
+  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, utprint: viewTestPrint, tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
   const GUEST_WALL = { board: 'Sign up free to join the leaderboard', cert: 'Sign up free to earn a certificate', result: 'Sign up free to take the Unit Test', remedial: 'Sign up free to take the Unit Test', settings: 'Sign up free to get your own account' };
   let renderSeq = 0;
   // Stages 7–9 practice on normal pages: leaving a practice or experiment page with work left shows a reminder.

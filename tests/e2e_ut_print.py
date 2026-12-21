@@ -1,0 +1,35 @@
+"""Unit Test print view (owner 21 Dec: learners may print the Unit Test and do it on paper, like a worksheet).
+Maths 9 Unit 10: the intro card links to #utprint; the print view shows every question of the paper, the UNIT TEST front page,
+no answer keys, and the print stylesheet hides the site. Run: cd web && python3 -m http.server 8765, then python3 tests/e2e_ut_print.py"""
+import os, json
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1280, 'height': 900}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
+    pg.evaluate("""(async()=>{ await Backend.signUp({email:'utp@example.com',password:'password123',name:'Una Print',birthYear:2012,grade:'Year 9',stage:19,country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.enrol(19, '0'); await Core.switchStage(19); await Core.switchUnit(10); location.hash='test'; })()""")
+    pg.wait_for_selector('#startTest', timeout=15000)
+    ok(pg.locator('#utPrint').count() == 1, 'P1 the Unit Test intro has a "Download paper (PDF)" link')
+    pg.click('#utPrint'); pg.wait_for_selector('#pcPrintGo', timeout=15000); pg.wait_for_timeout(800)
+    n = pg.evaluate("Core.C.tests.A.length")
+    ok(pg.locator('.pcprint .pcq').count() == n, f'P2 every question of Paper A is on the printed paper ({pg.locator(".pcprint .pcq").count()}/{n})')
+    front = pg.inner_text('.pcprint')
+    ok('UNIT TEST' in front and 'Unit 10' in front and 'Progress Check' not in front, 'P3 front page says UNIT TEST and the unit, not Progress Check')
+    ok('distance–time graph' in front, 'P4 the new M9 U10 Aq20 wording is on the paper')
+    want = pg.evaluate("Core.C.tests.A.filter(q => q.type === 'mcq').length"); got = pg.locator('.pcprint .pcq[data-type=mcq] .cd-opts').count()
+    ok(want > 0 and got == want, f'P4b every multiple-choice question prints its options ({got}/{want})')
+    figs = pg.evaluate("Core.C.tests.A.filter(q => q.fig).length"); drawn = pg.locator('.pcprint .cd-fig svg').count()
+    ok(drawn >= figs, f'P4c every figure is drawn ({drawn}/{figs})')
+    ok(pg.locator('.pcprint .pcq[data-type=grid] table').count() == pg.evaluate("Core.C.tests.A.filter(q => q.type === 'grid').length"), 'P4d grid questions print as a table to tick')
+    leak = pg.evaluate("""JSON.stringify(Core.C.tests.A).match(/"(ok|answer|model|rubric|ans)":/)""")
+    ok(not leak, 'P5 the public paper has no answer keys')
+    pg.emulate_media(media='print'); pg.evaluate("document.body.classList.add('pc-print')"); pg.wait_for_timeout(300)
+    ok(pg.locator('.pcprintbar').is_hidden() and pg.locator('.top').first.is_hidden(), 'P6 printing hides the site bar and the print buttons')
+    os.makedirs('/tmp/align-shots', exist_ok=True); pg.pdf(path='/tmp/align-shots/ut-print.pdf', format='A4', print_background=True)
+    pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
+    pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
+    ok(not errs, f'P7 no page errors {errs[:3]}')
+    b.close()
+fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); raise SystemExit(1 if fails else 0)
