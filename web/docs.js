@@ -50,6 +50,8 @@ window.CamDocs = (function () {
 .cd-ansl{margin:2.5mm 0 0;text-align:right;font-size:11.5pt;white-space:nowrap}.cd-ansl em{font-style:normal;display:inline-block;min-width:48mm;border-bottom:.6pt dotted #222;margin-left:1.5mm}
 .cd-opts{list-style:none;margin:1mm 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:1.6mm 6mm}.cd-opts.two{grid-template-columns:1fr 1fr}
 .cd-opts li{display:flex;gap:2.2mm;align-items:baseline}.cd-opts li b{min-width:3.5mm}
+.cd-inl{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:1mm 0;font-size:11.5pt}.cd-inl>div{display:flex;align-items:baseline;gap:1.5mm;white-space:nowrap}.cd-inl em{flex:1;min-width:18mm;border-bottom:.6pt dotted #222}
+.cd-ring{display:flex;flex-wrap:wrap;gap:3mm 9mm;margin:1mm 0 2mm;font-size:11.5pt}
 .cd-box{display:inline-block;width:3.6mm;height:3.6mm;border:.7pt solid #222;flex:none;vertical-align:-.5mm}
 .cd-page table{max-width:100%}.cd-page:not(.pcprint) table{border-collapse:collapse;font-size:10.5pt;margin:1mm 0 2mm}.cd-page:not(.pcprint) td,.cd-page:not(.pcprint) th{border:.5pt solid #777;padding:1mm 2.2mm;text-align:left;vertical-align:top}
 .cd-page:not(.pcprint) th{font-weight:600;background:#F2F2F2}.cd-page table.cd-ws td{height:8mm;min-width:22mm}
@@ -182,6 +184,40 @@ window.CamDocs = (function () {
     pb.append(...answerSpace(q, mk, maths));
     qb.append(h('div', { class: 'pcpart' }, pb, h('span', { class: 'pcmk' }, `[${mk}]`)), h('p', { class: 'pctotal' }, `[Total: ${mk}]`));
     return h('section', { class: 'pcq', 'data-qid': q.id, 'data-marks': mk, 'data-type': t }, h('span', { class: 'pcqn' }, String(n)), qb);
+  }
+
+  /* ---------- End of Unit Test (paper only, school style): sections by skill, numbered questions with parts a), b)… ----------
+     P: { sections: [{ k, title, code, qs: [{ n, q, fig, table, parts: [{ l, q, a, unit, m, lines, ring, tf }] }] }] } */
+  function eouPart(p) {
+    const out = [];
+    if (p.q) out.push(...String(p.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })));
+    if (p.fig) out.push(fig(p.fig) || '');
+    if (p.table) out.push(table(p.table, 'pcmstab pcfill cd-ws'));
+    if (p.ring) out.push(h('p', { class: 'cd-small' }, p.ringAll ? 'Draw a ring around each correct one.' : 'Draw a ring around the correct answer.'), h('div', { class: 'cd-ring' }, p.ring.map(x => rich(x, 'span'))));
+    if (p.tf) out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'True'), h('th', {}, 'False')), p.tf.map(x => h('tr', {}, rich(x, 'td'), h('td', {}, h('span', { class: 'cd-box' })), h('td', {}, h('span', { class: 'cd-box' }))))));
+    if (p.lines) out.push(lines(p.lines));
+    if (p.a != null) [].concat(p.a).forEach(a => out.push(ansLine(a, p.unit || '')));
+    return out;
+  }
+  function eouQuestion(q) {
+    const qb = h('div', { class: 'pcqbody' }), solo = q.parts.length === 1 && !q.parts[0].l, mk = q.parts.reduce((t, p) => t + p.m, 0);
+    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...String(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.table ? table(q.table, 'pctable') : null));
+    // short parts (a calculation and its answer space, nothing else) sit two to a row, as on the school papers; their marks show once, for the question
+    const short = p => p.l && p.a != null && !Array.isArray(p.a) && !p.lines && !p.ring && !p.tf && !p.fig && !p.table && !p.unit && String(p.q || '').length <= 34;
+    if (q.parts.length > 1 && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(p.q), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
+    else q.parts.forEach(p => qb.append(h('div', { class: 'pcpart' }, p.l ? h('span', { class: 'pcpl' }, `(${p.l})`) : null, h('div', { class: 'pcpbody' }, ...eouPart(p)), h('span', { class: 'pcmk' }, `[${p.m}]`))));
+    qb.append(h('p', { class: 'pctotal' }, `[Total: ${mk}]`));
+    return h('section', { class: 'pcq', 'data-q': q.n, 'data-marks': mk }, h('span', { class: 'pcqn' }, String(q.n)), qb);
+  }
+  const eouMax = P => P.sections.reduce((t, s) => t + s.qs.reduce((u, q) => u + q.parts.reduce((v, p) => v + p.m, 0), 0), 0);
+  function eouSheet(P) {
+    return P.sections.map(s => [h('div', { class: 'cd-lvl', 'data-section': s.k }, h('b', {}, `${s.k}  ${s.title}`), h('span', {}, s.code || '')), ...s.qs.map(eouQuestion)]).flat();
+  }
+  // the separate answer key: one row per part, the answer and the marks (method notes for the teacher or parent)
+  function eouKey(P, K) {
+    const rows = []; P.sections.forEach(s => s.qs.forEach(q => q.parts.forEach(p => { const k = (K[q.n] || {})[p.l || ''] || {};
+      rows.push(h('tr', {}, h('td', {}, `${q.n}${p.l ? '(' + p.l + ')' : ''}`), rich(k.a || '', 'td'), h('td', {}, String(p.m)), rich(k.note || '', 'td'))); })));
+    return h('table', { class: 'pcmstab' }, h('thead', {}, h('tr', {}, h('th', {}, 'Question'), h('th', {}, 'Answer'), h('th', {}, 'Marks'), h('th', {}, 'Guidance'))), h('tbody', {}, rows));
   }
 
   /* ---------- the Check Progress front page and document foot: one builder, used by viewPcPrint (web/app.js) and the worksheet / mark scheme ---------- */
@@ -530,5 +566,5 @@ window.CamDocs = (function () {
   // KaTeX's own faces load on first use: measured before they arrive, maths lines grow after pagination and run into the footer (DOCS-PAGE-01)
   const KATEX = ['400 12px KaTeX_Main', '700 12px KaTeX_Main', 'italic 400 12px KaTeX_Main', 'italic 400 12px KaTeX_Math', 'italic 700 12px KaTeX_Math', '400 12px KaTeX_AMS', '400 12px KaTeX_Size1', '400 12px KaTeX_Size2', '400 12px KaTeX_Size3', '400 12px KaTeX_Size4'];
   const ready = () => { ensureCss(); return Promise.all([...['400', '600'].flatMap(w => [`${w} 11pt Lexend`, `${w} 11pt CamdayLexend`]), ...KATEX, '400 12px CamdaySymbols'].map(f => document.fonts.load(f, 'x2+=').catch(() => null))).then(() => document.fonts.ready); };
-  return { LIVE, enabled, ready, fitFigs, paperFront, paperFoot, CSS, ensureCss, h, md, fig, preload, question, answerSpace, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
+  return { LIVE, enabled, ready, fitFigs, paperFront, paperFoot, CSS, ensureCss, h, md, fig, preload, question, answerSpace, eouSheet, eouKey, eouMax, solution, paginate, worksheet, solutions, notes, quickRevision, unitSummary, manifest, marksOf, isPattern, LEVEL };
 })();
