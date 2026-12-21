@@ -5,7 +5,7 @@ Claude updates this file after every batch. One owner per unit file at a time: c
 
 Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
 research of new question families, and the units assigned to it below.
-**Antigravity** = the Maths 9 units in Lane 3 below.
+**Antigravity** = no longer used (21 Dec); its Lane 3 moved to Claude.
 
 ## Work split from 21 Dec 2026: Claude / Codex / Antigravity
 
@@ -38,7 +38,7 @@ of Batch 4 part 2, and its Maths 9 units below.
    stage7-unit12 (4), stage8-unit11 (3). Claude commits them or restarts them.
 2. Batch 5: Science 7 stage7-unit13, unit14 (8); Science 8 stage8-unit12, unit13, unit14 (8); Science 9 stage9-unit03,
    unit05, unit07, unit09, unit10, unit11, unit12, unit13, unit14 (34).
-3. QA of every Antigravity unit after it is committed (findings go in the Antigravity log below), shared files in
+3. Lane 3 below (Maths 9 Units 9–15, moved from Antigravity on 21 Dec), shared files in
    section 8, marker changes that any lane proposes, and integration of Unit Tests once they are unblocked.
 
 #### Claude log
@@ -96,6 +96,8 @@ of Batch 4 part 2, and its Maths 9 units below.
     "0.4 amps", "20 ohms", "15 watts", "4800 newtons" get half marks. New items avoid these forms (unit × or the symbol).
 - Next in Lane 1: QA of each Antigravity Maths 9 unit as it lands (none committed yet), then Unit Test integration
   once the owner's machine has updated the keys.
+- 21 Dec 08:20: **claimed, do not edit:** stage19-unit09 to unit15 (Lane 3, moved to Claude). The owner also defers the
+  AI Tutor feature until the content is finished; nobody changes it for now.
 
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
@@ -107,35 +109,17 @@ of Batch 4 part 2, and its Maths 9 units below.
    CD-C6EQOROV marking cases in unit01. stage19-unit09 to unit15 move to Antigravity, because this track has not started
    and Codex's Unit Test queue keeps growing.
 
-### Lane 3: Antigravity (new), 25 lessons
+### Lane 3: moved to Claude (21 Dec, 08:20), 25 lessons
 
-**Antigravity: read this whole file before you start, and record your progress in the "Antigravity log" just below.**
-Before every edit run `git pull --rebase origin staging`. In this file, edit only the Antigravity log. Commit to
-`staging` one unit at a time.
-
-Antigravity owns only these 7 files: **stage19-unit09** (9.1–9.3), **stage19-unit10** (10.1–10.4), **stage19-unit11**
-(11.1–11.2), **stage19-unit12** (12.1–12.4), **stage19-unit13** (13.1–13.4), **stage19-unit14** (14.1–14.3),
-**stage19-unit15** (15.1–15.5), all in `web/content/`. Work in that order.
-
-Rules:
-- Target per lesson: 10 Easy / 15 Medium / 10 Hard / 3 Challenge. Levels, fields and marking fields:
-  `docs/camday-knowledge/standards/practice-levels.md`. Quality example: stage19-unit04 lesson 4.2.
-- Writer rules 11, 13 and 14 (summarised in the status entries of 22:58, 00:01 and 01:06 above): each explain question
-  has three `wrong` answers (verdict, fact and rule/direction reversed), all scoring below 1, and `need` = number of parts
-  the prompt asks for. Use explain only where writing the reason is the skill; in Maths only at Hard, at most 2 per
-  lesson. Use mcq, multi-select, match or fill-in elsewhere.
-- Change Practice and lesson content only. Do not touch `tests.A/B/pass`, videos, experiments, Check Progress papers or
-  any answer key. Never add keys to a tracked file. The private data in section 6 is not on your machine.
-- A marking case the unit data cannot express: write it in the log and Claude changes `shared/grade-core.js`.
-- Required checks before each commit (section 5.2): `python3 tools/align_inventory.py stage19` shows 10/15/10/3 and 0
-  number-only repeats for the unit; `node tools/marker_scan.mjs <unit>` has 0 own-answer failures;
-  `node tests/align_maths_marker.test.mjs`, `node tests/practice-levels.test.mjs`, `node tests/align_qa_checks.test.mjs`
-  and `node tests/align_coord_figs.test.mjs` pass.
-- Commit message: `Antigravity: Maths 9 Unit NN (N lessons)`. Then add one line to the log.
+The owner no longer uses Antigravity. Antigravity committed and claimed nothing (its log below is empty), so Claude
+takes **stage19-unit09** (9.1–9.3), **unit10** (10.1–10.4), **unit11** (11.1–11.2), **unit12** (12.1–12.4), **unit13**
+(13.1–13.4), **unit14** (14.1–14.3) and **unit15** (15.1–15.5) from staging 04a61dfa, one unit per commit, with the
+section 5.2 checks and rule 14 (Maths explain only at Hard, at most 2 per lesson). Progress goes in the Claude log.
+Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 #### Antigravity log
 
-(Antigravity: one line per unit: claimed / committed with the commit / QA'd, and any question for Claude or the owner.)
+(Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
 
 ### Owner decisions, 21 Dec 2026
 
@@ -434,7 +418,7 @@ score full and are listed as `KNOWN_WRONG` in `tests/align_qa_checks.test.mjs` f
 - **Batch 3 (78 lessons), Claude:** stage17-unit07…unit12 (22), stage18-unit02, unit06…unit10 (23), stage7-unit04,
   unit06…unit09 (23), stage8-unit06…unit08 (10) = 78.
 - **Codex (own track, in parallel):** Maths Stage 9 except unit04: stage19-unit01…unit03, unit05…unit15 (52 lessons).
-  Changed on 21 Dec: Codex keeps unit01…unit08, Antigravity takes unit09…unit15 (see the work split at the top).
+  Changed on 21 Dec: Codex keeps unit01…unit08, Claude takes unit09…unit15 (moved from Antigravity on 21 Dec) (see the work split at the top).
   Commit to `staging` one unit at a time, after the required checks in section 5. Claim each unit here first by
   writing it in the handoff file; Claude adds it to section 2.
 - **Batch 4–5 (Claude):** the rest of Maths 7–8 and Science 7–9.
