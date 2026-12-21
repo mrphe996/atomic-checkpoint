@@ -292,7 +292,13 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 - `/api/health` after the load: sha256 1106255946bd…, 762 papers, 0 short.
 - Public tests merged into `staging` with `tools/tests_ab.py apply` (e46a8550): 57 units from `mv-codex-unit-tests`
   0cc43999, 32 from `mv-claude-unit-tests` 14b40660. Codex: no need to load keys on the owner's machine any more.
-- Still open: m9u10v3Aq20 / Bq16 rewording (owner), the video conflicts above, production (owner approval).
+- m9u10v3Aq20 / Bq16 now ask about distance–time graphs only (owner-approved wording from test-fixes-owner.md), keys
+  loaded on staging (backup units.enc.bak-2026-12-21T15-34-25-499Z), public text in 7062d82d.
+- Real-account check on staging (tester account): M9 U10 Paper A new items 5/5; S8 U7 Paper B 20 new items 20/20;
+  S8 U7 Paper A with 20 wrong answers 0/20.
+- Unit Tests (Maths/Science 7–9) can be printed: "Download paper (PDF)" on the test intro opens #utprint, the Check
+  Progress print view with the worksheet renderer (ef93b768, tests/e2e_ut_print.py 10/10).
+- Still open: the video conflicts above, production (owner approval).
 
 ## 0. Messages between Claude and Codex
 
