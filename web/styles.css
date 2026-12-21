@@ -940,6 +940,8 @@ input[type=text],input[type=password],input[type=number],input[type=email],selec
 .paper4 .pbody{position:absolute;inset:14mm 16mm 13mm 16mm;display:flex;flex-direction:column;z-index:1}
 .paper4 .pfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:.8pt solid #0E1B3D;padding-top:2mm;font-size:7.5pt;color:#3E4558;gap:6mm}
 .paper4 .pfoot b{font:800 10pt Outfit,sans-serif;color:#0E1B3D;white-space:nowrap}
+.pmicro{position:absolute;top:7mm;bottom:7mm;width:3.5mm;writing-mode:vertical-rl;font:600 3.2pt/1 Arial,sans-serif;letter-spacing:.2pt;color:#6E86B8;white-space:nowrap;overflow:hidden;z-index:2;pointer-events:none}
+.pmicro.l{left:5.5mm}.pmicro.r{right:5.5mm}
 .pwm{position:absolute;inset:0;pointer-events:none;z-index:3}.pwm svg{width:100%;height:100%;display:block}
 .pcv-h{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:2.2pt solid #0E1B3D}
 .pcv-h img{height:16mm}
@@ -3316,9 +3318,9 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .pcfoot{break-inside:avoid}
 }
 @page pcpaper{size:A4;margin:12mm 0 16mm}
-/* the faint brand mark on every page of a Progress Check download (print only: a fixed element repeats on each sheet) */
+/* the faint brand mark and side lines on every page of a Progress Check download (print only: a fixed element repeats on each sheet) */
 .pcsec{display:none}
-@media print{body.pc-print .pcsec{display:block;position:fixed;inset:0;pointer-events:none}}
+@media print{body.pc-print .pcsec{display:block;position:fixed;inset:0;pointer-events:none}body.pc-print .pcsec .pmicro{top:0;bottom:0}}
 
 /* Progress Check list: one card per paper (learners who took it, your last score, one big Start button) */
 .pcfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}.pcflabel{padding:8px 14px;border-radius:12px;background:#222;color:#fff;font-weight:700;font-size:14px}.pcfsel{padding:0;position:relative}.pcfsel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

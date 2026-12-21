@@ -1,4 +1,4 @@
-/* Camday paper security: a faint brand mark, guilloche seal, copy codes.
+/* Camday paper security: a faint brand mark, side microprint lines, guilloche seal, copy codes.
    Used by the print-only worksheet view (and later by printed papers). */
 window.Paper = (function () {
   'use strict';
@@ -14,6 +14,8 @@ window.Paper = (function () {
     return `<div class="pwm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">
       <text x="105" y="160" text-anchor="middle" transform="rotate(-38 105 150)" font-family="Outfit,Arial" font-weight="800" font-size="15" fill="#0E1B3D" fill-opacity=".05" letter-spacing="2">CAMDAY</text></svg></div>`;
   }
+  // the two side lines (owner, 21 Dec: keep them): microprint down the left and right edge, the same on worksheets and Progress Check papers
+  function edges(c) { const t = esc(`CAMDAY·${c}·VERIFIED·`.repeat(60)); return `<div class="pmicro l" aria-hidden="true">${t}</div><div class="pmicro r" aria-hidden="true">${t}</div>`; }
   function seal(c) {
     const h = fnv(c), cols = ['#0149AF', '#0E1B3D', '#B9842B', '#0149AF']; let paths = '';
     for (let k = 0; k < 4; k++) {
@@ -35,5 +37,5 @@ window.Paper = (function () {
       const k = (e.key || '').toLowerCase(); if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p')) { e.preventDefault(); if (k === 'p') onPrint(); } };
     document.addEventListener('keydown', key);
   }
-  return { code, stamp, watermark, seal, copyInfo, guard, esc };
+  return { code, stamp, watermark, edges, seal, copyInfo, guard, esc };
 })();
