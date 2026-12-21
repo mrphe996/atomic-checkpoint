@@ -146,3 +146,7 @@ test('"as a fraction or a decimal" takes either', () => {
   const q = { type: 'num', prompt: 'Give the probability as a fraction or a decimal.', answer: 0.25, unit: '×' };
   for (const a of ['1/4', '0.25']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
 });
+test('a malformed multi answer scores 0 instead of throwing', () => {
+  const q = { type: 'multi', prompt: 'Pick two.', options: [{ t: 'a', ok: true }, { t: 'b', ok: true }, { t: 'c' }] };
+  assert.equal(G.grade(q, { v: '1/4' }).ok, false);
+});

@@ -163,7 +163,8 @@
         const o = q.options[r]; out.ok = !!(o && o.ok); out.frac = out.ok ? 1 : 0; if (o && o.fb) out.fb.push(o.fb); break;
       }
       case 'multi': {
-        const sel = new Set(r), nOk = q.options.filter(o => o.ok).length; let good = 0, bad = 0;
+        const sel = new Set(Array.isArray(r) ? r : []),   // a malformed answer scores 0, never throws
+        nOk = q.options.filter(o => o.ok).length; let good = 0, bad = 0;
         q.options.forEach((o, i) => { if (sel.has(i)) { if (o.ok) good++; else { bad++; if (o.fb) out.fb.push('✗ “' + o.t + '” – ' + o.fb); } } });
         out.ok = good === nOk && bad === 0; out.frac = Math.max(0, (good - bad) / nOk);
         if (!out.ok && good < nOk) out.fb.push(`You have chosen ${good} of the ${nOk} correct statements. Re-read each one: is it true in EVERY case?`);
