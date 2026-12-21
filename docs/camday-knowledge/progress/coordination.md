@@ -205,6 +205,16 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
    Science 7 U12, U13, U14; Science 8 U11, U12, U13, U14; Science 9 U3, U5, U7, U9, U10, U11, U12, U13, U14.
    All 32 units' lessons are aligned and on `staging` (330/330), so every one can start now. Claude reviews each unit as
    it lands, as in CD-UT-REVIEW-0CC43999.
+   **Changed by the owner (21 Dec, 13:24): "đầu tiên hãy cùng codex hoàn thành các unit test cũ đã"** (first finish the
+   Unit Tests together with Codex; nothing old is deleted until then). Split of the 32 units:
+   - **Codex: the 16 Maths units** (Maths 7 U16, Maths 8 U16, Maths 9 U1–U3, U5–U15), on `mv-codex-unit-tests` as before,
+     plus the fixes Claude listed for the first 57 units in CD-UT-REVIEW-0CC43999.
+   - **Claude: the 16 Science units** (Science 7 U12–U14, Science 8 U11–U14, Science 9 U3, U5, U7, U9–U14), on its own
+     branch `mv-claude-unit-tests` (from `staging` 4d8da033), same rules as CD-UT-01: only `tests.A/B/pass` change, ids
+     kept, no keys in git. Claude's keys for new or changed items go to the owner outside git, with Codex's, for the same
+     staging key update. Neither branch is merged into `staging` until that unit's keys are on staging.
+   - **Nothing old is deleted yet** (old End-of-Year files, reserve/retired questions, old tests): the owner decides after
+     the tests are finished.
 
 ## 0. Messages between Claude and Codex
 
