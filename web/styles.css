@@ -940,12 +940,7 @@ input[type=text],input[type=password],input[type=number],input[type=email],selec
 .paper4 .pbody{position:absolute;inset:14mm 16mm 13mm 16mm;display:flex;flex-direction:column;z-index:1}
 .paper4 .pfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:.8pt solid #0E1B3D;padding-top:2mm;font-size:7.5pt;color:#3E4558;gap:6mm}
 .paper4 .pfoot b{font:800 10pt Outfit,sans-serif;color:#0E1B3D;white-space:nowrap}
-.pmicro{position:absolute;left:7mm;right:7mm;font:600 3.2pt/1 Arial,sans-serif;letter-spacing:.2pt;color:#6E86B8;white-space:nowrap;overflow:hidden;z-index:2;pointer-events:none}
-.pmicro.t{top:6mm}.pmicro.b{bottom:6mm}
-.pmicro.l,.pmicro.r{top:7mm;bottom:7mm;left:auto;right:auto;width:3.5mm;writing-mode:vertical-rl}
-.pmicro.l{left:5.5mm}.pmicro.r{right:5.5mm}
 .pwm{position:absolute;inset:0;pointer-events:none;z-index:3}.pwm svg{width:100%;height:100%;display:block}
-.pwaves{width:100%;height:5mm;display:block;margin-top:1.5mm}
 .pcv-h{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:2.2pt solid #0E1B3D}
 .pcv-h img{height:16mm}
 .pcv-h .nm{font:800 24pt/1 Outfit,sans-serif;color:#0E1B3D;letter-spacing:.5pt}
@@ -3306,7 +3301,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media print{body.pc-print .pcprint.ms .pcfront{break-after:auto}}
 
 /* Progress Check downloads: header, verification panel and document footer */
-.pcprint{position:relative;background-repeat:repeat;background-size:360px 220px}
+.pcprint{position:relative}
 .pcfhead{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #000;padding:0 0 10px;margin:0 0 14px}
 .pcflogo{flex:none;line-height:0}.pcflogo img{display:block;height:38px;width:auto}
 .pcfhr{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.pcfhr b{font:700 13px Arial,sans-serif;letter-spacing:.08em}.pcfhr span{font:700 12px "Courier New",monospace;letter-spacing:.06em;color:#0149AF}
@@ -3315,22 +3310,15 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcfverify b{font:800 18px "Courier New",monospace;letter-spacing:.1em;color:#0E1B3D}
 .pcfoot{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;border-top:1.5px solid #000;margin-top:24px;padding-top:8px;font:11px/1.45 Arial,sans-serif;color:#333}
 .pcfoot>div{display:flex;flex-direction:column}.pcfoot b{font-size:11px;color:#000}.pcficon{width:18px;height:18px;display:block;margin-top:1px}
-.pcfmicro{grid-column:1/-1;font:600 4.5px/1 Arial,sans-serif;letter-spacing:.3px;color:#6E86B8;white-space:nowrap;overflow:hidden}
 @media print{
-  body.pc-print{page:pcpaper}body.pc-print .pcprint{background-size:95mm 58mm}
+  body.pc-print{page:pcpaper}
   body.pc-print .pcprint{padding:0 14mm}
   body.pc-print .pcfoot{break-inside:avoid}
 }
 @page pcpaper{size:A4;margin:12mm 0 16mm}
-/* anti-copy on every page of a Progress Check download (print only: fixed elements repeat on each sheet) */
+/* the faint brand mark on every page of a Progress Check download (print only: a fixed element repeats on each sheet) */
 .pcsec{display:none}
-@media print{
-  body.pc-print .pcsec{display:block}
-  body.pc-print .pcsm{position:fixed;top:0;bottom:0;width:3mm;font:600 3.6pt/1 Arial,sans-serif;letter-spacing:.2pt;color:#6E86B8;white-space:nowrap;overflow:hidden;writing-mode:vertical-rl}
-  body.pc-print .pcsm.l{left:5mm}body.pc-print .pcsm.r{right:5mm}
-  body.pc-print .pcsseal{position:fixed;right:1.5mm;top:6mm;z-index:5;width:11mm;height:11mm}body.pc-print .pcsseal svg{width:11mm;height:11mm;display:block}
-  body.pc-print .pcscode{position:fixed;right:1.8mm;top:30mm;z-index:5;writing-mode:vertical-rl;font:700 6.5pt "Courier New",monospace;color:#0149AF;white-space:nowrap;letter-spacing:.5pt}
-}
+@media print{body.pc-print .pcsec{display:block;position:fixed;inset:0;pointer-events:none}}
 
 /* Progress Check list: one card per paper (learners who took it, your last score, one big Start button) */
 .pcfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}.pcflabel{padding:8px 14px;border-radius:12px;background:#222;color:#fff;font-weight:700;font-size:14px}.pcfsel{padding:0;position:relative}.pcfsel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

@@ -1909,16 +1909,16 @@
     }
     return box;
   }
-  // print-only worksheet (Design v4 paper): personal watermark on every page, microprint frame, copy code — no PDF download
+  // print-only worksheet (Design v4 paper): a faint brand mark and the copy code on every page — no PDF download
   function wsLearner() { return { name: st.name || st.alias || 'Learner', lid: 'L-' + String(st.id || 'guest').replace(/-/g, '').slice(0, 7).toUpperCase() }; }
-  // Science and Maths 7–9: the shared document renderer (web/docs.js, the same pages as tools/build_docs.py's PDFs) with this copy's watermark,
-  // microprint and copy code on every page. Off until the owner approves the pilot (CamDocs.LIVE); ?docs=2 previews it.
+  // Science and Maths 7–9: the shared document renderer (web/docs.js, the same pages as tools/build_docs.py's PDFs) with a faint brand mark
+  // and this copy's code on every page. Off until the owner approves the pilot (CamDocs.LIVE); ?docs=2 previews it.
   const newDocs = () => window.CamDocs && CamDocs.enabled() && PracticeLevels.applies(Core.STAGE);
   function docsCtx(s, lvl, mount, info, doc, what) {
     return { sec: s, items: wsQs(s, lvl), level: lvl, mount, maths: Core.IS_MATHS, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE > 10 ? Core.STAGE - 10 : Core.STAGE,
       unit: { n: Core.UNO, title: C.unit.title }, code: info.code, copy: `${what === 'Copy #' + info.serial ? 'Printed for' : 'Opened by'} ${info.name} (${info.lid}) · ${info.when} · Copy #${info.serial}`,
       note: `${doc} · ${what} · ${info.code} · ${what === 'Copy #' + info.serial ? 'Printed for' : 'Opened by'} ${info.name} (${info.lid}) on ${info.when}. Not for sharing or resale.`,
-      decorate: pg => { pg.classList.add('a4', 'paper4'); pg.insertAdjacentHTML('afterbegin', Paper.frame() + Paper.watermark(info)); } };
+      decorate: pg => { pg.classList.add('a4', 'paper4'); pg.insertAdjacentHTML('afterbegin', Paper.watermark()); } };
   }
   function worksheetPages(s, info, mount, lvl) {
     const items = wsQs(s, lvl), qs = items.map(x => x.q), tot = qs.reduce((a, q) => a + qMarks(q), 0), doc = `S${Core.STAGE}-U${String(Core.UNO).padStart(2, '0')}-W${s.id.replace('.', '')}${lvl || ''}`;
@@ -1926,14 +1926,13 @@
     const mins = Math.max(15, Math.ceil(qs.length * 2.5 / 5) * 5);
     const out = el('div', { class: 'ws', id: 'wsPages' }); let pno = 0; const pages = [];
     const foot = last => el('div', { class: 'pfoot' }, el('div', {}, `© Camday ${info.date.getFullYear()} · ${doc} · Copy #${info.serial} · ${info.code}`, el('br'), `Printed for ${info.name} (${info.lid}) on ${info.when}. Not for sharing or resale.`), el('b', {}, last ? 'End of worksheet' : '[Turn over'));
-    const page = (...kids) => { pno++; const pg = el('div', { class: 'a4 paper4', html: Paper.frame() + Paper.watermark(info) }); pg.append(el('div', { class: 'pbody' }, ...kids)); pages.push(pg); return pg; };
+    const page = (...kids) => { pno++; const pg = el('div', { class: 'a4 paper4', html: Paper.watermark() }); pg.append(el('div', { class: 'pbody' }, ...kids)); pages.push(pg); return pg; };
     const runHead = () => el('div', { class: 'prun' }, el('span', {}, el('b', {}, 'Cambridge'), ` ${Core.stageLabel()} · Unit ${Core.UNO} · ${s.id} ${s.title}`), el('b', {}, String(pno + 1)));
     const boxes = (txt, n) => el('span', { class: 'pboxes' }, ...Array.from({ length: n }, (_, i) => el('i', {}, txt[i] || '')));
     const d = info.date, dd = String(d.getDate()).padStart(2, '0') + String(d.getMonth() + 1).padStart(2, '0') + d.getFullYear();
     // cover
     const cover = page(
       el('div', { class: 'pcv-h' }, el('img', { src: 'camday_logo.png', alt: '' }), el('div', {}, el('div', { class: 'nm' }, 'CAMDAY'), el('div', { class: 'tg' }, el('b', {}, 'Cambridge'), ` ${Core.levelName(Core.STAGE)} ${Core.subjectOf(Core.STAGE)}` + (Core.IS_PRIMARY ? '' : ' · Checkpoint preparation')))),
-      el('div', { html: Paper.waves() }),
       el('div', { class: 'pcv-meta' }, 'Written by the Camday teaching team · Videos, practice and Unit Tests online at Camday'),
       el('div', { class: 'pcv-ttl' }, el('span', {}, 'PRACTICE WORKSHEET' + (lvl ? ' · ' + PracticeLevels.NAME[lvl].toUpperCase() : '')), el('span', {}, `SCORE: ______ / ${tot}`)),
       el('table', { class: 'pgrid' }, el('tbody', {}, el('tr', {}, el('td', { class: 'k' }, 'LEARNER NAME'), el('td', { colspan: '3', class: 'pre' }, info.name)),
@@ -1964,7 +1963,7 @@
     if (newDocs()) { const d = CamDocs.solutions(Object.assign(docsCtx(s, lvl, mount, info, doc, what), { full })); d.id = 'wsAns'; d.classList.add('ws'); return d; }
     const out = el('div', { class: 'ws', id: 'wsAns' }); mount.append(out);
     const foot = last => el('div', { class: 'pfoot' }, el('div', {}, `© Camday ${info.date.getFullYear()} · ${doc} · ${what} · ${info.code}`, el('br'), `Opened by ${info.name} (${info.lid}) on ${info.when}. For self-marking only.`), el('b', {}, last ? 'End of answers' : '[Turn over'));
-    const page = () => { const pg = el('div', { class: 'a4 paper4', html: Paper.frame() + Paper.watermark(info) }); const pb = el('div', { class: 'pbody' }, el('div', { class: 'prun' }, el('span', {}, el('b', {}, what), ` · Cambridge ${Core.stageLabel()} · Unit ${Core.UNO} · ${s.id} ${s.title}`), el('b', {}, full ? 'Worked solutions' : 'Answer key'))); pg.append(pb); out.append(pg); return pb; };
+    const page = () => { const pg = el('div', { class: 'a4 paper4', html: Paper.watermark() }); const pb = el('div', { class: 'pbody' }, el('div', { class: 'prun' }, el('span', {}, el('b', {}, what), ` · Cambridge ${Core.stageLabel()} · Unit ${Core.UNO} · ${s.id} ${s.title}`), el('b', {}, full ? 'Worked solutions' : 'Answer key'))); pg.append(pb); out.append(pg); return pb; };
     let pb = page(); let ft = foot(false); pb.append(ft); let list = el('ol', { class: 'ans' }); pb.insertBefore(list, ft);
     qs.forEach((q, i) => {
       const mk = qMarks(q), alt = (q.accept || []).filter(a => !/^\/[\s\S]*\/[a-z]*$/.test(String(a))), errs = (q.errs || []).filter(e => e.fb);
@@ -3452,7 +3451,7 @@
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
       el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: '#pc' }, 'All papers')))); return; }
-    // anti-copy (same tools as the worksheets): a personal code, copy number and time on every page, a seal, a watermark and microprint
+    // anti-copy (same as the worksheets): the verification box on the front page, the code and copy line in every page footer, a faint brand mark
     const L = wsLearner(), ck = `atomic.pcdl.${st.id}.${id}${ms ? '.ms' : ''}`; let serial = 1; try { serial = Number(localStorage.getItem(ck) || 0) + 1; localStorage.setItem(ck, String(serial)); } catch (e) { }
     const info = Paper.copyInfo(`PC-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
     const copy = `Issued to ${info.name} (${info.lid}) · ${info.when} · Copy #${info.serial}`;
@@ -3479,17 +3478,13 @@
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
         : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'Show your working for any calculation.', 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
     const foot = CamDocs.paperFoot({ line: `Camday Progress Check · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
-    const wm = `${info.name} · ${info.code} · ${info.when}`.replace(/[&<>"]/g, ''), tile = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-30 180 110)' font-family='Arial' font-weight='700' fill='%230149AF' fill-opacity='.07'><text x='10' y='90' font-size='13'>${encodeURIComponent(wm)}</text><text x='60' y='170' font-size='22' letter-spacing='4'>CAMDAY</text></g></svg>`;
-    // on every printed page (fixed elements repeat on each sheet): microprint down both edges, a small seal and the code in the margin
-    const mp = `CAMDAY·${info.code}·${info.lid}·VERIFIED·`.repeat(40);
-    const guard = el('div', { class: 'pcsec', 'aria-hidden': 'true' }, el('div', { class: 'pcsm l' }, mp), el('div', { class: 'pcsm r' }, mp),
-      el('div', { class: 'pcsseal', html: Paper.seal(info.code) }), el('div', { class: 'pcscode' }, `${info.code} · ${info.name} · Copy #${info.serial}`));
-    document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(guard);   // straight under <body>: fixed only repeats on every sheet outside the app's containers
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : ''), style: `background-image:url("data:image/svg+xml;utf8,${tile}")` }, front, body, foot);
+    // the faint brand mark on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
+    document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() }));
+    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') }, front, body, foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
-    pageCss.textContent = `@page pcpaper{@top-center{content:${q(mp.slice(0, 900))};font:600 3.6pt Arial,sans-serif;color:#6E86B8;width:182mm;white-space:nowrap;overflow:hidden}@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
+    pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`Camday Progress Check · ${tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
     document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
     m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: '#pc-' + pcKey(P) }, '← All papers'),

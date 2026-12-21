@@ -192,15 +192,13 @@ window.CamDocs = (function () {
       o.names ? h('div', { class: 'pcfname' }, ['Name', 'Class', 'Date'].map(x => h('p', {}, h('b', {}, x), h('i')))) : null,
       h('div', { class: 'pcfbox' }, o.box.map(([t, li]) => [h('b', {}, t), h('ul', {}, li.map(x => h('li', {}, x)))])),
       h('div', { class: 'pcfverify' }, h('span', { html: window.Paper ? Paper.seal(o.code) : '' }), h('div', {}, h('small', {}, 'Verification code'), h('b', {}, o.code), h('small', {}, o.copy),
-        h('small', {}, o.notice || 'This copy is tied to the learner, the paper and the time it was downloaded. Copying, selling or sharing it is not allowed.'))),
-      h('div', { html: window.Paper ? Paper.waves() : '' }));
+        h('small', {}, o.notice || 'This copy is tied to the learner, the paper and the time it was downloaded. Copying, selling or sharing it is not allowed.'))));
   }
   // o: { line, codeLine, code, icon }
   function paperFoot(o) {
     return h('div', { class: 'pcfoot' }, h('img', { src: o.icon || 'camday_icon.svg', alt: '', class: 'pcficon', width: 18, height: 18 }),
       h('div', {}, h('b', {}, o.line), h('span', {}, o.codeLine),
-        h('span', {}, `© ${new Date().getFullYear()} Atomic Education Training and Technology Company Limited · camday.academy · For personal practice only. All questions are Camday originals.`)),
-      h('div', { class: 'pcfmicro', 'aria-hidden': 'true' }, `CAMDAY·${o.code}·VERIFIED·`.repeat(30)));
+        h('span', {}, `© ${new Date().getFullYear()} Atomic Education Training and Technology Company Limited · camday.academy · For personal practice only. All questions are Camday originals.`)));
   }
 
   // brief 10.3: picture labels print at 9 pt or more. Grow the picture up to a cap (beside answer lines 70 mm, in a question 100 mm, in notes 120 mm),
@@ -517,8 +515,8 @@ window.CamDocs = (function () {
     const box = f => { const pg = f.closest('.cd-page'), r = f.getBoundingClientRect(), p = pg.getBoundingClientRect(); return { page: pages.indexOf(pg) + 1, x0: (r.left - p.left) * pt, top: (r.top - p.top) * pt, x1: (r.right - p.left) * pt, bottom: (r.bottom - p.top) * pt }; };
     const figs = [...doc.querySelectorAll('.cd-fig')].map(f => ({ fig: f.dataset.fig, ok: !f.dataset.missing && !!f.querySelector('svg *, img'), empty: !!f.querySelector('.vfig[data-f]'), fit: +f.dataset.fit || 1, box: box(f) }));
     const grids = [...doc.querySelectorAll('.cd-graph')].map(box);
-    // security print: the seal and microprint have no size rule; the code, copy line and document foot of the front page and foot are held to 8 pt (like the page footer)
-    const security = [...doc.querySelectorAll('.pseal, .pcfmicro, .pwaves')].map(box), small = [...doc.querySelectorAll('.pcfhr, .pcfverify, .pcfoot')].map(box);
+    // security print: the seal has no size rule; the code, copy line and document foot of the front page and foot are held to 8 pt (like the page footer)
+    const security = [...doc.querySelectorAll('.pseal')].map(box), small = [...doc.querySelectorAll('.pcfhr, .pcfverify, .pcfoot')].map(box);
     // maths that wrapped inside one KaTeX run (glyphs scattered over several lines): taller than the strut KaTeX gives it (DOCS-MATH-01)
     // scrambled = full-size glyphs of one KaTeX run on different lines (scripts and fractions use smaller boxes, so they do not count)
     const wrapped = b => { const rs = [], w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), r = document.createRange(); let n;
