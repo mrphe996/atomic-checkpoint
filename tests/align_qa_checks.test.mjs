@@ -173,6 +173,7 @@ NUMCOPY.add('stage9-unit14.json'); WRONG3['stage9-unit14'] = ["14.1", "14.2", "1
 NUMCOPY.add('stage19-unit09.json'); WRONG3['stage19-unit09'] = ["9.1", "9.2", "9.3"];   // Claude lane (21 Dec): hits read, a lesson is added when its rewrite is done
 NUMCOPY.add('stage19-unit10.json'); WRONG3['stage19-unit10'] = ["10.1", "10.2", "10.3", "10.4"];   // Claude lane (21 Dec): hits read, a lesson is added when its rewrite is done
 NUMCOPY.add('stage19-unit11.json'); WRONG3['stage19-unit11'] = ["11.1", "11.2"];   // Claude lane (21 Dec): hits read, a lesson is added when its rewrite is done
+NUMCOPY.add('stage19-unit12.json'); WRONG3['stage19-unit12'] = ["12.1", "12.2", "12.3", "12.4"];   // Claude lane (21 Dec): hits read, a lesson is added when its rewrite is done
 // QA-B4-NUMCOPY-SMALL: numbers below 10 count too (S7 10.3 Core r6 '5 kg bag, 9.8 N per kg' = unit test B q25); only 0, 1, 10 and 100 are too common to count
 const bigNums = s => [...new Set(String(s || '').match(/\d+(?:\.\d+)?/g) || [])].filter(x => !['0', '1', '10', '100'].includes(x)).sort().join(' ');
 const numCopy = (q, tests) => { const k = bigNums(q.prompt); return k.includes(' ') ? (tests.find(t => bigNums(t.prompt + ' ' + (t.ctx || '')) === k) || {}).id : undefined; };
