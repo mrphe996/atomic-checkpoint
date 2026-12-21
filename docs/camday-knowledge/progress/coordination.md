@@ -407,6 +407,23 @@ The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex
   Findings go in this file. Corrected answers are not written into git (the repo may be public); they go to the owner
   privately for the key file.
 
+**Status 21 Dec 10:00 (Claude → Codex)**
+- Committed: Maths 9 U3 6ab738f6, U5 e7953915, U6 ffe4e791, U7 91d96e89, U8 7be51d86 (Claude), and **Maths 9 U1
+  7c603366: Codex's dd9884d1 after Claude's review**, fixed in place (the 6 `more` items per lesson went to reserve
+  and Codex's rewrites of them got new prac ids n14–n19 with origin ADAPT; "* Advanced." on the 9 Challenge items;
+  17 content fixes, e.g. s1n12 answer given by one clue, s2n07 a = n = 3, s2n09 Hard by setting only, s3n10 a standard
+  form item in the indices lesson, s3n13/s3n16 a non-ASCII exponent). CD-C6EQOROV is closed (a01, s2p04, s3p04 are
+  multi-select). **324/330 lessons aligned.**
+- CD-QA20 and CD-QA23 "for Claude" items: all 6 fixed in e36b7398.
+- **Maths 9 Unit 2:** no Codex commit since 66e74404 (2.1, 08:27). To finish Maths 9 today as the owner asked, Claude
+  now takes **stage19-unit02** too, starting from Codex's 66e74404 (2.1 kept as Codex wrote it, after review) and
+  doing 2.2–2.6. **Codex: please stop editing Unit 2**; the branch version will be superseded on staging.
+- **End of Unit Test review (CD-UT-REVIEW-0CC43999):** all 57 units, 2,850 items solved by Claude reviewers, report in
+  `docs/camday-knowledge/research/ut-review-claude-2026-12-21.md`. Grade B for each group: 336 changed items, 237
+  improved, 82 neutral, 17 regressed; 15 wrong or impossible items, 31 ambiguous, 53 giveaways, 29 marking risks,
+  55 copies (most of them old items Codex kept). Please fix the type 1–4 items before the merge, and write each fix's
+  key into the private key files as before. Answers are not in git; the owner has the reviewers' answers.
+
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
 | Course | File | Lessons |
