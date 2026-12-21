@@ -430,7 +430,7 @@ footer.foot .tag2 b{color:var(--t-222222,#222222);letter-spacing:.06em}
 @media print{
   @page{size:A4;margin:0}
   body{background:var(--b-FFFFFF,#FFFFFF)}
-  .top,.toc,.where,.noprint,.btnrow,.subbar,footer.foot,.hero,.demobar{display:none!important}
+  .top,.toc,.where,.noprint,.btnrow,.subbar,footer.foot,.hero,.demobar,.tddock,.calc,.pcdock,.pcdrawer,.cmdrawer,.loadover{display:none!important}
   .wrap{padding:0;max-width:none}.layout{display:block}
   .ws{gap:0;display:block}.a4{box-shadow:none;margin:0;width:210mm;height:294mm;min-height:0;overflow:hidden;break-after:page}.a4:last-child{break-after:auto}
   body.print-cert .content>*:not(.certwrap){display:none}
@@ -3295,7 +3295,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcmstab{width:100%;border-collapse:collapse;font:14px/1.4 Arial,sans-serif}.pcmstab th,.pcmstab td{border:1px solid var(--l-000000,#000000);padding:6px 8px;vertical-align:top;text-align:left}.pcmstab th{background:var(--b-F4F4F4,#F4F4F4)}
 .pcmstab td:nth-child(1),.pcmstab td:nth-child(3){white-space:nowrap;font-weight:700;text-align:center}
 @media print{
-  body.pc-print .top,body.pc-print footer,body.pc-print .pcprintbar,body.pc-print #tutorDock,body.pc-print .crumb2,body.pc-print .demobar,body.pc-print .stagebar{display:none!important}
+  body.pc-print .top,body.pc-print footer,body.pc-print .pcprintbar,body.pc-print .crumb2,body.pc-print .demobar,body.pc-print .stagebar{display:none!important}
   body.pc-print .pcprint{border:0;padding:12mm 14mm;max-width:none}
   body.pc-print .pcfront{break-after:page}body.pc-print .pcq,body.pc-print .pcmstab tr{break-inside:avoid}
   body.pc-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
