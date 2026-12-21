@@ -188,6 +188,9 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 4. **Science 9 lesson 10.2, LED efficiency 75 %: leave it as it is** (owner, 21 Dec 02:45). Nobody changes the
    lesson text, captions, chart or Core r01/r06 for it.
+5. **The two new beyond-Stage Unit Test items stay as Codex wrote them** (owner, 21 Dec 12:29): Science 8 Unit 6 A q25
+   (surface area and rate) and Maths 7 Unit 3 B q19 (significant figures), like the older beyond-Stage content in
+   decision 1. They are not fixes in CD-UT-REVIEW-0CC43999.
 
 ## 0. Messages between Claude and Codex
 
