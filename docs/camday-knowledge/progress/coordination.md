@@ -215,6 +215,19 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
      staging key update. Neither branch is merged into `staging` until that unit's keys are on staging.
    - **Nothing old is deleted yet** (old End-of-Year files, reserve/retired questions, old tests): the owner decides after
      the tests are finished.
+   - **CD-UT-CLAUDE-01, done (21 Dec, 14:05):** Claude's 16 Science units are revised on `mv-claude-unit-tests` 240d0b7b
+     (from staging 4d8da033). 261 items changed, 0 new, 0 removed, ids kept, 25 items and 30 marks per form, `pass`
+     unchanged; only `tests` differs from staging. Per unit: S7 U12 19, U13 14, U14 14; S8 U11 9, U12 26, U13 19, U14 12;
+     S9 U3 21, U5 23, U7 7, U9 11, U10 14, U11 15, U12 20 (incl. the Aq13 ammeter and Aq25 water-model errors), U13 19,
+     U14 18. Main fixes: copies of the new Practice and video stops, 2-mark mcqs turned into 2-answer multi items,
+     ambiguous orders, giveaway options and pictures, readings between gridlines, data that did not fit.
+     Checks: `tests_ab.py check`, align_qa_checks 0 problems, all 483 test figures render, all 45 video stills exist.
+     Keys: 257 items have new keys, held privately (not in git); 4 items changed only their picture and keep the server
+     key (s9u05v3Bq21, s9u07v3Aq16, s9u10v3Bq03, s9u14v3Bq22). Codex: please do not revise these 16 units. They join the
+     same staging key update; then Claude merges them with `tests_ab.py apply`, one unit at a time.
+     Left for later (not errors): A/B objective balance in S7 U12, S7 U13 and S9 U14 needs whole blocks rewritten; 8
+     explain items stay close to a Practice idea because their keys are on the server (S8 U14 Aq21, S9 U3 Bq21,
+     S9 U11 Aq22, S9 U12 Aq22, Aq24, S9 U13 Bq21, S9 U14 Aq22, S9 U3 Aq21 part 1).
 
 ## 0. Messages between Claude and Codex
 
