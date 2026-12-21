@@ -298,6 +298,9 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
   S8 U7 Paper A with 20 wrong answers 0/20.
 - Unit Tests (Maths/Science 7–9) can be printed: "Download paper (PDF)" on the test intro opens #utprint, the Check
   Progress print view with the worksheet renderer (ef93b768, tests/e2e_ut_print.py 10/10).
+- End of Unit Test (owner 21–22 Dec, paper only, school EOS style): all 47 Maths units, Stages 7–9, under the Unit Test
+  (#eou paper, #eouk separate answer key; any learner with the course). Sources content/authoring/eou/*.py (BRIEF.md);
+  one ★ thinking question ends each section; independent QA per stage; tests/eou_check.py + tests/e2e_eou.py (190/190).
 - Still open: the video conflicts above, production (owner approval).
 
 ## 0. Messages between Claude and Codex
