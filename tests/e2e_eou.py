@@ -1,4 +1,4 @@
-"""End of Unit Test (paper only, owner 21 Dec): Maths 8 Units 1-3. The sidebar lists it under the Unit Test; #eou prints the
+"""End of Unit Test (paper only, owner 21 Dec): every paper in web/content/eou (or EOU_UNITS=stage17-unit01,...). The sidebar lists it under the Unit Test; #eou prints the
 school-style paper (sections A, B…, parts with answer lines and marks), #eouk the separate answer key. Run: cd web && python3 -m http.server 8765"""
 import os, json
 from playwright.sync_api import sync_playwright
@@ -13,19 +13,20 @@ with sync_playwright() as p:
     pg.wait_for_selector('#startTest', timeout=15000); pg.evaluate("location.hash='map'"); pg.wait_for_timeout(1500)
     links = pg.evaluate("[...document.querySelectorAll('.secnav a')].map(a => a.getAttribute('href'))")
     ok('#eou' in links and links.index('#eou') == links.index('#test') + 1, 'E1 the unit menu lists "End of Unit Test" under the Unit Test')
-    for n in (1, 2, 3):
-        u = f'stage18-unit0{n}'; P = json.load(open(f'{W}/{u}.json')); K = json.load(open(f'{W}/{u}.key.json'))['answers']
-        pg.evaluate(f"(async()=>{{ await Core.switchUnit({n}); location.hash='u-{n}'; setTimeout(()=>location.hash='eou', 400); }})()")
+    units = os.environ.get('EOU_UNITS', '').split(',') if os.environ.get('EOU_UNITS') else sorted(f[:-5] for f in os.listdir(W) if f.endswith('.json') and not f.endswith('.key.json'))
+    for u in units:
+        P = json.load(open(f'{W}/{u}.json')); K = json.load(open(f'{W}/{u}.key.json'))['answers']; g, n = int(u[5:7]), int(u[-2:])
+        pg.evaluate(f"(async()=>{{ await Core.enrol({g}, '0').catch(()=>{{}}); await Core.switchStage({g}); await Core.switchUnit({n}); location.hash='u-{n}'; setTimeout(()=>location.hash='eou', 400); }})()")
         pg.wait_for_selector('#pcPrintGo', timeout=15000); pg.wait_for_timeout(600)
         nq = sum(len(s['qs']) for s in P['sections']); parts = sum(len(q['parts']) for s in P['sections'] for q in s['qs'])
         txt = pg.inner_text('.pcprint')
-        ok(pg.locator('.pcprint .pcq').count() == nq and pg.locator('.pcprint .cd-lvl').count() == len(P['sections']), f'E2.{n} {u}: {nq} questions in {len(P["sections"])} sections')
-        ok('END OF UNIT TEST' in txt and 'END OF TEST' in txt and not any(k.get('a', '#') in txt for d in K.values() for k in d.values() if len(k.get('a', '')) > 6), f'E3.{n} front page says END OF UNIT TEST; no answers printed on the paper')
-        ok(pg.locator('.pcprint .cd-fig[data-missing]').count() == 0, f'E4.{n} every figure is drawn')
-        if n == 1: os.makedirs('/tmp/align-shots', exist_ok=True); pg.emulate_media(media='print'); pg.evaluate("document.body.classList.add('pc-print')"); pg.pdf(path='/tmp/align-shots/eou-u1.pdf', format='A4', print_background=True); pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
+        ok(pg.locator('.pcprint .pcq').count() == nq and pg.locator('.pcprint .cd-lvl').count() == len(P['sections']), f'E2 {u}: {nq} questions in {len(P["sections"])} sections')
+        ok('END OF UNIT TEST' in txt and 'END OF TEST' in txt and not any(k.get('a', '#') in txt for d in K.values() for k in d.values() if len(k.get('a', '')) > 6), f'E3 {u} front page says END OF UNIT TEST; no answers printed on the paper')
+        ok(pg.locator('.pcprint .cd-fig[data-missing]').count() == 0, f'E4 {u} every figure is drawn')
+        if u == units[0]: os.makedirs('/tmp/align-shots', exist_ok=True); pg.emulate_media(media='print'); pg.evaluate("document.body.classList.add('pc-print')"); pg.pdf(path=f'/tmp/align-shots/eou-{u}.pdf', format='A4', print_background=True); pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
         pg.click('#eouSwap'); pg.wait_for_selector('.pcms', timeout=15000); pg.wait_for_timeout(400)
-        ok(pg.locator('.pcms tbody tr').count() == parts and 'ANSWER KEY' in pg.inner_text('.pcprint'), f'E5.{n} the answer key has a row for each of the {parts} parts')
-        if n == 1: pg.emulate_media(media='print'); pg.evaluate("document.body.classList.add('pc-print')"); pg.pdf(path='/tmp/align-shots/eou-u1-key.pdf', format='A4', print_background=True); pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
+        ok(pg.locator('.pcms tbody tr').count() == parts and 'ANSWER KEY' in pg.inner_text('.pcprint'), f'E5 {u} the answer key has a row for each of the {parts} parts')
+        if u == units[0]: pg.emulate_media(media='print'); pg.evaluate("document.body.classList.add('pc-print')"); pg.pdf(path=f'/tmp/align-shots/eou-{u}-key.pdf', format='A4', print_background=True); pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
     ok(not errs, f'E6 no page errors {errs[:3]}')
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); raise SystemExit(1 if fails else 0)

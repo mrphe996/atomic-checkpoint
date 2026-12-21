@@ -51,6 +51,7 @@ window.CamDocs = (function () {
 .cd-opts{list-style:none;margin:1mm 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:1.6mm 6mm}.cd-opts.two{grid-template-columns:1fr 1fr}
 .cd-opts li{display:flex;gap:2.2mm;align-items:baseline}.cd-opts li b{min-width:3.5mm}
 .cd-inl{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:1mm 0;font-size:11.5pt}.cd-inl>div{display:flex;align-items:baseline;gap:1.5mm;white-space:nowrap}.cd-inl em{flex:1;min-width:18mm;border-bottom:.6pt dotted #222}
+.cd-star{display:block;font-size:10pt;line-height:1;margin-top:1mm}
 .cd-ring{display:flex;flex-wrap:wrap;gap:3mm 9mm;margin:1mm 0 2mm;font-size:11.5pt}
 .cd-box{display:inline-block;width:3.6mm;height:3.6mm;border:.7pt solid #222;flex:none;vertical-align:-.5mm}
 .cd-page table{max-width:100%}.cd-page:not(.pcprint) table{border-collapse:collapse;font-size:10.5pt;margin:1mm 0 2mm}.cd-page:not(.pcprint) td,.cd-page:not(.pcprint) th{border:.5pt solid #777;padding:1mm 2.2mm;text-align:left;vertical-align:top}
@@ -207,7 +208,7 @@ window.CamDocs = (function () {
     if (q.parts.length > 1 && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(p.q), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
     else q.parts.forEach(p => qb.append(h('div', { class: 'pcpart' }, p.l ? h('span', { class: 'pcpl' }, `(${p.l})`) : null, h('div', { class: 'pcpbody' }, ...eouPart(p)), h('span', { class: 'pcmk' }, `[${p.m}]`))));
     qb.append(h('p', { class: 'pctotal' }, `[Total: ${mk}]`));
-    return h('section', { class: 'pcq', 'data-q': q.n, 'data-marks': mk }, h('span', { class: 'pcqn' }, String(q.n)), qb);
+    return h('section', { class: 'pcq' + (q.hard ? ' hard' : ''), 'data-q': q.n, 'data-marks': mk }, h('span', { class: 'pcqn' }, String(q.n), q.hard ? h('small', { class: 'cd-star', title: 'Thinking question' }, '★') : null), qb);
   }
   const eouMax = P => P.sections.reduce((t, s) => t + s.qs.reduce((u, q) => u + q.parts.reduce((v, p) => v + p.m, 0), 0), 0);
   function eouSheet(P) {
