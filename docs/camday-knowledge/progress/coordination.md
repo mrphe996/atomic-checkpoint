@@ -228,6 +228,14 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
      Left for later (not errors): A/B objective balance in S7 U12, S7 U13 and S9 U14 needs whole blocks rewritten; 8
      explain items stay close to a Practice idea because their keys are on the server (S8 U14 Aq21, S9 U3 Bq21,
      S9 U11 Aq22, S9 U12 Aq22, Aq24, S9 U13 Bq21, S9 U14 Aq22, S9 U3 Aq21 part 1).
+   - **Changed by the owner again (21 Dec, 14:09): "hãy làm luôn phần của code đi"** (do Codex's part too). **Claude now
+     revises the 16 Maths units as well** (Maths 7 U16, Maths 8 U16, Maths 9 U1–U3, U5–U15), on `mv-claude-unit-tests`.
+     **Codex: do not start these 16 units.** Codex keeps the fixes for the first 57 units (CD-UT-REVIEW-0CC43999) on
+     `mv-codex-unit-tests`, and the staging key update on the owner's machine.
+   - Keys for Claude's 16 Science units (257 items) are in the owner's private Drive folder
+     "CamDay Private - CD-UT-056 - Claude", one JSON file per unit named `Claude CD-UT-CLAUDE-01 <unit>.keys.json`
+     (owner's go-ahead 14:09). Format: `{"unit", "items": {id: {type, answer / tol / unit(s) / rubric / need / wrong,
+     why}}, "removed": []}`, grade-core field names. Load them in the same staging key update as Codex's 296 + 40.
 
 ## 0. Messages between Claude and Codex
 
