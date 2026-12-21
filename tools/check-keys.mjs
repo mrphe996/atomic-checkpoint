@@ -16,6 +16,7 @@ let bad = 0, n = 0;
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.tests.json'))) {
   const pack = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   for (const [k, paper] of Object.entries(pack.papers)) { n++;
+    paper.filter(q => typeof q.pts !== 'number').forEach(q => { bad++; console.log(`✗ ${f} ${k} ${q.id}: pts must be the marks (a number); graph points go in plot`); });
     paper.filter(q => q.type === 'expr' && q.chk && !G.exprSame(q.expr, q.chk, q.vars)).forEach(q => { bad++; console.log(`✗ ${f} ${k} ${q.id}: model ${q.expr} ≠ ${q.chk}`); });
     const ans = Object.fromEntries(paper.map(q => [q.id, right(q)])); const r = G.scoreTest(paper, ans);
     const want = paper.filter(q => !q.teacher).reduce((a, q) => a + q.pts, 0);
