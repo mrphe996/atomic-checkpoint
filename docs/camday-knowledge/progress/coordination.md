@@ -407,6 +407,7 @@ Check a lesson with `python3 tools/align_inventory.py <unit file>`: 10/15/10/3 a
 | Science A (Batch 3 wave A) | stage8-unit06, stage8-unit07 | 6 |
 | Science B (Batch 3 wave A) | stage7-unit04 | 5 |
 | Visual designer | web/docs.js, web/app.js worksheet code, print CSS: the worksheet now reuses the Check Progress paper design (owner request) | — |
+| Claude, print clean-up (21 Dec, 08:40) | web/paper.js, web/styles.css print rules (then styles-oak.css via build-theme), web/app.js viewPcPrint + worksheet print, web/docs.js paperFront/paperFoot, tests/e2e_docs.py: hide Ask Tutor in print, fewer anti-copy marks (owner request) | — |
 
 Committed and Claude-QA'd: 83 lessons at 10/15/10/3 (13 pilot + 20 Batch 1 + 50 Batch 2).
 Batch 2 wave B QA: 23 errors on 23 questions (3.0%). 283 pilot/Batch 1 explain questions got a `wrong` case; 49 still
