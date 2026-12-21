@@ -37,7 +37,7 @@ assert 4 + 12 == 16 and 8.3**2 < 70 < 8.4**2 and 27**2 == 729 and 9**3 == 729
 u1 = {'unit': 'stage18-unit01', 'title': 'Integers', 'minutes': 50, 'calculator': False, 'sections': [
     {'k': 'A', 'title': 'Factors, multiples, HCF and LCM', 'code': '8Ni.01', 'qs': [
         Q(2, 'Write each number as a product of its prime factors.', P('a', None, '60 =', 1, lines=2), P('b', None, '140 =', 1, lines=2)),
-        Q(3, 'Use your answers to question 2.', P('a', 'Find the highest common factor (HCF) of 60 and 140.', 'HCF =', 1), P('b', 'Find the lowest common multiple (LCM) of 60 and 140.', 'LCM =', 1)),
+        Q(3, 'Use your answers to the question above.', P('a', 'Find the highest common factor (HCF) of 60 and 140.', 'HCF =', 1), P('b', 'Find the lowest common multiple (LCM) of 60 and 140.', 'LCM =', 1)),
         Q(4, '168 = 2^a × 3 × 7', P('a', 'Find the value of a.', 'a =', 1), P('b', '168 × 18 = 2^b × 3^c × 7. Find the values of b and c.', ['b =', 'c ='], 2, lines=2)),
         Q(5, 'Two numbers have a highest common factor of 6 and a lowest common multiple of 90. One of the numbers is 18. Find the other number.', P(None, None, 'Answer:', 2, lines=2)),
         Q(6, 'Bus route A leaves the station every 15 minutes. Bus route B leaves every 25 minutes. Both buses leave together at 07:00. At what time do they next leave together?', P(None, None, 'Answer:', 2, lines=2)),
@@ -115,7 +115,7 @@ u2 = {'unit': 'stage18-unit02', 'title': 'Expressions, Formulae and Equations', 
         Q(3, 'a = −3 and b = 4. Work out the value of', P('a', '5a + b', '=', 1), P('b', 'a² − 2b', '=', 1), P('c', 'b(a − 2)', '=', 1)),
         Q(4, 'v = u + at\nWork out v when u = 6, a = −2 and t = 5.', P(None, None, 'v =', 1, lines=1)),
         Q(5, 'Make x the subject of the formula y = 4x − 7.', P(None, None, 'x =', 2, lines=2)),
-        H(50, 'v = u + at\nMake t the subject of the formula. Then find t when v = 2, u = 14 and a = −3.', P('a', None, 't =', 2, lines=2), P('b', None, 't =', 1, lines=1)),
+        H(50, 'Here is a formula: v = u + at', P('a', 'Make t the subject of the formula.', 't =', 2, lines=2), P('b', 'Use your formula to find t when v = 2, u = 14 and a = −3.', 't =', 1, lines=1)),
     ]},
     {'k': 'C', 'title': 'Expanding brackets', 'code': '8Ae.03', 'qs': [
         Q(6, 'Expand.', P('a', '6(2x − 5)', '=', 1), P('b', '−3(4 − y)', '=', 1), P('c', 'x(x + 9)', '=', 1)),
@@ -234,6 +234,7 @@ for paper, key in ((u1, k1), (u2, k2), (u3, k3)):
     assert set(parts) == keyparts, (paper['unit'], set(parts) ^ keyparts)
     ns = [q['n'] for s in paper['sections'] for q in s['qs']]; assert ns == list(range(1, len(ns) + 1)), ns
     total = sum(parts.values()); assert 38 <= total <= 56 and 16 <= len(ns) <= 24, (paper['unit'], total, len(ns))
+    import re; assert not re.search(r'\bquestion \d', json.dumps(paper, ensure_ascii=False)), (paper['unit'], 'question numbers move when the paper is renumbered: say "above"')
     json.dump(paper, open(f"{OUT}/{paper['unit']}.json", 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'unit': paper['unit'], 'answers': key}, open(f"{OUT}/{paper['unit']}.key.json", 'w'), ensure_ascii=False, separators=(',', ':'))
     print(paper['unit'], len(ns), 'questions', total, 'marks')
