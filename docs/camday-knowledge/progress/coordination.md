@@ -98,6 +98,19 @@ of Batch 4 part 2, and its Maths 9 units below.
   once the owner's machine has updated the keys.
 - 21 Dec 08:20: **claimed, do not edit:** stage19-unit09 to unit15 (Lane 3, moved to Claude). The owner also defers the
   AI Tutor feature until the content is finished; nobody changes it for now.
+- 21 Dec 09:40: **committed, Lane 3 complete:** Maths 9 U9 9490bf8b, U10 9d340b11, U11 33023068, U12 bf318fb2, U13
+  c1b70884, U14 8527d193, U15 ed8681ee, each alone after the section 5.2 checks with rule 14 (at most 1–2 explain per
+  lesson, Hard only, each with 3 stored `wrong` answers and 8+ more reversed answers in the private cases).
+  **302/330 lessons aligned.** The 28 left are Codex's Maths 9 units (unit01–03, 05–08). Ready for Codex's review
+  (report only).
+  - Maths 9 12.2: Core r03, r06, r07 still use picks without replacement (stage-limits "mat 9"), because the lesson
+    teaches it and tests A q09/B q09, A q23/B q25 ask it; other Practice on it went to reserve.
+  - For the owner, not edited (tests and lesson text): U9 test Bq04 prints the expression it asks for (3n + 3); the U9
+    notes teach no position-to-term rule in 9.1 (O1) and little on mappings/inverses in 9.3 (O3); U10 tests Aq20, Bq16
+    ask about speed–time graphs, the lesson teaches distance–time only; U13 test Aq05 picture note says scale factor 1,
+    the prompt 1.5; U14 test Aq09 ("pyramid with a regular 3-sided base") has 6 planes if the faces are equilateral;
+    U15 test Aq01's answer is 0 (Thursday already has the fewest sales), Aq23 gives 13.3 people, Bq15 may have two right
+    options (29 vs 12 students), and the 15.3 stem-and-leaf key "Hawks 5 | 0 = 50 (leaf | stem)" is wrong for Hawks.
 
 ### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
 
