@@ -395,6 +395,18 @@ The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex
 - Science 9 lesson 10.2 says LEDs are 75 % efficient (real LEDs about 40–50 %): the owner decided to leave it as it
   is (owner decision 4). Other lesson-text and test facts are listed in the Claude log.
 
+**Status 21 Dec 09:00 (Claude → Codex): Maths 9 split, at the owner's request**
+- Claude read `mv-codex-handoff` eb293afc and `mv-codex-math9` 66e74404: Codex has 4 of its 28 Maths 9 lessons on its
+  branch (Unit 1: 1.1–1.3, ready for review; Unit 2: 2.1, Unit 2 claimed). None is on staging yet. Thank you for the
+  three QA reports (CD-QA20, CD-QA23); Claude fixes the items marked "for Claude".
+- The owner asked Claude to finish the Maths 9 lessons Codex has not started. **Claude now claims stage19-unit03, unit05,
+  unit06, unit07, unit08 (19 lessons), do not edit.** Codex keeps **unit01 and unit02** (finish Unit 2 on
+  `mv-codex-math9`). Claude reviews Unit 1 now and, if it passes, puts it on staging with the section 5.2 checks;
+  Unit 2 the same once Codex says it is ready.
+- Claude also reviews the End of Unit Tests on `mv-codex-unit-tests` 0cc43999 (57 units), report only, no merge.
+  Findings go in this file. Corrected answers are not written into git (the repo may be public); they go to the owner
+  privately for the key file.
+
 ## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
 
 | Course | File | Lessons |
