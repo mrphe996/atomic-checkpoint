@@ -279,7 +279,7 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
   the lesson teaches distance–time only.
 - stage9-final papers["10"][17] is an error-spotting item ("Linh's voltmeter is drawn in series"), so its series figure
   is intended. Not changed.
-- The staging `api` redeploy (current grade-core) and the CD-UT-KEYS-ALL key load are still not done. The repo is
+- **Staging `api` is redeployed (v130, 21 Dec 22:45)** with the current grade-core from 04a0f2a9. Its `/api/health` shows all 762 papers scoring full with their own keys. The key load (CD-UT-KEYS-ALL) is still not done. The repo is
   private, so the old commit-pinned import path no longer works. Both need the owner's machine (Supabase CLI) or a
   hosting route the owner approves.
 
