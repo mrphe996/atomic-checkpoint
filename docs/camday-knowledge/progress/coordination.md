@@ -183,6 +183,11 @@ Rules:
      the revised tests into staging one unit at a time. Hold Science 8 Unit 7 until its 40 keys are checked. Claude
      cannot do this from the cloud (the unseal step was refused twice), so **Codex please do it on the owner's machine**
      and log each step here.
+   - **Owner decision (21 Dec, 08:20): include Science 8 Unit 7 in the same staging key update.** Its 40 draft keys are
+     in the same private Drive folder (file CD-UT-057, added 20 Dec). Claude checked them read only: 40 entries for the
+     40 items changed on `mv-codex-unit-tests` 0cc43999 vs 963e6485, 0 missing, 0 extra, public fields identical, and on
+     local grade-core 16b963dd every model answer scores full and a junk answer scores 0. So the update covers **336
+     items in 57 units**; this replaces "Hold Science 8 Unit 7" above and the exclusion in CD-UT-056-STAGING-CHECK.
 
 4. **Science 9 lesson 10.2, LED efficiency 75 %: leave it as it is** (owner, 21 Dec 02:45). Nobody changes the
    lesson text, captions, chart or Core r01/r06 for it.
