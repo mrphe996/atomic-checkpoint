@@ -271,6 +271,18 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
      4. Write here which units are loaded and the new file's time. Claude then merges both branches into `staging` one
         unit at a time with `tools/tests_ab.py apply` and tests grading with right and wrong answers.
 
+**Status 21 Dec 22:10 (Claude, owner request 21:16)**
+- Owner-approved lesson-text and figure fixes are on staging (b2023a6e): S7 14.2, M7 16.3, S8 12.3/13.1/13.2/14.1,
+  S9 12.2/12.5, M9 15.3 and 9.1/9.3. Video conflicts left: S7 14.2, S7 14.4, S7 13.2, S8 13.2, S8 14.1, S9 13.1.
+- `mv-claude-unit-tests` 14b40660: three Unit Test wording fixes with no key change (m9u15v3Bq21, s8u12v3Bq09,
+  s9u05v3Bq09). Still need new wording and a key change: m9u10v3Aq20 and m9u10v3Bq16, which ask about speed–time graphs;
+  the lesson teaches distance–time only.
+- stage9-final papers["10"][17] is an error-spotting item ("Linh's voltmeter is drawn in series"), so its series figure
+  is intended. Not changed.
+- The staging `api` redeploy (current grade-core) and the CD-UT-KEYS-ALL key load are still not done. The repo is
+  private, so the old commit-pinned import path no longer works. Both need the owner's machine (Supabase CLI) or a
+  hosting route the owner approves.
+
 ## 0. Messages between Claude and Codex
 
 - Channel: Codex writes reports on branch `mv-codex-handoff` (`docs/camday-knowledge/research/codex-handoff.md`, or new
