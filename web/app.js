@@ -2748,7 +2748,11 @@
 
     // ---- what each filter means ----
     st.marks = st.marks || {};
-    const ALL = allQs();
+    // four-level courses (Maths and Science 7–9): the bank is exactly the 38 Practice questions of each lesson, filtered by level;
+    // the old sets (Core / Practice / Advanced / Extreme) and the old difficulty labels belong to the other courses only
+    const four = FOUR(), LVL = {};
+    if (four) { if (!['all', ...PracticeLevels.LEVELS].includes(F.tier)) F.tier = 'all'; F.diff = 'all'; }
+    const ALL = four ? C.sections.flatMap(s => PracticeLevels.practiceList(s).map(x => { LVL[x.q.id] = x.lvl; return x.q; })) : allQs();
     const SEC = {}, TIER = {}; C.sections.forEach(s => { s.req.forEach(q => { SEC[q.id] = s.id; TIER[q.id] = 'req'; }); s.prac.forEach(q => { SEC[q.id] = s.id; TIER[q.id] = q.adv ? 'adv' : 'prac'; }); s.adv.forEach(q => { SEC[q.id] = s.id; TIER[q.id] = 'adv'; }); (s.more || []).forEach(q => { SEC[q.id] = s.id; TIER[q.id] = 'prac'; }); (s.ext || []).forEach(q => { SEC[q.id] = s.id; TIER[q.id] = 'ext'; }); });
     const isFig = q => ['label', 'scale', 'graph', 'table', 'grid', 'sim'].includes(q.type) || !!q.fig;
     const TYPE = { fig: isFig, calc: q => ['num', 'scale', 'table', 'expr'].includes(q.type), explain: q => q.type === 'explain' || q.type === 'para', mcq: q => ['mcq', 'multi'].includes(q.type), other: q => !['mcq', 'multi', 'num', 'scale', 'table', 'expr', 'explain', 'para'].includes(q.type) && !isFig(q) };
@@ -2756,16 +2760,17 @@
     const objs = Array.from(new Set(ALL.map(q => q.obj).filter(Boolean))).sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
     const DIMS = [
       { k: 'sec', label: 'Section', opts: [['all', 'All sections']].concat(C.sections.map(s => [s.id, `${s.id} ${s.title}`])), test: (q, v) => SEC[q.id] === v },
-      { k: 'tier', label: 'Set', opts: [['all', 'All sets'], ['req', 'Core'], ['prac', 'Practice'], ['adv', '* Advanced'], ['ext', 'Extreme']], test: (q, v) => TIER[q.id] === v },
-      { k: 'diff', label: 'Difficulty', opts: [['all', 'Any difficulty'], ['M', 'Medium'], ['H', 'Hard'], ['VH', 'Very hard']], test: (q, v) => q.diff === v },
+      four ? { k: 'tier', label: 'Level', opts: [['all', 'All levels']].concat(PracticeLevels.LEVELS.map(l => [l, PracticeLevels.NAME[l]])), test: (q, v) => LVL[q.id] === v }
+        : { k: 'tier', label: 'Set', opts: [['all', 'All sets'], ['req', 'Core'], ['prac', 'Practice'], ['adv', '* Advanced'], ['ext', 'Extreme']], test: (q, v) => TIER[q.id] === v },
+      four ? null : { k: 'diff', label: 'Difficulty', opts: [['all', 'Any difficulty'], ['M', 'Medium'], ['H', 'Hard'], ['VH', 'Very hard']], test: (q, v) => q.diff === v },
       { k: 'type', label: 'Question type', opts: [['all', 'Any type'], ['mcq', 'Multiple choice'], ['calc', 'Calculations'], ['fig', 'Diagrams & data'], ['explain', 'Written'], ['other', 'Other (match, order…)']], test: (q, v) => TYPE[v](q) },
       { k: 'status', label: 'My progress', opts: [['all', 'Everything'], ['todo', 'Not done yet'], ['done', 'Done'], ['wrong', 'Got wrong before'], ['first', 'Right first try'], ['mark', '★ Bookmarked']], test: (q, v) => STATUS[v](q) },
-      { k: 'obj', label: 'Learning objective', opts: [['all', 'All objectives']].concat(objs.map(o => [o, o])), test: (q, v) => q.obj === v }];
+      { k: 'obj', label: 'Learning objective', opts: [['all', 'All objectives']].concat(objs.map(o => [o, o])), test: (q, v) => q.obj === v }].filter(Boolean);
     const text = q => (q.id + ' ' + q.prompt + ' ' + (q.ctx || '') + ' ' + ((q.options || []).map(o => o.t).join(' '))).toLowerCase();
     const TXT = {}; ALL.forEach(q => { TXT[q.id] = text(q); });
     const okExcept = (q, skip) => DIMS.every(d => d.k === skip || F[d.k] === 'all' || d.test(q, F[d.k])) && (!F.q || TXT[q.id].includes(F.q.toLowerCase()));
-    const DORD = { M: 1, H: 2, VH: 3 };
-    const SORT = { id: null, easy: (a, b) => (DORD[a.diff] || 0) - (DORD[b.diff] || 0), hard: (a, b) => (DORD[b.diff] || 0) - (DORD[a.diff] || 0), todo: (a, b) => (STATUS.done(a) ? 1 : 0) - (STATUS.done(b) ? 1 : 0), wrong: (a, b) => (STATUS.wrong(b) ? 1 : 0) - (STATUS.wrong(a) ? 1 : 0) };
+    const DORD = { M: 1, H: 2, VH: 3 }, LORD = { E: 1, M: 2, H: 3, C: 4 }, rank = q => four ? LORD[LVL[q.id]] || 0 : DORD[q.diff] || 0;
+    const SORT = { id: null, easy: (a, b) => rank(a) - rank(b), hard: (a, b) => rank(b) - rank(a), todo: (a, b) => (STATUS.done(a) ? 1 : 0) - (STATUS.done(b) ? 1 : 0), wrong: (a, b) => (STATUS.wrong(b) ? 1 : 0) - (STATUS.wrong(a) ? 1 : 0) };
 
     // ---- unit summary: how much is done, and one-tap sets ----
     const nDone = ALL.filter(STATUS.done).length, nWrong = ALL.filter(STATUS.wrong).length, nMark = ALL.filter(STATUS.mark).length, pctU = ALL.length ? Math.round(nDone / ALL.length * 100) : 0;
@@ -2777,7 +2782,7 @@
     // section and set as tabs (the same filters as the menus below)
     const tabRow = (k, label) => { const d = DIMS.find(x => x.k === k); return el('div', { class: 'qbtabs', 'data-k': k, role: 'group', 'aria-label': label }, el('span', { class: 'qbtabl' }, label),
       ...d.opts.map(([v, tx]) => el('button', { type: 'button', class: 'chip', 'data-v': v, onclick: () => { F[k] = v; F.n = 40; update(); } }, k === 'sec' && v !== 'all' ? v : tx.replace('* ', '')))); };
-    const tabs = el('div', { class: 'qbtabwrap', id: 'bankTabs' }, tabRow('sec', 'Topic'), tabRow('tier', 'Set'));
+    const tabs = el('div', { class: 'qbtabwrap', id: 'bankTabs' }, tabRow('sec', 'Topic'), tabRow('tier', four ? 'Level' : 'Set'));
 
     // ---- the filter panel ----
     const selects = {};
@@ -2819,8 +2824,9 @@
       cb.addEventListener('change', () => { F.sel[q.id] = cb.checked; line.classList.toggle('picked', cb.checked); bar(); });
       const mk = el('button', { type: 'button', class: 'chip' + (st.marks[q.id] ? ' on' : ''), 'aria-pressed': String(!!st.marks[q.id]), 'aria-label': 'Bookmark ' + q.id, style: 'min-height:44px;min-width:44px;padding:0 10px', onclick: e => { e.stopPropagation(); st.marks[q.id] = !st.marks[q.id]; Core.persist(); mk.classList.toggle('on'); mk.setAttribute('aria-pressed', String(!!st.marks[q.id])); } },AtomicIcons.ic('star'));
       line.append(el('span', {}, cb), el('span', { class: 'c-id qbnum', title: q.id }, String(ALL.indexOf(q) + 1)),
-        el('span', { style: 'min-width:0' }, el('span', { class: 'qbq' }, q.prompt.replace(/^\* Advanced\.\s*/, '')), el('small', { class: 'qbmeta' }, el('span', { class: 'qbm' }, `Topic ${SEC[q.id]}`), el('span', { class: 'qbm' }, QE.TYPE_VI[q.type]), el('span', { class: 'qbm' }, dots(q.diff), ` ${QE.DIFF[q.diff] || ''}`))),
-        el('span', { class: 'c-set' }, el('span', { class: 'tag ' + (t === 'adv' ? 'adv' : t === 'req' ? 'd-M' : '') }, t === 'req' ? 'Core' : t === 'adv' ? '* Advanced' : t === 'ext' ? 'Extreme' : 'Practice')),
+        el('span', { style: 'min-width:0' }, el('span', { class: 'qbq' }, q.prompt.replace(/^\* Advanced\.\s*/, '')), el('small', { class: 'qbmeta' }, el('span', { class: 'qbm' }, `Topic ${SEC[q.id]}`), el('span', { class: 'qbm' }, QE.TYPE_VI[q.type]), four ? null : el('span', { class: 'qbm' }, dots(q.diff), ` ${QE.DIFF[q.diff] || ''}`))),
+        el('span', { class: 'c-set' }, four ? el('span', { class: 'tag ' + ({ E: 'okt', M: 'd-M', H: 'd-H', C: 'adv' })[LVL[q.id]], title: t === 'req' ? 'Required for the lesson' : '' }, PracticeLevels.NAME[LVL[q.id]] + (t === 'req' ? ' ·' : ''))
+          : el('span', { class: 'tag ' + (t === 'adv' ? 'adv' : t === 'req' ? 'd-M' : '') }, t === 'req' ? 'Core' : t === 'adv' ? '* Advanced' : t === 'ext' ? 'Extreme' : 'Practice')),
         el('span', { class: 'c-st' }, r.done ? el('span', { class: 'status done' }, r.ok ? (r.tries === 1 ? 'Right 1st try' : 'Correct') : 'Completed') : r.tries ? el('span', { class: 'tag d-VH' }, 'In progress') : el('span', { class: 'status todo' }, 'Not done')),
         el('span', { class: 'qbacts' }, mk, el('button', { type: 'button', class: 'btn small' + (r.done ? '' : ' primary'), style: 'padding:0 14px', onclick: () => startDrill(`Question ${ALL.indexOf(q) + 1}`, [q], 'bank') }, r.done ? 'Redo' : 'Answer')));
       return line;
@@ -2850,7 +2856,7 @@
       else active.append(el('span', { class: 'qbhint' }, 'Tip: each choice shows how many questions it leaves. Combine filters to find exactly what you need.'));
       list = ALL.filter(q => okExcept(q, null)); if (SORT[F.sort]) list = list.slice().sort(SORT[F.sort]);
       tbl.textContent = '';
-      tbl.append(el('div', { class: 'lbrow h' }, el('span', {}, allBox), el('span', { class: 'c-id' }, 'NO.'), el('span', {}, 'QUESTION'), el('span', { class: 'c-set' }, 'SET'), el('span', { class: 'c-st' }, 'STATUS'), el('span', {}, '')));
+      tbl.append(el('div', { class: 'lbrow h' }, el('span', {}, allBox), el('span', { class: 'c-id' }, 'NO.'), el('span', {}, 'QUESTION'), el('span', { class: 'c-set' }, four ? 'LEVEL' : 'SET'), el('span', { class: 'c-st' }, 'STATUS'), el('span', {}, '')));
       list.slice(0, F.n).forEach(q => tbl.append(row(q)));
       if (!list.length) tbl.append(el('div', { class: 'qbempty' }, el('b', { class: 'lex', style: 'font-size:18px' }, 'No questions match these filters'), el('span', { class: 'muted' }, 'Remove a filter or clear them all to see more.'),
         el('button', { type: 'button', class: 'btn small', onclick: () => { Object.assign(F, DEF, { q: '', n: 40 }); sIn.value = ''; sX.hidden = true; update(); } }, 'Clear all filters')));

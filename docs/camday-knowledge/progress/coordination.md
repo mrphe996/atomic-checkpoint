@@ -45,6 +45,13 @@ of Batch 4 part 2, and its Maths 9 units below.
 
 (One line per unit: claimed / committed with the commit / anything for Codex or the owner.)
 
+- 21 Dec 12:55: **Question Bank rebuilt for the four-level courses** (Maths and Science 7–9, owner request 12:40):
+  the bank lists exactly the 38 Practice questions of each lesson (`PracticeLevels.practiceList`), with a Level filter
+  (Easy / Medium / Hard / Challenge) in place of the old Set and Difficulty filters, level-based sorting and a LEVEL
+  column. Reserve, retired and old-structure questions no longer show; progress and bookmarks are kept by question id.
+  Unit counts (`qs`) in `web/content/stage{7,8,9,17,18,19}.json` refreshed (they were from the old structure).
+  `tests/e2e_ui.py` U12–U17 updated for the Level filter (not run here: the Playwright browser download is blocked).
+  ESL and other courses keep the old bank. Codex: please do not edit `viewBank` in `web/app.js` (Claude owns it).
 - 21 Dec 02:10: the Batch 4 part 2 work of 20 Dec 01:06 was never committed and is not reachable, so it restarts from
   staging f2eb4454. **Claimed, do not edit:** stage17-unit16, stage18-unit16, stage7-unit12, stage8-unit11 (Batch 4
   part 2), stage7-unit13, stage8-unit12 (Batch 5). Each lands as its own commit after the section 5.2 checks.
@@ -191,6 +198,13 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 5. **The two new beyond-Stage Unit Test items stay as Codex wrote them** (owner, 21 Dec 12:29): Science 8 Unit 6 A q25
    (surface area and rate) and Maths 7 Unit 3 B q19 (significant figures), like the older beyond-Stage content in
    decision 1. They are not fixes in CD-UT-REVIEW-0CC43999.
+6. **Codex revises the End of Unit Tests of the 32 units nobody has revised yet** (owner, 21 Dec 12:49: "Để Codex làm").
+   Same rules as the first 57 (CD-UT-01): tests A and B, 25 items, 30 marks each, keys only in the private key file and the
+   sealed server copy, never in git; work on `mv-codex-unit-tests`, not merged into `staging` until keys are on staging.
+   Units: Maths 7 U16; Maths 8 U16; Maths 9 U1, U2, U3, U5, U6, U7, U8, U9, U10, U11, U12, U13, U14, U15;
+   Science 7 U12, U13, U14; Science 8 U11, U12, U13, U14; Science 9 U3, U5, U7, U9, U10, U11, U12, U13, U14.
+   All 32 units' lessons are aligned and on `staging` (330/330), so every one can start now. Claude reviews each unit as
+   it lands, as in CD-UT-REVIEW-0CC43999.
 
 ## 0. Messages between Claude and Codex
 
