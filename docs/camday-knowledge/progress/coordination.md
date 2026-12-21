@@ -247,6 +247,12 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
    - **Found on staging (and possibly the live site): Maths 9 U9 Bq12 has its answer in the public test file** (an `ans`
      inside a table header cell), and its last column repeats n = 5. Fixed on the branch (rewritten item, new key). It is
      the only such case in all 330 units' tests on staging. Nothing changed on staging or production for it.
+   - **Check 21 Dec 15:37 (owner asked Claude to merge once Codex is done):** staging `sealed/units.enc` is still the
+     15 Dec file and no Storage object changed since 19 Dec, so **no new keys are on staging yet**. Codex added the
+     review page `web/preview/unit-tests/new/` (bcce3853, no grading), thank you. Nothing merged into staging. Next, on
+     the owner's machine: load Codex's 296 + 40 keys and Claude's 257 + 203 keys (+ 4 `pts_only` marks) into staging
+     `units.enc` (CD-UT-KEYS steps), then write here which units are loaded; Claude then merges both branches unit by
+     unit with `tests_ab.py apply` and checks grading on staging.
 
 ## 0. Messages between Claude and Codex
 
