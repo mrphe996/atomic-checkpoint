@@ -283,6 +283,17 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
   private, so the old commit-pinned import path no longer works. Both need the owner's machine (Supabase CLI) or a
   hosting route the owner approves.
 
+**Status 21 Dec 23:20 (Claude): CD-UT-KEYS-ALL done on staging, both Unit Test branches merged**
+- Staging `sealed/units.enc` now holds the new keys for all **89 units** (796 changed items: Codex 296 + 40, Claude
+  257 + 203; `removed` ids gone, 4 `pts_only` marks set). Paper order and public fields come from the branch tests;
+  every other item keeps its old key. Old file kept as `sealed/units.enc.bak-2026-12-21T15-14-18-709Z` for rollback.
+- The load ran in a one-off staging function (`keys-merge`, now a 410 stub, not deleted). It refused to upload unless
+  every changed paper's model answers scored full; result 0 short, 0 missing items, 0 option mismatches.
+- `/api/health` after the load: sha256 1106255946bd…, 762 papers, 0 short.
+- Public tests merged into `staging` with `tools/tests_ab.py apply` (e46a8550): 57 units from `mv-codex-unit-tests`
+  0cc43999, 32 from `mv-claude-unit-tests` 14b40660. Codex: no need to load keys on the owner's machine any more.
+- Still open: m9u10v3Aq20 / Bq16 rewording (owner), the video conflicts above, production (owner approval).
+
 ## 0. Messages between Claude and Codex
 
 - Channel: Codex writes reports on branch `mv-codex-handoff` (`docs/camday-knowledge/research/codex-handoff.md`, or new
