@@ -150,3 +150,7 @@ test('a malformed multi answer scores 0 instead of throwing', () => {
   const q = { type: 'multi', prompt: 'Pick two.', options: [{ t: 'a', ok: true }, { t: 'b', ok: true }, { t: 'c' }] };
   assert.equal(G.grade(q, { v: '1/4' }).ok, false);
 });
+test('"as a fraction in its simplest form or a decimal" takes either', () => {
+  const q = { type: 'num', prompt: 'Find P(a 6). Give your answer as a fraction in its simplest form or a decimal.', answer: 1 / 6, unit: '×', tol: 0.001 };
+  for (const a of ['1/6', '0.167']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
+});

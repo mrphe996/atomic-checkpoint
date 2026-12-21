@@ -73,12 +73,20 @@ async function health() {
   }
   return { ok: true, sha256: sha, papers };
 }
+// a key asked "as a fraction" is typed as one (the stored key is a decimal value)
+// deno-lint-ignore no-explicit-any
+function numKey(q: any): string {
+  const v = Number(q.answer), p = String(q.prompt || '');
+  if (Number.isInteger(v) || !(q.form === 'fraction' || q.form === 'simplest' || (!q.form && /fraction|simplest form|lowest terms/i.test(p) && !/or (?:as )?an? decimal\b|fraction or (?:a )?decimal/i.test(p)))) return String(q.answer);
+  for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n - v * d) < 1e-7) return `${n}/${d}`; }
+  return String(q.answer);
+}
 // deno-lint-ignore no-explicit-any
 function right(q: any): unknown {
   switch (q.type) {
     case 'mcq': return q.options.findIndex((o: any) => o.ok);
     case 'multi': return q.options.map((o: any, i: number) => (o.ok ? i : -1)).filter((i: number) => i >= 0);
-    case 'num': case 'scale': return { v: String(q.answer), u: q.unit };
+    case 'num': case 'scale': return { v: numKey(q), u: q.unit };
     case 'label': return { ...q.spots };
     case 'order': return q.items.slice();
     case 'match': return Object.fromEntries(q.pairs.map((p: any) => [p.l, p.r]));
