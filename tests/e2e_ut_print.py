@@ -1,5 +1,5 @@
 """Unit Test print view (owner 21 Dec: learners may print the Unit Test and do it on paper, like a worksheet).
-Maths 9 Unit 10: the intro card links to #utprint; the print view shows every question of the paper, the UNIT TEST front page,
+Maths 9 Unit 10: no download before the learner has sat the paper (owner 21 Dec); after an attempt the intro card links to #utprint; the print view shows every question of the paper, the UNIT TEST front page,
 no answer keys, and the print stylesheet hides the site. Run: cd web && python3 -m http.server 8765, then python3 tests/e2e_ut_print.py"""
 import os, json
 from playwright.sync_api import sync_playwright
@@ -11,7 +11,13 @@ with sync_playwright() as p:
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'utp@example.com',password:'password123',name:'Una Print',birthYear:2012,grade:'Year 9',stage:19,country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.enrol(19, '0'); await Core.switchStage(19); await Core.switchUnit(10); location.hash='test'; })()""")
     pg.wait_for_selector('#startTest', timeout=15000)
-    ok(pg.locator('#utPrint').count() == 1, 'P1 the Unit Test intro has a "Download paper (PDF)" link')
+    ok(pg.locator('#utPrint').count() == 0, 'P0 no download before the paper has been sat')
+    pg.evaluate("location.hash='utprint'"); pg.wait_for_selector('#startTest', timeout=15000)
+    ok(pg.locator('#pcPrintGo').count() == 0, 'P0b #utprint before an attempt goes back to the test intro')
+    # the demo backend keeps its own lesson locks, so stand in for a marked sitting of Paper A (the gate under test is the app's)
+    pg.evaluate("AtomicApp.st.test.attempts.push({ id: 'utp1', n: 1, form: 'A', status: 'final', score: 10, pct: 33, passed: false }); location.hash='home'; setTimeout(() => location.hash='test', 200)")
+    pg.wait_for_timeout(1500); pg.wait_for_selector('#utPrint', timeout=15000)
+    ok('Paper A' in pg.inner_text('#utPrint'), 'P1 after sitting Paper A the intro links to "Download Paper A (PDF)"')
     pg.click('#utPrint'); pg.wait_for_selector('#pcPrintGo', timeout=15000); pg.wait_for_timeout(800)
     n = pg.evaluate("Core.C.tests.A.length")
     ok(pg.locator('.pcprint .pcq').count() == n, f'P2 every question of Paper A is on the printed paper ({pg.locator(".pcprint .pcq").count()}/{n})')
