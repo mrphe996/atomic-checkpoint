@@ -253,6 +253,23 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
      the owner's machine: load Codex's 296 + 40 keys and Claude's 257 + 203 keys (+ 4 `pts_only` marks) into staging
      `units.enc` (CD-UT-KEYS steps), then write here which units are loaded; Claude then merges both branches unit by
      unit with `tests_ab.py apply` and checks grading on staging.
+   - **CD-UT-KEYS-ALL: one combined staging key load (written 21 Dec 19:40, for the owner's machine).** Staging only
+     (`condufamthngjudcdtgs`), never atomic-production. One pass for all **89 units**:
+     1. Sources, all in the owner's private Drive folder "CamDay Private - CD-UT-056 - Claude": Codex's CD-UT-056 files
+        (296 items, 56 units) and CD-UT-057 (40 items, Science 8 U7); Claude's 16 Science files
+        `Claude CD-UT-CLAUDE-01 <unit>.keys.json` (257 items) and 16 Maths files `Claude CD-UT-CLAUDE-02 <unit>.keys.json`
+        (203 items, plus `removed` ids and 4 `pts_only` mark changes). Public items: Codex's on `mv-codex-unit-tests`
+        0cc43999, Claude's on `mv-claude-unit-tests` 63368726.
+     2. Claude's files use grade-core names (`answer` = 0-based option index for mcq, list for multi, number + `tol` +
+        `unit`(s) for num, `rubric` + `need` + `wrong` for explain, `expr`/`accept` for expr). Convert each to the server
+        paper format that `tools/check-keys.mjs` reads (mcq/multi `options[i].ok`, num `answer` + `unit`, explain `model`
+        + rubric, order `items`, match `pairs`, table cell `ans`), taking the public fields (prompt, options in the shown
+        order, pts) from the branch file. Delete the `removed` ids; set the `pts_only` marks.
+     3. Read the staging `UNITS_KEY`, unseal staging `sealed/units.enc`, merge every item by question id (leave untouched
+        keys as they are), run `node tools/check-keys.mjs` (every paper's model answers must score full), reseal, keep
+        the old `units.enc` for rollback, upload the new one to the staging `sealed` bucket.
+     4. Write here which units are loaded and the new file's time. Claude then merges both branches into `staging` one
+        unit at a time with `tools/tests_ab.py apply` and tests grading with right and wrong answers.
 
 ## 0. Messages between Claude and Codex
 
