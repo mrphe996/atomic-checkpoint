@@ -194,6 +194,8 @@ const numCopyRows = (q, tests) => { const a = new Set(n10([q.prompt, JSON.string
   return (tests.find(t => { const b = n10([t.prompt, t.ctx || '', JSON.stringify((t.fig && t.fig.values) || '')].join(' ')); return b.length >= 2 && b.every(x => a.has(x)); }) || {}).id; };
 // MARKING-KWB-01: \b just before a symbol (÷ × % / + = …) needs a word character on its left, so after a space it never matches (S7 11.4 p23 '\b(?:halv\w*|÷\s*2)' refused "speed × time ÷ 2")
 const kwB = q => (q.rubric || []).flatMap(p => p.kw || []).find(k => /\\b[÷×%+\-−\/=<>]/.test(k) || /\\b\(\?:(?:[^()|]*\|)*[÷×%\/]/.test(k));
+// DOC-MS-01: a 2+ mark Science item (not explain/para) needs a rubric or tagged steps, or its mark scheme prints no rows (s8u14s1r03, check_docs.py)
+const msRows = q => !(+q.pts >= 2) || ['explain', 'para'].includes(q.type) || (q.rubric || []).length > 0 || /\([MABC]\d\)/.test(String(q.reason || '') + [].concat(q.model || []).join(' '));
 const bad = [];
 for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|17|18|19)-unit\d+\.json$/.test(f))) {
   const raw = fs.readFileSync(ROOT + 'web/content/' + f, 'utf8'), U = JSON.parse(raw);
@@ -229,6 +231,7 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage(7|8|9|1
       if (/^stage1[789]-/.test(f) && !KNOWN_ANSREASON.has(q.id) && !ansReason(q)) bad.push(`${f} ${q.id} QA-B4-ANSREASON: answer ${q.answer} is not in the worked solution`);
       if (pctX(q)) bad.push(`${f} ${q.id} MARKING-PCT-01: percentage answer with unit × (typed "42%" gets half)`);
       if (lineEq(q)) bad.push(`${f} ${q.id} MARKING-LINEEQ-01: short line answer "${q.accept[0]}" also takes the other letter (use mcq)`);
+      if (/^stage[789]-/.test(f) && p !== 'reserve' && !msRows(q)) bad.push(`${f} ${q.id} DOC-MS-01: ${q.pts}-mark Science item with no rubric and no (M1)/(A1)/(B1) step tags`);
       if (!ownData(q)) bad.push(`${f} ${q.id} QA-CD-TABLE: "your table/graph" without its own data (prints alone without it)`);
       if (q.origin === 'CREATE_NEW' && !q.src) bad.push(`${f} ${q.id} QA-B1-SRC: CREATE_NEW without src`);
       if (tolBetween(q) && !KNOWN_TOL.has(q.id)) bad.push(`${f} ${q.id} MARKING-TOL-01: "between" answer with tol ${q.tol} (accepts the limits)`);
@@ -264,6 +267,7 @@ const self = [figShowsAnswer({ lvl: 'H', type: 'num', answer: 23, prompt: 'Find 
   && !numCopy({ prompt: 'A sealed flask holds 6 g of carbon and 16 g of oxygen.' }, [{ id: 'T', prompt: 'When 12 g of carbon burns completely with 32 g of oxygen, what mass of carbon dioxide forms?' }])
   && numCopy({ prompt: 'On Earth, 1 kg weighs about 9.8 N. Weight of a 5 kg bag?' }, [{ id: 'T', prompt: 'A bag of rice has a mass of 5 kg. What would it weigh on Earth? (g = 9.8 N/kg)' }]) === 'T'
   && !ansReason({ type: 'num', answer: 3.85, reason: 'Step 3 (A1): 20 16/20 − 16 5/20 = 4 11/20.' }) && ansReason({ type: 'num', answer: 4.55, reason: 'Step 3 (A1): 20 16/20 − 16 5/20 = 4 11/20.' })
+  && !msRows({ type: 'table', pts: 2, reason: 'Step 1: 10 × 9.5 = 95. Step 2: 30 × 9.5 = 285.' }) && msRows({ type: 'table', pts: 2, reason: 'Step 1 (B1): 95. Step 2 (B1): 285.' })
   && pctX({ type: 'num', unit: '×', prompt: 'Write 0.42 as a percentage.' }) && !pctX({ type: 'num', unit: '%', prompt: 'Write 0.42 as a percentage.' })
   && !ownData({ prompt: 'Use your table. Why are root hair cells long and thin?' }) && ownData({ prompt: 'The table compares two shapes.', data: { head: [], rows: [] } })
   && wrongFull({ type: 'explain', need: 2, rubric: [{ kw: ['support|training'] }, { kw: ['21|15'] }], wrong: ['His time went from 21 s to 15 s but the results do not support it.'] }).length === 1
