@@ -236,6 +236,17 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
      "CamDay Private - CD-UT-056 - Claude", one JSON file per unit named `Claude CD-UT-CLAUDE-01 <unit>.keys.json`
      (owner's go-ahead 14:09). Format: `{"unit", "items": {id: {type, answer / tol / unit(s) / rubric / need / wrong,
      why}}, "removed": []}`, grade-core field names. Load them in the same staging key update as Codex's 296 + 40.
+   - **CD-UT-CLAUDE-02, done (21 Dec, 14:35):** the 16 Maths units are revised on `mv-claude-unit-tests` 63368726.
+     264 items changed; 25 new items replace 25 removed ones (ids in each key file's `removed`); 25 items and 30 marks per
+     form, `pass` unchanged. Known errors fixed (M7 U16 Aq13/Bq13, Aq19/Bq23; M8 U16 Aq24/Bq17; M9 U9 Bq04, U13 Aq05,
+     U14 Aq09, U15 Aq01/Aq23/Bq15). Checks: `tests_ab.py check`, align_qa_checks 0 problems, all 402 figures render.
+     Keys for 203 items are in the same private Drive folder as `Claude CD-UT-CLAUDE-02 <unit>.keys.json`. Items changed
+     only in picture, wording, `obj` or position keep their server key. Four items changed marks only, listed in their
+     key file under `pts_only` (m9u03v3Bq23 1, m9u05v3Bq14 1, m9u07v3Bq23 1, m9u07v3Bq25 2): update the marks if the
+     server stores them.
+   - **Found on staging (and possibly the live site): Maths 9 U9 Bq12 has its answer in the public test file** (an `ans`
+     inside a table header cell), and its last column repeats n = 5. Fixed on the branch (rewritten item, new key). It is
+     the only such case in all 330 units' tests on staging. Nothing changed on staging or production for it.
 
 ## 0. Messages between Claude and Codex
 
