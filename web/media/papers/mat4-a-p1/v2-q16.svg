@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="200" fill="#fff"/>
+<text x="60.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Monday</text>
+<circle cx="170.0" cy="34.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="220.0" cy="34.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="270.0" cy="34.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="320.0" cy="34.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<text x="60.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Tuesday</text>
+<circle cx="170.0" cy="84.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="220.0" cy="84.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<path d="M270 66 A18 18 0 0 0 270 102 Z" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<text x="60.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Wednesday</text>
+<circle cx="170.0" cy="134.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="220.0" cy="134.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="270.0" cy="134.0" r="18.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<circle cx="170.0" cy="180.0" r="12.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.5"/>
+<text x="192.0" y="185.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">= 10 hats</text>
+</svg>

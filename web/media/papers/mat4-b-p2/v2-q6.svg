@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="120" viewBox="0 0 540 120" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="540" height="120" fill="#fff"/>
+<line x1="40.0" y1="80.0" x2="500.0" y2="80.0" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="73.0" x2="120.0" y2="87.0" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="108.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">597</text>
+<line x1="300.0" y1="73.0" x2="300.0" y2="87.0" stroke="#222222" stroke-width="1.5"/>
+<text x="300.0" y="108.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">600</text>
+<line x1="480.0" y1="73.0" x2="480.0" y2="87.0" stroke="#222222" stroke-width="1.5"/>
+<text x="480.0" y="108.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">603</text>
+<path d="M120 72 Q210.0 15 300 72" fill="none" stroke="#0149AF" stroke-width="2"/>
+<text x="210.0" y="30.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="400">+ 3</text>
+<path d="M300 72 Q390.0 15 480 72" fill="none" stroke="#0149AF" stroke-width="2"/>
+<text x="390.0" y="30.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="400">+ 3</text>
+</svg>

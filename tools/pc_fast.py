@@ -37,7 +37,7 @@ def alt(a):   # one alternative -> regex source
     else:
         r = r'\s+'.join(re.sub(r'(?<=\d)/(?=\d)', r'\\s*/\\s*', re.escape(w)).replace(r'\*', r'\w*').replace("'", ".?") for w in a.split())
         r = (r'\b' if re.match(r'\w', a) else '') + r + (r'\b' if re.search(r'\w$', a) else '')
-    return rf"(?:\bnot|n.?t|\bnever|\bno|\bnone|\bcannot|\bwithout|\bstop\w*)\b[^.]{{0,30}}{r}" if neg else r
+    return rf"(?:\bnot|n.?t|\bnever|\bno(?!\s*[,.;])|\bnone|\bcannot|\bwithout|\bstop\w*)\b[^.]{{0,30}}{r}" if neg else r
 
 
 def alts(s): return '(?:' + '|'.join(alt(a.replace('\\/', '/')) for a in re.split(r'(?<!\\)/', str(s))) + ')'   # '/' separates; a fraction is written 14\/5

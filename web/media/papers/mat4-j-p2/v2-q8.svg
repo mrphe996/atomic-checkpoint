@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="140" viewBox="0 0 660 140" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="140" fill="#fff"/>
+<rect x="10.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="51.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Mon</text>
+<rect x="102.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="143.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Tue</text>
+<rect x="194.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="235.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Wed</text>
+<rect x="286.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="327.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Thu</text>
+<rect x="378.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="419.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Fri</text>
+<rect x="470.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="511.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Sat</text>
+<rect x="562.0" y="25.0" width="82.0" height="90.0" rx="8" fill="#FBF6EC" stroke="#222222" stroke-width="2"/><text x="603.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Sun</text>
+</svg>

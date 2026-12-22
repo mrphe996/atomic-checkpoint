@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="225" viewBox="0 0 520 225" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="225" fill="#fff"/>
+<rect x="60.0" y="56.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="96.0" y="56.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="132.0" y="56.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="60.0" y="92.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="96.0" y="92.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="132.0" y="92.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<text x="114.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">shape K</text>
+<rect x="366.0" y="20.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="330.0" y="56.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="366.0" y="56.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="402.0" y="56.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="366.0" y="92.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="366.0" y="128.0" width="36.0" height="36.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<text x="384.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">shape L</text>
+</svg>
