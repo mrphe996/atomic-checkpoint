@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="190" fill="#fff"/>
+<rect x="30.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="66.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="102.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="138.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="66.0" y="30.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="66.0" y="102.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="102.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">net P</text>
+<rect x="204.0" y="30.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="240.0" y="30.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="240.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="276.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="276.0" y="102.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="312.0" y="102.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="276.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">net Q</text>
+<rect x="378.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="414.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="450.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="486.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="522.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="450.0" y="102.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="468.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">net R</text>
+<rect x="588.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="606.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">1</text>
+<rect x="624.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="642.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">2</text>
+<rect x="660.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="678.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">3</text>
+<rect x="696.0" y="66.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="714.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">4</text>
+<rect x="588.0" y="30.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="606.0" y="54.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">5</text>
+<rect x="660.0" y="30.0" width="36.0" height="36.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="678.0" y="54.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">6</text>
+<text x="660.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">net S</text>
+</svg>

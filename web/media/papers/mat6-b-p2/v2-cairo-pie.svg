@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="370" viewBox="0 0 600 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="370" fill="#fff"/>
+<path d="M 300 185 L 300.0 35.0 A 150 150 0 0 1 442.7 231.4 Z" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="372.8" y="127.6" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Walk</text>
+<text x="372.8" y="146.6" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">30%</text>
+<path d="M 300 185 L 442.7 231.4 A 150 150 0 0 1 253.6 327.7 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="340.9" y="260.7" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Microbus</text>
+<text x="340.9" y="279.7" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">25%</text>
+<path d="M 300 185 L 253.6 327.7 A 150 150 0 0 1 150.0 185.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="227.2" y="242.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">School bus</text>
+<path d="M 300 185 L 150.0 185.0 A 150 150 0 0 1 211.8 63.6 Z" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<text x="214.5" y="136.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Metro</text>
+<text x="214.5" y="155.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">15%</text>
+<path d="M 300 185 L 211.8 63.6 A 150 150 0 0 1 300.0 35.0 Z" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="268.5" y="83.5" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Car</text>
+<text x="268.5" y="102.5" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">10%</text>
+</svg>

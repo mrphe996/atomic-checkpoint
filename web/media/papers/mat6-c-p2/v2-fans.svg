@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="256" viewBox="0 0 720 256" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="256" fill="#fff"/>
+<path d="M 110 170 L 59.3 61.2 A 120 120 0 0 1 160.7 61.2 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2.5"/>
+<line x1="110.0" y1="170.0" x2="92.6" y2="51.3" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="110.0" y1="170.0" x2="127.4" y2="51.3" stroke="#F08A4B" stroke-width="1.2"/>
+<path d="M 97.3 142.8 A 30 30 0 0 1 122.7 142.8" fill="none" stroke="#0149AF" stroke-width="3"/>
+<circle cx="110.0" cy="170.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="110.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Fan A</text>
+<path d="M 330 170 L 223.6 114.6 A 120 120 0 0 1 436.4 114.6 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2.5"/>
+<line x1="330.0" y1="170.0" x2="245.7" y2="84.6" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="330.0" y1="170.0" x2="275.9" y2="62.9" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="330.0" y1="170.0" x2="311.4" y2="51.5" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="330.0" y1="170.0" x2="348.6" y2="51.5" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="330.0" y1="170.0" x2="384.1" y2="62.9" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="330.0" y1="170.0" x2="414.3" y2="84.6" stroke="#F08A4B" stroke-width="1.2"/>
+<path d="M 303.4 156.1 A 30 30 0 0 1 356.6 156.1" fill="none" stroke="#0149AF" stroke-width="3"/>
+<circle cx="330.0" cy="170.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="330.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Fan B</text>
+<path d="M 600 120 L 513.9 160.1 A 95 95 0 1 1 686.1 160.1 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2.5"/>
+<line x1="600.0" y1="120.0" x2="505.8" y2="132.1" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="506.6" y2="102.9" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="516.2" y2="75.3" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="533.7" y2="51.9" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="557.6" y2="35.0" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="585.4" y2="26.1" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="614.6" y2="26.1" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="642.4" y2="35.0" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="666.3" y2="51.9" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="683.8" y2="75.3" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="693.4" y2="102.9" stroke="#F08A4B" stroke-width="1.2"/>
+<line x1="600.0" y1="120.0" x2="694.2" y2="132.1" stroke="#F08A4B" stroke-width="1.2"/>
+<path d="M 572.8 132.7 A 30 30 0 1 1 627.2 132.7" fill="none" stroke="#0149AF" stroke-width="3"/>
+<circle cx="600.0" cy="120.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="600.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Fan C</text>
+</svg>

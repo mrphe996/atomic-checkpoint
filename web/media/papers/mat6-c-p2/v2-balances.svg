@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="245" viewBox="0 0 750 245" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="750" height="245" fill="#fff"/>
+<text x="185.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Balance 1</text>
+<path d="M 167.0 220.0 L 203.0 220.0 L 185.0 166.0 Z" fill="#E3E3E3" stroke="#222222" stroke-width="2"/>
+<line x1="125.0" y1="220.0" x2="245.0" y2="220.0" stroke="#222222" stroke-width="3"/>
+<line x1="85.0" y1="166.0" x2="285.0" y2="166.0" stroke="#222222" stroke-width="4"/>
+<line x1="85.0" y1="166.0" x2="85.0" y2="136.0" stroke="#222222" stroke-width="3"/>
+<line x1="23.0" y1="136.0" x2="147.0" y2="136.0" stroke="#222222" stroke-width="4"/>
+<rect x="35.0" y="85.0" width="42.0" height="48.0" rx="6" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="40.0" y="75.0" width="32.0" height="10.0" rx="2" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<text x="56.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700" font-style="italic">j</text>
+<path d="M 87.0 133.0 L 141.0 133.0 L 134.0 97.0 L 94.0 97.0 Z" fill="#E3E3E3" stroke="#222222" stroke-width="2"/>
+<text x="114.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">35 g</text>
+<line x1="285.0" y1="166.0" x2="285.0" y2="136.0" stroke="#222222" stroke-width="3"/>
+<line x1="223.0" y1="136.0" x2="347.0" y2="136.0" stroke="#222222" stroke-width="4"/>
+<path d="M 258.0 133.0 L 312.0 133.0 L 305.0 97.0 L 265.0 97.0 Z" fill="#E3E3E3" stroke="#222222" stroke-width="2"/>
+<text x="285.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">80 g</text>
+<text x="565.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Balance 2</text>
+<path d="M 547.0 220.0 L 583.0 220.0 L 565.0 166.0 Z" fill="#E3E3E3" stroke="#222222" stroke-width="2"/>
+<line x1="505.0" y1="220.0" x2="625.0" y2="220.0" stroke="#222222" stroke-width="3"/>
+<line x1="465.0" y1="166.0" x2="665.0" y2="166.0" stroke="#222222" stroke-width="4"/>
+<line x1="465.0" y1="166.0" x2="465.0" y2="136.0" stroke="#222222" stroke-width="3"/>
+<line x1="403.0" y1="136.0" x2="527.0" y2="136.0" stroke="#222222" stroke-width="4"/>
+<rect x="415.0" y="85.0" width="42.0" height="48.0" rx="6" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="420.0" y="75.0" width="32.0" height="10.0" rx="2" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<text x="436.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700" font-style="italic">j</text>
+<rect x="473.0" y="85.0" width="42.0" height="48.0" rx="6" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="478.0" y="75.0" width="32.0" height="10.0" rx="2" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<text x="494.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700" font-style="italic">j</text>
+<line x1="665.0" y1="166.0" x2="665.0" y2="136.0" stroke="#222222" stroke-width="3"/>
+<line x1="603.0" y1="136.0" x2="727.0" y2="136.0" stroke="#222222" stroke-width="4"/>
+<path d="M 619.0 133 L 619.0 89 L 629.0 73 L 629.0 57 L 643.0 57 L 643.0 73 L 653.0 89 L 653.0 133 Z" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="636.0" y="118.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700" font-style="italic">b</text>
+<path d="M 667.0 133.0 L 721.0 133.0 L 714.0 97.0 L 674.0 97.0 Z" fill="#E3E3E3" stroke="#222222" stroke-width="2"/>
+<text x="694.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">15 g</text>
+</svg>

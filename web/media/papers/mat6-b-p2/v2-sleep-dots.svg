@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="325" viewBox="0 0 640 325" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="325" fill="#fff"/>
+<line x1="40.0" y1="250.0" x2="604.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="70.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">4</text>
+<line x1="126.0" y1="250.0" x2="126.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="126.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">5</text>
+<circle cx="126.0" cy="232.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="182.0" y1="250.0" x2="182.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="182.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">6</text>
+<circle cx="182.0" cy="232.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="182.0" cy="202.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="182.0" cy="172.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="238.0" y1="250.0" x2="238.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="238.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">7</text>
+<circle cx="238.0" cy="232.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="238.0" cy="202.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="238.0" cy="172.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="238.0" cy="142.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="238.0" cy="112.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="294.0" y1="250.0" x2="294.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="294.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">8</text>
+<circle cx="294.0" cy="232.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="294.0" cy="202.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="294.0" cy="172.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="294.0" cy="142.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="294.0" cy="112.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="294.0" cy="82.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="350.0" y1="250.0" x2="350.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="350.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">9</text>
+<circle cx="350.0" cy="232.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="350.0" cy="202.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="350.0" cy="172.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="406.0" y1="250.0" x2="406.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="406.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">10</text>
+<line x1="462.0" y1="250.0" x2="462.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="462.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">11</text>
+<line x1="518.0" y1="250.0" x2="518.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="518.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">12</text>
+<circle cx="518.0" cy="232.0" r="11.0" fill="#0149AF" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="574.0" y1="250.0" x2="574.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<text x="574.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">13</text>
+<text x="322.0" y="308.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">hours of sleep</text>
+<text x="322.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Each dot is one scout</text>
+</svg>

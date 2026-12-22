@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="180" viewBox="0 0 670 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="670" height="180" fill="#fff"/>
+<text x="70.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">door</text>
+<text x="70.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">number</text>
+<line x1="112.0" y1="105.0" x2="168.0" y2="105.0" stroke="#222222" stroke-width="2.5"/><path d="M 158.1 109.8 L 168.0 105.0 L 158.1 100.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="172.0" y="60.0" width="130.0" height="90.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="237.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">× 6</text>
+<line x1="306.0" y1="105.0" x2="362.0" y2="105.0" stroke="#222222" stroke-width="2.5"/><path d="M 352.1 109.8 L 362.0 105.0 L 352.1 100.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="366.0" y="60.0" width="130.0" height="90.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="431.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">− 9</text>
+<line x1="500.0" y1="105.0" x2="556.0" y2="105.0" stroke="#222222" stroke-width="2.5"/><path d="M 546.1 109.8 L 556.0 105.0 L 546.1 100.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="602.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">code</text>
+<text x="602.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">number</text>
+<text x="334.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">stamping robot</text>
+</svg>
