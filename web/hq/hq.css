@@ -58,3 +58,4 @@ details.card{margin:0}dl{margin:8px 0 0;display:grid;gap:10px}dt{font-weight:500
 .tw:not(.keep) thead{display:none}.tw:not(.keep) :is(table,tbody){display:block}.tw:not(.keep) tr:not([hidden]){display:block;padding:10px 0;border-top:1px solid var(--line)}.tw:not(.keep) tr:first-child{border:0}.tw:not(.keep) td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border:0;padding:4px 0;align-items:center;justify-items:start}.tw:not(.keep) td::before{content:attr(data-h);color:var(--mut);font-size:13px}}
 @media (max-width:620px){.todo a{grid-template-columns:1fr}.todo em{grid-row:3;grid-column:1;margin-top:4px}.flt>select,.flt [type=search]{flex:1 1 100%;max-width:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:620px){.grid .ck{flex-direction:column;align-items:flex-start;gap:3px;padding:6px 0;font-size:12px;overflow-wrap:normal}}
