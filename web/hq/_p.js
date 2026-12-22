@@ -1,0 +1,1 @@
+const q=new URLSearchParams(location.search);(q.get('v')||'today').split(',').forEach(v=>{const f=document.createElement('iframe');f.src='./?'+(q.get('q')||'t')+'#'+v;f.style.cssText=`width:${q.get('w')||390}px;height:${q.get('h')||900}px;border:0;background:#fff`;document.body.append(f);});
