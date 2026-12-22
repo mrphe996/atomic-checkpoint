@@ -40,3 +40,15 @@ test('ledger: monthly, last 30 days, tokens; a bad import is dropped', () => {
   const rows = H.cleanLedger([{ date: '2027-02-01', name: 'Máy chủ', cur: 'USD', amount: 35, per: 'month' }, { date: '2027-02-05', name: 'Viết đề', tokens: 450000 }, { date: '2026-01-01', name: 'cũ', amount: 9, cur: 'USD' }, { name: 'thiếu ngày', amount: 1 }, null, { date: '2027-02-01', name: 'rỗng' }]);
   assert.equal(rows.length, 3); assert.deepEqual(plain(H.ledger(rows, now)), { month: { USD: 35 }, once: {}, tokens: 450000, runs: 1 }); assert.equal(H.cleanLedger('x').length, 0);
 });
+test('people: newest first, course state, accounts without a learner stay visible', () => {
+  const L = [{ id: 'a', account_id: 'A', nickname: 'An', email: 'a@x', stage: 7, created_at: '2027-02-01T00:00:00Z', enrolments: [7, 8] }, { id: 'b', account_id: 'B', nickname: 'Bi', email: 'b@x', stage: 4, created_at: '2026-10-01T00:00:00Z', enrolments: [] }, { id: 'c', account_id: 'C', nickname: 'Ad', email: 'c@x', stage: 4, created_at: '2027-02-02T00:00:00Z', enrolments: [] }];
+  const A = [{ id: 'A', role: 'student', learners: 1 }, { id: 'B', role: 'parent', learners: 1 }, { id: 'C', role: 'admin', learners: 1 }, { id: 'D', role: 'parent', learners: 0, email: 'd@x', created_at: '2027-02-03T00:00:00Z' }];
+  const P = H.people(L, A, [user('a', [enr(7), enr(8, { method: 'admin', expires_at: '2027-01-01T00:00:00Z' })])], now);
+  assert.deepEqual(plain(P.map(p => [p.id, p.learner, p.fresh, p.waiting])), [['D', false, true, false], ['c', true, true, false], ['a', true, true, false], ['b', true, false, true]]);
+  assert.deepEqual(plain(P[2].has), [{ stage: 7, method: 'bank', live: true }, { stage: 8, method: 'admin', live: false }]); assert.equal(H.people(null, null, null, now).length, 0);
+});
+test('grant plan: own Stage or a chosen one, never touches a course the learner already has', () => {
+  const p = (id, o) => ({ id, account: id, name: id, learner: true, off: false, stage: 7, has: [], ...o }), rows = [p('a', { has: [{ stage: 7 }] }), p('b', { stage: 4 }), p('c', { stage: null }), p('d', { off: true }), p('e', { learner: false })];
+  const g = H.grantPlan(rows, [0, 10], '0'); assert.deepEqual(plain(g.items.map(x => [x.id, x.stage])), [['a', 17], ['b', 4], ['b', 14]]); assert.equal(g.had, 1); assert.deepEqual(plain(g.noStage), ['c']);
+  assert.deepEqual(plain(H.grantPlan(rows, [20], '9').items.map(x => x.stage)), [29, 29, 29]); assert.equal(H.grantPlan(rows, [], '9').items.length, 0);
+});
