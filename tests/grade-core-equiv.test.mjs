@@ -155,6 +155,12 @@ test('"as a fraction in its simplest form or a decimal" takes either', () => {
   for (const a of ['1/6', '0.167']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
 });
 
+test('steps: words after the number do not cost the mark, unless they change its value (MARKER-STEPS-TAIL-01, 22 Dec)', () => {
+  const v = (answer, x, unit = '') => ok({ type: 'steps', prompt: 'Work it out.', answer, unit, tol: 0.001 }, { w: [], v: x });
+  for (const [a, x] of [[27, '27 small cubes have no coconut'], [27, 'There are 27 cubes with no coconut on them'], [64, '64 percent of the children'], [64, '64 % of the children walk'], [560, 'She needs 560 cm² of gold paper'],
+    [2.5, '2.5 hours of printing time in all'], [7 / 12, '7/12 of an hour for each learner'], [2.5, '2 1/2 hours for each of the learners'], [36, '84 - 48 = 36 cm of ribbon in the box']]) assert.ok(v(a, x), x);
+  for (const [a, x] of [[2, '2 and a half hours each day'], [7, '7 twelfths of an hour in all'], [3, '3 million people in the city'], [27, '27 or 28 cubes in the box'], [27, '27 is not the number of cubes'], [27, '26 small cubes have no coconut'], [2, '2 hours 30 minutes of work']]) assert.ok(!v(a, x), x);
+});
 test('steps: a final full stop or a one-number sentence is the same answer (MARKER-STEPS-STOP-01, 22 Dec)', () => {
   const q = { type: 'steps', prompt: 'A sunflower is 85 cm tall. It was 49 cm tall. How much did it grow?', answer: 36, unit: 'cm' }, v = x => ok(q, { w: [], v: x });
   for (const r of ['36', '36 cm', '36 cm.', '36.', 'The sunflower grew 36 cm', 'It grew 36 cm.', '85 - 49 = 36 cm.', 'about 36 cm']) assert.ok(v(r), r);
