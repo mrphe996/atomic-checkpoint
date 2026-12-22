@@ -19,13 +19,13 @@
    "subject": "Science",
    "stage": 3,
    "count": 68,
-   "uses": 600
+   "uses": 599
   },
   {
    "course": 4,
    "subject": "Science",
    "stage": 4,
-   "count": 81,
+   "count": 82,
    "uses": 667
   },
   {
@@ -81,29 +81,29 @@
    "course": 13,
    "subject": "Maths",
    "stage": 3,
-   "count": 824,
-   "uses": 1004
+   "count": 822,
+   "uses": 999
   },
   {
    "course": 14,
    "subject": "Maths",
    "stage": 4,
-   "count": 895,
-   "uses": 995
+   "count": 874,
+   "uses": 973
   },
   {
    "course": 15,
    "subject": "Maths",
    "stage": 5,
-   "count": 901,
-   "uses": 1006
+   "count": 900,
+   "uses": 1004
   },
   {
    "course": 16,
    "subject": "Maths",
    "stage": 6,
-   "count": 946,
-   "uses": 1019
+   "count": 944,
+   "uses": 1017
   },
   {
    "course": 17,
