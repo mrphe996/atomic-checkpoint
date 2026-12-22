@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="270" fill="#fff"/>
+<circle cx="300.0" cy="140.0" r="110.0" fill="#DCEBFA" stroke="#222222" stroke-width="1.5"/>
+<line x1="190.0" y1="140.0" x2="410.0" y2="140.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="7 5"/>
+<ellipse cx="245.0" cy="110.0" rx="28.0" ry="40.0" fill="#9DCC8A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="350.0" cy="180.0" rx="34.0" ry="25.0" fill="#9DCC8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="320.0" cy="140.0" r="6.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<line x1="320.0" y1="134.0" x2="320.0" y2="45.0" stroke="#777777" stroke-width="1.5"/>
+<text x="320.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Lan's town</text>
+<text x="465.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">equator</text>
+</svg>

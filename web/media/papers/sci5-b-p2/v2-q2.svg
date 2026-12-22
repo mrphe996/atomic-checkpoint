@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="285" viewBox="0 0 600 285" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="285" fill="#fff"/>
+<path d="M230,60 L370,60 L312,140 L312,170 L288,170 L288,140 Z" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M240,64 L360,64 L300,138 Z" fill="#F4F6F8" stroke="#999999" stroke-width="2"/>
+<circle cx="280.0" cy="100.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="292.0" cy="108.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="306.0" cy="104.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="318.0" cy="96.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="298.0" cy="118.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="290.0" cy="96.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="310.0" cy="112.0" r="4.0" fill="#C9A36B" stroke="#222222" stroke-width="1.5"/>
+<path d="M235,180 L245,275 L355,275 L365,180" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="245.0" y="230.0" width="110.0" height="43.0" rx="0" fill="#DCEBFA" stroke="#DCEBFA" stroke-width="2"/>
+<circle cx="300.0" cy="188.0" r="4.0" fill="#DCEBFA" stroke="#222222" stroke-width="1.5"/>
+<line x1="312.0" y1="104.0" x2="432.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<text x="445.0" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">P</text>
+<line x1="345.0" y1="250.0" x2="432.0" y2="250.0" stroke="#222222" stroke-width="1.5"/>
+<text x="445.0" y="257.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">Q</text>
+</svg>

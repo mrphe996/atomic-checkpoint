@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="275" viewBox="0 0 600 275" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="275" fill="#fff"/>
+<rect x="52.0" y="82.0" width="96.0" height="76.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="52.0" y1="82.0" x2="148.0" y2="82.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 42.0 32 L 50.0 40 L 50.0 150 Q 50.0 160 60.0 160 L 140.0 160 Q 150.0 160 150.0 150 L 150.0 40" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="100.0" y="25.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">water K</text>
+<text x="100.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">on filter paper:</text>
+<text x="100.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">nothing</text>
+<text x="100.0" y="240.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">left after drying:</text>
+<text x="100.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">white solid</text>
+<rect x="252.0" y="82.0" width="96.0" height="76.0" rx="0" fill="#E6E6E6" stroke="none" stroke-width="0"/>
+<line x1="252.0" y1="82.0" x2="348.0" y2="82.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 242.0 32 L 250.0 40 L 250.0 150 Q 250.0 160 260.0 160 L 340.0 160 Q 350.0 160 350.0 150 L 350.0 40" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="300.0" y="25.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">water L</text>
+<text x="300.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">on filter paper:</text>
+<text x="300.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">brown bits</text>
+<text x="300.0" y="240.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">left after drying:</text>
+<text x="300.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">nothing</text>
+<ellipse cx="270.0" cy="145.0" rx="4.0" ry="3.0" fill="#8A6A3F" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="282.0" cy="139.0" rx="4.0" ry="3.0" fill="#8A6A3F" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="294.0" cy="133.0" rx="4.0" ry="3.0" fill="#8A6A3F" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="306.0" cy="145.0" rx="4.0" ry="3.0" fill="#8A6A3F" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="318.0" cy="139.0" rx="4.0" ry="3.0" fill="#8A6A3F" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="330.0" cy="133.0" rx="4.0" ry="3.0" fill="#8A6A3F" stroke="#222222" stroke-width="1.5"/>
+<rect x="452.0" y="82.0" width="96.0" height="76.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="452.0" y1="82.0" x2="548.0" y2="82.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 442.0 32 L 450.0 40 L 450.0 150 Q 450.0 160 460.0 160 L 540.0 160 Q 550.0 160 550.0 150 L 550.0 40" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="500.0" y="25.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">water M</text>
+<text x="500.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">on filter paper:</text>
+<text x="500.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">nothing</text>
+<text x="500.0" y="240.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">left after drying:</text>
+<text x="500.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">nothing</text>
+</svg>

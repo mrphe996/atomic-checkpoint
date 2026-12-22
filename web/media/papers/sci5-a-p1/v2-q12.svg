@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="230" fill="#fff"/>
+<rect x="40.0" y="190.0" width="520.0" height="8.0" rx="0" fill="#B5651D" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="110.0" width="22.0" height="80.0" rx="0" fill="#8A6A3F" stroke="#222222" stroke-width="2"/>
+<circle cx="190.0" cy="80.0" r="62.0" fill="#9CCB7A" stroke="#222222" stroke-width="1.5"/>
+<line x1="230.0" y1="85.0" x2="330.0" y2="75.0" stroke="#8A6A3F" stroke-width="6"/>
+<circle cx="285.0" cy="57.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="293.0" cy="63.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="290.0" cy="72.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="280.0" cy="72.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="277.0" cy="63.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="285.0" cy="65.0" r="4.0" fill="#FFD34D" stroke="#222222" stroke-width="1.5"/>
+<circle cx="310.0" cy="82.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="318.0" cy="88.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="315.0" cy="97.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="305.0" cy="97.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="302.0" cy="88.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="310.0" cy="90.0" r="4.0" fill="#FFD34D" stroke="#222222" stroke-width="1.5"/>
+<circle cx="325.0" cy="54.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="333.0" cy="60.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="330.0" cy="69.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="320.0" cy="69.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="317.0" cy="60.0" r="6.0" fill="#F6C6D0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="325.0" cy="62.0" r="4.0" fill="#FFD34D" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="302.0" cy="76.0" rx="52.0" ry="36.0" fill="none" stroke="#555555" stroke-width="2"/>
+<line x1="270.0" y1="45.0" x2="270.0" y2="108.0" stroke="#888888" stroke-width="1"/>
+<line x1="286.0" y1="45.0" x2="286.0" y2="108.0" stroke="#888888" stroke-width="1"/>
+<line x1="302.0" y1="45.0" x2="302.0" y2="108.0" stroke="#888888" stroke-width="1"/>
+<line x1="318.0" y1="45.0" x2="318.0" y2="108.0" stroke="#888888" stroke-width="1"/>
+<line x1="334.0" y1="45.0" x2="334.0" y2="108.0" stroke="#888888" stroke-width="1"/>
+<line x1="256.0" y1="62.0" x2="348.0" y2="62.0" stroke="#888888" stroke-width="1"/>
+<line x1="256.0" y1="76.0" x2="348.0" y2="76.0" stroke="#888888" stroke-width="1"/>
+<line x1="256.0" y1="90.0" x2="348.0" y2="90.0" stroke="#888888" stroke-width="1"/>
+<text x="302.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">net</text>
+<text x="190.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">apple tree</text>
+</svg>

@@ -1209,7 +1209,7 @@
   "title": "Science · Stage 5 · Set A · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-a-p2",
@@ -1221,7 +1221,7 @@
   "title": "Science · Stage 5 · Set A · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-b-p1",
@@ -1233,7 +1233,7 @@
   "title": "Science · Stage 5 · Set B · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-b-p2",
@@ -1245,7 +1245,7 @@
   "title": "Science · Stage 5 · Set B · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-c-p1",
@@ -1257,7 +1257,7 @@
   "title": "Science · Stage 5 · Set C · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-c-p2",
@@ -1269,7 +1269,7 @@
   "title": "Science · Stage 5 · Set C · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-d-p1",
@@ -1281,7 +1281,7 @@
   "title": "Science · Stage 5 · Set D · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 13
  },
  {
   "id": "sci5-d-p2",
@@ -1293,7 +1293,7 @@
   "title": "Science · Stage 5 · Set D · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 13
  },
  {
   "id": "sci5-e-p1",
@@ -1305,7 +1305,7 @@
   "title": "Science · Stage 5 · Set E · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 13
  },
  {
   "id": "sci5-e-p2",
@@ -1317,7 +1317,7 @@
   "title": "Science · Stage 5 · Set E · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 13
  },
  {
   "id": "sci5-f-p1",
@@ -1329,7 +1329,7 @@
   "title": "Science · Stage 5 · Set F · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 9
+  "questions": 12
  },
  {
   "id": "sci5-f-p2",
@@ -1341,7 +1341,7 @@
   "title": "Science · Stage 5 · Set F · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 9
+  "questions": 12
  },
  {
   "id": "sci5-g-p1",
@@ -1353,7 +1353,7 @@
   "title": "Science · Stage 5 · Set G · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-g-p2",
@@ -1365,7 +1365,7 @@
   "title": "Science · Stage 5 · Set G · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-h-p1",
@@ -1377,7 +1377,7 @@
   "title": "Science · Stage 5 · Set H · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-h-p2",
@@ -1389,7 +1389,7 @@
   "title": "Science · Stage 5 · Set H · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-i-p1",
@@ -1401,7 +1401,7 @@
   "title": "Science · Stage 5 · Set I · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-i-p2",
@@ -1413,7 +1413,7 @@
   "title": "Science · Stage 5 · Set I · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-j-p1",
@@ -1425,7 +1425,7 @@
   "title": "Science · Stage 5 · Set J · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "sci5-j-p2",
@@ -1437,7 +1437,7 @@
   "title": "Science · Stage 5 · Set J · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 12
  },
  {
   "id": "mat6-a-p1",

@@ -57,6 +57,7 @@ class A:   # a gap in a table: A(46), A('habitat', 'home'), A(0.5, tol=0.01), A(
     def __init__(self, v=None, *also, tol=None, rx=None, no=''):
         v = re.sub(r'(?<=\d)/(?=\d)', r'\\/', v) if isinstance(v, str) and '\\/' not in v else v   # 5/12 is one answer, not two
         if rx: self.v = {'ans': f'/{rx}/i'}
+        elif isinstance(v, (int, float)) and also: self.v = {'ans': rf'/^\W*(?:{re.escape(f"{v:g}")}(?:\.0+)?|{alts("/".join(map(str, also)))[3:-1]})(?:\s*[a-z°%²³]+)?\W*$/i'}
         elif isinstance(v, (int, float)): self.v = {'ans': v, **({'tol': tol} if tol else {})}
         elif not also and not no and re.fullmatch(r'[\w ]+', str(v)): self.v = {'ans': str(v)}
         else: self.v = {'ans': '/^' + guard('', '', no) + r'\W*(?:(?:the|a|an|it is)\s+)?' + alts('/'.join([str(v), *map(str, also)])) + r'\W*$/i'}
@@ -96,6 +97,12 @@ class Question:
         its = [str(i) for i in items]; num = all(re.fullmatch(r'[-−]?\d+(\.\d+)?', i) for i in its); tok = r'(?<![\d.])\d+(?:\.\d+)?' if num else r'\b[A-Z]\b'
         rx = '/^' + ''.join(rf'(?=[\s\S]*{alt(i)})' for i in its) + rf'(?!(?:[\s\S]*?{tok}){{{len(its) + 1}}})/i'
         return s.add(m, 'short', prompt, [('accept', rx)], L, why or 'All of them and no others.', slip, ', '.join(its), (', '.join(its), ' and '.join(reversed(its)), *ok), (), (', '.join(its[:-1]) or '0', *bad))
+
+    def oneof(s, m, prompt, valid, unit='', L=2, why='', slip='', ok=(), bad=()):
+        """'write ONE number that fits': valid = every number that fits; an answer with a second number earns nothing"""
+        v = [f'{x:g}' if isinstance(x, float) else str(x) for x in valid]
+        rx = r'/^(?![\s\S]*\bor\b)[^\d=]*(?<![\d.])(?:' + '|'.join(re.escape(x) + (r'0*' if '.' in x else '') for x in v) + r')(?!\d|[.,]\d|\s*\/)[^\d]*$/i'
+        return s.add(m, 'short', prompt, [('accept', rx)], L, why or 'Any one of: ' + ', '.join(v[:12]) + ('.' if len(v) < 13 else ' ...'), slip, f'{v[0]} {unit}'.strip(), (v[0], f'{v[-1]} {unit}'.strip(), *ok), (), (f'{v[0]} or {v[-1]}' if len(v) > 1 else '0', *bad))
 
     def time(s, m, prompt, t, half='', L=1, why='', slip='', ok=(), bad=()):
         """a clock time '3:20'; half='pm' or 'am' when the learner must write it; a 24-hour answer is just its digits ('15:20')"""

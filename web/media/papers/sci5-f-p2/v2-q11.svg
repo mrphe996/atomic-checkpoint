@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="250" fill="#fff"/>
+<rect x="40.0" y="122.0" width="26.0" height="78.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="53.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">K</text>
+<text x="53.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">6 cm</text>
+<rect x="130.0" y="96.0" width="26.0" height="104.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="143.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">L</text>
+<text x="143.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">8 cm</text>
+<rect x="220.0" y="57.0" width="26.0" height="143.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="233.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">M</text>
+<text x="233.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">11 cm</text>
+<rect x="310.0" y="18.0" width="26.0" height="182.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="323.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">T</text>
+<text x="323.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">14 cm</text>
+</svg>
