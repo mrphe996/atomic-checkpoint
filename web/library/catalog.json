@@ -25397,6 +25397,18 @@
    "use": "Art.svg('bulb', size)"
   },
   {
+   "id": "art/bulboff",
+   "kind": "asset",
+   "set": "art",
+   "name": "bulboff",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bulboff', size)"
+  },
+  {
    "id": "art/candle",
    "kind": "asset",
    "set": "art",

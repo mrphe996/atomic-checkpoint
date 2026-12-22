@@ -9,7 +9,7 @@ import collections, glob, json, os, random, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); KEYS = os.path.join(ROOT, 'content/private/align/primary12/ut-keys.json')
 NAMES = set('ana ben sam noor leo mia tom ali mai minh lan nam lily omar zara max ella eva jack kai linh huy binh nina dan amy lucy hana tuan sofia ravi maya yusuf aisha chen lee anna adam sara emma noah liam kim'.split())
 THINGS = set('apple ball star duck car kite book cake hat dog cat bird flower cup fish balloon teddy tree sock shoe egg banana pear lemon orange butterfly butterflie ladybird rabbit frog pencil sweet toy coin bee doll robot train bus worm ribbon spoon'.split())
-FIGS = {'emojis', 'tenframe', 'numline', 'shape', 'pie', 'ctable', 'venn', 'clock', 'barchart', 'thermometer', 'spinner'}
+FIGS = {'emojis', 'tenframe', 'numline', 'shape', 'pie', 'ctable', 'venn', 'clock', 'barchart', 'thermometer', 'spinner', 'scene'}
 LIM = {1: (10, 24, 6), 2: (12, 30, 8)}   # stage: most words in a sentence, in the question, in an answer
 
 

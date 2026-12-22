@@ -4,15 +4,15 @@
    "course": 1,
    "subject": "Science",
    "stage": 1,
-   "count": 145,
-   "uses": 145
+   "count": 303,
+   "uses": 304
   },
   {
    "course": 2,
    "subject": "Science",
    "stage": 2,
-   "count": 133,
-   "uses": 133
+   "count": 324,
+   "uses": 324
   },
   {
    "course": 3,
@@ -67,15 +67,15 @@
    "course": 11,
    "subject": "Maths",
    "stage": 1,
-   "count": 938,
-   "uses": 1211
+   "count": 1177,
+   "uses": 1442
   },
   {
    "course": 12,
    "subject": "Maths",
    "stage": 2,
-   "count": 687,
-   "uses": 873
+   "count": 1040,
+   "uses": 1253
   },
   {
    "course": 13,

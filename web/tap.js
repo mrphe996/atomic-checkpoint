@@ -176,19 +176,30 @@
       } catch (e) { host.querySelector('.tp-star').hidden = false; }   // microphone blocked: saying it aloud still counts
     }
     function rec(q) { const r = o.rec(q); r.tries = r.tries || 0; return r; }
+    // Maths and Science: after a wrong tap the explanation written for the question stands under it (first why this answer is wrong or the hint, then why the right one is right)
+    function why(x) {
+      const w = host.querySelector('.tp-q.look .tp-words'); if (!x || !w) return 0; let s = w.querySelector('.tp-why');
+      if (!s) { s = document.createElement('span'); s.className = 'tp-why'; s.setAttribute('role', 'status'); w.append(s); } s.textContent = x;
+      const fb = host.querySelector('.tp-fig'), nav = room().querySelector('.tp-nav'), cards = [...host.querySelectorAll('.opt:not(.word)')]; if (fb) keep(fb);
+      const over = nav && cards.length ? host.querySelector('.opts').getBoundingClientRect().bottom + 8 - nav.getBoundingClientRect().top : 0;
+      if (over > 0) { const rows = new Set(cards.map(b => b.offsetTop)).size, h = Math.max(92, cards[0].offsetHeight - Math.ceil(over / rows)); cards.forEach(b => { b.style.height = h + 'px'; }); }
+      return x.length;
+    }
     async function right(el) {
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
       if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } const tr = host.querySelector('.gtrain'); if (tr) tr.classList.add('go'); }
       const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
       if (window.Sfx) { await Sfx.cue(tries ? 'sua-dung' : 'dung'); if (my !== turn) return; }   // a different sound when the child put it right after a wrong try
       await say(t.part === 'speak' ? 'Well done!' : o.gram && t.full ? t.full : t.yes || 'Yes!'); if (my !== turn) return;
-      await new Promise(x => setTimeout(x, 400)); if (my !== turn) return;
+      const n = tries || hinted ? why(q.reason) : 0;   // put right after a mistake: time to read why
+      await new Promise(x => setTimeout(x, n ? 1200 + 45 * n : 400)); if (my !== turn) return;
       if (qi < list.length - 1) { qi++; show(); } else end();
     }
     async function tap(i, el) {
       if (busy) return; const q = Q();
       if (q.options[i].ok) return right(el);
       busy = true; const my = ++turn; hush(); tries++; rec(q).tries = tries; el.classList.remove('no'); void el.getBoundingClientRect(); el.classList.add('no');
+      const x = q.options[i].fb; why(tries > 1 ? q.reason : x && x !== q.reason ? x : q.hint);
       if (window.Sfx) { await Sfx.cue('sai'); if (my !== turn) return; }
       await say(['read', 'gram', 'look'].includes(q.tap.part) ? 'Try again.' : 'Listen again.'); if (my !== turn) return;
       if (tries >= 2 && !hinted) { hinted = true; const k = q.options.findIndex(x => x.ok); const g = host.querySelectorAll('.opt')[k]; g.classList.add('hint'); pointAt(g); }
@@ -248,8 +259,17 @@
   const keep = fb => { const v = fb.querySelector('svg'), room = fb.closest('.tp-room'), nav = room && room.querySelector('.tp-nav'), over = v && nav ? room.querySelector('.opts').getBoundingClientRect().bottom + 8 - nav.getBoundingClientRect().top : 0;
     if (over > 0) v.style.maxHeight = Math.max(innerHeight * .2, v.getBoundingClientRect().height - over) + 'px'; return over > 0; };
   const fit = fb => { const v = fb.querySelector('svg'); if (!v || !v.getBBox) return;
-    const crop = () => { const b = v.getBBox(); if (b.width && b.height) v.setAttribute('viewBox', `${b.x - 12} ${b.y - 12} ${b.width + 24} ${b.height + 24}`); return b; };
-    const text = () => { v.querySelectorAll('text').forEach(t => { const m = t.closest('.art') ? null : t.getScreenCTM(), k = m && Math.hypot(m.a, m.b), z = parseFloat(getComputedStyle(t).fontSize); if (k && z * k < 13) t.style.fontSize = 13 / k + 'px'; }); crop(); };
+    // a library drawing counts as the square it is drawn in: getBBox would add the sky and ground cut away around it, and leave the picture small in an empty frame
+    const arts = [...v.querySelectorAll('svg.art')], box = () => { arts.forEach(x => { x.style.display = 'none'; }); const b = v.getBBox(); arts.forEach(x => { x.style.display = ''; });
+      const M = v.getScreenCTM(), P = b.width && b.height ? [[b.x, b.y], [b.x + b.width, b.y + b.height]] : [];
+      if (M) arts.forEach(x => { const m = M.inverse().multiply(x.parentNode.getScreenCTM()), g = k => x[k].baseVal.value; for (const [i, j] of [[0, 0], [1, 1]]) { const X = g('x') + i * g('width'), Y = g('y') + j * g('height'); P.push([m.a * X + m.c * Y + m.e, m.b * X + m.d * Y + m.f]); } });
+      const X = P.map(p => p[0]), Y = P.map(p => p[1]), x = Math.min(...X), y = Math.min(...Y); return P.length ? { x, y, width: Math.max(...X) - x, height: Math.max(...Y) - y } : b; };
+    const crop = () => { const b = box(); if (b.width && b.height) v.setAttribute('viewBox', `${b.x - 12} ${b.y - 12} ${b.width + 24} ${b.height + 24}`); return b; };
+    const text = () => { v.querySelectorAll('text').forEach(t => { const m = t.closest('.art') ? null : t.getScreenCTM(), k = m && Math.hypot(m.a, m.b), z = parseFloat(getComputedStyle(t).fontSize); if (k && z * k < 13) t.style.fontSize = 13 / k + 'px'; });
+      const R = {}; v.querySelectorAll('text').forEach(t => { if (t.closest('.art')) return; const y = t.dataset.y = t.dataset.y || t.getAttribute('y'); t.setAttribute('y', y); (R[y] = R[y] || []).push(t); });   // a long number line: the numbers stand in two rows when they would touch
+      for (const [y, r] of Object.entries(R)) { if (r.length < 10) continue; r.sort((a, b) => a.getAttribute('x') - b.getAttribute('x')); const B = r.map(t => t.getBoundingClientRect());
+        if (B.some((b, i) => i && b.left < B[i - 1].right + 2)) r.forEach((t, i) => { if (i % 2) t.setAttribute('y', +y + 1.15 * parseFloat(getComputedStyle(t).fontSize)); }); }
+      crop(); };
     const b = crop(); if (b.height > 1.5 * b.width) v.style.maxHeight = innerWidth <= 600 ? '32vh' : fb.closest('.tp-test') ? '36vh' : '46vh';   // a tall figure (a thermometer) gets more height
     text();
     if (keep(fb)) text(); };
