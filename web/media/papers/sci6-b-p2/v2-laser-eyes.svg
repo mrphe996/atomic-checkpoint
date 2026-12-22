@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="420" fill="#fff"/>
+<rect x="20.0" y="20.0" width="660.0" height="330.0" rx="10" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<path d="M 290.0 296.0 L 110.0 62.0 L 142.0 142.0 L 302.0 310.0 Z" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<line x1="20.0" y1="316.0" x2="680.0" y2="316.0" stroke="#222222" stroke-width="2"/>
+<line x1="36.0" y1="150.0" x2="142.0" y2="150.0" stroke="#222222" stroke-width="4"/>
+<line x1="60.0" y1="150.0" x2="36.0" y2="182.0" stroke="#222222" stroke-width="2"/>
+<ellipse cx="118.0" cy="124.0" rx="22.0" ry="25.0" fill="#D9B38C" stroke="#222222" stroke-width="1.8"/>
+<circle cx="105.0" cy="80.0" r="7.0" fill="#D9B38C" stroke="#222222" stroke-width="1.8"/>
+<circle cx="131.0" cy="80.0" r="7.0" fill="#D9B38C" stroke="#222222" stroke-width="1.8"/>
+<circle cx="118.0" cy="92.0" r="16.0" fill="#D9B38C" stroke="#222222" stroke-width="1.8"/>
+<circle cx="123.0" cy="89.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="130.0" cy="95.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="96.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">toy bear</text>
+<rect x="274" y="298" width="40" height="16" rx="4" fill="#BDBDBD" stroke="#222222" stroke-width="1.8" transform="rotate(44 300 306)"/>
+<text x="266.0" y="308.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="600">torch</text>
+<line x1="648.0" y1="86.0" x2="658.0" y2="78.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="99.0" x2="658.0" y2="91.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="112.0" x2="658.0" y2="104.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="125.0" x2="658.0" y2="117.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="138.0" x2="658.0" y2="130.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="151.0" x2="658.0" y2="143.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="164.0" x2="658.0" y2="156.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="177.0" x2="658.0" y2="169.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="190.0" x2="658.0" y2="182.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="203.0" x2="658.0" y2="195.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="216.0" x2="658.0" y2="208.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="229.0" x2="658.0" y2="221.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="242.0" x2="658.0" y2="234.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="255.0" x2="658.0" y2="247.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="268.0" x2="658.0" y2="260.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="281.0" x2="658.0" y2="273.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="76.0" x2="648.0" y2="290.0" stroke="#222222" stroke-width="4"/>
+<text x="600.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">flat mirror</text>
+<path d="M 384.0 180.0 L 338.0 278.0 L 386.0 254.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="1.5"/>
+<rect x="384.0" y="176.0" width="34.0" height="84.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<line x1="394.0" y1="260.0" x2="390.0" y2="316.0" stroke="#222222" stroke-width="4"/>
+<line x1="410.0" y1="260.0" x2="416.0" y2="316.0" stroke="#222222" stroke-width="4"/>
+<line x1="386.0" y1="316.0" x2="398.0" y2="316.0" stroke="#222222" stroke-width="4"/>
+<line x1="412.0" y1="316.0" x2="426.0" y2="316.0" stroke="#222222" stroke-width="4"/>
+<circle cx="400.0" cy="150.0" r="26.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="415.0" cy="145.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="462.0" y="308.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">hero</text>
+<line x1="422.0" y1="145.0" x2="646.0" y2="124.0" stroke="#DD0035" stroke-width="3"/>
+<line x1="422.0" y1="145.0" x2="542.0" y2="133.5" stroke="#DD0035" stroke-width="3"/><path d="M 530.9 140.2 L 542.0 133.5 L 529.8 129.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 646 124 Q 400 -36 148 96" fill="none" stroke="#DD0035" stroke-width="3"/>
+<line x1="418.4" y1="38.6" x2="398.5" y2="37.0" stroke="#DD0035" stroke-width="3"/><path d="M 410.6 32.3 L 398.5 37.0 L 409.7 43.6 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="178.2" y1="81.2" x2="148.0" y2="96.0" stroke="#DD0035" stroke-width="3"/><path d="M 156.0 85.8 L 148.0 96.0 L 161.0 95.9 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<rect x="20.0" y="362.0" width="660.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="388.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">"This is how the hero sees the bear."</text>
+</svg>

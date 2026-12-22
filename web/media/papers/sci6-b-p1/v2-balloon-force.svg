@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="440" fill="#fff"/>
+<path d="M 70.0 420.0 L 84.0 393.0 L 96.6 393.0 L 105.0 366.0 L 113.4 393.0 L 126.0 393.0 L 140.0 420.0 Z" fill="#D9D9D9" stroke="#8A8A8A" stroke-width="1.2"/>
+<path d="M 165.0 420.0 L 174.2 402.0 L 182.5 402.0 L 188.0 384.0 L 193.5 402.0 L 201.8 402.0 L 211.0 420.0 Z" fill="#D9D9D9" stroke="#8A8A8A" stroke-width="1.2"/>
+<path d="M 470.0 420.0 L 482.0 397.0 L 492.8 397.0 L 500.0 374.0 L 507.2 397.0 L 518.0 397.0 L 530.0 420.0 Z" fill="#D9D9D9" stroke="#8A8A8A" stroke-width="1.2"/>
+<path d="M 555.0 420.0 L 563.0 405.0 L 570.2 405.0 L 575.0 390.0 L 579.8 405.0 L 587.0 405.0 L 595.0 420.0 Z" fill="#D9D9D9" stroke="#8A8A8A" stroke-width="1.2"/>
+<line x1="20.0" y1="420.0" x2="620.0" y2="420.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 320 40 C 420 40 450 130 420 200 C 400 246 360 270 350 290 L 290 290 C 280 270 240 246 220 200 C 190 130 220 40 320 40 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<path d="M 320 40 C 240.8 110 255.2 220 298.4 290" fill="none" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 320 40 C 320.0 110 320.0 220 320.0 290" fill="none" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 320 40 C 399.2 110 384.8 220 341.6 290" fill="none" stroke="#F08A4B" stroke-width="1.5"/>
+<line x1="292.0" y1="290.0" x2="300.0" y2="330.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="348.0" y1="290.0" x2="340.0" y2="330.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="298.0" y="330.0" width="44.0" height="34.0" rx="4" fill="#E9D6B5" stroke="#222222" stroke-width="2"/>
+<line x1="320.0" y1="170.0" x2="320.0" y2="290.0" stroke="#DD0035" stroke-width="3.5"/><path d="M 314.8 279.2 L 320.0 290.0 L 325.2 279.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="320.0" cy="170.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="470.0" y="300.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="16" font-weight="600">weight</text>
+<text x="470.0" y="322.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="16" font-weight="600">8000 N</text>
+<line x1="462.0" y1="300.0" x2="332.0" y2="286.0" stroke="#DD0035" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="428" viewBox="0 0 744 428" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="744" height="428" fill="#fff"/>
+<rect x="14.0" y="14.0" width="350.0" height="400.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="14.0" y="14.0" width="350.0" height="40.0" rx="10" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="189.0" y="41.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Abu's method</text>
+<rect x="63.0" y="150.0" width="26.0" height="80.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="1.5"/>
+<line x1="63.0" y1="219.0" x2="70.0" y2="219.0" stroke="#222222" stroke-width="1"/>
+<line x1="63.0" y1="208.0" x2="70.0" y2="208.0" stroke="#222222" stroke-width="1"/>
+<line x1="63.0" y1="197.0" x2="70.0" y2="197.0" stroke="#222222" stroke-width="1"/>
+<line x1="63.0" y1="186.0" x2="70.0" y2="186.0" stroke="#222222" stroke-width="1"/>
+<line x1="63.0" y1="175.0" x2="70.0" y2="175.0" stroke="#222222" stroke-width="1"/>
+<line x1="63.0" y1="164.0" x2="70.0" y2="164.0" stroke="#222222" stroke-width="1"/>
+<rect x="52.0" y="230.0" width="48.0" height="6.0" rx="0" fill="#D9D9D9" stroke="#222222" stroke-width="1.2"/>
+<path d="M 42.0 84.0 L 110.0 84.0 L 81.0 128.0 L 81.0 158.0 L 71.0 158.0 L 71.0 128.0 Z" fill="#F8FBFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 50.0 94.0 L 102.0 94.0 L 82.0 124.0 L 70.0 124.0 Z" fill="#D8CDB8" stroke="#8A8A8A" stroke-width="1"/>
+<text x="76.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">sand</text>
+<rect x="176.0" y="150.0" width="26.0" height="80.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="1.5"/>
+<line x1="176.0" y1="219.0" x2="183.0" y2="219.0" stroke="#222222" stroke-width="1"/>
+<line x1="176.0" y1="208.0" x2="183.0" y2="208.0" stroke="#222222" stroke-width="1"/>
+<line x1="176.0" y1="197.0" x2="183.0" y2="197.0" stroke="#222222" stroke-width="1"/>
+<line x1="176.0" y1="186.0" x2="183.0" y2="186.0" stroke="#222222" stroke-width="1"/>
+<line x1="176.0" y1="175.0" x2="183.0" y2="175.0" stroke="#222222" stroke-width="1"/>
+<line x1="176.0" y1="164.0" x2="183.0" y2="164.0" stroke="#222222" stroke-width="1"/>
+<rect x="165.0" y="230.0" width="48.0" height="6.0" rx="0" fill="#D9D9D9" stroke="#222222" stroke-width="1.2"/>
+<path d="M 155.0 84.0 L 223.0 84.0 L 194.0 128.0 L 194.0 158.0 L 184.0 158.0 L 184.0 128.0 Z" fill="#F8FBFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 163.0 94.0 L 215.0 94.0 L 195.0 124.0 L 183.0 124.0 Z" fill="#D8CDB8" stroke="#8A8A8A" stroke-width="1"/>
+<text x="189.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">clay</text>
+<rect x="289.0" y="150.0" width="26.0" height="80.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="1.5"/>
+<line x1="289.0" y1="219.0" x2="296.0" y2="219.0" stroke="#222222" stroke-width="1"/>
+<line x1="289.0" y1="208.0" x2="296.0" y2="208.0" stroke="#222222" stroke-width="1"/>
+<line x1="289.0" y1="197.0" x2="296.0" y2="197.0" stroke="#222222" stroke-width="1"/>
+<line x1="289.0" y1="186.0" x2="296.0" y2="186.0" stroke="#222222" stroke-width="1"/>
+<line x1="289.0" y1="175.0" x2="296.0" y2="175.0" stroke="#222222" stroke-width="1"/>
+<line x1="289.0" y1="164.0" x2="296.0" y2="164.0" stroke="#222222" stroke-width="1"/>
+<rect x="278.0" y="230.0" width="48.0" height="6.0" rx="0" fill="#D9D9D9" stroke="#222222" stroke-width="1.2"/>
+<path d="M 268.0 84.0 L 336.0 84.0 L 307.0 128.0 L 307.0 158.0 L 297.0 158.0 L 297.0 128.0 Z" fill="#F8FBFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 276.0 94.0 L 328.0 94.0 L 308.0 124.0 L 296.0 124.0 Z" fill="#D8CDB8" stroke="#8A8A8A" stroke-width="1"/>
+<text x="302.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">garden soil</text>
+<circle cx="42.0" cy="287.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="56.0" y="292.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">50 g of each dry soil</text>
+<circle cx="42.0" cy="315.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="56.0" y="320.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">pours 100 cm³ of water on each</text>
+<circle cx="42.0" cy="343.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="56.0" y="348.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">waits 10 minutes</text>
+<circle cx="42.0" cy="371.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="56.0" y="376.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">measures the water in each cylinder</text>
+<rect x="380.0" y="14.0" width="350.0" height="400.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="380.0" y="14.0" width="350.0" height="40.0" rx="10" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="555.0" y="41.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Bela's method</text>
+<path d="M 408.0 110.0 L 476.0 110.0 L 466.0 200.0 L 418.0 200.0 Z" fill="#E9C9A8" stroke="#222222" stroke-width="1.5"/>
+<rect x="404.0" y="102.0" width="76.0" height="10.0" rx="3" fill="#E9C9A8" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="442.0" cy="112.0" rx="30.0" ry="5.0" fill="#D8CDB8" stroke="#8A8A8A" stroke-width="1"/>
+<path d="M 396 200 L 488 200 L 478 214 L 406 214 Z" fill="#D9D9D9" stroke="#222222" stroke-width="1.5"/>
+<text x="442.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">sand</text>
+<path d="M 521.0 110.0 L 589.0 110.0 L 579.0 200.0 L 531.0 200.0 Z" fill="#E9C9A8" stroke="#222222" stroke-width="1.5"/>
+<rect x="517.0" y="102.0" width="76.0" height="10.0" rx="3" fill="#E9C9A8" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="555.0" cy="112.0" rx="30.0" ry="5.0" fill="#D8CDB8" stroke="#8A8A8A" stroke-width="1"/>
+<path d="M 509 200 L 601 200 L 591 214 L 519 214 Z" fill="#D9D9D9" stroke="#222222" stroke-width="1.5"/>
+<text x="555.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">clay</text>
+<path d="M 634.0 110.0 L 702.0 110.0 L 692.0 200.0 L 644.0 200.0 Z" fill="#E9C9A8" stroke="#222222" stroke-width="1.5"/>
+<rect x="630.0" y="102.0" width="76.0" height="10.0" rx="3" fill="#E9C9A8" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="668.0" cy="112.0" rx="30.0" ry="5.0" fill="#D8CDB8" stroke="#8A8A8A" stroke-width="1"/>
+<path d="M 622 200 L 714 200 L 704 214 L 632 214 Z" fill="#D9D9D9" stroke="#222222" stroke-width="1.5"/>
+<text x="668.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">garden soil</text>
+<circle cx="408.0" cy="287.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="422.0" y="292.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">a handful of each soil</text>
+<circle cx="408.0" cy="315.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="422.0" y="320.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">pours some water from a jug on each</text>
+<circle cx="408.0" cy="343.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="422.0" y="348.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">looks at the water in each saucer</text>
+<circle cx="408.0" cy="371.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="422.0" y="376.0" fill="#222222" stroke="none" text-anchor="start" font-size="14.5" font-weight="400">says which saucer has the most</text>
+</svg>

@@ -1713,7 +1713,7 @@
   "title": "Science · Stage 6 · Set B · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 11
  },
  {
   "id": "sci6-b-p2",
@@ -1725,7 +1725,7 @@
   "title": "Science · Stage 6 · Set B · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 11
  },
  {
   "id": "sci6-c-p1",
@@ -1737,7 +1737,7 @@
   "title": "Science · Stage 6 · Set C · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 11
  },
  {
   "id": "sci6-c-p2",
@@ -1749,7 +1749,7 @@
   "title": "Science · Stage 6 · Set C · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 11
  },
  {
   "id": "sci6-d-p1",
