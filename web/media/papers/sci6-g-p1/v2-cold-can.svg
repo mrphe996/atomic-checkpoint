@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="322" fill="#fff"/>
+<line x1="30.0" y1="232.0" x2="690.0" y2="232.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="92.0" y="96.0" width="76.0" height="136.0" rx="8" fill="#F6F6F6" stroke="#222222" stroke-width="2"/>
+<ellipse cx="130.0" cy="96.0" rx="38.0" ry="8.0" fill="#E9E9E9" stroke="#222222" stroke-width="2"/>
+<rect x="92.0" y="140.0" width="76.0" height="44.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="1.2"/>
+<text x="130.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">COLA</text>
+<path d="M 105.4 109.3 Q 110.4 117.3 105.4 119.3 Q 100.4 117.3 105.4 109.3 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 158.0 116.0 Q 163.0 124.0 158.0 126.0 Q 153.0 124.0 158.0 116.0 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 139.0 114.6 Q 144.0 122.6 139.0 124.6 Q 134.0 122.6 139.0 114.6 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 114.8 102.4 Q 119.8 110.4 114.8 112.4 Q 109.8 110.4 114.8 102.4 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 148.9 120.1 Q 153.9 128.1 148.9 130.1 Q 143.9 128.1 148.9 120.1 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 126.8 106.4 Q 131.8 114.4 126.8 116.4 Q 121.8 114.4 126.8 106.4 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 154.3 113.0 Q 159.3 121.0 154.3 123.0 Q 149.3 121.0 154.3 113.0 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 133.5 202.2 Q 138.5 210.2 133.5 212.2 Q 128.5 210.2 133.5 202.2 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 153.4 188.8 Q 158.4 196.8 153.4 198.8 Q 148.4 196.8 153.4 188.8 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 123.5 195.3 Q 128.5 203.3 123.5 205.3 Q 118.5 203.3 123.5 195.3 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 104.0 208.3 Q 109.0 216.3 104.0 218.3 Q 99.0 216.3 104.0 208.3 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 102.8 217.2 Q 107.8 225.2 102.8 227.2 Q 97.8 225.2 102.8 217.2 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 131.3 204.6 Q 136.3 212.6 131.3 214.6 Q 126.3 212.6 131.3 204.6 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 113.3 188.2 Q 118.3 196.2 113.3 198.2 Q 108.3 196.2 113.3 188.2 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 107.5 189.2 Q 112.5 197.2 107.5 199.2 Q 102.5 197.2 107.5 189.2 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<rect x="322.0" y="96.0" width="76.0" height="136.0" rx="8" fill="#F6F6F6" stroke="#222222" stroke-width="2"/>
+<ellipse cx="360.0" cy="96.0" rx="38.0" ry="8.0" fill="#E9E9E9" stroke="#222222" stroke-width="2"/>
+<rect x="322.0" y="140.0" width="76.0" height="44.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="1.2"/>
+<text x="360.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">COLA</text>
+<rect x="540.0" y="132.0" width="110.0" height="100.0" rx="0" fill="#D5D9DE" stroke="#222222" stroke-width="2"/>
+<path d="M 540.0 132.0 L 560.0 114.0 L 670.0 114.0 L 650.0 132.0 Z" fill="#E6E9ED" stroke="#222222" stroke-width="2"/>
+<path d="M 650.0 132.0 L 670.0 114.0 L 670.0 214.0 L 650.0 232.0 Z" fill="#BFC5CC" stroke="#222222" stroke-width="2"/>
+<path d="M 629.5 135.8 Q 634.5 143.8 629.5 145.8 Q 624.5 143.8 629.5 135.8 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 632.4 182.6 Q 637.4 190.6 632.4 192.6 Q 627.4 190.6 632.4 182.6 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 642.4 213.4 Q 647.4 221.4 642.4 223.4 Q 637.4 221.4 642.4 213.4 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 600.7 206.5 Q 605.7 214.5 600.7 216.5 Q 595.7 214.5 600.7 206.5 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 642.8 184.8 Q 647.8 192.8 642.8 194.8 Q 637.8 192.8 642.8 184.8 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 638.7 217.6 Q 643.7 225.6 638.7 227.6 Q 633.7 225.6 638.7 217.6 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 574.2 144.2 Q 579.2 152.2 574.2 154.2 Q 569.2 152.2 574.2 144.2 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 632.0 205.8 Q 637.0 213.8 632.0 215.8 Q 627.0 213.8 632.0 205.8 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 623.2 156.6 Q 628.2 164.6 623.2 166.6 Q 618.2 164.6 623.2 156.6 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 552.5 186.0 Q 557.5 194.0 552.5 196.0 Q 547.5 194.0 552.5 186.0 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 611.1 152.9 Q 616.1 160.9 611.1 162.9 Q 606.1 160.9 611.1 152.9 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 575.6 144.7 Q 580.6 152.7 575.6 154.7 Q 570.6 152.7 575.6 144.7 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 571.5 142.5 Q 576.5 150.5 571.5 152.5 Q 566.5 150.5 571.5 142.5 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 558.0 153.1 Q 563.0 161.1 558.0 163.1 Q 553.0 161.1 558.0 153.1 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 643.2 166.3 Q 648.2 174.3 643.2 176.3 Q 638.2 174.3 643.2 166.3 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 569.3 148.0 Q 574.3 156.0 569.3 158.0 Q 564.3 156.0 569.3 148.0 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 587.9 142.5 Q 592.9 150.5 587.9 152.5 Q 582.9 150.5 587.9 142.5 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<path d="M 547.8 173.9 Q 552.8 181.9 547.8 183.9 Q 542.8 181.9 547.8 173.9 Z" fill="#BFDDF7" stroke="#0149AF" stroke-width="1"/>
+<text x="130.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">object 1</text>
+<text x="130.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">can full of cola</text>
+<text x="130.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">from the fridge, 4 °C</text>
+<text x="130.0" y="304.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">after 5 minutes: many drops</text>
+<text x="360.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">object 2</text>
+<text x="360.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">can full of cola</text>
+<text x="360.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">from a cupboard, 30 °C</text>
+<text x="360.0" y="304.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">after 5 minutes: no drops</text>
+<text x="600.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">object 3</text>
+<text x="600.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">solid block of metal</text>
+<text x="600.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">from the fridge, 4 °C</text>
+<text x="600.0" y="304.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">after 5 minutes: many drops</text>
+</svg>
