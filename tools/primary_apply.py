@@ -41,7 +41,7 @@ def problems(new, old, sec, tests):
 
 
 def main(args):
-    check = '--check' in args; files = [a for a in args if not a.startswith('--')]; bad = 0; done = {'keep': 0, 'replace': 0}
+    check = '--check' in args; files = [a for a in args if not a.startswith('--')]; bad = 0; done = {'keep': 0, 'replace': 0, 'patch': 0}
     index = {}
     for f in glob.glob(os.path.join(ROOT, 'web/content/stage*-unit*.json')):
         if re.search(r'stage1?[3-6]-unit', f): index[f] = None
@@ -57,17 +57,24 @@ def main(args):
             i = e.get('id')
             if i not in where: print(f'{of}: {i}: unknown id'); bad += 1; continue
             if e.get('action') == 'keep': done['keep'] += 1; continue
-            if e.get('action') != 'replace' or not isinstance(e.get('q'), dict): print(f'{of}: {i}: action must be keep or replace with q'); bad += 1; continue
+            if e.get('action') == 'patch' and isinstance(e.get('set'), dict) and not {'id', 'origin'} & set(e['set']): byfile.setdefault(where[i][0], []).append(e); continue
+            if e.get('action') != 'replace' or not isinstance(e.get('q'), dict): print(f'{of}: {i}: action must be keep, patch with set, or replace with q'); bad += 1; continue
             byfile.setdefault(where[i][0], []).append(e)
     for f, es in byfile.items():
         raw = open(f).read(); U = json.loads(raw); tests = [q['prompt'] for k in ('A', 'B') for q in U.get('tests', {}).get(k, [])]
         for e in es:
             _, si, pool, qi = where[e['id']]; sec = U['sections'][si]; old = sec[pool][qi]
+            # patch: a small correction to some fields of a question (a hint, a picture, a data table); null removes the field
+            if e['action'] == 'patch':
+                for k, v in e['set'].items(): old.pop(k, None) if v is None else old.__setitem__(k, v)
+                done['patch'] += 1; continue
             pr = problems(e['q'], old, sec, tests)
             if pr: print(f"{e['id']}: " + '; '.join(pr)); bad += 1; continue
-            new = dict(e['q']); new['origin'] = 'IMPROVE'; sec[pool][qi] = new; done['replace'] += 1
-        if not check and not bad: json.dump(U, open(f, 'w'), ensure_ascii='\\u' in raw[:5000], separators=(',', ':'))
-    print(f"{bad} problems; keep {done['keep']}, replace {done['replace']}" + (' (check only)' if check else ''))
+            # a rewritten new question is still the lesson's new question
+            new = dict(e['q']); new['origin'] = 'CREATE_NEW' if old.get('origin') == 'CREATE_NEW' else 'IMPROVE'; sec[pool][qi] = new; done['replace'] += 1
+        # keep the file's own formatting (compact or spaced, escaped or not) so the diff shows only the questions
+        if not check and not bad: json.dump(U, open(f, 'w'), ensure_ascii='\\u' in raw[:5000], separators=(', ', ': ') if '": ' in raw[:300] else (',', ':'))
+    print(f"{bad} problems; keep {done['keep']}, replace {done['replace']}, patch {done['patch']}" + (' (check only)' if check else ''))
     return 1 if bad else 0
 
 

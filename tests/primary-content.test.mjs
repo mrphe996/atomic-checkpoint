@@ -104,3 +104,7 @@ test('author checks for Primary Maths and Science, excluding the server-only tes
   const errors = validate(sample).errs.join(' ');
   for (const label of ['two diagrams','written explanation','method values']) assert.ok(errors.includes(label),errors);
 });
+test('a question about a lab\'s results shows the results table', () => {
+  for (const {s} of lessons) for (const q of questions(s))
+    if (q.type === 'mcq' && /^In the (lab )?“/.test(q.prompt)) assert.ok(q.data && q.data.rows.length, q.id);
+});
