@@ -304,6 +304,9 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 - Primary Stages 3–6 (22 Dec): ChatGPT polish package merged for Stages 3–6 (036dbca2), scan of 94 units done, first fixes in
   9fb5f74b. Plan and findings: progress/primary-3-6-plan.md section 0. Stages 1–2 of the package are held. Do not rebuild
   web/content from content/src before the Practice and lesson changes are synced back by question id.
+- Primary Stages 3–6, later on 22 Dec: 330 flagged Practice questions rewritten in place with independent QA (fe51a2fd);
+  End of Unit Test for Maths 3–6, 70 papers with keys and QA (d2bbbe62, e2e_eou 616/616 over 117 papers). Unit Test items
+  (138 on the test side) and Progress Check Stage 6 are next; status in progress/primary-3-6-plan.md section 0.
 - Still open: the video conflicts above, production (owner approval).
 
 ## 0. Messages between Claude and Codex

@@ -35,7 +35,23 @@ Unit Test findings: 168 repeat a Practice question (same numbers and setting), 4
 (templates that break, e.g. Maths 4 Unit 16 "which class had the highest score", Unit 8 degree drills, Maths 5 Unit 13 ">31 rainy days").
 Reading: structure fine (296 new or changed blocks, known kinds, short). Open issue: the static lesson books / PDFs do not contain the new examples.
 
-Next steps, in order (each: verify the flag first, fix only what is confirmed):
+Status after the first two steps (22 Dec, staging):
+- **Step 1 Practice: done (fe51a2fd).** 330 flagged questions rewritten in place, 3 kept (false flags). Independent QA of all
+  330: 0 wrong answers, 29 smaller defects fixed. 41 Maths pictures redrawn for the new numbers (10 have no fitting picture
+  kind: spinner, tally chart, line graph, triangular pyramid). 20 Science 3–4 lab-result questions now show the lab's results
+  table (LAB-RESULT-DATA-01, test added). Tool: tools/primary_apply.py (keep / replace / patch).
+- **Step 3 End of Unit Test Maths 3–6: done (d2bbbe62).** 70 papers, 881 questions, 1992 marks (Stage 3: 17 papers, Stage 4: 18,
+  Stage 5: 18, Stage 6: 17). Independent QA of about 1 600 parts: 0 wrong keys, 31 notes (30 fixed, 1 rejected). Scripts in
+  content/authoring/eou/m3_*.py … m6_*.py, flags by tools/eou_flag.py. Print fixes that also reach the Stage 7–9 papers:
+  side-by-side parts, 9 pt picture labels, gaps in lists, footer, tally and half-symbol glyphs (tools/font_symbols_add.py).
+- **Step 2 Unit Test: open.** 117 of the 168 repeats are gone (the Practice side was changed). Left on the test side: 37 repeats
+  with no Practice twin, 13 whose twin was not replaced, 88 off-unit or broken items (Maths 3: 35, Maths 4: 53, Maths 5: 19,
+  Maths 6: 14, Science: 17). These need new items with keys and one key load per stage.
+- **Step 4 Progress Check Stage 6: open**, estimate first.
+- Still open: Maths 6 lesson 11.1 reading teaches surface area while its Practice no longer asks it; 5 of the 7 lesson gaps;
+  static books / PDFs do not hold the new reading examples; a rebuild from content/src would overwrite today's changes.
+
+Next steps as planned on 22 Dec (each: verify the flag first, fix only what is confirmed):
 1. Practice: about 180 flagged items rewritten in place (Core keeps its id and meaning), on the lesson objective. Main model, 3–4 sessions.
 2. Unit Test: a repeat is removed on the Practice side when the Practice item is not Core (no key load); off-unit and broken
    test items are rewritten with their keys and loaded once per stage (existing merge function, full-score check, backup).
