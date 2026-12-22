@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="245" viewBox="0 0 750 245" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="750" height="245" fill="#fff"/>
+<path d="M 50.0 170.0 L 266.0 170.0 L 266.0 134.0 L 50.0 134.0 Z" fill="#FBD3B8" stroke="#222222" stroke-width="2"/>
+<path d="M 50.0 134.0 L 266.0 134.0 L 296.0 114.0 L 80.0 114.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M 266.0 170.0 L 326.0 130.0 L 326.0 94.0 L 266.0 134.0 Z" fill="#F6BE98" stroke="#222222" stroke-width="2"/>
+<path d="M 80.0 114.0 L 296.0 114.0 L 296.0 78.0 L 80.0 78.0 Z" fill="#C9D8F2" stroke="#222222" stroke-width="2"/>
+<path d="M 80.0 78.0 L 296.0 78.0 L 326.0 58.0 L 110.0 58.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<path d="M 296.0 114.0 L 326.0 94.0 L 326.0 58.0 L 296.0 78.0 Z" fill="#B4C8EC" stroke="#222222" stroke-width="2"/>
+<text x="158.0" y="159.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<text x="188.0" y="103.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<text x="158.0" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">6 m</text>
+<text x="42.0" y="157.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">1 m</text>
+<text x="72.0" y="101.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">1 m</text>
+<text x="308.0" y="164.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">4 m</text>
+<text x="335.0" y="76.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">2 m</text>
+<text x="178.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Stepped stage</text>
+<path d="M 410.0 170.0 L 626.0 170.0 L 626.0 134.0 L 410.0 134.0 Z" fill="#FBD3B8" stroke="#222222" stroke-width="2"/>
+<path d="M 410.0 134.0 L 626.0 134.0 L 686.0 94.0 L 470.0 94.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M 626.0 170.0 L 686.0 130.0 L 686.0 94.0 L 626.0 134.0 Z" fill="#F6BE98" stroke="#222222" stroke-width="2"/>
+<path d="M 470.0 94.0 L 686.0 94.0 L 716.0 74.0 L 500.0 74.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<path d="M 686.0 130.0 L 716.0 110.0 L 716.0 74.0 L 686.0 94.0 Z" fill="#B4C8EC" stroke="#222222" stroke-width="2"/>
+<text x="548.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<text x="593.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Q</text>
+<text x="518.0" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">6 m</text>
+<text x="402.0" y="157.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">1 m</text>
+<text x="668.0" y="164.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">4 m</text>
+<text x="713.0" y="134.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">2 m</text>
+<text x="548.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Flat stage</text>
+</svg>

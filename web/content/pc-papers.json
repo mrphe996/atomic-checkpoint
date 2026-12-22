@@ -1561,27 +1561,27 @@
  },
  {
   "id": "mat6-f-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "F",
   "level": "hard",
   "stage": 6,
   "number": 1,
-  "title": "Maths · Stage 6 · Set F · Paper 1",
+  "title": "Mathematics · Stage 6 · Set F · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 32
+  "questions": 13
  },
  {
   "id": "mat6-f-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "F",
   "level": "hard",
   "stage": 6,
   "number": 2,
-  "title": "Maths · Stage 6 · Set F · Paper 2",
+  "title": "Mathematics · Stage 6 · Set F · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 29
+  "questions": 14
  },
  {
   "id": "mat6-g-p1",
