@@ -1646,7 +1646,8 @@
   }
   function viewTapRoom(s, gram) {
     const route = (gram ? 'gr-' : 'ex-') + R(s.id), left = () => Core.reqLeft(st, s).length, g = gramOf(s);
-    const items = gram ? s.grq : left() ? s.req : s.prac.length ? s.prac : s.req;   // Core first; once it is done, the lesson's word pictures; the grammar room plays the grammar round
+    const open = k => (s[k] || []).some(q => q.tap && !(st.items[q.id] || {}).done);
+    const items = gram ? s.grq : left() ? s.req : open('adv') && !open('prac') ? s.adv : s.prac.length ? s.prac : s.req;   // Core first, then Practice, then the thinking questions (the lesson's third star); the grammar room plays the grammar round
     st.last = { route }; Core.persist(); focusOn(route, gram ? () => 0 : left, 'practice');
     const inner = el('div', { class: 'tp-in' });
     $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, inner));
@@ -3034,8 +3035,8 @@
     const m = $main(), ts = Core.testState(st), where = `Unit ${Core.UNO} › End of Unit Test`;
     if (ts.state === 'guest') { m.append(bar(where), guestWall('Sign up free to see the End of Unit Test')); return; }
     if (ts.state === 'paywall') { m.append(bar(where), lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. You buy it once.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
-    let P, K; try { P = await (await fetch(`content/eou/${Core.UNIT}.json`)).json(); if (key) K = await (await fetch(`content/eou/${Core.UNIT}.key.json`)).json(); } catch (e) { return go('test'); }
-    await viewPcPrint(null, !!key, { ...P, id: Core.UNIT, subject: 'Mathematics', stage: Core.STAGE, number: 'EOU', kind: 'eou', key: K && K.answers, calculator: !!P.calculator,
+    let P, K; try { P = JSON.parse((await (await fetch(`content/eou/${Core.UNIT}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${Core.UNIT}/`)); if (key) K = await (await fetch(`content/eou/${Core.UNIT}.key.json`)).json(); } catch (e) { return go('test'); }
+    await viewPcPrint(null, !!key, { ...P, id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: 'EOU', kind: 'eou', key: K && K.answers, calculator: !!P.calculator,
       line: `Unit ${Core.UNO} · ${C.unit.title}`, max: CamDocs.eouMax(P), items: [] });
   }
   async function viewTestPrint() {   // public items only, no keys
@@ -3483,7 +3484,7 @@
   // server's `result`, never sooner). Printed through the browser's "Save as PDF", with a copy line on every page.
   async function viewPcPrint(id, ms, P0) {   // P0: a paper already in hand (the Unit Test), printed the same way
     const m = $main(); let P = P0, R, ut = !!P0; if (ut) id = P0.id + '-' + P0.number;
-    const pcp = ut && P0.kind === 'pcp', eou = ut && (P0.kind === 'eou' || pcp), eouName = pcp ? 'Progress Check' : 'End of Unit Test';   // both: a paper in sections with a separate answer key (CamDocs.eouSheet)
+    const pcp = ut && P0.kind === 'pcp', eou = ut && (P0.kind === 'eou' || pcp), eouName = pcp ? 'Progress Check' : 'End of Unit Test', young = pcp || ut && P0.young;   // both: a paper in sections with a separate answer key (CamDocs.eouSheet); young: large print for Stages 1–2
     try { if (ut) { } else if (ms) { R = await Backend.paper('result', { id, learnerId: st.id }); P = R.paper; } else P = (await Backend.paper('get', { id, learnerId: st.id })).paper; }
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
       el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
@@ -3496,7 +3497,7 @@
     if (eou) {
       await CamDocs.ready(); await CamDocs.preload(P.sections.flatMap(x => x.qs.flatMap(q => [q.fig, ...q.parts.map(p => p.fig)])));
       body = el('article', { class: 'pcsheet' + (ms ? ' pcms' : ''), id: 'pcSheet', 'data-maths': '1' }, ...(ms ? [CamDocs.eouKey(P, P.key || {})] : [...CamDocs.eouSheet(P), el('p', { class: 'pctotal', style: 'text-align:center;margin-top:8mm' }, 'END OF TEST')]));
-      if (pcp && !ms) body.querySelectorAll('.pcprompt').forEach(x => { if (/[☐▭]/.test(x.textContent)) x.innerHTML = x.innerHTML.replace(/☐/g, '<i class="cd-wbox"></i>').replace(/▭/g, '<i class="cd-wbox long"></i>'); });   // a big box to write in
+      if (!ms && (young || !Core.IS_MATHS)) body.querySelectorAll('.pcprompt').forEach(x => { if (/[☐▭]/.test(x.textContent)) x.innerHTML = x.innerHTML.replace(/☐/g, '<i class="cd-wbox"></i>').replace(/▭/g, '<i class="cd-wbox long"></i>'); });   // a big box to write in
     } else if (ut) {   // Unit Test items carry drawn figures, options, grids and tables: the worksheet's paper renderer (web/docs.js) draws each one
       await CamDocs.ready(); await CamDocs.preload(P.items.map(q => q.fig));
       body = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, ...P.items.map((q, i) => CamDocs.question(q, i + 1, Core.IS_MATHS)));
@@ -3520,13 +3521,13 @@
     const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
       time: ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`, names: !ms, copy,
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
-        : pcp ? [['FOR THE LEARNER', ['Answer all the questions.', 'Write or draw your answers on this paper.', 'You need a pencil, a rubber and coloured pencils.']], ['FOR THE ADULT', ['You may read the questions aloud. Please do not explain the answers.', `The total mark is ${P.max}. The marks are in brackets [ ]. The answer key is a separate file.`]]]
+        : young ? [['FOR THE LEARNER', ['Answer all the questions.', 'Write or draw your answers on this paper.', 'You need a pencil, a rubber and coloured pencils.', ...(pcp ? [] : ['A star ★ means: think a little more.'])]], ['FOR THE ADULT', ['You may read the questions aloud. Please do not explain the answers.', `The total mark is ${P.max}. The marks are in brackets [ ]. The answer key is a separate file.`]]]
         : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', eou ? 'Questions are grouped by skill (A, B, C…). The last question in each part, marked ★, is a harder thinking question. Show all your working.' : 'Show your working for any calculation.', ut && !P.calculator ? 'You may use a ruler. Do not use a calculator.' : 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
     const foot = CamDocs.paperFoot({ line: `${doc} · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
-    if (pcp && !ms) front.append(foot);   // the front page has room; alone after the last question it would cost a sheet
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (pcp ? ' young' + (Core.levelOf(P.course) === 1 ? ' s1' : '') : '') }, front, body, pcp && !ms ? null : foot);
+    if (young && !ms) front.append(foot);   // the front page has room; alone after the last question it would cost a sheet
+    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (young ? ' young' + (Core.levelOf(pcp ? P.course : P.stage) === 1 ? ' s1' : '') : '') }, front, body, young && !ms ? null : foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });

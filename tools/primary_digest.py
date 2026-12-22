@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compact review digest of a unit for Maths and Science Stages 3-6 (token-lean: reviewers and authors read this, never the raw JSON).
+"""Compact review digest of a unit for Maths and Science Stages 1-6 (token-lean: reviewers and authors read this, never the raw JSON).
 Per unit: objectives, the public Unit Test prompts (keys are sealed, not here), and per lesson its objectives, the reading
 blocks that are new or changed since a base commit, and one line per Practice question: id | pool | type | flags | prompt || answer || worked answer.
 Flags: N new since the base, E prompt edited since the base, F has a picture (kind). Only what learners see: reserve and the hidden More pool (Stages 3-5) are left out; Science listening / word items are only counted.
-Usage: python3 tools/primary_digest.py <course ...> [--base <commit>] [--out <dir>]   (course = 3-6 Science, 13-16 Maths)
+Usage: python3 tools/primary_digest.py <course ...> [--base <commit>] [--out <dir>]   (course = 1-6 Science, 11-16 Maths)
 Writes <dir>/<unit>.md (default content/private/align/primary/digest)."""
 import glob, json, os, re, subprocess, sys
 
@@ -72,7 +72,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]; base = a.pop(a.index('--base') + 1) if '--base' in a else None; out = a.pop(a.index('--out') + 1) if '--out' in a else os.path.join(ROOT, 'content/private/align/primary/digest')
     a = [x for x in a if not x.startswith('--')]; os.makedirs(out, exist_ok=True); total = 0
     for c in a:
-        assert int(c) in (3, 4, 5, 6, 13, 14, 15, 16), c
+        assert int(c) in (1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16), c
         for f in sorted(glob.glob(os.path.join(ROOT, 'web/content', f'stage{c}-unit*.json'))):
             t = digest(f, base); assert t.count('\n## Lesson') == len(json.load(open(f))['sections'])   # self-check: every lesson is in the digest
             open(os.path.join(out, os.path.basename(f)[:-5] + '.md'), 'w').write(t); total += len(t)

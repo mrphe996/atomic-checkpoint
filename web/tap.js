@@ -14,7 +14,7 @@
     setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
     a.play().catch(fin);
   });
-  const pic = (e, size = 150) => Art.svg(String(e || '').replace(/^@/, ''), size);
+  const pic = (e, size = 150) => (Art.thing || Art.svg)(String(e || '').replace(/^@/, ''), size);
   // the scene of a recording (who is talking, where): library pictures on a little stage above the answers; never the answer itself
   const scene = t => t.scene && t.scene.length ? `<div class="tp-scene" aria-hidden="true"><span class="tp-ear">${pic("headphones", 48)}</span><div class="tp-cast">${t.scene.map(n => pic(n, 110)).join('')}</div></div>` : '';
   const I = {   // drawn buttons (no emoji, no text symbols)
@@ -38,6 +38,9 @@
   const gap = s => String(s).replace('___', '<b class="tp-gap">?</b>');
   // A, B, C, D on every answer (not on the grammar balloons)
   const letters = root => root.querySelectorAll('.opts > .opt:not(.balloon)').forEach((b, i) => { if (!b.querySelector('.optl')) b.insertAdjacentHTML('afterbegin', `<span class="optl" aria-hidden="true">${String.fromCharCode(65 + i)}</span>`); });
+  const plain = s => String(s).replace(/^\* Advanced\.\s*/, '');
+  // Science answers are ideas ("a closed, dark bag", "pulling a rope"), so the words stand under the picture; in Maths and English the name of the picture would be the answer
+  const cap = x => window.Core && Core.C && Core.C.unit.subject === 'science' ? `<span class="optw">${x.t}</span>` : '';
   const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
 
   // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
@@ -102,8 +105,8 @@
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else if (t.part === 'look') {   // Maths and Science: the question in words, its figure or picture, then picture cards or word buttons
         const allPic = q.options.every(x => x.e);
-        const opts = q.options.map((x, i) => allPic ? `<button class="opt" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}</button>` : `<button class="opt word${q.options.some(y => y.t.length > 14) ? ' long' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
-        H(`<div class="tp-q look">${top}<p class="tp-words">${t.show}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        const opts = q.options.map((x, i) => allPic ? `<button class="opt${cap(x) ? ' cap' : ''}" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}${cap(x)}</button>` : `<button class="opt word${q.options.some(y => y.t.length > 14 || /\w{11}/.test(y.t)) ? ' long' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
+        H(`<div class="tp-q look">${top}<p class="tp-words">${plain(t.show)}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         const fb = host.querySelector('.tp-fig');
         if (q.fig && window.QE && QE.figure) { fb.append(QE.figure(q.fig)); fit(fb); } else if (q.pic) fb.innerHTML = `<div class="tp-big">${pic(q.pic, 180)}</div>`; else fb.remove();
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
@@ -240,17 +243,19 @@
     function stop() { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); }
     return { stop };
   }
-  // a figure drawn small on a wide canvas (a number line, a thermometer) is cropped to its drawing, so a young child can read it
-  const fit = fb => { const v = fb.querySelector('svg'); if (!v || !v.getBBox) return; const b = v.getBBox(); if (b.width && b.height) { v.setAttribute('viewBox', `${b.x - 12} ${b.y - 12} ${b.width + 24} ${b.height + 24}`); if (b.height > 1.5 * b.width) v.style.maxHeight = '46vh'; } };   // a tall figure (a thermometer) gets more height
+  // a figure drawn small on a wide canvas (a number line, a thermometer) is cropped to its drawing, and its words and numbers get at least 13 px, so a young child can read it
+  const fit = fb => { const v = fb.querySelector('svg'); if (!v || !v.getBBox) return;
+    const crop = () => { const b = v.getBBox(); if (b.width && b.height) { v.setAttribute('viewBox', `${b.x - 12} ${b.y - 12} ${b.width + 24} ${b.height + 24}`); if (b.height > 1.5 * b.width) v.style.maxHeight = innerWidth <= 600 ? '32vh' : '46vh'; } };   // a tall figure (a thermometer) gets more height
+    crop(); v.querySelectorAll('text').forEach(t => { const m = t.closest('.art') ? null : t.getScreenCTM(), k = m && Math.hypot(m.a, m.b), z = parseFloat(getComputedStyle(t).fontSize); if (k && z * k < 13) t.style.fontSize = 13 / k + 'px'; }); crop(); };
   // One Unit Test question for Stage 1, in the same look as the practice room (no marking here: the choice is saved and the paper is marked on the server).
   // q.tap.part: listen (book recording), hear (the guide says a word), read (read the words, tap the picture), look (look at the picture, tap the word)
   const TEST_SAY = { listen: 'Listen, and tap the picture.', hear: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', look: 'Look, and tap the word.', gram: 'Look, and tap the word.' };
   function testCard(q, resp, pick) {
     const t = q.tap || {}, box = document.createElement('div'); box.className = 'tp-room tp-test';
     const top = `<div class="bar">${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
-    const words = (t.part === 'read' || t.part === 'gram' || t.part === 'look') && t.show ? `<p class="tp-words">${t.part === 'gram' ? gap(t.show) : t.show}</p>` : '';
+    const words = (t.part === 'read' || t.part === 'gram' || t.part === 'look') && t.show ? `<p class="tp-words">${t.part === 'gram' ? gap(t.show) : plain(t.show)}</p>` : '';
     const big = t.part === 'look' && q.pic ? `<div class="tp-big">${pic(q.pic, 220)}</div>` : '';
-    const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`
+    const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}${cap(x) ? ' cap' : ''}" type="button" data-i="${i}" aria-label="${cap(x) ? x.t : `picture ${i + 1}`}">${pic(x.e)}${cap(x)}</button>`
       : `<button class="opt word${resp === i ? ' sel' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
     letters(box);

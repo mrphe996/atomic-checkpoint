@@ -159,7 +159,7 @@
 .tp-room .tp-fig>*{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:transparent!important}
 .tp-room .tp-q.look .opt:not(.word){aspect-ratio:auto;height:clamp(104px,20vh,160px)}
 .tp-room .tp-q.look .opt:not(.word) svg{height:100%;width:auto;max-width:100%}
-.tp-room .tp-q.look .opt.word.long{font-size:clamp(17px,2.5vw,26px);line-height:1.2;padding:8px 10px}   /* a long answer (a group name, a sentence) stays inside its button */
+.tp-room .tp-q.look .opt.word.long{font-size:clamp(17px,2.5vw,26px);line-height:1.2;padding:8px 10px 8px 42px}   /* a long answer (a group name, a sentence) stays inside its button */
 .tp-room .tp-q.look .tp-words+.opts .opt:not(.word){height:clamp(150px,32vh,260px)}   /* no figure above: the picture cards can be taller */
 /* library drawings on the coloured round buttons: on a white disc, so they read on blue, green and purple */
 .tp-room button > svg.artstill,.tp-start button > svg.artstill{background:#fff;border-radius:50%;padding:6px;box-sizing:content-box}
@@ -199,4 +199,9 @@
 .tp-room .opt.word{padding-left:40px;padding-right:40px}
 .tp-room .opt.yes .optl{background:#2EAD6B;color:#fff}
 .tp-room .opt.word .optl{top:50%;left:10px;transform:translateY(-50%)}
+@media (max-width:600px){.tp-room .tp-q.look .opt.word{padding:6px 8px 6px 38px;font-size:clamp(19px,5.6vw,24px)}.tp-room .tp-q.look .opt.word.long{font-size:17px;min-height:56px}.tp-room .tp-q.look .opts:has(.long){grid-template-columns:1fr}.tp-room .tp-q.look .tp-fig+.opts .opt:not(.word){height:clamp(92px,14vh,150px)}}   /* two answers side by side on a phone: the word clears its letter */
 @media (max-width:400px){.tp-room .tp-tools{gap:8px;padding-left:10px;padding-right:10px}}   /* five 64px buttons fit a 390px phone */
+/* the words of a Science answer under its picture */
+.tp-room .opt.cap{flex-direction:column;gap:4px}
+.tp-room .opt.cap>svg{flex:1 1 0;min-height:0}
+.tp-room .optw{flex:none;font:700 clamp(15px,2vw,22px)/1.2 Lexend,sans-serif;color:#222;text-align:center}

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-22",
  "layers": [
   "bg",
   "char",
@@ -1299,18 +1299,6 @@
    ],
    "animated": true,
    "use": "Art.svg('pink', size)"
-  },
-  {
-   "id": "art/orange",
-   "kind": "asset",
-   "set": "art",
-   "name": "orange",
-   "size": [
-    120,
-    120
-   ],
-   "animated": true,
-   "use": "Art.svg('orange', size)"
   },
   {
    "id": "art/hat",
@@ -25805,6 +25793,54 @@
    "use": "Art.svg('spring', size)"
   },
   {
+   "id": "art/orange",
+   "kind": "asset",
+   "set": "art",
+   "name": "orange",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('orange', size)"
+  },
+  {
+   "id": "art/polarbear",
+   "kind": "asset",
+   "set": "art",
+   "name": "polarbear",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('polarbear', size)"
+  },
+  {
+   "id": "art/deskfan",
+   "kind": "asset",
+   "set": "art",
+   "name": "deskfan",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('deskfan', size)"
+  },
+  {
+   "id": "art/stonewall",
+   "kind": "asset",
+   "set": "art",
+   "name": "stonewall",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stonewall', size)"
+  },
+  {
    "id": "art/bell",
    "kind": "asset",
    "set": "art",
@@ -26295,6 +26331,18 @@
    ],
    "animated": true,
    "use": "Art.svg('ring', size)"
+  },
+  {
+   "id": "art/heartempty",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartempty",
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartempty', size)"
   },
   {
    "id": "art/books",
