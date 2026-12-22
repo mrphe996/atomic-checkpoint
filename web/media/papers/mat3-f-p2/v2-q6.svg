@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="185" viewBox="0 0 600 185" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="185" fill="#fff"/>
+<path d="M 114.6 120.0 L 80.0 60.0 L 135.0 25.0 L 169.6 85.0 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M 80.0 60.0 L 45.4 120.0 L 114.6 120.0 Z" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<path d="M135.0 25.0 L100.4 85.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M100.4 85.0 L169.6 85.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M45.4 120.0 L100.4 85.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="100.0" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">3 sides</text>
+<path d="M 288.3 71.7 L 231.7 71.7 L 286.7 36.7 L 343.3 36.7 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M 288.3 128.3 L 288.3 71.7 L 343.3 36.7 L 343.3 93.3 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M 288.3 71.7 L 231.7 71.7 L 231.7 128.3 L 288.3 128.3 Z" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<path d="M286.7 36.7 L286.7 93.3" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M286.7 93.3 L343.3 93.3" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M231.7 128.3 L286.7 93.3" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="280.0" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">4 sides</text>
+<path d="M 472.4 76.5 L 427.6 62.0 L 482.6 27.0 L 527.4 41.5 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M 472.4 123.5 L 472.4 76.5 L 527.4 41.5 L 527.4 88.5 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M 472.4 76.5 L 427.6 62.0 L 400.0 100.0 L 427.6 138.0 L 472.4 123.5 Z" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<path d="M482.6 27.0 L455.0 65.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M455.0 65.0 L482.6 103.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M482.6 103.0 L527.4 88.5" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M400.0 100.0 L455.0 65.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M427.6 138.0 L482.6 103.0" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="460.0" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">5 sides</text>
+</svg>

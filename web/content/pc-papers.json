@@ -1,243 +1,243 @@
 [
  {
   "id": "mat3-a-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "A",
   "level": "normal",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set A · Paper 1",
+  "title": "Mathematics · Stage 3 · Set A · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 17
  },
  {
   "id": "mat3-a-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "A",
   "level": "normal",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set A · Paper 2",
+  "title": "Mathematics · Stage 3 · Set A · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 17
  },
  {
   "id": "mat3-b-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "B",
   "level": "normal",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set B · Paper 1",
+  "title": "Mathematics · Stage 3 · Set B · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 17
  },
  {
   "id": "mat3-b-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "B",
   "level": "normal",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set B · Paper 2",
+  "title": "Mathematics · Stage 3 · Set B · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 17
  },
  {
   "id": "mat3-c-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "C",
   "level": "normal",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set C · Paper 1",
+  "title": "Mathematics · Stage 3 · Set C · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 17
  },
  {
   "id": "mat3-c-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "C",
   "level": "normal",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set C · Paper 2",
+  "title": "Mathematics · Stage 3 · Set C · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 17
  },
  {
   "id": "mat3-d-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set D · Paper 1",
+  "title": "Mathematics · Stage 3 · Set D · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 17
  },
  {
   "id": "mat3-d-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set D · Paper 2",
+  "title": "Mathematics · Stage 3 · Set D · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 17
  },
  {
   "id": "mat3-e-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "E",
   "level": "normal",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set E · Paper 1",
+  "title": "Mathematics · Stage 3 · Set E · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 17
  },
  {
   "id": "mat3-e-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "E",
   "level": "normal",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set E · Paper 2",
+  "title": "Mathematics · Stage 3 · Set E · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 17
  },
  {
   "id": "mat3-f-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "F",
   "level": "hard",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set F · Paper 1",
+  "title": "Mathematics · Stage 3 · Set F · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 15
  },
  {
   "id": "mat3-f-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "F",
   "level": "hard",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set F · Paper 2",
+  "title": "Mathematics · Stage 3 · Set F · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 15
  },
  {
   "id": "mat3-g-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "G",
   "level": "hard",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set G · Paper 1",
+  "title": "Mathematics · Stage 3 · Set G · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 15
  },
  {
   "id": "mat3-g-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "G",
   "level": "hard",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set G · Paper 2",
+  "title": "Mathematics · Stage 3 · Set G · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 15
  },
  {
   "id": "mat3-h-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "H",
   "level": "hard",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set H · Paper 1",
+  "title": "Mathematics · Stage 3 · Set H · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 15
  },
  {
   "id": "mat3-h-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "H",
   "level": "hard",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set H · Paper 2",
+  "title": "Mathematics · Stage 3 · Set H · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 15
  },
  {
   "id": "mat3-i-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "I",
   "level": "hard",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set I · Paper 1",
+  "title": "Mathematics · Stage 3 · Set I · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 15
  },
  {
   "id": "mat3-i-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "I",
   "level": "hard",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set I · Paper 2",
+  "title": "Mathematics · Stage 3 · Set I · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 15
  },
  {
   "id": "mat3-j-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "J",
   "level": "hard",
   "stage": 3,
   "number": 1,
-  "title": "Maths · Stage 3 · Set J · Paper 1",
+  "title": "Mathematics · Stage 3 · Set J · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 26
+  "questions": 15
  },
  {
   "id": "mat3-j-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "J",
   "level": "hard",
   "stage": 3,
   "number": 2,
-  "title": "Maths · Stage 3 · Set J · Paper 2",
+  "title": "Mathematics · Stage 3 · Set J · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 25
+  "questions": 15
  },
  {
   "id": "sci3-a-p1",

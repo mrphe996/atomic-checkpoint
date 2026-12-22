@@ -132,6 +132,7 @@ class Question:
         """an explanation: pts = [(what it says, group, group ...)]; need = points for full marks"""
         need = need or min(m, len(pts))
         if len(ok) < 1 or len(bad) < 2: s.P.fail(s.n, 'say: give 1 or more ok and 2 or more bad learner answers')
+        if '|' in no: s.P.fail(s.n, 'say: no= is separated with /, a | is read as a typed |')
         for p in pts:
             for x in p[1:]:
                 if re.search(r'\\(?!/)', x) or any(not a.strip(' *~') for a in re.split(r'(?<!\\)/', x)): s.P.fail(s.n, f'say: "{x}": groups are plain words with / * ~, no patterns, no lone *')

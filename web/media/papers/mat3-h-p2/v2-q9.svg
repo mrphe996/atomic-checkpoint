@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="220" fill="#fff"/>
+<rect x="100.0" y="5.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="167.0" y="31.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">runner</text>
+<rect x="235.0" y="5.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="302.0" y="31.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">shirt</text>
+<rect x="370.0" y="5.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="437.0" y="31.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">time</text>
+<rect x="100.0" y="45.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="167.0" y="71.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">Sofia</text>
+<rect x="235.0" y="45.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="302.0" y="71.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">27</text>
+<rect x="370.0" y="45.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="437.0" y="71.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">52 s</text>
+<rect x="100.0" y="85.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="167.0" y="111.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">Diego</text>
+<rect x="235.0" y="85.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="302.0" y="111.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">40</text>
+<rect x="370.0" y="85.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="437.0" y="111.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">48 s</text>
+<rect x="100.0" y="125.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="167.0" y="151.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">Linh</text>
+<rect x="235.0" y="125.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="302.0" y="151.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">35</text>
+<rect x="370.0" y="125.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="437.0" y="151.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">61 s</text>
+<rect x="100.0" y="165.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="167.0" y="191.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">Neema</text>
+<rect x="235.0" y="165.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="302.0" y="191.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">53</text>
+<rect x="370.0" y="165.0" width="135.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="437.0" y="191.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">45 s</text>
+</svg>

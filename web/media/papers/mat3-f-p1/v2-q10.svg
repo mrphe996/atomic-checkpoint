@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="200" fill="#fff"/>
+<rect x="45.0" y="70.0" width="80.0" height="80.0" rx="0" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<path d="M 45.0 70.0 L 75.0 45.0 L 155.0 45.0 L 125.0 70.0 Z" fill="#C5D6F0" stroke="#222222" stroke-width="2"/>
+<path d="M 125.0 70.0 L 155.0 45.0 L 155.0 125.0 L 125.0 150.0 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M45 150 L75 125 L155 125 M75 125 L75 45" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="100.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">P</text>
+<path d="M 240.0 150.0 L 270.0 80.0 L 300.0 150.0 Z" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<path d="M 270.0 80.0 L 330.0 45.0 L 360.0 115.0 L 300.0 150.0 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M240 150 L300 115 L360 115 M300 115 L330 45" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="300.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">Q</text>
+<path d="M 490.0 30.0 L 430.0 150.0 L 515.0 150.0 Z" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<path d="M 490.0 30.0 L 515.0 150.0 L 555.0 115.0 Z" fill="#7F9FD0" stroke="#222222" stroke-width="2"/>
+<path d="M490 30 L470 115 L555 115 M470 115 L430 150" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="490.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">R</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="130" viewBox="0 0 600 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="130" fill="#fff"/>
+<rect x="20.0" y="30.0" width="120.0" height="70.0" rx="8" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<text x="80.0" y="72.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">24 seats</text>
+<circle cx="48.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="112.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<rect x="165.0" y="30.0" width="120.0" height="70.0" rx="8" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<text x="225.0" y="72.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">24 seats</text>
+<circle cx="193.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="257.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<rect x="310.0" y="30.0" width="120.0" height="70.0" rx="8" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="72.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">24 seats</text>
+<circle cx="338.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="402.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<rect x="455.0" y="30.0" width="120.0" height="70.0" rx="8" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<text x="515.0" y="72.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">24 seats</text>
+<circle cx="483.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="547.0" cy="108.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>

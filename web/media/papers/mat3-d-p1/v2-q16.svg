@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="270" fill="#fff"/>
+<circle cx="200.0" cy="130.0" r="90.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="25.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">N</text>
+<text x="315.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">E</text>
+<text x="200.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">S</text>
+<text x="85.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">W</text>
+<line x1="200.0" y1="130.0" x2="200.0" y2="55.0" stroke="#DD0035" stroke-width="5"/><path d="M 203.9 63.1 L 200.0 55.0 L 196.1 63.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="200.0" cy="130.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="450.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">red arrow =</text>
+<text x="450.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">the torch beam</text>
+</svg>
