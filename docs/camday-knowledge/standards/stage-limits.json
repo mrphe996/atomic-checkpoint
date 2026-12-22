@@ -160,6 +160,68 @@
     "\\b(ions?|ionic|covalent|displacement reaction|convection|density|rate of reaction|surface area|photosynthes\\w*|symbol equation|group 1|conservation of mass|crystallis\\w*|xylem|transpiration|dna|genes?|chromosomes?|natural selection|kidneys?)\\b",
     "Stage 9 topic (parallel circuits are Stage 6)"
    ]
+  ],
+  "5": [
+   [
+    "\\b(arter\\w*|veins?|capillar\\w*|circulatory|puberty)\\b",
+    "blood vessels and puberty are Stage 6"
+   ],
+   [
+    "\\b(refract\\w*|series circuit|parallel circuit|reactants?)\\b",
+    "refraction, series/parallel circuits and reactants are Stage 6"
+   ],
+   [
+    "\\b(igneous|sedimentary|metamorphic|rock cycle)\\b",
+    "rock types are Stage 6"
+   ],
+   [
+    "\\b(photosynthesis|chlorophyll|cells? wall|nucleus)\\b",
+    "photosynthesis and cells are Stage 7+"
+   ]
+  ],
+  "4": [
+   [
+    "\\b(condens\\w*|evaporat\\w*|water vapour|solute|solvent)\\b",
+    "evaporation, condensation and solution words are Stage 5"
+   ],
+   [
+    "\\b(upthrust|air resistance|water resistance|friction force diagram)\\b",
+    "upthrust and air resistance are Stage 5"
+   ],
+   [
+    "\\b(pollinat\\w*|germinat\\w*|stamens?|stigma|ovary)\\b",
+    "pollination and germination are Stage 5"
+   ],
+   [
+    "\\b(oesophagus|intestines?|digesti\\w*|nutrients?)\\b",
+    "digestion is Stage 5"
+   ],
+   [
+    "\\b(tilted? axis|seasons?|vibrat\\w* per second|pitch)\\b",
+    "seasons and pitch are Stage 5"
+   ]
+  ],
+  "3": [
+   [
+    "\\b(particles?|condens\\w*|evaporat\\w*|chemical)\\b",
+    "particles are Stage 4, evaporation and condensation Stage 5"
+   ],
+   [
+    "\\b(conductors?|insulators?|circuits?|electric current)\\b",
+    "electricity is Stage 4"
+   ],
+   [
+    "\\b(vertebrates?|invertebrates?|exoskeletons?|vaccin\\w*)\\b",
+    "skeleton groups and vaccines are Stage 4"
+   ],
+   [
+    "\\b(reflect\\w*|ray diagram|energy transfer\\w*)\\b",
+    "reflection and energy transfer are Stage 4"
+   ],
+   [
+    "\\b(mantle|earthquakes?|tectonic|producers?|consumers?|herbivores?|carnivores?|omnivores?)\\b",
+    "the Earth's layers and producer/consumer words are Stage 4"
+   ]
   ]
  },
  "mat": {
@@ -221,6 +283,68 @@
    [
     "\\b(negative numbers? (multipl|divid)\\w*|multipl\\w* (two )?negative|recurring decimals?|reciprocals?|direct proportion graph)\\b",
     "Stage 7+ number work"
+   ]
+  ],
+  "5": [
+   [
+    "\\b(the mean|range of|mean and|average)\\b",
+    "the mean and the range are Stage 6 (Stage 5: mode and median)"
+   ],
+   [
+    "\\b(radius|diameter|circumference)\\b",
+    "parts of a circle are Stage 6"
+   ],
+   [
+    "\\b(cube numbers?|cubed|prime factors?|square roots?|highest common factor|lowest common multiple)\\b",
+    "cube numbers, prime factors, HCF and LCM are Stage 6+"
+   ],
+   [
+    "\\b(volume of|surface area)\\b",
+    "volume and surface area are Stage 7 (surface area Stage 6)"
+   ],
+   [
+    "\\b(reflex|vertically opposite)\\b",
+    "reflex angles and angles at crossing lines are later"
+   ]
+  ],
+  "4": [
+   [
+    "\\b(the mean|median|average)\\b",
+    "the median is Stage 5, the mean Stage 6 (the Stage 4 course uses the mode with dot plots)"
+   ],
+   [
+    "\\b(prime numbers?|composite|triangular numbers?)\\b",
+    "prime, composite and triangular numbers are Stage 5"
+   ],
+   [
+    "\\b(ratio|proportion)\\b",
+    "ratio and proportion are Stage 5"
+   ],
+   [
+    "\\b(scalene|isosceles|protractor|translat\\w*)\\b",
+    "triangle types, measuring angles in degrees with a protractor and translation are Stage 5"
+   ],
+   [
+    "\\b(line graph|time zones?)\\b",
+    "line graphs and time zones are Stage 5"
+   ]
+  ],
+  "3": [
+   [
+    "\\b(percent\\w*|decimals?|ratio)\\b|%",
+    "percentages, decimals and ratio are Stage 4-5"
+   ],
+   [
+    "\\b(negative|below zero|minus \\d)\\b|−\\d+ ?°",
+    "negative numbers are Stage 4"
+   ],
+   [
+    "\\b(acute|obtuse|degrees of turn|factors? of|remainder)\\b",
+    "acute/obtuse angles and factors are Stage 4"
+   ],
+   [
+    "\\b(mode|median|mean|line graph|net of)\\b",
+    "averages, line graphs and nets are later"
    ]
   ]
  }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="120" fill="#fff"/>
+<rect x="20.0" y="40.0" width="30.0" height="30.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="100.0" y="40.0" width="30.0" height="30.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="130.0" y="40.0" width="30.0" height="30.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="210.0" y="40.0" width="30.0" height="30.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="240.0" y="40.0" width="30.0" height="30.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="270.0" y="40.0" width="30.0" height="30.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="35.0" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">12 cm</text>
+<text x="130.0" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">18 cm</text>
+<text x="255.0" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">24 cm</text>
+<text x="35.0" y="25.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">3 cm</text>
+<text x="220.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">distance around the outside</text>
+</svg>

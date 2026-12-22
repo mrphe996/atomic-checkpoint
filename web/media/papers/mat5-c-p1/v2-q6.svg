@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="120" fill="#fff"/>
+<line x1="30.0" y1="80.0" x2="92.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="30.0" y1="80.0" x2="30.0" y2="18.0" stroke="#222222" stroke-width="1.5"/>
+<text x="30.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<line x1="200.0" y1="80.0" x2="262.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="200.0" y1="80.0" x2="250.8" y2="44.4" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Q</text>
+<line x1="350.0" y1="80.0" x2="412.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="350.0" y1="80.0" x2="302.5" y2="40.1" stroke="#222222" stroke-width="1.5"/>
+<text x="350.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">R</text>
+<line x1="470.0" y1="80.0" x2="532.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="470.0" y1="80.0" x2="496.2" y2="23.8" stroke="#222222" stroke-width="1.5"/>
+<text x="470.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">S</text>
+</svg>

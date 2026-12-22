@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="360" height="170" fill="#fff"/>
+<rect x="70.0" y="30.0" width="200.0" height="100.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">?</text>
+<text x="170.0" y="85.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">answer card</text>
+</svg>

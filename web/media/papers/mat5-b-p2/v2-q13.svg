@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="190" viewBox="0 0 340 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="340" height="190" fill="#fff"/>
+<line x1="30.0" y1="155.0" x2="310.0" y2="155.0" stroke="#222222" stroke-width="5"/>
+<line x1="170.0" y1="155.0" x2="207.1" y2="40.9" stroke="#222222" stroke-width="4"/>
+<text x="215.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">angle 1</text>
+<text x="120.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">angle 2</text>
+<circle cx="170.0" cy="155.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="170.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">table</text>
+</svg>

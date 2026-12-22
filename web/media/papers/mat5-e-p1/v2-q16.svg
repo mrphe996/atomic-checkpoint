@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="150" viewBox="0 0 460 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="460" height="150" fill="#fff"/>
+<path d="M 20.0 30.0 L 100.0 30.0 L 100.0 110.0 L 20.0 110.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">A</text>
+<path d="M 140.0 30.0 L 200.0 30.0 L 200.0 115.0 L 140.0 115.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">B</text>
+<path d="M 280.0 30.0 L 315.0 115.0 L 245.0 115.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">C</text>
+<path d="M 390.0 25.0 L 420.0 72.0 L 390.0 120.0 L 360.0 72.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="390.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">D</text>
+</svg>

@@ -14,6 +14,8 @@ import inspect, json, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PC2 = os.path.join(ROOT, 'content/private/pc2')
 sys.path.insert(0, os.path.join(PC2, 'figs'))
 MIN = {('Mathematics', 3): 40, ('Mathematics', 4): 40, ('Mathematics', 5): 45, ('Science', 3): 30, ('Science', 4): 30, ('Science', 5): 35}
+UNITS = {'cm': 'cms?|centimet(?:re|er)s?', 'mm': 'mms?|millimet(?:re|er)s?', 'm': 'ms?|met(?:re|er)s?', 'km': 'kms?|kilomet(?:re|er)s?', 'g': 'gs?|gm|grams?', 'kg': 'kgs?|kilos?|kilograms?', 'l': 'ls?|lit(?:re|er)s?', 'ml': 'mls?|millilit(?:re|er)s?',
+         '°': '°|degrees?', '°C': '° ?c?|degrees?(?: celsius)?|c', 'minutes': 'm|mins?|minutes?', 'hours': 'h|hrs?|hours?', 'seconds': 's|secs?|seconds?', 'cm²': 'cm ?[²2]|cm squared|square (?:cm|centimet(?:re|er)s?)', 'm²': 'm ?[²2]|m squared|square (?:m|met(?:re|er)s?)', 'N': 'n|newtons?', '%': '%|per ?cent'}
 SCI = {'3-1': 'BIO', '3-2': 'CHE', '3-3': 'PHY', '3-4': 'BIO', '3-4.4': 'ESS', '3-5': 'PHY', '3-6': 'ESS', '4-1': 'BIO', '4-2': 'PHY', '4-2.4': 'BIO', '4-3': 'CHE', '4-4': 'ESS', '4-4.4': 'BIO',
        '4-5': 'PHY', '4-5.4': 'ESS', '4-5.5': 'ESS', '4-6': 'PHY', '5-1': 'BIO', '5-2': 'PHY', '5-3': 'CHE', '5-4': 'BIO', '5-5': 'PHY', '5-6': 'ESS', '5-6.3': 'BIO', '5-6.4': 'BIO'}   # strand of a Science lesson
 SKILL = {1: 'REC', 2: 'IDE', 3: 'EXP', 4: 'CRI'}
@@ -33,7 +35,7 @@ def alt(a):   # one alternative -> regex source
     a = a.strip(); neg = a.startswith('~'); a = a.lstrip('~').strip(); num = re.fullmatch(r'[−-]?\d[\d.]*', a)
     if num: r = (r'(?<![\d.])' if a[0].isdigit() else r'[-−–]\s?') + re.escape(a.lstrip('−-')) + r'(?!\.?\d|\s*/)'
     else:
-        r = r'\s+'.join(re.escape(w).replace(r'\*', r'\w*').replace("'", ".?") for w in a.split())
+        r = r'\s+'.join(re.sub(r'(?<=\d)/(?=\d)', r'\\s*/\\s*', re.escape(w)).replace(r'\*', r'\w*').replace("'", ".?") for w in a.split())
         r = (r'\b' if re.match(r'\w', a) else '') + r + (r'\b' if re.search(r'\w$', a) else '')
     return rf"(?:\bnot|n.?t|\bnever|\bno|\bnone|\bcannot|\bwithout|\bstop\w*)\b[^.]{{0,30}}{r}" if neg else r
 
@@ -53,6 +55,7 @@ def guard(verdict, of, no):
 
 class A:   # a gap in a table: A(46), A('habitat', 'home'), A(0.5, tol=0.01), A(rx='^(?=.*x)')
     def __init__(self, v=None, *also, tol=None, rx=None, no=''):
+        v = re.sub(r'(?<=\d)/(?=\d)', r'\\/', v) if isinstance(v, str) and '\\/' not in v else v   # 5/12 is one answer, not two
         if rx: self.v = {'ans': f'/{rx}/i'}
         elif isinstance(v, (int, float)): self.v = {'ans': v, **({'tol': tol} if tol else {})}
         elif not also and not no and re.fullmatch(r'[\w ]+', str(v)): self.v = {'ans': str(v)}
@@ -63,7 +66,7 @@ class Question:
     def __init__(s, P, n, lead, **k): s.P, s.n, s.lead, s.k, s.parts = P, n, lead, k, []
 
     def strand(s):   # obj is '5Nc.04' (Maths) or '5-2.3' (Science lesson)
-        o = s.k['obj']; return {'N': 'NUM', 'G': 'GEO', 'S': 'STA'}.get(o[1:2]) or SCI.get(o) or SCI.get(o.split('.')[0]) or s.P.fail(s.n, f'unknown obj {o}')
+        o = s.k['obj']; return {'N': 'NUM', 'A': 'ALG', 'G': 'GEO', 'S': 'STA'}.get(o[1:2]) or SCI.get(o) or SCI.get(o.split('.')[0]) or s.P.fail(s.n, f'unknown obj {o}')
 
     def add(s, m, typ, prompt, fields, L, why, slip, model, ok=(), half=(), bad=()):
         letter = 'abcdef'[len(s.parts)]; rs = why + (f' Common mistake: {slip}' if slip else '')
@@ -76,8 +79,8 @@ class Question:
         t = f'{v:g}' if isinstance(v, float) else str(v); money = unit == '$'; show = f'${v:.2f}' if money and isinstance(v, float) else f'${t}' if money else f'{t} {unit}'.strip() if unit not in ('°', '%') else t + unit
         n = float(v) if re.fullmatch(r'-?\d+(\.\d+)?', t) else None
         measure = re.fullmatch(r'(k|c|m|d)?(m|g|l|L)[²³23]?|°C?|%|\$|cents?|hours?|minutes?|seconds?|days?|weeks?|N', unit)   # a wrong measure unit is not accepted in a sentence
-        core = (r'[-−–]\s?' if t[0] == '-' else r'(?<![-−–]\s)(?<![-−–\d.,:/])') + r'\$?\s?' * (unit == '$') + re.escape(t.lstrip('-')).replace(r',\ ', r'\s*,\s*') + (r'0*' if '.' in t else r'(?:\.0+)?' if n is not None else '') + r'(?!\d|[.,:/]\d|\s*/)'
-        u = rf'\s*{re.escape(unit)}' if unit and unit != '$' else ''; end = (u if need_unit else f'(?:{u})?') if measure else r'(?:\s+[a-z]+){0,6}'
+        core = (r'[-−–]\s?' if t[0] == '-' else r'(?<![-−–]\s)(?<![-−–\d.,:/])') + r'\$?\s?' * (unit == '$') + re.escape(t.lstrip('-')).replace(r',\ ', r'\s*,\s*').replace('/', r'\s*/\s*') + (r'0*' if '.' in t else r'(?:\.0+)?' if n is not None else '') + r'(?!\d|[.,:/]\d|\s*/)'
+        u = rf'\s*(?:{UNITS.get("l" if unit == "L" else unit[:-1] + "s" if unit in ("minutes", "hours") else unit, re.escape(unit))})' if unit and unit != '$' else ''; end = (u if need_unit else f'(?:{u})?') if measure else r'(?:\s+[a-z]+){0,6}'
         rx = r'/^(?![\s\S]*(?:\bnot\b|n.?t\b|\bor\b))(?:[\s\S]*=)?[^\d=]*' + core + end + r'\s*\.?\s*$/i'
         acc = ' | '.join(dict.fromkeys(([show] if need_unit else [t, show]) + [str(a) for a in also] + [rx]))
         return s.add(m, 'short', prompt, [('accept', acc)], L, why or f'{m} mark for {show}.', slip, why and f'{why} Answer: {show}' or show, (show, f'It is {show}.', *ok), (), ([f'{n + 1:g}', f'{n * 10 or 7:g}'] if n is not None else []) + list(bad))
@@ -88,10 +91,22 @@ class Question:
         rx = '/^' + guard(verdict, of, no) + r'[\s\S]*' + alts('/'.join(words)) + '/i'
         return s.add(m, 'short', prompt, [('accept', ' | '.join(plain + [rx]) if not (no or verdict) else rx)], L, why or f'{m} mark for {plain[0]}.', slip, plain[0], (plain[0], *ok), (), bad or s.P.fail(s.n, 'word: give 1 or more bad answers'))
 
+    def every(s, m, prompt, items, L=2, why='', slip='', ok=(), bad=()):
+        """write ALL numbers or letters that fit, in any order: nothing missing, nothing extra"""
+        its = [str(i) for i in items]; num = all(re.fullmatch(r'[-−]?\d+(\.\d+)?', i) for i in its); tok = r'(?<![\d.])\d+(?:\.\d+)?' if num else r'\b[A-Z]\b'
+        rx = '/^' + ''.join(rf'(?=[\s\S]*{alt(i)})' for i in its) + rf'(?!(?:[\s\S]*?{tok}){{{len(its) + 1}}})/i'
+        return s.add(m, 'short', prompt, [('accept', rx)], L, why or 'All of them and no others.', slip, ', '.join(its), (', '.join(its), ' and '.join(reversed(its)), *ok), (), (', '.join(its[:-1]) or '0', *bad))
+
+    def time(s, m, prompt, t, half='', L=1, why='', slip='', ok=(), bad=()):
+        """a clock time '3:20'; half='pm' or 'am' when the learner must write it; a 24-hour answer is just its digits ('15:20')"""
+        h, mi = t.split(':'); body = rf'(?<!\d)0?{int(h)}\s?[:.]\s?{mi}(?!\d)' + (rf'|(?<!\d){int(h)}\s*(?:o.?clock\s*)?(?=[ap]\.?m|$)' if mi == '00' else ''); other = {'am': 'pm', 'pm': 'am'}.get(half, '')
+        g = (rf'(?=[\s\S]*{half[0]}\.?\s?m\b)(?![\s\S]*\d\s*{other[0]}\.?\s?m\b)' if half else ''); show = f'{t} {half}'.strip()
+        return s.add(m, 'short', prompt, [('accept', f'/^{g}[\\s\\S]*(?:{body})/i')], L, why or f'{m} mark for {show}.', slip, show, (show, f'It is {show}.', *ok), (), (f'{int(h) % 12 + 1}:{mi} {half}', *([f'{t} {other}', t] if half else []), *bad))
+
     def order(s, m, prompt, items, L=1, why='', slip=''): return s.add(m, 'order', prompt, [('spec', J({'items': list(map(str, items))}))], L, why or 'All in the right order.', slip, ' → '.join(map(str, items)))
 
     def table(s, m, prompt, head, rows, L=1, why='', slip=''):
-        gaps = [f'{r[0] if not isinstance(r[0], A) else ""}: {c.v["ans"]}' for r in rows for c in r if isinstance(c, A)]; show = why if any(str(c.v['ans']).startswith('/') for r in rows for c in r if isinstance(c, A)) else '; '.join(gaps)
+        gaps = [(f'{r[0]}: ' if not isinstance(r[0], A) else '') + str(c.v["ans"]) for r in rows for c in r if isinstance(c, A)]; show = why if any(str(c.v['ans']).startswith('/') for r in rows for c in r if isinstance(c, A)) else '; '.join(gaps)
         return s.add(m, 'table', prompt, [('spec', J({'head': head, 'rows': [[c.v if isinstance(c, A) else str(c) for c in r] for r in rows]}))], L, why or 'All gaps right.', slip, show)
 
     def plot(s, m, prompt, x, y, pts, L=2, why='', slip=''):   # x and y = (min, max, step, label)
@@ -110,6 +125,9 @@ class Question:
         """an explanation: pts = [(what it says, group, group ...)]; need = points for full marks"""
         need = need or min(m, len(pts))
         if len(ok) < 1 or len(bad) < 2: s.P.fail(s.n, 'say: give 1 or more ok and 2 or more bad learner answers')
+        for p in pts:
+            for x in p[1:]:
+                if re.search(r'\\(?!/)', x) or any(not a.strip(' *~') for a in re.split(r'(?<!\\)/', x)): s.P.fail(s.n, f'say: "{x}": groups are plain words with / * ~, no patterns, no lone *')
         g = guard(verdict, of, no); f = [('point', f'{p[0].replace(" = ", " is ")} = ^{g}' + ''.join(rf'(?=[\s\S]*{alts(x)})' for x in p[1:])) for p in pts]
         return s.add(m, 'explain', prompt, f + [('need', need)], L, why or f'{m} mark(s): ' + '; '.join(p[0] for p in pts) + '.', slip, model or s.P.fail(s.n, 'say: model missing'), (model, *ok), half, bad)
 
@@ -121,7 +139,7 @@ class Paper:
     def __init__(s, pid, note=''):
         c, st, x = pid.split('-'); s.id = pid; s.stage = int(c[3:]); s.subject = {'mat': 'Mathematics', 'sci': 'Science'}[c[:3]]; s.set = st.upper(); s.num = int(x[1:])
         s.level = 'normal' if s.set <= 'E' else 'hard'; s.qs, s.cases, s.errs = [], [], []; s.src = os.path.abspath(inspect.stack()[1].filename)
-        s.note = note or ('Do not use a calculator.' if s.subject[0] == 'M' and s.num == 1 else 'You may use a calculator.' if s.subject[0] == 'M' else 'Answer every question.')
+        s.note = note or f"A{' harder' if s.level == 'hard' else ''} Camday paper in the format of an end-of-year Cambridge Primary {s.subject} test. " + (f"You may {'use' if s.num == 2 else 'not use'} a calculator. Show your working: it can earn marks. " if s.subject[0] == 'M' else '') + 'All questions are Camday originals written from the public curriculum framework.'
         s.max = 40 if s.stage == 5 else 30; s.min = MIN[(s.subject, s.stage)]
 
     def fail(s, n, msg): s.errs.append(f'Q{n}: {msg}'); return '?'

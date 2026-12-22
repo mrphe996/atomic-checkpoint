@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="145" viewBox="0 0 440 145" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="145" fill="#fff"/>
+<path d="M 15.0 40.0 L 105.0 40.0 L 90.0 110.0 L 30.0 110.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">134</text>
+<text x="60.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">balls</text>
+<path d="M 120.0 40.0 L 210.0 40.0 L 195.0 110.0 L 135.0 110.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="165.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">250</text>
+<text x="165.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">balls</text>
+<path d="M 225.0 40.0 L 315.0 40.0 L 300.0 110.0 L 240.0 110.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="270.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">316</text>
+<text x="270.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">balls</text>
+<path d="M 330.0 40.0 L 420.0 40.0 L 405.0 110.0 L 345.0 110.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="375.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">410</text>
+<text x="375.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">balls</text>
+</svg>
