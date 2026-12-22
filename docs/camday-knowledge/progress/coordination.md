@@ -682,3 +682,8 @@ Technical:
   - `docs/camday-knowledge/progress/project-status.json`: Claude only.
 - **Never edit (owner rule):** videos, Science experiments, Check Progress papers, learner data, Supabase functions
   (no deletes, no production deploys).
+
+## 9. Admin dashboard prototype (branch `admin-hq`, 22 Dec 2026)
+
+- New files only: `web/hq/*` and `tests/hq-core.test.mjs`. No change to `web/app.js`, `web/admin.js`, migrations or edge functions.
+- Not on `staging` or `main` until the owner approves it. It reads the existing `admin_*` functions and writes nothing.
