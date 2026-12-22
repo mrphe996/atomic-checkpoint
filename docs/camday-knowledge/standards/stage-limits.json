@@ -203,8 +203,8 @@
   ],
   "3": [
    [
-    "\\b(particles?|condens\\w*|evaporat\\w*|chemical)\\b",
-    "particles are Stage 4, evaporation and condensation Stage 5"
+    "\\b(particles?|condens\\w*|chemical)\\b",
+    "particles are Stage 4, condensation Stage 5"
    ],
    [
     "\\b(conductors?|insulators?|circuits?|electric current)\\b",
@@ -215,8 +215,8 @@
     "skeleton groups and vaccines are Stage 4"
    ],
    [
-    "\\b(reflect\\w*|ray diagram|energy transfer\\w*)\\b",
-    "reflection and energy transfer are Stage 4"
+    "\\b(ray diagram|energy transfer\\w*)\\b",
+    "ray diagrams and energy transfer are Stage 4"
    ],
    [
     "\\b(mantle|earthquakes?|tectonic|producers?|consumers?|herbivores?|carnivores?|omnivores?)\\b",

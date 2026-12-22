@@ -101,7 +101,7 @@ class Question:
     def oneof(s, m, prompt, valid, unit='', L=2, why='', slip='', ok=(), bad=()):
         """'write ONE number that fits': valid = every number that fits; an answer with a second number earns nothing"""
         v = [f'{x:g}' if isinstance(x, float) else str(x) for x in valid]
-        rx = r'/^(?![\s\S]*\bor\b)[^\d=]*(?<![\d.])(?:' + '|'.join(re.escape(x) + (r'0*' if '.' in x else '') for x in v) + r')(?!\d|[.,]\d|\s*\/)[^\d]*$/i'
+        rx = r'/^(?![\s\S]*\bor\b)[^\d=]*(?<![\d.])(?:' + '|'.join(re.escape(x).replace('/', r'\/') + (r'0*' if '.' in x else '') for x in v) + r')(?!\d|[.,]\d|\s*\/)[^\d]*$/i'
         return s.add(m, 'short', prompt, [('accept', rx)], L, why or 'Any one of: ' + ', '.join(v[:12]) + ('.' if len(v) < 13 else ' ...'), slip, f'{v[0]} {unit}'.strip(), (v[0], f'{v[-1]} {unit}'.strip(), *ok), (), (f'{v[0]} or {v[-1]}' if len(v) > 1 else '0', *bad))
 
     def time(s, m, prompt, t, half='', L=1, why='', slip='', ok=(), bad=()):
