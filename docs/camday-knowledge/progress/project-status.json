@@ -48,7 +48,7 @@
   "sci4": "LOADED (22 Dec: 20 papers, 30 marks / 30 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 26 repeats replaced) - awaiting owner review",
   "mat3": "LOADED (22 Dec: 20 papers, 30 marks / 40 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 24 repeats replaced) - awaiting owner review",
   "sci3": "LOADED (22 Dec: 20 papers, 30 marks / 30 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 27 repeats replaced) - awaiting owner review",
-  "mat2": "NOT_STARTED (print-only, 10 papers + separate answer key; sample set to the owner first)",
+  "mat2": "SAMPLE READY (22 Dec: mat2-p1 and sci2-p1, 20 marks / 30 min, kit tools/pc_print.py, scripts in content/private/pc2/print, test tests/e2e_pcp.py; PDFs sent to the owner; web/content/pcp stays out of git until the owner approves the form and the way the key is given)",
   "sci2": "NOT_STARTED (as mat2)",
   "mat1": "NOT_STARTED (as mat2)",
   "sci1": "NOT_STARTED (as mat2)"

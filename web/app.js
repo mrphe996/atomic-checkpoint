@@ -3209,11 +3209,27 @@
       el('p', { class: 'muted small' }, 'Each learner counts once, with their best score; equal scores are split by the quicker time. ',
         st.learner && st.learner.leaderboard_opt_in ? 'Your nickname is shown to others. ' : 'Others see you as “Camday learner”. ', el('a', { href: '#settings' }, 'Change this in Settings'), '.'));
   }
+  // Stages 1–2 (owner 22 Dec): Progress Check papers are only to print, each with a separate answer key; no exam room and no marking. Papers 1 and 2 are free.
+  const PCP_ID = /^(mat|sci)[12]-p\d+$/, pcpOpen = p => p.number <= 2 || Core.enrolled(p.course) || Core.S.tester || ((Core.S.me || {}).profile || {}).role === 'admin';
+  const pcpList = async g => { try { return (await (await fetch('content/pcp/index.json')).json()).filter(p => p.course === g); } catch (e) { return []; } };
+  const pcpCard = (p, guest) => { const hard = p.level === 'hard', open = pcpOpen(p), free = p.number <= 2;
+    return el('article', { class: 'pcc' + (open ? '' : ' locked'), 'data-level': hard ? 'hard' : 'normal' },
+      el('div', { class: 'pcchead' }, el('span', { class: 'pccno', 'aria-hidden': 'true' }, String(p.number).padStart(2, '0')), el('div', {}, el('h3', {}, `Paper ${p.number}`), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.course)}`)),
+        el('span', { class: 'pccprice ' + (free ? 'free' : 'paid') }, free ? 'Free' : 'Paid')),
+      el('div', { class: 'pcctags' }, el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
+      guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to print') : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + p.course }, svgI('lock', 16), 'Unlock with the course') : el('a', { class: 'pccgo', href: '#pcd-' + p.id }, svgI('download', 16, '#fff'), 'Print the paper'),
+      guest || !open ? null : el('div', { class: 'pccmore' }, el('a', { class: 'pccdl ms', href: '#pcms-' + p.id }, svgI('download', 16), 'Answer key'))); };
+  async function viewPcPaper(id, key) {
+    let P, K; try { P = await (await fetch(`content/pcp/${id}.json`)).json(); if (key) K = await (await fetch(`content/pcp/${id}.key.json`)).json(); } catch (e) { return go('pc'); }
+    if (isGuest() || !pcpOpen(P)) return go('pc-' + P.course);
+    const src = x => { x.img = `media/papers/${id}/${x.img}`; }; P.sections.forEach(x => x.qs.forEach(q => { if (q.img) src(q); q.parts.forEach(p => p.match && p.match.l.filter(l => l.img).forEach(src)); }));
+    await viewPcPrint(null, !!key, { ...P, stage: P.course, kind: 'pcp', key: K && K.answers, line: `Paper ${P.number}`, items: [] });
+  }
   const pcBand = pct => pct >= 80 ? 'Excellent' : pct >= 60 ? 'Good work' : pct >= 40 ? 'Getting there' : 'Keep practising';
   async function viewPc(stage) {
     const S = stage || Core.STAGE, guest = isGuest(), tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main();
     const [list, mine] = await Promise.all([pcList(S), guest ? [] : pcMine()]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
-    pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
+    pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, Core.levelOf(S) <= 2 ? 'Papers to print and do with a pencil. An adult checks them with the answer key.' : 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
     // subject filter: only the stage being studied (the level of this course), one tab per subject the learner has at that stage
     const lv = Core.levelOf(S), subs = Core.subjectKeys(lv).filter(g => g === S || !guest && !Core.stageLocked(g) && (Core.enrolled(g) || Core.S.tester)), short = g => ({ Science: 'Science', Mathematics: 'Mathematics' }[Core.subjectOf(g)] || 'English');
     // stage picker: only the stages the learner studies (most learners have one); switching keeps the subject when they have it there
@@ -3222,7 +3238,9 @@
     const stagePick = lvs.length > 1 ? el('label', { class: 'pcflabel pcfsel' }, el('span', { class: 'sr' }, 'Stage'), el('select', { 'aria-label': 'Stage', onchange: ev => go('pc-' + toLv(Number(ev.target.value))) }, ...lvs.map(L => el('option', { value: String(L), selected: L === lv ? '' : null }, `Stage ${L}`)))) : el('span', { class: 'pcflabel' }, `Stage ${lv}`);
     m.append(el('div', { class: 'pcfilter' }, stagePick, el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
       ...subs.map(g => el('a', { href: '#pc-' + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
-    if (guest) m.append(guestWall('Sign up free to sit a Progress Check paper'));
+    const pcp = lv <= 2 ? await pcpList(S) : []; if (tok !== UI.pcTok || $main() !== m) return;
+    if (guest) m.append(guestWall('Sign up free to ' + (pcp.length ? 'print' : 'sit') + ' a Progress Check paper'));
+    if (pcp.length) { m.append(el('div', { class: 'pcgrid', id: 'pcList' }, ...pcp.map(p => pcpCard(p, guest)))); return; }
     if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
       return; }
     const fdate = t => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
@@ -3466,19 +3484,20 @@
   // server's `result`, never sooner). Printed through the browser's "Save as PDF", with a copy line on every page.
   async function viewPcPrint(id, ms, P0) {   // P0: a paper already in hand (the Unit Test), printed the same way
     const m = $main(); let P = P0, R, ut = !!P0; if (ut) id = P0.id + '-' + P0.number;
-    const eou = ut && P0.kind === 'eou';
+    const pcp = ut && P0.kind === 'pcp', eou = ut && (P0.kind === 'eou' || pcp), eouName = pcp ? 'Progress Check' : 'End of Unit Test';   // both: a paper in sections with a separate answer key (CamDocs.eouSheet)
     try { if (ut) { } else if (ms) { R = await Backend.paper('result', { id, learnerId: st.id }); P = R.paper; } else P = (await Backend.paper('get', { id, learnerId: st.id })).paper; }
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
       el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: '#pc' }, 'All papers')))); return; }
     // anti-copy (same as the worksheets): the verification box on the front page, the code and copy line in every page footer, a faint brand mark
     const L = wsLearner(), ck = `atomic.pcdl.${st.id}.${id}${ms ? '.ms' : ''}`; let serial = 1; try { serial = Number(localStorage.getItem(ck) || 0) + 1; localStorage.setItem(ck, String(serial)); } catch (e) { }
-    const info = Paper.copyInfo(`${ut ? 'UT' : 'PC'}-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : ut ? 'ut_paper_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
+    const info = Paper.copyInfo(`${ut && !pcp ? 'UT' : 'PC'}-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : ut && !pcp ? 'ut_paper_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
     const copy = `Issued to ${info.name} (${info.lid}) · ${info.when} · Copy #${info.serial}`;
     let body;
     if (eou) {
       await CamDocs.ready(); await CamDocs.preload(P.sections.flatMap(x => x.qs.flatMap(q => [q.fig, ...q.parts.map(p => p.fig)])));
       body = el('article', { class: 'pcsheet' + (ms ? ' pcms' : ''), id: 'pcSheet', 'data-maths': '1' }, ...(ms ? [CamDocs.eouKey(P, P.key || {})] : [...CamDocs.eouSheet(P), el('p', { class: 'pctotal', style: 'text-align:center;margin-top:8mm' }, 'END OF TEST')]));
+      if (pcp && !ms) body.querySelectorAll('.pcprompt').forEach(x => { if (x.textContent.includes('☐')) x.innerHTML = x.innerHTML.replace(/☐/g, '<i class="cd-wbox"></i>'); });   // a big box to write in
     } else if (ut) {   // Unit Test items carry drawn figures, options, grids and tables: the worksheet's paper renderer (web/docs.js) draws each one
       await CamDocs.ready(); await CamDocs.preload(P.items.map(q => q.fig));
       body = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, ...P.items.map((q, i) => CamDocs.question(q, i + 1, Core.IS_MATHS)));
@@ -3496,24 +3515,25 @@
           return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', {}, s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); })))); }
     body.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
-    const tag = eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line} · End of Unit Test` : ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`, doc = eou ? 'Camday End of Unit Test' : ut ? 'Camday Unit Test' : 'Camday Progress Check';
+    const tag = eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line} · ${eouName}` : ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`, doc = eou ? 'Camday ' + eouName : ut ? 'Camday Unit Test' : 'Camday Progress Check';
     if (!ms && !ut) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
     // the front page and the document foot come from CamDocs (web/docs.js): one builder for Check Progress papers and the lesson worksheets
-    const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? 'END OF UNIT TEST' : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line} · End of Unit Test${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
+    const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
       time: ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`, names: !ms, copy,
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
+        : pcp ? [['FOR THE LEARNER', ['Answer all the questions.', 'Write or draw your answers on this paper.', 'You need a pencil, a rubber and coloured pencils.']], ['FOR THE ADULT', ['You may read the questions aloud. Please do not explain the answers.', `The total mark is ${P.max}. The marks are in brackets [ ]. The answer key is a separate file.`]]]
         : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', eou ? 'Questions are grouped by skill (A, B, C…). The last question in each part, marked ★, is a harder thinking question. Show all your working.' : 'Show your working for any calculation.', ut && !P.calculator ? 'You may use a ruler. Do not use a calculator.' : 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
     const foot = CamDocs.paperFoot({ line: `${doc} · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') }, front, body, foot);
+    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (pcp ? ' young' : '') }, front, body, foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
     pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`${doc} · ${eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line.split(' · ')[0]}` : tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
     document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
-    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: ut ? '#test' : '#pc-' + pcKey(P) }, ut ? '← Unit Test' : '← All papers'), eou ? el('a', { class: 'btn small', id: 'eouSwap', href: ms ? '#eou' : '#eouk' }, ms ? 'The paper' : 'Answer key') : null,
+    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: ut && !pcp ? '#test' : '#pc-' + (pcp ? P.course : pcKey(P)) }, ut && !pcp ? '← Unit Test' : '← All papers'), eou ? el('a', { class: 'btn small', id: 'eouSwap', href: pcp ? (ms ? '#pcd-' : '#pcms-') + P.id : ms ? '#eou' : '#eouk' }, ms ? 'The paper' : 'Answer key') : null,
       el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { document.body.classList.add('pc-print'); setTimeout(() => { try { window.print(); } catch (e) { } document.body.classList.remove('pc-print'); }, 80); } }, svgI('download', 16), ms ? (eou ? 'Download answer key (PDF)' : 'Download mark scheme (PDF)') : 'Download paper (PDF)'),
       el('small', { class: 'muted' }, 'Choose "Save as PDF" in the print window.')),
       body);
@@ -4875,7 +4895,7 @@
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }
-      else if (pcm && st) { if (pcm[1] === 'pcx') await viewPcExam(pcm[2]); else if (pcm[1] === 'pcd' || pcm[1] === 'pcms') await viewPcPrint(pcm[2], pcm[1] === 'pcms'); else await viewPcResult(pcm[2], Number(pcm[3]) || 0); }
+      else if (pcm && st) { if (pcm[1] === 'pcx') await viewPcExam(pcm[2]); else if (PCP_ID.test(pcm[2])) await viewPcPaper(pcm[2], pcm[1] === 'pcms'); else if (pcm[1] === 'pcd' || pcm[1] === 'pcms') await viewPcPrint(pcm[2], pcm[1] === 'pcms'); else await viewPcResult(pcm[2], Number(pcm[3]) || 0); }
       else if (/^pc(-\d+)?$/.test(r) && st) await viewPc(Number(r.slice(3)) || 0);
       else if (/^game-[a-z]+$/.test(r)) await viewGame(r.slice(5));
       else if (chm) { if (chm[1] === 'chl') await viewChList(chm[2]); else if (!st) go('signin'); else if (chm[1] === 'chx') await viewChExam(chm[2], chm[3]); else if (chm[1] === 'chp') await viewChPractice(chm[2], chm[3]); else await viewChResult(chm[2], chm[3]); }

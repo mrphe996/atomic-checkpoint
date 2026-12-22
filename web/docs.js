@@ -53,6 +53,9 @@ window.CamDocs = (function () {
 .cd-opts{list-style:none;margin:1mm 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:1.6mm 6mm}.cd-opts.two{grid-template-columns:1fr 1fr}
 .cd-opts li{display:flex;gap:2.2mm;align-items:baseline}.cd-opts li b{min-width:3.5mm}
 .cd-inl{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:1mm 0;font-size:11.5pt}.cd-inl>div{display:flex;align-items:baseline;gap:1.5mm;white-space:nowrap}.cd-inl em{flex:1;min-width:18mm;border-bottom:.6pt dotted #222}
+.pcprint.young .pcprompt,.pcprint.young .cd-order,.pcprint.young .cd-match{font-size:15pt;line-height:1.55}.pcprint.young .pcfig img{width:108mm;max-width:100%}.pcprint.young .cd-ansl{font-size:13pt}.pcprint.young .pcqn,.pcprint.young .pcpl{font-size:14pt;padding-top:.6mm}.pcprint.young .pclines i{height:12mm}
+.cd-wbox{display:inline-block;width:15mm;height:11mm;border:1pt solid #222;border-radius:1.5mm;vertical-align:middle;margin:0 1mm}.cd-order{display:flex;flex-wrap:wrap;gap:4mm 7mm;margin:3mm 0}.cd-order span{display:inline-flex;align-items:center;gap:2mm}
+.cd-match{display:flex;justify-content:space-between;width:125mm;max-width:100%;margin:3mm 0}.cd-match p{display:flex;align-items:center;gap:4mm;height:24mm;margin:0}.cd-match>div:first-child p{justify-content:flex-end}.cd-match i{width:2.6mm;height:2.6mm;border-radius:50%;background:#222;flex:none}.cd-match img{height:22mm}
 .cd-star{display:block;font-size:10pt;line-height:1;margin-top:1mm}
 .cd-ring{display:flex;flex-wrap:wrap;gap:3mm 9mm;margin:1mm 0 2mm;font-size:11.5pt}
 .cd-box{display:inline-block;width:3.6mm;height:3.6mm;border:.7pt solid #222;flex:none;vertical-align:-.5mm}
@@ -200,13 +203,16 @@ window.CamDocs = (function () {
     if (p.table) out.push(table(p.table, 'pcmstab pcfill cd-ws'));
     if (p.ring) out.push(h('p', { class: 'cd-small' }, p.ringAll ? 'Draw a ring around each correct one.' : 'Draw a ring around the correct answer.'), h('div', { class: 'cd-ring' }, p.ring.map(x => rich(x, 'span'))));
     if (p.tf) out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'True'), h('th', {}, 'False')), p.tf.map(x => h('tr', {}, rich(x, 'td'), h('td', {}, h('span', { class: 'cd-box' })), h('td', {}, h('span', { class: 'cd-box' }))))));
+    // Stages 1–2 papers: draw a line from each left thing to a right one; write numbers (or numbers in order) in big boxes
+    if (p.match) out.push(h('div', { class: 'cd-match' }, h('div', {}, p.match.l.map(x => h('p', {}, x.img ? h('img', { src: x.img, alt: '' }) : rich(x), h('i')))), h('div', {}, p.match.r.map(x => h('p', {}, h('i'), rich(x))))));
+    if (p.order) out.push(h('div', { class: 'cd-order' }, p.order.map(x => h('span', {}, h('i', { class: 'cd-wbox' }), x ? rich(x) : null))));
     if (p.lines) out.push(lines(p.lines));
-    if (p.a != null) [].concat(p.a).forEach(a => out.push(ansLine(a, p.unit || '')));
+    if (p.a != null) [].concat(p.a).forEach(a => out.push(p.unit ? h('div', { class: 'cd-ansl' }, a, h('em'), ' ' + p.unit) : ansLine(a, '')));
     return out;
   }
   function eouQuestion(q) {
     const qb = h('div', { class: 'pcqbody' }), solo = q.parts.length === 1 && !q.parts[0].l, mk = q.parts.reduce((t, p) => t + p.m, 0);
-    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...gaps(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.table ? table(q.table, 'pctable') : null));
+    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...gaps(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.img ? h('figure', { class: 'pcfig' }, h('img', { src: q.img, alt: q.alt || 'picture' })) : null, q.table ? table(q.table, 'pctable') : null));
     // short parts (a calculation and its answer space, nothing else) sit two to a row, as on the school papers; their marks show once, for the question
     const short = p => p.l && p.a != null && !Array.isArray(p.a) && !p.lines && !p.ring && !p.tf && !p.fig && !p.table && !p.unit && String(p.q || '').length + String(p.a).length <= 30;   // prompt and answer label must fit half a line
     if (q.parts.length > 1 && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(gaps(p.q)), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
@@ -216,7 +222,7 @@ window.CamDocs = (function () {
   }
   const eouMax = P => P.sections.reduce((t, s) => t + s.qs.reduce((u, q) => u + q.parts.reduce((v, p) => v + p.m, 0), 0), 0);
   function eouSheet(P) {
-    return P.sections.map(s => [h('div', { class: 'cd-lvl', 'data-section': s.k }, h('b', {}, `${s.k}  ${s.title}`), h('span', {}, s.code || '')), ...s.qs.map(eouQuestion)]).flat();
+    return P.sections.map(s => [s.title && h('div', { class: 'cd-lvl', 'data-section': s.k }, h('b', {}, `${s.k}  ${s.title}`), h('span', {}, s.code || '')), ...s.qs.map(eouQuestion)]).flat().filter(Boolean);
   }
   // the separate answer key: one row per part, the answer and the marks (method notes for the teacher or parent)
   function eouKey(P, K) {
