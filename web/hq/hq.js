@@ -53,7 +53,7 @@
   async function each(items, fn, verb, step) {
     const done = [], failed = [];
     for (const x of items) { step(done.length + failed.length + 1); try { await fn(x); done.push(x); } catch (e) { failed.push({ ...x, why: e instanceof TypeError ? 'mất kết nối' : e.message }); } }
-    S.flash = { verb, done, failed, src: S.src }; await load();
+    S.flash = { verb, done, failed, src: S.src }; await load(); render();
   }
 
   async function load() {
@@ -244,11 +244,11 @@
   }
   function render() {
     const id = MODULES.some(m => m[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'today', M = MODULES.find(m => m[0] === id), d = calc(), root = document.getElementById('hq'), on = !!sess(), open = root.querySelector('.menu-on'), y = scrollY;
+    const src = el('select', { 'aria-label': 'Nguồn số liệu', onchange: () => { S.src = src.value; store('src', S.src); S.d = null; S.err = ''; S.health = null; S.flash = null; S.pick.sel.clear(); loadPc(); render(); load(); } }, Object.entries(SRC).map(([k, v]) => el('option', { value: k }, v.t))); src.value = S.src;
     const groups = [...new Set(MODULES.map(m => m[2]))], side = el('aside', { id: 'side' }, el('a', { class: 'logo', href: '#today' }, el('img', { src: '../camday_icon.svg', alt: '', width: 32, height: 32 }), el('b', {}, 'Camday'), el('span', {}, 'Điều hành')),
       el('nav', { 'aria-label': 'Các mục' }, groups.map(g => el('div', {}, el('h3', {}, g), MODULES.filter(m => m[2] === g).map(m => el('a', { href: '#' + m[0], 'aria-current': m[0] === id ? 'page' : null }, icon(m[0]), m[1], m[0] === 'today' && d && d.todo.length ? el('em', {}, String(d.todo.length)) : null))))),
       el('label', { class: 'src' }, el('span', {}, 'Số liệu lấy từ'), src),
       el('div', { class: 'foot' }, el('button', { class: 'lnk', type: 'button', onclick: () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store('theme', t); } }, 'Đổi nền'), on ? el('button', { class: 'lnk', type: 'button', onclick: () => { sess(null); S.d = null; S.flash = null; S.pick.sel.clear(); render(); } }, 'Đăng xuất') : null));
-    const src = el('select', { 'aria-label': 'Nguồn số liệu', onchange: () => { S.src = src.value; store('src', S.src); S.d = null; S.err = ''; S.health = null; S.flash = null; S.pick.sel.clear(); loadPc(); render(); load(); } }, Object.entries(SRC).map(([k, v]) => el('option', { value: k }, v.t))); src.value = S.src;
     const top = el('div', { class: 'top' }, el('button', { class: 'ib burger', type: 'button', 'aria-label': 'Mở menu', 'aria-controls': 'side', onclick: () => shell.classList.toggle('menu-on') }, icon('menu')), el('div', { class: 'tt' }, el('h1', {}, M[1]), el('p', {}, M[4])),
       el('div', { class: 'tools' }, on ? el('button', { class: 'ib', type: 'button', 'aria-label': 'Tải lại số liệu', disabled: S.busy, onclick: load }, icon('refresh')) : null));
     let body; try { body = M[3] && !on ? [login()] : M[3] && !d ? [S.err ? el('div', { class: 'note bad', role: 'alert' }, S.err, ' ', el('button', { class: 'lnk', type: 'button', onclick: load }, 'Thử lại')) : el('div', { class: 'card load', role: 'status' }, 'Đang đọc số liệu…')] : VIEW[id](d); } catch (e) { console.error(e); body = [el('div', { class: 'note bad', role: 'alert' }, 'Mục này chưa hiện được: ' + e.message)]; }
