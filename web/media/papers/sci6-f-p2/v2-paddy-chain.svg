@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" viewBox="0 0 760 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="170" fill="#fff"/>
+<rect x="12.0" y="30.0" width="158.0" height="56.0" rx="12" fill="#F3F7EF" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="91.0" y="64.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">rice plant</text>
+<rect x="204.0" y="30.0" width="158.0" height="56.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="283.0" y="64.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">planthopper</text>
+<line x1="172.0" y1="58.0" x2="202.0" y2="58.0" stroke="#222222" stroke-width="2.5"/><path d="M 191.2 63.2 L 202.0 58.0 L 191.2 52.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="396.0" y="30.0" width="158.0" height="56.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="475.0" y="64.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">frog</text>
+<line x1="364.0" y1="58.0" x2="394.0" y2="58.0" stroke="#222222" stroke-width="2.5"/><path d="M 383.2 63.2 L 394.0 58.0 L 383.2 52.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="588.0" y="30.0" width="158.0" height="56.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="667.0" y="64.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">egret</text>
+<line x1="556.0" y1="58.0" x2="586.0" y2="58.0" stroke="#222222" stroke-width="2.5"/><path d="M 575.2 63.2 L 586.0 58.0 L 575.2 52.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="91.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">insecticide in each</text>
+<text x="91.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">kilogram of the body</text>
+<rect x="235.0" y="114.0" width="96.0" height="38.0" rx="6" fill="#fff" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="283.0" y="139.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">0.2 mg</text>
+<rect x="427.0" y="114.0" width="96.0" height="38.0" rx="6" fill="#fff" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="475.0" y="139.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">2 mg</text>
+<rect x="619.0" y="114.0" width="96.0" height="38.0" rx="6" fill="#fff" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="667.0" y="139.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">20 mg</text>
+</svg>
