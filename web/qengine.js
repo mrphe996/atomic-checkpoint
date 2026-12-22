@@ -216,7 +216,7 @@
       }
       case 'para': {
         const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0;
-        const ta = el('textarea', { rows: 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write a paragraph in English: ${sMin}${sMax && sMax !== sMin ? '–' + sMax : ''} full sentences${wMin ? `, at least ${wMin} words` : ''}.` });
+        const ta = el('textarea', { rows: 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English: ${sMin}${sMax && sMax !== sMin ? '–' + sMax : ''} full sentence${(sMax || sMin) > 1 ? 's' : ''}${wMin ? `, at least ${wMin} words` : ''}.` });
         ta.value = typeof resp === 'string' ? resp : '';
         const cnt = el('p', { class: 'pcount muted', 'aria-live': 'polite' });
         const upd = () => { const st = GC.paraStats(ta.value); const ok = st.sentences >= sMin && st.words >= wMin; cnt.className = 'pcount ' + (ok ? 'ok' : 'muted');

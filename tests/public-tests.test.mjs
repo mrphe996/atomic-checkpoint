@@ -40,7 +40,7 @@ test('ESL Stages 3-9: a drawing shows a thing that the question or its text name
   for (const f of fs.readdirSync(DIR).filter(f => /^stage2[3-9]-unit\d+\.json$/.test(f))) { const [, st, un] = f.match(/^stage(\d+)-unit(\d+)/), u = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8'));
     for (const q of [...u.sections.flatMap(s => ['req', 'prac', 'adv', 'more'].flatMap(k => s[k] || [])), ...u.tests.A, ...u.tests.B]) {
       if (/^(Q\d+ )?\(\d+ marks?\)/.test(q.prompt)) bad.push(q.id + ' number and marks in the task');
-      if (!q.fig) continue; if (q.fig.kind === 'sciCards') bad.push(q.id + ' old keyword picture'); if (q.fig.src !== 'sf') continue; n++;
+      if (!q.fig) continue; if (q.fig.kind === 'sciCards') bad.push(q.id + ' old keyword picture'); if (q.fig.src !== 'sf') continue; n++; if (q.listen?.pics?.length) bad.push(q.id + ' the recording has its own pictures');
       const d = q.fig.art[0][0].slice(1), text = ' ' + `${q.ctx || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g).join(' ') + ' ', key = `${st}.${+un}|${(q.ctx || '').split('\n')[0].slice(0, 75)}`;
       if (T.texts[key] !== d && !(by[d] || []).some(w => text.includes(` ${w} `))) bad.push(`${q.id} ${d}`); } }
   assert.ok(n > 5000, 'drawings found: ' + n); assert.deepEqual(bad, []);

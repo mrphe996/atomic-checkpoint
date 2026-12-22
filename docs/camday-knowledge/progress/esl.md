@@ -18,7 +18,7 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 21,713
 - Faults in all 81 units: wrong True/False keys, answers that could be seen, questions copied from Practice or from the other paper, lost texts and recordings, headings that gave the answer, 4,600 questions under the wrong objective, off-topic writing that got full marks, honest writing that lost marks, wrong facts in texts.
 - Model unit Stage 6 Unit 1: all six lessons, reading, listening (own scripts and voices), speaking, writing, both papers. Waiting for the owner's approval.
 - Every new question was read blind by a second reader and marked by the real marker.
-- Pictures of Stages 3–9 chosen again (7,271, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
+- Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
 ## Not done, next
 1. The owner looks at Stage 6 Unit 1. After his yes: the same depth for the other units of Stage 6, then 7, 9, 8, 5, 4, 3 (Practice of Stages 6–9 is mostly the old text with better marking).

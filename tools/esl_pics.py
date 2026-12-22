@@ -3,7 +3,7 @@ Usage: python3 tools/esl_pics.py [21-29 …]     (all of 23-29 when no course is
 Table: content/authoring/esl_pics.json
   words = {word in the question: drawing}   only things that can be drawn, never a word of an instruction (match, picture, paper, game)
   texts = {"26.1|first line of the text": drawing}   the drawing of a reading text, chosen by hand; other texts take the best word of their title
-No picture: matching and speaking tasks, questions about a colour, a number, a look or the meaning of a word, and a drawing of the answer or of an option.
+No picture: matching and speaking tasks, a recording that has pictures, questions about a colour, a number, a look or the meaning of a word, and a drawing of the answer or of an option.
 Pictures made by hand (another "fig", "pic", "data") stay. Ours carry "src": "sf". The private keyed copy gives the answers of the tests."""
 import collections, glob, json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +31,7 @@ def right(q):
     return ' '.join(map(str, out))
 
 
+heard = lambda q: (q.get('listen') or {}).get('pics')   # the recording has its own pictures
 key = lambda st, u, text: f'{st}.{u}|{text.split(chr(10))[0][:75]}'
 ours = lambda q: not (q.get('pic') or q.get('data') or q['type'] in ('graph', 'label', 'table', 'sim', 'scale') or (q.get('fig') and not (isinstance(q['fig'], dict) and q['fig'].get('src') == 'sf')))
 fig = lambda d: {'kind': 'scene', 'h': 170, 'art': [['@' + d, 240, 85, 160]], 'src': 'sf'}
@@ -48,11 +49,12 @@ def course(st):
             head = text.split('\n')[0]; title = draws(head if len(head) <= 70 else head[:110]); body = collections.Counter(draws(text)); said = set(draws(' '.join(right(full.get(q['id'], q)) for q in qs))) - set(title)
             pick = [TEXTS[key(st, u, text)]] if key(st, u, text) in TEXTS else []
             pick += sorted((w for w in body if w not in said), key=lambda w: -(3 * title.count(w) + min(3, body[w]) - .45 * math.log(df[w] + 1)))
-            for q in qs: new[q['id']] = pick[0] if pick else None
+            for q in qs: new[q['id']] = pick[0] if pick and not heard(q) else None
         for q in allq(d):
-            if q.get('ctx') or q['type'] in ('repeat', 'speak', 'match', 'order') or LOOK.search(q['prompt']): new.setdefault(q['id'], None); continue
+            if q.get('ctx') or heard(q) or q['type'] in ('repeat', 'speak', 'match', 'order') or LOOK.search(q['prompt']): new.setdefault(q['id'], None); continue
             k = full.get(q['id'], q); no = set(draws(right(k) + ' ' + ' '.join(str(o.get('t', '')) for o in q.get('options') or [] if isinstance(o, dict))))
-            c = [w for w in draws(ORDER.sub(' ', q['prompt'])) if w not in no]; new[q['id']] = min(c, key=lambda w: df[w]) if c else None
+            task = ' '.join(re.split(r'(?<=[.?!:])\s', q['prompt'])[:2]) if q['type'] == 'para' else ORDER.sub(' ', q['prompt'])   # a writing task says at once what it is about
+            c = [w for w in draws(task) if w not in no]; new[q['id']] = min(c, key=lambda w: df[w]) if c else None
     for paths in (files, glob.glob(P(f'content/private/align/esl/keyed/stage{st}-unit*.json'))):
         for f in paths:
             d = json.load(open(f, encoding='utf-8'))
@@ -61,7 +63,7 @@ def course(st):
                 q.pop('fig', None)
                 if new[q['id']]: q['fig'] = fig(new[q['id']])
             json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    qs = [q for f in files for q in allq(json.load(open(f, encoding='utf-8')))]; seen = sum(bool(q.get('fig') or q.get('pic') or q.get('data')) for q in qs)
+    qs = [q for f in files for q in allq(json.load(open(f, encoding='utf-8')))]; seen = sum(bool(q.get('fig') or q.get('pic') or q.get('data') or heard(q)) for q in qs)
     print(f'stage{st}: {len(qs)} questions, {seen} with a picture ({100 * seen // len(qs)}%), {sum((q.get("fig") or {}).get("src") == "sf" for q in qs)} from this tool')
 
 

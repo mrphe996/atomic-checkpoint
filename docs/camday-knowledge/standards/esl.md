@@ -17,8 +17,8 @@ Model unit: Stage 6 Unit 1 (web/content/stage26-unit01.json). Copy its method, n
 - Stages 6–9: listening for gist, detail and attitude; "Read to write" (first question about the whole text, three or four questions of evidence, language in the text, a short text of one's own); Use of English in the form of the school's tests; writing for a reader.
 
 ## Pictures (Stages 3–9)
-- One CamDay drawing of a thing that the question or its text names. Never the answer, an option, or a word of the instruction; none for a question about a colour, a number, a look or the meaning of a word. No drawing is better than a loose one.
-- `python3 tools/esl_pics.py [course …]` gives every question its drawing (table `content/authoring/esl_pics.json`: words, and the drawing of a text chosen by hand). Run it after new questions, then `python3 tools/build_qfigs.py <course>`. The owner wants a picture on at least 35% of the ESL questions (now 37–68%).
+- One CamDay drawing of a thing that the question or its text names. Never the answer, an option, or a word of the instruction; none for a question about a colour, a number, a look or the meaning of a word. None under a recording that has its own pictures. A writing task shows what its first two sentences are about. No drawing is better than a loose one.
+- `python3 tools/esl_pics.py [course …]` gives every question its drawing (table `content/authoring/esl_pics.json`: words, and the drawing of a text chosen by hand). Run it after new questions, then `python3 tools/build_qfigs.py <course>`. The owner wants a picture on at least 35% of the ESL questions (now 46–72%, the pictures of recordings counted).
 
 ## Unit Test (papers A and B)
 - Same skills and level in A and B, another situation, reader and text type. No question of Practice, not even with another instruction (check: `content/private/align/esl/copies.py`, by the sentence and the options, not by the instruction).
