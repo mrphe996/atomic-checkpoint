@@ -44,9 +44,12 @@ Status after the first two steps (22 Dec, staging):
   Stage 5: 18, Stage 6: 17). Independent QA of about 1 600 parts: 0 wrong keys, 31 notes (30 fixed, 1 rejected). Scripts in
   content/authoring/eou/m3_*.py … m6_*.py, flags by tools/eou_flag.py. Print fixes that also reach the Stage 7–9 papers:
   side-by-side parts, 9 pt picture labels, gaps in lists, footer, tally and half-symbol glyphs (tools/font_symbols_add.py).
-- **Step 2 Unit Test: open.** 117 of the 168 repeats are gone (the Practice side was changed). Left on the test side: 37 repeats
-  with no Practice twin, 13 whose twin was not replaced, 88 off-unit or broken items (Maths 3: 35, Maths 4: 53, Maths 5: 19,
-  Maths 6: 14, Science: 17). These need new items with keys and one key load per stage.
+- **Step 2 Unit Test: done (759626dc).** 117 of the 168 repeats went away when the Practice side changed. The other 137
+  test-side items (Maths 3: 35, Maths 4: 53, Maths 5: 19, Maths 6: 13, Science: 17; 64 papers in 43 units) were rewritten with
+  new keys, independent QA of all 137 (0 wrong keys, 29 notes fixed), marks per item and paper totals unchanged. Keys merged
+  into the sealed pack on staging by id (dry run, checksum, backup `sealed/units.enc.bak-2026-12-22T02-58-11-681Z`); api health
+  762 papers, 0 short. Function source: tools/keys-merge/index.ts; the function on staging is a 410 stub again.
+  Working files (private): content/private/align/primary/ut/ (FIX.md, check.mjs, build.mjs, out-*.json).
 - **Step 4 Progress Check Stage 6: open**, estimate first.
 - Still open: Maths 6 lesson 11.1 reading teaches surface area while its Practice no longer asks it; 5 of the 7 lesson gaps;
   static books / PDFs do not hold the new reading examples; a rebuild from content/src would overwrite today's changes.
