@@ -188,6 +188,40 @@
     "\\b(without (replac\\w*|putting (it|them) back)|not (put|placed|returned|replaced) back|(is|are|was|were) not replaced|(eats|ate|keeps|kept) (it|the (first |second )?(sweet|card|ball|counter|bead|marble|chocolate)s?)\\b|before the second is (taken|drawn|picked))",
     "without replacement (dependent events, the second probability changes) is IGCSE: Stage 9 9Sp.02 multiplies independent events only"
    ]
+  ],
+  "6": [
+   [
+    "\\b(pythagoras|hypotenuse|trigonometr\\w*|bearings?)\\b",
+    "Pythagoras, trigonometry and bearings are Stage 8-9"
+   ],
+   [
+    "\\b(percentage (change|increase|decrease)|compound interest|reverse percentage|standard form|simultaneous)\\b",
+    "percentage change, standard form and simultaneous equations are Stage 8-9"
+   ],
+   [
+    "\\b(expand|factoris\\w*|simplify (the )?expression|collect(ing)? like terms|substitut\\w*|inequalit\\w*|gradient|y ?= ?m ?x|nth term)\\b",
+    "algebraic manipulation, inequalities, gradient and nth term are Stage 7+ (Stage 6: letters for unknowns, function machines, term-to-term and simple position rules)"
+   ],
+   [
+    "\\b(square roots?|cube roots?|prime factors?|index notation|indices|highest common factor|lowest common multiple|hcf|lcm)\\b",
+    "roots, prime factors, indices, HCF and LCM by name are Stage 7 (Stage 6: square and cube numbers, common factors and multiples)"
+   ],
+   [
+    "(\\bπ|\\bpi\\b|circumference (of|=)|area of (a|the) circle|volume of (a|the) (prism|cylinder)|surface area of (a|the) (prism|cylinder))",
+    "circle formulas and prism/cylinder volume are Stage 7-8 (Stage 6 names circle parts only)"
+   ],
+   [
+    "\\b(alternate angles?|corresponding angles?|co-?interior|exterior angles?|congruen\\w*|enlarge\\w*|scale factors?)\\b",
+    "parallel-line angle facts, congruence and enlargement are Stage 7+"
+   ],
+   [
+    "\\b(tree diagrams?|sample space|relative frequency|mutually exclusive|scatter (graph|diagram)s?|stem.?and.?leaf|frequency polygon|correlation)\\b",
+    "Stage 7+ statistics and probability (Stage 6: likelihood scale, simple experiments, bar/line/pie/dot/waffle charts, mode/median/mean/range)"
+   ],
+   [
+    "\\b(negative numbers? (multipl|divid)\\w*|multipl\\w* (two )?negative|recurring decimals?|reciprocals?|direct proportion graph)\\b",
+    "Stage 7+ number work"
+   ]
   ]
  }
 }
