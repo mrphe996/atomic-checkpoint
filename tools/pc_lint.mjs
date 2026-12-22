@@ -13,6 +13,8 @@ const STOP = new Set('about above after again against along also among another a
 
 export function words(t) { return new Set(String(t || '').toLowerCase().replace(/[^a-z\s-]/g, ' ').split(/[\s-]+/).filter(w => w.length >= 5 && !STOP.has(w))); }
 const toRe = s => { const m = String(s).match(/^\/([\s\S]*)\/([a-z]*)$/); try { return m ? new RegExp(m[1], m[2]) : new RegExp(s, 'i'); } catch { return null; } };
+// a plain (not regex) answer that starts with the label "A": the marker drops a leading a/an/the, so "A, D and E" also accepts "D and E" (sci7-e-p2, 22 Dec)
+export const articleBug = a => /^(a|an|the)\s*(,|\s(and|or)\b|\s[b-z]\b(?!\w))/i.test(String(a).trim()) ? `"${a}" starts with the label A, which the marker drops as an article: use a /regex/ on the typed text` : null;
 export function patternBugs(re, model = '', explain = true) {
   const out = [], s = String(re), r = toRe(s), flat = String(model).replace(/(\d)\.(\d)/g, '$1$2');
   if (r && /\[\^\.\]/.test(s) && /\d\.\d/.test(model) && !r.test(model) && r.test(flat)) out.push('"[^.]" stops at the decimal point in the model answer: use (?:[^.]|\\.\\d) instead');
@@ -59,7 +61,8 @@ export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{q
 function load(f) { const P = PC.parse(fs.readFileSync(f, 'utf8')), qs = new Map();
   P.items.forEach(it => { const q = qs.get(it.qn) || { qn: it.qn, text: '', model: '', pats: [] }; q.text += ' ' + (it.lead || '') + ' ' + (it.prompt || '') + ' ' + (it.cap || ''); q.model += ' ' + (it.model || '') + ' ' + (it.reason || '');
     const re = [].concat((it.accept || []).filter(a => typeof a === 'string' && a.startsWith('/')), (it.rubric || []).flatMap(r => r.kw || []), (it.blanks || []).flat().filter(a => typeof a === 'string' && a.startsWith('/')));
-    re.forEach(a => q.pats.push([it.id, a, it.model || '', it.type === 'explain'])); qs.set(it.qn, q); });
+    re.forEach(a => q.pats.push([it.id, a, it.model || '', it.type === 'explain']));
+    [].concat(it.accept || [], (it.blanks || []).flat()).filter(a => typeof a === 'string' && !a.startsWith('/') && articleBug(a)).forEach(a => (q.plain = q.plain || []).push(`${it.id}: ${articleBug(a)}`)); qs.set(it.qn, q); });
   return { id: P.id, subject: P.subject, stage: P.stage, qs: [...qs.values()] }; }
 
 if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
@@ -70,7 +73,8 @@ if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
   for (const p of mine) {
     const lim = (LIMITS[subj] || {})[String(p.stage % 10)] || [];
     p.qs.forEach(q => { lim.forEach(([re, why]) => { const m = (q.text + ' ' + q.model).match(new RegExp(re, 'i')); if (m) console.log(`STAGE   ${p.id} Q${q.qn}: "${m[0]}" (${why})`); });
-      [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '), an = b.includes(': ANCHOR '), ct = b.includes(': CANT '); if (!w && !an && !ct) bugs++; console.log(`${an ? 'ANCHOR ' : ct ? 'CANT   ' : w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ').replace(': ANCHOR ', ': ').replace(': CANT ', ': ')}`); }); });
+      [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '), an = b.includes(': ANCHOR '), ct = b.includes(': CANT '); if (!w && !an && !ct) bugs++; console.log(`${an ? 'ANCHOR ' : ct ? 'CANT   ' : w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ').replace(': ANCHOR ', ': ').replace(': CANT ', ': ')}`); });
+      (q.plain || []).forEach(b => { bugs++; console.log(`PATTERN ${b}`); }); });
   }
   contextPairs(pool).filter(x => x.a.startsWith(pre) || x.b.startsWith(pre)).slice(0, 40).forEach(x => console.log(`CONTEXT ${x.a} ~ ${x.b}: ${x.shared.slice(0, 6).join(', ')}`));
   console.log(`pc_lint ${pre}: ${mine.length} papers checked, ${bugs} pattern bug(s)`); process.exit(bugs ? 1 : 0);

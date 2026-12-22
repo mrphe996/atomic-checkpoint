@@ -1,6 +1,9 @@
 // node tests/pc_lint.test.mjs: the cheap checks catch the Stage 8 mistakes they were written for
 import assert from 'node:assert/strict';
-import { patternBugs, contextPairs } from '../tools/pc_lint.mjs';
+import { patternBugs, contextPairs, articleBug } from '../tools/pc_lint.mjs';
+// a plain answer that starts with the label A loses it in the marker (sci7-e-p2 Q, 22 Dec): "D and E" scored for "A, D and E"
+assert.ok(articleBug('A, D and E') && articleBug('A and C') && articleBug('A B'));
+assert.ok(!articleBug('a cat') && !articleBug('the Sun') && !articleBug('an acid') && !articleBug('B, D and E'));
 // a "[^.]" span that the model's own 1.5 cuts in two (sci8-h-p1 9b, 18 Dec 2026)
 assert.equal(patternBugs('both[^.]{0,20}deep', 'both are 1.5 m deep').length, 1);
 assert.equal(patternBugs('both(?:[^.]|\\.\\d){0,20}deep', 'both are 1.5 m deep').length, 0);
