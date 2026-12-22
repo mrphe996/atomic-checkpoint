@@ -43,6 +43,8 @@ def build(course):
         d = json.load(open(f, encoding="utf-8"))
         where = [(s, "Practice " + s["id"], q) for s in d["sections"] for k in ("req", "prac", "adv", "more", "reserve", "grq") for q in s.get(k, []) if isinstance(q, dict)]
         where += [(None, f"Unit Test {form}", q) for form, paper in d.get("tests", {}).items() if isinstance(paper, list) for q in paper]
+        e = C(f"web/content/eou/{u['id']}.json")   # the drawings of the End of Unit Tests of Maths 3-9 (in the other courses they are files, see below)
+        if os.path.exists(e): where += [(None, "End of Unit Test", {"id": f"{u['id']}-q{q['n']}", "fig": x["fig"]}) for sec in json.load(open(e, encoding="utf-8"))["sections"] for q in sec["qs"] for x in [q, *q.get("parts", [])] if x.get("fig")]
         for s, place, q in where:
             fig = q.get("fig")
             if not isinstance(fig, dict) or "kind" not in fig: continue
@@ -80,6 +82,9 @@ def build(course):
                                  "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": [],
                                  "status": "approved" if stage in APPROVED else "draft", "tags": tags(q.get("cap") or "")}
             p["usedBy"].append({"q": q["id"], "where": ("End of Unit Test " if pp.get("eou") else "Progress Check ") + pp["id"]})
+    # a drawing that no question uses any more stays for later (files change in place, icon cards and single CamDay drawings are in catalog.json)
+    for pid, p in old.items():
+        if pid not in pics and p["kind"] not in ("file", "sciCards") and p["fig"].get("src") != "sf": pics[pid] = dict(p, usedBy=[], status="unused")
     out = sorted(pics.values(), key=lambda p: (p["unit"], p["topic"], p["id"]))
     json.dump({"course": course, "subject": subj, "stage": stage, "count": len(out), "uses": sum(len(p["usedBy"]) for p in out), "pictures": out},
               open(f"{OUT}/stage{course}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

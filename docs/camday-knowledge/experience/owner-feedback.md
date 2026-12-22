@@ -12,6 +12,8 @@
 - Science: problem solving and working scientifically (experiments, data, claims), not definitions. Stage 9 papers have 15–16 questions.
 - Fix only the questions that need it ("chỉ sửa một số câu"), not whole papers.
 - Every new drawing goes into the library. Pictures never give the answer. No A/B/C/D multiple choice.
+- 23 Dec 2026, again: every new drawing goes into the library so that it can be used later. A new CamDay drawing (web/art*.js): `node tools/build-library.mjs`; a new picture of a question or paper: `python3 tools/build_qfigs.py <course>`; tests/library.test.mjs fails when one is missing. Look for a drawing first: library page, Hình rời, search by English word, or `keywords` in web/library/catalog.json.
+- 23 Dec 2026: ESL Stage 6 Unit 1 is approved as the model unit; order of the other ESL stages: 6, 7, 9, 8, 5, 4, 3.
 - When a mistake is found: root cause, fix, look for the same mistake elsewhere, add a check or test so it cannot come back (experience/mistakes.jsonl).
 - Report after a batch in the short table (stage, units, new/fixed/removed questions, new families, reuse, new errors, repeated errors, lessons saved, QA result, next).
 - Display bugs seen 18 Dec: print layout of fractions and brackets, overlapping graph axis labels. Both now have automated checks.
