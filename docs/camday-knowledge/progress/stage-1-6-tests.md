@@ -27,7 +27,7 @@ solved once more by a reader without the key: 428 of 428 as on the server; the 3
 | Maths 2 | 1,144 | 307 | 283 | 55% → 92% |
 
 - Yes / No questions in the Unit Tests: 185 → 63 (15 questions a paper, at most 2). No question twice in a lesson or a paper, none the same in paper A and B
-  or in a test and Practice (content/private/align/primary12/same.py: names ignored).
+  or in a test and Practice (content/private/align/primary12/same.py: names ignored); one pair has the same words with the opposite picture and answer (k1u04tAq09, k1u04s1r07).
 - New kind of picture `scene` (web/figures5.js): CamDay drawings, arrows, letters P Q R where the author puts them (parts of a plant, circuits, shadows, balances, rulers).
 - A child who taps a wrong answer now reads why (one line under the question); before, the written explanations never appeared in Stages 1–2.
 - Blind solving of the new questions: 0 wrong keys, one doubtful one replaced; 289 repairs by the readers, 54 more by the lead. Keys on staging: 680 questions merged, then all
