@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="450" viewBox="0 0 560 450" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="450" fill="#fff"/>
+<path d="M 200.0 330.0 L 410.0 330.0 L 170.4 162.3 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2.5"/>
+<line x1="300.0" y1="330.0" x2="300.0" y2="372.0" stroke="#222222" stroke-width="3"/>
+<path d="M 120 372 L 470 372 L 435 408 L 155 408 Z" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<path d="M 50 420 q 20 -12 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" fill="none" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 230.0 330.0 L 229.9 327.4 L 229.5 324.8 L 229.0 322.2 L 228.2 319.7 L 227.2 317.3 L 226.0 315.0 L 224.6 312.8 L 223.0 310.7 L 221.2 308.8 L 219.3 307.0 L 217.2 305.4 L 215.0 304.0 L 212.7 302.8 L 210.3 301.8 L 207.8 301.0 L 205.2 300.5 L 202.6 300.1 L 200.0 300.0 L 197.4 300.1 L 194.8 300.5" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="226.0" y="292.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">104°</text>
+<path d="M 374.0 304.8 L 373.2 305.9 L 372.5 307.0 L 371.8 308.2 L 371.2 309.3 L 370.5 310.5 L 370.0 311.8 L 369.4 313.0 L 368.9 314.2 L 368.5 315.5 L 368.0 316.8 L 367.7 318.1 L 367.3 319.4 L 367.0 320.7 L 366.7 322.0 L 366.5 323.3 L 366.3 324.6 L 366.2 326.0 L 366.1 327.3 L 366.0 328.7 L 366.0 330.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="348.0" y="318.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700" font-style="italic">x</text>
+<path d="M 178.4 207.6 L 180.2 207.2 L 181.9 206.8 L 183.7 206.3 L 185.4 205.8 L 187.1 205.2 L 188.8 204.5 L 190.4 203.7 L 192.0 202.9 L 193.6 202.0 L 195.1 201.1 L 196.6 200.1 L 198.1 199.0 L 199.5 197.9 L 200.9 196.7 L 202.2 195.5 L 203.5 194.2 L 204.7 192.9 L 205.9 191.5 L 207.0 190.1 L 208.1 188.7" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="200.4" y="232.3" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">38°</text>
+<text x="320.4" y="202.3" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">sail</text>
+<line x1="316.4" y1="200.3" x2="262.4" y2="222.3" stroke="#222222" stroke-width="1.2"/>
+<text x="280.0" y="438.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Not drawn accurately</text>
+</svg>

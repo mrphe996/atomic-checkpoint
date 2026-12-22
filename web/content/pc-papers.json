@@ -1440,6 +1440,30 @@
   "questions": 10
  },
  {
+  "id": "mat6-a-p1",
+  "subject": "Mathematics",
+  "set": "A",
+  "level": "normal",
+  "stage": 6,
+  "number": 1,
+  "title": "Mathematics · Stage 6 · Set A · Paper 1",
+  "minutes": 45,
+  "max": 40,
+  "questions": 16
+ },
+ {
+  "id": "mat6-a-p2",
+  "subject": "Mathematics",
+  "set": "A",
+  "level": "normal",
+  "stage": 6,
+  "number": 2,
+  "title": "Mathematics · Stage 6 · Set A · Paper 2",
+  "minutes": 45,
+  "max": 40,
+  "questions": 16
+ },
+ {
   "id": "mat6-b-p1",
   "subject": "Mathematics",
   "set": "B",
@@ -1486,30 +1510,6 @@
   "minutes": 45,
   "max": 40,
   "questions": 16
- },
- {
-  "id": "mat6-a-p1",
-  "subject": "Maths",
-  "set": "A",
-  "level": "normal",
-  "stage": 6,
-  "number": 1,
-  "title": "Maths · Stage 6 · Set A · Paper 1",
-  "minutes": 45,
-  "max": 40,
-  "questions": 32
- },
- {
-  "id": "mat6-a-p2",
-  "subject": "Maths",
-  "set": "A",
-  "level": "normal",
-  "stage": 6,
-  "number": 2,
-  "title": "Maths · Stage 6 · Set A · Paper 2",
-  "minutes": 45,
-  "max": 40,
-  "questions": 29
  },
  {
   "id": "mat6-d-p1",

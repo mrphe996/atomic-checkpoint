@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="140" viewBox="0 0 680 140" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="140" fill="#fff"/>
+<text x="78.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">customers</text>
+<text x="78.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">in front</text>
+<line x1="140.0" y1="70.0" x2="196.0" y2="70.0" stroke="#222222" stroke-width="2.5"/><path d="M 187.9 73.9 L 196.0 70.0 L 187.9 66.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="200.0" y="32.0" width="110.0" height="76.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="255.0" y="78.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">× 3</text>
+<line x1="314.0" y1="70.0" x2="366.0" y2="70.0" stroke="#222222" stroke-width="2.5"/><path d="M 357.9 73.9 L 366.0 70.0 L 357.9 66.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="370.0" y="32.0" width="110.0" height="76.0" rx="10" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="425.0" y="78.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">+ 2</text>
+<line x1="484.0" y1="70.0" x2="540.0" y2="70.0" stroke="#222222" stroke-width="2.5"/><path d="M 531.9 73.9 L 540.0 70.0 L 531.9 66.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="600.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">waiting time</text>
+<text x="600.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">in minutes</text>
+</svg>
