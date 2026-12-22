@@ -1585,27 +1585,27 @@
  },
  {
   "id": "mat6-g-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "G",
   "level": "hard",
   "stage": 6,
   "number": 1,
-  "title": "Maths · Stage 6 · Set G · Paper 1",
+  "title": "Mathematics · Stage 6 · Set G · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 32
+  "questions": 14
  },
  {
   "id": "mat6-g-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "G",
   "level": "hard",
   "stage": 6,
   "number": 2,
-  "title": "Maths · Stage 6 · Set G · Paper 2",
+  "title": "Mathematics · Stage 6 · Set G · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 29
+  "questions": 14
  },
  {
   "id": "mat6-h-p1",
