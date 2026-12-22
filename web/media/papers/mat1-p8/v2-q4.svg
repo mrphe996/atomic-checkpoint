@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="130" viewBox="0 0 300 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="300" height="130" fill="#fff"/>
+<svg x="10" y="6" width="120" height="120" viewBox="0 0 120 120"><g style="animation:artWobble 2s ease-in-out 0s infinite;transform-origin:50% 100%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" d="M70 8l26 26-26 34-26-34z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(255,216,77)" d="M70 8v60M44 34h52"/>
+      <path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M70 68q-6 14 4 22t-2 20"/><path fill="rgb(62,123,214)" d="M66 84l8 2-6 4zM70 96l8 2-6 4z"/></g><path stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M70 68Q40 90 18 112"/><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(217,160,110)" cx="16" cy="112" r="5"/></svg>
+<rect x="150.0" y="40.0" width="130.0" height="50.0" rx="8" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<text x="215.0" y="73.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">8 cents</text>
+</svg>

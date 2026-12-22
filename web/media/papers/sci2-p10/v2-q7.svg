@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="180" fill="#fff"/>
+<rect x="30.0" y="45.0" width="190.0" height="80.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M116 41 C99 23 107 -1 125 -1 C143 -1 151 23 134 41 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="116.0" y="41.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="90.0" y="111.0" width="68.0" height="28.0" rx="0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<rect x="158.0" y="119.0" width="7.0" height="12.0" rx="0" fill="#888" stroke="#222222" stroke-width="1.5"/>
+<text x="124.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<rect x="215.0" y="65.0" width="10.0" height="40.0" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="240.0" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">X</text>
+<rect x="300.0" y="4.0" width="200.0" height="52.0" rx="10" fill="#F7FAFE" stroke="#B9C7DA" stroke-width="1.5"/>
+<text x="325.0" y="37.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<text x="465.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">string</text>
+<rect x="300.0" y="63.0" width="200.0" height="52.0" rx="10" fill="#F7FAFE" stroke="#B9C7DA" stroke-width="1.5"/>
+<text x="325.0" y="96.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+<text x="465.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">switch</text>
+<rect x="300.0" y="122.0" width="200.0" height="52.0" rx="10" fill="#F7FAFE" stroke="#B9C7DA" stroke-width="1.5"/>
+<text x="325.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
+<text x="465.0" y="154.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">paper</text>
+<line x1="350.0" y1="30.0" x2="420.0" y2="30.0" stroke="#B07A4B" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="355.0" cy="97.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="410.0" cy="97.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="355.0" y1="97.0" x2="403.0" y2="76.0" stroke="#222222" stroke-width="3.5"/>
+<rect x="350.0" y="130.0" width="65.0" height="34.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+</svg>

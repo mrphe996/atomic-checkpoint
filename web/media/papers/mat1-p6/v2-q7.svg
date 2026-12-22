@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="170" viewBox="0 0 400 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="170" fill="#fff"/>
+<path d="M50 30 L40 150 L150 150 L140 30 Z" fill="#fff" stroke="#222222" stroke-width="3"/>
+<path d="M140 50 Q190 70 146 120" fill="none" stroke="#222222" stroke-width="4"/>
+<path d="M45 80 L40 150 L150 150 L144 80 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2"/>
+<path d="M230 100 L236 144 L266 144 L272 100 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<path d="M300 100 L306 144 L336 144 L342 100 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<text x="286.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">poured out</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="210" viewBox="0 0 520 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="210" fill="#fff"/>
+<rect x="30.0" y="60.0" width="200.0" height="100.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M121 54 C104 36 112 8 130 8 C148 8 156 36 139 54 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="121.0" y="54.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="96.0" y="146.0" width="68.0" height="28.0" rx="0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<rect x="164.0" y="154.0" width="7.0" height="12.0" rx="0" fill="#888" stroke="#222222" stroke-width="1.5"/>
+<text x="130.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<text x="130.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<rect x="290.0" y="60.0" width="200.0" height="100.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M381 54 C364 36 372 8 390 8 C408 8 416 36 399 54 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="381.0" y="54.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="356.0" y="146.0" width="68.0" height="28.0" rx="0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<rect x="424.0" y="154.0" width="7.0" height="12.0" rx="0" fill="#888" stroke="#222222" stroke-width="1.5"/>
+<text x="390.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<rect x="480.0" y="90.0" width="20.0" height="34.0" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="390.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+</svg>

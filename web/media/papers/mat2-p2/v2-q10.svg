@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="240" viewBox="0 0 540 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="540" height="240" fill="#fff"/>
+<text x="270.0" y="18.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">The numbers are millilitres (ml).</text>
+<rect x="42.0" y="106.5" width="92.0" height="103.5" rx="0" fill="#BFDcf8" stroke="#222222" stroke-width="0"/>
+<path d="M42 75.80000000000001 L42 210 L134 210 L134 75.80000000000001" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="42.0" y1="189.3" x2="54.0" y2="189.3" stroke="#222222" stroke-width="2"/>
+<text x="37.0" y="194.3" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">100</text>
+<line x1="42.0" y1="168.6" x2="54.0" y2="168.6" stroke="#222222" stroke-width="2"/>
+<text x="37.0" y="173.6" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">200</text>
+<line x1="42.0" y1="147.9" x2="54.0" y2="147.9" stroke="#222222" stroke-width="2"/>
+<text x="37.0" y="152.9" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">300</text>
+<line x1="42.0" y1="127.2" x2="54.0" y2="127.2" stroke="#222222" stroke-width="2"/>
+<text x="37.0" y="132.2" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">400</text>
+<line x1="42.0" y1="106.5" x2="54.0" y2="106.5" stroke="#222222" stroke-width="2"/>
+<text x="37.0" y="111.5" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">500</text>
+<line x1="42.0" y1="85.8" x2="54.0" y2="85.8" stroke="#222222" stroke-width="2"/>
+<text x="37.0" y="90.8" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">600</text>
+<text x="88.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<rect x="178.0" y="84.0" width="58.0" height="126.0" rx="0" fill="#BFDcf8" stroke="#222222" stroke-width="0"/>
+<path d="M178 48.80000000000001 L178 210 L236 210 L236 48.80000000000001" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="178.0" y1="184.8" x2="190.0" y2="184.8" stroke="#222222" stroke-width="2"/>
+<text x="173.0" y="189.8" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">100</text>
+<line x1="178.0" y1="159.6" x2="190.0" y2="159.6" stroke="#222222" stroke-width="2"/>
+<text x="173.0" y="164.6" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">200</text>
+<line x1="178.0" y1="134.4" x2="190.0" y2="134.4" stroke="#222222" stroke-width="2"/>
+<text x="173.0" y="139.4" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">300</text>
+<line x1="178.0" y1="109.2" x2="190.0" y2="109.2" stroke="#222222" stroke-width="2"/>
+<text x="173.0" y="114.2" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">400</text>
+<line x1="178.0" y1="84.0" x2="190.0" y2="84.0" stroke="#222222" stroke-width="2"/>
+<text x="173.0" y="89.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">500</text>
+<line x1="178.0" y1="58.8" x2="190.0" y2="58.8" stroke="#222222" stroke-width="2"/>
+<text x="173.0" y="63.8" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">600</text>
+<text x="207.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<rect x="300.0" y="88.5" width="52.0" height="121.5" rx="0" fill="#BFDcf8" stroke="#222222" stroke-width="0"/>
+<path d="M300 38.0 L300 210 L352 210 L352 38.0" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="300.0" y1="169.5" x2="312.0" y2="169.5" stroke="#222222" stroke-width="2"/>
+<text x="295.0" y="174.5" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">100</text>
+<line x1="300.0" y1="129.0" x2="312.0" y2="129.0" stroke="#222222" stroke-width="2"/>
+<text x="295.0" y="134.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">200</text>
+<line x1="300.0" y1="88.5" x2="312.0" y2="88.5" stroke="#222222" stroke-width="2"/>
+<text x="295.0" y="93.5" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">300</text>
+<line x1="300.0" y1="48.0" x2="312.0" y2="48.0" stroke="#222222" stroke-width="2"/>
+<text x="295.0" y="53.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">400</text>
+<text x="326.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">R</text>
+<rect x="420.0" y="106.5" width="75.0" height="103.5" rx="0" fill="#BFDcf8" stroke="#222222" stroke-width="0"/>
+<path d="M420 75.80000000000001 L420 210 L495 210 L495 75.80000000000001" fill="none" stroke="#222222" stroke-width="3"/>
+<line x1="420.0" y1="189.3" x2="432.0" y2="189.3" stroke="#222222" stroke-width="2"/>
+<text x="415.0" y="194.3" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">100</text>
+<line x1="420.0" y1="168.6" x2="432.0" y2="168.6" stroke="#222222" stroke-width="2"/>
+<text x="415.0" y="173.6" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">200</text>
+<line x1="420.0" y1="147.9" x2="432.0" y2="147.9" stroke="#222222" stroke-width="2"/>
+<text x="415.0" y="152.9" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">300</text>
+<line x1="420.0" y1="127.2" x2="432.0" y2="127.2" stroke="#222222" stroke-width="2"/>
+<text x="415.0" y="132.2" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">400</text>
+<line x1="420.0" y1="106.5" x2="432.0" y2="106.5" stroke="#222222" stroke-width="2"/>
+<text x="415.0" y="111.5" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">500</text>
+<line x1="420.0" y1="85.8" x2="432.0" y2="85.8" stroke="#222222" stroke-width="2"/>
+<text x="415.0" y="90.8" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">600</text>
+<text x="457.5" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">S</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="185" viewBox="0 0 520 185" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="185" fill="#fff"/>
+<line x1="20.0" y1="170.0" x2="500.0" y2="170.0" stroke="#222222" stroke-width="3"/>
+<rect x="50.0" y="144.0" width="18.0" height="26.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="50.0" y="118.0" width="18.0" height="26.0" rx="0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<rect x="50.0" y="92.0" width="18.0" height="26.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="50.0" y="66.0" width="18.0" height="26.0" rx="0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<rect x="50.0" y="40.0" width="18.0" height="26.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="50.0" y="14.0" width="18.0" height="26.0" rx="0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<line x1="68.0" y1="144.0" x2="500.0" y2="144.0" stroke="#888" stroke-width="1.2" stroke-dasharray="4 5"/>
+<line x1="68.0" y1="118.0" x2="500.0" y2="118.0" stroke="#888" stroke-width="1.2" stroke-dasharray="4 5"/>
+<line x1="68.0" y1="92.0" x2="500.0" y2="92.0" stroke="#888" stroke-width="1.2" stroke-dasharray="4 5"/>
+<line x1="68.0" y1="66.0" x2="500.0" y2="66.0" stroke="#888" stroke-width="1.2" stroke-dasharray="4 5"/>
+<line x1="68.0" y1="40.0" x2="500.0" y2="40.0" stroke="#888" stroke-width="1.2" stroke-dasharray="4 5"/>
+<line x1="68.0" y1="14.0" x2="500.0" y2="14.0" stroke="#888" stroke-width="1.2" stroke-dasharray="4 5"/>
+<rect x="180.0" y="118.0" width="34.0" height="52.0" rx="0" fill="#B07A4B" stroke="#222222" stroke-width="2"/>
+<ellipse cx="197.0" cy="79.0" rx="55.0" ry="39.0" fill="#BFE3C6" stroke="#222222" stroke-width="2.5"/>
+<path d="M 330.0 133.6 L 390.0 118.0 L 450.0 133.6 Z" fill="#F6A96B" stroke="#222222" stroke-width="2.5"/>
+<rect x="340.0" y="133.6" width="100.0" height="36.4" rx="0" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="372.0" y="144.0" width="34.0" height="26.0" rx="0" fill="#B07A4B" stroke="#222222" stroke-width="2"/>
+</svg>

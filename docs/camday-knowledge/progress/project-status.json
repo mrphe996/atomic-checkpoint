@@ -48,10 +48,10 @@
   "sci4": "LOADED (22 Dec: 20 papers, 30 marks / 30 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 26 repeats replaced) - awaiting owner review",
   "mat3": "LOADED (22 Dec: 20 papers, 30 marks / 40 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 24 repeats replaced) - awaiting owner review",
   "sci3": "LOADED (22 Dec: 20 papers, 30 marks / 30 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 27 repeats replaced) - awaiting owner review",
-  "mat2": "SAMPLE READY (22 Dec: mat2-p1 and sci2-p1, 20 marks / 30 min, kit tools/pc_print.py, scripts in content/private/pc2/print, test tests/e2e_pcp.py; PDFs sent to the owner; web/content/pcp stays out of git until the owner approves the form and the way the key is given)",
-  "sci2": "NOT_STARTED (as mat2)",
-  "mat1": "NOT_STARTED (as mat2)",
-  "sci1": "NOT_STARTED (as mat2)"
+  "mat2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 3 + 1 repeats replaced) - awaiting owner review",
+  "sci2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 15 repeats replaced) - awaiting owner review",
+  "mat1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 4 repeats replaced) - awaiting owner review",
+  "sci1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 7 repeats replaced) - awaiting owner review"
  },
  "statusWords": [
   "NOT_STARTED",
@@ -72,7 +72,8 @@
   "19 Dec 07:40: Stage 7 Maths + Science 40/40 loaded to staging pc_papers (md5 40/40), paper function v7 with latest grade-core; old row sci7-p1 (pilot Set A Paper 1) set live=false, number 91. Loader functions pc-load-s7-0..39, a1..a3 are 410 stubs: delete in the dashboard.",
   "19 Dec: paper edge function v8 (grade-core with MARKER-020..025). Temporary loaders pc-load-s9-0 and pc-load-s9-a are 410 stubs; owner to delete in the dashboard. Owner stopped work after Stage 9.",
   "22 Dec: owner started Stage 6 and added Stages 1-2 (print-only, 10 papers per subject). Stage 6 blueprints had 50 marks (copied from Stage 8): trimmed to the real 40-mark frame by plan/stage6-trim40.py; 54 clashing contexts replaced (plan/stage6-context-fixes.py); check.cjs takes marks and level targets from the stage.",
-  "22 Dec 18:15: Stages 3-5 complete (120 papers in about 3 hours with the fast track). Marker change toRe() (n.?t) deployed to api v133 and paper v10. Loaders pc-load-s8-0..8 are 410 stubs. Blind strong sheets reach 27-30/30 on the Advanced sets of Stages 3-4: they may be easy; no real learner has sat them. Science parts of the owner's Stage 3 and 4 school tests could not be opened (over 10 MB)."
+  "22 Dec 18:15: Stages 3-5 complete (120 papers in about 3 hours with the fast track). Marker change toRe() (n.?t) deployed to api v133 and paper v10. Loaders pc-load-s8-0..8 are 410 stubs. Blind strong sheets reach 27-30/30 on the Advanced sets of Stages 3-4: they may be easy; no real learner has sat them. Science parts of the owner's Stage 3 and 4 school tests could not be opened (over 10 MB).",
+  "22 Dec 19:15: Stages 1-2 complete (40 papers to print, web/content/pcp, answer keys as <id>.key.json: owner approved a key file the parent can open at any time). Check Progress now exists for every stage 1-9 in Maths and Science. No child has tried the print papers and nobody has checked a real printout."
  ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",

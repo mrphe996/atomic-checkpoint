@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="215" viewBox="0 0 520 215" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="215" fill="#fff"/>
+<path d="M 66.0 140.0 L 134.0 140.0 L 125.0 180.0 L 75.0 180.0 Z" fill="#D9845B" stroke="#222222" stroke-width="2.5"/>
+<line x1="100.0" y1="140.0" x2="100.0" y2="55.0" stroke="#2E7D43" stroke-width="8"/>
+<ellipse cx="76.0" cy="110.0" rx="22.0" ry="10.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(25 76.0 110.0)"/>
+<ellipse cx="124.0" cy="95.0" rx="22.0" ry="10.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(-25 124.0 95.0)"/>
+<ellipse cx="76.0" cy="75.0" rx="22.0" ry="10.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(25 76.0 75.0)"/>
+<ellipse cx="124.0" cy="60.0" rx="22.0" ry="10.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(-25 124.0 60.0)"/>
+<text x="100.0" y="207.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">K</text>
+<path d="M 226.0 140.0 L 294.0 140.0 L 285.0 180.0 L 235.0 180.0 Z" fill="#D9845B" stroke="#222222" stroke-width="2.5"/>
+<line x1="260.0" y1="140.0" x2="262.0" y2="15.0" stroke="#C9C46A" stroke-width="3"/>
+<ellipse cx="246.0" cy="40.0" rx="22.0" ry="10.0" fill="#F3E58A" stroke="#222222" stroke-width="2" transform="rotate(30 246.0 40.0)"/>
+<ellipse cx="276.0" cy="22.0" rx="22.0" ry="10.0" fill="#F3E58A" stroke="#222222" stroke-width="2" transform="rotate(-30 276.0 22.0)"/>
+<text x="260.0" y="207.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">L</text>
+<path d="M 386.0 140.0 L 454.0 140.0 L 445.0 180.0 L 395.0 180.0 Z" fill="#D9845B" stroke="#222222" stroke-width="2.5"/>
+<path d="M420 140 C418 80 430 75 465 105" fill="none" stroke="#8A6244" stroke-width="5"/>
+<ellipse cx="468.0" cy="122.0" rx="22.0" ry="10.0" fill="#C9A15A" stroke="#222222" stroke-width="2" transform="rotate(75 468.0 122.0)"/>
+<ellipse cx="402.0" cy="122.0" rx="22.0" ry="10.0" fill="#C9A15A" stroke="#222222" stroke-width="2" transform="rotate(-70 402.0 122.0)"/>
+<text x="420.0" y="207.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">M</text>
+</svg>

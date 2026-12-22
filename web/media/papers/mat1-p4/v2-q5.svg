@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="160" fill="#fff"/>
+<rect x="27.0" y="41.0" width="64.0" height="64.0" rx="0" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<path d="M 27.0 41.0 L 49.0 19.0 L 113.0 19.0 L 91.0 41.0 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M 91.0 41.0 L 113.0 19.0 L 113.0 83.0 L 91.0 105.0 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<line x1="48.0" y1="40.0" x2="48.0" y2="104.0" stroke="#F19A9A" stroke-width="8"/>
+<line x1="16.0" y1="72.0" x2="80.0" y2="72.0" stroke="#F19A9A" stroke-width="8"/>
+<path d="M158 28 L158 92 A38 12 0 0 0 234 92 L234 28" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="196.0" cy="28.0" rx="38.0" ry="12.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="160.0" y="52.0" width="72.0" height="28.0" rx="0" fill="#F6A96B" stroke="#222222" stroke-width="1.5"/>
+<circle cx="322.0" cy="62.0" r="44.0" fill="#BFE3C6" stroke="#222222" stroke-width="2.5"/>
+<path d="M284 40 Q322 62 284 84" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M360 40 Q322 62 360 84" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 404.0 96.0 L 452.0 16.0 L 466.0 104.0 Z" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<path d="M 466.0 104.0 L 452.0 16.0 L 494.0 78.0 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<text x="70.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P  box</text>
+<text x="196.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q  tin</text>
+<text x="322.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">R  ball</text>
+<text x="448.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">S  tent</text>
+</svg>

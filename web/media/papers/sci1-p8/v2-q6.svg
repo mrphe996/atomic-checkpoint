@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="130" viewBox="0 0 520 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="130" fill="#fff"/>
+<rect x="60.0" y="40.0" width="80.0" height="70.0" rx="8" fill="#DCE6F2" stroke="#222222" stroke-width="2.5"/>
+<circle cx="100.0" cy="75.0" r="18.0" fill="#E5484D" stroke="#222222" stroke-width="2.5"/>
+<line x1="230.0" y1="108.0" x2="330.0" y2="108.0" stroke="#8A6244" stroke-width="8"/>
+<ellipse cx="262.0" cy="70.0" rx="9.0" ry="30.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(-30 262.0 70.0)"/>
+<ellipse cx="280.0" cy="70.0" rx="9.0" ry="30.0" fill="#5FBF6E" stroke="#222222" stroke-width="2"/>
+<ellipse cx="298.0" cy="70.0" rx="9.0" ry="30.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(30 298.0 70.0)"/>
+<path d="M385 100 L470 100 Q492 98 488 78" fill="none" stroke="#8A5A33" stroke-width="8"/>
+<rect x="395.0" y="72.0" width="70.0" height="20.0" rx="0" fill="#E5484D" stroke="#222222" stroke-width="2"/>
+<path d="M488 78 Q500 50 508 30" fill="none" stroke="#222222" stroke-width="2.5"/>
+</svg>

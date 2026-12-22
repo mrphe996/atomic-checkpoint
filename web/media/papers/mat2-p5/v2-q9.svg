@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="192" viewBox="0 0 520 192" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="192" fill="#fff"/>
+<rect x="140.0" y="45.0" width="185.0" height="70.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="140.0" y="115.0" width="185.0" height="70.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="325.0" y="45.0" width="185.0" height="70.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="325.0" y="115.0" width="185.0" height="70.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<text x="232.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">4 sides</text>
+<text x="417.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">not 4 sides</text>
+<text x="68.0" y="86.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">coloured</text>
+<text x="68.0" y="156.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">not coloured</text>
+</svg>

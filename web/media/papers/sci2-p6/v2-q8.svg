@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="355" viewBox="0 0 520 355" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="355" fill="#fff"/>
+<rect x="40.0" y="46.0" width="190.0" height="80.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M126 42 C109 24 117 0 135 0 C153 0 161 24 144 42 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="126.0" y="42.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="100.0" y="112.0" width="68.0" height="28.0" rx="0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<rect x="168.0" y="120.0" width="7.0" height="12.0" rx="0" fill="#888" stroke="#222222" stroke-width="1.5"/>
+<text x="134.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<rect x="36.0" y="66.0" width="8.0" height="40.0" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<circle cx="40.0" cy="66.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="40.0" cy="106.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="40.0" y1="106.0" x2="40.0" y2="66.0" stroke="#222222" stroke-width="3.5"/>
+<text x="72.0" y="96.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">switch</text>
+<text x="135.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<rect x="300.0" y="46.0" width="190.0" height="80.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M386 42 C369 24 377 0 395 0 C413 0 421 24 404 42 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="386.0" y="42.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="360.0" y="112.0" width="68.0" height="28.0" rx="0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<rect x="428.0" y="120.0" width="7.0" height="12.0" rx="0" fill="#888" stroke="#222222" stroke-width="1.5"/>
+<text x="394.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<rect x="296.0" y="66.0" width="8.0" height="40.0" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<circle cx="300.0" cy="66.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="300.0" cy="106.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="300.0" y1="106.0" x2="324.0" y2="76.0" stroke="#222222" stroke-width="3.5"/>
+<text x="332.0" y="96.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">switch</text>
+<text x="395.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+<rect x="40.0" y="221.0" width="190.0" height="80.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M126 217 C109 199 117 175 135 175 C153 175 161 199 144 217 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="126.0" y="217.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="100.0" y="287.0" width="68.0" height="28.0" rx="0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<rect x="168.0" y="295.0" width="7.0" height="12.0" rx="0" fill="#888" stroke="#222222" stroke-width="1.5"/>
+<text x="134.0" y="306.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<text x="135.0" y="341.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
+<rect x="300.0" y="221.0" width="190.0" height="80.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M386 217 C369 199 377 175 395 175 C413 175 421 199 404 217 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<rect x="386.0" y="217.0" width="18.0" height="12.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<text x="395.0" y="341.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">N</text>
+</svg>

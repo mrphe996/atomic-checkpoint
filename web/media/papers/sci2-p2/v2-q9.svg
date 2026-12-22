@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="200" viewBox="0 0 520 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="200" fill="#fff"/>
+<ellipse cx="62.0" cy="100.0" rx="22.0" ry="52.0" fill="#B07A4B" stroke="#222222" stroke-width="3"/>
+<ellipse cx="198.0" cy="100.0" rx="22.0" ry="52.0" fill="#B07A4B" stroke="#222222" stroke-width="3"/>
+<circle cx="130.0" cy="100.0" r="58.0" fill="#fff" stroke="#222222" stroke-width="3"/>
+<circle cx="110.0" cy="90.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="150.0" cy="90.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="130.0" cy="120.0" rx="12.0" ry="9.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<path d="M114 138 Q130 150 146 138" fill="none" stroke="#222222" stroke-width="2.5"/>
+<circle cx="105.0" cy="68.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="158.0" cy="122.0" r="9.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="148.0" cy="62.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="130.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">mother</text>
+<circle cx="390.0" cy="100.0" r="58.0" fill="#fff" stroke="#222222" stroke-width="3"/>
+<circle cx="370.0" cy="90.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="410.0" cy="90.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="390.0" cy="120.0" rx="12.0" ry="9.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<path d="M374 138 Q390 150 406 138" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="390.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">puppy</text>
+</svg>
