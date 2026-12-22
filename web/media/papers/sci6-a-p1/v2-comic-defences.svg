@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="420" fill="#fff"/>
+<rect x="12.0" y="12.0" width="616.0" height="396.0" rx="14" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="28.0" y="26.0" width="250.0" height="34.0" rx="4" fill="#FFF3C4" stroke="#222222" stroke-width="1.5"/>
+<text x="153.0" y="49.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Can the germs get in?</text>
+<path d="M 236 392 L 236 228 Q 236 196 268 192 L 332 192 Q 364 196 364 228 L 364 392 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2.5"/>
+<rect x="286.0" y="166.0" width="28.0" height="32.0" rx="0" fill="#F6D7B8" stroke="#222222" stroke-width="2"/>
+<path d="M 240 206 L 132 284 L 146 306 L 252 240 Z" fill="#F6D7B8" stroke="#222222" stroke-width="2.5"/>
+<circle cx="131.0" cy="297.0" r="15.0" fill="#F6D7B8" stroke="#222222" stroke-width="2.5"/>
+<path d="M 360 210 L 398 318 L 376 326 L 348 240 Z" fill="#F6D7B8" stroke="#222222" stroke-width="2.5"/>
+<circle cx="389.0" cy="330.0" r="14.0" fill="#F6D7B8" stroke="#222222" stroke-width="2.5"/>
+<circle cx="300.0" cy="112.0" r="60.0" fill="#F6D7B8" stroke="#222222" stroke-width="2.5"/>
+<path d="M 242 100 Q 252 46 300 50 Q 350 46 358 100 Q 330 74 300 78 Q 268 74 242 100 Z" fill="#5A4634" stroke="#222222" stroke-width="2"/>
+<ellipse cx="278.0" cy="108.0" rx="10.0" ry="7.0" fill="#fff" stroke="#222222" stroke-width="1.8"/>
+<circle cx="278.0" cy="108.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<ellipse cx="322.0" cy="108.0" rx="10.0" ry="7.0" fill="#fff" stroke="#222222" stroke-width="1.8"/>
+<circle cx="322.0" cy="108.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 300 114 Q 292 132 300 136 Q 306 136 308 132" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 282 148 Q 300 160 318 148" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 290 262 Q 322 252 330 284 Q 334 318 300 322 Q 276 322 282 300 Q 300 300 296 280 Z" fill="#FBD9E1" stroke="#222222" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="470.0" y1="72.0" x2="334.0" y2="104.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="334.0" cy="104.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="470.0" cy="72.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="470.0" y="78.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">W</text>
+<line x1="140.0" y1="92.0" x2="294.0" y2="128.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="294.0" cy="128.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="140.0" cy="92.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="140.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">X</text>
+<line x1="66.0" y1="214.0" x2="186.0" y2="258.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="186.0" cy="258.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="66.0" cy="214.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="66.0" y="220.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Y</text>
+<line x1="150.0" y1="368.0" x2="290.0" y2="306.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="290.0" cy="306.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="150.0" cy="368.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="150.0" y="374.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Z</text>
+</svg>

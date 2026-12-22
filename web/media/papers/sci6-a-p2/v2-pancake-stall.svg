@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="250" fill="#fff"/>
+<rect x="14.0" y="16.0" width="164.0" height="176.0" rx="10" fill="#FCFCFA" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="40.0" cy="40.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="40.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">A</text>
+<text x="96.0" y="216.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">butter melts</text>
+<text x="96.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">on the hot griddle</text>
+<rect x="28.0" y="150.0" width="136.0" height="12.0" rx="3" fill="#4A4A4A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="96.0" cy="149.0" rx="46.0" ry="6.0" fill="#FFF0A8" stroke="#C9A227" stroke-width="1.2"/>
+<path d="M 78 146 L 82 122 L 114 122 L 118 146 Z" fill="#FFE066" stroke="#222222" stroke-width="1.8"/>
+<rect x="190.0" y="16.0" width="164.0" height="176.0" rx="10" fill="#FCFCFA" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="216.0" cy="40.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="216.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">B</text>
+<text x="272.0" y="216.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">batter turns golden</text>
+<text x="272.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">brown and firm</text>
+<rect x="204.0" y="150.0" width="136.0" height="12.0" rx="3" fill="#4A4A4A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="236.0" cy="146.0" rx="26.0" ry="7.0" fill="#FBEFC9" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="308.0" cy="146.0" rx="26.0" ry="7.0" fill="#C98A3C" stroke="#222222" stroke-width="1.5"/>
+<line x1="250.0" y1="112.0" x2="296.0" y2="112.0" stroke="#222222" stroke-width="2"/><path d="M 287.9 115.9 L 296.0 112.0 L 287.9 108.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="236.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">at the start</text>
+<text x="310.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">later</text>
+<rect x="366.0" y="16.0" width="164.0" height="176.0" rx="10" fill="#FCFCFA" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="392.0" cy="40.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="392.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">C</text>
+<text x="448.0" y="216.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">gas burns with</text>
+<text x="448.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">a blue flame</text>
+<rect x="380.0" y="96.0" width="136.0" height="12.0" rx="3" fill="#4A4A4A" stroke="#222222" stroke-width="1.5"/>
+<rect x="418.0" y="160.0" width="60.0" height="14.0" rx="3" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 430 118 Q 440 142 430 158 Q 420 142 430 118 Z" fill="#7FB0F0" stroke="#0149AF" stroke-width="1.8"/>
+<path d="M 448 118 Q 458 142 448 158 Q 438 142 448 118 Z" fill="#7FB0F0" stroke="#0149AF" stroke-width="1.8"/>
+<path d="M 466 118 Q 476 142 466 158 Q 456 142 466 118 Z" fill="#7FB0F0" stroke="#0149AF" stroke-width="1.8"/>
+<rect x="542.0" y="16.0" width="164.0" height="176.0" rx="10" fill="#FCFCFA" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="568.0" cy="40.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="568.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">D</text>
+<text x="624.0" y="216.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">water boils</text>
+<text x="624.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in a kettle</text>
+<path d="M 590 166 L 596 112 Q 624 100 652 112 L 658 166 Z" fill="#D9DEE5" stroke="#222222" stroke-width="2"/>
+<path d="M 654 124 L 678 108 L 682 116 L 656 138 Z" fill="#D9DEE5" stroke="#222222" stroke-width="2"/>
+<path d="M 608 106 Q 624 84 640 106" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 682 100 q -8 -10 0 -20 q 8 -10 0 -20" fill="none" stroke="#8A8A8A" stroke-width="2"/>
+<path d="M 692 94 q -8 -10 0 -20 q 8 -10 0 -20" fill="none" stroke="#8A8A8A" stroke-width="2"/>
+</svg>
