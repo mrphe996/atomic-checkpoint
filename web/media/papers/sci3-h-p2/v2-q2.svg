@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="180" viewBox="0 0 560 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="180" fill="#fff"/>
+<text x="30.0" y="60.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">pair K</text>
+<rect x="110.0" y="35.0" width="80.0" height="38.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="190.0" y="35.0" width="80.0" height="38.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<rect x="330.0" y="35.0" width="80.0" height="38.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="410.0" y="35.0" width="80.0" height="38.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<text x="230.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">N</text>
+<text x="370.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">N</text>
+<text x="30.0" y="140.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">pair L</text>
+<rect x="110.0" y="115.0" width="80.0" height="38.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="190.0" y="115.0" width="80.0" height="38.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<rect x="330.0" y="115.0" width="80.0" height="38.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="410.0" y="115.0" width="80.0" height="38.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<text x="230.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">N</text>
+<text x="370.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">X</text>
+</svg>

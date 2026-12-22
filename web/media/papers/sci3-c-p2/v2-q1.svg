@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="180" fill="#fff"/>
+<line x1="20.0" y1="150.0" x2="500.0" y2="150.0" stroke="#222222" stroke-width="3"/>
+<path d="M60 150 L60 90 L110 90 Q120 120 185 125 Q205 130 205 150 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<line x1="205.0" y1="135.0" x2="260.0" y2="135.0" stroke="#222222" stroke-width="2"/>
+<rect x="260.0" y="118.0" width="170.0" height="34.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<line x1="280.0" y1="118.0" x2="280.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="300.0" y1="118.0" x2="300.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="320.0" y1="118.0" x2="320.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="340.0" y1="118.0" x2="340.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="360.0" y1="118.0" x2="360.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="380.0" y1="118.0" x2="380.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="400.0" y1="118.0" x2="400.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="430.0" y1="135.0" x2="490.0" y2="135.0" stroke="#222222" stroke-width="4"/>
+<circle cx="495.0" cy="135.0" r="8.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+</svg>

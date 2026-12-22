@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="150" fill="#fff"/>
+<rect x="10.0" y="10.0" width="116.0" height="95.0" rx="0" fill="#1F2A44" stroke="#222222" stroke-width="2"/>
+<rect x="138.0" y="10.0" width="116.0" height="95.0" rx="0" fill="#1F2A44" stroke="#222222" stroke-width="2"/>
+<rect x="266.0" y="10.0" width="116.0" height="95.0" rx="0" fill="#1F2A44" stroke="#222222" stroke-width="2"/>
+<rect x="394.0" y="10.0" width="116.0" height="95.0" rx="0" fill="#1F2A44" stroke="#222222" stroke-width="2"/>
+<circle cx="68.0" cy="57.0" r="30.0" fill="#2E3A55" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="196.0" cy="57.0" r="30.0" fill="#2E3A55" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M196 27 A30 30 0 0 1 196 87 Z" fill="#FFF6C8" stroke="#8A8A8A" stroke-width="2"/>
+<circle cx="324.0" cy="57.0" r="30.0" fill="#FFF6C8" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="452.0" cy="57.0" r="30.0" fill="#2E3A55" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M452 27 A30 30 0 0 0 452 87 Z" fill="#FFF6C8" stroke="#8A8A8A" stroke-width="2"/>
+<text x="68.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">3 May</text>
+<text x="196.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">10 May</text>
+<text x="324.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">17 May</text>
+<text x="452.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">24 May</text>
+</svg>

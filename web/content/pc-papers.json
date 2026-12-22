@@ -261,7 +261,7 @@
   "title": "Science · Stage 3 · Set A · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-b-p1",
@@ -273,7 +273,7 @@
   "title": "Science · Stage 3 · Set B · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-b-p2",
@@ -285,7 +285,7 @@
   "title": "Science · Stage 3 · Set B · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-c-p1",
@@ -297,7 +297,7 @@
   "title": "Science · Stage 3 · Set C · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-c-p2",
@@ -309,7 +309,7 @@
   "title": "Science · Stage 3 · Set C · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-d-p1",
@@ -333,7 +333,7 @@
   "title": "Science · Stage 3 · Set D · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-e-p1",
@@ -345,7 +345,7 @@
   "title": "Science · Stage 3 · Set E · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-e-p2",
@@ -357,7 +357,7 @@
   "title": "Science · Stage 3 · Set E · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 10
  },
  {
   "id": "sci3-f-p1",
@@ -405,7 +405,7 @@
   "title": "Science · Stage 3 · Set G · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 9
  },
  {
   "id": "sci3-h-p1",
@@ -417,7 +417,7 @@
   "title": "Science · Stage 3 · Set H · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 9
  },
  {
   "id": "sci3-h-p2",
@@ -441,7 +441,7 @@
   "title": "Science · Stage 3 · Set I · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 11
+  "questions": 9
  },
  {
   "id": "sci3-i-p2",
@@ -453,7 +453,7 @@
   "title": "Science · Stage 3 · Set I · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 9
  },
  {
   "id": "sci3-j-p1",
@@ -465,7 +465,7 @@
   "title": "Science · Stage 3 · Set J · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 9
  },
  {
   "id": "sci3-j-p2",
@@ -477,7 +477,7 @@
   "title": "Science · Stage 3 · Set J · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 9
  },
  {
   "id": "mat4-a-p1",
