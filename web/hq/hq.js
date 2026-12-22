@@ -9,7 +9,7 @@
   if (CFG.supabaseUrl && CFG.supabaseUrl !== SRC.prod.url) SRC.stage = { t: 'Trang thử nghiệm', sub: 'trang thử nghiệm', url: CFG.supabaseUrl, key: CFG.supabaseAnonKey };
   const READ = ['is_admin', 'admin_overview', 'admin_learners', 'admin_users', 'admin_user', 'admin_client_errors', 'admin_orgs', 'admin_org_requests', 'admin_audit_log', 'admin_settings', 'pc_list'];
   const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('hq.' + k)); localStorage.setItem('hq.' + k, JSON.stringify(v)); } catch (e) { return null; } };
-  const S = { src: SRC[store('src')] ? store('src') : 'prod', d: null, busy: false, err: '', content: null, pc: null, metric: 'lessons', marks: store('marks') || {}, ledger: C.cleanLedger(store('ledger') || []), health: null, pick: { sel: new Set(), subs: new Set(), level: '0', show: 'fresh', q: '' }, flash: null };
+  const S = { src: SRC[store('src')] ? store('src') : 'prod', d: null, busy: false, err: '', content: null, pc: null, metric: 'lessons', marks: store('marks') || {}, ledger: C.cleanLedger(store('ledger') || []), health: null, pick: { sel: new Set(), subs: new Set(), levels: new Set([0]), show: 'all', q: '' }, flash: null };
 
   /* ---------- DOM ---------- */
   function el(tag, a, ...kids) {
@@ -50,10 +50,13 @@
     const u = await rpc('admin_user', { p_id: x.account }), l = (u.learners || []).find(v => v.learner.id === x.id), e = l && l.enrolments.find(v => v.stage === x.stage);
     if (!e) return; if (e.method !== 'admin') throw new Error('Khoá này không phải do bạn mở tay nên không thu lại ở đây.'); await setCourse(x.id, x.stage, false);
   }
-  async function each(items, fn, verb, step) {
-    const done = [], failed = [];
-    for (const x of items) { step(done.length + failed.length + 1); try { await fn(x); done.push(x); } catch (e) { failed.push({ ...x, why: e instanceof TypeError ? 'mất kết nối' : e.message }); } }
-    S.flash = { verb, done, failed, src: S.src }; await load(); render();
+  // làm từng khoá một, rồi đọc lại máy chủ: chỉ báo "đã làm" khi thấy đúng kết quả
+  async function each(items, step) {
+    const sent = [], failed = [], done = [], was = S.d && S.d.at;
+    for (const x of items) { step(sent.length + failed.length + 1, items.length); try { await (x.on ? setCourse(x.id, x.stage, true) : takeBack(x)); sent.push(x); } catch (e) { failed.push({ ...x, why: e instanceof TypeError ? 'mất kết nối' : e.message }); } }
+    await load(); const d = S.d, seen = !!d && d.at !== was && !d.fail.learners, has = new Map(((seen && d.learners) || []).map(l => [l.id, l.enrolments]));
+    for (const x of sent) if (seen && (has.get(x.id) || []).includes(x.stage) !== x.on) failed.push({ ...x, why: 'máy chủ chưa ghi' }); else done.push(x);
+    S.flash = { done, failed, seen, src: S.src }; render(); scrollTo(0, 0);
   }
 
   async function load() {
@@ -102,45 +105,68 @@
   const ACT = { set_role: 'Đổi vai trò tài khoản', enrol: 'Mở khoá học', unenrol: 'Thu lại khoá học', confirm_payment: 'Xác nhận đã trả tiền' };
   const gloss = rows => el('details', { class: 'card' }, el('summary', {}, 'Các con số này nghĩa là gì?'), el('dl', {}, rows.map(([t, s]) => el('div', {}, el('dt', {}, t), el('dd', {}, s)))));
 
-  /* ---------- mở khoá cho học viên ---------- */
-  const SUBS = [[0, 'Khoa học'], [10, 'Toán'], [20, 'Tiếng Anh']], byName = items => [...items.reduce((m, x) => m.set(x.id, [...(m.get(x.id) || []), x]), new Map()).values()];
+  /* ---------- cấp quyền học ---------- */
+  const SUBS = [[0, 'Khoa học'], [10, 'Toán'], [20, 'Tiếng Anh']], NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9], byName = items => [...items.reduce((m, x) => m.set(x.id, [...(m.get(x.id) || []), x]), new Map()).values()];
   const lines = items => el('ul', { class: 'plan' }, byName(items).map(g => el('li', {}, el('b', {}, g[0].name), ' ', g.map(x => course(x.stage) + (x.why ? ' (' + x.why + ')' : '')).join(', '))));
-  const people = items => byName(items).length;
-  function ask(title, body, yes, run) {
-    const b = el('button', { class: 'btn pri', type: 'button', onclick: async () => { b.disabled = no.disabled = true; await run((i, n) => { b.textContent = `Đang làm ${i}/${n}…`; }); dlg.remove(); } }, yes), no = el('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Quay lại');
-    const dlg = el('dialog', { 'aria-label': title, oncancel: e => { if (b.disabled) e.preventDefault(); }, onclose: () => dlg.remove() }, el('h2', {}, title), body, el('div', { class: 'act' }, b, no)); document.body.append(dlg); dlg.showModal(); no.focus();
+  const people = items => byName(items).length, names = items => items.map(x => course(x.stage)).join(', '), box = (a, ...t) => { const c = el('input', { type: 'checkbox', ...a }); return [c, el('label', { class: 'ck' }, c, ...t)]; };
+  const EFFECT = () => (S.src === 'prod' ? 'Có hiệu lực ngay trên camday.academy, không thu tiền và không có ngày hết hạn. Em nào bật báo cáo tuần sẽ bắt đầu nhận email.' : 'Chỉ thay đổi trên trang thử nghiệm.'), GONE = 'Học viên không vào được khoá đã thu lại nữa. Khoá khách đã trả tiền không bị đụng tới.';
+  function modal(title, body, yes, items) {   // items(): việc sẽ làm khi bấm nút chính
+    const b = el('button', { class: 'btn pri', type: 'button', onclick: async () => { const x = items(); b.disabled = no.disabled = true; body.inert = true; await each(x, (i, n) => { b.textContent = `Đang làm ${i}/${n}…`; }); dlg.remove(); } }, yes), no = el('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Quay lại');
+    const dlg = el('dialog', { 'aria-label': title, oncancel: e => { if (no.disabled) e.preventDefault(); }, onclose: () => dlg.remove() }, el('h2', {}, title), body, el('div', { class: 'act end' }, b, no)); document.body.append(dlg); dlg.showModal(); no.focus(); return b;
   }
-  const askBack = items => ask(`Thu lại ${items.length} khoá của ${people(items)} học viên?`, el('div', {}, lines(items), el('p', { class: 'mut' }, 'Học viên sẽ không vào được khoá này nữa. Khoá khách đã trả tiền không bị đụng tới.')), 'Thu lại', step => each(items, takeBack, 'thu lại', i => step(i, items.length)));
+  const askBack = items => modal(`Thu lại ${items.length} khoá của ${people(items)} học viên?`, el('div', {}, lines(items), el('p', { class: 'mut' }, GONE)), 'Thu lại', () => items.map(x => ({ ...x, on: false })));
+  const undo = items => modal('Hoàn tác lần vừa rồi?', el('div', {}, items.some(x => x.on) ? [el('p', {}, 'Thu lại:'), lines(items.filter(x => x.on))] : null, items.some(x => !x.on) ? [el('p', {}, 'Mở lại:'), lines(items.filter(x => !x.on))] : null), 'Hoàn tác', () => items.map(x => ({ ...x, on: !x.on })));
   function flash() {
-    const f = S.flash; if (!f || f.src !== S.src) return null;
-    return el('div', { class: 'note ' + (f.failed.length ? 'bad' : 'good'), role: 'status' }, f.done.length ? `Đã ${f.verb} ${f.done.length} khoá cho ${people(f.done)} học viên.` : `Chưa ${f.verb} được khoá nào.`, f.failed.length ? el('div', {}, `${f.failed.length} khoá chưa làm được:`, lines(f.failed)) : null,
-      f.done.length && f.verb === 'mở' ? el('button', { class: 'lnk', type: 'button', onclick: () => askBack(f.done) }, 'Thu lại lần mở này') : null);
+    const f = S.flash; if (!f || f.src !== S.src) return null; const on = f.done.filter(x => x.on), off = f.done.filter(x => !x.on);
+    return el('div', { class: 'note ' + (f.failed.length ? 'bad' : 'good'), role: 'status' }, on.length ? [`Đã mở ${on.length} khoá:`, lines(on)] : null, off.length ? [`Đã thu lại ${off.length} khoá:`, lines(off)] : null, f.done.length && !f.seen ? el('p', {}, 'Chưa đọc lại được để kiểm tra. Bạn bấm tải lại số liệu.') : null, f.failed.length ? [`${f.failed.length} khoá chưa làm được:`, lines(f.failed)] : null,
+      f.done.length ? el('button', { class: 'lnk', type: 'button', onclick: () => undo(f.done) }, 'Hoàn tác') : null);
+  }
+  // Bảng môn × Stage của một người. Đọc lại từ máy chủ mỗi lần mở, để thấy đúng khoá nào đã trả tiền.
+  const CELL = { hand: 'Mở tay', paid: 'Đã trả tiền', org: 'Trường cấp', trial: 'Mua thử', ended: 'Hết hạn', refunded: 'Đã hoàn tiền' };
+  function person(p, d) {
+    const body = el('div', {}, el('p', { class: 'mut' }, 'Đang đọc khoá học của em…')), want = new Map(), go = modal(p.name, body, 'Lưu thay đổi', () => items()); go.disabled = true;
+    const items = () => [...want].sort((a, b) => a[0] - b[0]).map(([stage, on]) => ({ id: p.id, account: p.account, name: p.name, stage, on }));
+    rpc('admin_user', { p_id: p.account }).then(u => {
+      const l = (u.learners || []).find(x => x.learner.id === p.id); if (!l) throw new Error('Không thấy hồ sơ học viên này.');
+      const E = new Map(l.enrolments.map(e => [e.stage, e])), wait = new Set(d.claims.filter(c => c.learner === p.id).flatMap(c => c.stages)), C1 = new Map(), sum = el('div', { role: 'status' });
+      const set = (g, v) => { const x = C1.get(g); if (!x.can) return; x.box.checked = v; if (v === x.held) want.delete(g); else want.set(g, v); };
+      const one = g => { const x = C.cell(E.get(g), Date.now()), [c, lab] = box({ 'aria-label': course(g), disabled: !x.can, onchange: () => { set(g, c.checked); say(); } }, el('span', {}, CELL[x.k] || '', x.k === 'paid' && x.ends ? el('small', {}, 'đến ' + day(x.ends)) : null, wait.has(g) ? el('small', { class: 'late' }, 'có phiếu chờ') : null)); c.checked = x.held; C1.set(g, { ...x, box: c }); return el('td', {}, lab); };
+      const col = b => () => { const free = NINE.map(n => b + n).filter(g => C1.get(g).k === 'free'), all = free.every(g => C1.get(g).box.checked); free.forEach(g => set(g, !all)); say(); };
+      function say() {
+        const x = items(), on = x.filter(i => i.on), off = x.filter(i => !i.on), pend = on.filter(i => wait.has(i.stage)); go.disabled = !x.length;
+        sum.replaceChildren(...[x.length ? null : el('p', { class: 'mut' }, 'Tick ô để mở khoá, bỏ tick để thu lại.'), on.length ? el('p', {}, el('b', {}, `Sẽ mở ${on.length} khoá: `), names(on) + '. ' + EFFECT()) : null, off.length ? el('p', {}, el('b', {}, `Sẽ thu lại ${off.length} khoá: `), names(off) + '. ' + GONE) : null,
+          pend.length ? el('p', { class: 'note' }, `Khách đã báo chuyển tiền cho ${names(pend)}. Nếu tiền đã về, bạn mở từ phiếu trong trang Admin để ghi đúng số tiền và ngày hết hạn.`) : null].filter(Boolean));
+      }
+      const grid = el('table', { class: 'grid' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Stage'), SUBS.map(([b, t]) => el('th', { scope: 'col' }, t, el('button', { class: 'lnk', type: 'button', 'aria-label': 'Chọn cả môn ' + t, onclick: col(b) }, 'Cả môn'))))), el('tbody', {}, NINE.map(n => el('tr', { class: n === p.stage ? 'own' : null }, el('th', { scope: 'row' }, String(n), n === p.stage ? el('small', {}, 'của em') : null), SUBS.map(([b]) => one(b + n))))));
+      const lock = l.enrolments.some(e => !C.cell(e, Date.now()).can);
+      body.replaceChildren(el('p', { class: 'mut' }, p.email + (p.role === 'admin' ? '. Tài khoản quản trị này vốn đã xem được mọi khoá.' : p.tester ? '. Người thử này vốn đã xem được mọi khoá.' : '')), p.off ? el('p', { class: 'note bad' }, 'Tài khoản đang bị khoá, nên mở khoá học xong em vẫn chưa đăng nhập được.') : null, el('div', { class: 'tw keep' }, grid), lock ? el('p', { class: 'mut' }, 'Ô xám là khoá đã trả tiền, do trường cấp, mua thử hoặc đã hết hạn. Trang này không đổi các khoá đó.') : null, sum); say();
+    }).catch(e => { body.replaceChildren(el('div', { class: 'note bad', role: 'alert' }, 'Chưa đọc được khoá học của em. ' + e.message)); });
   }
   function access(d) {
-    const K = S.pick, P = d.people, box = (a, ...t) => { const c = el('input', { type: 'checkbox', ...a }); return [c, el('label', { class: 'ck' }, c, ...t)]; };
-    const free = p => p.learner && !p.off, state = p => (!p.learner ? el('span', { class: 'mut' }, 'Chưa tạo hồ sơ học viên') : p.off ? badge('wait', 'Đang bị khoá') : p.role === 'admin' ? badge('live', 'Quản trị, xem được hết') : p.tester ? badge('test', 'Người thử, xem được hết') : p.has.length ? p.has.map(h => course(h.stage) + (h.live === false ? ' (hết hạn)' : '')).join(', ') : badge('none', 'Chưa có khoá nào'));
+    const K = S.pick, P = d.people, free = p => p.learner && !p.off, has = p => (p.has.length ? p.has.map(h => course(h.stage) + (h.live === false ? ' (hết hạn)' : '')).join(', ') : null);
+    const state = p => (!p.learner ? el('span', { class: 'mut' }, 'Chưa tạo hồ sơ học viên nên chưa mở khoá được') : el('div', {}, p.off ? badge('wait', 'Đang bị khoá') : p.role === 'admin' ? badge('live', 'Quản trị, xem được hết') : p.tester ? badge('test', 'Người thử, xem được hết') : p.has.length ? null : badge('none', 'Chưa có khoá nào'), has(p) ? el('div', {}, has(p)) : null));
     const cks = P.map(p => (free(p) ? box({ 'aria-label': 'Chọn ' + p.name, onchange: e => { K.sel[e.target.checked ? 'add' : 'delete'](p.id); sync(); } }, '') : [null, '']));
-    const tb = table(['Chọn', 'Học viên', 'Đăng ký', 'Stage', 'Đang có'], P.map((p, i) => [cks[i][1], el('div', {}, p.name, el('small', {}, p.email)), day(p.at), p.stage ? String(p.stage) : '–', state(p)])), trs = [...tb.querySelectorAll('tbody tr')];
-    const q = el('input', { type: 'search', value: K.q, placeholder: 'Tìm theo tên hoặc email', 'aria-label': 'Tìm theo tên hoặc email', oninput: () => { K.q = q.value; sync(); } }), show = el('select', { 'aria-label': 'Lọc danh sách', onchange: () => { K.show = show.value; sync(); } }, [['fresh', 'Mới đăng ký 30 ngày'], ['waiting', 'Chưa có khoá nào'], ['all', 'Tất cả']].map(([v, t]) => el('option', { value: v }, t))); show.value = K.show;
+    const tb = table(['Chọn', 'Học viên', 'Đăng ký', 'Stage', 'Đang có', 'Cấp quyền'], P.map((p, i) => [cks[i][1], el('div', {}, p.name, el('small', {}, p.email)), day(p.at), p.stage ? String(p.stage) : '–', state(p), p.learner ? el('button', { class: 'btn', type: 'button', 'aria-label': 'Chọn khoá cho ' + p.name, onclick: () => person(p, d) }, 'Chọn khoá') : '–'])), trs = [...tb.querySelectorAll('tbody tr')];
+    const q = el('input', { type: 'search', value: K.q, placeholder: 'Tìm theo tên hoặc email', 'aria-label': 'Tìm theo tên hoặc email', oninput: () => { K.q = q.value; sync(); } }), show = el('select', { 'aria-label': 'Lọc danh sách', onchange: () => { K.show = show.value; sync(); } }, [['all', 'Mọi tài khoản'], ['fresh', 'Mới đăng ký 30 ngày'], ['waiting', 'Chưa có khoá nào']].map(([v, t]) => el('option', { value: v }, t))); show.value = K.show;
     const [allC, all] = box({ onchange: () => { P.forEach((p, i) => { if (free(p) && !trs[i].hidden) K.sel[allC.checked ? 'add' : 'delete'](p.id); }); sync(); } }, 'Chọn tất cả đang hiện');
-    const level = el('select', { 'aria-label': 'Stage', onchange: () => { K.level = level.value; sync(); } }, el('option', { value: '0' }, 'Đúng Stage của từng em'), [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => el('option', { value: String(n) }, 'Stage ' + n))); level.value = K.level;
-    const subs = SUBS.map(([b, t]) => { const [c, l] = box({ onchange: () => { K.subs[c.checked ? 'add' : 'delete'](b); sync(); } }, t); c.checked = K.subs.has(b); return l; });
-    const sum = el('p', { role: 'status' }), go = el('button', { class: 'btn pri', type: 'button', onclick: () => { const pl = plan(); ask(`Mở ${pl.items.length} khoá cho ${people(pl.items)} học viên?`, el('div', {}, el('p', {}, S.src === 'prod' ? 'Có hiệu lực ngay trên camday.academy, không thu tiền và không có ngày hết hạn. Em nào bật báo cáo tuần sẽ bắt đầu nhận email.' : 'Chỉ thay đổi trên trang thử nghiệm.'), lines(pl.items)), 'Mở khoá', step => each(pl.items, x => setCourse(x.id, x.stage, true), 'mở', i => step(i, pl.items.length)).then(() => K.sel.clear()).then(render)); } }, 'Mở khoá');
-    const none0 = empty('Không có ai trong danh sách này', 'Đổi bộ lọc hoặc xoá chữ đang tìm.'), chosen = () => P.filter(p => free(p) && K.sel.has(p.id)), plan = () => C.grantPlan(chosen(), [...K.subs].sort((a, b) => a - b), K.level);
+    const ticks = (S1, list) => list.map(([v, t]) => { const [c, l] = box({ onchange: () => { S1[c.checked ? 'add' : 'delete'](v); sync(); } }, t); c.checked = S1.has(v); return l; }), subs = ticks(K.subs, SUBS), levels = ticks(K.levels, [[0, 'Đúng Stage của từng em'], ...NINE.map(n => [n, 'Stage ' + n])]);
+    const none0 = empty('Không có ai trong danh sách này', 'Đổi bộ lọc hoặc xoá chữ đang tìm.'), chosen = () => P.filter(p => free(p) && K.sel.has(p.id)), up = s => [...s].sort((a, b) => a - b), plan = () => C.grantPlan(chosen(), up(K.subs), up(K.levels));
+    const sum = el('p', { role: 'status' }), go = el('button', { class: 'btn pri', type: 'button', onclick: () => { const pl = plan().items; modal(`Mở ${pl.length} khoá cho ${people(pl)} học viên?`, el('div', {}, el('p', {}, EFFECT()), lines(pl)), 'Mở khoá', () => { K.sel.clear(); return pl; }); } }, 'Mở khoá');
+    const bulk = el('div', {}, el('h3', {}, 'Mở cho những người đã tick'), el('div', { class: 'act flt' }, subs), el('div', { class: 'act flt' }, levels), el('div', { class: 'act go' }, go, sum));
     function sync() {
       const s = K.q.trim().toLowerCase(); let vis = 0, on = 0, can = 0;
       P.forEach((p, i) => { const v = (K.show === 'all' || p[K.show]) && (!s || (p.name + ' ' + p.email).toLowerCase().includes(s)), k = K.sel.has(p.id); trs[i].hidden = !v; if (cks[i][0]) cks[i][0].checked = k; if (v) { vis++; if (free(p)) { can++; if (k) on++; } } });
       none0.hidden = !!vis; tb.hidden = !vis; allC.checked = !!can && on === can; allC.indeterminate = on > 0 && on < can; allC.disabled = !can;
-      const n = chosen().length, pl = plan(); go.disabled = !pl.items.length;
-      sum.textContent = !n ? 'Chưa chọn học viên nào.' : !K.subs.size ? `Đã chọn ${n} học viên. Chọn thêm môn ở bước 2.` : (pl.items.length ? `Sẽ mở ${pl.items.length} khoá cho ${people(pl.items)} học viên.` : 'Không có khoá nào cần mở thêm.') + (pl.had ? ` Bỏ qua ${pl.had} khoá các em đã có.` : '') + (pl.noStage.length ? ` ${pl.noStage.join(', ')} chưa chọn Stage, bạn chọn Stage cụ thể.` : '');
+      const n = chosen().length, pl = plan(); bulk.hidden = !n; go.disabled = !pl.items.length;
+      sum.textContent = !K.subs.size || !K.levels.size ? `Đã chọn ${n} học viên. Chọn thêm ${!K.subs.size ? 'môn' : 'Stage'}.` : (pl.items.length ? `Sẽ mở ${pl.items.length} khoá cho ${people(pl.items)} học viên.` : 'Không có khoá nào cần mở thêm.') + (pl.had ? ` Bỏ qua ${pl.had} khoá các em đã có hoặc từng có.` : '') + (pl.noStage.length ? ` ${pl.noStage.join(', ')} chưa có Stage, bạn chọn Stage cụ thể.` : '');
     }
-    const c = card('Mở khoá cho học viên', 'Dùng khi bạn muốn cho học mà không qua thanh toán', d.fail.learners ? none(d, 'learners') : [el('h3', {}, '1. Chọn học viên'), el('div', { class: 'act flt' }, show, q, all), tb, none0, el('h3', {}, '2. Chọn môn và Stage'), el('div', { class: 'act flt' }, subs, level), el('div', { class: 'act go' }, go, sum)],
+    const c = card('Cấp quyền học', 'Bấm Chọn khoá để mở hoặc thu lại từng môn, từng Stage của một người. Tick nhiều người để mở cùng lúc', d.fail.learners ? none(d, 'learners') : [el('div', { class: 'act flt' }, show, q, all), tb, none0, bulk], P.length >= 200 ? el('p', { class: 'mut' }, 'Danh sách dừng ở 500 học viên và 200 tài khoản gần nhất.') : null,
       el('p', { class: 'mut' }, 'Quyền quản trị là chuyện khác: người có quyền đó xem và sửa được dữ liệu của mọi học sinh. Bạn đổi quyền từng người trong trang Admin.'));
     sync(); return c;
   }
   function opened(d) {
     const rows = d.people.flatMap(p => p.has.filter(h => h.method === 'admin').map(h => ({ id: p.id, account: p.account, name: p.name, stage: h.stage })));
-    return rows.length ? card('Khoá bạn đã mở tay', 'Khoá mở không qua thanh toán, thu lại được bất cứ lúc nào', table(['Học viên', 'Khoá', ''], rows.map(r => [r.name, course(r.stage), el('button', { class: 'lnk', type: 'button', 'aria-label': `Thu lại ${course(r.stage)} của ${r.name}`, onclick: () => askBack([r]) }, 'Thu lại')]))) : null;
+    return rows.length ? card('Khoá đang mở tay', 'Mở không qua thanh toán, thu lại được bất cứ lúc nào', table(['Học viên', 'Khoá', ''], rows.map(r => [r.name, course(r.stage), el('button', { class: 'lnk', type: 'button', 'aria-label': `Thu lại ${course(r.stage)} của ${r.name}`, onclick: () => askBack([r]) }, 'Thu lại')]))) : null;
   }
 
   /* ---------- các mục ---------- */
@@ -233,7 +259,7 @@
     }
   };
   // [mã, tên, nhóm, cần đăng nhập, câu dẫn]
-  const MODULES = [['today', 'Hôm nay', 'Điều hành', 1, 'Việc nên làm trước và tình hình chung'], ['revenue', 'Doanh thu', 'Điều hành', 1, 'Tiền đã về, tiền khách báo, gói sắp hết hạn'], ['customers', 'Khách hàng', 'Điều hành', 1, 'Ai vừa đăng ký, mở khoá cho họ, ai đang học'], ['schools', 'Trường học', 'Điều hành', 1, 'Trường mua theo số chỗ và yêu cầu báo giá'],
+  const MODULES = [['today', 'Hôm nay', 'Điều hành', 1, 'Việc nên làm trước và tình hình chung'], ['revenue', 'Doanh thu', 'Điều hành', 1, 'Tiền đã về, tiền khách báo, gói sắp hết hạn'], ['customers', 'Khách hàng', 'Điều hành', 1, 'Cấp quyền học, ai vừa đăng ký, ai đang học'], ['schools', 'Trường học', 'Điều hành', 1, 'Trường mua theo số chỗ và yêu cầu báo giá'],
     ['learning', 'Học tập', 'Sản phẩm', 1, 'Học sinh làm bài thế nào, Unit nào hay trượt'], ['content', 'Nội dung', 'Sản phẩm', 0, 'Có bao nhiêu bài học, câu hỏi và đề'], ['ops', 'Vận hành', 'Kỹ thuật và chi phí', 1, 'Trang web có lỗi không, máy tự làm việc gì'], ['ai', 'AI và chi phí', 'Kỹ thuật và chi phí', 0, 'Tiền và token đã chi'], ['data', 'Nguồn dữ liệu', 'Kỹ thuật và chi phí', 0, 'Số nào tự cập nhật, số nào còn thiếu']];
 
   function login() {
