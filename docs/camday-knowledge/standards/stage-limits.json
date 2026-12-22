@@ -203,8 +203,8 @@
     "algebraic manipulation, inequalities, gradient and nth term are Stage 7+ (Stage 6: letters for unknowns, function machines, term-to-term and simple position rules)"
    ],
    [
-    "\\b(square roots?|cube roots?|prime factors?|index notation|indices|highest common factor|lowest common multiple|hcf|lcm)\\b",
-    "roots, prime factors, indices, HCF and LCM by name are Stage 7 (Stage 6: square and cube numbers, common factors and multiples)"
+    "\\b(square roots?|cube roots?|prime factors?|index notation|indices)\\b",
+    "roots, prime factors and indices are Stage 7 (Stage 6: square and cube numbers, common factors and multiples; the Camday Stage 6 course also teaches the names highest common factor and lowest common multiple, so they are allowed)"
    ],
    [
     "(\\bπ|\\bpi\\b|circumference (of|=)|area of (a|the) circle|volume of (a|the) (prism|cylinder)|surface area of (a|the) (prism|cylinder))",
@@ -215,8 +215,8 @@
     "parallel-line angle facts, congruence and enlargement are Stage 7+"
    ],
    [
-    "\\b(tree diagrams?|sample space|relative frequency|mutually exclusive|scatter (graph|diagram)s?|stem.?and.?leaf|frequency polygon|correlation)\\b",
-    "Stage 7+ statistics and probability (Stage 6: likelihood scale, simple experiments, bar/line/pie/dot/waffle charts, mode/median/mean/range)"
+    "\\b(tree diagrams?|sample space|relative frequency|stem.?and.?leaf|frequency polygon|correlation)\\b",
+    "Stage 7+ statistics and probability (Stage 6: likelihood scale, mutually exclusive events (6Sp.02), simple experiments, bar/line/pie/dot/waffle charts, scatter graphs (6Ss.02), mode/median/mean/range)"
    ],
    [
     "\\b(negative numbers? (multipl|divid)\\w*|multipl\\w* (two )?negative|recurring decimals?|reciprocals?|direct proportion graph)\\b",

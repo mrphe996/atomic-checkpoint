@@ -56,4 +56,9 @@ assert.equal(patternBugs('^(?!\\W*(the )?(plastic|silver)\\b)[\\s\\S]*steel', 'U
 assert.equal(patternBugs('^(?!\\W*(the )?(plastic|silver)\\W*(because|so|\\.|,|$))[\\s\\S]*steel', 'Use steel because it stays cool').filter(b => b.includes('starts with')).length, 0);
 assert.equal(patternBugs('^(?!\\W*(yes|true)\\b)[\\s\\S]*steel', 'Use steel because it stays cool').filter(b => b.includes('starts with')).length, 0);
 assert.equal(patternBugs('/^\\W*(call )?b\\b(?!\\s*(or|and)\\b)/i', 'B').filter(b => b.includes('starts with')).length, 0);   // a lookahead after the anchor is not a first-word guard
+// Stage 6 Maths limits must not flag what Stage 6 teaches: scatter graphs (6Ss.02), mutually exclusive (6Sp.02), HCF and LCM by name (Camday Stage 6 lessons); 22 Dec
+{ const { readFileSync } = await import('node:fs'); const lim = JSON.parse(readFileSync(new URL('../docs/camday-knowledge/standards/stage-limits.json', import.meta.url))).mat['6'];
+  const hit = t => lim.some(([re]) => new RegExp(re, 'i').test(t));
+  assert.ok(!hit('The scatter graph shows two events that are mutually exclusive. Find the highest common factor and the lowest common multiple.'));
+  assert.ok(hit('Describe the correlation.') && hit('Work out the percentage increase.') && hit('Find the nth term.')); }
 console.log('pc_lint tests passed');
