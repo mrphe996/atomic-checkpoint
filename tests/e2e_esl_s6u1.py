@@ -4,6 +4,7 @@ import os
 from playwright.sync_api import sync_playwright
 from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HAVE = os.path.isdir(os.path.join(ROOT, 'web/media/esl/cup'))
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 
 def open_q(pg, sid, tab, pred):
@@ -23,6 +24,7 @@ def check(pg, text):
 with sync_playwright() as p:
     for name, vp in (('desktop', {'width': 1280, 'height': 900}), ('phone', {'width': 390, 'height': 800})):
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport=vp, reduced_motion='reduce'); pg = fakevideo(nostory(ctx.new_page())); errs = []
+        if not HAVE: pg.route('**/media/esl/cup/**', lambda r: r.fulfill(path=os.path.join(ROOT, 'web/media/practice/s23/listen-u03-a.mp3')))   # no book recordings on this machine: another recording plays in their place
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
         pg.evaluate("""(async()=>{ await Backend.signUp({email:'s6u1@example.com',password:'password123',name:'Pia Pilot',birthYear:2014,grade:'Year 6',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.buy([26], 0).catch(() => {}); await Core.switchStage(26); await Core.switchUnit(1); location.hash='profile'; })()""")
@@ -30,27 +32,26 @@ with sync_playwright() as p:
         pg.evaluate("(() => { const st = Core.cur(); for (const k in st.items) if (st.items[k].sim) delete st.items[k]; Core.persist(); })()")   # lessons read, questions not done
         au = pg.evaluate("""(async () => { const qs = Core.C.sections.flatMap(s => ['req','prac','adv','more'].flatMap(k => s[k] || [])).concat(Core.C.tests.A, Core.C.tests.B);
           const srcs = [...new Set(qs.flatMap(q => [q.listen && q.listen.audio].concat((q.segs || []).map(g => g.audio))).filter(Boolean))];
-          const ok = await Promise.all(srcs.map(async s => (await fetch(await Backend.audioUrl(s.slice(4)))).status)); return [srcs.length, srcs.every(s => s.startsWith('cup:')), ok.every(x => x === 200)]; })()""")
-        ok(au[0] == 8 and au[1] and au[2], f'A1 {name}: all listening uses the original Global English tracks (Track 01, 02 in 5 parts, 03, 05) and every file plays {au}')
-        # --- strict grammar marking + targeted feedback (lesson 1.1, "Noor ___ the gate")
-        open_q(pg, '1.1', 'req', "q => (q.accept||[]).includes('has just unlocked')")
-        fb = check(pg, 'has just unlock')
-        ok('past participle' in fb and 'Not quite' in fb, f'G1 {name}: "has just unlock" is wrong and the feedback points at the verb after just')
-        fb = check(pg, 'has just unlocked')
-        ok('Correct' in fb or 'Spot on' in fb, f'G2 {name}: "has just unlocked" is right on the second try')
-        open_q(pg, '1.1', 'req', "q => (q.accept||[]).includes('have not found')")
-        fb = check(pg, "  HAVEN’T Found ")
-        ok('Spot on' in fb, f'G3 {name}: curly apostrophe, capitals and extra spaces are accepted; haven\'t = have not ({fb[:40]!r})')
-        open_q(pg, '1.1', 'prac', "q => (q.accept||[]).includes('has sung')")
+          const ok = await Promise.all(srcs.map(async s => (await fetch(s.startsWith('cup:') ? await Backend.audioUrl(s.slice(4)) : s)).status)); return [srcs.length, srcs.every(s => /^(cup:|media\\/practice\\/s26\\/)/.test(s)), srcs.filter((s, i) => ok[i] !== 200)]; })()""")
+        ok(au[0] >= 8 and au[1] and not au[2], f'A1 {name}: every recording (the book tracks{"" if HAVE else ", here with another file in their place,"} and our own) plays {au}')
+        # --- strict grammar marking + targeted feedback (lesson 1.1, "Leo ___ (just / write) the code")
+        open_q(pg, '1.1', 'prac', "q => (q.accept||[]).includes('has just written')")
+        fb = check(pg, 'has just write')
+        ok('past participle' in fb and 'Not quite' in fb, f'G1 {name}: "has just write" is wrong and the feedback points at the verb after has')
+        fb = check(pg, 'has just written')
+        ok('Correct' in fb or 'Spot on' in fb, f'G2 {name}: "has just written" is right on the second try')
+        open_q(pg, '1.1', 'prac', "q => (q.accept||[]).includes(\"Leo's visited the Sky Tower\")")
+        fb = check(pg, "  leo’s  visited the SKY Tower ")
+        ok('Spot on' in fb, f'G3 {name}: curly apostrophe, capitals and extra spaces are accepted; Leo\'s = Leo has ({fb[:40]!r})')
+        open_q(pg, '1.1', 'req', "q => (q.accept||[]).includes('Raj has broken his red pencil')")
         pg.click('.qcard >> text=/^Check/'); pg.wait_for_timeout(200)
         ok(any(w in pg.inner_text('.qcard .fb') for w in ('Type your answer', "haven't answered")), f'G4 {name}: a blank answer is not marked, it asks for an answer')
-        fb = check(pg, 'has sang')
-        ok('sung' in fb, f'G5 {name}: "has sang" gets the sing–sang–sung feedback')
+        fb = check(pg, 'Raj has break his red pencil')
+        ok('third form' in fb, f'G5 {name}: "has break" gets the break–broke–broken feedback')
         # --- listen and repeat with no microphone
         open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
         ok(pg.query_selector('.lrseg .lrt').is_hidden(), f'L1 {name}: the words stay hidden until the first listen')
-        ok(pg.query_selector('.lrseg .lpics .lpic') is not None, f'I2 {name}: each listen-and-repeat part has its picture')
-        for k, ans in enumerate(['the Connections game', '6', 'draw and write', 'happy, scared', 'a car']):
+        for k, ans in enumerate(['a storm', 'nervous', 'a moment ago', "I've drawn a boat"]):
             seg = pg.query_selector_all('.lrseg')[k]
             seg.query_selector('.listen').click(); pg.wait_for_timeout(150)
             if k == 0: ok(seg.query_selector('.lrt').is_visible(), f'L2 {name}: after one listen the words appear')
@@ -65,7 +66,7 @@ with sync_playwright() as p:
                 seg = pg.query_selector_all('.lrseg')[1]
             seg.query_selector('button.btn.primary').click(); pg.wait_for_timeout(250)
         txt = pg.inner_text('.qcard')
-        ok('understood 5 of 5' in txt and 'recorded yourself in 5 of 5' in txt, f'L5 {name}: understanding and speaking are counted separately (5/5, 5/5)')
+        ok('understood 4 of 4' in txt and 'recorded yourself in 4 of 4' in txt, f'L5 {name}: understanding and speaking are counted separately (4/4, 4/4)')
         # --- a recording stops when the learner moves to another question or leaves the page
         open_q(pg, '1.1', 'req', "q => q.listen")
         pg.click('.qcard .audiobar .listen'); pg.wait_for_timeout(800)

@@ -19,6 +19,7 @@
 .tp-room .tp-big{background:#fff;border:5px solid #E3D9C6;border-radius:26px;padding:8px;max-height:42vh}
 .tp-room .tp-big svg{width:min(60vw,40vh,260px);height:auto}
 .tp-room .tp-say .tp-words{margin:0}
+.tp-room .tp-say .tp-words.long{font-size:clamp(28px,min(4.4vw,5vh),42px)}   /* a sentence of six words or more: the microphone stays on the screen of a tablet on its side */
 .tp-room .tp-acts{display:flex;gap:18px;align-items:center}
 .tp-room .tp-mic,.tp-room .tp-me{width:104px;height:104px;border-radius:50%;border:0;display:grid;place-items:center}
 .tp-room .tp-mic{background:#E5484D;box-shadow:0 7px 0 #A82F33}.tp-room .tp-mic.on{animation:ppGlow 1s infinite}
@@ -165,6 +166,7 @@
 .tp-room .tp-fig>*{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:transparent!important}
 .tp-room .tp-q.look .opt:not(.word){aspect-ratio:auto;height:clamp(104px,20vh,160px)}
 .tp-room .tp-q.look .opt:not(.word) svg{height:100%;width:auto;max-width:100%}
+.tp-room .tp-q.gram .opt.word.long{font-size:clamp(18px,3.5vw,36px);padding-left:40px}
 .tp-room .tp-q.look .opt.word.long{font-size:clamp(17px,2.5vw,26px);line-height:1.2;padding:8px 10px 8px 42px}   /* a long answer (a group name, a sentence) stays inside its button */
 .tp-room .tp-q.look .tp-words+.opts .opt:not(.word){height:clamp(150px,32vh,260px)}   /* no figure above: the picture cards can be taller */
 /* library drawings on the coloured round buttons: on a white disc, so they read on blue, green and purple */

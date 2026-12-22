@@ -1105,11 +1105,13 @@ body.exam-mode .top-in{flex:1}
 /* ---- multi-part questions: shared context, typed answers ---- */
 .qctx { background: #F5F8FD; border: 2px solid #C9D7EA; border-radius: 14px; padding: 14px 18px; margin: 4px 0 14px; }
 .qctx p { margin: 0 0 8px; line-height: 1.55; }
+.qctx summary { cursor: pointer; font-weight: 700; } .qctx[open] summary { margin-bottom: 8px; }
 .qctx .fig { margin: 8px auto; max-width: 560px; background: #fff; border-radius: 10px; }
 .qctx table.data { background: #fff; margin-top: 8px; }
 table.grid.data caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 6px; color: #0B2545; }
 .shortrow { margin: 10px 0; }
 .shortin { width: 100%; max-width: 32ch; font: inherit; font-size: 18px; padding: 10px 14px; border: 2px solid #8FA7C6; border-radius: 10px; }
+.shortin.line { max-width: none; }
 .shortin:focus, .gap:focus { outline: 3px solid #F3BF69; border-color: #0149AF; }
 p.cloze { font-size: 18px; line-height: 2.4; white-space: pre-line; }
 .gap { font: inherit; width: 11ch; padding: 4px 8px; margin: 0 4px; border: 0; border-bottom: 2px solid #0149AF; background: #FFF9EC; border-radius: 6px 6px 0 0; text-align: center; }
@@ -2333,7 +2335,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .skillsum{display:grid;gap:8px}.skillrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #EEF2F8;padding:6px 0}.skillrow b{min-width:190px}
 .lpics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}.lpics.n1{grid-template-columns:minmax(0,260px)}.lpics.n2{grid-template-columns:repeat(2,minmax(0,260px))}.lpics.n3{grid-template-columns:repeat(3,1fr)}
 .lpic{margin:0;background:#fff;border:1px solid #DCE6F5;border-radius:12px;padding:10px 8px 8px;box-shadow:0 2px 0 #E6EEF8;text-align:center}
-.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:#F2F6FC;border-radius:8px;padding:12px 4px;white-space:pre;overflow:hidden}
+.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:#F2F6FC;border-radius:8px;padding:12px 4px;white-space:pre-wrap;overflow:hidden}.lpic .lpe:has(svg+svg) svg{width:44%;min-width:44px;max-width:80px;height:auto}.lpic .lpe:has(svg+svg+svg) svg{width:30%}
 .lpic figcaption{font-size:13px;font-weight:700;color:#3A4A5E;margin-top:6px}
 @media (max-width:720px){.lpics,.lpics.n3{grid-template-columns:repeat(2,1fr)}.lpic .lpe{font-size:36px}}
 

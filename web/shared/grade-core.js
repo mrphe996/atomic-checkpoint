@@ -125,6 +125,8 @@
   const kwRes = (q, k) => { const out = [k]; for (const g of q.syn || []) for (const w of g) { const re = new RegExp('\\b' + esc(w) + '\\b', 'i'); if (re.test(k)) out.push(k.replace(re, '(?:' + g.map(esc).join('|') + ')')); } return out; };
   const kwHit = (q, k, txts) => kwRes(q, k).some(s => { const re = toRe(s, 'i'); return txts.some(t => re.test(t)); });
 
+  // writing is also read with its short forms written out: "It's in the north" meets a point that looks for "is … in", "must've" one that looks for "must have"
+  const longForms = s => s.replace(/[‘’]/g, "'").replace(/\b(it|he|she|that|there|here|what|who|where)'s\b/gi, '$1 is').replace(/\bI'm\b/gi, 'I am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will');
   /* typed answers: case, spaces, punctuation and a leading "the/a/an" are ignored; a small spelling slip is accepted
      (1 letter in words of 5+ letters, 2 in words of 9+). Accepted answers starting and ending with "/" are regular expressions. */
   const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/[−–]/g, '-').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
@@ -158,12 +160,15 @@
   const plainOf = list => (list || []).find(a => !(String(a)[0] === '/' && String(a).lastIndexOf('/') > 0)) || '';
 
   /* ---------------- grading ---------------- */
+  // a wrong option that has no explanation of its own: say where to look (reading: the paragraph; listening: the recording)
+  const GENERIC = /^Not quite – work through the method again/;
+  const whereTo = q => q.ev ? `Read paragraph ${q.ev} again: the answer is there.` : q.listen || q.audio ? 'Listen again. Wait for the words about this question.' : q.ctx ? 'Look back at the text: the answer is there.' : '';
   function grade(q, r) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
     if (r == null) { out.fb.push('You haven\'t answered yet.'); return out; }
     switch (q.type) {
       case 'mcq': {
-        const o = q.options[r]; out.ok = !!(o && o.ok); out.frac = out.ok ? 1 : 0; if (o && o.fb) out.fb.push(o.fb); break;
+        const o = q.options[r]; out.ok = !!(o && o.ok); out.frac = out.ok ? 1 : 0; if (o && o.fb) out.fb.push(GENERIC.test(o.fb) ? whereTo(q) || o.fb : o.fb); break;
       }
       case 'multi': {
         const sel = new Set(Array.isArray(r) ? r : []),   // a malformed answer scores 0, never throws
@@ -238,12 +243,15 @@
         // too short: practice asks for more before marking (answered = false); a test still credits what is there
         if (st.words < wMin || st.sentences < sMin) { out.short = true; out.answered = false;
           out.fb.push(`Your answer needs at least ${sMin} sentence${sMin > 1 ? 's' : ''}${wMin ? ` and ${wMin} words` : ''}. You have ${st.sentences} and ${st.words}.`); }
-        const hits = q.rubric.map(p => (p.kw || []).some(k => kwHit(q, k, [txt])));
+        const txts = [txt, longForms(txt)], hits = q.rubric.map(p => (p.kw || []).some(k => kwHit(q, k, txts)));
         const ai = r && typeof r === 'object' && Array.isArray(r.ai) && r.ai.length === q.rubric.length ? r.ai.map(Boolean) : null;
-        const use = ai || hits; const n = use.filter(Boolean).length; const need = q.need || q.rubric.length;
+        // q.topic: words of the task itself; keywords alone gave full marks to a paragraph about something else (at least q.topicMin of them, else 1)
+        const off = !ai && (q.topic || []).length > 0 && q.topic.filter(k => kwHit(q, k, txts)).length < (q.topicMin || 1); if (off) out.off = true;
+        const use = off ? hits.map(() => false) : ai || hits; const n = use.filter(Boolean).length; const need = q.need || q.rubric.length;
         out.hits = use; out.via = ai ? 'ai' : 'keywords'; out.frac = Math.min(1, n / need); out.ok = n >= need;
         out.detail = `${n}/${q.rubric.length} marking points`;
         if (out.short) out.ok = false;
+        else if (off) out.fb.push('Your writing is not about this task yet. Read the task again: what must you write about?');
         else if (!out.ok) out.fb.push(`You have ${n} of the ${need} points needed. Missing: ` + q.rubric.filter((p, i) => !use[i]).map(p => p.pt).slice(0, 2).join('; ') + '.');
         break;
       }
@@ -342,7 +350,7 @@
   /* words and sentences in a typed paragraph (a sentence = 3+ words ending in . ! ? or the end of the text) */
   function paraStats(txt) {
     const t = String(txt || '').trim(); const words = t ? t.split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length : 0;
-    const sentences = t ? t.split(/[.!?]+(?:\s+|$)/).filter(x => x.trim().split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length >= 3).length : 0;
+    const sentences = t ? t.split(/[.!?]+["'”’»)]*(?:\s+|$)/).filter(x => x.trim().split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length >= 2).length : 0;   // also a sentence that ends inside speech marks (She said: “Come in!”) and a two-word one (Be kind.)
     return { words, sentences };
   }
   const isTick = q => q.mode ? q.mode === 'tick' : q.rows.every(r => r.a && r.a.length === q.cols.length && r.a.every(a => a === '✓' || a === '✗'));

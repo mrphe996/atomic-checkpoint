@@ -48,7 +48,7 @@
     "🍨":"icecream","🍧":"icecream","🍰":"cake","🎂":"cake","🧁":"cake","🥧":"pie","🍮":"dessert","🍭":"sweets","🍬":"sweets","🍫":"chocolate","🍿":"popcorn",
     "🍩":"cookie","🍪":"cookie","🥛":"milk","🍼":"bottle","☕":"hot","🫖":"teapot","🍵":"hot","🧃":"drink","🥤":"cup","🧋":"drink","🍹":"drink","🍶":"cup","🫗":"jug",
     "🥫":"can","🍯":"honey","🍽":"plate","🍴":"cutlery","🥄":"spoon","🥢":"chopsticks","🍾":"bottle","🐶":"dog","🐕":"dog","🦮":"dog","🐩":"dog","🐱":"cat","🐈":"cat",
-    "😾":"cat","🐭":"mouse","🐁":"mouse","🐹":"hamster","🐰":"rabbit","🐇":"rabbit","🦊":"fox","🐻":"bear","🐻‍❄":"bear","🐼":"panda","🐨":"koala","🐯":"tiger",
+    "😾":"cat","🐭":"mouse","🐁":"mouse","🐹":"hamster","🐰":"rabbit","🐇":"rabbit","🦊":"fox","🐻":"bear","🐻‍❄":"polarbear","🐼":"panda","🐨":"koala","🐯":"tiger",
     "🐅":"tiger","🦁":"lion","🐮":"cow","🐄":"cow","🐂":"cow","🐃":"cow","🐷":"pig","🐖":"pig","🐸":"frog","🐵":"monkey","🐒":"monkey","🙈":"monkey","🙊":"monkey",
     "🦧":"monkey","🐔":"hen","🐓":"rooster","🐣":"chick","🐤":"chick","🐥":"chick","🐦":"bird","🦜":"parrot","🕊":"dove","🦅":"eagle","🦉":"owl","🦆":"duck",
     "🦢":"swan","🐧":"penguin","🦚":"peacock","🦤":"bird","🪽":"feather","🪶":"feather","🦇":"bat","🐺":"wolf","🐗":"pig","🐴":"horse","🐎":"horse","🦄":"unicorn",

@@ -130,64 +130,64 @@
    "course": 21,
    "subject": "ESL",
    "stage": 1,
-   "count": 0,
-   "uses": 0
+   "count": 31,
+   "uses": 31
   },
   {
    "course": 22,
    "subject": "ESL",
    "stage": 2,
-   "count": 0,
-   "uses": 0
+   "count": 36,
+   "uses": 37
   },
   {
    "course": 23,
    "subject": "ESL",
    "stage": 3,
-   "count": 63,
-   "uses": 858
+   "count": 98,
+   "uses": 598
   },
   {
    "course": 24,
    "subject": "ESL",
    "stage": 4,
-   "count": 69,
-   "uses": 840
+   "count": 103,
+   "uses": 654
   },
   {
    "course": 25,
    "subject": "ESL",
    "stage": 5,
-   "count": 76,
-   "uses": 857
+   "count": 110,
+   "uses": 725
   },
   {
    "course": 26,
    "subject": "ESL",
    "stage": 6,
-   "count": 82,
-   "uses": 976
+   "count": 79,
+   "uses": 836
   },
   {
    "course": 27,
    "subject": "ESL",
    "stage": 7,
    "count": 80,
-   "uses": 1189
+   "uses": 1112
   },
   {
    "course": 28,
    "subject": "ESL",
    "stage": 8,
-   "count": 80,
-   "uses": 1082
+   "count": 79,
+   "uses": 1006
   },
   {
    "course": 29,
    "subject": "ESL",
    "stage": 9,
-   "count": 70,
-   "uses": 987
+   "count": 69,
+   "uses": 911
   }
  ]
 }

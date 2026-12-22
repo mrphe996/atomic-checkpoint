@@ -13,11 +13,11 @@
   function start(url, rate, key) {
     try { if (playing) playing.pause(); const a = new Audio(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a;
       a.onplay = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
-      a.onended = () => { if (playing === a) playing = null; tell(key, 'end', a); }; return a.play().catch(() => tell(key, 'end')); } catch (e) { return Promise.resolve(); }
+      a.onended = () => { if (playing === a) playing = null; tell(key, 'end', a); }; return a.play().then(() => true, () => { tell(key, 'end'); return false; }); } catch (e) { return Promise.resolve(false); }   // true: the recording has started
   }
   function play(src, rate = 1) {
     const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
-    if (/^cup:/.test(src)) return window.Backend.audioUrl(src.slice(4)).then(u => { if (t === want) return start(u, rate, src); }).catch(() => { });   // licensed audio: not started if the learner moved on while it loaded
+    if (/^cup:/.test(src)) return window.Backend.audioUrl(src.slice(4)).then(u => t === want ? start(u, rate, src) : false).catch(() => false);   // licensed audio: not started if the learner moved on while it loaded
     return start(src, rate, src);
   }
   A.play = play; A.stop = stop;

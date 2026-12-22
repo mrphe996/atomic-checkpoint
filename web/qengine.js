@@ -68,12 +68,12 @@
       const h = host.querySelector('.qp') || (host.parentNode && host.parentNode.querySelector(':scope > .qp')); if (h) h.before(cx); else W.append(cx);
     } else if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') { W.append(figureBox(q.fig.kind, q.fig).box); }
     else if (window.CamLib && CamLib.forQuestion(q.id)) { const u = CamLib.forQuestion(q.id), b = el('div', { class: 'fig camscene' }); W.append(b); CamLib.mount(b, u.scene, u.v, { params: u.params, strip: true, autoplay: true }); }   // a picture from the Visual Library
+    if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, artPic(q.pic)));   // every kind of question: the word questions of ESL Stages 3–5 had a drawing that was never shown
     switch (q.type) {
       case 'mcq': case 'multi': {
         const order = q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), seed); const multi = q.type === 'multi';
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
-        if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, q.pic));
         const pics = q.options.every(o => o.e);
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
@@ -162,7 +162,7 @@
         W.append(tb, el('p', { class: 'muted mhint' }, 'Tap an item on the left, then tap its match – or choose from the list.'), chips); break;
       }
       case 'short': {
-        const inp = el('input', { type: 'text', class: 'shortin', 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer', value: resp || '' });
+        const inp = el('input', { type: 'text', class: 'shortin' + (/\b((whole|full|one|second) (sentence|question)|type the (sentence|question))\b/i.test(q.prompt) ? ' line' : ''), 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer', value: resp || '' });
         if (q.width) inp.style.maxWidth = q.width + 'ch';
         inp.oninput = () => { resp = inp.value; changed(); }; W.append(el('div', { class: 'shortrow' }, inp)); break;
       }
@@ -384,7 +384,7 @@
     if (q.audio && window.Primary) host.append(window.Primary.audioBar(q.audio, q.slow));
     // listening questions (q.listen): the browser speaks the lines, each speaker with a different pitch; the words appear only after a first try
     // shortcut: browser voices (speechSynthesis), quality depends on the device; upgrade to recorded audio files when they exist
-    if (q.listen && 'speechSynthesis' in window) {
+    if (q.listen && (q.listen.audio || 'speechSynthesis' in window)) {   // a recording needs no voice on the device
       const L = q.listen, who = [...new Set(L.lines.map(x => x[0]))];
       const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel();
         return new Promise(res => L.lines.forEach(([w, t], i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); if (i === L.lines.length - 1) u.onend = u.onerror = () => res('spoken-end'); speechSynthesis.speak(u); })); };
@@ -401,6 +401,8 @@
     if (q.src) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
     const body = el('div'); host.append(body);
     const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; if (!rec.done && o.save) o.save(rec); } });   // an answer not yet checked is kept too, so leaving and coming back finds it   // live: practice, so right steps may be shown (never in tests)
+    // a long reading text stands open the first time; under the next questions about it, it is closed (one press opens it)
+    const cx = host.querySelector('.qctx'); if (cx && q.ctx && q.ctx.length > 600 && !q.data && !q.fig && !o.nested) { if (practice.text === q.ctx) cx.replaceWith(el('details', { class: 'qctx' }, el('summary', {}, 'Read the text again'), ...cx.childNodes)); practice.text = q.ctx; }
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const add = (...k) => fb.append(...k.filter(x => x != null && x !== false)); const actions = el('div', { class: 'btnrow' });
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });

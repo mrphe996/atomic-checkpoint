@@ -47,7 +47,7 @@ def order(s, o, rng):
 def read(L, q, o): return MC(q[0], q[1], q[2], o=o, skill=RD, reason=q[3], ctx="\n".join(L["paras"]))
 
 
-def tf(L, t, o): return MC(t[0], "True" if t[1] == "T" else "False", ["False" if t[1] == "T" else "True"], o=o, skill=RD, reason=t[2], ctx="\n".join(L["paras"]))
+def tf(L, t, o): return MC(t[0], "True" if t[1] else "False", ["False" if t[1] else "True"], o=o, skill=RD, reason=t[2], ctx="\n".join(L["paras"]))   # t[1] is True or False (ekit.parse), never the letter T
 
 
 # ------------------------------------------------------------------ the licensed recordings (cup:ge3/trackNN; sealed, served to signed-in learners only)

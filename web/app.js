@@ -891,7 +891,7 @@
   const minTxt = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`;
   // ESL: a lesson's grammar target – its rule (the method box of the lesson), the explanation already inside the lesson video (played as a segment, no new video) and its practice questions
   const GEN_SK = new Set(['Knowledge', 'Listening', 'Reasoning', 'Speaking', 'Vocabulary', 'Writing', 'Reading', 'Spelling']);
-  const isGramQ = q => (q.tap && q.tap.part === 'gram') || q.skill === 'Use of English' || (typeof q.skill === 'string' && !GEN_SK.has(q.skill)) || /^Choose the word that fits/.test(q.prompt || '');
+  const isGramQ = q => !(q.listen || q.segs) && ((q.tap && q.tap.part === 'gram') || q.skill === 'Use of English' || (typeof q.skill === 'string' && !GEN_SK.has(q.skill)) || /^Choose the word that fits/.test(q.prompt || ''));   // a listening question is counted as listening, whatever its topic
   const GR_END = /^(What we learned today|Key points|Remember|Your turn|Listen and point|All our words|Today we learned)/;
   function gramOf(s) {
     if (!Core.IS_ESL || !s) return null;
@@ -2961,7 +2961,8 @@
       const L = q.listen, plays = draft.plays = draft.plays || {}, grp = qs.map((x, k) => [x, k]).filter(([x]) => x.listen && x.listen.audio === L.audio).map(([, k]) => k + 1);
       const left = () => 2 - (plays[L.audio] || 0); const info = el('small', { class: 'muted' });
       const deck = QE.listenDeck({ key: L.audio, title: L.title, set: `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`, pics: L.pics, noSlow: true, label: 'Play the recording', extra: info,
-        allow: () => left() > 0, play: () => { plays[L.audio] = (plays[L.audio] || 0) + 1; X.save(); upd(); return window.Primary && Primary.play(L.audio, 1); } });
+        allow: () => left() > 0, play: () => Promise.resolve(window.Primary && Primary.play(L.audio, 1)).then(ok => {   // a play is used up when the recording really starts
+          if (ok) { plays[L.audio] = (plays[L.audio] || 0) + 1; X.save(); } upd(); if (!ok) info.textContent = 'The recording did not start. Check the internet and try again: no play was used.'; }) });
       const pb = deck.querySelector('.lstn-play');
       const upd = () => { pb.disabled = left() <= 0 && !deck.classList.contains('on'); info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
       card.append(deck);

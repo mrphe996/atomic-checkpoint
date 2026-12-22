@@ -1106,11 +1106,13 @@ body.exam-mode .top-in{flex:1}
 /* ---- multi-part questions: shared context, typed answers ---- */
 .qctx { background:var(--b-FFFFFF,#FFFFFF); border:2px solid var(--l-DADADA,#DADADA); border-radius:6px; padding: 14px 18px; margin: 4px 0 14px; }
 .qctx p { margin: 0 0 8px; line-height: 1.55; }
+.qctx summary { cursor: pointer; font-weight: 700; } .qctx[open] summary { margin-bottom: 8px; }
 .qctx .fig { margin: 8px auto; max-width: 560px; background:var(--b-FFFFFF,#FFFFFF); border-radius:6px; }
 .qctx table.data { background:var(--b-FFFFFF,#FFFFFF); margin-top: 8px; }
 table.grid.data caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 6px; color:var(--t-222222,#222222); }
 .shortrow { margin: 10px 0; }
 .shortin { width: 100%; max-width: 32ch; font: inherit; font-size: 18px; padding: 10px 14px; border:2px solid var(--l-ABABAB,#ABABAB); border-radius:6px; }
+.shortin.line { max-width: none; }
 .shortin:focus, .gap:focus { outline:3px solid var(--l-FFE555,#FFE555); border-color:var(--l-222222,#222222); }
 p.cloze { font-size: 18px; line-height: 2.4; white-space: pre-line; }
 .gap { font: inherit; width: 11ch; padding: 4px 8px; margin: 0 4px; border: 0; border-bottom:2px solid var(--l-222222,#222222); background:var(--b-FFF7CC,#FFF7CC); border-radius: 6px 6px 0 0; text-align: center; }
@@ -2334,7 +2336,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .skillsum{display:grid;gap:8px}.skillrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--l-F3F3F3,#F3F3F3);padding:6px 0}.skillrow b{min-width:190px}
 .lpics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}.lpics.n1{grid-template-columns:minmax(0,260px)}.lpics.n2{grid-template-columns:repeat(2,minmax(0,260px))}.lpics.n3{grid-template-columns:repeat(3,1fr)}
 .lpic{margin:0;background:var(--b-FFFFFF,#FFFFFF);border:1px solid var(--l-E9E9E9,#E9E9E9);border-radius:6px;padding:10px 8px 8px;box-shadow:0 0 0 transparent;text-align:center}
-.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:var(--b-FFFFFF,#FFFFFF);border-radius:6px;padding:12px 4px;white-space:pre;overflow:hidden}
+.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:var(--b-FFFFFF,#FFFFFF);border-radius:6px;padding:12px 4px;white-space:pre-wrap;overflow:hidden}.lpic .lpe:has(svg+svg) svg{width:44%;min-width:44px;max-width:80px;height:auto}.lpic .lpe:has(svg+svg+svg) svg{width:30%}
 .lpic figcaption{font-size:13px;font-weight:700;color:var(--t-222222,#222222);margin-top:6px}
 @media (max-width:720px){.lpics,.lpics.n3{grid-template-columns:repeat(2,1fr)}.lpic .lpe{font-size:36px}}
 

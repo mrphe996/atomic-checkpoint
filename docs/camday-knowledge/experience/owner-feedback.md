@@ -4,8 +4,8 @@
 - Staging first; production only with the owner's approval, item by item.
 - Camday originals only. Cambridge sample PDFs for frame and format only.
 - Stage 8 is the golden reference and READ ONLY (18 Dec 2026). Order: Stage 7, 9, 6, 5, 4, 3, 2 (batches may overlap). Stage 1 out of scope.
-- Up to 6 specialised agents (research, Maths author, Science author, visual designer, diversity auditor, final QA), 19 Dec. No agent per paper, no report-only agents, no agent for what a script can check.
-- Scope: Maths and Science only, Stages 2-7 and 9; no ESL; never edit videos.
+- Up to 8 specialised agents (6 until 22 Dec 2026; research, Maths author, Science author, visual designer, diversity auditor, final QA), 19 Dec. No agent per paper, no report-only agents, no agent for what a script can check.
+- Scope: Maths and Science Stages 1-7 and 9, and since 22 Dec 2026 (23:47) ESL Stages 1-9; never edit videos.
 - Reuse first: keep good old questions, improve before replacing; save every new picture to the library immediately (100% before sign-off).
 - Reuse research, tools, components and lessons; never reuse question structures with new numbers. Keep inventing new ways to pose problems.
 - Do not wait for approval between stages; ask only for decisions that change quality, architecture, cost or product direction.
@@ -22,3 +22,4 @@
 - 22 Dec 2026 (18:36), Progress Check Stages 1–2: the sample form is approved (10 questions, 20 marks, 30 minutes, large print, pictures, write / match / ring / tick / colour / draw, question 10 = ★). Make all 40 papers. The answer key is a separate file the parent can download at any time, like the End of Unit Test (the owner knows that these key files are in the public repo).
 - 22 Dec 2026 (19:56): check Unit Tests and Practice of Stages 1–6 (Stages 1–2 were still the old template questions and are now rewritten), and give EVERY unit an End of Unit Test, Science as well as Maths, Stages 1–6: paper + separate answer key, one ★ per section, large print and pictures for Stages 1–2. Science 7–9 has none yet: offer it, do not start without him.
 - 22 Dec 2026 (22:10): finish Stages 1 and 2 completely (Practice and Unit Tests of Maths and Science), not only the questions a rule had marked: every remaining question is read, weak ones are rewritten, pictures are added.
+- 22 Dec 2026 (23:47–23:48), ESL: do the ESL overhaul as well (his work order, a report and a handbook of 95 pages), with up to 8 agents, to the standard of the school's own tests (Drive folder "3. Cambridge Unit Test": format, length and level only, never a sentence). Plan given to him: first the faults in all 81 units, then Stage 6 Unit 1 as the complete model unit for his approval, and only then the same depth for the other units. Standard: standards/esl.md; state: progress/esl.md.

@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -16,7 +16,7 @@
   2,
   1
  ],
- "maxConcurrentAgents": 6,
+ "maxConcurrentAgents": 8,
  "stages": {
   "mat8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
   "sci8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
@@ -51,7 +51,8 @@
   "mat2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 3 + 1 repeats replaced) - awaiting owner review",
   "sci2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 15 repeats replaced) - awaiting owner review",
   "mat1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 4 repeats replaced) - awaiting owner review",
-  "sci1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 7 repeats replaced) - awaiting owner review"
+  "sci1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 7 repeats replaced) - awaiting owner review",
+  "esl1-9": "LOADED on staging 23 Dec: faults of all 81 units repaired, 4,526 questions with new text, 2,355 with a repaired key, marking or feedback; model unit Stage 6 Unit 1 awaits owner review; details progress/esl.md"
  },
  "statusWords": [
   "NOT_STARTED",
