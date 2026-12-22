@@ -58,11 +58,13 @@ def build(course):
                                  "version": old.get(pid, {}).get("version", 1), "fig": fig, "usedBy": []}
             p["usedBy"].append({"q": q["id"], "where": place})
     # Progress Check papers: their pictures are SVG files in web/media/papers/<paper>/ (only the picture, caption and question id are read)
+    # End of Unit Tests of Maths 1-2 and Science 1-6 (tools/pc_print.py UnitTest): their drawings are files too, in web/media/papers/<unit>/
+    eou = [{"id": u["id"], "subject": subj, "stage": stage, "number": u["n"], "t": u.get("t", ""), "pcp": 1, "eou": 1} for u in json.load(open(ix, encoding="utf-8"))["units"] if os.path.exists(C(f"web/content/eou/{u['id']}.json"))]
     pcl = C("web/content/pc-papers.json")
     prn = C("web/content/pcp/index.json")   # the print-only papers of Stages 1–2
-    for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []) + ([dict(x, stage=x["course"] % 10, pcp=1) for x in json.load(open(prn, encoding="utf-8"))] if os.path.exists(prn) else []):
+    for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []) + ([dict(x, stage=x["course"] % 10, pcp=1) for x in json.load(open(prn, encoding="utf-8"))] if os.path.exists(prn) else []) + eou:
         if {"Mathematics": "Maths"}.get(pp.get("subject"), pp.get("subject")) != subj or pp.get("stage") != stage: continue   # papers say Maths or Mathematics
-        pf = C(f"web/content/{'pcp' if pp.get('pcp') else 'demo/papers'}/{pp['id']}.json")
+        pf = C(f"web/content/{'eou' if pp.get('eou') else 'pcp' if pp.get('pcp') else 'demo/papers'}/{pp['id']}.json")
         if not os.path.exists(pf): pf = C(f"content/private/pc2/v1/{pp['id']}.json")   # the live (older) version when this workspace has not imported it
         if not os.path.exists(pf): print(f"  skip {pp['id']}: no paper file here (library links for it are not rebuilt)"); continue
         d = json.load(open(pf, encoding="utf-8")); items = d["items"] if not pp.get("pcp") else [dict(q, id=f"{pp['id']}-q{q['n']}", cap=q.get("alt")) for s in d["sections"] for q in s["qs"]]
@@ -74,10 +76,10 @@ def build(course):
             p = pics.get(pid)
             if p is None:
                 p = pics[pid] = {"id": pid, "subject": subj, "stage": stage, "group": "1–3" if stage <= 3 else "4–6" if stage <= 6 else "7–9",
-                                 "unit": 0, "unitTitle": "Progress Check", "topic": f"Progress Check · {'' if pp.get('pcp') else 'Set ' + pp.get('set', 'A') + ' · '}Paper {pp.get('number', 1)}", "kind": "file",
+                                 "unit": pp["number"] if pp.get("eou") else 0, "unitTitle": pp["t"] if pp.get("eou") else "Progress Check", "topic": f"End of Unit Test · Unit {pp['number']}" if pp.get("eou") else f"Progress Check · {'' if pp.get('pcp') else 'Set ' + pp.get('set', 'A') + ' · '}Paper {pp.get('number', 1)}", "kind": "file",
                                  "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": [],
                                  "status": "approved" if stage in APPROVED else "draft", "tags": tags(q.get("cap") or "")}
-            p["usedBy"].append({"q": q["id"], "where": "Progress Check " + pp["id"]})
+            p["usedBy"].append({"q": q["id"], "where": ("End of Unit Test " if pp.get("eou") else "Progress Check ") + pp["id"]})
     out = sorted(pics.values(), key=lambda p: (p["unit"], p["topic"], p["id"]))
     json.dump({"course": course, "subject": subj, "stage": stage, "count": len(out), "uses": sum(len(p["usedBy"]) for p in out), "pictures": out},
               open(f"{OUT}/stage{course}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

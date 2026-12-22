@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="200" viewBox="0 0 220 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="220" height="200" fill="#fff"/>
+<rect x="30.0" y="20.0" width="160.0" height="160.0" rx="0" fill="#FFF6DC" stroke="#222222" stroke-width="3"/>
+<line x1="115.0" y1="6.0" x2="204.0" y2="95.0" stroke="#C0392B" stroke-width="3.5" stroke-dasharray="9 6"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="245" viewBox="0 0 540 245" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="540" height="245" fill="#fff"/>
+<path d="M20 150 Q65 105 100 150 Q65 195 20 150 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<path d="M 100.0 150.0 L 127.0 125.0 L 127.0 175.0 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<circle cx="41.0" cy="142.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<svg x="36" y="91" width="62" height="62" viewBox="0 0 120 120"><g class="tk"><g style="animation:artRock 2.4s ease-in-out infinite;transform-origin:50% 50%"><path stroke="rgb(138,148,168)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M44 100V30q0 -16 16 -16t16 16v60q0 10 -10 10t-10 -10V36"/></g></g></svg>
+<text x="65.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="700">K</text>
+<path d="M155 150 Q200 105 235 150 Q200 195 155 150 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<path d="M 235.0 150.0 L 262.0 125.0 L 262.0 175.0 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<circle cx="176.0" cy="142.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="700">L</text>
+<path d="M290 150 Q335 105 370 150 Q335 195 290 150 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<path d="M 370.0 150.0 L 397.0 125.0 L 397.0 175.0 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<circle cx="311.0" cy="142.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<svg x="306" y="91" width="62" height="62" viewBox="0 0 120 120"><g class="tk"><g style="animation:artRock 2.4s ease-in-out infinite;transform-origin:50% 50%"><path stroke="rgb(138,148,168)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M44 100V30q0 -16 16 -16t16 16v60q0 10 -10 10t-10 -10V36"/></g></g></svg>
+<text x="335.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="700">M</text>
+<path d="M425 150 Q470 105 505 150 Q470 195 425 150 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<path d="M 505.0 150.0 L 532.0 125.0 L 532.0 175.0 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<circle cx="446.0" cy="142.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="470.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="700">N</text>
+</svg>

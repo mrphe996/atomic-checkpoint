@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="62" viewBox="0 0 520 62" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="62" fill="#fff"/>
+<rect x="7.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="53.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="76.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">1</text>
+<rect x="99.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="122.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">2</text>
+<rect x="145.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="168.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">3</text>
+<rect x="191.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="237.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="260.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">5</text>
+<rect x="283.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="306.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">6</text>
+<rect x="329.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="375.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="398.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">8</text>
+<rect x="421.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="467.0" y="8.0" width="46.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="490.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="700">10</text>
+</svg>

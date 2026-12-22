@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="165" viewBox="0 0 520 165" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="165" fill="#fff"/>
+<path d="M 20.0 30.0 L 110.0 60.0 L 35.0 115.0 Z" fill="#fff" stroke="#222222" stroke-width="3"/>
+<rect x="130.0" y="45.0" width="80.0" height="80.0" rx="0" fill="#fff" stroke="#222222" stroke-width="3"/>
+<path d="M 225.0 45.0 L 320.0 45.0 L 270.0 122.0 Z" fill="#fff" stroke="#222222" stroke-width="3"/>
+<circle cx="375.0" cy="80.0" r="42.0" fill="#fff" stroke="#222222" stroke-width="3"/>
+<path d="M 430.0 120.0 L 505.0 20.0 L 500.0 120.0 Z" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="60.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">P</text>
+<text x="170.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Q</text>
+<text x="272.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">R</text>
+<text x="375.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">S</text>
+<text x="475.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">T</text>
+</svg>

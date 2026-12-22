@@ -9,16 +9,19 @@ part(marks, prompt, answer, note='', ...) and how the child answers (one of):
   a='Answer:' (default) a short line, unit='cm' printed after it; lines=2 write-on lines; none=True nothing (the child colours, rings or draws on the picture, or writes in a box: every ☐ in
   a prompt is printed as a big box for a number, every ▭ as a long box for a word); ring=[...] things in a row to put a ring round; tick=[...] a box in front of each thing; order=[...] the same boxes for 1, 2, 3 ('' = box alone);
   match=(left, right) draw lines; table=(head, rows) a table with '' for the cells to fill in. In ring, tick, order, match and in the first column of a table '@camel' is a CamDay drawing.
+End of Unit Test (Maths 1-2, Science 1-6): E = UnitTest('stage1-unit01'); E.section('Animals and plants alive!'); E.q(...); E.q(..., hard=True) ends every section; E.save().
 Pictures: the functions under "pictures" below, camday_draw's functions inside draw(w, h, ...), art('camel', x, y, size) for any CamDay drawing, or fig(kind, ...) of the app."""
 import json, math, os, re, subprocess, sys, tempfile
 from pc_fast import *
 import camday_draw
 WEB = os.path.join(ROOT, 'web'); OUT = os.path.join(WEB, 'content/pcp'); MARKS, MIN = 20, 30
 YEL, ORA, GRE, LBL, RED2, PUR = '#FFE08A', '#F6A96B', '#BFE3C6', '#9DC3F2', '#F19A9A', '#C9B6EC'; COL = {'red': RED2, 'blue': LBL, 'green': GRE, 'yellow': YEL, 'orange': ORA, 'purple': PUR, 'white': '#fff'}
-_art, _crop = {}, {}; CARD = r'<rect (?=[^>]*width="2\d\d")(?=[^>]*height="200")(?=[^>]*255,253,246)[^>]*/>\s*(?:<path [^>]*d="M\d+ 1\d\dH2\d\d"[^>]*/>)?'   # a cream card and its ground line
+_art, _crop = {}, {'tree': '-6 -14 132 134', 'ball': '29 53 62 62'}; CARD = r'<rect (?=[^>]*width="2\d\d")(?=[^>]*height="200")(?=[^>]*255,253,246)[^>]*/>\s*(?:<path [^>]*d="M\d+ 1\d\dH2\d\d"[^>]*/>)?'   # a cream card and its ground line
 
 
-SCALE = {1: (0.25, 90, 10), 2: (0.22, 85, 8.5)}   # stage: mm on paper for one unit of a drawing, most mm high, smallest text in pt
+SCALE = {1: (0.25, 90, 10), 2: (0.22, 85, 8.5), 3: (0.2, 80, 8.5), 4: (0.2, 80, 8.5), 5: (0.19, 80, 8.5), 6: (0.19, 80, 8.5)}   # stage: mm on paper for one unit of a drawing, most mm high, smallest text in pt
+WORDS = {1: 8, 2: 10, 3: 14, 4: 16, 5: 18, 6: 20}   # most words in a sentence
+UNIT = {1: ((8, 13), (14, 26), 30), 2: ((8, 14), (16, 28), 30), 3: ((10, 14), (20, 30), 30), 4: ((10, 15), (20, 32), 30), 5: ((12, 16), (26, 38), 40), 6: ((12, 16), (26, 38), 40)}   # End of Unit Test, by stage: questions, marks, minutes
 
 
 # ---------- pictures ----------
@@ -38,7 +41,6 @@ def art(name, x, y, s=80):
         f = os.path.join(tempfile.mkdtemp(), 'a.json'); subprocess.run(['node', 'tools/pc_figs.mjs', '--art', f], check=True, cwd=ROOT); _art.update({k: _still(v) for k, v in json.load(open(f)).items()})
     if name not in _art: raise SystemExit(f'no CamDay drawing called "{name}" (names: content/private/pc2/print/art.txt)')
     v = _art[name]; box = re.search(r'viewBox="([^"]+)"', v)[1]
-    if name in ('tree',): _crop[name] = '-6 -14 132 134'   # drawn higher than its box
     if name not in _crop and re.search(CARD, v):   # a small thing on a wide cream card with a ground line: take the thing alone
         import cairosvg, io; from PIL import Image, ImageChops
         v = _art[name] = re.sub(CARD, '', v, count=1)
@@ -214,8 +216,9 @@ class Paper:
         s.pic(x[1:], draw(100, 100, art(x[1:], 50, 50, 96))); return {'img': f'v2-{x[1:]}.svg'}
 
     def q(s, lead, *parts, pic=None, alt='', table=None, hard=False):
-        n = len(s.qs) + 1; q = {'n': n, 'y': 1, 'q': lead, 'parts': []}; s.key[n] = {}
+        n = len(s.qs) + 1; q = {'n': n, **({'y': 1} if s.stage % 10 <= 2 else {}), 'q': lead, 'parts': []}; s.key[n] = {}
         if pic:
+            if not lead: s.errs.append(f'Q{n}: a picture needs a first line above it, or it is not printed')
             q['img'] = s.pic(f'q{n}', pic); q['alt'] = alt or s.errs.append(f'Q{n}: alt missing') or ''; k, top, pt = SCALE[s.stage % 10]
             if not isinstance(pic, dict):
                 w, h = pic[1:3]; q['w'] = round(min(155, w * k, top * w / h)); sizes = [float(x) for x in re.findall(r'font-size="([\d.]+)', re.sub(r'<svg .*?</svg>', '', ''.join(pic[3]), flags=re.S))]
@@ -229,22 +232,45 @@ class Paper:
             for r in p.get('table', {}).get('rows', []): r[0] = s.thing(r[0])
             q['parts'].append(p); s.key[n][l] = k
             if not k['a']: s.errs.append(f'Q{n}{l}: no answer')
-        most = 8 if s.stage % 10 == 1 else 10
+        most = WORDS[s.stage % 10]
         for t in [lead] + [p['q'] for p in q['parts']]:
             for x in re.split(r'(?<=[.!?])\s+|\n', t):
                 if len([w for w in x.split() if re.search('[A-Za-z]', w)]) > most: s.errs.append(f'Q{n}: more than {most} words: "{x}"')
         s.qs.append(q)
 
+    def write(s, out, f, x): t = os.path.join(out, f'.{s.id}.{f}'); open(t, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False) + '\n'); os.replace(t, os.path.join(out, f))   # in one step: other authors read the folder
+
+    def pictures(s, d):
+        used = set(re.findall(r'v2-[\w-]+\.svg', json.dumps(d))); [os.remove(os.path.join(s.med, f)) for f in os.listdir(s.med) if f not in used]   # pictures of an earlier draft
+        if s.jobs:
+            j = os.path.join(tempfile.mkdtemp(), 'j.json'); json.dump(s.jobs, open(j, 'w')); r = subprocess.run(['node', 'tools/pc_figs.mjs', j], capture_output=True, text=True, cwd=ROOT); s.errs += r.stdout.split('\n')[:-1] + ([r.stderr[:300]] if r.stderr else [])
+
     def save(s):
         tot = sum(p['m'] for q in s.qs for p in q['parts'])
         if tot != MARKS: s.errs.append(f'{tot} marks, not {MARKS}')
         d = {'id': s.id, 'course': s.stage, 'subject': 'Mathematics' if s.stage > 10 else 'Science', 'number': s.num, 'level': 'normal' if s.num <= 5 else 'hard', 'minutes': s.minutes, 'max': tot, 'sections': [{'k': '', 'title': '', 'qs': s.qs}]}
-        def w(f, x): t = os.path.join(OUT, f'.{s.id}.{f}'); open(t, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False) + '\n'); os.replace(t, os.path.join(OUT, f))   # in one step: other authors read the folder
-        w(s.id + '.json', d); w(s.id + '.key.json', {'id': s.id, 'answers': s.key})
-        used = set(re.findall(r'v2-[\w-]+\.svg', json.dumps(d))); [os.remove(os.path.join(s.med, f)) for f in os.listdir(s.med) if f not in used]   # pictures of an earlier draft
-        if s.jobs:
-            j = os.path.join(tempfile.mkdtemp(), 'j.json'); json.dump(s.jobs, open(j, 'w')); r = subprocess.run(['node', 'tools/pc_figs.mjs', j], capture_output=True, text=True, cwd=ROOT); s.errs += r.stdout.split('\n')[:-1] + ([r.stderr[:300]] if r.stderr else [])
+        s.write(OUT, s.id + '.json', d); s.write(OUT, s.id + '.key.json', {'id': s.id, 'answers': s.key}); s.pictures(d)
         if len(s.qs) != 10 or not s.qs[-1].get('hard'): s.errs.append('10 questions, the last one hard=True')
         ids = sorted((f[:-5] for f in os.listdir(OUT) if re.fullmatch(r'\w+-p\d+\.json', f)), key=lambda x: (x[:4], int(x.split('-p')[1])))
-        w('index.json', [{k: v for k, v in json.load(open(os.path.join(OUT, i + '.json'))).items() if k != 'sections'} for i in ids])
+        s.write(OUT, 'index.json', [{k: v for k, v in json.load(open(os.path.join(OUT, i + '.json'))).items() if k != 'sections'} for i in ids])
         print(f'{s.id}: {len(s.qs)} questions, {tot} marks, pictures in {sum("img" in q for q in s.qs)}'); [print('ERROR', e) for e in s.errs]; sys.exit(1 if s.errs else 0)
+
+
+class UnitTest(Paper):
+    """End of Unit Test of one unit: a section for each lesson, numbered questions, the last one of a section is the thinking question (hard=True)"""
+    def __init__(s, unit):
+        m = re.fullmatch(r'stage(1?[1-6])-unit(\d\d)', unit); s.id = unit; s.stage = int(m[1]); s.num = int(m[2]); s.qs, s.key, s.jobs, s.errs, s.sec = [], {}, [], [], []
+        s.U = json.load(open(os.path.join(WEB, f'content/{unit}.json'))); s.med = os.path.join(WEB, 'media/papers', unit); os.makedirs(s.med, exist_ok=True)
+
+    def section(s, title, code=''): s.sec.append({'k': 'ABCDEFGH'[len(s.sec)], 'title': title, **({'code': code} if code else {}), 'from': len(s.qs)})
+
+    def save(s):
+        lv = s.stage % 10; (q0, q1), (m0, m1), minutes = UNIT[lv]; tot = sum(p['m'] for q in s.qs for p in q['parts']); out = os.path.join(WEB, 'content/eou')
+        for a, b in zip(s.sec, [x['from'] for x in s.sec[1:]] + [len(s.qs)]):
+            a['qs'] = s.qs[a.pop('from'):b]; h = [bool(q.get('hard')) for q in a['qs']]
+            if len(h) < 2 or h != [False] * (len(h) - 1) + [True]: s.errs.append(f"section {a['k']}: 2 or more questions, the last one (and only that) hard=True")
+        if not s.sec or s.sec[0]['qs'][:1] != s.qs[:1]: s.errs.append('section(...) comes before the first question')
+        if not q0 <= len(s.qs) <= q1 or not m0 <= tot <= m1: s.errs.append(f'{len(s.qs)} questions and {tot} marks (Stage {lv}: {q0} to {q1} questions, {m0} to {m1} marks)')
+        d = {'unit': s.id, 'minutes': minutes, 'calculator': False, **({'young': True} if lv <= 2 else {}), 'sections': s.sec}
+        s.write(out, s.id + '.json', d); s.write(out, s.id + '.key.json', {'unit': s.id, 'answers': s.key}); s.pictures(d)
+        print(f'{s.id}: {len(s.qs)} questions, {tot} marks, {len(s.sec)} sections, pictures in {sum("img" in q for q in s.qs)}'); [print('ERROR', e) for e in s.errs]; sys.exit(1 if s.errs else 0)

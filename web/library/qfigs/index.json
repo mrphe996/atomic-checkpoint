@@ -4,43 +4,43 @@
    "course": 1,
    "subject": "Science",
    "stage": 1,
-   "count": 88,
-   "uses": 88
+   "count": 145,
+   "uses": 145
   },
   {
    "course": 2,
    "subject": "Science",
    "stage": 2,
-   "count": 74,
-   "uses": 74
+   "count": 133,
+   "uses": 133
   },
   {
    "course": 3,
    "subject": "Science",
    "stage": 3,
-   "count": 196,
-   "uses": 727
+   "count": 218,
+   "uses": 749
   },
   {
    "course": 4,
    "subject": "Science",
    "stage": 4,
-   "count": 207,
-   "uses": 792
+   "count": 228,
+   "uses": 813
   },
   {
    "course": 5,
    "subject": "Science",
    "stage": 5,
-   "count": 358,
-   "uses": 919
+   "count": 380,
+   "uses": 941
   },
   {
    "course": 6,
    "subject": "Science",
    "stage": 6,
-   "count": 341,
-   "uses": 890
+   "count": 366,
+   "uses": 915
   },
   {
    "course": 7,
@@ -67,15 +67,15 @@
    "course": 11,
    "subject": "Maths",
    "stage": 1,
-   "count": 789,
-   "uses": 1125
+   "count": 938,
+   "uses": 1211
   },
   {
    "course": 12,
    "subject": "Maths",
    "stage": 2,
-   "count": 577,
-   "uses": 788
+   "count": 687,
+   "uses": 873
   },
   {
    "course": 13,

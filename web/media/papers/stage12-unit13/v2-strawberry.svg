@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100" height="100" fill="#fff"/>
+<svg x="2" y="2" width="96" height="96" viewBox="0 0 120 120"><g class="tk"><ellipse fill="#000" opacity=".08" cx="60" cy="104" rx="30" ry="6"/><g style="animation:artBounce 1.6s ease-in-out infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" d="M60 100q-34 -30 -32 -52q4 -14 32 -12q28 -2 32 12q2 22 -32 52z"/>
+    <ellipse fill="rgb(255,224,122)" cx="44" cy="52" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="60" cy="50" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="76" cy="52" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="50" cy="66" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="70" cy="66" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="60" cy="80" rx="2" ry="3"/>
+    <path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(46,173,107)" d="M38 40l14 -2 -4 -10 12 6 12 -6 -4 10 14 2 -22 6z"/><path stroke="rgb(46,173,107)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M60 34v-14"/></g></g></svg>
+</svg>

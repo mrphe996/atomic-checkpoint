@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="185" viewBox="0 0 500 185" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="185" fill="#fff"/>
+<ellipse cx="125.0" cy="85.0" rx="105.0" ry="60.0" fill="#EEF4FC" stroke="#222222" stroke-width="3"/>
+<text x="125.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">K</text>
+<ellipse cx="375.0" cy="85.0" rx="105.0" ry="60.0" fill="#EEF4FC" stroke="#222222" stroke-width="3"/>
+<text x="375.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">L</text>
+</svg>

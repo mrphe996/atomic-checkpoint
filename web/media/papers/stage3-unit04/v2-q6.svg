@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="120" viewBox="0 0 500 120" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="120" fill="#fff"/>
+<rect x="5.0" y="28.0" width="120.0" height="64.0" rx="12" fill="#F3F7EF" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="65.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">rice</text>
+<rect x="190.0" y="28.0" width="120.0" height="64.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="250.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">rat</text>
+<line x1="127.0" y1="60.0" x2="188.0" y2="60.0" stroke="#222222" stroke-width="2.5"/><path d="M 177.2 65.2 L 188.0 60.0 L 177.2 54.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="375.0" y="28.0" width="120.0" height="64.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="435.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">snake</text>
+<line x1="312.0" y1="60.0" x2="373.0" y2="60.0" stroke="#222222" stroke-width="2.5"/><path d="M 362.2 65.2 L 373.0 60.0 L 362.2 54.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

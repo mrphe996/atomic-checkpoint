@@ -54,6 +54,16 @@ Status after the first two steps (22 Dec, staging):
 - Still open: Maths 6 lesson 11.1 reading teaches surface area while its Practice no longer asks it; 5 of the 7 lesson gaps;
   static books / PDFs do not hold the new reading examples; a rebuild from content/src would overwrite today's changes.
 
+- **Stages 1–2 (Maths and Science) and Science 1–6 papers: done on 22 Dec evening (owner 19:56).** The Stage 1–2 part of the
+  ChatGPT package is merged, then every copied or off-objective one-tap question was rewritten (measured against the site before:
+  1,376 of the 2,559 shown Core, Practice and Advanced questions and 342 of the 1,290 Unit Test questions have new words or
+  answers; the reserve pool `more` was not rewritten), blind QA of all new ones (0 wrong keys, 125 repaired), a picture added where it
+  helps, every question opened on a phone screen (all 3,849 fit without scrolling).
+  Stages 3–6 measured again: no Unit Test question repeats a Practice question.
+- **End of Unit Test for every unit of Stages 1–6: 67 new papers** (Maths 1: 16, Maths 2: 15, Science 1–6: 6 each), 659 questions,
+  1,403 marks, one ★ per section, separate key; 14–23 marks in Stage 1, up to 31 in Stage 6. Blind QA of all: 0 wrong keys, about
+  80 repairs. With the earlier 117 (Maths 3–9) only Science 7–9 has no End of Unit Test.
+
 Next steps as planned on 22 Dec (each: verify the flag first, fix only what is confirmed):
 1. Practice: about 180 flagged items rewritten in place (Core keeps its id and meaning), on the lesson objective. Main model, 3–4 sessions.
 2. Unit Test: a repeat is removed on the Practice side when the Practice item is not Core (no key load); off-unit and broken

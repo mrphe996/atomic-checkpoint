@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="270" fill="#fff"/>
+<rect x="140.0" y="60.0" width="140.0" height="190.0" rx="22" fill="#E3F4FD" stroke="#4A90C2" stroke-width="4"/>
+<circle cx="175.0" cy="222.0" r="17.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="212.0" cy="226.0" r="17.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<circle cx="248.0" cy="220.0" r="17.0" fill="#BFE3C6" stroke="#222222" stroke-width="2"/>
+<circle cx="192.0" cy="192.0" r="17.0" fill="#C9B6EC" stroke="#222222" stroke-width="2"/>
+<circle cx="232.0" cy="190.0" r="17.0" fill="#F6A96B" stroke="#222222" stroke-width="2"/>
+<line x1="160.0" y1="85.0" x2="160.0" y2="180.0" stroke="#fff" stroke-width="8"/>
+<rect x="135.0" y="25.0" width="150.0" height="40.0" rx="6" fill="#B8C0CC" stroke="#222222" stroke-width="3"/>
+<line x1="160.0" y1="30.0" x2="160.0" y2="60.0" stroke="#fff" stroke-width="4"/>
+<line x1="172.0" y1="30.0" x2="172.0" y2="60.0" stroke="#fff" stroke-width="4"/>
+<line x1="285.0" y1="45.0" x2="350.0" y2="45.0" stroke="#222222" stroke-width="2"/>
+<text x="372.0" y="54.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="700">K</text>
+<line x1="280.0" y1="150.0" x2="350.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<text x="372.0" y="159.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="700">L</text>
+</svg>

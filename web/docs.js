@@ -43,7 +43,7 @@ window.CamDocs = (function () {
 .cd-h{font-size:15pt;font-weight:600;margin:5mm 0 2mm;padding-left:2.6mm;border-left:2.2mm solid #FFE555;line-height:1.2;break-after:avoid}
 .cd-h small{font-size:10pt;font-weight:400;color:#555;margin-left:2mm}
 .cd-h3{font-size:12.5pt;font-weight:600;margin:3mm 0 1mm}
-.cd-lvl{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.8pt solid #222;margin:5mm 0 2mm;padding-bottom:1mm}
+.cd-lvl{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.8pt solid #222;margin:5mm 0 2mm;padding-bottom:1mm;break-after:avoid}
 .cd-lvl b{font-size:14pt;font-weight:600}.cd-lvl b:before{content:'';display:inline-block;width:2.4mm;height:2.4mm;background:#FFE555;border:.6pt solid #222;margin-right:2mm;vertical-align:.3mm}
 .cd-lvl span{font-size:10pt;color:#444}
 .cd-fig{margin:1.5mm 0 2mm;max-width:72mm}.cd-fig svg{width:100%;height:auto;max-height:52mm;display:block}.cd-fig img{max-width:100%}
