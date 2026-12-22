@@ -14,7 +14,7 @@
   function payments(users, marks) {
     const out = new Map();
     for (const u of users || []) for (const x of (u && u.learners) || []) for (const e of x.enrolments || []) {
-      const m = money(e.amount); if (!PAID.includes(e.method) || !m || !m.v) continue;
+      const m = money(e.amount); if (!PAID.includes(e.method) || !m || !m.v || e.status === 'refunded') continue;   // đã hoàn tiền thì không còn là doanh thu
       const k = [x.learner.id, e.method, e.amount, e.term, String(e.created_at).slice(0, 19)].join('|');
       const p = out.get(k) || { learner: x.learner.id, name: x.learner.nickname, stages: [], ...m, method: e.method, term: e.term || '6m', at: e.created_at, ends: e.expires_at, status: e.status, mark: markOf(x.learner.id, x.tester, marks) };
       p.stages.push(e.stage); out.set(k, p);
@@ -62,7 +62,7 @@
     if (o.pending_marking) add(5, 'mark', `Chấm ${o.pending_marking} bài đang chờ`, 'Học sinh chưa có điểm cho tới khi chấm xong.', 'learning', 'Xem bài');
     if (o.open_reports - (d.claims || []).length > 0) add(6, 'qrep', `Kiểm ${o.open_reports - d.claims.length} câu hỏi bị báo lỗi`, 'Học sinh báo câu hỏi có vấn đề. Sửa trong trang Admin.', 'content', 'Xem mục Nội dung');
     const un = new Set((d.payments || []).filter(p => p.mark === 'unknown').map(p => p.learner)).size; if (un) add(7, 'class', `Cho biết ${un} người đã trả tiền là khách thật hay thử nghiệm`, 'Chỉ cần chọn một lần, để doanh thu không lẫn giao dịch thử.', 'revenue', 'Chọn');
-    const fresh = (d.people || []).filter(p => p.fresh && p.waiting).length; if (fresh) add(8, 'access', `${fresh} học viên mới chưa có khoá học nào`, 'Nếu muốn cho học, bạn chọn tên rồi bấm Mở khoá.', 'customers', 'Mở khoá');
+    const fresh = (d.people || []).filter(p => p.fresh && p.waiting).length; if (fresh) add(8, 'access', `${fresh} học viên mới chưa có khoá học nào`, 'Nếu muốn cho học, bạn bấm Chọn khoá ở tên của em.', 'customers', 'Cấp quyền');
     return out.sort((a, b) => a.rank - b.rank);
   }
   /* Người đăng ký, mới nhất trước. Mỗi học viên một dòng; tài khoản chưa có hồ sơ học viên vẫn hiện để không bị bỏ sót. */
@@ -75,11 +75,18 @@
     for (const a of accounts || []) if (!Number(a.learners)) out.push(row(a.id, a, a.created_at, { learner: false, account: a.id, name: a.display_name || a.email, has: [], waiting: false }));
     return out.sort((x, y) => String(y.at).localeCompare(String(x.at)));
   }
-  /* Sẽ mở những khoá nào. subs: 0 Khoa học, 10 Toán, 20 Tiếng Anh; level 0 = đúng Stage của từng em. Khoá đã có thì bỏ qua, để không đụng tới khoá khách đã trả tiền. */
-  function grantPlan(rows, subs, level) {
+  /* Một ô môn + Stage của một học viên. Trang này chỉ mở ô trống và thu lại ô mở tay: hàm của máy chủ xoá cả dòng khi thu, và không gia hạn được khoá đã hết hạn. */
+  function cell(e, now) {
+    if (!e) return { k: 'free', can: true, held: false };
+    const live = e.status === 'active' && (!e.expires_at || Date.parse(e.expires_at) > now);
+    if (e.method === 'admin') return { k: 'hand', can: true, held: true };
+    return { k: !live ? (e.status === 'refunded' ? 'refunded' : 'ended') : e.method === 'org' ? 'org' : e.method === 'test' ? 'trial' : 'paid', can: false, held: live, ends: e.expires_at || null };
+  }
+  /* Sẽ mở những khoá nào. subs: 0 Khoa học, 10 Toán, 20 Tiếng Anh; levels: các Stage, 0 = đúng Stage của từng em. Khoá đã có hoặc từng có thì bỏ qua, để không đụng tới khoá khách đã trả tiền. */
+  function grantPlan(rows, subs, levels) {
     const items = [], noStage = []; let had = 0;
-    for (const p of rows) { if (!p.learner || p.off) continue; const n = Number(level) || Number(p.stage); if (!(n >= 1 && n <= 9)) { noStage.push(p.name); continue; }
-      for (const b of subs) if (p.has.some(h => h.stage === b + n)) had++; else items.push({ id: p.id, account: p.account, name: p.name, stage: b + n }); }
+    for (const p of rows) { if (!p.learner || p.off) continue; const L = [...new Set(levels.map(v => v || Number(p.stage)))].filter(n => n >= 1 && n <= 9).sort((a, b) => a - b); if (!L.length) { if (levels.length) noStage.push(p.name); continue; }
+      for (const b of subs) for (const n of L) if (p.has.some(h => h.stage === b + n)) had++; else items.push({ id: p.id, account: p.account, name: p.name, stage: b + n, on: true }); }
     return { items, had, noStage };
   }
   // sổ chi phí: chi hằng tháng và chi một lần trong 30 ngày, tách theo loại tiền; token AI 30 ngày
@@ -95,5 +102,5 @@
     return (Array.isArray(x) ? x : []).map(r => ({ id: String((r || {}).id || '').slice(0, 40), date: String((r || {}).date || '').slice(0, 10), name: String((r || {}).name || '').slice(0, 120), cur: (r || {}).cur === 'USD' ? 'USD' : 'VND', amount: Math.max(0, Number((r || {}).amount) || 0), per: (r || {}).per === 'month' ? 'month' : 'once', tokens: Math.max(0, Math.round(Number((r || {}).tokens) || 0)), note: String((r || {}).note || '').slice(0, 200) }))
       .filter(r => r.name && /^\d{4}-\d\d-\d\d$/.test(r.date) && (r.amount || r.tokens));
   }
-  return { people, grantPlan, money, payments, revenue, byMonth, claims, errors, ending, decisions, ledger, cleanLedger, markOf };
+  return { people, grantPlan, cell, money, payments, revenue, byMonth, claims, errors, ending, decisions, ledger, cleanLedger, markOf };
 });

@@ -49,6 +49,13 @@ test('people: newest first, course state, accounts without a learner stay visibl
 });
 test('grant plan: own Stage or a chosen one, never touches a course the learner already has', () => {
   const p = (id, o) => ({ id, account: id, name: id, learner: true, off: false, stage: 7, has: [], ...o }), rows = [p('a', { has: [{ stage: 7 }] }), p('b', { stage: 4 }), p('c', { stage: null }), p('d', { off: true }), p('e', { learner: false })];
-  const g = H.grantPlan(rows, [0, 10], '0'); assert.deepEqual(plain(g.items.map(x => [x.id, x.stage])), [['a', 17], ['b', 4], ['b', 14]]); assert.equal(g.had, 1); assert.deepEqual(plain(g.noStage), ['c']);
-  assert.deepEqual(plain(H.grantPlan(rows, [20], '9').items.map(x => x.stage)), [29, 29, 29]); assert.equal(H.grantPlan(rows, [], '9').items.length, 0);
+  const g = H.grantPlan(rows, [0, 10], [0]); assert.deepEqual(plain(g.items.map(x => [x.id, x.stage])), [['a', 17], ['b', 4], ['b', 14]]); assert.equal(g.had, 1); assert.deepEqual(plain(g.noStage), ['c']);
+  assert.deepEqual(plain(H.grantPlan(rows, [20], [9]).items.map(x => x.stage)), [29, 29, 29]); assert.equal(H.grantPlan(rows, [], [9]).items.length, 0); assert.equal(H.grantPlan(rows, [0], []).noStage.length, 0);
+  assert.deepEqual(plain(H.grantPlan([p('b', { stage: 4 })], [10], [0, 4, 6]).items.map(x => x.stage)), [14, 16]);
 });
+test('one course of one learner: only empty and hand-opened ones can be changed here', () => {
+  const k = o => { const c = H.cell(o && enr(7, o), now); return [c.k, c.can, c.held]; };
+  assert.deepEqual(k(null), ['free', true, false]); assert.deepEqual(k({ method: 'admin', amount: null, expires_at: null }), ['hand', true, true]); assert.deepEqual(k({}), ['paid', false, true]); assert.deepEqual(k({ method: 'card' }), ['paid', false, true]);
+  assert.deepEqual(k({ method: 'org' }), ['org', false, true]); assert.deepEqual(k({ method: 'test' }), ['trial', false, true]); assert.deepEqual(k({ status: 'expired' }), ['ended', false, false]); assert.deepEqual(k({ expires_at: '2027-01-01T00:00:00Z' }), ['ended', false, false]); assert.deepEqual(k({ method: 'card', status: 'refunded' }), ['refunded', false, false]);
+});
+test('a refunded payment is not revenue', () => { assert.equal(H.payments([user('a', [enr(7, { status: 'refunded' }), enr(8, { status: 'expired' })])], {}).length, 1); });
