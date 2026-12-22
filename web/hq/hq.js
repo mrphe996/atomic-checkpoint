@@ -24,6 +24,7 @@
   const nf = v => Number(v || 0).toLocaleString('vi-VN'), cash = (v, cur) => (cur === 'USD' ? 'US$' + Number(v).toLocaleString('en-US') : nf(v) + ' đ');
   const sums = o => Object.entries(o || {}).filter(([, v]) => v).map(([c, v]) => cash(v, c)).join(' + ') || 'Chưa nhập';
   const day = t => (t ? new Date(t).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '–'), hm = t => new Date(t).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  const ORG = { school: 'Trường', centre: 'Trung tâm', tutor: 'Giáo viên', active: 'Đang dùng', paused: 'Tạm dừng', ended: 'Đã hết hạn' };
   const course = g => (g >= 20 ? 'Tiếng Anh ' + (g - 20) : g >= 10 ? 'Toán ' + (g - 10) : 'Khoa học ' + g);
 
   /* ---------- máy chủ (chỉ đọc) ---------- */
@@ -136,8 +137,8 @@
     schools(d) {
       const O = d.orgs || [], R = d.orgRequests || [], live = O.filter(o => o.status === 'active'), seats = live.reduce((s, o) => s + o.seats, 0), used = live.reduce((s, o) => s + o.used, 0), open = R.filter(r => r.status === 'open');
       return [bad(d, 'orgs', 'Danh sách trường'), bad(d, 'orgRequests', 'Yêu cầu báo giá'), el('div', { class: 'kpis' }, kpi('Trường đang dùng', na(d, 'orgs', nf(live.length)), 'giấy phép còn hạn'), kpi('Chỗ đã cấp', na(d, 'orgs', nf(used)), seats ? `trên ${nf(seats)} chỗ (${Math.round(used / seats * 100)}%)` : 'chưa bán chỗ nào'), kpi('Yêu cầu báo giá', na(d, 'orgRequests', nf(open.length)), 'đang mở')),
-        card('Yêu cầu báo giá đang mở', 'Tên và liên hệ người gửi chỉ hiện trong Admin console', open.length ? table(['Ngày', 'Đơn vị', 'Loại', 'Số chỗ'], open.map(r => [day(r.created_at), r.org_name, r.kind, nf(r.seats)])) : empty('Không có yêu cầu nào đang mở', null)),
-        card('Trường và trung tâm', null, O.length ? table(['Đơn vị', 'Gói', 'Chỗ', 'Hết hạn', 'Trạng thái'], O.map(o => [o.name, o.term === '12m' ? '1 năm' : '6 tháng', `${nf(o.used)} / ${nf(o.seats)}`, day(o.expires_at), o.status])) : empty('Chưa có trường nào', 'Sau khi nhận tiền, bạn mở trường trong Admin console.')), el('div', { class: 'act' }, adminLink())];
+        card('Yêu cầu báo giá đang mở', 'Tên và liên hệ người gửi chỉ hiện trong Admin console', open.length ? table(['Ngày', 'Đơn vị', 'Loại', 'Số chỗ'], open.map(r => [day(r.created_at), r.org_name, ORG[r.kind] || r.kind, nf(r.seats)])) : empty('Không có yêu cầu nào đang mở', null)),
+        card('Trường và trung tâm', null, O.length ? table(['Đơn vị', 'Gói', 'Chỗ', 'Hết hạn', 'Trạng thái'], O.map(o => [o.name, o.term === '12m' ? '1 năm' : '6 tháng', `${nf(o.used)} / ${nf(o.seats)}`, day(o.expires_at), ORG[o.status] || o.status])) : empty('Chưa có trường nào', 'Sau khi nhận tiền, bạn mở trường trong Admin console.')), el('div', { class: 'act' }, adminLink())];
     },
     ops(d) {
       const real = d.errors.filter(e => !e.noise), H = S.health;
