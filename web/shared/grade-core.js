@@ -291,7 +291,7 @@
         const cur = x => String(x == null ? '' : x).replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
         const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
         // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)
-        const tidy = x => { x = String(x).replace(/\s*[.!]+\s*$/, ''); const nums = x.match(/-?\d+(?:[.,]\d+)*/g) || [];
+        const tidy = x => { x = String(x).replace(/[−–](?=\s?[$£€¥₹]?\s?[\d.])/g, '-').replace(/\s*[.!]+\s*$/, ''); const nums = x.match(/-?\d+(?:[.,]\d+)*/g) || [];
           return nums.length === 1 && !/=/.test(x) && !/\b(not|no|never|isn'?t|aren'?t)\b/i.test(x) ? x.replace(/^[^\d=]*?(?=[$£€¥₹]?\s?-?\d)/, m => /\b(about|approx\w*|around|roughly)\s*$/i.test(m) ? m : '') : x; };
         // words after the number, however many: "27 small cubes have no coconut", "64 percent of the children" (MARKER-STEPS-TAIL-01); not when they change its value ("2 and a half", "7 twelfths")
         const tail = x => { const p = String(x).split('='), m = p[p.length - 1].match(/^\s*([$£€¥₹]?\s?-?(?:\d+\s+(?=\d+\s*\/))?\d+(?:[.,]\d+)*(?:\s*\/\s*\d+)?\s*[°%]?)\s*([a-z][^\d=]*)$/i);

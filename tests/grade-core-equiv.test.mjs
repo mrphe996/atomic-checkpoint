@@ -155,6 +155,10 @@ test('"as a fraction in its simplest form or a decimal" takes either', () => {
   for (const a of ['1/6', '0.167']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
 });
 
+test('steps: a typed minus sign (−) is never lost, with or without words around it (MARKER-STEPS-MINUS-01, 22 Dec)', () => {
+  const v = (answer, x) => ok({ type: 'steps', prompt: 'Work it out.', answer, unit: '°C', tol: 0.001 }, { w: [], v: x });
+  for (const x of ['−20.25', '-20.25', '−20.25 °C', 'The temperature is −20.25 °C', 'It fell to −20.25 degrees in the night.', 'h = −20.25']) { assert.ok(v(-20.25, x), x); assert.ok(!v(20.25, x), 'not 20.25: ' + x); }
+});
 test('steps: words after the number do not cost the mark, unless they change its value (MARKER-STEPS-TAIL-01, 22 Dec)', () => {
   const v = (answer, x, unit = '') => ok({ type: 'steps', prompt: 'Work it out.', answer, unit, tol: 0.001 }, { w: [], v: x });
   for (const [a, x] of [[27, '27 small cubes have no coconut'], [27, 'There are 27 cubes with no coconut on them'], [64, '64 percent of the children'], [64, '64 % of the children walk'], [560, 'She needs 560 cm² of gold paper'],
