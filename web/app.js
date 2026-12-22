@@ -1882,7 +1882,7 @@
   // the worksheet's questions: Science and Maths 7–9 = the lesson's Practice list in level order (all, or one level); other courses keep their set
   function wsQs(s, lvl) {
     if (PracticeLevels.applies(Core.STAGE)) return PracticeLevels.practiceList(s).filter(x => !lvl || x.lvl === lvl);
-    return (s.vocab ? s.prac.filter(q => q.type !== 'say' && !q.audio).slice(0, 14) : s.req.concat(s.prac.slice(0, 6), s.prac.slice(6).filter(q => q.ws).slice(0, 20))).map(q => ({ q }));
+    return (s.vocab ? s.prac.filter(q => q.type !== 'say' && !q.audio).filter((q, i) => i < 14 || (Core.STAGE >= 3 && Core.STAGE <= 6 && q.ws)) : s.req.concat(s.prac.slice(0, 6), s.prac.slice(6).filter(q => q.ws).slice(0, 20))).map(q => ({ q }));
   }
   function printQ(q, n) {
     const mk = qMarks(q), box = el('div', { class: 'pq', 'data-id': q.id }, el('p', {}, el('b', {}, n + '. '), q.prompt.replace(/^\* Advanced\.\s*/, '* ').replace(/ Choose a label, then tap.*$/, '').replace(/\(tap the grid;.*?\)/, ''), ' ', el('i', { class: 'pts' }, `[${q.obj}]`), el('b', { class: 'pmk' }, `[${mk} mark${mk > 1 ? 's' : ''}]`)));
@@ -1898,6 +1898,10 @@
       case 'label': { const f = AtomicFig.get(q.fig); const d = el('div', { class: 'pfig' }); d.innerHTML = f.svg; const svg = d.querySelector('svg'); Object.keys(q.spots).forEach((k, i) => { const [x, y] = f.a[k]; svg.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#0B2545" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700">${i + 1}</text>`); });
         box.append(d, el('p', {}, 'Labels: ' + QE.shuffle(Object.values(q.spots), 'p' + q.id).join(' · ')), el('div', { class: 'cols2' }, ...Object.keys(q.spots).map((k, i) => el('div', {}, `${i + 1}. ____________________`)))); break; }
       case 'scale': box.append(figHtml(q.fig.kind, q.fig), el('p', {}, 'Reading: __________  Unit: ______')); break;
+      case 'steps':
+        box.append(el('p', { class: 'muted' }, 'Working:'), lines(q.lines || 3), el('p', {}, 'Answer: __________ ' + (q.unit || '')));
+        if (q.why) box.append(el('p', {}, q.why.prompt), el('ol', { class: 'abc' }, ...q.why.options.map(t => el('li', {}, '☐ ' + t))));
+        break;
       case 'num': box.append(el('p', { class: 'muted' }, 'Working:'), lines(3), el('p', {}, `Answer: __________ ${q.unit === '×' ? '' : '(unit: ____)'}`)); break;
       case 'order': box.append(el('p', {}, 'Number the boxes 1–' + q.items.length + ':'), el('ul', { class: 'abc' }, ...QE.shuffle(q.items, 'p' + q.id).map(t => el('li', {}, '☐ ' + t)))); break;
       case 'match': { const rs = QE.shuffle(q.pairs.map(p => p.r), 'p' + q.id); box.append(el('table', { class: 'grid' }, ...q.pairs.map((p, i) => el('tr', {}, el('td', {}, p.l + '  •'), el('td', {}, '•  ' + String.fromCharCode(65 + i) + '. ' + rs[i]))))); break; }
@@ -1942,7 +1946,7 @@
         el('div', {}, el('div', { class: 'camline' }, el('b', {}, 'CAMBRIDGE'), ` ${Core.stageLabel(Core.STAGE).toUpperCase()}`), el('div', {}, `Unit ${Core.UNO} · ${C.unit.title}`, el('br'), `${s.id} ${s.title}`)),
         el('div', { style: 'text-align:right' }, el('div', { class: 'code' }, doc), el('div', {}, `${mins} minutes`), el('small', {}, `${qs.length} questions`))),
       el('p', { style: 'margin:5mm 0 0' }, 'You must answer on this worksheet.'),
-      el('div', { class: 'psec' }, 'INSTRUCTIONS'), el('ul', {}, el('li', {}, 'Answer ', el('b', {}, 'all'), ' questions. ', items[0] && items[0].lvl ? 'They go from Easy to Medium, Hard and Challenge.' : 'Questions 1–8 are Core; 9–14 are extra practice.'), el('li', {}, 'Use a black or dark blue pen. You may use an HB pencil for diagrams.'), el('li', {}, 'Write your answer to each question in the space provided. Show your working.'), el('li', {}, `When you finish, open topic ${s.id} on Camday and check your answers with the worked solutions.`)),
+      el('div', { class: 'psec' }, 'INSTRUCTIONS'), el('ul', {}, el('li', {}, 'Answer ', el('b', {}, 'all'), ' questions. ', items[0] && items[0].lvl ? 'They go from Easy to Medium, Hard and Challenge.' : s.vocab ? 'These are practice questions for this topic.' : 'The first ' + s.req.length + ' questions are Core. The rest are extra practice.'), el('li', {}, 'Use a black or dark blue pen. You may use an HB pencil for diagrams.'), el('li', {}, 'Write your answer to each question in the space provided. Show your working.'), el('li', {}, `When you finish, open topic ${s.id} on Camday and check your answers with the worked solutions.`)),
       el('div', { class: 'psec' }, 'INFORMATION'), el('ul', {}, el('li', {}, `This worksheet has ${qs.length} questions and ${tot} marks. The marks for each question are shown in brackets.`), el('li', {}, 'Every printed copy carries the learner’s name, ID, date and a copy number.')),
       el('div', { class: 'pverify' }, el('span', { html: Paper.seal(info.code) }), el('div', {}, 'Verification code', el('br'), el('b', {}, info.code), el('br'), `Tied to this learner, this worksheet and copy #${info.serial}. Camday keeps a record of every printed copy.`)));
     cover.querySelector('.pbody').append(foot(false)); out.append(cover); if (mount) mount.append(out);

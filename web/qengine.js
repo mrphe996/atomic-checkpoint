@@ -256,9 +256,13 @@
         box.innerHTML = `<svg viewBox="0 0 480 330" xmlns="${NS}">${g}<line x1="${X0}" y1="${Y0}" x2="${X0 + Wd}" y2="${Y0}" class="ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - Ht}" class="ax"/><text x="${X0 + Wd / 2}" y="${Y0 + 42}" text-anchor="middle" class="al">${esc(q.x.label)}</text><text transform="translate(16 ${Y0 - Ht / 2}) rotate(-90)" text-anchor="middle" class="al">${esc(q.y.label)}</text><g class="plotted"></g><g class="hit"></g></svg>`;
         const svg = box.querySelector('svg'), plotted = svg.querySelector('.plotted'), hit = svg.querySelector('.hit');
         const draw = () => { plotted.innerHTML = resp.pts.map(p => `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" class="pt"/>`).join('') + (resp.pts.length > 1 ? `<polyline points="${resp.pts.slice().sort((a, b) => a[0] - b[0]).map(p => px(p[0]) + ',' + py(p[1])).join(' ')}" class="pl"/>` : ''); };
+        const fineY = q.fineGrid && Ht / ny < 18;
         for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
           const xv = +(q.x.min + i * q.x.step).toFixed(6), yv = +(q.y.min + j * q.y.step).toFixed(6);
-          const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', px(xv)); c.setAttribute('cy', py(yv)); c.setAttribute('r', 9); c.setAttribute('class', 'hitc'); c.setAttribute('data-p', xv + ',' + yv);
+          // Closely spaced readings must each have a distinct hit area, including the top and bottom rows.
+          const c = document.createElementNS(NS, fineY ? 'ellipse' : 'circle'); c.setAttribute('cx', px(xv)); c.setAttribute('cy', py(yv));
+          if (fineY) { c.setAttribute('rx', 9); c.setAttribute('ry', Ht / (2 * ny)); } else c.setAttribute('r', 9);
+          c.setAttribute('class', 'hitc'); c.setAttribute('data-p', xv + ',' + yv);
           c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => p.join(',') === k); if (i2 >= 0) resp.pts.splice(i2, 1); else resp.pts.push([xv, yv]); draw(); changed(); });
           hit.append(c);
         }
