@@ -58,7 +58,8 @@ Status after the first two steps (22 Dec, staging):
   ChatGPT package is merged, then every copied or off-objective one-tap question was rewritten (measured against the site before:
   1,376 of the 2,559 shown Core, Practice and Advanced questions and 342 of the 1,290 Unit Test questions have new words or
   answers; the reserve pool `more` was not rewritten), blind QA of all new ones (0 wrong keys, 125 repaired), a picture added where it
-  helps, every question opened on a phone screen (all 3,849 fit without scrolling).
+  helps, every question opened at phone and tablet size (tests/e2e_tap_fit.py), practice
+  room and exam room.
   Stages 3–6 measured again: no Unit Test question repeats a Practice question.
 - **End of Unit Test for every unit of Stages 1–6: 67 new papers** (Maths 1: 16, Maths 2: 15, Science 1–6: 6 each), 659 questions,
   1,403 marks, one ★ per section, separate key; 14–23 marks in Stage 1, up to 31 in Stage 6. Blind QA of all: 0 wrong keys, about
