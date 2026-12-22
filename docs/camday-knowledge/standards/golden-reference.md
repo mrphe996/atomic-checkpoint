@@ -25,4 +25,10 @@ Stage 8 Maths (20 papers) and Science (20 papers) are the standard for every oth
 Agent 2 (engineering) only when the platform needs a change (renderer, marker, components).
 
 ## Loading to staging (recipe)
+Per paper (22 Dec, six Stage 6 papers loaded this way): `node tools/import-paper.mjs <paper.txt>`, `python3 tools/build_qfigs.py <course>`,
+`npm run audit:visuals <ids>`; copy `web/content/demo/papers/<id>.json` to `content/private/pc2/load/`; redeploy an existing
+loader stub (`pc-load`, `pc-load-s8-N`; never make new functions) with `load/index.ts` and the paper as `p.json` passed by file
+reference (`sha256:<hash>:<absolute path>`, so nobody retypes the paper); trigger with `net.http_post` and read the row in a
+SECOND SQL call (pg_net sends after the first call commits, so a sleep in the same call shows the old row); compare
+`md5(body::text)` with `helpers/jsonbmd5.py`; redeploy the stub; then commit pictures, `pc-papers.json` and the library.
 Upsert to public.pc_papers through a temporary edge function: plain JSON files by reference (≤64 KB per call; split a larger paper's items into two halves and append the second half once), a new function name per batch, trigger with net.http_post, check net._http_response, compare md5(body::text) with helpers/jsonbmd5.py, then redeploy each loader as a 410 stub.
