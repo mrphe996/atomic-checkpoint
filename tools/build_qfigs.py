@@ -59,12 +59,14 @@ def build(course):
             p["usedBy"].append({"q": q["id"], "where": place})
     # Progress Check papers: their pictures are SVG files in web/media/papers/<paper>/ (only the picture, caption and question id are read)
     pcl = C("web/content/pc-papers.json")
-    for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []):
+    prn = C("web/content/pcp/index.json")   # the print-only papers of Stages 1–2
+    for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []) + ([dict(x, stage=x["course"] % 10, pcp=1) for x in json.load(open(prn, encoding="utf-8"))] if os.path.exists(prn) else []):
         if {"Mathematics": "Maths"}.get(pp.get("subject"), pp.get("subject")) != subj or pp.get("stage") != stage: continue   # papers say Maths or Mathematics
-        pf = C(f"web/content/demo/papers/{pp['id']}.json")
+        pf = C(f"web/content/{'pcp' if pp.get('pcp') else 'demo/papers'}/{pp['id']}.json")
         if not os.path.exists(pf): pf = C(f"content/private/pc2/v1/{pp['id']}.json")   # the live (older) version when this workspace has not imported it
         if not os.path.exists(pf): print(f"  skip {pp['id']}: no paper file here (library links for it are not rebuilt)"); continue
-        for q in json.load(open(pf, encoding="utf-8"))["items"]:
+        d = json.load(open(pf, encoding="utf-8")); items = d["items"] if not pp.get("pcp") else [dict(q, id=f"{pp['id']}-q{q['n']}", cap=q.get("alt")) for s in d["sections"] for q in s["qs"]]
+        for q in items:
             if not q.get("img"): continue
             src = f"media/papers/{pp['id']}/{q['img']}"
             if not os.path.exists(C("web", src)): continue
@@ -72,7 +74,7 @@ def build(course):
             p = pics.get(pid)
             if p is None:
                 p = pics[pid] = {"id": pid, "subject": subj, "stage": stage, "group": "1–3" if stage <= 3 else "4–6" if stage <= 6 else "7–9",
-                                 "unit": 0, "unitTitle": "Progress Check", "topic": f"Progress Check · Set {pp.get('set', 'A')} · Paper {pp.get('number', 1)}", "kind": "file",
+                                 "unit": 0, "unitTitle": "Progress Check", "topic": f"Progress Check · {'' if pp.get('pcp') else 'Set ' + pp.get('set', 'A') + ' · '}Paper {pp.get('number', 1)}", "kind": "file",
                                  "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": [],
                                  "status": "approved" if stage in APPROVED else "draft", "tags": tags(q.get("cap") or "")}
             p["usedBy"].append({"q": q["id"], "where": "Progress Check " + pp["id"]})

@@ -3173,11 +3173,11 @@
   const PC_AREA = Object.assign({ GEN: 'General' }, CP_STRAND);
   const pcMaths = P => /^Math/.test(P.subject) ? '1' : null;   // typeset the maths of a Maths paper (web/mathtype.js)
   const pcKey = p => Core.levelOf(p.stage) + ({ Mathematics: 10, Maths: 10, 'English as a Second Language': 20 }[p.subject] || 0);   // papers store the level; course keys are 1–9 Science, 11–19 Maths, 21–29 ESL
-  async function pcList(g) { g = g || Core.STAGE; try { return ((await Backend.paper('list', { stage: Core.levelOf(g) })).papers || []).filter(p => pcKey(p) === g); } catch (e) { return []; } }
+  async function pcList(g) { g = g || Core.STAGE; if (Core.levelOf(g) <= 2) return pcpList(g); try { return ((await Backend.paper('list', { stage: Core.levelOf(g) })).papers || []).filter(p => pcKey(p) === g); } catch (e) { return []; } }
   async function pcMine() { if (!st || isGuest()) return []; try { return (await Backend.paper('mine', { learnerId: st.id })).attempts || []; } catch (e) { return []; } }
   function progressCard(list) {
     return el('section', { class: 'card finalcard', id: 'pcCard' }, el('span', { class: 'eyebrow' }, 'END OF YEAR · PROGRESS CHECK'), el('h2', { style: 'margin:2px 0' }, 'Progress Check papers'),
-      el('p', {}, `Full papers laid out like the Cambridge end-of-year test: numbered questions, parts (a), (b), (c) and the marks for each part. ${list.length} paper${list.length > 1 ? 's' : ''} for this stage. Marked the moment you hand in.`),
+      el('p', {}, list[0].course ? `${list.length} papers with pictures to print and do with a pencil, each with an answer key for the adult.` : `Full papers laid out like the Cambridge end-of-year test: numbered questions, parts (a), (b), (c) and the marks for each part. ${list.length} paper${list.length > 1 ? 's' : ''} for this stage. Marked the moment you hand in.`),
       el('a', { class: 'btn gold', href: '#pc-' + Core.STAGE, id: 'openPc' }, 'Open Progress Check', el('span', { class: 'arr' }, ' →')));
   }
   // every paper handed in: when, score, time taken; each opens its own results and mark scheme
@@ -3220,9 +3220,8 @@
       guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to print') : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + p.course }, svgI('lock', 16), 'Unlock with the course') : el('a', { class: 'pccgo', href: '#pcd-' + p.id }, svgI('download', 16, '#fff'), 'Print the paper'),
       guest || !open ? null : el('div', { class: 'pccmore' }, el('a', { class: 'pccdl ms', href: '#pcms-' + p.id }, svgI('download', 16), 'Answer key'))); };
   async function viewPcPaper(id, key) {
-    let P, K; try { P = await (await fetch(`content/pcp/${id}.json`)).json(); if (key) K = await (await fetch(`content/pcp/${id}.key.json`)).json(); } catch (e) { return go('pc'); }
+    let P, K; try { P = JSON.parse((await (await fetch(`content/pcp/${id}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${id}/`)); if (key) K = await (await fetch(`content/pcp/${id}.key.json`)).json(); } catch (e) { return go('pc'); }
     if (isGuest() || !pcpOpen(P)) return go('pc-' + P.course);
-    const src = x => { x.img = `media/papers/${id}/${x.img}`; }; P.sections.forEach(x => x.qs.forEach(q => { if (q.img) src(q); q.parts.forEach(p => p.match && p.match.l.filter(l => l.img).forEach(src)); }));
     await viewPcPrint(null, !!key, { ...P, stage: P.course, kind: 'pcp', key: K && K.answers, line: `Paper ${P.number}`, items: [] });
   }
   const pcBand = pct => pct >= 80 ? 'Excellent' : pct >= 60 ? 'Good work' : pct >= 40 ? 'Getting there' : 'Keep practising';
@@ -3238,7 +3237,7 @@
     const stagePick = lvs.length > 1 ? el('label', { class: 'pcflabel pcfsel' }, el('span', { class: 'sr' }, 'Stage'), el('select', { 'aria-label': 'Stage', onchange: ev => go('pc-' + toLv(Number(ev.target.value))) }, ...lvs.map(L => el('option', { value: String(L), selected: L === lv ? '' : null }, `Stage ${L}`)))) : el('span', { class: 'pcflabel' }, `Stage ${lv}`);
     m.append(el('div', { class: 'pcfilter' }, stagePick, el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
       ...subs.map(g => el('a', { href: '#pc-' + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
-    const pcp = lv <= 2 ? await pcpList(S) : []; if (tok !== UI.pcTok || $main() !== m) return;
+    const pcp = lv <= 2 ? list : [];
     if (guest) m.append(guestWall('Sign up free to ' + (pcp.length ? 'print' : 'sit') + ' a Progress Check paper'));
     if (pcp.length) { m.append(el('div', { class: 'pcgrid', id: 'pcList' }, ...pcp.map(p => pcpCard(p, guest)))); return; }
     if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
@@ -3497,7 +3496,7 @@
     if (eou) {
       await CamDocs.ready(); await CamDocs.preload(P.sections.flatMap(x => x.qs.flatMap(q => [q.fig, ...q.parts.map(p => p.fig)])));
       body = el('article', { class: 'pcsheet' + (ms ? ' pcms' : ''), id: 'pcSheet', 'data-maths': '1' }, ...(ms ? [CamDocs.eouKey(P, P.key || {})] : [...CamDocs.eouSheet(P), el('p', { class: 'pctotal', style: 'text-align:center;margin-top:8mm' }, 'END OF TEST')]));
-      if (pcp && !ms) body.querySelectorAll('.pcprompt').forEach(x => { if (x.textContent.includes('☐')) x.innerHTML = x.innerHTML.replace(/☐/g, '<i class="cd-wbox"></i>'); });   // a big box to write in
+      if (pcp && !ms) body.querySelectorAll('.pcprompt').forEach(x => { if (/[☐▭]/.test(x.textContent)) x.innerHTML = x.innerHTML.replace(/☐/g, '<i class="cd-wbox"></i>').replace(/▭/g, '<i class="cd-wbox long"></i>'); });   // a big box to write in
     } else if (ut) {   // Unit Test items carry drawn figures, options, grids and tables: the worksheet's paper renderer (web/docs.js) draws each one
       await CamDocs.ready(); await CamDocs.preload(P.items.map(q => q.fig));
       body = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, ...P.items.map((q, i) => CamDocs.question(q, i + 1, Core.IS_MATHS)));
@@ -3526,7 +3525,8 @@
     const foot = CamDocs.paperFoot({ line: `${doc} · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (pcp ? ' young' : '') }, front, body, foot);
+    if (pcp && !ms) front.append(foot);   // the front page has room; alone after the last question it would cost a sheet
+    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (pcp ? ' young' + (Core.levelOf(P.course) === 1 ? ' s1' : '') : '') }, front, body, pcp && !ms ? null : foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });

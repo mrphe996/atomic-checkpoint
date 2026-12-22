@@ -53,9 +53,9 @@ window.CamDocs = (function () {
 .cd-opts{list-style:none;margin:1mm 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:1.6mm 6mm}.cd-opts.two{grid-template-columns:1fr 1fr}
 .cd-opts li{display:flex;gap:2.2mm;align-items:baseline}.cd-opts li b{min-width:3.5mm}
 .cd-inl{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:1mm 0;font-size:11.5pt}.cd-inl>div{display:flex;align-items:baseline;gap:1.5mm;white-space:nowrap}.cd-inl em{flex:1;min-width:18mm;border-bottom:.6pt dotted #222}
-.pcprint.young .pcprompt,.pcprint.young .cd-order,.pcprint.young .cd-match{font-size:15pt;line-height:1.55}.pcprint.young .pcfig img{width:108mm;max-width:100%}.pcprint.young .cd-ansl{font-size:13pt}.pcprint.young .pcqn,.pcprint.young .pcpl{font-size:14pt;padding-top:.6mm}.pcprint.young .pclines i{height:12mm}
+.pcprint.young .pcprompt,.pcprint.young .cd-order,.pcprint.young .cd-match{font-size:15pt;line-height:1.55}.pcprint.young .pcfig img{width:108mm;max-width:100%}.pcprint.young .cd-ansl{font-size:13pt}.pcprint.young .pcq .pctotal{display:none}.pcprint.s1 .cd-ansl{font-size:15pt}.cd-wbox.long{width:46mm}.pcprint.young .pcqn,.pcprint.young .pcpl{font-size:14pt;padding-top:.6mm}.pcprint.young .pclines i{height:12mm}
 .cd-wbox{display:inline-block;width:15mm;height:11mm;border:1pt solid #222;border-radius:1.5mm;vertical-align:middle;margin:0 1mm}.cd-order{display:flex;flex-wrap:wrap;gap:4mm 7mm;margin:3mm 0}.cd-order span{display:inline-flex;align-items:center;gap:2mm}
-.cd-match{display:flex;justify-content:space-between;width:125mm;max-width:100%;margin:3mm 0}.cd-match p{display:flex;align-items:center;gap:4mm;height:24mm;margin:0}.cd-match>div:first-child p{justify-content:flex-end}.cd-match i{width:2.6mm;height:2.6mm;border-radius:50%;background:#222;flex:none}.cd-match img{height:22mm}
+.cd-match{display:flex;justify-content:space-between;width:140mm;max-width:100%;margin:2mm 0}.cd-match p{display:flex;align-items:center;gap:4mm;height:21mm;margin:0}.cd-match>div:first-child p{justify-content:flex-end}.cd-match i{width:2.6mm;height:2.6mm;border-radius:50%;background:#222;flex:none}.cd-thing{height:20mm;width:20mm}.pcprint.young .cd-ring{gap:5mm 12mm;margin:3mm 0;font-size:16pt;align-items:center}.pcprint.young .pcmstab td,.pcprint.young .pcmstab th,.pcprint.young .pctable td,.pcprint.young .pctable th{font-size:14pt;height:11mm}.pcprint.s1 .pcprompt,.pcprint.s1 .cd-order,.pcprint.s1 .cd-match{font-size:18pt}.pcprint.ms.young .pcmstab td{font-size:10pt;height:auto}
 .cd-star{display:block;font-size:10pt;line-height:1;margin-top:1mm}
 .cd-ring{display:flex;flex-wrap:wrap;gap:3mm 9mm;margin:1mm 0 2mm;font-size:11.5pt}
 .cd-box{display:inline-block;width:3.6mm;height:3.6mm;border:.7pt solid #222;flex:none;vertical-align:-.5mm}
@@ -121,7 +121,7 @@ window.CamDocs = (function () {
   }
   const preload = figs => Promise.all(figs.filter(f => f && f.kind === 'vfig' && window.AtomicFig && AtomicFig.F && AtomicFig.F.vfig).map(f => AtomicFig.F.vfig.load(f.f)));
   function table(t, cls) {
-    return h('table', { class: cls || null }, h('tr', {}, (t.head || []).map(c => rich(c, 'th'))), (t.rows || []).map(r => h('tr', {}, r.map(c => rich(c && typeof c === 'object' ? '' : c, 'td')))));
+    return h('table', { class: cls || null }, h('tr', {}, (t.head || []).map(c => rich(c, 'th'))), (t.rows || []).map(r => h('tr', {}, r.map(c => c && c.img ? h('td', {}, thing(c)) : rich(c && typeof c === 'object' ? '' : c, 'td')))));
   }
   const dataTable = d => h('div', {}, d.caption ? rich(d.caption, 'p', { class: 'cd-small cd-muted' }) : null, table(d));
 
@@ -196,26 +196,27 @@ window.CamDocs = (function () {
      P: { sections: [{ k, title, code, qs: [{ n, q, fig, table, parts: [{ l, q, a, unit, m, lines, ring, tf }] }] }] } */
   // lists set apart with several spaces (3.2    4.05    −1 1/4) keep their gaps: HTML would print one space
   const gaps = t => String(t).replace(/ {2,}/g, m => '\u2003'.repeat(Math.ceil(m.length / 2)));
+  const thing = x => x && x.img ? h('img', { src: x.img, alt: '', class: 'cd-thing' }) : rich(x);   // a word, or a small picture (Stages 1–2)
   function eouPart(p) {
     const out = [];
     if (p.q) out.push(...gaps(p.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })));
     if (p.fig) out.push(fig(p.fig) || '');
     if (p.table) out.push(table(p.table, 'pcmstab pcfill cd-ws'));
-    if (p.ring) out.push(h('p', { class: 'cd-small' }, p.ringAll ? 'Draw a ring around each correct one.' : 'Draw a ring around the correct answer.'), h('div', { class: 'cd-ring' }, p.ring.map(x => rich(x, 'span'))));
+    if (p.ring) out.push(p.own ? null : h('p', { class: 'cd-small' }, p.ringAll ? 'Draw a ring around each correct one.' : 'Draw a ring around the correct answer.'), h('div', { class: 'cd-ring' }, p.ring.map(thing)));
     if (p.tf) out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'True'), h('th', {}, 'False')), p.tf.map(x => h('tr', {}, rich(x, 'td'), h('td', {}, h('span', { class: 'cd-box' })), h('td', {}, h('span', { class: 'cd-box' }))))));
     // Stages 1–2 papers: draw a line from each left thing to a right one; write numbers (or numbers in order) in big boxes
-    if (p.match) out.push(h('div', { class: 'cd-match' }, h('div', {}, p.match.l.map(x => h('p', {}, x.img ? h('img', { src: x.img, alt: '' }) : rich(x), h('i')))), h('div', {}, p.match.r.map(x => h('p', {}, h('i'), rich(x))))));
-    if (p.order) out.push(h('div', { class: 'cd-order' }, p.order.map(x => h('span', {}, h('i', { class: 'cd-wbox' }), x ? rich(x) : null))));
+    if (p.match) out.push(h('div', { class: 'cd-match' }, h('div', {}, p.match.l.map(x => h('p', {}, thing(x), h('i')))), h('div', {}, p.match.r.map(x => h('p', {}, h('i'), thing(x))))));
+    if (p.order) out.push(h('div', { class: 'cd-order' }, p.order.map(x => h('span', {}, h('i', { class: 'cd-wbox' }), x ? thing(x) : null))));
     if (p.lines) out.push(lines(p.lines));
     if (p.a != null) [].concat(p.a).forEach(a => out.push(p.unit ? h('div', { class: 'cd-ansl' }, a, h('em'), ' ' + p.unit) : ansLine(a, '')));
     return out;
   }
   function eouQuestion(q) {
     const qb = h('div', { class: 'pcqbody' }), solo = q.parts.length === 1 && !q.parts[0].l, mk = q.parts.reduce((t, p) => t + p.m, 0);
-    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...gaps(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.img ? h('figure', { class: 'pcfig' }, h('img', { src: q.img, alt: q.alt || 'picture' })) : null, q.table ? table(q.table, 'pctable') : null));
+    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...gaps(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.img ? h('figure', { class: 'pcfig' }, h('img', { src: q.img, alt: q.alt || 'picture', style: q.w ? `width:${q.w}mm` : null })) : null, q.table ? table(q.table, 'pctable') : null));
     // short parts (a calculation and its answer space, nothing else) sit two to a row, as on the school papers; their marks show once, for the question
     const short = p => p.l && p.a != null && !Array.isArray(p.a) && !p.lines && !p.ring && !p.tf && !p.fig && !p.table && !p.unit && String(p.q || '').length + String(p.a).length <= 30;   // prompt and answer label must fit half a line
-    if (q.parts.length > 1 && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(gaps(p.q)), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
+    if (q.parts.length > 1 && !q.y && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(gaps(p.q)), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
     else q.parts.forEach(p => qb.append(h('div', { class: 'pcpart' }, p.l ? h('span', { class: 'pcpl' }, `(${p.l})`) : null, h('div', { class: 'pcpbody' }, ...eouPart(p)), h('span', { class: 'pcmk' }, `[${p.m}]`))));
     qb.append(h('p', { class: 'pctotal' }, `[Total: ${mk}]`));
     return h('section', { class: 'pcq' + (q.hard ? ' hard' : ''), 'data-q': q.n, 'data-marks': mk }, h('span', { class: 'pcqn' }, String(q.n), q.hard ? h('small', { class: 'cd-star', title: 'Thinking question' }, '★') : null), qb);

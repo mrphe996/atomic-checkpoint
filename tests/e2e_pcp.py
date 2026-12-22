@@ -11,6 +11,7 @@ with sync_playwright() as p:
     idx = json.load(open(f'{W}/index.json')); ids = os.environ.get('PCP_IDS', '').split(',') if os.environ.get('PCP_IDS') else [x['id'] for x in idx]
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
     pg.evaluate("(async()=>{ await Backend.signUp({email:'pcp@example.com',password:'password123',name:'Eli Paper',birthYear:2019,grade:'Year 2',stage:12,country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(); location.hash='map'; })()"); pg.wait_for_timeout(2500)
+    pg.evaluate("location.hash='tests'"); pg.wait_for_timeout(1500); ok(pg.locator('#pcCard #openPc').count() == 1, 'P0 Tests & exams links to the papers')
     for c in sorted({x['course'] for x in idx}):
         pg.evaluate(f"location.hash='pc-{c}'"); pg.wait_for_selector('#pcList', timeout=15000); n = sum(x['course'] == c for x in idx)
         ok(pg.locator('#pcList .pcc').count() == n and pg.locator('#pcList a[href^="#pcx-"]').count() == 0, f'P1 course {c}: {n} papers to print, no exam room')
