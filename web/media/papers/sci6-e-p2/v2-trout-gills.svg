@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="262" fill="#fff"/>
+<path d="M 70 140 Q 150 70 330 76 Q 520 84 600 132 L 668 96 L 656 140 L 668 184 L 600 150 Q 520 200 330 204 Q 150 206 70 140 Z" fill="#EEF2EC" stroke="#222222" stroke-width="2.5"/>
+<path d="M 300 78 L 332 46 L 392 81" fill="#EEF2EC" stroke="#222222" stroke-width="2"/>
+<path d="M 236 176 L 266 204 L 290 180" fill="#EEF2EC" stroke="#222222" stroke-width="2"/>
+<circle cx="128.0" cy="124.0" r="8.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="128.0" cy="124.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="72.0" y1="142.0" x2="102.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<path d="M 196 94 Q 234 140 196 190" fill="none" stroke="#222222" stroke-width="2.5"/>
+<circle cx="330.0" cy="110.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="380.0" cy="130.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="430.0" cy="112.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="470.0" cy="140.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="520.0" cy="124.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="360.0" cy="160.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="440.0" cy="170.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="300.0" cy="140.0" r="3.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="10.0" y1="142.0" x2="60.0" y2="142.0" stroke="#0149AF" stroke-width="3"/><path d="M 49.2 147.2 L 60.0 142.0 L 49.2 136.8 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="36.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">water in</text>
+<line x1="226.0" y1="166.0" x2="262.0" y2="232.0" stroke="#0149AF" stroke-width="3"/><path d="M 252.2 225.0 L 262.0 232.0 L 261.4 220.0 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="276.0" y="244.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">water out</text>
+<line x1="229.0" y1="35.0" x2="214.0" y2="112.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="214.0" cy="112.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="238.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">gill cover</text>
+<text x="520.0" y="244.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">The gills are under the gill cover.</text>
+</svg>

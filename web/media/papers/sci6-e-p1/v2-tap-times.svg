@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="306" viewBox="0 0 700 306" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="306" fill="#fff"/>
+<text x="350.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Mira's reaction times (15 taps)</text>
+<line x1="50.0" y1="230.0" x2="650.0" y2="230.0" stroke="#222222" stroke-width="2"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="70.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.20</text>
+<line x1="126.0" y1="230.0" x2="126.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="126.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.25</text>
+<line x1="182.0" y1="230.0" x2="182.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="182.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.30</text>
+<line x1="238.0" y1="230.0" x2="238.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="238.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.35</text>
+<line x1="294.0" y1="230.0" x2="294.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="294.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.40</text>
+<line x1="350.0" y1="230.0" x2="350.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.45</text>
+<line x1="406.0" y1="230.0" x2="406.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="406.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.50</text>
+<line x1="462.0" y1="230.0" x2="462.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="462.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.55</text>
+<line x1="518.0" y1="230.0" x2="518.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="518.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.60</text>
+<line x1="574.0" y1="230.0" x2="574.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="574.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.65</text>
+<line x1="630.0" y1="230.0" x2="630.0" y2="238.0" stroke="#222222" stroke-width="2"/>
+<text x="630.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.70</text>
+<circle cx="126.0" cy="214.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="182.0" cy="214.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="182.0" cy="190.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="182.0" cy="166.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="182.0" cy="142.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="238.0" cy="214.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="238.0" cy="190.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="238.0" cy="166.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="238.0" cy="142.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="238.0" cy="118.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="294.0" cy="214.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="294.0" cy="190.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="294.0" cy="166.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="350.0" cy="214.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="630.0" cy="214.0" r="10.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<text x="350.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">reaction time in seconds</text>
+</svg>

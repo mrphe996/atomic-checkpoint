@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="314" viewBox="0 0 700 314" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="314" fill="#fff"/>
+<text x="180.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">before the dive</text>
+<rect x="146.0" y="72.0" width="68.0" height="168.0" rx="30" fill="#C9CCD6" stroke="#222222" stroke-width="2"/>
+<rect x="171.0" y="52.0" width="18.0" height="22.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="160.0" y="46.0" width="40.0" height="9.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="100.0" y="240.0" width="160.0" height="16.0" rx="0" fill="#D9D9D9" stroke="#222222" stroke-width="2"/>
+<rect x="114.0" y="256.0" width="132.0" height="42.0" rx="5" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="180.0" y="284.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">17.2 kg</text>
+<text x="520.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">after the dive</text>
+<rect x="486.0" y="72.0" width="68.0" height="168.0" rx="30" fill="#C9CCD6" stroke="#222222" stroke-width="2"/>
+<rect x="511.0" y="52.0" width="18.0" height="22.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="500.0" y="46.0" width="40.0" height="9.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="440.0" y="240.0" width="160.0" height="16.0" rx="0" fill="#D9D9D9" stroke="#222222" stroke-width="2"/>
+<rect x="454.0" y="256.0" width="132.0" height="42.0" rx="5" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="520.0" y="284.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">15.0 kg</text>
+<text x="350.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the same cylinder</text>
+</svg>
