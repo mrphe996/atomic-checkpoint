@@ -16,13 +16,15 @@ window.CamDocs = (function () {
 @font-face{font-family:CamdayLexend;font-weight:700;src:local('Lexend Bold'),url(vendor/lexend/lexend-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:CamdaySymbols;font-weight:400;src:url(vendor/lexend/camday-symbols-400.woff2) format('woff2')}
 @font-face{font-family:CamdaySymbols;font-weight:700;src:url(vendor/lexend/camday-symbols-700.woff2) format('woff2')}
+@font-face{font-family:CamdayPicto;font-weight:400;src:url(vendor/lexend/camday-symbols-400.woff2) format('woff2');unicode-range:U+25CF,U+25D0,U+1D378}
+@font-face{font-family:CamdayPicto;font-weight:700;src:url(vendor/lexend/camday-symbols-700.woff2) format('woff2');unicode-range:U+25CF,U+25D0,U+1D378}
 .cd-fig svg text,.cd-fig svg tspan{font-family:Lexend,CamdayLexend,CamdaySymbols,Arial,sans-serif!important}
 .cd-doc{display:flex;flex-direction:column;align-items:center;gap:8mm}
 .cd-page.cd-page{width:210mm;height:297mm;min-height:0;padding:0;position:relative;overflow:hidden;box-sizing:border-box;background:#fff;color:#222;
   font:400 11.5pt/1.4 Lexend,CamdayLexend,CamdaySymbols,Arial,sans-serif;box-shadow:0 10px 30px rgba(34,34,34,.14)}
 .cd-page *{box-sizing:border-box}
-.cd-page.pcprint{max-width:none;margin:0;border:0;padding:0;font:15px/1.5 Arial,Helvetica,CamdaySymbols,sans-serif;color:#000}
-.cd-page.pcprint .cd-fig{margin:4px auto}.cd-page.pcprint .cd-fig svg text,.cd-page.pcprint .cd-fig svg tspan{font-family:Arial,Helvetica,CamdaySymbols,sans-serif!important}
+.cd-page.pcprint{max-width:none;margin:0;border:0;padding:0;font:15px/1.5 CamdayPicto,Arial,Helvetica,CamdaySymbols,sans-serif;color:#000}
+.cd-page.pcprint .cd-fig{margin:4px auto}.cd-page.pcprint .cd-fig svg text,.cd-page.pcprint .cd-fig svg tspan{font-family:CamdayPicto,Arial,Helvetica,CamdaySymbols,sans-serif!important}
 .cd-page.pcprint .cd-foot{font-family:Arial,sans-serif;color:#333;border-top:0}.cd-page.pcprint .pcfront{border-bottom:0}
 .cd-page.pcprint .pcq{break-inside:avoid}.cd-page.pcprint .pclead{display:flex;flex-direction:column;gap:6px}
 .cd-page.pcprint .cd-lvl{border-bottom:2px solid #000;margin:10px 0 0}.cd-page.pcprint .cd-lvl b{font:700 22px Arial,sans-serif;letter-spacing:.04em}.cd-page.pcprint .cd-lvl b:before{background:#FFE555;border-color:#000}.cd-page.pcprint .cd-lvl span{font:700 15px Arial,sans-serif;color:#222}
@@ -189,9 +191,11 @@ window.CamDocs = (function () {
 
   /* ---------- End of Unit Test (paper only, school style): sections by skill, numbered questions with parts a), b)… ----------
      P: { sections: [{ k, title, code, qs: [{ n, q, fig, table, parts: [{ l, q, a, unit, m, lines, ring, tf }] }] }] } */
+  // lists set apart with several spaces (3.2    4.05    −1 1/4) keep their gaps: HTML would print one space
+  const gaps = t => String(t).replace(/ {2,}/g, m => '\u2003'.repeat(Math.ceil(m.length / 2)));
   function eouPart(p) {
     const out = [];
-    if (p.q) out.push(...String(p.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })));
+    if (p.q) out.push(...gaps(p.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })));
     if (p.fig) out.push(fig(p.fig) || '');
     if (p.table) out.push(table(p.table, 'pcmstab pcfill cd-ws'));
     if (p.ring) out.push(h('p', { class: 'cd-small' }, p.ringAll ? 'Draw a ring around each correct one.' : 'Draw a ring around the correct answer.'), h('div', { class: 'cd-ring' }, p.ring.map(x => rich(x, 'span'))));
@@ -202,10 +206,10 @@ window.CamDocs = (function () {
   }
   function eouQuestion(q) {
     const qb = h('div', { class: 'pcqbody' }), solo = q.parts.length === 1 && !q.parts[0].l, mk = q.parts.reduce((t, p) => t + p.m, 0);
-    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...String(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.table ? table(q.table, 'pctable') : null));
+    if (q.q) qb.append(h('div', { class: solo ? '' : 'pclead' }, ...gaps(q.q).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })), q.fig ? fig(q.fig) || '' : null, q.table ? table(q.table, 'pctable') : null));
     // short parts (a calculation and its answer space, nothing else) sit two to a row, as on the school papers; their marks show once, for the question
-    const short = p => p.l && p.a != null && !Array.isArray(p.a) && !p.lines && !p.ring && !p.tf && !p.fig && !p.table && !p.unit && String(p.q || '').length <= 34;
-    if (q.parts.length > 1 && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(p.q), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
+    const short = p => p.l && p.a != null && !Array.isArray(p.a) && !p.lines && !p.ring && !p.tf && !p.fig && !p.table && !p.unit && String(p.q || '').length + String(p.a).length <= 30;   // prompt and answer label must fit half a line
+    if (q.parts.length > 1 && q.parts.every(short)) qb.append(h('div', { class: 'pcpart' }, h('div', { class: 'pcpbody cd-inl' }, q.parts.map(p => h('div', {}, h('b', {}, `(${p.l})`), rich(gaps(p.q)), h('span', {}, ' ', p.a, ' '), h('em')))), h('span', { class: 'pcmk' }, `[${mk}]`)));
     else q.parts.forEach(p => qb.append(h('div', { class: 'pcpart' }, p.l ? h('span', { class: 'pcpl' }, `(${p.l})`) : null, h('div', { class: 'pcpbody' }, ...eouPart(p)), h('span', { class: 'pcmk' }, `[${p.m}]`))));
     qb.append(h('p', { class: 'pctotal' }, `[Total: ${mk}]`));
     return h('section', { class: 'pcq' + (q.hard ? ' hard' : ''), 'data-q': q.n, 'data-marks': mk }, h('span', { class: 'pcqn' }, String(q.n), q.hard ? h('small', { class: 'cd-star', title: 'Thinking question' }, '★') : null), qb);

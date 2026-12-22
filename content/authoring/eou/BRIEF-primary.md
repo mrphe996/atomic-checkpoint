@@ -21,3 +21,6 @@
   `EOU_UNITS=<comma list> BASE=http://localhost:<port>/ python3 tests/e2e_eou.py` (start `python3 -m http.server <free port>`
   in web/ yourself and stop it afterwards). Read each paper once as a learner. Do not edit other files; no git.
 - Final reply: one line per unit (questions/marks) and anything you were unsure about. Keep it short.
+- Symbols and spacing (22 Dec): a tally group of five is the single character 𝍸 and half a pictogram symbol is ◐ (both are in
+  the app's symbols font; ● and ◐ print the same size). Lists may be set apart with several spaces: the paper keeps the gaps.
+  Side-by-side parts need prompt + answer label of 30 characters or fewer; longer ones stack by themselves.

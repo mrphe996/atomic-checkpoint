@@ -2,7 +2,9 @@
 :root{--blue:#0149AF;--blue7:#013A8C;--blue5:#2F6FD6;--blue3:#A9C6F2;--blue1:#DCE8FA;--blue05:#F3F7FD;--navy:#0B2545;--gold:#F3BF69;--goldd:#C48A2C;--goldt:#935A00;--ink:#1C2A3A;--muted:#556377;--line:#D3E0F4;--line2:#E6EEF8;--ok:#1E8E4E;--okt:#1E7A45;--okbg:#E5F6EC;--bad:#C93A3A;--badt:#B42318;--badbg:#FDECEC;--warnbg:#FFF6E0;--cream:#FFF4D6}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:Figtree,system-ui,Segoe UI,Arial,sans-serif;background:#F7FAFE;color:var(--ink);font-size:16px;line-height:1.6}
+/* tally mark and half pictogram symbol: few device fonts have them, so they come from the symbols font (loaded only where used) */
+@font-face{font-family:CamdayPicto;src:url(vendor/lexend/camday-symbols-400.woff2) format('woff2');unicode-range:U+25CF,U+25D0,U+1D378}
+body{font-family:CamdayPicto,Figtree,system-ui,Segoe UI,Arial,sans-serif;background:#F7FAFE;color:var(--ink);font-size:16px;line-height:1.6}
 h1,h2,h3,.lex{font-family:Outfit,Figtree,sans-serif}
 a{color:var(--blue)}a:hover{color:#013C90}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -3271,24 +3273,24 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcprint .pcsheet{border:0;box-shadow:none;padding:0;border-radius:0;overflow:visible}
 .pcprint .pccover{display:none}
 .pcprint .pcq{border-bottom:0;padding:18px 0 6px;grid-template-columns:34px 1fr}
-.pcprint .pcqn{background:none;color:#000;border-radius:0;width:auto;height:auto;font:700 17px Arial,sans-serif;justify-content:flex-start}
+.pcprint .pcqn{background:none;color:#000;border-radius:0;width:auto;height:auto;font:700 17px CamdayPicto,Arial,sans-serif;justify-content:flex-start}
 .pcprint .pcpart{padding:8px 0;margin:0;border-radius:0;background:none!important;box-shadow:none!important}
-.pcprint .pcpl{background:none;width:auto;height:auto;font:400 15px Arial,sans-serif;justify-content:flex-start}
-.pcprint .pcprompt{font:400 15px/1.5 Arial,sans-serif}
-.pcprint .pcmk{background:none;border:0;padding:0;font:700 15px Arial,sans-serif;color:#000}
-.pcprint .pclead p,.pcprint .pclead{font:15px/1.5 Arial,sans-serif;color:#000}
+.pcprint .pcpl{background:none;width:auto;height:auto;font:400 15px CamdayPicto,Arial,sans-serif;justify-content:flex-start}
+.pcprint .pcprompt{font:400 15px/1.5 CamdayPicto,Arial,sans-serif}
+.pcprint .pcmk{background:none;border:0;padding:0;font:700 15px CamdayPicto,Arial,sans-serif;color:#000}
+.pcprint .pclead p,.pcprint .pclead{font:15px/1.5 CamdayPicto,Arial,sans-serif;color:#000}
 .pcprint .pctable{border:1px solid #000;border-radius:0}.pcprint .pctable th{background:#fff;font-weight:700}.pcprint .pctable th,.pcprint .pctable td{border-right:1px solid #000;border-bottom:1px solid #000}
 .pcprint .pcfig img{border:0;padding:0}
 .pclines i{display:block;border-bottom:1.5px dotted #000;height:34px}
 .pcclozep{line-height:2.4}.pcgap{display:inline-block;min-width:150px;border-bottom:1.5px dotted #000;margin:0 4px}
 .pctotal{text-align:right;font-weight:700;margin:4px 0 0}
 .pcfront{border-bottom:2px solid #000;padding:0 0 18px;margin:0 0 10px}
-.pcfbrand{font:700 13px Arial,sans-serif;letter-spacing:.04em;margin:0}.pcfront h1{font:700 30px Arial,sans-serif;margin:4px 0 0}
-.pcfsub{font:700 18px Arial,sans-serif;margin:2px 0}.pcftime{margin:0 0 14px}
+.pcfbrand{font:700 13px CamdayPicto,Arial,sans-serif;letter-spacing:.04em;margin:0}.pcfront h1{font:700 30px CamdayPicto,Arial,sans-serif;margin:4px 0 0}
+.pcfsub{font:700 18px CamdayPicto,Arial,sans-serif;margin:2px 0}.pcftime{margin:0 0 14px}
 .pcfname{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px;margin:10px 0 16px}.pcfname p{display:flex;align-items:flex-end;gap:8px;margin:0}.pcfname i{flex:1;border-bottom:1px solid #000;height:22px}
 .pcfbox{border:1px solid #000;padding:10px 16px}.pcfbox ul{margin:4px 0 10px;padding-left:20px}
 .pcfcopy{font-size:12px;color:#444;margin:10px 0 0}
-.pcmstab{width:100%;border-collapse:collapse;font:14px/1.4 Arial,sans-serif}.pcmstab th,.pcmstab td{border:1px solid #000;padding:6px 8px;vertical-align:top;text-align:left}.pcmstab th{background:#F4F4F4}
+.pcmstab{width:100%;border-collapse:collapse;font:14px/1.4 CamdayPicto,Arial,sans-serif}.pcmstab th,.pcmstab td{border:1px solid #000;padding:6px 8px;vertical-align:top;text-align:left}.pcmstab th{background:#F4F4F4}
 .pcmstab td:nth-child(1),.pcmstab td:nth-child(3){white-space:nowrap;font-weight:700;text-align:center}
 @media print{
   body.pc-print .top,body.pc-print footer,body.pc-print .pcprintbar,body.pc-print .crumb2,body.pc-print .demobar,body.pc-print .stagebar{display:none!important}
@@ -3306,11 +3308,11 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcprint{position:relative}
 .pcfhead{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #000;padding:0 0 10px;margin:0 0 14px}
 .pcflogo{flex:none;line-height:0}.pcflogo img{display:block;height:38px;width:auto}
-.pcfhr{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.pcfhr b{font:700 13px Arial,sans-serif;letter-spacing:.08em}.pcfhr span{font:700 12px "Courier New",monospace;letter-spacing:.06em;color:#0149AF}
+.pcfhr{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.pcfhr b{font:700 13px CamdayPicto,Arial,sans-serif;letter-spacing:.08em}.pcfhr span{font:700 12px "Courier New",monospace;letter-spacing:.06em;color:#0149AF}
 .pcfverify{display:flex;gap:14px;align-items:center;border:1px dashed #6E86B8;border-radius:6px;padding:10px 14px;margin:14px 0 6px;color:#3E4558}
 .pcfverify .pseal{width:80px;height:80px;display:block}.pcfverify div{display:flex;flex-direction:column;gap:2px}.pcfverify small{font-size:11px}
 .pcfverify b{font:800 18px "Courier New",monospace;letter-spacing:.1em;color:#0E1B3D}
-.pcfoot{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;border-top:1.5px solid #000;margin-top:24px;padding-top:8px;font:11px/1.45 Arial,sans-serif;color:#333}
+.pcfoot{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;border-top:1.5px solid #000;margin-top:24px;padding-top:8px;font:11px/1.45 CamdayPicto,Arial,sans-serif;color:#333}
 .pcfoot>div{display:flex;flex-direction:column}.pcfoot b{font-size:11px;color:#000}.pcficon{width:18px;height:18px;display:block;margin-top:1px}
 @media print{
   body.pc-print{page:pcpaper}

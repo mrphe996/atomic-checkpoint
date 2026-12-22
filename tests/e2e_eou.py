@@ -1,6 +1,6 @@
 """End of Unit Test (paper only, owner 21 Dec): every paper in web/content/eou (or EOU_UNITS=stage17-unit01,...). The sidebar lists it under the Unit Test; #eou prints the
 school-style paper (sections A, B…, parts with answer lines and marks), #eouk the separate answer key. Run: cd web && python3 -m http.server 8765"""
-import os, json
+import os, json, re
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
@@ -23,6 +23,11 @@ with sync_playwright() as p:
         ok(pg.locator('.pcprint .pcq').count() == nq and pg.locator('.pcprint .cd-lvl').count() == len(P['sections']), f'E2 {u}: {nq} questions in {len(P["sections"])} sections')
         ok('END OF UNIT TEST' in txt and 'END OF TEST' in txt and not any(k.get('a', '#') in txt for d in K.values() for k in d.values() if len(k.get('a', '')) > 6), f'E3 {u} front page says END OF UNIT TEST; no answers printed on the paper')
         ok(pg.locator('.pcprint .cd-fig[data-missing]').count() == 0, f'E4 {u} every figure is drawn')
+        wide = pg.evaluate("[...document.querySelectorAll('.pcprint .cd-inl')].filter(d => d.scrollWidth > d.clientWidth + 1 || [...d.children].some(c => c.getBoundingClientRect().right > d.getBoundingClientRect().right + 1)).length")
+        small = pg.evaluate("(()=>{ const z = document.querySelector('.pcprint').getBoundingClientRect().width / document.querySelector('.pcprint').offsetWidth || 1; return [...document.querySelectorAll('.pcprint .cd-fig svg text')].filter(t => t.textContent.trim() && t.getScreenCTM() && parseFloat(getComputedStyle(t).fontSize) * Math.hypot(t.getScreenCTM().a, t.getScreenCTM().b) / z < 11.9).length; })()")
+        spaced = sum(1 for s in P['sections'] for q in s['qs'] for t in [q.get('q', '')] + [x.get('q', '') for x in q['parts']] if re.search(r'\S {2,}\S', t or ''))
+        if spaced: ok(pg.inner_html('.pcprint').count('\u2003') >= spaced, f'E8 {u} the {spaced} lists set apart with spaces keep their gaps')
+        ok(wide == 0 and small == 0, f'E7 {u} side-by-side parts fit their half line ({wide} too wide) and picture labels are 9 pt or more ({small} smaller)')
         if u == units[0]: os.makedirs('/tmp/align-shots', exist_ok=True); pg.emulate_media(media='print'); pg.evaluate("document.body.classList.add('pc-print')"); pg.pdf(path=f'/tmp/align-shots/eou-{u}.pdf', format='A4', print_background=True); pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
         pg.click('#eouSwap'); pg.wait_for_selector('.pcms', timeout=15000); pg.wait_for_timeout(400)
         ok(pg.locator('.pcms tbody tr').count() == parts and 'ANSWER KEY' in pg.inner_text('.pcprint'), f'E5 {u} the answer key has a row for each of the {parts} parts')
