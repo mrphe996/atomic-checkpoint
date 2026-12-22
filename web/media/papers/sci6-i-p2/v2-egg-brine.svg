@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" viewBox="0 0 720 312" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="312" fill="#fff"/>
+<rect x="57.0" y="90.0" width="146.0" height="158.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="57.0" y1="90.0" x2="203.0" y2="90.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 47.0 42 L 55.0 50 L 55.0 240 Q 55.0 250 65.0 250 L 195.0 250 Q 205.0 250 205.0 240 L 205.0 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="130.0" cy="224.0" rx="31.0" ry="23.0" fill="#F6E3C5" stroke="#222222" stroke-width="2"/>
+<text x="130.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">100 g of salt</text>
+<text x="130.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in 1 litre of water</text>
+<rect x="287.0" y="90.0" width="146.0" height="158.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="287.0" y1="90.0" x2="433.0" y2="90.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 277.0 42 L 285.0 50 L 285.0 240 Q 285.0 250 295.0 250 L 425.0 250 Q 435.0 250 435.0 240 L 435.0 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="360.0" cy="110.0" rx="31.0" ry="23.0" fill="#F6E3C5" stroke="#222222" stroke-width="2"/>
+<text x="360.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">150 g of salt</text>
+<text x="360.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in 1 litre of water</text>
+<rect x="517.0" y="90.0" width="146.0" height="158.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="517.0" y1="90.0" x2="663.0" y2="90.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 507.0 42 L 515.0 50 L 515.0 240 Q 515.0 250 525.0 250 L 655.0 250 Q 665.0 250 665.0 240 L 665.0 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="590.0" cy="103.0" rx="31.0" ry="23.0" fill="#F6E3C5" stroke="#222222" stroke-width="2"/>
+<text x="590.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">200 g of salt</text>
+<text x="590.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in 1 litre of water</text>
+</svg>

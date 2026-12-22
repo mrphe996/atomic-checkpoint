@@ -1608,6 +1608,30 @@
   "questions": 14
  },
  {
+  "id": "mat6-h-p1",
+  "subject": "Mathematics",
+  "set": "H",
+  "level": "hard",
+  "stage": 6,
+  "number": 1,
+  "title": "Mathematics · Stage 6 · Set H · Paper 1",
+  "minutes": 45,
+  "max": 40,
+  "questions": 14
+ },
+ {
+  "id": "mat6-h-p2",
+  "subject": "Mathematics",
+  "set": "H",
+  "level": "hard",
+  "stage": 6,
+  "number": 2,
+  "title": "Mathematics · Stage 6 · Set H · Paper 2",
+  "minutes": 45,
+  "max": 40,
+  "questions": 14
+ },
+ {
   "id": "mat6-i-p1",
   "subject": "Mathematics",
   "set": "I",
@@ -1632,52 +1656,28 @@
   "questions": 14
  },
  {
-  "id": "mat6-h-p1",
-  "subject": "Maths",
-  "set": "H",
-  "level": "hard",
-  "stage": 6,
-  "number": 1,
-  "title": "Maths · Stage 6 · Set H · Paper 1",
-  "minutes": 45,
-  "max": 40,
-  "questions": 32
- },
- {
-  "id": "mat6-h-p2",
-  "subject": "Maths",
-  "set": "H",
-  "level": "hard",
-  "stage": 6,
-  "number": 2,
-  "title": "Maths · Stage 6 · Set H · Paper 2",
-  "minutes": 45,
-  "max": 40,
-  "questions": 29
- },
- {
   "id": "mat6-j-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "J",
   "level": "hard",
   "stage": 6,
   "number": 1,
-  "title": "Maths · Stage 6 · Set J · Paper 1",
+  "title": "Mathematics · Stage 6 · Set J · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 32
+  "questions": 14
  },
  {
   "id": "mat6-j-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "J",
   "level": "hard",
   "stage": 6,
   "number": 2,
-  "title": "Maths · Stage 6 · Set J · Paper 2",
+  "title": "Mathematics · Stage 6 · Set J · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 29
+  "questions": 14
  },
  {
   "id": "sci6-a-p1",
@@ -1857,7 +1857,7 @@
   "title": "Science · Stage 6 · Set H · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 9
+  "questions": 10
  },
  {
   "id": "sci6-h-p2",
@@ -1869,7 +1869,7 @@
   "title": "Science · Stage 6 · Set H · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 9
+  "questions": 10
  },
  {
   "id": "sci6-i-p1",
@@ -1881,7 +1881,7 @@
   "title": "Science · Stage 6 · Set I · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 9
+  "questions": 10
  },
  {
   "id": "sci6-i-p2",
@@ -1893,7 +1893,7 @@
   "title": "Science · Stage 6 · Set I · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 9
+  "questions": 10
  },
  {
   "id": "sci6-j-p1",

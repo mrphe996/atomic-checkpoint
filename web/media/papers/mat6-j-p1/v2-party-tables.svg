@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="400" viewBox="0 0 740 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="400" fill="#fff"/>
+<text x="24.0" y="34.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">Layout 1: end to end</text>
+<rect x="110.0" y="96.0" width="64.0" height="30.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="126.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="126.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="158.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="158.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="97.0" cy="111.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="187.0" cy="111.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<text x="142.0" y="176.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1 table</text>
+<rect x="270.0" y="96.0" width="64.0" height="30.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="286.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="286.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="318.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="318.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<rect x="334.0" y="96.0" width="64.0" height="30.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="350.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="350.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="382.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="382.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="257.0" cy="111.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="411.0" cy="111.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<text x="334.0" y="176.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">2 tables</text>
+<rect x="480.0" y="96.0" width="64.0" height="30.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="496.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="496.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="528.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="528.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<rect x="544.0" y="96.0" width="64.0" height="30.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="560.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="560.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="592.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="592.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<rect x="608.0" y="96.0" width="64.0" height="30.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="624.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="624.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="656.0" cy="83.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="656.0" cy="139.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="467.0" cy="111.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="685.0" cy="111.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<text x="576.0" y="176.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">3 tables</text>
+<line x1="24.0" y1="190.0" x2="716.0" y2="190.0" stroke="#E6E6E6" stroke-width="1.5"/>
+<text x="24.0" y="226.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">Layout 2: side by side</text>
+<rect x="127.0" y="266.0" width="30.0" height="64.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="142.0" cy="253.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="142.0" cy="343.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="114.0" cy="282.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="170.0" cy="282.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="114.0" cy="314.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="170.0" cy="314.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<text x="142.0" y="380.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1 table</text>
+<rect x="304.0" y="266.0" width="30.0" height="64.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="319.0" cy="253.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="319.0" cy="343.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<rect x="334.0" y="266.0" width="30.0" height="64.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="349.0" cy="253.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="349.0" cy="343.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="291.0" cy="282.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="377.0" cy="282.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="291.0" cy="314.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="377.0" cy="314.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<text x="334.0" y="380.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">2 tables</text>
+<rect x="531.0" y="266.0" width="30.0" height="64.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="546.0" cy="253.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="546.0" cy="343.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<rect x="561.0" y="266.0" width="30.0" height="64.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="576.0" cy="253.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="576.0" cy="343.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<rect x="591.0" y="266.0" width="30.0" height="64.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="606.0" cy="253.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="606.0" cy="343.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="518.0" cy="282.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="634.0" cy="282.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="518.0" cy="314.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="634.0" cy="314.0" r="7.0" fill="#F6C89F" stroke="#F08A4B" stroke-width="1.8"/>
+<text x="576.0" y="380.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">3 tables</text>
+</svg>

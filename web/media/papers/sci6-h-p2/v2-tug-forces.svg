@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="300" fill="#fff"/>
+<line x1="250.0" y1="150.0" x2="510.0" y2="150.0" stroke="#8A6A3A" stroke-width="6"/>
+<line x1="380.0" y1="106.0" x2="380.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<path d="M 380.0 106.0 L 410.0 116.0 L 380.0 126.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="380.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">rope</text>
+<line x1="250.0" y1="150.0" x2="236.0" y2="98.0" stroke="#8A6A3A" stroke-width="3"/>
+<line x1="236.0" y1="98.0" x2="105.8" y2="98.0" stroke="#DD0035" stroke-width="3.5"/><path d="M 117.5 92.3 L 105.8 98.0 L 117.5 103.7 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="170.9" y="88.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">310 N</text>
+<line x1="250.0" y1="150.0" x2="236.0" y2="150.0" stroke="#8A6A3A" stroke-width="3"/>
+<line x1="236.0" y1="150.0" x2="122.6" y2="150.0" stroke="#DD0035" stroke-width="3.5"/><path d="M 134.3 144.3 L 122.6 150.0 L 134.3 155.7 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="179.3" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">270 N</text>
+<line x1="250.0" y1="150.0" x2="236.0" y2="202.0" stroke="#8A6A3A" stroke-width="3"/>
+<line x1="236.0" y1="202.0" x2="135.2" y2="202.0" stroke="#DD0035" stroke-width="3.5"/><path d="M 146.9 196.3 L 135.2 202.0 L 146.9 207.7 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="185.6" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">240 N</text>
+<line x1="510.0" y1="150.0" x2="524.0" y2="122.0" stroke="#8A6A3A" stroke-width="3"/>
+<line x1="524.0" y1="122.0" x2="713.0" y2="122.0" stroke="#0149AF" stroke-width="3.5"/><path d="M 701.3 127.7 L 713.0 122.0 L 701.3 116.3 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="618.5" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">450 N</text>
+<line x1="510.0" y1="150.0" x2="524.0" y2="178.0" stroke="#8A6A3A" stroke-width="3"/>
+<line x1="524.0" y1="178.0" x2="645.8" y2="178.0" stroke="#0149AF" stroke-width="3.5"/><path d="M 634.1 183.7 L 645.8 178.0 L 634.1 172.3 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="584.9" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">290 N</text>
+<text x="170.0" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">Red team</text>
+<text x="600.0" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">Blue team</text>
+</svg>
