@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="290" viewBox="0 0 600 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="290" fill="#fff"/>
+<text x="300.0" y="20.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">greenhouse seen from above</text>
+<rect x="30.0" y="35.0" width="540.0" height="245.0" rx="0" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<circle cx="80.0" cy="160.0" r="20.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="80.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">lamp</text>
+<rect x="270.0" y="115.0" width="18.0" height="90.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<text x="279.0" y="225.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">wall</text>
+<circle cx="470.0" cy="160.0" r="18.0" fill="#F3F7EF" stroke="#287C34" stroke-width="1.5"/>
+<text x="470.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">K</text>
+<circle cx="420.0" cy="60.0" r="18.0" fill="#F3F7EF" stroke="#287C34" stroke-width="1.5"/>
+<text x="420.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">M</text>
+<circle cx="420.0" cy="260.0" r="18.0" fill="#F3F7EF" stroke="#287C34" stroke-width="1.5"/>
+<text x="420.0" y="266.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">N</text>
+</svg>

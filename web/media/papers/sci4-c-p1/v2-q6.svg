@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="250" viewBox="0 0 600 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="250" fill="#fff"/>
+<circle cx="40.0" cy="40.0" r="22.0" fill="#FCE9A8" stroke="#222222" stroke-width="1.5"/>
+<line x1="0.0" y1="210.0" x2="600.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<path d="M 90 140 L 160 140 L 148 210 L 102 210 Z" fill="#C97B52" stroke="#222222" stroke-width="2"/>
+<text x="125.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">flower pot</text>
+<rect x="215.0" y="90.0" width="45.0" height="120.0" rx="6" fill="#F2F8FF" stroke="#0149AF" stroke-width="2"/>
+<text x="238.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">glass vase</text>
+<path d="M 320 130 L 400 130 L 390 210 L 330 210 Z" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<path d="M 322 130 Q 360 85 398 130" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="360.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">metal bucket</text>
+<rect x="455.0" y="100.0" width="110.0" height="110.0" rx="2" fill="#F7FBFF" stroke="#0149AF" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="510.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">clear sheet</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="280" fill="#fff"/>
+<rect x="40.0" y="20.0" width="520.0" height="230.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="60.0" y="140.0" width="110.0" height="60.0" rx="0" fill="#C9D3E3" stroke="#222222" stroke-width="2"/>
+<rect x="60.0" y="70.0" width="110.0" height="18.0" rx="0" fill="#B78A62" stroke="#222222" stroke-width="2"/>
+<rect x="70.0" y="45.0" width="25.0" height="25.0" rx="0" fill="#8FA4C8" stroke="#222222" stroke-width="2"/>
+<rect x="100.0" y="40.0" width="25.0" height="30.0" rx="0" fill="#8FA4C8" stroke="#222222" stroke-width="2"/>
+<text x="115.0" y="115.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">heavy boxes</text>
+<text x="115.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">K</text>
+<rect x="245.0" y="140.0" width="110.0" height="60.0" rx="0" fill="#C9D3E3" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">L</text>
+<rect x="430.0" y="140.0" width="110.0" height="60.0" rx="0" fill="#C9D3E3" stroke="#222222" stroke-width="2"/>
+<rect x="440.0" y="55.0" width="90.0" height="65.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<line x1="485.0" y1="55.0" x2="485.0" y2="120.0" stroke="#222222" stroke-width="1.5"/>
+<text x="485.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">window</text>
+<text x="485.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">M</text>
+<text x="300.0" y="272.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">K, L and M are places for the bed</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="240" fill="#fff"/>
+<path d="M 130 70 L 330 70 Q 390 70 390 130 L 390 210 L 350 210 L 350 130 Q 350 110 330 110 L 130 110 Z" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<ellipse cx="110.0" cy="90.0" rx="22.0" ry="14.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="116.0" cy="90.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 82 78 Q 110 58 134 78" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="100.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">eye</text>
+<rect x="353.0" y="214.0" width="34.0" height="10.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="370.0" cy="196.0" rx="11.0" ry="15.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="460.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">lamp</text>
+<text x="250.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">bent tube</text>
+</svg>

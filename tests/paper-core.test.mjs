@@ -251,8 +251,8 @@ t('eoy: best paper and best complete set, Standard vs Advanced, one paper is not
 });
 t('n.?t in a pattern is the end of a negative verb, not of plant or magnet', () => {
   const ex = { type: 'explain', pts: 1, rubric: [{ pt: 'it does not grow', kw: ['(not|n.?t) (grow|stick)'] }] }, sh = { type: 'short', accept: ['/(?<!not |n.t )melts/i'] };
-  for (const a of ['It does not grow', 'it doesnt grow', "it dosn't stick", 'they can’t grow']) assert.ok(G.grade(ex, a).ok, a);
-  for (const a of ['the plant grows', 'the magnet sticks', 'I want growth']) assert.ok(!G.grade(ex, a).ok, a);
+  for (const a of ['It does not grow', 'it doesnt grow', "it dosn't stick", 'they can’t grow']) assert.ok(G.grade(ex, a).hits[0], a);
+  for (const a of ['the plant grows', 'the magnet sticks', 'I want growth']) assert.ok(!G.grade(ex, a).hits[0], a);
   assert.ok(G.grade(sh, 'the magnet melts').ok && !G.grade(sh, 'it isnt melts').ok);
 });
 console.log(`${n} passed`);

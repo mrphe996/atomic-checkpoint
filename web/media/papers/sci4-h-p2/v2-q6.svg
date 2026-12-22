@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="240" fill="#fff"/>
+<line x1="295.0" y1="27.0" x2="295.0" y2="63.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="305.0" y1="36.0" x2="305.0" y2="54.0" stroke="#222222" stroke-width="5"/>
+<circle cx="470.0" cy="45.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="459.0" y1="34.0" x2="481.0" y2="56.0" stroke="#222222" stroke-width="2"/>
+<line x1="459.0" y1="56.0" x2="481.0" y2="34.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="45.0" x2="286.0" y2="45.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="314.0" y1="45.0" x2="454.0" y2="45.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="486.0" y1="45.0" x2="520.0" y2="45.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="100.0" y1="45.0" x2="100.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="520.0" y1="45.0" x2="520.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="100.0" y1="170.0" x2="210.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="390.0" y1="170.0" x2="520.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="196.0" y="160.0" width="30.0" height="20.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<rect x="374.0" y="160.0" width="30.0" height="20.0" rx="0" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<rect x="215.0" y="164.0" width="170.0" height="12.0" rx="0" fill="#D5DBE3" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">strip of kitchen foil</text>
+<text x="300.0" y="85.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cell</text>
+<text x="470.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">lamp</text>
+</svg>

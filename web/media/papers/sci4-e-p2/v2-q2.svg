@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="210" viewBox="0 0 600 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="210" fill="#fff"/>
+<line x1="20.0" y1="180.0" x2="580.0" y2="180.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="30.0" y="130.0" width="80.0" height="34.0" rx="0" fill="#C9D3E3" stroke="#222222" stroke-width="2"/>
+<text x="70.0" y="118.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">torch</text>
+<path d="M250 180 L250 140 L265 140 L268 115 L290 120 L292 132 L280 134 L282 180 L274 180 L272 158 L260 158 L258 180 Z" fill="#A9774D" stroke="#222222" stroke-width="2"/>
+<text x="268.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">toy horse</text>
+<rect x="540.0" y="20.0" width="22.0" height="160.0" rx="0" fill="#E3E8F1" stroke="#222222" stroke-width="2"/>
+<text x="505.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">wall</text>
+<line x1="130.0" y1="198.0" x2="245.0" y2="198.0" stroke="#222222" stroke-width="2"/><path d="M 236.9 201.9 L 245.0 198.0 L 236.9 194.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="245.0" y1="198.0" x2="130.0" y2="198.0" stroke="#222222" stroke-width="2"/><path d="M 138.1 194.1 L 130.0 198.0 L 138.1 201.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="188.0" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">distance</text>
+</svg>

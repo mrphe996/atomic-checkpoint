@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="320" fill="#fff"/>
+<line x1="130.0" y1="50.0" x2="270.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<line x1="270.0" y1="32.0" x2="270.0" y2="68.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="280.0" y1="41.0" x2="280.0" y2="59.0" stroke="#222222" stroke-width="5"/>
+<line x1="280.0" y1="50.0" x2="450.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<line x1="130.0" y1="50.0" x2="130.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="450.0" y1="50.0" x2="450.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<circle cx="450.0" cy="130.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="439.0" y1="119.0" x2="461.0" y2="141.0" stroke="#222222" stroke-width="2"/>
+<line x1="439.0" y1="141.0" x2="461.0" y2="119.0" stroke="#222222" stroke-width="2"/>
+<line x1="130.0" y1="250.0" x2="225.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="225.0" y1="250.0" x2="225.0" y2="196.0" stroke="#222222" stroke-width="2"/>
+<line x1="355.0" y1="196.0" x2="355.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="355.0" y1="250.0" x2="450.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<rect x="195.0" y="166.0" width="190.0" height="18.0" rx="8" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+<path d="M 216.0 156.0 L 234.0 156.0 L 225.0 170.0 Z" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 216.0 196.0 L 234.0 196.0 L 225.0 180.0 Z" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 346.0 156.0 L 364.0 156.0 L 355.0 170.0 Z" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 346.0 196.0 L 364.0 196.0 L 355.0 180.0 Z" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="275.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">cell</text>
+<text x="485.0" y="135.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">lamp</text>
+<text x="290.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">wire with a plastic cover</text>
+<text x="290.0" y="295.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">clips</text>
+<line x1="268.0" y1="285.0" x2="232.0" y2="215.0" stroke="#222222" stroke-width="2"/><path d="M 239.2 220.4 L 232.0 215.0 L 232.2 224.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="312.0" y1="285.0" x2="348.0" y2="215.0" stroke="#222222" stroke-width="2"/><path d="M 347.8 224.0 L 348.0 215.0 L 340.8 220.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>
