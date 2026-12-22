@@ -1883,7 +1883,8 @@
   // the worksheet's questions: Science and Maths 7–9 = the lesson's Practice list in level order (all, or one level); other courses keep their set
   function wsQs(s, lvl) {
     if (PracticeLevels.applies(Core.STAGE)) return PracticeLevels.practiceList(s).filter(x => !lvl || x.lvl === lvl);
-    return (s.vocab ? s.prac.filter(q => q.type !== 'say' && !q.audio).filter((q, i) => i < 14 || (Core.STAGE >= 3 && Core.STAGE <= 6 && q.ws)) : s.req.concat(s.prac.slice(0, 6), s.prac.slice(6).filter(q => q.ws).slice(0, 20))).map(q => ({ q }));
+    const paper = q => !['say', 'repeat', 'speak'].includes(q.type) && !q.audio && !q.listen, own = s.vocab ? s.prac.filter(paper) : [];   // no recording on paper; a short Practice list (ESL 6–9) starts with the Core questions
+    return (s.vocab ? (own.length < 8 ? s.req.filter(paper).concat(own) : own).filter((q, i) => i < 14 || (Core.STAGE >= 3 && Core.STAGE <= 6 && q.ws)) : s.req.concat(s.prac.slice(0, 6), s.prac.slice(6).filter(q => q.ws).slice(0, 20))).map(q => ({ q }));
   }
   function printQ(q, n) {
     const mk = qMarks(q), box = el('div', { class: 'pq', 'data-id': q.id }, el('p', {}, el('b', {}, n + '. '), q.prompt.replace(/^\* Advanced\.\s*/, '* ').replace(/ Choose a label, then tap.*$/, '').replace(/\(tap the grid;.*?\)/, ''), ' ', el('i', { class: 'pts' }, `[${q.obj}]`), el('b', { class: 'pmk' }, `[${mk} mark${mk > 1 ? 's' : ''}]`)));

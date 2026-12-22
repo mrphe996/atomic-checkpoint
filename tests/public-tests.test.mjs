@@ -32,3 +32,16 @@ test('ESL: no minus sign before ing, er or ed', () => {
   for (const f of fs.readdirSync(DIR).filter(f => /^stage2\d-unit\d+\.json$/.test(f))) { const u = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')); walk([u.sections, u.tests], f); }
   assert.deepEqual(bad, []);
 });
+
+// one keyword chose the pictures: "Match the words" brought a football (441 questions), an island a volcano (ESL-PIC-01)
+test('ESL Stages 3-9: a drawing shows a thing that the question or its text names; a writing task does not repeat its number and marks', () => {
+  const T = JSON.parse(fs.readFileSync(new URL('../content/authoring/esl_pics.json', import.meta.url), 'utf8')), by = {}, bad = []; let n = 0; for (const [w, d] of Object.entries(T.words)) (by[d] ||= []).push(w);
+  for (const w of ['match', 'picture', 'paper', 'game', 'word', 'letter']) assert.ok(!T.words[w], w + ' is a word of instructions');
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage2[3-9]-unit\d+\.json$/.test(f))) { const [, st, un] = f.match(/^stage(\d+)-unit(\d+)/), u = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8'));
+    for (const q of [...u.sections.flatMap(s => ['req', 'prac', 'adv', 'more'].flatMap(k => s[k] || [])), ...u.tests.A, ...u.tests.B]) {
+      if (/^(Q\d+ )?\(\d+ marks?\)/.test(q.prompt)) bad.push(q.id + ' number and marks in the task');
+      if (!q.fig) continue; if (q.fig.kind === 'sciCards') bad.push(q.id + ' old keyword picture'); if (q.fig.src !== 'sf') continue; n++;
+      const d = q.fig.art[0][0].slice(1), text = ' ' + `${q.ctx || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g).join(' ') + ' ', key = `${st}.${+un}|${(q.ctx || '').split('\n')[0].slice(0, 75)}`;
+      if (T.texts[key] !== d && !(by[d] || []).some(w => text.includes(` ${w} `))) bad.push(`${q.id} ${d}`); } }
+  assert.ok(n > 5000, 'drawings found: ' + n); assert.deepEqual(bad, []);
+});

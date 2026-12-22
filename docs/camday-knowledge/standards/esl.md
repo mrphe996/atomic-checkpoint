@@ -16,6 +16,10 @@ Model unit: Stage 6 Unit 1 (web/content/stage26-unit01.json). Copy its method, n
 - Stages 3–5: Practice 8 + 16 + 4–6 questions a lesson; pictures from the library; writing of 1–4 sentences with a reader and a reason.
 - Stages 6–9: listening for gist, detail and attitude; "Read to write" (first question about the whole text, three or four questions of evidence, language in the text, a short text of one's own); Use of English in the form of the school's tests; writing for a reader.
 
+## Pictures (Stages 3–9)
+- One CamDay drawing of a thing that the question or its text names. Never the answer, an option, or a word of the instruction; none for a question about a colour, a number, a look or the meaning of a word. No drawing is better than a loose one.
+- `python3 tools/esl_pics.py [course …]` gives every question its drawing (table `content/authoring/esl_pics.json`: words, and the drawing of a text chosen by hand). Run it after new questions, then `python3 tools/build_qfigs.py <course>`. The owner wants a picture on at least 35% of the ESL questions (now 37–68%).
+
 ## Unit Test (papers A and B)
 - Same skills and level in A and B, another situation, reader and text type. No question of Practice, not even with another instruction (check: `content/private/align/esl/copies.py`, by the sentence and the options, not by the instruction).
 - The form of the school's papers: vocabulary (first letter and the number of letters, a word from the context), grammar (verb in brackets, one word is wrong, say it in another way, words in order), listening, reading with evidence, writing.

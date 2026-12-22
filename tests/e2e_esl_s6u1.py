@@ -92,6 +92,10 @@ with sync_playwright() as p:
         ok('Present perfect' in sk and 'After help' in sk and 'Needs practice' in sk, f'S1 {name}: results show practice by skill (on my own / after help / needs practice)')
         pg.click('#skills button[data-skill="Present perfect"]'); pg.wait_for_timeout(1500)
         ok(pg.evaluate("location.hash") == '#ex-1-1' and 'has' in pg.inner_text('.qcard'), f'S2 {name}: Practice again opens lesson 1.1 at a present perfect question')
+        # --- the worksheet can be done on paper: no recording needed, and enough to do (the Practice list of 1.2 is mostly listening)
+        reload(pg); pg.evaluate("location.hash='ws-1-2'"); pg.wait_for_timeout(1800)
+        ws = pg.evaluate("[...document.querySelectorAll('.pq')].map(x => x.dataset.id)"); aud = pg.evaluate("ids => ids.filter(i => Core.sec('1.2').req.concat(Core.sec('1.2').prac).find(q => q.id === i).listen)", ws)
+        ok(len(set(ws)) >= 8 and not aud, f'WS1 {name}: the worksheet of 1.2 has {len(set(ws))} questions, none needs a recording {aud}')
         # --- the four-section Unit Test
         reload(pg); pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1500); pg.click('#simAll'); pg.wait_for_timeout(800)
         pg.evaluate("location.hash='test'"); pg.wait_for_timeout(1500)

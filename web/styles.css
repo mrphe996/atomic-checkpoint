@@ -3041,7 +3041,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 /* phones: the practice room header in two short rows (title; tools) and the three levels side by side, so the question shows sooner */
 @media (max-width:640px){
   .fhead{gap:8px;padding:10px 0 6px}
-  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 0;min-width:0;height:40px;padding:0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
+  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 0;min-width:0;height:40px;padding:0 4px;gap:3px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
   .fhead #reportQ{flex:0 0 44px}
   .fhead .flong{display:none}
   .flevels{flex-wrap:nowrap;gap:6px}
@@ -3066,7 +3066,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   #setWeekly{width:22px;height:22px}
   .sphear{padding:10px 0;margin:-6px 0}
 }
-@media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
+@media (max-width:360px){.fhead{gap:5px}.fhead .fwbtn,.fhead .fexit{font-size:12.5px;padding:0 2px;gap:1px}.fhead #reportQ{flex-basis:34px}}
 .fcopy .fco{display:block;font-size:13px;color:var(--muted)}.fcopy .fco b{color:var(--ink)}
 /* class tests: the tag on a test row, and the question picker */
 .cttag{display:inline-block;font-size:12px;font-weight:700;background:#E3F5FA;color:#222222;border:1px solid #CACACA;border-radius:999px;padding:1px 9px;vertical-align:2px}

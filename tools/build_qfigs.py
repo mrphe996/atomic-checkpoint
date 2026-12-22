@@ -19,7 +19,7 @@ def words(f, out):
             if k not in ("kind", "pts", "fill", "c", "w", "src"): words(v, out)
     elif isinstance(f, list):
         for v in f: words(v, out)
-    elif isinstance(f, str) and f.strip() and not re.fullmatch(r"[\d.\-]+|#[0-9A-Fa-f]{3,8}", f): out.append(f.strip())
+    elif isinstance(f, str) and f.strip() and not re.fullmatch(r"[\d.\-]+|#[0-9A-Fa-f]{3,8}", f): out.append(f.strip().lstrip('@'))   # @cave = the CamDay drawing of a cave
     return out
 
 
