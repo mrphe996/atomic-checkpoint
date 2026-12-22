@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="170" viewBox="0 0 650 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="650" height="170" fill="#fff"/>
+<text x="40.0" y="91.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">IN</text>
+<line x1="62.0" y1="85.0" x2="92.0" y2="85.0" stroke="#222222" stroke-width="2.5"/><path d="M 83.9 88.9 L 92.0 85.0 L 83.9 81.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="96.0" y="50.0" width="120.0" height="70.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="156.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">× 100</text>
+<line x1="222.0" y1="85.0" x2="252.0" y2="85.0" stroke="#222222" stroke-width="2.5"/><path d="M 243.9 88.9 L 252.0 85.0 L 243.9 81.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="256.0" y="50.0" width="120.0" height="70.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="316.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">÷ 10</text>
+<line x1="382.0" y1="85.0" x2="412.0" y2="85.0" stroke="#222222" stroke-width="2.5"/><path d="M 403.9 88.9 L 412.0 85.0 L 403.9 81.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="416.0" y="50.0" width="120.0" height="70.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="476.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">÷ 1000</text>
+<line x1="540.0" y1="85.0" x2="572.0" y2="85.0" stroke="#222222" stroke-width="2.5"/><path d="M 563.9 88.9 L 572.0 85.0 L 563.9 81.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="604.0" y="91.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">OUT</text>
+</svg>

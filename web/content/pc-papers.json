@@ -1513,27 +1513,27 @@
  },
  {
   "id": "mat6-d-p1",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 6,
   "number": 1,
-  "title": "Maths · Stage 6 · Set D · Paper 1",
+  "title": "Mathematics · Stage 6 · Set D · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 32
+  "questions": 17
  },
  {
   "id": "mat6-d-p2",
-  "subject": "Maths",
+  "subject": "Mathematics",
   "set": "D",
   "level": "normal",
   "stage": 6,
   "number": 2,
-  "title": "Maths · Stage 6 · Set D · Paper 2",
+  "title": "Mathematics · Stage 6 · Set D · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 29
+  "questions": 16
  },
  {
   "id": "mat6-e-p1",

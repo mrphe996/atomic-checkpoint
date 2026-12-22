@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="380" viewBox="0 0 660 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="380" fill="#fff"/>
+<rect x="170.0" y="16.0" width="320.0" height="348.0" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2"/>
+<text x="330.0" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">CITY BOOKS</text>
+<text x="330.0" y="76.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">all prices in $</text>
+<line x1="190.0" y1="92.0" x2="470.0" y2="92.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="194.0" y="126.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">3 × highlighter</text>
+<text x="194.0" y="166.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">1 × atlas</text>
+<text x="466.0" y="166.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">12.85</text>
+<text x="194.0" y="206.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">2 × notebook @ 2.40</text>
+<text x="466.0" y="206.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">4.80</text>
+<line x1="190.0" y1="228.0" x2="470.0" y2="228.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="194.0" y="262.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">TOTAL</text>
+<text x="194.0" y="300.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">CASH</text>
+<text x="466.0" y="300.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="700">30.00</text>
+<text x="194.0" y="338.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">CHANGE</text>
+<text x="466.0" y="338.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="700">5.30</text>
+<ellipse cx="430.0" cy="120.0" rx="40.0" ry="13.0" fill="#AEBBC8" stroke="#AEBBC8" stroke-width="1" transform="rotate(-6 430.0 120.0)"/>
+<ellipse cx="416.0" cy="125.0" rx="26.0" ry="10.0" fill="#C5CFD9" stroke="#C5CFD9" stroke-width="1" transform="rotate(8 416.0 125.0)"/>
+<ellipse cx="434.0" cy="256.0" rx="40.0" ry="13.0" fill="#AEBBC8" stroke="#AEBBC8" stroke-width="1" transform="rotate(-6 434.0 256.0)"/>
+<ellipse cx="420.0" cy="261.0" rx="26.0" ry="10.0" fill="#C5CFD9" stroke="#C5CFD9" stroke-width="1" transform="rotate(8 420.0 261.0)"/>
+</svg>
