@@ -75,7 +75,7 @@
   "22 Dec 18:15: Stages 3-5 complete (120 papers in about 3 hours with the fast track). Marker change toRe() (n.?t) deployed to api v133 and paper v10. Loaders pc-load-s8-0..8 are 410 stubs. Blind strong sheets reach 27-30/30 on the Advanced sets of Stages 3-4: they may be easy; no real learner has sat them. Science parts of the owner's Stage 3 and 4 school tests could not be opened (over 10 MB).",
   "22 Dec 19:15: Stages 1-2 complete (40 papers to print, web/content/pcp, answer keys as <id>.key.json: owner approved a key file the parent can open at any time). Check Progress now exists for every stage 1-9 in Maths and Science. No child has tried the print papers and nobody has checked a real printout.",
   "22 Dec 21:00: outside Progress Check: Stages 1-2 Practice, Advanced and Unit Tests rewritten and End of Unit Tests made for every unit of Stages 1-6 (67 new papers: Maths 1-2, Science 1-6). See progress/primary-3-6-plan.md.",
-  "22 Dec 23:00: Stages 1-2 Practice and Unit Tests finished: all 3,849 questions read, 1,324 more rewritten, 569 pictures added. See progress/stage-1-6-tests.md."
+  "22 Dec 23:00: Stages 1-2 Practice and Unit Tests finished: all 3,849 questions read, 1,327 more rewritten, 569 pictures added. See progress/stage-1-6-tests.md."
  ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",
