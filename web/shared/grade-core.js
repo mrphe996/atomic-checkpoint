@@ -290,7 +290,10 @@
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
         const cur = x => String(x == null ? '' : x).replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
         const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
-        r = { ...r, v: r.v == null ? r.v : cur(sent(r.v)).replace(/^\s*(?!about\b|approx\w*\b|around\b|roughly\b)[a-z]+(\s+[a-z]+)?\s+(?=-?\d)/i, '') };   // "week 25", "wall 27": a label before the number
+        // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)
+        const tidy = x => { x = String(x).replace(/\s*[.!]+\s*$/, ''); const nums = x.match(/-?\d+(?:[.,]\d+)*/g) || [];
+          return nums.length === 1 && !/=/.test(x) && !/\b(not|no|never|isn'?t|aren'?t)\b/i.test(x) ? x.replace(/^[^\d=]*?(?=[$£€¥₹]?\s?-?\d)/, m => /\b(about|approx\w*|around|roughly)\s*$/i.test(m) ? m : '') : x; };
+        r = { ...r, v: r.v == null ? r.v : cur(sent(tidy(r.v))).replace(/^\s*(?!about\b|approx\w*\b|around\b|roughly\b)[a-z]+(\s+[a-z]+)?\s+(?=-?\d)/i, '') };   // "week 25", "wall 27": a label before the number
         const pi = x => x.replace(/(\d)\s*π/g, '$1*π').replace(/π/g, '(3.14159265)');   // "2 × π × 1.55", "2π"
         const lines = (Array.isArray(r.w) ? r.w : []).map(cur).map(pi).filter(x => x.trim()), v = wordNum(String(r.v == null ? '' : r.v).split('=').pop()) >= 0 ? parseNum(String(r.v).split('=').pop()) : parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%]|(\s*[a-z]+){1,3}(\^?[23²³])?(\s*(\/|per)\s*[a-z]+(\^?[23²³])?)?\s*$/gi, ''));
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }

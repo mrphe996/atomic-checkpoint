@@ -154,3 +154,12 @@ test('"as a fraction in its simplest form or a decimal" takes either', () => {
   const q = { type: 'num', prompt: 'Find P(a 6). Give your answer as a fraction in its simplest form or a decimal.', answer: 1 / 6, unit: '×', tol: 0.001 };
   for (const a of ['1/6', '0.167']) assert.equal(G.grade(q, { v: a }).frac, 1, a);
 });
+
+test('steps: a final full stop or a one-number sentence is the same answer (MARKER-STEPS-STOP-01, 22 Dec)', () => {
+  const q = { type: 'steps', prompt: 'A sunflower is 85 cm tall. It was 49 cm tall. How much did it grow?', answer: 36, unit: 'cm' }, v = x => ok(q, { w: [], v: x });
+  for (const r of ['36', '36 cm', '36 cm.', '36.', 'The sunflower grew 36 cm', 'It grew 36 cm.', '85 - 49 = 36 cm.', 'about 36 cm']) assert.ok(v(r), r);
+  for (const r of ['35 cm.', 'It is not 36 cm', 'The sunflower grew 35 cm', '36 or 37', 'between 30 and 36']) assert.ok(!v(r), r);
+  const m = { type: 'steps', prompt: 'Find the difference.', answer: 2.8, unit: '$' };
+  for (const r of ['$2.80.', 'The difference is $2.80.', 'The class saves $2.80']) assert.ok(ok(m, { w: [], v: r }), r);
+  assert.ok(!ok(m, { w: [], v: '$2.08.' }));
+});
