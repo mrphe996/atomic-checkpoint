@@ -24,8 +24,8 @@
   "sci7": "LOADED (20 papers on staging; c-p2, e-p1, h-p2 reloaded 19 Dec)",
   "mat9": "LOADED (20 papers, A-J: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
   "sci9": "LOADED (20 papers, A-J, 15-16 questions: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
-  "mat6": "IN PROGRESS (22 Dec: frame 40 marks / 45 min by owner decision; blueprint trimmed to 16-17 and 13-14 questions; sets A-C being written; old v1 papers still live)",
-  "sci6": "IN PROGRESS (22 Dec: frame 40 marks / 35 min by owner decision; blueprint trimmed to 11 and 10 questions; sets A-C being written; old v1 papers still live)",
+  "mat6": "IN PROGRESS (22 Dec: frame 40 marks / 45 min by owner decision; sets A-C (6 papers) rebuilt, QA applied and LOADED on staging with md5 check; set D written, QA running; sets E and F being written; G-J not started; old v1 papers still live for D-J; set-wide duplicate audit and leftovers in content/private/pc2/reviews/stage6-leftovers.txt still to do)",
+  "sci6": "IN PROGRESS (22 Dec: frame 40 marks / 35 min by owner decision; sets A-C (6 papers) rebuilt, QA applied and LOADED on staging with md5 check; set D written, QA running; sets E and F being written; G-J not started; old v1 papers still live for D-J; set-wide duplicate audit and leftovers in content/private/pc2/reviews/stage6-leftovers.txt still to do)",
   "courseAlignment": {
    "status": "ROLLOUT",
    "updated": "2026-12-19",

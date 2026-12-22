@@ -1,6 +1,9 @@
 // node tests/pc_lint.test.mjs: the cheap checks catch the Stage 8 mistakes they were written for
 import assert from 'node:assert/strict';
-import { patternBugs, contextPairs, articleBug } from '../tools/pc_lint.mjs';
+import { patternBugs, contextPairs, articleBug, numFormBug } from '../tools/pc_lint.mjs';
+// a number answer must score as a sentence and after its working (mat6-b-p1 10b rejected "It is 3.", 22 Dec)
+assert.ok(numFormBug({ type: 'short', qn: 10, accept: ['3', '/^\\W*(change )?3(?![\\d.])/i'] }));
+assert.ok(!numFormBug({ type: 'short', qn: 10, accept: ['3', '/(?<![\\d.])3(?!\\.?\\d)/'] }) && !numFormBug({ type: 'short', qn: 1, accept: ['Mars'] }) && !numFormBug({ type: 'explain', qn: 1 }));
 // a plain answer that starts with the label A loses it in the marker (sci7-e-p2 Q, 22 Dec): "D and E" scored for "A, D and E"
 assert.ok(articleBug('A, D and E') && articleBug('A and C') && articleBug('A B'));
 assert.ok(!articleBug('a cat') && !articleBug('the Sun') && !articleBug('an acid') && !articleBug('B, D and E'));

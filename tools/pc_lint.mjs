@@ -2,6 +2,7 @@
 // Cheap checks that cost an agent many tokens in Stage 8 (see docs/camday-knowledge/experience/mistakes.jsonl):
 //   STAGE    words from a later stage in a lead, prompt or model (stage-limits.json) – a warning for QA to judge
 //   PATTERN  marking regexes that break on decimals ("[^.]{" stops at 1.5) or block "X is right that…, but…"
+//   NUMFORM  a number answer that scores 0 when typed as a sentence or after its working – a right answer marked wrong
 //   CONTEXT  two questions in different papers sharing rare content words (same setting) – compared across all stages
 // Prints one line per finding; exit code 1 only for PATTERN problems (a right model answer fails its own pattern).
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
@@ -15,6 +16,10 @@ export function words(t) { return new Set(String(t || '').toLowerCase().replace(
 const toRe = s => { const m = String(s).match(/^\/([\s\S]*)\/([a-z]*)$/); try { return m ? new RegExp(m[1], m[2]) : new RegExp(s, 'i'); } catch { return null; } };
 // a plain (not regex) answer that starts with the label "A": the marker drops a leading a/an/the, so "A, D and E" also accepts "D and E" (sci7-e-p2, 22 Dec)
 export const articleBug = a => /^(a|an|the)\s*(,|\s(and|or)\b|\s[b-z]\b(?!\w))/i.test(String(a).trim()) ? `"${a}" starts with the label A, which the marker drops as an article: use a /regex/ on the typed text` : null;
+// a short answer that is a number must also score as a sentence or with its working: "It is 3." scored 0 in five papers (22 Dec)
+const G = require(path.join(ROOT, 'shared/grade-core.js'));
+export const numFormBug = it => { const n = it.type === 'short' && (it.accept || []).find(a => typeof a === 'string' && /^\s*-?(?:\d[\d ,]*\.?\d*|\.\d+)\s*$/.test(a)); if (!n) return null;
+  const bad = ['7 + 1 = %s', 'It is %s.'].map(t => t.replace('%s', n.trim())).filter(t => !G.grade(it, t).ok); return bad.length ? `the answer ${n.trim()} scores 0 when typed as "${bad.join('" or "')}": widen the /pattern/` : null; };
 export function patternBugs(re, model = '', explain = true) {
   const out = [], s = String(re), r = toRe(s), flat = String(model).replace(/(\d)\.(\d)/g, '$1$2');
   if (r && /\[\^\.\]/.test(s) && /\d\.\d/.test(model) && !r.test(model) && r.test(flat)) out.push('"[^.]" stops at the decimal point in the model answer: use (?:[^.]|\\.\\d) instead');
@@ -62,6 +67,7 @@ function load(f) { const P = PC.parse(fs.readFileSync(f, 'utf8')), qs = new Map(
   P.items.forEach(it => { const q = qs.get(it.qn) || { qn: it.qn, text: '', model: '', pats: [] }; q.text += ' ' + (it.lead || '') + ' ' + (it.prompt || '') + ' ' + (it.cap || ''); q.model += ' ' + (it.model || '') + ' ' + (it.reason || '');
     const re = [].concat((it.accept || []).filter(a => typeof a === 'string' && a.startsWith('/')), (it.rubric || []).flatMap(r => r.kw || []), (it.blanks || []).flat().filter(a => typeof a === 'string' && a.startsWith('/')));
     re.forEach(a => q.pats.push([it.id, a, it.model || '', it.type === 'explain']));
+    if (numFormBug(it)) (q.numform = q.numform || []).push(`${it.id}: ${numFormBug(it)}`);
     [].concat(it.accept || [], (it.blanks || []).flat()).filter(a => typeof a === 'string' && !a.startsWith('/') && articleBug(a)).forEach(a => (q.plain = q.plain || []).push(`${it.id}: ${articleBug(a)}`)); qs.set(it.qn, q); });
   return { id: P.id, subject: P.subject, stage: P.stage, qs: [...qs.values()] }; }
 
@@ -74,6 +80,7 @@ if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
     const lim = (LIMITS[subj] || {})[String(p.stage % 10)] || [];
     p.qs.forEach(q => { lim.forEach(([re, why]) => { const m = (q.text + ' ' + q.model).match(new RegExp(re, 'i')); if (m) console.log(`STAGE   ${p.id} Q${q.qn}: "${m[0]}" (${why})`); });
       [...new Set(q.pats.flatMap(([id, a, model, ex]) => patternBugs(a, model, ex).map(b => `${id}: ${b}`)))].forEach(b => { const w = b.includes(': WARN '), an = b.includes(': ANCHOR '), ct = b.includes(': CANT '); if (!w && !an && !ct) bugs++; console.log(`${an ? 'ANCHOR ' : ct ? 'CANT   ' : w ? 'BALANCE' : 'PATTERN'} ${b.replace(': WARN ', ': ').replace(': ANCHOR ', ': ').replace(': CANT ', ': ')}`); });
+      (q.numform || []).forEach(b => console.log(`NUMFORM ${b}`));
       (q.plain || []).forEach(b => { bugs++; console.log(`PATTERN ${b}`); }); });
   }
   contextPairs(pool).filter(x => x.a.startsWith(pre) || x.b.startsWith(pre)).slice(0, 40).forEach(x => console.log(`CONTEXT ${x.a} ~ ${x.b}: ${x.shared.slice(0, 6).join(', ')}`));
