@@ -24,7 +24,7 @@
   const nf = v => Number(v || 0).toLocaleString('vi-VN'), cash = (v, cur) => (cur === 'USD' ? 'US$' + Number(v).toLocaleString('en-US') : nf(v) + ' đ');
   const sums = o => Object.entries(o || {}).filter(([, v]) => v).map(([c, v]) => cash(v, c)).join(' + ') || 'Chưa nhập';
   const day = t => (t ? new Date(t).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '–'), hm = t => new Date(t).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
-  const ORG = { school: 'Trường', centre: 'Trung tâm', tutor: 'Giáo viên', active: 'Đang dùng', paused: 'Tạm dừng', ended: 'Đã hết hạn' };
+  const ORG = { school: 'Trường', centre: 'Trung tâm', teacher: 'Giáo viên', active: 'Đang dùng', expired: 'Đã hết hạn' };
   const course = g => (g >= 20 ? 'Tiếng Anh ' + (g - 20) : g >= 10 ? 'Toán ' + (g - 10) : 'Khoa học ' + g);
 
   /* ---------- máy chủ (chỉ đọc) ---------- */
