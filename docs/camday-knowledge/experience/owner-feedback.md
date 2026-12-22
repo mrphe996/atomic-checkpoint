@@ -15,3 +15,5 @@
 - When a mistake is found: root cause, fix, look for the same mistake elsewhere, add a check or test so it cannot come back (experience/mistakes.jsonl).
 - Report after a batch in the short table (stage, units, new/fixed/removed questions, new families, reuse, new errors, repeated errors, lessons saved, QA result, next).
 - Display bugs seen 18 Dec: print layout of fractions and brackets, overlapping graph axis labels. Both now have automated checks.
+- 22 Dec 2026, Maths and Science Stages 3–6 upgrade: whatever part is renewed is renewed for Stages 3–6 together (Progress Check keeps its own order). Lighter Practice for Primary, Stage 6 full for revision. Stages 3–5: exercises and tests only; Stage 6: also lesson reading and book. Stage 6 is in scope; Stages 1–2 wait until 3–6 are done. Give a detailed plan before starting, fast and token-lean (progress/primary-3-6-plan.md).
+- 21–22 Dec: a learner may download a Unit Test paper only after sitting it. End of Unit Test = paper only (no exam room, no marking yet), answer key as a separate printable file, any learner with the course; each section ends with one harder ★ question; every part states its own task.
