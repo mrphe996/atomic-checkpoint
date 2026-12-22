@@ -1,13 +1,11 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-19",
+ "updated": "2026-12-22",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
  ],
- "excludedStages": [
-  1
- ],
+ "excludedStages": [],
  "order": [
   7,
   9,
@@ -15,7 +13,8 @@
   5,
   4,
   3,
-  2
+  2,
+  1
  ],
  "maxConcurrentAgents": 6,
  "stages": {
@@ -25,8 +24,8 @@
   "sci7": "LOADED (20 papers on staging; c-p2, e-p1, h-p2 reloaded 19 Dec)",
   "mat9": "LOADED (20 papers, A-J: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
   "sci9": "LOADED (20 papers, A-J, 15-16 questions: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
-  "mat6": "NOT_STARTED (old v1 papers live)",
-  "sci6": "NOT_STARTED (old v1 papers live)",
+  "mat6": "IN PROGRESS (22 Dec: frame 40 marks / 45 min by owner decision; blueprint trimmed to 16-17 and 13-14 questions; sets A-C being written; old v1 papers still live)",
+  "sci6": "IN PROGRESS (22 Dec: frame 40 marks / 35 min by owner decision; blueprint trimmed to 11 and 10 questions; sets A-C being written; old v1 papers still live)",
   "courseAlignment": {
    "status": "ROLLOUT",
    "updated": "2026-12-19",
@@ -55,13 +54,14 @@
   "APPROVED",
   "PUBLISHED"
  ],
- "scope": "Mathematics and Science, Stages 2-7 and 9 (no ESL, no video edits)",
+ "scope": "Mathematics and Science, Stages 1-7 and 9 (no ESL, no video edits); Stage 1 added by the owner on 22 Dec",
  "oldBank": "content/private/pc2/v1/<id>.json for Stage 7 and 9 (exported from staging 19 Dec); Stages 3-6 still only on staging (pc_papers)",
  "notes": [
   "19 Dec: Stage 6 research done (mat6 299 families, sci6 210; blueprints pass checks; Maths 21/17 questions).",
   "19 Dec 05:00: Stage 7 Maths + Science 40/40 papers written, per-paper QA applied, set audit (Agent 5) fixes applied, library 100%, render 40/40 clean; final QA re-measure running; not yet loaded to staging DB. Science family labels used 3-4 times are labels only (content differs).",
   "19 Dec 07:40: Stage 7 Maths + Science 40/40 loaded to staging pc_papers (md5 40/40), paper function v7 with latest grade-core; old row sci7-p1 (pilot Set A Paper 1) set live=false, number 91. Loader functions pc-load-s7-0..39, a1..a3 are 410 stubs: delete in the dashboard.",
-  "19 Dec: paper edge function v8 (grade-core with MARKER-020..025). Temporary loaders pc-load-s9-0 and pc-load-s9-a are 410 stubs; owner to delete in the dashboard. Owner stopped work after Stage 9."
+  "19 Dec: paper edge function v8 (grade-core with MARKER-020..025). Temporary loaders pc-load-s9-0 and pc-load-s9-a are 410 stubs; owner to delete in the dashboard. Owner stopped work after Stage 9.",
+  "22 Dec: owner started Stage 6 and added Stages 1-2 (print-only, 10 papers per subject). Stage 6 blueprints had 50 marks (copied from Stage 8): trimmed to the real 40-mark frame by plan/stage6-trim40.py; 54 clashing contexts replaced (plan/stage6-context-fixes.py); check.cjs takes marks and level targets from the stage."
  ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",
@@ -118,5 +118,11 @@
    "pc-load-s8-0..21"
   ],
   "note": "All deleted functions were 410 stubs used once to load papers; no callers or schedules. Source: content/private/pc2/load/index.ts and append.ts."
+ },
+ "frames": {
+  "7-9": "50 marks; Maths 60 min, Science 45 min",
+  "5-6": "40 marks; Maths 45 min, Science 35 min",
+  "3-4": "30 marks; Maths 40 min, Science 30 min",
+  "1-2": "print-only papers with a separate answer key, 10 per subject and stage (frame to be designed: about 20 marks, 20-25 min)"
  }
 }
