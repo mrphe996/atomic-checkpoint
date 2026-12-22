@@ -1,4 +1,48 @@
-# Maths and Science Stages 3–6: practice and tests upgrade — plan (22 Dec 2026, waiting for the owner's go-ahead)
+# Maths and Science Stages 3–6: practice and tests upgrade — plan (22 Dec 2026)
+
+**Read section 0 first: the owner changed the direction on 22 Dec (reuse first). Sections 1–6 are the earlier, larger plan, kept for its measurements.**
+
+## 0. Direction from the owner, 22 Dec 07:55 (replaces sections 2–5 where they differ)
+
+Keep everything that exists. Do not restructure Practice into levels. Change only Practice questions that are off-focus.
+Then: Unit Test, End of Unit Test (Maths), Progress Check. Review the reading for problems. Stages 1–2 wait.
+
+Done on staging (22 Dec):
+- ChatGPT's polish package merged for Stages 3–6 only (036dbca2): clearer prompts, wrong-option feedback, one teaching example and
+  one application question per lesson, Maths quick checks. Video-stop wording restored, currency in dollars, pictures registered.
+  Stages 1–2 part of the package is held until a phone check. Its validator change for Primary Maths (written explanation may sit
+  in the first 14 worksheet questions instead of Core) was kept.
+- One read-only scan of all 94 units from digests (tools/primary_digest.py; 12 sessions, cheaper model, 1.8M tokens):
+  Practice focus, yesterday's additions, reading blocks, public Unit Test prompts. 509 findings in
+  content/private/align/primary/scan/all.json (private). About 50 "missing data" findings were set aside: the first digest did
+  not show ctx/data (DIGEST-CTX-01, fixed).
+- Fixed at once (9fb5f74b): 10 wrong or contradictory Practice items, 18 worked answers, 4 reading blocks.
+
+Findings left (after setting aside the doubtful ones):
+
+| Course | Practice off-focus | Practice unclear | Unit Test findings | Lesson gaps |
+|---|---|---|---|---|
+| Maths 3 | 4 | 17 | 52 | 0 |
+| Maths 4 | 3 | 6 | 70 | 0 |
+| Maths 5 | 22 | 3 | 33 | 2 |
+| Maths 6 | 13 | 2 | 29 | 5 |
+| Science 3 | 7 | 1 | 25 | 0 |
+| Science 4 | 39 | 1 | 11 | 0 |
+| Science 5 | 46 | 0 | 20 | 0 |
+| Science 6 | 9 | 1 | 15 | 0 |
+
+Unit Test findings: 168 repeat a Practice question (same numbers and setting), 47 are off the unit's objectives, 47 other
+(templates that break, e.g. Maths 4 Unit 16 "which class had the highest score", Unit 8 degree drills, Maths 5 Unit 13 ">31 rainy days").
+Reading: structure fine (296 new or changed blocks, known kinds, short). Open issue: the static lesson books / PDFs do not contain the new examples.
+
+Next steps, in order (each: verify the flag first, fix only what is confirmed):
+1. Practice: about 180 flagged items rewritten in place (Core keeps its id and meaning), on the lesson objective. Main model, 3–4 sessions.
+2. Unit Test: a repeat is removed on the Practice side when the Practice item is not Core (no key load); off-unit and broken
+   test items are rewritten with their keys and loaded once per stage (existing merge function, full-score check, backup).
+3. End of Unit Test for Maths 3–6: 70 papers in the approved style, shorter for Primary, one ★ per section, from digests.
+4. Progress Check: Stage 6 first (mat6, sci6 still on old v1 papers), own pipeline and estimate.
+Open for the owner: Maths 6 lesson 11.1 practises surface area, which its objective 6Gg.05 does not include (keep as
+enrichment or replace); confirm replacing the Science 4–5 off-focus group (safety, energy saving, jokes, ordering printed values).
 
 Owner decisions (22 Dec): lighter Practice for Primary, but Stage 6 gets the full set for revision; Stages 3–5 = exercises and
 tests only; Stage 6 = exercises, tests, lesson reading and book; Stages 1–2 later (skip now); Stage 6 is in scope.

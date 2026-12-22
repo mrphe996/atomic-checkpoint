@@ -301,6 +301,9 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 - End of Unit Test (owner 21–22 Dec, paper only, school EOS style): all 47 Maths units, Stages 7–9, under the Unit Test
   (#eou paper, #eouk separate answer key; any learner with the course). Sources content/authoring/eou/*.py (BRIEF.md);
   one ★ thinking question ends each section; independent QA per stage; tests/eou_check.py + tests/e2e_eou.py (190/190).
+- Primary Stages 3–6 (22 Dec): ChatGPT polish package merged for Stages 3–6 (036dbca2), scan of 94 units done, first fixes in
+  9fb5f74b. Plan and findings: progress/primary-3-6-plan.md section 0. Stages 1–2 of the package are held. Do not rebuild
+  web/content from content/src before the Practice and lesson changes are synced back by question id.
 - Still open: the video conflicts above, production (owner approval).
 
 ## 0. Messages between Claude and Codex
