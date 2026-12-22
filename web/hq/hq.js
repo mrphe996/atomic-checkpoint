@@ -153,14 +153,15 @@
     const none0 = empty('Không có ai trong danh sách này', 'Đổi bộ lọc hoặc xoá chữ đang tìm.'), chosen = () => P.filter(p => free(p) && K.sel.has(p.id)), up = s => [...s].sort((a, b) => a - b), plan = () => C.grantPlan(chosen(), up(K.subs), up(K.levels));
     const sum = el('p', { role: 'status' }), go = el('button', { class: 'btn pri', type: 'button', onclick: () => { const pl = plan().items; modal(`Mở ${pl.length} khoá cho ${people(pl)} học viên?`, el('div', {}, el('p', {}, EFFECT()), lines(pl)), 'Mở khoá', () => { K.sel.clear(); return pl; }); } }, 'Mở khoá');
     const bulk = el('div', {}, el('h3', {}, 'Mở cho những người đã tick'), el('div', { class: 'act flt' }, subs), el('div', { class: 'act flt' }, levels), el('div', { class: 'act go' }, go, sum));
+    const count = el('span', {}), jump = el('div', { class: 'jump' }, count, el('button', { class: 'btn pri', type: 'button', onclick: () => { bulk.scrollIntoView({ block: 'center' }); bulk.querySelector('input').focus({ preventScroll: true }); } }, 'Chọn môn và Stage'));
     function sync() {
       const s = K.q.trim().toLowerCase(); let vis = 0, on = 0, can = 0;
       P.forEach((p, i) => { const v = (K.show === 'all' || p[K.show]) && (!s || (p.name + ' ' + p.email).toLowerCase().includes(s)), k = K.sel.has(p.id); trs[i].hidden = !v; if (cks[i][0]) cks[i][0].checked = k; if (v) { vis++; if (free(p)) { can++; if (k) on++; } } });
       none0.hidden = !!vis; tb.hidden = !vis; allC.checked = !!can && on === can; allC.indeterminate = on > 0 && on < can; allC.disabled = !can;
-      const n = chosen().length, pl = plan(); bulk.hidden = !n; go.disabled = !pl.items.length;
+      const n = chosen().length, pl = plan(); bulk.hidden = jump.hidden = !n; count.textContent = `Đã chọn ${n} học viên`; go.disabled = !pl.items.length;
       sum.textContent = !K.subs.size || !K.levels.size ? `Đã chọn ${n} học viên. Chọn thêm ${!K.subs.size ? 'môn' : 'Stage'}.` : (pl.items.length ? `Sẽ mở ${pl.items.length} khoá cho ${people(pl.items)} học viên.` : 'Không có khoá nào cần mở thêm.') + (pl.had ? ` Bỏ qua ${pl.had} khoá các em đã có hoặc từng có.` : '') + (pl.noStage.length ? ` ${pl.noStage.join(', ')} chưa có Stage, bạn chọn Stage cụ thể.` : '');
     }
-    const c = card('Cấp quyền học', 'Bấm Chọn khoá để mở hoặc thu lại từng môn, từng Stage của một người. Tick nhiều người để mở cùng lúc', d.fail.learners ? none(d, 'learners') : [el('div', { class: 'act flt' }, show, q, all), tb, none0, bulk], P.length >= 200 ? el('p', { class: 'mut' }, 'Danh sách dừng ở 500 học viên và 200 tài khoản gần nhất.') : null,
+    const c = card('Cấp quyền học', 'Bấm Chọn khoá để mở hoặc thu lại từng môn, từng Stage của một người. Tick nhiều người để mở cùng lúc', d.fail.learners ? none(d, 'learners') : [el('div', { class: 'act flt' }, show, q, all), tb, none0, jump, bulk], P.length >= 200 ? el('p', { class: 'mut' }, 'Danh sách dừng ở 500 học viên và 200 tài khoản gần nhất.') : null,
       el('p', { class: 'mut' }, 'Quyền quản trị là chuyện khác: người có quyền đó xem và sửa được dữ liệu của mọi học sinh. Bạn đổi quyền từng người trong trang Admin.'));
     sync(); return c;
   }
