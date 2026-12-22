@@ -26,6 +26,10 @@ def answer(q):
     return cut(one(json.dumps({k: q[k] for k in ('answer', 'rows', 'plot', 'expr') if k in q}, ensure_ascii=False)), 160)
 
 
+def extra(q):   # what the app shows with the prompt; without it a reviewer reports missing data (DIGEST-CTX-01)
+    return ''.join(' {' + k + ': ' + cut(one(q[k] if isinstance(q[k], str) else json.dumps(q[k], ensure_ascii=False)), 220) + '}' for k in ('ctx', 'data', 'table', 'source') if q.get(k))
+
+
 def block(b):
     parts = [one(b.get('t'))] + [one(x) for x in (b.get('p') or [])] + [one(x) for x in (b.get('li') or b.get('items') or []) if isinstance(x, str)]
     for k in ('q', 'a', 'steps', 'tip', 'note'):
@@ -45,7 +49,7 @@ def digest(path, base):
         out.append(f'## Unit Test {f} (public prompts, keys sealed)')
         for q in U.get('tests', {}).get(f, []):
             opts = ' / '.join(one(o.get('t') if isinstance(o, dict) else o) for o in q.get('options') or [])
-            out.append(f"{q['id']} | {q['type']}{' F:' + q['fig'].get('kind', '') if isinstance(q.get('fig'), dict) else ''} | {q.get('obj', '')} | {one(q['prompt'])}" + (f' || {opts}' if opts else ''))
+            out.append(f"{q['id']} | {q['type']}{' F:' + q['fig'].get('kind', '') if isinstance(q.get('fig'), dict) else ''} | {q.get('obj', '')} | {one(q['prompt'])}{extra(q)}" + (f' || {opts}' if opts else ''))
     for s in U['sections']:
         out.append(f"## Lesson {s['id']} · {s['title']} · objs {','.join(s.get('objs') or [])}")
         blocks = (s.get('lesson') or []) + (s.get('read') or []); seen = set(ob.get(s['id'], []))
@@ -59,7 +63,7 @@ def digest(path, base):
                 if q.get('audio') or q.get('word') or q.get('type') == 'say': skipped += 1; continue
                 o = oq.get(q['id']); fl = ('N' if base and o is None else '') + ('E' if o and o.get('prompt') != q.get('prompt') else '')
                 fig = (' F:' + str(q['fig'].get('kind', ''))) if isinstance(q.get('fig'), dict) else (' F' if q.get('fig') or q.get('pic') else '')
-                out.append(f"{q['id']} | {p} | {q['type']} | {q.get('obj', '')} {fl}{fig} | {one(q['prompt'])} || {answer(q)} || {cut(one(q.get('reason')), 110)}")
+                out.append(f"{q['id']} | {p} | {q['type']} | {q.get('obj', '')} {fl}{fig} | {one(q['prompt'])}{extra(q)} || {answer(q)} || {cut(one(q.get('reason')), 110)}")
         if skipped: out.append(f'({skipped} listening / word items not shown)')
     return '\n'.join(out) + '\n'
 
