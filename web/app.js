@@ -4983,7 +4983,7 @@
     const g = (r.match(/^(?:stage|checkout)-(\d+)$/) || [])[1];
     if (g && Core.STAGES.includes(+g)) return `Camday – Cambridge ${Core.stageLabel(+g)}`;
     if (/^courses-/.test(r)) return PAGE_TITLES.courses;
-    const pcs = (r.match(/^pc(?:-(\d+))?$/) || [])[0] ? Number(r.slice(3)) || Core.STAGE : 0; if (pcs) return `End-of-year Progress Check, Cambridge Stage ${pcs} – Camday`;
+    const pcs = (r.match(/^pc(?:-(\d+))?$/) || [])[0] ? Number(r.slice(3)) || Core.STAGE : 0; if (pcs) return `End-of-year Progress Check, Cambridge ${Core.subjectOf(pcs)} Stage ${Core.levelOf(pcs)} – Camday`;
     return `Camday – Cambridge ${Core.stageLabel()}`;
   }
   // Tutor Camday: a hint-first helper for the course being studied (server: supabase/functions/tutor). Enrolled learners only,

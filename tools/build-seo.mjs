@@ -20,14 +20,14 @@ const PAGES = [
   ['signin', 'signin', 'Log in – Camday', 'Log in to Camday to continue your lessons, practice and Unit Tests.'],
 ];
 // Progress Check: a hub page and one page per paper (web/content/pc-papers.json, written by tools/import-paper.mjs), so a search
-// such as "stage 7 science end of year paper 1" can find the paper. Each opens the paper list for its stage (route pc-<stage>).
+// such as "stage 7 science end of year paper 1" can find the paper. Each opens the paper list of its course (route pc-<course>: Science 1–9, Maths 11–19, English 21–29).
 const PCP = fs.existsSync(W + 'content/pc-papers.json') ? JSON.parse(fs.readFileSync(W + 'content/pc-papers.json', 'utf8')) : [];
 const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
 PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 1 to 9 – Camday',
   'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2) at Normal and Hard level, timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
 for (const p of PCP) {
   const hard = p.level === 'hard' ? 'Hard' : 'Normal', eng = /^English/.test(p.subject), no = eng ? 'ABCDE'.indexOf(p.set) + 1 : p.number;   // English: five papers a stage, each with every skill (sets A to E are Papers 1 to 5)
-  PAGES.push([`progress-check/stage-${p.stage}-${eng ? 'english' : `${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}`}-paper-${no}`, `pc-${p.stage}`,
+  PAGES.push([`progress-check/stage-${p.stage}-${eng ? 'english' : `${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}`}-paper-${no}`, `pc-${p.stage + (eng ? 20 : /^Math/.test(p.subject) ? 10 : 0)}`,
     `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${no}${eng ? '' : `, Set ${p.set}`} (${hard}) – Camday`,
     `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${no}${eng ? ' with listening, reading, Use of English and writing' : `, Set ${p.set}`}, ${hard} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
 }
