@@ -3308,7 +3308,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .top,body.pc-print footer,body.pc-print .pcprintbar,body.pc-print .crumb2,body.pc-print .demobar,body.pc-print .stagebar{display:none!important}
   body.pc-print .pcprint{border:0;padding:12mm 14mm;max-width:none}
   body.pc-print .pcfront{break-after:page}body.pc-print .pcq,body.pc-print .pcmstab tr{break-inside:avoid}
-  body.pc-print .pcprint.eng .pcq{break-inside:auto}body.pc-print .pcprint.eng .pcpart{break-inside:avoid}body.pc-print .pcprint.eng .pctotal{break-before:avoid}   /* a reading text with its questions is longer than a page */
+  body.pc-print .pcprint.eng .pcq{break-inside:auto;display:block;position:relative;padding-left:34px}body.pc-print .pcprint.eng .pcq>.pcqn{position:absolute;left:0;top:18px}body.pc-print .pcprint.eng .pcpart{break-inside:avoid}body.pc-print .pcprint.eng .pctotal{break-before:avoid}body.pc-print .pcprint.eng .pclead,body.pc-print .pcprint.eng .pclead p{break-after:avoid}   /* a reading text with its questions is longer than a page */
   body.pc-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .pcpfoot{flex-wrap:wrap}.pcdls{display:flex;gap:6px;width:100%;order:3;margin-top:2px}
