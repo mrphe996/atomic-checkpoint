@@ -1,0 +1,9 @@
+// OLD-IPAD-01: Safari before iOS 16.4 cannot read a look-behind; one /(?<=…)/ in a script and the whole file does not load (a blank site on old iPads).
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const W = path.join(path.dirname(fileURLToPath(import.meta.url)), '../web/');
+test('no look-behind in the scripts of the site', () => {
+  for (const d of ['', 'shared/', 'library/']) for (const f of fs.readdirSync(W + d).filter(f => f.endsWith('.js'))) {
+    const L = fs.readFileSync(W + d + f, 'utf8').split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /\(\?<[=!]/.test(l) && !/^\s*let NT = "/.test(l));   // NT is a string with a way out for old browsers
+    assert.deepEqual(L.map(([i]) => `${d}${f}:${i}`), []);
+  }
+});

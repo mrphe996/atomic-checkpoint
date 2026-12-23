@@ -1323,7 +1323,7 @@
   // then write your own sentence and your own question with it (content, grammar and punctuation are checked separately)
   function wordPractice(s, st) {
     const words = s.vocab, low = x => String(x).toLowerCase().trim(), stem = w => low(w).slice(0, Math.max(3, low(w).length - 2));
-    const text = []; (s.read || []).filter(b => !/new words/i.test(b.t || '')).forEach(b => (b.p || []).forEach(x => { if (typeof x === 'string' && !/ – /.test(x)) text.push(...x.replace(/\*\*/g, '').split(/(?<=[.!?])\s+/)); }));   // the lesson's own text, not its word list
+    const text = []; (s.read || []).filter(b => !/new words/i.test(b.t || '')).forEach(b => (b.p || []).forEach(x => { if (typeof x === 'string' && !/ – /.test(x)) text.push(...x.replace(/\*\*/g, '').replace(/([.!?])\s+/g, '$1\u0001').split('\u0001')); }));   // the lesson's own text, not its word list
     const rx = w => new RegExp('\\b' + low(w).split(' ').map(p => stem(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "[a-z']*").join('\\s+') + '\\b', 'i');   // the word in any form: hibernate, hibernates, hibernating
     const inText = w => text.find(x => rx(w).test(x) && x.split(' ').length > 3);
     const has = (x, w) => low(w).split(' ').every(p => low(x).split(/[^a-z']+/).some(t => t.startsWith(stem(p))));
