@@ -7,14 +7,17 @@ for (const f of fs.readdirSync(path.join(ROOT, 'web/content'))) { const m = f.ma
 const has = t => !!String(t || '').trim(), byId = id => all.find(q => q.id === id);
 
 test('number and typed answers of Maths 3 to 6 have a hint and a worked reason of their own', () => {
-  assert.deepEqual(all.filter(q => q.st >= 13 && q.st <= 16 && ['num', 'short'].includes(q.type) && !has(q.hint) && !has(q.reason) && q.id !== 'm3u17s1m03').map(q => q.id), []);   // m3u17s1m03: wording waits for the owner
+  assert.deepEqual(all.filter(q => q.st >= 13 && q.st <= 16 && ['num', 'short'].includes(q.type) && !has(q.hint) && !has(q.reason)).map(q => q.id), []);
+});
+test('a wrong option that only says "No." or "Not quite" comes with a hint', () => {
+  assert.deepEqual(all.filter(q => q.type === 'mcq' && (q.st < 13 || q.st > 16) && q.st > 2 && q.st !== 11 && q.st !== 12 && !has(q.hint) && q.options.some(o => !o.ok && /^(No\.|Not quite)/.test(o.fb || ''))).map(q => q.id), []);
 });
 test('the answer is inside the picture it is read from', () => {
   for (const id of ['m3u13s2r03', 'm3u13s2m02', 'm3u13s2m03', 'm3u13s2m04']) assert.equal(byId(id).fig.kind, 'ctable', id);
   const off = all.filter(q => q.st < 17 && q.type === 'short' && q.fig && q.fig.kind === 'coord').filter(q => { const m = G.answerText(q).replace(/−/g, '-').match(/\((-?[\d.]+), ?(-?[\d.]+)\)/); return m && (+m[1] < q.fig.x[0] || +m[1] > q.fig.x[1] || +m[2] < q.fig.y[0] || +m[2] > q.fig.y[1]); }); assert.deepEqual(off.map(q => q.id), []);
 });
 test('the hint files match the content', () => {
-  for (const [t, ...a] of [['maths_hints.py', '--check'], ['maths_fig_repairs.py', '--check']]) { const r = spawnSync('python3', [path.join(ROOT, 'tools', t), ...a], { encoding: 'utf8' }); assert.equal(r.status, 0, t + '\n' + r.stdout + r.stderr); }
+  for (const [t, ...a] of [['maths_hints.py', '--check'], ['maths_fig_repairs.py', '--check'], ['extra_hints.py', '--check'], ['wording_repairs.py', '--check']]) { const r = spawnSync('python3', [path.join(ROOT, 'tools', t), ...a], { encoding: 'utf8' }); assert.equal(r.status, 0, t + '\n' + r.stdout + r.stderr); }
 });
 test('screen faults on the list stay fixed', () => {
   const qe = fs.readFileSync(path.join(ROOT, 'web/qengine.js'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8');
