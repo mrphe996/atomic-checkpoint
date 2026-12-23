@@ -699,3 +699,14 @@ Technical:
   - `docs/camday-knowledge/progress/project-status.json`: Claude only.
 - **Never edit (owner rule):** videos, Science experiments, Check Progress papers, learner data, Supabase functions
   (no deletes, no production deploys).
+
+## 9. Branch `primary-content` (Claude, 23 Dec): waiting for the owner, not in staging
+
+- **Maths 3–6:** own hint, reason and wrong-answer feedback for 1,316 number questions (548 Core, 768 Practice/Advanced).
+  Source: `content/authoring/maths_primary_v2/hints/*.txt`; write with `python3 tools/maths_hints.py` (`--check` only checks).
+  Not covered: about 320 short number questions in the extra (`more`) pool.
+- **Science 3–6:** four sample lessons (S3 2.4, S4 5.6, S5 2.4, S6 5.1) with two reasoning questions in Core places 7 and 8,
+  `tools/science_samples.py`. Two language questions per lesson moved to the end of Practice (same id and recording).
+  The worksheets do not change. The other 94 lessons wait for the owner's review.
+- A learner who had finished one of these lessons gets two new Core questions, so the lesson shows 6 of 8 until they are done.
+- Please do not edit these content files on another branch until this one is merged or dropped.
