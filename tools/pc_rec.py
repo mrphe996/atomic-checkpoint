@@ -2,6 +2,7 @@
   python3 tools/pc_rec.py plan <paper.txt> …    -> blocks of lines, one voice each: title, voice id, speed, text. Send each as ONE text_to_speech call (split "none", wait_seconds 5,
                                                    options {"language":"en","speed":…}); a text of 2,000 characters or more is written to a file and named by its line "sha256:…:path".
                                                    Lines are remembered: after a change of the script, plan gives the changed lines only.
+                                                   Stages 1 and 2: send them slower, Alice with 0.75 and every other voice with 0.7.
   get_job <id> for every block when it is finished (1 to 5 minutes), then
   python3 tools/pc_rec.py cut 'pcr-131=https://…' … -> cuts the audio of a block at its pauses into one clip a line and compares each clip with its line
   python3 tools/pc_rec.py build <paper.txt> …   -> joins the clips, compares them with the script by speech recognition, sets speed and loudness,
@@ -129,7 +130,7 @@ def build(files):
             y = np.clip(np.concatenate(P), -1, 1); w = f'{TMP}rec-{pid}-{rec}.wav'
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', w], input=(y * 32767).astype(np.int16).tobytes(), check=True)
             want, got = norm(' '.join(t for _, t in turns)), norm(' '.join(H[C[k][0]] for k in K) if all(C[k][0] in H for k in K) else heard(pcm(w, 16000))); sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
-            diff = [(' '.join(want[a:b]), ' '.join(got[c:d])) for op, a, b, c, d in sm.get_opcodes() if op != 'equal']; speech = sum(len(p) for p in P if np.abs(p).max() > 0) / SR; wpm = len(want) / speech * 60; r = min(1.0, PACE.get(pid[3], 150) / wpm)
+            diff = [(' '.join(want[a:b]), ' '.join(got[c:d])) for op, a, b, c, d in sm.get_opcodes() if op != 'equal']; speech = sum(len(p) for p in P if np.abs(p).max() > 0) / SR; wpm = len(want) / speech * 60; r = max(0.8, min(1.0, PACE.get(pid[3], 150) / wpm))   # slowed by a fifth at most: more sounds strange
             print(f'{pid} {rec}: {len(y) / SR:.0f} s, {wpm:.0f} words a minute, match {sm.ratio():.3f}', [d for d in diff if d[0].replace(' ', '') != d[1].replace(' ', '')][:12])
             if wpm > 180: print('   TOO FAST, record again'); continue
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', (f'rubberband=tempo={r:.3f}:formant=preserved,' if r < 0.99 else '') + 'loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.4', '-ar', '44100', '-ac', '1', '-b:a', '64k', out], check=True)
