@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="190" viewBox="0 0 520 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="190" fill="#fff"/>
+<path d="M 20.0 30.0 L 20.0 165.0 L 200.0 165.0 Z" fill="#E3BC86" stroke="#222222" stroke-width="2.5"/>
+<path d="M 280.0 125.0 L 280.0 165.0 L 500.0 165.0 Z" fill="#E3BC86" stroke="#222222" stroke-width="2.5"/>
+<g transform="translate(62 45) rotate(37)">
+<svg x="-35" y="-35" width="70" height="70" viewBox="0 0 120 120"><g style="animation:artDrive 2.4s ease-in-out 0s infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(62,123,214)" d="M14 82V66l12-4 12-18h40l14 18 14 4v16z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(191,232,255)" d="M44 48h14v14H34zM64 48h12l10 14H64z"/>
+      <g style="animation:artSpin 0.8s linear 0s infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#333" cx="36" cy="84" r="11"/><circle fill="#ccc" cx="36" cy="84" r="4"/><path stroke="#ccc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M36 75v18"/></g><g style="animation:artSpin 0.8s linear 0s infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#333" cx="86" cy="84" r="11"/><circle fill="#ccc" cx="86" cy="84" r="4"/><path stroke="#ccc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M86 75v18"/></g></g>
+      <path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M6 98h108"/></svg>
+</g>
+<g transform="translate(330 113) rotate(10)">
+<svg x="-35" y="-35" width="70" height="70" viewBox="0 0 120 120"><g style="animation:artDrive 2.4s ease-in-out 0s infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(62,123,214)" d="M14 82V66l12-4 12-18h40l14 18 14 4v16z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(191,232,255)" d="M44 48h14v14H34zM64 48h12l10 14H64z"/>
+      <g style="animation:artSpin 0.8s linear 0s infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#333" cx="36" cy="84" r="11"/><circle fill="#ccc" cx="36" cy="84" r="4"/><path stroke="#ccc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M36 75v18"/></g><g style="animation:artSpin 0.8s linear 0s infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#333" cx="86" cy="84" r="11"/><circle fill="#ccc" cx="86" cy="84" r="4"/><path stroke="#ccc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M86 75v18"/></g></g>
+      <path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M6 98h108"/></svg>
+</g>
+<text x="100.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">K</text>
+<text x="380.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">L</text>
+</svg>

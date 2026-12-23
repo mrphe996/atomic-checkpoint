@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="270" viewBox="0 0 560 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="270" fill="#fff"/>
+<path d="M55 20 L55 180 A40 40 0 0 0 135 180 L135 20" fill="none" stroke="#222222" stroke-width="3"/>
+<rect x="90.0" y="134.0" width="10.0" height="76.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="82.0" y="126.0" width="26.0" height="9.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<text x="95.0" y="68.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">dry air</text>
+<text x="95.0" y="255.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">P</text>
+<path d="M240 20 L240 180 A40 40 0 0 0 320 180 L320 20" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M242 160 L242 180 A38 38 0 0 0 318 180 L318 160 Z" fill="#CFE6F7" stroke="#1F5FBF" stroke-width="2"/>
+<rect x="275.0" y="134.0" width="10.0" height="76.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="267.0" y="126.0" width="26.0" height="9.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">air</text>
+<text x="280.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400"></text>
+<text x="348.0" y="175.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="400">water</text>
+<text x="280.0" y="255.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Q</text>
+<path d="M425 20 L425 180 A40 40 0 0 0 505 180 L505 20" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M427 108 L427 180 A38 38 0 0 0 503 180 L503 108 Z" fill="#CFE6F7" stroke="#1F5FBF" stroke-width="2"/>
+<rect x="427.0" y="95.0" width="76.0" height="13.0" rx="0" fill="#FFE08A" stroke="#222222" stroke-width="1.5"/>
+<rect x="460.0" y="134.0" width="10.0" height="76.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<rect x="452.0" y="126.0" width="26.0" height="9.0" rx="0" fill="#9AA6B5" stroke="#222222" stroke-width="2"/>
+<text x="465.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">oil on top</text>
+<line x1="465.0" y1="68.0" x2="465.0" y2="93.0" stroke="#222222" stroke-width="1.5"/>
+<text x="465.0" y="255.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">R</text>
+</svg>

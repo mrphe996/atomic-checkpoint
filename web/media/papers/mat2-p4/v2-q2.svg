@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="130" viewBox="0 0 520 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="130" fill="#fff"/>
+<rect x="20.0" y="10.0" width="150.0" height="46.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="95.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">1 second</text>
+<rect x="185.0" y="10.0" width="150.0" height="46.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="260.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">1 week</text>
+<rect x="350.0" y="10.0" width="150.0" height="46.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="425.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">1 minute</text>
+<rect x="100.0" y="72.0" width="150.0" height="46.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="175.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">1 day</text>
+<rect x="270.0" y="72.0" width="150.0" height="46.0" rx="8" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="345.0" y="102.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">1 month</text>
+</svg>

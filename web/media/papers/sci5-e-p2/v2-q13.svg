@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="340" viewBox="0 0 420 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="340" fill="#fff"/>
+<rect x="83.0" y="22.0" width="14.0" height="260.0" rx="7" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<line x1="90.0" y1="282.0" x2="90.0" y2="224.0" stroke="#DD0035" stroke-width="4"/>
+<circle cx="90.0" cy="290.0" r="10.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<line x1="97.0" y1="270.0" x2="109.0" y2="270.0" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="275.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">−10</text>
+<line x1="97.0" y1="262.3" x2="103.0" y2="262.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="254.7" x2="103.0" y2="254.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="247.0" x2="103.0" y2="247.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="239.3" x2="103.0" y2="239.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="231.7" x2="109.0" y2="231.7" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="236.7" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">−5</text>
+<line x1="97.0" y1="224.0" x2="103.0" y2="224.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="216.3" x2="103.0" y2="216.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="208.7" x2="103.0" y2="208.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="201.0" x2="103.0" y2="201.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="193.3" x2="109.0" y2="193.3" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="198.3" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">0</text>
+<line x1="97.0" y1="185.7" x2="103.0" y2="185.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="178.0" x2="103.0" y2="178.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="170.3" x2="103.0" y2="170.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="162.7" x2="103.0" y2="162.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="155.0" x2="109.0" y2="155.0" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">5</text>
+<line x1="97.0" y1="147.3" x2="103.0" y2="147.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="139.7" x2="103.0" y2="139.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="132.0" x2="103.0" y2="132.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="124.3" x2="103.0" y2="124.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="116.7" x2="109.0" y2="116.7" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="121.7" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">10</text>
+<line x1="97.0" y1="109.0" x2="103.0" y2="109.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="101.3" x2="103.0" y2="101.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="93.7" x2="103.0" y2="93.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="86.0" x2="103.0" y2="86.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="78.3" x2="109.0" y2="78.3" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="83.3" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">15</text>
+<line x1="97.0" y1="70.7" x2="103.0" y2="70.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="63.0" x2="103.0" y2="63.0" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="55.3" x2="103.0" y2="55.3" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="47.7" x2="103.0" y2="47.7" stroke="#222222" stroke-width="1"/>
+<line x1="97.0" y1="40.0" x2="109.0" y2="40.0" stroke="#222222" stroke-width="1.5"/>
+<text x="113.0" y="45.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">20</text>
+<text x="78.0" y="38.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">°C</text>
+<rect x="220.0" y="170.0" width="110.0" height="110.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2.5"/>
+<path d="M330 195 L 395 150" fill="none" stroke="#222222" stroke-width="7"/>
+<path d="M235 170 Q 275 115 315 170" fill="none" stroke="#222222" stroke-width="4"/>
+<text x="275.0" y="305.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">can of water</text>
+</svg>

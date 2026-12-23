@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="190" viewBox="0 0 520 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="190" fill="#fff"/>
+<rect x="20.0" y="10.0" width="200.0" height="42.0" rx="0" fill="#EAF1FB" stroke="#222222" stroke-width="1.5"/>
+<rect x="220.0" y="10.0" width="280.0" height="42.0" rx="0" fill="#EAF1FB" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="38.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">material</text>
+<text x="360.0" y="38.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">What the water does</text>
+<rect x="20.0" y="52.0" width="200.0" height="42.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="220.0" y="52.0" width="280.0" height="42.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">paper</text>
+<text x="360.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">goes in</text>
+<rect x="20.0" y="94.0" width="200.0" height="42.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="220.0" y="94.0" width="280.0" height="42.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">plastic</text>
+<text x="360.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">stays on top</text>
+<rect x="20.0" y="136.0" width="200.0" height="42.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="220.0" y="136.0" width="280.0" height="42.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">wool</text>
+<text x="360.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">goes in</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="340" fill="#fff"/>
+<line x1="200.0" y1="275.0" x2="200.0" y2="206.0" stroke="#222222" stroke-width="2"/><path d="M 204.8 215.9 L 200.0 206.0 L 195.2 215.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="270.4" y1="180.0" x2="416.8" y2="180.0" stroke="#222222" stroke-width="2"/><path d="M 406.8 184.8 L 416.8 180.0 L 406.8 175.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="225.9" y1="156.0" x2="313.4" y2="74.7" stroke="#222222" stroke-width="2"/><path d="M 309.4 85.0 L 313.4 74.7 L 302.9 78.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="454.1" y1="156.0" x2="366.6" y2="74.7" stroke="#222222" stroke-width="2"/><path d="M 377.1 78.0 L 366.6 74.7 L 370.6 85.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="143.9" y="278.0" width="112.2" height="44.0" rx="10" fill="#F3F7EF" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="200.0" y="306.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">seaweed</text>
+<rect x="132.6" y="158.0" width="134.7" height="44.0" rx="10" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="200.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">parrotfish</text>
+<rect x="420.8" y="158.0" width="118.5" height="44.0" rx="10" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="480.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">groupers</text>
+<rect x="267.2" y="28.0" width="145.5" height="44.0" rx="10" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="340.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">reef sharks</text>
+</svg>

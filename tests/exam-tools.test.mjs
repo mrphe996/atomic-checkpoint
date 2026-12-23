@@ -1,5 +1,6 @@
 // Exam-room tools: calculator arithmetic and the Periodic Table data (118 elements, checked against IUPAC values on a sample).
 // Run: node --test tests/exam-tools.test.mjs
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -36,4 +37,18 @@ test('periodic table data', () => {
   const dips = E.slice(1).filter((e, i) => num[i + 1] < num[i]).map(e => e.s);
   assert.deepEqual(dips, ['K', 'Ni', 'I', 'Pa', 'Np', 'Am', 'Hs']);   // Ar/K, Co/Ni, Te/I, Th/Pa, U/Np, Pu/Am, Bh/Hs: the known inversions, so no mass is in the wrong cell
   assert.ok(Object.keys(T.FAMILY).every(f => E.some(e => e.family === f)));
+});
+
+test('ESL papers: one recording or one text is one question with parts, in every Unit Test of Stages 3-9', () => {
+  const G = T.paperGroups([{ listen: { audio: 'a' } }, { listen: { audio: 'a' } }, { listen: { audio: 'b' } }, { ctx: 'x' }, { ctx: 'x' }, {}, {}]);
+  assert.deepEqual(G.label, ['1.1', '1.2', '2', '3.1', '3.2', '4', '5']);
+  assert.deepEqual(G.groups, [[0, 1], [2], [3, 4], [5], [6]]);
+  const dir = new URL('../web/content/', import.meta.url); let papers = 0;
+  for (const f of fs.readdirSync(dir).filter(f => /^stage2[3-9]-unit\d+\.json$/.test(f))) {
+    const C = JSON.parse(fs.readFileSync(new URL(f, dir)));
+    for (const form of ['A', 'B']) { const qs = C.tests[form], g = T.paperGroups(qs); papers++;
+      assert.deepEqual(g.groups.flat(), qs.map((_, i) => i), `${f} ${form}: every question once, in order`);
+      for (const key of [q => (q.listen || {}).audio, q => q.listen ? null : q.ctx]) { const at = {}; g.groups.forEach((ks, n) => ks.forEach(k => { const v = key(qs[k]); if (v) (at[v] = at[v] || new Set()).add(n); }));
+        for (const [v, s] of Object.entries(at)) assert.equal(s.size, 1, `${f} ${form}: “${v.slice(0, 40)}” is on one page`); } } }
+  assert.equal(papers, 126);
 });

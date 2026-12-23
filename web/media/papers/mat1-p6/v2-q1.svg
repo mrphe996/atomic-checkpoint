@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="0 0 520 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="260" fill="#fff"/>
+<rect x="10.0" y="10.0" width="500.0" height="240.0" rx="0" fill="#fff" stroke="#555" stroke-width="2"/>
+<line x1="140.0" y1="10.0" x2="140.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="325.0" y1="10.0" x2="325.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="10.0" y1="55.0" x2="510.0" y2="55.0" stroke="#222222" stroke-width="2"/>
+<line x1="10.0" y1="152.0" x2="510.0" y2="152.0" stroke="#222222" stroke-width="2"/>
+<text x="232.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">big</text>
+<text x="418.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">small</text>
+<text x="75.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">circle</text>
+<text x="75.0" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">not circle</text>
+<circle cx="232.0" cy="104.0" r="30.0" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+<path d="M 418.0 188.0 L 402.0 216.0 L 434.0 216.0 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
+</svg>

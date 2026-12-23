@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="220" viewBox="0 0 500 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="220" fill="#fff"/>
+<rect x="40.0" y="84.0" width="40.0" height="32.0" rx="4" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<path d="M 80.0 84.0 L 100.0 72.0 L 100.0 128.0 L 80.0 116.0 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<text x="60.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">torch</text>
+<circle cx="250.0" cy="100.0" r="30.0" fill="#F6A96B" stroke="#222222" stroke-width="2.5"/>
+<text x="250.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">ball</text>
+<rect x="440.0" y="15.0" width="16.0" height="170.0" rx="0" fill="#E8E2D6" stroke="#222222" stroke-width="2"/>
+<text x="448.0" y="209.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">wall</text>
+</svg>

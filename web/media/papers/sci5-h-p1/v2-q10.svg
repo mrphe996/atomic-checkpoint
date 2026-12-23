@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="190" viewBox="0 0 600 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="190" fill="#fff"/>
+<text x="150.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Omar's diary</text>
+<rect x="40.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="65.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 1</text>
+<line x1="48.0" y1="73.0" x2="82.0" y2="73.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="48.0" y1="85.0" x2="82.0" y2="85.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="48.0" y1="97.0" x2="82.0" y2="97.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="98.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="123.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 2</text>
+<line x1="106.0" y1="73.0" x2="140.0" y2="73.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="106.0" y1="85.0" x2="140.0" y2="85.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="106.0" y1="97.0" x2="140.0" y2="97.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="156.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="181.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 3</text>
+<line x1="164.0" y1="73.0" x2="198.0" y2="73.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="164.0" y1="85.0" x2="198.0" y2="85.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="164.0" y1="97.0" x2="198.0" y2="97.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="214.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="239.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 4</text>
+<line x1="222.0" y1="73.0" x2="256.0" y2="73.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="222.0" y1="85.0" x2="256.0" y2="85.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="222.0" y1="97.0" x2="256.0" y2="97.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="40.0" y="115.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="65.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 5</text>
+<line x1="48.0" y1="143.0" x2="82.0" y2="143.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="48.0" y1="155.0" x2="82.0" y2="155.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="48.0" y1="167.0" x2="82.0" y2="167.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="98.0" y="115.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="123.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 6</text>
+<line x1="106.0" y1="143.0" x2="140.0" y2="143.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="106.0" y1="155.0" x2="140.0" y2="155.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="106.0" y1="167.0" x2="140.0" y2="167.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="156.0" y="115.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="181.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 7</text>
+<line x1="164.0" y1="143.0" x2="198.0" y2="143.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="164.0" y1="155.0" x2="198.0" y2="155.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="164.0" y1="167.0" x2="198.0" y2="167.0" stroke="#777777" stroke-width="1.5"/>
+<text x="450.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Ana's diary</text>
+<rect x="340.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFF8DC" stroke="#222222" stroke-width="2"/>
+<text x="365.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 1</text>
+<line x1="348.0" y1="73.0" x2="382.0" y2="73.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="348.0" y1="85.0" x2="382.0" y2="85.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="348.0" y1="97.0" x2="382.0" y2="97.0" stroke="#777777" stroke-width="1.5"/>
+<rect x="398.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="423.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 2</text>
+<rect x="456.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="481.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 3</text>
+<rect x="514.0" y="45.0" width="50.0" height="62.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="539.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 4</text>
+<rect x="340.0" y="115.0" width="50.0" height="62.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="365.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 5</text>
+<rect x="398.0" y="115.0" width="50.0" height="62.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="423.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 6</text>
+<rect x="456.0" y="115.0" width="50.0" height="62.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="481.0" y="131.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">day 7</text>
+</svg>

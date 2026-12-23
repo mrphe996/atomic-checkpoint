@@ -1105,11 +1105,13 @@ body.exam-mode .top-in{flex:1}
 /* ---- multi-part questions: shared context, typed answers ---- */
 .qctx { background: #F5F8FD; border: 2px solid #C9D7EA; border-radius: 14px; padding: 14px 18px; margin: 4px 0 14px; }
 .qctx p { margin: 0 0 8px; line-height: 1.55; }
+.qctx summary { cursor: pointer; font-weight: 700; } .qctx[open] summary { margin-bottom: 8px; }
 .qctx .fig { margin: 8px auto; max-width: 560px; background: #fff; border-radius: 10px; }
 .qctx table.data { background: #fff; margin-top: 8px; }
 table.grid.data caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 6px; color: #0B2545; }
 .shortrow { margin: 10px 0; }
 .shortin { width: 100%; max-width: 32ch; font: inherit; font-size: 18px; padding: 10px 14px; border: 2px solid #8FA7C6; border-radius: 10px; }
+.shortin.line { max-width: none; }
 .shortin:focus, .gap:focus { outline: 3px solid #F3BF69; border-color: #0149AF; }
 p.cloze { font-size: 18px; line-height: 2.4; white-space: pre-line; }
 .gap { font: inherit; width: 11ch; padding: 4px 8px; margin: 0 4px; border: 0; border-bottom: 2px solid #0149AF; background: #FFF9EC; border-radius: 6px 6px 0 0; text-align: center; }
@@ -2333,7 +2335,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .skillsum{display:grid;gap:8px}.skillrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #EEF2F8;padding:6px 0}.skillrow b{min-width:190px}
 .lpics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}.lpics.n1{grid-template-columns:minmax(0,260px)}.lpics.n2{grid-template-columns:repeat(2,minmax(0,260px))}.lpics.n3{grid-template-columns:repeat(3,1fr)}
 .lpic{margin:0;background:#fff;border:1px solid #DCE6F5;border-radius:12px;padding:10px 8px 8px;box-shadow:0 2px 0 #E6EEF8;text-align:center}
-.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:#F2F6FC;border-radius:8px;padding:12px 4px;white-space:pre;overflow:hidden}
+.lpic .lpe{display:block;font-size:40px;line-height:1.25;background:#F2F6FC;border-radius:8px;padding:12px 4px;white-space:pre-wrap;overflow:hidden}.lpic .lpe:has(svg+svg) svg{width:44%;min-width:44px;max-width:80px;height:auto}.lpic .lpe:has(svg+svg+svg) svg{width:30%}
 .lpic figcaption{font-size:13px;font-weight:700;color:#3A4A5E;margin-top:6px}
 @media (max-width:720px){.lpics,.lpics.n3{grid-template-columns:repeat(2,1fr)}.lpic .lpe{font-size:36px}}
 
@@ -3039,7 +3041,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 /* phones: the practice room header in two short rows (title; tools) and the three levels side by side, so the question shows sooner */
 @media (max-width:640px){
   .fhead{gap:8px;padding:10px 0 6px}
-  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 0;min-width:0;height:40px;padding:0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
+  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 0;min-width:0;height:40px;padding:0 4px;gap:3px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
   .fhead #reportQ{flex:0 0 44px}
   .fhead .flong{display:none}
   .flevels{flex-wrap:nowrap;gap:6px}
@@ -3064,7 +3066,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   #setWeekly{width:22px;height:22px}
   .sphear{padding:10px 0;margin:-6px 0}
 }
-@media (max-width:360px){.fhead{gap:6px}.fhead .fwbtn,.fhead .fexit{font-size:13px;padding:0 4px}}
+@media (max-width:360px){.fhead{gap:5px}.fhead .fwbtn,.fhead .fexit{font-size:12.5px;padding:0 2px;gap:1px}.fhead #reportQ{flex-basis:34px}}
 .fcopy .fco{display:block;font-size:13px;color:var(--muted)}.fcopy .fco b{color:var(--ink)}
 /* class tests: the tag on a test row, and the question picker */
 .cttag{display:inline-block;font-size:12px;font-weight:700;background:#E3F5FA;color:#222222;border:1px solid #CACACA;border-radius:999px;padding:1px 9px;vertical-align:2px}
@@ -3382,3 +3384,8 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .skhero{display:flex;flex-direction:column;gap:14px;padding:28px 24px;border-radius:20px;background:#E8F9E8}
 .skhero span{display:flex;gap:12px;flex-wrap:wrap}.skhero .skbtn{width:160px}
 .sk.skmap{width:100%;aspect-ratio:4/3;height:auto;border-radius:20px}
+/* one recording or text with its parts 1.1, 1.2 … on one page (LISTEN-GROUP-01) */
+.expart{border-top:2px solid var(--line);padding-top:18px;margin-top:22px;scroll-margin-top:90px}
+.exq .expart .qp{font-size:20px!important;margin:10px 0}
+.exparth{align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.expn{font-size:18px;font-weight:700;color:var(--ink)}

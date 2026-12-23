@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="235" viewBox="0 0 520 235" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="235" fill="#fff"/>
+<path d="M 167.5 45.0 L 205.0 110.0 L 167.5 175.0 L 92.5 175.0 L 55.0 110.0 L 92.5 45.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="2"/>
+<text x="130.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">7 cm each side</text>
+<text x="130.0" y="115.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">P</text>
+<path d="M 418.7 40.7 L 459.3 81.3 L 459.3 138.7 L 418.7 179.3 L 361.3 179.3 L 320.7 138.7 L 320.7 81.3 L 361.3 40.7 Z" fill="#FCE9D8" stroke="#222222" stroke-width="2"/>
+<text x="390.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">5 cm each side</text>
+<text x="390.0" y="115.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Q</text>
+</svg>

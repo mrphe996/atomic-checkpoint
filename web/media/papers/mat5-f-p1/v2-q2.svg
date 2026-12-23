@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="360" height="200" fill="#fff"/>
+<rect x="50.0" y="30.0" width="240.0" height="120.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">8 m</text>
+<text x="318.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">4 m</text>
+</svg>

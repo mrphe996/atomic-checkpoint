@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="200" viewBox="0 0 520 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="200" fill="#fff"/>
+<rect x="40.0" y="20.0" width="140.0" height="140.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<text x="110.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<rect x="250.0" y="30.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="310.0" y="30.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="370.0" y="30.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="430.0" y="30.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="250.0" y="90.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="310.0" y="90.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="370.0" y="90.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="430.0" y="90.0" width="60.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<text x="370.0" y="188.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+</svg>

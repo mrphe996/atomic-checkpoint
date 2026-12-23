@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="290" viewBox="0 0 520 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="290" fill="#fff"/>
+<path d="M255 225 Q250 260 258 286" fill="none" stroke="#3E7D3A" stroke-width="8"/>
+<path d="M252 205 Q150 190 130 70 Q215 75 254 185 Z" fill="#F7C6D9" stroke="#222222" stroke-width="2"/>
+<path d="M268 205 Q370 190 390 70 Q305 75 266 185 Z" fill="#F7C6D9" stroke="#222222" stroke-width="2"/>
+<path d="M255 232 Q200 232 178 195 Q225 196 260 218 Z" fill="#9CCB86" stroke="#222222" stroke-width="2"/>
+<path d="M265 232 Q320 232 342 195 Q295 196 260 218 Z" fill="#9CCB86" stroke="#222222" stroke-width="2"/>
+<path d="M245 205 Q215 140 205 92" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M275 205 Q305 140 315 92" fill="none" stroke="#222222" stroke-width="3"/>
+<ellipse cx="204.0" cy="82.0" rx="10.0" ry="17.0" fill="#FFD54A" stroke="#222222" stroke-width="2"/>
+<ellipse cx="316.0" cy="82.0" rx="10.0" ry="17.0" fill="#FFD54A" stroke="#222222" stroke-width="2"/>
+<ellipse cx="260.0" cy="196.0" rx="26.0" ry="34.0" fill="#CDE7B0" stroke="#222222" stroke-width="2.5"/>
+<rect x="255.0" y="80.0" width="10.0" height="84.0" rx="0" fill="#CDE7B0" stroke="#222222" stroke-width="2"/>
+<ellipse cx="260.0" cy="76.0" rx="20.0" ry="9.0" fill="#9CCB86" stroke="#222222" stroke-width="2"/>
+<circle cx="250.0" cy="190.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="268.0" cy="200.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="256.0" cy="212.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<line x1="80.0" y1="42.0" x2="204.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="204.0" cy="80.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="66.0" y="49.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="700">P</text>
+<line x1="440.0" y1="42.0" x2="270.0" y2="76.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="270.0" cy="76.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="454.0" y="49.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="700">Q</text>
+<line x1="80.0" y1="150.0" x2="170.0" y2="130.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="170.0" cy="130.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="66.0" y="157.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="700">R</text>
+<line x1="440.0" y1="250.0" x2="318.0" y2="214.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="318.0" cy="214.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="454.0" y="257.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="700">S</text>
+</svg>

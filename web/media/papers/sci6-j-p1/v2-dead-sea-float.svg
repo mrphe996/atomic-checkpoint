@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="340" fill="#fff"/>
+<rect x="0.0" y="190.0" width="720.0" height="150.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<rect x="430.0" y="185.0" width="190.0" height="30.0" rx="15" fill="#F2C9B0" stroke="#222222" stroke-width="2"/>
+<path d="M 604 204 L 604 178 Q 618 170 632 178 L 632 198 Z" fill="#F2C9B0" stroke="#222222" stroke-width="2"/>
+<rect x="230.0" y="183.0" width="215.0" height="42.0" rx="20" fill="#0149AF" stroke="#222222" stroke-width="2"/>
+<circle cx="205.0" cy="184.0" r="22.0" fill="#F2C9B0" stroke="#222222" stroke-width="2"/>
+<path d="M 183 180 Q 205 148 228 178" fill="#333333" stroke="#222222" stroke-width="2"/>
+<path d="M 300 188 L 318 140 L 330 144 L 322 190 Z" fill="#F2C9B0" stroke="#222222" stroke-width="2"/>
+<rect x="292.0" y="106.0" width="66.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="325.0" y1="106.0" x2="325.0" y2="146.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="0.0" y="190.0" width="720.0" height="150.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0" fill-opacity="0.72"/>
+<line x1="0.0" y1="190.0" x2="720.0" y2="190.0" stroke="#0149AF" stroke-width="2"/>
+<line x1="43.0" y1="237.0" x2="30.0" y2="190.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="30.0" cy="190.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="52.0" y="242.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">surface of the water</text>
+<text x="205.0" y="134.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Noa</text>
+<text x="600.0" y="300.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="600">the Dead Sea</text>
+</svg>

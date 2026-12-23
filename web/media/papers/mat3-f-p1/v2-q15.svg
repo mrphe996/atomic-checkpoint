@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="170" viewBox="0 0 600 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="170" fill="#fff"/>
+<rect x="30.0" y="15.0" width="540.0" height="60.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="50.0" y="52.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="400">Walk: 50 minutes</text>
+<rect x="30.0" y="90.0" width="540.0" height="60.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="50.0" y="127.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="400">Bus: wait 10 minutes, ride 25 minutes</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="170" fill="#fff"/>
+<circle cx="90.0" cy="80.0" r="66.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M90 80 L90.0 14.0 A66 66 0 0 1 156.0 80.0 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M90 80 L156.0 80.0 A66 66 0 0 1 90.0 146.0 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M90 80 L90.0 146.0 A66 66 0 0 1 24.0 80.0 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M90 80 L24.0 80.0 A66 66 0 0 1 90.0 14.0 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="320.0" cy="85.0" r="0.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<rect x="250.0" y="20.0" width="132.0" height="132.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="250.0" y="20.0" width="33.0" height="132.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="283.0" y="20.0" width="33.0" height="132.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="316.0" y="20.0" width="33.0" height="132.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<rect x="349.0" y="20.0" width="33.0" height="132.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+</svg>

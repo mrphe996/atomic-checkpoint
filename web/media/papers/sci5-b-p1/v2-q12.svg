@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="260" fill="#fff"/>
+<line x1="30.0" y1="80.0" x2="150.0" y2="80.0" stroke="#E8A200" stroke-width="3"/><path d="M 141.9 83.9 L 150.0 80.0 L 141.9 76.1 Z" fill="#E8A200" stroke="#E8A200" stroke-width="1"/>
+<line x1="30.0" y1="130.0" x2="150.0" y2="130.0" stroke="#E8A200" stroke-width="3"/><path d="M 141.9 133.9 L 150.0 130.0 L 141.9 126.1 Z" fill="#E8A200" stroke="#E8A200" stroke-width="1"/>
+<line x1="30.0" y1="180.0" x2="150.0" y2="180.0" stroke="#E8A200" stroke-width="3"/><path d="M 141.9 183.9 L 150.0 180.0 L 141.9 176.1 Z" fill="#E8A200" stroke="#E8A200" stroke-width="1"/>
+<text x="80.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">sunlight</text>
+<circle cx="330.0" cy="130.0" r="100.0" fill="#6FA8E8" stroke="#222222" stroke-width="1.5"/>
+<path d="M330,30 A100,100 0 0 1 330,230 Z" fill="#24345C" stroke="#24345C" stroke-width="2"/>
+<circle cx="230.0" cy="130.0" r="7.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="252.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<circle cx="430.0" cy="130.0" r="7.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="455.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+</svg>

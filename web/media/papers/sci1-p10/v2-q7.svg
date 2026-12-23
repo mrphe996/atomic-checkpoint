@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="160" fill="#fff"/>
+<rect x="95.0" y="40.0" width="110.0" height="80.0" rx="0" fill="#E3BC86" stroke="#222222" stroke-width="2.5"/>
+<rect x="88.0" y="28.0" width="124.0" height="18.0" rx="0" fill="#D9A86C" stroke="#222222" stroke-width="2.5"/>
+<text x="150.0" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="700">?</text>
+<text x="150.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">box K</text>
+<rect x="315.0" y="40.0" width="110.0" height="80.0" rx="0" fill="#E3BC86" stroke="#222222" stroke-width="2.5"/>
+<rect x="308.0" y="28.0" width="124.0" height="18.0" rx="0" fill="#D9A86C" stroke="#222222" stroke-width="2.5"/>
+<text x="370.0" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="700">?</text>
+<text x="370.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">box L</text>
+</svg>

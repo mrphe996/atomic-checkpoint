@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="200" viewBox="0 0 520 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="200" fill="#fff"/>
+<rect x="30.0" y="20.0" width="200.0" height="135.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M70 120 q60 -90 120 0 q-60 40 -120 0 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<circle cx="105.0" cy="100.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="120.0" cy="85.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="135.0" cy="110.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="150.0" cy="95.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="125.0" cy="125.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="160.0" cy="115.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="100.0" cy="120.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="140.0" cy="75.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<rect x="290.0" y="20.0" width="200.0" height="135.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M330 120 q60 -90 120 0 q-60 40 -120 0 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<circle cx="365.0" cy="100.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="380.0" cy="85.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="395.0" cy="110.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="410.0" cy="95.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="385.0" cy="125.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="420.0" cy="115.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="360.0" cy="120.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="400.0" cy="75.0" r="4.0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<circle cx="185.0" cy="60.0" r="16.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<circle cx="180.0" cy="57.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="191.0" cy="66.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="130.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">K: with a ladybird</text>
+<text x="390.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">L: no ladybird</text>
+</svg>

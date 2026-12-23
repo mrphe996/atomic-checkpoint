@@ -1,14 +1,14 @@
 // One Edge Function: /api/submit-test, /api/start-test, /api/marking, /api/account, /api/admin, /api/challenge  (+ /api/health self-check)
 // Shared code is imported from the commit-pinned public repo; answer keys come from ./units.js locally, or are unsealed at cold start (sealed.js) when built with EDGE_SEALED=1.
-import { handle as submitTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/submit-test.js';
-import { handle as marking } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/marking.js';
-import { handle as startTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/start-test.js';
-import { handle as account } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/account.js';
-import { handle as admin } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/admin.js';
-import { handle as aiMark } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/ai-mark.js';
-import { handle as challenge } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/challenge.js';
-import { handle as speak } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/speak.js';
-import { G, setUnits, getUser } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/27a670cc5c6ceb633bdc2ff0c34fc34f4534807a/supabase/functions/_shared/supa.js';
+import { handle as submitTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/submit-test.js';
+import { handle as marking } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/marking.js';
+import { handle as startTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/start-test.js';
+import { handle as account } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/account.js';
+import { handle as admin } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/admin.js';
+import { handle as aiMark } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/ai-mark.js';
+import { handle as challenge } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/challenge.js';
+import { handle as speak } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/speak.js';
+import { G, setUnits, getUser } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/8d1273ee3a2d11462b4b70bb055deeb2b61290fc/supabase/functions/_shared/supa.js';
 import * as KEYS from './sealed.js';
 const { UNITS } = KEYS;
 const openSealed = (KEYS as { openSealed?: (u: string) => Promise<Uint8Array> }).openSealed;   // sealed builds only
@@ -73,12 +73,21 @@ async function health() {
   }
   return { ok: true, sha256: sha, papers };
 }
+// a number key is typed the way the question asks: the stored value, as a fraction, or rounded (2 d.p. etc.)
+// deno-lint-ignore no-explicit-any
+function numKey(q: any): string {
+  const v = Number(q.answer), c = [String(q.answer)];
+  for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n - v * d) < 1e-7) { c.push(`${n}/${d}`); break; } }
+  for (let k = 0; k <= 4; k++) c.push(v.toFixed(k));
+  for (let k = 1; k <= 4; k++) c.push(String(+v.toPrecision(k)));
+  return c.find((x) => G.grade(q, { v: x, u: q.unit }).ok) || c[0];
+}
 // deno-lint-ignore no-explicit-any
 function right(q: any): unknown {
   switch (q.type) {
     case 'mcq': return q.options.findIndex((o: any) => o.ok);
     case 'multi': return q.options.map((o: any, i: number) => (o.ok ? i : -1)).filter((i: number) => i >= 0);
-    case 'num': case 'scale': return { v: String(q.answer), u: q.unit };
+    case 'num': case 'scale': return { v: numKey(q), u: q.unit };
     case 'label': return { ...q.spots };
     case 'order': return q.items.slice();
     case 'match': return Object.fromEntries(q.pairs.map((p: any) => [p.l, p.r]));

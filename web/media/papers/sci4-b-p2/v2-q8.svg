@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="260" fill="#fff"/>
+<rect x="40.0" y="55.0" width="60.0" height="30.0" rx="4" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<rect x="40.0" y="175.0" width="60.0" height="30.0" rx="4" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<rect x="200.0" y="35.0" width="14.0" height="70.0" rx="0" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<rect x="520.0" y="155.0" width="14.0" height="70.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="103.0" y1="115.0" x2="197.0" y2="115.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="103.0" y1="108.0" x2="103.0" y2="122.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="197.0" y1="108.0" x2="197.0" y2="122.0" stroke="#222222" stroke-width="1.5"/>
+<text x="150.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">1 m</text>
+<line x1="103.0" y1="235.0" x2="517.0" y2="235.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="103.0" y1="228.0" x2="103.0" y2="242.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="517.0" y1="228.0" x2="517.0" y2="242.0" stroke="#222222" stroke-width="1.5"/>
+<text x="310.0" y="255.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">3 m</text>
+<text x="70.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">torch</text>
+<text x="70.0" y="165.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">torch</text>
+<text x="235.0" y="75.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">silver strip</text>
+<text x="510.0" y="140.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">white strip</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="190" fill="#fff"/>
+<rect x="30.0" y="15.0" width="340.0" height="34.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="100.0" y="38.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">ride P</text>
+<text x="300.0" y="38.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">2.5 km</text>
+<rect x="30.0" y="57.0" width="340.0" height="34.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="100.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">ride Q</text>
+<text x="300.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">3.8 km</text>
+<rect x="30.0" y="99.0" width="340.0" height="34.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="100.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">ride R</text>
+<text x="300.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">4.7 km</text>
+<rect x="30.0" y="141.0" width="340.0" height="34.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="100.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">ride S</text>
+<text x="300.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">6.2 km</text>
+</svg>

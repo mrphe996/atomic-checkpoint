@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="190" viewBox="0 0 460 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="460" height="190" fill="#fff"/>
+<path d="M130 80 Q140 175 230 175 Q320 175 330 80 Z" fill="#C9CFD8" stroke="#222222" stroke-width="2"/>
+<ellipse cx="230.0" cy="80.0" rx="100.0" ry="18.0" fill="#E8EBF0" stroke="#222222" stroke-width="1.5"/>
+<line x1="345.0" y1="45.0" x2="400.0" y2="20.0" stroke="#222222" stroke-width="7"/>
+<ellipse cx="340.0" cy="50.0" rx="16.0" ry="10.0" fill="#C9CFD8" stroke="#222222" stroke-width="1.5" transform="rotate(-25 340.0 50.0)"/>
+<text x="230.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">ting!</text>
+<text x="80.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">metal bowl</text>
+<text x="420.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">spoon</text>
+</svg>

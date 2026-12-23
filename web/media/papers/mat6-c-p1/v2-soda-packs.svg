@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="212" viewBox="0 0 620 212" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="212" fill="#fff"/>
+<g transform="translate(0 -64)">
+<line x1="40.0" y1="190.0" x2="580.0" y2="190.0" stroke="#222222" stroke-width="3"/>
+<rect x="93.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="107.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="107.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="127.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="141.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="141.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="161.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="175.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="175.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="195.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="209.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="209.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="86.0" y="116.0" width="144.0" height="14.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="102.0" y="206.0" width="112.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="158.0" y="227.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">pack of 4</text>
+<text x="158.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">$3.40</text>
+<rect x="343.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="357.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="357.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="377.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="391.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="391.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="411.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="425.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="425.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="445.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="459.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="459.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="479.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="493.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="493.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="513.0" y="92.0" width="28.0" height="98.0" rx="5" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<ellipse cx="527.0" cy="92.0" rx="14.0" ry="5.0" fill="#EFEFEF" stroke="#287C34" stroke-width="2"/>
+<circle cx="527.0" cy="142.0" r="9.0" fill="#FFFFFF" stroke="#287C34" stroke-width="1.5"/>
+<rect x="336.0" y="116.0" width="212.0" height="14.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="386.0" y="206.0" width="112.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="442.0" y="227.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">pack of 6</text>
+<text x="442.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">$5.16</text>
+</g>
+</svg>

@@ -1,0 +1,381 @@
+@ stage6-unit01 1.1 O1
+? Data | A nurse tests the blood in two blood vessels of a leg. Which vessel takes blood back to the heart?
+D Vessel;Oxygen in the blood | A;a lot | B;a little
+H What do the muscles in the leg take out of the blood?
+R Blood comes to the leg with a lot of oxygen. The muscles use some of it. So the blood that goes back to the heart has less oxygen. That is vessel B, a vein.
+- Vessel A | This blood still has a lot of oxygen. It is on its way to the leg. |
+= Vessel B | Correct. The leg has used some of the oxygen. |
+- Both vessels | One vessel brings blood to the leg and the other takes it away. |
+- Neither of them | Blood must go back to the heart, or it cannot go round again. |
+? Reasoning | Ravi runs for ten minutes and his heart beats much faster. Explain why his heart needs to beat faster.
+T explain
+K What do his muscles need when he runs? | (needs?|needed|uses?|used|get|gets|want|wants|require\w*|for) (?:(?!less|no|fewer|not)\w+ ){0,3}(oxygen|energy|food|glucose) | more (oxygen|energy|food|glucose) | (oxygen|energy) (\w+ ){0,3}(faster|quickly)
+K What brings it to the muscles? | blood | pumps?|pumped|pumping
+M His muscles need more oxygen, so the heart pumps blood to them faster.
+H What do working muscles use? What carries it to them?
+R When Ravi runs, his muscles work hard and need more oxygen and food. The blood carries these, so the heart beats faster to pump blood to the muscles more quickly.
++ His muscles need more oxygen so the heart pumps more blood.
++ The heart must pump blood faster because the body needs more energy.
++ Because blood carries oxygen and his muscles need it.
+x His muscles need less oxygen so the heart pumps blood faster.
+x Because he is hot.
+x Because his lungs are big.
++ When he runs his muscles use more oxygen. The heart pumps the blood faster to bring it.
++ to give more oxygen to the muscles in the blood
+x The heart beats faster because he runs faster.
+
+@ stage6-unit01 1.2 O3
+? Data | Scientists measure the air that we breathe in and the air that we breathe out. What do the numbers show?
+D Gas;Air we breathe in;Air we breathe out | oxygen;21%;16% | nitrogen;78%;78% | carbon dioxide;0.04%;4%
+H Compare the two numbers in each row. Which gas goes down and which gas goes up?
+R Oxygen goes down from 21% to 16%, so the body takes some of it. Carbon dioxide goes up from 0.04% to 4%, so the body gives it out.
+- We breathe in only oxygen. | Most of the air that we breathe in is nitrogen. |
+- We use all of the oxygen. | There is still 16% oxygen in the air that we breathe out. |
+= We take in some oxygen and give out carbon dioxide. | Correct. Oxygen goes down and carbon dioxide goes up. |
+- The body uses a lot of nitrogen. | Nitrogen is 78% in both columns. |
+? Reasoning | A person’s diaphragm is weak and cannot move down very far. How does this change each breath?
+H What does the diaphragm do when you breathe in? What does this do to the space in your chest?
+R When the diaphragm moves down, the chest gets bigger and air comes into the lungs. If it moves only a little, the chest gets only a little bigger, so less air comes in.
+- More air comes in. | The chest gets less space, not more. |
+= Less air comes in. | Correct. The space in the chest gets only a little bigger. |
+- No air can go out. | Air can still go out when the chest gets smaller. |
+- The air goes into the stomach. | Air goes down the windpipe into the lungs. |
+
+@ stage6-unit01 1.3 O5
+? Data | The table shows the average height of many girls and boys. What do the numbers show?
+D Age;Girls;Boys | 9 years;133 cm;134 cm | 11 years;145 cm;143 cm | 15 years;162 cm;170 cm
+H Look at each age. Who is taller at 11? Who is taller at 15?
+R At 11, girls are a little taller on average, because puberty often starts earlier in girls. At 15, boys are taller on average.
+- Boys are taller at every age. | Look at the row for 11 years. |
+- Girls stop growing at 11. | Girls grow from 145 cm to 162 cm after 11. |
+= Girls are taller on average at 11, but not at 15. | Correct. Puberty often starts earlier in girls. |
+- Every girl of 11 is 145 cm tall. | 145 cm is an average. Some girls are taller and some are shorter. |
+? Reasoning | A frog lays hundreds of eggs and swims away. A human mother usually has one baby and looks after it for years. Why does the frog need so many eggs?
+H What happens to most frog eggs and tadpoles in a pond?
+R Nobody looks after the frog’s eggs, so many are eaten or die. If there are hundreds of eggs, a few can still grow into adult frogs.
+= Many of them are eaten or die. | Correct. Only a few grow into adult frogs. |
+- Each frog needs hundreds of eggs to grow. | One frog grows from one egg. |
+- Frog eggs are heavier than babies. | Frog eggs are very small. |
+- Frogs do not reproduce. | Laying eggs is a part of their reproduction. |
+
+@ stage6-unit01 1.4 O6
+? Data | Two villages have malaria. People in village A get nets for their beds. Village B gets no nets. What can we conclude?
+D Village;People ill last year;People ill this year | A (nets);120;40 | B (no nets);110;115
+H Compare how the number changes in each village. Why do we need village B?
+R In village A, the number goes down from 120 to 40. In village B, with no nets, it does not go down. So the nets most likely help to stop mosquito bites.
+- The nets make people ill. | Fewer people are ill in village A this year. |
+- Malaria went down in both villages. | In village B it went from 110 to 115. |
+= The nets most likely help. | Correct. The number went down only in the village with nets. |
+- Nobody in village A can get malaria now. | 40 people in village A were still ill this year. |
+? Reasoning | Ana has asthma. Ben does not want to sit next to her because he thinks that he can catch it. What should his teacher tell him?
+H Can every disease pass from one person to another?
+R Asthma is not infectious. No germ passes from Ana to Ben, so he cannot catch it from her. Ben can sit next to her.
+- He is right, because every disease is infectious. | Some diseases cannot pass from person to person. |
+= Asthma is not infectious, so he cannot catch it. | Correct. No germ passes from Ana to Ben. |
+- He can catch it only if they share a pencil. | Asthma does not pass from person to person at all. |
+- A mosquito carries asthma from Ana to him. | Some mosquitoes carry malaria, not asthma. |
+
+@ stage6-unit02 2.1 O1
+? Data | A solid is heated slowly. Its temperature is measured every minute. What happens between minute 2 and minute 4?
+D Minute;Temperature | 0;20 °C | 1;42 °C | 2;60 °C | 3;60 °C | 4;60 °C | 5;74 °C
+H The heater is still on. Why does the temperature not go up for some time?
+R The temperature stays at 60 °C while the solid melts. The heat changes the solid into a liquid. So 60 °C is its melting point.
+- The heater is off. | The heater is on all the time. |
+= The solid is melting. | Correct. 60 °C is its melting point. |
+- The solid is getting colder. | The temperature stays the same. It does not go down. |
+- The liquid is freezing. | It is being heated, so it does not freeze. |
+? Reasoning | A teacher has two clear liquids with no smell. One is pure water. How can the teacher find out safely which one it is?
+H Which numbers help scientists to name a substance?
+R Pure water boils at 100 °C. The teacher can heat a little of each and read the thermometer. Tasting an unknown liquid is never safe.
+- Taste a little of each one | Never taste a liquid that you do not know. |
+- Look at their colour | Both are clear, so the colour does not help. |
+- Pour them into two different glasses | Every liquid takes the shape of its container. |
+= Measure the temperature at which each one boils | Correct. Pure water boils at 100 °C. |
+
+@ stage6-unit02 2.2 O3
+? Data | A small ball is stuck with wax to the end of each rod. The other end is heated. The ball drops when the wax melts. Which material is the best choice for a pan handle, if you look only at heat?
+D Rod;Time until the ball drops | copper;20 s | steel;75 s | special plastic;more than 600 s
+H Do you want the heat to get to your hand quickly or slowly?
+R Heat travels very slowly through the plastic. A handle must keep heat away from your hand, so the plastic is the best thermal insulator here.
+- Copper | Heat gets to the end in only 20 s. Your hand would burn. |
+- Steel | Heat gets to the end in 75 s. One material is much slower. |
+= The special plastic | Correct. Heat travels through it very slowly. |
+- All of them are the same | The three times are very different. |
+? Reasoning | On a cold morning, a metal bar and a wooden bar in the park are both at 5 °C. The metal bar feels much colder to your hand. Why?
+H Your hand is warm. Which bar takes the heat away from your hand faster?
+R Both bars have the same temperature. Metal is a good thermal conductor, so it takes heat away from your warm hand quickly. Wood does this slowly.
+- The metal bar has a lower temperature. | Both bars are at 5 °C. |
+- Wood makes its own heat. | Wood does not make heat here. |
+- Cold comes out of the metal into your hand. | Heat moves from your warm hand to the cold bar. |
+= Metal takes heat from your hand faster. | Correct. Metal is a good thermal conductor. |
+
+@ stage6-unit02 2.3 O5
+? Data | A pupil puts 40 g of salt into 250 g of water and stirs for a long time. Then 10 g of salt is still solid at the bottom. What is the mass of the salt solution above it?
+T num
+A 280 | g | g,ml
+E 290 | That is all of the salt. 10 g of it did not dissolve.
+E 250 | That is only the water. The dissolved salt is in the solution too.
+E 300 | Check how much salt dissolved: 40 g take away 10 g.
+E 30 | That is the salt that dissolved. Add the water.
+H First find how much salt dissolved. A solution is the water and the dissolved salt together.
+R 40 − 10 = 30, so 30 g of salt dissolved. The solution has a mass of 250 + 30 = 280 g.
+? Reasoning | Sand and salt are mixed in water. You want clean, dry salt. What must you do, and in which order?
+H Which one can a filter take out? Where is the salt after that?
+R First filter the mixture. The sand stays in the paper, and the salt solution goes through. Then let the water evaporate, and dry salt is left.
+- Evaporate the water, then filter the dry solids | Then the sand and salt are mixed again. |
+= Filter it, then evaporate the water that goes through | Correct. The filter takes out the sand, and evaporation leaves the salt. |
+- Filter it, then keep the solid in the paper | The solid in the paper is sand. |
+- Use a magnet, then filter | Sand and salt are not magnetic. |
+
+@ stage6-unit02 2.4 O7
+? Data | A tablet fizzes in a bottle of water. The class weighs everything before and after. Why are the two results different?
+D Bottle;Before;After | closed;105 g;105 g | open;105 g;103 g
+H Fizzing makes a gas. Where can the gas go in each bottle?
+R The reaction makes a gas. In the closed bottle the gas stays in, so the mass is the same. In the open bottle 2 g of gas goes out into the air.
+= Gas goes out of the open bottle. | Correct. In the closed bottle the gas cannot leave. |
+- No reaction happens in the closed bottle. | The tablet fizzes in both bottles. |
+- The gas has no mass. | Then the open bottle would still be 105 g. |
+- The water in the open bottle freezes. | Fizzing does not freeze the water, and ice has the same mass. |
+? Reasoning | A candle burns for an hour and gets much shorter. Only a little wax runs down the side. Where has most of the wax gone?
+H Is burning a reversible change? What does it make?
+R The wax burns. It reacts with oxygen from the air and makes new substances: carbon dioxide and water vapour. These gases go into the air.
+- It melted and disappeared. | Melted wax is still wax. It does not disappear. |
+- It went into the string of the candle and stayed there. | The string is too small to hold so much wax. |
+= It burned and became new gases. | Correct. It made carbon dioxide and water vapour. |
+- It turned into light only. | Burning gives out light, but the wax becomes new substances. |
+
+@ stage6-unit03 3.1 O1
+? Prediction | Hot lava runs into the cold sea. Other lava from the same volcano stays in the middle of a thick, hot flow. Compare the crystals in the two rocks.
+H Which lava cools faster? Do crystals have time to grow?
+R Lava cools very quickly in the sea, so the crystals have no time to grow. In the middle of a thick flow it cools more slowly, so the crystals are bigger.
+- The crystals are bigger in the sea rock. | Cold water cools the lava fast. Do crystals have time to grow? |
+= The crystals are smaller in the sea rock. | Correct. It cooled too fast for big crystals. |
+- They are the same because the lava is the same. | The lava is the same, but the time to cool is different. |
+- Only the sea rock is igneous. | Both rocks come from lava, so both are igneous. |
+? Reasoning | A rock has a few big crystals inside a mass of very tiny crystals. What could have happened to the magma?
+H What makes big crystals? What makes tiny crystals? Can both happen, one after the other?
+R Big crystals grow when magma cools slowly underground. Then the magma came up to the surface and the rest cooled fast, so its crystals are tiny.
+- It cooled fast all the time. | Then there would be no big crystals. |
+- It cooled slowly all the time. | Then all the crystals would be big. |
+- It never melted. | Igneous rock comes from melted rock. |
+= It cooled slowly first and then fast. | Correct. First the big crystals grew, then the tiny ones. |
+
+@ stage6-unit03 3.2 O3
+? Data | The layers of a cliff have never been turned over. What does the cliff tell us about this place?
+D Layer;What is in it | top;prints of leaves and roots | middle;footprints in old mud | bottom;shells of sea animals
+H Which layer is the oldest? What was the place like at that time?
+R The bottom layer is the oldest. It has sea shells, so the place was under the sea. Later it became mud and then land with plants.
+- It was land first and then sea. | The oldest layer is at the bottom, and it has sea shells. |
+- It was always under the sea. | Leaves, roots and footprints come from land. |
+= It was sea first and later land. | Correct. The sea shells are in the oldest layer. |
+- The plants are older than the shells. | The plants are in the top layer, so they are younger. |
+? Reasoning | Sam looks for fossils in granite, but he never finds one. Why is granite a bad place to look?
+H How does granite form? What would happen to a dead animal there?
+R Granite forms from very hot magma deep underground. No animals live there, and the heat would destroy any remains. Fossils are found mostly in sedimentary rock.
+= Granite forms from very hot magma. | Correct. Remains of living things cannot last in it. |
+- Granite is too young. | Many granites are very old. |
+- Fossils are only in ice. | Most fossils are in sedimentary rock. |
+- Granite has too many layers. | Granite has crystals, not layers of sediment. |
+
+@ stage6-unit03 3.3 O4
+? Reasoning | A piece of limestone has many clear shell fossils. The marble that forms from this limestone has almost no clear fossils. Why?
+H What changes limestone into marble? What does this do to the shapes inside?
+R Heat and pressure change limestone into marble. New crystals grow in the rock, and the shapes of the shells are lost.
+- The shells swim away. | The animals died millions of years ago. |
+- Marble is made from lava. | Marble forms from limestone. |
+- Rain washes the shells out. | This happens deep underground, not in the rain. |
+= Heat and pressure change the crystals. | Correct. The shapes of the shells are lost. |
+? Prediction | A grain of sand breaks off a granite mountain. After a very long time it is part of a metamorphic rock. Which path did it take?
+H What must happen to loose sand before heat and pressure can change it as a rock?
+R A river carries the sand away and it settles in layers. The layers are pressed into sedimentary rock. Deep underground, heat and pressure change this rock.
+- It melts, then a river carries it | A river carries solid sand, not melted rock. |
+= Layers of sand, sedimentary rock, then heat and pressure | Correct. This is one path through the rock cycle. |
+- Heat and pressure, then it breaks off the mountain | It breaks off the mountain first. |
+- It becomes a fossil, then lava | Sand is not a living thing, so it does not become a fossil. |
+
+@ stage6-unit03 3.4 O6
+? Data | The same amount of water is poured onto three soils. The roots of a cactus rot if they stay wet. Which soil is best for a cactus?
+D Soil;Water that drips through in 5 minutes | P;15 mL | Q;50 mL | R;80 mL
+H Does a cactus need a soil that holds a lot of water or a little water?
+R A cactus needs soil that does not stay wet. The most water drips through soil R, so it holds the least water. It is like sandy soil.
+- Soil P | Only 15 mL drips through, so this soil stays very wet. |
+- Soil Q | One soil drains faster than this one. |
+= Soil R | Correct. It drains fastest, so the roots do not stay wet. |
+- All three are the same | Compare 15 mL, 50 mL and 80 mL. |
+? Reasoning | A farmer takes away all the dead leaves and plants from a field every year. After many years the crops do not grow well. Explain why.
+T explain
+K What do dead leaves and plants become in the soil? | humus | compost | (rot|rots|rotted|rotting|decay|decays|decayed|decompos\w*|break down|breaks down|broken down)
+K What does the soil have less of now? | (no|less|fewer|few|little|without|not enough|lose|loses|lost|low|not have|not get|doesn.t have|doesn.t get|don.t get) (\w+ ){0,3}(nutrients?|minerals?|humus|compost|food|goodness|fertile) | (poor|poorer|not (as |so |very )?fertile) | (gives?|adds?|makes?|puts?|humus (has|have)) (?:(?!too|less|no)\w+ ){0,3}(nutrients?|minerals?|food|goodness)
+M Dead leaves rot and make humus. Without humus the soil has fewer nutrients for the crops.
+H What do dead plants turn into in the soil? How does this help new plants?
+R Dead leaves rot and become humus. Humus gives the soil nutrients and helps it to hold water. Without it the soil gets poorer and the crops grow badly.
++ The leaves cannot rot so there is no humus in the soil.
++ Dead leaves rot and give nutrients to the soil, so now there are fewer nutrients.
++ The soil has less humus and not enough nutrients.
+x The leaves were pretty.
+x The field gets too much humus and too many nutrients.
+x The crops do not like the leaves.
++ Dead leaves decay and add minerals to the soil.
++ There is not enough humus so the soil is poor.
+x The soil has more nutrients because the leaves rot.
+
+@ stage6-unit04 4.1 O1
+? Data | In this food chain, about one tenth of the energy goes to the next living thing. How many units of energy get to the hawk?
+T num
+D Living thing;Energy (units) | grass;10 000 | grasshopper;1000 | mouse;100 | hawk;?
+A 10 | |
+E 100 | That is the energy in the mouse. The hawk gets one tenth of it.
+E 1000 | That is the energy in the grasshopper. Go to the end of the chain.
+E 90 | That is the energy that does not get to the hawk.
+E 1 | Divide 100 by 10 one time.
+H What do you do to 10 000 to get 1000? Do the same to 100.
+R Each step has one tenth of the energy before it. 100 ÷ 10 = 10, so the hawk gets about 10 units. That is why there are few hawks.
+? Prediction | In a garden, frogs and small birds both eat the same insects. All the frogs die from a disease. What will most likely happen to the small birds at first?
+H What did the frogs eat? Who can eat that food now?
+R The frogs do not eat the insects any more, so there are more insects for the birds. The number of birds may go up.
+- They have less food. | The frogs and birds eat the same food. Now fewer animals share it. |
+= They have more food. | Correct. The frogs do not take the insects any more. |
+- They become producers. | A bird cannot make its own food. |
+- They die because birds eat frogs. | These birds eat insects, not frogs. |
+
+@ stage6-unit04 4.2 O4
+? Data | Each small fish in a bay has about 2 pieces of plastic inside it. A big fish eats 10 small fish a day. The pieces stay in its body. About how many pieces can it have after 5 days?
+T num
+A 100 | |
+E 20 | That is after 1 day. Now find it for 5 days.
+E 10 | 5 days × 2 pieces is for one small fish a day. It eats 10.
+E 50 | That is the number of small fish. Each one has 2 pieces.
+E 17 | You added the numbers. Find the pieces for one day first.
+H How many pieces does it get in one day? Then how many in five days?
+R In one day it gets 10 × 2 = 20 pieces. In five days it gets 20 × 5 = 100 pieces. The plastic accumulates in the animals at the top of the food chain.
+? Reasoning | A factory stops putting mercury into a lake. Two years later, the biggest fish still have a lot of mercury in their bodies. Why?
+H What does “accumulate” mean? Does mercury leave the body quickly?
+R Mercury accumulates. It leaves the body very slowly, and the big fish still eat smaller fish that have some mercury in them.
+- Big fish make mercury. | Living things do not make mercury. |
+- The factory works faster now. | The factory does not put mercury into the lake any more. |
+= Mercury stays in the body for a long time. | Correct. It accumulates in the food chain. |
+- Mercury is food for fish. | Mercury is toxic. It is not a food. |
+
+@ stage6-unit05 5.2 O3
+? Data | The same toy car rolls down the same ramp onto different floors. On floor S it rolls 100 cm. What can you say about the friction on floor S?
+D Floor;Distance | P;120 cm | Q;30 cm | R;75 cm
+H Does more friction make the car roll further or less far?
+R More friction stops the car sooner. 100 cm is between 75 cm and 120 cm, so floor S has less friction than R and more than P.
+- It is more than on Q. | The car stops after 30 cm on Q, so Q has the most friction. |
+= It is less than on R but more than on P. | Correct. 100 cm is between 75 cm and 120 cm. |
+- It is the smallest of all. | The car rolls even further on P. |
+- There is no friction on S. | The car stops after 100 cm, so there is friction. |
+? Reasoning | The brakes of a bike are wet and muddy. Now the bike needs a longer distance to stop. Explain why, using a force.
+T explain
+K Which force do brakes use? | friction | grip\w*
+K Is this force bigger or smaller now? | (less|smaller|lower|weaker|little|reduces?|reduced|lowers|not enough|not (as )?much|lose|loses) (\w+ ){0,2}(friction|grip) | (friction|grip) (\w+ ){0,3}(less|smaller|lower|weaker|reduced) | slippery | slips?
+M There is less friction between the brakes and the wheel, so the bike slows down more slowly.
+H Brakes rub on the wheel. What does water do to this rubbing force?
+R Brakes use friction to slow the wheel. Water makes the wheel slippery, so there is less friction. The bike slows down more slowly and goes further before it stops.
++ There is less friction because of the water.
++ The water makes the brakes slippery so the friction is smaller.
++ The brakes cannot grip because the wheel is slippery.
+x There is more friction because the brakes are wet.
+x The bike is heavier.
+x The wheels are bigger.
++ Water reduces the friction of the brakes.
++ Friction is lower when the brakes are wet and muddy.
+x The friction is the same.
+x Friction makes the bike stop.
+
+@ stage6-unit05 5.3 O4
+? Data | A stone hangs from a forcemeter, first in air and then under water. How big is the upthrust from the water?
+T num
+D Where the stone is;Reading | in air;12 N | under water;7 N
+A 5 | N | N,kg
+E 7 | That is the reading under water. Compare it with the reading in air.
+E 12 | That is the weight in air. How much smaller is the reading under water?
+E 19 | You added the readings. Upthrust makes the reading smaller.
+H The stone did not change. How much of its weight does the water hold up?
+R The water pushes up on the stone, so the reading goes down. 12 − 7 = 5, so the upthrust is 5 N.
+? Reasoning | An egg sinks in a glass of tap water. You stir in a lot of salt and the egg slowly rises and floats. What has changed?
+H The egg is the same. What is different about the water?
+R The egg has the same weight. Salty water is heavier than the same amount of tap water, so it gives a bigger upthrust, and the egg floats.
+- The egg gets lighter. | Nothing leaves the egg. Its weight is the same. |
+= Salty water gives a bigger upthrust. | Correct. Now the upthrust can hold the egg up. |
+- Salt stops gravity. | Gravity still pulls the egg down. |
+- The egg fills with air. | The egg does not change. Look at the water. |
+
+@ stage6-unit05 5.4 O6
+? Data | A class builds two circuits. They use the same battery and add more lamps of the same kind. The table shows how bright each lamp is. Which circuit is a parallel circuit?
+D Circuit;1 lamp;2 lamps;3 lamps | A;8;4;2 | B;8;8;8
+H What happens to each lamp when you add more lamps in series?
+R In series, each lamp gets dimmer when you add another lamp, like in circuit A. In parallel, each lamp has its own loop to the battery, so the brightness stays the same, like in circuit B.
+- Circuit A | The lamps get dimmer in A. That happens in series. |
+= Circuit B | Correct. Each lamp has its own loop, so it stays bright. |
+- Both circuits | The two rows of the table are very different. |
+- Neither of them | In one circuit the brightness stays the same. What does that mean? |
+? Prediction | Four small lamps are in series with a battery. One lamp is broken, so none of them light. You have one good lamp. How can you find the broken one?
+H When will all the lamps light again?
+R There is a gap in the broken lamp. Put the good lamp in place of each lamp, one at a time. When you take out the broken one, the circuit is complete and all the lamps light.
+- Look for the lamp that is brightest | None of the lamps light. |
+= Put the good lamp in place of each one, in turn | Correct. All the lamps light when the broken one is out. |
+- Add the good lamp to the end of the line | The gap is still there, so nothing lights. |
+- Take out all the lamps at once | Then you do not know which one is broken. |
+
+@ stage6-unit06 6.1 O1
+? Data | A class shines a ray at a mirror and measures the angles. One result is most likely a mistake. Which one?
+D Test;Angle in;Angle out | 1;20°;20° | 2;40°;40° | 3;60°;48° | 4;75°;75°
+H What is the rule for the angle in and the angle out?
+R A ray leaves a flat mirror at the same angle as it comes in. In test 3 the angles are 60° and 48°, so the class should measure it again.
+- Test 1 | The two angles are the same, so this result fits the rule. |
+- Test 2 | The two angles are the same, so this result fits the rule. |
+= Test 3 | Correct. The two angles should be the same. |
+- Test 4 | The two angles are the same, so this result fits the rule. |
+? Reasoning | A white wall and a mirror both reflect a lot of light. Explain why you can see your face in the mirror but not in the wall.
+T explain
+K What is the surface of the mirror like, and how does it reflect light? | (mirror|mirror.s|it|its) (\w+ ){0,4}(smooth|smoother|flat|shiny) | (smooth|flat|shiny) (\w+ )?mirror | (one|same|single) (direction|way)
+K What does the wall do to the light? | (wall|wall.s|it|its) (\w+ ){0,4}(rough\w*|bumpy|dull) | rough (\w+ )?wall | (not|isn.t|is not) (\w+ )?(smooth|shiny|flat) | scatter\w* | (many|all|different|every|lots of) (\w+ )?(directions?|ways?)
+M The mirror is smooth, so it reflects light in one direction. The wall is rough, so it scatters light in many directions.
+H Which surface is smooth? Which way does the light go from a rough surface?
+R The mirror is very smooth and reflects the light in an ordered way, so you see an image. The wall is rough. It scatters the light in all directions, so there is no image.
++ The mirror is smooth but the wall is rough.
++ The wall scatters the light and the mirror reflects it in one direction.
++ A mirror is flat and shiny, but light goes in different directions from the wall.
+x The wall is white.
+x The mirror is bigger than the wall.
+x The wall makes its own light.
++ The wall is not smooth so it scatters light. The mirror is smooth.
++ mirror is shiny and smooth and light reflects one way, wall is rough
+x The mirror is rough and the wall is smooth.
+x The mirror reflects more light than the wall.
++ The surface of the mirror is very smooth. The surface of the wall is rough.
+x They are both smooth.
+
+@ stage6-unit06 6.2 O3
+? Prediction | A coin is at the bottom of a pool. Because of refraction, it looks higher than it really is. Nga wants to touch it with a straight stick. Where should she point the stick?
+H Is the real coin above or below the place where she sees it?
+R Light bends when it leaves the water, so the coin looks higher than it is. The real coin is lower, so she must point below the place where she sees it.
+- Right at the place where she sees it | The coin is not really there. The light bends. |
+- Above the place where she sees it | It already looks too high. The real coin is lower. |
+= Below the place where she sees it | Correct. The real coin is lower than it looks. |
+- At the edge of the pool | The coin is at the bottom of the pool. |
+? Reasoning | One prism splits white light into colours. Now a second prism, turned the other way, brings all these colours together again. What colour is the light that comes out?
+H What is white light made of?
+R White light is a mixture of all the colours of the spectrum. When all the colours come together again, the light is white.
+- Red | Red is only one of the colours. |
+- Black | Black means that there is no light. |
+- Only violet | Violet is only one of the colours. All of them come together. |
+= White | Correct. All the colours together make white light. |
+
+@ stage6-unit06 6.3 O5
+? Data | Scientists look at a planet that is 108 million km from the Sun. About how long is its year?
+D Planet;Distance from the Sun;Time for one orbit | Mercury;58 million km;88 days | Earth;150 million km;365 days | Mars;228 million km;687 days
+H Between which two planets is 108 million km?
+R Planets that are further away take longer. 108 million km is between Mercury and the Earth, so its year is between 88 and 365 days. This planet is Venus.
+- About 50 days | It is further away than Mercury, so it needs more than 88 days. |
+= About 225 days | Correct. It is between 88 days and 365 days. |
+- About 500 days | It is closer than the Earth, so it needs less than 365 days. |
+- About 800 days | That is longer than the year of Mars. |
+? Reasoning | Tonight you see a full Moon. Where is the Sun now?
+H Which side of the Moon does the Sun light? Do you see this whole side?
+R You see the whole lit side of the Moon. So the Sun shines on it from behind you, on the other side of the Earth.
+- Right behind the Moon | Then the Sun would light the side that you cannot see. |
+- Between the Earth and the Moon | The Sun is much further away than the Moon. |
+- The Sun does not shine now | The Moon only reflects light, so the Sun is shining on it. |
+= On the other side of the Earth from the Moon | Correct. It lights the side of the Moon that you see. |

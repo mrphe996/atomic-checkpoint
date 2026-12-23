@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="220" fill="#fff"/>
+<rect x="30.0" y="90.0" width="250.0" height="50.0" rx="0" fill="#C5D6F0" stroke="#222222" stroke-width="2"/>
+<text x="155.0" y="75.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">5 m</text>
+<text x="300.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">1 m</text>
+<text x="155.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">P</text>
+<rect x="370.0" y="20.0" width="160.0" height="160.0" rx="0" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<text x="450.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">Q (square)</text>
+<text x="560.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">4 m</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="200" fill="#fff"/>
+<path d="M20 90 L 32 112 L 72 112 L 84 90" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="52.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">1</text>
+<line x1="52.0" y1="145.0" x2="52.0" y2="185.0" stroke="#8A8A8A" stroke-width="2"/><path d="M 48.1 176.9 L 52.0 185.0 L 55.9 176.9 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<path d="M125 90 L 137 112 L 177 112 L 189 90" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M125 81 L 137 103 L 177 103 L 189 81" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="157.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">2</text>
+<line x1="157.0" y1="145.0" x2="157.0" y2="185.0" stroke="#8A8A8A" stroke-width="2"/><path d="M 153.1 176.9 L 157.0 185.0 L 160.9 176.9 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<path d="M230 90 L 242 112 L 282 112 L 294 90" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M230 81 L 242 103 L 282 103 L 294 81" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M230 72 L 242 94 L 282 94 L 294 72" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="262.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">3</text>
+<line x1="262.0" y1="145.0" x2="262.0" y2="185.0" stroke="#8A8A8A" stroke-width="2"/><path d="M 258.1 176.9 L 262.0 185.0 L 265.9 176.9 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<path d="M335 90 L 347 112 L 387 112 L 399 90" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M335 81 L 347 103 L 387 103 L 399 81" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M335 72 L 347 94 L 387 94 L 399 72" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M335 63 L 347 85 L 387 85 L 399 63" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="367.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">4</text>
+<line x1="367.0" y1="145.0" x2="367.0" y2="185.0" stroke="#8A8A8A" stroke-width="2"/><path d="M 363.1 176.9 L 367.0 185.0 L 370.9 176.9 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+</svg>

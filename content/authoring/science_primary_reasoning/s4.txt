@@ -1,0 +1,387 @@
+@ stage4-unit01 1.1 O1
+? Data | A doctor measures the long bone in Nga’s leg when she is 4, 8 and 12 years old. Look at the table. How long was the bone when she was 6?
+D Age;Length of the bone | 4 years;24 cm | 8 years;34 cm | 12 years;42 cm
+H Is 6 more than 4? Is it less than 8?
+R Bones grow as a child grows. 6 years is between 4 years and 8 years, so the length is between 24 cm and 34 cm.
+- About 20 cm | The bone was already 24 cm long when she was 4. | 👶
+= About 29 cm | Correct. It is between 24 cm and 34 cm. | 🧒
+- About 45 cm | That is longer than the bone when she was 12. | 🧍
+? Reasoning | Scientists find an old skull. The space inside is big. They say, “This animal had a big brain.” Why can they say that?
+H What does the skull hold and protect?
+R The skull fits round the brain and protects it. So a skull with a big space inside held a big brain.
+= The brain fills the skull. | Correct. A big space holds a big brain. | 🧠
+- The skull is very old. | Its age does not tell us the size of the brain. | ⏳
+- The skull is white. | Its colour does not tell us the size of the brain. | ⚪
+
+@ stage4-unit01 1.2 O2
+? Reasoning | Your ribs go round your heart and lungs like a cage. But they are not one solid box. They can move a little. Why does that help you?
+H Put your hands on your ribs. Take a big breath. What happens?
+R Your chest gets bigger when you breathe in. The ribs protect the heart and lungs, and they can also move so that the lungs can fill with air.
+- You can bend your arms. | Your arms have their own bones and joints. | 💪
+- Your heart can come out. | Your heart must stay in its safe place. | 🫀
+= You can breathe in. | Correct. Your chest gets bigger when your lungs fill. | 🫁
+? Prediction | A model person is made of soft clay. It falls over when it stands. You put stiff sticks inside its legs and body. What happens now?
+H Which part of your body do the sticks act like?
+R The sticks do the same job as bones. They support the soft clay, so the model can stand up.
+- It gets softer. | The clay did not change. What do the stiff sticks do? | 🧽
+= It can stand up. | Correct. The sticks support it like bones. | 🧍
+- It falls over faster. | Bones help you stand. The sticks do the same job. | @arrowdown
+
+@ stage4-unit01 1.3 O3
+? Prediction | Hold your arm straight. Now bend it. The muscle at the front of your upper arm gets shorter. What does the muscle at the back do?
+H The two muscles work as a pair. Can both pull at the same time and still move the arm?
+R The muscles work in pairs. When the front muscle contracts and gets shorter, the back muscle relaxes and gets longer.
+- It gets shorter too. | Then both muscles pull against each other and the arm does not bend. | 🤏
+= It gets longer. | Correct. It relaxes while the other muscle pulls. | @getlonger
+- It turns into bone. | A muscle stays a muscle. | 🦴
+? Reasoning | A strong muscle is joined to only one bone. It is not joined to any other bone. Why can it not bend a joint?
+H A joint is where two bones meet. What must the muscle pull on?
+R To bend a joint, a muscle must go across it. It pulls one bone towards the other bone. A muscle on only one bone cannot do that.
+= It cannot pull on the next bone. | Correct. A muscle must go across the joint. | 🙅
+- It is too strong. | A strong muscle pulls harder. That is not the problem. | 💪
+- It can only push. | Muscles pull. They never push. | 🫸
+
+@ stage4-unit01 1.4 O4
+? Reasoning | Animal X has eight legs and a hard outside skeleton. Animal Y has no legs, but it has a backbone. Which one is a vertebrate?
+H Do legs decide? Which word tells you about the backbone?
+R A vertebrate is an animal with a backbone. Y has a backbone, so it is a vertebrate. A snake is like this. Legs do not decide.
+- Animal X | X has its skeleton on the outside. Does it have a backbone? | 🦀
+- Both animals | Only one of them has a backbone. | 🟰
+= Animal Y | Correct. It has a backbone, like a snake. | 🐍
+? Prediction | A crab climbs out of its old hard skeleton. For a few days its new skeleton is soft. Why does it hide under a rock?
+H What job does the hard outside do for the crab?
+R The hard skeleton protects the crab. While the new one is soft, other animals can eat the crab easily. So it hides.
+= It is easy to eat now. | Correct. A soft skeleton does not protect it. | 🦈
+- It wants its old skeleton. | The old one is too small now. | 📦
+- It has a backbone now. | A crab never gets a backbone. | 🦴
+
+@ stage4-unit01 1.5 O5
+? Reasoning | Mia washes her hands. Then she touches a dirty door handle. Then she eats an apple. Why can she still get ill?
+H Look at the order. What did she touch after she washed?
+R Washing takes the germs off. But the door handle put new germs on her hands. She should wash again just before she eats.
+- Apples have no germs. | The problem is what came onto her hands. | 🍎
+= New germs got on her hands. | Correct. She must wash again before she eats. | 🦠
+- Soap makes germs. | Soap takes germs off your skin. | 🧼
+? Data | A class counts people with a cold. Then the school asks everyone to wash their hands more. Look at the table. What does it show?
+D Week;People with a cold | 1 (before);24 | 2 (before);26 | 3 (more washing);14 | 4 (more washing);9
+H Compare the weeks before with the weeks after.
+R There were 24 and 26 colds before, and then 14 and 9. The number went down when people washed their hands more.
+- More people got ill. | Look at week 2 and week 4: 26 and 9. | 📈
+- Nothing changed. | 26 and 9 are very different numbers. | 🟰
+= Fewer people got ill. | Correct. The number went down after more washing. | 📉
+
+@ stage4-unit02 2.1 O1
+? Reasoning | You are in a dark room. You cannot see or hear anything from an iron. But when your hand comes near it, you feel something. What energy does the iron give out?
+H Which sense tells you about the iron? You do not see it or hear it.
+R You feel that the iron is hot. It gives out heat. It gives out no light that you can see and makes no sound.
+- Light | The room is dark and you cannot see it. | 💡
+= Heat | Correct. Your skin feels the heat. | 🔥
+- Sound | You cannot hear anything. | 🔊
+? Prediction | A toy drummer is running. You put a thick blanket over it. You cannot see it now, but you still know that it is working. How?
+H What can come through a blanket and reach your ears?
+R The blanket stops you seeing the toy, but some of the sound comes through. So you can still hear it.
+= You hear its sound. | Correct. Sound comes through the blanket. | 🔊
+- You see its light. | A thick blanket blocks the light. | 💡
+- You smell its battery. | A working battery does not smell. | 🔋
+
+@ stage4-unit02 2.2 O2
+? Prediction | A moving red ball hits a blue ball that is not moving. The blue ball rolls away. What happens to the red ball?
+H The blue ball got energy. Where did it come from?
+R Energy goes from the red ball to the blue ball. The red ball has less energy now, so it moves more slowly or stops.
+- It goes faster. | It gave some energy away. Can it go faster? | 🚀
+= It slows down. | Correct. It gave energy to the blue ball. | 🐢
+- It has more energy. | The blue ball got energy from it. | 📈
+? Reasoning | You put a warm spoon into a cup of cold water. A minute later the spoon is colder. Where did its heat go?
+H Heat goes from a hot thing to a cold thing.
+R Heat moves from the warm spoon into the cold water. The water gets a little warmer.
+- The cold went into the spoon. | We talk about heat. Heat moves; cold does not. | 🧊
+- It stopped being energy. | Energy does not just stop. It goes somewhere. | 🚫
+= Into the water | Correct. The water is a little warmer now. | 💧
+
+@ stage4-unit02 2.3 O3
+? Data | Two lamps are the same brightness. Lan holds a thermometer near each lamp for five minutes. Look at the table. Which lamp wastes less energy as heat?
+D Lamp;At the start;After 5 minutes | A;25 °C;41 °C | B;25 °C;28 °C
+H We want light from a lamp. Which lamp makes the air much hotter?
+R Lamp A makes the air 16 °C hotter. Lamp B makes it only 3 °C hotter. So lamp B wastes less energy as heat.
+- Lamp A | The air near lamp A gets much hotter. That heat is wasted. | 🔥
+= Lamp B | Correct. The air near lamp B gets only a little hotter. | 💡
+- They are the same. | Compare 41 °C and 28 °C. | 🟰
+? Reasoning | A food mixer turns, makes a noise and gets warm. Which energy is the useful one?
+H What is the job of a food mixer?
+R A mixer has to move to mix the food. So movement is useful. The sound and the heat are wasted.
+= Movement | Correct. The mixer must turn to mix the food. | 🔄
+- Sound | The noise does not mix the food. | 🔊
+- Heat | The mixer does not need to be warm to mix. | 🌡️
+
+@ stage4-unit02 2.4 O4
+? Prediction | A pond has plants, small fish and one big fish. The small fish eat the plants. The big fish eats the small fish. All the plants die. What happens to the big fish?
+H What happens to the small fish first?
+R With no plants, the small fish have no food. Then there are fewer small fish, so the big fish has less food too.
+- It eats the plants. | The plants are dead, and the big fish eats small fish. | 🥬
+- Nothing happens to it. | Its food needs the plants. | 🟰
+= It has less food. | Correct. There are fewer small fish to eat. | 📉
+? Reasoning | A mushroom grows in a dark cave. It takes its food from dead leaves. Why is it not a producer?
+H What does a producer make, and what does it use?
+R A producer makes its own food with energy from sunlight. The mushroom takes food from dead leaves, so it is not a producer.
+= It does not make its own food. | Correct. It takes food from dead leaves. | 🍂
+- It is too small. | A tiny water plant is a producer too. Size does not matter. | 🤏
+- It cannot move. | Plants stay in one place too, and they are producers. | 📌
+
+@ stage4-unit03 3.1 O1
+? Prediction | You pull the end of an empty syringe to fill it with air. You close the hole and push. The air gets smaller. Now you fill it with water and push. What happens?
+H How close are the particles in a gas? How close are they in a liquid?
+R The particles in a gas are far apart, so you can push them closer. The particles in water already touch, so water does not get smaller.
+- The water gets much smaller. | There is no big space between the particles in water. | 🤏
+= The water stays the same size. | Correct. Its particles are already close together. | 🟰
+- The water turns to gas. | A push does not make it a gas. | ♨️
+? Reasoning | Someone opens a bottle of perfume in a corner. Soon you can smell it across the room. Why?
+H What do the particles of a gas do?
+R Some perfume becomes a gas. Its particles move in all directions and spread out through the air, so they reach your nose.
+- The bottle moves to you. | The bottle stays in the corner. | 🧴
+- Your nose makes the smell. | Something must reach your nose. | 👃
+= Its particles spread out. | Correct. Gas particles move all over the room. | 💨
+
+@ stage4-unit03 3.2 O2
+? Data | Tam pours 100 ml of juice from a cup into a tall glass, and then into a flat dish. Look at the table. How much juice is in the dish?
+D Container;How high is the juice?;How much juice? | cup;5 cm;100 ml | tall glass;12 cm;100 ml | flat dish;1 cm;?
+H Tam does not spill any juice. Does a new shape change how much there is?
+R A liquid changes its shape, but not how much there is. No juice is lost, so there is still 100 ml.
+- 1 ml | The juice is 1 cm high. That is not how much there is. | 🤏
+- 20 ml | The dish is wide, so the juice is not high. But no juice is lost. | 📉
+= 100 ml | Correct. Only its shape changed. | 🥛
+? Reasoning | Oil flows slowly down a plate. Water flows fast. Bao says, “Oil is so slow that it must be a solid.” Why is he wrong?
+H Put oil in a square box. What shape does it take?
+R Oil flows and takes the shape of its container, so it is a liquid. Some liquids flow slowly.
+= Oil takes the shape of its cup. | Correct. That is what a liquid does. | 🫙
+- Oil is yellow. | A colour does not make it a liquid or a solid. | 🟡
+- Oil keeps its own shape. | A solid does that. Look at oil in a bottle. | 🧱
+
+@ stage4-unit03 3.3 O3
+? Data | Ice from the freezer warms up in a room. Look at the table. When does the last bit of ice go?
+D Time;In the cup | 0 minutes;only ice | 10 minutes;ice and water | 20 minutes;ice and water | 30 minutes;only water
+H There is still some ice at 20 minutes. What is there at 30 minutes?
+R There is ice at 20 minutes and no ice at 30 minutes. So the last ice melted between these two times.
+- Before 10 minutes | There is still ice at 10 minutes. | 🧊
+= Between 20 and 30 minutes | Correct. There is no ice left at 30 minutes. | 💧
+- After 30 minutes | At 30 minutes there is only water. | ⏰
+? Reasoning | A gold ring is melted. The gold is poured into a mould and cools. Now it is a small star. Is it still gold?
+H Did a new material form? What changed?
+R Melting and cooling changed only the shape. No new material was made, so it is still gold.
+= Yes, only its shape changed. | Correct. Melting does not make a new material. | ⭐
+- No, heat made a new metal. | Melted gold is still gold. | 🔥
+- No, it is a liquid now. | It cooled and became solid again. | 💧
+
+@ stage4-unit03 3.4 O4
+? Reasoning | You put a tablet into a glass of water. It makes gas bubbles, and the tablet gets smaller. Then you shake a bottle of water. It makes bubbles too. Which one is a reaction?
+H Where do the bubbles come from: a new gas, or air from outside?
+R The tablet and the water make a new gas, so it is a reaction. Shaking only mixes air into the water. Nothing new is made.
+- The bottle of water | Shaking only puts air into the water. | 🫧
+= The tablet in water | Correct. It makes a new gas. | 💊
+- Both of them | Only one makes something new. | 🟰
+? Prediction | An old iron gate is turning to rust. Dad paints all of it, so air and water cannot touch the iron. What happens to the iron now?
+H What does iron need to make rust?
+R Iron needs air and water to rust. The paint keeps them away from the iron, so it rusts much more slowly or not at all.
+- It rusts faster. | It needs air and water to rust. Can they get in? | 🚀
+- It melts. | Iron melts only when it is very, very hot. | 🌋
+= It stops rusting. | Correct. No air or water can touch it. | 🛡️
+
+@ stage4-unit04 4.1 O1
+? Data | Scientists measure how hot it is under the ground in one place. Look at the table. How hot could it be 4 km down?
+D How deep?;Temperature | 1 km;40 °C | 2 km;65 °C | 3 km;90 °C
+H How much hotter does it get for each kilometre?
+R It gets 25 °C hotter for each kilometre. 90 + 25 = 115, so it could be about 115 °C.
+- 65 °C | That is the temperature at 2 km. It gets hotter as you go down. | 🧊
+- 90 °C | That is the temperature at 3 km. Go one step deeper. | 🟰
+= 115 °C | Correct. It gets 25 °C hotter each time. | 🔥
+? Reasoning | An egg has a thin shell. The shell is like the crust of the Earth. Why is this a good model?
+H How thick is the shell? How thick is the crust compared with the whole Earth?
+R The shell is thin and hard, and it is on the outside of the egg. The crust is a thin, hard layer on the outside of the Earth.
+= Both are thin and on the outside. | Correct. The crust is a thin outside layer. | 🥚
+- Both are white. | The model shows size and place, not colour. | ⚪
+- You can eat both. | You cannot eat rock. | 🍽️
+
+@ stage4-unit04 4.2 O2
+? Prediction | A cut through the ground near a volcano shows layers: ash, then lava rock on the ash, then ash again on top. What does this tell us?
+H Each layer came down on the one before it.
+R Each layer came from the volcano. There are layers on top of layers, so ash and lava came out more than one time.
+- It never erupted. | Ash and lava come out when a volcano erupts. | 🚫
+= Ash and lava came out in turns. | Correct. There are layers on top of layers. | 🌋
+- The top layer came first. | A new layer lands on top of an old one. | 🔄
+? Reasoning | Lava flows slowly, and people can often walk away from it. Hot ash can fall a long way from the volcano. Why must people far from the volcano still be careful?
+H What can wind carry a long way?
+R Wind can carry ash far from the volcano. The ash can fall on homes and make it hard to breathe.
+- Lava can fly to them. | Lava flows over the ground near the volcano. | 🔥
+- The volcano will move. | A volcano stays in its place. | 🏔️
+= Wind can carry ash to them. | Correct. Ash can fall far away. | 💨
+
+@ stage4-unit04 4.3 O3
+? Data | A machine counts small shakes in the ground each week. Look at the table. What would be a wise thing to do?
+D Week;Small shakes | 1;2 | 2;3 | 3;15
+H Week 3 is very different. Do we know for sure what comes next?
+R There were many more shakes in week 3. A big earthquake may come or may not come. Nobody can be sure, so it is wise to get ready.
+= Check the safety plan. | Correct. We cannot be sure, but we can be ready. | 🎒
+- Say the exact day of the next one. | Nobody can know the exact day. | 📅
+- Do nothing. | The number of shakes went up a lot. | 😴
+? Reasoning | You are at your desk and the ground starts to shake. Why is it better to get under a strong table than to run outside?
+H What can fall when a building shakes?
+R Glass, bricks and lamps can fall while the ground shakes. A strong table protects you. When the shaking stops, you can go out safely.
+- The table stops the shaking. | The ground moves, and the table moves with it. | 🛑
+= Things can fall on you as you run. | Correct. The table protects you. | 🧱
+- It is warmer there. | This is about safety, not about heat. | 🌡️
+
+@ stage4-unit04 4.4 O4
+? Data | Children count woodlice in two trays. Each tray has a wet side and a dry side. Look at the table. Which place do woodlice like?
+D Tray;Wet side;Dry side | 1;8;2 | 2;9;1
+H Add up the wet sides. Add up the dry sides.
+R There are 17 woodlice on the wet sides and only 3 on the dry sides. Woodlice like wet places.
+- A dry place | There are only 3 woodlice on the dry sides. | 🏜️
+- They like both the same. | Compare 17 and 3. | 🟰
+= A wet place | Correct. Most of them are on the wet side. | 💧
+? Prediction | A pond dries up in a very hot summer. A frog and a fish live there. Which animal can move to a new pond by itself?
+H Which one can breathe on land?
+R A frog can breathe air and jump over land, so it can find a new pond. A fish needs water to breathe.
+= The frog | Correct. It can live on land for a time. | 🐸
+- The fish | A fish cannot breathe on land. | 🐟
+- Both of them | One of them needs water to breathe. | 🟰
+
+@ stage4-unit05 5.1 O1
+? Reasoning | You sit in a lit room and read a book. A friend stands behind you in the same room. You cannot see your friend. Why?
+H There is enough light. Where do your eyes look?
+R Light bounces off your friend, but it does not go into your eyes, because your eyes look the other way.
+- There is no light in the room. | You can read your book, so there is light. | 🌑
+= Light from them misses your eyes. | Correct. To see a thing, its light must go into your eyes. | 👁️
+- Your friend makes no light. | Your book makes no light too, and you can see it. | 💡
+? Prediction | A room is completely dark. On the table there are a white cup, a mirror and a lit candle. You blow out the candle. What can you see now?
+H Which of these things makes its own light?
+R The candle was the only light source. A mirror and a white cup only reflect light. With no light, you see nothing.
+- The mirror | A mirror makes no light. What can it reflect now? | 🪞
+- The white cup | White things reflect light, but there is no light now. | 🥛
+= Nothing | Correct. There is no light source now. | ⬛
+
+@ stage4-unit05 5.2 O2
+? Prediction | A torch shines on a wall. You hold a comb in front of it. What do you see on the wall?
+H Light goes between the teeth of the comb. Does it bend?
+R Light travels in straight lines. It goes between the teeth, and the teeth block it. So you see light lines and dark lines.
+= Light lines and dark lines | Correct. The light goes straight between the teeth. | @lightstripes
+- One big dark square | Light can go between the teeth of the comb. | ⬛
+- Only light | The teeth of the comb block some light. | 🔆
+? Reasoning | You hold a square card in front of a small lamp. The shadow on the wall is square too, with straight sides. What does this show about light?
+H Light goes past the sides of the card. Does it bend behind the card?
+R Light travels in straight lines. It goes past the sides of the card and does not bend behind it, so the shadow has the shape of the card.
+- Light goes through the card. | Then there would be no dark shadow. | 📄
+- Light bends round the card. | Then the light would fill the dark part. | @lightbends
+= Light goes straight past the card. | Correct. So the shadow has the same shape. | @lightstraight
+
+@ stage4-unit05 5.3 O3
+? Reasoning | A lake is like a mirror in the morning. Then the wind makes small waves, and the picture of the trees is not clear. Why?
+H Is the top of the water still smooth?
+R Smooth water sends the light back in an ordered way, so you see a clear picture. Waves send the light in many directions.
+- The trees moved away. | The trees are in the same place. | 🌳
+= The water is not smooth now. | Correct. Waves send the light in many directions. | 🌊
+- The Sun went out. | It is still day. What did the wind change? | 🌑
+? Prediction | Hoa wants to read a sign in a dark room. She has only a small torch. She points it at a sheet near the sign. Which sheet sends the most light to the sign?
+H Which of these reflects the most light?
+R White paper reflects a lot of light. Black card and brown wood take in most of the light.
+- Black card | Black takes in most of the light. | ⬛
+- Dark brown wood | Dark things reflect only a little light. | 🟫
+= White paper | Correct. White reflects a lot of light. | 📄
+
+@ stage4-unit05 5.4 O4
+? Reasoning | On some nights Venus looks brighter than all the stars. Sam says, “Venus must be a star.” Why is he wrong?
+H Does a bright thing always make its own light?
+R Venus is a planet. It reflects light from the Sun. It looks very bright because it is much closer to us than the stars.
+= It only reflects sunlight. | Correct. A star makes its own light. | 🪐
+- It is too small to see. | Sam can see it. Think about its light. | 🔭
+- It is green. | Its colour does not make it a star or a planet. | 🟩
+? Prediction | You fly in a rocket away from the Sun, past all the planets. You look back at the Sun. How does it look?
+H A thing looks smaller when it is far away.
+R The Sun does not change. But you are much further away, so it looks smaller and less bright. It looks like the other stars.
+- Bigger | Things look bigger when you go near them. | 🌞
+= Smaller, like the other stars | Correct. It is a star, and now it is far away. | ⭐
+- It looks the same. | You are much further away now. | 🟰
+
+@ stage4-unit05 5.5 O5
+? Prediction | It is 12 o’clock midday in Hanoi. Your aunt lives on the other side of the Earth. You phone her now. What is she most likely doing?
+H Which side of the Earth faces the Sun now?
+R Hanoi faces the Sun now, so the other side faces away. It is about midnight there.
+- Eating lunch | It is midday in Hanoi, not on the other side of the Earth. | 🍚
+- Walking home from school | That is in the afternoon. The other side is dark now. | 🎒
+= Sleeping | Correct. It is about midnight there. | 😴
+? Reasoning | You turn round fast on one foot. The trees seem to move round you. How is this like the Sun in the sky?
+H Do the trees really move? What moves?
+R You turn, but the trees seem to move. In the same way, the Earth turns and the Sun seems to move across the sky.
+- The Sun goes round you. | The trees do not go round you. They only seem to. | ☀️
+= The Earth turns, not the Sun. | Correct. The Sun only seems to move. | 🌍
+- Trees and the Sun both spin. | Do the trees really turn? | 🌳
+
+@ stage4-unit06 6.1 O1
+? Prediction | A circuit has a battery, a bulb and wires. The bulb lights. You cut one wire and put a wooden stick between the ends. What happens?
+H Can electricity go through wood?
+R Dry wood is an insulator. Electricity cannot go through it, so the circuit is broken and the bulb stays off.
+= The bulb stays off. | Correct. Dry wood is an insulator. | 🌑
+- The bulb gets brighter. | The stick does not add energy. | 🔆
+- The battery gets bigger. | A battery does not grow. Look at the gap. | 🔋
+? Reasoning | A steel spoon has a thin layer of plastic all over it. It is put in the gap of a circuit. The bulb does not light. Why?
+H Which material touches the wires?
+R The wires touch the plastic, not the steel. Plastic is an insulator, so electricity cannot get to the steel.
+- Steel is an insulator. | Steel is a metal. Metals conduct. | 🥄
+- The spoon is too long. | A long metal thing still conducts. | 📏
+= The wires touch plastic. | Correct. Plastic stops the electricity. | 🧴
+
+@ stage4-unit06 6.2 O2
+? Data | Scientists use a safe battery and a small bulb. They test water with different amounts of salt. Look at the table. How bright is the bulb with 2 spoons of salt?
+D Spoons of salt;How bright? (0 to 10) | 0;0 | 1;3 | 3;8
+H 2 spoons is between 1 spoon and 3 spoons.
+R More salt makes the bulb brighter. 2 is between 1 and 3, so the brightness should be between 3 and 8.
+- About 1 | One spoon already gives 3. | 🔅
+= About 5 | Correct. 5 is between 3 and 8. | 💡
+- About 10 | Three spoons give only 8. | 🔆
+? Reasoning | A hairdryer is safe in dry hands. Why is it not safe near a full bath?
+H What is in the bath? What can electricity go through?
+R Bath water can conduct electricity. If the hairdryer falls in, the electricity can go through the water to a person.
+= Bath water can conduct. | Correct. Electricity can go through it to a person. | 🛁
+- The hair gets too hot. | Heat is not the biggest danger here. | 🔥
+- The bath is too loud. | Sound is not the danger. | 🔊
+
+@ stage4-unit06 6.3 O3
+? Reasoning | Pots for a cooker have a metal bottom. A cable has metal inside. Why does a cable need a plastic cover, but the wire inside must be metal?
+H Which part must carry electricity? Which part do you touch?
+R Metal lets electricity go through, so it is inside. Plastic does not, so it is outside where you touch the cable.
+- Plastic carries the electricity. | Plastic is an insulator. | 🧴
+- Metal is prettier. | The reason is about electricity, not looks. | ✨
+= Metal conducts and plastic keeps us safe. | Correct. Each material does its own job. | 🔌
+? Prediction | Someone makes a plug with a metal cover, not a plastic one. A wire inside comes loose and touches the cover. A person holds the plug. What can happen?
+H Can electricity go through a metal cover?
+R Metal conducts. The electricity can go from the loose wire to the cover and into the person. So covers are made of insulators.
+- Nothing, metal is safe. | Metal conducts electricity. | 👍
+= The person gets an electric shock. | Correct. Electricity goes through the metal cover. | ⚡
+- The plug turns to plastic. | Metal does not turn to plastic. | 🧴
+
+@ stage4-unit06 6.4 O4
+? Prediction | A house has one switch for the kitchen lamp and one switch for the bedroom lamp. Each lamp has its own circuit. You open the kitchen switch. What happens?
+H Which circuit has a gap now?
+R An open switch makes a gap in the kitchen circuit only. The bedroom circuit has no gap, so its lamp stays on.
+= Only the kitchen lamp goes out. | Correct. Only that circuit has a gap. | 🍳
+- Both lamps go out. | The bedroom lamp has its own circuit. | 🌑
+- Both lamps get brighter. | A gap does not give more energy. | 🔆
+? Reasoning | A lamp is on. You could turn it off by pulling a wire out. Why is a switch a better idea?
+H Both ways make a gap. Which way is safe and easy?
+R Both ways make a gap in the circuit. A switch does it safely, because you touch only plastic and not a bare wire.
+- A switch makes more light. | A switch makes or closes a gap. It gives no light. | 💡
+- A pulled wire leaves no gap. | Pulling a wire out makes a gap too. | 🔌
+= It makes the gap safely. | Correct. You do not touch a bare wire. | 🔘
+
+@ stage4-unit06 6.5 O5
+? Data | A class puts batteries in a loop with one bulb. Look at the table. Then they use 2 batteries and add a second bulb to the loop. How bright is each bulb?
+D Batteries;Bulbs;How bright? (0 to 10) | 1;1;3 | 2;1;6
+H Two bulbs share the batteries. Is each one brighter or dimmer than one bulb alone?
+R With 2 batteries, one bulb has a brightness of 6. A second bulb in the same loop makes each bulb dimmer, so it is less than 6.
+- More than 6 | A second bulb does not make the first one brighter. | 🔆
+= Less than 6 | Correct. More bulbs in the loop make each one dimmer. | 🔅
+- Still 6 | The two bulbs share the batteries now. | 🟰
+? Reasoning | Nam wants to know if more batteries make a buzzer louder. In test 1 he uses 1 battery and a small buzzer. In test 2 he uses 2 batteries and a big buzzer. What is wrong?
+H How many things did he change?
+R He changed the batteries and the buzzer. So he cannot know which change made it louder. He must keep the same buzzer.
+= He changed two things. | Correct. He must use the same buzzer. | @twochanges
+- He used a buzzer. | He needs a buzzer to test sound. | 🔔
+- He used too few batteries. | He used 1 and 2. That is fine for this test. | 🔋

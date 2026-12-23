@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="250" viewBox="0 0 600 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="250" fill="#fff"/>
+<path d="M 150 75 C 90 40 60 90 95 120" fill="none" stroke="#8A8A8A" stroke-width="10"/>
+<rect x="150.0" y="55.0" width="190.0" height="40.0" rx="14" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M 340 75 L 370 75 L 385 50 L 405 100 L 425 50 L 445 100 L 465 75 L 500 75" fill="none" stroke="#8A8A8A" stroke-width="6"/>
+<line x1="87.0" y1="165.0" x2="85.0" y2="95.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="85.0" cy="95.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="96.0" y="170.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">P: metal hook</text>
+<line x1="207.0" y1="165.0" x2="245.0" y2="92.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="245.0" cy="92.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="216.0" y="170.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">Q: plastic grip</text>
+<line x1="417.0" y1="165.0" x2="425.0" y2="98.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="425.0" cy="98.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="426.0" y="170.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">R: metal spring</text>
+</svg>

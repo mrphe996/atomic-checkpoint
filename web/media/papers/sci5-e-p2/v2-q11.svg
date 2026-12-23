@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="230" fill="#fff"/>
+<path d="M60 90 L 60 160 Q 140 190 220 160 L 220 90" fill="#FDE3D2" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="140.0" cy="90.0" rx="80.0" ry="22.0" fill="#F4F4F4" stroke="#222222" stroke-width="2.5"/>
+<circle cx="110.0" cy="88.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="130.0" cy="96.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="145.0" cy="84.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="162.0" cy="93.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="125.0" cy="80.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="175.0" cy="86.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="140.0" y="75.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<text x="140.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">drum with rice on top</text>
+<rect x="320.0" y="105.0" width="150.0" height="30.0" rx="8" fill="#DCE6F7" stroke="#222222" stroke-width="2.5"/>
+<circle cx="370.0" cy="120.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="400.0" cy="120.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="430.0" cy="120.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="395.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">whistle</text>
+</svg>

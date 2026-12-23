@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="360" height="200" fill="#fff"/>
+<rect x="40.0" y="20.0" width="270.0" height="140.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="175.0" y1="20.0" x2="175.0" y2="160.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="255.0" y1="20.0" x2="255.0" y2="160.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="40.0" y="20.0" width="135.0" height="140.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<rect x="175.0" y="20.0" width="80.0" height="140.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="107.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">red</text>
+<text x="215.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">blue</text>
+<text x="282.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">white</text>
+<text x="175.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">8 m</text>
+<text x="335.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">5 m</text>
+</svg>

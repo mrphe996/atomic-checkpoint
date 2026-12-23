@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="200" fill="#fff"/>
+<path d="M70 40 L70 120 Q70 165 115 165 Q160 165 160 120 L160 40 L130 40 L130 120 Q130 135 115 135 Q100 135 100 120 L100 40 Z" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<rect x="270.0" y="60.0" width="80.0" height="110.0" rx="10" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<ellipse cx="310.0" cy="60.0" rx="40.0" ry="9.0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<text x="310.0" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">shiny can</text>
+</svg>

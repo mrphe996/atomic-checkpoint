@@ -130,7 +130,7 @@ def run(ids):
                 pg.evaluate("document.body.classList.add('pc-print')"); pg.emulate_media(media='print')
                 bad += [f'{view} printed: {x}' for x in pg.evaluate(PAGE_JS, maths) if 'out of its box' not in x]
                 pg.emulate_media(media='screen'); pg.evaluate("document.body.classList.remove('pc-print')")
-                if not checked and maths and view == 'pcd': selftest(pg); checked = True
+                if not checked and maths and pg.query_selector('#pcSheet .mclose'): selftest(pg); checked = True   # needs a formula with a closing bracket on the page (mat6-h-p1 has none)
             for f in sorted({q['img'] for q in P[pid]['items'] if q.get('img')}):
                 if not f.endswith('.svg'): continue
                 r = pg.goto(f'{BASE}media/papers/{pid}/{f}')
@@ -139,6 +139,7 @@ def run(ids):
             print(f"{'FAIL' if bad else 'ok  '} {pid}" + ''.join('\n       ' + x for x in bad), flush=True)
             if bad: fails[pid] = bad
         b.close()
+    if not checked and any(P[i]['subject'] in ('Mathematics', 'Maths') for i in ids): print('self-test NOT run: no formula with a bracket on these pages; add another Maths paper to the run')
     print(f"\n{len(ids) - len(fails)}/{len(ids)} papers clean, {sum(map(len, fails.values()))} problems")
     return 1 if fails else 0
 

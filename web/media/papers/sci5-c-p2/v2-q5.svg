@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="200" fill="#fff"/>
+<rect x="90.0" y="50.0" width="70.0" height="120.0" rx="8" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="100.0" y="36.0" width="50.0" height="14.0" rx="0" fill="#999999" stroke="#222222" stroke-width="2"/>
+<rect x="80.0" y="80.0" width="90.0" height="85.0" rx="16" fill="#E8D9C0" stroke="#222222" stroke-width="2"/>
+<path d="M85 100 q10 -8 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#A0845C" stroke-width="2"/>
+<path d="M85 120 q10 -8 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#A0845C" stroke-width="2"/>
+<path d="M85 140 q10 -8 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#A0845C" stroke-width="2"/>
+<rect x="290.0" y="50.0" width="70.0" height="120.0" rx="8" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="300.0" y="36.0" width="50.0" height="14.0" rx="0" fill="#999999" stroke="#222222" stroke-width="2"/>
+<text x="125.0" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">wool</text>
+<text x="325.0" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">no wool</text>
+</svg>

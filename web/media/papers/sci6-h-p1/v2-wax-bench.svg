@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="350" fill="#fff"/>
+<line x1="150.0" y1="330.0" x2="610.0" y2="330.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="180.0" y="232.0" width="400.0" height="16.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<line x1="204.0" y1="248.0" x2="204.0" y2="330.0" stroke="#222222" stroke-width="4"/>
+<line x1="556.0" y1="248.0" x2="556.0" y2="330.0" stroke="#222222" stroke-width="4"/>
+<rect x="326.0" y="202.0" width="108.0" height="30.0" rx="4" fill="#D6D6D6" stroke="#222222" stroke-width="2"/>
+<rect x="334.0" y="195.0" width="92.0" height="7.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="340.0" y="135.5" width="80.0" height="57.5" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="340.0" y1="135.5" x2="420.0" y2="135.5" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 330.0 91 L 338.0 99 L 338.0 185 Q 338.0 195 348.0 195 L 412.0 195 Q 422.0 195 422.0 185 L 422.0 99" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="359.0" y="113.0" width="42.0" height="78.0" rx="2" fill="#EDEDED" stroke="#222222" stroke-width="2"/>
+<rect x="361.0" y="135.0" width="38.0" height="54.0" rx="0" fill="#FDF1D6" stroke="none" stroke-width="0"/>
+<line x1="361.0" y1="135.0" x2="399.0" y2="135.0" stroke="#F08A4B" stroke-width="1.5"/>
+<line x1="239.0" y1="91.0" x2="376.0" y2="157.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="376.0" cy="157.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="230.0" y="96.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">metal can of wax</text>
+<line x1="239.0" y1="133.0" x2="346.0" y2="165.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="346.0" cy="165.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="230.0" y="138.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">water</text>
+<line x1="239.0" y1="175.0" x2="336.0" y2="216.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="336.0" cy="216.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="230.0" y="180.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">hot plate</text>
+<text x="270.0" y="282.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">bench</text>
+</svg>

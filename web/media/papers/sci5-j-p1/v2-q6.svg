@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="265" viewBox="0 0 600 265" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="265" fill="#fff"/>
+<rect x="40.0" y="110.0" width="520.0" height="130.0" rx="0" fill="#DCEBFA" stroke="#DCEBFA" stroke-width="2"/>
+<line x1="40.0" y1="110.0" x2="560.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="40.0" y="232.0" width="520.0" height="28.0" rx="0" fill="#C9A36B" stroke="none" stroke-width="2"/>
+<path d="M260,232 q-80,-40 -80,-120" fill="none" stroke="#287C34" stroke-width="4"/>
+<ellipse cx="180.0" cy="108.0" rx="58.0" ry="12.0" fill="#D9EED9" stroke="#222222" stroke-width="1.5"/>
+<path d="M300,232 q20,-40 20,-120" fill="none" stroke="#287C34" stroke-width="4"/>
+<ellipse cx="320.0" cy="108.0" rx="58.0" ry="12.0" fill="#D9EED9" stroke="#222222" stroke-width="1.5"/>
+<path d="M350,232 q80,-40 80,-120" fill="none" stroke="#287C34" stroke-width="4"/>
+<ellipse cx="430.0" cy="108.0" rx="58.0" ry="12.0" fill="#D9EED9" stroke="#222222" stroke-width="1.5"/>
+</svg>

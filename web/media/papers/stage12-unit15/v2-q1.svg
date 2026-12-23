@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="180" fill="#fff"/>
+<path d="M90 150 C-10 80 30 10 90 55 C150 10 190 80 90 150 Z" fill="#FFF6DC" stroke="#222222" stroke-width="4"/>
+<path d="M 195.0 65.0 L 265.0 65.0 L 265.0 30.0 L 330.0 90.0 L 265.0 150.0 L 265.0 115.0 L 195.0 115.0 Z" fill="#FFF6DC" stroke="#222222" stroke-width="4"/>
+<path d="M 430.0 15.0 L 490.0 70.0 L 430.0 170.0 L 370.0 70.0 Z" fill="#FFF6DC" stroke="#222222" stroke-width="4"/>
+</svg>

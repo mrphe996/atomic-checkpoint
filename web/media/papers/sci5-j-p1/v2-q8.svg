@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="170" viewBox="0 0 600 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="170" fill="#fff"/>
+<ellipse cx="140.0" cy="80.0" rx="90.0" ry="22.5" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="140.0" cy="80.0" r="9.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<line x1="140.0" y1="80.0" x2="230.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="230.0" cy="80.0" r="11.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="140.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Huy: short string, small ball</text>
+<ellipse cx="420.0" cy="80.0" rx="145.0" ry="36.2" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="420.0" cy="80.0" r="9.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<line x1="420.0" y1="80.0" x2="565.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="565.0" cy="80.0" r="20.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<text x="420.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Ella: long string, big ball</text>
+</svg>

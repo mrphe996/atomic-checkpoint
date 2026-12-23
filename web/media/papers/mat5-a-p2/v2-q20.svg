@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="220" fill="#fff"/>
+<text x="20.0" y="45.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Monday</text>
+<circle cx="150.0" cy="40.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="186.0" cy="40.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="222.0" cy="40.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="258.0" cy="40.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<text x="20.0" y="93.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Tuesday</text>
+<circle cx="150.0" cy="88.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="186.0" cy="88.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<path d="M 222 74 A 14 14 0 0 0 222 102 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="20.0" y="141.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Wednesday</text>
+<circle cx="150.0" cy="136.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="186.0" cy="136.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="222.0" cy="136.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<line x1="20.0" y1="175.0" x2="380.0" y2="175.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="40.0" cy="198.0" r="14.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<text x="65.0" y="203.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">= 6 meals</text>
+</svg>

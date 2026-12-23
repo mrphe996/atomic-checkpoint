@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="210" viewBox="0 0 520 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="210" fill="#fff"/>
+<rect x="40.0" y="30.0" width="160.0" height="140.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="6"/>
+<line x1="120.0" y1="30.0" x2="120.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="40.0" y1="100.0" x2="200.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="320.0" y="30.0" width="160.0" height="140.0" rx="0" fill="#C9925A" stroke="#222222" stroke-width="4"/>
+<line x1="360.0" y1="30.0" x2="360.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="400.0" y1="30.0" x2="400.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="440.0" y1="30.0" x2="440.0" y2="170.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="455.0" cy="100.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="120.0" y="198.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">glass window</text>
+<text x="400.0" y="198.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">wooden shutter</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="150" fill="#fff"/>
+<circle cx="65.0" cy="60.0" r="45.0" fill="#FFF3C4" stroke="#222222" stroke-width="2.5"/>
+<path d="M65 15 A45 45 0 0 0 65 105 A26 45 0 0 0 65 15 Z" fill="#3B4A66" stroke="#222222" stroke-width="2"/>
+<text x="65.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">P</text>
+<circle cx="195.0" cy="60.0" r="45.0" fill="#FFF3C4" stroke="#222222" stroke-width="2.5"/>
+<path d="M195 15 A45 45 0 0 0 195 105 Z" fill="#3B4A66" stroke="#222222" stroke-width="2"/>
+<text x="195.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Q</text>
+<circle cx="325.0" cy="60.0" r="45.0" fill="#FFF3C4" stroke="#222222" stroke-width="2.5"/>
+<text x="325.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">R</text>
+<circle cx="455.0" cy="60.0" r="45.0" fill="#FFF3C4" stroke="#222222" stroke-width="2.5"/>
+<circle cx="455.0" cy="60.0" r="45.0" fill="#3B4A66" stroke="#222222" stroke-width="2.5"/>
+<text x="455.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">S</text>
+</svg>

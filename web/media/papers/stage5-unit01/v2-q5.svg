@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="300" fill="#fff"/>
+<path d="M260 290 L260 120" fill="none" stroke="#3E7D3A" stroke-width="8"/>
+<path d="M260 290 Q215 245 180 250 Q225 262 260 290 Z" fill="#9CCB86" stroke="#222222" stroke-width="2"/>
+<path d="M260 135 Q217.5 75 175 148" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="175.0" cy="172.0" rx="9.0" ry="24.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<path d="M260 135 Q235.0 75 210 181" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="210.0" cy="205.0" rx="9.0" ry="24.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<path d="M260 135 Q285.0 75 310 181" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="310.0" cy="205.0" rx="9.0" ry="24.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<path d="M260 135 Q302.5 75 345 148" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="345.0" cy="172.0" rx="9.0" ry="24.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<path d="M260 112 Q240 65 205 38" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="243.0" y1="81.0" x2="223.0" y2="87.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="232.0" y1="66.0" x2="212.0" y2="72.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="219.0" y1="51.0" x2="199.0" y2="57.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="243.0" y1="81.0" x2="245.0" y2="61.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="232.0" y1="66.0" x2="234.0" y2="46.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="219.0" y1="51.0" x2="221.0" y2="31.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M260 112 Q280 65 315 38" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="277.0" y1="81.0" x2="297.0" y2="87.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="288.0" y1="66.0" x2="308.0" y2="72.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="301.0" y1="51.0" x2="321.0" y2="57.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="277.0" y1="81.0" x2="275.0" y2="61.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="288.0" y1="66.0" x2="286.0" y2="46.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="301.0" y1="51.0" x2="299.0" y2="31.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M232 132 Q260 170 288 132 Q260 100 232 132 Z" fill="#BFE3C6" stroke="#222222" stroke-width="2.5"/>
+<circle cx="120.0" cy="160.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="100.0" cy="195.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="135.0" cy="210.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="400.0" cy="165.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="425.0" cy="200.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="390.0" cy="215.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="445.0" cy="150.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+<circle cx="80.0" cy="160.0" r="3.0" fill="#E0A800" stroke="#222222" stroke-width="1.5"/>
+</svg>

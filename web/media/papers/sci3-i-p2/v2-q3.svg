@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="160" fill="#fff"/>
+<circle cx="70.0" cy="70.0" r="45.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<path d="M70 25 q-35 45 0 90 M70 25 q35 45 0 90" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="200.0" cy="95.0" rx="48.0" ry="14.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<path d="M152 95 v8 a48 14 0 0 0 96 0 v-8" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="330.0" cy="75.0" r="34.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<circle cx="318.0" cy="63.0" r="8.0" fill="#DCEBFA" stroke="#DCEBFA" stroke-width="1.5"/>
+<rect x="420.0" y="40.0" width="70.0" height="70.0" rx="0" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<circle cx="440.0" cy="60.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="470.0" cy="90.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="70.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">K: ball</text>
+<text x="200.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">L: coin</text>
+<text x="330.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">M: marble</text>
+<text x="455.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">N: dice</text>
+</svg>

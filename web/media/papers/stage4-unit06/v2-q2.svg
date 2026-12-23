@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="130" viewBox="0 0 480 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="130" fill="#fff"/>
+<ellipse cx="110.0" cy="65.0" rx="62.0" ry="40.0" fill="#C9CED6" stroke="#222222" stroke-width="3"/>
+<rect x="170.0" y="57.0" width="110.0" height="16.0" rx="0" fill="#C9CED6" stroke="#222222" stroke-width="3"/>
+<rect x="280.0" y="48.0" width="170.0" height="34.0" rx="14" fill="#B07A3A" stroke="#222222" stroke-width="3"/>
+<text x="110.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="400">metal</text>
+<text x="365.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="400">wood</text>
+</svg>

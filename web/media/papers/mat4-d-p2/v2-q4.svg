@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="210" viewBox="0 0 600 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="210" fill="#fff"/>
+<text x="120.0" y="47.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">dog</text>
+<line x1="150.0" y1="27.0" x2="150.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="162.0" y1="27.0" x2="162.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="174.0" y1="27.0" x2="174.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="186.0" y1="27.0" x2="186.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="144.0" y1="53.0" x2="192.0" y2="31.0" stroke="#222222" stroke-width="3"/>
+<line x1="225.0" y1="27.0" x2="225.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="237.0" y1="27.0" x2="237.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="249.0" y1="27.0" x2="249.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<line x1="261.0" y1="27.0" x2="261.0" y2="57.0" stroke="#222222" stroke-width="3"/>
+<text x="120.0" y="92.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">fish</text>
+<line x1="150.0" y1="72.0" x2="150.0" y2="102.0" stroke="#222222" stroke-width="3"/>
+<line x1="162.0" y1="72.0" x2="162.0" y2="102.0" stroke="#222222" stroke-width="3"/>
+<line x1="174.0" y1="72.0" x2="174.0" y2="102.0" stroke="#222222" stroke-width="3"/>
+<line x1="186.0" y1="72.0" x2="186.0" y2="102.0" stroke="#222222" stroke-width="3"/>
+<text x="120.0" y="137.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">cat</text>
+<line x1="150.0" y1="117.0" x2="150.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="162.0" y1="117.0" x2="162.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="174.0" y1="117.0" x2="174.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="186.0" y1="117.0" x2="186.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="144.0" y1="143.0" x2="192.0" y2="121.0" stroke="#222222" stroke-width="3"/>
+<line x1="225.0" y1="117.0" x2="225.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="237.0" y1="117.0" x2="237.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="249.0" y1="117.0" x2="249.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="261.0" y1="117.0" x2="261.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="219.0" y1="143.0" x2="267.0" y2="121.0" stroke="#222222" stroke-width="3"/>
+<line x1="300.0" y1="117.0" x2="300.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<line x1="312.0" y1="117.0" x2="312.0" y2="147.0" stroke="#222222" stroke-width="3"/>
+<text x="120.0" y="182.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">rabbit</text>
+<line x1="150.0" y1="162.0" x2="150.0" y2="192.0" stroke="#222222" stroke-width="3"/>
+<line x1="162.0" y1="162.0" x2="162.0" y2="192.0" stroke="#222222" stroke-width="3"/>
+<line x1="174.0" y1="162.0" x2="174.0" y2="192.0" stroke="#222222" stroke-width="3"/>
+<line x1="186.0" y1="162.0" x2="186.0" y2="192.0" stroke="#222222" stroke-width="3"/>
+<line x1="144.0" y1="188.0" x2="192.0" y2="166.0" stroke="#222222" stroke-width="3"/>
+<line x1="225.0" y1="162.0" x2="225.0" y2="192.0" stroke="#222222" stroke-width="3"/>
+<line x1="237.0" y1="162.0" x2="237.0" y2="192.0" stroke="#222222" stroke-width="3"/>
+</svg>

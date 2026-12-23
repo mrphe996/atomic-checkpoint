@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="250" fill="#fff"/>
+<rect x="20.0" y="160.0" width="480.0" height="85.0" rx="0" fill="#D9B68C" stroke="#222222" stroke-width="1.5"/>
+<path d="M260 160 C255 120 268 80 260 40" fill="none" stroke="#2E7D43" stroke-width="8"/>
+<ellipse cx="232.0" cy="110.0" rx="30.0" ry="13.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(25 232.0 110.0)"/>
+<ellipse cx="290.0" cy="90.0" rx="30.0" ry="13.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(-25 290.0 90.0)"/>
+<circle cx="260.0" cy="20.0" r="13.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="275.0" cy="31.0" r="13.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="270.0" cy="49.0" r="13.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="250.0" cy="49.0" r="13.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="245.0" cy="31.0" r="13.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="260.0" cy="36.0" r="9.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<path d="M260 160 C250 195 220 195 205 225" fill="none" stroke="#7A5230" stroke-width="4"/>
+<path d="M260 160 C262 195 256 215 262 235" fill="none" stroke="#7A5230" stroke-width="4"/>
+<path d="M260 160 C272 190 300 195 318 220" fill="none" stroke="#7A5230" stroke-width="4"/>
+<path d="M380 215 q18 -22 36 -4 t36 -2" fill="none" stroke="#F29BB2" stroke-width="11"/>
+</svg>

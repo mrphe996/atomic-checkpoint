@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="130" viewBox="0 0 440 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="130" fill="#fff"/>
+<rect x="40.0" y="20.0" width="360.0" height="90.0" rx="0" fill="#E2C08D" stroke="#222222" stroke-width="2"/>
+<line x1="60.0" y1="45.0" x2="380.0" y2="45.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="60.0" y1="85.0" x2="380.0" y2="85.0" stroke="#222222" stroke-width="6"/>
+<text x="20.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">S</text>
+<text x="20.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">T</text>
+</svg>

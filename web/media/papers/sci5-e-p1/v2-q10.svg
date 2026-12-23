@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="390" viewBox="0 0 300 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="300" height="390" fill="#fff"/>
+<line x1="150.0" y1="13.0" x2="150.0" y2="27.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="100.6" y="27.0" width="98.7" height="280.0" rx="10" fill="#F8F8F8" stroke="#222222" stroke-width="2.5"/>
+<line x1="146.0" y1="45.0" x2="170.0" y2="45.0" stroke="#222222" stroke-width="2"/>
+<text x="174.0" y="50.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">0</text>
+<line x1="146.0" y1="69.0" x2="160.0" y2="69.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="146.0" y1="93.0" x2="170.0" y2="93.0" stroke="#222222" stroke-width="2"/>
+<text x="174.0" y="98.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">2</text>
+<line x1="146.0" y1="117.0" x2="160.0" y2="117.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="146.0" y1="141.0" x2="170.0" y2="141.0" stroke="#222222" stroke-width="2"/>
+<text x="174.0" y="146.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">4</text>
+<line x1="146.0" y1="165.0" x2="160.0" y2="165.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="146.0" y1="189.0" x2="170.0" y2="189.0" stroke="#222222" stroke-width="2"/>
+<text x="174.0" y="194.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">6</text>
+<line x1="146.0" y1="213.0" x2="160.0" y2="213.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="146.0" y1="237.0" x2="170.0" y2="237.0" stroke="#222222" stroke-width="2"/>
+<text x="174.0" y="242.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">8</text>
+<line x1="146.0" y1="261.0" x2="160.0" y2="261.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="146.0" y1="285.0" x2="170.0" y2="285.0" stroke="#222222" stroke-width="2"/>
+<text x="174.0" y="290.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">10</text>
+<text x="124.0" y="47.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">N</text>
+<line x1="126.0" y1="141.0" x2="156.0" y2="141.0" stroke="#DD0035" stroke-width="3"/>
+<path d="M 120 135.0 L 128 141.0 L 120 147.0 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="150.0" y1="307.0" x2="150.0" y2="327.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M 150 327 q 10 0 10 8 q 0 8 -10 8" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="128.0" y="347.0" width="44.0" height="40.0" rx="4" fill="#BDBDBD" stroke="#222222" stroke-width="2"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="140" viewBox="0 0 260 140" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="260" height="140" fill="#fff"/>
+<rect x="10.0" y="8.0" width="115.0" height="122.0" rx="10" fill="#F7FAFE" stroke="#B9C7DA" stroke-width="1.5"/>
+<svg x="26" y="17" width="82" height="82" viewBox="0 0 120 120"><g class="tk"><ellipse fill="#000" opacity=".08" cx="60" cy="110" rx="36" ry="6"/><g style="animation:artBounce 2s ease-in-out infinite;transform-origin:50% 50%"><path stroke="rgb(138,46,46)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M44 30q16 -20 32 0"/><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" x="26" y="28" width="68" height="80" rx="18"/>
+    <rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(242,92,100)" x="38" y="66" width="44" height="32" rx="8"/><path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M38 76h44"/><circle fill="rgb(255,200,61)" cx="60" cy="76" r="3.5"/><path stroke="rgb(138,46,46)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M30 46v40M90 46v40"/></g></g></svg>
+<text x="67.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">Hana</text>
+<rect x="135.0" y="8.0" width="115.0" height="122.0" rx="10" fill="#F7FAFE" stroke="#B9C7DA" stroke-width="1.5"/>
+<svg x="151" y="17" width="82" height="82" viewBox="0 0 120 120"><g style="animation:artBounce 1.6s ease-in-out infinite;transform-origin:50% 100%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M42 40q0-20 18-20t18 20"/>
+      <rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(46,173,107)" x="28" y="38" width="64" height="66" rx="14"/><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(127,211,164)" x="38" y="66" width="44" height="26" rx="6"/>
+      <path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M38 74h44"/><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(255,216,77)" cx="60" cy="54" r="4"/></g></svg>
+<text x="192.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">Ken</text>
+</svg>

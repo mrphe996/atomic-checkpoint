@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="260" fill="#fff"/>
+<path d="M 40.0 220.0 L 190.0 60.0 L 240.0 60.0 L 390.0 220.0 Z" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<circle cx="215.0" cy="42.0" r="16.0" fill="#EDEDED" stroke="#222222" stroke-width="1.5"/>
+<circle cx="240.0" cy="28.0" r="18.0" fill="#EDEDED" stroke="#222222" stroke-width="1.5"/>
+<circle cx="270.0" cy="20.0" r="14.0" fill="#EDEDED" stroke="#222222" stroke-width="1.5"/>
+<rect x="450.0" y="180.0" width="60.0" height="40.0" rx="0" fill="#FCE3CF" stroke="#222222" stroke-width="2"/>
+<path d="M 445.0 180.0 L 480.0 150.0 L 515.0 180.0 Z" fill="#C97B52" stroke="#222222" stroke-width="2"/>
+<line x1="20.0" y1="220.0" x2="580.0" y2="220.0" stroke="#222222" stroke-width="2"/>
+<text x="480.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">village</text>
+<text x="120.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">volcano</text>
+</svg>

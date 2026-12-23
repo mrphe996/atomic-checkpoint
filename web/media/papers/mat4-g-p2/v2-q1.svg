@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="270" viewBox="0 0 430 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="430" height="270" fill="#fff"/>
+<text x="30.0" y="45.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">May</text>
+<rect x="110.0" y="26.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="114.0" y="18.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="158.0" y="26.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="162.0" y="18.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="115.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">June</text>
+<rect x="110.0" y="96.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="114.0" y="88.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="158.0" y="96.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="162.0" y="88.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="206.0" y="96.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="210.0" y="88.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="254.0" y="96.0" width="17.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="256.0" y="88.0" width="15.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="185.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">July</text>
+<rect x="110.0" y="166.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="114.0" y="158.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="158.0" y="166.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="162.0" y="158.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="206.0" y="166.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="210.0" y="158.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="254.0" y="166.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="258.0" y="158.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="302.0" y="166.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="306.0" y="158.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<rect x="110.0" y="228.0" width="34.0" height="36.0" rx="0" fill="#F4C24D" stroke="#222222" stroke-width="2"/>
+<rect x="114.0" y="220.0" width="26.0" height="8.0" rx="0" fill="#8A6A2F" stroke="#222222" stroke-width="2"/>
+<text x="155.0" y="250.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">= 10 jars</text>
+</svg>

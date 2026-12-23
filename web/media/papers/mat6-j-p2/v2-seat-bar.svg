@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="200" viewBox="0 0 700 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="200" fill="#fff"/>
+<line x1="70.0" y1="40.0" x2="630.0" y2="40.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="70.0" y1="32.0" x2="70.0" y2="48.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="630.0" y1="32.0" x2="630.0" y2="48.0" stroke="#222222" stroke-width="1.8"/>
+<text x="350.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">all the seats in the theatre</text>
+<rect x="70.0" y="84.0" width="140.0" height="62.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="210.0" y="84.0" width="140.0" height="62.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="350.0" y="84.0" width="140.0" height="62.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<rect x="490.0" y="84.0" width="140.0" height="62.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="176.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="600">seats with people</text>
+<text x="560.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">empty seats</text>
+<text x="560.0" y="123.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">35</text>
+</svg>

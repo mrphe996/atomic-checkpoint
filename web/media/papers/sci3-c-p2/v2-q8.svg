@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="230" fill="#fff"/>
+<text x="30.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">K</text>
+<rect x="70.0" y="18.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="255.0" y="18.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="440.0" y="18.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="135.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">leaf</text>
+<text x="320.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">caterpillar</text>
+<text x="505.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">robin</text>
+<line x1="203.0" y1="40.0" x2="252.0" y2="40.0" stroke="#222222" stroke-width="2"/><path d="M 243.9 43.9 L 252.0 40.0 L 243.9 36.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="388.0" y1="40.0" x2="437.0" y2="40.0" stroke="#222222" stroke-width="2"/><path d="M 428.9 43.9 L 437.0 40.0 L 428.9 36.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="30.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">L</text>
+<rect x="70.0" y="93.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="255.0" y="93.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="440.0" y="93.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="135.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">owl</text>
+<text x="320.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">mouse</text>
+<text x="505.0" y="121.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">wheat</text>
+<line x1="203.0" y1="115.0" x2="252.0" y2="115.0" stroke="#222222" stroke-width="2"/><path d="M 243.9 118.9 L 252.0 115.0 L 243.9 111.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="388.0" y1="115.0" x2="437.0" y2="115.0" stroke="#222222" stroke-width="2"/><path d="M 428.9 118.9 L 437.0 115.0 L 428.9 111.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="30.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">M</text>
+<rect x="70.0" y="168.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="255.0" y="168.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<rect x="440.0" y="168.0" width="130.0" height="44.0" rx="6" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="135.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">grass</text>
+<text x="320.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">zebra</text>
+<text x="505.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">lion</text>
+<line x1="203.0" y1="190.0" x2="252.0" y2="190.0" stroke="#222222" stroke-width="2"/><path d="M 243.9 193.9 L 252.0 190.0 L 243.9 186.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="388.0" y1="190.0" x2="437.0" y2="190.0" stroke="#222222" stroke-width="2"/><path d="M 428.9 193.9 L 437.0 190.0 L 428.9 186.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

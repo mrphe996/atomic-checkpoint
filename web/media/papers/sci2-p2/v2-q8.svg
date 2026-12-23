@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="170" viewBox="0 0 540 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="540" height="170" fill="#fff"/>
+<ellipse cx="70.0" cy="122.0" rx="50.0" ry="9.0" fill="#666" stroke="#222222" stroke-width="0"/>
+<rect x="113.0" y="72.0" width="14.0" height="45.0" rx="0" fill="#B07A4B" stroke="#222222" stroke-width="2"/>
+<circle cx="120.0" cy="62.0" r="32.0" fill="#7BBF6A" stroke="#222222" stroke-width="2.5"/>
+<text x="120.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<ellipse cx="278.0" cy="122.0" rx="18.0" ry="9.0" fill="#666" stroke="#222222" stroke-width="0"/>
+<rect x="253.0" y="72.0" width="14.0" height="45.0" rx="0" fill="#B07A4B" stroke="#222222" stroke-width="2"/>
+<circle cx="260.0" cy="62.0" r="32.0" fill="#7BBF6A" stroke="#222222" stroke-width="2.5"/>
+<text x="260.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+<ellipse cx="435.0" cy="122.0" rx="45.0" ry="9.0" fill="#666" stroke="#222222" stroke-width="0"/>
+<rect x="383.0" y="72.0" width="14.0" height="45.0" rx="0" fill="#B07A4B" stroke="#222222" stroke-width="2"/>
+<circle cx="390.0" cy="62.0" r="32.0" fill="#7BBF6A" stroke="#222222" stroke-width="2.5"/>
+<text x="390.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
+</svg>

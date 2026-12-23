@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="275" viewBox="0 0 750 275" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="750" height="275" fill="#fff"/>
+<rect x="60.0" y="70.0" width="120.0" height="140.0" rx="34" fill="#DCEBFA" stroke="#222222" stroke-width="2.5"/>
+<circle cx="120.0" cy="176.0" r="13.0" fill="#C9CED4" stroke="#222222" stroke-width="2"/>
+<rect x="310.0" y="70.0" width="120.0" height="140.0" rx="34" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<circle cx="370.0" cy="176.0" r="13.0" fill="#C9CED4" stroke="#222222" stroke-width="2"/>
+<path d="M 327 100 L 341 100 M 334 93 L 334 107" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 353 92 L 367 92 M 360 85 L 360 99" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 383 104 L 397 104 M 390 97 L 390 111" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 401 128 L 415 128 M 408 121 L 408 135" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 335 136 L 349 136 M 342 129 L 342 143" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 367 124 L 381 124 M 374 117 L 374 131" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 321 168 L 335 168 M 328 161 L 328 175" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 393 162 L 407 162 M 400 155 L 400 169" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 363 154 L 377 154 M 370 147 L 370 161" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 345 114 L 359 114 M 352 107 L 352 121" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<rect x="540.0" y="130.0" width="180.0" height="80.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="540.0" y1="130.0" x2="720.0" y2="130.0" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="570.0" y="154.0" width="120.0" height="44.0" rx="18" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<path d="M 540 104 L 540 210 L 720 210 L 720 104" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 590 112 q -8 -12 0 -24 q 8 -12 0 -24" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 630 112 q -8 -12 0 -24 q 8 -12 0 -24" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<path d="M 670 112 q -8 -12 0 -24 q 8 -12 0 -24" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="120.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1: clear liquid</text>
+<text x="370.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2: after bending the disc</text>
+<text x="370.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">white solid, warm</text>
+<text x="630.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">3: in very hot water</text>
+<line x1="173.0" y1="39.0" x2="122.0" y2="165.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="122.0" cy="165.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="182.0" y="44.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">metal disc</text>
+</svg>

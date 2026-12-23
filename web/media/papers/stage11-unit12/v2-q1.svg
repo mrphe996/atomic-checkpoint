@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="230" viewBox="0 0 480 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="230" fill="#fff"/>
+<line x1="110.0" y1="44.0" x2="370.0" y2="76.0" stroke="#222222" stroke-width="6"/>
+<line x1="240.0" y1="60.0" x2="240.0" y2="205.0" stroke="#222222" stroke-width="6"/>
+<path d="M 190.0 215.0 L 290.0 215.0 L 240.0 195.0 Z" fill="#9AA6B5" stroke="#222222" stroke-width="2.5"/>
+<circle cx="240.0" cy="60.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="110.0" y1="44.0" x2="50.0" y2="96.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="110.0" y1="44.0" x2="170.0" y2="96.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M42 96 Q110 122 178 96 Z" fill="#DCE6F2" stroke="#222222" stroke-width="2.5"/>
+<svg x="77" y="43" width="66" height="66" viewBox="0 0 120 120"><g style="animation:artBounce 1.8s ease-in-out 0s infinite;transform-origin:50% 100%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" d="M60 40c-10-8-38-8-38 24 0 26 18 42 38 32 20 10 38-6 38-32 0-32-28-32-38-24z"/>
+      <path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60 40c0-8 2-14 6-18"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(46,173,107)" d="M66 26c8-8 18-6 20-2-6 6-14 6-20 2z"/><path fill="#fff" opacity=".7" style="animation:artShine 1.8s ease-in-out 0s infinite;transform-origin:50% 50%" d="M36 56c2-8 8-12 14-12-6 4-10 8-12 14z"/></g></svg>
+<line x1="370.0" y1="76.0" x2="310.0" y2="128.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="370.0" y1="76.0" x2="430.0" y2="128.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M302 128 Q370 154 438 128 Z" fill="#DCE6F2" stroke="#222222" stroke-width="2.5"/>
+<svg x="337" y="75" width="66" height="66" viewBox="0 0 120 120"><g style="animation:artWobble 1.6s ease-in-out 0s infinite;transform-origin:50% 80%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(255,216,77)" d="M18 38c6 40 52 62 90 34-8 18-40 36-66 24C20 86 10 60 18 38z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(138,90,59)" d="M14 34l6-4 4 8-6 2z"/><path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 60c12 18 34 26 56 20"/></g></svg>
+</svg>

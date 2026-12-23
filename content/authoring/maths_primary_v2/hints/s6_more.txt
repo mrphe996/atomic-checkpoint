@@ -1,0 +1,52 @@
+# Stage 6 typed answers (ratios, times, coordinates, reflections, rotations)
+m6u02s1p05 | What is a quarter as a decimal? What is 1¾ as a decimal? | 1.75 + 0.25 = 2, then 2.25, then 2.5. So 2, 2.25, 2.5.
+m6u07s2r01 | The 0.5 is a part of an hour. How many minutes is it? | 0.5 × 60 = 30 minutes, so 2 h 30 min.
+m6u07s2r02 | The 0.25 is a part of an hour. How many minutes is it? | 0.25 × 60 = 15 minutes, so 1 h 15 min.
+m6u07s2r03 | One tenth of an hour is 6 minutes. How many tenths are there? | 0.2 × 60 = 12 minutes, so 3 h 12 min.
+m6u07s2p01 | One tenth of an hour is 6 minutes. How many tenths are there? | 0.6 × 60 = 36 minutes, so 4 h 36 min.
+m6u07s2a02 | You do not need the start time. How many minutes is 0.4 of an hour? | 0.4 × 60 = 24 minutes, so 2 h 24 min.
+m6u12s1r01 | Which is the biggest number that divides both 4 and 8? | 4 ÷ 4 = 1 and 8 ÷ 4 = 2. So 1:2.
+m6u12s1r02 | Which is the biggest number that divides both 10 and 15? | 10 ÷ 5 = 2 and 15 ÷ 5 = 3. So 2:3.
+m6u12s1r03 | Which is the biggest number that divides both 18 and 24? | 18 ÷ 6 = 3 and 24 ÷ 6 = 4. So 3:4.
+m6u12s1r06 | Write the numbers in the same order as the words. | Cats come first: 5 cats, then 8 dogs. So 5:8.
+m6u12s1r07 | Which number divides all three? | 20 ÷ 10 = 2, 30 ÷ 10 = 3 and 50 ÷ 10 = 5. So 2:3:5.
+m6u12s1p03 | Write 12 : 16 first. Which is the biggest number that divides both? | 12 ÷ 4 = 3 and 16 ÷ 4 = 4. So 3:4.
+m6u12s1p05 | Which is the biggest number that divides both 45 and 60? | 45 ÷ 15 = 3 and 60 ÷ 15 = 4. So 3:4.
+m6u12s1m01 | Which number divides both 2 and 4? | 2 ÷ 2 = 1 and 4 ÷ 2 = 2. So 1:2.
+m6u12s1m02 | Which number divides both 3 and 9? | 3 ÷ 3 = 1 and 9 ÷ 3 = 3. So 1:3.
+m6u12s1m05 | Which number divides both 6 and 8? | 6 ÷ 2 = 3 and 8 ÷ 2 = 4. So 3:4.
+m6u12s1m06 | Write the numbers in the same order as the words. | Red comes first: 3 red, then 4 blue. So 3:4.
+m6u17s1r01 | Left is minus on the across number. Up is plus on the second. | 3 left is −3. 4 up is 4. So (−3, 4).
+m6u17s1r02 | Right is plus on the across number. Down is minus on the second. | 2 right is 2. 5 down is −5. So (2, −5).
+m6u17s1r03 | Left changes the first number. You pass zero. | 1 − 3 = −2, and the second number stays 1. So (−2, 1).
+m6u17s1r04 | Down changes the second number. You pass zero. | 3 − 4 = −1, and the first number stays −2. So (−2, −1).
+m6u17s1r05 | Right changes the first number. Up changes the second. | 0 + 6 = 6 and 0 + 2 = 2. So (6, 2).
+m6u17s1r06 | The missing corner is above (−2, 1) and level with (3, 4). | It has x = −2, like (−2, 1), and y = 4, like (3, 4). So (−2, 4).
+m6u17s1p02 | The missing corner is above (−1, −1) and level with (2, 2). | It has x = −1, like (−1, −1), and y = 2, like (2, 2). So (−1, 2).
+m6u17s1p03 | What is halfway between −4 and 4? | Zero is 4 away from both ends. The second number stays 0. So (0, 0).
+m6u17s1p05 | Right changes the first number. You pass zero. | −1.5 + 3 = 1.5, and the second number stays 2. So (1.5, 2).
+m6u17s1p07 | Go backwards. The opposite of right is left, and the opposite of down is up. | 2 left and 1 up from (0, 0): 0 − 2 = −2 and 0 + 1 = 1. So (−2, 1).
+m6u17s1a01 | A rhombus matches on both sides of the line from (0, 3) to (0, −3). | (2, 0) is 2 to the right of that line. The fourth is 2 to the left: (−2, 0).
+m6u17s1m02 | Left is minus on the across number. Up is plus on the second. | 1 left is −1. 1 up is 1. So (−1, 1).
+m6u17s1m03 | Down changes the second number. | 2 − 2 = 0, and the first number stays 2. So (2, 0).
+m6u17s1m04 | Left changes the first number. | 3 − 3 = 0, and the second number stays 0. So (0, 0).
+m6u17s1m06 | Right is plus on the across number. Down is minus on the second. | 4 right is 4. 4 down is −4. So (4, −4).
+m6u17s2r01 | The y-axis goes up and down. Which side of it will the image be on? | 2 to the right goes to 2 to the left. The height stays 5. So (−2, 5).
+m6u17s2r02 | The x-axis goes across. Will the image be above it or below it? | 5 above goes to 5 below. The across number stays 2. So (2, −5).
+m6u17s2r03 | The y-axis goes up and down. Which side of it will the image be on? | 4 to the left goes to 4 to the right. The height stays 1. So (4, 1).
+m6u17s2r04 | The x-axis goes across. Will the image be above it or below it? | 3 below goes to 3 above. The across number stays −1. So (−1, 3).
+m6u17s2r05 | How far is the point from the x-axis? | The point is on the mirror line, so it does not move: (6, 0).
+m6u17s2r07 | How far is the point from the line x = 1? Go the same distance on the other side. | 3 is 2 to the right of 1. The image is 2 to the left: 1 − 2 = −1. So (−1, 4).
+m6u17s2r08 | How far is the point below the line y = 3? Go the same distance above. | 1 is 2 below 3. The image is 2 above: 3 + 2 = 5. So (2, 5).
+m6u17s2p01 | How far is the point from the line x = 1? Go the same distance on the other side. | −2 is 3 to the left of 1. The image is 3 to the right: 1 + 3 = 4. So (4, 2).
+m6u17s2p02 | How far is the point below the line y = 2? Go the same distance above. | −1 is 3 below 2. The image is 3 above: 2 + 3 = 5. So (1, 5).
+m6u17s2p05 | Do one mirror at a time. Write down the first image. | In the y-axis (3, 1) goes to (−3, 1). In the x-axis that goes to (−3, −1).
+m6u17s2p07 | Reflect the image back in the same mirror. | 6 to the left goes back to 6 to the right. The height stays 4. So (6, 4).
+m6u17s2m01 | The y-axis goes up and down. Which side of it will the image be on? | 1 to the right goes to 1 to the left. The height stays 1. So (−1, 1).
+m6u17s2m02 | The x-axis goes across. Will the image be above it or below it? | 1 above goes to 1 below. The across number stays 1. So (1, −1).
+m6u17s2m03 | The y-axis goes up and down. Which side of it will the image be on? | 3 to the left goes to 3 to the right. The height stays 0. So (3, 0).
+m6u17s2m04 | The x-axis goes across. Will the image be above it or below it? | 2 below goes to 2 above. The across number stays 0. So (0, 2).
+m6u17s2m05 | The y-axis goes up and down. Which side of it will the image be on? | 5 to the right goes to 5 to the left. The height stays 5. So (−5, 5).
+m6u17s3r05 | The point is straight above the centre. Where is a clock hand a quarter turn after 12? | From 12 a quarter turn clockwise points to 3, to the right. The point is still 2 away: (2, 0).
+m6u17s3r06 | The point is to the right of the centre. Where is a clock hand a quarter turn after 3? | From 3 a quarter turn clockwise points to 6, straight down. The point is still 4 away: (0, −4).
+m6u17s3m05 | A half turn takes the point to the other side of the centre. | 1 above the centre goes to 1 below it. So (0, −1).

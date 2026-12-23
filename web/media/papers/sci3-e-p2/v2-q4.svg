@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="160" fill="#fff"/>
+<rect x="60.0" y="70.0" width="160.0" height="40.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<circle cx="90.0" cy="120.0" r="16.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="190.0" cy="120.0" r="16.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="90.0" y="45.0" width="100.0" height="25.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<rect x="300.0" y="45.0" width="100.0" height="25.0" rx="0" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<text x="105.0" y="63.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">S</text>
+<text x="175.0" y="63.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">N</text>
+<text x="315.0" y="63.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">N</text>
+<text x="385.0" y="63.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">S</text>
+<line x1="20.0" y1="136.0" x2="500.0" y2="136.0" stroke="#222222" stroke-width="1.5"/>
+</svg>

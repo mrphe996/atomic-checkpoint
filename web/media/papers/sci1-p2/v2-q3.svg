@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="280" fill="#fff"/>
+<rect x="20.0" y="195.0" width="480.0" height="75.0" rx="0" fill="#D9B68C" stroke="#222222" stroke-width="1.5"/>
+<path d="M260 195 C260 150 258 110 260 70" fill="none" stroke="#2E7D43" stroke-width="9"/>
+<ellipse cx="225.0" cy="135.0" rx="34.0" ry="15.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(25 225.0 135.0)"/>
+<ellipse cx="295.0" cy="120.0" rx="34.0" ry="15.0" fill="#5FBF6E" stroke="#222222" stroke-width="2" transform="rotate(-25 295.0 120.0)"/>
+<circle cx="260.0" cy="36.0" r="17.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="281.0" cy="51.0" r="17.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="273.0" cy="76.0" r="17.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="247.0" cy="76.0" r="17.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="239.0" cy="51.0" r="17.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="260.0" cy="58.0" r="13.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<path d="M260 195 C255 220 225 225 205 255" fill="none" stroke="#7A5230" stroke-width="4"/>
+<path d="M260 195 C262 225 258 245 262 262" fill="none" stroke="#7A5230" stroke-width="4"/>
+<path d="M260 195 C268 218 300 230 318 252" fill="none" stroke="#7A5230" stroke-width="4"/>
+<path d="M258 215 L232 242" fill="none" stroke="#7A5230" stroke-width="4"/>
+<text x="420.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">K</text>
+<line x1="405.0" y1="164.0" x2="268.0" y2="164.0" stroke="#222222" stroke-width="2.5"/><path d="M 276.1 160.1 L 268.0 164.0 L 276.1 167.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="420.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">L</text>
+<line x1="405.0" y1="238.0" x2="322.0" y2="238.0" stroke="#222222" stroke-width="2.5"/><path d="M 330.1 234.1 L 322.0 238.0 L 330.1 241.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

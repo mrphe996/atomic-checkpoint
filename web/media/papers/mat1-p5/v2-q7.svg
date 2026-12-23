@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="522" height="150" viewBox="0 0 522 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="522" height="150" fill="#fff"/>
+<path d="M30 94 L70 12 L110 94 A40 12 0 0 1 30 94" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<text x="70.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<circle cx="198.0" cy="60.0" r="44.0" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="198.0" cy="60.0" rx="44.0" ry="13.0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<text x="198.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<rect x="283.0" y="39.0" width="64.0" height="64.0" rx="0" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<path d="M 283.0 39.0 L 305.0 17.0 L 369.0 17.0 L 347.0 39.0 Z" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<path d="M 347.0 39.0 L 369.0 17.0 L 369.0 81.0 L 347.0 103.0 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<text x="326.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">R</text>
+<path d="M416 28 L416 92 A38 12 0 0 0 492 92 L492 28" fill="#D6E6FA" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="454.0" cy="28.0" rx="38.0" ry="12.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<text x="454.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">S</text>
+</svg>
