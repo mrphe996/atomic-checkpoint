@@ -28,4 +28,5 @@ test('screen faults on the list stay fixed', () => {
   const qe = fs.readFileSync(path.join(ROOT, 'web/qengine.js'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8');
   assert.match(qe, /if \(q\.src && q\.src\.url\)/);              // "Source:" with nothing after it
   assert.match(qe, /DOUBLE-CHECK-01/); assert.match(qe, /SPELL-SHOW-01/); assert.match(app, /PAGE-RETRY-01/); assert.match(app, /REVIEW-FIRST-01/); assert.match(app, /flagged question/);
+  assert.doesNotMatch(app, /(TOPIC|topic) 3\.1 (IS OPEN|is open)/);   // a guest is told the topic that is open for them
 });
