@@ -53,8 +53,12 @@ def main():
                 for v in o.values(): walk(v)
             elif isinstance(o, list):
                 for v in o: walk(v)
-        walk(d)
-        new = json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ('\n' if raw.endswith('\n') else '')
+        n0 = len(done); walk(d)
+        if len(done) == n0: continue
+        # keep the file's own style (with or without spaces after , and :), so the diff shows only the hints
+        sep = next((x for x in [(',', ':'), (', ', ': ')] if raw.rstrip('\n') == json.dumps(json.loads(raw), ensure_ascii=False, separators=x)), None)
+        if not sep: bad.append(f + ' is not written the way this tool writes'); continue
+        new = json.dumps(d, ensure_ascii=False, separators=sep) + ('\n' if raw.endswith('\n') else '')
         if '--check' not in sys.argv and not bad and new != raw: open(f, 'w', encoding='utf8').write(new)
     bad += [i + ' not in web/content' for i in lines if i not in done]
     print(len(lines), 'questions,', len(bad), 'problems'); print('\n'.join(bad)); sys.exit(bool(bad))
