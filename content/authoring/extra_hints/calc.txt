@@ -1,0 +1,250 @@
+# id | hint | wrong value: message   (Maths 3-6 calculations whose hint was the same general sentence for every question)
+m3u01s1r01 | Which column is the 5 in: ones, tens or hundreds?
+m3u01s1r02 | Which column is the 9 in: ones, tens or hundreds?
+m3u01s1r03 | Which column is the 4 in: ones, tens or hundreds?
+m3u01s1m01 | Which column is the 2 in: ones, tens or hundreds?
+m3u01s1m05 | Which column is the 8 in: ones, tens or hundreds?
+m3u03s1r02 | Count in fives, 4 times. | 9: You added. 5 × 4 means 4 groups of 5.
+m3u03s1r03 | Count in tens, 3 times. | 13: You added. 10 × 3 means 3 groups of 10.
+m3u03s1r04 | How many 3s make 15? | 12: You took away. Share 15 into 3 equal parts.
+m3u03s1r05 | What is half of 20? | 18: You took away. Share 20 into 2 equal parts.
+m3u03s1p05 | How many 5s make 35? | 30: You took away. Share 35 into 5 equal parts.
+m3u03s1m01 | Count in fives, 2 times. | 7: You added. 2 × 5 means 5 groups of 2.
+m3u03s1m02 | Count in 3s, 3 times. | 6: You added. 3 × 3 means 3 groups of 3.
+m3u03s1m03 | What is half of 10? | 8: You took away. Share 10 into 2 equal parts.
+m3u03s1m04 | How many 3s make 12? | 9: You took away. Share 12 into 3 equal parts.
+m3u03s1m06 | How many 6s make 6?
+m3u03s2r01 | Count in fives, 2 times. | 7: You added. 5 × 2 means 2 groups of 5.
+m3u03s2r02 | Count in fives, 4 times. | 9: You added. 5 × 4 means 4 groups of 5.
+m3u03s2r03 | Count in fives, 8 times. | 13: You added. 5 × 8 means 8 groups of 5.
+m3u03s2r04 | Find 10 × 4 first. Then take away one 4. | 13: You added. 9 × 4 means 4 groups of 9.
+m3u03s2r05 | Double 8. | 10: You added. 2 × 8 means 8 groups of 2.
+m3u03s2r06 | How many 4s make 24? | 20: You took away. Share 24 into 4 equal parts.
+m3u03s2r07 | How many 8s make 64? | 56: You took away. Share 64 into 8 equal parts.
+m3u03s2r08 | What is half of 18? | 16: You took away. Share 18 into 2 equal parts.
+m3u03s2p01 | Find 10 × 8 first. Then take away one 8. | 17: You added. 9 × 8 means 8 groups of 9.
+m3u03s2p03 | How many 4s make 32? | 28: You took away. Share 32 into 4 equal parts.
+m3u03s2p08 | How many 8s make 56? | 48: You took away. Share 56 into 8 equal parts.
+m3u03s2m01 | Double 2.
+m3u03s2m02 | Double 4. | 6: You added. 2 × 4 means 4 groups of 2.
+m3u03s2m03 | Double 3, then double again. | 7: You added. 3 × 4 means 4 groups of 3.
+m3u03s2m04 | That is one group of 8.
+m3u03s2m05 | What is half of 16? | 14: You took away. Share 16 into 2 equal parts.
+m3u03s2m06 | How many 4s make 8? | 4: You took away. Share 8 into 4 equal parts.
+m3u03s3r01 | Count in fives, 3 times. | 8: You added. 5 × 3 means 3 groups of 5.
+m3u03s3r02 | Count in fives, 6 times. | 11: You added. 5 × 6 means 6 groups of 5.
+m3u03s3r03 | Count in fives, 9 times. | 14: You added. 5 × 9 means 9 groups of 5.
+m3u03s3r04 | Find 10 × 3 first. Then take away one 3. | 12: You added. 9 × 3 means 3 groups of 9.
+m3u03s3r05 | Count in 6s, 3 times. | 9: You added. 3 × 6 means 6 groups of 3.
+m3u03s3r06 | How many 3s make 21? | 18: You took away. Share 21 into 3 equal parts.
+m3u03s3r07 | How many 6s make 36? | 30: You took away. Share 36 into 6 equal parts.
+m3u03s3r08 | How many 9s make 81? | 72: You took away. Share 81 into 9 equal parts.
+m3u03s3p01 | Find 10 × 6 first. Then take away one 6. | 15: You added. 9 × 6 means 6 groups of 9.
+m3u03s3p03 | How many 9s make 45? | 36: You took away. Share 45 into 9 equal parts.
+m3u03s3p07 | How many 6s make 48? | 42: You took away. Share 48 into 6 equal parts.
+m3u03s3m01 | Double 3. | 5: You added. 2 × 3 means 3 groups of 2.
+m3u03s3m02 | Double 6. | 8: You added. 2 × 6 means 6 groups of 2.
+m3u03s3m03 | Double 9. | 11: You added. 2 × 9 means 9 groups of 2.
+m3u03s3m04 | Count in tens, 9 times. | 19: You added. 10 × 9 means 9 groups of 10.
+m3u03s3m05 | How many 3s make 12? | 9: You took away. Share 12 into 3 equal parts.
+m3u03s3m06 | How many 6s make 18? | 12: You took away. Share 18 into 6 equal parts.
+m3u10s1r01 | Count in fives, 6 times. | 11: You added. 6 × 5 means 5 groups of 6.
+m3u10s1r02 | Count in 8s, 3 times. | 11: You added. 8 × 3 means 3 groups of 8.
+m3u10s1r03 | Double 7, then double again. | 11: You added. 7 × 4 means 4 groups of 7.
+m3u10s1r04 | Double 9. | 11: You added. 9 × 2 means 2 groups of 9.
+m3u10s1r05 | How many tens make 50? | 40: You took away. Share 50 into 10 equal parts.
+m3u10s1r06 | How many 3s make 27? | 24: You took away. Share 27 into 3 equal parts.
+m3u10s1r07 | How many 8s make 48? | 40: You took away. Share 48 into 8 equal parts.
+m3u10s1r08 | How many 9s make 63? | 54: You took away. Share 63 into 9 equal parts.
+m3u10s1p01 | Find 5 × 8 first. Then add one more 8. | 14: You added. 8 × 6 means 6 groups of 8.
+m3u10s1p02 | Find 10 × 7 first. Then take away one 7. | 16: You added. 9 × 7 means 7 groups of 9.
+m3u10s1p03 | How many 7s make 56? | 49: You took away. Share 56 into 7 equal parts.
+m3u10s1m01 | Double 6. | 8: You added. 2 × 6 means 6 groups of 2.
+m3u10s1m02 | Count in fives, 5 times. | 10: You added. 5 × 5 means 5 groups of 5.
+m3u10s1m03 | Count in tens, 4 times. | 14: You added. 10 × 4 means 4 groups of 10.
+m3u10s1m04 | How many 5s make 20? | 15: You took away. Share 20 into 5 equal parts.
+m3u10s1m05 | How many 4s make 12? | 8: You took away. Share 12 into 4 equal parts.
+m3u10s1m06 | How many tens make 30? | 20: You took away. Share 30 into 10 equal parts.
+m3u10s3r01 | Count in tens, 6 times. | 16: You added. 6 × 10 means 10 groups of 6.
+m3u10s3r02 | Each digit moves one place to the left. What fills the empty place? | 48: You added. 38 × 10 means 10 groups of 38.
+m3u10s3p08 | Each digit moves one place to the left. What fills the empty place? | 27: You added. 17 × 10 means 10 groups of 17.
+m3u10s3m01 | Count in tens, 3 times. | 13: You added. 3 × 10 means 10 groups of 3.
+m3u10s3m03 | Count in tens, 5 times. | 15: You added. 10 × 5 means 5 groups of 10.
+m3u10s3m04 | Find 2 × 3 first. Then make it 10 times bigger. | 23: You added. 20 × 3 means 3 groups of 20.
+m3u10s3m06 | Each digit moves one place to the left. What fills the empty place? | 60: You added. 50 × 10 means 10 groups of 50.
+m4u01s3r01 | Which column is the 2 in: ones, tens, hundreds or thousands?
+m4u01s3r02 | Which column is the 8 in: ones, tens, hundreds or thousands?
+m4u01s3r04 | Each digit moves one place to the left. What fills the empty place? | 63: You added. 53 × 10 means 10 groups of 53.
+m4u01s3r05 | Each digit moves two places to the left. What fills the empty places? | 127: You added. 27 × 100 means 100 groups of 27.
+m4u01s3r06 | Each digit moves one place to the right. | 880: You took away. Share 890 into 10 equal parts.
+m4u01s3r07 | Each digit moves two places to the right. | 6000: You took away. Share 6100 into 100 equal parts.
+m4u01s3m01 | Which column is the 9 in: ones, tens, hundreds or thousands?
+m4u01s3m02 | Count in tens, 6 times. | 16: You added. 6 × 10 means 10 groups of 6.
+m4u01s3m03 | Count in hundreds, 6 times. | 106: You added. 6 × 100 means 100 groups of 6.
+m4u01s3m04 | Each digit moves one place to the right. | 390: You took away. Share 400 into 10 equal parts.
+m4u05s1r02 | Find 10 × 8 first. Then take away one 8. | 17: You added. 9 × 8 means 8 groups of 9.
+m4u05s1r03 | How many 9s make 63? | 54: You took away. Share 63 into 9 equal parts.
+m4u05s1m01 | Count in fives, 6 times. | 11: You added. 5 × 6 means 6 groups of 5.
+m4u05s1m02 | Find 10 × 3 first. Then take away one 3. | 12: You added. 3 × 9 means 9 groups of 3.
+m4u05s1m03 | How many 8s make 40? | 32: You took away. Share 40 into 8 equal parts.
+m4u05s2r05 | Each digit moves one place to the left. What fills the empty place? | 28: You added. 18 × 10 means 10 groups of 18.
+m4u05s2r06 | Count in hundreds, 9 times. | 109: You added. 9 × 100 means 100 groups of 9.
+m4u05s2r07 | Find 6 × 4 first. Then make it 10 times bigger. | 46: You added. 6 × 40 means 40 groups of 6.
+m4u05s2p06 | Find 8 × 7 first. Then make it 10 times bigger. | 78: You added. 8 × 70 means 70 groups of 8.
+m4u05s2m02 | Find 2 × 4 first. Then make it 10 times bigger. | 24: You added. 20 × 4 means 4 groups of 20.
+m4u05s2m05 | Count in tens, 4 times. | 14: You added. 4 × 10 means 10 groups of 4.
+m4u09s2r01 | Split 48 into 40 and 8. Divide each part by 4, then add. | 44: You took away. Share 48 into 4 equal parts.
+m4u09s2r02 | Split 66 into 60 and 6. Divide each part by 3, then add. | 63: You took away. Share 66 into 3 equal parts.
+m4u09s2r03 | Split 85 into 50 and 35. Divide each part by 5, then add. | 80: You took away. Share 85 into 5 equal parts.
+m4u09s2r04 | Split 56 into 40 and 16. Divide each part by 4, then add. | 52: You took away. Share 56 into 4 equal parts.
+m4u09s2r08 | Split 90 into 60 and 30. Divide each part by 6, then add. | 84: You took away. Share 90 into 6 equal parts.
+m4u09s2p06 | Split 98 into 70 and 28. Divide each part by 7, then add. | 91: You took away. Share 98 into 7 equal parts.
+m4u09s2m01 | What is half of 20? | 18: You took away. Share 20 into 2 equal parts.
+m4u09s2m02 | Split 36 into 30 and 6. Divide each part by 3, then add. | 33: You took away. Share 36 into 3 equal parts.
+m4u09s2m03 | Split 44 into 40 and 4. Divide each part by 4, then add. | 40: You took away. Share 44 into 4 equal parts.
+m4u09s2m05 | Split 55 into 50 and 5. Divide each part by 5, then add. | 50: You took away. Share 55 into 5 equal parts.
+m4u15s2r02 | Find 5 × 6 first. Then add one more 6. | 12: You added. 6 × 6 means 6 groups of 6.
+m4u15s2r03 | Find 10 × 9 first. Then take away one 9. | 18: You added. 9 × 9 means 9 groups of 9.
+m4u15s2m01 | Double 2.
+m4u15s2m02 | Count in fives, 5 times. | 10: You added. 5 × 5 means 5 groups of 5.
+m4u15s2m03 | Count in tens, 10 times. | 20: You added. 10 × 10 means 10 groups of 10.
+m4u15s2m06 | That is one group of 1.
+m4u17s1r04 | Split 112 into 100, 10 and 2. Multiply each part by 3, then add. | 115: You added. 112 × 3 means 3 groups of 112.
+m4u17s1r05 | Split 204 into 200 and 4. Multiply each part by 2, then add. | 206: You added. 204 × 2 means 2 groups of 204.
+m4u17s1r06 | Find 15 × 4 first. Then make it 10 times bigger. | 154: You added. 150 × 4 means 4 groups of 150.
+m4u17s1r08 | 89 is 1 less than 90. Double 90, then take away 2. | 91: You added. 89 × 2 means 2 groups of 89.
+m4u17s1p01 | Split 347 into 300, 40 and 7. Multiply each part by 6, then add. | 353: You added. 347 × 6 means 6 groups of 347.
+m4u17s1p02 | Split 528 into 500, 20 and 8. Multiply each part by 7, then add. | 535: You added. 528 × 7 means 7 groups of 528.
+m4u17s1p06 | Split 409 into 400 and 9. Multiply each part by 4, then add. | 413: You added. 409 × 4 means 4 groups of 409.
+m4u17s1m03 | Count in hundreds, 6 times. | 106: You added. 100 × 6 means 6 groups of 100.
+m4u17s1m04 | Find 12 × 2 first. Then make it 10 times bigger. | 122: You added. 120 × 2 means 2 groups of 120.
+m4u17s1m06 | Split 111 into 100, 10 and 1. Multiply each part by 5, then add. | 116: You added. 111 × 5 means 5 groups of 111.
+m4u17s2r01 | What is half of 68? | 66: You took away. Share 68 into 2 equal parts.
+m4u17s2r02 | Split 93 into 90 and 3. Divide each part by 3, then add. | 90: You took away. Share 93 into 3 equal parts.
+m4u17s2r03 | How many 5s make 100? How many more make the rest? | 120: You took away. Share 125 into 5 equal parts.
+m4u17s2r04 | Split 168 into 160 and 8. Divide each part by 4, then add. | 164: You took away. Share 168 into 4 equal parts.
+m4u17s2r05 | Find 6 × 30 first. How much of 216 is left to share? | 210: You took away. Share 216 into 6 equal parts.
+m4u17s2p01 | Split 378 into 360 and 18. Divide each part by 9, then add. | 369: You took away. Share 378 into 9 equal parts.
+m4u17s2p08 | Split 735 into 700 and 35. Divide each part by 7, then add. | 728: You took away. Share 735 into 7 equal parts.
+m4u17s2m01 | Find 6 ÷ 3 first. Then make it 10 times bigger. | 57: You took away. Share 60 into 3 equal parts.
+m4u17s2m02 | Split 88 into 80 and 8. Divide each part by 4, then add. | 84: You took away. Share 88 into 4 equal parts.
+m4u17s2m03 | Find 10 ÷ 5 first. Then make it 10 times bigger. | 95: You took away. Share 100 into 5 equal parts.
+m4u17s2m05 | Find 12 ÷ 6 first. Then make it 10 times bigger. | 114: You took away. Share 120 into 6 equal parts.
+m4u17s2m06 | How many 7s make 70? | 63: You took away. Share 70 into 7 equal parts.
+m5u01s1r01 | The first place after the point is tenths, the next is hundredths. Which place is the 3 in?
+m5u01s1r02 | The first place after the point is tenths, the next is hundredths. Which place is the 9 in?
+m5u01s1m01 | The first place after the point is tenths, the next is hundredths. Which place is the 5 in?
+m5u05s2r03 | Start at 2 on a number line. Move left 5 steps. You go below zero.
+m5u05s2r05 | Start at 0 on a number line. Which way do you move to take away 6?
+m5u05s2m02 | Start at 1 on a number line. Move left 2 steps. You go below zero.
+m5u05s2m05 | You start with nothing and add 4.
+m5u11s1r01 | Split 123 into 100, 20 and 3. Multiply each part by 3, then add.
+m5u11s1r02 | Split 245 into 200, 40 and 5. Multiply each part by 2, then add.
+m5u11s1r03 | Split 318 into 300, 10 and 8. Multiply each part by 5, then add.
+m5u11s1r04 | Split 609 into 600 and 9. Multiply each part by 7, then add.
+m5u11s1r05 | Split 12 into 10 and 2. Multiply 14 by each part, then add.
+m5u11s1r06 | Split 31 into 30 and 1. Multiply 21 by each part, then add.
+m5u11s1r08 | Find 45 × 2 first. Then make it 10 times bigger.
+m5u11s1p01 | Split 26 into 20 and 6. Multiply 37 by each part, then add.
+m5u11s1p02 | Split 43 into 40 and 3. Multiply 58 by each part, then add.
+m5u11s1p06 | Split 785 into 700, 80 and 5. Multiply each part by 4, then add.
+m5u11s1p08 | 99 is 1 less than 100. Find 100 × 6, then take away 6.
+m5u11s1m01 | Split 112 into 100, 10 and 2. Multiply each part by 4, then add.
+m5u11s1m02 | Find 25 × 3 first. Then make it 10 times bigger.
+m5u11s1m03 | Split 15 into 10 and 5. Multiply 11 by each part, then add.
+m5u11s1m04 | Find 2 × 34 first. Then make it 10 times bigger.
+m5u11s1m06 | Split 13 into 10 and 3. Multiply 13 by each part, then add.
+m5u11s2r01 | Split 84 into 80 and 4. Divide each part by 4, then add.
+m5u11s2r02 | Split 96 into 90 and 6. Divide each part by 3, then add.
+m5u11s2r03 | Split 135 into 100 and 35. Divide each part by 5, then add.
+m5u11s2r04 | Split 256 into 240 and 16. Divide each part by 8, then add.
+m5u11s2p01 | Split 612 into 400, 200 and 12. Divide each part by 4, then add.
+m5u11s2p06 | Split 945 into 900 and 45. Divide each part by 9, then add.
+m5u11s2m01 | Split 60 into 50 and 10. Divide each part by 5, then add.
+m5u11s2m02 | Find 6 × 10 first. How much of 72 is left to share?
+m5u11s2m03 | Find 12 ÷ 4 first. Then make it 10 times bigger.
+m5u15s2r01 | Find 3 × 3 first. 0.3 is 10 times smaller than 3, so what happens to the answer?
+m5u15s2r02 | Find 12 × 4 first. 1.2 is 10 times smaller than 12, so what happens to the answer?
+m5u15s2r03 | Find 25 × 3 first. 2.5 is 10 times smaller than 25, so what happens to the answer?
+m5u15s2r04 | Find 48 ÷ 2 first. 4.8 is 10 times smaller than 48, so what happens to the answer?
+m5u15s2r05 | Find 93 ÷ 3 first. 9.3 is 10 times smaller than 93, so what happens to the answer?
+m5u15s2r06 | Find 8 × 5 first. 0.8 is 10 times smaller than 8, so what happens to the answer?
+m5u15s2r07 | Find 35 ÷ 7 first. 3.5 is 10 times smaller than 35, so what happens to the answer?
+m5u15s2p01 | Find 64 × 7 first. 6.4 is 10 times smaller than 64, so what happens to the answer?
+m5u15s2p02 | Find 85 ÷ 5 first. 8.5 is 10 times smaller than 85, so what happens to the answer?
+m5u15s2p06 | Find 46 × 9 first. 4.6 is 10 times smaller than 46, so what happens to the answer?
+m5u15s2p08 | Find 56 ÷ 8 first. 5.6 is 10 times smaller than 56, so what happens to the answer?
+m5u15s2m01 | Find 2 × 4 first. 0.2 is 10 times smaller than 2, so what happens to the answer?
+m5u15s2m02 | Find 15 × 2 first. 1.5 is 10 times smaller than 15, so what happens to the answer?
+m5u15s2m03 | Find 9 ÷ 3 first. 0.9 is 10 times smaller than 9, so what happens to the answer?
+m5u15s2m04 | Find 24 ÷ 2 first. 2.4 is 10 times smaller than 24, so what happens to the answer?
+m5u15s2m05 | Find 11 × 5 first. 1.1 is 10 times smaller than 11, so what happens to the answer?
+m5u15s2m06 | Find 42 ÷ 6 first. 4.2 is 10 times smaller than 42, so what happens to the answer?
+m5u17s2r04 | Split 42 into 40 and 2. Multiply each part by 3, then add.
+m5u17s2r05 | 29 is 1 less than 30. Find 6 × 30, then take away 6.
+m5u17s2p01 | Double 125, then double again, and once more.
+m5u17s2p02 | 98 is 2 less than 100. Find 7 × 100, then take away 7 × 2.
+m5u17s2p08 | Split 23 into 20 and 3. Multiply 11 by each part, then add.
+m5u17s2m03 | Split 15 into 10 and 5. Multiply each part by 4, then add.
+m5u17s2m04 | 19 is 1 less than 20. Find 5 × 20, then take away 5.
+m6u01s1r01 | After the point come tenths, hundredths, then thousandths. Which place is the 3 in?
+m6u01s1r02 | After the point come tenths, hundredths, then thousandths. Which place is the 9 in?
+m6u01s1m03 | After the point come tenths, hundredths, then thousandths. Which place is the 2 in?
+m6u04s1m02 | Start at 1 on a number line. Move left 3 steps. You go below zero.
+m6u10s1r01 | Split 3462 into 3000, 400, 60 and 2. Multiply each part by 4, then add.
+m6u10s1r02 | Split 5078 into 5000, 70 and 8. Multiply each part by 7, then add.
+m6u10s1r03 | Split 16 into 10 and 6. Multiply 243 by each part, then add.
+m6u10s1r04 | Split 32 into 30 and 2. Multiply 508 by each part, then add.
+m6u10s1r05 | Split 12 into 10 and 2. Multiply 1450 by each part, then add.
+m6u10s1r07 | Find 25 × 4 first. 2500 is 100 times 25, and 40 is 10 times 4.
+m6u10s1r08 | 999 is 1 less than 1000. Find 1000 × 3, then take away 3.
+m6u10s1p03 | Split 25 into 20 and 5. Multiply 4096 by each part, then add.
+m6u10s1p07 | Split 45 into 40 and 5. Multiply 723 by each part, then add.
+m6u10s1m01 | Count in thousands, 7 times.
+m6u10s1m02 | Split 11 into 10 and 1. Multiply 120 by each part, then add.
+m6u10s1m03 | Find 45 × 2 first. Then make it 10 times bigger.
+m6u10s1m04 | Split 302 into 300 and 2. Multiply each part by 5, then add.
+m6u10s1m05 | Split 25 into 20 and 5. Multiply 64 by each part, then add.
+m6u10s1m06 | Split 1111 into 1000, 100, 10 and 1. Multiply each part by 9, then add.
+m6u10s2r01 | Split 852 into 800, 40 and 12. Divide each part by 4, then add.
+m6u10s2r02 | Split 738 into 600, 120 and 18. Divide each part by 6, then add.
+m6u10s2r03 | Split 616 into 560 and 56. Divide each part by 8, then add.
+m6u10s2r04 | Split 432 into 360 and 72. Divide each part by 12, then add.
+m6u10s2r05 | Split 875 into 750 and 125. Divide each part by 25, then add.
+m6u10s2r08 | Split 960 into 900 and 60. Divide each part by 15, then add.
+m6u10s2p02 | Split 989 into 920 and 69. Divide each part by 23, then add.
+m6u10s2p06 | Split 784 into 700 and 84. Divide each part by 14, then add.
+m6u10s2m01 | Split 96 into 90 and 6. Divide each part by 3, then add.
+m6u10s2m02 | Share 5 hundreds into 5 equal parts.
+m6u10s2m03 | Split 144 into 120 and 24. Divide each part by 12, then add.
+m6u14s1r01 | Find 13 × 4 first. 1.3 is 10 times smaller than 13, so what happens to the answer?
+m6u14s1r02 | Find 206 × 5 first. 2.06 is 100 times smaller than 206, so what happens to the answer?
+m6u14s1r03 | Find 8 × 9 first. 0.8 is 10 times smaller than 8, so what happens to the answer?
+m6u14s1r04 | Find 45 × 12 first. 4.5 is 10 times smaller than 45, so what happens to the answer?
+m6u14s1r05 | Find 325 × 8 first. 3.25 is 100 times smaller than 325, so what happens to the answer?
+m6u14s1r06 | Find 17 × 23 first. 1.7 is 10 times smaller than 17, so what happens to the answer?
+m6u14s1r07 | 0.25 is a quarter. What is a quarter of 16?
+m6u14s1p03 | Find 6 × 45 first. 0.06 is 100 times smaller than 6, so what happens to the answer?
+m6u14s1m01 | Find 2 × 4 first. 0.2 is 10 times smaller than 2, so what happens to the answer?
+m6u14s1m02 | Find 15 × 6 first. 1.5 is 10 times smaller than 15, so what happens to the answer?
+m6u14s1m03 | Find 21 × 3 first. 2.1 is 10 times smaller than 21, so what happens to the answer?
+m6u14s1m04 | 0.5 is a half. What is a half of 12?
+m6u14s1m05 | Find 11 × 11 first. 1.1 is 10 times smaller than 11, so what happens to the answer?
+m6u14s1m06 | Find 35 × 2 first. 3.5 is 10 times smaller than 35, so what happens to the answer?
+m6u14s3r01 | Find 63 ÷ 3 first. 6.3 is 10 times smaller than 63, so what happens to the answer?
+m6u14s3r02 | Find 96 ÷ 8 first. 9.6 is 10 times smaller than 96, so what happens to the answer?
+m6u14s3r03 | Find 455 ÷ 5 first. 4.55 is 100 times smaller than 455, so what happens to the answer?
+m6u14s3r04 | Find 72 ÷ 9 first. 7.2 is 10 times smaller than 72, so what happens to the answer?
+m6u14s3r05 | Halve 3.8 first. Then halve the 0.1 that is left.
+m6u14s3r06 | Find 144 ÷ 12 first. 14.4 is 10 times smaller than 144, so what happens to the answer?
+m6u14s3r07 | Find 255 ÷ 15 first. 25.5 is 10 times smaller than 255, so what happens to the answer?
+m6u14s3r08 | Find 84 ÷ 4 first. 0.84 is 100 times smaller than 84, so what happens to the answer?
+m6u14s3p03 | Find 91 ÷ 7 first. 9.1 is 10 times smaller than 91, so what happens to the answer?
+m6u14s3m01 | Find 42 ÷ 2 first. 4.2 is 10 times smaller than 42, so what happens to the answer?
+m6u14s3m02 | Find 9 ÷ 3 first. 0.9 is 10 times smaller than 9, so what happens to the answer?
+m6u14s3m03 | Find 15 ÷ 5 first. 1.5 is 10 times smaller than 15, so what happens to the answer?
+m6u14s3m04 | Find 88 ÷ 8 first. 8.8 is 10 times smaller than 88, so what happens to the answer?
+m6u14s3m05 | Halve 4 first. Then halve the 1 that is left.
+m6u14s3m06 | Find 24 ÷ 12 first. 2.4 is 10 times smaller than 24, so what happens to the answer?
+m6u16s1r03 | Split 34 into 30 and 4. Multiply each part by 6, then add.
+m6u16s1m05 | Split 21 into 20 and 1. Multiply each part by 4, then add.

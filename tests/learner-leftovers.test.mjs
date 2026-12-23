@@ -12,6 +12,11 @@ test('number and typed answers of Maths 3 to 6 have a hint and a worked reason o
 test('a wrong option that only says "No." or "Not quite" comes with a hint', () => {
   assert.deepEqual(all.filter(q => q.type === 'mcq' && (q.st < 13 || q.st > 16) && q.st > 2 && q.st !== 11 && q.st !== 12 && !has(q.hint) && q.options.some(o => !o.ok && /^(No\.|Not quite)/.test(o.fb || ''))).map(q => q.id), []);
 });
+test('a calculation of Maths 3 to 6 has a hint about its own numbers', () => {
+  const old = /^(Use the link between multiplication and division|Use the decimal point or the ones column as a starting point|Split the first factor into tens and ones)\.$/;
+  assert.deepEqual(all.filter(q => q.st >= 13 && q.st <= 16 && old.test(q.hint || '') && !(q.hint.startsWith('Split') && /^Calculate \d\d × \d\.$/.test(q.prompt))).map(q => q.id), []);
+  assert.deepEqual(all.filter(q => q.st < 15 && /decimal point|power of ten/.test(q.hint || '') && !/\d\.\d/.test(JSON.stringify([q.prompt, q.answer]))).map(q => q.id), []);
+});
 test('the answer is inside the picture it is read from', () => {
   for (const id of ['m3u13s2r03', 'm3u13s2m02', 'm3u13s2m03', 'm3u13s2m04']) assert.equal(byId(id).fig.kind, 'ctable', id);
   const off = all.filter(q => q.st < 17 && q.type === 'short' && q.fig && q.fig.kind === 'coord').filter(q => { const m = G.answerText(q).replace(/−/g, '-').match(/\((-?[\d.]+), ?(-?[\d.]+)\)/); return m && (+m[1] < q.fig.x[0] || +m[1] > q.fig.x[1] || +m[2] < q.fig.y[0] || +m[2] > q.fig.y[1]); }); assert.deepEqual(off.map(q => q.id), []);
