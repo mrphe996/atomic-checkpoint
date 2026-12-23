@@ -23,11 +23,14 @@ const PAGES = [
 // such as "stage 7 science end of year paper 1" can find the paper. Each opens the paper list for its stage (route pc-<stage>).
 const PCP = fs.existsSync(W + 'content/pc-papers.json') ? JSON.parse(fs.readFileSync(W + 'content/pc-papers.json', 'utf8')) : [];
 const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
-PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 3 to 9 – Camday',
+PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 1 to 9 – Camday',
   'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2) at Normal and Hard level, timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
-for (const p of PCP) PAGES.push([`progress-check/stage-${p.stage}-${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}-paper-${p.number}`, `pc-${p.stage}`,
-  `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${p.number}, Set ${p.set} (${p.level === 'hard' ? 'Hard' : 'Normal'}) – Camday`,
-  `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${p.number}, Set ${p.set}, ${p.level === 'hard' ? 'Hard' : 'Normal'} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
+for (const p of PCP) {
+  const hard = p.level === 'hard' ? 'Hard' : 'Normal', eng = /^English/.test(p.subject), no = eng ? 'ABCDE'.indexOf(p.set) + 1 : p.number;   // English: five papers a stage, each with every skill (sets A to E are Papers 1 to 5)
+  PAGES.push([`progress-check/stage-${p.stage}-${eng ? 'english' : `${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}`}-paper-${no}`, `pc-${p.stage}`,
+    `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${no}${eng ? '' : `, Set ${p.set}`} (${hard}) – Camday`,
+    `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${no}${eng ? ' with listening, reading, Use of English and writing' : `, Set ${p.set}`}, ${hard} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
+}
 const home = fs.readFileSync(W + 'index.html', 'utf8');
 const put = (h, re, to) => { if (!re.test(h)) throw new Error('build-seo: index.html no longer has ' + re); return h.replace(re, to); };
 for (const [slug, route, title, desc] of PAGES) {
