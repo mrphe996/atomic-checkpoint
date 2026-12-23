@@ -398,7 +398,7 @@
         box.append(el('p', {}, el('b', {}, 'Earlier you wrote: '), '“' + said + '”'), el('p', { class: 'muted' }, 'Fix it first:'));
         const fx = el('div'); box.append(fx); rec.fix = rec.fix || {}; practice(Object.assign({}, w.q, { id: w.q.id + '-fix' }), fx, { rec: rec.fix, seed: o.seed, nested: true, save: () => o.save && o.save(rec), onDone: () => o.save && o.save(rec) }); }
     }
-    if (q.src) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
+    if (q.src && q.src.url) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
     const body = el('div'); host.append(body);
     const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; if (!rec.done && o.save) o.save(rec); } });   // an answer not yet checked is kept too, so leaving and coming back finds it   // live: practice, so right steps may be shown (never in tests)
     // a long reading text stands open the first time; under the next questions about it, it is closed (one press opens it)
@@ -418,10 +418,17 @@
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
     if (camBtn) actions.append(camBtn);
     host.append(hintBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
+    let lastBad = null;   // the answer that was just marked wrong
     const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
+    // Maths and Science: a small spelling slip is still right, and the learner sees how the word is written (SPELL-SHOW-01)
+    const spelt = () => { if (/^e\d+u/.test(String(q.id || '')) || q.strict || !/^(short|cloze)$/.test(q.type)) return [];
+      return (q.type === 'cloze' ? q.blanks.map((b, i) => [(rec.resp || [])[i], b]) : [[rec.resp, q.accept]]).map(([v, list]) => { v = String(v || '').trim();
+        if (!/[a-z]{4}/i.test(v) || window.GradeCore.typedOk(v, list, true)) return null;
+        return (list || []).map(String).find(a => a[0] !== '/' && !/\d/.test(a) && window.GradeCore.typedOk(v, [a])) || null; }).filter(Boolean); };
     function showSolved(g) {
       fb.className = 'fb ok'; fb.innerHTML = '';
       add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && (q.type === 'mcq' || q.type === 'steps') ? el('p', {}, g.fb[0]) : null,
+        g.ok && spelt().length ? el('p', { class: 'spelt' }, 'Look at the spelling: ', el('b', {}, spelt().join(', '))) : null,
         q.reason ? el('div', { class: 'why' }, el('b', {}, 'Why it works'), steps(q.reason)) : null,
         (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
@@ -444,6 +451,8 @@
       }
     }
     checkBtn.onclick = async () => {
+      // the same wrong answer checked again (a double press) does not use up the second try (DOUBLE-CHECK-01)
+      if (lastBad !== null && q.type !== 'say' && !/^e\d+u/.test(String(q.id || '')) && JSON.stringify(api.get()) === lastBad) { if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
       let g = grade(q, api.get());
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
       // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI
@@ -464,7 +473,7 @@
       fb.className = 'fb bad'; fb.innerHTML = '';
       add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
-      checkBtn.textContent = 'Check again'; o.save(rec);
+      checkBtn.textContent = 'Check again'; lastBad = JSON.stringify(api.get()); o.save(rec);
     };
     return rec;
   }

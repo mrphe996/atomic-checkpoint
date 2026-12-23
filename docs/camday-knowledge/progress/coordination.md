@@ -700,13 +700,26 @@ Technical:
 - **Never edit (owner rule):** videos, Science experiments, Check Progress papers, learner data, Supabase functions
   (no deletes, no production deploys).
 
-## 9. Branch `primary-content` (Claude, 23 Dec): waiting for the owner, not in staging
+## 9. Branch `primary-content` (Claude, 23 Dec): in staging since cff9a77e
 
 - **Maths 3–6:** own hint, reason and wrong-answer feedback for 1,316 number questions (548 Core, 768 Practice/Advanced).
   Source: `content/authoring/maths_primary_v2/hints/*.txt`; write with `python3 tools/maths_hints.py` (`--check` only checks).
-  Not covered: about 320 short number questions in the extra (`more`) pool.
+  The short questions left out here are covered in section 11.
 - **Science 3–6:** four sample lessons (S3 2.4, S4 5.6, S5 2.4, S6 5.1) with two reasoning questions in Core places 7 and 8,
   `tools/science_samples.py`. Two language questions per lesson moved to the end of Practice (same id and recording).
   The worksheets do not change. The other 94 lessons wait for the owner's review.
 - A learner who had finished one of these lessons gets two new Core questions, so the lesson shows 6 of 8 until they are done.
-- Please do not edit these content files on another branch until this one is merged or dropped.
+
+## 10. Primary Science 3-6: reasoning questions in Core, the other 94 lessons (branch `primary-science-94`, 23 Dec 2026)
+- Same pattern as the four samples (section 9): Core keeps 8 questions, two new reasoning questions take places 7 and 8, two language questions move to the end of Practice with their recording and id. Worksheets and Unit Tests do not change. No ESL file changes.
+- Text: `content/authoring/science_primary_reasoning/s{3,4,5,6}.txt`; tool: `tools/science_reasoning.py` (`--check` only checks); test: `tests/science-reasoning.test.mjs`. Change the text there, not in the lesson files.
+- Pictures (`web/art-sci1.js`, `web/emoji-art.js`): the phases of the Moon each have their own drawing (every phase emoji showed the same crescent, next to words like "half a circle"), the pea emoji no longer shows whales and the bolt emoji no longer shows an acorn.
+- In staging since c3097047 (owner's yes, 23 Dec).
+
+## 11. What was still open from the outside review of Maths and Science (branch `learner-leftovers`, 23 Dec 2026)
+- Hints: `maths_primary_v2/hints/s{3,4,5,6}_more.txt`, 526 number and typed questions of Maths 3-6 that had nothing of their own; `tools/maths_hints.py` now takes typed answers too.
+- Waiting for the owner on branch `more-hints`: hints for 577 tap questions that only say "No." or "Not quite" (mostly Science 7-9), messages for wrong values in 20 Science 3-6 number questions, and four small wording fixes.
+- Pictures: `tools/maths_fig_repairs.py`. Four swimming questions had lost their timetable, four grids did not reach the answer.
+- Screen, Maths and Science: a wrong answer checked twice no longer uses up the second try; a small spelling slip shows the right spelling; no empty "Source:"; after a Unit Test a button to the mistakes and one to the lessons still open.
+  All courses: a book page that does not load can be tried again, the hand-in window counts flagged questions.
+- Test: `tests/learner-leftovers.test.mjs`. Unit Tests, Check Progress papers, videos and ESL content are not changed; the marker is not changed, so `api` needs no new deploy.

@@ -1,0 +1,159 @@
+# Stage 4 short extra questions and typed answers (times, lists, remainders, coordinates)
+m4u01s1p01 | How much is added each time? | 16 − 7 = 9, so add 9. 25 + 9 = 34 and 34 + 9 = 43. The next two are 34, 43.
+m4u01s1p07 | The first term is the start number. | Start at 50. 50 − 11 = 39, 39 − 11 = 28, 28 − 11 = 17: 50, 39, 28, 17.
+m4u01s1m01 | How much bigger is each number than the one before? | Add 10 each time: 30 + 10 = 40. | 31: That is only 1 more. ;; 50: You missed one number.
+m4u01s1m02 | How much bigger is each number than the one before? | Add 5 each time: 15 + 5 = 20. | 16: That is only 1 more. ;; 25: You missed one number.
+m4u01s1m03 | Are the numbers going up or down? By how much? | Take away 2 each time: 16 − 2 = 14. | 18: The numbers go down. ;; 15: That is only 1 less.
+m4u01s1m04 | How much bigger is each number than the one before? | Add 3 each time: 7 + 3 = 10. | 8: That is only 1 more. ;; 13: You missed one number.
+m4u01s1m05 | Keep counting back. What comes just below zero? | Take away 1 each time: 0 − 1 = −1. | 1: Below zero the numbers have a minus sign. ;; 0: You are at 0 already. Take 1 more away.
+m4u01s1m06 | The step is how much is added each time. | 18 − 9 = 9 and 27 − 18 = 9, so the step is 9. | 18: That is a number in the list. Find the jump between two numbers. ;; 36: That is the next number.
+m4u01s2r04 | Which number is below zero? | −5 is below zero, then 0, then 3: −5, 0, 3.
+m4u01s2p01 | Two of them are below zero. Which one is further down? | −7 is further below zero than −2. So −7, −2, 0, 5.
+m4u01s2m02 | Go down the thermometer two marks. You pass zero. | 1 down to 0, then one more: −1 °C. | 3: That goes up. Falls means down. ;; 1: The temperature is now below zero. Add the minus sign.
+m4u01s2m03 | Rises means go up. How far is it from −5 to zero? | Five degrees up from −5 is 0 °C. | -10: That goes down. Rises means up. ;; 10: Start below zero, at −5.
+m4u01s2m05 | Look at the jump on the number line. Which way does it go? | One step to the right of −4 is −3. | -5: That is 1 less. More means to the right. ;; 3: You are still below zero. ;; 5: Start at −4, not at 4.
+m4u01s2m06 | Count up to zero first. Then keep going. | From −2 to 0 is 2. From 0 to 2 is 2 more. 2 + 2 = 4 degrees. | 0: The two numbers are on different sides of zero. ;; 2: That is only as far as zero.
+m4u01s3m06 | How far is it from 3995 to 4000? | 5 takes you to 4000. 5 more make 4005. | 3905: Add 10. The number gets bigger. ;; 4995: That is 1000 more. ;; 4095: That is 100 more.
+m4u02s1r02 | It is before noon. Does the hour change? | Morning hours stay the same: 10:25.
+m4u02s1r03 | It is after noon. Add 12 to the hour. | 7 + 12 = 19, so 19:50.
+m4u02s1p05 | Quarter to ten is before ten. Then add 12 to the hour for the evening. | Quarter to ten is 9:45. 9 + 12 = 21, so 21:45.
+m4u02s1m01 | It is after noon. Add 12 to the hour. | 2 + 12 = 14, so 14:00.
+m4u02s1m02 | It is before noon. Write two digits for the hour. | 9 in the morning is 09:00.
+m4u02s1m03 | How many minutes are in 1 hour? Double it. | 60 + 60 = 120 minutes. | 60: That is one hour. ;; 200: An hour has 60 minutes, not 100.
+m4u02s1m04 | How many days are in 1 week? Double it. | 7 + 7 = 14 days. | 7: That is one week. ;; 10: Count Saturdays and Sundays too.
+m4u02s1m06 | The hour hand goes round the clock twice a day. | 12 + 12 = 24 hours. | 12: That is only half a day. ;; 60: That is the minutes in an hour.
+m4u02s2r03 | Find the School row. Then go across to Bus A. | In the School row, under Bus A, it says 08:40.
+m4u02s2r05 | Count the whole hours first, then the minutes. | From 10:00 to 13:00 is 3 h. From 13:00 to 13:30 is 30 min. So 3 h 30 min.
+m4u02s2r06 | How many minutes from 11:30 to 12:00? | 30 minutes take you to 12:00. 45 − 30 = 15 more: 12:15.
+m4u02s2p01 | Go to 08:00 first, then to 09:00. | 25 min to 08:00, 1 h to 09:00, 10 min to 09:10. 25 + 10 = 35, so 1 h 35 min.
+m4u02s2p02 | Add the hour first. Then add the minutes. | 1 h after 16:50 is 17:50. 20 minutes more is 18:10.
+m4u02s2p07 | Go back 5 minutes first. Where are you? | 5 minutes back is 14:00. 50 − 5 = 45 minutes more back is 13:15.
+m4u02s2a01 | Go to midnight first. | From 21:30 to midnight is 2 h 30 min. From midnight to 01:15 is 1 h 15 min. Together 3 h 45 min.
+m4u02s2m01 | How many minutes is half an hour? | From 08:00 to 08:30 is half an hour, 30 minutes. | 830: Do not join the hour and the minutes. ;; 60: That is a whole hour.
+m4u02s2m02 | How many minutes are missing to make a full hour? | 60 − 45 = 15 minutes. | 45: Those minutes have already passed. ;; 55: An hour has 60 minutes, not 100.
+m4u02s2m03 | How many minutes from 09:50 to 10:00? | 10 minutes take you to 10:00. 10 more make 10:10.
+m4u02s2m04 | Count the whole hours first, then the minutes. | From 14:00 to 16:00 is 2 h. Then 15 min more: 2 h 15 min.
+m4u02s2m05 | Say the days, from Monday to Sunday. | Monday to Sunday is 7 days. | 5: Count Saturday and Sunday too. ;; 12: That is the months in a year.
+m4u02s2m06 | Find the Park row. Then go across to Bus C. | In the Park row, under Bus C, it says 13:50.
+m4u03s1m01 | What is left when you take 5 from 12? | 12 − 5 = 7. Check: 7 + 5 = 12. | 17: You added. 12 is already the total. ;; 8: 8 + 5 is 13.
+m4u03s1m02 | How far is it from 13 to 20? | 20 − 13 = 7. Check: 20 − 7 = 13. | 33: You added. The box is taken away from 20. ;; 13: That is what is left.
+m4u03s1m03 | 4 was taken away. Put it back. | 10 + 4 = 14. Check: 14 − 4 = 10. | 6: You took 4 away again. Put it back. ;; 40: You multiplied.
+m4u03s1m04 | Which number of tens goes with 3 tens to make 5 tens? | 50 − 30 = 20. | 80: You added. 50 is the total. ;; 2: You need tens, not ones.
+m4u03s1m06 | What is half of 100? | 50 + 50 = 100. | 150: You added. 100 is the total. ;; 5: You need tens, not ones.
+m4u04s2m03 | Heads and tails have the same chance. | About half of the flips are heads. Half of 10 is 5. | 10: That would be heads every time. ;; 1: Heads come up as often as tails.
+m4u04s2m05 | Altogether means add. | 4 + 6 = 10. | 2: You took away. ;; 24: You multiplied.
+m4u05s1r06 | Find pairs that multiply to 12. Start with 1 × 12. | 1 × 12, 2 × 6 and 3 × 4 make 12. The factors are 1, 2, 3, 4, 6, 12.
+m4u05s1r07 | Start at 6. Add 6 each time. | 1 × 6, 2 × 6, 3 × 6, 4 × 6: 6, 12, 18, 24.
+m4u05s1p01 | Find pairs that multiply to 30. Start with 1 × 30. | 1 × 30, 2 × 15, 3 × 10 and 5 × 6 make 30. The factors are 1, 2, 3, 5, 6, 10, 15, 30.
+m4u05s1m06 | Find pairs that multiply to 6. Start with 1 × 6. | 1 × 6 and 2 × 3 make 6. The factors are 1, 2, 3, 6.
+m4u06s1m01 | "Tri" tells you how many. | A triangle has 3 sides. | 4: That is a square or a rectangle. ;; 2: Go all the way round.
+m4u06s1m02 | Go round the shape. Count each side once. | A pentagon has 5 sides. | 6: That is a hexagon. ;; 4: You missed one side.
+m4u06s1m06 | A vertex is a corner. Mark where you start. | A hexagon has 6 vertices. | 5: That is a pentagon. ;; 7: You counted the first corner twice.
+m4u06s2m01 | Fold it up and down, side to side. Then try the corners. | One line up, one line across and two from corner to corner: 4 lines. | 2: Try to fold corner to corner too. ;; 1: There are more ways to fold it.
+m4u06s2m02 | Fold the letter down the middle. Is there another way? | Only the line down the middle works, so 1 line. | 2: Fold it across. The top does not match the bottom. ;; 0: Try to fold it down the middle.
+m4u06s2m03 | Try to fold it. Does one half ever land on the other? | Z looks the same when you turn it, but the halves never match when you fold it. 0 lines. | 1: Fold it and look. The slanted line goes the wrong way. ;; 2: Turning is not the same as folding.
+m4u06s2m04 | Fold it corner to corner. Do the edges match? | One line up and one line across: 2 lines. The corner folds do not match. | 4: A square has four. In a rectangle the corner folds do not match. ;; 1: Try the other way too.
+m4u06s2m06 | Start at one corner and fold. Can you do the same at the other corners? | There is one line through each corner: 3 lines. | 1: Turn the triangle. The other corners work too. ;; 6: You counted each line twice.
+m4u07s1m01 | How many parts are shaded? How many equal parts are there? | 1 part out of 2 is shaded: 1/2. | 2: Write a fraction, one number over the other.
+m4u07s1m02 | How many parts are shaded? How many equal parts are there? | 3 parts out of 4 are shaded: 3/4. | 0.25: That is the part that is not shaded. ;; 3: Write a fraction. Put all the parts below.
+m4u07s1m03 | The denominator tells you how many equal parts there are. Is it the top or the bottom? | The denominator is the bottom number: 9. | 2: That is the numerator, the top number. ;; 11: Do not add the two numbers.
+m4u07s1m04 | One thing is shared into 5 equal parts. How big is one part? | 1 out of 5 equal parts is 1/5. | 5: Turn it over. The 1 is shared, so it goes on top. ;; 4: You took away. ÷ means share.
+m4u07s1m05 | Cut a whole into thirds. How many equal parts do you get? | 1/3 + 1/3 + 1/3 is a whole, so 3 thirds. | 1: One third is only a part. ;; 4: Four parts are quarters.
+m4u07s1m06 | How many parts are shaded? How many equal parts are there? | 1 part out of 10 is shaded: 1/10. | 10: Write a fraction, one number over the other. ;; 0.9: That is the part that is not shaded.
+m4u07s2m01 | Share 10 into 2 equal parts. | 10 ÷ 2 = 5. | 20: You doubled it. Half is smaller. ;; 8: You took 2 away. Share into 2 parts.
+m4u07s2m02 | Share 12 into 3 equal parts. Take one part. | 12 ÷ 3 = 4. | 36: You multiplied. A third is smaller. ;; 6: That is a half. ;; 3: That is a quarter.
+m4u07s2m03 | Share 20 into 4 equal parts. Take one part. | 20 ÷ 4 = 5. | 10: That is a half. ;; 80: You multiplied. A quarter is smaller. ;; 4: That is a fifth.
+m4u07s2m04 | Share 50 into 5 equal parts. Take one part. | 50 ÷ 5 = 10. | 25: That is a half. ;; 250: You multiplied. A fifth is smaller. ;; 5: That is a tenth.
+m4u07s2m05 | Share 8 into 4 equal parts. Take three of them. | 8 ÷ 4 = 2 in each part. 3 × 2 = 6. | 2: That is one quarter. Take three. ;; 24: That is 3 × 8. Share first. ;; 4: That is a half.
+m4u07s2m06 | Share 9 into 3 equal parts. Take two of them. | 9 ÷ 3 = 3 in each part. 2 × 3 = 6. | 3: That is one third. Take two. ;; 18: That is 2 × 9. Share first.
+m4u08s1m01 | Look at each corner. Does the corner of a book fit? | All 4 corners are right angles. | 1: Check the other corners too. ;; 2: Check every corner.
+m4u08s1m06 | Turn a quarter. Are you facing the other way yet? | A quarter and a quarter make a half: 2 quarter turns. | 4: That is a whole turn. ;; 1: One quarter turn only takes you to the side.
+m4u08s3m01 | A right angle is 90 degrees. Share it in two. | 90 ÷ 2 = 45 degrees. | 90: That is the whole right angle. ;; 180: You doubled it. ;; 50: Half of 90, not of 100.
+m4u08s3m02 | Two right angles side by side make a straight line. | 90 + 90 = 180 degrees. | 90: That is only one right angle. ;; 360: That is a whole turn. ;; 0: A straight line is half a turn.
+m4u08s3m04 | Which kind of corner do the two hands make? | At 9 o'clock the hands make a right angle: 90 degrees. | 270: That is the bigger angle. ;; 45: The hands make a full square corner. ;; 9: Give the angle in degrees.
+m4u08s3m06 | At 3 o'clock the hands make a right angle, three hours apart. Share it into 3. | 90 ÷ 3 = 30 degrees. | 90: That is 3 o'clock. ;; 5: Five minutes is a time, not an angle. ;; 45: That is half a right angle. It should be a third.
+m4u09s1r08 | All of them have 1 thousand. Compare the hundreds, then the ones. | 1050 has no hundreds, so it is smallest. 1500 is 5 less than 1505. So 1050, 1500, 1505.
+m4u09s1p03 | All of them have 7 thousands. Compare the hundreds, then the tens. | 7320 has 3 hundreds. 7230 has 3 tens and 7203 has none. 7023 has no hundreds. So 7320, 7230, 7203, 7023.
+m4u09s1m01 | Which ten is closer to 23? | 23 is 3 away from 20 and 7 away from 30. So it rounds to 20. | 30: 30 is 7 away. The other ten is closer. ;; 25: Round it to a whole ten.
+m4u09s1m02 | 350 is exactly halfway. Which way do we round? | 350 is halfway between 300 and 400. Halfway rounds up, so the answer is 400. | 300: At halfway we round up. ;; 350: Round it to a whole hundred.
+m4u09s1m03 | Which thousand is closer to 1200? | 1200 is 200 away from 1000 and 800 away from 2000. So it rounds to 1000. | 2000: 2000 is 800 away. The other thousand is closer. ;; 1200: Round it to a whole thousand.
+m4u09s1m05 | 85 is exactly halfway. Which way do we round? | 85 is halfway between 80 and 90. Halfway rounds up, so the answer is 90. | 80: At halfway we round up. ;; 100: Round to the nearest ten, not the nearest hundred.
+m4u09s2r05 | Which even number is just below 17? | 2 × 8 = 16, and 17 − 16 = 1. So 8 r 1.
+m4u09s2r06 | Count in fives. Stop before you pass 26. | 5 × 5 = 25, and 26 − 25 = 1. So 5 r 1.
+m4u09s2r07 | Count in sixes. Stop before you pass 43. | 6 × 7 = 42, and 43 − 42 = 1. So 7 r 1.
+m4u09s2p01 | How many fours are in 40? How much is left to share? | 10 fours are 40. 35 is left. 8 fours are 32, and 3 is left over. So 18 r 3.
+m4u09s2p02 | Count in sevens. Stop before you pass 62. | 7 × 8 = 56, and 62 − 56 = 6. So 8 r 6.
+m4u09s2m04 | Which even number is just below 11? | 2 × 5 = 10, and 11 − 10 = 1. So 5 r 1.
+m4u09s2m06 | Count in fours. Stop before you pass 13. | 4 × 3 = 12, and 13 − 12 = 1. So 3 r 1.
+m4u10s1m03 | Total means add all of them. | 2 + 3 + 4 = 9. | 3: Three is how many numbers there are. Add them. ;; 7: You missed the first one. ;; 24: You multiplied.
+m4u10s2m05 | Total means add all of them. | 3 + 3 + 4 = 10. | 7: Add both threes. ;; 3: Three is how many numbers there are. Add them. ;; 36: You multiplied.
+m4u11s1m01 | Look at the two bars. How many quarters cover the shaded half? | 2 × 2 = 4, so do the same on top: 1 × 2 = 2. | 1: One quarter is only half of the shaded part. ;; 3: Three quarters is more than a half.
+m4u11s1m02 | What do you multiply 3 by to get 9? | 3 × 3 = 9, so do the same on top: 1 × 3 = 3. | 1: Multiply the top as well. ;; 7: You added 6. Multiply instead.
+m4u11s1m06 | What do you multiply 4 by to get 8? | 4 × 2 = 8, so do the same on top: 2 × 2 = 4. | 2: Multiply the top as well. ;; 6: You added 4. Multiply instead.
+m4u11s2m01 | "Per cent" means out of 100. | 20 out of 100 is 20%. | 80: That is the part that is not counted. ;; 2: The whole is already 100.
+m4u11s2m02 | 50% is the same as a half. | Half of 10 is 5. | 50: That is the percentage. Find that part of 10. ;; 20: You doubled it.
+m4u11s2m03 | 10% is one of ten equal parts. | 100 ÷ 10 = 10. | 90: That is what is left. ;; 1: That is 1%.
+m4u11s2m04 | The whole grid is 100%. | 100 − 60 = 40, so 40% is not shaded. | 60: That is the shaded part. ;; 160: The whole is 100%. Take away.
+m4u11s2m06 | 25% is the same as a quarter. | 100 ÷ 4 = 25. | 75: That is what is left. ;; 4: That is how many quarters make the whole. ;; 50: That is a half.
+m4u12s1m01 | Think of a box. Count the faces in pairs. | Top and bottom, front and back, left and right: 6 faces. | 12: Those are the edges. ;; 8: Those are the vertices. ;; 3: Count the hidden faces too.
+m4u12s1m02 | A vertex is a corner. Count the top corners, then the bottom ones. | 4 corners at the top and 4 at the bottom: 8 vertices. | 6: Those are the faces. ;; 12: Those are the edges. ;; 4: Count the bottom corners too.
+m4u12s1m05 | An edge is where two faces meet. Does a ball have one? | A sphere is round all over. It has 0 edges. | 1: A ball has one curved surface but no edge.
+m4u12s2m01 | How many faces does a cube have? | A cube has 6 faces, and each one is a square: 6 squares. | 4: Add the top and the bottom. ;; 5: That is an open box. Add the lid. ;; 12: Those are the edges.
+m4u12s2m03 | What shape is the base? What shape are the other faces? | The base is a square and the other 4 faces are triangles. So 1 square. | 4: Those four are triangles. ;; 5: That is all the faces.
+m4u12s2m06 | How many ends are there? How many sides join them? | 2 triangles and 3 rectangles: 2 + 3 = 5 faces. | 3: Add the two triangle ends. ;; 6: Those are the vertices. ;; 9: Those are the edges.
+m4u13s2m01 | Count the fifths. Does the bottom number change? | 1 fifth + 1 fifth = 2 fifths: 2/5. | 0.2: That is 2/10. Keep the bottom number the same.
+m4u13s2m02 | Count the quarters. Does the bottom number change? | 1 quarter + 2 quarters = 3 quarters: 3/4. | 0.375: That is 3/8. Keep the bottom number the same. ;; 0.25: You took away. Add them.
+m4u13s2m03 | You have 3 fifths. Take 1 fifth away. | 3 fifths − 1 fifth = 2 fifths: 2/5. | 0.8: You added. Take 1 fifth away. ;; 2: You still have fifths. Write a fraction.
+m4u13s2m04 | A whole is 2 halves. | 2 halves − 1 half = 1 half: 1/2. | 0: Only half of it is taken away. ;; 1.5: You added.
+m4u13s2m05 | Count the thirds. Do they fill the whole bar? | 2 thirds + 1 third = 3 thirds, and 3/3 = 1. | 0.5: That is 3/6. Keep the bottom number the same. ;; 3: Three thirds make one thing.
+m4u13s2m06 | You have 5 sevenths. Take 2 sevenths away. | 5 sevenths − 2 sevenths = 3 sevenths: 3/7. | 1: You added. 5 + 2 makes 7 sevenths. ;; 3: You still have sevenths. Write a fraction.
+m4u14s1m01 | Area is how many squares cover the shape. | 4 squares cover it, so the area is 4 squares. | 16: Do not multiply. Count the squares. ;; 1: Count every square.
+m4u14s1m02 | Go all the way round the strip. Do not forget the short ends. | 2 + 1 + 2 + 1 = 6. | 2: That is the area. Go round the outside. ;; 3: That is only half way round. ;; 8: The two squares share one side. Do not count it.
+m4u14s1m03 | 2 rows. How many squares in each row? | 2 × 2 = 4 squares. | 8: That is the distance around. ;; 2: That is only one row.
+m4u14s1m04 | Put the two halves together. | 2 halves make 1 whole square. | 2: Those are halves. ;; 4: The area gets smaller, not bigger.
+m4u14s1m06 | Go all the way round. How long is each side? | 2 + 2 + 2 + 2 = 8. | 4: That is the area. Go round the outside. ;; 16: You multiplied. Add the sides.
+m4u14s2m01 | Area of a rectangle: multiply the two sides. | 2 × 2 = 4 squares. | 8: That is the perimeter.
+m4u14s2m02 | Area of a rectangle: multiply the two sides. | 5 × 3 = 15 squares. | 16: That is the perimeter. ;; 8: You added. Multiply the sides.
+m4u14s2m03 | Go all the way round. Each side has a partner. | 5 + 3 + 5 + 3 = 16. | 15: That is the area. ;; 8: That is only half way round.
+m4u14s2m04 | Area of a rectangle: multiply the two sides. | 10 × 1 = 10 squares. | 22: That is the perimeter. ;; 11: You added. Multiply the sides.
+m4u14s2m05 | A square has four equal sides. | 4 × 2 = 8. | 4: That is the area. ;; 6: That is only three sides.
+m4u14s2m06 | Both sides are 10. Multiply them. | 10 × 10 = 100 squares. | 40: That is the perimeter. ;; 20: You added. Multiply the sides.
+m4u15s1r06 | Which number is below zero? | −3 is below zero, then 0, then 4: −3, 0, 4.
+m4u15s1p01 | Three of them are below zero. Which is furthest down? | −8 is furthest below zero, then −5, then −2, then 3: −8, −5, −2, 3.
+m4u15s1p02 | Compare the thousands, then the hundreds, then the tens. | 9250 has 9 thousands. 2950 and 2905 have 9 hundreds, and 5 tens is more than none. 2509 is last. So 9250, 2950, 2905, 2509.
+m4u15s2r08 | Multiply each number by itself. Stop before you pass 20. | 1 × 1, 2 × 2, 3 × 3, 4 × 4 give 1, 4, 9, 16. The next one is 25, which is too big.
+m4u15s2m05 | Say the multiples of 5. Which is the first even one? | 5 is odd. 10 is in both tables, so it is 10. | 5: 5 is not a multiple of 2. ;; 20: There is a smaller one. ;; 2: 2 is not a multiple of 5.
+m4u16s1m01 | One star is worth 5. Count every star. | 5 + 5 = 10. | 5: That is just one star. ;; 2: That is the number of stars. ;; 7: Each star is worth 5, not 1.
+m4u16s1m02 | One star is worth 2. Count every star. | 3 × 2 = 6. | 3: That is the number of stars. ;; 5: Each star is worth 2, not 1.
+m4u16s1m03 | Find the Tue bar. Go across from its top. | The top of the Tue bar is halfway between 20 and 30, at 25 books. | 10: That is Monday. ;; 15: That is Wednesday. ;; 20: That is Friday. The bar goes a little higher.
+m4u16s1m04 | Find the Thu bar. Go across from its top. | The top of the Thu bar is level with 30 books. | 20: That is Friday. ;; 25: That is Tuesday. ;; 15: That is Wednesday.
+m4u16s1m05 | The gap is 10. What is half of the gap? | Half of 10 is 5, and 20 + 5 = 25. | 5: That is half of the gap. Add it to 20. ;; 21: Halfway means the same distance from both ends.
+m4u16s2m01 | The mode is the number you see most often. | 2 comes twice and 3 comes once. The mode is 2. | 3: 3 comes only once. ;; 7: Do not add the numbers.
+m4u16s2m02 | The mode is the number you see most often. | 8 comes twice and 7 comes once. The mode is 8. | 7: 7 comes only once. ;; 2: That is how many times it comes. Give the number itself.
+m4u16s2m03 | Find size 2 at the bottom. Count the dots above it. | There is one dot above size 2, so 1 child. | 2: That is the shoe size. Count the dots. ;; 3: That is the row for size 3.
+m4u16s2m04 | Find size 3 at the bottom. Count the dots above it. | There are three dots above size 3, so 3 children. | 1: That is size 2. ;; 6: That is size 4.
+m4u16s2m06 | The mode is the number you see most often. | 9 comes three times and 5 comes once. The mode is 9. | 5: 5 comes only once. ;; 3: That is how many times it comes. Give the number itself.
+m4u17s2r06 | How many threes are in 48? | 3 × 16 = 48, and 50 − 48 = 2. So 16 r 2.
+m4u17s2r07 | How many fives are in 85? | 5 × 17 = 85, and 87 − 85 = 2. So 17 r 2.
+m4u17s2p02 | How many eights are in 240? How much is left to share? | 8 × 30 = 240, and 14 is left. One more 8 leaves 6. So 31 r 6.
+m4u17s2m04 | Count in fours. Stop before you pass 25. | 4 × 6 = 24, and 25 − 24 = 1. So 6 r 1.
+m4u18s1r01 | Write the across number first, then the up number. | 4 across and 1 up is (4, 1).
+m4u18s1r02 | Write the across number first, even when it is zero. | 0 across and 3 up is (0, 3).
+m4u18s1r05 | North is up. Which number changes? | The up number grows: 2 + 3 = 5. So (2, 5).
+m4u18s1r06 | West is left. Which number changes? | The across number gets smaller: 5 − 2 = 3. So (3, 4).
+m4u18s1r07 | South is down. Which number changes? | The up number gets smaller: 6 − 4 = 2. So (6, 2).
+m4u18s1p01 | East changes the first number. North changes the second. | 3 + 2 = 5 and 1 + 4 = 5. So (5, 5).
+m4u18s1p03 | The missing corner is above (1, 1) and level with (3, 3). | It is 1 across, like (1, 1), and 3 up, like (3, 3). So (1, 3).
+m4u18s1p07 | East is right. Only the first number changes. | 1 + 2 = 3, and the 4 stays. So (3, 4).
+m4u18s1a01 | Put the north and south steps together. Then the east and west steps. | Across: 5 − 2 = 3. Up: 3 − 1 = 2. So (3, 2).
+m4u18s1m01 | Write the across number first, then the up number. | 1 across and 2 up is (1, 2).
+m4u18s1m02 | Write the across number first, then the up number. | 5 across and 5 up is (5, 5).
+m4u18s1m04 | East is right. Which number changes? | 1 + 1 = 2 across, and the up number stays 1. So (2, 1).
+m4u18s1m05 | South is down. Which number changes? | The up number gets smaller: 3 − 1 = 2. So (3, 2).
+m4u18s2p02 | How far is the point from the mirror line? Go the same distance on the other side. | (5, 1) is 1 to the right of the line. The image is 1 to the left: (3, 1).
+m4u18s2p03 | How far is the point above the mirror line? Go the same distance below. | (2, 5) is 2 above the line. The image is 2 below: (2, 1).
+m4u18s2p07 | How far is the point below the mirror line? Go the same distance above. | (5, 0) is 3 below the line. The image is 3 above: (5, 6).
+m4u18s2a01 | How far is the image from the mirror line? The point is the same distance on the other side. | (8, 2) is 3 to the right of the line. The point is 3 to the left: (2, 2).
+m4u18s2m01 | The image is the same distance from the mirror line. | 1 square on the left, so 1 square on the right. | 2: That is the distance between the two. ;; 0: The point is not on the line.
+m4u18s2m02 | The image is the same distance from the mirror line. | 3 squares above, so 3 squares below. | 6: That is the distance between the two. ;; 0: The point is not on the line.
+m4u18s2m06 | The image is the same distance from the mirror line. | 4 squares on the right, so 4 squares on the left. | 8: That is the distance between the two. ;; 0: The point is not on the line.

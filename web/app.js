@@ -29,7 +29,10 @@
   }
   const DOCF = /^media\/((?:books|read|xp)\/[^?#]+\.(?:pdf|webp|jpg|mp4))(?:\?[^#]*)?(#.*)?$/;
   const docUrl = p => { const m = DOCF.exec(String(p || '')); return VGATE && m ? signed(m[1]).then(u => (u ? u + (m[2] || '') : '')) : Promise.resolve(String(p || '')); };
-  const gsrc = (el, p) => docUrl(p).then(u => { if (u) el.src = u; return u; });
+  const gsrc = (el, p) => { el._page = p; return docUrl(p).then(u => { if (u && el._page === p) el.src = u; return u; }); };   // a page that arrives late never covers the page now open
+  // a book page that does not load says so and can be tried again (PAGE-RETRY-01)
+  const pageRetry = (img, again) => { const box = el('p', { class: 'muted pgerr', hidden: true }, 'This page did not load. ', el('button', { type: 'button', class: 'btn small', onclick: () => { for (const k in vlinks) delete vlinks[k]; again(); } }, 'Try again'));
+    img.addEventListener('error', () => { img.hidden = true; box.hidden = false; }); img.addEventListener('load', () => { img.hidden = false; box.hidden = true; }); return box; };
   window.CamGate = docUrl;   // for web/exp.js (the experiment room)
   // any link to a book, reading pack or experiment file opens its signed copy in a new tab (the tab opens first so it is not blocked)
   if (VGATE) document.addEventListener('click', e => {
@@ -1254,7 +1257,7 @@
     const vs = Core.vstate(st, s.id); vs.pdf = true; Core.persist();
     const key = `atomic.book.${st ? st.id : 'guest'}.${ref.book}`; let saved = null; try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
     let page = ref.p0, zoom = (saved && saved.zoom) || (window.innerWidth < 600 ? 1.6 : 1);   // phones open zoomed in, so the text is readable
-    const img = el('img', { class: 'bkimg', alt: '', id: 'bookImg' }), wrap = el('div', { class: 'bkbody', id: 'bookBody' }, img);
+    const img = el('img', { class: 'bkimg', alt: '', id: 'bookImg' }), wrap = el('div', { class: 'bkbody', id: 'bookBody' }, img, pageRetry(img, () => show(page)));
     const ov = el('div', { class: 'rdover bkover', role: 'dialog', 'aria-modal': 'true', 'aria-label': bk.title, id: 'book' });
     const pg = el('input', { type: 'number', min: 1, max: bk.pages, class: 'bkpg', id: 'bookPage', 'aria-label': 'Page of the book file', onchange: () => show(+pg.value) });
     const inLesson = n => n >= ref.p0 && n <= ref.p1;
@@ -1282,7 +1285,7 @@
     const n = ref.p1 - ref.p0 + 1, img = el('img', { class: 'docimg', id: 'docImg', alt: '' }), cnt = el('span', { class: 'docpg', id: 'docPg' });
     const prev = el('button', { type: 'button', class: 'btn small ghost', id: 'docPrev', 'aria-label': 'Previous page', onclick: () => show(page - 1) }, '← Previous');
     const next = el('button', { type: 'button', class: 'btn small ghost', id: 'docNext', 'aria-label': 'Next page', onclick: () => show(page + 1) }, 'Next →');
-    const view = el('div', { class: 'docview' }, img);
+    const view = el('div', { class: 'docview' }, img, pageRetry(img, () => show(page)));
     const tog = el('button', { type: 'button', class: 'btn small ghost', id: 'docToggle', 'aria-expanded': 'true' }, 'Hide');
     const nav = el('div', { class: 'docnav' }, prev, cnt, next);
     const box = el('section', { class: 'card docpanel', id: 'docPanel' },
@@ -2990,8 +2993,8 @@
     }
     function finish(timeUp) {
       if (timeUp) { modal('Time is up', 'Your answers are being submitted now.', []); setTimeout(() => { document.querySelectorAll('.modal-bg').forEach(b => b.remove()); send('time'); }, 900); return; }
-      const blank = qs.filter(x => !answered(x)).length;
-      modal('Submit your paper?', blank ? `You have ${blank} unanswered question(s) and ${mmss(X.deadline - Date.now())} left. Submit now?` : 'After you submit you will see your score and the solutions.', [{ t: 'Go back', cls: 'ghost' }, { t: 'Submit', cls: 'primary', on: send }]);
+      const blank = qs.filter(x => !answered(x)).length, flags = qs.filter(x => UI.flags[x.id]).length;
+      modal('Submit your paper?', flags ? `You still have ${flags} flagged question${flags > 1 ? 's' : ''}${blank ? ` and ${blank} unanswered` : ''}, with ${mmss(X.deadline - Date.now())} left. Submit now?` : blank ? `You have ${blank} unanswered question(s) and ${mmss(X.deadline - Date.now())} left. Submit now?` : 'After you submit you will see your score and the solutions.', [{ t: 'Go back', cls: 'ghost' }, { t: 'Submit', cls: 'primary', on: send }]);
     }
     const prog = el('div', { class: 'exprog', role: 'progressbar', 'aria-label': 'Questions answered', 'aria-valuemin': '0', 'aria-valuemax': String(qs.length) }, el('i'), el('span'));
     const drawProg = () => { const n = qs.filter(answered).length; prog.firstChild.style.width = (n / qs.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${qs.length} answered`; prog.setAttribute('aria-valuenow', String(n)); };
@@ -3813,12 +3816,12 @@
   function journeyResult(m) {
     const W = window.Islands && Islands.world(Core.STAGE); if (!W) return;
     const us = Core.INDEX.units.filter(u => u.ready), i = us.findIndex(u => u.n === Core.UNO), all = us.every(u => (st.results || {})[Core.unitId(u.n)]);
-    if (!all) { setTimeout(() => { if (location.hash === '#result' && journeyDue('result')) go('stage-' + Core.STAGE); }, 4000); return; }   // the map: the guide sails on to the next unit
+    if (!all) { setTimeout(() => { if (!UI.reviewing && location.hash === '#result' && journeyDue('result')) go('stage-' + Core.STAGE); }, 4000); return; }   // the map: the guide sails on to the next unit
     let seen = false; try { seen = localStorage.getItem(`camday.isleWin.${Core.STAGE}.${st.id}`) === '1'; } catch (e) { }
     m.append(el('section', { class: 'card done bdnew', id: 'journeyEnd' }, el('span', { html: Islands.journeyBadge(W, true) }),
       el('div', {}, el('span', { class: 'eyebrow' }, `JOURNEY COMPLETE · ${Islands.subjName(W).toUpperCase()} STAGE ${Core.stageNo(Core.STAGE)} BADGE`), el('h2', { style: 'margin:2px 0 6px' }, W.title.replace(/^\w+ Explorers: /, '')), el('p', { style: 'margin:0 0 10px' }, seen ? 'You finished every expedition and found the treasure.' : 'You finished every expedition! Your guide is waiting at the treasure…'),
         el('a', { class: 'btn gold', href: '#stage-' + Core.STAGE, id: 'endJourney' }, '🏆 Finish the journey'))));
-    if (!seen) setTimeout(() => { if (location.hash === '#result') go('stage-' + Core.STAGE); }, 4000);   // the journey ends with the guide's celebration
+    if (!seen) setTimeout(() => { if (!UI.reviewing && location.hash === '#result') go('stage-' + Core.STAGE); }, 4000);   // the journey ends with the guide's celebration
   }
   /* marks per paper section (four-section ESL papers); a section with a written answer still to mark shows what is known so far */
   function secScores(a) {
@@ -3875,6 +3878,13 @@
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for an Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.'), secScores(a)));
     else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} ${Core.C.sections.every(s => Core.secDone(st, s)) ? 'complete in' : 'Unit Test passed after'} ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
       el('div', { class: 'btnrow' }, LEADERBOARD ? el('a', { class: 'btn primary small', href: '#board' }, '🏆 Leaderboard') : null, el('a', { class: 'btn small', href: '#cert' }, '🎓 Certificate'))));
+    if (a.status !== 'pending' && !Core.IS_ESL) {   // the first thing to do after a paper: look at what went wrong, then finish the lessons still open (REVIEW-FIRST-01)
+      const wrong = (C.tests[a.form] || []).filter(q => { const p = a.per[q.id] || {}; return p.pts != null && p.pts < p.max; }).length, open = a.passed ? C.sections.filter(s => !Core.secDone(st, s)) : [];
+      if (wrong || open.length) m.append(el('div', { class: 'btnrow noprint', id: 'afterTest' },
+        wrong ? el('button', { type: 'button', class: 'btn small primary', id: 'reviewWrong', onclick: () => { UI.reviewing = true; const d = [...document.querySelectorAll('#main details.card, details.card')].find(x => x.dataset.attempt === String(a.n)); if (d) { d.open = true; const f = d.querySelector('.sol.no') || d; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, `Review ${wrong} mistake${wrong > 1 ? 's' : ''}`) : null,
+        open.length ? el('a', { class: 'btn small', id: 'lessonsLeft', href: '#v-' + R(open[0].id) }, `${open.length} lesson${open.length > 1 ? 's' : ''} still to finish: go to ${open[0].id}`) : null));
+    }
+    UI.reviewing = false;
     if (a.passed && a.status !== 'pending') journeyResult(m);
     else if (a.status !== 'pending') {   // a paper waiting for a marker has no weak objectives yet
       const left = Core.remLeft(st, a);
@@ -3887,7 +3897,7 @@
     }
     m.append(el('section', { class: 'card' }, el('h2', {}, 'Attempt history'), el('p', { class: 'muted', style: 'margin-top:-6px' }, 'Every attempt is kept.'), el('div', { class: 'tablewrap notex' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow)))));
     at.slice().reverse().forEach(x => {
-      const qs = C.tests[x.form]; const det = el('details', { class: 'card' }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
+      const qs = C.tests[x.form]; const det = el('details', { class: 'card', 'data-attempt': String(x.n) }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
       const lost = q => { const p = x.per[q.id] || {}; return p.pts != null && p.pts < p.max; }, miss = qs.filter(lost).length;
       if (miss) det.append(el('p', { class: 'muted' }, `${miss} question${miss > 1 ? 's' : ''} to look at again: ${miss > 1 ? 'they come' : 'it comes'} first.`));
       // every question as it was in the exam room (picture, table, text), with the learner's answer in it; drawn when the card is opened
