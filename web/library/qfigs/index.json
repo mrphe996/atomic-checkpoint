@@ -151,43 +151,43 @@
    "course": 24,
    "subject": "ESL",
    "stage": 4,
-   "count": 257,
-   "uses": 1075
+   "count": 292,
+   "uses": 1281
   },
   {
    "course": 25,
    "subject": "ESL",
    "stage": 5,
-   "count": 308,
-   "uses": 1264
+   "count": 316,
+   "uses": 1203
   },
   {
    "course": 26,
    "subject": "ESL",
    "stage": 6,
-   "count": 295,
-   "uses": 1160
+   "count": 301,
+   "uses": 1136
   },
   {
    "course": 27,
    "subject": "ESL",
    "stage": 7,
-   "count": 276,
-   "uses": 1212
+   "count": 278,
+   "uses": 1222
   },
   {
    "course": 28,
    "subject": "ESL",
    "stage": 8,
    "count": 289,
-   "uses": 1168
+   "uses": 1163
   },
   {
    "course": 29,
    "subject": "ESL",
    "stage": 9,
-   "count": 283,
-   "uses": 1177
+   "count": 282,
+   "uses": 1179
   }
  ]
 }
