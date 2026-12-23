@@ -13,6 +13,7 @@
      > # Title                  a framed reading text: heading, `> ` lines, a bare `>` starts a new paragraph
      pics: @tent | @canoe       drawings of the library in a row, lettered A, B, C…
      listen: 1.mp3 | title      a recording (web/media/papers/<id>/), and `script: Kate: …` its words, one line a turn: kept back until the paper is handed in;
+     say: q1.mp3 | words        Stages 1–2: the instruction read aloud by the guide, as often as the child likes (a small button)
                                 the paper field `cast: Kate girl, Mr Reed man2, Narrator guide` says who speaks (tools/pc_rec.py picks the voices)
    Type para is a piece of writing: one `point:` a mark (key words, `@words 40` = at least 40 words, `@neat` = capitals, full stops, apostrophes,
    `@clean` = no more than one of the common grammar mistakes a pattern can see),
@@ -42,7 +43,7 @@
         p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {} }; q.parts.push(p); last = p.prompt; return;
       }
       if (!q) { if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && HEAD_KEYS.includes(m[1])) { head[m[1]] = m[2]; last = null; return; } err(n, 'expected a paper field'); }
-      if (!p) { if ((m = line.match(/^img:\s*(.+)$/))) { q.img = m[1]; last = null; return; } if ((m = line.match(/^(pics|listen):\s*(.+)$/))) { q[m[1]] = m[2]; last = null; return; }
+      if (!p) { if ((m = line.match(/^img:\s*(.+)$/))) { q.img = m[1]; last = null; return; } if ((m = line.match(/^(pics|listen|say):\s*(.+)$/))) { q[m[1]] = m[2]; last = null; return; }
         if ((m = line.match(/^script:\s*(.+)$/))) { const w = (q.script = q.script || []); w.push(m[1]); last = { push: t => { w[w.length - 1] += ' ' + t; } }; return; }
         q.lead.push(line.trim()); last = q.lead; return; }
       if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && PART_KEYS.includes(m[1])) { const arr = (p.f[m[1]] = p.f[m[1]] || []); arr.push(m[2]); last = { push: t => { arr[arr.length - 1] += ' ' + t; } }; return; }
@@ -68,6 +69,7 @@
     if (one('strict')) o.strict = true;   // no spelling slips (near-opposites such as conduction / convection)
     if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model').replace(/\\n/g, '\n');
     const bad = m => { throw new Error(`${o.id}: ${m}`); };
+    if (k === 0 && q.say) { const [audio, t] = q.say.split(/\s*\|\s*/); if (!t) bad('say: q1.mp3 | the words that are read aloud'); o.say = { audio, t }; }
     if (k === 0 && q.pics) o.pics = alts(q.pics).map((e, i) => ({ e, t: String.fromCharCode(65 + i) }));
     if (k === 0 && q.listen) { const [audio, title] = q.listen.split(/\s*\|\s*/); if (!q.script) bad('a recording needs script: lines, its words');
       o.listen = { audio, title: title || '', lines: q.script.map(t => { const i = t.indexOf(': '); return i > 0 ? [t.slice(0, i), t.slice(i + 2), ...(cast[t.slice(0, i)] ? [cast[t.slice(0, i)]] : [])] : ['', t]; }) }; }
@@ -95,7 +97,7 @@
 
   /* what the learner gets before handing in: the paper without keys */
   const publicPaper = P => ({ id: P.id, subject: P.subject, set: P.set || 'A', level: P.level || 'normal', stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
-    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines', 'pics']))) });
+    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines', 'pics', 'say']))) });
   function pick(o, ks) { const r = {}; ks.forEach(k => { if (o[k] != null) r[k] = o[k]; }); if (o.type === 'cloze') r.n = o.blanks.length; return r; }
 
   /* marks, by question, and the mark scheme to show afterwards */

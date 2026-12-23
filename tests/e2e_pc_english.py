@@ -32,7 +32,9 @@ try:
             pb.click(); pg.wait_for_timeout(1500); pb.click(); pg.wait_for_timeout(300)
         ok('twice' in info(), f'N6 two plays: “{info()}”'); pb.click(force=True); pg.wait_for_timeout(500)
         plays = pg.evaluate("() => { const k = Object.keys(localStorage).find(k => k.includes('esl6-zz-p1')); return Object.values(JSON.parse(localStorage.getItem(k)).plays); }"); ok(plays == [2], f'N7 a third play does not start ({plays})')
-        pg.locator('#pcq1 input.shortin').nth(0).fill('a'); pg.locator('#pcq1 input.shortin').nth(1).fill('B')
+        pg.locator('#pcq1 .lpic').nth(0).click(); pg.locator('#pcq1 input.shortin').nth(1).click(); pg.locator('#pcq1 .lpic').nth(2).click(); pg.locator('#pcq1 input.shortin').nth(1).fill('B')
+        ok(pg.locator('#pcq1 input.shortin').nth(0).input_value() == 'A', 'N7b a tap on a picture writes its letter into the first empty box')
+        ok(pg.locator('#pcq2 .pcsay').count() == 1 and pg.locator('.pcsay').count() == 1, 'N7c the instruction of question 2 can be heard')
         g = pg.locator('#pcq2 input.gap'); ok(g.count() == 3, f'N8 three gaps ({g.count()})')
         for i, v in enumerate(['lived', 'then', 'are']): g.nth(i).fill(v)
         ta = pg.locator('#pcq3 textarea.para'); ta.fill("Hi Lucas,\nLet's meet at the station. We can play football in the park near my house.\nTom"); ok('15' in pg.locator('#pcq3 .pcount').inner_text(), 'N9 the word counter: ' + pg.locator('#pcq3 .pcount').inner_text())
@@ -48,6 +50,7 @@ try:
             ok(all(w in body for w in want), f'N15 {page}: ' + ', '.join(w for w in want if w not in body) if not all(w in body for w in want) else f'N15 {page}: everything is on the printed page'); shot(page)
             ok('Two short talks' not in body and 'tent by the lake' not in body and pg.locator('.pcprint .lpic').count() == 0, f'N16 {page}: nothing of the Listening section on paper')
             if page == 'pcd': ok( pg.locator('.pcprint .pclines i').count() >= 6 and pg.locator('.pcprint .pcgap').count() == 3, 'N16b the printed paper: lines to write on and three gaps')
+        ok(not pg.locator('.pcprint .pcsay').count() or pg.evaluate("() => { const s = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules] } catch (e) { return [] } }); return s.some(r => r.media && /print/.test(r.media.mediaText) && /noprint/.test(r.cssText)); }"), 'N16c the button to listen is not printed')
         ok(not errs, f'N17 no page errors {errs[:2]}'); b.close()
 finally:
     for f in [f'web/content/demo/papers/{PID}.json', f'content/private/papers/out/{PID}.sql']:

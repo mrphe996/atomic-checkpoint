@@ -319,7 +319,7 @@
   // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
   function picStrip(P) {
     if (!P || !P.length) return null;
-    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures for the recording' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
+    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
   }
   // a listening panel (practice, tests, listen-and-repeat): the headphones, what the recording is about, the pictures it talks about, a big play button,
   // a slow button and a sound wave that moves while it plays; after a first try the words can be shown as a conversation

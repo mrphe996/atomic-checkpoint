@@ -67,4 +67,18 @@ Under every `short` answer with a pattern and every `explain`: two `# ok:` in a 
 copies of the course). A "copy" line for a common short sentence: change a word. 5. Stages 3–6: `python3 content/private/pc2/esl/pics.py <file>` and look at the picture once. 6. Read `node tools/pc_english.mjs --sheet <file>` as a pupil and answer every part: is there a second right
 answer? is the wrong detail really wrong? does another question give it away? Repair. 7. Next paper.
 Final message, under 100 words: what you changed in the plan, what you are unsure of, faults of the tools.
+## Stages 1–2 (children of 5 to 7 years; the paper is done on a tablet, an adult may sit next to the child)
+The same file and rules, but another frame: **30 minutes, 4 × 5 = 20 marks, 8 questions**. Sample: `esl2-a-p1.paper.txt`. Every word and pattern comes from the list of the stage in `packet12.md`.
+| | Stage 1 | Stage 2 |
+|---|---|---|
+| A · Listening (words heard, the guide's instructions not counted: 60–160 / 90–220) | 1 [3] three very short talks (2–3 lines), six pictures, letters · 2 [2] one talk, `cloze` with two gaps: a number and a word | the same |
+| B · Reading | 3 [3] three sentences, five pictures, letters · 4 [2] framed text of 20–35 words, two answers of one word or number | 3 the same with two short sentences each · 4 text of 35–60 words |
+| C · Words and sentences (section name `C · Use of English`) | 5 [3] three pictures, word with its first letter (3–5 letters) · 6 [2] put 3–4 words in order | 5 words of 3–7 letters · 6 put 4–6 words in order |
+| D · Writing | 7 [2] `cloze`, two sentences about oneself, any true answer counts · 8 [3] a picture (`pics:` with one drawing), "Write two sentences." | the same; 8 asks for a reason or a colour, too |
+- `say: q1.mp3 | Look at the pictures. Listen. Write the letter.` stands in every question (q1 to q8): the guide reads the instruction, so that a child who cannot read it yet can work. The same instruction stands in the lead-in, short.
+  In question 3 and 4 the sentences and the text are NOT read aloud: that is what the child has to do.
+- One idea in a sentence, 3–8 words. The names of the children in the talks are short. Something nice or funny happens in every talk and text. Two of the three wrong pictures are named and refused ("Is it a dog?" "No, it isn't!").
+- 7: `gap: six | /^(?:[4-9]|four|five|six|seven|eight|nine)$/` and `gap: cake | /^[a-z][a-z ]{1,24}$/`. 8: `point: names what is in the picture = …`, `point: says something about it = …`, `point: capital letters and full stops are right (one slip is let through) = @neat`, `words: 4`, `topic:` words of the picture (one of them is enough when the list is short).
+- Learner answers under 8: two `# ok:`, one `# 2:` or `# 1:`, one `# bad:`.
+
 Scratch files: only in `/tmp/<your paper id>/` (others work at the same time); never delete or overwrite anything else in /tmp.

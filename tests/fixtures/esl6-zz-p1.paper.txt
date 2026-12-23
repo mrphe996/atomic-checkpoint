@@ -21,6 +21,7 @@ Talk 2: How did the boy travel?
 accept: C
 section: B · Reading
 === 2
+say: media/practice/s26/listen-u01-l5.mp3 | Read the email aloud to the child.
 Read the email. Write one word in each gap.
 > # A new flat
 > First line of the text.

@@ -1,7 +1,9 @@
 """Recordings of English Progress Check papers (VoiceZuno, ElevenLabs voices): every voice reads all its lines in one text_to_speech call, this script joins them.
-  python3 tools/pc_rec.py plan <paper.txt> …    -> one block per voice: title, voice id, speed, lines (send each as one text_to_speech call, split "paragraph",
-                                                   options {"language":"en","speed":…}, _save_result_to_file true); a block of 2,000 characters or more is written to a file and
-                                                   named by one line "sha256:…:path" that is the text of the call (plan many papers at once: up to 20,000 characters a voice). Lines are remembered: after a change of the script, plan gives the changed lines only.
+  python3 tools/pc_rec.py plan <paper.txt> …    -> blocks of lines, one voice each: title, voice id, speed, text. Send each as ONE text_to_speech call (split "none", wait_seconds 5,
+                                                   options {"language":"en","speed":…}); a text of 2,000 characters or more is written to a file and named by its line "sha256:…:path".
+                                                   Lines are remembered: after a change of the script, plan gives the changed lines only.
+  get_job <id> for every block (_save_result_to_file true) when it is finished, then
+  python3 tools/pc_rec.py cut                   -> cuts the audio of every new block at its pauses into one clip a line and compares each clip with its line
   python3 tools/pc_rec.py build <paper.txt> …   -> joins the clips, compares them with the script by speech recognition, sets speed and loudness,
                                                    writes web/media/papers/<id>/<n>.mp3 (it skips the files that are there)
 Who speaks: the paper field `cast: Kate girl, Leo boy2, Mr Reed man2, Narrator guide` (girl, boy, woman, man, grandma, grandpa, guide; "2" = the second voice of the type).
@@ -22,11 +24,15 @@ def paper(f):
         elif l.startswith('cast:'):
             for x in l[5:].split(','):
                 name, typ = x.strip().rsplit(' ', 1); k = typ.rstrip('2'); L = [V['guide']] if k == 'guide' else V[k]; cast[name] = tuple(L[1 if typ.endswith('2') else 0])
+        elif l.startswith('say:'): f0, text = l[4:].split('|', 1); out[f0.strip()] = [('Narrator', text.strip())]; assert 'Narrator' in cast, f'{f}: the instruction is read by "Narrator guide"'
         elif l.startswith('listen:'): cur = out.setdefault(l[7:].split('|')[0].strip(), [])
         elif l.startswith('script:'): who, text = l[7:].strip().split(': ', 1); cur.append((who, text)); assert who in cast, f'{f}: "{who}" is not in cast:'
         elif l.startswith('  ') and cur: cur[-1] = (cur[-1][0], cur[-1][1] + ' ' + l.strip())
         elif l.startswith('---'): cur = None
     return pid, out, cast
+
+
+PAUSE = ' <break time="2.0s" />'   # one audio a call, cut at these pauses: the call answers at once with one job, nothing is lost when the gateway gives up
 
 
 def plan(files):
@@ -37,16 +43,21 @@ def plan(files):
             for i, (who, text) in enumerate(turns):
                 assert len(re.sub(r'\W', '', text)) > 4, f'{pid} {rec}: "{text}" is too short for the voice service (5 letters)'
                 if (pid, rec, i, text) not in done: by.setdefault(cast[who], []).append((pid, rec, i, text))
-    for (vid, name), L in by.items():
+    blocks = []   # about 2,300 characters a call: longer ones ran into a gateway error (charged, nothing back); below 2,000 the text cannot be named by its file
+    for v, L in by.items():
+        size = [len(x[3]) + 2 for x in L]; n = max(1, sum(size) // 2060); B = [[] for _ in range(n)]
+        for i, x in enumerate(L): B[min(n - 1, sum(size[:i]) * n // sum(size))].append(x)
+        blocks += [(v, b) for b in B]
+    for (vid, name), L in blocks:
         k = 1 + max([int(t.split('-')[1]) for t in M] or [0]); t = f'pcr-{k}'; M[t] = [list(x) for x in L]
-        text = '\n\n'.join(x[3] for x in L); head = f'### {t} | {name} {vid} | speed {SPEED.get(name, 0.82)} | {len(L)} lines, {len(text)} characters'; assert len(text) < 20000, f'{name}: more than 20,000 characters, plan fewer papers'
+        text = '\n\n'.join(x[3] + (PAUSE if x is not L[-1] else '') for x in L); head = f'### {t} | {name} {vid} | speed {SPEED.get(name, 0.82)} | {len(L)} lines, {len(text)} characters'
         if len(text) < 2000: print(head + '\n' + text + '\n'); continue
         f = f'{ROOT}/content/private/pc2/esl/voice/{t}.txt'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(text); print(f'{head}\nsha256:{hashlib.sha256(text.encode()).hexdigest()}:{f}\n')   # a long text goes into the call as this one line
-    json.dump(M, open(MAP, 'w'))
+    json.dump(M, open(MAP, "w"))
 
 
 def clips():
-    C = {}
+    C = {tuple(x): (f'{t}-{n:02d}', '') for t, L in M.items() for n, x in enumerate(L, 1) if os.path.exists(f'{CL}{t}-{n:02d}.mp3')}
     for f in sorted(glob.glob('/tmp/claude-tool-results/*/toolu_*.txt'), key=os.path.getmtime):
         try: d = json.load(open(f))
         except Exception: continue
@@ -54,6 +65,32 @@ def clips():
             m = re.match(r'(pcr-\d+)(?: – (\d+))?$', j.get('title') or '')
             if m and j.get('status') == 'completed' and m[1] in M and int(m[2] or 1) <= len(M[m[1]]): C[tuple(M[m[1]][int(m[2] or 1) - 1])] = (j['id'], j['audio_url'])
     return C
+
+
+def cut(titles):
+    """the audio of a block (get_job, _save_result_to_file true) -> one clip a line: cut in the long pauses, every clip compared with its line"""
+    J = {}
+    for f in sorted(glob.glob('/tmp/claude-tool-results/*/toolu_*.txt'), key=os.path.getmtime):
+        try: d = json.load(open(f))
+        except Exception: continue
+        for j in (d.get('jobs') or [d.get('job') or d]) if isinstance(d, dict) else []:
+            if isinstance(j, dict) and j.get('status') == 'completed' and j.get('audio_url') and j.get('title') in M: J[j['title']] = j['audio_url']
+    for t in titles or [x for x in J if M[x] and not os.path.exists(f'{CL}{x}-01.mp3')]:
+        if t not in J: print(t, 'no finished audio in the saved results'); continue
+        big = CL + t + '.big.mp3'
+        if not os.path.exists(big): subprocess.run(['curl', '-sS', '-L', '-o', big, J[t]], check=True)
+        x = pcm(big, SR); e = np.convolve(np.abs(x), np.ones(882) / 882, 'same'); on = e > max(0.003, np.sort(e)[int(len(e) * .95)] * 0.04); L = M[t]; best = None
+        for gap in (1.7, 1.5, 1.3, 1.1, 0.95):   # the shortest pause that counts as the end of a line
+            i = np.where(on)[0]; jump = np.where(np.diff(i) > gap * SR)[0]; a = np.r_[i[0], i[jump + 1]]; b = np.r_[i[jump], i[-1]]; P = [(u, v) for u, v in zip(a, b) if v - u > .12 * SR]
+            if len(P) == len(L): best = P; break
+        if not best: print(f'{t}: {len(L)} lines, but the pauses give {len(P)} pieces'); continue
+        bad = 0
+        for n, ((u, v), x4) in enumerate(zip(best, L), 1):
+            y = x[max(0, u - int(.08 * SR)):v + int(.15 * SR)]; c = f'{CL}{t}-{n:02d}.mp3'
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', c], input=(np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+            m = difflib.SequenceMatcher(None, norm(x4[3]), norm(heard(pcm(c, 16000))), autojunk=False).ratio()
+            if m < .6: bad += 1; print(f'   {t}-{n:02d} {m:.2f} {x4[3][:60]!r} heard {heard(pcm(c, 16000))[:60]!r}')
+        print(f'{t}: {len(L)} clips, {bad} to look at')
 
 
 R = None
@@ -102,4 +139,4 @@ def build(files):
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', (f'atempo={r:.3f},' if r < 0.99 else '') + 'loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.4', '-ar', '44100', '-ac', '1', '-b:a', '64k', out], check=True)
 
 
-if __name__ == '__main__': {'plan': plan, 'build': build}[sys.argv[1]](sys.argv[2:])
+if __name__ == '__main__': {'plan': plan, 'cut': cut, 'build': build}[sys.argv[1]](sys.argv[2:])
