@@ -153,7 +153,9 @@ in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint
   working keeps full marks; Science 7 11.3 keeps the video's numbers).
 - Questions with `qn` (Check Progress) keep the old behaviour, because `tests/pc-grade-snapshot.test.mjs` needs the private papers. They have the same faults
   (dependent = independent, 2^4 ÷ 3 = 2^4 × 3). To do on the machine with the papers: drop the `q.qn == null` guards, run the snapshot, review the differences.
-- Unit Tests are marked by the staging `api`, pinned to 59580f0f: after the merge it needs the new commit, then `/api/health` (every key must still score full).
+- Unit Tests: the staging `api` is redeployed (v135, 23 Dec 12:59) and pinned to abb9bc25; keys not touched (sha256 b2ec25d38dbb…). `/api/health` answered by v135: every
+  paper scores full with its own keys, same as v134 before it. Rollback: pin 59580f0f. The live site's `api` is not changed.
+- `public-tests` test 7 (ESL, wrong sentence of a "find the mistake" question) fails for e9u02s1p09, p10, p11; it failed on staging before the merge too. For the ESL lane.
 - Not run here: `align_maths_marker`, `align_science_marker`, `pc-grade-snapshot` (private cases), the Playwright e2e tests, `api.test.mjs` (fails on a clean checkout).
 
 ### Owner decisions, 21 Dec 2026
