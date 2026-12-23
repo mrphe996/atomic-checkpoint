@@ -52,6 +52,12 @@
   function figureBox(name, opts, extra) {
     const f = Fig.get(name, opts); const box = el('div', { class: 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
   }
+  // what a question is about (text, picture, results table); in an exam it stands once above the parts that share it
+  function contextBox(q) {
+    const cx = el('div', { class: 'qctx' }); if (q.ctx) String(q.ctx).split('\n').forEach(t => cx.append(el('p', {}, t)));
+    if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') cx.append(figureBox(q.fig.kind, q.fig).box);
+    if (q.data) cx.append(dataTable(q.data)); return cx;
+  }
   function renderBody(q, host, ctx) {
     const seed = (ctx.seed || 's') + q.id; let resp = ctx.resp != null ? JSON.parse(JSON.stringify(ctx.resp)) : null;
     let pairFx = null; const changed = () => { ctx.onChange && ctx.onChange(resp); if (pairFx) pairFx(); };
@@ -62,10 +68,7 @@
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {
-      const cx = el('div', { class: 'qctx' }); if (q.ctx) String(q.ctx).split('\n').forEach(t => cx.append(el('p', {}, t)));
-      if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') cx.append(figureBox(q.fig.kind, q.fig).box);
-      if (q.data) cx.append(dataTable(q.data));
-      const h = host.querySelector('.qp') || (host.parentNode && host.parentNode.querySelector(':scope > .qp')); if (h) h.before(cx); else W.append(cx);
+      const cx = contextBox(q), h = host.querySelector('.qp') || (host.parentNode && host.parentNode.querySelector(':scope > .qp')); if (h) h.before(cx); else W.append(cx);
     } else if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') { W.append(figureBox(q.fig.kind, q.fig).box); }
     else if (window.CamLib && CamLib.forQuestion(q.id)) { const u = CamLib.forQuestion(q.id), b = el('div', { class: 'fig camscene' }); W.append(b); CamLib.mount(b, u.scene, u.v, { params: u.params, strip: true, autoplay: true }); }   // a picture from the Visual Library
     if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, artPic(q.pic)));   // every kind of question: the word questions of ESL Stages 3–5 had a drawing that was never shown
@@ -215,8 +218,8 @@
         ta.oninput = () => { resp = ta.value; changed(); }; W.append(ta); break;
       }
       case 'para': {
-        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0, how = /sentence/i.test(q.prompt) ? '' : sMin + (sMax && sMax !== sMin ? '–' + sMax : '');   // a task that says how many sentences needs no second number
-        const ta = el('textarea', { rows: 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English${how ? `: ${how} full sentence${(sMax || sMin) > 1 ? 's' : ''}` : ''}${wMin ? `${how ? ',' : ':'} at least ${wMin} words` : ''}.` });
+        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0, how = !q.sentences || /sentence/i.test(q.prompt) ? '' : sMin + (sMax && sMax !== sMin ? '–' + sMax : '');   // a task that says how many sentences needs no second number
+        const ta = el('textarea', { rows: wMin > 60 ? 14 : 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English${how ? `: ${how} full sentence${(sMax || sMin) > 1 ? 's' : ''}` : ''}${wMin ? `${how ? ',' : ':'} at least ${wMin} words` : ''}.` });
         ta.value = typeof resp === 'string' ? resp : '';
         const cnt = el('p', { class: 'pcount muted', 'aria-live': 'polite' });
         const upd = () => { const st = GC.paraStats(ta.value); const ok = st.sentences >= sMin && st.words >= wMin; cnt.className = 'pcount ' + (ok ? 'ok' : 'muted');
@@ -563,5 +566,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

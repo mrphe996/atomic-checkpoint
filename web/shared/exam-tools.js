@@ -80,12 +80,5 @@
     return 'metal';
   }
   const ELEMENTS = SYM.map((s, i) => { const z = i + 1, [period, group] = place(z); return { z, s, name: NAME[i], mass: MASS[i], group, period, family: family(z, group, s) }; });
-  // ESL papers: neighbouring questions about one recording or one text are ONE question with parts (1.1, 1.2 …), shown on one page (LISTEN-GROUP-01)
-  function paperGroups(qs) {
-    const same = (a, b) => (a.listen && a.listen.audio) ? !!b.listen && b.listen.audio === a.listen.audio : !!a.ctx && !b.listen && a.ctx === b.ctx, groups = [];
-    (qs || []).forEach((q, k) => { const g = groups[groups.length - 1]; if (g && !q.tap && same(qs[k - 1], q)) g.push(k); else groups.push([k]); });
-    const label = []; groups.forEach((g, n) => g.forEach((k, j) => { label[k] = g.length > 1 ? `${n + 1}.${j + 1}` : String(n + 1); }));
-    return { groups, label };
-  }
-  return { calc, show, toFraction, calcAllowed, ELEMENTS, FAMILY, paperGroups };
+  return { calc, show, toFraction, calcAllowed, ELEMENTS, FAMILY };
 });
