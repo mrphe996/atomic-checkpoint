@@ -607,7 +607,7 @@
         if (!pl.todo.length) { planBox.append(el('p', { style: 'margin:6px 0' }, 'Every unit is at 80% or more – keep it fresh with mock papers.')); return; }
         planBox.append(el('ol', { class: 'xplan', style: 'margin:6px 0 0;padding-left:20px' }, ...pl.weeks.slice(0, 4).map(x => el('li', {}, x.mock ? el('span', {}, `Week ${x.week}: mock papers and your weakest topics`)
           : el('span', {}, `Week ${x.week}: `, ...x.units.flatMap((u, i) => [i ? ', ' : '', el('a', { href: '#u-' + u.n }, `Unit ${u.n}`)]))))),
-          pl.weeks.length > 4 ? el('small', { class: 'muted' }, `…and ${pl.weeks.length - 4} more week${pl.weeks.length - 4 === 1 ? '' : 's'}`) : null); };
+          pl.weeks.length > 4 ? el('small', { class: 'muted' }, `…and ${pl.weeks.length - 4} more week${pl.weeks.length - 4 === 1 ? '' : 's'}`) : ''); };   // '' and not null: the browser's own append writes null as a word (HINT-NULL-01)
       pick.onchange = () => { (Core.S.states = Core.S.states || {}).plan = { exam: pick.value }; Backend.saveProgress(st.id, 'plan', { exam: pick.value }).catch(() => { }); drawPlan(pick.value); };
       body.append(el('div', { class: 'xest' }, el('b', { id: 'examScale', style: 'font-size:30px' }, `${e.scale}`), el('span', { class: 'muted' }, ' / 6.0')),
         el('small', { class: 'muted' }, `Range ${e.low}–${e.high} · from ${e.tested} of ${e.total} Unit Tests. An estimate, not an official Cambridge score.`),
@@ -1775,7 +1775,7 @@
       const leaveRow = () => { F.foot.innerHTML = ''; if (!(LS().v || {}).done) { F.foot.append(el('span', { class: 'muted' }, 'Finish the virtual lab to complete this topic.')); return; }
         const i = C.sections.indexOf(s), nxt = C.sections[i + 1];
         F.foot.append(el('button', { type: 'button', class: 'btn big', id: 'finishLab', onclick: () => { focusOff(); go('u-' + Core.UNO); } }, 'Finish'),
-          nxt && Core.secDone(st, s) ? el('button', { type: 'button', class: 'btn big primary', onclick: () => { focusOff(); go('v-' + R(nxt.id)); } }, `Next lesson ${nxt.id} →`) : null); };
+          nxt && Core.secDone(st, s) ? el('button', { type: 'button', class: 'btn big primary', onclick: () => { focusOff(); go('v-' + R(nxt.id)); } }, `Next lesson ${nxt.id} →`) : ''); };
       F.body.append(Primary.labRoom(s, st, { tab: UI.labTab[sid] || 'v', setTab: k => { UI.labTab[sid] = k; render(); }, persist: () => { Core.persist(); xpTick(); refreshToc(); leaveRow(); }, toast, onLeave: f => { labStop = f; } }));
       leaveRow(); return;
     }
@@ -3201,8 +3201,8 @@
     box.append(el('h2', {}, 'How you compare'),
       el('div', { class: 'pcbstats' }, stat(me ? `${fx(me.score)}/${P.max}` : '–', 'your best', 'you'), stat(B.avg != null ? `${fx(B.avg)}/${P.max}` : '–', n ? `average of ${n} learner${n > 1 ? 's' : ''}` : 'average: no one yet'),
         stat(me ? `#${me.rank}` : '–', n ? `rank out of ${me && !me.ranked ? n + 1 : n}` : 'rank'), stat(beat != null ? `${beat}%` : '–', 'of learners scored lower')),
-      me && B.avg != null ? el('p', { class: 'pcbline' }, me.score > B.avg ? `Your best is ${fx(me.score - B.avg)} marks above the average.` : me.score < B.avg ? `Your best is ${fx(B.avg - me.score)} marks below the average. Look at the parts you missed, then sit the paper again.` : 'Your best is exactly the average.') : null,
-      me && !me.ranked ? el('p', { class: 'muted small' }, 'Test and admin accounts are not counted in the average or the list. Your rank shows where your best would come.') : null);
+      me && B.avg != null ? el('p', { class: 'pcbline' }, me.score > B.avg ? `Your best is ${fx(me.score - B.avg)} marks above the average.` : me.score < B.avg ? `Your best is ${fx(B.avg - me.score)} marks below the average. Look at the parts you missed, then sit the paper again.` : 'Your best is exactly the average.') : '',
+      me && !me.ranked ? el('p', { class: 'muted small' }, 'Test and admin accounts are not counted in the average or the list. Your rank shows where your best would come.') : '');
     const rows = B.top || []; if (!rows.length) { box.append(el('p', { class: 'muted' }, 'No learners on the leaderboard yet. Be the first!')); return; }
     const row = r => el('div', { class: 'pcbrow' + (r.me ? ' me' : ''), role: 'row' }, el('span', { class: 'rk' + (r.rank <= 3 ? ' top' + r.rank : '') }, String(r.rank)),
       el('span', { class: 'who' }, r.me ? `You${r.name ? ' (' + r.name + ')' : ''}` : r.name || 'Camday learner'), el('span', { class: 'sc' }, `${fx(r.score)}/${P.max}`), el('span', { class: 'tm' }, pcTime(r.duration)));
@@ -3472,7 +3472,7 @@
       case 'mcq': return (q.options[r] || {}).t || '—';
       case 'multi': return (r || []).map(i => (q.options[i] || {}).t).filter(Boolean).join(' • ') || '—';
       case 'cloze': return (r || []).map(x => x || '…').join(' / ');
-      case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${r.u ? ' ' + r.u : q.unit ? ' ' + q.unit : ''}` : '—';
+      case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${(u => u && u !== '×' ? ' ' + u : '')(r.u || q.unit)}` : '—';
       case 'match': return Object.entries(r || {}).map(([l, x]) => `${l} → ${x}`).join('; ') || '—';
       case 'order': return (r || []).join(' → ') || '—';
       case 'table': return (q.rows || []).map((row, i) => row.map((c, j) => c && c.blank ? `[${((r || {})[i] || {})[j] || '…'}]` : c).join(' | ')).join(' ; ');
@@ -3841,6 +3841,11 @@
   const secOfQ = q => (C && C.sections || []).find(s => ['req', 'prac', 'adv', 'more', 'grq', 'reserve'].some(k => (s[k] || []).some(x => x === q || x.id === q.id)));
   QE.grammarHelp = q => { if (!Core.IS_ESL || Core.TAP || !q || !isGramQ(q)) return null; const s = secOfQ(q), g = s && gramOf(s); if (!g || g.from == null) return null;
     return { name: g.name, open: () => modal(`Grammar · ${g.name}`, el('div', {}, gramVideo(s, g), g.rule ? el('p', { style: 'font-size:17px;margin:10px 0 4px' }, g.rule) : null, ...g.ex.slice(0, 3).map(x => el('p', { class: 'muted', style: 'margin:2px 0' }, x))), [{ t: 'Back to the question', cls: 'primary' }]) }; };
+  // Maths and Science: a question without a hint of its own gets the steps (Maths) or key points (Science) of its lesson; not for listening, speaking and word questions
+  QE.lessonHelp = q => { if (!C || Core.IS_ESL || Core.TAP || !q || q.audio || q.listen || ['Listening', 'Speaking', 'Vocabulary'].includes(q.skill)) return null;
+    const s = C.sections.find(s => ['req', 'prac', 'adv', 'more', 'ext'].some(k => (s[k] || []).some(x => x.id === q.id)) || (s.stops || []).some(x => x.q && x.q.id === q.id)), L = s && (s.read || s.lesson) || [];
+    const b = L.find(x => x.k === 'method') || L.find(x => x.k === 'summary'); if (!b || !(b.p || []).length) return null;
+    return { t: b.k === 'method' ? b.t : 'Key points of this lesson', steps: b.p.map(t => String(t).replace(/^Step \d+:\s*/, '').replace(/\*\*/g, '')) }; };
   // ESL Unit Test: the grammar questions grouped by the lesson that teaches them; a lesson with lost marks gets "Practise this grammar"
   function grammarResult(a) {
     const qs = C.tests[a.form] || [], rows = {};
@@ -3866,7 +3871,7 @@
     if (a.leaves) m.append(el('div', { class: 'banner info' }, leavesNote(a)));
     if (Core.IS_ESL) { const gr = grammarResult(a); if (gr) m.append(gr); }
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for an Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.'), secScores(a)));
-    else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} complete in ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
+    else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} ${Core.C.sections.every(s => Core.secDone(st, s)) ? 'complete in' : 'Unit Test passed after'} ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
       el('div', { class: 'btnrow' }, LEADERBOARD ? el('a', { class: 'btn primary small', href: '#board' }, '🏆 Leaderboard') : null, el('a', { class: 'btn small', href: '#cert' }, '🎓 Certificate'))));
     if (a.passed && a.status !== 'pending') journeyResult(m);
     else if (a.status !== 'pending') {   // a paper waiting for a marker has no weak objectives yet
@@ -3881,9 +3886,17 @@
     m.append(el('section', { class: 'card' }, el('h2', {}, 'Attempt history'), el('p', { class: 'muted', style: 'margin-top:-6px' }, 'Every attempt is kept.'), el('div', { class: 'tablewrap notex' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow)))));
     at.slice().reverse().forEach(x => {
       const qs = C.tests[x.form]; const det = el('details', { class: 'card' }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
-      qs.forEach((q, i) => { const p = x.per[q.id]; det.append(el('div', { class: 'sol' }, el('p', {}, el('b', {}, `Question ${i + 1} (${q.obj}, ${q.pts} mark${q.pts > 1 ? 's' : ''}): `), q.prompt), el('p', {}, 'Mark: ', el('b', {}, p.pts == null ? 'awaiting marking' : `${p.pts}/${p.max}`)), el('p', { class: 'muted' }, 'Answer: ' + (((st.solutions || {})[q.id] || {}).answer || 'shown on the device that submitted this attempt')),
-        ...(PracticeLevels.applies(Core.STAGE) ? [x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', el('b', {}, pcSaid(q, x.answers[q.id]))) : null,   // the mark-scheme row, as on the Check Progress result
-          ((st.solutions || {})[q.id] || {}).reason ? el('p', { class: 'pcwhy' }, el('b', {}, 'Worked solution: '), st.solutions[q.id].reason) : null] : []))); });
+      const lost = q => { const p = x.per[q.id] || {}; return p.pts != null && p.pts < p.max; }, miss = qs.filter(lost).length;
+      if (miss) det.append(el('p', { class: 'muted' }, `${miss} question${miss > 1 ? 's' : ''} to look at again: ${miss > 1 ? 'they come' : 'it comes'} first.`));
+      // every question as it was in the exam room (picture, table, text), with the learner's answer in it; drawn when the card is opened
+      const draw = () => { if (det.dataset.on) return; det.dataset.on = '1';
+        qs.map((q, i) => ({ q, i, w: lost(q) ? 0 : 1 })).sort((a, b) => a.w - b.w || a.i - b.i).forEach(({ q, i }) => { const p = x.per[q.id] || {}, sol = (st.solutions || {})[q.id] || {}, said = x.answers ? x.answers[q.id] : undefined;
+          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${i + 1} (${q.obj})`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
+          const body = el('div'), qq = q.type === 'mcq' && sol.answer ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q; card.append(body);
+          try { const api = QE.renderBody(qq, body, { seed: 'rev' + x.n, resp: said }); api.lock(); if (api.markOpts && q.type === 'mcq' && sol.answer) api.markOpts(); } catch (e) { body.textContent = ''; }   // a question that cannot be drawn still shows its answers
+          card.append(...[x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', el('b', {}, pcSaid(q, said))) : null, el('p', {}, el('b', {}, 'Answer: '), sol.answer || 'shown on the device that submitted this attempt'),
+            sol.reason ? el('p', { class: 'pcwhy' }, el('b', {}, 'Worked solution: '), sol.reason) : null].filter(Boolean)); det.append(card); }); };
+      det.addEventListener('toggle', () => { if (det.open) draw(); }); if (x === a && miss) { det.open = true; draw(); }
       m.append(det);
     });
   }
@@ -4443,7 +4456,7 @@
             ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `Your score is below 50%, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`]
             : weak.length ? [el('b', {}, `You can start Stage ${lv}. `), `Practise these Stage ${pv} units a little more: ${weak.map(u => 'Unit ' + u.n).join(', ')}. You can also choose to study Stage ${pv} again.`]
               : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`]),
-          left.length ? el('p', {}, el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, `Take another quiz (${left.map(SUBJ_NAME).join(' or ')})`)) : null,
+          left.length ? el('p', {}, el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, `Take another quiz (${left.map(SUBJ_NAME).join(' or ')})`)) : '',
           el('div', { class: 'btnrow between' },
             el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),
             el('button', { class: 'btn ' + (back ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: () => done(lv) }, `Choose my Stage ${lv} plan`, el('span', { class: 'arr' }, ' →'))));
@@ -4635,7 +4648,7 @@
         el('label', { class: 'chk', style: 'display:flex;gap:10px;align-items:flex-start' }, weekly, el('span', {}, el('b', {}, 'Weekly report every Sunday'), el('br'), el('small', { class: 'muted' }, 'Minutes studied, lessons and Unit Tests done, units to work on, and the exam estimate. Every e-mail has a link to stop them.'))))),
       el('div', { class: 'btnrow' }, save, msg), e,
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
-        return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : null,
+        return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : '',
       el('section', { class: 'card' }, el('h2', {}, 'Leaderboards'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show my nickname on leaderboards'), el('br'), el('small', { class: 'muted' }, 'Off by default: others see you as “Camday learner”. When it is on, only your nickname and score are shown (Progress Check papers).')))),
       appCard(),
       el('section', { class: 'card' }, el('h2', {}, 'Your data'), el('p', {}, 'Download a copy of everything we hold about you, or delete your account and all learning records.'),

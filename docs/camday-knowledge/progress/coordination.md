@@ -141,6 +141,23 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 (Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
 
+#### Learner marking fixes, 23 Dec 2026 (branch `marker-fixes`, merged into staging on 23 Dec)
+
+The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes, then agreed to finish the marker and merge it into staging (23 Dec, midday). Changed: `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal`
+in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`. English (ids `e7u…`) is marked exactly as before (150,552 answers compared).
+
+- Marker: units after a bare number, × ÷ ±, opposite words, either order in a sum, answer shown in the form asked for, synonyms with `?` (ids in
+  experience/mistakes.jsonl, 23 Dec). Test: `tests/learner-marking.test.mjs` (all public Maths and Science questions).
+- Second part: 3×4 in a number box, decimal comma, unit list left empty, −$13, denied key words, lists of numbers (MARKER-TIMES/COMMA/NOUNIT/CURRENCY/DENY/LIST-01).
+  ChatGPT's test kit: 164 fixed attempts 61 → 5 misses, wide scan 2,220 → 139, no right answer newly refused. The 5 are kept on purpose (a right answer without
+  working keeps full marks; Science 7 11.3 keeps the video's numbers).
+- Questions with `qn` (Check Progress) keep the old behaviour, because `tests/pc-grade-snapshot.test.mjs` needs the private papers. They have the same faults
+  (dependent = independent, 2^4 ÷ 3 = 2^4 × 3). To do on the machine with the papers: drop the `q.qn == null` guards, run the snapshot, review the differences.
+- Unit Tests: the staging `api` is redeployed (v135, 23 Dec 12:59) and pinned to abb9bc25; keys not touched (sha256 b2ec25d38dbb…). `/api/health` answered by v135: every
+  paper scores full with its own keys, same as v134 before it. Rollback: pin 59580f0f. The live site's `api` is not changed.
+- `public-tests` test 7 (ESL, wrong sentence of a "find the mistake" question) fails for e9u02s1p09, p10, p11; it failed on staging before the merge too. For the ESL lane.
+- Not run here: `align_maths_marker`, `align_science_marker`, `pc-grade-snapshot` (private cases), the Playwright e2e tests, `api.test.mjs` (fails on a clean checkout).
+
 ### Owner decisions, 21 Dec 2026
 
 1. **Out-of-stage content: keep it.** The out-of-stage items in CD-UT-01 and `unit-tests-codex.md` and the terms in

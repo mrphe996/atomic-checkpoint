@@ -1,0 +1,82 @@
+// What a learner types and what the marker and the page make of it, Maths and Science Stages 1–9 (23 Dec 2026, after the owner sent ChatGPT's staging report).
+// Every rule is tried on the question that showed the fault and then on all public questions. Check Progress questions (they carry qn) keep their reviewed marker.
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), G = createRequire(import.meta.url)(path.join(ROOT, 'shared/grade-core.js'));
+const all = [];
+for (const f of fs.readdirSync(path.join(ROOT, 'web/content'))) { const m = f.match(/^stage(\d+)-unit\d+\.json$/); if (!m || +m[1] > 19) continue;
+  for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).sections) { for (const k of ['req', 'prac', 'adv', 'more', 'ext']) all.push(...(s[k] || []).flatMap(q => q.twin ? [q, q.twin] : [q])); all.push(...(s.stops || []).map(x => x.q).filter(Boolean)); } }
+const byId = id => all.find(q => q.id === id), g = (q, r) => G.grade(typeof q === 'string' ? byId(q) : q, r), num = (q, v) => g(q, { v, u: '×' }).frac;
+
+test('a number with the wrong unit is not full marks (MARKER-BAREUNIT-01)', () => {
+  assert.equal(num('m3u05s1r02', '5 cm'), 0.5); for (const a of ['5', '5 m', '5 metres']) assert.equal(num('m3u05s1r02', a), 1, a);   // 500 cm in m?
+  const bub = { type: 'num', unit: '×', units: ['×'], tol: 0 }, how = (prompt, answer, v) => num({ ...bub, prompt, answer }, v);   // "how many things" has no unit, also when the question gives a length
+  assert.equal(how('How many fewer bubbles per minute were there at 30 cm than at 10 cm?', 27, '27 cm'), 0.5); assert.equal(how('How many fewer bubbles per minute were there at 30 cm than at 10 cm?', 27, '27 bubbles'), 1);
+  assert.equal(how('How many degrees warmer is 30 °C than 5 °C?', 25, '25 °C'), 1); assert.equal(how('How many minutes is 2 hours?', 120, '120 minutes'), 1);
+  assert.equal(num('m3u12s1r03', '5 g'), 0.5); assert.equal(num('m3u12s1r03', '5 kg'), 1);
+  assert.equal(num('m3u01s1r01', '500 g'), 0.5);   // "g" used to be found inside "digit"
+  const q = (prompt, answer) => ({ type: 'num', prompt, answer, unit: '×', tol: 0 });
+  assert.equal(num(q('A runner takes 3.75 min. In seconds?', 225), '225 min'), 0.5); assert.equal(num(q('How many km per hour faster is the cyclist?', 5), '5 km/h'), 1);
+  assert.equal(num(q('How many pupils walk to school?', 12), '12 pupils'), 1); assert.equal(num(q('A boat is 7 m long. How long are two boats?', 14), '14 m'), 1); assert.equal(num(q('A boat is 7 m long. How long are two boats?', 14), '14 A'), 0.5);
+});
+test('× and ÷ are not the same sign (MARKER-OPS-01)', () => {
+  for (const [id, bad, good] of [['m8u01s1r01', '2^4 ÷ 3', ['2^4 × 3', '2⁴ × 3', '2^4x3', '3 × 2^4', '2^4*3']], ['m9u01s2r01', '7 ÷ 10^3', ['7 × 10^3', '7×10³', '7 x 10^3']], ['m7u09s1r07', '÷2', ['×2', 'x2', '* 2']], ['m8u01s1k01', '7 ÷ 13', ['7 × 13', '13x7', '7*13']]]) { assert.ok(!g(id, bad).ok, bad); for (const a of good) assert.ok(g(id, a).ok, id + ' ' + a); }
+  assert.ok(!g('m8u01s3k02', '12').ok); assert.ok(g('m8u01s3k02', '±12').ok); assert.ok(g('s9u12v5k1q', 'Ω').ok);
+  for (const q of all) if (q.type === 'short') for (const a of q.accept || []) if (/[×÷]/.test(a) && a[0] !== '/') assert.ok(!g(q, a.replace(/[×÷]/g, c => (c === '×' ? '÷' : '×'))).ok, q.id + ' ' + a);
+});
+test('a spelling slip is forgiven, another idea is not (MARKER-OPPOSITE-01)', () => {
+  const ok = (w, a) => g({ type: 'short', prompt: '', accept: [w] }, a).ok;
+  for (const [w, a] of [['independent', 'dependent'], ['invertebrates', 'vertebrates'], ['exothermic', 'endothermic'], ['increases', 'decreases'], ['insoluble', 'soluble'], ['unbalanced', 'balanced'], ['irreversible', 'reversible'], ['reflection', 'refraction'], ['conduction', 'convection'], ['quantitative', 'qualitative'], ['chloride', 'chlorine'], ['due north', 'due south'], ['two hundred', 'ten hundred']]) { assert.ok(!ok(w, a), a + ' for ' + w); assert.ok(!ok(a, w), w + ' for ' + a); }
+  for (const [w, a] of [['independent', 'independant'], ['invertebrates', 'invertabrates'], ['reflection', 'refection'], ['conduction', 'condution'], ['photosynthesis', 'photosinthesis'], ['carbon dioxide', 'carbondioxide'], ['due north', 'due nroth'], ['chloride', 'cloride'], ['decomposition', 'decompositon']]) assert.ok(ok(w, a), a + ' for ' + w);
+});
+test('the products of a reaction in either order (MARKER-CLOZE-ORDER-01)', () => {
+  assert.equal(g('s9u01v1k1q', ['water', 'oxygen', 'glucose']).frac, 1); assert.equal(g('s9u01v1k1q', ['water', 'glucose', 'oxygen']).frac, 1);
+  assert.ok(!g('s9u01v1k1q', ['oxygen', 'water', 'glucose']).ok); assert.ok(!g('s9u01v1k1q', ['water', 'oxygen', 'oxygen']).ok);
+  assert.ok(!g('s7u09v3k1q', ['water', 'dioxide']).ok);   // "carbon {0} + {1}": carbon water is not a term
+  assert.ok(!g('s7u11v2k1q', ['created', 'created', 'transferred']).ok); assert.ok(g('s7u11v2k1q', ['destroyed', 'created', 'transferred']).ok);
+});
+test('the answer shown to a learner is full marks when typed (SHOWN-FORM-01)', () => {
+  assert.equal(G.answerText(byId('m3u06s1r03')), '1/4'); assert.equal(G.answerText(byId('m9u01s2k02')), '0.000008'); assert.equal(G.numShow(1.2e-7), '1.2 × 10^-7');
+  const bad = all.filter(q => (q.type === 'num' && !g(q, { v: G.answerText(q), u: q.unit }).ok) || (['short', 'expr', 'explain'].includes(q.type) && !g(q, G.answerText(q)).ok)).map(q => q.id + ' ' + G.answerText(q)); assert.deepEqual(bad, []);
+});
+test('a sentence that says nothing never scores full in an explain question (RUBRIC-LOOSE-01, MARKER-SYN-OPT-01)', () => {
+  const junk = ['I do not know the answer to this question yet.', 'I do not know why this happens because I was not listening.', 'I think it is because of the thing in the picture.', 'I am not sure how to do this one so I will leave it.', 'It is what it is and I like maths and science lessons a lot.', 'This question is very hard for me because I forgot the lesson.'];
+  const bad = all.filter(q => q.type === 'explain').flatMap(q => junk.filter(j => g(q, j).ok).map(j => q.id + ': ' + j)); assert.deepEqual(bad, []);
+});
+test('steps: a right answer with no working keeps its marks and is asked for the steps', () => {
+  const q = all.find(x => x.type === 'steps' && !x.why), r = g(q, { w: [], v: String(q.answer) }); assert.ok(r.ok); assert.match(r.fb[0], /write your steps/);
+});
+test('Check Progress questions (qn) are marked as before', () => {
+  assert.ok(g({ qn: 1, type: 'short', prompt: '', accept: ['2^4 × 3'] }, '2^4 ÷ 3').ok); assert.equal(num({ qn: 1, type: 'num', prompt: '500 cm in m?', answer: 5, unit: '×', tol: 0 }, '5 cm'), 1);
+});
+test('the browser never writes the word null on a page (HINT-NULL-01)', () => {   // el() drops null; the DOM's own append / replaceChildren print it
+  const bad = []; for (const f of ['app.js', 'qengine.js', 'admin.js', 'primary.js', 'tap.js']) { const t = fs.readFileSync(path.join(ROOT, 'web', f), 'utf8'), re = /\.(append|replaceChildren|prepend|before|after)\(/g; let m;
+    while ((m = re.exec(t))) { let d = 0, str = null, top = ''; for (let i = re.lastIndex; i < t.length; i++) { const c = t[i]; if (str) { if (c === '\\') i++; else if (c === str) str = null; continue; } if ('\'"`'.includes(c)) { str = c; continue; } if ('([{'.includes(c)) d++; else if (')]}'.includes(c)) { if (!d) break; d--; } else if (!d) top += c; }
+      if (/: ?null\b/.test(top) && !/\.\.\./.test(top)) bad.push(f + ':' + t.slice(0, m.index).split('\n').length); } }
+  assert.deepEqual(bad, []);
+});
+
+test('a calculation in a number box is not read as a number, a decimal comma is (MARKER-TIMES-01, MARKER-COMMA-01)', () => {
+  const q = (answer, o = {}) => ({ type: 'num', prompt: 'Work it out.', answer, unit: '×', units: ['×'], tol: 0, ...o });
+  for (const [a, v] of [[34, '3×4'], [3, '3x4'], [34, '3 × 4']]) { const r = g(q(a), { v, u: '×' }); assert.equal(r.answered, false, v); assert.ok(!r.ok, v); }
+  for (const [a, v] of [[400, '400 ×'], [300, '3 × 10^2'], [0.625, '0,625'], [-0.5, '-0,5'], [1.331, '1,331'], [1331, '1,331'], [16000, '16,000'], [1.5, '1 1/2']]) assert.equal(num(q(a), v), 1, v);
+  assert.equal(num(q(1331), '1.331'), 0); assert.equal(num(q(34, { qn: 1 }), '3×4'), 1);   // Check Progress papers are not changed
+  for (const x of all.filter(x => x.type === 'num' && Number.isInteger(x.answer) && x.answer > 10 && x.answer < 100 && x.answer % 10)) assert.ok(!g(x, { v: String(x.answer).split('').join('×'), u: x.unit }).ok, x.id);
+});
+test('a unit list left at "– unit –" is asked for in Practice and costs the unit in a test (MARKER-NOUNIT-01)', () => {
+  const q = byId('u1s3n04'); assert.equal(g(q, { v: '6', u: '' }).answered, false); for (const r of [{ v: '6', u: 'cm³' }, { v: '6 cm3', u: '' }, { v: '6', u: 'mL' }]) assert.equal(g(q, r).frac, 1);
+  assert.equal(g('u1s1p22', { v: '22', u: '' }).frac, 1);   // a list that offers "no unit"
+  assert.deepEqual(G.scoreTest([{ ...q, pts: 2 }], { [q.id]: { v: '6', u: '' } }).per[q.id].pts, 1);
+});
+test('steps: a minus before the currency sign (MARKER-CURRENCY-01)', () => {
+  const w = ['−35 + 50 = 15', '15 − 28 = −13']; for (const v of ['−13', '−$13', '-$13', '$-13']) assert.equal(g('m7u01s1p07', { w, v }).frac, 1, v); assert.ok(!g('m7u01s1p07', { w, v: '$13' }).ok);
+});
+test('explanations: a denied key word, "I am not sure" and free numbers (MARKER-DENY-01, MARKER-LIST-01)', () => {
+  const T = { m5u04s1a01: [['1, 2, 4, 4, 4', '4 4 4 4 4', 'My numbers are 1, 2, 3, 4, 4 because 4 comes up twice.'], ['I choose these five numbers: 4, 4, 5, 5, 5.', '2, 2, 4, 4, 1', '1, 2, 4, 4']], m5u04s2a02: [['5, 8, 12, 20'], ['1, 2, 3, 4', '10, 10, 10, 10']], m6u03s1a01: [['3, 3, 4, 6, 9'], ['3, 3, 4, 5, 6']],
+    m3u09s2a02: [['410 and 299'], ['222 − 111 = 111']], m3u09s3a03: [['250 + 750, 450 + 550, 910 + 90'], ['250 + 750', '100 + 900, 200 + 800, 300 + 700']], m3u10s1a02: [['3 × 8 and 4 × 6', '2x12, 24 x 1'], ['3 × 8']], m6u02s2a01: [['3² + 4² = 5²', '36 and 64'], ['9 + 9 = 18']],
+    p5u02s4n01: [["It gets higher because there are more vibrations and the ruler doesn't bend as much"], ["I don't think the pitch gets higher because the ruler won't vibrate faster."]],
+    v2_s8u01_1_1_01: [['The iodine test only shows starch, it does not show sugar, but apple and honey have sugar in them.'], ['Iodine only tests for starch. The apple and honey contain no sugar either.']],
+    s9u08s2r04: [["Some particles do not have enough energy and some don't hit in the right direction."], ['Particles must collide the right way round but do not need enough energy to react.']],
+    m5u02s1p04: [['It has 3 equal sides so at least two are the same.', 'isosceles needs 2 sides the same length'], ['There are more than two types of things here, but I am not sure how to explain them.']], m5u11s2a03: [['75 children go in cars of 8. How many cars do they need?'], ['I did not understand this question and I need help.']] };
+  for (const [id, [yes, no]] of Object.entries(T)) { yes.forEach(a => assert.equal(g(id, a).frac, 1, id + ' ' + a)); no.forEach(a => assert.ok(g(id, a).frac < 1, id + ' ' + a)); }
+  for (const q of all.filter(q => q.type === 'explain')) { assert.equal(g(q, q.model).frac, 1, q.id); for (const t of ['I do not know the answer to this question yet.', 'I am not sure because I do not know the answer.']) assert.equal(g(q, t).frac, 0, q.id + ' ' + t); }
+});

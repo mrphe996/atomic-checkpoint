@@ -45,7 +45,7 @@
 
   // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
   function run(host, items, o) {
-    let qi = 0, tries = 0, hinted = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
+    let qi = 0, tries = 0, hinted = false, clued = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
     if (window.Sfx) Sfx.warm(['dung', 'sai', 'sua-dung', 'xong-practice']);
     const H = s => { hush(); dropHand(); host.innerHTML = s; letters(host); tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
       // the read-aloud button(s) sit in the top row beside hint and music; ‹ question numbers › go along the bottom
@@ -78,7 +78,7 @@
     const gb = host.querySelector('.tp-gbtn'); if (gb) gb.onclick = () => { stop(); tools.remove(); nav.remove(); o.toGram(); };
 
     function show(first) {
-      const q = Q(), t = q.tap || {}; tries = 0; hinted = false; busy = false;
+      const q = Q(), t = q.tap || {}; tries = 0; hinted = clued = false; busy = false;
       const top = `<div class="bar"><div class="dots">${dots()}</div>${o.gram && o.gram.video ? btn('spk tv', 'Watch the grammar video', I.tv) : ''}${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
       if (t.part === 'speak') {
         H(`<div class="tp-q speak">${top}<div class="tp-say"><div class="tp-big">${pic(t.pic, 220)}</div><p class="tp-words${t.show.length > 22 ? ' long' : ''}">${t.show.split(/\s+/).map((w, i) => `<span data-w="${i}">${w}</span>`).join(' ')}</p>
@@ -224,6 +224,10 @@
       const q = Q(), t = q.tap || {}; if (busy || !q) return;
       if (t.part === 'speak') { const my = ++turn; await say(t.show); return my; }
       if (t.part === 'spell') { const g = nextTile(); if (!g) return; hinted = true; g.classList.add('hint'); pointAt(g); say(t.say); return; }
+      // Maths and Science: the first press helps without telling: the written clue, and one wrong answer of three or more is taken away; the star stays. Only the next press shows the answer (TAP-CLUE-01)
+      if (t.part === 'look' && silent() && !clued && (q.hint || q.options.length > 2)) { clued = true; const clue = q.hint || 'One wrong answer is gone. Look again, then choose.';
+        const all = [...host.querySelectorAll('.opt')], out = q.options.length > 2 && all.filter((b, i) => !q.options[i].ok && !b.classList.contains('no')).pop(); if (out) { out.disabled = true; out.style.opacity = '.25'; }
+        why(clue); if (window.QE && QE.speak) QE.speak(clue); return; }
       const k = q.options.findIndex(x => x.ok), g = host.querySelectorAll('.opt')[k]; if (!g) return;
       hinted = true; g.classList.add('hint'); pointAt(g);
       if (t.part === 'read') say(t.show); else if (t.part !== 'gram') prompt();
