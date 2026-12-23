@@ -51,6 +51,8 @@ try:
             ok('Two short talks' not in body and 'tent by the lake' not in body and pg.locator('.pcprint .lpic').count() == 0, f'N16 {page}: nothing of the Listening section on paper')
             if page == 'pcd': ok( pg.locator('.pcprint .pclines i').count() >= 6 and pg.locator('.pcprint .pcgap').count() == 3, 'N16b the printed paper: lines to write on and three gaps')
         ok(not pg.locator('.pcprint .pcsay').count() or pg.evaluate("() => { const s = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules] } catch (e) { return [] } }); return s.some(r => r.media && /print/.test(r.media.mediaText) && /noprint/.test(r.cssText)); }"), 'N16c the button to listen is not printed')
+        pg.evaluate("(async()=>{ await Core.switchStage(26); location.hash='cert'; })()"); pg.wait_for_selector('#certEoy', timeout=15000); line = pg.inner_text('#certEoy')
+        ok('best paper is 70%' in line and 'set' not in line, 'N16d the certificate counts whole papers, not sets: ' + line)
         ok(not errs, f'N17 no page errors {errs[:2]}'); b.close()
 finally:
     for f in [f'web/content/demo/papers/{PID}.json', f'content/private/papers/out/{PID}.sql']:

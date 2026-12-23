@@ -2119,12 +2119,13 @@
   // an old end-of-year exam that was passed still counts when there is no Check Progress result. Not a requirement: the certificate needs every Unit Test.
   function certStats(E) {
     const rs = Core.rankScore(st); const best = (Core.S.finalAttempts || []).filter(a => a.status === 'final' && a.passed).reduce((a, x) => Math.max(a, x.pct), 0);
-    const pc = E && (E.set ? [E.set.pct, `${E.set.tier} set`] : E.paper ? [E.paper.pct, `${E.paper.tier} paper`] : null);
+    const pc = E && (Core.IS_ESL ? E.paper && [E.paper.pct, 'Progress Check'] : E.set ? [E.set.pct, `${E.set.tier} set`] : E.paper ? [E.paper.pct, `${E.paper.tier} paper`] : null);   // English: every paper is a whole test, so there are no sets
     return { units: `${Math.min(Core.unitCount(), Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length)} / ${Core.unitCount()}`, avg: rs ? rs.score.toFixed(0) + '%' : '—',
       final: pc ? Math.round(pc[0]) + '%' : best ? best.toFixed(0) + '%' : '—', finalLbl: pc ? pc[1] : null, hours: (Core.totalSeconds() / 3600).toFixed(1), level: String(Core.levelInfo().level) };
   }
   // the End of Year line in words: paper score and complete set kept apart
-  const eoyText = E => E.set ? `End of Year (Check Progress): best complete set ${E.set.pct}% (${E.set.tier}). ${E.complete} complete set${E.complete > 1 ? 's' : ''} and ${E.sat} paper${E.sat > 1 ? 's' : ''} sat; best single paper ${E.paper.pct}% (${E.paper.tier}).`
+  const eoyText = E => Core.IS_ESL ? (E.paper ? `End of Year (Progress Check): your best paper is ${E.paper.pct}%. You have sat ${E.sat} paper${E.sat > 1 ? 's' : ''}.` : 'End of Year: sit a Progress Check paper when you are ready. Your best one is shown on your certificate.')
+    : E.set ? `End of Year (Check Progress): best complete set ${E.set.pct}% (${E.set.tier}). ${E.complete} complete set${E.complete > 1 ? 's' : ''} and ${E.sat} paper${E.sat > 1 ? 's' : ''} sat; best single paper ${E.paper.pct}% (${E.paper.tier}).`
     : E.paper ? `End of Year (Check Progress): best single paper ${E.paper.pct}% (${E.paper.tier}). Sit Paper 1 and Paper 2 of one set for a complete-set result.` : 'End of Year: sit Check Progress papers when you are ready. They are shown on your certificate; you do not need all 20 papers.';
   async function viewCert() {
     const m = $main(); m.append(bar(`Cambridge ${Core.stageName(Core.STAGE)} certificate`));
