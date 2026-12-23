@@ -723,3 +723,8 @@ Technical:
 - Screen, Maths and Science: a wrong answer checked twice no longer uses up the second try; a small spelling slip shows the right spelling; no empty "Source:"; after a Unit Test a button to the mistakes and one to the lessons still open.
   All courses: a book page that does not load can be tried again, the hand-in window counts flagged questions.
 - Test: `tests/learner-leftovers.test.mjs`. Unit Tests, Check Progress papers, videos and ESL content are not changed; the marker is not changed, so `api` needs no new deploy.
+
+## 12. ESL Stages 3-9 to the approved model (Claude, 23 Dec 2026)
+- All in staging; what was done and what is open: `progress/esl.md`. Files: `web/content/stage23-29*`, `web/media/practice/s23-s29`, `tools/esl_apply.mjs`, `content/authoring/esl_pics.json`. No Maths or Science lesson was changed.
+- Shared code: `shared/grade-core.js` leaves out the name of the person one speaks to in an ESL short answer (MARKER-NAME-01); a worksheet prints a long text once (`web/app.js` printQ, `web/docs.js`). Staging `api` v136 is pinned to 8d1273ee: same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin abb9bc25.
+- Corrected for the Science lane: the number of questions of 24 units in `web/content/stage3-6.json` (two more per lesson since d6d89451; `tests/primary-content.test.mjs` failed) and `web/content/stats.json` (`python3 tools/build_stats.py` after content changes).
