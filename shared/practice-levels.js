@@ -9,7 +9,7 @@
   const LEVELS = ['E', 'M', 'H', 'C'], POOLS = ['req', 'prac', 'adv', 'more', 'ext'];
   const NAME = { E: 'Easy', M: 'Medium', H: 'Hard', C: 'Challenge' };
   const OPEN = new Set(['explain', 'steps', 'para', 'evaluate']), CLOSED = new Set(['mcq', 'num', 'expr', 'short', 'match', 'order', 'multi', 'tf']);
-  const STAGES = new Set([7, 8, 9, 17, 18, 19]);   // Science and Maths Stages 7–9 use the four levels; other courses keep their rooms
+  const STAGES = new Set();   // HOLD-MS: on staging Science and Maths Stages 7–9 ([7, 8, 9, 17, 18, 19]) use the four levels; here not yet
   const text = q => String(q.prompt || q.q || '').replace(/\s+/g, ' ').trim();
   function levelOf(q, pool) {
     if (LEVELS.includes(q.lvl)) return q.lvl;
