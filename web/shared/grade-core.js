@@ -200,7 +200,8 @@
     return d[m][n]; }
   /* ESL grammar answers (q.strict): contractions count as their full form, but no spelling slip is forgiven (hasn't find ≠ hasn't found). */
   const CONTR = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/\bshan't\b/g, 'shall not'], [/n't\b/g, ' not'], [/'ve\b/g, ' have'], [/'re\b/g, ' are'], [/'m\b/g, ' am'], [/'ll\b/g, ' will'], [/'d\b/g, ' would']];
-  const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s)).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
+  const HADP = "better|been|gone|done|seen|taken|given|eaten|written|had|made|got|found|lost|left|forgotten|broken|known|met|begun|bought|brought|caught|chosen|drawn|driven|fallen|felt|flown|grown|heard|kept|learnt|paid|said|sent|slept|sold|spent|spoken|stolen|swum|taught|thought|told|understood|won|worn|(?!need|feed|speed|bleed|breed|succeed|proceed|exceed)\\w{2,}ed";   // "I'd finished" is "I had finished", "I'd finish" is "I would finish"
+  const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s).replace(new RegExp(`(\\w)'d (?=(?:(?:never|already|just|always|ever|only) )?(?:${HADP})\\b)`, 'g'), '$1 had ')).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
   // "n.?t" in a pattern means the end of don't, isnt, can't ...; on its own it also met magnet, plant and want ("the plant grows" read as "n't grow")
   const NT = "(?:(?<=\\b(?:do|doe|does|doese|dos|dose|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need))n.?t|n['’]t)";
   const toRe = (src, flags) => new RegExp(src.replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
@@ -237,8 +238,13 @@
   const gapsTyped = (q, r) => { const a = Array.isArray(r) ? r : []; return !String(a[0] || '').trim() && /^[^{]*\{1\}/.test(q.text || '') ? a.slice(1) : a; };
   /* gaps that may be filled in any order: a sum in an equation, "→ {1} + {2}" with nothing else in either term (glucose + oxygen = oxygen + glucose), MARKER-CLOZE-ORDER-01;
      not "carbon {0} + {1}", where the gap is only part of a term. Two gaps that list each other's answers do not take the same word twice. */
+  const art = s => (String(s).trim().toLowerCase().match(/^(an?|the)\s+\S/) || [])[1], sameArt = (q, v, L) => eng(q) && q.strict && q.obj === 'USE' ? L.filter(b => /^\//.test(b) || art(b) === art(v)) : L;   // Use of English: "a plenty of" and "lot of" are mistakes, though elsewhere the article is not part of an answer
+  /* English papers, not strict: a slip is counted word by word. "On Tuesday" is two letters away from "on Thursday" and "red boat" one from "red coat", but they are other answers;
+     small words may differ ("in the zoo", "at the zoo") and two words may stand as one ("icecream"). */
+  const slipWords = (q, v, L) => !eng(q) || q.strict || typedOk(v, L, true) || (L || []).some(a => { if (/^\//.test(a)) return true; const [T, W] = [v, a].map(x => normText(x).split(' ').filter(w => !/^(?:an?|the)$/.test(w)));
+    return T.length !== W.length ? T.join('') === W.join('') : W.every((w, i) => w === T[i] || (w.length < 4 && T[i].length < 4) || (w.length > 4 && !other(q, T[i]) && lev(T[i], w) <= (w.length > 8 ? 2 : 1))); });
   function clozeHits(q, a) {
-    const ops = ms(q), ok = (v, i) => typedOk(v, q.blanks[i], q.strict, ops) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
+    const ops = ms(q), ok = (v, i) => typedOk(v, sameArt(q, v, q.blanks[i]), q.strict, ops) && slipWords(q, v, q.blanks[i]) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
     for (const m of String(q.text || '').matchAll(/(?:^|[→=+(:.)])\s*(?:an? )?\{(\d+)\}((?:\s*\+\s*\{\d+\})+)(?=\s*(?:$|[.,;()→=+]))/g)) {
       const g = [+m[1], ...[...m[2].matchAll(/\{(\d+)\}/g)].map(x => +x[1])], best = { n: -1 };
       const go = (k, left, h) => { if (k === g.length) { const n = h.filter(Boolean).length; if (n > best.n) Object.assign(best, { n, h: h.slice() }); return; } left.forEach((j, x) => go(k + 1, left.filter((_, y) => y !== x), h.concat(ok(a[g[k]], j)))); };
@@ -343,11 +349,12 @@
         // too short: practice asks for more before marking (answered = false); a test still credits what is there
         if (st.words < wMin || st.sentences < sMin) { out.short = true; out.answered = false;
           out.fb.push(`Your answer needs at least ${sMin} sentence${sMin > 1 ? 's' : ''}${wMin ? ` and ${wMin} words` : ''}. You have ${st.sentences} and ${st.words}.`); }
-        const txts = [txt, longForms(txt), ...(eng(q) ? [mend(q, txt)] : [])], hits = q.rubric.map(p => (p.kw || []).some(k => k === '@neat' ? neat(txt) : k === '@clean' ? st.words > 5 && slips(txt) < 2 : /^@words \d+$/.test(k) ? st.words >= Number(k.slice(7)) : kwHit(q, k, txts)));
+        const lang = !eng(q) || st.words >= wMin * 0.6;   // the language of a text far shorter than the task asks for earns nothing
+        const txts = [txt, longForms(txt), ...(eng(q) ? [mend(q, txt), txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '')] : [])], hits = q.rubric.map(p => (p.kw || []).some(k => k === '@neat' ? lang && neat(txt) : k === '@clean' ? lang && st.words > 5 && slips(txt) < 2 : /^@words \d+$/.test(k) ? st.words >= Number(k.slice(7)) : kwHit(q, k, txts)));
         const ai = r && typeof r === 'object' && Array.isArray(r.ai) && r.ai.length === q.rubric.length ? r.ai.map(Boolean) : null;
         // q.topic: words of the task itself; keywords alone gave full marks to a paragraph about something else (at least q.topicMin of them, else 1)
         // a text with one topic word that earns every one of four or more points is on the task (a good answer without the noun we expected got 0)
-        const on = (q.topic || []).filter(k => kwHit(q, k, txts)).length, all = q.rubric.length > 3 && hits.every(Boolean);
+        const on = (q.topic || []).filter(k => kwHit(q, eng(q) ? `\\b(?:${k})\\b` : k, txts)).length, all = q.rubric.length > 3 && hits.every(Boolean);
         const off = !ai && (q.topic || []).length > 0 && on < (q.topicMin || 1) && !(on && all); if (off) out.off = true;
         const use = off ? hits.map(() => false) : ai || hits; const n = use.filter(Boolean).length; const need = q.need || q.rubric.length;
         out.hits = use; out.via = ai ? 'ai' : 'keywords'; out.frac = Math.min(1, n / need); out.ok = n >= need;
@@ -386,7 +393,9 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, q.strict) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false; out.frac = out.ok ? 1 : 0;
+        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
+        if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = txt.split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right
+        out.frac = out.ok ? 1 : 0;
         if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }
       case 'expr': {
@@ -450,18 +459,26 @@
     }
     return out;
   }
-  /* '@neat', a point of a writing task in a Progress Check paper: sentences start with a capital letter and end with . ! or ?, "I" is a capital letter and
+  /* '@neat', a point of a writing task in a Progress Check paper: sentences start with a capital letter and end with . ! or ?, "I", days and months have a capital letter and
      short forms have their apostrophe. One slip is let through; a short line (greeting, name, title) needs no full stop, words after "…!" do not need a capital. */
   function neat(txt) {
-    const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); let n = 0, bad = (t.match(/\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g) || []).length;
+    const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); let n = 0, bad = (t.match(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english)s?\b|\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g) || []).length;
     t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(l => { const S = l.replace(/([.!?]+["')]*)\s+/g, '$1\u0001').split('\u0001').filter(Boolean);
       S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++; if (!/[.!?]["')]*$/.test(x) && !(S.length === 1 && x.split(/\s+/).length < 7)) bad++; }); });
     return n > 1 && bad < 2;
   }
   /* '@clean': the common grammar mistakes of learners that a pattern can see ("we was", "he go", "didn't went", "more better", "a old man"); one is let through */
-  const CL = "(?:^|[.!?,;:\\n]\\s*|\\b(?:and|but|because|so|then|that|when|if|where)\\s+)", PAST = 'went|saw|came|took|got|found|gave|ate|made|knew|bought|was|were|had|did|ran|told|said|fell|broke|wrote|drank|swam|slept|felt|left|thought|began';
-  const SLIP = [`\\b(?:we|you|they) was\\b`, `${CL}(?:he|she|it|(?:my|the|his|her|our) (?:mum|dad|brother|sister|friend|man|woman|boy|girl|dog|cat|teacher|grandma|grandpa)) (?:have|go|like|want|need|live|play|say|think|make|take|come|get|eat|see|know|look|work)\\b`,
-    `${CL}(?:i|we|you|they) (?:has|goes|likes|wants|does|is|says|thinks)\\b`, `\\bdid(?:n'?t| not) (?:${PAST}|(?!succeed|proceed|exceed)\\w{3,}ed)\\b`, `\\b(?:can|could|must|should)(?:n'?t| not)? to\\b`,
+  const JOIN = "but|because|so|then|that|when|if|where", CL = `(?:^|[.!?,;:\\n]\\s*|\\b(?:and|${JOIN})\\s+)`, CL1 = `(?:^|[.!?,;:\\n]\\s*|\\b(?:${JOIN})\\s+)`;   // CL1 without "and": "my mum and my dad like …" is right
+  const PAST = 'went|saw|came|took|got|found|gave|ate|made|knew|bought|was|were|had|did|ran|told|said|fell|broke|wrote|drank|swam|slept|felt|left|thought|began', NUM = 'two|three|four|five|six|seven|eight|nine|ten';
+  const ONE = 'mum|dad|mother|father|brother|sister|friend|man|woman|boy|girl|dog|cat|teacher|grandma|grandpa|grandmother|grandfather|aunt|uncle|cousin|coach|driver|guide|neighbour', MANY = 'teachers|friends|parents|children|people|boys|girls|animals|dogs|cats|students|pupils|kids|men|women|books|games|shoes|trees|flowers|houses|cars|birds|brothers|sisters';
+  const BASE = 'have|go|like|love|want|need|live|play|say|think|make|take|come|get|eat|see|know|look|work|help|walk|run|ask|use|buy|give|find|feel|start|open|teach|speak|talk|call|sleep|write|sit|stand|drink|cook|clean|sing|dance|learn|study|carry|bring|leave|keep|show|tell|stay|wear|drive|win|lose|finish|enjoy|hate|become|believe|laugh|smile|cry|swim|jump|fly|visit|travel|watch|wait|try|hope|remember|forget|arrive|begin|break|fall';
+  const SLIP = [`\\b(?:we|you|they) was\\b`, `${CL}(?:he|she|it|everybody|everyone|nobody|no one) (?:${BASE})\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:${BASE})\\b`, `(?:\\w+ ){3}(?!(?:${ONE}|${MANY}|i|me)\\b)\\w+ and (?:my|the|his|her|our) (?:${ONE}) (?:${BASE})\\b`, `${CL}(?:(?:the|my|our|their|his|her|many|some|most|all|other|these|those|${NUM}) (?:\\w+ )?)?(?:${MANY}) (?:is|was|has)\\b`,
+    `(?:^|[.!?,;:\\n]\\s*|\\b(?!of\\b)\\w+ )(?:i|we|you|they) has\\b`, `${CL1}(?:he|she|it) are\\b`, `${CL}(?:(?:the|my|our|their|his|her|many|some|most|all|other|these|those|${NUM}) (?:\\w+ )?)?(?:${MANY}) (?:goes|likes|loves|wants|needs|lives|plays|says|thinks|makes|takes|comes|gets|eats|sees|knows|looks|works|helps|walks|runs)\\b`,
+    `\\b(?:every|each) (?!day|time|week|year|month|morning|evening|night|summer|weekend|other|one\\b)\\w+ (?:${BASE})\\b`, `(?:^|[.!?,;:\\n]\\s*|\\b(?!(?:year|class|grade|stage|unit|room|number|team)\\b)\\w+ )(?:${NUM}|many|several|twenty|thirty|forty|fifty|a hundred|\\d\\d?) (?:student|teacher|friend|book|animal|boy|girl|car|dog|cat|tree|flower|house|game|photo|thing|place|pupil|question|idea|bird|apple|(?:day|week|month|year|hour|minute) ago)\\b(?!-)`, `${CL}(?:i|we|you|they) (?:goes|likes|wants|does|is|says|thinks|needs|loves)\\b`, `\\b(?:he|she|it) (?:don'?t|do not|haven'?t|have not)\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:don'?t|do not|haven'?t|have not)\\b`,
+    `${CL}(?:the|my|our|their|his|her|these|those|many|some|all|${NUM}) (?:\\w+ )?(?!(?:${MANY}|\\w*(?:ss|us|is|as|ics|news|lens|maths|series|species|always|sometimes|perhaps|besides|states|netherlands))\\b)\\w{3,}s (?:is|was|has)\\b`, `\\bdoes(?:n'?t| not) (?:has|goes|likes|loves|wants|needs|knows|plays|says|makes|takes|comes|gets|eats|sees|looks|works|lives)\\b`, `\\bthere (?:is|was) (?:many|several|${NUM})\\b`,
+    `\\bi very (?:like|love|want|enjoy|happy|sad|tired)\\b`, `${CL}(?:i|we|he|she|they) (?:happy|sad|hungry|afraid|angry|nervous|proud|tired)\\b`, `\\b(?:lets?|makes?|made) (?:me|us|him|her) to\\b`,
+    `\\b(?:yesterday|last (?:night|week|month|year|summer|winter|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)),? (?:i|we|he|she|they|it|my \\w+|our \\w+) (?:go|am|is|are|play|eat|see|buy|make|take|come|get|visit|watch|meet|find|give|help|swim|cook)\\b`,
+    `\\bdid(?:n'?t| not) (?:${PAST}|(?!succeed|proceed|exceed)\\w{3,}ed)\\b`, `\\b(?:can|could|must|should)(?:n'?t| not)? to\\b`,
     `\\b(?:to|can|could|must|should|will|would|might|can'?t|couldn'?t|won'?t) (?:${PAST})\\b`, `\\b(?:am|is|are|was|were) (?:go|play|eat|watch|make|have|see|take|come|buy|give|find|swim)\\b`, `\\bmany (?:money|water|food|information|homework|furniture|advice|bread|rice|milk|fun)\\b`,
     `\\bmuch (?:people|children|friends|things|books|games|animals|toys|places|photos)\\b`, `\\b(?:peoples|childs|childrens|mans|womans|foots|tooths|mouses|sheeps|informations|homeworks|furnitures|advices|luggages)\\b`,
     `\\bmore (?:better|worse|bigger|smaller|easier|faster|taller|nicer|happier|cheaper|older|younger|longer|colder|hotter)\\b`, `\\bmost (?:best|worst|biggest|smallest|easiest|fastest|tallest|nicest|happiest|cheapest|oldest|youngest|longest|coldest|hottest|funniest)\\b`,

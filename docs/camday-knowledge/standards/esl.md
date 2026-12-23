@@ -25,6 +25,12 @@ Model unit: Stage 6 Unit 1 (web/content/stage26-unit01.json). Copy its method, n
 - The form of the school's papers: vocabulary (first letter and the number of letters, a word from the context), grammar (verb in brackets, one word is wrong, say it in another way, words in order), listening, reading with evidence, writing.
 - Paper B has its own recordings from Stage 6 on.
 
+## Progress Check (owner, 23 Dec 2026: five papers a stage, every skill in each)
+- One paper = four sections with equal marks: Listening, Reading, Use of English, Writing. Stages 3–4: 45 minutes, 40 marks; 5–6: 60 minutes, 48 marks; 7–9: 75 minutes, 60 marks. Papers 1–3 normal, 4–5 hard; ids `esl6-a-p1` … `esl6-e-p1`.
+- Listening is done on the platform only: a recording plays at most twice; after the paper is handed in the learner can hear it again and read its words. The printed paper leaves the section out and says so.
+- Every answer is written (a word, a short answer, a name, the letter of a labelled picture, text or sentence). Speaking is not part of the paper (neither is it in the Cambridge papers), the computer cannot mark a voice fairly.
+- How to write one: `pc-fast/english-BRIEF.md` (frame, form of the file, ready-made points for writing tasks in `tools/pc_points.mjs`); second reader: `pc-fast/english-QA.md`; checks: `node tools/pc_english.mjs`; recordings: `tools/pc_rec.py`.
+
 ## Marking of paragraphs
 Each task has points (what the task asks for, one mark each, in words a learner understands), topic words (without them the answer scores 0), a model, two other right answers and a near miss. The real marker runs all of them before a question is accepted.
 

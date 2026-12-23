@@ -10,8 +10,16 @@ function vocab() {
   return (V = [...n].filter(x => x[1] > 2).map(x => x[0]));
 }
 const stem = w => w.replace(/(?:ies|es|s|ed|d)$/, '');
+// a word and what is left of it without one or two letters: two words that are a slip apart share one of these (so 20,000 words need not be compared one by one)
+const less = (w, n) => { let L = [w]; const all = new Set(L); while (n--) { L = [...new Set(L.flatMap(x => [...x].map((_, i) => x.slice(0, i) + x.slice(i + 1))))]; L.forEach(x => all.add(x)); } return all; };
+let IX = null; const NEAR = new Map();
+function nearTo(k) {
+  if (NEAR.has(k)) return NEAR.get(k);
+  if (!IX) { IX = new Map(); vocab().forEach(w => less(w, w.length > 6 ? 2 : 1).forEach(x => { if (!IX.has(x)) IX.set(x, []); IX.get(x).push(w); })); }
+  const max = k.length > 8 ? 2 : 1, L = [...new Set([...less(k, max)].flatMap(x => IX.get(x) || []))].filter(w => stem(k) !== stem(w) && Math.abs(k.length - w.length) < 3 && G.lev(w, k) <= max); NEAR.set(k, L); return L;
+}
 export function addNear(P) {
   if (!/^esl\d/.test(P.id)) return P;
-  P.items.forEach(q => { const K = G.keyWords(q), near = q.strict ? [] : vocab().filter(w => !K.includes(w) && K.some(k => stem(k) !== stem(w) && Math.abs(k.length - w.length) < 3 && G.lev(w, k) <= (k.length > 8 ? 2 : 1))); if (near.length) q.near = near; });
+  P.items.forEach(q => { const K = G.keyWords(q), near = q.strict ? [] : [...new Set(K.flatMap(nearTo))].filter(w => !K.includes(w)); if (near.length) q.near = near; });
   return P;
 }

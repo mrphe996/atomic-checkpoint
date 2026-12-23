@@ -1,13 +1,14 @@
 """Recordings of English Progress Check papers (VoiceZuno, ElevenLabs voices): every voice reads all its lines in one text_to_speech call, this script joins them.
   python3 tools/pc_rec.py plan <paper.txt> …    -> one block per voice: title, voice id, speed, lines (send each as one text_to_speech call, split "paragraph",
-                                                   options {"language":"en","speed":…}, _save_result_to_file true). Lines are remembered: after a change of the script, plan gives the changed lines only.
+                                                   options {"language":"en","speed":…}, _save_result_to_file true); a block of 2,000 characters or more is written to a file and
+                                                   named by one line "sha256:…:path" that is the text of the call (plan many papers at once: up to 20,000 characters a voice). Lines are remembered: after a change of the script, plan gives the changed lines only.
   python3 tools/pc_rec.py build <paper.txt> …   -> joins the clips, compares them with the script by speech recognition, sets speed and loudness,
                                                    writes web/media/papers/<id>/<n>.mp3 (it skips the files that are there)
 Who speaks: the paper field `cast: Kate girl, Leo boy2, Mr Reed man2, Narrator guide` (girl, boy, woman, man, grandma, grandpa, guide; "2" = the second voice of the type).
-Voices: content/private/align/esl/voices.json. Clips and the memory of titles: /tmp/esl. Speech recognition: the sherpa-onnx model of the English course in /tmp/esl."""
-import difflib, glob, json, os, re, subprocess, sys
+Voices: content/private/align/esl/voices.json. Clips, the memory of titles and the speech recognition model (github k2-fsa/sherpa-onnx, asr-models, sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2): ~/esl-work, not /tmp (it was emptied once, 23 Dec 2026)."""
+import difflib, glob, hashlib, json, os, re, subprocess, sys
 import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = '/tmp/esl/'; MAP = TMP + 'pcmap.json'; CL = TMP + 'clips/'; SR = 44100
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.expanduser('~/esl-work/'); MAP = TMP + 'pcmap.json'; CL = TMP + 'clips/'; SR = 44100
 V = json.load(open(ROOT + '/content/private/align/esl/voices.json')); M = json.load(open(MAP)) if os.path.exists(MAP) else {}; os.makedirs(CL, exist_ok=True)
 SPEED = {'Alice': 0.88, 'Emmaline': 0.71, 'Lucy': 0.7, 'Peter': 0.73, 'Adam Greene': 0.76, 'Juliet': 0.73, 'Adela': 0.75, 'James': 0.8, 'Andrew': 0.72, 'Harriet': 0.75, 'Grandfather Joe': 0.75}   # so that every voice reads about 145 words a minute (measured 23 Dec 2026)
 
@@ -38,7 +39,9 @@ def plan(files):
                 if (pid, rec, i, text) not in done: by.setdefault(cast[who], []).append((pid, rec, i, text))
     for (vid, name), L in by.items():
         k = 1 + max([int(t.split('-')[1]) for t in M] or [0]); t = f'pcr-{k}'; M[t] = [list(x) for x in L]
-        print(f'### {t} | {name} {vid} | speed {SPEED.get(name, 0.82)} | {len(L)} lines, {sum(len(x[3]) for x in L)} characters\n' + '\n\n'.join(x[3] for x in L) + '\n')
+        text = '\n\n'.join(x[3] for x in L); head = f'### {t} | {name} {vid} | speed {SPEED.get(name, 0.82)} | {len(L)} lines, {len(text)} characters'; assert len(text) < 20000, f'{name}: more than 20,000 characters, plan fewer papers'
+        if len(text) < 2000: print(head + '\n' + text + '\n'); continue
+        f = f'{ROOT}/content/private/pc2/esl/voice/{t}.txt'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(text); print(f'{head}\nsha256:{hashlib.sha256(text.encode()).hexdigest()}:{f}\n')   # a long text goes into the call as this one line
     json.dump(M, open(MAP, 'w'))
 
 

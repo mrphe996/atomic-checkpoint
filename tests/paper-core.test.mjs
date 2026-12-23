@@ -331,4 +331,31 @@ t('MARKER-ENG-01: English papers read small spelling slips and an answer in a se
   assert.ok(ok(voice, 'doing the voises') && !ok(voice, 'taking photos') && ok({ accept: ['/\\bsurpris\\w*/'], model: 'surprised', near: ['surprise'] }, 'surprise')); assert.ok(G.grade(gap, ['', 'brigde'], true).ok && !G.grade(gap, ['', 'fridge'], true).ok, 'another real word is no spelling slip');
   assert.ok(!ok(leg, 'Her leg was brocken.', 'sci8-a-p1-q5b') && !ok(time, 'It showed 3.50.', 'mat8-a-p1-q5b'), 'Maths and Science papers keep their marking');
 });
+t('MARKER-ART-01 Use of English: an article too many or too few is a mistake, elsewhere it is not', () => {
+  const src = o => `paper: esl6-z-p1\nsubject: English as a Second Language\nset: Z\nstage: 6\nnumber: 1\nsection: C · Use of English\n=== 1\n--- a [1] cloze ${o}\nComplete.\ntext: We have {1} soup.\n${o === 'USE' ? 'strict: 1\n' : ''}gap: plenty of | a lot of\n`, got = (o, a) => PC.mark(PC.parse(src(o)), { 'esl6-z-p1-q1a': ['', a] }).score;
+  assert.deepEqual(['plenty of', 'a lot of', 'a plenty of', 'lot of'].map(a => got('USE', a)), [1, 1, 0, 0]); assert.equal(got('LIS', 'a plenty of'), 1);
+});
+t('MARKER-WORDS-01 English papers: a slip is counted word by word, another real word is another answer', () => {
+  const src = (type, a) => `paper: esl6-z-p1\nsubject: English as a Second Language\nset: Z\nstage: 6\nnumber: 1\nsection: A · Listening\n=== 1\n--- a [1] ${type} LIS\nWhen or where?\n${type === 'cloze' ? 'text: {1}\ngap: ' : 'accept: '}${a}\n`, got = (type, a, v) => PC.mark(PC.parse(src(type, a)), { 'esl6-z-p1-q1a': type === 'cloze' ? ['', v] : v }).score;
+  for (const type of ['short', 'cloze']) { for (const [a, v] of [['on Thursday', 'on thurday'], ['at the zoo', 'in the zoo'], ['ice cream', 'icecream'], ['small photo', 'a small phote'], ['Thursday', 'thursday']]) assert.equal(got(type, a, v), 1, `${type}: ${v} for ${a}`);
+    for (const [a, v] of [['on Thursday', 'on Tuesday'], ['red coat', 'red boat'], ['the blue path', 'the blue bath'], ['next winter', 'next summer']]) assert.equal(got(type, a, v), 0, `${type}: ${v} for ${a}`); }
+});
+t('MARKER-CLEAN-02 @clean finds the usual mistakes of learners and leaves good English alone', () => {
+  const second = x => !G.grade({ type: 'para', id: 'esl6-z-p1-q1a', pts: 1, rubric: [{ pt: 'n', kw: ['@clean'] }] }, 'We was late for the big school party. ' + x, true).ok;   // one slip is let through and stands there already
+  for (const x of ['My best friend go to the park.', 'The teachers is very kind.', 'She love music.', 'Everybody dance in the street.', 'Yesterday we go to the zoo.', 'She don’t like it.', 'There was many people.', 'I very like it.', 'He made me to cry.', 'I happy because we won.', 'It doesn’t works.', 'Now we has a dog.', 'My friends was there.', 'People thinks it is fun.', 'It are two dogs.', 'Every student buy a ticket.', 'I have fifty student.', 'We came two year ago.', 'The cards is on the table.', 'My friend dont like it.']) assert.ok(second(x), x);
+  for (const x of ['My mum and my dad like tea.', 'One of my friends is ill.', 'The woman who looks after the animals is my aunt.', 'I saw the dog run away.', 'Since last year I have lived here.', 'Did she love it?', 'My sister and I go there.', 'It surprised me.', 'One of you has a map.', 'My family live near here.', 'The film made me laugh.', 'He had to go home.', 'Every day we go there.', 'Each other time is fine.', 'We came two years ago.', 'She and her friends know the way.', 'I like the ten best books.', 'The bus is late.', 'The news is good.', 'My class was happy.', 'His address is new.', 'The film always is fun.']) assert.ok(!second(x), x);
+});
+t('MARKER-HAD-01 "I\'d finished" is "I had finished", "I\'d finish" is "I would finish"', () => {
+  const ok = (a, v) => G.grade({ id: 'esl8-z-p1-q1a', type: 'cloze', strict: true, obj: 'USE', pts: 1, text: 'x {1}', blanks: [[a]] }, ['', v], true).ok;
+  assert.deepEqual([ok("if I'd finished", 'if I had finished'), ok("if I'd finished", 'if I would finished'), ok("I'd need", 'I would need'), ok("I'd need", 'I had need')], [true, false, true, false]);
+});
+t('MARKER-OR-01 English papers: a guess with "or" earns the mark only when both halves are right', () => {
+  const ok = v => G.grade({ id: 'esl7-z-p1-q1a', type: 'short', pts: 1, prompt: 'What did she get?', accept: ['/\\bsweets?\\b|\\bcandy\\b/'], model: 'sweets' }, v, true).ok;
+  assert.deepEqual(['sweets', 'some sweets', 'sweets or a pencil', 'a sweet or sweets'].map(ok), [true, true, false, true]);
+  assert.ok(G.grade({ id: 'esl7-z-p1-q1a', type: 'short', pts: 1, prompt: 'How did he feel?', accept: ["/\\bsad\\b|\\b(?:not|n't) happy\\b/"], model: 'sad' }, 'He wasn’t happy.', true).ok, 'a pattern with "not" reads the short form, too');
+});
+t('MARKER-SHORT-01 English papers: a text far shorter than the task asks for earns its content points, not the points for the language', () => {
+  const src = 'paper: esl7-z-p1\nsubject: English as a Second Language\nset: Z\nstage: 7\nnumber: 1\nsection: D · Writing\n=== 1\n--- a [3] para WRI\nWrite to Mai. Write 35 to 50 words.\ntopic: mai | come | party\nwords: 35\npoint: invites her = \\bcome\\b\npoint: neat = @neat\npoint: clean = @clean\nmodel: x\n', got = a => PC.mark(PC.parse(src), { 'esl7-z-p1-q1a': a }).score;
+  assert.equal(got('Hi Mai. Please come to my party on Friday. See you.'), 1); assert.equal(got('Hi Mai,\nPlease come to my party on Friday. We will eat cake and dance in the garden, and my cousin will play his guitar. I hope that you can come!\nLan'), 3);
+});
 console.log(`${n} passed`);

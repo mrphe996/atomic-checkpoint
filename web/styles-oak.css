@@ -3220,7 +3220,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pclead p{font-size:16px}
 .pctable{border:2px solid var(--l-222222,#222222);border-radius:6px;border-collapse:separate;border-spacing:0;overflow:hidden}
 .pctable th,.pctable td{border:0;border-right:1px solid var(--l-E4E4E4,#E4E4E4);border-bottom:1px solid var(--l-E4E4E4,#E4E4E4)}.pctable th{background:var(--b-FFE555,#FFE555)}
-.pctable tr:last-child td{border-bottom:0}.pctable th:last-child,.pctable td:last-child{border-right:0}
+.eng .pctable td+td{text-align:left}.pctable tr:last-child td{border-bottom:0}.pctable th:last-child,.pctable td:last-child{border-right:0}
 .pcfig img{border:1.5px solid var(--l-E4E4E4,#E4E4E4);border-radius:6px;padding:10px;background:var(--b-FFFFFF,#FFFFFF)}
 .pcpart{padding:12px 14px;margin-top:6px;border-radius:6px;transition:background .2s}
 .pcpart:focus-within{background:var(--b-FFFFFF,#FFFFFF);box-shadow:inset 0 0 0 1.5px var(--l-E3F5FA,#E3F5FA)}
