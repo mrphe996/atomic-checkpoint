@@ -144,8 +144,10 @@
     const W = keyWords(q);
     return String(txt).replace(/[a-z]{4,}/gi, w => { const t = w.toLowerCase(); return W.includes(t) || other(q, t) ? w : W.find(k => lev(t, k) <= (k.length > 8 ? 2 : 1) && !otherIdea(t, k)) || w; });
   }
+  // "his or her own ship", "two or three roofs": one answer, not two (MARKER-OR-02)
+  const one = t => String(t).replace(/\b(s?he|him|his|hers?) or (?:s?he|him|his|hers?)\b/gi, '$1').replace(/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine) or (?:\d+|two|three|four|five|six|seven|eight|nine|ten)\b/gi, 'a few');
   function within(q, txt) {
-    const t = ' ' + normText(txt) + ' '; if (!eng(q) || t.split(' ').length > 14 || /[,;&/]| (?:or|and|not) |n't /.test(t + txt)) return false;
+    txt = one(txt); const t = ' ' + normText(txt) + ' '; if (!eng(q) || t.split(' ').length > 14 || /[,;&/]| (?:or|and|not) |n't /.test(t + txt)) return false;
     return (q.accept || []).some(a => a[0] !== '/' && normText(a).length > 2 && t.includes(' ' + normText(a) + ' '));
   }
   /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
@@ -395,7 +397,7 @@
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
         out.ok = typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
-        if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = txt.split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right
+        if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && !/(?:\b(?:not?|nobody|nothing|never|without|cannot)\b|n['’]t\b).*\sor\s/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = one(txt).split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right ("nobody shouted or ran" is not)
         out.frac = out.ok ? 1 : 0;
         if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }

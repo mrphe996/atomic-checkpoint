@@ -352,6 +352,8 @@ t('MARKER-HAD-01 "I\'d finished" is "I had finished", "I\'d finish" is "I would 
 t('MARKER-OR-01 English papers: a guess with "or" earns the mark only when both halves are right', () => {
   const ok = v => G.grade({ id: 'esl7-z-p1-q1a', type: 'short', pts: 1, prompt: 'What did she get?', accept: ['/\\bsweets?\\b|\\bcandy\\b/'], model: 'sweets' }, v, true).ok;
   assert.deepEqual(['sweets', 'some sweets', 'sweets or a pencil', 'a sweet or sweets'].map(ok), [true, true, false, true]);
+  const has = (key, v) => G.grade({ id: 'esl8-z-p1-q1a', type: 'short', pts: 1, prompt: 'What?', accept: [key], model: 'x' }, v, true).ok;   // MARKER-OR-02: "his or her" and "two or three" are one answer
+  assert.deepEqual([has('/\\bown ship\\b/', 'Everybody imagines his or her own ship.'), has('own ship', 'his or her own ship'), has('/\\broofs\\b/', 'two or three roofs'), has('/\\b(?:three|3)\\b/', 'two or three'), has('/\\bnobody screamed\\b/', 'nobody screamed or called for help')], [true, true, true, false, true]);
   assert.ok(G.grade({ id: 'esl7-z-p1-q1a', type: 'short', pts: 1, prompt: 'How did he feel?', accept: ["/\\bsad\\b|\\b(?:not|n't) happy\\b/"], model: 'sad' }, 'He wasn’t happy.', true).ok, 'a pattern with "not" reads the short form, too');
 });
 t('MARKER-SHORT-01 English papers: a text far shorter than the task asks for earns its content points, not the points for the language', () => {
