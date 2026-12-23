@@ -26,6 +26,7 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539
 - Stage 3, all nine units, only what was missing (23 Dec): 1,077 new questions, 528 repaired, 36 new recordings, 216 Listen and say clips; 1,077 questions read blind, 26 repaired after it.
 - A new question no longer stands under the text or the recording of the question that it replaced (about 580 in Stages 3–9, ESL-OLDTEXT-01).
 - The lesson text stands above every question that speaks of it (Stages 3–9); a printed worksheet prints a long text once.
+- All Practice questions of Stages 3–9 (11,341) opened once in the browser on a phone screen (23 Dec, 18:30): no page error, nothing wider than the screen, no raw text.
 - Every new question was read blind by a second reader and marked by the real marker.
 - Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
