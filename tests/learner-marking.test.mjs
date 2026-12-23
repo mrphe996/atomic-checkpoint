@@ -54,3 +54,29 @@ test('the browser never writes the word null on a page (HINT-NULL-01)', () => { 
       if (/: ?null\b/.test(top) && !/\.\.\./.test(top)) bad.push(f + ':' + t.slice(0, m.index).split('\n').length); } }
   assert.deepEqual(bad, []);
 });
+
+test('a calculation in a number box is not read as a number, a decimal comma is (MARKER-TIMES-01, MARKER-COMMA-01)', () => {
+  const q = (answer, o = {}) => ({ type: 'num', prompt: 'Work it out.', answer, unit: '×', units: ['×'], tol: 0, ...o });
+  for (const [a, v] of [[34, '3×4'], [3, '3x4'], [34, '3 × 4']]) { const r = g(q(a), { v, u: '×' }); assert.equal(r.answered, false, v); assert.ok(!r.ok, v); }
+  for (const [a, v] of [[400, '400 ×'], [300, '3 × 10^2'], [0.625, '0,625'], [-0.5, '-0,5'], [1.331, '1,331'], [1331, '1,331'], [16000, '16,000'], [1.5, '1 1/2']]) assert.equal(num(q(a), v), 1, v);
+  assert.equal(num(q(1331), '1.331'), 0); assert.equal(num(q(34, { qn: 1 }), '3×4'), 1);   // Check Progress papers are not changed
+  for (const x of all.filter(x => x.type === 'num' && Number.isInteger(x.answer) && x.answer > 10 && x.answer < 100 && x.answer % 10)) assert.ok(!g(x, { v: String(x.answer).split('').join('×'), u: x.unit }).ok, x.id);
+});
+test('a unit list left at "– unit –" is asked for in Practice and costs the unit in a test (MARKER-NOUNIT-01)', () => {
+  const q = byId('u1s3n04'); assert.equal(g(q, { v: '6', u: '' }).answered, false); for (const r of [{ v: '6', u: 'cm³' }, { v: '6 cm3', u: '' }, { v: '6', u: 'mL' }]) assert.equal(g(q, r).frac, 1);
+  assert.equal(g('u1s1p22', { v: '22', u: '' }).frac, 1);   // a list that offers "no unit"
+  assert.deepEqual(G.scoreTest([{ ...q, pts: 2 }], { [q.id]: { v: '6', u: '' } }).per[q.id].pts, 1);
+});
+test('steps: a minus before the currency sign (MARKER-CURRENCY-01)', () => {
+  const w = ['−35 + 50 = 15', '15 − 28 = −13']; for (const v of ['−13', '−$13', '-$13', '$-13']) assert.equal(g('m7u01s1p07', { w, v }).frac, 1, v); assert.ok(!g('m7u01s1p07', { w, v: '$13' }).ok);
+});
+test('explanations: a denied key word, "I am not sure" and free numbers (MARKER-DENY-01, MARKER-LIST-01)', () => {
+  const T = { m5u04s1a01: [['1, 2, 4, 4, 4', '4 4 4 4 4', 'My numbers are 1, 2, 3, 4, 4 because 4 comes up twice.'], ['I choose these five numbers: 4, 4, 5, 5, 5.', '2, 2, 4, 4, 1', '1, 2, 4, 4']], m5u04s2a02: [['5, 8, 12, 20'], ['1, 2, 3, 4', '10, 10, 10, 10']], m6u03s1a01: [['3, 3, 4, 6, 9'], ['3, 3, 4, 5, 6']],
+    m3u09s2a02: [['410 and 299'], ['222 − 111 = 111']], m3u09s3a03: [['250 + 750, 450 + 550, 910 + 90'], ['250 + 750', '100 + 900, 200 + 800, 300 + 700']], m3u10s1a02: [['3 × 8 and 4 × 6', '2x12, 24 x 1'], ['3 × 8']], m6u02s2a01: [['3² + 4² = 5²', '36 and 64'], ['9 + 9 = 18']],
+    p5u02s4n01: [["It gets higher because there are more vibrations and the ruler doesn't bend as much"], ["I don't think the pitch gets higher because the ruler won't vibrate faster."]],
+    v2_s8u01_1_1_01: [['The iodine test only shows starch, it does not show sugar, but apple and honey have sugar in them.'], ['Iodine only tests for starch. The apple and honey contain no sugar either.']],
+    s9u08s2r04: [["Some particles do not have enough energy and some don't hit in the right direction."], ['Particles must collide the right way round but do not need enough energy to react.']],
+    m5u02s1p04: [['It has 3 equal sides so at least two are the same.', 'isosceles needs 2 sides the same length'], ['There are more than two types of things here, but I am not sure how to explain them.']], m5u11s2a03: [['75 children go in cars of 8. How many cars do they need?'], ['I did not understand this question and I need help.']] };
+  for (const [id, [yes, no]] of Object.entries(T)) { yes.forEach(a => assert.equal(g(id, a).frac, 1, id + ' ' + a)); no.forEach(a => assert.ok(g(id, a).frac < 1, id + ' ' + a)); }
+  for (const q of all.filter(q => q.type === 'explain')) { assert.equal(g(q, q.model).frac, 1, q.id); for (const t of ['I do not know the answer to this question yet.', 'I am not sure because I do not know the answer.']) assert.equal(g(q, t).frac, 0, q.id + ' ' + t); }
+});

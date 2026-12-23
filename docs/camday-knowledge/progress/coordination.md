@@ -141,13 +141,16 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 (Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
 
-#### Learner marking fixes, 23 Dec 2026 (branch `marker-fixes`, from staging f048b792; NOT merged)
+#### Learner marking fixes, 23 Dec 2026 (branch `marker-fixes`, merged into staging on 23 Dec)
 
-The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes. Staging is not touched; the merge waits for his yes.
-**Claimed on the branch until merged:** `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal` in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`.
+The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes, then agreed to finish the marker and merge it into staging (23 Dec, midday). Changed: `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal`
+in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`. English (ids `e7u…`) is marked exactly as before (150,552 answers compared).
 
 - Marker: units after a bare number, × ÷ ±, opposite words, either order in a sum, answer shown in the form asked for, synonyms with `?` (ids in
   experience/mistakes.jsonl, 23 Dec). Test: `tests/learner-marking.test.mjs` (all public Maths and Science questions).
+- Second part: 3×4 in a number box, decimal comma, unit list left empty, −$13, denied key words, lists of numbers (MARKER-TIMES/COMMA/NOUNIT/CURRENCY/DENY/LIST-01).
+  ChatGPT's test kit: 164 fixed attempts 61 → 5 misses, wide scan 2,220 → 139, no right answer newly refused. The 5 are kept on purpose (a right answer without
+  working keeps full marks; Science 7 11.3 keeps the video's numbers).
 - Questions with `qn` (Check Progress) keep the old behaviour, because `tests/pc-grade-snapshot.test.mjs` needs the private papers. They have the same faults
   (dependent = independent, 2^4 ÷ 3 = 2^4 × 3). To do on the machine with the papers: drop the `q.qn == null` guards, run the snapshot, review the differences.
 - Unit Tests are marked by the staging `api`, pinned to 59580f0f: after the merge it needs the new commit, then `/api/health` (every key must still score full).
