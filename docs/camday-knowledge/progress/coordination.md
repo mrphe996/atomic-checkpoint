@@ -733,4 +733,10 @@ Technical:
 ## 13. ESL Progress Check (Claude, 23 Dec 2026)
 - 45 papers `esl1-a-p1` … `esl9-e-p1` in staging `pc_papers` (326 rows in all; every body equals the local file). Recordings: `web/media/papers/esl*/`. What and how: `progress/esl.md`, `standards/esl.md`, `pc-fast/english-BRIEF.md`.
 - Shared code: `shared/grade-core.js` and `shared/paper-core.js` (English papers: slips word by word, articles, common grammar mistakes, capitals; field `say:`). Maths and Science papers mark as before (240 papers compared). Staging `api` v138 and `paper` v13 are pinned to 5f87b7ea (marker of 5f0316e2): same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin 71fd6676 (`api`) and 2f9f7abc (`paper`).
-- Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production has two until its next release.
+- Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production repaired on 24 Dec (34ce9d62).
+
+## 14. English on production (Claude, 24 Dec 2026, 01:40)
+- `main` = fe416698: the shared code of staging e27e3ba0, ESL content of Stages 3-9 and the 45 English papers. **Maths, Science, End of Unit Tests and the ESL Stage 1-2 lessons are not on production.**
+- The commit HOLD-MS on `main` keeps what Maths and Science learners have there now (old end-of-year exams, three practice sets, one question a page in Unit Tests). Do not merge staging into `main`, do not copy `web/app.js` alone: read `standards/release-to-production.md` first.
+- Production functions: `api` v16 and `paper` v3 import 5f87b7ea, as on staging. Its key pack holds the new keys of Stages 23-29 only: a change of a Maths or Science Unit Test on staging does not reach production.
+- Not done yet: the migrations `pc_level` and `pc_list_takers` on production (they wait for the owner's confirmation in Supabase). Until then the list there calls Papers 4 and 5 "Normal" and shows no number of learners.
