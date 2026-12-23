@@ -25750,6 +25750,10 @@
    "set": "art",
    "name": "lizard",
    "keywords": [
+    "gecko",
+    "geckos",
+    "house gecko",
+    "house geckos",
     "lizards"
    ],
    "size": [
@@ -29247,6 +29251,162 @@
    ],
    "animated": true,
    "use": "Art.svg('rainbow', size)"
+  },
+  {
+   "id": "art/filtercup",
+   "kind": "asset",
+   "set": "art",
+   "name": "filtercup",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('filtercup', size)"
+  },
+  {
+   "id": "art/filtermix",
+   "kind": "asset",
+   "set": "art",
+   "name": "filtermix",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('filtermix', size)"
+  },
+  {
+   "id": "art/filterstay",
+   "kind": "asset",
+   "set": "art",
+   "name": "filterstay",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('filterstay', size)"
+  },
+  {
+   "id": "art/grainbig",
+   "kind": "asset",
+   "set": "art",
+   "name": "grainbig",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grainbig', size)"
+  },
+  {
+   "id": "art/grainsmall",
+   "kind": "asset",
+   "set": "art",
+   "name": "grainsmall",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grainsmall', size)"
+  },
+  {
+   "id": "art/grainheavy",
+   "kind": "asset",
+   "set": "art",
+   "name": "grainheavy",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('grainheavy', size)"
+  },
+  {
+   "id": "art/postaway",
+   "kind": "asset",
+   "set": "art",
+   "name": "postaway",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('postaway', size)"
+  },
+  {
+   "id": "art/posttoward",
+   "kind": "asset",
+   "set": "art",
+   "name": "posttoward",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('posttoward', size)"
+  },
+  {
+   "id": "art/postshort",
+   "kind": "asset",
+   "set": "art",
+   "name": "postshort",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('postshort', size)"
+  },
+  {
+   "id": "art/sunhigher",
+   "kind": "asset",
+   "set": "art",
+   "name": "sunhigher",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sunhigher', size)"
+  },
+  {
+   "id": "art/postsmaller",
+   "kind": "asset",
+   "set": "art",
+   "name": "postsmaller",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('postsmaller', size)"
+  },
+  {
+   "id": "art/sunbrighter",
+   "kind": "asset",
+   "set": "art",
+   "name": "sunbrighter",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sunbrighter', size)"
   },
   {
    "id": "art/arrowleft",
