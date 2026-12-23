@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "layers": [
   "bg",
   "char",
@@ -9526,6 +9526,37 @@
    ],
    "animated": true,
    "use": "Art.svg('curve', size)"
+  },
+  {
+   "id": "art/redpanda",
+   "kind": "asset",
+   "set": "art",
+   "name": "redpanda",
+   "keywords": [
+    "red panda",
+    "red pandas"
+   ],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('redpanda', size)"
+  },
+  {
+   "id": "art/pangolin",
+   "kind": "asset",
+   "set": "art",
+   "name": "pangolin",
+   "keywords": [
+    "pangolins"
+   ],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pangolin', size)"
   },
   {
    "id": "art/lighthouse",

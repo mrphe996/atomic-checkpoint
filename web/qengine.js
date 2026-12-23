@@ -215,12 +215,12 @@
         ta.oninput = () => { resp = ta.value; changed(); }; W.append(ta); break;
       }
       case 'para': {
-        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0;
-        const ta = el('textarea', { rows: 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English: ${sMin}${sMax && sMax !== sMin ? '–' + sMax : ''} full sentence${(sMax || sMin) > 1 ? 's' : ''}${wMin ? `, at least ${wMin} words` : ''}.` });
+        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0, how = /sentence/i.test(q.prompt) ? '' : sMin + (sMax && sMax !== sMin ? '–' + sMax : '');   // a task that says how many sentences needs no second number
+        const ta = el('textarea', { rows: 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English${how ? `: ${how} full sentence${(sMax || sMin) > 1 ? 's' : ''}` : ''}${wMin ? `${how ? ',' : ':'} at least ${wMin} words` : ''}.` });
         ta.value = typeof resp === 'string' ? resp : '';
         const cnt = el('p', { class: 'pcount muted', 'aria-live': 'polite' });
         const upd = () => { const st = GC.paraStats(ta.value); const ok = st.sentences >= sMin && st.words >= wMin; cnt.className = 'pcount ' + (ok ? 'ok' : 'muted');
-          cnt.textContent = `${st.words} word${st.words === 1 ? '' : 's'}${wMin ? ' / ' + wMin : ''} · ${st.sentences} sentence${st.sentences === 1 ? '' : 's'} / ${sMin}${sMax && sMax !== sMin ? '–' + sMax : ''}`; };
+          cnt.textContent = `${st.words} word${st.words === 1 ? '' : 's'}${wMin ? ' / ' + wMin : ''} · ${st.sentences} sentence${st.sentences === 1 ? '' : 's'}${how ? ' / ' + how : ''}`; };
         ta.oninput = () => { resp = ta.value; upd(); changed(); };
         W.append(ta, cnt); upd();
         if (q.frame) { const fr = el('p', { class: 'pframe', hidden: true }, el('b', {}, 'Writing frame: '), q.frame);
@@ -505,7 +505,7 @@
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
         tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
-        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept[0]), g.why ? el('p', {}, g.why) : null); }
+        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept.find(a => a[0] !== '/')), g.why ? el('p', {}, g.why) : null); }
         else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), el('p', {}, g.hint || 'Listen again and look at the words.')); }
         o.save && o.save(rec);
       } }, 'Check');

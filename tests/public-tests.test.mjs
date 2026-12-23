@@ -45,3 +45,9 @@ test('ESL Stages 3-9: a drawing shows a thing that the question or its text name
       if (T.texts[key] !== d && !(by[d] || []).some(w => text.includes(` ${w} `))) bad.push(`${q.id} ${d}`); } }
   assert.ok(n > 5000, 'drawings found: ' + n); assert.deepEqual(bad, []);
 });
+
+test('Listen and say cards: after two wrong tries the learner sees words, never a pattern', () => {
+  const bad = []; let n = 0; for (const f of fs.readdirSync(DIR).filter(f => /^stage2\d-unit\d+\.json$/.test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const k of ['req', 'prac', 'adv', 'more']) for (const q of s[k] || []) for (const g of q.segs || []) { n++; if (!g.accept.some(a => a[0] !== '/')) bad.push(q.id); }
+  assert.ok(n > 40, 'cards found: ' + n); assert.deepEqual(bad, []);
+  assert.doesNotMatch(fs.readFileSync(new URL('../web/qengine.js', import.meta.url), 'utf8'), /The answer: ' \+ g\.accept\[0\]/);
+});

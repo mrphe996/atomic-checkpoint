@@ -16,7 +16,7 @@ LOOK = re.compile(r"[’'] means |colou?r|how many|how much|look like|wearing|\b
 
 def draws(text):
     """the drawings that the words of a text stand for, longest words first ("wind turbine" before "wind")"""
-    ws = re.findall(r"[a-z]+", text.lower()); out = []; i = 0
+    ws = re.findall(r"[a-z]+", re.sub(r'\b(Mr|Mrs|Ms|Miss|Dr|Captain|Coach|Professor|Aunt|Uncle) [A-Z]\w+', r'\1', text).lower()); out = []; i = 0   # Mrs Hill is not a hill
     while i < len(ws):
         n = next((n for n in range(LONG, 0, -1) if ' '.join(ws[i:i + n]) in WORDS), 0)
         if n: out.append(WORDS[' '.join(ws[i:i + n])])
@@ -68,5 +68,6 @@ def course(st):
 
 
 if __name__ == '__main__':
+    assert draws('Mrs Hill feeds the red panda') == ['redpanda']
     assert draws('Match the words. A wind turbine on the islands') == ['windturbine', 'island'] and not draws('Match each picture')
     for st in sys.argv[1:] or range(23, 30): course(int(st))
