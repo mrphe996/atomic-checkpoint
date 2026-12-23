@@ -108,7 +108,7 @@ window.CamDocs = (function () {
   const marksOf = q => typeof q.pts === 'number' ? q.pts : typeof q.need === 'number' ? q.need : 1;   // = qMarks in web/app.js
   const cleanPrompt = p => String(p || '').replace(/^\* Advanced\.\s*/, '').replace(/ Choose a label, then tap.*$/, '').replace(/\(tap the grid;.*?\)/, '').trim();
   // sentences of a worked reason, for steps ("Common mistake: …" sentences go to the mistakes list instead)
-  const sentences = t => String(t || '').split(/(?<!\b(?:e\.g|i\.e|approx|cf)\.)(?<=[.!?✓])\s+(?=[A-Z0-9(−-])/).map(s => s.trim()).filter(s => s && !/^full solution[.:]?$/i.test(s));   // not after 'e.g.' / 'i.e.'; a bare 'Full solution.' label is no step
+  const sentences = t => String(t || '').replace(/(\b(?:e\.g|i\.e|approx|cf)\.)?([.!?✓])?\s+(?=[A-Z0-9(−-])/g, (m, ab, p) => p ? (ab || '') + p + '\u0001' : m).split('\u0001').map(s => s.trim()).filter(s => s && !/^full solution[.:]?$/i.test(s));   // not after 'e.g.' / 'i.e.'; a bare 'Full solution.' label is no step
 
   /* ---------- figures ---------- */
   function fig(f, cls) {

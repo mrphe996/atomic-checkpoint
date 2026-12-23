@@ -312,7 +312,7 @@
   // a worked solution shown as numbered steps when it has more than one sentence
   function steps(text) {
     const t = String(text || '').trim(); if (!t) return null;
-    const parts = t.split(/(?<=[.!?])\s+(?=[A-Z0-9(“"'])/).map(x => x.trim()).filter(Boolean);
+    const parts = t.replace(/([.!?])\s+(?=[A-Z0-9(“"'])/g, '$1\u0001').split('\u0001').map(x => x.trim()).filter(Boolean);
     if (parts.length < 2 || parts.length > 8) return el('p', { class: 'reason' }, t);
     return el('ol', { class: 'steps' }, ...parts.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
   }

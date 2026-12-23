@@ -76,7 +76,7 @@
     const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi'))]);
     const hm = [...p.matchAll(/\bhow many\s+([^?.]*)/gi)].pop();   // "How many fewer bubbles …?" counts things: no unit fits, also when the question gives a length
     const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
-    return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?<![a-z°])' + UTOK, 'gi'), true)]) };
+    return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?:^|[^a-z°])' + UTOK, 'gi'), true)]) };
   }
   // decimal places / significant figures a typed number shows ("3.50" → 2 dp, 3 sf)
   const dpOf = s => { const m = String(s).match(/\.(\d+)/); return m ? m[1].length : 0; };
@@ -95,7 +95,7 @@
   // the form a number answer must be typed in: q.form, else the prompt ("as a fraction in its simplest form", "as a decimal")
   const numForm = q => q.form || (/\bfraction or (?:a )?decimal|decimal or (?:a )?fraction|\bor (?:as )?an? decimal\b/i.test(q.prompt) ? '' : /simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
   /* algebra form: top-level terms of a typed expression ("3x + 6" → 2, "3(x + 2)" → 1) */
-  const signsOf = s => (s.match(/(?<=[a-z0-9).²³])[+-]/gi) || []).length;   // + and − between terms, at any depth
+  const signsOf = s => (s.match(/[a-z0-9).²³][+-]/gi) || []).length;   // + and − between terms, at any depth
   const termsOf = s => { let d = 0, n = 1, prev = ''; for (const c of s) { if (c === '(') d++; else if (c === ')') d--; else if ((c === '+' || c === '-') && d === 0 && prev && !/[*/^(+\-]/.test(prev)) n++; prev = c; } return n; };
   // the form an algebra answer must take: q.form ('expanded' | 'factorised' | 'simplified' | 'any'), else the command word in the prompt.
   // q.must / q.mustNot (patterns on the typed answer) still apply on top.
@@ -104,7 +104,7 @@
     if (fac && !exp) f.push('factorised'); if (exp && !fac && !(q.must || q.mustNot)) f.push('expanded'); if (/\bsimplif|like terms/i.test(p)) f.push('simplified'); return f; };
   // factorised fully: no bracket of 2+ terms whose terms still share a number (2(3x+6)) or a letter (2(x²+x))
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
-  const fullyOk = c => [...c.matchAll(/\(([^()]*)\)/g)].every(([, b]) => { const ts = b.replace(/^\+/, '').split(/(?<=[^*/^(+\-])[+-]/).filter(Boolean); if (ts.length < 2) return true;
+  const fullyOk = c => [...c.matchAll(/\(([^()]*)\)/g)].every(([, b]) => { const ts = b.replace(/^\+/, '').replace(/([^*/^(+\-])[+-]/g, '$1\u0001').split('\u0001').filter(Boolean); if (ts.length < 2) return true;
     let g = 0, L = null; for (const t of ts) { const m = t.replace(/^[+-]/, '').match(/^(\d+)?(.*)$/); g = gcd(g, m[1] ? +m[1] : 1); const ls = new Set(m[2].replace(/[^a-z]/g, '')); L = L ? new Set([...L].filter(x => ls.has(x))) : ls; }
     return g === 1 && L.size === 0; });
   function formOk(q, compact) {
@@ -177,7 +177,7 @@
         const cnt = v => x.filter(y => y === v).length, h = x.length / 2, med = x.length % 2 ? x[Math.floor(h)] : (x[h - 1] + x[h]) / 2, set = [...new Set(x)];
         return (c.max == null || x[x.length - 1] === c.max) && (c.mode == null || set.every(v => v === c.mode || cnt(v) < cnt(c.mode))) && (c.median == null || near(med, c.median, 1e-9)) && (c.mean == null || near(x.reduce((a, b) => a + b, 0) / x.length, c.mean, 1e-9)) && (!c.distinct || set.length === x.length); }); }
     const sq = n => Number.isInteger(Math.sqrt(n)), got = new Set(), sep = { '+': '\\+|and|&|,', '-': '-|and|&|,', '×': '×|x|\\*|times|by' }[c.pair];
-    for (const m of T.matchAll(new RegExp(`(?<![\\d.])(\\d+)\\s*(?:${sep})\\s*(\\d+)(?![\\d.]\\d)`, 'gi'))) { const a = +m[1], b = +m[2], hi = Math.max(a, b), lo = Math.min(a, b);
+    for (const m of T.matchAll(new RegExp(`(?:^|[^\\d.])(\\d+)\\s*(?:${sep})\\s*(\\d+)(?![\\d.]\\d)`, 'gi'))) { const a = +m[1], b = +m[2], hi = Math.max(a, b), lo = Math.min(a, b);
       if (c.v != null && (c.pair === '+' ? a + b : c.pair === '-' ? hi - lo : a * b) !== c.v) continue;
       if (c.digits && [a, b].some(n => String(n).length !== c.digits) || c.not && [a, b].some(n => n % c.not === 0) || c.squares && !(a && b && sq(a) && sq(b) && sq(a + b))) continue;
       if (c.exchange && ![...String(lo)].reverse().some((d, i) => +d > +[...String(hi)].reverse()[i])) continue;
@@ -203,7 +203,8 @@
   const HADP = "better|been|gone|done|seen|taken|given|eaten|written|had|made|got|found|lost|left|forgotten|broken|known|met|begun|bought|brought|caught|chosen|drawn|driven|fallen|felt|flown|grown|heard|kept|learnt|paid|said|sent|slept|sold|spent|spoken|stolen|swum|taught|thought|told|understood|won|worn|(?!need|feed|speed|bleed|breed|succeed|proceed|exceed)\\w{2,}ed";   // "I'd finished" is "I had finished", "I'd finish" is "I would finish"
   const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s).replace(new RegExp(`(\\w)'d (?=(?:(?:never|already|just|always|ever|only) )?(?:${HADP})\\b)`, 'g'), '$1 had ')).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
   // "n.?t" in a pattern means the end of don't, isnt, can't ...; on its own it also met magnet, plant and want ("the plant grows" read as "n't grow")
-  const NT = "(?:(?<=\\b(?:do|doe|does|doese|dos|dose|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need))n.?t|n['’]t)";
+  let NT = "(?:(?<=\\b(?:do|doe|does|doese|dos|dose|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need))n.?t|n['’]t)";
+  try { new RegExp(NT); } catch (e) { NT = "n.?t"; }   // Safari before 16.4 has no look-behind (OLD-IPAD-01): never write one as /…/, the whole file would not load there
   const toRe = (src, flags) => new RegExp(src.replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
   // a pattern sees what was typed, then (if that fails) the same text with the typed minus as "-" and a final full stop dropped
   // and, for an answer typed with its working ("1 − 0.15 = 0.85"), what comes after the last "="
@@ -424,7 +425,7 @@
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
         // the answer box may hold the last line of working ("216 - 175 = 41"): its value is after the last =
         // working lines: a label ("P:"), x for times ("4 x 12"), mixed numbers ("6 8/20"), inequalities ("12n ≤ 126") and lists ("36, 72, 108")
-        const vals = []; lines.forEach(l => l.replace(/(?<![\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, a, b) => a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(?<![\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '($1+$2/$3)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); const x = f ? f({}) : NaN; if (isFinite(x)) vals.push(x); else if (!/[=<>≤≥]/.test(side)) (side.match(/-?\d+(?:\.\d+)?/g) || []).forEach(n => vals.push(Number(n))); }));   // "41 tonnes removed": a worded line still shows its value
+        const vals = []; lines.forEach(l => l.replace(/(^|[^\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, p, a, b) => p + a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(^|[^\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); const x = f ? f({}) : NaN; if (isFinite(x)) vals.push(x); else if (!/[=<>≤≥]/.test(side)) (side.match(/-?\d+(?:\.\d+)?/g) || []).forEach(n => vals.push(Number(n))); }));   // "41 tonnes removed": a worded line still shows its value
         const has = x => vals.some(y => near(y, x, q.mtol != null ? q.mtol : q.tol));   // mtol: method values may need a tighter tolerance than the answer (MARKER-007)
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
         const pct = v != null && Math.abs(q.answer) < 1 && /%\s*$/.test(String(r.v));   // "11.8%" for an answer of 0.118
