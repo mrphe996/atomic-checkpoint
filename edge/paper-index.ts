@@ -1,8 +1,9 @@
 // Edge Function `paper`: Progress Check papers (public.pc_papers), sat in the exam room and marked here, so keys never reach the browser.
 // POST { action, ... }: list {stage} · get {id, learnerId} · start {id, learnerId} · quit {id, learnerId} · submit {id, learnerId, answers, clientKey, meta} · mine {learnerId} · result {id, learnerId, n?}
-// Deploy: index.ts + grade-core.js + paper-core.js (copies of shared/), verify_jwt off (the user is checked here).
-import './grade-core.js';
-import './paper-core.js';
+// Deploy: an index.ts of one line, import 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/<commit>/edge/paper-index.ts' (the marker then comes from the same commit);
+// verify_jwt off: the user is checked here. When the repository is private, send this file with grade-core.js and paper-core.js next to it instead.
+import '../shared/grade-core.js';
+import '../shared/paper-core.js';
 const PC = (globalThis as any).PaperCore;
 const env = (k: string) => Deno.env.get(k) || '';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
