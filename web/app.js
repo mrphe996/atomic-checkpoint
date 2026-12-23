@@ -3472,7 +3472,7 @@
       case 'mcq': return (q.options[r] || {}).t || '—';
       case 'multi': return (r || []).map(i => (q.options[i] || {}).t).filter(Boolean).join(' • ') || '—';
       case 'cloze': return (r || []).map(x => x || '…').join(' / ');
-      case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${r.u ? ' ' + r.u : q.unit ? ' ' + q.unit : ''}` : '—';
+      case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${(u => u && u !== '×' ? ' ' + u : '')(r.u || q.unit)}` : '—';
       case 'match': return Object.entries(r || {}).map(([l, x]) => `${l} → ${x}`).join('; ') || '—';
       case 'order': return (r || []).join(' → ') || '—';
       case 'table': return (q.rows || []).map((row, i) => row.map((c, j) => c && c.blank ? `[${((r || {})[i] || {})[j] || '…'}]` : c).join(' | ')).join(' ; ');
