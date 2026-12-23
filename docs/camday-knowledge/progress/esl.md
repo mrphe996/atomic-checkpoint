@@ -7,7 +7,7 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539
 |---|---|---|
 | 1–2 | 226 Grammar cards of 565 are new (look, speak, rule); 221 new clips of the guide; 111 repaired of 1,773 | not touched (540) |
 | 3 | 778 / 77 / 1,723 | 257 / 60 / 360 |
-| 4 | 774 / 132 / 1,743 | 255 / 39 / 360 |
+| 4 | 1,599 / 137 / 1,743 | 263 / 88 / 360 |
 | 5 | 1,602 / 103 / 1,707 | 260 / 91 / 360 |
 | 6 | 1,612 / 209 / 1,970 | 168 / 225 / 522 |
 | 7 | 2,113 / 198 / 2,482 | 161 / 196 / 522 |
@@ -22,12 +22,14 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539
 - Stage 9, all nine units, to the model (23 Dec): 2,107 new questions, 184 repaired, 265 weak Extra questions taken out, 28 new recordings and 288 Listen and say clips; 1,970 questions read blind, 28 repaired after it.
 - Stage 8, all nine units, to the model (23 Dec): 2,019 new questions, 283 repaired, 256 weak Extra questions taken out, 22 new recordings and 288 Listen and say clips; 1,880 questions read blind, 36 repaired after it.
 - Stage 5, all nine units, only what was missing (23 Dec): 1,160 new questions (definitions, copies, single facts replaced), 438 repaired, 36 new recordings, 216 Listen and say clips; writing tasks kept; 1,160 questions read blind, 18 repaired after it.
+- Stage 4, all nine units, only what was missing (23 Dec): 1,092 new questions, 567 repaired, 36 new recordings, 216 Listen and say clips; 1,092 questions read blind, 9 repaired after it.
+- A new question no longer stands under the text or the recording of the question that it replaced (about 580 in Stages 3–9, ESL-OLDTEXT-01).
 - The lesson text stands above every question that speaks of it (Stages 3–9); a printed worksheet prints a long text once.
 - Every new question was read blind by a second reader and marked by the real marker.
 - Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
 ## Not done, next
-1. Stages 4 and 3: only what is missing (role sheet ROLE-KIDS.md, plans PLAN4.md, PLAN3.md in content/private/align/esl). Stage 4 is written, Stage 3 is being written.
+1. Stage 3: only what is missing (role sheet ROLE-KIDS.md, plan PLAN3.md in content/private/align/esl). Units 1–4 are done, Units 5–9 are being checked.
 2. The eleven Stage 7–9 listening questions whose recordings had no words were checked with the audio scripts on 23 Dec: all keys are right.
 3. 32 lessons use an old video of another lesson (videos are never edited by us: the owner decides).
 4. Production still has the old ESL units: the owner decides when they go live.
