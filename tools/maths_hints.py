@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hints for the number questions of Primary Maths (Stages 3-6) that had neither a hint nor a worked reason.
+"""Hints for the number questions and short typed answers of Primary Maths (Stages 3-6) that had neither a hint nor a worked reason.
 Source: content/authoring/maths_primary_v2/hints/*.txt, one question per line:  id | hint | reason | wrong: feedback ;; wrong: feedback
 python3 tools/maths_hints.py          check the lines against web/content and write them there
 python3 tools/maths_hints.py --check  only check
@@ -40,7 +40,15 @@ def main():
         def walk(o):
             if isinstance(o, dict):
                 if o.get('id') in lines and 'prompt' in o:
-                    i = o['id']; h, r, errs = lines[i]; done.add(i); a = o['answer']
+                    i = o['id']; h, r, errs = lines[i]; done.add(i)
+                    if o['type'] == 'short':   # typed words, times, lists, points: the reason holds the answer as it is written, the hint does not
+                        flat = lambda t: re.sub(r'\s', '', t.replace('−', '-')).lower(); w = flat(o['accept'][0])
+                        if w not in flat(r): bad.append(f'{i} reason does not reach {o["accept"][0]}: {r}')
+                        if w in flat(h): bad.append(f'{i} hint gives the answer: {h}')
+                        if errs: bad.append(i + ' wrong values are for number questions only')
+                        if re.search('[–—]', h + r): bad.append(i + ' dash')
+                        o['hint'], o['reason'] = h, r; return
+                    a = o['answer']
                     given = nums(o['prompt'] + ' ' + re.sub(r'[\d.]*\d{7,}', '', json.dumps(o.get('fig') or '', ensure_ascii=False)))
                     given += [float(x) for x in re.findall(r'\d+(?:\.\d+)?', o['prompt'].replace(',', ''))]
                     if any(near(x, a) for x in nums(h)) and not any(near(x, a) for x in given): bad.append(f'{i} hint gives the answer: {h}')
