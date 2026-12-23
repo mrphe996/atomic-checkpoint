@@ -719,6 +719,7 @@ Technical:
 ## 11. What was still open from the outside review of Maths and Science (branch `learner-leftovers`, 23 Dec 2026)
 - Hints: `maths_primary_v2/hints/s{3,4,5,6}_more.txt`, 526 number and typed questions of Maths 3-6 that had nothing of their own; `tools/maths_hints.py` now takes typed answers too.
 - Agreed by the owner on 23 Dec at 18:56 and merged: hints for 577 tap questions that only said "No." or "Not quite" (mostly Science 7-9), messages for wrong values in 20 Science 3-6 number questions, and four small wording fixes (sources: `content/authoring/extra_hints/`, `tools/extra_hints.py`, `tools/wording_repairs.py`).
+- 249 calculations of Maths 3-6 had one general sentence as their hint ("Use the link between multiplication and division." under 5 × 4, "Use the decimal point" in Stage 3). Each now has a hint about its own numbers, and Stage 3-4 a message for adding or taking away by mistake: `content/authoring/extra_hints/calc.txt`, `tools/extra_hints.py`.
 - Pictures: `tools/maths_fig_repairs.py`. Four swimming questions had lost their timetable, four grids did not reach the answer.
 - Screen, Maths and Science: a wrong answer checked twice no longer uses up the second try; a small spelling slip shows the right spelling; no empty "Source:"; after a Unit Test a button to the mistakes and one to the lessons still open.
   All courses: a book page that does not load can be tried again, the hand-in window counts flagged questions.
