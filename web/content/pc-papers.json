@@ -1440,6 +1440,18 @@
   "questions": 12
  },
  {
+  "id": "esl6-a-p1",
+  "subject": "English as a Second Language",
+  "set": "A",
+  "level": "normal",
+  "stage": 6,
+  "number": 1,
+  "title": "English as a Second Language · Stage 6 · Paper 1",
+  "minutes": 60,
+  "max": 48,
+  "questions": 10
+ },
+ {
   "id": "mat6-a-p1",
   "subject": "Mathematics",
   "set": "A",

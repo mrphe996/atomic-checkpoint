@@ -272,6 +272,7 @@ subject: English as a Second Language
 set: B
 stage: 6
 minutes: 25
+cast: Girl girl, Boy boy2
 section: A · Listening
 === 1
 Look at the pictures. Write the letter.
@@ -301,7 +302,7 @@ model: Hi Sam,\\nWe went to the lake because it was hot. We slept in a tent.\\nT
 `;
 t('English papers: recording, pictures, framed text and a piece of writing', () => {
   const E = PC.parse(ENG), s = JSON.stringify(PC.publicPaper(E)), pub = JSON.parse(s);
-  assert.deepEqual(E.items[0].listen.lines, [['Girl', 'We put up the tent by the lake.'], ['Boy', 'It was fun: really.']]);
+  assert.deepEqual(E.items[0].listen.lines, [['Girl', 'We put up the tent by the lake.', 'girl'], ['Boy', 'It was fun: really.', 'boy']]);
   assert.deepEqual(pub.items[0].listen, { title: 'A day out', audio: '1.mp3' }); assert.deepEqual(pub.items[0].pics.map(p => p.t), ['A', 'B', 'C']); assert.equal(pub.items[1].minWords, 12); assert.deepEqual([E.title, ...pub.items.map(q => q.sec)], ['English as a Second Language · Stage 6 · Paper 2', 'A · Listening', 'D · Writing']);
   for (const secret of ['We put up', 'because', '@neat', 'slept']) assert.ok(!s.includes(secret), secret);   // the words of the recording, the points and the model stay back
   const w = E.items[1], m = t => PC.mark(E, { [w.id]: t });
@@ -315,5 +316,19 @@ t('@neat: one slip is let through, greeting and name lines need no full stop', (
   const ok = x => G.grade({ type: 'para', qn: 1, pts: 1, rubric: [{ pt: 'n', kw: ['@neat'] }] }, x, true).ok;
   for (const x of ['Hi Sam,\nI went to the park. It was fun!\nLove\nMia', '“Look!” said Tom. “A whale!” shouted Mia. We ran at 7 a.m. to see it.', 'We had fun. it was hot.']) assert.ok(ok(x), x);
   for (const x of ['hi sam, i went to the park it was fun', 'I dont like it. I cant go.', 'We like it because it is big']) assert.ok(!ok(x), x);
+});
+t('@clean: common grammar mistakes, one is let through; good English is left alone', () => {
+  const ok = x => G.grade({ type: 'para', qn: 1, pts: 1, rubric: [{ pt: 'n', kw: ['@clean'] }] }, x, true).ok;
+  for (const x of ['Did he go home? No, he did not go. We were happy because she likes music.', 'An went home and An played. She made it go again. I used to play here.', 'The most interesting day was Friday. My sister and I go swimming.', 'We was late, but we had a very good time.']) assert.ok(ok(x), x);
+  for (const x of ['Yesterday we was at the station and my dad take the wrong bag.', 'He go to school and she have a dog.', "We didn't went there. It was more better at home.", 'I eated a apple in the garden of my uncle.']) assert.ok(!ok(x), x);
+});
+t('MARKER-ENG-01: English papers read small spelling slips and an answer in a sentence; never in strict questions, lists or a "not"', () => {
+  const q = (o, id = 'esl6-a-p1-q5b') => ({ id, qn: 5, pts: 1, type: 'short', prompt: '', ...o }), ok = (o, a, id) => G.grade(q(o, id), a, true).ok;
+  const leg = { accept: ['/\\b(?:broke|broken|hurt)\\b[^.]*\\bleg\\b|\\bleg\\b[^.]*\\b(?:broke|broken|hurt)\\b/'], model: 'She broke her leg.' }, time = { accept: ['ten to four', '3.50'] }, name = { accept: ['Josh'] }, tiny = { accept: ['tiny'], strict: true };
+  for (const [o, a] of [[leg, 'Her leg was brocken.'], [time, 'It showed 3.50.'], [time, 'It always said ten to four'], [name, "It's Josh."], [tiny, 'the word is tiny']]) assert.ok(ok(o, a), a);
+  for (const [o, a] of [[name, 'Josh and Amira'], [name, 'Josh or Mei'], [name, 'not Josh'], [tiny, 'tinny'], [time, 'It said four o’clock.'], [leg, 'Her leg was fine.']]) assert.ok(!ok(o, a), a);
+  const voice = { accept: ['/\\b(?:voices?|talking)\\b/'], model: 'doing the voices', near: ['taking'] }, gap = { id: 'esl6-a-p1-q2a', qn: 2, pts: 1, type: 'cloze', text: 'under the {1}', blanks: [['bridge']], near: ['fridge'] };
+  assert.ok(ok(voice, 'doing the voises') && !ok(voice, 'taking photos') && ok({ accept: ['/\\bsurpris\\w*/'], model: 'surprised', near: ['surprise'] }, 'surprise')); assert.ok(G.grade(gap, ['', 'brigde'], true).ok && !G.grade(gap, ['', 'fridge'], true).ok, 'another real word is no spelling slip');
+  assert.ok(!ok(leg, 'Her leg was brocken.', 'sci8-a-p1-q5b') && !ok(time, 'It showed 3.50.', 'mat8-a-p1-q5b'), 'Maths and Science papers keep their marking');
 });
 console.log(`${n} passed`);

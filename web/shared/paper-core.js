@@ -12,8 +12,10 @@
    English papers: one paper has every skill (owner 23 Dec 2026: five papers a stage), each after its `section: A · Listening` line. In a lead-in:
      > # Title                  a framed reading text: heading, `> ` lines, a bare `>` starts a new paragraph
      pics: @tent | @canoe       drawings of the library in a row, lettered A, B, C…
-     listen: 1.mp3 | title      a recording (web/media/papers/<id>/), and `script: Girl: …` its words, one line a turn: kept back until the paper is handed in
-   Type para is a piece of writing: one `point:` a mark (key words, `@words 40` = at least 40 words, `@neat` = capitals, full stops, apostrophes),
+     listen: 1.mp3 | title      a recording (web/media/papers/<id>/), and `script: Kate: …` its words, one line a turn: kept back until the paper is handed in;
+                                the paper field `cast: Kate girl, Mr Reed man2, Narrator guide` says who speaks (tools/pc_rec.py picks the voices)
+   Type para is a piece of writing: one `point:` a mark (key words, `@words 40` = at least 40 words, `@neat` = capitals, full stops, apostrophes,
+   `@clean` = no more than one of the common grammar mistakes a pattern can see),
    `topic:` words of the task (without two of them it is about something else: 0), `words:` how many are asked for. \n in `model:` or in the `text:` of a cloze is a new line. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
@@ -22,7 +24,7 @@
   const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr', 'para'];   // all answers written or placed: no choices, no drop-downs
   const SPEC = { table: ['head', 'rows'], graph: ['x', 'y', 'plot'], order: ['items'], steps: ['answer'], expr: ['expr'] };   // fields each spec must have
   const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'words'];
-  const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
+  const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note', 'cast'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
   function parse(src) {
@@ -47,7 +49,8 @@
       p.prompt.push(line.trim()); last = p.prompt;
     });
     const id = head.paper; if (!/^[a-z0-9-]{3,40}$/.test(id || '')) throw new Error('paper: needs an id like sci7-p1');
-    const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k))));
+    const cast = Object.fromEntries(String(head.cast || '').split(',').map(x => x.trim().match(/^(.+) ([a-z]+)\d?$/)).filter(Boolean).map(m => [m[1], m[2]]));
+    const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k, cast))));
     const max = items.reduce((a, x) => a + x.pts, 0);
     const set = String(head.set || 'A').trim().toUpperCase(); if (!/^[A-Z]$/.test(set)) throw new Error('set: one letter, A to Z');
     const level = String(head.level || 'normal').trim().toLowerCase(); if (!['normal', 'hard'].includes(level)) throw new Error('level: normal or hard');
@@ -56,7 +59,7 @@
       minutes: Number(head.minutes) || 45, note: head.note || '', max, items };
   }
 
-  function item(pid, q, x, k) {
+  function item(pid, q, x, k, cast) {
     const one = key => (x.f[key] || [])[0], f = x.f;
     const o = { id: `${pid}-q${q.n}${x.part}`, qn: q.n, part: x.part, type: x.type, pts: x.pts, obj: x.obj || 'GEN', diff: 'M', skill: 'Exam', prompt: x.prompt.join(' ') };
     if (q.sec) o.sec = q.sec;
@@ -67,7 +70,7 @@
     const bad = m => { throw new Error(`${o.id}: ${m}`); };
     if (k === 0 && q.pics) o.pics = alts(q.pics).map((e, i) => ({ e, t: String.fromCharCode(65 + i) }));
     if (k === 0 && q.listen) { const [audio, title] = q.listen.split(/\s*\|\s*/); if (!q.script) bad('a recording needs script: lines, its words');
-      o.listen = { audio, title: title || '', lines: q.script.map(t => { const i = t.indexOf(': '); return i > 0 ? [t.slice(0, i), t.slice(i + 2)] : ['', t]; }) }; }
+      o.listen = { audio, title: title || '', lines: q.script.map(t => { const i = t.indexOf(': '); return i > 0 ? [t.slice(0, i), t.slice(i + 2), ...(cast[t.slice(0, i)] ? [cast[t.slice(0, i)]] : [])] : ['', t]; }) }; }
     const points = () => (f.point || []).map(s => { const k = s.indexOf(' = '), pt = k < 0 ? s : s.slice(0, k), kw = k < 0 ? '' : s.slice(k + 3); if (kw.includes(' = ')) bad(`point "${pt}": a second " = " means the label holds one; write the label without " = "`); return { pt, kw: alts(kw || pt) }; });   // only the first " = " splits: a key word may hold "="
     switch (x.type) {
       case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines'));
@@ -104,6 +107,7 @@
     const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' || q.type === 'para' ? q.rubric.map(p => p.pt).join(' / ') : q.type === 'steps' ? G.numShow(q.answer) + (q.unit ? ' ' + q.unit : '') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
     P.items.forEach(q => { const s = scheme[q.id], h = q.type === 'cloze' || q.type === 'para' ? G.grade(q, (answers || {})[q.id], true).hits || [] : null;   // which gaps and which points of the writing were right; the words of the recording
+      if (q.type === 'para' && G.grade(q, (answers || {})[q.id], true).off) s.off = true;   // about something else: no marks, and the page says why
       if (h) s.hits = q.type === 'para' ? q.rubric.map((p, i) => [p.pt, !!h[i]]) : q.blanks.map((_, i) => !!h[i]); if (q.listen) s.lines = q.listen.lines; });
     return { score, max: P.max, pct: Math.round(score / P.max * 1000) / 10, per: r.per, byQ, byObj, scheme };
   }

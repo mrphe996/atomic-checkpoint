@@ -3314,7 +3314,7 @@
     let sec = ''; pcGroups(P.items).forEach(g => { const first = g.parts[0]; if (first.sec && first.sec !== sec) sheet.append(el('h3', { class: 'pcsecname' }, 'Section ' + (sec = first.sec)));
       const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.lead ? pcLead(first.lead) : null, first.share ? QE.contextBox(first.share) : null, first.pics ? QE.picStrip(first.pics) : null, pcImg(P, first), first.listen && deck ? deck(first) : null));
       g.parts.forEach((q, k) => { const solo = g.parts.length === 1;
-        const pe = el('div', { class: 'pcpart', id: 'pcp-' + q.id }, solo ? null : el('span', { class: 'pcpl' }, `(${q.part})`), el('div', { class: 'pcpbody' }, k > 0 ? pcImg(P, q) : null, el('p', { class: 'pcprompt' }, q.prompt)), el('span', { class: 'pcmk', title: `${q.pts} mark${q.pts > 1 ? 's' : ''}` }, `[${q.pts}]`));
+        const pe = el('div', { class: 'pcpart', id: 'pcp-' + q.id }, solo ? null : el('span', { class: 'pcpl' }, `(${q.part})`), el('div', { class: 'pcpbody' }, k > 0 ? pcImg(P, q) : null, el('p', { class: 'pcprompt' }, String(q.prompt || '').replace(/ _(?= |$)/g, '\u00a0_'))), el('span', { class: 'pcmk', title: `${q.pts} mark${q.pts > 1 ? 's' : ''}` }, `[${q.pts}]`));
         partBody(q, pe.querySelector('.pcpbody')); qe.querySelector('.pcqbody').append(pe); });
       sheet.append(qe); });
     return sheet;
@@ -3552,7 +3552,7 @@
     if (!ms && !ut) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
     // the front page and the document foot come from CamDocs (web/docs.js): one builder for Check Progress papers and the lesson worksheets
     const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · ${pcName(P)} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
-      time: ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`, names: !ms, copy,
+      time: ms ? `Maximum mark: ${P.max}` : `${hmk ? Math.round(P.minutes * P.max / (P.max + hmk)) : P.minutes} minutes`, names: !ms, copy,
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
         : young ? [['FOR THE LEARNER', ['Answer all the questions.', 'Write or draw your answers on this paper.', 'You need a pencil, a rubber and coloured pencils.', ...(pcp ? [] : ['A star ★ means: think a little more.'])]], ['FOR THE ADULT', ['You may read the questions aloud. Please do not explain the answers.', `The total mark is ${P.max}. The marks are in brackets [ ]. The answer key is a separate file.`]]]
         : !ut && pcEng(P) ? [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'You may not use a dictionary.', 'Check your spelling, capital letters and full stops at the end.']], ['INFORMATION', [...(hmk ? [`The Listening section (${hmk} marks) is not on this paper. Do it on camday.academy: open this paper in the exam room.`] : []), `The total mark for the sections on this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]]
@@ -3561,7 +3561,7 @@
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
     if (young && !ms) front.append(foot);   // the front page has room; alone after the last question it would cost a sheet
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (young ? ' young' + (Core.levelOf(pcp ? P.course : P.stage) === 1 ? ' s1' : '') : '') }, front, body, young && !ms ? null : foot);
+    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (!ut && pcEng(P) ? ' eng' : '') + (young ? ' young' + (Core.levelOf(pcp ? P.course : P.stage) === 1 ? ' s1' : '') : '') }, front, body, young && !ms ? null : foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
@@ -3603,7 +3603,7 @@
       host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), typed ? el('p', { class: 'pcgaps' }, ...s.hits.map((h, i) => el('span', { class: h ? 'ok' : 'no' }, `${i + 1}. ${typed[i] || '…'} ${h ? '✓' : '✗'}`))) : el('p', { class: q.type === 'para' ? 'pcwrote' : null }, pcSaid(q, R.answers[q.id]))),
         el('b', { class: 'pcgot' }, `${+(p.pts || 0).toFixed(2)}/${p.max}`)),
         N.qs[q.id] ? el('span', { class: 'pcsave on' }, '★ Saved for later') : '',
-        q.type === 'para' && s.hits ? el('div', { class: 'pcms' }, el('small', {}, 'One mark for each point'), el('ul', { class: 'pcpoints' }, ...s.hits.map(([t, h]) => el('li', { class: h ? 'ok' : 'no' }, `${h ? '✓' : '✗'} ${t}`))),
+        q.type === 'para' && s.hits ? el('div', { class: 'pcms' }, el('small', {}, s.off ? 'This writing is not about the task, so it gets no marks. Read the task again: what must you write about?' : 'One mark for each point'), el('ul', { class: 'pcpoints' }, ...s.hits.map(([t, h]) => el('li', { class: h ? 'ok' : 'no' }, `${h ? '✓' : '✗'} ${t}`))),
           el('small', {}, 'A model answer'), el('p', { class: 'pcwrote' }, s.model), s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)
         : el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); },
       q => QE.listenDeck({ key: pcAudio(P, q.listen), title: q.listen.title, noSlow: true, lines: (res.scheme[q.id] || {}).lines, canShow: () => true, play: () => Primary.play(pcAudio(P, q.listen)), set: 'Listen again and read the words.' })));

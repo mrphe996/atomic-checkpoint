@@ -133,6 +133,21 @@
   }
   // ESL: "Will you swim today, Dad?", "Tom, why did you run home?": the name of the person one speaks to is not part of the answer (a name out of the question; three words or more are left)
   const noName = (q, t) => { const cut = (m, n) => q.prompt.includes(n) ? '' : m, u = t.trim().replace(/^([A-Z][a-z]+), (?=\S)/, cut).replace(/, ?([A-Z][a-z]+)(?=[?.!]*$)/, cut); return u.split(/\s+/).length > 2 ? u : t; };
+  /* English Progress Check papers (ids "esl6-a-p1-q5b"): the question is about the text, not about the form of the answer (MARKER-ENG-01).
+     mend: a word with a small spelling slip is read as the key word it stands for ("her leg was brocken"), not in strict questions; q.near lists real words
+     that are one slip away from a key word ("taking" is not "talking"; tools/pc_words.mjs writes it at the import).
+     within: the answer may stand in a short sentence ("It showed 3.50.", "the word is tiny"); a list of several answers or a "not" does not count. */
+  const eng = q => /^esl\d/.test(q.id || ''), other = (q, w) => (q.near || []).includes(w);
+  const keyWords = q => [...new Set([q.type === 'para' ? '' : q.model, ...(q.accept || []), ...(q.blanks || []).flat(), ...(q.rubric || []).flatMap(p => p.kw || [])].join(' ').replace(/\\[a-z]/gi, ' ').toLowerCase().match(/[a-z]{5,}/g) || [])];
+  function mend(q, txt) {
+    if (!eng(q) || q.strict) return String(txt);
+    const W = keyWords(q);
+    return String(txt).replace(/[a-z]{4,}/gi, w => { const t = w.toLowerCase(); return W.includes(t) || other(q, t) ? w : W.find(k => lev(t, k) <= (k.length > 8 ? 2 : 1) && !otherIdea(t, k)) || w; });
+  }
+  function within(q, txt) {
+    const t = ' ' + normText(txt) + ' '; if (!eng(q) || t.split(' ').length > 14 || /[,;&/]| (?:or|and|not) |n't /.test(t + txt)) return false;
+    return (q.accept || []).some(a => a[0] !== '/' && normText(a).length > 2 && t.includes(' ' + normText(a) + ' '));
+  }
   /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
      that contains one of them also matches the others, so a point written from one model wording accepts other wording. */
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -223,7 +238,7 @@
   /* gaps that may be filled in any order: a sum in an equation, "→ {1} + {2}" with nothing else in either term (glucose + oxygen = oxygen + glucose), MARKER-CLOZE-ORDER-01;
      not "carbon {0} + {1}", where the gap is only part of a term. Two gaps that list each other's answers do not take the same word twice. */
   function clozeHits(q, a) {
-    const ops = ms(q), ok = (v, i) => typedOk(v, q.blanks[i], q.strict, ops), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
+    const ops = ms(q), ok = (v, i) => typedOk(v, q.blanks[i], q.strict, ops) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
     for (const m of String(q.text || '').matchAll(/(?:^|[→=+(:.)])\s*(?:an? )?\{(\d+)\}((?:\s*\+\s*\{\d+\})+)(?=\s*(?:$|[.,;()→=+]))/g)) {
       const g = [+m[1], ...[...m[2].matchAll(/\{(\d+)\}/g)].map(x => +x[1])], best = { n: -1 };
       const go = (k, left, h) => { if (k === g.length) { const n = h.filter(Boolean).length; if (n > best.n) Object.assign(best, { n, h: h.slice() }); return; } left.forEach((j, x) => go(k + 1, left.filter((_, y) => y !== x), h.concat(ok(a[g[k]], j)))); };
@@ -312,7 +327,7 @@
         out.frac = good / q.pairs.length; out.ok = good === q.pairs.length; out.detail = `${good}/${q.pairs.length} pairs correct`; break;
       }
       case 'explain': {
-        const now = ms(q), txt = now ? String(r || '').replace(UNSURE, ' ') : String(r || ''), txt2 = txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1'), listed = p => !!p.nums && numsOk(p.nums, txt);
+        const now = ms(q), txt = now ? String(r || '').replace(UNSURE, ' ') : String(r || ''), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
         const hits = q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
         const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = n >= q.need;
         if (!q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
@@ -328,7 +343,7 @@
         // too short: practice asks for more before marking (answered = false); a test still credits what is there
         if (st.words < wMin || st.sentences < sMin) { out.short = true; out.answered = false;
           out.fb.push(`Your answer needs at least ${sMin} sentence${sMin > 1 ? 's' : ''}${wMin ? ` and ${wMin} words` : ''}. You have ${st.sentences} and ${st.words}.`); }
-        const txts = [txt, longForms(txt)], hits = q.rubric.map(p => (p.kw || []).some(k => k === '@neat' ? neat(txt) : /^@words \d+$/.test(k) ? st.words >= Number(k.slice(7)) : kwHit(q, k, txts)));
+        const txts = [txt, longForms(txt), ...(eng(q) ? [mend(q, txt)] : [])], hits = q.rubric.map(p => (p.kw || []).some(k => k === '@neat' ? neat(txt) : k === '@clean' ? st.words > 5 && slips(txt) < 2 : /^@words \d+$/.test(k) ? st.words >= Number(k.slice(7)) : kwHit(q, k, txts)));
         const ai = r && typeof r === 'object' && Array.isArray(r.ai) && r.ai.length === q.rubric.length ? r.ai.map(Boolean) : null;
         // q.topic: words of the task itself; keywords alone gave full marks to a paragraph about something else (at least q.topicMin of them, else 1)
         // a text with one topic word that earns every one of four or more points is on the task (a good answer without the noun we expected got 0)
@@ -371,7 +386,7 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)); out.frac = out.ok ? 1 : 0;
+        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, q.strict) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false; out.frac = out.ok ? 1 : 0;
         if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }
       case 'expr': {
@@ -443,6 +458,17 @@
       S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++; if (!/[.!?]["')]*$/.test(x) && !(S.length === 1 && x.split(/\s+/).length < 7)) bad++; }); });
     return n > 1 && bad < 2;
   }
+  /* '@clean': the common grammar mistakes of learners that a pattern can see ("we was", "he go", "didn't went", "more better", "a old man"); one is let through */
+  const CL = "(?:^|[.!?,;:\\n]\\s*|\\b(?:and|but|because|so|then|that|when|if|where)\\s+)", PAST = 'went|saw|came|took|got|found|gave|ate|made|knew|bought|was|were|had|did|ran|told|said|fell|broke|wrote|drank|swam|slept|felt|left|thought|began';
+  const SLIP = [`\\b(?:we|you|they) was\\b`, `${CL}(?:he|she|it|(?:my|the|his|her|our) (?:mum|dad|brother|sister|friend|man|woman|boy|girl|dog|cat|teacher|grandma|grandpa)) (?:have|go|like|want|need|live|play|say|think|make|take|come|get|eat|see|know|look|work)\\b`,
+    `${CL}(?:i|we|you|they) (?:has|goes|likes|wants|does|is|says|thinks)\\b`, `\\bdid(?:n'?t| not) (?:${PAST}|(?!succeed|proceed|exceed)\\w{3,}ed)\\b`, `\\b(?:can|could|must|should)(?:n'?t| not)? to\\b`,
+    `\\b(?:to|can|could|must|should|will|would|might|can'?t|couldn'?t|won'?t) (?:${PAST})\\b`, `\\b(?:am|is|are|was|were) (?:go|play|eat|watch|make|have|see|take|come|buy|give|find|swim)\\b`, `\\bmany (?:money|water|food|information|homework|furniture|advice|bread|rice|milk|fun)\\b`,
+    `\\bmuch (?:people|children|friends|things|books|games|animals|toys|places|photos)\\b`, `\\b(?:peoples|childs|childrens|mans|womans|foots|tooths|mouses|sheeps|informations|homeworks|furnitures|advices|luggages)\\b`,
+    `\\bmore (?:better|worse|bigger|smaller|easier|faster|taller|nicer|happier|cheaper|older|younger|longer|colder|hotter)\\b`, `\\bmost (?:best|worst|biggest|smallest|easiest|fastest|tallest|nicest|happiest|cheapest|oldest|youngest|longest|coldest|hottest|funniest)\\b`,
+    `\\b(?:goed|buyed|taked|eated|runned|finded|bringed|catched|teached|thinked|comed|maked|writed|drinked|swimmed|falled|feeled|gived|getted|sayed|sended|builded|spended|leaved|keeped|hurted|putted|cutted|breaked|losed|telled)\\b`,
+    `\\ba (?:apple|orange|egg|umbrella|elephant|hour|old|ice|animal|island|idea|interesting|exciting|amazing|unusual|open|easy|email|uncle|aunt|eleven|eight|elephant|insect|octopus|airport|engineer|artist|actor)\\b`, `\\ban (?:[bcdgjkpqtvwz][a-z]{2,})\\b`,
+    `\\b(?:gave|give|gives|sent|told|showed) to (?:me|us|him|her|them) (?:a|an|the|some|my|his|her)\\b`, `\\b(?:said|say|says|explain|explained) (?:me|us|him|them)\\b`, `\\bi am agree\\b`, `\\b(?:go|went|come|came|goes) to home\\b`, `\\blisten(?:ed|ing)? (?:music|the radio|songs?)\\b`].map(x => new RegExp(x, /^\\ban /.test(x) ? 'g' : 'gi'));   // "an" in small letters only: An is a name
+  const slips = t => { const x = String(t || '').replace(/[‘’]/g, "'"); return SLIP.reduce((n, re) => n + (x.match(re) || []).length, 0); };
   /* words and sentences in a typed paragraph (a sentence = 3+ words ending in . ! ? or the end of the text) */
   function paraStats(txt) {
     const t = String(txt || '').trim(); const words = t ? t.split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length : 0;
@@ -552,5 +578,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { tickEvery, applyOverrides, paraStats, gapsTyped, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { tickEvery, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });

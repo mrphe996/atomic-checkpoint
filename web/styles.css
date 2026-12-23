@@ -3290,7 +3290,9 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcprint .pcsecname{background:none;color:#000;border:0;border-bottom:2px solid #000;border-radius:0;padding:4px 0;font-family:CamdayPicto,Arial,sans-serif;break-after:avoid}
 .pcwrote{white-space:pre-line}.pcgaps{display:flex;flex-wrap:wrap;gap:4px 14px}.pcgaps .ok,.pcpoints .ok{color:#1D6B2A}.pcgaps .no,.pcpoints .no{color:#B0002B}.pcpoints{list-style:none;margin:4px 0 10px;padding:0}.pcpoints li{padding:2px 0}
 .pcprint .pctext{border:1px solid #000;border-radius:0;background:#fff;break-inside:avoid}.pcprint .pctext p,.pcprint .pctext h4{font-family:CamdayPicto,Arial,sans-serif}
-.pcq .cloze{line-height:2.5}.pcq .cloze,.pcclozep{white-space:pre-line}
+.pcq .cloze{line-height:2.7}.pcq .cloze .gap{width:17ch;max-width:100%}.pcqbody>.lpics .lpic{min-width:0}.pcqbody>.lpics .lpe svg{max-width:100%;height:auto}
+@media (max-width:640px){.pcqbody>.lpics{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pcqbody>.lpics .lpic{padding:4px 2px}.pcqbody>.lpics .lpe{padding:4px 0}}
+.pcq .cloze,.pcclozep{white-space:pre-line}
 .pcclozep{line-height:2.4}.pcgap{display:inline-block;min-width:150px;border-bottom:1.5px dotted #000;margin:0 4px}
 .pctotal{text-align:right;font-weight:700;margin:4px 0 0}
 .pcfront{border-bottom:2px solid #000;padding:0 0 18px;margin:0 0 10px}
@@ -3305,6 +3307,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .top,body.pc-print footer,body.pc-print .pcprintbar,body.pc-print .crumb2,body.pc-print .demobar,body.pc-print .stagebar{display:none!important}
   body.pc-print .pcprint{border:0;padding:12mm 14mm;max-width:none}
   body.pc-print .pcfront{break-after:page}body.pc-print .pcq,body.pc-print .pcmstab tr{break-inside:avoid}
+  body.pc-print .pcprint.eng .pcq{break-inside:auto}body.pc-print .pcprint.eng .pcpart{break-inside:avoid}body.pc-print .pcprint.eng .pctotal{break-before:avoid}   /* a reading text with its questions is longer than a page */
   body.pc-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .pcpfoot{flex-wrap:wrap}.pcdls{display:flex;gap:6px;width:100%;order:3;margin-top:2px}

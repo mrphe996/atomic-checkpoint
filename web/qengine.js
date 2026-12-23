@@ -352,8 +352,8 @@
     if (o.note) root.append(el('p', { class: 'lstn-note' }, o.note));
     const words = el('div', { class: 'lstn-words listenwords', hidden: true }); root.words = words;
     if (o.lines && o.lines.length) {   // the words, as a conversation (only after a first try)
-      const who = [...new Set(o.lines.map(x => x[0]))], face = ['girl', 'boy', 'adult', 'teacher'];
-      words.append(...o.lines.map(([w, t]) => el('div', { class: 'lstn-b s' + (who.indexOf(w) % 2) }, el('span', { class: 'lstn-who' }, pic(face[who.indexOf(w) % face.length], 40), el('b', {}, w)), el('p', {}, t))));
+      const who = [...new Set(o.lines.map(x => x[0]))], face = ['girl', 'boy', 'adult', 'teacher'], TYPE = { girl: 'girl', boy: 'boy', woman: 'mother', man: 'father', grandma: 'grandma', grandpa: 'grandpa', guide: 'microphone' };   // a line may say who speaks: [name, words, type]
+      words.append(...o.lines.map(([w, t, k]) => el('div', { class: 'lstn-b s' + (who.indexOf(w) % 2) }, el('span', { class: 'lstn-who' }, pic(TYPE[k] || face[who.indexOf(w) % face.length], 40), el('b', {}, w)), el('p', {}, t))));
       const show = el('button', { type: 'button', class: 'lstn-show', onclick: () => { if (o.canShow && !o.canShow()) { show.replaceChildren(...btnL('book', 'Answer first, then read the words')); return; } words.hidden = !words.hidden; show.replaceChildren(...btnL('book', words.hidden ? 'Show the words' : 'Hide the words')); } }, ...btnL('book', 'Show the words'));
       deckRow.append(show);
     }
