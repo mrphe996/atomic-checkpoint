@@ -131,6 +131,8 @@
       if (la && lt && la.toLowerCase() !== lt.toLowerCase()) return false; if (la && !lt && /\blines?\b|equation of/i.test(q.prompt || '')) return false;
       const u = parseNum(a), v = parseNum(txt); return u != null && v != null && near(v, u, 1e-9); });
   }
+  // ESL: "Will you swim today, Dad?", "Tom, why did you run home?": the name of the person one speaks to is not part of the answer (a name out of the question; three words or more are left)
+  const noName = (q, t) => { const cut = (m, n) => q.prompt.includes(n) ? '' : m, u = t.trim().replace(/^([A-Z][a-z]+), (?=\S)/, cut).replace(/, ?([A-Z][a-z]+)(?=[?.!]*$)/, cut); return u.split(/\s+/).length > 2 ? u : t; };
   /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
      that contains one of them also matches the others, so a point written from one model wording accepts other wording. */
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -366,7 +368,7 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt); out.frac = out.ok ? 1 : 0;
+        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)); out.frac = out.ok ? 1 : 0;
         if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }
       case 'expr': {

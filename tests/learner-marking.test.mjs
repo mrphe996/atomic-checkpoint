@@ -80,3 +80,9 @@ test('explanations: a denied key word, "I am not sure" and free numbers (MARKER-
   for (const [id, [yes, no]] of Object.entries(T)) { yes.forEach(a => assert.equal(g(id, a).frac, 1, id + ' ' + a)); no.forEach(a => assert.ok(g(id, a).frac < 1, id + ' ' + a)); }
   for (const q of all.filter(q => q.type === 'explain')) { assert.equal(g(q, q.model).frac, 1, q.id); for (const t of ['I do not know the answer to this question yet.', 'I am not sure because I do not know the answer.']) assert.equal(g(q, t).frac, 0, q.id + ' ' + t); }
 });
+test('ESL: the name of the person one speaks to is not part of the answer (MARKER-NAME-01)', () => {
+  const q = { id: 'e3u08s3a03', type: 'short', strict: true, prompt: 'The question is missing. Mai: “___?” Dad: “No, I won\'t. The sea is too cold!”', accept: ['Will you swim today?'] };
+  for (const a of ['Will you swim today, Dad?', 'Dad, will you swim today?', 'will you swim today, Dad']) assert.ok(g(q, a).ok, a);
+  for (const a of ['Will you swim today, Leo?', 'Will you swim, Dad?', 'Dad']) assert.ok(!g(q, a).ok, a);
+  assert.ok(!g({ ...q, prompt: 'Who is the tallest: Tom, Leo or Ben? Type one name.', accept: ['Tom'] }, 'Tom, Leo').ok);   // two names are two answers
+});
