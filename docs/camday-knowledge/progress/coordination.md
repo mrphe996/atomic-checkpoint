@@ -729,3 +729,8 @@ Technical:
 - All in staging; what was done and what is open: `progress/esl.md`. Files: `web/content/stage23-29*`, `web/media/practice/s23-s29`, `tools/esl_apply.mjs`, `content/authoring/esl_pics.json`. No Maths or Science lesson was changed.
 - Shared code: `shared/grade-core.js` leaves out the name of the person one speaks to in an ESL short answer (MARKER-NAME-01); a worksheet prints a long text once (`web/app.js` printQ, `web/docs.js`). Staging `api` v136 is pinned to 8d1273ee: same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin abb9bc25.
 - Corrected for the Science lane: the number of questions of 24 units in `web/content/stage3-6.json` (two more per lesson since d6d89451; `tests/primary-content.test.mjs` failed) and `web/content/stats.json` (`python3 tools/build_stats.py` after content changes).
+
+## 14. ESL Unit Test: the parts of one recording stay together (Claude, thread "Dashboard Admin", 23 Dec 2026)
+- Owner's report: after the first question of a recording, "Next question" opened a page that looked like a new question. Now neighbours that share a recording or a reading text are one question with parts 1.1, 1.2 … on one page, one player, two plays as before. `ExamTools.paperGroups` (shared/exam-tools.js + web copy), `examRoom` with `parts: true` (ESL Unit Tests only), `web/styles.css` (.expart). LISTEN-GROUP-01.
+- Not changed: question ids, order, marks, the marker, `api`, content, Stages 1-2, Maths and Science papers.
+- ESL Progress Check (5 papers a stage, all skills, listening only on the platform) belongs to the chat "main"; it has pushed nothing yet.

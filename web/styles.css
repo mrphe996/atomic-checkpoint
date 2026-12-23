@@ -3384,3 +3384,8 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .skhero{display:flex;flex-direction:column;gap:14px;padding:28px 24px;border-radius:20px;background:#E8F9E8}
 .skhero span{display:flex;gap:12px;flex-wrap:wrap}.skhero .skbtn{width:160px}
 .sk.skmap{width:100%;aspect-ratio:4/3;height:auto;border-radius:20px}
+/* one recording or text with its parts 1.1, 1.2 … on one page (LISTEN-GROUP-01) */
+.expart{border-top:2px solid var(--line);padding-top:18px;margin-top:22px;scroll-margin-top:90px}
+.exq .expart .qp{font-size:20px!important;margin:10px 0}
+.exparth{align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.expn{font-size:18px;font-weight:700;color:var(--ink)}
