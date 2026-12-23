@@ -73,6 +73,9 @@
   const plainOf = list => (list || []).find(a => !(String(a)[0] === '/' && String(a).lastIndexOf('/') > 0)) || '';
 
   /* ---------------- grading ---------------- */
+  /* the words typed in the gaps, in the order of the gaps. The page keeps each one under the number of its gap, and Progress Check papers number
+     their gaps from {1}: index 0 stays empty (MARKER-GAP-01, 23 Dec 2026). */
+  const gapsTyped = (q, r) => { const a = Array.isArray(r) ? r : []; return !String(a[0] || '').trim() && /^[^{]*\{1\}/.test(q.text || '') ? a.slice(1) : a; };
   function grade(q, r) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
     if (r == null) { out.fb.push('You haven\'t answered yet.'); return out; }
@@ -204,7 +207,7 @@
         break;
       }
       case 'cloze': {
-        const a = Array.isArray(r) ? r : []; if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
+        const a = gapsTyped(q, r); if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
         const hits = q.blanks.map((b, i) => typedOk(a[i], b, q.strict)); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
         if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Re-read the whole sentence: which science word makes it true?'); } break;

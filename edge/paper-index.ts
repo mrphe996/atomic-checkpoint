@@ -1,8 +1,8 @@
 // Edge Function `paper`: Progress Check papers (public.pc_papers), sat in the exam room and marked here, so keys never reach the browser.
 // POST { action, ... }: list {stage} · get {id, learnerId} · start {id, learnerId} · quit {id, learnerId} · submit {id, learnerId, answers, clientKey, meta} · mine {learnerId} · result {id, learnerId, n?}
 // Deploy: index.ts + grade-core.js + paper-core.js (copies of shared/), verify_jwt off (the user is checked here).
-import './grade-core.js';
-import './paper-core.js';
+import '../shared/grade-core.js';
+import '../shared/paper-core.js';
 const PC = (globalThis as any).PaperCore;
 const env = (k: string) => Deno.env.get(k) || '';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
