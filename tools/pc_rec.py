@@ -2,17 +2,18 @@
   python3 tools/pc_rec.py plan <paper.txt> …    -> blocks of lines, one voice each: title, voice id, speed, text. Send each as ONE text_to_speech call (split "none", wait_seconds 5,
                                                    options {"language":"en","speed":…}); a text of 2,000 characters or more is written to a file and named by its line "sha256:…:path".
                                                    Lines are remembered: after a change of the script, plan gives the changed lines only.
-  get_job <id> for every block (_save_result_to_file true) when it is finished, then
-  python3 tools/pc_rec.py cut                   -> cuts the audio of every new block at its pauses into one clip a line and compares each clip with its line
+  get_job <id> for every block when it is finished (1 to 5 minutes), then
+  python3 tools/pc_rec.py cut 'pcr-131=https://…' … -> cuts the audio of a block at its pauses into one clip a line and compares each clip with its line
   python3 tools/pc_rec.py build <paper.txt> …   -> joins the clips, compares them with the script by speech recognition, sets speed and loudness,
                                                    writes web/media/papers/<id>/<n>.mp3 (it skips the files that are there)
 Who speaks: the paper field `cast: Kate girl, Leo boy2, Mr Reed man2, Narrator guide` (girl, boy, woman, man, grandma, grandpa, guide; "2" = the second voice of the type).
 Voices: content/private/align/esl/voices.json. Clips, the memory of titles and the speech recognition model (github k2-fsa/sherpa-onnx, asr-models, sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2): ~/esl-work, not /tmp (it was emptied once, 23 Dec 2026)."""
 import difflib, glob, hashlib, json, os, re, subprocess, sys
 import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.expanduser('~/esl-work/'); MAP = TMP + 'pcmap.json'; CL = TMP + 'clips/'; SR = 44100
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.expanduser('~/esl-work/'); MAP = TMP + 'pcmap.json'; CL = TMP + 'clips/'; HF = TMP + 'heard.json'; SR = 44100
 V = json.load(open(ROOT + '/content/private/align/esl/voices.json')); M = json.load(open(MAP)) if os.path.exists(MAP) else {}; os.makedirs(CL, exist_ok=True)
 SPEED = {'Alice': 0.88, 'Emmaline': 0.71, 'Lucy': 0.7, 'Peter': 0.73, 'Adam Greene': 0.76, 'Juliet': 0.73, 'Adela': 0.75, 'James': 0.8, 'Andrew': 0.72, 'Harriet': 0.75, 'Grandfather Joe': 0.75}   # so that every voice reads about 145 words a minute (measured 23 Dec 2026)
+PACE = {'1': 112, '2': 118, '3': 130, '4': 135}   # words a minute at most, by stage (150 from Stage 5): young learners need slow and clear speech
 
 
 def paper(f):
@@ -67,18 +68,13 @@ def clips():
     return C
 
 
-def cut(titles):
-    """the audio of a block (get_job, _save_result_to_file true) -> one clip a line: cut in the long pauses, every clip compared with its line"""
-    J = {}
-    for f in sorted(glob.glob('/tmp/claude-tool-results/*/toolu_*.txt'), key=os.path.getmtime):
-        try: d = json.load(open(f))
-        except Exception: continue
-        for j in (d.get('jobs') or [d.get('job') or d]) if isinstance(d, dict) else []:
-            if isinstance(j, dict) and j.get('status') == 'completed' and j.get('audio_url') and j.get('title') in M: J[j['title']] = j['audio_url']
-    for t in titles or [x for x in J if M[x] and not os.path.exists(f'{CL}{x}-01.mp3')]:
-        if t not in J: print(t, 'no finished audio in the saved results'); continue
+def cut(pairs):
+    """title=url of a finished block (get_job) -> one clip a line: cut in the long pauses, every clip compared with its line"""
+    H = json.load(open(HF)) if os.path.exists(HF) else {}   # what was heard, kept for `build`: no clip is recognised twice
+    for pair in pairs:
+        t, url = pair.split('=', 1)
         big = CL + t + '.big.mp3'
-        if not os.path.exists(big): subprocess.run(['curl', '-sS', '-L', '-o', big, J[t]], check=True)
+        if not os.path.exists(big): subprocess.run(['curl', '-sS', '-L', '-o', big, url], check=True)
         x = pcm(big, SR); e = np.convolve(np.abs(x), np.ones(882) / 882, 'same'); on = e > max(0.003, np.sort(e)[int(len(e) * .95)] * 0.04); L = M[t]; best = None
         for gap in (1.7, 1.5, 1.3, 1.1, 0.95):   # the shortest pause that counts as the end of a line
             i = np.where(on)[0]; jump = np.where(np.diff(i) > gap * SR)[0]; a = np.r_[i[0], i[jump + 1]]; b = np.r_[i[jump], i[-1]]; P = [(u, v) for u, v in zip(a, b) if v - u > .12 * SR]
@@ -88,9 +84,9 @@ def cut(titles):
         for n, ((u, v), x4) in enumerate(zip(best, L), 1):
             y = x[max(0, u - int(.08 * SR)):v + int(.15 * SR)]; c = f'{CL}{t}-{n:02d}.mp3'
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', c], input=(np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
-            m = difflib.SequenceMatcher(None, norm(x4[3]), norm(heard(pcm(c, 16000))), autojunk=False).ratio()
-            if m < .6: bad += 1; print(f'   {t}-{n:02d} {m:.2f} {x4[3][:60]!r} heard {heard(pcm(c, 16000))[:60]!r}')
-        print(f'{t}: {len(L)} clips, {bad} to look at')
+            h = H[f'{t}-{n:02d}'] = heard(pcm(c, 16000)); m = difflib.SequenceMatcher(None, norm(x4[3]), norm(h), autojunk=False).ratio()
+            if m < .6: bad += 1; print(f'   {t}-{n:02d} {m:.2f} {x4[3][:60]!r} heard {h[:60]!r}')
+        json.dump(H, open(HF, 'w')); print(f'{t}: {len(L)} clips, {bad} to look at')
 
 
 R = None
@@ -113,7 +109,7 @@ norm = lambda t: re.findall(r"[a-z0-9']+", t.lower().replace('’', "'").replace
 
 
 def build(files):
-    C = clips()
+    C = clips(); H = json.load(open(HF)) if os.path.exists(HF) else {}
     for f in files:
         pid, recs, cast = paper(f)
         for rec, turns in recs.items():
@@ -128,15 +124,15 @@ def build(files):
                 x = pcm(c, SR); e = np.convolve(np.abs(x), np.ones(441) / 441, 'same'); on = np.where(e > max(0.004, e.max() * 0.02))[0]; x = x[max(0, on[0] - int(.03 * SR)):min(len(x), on[-1] + int(.12 * SR))].copy()
                 x *= 0.09 / max(1e-4, np.sqrt((x[np.abs(x) > 0.02] ** 2).mean())); F = int(.01 * SR); x[:F] *= np.linspace(0, 1, F); x[-F:] *= np.linspace(1, 0, F)
                 # a pause before every turn; a long one before the narrator opens the next conversation, and time to look at the pictures after the question
-                if i: P.append(np.zeros(int((2.4 if cast[who][1] == 'Alice' else 1.4 if cast[turns[i - 1][0]][1] == 'Alice' else 0.45 if turns[i - 1][0] != who else 0.8) * SR), np.float32))
+                if i: P.append(np.zeros(int((2.4 if cast[who][1] == 'Alice' else 1.4 if cast[turns[i - 1][0]][1] == 'Alice' else 0.45 if turns[i - 1][0] != who else 0.8) * (1.5 if pid[3] in '12' else 1) * SR), np.float32))
                 P.append(x)
             y = np.clip(np.concatenate(P), -1, 1); w = f'{TMP}rec-{pid}-{rec}.wav'
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', w], input=(y * 32767).astype(np.int16).tobytes(), check=True)
-            want, got = norm(' '.join(t for _, t in turns)), norm(heard(pcm(w, 16000))); sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
-            diff = [(' '.join(want[a:b]), ' '.join(got[c:d])) for op, a, b, c, d in sm.get_opcodes() if op != 'equal']; speech = sum(len(p) for p in P if np.abs(p).max() > 0) / SR; wpm = len(want) / speech * 60; r = min(1.0, 150 / wpm)
+            want, got = norm(' '.join(t for _, t in turns)), norm(' '.join(H[C[k][0]] for k in K) if all(C[k][0] in H for k in K) else heard(pcm(w, 16000))); sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
+            diff = [(' '.join(want[a:b]), ' '.join(got[c:d])) for op, a, b, c, d in sm.get_opcodes() if op != 'equal']; speech = sum(len(p) for p in P if np.abs(p).max() > 0) / SR; wpm = len(want) / speech * 60; r = min(1.0, PACE.get(pid[3], 150) / wpm)
             print(f'{pid} {rec}: {len(y) / SR:.0f} s, {wpm:.0f} words a minute, match {sm.ratio():.3f}', [d for d in diff if d[0].replace(' ', '') != d[1].replace(' ', '')][:12])
-            if r < 0.84: print('   TOO FAST, record again'); continue
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', (f'atempo={r:.3f},' if r < 0.99 else '') + 'loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.4', '-ar', '44100', '-ac', '1', '-b:a', '64k', out], check=True)
+            if wpm > 180: print('   TOO FAST, record again'); continue
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', (f'rubberband=tempo={r:.3f}:formant=preserved,' if r < 0.99 else '') + 'loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.4', '-ar', '44100', '-ac', '1', '-b:a', '64k', out], check=True)
 
 
 if __name__ == '__main__': {'plan': plan, 'cut': cut, 'build': build}[sys.argv[1]](sys.argv[2:])

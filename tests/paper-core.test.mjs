@@ -314,8 +314,8 @@ t('English papers: recording, pictures, framed text and a piece of writing', () 
 });
 t('@neat: one slip is let through, greeting and name lines need no full stop', () => {
   const ok = x => G.grade({ type: 'para', qn: 1, pts: 1, rubric: [{ pt: 'n', kw: ['@neat'] }] }, x, true).ok;
-  for (const x of ['Hi Sam,\nI went to the park. It was fun!\nLove\nMia', '“Look!” said Tom. “A whale!” shouted Mia. We ran at 7 a.m. to see it.', 'We had fun. it was hot.']) assert.ok(ok(x), x);
-  for (const x of ['hi sam, i went to the park it was fun', 'I dont like it. I cant go.', 'We like it because it is big']) assert.ok(!ok(x), x);
+  for (const x of ['Hi Sam,\nI went to the park. It was fun!\nLove\nMia', '“Look!” said Tom. “A whale!” shouted Mia. We ran at 7 a.m. to see it.', 'We had fun. it was hot.', 'i can see a bird. It is brown.', 'My shoe is on saturday\'s bus. Can you help me? Thanks, Leo']) assert.ok(ok(x), x);
+  for (const x of ['hi sam, i went to the park it was fun', 'i can see a bird. it is brown.', 'We went there. It was fun. Then on sunday we went home', 'I dont like it. I cant go.', 'We like it because it is big']) assert.ok(!ok(x), x);
 });
 t('@clean: common grammar mistakes, one is let through; good English is left alone', () => {
   const ok = x => G.grade({ type: 'para', qn: 1, pts: 1, rubric: [{ pt: 'n', kw: ['@clean'] }] }, x, true).ok;

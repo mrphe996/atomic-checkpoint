@@ -460,11 +460,13 @@
     return out;
   }
   /* '@neat', a point of a writing task in a Progress Check paper: sentences start with a capital letter and end with . ! or ?, "I", days and months have a capital letter and
-     short forms have their apostrophe. One slip is let through; a short line (greeting, name, title) needs no full stop, words after "…!" do not need a capital. */
+     short forms have their apostrophe. One slip is let through; a short line (greeting, name, title) and a goodbye at the end need no full stop, words after "…!" do not need a capital. */
+  const BYE = /^(?:from|love|yours|best|kind|warm|bye|goodbye|see you|your|regards|thanks|thank you|cheers|hugs|take care)\b/i;
   function neat(txt) {
-    const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); let n = 0, bad = (t.match(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english)s?\b|\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g) || []).length;
+    let n = 0, bad = 0; const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english)s?\b|\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g, () => { bad++; return 'X'; });   // X: a small "i" at the start is one slip, not two
     t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(l => { const S = l.replace(/([.!?]+["')]*)\s+/g, '$1\u0001').split('\u0001').filter(Boolean);
-      S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++; if (!/[.!?]["')]*$/.test(x) && !(S.length === 1 && x.split(/\s+/).length < 7)) bad++; }); });
+      S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++;
+        if (!/[.!?]["')]*$/.test(x) && !(x.split(/\s+/).length < 7 && (S.length === 1 || i === S.length - 1 && BYE.test(x)))) bad++; }); });   // "Thanks, Leo" at the end needs no full stop either
     return n > 1 && bad < 2;
   }
   /* '@clean': the common grammar mistakes of learners that a pattern can see ("we was", "he go", "didn't went", "more better", "a old man"); one is let through */

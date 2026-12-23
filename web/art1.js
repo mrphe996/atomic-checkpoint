@@ -152,7 +152,7 @@
     box: () => `<path ${O} fill="#E0A85A" d="M24 54h72v52H24z"/><path ${O} fill="#C98B2B" d="M24 54l-12-14h72l12 14z"/><g ${A('artTip', 2.4, '100% 100%')}><path ${O} fill="#F2C58A" d="M96 54l12-18H40l-16 18z" opacity=".001"/><path ${O} fill="#F2C58A" d="M96 54l14-16-14-10-14 26z"/></g>
       <path ${o} fill="none" d="M44 72h32"/>`,
     in: () => `<g ${A('artPeek', 2.4)}>${duck(60, 62, .9)}</g><path ${O} fill="#E0A85A" d="M24 64h72v44H24z"/><path ${O} fill="#C98B2B" d="M24 64l-10-12h92l-10 12z"/>`,
-    on: () => `<path ${O} fill="#E0A85A" d="M24 70h72v40H24z"/><g ${A('artBounce', 1.4, '50% 100%')}>${duck(60, 54, .9)}</g>`,
+    on: () => `<path ${O} fill="#E0A85A" d="M24 70h72v40H24z"/><g ${A('artBounce', 1.4, '50% 100%')}>${duck(60, 69, .9)}</g>`,
     under: () => `<path ${O} fill="#C98B2B" d="M10 46h100v10H10z"/><path ${O} fill="none" d="M20 56v54M100 56v54"/><g ${A('artWave2', 2)}>${duck(60, 96, .8)}</g>`,
     bed: () => `<path ${O} fill="#8A5A3B" d="M10 50v56M110 70v36M10 90h100"/><path ${O} fill="#fff" d="M16 62h22v18H16z"/><g ${A('artChew', 3, '50% 100%')}><path ${O} fill="#3E7BD6" d="M38 72h66v18H38z"/></g>
       <circle ${O} fill="${SKIN[1]}" cx="30" cy="66" r="9"/><text x="44" y="46" font-family="sans-serif" font-weight="800" font-size="16" fill="#3E7BD6" style="animation:artZz 2s linear infinite">z</text>`,
