@@ -177,9 +177,10 @@ window.CamDocs = (function () {
 
   // one worksheet question in the Check Progress layout (pcSheet in web/app.js, styled by its .pc* CSS): number in the left column,
   // the part with its answer space and [marks] on the right, then [Total: n] — one design for papers and worksheets
-  function question(q, n, maths) {
+  function question(q, n, maths, seen) {   // seen: long texts already printed on this worksheet -> the number of their first question
     const mk = marksOf(q), t = q.type, pb = h('div', { class: 'pcpbody' }), qb = h('div', { class: 'pcqbody' });
-    if (q.ctx || q.data) qb.append(h('div', { class: 'pclead' }, paras(q.ctx), q.fig && t !== 'scale' ? fig(q.fig) : null, q.data ? [q.data.caption ? rich(q.data.caption, 'p') : null, table(q.data, 'pctable')] : null));
+    const again = seen && String(q.ctx || '').length > 300 && seen.get(q.ctx); if (seen && q.ctx && !again) seen.set(q.ctx, n);
+    if (q.ctx || q.data) qb.append(h('div', { class: 'pclead' }, paras(again ? `Use the text above question ${again}.` : q.ctx), q.fig && t !== 'scale' ? fig(q.fig) : null, q.data ? [q.data.caption ? rich(q.data.caption, 'p') : null, table(q.data, 'pctable')] : null));
     if (t === 'cloze') pb.append(rich(String(q.text || '').replace(/\{\d+\}/g, ' ______________ '), 'p', { class: 'pcclozep' }));
     const pr = cleanPrompt(q.prompt); if (t !== 'cloze' || pr) pb.append(...String(pr).split('\n').filter(Boolean).map(x => rich(x, 'p', { class: 'pcprompt' })));
     if (q.ctx || q.data) { /* picture already in the lead */ }
@@ -351,8 +352,8 @@ window.CamDocs = (function () {
       box: [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the worksheet.', 'Show your working for any calculation.', ...(o.maths ? ['You may use a ruler. Use a calculator only if a question says so.'] : [])]],
         ['INFORMATION', [`This worksheet has ${list.length} questions. The total mark is ${tot}.`, 'The number of marks for each question is shown in brackets [ ].',
           ...(lv ? [byLevel(list).filter(g => g.k).map(g => `${LEVEL[g.k]}: ${g.xs.length} questions`).join(' · ')] : []), `When you finish, check your answers on Camday (Lesson ${o.sec.id}, worked solutions).`]]] });
-    const blocks = [];
-    byLevel(list).forEach(g => { if (g.k) blocks.push({ el: lvlHead(g.k, g.xs), keep: true }); g.xs.forEach(x => blocks.push({ el: question(x.q, x.n, o.maths) })); });
+    const blocks = [], seen = new Map();
+    byLevel(list).forEach(g => { if (g.k) blocks.push({ el: lvlHead(g.k, g.xs), keep: true }); g.xs.forEach(x => blocks.push({ el: question(x.q, x.n, o.maths, seen) })); });
     const end = paperFoot({ line: `Camday ${kind} · ${o.subject} · ${unitLine(o)}`, codeLine: `Code ${code} · ${copyOf(o)}`, code, icon: o.icon });
     return paginate(blocks, Object.assign(base(o, kind), { cls: 'pcprint', front, end }, docFoot(o, kind, code)));
   }

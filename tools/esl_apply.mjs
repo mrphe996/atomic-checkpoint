@@ -85,6 +85,18 @@ export function problems(q, e, test) {
   if (e.q && test && ['short', 'mcq', 'cloze'].includes(q.type) && !q.reason) p.push('why (the reason) is empty');
   return p;
 }
+// a question that speaks of the lesson text shows it (ESL-TEXT-01), and a lesson has one version of its text (title, then the paragraphs)
+const plain = t => String(t).replace(/\*\*/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim();
+const SPEAKS = /\b(?:in|from|to|with|use) the text\b|\bthe text again\b|\baccording to the text\b|\b(?:last|first|second|third|end|beginning|title)\b[^.?!]{0,30} of the (?:text|story|article|poem|blog|report|interview)\b|\bparagraphs? \d/i;
+export function lessonText(u) {
+  let n = 0; for (const s of u.sections) { const i = (s.lesson || []).find(b => b.k === 'idea' && b.t !== 'New words'); if (!i) continue;
+    const bare = i.p.map(plain).join('\n'), T = plain(i.t) + '\n' + i.p.map(x => x.replace(/\*\*/g, '')).join('\n'), name = plain(i.t).toLowerCase(), same = c => { const x = plain(c); return x === bare || x === plain(i.t) + '\n' + bare; };
+    const words = new Set(bare.toLowerCase().match(/[a-z']{5,}/g));
+    for (const k of ['req', 'prac', 'adv', 'more']) for (const q of s[k] || []) { if (q.type === 'repeat') continue; if (q.ctx) { if (q.ctx !== T && same(q.ctx)) { q.ctx = T; n++; } continue; } if (q.listen) continue;
+      const p = plain(q.prompt), read = !s.rd && /^Reading/.test(q.skill) && !/"[^"]{25,}"|:\n/.test(p) && ((p.match(/(?<=[a-z,] )[A-Z][a-z]{2,}/g) || []).some(x => new RegExp(`\\b${x}\\b`).test(bare)) || new Set((p.toLowerCase().match(/[a-z']{5,}/g) || []).filter(x => words.has(x))).size > 2);
+      if (name.length > 5 && p.toLowerCase().includes(name) || SPEAKS.test(p) || read) { q.ctx = T; n++; } } }
+  return n;
+}
 function main(args) {
   const check = args.includes('--check'), U = {}, at = {}, bad = [], done = { new: 0, patch: 0, spare: 0 }, touched = new Set(), spare = new Set();
   for (const f of fs.readdirSync(KEYED).filter(f => /^stage2[1-9]-unit\d+\.json$/.test(f))) { const u = U[f] = JSON.parse(fs.readFileSync(path.join(KEYED, f), 'utf8'));
@@ -97,6 +109,7 @@ function main(args) {
       const kid = /^e[12]u/.test(e.id); if (kid && !(e.part && /g\d\d$/.test(e.id))) throw new Error('Stages 1-2: only the Grammar round, with "part"');
       const q = kid ? young(e, old) : e.q ? build(e, old, test) : patch(e, old), p = kid ? youngProblems(q, e) : problems(q, e, test); if (!U[f].objectives[q.obj]) p.push('unknown obj ' + q.obj);
       if (p.length) { bad.push(`${e.id}: ${p.join('; ')}`); continue; } box[i] = q; touched.add(f); at[e.id].changed = true; at[e.id].isNew = !!(e.q || e.part); done[e.q || e.part ? 'new' : 'patch']++; } catch (err) { bad.push(`${e.id}: ${err.message}`); } }
+  if (args.includes('--texts')) for (const f of Object.keys(U)) if (/^stage2[3-9]/.test(f)) touched.add(f);
   for (const f of touched) { const u = U[f], P = new Map();   // the whole unit as it will be
     for (const s of u.sections) { const seen = new Map(); for (const k of ['req', 'prac', 'adv', 'more', 'grq']) for (const q of s[k] || []) { if (spare.has(q.id) || ['match', 'order', 'repeat'].includes(q.type)) continue; const x = key(q); if (seen.has(x) && (at[q.id].isNew || at[seen.get(x)].isNew)) bad.push(`${q.id}: the same question as ${seen.get(x)} in the lesson`); seen.set(x, q.id); P.set(x, q.id); } }
     const A = new Map(u.tests.A.map(q => [key(q), q.id])); for (const t of 'AB') for (const q of u.tests[t]) { const x = key(q); if (at[q.id].isNew && P.has(x)) bad.push(`${q.id}: repeats Practice ${P.get(x)}`); if (t === 'B' && A.has(x) && (at[q.id].isNew || at[A.get(x)].isNew)) bad.push(`${q.id}: the same as paper A ${A.get(x)}`); } }
@@ -106,8 +119,9 @@ function main(args) {
     for (const s of w.sections) { for (const k of ['req', 'prac', 'adv', 'more', 'grq']) if (s[k]) s[k] = s[k].map(q => pub(q, false)); const r = s.rd; if (r) { for (const k of ['close', 'lang']) if (r[k]) r[k] = r[k].map(q => pub(q, false)); for (const k of ['first', 'write']) if (r[k]) r[k] = pub(r[k], false); } }
     for (const t of 'AB') w.tests[t] = w.tests[t].map(q => pub(q, true));
     for (const s of [...w.sections, ...u.sections]) if ((s.more || []).some(q => spare.has(q.id))) { s.reserve = [...(s.reserve || []), ...s.more.filter(q => spare.has(q.id)).map(q => ({ ...q, pool: 'more' }))]; s.more = s.more.filter(q => !spare.has(q.id)); }
+    if (/^stage2[3-9]/.test(f)) { done.text = (done.text || 0) + lessonText(w); lessonText(u); }
     saveWeb(f, raw, w); fs.writeFileSync(path.join(KEYED, f), JSON.stringify(u)); }
-  console.log(touched.size, 'units written'); return 0;
+  console.log(touched.size, 'units written' + (done.text ? `, the lesson text put above ${done.text} questions` : '')); return 0;
 }
 // a content file keeps its own way of writing (spaces after : and , or none; \u escapes or real letters)
 export function saveWeb(f, raw, w) { const out = /": /.test(raw.slice(0, 300)) ? pySep(w) : JSON.stringify(w); fs.writeFileSync(path.join(WEB, f), /\\u[0-9a-f]{4}/.test(raw.slice(0, 5000)) ? out.replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) : out); }
