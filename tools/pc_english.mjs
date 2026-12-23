@@ -44,7 +44,7 @@ let all = 0; const OTHER = new Map();
 for (const f of files) {
   const src = fs.readFileSync(f, 'utf8'), bad = [], say = m => bad.push(m); let P; try { P = addNear(PC.parse(expand(src))); } catch (e) { console.log(`${path.basename(f)}: ${e.message}`); all++; continue; }
   const F = FRAME[P.stage], m1 = (q, a) => PC.mark(P, { [q.id]: a }).per[q.id].pts;
-  if (P.minutes !== F[0]) say(`minutes: ${P.minutes}, the frame of Stage ${P.stage} is ${F[0]}`); if (!/^esl[1-9]-[a-e]-p1$/.test(P.id) || P.id !== `esl${P.stage}-${P.set.toLowerCase()}-p1`) say('id: esl<stage>-<set a to e>-p1');
+  if (P.minutes !== F[0]) say(`minutes: ${P.minutes}, the frame of Stage ${P.stage} is ${F[0]}`); if (!/^esl[1-9]-[a-j]-p1$/.test(P.id) || P.id !== `esl${P.stage}-${P.set.toLowerCase()}-p1`) say('id: esl<stage>-<set a to e>-p1');
   SECS.forEach(([name, code]) => { const Q = P.items.filter(q => q.sec === name), n = Q.reduce((t, q) => t + q.pts, 0); if (n !== F[1]) say(`Section ${name}: ${n} marks, not ${F[1]}`); Q.filter(q => q.obj !== code).forEach(q => say(`${q.id}: write ${code} after the type`)); });
   P.items.filter(q => !SECS.some(s => s[0] === q.sec)).forEach(q => say(`${q.id}: section "${q.sec}"?`));
   const byQ = Object.values(P.items.reduce((o, q) => { o[q.qn] = (o[q.qn] || 0) + q.pts; return o; }, {})).join(' '), want = PARTS[P.stage < 3 ? 1 : P.stage < 5 ? 3 : P.stage < 7 ? 5 : 7].join(' '); if (byQ !== want) say(`marks of the questions: ${byQ}; the frame: ${want}`);

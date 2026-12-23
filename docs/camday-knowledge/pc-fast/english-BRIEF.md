@@ -13,7 +13,7 @@ questions), your packet `content/private/pc2/esl/packet<stage>.md` (what the cou
   textbook talk. Kind and safe: no child goes off with a stranger, climbs, swims or makes fire alone; nobody dies; nobody is laughed at.
 - Invented people, places and firms. A fact of the real world only when you are sure of it. Every time, price, sum, age and date adds up.
 - Names from the two countries of the plan (easy to say aloud); within one paper no two names with the same first letter, nobody named like a person of the sample.
-- Hard papers (d, e): same form, same grammar and same words as the stage, but the learner has to put two details together, understand a hint, a change of mind or a feeling that is
+- Hard papers (letters d, e and h, i, j): same form, same grammar and same words as the stage, but the learner has to put two details together, understand a hint, a change of mind or a feeling that is
   not named; texts in the upper half of the word range.
 
 ## The frame (the checker refuses anything else)
@@ -62,10 +62,18 @@ The notes of question 2 follow the order of the talk but not its words; each gap
 - Under each writing part four learner answers as comments: `# ok:` a good one in quite other words than the model, `# ok:` or `# 7:` a second idea, `# 5:` a weak one with grammar mistakes and one point missing (count its marks honestly), `# bad:` a good text about something else.
 Under every `short` answer with a pattern and every `explain`: two `# ok:` in a pupil's words and two `# bad:` (the tempting wrong detail; the words of the question given back).
 
+## What second readers had to repair most in Papers 1–5 (look for it before you hand in)
+- A key that refuses right answers: write down how five different pupils would say it (one word, a whole sentence, another word for it, a time or price in every form) and make the pattern take all five; then the two wrong details, which it must refuse.
+- A second fair answer: for every question read the whole text or script again and look for another sentence that also answers it. Take that sentence out or make the question narrower ("How is the boy going to help at the library?").
+- "Put the words in order" with two right orders, a gap with two right words (with / using, when / while), a second sentence with a second natural form (are having / have been having; just, already, still): one context word more, or all of them in the key.
+- An answer nobody can know from the paper alone (it needs geography, or the script only hints at it): somebody says it once in plain words.
+- "it", "they", "there" with nothing near that they can stand for; a sum, a date or an age that does not add up; a proof point in `explain` that every answer earns.
+
 ## Order of work
 1. Read. 2. Plan each paper in your head: what is heard, what is asked, where the trap is. 3. Write one paper with one Write. 4. `node tools/pc_english.mjs content/private/pc2/esl/<id>.paper.txt` until it says "all right" (it checks frame, keys, letters, lengths, your comments,
 copies of the course). A "copy" line for a common short sentence: change a word. 5. Stages 3–6: `python3 content/private/pc2/esl/pics.py <file>` and look at the picture once. 6. Read `node tools/pc_english.mjs --sheet <file>` as a pupil and answer every part: is there a second right
 answer? is the wrong detail really wrong? does another question give it away? Repair. 7. Next paper.
+At the end: `node tools/pc_english.mjs content/private/pc2/esl/esl<stage>-*.paper.txt` (all papers of the stage at once: it also finds sentences that stand in two papers) and `node content/private/pc2/esl/overview.mjs esl<stage>-` (names, first-letter words and pictures that come twice: change yours, the older papers a–e are finished and stay as they are).
 Final message, under 100 words: what you changed in the plan, what you are unsure of, faults of the tools.
 ## Stages 1–2 (children of 5 to 7 years; the paper is done on a tablet, an adult may sit next to the child)
 The same file and rules, but another frame: **30 minutes, 4 × 5 = 20 marks, 8 questions**. Sample: `esl2-a-p1.paper.txt`. Every word and pattern comes from the list of the stage in `packet12.md`.

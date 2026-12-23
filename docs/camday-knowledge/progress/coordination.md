@@ -736,7 +736,7 @@ Technical:
 - Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production repaired on 24 Dec (34ce9d62).
 
 ## 14. English on production (Claude, 24 Dec 2026, 01:40)
-- `main` = fe416698: the shared code of staging e27e3ba0, ESL content of Stages 3-9 and the 45 English papers. **Maths, Science, End of Unit Tests and the ESL Stage 1-2 lessons are not on production.**
+- `main` = 013a9b25: the shared code of staging e27e3ba0, ESL content of Stages 1-9 (Stages 1-2 followed at 02:00, asked for by the owner: Grammar cards, 111 repaired questions, 221 clips; their Unit Tests are unchanged) and the first 45 English papers. **Maths, Science and the End of Unit Tests are not on production.**
 - The commit HOLD-MS on `main` keeps what Maths and Science learners have there now (old end-of-year exams, three practice sets, one question a page in Unit Tests). Do not merge staging into `main`, do not copy `web/app.js` alone: read `standards/release-to-production.md` first.
 - Production functions: `api` v16 and `paper` v3 import 5f87b7ea, as on staging. Its key pack holds the new keys of Stages 23-29 only: a change of a Maths or Science Unit Test on staging does not reach production.
-- Not done yet: the migrations `pc_level` and `pc_list_takers` on production (they wait for the owner's confirmation in Supabase). Until then the list there calls Papers 4 and 5 "Normal" and shows no number of learners.
+- 01:50: migration `pc_level_and_takers` ran on production after the owner's yes: `pc_papers.level` and the list with level and number of learners are as on staging; Papers 4 and 5 of every English stage say "Hard".

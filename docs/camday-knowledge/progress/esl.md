@@ -50,6 +50,6 @@ Five papers a stage, every skill in each paper (owner, 23 Dec). Ids `esl<stage>-
 1. Nobody has tried the new lessons yet: no child, no real account, no tablet; the recordings were checked by speech recognition, not by ear.
 2. The eleven Stage 7–9 listening questions whose recordings had no words were checked with the audio scripts on 23 Dec: all keys are right.
 3. 32 lessons use an old video of another lesson (videos are never edited by us: the owner decides).
-4. On production since 24 Dec 2026, 01:40: Stages 3-9 and the 45 Progress Check papers (coordination.md, section 14). Not there: the repaired lessons and Grammar cards of Stages 1-2 (the owner has not been asked for them).
+4. On production since 24 Dec 2026: Stages 3-9 and the first 45 Progress Check papers (01:40), the repaired lessons and Grammar cards of Stages 1-2 (02:00). See coordination.md, section 14.
 5. The printed ESL books and lesson PDFs still hold the old texts.
 6. Idea, not started: an End of Unit Test to print for ESL in the form of the school's papers.
