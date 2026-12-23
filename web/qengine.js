@@ -409,7 +409,10 @@
     // ESL grammar questions: Help also offers the grammar part of the lesson video (set by the app: QE.grammarHelp)
     const gHelp = window.QE && window.QE.grammarHelp ? window.QE.grammarHelp(q) : null;
     const gBtn = () => gHelp && el('button', { class: 'btn small ghost grhelp', type: 'button', onclick: () => gHelp.open() }, `▶ Watch the grammar: ${gHelp.name}`);
-    const hintBtn = (q.hint || gHelp) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), q.hint ? el('p', {}, q.hint) : null, gBtn()); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;
+    // no hint of its own: the steps (Maths) or key points (Science) of the lesson it belongs to (set by the app: QE.lessonHelp)
+    const LH = !q.hint && !gHelp && !o.nested && window.QE && window.QE.lessonHelp ? window.QE.lessonHelp(q) : null;
+    const lhBox = () => LH && el('div', { class: 'lhelp' }, el('b', {}, LH.t), el('ol', {}, ...LH.steps.map(t => el('li', {}, t))));
+    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? el('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
@@ -418,7 +421,7 @@
     const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
     function showSolved(g) {
       fb.className = 'fb ok'; fb.innerHTML = '';
-      add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && q.type === 'mcq' ? el('p', {}, g.fb[0]) : null,
+      add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && (q.type === 'mcq' || q.type === 'steps') ? el('p', {}, g.fb[0]) : null,
         q.reason ? el('div', { class: 'why' }, el('b', {}, 'Why it works'), steps(q.reason)) : null,
         (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
@@ -427,7 +430,7 @@
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
       if (!quiet && g && g.fb && g.fb.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...g.fb.slice(0, 3).map(t => el('p', {}, t))));
-      add(fbHead('guide', 'Let\'s reason it through step by step', 'Read each step, then try the similar question'), steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
+      add(fbHead('guide', 'Let\'s reason it through step by step', 'Read each step, then try the similar question'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
         el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), answerText(q)), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
       if (quiet) return;
@@ -459,7 +462,7 @@
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get(); fx('sai');
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
-      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null);
+      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
       checkBtn.textContent = 'Check again'; o.save(rec);
     };
@@ -505,7 +508,7 @@
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
         tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
-        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept[0]), g.why ? el('p', {}, g.why) : null); }
+        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept[0]), ...(g.why ? [el('p', {}, g.why)] : [])); }
         else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), el('p', {}, g.hint || 'Listen again and look at the words.')); }
         o.save && o.save(rec);
       } }, 'Check');

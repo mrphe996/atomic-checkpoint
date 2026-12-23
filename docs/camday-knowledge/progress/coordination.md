@@ -141,6 +141,18 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 (Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
 
+#### Learner marking fixes, 23 Dec 2026 (branch `mv-claude-marker-fixes`, from staging f048b792; NOT merged)
+
+The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes. Staging is not touched; the merge waits for his yes.
+**Claimed on the branch until merged:** `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal` in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`.
+
+- Marker: units after a bare number, × ÷ ±, opposite words, either order in a sum, answer shown in the form asked for, synonyms with `?` (ids in
+  experience/mistakes.jsonl, 23 Dec). Test: `tests/learner-marking.test.mjs` (all public Maths and Science questions).
+- Questions with `qn` (Check Progress) keep the old behaviour, because `tests/pc-grade-snapshot.test.mjs` needs the private papers. They have the same faults
+  (dependent = independent, 2^4 ÷ 3 = 2^4 × 3). To do on the machine with the papers: drop the `q.qn == null` guards, run the snapshot, review the differences.
+- Unit Tests are marked by the staging `api`, pinned to 59580f0f: after the merge it needs the new commit, then `/api/health` (every key must still score full).
+- Not run here: `align_maths_marker`, `align_science_marker`, `pc-grade-snapshot` (private cases), the Playwright e2e tests, `api.test.mjs` (fails on a clean checkout).
+
 ### Owner decisions, 21 Dec 2026
 
 1. **Out-of-stage content: keep it.** The out-of-stage items in CD-UT-01 and `unit-tests-codex.md` and the terms in
