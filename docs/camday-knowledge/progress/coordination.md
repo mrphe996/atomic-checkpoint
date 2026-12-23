@@ -734,3 +734,13 @@ Technical:
 - 45 papers `esl1-a-p1` … `esl9-e-p1` in staging `pc_papers` (326 rows in all; every body equals the local file). Recordings: `web/media/papers/esl*/`. What and how: `progress/esl.md`, `standards/esl.md`, `pc-fast/english-BRIEF.md`.
 - Shared code: `shared/grade-core.js` and `shared/paper-core.js` (English papers: slips word by word, articles, common grammar mistakes, capitals; field `say:`). Maths and Science papers mark as before (240 papers compared). Staging `api` v138 and `paper` v13 are pinned to 5f87b7ea (marker of 5f0316e2): same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin 71fd6676 (`api`) and 2f9f7abc (`paper`).
 - Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production has two until its next release.
+
+## Unit Test A/B balance in 21 units (branch `ab-balance-24dec`, 24 Dec 2026): waits for the keys on staging, do not merge before
+- 29 swaps of questions worth the same marks between A and B; no new question, no changed answer, 30 marks and the same number of questions in every paper. Goals that differ by 6 marks or more between A and B: 30 before, 0 after.
+- List: `content/authoring/ab_swaps.json` (ids only). Page side: `python3 tools/ab_swap.py`, already applied on the branch. Server side: `tools/keys-merge/swap.ts`, not deployed; it moves the same questions inside the sealed pack.
+- Order, on the owner's machine: 1. `python3 tools/ab_swap.py --keys` into `swaps.js`; 2. deploy `keys-swap` on staging only (`condufamthngjudcdtgs`); 3. `?dry=1` has to say 29 merged, 21 swapped, 0 problems; 4. `?sha=<checksum>`;
+  5. merge `ab-balance-24dec` into `staging`; 6. `/api/health`: every paper full; 7. replace `keys-swap` with a 410 stub. Rollback: put the backup of `units.enc` back and revert the merge. Never on the live project.
+- An attempt from before the swap shows the questions it was marked on (`web/app.js`, solutions of an attempt).
+- If staging has moved on and a lesson file clashes at the merge: take the staging file and run `python3 tools/ab_swap.py` again (it only moves the listed questions).
+- This branch replaces `ab-balance`: it is made on staging e27e3ba0 (Unit Test questions that share a text or recording are parts of one question; the swaps split no such group).
+- Release: page and keys of these 21 units go to production together, with the Maths and Science release.
