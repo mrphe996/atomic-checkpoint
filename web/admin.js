@@ -217,7 +217,7 @@
               el('td', { class: 'adq' }, String(q.prompt || '').replace(/^\* Advanced\.\s*/, '').slice(0, 140)), el('td', {}, o ? (o.hidden ? tag(i.test ? 'withdrawn (full marks)' : 'hidden', 'd-VH') : tag('edited', 'd-H')) : ''),
               el('td', { class: 'nowrap' }, el('button', { class: 'btn small', type: 'button', onclick: () => editor(unit, i, o) }, 'Edit'),
                 el('button', { class: 'btn small ghost', type: 'button', onclick: () => busy(() => B().saveQuestion(i.q.id, unit, i.test, !(o && o.hidden), o ? o.public_patch : null, o ? o.key_patch : null), o && o.hidden ? 'Question shown again' : (i.test ? 'Question withdrawn – everyone gets its marks' : 'Question hidden')).then(async () => { Core.dropCache && await Core.dropCache(); render(); }) }, o && o.hidden ? 'Show' : (i.test ? 'Withdraw' : 'Hide')))); })),
-          shown.length > A.show ? el('button', { class: 'btn small', type: 'button', id: 'adMore', onclick: () => { A.show += 60; draw(true); } }, `Show more (${shown.length - A.show} left)`) : '');
+          shown.length > A.show ? el('button', { class: 'btn small', type: 'button', id: 'adMore', onclick: () => { A.show += 60; draw(true); } }, `Show more (${shown.length - A.show} left)`) : null);
       };
       ps.onchange = () => draw(); qs.addEventListener('input', () => { clearTimeout(qs._t); qs._t = setTimeout(() => draw(), 200); }); draw();
       return el('section', { class: 'card' }, el('h3', { style: 'margin-top:0' }, unitLabel(unit)), el('div', { class: 'btnrow' }, ps, qs), out);

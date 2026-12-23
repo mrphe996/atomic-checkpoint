@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="140" viewBox="0 0 360 140" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="360" height="140" fill="#fff"/>
-<rect x="60.0" y="15.0" width="240.0" height="110.0" rx="8" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
-<text x="180.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Price list</text>
-<text x="180.0" y="78.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">melon  $5</text>
-<text x="180.0" y="108.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">bag of apples  $2</text>
-</svg>

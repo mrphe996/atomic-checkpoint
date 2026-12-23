@@ -25,11 +25,8 @@ with sync_playwright() as p:
             v = pg.evaluate("(v => v ? (v.getAttribute('src') || '') : '')(document.querySelector('.tp-room .gstart video'))")
             ok(room, f'{dev} stage {stg - 20}: the grammar room shows the rule' + (f' and the grammar video ({v.split("/")[-1][:40]})' if v else ' (no video here yet)'))
             pg.click('.tp-play'); pg.wait_for_timeout(1800)
-            kinds = pg.evaluate("Core.C.sections[1].grq.map(q => q.tap.part)"); gi = kinds.index('gram')   # since 23 Dec a round starts with new cards: a picture with sentences, a sentence to say
-            ok(kinds[0] in ('look', 'speak') and pg.evaluate("(q => { const r = q.getBoundingClientRect(), n = document.querySelector('.tp-nav').getBoundingClientRect().top, last = [...q.querySelectorAll('.opt,.tp-mic')].filter(x => x.offsetParent).pop().getBoundingClientRect(); return last.bottom <= n + 1; })(document.querySelector('.tp-q'))"), f'{dev} stage {stg - 20} unit {unit}: the round starts with a new card ({kinds}) and all of it is on the screen')
-            pg.locator('.tp-nav .qn').nth(gi).click(); pg.wait_for_timeout(700)
             ok(pg.evaluate("document.querySelectorAll('.gplay .opt.balloon').length >= 2 && !!document.querySelector('.gtrain .gapcar')"), f'{dev} stage {stg - 20}: the grammar game shows the sentence train and word balloons')
-            k = pg.evaluate(f"Core.C.sections[1].grq[{gi}].options.findIndex(o => o.ok)")
+            k = pg.evaluate("Core.C.sections[1].grq[0].options.findIndex(o => o.ok)")
             pg.evaluate(f"document.querySelector('.gplay .opt[data-i=\"{k}\"]').click()"); pg.wait_for_timeout(500)
             gs = pg.evaluate("!!document.querySelector('.gtrain .tp-gap.on') || !!document.querySelector('.tp-nav .qn.done')"); ok(gs, f'{dev} stage {stg - 20} unit {unit}: the right balloon fills the empty wagon and the game goes on')
             w = pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"); ok(w, f'{dev} stage {stg - 20}: no sideways scrolling in the game')

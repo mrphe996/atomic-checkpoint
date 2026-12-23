@@ -40,7 +40,7 @@
     + `<path ${O} fill="${C.brown}" d="M14 70h92l-14 22H28z"/><path ${K('#222', 3)} d="M60 70V20"/><path ${O} fill="${C.red}" d="M62 22l30 40H62z"/><path ${O} fill="#fff" d="M58 30L34 62h24z"/></g><path ${K('#fff', 3)} fill="none" d="M10 100q8-6 16 0t16 0M70 108q8-6 16 0t16 0"/>`);
 
   // nature
-  add('tree', () => tree(60, 113, 2) + `<circle fill="${C.red}" cx="46" cy="40" r="5"/><circle fill="${C.red}" cx="72" cy="30" r="5"/>`);
+  add('tree', () => tree(60, 112, 2.2) + `<circle fill="${C.red}" cx="46" cy="40" r="5"/><circle fill="${C.red}" cx="72" cy="30" r="5"/>`);
   add('grass', () => `<rect y="86" width="120" height="34" fill="#7CC36B"/>` + [...Array(12)].map((_, i) => `<path ${K('#2E8B3E', 3)} fill="#5DBB63" d="M${6 + i * 10} 90q2-30 6-40q-2 20 4 40z"><animateTransform attributeName="transform" type="rotate" values="-4 ${9 + i * 10} 90;4 ${9 + i * 10} 90;-4 ${9 + i * 10} 90" dur="${2 + (i % 3) * .4}s" repeatCount="indefinite"/></path>`).join(''));
   add('leaf', () => `<g><animateTransform attributeName="transform" type="rotate" values="-8 60 60;8 60 60;-8 60 60" dur="2.6s" repeatCount="indefinite"/><path ${O} fill="#5DBB63" d="M20 100C20 40 60 14 104 16 104 64 76 102 20 100z"/><path ${K('#2E8B3E', 3)} fill="none" d="M20 100L96 26M44 74l-4-20M58 60l-2-20M70 48l16 2M56 62l18 4"/></g>`);
   add('lizard', () => `<rect x="0" y="0" width="120" height="120" rx="8" fill="#E4A086"/>` + [10, 40, 70, 100].map((y, r) => [...Array(4)].map((_, i) => `<rect x="${(r % 2 ? 0 : 15) + i * 30}" y="${y - 10}" width="26" height="16" rx="2" fill="#D2876C"/>`).join('')).join('')

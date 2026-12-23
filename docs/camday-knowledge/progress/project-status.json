@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-23",
+ "updated": "2026-12-22",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -16,7 +16,7 @@
   2,
   1
  ],
- "maxConcurrentAgents": 8,
+ "maxConcurrentAgents": 6,
  "stages": {
   "mat8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
   "sci8": "COMPLETED (20 papers on staging, owner approved 18 Dec) – READ ONLY",
@@ -24,8 +24,8 @@
   "sci7": "LOADED (20 papers on staging; c-p2, e-p1, h-p2 reloaded 19 Dec)",
   "mat9": "LOADED (20 papers, A-J: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
   "sci9": "LOADED (20 papers, A-J, 15-16 questions: written, QA, fixed, diversity audit fixed; md5 20/20 on staging 19 Dec) - awaiting owner review",
-  "mat6": "LOADED (22 Dec: 20 papers, 40 marks / 45 min, md5 20/20 on staging; duplicate audit of 302 questions done, seven parts replaced) - awaiting owner review",
-  "sci6": "LOADED (22 Dec: 20 papers, 40 marks / 35 min, md5 20/20 on staging; 17 repeats read, seven parts replaced) - awaiting owner review",
+  "mat6": "IN PROGRESS (22 Dec: frame 40 marks / 45 min by owner decision; sets A-C (6 papers) rebuilt, QA applied and LOADED on staging with md5 check; set D written, QA running; sets E and F being written; G-J not started; old v1 papers still live for D-J; set-wide duplicate audit and leftovers in content/private/pc2/reviews/stage6-leftovers.txt still to do)",
+  "sci6": "IN PROGRESS (22 Dec: frame 40 marks / 35 min by owner decision; sets A-C (6 papers) rebuilt, QA applied and LOADED on staging with md5 check; set D written, QA running; sets E and F being written; G-J not started; old v1 papers still live for D-J; set-wide duplicate audit and leftovers in content/private/pc2/reviews/stage6-leftovers.txt still to do)",
   "courseAlignment": {
    "status": "ROLLOUT",
    "updated": "2026-12-19",
@@ -41,18 +41,7 @@
    "phase1": "marking engine, progress sync, shared exam room (EUT_PAPER_ROOM), certificate tile, ext boxes, CamDocs renderer (LIVE=false, awaiting owner approval of 18 PDF samples)",
    "blocked": "api edge function not redeployed: server/private keys absent on this machine, unit tests on staging still mark with the old grade-core"
   },
-  "courseAlignmentMaths": "PILOT DONE on staging 19 Dec (Agent 1): Maths 7 2.1-2.6, Maths 8 11.3, Maths 9 4.2 at 10/15/10/3, 0 number-only repeats, 618 marker cases pass (tests/align_maths_marker.test.mjs); log content/private/align/log-maths.md; awaiting QA/owner review",
-  "mat5": "LOADED (22 Dec: 20 papers, 40 marks / 45 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader) - awaiting owner review",
-  "sci5": "LOADED (22 Dec: 20 papers, 40 marks / 35 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; Mat+Sci 52 repeats replaced) - awaiting owner review",
-  "mat4": "LOADED (22 Dec: 20 papers, 30 marks / 40 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 27 repeats replaced) - awaiting owner review",
-  "sci4": "LOADED (22 Dec: 20 papers, 30 marks / 30 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 26 repeats replaced) - awaiting owner review",
-  "mat3": "LOADED (22 Dec: 20 papers, 30 marks / 40 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 24 repeats replaced) - awaiting owner review",
-  "sci3": "LOADED (22 Dec: 20 papers, 30 marks / 30 min, md5 20/20 on staging; fast kit tools/pc_fast.py: author, blind QA, one repeats reader; 27 repeats replaced) - awaiting owner review",
-  "mat2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 3 + 1 repeats replaced) - awaiting owner review",
-  "sci2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 15 repeats replaced) - awaiting owner review",
-  "mat1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 4 repeats replaced) - awaiting owner review",
-  "sci1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 7 repeats replaced) - awaiting owner review",
-  "esl1-9": "LOADED on staging 23 Dec: Stages 3 to 9 rebuilt to the approved model (Stage 6 Unit 1): 14,658 of 20,539 ESL questions have new text, 2,356 a repaired key, marking or feedback; Stages 1-2 had their faults repaired and a Grammar round; production still has the old units; details progress/esl.md"
+  "courseAlignmentMaths": "PILOT DONE on staging 19 Dec (Agent 1): Maths 7 2.1-2.6, Maths 8 11.3, Maths 9 4.2 at 10/15/10/3, 0 number-only repeats, 618 marker cases pass (tests/align_maths_marker.test.mjs); log content/private/align/log-maths.md; awaiting QA/owner review"
  },
  "statusWords": [
   "NOT_STARTED",
@@ -66,17 +55,13 @@
   "PUBLISHED"
  ],
  "scope": "Mathematics and Science, Stages 1-7 and 9 (no ESL, no video edits); Stage 1 added by the owner on 22 Dec",
- "oldBank": "content/private/pc2/v1/<id>.json for Stages 3-5, 7 and 9 (exported from staging)",
+ "oldBank": "content/private/pc2/v1/<id>.json for Stage 7 and 9 (exported from staging 19 Dec); Stages 3-6 still only on staging (pc_papers)",
  "notes": [
   "19 Dec: Stage 6 research done (mat6 299 families, sci6 210; blueprints pass checks; Maths 21/17 questions).",
   "19 Dec 05:00: Stage 7 Maths + Science 40/40 papers written, per-paper QA applied, set audit (Agent 5) fixes applied, library 100%, render 40/40 clean; final QA re-measure running; not yet loaded to staging DB. Science family labels used 3-4 times are labels only (content differs).",
   "19 Dec 07:40: Stage 7 Maths + Science 40/40 loaded to staging pc_papers (md5 40/40), paper function v7 with latest grade-core; old row sci7-p1 (pilot Set A Paper 1) set live=false, number 91. Loader functions pc-load-s7-0..39, a1..a3 are 410 stubs: delete in the dashboard.",
   "19 Dec: paper edge function v8 (grade-core with MARKER-020..025). Temporary loaders pc-load-s9-0 and pc-load-s9-a are 410 stubs; owner to delete in the dashboard. Owner stopped work after Stage 9.",
-  "22 Dec: owner started Stage 6 and added Stages 1-2 (print-only, 10 papers per subject). Stage 6 blueprints had 50 marks (copied from Stage 8): trimmed to the real 40-mark frame by plan/stage6-trim40.py; 54 clashing contexts replaced (plan/stage6-context-fixes.py); check.cjs takes marks and level targets from the stage.",
-  "22 Dec 18:15: Stages 3-5 complete (120 papers in about 3 hours with the fast track). Marker change toRe() (n.?t) deployed to api v133 and paper v10. Loaders pc-load-s8-0..8 are 410 stubs. Blind strong sheets reach 27-30/30 on the Advanced sets of Stages 3-4: they may be easy; no real learner has sat them. Science parts of the owner's Stage 3 and 4 school tests could not be opened (over 10 MB).",
-  "22 Dec 19:15: Stages 1-2 complete (40 papers to print, web/content/pcp, answer keys as <id>.key.json: owner approved a key file the parent can open at any time). Check Progress now exists for every stage 1-9 in Maths and Science. No child has tried the print papers and nobody has checked a real printout.",
-  "22 Dec 21:00: outside Progress Check: Stages 1-2 Practice, Advanced and Unit Tests rewritten and End of Unit Tests made for every unit of Stages 1-6 (67 new papers: Maths 1-2, Science 1-6). See progress/primary-3-6-plan.md.",
-  "22 Dec 23:00: Stages 1-2 Practice and Unit Tests finished: all 3,849 questions read, 1,327 more rewritten, 569 pictures added. See progress/stage-1-6-tests.md."
+  "22 Dec: owner started Stage 6 and added Stages 1-2 (print-only, 10 papers per subject). Stage 6 blueprints had 50 marks (copied from Stage 8): trimmed to the real 40-mark frame by plan/stage6-trim40.py; 54 clashing contexts replaced (plan/stage6-context-fixes.py); check.cjs takes marks and level targets from the stage."
  ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",

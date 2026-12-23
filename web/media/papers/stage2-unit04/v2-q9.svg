@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="195" viewBox="0 0 500 195" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="500" height="195" fill="#fff"/>
-<path d="M46 40 L114 40 L106 100 L96 150 L80 108 L64 150 L54 100 Z" fill="#FFFDF2" stroke="#222222" stroke-width="3.5"/>
-<text x="80.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">P</text>
-<path d="M186 62 L220 18 L254 62 L246 100 L236 150 L220 108 L204 150 L194 100 Z" fill="#FFFDF2" stroke="#222222" stroke-width="3.5"/>
-<text x="220.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">Q</text>
-<path d="M332 46 Q352 18 372 44 Q390 62 408 44 Q428 18 448 46 L440 100 L430 150 L390 108 L350 150 L340 100 Z" fill="#FFFDF2" stroke="#222222" stroke-width="3.5"/>
-<text x="390.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">R</text>
-</svg>

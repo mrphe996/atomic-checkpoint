@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="70" viewBox="0 0 520 70" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="70" fill="#fff"/>
-<rect x="20.0" y="6.0" width="230.0" height="58.0" rx="20" fill="#fff" stroke="#222222" stroke-width="2"/>
-<text x="135.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">Mia: The drum is</text>
-<text x="135.0" y="53.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">the sound source.</text>
-<rect x="270.0" y="6.0" width="230.0" height="58.0" rx="20" fill="#fff" stroke="#222222" stroke-width="2"/>
-<text x="385.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">Leo: My ear is</text>
-<text x="385.0" y="53.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">the sound source.</text>
-</svg>

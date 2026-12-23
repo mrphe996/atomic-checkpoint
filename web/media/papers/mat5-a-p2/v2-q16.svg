@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="460" height="250" fill="#fff"/>
-<path d="M 90.0 200.0 L 390.0 200.0 L 340.0 50.0 L 130.0 70.0 Z" fill="#DCE6F7" stroke="#222222" stroke-width="5"/>
-<text x="240.0" y="228.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">12.6 m</text>
-<text x="400.0" y="122.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">8.4 m</text>
-<text x="236.0" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">9.7 m</text>
-<text x="78.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">?</text>
-<text x="240.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">pond</text>
-</svg>

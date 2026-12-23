@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="300" fill="#fff"/>
-<circle cx="195.0" cy="155.0" r="130.0" fill="none" stroke="#1F5FBF" stroke-width="4"/>
-<circle cx="325.0" cy="155.0" r="130.0" fill="none" stroke="#C0392B" stroke-width="4"/>
-<text x="75.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">Can fly</text>
-<text x="445.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">Can swim</text>
-<rect x="3.0" y="3.0" width="514.0" height="294.0" rx="0" fill="none" stroke="#777" stroke-width="2"/>
-</svg>

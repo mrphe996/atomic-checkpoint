@@ -2,7 +2,6 @@
 // Deploy it with a patch.js next to it (`export const PATCH = { <unit>: { A: [full items], B: [...] } }`, built by a script such
 // as content/private/align/primary/ut/build.mjs; patch.js holds answer keys and is never committed), call ?dry=1, compare the
 // "patch" checksum, call ?sha=<checksum>, then replace the function with a 410 stub.
-// One deploy call takes 64 KB by file reference, plain text only (gzip + base64 is refused): split a larger patch and run once per part (22 Dec: 323 items, 3 runs).
 // shortcut: the write run repeats the all-papers check and can hit WORKER_RESOURCE_LIMIT after the backup (nothing is written;
 // a second call went through), upgrade by skipping that check when dry is false if the pack grows.
 // One-off staging function: merge revised Unit Test items (with keys) into the sealed pack by id.

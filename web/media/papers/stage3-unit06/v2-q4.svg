@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="300" viewBox="0 0 500 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="500" height="300" fill="#fff"/>
-<circle cx="250.0" cy="150.0" r="55.0" fill="#9DC3F2" stroke="#222222" stroke-width="3"/>
-<text x="250.0" y="157.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Earth</text>
-<circle cx="380.0" cy="150.0" r="24.0" fill="#D9D9D9" stroke="#222222" stroke-width="2.5"/>
-<text x="380.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Moon</text>
-</svg>

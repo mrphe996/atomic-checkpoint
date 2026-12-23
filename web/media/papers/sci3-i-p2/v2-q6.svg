@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="420" height="220" fill="#fff"/>
-<path d="M 140.0 40.0 L 280.0 40.0 L 222.0 110.0 L 198.0 110.0 Z" fill="none" stroke="#222222" stroke-width="2"/>
-<path d="M 160.0 42.0 L 260.0 42.0 L 215.0 98.0 L 205.0 98.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
-<line x1="210.0" y1="110.0" x2="210.0" y2="135.0" stroke="#222222" stroke-width="1.5"/>
-<rect x="160.0" y="135.0" width="100.0" height="75.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
-<rect x="162.0" y="185.0" width="96.0" height="23.0" rx="0" fill="#DCEBFA" stroke="#DCEBFA" stroke-width="2"/>
-<text x="330.0" y="75.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">filter paper</text>
-</svg>

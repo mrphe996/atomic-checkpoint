@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="266" height="150" viewBox="0 0 266 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="266" height="150" fill="#fff"/>
-<rect x="22.0" y="32.0" width="96.0" height="56.0" rx="0" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
-<text x="70.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
-<path d="M 198.0 14.0 L 241.7 45.8 L 225.0 97.2 L 171.0 97.2 L 154.3 45.8 Z" fill="#FFF6DC" stroke="#222222" stroke-width="2.5"/>
-<text x="198.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
-</svg>

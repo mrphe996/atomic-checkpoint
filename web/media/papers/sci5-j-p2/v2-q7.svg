@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="210" viewBox="0 0 600 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="600" height="210" fill="#fff"/>
-<circle cx="300.0" cy="120.0" r="34.0" fill="#F6C945" stroke="#222222" stroke-width="1.5"/>
-<text x="300.0" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">lamp</text>
-<ellipse cx="300.0" cy="120.0" rx="210.0" ry="80.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
-<circle cx="90.0" cy="120.0" r="30.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
-<line x1="72.0" y1="160.0" x2="108.0" y2="80.0" stroke="#222222" stroke-width="3"/>
-<text x="90.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">ball with stick</text>
-</svg>

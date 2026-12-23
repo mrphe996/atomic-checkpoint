@@ -19,8 +19,7 @@ with sync_playwright() as p:
     go(pg, 'ex-' + sid.replace('.', '-'), '.qcard'); pg.click(f'.fq:nth-child({i + 1})'); pg.wait_for_timeout(300)
     pg.locator('.fcard .opt').first.click(); pg.wait_for_timeout(1300)
     pg.goto(BASE); pg.wait_for_function('window.Core && Core.cur && Core.cur()'); pg.wait_for_timeout(1500)
-    kept = pg.evaluate("Object.entries(Core.cur().items).filter(([, x]) => x.resp != null && !x.done).map(([k]) => k)")   # Stages 7–9 show Practice in level order: the card opened is not always s.req[i]
-    ok(len(kept) == 1, f'F1 An unchecked practice answer is saved {kept}')
+    ok(pg.evaluate(f"(Core.cur().items['{qid}'] || {{}}).resp") is not None, 'F1 An unchecked practice answer is saved')
     go(pg, 'ex-' + sid.replace('.', '-'), '.qcard'); pg.click(f'.fq:nth-child({i + 1})'); pg.wait_for_timeout(400)
     ok(pg.query_selector('.fcard .opt.sel') is not None, 'F2 Coming back shows the answer that was picked')
 

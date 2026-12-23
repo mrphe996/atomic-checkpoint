@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="130" viewBox="0 0 500 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="500" height="130" fill="#fff"/>
-<line x1="15.0" y1="100.0" x2="485.0" y2="100.0" stroke="#777" stroke-width="3"/>
-<circle cx="110.0" cy="72.0" r="28.0" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
-<line x1="150.0" y1="72.0" x2="235.0" y2="72.0" stroke="#222222" stroke-width="4"/><path d="M 226.9 75.9 L 235.0 72.0 L 226.9 68.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
-<circle cx="290.0" cy="72.0" r="28.0" fill="#F19A9A" stroke="#222222" stroke-width="2.5"/>
-<text x="110.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="400">blue: rolling</text>
-<text x="290.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="400">red: still</text>
-</svg>

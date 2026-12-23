@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180" viewBox="0 0 300 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="300" height="180" fill="#fff"/>
-<path d="M150 100 L112 20 L142 20 Z" fill="#EAF3FB" stroke="#222222" stroke-width="2"/>
-<path d="M150 100 L158 20 L188 20 Z" fill="#EAF3FB" stroke="#222222" stroke-width="2"/>
-<line x1="150.0" y1="100.0" x2="150.0" y2="135.0" stroke="#222222" stroke-width="4"/>
-<circle cx="150.0" cy="143.0" r="8.0" fill="#999999" stroke="#222222" stroke-width="1.5"/>
-<text x="230.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">wing</text>
-<text x="225.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">paper clip</text>
-</svg>

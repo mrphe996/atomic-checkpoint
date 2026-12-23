@@ -52,12 +52,6 @@
   function figureBox(name, opts, extra) {
     const f = Fig.get(name, opts); const box = el('div', { class: 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
   }
-  // what a question is about (text, picture, results table); in an exam it stands once above the parts that share it
-  function contextBox(q) {
-    const cx = el('div', { class: 'qctx' }); if (q.ctx) String(q.ctx).split('\n').forEach(t => cx.append(el('p', {}, t)));
-    if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') cx.append(figureBox(q.fig.kind, q.fig).box);
-    if (q.data) cx.append(dataTable(q.data)); return cx;
-  }
   function renderBody(q, host, ctx) {
     const seed = (ctx.seed || 's') + q.id; let resp = ctx.resp != null ? JSON.parse(JSON.stringify(ctx.resp)) : null;
     let pairFx = null; const changed = () => { ctx.onChange && ctx.onChange(resp); if (pairFx) pairFx(); };
@@ -68,15 +62,18 @@
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {
-      const cx = contextBox(q), h = host.querySelector('.qp') || (host.parentNode && host.parentNode.querySelector(':scope > .qp')); if (h) h.before(cx); else W.append(cx);
+      const cx = el('div', { class: 'qctx' }); if (q.ctx) String(q.ctx).split('\n').forEach(t => cx.append(el('p', {}, t)));
+      if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') cx.append(figureBox(q.fig.kind, q.fig).box);
+      if (q.data) cx.append(dataTable(q.data));
+      const h = host.querySelector('.qp') || (host.parentNode && host.parentNode.querySelector(':scope > .qp')); if (h) h.before(cx); else W.append(cx);
     } else if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') { W.append(figureBox(q.fig.kind, q.fig).box); }
     else if (window.CamLib && CamLib.forQuestion(q.id)) { const u = CamLib.forQuestion(q.id), b = el('div', { class: 'fig camscene' }); W.append(b); CamLib.mount(b, u.scene, u.v, { params: u.params, strip: true, autoplay: true }); }   // a picture from the Visual Library
-    if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, artPic(q.pic)));   // every kind of question: the word questions of ESL Stages 3–5 had a drawing that was never shown
     switch (q.type) {
       case 'mcq': case 'multi': {
         const order = q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), seed); const multi = q.type === 'multi';
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
+        if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, q.pic));
         const pics = q.options.every(o => o.e);
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
@@ -165,7 +162,7 @@
         W.append(tb, el('p', { class: 'muted mhint' }, 'Tap an item on the left, then tap its match – or choose from the list.'), chips); break;
       }
       case 'short': {
-        const inp = el('input', { type: 'text', class: 'shortin' + (/\b((whole|full|one|second) (sentence|question)|type the (sentence|question))\b/i.test(q.prompt) ? ' line' : ''), 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer', value: resp || '' });
+        const inp = el('input', { type: 'text', class: 'shortin', 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer', value: resp || '' });
         if (q.width) inp.style.maxWidth = q.width + 'ch';
         inp.oninput = () => { resp = inp.value; changed(); }; W.append(el('div', { class: 'shortrow' }, inp)); break;
       }
@@ -218,12 +215,12 @@
         ta.oninput = () => { resp = ta.value; changed(); }; W.append(ta); break;
       }
       case 'para': {
-        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0, how = !q.sentences || /sentence/i.test(q.prompt) ? '' : sMin + (sMax && sMax !== sMin ? '–' + sMax : '');   // a task that says how many sentences needs no second number
-        const ta = el('textarea', { rows: wMin > 60 ? 14 : 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English${how ? `: ${how} full sentence${(sMax || sMin) > 1 ? 's' : ''}` : ''}${wMin ? `${how ? ',' : ':'} at least ${wMin} words` : ''}.` });
+        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0;
+        const ta = el('textarea', { rows: 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write a paragraph in English: ${sMin}${sMax && sMax !== sMin ? '–' + sMax : ''} full sentences${wMin ? `, at least ${wMin} words` : ''}.` });
         ta.value = typeof resp === 'string' ? resp : '';
         const cnt = el('p', { class: 'pcount muted', 'aria-live': 'polite' });
         const upd = () => { const st = GC.paraStats(ta.value); const ok = st.sentences >= sMin && st.words >= wMin; cnt.className = 'pcount ' + (ok ? 'ok' : 'muted');
-          cnt.textContent = `${st.words} word${st.words === 1 ? '' : 's'}${wMin ? ' / ' + wMin : ''} · ${st.sentences} sentence${st.sentences === 1 ? '' : 's'}${how ? ' / ' + how : ''}`; };
+          cnt.textContent = `${st.words} word${st.words === 1 ? '' : 's'}${wMin ? ' / ' + wMin : ''} · ${st.sentences} sentence${st.sentences === 1 ? '' : 's'} / ${sMin}${sMax && sMax !== sMin ? '–' + sMax : ''}`; };
         ta.oninput = () => { resp = ta.value; upd(); changed(); };
         W.append(ta, cnt); upd();
         if (q.frame) { const fr = el('p', { class: 'pframe', hidden: true }, el('b', {}, 'Writing frame: '), q.frame);
@@ -387,7 +384,7 @@
     if (q.audio && window.Primary) host.append(window.Primary.audioBar(q.audio, q.slow));
     // listening questions (q.listen): the browser speaks the lines, each speaker with a different pitch; the words appear only after a first try
     // shortcut: browser voices (speechSynthesis), quality depends on the device; upgrade to recorded audio files when they exist
-    if (q.listen && (q.listen.audio || 'speechSynthesis' in window)) {   // a recording needs no voice on the device
+    if (q.listen && 'speechSynthesis' in window) {
       const L = q.listen, who = [...new Set(L.lines.map(x => x[0]))];
       const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel();
         return new Promise(res => L.lines.forEach(([w, t], i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); if (i === L.lines.length - 1) u.onend = u.onerror = () => res('spoken-end'); speechSynthesis.speak(u); })); };
@@ -401,37 +398,25 @@
         box.append(el('p', {}, el('b', {}, 'Earlier you wrote: '), '“' + said + '”'), el('p', { class: 'muted' }, 'Fix it first:'));
         const fx = el('div'); box.append(fx); rec.fix = rec.fix || {}; practice(Object.assign({}, w.q, { id: w.q.id + '-fix' }), fx, { rec: rec.fix, seed: o.seed, nested: true, save: () => o.save && o.save(rec), onDone: () => o.save && o.save(rec) }); }
     }
-    if (q.src && q.src.url) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
+    if (q.src) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
     const body = el('div'); host.append(body);
     const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; if (!rec.done && o.save) o.save(rec); } });   // an answer not yet checked is kept too, so leaving and coming back finds it   // live: practice, so right steps may be shown (never in tests)
-    // a long reading text stands open the first time; under the next questions about it, it is closed (one press opens it)
-    const cx = host.querySelector('.qctx'); if (cx && q.ctx && q.ctx.length > 600 && !q.data && !q.fig && !o.nested) { if (practice.text === q.ctx) cx.replaceWith(el('details', { class: 'qctx' }, el('summary', {}, 'Read the text again'), ...cx.childNodes)); practice.text = q.ctx; }
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const add = (...k) => fb.append(...k.filter(x => x != null && x !== false)); const actions = el('div', { class: 'btnrow' });
     const checkBtn = el('button', { class: 'btn primary shine', type: 'button' }, 'Check answer');
     let hintShown = false; const hintBox = el('div', { class: 'hintbox', hidden: true });
     // ESL grammar questions: Help also offers the grammar part of the lesson video (set by the app: QE.grammarHelp)
     const gHelp = window.QE && window.QE.grammarHelp ? window.QE.grammarHelp(q) : null;
     const gBtn = () => gHelp && el('button', { class: 'btn small ghost grhelp', type: 'button', onclick: () => gHelp.open() }, `▶ Watch the grammar: ${gHelp.name}`);
-    // no hint of its own: the steps (Maths) or key points (Science) of the lesson it belongs to (set by the app: QE.lessonHelp)
-    const LH = !q.hint && !gHelp && !o.nested && window.QE && window.QE.lessonHelp ? window.QE.lessonHelp(q) : null;
-    const lhBox = () => LH && el('div', { class: 'lhelp' }, el('b', {}, LH.t), el('ol', {}, ...LH.steps.map(t => el('li', {}, t))));
-    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? el('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
+    const hintBtn = (q.hint || gHelp) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(el('b', {}, '💡 Hint'), q.hint ? el('p', {}, q.hint) : null, gBtn()); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
     if (camBtn) actions.append(camBtn);
     host.append(hintBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
-    let lastBad = null;   // the answer that was just marked wrong
     const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
-    // Maths and Science: a small spelling slip is still right, and the learner sees how the word is written (SPELL-SHOW-01)
-    const spelt = () => { if (/^e\d+u/.test(String(q.id || '')) || q.strict || !/^(short|cloze)$/.test(q.type)) return [];
-      return (q.type === 'cloze' ? q.blanks.map((b, i) => [(rec.resp || [])[i], b]) : [[rec.resp, q.accept]]).map(([v, list]) => { v = String(v || '').trim();
-        if (!/[a-z]{4}/i.test(v) || window.GradeCore.typedOk(v, list, true)) return null;
-        return (list || []).map(String).find(a => a[0] !== '/' && !/\d/.test(a) && window.GradeCore.typedOk(v, [a])) || null; }).filter(Boolean); };
     function showSolved(g) {
       fb.className = 'fb ok'; fb.innerHTML = '';
-      add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && (q.type === 'mcq' || q.type === 'steps') ? el('p', {}, g.fb[0]) : null,
-        g.ok && spelt().length ? el('p', { class: 'spelt' }, 'Look at the spelling: ', el('b', {}, spelt().join(', '))) : null,
+      add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && q.type === 'mcq' ? el('p', {}, g.fb[0]) : null,
         q.reason ? el('div', { class: 'why' }, el('b', {}, 'Why it works'), steps(q.reason)) : null,
         (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
@@ -440,7 +425,7 @@
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
       if (!quiet && g && g.fb && g.fb.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...g.fb.slice(0, 3).map(t => el('p', {}, t))));
-      add(fbHead('guide', 'Let\'s reason it through step by step', 'Read each step, then try the similar question'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
+      add(fbHead('guide', 'Let\'s reason it through step by step', 'Read each step, then try the similar question'), steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
         el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), answerText(q)), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
       if (quiet) return;
@@ -454,8 +439,6 @@
       }
     }
     checkBtn.onclick = async () => {
-      // the same wrong answer checked again (a double press) does not use up the second try (DOUBLE-CHECK-01)
-      if (lastBad !== null && q.type !== 'say' && !/^e\d+u/.test(String(q.id || '')) && JSON.stringify(api.get()) === lastBad) { if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
       let g = grade(q, api.get());
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
       // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI
@@ -474,9 +457,9 @@
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get(); fx('sai');
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
-      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
+      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
-      checkBtn.textContent = 'Check again'; lastBad = JSON.stringify(api.get()); o.save(rec);
+      checkBtn.textContent = 'Check again'; o.save(rec);
     };
     return rec;
   }
@@ -520,7 +503,7 @@
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
         tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
-        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept.find(a => a[0] !== '/')), ...(g.why ? [el('p', {}, g.why)] : [])); }
+        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept[0]), g.why ? el('p', {}, g.why) : null); }
         else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), el('p', {}, g.hint || 'Listen again and look at the words.')); }
         o.save && o.save(rec);
       } }, 'Check');
@@ -566,5 +549,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

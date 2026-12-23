@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="600" height="280" fill="#fff"/>
-<path d="M 150 60 Q 150 45 170 40 L 170 25 L 200 25 L 200 40 Q 220 45 220 60 L 220 230 L 150 230 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
-<rect x="168.0" y="10.0" width="34.0" height="15.0" rx="0" fill="#F08A4B" stroke="#222222" stroke-width="2"/>
-<text x="185.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">juice</text>
-<path d="M 360 180 Q 370 232 460 232 Q 550 232 560 180" fill="none" stroke="#222222" stroke-width="2"/>
-<text x="185.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">tall bottle</text>
-<text x="460.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">wide bowl</text>
-</svg>

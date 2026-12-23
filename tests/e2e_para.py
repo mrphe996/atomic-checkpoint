@@ -35,18 +35,18 @@ with sync_playwright() as p:
     ok(pg.query_selector('.fb.ok') is not None and pg.query_selector('.rubric li.hit') is not None, 'X7 A full answer is marked correct against the mark scheme (keywords in preview mode)')
     # Hard tab carries paragraph questions too
     pg.click('#lv-H'); pg.wait_for_timeout(400)
-    ok(pg.evaluate("(b => b.H.concat(b.C).filter(q => q.type === 'para').length)(PracticeLevels.byLevel(Core.C.sections[0]))") >= 1, 'X8 the Hard and Challenge levels have paragraph questions')
-    # Question Bank: the filter by level
+    ok(pg.evaluate("Core.C.sections[0].adv.filter(q=>q.type==='para').length") >= 2, 'X8 Hard (* Advanced) has paragraph questions with data')
+    # Question Bank: Extreme set filter
     go(pg, 'bank'); pg.wait_for_timeout(600)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(500); go(pg, 'bank')
-    pg.click('.qbtabs[data-k="tier"] .chip[data-v="C"]'); pg.wait_for_timeout(250)
-    ch = pg.evaluate("Core.C.sections.reduce((n, s) => n + PracticeLevels.byLevel(s).C.length, 0)"); ok(int(pg.inner_text('#bankCount').split()[0]) == ch > 0, f'X9 The Question Bank filters the {ch} Challenge questions')
+    pg.click('.qbtabs[data-k="tier"] .chip[data-v="ext"]'); pg.wait_for_timeout(250)
+    ok(int(pg.inner_text('#bankCount').split()[0]) == 8, 'X9 The Question Bank filters the 8 Extreme questions')
     # Unit Test: the 6-mark paragraph question is written in a large box
     pg.evaluate("Core.cur().exp = { done: true }; Core.persist()")   # the unit experiment opens the Unit Test
     go(pg, 'test'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_timeout(500)
     pg.wait_for_selector('#pcSheet')   # Stage 7–9: the whole paper on one page (paperRoom; rollback switch EUT_PAPER_ROOM)
-    k = '#pcp-' + pg.evaluate("Core.C.tests.A.find(q=>q.type==='para').id")
-    ok(pg.query_selector(f'{k} textarea.para') is not None and 'checked against the mark scheme' in pg.inner_text(k) and '[6]' in pg.inner_text(k), 'X10 Unit Test A has the 6-mark paragraph question')
+    k = pg.evaluate("Core.C.tests.A.findIndex(q=>q.type==='para') + 1")
+    ok(pg.query_selector(f'#pcq{k} textarea.para') is not None and 'checked against the mark scheme' in pg.inner_text(f'#pcq{k}') and '[6]' in pg.inner_text(f'#pcq{k}'), 'X10 Unit Test A has the 6-mark paragraph question')
     pub = pg.evaluate("JSON.stringify(Core.C.tests)")
     ok('"rubric"' not in pub and '"partial"' not in pub and '"model"' not in pub, 'X11 The paper sent to the browser has no mark scheme or examples')
     ok(not errs, 'X12 No page errors ' + '; '.join(errs[:3])); b.close()

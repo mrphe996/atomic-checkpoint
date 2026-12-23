@@ -71,7 +71,7 @@ window.KhoUI = (function () {
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Loại hình rời' }, ...[['r-person', 'Người'], ['r-animal', 'Con vật'], ['r-object', 'Đồ vật'], ['b-place', 'Bối cảnh']].map(([id, t]) => h('button', { 'aria-pressed': String(id === f.id), onclick: () => { ast.fam = id; ast.q = ''; ast.page = 0; assets(H); } }, t))),
       h('div', { class: 'filters' }, h('input', { type: 'search', value: ast.q, placeholder: 'Tả hình cần tìm…', 'aria-label': 'Tả hình cần tìm', oninput: e => { ast.q = e.target.value; ast.page = 0; parse(); clearTimeout(ast.t); ast.t = setTimeout(draw, 200); } }),
         h('label', {}, 'Ngôn ngữ mô tả', h('select', { onchange: e => { ast.lang = e.target.value; draw(); } }, h('option', { value: 'vi' }, 'Tiếng Việt'), h('option', { value: 'en' }, 'English')))),
-      h('div', { class: 'filters', id: 'facets' }), h('div', { id: 'ag' }), h('h2', {}, 'Hình vẽ tay'), h('div', { class: 'filters' }, h('input', { type: 'search', id: 'artq', placeholder: 'Tìm hình vẽ tay bằng từ tiếng Anh: lighthouse, football, friend…', 'aria-label': 'Tìm hình vẽ tay', oninput: () => drawArts() })), h('p', { class: 'muted', id: 'artn' }), h('div', { class: 'agrid', id: 'arts' }));
+      h('div', { class: 'filters', id: 'facets' }), h('div', { id: 'ag' }), h('h2', {}, 'Hình vẽ tay'), h('div', { class: 'agrid', id: 'arts' }));
     // a description fixes the parts it names; a part named twice (e.g. two colours) keeps both
     function parse() { if (!f.dims) return; const q = ' ' + fold(ast.q) + ' '; ast.sel = {};
       f.dims.forEach(d => d.values.forEach(v => { const words = [v.en, v.vi].filter(Boolean).flatMap(w => [w, ...w.split(' ').filter(x => x.length > 3 && !['hair', 'with'].includes(x))]);
@@ -96,11 +96,7 @@ window.KhoUI = (function () {
         const i = f.index(p), c = h('a', { class: 'kcard', href: `#/v/${encodeURIComponent(CamKho.vid(f, p))}` }); c.innerHTML = CamKho.svg(f.id, p, 'teacher');
         c.append(h('div', { class: 'meta' }, h('span', {}, f.describe(p, ast.lang)), h('code', {}, CamKho.vid(f, p)), dup.has(i) ? h('i', { class: 'badge st-fix' }, 'trùng, không tính') : bad.has(i) ? h('i', { class: 'badge st-fix' }, 'lỗi') : '')); grid.append(c); }
       G.append(h('div', { class: 'ctrl' }, h('button', { disabled: P === 0, onclick: () => { ast.page = P - 1; draw(); } }, 'Trang trước'), h('span', {}, `Trang ${P + 1} / ${pages.toLocaleString('vi-VN')}`), h('button', { disabled: P >= pages - 1, onclick: () => { ast.page = P + 1; draw(); } }, 'Trang sau'))); }
-    // hand drawings: found by name or by any English word they are used for (catalog.json, written by tools/build-library.mjs)
-    const KEY = Object.fromEntries((await (await fetch('catalog.json')).json()).assets.map(x => [x.name, x.keywords.join(' ')]));
-    function drawArts() { const q = fold($('#artq').value).trim(), L = Art.names().filter(n => !q || n.includes(q.replace(/ /g, '')) || (' ' + (KEY[n] || '')).includes(' ' + q)), A = $('#arts'); A.innerHTML = ''; $('#artn').textContent = `${L.length.toLocaleString('vi-VN')} hình`;
-      L.forEach(n => { const c = h('figure', {}, h('div', { class: 'pic' }), h('figcaption', {}, h('code', {}, n))); c.firstChild.innerHTML = Art.svg(n, 120); A.append(c); }); }
-    drawArts();
+    const A = $('#arts'); Art.names().forEach(n => { const c = h('figure', {}, h('div', { class: 'pic' }), h('figcaption', {}, h('code', {}, n))); c.firstChild.innerHTML = Art.svg(n, 120); A.append(c); });
     parse(); draw();
   }
 

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="130" viewBox="0 0 520 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="130" fill="#fff"/>
-<rect x="150.0" y="5.0" width="220.0" height="120.0" rx="0" fill="#EAF4FF" stroke="#222222" stroke-width="1.5"/>
-<line x1="150.0" y1="110.0" x2="370.0" y2="110.0" stroke="#222222" stroke-width="2"/>
-<path d="M160 110 Q190 55 225 48 L245 110 L310 110 L320 70 Q345 85 360 110 Z" fill="#B9BEC8" stroke="#222222" stroke-width="2.5"/>
-</svg>

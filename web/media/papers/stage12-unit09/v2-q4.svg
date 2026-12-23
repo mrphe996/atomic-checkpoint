@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="230" viewBox="0 0 560 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="560" height="230" fill="#fff"/>
-<rect x="6.0" y="6.0" width="548.0" height="218.0" rx="0" fill="#fff" stroke="#777" stroke-width="1.5"/>
-<circle cx="215.0" cy="122.0" r="92.0" fill="none" stroke="#1F5FBF" stroke-width="3"/>
-<circle cx="330.0" cy="122.0" r="92.0" fill="none" stroke="#C0392B" stroke-width="3"/>
-<text x="150.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">even</text>
-<text x="400.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">less than 10</text>
-</svg>

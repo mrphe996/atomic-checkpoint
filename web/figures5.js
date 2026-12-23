@@ -113,14 +113,11 @@
   // a cell is text or a list of '@name' CamDay drawings; o.head false = no heading row
   F.ctable = (o) => {
     const rows = (o.cols ? [o.cols] : []).concat(o.rows || []), nc = Math.max(...rows.map(r => r.length)), cw = 440 / nc, rh = o.rh || 56; let s = '';
-    // one size for all drawings of a table, and rows of unequal length start at the same edge: a strip of 9 cubes must look longer than a strip of 8
-    const most = Math.max(1, ...rows.flat().map(c => Array.isArray(c) ? c.length : 1)), sz = Math.min(rh - 12, (cw - 10) / most - 4), uneven = ci => new Set(rows.map(r => r[ci]).filter(Array.isArray).map(c => c.length)).size > 1;
-    rows.forEach((r, ri) => r.forEach((c, ci) => { if (typeof c === 'string' && /^@\w+$/.test(c)) c = [c]; const x = 20 + ci * cw, y = 14 + ri * rh, hd = (o.cols && ri === 0) || (o.side && ci === 0);
+    rows.forEach((r, ri) => r.forEach((c, ci) => { const x = 20 + ci * cw, y = 14 + ri * rh, hd = (o.cols && ri === 0) || (o.side && ci === 0);
       s += `<rect x="${x.toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${rh}" fill="${hd ? '#FFF1B8' : '#fff'}" stroke="#1F2A37" stroke-width="2"/>`;
-      if (Array.isArray(c)) { const x0 = uneven(ci) ? x + 8 : x + cw / 2 - c.length * (sz + 4) / 2 + 2; c.forEach((e, i) => { const ex = x0 + i * (sz + 4);
-        s += typeof Art !== 'undefined' && e[0] === '@' && Art.has(e.slice(1)) ? (Art.thing || Art.svg)(e.slice(1), sz).replace('<svg ', `<svg x="${ex.toFixed(1)}" y="${(y + (rh - sz) / 2).toFixed(1)}" `) : T(ex + sz / 2, y + rh / 2 + 1, e, { size: 18 }); }); }
-      else { const w = String(c), z = w.length > 12 ? 14 : 18, z1 = (cw - 6) / (w.length * .52), half = z1 < 12 ? w.lastIndexOf(' ', Math.ceil(w.length / 2) + 2) : -1;   // words wider than their cell: smaller, and if that is too small in two lines
-        s += half > 0 ? T(x + cw / 2, y + rh / 2 - 8, w.slice(0, half), { size: 14, bold: hd }) + T(x + cw / 2, y + rh / 2 + 10, w.slice(half + 1), { size: 14, bold: hd }) : T(x + cw / 2, y + rh / 2 + 1, w, { size: +Math.min(z, Math.max(9, z1)).toFixed(1), bold: hd }); } }));
+      if (Array.isArray(c)) { const sz = Math.min(rh - 12, (cw - 10) / Math.max(1, c.length) - 4); c.forEach((e, i) => { const ex = x + cw / 2 - c.length * (sz + 4) / 2 + i * (sz + 4) + 2;
+        s += typeof Art !== 'undefined' && e[0] === '@' && Art.has(e.slice(1)) ? Art.svg(e.slice(1), sz).replace('<svg ', `<svg x="${ex.toFixed(1)}" y="${(y + (rh - sz) / 2).toFixed(1)}" `) : T(ex + sz / 2, y + rh / 2 + 1, e, { size: 18 }); }); }
+      else s += T(x + cw / 2, y + rh / 2 + 1, String(c), { size: String(c).length > 12 ? 14 : 18, bold: hd }); }));
     const H = 28 + rows.length * rh;
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${H}"`), a: {} };
   };
@@ -132,26 +129,11 @@
       if (gi && o.plus) { s += T(240, y + 4, '+', { size: 28, bold: true }); y += 30; }
       for (let i = 0; i < n; i++) { const r = Math.floor(i / per), c = i % per, rowN = Math.min(per, n - r * per);
         const x0 = 240 - rowN * (sz + 8) / 2 + (sz + 8) / 2; const cx = x0 + c * (sz + 8), cy = y + r * (sz + 8) + sz / 2, A = typeof Art !== 'undefined' && e[0] === '@' && Art.has(e.slice(1));   // '@name' = a CamDay drawing
-        s += A ? (Art.thing || Art.svg)(e.slice(1), sz).replace('<svg ', `<svg x="${(cx - sz / 2).toFixed(1)}" y="${(cy - sz / 2).toFixed(1)}" `) : `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${sz}" text-anchor="middle" dominant-baseline="middle">${esc(e)}</text>`; }
+        s += A ? Art.svg(e.slice(1), sz).replace('<svg ', `<svg x="${(cx - sz / 2).toFixed(1)}" y="${(cy - sz / 2).toFixed(1)}" `) : `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${sz}" text-anchor="middle" dominant-baseline="middle">${esc(e)}</text>`; }
       y += Math.ceil(n / per) * (sz + 8) + 10;
     });
     const H = Math.max(80, y + 10);
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${H}"`), a: {} };
-  };
-  // a little scene of CamDay drawings for one-tap questions (Stages 1–2), on a canvas 480 wide and o.h high (default 280), drawn in this order:
-  // boxes [x, y, w, h, fill, line?], ovals [cx, cy, rx, ry, fill], lines [x1, y1, x2, y2, colour?, width?], art ['@name', cx, cy, size, 'flip'?], arrows [x1, y1, x2, y2, colour?],
-  // text [words, x, y, size?], tags [letter, x, y, x2?, y2?] = a letter in a ring, with a line to the thing it means
-  F.scene = (o) => {
-    const h = o.h || 280, ink = '#222', cap = ' stroke-linecap="round" stroke-linejoin="round"'; let s = '';
-    (o.boxes || []).forEach(([x, y, w, k, f, l]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${k}" rx="4" fill="${f || '#fff'}"${l ? ` stroke="${l}" stroke-width="3"` : ''}/>`; });
-    (o.ovals || []).forEach(([x, y, rx, ry, f]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f || '#777'}"/>`; });
-    (o.lines || []).forEach(([x, y, u, v, c, w]) => { s += `<path d="M${x} ${y}L${u} ${v}" fill="none" stroke="${c || ink}" stroke-width="${w || 4}"${cap}/>`; });
-    (o.art || []).forEach(([n, x, y, z, flip]) => { const d = typeof Art !== 'undefined' && Art.has(String(n).slice(1)) ? (Art.thing || Art.svg)(n.slice(1), z).replace('class="art ', 'class="artstill art ').replace('<svg ', `<svg x="${-z / 2}" y="${-z / 2}" `) : T(0, 0, n, { size: 14 });
-      s += `<g transform="translate(${x} ${y})${flip ? ' scale(-1 1)' : ''}">${d}</g>`; });
-    (o.arrows || []).forEach(([x, y, u, v, c]) => { const a = Math.atan2(v - y, u - x), p = (d, e) => `${(u - 18 * Math.cos(a + d) * e).toFixed(1)} ${(v - 18 * Math.sin(a + d) * e).toFixed(1)}`; s += `<path d="M${x} ${y}L${u} ${v}M${p(.5, 1)}L${u} ${v}L${p(-.5, 1)}" fill="none" stroke="${c || '#E5484D'}" stroke-width="6"${cap}/>`; });
-    (o.text || []).forEach(([t, x, y, z]) => { s += T(x, y, t, { size: z || 20, bold: true, fill: ink }); });
-    (o.tags || []).forEach(([l, x, y, u, v]) => { s += (u == null ? '' : `<path d="M${x} ${y}L${u} ${v}" stroke="${ink}" stroke-width="2.5"/><circle cx="${u}" cy="${v}" r="4" fill="${ink}"/>`) + `<circle cx="${x}" cy="${y}" r="17" fill="#FFF1B8" stroke="${ink}" stroke-width="2.5"/>` + T(x, y + 1, l, { size: 20, bold: true, fill: ink }); });
-    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${h}"`), a: {} };
   };
   F.tenframe = (o) => {
     const n = o.n || 0, frames = Math.max(1, Math.ceil((o.of || n) / 10)), cs = 40; let s = '';

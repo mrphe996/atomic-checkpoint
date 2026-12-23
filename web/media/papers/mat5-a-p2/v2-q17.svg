@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="175" viewBox="0 0 400 175" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="400" height="175" fill="#fff"/>
-<rect x="70.0" y="40.0" width="60.0" height="90.0" rx="9" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
-<text x="100.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">2/5 kg</text>
-<text x="100.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">small jar</text>
-<rect x="250.0" y="33.3" width="80.0" height="96.7" rx="9" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
-<text x="290.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">3/5 kg</text>
-<text x="290.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">big jar</text>
-</svg>

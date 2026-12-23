@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="220" fill="#fff"/>
-<path d="M 190.0 110.0 L 155.0 170.0 L 85.0 170.0 L 50.0 110.0 L 85.0 49.0 L 155.0 49.0 Z" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
-<path d="M 330.0 170.0 L 330.0 100.0 L 390.0 40.0 L 450.0 100.0 L 450.0 170.0 Z" fill="#F3F7EF" stroke="#222222" stroke-width="2"/>
-<text x="120.0" y="204.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">tile K</text>
-<text x="390.0" y="204.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">tile L</text>
-</svg>

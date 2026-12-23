@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="480" height="180" fill="#fff"/>
-<svg x="35" y="25" width="110" height="110" viewBox="0 0 120 120"><g class="tk"><path fill="rgb(255,233,138)" opacity=".8" d="M58 52l58 -30v62z"/><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(62,123,214)" x="8" y="54" width="40" height="22" rx="5"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(154,165,184)" d="M48 48l12 -6v44l-12 -6z"/><rect stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="rgb(255,200,61)" x="22" y="60" width="10" height="10" rx="2"/></g></svg>
-<circle cx="360.0" cy="80.0" r="62.0" fill="#fff" stroke="#222222" stroke-width="3"/>
-<text x="90.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="400">torch</text>
-<text x="360.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="400">ball</text>
-</svg>

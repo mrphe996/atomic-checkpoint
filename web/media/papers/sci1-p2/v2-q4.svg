@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="150" fill="#fff"/>
-<path d="M 20.0 100.0 L 28.0 62.0 L 42.0 74.0 L 54.0 30.0 L 72.0 55.0 L 90.0 20.0 L 104.0 52.0 L 124.0 28.0 L 134.0 66.0 L 156.0 52.0 L 162.0 100.0 L 140.0 116.0 L 40.0 116.0 Z" fill="#B9BEC6" stroke="#222222" stroke-width="2.5"/>
-<text x="90.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
-<path d="M200 100 C195 45 240 30 270 32 C320 34 335 70 328 100 C318 122 215 122 200 100 Z" fill="#B9BEC6" stroke="#222222" stroke-width="2.5"/>
-<text x="264.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
-<path d="M 370.0 100.0 L 375.0 70.0 L 391.0 66.0 L 405.0 44.0 L 429.0 48.0 L 449.0 38.0 L 475.0 50.0 L 483.0 66.0 L 501.0 76.0 L 497.0 104.0 L 475.0 116.0 L 389.0 114.0 Z" fill="#B9BEC6" stroke="#222222" stroke-width="2.5"/>
-<text x="435.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
-</svg>

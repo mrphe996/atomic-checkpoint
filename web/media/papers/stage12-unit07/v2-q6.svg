@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="80" viewBox="0 0 600 80" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="600" height="80" fill="#fff"/>
-<rect x="5.0" y="10.0" width="140.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
-<rect x="153.0" y="10.0" width="140.0" height="60.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2.5"/>
-<text x="223.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">July</text>
-<rect x="301.0" y="10.0" width="140.0" height="60.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2.5"/>
-<text x="371.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">August</text>
-<rect x="449.0" y="10.0" width="140.0" height="60.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
-</svg>

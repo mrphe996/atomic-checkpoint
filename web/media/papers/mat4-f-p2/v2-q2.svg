@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="170" viewBox="0 0 520 170" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="170" fill="#fff"/>
-<rect x="40.0" y="30.0" width="190.0" height="110.0" rx="12" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
-<text x="135.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">Saturday</text>
-<text x="135.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="700">724</text>
-<rect x="290.0" y="30.0" width="190.0" height="110.0" rx="12" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
-<text x="385.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">Sunday</text>
-<text x="385.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="700">458</text>
-</svg>

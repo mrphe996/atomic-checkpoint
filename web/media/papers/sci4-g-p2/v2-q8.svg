@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="215" viewBox="0 0 600 215" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="600" height="215" fill="#fff"/>
-<rect x="220.0" y="40.0" width="160.0" height="110.0" rx="0" fill="none" stroke="#222222" stroke-width="2.5"/>
-<rect x="284.0" y="28.0" width="32.0" height="24.0" rx="0" fill="#F5E6A8" stroke="#222222" stroke-width="2"/>
-<text x="300.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">cell</text>
-<circle cx="300.0" cy="150.0" r="18.0" fill="white" stroke="#222222" stroke-width="1.5"/>
-<text x="300.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">×</text>
-<text x="300.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">boat lamp</text>
-</svg>

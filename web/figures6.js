@@ -560,29 +560,6 @@
     return { svg: W(s), a: {} };
   };
 
-  /* ---------------- Primary reasoning pictures ---------------- */
-  // Stage 3 · 2.4: a cut-away filter with the paper magnified, and an empty cup (the learner says what will be in it)
-  F.sciFilter = (o = {}) => {
-    const grain = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFDF5" stroke="${INK}" stroke-width="1.6"/>`;
-    let s = `<path d="M66 84 H232 L163 164 H135Z" fill="#BFE3FF"/>` + grain(112, 108, 8) + grain(146, 118, 8) + grain(182, 106, 8) + grain(150, 148, 7);
-    s += `<path d="M56 72 L134 164 M242 72 L164 164" stroke="${INK}" stroke-width="1.5" fill="none"/><path d="M70 78 L149 170 L228 78" fill="none" stroke="#B99A5B" stroke-width="4" stroke-dasharray="7 3"/><path d="M50 72 L130 166 V196 H168 V166 L248 72" fill="none" stroke="${INK}" stroke-width="3"/>`;
-    s += `<path d="M104 214 L112 296 H186 L194 214" fill="#fff" stroke="${INK}" stroke-width="3"/>` + T(149, 262, '?', { size: 30, bold: true, fill: GREY });
-    s += T(149, 40, 'chalk grains in blue water', { size: 13, bold: true }) + arrow(149, 48, 149, 78, INK) + T(214, 188, 'filter paper', { size: 12, anchor: 'start' }) + arrow(212, 182, 184, 142, INK) + T(206, 262, 'cup', { size: 12, anchor: 'start' });
-    // magnified view: one grain on one hole
-    s += `<circle cx="380" cy="150" r="72" fill="${SOFT}" stroke="${BLUE}" stroke-width="3"/><path d="M314 164 H366 V178 H317Z M394 164 H446 L443 178 H394Z" fill="#F1E6CF" stroke="#B99A5B" stroke-width="2"/>` + grain(380, 140, 26) + T(380, 144, 'grain', { size: 12 }) + T(380, 200, 'hole', { size: 12 }) + arrow(380, 188, 380, 174, INK) + T(380, 248, 'the paper, seen very close', { size: 12, bold: true, fill: BLUE });
-    return { svg: W(s), a: {} };
-  };
-  // Stage 4 · 5.6: the same post at two times, each with its own Sun and shadow (o.panels: [{t, sun: [x, y], len: cm, dir: 1 | -1}])
-  F.sciPost = (o = {}) => {
-    const P = o.panels || [{ t: '9 o\'clock', sun: [40, 105], len: 28, dir: 1 }, { t: '12 o\'clock', sun: [64, 74], len: 9, dir: 1 }], n = P.length, w = 460 / n;
-    let s = ''; P.forEach((p, i) => { const x0 = 10 + i * w, px = x0 + w * (p.dir < 0 ? 0.68 : 0.42), L = p.len * 3.6 * p.dir, sx = x0 + p.sun[0], sy = p.sun[1];
-      s += `<rect x="${x0 + 4}" y="44" width="${w - 8}" height="232" rx="8" fill="${SKY}"/><rect x="${x0 + 4}" y="226" width="${w - 8}" height="50" rx="8" fill="#DDEFC8"/>` + T(x0 + w / 2, 32, p.t, { size: 15, bold: true });
-      s += `<circle cx="${sx}" cy="${sy}" r="15" fill="#FFC83D" stroke="#B98A00" stroke-width="2"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = k * Math.PI / 4; return `<path d="M${(sx + Math.cos(a) * 19).toFixed(1)} ${(sy + Math.sin(a) * 19).toFixed(1)}L${(sx + Math.cos(a) * 26).toFixed(1)} ${(sy + Math.sin(a) * 26).toFixed(1)}" stroke="#E0A800" stroke-width="2.5"/>`; }).join('');
-      s += `<path d="M${px} 226 h${L} l${4 * p.dir} 10 h${-L}z" fill="#3D4A5C" opacity=".75"/><rect x="${px - 5}" y="150" width="10" height="78" fill="#C98B2B" stroke="${INK}" stroke-width="1.5"/>`;
-      s += `<path d="M${px} 246 v8 M${px + L} 246 v8 M${px} 250 h${L}" stroke="${INK}" stroke-width="1.4" fill="none"/>` + T(px + L / 2, 268, p.len + ' cm', { size: 13, bold: true }); });
-    return { svg: W(s + T(240, 300, o.note || 'the same post, on the same day', { size: 12, fill: GREY })), a: {} };
-  };
-
   /* ---------------- Stage 7 Unit 13 Earth ---------------- */
   // the layers of the Earth: a cut-away globe with labels
   // o.letters: A–D instead of the labels; o.names: the four names only (no properties)

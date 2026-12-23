@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="130" viewBox="0 0 420 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="420" height="130" fill="#fff"/>
-<rect x="30.0" y="20.0" width="160.0" height="90.0" rx="10" fill="white" stroke="#222222" stroke-width="2"/>
-<text x="110.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">drink</text>
-<text x="110.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">$1.25</text>
-<rect x="230.0" y="20.0" width="160.0" height="90.0" rx="10" fill="white" stroke="#222222" stroke-width="2"/>
-<text x="310.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="400">nuts</text>
-<text x="310.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">$2.40</text>
-</svg>

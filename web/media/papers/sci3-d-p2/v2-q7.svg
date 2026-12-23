@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="440" height="190" fill="#fff"/>
-<rect x="10.0" y="10.0" width="420.0" height="170.0" rx="0" fill="#222222" stroke="#222222" stroke-width="2"/>
-<circle cx="130.0" cy="90.0" r="30.0" fill="#FFF3B0" stroke="#222222" stroke-width="1.5"/>
-<circle cx="310.0" cy="90.0" r="30.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
-<text x="130.0" y="155.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Sun</text>
-<text x="310.0" y="155.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Moon</text>
-</svg>

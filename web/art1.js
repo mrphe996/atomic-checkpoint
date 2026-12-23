@@ -145,7 +145,7 @@
       <path ${o} fill="none" d="M6 98h108"/>`,
     teddy: () => `<circle ${O} fill="#C98B2B" cx="38" cy="26" r="10"/><circle ${O} fill="#C98B2B" cx="82" cy="26" r="10"/><ellipse ${O} fill="#C98B2B" cx="60" cy="86" rx="28" ry="26"/>
       <circle ${O} fill="#C98B2B" cx="60" cy="44" r="24"/><ellipse fill="#F6DFA6" cx="60" cy="52" rx="10" ry="8"/><circle fill="#222" cx="60" cy="48" r="3"/><circle fill="#222" cx="51" cy="40" r="2.5"/><circle fill="#222" cx="69" cy="40" r="2.5"/>
-      <g ${A('artWave', 1.4, '0% 100%')}><path ${O} fill="#C98B2B" d="M87 78A8 14 30 1 1 101 54A8 14 30 1 1 87 78z"/></g><ellipse ${O} fill="#C98B2B" cx="28" cy="80" rx="8" ry="14"/><ellipse fill="#F6DFA6" cx="60" cy="90" rx="14" ry="12"/>`,
+      <g ${A('artWave', 1.4, '0% 100%')}><ellipse ${O} fill="#C98B2B" cx="94" cy="66" rx="8" ry="14" transform="rotate(-30 94 66)"/></g><ellipse ${O} fill="#C98B2B" cx="28" cy="80" rx="8" ry="14"/><ellipse fill="#F6DFA6" cx="60" cy="90" rx="14" ry="12"/>`,
     blocks: () => `<rect ${O} fill="#E5484D" x="18" y="82" width="28" height="28"/><rect ${O} fill="#3E7BD6" x="46" y="82" width="28" height="28"/><rect ${O} fill="#2EAD6B" x="74" y="82" width="28" height="28"/>
       <rect ${O} fill="#FFD84D" x="32" y="54" width="28" height="28"/><rect ${O} fill="#F49AC1" x="60" y="54" width="28" height="28"/><g ${A('artDrop', 2.4)}><rect ${O} fill="#B26BD9" x="46" y="26" width="28" height="28"/></g>
       <text x="32" y="102" font-family="sans-serif" font-weight="800" font-size="16" fill="#fff">A</text><text x="60" y="102" font-family="sans-serif" font-weight="800" font-size="16" fill="#fff">B</text><text x="88" y="102" font-family="sans-serif" font-weight="800" font-size="16" fill="#fff">C</text>`,
@@ -160,7 +160,7 @@
       ${[52, 62].map((x, i) => `<path ${K('#9C9C9C', 3)} fill="none" d="M${x} 32q-4-6 0-12" ${A('artSteam', 2, '50% 50%', i * .8)}/>`).join('')}`,
 
     // ---------- Unit 4: colours (a balloon of the colour, with a paint splash) and clothes
-    ...Object.fromEntries([['red', '#E5484D'], ['blue', '#3E7BD6'], ['yellow', '#FFD84D'], ['green', '#2EAD6B'], ['pink', '#F49AC1']].map(([n, c]) => [n, () =>
+    ...Object.fromEntries([['red', '#E5484D'], ['blue', '#3E7BD6'], ['yellow', '#FFD84D'], ['green', '#2EAD6B'], ['pink', '#F49AC1'], ['orange', '#F28C28']].map(([n, c]) => [n, () =>
       `<path ${o} fill="none" d="M60 74q-6 14 2 22t-4 18"/><g ${A('artFloat', 2)}><path ${O} fill="${c}" d="M60 8c20 0 30 16 30 32 0 20-16 34-30 34S30 60 30 40C30 24 40 8 60 8z"/><path ${O} fill="${c}" d="M56 74h8l-4 6z"/>
        <path fill="#fff" opacity=".6" d="M42 30c2-8 8-12 14-12-6 4-10 8-12 14z"/></g><g ${A('artGrowBig', 2)}><path ${O} fill="${c}" d="M78 96c4-8 14-8 18-2 6-2 12 4 8 10 4 6-4 12-10 8-6 6-16 2-14-6-6-2-6-10-2-10z"/></g>`])),
     hat: () => `<g ${A('artTip', 2.2, '30% 100%')}><path ${O} fill="#E5484D" d="M30 70c0-36 60-36 60 0z"/><path ${O} fill="#FFD84D" d="M30 64h60v8H30z"/><path ${O} fill="#E5484D" d="M14 76h92q0 8-46 8T14 76z"/></g><circle ${O} fill="#fff" cx="60" cy="30" r="6"/>`,

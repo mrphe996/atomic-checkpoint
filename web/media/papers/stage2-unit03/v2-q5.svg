@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180" viewBox="0 0 360 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="360" height="180" fill="#fff"/>
-<svg x="50" y="-10" width="200" height="200" viewBox="0 0 120 120"><g class="tk"><ellipse fill="#000" opacity=".08" cx="60" cy="108" rx="46" ry="6"/><g style="animation:artDrive 2s ease-in-out infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(47,47,56)" cx="28" cy="88" r="18"/><circle fill="rgb(200,210,224)" cx="28" cy="88" r="7.56"/><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(47,47,56)" cx="92" cy="88" r="18"/><circle fill="rgb(200,210,224)" cx="92" cy="88" r="7.56"/><path stroke="rgb(229,72,77)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M28 88l20 -30h34l10 30M48 58l18 30 16 -30M66 88l-18 -30"/><path stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M42 52h12M80 58l4 -14h10"/><circle fill="rgb(200,210,224)" cx="28" cy="88" r="7"/><circle fill="rgb(200,210,224)" cx="92" cy="88" r="7"/></g></g></svg>
-<circle cx="222.0" cy="72.0" r="11.0" fill="#FFE45C" stroke="#222222" stroke-width="3"/>
-<line x1="233.0" y1="70.0" x2="270.0" y2="58.0" stroke="#222222" stroke-width="2"/>
-<text x="310.0" y="64.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">lamp</text>
-</svg>

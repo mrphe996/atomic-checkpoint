@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="250" viewBox="0 0 600 250" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="600" height="250" fill="#fff"/>
-<path d="M 120 60 L 330 150 L 345 185 L 310 200 L 100 105 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
-<path d="M 330 150 L 400 60 L 440 80 L 345 185 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
-<circle cx="428.0" cy="58.0" r="24.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
-<text x="490.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">hand</text>
-<text x="95.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">shoulder</text>
-</svg>

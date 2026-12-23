@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="210" viewBox="0 0 520 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="520" height="210" fill="#fff"/>
-<rect x="10.0" y="10.0" width="240.0" height="190.0" rx="10" fill="none" stroke="#222222" stroke-width="2.5"/>
-<rect x="270.0" y="10.0" width="240.0" height="190.0" rx="10" fill="none" stroke="#222222" stroke-width="2.5"/>
-<text x="32.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">K</text>
-<text x="292.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">L</text>
-</svg>

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="120" viewBox="0 0 460 120" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="460" height="120" fill="#fff"/>
-<rect x="30.0" y="30.0" width="100.0" height="50.0" rx="0" fill="#F3DFA8" stroke="#222222" stroke-width="2"/>
-<rect x="130.0" y="30.0" width="100.0" height="50.0" rx="0" fill="#FCF3E3" stroke="#222222" stroke-width="2"/>
-<rect x="230.0" y="30.0" width="100.0" height="50.0" rx="0" fill="#FCF3E3" stroke="#222222" stroke-width="2"/>
-<rect x="330.0" y="30.0" width="100.0" height="50.0" rx="0" fill="#FCF3E3" stroke="#222222" stroke-width="2"/>
-<text x="80.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">save $18</text>
-<text x="230.0" y="108.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">old price, in quarters</text>
-</svg>

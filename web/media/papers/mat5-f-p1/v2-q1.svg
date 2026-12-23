@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="110" viewBox="0 0 360 110" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="360" height="110" fill="#fff"/>
-<circle cx="50.0" cy="50.0" r="26.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
-<circle cx="120.0" cy="50.0" r="26.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
-<circle cx="190.0" cy="50.0" r="26.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
-<path d="M 260 24 A 26 26 0 0 0 260 76 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
-<text x="180.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">whole circle = 4 cars</text>
-</svg>

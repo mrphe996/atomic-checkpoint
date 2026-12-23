@@ -141,23 +141,6 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 (Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
 
-#### Learner marking fixes, 23 Dec 2026 (branch `marker-fixes`, merged into staging on 23 Dec)
-
-The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes, then agreed to finish the marker and merge it into staging (23 Dec, midday). Changed: `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal`
-in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`. English (ids `e7u…`) is marked exactly as before (150,552 answers compared).
-
-- Marker: units after a bare number, × ÷ ±, opposite words, either order in a sum, answer shown in the form asked for, synonyms with `?` (ids in
-  experience/mistakes.jsonl, 23 Dec). Test: `tests/learner-marking.test.mjs` (all public Maths and Science questions).
-- Second part: 3×4 in a number box, decimal comma, unit list left empty, −$13, denied key words, lists of numbers (MARKER-TIMES/COMMA/NOUNIT/CURRENCY/DENY/LIST-01).
-  ChatGPT's test kit: 164 fixed attempts 61 → 5 misses, wide scan 2,220 → 139, no right answer newly refused. The 5 are kept on purpose (a right answer without
-  working keeps full marks; Science 7 11.3 keeps the video's numbers).
-- Questions with `qn` (Check Progress) keep the old behaviour, because `tests/pc-grade-snapshot.test.mjs` needs the private papers. They have the same faults
-  (dependent = independent, 2^4 ÷ 3 = 2^4 × 3). To do on the machine with the papers: drop the `q.qn == null` guards, run the snapshot, review the differences.
-- Unit Tests: the staging `api` is redeployed (v135, 23 Dec 12:59) and pinned to abb9bc25; keys not touched (sha256 b2ec25d38dbb…). `/api/health` answered by v135: every
-  paper scores full with its own keys, same as v134 before it. Rollback: pin 59580f0f. The live site's `api` is not changed.
-- `public-tests` test 7 (ESL, wrong sentence of a "find the mistake" question) fails for e9u02s1p09, p10, p11; it failed on staging before the merge too. For the ESL lane.
-- Not run here: `align_maths_marker`, `align_science_marker`, `pc-grade-snapshot` (private cases), the Playwright e2e tests, `api.test.mjs` (fails on a clean checkout).
-
 ### Owner decisions, 21 Dec 2026
 
 1. **Out-of-stage content: keep it.** The out-of-stage items in CD-UT-01 and `unit-tests-codex.md` and the terms in
@@ -700,32 +683,7 @@ Technical:
 - **Never edit (owner rule):** videos, Science experiments, Check Progress papers, learner data, Supabase functions
   (no deletes, no production deploys).
 
-## 9. Branch `primary-content` (Claude, 23 Dec): in staging since cff9a77e
+## 9. Admin dashboard prototype (branch `admin-hq`, 22 Dec 2026)
 
-- **Maths 3–6:** own hint, reason and wrong-answer feedback for 1,316 number questions (548 Core, 768 Practice/Advanced).
-  Source: `content/authoring/maths_primary_v2/hints/*.txt`; write with `python3 tools/maths_hints.py` (`--check` only checks).
-  The short questions left out here are covered in section 11.
-- **Science 3–6:** four sample lessons (S3 2.4, S4 5.6, S5 2.4, S6 5.1) with two reasoning questions in Core places 7 and 8,
-  `tools/science_samples.py`. Two language questions per lesson moved to the end of Practice (same id and recording).
-  The worksheets do not change. The other 94 lessons wait for the owner's review.
-- A learner who had finished one of these lessons gets two new Core questions, so the lesson shows 6 of 8 until they are done.
-
-## 10. Primary Science 3-6: reasoning questions in Core, the other 94 lessons (branch `primary-science-94`, 23 Dec 2026)
-- Same pattern as the four samples (section 9): Core keeps 8 questions, two new reasoning questions take places 7 and 8, two language questions move to the end of Practice with their recording and id. Worksheets and Unit Tests do not change. No ESL file changes.
-- Text: `content/authoring/science_primary_reasoning/s{3,4,5,6}.txt`; tool: `tools/science_reasoning.py` (`--check` only checks); test: `tests/science-reasoning.test.mjs`. Change the text there, not in the lesson files.
-- Pictures (`web/art-sci1.js`, `web/emoji-art.js`): the phases of the Moon each have their own drawing (every phase emoji showed the same crescent, next to words like "half a circle"), the pea emoji no longer shows whales and the bolt emoji no longer shows an acorn.
-- In staging since c3097047 (owner's yes, 23 Dec).
-
-## 11. What was still open from the outside review of Maths and Science (branch `learner-leftovers`, 23 Dec 2026)
-- Hints: `maths_primary_v2/hints/s{3,4,5,6}_more.txt`, 526 number and typed questions of Maths 3-6 that had nothing of their own; `tools/maths_hints.py` now takes typed answers too.
-- Agreed by the owner on 23 Dec at 18:56 and merged: hints for 577 tap questions that only said "No." or "Not quite" (mostly Science 7-9), messages for wrong values in 20 Science 3-6 number questions, and four small wording fixes (sources: `content/authoring/extra_hints/`, `tools/extra_hints.py`, `tools/wording_repairs.py`).
-- 249 calculations of Maths 3-6 had one general sentence as their hint ("Use the link between multiplication and division." under 5 × 4, "Use the decimal point" in Stage 3). Each now has a hint about its own numbers, and Stage 3-4 a message for adding or taking away by mistake: `content/authoring/extra_hints/calc.txt`, `tools/extra_hints.py`.
-- Pictures: `tools/maths_fig_repairs.py`. Four swimming questions had lost their timetable, four grids did not reach the answer.
-- Screen, Maths and Science: a wrong answer checked twice no longer uses up the second try; a small spelling slip shows the right spelling; no empty "Source:"; after a Unit Test a button to the mistakes and one to the lessons still open.
-  All courses: a guest is told the topic that is really open for them (it always said 3.1); a book page that does not load can be tried again, the hand-in window counts flagged questions.
-- Test: `tests/learner-leftovers.test.mjs`. Unit Tests, Check Progress papers, videos and ESL content are not changed; the marker is not changed, so `api` needs no new deploy.
-
-## 12. ESL Stages 3-9 to the approved model (Claude, 23 Dec 2026)
-- All in staging; what was done and what is open: `progress/esl.md`. Files: `web/content/stage23-29*`, `web/media/practice/s23-s29`, `tools/esl_apply.mjs`, `content/authoring/esl_pics.json`. No Maths or Science lesson was changed.
-- Shared code: `shared/grade-core.js` leaves out the name of the person one speaks to in an ESL short answer (MARKER-NAME-01); a worksheet prints a long text once (`web/app.js` printQ, `web/docs.js`). Staging `api` v136 is pinned to 8d1273ee: same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin abb9bc25.
-- Corrected for the Science lane: the number of questions of 24 units in `web/content/stage3-6.json` (two more per lesson since d6d89451; `tests/primary-content.test.mjs` failed) and `web/content/stats.json` (`python3 tools/build_stats.py` after content changes).
+- New files only: `web/hq/*` and `tests/hq-core.test.mjs`. No change to `web/app.js`, `web/admin.js`, migrations or edge functions.
+- Not on `staging` or `main` until the owner approves it. It reads the existing `admin_*` functions and writes nothing.

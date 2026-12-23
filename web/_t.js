@@ -1,4 +1,0 @@
-// throwaway: demo learner straight into an ESL Unit Test (layout check only)
-(async () => { const p = new URLSearchParams(location.search), s = +(p.get('ts') || 26), u = +(p.get('tu') || 1); if (!p.has('ts')) return; const w = ms => new Promise(r => setTimeout(r, ms));
-  await w(1500); try { if (!(Core.S && Core.S.me)) { await Backend.signUp({ email: 't' + Date.now() + '@example.com', password: 'x'.repeat(10), name: 'TEST', birthYear: 2014, grade: 'Year 6', country: 'VN', schoolOther: 'Camday', tester: true }); await Core.boot(Core.C); localStorage.setItem('_t', '1'); }
-    await Core.switchStage(s); await Core.switchUnit(u); await w(600); location.hash = 'profile'; await w(1500); const b = document.querySelector('#simAll'); if (b) b.click(); await w(800); location.hash = 'test'; } catch (e) { document.title = 'ERR ' + e.message; } })();

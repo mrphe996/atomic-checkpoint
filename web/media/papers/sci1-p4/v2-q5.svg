@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect width="300" height="150" fill="#fff"/>
-<circle cx="150.0" cy="75.0" r="62.0" fill="#E8B98D" stroke="#222222" stroke-width="2.5"/>
-<path d="M112 62 Q126 74 140 62 M160 62 Q174 74 188 62" fill="none" stroke="#222222" stroke-width="3.5"/>
-<path d="M150 72 L144 92 L154 92" fill="none" stroke="#222222" stroke-width="2.5"/>
-<path d="M130 108 Q150 122 170 108" fill="none" stroke="#222222" stroke-width="3"/>
-</svg>
