@@ -1,7 +1,7 @@
 # ESL overhaul: where it stands (23 Dec 2026)
 
 Standard: ../standards/esl.md. Lessons learned: ids ESL-*, UI-HEAD-01, LISTEN-*, TTS-*, TYPO-MINUS-01, PARA-SHORT-01 in ../experience/mistakes.jsonl.
-Counts: `python3 content/private/align/esl/count.py` (private folder). Of 21,713 questions 4,526 have new text, 2,355 a repaired key, marking or feedback.
+Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539 questions 12,097 have new text, 3,214 a repaired key, marking or feedback (23 Dec, 15:00).
 
 | Stages | Practice and reading (new / repaired / all) | Unit Tests (new / repaired / all) |
 |---|---|---|
@@ -11,7 +11,7 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 21,713
 | 5 | 703 / 130 / 1,707 | 251 / 56 / 360 |
 | 6 | 1,612 / 209 / 1,970 | 168 / 225 / 522 |
 | 7 | 2,113 / 198 / 2,482 | 161 / 196 / 522 |
-| 8 | 170 / 372 / 2,697 | 165 / 132 / 522 |
+| 8 | 2,161 / 238 / 2,441 | 181 / 244 / 522 |
 | 9 | 2,245 / 130 / 2,427 | 184 / 195 / 522 |
 
 ## Done
@@ -20,11 +20,12 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 21,713
 - Stage 6 Units 2–9 to the model (23 Dec): 1,425 new questions, 181 repaired, 369 weak Extra questions taken out (with Unit 1; they stay in the reserve), 30 new recordings and 192 Listen and say clips. Every new question was read blind (1,375 answers), 53 repaired after it.
 - Stage 7, all nine units, to the model (23 Dec): 2,033 new questions, 242 repaired, 284 weak Extra questions taken out, 27 new recordings and 288 Listen and say clips; 1,898 questions read blind, 55 repaired after it.
 - Stage 9, all nine units, to the model (23 Dec): 2,107 new questions, 184 repaired, 265 weak Extra questions taken out, 28 new recordings and 288 Listen and say clips; 1,970 questions read blind, 28 repaired after it.
+- Stage 8, all nine units, to the model (23 Dec): 2,019 new questions, 283 repaired, 256 weak Extra questions taken out, 22 new recordings and 288 Listen and say clips; 1,880 questions read blind, 36 repaired after it.
 - Every new question was read blind by a second reader and marked by the real marker.
 - Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
 ## Not done, next
-1. The same depth for Stage 8 (being written), then 5, 4, 3 (role sheets and lesson plans: content/private/align/esl/ROLE-UNIT*.md, ROLE-KIDS.md, PLAN*.md).
+1. Stages 5, 4, 3: only what is missing (role sheet ROLE-KIDS.md, plans PLAN5.md, PLAN4.md, PLAN3.md in content/private/align/esl). Stage 5 is being written.
 2. The eleven Stage 7–9 listening questions whose recordings had no words were checked with the audio scripts on 23 Dec: all keys are right.
 3. 32 lessons use an old video of another lesson (videos are never edited by us: the owner decides).
 4. Production still has the old ESL units: the owner decides when they go live.
