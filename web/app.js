@@ -2938,6 +2938,16 @@
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !Guard.exiting) leave('fullscreen'); });
   window.addEventListener('beforeunload', e => { if (Guard.on) { e.preventDefault(); e.returnValue = ''; } });
   const leavesNote = a => a && a.leaves ? el('p', { class: 'muted', style: 'margin:4px 0' }, `Left the exam room ${a.leaves} time${a.leaves > 1 ? 's' : ''}${a.autoSubmitted ? ' – the paper was handed in automatically' : ''}.`) : null;
+  // a recording in an exam: heard at most twice, counted in the draft; a play is used up when the recording really starts
+  function examDeck(L, src, draft, save, set) {
+    const plays = draft.plays = draft.plays || {}, left = () => 2 - (plays[src] || 0), info = el('small', { class: 'muted' });
+    const deck = QE.listenDeck({ key: src, title: L.title, set, pics: L.pics, noSlow: true, label: 'Play the recording', extra: info,
+      allow: () => left() > 0, play: () => Promise.resolve(window.Primary && Primary.play(src, 1)).then(ok => {
+        if (ok) { plays[src] = (plays[src] || 0) + 1; save(); } upd(); if (!ok) info.textContent = 'The recording did not start. Check the internet and try again: no play was used.'; }) });
+    const pb = deck.querySelector('.lstn-play');
+    const upd = () => { pb.disabled = left() <= 0 && !deck.classList.contains('on'); info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
+    return deck;
+  }
   function examRoom(X) {   // X: { title, badge, qs, max, minutes, draft, save, seed, deadline, onSubmit(answers) }
     const m = $main(); const qs = X.qs, draft = X.draft; const route = location.hash.slice(1);
     if (!Guard.on || Guard.route !== route) {
@@ -2964,14 +2974,8 @@
     if (q.sec) card.insertBefore(el('div', { class: 'examsec', id: 'examSec' }, el('b', {}, `Section ${q.sec.split(' · ')[0]}`), ' · ' + (q.sec.split(' · ')[1] || '')), card.firstChild);
     if (window.Primary && Primary.current() && Primary.current() !== (q.listen && q.listen.audio)) Primary.stop();   // another recording, or none, on this question
     if (q.listen && q.listen.audio) {   // exam listening: one recording shared by a group of questions, played at most twice (counted per recording)
-      const L = q.listen, plays = draft.plays = draft.plays || {}, grp = qs.map((x, k) => [x, k]).filter(([x]) => x.listen && x.listen.audio === L.audio).map(([, k]) => k + 1);
-      const left = () => 2 - (plays[L.audio] || 0); const info = el('small', { class: 'muted' });
-      const deck = QE.listenDeck({ key: L.audio, title: L.title, set: `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`, pics: L.pics, noSlow: true, label: 'Play the recording', extra: info,
-        allow: () => left() > 0, play: () => Promise.resolve(window.Primary && Primary.play(L.audio, 1)).then(ok => {   // a play is used up when the recording really starts
-          if (ok) { plays[L.audio] = (plays[L.audio] || 0) + 1; X.save(); } upd(); if (!ok) info.textContent = 'The recording did not start. Check the internet and try again: no play was used.'; }) });
-      const pb = deck.querySelector('.lstn-play');
-      const upd = () => { pb.disabled = left() <= 0 && !deck.classList.contains('on'); info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
-      card.append(deck);
+      const L = q.listen, grp = qs.map((x, k) => [x, k]).filter(([x]) => x.listen && x.listen.audio === L.audio).map(([, k]) => k + 1);
+      card.append(examDeck(L, L.audio, draft, X.save, `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`));
     }
     const onAns = r => { draft.answers[q.id] = r; draft.ts = Date.now(); X.save(); saved.textContent = 'Draft saved ' + new Date().toLocaleTimeString(); drawNav(); };
     if (Core.TAP && q.tap && window.CamTap) {   // ESL Stage 1: big pictures, the guide reads it, one tap; the next question follows by itself
@@ -3006,8 +3010,8 @@
         el('button', { class: 'btn primary exsubmit', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
   }
   function paperSecs(qs) {   // sections of a paper: [{name, from, to, marks}] (question numbers are 1-based)
-    const out = []; (qs || []).forEach((q, k) => { if (!q.sec) return; const l = out[out.length - 1];
-      if (l && l.name === 'Section ' + q.sec) { l.to = k + 1; l.marks += q.pts || 0; } else out.push({ name: 'Section ' + q.sec, from: k + 1, to: k + 1, marks: q.pts || 0 }); });
+    const out = []; (qs || []).forEach((q, k) => { if (!q.sec) return; const l = out[out.length - 1], n = q.qn || k + 1;
+      if (l && l.name === 'Section ' + q.sec) { l.to = n; l.marks += q.pts || 0; } else out.push({ name: 'Section ' + q.sec, from: n, to: n, marks: q.pts || 0 }); });
     return out;
   }
   function examIntro(t) {   // the "before you start" card (every stage): what the paper is, the rules, one big Start
@@ -3030,9 +3034,21 @@
 
   /* ---------- Unit Test ---------- */
   const EUT_PAPER_ROOM = true;   // rollback switch (owner approval pending): false = End of Unit Tests use the old one-question-a-page examRoom again
+  // questions about one recording or one text are the parts (a), (b), (c)… of one question (owner 23 Dec 2026): what they share (q.share) stands once above them
+  function utGroup(qs) {
+    const key = q => (q.listen && q.listen.audio) || (q.ctx ? q.ctx + JSON.stringify(q.data || '') : ''), out = []; let n = 0;
+    for (let i = 0, j; i < qs.length; i = j) {
+      for (j = i + 1; key(qs[i]) && j < qs.length && key(qs[j]) === key(qs[i]);) j++;
+      const g = qs.slice(i, j), text = g.length > 1 && !g[0].listen, fig = text && g.every(q => JSON.stringify(q.fig) === JSON.stringify(g[0].fig)); n++;
+      g.forEach((q, k) => { const x = { ...q, qn: n, part: g.length > 1 ? 'abcdefghijklmnopqrstuvwxyz'[k] : '' };   // qn, part and share live in memory only
+        if (text) { if (!k) x.share = { ctx: q.ctx, data: q.data, ...(fig ? { fig: q.fig } : {}) }; delete x.ctx; delete x.data; if (fig) delete x.fig; } out.push(x); });
+    }
+    return out;
+  }
   // the Unit Test as a Check Progress paper: the exam room and the print view use the same object
-  const utPaper = (form, qs) => ({ id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: form, calculator: !!C.tests.calc, tag: 'UNIT TEST', kind: 'unit',
-    line: `Unit ${Core.UNO} · ${C.unit.title} · Paper ${form}`, minutes: TestRules.UNIT_MINUTES, max: TestRules.paperMax(qs), items: qs.map((q, i) => ({ ...q, qn: i + 1, part: '' })) });   // qn/part in memory only: each question is a solo part
+  const utPaper = (form, qs) => ({ id: Core.UNIT, subject: Core.IS_ESL ? 'English as a Second Language' : Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: form, calculator: !!C.tests.calc, tag: 'UNIT TEST', kind: 'unit',
+    line: `Unit ${Core.UNO} · ${C.unit.title} · Paper ${form}`, minutes: TestRules.UNIT_MINUTES, max: TestRules.paperMax(qs), items: utGroup(qs) });
+  const utRoom = qs => utPrintable(qs) || !qs.some(q => q.tap) && utGroup(qs).some(q => q.part);   // the whole paper on one page; Stages 1–2 and Maths 3–6 (no shared recording or text) keep one question a page
   const utPrintable = qs => EUT_PAPER_ROOM && PracticeLevels.applies(Core.STAGE) && !qs.some(q => q.listen || q.tap);
   // a learner prints a Unit Test paper only after sitting it (owner 21 Dec): the paper of their latest attempt, to redo on paper like a worksheet
   const utPrintForm = () => { const la = Core.lastAttempt(st); return la && C.tests[la.form] && utPrintable(C.tests[la.form]) ? la.form : null; };
@@ -3066,14 +3082,14 @@
     const draft = st.test.drafts[form] = st.test.drafts[form] || { answers: {}, ts: Date.now() };
     const running = draft.deadline > Date.now();   // a sitting whose time ran out unsubmitted starts again
     if (!UI.testOn) {
-      m.append(bar(where), examIntro({ title: `Unit Test ${Core.UNO} · Paper ${form}${ts.retake ? ' (equivalent paper)' : ''}`, n: qs.length, max: TestRules.paperMax(qs), secs: paperSecs(qs), minutes: TestRules.UNIT_MINUTES, passTxt: '> 70%', resume: running, print: utPrintLink(),
+      m.append(bar(where), examIntro({ title: `Unit Test ${Core.UNO} · Paper ${form}${ts.retake ? ' (equivalent paper)' : ''}`, n: utGroup(qs).pop().qn, max: TestRules.paperMax(qs), secs: paperSecs(utGroup(qs)), minutes: TestRules.UNIT_MINUTES, passTxt: '> 70%', resume: running, print: utPrintLink(),
         extra: [`Pass to complete Unit ${Core.UNO}${document.body.classList.contains('plain') ? '' : ' and earn +100 XP'}. ${qs.some(q => q.teacher) ? 'Chosen and typed answers are marked the moment you hand the paper in; written answers are checked against the mark scheme, and a teacher marks them if needed.' : 'Every answer – chosen or typed – is marked automatically the moment you hand the paper in.'}`],
         start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(Core.UNIT, form); sitting(draft, c); Core.persist(); UI.testOn = true; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
     const onSubmit = async (answers, key, meta) => { const r = await Core.submitTest(st, form, answers, key, meta); delete st.test.drafts[form]; Core.persist(); Core.flush(); if (r.attempt.status === 'final' && r.attempt.passed) { confetti(); if (window.Sfx && Core.levelOf(Core.STAGE) >= 7) Sfx.once('xong-unit-lon', 'unit:' + st.id + ':' + Core.UNIT, { keep: true }); } };
-    // Science and Maths 7–9: the Check Progress exam room (paperRoom), same data, start/submit calls, attempts, remediation and results; ESL listening and the tap room keep examRoom
-    if (utPrintable(qs)) return paperRoom({ key: 'U' + Core.UNIT + form, title: `Unit Test ${Core.UNO} · ${C.unit.title} · Paper ${form}`, badge: 'UNIT TEST',
+    // the Check Progress exam room (paperRoom): same data, start/submit calls, attempts, remediation and results; the tap room and Maths 3–6 keep examRoom
+    if (utRoom(qs)) return paperRoom({ key: 'U' + Core.UNIT + form, title: `Unit Test ${Core.UNO} · ${C.unit.title} · Paper ${form}`, badge: 'UNIT TEST',
       P: utPaper(form, qs),
       draft, save: () => Core.persist(), seed: st.id + form,
       submit: async (answers, key, meta) => { await onSubmit(answers, key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + key, { keep: true }); UI.testIdx = 0; UI.flags = {}; }, done: () => go('result') });
@@ -3178,7 +3194,9 @@
   }
 
   /* ---------- Progress Check: end-of-year papers read from the Atomic Paper Format (public.pc_papers), laid out like a Cambridge paper ---------- */
-  const PC_AREA = Object.assign({ GEN: 'General' }, CP_STRAND);
+  const PC_AREA = Object.assign({ GEN: 'General', LIS: 'Listening', REA: 'Reading', USE: 'Use of English', WRI: 'Writing' }, CP_STRAND);
+  const pcEng = p => /^English/.test(p.subject);   // one paper with every skill, five a stage (owner 23 Dec 2026): Set A is Paper 1, Set B Paper 2…
+  const pcName = p => { const s = String(p.set_code || p.set || 'A'); return pcEng(p) ? `Paper ${s.charCodeAt(0) - 64}` : `Set ${s} · Paper ${p.number}`; };
   const pcMaths = P => /^Math/.test(P.subject) ? '1' : null;   // typeset the maths of a Maths paper (web/mathtype.js)
   const pcKey = p => Core.levelOf(p.stage) + ({ Mathematics: 10, Maths: 10, 'English as a Second Language': 20 }[p.subject] || 0);   // papers store the level; course keys are 1–9 Science, 11–19 Maths, 21–29 ESL
   async function pcList(g) { g = g || Core.STAGE; if (Core.levelOf(g) <= 2) return pcpList(g); try { return ((await Backend.paper('list', { stage: Core.levelOf(g) })).papers || []).filter(p => pcKey(p) === g); } catch (e) { return []; } }
@@ -3258,7 +3276,7 @@
       const stat = (l, v, sub) => el('div', { class: 'pccstat' }, el('small', {}, l), el('b', {}, v), sub ? el('span', {}, sub) : null);
       return el('article', { class: 'pcc' + (going ? ' going' : '') + (open ? '' : ' locked'), 'data-level': hard ? 'hard' : 'normal' },
         el('div', { class: 'pcchead' }, el('span', { class: 'pccno', 'aria-label': `Paper number ${i + 1}` }, String(i + 1).padStart(2, '0')),
-          el('div', {}, el('h3', {}, `Set ${p.set_code || 'A'} · Paper ${p.number}`), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.stage)}`)),
+          el('div', {}, el('h3', {}, pcName(p)), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.stage)}`)),
           el('span', { class: 'pccprice ' + (free ? 'free' : 'paid'), title: free ? 'Free for every learner' : 'Included when you buy this course' }, free ? 'Free' : 'Paid')),
         el('div', { class: 'pcctags' }, el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
         el('div', { class: 'pccstats' }, stat('Learners took', p.takers != null ? String(p.takers) : '–'),
@@ -3280,19 +3298,21 @@
     if (mine.length) m.append(el('section', { class: 'card pchistcard', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 10px' }, 'History'), pcHistory(mine, list)));
   }
 
-  // lead-in text: plain lines, and lines starting with | are a table (first row = heading)
+  // lead-in text: plain lines; lines starting with | are a table (first row = heading), lines starting with > a framed reading text ("> # …" its heading, a bare ">" a new paragraph)
   function pcLead(txt) {
-    const box = el('div', { class: 'pclead' }); let rows = null;
+    const box = el('div', { class: 'pclead' }); let rows = null, fr = null, para = null;
+    const framed = l => { if (!fr) box.append(fr = el('div', { class: 'pctext' })); const t = l.replace(/^>\s?/, ''); if (!t) para = null; else if (/^# /.test(t)) { para = null; fr.append(el('h4', {}, t.slice(2))); } else if (para) para.append(el('br'), t); else fr.append(para = el('p', {}, t)); };
     const flush = () => { if (!rows) return; const [h, ...b] = rows; box.append(el('table', { class: 'pctable' }, el('thead', {}, el('tr', {}, ...h.map(c => el('th', {}, c)))), el('tbody', {}, ...b.map(r => el('tr', {}, ...r.map(c => el('td', {}, c))))))); rows = null; };
-    String(txt || '').split('\n').forEach(l => { if (/^\|/.test(l)) (rows = rows || []).push(l.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); else { flush(); if (l.trim()) box.append(el('p', {}, l)); } });
+    String(txt || '').split('\n').forEach(l => { if (/^\|/.test(l)) (rows = rows || []).push(l.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); else if (/^>/.test(l)) { flush(); framed(l); } else { flush(); fr = para = null; if (l.trim()) box.append(el('p', {}, l)); } });
     flush(); return box;
   }
   const pcImg = (P, q) => q.img ? el('figure', { class: 'pcfig' }, el('img', { src: `media/papers/${P.id}/${q.img}`, alt: q.cap || 'diagram', loading: 'lazy' })) : null;   // the caption is only alt text: it often holds the data the question asks the learner to read
   const pcGroups = items => { const g = []; items.forEach(q => { const l = g[g.length - 1]; if (l && l.qn === q.qn) l.parts.push(q); else g.push({ qn: q.qn, parts: [q] }); }); return g; };
-  function pcSheet(P, partBody) {   // the paper: cover line, then each question with its parts and marks
-    const sheet = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, P.tag || 'PROGRESS CHECK'), el('b', {}, P.subject), el('span', {}, P.line || `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number}`)), el('div', { class: 'pccover-r' }, P.tag ? null : pcLevel(P.level), el('span', { class: 'pcchip' }, svgI('clock', 16), `${P.minutes} minutes`), el('span', { class: 'pcchip' }, svgI('star', 16), `${P.max} marks`))));
-    pcGroups(P.items).forEach(g => { const first = g.parts[0];
-      const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.lead ? pcLead(first.lead) : null, pcImg(P, first)));
+  const pcAudio = (P, L) => /[:/]/.test(L.audio) ? L.audio : `media/papers/${P.id}/${L.audio}`;
+  function pcSheet(P, partBody, deck) {   // the paper: cover line, then each question with its parts and marks; deck(first part): what stands for its recording
+    const sheet = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, P.tag || 'PROGRESS CHECK'), el('b', {}, P.subject), el('span', {}, P.line || `Stage ${Core.stageNo(P.stage)} · ${pcName(P)}`)), el('div', { class: 'pccover-r' }, P.tag ? null : pcLevel(P.level), el('span', { class: 'pcchip' }, svgI('clock', 16), `${P.minutes} minutes`), el('span', { class: 'pcchip' }, svgI('star', 16), `${P.max} marks`))));
+    let sec = ''; pcGroups(P.items).forEach(g => { const first = g.parts[0]; if (first.sec && first.sec !== sec) sheet.append(el('h3', { class: 'pcsecname' }, 'Section ' + (sec = first.sec)));
+      const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.lead ? pcLead(first.lead) : null, first.share ? QE.contextBox(first.share) : null, first.pics ? QE.picStrip(first.pics) : null, pcImg(P, first), first.listen && deck ? deck(first) : null));
       g.parts.forEach((q, k) => { const solo = g.parts.length === 1;
         const pe = el('div', { class: 'pcpart', id: 'pcp-' + q.id }, solo ? null : el('span', { class: 'pcpl' }, `(${q.part})`), el('div', { class: 'pcpbody' }, k > 0 ? pcImg(P, q) : null, el('p', { class: 'pcprompt' }, q.prompt)), el('span', { class: 'pcmk', title: `${q.pts} mark${q.pts > 1 ? 's' : ''}` }, `[${q.pts}]`));
         partBody(q, pe.querySelector('.pcpbody')); qe.querySelector('.pcqbody').append(pe); });
@@ -3356,8 +3376,9 @@
     const title = `${P.title} · Progress Check`, nQ = pcGroups(P.items).length;
     if (!UI.testOn || UI.examKey !== 'P' + id) {
       UI.testOn = false;
-      m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, passTxt: '50%', resume: draft.deadline > Date.now(),
-        extra: [`${P.note || 'A Camday paper.'} The whole paper is on one page, like the printed test. Every part is marked when you hand in, and you then see the mark scheme.`],
+      m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, secs: paperSecs(P.items), passTxt: '50%', resume: draft.deadline > Date.now(),
+        extra: [`${P.note || 'A Camday paper.'} The whole paper is on one page, like the printed test. Every part is marked when you hand in, and you then see the mark scheme.`,
+          ...(P.items.some(q => q.listen) ? ['Turn your sound on first. You can play each recording twice; its words are shown after you hand in.'] : []), ...(P.items.some(q => q.type === 'para') ? ['Your writing gets one mark for each point of the task. A teacher or parent can check the English with the model answer.'] : [])],
         start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); sitting(draft, { fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
           catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
@@ -3429,10 +3450,11 @@
     drawTools();
     const sheet = pcSheet(P, (q, host) => { if (q.teacher) host.append(el('p', { class: 'muted pcteach' }, q.type === 'para' ? 'Written paragraph: checked against the mark scheme, a teacher marks it if needed.' : 'Marked by a Camday marker.'));   // Unit Test written answers (Check Progress has none)
       QE.renderBody(q, host, { seed: X.seed, resp: draft.answers[q.id], onChange: r => { draft.answers[q.id] = r; draft.ts = Date.now(); save(); saved.textContent = 'Saved ' + new Date().toLocaleTimeString(); drawProg(); } });
-      host.querySelectorAll('textarea').forEach(x => { x.placeholder = 'Write your answer here'; }); host.querySelectorAll('input[type=text]:not([placeholder])').forEach(x => { x.placeholder = ' '; });   // lets CSS tell empty boxes from written ones
+      host.querySelectorAll('textarea:not(.para)').forEach(x => { x.placeholder = 'Write your answer here'; }); host.querySelectorAll('input[type=text]:not([placeholder])').forEach(x => { x.placeholder = ' '; });   // lets CSS tell empty boxes from written ones
       const on = () => !!N.qs[q.id], b = el('button', { class: 'pcsave' + (on() ? ' on' : ''), type: 'button', 'data-save': q.id, 'aria-pressed': String(on()) });
       const draw = () => { b.className = 'pcsave' + (on() ? ' on' : ''); b.setAttribute('aria-pressed', String(on())); b.textContent = on() ? '★ Saved for later' : '☆ Save for later'; }; draw();
-      b.onclick = () => { if (on()) delete N.qs[q.id]; else N.qs[q.id] = { paper: id, at: Date.now() }; pcNotesSave(N); draw(); drawTools(); }; host.append(b); });
+      b.onclick = () => { if (on()) delete N.qs[q.id]; else N.qs[q.id] = { paper: id, at: Date.now() }; pcNotesSave(N); draw(); drawTools(); }; host.append(b); },
+      q => examDeck(q.listen, pcAudio(P, q.listen), draft, save, `${q.listen.set ? q.listen.set + ' ' : ''}Read the questions before you play the recording.`));
     // select a word in the paper → "Save word"
     const pick = el('button', { class: 'btn small primary pcpick', id: 'pcPick', type: 'button', hidden: true }, 'Save word');
     const onSel = () => setTimeout(() => { const sel = window.getSelection(), w = sel ? String(sel).trim() : '';
@@ -3444,14 +3466,14 @@
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); guardOff(); pick.remove(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason });
+      try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason });
         UI.testOn = false; UI.examKey = null; wait(); X.done(); }
       catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     Guard.submit = r => send(r); if ((draft.leaves || 0) >= EXAM_MAX_LEAVES) setTimeout(() => send('leaves'), 50);
     const quit = () => modal('Leave the paper?', 'Your answers will not be marked and will be deleted. Next time you start this paper again from the beginning, with the full time.', [{ t: 'Stay in the exam', cls: 'ghost' }, { t: 'Leave the paper', cls: 'danger', on: async () => {
-      clearInterval(timer); guardOff(); pick.remove(); UI.testOn = false; UI.examKey = null; await X.quit(); } }]);
+      clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); UI.testOn = false; UI.examKey = null; await X.quit(); } }]);
     const finish = timeUp => { if (timeUp) { modal('Time is up', 'Your paper is being handed in now.', []); setTimeout(() => { document.querySelectorAll('.modal-bg').forEach(b => b.remove()); send('time'); }, 900); return; }
       const blank = P.items.filter(q => !answered(q)).length;
       modal('Hand in your paper?', blank ? `${blank} part${blank > 1 ? 's are' : ' is'} not answered and ${mmss(draft.deadline - Date.now())} is left. Hand in now?` : 'After you hand in you will see your marks and the mark scheme.', [{ t: 'Go back', cls: 'ghost' }, { t: 'Hand in', cls: 'primary', on: send }]); };
@@ -3476,7 +3498,7 @@
     switch (q.type) {
       case 'mcq': return (q.options[r] || {}).t || '—';
       case 'multi': return (r || []).map(i => (q.options[i] || {}).t).filter(Boolean).join(' • ') || '—';
-      case 'cloze': return (r || []).map(x => x || '…').join(' / ');
+      case 'cloze': { const a = GradeCore.gapsTyped(q, r); return Array.from({ length: q.n || (q.blanks || a).length }, (_, i) => a[i] || '…').join(' / '); }
       case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${(u => u && u !== '×' ? ' ' + u : '')(r.u || q.unit)}` : '—';
       case 'match': return Object.entries(r || {}).map(([l, x]) => `${l} → ${x}`).join('; ') || '—';
       case 'order': return (r || []).join(' → ') || '—';
@@ -3496,6 +3518,9 @@
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
       el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: '#pc' }, 'All papers')))); return; }
+    // Listening is sat on the platform only, never on paper (owner 23 Dec 2026): the printed paper and mark scheme leave its questions out
+    const heard = ut ? [] : P.items.filter(q => P.items.some(x => x.listen && x.qn === q.qn)), hmk = heard.reduce((t, q) => t + q.pts, 0);
+    if (heard.length) P = { ...P, max: P.max - hmk, items: P.items.filter(q => !heard.includes(q)) };
     // anti-copy (same as the worksheets): the verification box on the front page, the code and copy line in every page footer, a faint brand mark
     const L = wsLearner(), ck = `atomic.pcdl.${st.id}.${id}${ms ? '.ms' : ''}`; let serial = 1; try { serial = Number(localStorage.getItem(ck) || 0) + 1; localStorage.setItem(ck, String(serial)); } catch (e) { }
     const info = Paper.copyInfo(`${ut && !pcp ? 'UT' : 'PC'}-${id}${ms ? '-MS' : ''}`, L, serial); Backend.track(ms ? 'pc_ms_download' : ut && !pcp ? 'ut_paper_download' : 'pc_paper_download', { learner: st.id, paper: id, code: info.code, copy: info.serial });
@@ -3507,28 +3532,30 @@
       if (!ms && (young || !Core.IS_MATHS)) body.querySelectorAll('.pcprompt').forEach(x => { if (/[☐▭]/.test(x.textContent)) x.innerHTML = x.innerHTML.replace(/☐/g, '<i class="cd-wbox"></i>').replace(/▭/g, '<i class="cd-wbox long"></i>'); });   // a big box to write in
     } else if (ut) {   // Unit Test items carry drawn figures, options, grids and tables: the worksheet's paper renderer (web/docs.js) draws each one
       await CamDocs.ready(); await CamDocs.preload(P.items.map(q => q.fig));
-      body = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, ...P.items.map((q, i) => CamDocs.question(q, i + 1, Core.IS_MATHS)));
+      body = el('article', { class: 'pcsheet', id: 'pcSheet', 'data-maths': pcMaths(P) }, ...P.items.map(q => CamDocs.question({ ...q, ...q.share }, q.qn + (q.part ? ` (${q.part})` : ''), Core.IS_MATHS)));
     } else if (!ms) body = pcSheet(P, (q, host) => {   // write-on lines like the printed paper
       if (q.type === 'cloze') { let i = 0; host.append(el('p', { class: 'pcclozep' }, ...String(q.text).split(/(\{\d+\})/).map(t => /^\{\d+\}$/.test(t) ? el('span', { class: 'pcgap' }, '') : t))); i++; }
       else if (q.type === 'table') host.append(el('table', { class: 'pcmstab pcfill' }, el('thead', {}, el('tr', {}, ...q.head.map(h => el('th', {}, h)))), el('tbody', {}, ...q.rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c && c.blank ? '' : String(c))))))));
       else if (q.type === 'graph') host.append(pcGrid(q));
       else if (q.type === 'order') host.append(el('p', {}, q.items.join(',   ')), el('div', { class: 'pclines' }, el('i')));
-      else host.append(el('div', { class: 'pclines' }, ...Array.from({ length: q.type === 'explain' || q.type === 'steps' ? Math.max(2, q.pts + 1) : 1 }, () => el('i'))));
+      else host.append(el('div', { class: 'pclines' }, ...Array.from({ length: q.type === 'para' ? Math.max(6, Math.ceil((q.minWords || 40) / 7) + 2) : q.type === 'explain' || q.type === 'steps' ? Math.max(2, q.pts + 1) : 1 }, () => el('i'))));
     });
     else { const res = R.result; body = el('article', { class: 'pcsheet pcms', id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag sci' }, 'MARK SCHEME'), el('b', {}, P.subject),
-        el('span', {}, `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number}`)), el('div', { class: 'pccover-r' }, pcLevel(P.level), el('span', { class: 'pcchip' }, `${P.max} marks`))),
+        el('span', {}, `Stage ${Core.stageNo(P.stage)} · ${pcName(P)}`)), el('div', { class: 'pccover-r' }, pcLevel(P.level), el('span', { class: 'pcchip' }, `${P.max} marks`))),
       el('table', { class: 'pcmstab' }, el('thead', {}, el('tr', {}, el('th', {}, 'Question'), el('th', {}, 'Answer'), el('th', {}, 'Marks'), el('th', {}, 'Guidance'))),
         el('tbody', {}, ...P.items.map(q => { const s = res.scheme[q.id] || {};   // a pattern-only answer shows its model answer
-          return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', {}, s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); })))); }
+          return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', { class: 'pcwrote' }, q.type === 'para' ? s.model : s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, q.type === 'para' ? ['One mark for each point: ' + (s.hits || []).map(h => h[0]).join('; ') + '.', s.reason || ''].filter(Boolean).join(' ') : [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); }))),
+ ); }
     body.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
-    const tag = eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line} · ${eouName}` : ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} (${P.level === 'hard' ? 'Hard' : 'Normal'})`, doc = eou ? 'Camday ' + eouName : ut ? 'Camday Unit Test' : 'Camday Progress Check';
+    const tag = eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line} · ${eouName}` : ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${pcName(P)} (${P.level === 'hard' ? 'Hard' : 'Normal'})`, doc = eou ? 'Camday ' + eouName : ut ? 'Camday Unit Test' : 'Camday Progress Check';
     if (!ms && !ut) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
     // the front page and the document foot come from CamDocs (web/docs.js): one builder for Check Progress papers and the lesson worksheets
-    const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · Set ${P.set || 'A'} · Paper ${P.number} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
+    const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · ${pcName(P)} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
       time: ms ? `Maximum mark: ${P.max}` : `${P.minutes} minutes`, names: !ms, copy,
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
         : young ? [['FOR THE LEARNER', ['Answer all the questions.', 'Write or draw your answers on this paper.', 'You need a pencil, a rubber and coloured pencils.', ...(pcp ? [] : ['A star ★ means: think a little more.'])]], ['FOR THE ADULT', ['You may read the questions aloud. Please do not explain the answers.', `The total mark is ${P.max}. The marks are in brackets [ ]. The answer key is a separate file.`]]]
+        : !ut && pcEng(P) ? [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'You may not use a dictionary.', 'Check your spelling, capital letters and full stops at the end.']], ['INFORMATION', [...(hmk ? [`The Listening section (${hmk} marks) is not on this paper. Do it on camday.academy: open this paper in the exam room.`] : []), `The total mark for the sections on this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]]
         : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', eou ? 'Questions are grouped by skill (A, B, C…). The last question in each part, marked ★, is a harder thinking question. Show all your working.' : 'Show your working for any calculation.', ut && !P.calculator ? 'You may use a ruler. Do not use a calculator.' : 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
     const foot = CamDocs.paperFoot({ line: `${doc} · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
@@ -3555,7 +3582,7 @@
     const byQ = pcGroups(P.items).map(g => ({ qn: g.qn, first: g.parts[0], got: g.parts.reduce((t, q) => t + ((res.per[q.id] || {}).pts || 0), 0), max: g.parts.reduce((t, q) => t + q.pts, 0) }));
     const stat = (icon, v, l) => el('div', { class: 'pcstat' }, svgI(icon, 18), el('b', {}, v), el('small', {}, l));
     m.append(el('section', { class: 'pcresult', id: 'pcResult' },
-      el('div', { class: 'pcrhero' }, ring(res.pct, res.pct >= 50), el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, `${P.subject.toUpperCase()} · STAGE ${Core.stageNo(P.stage)} · PAPER ${P.number}`),
+      el('div', { class: 'pcrhero' }, ring(res.pct, res.pct >= 50), el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, `${P.subject.toUpperCase()} · STAGE ${Core.stageNo(P.stage)} · ${pcEng(P) ? pcName(P).toUpperCase() : 'PAPER ' + P.number}`),
         el('h2', { id: 'pcScore' }, `${+res.score.toFixed(2)}/${res.max} (${res.pct.toFixed(1)}%)`), el('p', { class: 'pcband' }, pcBand(res.pct)), leavesNote(a)),
         el('div', { class: 'pcstats' }, stat('clock', a.duration != null ? `${Math.floor(a.duration / 60)}:${String(a.duration % 60).padStart(2, '0')}` : '—', `of ${P.minutes} min`), stat('list-numbers', String(a.n), 'attempt'),
           stat('check', `${P.items.filter(q => (res.per[q.id] || {}).pts >= q.pts).length}/${P.items.length}`, 'parts full marks'))),
@@ -3572,10 +3599,14 @@
         return el('a', { class: 'chip', href: '#pcr-' + id, onclick: ev => { ev.preventDefault(); const t = document.getElementById('pcp-' + q.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, `Question ${q.qn}${q.part ? '(' + q.part + ')' : ''} · ${+(p.pts || 0).toFixed(1)}/${q.pts}`); }))) : null,
       words.length ? el('div', {}, el('h2', { style: 'margin:12px 0 6px' }, 'My words from this paper'), el('ul', { class: 'pcwords' }, ...words.map(w => el('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null)))) : null));
     m.append(el('h2', { style: 'margin:18px 0 8px' }, 'Your paper with the mark scheme'), pcSheet(P, (q, host) => { const p = res.per[q.id] || { pts: 0, max: q.pts }, s = res.scheme[q.id] || {}, full = p.pts >= p.max, none = !p.pts;
-      host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), el('p', {}, pcSaid(q, R.answers[q.id]))),
+      const typed = q.type === 'cloze' && s.hits ? GradeCore.gapsTyped(q, R.answers[q.id]) : null;   // each gap with its own tick
+      host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), typed ? el('p', { class: 'pcgaps' }, ...s.hits.map((h, i) => el('span', { class: h ? 'ok' : 'no' }, `${i + 1}. ${typed[i] || '…'} ${h ? '✓' : '✗'}`))) : el('p', { class: q.type === 'para' ? 'pcwrote' : null }, pcSaid(q, R.answers[q.id]))),
         el('b', { class: 'pcgot' }, `${+(p.pts || 0).toFixed(2)}/${p.max}`)),
         N.qs[q.id] ? el('span', { class: 'pcsave on' }, '★ Saved for later') : '',
-        el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); }));
+        q.type === 'para' && s.hits ? el('div', { class: 'pcms' }, el('small', {}, 'One mark for each point'), el('ul', { class: 'pcpoints' }, ...s.hits.map(([t, h]) => el('li', { class: h ? 'ok' : 'no' }, `${h ? '✓' : '✗'} ${t}`))),
+          el('small', {}, 'A model answer'), el('p', { class: 'pcwrote' }, s.model), s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)
+        : el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); },
+      q => QE.listenDeck({ key: pcAudio(P, q.listen), title: q.listen.title, noSlow: true, lines: (res.scheme[q.id] || {}).lines, canShow: () => true, play: () => Primary.play(pcAudio(P, q.listen)), set: 'Listen again and read the words.' })));
   }
 
   /* ---------- word games (Stages 1–6, every subject): one player level, saved with the learner ---------- */
@@ -3897,13 +3928,13 @@
     }
     m.append(el('section', { class: 'card' }, el('h2', {}, 'Attempt history'), el('p', { class: 'muted', style: 'margin-top:-6px' }, 'Every attempt is kept.'), el('div', { class: 'tablewrap notex' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow)))));
     at.slice().reverse().forEach(x => {
-      const qs = C.tests[x.form]; const det = el('details', { class: 'card', 'data-attempt': String(x.n) }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
+      const qs = C.tests[x.form], no = utGroup(qs).map(q => q.qn + (q.part ? `(${q.part})` : '')); const det = el('details', { class: 'card', 'data-attempt': String(x.n) }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
       const lost = q => { const p = x.per[q.id] || {}; return p.pts != null && p.pts < p.max; }, miss = qs.filter(lost).length;
       if (miss) det.append(el('p', { class: 'muted' }, `${miss} question${miss > 1 ? 's' : ''} to look at again: ${miss > 1 ? 'they come' : 'it comes'} first.`));
       // every question as it was in the exam room (picture, table, text), with the learner's answer in it; drawn when the card is opened
       const draw = () => { if (det.dataset.on) return; det.dataset.on = '1';
         qs.map((q, i) => ({ q, i, w: lost(q) ? 0 : 1 })).sort((a, b) => a.w - b.w || a.i - b.i).forEach(({ q, i }) => { const p = x.per[q.id] || {}, sol = (st.solutions || {})[q.id] || {}, said = x.answers ? x.answers[q.id] : undefined;
-          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${i + 1} (${q.obj})`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
+          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${no[i]} (${q.obj})`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
           const body = el('div'), qq = q.type === 'mcq' && sol.answer ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q; card.append(body);
           try { const api = QE.renderBody(qq, body, { seed: 'rev' + x.n, resp: said }); api.lock(); if (api.markOpts && q.type === 'mcq' && sol.answer) api.markOpts(); } catch (e) { body.textContent = ''; }   // a question that cannot be drawn still shows its answers
           card.append(...[x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', el('b', {}, pcSaid(q, said))) : null, el('p', {}, el('b', {}, 'Answer: '), sol.answer || 'shown on the device that submitted this attempt'),

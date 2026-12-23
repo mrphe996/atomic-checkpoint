@@ -131,6 +131,8 @@
       if (la && lt && la.toLowerCase() !== lt.toLowerCase()) return false; if (la && !lt && /\blines?\b|equation of/i.test(q.prompt || '')) return false;
       const u = parseNum(a), v = parseNum(txt); return u != null && v != null && near(v, u, 1e-9); });
   }
+  // ESL: "Will you swim today, Dad?", "Tom, why did you run home?": the name of the person one speaks to is not part of the answer (a name out of the question; three words or more are left)
+  const noName = (q, t) => { const cut = (m, n) => q.prompt.includes(n) ? '' : m, u = t.trim().replace(/^([A-Z][a-z]+), (?=\S)/, cut).replace(/, ?([A-Z][a-z]+)(?=[?.!]*$)/, cut); return u.split(/\s+/).length > 2 ? u : t; };
   /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
      that contains one of them also matches the others, so a point written from one model wording accepts other wording. */
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -215,6 +217,9 @@
       if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return reEnd(toRe(a.slice(1, k), a.slice(k + 1) || 'i'), String(raw)); } catch (e) { return false; } }
       const w = normText(a); if (t === w) return !ops || sameOps(raw, a); if (/\d/.test(w)) return false; const tol = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0; return tol > 0 && lev(t, w) <= tol && (!ops || slipOk(t, w)); });
   }
+  /* the words typed in the gaps, in the order of the gaps. The page keeps each one under the number of its gap, and Progress Check papers number
+     their gaps from {1}: index 0 stays empty, and all 175 gap questions of these papers were marked 0 (MARKER-GAP-01, 23 Dec 2026). */
+  const gapsTyped = (q, r) => { const a = Array.isArray(r) ? r : []; return !String(a[0] || '').trim() && /^[^{]*\{1\}/.test(q.text || '') ? a.slice(1) : a; };
   /* gaps that may be filled in any order: a sum in an equation, "→ {1} + {2}" with nothing else in either term (glucose + oxygen = oxygen + glucose), MARKER-CLOZE-ORDER-01;
      not "carbon {0} + {1}", where the gap is only part of a term. Two gaps that list each other's answers do not take the same word twice. */
   function clozeHits(q, a) {
@@ -323,7 +328,7 @@
         // too short: practice asks for more before marking (answered = false); a test still credits what is there
         if (st.words < wMin || st.sentences < sMin) { out.short = true; out.answered = false;
           out.fb.push(`Your answer needs at least ${sMin} sentence${sMin > 1 ? 's' : ''}${wMin ? ` and ${wMin} words` : ''}. You have ${st.sentences} and ${st.words}.`); }
-        const txts = [txt, longForms(txt)], hits = q.rubric.map(p => (p.kw || []).some(k => kwHit(q, k, txts)));
+        const txts = [txt, longForms(txt)], hits = q.rubric.map(p => (p.kw || []).some(k => k === '@neat' ? neat(txt) : /^@words \d+$/.test(k) ? st.words >= Number(k.slice(7)) : kwHit(q, k, txts)));
         const ai = r && typeof r === 'object' && Array.isArray(r.ai) && r.ai.length === q.rubric.length ? r.ai.map(Boolean) : null;
         // q.topic: words of the task itself; keywords alone gave full marks to a paragraph about something else (at least q.topicMin of them, else 1)
         // a text with one topic word that earns every one of four or more points is on the task (a good answer without the noun we expected got 0)
@@ -366,7 +371,7 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt); out.frac = out.ok ? 1 : 0;
+        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)); out.frac = out.ok ? 1 : 0;
         if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }
       case 'expr': {
@@ -412,7 +417,7 @@
         break;
       }
       case 'cloze': {
-        const a = Array.isArray(r) ? r : []; if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
+        const a = gapsTyped(q, r); if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
         const hits = clozeHits(q, a); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
         if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
@@ -429,6 +434,14 @@
       }
     }
     return out;
+  }
+  /* '@neat', a point of a writing task in a Progress Check paper: sentences start with a capital letter and end with . ! or ?, "I" is a capital letter and
+     short forms have their apostrophe. One slip is let through; a short line (greeting, name, title) needs no full stop, words after "…!" do not need a capital. */
+  function neat(txt) {
+    const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); let n = 0, bad = (t.match(/\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g) || []).length;
+    t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(l => { const S = l.replace(/([.!?]+["')]*)\s+/g, '$1\u0001').split('\u0001').filter(Boolean);
+      S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++; if (!/[.!?]["')]*$/.test(x) && !(S.length === 1 && x.split(/\s+/).length < 7)) bad++; }); });
+    return n > 1 && bad < 2;
   }
   /* words and sentences in a typed paragraph (a sentence = 3+ words ending in . ! ? or the end of the text) */
   function paraStats(txt) {
@@ -539,5 +552,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { tickEvery, applyOverrides, paraStats, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { tickEvery, applyOverrides, paraStats, gapsTyped, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });

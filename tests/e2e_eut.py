@@ -1,7 +1,7 @@
 """End of Unit Test in the Check Progress exam room (paperRoom, content/private/align/eut-design.md; rollback switch EUT_PAPER_ROOM in web/app.js).
 Science 8 Unit 1: start, answer 2, save 1 for later, reload (same answers and deadline), hand in, result with the attempt and the mark-scheme rows.
 Maths 7 Unit 2: the calculator is not allowed (unit tests have no calc flag). Run: cd web && python3 -m http.server 8765, then python3 tests/e2e_eut.py"""
-import os, sys, json
+import os, re, sys, json
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
@@ -19,7 +19,9 @@ with sync_playwright() as p:
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'eut@example.com',password:'password123',name:'Eve Unit',birthYear:2013,grade:'Year 8',stage:8,country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.enrol(8, '0'); await Core.switchStage(8); await Core.switchUnit(1); location.hash='test'; })()""")
     pg.wait_for_selector('#startTest', timeout=15000); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(600)
     os.makedirs('/tmp/align-shots', exist_ok=True); pg.screenshot(path='/tmp/align-shots/eut-room.png'); n = pg.evaluate("Core.C.tests.A.length")
-    ok(pg.locator('#pcSheet .pcq').count() == n and pg.inner_text('#sub .exam-badge') == 'UNIT TEST' and 'UNIT TEST' in pg.inner_text('.pccover'), f'E1 the Unit Test opens in the Check Progress room: {n} numbered questions, UNIT TEST badge')
+    g = pg.evaluate("[...document.querySelectorAll('#pcSheet .pcq')].map(x => x.querySelectorAll('.pcpart').length)"); nq = len({q.get('ctx') or q['id'] for q in U['A']})
+    ok(sum(g) == n and len(g) == nq and max(g) > 1 and pg.inner_text('#sub .exam-badge') == 'UNIT TEST' and 'UNIT TEST' in pg.inner_text('.pccover'), f'E1 the Unit Test opens in the Check Progress room, UNIT TEST badge: {n} questions of the bank stand as {len(g)} questions, those about one text as its parts {g}')
+    ok(pg.evaluate("[...document.querySelectorAll('#pcSheet .pcq')].filter(x => x.querySelectorAll('.pcpart').length > 1).every(x => x.querySelectorAll('.qctx').length === 1)"), 'E1b the shared text stands once above its parts')
     ok(pg.locator('#pcSheet .pcmk').count() == n and pg.locator('#examClock').count() == 1, 'E2 marks [n] on every question and the clock')
     pg.click('#pcTools'); pg.wait_for_timeout(200)
     ok(pg.locator('#pcPeriodic').count() == 1 and pg.locator('#pcCalcBtn').count() == 0 and pg.locator('#pcQuitTop').count() == 0, 'E3 Science: Periodic Table, no calculator, no "leave and delete"')
@@ -40,9 +42,11 @@ with sync_playwright() as p:
     if pg.locator('#backToExam').count(): pg.click('#backToExam'); pg.wait_for_timeout(200)   # reopening the paper counts as leaving once (warning 1 of 2)
     pg.click('#submitTest'); pg.wait_for_timeout(300); pg.locator('.modal .btn.primary').last.click(); pg.wait_for_timeout(3500)
     ok(pg.evaluate('location.hash') == '#result' and pg.locator('#history tr').count() >= 2 and pg.evaluate(DRAFT) is None, 'E7 hand-in: Core.submitTest → attempts, the result page lists the attempt, the draft is gone')
-    pg.locator('details.card summary').first.click(); pg.wait_for_timeout(200)
+    if not pg.evaluate("document.querySelector('details.card').open"): pg.locator('details.card summary').first.click()   # opened by itself when something was wrong
+    pg.wait_for_timeout(400)
     sol = pg.inner_text('details.card')
-    ok('Your answer:' in sol and 'Mark:' in sol, 'E8 solutions show the mark, the answer and the learner\'s own answer')
+    ok('Your answer:' in sol and re.search(r'\d/\d mark', sol), 'E8 solutions show the mark, the answer and the learner\'s own answer')
+    heads = pg.locator('details.card .chrevh b').all_inner_texts(); ok(any('(a)' in h for h in heads) and any('(b)' in h for h in heads), f'E8b the solutions use the numbers of the paper {heads[:3]}')
     # Maths: calculator follows the unit's calc flag (default off)
     pg.evaluate("(async()=>{ await Core.switchStage(17); await Core.switchUnit(2); location.hash='x'; location.hash='test'; })()"); pg.wait_for_selector('#startTest', timeout=15000); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(500)
     pg.click('#pcTools'); pg.wait_for_timeout(200)
