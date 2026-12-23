@@ -29409,6 +29409,227 @@
    "use": "Art.svg('sunbrighter', size)"
   },
   {
+   "id": "art/moonnew",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonnew",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonnew', size)"
+  },
+  {
+   "id": "art/moonwaxcrescent",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonwaxcrescent",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonwaxcrescent', size)"
+  },
+  {
+   "id": "art/moonfirstquarter",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonfirstquarter",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonfirstquarter', size)"
+  },
+  {
+   "id": "art/moonwaxgibbous",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonwaxgibbous",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonwaxgibbous', size)"
+  },
+  {
+   "id": "art/moonfull",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonfull",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonfull', size)"
+  },
+  {
+   "id": "art/moonwangibbous",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonwangibbous",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonwangibbous', size)"
+  },
+  {
+   "id": "art/moonlastquarter",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonlastquarter",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonlastquarter', size)"
+  },
+  {
+   "id": "art/moonwancrescent",
+   "kind": "asset",
+   "set": "art",
+   "name": "moonwancrescent",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('moonwancrescent', size)"
+  },
+  {
+   "id": "art/peas",
+   "kind": "asset",
+   "set": "art",
+   "name": "peas",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('peas', size)"
+  },
+  {
+   "id": "art/ironnail",
+   "kind": "asset",
+   "set": "art",
+   "name": "ironnail",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ironnail', size)"
+  },
+  {
+   "id": "art/falledge",
+   "kind": "asset",
+   "set": "art",
+   "name": "falledge",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('falledge', size)"
+  },
+  {
+   "id": "art/pushapart",
+   "kind": "asset",
+   "set": "art",
+   "name": "pushapart",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pushapart', size)"
+  },
+  {
+   "id": "art/getlonger",
+   "kind": "asset",
+   "set": "art",
+   "name": "getlonger",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('getlonger', size)"
+  },
+  {
+   "id": "art/lightstripes",
+   "kind": "asset",
+   "set": "art",
+   "name": "lightstripes",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lightstripes', size)"
+  },
+  {
+   "id": "art/lightbends",
+   "kind": "asset",
+   "set": "art",
+   "name": "lightbends",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lightbends', size)"
+  },
+  {
+   "id": "art/lightstraight",
+   "kind": "asset",
+   "set": "art",
+   "name": "lightstraight",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('lightstraight', size)"
+  },
+  {
+   "id": "art/twochanges",
+   "kind": "asset",
+   "set": "art",
+   "name": "twochanges",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('twochanges', size)"
+  },
+  {
    "id": "art/arrowleft",
    "kind": "asset",
    "set": "art",

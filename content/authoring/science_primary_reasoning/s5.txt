@@ -1,0 +1,441 @@
+@ stage5-unit01 1.1 O1
+? Data | Mina looks at three plants. Which plant is a flowering plant?
+D Plant;What Mina sees;Where it makes seeds or spores | P;long green leaves;spores under the leaves | Q;thin green leaves, tiny green petals;seeds inside a small fruit | R;leaves like needles;seeds on a cone
+H Bright colours do not decide. Which plant has petals and makes seeds inside a fruit?
+R Plant Q has petals and a fruit, so it has flowers, even though they are tiny and green. P makes spores like a fern. R makes cones like a pine tree.
+- Plant P | P makes spores, like a fern. It has no flowers. |
+= Plant Q | Correct. Tiny green flowers are still flowers. |
+- Plant R | R makes seeds, but on a cone and not in a flower. |
+- None of them, because no plant has bright petals | Some flowers are small and green, like the flowers of grass. |
+? Reasoning | Leo looks at a bush in January. He sees no flowers and says, “This is a non-flowering plant.” Why can he not be sure yet?
+H Does an apple tree have flowers on every day of the year?
+R Many flowering plants have flowers for only a few weeks. Leo should look again in other months, or look for fruits and seeds.
+- Every bush has flowers in January. | He can see that this bush has none. |
+- Bushes make spores in winter. | Ferns and mosses make spores. That is not the reason here. |
+= It may have flowers at another time of the year. | Correct. He should look again in other months. |
+- Its leaves are green. | Flowering and non-flowering plants both have green leaves. |
+
+@ stage5-unit01 1.2 O2
+? Prediction | A scientist cuts the stigmas off ten flowers before they open. Bees still visit the flowers. What will happen to these flowers?
+H Where must pollen land? What comes after pollination?
+R Pollen must land on the stigma. With no stigma, there is no pollination and no fertilisation, so no fruit forms.
+- They will make bigger fruits. | A fruit needs pollination first. Where does the pollen land? |
+= They will not make fruits. | Correct. The pollen has no stigma to land on. |
+- They will make fruits because bees still come. | The bees bring pollen, but it cannot land on a stigma. |
+- They will make spores. | Flowering plants do not make spores. |
+? Reasoning | It rains for two weeks when the apple trees have flowers. The bees stay in their hives. In autumn there are very few apples. Explain why.
+T explain
+K What do bees carry from flower to flower? | pollen | pollinat\w* | pollination
+K What does this mean for the flowers? | (few|fewer|less|no|not many|not enough|only a few) (\w+ ){0,3}(pollinat\w*|pollination|pollen|fertilis\w*|flowers) | (did not|didn.t|could not|couldn.t|cannot|can.t|not|were not|weren.t) (\w+ ){0,2}(carry|carried|bring|move|spread|get|got|take|pollinat\w*|fertilis\w*|visit|make|become|turn|grow)
+M The bees did not carry pollen from flower to flower. So fewer flowers were pollinated and made fruit.
+H What job do bees do for flowers? What happens if nobody does this job?
+R Bees carry pollen between flowers. In the rain they did not fly, so few flowers were pollinated. A flower that is not pollinated does not make an apple.
++ The bees did not carry the pollen so the flowers did not make apples.
++ Bees pollinate the flowers. There was less pollination so there are fewer apples.
++ because no bees came so the flowers were not pollinated
+x The rain made the apples wet.
+x Bees eat apples.
+x The bees pollinated many flowers.
++ No pollination happened because the bees stayed in the hive.
++ There were not enough bees to carry pollen from one flower to another.
+x The bees carried more pollen so there are few apples.
+
+@ stage5-unit01 1.3 O3
+? Data | Young trees grow near one big tree. Look at the table. What do the numbers show?
+D Distance from the big tree;Young trees in 1 m²;Height after one year | 1 m;30;6 cm | 10 m;4;25 cm
+H Young trees that are close together share light, water and space.
+R Near the big tree there are many young trees and they are short. They compete for light and water. Further away there are only a few, and they grow taller.
+- Seeds grow taller when they are close together. | The trees at 1 m are only 6 cm tall. |
+- No seeds travel 10 m. | There are 4 young trees in each square metre at 10 m. |
+= Young trees grow taller far from the big tree. | Correct. They have more light, water and space. |
+- The big tree grows 25 cm each year. | 25 cm is the height of the young trees. |
+? Reasoning | A squirrel hides 100 nuts in the ground in many places. It eats 90 of them in winter. How can this help the tree?
+H What can a nut do if it stays in the ground?
+R The squirrel does not find or eat every nut. The nuts that stay in the ground are away from the parent tree, and they can grow.
+= The nuts it leaves can grow in new places. | Correct. The squirrel moves the seeds and leaves some of them. |
+- The tree gets its nuts back. | The nuts do not go back to the tree. |
+- The squirrel plants only nuts that are dead. | A squirrel cannot choose dead nuts, and dead nuts do not grow. |
+- The 90 nuts that it eats will grow. | These nuts are eaten. Think about the other ten. |
+
+@ stage5-unit01 1.4 O5
+? Data | A class puts 20 seeds in each of four boxes. All seeds get the same water and air. What do the results show?
+D Temperature;Seeds that germinate | 5 °C;1 | 15 °C;12 | 25 °C;19 | 45 °C;0
+H Look at all four rows. Does the number go up all the time?
+R The number goes up from 5 °C to 25 °C. At 45 °C no seed germinates. So seeds need warmth, but not too much heat.
+- The hotter it is, the more seeds germinate. | Look at 45 °C. How many seeds germinate there? |
+- Seeds do not need warmth. | Compare 5 °C and 25 °C. |
+= Seeds need warmth, but it can be too hot. | Correct. 25 °C is best here and 45 °C is too hot. |
+- All the seeds are dead. | 19 of the 20 seeds germinate at 25 °C. |
+? Reasoning | Seeds lie at the bottom of a jar that is full of water. The jar is warm, but the seeds do not germinate. Which need is most likely missing?
+H A seed needs three things. Two of them are in the jar.
+R The seeds have water and warmth. Under deep water there is very little air for them, so they cannot germinate.
+- Water | The jar is full of water. |
+= Air | Correct. There is very little air under the water. |
+- Warmth | The jar is warm. |
+- Soil | Seeds can germinate on wet paper with no soil. |
+
+@ stage5-unit02 2.1 O1
+? Prediction | A small bell rings inside a glass jar. A pump slowly takes the air out of the jar. You can still see the bell move. What do you hear?
+H What carries the sound from the bell to the glass?
+R Sound needs a material to travel through. When there is less and less air, less sound gets from the bell to the glass, so it gets quieter.
+- The bell gets louder. | There is less air to carry the sound. |
+- The sound stays the same. | The bell still moves, but the sound has less air to travel through. |
+= The bell gets quieter and quieter. | Correct. There is less and less air to carry the sound. |
+- The bell makes a higher sound. | The bell vibrates in the same way. Its pitch does not change. |
+? Reasoning | You hit a metal triangle and it rings. You touch it with your hand and the sound stops at once. Why?
+H What must the triangle do to make a sound?
+R The triangle makes a sound because it vibrates. Your hand stops the vibrations, so there is no more sound.
+= Your hand stops the vibrations. | Correct. No vibrations, no sound. |
+- Your hand makes the metal cold. | Cold metal can ring too. Think about how sounds are made. |
+- Your hand takes the air away. | There is still air all round the triangle. |
+- Your ears stop working. | You can still hear other sounds. |
+
+@ stage5-unit02 2.2 O2
+? Data | A computer measures three sounds. Which two sounds have the same pitch?
+D Sound;Vibrations in 1 second;Height of the wave | A;200;2 cm | B;400;2 cm | C;200;6 cm
+H Which column tells you about pitch? Which column tells you about volume?
+R Pitch depends on the number of vibrations in one second. A and C both have 200, so they have the same pitch. C has taller waves, so C is louder.
+- A and B | They have the same wave height. That is volume, not pitch. |
+= A and C | Correct. Both vibrate 200 times in one second. |
+- B and C | B vibrates 400 times and C vibrates 200 times. |
+- All three | Compare the numbers in the vibration column. |
+? Reasoning | A meter shows 70 decibels for a whistle and 70 decibels for a drum. What does this tell you?
+H What does a sound meter measure: volume or pitch?
+R Decibels measure volume. The two sounds are equally loud. The meter does not tell us the pitch.
+- They have the same pitch. | Decibels do not measure pitch. |
+- The drum vibrates faster. | The meter does not show how fast things vibrate. |
+= They are equally loud. | Correct. Decibels measure volume, not pitch. |
+- The whistle is louder because it is higher. | A high sound is not always loud. Read the two numbers. |
+
+@ stage5-unit02 2.3 O3
+? Data | A buzzer is in a box. Each new layer of cloth on the box changes the reading by the same amount. What is the reading with 4 layers?
+T num
+D Layers of cloth;Reading | 1;58 dB | 2;52 dB | 3;46 dB
+A 40 | dB | dB,cm
+E 46 | That is the reading for 3 layers. Add one more layer.
+E 52 | That is the reading for 2 layers.
+E 6 | 6 dB is the change for each layer. Take it away from 46 dB.
+H How many decibels does it go down each time?
+R The reading goes down by 6 dB for each layer. 46 − 6 = 40, so it is 40 dB with 4 layers.
+? Reasoning | Dad puts on ear defenders next to a loud machine. The machine now sounds quiet to him. What has changed?
+H Did the machine change? What is between the machine and his ears?
+R The machine makes the same sound as before. The ear defenders absorb a lot of the sound, so less sound gets into his ears.
+- The machine makes a quieter sound. | The machine is the same. A person next to him still hears it loudly. |
+- The sound gets a lower pitch. | It is quieter for him. Its pitch is not the point. |
+= Less sound gets into his ears. | Correct. The ear defenders absorb the sound. |
+- The air is gone. | There is still air between him and the machine. |
+
+@ stage5-unit03 3.1 O1
+? Data | Kim weighs a ball before and after she pumps air into it. How much mass does the new air have?
+T num
+D Ball;Mass | flat ball;410 g | ball with more air;417 g
+A 7 | g | g,ml
+E 417 | That is the ball and the air together. Take away the mass of the flat ball.
+E 410 | That is the mass of the flat ball.
+E 827 | You added the two numbers. Find how much heavier the ball is now.
+H Only one thing is new in the ball. How much heavier is it now?
+R The ball did not change, but it has more air in it. 417 − 410 = 7, so the new air has a mass of 7 g. Air is a gas and it has mass.
+? Prediction | Two glass jars are joined, with a wall between them. One is full of brown gas. The other is full of clear air. You take the wall out and wait one hour. What do you see?
+H What do gas particles do when they have space?
+R Gas particles move in all directions and spread out. After some time, the brown gas and the air are mixed in both jars.
+- The brown gas stays in its own jar. | Nothing holds the particles there now. |
+= Both jars are light brown. | Correct. The gases spread out and mix. |
+- All the brown gas is in the other jar. | The particles move both ways, not only one way. |
+- The gas falls down as a brown powder. | It is a gas. It does not turn into a solid here. |
+
+@ stage5-unit03 3.2 O2
+? Data | Look at the melting points and boiling points. The room is at 10 °C. Which material is a solid in this room?
+D Material;Melting point;Boiling point | X;17 °C;118 °C | Y;−114 °C;78 °C | Z;−39 °C;357 °C
+H A material is solid when it is colder than its melting point.
+R 10 °C is below 17 °C, so X has not melted and it is a solid. 10 °C is above the melting points of Y and Z, so they are liquids.
+= X | Correct. 10 °C is below its melting point. |
+- Y | Y melts at −114 °C. The room is much warmer than that. |
+- Z | Z melts at −39 °C. The room is warmer than that. |
+- All three | Compare 10 °C with each melting point. |
+? Reasoning | A glass bottle is full of water, right to the top. It is closed and left in a freezer. In the morning the glass is broken. Why?
+H Think of ice in a full ice cube tray. Is it flat or higher at the top?
+R Water takes up more space when it freezes. There is no free space in the bottle, so the ice pushes on the glass and breaks it.
+- Ice is heavier than the water was. | No water was added. The mass is the same. |
+- The cold makes the water boil. | Water boils at 100 °C, not in a freezer. |
+- The bottle melted. | Glass melts only at a very high temperature. |
+= Water takes up more space when it freezes. | Correct. The ice pushes on the glass. |
+
+@ stage5-unit03 3.3 O3
+? Data | A dish and a tall glass each get 100 ml of water. They stand side by side for two days. What do the results show?
+D Container;Width of the top;Water left | dish;20 cm;55 ml | tall glass;6 cm;90 ml
+H Both are in the same place. What is different about them?
+R The dish lost 45 ml and the glass lost only 10 ml. The dish has a wider top, so more water touches the air and it evaporates faster.
+- Water evaporates faster from the tall glass. | The glass still has 90 ml. It lost only 10 ml. |
+- The dish is in a warmer place. | They stand side by side. |
+- Water evaporates only from a glass. | The dish lost water too. It lost more. |
+= Water evaporates faster when its top is wider. | Correct. More water touches the air. |
+? Reasoning | Omar takes a cold can out of the fridge. Soon there are drops of water on the outside. He says, “The can has a hole.” Explain where the water really comes from.
+T explain
+K Where is the water before it is on the can? | (water )?vapou?r | in the air | from the air | moisture | (gas|steam)
+K What happens when it touches the cold can? | condens\w* | (turns?|turned|changes?|changed|goes|becomes?|became) (back )?(in)?to (a )?(liquid|water|drops|droplets) | (becomes?|became) (a )?(liquid|water|drops|droplets) | cools?( down)?
+M Water vapour in the air touches the cold can and condenses into drops of water.
+H There is water in the air that you cannot see. What happens to it on something cold?
+R There is water vapour in the air. When it touches the cold can, it cools down and condenses. The drops come from the air, not from inside the can.
++ The water vapour in the air condenses on the cold can.
++ It comes from the air. The gas turns into water when it touches the cold can.
++ water vapor cools down on the can and makes drops
+x The can has a hole and the drink comes out.
+x The drink evaporates through the can.
+x The water comes from the fridge.
++ There is water vapour in the air. It cools down and becomes liquid on the can.
++ The air has moisture and it condenses on the cold metal.
+x The water in the can evaporates into the air.
+x The can is cold so it makes water.
+
+@ stage5-unit03 3.4 O5
+? Data | Rosa has a sugar solution. No water has evaporated. How much sugar is dissolved in it?
+T num
+D What Rosa weighs;Mass | the water before she adds sugar;200 g | the sugar solution;235 g
+A 35 | g | g,ml
+E 235 | That is the sugar and the water together.
+E 200 | That is only the water.
+E 435 | You added the numbers. The solution already has the water in it.
+E 0 | You cannot see the sugar, but it is still there.
+H The solution is made of water and sugar. You know the mass of the water.
+R The sugar is still in the water. 235 − 200 = 35, so 35 g of sugar is dissolved.
+? Reasoning | One glass has pure water. The other glass has salty water. Both look clear. You must not taste them. How can you find the salty one?
+H What stays behind when the water evaporates?
+R When water evaporates, dissolved salt stays behind. So let a little of each evaporate. The salty one leaves white crystals.
+- Pour both through a filter | Dissolved salt goes through a filter with the water. |
+= Let a little of each evaporate | Correct. The salty water leaves crystals. |
+- Look at them in a brighter light | A salt solution is clear, even in bright light. |
+- Shake both glasses | Both will only make a few bubbles. |
+
+@ stage5-unit04 4.1 O1
+? Data | The table shows how long food can stay in each part of the body. You eat lunch at 12 o’clock. Where is most of it at 5 o’clock in the afternoon?
+D Part;How long food stays there | mouth;about 1 minute | stomach;about 3 hours | small intestine;about 4 hours | large intestine;about 20 hours
+H Start at 12 o’clock. When does the food leave the stomach?
+R The food leaves the stomach at about 3 o’clock. It is in the small intestine from about 3 o’clock to 7 o’clock. So at 5 o’clock it is in the small intestine.
+- the stomach | It leaves the stomach after about 3 hours, at about 3 o’clock. |
+= the small intestine | Correct. It is there from about 3 o’clock to 7 o’clock. |
+- the large intestine | It gets there after about 7 hours. |
+- the mouth | It stays there for only about 1 minute. |
+? Reasoning | A sick person must live with only a short part of the small intestine. This person eats enough food but gets thin. Why?
+H What does the small intestine take from the food?
+R Nutrients go from the small intestine into the blood. A short small intestine takes in fewer nutrients, so the body gets less from the food.
+- The person cannot chew. | Teeth do that, and the teeth are fine. |
+- Food cannot get to the stomach. | Food goes down the oesophagus to the stomach as before. |
+- The stomach takes all the food. | The stomach mixes food. It passes it on after some hours. |
+= Fewer nutrients get into the blood. | Correct. That is the job of the small intestine. |
+
+@ stage5-unit04 4.2 O3
+? Data | Look at Lan’s lunch. Which food would make it more balanced?
+D Food;What it gives most | rice;carbohydrates | fried egg;protein and fat | a glass of milk;protein and calcium
+H Which nutrients are not in the table?
+R Lan has carbohydrates, protein, fat and calcium. She has almost no fibre and few vitamins. Vegetables give her both.
+- a bowl of noodles | Noodles give carbohydrates. She has rice already. |
+- a piece of fried chicken | It gives protein and fat. She has the egg already. |
+= a plate of green vegetables | Correct. They give vitamins and fibre. |
+- a bag of sweets | Sweets give sugar but no vitamins and no fibre. |
+? Reasoning | Tom says, “Too much fat is bad for me, so I will never eat any fat again.” What is wrong with his plan?
+H A balanced diet has the right amount of each kind of food. Is the right amount of fat zero?
+R The body needs a little fat for energy and to keep warm. A balanced diet has a small amount of it, not none.
+= The body needs a little fat. | Correct. A small amount is part of a balanced diet. |
+- Fat has all the vitamins he needs. | Fruit and vegetables give most vitamins. |
+- He should eat only fat. | Then his diet is not balanced at all. |
+- Nothing is wrong. | Fat gives energy and helps us keep warm. Is none a good amount? |
+
+@ stage5-unit05 5.1 O1
+? Data | A box weighs 5 N and it rests on a table. You put a book on top of it. The book weighs 3 N. How big is the normal force from the table now?
+T num
+A 8 | N | N,kg
+E 5 | That is only the box. The table holds up the book too.
+E 3 | That is only the book. The table holds up the box too.
+E 2 | You took one number away. Both weights push down on the table.
+H Everything on the table is still. What must the table hold up?
+R The box and the book push down with 5 N + 3 N = 8 N. Nothing moves, so the table pushes up with 8 N.
+? Reasoning | You throw a ball straight up. At the very top it stops for a moment. Which force acts on the ball at that moment?
+H What makes the ball come down again?
+R Gravity pulls on the ball all the time: on the way up, at the top and on the way down. That is why it comes back.
+- No force | Then the ball would stay up there. |
+- The push of your hand | Your hand does not touch the ball any more. |
+= Gravity | Correct. Gravity never stops pulling on it. |
+- A normal force from the ground | The ball does not touch the ground. |
+
+@ stage5-unit05 5.2 O2
+? Data | Three satellites go round the Earth. A new satellite will be 10 000 km high. About how long will one orbit take?
+D Height above the Earth;Time for one orbit | 400 km;1.5 hours | 20 000 km;12 hours | 36 000 km;24 hours
+H Between which two heights is 10 000 km?
+R A higher orbit takes longer. 10 000 km is between 400 km and 20 000 km, so the time is between 1.5 hours and 12 hours.
+- About 1 hour | It is higher than 400 km, so it needs more than 1.5 hours. |
+= About 6 hours | Correct. It is between 1.5 hours and 12 hours. |
+- About 20 hours | It is lower than 20 000 km, so it needs less than 12 hours. |
+- About 30 hours | That is longer than the highest satellite needs. |
+? Reasoning | A car stops soon after you turn its engine off. The Moon has no engine, but it has moved round the Earth for billions of years. Why does the Moon not slow down like the car?
+H What slows the car down? Is that in space?
+R Friction and air resistance slow the car down. In space there is almost no air, so almost nothing slows the Moon. Gravity keeps it in its orbit.
+- The Earth pushes it from behind. | The Earth’s gravity pulls the Moon towards the Earth. |
+- The Moon has no mass. | The Moon has a very big mass. |
+- Gravity does not reach the Moon. | Gravity keeps the Moon in its orbit. |
+= There is almost no air in space to slow it. | Correct. The car has friction and air resistance. |
+
+@ stage5-unit05 5.3 O3
+? Data | A class drops three toy parachutes with the same toy from the same height. What is the best reason for the results?
+D Width of the parachute;Time to fall | 10 cm;1.2 s | 20 cm;2.0 s | 30 cm;3.1 s
+H Which parachute takes the longest time? What does it push against on the way down?
+R The widest parachute takes the longest time. It has a bigger surface, so there is more air resistance and it falls more slowly.
+= A wider parachute has more air resistance. | Correct. More air pushes against it. |
+- Gravity does not pull on a wide parachute. | Gravity pulls on all of them. That is why they fall. |
+- A wider parachute falls faster. | 3.1 s is a longer time, so it falls more slowly. |
+- A narrow parachute has more air resistance. | The narrow one falls fastest. |
+? Reasoning | Two swimmers push off the wall with the same force. Swimmer A keeps her body flat and straight. Swimmer B lets his legs hang down. Explain why A goes further.
+T explain
+K Which force slows a swimmer down? | water resistance | drag | resistance | water (\w+ ){0,3}(pushes|push|slows|resists)
+K Is it bigger or smaller for a flat, straight body? | (less|smaller|lower|little|reduces?|reduced|lowers|not (as )?much|not a lot of) (\w+ ){0,2}(water resistance|drag|resistance|water) | (water resistance|drag|resistance) (\w+ ){0,3}(less|smaller|lower|weaker) | streamlined
+M A has less water resistance because her body is flat and streamlined.
+H What pushes back on you when you move through water? Which body shape makes this force smaller?
+R Water resistance pushes back on a swimmer. A flat, straight body is streamlined, so there is less water resistance and A goes further.
++ Swimmer A is streamlined so there is less water resistance.
++ There is less water resistance on A because her body is flat.
++ The water resistance is smaller for A.
+x Swimmer A has more water resistance.
+x Swimmer A is stronger.
+x Swimmer A is lighter than B.
++ B has more water resistance, and A is more streamlined.
++ Because the drag is lower when the body is straight.
+x There is no difference in water resistance.
+x Water resistance pushes A forwards.
+
+@ stage5-unit05 5.4 O4
+? Data | A cyclist moves forwards. Look at the forces. How big is the unbalanced force?
+T num
+D Force;Direction;Size | pedalling;forwards;50 N | air resistance;backwards;20 N | friction;backwards;10 N
+A 20 | N | N,kg
+E 30 | That is the two backward forces together. Take them away from 50 N.
+E 80 | You added all the forces. Two of them push the other way.
+E 40 | You used only the friction. Air resistance pushes backwards too.
+H Add the two backward forces first. Then compare them with the forward force.
+R The backward forces are 20 N + 10 N = 30 N. The forward force is 50 N. 50 − 30 = 20, so the unbalanced force is 20 N forwards and the cyclist speeds up.
+? Reasoning | A heavy box stands on the floor. Mia pushes it to the right with 20 N, but it does not move. How big is the friction between the box and the floor?
+H The box stays still. Are the forces on it balanced or unbalanced?
+R The box does not move, so the forces are balanced. Mia pushes with 20 N to the right, so the friction is 20 N to the left.
+- 0 N, because the box does not move | With no friction, her push would move the box. |
+= 20 N to the left | Correct. The forces are balanced. |
+- More than 20 N to the left | Then the box would start to move to the left. |
+- 20 N to the right | Friction acts against the push. |
+
+@ stage5-unit05 5.5 O5
+? Prediction | A machine sorts steel cans, crushed aluminium cans and empty plastic bottles. First a magnet pulls some things out. Then the rest goes into water, and the things that float are taken off. What is left at the bottom?
+H What does the magnet take? What floats?
+R The magnet takes the steel cans. The empty plastic bottles float. The crushed aluminium cans are not magnetic and they sink.
+- Steel cans | The magnet took them out first. |
+= Aluminium cans | Correct. They are not magnetic and they do not float here. |
+- Plastic bottles | Empty plastic bottles float. |
+- Nothing | One material is not magnetic and does not float. |
+? Reasoning | A big copper pot does not stick to a magnet. A tiny steel pin does. What does this show?
+H What is different: the size, the material or both? Which one matters for a magnet?
+R The pot is much bigger, but it does not stick. The pin sticks because it is made of steel. The material matters, not the size.
+- Small things are magnetic. | A small copper coin is not magnetic. |
+- Copper is magnetic when it is small. | Copper is not magnetic at any size. |
+- The magnet is too weak. | It pulls the pin. A stronger magnet still does not pull copper. |
+= The material matters, not the size. | Correct. Steel is magnetic and copper is not. |
+
+@ stage5-unit05 5.6 O6
+? Data | Ben puts pieces of card between a magnet and some paper clips. How many clips will the magnet hold with 14 pieces of card?
+D Pieces of card;Clips held | 1;12 | 5;8 | 10;3
+H Does the magnet hold more or fewer clips when there is more card?
+R More card means more distance, and the magnetic force gets weaker. 14 is more than 10, so the number must be smaller than 3.
+- About 10 | That is more than it holds with 5 pieces. |
+- About 5 | That is more than it holds with 10 pieces. |
+= 0 or 1 | Correct. It must be fewer than 3. |
+- About 14 | The number of clips goes down when there is more card. |
+? Reasoning | Two ring magnets are on a pencil. The top one floats above the bottom one. You take the top one off, turn it over and put it back. Explain what happens now.
+T explain
+K What does the top magnet do now? | (falls|fall|fell|drops?|dropped) | sticks?|stuck | attracts?|attracted | pulls?|pulled | (move|moves|come|comes|join|joins|snap|snaps|stay|stays) (\w+ ){0,2}(together|down)
+K Which poles face each other now? | (opposite|different|unlike) (\w+ )?(poles?|ends?|sides?) | (poles?|ends?|sides?) (\w+ ){0,5}(opposite|different|unlike|not the same) | north (\w+ ){0,5}south | south (\w+ ){0,5}north | n and s | s and n
+M The top magnet falls down and sticks to the bottom one, because opposite poles face each other and attract.
+H Why did it float before? Which poles meet when you turn it over?
+R Before, two poles that are the same faced each other and repelled. When you turn the top one over, opposite poles face each other. They attract, so the top magnet falls down and sticks.
++ The top magnet falls and sticks because opposite poles attract.
++ They attract because now a north pole faces a south pole.
++ It sticks to the other one because the poles are different now.
+x It floats again because the same poles face each other.
+x It floats higher.
++ The top magnet goes down and they stick together because the poles facing each other are different.
++ They stick because north faces south.
+x They push apart because the poles are the same.
+x Nothing happens.
+x They repel because opposite poles face each other.
+
+@ stage5-unit06 6.1 O1
+? Data | You stay for 1000 hours at one place on each planet. On which planet do you see the fewest sunrises?
+D Planet;Time to spin once;Time to orbit the Sun | Earth;24 hours;365 days | Mars;25 hours;687 days | Jupiter;10 hours;4333 days
+H Does a sunrise come from the spin or from the orbit?
+R There is one sunrise each time the planet spins. Mars spins once in 25 hours, so you see about 40 sunrises there. On Earth you see about 42, and on Jupiter about 100.
+- Earth | Earth spins once in 24 hours. One of the planets is a little slower. |
+= Mars | Correct. It spins most slowly, so the days are longest. |
+- Jupiter | Jupiter spins once in only 10 hours. It has the most sunrises. |
+- It is the same on all of them | The times to spin once are different. |
+? Prediction | Today is your birthday. Where will the Earth be exactly six months from now?
+H How long does the Earth need to go round the Sun once? What part of that is six months?
+R The Earth goes round the Sun once in a year. Six months is half a year, so the Earth is half of the way round, on the other side of the Sun.
+- In the same place as today | That takes a whole year. |
+- On the other side of the Moon | The Moon goes round the Earth. Think about the Sun. |
+- Much closer to the Sun, next to it | The Earth stays at nearly the same distance from the Sun. |
+= On the other side of the Sun | Correct. Six months is half of one orbit. |
+
+@ stage5-unit06 6.2 O2
+? Data | The table shows the hours of daylight in one city. In which month is the Sun highest in the sky at midday?
+D Month;Hours of daylight | March;12 | June;16 | September;12 | December;8
+H In summer the days are long. Is the midday Sun high or low then?
+R The city has most daylight in June, so June is summer there. In summer the Sun is highest at midday.
+- March | March has 12 hours. One month has more. |
+= June | Correct. June has the longest days, so it is summer there. |
+- September | September has 12 hours. One month has more. |
+- December | December has the shortest days. The midday Sun is low. |
+? Prediction | In a town in the far north, the Sun does not set at all on 21 June. What will it be like in this town on 21 December?
+H The Earth is tilted. In June the north leans towards the Sun. What happens six months later?
+R In June the north leans towards the Sun, so this town has light all day and all night. In December the north leans away from the Sun, so the Sun does not come up there.
+- It will be light for 24 hours again. | In December the north leans away from the Sun. |
+- There will be 12 hours of light and 12 hours of dark. | Days and nights are about equal in March and September, not in December. |
+= The Sun will not come up all day. | Correct. The north leans away from the Sun then. |
+- The Sun will be highest in the sky. | In the north, the midday Sun is highest in June. |
+
+@ stage5-unit06 6.3 O4
+? Data | Three kinds of fox are about the same size. Animals lose a lot of heat from their ears. Which fox most likely lives in the coldest place?
+D Fox;Length of the ears;Fur | J;15 cm;thin | K;6 cm;very thick | L;9 cm;thick
+H Do small ears lose more heat or less heat?
+R Small ears lose less heat, and thick fur keeps heat in. Fox K has the smallest ears and the thickest fur.
+- Fox J | Long ears and thin fur let heat out. That helps in a hot place. |
+= Fox K | Correct. Small ears and thick fur keep heat in. |
+- Fox L | Fox L has thick fur, but another fox has smaller ears and thicker fur. |
+- All of them | Their ears and fur are different, so they fit different places. |
+? Reasoning | A cactus from a dry desert is moved to a dark, wet rainforest floor. It becomes weak and dies. What is the best reason?
+H What is a cactus adapted to? Is that like the rainforest floor?
+R A cactus is adapted to a lot of light and dry ground. The rainforest floor is dark and wet, so its adaptations do not help it there.
+- The rainforest has no soil. | A rainforest has soil. |
+- A cactus needs snow. | Deserts like this are hot and dry. |
+- Plants cannot live in a rainforest. | A rainforest is full of plants. |
+= It is adapted to a dry, sunny place. | Correct. The new place is wet and dark. |
+
+@ stage5-unit06 6.4 O5
+? Data | Scientists count rabbits and foxes on an island. The foxes eat only rabbits. What will most likely happen to the number of foxes in year 4?
+D Year;Rabbits;Foxes | 1;100;10 | 2;160;14 | 3;60;24
+H How much food is there for the 24 foxes now?
+R In year 3 there are many foxes but only 60 rabbits. There is not enough food for all the foxes, so their number goes down.
+- It goes up to about 40. | There are only 60 rabbits left. Is there enough food? |
+= It goes down. | Correct. There is not enough food for 24 foxes. |
+- It stays at 24. | The food went down a lot, from 160 rabbits to 60. |
+- All the foxes eat plants. | These foxes eat only rabbits. |
+? Reasoning | Arctic hares turn white in winter. One year there is no snow, and the ground is brown. Explain why more hares are caught by foxes that winter.
+T explain
+K How do the white hares look on brown ground? | stands? out|stood out | not (\w+ ){0,2}(camouflaged?|hidden|hide) | (no|lose|loses|lost|without) (\w+ )?camouflage | (cannot|can.t|could not|couldn.t|don.t|do not) (\w+ )?(hide|blend) | white (\w+ ){0,6}(brown|dark) | (brown|dark) (\w+ ){0,8}white
+K What does this mean for the foxes? | (easy|easier|easily|clearly|better|quickly) | (see|sees|spot|spots|find|finds|notice|notices) (the hares|the hare|them|it|a hare)
+M The white hares stand out on the brown ground, so the foxes can see them easily.
+H What colour are the hares? What colour is the ground? Who looks for them?
+R White fur hides a hare in snow. On brown ground, white fur stands out. The foxes see the hares easily and catch more of them.
++ The hares are white and the ground is brown so foxes can see them easily.
++ They are not camouflaged so it is easier for the foxes to find them.
++ The white fur stands out and the foxes spot them.
+x The hares are white so the foxes cannot see them easily on the brown ground.
+x The hares are cold.
++ White is easy to see on brown ground.
++ The hares have lost their camouflage so the foxes find more of them easily.
+x The hares are camouflaged so the foxes cannot find them.
+x There are more foxes.
+x The foxes are faster in winter.

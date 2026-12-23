@@ -710,3 +710,9 @@ Technical:
   The worksheets do not change. The other 94 lessons wait for the owner's review.
 - A learner who had finished one of these lessons gets two new Core questions, so the lesson shows 6 of 8 until they are done.
 - Please do not edit these content files on another branch until this one is merged or dropped.
+
+## 10. Primary Science 3-6: reasoning questions in Core, the other 94 lessons (branch `primary-science-94`, 23 Dec 2026)
+- Same pattern as the four samples (section 9): Core keeps 8 questions, two new reasoning questions take places 7 and 8, two language questions move to the end of Practice with their recording and id. Worksheets and Unit Tests do not change. No ESL file changes.
+- Text: `content/authoring/science_primary_reasoning/s{3,4,5,6}.txt`; tool: `tools/science_reasoning.py` (`--check` only checks); test: `tests/science-reasoning.test.mjs`. Change the text there, not in the lesson files.
+- Pictures (`web/art-sci1.js`, `web/emoji-art.js`): the phases of the Moon each have their own drawing (all showed the same crescent, so "Name the phase" in Science 3 lesson 6.3 could not be answered), the pea emoji no longer shows whales and the bolt emoji no longer shows an acorn.
+- Not merged: waits for the owner's yes.
