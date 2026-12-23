@@ -1,4 +1,4 @@
-# ESL overhaul: where it stands (23 Dec 2026)
+# ESL: where it stands (23 Dec 2026)
 
 Standard: ../standards/esl.md. Lessons learned: ids ESL-*, UI-HEAD-01, LISTEN-*, TTS-*, TYPO-MINUS-01, PARA-SHORT-01 in ../experience/mistakes.jsonl.
 Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539 questions 14,658 have new text, 2,356 a repaired key, marking or feedback (23 Dec, 18:00).
@@ -30,10 +30,26 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539
 - Every new question was read blind by a second reader and marked by the real marker.
 - Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
+## Progress Check: 45 papers (23 Dec 2026)
+Five papers a stage, every skill in each paper (owner, 23 Dec). Ids `esl<stage>-<a…e>-p1` = Papers 1 to 5 (a–c normal, d–e hard); Papers 1–2 are free, 3–5 belong to the course, as in Maths and Science.
+
+| Stages | Time and marks | Questions | Listening | State |
+|---|---|---|---|---|
+| 1–2 | 30 minutes, 20 marks | 8 | 2 recordings; the guide reads every task aloud | 10 papers on staging |
+| 3–4 | 45 minutes, 40 marks | 9 | 2 recordings | 10 papers on staging |
+| 5–6 | 60 minutes, 48 marks | 10 | 3 recordings | 10 papers on staging |
+| 7–9 | 75 minutes, 60 marks | 10 | 3 recordings | 15 papers on staging |
+
+- Every paper: written once, read blind by a second reader (about 90 answers a paper, right and wrong), repaired, marked again: the marker and the reader differ in a few long texts by one mark.
+- Listening is done on the platform only (a recording plays at most twice); the printed paper leaves it out and says so. No speaking section.
+- Every paper was sat once in the exam room with the right answers (24 Dec, 00:15): full marks, 115 recordings play, no page error, nothing wider than a phone.
+- Voices: every line compared with its script by speech recognition; wrong lines were recorded again. Nobody has listened by ear yet.
+- Private files: `content/private/pc2/esl/` (papers with keys, plan of the contexts, notes of the readers, blocks of the voices). Repeats between papers: `node content/private/pc2/esl/overview.mjs`.
+
 ## Not done, next
 1. Nobody has tried the new lessons yet: no child, no real account, no tablet; the recordings were checked by speech recognition, not by ear.
 2. The eleven Stage 7–9 listening questions whose recordings had no words were checked with the audio scripts on 23 Dec: all keys are right.
 3. 32 lessons use an old video of another lesson (videos are never edited by us: the owner decides).
-4. Production still has the old ESL units: the owner decides when they go live.
+4. Production still has the old ESL units and no English Progress Check: the owner decides when they go live.
 5. The printed ESL books and lesson PDFs still hold the old texts.
 6. Idea, not started: an End of Unit Test to print for ESL in the form of the school's papers.

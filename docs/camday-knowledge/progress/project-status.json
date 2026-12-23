@@ -52,7 +52,16 @@
   "sci2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 15 repeats replaced) - awaiting owner review",
   "mat1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 4 repeats replaced) - awaiting owner review",
   "sci1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 7 repeats replaced) - awaiting owner review",
-  "esl1-9": "LOADED on staging 23 Dec: Stages 3 to 9 rebuilt to the approved model (Stage 6 Unit 1): 14,658 of 20,539 ESL questions have new text, 2,356 a repaired key, marking or feedback; Stages 1-2 had their faults repaired and a Grammar round; production still has the old units; details progress/esl.md"
+  "esl1-9": "LOADED on staging 23 Dec: Stages 3 to 9 rebuilt to the approved model (Stage 6 Unit 1): 14,658 of 20,539 ESL questions have new text, 2,356 a repaired key, marking or feedback; Stages 1-2 had their faults repaired and a Grammar round; production still has the old units; details progress/esl.md",
+  "esl1": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl2": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl3": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl4": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl5": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl6": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl7": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl8": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)",
+  "esl9": "LOADED (5 papers on staging, every skill in each; second reader done, 23 Dec)"
  },
  "statusWords": [
   "NOT_STARTED",
@@ -65,7 +74,7 @@
   "APPROVED",
   "PUBLISHED"
  ],
- "scope": "Mathematics and Science, Stages 1-7 and 9 (no ESL, no video edits); Stage 1 added by the owner on 22 Dec",
+ "scope": "Mathematics and Science, Stages 1-9; English as a Second Language, Stages 1-9 (added 22-23 Dec); no video edits",
  "oldBank": "content/private/pc2/v1/<id>.json for Stages 3-5, 7 and 9 (exported from staging)",
  "notes": [
   "19 Dec: Stage 6 research done (mat6 299 families, sci6 210; blueprints pass checks; Maths 21/17 questions).",
@@ -138,6 +147,7 @@
   "7-9": "50 marks; Maths 60 min, Science 45 min",
   "5-6": "40 marks; Maths 45 min, Science 35 min",
   "3-4": "30 marks; Maths 40 min, Science 30 min",
-  "1-2": "print-only papers with a separate answer key, 10 per subject and stage (frame to be designed: about 20 marks, 20-25 min)"
+  "1-2": "print-only papers with a separate answer key, 10 per subject and stage (frame to be designed: about 20 marks, 20-25 min)",
+  "esl": "1-2: 30 min, 20 marks; 3-4: 45 min, 40 marks; 5-6: 60 min, 48 marks; 7-9: 75 min, 60 marks (listening, reading, Use of English, writing with equal marks)"
  }
 }
