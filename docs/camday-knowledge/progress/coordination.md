@@ -740,3 +740,9 @@ Technical:
 - The commit HOLD-MS on `main` keeps what Maths and Science learners have there now (old end-of-year exams, three practice sets, one question a page in Unit Tests). Do not merge staging into `main`, do not copy `web/app.js` alone: read `standards/release-to-production.md` first.
 - Production functions: `api` v16 and `paper` v3 import 5f87b7ea, as on staging. Its key pack holds the new keys of Stages 23-29 only: a change of a Maths or Science Unit Test on staging does not reach production.
 - 01:50: migration `pc_level_and_takers` ran on production after the owner's yes: `pc_papers.level` and the list with level and number of learners are as on staging; Papers 4 and 5 of every English stage say "Hard".
+
+## 15. Ten English papers a stage (Claude, 24 Dec 2026, 04:45)
+- Staging: `pc_papers` holds 90 English papers (Papers 6-10 new, 5 normal and 5 hard a stage); checksum of all `esl%` rows `bd0c2f91ce81ad033e3ead0848e13e8a`. In 16 older papers one writing task says now "Join your ideas with words such as …", because these words are marked.
+- `shared/grade-core.js` changed (a5c4a2eb): MARKER-OR-02 and MARKER-CLEAN-03. Staging `api` v140 and `paper` v16 import a5c4a2eb; health: 762 papers, 0 short. **Production still runs 5f87b7ea** and has Papers 1-5 only.
+- `web/qengine.js`: rows of pictures use `Art.thing` (small animals fill their picture); the list CLOSE is gone. Drawings `museum` (an old vase) and `jumper` (long sleeves) changed, `goat` measured.
+- `tools/xfer/load.ts`: loader for a temporary function; the loader functions are 410 stubs again.

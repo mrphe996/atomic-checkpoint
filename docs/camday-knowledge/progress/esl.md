@@ -30,19 +30,21 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 20,539
 - Every new question was read blind by a second reader and marked by the real marker.
 - Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
-## Progress Check: 45 papers (23 Dec 2026)
-Five papers a stage, every skill in each paper (owner, 23 Dec). Ids `esl<stage>-<a…e>-p1` = Papers 1 to 5 (a–c normal, d–e hard); Papers 1–2 are free, 3–5 belong to the course, as in Maths and Science.
+## Progress Check: 90 papers (24 Dec 2026)
+Ten papers a stage, 5 normal and 5 hard, every skill in each paper (owner, 23 Dec: five; 24 Dec 01:47: five more). Ids `esl<stage>-<a…j>-p1` = Papers 1 to 10 (a–c, f, g normal; d, e, h–j hard); Papers 1–2 are free, 3–10 belong to the course, as in Maths and Science.
 
 | Stages | Time and marks | Questions | Listening | State |
 |---|---|---|---|---|
-| 1–2 | 30 minutes, 20 marks | 8 | 2 recordings; the guide reads every task aloud | 10 papers on staging |
-| 3–4 | 45 minutes, 40 marks | 9 | 2 recordings | 10 papers on staging |
-| 5–6 | 60 minutes, 48 marks | 10 | 3 recordings | 10 papers on staging |
-| 7–9 | 75 minutes, 60 marks | 10 | 3 recordings | 15 papers on staging |
+| 1–2 | 30 minutes, 20 marks | 8 | 2 recordings; the guide reads every task aloud | 20 papers |
+| 3–4 | 45 minutes, 40 marks | 9 | 2 recordings | 20 papers |
+| 5–6 | 60 minutes, 48 marks | 10 | 3 recordings | 20 papers |
+| 7–9 | 75 minutes, 60 marks | 10 | 3 recordings | 30 papers |
 
 - Every paper: written once, read blind by a second reader (about 90 answers a paper, right and wrong), repaired, marked again: the marker and the reader differ in a few long texts by one mark.
 - Listening is done on the platform only (a recording plays at most twice); the printed paper leaves it out and says so. No speaking section.
-- Every paper was sat once in the exam room with the right answers (24 Dec, 00:15): full marks, 115 recordings play, no page error, nothing wider than a phone.
+- State: all 90 on staging; Papers 1–5 also on production since 24 Dec, 01:40. Papers 6–10 (420 questions, 1,207 parts, 195 recordings) and the clearer writing tasks of 16 older papers wait for the owner's yes for production.
+- Papers 6–10: 5,668 answers of the second readers went through the real marker. What it showed was repaired for all 90: "his or her", "two or three", "nobody … or …" are one answer; joining words are marked only where the task asks for them; six common grammar mistakes more are seen.
+- Every paper was sat once in the exam room with the right answers (24 Dec, 00:15 and 04:40): full marks, all recordings play, no page error, nothing wider than a phone.
 - Voices: every line compared with its script by speech recognition; wrong lines were recorded again. Nobody has listened by ear yet.
 - Private files: `content/private/pc2/esl/` (papers with keys, plan of the contexts, notes of the readers, blocks of the voices). Repeats between papers: `node content/private/pc2/esl/overview.mjs`.
 
