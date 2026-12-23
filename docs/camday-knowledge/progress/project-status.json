@@ -52,7 +52,7 @@
   "sci2": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 15 repeats replaced) - awaiting owner review",
   "mat1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 4 repeats replaced) - awaiting owner review",
   "sci1": "ON STAGING (22 Dec: 10 papers to print, 20 marks / 30 min, separate answer key; kit tools/pc_print.py, blind QA, 7 repeats replaced) - awaiting owner review",
-  "esl1-9": "LOADED on staging 23 Dec: faults of all 81 units repaired, 4,526 questions with new text, 2,355 with a repaired key, marking or feedback; model unit Stage 6 Unit 1 approved 23 Dec; Stages 6 and 7 rebuilt to the model, next 9, 8, 5, 4, 3; details progress/esl.md"
+  "esl1-9": "LOADED on staging 23 Dec: faults of all 81 units repaired, 4,526 questions with new text, 2,355 with a repaired key, marking or feedback; model unit Stage 6 Unit 1 approved 23 Dec; Stages 6, 7 and 9 rebuilt to the model, next 8, 5, 4, 3; details progress/esl.md"
  },
  "statusWords": [
   "NOT_STARTED",
