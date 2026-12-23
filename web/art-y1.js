@@ -69,7 +69,7 @@
   add('rubberband', () => `<ellipse cx="60" cy="60" rx="44" ry="26" fill="none" stroke="#C8553D" stroke-width="8"/>`);
   add('rainbow', () => `<path d="M12 92a48 48 0 0 1 96 0" fill="none" stroke="#E5484D" stroke-width="9"/><path d="M22 92a38 38 0 0 1 76 0" fill="none" stroke="#F5C542" stroke-width="9"/><path d="M32 92a28 28 0 0 1 56 0" fill="none" stroke="#57B36B" stroke-width="9"/><path d="M42 92a18 18 0 0 1 36 0" fill="none" stroke="#5B8DEF" stroke-width="9"/>`);
   // some things are drawn small on a wide cream card with a ground line: here the thing alone, as large as the other drawings (to count, or as an answer)
-  const CROP = { bee: [39, 29, 40], bird: [38, 52, 44], cake: [28, 22, 58], cat: [31, 39, 63], chick: [44, 60, 36], cup: [31, 27, 52], dog: [29, 36, 66], door: [20, 16, 70], fish: [22, 41, 74], flower: [21, 18, 70], frog: [38, 55, 44], lion: [26, 28, 76], rabbit: [41, 48, 47] };   // measured over their movements
+  const CROP = { bee: [39, 29, 40], bird: [38, 52, 44], cake: [28, 22, 58], cat: [31, 39, 63], chick: [44, 60, 36], cup: [31, 27, 52], dog: [29, 36, 66], door: [20, 16, 70], fish: [22, 41, 74], flower: [21, 18, 70], frog: [38, 55, 44], goat: [35, 36, 58], lion: [26, 28, 76], rabbit: [41, 48, 47] };   // measured over their movements
   // the card stays in the drawing, unseen: every part of it is placed from the card's corner (transform-box: fill-box)
   Art.thing = (n, size) => { const c = CROP[n], v = Art.svg(n, size); return c ? v.replace(/viewBox="[^"]+"/, `viewBox="${c[0]} ${c[1]} ${c[2]} ${c[2]}"`).replace(/(<rect width="2\d\d" height="200") fill="[^"]*"/, '$1 fill="none"').replace(/<path stroke="[^"]*"( stroke-width="2" d="M\d+ 1\d\dH2\d\d"\/>)/, '<path stroke="none"$1') : v; };
 })();
