@@ -1,0 +1,47 @@
+paper: esl6-zz-p1
+subject: English as a Second Language
+set: Z
+stage: 6
+number: 1
+minutes: 25
+note: A small paper for the tests.
+section: A · Listening
+=== 1
+Listen to two short talks. Which picture is right? Write the letter.
+pics: @tent | @canoe | @bicycle
+listen: media/practice/s26/listen-u01-l5.mp3 | Two short talks
+script: Narrator: Talk one.
+script: Girl: We put up the tent by the lake.
+script: Boy: I went there by bike.
+--- a [1] short LIS
+Talk 1: Where did the girl sleep?
+accept: A
+--- b [1] short LIS
+Talk 2: How did the boy travel?
+accept: C
+section: B · Reading
+=== 2
+say: media/practice/s26/listen-u01-l5.mp3 | Read the email aloud to the child.
+Read the email. Write one word in each gap.
+> # A new flat
+> First line of the text.
+>
+> Second paragraph.
+--- a [3] cloze REA
+text: Hi Priya,\nWe have {1} here for two weeks. My room is smaller {2} the old one. \nPlease come if you {3} free.\nHannah
+gap: been | lived
+gap: than
+gap: are
+section: D · Writing
+=== 3
+--- a [5] para WRI
+Write an email to Lucas. Tell him where you will meet and why he will like it. Write 15 words or more.
+topic: meet | station | park | lucas
+words: 15
+point: begins with a greeting = \b(?:hi|hello|dear)\b
+point: says where they will meet = \bmeet\b[^.!?]*\b(?:at|in)\b
+point: gives a reason = because|so that
+point: 15 words or more = @words 15
+point: capital letters and full stops = @neat
+model: Hi Lucas,\nLet's meet at the station at ten. We will go to the park because you like football.\nTom
+reason: Ask an adult to read it with you.

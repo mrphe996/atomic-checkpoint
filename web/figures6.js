@@ -265,10 +265,13 @@
   };
   // vfig: a still from a Science 7–9 lesson video (tools/video_figs.py), fetched once and drawn inline so it uses the page font
   const VSRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '', VBASE = /figures6\.js/.test(VSRC) ? VSRC.replace(/figures6\.js.*$/, '') : '';   // the site root, also from /library/
-  const VF = {}, vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
-    (VF[f] = VF[f] || fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '')).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
+  const VF = {}, VT = {}, vload = f => VF[f] = VF[f] || fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '').then(t => (VT[f] = t)),
+    vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
+    vload(f).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
   if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true });
-  F.vfig = (o = {}) => ({ svg: `<div class="vfig" data-f="${String(o.f || '').replace(/[^\w/]/g, '')}"></div>`, a: {} });
+  F.vfig = (o = {}) => { const f = String(o.f || '').replace(/[^\w/]/g, ''), t = VT[f] || '';   // already loaded: drawn at once, so a printed page can measure it
+    return { svg: t.startsWith('<svg') ? `<div class="vfig">${t}</div>` : `<div class="vfig" data-f="${f}"></div>`, a: {} }; };
+  F.vfig.load = f => /^sc\d\/[0-9a-f]{12}$/.test(f || '') ? vload(f) : Promise.resolve('');
   F.sciCards = (o = {}) => {
     const C = o.cards || [], n = C.length, cols = o.cols || Math.min(n, 4), rows = Math.ceil(n / cols), top = o.title ? 34 : 8;
     const cw = (464 - (cols - 1) * 8) / cols, ch0 = (312 - top - (rows - 1) * 8) / rows, ch = C.some(c => c.icon) ? ch0 : Math.min(ch0, 120), small = ch < 140;
@@ -428,9 +431,9 @@
   F.sciTare = (o = {}) => {
     const g = o.g == null ? 36.5 : o.g, beak = o.beaker == null ? 52.4 : o.beaker;
     const bal = (x, read, fill, lab, note) => `<rect x="${x - 62}" y="216" width="124" height="44" rx="8" fill="#ECEFF1" stroke="${INK}" stroke-width="2"/><rect x="${x - 70}" y="206" width="140" height="10" rx="3" fill="${GREY}"/>`
-      + `<rect x="${x - 40}" y="226" width="56" height="24" rx="4" fill="${INK}"/>` + T(x - 12, 243, read, { size: 13, bold: true, fill: '#7CFC9A' }) + `<circle cx="${x + 38}" cy="238" r="10" fill="${note ? ORANGE : '#B0BEC5'}" stroke="${INK}" stroke-width="1.5"${note ? ' class="sa a-pulse" style="--o:' + (x + 38) + 'px 238px"' : ''}/>` + T(x + 38, 266, 'tare', { size: 10 })
+      + `<rect x="${x - 40}" y="226" width="56" height="24" rx="4" fill="${INK}"/>` + T(x - 12, 243, read, { size: 13, bold: true, fill: '#7CFC9A' }) + `<circle cx="${x + 38}" cy="238" r="10" fill="${note ? ORANGE : '#B0BEC5'}" stroke="${INK}" stroke-width="1.5"${note ? ' class="sa a-pulse" style="--o:' + (x + 38) + 'px 238px"' : ''}/>` + T(x + 38, 276, 'tare', { size: 12 })
       + `<path d="M${x - 28} 130 V200 Q${x - 28} 206 ${x - 22} 206 H${x + 22} Q${x + 28} 206 ${x + 28} 200 V130" fill="#fff" stroke="${INK}" stroke-width="2.2"/>` + (fill ? `<path d="M${x - 26} 176 Q${x} 166 ${x + 26} 176 V200 Q${x + 26} 204 ${x + 22} 204 H${x - 22} Q${x - 26} 204 ${x - 26} 200Z" fill="#E0C48A"/>` : '')
-      + lines(x, 290, lab, 18, { size: 12, bold: true });
+      + lines(x, 298, lab, 18, { size: 12, bold: true });
     let s = T(240, 30, 'Using the tare button', { size: 16, bold: true }) + bal(80, beak.toFixed(1) + ' g', false, '1 empty beaker') + bal(240, '0.0 g', false, '2 press tare', true) + bal(400, g.toFixed(1) + ' g', true, '3 add the sand: only its mass');
     s += arrow(150, 160, 170, 160, GREY) + arrow(310, 160, 330, 160, GREY);
     return { svg: W(s), a: {} };
@@ -557,6 +560,29 @@
     return { svg: W(s), a: {} };
   };
 
+  /* ---------------- Primary reasoning pictures ---------------- */
+  // Stage 3 · 2.4: a cut-away filter with the paper magnified, and an empty cup (the learner says what will be in it)
+  F.sciFilter = (o = {}) => {
+    const grain = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFDF5" stroke="${INK}" stroke-width="1.6"/>`;
+    let s = `<path d="M66 84 H232 L163 164 H135Z" fill="#BFE3FF"/>` + grain(112, 108, 8) + grain(146, 118, 8) + grain(182, 106, 8) + grain(150, 148, 7);
+    s += `<path d="M56 72 L134 164 M242 72 L164 164" stroke="${INK}" stroke-width="1.5" fill="none"/><path d="M70 78 L149 170 L228 78" fill="none" stroke="#B99A5B" stroke-width="4" stroke-dasharray="7 3"/><path d="M50 72 L130 166 V196 H168 V166 L248 72" fill="none" stroke="${INK}" stroke-width="3"/>`;
+    s += `<path d="M104 214 L112 296 H186 L194 214" fill="#fff" stroke="${INK}" stroke-width="3"/>` + T(149, 262, '?', { size: 30, bold: true, fill: GREY });
+    s += T(149, 40, 'chalk grains in blue water', { size: 13, bold: true }) + arrow(149, 48, 149, 78, INK) + T(214, 188, 'filter paper', { size: 12, anchor: 'start' }) + arrow(212, 182, 184, 142, INK) + T(206, 262, 'cup', { size: 12, anchor: 'start' });
+    // magnified view: one grain on one hole
+    s += `<circle cx="380" cy="150" r="72" fill="${SOFT}" stroke="${BLUE}" stroke-width="3"/><path d="M314 164 H366 V178 H317Z M394 164 H446 L443 178 H394Z" fill="#F1E6CF" stroke="#B99A5B" stroke-width="2"/>` + grain(380, 140, 26) + T(380, 144, 'grain', { size: 12 }) + T(380, 200, 'hole', { size: 12 }) + arrow(380, 188, 380, 174, INK) + T(380, 248, 'the paper, seen very close', { size: 12, bold: true, fill: BLUE });
+    return { svg: W(s), a: {} };
+  };
+  // Stage 4 · 5.6: the same post at two times, each with its own Sun and shadow (o.panels: [{t, sun: [x, y], len: cm, dir: 1 | -1}])
+  F.sciPost = (o = {}) => {
+    const P = o.panels || [{ t: '9 o\'clock', sun: [40, 105], len: 28, dir: 1 }, { t: '12 o\'clock', sun: [64, 74], len: 9, dir: 1 }], n = P.length, w = 460 / n;
+    let s = ''; P.forEach((p, i) => { const x0 = 10 + i * w, px = x0 + w * (p.dir < 0 ? 0.68 : 0.42), L = p.len * 3.6 * p.dir, sx = x0 + p.sun[0], sy = p.sun[1];
+      s += `<rect x="${x0 + 4}" y="44" width="${w - 8}" height="232" rx="8" fill="${SKY}"/><rect x="${x0 + 4}" y="226" width="${w - 8}" height="50" rx="8" fill="#DDEFC8"/>` + T(x0 + w / 2, 32, p.t, { size: 15, bold: true });
+      s += `<circle cx="${sx}" cy="${sy}" r="15" fill="#FFC83D" stroke="#B98A00" stroke-width="2"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = k * Math.PI / 4; return `<path d="M${(sx + Math.cos(a) * 19).toFixed(1)} ${(sy + Math.sin(a) * 19).toFixed(1)}L${(sx + Math.cos(a) * 26).toFixed(1)} ${(sy + Math.sin(a) * 26).toFixed(1)}" stroke="#E0A800" stroke-width="2.5"/>`; }).join('');
+      s += `<path d="M${px} 226 h${L} l${4 * p.dir} 10 h${-L}z" fill="#3D4A5C" opacity=".75"/><rect x="${px - 5}" y="150" width="10" height="78" fill="#C98B2B" stroke="${INK}" stroke-width="1.5"/>`;
+      s += `<path d="M${px} 246 v8 M${px + L} 246 v8 M${px} 250 h${L}" stroke="${INK}" stroke-width="1.4" fill="none"/>` + T(px + L / 2, 268, p.len + ' cm', { size: 13, bold: true }); });
+    return { svg: W(s + T(240, 300, o.note || 'the same post, on the same day', { size: 12, fill: GREY })), a: {} };
+  };
+
   /* ---------------- Stage 7 Unit 13 Earth ---------------- */
   // the layers of the Earth: a cut-away globe with labels
   // o.letters: A–D instead of the labels; o.names: the four names only (no properties)
@@ -618,10 +644,10 @@
   F.sciGoldFoil = () => {
     let s = T(240, 24, 'Firing alpha particles at thin gold foil', { size: 14, bold: true });
     s += `<rect x="20" y="140" width="56" height="40" rx="6" fill="#B0BEC5" stroke="${INK}"/>` + T(48, 200, 'source', { size: 11 }) + `<rect x="232" y="70" width="8" height="180" fill="${GOLD}" stroke="#B8860B"/>` + T(236, 266, 'gold foil', { size: 11, bold: true });
-    s += `<path d="M380 40 A190 190 0 0 1 380 280" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="6 4"/>` + T(420, 160, 'screen', { size: 11, fill: GREY });
+    s += `<path d="M380 40 A190 190 0 0 1 380 280" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="6 4"/>` + T(452, 160, 'screen', { size: 11, fill: GREY });
     [130, 145, 160, 175, 190].forEach((y, i) => { s += `<line x1="76" y1="${y}" x2="380" y2="${y}" stroke="${BLUE}" stroke-width="2" class="sa a-flow" style="animation-delay:${i * 0.2}s"/>`; });
     s += `<path d="M76 152 L236 152 L370 80" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M76 168 L236 168 L360 250" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M76 158 L234 158 L110 120" fill="none" stroke="${RED}" stroke-width="2.4"/>`;
-    s += T(240, 290, 'blue: most go straight through · orange: a few are deflected', { size: 11, fill: INK }) + T(240, 306, 'red: a very few bounce back', { size: 11, fill: RED });
+    s += T(240, 282, 'blue: most go straight through', { size: 11, fill: INK }) + T(240, 297, 'orange: a few are deflected', { size: 11, fill: INK }) + T(240, 312, 'red: a very few bounce back', { size: 11, fill: RED });   // short lines: one long caption ran off the canvas when printed at 9 pt
     return { svg: W(s), a: {} };
   };
 

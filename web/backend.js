@@ -246,6 +246,14 @@
           const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: at ? Math.round((Date.now() - Date.parse(at)) / 1000) : null, leaves: m.leaves || 0, auto: !!m.auto };
           A.push({ key: b.clientKey, answers: b.answers, sum }); delete D.starts[k]; save(); return { attempt: sum, result: r }; }
         if (action === 'quit') { delete D.starts[k]; save(); return { ok: true }; }
+        if (action === 'board') {   // same rules as public.pc_board: each learner's best (score, then time), nickname only if they opted in
+          const who = {}; Object.values(D.accounts).forEach(ac => (ac.learners || []).forEach(l => { who[l.id] = l; }));
+          const best = Object.entries(D.pcAttempts).map(([lid, xs]) => ({ lid, s: xs.map(x => x.sum).filter(x => x.paper === P.id).sort((p, q) => q.score - p.score || (p.duration || 1e6) - (q.duration || 1e6))[0] })).filter(x => x.s);
+          const better = (x, y) => x.s.score > y.s.score || (x.s.score === y.s.score && (x.s.duration || 1e6) < (y.s.duration || 1e6));
+          best.forEach(x => { x.rank = 1 + best.filter(y => better(y, x)).length; }); best.sort((x, y) => x.rank - y.rank);
+          const me = best.find(x => x.lid === b.learnerId), n = best.length, avg = f => n ? Math.round(best.reduce((t, x) => t + x.s[f], 0) / n * 10) / 10 : null;
+          return { board: { n, avg: avg('score'), avgPct: avg('pct'), me: me ? { score: me.s.score, pct: me.s.pct, duration: me.s.duration, ranked: true, rank: me.rank, below: best.filter(y => y.s.score < me.s.score).length } : null,
+            top: best.slice(0, 10).map(x => ({ rank: x.rank, name: x.lid === b.learnerId || (who[x.lid] || {}).leaderboard_opt_in ? (who[x.lid] || {}).nickname : null, me: x.lid === b.learnerId, score: x.s.score, pct: x.s.pct, duration: x.s.duration })) } }; }
         if (action === 'result') { const a = A.filter(x => x.sum.paper === P.id && (!b.n || x.sum.n === b.n)).pop(); if (!a) throw err('no_attempt'); return { attempt: a.sum, answers: a.answers, result: PaperCore.mark(P, a.answers), paper: PaperCore.publicPaper(P) }; }
         throw err('action'); },
       async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
@@ -587,7 +595,12 @@
       async working(b) { return this.tutor(Object.assign({ action: 'working' }, b)); },
       async explainMark(b) { return this.tutor(Object.assign({ action: 'explain' }, b)); },
       async speak(b) { try { return await api('speak', { method: 'POST', body: b }); } catch (e) { return { via: 'none' }; } },
-      async paper(action, b) { const r = await fetch(`${URL_}/functions/v1/paper`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...(b || {}) }) });
+      async paper(action, b) {
+        // the list (open to visitors) and the leaderboard are database functions; everything with keys goes through the `paper` function
+        if (action === 'list') { const r = await fetch(`${URL_}/rest/v1/rpc/pc_list`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_stage: Number(b.stage) }) });
+          if (!r.ok) throw err('server'); return { papers: await r.json() }; }
+        if (action === 'board') return { board: await rpc('pc_board_mine', { p_paper: b.id, p_learner: b.learnerId }) };
+        const r = await fetch(`${URL_}/functions/v1/paper`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...(b || {}) }) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j; },
       async tutor(b) { try { const r = await fetch(`${CFG.supabaseUrl}/functions/v1/tutor`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: CFG.supabaseAnonKey || '', 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
         return r.ok ? await r.json() : { via: 'none', reason: r.status === 401 ? 'sign_in' : 'server' }; } catch (e) { return { via: 'none', reason: 'server' }; } },

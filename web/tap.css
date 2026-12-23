@@ -19,6 +19,7 @@
 .tp-room .tp-big{background:#fff;border:5px solid #E3D9C6;border-radius:26px;padding:8px;max-height:42vh}
 .tp-room .tp-big svg{width:min(60vw,40vh,260px);height:auto}
 .tp-room .tp-say .tp-words{margin:0}
+.tp-room .tp-say .tp-words.long{font-size:clamp(28px,min(4.4vw,5vh),42px)}   /* a sentence of six words or more: the microphone stays on the screen of a tablet on its side */
 .tp-room .tp-acts{display:flex;gap:18px;align-items:center}
 .tp-room .tp-mic,.tp-room .tp-me{width:104px;height:104px;border-radius:50%;border:0;display:grid;place-items:center}
 .tp-room .tp-mic{background:#E5484D;box-shadow:0 7px 0 #A82F33}.tp-room .tp-mic.on{animation:ppGlow 1s infinite}
@@ -75,11 +76,17 @@
 .kidq .qp{font-size:28px!important;text-align:center}
 .tp-room.tp-test{position:static;inset:auto;z-index:auto;background:transparent;display:flex;flex-direction:column;gap:14px;align-items:stretch}
 .tp-room.tp-test .bar{padding-right:0;justify-content:center}
-.tp-room.tp-test .tp-big{align-self:center}
+.tp-room.tp-test .tp-big{align-self:center}.tp-room.tp-test .tp-big svg{width:min(40vw,24vh,220px)}.tp-room.tp-test .tp-fig{margin-top:0}.tp-room.tp-test .tp-fig svg{max-height:30vh}
 .tp-room.tp-test .opts{flex:none;min-height:0;height:auto}
 .tp-room.tp-test .opt{aspect-ratio:1;min-height:150px}
 .tp-room.tp-test .opt.sel{border-color:#2EAD6B;box-shadow:0 0 0 6px #2EAD6B55,0 6px 0 #1E7A4A;transform:translateY(-3px)}
-.tp-room.tp-test .opt.word{aspect-ratio:auto;min-height:96px;font-size:clamp(28px,5vw,44px);font-weight:700;color:#222}
+.tp-room.tp-test .opt.word{aspect-ratio:auto;min-height:84px;font-size:clamp(26px,2.7vw,44px);font-weight:700;color:#222}
+.tp-room.tp-test .opts{grid-template-columns:repeat(var(--n),1fr)}.tp-room.tp-test .opts:has(.long){grid-template-columns:1fr;gap:10px}
+.tp-room.tp-test .opt.word.long{min-height:60px;font-size:clamp(20px,2.4vw,30px);line-height:1.2;padding:8px 12px 8px 44px}
+/* short and picture answers side by side, all in view: on a phone or an upright tablet one picture card filled the screen */
+.tp-room.tp-test .opt:not(.word){aspect-ratio:auto;min-height:0;height:clamp(130px,24vh,240px)}
+.tp-room.tp-test .opt:not(.word) svg{height:100%;width:auto;max-width:100%}
+@media (max-width:600px){.tp-room.tp-test .opts:not(:has(.long)){grid-template-columns:1fr 1fr;gap:10px}.tp-room.tp-test .opt.word{min-height:64px;font-size:22px;padding:6px 6px 6px 38px}.tp-room.tp-test .tp-fig svg{max-height:25vh}.tp-room.tp-test :is(.tp-fig,.tp-big)+.opts .opt:not(.word){height:clamp(92px,15vh,150px)}}
 /* reading aloud: each word turns green when heard, red when it needs another try */
 .tp-room .tp-words span{border-radius:10px;padding:0 4px;transition:background .2s,color .2s}
 .tp-room .tp-words span.ok{background:#D8F5E3;color:#1E7A4A}
@@ -159,7 +166,8 @@
 .tp-room .tp-fig>*{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:transparent!important}
 .tp-room .tp-q.look .opt:not(.word){aspect-ratio:auto;height:clamp(104px,20vh,160px)}
 .tp-room .tp-q.look .opt:not(.word) svg{height:100%;width:auto;max-width:100%}
-.tp-room .tp-q.look .opt.word.long{font-size:clamp(17px,2.5vw,26px);line-height:1.2;padding:8px 10px}   /* a long answer (a group name, a sentence) stays inside its button */
+.tp-room .tp-q.gram .opt.word.long{font-size:clamp(18px,3.5vw,36px);padding-left:40px}
+.tp-room .tp-q.look .opt.word.long{font-size:clamp(17px,2.5vw,26px);line-height:1.2;padding:8px 10px 8px 42px}   /* a long answer (a group name, a sentence) stays inside its button */
 .tp-room .tp-q.look .tp-words+.opts .opt:not(.word){height:clamp(150px,32vh,260px)}   /* no figure above: the picture cards can be taller */
 /* library drawings on the coloured round buttons: on a white disc, so they read on blue, green and purple */
 .tp-room button > svg.artstill,.tp-start button > svg.artstill{background:#fff;border-radius:50%;padding:6px;box-sizing:content-box}
@@ -196,7 +204,15 @@
 /* A, B, C, D on the answers */
 .tp-room .opt{position:relative}
 .tp-room .optl{position:absolute;top:6px;left:8px;width:26px;height:26px;border-radius:50%;background:#F3ECDD;color:#5B4A2E;font:800 14px/26px Lexend,sans-serif;text-align:center;pointer-events:none}
-.tp-room .opt.word{padding-left:40px;padding-right:40px}
+.tp-room .opt.word{padding-left:40px;padding-right:14px}
 .tp-room .opt.yes .optl{background:#2EAD6B;color:#fff}
 .tp-room .opt.word .optl{top:50%;left:10px;transform:translateY(-50%)}
+@media (max-width:600px){.tp-room .tp-q.look .opt.word{padding:6px 8px 6px 38px;font-size:clamp(19px,5.6vw,24px)}.tp-room .tp-q.look .opt.word.long{font-size:17px;min-height:56px}.tp-room .tp-q.look .opts:has(.long){grid-template-columns:1fr}.tp-room .tp-q.look .tp-fig+.opts .opt:not(.word){height:clamp(92px,14vh,150px)}.tp-room .tp-q.look .tp-words+.opts .opt:not(.word){height:clamp(120px,23vh,220px)}}   /* two answers side by side on a phone: the word clears its letter */
+@media (min-width:601px) and (orientation:portrait){.tp-room .tp-q.look .opts:has(.opt:not(.word)){grid-template-columns:repeat(var(--n),1fr)}}   /* a tablet held upright: picture cards side by side, one under the other the last one fell off the screen */
 @media (max-width:400px){.tp-room .tp-tools{gap:8px;padding-left:10px;padding-right:10px}}   /* five 64px buttons fit a 390px phone */
+/* the explanation after a wrong tap, under the question */
+.tp-room .tp-why{display:block;margin-top:6px;font-size:.74em;font-weight:600;line-height:1.3;color:#8A4B00}
+/* the words of a Science answer under its picture */
+.tp-room .opt.cap{flex-direction:column;gap:4px}
+.tp-room .opt.cap>svg{flex:1 1 0;min-height:0}
+.tp-room .optw{flex:none;font:700 clamp(15px,2vw,22px)/1.2 Lexend,sans-serif;color:#222;text-align:center}

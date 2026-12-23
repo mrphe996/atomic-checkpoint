@@ -3,78 +3,134 @@
    in the shapes grade-core already marks, plus the paper layout (question number, part letter, lead-in, picture).
 
    Atomic Paper Format
-     paper: sci7-p1            first lines: paper fields (paper, subject, stage, number, title, minutes, note)
+     paper: sci7-p1            first lines: paper fields (paper, subject, set, level, stage, number, title, minutes, note); set A, B… holds Paper 1 and Paper 2, level normal or hard
      === 3                     a question; the lines under it are its lead-in, `img: file.svg | caption` a picture
      --- a [2] cloze PHY        a part: letter, marks, type, strand; prompt lines follow
      key: value                part fields: img, text, gap, accept, point, need, model, answer, reason, lines
-   Types: short, cloze, explain (every answer is written, as on the printed paper). A line starting with two spaces continues the field above. */
+   Types: short, cloze, explain, and table, graph, order, steps, expr whose grade-core fields go in `spec: {json}` (every answer is
+   written or placed by the learner: never a choice of A/B/C/D). A line starting with two spaces continues the field above.
+   English papers: one paper has every skill (owner 23 Dec 2026: five papers a stage), each after its `section: A · Listening` line. In a lead-in:
+     > # Title                  a framed reading text: heading, `> ` lines, a bare `>` starts a new paragraph
+     pics: @tent | @canoe       drawings of the library in a row, lettered A, B, C…
+     listen: 1.mp3 | title      a recording (web/media/papers/<id>/), and `script: Kate: …` its words, one line a turn: kept back until the paper is handed in;
+     say: q1.mp3 | words        Stages 1–2: the instruction read aloud by the guide, as often as the child likes (a small button)
+                                the paper field `cast: Kate girl, Mr Reed man2, Narrator guide` says who speaks (tools/pc_rec.py picks the voices)
+   Type para is a piece of writing: one `point:` a mark (key words, `@words 40` = at least 40 words, `@neat` = capitals, full stops, apostrophes,
+   `@clean` = no more than one of the common grammar mistakes a pattern can see),
+   `topic:` words of the task (without two of them it is about something else: 0), `words:` how many are asked for. \n in `model:` or in the `text:` of a cloze is a new line. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.PaperCore = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
-  const TYPES = ['short', 'cloze', 'explain'];   // Progress Check answers are all written: no choices, no drop-downs
-  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict'];
-  const HEAD_KEYS = ['paper', 'subject', 'stage', 'number', 'title', 'minutes', 'note'];
+  const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr', 'para'];   // all answers written or placed: no choices, no drop-downs
+  const SPEC = { table: ['head', 'rows'], graph: ['x', 'y', 'plot'], order: ['items'], steps: ['answer'], expr: ['expr'] };   // fields each spec must have
+  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'words'];
+  const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note', 'cast'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
   function parse(src) {
-    const head = {}, qs = []; let q = null, p = null, last = null;
+    const head = {}, qs = []; let q = null, p = null, last = null, sec = '';
     const err = (n, m) => { throw new Error(`line ${n}: ${m}`); };
     String(src).replace(/\r/g, '').split('\n').forEach((raw, i) => {
       const n = i + 1, line = raw.replace(/\s+$/, '');
       if (!line.trim() || line.trim().startsWith('#')) return;
       if (/^  \S/.test(raw) && last) { last.push(line.trim()); return; }   // continues the field above
       let m;
-      if ((m = line.match(/^===\s*(\d+)\s*$/))) { q = { n: Number(m[1]), lead: [], img: null, parts: [] }; qs.push(q); p = null; last = q.lead; return; }
+      if ((m = line.match(/^section:\s*(.+)$/))) { sec = m[1]; p = last = null; return; }
+      if ((m = line.match(/^===\s*(\d+)\s*$/))) { q = { n: Number(m[1]), sec, lead: [], img: null, parts: [] }; qs.push(q); p = null; last = q.lead; return; }
       if ((m = line.match(/^---\s*([a-z])\s*\[(\d+)\]\s*([a-z]+)(?:\s+([A-Z]{2,4}))?\s*$/))) {
-        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use short, cloze or explain (answers are written, no choices)`);
+        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use ${TYPES.join(', ')} (answers are written, no choices)`);
         p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {} }; q.parts.push(p); last = p.prompt; return;
       }
       if (!q) { if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && HEAD_KEYS.includes(m[1])) { head[m[1]] = m[2]; last = null; return; } err(n, 'expected a paper field'); }
-      if (!p) { if ((m = line.match(/^img:\s*(.+)$/))) { q.img = m[1]; last = null; return; } q.lead.push(line.trim()); last = q.lead; return; }
+      if (!p) { if ((m = line.match(/^img:\s*(.+)$/))) { q.img = m[1]; last = null; return; } if ((m = line.match(/^(pics|listen|say):\s*(.+)$/))) { q[m[1]] = m[2]; last = null; return; }
+        if ((m = line.match(/^script:\s*(.+)$/))) { const w = (q.script = q.script || []); w.push(m[1]); last = { push: t => { w[w.length - 1] += ' ' + t; } }; return; }
+        q.lead.push(line.trim()); last = q.lead; return; }
       if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && PART_KEYS.includes(m[1])) { const arr = (p.f[m[1]] = p.f[m[1]] || []); arr.push(m[2]); last = { push: t => { arr[arr.length - 1] += ' ' + t; } }; return; }
       p.prompt.push(line.trim()); last = p.prompt;
     });
     const id = head.paper; if (!/^[a-z0-9-]{3,40}$/.test(id || '')) throw new Error('paper: needs an id like sci7-p1');
-    const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k))));
+    const cast = Object.fromEntries(String(head.cast || '').split(',').map(x => x.trim().match(/^(.+) ([a-z]+)\d?$/)).filter(Boolean).map(m => [m[1], m[2]]));
+    const items = []; qs.forEach(q0 => q0.parts.forEach((x, k) => items.push(item(id, q0, x, k, cast))));
     const max = items.reduce((a, x) => a + x.pts, 0);
-    return { id, subject: head.subject || 'Science', stage: Number(head.stage) || 0, number: Number(head.number) || 1, title: head.title || id,
+    const set = String(head.set || 'A').trim().toUpperCase(); if (!/^[A-Z]$/.test(set)) throw new Error('set: one letter, A to Z');
+    const level = String(head.level || 'normal').trim().toLowerCase(); if (!['normal', 'hard'].includes(level)) throw new Error('level: normal or hard');
+    const subject = head.subject || 'Science', stage = Number(head.stage) || 0, number = Number(head.number) || 1;
+    return { id, subject, set, level, stage, number, title: head.title || (/^English/.test(subject) ? `${subject} · Stage ${stage} · Paper ${set.charCodeAt(0) - 64}` : `${subject} · Stage ${stage} · Set ${set} · Paper ${number}`),
       minutes: Number(head.minutes) || 45, note: head.note || '', max, items };
   }
 
-  function item(pid, q, x, k) {
+  function item(pid, q, x, k, cast) {
     const one = key => (x.f[key] || [])[0], f = x.f;
     const o = { id: `${pid}-q${q.n}${x.part}`, qn: q.n, part: x.part, type: x.type, pts: x.pts, obj: x.obj || 'GEN', diff: 'M', skill: 'Exam', prompt: x.prompt.join(' ') };
+    if (q.sec) o.sec = q.sec;
     if (k === 0 && q.lead.length) o.lead = q.lead.join('\n');
     const pic = k === 0 && q.img ? q.img : one('img'); if (pic) { const [src, cap] = pic.split(/\s*\|\s*/); o.img = src; if (cap) o.cap = cap; }
-    if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model');
+    if (one('strict')) o.strict = true;   // no spelling slips (near-opposites such as conduction / convection)
+    if (one('reason')) o.reason = one('reason'); if (one('model')) o.model = one('model').replace(/\\n/g, '\n');
     const bad = m => { throw new Error(`${o.id}: ${m}`); };
+    if (k === 0 && q.say) { const [audio, t] = q.say.split(/\s*\|\s*/); if (!t) bad('say: q1.mp3 | the words that are read aloud'); o.say = { audio, t }; }
+    if (k === 0 && q.pics) o.pics = alts(q.pics).map((e, i) => ({ e, t: String.fromCharCode(65 + i) }));
+    if (k === 0 && q.listen) { const [audio, title] = q.listen.split(/\s*\|\s*/); if (!q.script) bad('a recording needs script: lines, its words');
+      o.listen = { audio, title: title || '', lines: q.script.map(t => { const i = t.indexOf(': '); return i > 0 ? [t.slice(0, i), t.slice(i + 2), ...(cast[t.slice(0, i)] ? [cast[t.slice(0, i)]] : [])] : ['', t]; }) }; }
+    const points = () => (f.point || []).map(s => { const k = s.indexOf(' = '), pt = k < 0 ? s : s.slice(0, k), kw = k < 0 ? '' : s.slice(k + 3); if (kw.includes(' = ')) bad(`point "${pt}": a second " = " means the label holds one; write the label without " = "`); return { pt, kw: alts(kw || pt) }; });   // only the first " = " splits: a key word may hold "="
     switch (x.type) {
-      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines')); if (one('strict')) o.strict = true; break;
-      case 'cloze': o.text = one('text') || bad('needs text: with {1}, {2}…'); o.blanks = (f.gap || []).map(alts);
+      case 'short': o.accept = alts(one('accept') || bad('needs accept:')); if (one('lines')) o.lines = Number(one('lines'));
+        if (!one('model') && o.accept.every(a => a[0] === '/' && a.lastIndexOf('/') > 0)) bad('a short answer given only as /patterns/ needs model: (the mark scheme shows it)'); break;
+      case 'cloze': o.text = (one('text') || bad('needs text: with {1}, {2}…')).replace(/\\n/g, '\n'); o.blanks = (f.gap || []).map(alts);
         if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
-      case 'explain': o.rubric = (f.point || []).map(s => { const [pt, kw] = s.split(/\s*=\s*/); return { pt, kw: alts(kw || pt) }; });
+      case 'explain': o.rubric = points();
         if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
         if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
+      case 'para': o.rubric = points(); if (o.rubric.length !== o.pts) bad(`${o.pts} marks need ${o.pts} point: lines, not ${o.rubric.length}`);
+        o.topic = alts(one('topic') || bad('needs topic: words of the task')); o.topicMin = Math.min(2, o.topic.length); if (!o.model) bad('needs model:'); if (one('words')) o.minWords = Number(one('words')); break;
+      default: { let sp; try { sp = JSON.parse(f.spec ? f.spec.join(' ') : bad('needs spec: {json}')); } catch (e) { bad('spec: ' + e.message); }
+        SPEC[x.type].forEach(k => sp[k] == null && bad(`spec needs "${k}"`)); ['id', 'pts', 'type', 'why', 'follow', 'options'].forEach(k => delete sp[k]);   // marks stay in [n]; no choice lists
+        Object.assign(o, sp); }
     }
     if (one('answer')) o.model = o.model || one('answer');
+    // every key word and /regex/ answer must compile: a bad pattern would stop the paper being marked
+    const re = (src, flags) => { try { new RegExp(src, flags); } catch (e) { bad(`bad pattern ${src}: ${e.message}`); } };
+    (o.rubric || []).forEach(r => r.kw.forEach(k => re(k, 'i'))); (o.accept || []).concat(...(o.blanks || [])).forEach(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) re(a.slice(1, a.lastIndexOf('/')), 'i'); });
     return o;
   }
 
   /* what the learner gets before handing in: the paper without keys */
-  const publicPaper = P => ({ id: P.id, subject: P.subject, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
-    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines']))) });
+  const publicPaper = P => ({ id: P.id, subject: P.subject, set: P.set || 'A', level: P.level || 'normal', stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
+    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines', 'pics', 'say']))) });
   function pick(o, ks) { const r = {}; ks.forEach(k => { if (o[k] != null) r[k] = o[k]; }); if (o.type === 'cloze') r.n = o.blanks.length; return r; }
 
   /* marks, by question, and the mark scheme to show afterwards */
   function mark(P, answers) {
     const r = G.scoreTest(P.items, answers || {});
+    Object.values(r.per).forEach(x => { if (x.pts != null && !x.voided) x.pts = Math.floor(x.pts + 1e-6); });   // a paper gives whole marks per part, like a printed mark scheme
     const score = Math.round(Object.values(r.per).reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100;
     const byQ = {}; P.items.forEach(q => { const b = (byQ[q.qn] = byQ[q.qn] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
-    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' ? q.rubric.map(p => p.pt).join(' / ') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
+    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' || q.type === 'para' ? q.rubric.map(p => p.pt).join(' / ') : q.type === 'steps' ? G.numShow(q.answer) + (q.unit ? ' ' + q.unit : '') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
+    P.items.forEach(q => { const s = scheme[q.id], h = q.type === 'cloze' || q.type === 'para' ? G.grade(q, (answers || {})[q.id], true).hits || [] : null;   // which gaps and which points of the writing were right; the words of the recording
+      if (q.type === 'para' && G.grade(q, (answers || {})[q.id], true).off) s.off = true;   // about something else: no marks, and the page says why
+      if (h) s.hits = q.type === 'para' ? q.rubric.map((p, i) => [p.pt, !!h[i]]) : q.blanks.map((_, i) => !!h[i]); if (q.listen) s.lines = q.listen.lines; });
     return { score, max: P.max, pct: Math.round(score / P.max * 1000) / 10, per: r.per, byQ, byObj, scheme };
   }
 
-  return { parse, publicPaper, mark, TYPES };
+  // End of Year = Check Progress (the certificate's End of Year line, 19 Dec 2026). papers: one stage and subject's list
+  // ({ id, level, number, max }); attempts: the learner's 'mine' summaries ({ paper, score, pct }). Best single paper and best
+  // complete set (every paper of one set sat: two, or one in English; set % = marks / marks), each Standard (normal sets) or Advanced (hard sets).
+  // Nothing here is a pass mark: the certificate rule (every Unit Test passed) does not change.
+  function eoy(papers, attempts) {
+    const best = {}, sets = {}, key = p => String(p.id).replace(/-p\d+$/, ''), size = {}, tier = p => (p.level === 'hard' ? 'Advanced' : 'Standard'); let paper = null, set = null;
+    (attempts || []).forEach(a => { if (!best[a.paper] || a.score > best[a.paper].score) best[a.paper] = a; });
+    (papers || []).forEach(p => { size[key(p)] = (size[key(p)] || 0) + 1; });
+    (papers || []).forEach(p => { const a = best[p.id]; if (!a) return;
+      if (!paper || a.pct > paper.pct) paper = { id: p.id, number: p.number, pct: a.pct, tier: tier(p) };
+      (sets[key(p)] = sets[key(p)] || []).push({ p, a }); });
+    let complete = 0;
+    Object.entries(sets).forEach(([k, L]) => { if (new Set(L.map(x => Number(x.p.number))).size < size[k]) return; complete++;
+      const got = L.reduce((t, x) => t + x.a.score, 0), max = L.reduce((t, x) => t + x.p.max, 0), pct = Math.round(got / max * 1000) / 10;
+      if (!set || pct > set.pct) set = { set: k, pct, tier: tier(L[0].p) }; });
+    return { paper, set, complete, sat: Object.keys(best).filter(id => (papers || []).some(p => p.id === id)).length };
+  }
+
+  return { parse, publicPaper, mark, TYPES, eoy };
 });

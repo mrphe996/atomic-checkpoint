@@ -35,7 +35,7 @@
   // a full-page panel for switches that replace the whole course on screen
   function overlay(text, p) {
     const o = doc.createElement('div'); o.className = 'loadover'; o.setAttribute('role', 'status'); o.setAttribute('aria-label', text || 'Loading');   // only the Camday logo shows; the words are for screen readers
-    o.innerHTML = '<img class="lo-logo" src="camday_logo.svg" alt="" width="196" height="46">';
+    o.innerHTML = MARK || '<img class="lo-logo" src="camday_logo.svg" alt="" width="196" height="46">';
     const t = setTimeout(() => { doc.body.appendChild(o); requestAnimationFrame(() => o.classList.add('in')); }, 120);
     return Promise.resolve(p).finally(() => { clearTimeout(t); o.classList.remove('in'); setTimeout(() => o.remove(), 220); });
   }
@@ -52,20 +52,91 @@
     const s = doc.createElement('div'); s.className = 'skel'; s.setAttribute('aria-busy', 'true'); s.setAttribute('aria-label', 'Loading');
     const line = (wd, h) => `<i class="sk" style="width:${wd};height:${h || 14}px"></i>`;
     const card = inner => `<div class="skcard">${inner}</div>`;
-    if (kind === 'rows') s.innerHTML = card(Array.from({ length: 6 }, () => `<div class="skrow"><i class="sk sq"></i><span>${line('62%', 15)}${line('38%', 11)}</span>${line('80px', 22)}</div>`).join(''));
-    else if (kind === 'lines') s.innerHTML = `<div class="skinline">${line('70%')}${line('92%')}${line('54%')}</div>`;
-    else s.innerHTML = `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}${line('60%')}`)).join('')}</div>` + card(`${line('30%', 18)}${line('96%')}${line('88%')}${line('72%')}`);
+    const lines = (...ws) => ws.map(x => line(x)).join('');
+    const rowList = n => card(Array.from({ length: n }, () => `<div class="skrow"><i class="sk sq"></i><span>${line('62%', 15)}${line('38%', 11)}</span>${line('80px', 22)}</div>`).join(''));
+    const question = () => card(`<div class="skq"><i class="sk sq"></i><span>${lines('92%', '84%', '48%')}<i class="sk skans"></i></span></div>`);
+    const SHAPES = {
+      rows: () => rowList(6),
+      lines: () => `<div class="skinline">${lines('70%', '92%', '54%')}</div>`,
+      // an exam or practice page: the title bar with the clock, then questions with an answer box each
+      exam: () => card(`<div class="skhead">${line('46%', 22)}<i class="sk skpill"></i></div>`) + question() + question() + question(),
+      // a result: the score first, then every question
+      result: () => card(`<div class="skscore"><i class="sk skring"></i><span>${line('50%', 22)}${line('70%')}${line('36%')}</span></div>`) + rowList(5),
+      // a printed paper or mark scheme: one A4 page
+      print: () => `<div class="skpaper">${line('40%', 24)}${line('60%')}<i class="sk skrule"></i>${lines('94%', '88%', '72%')}<i class="sk skans"></i>${lines('90%', '64%')}<i class="sk skans"></i></div>`,
+      video: () => `<i class="sk skvideo"></i>` + card(line('44%', 22) + lines('94%', '80%')),
+      reading: () => card(line('50%', 26) + lines('96%', '92%', '88%', '94%', '60%')) + question(),
+      profile: () => card(`<div class="skscore"><i class="sk skavatar"></i><span>${line('40%', 22)}${line('28%')}</span></div>`) + `<div class="skgrid sktiles">${Array.from({ length: 3 }, () => card(line('40%', 26) + line('70%'))).join('')}</div>` + rowList(4),
+      form: () => `<div class="skform">${card(line('60%', 26) + line('80%') + '<i class="sk skfield"></i><i class="sk skfield"></i><i class="sk skfield"></i><i class="sk skbtn"></i>')}</div>`,
+      article: () => card(line('54%', 28) + line('30%', 12) + lines('96%', '92%', '94%', '70%') + line('40%', 20) + lines('95%', '90%', '62%')),
+      // staff, admin and school consoles: the title, a row of tabs and a table
+      console: () => line('24%', 28) + `<div class="sktabs">${['84px', '96px', '72px', '90px'].map(w => `<i class="sk skchip" style="width:${w}"></i>`).join('')}</div>` + card(`<div class="sktr skth">${line('70%', 12).repeat(4)}</div>` + Array.from({ length: 7 }, () => `<div class="sktr">${line('80%').repeat(4)}</div>`).join('')),
+      // the welcome and schools pages: a big headline with two buttons, then cards
+      landing: () => `<div class="skhero">${line('88%', 40)}${line('64%', 40)}${line('78%')}${line('56%')}<span><i class="sk skbtn"></i><i class="sk skbtn"></i></span></div>` + `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}`)).join('')}</div>`,
+      // prices and plans: three tall cards side by side
+      plans: () => line('40%', 28) + `<div class="skgrid">${Array.from({ length: 3 }, () => card(line('50%', 18) + line('60%', 34) + lines('90%', '84%', '76%', '88%') + '<i class="sk skbtn"></i>')).join('')}</div>`,
+      // one unit: its header, then the list of activities
+      unit: () => `<div class="skhero">${line('30%', 12)}${line('70%', 34)}${line('86%')}${line('40%', 10)}</div>` + rowList(6),
+      // the concept map: zoom buttons and the map
+      map: () => `<div class="sktabs">${['96px', '96px', '80px'].map(w => `<i class="sk skchip" style="width:${w}"></i>`).join('')}</div><i class="sk skmap"></i>`,
+      cards: () => `<div class="skgrid">${Array.from({ length: 3 }, () => card(`<i class="sk sq"></i>${line('70%', 18)}${line('92%')}${line('60%')}`)).join('')}</div>` + card(`${line('30%', 18)}${line('96%')}${line('88%')}${line('72%')}`),
+    };
+    s.innerHTML = (SHAPES[kind] || SHAPES.cards)();
     return s;
   }
+  // the placeholder shape for each page (route), the same for the first load and for a slow page
+  const kindFor = r =>
+    /^(pcx|cpx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
+      : /^(pcr|cpr|chr|fres|ppm)-|^(result|remedial)$/.test(r) ? 'result'
+      : /^(pcd|pcms|pp)-/.test(r) ? 'print'
+      : /^(v|vw)-/.test(r) || r === 'xp' ? 'video'
+      : /^(rd|gr|ws|sp|lab|gm)-/.test(r) ? 'reading'
+      : /^(profile|cert)$/.test(r) ? 'profile'
+      : /^(signin|signup|forgot|verify|contact|settings)$|^(checkout|unsub)-/.test(r) ? 'form'
+      : /^(admin|staff|teacher|school)$/.test(r) ? 'console'
+      : /^(welcome|schools)$/.test(r) ? 'landing'
+      : /^(pricing|plans)$/.test(r) ? 'plans'
+      : /^(unit|u-\d+)$/.test(r) ? 'unit'
+      : r === 'map' ? 'map'
+      : /^(terms|privacy|privacy-kids|cookies|refund|help|news)$/.test(r) ? 'article'
+      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|target)$/.test(r) ? 'rows' : 'cards';
   // a spinner inside a button until the work behind it ends
   function busy(btn, p) {
     if (!btn) return Promise.resolve(p);
     btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); const was = btn.disabled; btn.disabled = true;
     return Promise.resolve(p).finally(() => { btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); btn.disabled = was; });
   }
+  // the animated logo from the splash, kept for the stage-switch screen once the splash is gone
+  const MARK = (doc.querySelector('#splash .sp-logo') || {}).outerHTML || '';
+  // the first load: a placeholder in the shape of the page (top bar and cards) instead of the splash
+  function bootSkeleton(kind) {
+    const app = doc.getElementById('app'); if (!app) return;
+    const bar = doc.createElement('header'); bar.className = 'bootbar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span><i class="sk" style="width:44px;height:44px"></i><img src="camday_icon.svg" alt="" width="34" height="34"></span><span><i class="sk" style="width:64px;height:40px"></i><i class="sk" style="width:96px;height:40px"></i></span>';
+    const wrap = doc.createElement('div'); wrap.className = 'wrap'; wrap.append(skeleton(kind || 'cards'));
+    app.replaceChildren(bar, wrap);
+  }
+  // words under the splash logo: only for waits a person notices, then a new line every 1.8 s
+  const SAY = {
+    en: ['Getting your lessons ready…', 'Finding where you left off…', "Choosing today's practice…"],
+    vi: ['Đang chuẩn bị bài học…', 'Đang tìm chỗ bạn học dở…', 'Đang chọn bài luyện hôm nay…'],
+  };
+  let sayT = null;
+  (function splashWords() {
+    const p = doc.querySelector('#splash .sp-say'); if (!p) return;
+    let lang = 'en'; try { if (localStorage.getItem('camday.lang') === 'vi') lang = 'vi'; } catch (e) { }
+    const lines = SAY[lang]; let i = 0;
+    const show = () => { p.textContent = lines[i++ % lines.length]; p.classList.add('on'); };
+    sayT = setTimeout(function next() {
+      if (!p.classList.contains('on')) show();
+      else { p.classList.remove('on'); setTimeout(show, 350); }
+      sayT = setTimeout(next, 1800);
+    }, 700);
+  })();
   function hideSplash() {
+    clearTimeout(sayT);
     const s = doc.getElementById('splash'); if (!s) return;
     s.classList.add('out'); setTimeout(() => s.remove(), 450);
   }
-  window.Loading = { track, start, stop, overlay, skeleton, busy, atom, hideSplash };
+  window.Loading = { track, start, stop, overlay, skeleton, busy, atom, hideSplash, bootSkeleton, kindFor };
 })();

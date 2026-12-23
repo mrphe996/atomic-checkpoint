@@ -13,15 +13,25 @@
   const near = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1, Math.abs(b)));
   // numbers: plain, decimal comma, fractions (3/4, -1 2/3), standard form (3.2 × 10^5, 3.2e5, 3.2×10⁵), and "x = 4" answers
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
-  const parseNum = s => { if (s == null) return null;
-    let t = String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '');
+  const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+  const approx = s => String(s).trim().replace(/^(about|approx(?:imately|\.)?|around|roughly|~|≈)\s*/i, '');   // "about 12" = 12: estimates are asked for
+  // number words to 999: "fifteen", "forty-five", "two hundred and forty"; -1 if it is not one ("twelve apples", "five five")
+  const wordNum = s => { const w = approx(s).toLowerCase().replace(/[.!]$/, '').replace(/-/g, ' ').replace(/\band\b/g, ' ').split(/\s+/).filter(Boolean); if (!w.length) return -1; let n = 0;
+    for (const x of w) { const u = WORDS.indexOf(x), t = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').indexOf(x);
+      if (u >= 0 && u < 20 && n % 10 === 0 && !(n % 100 && u > 9)) n += u; else if (t >= 0 && n % 100 === 0) n += 20 + 10 * t; else if (x === 'hundred' && n > 0 && n < 10) n *= 100; else return -1; }
+    return n; };
+  const parseNum = (s, old) => { if (s == null) return null;   // old: the Check Progress papers keep the reading they were reviewed with
+    const wd = wordNum(s); if (wd >= 0) return wd;
+    let t = approx(String(s).replace(/(\d?)\s*([½⅓⅔¼¾⅛⅜⅝⅞])/g, (m, w, f) => (w ? w + ' ' : '') + ({'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'})[f])).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
+    if ((old ? /^-?\d{1,3}(,\d{3})+(\.\d+)?$/ : /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/).test(t)) t = t.replace(/,/g, '');   // 16,000 and 12,345.6 use commas for thousands; 1,25 and 0,625 stay a decimal comma (MARKER-COMMA-01)
+    if (!old) { t = t.replace(/^\s*[×x]\s*|\s*[×x]\s*$/gi, ''); if (/[×x]/i.test(t)) return null; }   // "400 ×" is 400, "3×4" is a calculation and not 34 (MARKER-TIMES-01)
     t = t.replace(/[×x,\s]/gi, c => c === ',' ? '.' : ''); if (t === '') return null; const v = Number(t); return isFinite(v) ? v : null; };
   /* algebra: a small, safe expression evaluator used to mark typed expressions by value.
      Supports numbers, single-letter variables, + − × ÷ * / ^ ² ³, brackets, implicit multiplication (2x, 3(x+1), (a+b)(a−b)) and √. */
   function exprFn(src) {
-    let s = String(src == null ? '' : src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
+    let s = String(src == null ? '' : src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷\s*(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)/g, '/($1)').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
     if (!s || /[^0-9a-z.+\-*/^()√]/.test(s)) return null;
     const tk = []; for (let i = 0; i < s.length;) { const c = s[i];
       if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; tk.push({ n: Number(s.slice(i, j)) }); i = j; }
@@ -46,13 +56,142 @@
     let tried = 0; for (const p of PTS) { const sc = {}; vs.forEach((v, i) => sc[v] = p[i % 3] + i * 0.31); const u = fa(sc), w = fb(sc); if (!isFinite(u) || !isFinite(w)) continue; tried++; if (Math.abs(u - w) > 1e-6 * Math.max(1, Math.abs(w))) return false; }
     return tried >= 3;
   }
-  const exprClean = (raw, lhs) => { let t = String(raw || '').trim(); if (lhs) t = t.replace(new RegExp('^\\s*' + lhs + '\\s*=\\s*', 'i'), ''); return t; };
+  const exprClean = (raw, lhs, vars) => { let t = String(raw || '').trim(); if (lhs) t = t.replace(new RegExp('^\\s*' + lhs + '\\s*=\\s*', 'i'), '');
+    else { const m = t.match(/^([a-z])\s*=\s*(.+)$/i); if (m && !(vars || 'xyz').toLowerCase().includes(m[1].toLowerCase())) t = m[2]; }   // "w = 20 − l": the subject letter in front is not part of the answer
+    return t.replace(/\s+(mm|cm|km|m|kg|g|ml|l|ha|hectares?|cents?|dollars?|minutes?|hours?|seconds?|degrees?)(\^?[23²³])?$/i, (u, w) => w.length === 1 && (vars || 'xyz').toLowerCase().includes(w.toLowerCase()) ? u : ''); };   // "2n + 6 kg": a unit after a space is not part of the expression; "20 − l" with l a variable keeps its l
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
+  // other unit families a value may be given in (converted to the question's unit unless the question asks for a conversion)
+  const CONV = [{ 'µm': 0.001, mm: 1, cm: 10, m: 1000, km: 1e6 }, { mg: 0.001, g: 1, kg: 1000 }, { ml: 1, 'cm³': 1, l: 1000, 'm³': 1e6 }, { s: 1, min: 60, h: 3600 }];
+  const UNITW = { hectare: 'ha', hectares: 'ha', mi: 'miles', mile: 'miles', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
+    centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
+    millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
+  const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(); return UNITW[k] || k; };   // "cm3" = "cm^3" = "cm³", "Litres" = "l"
+  const family = (a, b) => CONV.find(f => a in f && b in f);
+  // units a learner may type after a bare number: only the unit asked for, or, when none is asked for, one the question uses (MARKER-BAREUNIT-01)
+  const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c km/h m/s'.split(' '));
+  const physKey = s => { const t = String(s || '').trim().toLowerCase(), p = t.match(/^(square|sq\.?|cubic)\s+(.+)$/), r = t.match(/^(\S+) per (\S+)$/), k = p ? unitKey(p[2]) + (p[1] === 'cubic' ? '³' : '²') : r ? unitKey(r[1]) + '/' + unitKey(r[2]) : unitKey(t).replace(/^(day|week|month|year)s$/, '$1'); return PHYS.has(k) ? k : null; };
+  const UTOK = '((?:square |sq\\.? |cubic )?°?[a-zµ]+(?:\\/[a-z]+| per [a-z]+)?(?:\\^?[23²³])?)(?![a-z])';
+  function promptUnits(p) {
+    const take = (re, bare) => { const o = new Set(); for (const m of p.matchAll(re)) { const u = m[1], k = physKey(u); if (k && !(bare && u.length === 1) && (u.length > 1 || !'anjwv'.includes(u))) o.add(k); } return o; };   // "a" is a word; one letter is a unit only after a number or "in"
+    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi'))]);
+    const hm = [...p.matchAll(/\bhow many\s+([^?.]*)/gi)].pop();   // "How many fewer bubbles …?" counts things: no unit fits, also when the question gives a length
+    const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
+    return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?:^|[^a-z°])' + UTOK, 'gi'), true)]) };
+  }
+  // decimal places / significant figures a typed number shows ("3.50" → 2 dp, 3 sf)
+  const dpOf = s => { const m = String(s).match(/\.(\d+)/); return m ? m[1].length : 0; };
+  const sfOf = s => { const d = String(s).replace(/^[^\d]*/, '').replace(/[^\d.]/g, ''); const t = d.includes('.') ? d.replace('.', '').replace(/^0+/, '') : d.replace(/^0+/, '').replace(/0+$/, ''); return t.length; };
+  const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+  // the accuracy a number question asks for: q.dp / q.sf, else the prompt ("to 2 decimal places", "3 s.f.", "nearest whole number")
+  function accuracy(q) {
+    if (q.dp != null || q.sf != null) return { dp: q.dp, sf: q.sf };
+    // only an instruction for the answer counts ("Give … to 2 d.p.", "… (3 d.p.)?" at the end), not a description of a given number ("5.6 to 1 d.p. Lower bound?")
+    const p = String(q.prompt || ''), N = '(\\d|one|two|three|four|five)\\s*', DP = '(?:decimal places?|d\\.\\s?p\\.?|dp\\b)', SF = '(?:significant figures?|sig\\.? figs?|s\\.\\s?f\\.?|sf\\b)';
+    const find = u => p.match(new RegExp('\\b(?:give|round|write|correct|answer)\\b(?:[^.?]|\\.(?=\\d))*?\\b' + N + u, 'i')) || p.match(new RegExp('\\([a-z]+,\\s*' + N + u + '\\)\\s*\\??\\s*$', 'i'));   // "(decimal, 3 d.p.)?"
+    let m = find(DP); if (m) return { dp: NUMW[m[1].toLowerCase()] || Number(m[1]) };
+    m = find(SF); if (m) return { sf: NUMW[m[1].toLowerCase()] || Number(m[1]) };
+    if (/\b(?:give|round|write|correct|answer)\b[^.?]*nearest (whole number|integer)/i.test(p)) return { dp: 0 }; return {};
+  }
+  // the form a number answer must be typed in: q.form, else the prompt ("as a fraction in its simplest form", "as a decimal")
+  const numForm = q => q.form || (/\bfraction or (?:a )?decimal|decimal or (?:a )?fraction|\bor (?:as )?an? decimal\b/i.test(q.prompt) ? '' : /simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
+  /* algebra form: top-level terms of a typed expression ("3x + 6" → 2, "3(x + 2)" → 1) */
+  const signsOf = s => (s.match(/[a-z0-9).²³][+-]/gi) || []).length;   // + and − between terms, at any depth
+  const termsOf = s => { let d = 0, n = 1, prev = ''; for (const c of s) { if (c === '(') d++; else if (c === ')') d--; else if ((c === '+' || c === '-') && d === 0 && prev && !/[*/^(+\-]/.test(prev)) n++; prev = c; } return n; };
+  // the form an algebra answer must take: q.form ('expanded' | 'factorised' | 'simplified' | 'any'), else the command word in the prompt.
+  // q.must / q.mustNot (patterns on the typed answer) still apply on top.
+  const exprForms = q => { if (q.form) return [q.form]; const p = String(q.prompt || ''), f = [];
+    const fac = /\bfactori[sz]/i.test(p), exp = /\b(expand|multiply out|remove the brackets|without brackets)/i.test(p);
+    if (fac && !exp) f.push('factorised'); if (exp && !fac && !(q.must || q.mustNot)) f.push('expanded'); if (/\bsimplif|like terms/i.test(p)) f.push('simplified'); return f; };
+  // factorised fully: no bracket of 2+ terms whose terms still share a number (2(3x+6)) or a letter (2(x²+x))
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const fullyOk = c => [...c.matchAll(/\(([^()]*)\)/g)].every(([, b]) => { const ts = b.replace(/^\+/, '').replace(/([^*/^(+\-])[+-]/g, '$1\u0001').split('\u0001').filter(Boolean); if (ts.length < 2) return true;
+    let g = 0, L = null; for (const t of ts) { const m = t.replace(/^[+-]/, '').match(/^(\d+)?(.*)$/); g = gcd(g, m[1] ? +m[1] : 1); const ls = new Set(m[2].replace(/[^a-z]/g, '')); L = L ? new Set([...L].filter(x => ls.has(x))) : ls; }
+    return g === 1 && L.size === 0; });
+  function formOk(q, compact) {
+    const model = String(q.show || q.expr).toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '');
+    return exprForms(q).every(f => f === 'expanded' ? !/[()]/.test(compact)
+      : f === 'factorised' ? /\(/.test(compact) && termsOf(compact) === 1 && fullyOk(compact)
+      : f === 'simplified' ? /[()]/.test(model) || ((!/[()]/.test(compact) || termsOf(compact) === 1) && (!/[/÷]\s*[(a-z]/.test(compact) || /\//.test(model)) && signsOf(compact) <= signsOf(model)) : true);   // 2(a + b) is simplified, a + b + a + b is not
+  }
+  /* answers with several unknowns ("x = 3, y = 5"): any order, or a point "(3, 5)" for x and y */
+  function pairsOf(s) { const t = String(s == null ? '' : s).replace(/[−–]/g, '-').trim(), m = [...t.matchAll(/([a-z])\s*=\s*(-?[\d.]+(?:\s*\/\s*\d+)?)/gi)];
+    if (m.length >= 2 && t.replace(/([a-z])\s*=\s*(-?[\d.]+(?:\s*\/\s*\d+)?)/gi, '').replace(/[,;&\s]|\band\b/gi, '') === '') { const o = {}; for (const x of m) { const k = x[1].toLowerCase(); if (k in o) return null; o[k] = parseNum(x[2]); } return o; }
+    const p = t.match(/^\(\s*(-?[\d./]+)\s*[,;]\s*(-?[\d./]+)\s*\)$/); return p ? { x: parseNum(p[1]), y: parseNum(p[2]), pt: true } : null; }
+  const FORMW = /fraction|decimal|percent|simplest|lowest terms|standard form|decimal place|d\.p\.|significant|s\.f\.|nearest|round/i;
+  const NUMONLY = /^\s*(?:[a-z]\s*=\s*)?-?(?:\d[\d.]*|\.\d+)(?:\s*\/\s*\d+)?\s*$/i;   // no commas: "21,28" may be a list of two numbers
+  // short answers on Practice and unit tests (Check Progress papers, which carry qn, keep their reviewed markers):
+  // the same unknowns in any order, and the same number as a fraction or decimal unless the question asks for a form
+  function shortEq(q, txt) {
+    if (q.qn != null) return false; const t = pairsOf(txt);
+    return (q.accept || []).some(a => { a = String(a); if (a[0] === '/' && a.lastIndexOf('/') > 0) return false;
+      const w = pairsOf(a); if (w && t && !w.pt) { const ks = Object.keys(w); return (t.pt ? ks.join('') === 'xy' : Object.keys(t).length === ks.length) && ks.every(k => t[k] != null && near(t[k], w[k], 1e-9)); }
+      if (w && w.pt && t && !t.pt) return Object.keys(t).sort().join('') === 'xy' && near(t.x, w.x, 1e-9) && near(t.y, w.y, 1e-9);   // a point "(3, 9)" also takes "x = 3, y = 9"
+      if (FORMW.test(q.prompt) || !NUMONLY.test(a) || !NUMONLY.test(txt)) return false;
+      const la = (a.match(/^\s*([a-z])\s*=/i) || [])[1], lt = (String(txt).match(/^\s*([a-z])\s*=/i) || [])[1];   // "x = 4" names a line: "y = 4" or a bare 4 is not it
+      if (la && lt && la.toLowerCase() !== lt.toLowerCase()) return false; if (la && !lt && /\blines?\b|equation of/i.test(q.prompt || '')) return false;
+      const u = parseNum(a), v = parseNum(txt); return u != null && v != null && near(v, u, 1e-9); });
+  }
+  // ESL: "Will you swim today, Dad?", "Tom, why did you run home?": the name of the person one speaks to is not part of the answer (a name out of the question; three words or more are left)
+  const noName = (q, t) => { const cut = (m, n) => q.prompt.includes(n) ? '' : m, u = t.trim().replace(/^([A-Z][a-z]+), (?=\S)/, cut).replace(/, ?([A-Z][a-z]+)(?=[?.!]*$)/, cut); return u.split(/\s+/).length > 2 ? u : t; };
+  /* English Progress Check papers (ids "esl6-a-p1-q5b"): the question is about the text, not about the form of the answer (MARKER-ENG-01).
+     mend: a word with a small spelling slip is read as the key word it stands for ("her leg was brocken"), not in strict questions; q.near lists real words
+     that are one slip away from a key word ("taking" is not "talking"; tools/pc_words.mjs writes it at the import).
+     within: the answer may stand in a short sentence ("It showed 3.50.", "the word is tiny"); a list of several answers or a "not" does not count. */
+  const eng = q => /^esl\d/.test(q.id || ''), other = (q, w) => (q.near || []).includes(w);
+  const keyWords = q => [...new Set([q.type === 'para' ? '' : q.model, ...(q.accept || []), ...(q.blanks || []).flat(), ...(q.rubric || []).flatMap(p => p.kw || [])].join(' ').replace(/\\[a-z]/gi, ' ').toLowerCase().match(/[a-z]{5,}/g) || [])];
+  function mend(q, txt) {
+    if (!eng(q) || q.strict) return String(txt);
+    const W = keyWords(q);
+    return String(txt).replace(/[a-z]{4,}/gi, w => { const t = w.toLowerCase(); return W.includes(t) || other(q, t) ? w : W.find(k => lev(t, k) <= (k.length > 8 ? 2 : 1) && !otherIdea(t, k)) || w; });
+  }
+  function within(q, txt) {
+    const t = ' ' + normText(txt) + ' '; if (!eng(q) || t.split(' ').length > 14 || /[,;&/]| (?:or|and|not) |n't /.test(t + txt)) return false;
+    return (q.accept || []).some(a => a[0] !== '/' && normText(a).length > 2 && t.includes(' ' + normText(a) + ' '));
+  }
+  /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
+     that contains one of them also matches the others, so a point written from one model wording accepts other wording. */
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const kwRes = (q, k) => { const out = [k]; for (const g of q.syn || []) for (const w of g) { const re = new RegExp('\\b' + esc(w) + '\\b', 'i'); if (re.test(k)) out.push(k.replace(ms(q) ? new RegExp(re.source + '(\\?)?', 'i') : re, (m, opt) => '(?:' + g.map(esc).join('|') + (opt === '?' ? '|' + esc(w.slice(0, -1)) : '') + ')')); } return out; };   // "pairs?" → (?:even|pairs|pair): the "?" belongs to the s, or the whole word became optional and "not" alone scored (MARKER-SYN-OPT-01)
+  const kwHit = (q, k, txts) => kwRes(q, k).some(s => { const re = toRe(s, 'i'); return txts.some(t => re.test(t)); });
 
+  /* explanations are marked by key words. Three rules keep a word from scoring when the sentence takes it back; no AI (MARKER-DENY-01).
+     unsure: what a learner says about not knowing is no answer. denied: "I don't think the pitch gets higher", "won't vibrate faster", "do not need enough energy".
+     A point (or the word itself) that is about something NOT happening is left alone, and so is a contrast ("ice does not melt faster when it is cold"). */
+  const UNSURE = /\b(?:but |and )?I(?: am|['’]?m)(?: still)? not (?:very |really |quite |completely )?sure\b[^.!?;,]*|\b(?:but |and )?I (?:do not|don['’]?t|did not|didn['’]?t) (?:know|understand)\b(?! that)[^.!?;,]*|\bI (?:think I )?need (?:more |some )?(?:time|help)\b[^.!?;]*|\bI (?:would like|['’]d like|want|need) to check (?:the|my) answers?\b[^.!?;]*/gi;
+  const NEG = /\b(?:not|no|never|without|cannot|nor|neither|none)\b|n['’]?t\b/i;
+  function denied(t, i, m, p) {
+    if (NEG.test(m) || NEG.test(p.pt || '')) return false;
+    const c = t.slice(0, i).split(/[.!?;:]|,|\b(?:because|since|as|so|but|while|although|and)\b/i).pop();
+    if (/\bI (?:do not|don['’]?t|cannot|can['’]?t) (?:think|believe)\b|\b(?:it is|it['’]?s|that is) (?:not true|not correct|wrong|false|incorrect)(?: to (?:say|think))? that\b/i.test(c)) return true;
+    if (/\b(?:do|does|did)(?: not|n['’]?t) (?:need|have to|matter)(?: to)?(?: have| be| get)?\s+(?:\w+\s+)?$/i.test(c)) return true;
+    return /^\W*(?:\w+er|more|less|increas\w*|decreas\w*|rises?|rising)\b/i.test(m) && !/\b(?:only|if|when|unless|other|cold\w*|cool\w*)\b/i.test(c + ' ' + t.slice(i + m.length).split(/[.!?;,]/)[0])
+      && /(?:\b(?:do|does|did|will|would|is|are|was|were|has|have|had|can|could)(?: not|n['’]?t)|\bwon['’]?t|\bnever)\s+(?:\w+\s+){0,2}$/i.test(c);
+  }
+  const kwSaid = (q, k, txts, p) => kwRes(q, k).some(s => { const r0 = toRe(s, 'i'), re = new RegExp(r0.source, r0.flags.includes('g') ? r0.flags : r0.flags + 'g');
+    return txts.some(t => { for (const m of t.matchAll(re)) if (!denied(t, m.index, m[0], p)) return true; return false; }); });
+  /* "write 5 numbers with …": the numbers are checked, not the words (MARKER-LIST-01). A list: { n, max, mode, median, mean, distinct }. Pairs: { pair: '+' | '-' | '×', v, count, digits, not, exchange, squares } */
+  function numsOk(c, text) {
+    const T = String(text).replace(/[−–]/g, '-').replace(/(\d+)\s*(?:²|\^\s*2)/g, (m, a) => String(a * a));
+    if (!c.pair) { const N = '-?\\d+(?:\\.\\d+)?';
+      return (T.match(new RegExp(`${N}(?:(?:\\s*[,;&]\\s*(?:and\\s+)?|\\s+and\\s+|\\s+)${N})+`, 'gi')) || []).some(run => { const x = run.match(/-?\d+(?:\.\d+)?/g).map(Number).sort((a, b) => a - b); if (x.length !== c.n) return false;
+        const cnt = v => x.filter(y => y === v).length, h = x.length / 2, med = x.length % 2 ? x[Math.floor(h)] : (x[h - 1] + x[h]) / 2, set = [...new Set(x)];
+        return (c.max == null || x[x.length - 1] === c.max) && (c.mode == null || set.every(v => v === c.mode || cnt(v) < cnt(c.mode))) && (c.median == null || near(med, c.median, 1e-9)) && (c.mean == null || near(x.reduce((a, b) => a + b, 0) / x.length, c.mean, 1e-9)) && (!c.distinct || set.length === x.length); }); }
+    const sq = n => Number.isInteger(Math.sqrt(n)), got = new Set(), sep = { '+': '\\+|and|&|,', '-': '-|and|&|,', '×': '×|x|\\*|times|by' }[c.pair];
+    for (const m of T.matchAll(new RegExp(`(?:^|[^\\d.])(\\d+)\\s*(?:${sep})\\s*(\\d+)(?![\\d.]\\d)`, 'gi'))) { const a = +m[1], b = +m[2], hi = Math.max(a, b), lo = Math.min(a, b);
+      if (c.v != null && (c.pair === '+' ? a + b : c.pair === '-' ? hi - lo : a * b) !== c.v) continue;
+      if (c.digits && [a, b].some(n => String(n).length !== c.digits) || c.not && [a, b].some(n => n % c.not === 0) || c.squares && !(a && b && sq(a) && sq(b) && sq(a + b))) continue;
+      if (c.exchange && ![...String(lo)].reverse().some((d, i) => +d > +[...String(hi)].reverse()[i])) continue;
+      got.add(a + '|' + b); }
+    return got.size >= (c.count || 1);
+  }
+
+  // writing is also read with its short forms written out: "It's in the north" meets a point that looks for "is … in", "must've" one that looks for "must have"
+  const longForms = s => s.replace(/[‘’]/g, "'").replace(/\b(it|he|she|that|there|here|what|who|where)'s\b/gi, '$1 is').replace(/\bI'm\b/gi, 'I am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will');
   /* typed answers: case, spaces, punctuation and a leading "the/a/an" are ignored; a small spelling slip is accepted
      (1 letter in words of 5+ letters, 2 in words of 9+). Accepted answers starting and ending with "/" are regular expressions. */
-  const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
-    .replace(/[^a-z0-9+\-./'%° ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '').replace(/[.]+$/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
+  const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/[−–]/g, '-').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join(''))   // 3⁸ = 3^8, never just 3
+    .replace(/[^a-z0-9+\-./'%°<>=≤≥≠^ ]+/g, ' ').replace(/\s*\^\s*/g, '^').replace(/\s*([<>=≤≥≠])\s*/g, ' $1 ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '').replace(/[.]+$/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
   function lev(a, b) { // edit distance; swapping two neighbouring letters counts as one slip
     if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return m || n; const d = Array.from({ length: m + 1 }, (_, i) => [i]);
     for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -61,47 +200,118 @@
     return d[m][n]; }
   /* ESL grammar answers (q.strict): contractions count as their full form, but no spelling slip is forgiven (hasn't find ≠ hasn't found). */
   const CONTR = [[/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bcannot\b/g, 'can not'], [/\bshan't\b/g, 'shall not'], [/n't\b/g, ' not'], [/'ve\b/g, ' have'], [/'re\b/g, ' are'], [/'m\b/g, ' am'], [/'ll\b/g, ' will'], [/'d\b/g, ' would']];
-  const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s)).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
-  function typedOk(raw, accept, strict) {
+  const HADP = "better|been|gone|done|seen|taken|given|eaten|written|had|made|got|found|lost|left|forgotten|broken|known|met|begun|bought|brought|caught|chosen|drawn|driven|fallen|felt|flown|grown|heard|kept|learnt|paid|said|sent|slept|sold|spent|spoken|stolen|swum|taught|thought|told|understood|won|worn|(?!need|feed|speed|bleed|breed|succeed|proceed|exceed)\\w{2,}ed";   // "I'd finished" is "I had finished", "I'd finish" is "I would finish"
+  const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s).replace(new RegExp(`(\\w)'d (?=(?:(?:never|already|just|always|ever|only) )?(?:${HADP})\\b)`, 'g'), '$1 had ')).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
+  // "n.?t" in a pattern means the end of don't, isnt, can't ...; on its own it also met magnet, plant and want ("the plant grows" read as "n't grow")
+  let NT = "(?:(?<=\\b(?:do|doe|does|doese|dos|dose|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need))n.?t|n['’]t)";
+  try { new RegExp(NT); } catch (e) { NT = "n.?t"; }   // Safari before 16.4 has no look-behind (OLD-IPAD-01): never write one as /…/, the whole file would not load there
+  const toRe = (src, flags) => new RegExp(src.replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
+  // a pattern sees what was typed, then (if that fails) the same text with the typed minus as "-" and a final full stop dropped
+  // and, for an answer typed with its working ("1 − 0.15 = 0.85"), what comes after the last "="
+  const reOk = (re, raw) => { const c = String(raw).replace(/[−–]/g, '-').trim().replace(/[.!]+$/, '').trim(); const lead = c.replace(/\s*[,;:(-]?\s*\b(because|since|as|so)\b[\s\S]*$/i, '').trim();   // "Day 8 because 67 > 60": the answer comes before its reason
+    const tail = (c.match(/\b(?:so|therefore|answer:?)\s+([^=]*)$/i) || [])[1];   // "5 ÷ 8 = 0.625 m so 62.5 cm": the answer comes after its working
+    return re.test(raw) || re.test(c) || (c.includes('=') && re.test(c.split('=').pop().trim())) || (lead !== c && lead !== '' && re.test(lead)) || (!!tail && re.test(tail.trim())); };
+  const reEnd = (re, t) => reOk(re, t) || reOk(re, t.replace(/[\s.!?…]+$/, ''));   // a pattern that ends in $ also fits "When was it built?"
+  /* a spelling slip never turns the answer into another idea (MARKER-OPPOSITE-01): "dependent" is two letters from "independent", "due south" two from "due north".
+     Opposite prefixes, look-alike terms and number words are compared word by word. */
+  const PRE = [['', 'un'], ['', 'in'], ['', 'im'], ['', 'ir'], ['', 'il'], ['', 'dis'], ['', 'non'], ['in', 'de'], ['a', 'de'], ['in', 'ex'], ['im', 'ex'], ['endo', 'exo'], ['inter', 'intra'], ['hyper', 'hypo'], ['macro', 'micro'], ['maxi', 'mini'], ['over', 'under']];
+  const ALIKE = ['conduct convect', 'reflect refract deflect', 'qualitativ quantitativ', 'digest egest ingest', 'composition decomposition', 'chlorid chlorin chlorat', 'bromid bromin', 'iodid iodin', 'fluorid fluorin', 'hydroxid hydrid', 'sulfat sulfid sulfit', 'sulphat sulphid sulphit', 'nitrat nitrid nitrit', 'ammonia ammonium',
+    'electrod electron', 'photon proton', 'filtrat titrat', 'fraction friction', 'expan explo', 'methan ethan', 'million billion', 'north south', 'east west', 'push pull', 'male female', 'weight height', 'spore pore', 'lower slower', 'respir perspir', 'millimet millilit', 'meios mitos', 'cation anion', 'numerator denominator', 'solution pollution', 'radiation variation'].map(g => g.split(' '));
+  const stemIn = (g, w) => g.reduce((b, x, i) => (w.startsWith(x) && (b < 0 || x.length > g[b].length) ? i : b), -1);
+  const otherIdea = (a, b) => (WORDS.includes(a) && WORDS.includes(b)) || PRE.some(([p, q]) => [[a, b], [b, a]].some(([x, y]) => x.startsWith(p) && y.startsWith(q) && x.length - p.length > 3 && x.slice(p.length) === y.slice(q.length)))
+    || ALIKE.some(g => { const i = stemIn(g, a), j = stemIn(g, b); return i >= 0 && j >= 0 && i !== j; });
+  function slipOk(t, w) { const T = t.split(' '), W = w.split(' '); return T.length !== W.length || W.every((y, i) => T[i] === y || !otherIdea(T[i], y)); }
+  // normText drops × ÷ ±, so "2^4 ÷ 3" used to equal "2^4 × 3": with ops (Practice and Unit Tests) the signs typed must be the signs of the answer.
+  // A × left out, or written x * ·, is still fine (MARKER-OPS-01)
+  const timesX = s => String(s).replace(/([\d)²³⁰¹⁴-⁹])\s*[x*·⋅∙]\s*(?=[\d(])/gi, '$1 × ');
+  const opsOf = s => (timesX(s).replace(/[*·⋅∙]/g, '×').match(/[×÷±√]/g) || []).join('');
+  const sameOps = (raw, a) => { const t = opsOf(raw), w = opsOf(a); return t === w || (!t && !/[±√÷]/.test(w)) || (!w && t === '×'); };
+  function typedOk(raw, accept, strict, ops) {
     if (strict) { const t = expand(raw); if (!t) return false;
-      return (accept || []).some(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return new RegExp(a.slice(1, k), a.slice(k + 1) || 'i').test(String(raw).replace(/[‘’]/g, "'")); } catch (e) { return false; } } return expand(a) === t; }); }
-    const t = normText(raw); if (!t) return false;
+      return (accept || []).some(a => { a = String(a); if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return reEnd(toRe(a.slice(1, k), a.slice(k + 1) || 'i'), String(raw).replace(/[‘’]/g, "'")); } catch (e) { return false; } } return expand(a) === t; }); }
+    const t = normText(ops ? timesX(raw) : raw); if (!t) return !!ops && !!String(raw || '').trim() && (accept || []).some(a => String(a).trim() === String(raw).trim());   // "Ω": an answer that is only a sign
     return (accept || []).some(a => { a = String(a);
-      if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return new RegExp(a.slice(1, k), a.slice(k + 1) || 'i').test(String(raw)); } catch (e) { return false; } }
-      const w = normText(a); if (t === w) return true; if (/\d/.test(w)) return false; const tol = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0; return tol > 0 && lev(t, w) <= tol; });
+      if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return reEnd(toRe(a.slice(1, k), a.slice(k + 1) || 'i'), String(raw)); } catch (e) { return false; } }
+      const w = normText(a); if (t === w) return !ops || sameOps(raw, a); if (/\d/.test(w)) return false; const tol = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0; return tol > 0 && lev(t, w) <= tol && (!ops || slipOk(t, w)); });
+  }
+  /* the words typed in the gaps, in the order of the gaps. The page keeps each one under the number of its gap, and Progress Check papers number
+     their gaps from {1}: index 0 stays empty, and all 175 gap questions of these papers were marked 0 (MARKER-GAP-01, 23 Dec 2026). */
+  const gapsTyped = (q, r) => { const a = Array.isArray(r) ? r : []; return !String(a[0] || '').trim() && /^[^{]*\{1\}/.test(q.text || '') ? a.slice(1) : a; };
+  /* gaps that may be filled in any order: a sum in an equation, "→ {1} + {2}" with nothing else in either term (glucose + oxygen = oxygen + glucose), MARKER-CLOZE-ORDER-01;
+     not "carbon {0} + {1}", where the gap is only part of a term. Two gaps that list each other's answers do not take the same word twice. */
+  const art = s => (String(s).trim().toLowerCase().match(/^(an?|the)\s+\S/) || [])[1], sameArt = (q, v, L) => eng(q) && q.strict && q.obj === 'USE' ? L.filter(b => /^\//.test(b) || art(b) === art(v)) : L;   // Use of English: "a plenty of" and "lot of" are mistakes, though elsewhere the article is not part of an answer
+  /* English papers, not strict: a slip is counted word by word. "On Tuesday" is two letters away from "on Thursday" and "red boat" one from "red coat", but they are other answers;
+     small words may differ ("in the zoo", "at the zoo") and two words may stand as one ("icecream"). */
+  const slipWords = (q, v, L) => !eng(q) || q.strict || typedOk(v, L, true) || (L || []).some(a => { if (/^\//.test(a)) return true; const [T, W] = [v, a].map(x => normText(x).split(' ').filter(w => !/^(?:an?|the)$/.test(w)));
+    return T.length !== W.length ? T.join('') === W.join('') : W.every((w, i) => w === T[i] || (w.length < 4 && T[i].length < 4) || (w.length > 4 && !other(q, T[i]) && lev(T[i], w) <= (w.length > 8 ? 2 : 1))); });
+  function clozeHits(q, a) {
+    const ops = ms(q), ok = (v, i) => typedOk(v, sameArt(q, v, q.blanks[i]), q.strict, ops) && slipWords(q, v, q.blanks[i]) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
+    for (const m of String(q.text || '').matchAll(/(?:^|[→=+(:.)])\s*(?:an? )?\{(\d+)\}((?:\s*\+\s*\{\d+\})+)(?=\s*(?:$|[.,;()→=+]))/g)) {
+      const g = [+m[1], ...[...m[2].matchAll(/\{(\d+)\}/g)].map(x => +x[1])], best = { n: -1 };
+      const go = (k, left, h) => { if (k === g.length) { const n = h.filter(Boolean).length; if (n > best.n) Object.assign(best, { n, h: h.slice() }); return; } left.forEach((j, x) => go(k + 1, left.filter((_, y) => y !== x), h.concat(ok(a[g[k]], j)))); };
+      if (g.length < 5) { go(0, g, []); if (best.n > g.filter(i => hits[i]).length) g.forEach((i, k) => { hits[i] = best.h[k]; }); }
+    }
+    q.blanks.forEach((b, i) => { for (let j = 0; j < i; j++) if (hits[i] && hits[j] && normText(a[i]) === normText(a[j]) && normText(plainOf(b)) !== normText(plainOf(q.blanks[j]))) hits[i] = false; });
+    return hits;
   }
   const plainOf = list => (list || []).find(a => !(String(a)[0] === '/' && String(a).lastIndexOf('/') > 0)) || '';
 
   /* ---------------- grading ---------------- */
-  function grade(q, r) {
+  // a wrong option that has no explanation of its own: say where to look (reading: the paragraph; listening: the recording)
+  const GENERIC = /^Not quite – work through the method again/;
+  const whereTo = q => q.ev ? `Read paragraph ${q.ev} again: the answer is there.` : q.listen || q.audio ? 'Listen again. Wait for the words about this question.' : q.ctx ? 'Look back at the text: the answer is there.' : '';
+  // Practice, video questions and Unit Tests of Maths and Science. Check Progress papers (qn) and English (ids "e7u…") keep the marking they were reviewed with.
+  const ms = q => q.qn == null && !/^e\d+u/.test(String(q.id || ''));
+  function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
     if (r == null) { out.fb.push('You haven\'t answered yet.'); return out; }
     switch (q.type) {
       case 'mcq': {
-        const o = q.options[r]; out.ok = !!(o && o.ok); out.frac = out.ok ? 1 : 0; if (o && o.fb) out.fb.push(o.fb); break;
+        const o = q.options[r]; out.ok = !!(o && o.ok); out.frac = out.ok ? 1 : 0; if (o && o.fb) out.fb.push(GENERIC.test(o.fb) ? whereTo(q) || o.fb : o.fb); break;
       }
       case 'multi': {
-        const sel = new Set(r), nOk = q.options.filter(o => o.ok).length; let good = 0, bad = 0;
+        const sel = new Set(Array.isArray(r) ? r : []),   // a malformed answer scores 0, never throws
+        nOk = q.options.filter(o => o.ok).length; let good = 0, bad = 0;
         q.options.forEach((o, i) => { if (sel.has(i)) { if (o.ok) good++; else { bad++; if (o.fb) out.fb.push('✗ “' + o.t + '” – ' + o.fb); } } });
         out.ok = good === nOk && bad === 0; out.frac = Math.max(0, (good - bad) / nOk);
         if (!out.ok && good < nOk) out.fb.push(`You have chosen ${good} of the ${nOk} correct statements. Re-read each one: is it true in EVERY case?`);
         break;
       }
       case 'num': case 'scale': {
-        const v = parseNum(r.v), u = r.u || q.unit;
-        if (v == null) { out.fb.push('Please enter a number.'); out.answered = false; break; }
-        let vInQ = v, unitOk = u === q.unit;
-        if (!unitOk && LEN[u] && LEN[q.unit]) { vInQ = v * LEN[u] / LEN[q.unit]; }
-        if (near(vInQ, q.answer, q.tol)) {
-          if (unitOk || (LEN[u] && LEN[q.unit])) { out.ok = true; out.frac = 1; if (!unitOk) out.fb.push(`Correct (unit converted: ${v} ${u} = ${q.answer} ${q.unit}).`); }
-          else { out.frac = 0.5; out.unitErr = true; out.fb.push(q.unitFb || `The value is right but the unit is not. What unit is this quantity measured in?`); }
+        const old = q.qn != null, calc = !old && /\d\s*[×x*·÷:+]\s*\d/i.test(String(r.v == null ? '' : r.v));
+        let v = parseNum(r.v, old), u = r.u || q.unit, raw = String(r.v == null ? '' : r.v).trim(), typedU = false;
+        if (v == null && !(calc && /\d\s*x\s*\d/i.test(raw))) { const m = raw.match(/^(.*?\d)\s*([a-zµ°%Ω$][a-zµ°%Ω²³\/^\d ]*)$/i); if (m && parseNum(m[1], old) != null) { v = parseNum(m[1], old); u = m[2]; raw = m[1]; typedU = true; } }   // "22 pupils", "12.5 cm": the unit typed in the box
+        if (v == null) { out.fb.push(calc ? 'Work it out and type one number, not a calculation.' : 'Please enter a number.'); out.answered = false; break; }
+        if (!old && /^\D?\d+,\d+$/.test(raw)) { if (/,\d{3}$/.test(raw) && !Number.isInteger(q.answer) && near(v / 1000, q.answer, Math.min(q.tol || 0, 0.0005))) v /= 1000; if (!Number.isInteger(v)) raw = raw.replace(',', '.'); }   // "1,331" for 1.331: a decimal comma
+        // a unit list is shown and nothing is chosen or typed: Practice asks for it, a test gives the number its half (MARKER-NOUNIT-01)
+        const noUnit = ms(q) && r.u === '' && !typedU && q.unit !== '×' && (q.units || []).length > 1 && !q.units.includes('');
+        if (noUnit && !inTest) { out.fb.push('Now choose a unit as well.'); out.answered = false; break; }
+        const uk = unitKey(u), qk = unitKey(q.unit), fam = uk !== qk && family(uk, qk);
+        let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c'));   // "8.8 degrees" for °C
+        // a bare-number answer ("×"): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
+        const pk = q.qn == null && q.unit === '×' && u && u !== '×' ? physKey(u) : null;
+        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)); }
+        else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
+        // another unit of the same quantity is converted (µm/mm/cm always; others unless the question asks for its unit or a conversion)
+        const conv = !unitOk && ((LEN[u] && LEN[q.unit]) || (fam && !/\bconvert|\bchange\b/i.test(q.prompt) && !new RegExp('\\bin\\s+' + esc(String(q.unit)) + '(?![a-z])', 'i').test(q.prompt)));
+        if (conv) vInQ = LEN[u] && LEN[q.unit] ? v * LEN[u] / LEN[q.unit] : v * fam[uk] / fam[qk];
+        const acc = accuracy(q), rnd = acc.dp != null ? +vInQ.toFixed(acc.dp) : acc.sf != null ? +vInQ.toPrecision(acc.sf) : null;
+        const hit = x => [q.answer].concat(q.accept || []).some(a => near(x, Number(a), q.tol));   // accept: other right values
+        if (hit(vInQ) || (rnd != null && !conv && hit(rnd))) {
+          const over = !conv && (acc.dp != null ? dpOf(raw) > acc.dp || /\//.test(raw) : acc.sf != null && sfOf(raw) > acc.sf);
+          const f = numForm(q), fm = raw.match(/(\d+)\s*\/\s*(\d+)\s*$/);
+          const formBad = f === 'decimal' ? /\//.test(raw) : (f === 'fraction' || f === 'simplest') && !Number.isInteger(vInQ) ? !fm || (f === 'simplest' && gcd(+fm[1], +fm[2]) !== 1) : false;
+          if (over || !hit(vInQ)) { out.frac = 0.5; out.accErr = true; out.fb.push(`Your working value is right, but round it to ${acc.dp != null ? acc.dp + ' decimal place' + (acc.dp === 1 ? '' : 's') : acc.sf + ' significant figure' + (acc.sf === 1 ? '' : 's')}${acc.dp === 0 ? ' (a whole number)' : ''}.`); }
+          else if (formBad) { out.frac = 0.5; out.formErr = true; out.fb.push(q.formFb || (f === 'decimal' ? 'The value is right. Write it as a decimal, as the question asks.' : f === 'simplest' ? 'The value is right. Give the fraction in its simplest form: divide the top and bottom by their highest common factor.' : 'The value is right. Write it as a fraction, as the question asks.')); }
+          else if (unitOk || conv) { out.ok = true; out.frac = 1; if (conv) out.fb.push(`Correct (unit converted: ${v} ${u} = ${numShow(vInQ)} ${q.unit}).`); }
+          else { out.frac = 0.5; out.unitErr = true; out.fb.push(noUnit ? 'The value is right. Choose its unit as well.' : q.unitFb || `The value is right but the unit is not. What unit is this quantity measured in?`); }
           break;
         }
         const e = (q.errs || []).find(e => near(v, e.v, 1e-6) || near(vInQ, e.v, 1e-6));
         if (e) { out.fb.push(e.fb); out.divErr = q.type === 'scale'; }
         else if (q.type === 'scale') out.fb.push('Not quite. Step 1: find the two numbered marks nearest the liquid level. Step 2: count the small spaces between them. Step 3: how many mL is each space worth?');
         else out.fb.push(q.hint || 'Not quite. Write the method first, substitute the numbers, then check the answer makes sense.');
-        if (!unitOk && !(LEN[u] && LEN[q.unit])) out.fb.push(q.unitFb || 'Check the unit as well.');
+        if (!unitOk && !conv) out.fb.push(q.unitFb || 'Check the unit as well.');
         break;
       }
       case 'label': {
@@ -124,9 +334,10 @@
         out.frac = good / q.pairs.length; out.ok = good === q.pairs.length; out.detail = `${good}/${q.pairs.length} pairs correct`; break;
       }
       case 'explain': {
-        const txt = String(r || ''); const hits = q.rubric.map(p => p.kw.some(k => new RegExp(k, 'i').test(txt)));
+        const now = ms(q), txt = now ? String(r || '').replace(UNSURE, ' ') : String(r || ''), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
+        const hits = q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
         const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = n >= q.need;
-        if (!q.brief && txt.trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
+        if (!q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
         break;
@@ -139,12 +350,18 @@
         // too short: practice asks for more before marking (answered = false); a test still credits what is there
         if (st.words < wMin || st.sentences < sMin) { out.short = true; out.answered = false;
           out.fb.push(`Your answer needs at least ${sMin} sentence${sMin > 1 ? 's' : ''}${wMin ? ` and ${wMin} words` : ''}. You have ${st.sentences} and ${st.words}.`); }
-        const hits = q.rubric.map(p => (p.kw || []).some(k => new RegExp(k, 'i').test(txt)));
+        const lang = !eng(q) || st.words >= wMin * 0.6;   // the language of a text far shorter than the task asks for earns nothing
+        const txts = [txt, longForms(txt), ...(eng(q) ? [mend(q, txt), txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '')] : [])], hits = q.rubric.map(p => (p.kw || []).some(k => k === '@neat' ? lang && neat(txt) : k === '@clean' ? lang && st.words > 5 && slips(txt) < 2 : /^@words \d+$/.test(k) ? st.words >= Number(k.slice(7)) : kwHit(q, k, txts)));
         const ai = r && typeof r === 'object' && Array.isArray(r.ai) && r.ai.length === q.rubric.length ? r.ai.map(Boolean) : null;
-        const use = ai || hits; const n = use.filter(Boolean).length; const need = q.need || q.rubric.length;
+        // q.topic: words of the task itself; keywords alone gave full marks to a paragraph about something else (at least q.topicMin of them, else 1)
+        // a text with one topic word that earns every one of four or more points is on the task (a good answer without the noun we expected got 0)
+        const on = (q.topic || []).filter(k => kwHit(q, eng(q) ? `\\b(?:${k})\\b` : k, txts)).length, all = q.rubric.length > 3 && hits.every(Boolean);
+        const off = !ai && (q.topic || []).length > 0 && on < (q.topicMin || 1) && !(on && all); if (off) out.off = true;
+        const use = off ? hits.map(() => false) : ai || hits; const n = use.filter(Boolean).length; const need = q.need || q.rubric.length;
         out.hits = use; out.via = ai ? 'ai' : 'keywords'; out.frac = Math.min(1, n / need); out.ok = n >= need;
         out.detail = `${n}/${q.rubric.length} marking points`;
         if (out.short) out.ok = false;
+        else if (off) out.fb.push('Your writing is not about this task yet. Read the task again: what must you write about?');
         else if (!out.ok) out.fb.push(`You have ${n} of the ${need} points needed. Missing: ` + q.rubric.filter((p, i) => !use[i]).map(p => p.pt).slice(0, 2).join('; ') + '.');
         break;
       }
@@ -160,15 +377,16 @@
       case 'table': {
         let good = 0, tot = 0;
         q.rows.forEach((row, ri) => row.forEach((c, ci) => { if (c && typeof c === 'object') { tot++; const raw = (r[ri] || {})[ci];
-          if (typeof c.ans === 'string') { if (String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ') === c.ans.trim().toLowerCase()) good++; }
-          else { const v = parseNum(raw); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));
+          if (typeof c.ans === 'string') { const w = x => String(x || '').trim().toLowerCase().replace(/[,;]/g, ' ').replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/[.!]$/, ''), d = x => w(x).replace(/ /g, '');
+            if (w(raw) === w(c.ans) || (/^(yes|no)$/i.test(c.ans) && w(raw).split(' ')[0] === w(c.ans) && !/\b(yes|no)\b/.test(w(raw).split(' ').slice(1).join(' '))) || (/^[\d ./-]+$/.test(w(c.ans)) && d(raw) === d(c.ans)) || ((!/\d/.test(c.ans) || c.ans[0] === '/') && typedOk(w(raw), [c.ans], q.strict, q.qn == null))) good++; }   // "a habitat." = "habitat"; stem-and-leaf leaves "3, 3, 6" = "3 3 6" = "336"
+          else { const v = wordNum(String(raw == null ? '' : raw)) >= 0 ? parseNum(raw, q.qn != null) : parseNum(String(raw == null ? '' : raw).replace(/\s*(°\s*c|[a-zµ°%$£€][a-zµ²³\/ ^]*[23]?)$/i, ''), q.qn != null); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
         if (!out.ok) out.fb.push(q.hint || 'Find the pattern between the columns in the complete rows, then apply it to the blank cells.'); break;
       }
       case 'graph': {
         const want = new Set((q.plot || q.pts).map(p => p.join(','))), got = new Set((r.pts || []).map(p => p.join(',')));
         let good = 0, extra = 0; got.forEach(k => want.has(k) ? good++ : extra++);
-        const plotFrac = Math.max(0, (good - extra) / want.size);
+        const plotFrac = Math.max(0, (good - Math.max(0, got.size - want.size)) / want.size);   // a wrong point in place of a right one costs that point once; only points beyond the number asked for count against
         let fOk = true; if (q.follow) { const o = q.follow.options[r.f]; fOk = !!(o && o.ok); if (o && !o.ok && o.fb) out.fb.push(o.fb); if (r.f == null) out.fb.push('Please answer the question about the trend shown by your graph.'); }
         out.frac = q.follow ? (plotFrac * 0.5 + (fOk ? 0.5 : 0)) : plotFrac; out.ok = plotFrac === 1 && fOk;
         if (plotFrac < 1) out.fb.push(`Correct points: ${good}/${want.size}${extra ? `, ${extra} extra point(s)` : ''}. For each row of the table: go along the x-axis to the value, then up to the y value.`); break;
@@ -176,38 +394,58 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict); out.frac = out.ok ? 1 : 0;
+        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
+        if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = txt.split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right
+        out.frac = out.ok ? 1 : 0;
         if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
       }
       case 'expr': {
-        const txt = exprClean(r, q.lhs); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
+        let txt = exprClean(r, q.lhs, q.vars); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
+        if (!/x/i.test(q.vars || 'xyz')) txt = txt.replace(/x/gi, '*');   // no x in this expression: "n x (n + 1)" means times
         const f = exprFn(txt); if (!f) { out.fb.push('Check how you typed it: use x^2 for x², * or nothing for ×, / for ÷ and brackets ( ).'); break; }
-        const same = exprSame(txt, q.expr, q.vars); const compact = txt.toLowerCase().replace(/\s+/g, '');
-        const formOk = (q.must || []).every(re => new RegExp(re, 'i').test(compact)) && !(q.mustNot || []).some(re => new RegExp(re, 'i').test(compact));
-        out.ok = same && formOk; out.frac = out.ok ? 1 : 0;
-        if (same && !formOk) out.fb.push(q.formFb || 'Your answer has the right value but is not in the form asked for. Read the question again.');
+        const same = exprSame(txt, q.expr, q.vars); const compact = txt.toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '');
+        const fOk = (q.must || []).every(re => new RegExp(re, 'i').test(compact)) && !(q.mustNot || []).some(re => new RegExp(re, 'i').test(compact)) && formOk(q, compact);
+        out.ok = same && fOk; out.frac = out.ok ? 1 : 0; if (same && !fOk) out.formErr = true;
+        if (same && !fOk) out.fb.push(q.formFb || ({ expanded: 'Your answer has the right value, but the question asks you to expand: write it without brackets.', factorised: 'Your answer has the right value, but the question asks you to factorise: write it as a number or letter times a bracket.', simplified: 'Your answer has the right value, but it is not simplified: collect the like terms into as few terms as possible.' })[exprForms(q).find(f => !formOk({ ...q, form: f }, compact))] || 'Your answer has the right value but is not in the form asked for. Read the question again.');
         else if (!same) out.fb.push(q.hint || 'Not quite. Check each step: signs, brackets and like terms.');
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
-        const lines = (Array.isArray(r.w) ? r.w : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()), v = parseNum(String(r.v == null ? '' : r.v).replace(/[°%]|\s*[a-z]+\s*$/gi, ''));
+        const cur = x => String(x == null ? '' : x).replace(/(^|=)(\s*)[-−–]\s?[$£€¥₹]\s?(?=\d)/g, q.qn == null ? '$1$2-' : '$&').replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
+        const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
+        // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)
+        const tidy = x => { x = String(x).replace(/[−–](?=\s?[$£€¥₹]?\s?[\d.])/g, '-').replace(/\s*[.!]+\s*$/, ''); const nums = x.match(/-?\d+(?:[.,]\d+)*/g) || [];
+          return nums.length === 1 && !/=/.test(x) && !/\b(not|no|never|isn'?t|aren'?t)\b/i.test(x) ? x.replace(/^[^\d=]*?(?=[$£€¥₹]?\s?-?\d)/, m => /\b(about|approx\w*|around|roughly)\s*$/i.test(m) ? m : '') : x; };
+        // words after the number, however many: "27 small cubes have no coconut", "64 percent of the children" (MARKER-STEPS-TAIL-01); not when they change its value ("2 and a half", "7 twelfths")
+        const tail = x => { const p = String(x).split('='), m = p[p.length - 1].match(/^\s*([$£€¥₹]?\s?-?(?:\d+\s+(?=\d+\s*\/))?\d+(?:[.,]\d+)*(?:\s*\/\s*\d+)?\s*[°%]?)\s*([a-z][^\d=]*)$/i);
+          return m && !/^(and|or|to|half|halves|quarters?|thirds?|fifths?|sixths?|sevenths?|eighths?|ninths?|tenths?|elevenths?|twel(f|v)ths?|hundredths?|thousandths?|hundred|thousand|million|billion|dozen)\b|\b(not|never|wrong|isn'?t|aren'?t)\b/i.test(m[2]) ? [...p.slice(0, -1), m[1]].join('=') : x; };
+        r = { ...r, v: r.v == null ? r.v : tail(cur(sent(tidy(q.qn == null ? cur(r.v) : r.v))).replace(/^\s*(?!about\b|approx\w*\b|around\b|roughly\b)[a-z]+(\s+[a-z]+)?\s+(?=-?\d)/i, '')) };   // "week 25", "wall 27": a label before the number
+        const pi = x => x.replace(/(\d)\s*π/g, '$1*π').replace(/π/g, '(3.14159265)');   // "2 × π × 1.55", "2π"
+        const lines = (Array.isArray(r.w) ? r.w : []).map(cur).map(pi).filter(x => x.trim()), v = wordNum(String(r.v == null ? '' : r.v).split('=').pop()) >= 0 ? parseNum(String(r.v).split('=').pop(), q.qn != null) : parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%]|(\s*[a-z]+){1,3}(\^?[23²³])?(\s*(\/|per)\s*[a-z]+(\^?[23²³])?)?\s*$/gi, ''), q.qn != null);
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
-        const vals = []; lines.forEach(l => l.split('=').forEach(side => { const f = exprFn(side.replace(/[°%]/g, '')); if (f) { const x = f({}); if (isFinite(x)) vals.push(x); } }));
-        const has = x => vals.some(y => near(y, x, q.tol));
+        // the answer box may hold the last line of working ("216 - 175 = 41"): its value is after the last =
+        // working lines: a label ("P:"), x for times ("4 x 12"), mixed numbers ("6 8/20"), inequalities ("12n ≤ 126") and lists ("36, 72, 108")
+        const vals = []; lines.forEach(l => l.replace(/(^|[^\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, p, a, b) => p + a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(^|[^\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); const x = f ? f({}) : NaN; if (isFinite(x)) vals.push(x); else if (!/[=<>≤≥]/.test(side)) (side.match(/-?\d+(?:\.\d+)?/g) || []).forEach(n => vals.push(Number(n))); }));   // "41 tonnes removed": a worded line still shows its value
+        const has = x => vals.some(y => near(y, x, q.mtol != null ? q.mtol : q.tol));   // mtol: method values may need a tighter tolerance than the answer (MARKER-007)
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
-        const fin = v != null && near(v, q.answer, q.tol), whyOk = !q.why || r.why === q.why.ok;
+        const pct = v != null && Math.abs(q.answer) < 1 && /%\s*$/.test(String(r.v));   // "11.8%" for an answer of 0.118
+        const fin = v != null && (near(v, q.answer, q.tol) || (pct && near(v / 100, q.answer, q.tol))), whyOk = !q.why || r.why === q.why.ok;
         out.work = { method: bm, frac: best, lines: lines.length };
-        if (fin) { out.ok = whyOk; out.frac = whyOk ? 1 : 0.75; if (!whyOk) out.fb.push('Your answer is right. Check the reason you chose.'); break; }
-        out.frac = Math.round(best * 50) / 100;   // a wrong answer still earns method marks for the right steps
+        if (fin) { out.ok = whyOk; out.frac = whyOk ? 1 : 0.75; if (!whyOk) out.fb.push('Your answer is right. Check the reason you chose.');
+          else if (!lines.length) out.fb.push('Right answer. Next time write your steps too: in a test, right steps still earn marks when the final answer slips.'); break; }
+        out.frac = q.pts > 1 ? best * (q.pts - 1) / q.pts : Math.round(best * 50) / 100;   // a wrong answer keeps the method marks: all but the answer mark for a full method (M2 A0 of 3), less for part of it; practice items (no marks) keep half
+        // follow-through: q.ft is the last step as an expression in a ("a * 4"); a wrong earlier value carried through correctly keeps all but one mark
+        const ftf = q.ft && v != null && exprFn(q.ft); if (ftf && vals.some(a => !near(a, v, 1e-9) && near(ftf({ a }), v, q.tol))) { out.ft = true; out.frac = Math.max(out.frac, q.pts > 1 ? (q.pts - 1) / q.pts : 0.5); }
         const t = v != null && (q.traps || []).find(t => near(v, t.v, 1e-6)); if (t) { out.fb.push(t.fb); out.trap = t; }
+        else if (out.ft) out.fb.push('Your last step is right for the value you found, but that value is wrong (follow-through mark). Check your first steps.');
         else out.fb.push(best > 0 ? 'Part of your working is right. Check each line and your final answer.' : (q.hint || 'Not quite. Which fact or rule do you need first?'));
         break;
       }
       case 'cloze': {
-        const a = Array.isArray(r) ? r : []; if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
-        const hits = q.blanks.map((b, i) => typedOk(a[i], b, q.strict)); const good = hits.filter(Boolean).length;
+        const a = gapsTyped(q, r); if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
+        const hits = clozeHits(q, a); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
-        if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Re-read the whole sentence: which science word makes it true?'); } break;
+        if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
       }
       case 'sim': {
         const t = r.trials || []; const objs = new Set(t.map(x => x.obj));
@@ -222,10 +460,39 @@
     }
     return out;
   }
+  /* '@neat', a point of a writing task in a Progress Check paper: sentences start with a capital letter and end with . ! or ?, "I", days and months have a capital letter and
+     short forms have their apostrophe. One slip is let through; a short line (greeting, name, title) and a goodbye at the end need no full stop, words after "…!" do not need a capital. */
+  const BYE = /^(?:from|love|yours|best|kind|warm|bye|goodbye|see you|your|regards|thanks|thank you|cheers|hugs|take care)\b/i;
+  function neat(txt) {
+    let n = 0, bad = 0; const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english)s?\b|\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g, () => { bad++; return 'X'; });   // X: a small "i" at the start is one slip, not two
+    t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(l => { const S = l.replace(/([.!?]+["')]*)\s+/g, '$1\u0001').split('\u0001').filter(Boolean);
+      S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++;
+        if (!/[.!?]["')]*$/.test(x) && !(x.split(/\s+/).length < 7 && (S.length === 1 || i === S.length - 1 && BYE.test(x)))) bad++; }); });   // "Thanks, Leo" at the end needs no full stop either
+    return n > 1 && bad < 2;
+  }
+  /* '@clean': the common grammar mistakes of learners that a pattern can see ("we was", "he go", "didn't went", "more better", "a old man"); one is let through */
+  const JOIN = "but|because|so|then|that|when|if|where", CL = `(?:^|[.!?,;:\\n]\\s*|\\b(?:and|${JOIN})\\s+)`, CL1 = `(?:^|[.!?,;:\\n]\\s*|\\b(?:${JOIN})\\s+)`;   // CL1 without "and": "my mum and my dad like …" is right
+  const PAST = 'went|saw|came|took|got|found|gave|ate|made|knew|bought|was|were|had|did|ran|told|said|fell|broke|wrote|drank|swam|slept|felt|left|thought|began', NUM = 'two|three|four|five|six|seven|eight|nine|ten';
+  const ONE = 'mum|dad|mother|father|brother|sister|friend|man|woman|boy|girl|dog|cat|teacher|grandma|grandpa|grandmother|grandfather|aunt|uncle|cousin|coach|driver|guide|neighbour', MANY = 'teachers|friends|parents|children|people|boys|girls|animals|dogs|cats|students|pupils|kids|men|women|books|games|shoes|trees|flowers|houses|cars|birds|brothers|sisters';
+  const BASE = 'have|go|like|love|want|need|live|play|say|think|make|take|come|get|eat|see|know|look|work|help|walk|run|ask|use|buy|give|find|feel|start|open|teach|speak|talk|call|sleep|write|sit|stand|drink|cook|clean|sing|dance|learn|study|carry|bring|leave|keep|show|tell|stay|wear|drive|win|lose|finish|enjoy|hate|become|believe|laugh|smile|cry|swim|jump|fly|visit|travel|watch|wait|try|hope|remember|forget|arrive|begin|break|fall|mean|seem|happen|change|listen|follow|spend|send|pay|meet|hold|catch|throw|draw|paint|push|pull|grow';
+  const SLIP = [`\\b(?:we|you|they) was\\b`, `${CL}(?:he|she|it|everybody|everyone|nobody|no one) (?:${BASE})\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:${BASE})\\b`, `(?:\\w+ ){3}(?!(?:${ONE}|${MANY}|i|me)\\b)\\w+ and (?:my|the|his|her|our) (?:${ONE}) (?:${BASE})\\b`, `${CL}(?:(?:the|my|our|their|his|her|many|some|most|all|other|these|those|${NUM}) (?:\\w+ )?)?(?:${MANY}) (?:is|was|has)\\b`,
+    `(?:^|[.!?,;:\\n]\\s*|\\b(?!of\\b)\\w+ )(?:i|we|you|they) has\\b`, `${CL1}(?:he|she|it) are\\b`, `${CL}(?:(?:the|my|our|their|his|her|many|some|most|all|other|these|those|${NUM}) (?:\\w+ )?)?(?:${MANY}) (?:goes|likes|loves|wants|needs|lives|plays|says|thinks|makes|takes|comes|gets|eats|sees|knows|looks|works|helps|walks|runs)\\b`,
+    `\\b(?:every|each) (?!day|time|week|year|month|morning|evening|night|summer|weekend|other|one\\b)\\w+ (?:${BASE})\\b`, `(?:^|[.!?,;:\\n]\\s*|\\b(?!(?:year|class|grade|stage|unit|room|number|team)\\b)\\w+ )(?:${NUM}|many|several|twenty|thirty|forty|fifty|a hundred|\\d\\d?) (?:student|teacher|friend|book|animal|boy|girl|car|dog|cat|tree|flower|house|game|photo|thing|place|pupil|question|idea|bird|apple|(?:day|week|month|year|hour|minute) ago)\\b(?!-)`, `${CL}(?:i|we|you|they) (?:goes|likes|wants|does|is|says|thinks|needs|loves|plays|lives|makes|takes|comes|gets|eats|sees|knows|looks|works|helps|walks|runs|uses|buys|feels|finds)\\b`, `${CL}(?:i|we|they|he|she) (?:seen|gone|done|eaten|taken|given|written|drunk|broken|forgotten)\\b`, `\\b(?:he|she|it) (?:don'?t|do not|haven'?t|have not)\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:don'?t|do not|haven'?t|have not)\\b`,
+    `${CL}(?:the|my|our|their|his|her|these|those|many|some|all|${NUM}) (?:\\w+ )?(?!(?:${MANY}|\\w*(?:ss|us|is|as|ics|news|lens|maths|series|species|always|sometimes|perhaps|besides|states|netherlands))\\b)\\w{3,}s (?:is|was|has)\\b`, `\\bdoes(?:n'?t| not) (?:has|goes|likes|loves|wants|needs|knows|plays|says|makes|takes|comes|gets|eats|sees|looks|works|lives)\\b`, `\\bthere (?:is|was) (?:many|several|${NUM})\\b`, `\\bthere (?:is|was) (?:also |only )?(?:some|a lot of|lots of) (?:\\w+ )?(?!\\w*(?:ss|us|is|ics|news|maths)\\b)\\w{3,}s\\b`,
+    `\\b(?:i|it|he|she|we|they) very (?!\\w+ly\\b|much\\b|often\\b|soon\\b)\\w+`, `${CL}(?:i|we|he|she|they) (?:happy|sad|hungry|afraid|angry|nervous|proud|tired)\\b`, `\\b(?:lets?|makes?|made) (?:me|us|him|her) to\\b`,
+    `\\b(?:yesterday|last (?:night|week|month|year|summer|winter|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)),? (?:i|we|he|she|they|it|my \\w+|our \\w+) (?:go|am|is|are|play|eat|see|buy|make|take|come|get|visit|watch|meet|find|give|help|swim|cook)\\b`,
+    `\\bdid(?:n'?t| not) (?:${PAST}|(?!succeed|proceed|exceed)\\w{3,}ed)\\b`, `\\b(?:can|could|must|should)(?:n'?t| not)? to\\b`,
+    `\\b(?:to|can|could|must|should|will|would|might|can'?t|couldn'?t|won'?t) (?:${PAST})\\b`, `\\b(?:am|is|are|was|were) (?:go|play|eat|watch|make|have|see|take|come|buy|give|find|swim)\\b`, `\\bmany (?:money|water|food|information|homework|furniture|advice|bread|rice|milk|fun)\\b`,
+    `\\bmuch (?:people|children|friends|things|books|games|animals|toys|places|photos)\\b`, `\\b(?:peoples|childs|childrens|mans|womans|foots|tooths|mouses|sheeps|informations|homeworks|furnitures|advices|luggages)\\b`,
+    `\\bmore (?:better|worse|bigger|smaller|easier|faster|taller|nicer|happier|cheaper|older|younger|longer|colder|hotter)\\b`, `\\bmost (?:best|worst|biggest|smallest|easiest|fastest|tallest|nicest|happiest|cheapest|oldest|youngest|longest|coldest|hottest|funniest)\\b`,
+    `\\b(?:goed|buyed|taked|eated|runned|finded|bringed|catched|teached|thinked|comed|maked|writed|drinked|swimmed|falled|feeled|gived|getted|sayed|sended|builded|spended|leaved|keeped|hurted|putted|cutted|breaked|losed|telled)\\b`,
+    `\\ba (?:apple|orange|egg|umbrella|elephant|hour|old|ice|animal|island|idea|interesting|exciting|amazing|unusual|open|easy|email|uncle|aunt|eleven|eight|elephant|insect|octopus|airport|engineer|artist|actor)\\b`, `\\ban (?:[bcdgjkpqtvwz][a-z]{2,})\\b`,
+    `\\b(?:gave|give|gives|sent|told|showed) to (?:me|us|him|her|them) (?:a|an|the|some|my|his|her)\\b`, `\\b(?:said|say|says|explain|explained) (?:me|us|him|them)\\b`, `\\bi am agree\\b`, `\\b(?:go|went|come|came|goes) to home\\b`, `\\blisten(?:ed|ing)? (?:music|the radio|songs?)\\b`].map(x => new RegExp(x, /^\\ban /.test(x) ? 'g' : 'gi'));   // "an" in small letters only: An is a name
+  const slips = t => { const x = String(t || '').replace(/[‘’]/g, "'"); return SLIP.reduce((n, re) => n + (x.match(re) || []).length, 0); };
   /* words and sentences in a typed paragraph (a sentence = 3+ words ending in . ! ? or the end of the text) */
   function paraStats(txt) {
     const t = String(txt || '').trim(); const words = t ? t.split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length : 0;
-    const sentences = t ? t.split(/[.!?]+(?:\s+|$)/).filter(x => x.trim().split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length >= 3).length : 0;
+    const sentences = t ? t.split(/[.!?]+["'”’»)]*(?:\s+|$)/).filter(x => x.trim().split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length >= 2).length : 0;   // also a sentence that ends inside speech marks (She said: “Come in!”) and a two-word one (Be kind.)
     return { words, sentences };
   }
   const isTick = q => q.mode ? q.mode === 'tick' : q.rows.every(r => r.a && r.a.length === q.cols.length && r.a.every(a => a === '✓' || a === '✗'));
@@ -234,26 +501,35 @@
     if (typeof v !== 'number' || !isFinite(v)) return String(v);
     const neg = v < 0 ? '−' : '', a = Math.abs(v);
     if (Number.isInteger(a)) return neg + a;
+    if (a < 1e-6) { const [c, e] = a.toExponential().split('e'); return neg + +(+c).toPrecision(6) + ' × 10^' + e; }   // 1.2 × 10^-7, not 1.2e-7
     const dec = (String(a).split('.')[1] || '').length;
-    if (dec <= 4) return neg + String(a);
+    if (dec <= 4 || (dec <= 8 && a < 0.1) || dec === 5) return neg + String(a);   // 0.000008 used to be shown as 0
     for (let d = 2; d <= 1000; d++) { const n = Math.round(a * d); if (Math.abs(n / d - a) < 1e-9) return neg + n + '/' + d; }
     return neg + String(+a.toFixed(4));
+  }
+  // the answer in the form the question asks for: 0.75 for "as a fraction in its simplest form" is 3/4 (what was shown scored half when typed, SHOWN-FORM-01)
+  function numText(q) {
+    const f = q.qn == null && q.type === 'num' ? numForm(q) : '', v = q.answer;
+    if ((f === 'fraction' || f === 'simplest') && typeof v === 'number' && !Number.isInteger(v)) { const a = Math.abs(v);
+      for (let d = 2; d <= 1000; d++) { const n = Math.round(a * d); if (Math.abs(n / d - a) <= Math.min(q.tol || 1e-9, 1e-5)) { const w = Math.floor(n / d); return (v < 0 ? '−' : '') + (w && /mixed/i.test(q.prompt) ? w + ' ' + (n - w * d) : n) + '/' + d; } } }
+    const p = q.qn == null && typeof v === 'number' ? accuracy(q).dp : null; return p > 4 ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(p) : numShow(v);
   }
   function answerText(q) {
     switch (q.type) {
       case 'mcq': return q.options.find(o => o.ok).t;
       case 'multi': return q.options.filter(o => o.ok).map(o => o.t).join(' • ');
-      case 'num': case 'scale': return numShow(q.answer) + (q.bare || q.unit === '×' ? '' : ' ' + q.unit);
+      case 'num': case 'scale': return numText(q) + (q.bare || q.unit === '×' ? '' : ' ' + q.unit);
       case 'label': return Object.values(q.spots).map((v, i) => `${i + 1} = ${v}`).join('; ');
       case 'order': return q.items.join(' → ');
       case 'match': return q.pairs.map(p => `${p.l} → ${p.r}`).join('; ');
       case 'explain': case 'para': return q.model;
       case 'grid': return q.rows.map(r => `${r.l}: ${r.a.join(' / ')}`).join('; ');
-      case 'table': return q.rows.map(r => r.map(c => c && typeof c === 'object' ? `[${numShow(c.ans)}]` : c).join(' | ')).join(' ; ');
+      case 'table': if (q.model && q.rows.some(r => r.some(c => c && typeof c === 'object' && String(c.ans)[0] === '/'))) return q.model;   // a pattern is not for people to read
+        return q.rows.map(r => r.map(c => c && typeof c === 'object' ? `[${numShow(c.ans)}]` : c).join(' | ')).join(' ; ');
       case 'graph': return 'Points: ' + (q.plot || q.pts).map(p => `(${p[0]}, ${p[1]})`).join(' ') + (q.follow ? ' — ' + q.follow.options.find(o => o.ok).t : '');
       case 'short': return plainOf(q.accept);
       case 'say': return q.word;
-      case 'expr': return (q.lhs ? q.lhs + ' = ' : '') + (q.show || q.expr);
+      case 'expr': { const sh = q.show || q.expr; return sh.includes('=') || !q.lhs || /[\\|(]/.test(q.lhs) ? sh : q.lhs + ' = ' + sh; }   // a pattern lhs (f⁻¹(x) or y) is never shown
       case 'steps': return (q.model || []).concat(q.model && q.model.length ? [] : [String(q.answer)]).join('  →  ') + (q.model && q.model.length ? '' : (q.unit || ''));
       case 'cloze': { let i = 0; return String(q.text).replace(/\{\d+\}/g, () => '[' + plainOf(q.blanks[i++]) + ']'); }
       case 'sim': return '×4 ≈ 12 cells, ×10 ≈ 5 cells, ×40 ≈ 1 cell across the line → higher magnification: cells look bigger, fewer fit across the field of view.';
@@ -269,9 +545,9 @@
       const r = answers[q.id];
       if (q.voided) { per[q.id] = { pts: q.pts, max: q.pts, voided: true }; auto += q.pts; continue; }   // withdrawn by an admin: full marks for everyone
       if (q.teacher && (r == null || (typeof r === 'string' && !r.trim()) || (r && typeof r === 'object' && 'text' in r && !String(r.text || '').trim()))) { per[q.id] = { pts: 0, max: q.pts }; continue; }   // nothing written: 0 marks, no marker needed
-      if (q.teacher) { pending.push(q.id); const g = r != null ? grade(q, r) : null; per[q.id] = { pts: null, max: q.pts, teacher: true, suggest: g ? Math.round(q.pts * g.frac * 2) / 2 : 0 }; continue; }
-      const g = grade(q, r == null ? null : r);
-      let frac = g.frac; if ((q.type === 'num' || q.type === 'scale') && !g.ok) frac = g.unitErr ? 0.5 : 0;
+      if (q.teacher) { pending.push(q.id); const g = r != null ? grade(q, r, true) : null; per[q.id] = { pts: null, max: q.pts, teacher: true, suggest: g ? Math.round(q.pts * g.frac * 2) / 2 : 0 }; continue; }
+      const g = grade(q, r == null ? null : r, true);
+      let frac = g.frac; if ((q.type === 'num' || q.type === 'scale') && !g.ok) frac = g.unitErr || ((g.accErr || g.formErr) && q.pts > 1) ? 0.5 : 0;   // a right value in the wrong form or accuracy: the method mark of a 2+ mark question
       if (q.type === 'mcq') frac = g.ok ? 1 : 0;
       const pts = Math.round(q.pts * frac * 100) / 100; per[q.id] = { pts, max: q.pts }; auto += pts;
     }
@@ -320,5 +596,7 @@
     if (pack.papers) out.papers = Object.fromEntries(Object.entries(pack.papers).map(([k, v]) => [k, Array.isArray(v) ? list(v, true) : v]));
     return out;
   }
-  return { applyOverrides, paraStats, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, TYPE_VI, DIFF, SCOPE_COUNT };
+  // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
+  const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
+  return { tickEvery, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });

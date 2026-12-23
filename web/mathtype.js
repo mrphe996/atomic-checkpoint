@@ -63,7 +63,7 @@
         const x = peek(); if (!x) return pre + last;
         if (x.k === '*' || x.k === '·' || x.k === '×') { p++; pre += last + ' \\times '; last = unary(); continue; }
         if (x.k === '÷') { p++; pre += last + ' \\div '; last = unary(); continue; }
-        if (x.k === '/') { p++; last = `\\frac{${bare(last)}}{${bare(unary())}}`; continue; }
+        if (x.k === '/') { p++; const neg = last[0] === '-' ? '-' : ''; last = `${neg}\\frac{${bare(neg ? last.slice(1) : last)}}{${bare(unary())}}`; continue; }   // −3/4 is −¾, the sign outside the fraction
         if (x.k === 'n' || x.k === 'v' || x.k === '(' || x.k === '√' || x.k === '∛' || x.k === 'π') {
           const prev = t[p - 1];
           // two numbers side by side: a mixed number 2 1/2, otherwise not maths
@@ -92,6 +92,7 @@
 
   /* ---------- 2. maths inside text ---------- */
   const SKIP = 'input,textarea,select,svg,script,style,.katex,.mt,.notex,.mathprev,.mxin,.mkpad,.mqf,.chip,.tag,code';
+  const FORCE = '[data-maths]';   // a Maths paper shown on any course (Progress Check) is typeset too
   const OK = '.qp,.qctx,.qbody,.opt,.fb,.reason,.hint,.rubric,.match,.order,.grid,.tablewrap,.lblock,.lcheck,.lans,.solx,.mrow,.qdata,table';
   const TOK = /(\d{1,3}(?: \d{3})+(?!\d)|\d+(?:\.\d+)?\u0307?\d*\u0307?)|([A-Za-z]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([ \u00a0]+)|([+−\-×÷=<>≤≥≠±()√∛π°\/^])|([\s\S])/g;
   const OPS = '+−-×÷=<>≤≥≠±';
@@ -117,7 +118,14 @@
       else if (cur) { out.push(cur); cur = null; }
     });
     if (cur) out.push(cur);
-    return out.map(r => {
+    // a bracket the sentence opens or closes ("4/12 (1, 3…", "2.25 (6 × 3/8, multiplying…") splits the run: maths on each side of it
+    // an English word ("(or 1 440 000 cm³)", "(no ÷ 2") splits it too; units, letters after a number (3ab) and labels (AB²) stay
+    const word = (x, k, t) => x.k === 'w' && x.s.length > 1 && /[a-z]/.test(x.s) && !UNITS.has(x.s) && !(t[k - 1] && t[k - 1].k === 'n');
+    return out.flatMap(r => { const segs = [[]]; r.toks.forEach((x, k) => word(x, k, r.toks) ? segs.push([]) : segs[segs.length - 1].push(x));
+      return segs.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).flatMap(r => { const open = [], lone = new Set();
+      r.toks.forEach((x, k) => { if (x.s === '(') open.push(k); else if (x.s === ')') { if (open.length) { const o = open.pop(); const n = r.toks.slice(o + 1).find(y => y.k !== 'sp'); if (n && n.s === '=') lone.add(o).add(k); } else lone.add(k); } }); open.forEach(k => lone.add(k));   // "√20.25 (= 4.5)": an aside in brackets is its own run
+      const parts = [[]]; r.toks.forEach((x, k) => lone.has(k) ? parts.push([]) : parts[parts.length - 1].push(x));
+      return parts.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).map(r => {
       // a run cut off by bold text or punctuation: leave hanging signs (3 × n = **3n**) as text
       while (r.toks.length && (r.toks[r.toks.length - 1].k === 'sp' || /^[=+−\-×÷<>≤≥≠±(√∛\/^]$/.test(r.toks[r.toks.length - 1].s))) r.toks.pop();
       while (r.toks.length && (r.toks[0].k === 'sp' || /^[=+×÷<>≤≥≠)\/^]$/.test(r.toks[0].s))) { r.a += r.toks[0].s.length; r.toks.shift(); }
@@ -128,13 +136,14 @@
     return s.replace(/(\d)(\s+)(mm|cm|km|kg|ml|mg|ha|m|g|l)(?![A-Za-z])/g, '$1$2⟦$3⟧');
   }
   function runTex(s) {
+    const whole = parse(s); if (whole != null) return whole;   // parse knows units itself ("= 1 440 000 cm³ = 1.44 m³")
     const u = unitsIn(s);
     if (u.includes('⟦')) { const parts = u.split(/⟦(\w+)⟧/); let outT = ''; for (let i = 0; i < parts.length; i++) { if (i % 2) outT += `\\,\\mathrm{${parts[i]}}`; else if (parts[i].trim()) { const sup = parts[i].match(/^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)(.*)$/s); if (sup && i) { outT += '^{' + sup[1].split('').map(x => SUPN[SUP.indexOf(x)]).join('') + '}'; if (sup[2].trim()) { const r = parse(sup[2]); if (r == null) return null; outT += ' ' + r; } } else { const r = parse(parts[i]); if (r == null) return null; outT += r; } } } return outT; }
     return parse(s);
   }
   function typesetText(node) {
     const t = node.nodeValue; if (!t || !CUE.test(t)) return;
-    const p = node.parentElement; if (!p || p.closest(SKIP) || !p.closest(OK)) return;
+    const p = node.parentElement; if (!p || p.closest(SKIP) || !(p.closest(FORCE) || (Core.IS_MATHS && p.closest(OK)))) return;
     const rs = runs(t); if (!rs.length) return;
     const frag = document.createDocumentFragment(); let last = 0, any = false;
     rs.forEach(r => {
@@ -150,7 +159,7 @@
     node.replaceWith(frag);
   }
   function typeset(root) {
-    if (!root || !(window.Core && Core.IS_MATHS) || !K()) return;
+    if (!root || !window.Core || !K()) return;
     if (root.nodeType === 3) { typesetText(root); return; }
     if (root.nodeType !== 1 || (root.closest && root.closest(SKIP))) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const list = []; let n;
@@ -421,7 +430,7 @@
     return { el: box, input: hidden, focus, set: v => { root = fromPlain(v); cur = { r: root, i: root.length }; index(); draw(); } };
   }
 
-  const obs = new MutationObserver(ms => { if (!(window.Core && Core.IS_MATHS)) return; ms.forEach(m => m.addedNodes.forEach(typeset)); });
+  const obs = new MutationObserver(ms => { if (!(window.Core && (Core.IS_MATHS || document.querySelector(FORCE)))) return; ms.forEach(m => m.addedNodes.forEach(typeset)); });
   function start() { obs.observe(document.body, { childList: true, subtree: true }); typeset(document.body); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.AtomicMath = { typeset, tex, render, input, field, toPlain, fromPlain, runs };

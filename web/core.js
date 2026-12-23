@@ -211,6 +211,8 @@
   const reqLeft = (st, s) => s.req.filter(q => !((st.items[q.id] || {}).done));
   const reqDone = (st, s) => s.req.length - reqLeft(st, s).length;   // ESL Stages 1-2 have 9-15 Core questions a topic, not 8
   const secDone = (st, s) => videoDone(st, s) && reqLeft(st, s).length === 0;
+  // a Core question as learners see it: "Core question 3", or in the four-level courses "required question · Easy Q3" (its place in the Practice room)
+  const reqName = (s, q) => { const P = window.PracticeLevels; if (!P || !P.applies(STAGE)) return `Core question ${s.req.indexOf(q) + 1}`; const l = P.levelOf(q, 'req'); return `required question · ${P.NAME[l]} Q${P.byLevel(s)[l].indexOf(q) + 1}`; };
   const secIndex = sid => C.sections.findIndex(s => s.id === sid);
   function secLock(st, s) {
     if (!canOpen(s.id)) return S.guest ? { reason: `This preview opens one topic (${guestSec()}): its lesson and practice. Create an account and choose a plan to open topic ${s.id} and every other lesson.`, what: 'an account and a plan', route: 'signup', paywall: true, guest: true }
@@ -230,13 +232,13 @@
     if (!videoDone(st, s)) return { what: isRead(s) ? `Section ${s.id} lesson (${stopsLeft(st, s).length} check question(s) left${vstate(st, s.id).completed ? '' : ', not marked as finished'})` : `Section ${s.id} video (${stopsLeft(st, s).length} pause question(s) left${vstate(st, s.id).completed ? '' : ', not watched to the end'})`, route: 'v-' + s.id.replace('.', '-') };
     const q = reqLeft(st, s)[0]; if (!q) return null;
     const i = s.req.indexOf(q);
-    return { what: `the “${QE.TYPE_VI[q.type]}” task (Core question ${i + 1}) in section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' };
+    return { what: `the “${QE.TYPE_VI[q.type]}” task (${reqName(s, q)}) in section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' };
   }
   function missingForTest(st) {
     const out = []; if (unitOpen(UNIT())) return out;
     for (const s of secs()) {
       if (!videoDone(st, s)) out.push({ what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + s.id.replace('.', '-') });
-      reqLeft(st, s).forEach(q => { const i = s.req.indexOf(q); out.push({ what: `Section ${s.id} · Core question ${i + 1}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' }); });
+      reqLeft(st, s).forEach(q => { const i = s.req.indexOf(q); out.push({ what: `Section ${s.id} · ${reqName(s, q)}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' }); });
     }
     const xp = window.CamExp && CamExp.get(UNIT());   // the unit experiment comes last: every goal reached before the Unit Test
     if (xp && !(st.exp || {}).done) out.push({ what: `The unit experiment – ${xp.title}`, route: 'xp' });
@@ -347,7 +349,7 @@
     if (passed(st)) return { state: 'passed', last: la };
     if (!la) return { state: 'ready', form: 'A' };
     if (la.status === 'pending') return { state: 'pending', last: la };
-    if (remLeft(st, la).length) return { state: 'remediate', last: la, left: remLeft(st, la) };
+    if (!S.tester && remLeft(st, la).length) return { state: 'remediate', last: la, left: remLeft(st, la) };   // testers skip review, as the server does (submit-test.js)
     return { state: 'ready', form: nextForm(st), retake: true };
   }
   async function submitTest(st, form, answers, clientKey, meta, unitId) {
@@ -387,7 +389,8 @@
     C.sections.forEach(s => {
       const vs = vstate(st, s.id); s.stops.forEach(t => { const r = vs.stops[t.id]; if (r && r.done) x += r.ok && r.tries === 1 ? 10 : 5; });
       if (vs.completed) x += 20;
-      s.req.concat(s.prac, s.adv).forEach(q => { const r = st.items[q.id]; if (r && r.done) x += Math.round((r.score || 0) * 10) + 2 + (q.adv && r.ok ? 10 : 0); });
+      s.req.concat(s.prac, s.adv, (s.reserve || []).filter(q => q.pool !== 'more')).forEach(q => {   // a question moved to reserve keeps its XP
+      const r = st.items[q.id]; if (r && r.done) x += Math.round((r.score || 0) * 10) + 2 + (q.adv && r.ok ? 10 : 0); });
     });
     if (passed(st)) x += 100; x += (st.ws || []).length * 5;
     return x;
@@ -416,7 +419,7 @@
       const lock = secLock(st, s);
       if (lock) { if (lock.guest) return { label: `Sign up free to unlock topic ${s.id}`, route: 'signup' }; if (lock.paywall) return { label: 'Unlock the rest of Cambridge Stage 7', route: 'pricing' }; break; }
       if (!videoDone(st, s)) return { label: isRead(s) ? `Read the section ${s.id} lesson` : `Watch the section ${s.id} video`, route: 'v-' + s.id.replace('.', '-') };
-      const q = reqLeft(st, s)[0]; if (q) return { label: `Core practice for section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), tab: 'req', idx: s.req.indexOf(q) };
+      const q = reqLeft(st, s)[0]; if (q) return { label: `${window.PracticeLevels && PracticeLevels.applies(STAGE) ? 'Required questions' : 'Core practice'} for section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), tab: 'req', idx: s.req.indexOf(q) };
     }
     const ts = testState(st);
     if (ts.state === 'guest') return { label: 'Sign up free to take the Unit Test', route: 'signup' };
