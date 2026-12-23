@@ -1,0 +1,21 @@
+# id | hint, or - to keep the one it has | wrong value: feedback ;; ...   (Science 3-6 number questions with no message for a wrong value)
+p5u01s3h01 | Add the three times. How many times are there? | 10.2: That is the total. Share it by the number of drops. ;; 3.6: That is only one of the times. ;; 3.2: That is only one of the times.
+p5u02s1h01 | Read both numbers. How far apart are they? | 110: You added. "How much louder" means find the difference. ;; 70: That is the metal alone. Compare it with air. ;; 40: That is the air alone. Compare it with metal.
+p5u02s3n01 | - | 14: That is the drop with felt. Now take away the drop with card. ;; 9: That is the drop with card. Compare it with felt. ;; 23: You added the two drops. Find the difference.
+p5u03s3n01 | - | 23: That is what the fan tray lost. Take away what the still tray lost. ;; 9: That is what the still tray lost. ;; 32: You added the two losses. Find the difference.
+p5u03s3h02 | How many times does 50 ml go into 250 ml? | 200: That is what is left after one day. ;; 50: That is the water lost in one day. ;; 4: Check: after 4 days there is still 50 ml.
+p5u03s4n01 | - | 79: You added. The dish is already in the last reading. ;; 43: Take away the mass of the empty dish. ;; 36: That is the empty dish.
+p5u04s2h01 | How many lots of 100 g are there in 250 g? | 5: That is for 100 g only. ;; 10: That is for 200 g. Add the last 50 g. ;; 1250: Divide by 100 as well. The 5 g is for every 100 g.
+p5u05s1n01 | - | 25: You added. The string helps to hold the box up. ;; 18: The string takes some of the weight. ;; 7: That is the pull of the string.
+p5u06s3n01 | - | 15: That is how much the bare one cooled. Compare it with the wrapped one. ;; 6: That is how much the wrapped one cooled. ;; 21: You added the two drops. Find the difference.
+p6u01s1n01 | - | 33: Change both counts to one minute first. ;; 104: That is the rate after walking. Take away the rate at rest. ;; 76: That is the rate at rest. ;; 85: The second count is for 30 seconds. Double it.
+p6u01s1h01 | Read both numbers. How far apart are they? | 220: You added. "How many more" means find the difference. ;; 150: That is football alone. ;; 70: That is sitting alone.
+p6u01s3h01 | "12 or older" includes 12. Which bars do you need? | 25: Add the older girls too. ;; 15: Add every group from 12 upwards.
+p6u02s3n01 | - | 43: That is the mean at 30 °C. Take away the mean at 50 °C. ;; 27: That is the mean at 50 °C. ;; 48: That uses the totals. Find the means first. ;; 70: You added the means. Find the difference.
+p6u03s4n01 | - | 26: That is what stayed in X. ;; 61: That is what stayed in Y. Compare it with X. ;; 87: You added. Find the difference.
+p6u05s1n01 | - | 8: That is the weight of all four stones. How many stones share it? ;; 2.375: The bag is still in there. Take off its 1.5 N first. ;; 9.5: That is the bag and all the stones. ;; 1.5: That is the empty bag.
+p6u05s1h01 | Each kilogram is pulled with 5 N. How many kilograms are there? | 90: That is his mass in kilograms. Weight is a force. ;; 900: That uses Earth's gravity, 10 N on every kilogram. ;; 18: You divided. Every kilogram adds 5 N. ;; 95: You added. Every kilogram adds 5 N.
+p6u05s3n01 | - | 10: You added. The boat was already pushing water away before the load. ;; 7: That is the boat and the load together. ;; 3: That is the boat alone.
+p6u06s1n01 | - | 25: That is the angle with the mirror. The normal is at 90° to the mirror. ;; 130: That is the angle between the two rays. ;; 155: Take the angle away from 90°, not from 180°.
+p6u06s1h02 | Draw the path the ray would take without the mirror. How far is the new path from it? | 45: That is one angle only. The ray also leaves at an angle. ;; 135: Measure from the path straight on, not from the mirror. ;; 180: That would send the ray straight back.
+p6u06s3h01 | How many days are in one Earth year? How many times does that go into Jupiter's number? | 11: 11.9 is closer to the next whole number. ;; 4333: That is in days. Change it to years.

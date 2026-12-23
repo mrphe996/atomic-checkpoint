@@ -718,15 +718,21 @@ Technical:
 
 ## 11. What was still open from the outside review of Maths and Science (branch `learner-leftovers`, 23 Dec 2026)
 - Hints: `maths_primary_v2/hints/s{3,4,5,6}_more.txt`, 526 number and typed questions of Maths 3-6 that had nothing of their own; `tools/maths_hints.py` now takes typed answers too.
-- Waiting for the owner on branch `more-hints`: hints for 577 tap questions that only say "No." or "Not quite" (mostly Science 7-9), messages for wrong values in 20 Science 3-6 number questions, and four small wording fixes.
+- Agreed by the owner on 23 Dec at 18:56 and merged: hints for 577 tap questions that only said "No." or "Not quite" (mostly Science 7-9), messages for wrong values in 20 Science 3-6 number questions, and four small wording fixes (sources: `content/authoring/extra_hints/`, `tools/extra_hints.py`, `tools/wording_repairs.py`).
 - Pictures: `tools/maths_fig_repairs.py`. Four swimming questions had lost their timetable, four grids did not reach the answer.
 - Screen, Maths and Science: a wrong answer checked twice no longer uses up the second try; a small spelling slip shows the right spelling; no empty "Source:"; after a Unit Test a button to the mistakes and one to the lessons still open.
   All courses: a book page that does not load can be tried again, the hand-in window counts flagged questions.
 - Test: `tests/learner-leftovers.test.mjs`. Unit Tests, Check Progress papers, videos and ESL content are not changed; the marker is not changed, so `api` needs no new deploy.
 
-## 12. Unit Test A/B balance in 21 units (branch `ab-balance`, 23 Dec 2026): waits for the keys on staging, do not merge before
+## 12. ESL Stages 3-9 to the approved model (Claude, 23 Dec 2026)
+- All in staging; what was done and what is open: `progress/esl.md`. Files: `web/content/stage23-29*`, `web/media/practice/s23-s29`, `tools/esl_apply.mjs`, `content/authoring/esl_pics.json`. No Maths or Science lesson was changed.
+- Shared code: `shared/grade-core.js` leaves out the name of the person one speaks to in an ESL short answer (MARKER-NAME-01); a worksheet prints a long text once (`web/app.js` printQ, `web/docs.js`). Staging `api` v136 is pinned to 8d1273ee: same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin abb9bc25.
+- Corrected for the Science lane: the number of questions of 24 units in `web/content/stage3-6.json` (two more per lesson since d6d89451; `tests/primary-content.test.mjs` failed) and `web/content/stats.json` (`python3 tools/build_stats.py` after content changes).
+
+## 13. Unit Test A/B balance in 21 units (branch `ab-balance`, 23 Dec 2026): waits for the keys on staging, do not merge before
 - 29 swaps of questions worth the same marks between A and B; no new question, no changed answer, 30 marks and the same number of questions in every paper. Goals that differ by 6 marks or more between A and B: 30 before, 0 after.
 - List: `content/authoring/ab_swaps.json` (ids only). Page side: `python3 tools/ab_swap.py`, already applied on the branch. Server side: `tools/keys-merge/swap.ts`, not deployed; it moves the same questions inside the sealed pack.
 - Order, on the owner's machine: 1. `python3 tools/ab_swap.py --keys` into `swaps.js`; 2. deploy `keys-swap` on staging only (`condufamthngjudcdtgs`); 3. `?dry=1` has to say 29 merged, 21 swapped, 0 problems; 4. `?sha=<checksum>`;
   5. merge `ab-balance` into `staging`; 6. `/api/health`: every paper full; 7. replace `keys-swap` with a 410 stub. Rollback: put the backup of `units.enc` back and revert the merge. Never on the live project.
 - An attempt from before the swap shows the questions it was marked on (`web/app.js`, solutions of an attempt).
+- If staging has moved on and a lesson file clashes at the merge: take the staging file and run `python3 tools/ab_swap.py` again (it only moves the listed questions).
