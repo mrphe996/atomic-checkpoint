@@ -9,6 +9,9 @@ const byId = id => all.find(q => q.id === id), g = (q, r) => G.grade(typeof q ==
 
 test('a number with the wrong unit is not full marks (MARKER-BAREUNIT-01)', () => {
   assert.equal(num('m3u05s1r02', '5 cm'), 0.5); for (const a of ['5', '5 m', '5 metres']) assert.equal(num('m3u05s1r02', a), 1, a);   // 500 cm in m?
+  const bub = { type: 'num', unit: '×', units: ['×'], tol: 0 }, how = (prompt, answer, v) => num({ ...bub, prompt, answer }, v);   // "how many things" has no unit, also when the question gives a length
+  assert.equal(how('How many fewer bubbles per minute were there at 30 cm than at 10 cm?', 27, '27 cm'), 0.5); assert.equal(how('How many fewer bubbles per minute were there at 30 cm than at 10 cm?', 27, '27 bubbles'), 1);
+  assert.equal(how('How many degrees warmer is 30 °C than 5 °C?', 25, '25 °C'), 1); assert.equal(how('How many minutes is 2 hours?', 120, '120 minutes'), 1);
   assert.equal(num('m3u12s1r03', '5 g'), 0.5); assert.equal(num('m3u12s1r03', '5 kg'), 1);
   assert.equal(num('m3u01s1r01', '500 g'), 0.5);   // "g" used to be found inside "digit"
   const q = (prompt, answer) => ({ type: 'num', prompt, answer, unit: '×', tol: 0 });

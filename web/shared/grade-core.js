@@ -73,7 +73,9 @@
   function promptUnits(p) {
     const take = (re, bare) => { const o = new Set(); for (const m of p.matchAll(re)) { const u = m[1], k = physKey(u); if (k && !(bare && u.length === 1) && (u.length > 1 || !'anjwv'.includes(u))) o.add(k); } return o; };   // "a" is a word; one letter is a unit only after a number or "in"
     const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi'))]);
-    return { asked, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?<![a-z°])' + UTOK, 'gi'), true)]) };
+    const hm = [...p.matchAll(/\bhow many\s+([^?.]*)/gi)].pop();   // "How many fewer bubbles …?" counts things: no unit fits, also when the question gives a length
+    const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
+    return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?<![a-z°])' + UTOK, 'gi'), true)]) };
   }
   // decimal places / significant figures a typed number shows ("3.50" → 2 dp, 3 sf)
   const dpOf = s => { const m = String(s).match(/\.(\d+)/); return m ? m[1].length : 0; };
@@ -221,7 +223,7 @@
         let vInQ = v, unitOk = u === q.unit || uk === qk || (uk === '°' && qk === '°c');   // "8.8 degrees" for °C
         // a bare-number answer ("×"): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
         const pk = q.qn == null && q.unit === '×' && u && u !== '×' ? physKey(u) : null;
-        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)); }
+        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)); }
         else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
         // another unit of the same quantity is converted (µm/mm/cm always; others unless the question asks for its unit or a conversion)
         const conv = !unitOk && ((LEN[u] && LEN[q.unit]) || (fam && !/\bconvert|\bchange\b/i.test(q.prompt) && !new RegExp('\\bin\\s+' + esc(String(q.unit)) + '(?![a-z])', 'i').test(q.prompt)));
