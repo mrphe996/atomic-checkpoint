@@ -9,20 +9,22 @@ Counts: `python3 content/private/align/esl/count.py` (private folder). Of 21,713
 | 3 | 778 / 77 / 1,723 | 257 / 60 / 360 |
 | 4 | 774 / 132 / 1,743 | 255 / 39 / 360 |
 | 5 | 703 / 130 / 1,707 | 251 / 56 / 360 |
-| 6 | 206 / 273 / 2,339 | 153 / 63 / 522 |
-| 7 | 109 / 351 / 2,766 | 145 / 64 / 522 |
+| 6 | 1,612 / 209 / 1,970 | 168 / 225 / 522 |
+| 7 | 2,113 / 198 / 2,482 | 161 / 196 / 522 |
 | 8 | 170 / 372 / 2,697 | 165 / 132 / 522 |
 | 9 | 167 / 394 / 2,692 | 165 / 101 / 522 |
 
 ## Done
 - Faults in all 81 units: wrong True/False keys, answers that could be seen, questions copied from Practice or from the other paper, lost texts and recordings, headings that gave the answer, 4,600 questions under the wrong objective, off-topic writing that got full marks, honest writing that lost marks, wrong facts in texts.
-- Model unit Stage 6 Unit 1: all six lessons, reading, listening (own scripts and voices), speaking, writing, both papers. Waiting for the owner's approval.
+- Model unit Stage 6 Unit 1: all six lessons, reading, listening (own scripts and voices), speaking, writing, both papers. Approved by the owner on 23 Dec 2026.
+- Stage 6 Units 2–9 to the model (23 Dec): 1,425 new questions, 181 repaired, 369 weak Extra questions taken out (with Unit 1; they stay in the reserve), 30 new recordings and 192 Listen and say clips. Every new question was read blind (1,375 answers), 53 repaired after it.
+- Stage 7, all nine units, to the model (23 Dec): 2,033 new questions, 242 repaired, 284 weak Extra questions taken out, 27 new recordings and 288 Listen and say clips; 1,898 questions read blind, 55 repaired after it.
 - Every new question was read blind by a second reader and marked by the real marker.
 - Pictures of Stages 3–9 chosen again (6,775, ESL-PIC-01), worksheets of Stages 6–9 that can be done on paper (ESL-WS-01).
 
 ## Not done, next
-1. The owner looks at Stage 6 Unit 1. After his yes: the same depth for the other units of Stage 6, then 7, 9, 8, 5, 4, 3 (Practice of Stages 6–9 is mostly the old text with better marking).
-2. Listen to eleven Stage 7–9 test questions about book recordings (their words were never written down): e7u02tBq01, Bq05, e7u03tAq05, Bq05, e7u05tBq05, e8u04tAq06, Bq01, Bq06, e8u04s4r03, e8u05tBq05, e9u05tAq05.
+1. The same depth for Stages 9 and 8, then 5, 4, 3 (role sheets and lesson plans: content/private/align/esl/ROLE-UNIT*.md, ROLE-KIDS.md, PLAN*.md). Stage 9 is being written (Units 1–6 of 9).
+2. The eleven Stage 7–9 listening questions whose recordings had no words were checked with the audio scripts on 23 Dec: all keys are right.
 3. 32 lessons use an old video of another lesson (videos are never edited by us: the owner decides).
 4. Production still has the old ESL units: the owner decides when they go live.
 5. The printed ESL books and lesson PDFs still hold the old texts.

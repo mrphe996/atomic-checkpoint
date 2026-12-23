@@ -1,5 +1,6 @@
 // Unit Tests that anyone can download never carry an answer, at any depth (ESL Stage 9 Unit 1 once held eight answers inside a skill label: ESL-LEAK-01).
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { createRequire } from 'node:module';
+const Core = createRequire(import.meta.url)('../shared/grade-core.js');
 const DIR = new URL('../web/content/', import.meta.url), SAFE = new Set('audio bare caption cols ctx data diff e frame head id items label lefts lhs lines listen max min minWords mode n obj options part pic pics pic prompt pts rights rows blank l say scene sec sentences set show skill step t tap teacher text title type unit units vars x y'.split(' '));
 const unsafe = (x, at = '') => Array.isArray(x) ? x.flatMap(v => unsafe(v, at)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => [...(SAFE.has(k) ? [] : [at + k]), ...unsafe(v, at + k + '.')]) : [];
 test('no public Unit Test question holds a key, a reason or a model answer', () => {
@@ -44,4 +45,17 @@ test('ESL Stages 3-9: a drawing shows a thing that the question or its text name
       const d = q.fig.art[0][0].slice(1), text = ' ' + `${q.ctx || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g).join(' ') + ' ', key = `${st}.${+un}|${(q.ctx || '').split('\n')[0].slice(0, 75)}`;
       if (T.texts[key] !== d && !(by[d] || []).some(w => text.includes(` ${w} `))) bad.push(`${q.id} ${d}`); } }
   assert.ok(n > 5000, 'drawings found: ' + n); assert.deepEqual(bad, []);
+});
+
+test('Listen and say cards: after two wrong tries the learner sees words, never a pattern', () => {
+  const bad = []; let n = 0; for (const f of fs.readdirSync(DIR).filter(f => /^stage2\d-unit\d+\.json$/.test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const k of ['req', 'prac', 'adv', 'more']) for (const q of s[k] || []) for (const g of q.segs || []) { n++; if (!g.accept.some(a => a[0] !== '/')) bad.push(q.id); }
+  assert.ok(n > 40, 'cards found: ' + n); assert.deepEqual(bad, []);
+  assert.doesNotMatch(fs.readFileSync(new URL('../web/qengine.js', import.meta.url), 'utf8'), /The answer: ' \+ g\.accept\[0\]/);
+});
+
+// "Find the mistake: The poverty is …" was marked right with the mistake in it: the marker ignores an article at the start (ESL-ARTICLE-01)
+test('ESL: the wrong sentence of a "find the mistake" question is never accepted', () => {
+  const bad = []; let n = 0; for (const f of fs.readdirSync(DIR).filter(f => /^stage2[3-9]-unit\d+\.json$/.test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const k of ['req', 'prac', 'adv', 'more']) for (const q of s[k] || [])
+    if (q.type === 'short' && /mistake|correct/i.test(q.prompt)) for (const [, w] of q.prompt.matchAll(/“([^”]{12,})”/g)) { n++; if (Core.grade(q, w).ok) bad.push(q.id); }
+  assert.ok(n > 300, 'sentences found: ' + n); assert.deepEqual(bad, []);
 });
