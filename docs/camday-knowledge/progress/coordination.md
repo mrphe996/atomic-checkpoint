@@ -141,7 +141,7 @@ Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
 
 (Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
 
-#### Learner marking fixes, 23 Dec 2026 (branch `mv-claude-marker-fixes`, from staging f048b792; NOT merged)
+#### Learner marking fixes, 23 Dec 2026 (branch `marker-fixes`, from staging f048b792; NOT merged)
 
 The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes. Staging is not touched; the merge waits for his yes.
 **Claimed on the branch until merged:** `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal` in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`.
