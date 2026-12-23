@@ -8,6 +8,7 @@
      all: "obj", "skill", "diff" (M, H, VH) only when they change; "pic":"@drawing" or "fig":{"kind":"scene", ...} (CamDay drawings, names in content/private/pc2/print/art.txt); "ctx" (reading text) or "ctxOf" (id of the line that holds it); "listen":{"title","set","audio"}. Without them a test question, and a Practice question that does not stand alone (ALONE), keeps the text and the recording of the old one; "ctx":false / "listen":false drops them
    Stages 1-2 (Grammar round, one tap): {"id","part":"look","q","pic" or "fig" (emojis, scene),"o":["*It can fly.","It can flies."],"why"} or {"id","part":"speak","show":"I can jump.","pic":"@jump","why"}
    Patch (no "q"): {"id", "topic","topicMin","points":{"0":["text","regex"]},"need","model","hint","a+":[more accepted answers],"b+":{"1":[more answers for gap 1]},"key":"the option that is right (a wrong key)","listen","ctx","why","fb":{"option text":"why it is wrong"}, "alts","near"}
+   Spare: {"id","spare":true}: a weak Extra question leaves the lesson (reserve: a learner's history still finds it).
    The keyed units (private, with answers) are content/private/align/esl/keyed; web/content gets the public copy: a Unit Test question loses its answer (stripKeys).
    Refused: unknown id, a model that fails its own marker, a paragraph about something else that scores, a test question that repeats Practice or the other paper, US spelling, emoji, a key it does not know. */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
@@ -23,7 +24,7 @@ const HEAR = /\b(listen to track|listen again|the recording)\b/i;
 const norm = s => String(s || '').toLowerCase().replace(/^\* advanced\.\s*|^use of english:\s*/, '').replace(/[^a-z0-9_]+/g, ' ').trim();
 const key = q => [norm(q.prompt), q.id[1] < '3' ? JSON.stringify(q.fig || q.pic || (q.tap || {}).show || '') : '', norm(q.text), (q.options || []).map(o => norm(o.t)).sort().join('/'), norm(q.listen && q.listen.audio)].join('|');
 const full = g => g.ok || g.frac >= 1;
-const KEYS = new Set('id q type why hint mis a o skill diff obj topic topicMin points need model alts near min a+ b+ key fb text b ctx ctxOf ev listen pic fig segs part show'.split(' ')), odd = e => Object.keys(e).filter(k => !KEYS.has(k));   // a key nobody reads would be lost without a word
+const KEYS = new Set('id q type why hint mis a o skill diff obj topic topicMin points need model alts near min a+ b+ key fb text b ctx ctxOf ev listen pic fig segs part show spare'.split(' ')), odd = e => Object.keys(e).filter(k => !KEYS.has(k));   // a key nobody reads would be lost without a word
 
 function paraProblems(q, e) {
   const p = [], M = q.sentences || [1, 9], w = q.minWords || 0;
@@ -83,24 +84,26 @@ export function problems(q, e, test) {
   return p;
 }
 function main(args) {
-  const check = args.includes('--check'), U = {}, at = {}, bad = [], done = { new: 0, patch: 0 }, touched = new Set();
+  const check = args.includes('--check'), U = {}, at = {}, bad = [], done = { new: 0, patch: 0, spare: 0 }, touched = new Set(), spare = new Set();
   for (const f of fs.readdirSync(KEYED).filter(f => /^stage2[1-9]-unit\d+\.json$/.test(f))) { const u = U[f] = JSON.parse(fs.readFileSync(path.join(KEYED, f), 'utf8'));
     for (const s of u.sections) { for (const k of ['req', 'prac', 'adv', 'more', 'grq']) (s[k] || []).forEach((q, i) => { at[q.id] = [f, s[k], i, false]; }); const r = s.rd || {}; for (const k of ['close', 'lang']) (r[k] || []).forEach((q, i) => { at[q.id] = [f, r[k], i, false]; }); for (const k of ['first', 'write']) if (r[k]) at[r[k].id] = [f, r, k, false]; }
     for (const t of 'AB') u.tests[t].forEach((q, i) => { at[q.id] = [f, u.tests[t], i, true]; }); }
   const L = args.filter(a => !a.startsWith('--')).flatMap(a => fs.readFileSync(a, 'utf8').split('\n').map((x, n) => [a, n + 1, x]).filter(x => x[2].trim()).map(([a, n, x]) => { try { return JSON.parse(x); } catch (err) { bad.push(`${a}:${n}: not JSON (${err.message})`); return null; } })).filter(Boolean), ctx = Object.fromEntries(L.filter(e => e.ctx).map(e => [e.id, e.ctx]));
   for (const e of L) { const w = at[e.id]; if (!w) { bad.push(`${e.id}: unknown id`); continue; } const [f, box, i, test] = w, old = box[i];
+    if (e.spare) { if (U[f].sections.some(s => s.more === box)) { spare.add(e.id); touched.add(f); done.spare++; } else bad.push(`${e.id}: only an Extra question can be a spare`); continue; }
     try { if (odd(e).length) throw new Error('unknown key: ' + odd(e).join(', ')); if (e.ctxOf) { if (!ctx[e.ctxOf]) throw new Error('ctxOf: no text on ' + e.ctxOf); e.ctx = ctx[e.ctxOf]; }
       const kid = /^e[12]u/.test(e.id); if (kid && !(e.part && /g\d\d$/.test(e.id))) throw new Error('Stages 1-2: only the Grammar round, with "part"');
       const q = kid ? young(e, old) : e.q ? build(e, old, test) : patch(e, old), p = kid ? youngProblems(q, e) : problems(q, e, test); if (!U[f].objectives[q.obj]) p.push('unknown obj ' + q.obj);
       if (p.length) { bad.push(`${e.id}: ${p.join('; ')}`); continue; } box[i] = q; touched.add(f); at[e.id].changed = true; at[e.id].isNew = !!(e.q || e.part); done[e.q || e.part ? 'new' : 'patch']++; } catch (err) { bad.push(`${e.id}: ${err.message}`); } }
   for (const f of touched) { const u = U[f], P = new Map();   // the whole unit as it will be
-    for (const s of u.sections) { const seen = new Map(); for (const k of ['req', 'prac', 'adv', 'more', 'grq']) for (const q of s[k] || []) { if (['match', 'order', 'repeat'].includes(q.type)) continue; const x = key(q); if (seen.has(x) && (at[q.id].isNew || at[seen.get(x)].isNew)) bad.push(`${q.id}: the same question as ${seen.get(x)} in the lesson`); seen.set(x, q.id); P.set(x, q.id); } }
+    for (const s of u.sections) { const seen = new Map(); for (const k of ['req', 'prac', 'adv', 'more', 'grq']) for (const q of s[k] || []) { if (spare.has(q.id) || ['match', 'order', 'repeat'].includes(q.type)) continue; const x = key(q); if (seen.has(x) && (at[q.id].isNew || at[seen.get(x)].isNew)) bad.push(`${q.id}: the same question as ${seen.get(x)} in the lesson`); seen.set(x, q.id); P.set(x, q.id); } }
     const A = new Map(u.tests.A.map(q => [key(q), q.id])); for (const t of 'AB') for (const q of u.tests[t]) { const x = key(q); if (at[q.id].isNew && P.has(x)) bad.push(`${q.id}: repeats Practice ${P.get(x)}`); if (t === 'B' && A.has(x) && (at[q.id].isNew || at[A.get(x)].isNew)) bad.push(`${q.id}: the same as paper A ${A.get(x)}`); } }
-  for (const b of bad) console.log(b); console.log(`${bad.length} problems, ${done.new} new questions, ${done.patch} patched${check ? ' (check only)' : ''}`); if (bad.length || check) return bad.length ? 1 : 0;
+  for (const b of bad) console.log(b); console.log(`${bad.length} problems, ${done.new} new questions, ${done.patch} patched, ${done.spare} taken out of Extra${check ? ' (check only)' : ''}`); if (bad.length || check) return bad.length ? 1 : 0;
   for (const f of touched) { const raw = fs.readFileSync(path.join(WEB, f), 'utf8'), w = JSON.parse(raw), u = U[f], K = id => { const [, box, i] = at[id]; return box[i]; };
     const pub = (q, test) => { const a = at[q.id]; if (!a || !a.changed) return q; const n = K(q.id); if (test) { const s = stripKeys(n); if (!a.isNew && q.fig) s.fig = q.fig; return s; } return a.isNew ? n : { ...n, ...(q.fig ? { fig: q.fig } : {}), ...(q.pic ? { pic: q.pic } : {}) }; };
     for (const s of w.sections) { for (const k of ['req', 'prac', 'adv', 'more', 'grq']) if (s[k]) s[k] = s[k].map(q => pub(q, false)); const r = s.rd; if (r) { for (const k of ['close', 'lang']) if (r[k]) r[k] = r[k].map(q => pub(q, false)); for (const k of ['first', 'write']) if (r[k]) r[k] = pub(r[k], false); } }
     for (const t of 'AB') w.tests[t] = w.tests[t].map(q => pub(q, true));
+    for (const s of [...w.sections, ...u.sections]) if ((s.more || []).some(q => spare.has(q.id))) { s.reserve = [...(s.reserve || []), ...s.more.filter(q => spare.has(q.id)).map(q => ({ ...q, pool: 'more' }))]; s.more = s.more.filter(q => !spare.has(q.id)); }
     saveWeb(f, raw, w); fs.writeFileSync(path.join(KEYED, f), JSON.stringify(u)); }
   console.log(touched.size, 'units written'); return 0;
 }
