@@ -1,0 +1,176 @@
+# Science 9
+s9u01s1r05 | What does a leaf take in? What does it make for food, and what gas does it give out?
+s9u01s1r07 | How far must carbon dioxide travel to reach the cells?
+s9u01s1p01 | "Produce" means to make. What do plants make from light?
+s9u01s1p08 | "Bio" means life. It is the mass of living material.
+s9u01s1p13 | A wide leaf faces the Sun. What does it catch?
+s9u01s2r05 | Plants need nitrates to make the green substance in leaves.
+s9u01s2r06 | Water moves from where there is more of it to where there is less.
+s9u01s2r07 | Think of a drinking straw. Is there anything inside it?
+s9u01s2r08 | Each harvest takes something out of the soil. What?
+s9u01s2p14 | Can a root take in solid grains of salt?
+s9u01s2p15 | A tall plant has no bones. What holds it up?
+s9u01s2a03 | What makes a leaf green? What is it needed for?
+s9u02s1r05 | Sweat and urine are examples. It is not the same as getting rid of food you did not digest.
+s9u03s1r05 | Which part of the cell controls it?
+s9u03s1r06 | It is a part of a long molecule. What does it decide?
+s9u03s1r08 | They destroyed the protein, and the bacteria still changed. What was left?
+s9u03s1p03 | This pair decides whether a baby is male or female.
+s9u03s1p04 | It is a short word for something you inherit.
+s9u03s1a03 | If doctors know the gene, what can they do for a patient?
+s9u03s1a02 | DNA is far too small to see. What did scientists need first?
+s9u03s2r05 | Two cells meet. What happens to the two nuclei?
+s9u03s2r07 | Identical means the same DNA. How many fertilised eggs were there at the start?
+s9u03s2r08 | What is growing in the fetus during those weeks?
+s9u03s2p01 | Think of eye colour. Who does a child get it from?
+s9u03s2p02 | A sperm and an egg are both examples.
+s9u03s2p10 | Food and oxygen come from the mother through this organ.
+s9u03s2p14 | Their DNA is different. Could they come from the same egg?
+s9u03s2a04 | How many zygotes were there before they became two babies?
+s9u03s3r05 | Look at your classmates. You are all humans, but are you all the same?
+s9u03s3r06 | What do you inherit from your parents, written in every cell?
+s9u03s3r07 | For which one do you need a test?
+s9u03s3p05 | Can the way you live change the shape of your earlobes?
+s9u03s3p14 | Is a baby born knowing a language?
+s9u03s3a02 | Their DNA is the same. So where must any difference come from?
+s9u03s3a04 | How many parents are there in each case?
+s9u03s3a03 | Keep the DNA the same and change only the conditions.
+s9u03s4r06 | He visited some islands and looked at the beaks of small birds.
+s9u03s4r07 | How long does one generation of bacteria take?
+s9u03s4p01 | Food and space are limited. What happens to many of the young?
+s9u03s4p03 | Small changes add up over many generations. What can the end result be?
+s9u03s4p13 | If all the individuals were the same, could some survive better than others?
+s9u03s4p15 | A dark coat helps on dark rock. What if the rock turns pale?
+s9u03xq02c | Each use kills the weak bacteria and leaves the resistant ones. So how often should we use them?
+s9u03s4a04 | Can a mouse choose its colour? Which mice lived to have young?
+s9u03s5r05 | How many species are in one population? Where do they live?
+s9u03s5r06 | Think of the dodo. There is not one left.
+s9u03s5r07 | Think of taking too much from the sea.
+s9u03s5r08 | What does a coral reef give to small fish?
+s9u03s5p01 | Animals also need a safe place.
+s9u03s5p02 | It was a cattle disease in Africa. Which wild animal is a close relative of cattle?
+s9u03s5p10 | Do more animals die than usual?
+s9u03s5p14 | With more to eat, do more young survive or fewer?
+s9u03s5a04 | What is missing after a drought? What does that do to the animals?
+s9u03s5a03 | In a small group, how likely is it that some can resist the disease?
+s9u04s1r06 | Which two particles are in the nucleus?
+s9u04s1r07 | Compare the number of positive and negative charges.
+s9u04xq01c | Count the electrons in the outer shell. That gives the group.
+s9u04s1a03 | Alpha particles are positive. What does it mean when they bounce back?
+s9u04s2r06 | The rows are periods. What are the columns?
+s9u04s2r07 | Every Group 1 metal reacts with water in the same way: a hydroxide and a gas.
+s9u04s2r08 | Compare lithium and potassium in water. Which one is more violent?
+s9u04s2p04 | Lithium melts at 181 °C and sodium at 98 °C. What is the pattern?
+s9u04s2a02 | Each step down adds a shell. What does that do to the outer electron?
+s9u04s2a03 | The number of outer electrons gives the group. The number of shells gives the period.
+s9u05s1r05 | Each shell holds electrons with a certain amount of something.
+s9u05s1r06 | Which part of one atom meets another atom first?
+s9u05s1r07 | The structure of sodium is 2, 8, 1. Is its outer shell full?
+s9u05s1p12 | How many electrons can the first shell hold?
+s9u05s2r06 | Which kind of atoms share electrons instead of giving them away?
+s9u05s2r07 | The structure of carbon is 2, 4. How many more electrons does it need?
+s9u05s2r08 | Hydrogen has 1 electron and chlorine has 7 outer electrons. How many does each need for a full shell?
+s9u05s2p11 | A single bond shares one pair. What does "double" tell you?
+s9u05s2p15 | Electrons are negative. Which positive parts pull on them, and how many of those are there?
+s9u05s3r05 | It has a charge, so the numbers of protons and electrons are not equal. What changed?
+s9u05s3r06 | Metals lose electrons. Electrons are negative. What charge is left?
+s9u05s3r08 | Magnesium is 2, 8, 2. Each chlorine takes only one electron.
+s9u05s3p05 | Take away a negative charge. What is left over?
+s9u05s3p13 | Look at the charge. Each electron adds one minus.
+s9u05s3p14 | Why do atoms lose or gain electrons at all? What do they end up with?
+s9u05s3a02 | Sodium is 2, 8, 1. Compare two ways to get a full outer shell.
+s9u05s3a03 | How many electrons are in its outer shell? What happens to them?
+s9u05s4r05 | The forces between the molecules are weak. Is it easy or hard to pull them apart?
+s9u05s4r06 | Opposite charges attract. Is that force weak or strong in a crystal?
+s9u05s4r08 | A very high melting point means strong bonds everywhere. No charge can move, so which type is it?
+s9u05s4p05 | In diamond it is four. Graphite has flat layers with one electron left free.
+s9u05s4p09 | The blade must cut other materials. Which property does it need?
+s9u05s4p11 | Oxygen is a gas at room temperature. How strong must these forces be?
+s9u05s4a02 | When water boils, do the H₂O molecules break up, or do they only move apart?
+s9u05s4a03 | Graphite has free electrons between its layers. What do they let it do?
+s9u05s4a04 | To conduct, something charged must be free to move. Count the bonds of each carbon.
+s9u06s1r05 | You start with the reactants. The arrow points to what you make.
+s9u06s1r06 | Read the equation from the start to the end. What does the arrow tell you?
+s9u06s1r07 | Do the symbols change from one language to another?
+s9u06s1r08 | A big number in front counts whole molecules. A small number counts atoms.
+s9u06s1p15 | Count the atoms on the left: 2 H and 2 Cl. The right side needs the same.
+s9u06s2r07 | Potassium has one more shell than sodium. What does that do to the outer electron?
+s9u06s2p12 | Only a more reactive metal can push iron out. Which one is below iron?
+s9u08s1r05 | What is different at the end of a chemical change?
+s9u08s1r06 | Count the atoms before and after. What happens to them?
+s9u08s1r07 | Energy can move from one store to another. Can it disappear?
+s9u08s1r08 | Multiply the big number by the small number for H.
+s9u08s1n01 | The dish was open. What could the copper have joined with?
+s9u08s1n05 | A physical change can be undone and makes nothing new. Which observation shows the opposite?
+s9u08s1n09 | The mass was too low, so something got away. When could that happen?
+s9u08s1a03 | One product is a gas. What does the balloon do with it?
+s9u08s2r05 | "Rate" tells you how much happens in a certain time.
+s9u08s2r07 | What happens to the amount of vinegar and baking soda as time goes on?
+s9u08s2r08 | A flat line means no more gas is being made.
+s9u08s2n02 | Is he looking at how much gas there is, or at how quickly it is made?
+s9u08s2n04 | Work out the volume of gas in one second for each run.
+s9u08s2n05 | How small a volume can you read on a scale marked every 1 cm³?
+s9u08s2a03 | The match does not burn by itself in the box. What does striking give it?
+s9u08s2a04 | The gas starts at once. Where would it go if the syringe was not there?
+s9u08s3r05 | Think of a crowded room. What happens more often?
+s9u08s3r06 | Only the outside of a lump can react. Which has more outside?
+s9u08s3r07 | Is the mass of reactant different? One is only faster.
+s9u08s3r08 | One strange result could be a mistake. How do you find out?
+s9u08xq01a | A steeper line means more gas in the same time. Which line is it?
+s9u08s3a02 | The rate doubles. What happens to the time?
+s9u08s3a03 | Count the faces of all the small cubes. How does that change the total area?
+s9u08s3a04 | The times should get shorter as it gets hotter. Which one breaks the pattern?
+s9u09s1r06 | The volume is the same but the mass is not. Which property compares them?
+s9u09s1r08 | "Precise" means close to each other. What do we call close to the true value?
+s9u09s1a04 | Step into a full bath. How much water runs over?
+s9u09s2r05 | Pumice cooled quickly from frothy lava. What is trapped inside?
+s9u09s2r07 | Heating makes air expand. What does that do to its density?
+s9u09s2r08 | Compare a cube of iron with a cube of sulfur of the same size.
+s9u09s2p11 | Does a balloon get bigger or smaller when it expands?
+s9u09s2a03 | A plane must be easy to lift. Compare the two metals at the same size.
+s9u09s3r05 | Compare the two densities. Which one must be smaller?
+s9u09s3r06 | 1 cm³ of water has a mass of 1 g.
+s9u09s3p05 | Cork is less dense than each of these liquids. What does it do in each one?
+s9u12s1r06 | What must there not be anywhere in the circuit?
+s9u12s1r07 | Engineers in different countries read the same diagram.
+s9u12s1r08 | An open switch makes a gap. Can charge cross it?
+s9u12s1p03 | The name says there is a difference between two points.
+s9u12s1p09 | Which one do you switch on when it gets dark?
+s9u12s1p11 | What pushes the water round the pipes?
+s9u12s1p12 | A closed tap stops the water. What stops the current?
+s9u12s1a02 | Both feet are on the same wire. Is there a way for the current to go through the bird and back?
+s9u12s1a04 | What must travel round to carry energy to the buzzer?
+s9u12s2r06 | There is only one loop. Does each component get all of the voltage?
+s9u12s2r07 | The cell is the same, but there are more lamps. What happens to the voltage of each one?
+s9u12s2r08 | A voltmeter is made to let almost no charge through it. What does that do in a single loop?
+s9u12s2p01 | How many paths can the current take?
+s9u12s2p02 | Every car has to follow the one in front.
+s9u12s2p03 | The voltage is shared equally between them.
+s9u12s2p06 | More lamps in one loop means more resistance.
+s9u12s2p14 | An ammeter measures the charge that goes through it. Where must it be?
+s9u12s3r05 | "Parallel" lines run side by side.
+s9u12s3r06 | Each lamp has its own path to the cell. Does it get less voltage?
+s9u12s3r08 | A model is never exactly like the real thing.
+s9u12s3p01 | The cars can choose between several ways at the same time.
+s9u12s3p06 | Each new branch gives the charge one more path.
+s9u12s3p09 | In parallel each lamp gets the full voltage. In series they share it.
+s9u12s3p11 | It is the point where the wires meet. Think of a road.
+s9u12s3p15 | The lamps are the same and the voltage is the same. Compare the currents.
+s9u12s3a03 | Which circuit takes more charge from the battery each second?
+s9u12s3a04 | Do charges decide which way to go, as drivers do?
+s9u12s4r05 | What reacts inside a cell?
+s9u12s4r06 | What is one of them on its own called?
+s9u12s4r07 | How many times can you use each kind?
+s9u12s4p01 | Current flows as long as something keeps happening inside the cell. What?
+s9u12s4p02 | Look at how the cells go into a torch. Which ends touch?
+s9u12s4p08 | They contain harmful metals. Should they go in the normal bin?
+s9u12s4p09 | One ordinary cell gives 1.5 V. How many do you need?
+s9u12s4p13 | A bigger capacity means you charge it less often.
+s9u12s5r05 | Amperes are for current and volts are for voltage. What is left?
+s9u12s5r06 | To resist means to work against something.
+s9u12s5r08 | current = voltage ÷ resistance. Double the top number.
+s9u12s5p07 | V = I × R. What does R stand for?
+s9u12s5p09 | Think of drinking through a long, thin straw and a short, wide one.
+s9u12s5p13 | Should a wire make it easy or hard for the current?
+s9u12s5a03 | A straight line means the resistance is constant. Is it?
+s9u12s5a04 | Resistance turns electrical energy into heat. Where do you want heat?
