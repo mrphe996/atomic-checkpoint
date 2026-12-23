@@ -247,7 +247,9 @@
         const txts = [txt, longForms(txt)], hits = q.rubric.map(p => (p.kw || []).some(k => kwHit(q, k, txts)));
         const ai = r && typeof r === 'object' && Array.isArray(r.ai) && r.ai.length === q.rubric.length ? r.ai.map(Boolean) : null;
         // q.topic: words of the task itself; keywords alone gave full marks to a paragraph about something else (at least q.topicMin of them, else 1)
-        const off = !ai && (q.topic || []).length > 0 && q.topic.filter(k => kwHit(q, k, txts)).length < (q.topicMin || 1); if (off) out.off = true;
+        // a text with one topic word that earns every one of four or more points is on the task (a good answer without the noun we expected got 0)
+        const on = (q.topic || []).filter(k => kwHit(q, k, txts)).length, all = q.rubric.length > 3 && hits.every(Boolean);
+        const off = !ai && (q.topic || []).length > 0 && on < (q.topicMin || 1) && !(on && all); if (off) out.off = true;
         const use = off ? hits.map(() => false) : ai || hits; const n = use.filter(Boolean).length; const need = q.need || q.rubric.length;
         out.hits = use; out.via = ai ? 'ai' : 'keywords'; out.frac = Math.min(1, n / need); out.ok = n >= need;
         out.detail = `${n}/${q.rubric.length} marking points`;
