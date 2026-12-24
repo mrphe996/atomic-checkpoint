@@ -2609,7 +2609,8 @@
     }
   }
   // VietQR bank transfer: the QR carries the amount and a transfer note naming the learner and courses; "I have paid" files a billing report, and an admin enrols the learner (Admin › Learners)
-  const VQR = (window.ATOMIC_CONFIG || {}).vietqr || {};
+  // PAYOS: the same transfer, but on payOS's page and into the company's account; the VietQR card with its own account is then not shown anywhere
+  const VQR = (window.ATOMIC_CONFIG || {}).vietqr || {}, PAYOS = !!(window.ATOMIC_CONFIG || {}).payos;
   const vnd = n => n.toLocaleString('vi-VN') + 'đ';
   const vndFor = n => (n >= 3 ? VQR.bundle : n * VQR.course);   // shortcut: 2 subjects = 2 × one subject (no pair discount), add VND_PAIR if a pair price is wanted
   // ---- plans from 1 Jan 2027: 6 months (Basic) or 1 year = two half-years less 30%, plus Tutor Camday chat and speaking with the Tutor ----
@@ -2617,7 +2618,7 @@
   const TERM = () => (UI.term === '12m' ? '12m' : '6m');
   const termMul = t => (t === '12m' ? 2 * (100 - OFF12) / 100 : 1);
   const vndTerm = (n, t) => Math.round(vndFor(n) * termMul(t) / 1000) * 1000;
-  const BANK = () => !!(VQR.bank && VQR.account);
+  const BANK = () => PAYOS || !!(VQR.bank && VQR.account);
   const planPrice = (n, t) => (n <= 0 ? '–' : BANK() ? vnd(vndTerm(n, t)) : t === '12m' ? money(Math.round(priceNum(priceFor(n)) * termMul(t)), PRICE) : priceFor(n));
   const TERM_NAME = { '6m': '6 months · Basic', '12m': '1 year · with Tutor' };
   const planEnd = t => { const d = new Date(); d.setMonth(d.getMonth() + (t === '12m' ? 12 : 6)); return d; };
@@ -2644,11 +2645,21 @@
       ' – open until ', el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString('vi-VN')), '. One payment, no automatic renewal.'),
     el('small', { class: 'eyebrow' }, 'INCLUDED'), el('ul', { class: 'sumlist' }, ...IN_PLAN.map(x => el('li', {}, bold(x))),
       ...IN_YEAR.slice(0, 2).map(x => el('li', { class: t === '12m' ? 'yr' : 'no' }, bold(x + (t === '12m' ? '' : ' – not in this plan (1-year plan only)'))))));
-  const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, VQR.bank && VQR.account ? 'Thanh toán bằng chuyển khoản ngân hàng bên dưới. / Pay by bank transfer below.'
+  const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, BANK() ? 'Thanh toán bằng chuyển khoản ngân hàng bên dưới. / Pay by bank transfer below.'
     : el('span', {}, 'Online payment opens soon. To enrol now, write to ', el('a', { href: 'mailto:' + ((window.ATOMIC_CONFIG || {}).supportEmail || '') }, (window.ATOMIC_CONFIG || {}).supportEmail || 'us'), '.'));
   function vietqrCard(keys, t = TERM()) {
-    if (!VQR.bank || !VQR.account || isGuest() || !keys.length) return el('div', {});
+    if (!BANK() || isGuest() || !keys.length) return el('div', {});
     const base = vndTerm(keys.length, t), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}${t === '12m' ? ' 12M' : ''}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
+    const sum = [el('div', { class: 'paytotal' }, el('small', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
+      el('p', { class: 'paysub' }, `Học phí ${t === '12m' ? '1 năm (đã giảm ' + OFF12 + '%)' : '6 tháng'} `, el('b', { id: 'vqrBase' }, vnd(base)), ...(tax ? [` + VAT ${vat}% `, el('b', { id: 'vqrTax' }, vnd(tax))] : []))];
+    if (PAYOS) {
+      const pay = el('button', { class: 'btn gold big', type: 'button', id: 'payosPay', onclick: async () => { e.textContent = ''; pay.disabled = true; pay.classList.add('busy');
+        try { await Core.buy(keys, vnd(amount), t, 'payos'); } catch (x) { pay.disabled = false; pay.classList.remove('busy'); e.textContent = buyErr(x); } } }, `Thanh toán ${vnd(amount)}`);
+      return el('section', { class: 'card paycard', id: 'payos' }, el('h2', {}, 'Thanh toán chuyển khoản'), el('div', { class: 'payinfo' }, planSummary(keys, t)),
+        el('div', { class: 'paybox' }, ...sum, el('p', { class: 'paysub' }, 'Bấm nút bên dưới để mở trang thanh toán payOS, rồi quét mã VietQR bằng ứng dụng ngân hàng – số tiền đã điền sẵn. Người nhận: ',
+            el('b', {}, ((window.ATOMIC_CONFIG.company || {}).name || 'Camday').split(' (')[0]), '.'),
+          el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút), rồi bạn được đưa về Camday.'), e, pay));
+    }
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
     // after "Tôi đã chuyển khoản": waiting, then after MISS_MS without the course opening, what to check (the watcher below keeps looking)
     const stateBox = el('div', { id: 'payState' }), MISS_MS = () => window.__payMissMs || 180000, sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
@@ -2668,9 +2679,7 @@
           el('a', { class: 'btn ghost', href: `mailto:${sup}?subject=${encodeURIComponent('Thanh toán ' + note)}` }, artIcon('envelope', 22), 'Liên hệ hỗ trợ')))); };
     const card = el('section', { class: 'card paycard', id: 'vietqr' }, el('h2', {}, 'Thanh toán chuyển khoản'),
       el('div', { class: 'payinfo' }, planSummary(keys, t)),
-      el('div', { class: 'paybox' },
-      el('div', { class: 'paytotal' }, el('small', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
-      el('p', { class: 'paysub' }, `Học phí ${t === '12m' ? '1 năm (đã giảm ' + OFF12 + '%)' : '6 tháng'} `, el('b', { id: 'vqrBase' }, vnd(base)), ...(tax ? [` + VAT ${vat}% `, el('b', { id: 'vqrTax' }, vnd(tax))] : [])),
+      el('div', { class: 'paybox' }, ...sum,
       el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 260 }),
       el('p', { class: 'paysub' }, 'Quét mã bằng ứng dụng ngân hàng – số tiền và nội dung đã điền sẵn. Hoặc chuyển đến ', el('b', {}, `${VQR.bank} ${VQR.account}`), VQR.name ? ' (' : '', VQR.name ? el('b', {}, VQR.name) : '', VQR.name ? ')' : '',
         ' với nội dung ', el('b', { id: 'vqrNote' }, note), '.'),
@@ -5052,15 +5061,19 @@
       await Core.boot(); C = Core.C; clearTimeout(bootSk);
     } catch (e) { clearTimeout(bootSk); console.error(e); Loading.hideSplash(); document.getElementById('app').innerHTML = '<p style="padding:24px;font-family:sans-serif">Sorry – the course could not load. Please check your connection and reload the page.</p>'; return; }
     render().finally(() => { Loading.hideSplash(); cardReturn(); });
+    // the browser's Back button on the payment page brings this page back as it was left, its pay button still waiting
+    addEventListener('pageshow', ev => { if (ev.persisted && Backend.cardPending && Backend.cardPending()) render().finally(cardReturn); });
   }
-  // back from Dodo's card checkout (?card=back): wait for the webhook to open the courses, then greet; a cancelled payment says so
+  // back from the payment page of payOS or Dodo (?card=back): wait for the courses to open, then greet; a cancelled payment says so
   async function cardReturn() {
-    const p = Backend.cardPending && Backend.cardPending(), q = new URLSearchParams(location.search);
-    if (q.has('card') || q.has('status')) history.replaceState(null, '', location.pathname + location.hash);
+    const p = Backend.cardPending && Backend.cardPending(), q = new URLSearchParams(location.search), back = q.has('card'); let s = q.get('status');
+    if (back || s) history.replaceState(null, '', location.pathname + location.hash);
     if (!p || !st || st.id !== p.lid) return;
-    if (q.get('status') && q.get('status') !== 'succeeded') { Backend.cardPending(null); toast('The payment was not completed – nothing was charged.'); return; }
-    if (q.has('card')) toast('Payment received – opening your course…');
     for (let i = 0; i < 120 && st && st.id === p.lid; i++) {   // 5 s × 120 = 10 min
+      if (p.order && i % 3 === 0) s = await Backend.payCheck(p.order) || s;   // payOS: our server asks it and opens a paid order, so a late webhook does not matter
+      if (s && !['succeeded', 'PAID', 'PROCESSING', 'PENDING', 'UNDERPAID'].includes(s)) { Backend.cardPending(null); if (back) toast('The payment was not completed – nothing was charged.'); return; }
+      if (p.order && !back && s !== 'PAID') return;   // an order nobody has paid: looked at again on the next visit
+      if (back && !i && (!p.order || s === 'PAID')) toast('Payment received – opening your course…');
       const rows = await Backend.enrolments(p.lid).catch(() => null);
       if (rows && p.stages.every(k => rows.some(r => String(r.stage) === String(k) && (r.status || 'active') === 'active'))) { Backend.cardPending(null); return welcomePaid(p.stages, p.term, rows); }
       await new Promise(r => setTimeout(r, 5000)); }

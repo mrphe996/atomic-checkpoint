@@ -263,8 +263,8 @@
   const enrolled = stage => stageLocked(stage) ? false : S.guest ? stage === 7 : isAdminMe(S.me) ? true : myCourses().includes(stage);   // admins can open every course
   async function enrol(stage, amount) { const st = cur(); await Backend.enrol(st.id, stage, amount); await afterPurchase(); return true; }
   // one checkout for one or more courses of the same stage (Paddle when billing is on, the test checkout otherwise)
-  async function buy(stages, amount, term) { const st = cur();   // term: '6m' (default) or '12m'
-    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
+  async function buy(stages, amount, term, via) { const st = cur();   // term: '6m' (default) or '12m'; via: 'payos' = bank transfer on payOS's page, else the card checkout
+    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term, via); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
     await afterPurchase(); return true; }
   async function afterPurchase() { const st = cur(); S.enrolments = await Backend.enrolments(st.id); refreshView();
     const L = await Backend.learners().catch(() => null); const l = L && L.find(x => x.id === st.id); if (l) { st.learner = l; S.learners = L; } return true; }

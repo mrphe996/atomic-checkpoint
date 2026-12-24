@@ -10,6 +10,12 @@ export function parseMemo(s) {
   return m && { code: m[1].toUpperCase(), stages: m[2].trim() ? m[2].trim().split(/\s+/).map(Number) : [], term: m[3] ? '12m' : '6m' };
 }
 
+// prices in đồng before VAT, the ones the app shows (tools/write-config.mjs, vietqr); payos uses both of these too
+export const prices = env => ({ p_course: Number(env('VND_COURSE') || 1250000), p_bundle: Number(env('VND_BUNDLE') || 2990000), p_vat: Number(env('VAT_PCT') || 10), p_off12: Number(env('PLAN_YEAR_OFF') || 30) });
+export const confirm = (env, f, payment) => { const svc = env('SUPABASE_SERVICE_ROLE_KEY');
+  return f(`${env('SUPABASE_URL')}/rest/v1/rpc/bank_auto_confirm`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payment, ...prices(env) }) }); };
+
 export async function handle(auth, body, env, f = fetch) {
   const key = env('SEPAY_API_KEY');
   if (!key) return [503, { success: false, error: 'not configured' }];
@@ -17,12 +23,8 @@ export async function handle(auth, body, env, f = fetch) {
   if (!body || body.transferType !== 'in' || !Number.isInteger(body.transferAmount) || body.id == null) return [200, { success: true, ignored: 'not an incoming transfer' }];
   const memo = parseMemo(body.content) || parseMemo(body.description);
   if (!memo) return [200, { success: true, ignored: 'no CAMDAY code' }];
-  const svc = env('SUPABASE_SERVICE_ROLE_KEY');
-  const r = await f(`${env('SUPABASE_URL')}/rest/v1/rpc/bank_auto_confirm`, { method: 'POST',
-    headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_txn: String(body.id), p_code: memo.code, p_stages: memo.stages, p_amount: body.transferAmount,
-      p_course: Number(env('VND_COURSE') || 1250000), p_bundle: Number(env('VND_BUNDLE') || 2990000), p_vat: Number(env('VAT_PCT') || 10),
-      p_memo: String(body.content || body.description || ''), p_term: memo.term, p_off12: Number(env('PLAN_YEAR_OFF') || 30) }) });
+  const r = await confirm(env, f, { p_txn: String(body.id), p_code: memo.code, p_stages: memo.stages, p_amount: body.transferAmount,
+    p_memo: String(body.content || body.description || ''), p_term: memo.term });
   if (!r.ok) return [500, { success: false, error: `db ${r.status}` }];
   return [200, { success: true, result: await r.json() }];
 }
