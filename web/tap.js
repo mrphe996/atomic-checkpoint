@@ -2,7 +2,7 @@
    q.tap = {part: listen|read|speak|spell|gram, say, show, yes, pic, rule, ex}; listen items play the book recording (q.audio, cup:...) through Primary.play.
    Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
 (function () {
-  const CLIPS = 'media/practice/s' + (window.Core && Core.STAGE === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice
+  const clips = () => 'media/practice/s' + (window.Core && Core.STAGE === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice; asked for each time, because the learner can change course on the same page
   const silent = () => !!(window.Core && Core.STAGE < 20);   // shortcut: Maths and Science rooms have no recorded guide clips yet, so nothing is said by itself; record clips per prompt to upgrade
   let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
@@ -10,7 +10,7 @@
   const hush = () => { if (now) { now.pause(); now.onended = null; now = null; } if (window.Primary) Primary.stop(); };
   const say = t => silent() ? Promise.resolve() : new Promise(res => {
     hush(); let done = false; const fin = () => { if (!done) { done = true; res(); } };
-    const a = now = new Audio(CLIPS + slug(t) + '.mp3'); a.onended = a.onerror = fin; a.addEventListener('pause', fin);
+    const a = now = new Audio(clips() + slug(t) + '.mp3'); a.onended = a.onerror = fin; a.addEventListener('pause', fin);
     setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
     a.play().catch(fin);
   });
@@ -74,6 +74,7 @@
     const dots = () => `<button type="button" class="qnav" data-q="${qi - 1}" aria-label="Previous question"${qi ? '' : ' disabled'}>‹</button><span class="qnums">` + list.map((n, i) => `<button type="button" class="qn${((o.seen && o.seen(items[n])) || {}).done ? ' done' : ''}${i === qi ? ' on' : ''}" data-q="${i}" aria-label="Question ${i + 1}"${i === qi ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('') + `</span><button type="button" class="qnav" data-q="${qi + 1}" aria-label="Next question"${qi < list.length - 1 ? '' : ' disabled'}>›</button>`;
     H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', (window.CamEmoji && CamEmoji.el('play', 150) || { outerHTML: '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>' }).outerHTML)}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
     if (o.gram && o.gram.video) host.querySelector('.gvid').append(o.gram.video());
+    if (o.gram) (o.gram.cards || []).forEach(c => { host.querySelector('.gvid').append(c()); host.querySelector('.tp-start').classList.add('cards'); });
     host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
     const gb = host.querySelector('.tp-gbtn'); if (gb) gb.onclick = () => { stop(); tools.remove(); nav.remove(); o.toGram(); };
 

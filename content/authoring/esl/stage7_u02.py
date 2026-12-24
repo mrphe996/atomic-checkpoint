@@ -142,7 +142,7 @@ W middle-aged | between about 40 and 60 years old | 🧔
 W elderly | old, usually over about 80 | 👵
 W occasion | a special event | 🎂
 W formal | following polite, serious rules for a special event | 🎩
-G Talking about ages | We use nouns (a baby, a teenager) and phrases with in your early / mid / late … to describe ages. | She's a toddler. · He's in his early teens (12–14). · My aunt is in her late twenties (27–29). · My grandparents are middle-aged.
+G Talking about ages | We use nouns (a baby, a teenager) and phrases with in your early / mid / late … to describe ages. | She's a toddler. · He's in his early teens (for example, 13). · My aunt is in her late twenties (27–29). · My grandparents are middle-aged.
 g Lisa's nephew is three months old. He's a ___. | baby | toddler, teenager | 0–1 → a baby.
 g My cousin is 15. She's in her ___ teens. | mid | early, late | 14–16 → mid-teens.
 g My brother is 13. He's in his ___ teens. | early | mid, late | 12–14 → early teens.

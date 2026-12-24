@@ -70,7 +70,7 @@ QS["5.3"] = {
     "s8u05v3k1": mc("s8u05v3k1q", "M", O, "More sugar is dissolved in the same volume of lemonade. What happens to the concentration?",
                     ("It increases.", "Yes – more solute particles in the same volume."), [("It decreases.", "More solute in the same volume means a higher concentration."), ("It stays the same.", "The amount of solute changed."),
                                                                                     ("The sugar stops being a solute.", "It is still the solute.")],
-                    hint="Concentration = how much solute in a given amount.", reason="More solute, same volume → higher concentration.", skill="Reasoning"),
+                    hint="Concentration = mass of solute in each cm³ of solution.", reason="More solute, same volume → higher concentration.", skill="Reasoning"),
     "s8u05v3k2": fill("s8u05v3k2q", O, "12 g of salt is dissolved to make 200 cm³ of solution. What is the concentration, in g/cm³?", [value(0.06, "g/cm³", "g/cm3", "g per cm³")],
                       "mass of solute ÷ volume of solution", "12 ÷ 200 = 0.06 g/cm³.", mis=[([value(2400)], "Divide, do not multiply."), ([value(16.67), value(16.7)], "Divide the mass by the volume: 12 ÷ 200.")], skill="Application"),
     "s8u05v3k3": mt("s8u05v3k3q", "M", O, "Match each word to its meaning.",

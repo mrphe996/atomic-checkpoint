@@ -91,7 +91,7 @@ READ["4.2"] = L(
     I("Are viruses living or non-living?",
       "Scientists still discuss this question. Test viruses against MRS GREN:",
       table=[["Feature of living things", "Do viruses show it?"],
-             ["made of cells", "**no** – a virus is not a cell"], ["respiration", "**no** – no mitochondria"], ["nutrition and excretion", "**no** – they do not feed or produce waste"],
+             ["made of cells", "**no** – a virus is not a cell"], ["respiration", "**no** – a virus cannot respire on its own"], ["nutrition and excretion", "**no** – they do not feed or produce waste"],
              ["movement", "**no** – carried by air, water or body fluids"], ["contain genetic material", "**yes**"], ["reproduction", "**only inside a host cell**"]],
       then=["So a virus particle on its own is usually called **non-living**. Some scientists argue that inside a host cell, the virus and cell together act like a living thing."]),
     Y("Living or not?",

@@ -69,3 +69,9 @@ test('ESL Stages 3-9: a question that asks why we say something has no recording
   const bad = []; for (const f of fs.readdirSync(DIR).filter(f => /^stage2[3-9]-unit\d+\.json$/.test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const k of ['req', 'prac', 'adv', 'more']) for (const q of s[k] || []) if (q.listen && /why (do|don't|can't) we say/i.test(q.prompt)) bad.push(q.id);
   assert.deepEqual(bad, []);
 });
+// Codex U11, U12 (24 Dec 2026): the bar next to "Multiplying by 0.75 is the same as …" said "−25%" (FIG-ANSWER-01)
+test('a bar picture beside a multiplier does not show the change it asks for', () => {
+  const bad = []; let n = 0; for (const f of fs.readdirSync(DIR).filter(f => /^stage1\d-unit\d+\.json$/.test(f))) { const T = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).tests || {};
+    for (const k of ['A', 'B']) for (const q of T[k] || []) if (q.fig && q.fig.kind === 'bars' && /multipl\w+ (a value |an amount )?by [01]\.\d|is multiplied by/i.test(q.prompt)) { n++; if (q.fig.rows.some(r => r.segs.some(g => /^[−+-]/.test(g.t)))) bad.push(q.id); } }
+  assert.ok(n >= 5, 'questions found: ' + n); assert.deepEqual(bad, []);
+});

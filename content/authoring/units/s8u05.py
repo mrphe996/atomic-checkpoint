@@ -135,7 +135,7 @@ u.gr("a", "* Advanced. Solubility of a salt (g per 100 g water) at different tem
 u.mc("a", "From the graph, what happens to solubility between 20 °C and 40 °C?", "It roughly doubles.", ["It halves.", "It stays the same.", "It falls to zero."], skill="Data")
 u.nm("a", "A saturated solution at 40 °C holds 64 g in 100 g water. At 20 °C it holds 32 g. How much solid crystallises when it cools to 20 °C?", 32, "g")
 u.ex("a", "* Advanced. Explain, using particles, why a solution becomes more concentrated when more solute is added to the same volume.", [("more solute particles", ["more (solute )?particles"]), ("same volume / space", ["same volume|same space|same amount of solvent"]), ("particles closer together / higher concentration", ["closer|more per|higher concentration"])],
-     "Adding solute puts more solute particles into the same volume of solvent, so there are more particles per cm³ and the concentration is higher.")
+     "Adding solute puts more solute particles into the same volume of solution, so there are more particles per cm³ and the concentration is higher.")
 u.stop("it gets sweeter", "More solute in the same volume means a…", "higher concentration", ["lower concentration", "pure solvent", "saturated solid"])
 u.stop("so it's unstable, and crystals form", "A solution in which no more solute will dissolve is…", "saturated", ["unsaturated", "dilute", "pure"])
 u.stop("to make it a fair test", "For most solids, solubility…", "increases with temperature", ["decreases with temperature", "is not affected", "depends on the beaker"])

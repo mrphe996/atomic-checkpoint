@@ -124,6 +124,8 @@
 .tp-room .tp-gbtn:active{transform:translateY(6px);box-shadow:0 3px 0 #C79400}
 .tp-room .tp-start.gstart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:10px}
 .tp-room .gstart .gvid{width:100%;max-width:760px}
+.tp-room .tp-start.cards{justify-content:flex-start;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}   /* a card with its question can be taller than the screen */
+.tp-room .tp-start.cards>*{flex:none}
 .tp-room .gstart .gvid video{width:100%;max-height:52vh;border-radius:22px;background:#000;border:5px solid #FFC83D;display:block}
 .tp-room .gstart .tp-play{width:min(36vw,150px);height:min(36vw,150px)}
 .tp-room .gplay{flex:1;display:flex;flex-direction:column;min-height:0;background:linear-gradient(#E9F6FF 0,#E9F6FF 62%,#DFF3D6 62%);border-radius:28px;margin-top:8px;padding:10px 12px 14px}

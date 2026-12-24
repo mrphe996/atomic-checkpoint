@@ -227,7 +227,7 @@ NOTES[(4, "4.3")] = L(
     I("Decimal × decimal",
       "The same idea works with two decimals: count the decimal places in **both** numbers.",
       "0.3 × 0.2: 3 × 2 = 6; there are 1 + 1 = 2 decimal places → **0.06**.",
-      "Notice: multiplying by a number less than 1 makes the answer **smaller**."),
+      "Notice: multiplying a positive number by a number between 0 and 1 makes it **smaller**."),
     Y("Mental multiplying",
       num("m7u04s3t02", "Work out 0.004 × 7.", 0.028, "4 × 7 = 28, then 3 decimal places.", "0.028.", errs=[(0.28, "0.004 has 3 decimal places, so the answer needs 3."), (0.0028, "Only 3 decimal places in total.")])),
     M("How do I multiply decimals?",

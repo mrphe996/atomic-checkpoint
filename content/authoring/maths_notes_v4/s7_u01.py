@@ -196,7 +196,7 @@ NOTES[(1, "1.2")] = L(
        [("−3 − 1 = −4", ""), ("5 × (−4) = −20", "")],
        "Find the first wrong line.", id="m7u01s2t04"),
     X("Forgetting the sign",
-      "Work out the size, then always ask: how many negatives? One negative → negative answer."),
+      "Work out the size, then always ask: how many negatives? One negative (and no zero) → negative answer. Never divide by zero."),
     T("Check with the inverse",
       "After dividing, multiply back. After multiplying, divide back. It catches sign mistakes."),
     K("What to remember",

@@ -64,7 +64,7 @@ READ["14.2"] = L(
       table=[["Object", "Description"], ["inner (rocky) planets", "Mercury, Venus, Earth, Mars"], ["outer (gas) planets", "Jupiter, Saturn, Uranus, Neptune"],
              ["**asteroids**", "rocky leftovers; most in the asteroid belt between Mars and Jupiter"], ["**dwarf planets**", "rounded by gravity but smaller than planets, e.g. Pluto (reclassified in 2006)"],
              ["**comets**", "lumps of ice, dust and rock on long, thin orbits"]],
-      then=["Planets and moons reflect sunlight, so they shine steadily. Astronomers have found thousands of **exoplanets** – planets orbiting other stars."]),
+      then=["Planets and moons reflect sunlight. Moving air bends starlight, so stars seem to twinkle; planets are closer and look steadier. Astronomers have found thousands of **exoplanets** – planets orbiting other stars."]),
     I("Real data: how long is each planet's year?",
       "Time to orbit the Sun once (Earth years):",
       fig={"kind": "barchart", "labels": ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn"], "values": [0.24, 0.62, 1, 1.9, 11.9, 29.5], "ymax": 30, "step": 5,

@@ -1034,7 +1034,7 @@
     let s = Core.sec(sid); const m = $main(); if (!s) return go('home');
     if (s.lesson && !s.lv) return viewLesson(sid);   // a Maths lesson with a video opens on the video, the lesson to read under it (like Science)
     // a Maths lesson's video: the same check questions, asked as pause questions at the video's own times
-    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: lvSrc(s.lv) }), captions: s.lv.captions, chapters: s.lv.chapters || s.chapters, stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [(s.lv.rev || {})[x.id] || 0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
+    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: lvSrc(s.lv) }), captions: s.lv.captions, chapters: s.lv.chapters || [[0, s.title]], stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [(s.lv.rev || {})[x.id] || 0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
     const lock = Core.secLock(st, s);
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · ${s.title}`));
     if (lock) { m.append(bar(`Section ${s.id} · Video`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
@@ -1061,7 +1061,9 @@
     const capP = el('p', { class: 'cap', hidden: !UI.cc || !!s.video.burned }); const capT = el('span'); capP.append(el('b', {}, 'Narrator: '), capT);
     let openStop = null, lastSave = 0, segEnd = null;
     player.append(qlayer);
-    const wrap = el('div', { class: 'pwrap' }, player, ctrl);
+    // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the frame names the lesson the learner is in
+    const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean);
+    const wrap = el('div', { class: 'pwrap' }, said && said[1] !== s.id ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`) : null, player, ctrl);
     const lessonMain = el('section', { class: 'main' }, wrap, panel, capP);
     // on a normal page the player grows so the whole question fits without scrolling inside the video
     let qro = null; const fitQ = () => { const b = qlayer.firstChild; player.style.minHeight = ''; if (!b || isFs()) return; const need = b.scrollHeight + 36; if (need > player.clientHeight) player.style.minHeight = need + 'px'; };
@@ -1133,6 +1135,13 @@
       v.pause(); syncUi(); drawSide();
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
     }
+    const seen = new Set();   // the extra cards of the film: each opens once per visit, when the film plays past its second
+    function showCard(c) {
+      seen.add(c); v.pause(); v.currentTime = c.t; const box = extraCard(c, vs);
+      box.append(el('div', { class: 'controw' }, el('button', { class: 'btn primary big', type: 'button', id: 'cardGo', onclick: () => { closeQ(); v.play().catch(() => { }); } }, '▶ Keep watching')));
+      qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(() => { watchQ(); if (qro) qro.observe(box.querySelector('.exstep')); }, 0);   // the player grows with each step
+      if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
+    }
     function complete(opened) {   // opened: the page was opened on a finished video (no countdown then)
       if (!opened && next()) return; if (!vs.completed) { vs.completed = true; Core.persist(); bumpXp(); Backend.track('video_complete', { learner: st.id, unit: Core.UNIT, sec: sid }); }
       panel.innerHTML = ''; panel.append(el('section', { class: 'card done' }, el('h3', {}, `✓ Lesson ${s.id} complete`),
@@ -1189,6 +1198,7 @@
     v.addEventListener('timeupdate', () => {
       const t = v.currentTime;
       if (!review()) { const nx = next(); if (nx && t >= nx.t - 0.04 && openStop !== nx) { v.pause(); v.currentTime = nx.t; showStop(nx); } }
+      const card = qlayer.hidden && (s.cards || []).find(c => c.t != null && !seen.has(c) && t >= c.t - 0.04 && t < c.t + 1); if (card) showCard(card);
       if (segEnd != null && t >= segEnd) { v.pause(); segEnd = null; }
       if (Date.now() - lastSave > 2000) { vs.pos = t; lastSave = Date.now(); Core.persist(); }
       if (Date.now() - lastSide > 1500 && UI.side !== 'notes' && UI.side !== 'words') { lastSide = Date.now(); drawSide(); }
@@ -1335,6 +1345,20 @@
       el('p', { class: 'muted', style: 'margin:8px 0 0' }, 'In Practice, “Review the PDF” opens the document again and keeps your answers.'));
   }
 
+  // an extra card (s.cards, written by content/authoring/film_cards.py): one to four short questions, one at a time, after a few seconds of another film if it has a clip.
+  // No points, and never needed to finish a lesson
+  function extraCard(c, vs) {
+    vs.tries = vs.tries || {}; const live = liveTry(vs), step = el('div', { class: 'exstep' });
+    const next = (t, i) => el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: () => ask(i) }, t));
+    const ask = i => { const h = el('div'), more = step.children.length; step.replaceChildren(h); live(c.qs[i], h, () => { if (c.qs[i + 1] && !step.children[1]) step.append(next('Next question ▶', i + 1)); });
+      const p = more && h.querySelector('.qp'); if (p) p.scrollIntoView({ block: 'center' }); };
+    if (c.clip) { const { from, to, poster } = c.clip, v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster, 'aria-label': 'Watch this part first' });
+      v.addEventListener('timeupdate', () => { if (v.currentTime >= to) { v.pause(); v.currentTime = from; } });
+      const none = () => { if (v.isConnected) ask(0); }; v.addEventListener('error', none);   // the film does not come: straight to the question
+      step.append(v, next('Now try it ▶', 0)); setVideo(v, c.clip, `#t=${from},${to}`).then(u => { if (!u) none(); }); } else ask(0);
+    return el('section', { class: 'card stop excard' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, c.clip ? 'WATCH AND TRY · NO POINTS' : 'TRY IT · NO POINTS'),
+      c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { for (const t of c.say) await CamTap.say(t); } }, '🔊 Listen') : null), step);
+  }
   const liveTry = vs => (q, host, after) => { const rec = (vs.tries[q.id] = vs.tries[q.id] || { tries: 0 });
     QE.practice(q, host, { rec, seed: st.id, nested: true, free: true, save: () => Core.persist(), onDone: () => { Core.persist(); after && after(); } });
     if (rec.done && after) after(); };
@@ -1674,7 +1698,7 @@
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
     T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
-      gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '' } : null,
+      gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '', cards: (s.cards || []).filter(c => c.t == null).map(c => () => extraCard(c, Core.vstate(st, s.id))) } : null,
       toGram: !gram && g ? () => { T.stop(); focusOff(); document.querySelector('.tp-room') && document.querySelector('.tp-room').remove(); viewTapRoom(s, true); } : null });
   }
   function viewFocusPractice(s) {

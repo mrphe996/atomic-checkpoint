@@ -18,7 +18,7 @@ READ["13.1"] = L(
       fig={"kind": "sciEarth"},
       table=[["Layer", "What it is like"],
              ["**crust**", "thin layer of solid rock: about 5–10 km under oceans, up to 60–70 km under mountains"],
-             ["**mantle**", "hot rock nearly 3000 km thick; the upper part is semi-molten and can flow very slowly; deeper down huge pressure keeps it solid"],
+             ["**mantle**", "hot rock nearly 3000 km thick; mostly solid, with small areas of melted rock (magma) near the top; it flows very, very slowly"],
              ["**outer core**", "liquid iron and nickel"], ["**inner core**", "iron and nickel; the hottest layer (about 5400 °C) but solid because of the enormous pressure"]],
       then=["Scientists know this from **seismic waves** from earthquakes: the waves bend, speed up, slow down or stop as they pass through different layers."]),
     I("Real data: how thick are the layers?",

@@ -2591,7 +2591,7 @@ k The snail is slow. | snail
 
 L 9.6 | The Song of the Toad | Read and act out a folktale from Vietnam.
 W toad | an animal like a frog with dry, bumpy skin | @toad
-W rooster | a boy hen that says cock-a-doodle-doo | @rooster
+W rooster | an adult male chicken that says cock-a-doodle-doo | @rooster
 W tiger | a big orange cat with black stripes | @tiger
 W bees | small insects that buzz | @bee
 W emperor | a very important king | @emperor

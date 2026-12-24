@@ -45,7 +45,7 @@ u11s2p04 | What moves along a wire?
 u11s2p05 | The blades are moving. Which store does movement belong to?
 u11s2p12 | It gets slower and higher. Which store empties and which one fills?
 u11s2a4 | Energy cannot be destroyed. What happens to the store in the fuel?
-u11s3r3 | Put your hand near a working machine. What do you feel? What do you hear?
+u11s3r3 | Think of a working motor. It gets warm. What do you hear?
 u11s3r5 | Is it about how fast the machine is, or about how little it wastes?
 u11s3p02 | You wanted light from the lamp. What else does it give out?
 u11s3p10 | More than 100% would mean more energy out than in. Is that possible?
@@ -138,7 +138,7 @@ u14s4a2 | From Earth we see all its phases, like the Moon's. What must Venus go 
 u14s4a4 | She keeps only the data she likes. Can we trust her conclusion?
 s8u01s1r03 | Compare the energy in 1 g of fat with the energy in 1 g of carbohydrate.
 s8u01s1r07 | Pale skin points to the blood. Which mineral do red blood cells need?
-s8u01s1r08 | Protein is the last choice. Which stores does the body use first?
+s8u01s1r08 | Protein's main job is growth and repair. When would the body need it most as a fuel?
 s8u01s2r01 | The body keeps energy it does not need. In which form?
 s8u01s2r06 | Children with it often have a swollen belly. It is not scurvy or rickets.
 s8u01s2r08 | What do muscles need when they work harder?

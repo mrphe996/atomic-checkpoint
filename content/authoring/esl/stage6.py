@@ -2224,7 +2224,7 @@ W horizon | the line where the sky seems to meet the land or sea | 🌅
 W melt | to change from solid to liquid with heat | 🧊
 W blaze | to burn or shine very brightly | 🔥
 W rhythm | a regular pattern of sounds | 🥁
-G Writing a thank-you poem | Talk to the thing you are thanking (Dear Sun, thank you for...). Give a reason in every verse with for + noun or -ing. Use pairs of rhyming words to give the poem rhythm. | Thank you for the light you bring. / Thank you for warming the sea.
+G Writing a thank-you poem | Talk to the thing you are thanking (Dear Sun, thank you for...). Give a reason in every verse with for + noun or -ing. Use pairs of rhyming words at the ends of the lines. | Thank you for the light you bring. / Thank you for warming the sea.
 g Thank you ___ the light you bring. | for | to, of | thank you for.
 g Thank you for ___ the sea. | warming | warm, to warm | for + -ing.
 g Dear Moon, thank you for ___ me home. | guiding | guide, guided | for + -ing.
