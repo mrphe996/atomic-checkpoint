@@ -212682,7 +212682,7 @@
      ],
      "note": "Pause question",
      "q": {
-      "id": "e4u02s1k01",
+      "id": "e4u02s2k01v2",
       "type": "mcq",
       "prompt": "Which word means “a very dry place with little rain”?",
       "diff": "M",
@@ -212720,7 +212720,7 @@
      ],
      "note": "Pause question",
      "q": {
-      "id": "e4u02s1k02",
+      "id": "e4u02s2k02v2",
       "type": "mcq",
       "prompt": "Where is the Sahara Desert?",
       "diff": "M",
@@ -245390,7 +245390,7 @@
      ],
      "note": "Pause question",
      "q": {
-      "id": "e5u06s2k01",
+      "id": "e5u06s5k01v2",
       "type": "mcq",
       "prompt": "Which word means “a text or talk that gives different points of view”?",
       "diff": "M",
@@ -245428,7 +245428,7 @@
      ],
      "note": "Pause question",
      "q": {
-      "id": "e5u06s2k02",
+      "id": "e5u06s5k02v2",
       "type": "mcq",
       "prompt": "What did the space engineer say Mars had?",
       "diff": "M",

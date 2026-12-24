@@ -142,8 +142,8 @@ VIDEOS["9.2"] = [
 ]
 
 QS["9.2"] = {
-    "s8u09v2k1": fill("s8u09v2k1q", O2, "Tank A is tall and narrow, with water 2 m deep. Tank B is very wide, with water 1 m deep. Which tank has the greater water pressure at the bottom: A or B?", ["A", "tank A", "/^\\s*(tank\\s*)?a\\b/i"], "Does liquid pressure depend on the depth or the width?", "Tank A: pressure depends on depth, not on how wide the tank is.", skill="Reasoning",
-                       mis=[(["B", "tank B"], "Width does not matter: the deeper water gives the greater pressure.")]),
+    "s8u09v2k1": fill("s8u09v2k1q", O2, "Tank A is tall and narrow, with water 2 m deep. Tank B is very wide, with water 1 m deep. Which tank has the greater water pressure at the bottom: A or B?", ["A", "tank A", "/^\\s*(?:the\\s+)?(?:tank\\s+)?a(?:\\s+has\\s+(?:the\\s+)?(?:greater|greatest|higher|highest|more|most)\\s+(?:water\\s+)?pressure(?:\\s+at\\s+the\\s+bottom)?)?\\s*$/i"], "Does liquid pressure depend on the depth or the width?", "Tank A: pressure depends on depth, not on how wide the tank is.", skill="Reasoning",
+                       mis=[(["B", "tank B"], "Width does not matter: the deeper water gives the greater pressure.")], strict=True),   # strict and the whole answer: "Tank B" and "A or B" used to pass (LETTER-LABEL-01)
     "s8u09v2k2": mc("s8u09v2k2q", "M", O2, "A tall bottle of water has three holes, one above the other. Predict: which jet goes furthest?",
                     ("The jet from the lowest hole.", "Yes – the most water is above it."), [("The jet from the top hole.", "There is the least water above the top hole."), ("The middle jet.", "Compare the water above each hole."), ("All go the same distance.", "The pressure changes with depth.")],
                     hint="Where is there the most water above?", reason="Pressure increases with depth, so the lowest jet is pushed out hardest.", skill="Reasoning"),

@@ -88,9 +88,10 @@ QS["2.3"] = {
                     [("red blood cells", "carry oxygen using haemoglobin"), ("white blood cells", "defend the body against pathogens"), ("platelets", "help blood clot and form scabs"),
                      ("plasma", "transports dissolved glucose, nutrients and carbon dioxide")],
                     hint="Which part helps a cut stop bleeding?", reason="Each part of the blood has its own job."),
-    "s8u02v3k7": fill("s8u02v3k7q", O, "Which blood group is the universal donor?", ["O negative", "O-", "O−", "O neg", "type O negative", "O negative blood"],
-                      "It can be given safely to anyone.", "O negative blood can be given to anyone, so it is in high demand for emergencies.",
-                      mis=[(["AB positive", "AB+"], "AB positive people are universal RECIPIENTS. The universal donor is O negative.")]),
+    # strict: "A negative" is one letter from "O negative" and used to pass as a slip (LETTER-LABEL-01)
+    "s8u02v3k7": fill("s8u02v3k7q", O, "Which ABO/Rh type is called the universal red cell donor?", ["O negative", "O-", "O−", "O neg", "type O negative", "O negative blood"],
+                      "Think of the blood that is used in an emergency, before the patient's blood group is known.", "O negative red cells may be used in emergencies. Compatibility checks still matter.",
+                      mis=[(["AB positive", "AB+"], "AB positive people are universal RECIPIENTS of red cells. The universal red cell donor is O negative.")], strict=True),
 }
 
 
