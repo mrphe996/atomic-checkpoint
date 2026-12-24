@@ -22,7 +22,7 @@ PLAN = {
           ("Fascinated by.", "They are **fascinated by** volcanoes."),
           ("Afraid of, and proud of.", "I'm **afraid of** snakes. · She is **proud of** her work.")],
     examples=[
-        ("She's very good ___ maths.", "at", "Good always goes with at.", None),
+        ("She's very good ___ maths.", "at", "Use good at for skills.", None),
         ("I've always been interested ___ space.", "in", "Interested goes with in.",
          ("Interested on is a common mistake.", "interested in ✓ · interested on ✗")),
         ("He is keen ___ cooking for his family.", "on", "Keen goes with on.", None),

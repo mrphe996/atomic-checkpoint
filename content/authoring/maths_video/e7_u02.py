@@ -168,7 +168,7 @@ PLAN = {
         ("My parents are 45 and 48. They're ___.", "middle-aged", "About 40 to 60.", None),
         ("My great-grandmother is 89. She's ___.", "elderly", "Usually over 80.", None),
         ("My niece is learning to walk. She's a ___.", "toddler", "About 1 to 2.", None),
-        ("My brother is 13. He's in his ___ teens.", "early", "12 to 14 is early teens.",
+        ("My brother is 13. He's in his ___ teens.", "early", "Thirteen is in your early teens.",
          ("Early teenagers is wrong in this phrase. We say in his early teens.", "early teenagers ✗ · early teens ✓")),
         ("At 18, you are ___ in many countries.", "an adult", "A grown-up person.", None)],
     pairs=[("She's **a teenager**.", "She's **in her late teens**.", "Which gives more exact information?",

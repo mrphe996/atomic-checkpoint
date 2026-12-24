@@ -204,7 +204,7 @@ PLAN = {
         ("If you heat water to 100 degrees, it ___. (boil)", "boils", "Always true: boils.", None),
         ("If farmers use drones, they ___ save time.", "will", "Will plus the verb.", None),
         ("Plants won't grow ___ they get enough water.", "unless", "Unless: if not.", None)],
-    pairs=[("**If** you water the plants, they will grow.", "**Unless** you water the plants, they won't grow.", "Do they mean the same thing?",
+    pairs=[("**If** you don't water the plants, they won't grow.", "**Unless** you water the plants, they won't grow.", "Do they mean the same thing?",
             "Yes. Both say the plants need water. Unless means if not."),
            ("If you heat ice, it **melts**.", "If it's sunny tomorrow, we **will** go to the farm.", "What is the difference?",
             "A is always true: the zero conditional. B is one possible future event: the first conditional.")],

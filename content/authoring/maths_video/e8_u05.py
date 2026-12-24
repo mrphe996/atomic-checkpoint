@@ -223,8 +223,8 @@ PLAN = {
     notice=("Look at the words in bold. Are they about the past or the future?", "should have acted · shouldn't have let · ought to have done",
             "The past. The speakers criticise what happened or regret it.", "should have + past participle"),
     meaning="We use should have or shouldn't have plus a past participle to criticise past actions or to say we regret them. Ought to have means the same as should have.",
-    cues=[("Criticism: they didn't do it, but it was a good idea.", "They **should have acted**."),
-          ("Regret: we did it, but it was a mistake.", "We **shouldn't have waited**.")],
+    cues=[("Criticism judges a choice.", "They **should have acted**."),
+          ("Regret means wishing you had chosen differently.", "We **shouldn't have waited**.")],
     timeline=dict(marks=[(0.25, "the past", "#2F6FEB", "dot"), (0.75, "now", "#E8590C", "dot")], say=[
         ("Something happened, or didn't happen, in the past.", "They didn't act."),
         ("Now we criticise it or regret it.", "They should have acted.")]),

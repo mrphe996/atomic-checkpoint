@@ -133,7 +133,7 @@ OLD_131 = [None] * 4 + [   # the old recording, line by line (index = the line n
           "Hot rock in Earth's mantle moves in the same way, very slowly, carrying the tectonic plates with it.",
           'Pause and explain it in your own words.',
           "Earth's crust is made of huge rigid tectonic plates.",
-          'Below, in the mantle, hot magma rises, cools near the crust, and sinks again: a convection current.',
+          'Mostly solid mantle rock moves very slowly. Warmer rock rises and cooler rock sinks.',
           'These currents drag the plates slowly along.',
           'Where plates push together, rocks fold upwards into fold mountains.',
           'Where they pull apart or slide under one another, volcanoes form.',

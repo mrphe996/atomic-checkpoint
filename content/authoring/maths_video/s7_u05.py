@@ -191,7 +191,7 @@ VIDEOS["5.3"] = [
     ]),
     dict(kind="hook", title="Measure the diagonals", steps=[
         dict(say="The answer is: the two diagonals are equal. A shape with the correct sides can still lean over, like a parallelogram.", do=[SHAPE(PARA, x=60, y=160, w=500), T("right sides, but leaning ✗", x=110, y=510, color=RED)]),
-        dict(say="But when the two diagonals are the same length, the shape must be a rectangle, with 4 right angles.", do=[SHAPE(RECT, x=640, y=160, w=500, at=0.4), T("equal diagonals → a rectangle ✓", x=680, y=510, color=GREEN, at=1)]),
+        dict(say="Both pairs of opposite sides are equal, so we have a parallelogram. Equal diagonals now prove it is a rectangle.", do=[SHAPE(RECT, x=640, y=160, w=500, at=0.4), T("parallelogram + equal diagonals → rectangle ✓", x=680, y=510, color=GREEN, at=1)]),
     ]),
     dict(kind="recall", title="Using a protractor", steps=[
         dict(say="Remember how to use a protractor. Put its centre on the vertex of the angle.", do=[E("📐", 90, 160, 100), T("1. Centre on the **vertex**", x=230, y=190)]),
@@ -256,6 +256,6 @@ VIDEOS["5.3"] = [
         dict(say="To remember: perpendicular lines meet at 90 degrees, and parallel lines never meet.", do=[T("• Perpendicular: 90°. Parallel: never meet", x=80, y=170)]),
         dict(say="Use a set square or a protractor for perpendicular lines, and a sliding set square for parallel lines.", do=[T("• Set square or protractor; slide for parallels", x=80, y=250)]),
         dict(say="To draw a quadrilateral: sketch, draw one side, measure the angles, mark the lengths.", do=[T("• Sketch, one side, angles, lengths", x=80, y=330)]),
-        dict(say="Check with what you know: equal diagonals, equal opposite angles, and neighbours that add up to 180.", do=[T("• Check with the shape's properties", x=80, y=410)]),
+        dict(say="In parallelograms, opposite angles match and adjacent angles total 180 degrees. Rectangles also have equal diagonals.", do=[T("• Parallelogram: opposite angles equal. Rectangle: equal diagonals too", x=80, y=410)]),
     ]),
 ]

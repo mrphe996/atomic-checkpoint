@@ -958,7 +958,7 @@ OLD_65 = [None] * 1 + [   # the old recording, line by line (index = the line nu
           'It has completely different properties from the elements it is made of.',
           'Salt is a compound: a substance made of two or more elements chemically combined in a reaction.',
           'The elements cannot be separated just by picking them apart.',
-          'Water, vinegar, aspirin and baking soda are all compounds too.',
+          'Water, aspirin and baking soda are compounds. Vinegar is a mixture.',
           'We can write compounds with chemical formulae too.',
           'In carbon dioxide, CO2, the C with no number means one carbon atom, and O2 means two oxygen atoms.',
           'Solid carbon dioxide is called dry ice.',

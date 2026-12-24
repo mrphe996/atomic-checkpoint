@@ -363,7 +363,7 @@ OLD_71 = [None] * 4 + [   # the old recording, line by line (index = the line nu
           'Two blocks, each one cubic centimetre: one silver and one wood. Which is heavier?',
           'The silver block has a mass of 10.5 grams, but the wood only 0.9 grams.',
           'Density measures how much matter is packed into a space.',
-          'Silver has more atoms in each cubic centimetre, so it is denser than wood.',
+          'For the same volume, silver has more mass than wood, so it is denser.',
           'Very dense materials, like most metals, sink in water, while less dense materials, like wood, float.',
           "So why don't steel ships sink?",
           'Think about all the air inside the hull, which makes the ship as a whole less dense than water.',

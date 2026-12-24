@@ -247,7 +247,7 @@ PLAN = {
         ("The Blue team ___ (win) the relay.", "won", "A finished event: won.", None),
         ("___ the end, everyone had a picnic.", "In", "In the end introduces the final result.",
          ("At the end is for a place or a moment, like at the end of the race.", "in the end = finally")),
-        ("The Red team ___ (drop) the baton.", "dropped", "Drop has one vowel and one consonant, so we double the p: dropped.", None),
+        ("The Red team ___ (drop) the baton.", "dropped", "Drop ends in one short vowel sound and one consonant letter. Double the p in dropped.", None),
         ("___ lunch, the teams ran the relay.", "After", "After lunch tells us when.", None),
         ("More than two hundred explorers took ___.", "part", "Take part means join in an event.", None),
         ("The Blue team set a new Dome ___.", "record", "A record is the best result ever.", None)],

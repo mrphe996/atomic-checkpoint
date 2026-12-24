@@ -61,7 +61,7 @@ VIDEOS["6.2"] = [
        S("Your turn. What does the Moon travel around? Pause the video and choose.", pause="v62a", do=[PAUSE("What does the Moon travel around?")]),
        S("The Earth!", B("the Earth", x=80, y=340, color=GREEN))),
     SC("idea", "What the Moon is like",
-       S("The Moon is covered in grey rocks and dust. It has big round holes, called craters. There is no air and no water. Nothing lives there.", ART(MC, moon_close(), 520, 150, 460), HIDE(MC, ["cr", "fp"]), SHOW(MC, "cr", on="craters", pt=True), T("craters, no air, no water", x=80, y=200, w=440, on="no air"))),
+       S("The Moon is covered in grey rocks and dust. It has big round holes, called craters. There is no breathable air. Some craters hold ice.", ART(MC, moon_close(), 520, 150, 460), HIDE(MC, ["cr", "fp"]), SHOW(MC, "cr", on="craters", pt=True), T("craters · no air to breathe · ice in some craters · nothing lives there", x=80, y=200, w=440, on="no breathable"))),
     SC("ido", "Watch me",
        S("Watch me make craters. I drop pebbles into a tray of flour. Plop! Round holes, just like the craters made by rocks hitting the Moon.", ART(MC, moon_close(), 520, 150, 460), HIDE(MC, ["cr", "fp"]), SHOW(MC, "cr", on="Plop", pt=True), EMO("🪨", 90, 200, 70, on="pebbles"))),
     SC("wedo", "Together",

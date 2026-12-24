@@ -260,7 +260,7 @@ VIDEOS["11.2"] = [
 ]
 
 OLD_113 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
-          "Hold your hand near a lamp, and you'll feel it's warm.",
+          "Look at the heat shown around the lamp.",
           'The lamp transfers energy as light, which is useful, and as heat, which is wasted.',
           'Different lamps waste different amounts.',
           'An old tungsten bulb turns only 15 percent of its energy into light, and 85 percent into heat.',
