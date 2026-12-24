@@ -50,6 +50,10 @@ export async function handle(auth, body, env, f = fetch) {
   }
   const svc = env('SUPABASE_SERVICE_ROLE_KEY');
   const s = await f(`${env('SUPABASE_URL')}/storage/v1/object/sign/${v.doc ? 'lesson-docs' : 'lesson-videos'}/${path}`, { method: 'POST', headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 4 * 3600 }) });
+  if (!s.ok && env('SUPABASE_URL') === STAGING.url) {   // staging keeps only the files that are being tried out
+    const p = await f('https://camrubtiydncxqyjmkja.supabase.co/functions/v1/media', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: auth } : {}) }, body: JSON.stringify({ f: path }) });
+    return [p.status, await p.json()];
+  }
   if (!s.ok) return [s.status === 404 || s.status === 400 ? 404 : 502, { error: 'no_video' }];
   const j = await s.json();
   return [200, { url: `${env('SUPABASE_URL')}/storage/v1${j.signedURL}` }];

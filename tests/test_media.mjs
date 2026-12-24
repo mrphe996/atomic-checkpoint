@@ -55,4 +55,14 @@ assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'books
 assert.ok(calls.find(c => c.url.includes('/object/sign/')).url.endsWith('/sign/lesson-docs/books/c7u03/p0002.webp'));
 assert.deepStrictEqual(await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'read/m7u05.pdf' }, env, fake()), [403, { error: 'not_in_your_courses' }]);
 assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'read/m7u05.pdf' }, env, fake({ access: true })))[0], 200);
+// on staging: a file of its own store first (a film being tried out), everything else from production's gate, asked with the learner's own token
+const envS = k => ({ SUPABASE_URL: STG, SUPABASE_ANON_KEY: 'anon', SUPABASE_SERVICE_ROLE_KEY: 'svc' })[k] || '', staged = has => async (url, o) => {
+  if (url === PROD + '/functions/v1/media') { calls.push({ url, o }); return { ok: true, status: 200, json: async () => ({ url: PROD + '/signed' }) }; }
+  return fake({ access: true, sign: has ? 200 : 404 })(url, o); };
+const ask = has => handle('Bearer ' + jwt(STG + '/auth/v1'), { f: 'sc7/9-4-3.mp4?v=1' }, envS, staged(has));
+assert.deepStrictEqual(await ask(true), [200, { url: STG + '/storage/v1/object/sign/lesson-videos/x.mp4?token=t' }]);
+calls = []; assert.deepStrictEqual(await ask(false), [200, { url: PROD + '/signed' }]);
+const nx = calls.find(c => c.url === PROD + '/functions/v1/media'); assert.ok(JSON.parse(nx.o.body).f === 'sc7/9-4-3.mp4' && nx.o.headers.Authorization.startsWith('Bearer x.'));
+calls = []; assert.strictEqual((await handle(null, { f: 'sc7/9-4-3.mp4' }, envS, staged(false)))[0], 401); assert.ok(!calls.length, 'a visitor is refused before anything is asked');
+assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 's7/5-2.mp4' }, env, fake({ access: true, sign: 404 })))[0], 404);   // production itself asks nobody else
 console.log('media ok');
