@@ -27049,6 +27049,19 @@
    "use": "Art.svg('shop', size)"
   },
   {
+   "id": "art/safecross",
+   "kind": "asset",
+   "set": "art",
+   "name": "safecross",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('safecross', size)"
+  },
+  {
    "id": "art/trafficlight",
    "kind": "asset",
    "set": "art",
