@@ -86,9 +86,10 @@
   "22 Dec 19:15: Stages 1-2 complete (40 papers to print, web/content/pcp, answer keys as <id>.key.json: owner approved a key file the parent can open at any time). Check Progress now exists for every stage 1-9 in Maths and Science. No child has tried the print papers and nobody has checked a real printout.",
   "22 Dec 21:00: outside Progress Check: Stages 1-2 Practice, Advanced and Unit Tests rewritten and End of Unit Tests made for every unit of Stages 1-6 (67 new papers: Maths 1-2, Science 1-6). See progress/primary-3-6-plan.md.",
   "22 Dec 23:00: Stages 1-2 Practice and Unit Tests finished: all 3,849 questions read, 1,327 more rewritten, 569 pictures added. See progress/stage-1-6-tests.md.",
-    "24 Dec 18:20: family accounts, permissions, contracts and draft policies on staging, production waits for the owner and his lawyer. See standards/family-law.md. Video check and repairs went to ChatGPT.",
-    "24 Dec 19:45: first repairs of the outside check of 24 Dec on the trial branch codex-fix-24dec (transcript, three questions, four shared codes, ESL 2 Jobs) and three silent film drafts; waiting for Codex and the owner. See progress/ban-giao-24dec.md."
-  ],
+  "24 Dec 18:20: family accounts, permissions, contracts and draft policies on staging, production waits for the owner and his lawyer. See standards/family-law.md. Video check and repairs went to ChatGPT.",
+  "24 Dec 19:45: first repairs of the outside check of 24 Dec on the trial branch codex-fix-24dec (transcript, three questions, four shared codes, ESL 2 Jobs) and three silent film drafts; waiting for Codex and the owner. See progress/ban-giao-24dec.md.",
+  "24 Dec 21:10: branch codex-fix-24dec, second round after Codex's re-check: T03, T04, R01-R04, L34, guest preview, keyboard and the text of S35 repaired and tested; own trial server api-trial; seven silent drafts wait for a voice limit (780 characters). Not in staging. Table: progress/ban-giao-24dec.md."
+ ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",
   "deleted": [

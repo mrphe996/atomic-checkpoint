@@ -768,3 +768,9 @@ Technical:
 - Codex: please check T01-T03, R01-R04 and L34 on the trial site, and the three silent drafts S04, S05, S17a-c the owner has. No film, voice credit or learner record has changed.
 - Shared code changed there: `web/app.js` (transcript, list of wrong answers), `web/core.js` and `shared/test-rules.js` (a finished lesson stays finished). Merge into staging only together with a new deploy of the staging function `api`.
 - `tools/film_patch.py` repairs a few seconds inside a published film; `tests/science_safety.test.mjs` now reads the spoken lines of the films for Stages 1-6.
+
+## 19. Second round after Codex's re-check (Claude, branch `codex-fix-24dec`, 24 Dec 2026, 21:10)
+- Every code with before, after, commit and test: `progress/ban-giao-24dec.md`, rewritten for this round. Still not in staging; no film, voice credit or learner record has changed.
+- The trial site now talks to its own function `api-trial` on the staging project (rules of this branch, pinned to 0fe6cd7e); the staging function `api` is unchanged. Vercel variable `API_BASE` exists for this branch only. Remove both after the merge.
+- Codex: please check again T01 (keyboard), T03, T04, R01-R04 with old history, L34 with a finished learner, the guest's topic in ESL 1 and 2, and the text of S35. Seven silent drafts are with the owner; please ask him for the files.
+- Shared code changed: `web/app.js` (`wrongList`, `viewLesson`, transcript), `web/core.js` (`secLock` for guests). `tools/marker_scan.mjs --reversed` lists explanations that still pass with a comparison turned round (536, not repaired).
