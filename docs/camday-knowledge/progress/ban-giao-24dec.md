@@ -34,7 +34,8 @@ Tín dụng giọng đọc đã dùng: **0**. Phim MP4 đã đổi: **0**.
 2. S17a theo lệnh bỏ mất “lighted splint”, trong khi câu k5 hỏi ghép “a lighted splint gives a squeaky pop”. Đề nghị: “Watch only. These tests are for trained teachers. A lighted splint gives a squeaky pop: that means hydrogen.”
 3. Câu 122,65 s (“Now mix two clear solutions…”): thay thêm thì tổng là 33,6 s, vượt mức 30 s nên tách ra chờ duyệt.
 4. T02: “ABO/Rh type” chưa được dạy trong bài; dễ hiểu hơn: “Which blood group is called the universal red cell donor?”. Hai cách viết đúng “group O negative”, “blood group O negative” vẫn bị chấm sai vì lệnh giữ đúng 6 cách viết.
-5. S35a–b chưa sửa: phim, bài đọc và các câu r07, p18, n11, a05 của Science 8 2.3 vẫn nói máu O âm an toàn cho mọi người.
+5. Jobs (L34) cần duyệt riêng trước khi tính hoàn thành: trong nhánh thử, bài tranh được tính là đã học khi trẻ làm xong hai câu hỏi; mục tiêu của bài vẫn cần làm hết Practice.
+6. S35a–b chưa sửa: phim, bài đọc và các câu r07, p18, n11, a05 của Science 8 2.3 vẫn nói máu O âm an toàn cho mọi người.
 
 ## 4. Tìm thấy thêm khi quét phụ đề (chưa sửa, không có trong danh sách 212 dòng)
 
@@ -42,7 +43,11 @@ Tín dụng giọng đọc đã dùng: **0**. Phim MP4 đã đổi: **0**.
 - Lời hướng dẫn thí nghiệm nên có câu “chỉ xem / giáo viên làm mẫu”: Science 7 · 8.1 (173,60 s, que đóm cháy gần hydrogen), Science 7 · 6.2 (194,29 s, đèn Bunsen), Science 9 · 1.1 (219,06 s, ethanol), Science 9 · 7.2 (108,24 s, axit sulfuric).
 - `tests/science_safety.test.mjs` nay đọc 58.800 dòng lời phim của Stage 1–6 và báo lỗi nếu có thêm câu ra lệnh chạm, cắt, cầm lửa, điện.
 
-## 5. Trước khi nhập vào staging
+## 5. Phép thử chung trên nhánh này (24/12, 19:33–19:43)
+
+`e2e_transcript` 28/28 · `e2e_redo` 27/27 · `stop_answers` đạt · `e2e_esl_jobs` 18/18 (máy tính và điện thoại) · `e2e_sci_video` cho Science 8 2.3 và 9.2: 142/142 · `e2e_mobile` 136/136 · `e2e_family` 84/84 · 14 bài thử nội dung bằng node đạt. Trang thử chạy đúng tệp của nhánh (so dấu 12 tệp). Chưa xem trang thử bằng trình duyệt thật trên máy của thầy vì máy đang tắt.
+
+## 6. Trước khi nhập vào staging
 
 - Triển khai lại hàm `api` của staging (nội dung mới của ESL 2 2.2 và quy tắc “đã học xong thì vẫn là xong”). Trước đó, Unit 2 Test của ESL 2 trên trang thử vẫn đòi hai câu của phim cũ.
 - Mới đọc phần viết và 21 lệnh ưu tiên của bản kiểm định; các dòng còn lại trong 212 dòng chưa xử lý (T04, E00–E02, S20, S21, S35, 10 đoạn Grammar ESL 2, 62 phim mang số cũ …).
