@@ -45,7 +45,7 @@ u11s2p04 | What moves along a wire?
 u11s2p05 | The blades are moving. Which store does movement belong to?
 u11s2p12 | It gets slower and higher. Which store empties and which one fills?
 u11s2a4 | Energy cannot be destroyed. What happens to the store in the fuel?
-u11s3r3 | Put your hand near a working machine. What do you feel? What do you hear?
+u11s3r3 | Think of a working motor. It gets warm. What do you hear?
 u11s3r5 | Is it about how fast the machine is, or about how little it wastes?
 u11s3p02 | You wanted light from the lamp. What else does it give out?
 u11s3p10 | More than 100% would mean more energy out than in. Is that possible?

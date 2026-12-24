@@ -53,7 +53,7 @@ mcs("p", [
 ])
 u.mt("p", "Match the plate movement to the feature.", [("Push together", "fold mountains"), ("Slip past", "earthquakes"), ("Pull apart", "volcanoes and ridges")])
 u.ms("p", "Select ALL the events caused by moving plates.", ["Earthquakes", "Volcanoes", "Fold mountains"], ["Tides", "Seasons"])
-u.gd("p", "Rises or sinks in the mantle?", "Movement", [("Hot, less dense magma", "Rises"), ("Cooler, denser magma", "Sinks")])
+u.gd("p", "Rises or sinks in the mantle?", "Movement", [("Hot, less dense mantle rock", "Rises"), ("Cooler, denser mantle rock", "Sinks")])
 u.ex("a", "Explain why the Atlantic Ocean is slowly getting wider.", [("plates pulling apart at mid-Atlantic", ["pull apart|apart|ridge"]), ("magma rises and forms new crust", ["magma|new crust|new rock"]), ("driven by convection currents", ["convect"])],
      "At the Mid-Atlantic Ridge the plates are pulling apart, driven by convection currents. Magma rises and cools to form new crust, so the ocean slowly widens.")
 u.nm("a", "The Atlantic widens 2.5 cm a year. How many kilometres wider will it be in 1 million years? (100 000 cm = 1 km)", 25, "km")

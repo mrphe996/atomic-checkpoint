@@ -209,7 +209,7 @@ READ["10.4"] = L(
       "Our understanding of gravity grew over many centuries.",
       table=[["Who", "When", "Idea"],
              ["Brahmagupta", "about 1400 years ago, India", "objects fall because the Earth attracts them"],
-             ["Galileo Galilei", "about 1600, Italy", "objects of the same shape and size fall at the same rate, whatever their weight"],
+             ["Galileo Galilei", "about 1600, Italy", "without air resistance, objects fall at the same rate, whatever their mass"],
              ["Isaac Newton", "1687, England", "the law of universal gravitation: all masses attract each other"]],
       then=["Newton wrote that he could see further because he stood 'on the shoulders of giants' – he built on the work of scientists before him."]),
     K("Key points",

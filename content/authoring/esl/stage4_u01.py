@@ -44,7 +44,7 @@ W champion | the winner of a big competition | @champion
 W score | the points you get in a game | @score
 W throw | to send a ball through the air | @throw
 W run | to move very fast on your legs | @run
-G Verb + -ing and verb + to | After enjoy, love and like, use verb + -ing: She enjoys swimming. After hope, want and learn, use to + verb: He wants to win. | Sara loves running. / She hopes to be a champion.
+G Verb + -ing and verb + to | After enjoy, love and like, use verb + -ing: She enjoys swimming. After love and like, to + verb is right too. After hope, want and learn, use to + verb: He wants to win. | Sara loves running. / She hopes to be a champion.
 g Sara enjoys ___ with her friends. | racing | to race, race | enjoy + -ing.
 g She hopes ___ a medal one day. | to win | winning, win | hope + to + verb.
 g Leo loves ___ in the sea. | swimming | to swim, swims | love + -ing.

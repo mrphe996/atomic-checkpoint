@@ -94,7 +94,7 @@ QS["11.3"] = {
                     [("tungsten bulb", "15%"), ("fluorescent lamp", "80%"), ("LED", "90%")],
                     hint="The LED is the most efficient.", reason="The more energy that becomes light, the more efficient the lamp.", skill="Data"),
     "s7u11v3k4": cloze("s7u11v3k4q", O, "Complete the sentence.", "Most energy transfers waste some energy to the surroundings, usually as {0} or {1}.",
-                       [["heat", "sound", "thermal"], ["sound", "heat", "thermal"]], "What can you feel near a lamp, and hear near a fan?", "Wasted energy is usually heat or sound."),
+                       [["heat", "sound", "thermal"], ["sound", "heat", "thermal"]], "A lamp warms the air around it. What do you hear from a fan?", "Wasted energy is usually heat or sound."),
     "s7u11v3k5": cloze("s7u11v3k5q", O, "Complete the sentences.", "Wasted energy spreads out, or {0}, and becomes less useful. {1} tells us how much of the energy we put in is transferred usefully.",
                        [["dissipates", "dissipate"], ["efficiency", "Efficiency"]], "Starts with d…; starts with e…", "Energy dissipates; efficiency = how much is transferred usefully."),
     "s7u11v3k6": mc("s7u11v3k6q", "M", O, "Each lamp gives about the same light. Which would cost the least to run?",

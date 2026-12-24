@@ -101,7 +101,7 @@ u.stop("a quarter should be protein", "What fraction of a healthy plate should b
 # ---------------------------------------------------------------- 1.3
 u.sec("1.3", "O4")
 u.gd("r", "Healthy or unhealthy habit?", "Habit", [("Sleeping about 8 hours", "Healthy"), ("Smoking", "Unhealthy"), ("Regular exercise", "Healthy"), ("Eating lots of salty snacks", "Unhealthy")])
-u.mt("r", "Match each substance in tobacco smoke to its effect.", [("Nicotine", "is addictive and raises heart rate"), ("Carbon monoxide", "stops blood carrying oxygen"), ("Tar", "coats the lungs and can cause cancer")])
+u.mt("r", "Match each substance in tobacco smoke to its effect.", [("Nicotine", "is addictive and raises heart rate"), ("Carbon monoxide", "reduces the oxygen the blood can carry"), ("Tar", "coats the lungs and can cause cancer")])
 u.ex("r", "Explain why a pregnant woman should not drink alcohol or smoke.", [("alcohol can damage the baby's brain", ["brain|damage"]), ("slows the baby's growth", ["growth|grow|small"]), ("smoking reduces oxygen to the baby", ["oxygen|carbon monoxide"])],
      "Alcohol can damage the baby's brain and slow its growth, and smoking means carbon monoxide reduces the oxygen reaching the baby, so it may grow less well.")
 u.mc("r", "Why should you warm up before exercise?", "To prepare muscles and joints and reduce injury", ["To burn more sugar", "To feel tired", "To stop sweating"])
@@ -118,7 +118,7 @@ for p, r, w in [
     ("A lack of protein, calcium and vitamin D can…", "stunt growth and weaken bones", ["make hair grow faster", "improve sleep", "cure illness"]),
     ("Alcohol can lead to…", "addiction and brain damage", ["stronger muscles", "better memory", "healthy growth"]),
     ("Nicotine is…", "addictive", ["a vitamin", "a mineral", "a protein"]),
-    ("Carbon monoxide in smoke…", "stops the blood carrying oxygen", ["cleans the lungs", "makes bones strong", "adds vitamins"]),
+    ("Carbon monoxide in smoke…", "reduces the amount of oxygen the blood can carry", ["cleans the lungs", "makes bones strong", "adds vitamins"]),
     ("Tar from tobacco increases the risk of…", "lung cancer", ["strong bones", "good eyesight", "faster growth"]),
     ("Vaping is…", "harmful to health", ["a healthy habit", "a type of exercise", "a source of vitamins"]),
     ("Clearing forests for grazing animals is called…", "deforestation", ["photosynthesis", "respiration", "digestion"]),

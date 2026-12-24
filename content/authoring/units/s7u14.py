@@ -84,7 +84,7 @@ S2_PRAC = [
     mc("u14s2p08", "H", "O2", "Why do coastal people need to know when very high tides are coming?", "To protect homes from flooding as sea levels rise", [("To go swimming", "No."), ("To plant crops", "No."), ("To see eclipses", "No.")]),
     gd("u14s2p09", "M", "O2", "Tide type", ["Tide"], [("Full Moon or new Moon (in line)", ["Spring"]), ("Half Moon (right angle)", ["Neap"])], skill="Figure"),
     mc("u14s2p10", "H", "O2", "The Moon orbits Earth because of…", "Earth's gravity", [("the Sun's light", "No."), ("tides", "No."), ("magnetism", "No.")]),
-    mc("u14s2p11", "H", "O2", "Each place passes through two bulges a day because…", "Earth rotates once every 24 hours", [("the Moon orbits twice a day", "No."), ("the Sun moves", "No."), ("there are two Moons", "No.")]),
+    mc("u14s2p11", "H", "O2", "Most places pass through two bulges a day because…", "Earth rotates once every 24 hours", [("the Moon orbits twice a day", "No."), ("the Sun moves", "No."), ("there are two Moons", "No.")]),
     mc("u14s2p12", "M", "O2", "The Moon's gravity pulls on…", "Earth, including its oceans", [("only rocks", "No."), ("only the Sun", "No."), ("nothing", "No.")]),
     nm("u14s2p13", "H", "O2", "High tides about every 12.4 h. If high tide is at 06:00, roughly when (hours after midnight) is the next? (1 d.p.)", 18.4, "hours", tol=0.1),
     mc("u14s2p14", "H", "O2", "How many spring tides happen in about 28 days?", "Two", [("One", "No."), ("Four", "No."), ("Twenty-eight", "No.")]),
