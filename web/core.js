@@ -210,7 +210,7 @@
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)
-  const videoDone = (st, s) => vstate(st, s.id).completed && stopsLeft(st, s).length === 0;
+  const videoDone = (st, s) => vstate(st, s.id).completed;   // set only when every pause question was answered; it stays when a lesson gets other questions later (no learner is sent back)
   const reqLeft = (st, s) => s.req.filter(q => !((st.items[q.id] || {}).done));
   const reqDone = (st, s) => s.req.length - reqLeft(st, s).length;   // ESL Stages 1-2 have 9-15 Core questions a topic, not 8
   const secDone = (st, s) => videoDone(st, s) && reqLeft(st, s).length === 0;

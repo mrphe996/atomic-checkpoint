@@ -923,8 +923,8 @@
   // the grammar part of the lesson video, played on the page from its start to its end; the place is remembered per lesson
   function gramVideo(s, g) {
     const V = g.v || s.lv; st.grpos = st.grpos || {};
-    const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
-    const cap = el('p', { class: 'cap', style: 'margin:6px 0 0' }); let last = 0;
+    const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': g.label || `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
+    const cap = el('p', { class: 'cap', style: 'margin:6px 0 0', hidden: !!V.burned }); let last = 0;
     setVideo(v, V, `#t=${g.from},${g.to}`);
     v.addEventListener('loadedmetadata', () => { const p = st.grpos[s.id]; v.currentTime = p > g.from && p < g.to - 1 ? p : g.from; });
     v.addEventListener('timeupdate', () => { const t = v.currentTime;
@@ -1525,6 +1525,8 @@
     });
     if (s.pdf && s.pdf.length) body.append(pdfCard(s));   // at the end: back to the document, then Start practice
     drawStatus();
+    // an older film kept beside a lesson that no longer uses it: plays without pause questions and does not count
+    if (s.xv) m.append(el('section', { class: 'card', id: 'extraFilm' }, el('p', { class: 'eyebrow', style: 'margin:0' }, 'Extra film'), el('h2', { style: 'margin:4px 0 6px' }, s.xv.title), el('p', { class: 'muted', style: 'margin:0 0 12px' }, 'You do not need this film to finish the lesson.'), gramVideo(s, { name: s.xv.title, v: s.xv, from: 0, to: s.xv.dur, kid: true, label: 'Extra film: ' + s.xv.title })));
   }
 
   /* ---------- Speaking room (ESL): a spoken conversation with the Camday tutor about the lesson topic ----------

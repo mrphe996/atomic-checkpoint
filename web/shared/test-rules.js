@@ -34,8 +34,7 @@
     if (unit && isOpen(unit)) return [];
     const out = []; state = state || {}; const video = state.video || {}, items = state.items || {};
     for (const s of content.sections) {
-      const vs = video[s.id] || {}; const stopsLeft = s.stops.filter(x => !((vs.stops || {})[x.id] || {}).done).length;
-      if (!vs.completed || stopsLeft) out.push({ kind: 'video', sec: s.id });
+      if (!(video[s.id] || {}).completed) out.push({ kind: 'video', sec: s.id });   // as Core.videoDone: a finished lesson stays finished when its questions change
       s.req.forEach((q, i) => { if (!(items[q.id] || {}).done) out.push({ kind: 'core', sec: s.id, idx: i, id: q.id }); });
     }
     return out;

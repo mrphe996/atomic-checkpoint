@@ -1,0 +1,47 @@
+"""ESL Stage 2, lesson 2.2 Jobs (Codex check L34): the lesson teaches jobs, not the clothes film it used to play.
+  - the lesson opens on its cards, two questions about the job, then Practice; nothing about a coat or Grandpa is needed
+  - leaving and coming back keeps the answers; the older film stays as an extra and does not count
+  - Grammar opens on its own rule, without a clip of another lesson
+  - a learner who finished the lesson with the old film is not sent back, on the page or by the server's rule
+Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_esl_jobs.py   (PHONE=1 for a phone)"""
+import os, sys, json, subprocess
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []; ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+def ok(c, m): LOG.append(bool(c)); print(('PASS  ' if c else 'FAIL  ') + m, flush=True)
+d = json.load(open(os.path.join(ROOT, 'web/content/stage22-unit02.json'))); s = next(x for x in d['sections'] if x['id'] == '2.2')
+need = json.dumps([s['stops'], s['req'], s['prac'], s['lesson'], s['grq']]).lower()
+ok('lv' not in s and s['xv']['src'].startswith('media/mv/e2/0-7.mp4'), 'the clothes film is an extra, not the lesson film')
+ok(not [w for w in ('coat', 'grandpa', 'postcard', 'wearing a', 'scarf') if w in need], 'no coat, scarf, postcard or Grandpa in what a learner must do')
+ok(all(w in need for w in ('she is a firefighter', 'she works at a fire station', 'she uses a hose')), 'the three sentences are taught')
+ok(not json.load(open(os.path.join(ROOT, 'web/media/mv/index.json')))['e2']['2.2']['up'], 'apply.py e2 does not attach the old film again')
+SIGNUP = "(async()=>{ await Backend.signUp({email:'jobs@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); Backend.devTester(Core.cur().id); await Core.boot(Core.C); await Core.switchStage(22); await Core.switchUnit(2); })()"
+def go(pg, r):
+    x = pg.locator('.tp-x').first   # the tap room is left by its own button, and asks once more in the middle of a round
+    if x.count() and x.is_visible(): x.click(); pg.wait_for_timeout(500)
+    if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(500)
+    pg.evaluate(f"location.hash='#x';location.hash='#{r}'"); pg.wait_for_timeout(700)
+def pick(pg, n, word): c = pg.locator('.lcheck').nth(n); c.locator('.opt', has_text=word).click(); c.locator('button', has_text='Check answer').click(); pg.wait_for_timeout(300); return c
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); phone = os.environ.get('PHONE') == '1'
+    c = b.new_context(viewport={'width': 390, 'height': 800} if phone else {'width': 1280, 'height': 800}, is_mobile=phone, has_touch=phone); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core && window.StudyCore'); pg.evaluate(SIGNUP); pg.wait_for_timeout(1200); go(pg, 'v-2-2')
+    t = pg.inner_text('#main'); ok(all(w in t for w in ('She is a firefighter.', 'She works at a fire station.', 'She uses a hose.')) and pg.locator('.lblock svg image, .lblock .fig svg, .lblock svg.art').count() >= 4, 'the lesson opens on its picture cards')
+    ok(pg.is_disabled('#lessonDone') and not pg.query_selector('#lessonVideo'), 'it cannot be finished before the questions, and offers no film as the lesson')
+    w = pick(pg, 0, 'at a school'); ok('Teachers work at a school' in w.inner_text(), 'a wrong tap says why')
+    go(pg, 'u-2'); go(pg, 'v-2-2'); w = pg.locator('.lcheck').nth(0); ok(pg.evaluate("Core.vstate(Core.cur(),'2.2').stops['2.2-k1'].tries") == 1, 'leaving and coming back keeps the try')
+    pick(pg, 0, 'at a fire station'); pick(pg, 1, 'a hose'); ok(not pg.is_disabled('#lessonDone'), 'fire station and hose chosen from the pictures: the lesson can be finished')
+    v = pg.locator('#extraFilm video'); ok(v.count() == 1 and 'What are you wearing?' in pg.inner_text('#extraFilm') and not pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2'))"), 'the old film is there as an extra and has finished nothing')
+    pg.click('#lessonDone'); pg.wait_for_timeout(300); ok(pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2'))") and not pg.evaluate("Core.secDone(Core.cur(), Core.sec('2.2'))"), 'finished lesson, but the goal still needs its Practice')
+    pg.click('#toPractice'); pg.wait_for_timeout(900); ok(pg.evaluate("location.hash") == '#ex-2-2' and 'locked' not in pg.inner_text('body').lower()[:4000], 'Practice of Jobs opens')
+    go(pg, 'gr-2-2'); ok(pg.evaluate("location.hash") == '#gr-2-2' and not pg.locator('video').count() and 'She uses' in pg.inner_text('.tp-room'), 'Grammar opens on the rule of this lesson, without a clip about clothes')
+    ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'nothing is wider than the screen')
+    # history: finished with the old film (its two pauses), never saw the new questions
+    old = pg.evaluate("""() => { const st = Core.cur(); st.video['2.2'] = { pos: 0, completed: true, stops: { '5.2-k1': { done: true, ok: true, tries: 2, everWrong: true }, '5.2-k2': { done: true, ok: true, tries: 1 } } }; st.stopsWrong = { e2u05s2k01: true }; Core.persist();
+      return [Core.videoDone(st, Core.sec('2.2')), JSON.stringify(st.video['2.2'].stops['5.2-k1'])]; }""")
+    ok(old[0] and '"everWrong":true' in old[1], 'a learner who finished with the old film stays finished; the record is not touched')
+    go(pg, 'profile'); ok(pg.inner_text('#tileWrong small').startswith('0 '), 'and the coat question does not come back under Jobs')
+    ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
+r = subprocess.run(['node', '-e', """const R=require('./shared/test-rules.js'),C=JSON.parse(require('fs').readFileSync('web/content/stage22-unit02.json')),v={};for(const s of C.sections)v[s.id]={completed:true,stops:{}};
+const items=Object.fromEntries(C.sections.flatMap(s=>s.req).map(q=>[q.id,{done:true}]));const a=R.missingForTest(C,{video:v,items},'stage22-unit02').length;delete v['2.2'];const b=R.missingForTest(C,{video:v,items},'stage22-unit02');console.log(a,b.length,b[0].sec)"""], cwd=ROOT, capture_output=True, text=True).stdout.split()
+ok(r == ['0', '1', '2.2'], f"the server's rule for the Unit Test agrees {r}")
+print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

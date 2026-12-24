@@ -66,7 +66,7 @@ test('reserve: never in Practice or the worksheet, always found by id, keeps its
   const app = fs.readFileSync(ROOT + 'web/app.js', 'utf8'), core = fs.readFileSync(ROOT + 'web/core.js', 'utf8');
   assert.match(app, /function findQ\(id\) \{[^\n]*s\.reserve/, 'findQ (results, review lists) must search reserve');
   assert.match(app, /const qIn = [^\n]*s\.reserve/, 'qIn (review cards) must search reserve');
-  assert.match(app, /const wrongList = \(\) => allQs\(true\)/); assert.match(app, /const qs = allQs\(true\)\.filter\(q => q\.obj === o\)/);
+  assert.match(app, /const wrongList = [^\n]*\n\s*return allQs\(true\)/); assert.match(app, /const qs = allQs\(true\)\.filter\(q => q\.obj === o\)/);
   assert.match(app, /const allQs = past => [^\n]*past \? s\.reserve/);
   assert.match(core, /s\.req\.concat\(s\.prac, s\.adv, \(s\.reserve \|\| \[\]\)\.filter/, 'XP keeps counting a question moved to reserve');
 });

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "layers": [
   "bg",
   "char",
@@ -4663,7 +4663,8 @@
    "set": "art",
    "name": "planet",
    "keywords": [
-    "planets"
+    "planets",
+    "the planet mars"
    ],
    "size": [
     120,
@@ -27680,6 +27681,8 @@
    "keywords": [
     "earth",
     "globes",
+    "our planet",
+    "the planet",
     "the world"
    ],
    "size": [
@@ -28044,6 +28047,32 @@
    ],
    "animated": true,
    "use": "Art.svg('ladder', size)"
+  },
+  {
+   "id": "art/firestation",
+   "kind": "asset",
+   "set": "art",
+   "name": "firestation",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('firestation', size)"
+  },
+  {
+   "id": "art/hose",
+   "kind": "asset",
+   "set": "art",
+   "name": "hose",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hose', size)"
   },
   {
    "id": "art/one",
