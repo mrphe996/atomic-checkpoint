@@ -27,3 +27,11 @@ test('the coin ray obeys refraction (n = 1.33) and clears the rim of the cup', (
   const rimX = cx - 60, rimY = cy - 100, at = (x0, y0, x1, y1) => y0 + (rimX - x0) * (y1 - y0) / (x1 - x0);
   assert.ok(at(sx, sy, ex, ey) < rimY, 'with water the ray passes above the rim'); assert.ok(at(cx + 30, cy - 6, ex, ey) > rimY, 'without water the cup is in the way');
 });
+test('the pan is dry when the salt is back', () => {
+  const [, h, dh, y, dy] = SRC.s6u02.match(/'height', (\d+) - k \* (\d+)\); water\.setAttribute\('y', (\d+) \+ k \* (\d+)\)/).map(Number);
+  assert.deepEqual([h - 10 * dh, y + 10 * dy], [0, h + y]);
+});
+test('in the guides the result comes after the hand has pressed the button, and a panel opens with its own words', () => {
+  assert.match(SRC.s6u02, /await a\.hand\(\[480, 508\]\);[^;]*;? ?await doCool\(\)/); assert.match(SRC.s6u05, /await a\.hand\(\[820, 560\]\); flip\(\)/);
+  assert.match(SRC.s4u06, /if \(!api\.demoing\) setTimeout\(\(\) => show\(2\)/); assert.match(SRC.s4u06, /show\(2\); await say\('Goal three/);
+});

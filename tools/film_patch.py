@@ -201,7 +201,7 @@ def final(film, name, out, clips):
         parts = [(round(c["win"][0] * FPS), round(c.get("tail", c["win"][1]) * FPS), lambda k0, n: (f.tobytes() for f in passage(film, c, FPS, k0, n, talk=talk)), "rgb24")]
     keys = [round(float(x.strip(",")) * FPS) for x in probe(film, "-select_streams", "v", "-skip_frame", "nokey", "-show_entries", "frame=pts_time").split()] + [total]
     tags = json.loads(probe(film, "-select_streams", "v", "-show_entries", "stream=pix_fmt,color_range,color_space,chroma_location", of="json"))["streams"][0]
-    ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", tags["pix_fmt"], "-color_range", tags["color_range"], "-colorspace", tags["color_space"], "-chroma_sample_location", tags["chroma_location"], "-x264-params", "stitchable=0", "-vf", "setsar=1"]   # the same headers as tools/maths_video/build.py gives
+    ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", tags["pix_fmt"], "-color_range", tags["color_range"], "-colorspace", tags["color_space"], "-chroma_sample_location", tags["chroma_location"], "-x264-params", f"stitchable={int(b' stitchable=1' in open(film, 'rb').read())}", "-vf", "setsar=1"]   # the same headers as tools/maths_video/build.py gives; the encoder wrote its settings into the film
     head = lambda f: [x for x in subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-map", "0:v", "-c", "copy", "-bsf:v", "h264_mp4toannexb", "-frames:v", "1", "-f", "h264", "-"], capture_output=True, check=True).stdout.split(b"\0\0\1") if x and x[0] & 31 in (7, 8)]
     files, at = [], 0
     def copy(a, b):   # no picture looks past a key frame, so the packets a … b-1 are the pictures a … b-1
@@ -273,11 +273,21 @@ def differ(o, n):
     m[:11] = m[133:] = False; return m
 
 
+def tails(old, caps, c):
+    """speech that goes although its sentence is not replaced (the window of M62 first began inside "0.25" and took "two five" away)"""
+    e = np.sqrt((old[:len(old) // 240 * 240].reshape(-1, 240) ** 2).mean(1)); out = []
+    for p, q in c["mute"]:
+        first = next((t for t, _ in caps if t >= p - .3), p); loud = np.quantile(e[int(max(0, p - 6) * 100):int((q + 6) * 100)], .85) * .2
+        s = (e[int(p * 100):max(int(p * 100), int(first * 100) - 8)] > loud).sum() / 100 - sum(max(0, min(first, b) - max(p, a)) for a, b, _ in c.get("keep", []))
+        if s > .12: out.append(f"{s:.2f} s of speech between {p} s and the first replaced sentence ({first} s) go too: is that wanted?")
+    return out
+
+
 def swapped(film, name, c, FPS, total, d):
     """{number: (blocks, new picture)} for the pictures of the film that change"""
     from concurrent.futures import ProcessPoolExecutor
     tag, course, unit, sec = c["film"]; root = os.path.dirname(HERE); lv = next(s for s in json.loads(subprocess.run(["git", "-C", root, "show", f"{BEFORE}:web/content/stage{course}-unit{unit:02d}.json"], capture_output=True, check=True).stdout)["sections"] if s["id"] == sec)["lv"]
-    open(d + "/old.pcm", "wb").write(pcm(film).astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
+    old = pcm(film); [print(f"{name}: {x}") for x in tails(old, lv["captions"], c)]; open(d + "/old.pcm", "wb").write(old.astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
     subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); spans = json.load(open(d + "/res.json"))["spans"]; new, off = {}, []
     with ProcessPoolExecutor(2) as pool:
         def both(numbers): a, b = [pool.submit(shots, f"{d}/{x}.html", FPS, numbers) for x in "ON"]; return a.result(), b.result()

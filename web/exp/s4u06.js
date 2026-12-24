@@ -49,7 +49,7 @@
       }
       const set1 = circuit(P[1]); const set2 = circuit(P[2]);
       const seen1 = new Set(), seen2 = new Set();
-      const s1 = into(P[1], () => slider(svg, 300, 500, 360, 1, 3, 1, 2, v => { set1(v, 1); seen1.add(v); if (seen1.has(1) && seen1.has(3) && !api.is('cells')) { api.done('cells', 'More cells push more electricity round, so the bulb is brighter.'); setTimeout(() => show(2), 1300); } }, api, { title: 'Number of cells', label: 'cells' }));
+      const s1 = into(P[1], () => slider(svg, 300, 500, 360, 1, 3, 1, 2, v => { set1(v, 1); seen1.add(v); if (seen1.has(1) && seen1.has(3) && !api.is('cells')) { api.done('cells', 'More cells push more electricity round, so the bulb is brighter.'); if (!api.demoing) setTimeout(() => show(2), 1300); } }, api, { title: 'Number of cells', label: 'cells' }));
       const s2 = into(P[2], () => slider(svg, 300, 500, 360, 1, 3, 1, 2, v => { set2(1, v); seen2.add(v); if (seen2.has(1) && seen2.has(3) && !api.is('bulbs')) api.done('bulbs', 'More bulbs share the same cell, so each bulb is dimmer.'); }, api, { title: 'Number of bulbs', label: 'bulbs' }));
       s1.set(2, true); set1(2, 1); s2.set(2, true); set2(1, 2);
       function hint(mid) {
@@ -64,7 +64,7 @@
         await say('Hello! Let us test some circuits.'); await cue(0, 2200);
         await say('Goal one. If the tester bulb lights up, the object is a conductor. Metals conduct. Plastic, wood and rubber do not.'); await A.all(a.hand); await cue(1, 1500);
         await say('Goal two. Add more cells and the bulb gets brighter.'); await slide(s1, 1, a.hand); await slide(s1, 3); await cue(2, 1700);
-        await say('Goal three. Add more bulbs and they share the energy, so each one is dimmer.'); await slide(s2, 1, a.hand); await slide(s2, 3); await cue(3, 1500);
+        show(2); await say('Goal three. Add more bulbs and they share the energy, so each one is dimmer.'); await slide(s2, 1, a.hand); await slide(s2, 3); await cue(3, 1500);
       }
       async function auto() { await A.all(); await api.wait(1500); await slide(s1, 1); await slide(s1, 3); await api.wait(1500); await slide(s2, 1); await slide(s2, 3); }   // tests only
       const report = () => ['Metals conduct electricity; plastic, wood and rubber are insulators.', 'More cells make a bulb brighter.', 'More bulbs in the same circuit make each one dimmer.'];

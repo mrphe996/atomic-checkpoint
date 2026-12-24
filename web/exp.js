@@ -108,8 +108,8 @@
       if (opts.keep) { wrap.dataset.demoDone = '1'; return; }
       api.say('That is how it works. Now it is your turn.', 'ok'); await wait(1800); setup();
     }
-    // the pointing hand: moves to `from`, presses, carries to `to` (a drag) or taps, then lets go
-    api.hand = async (from, to) => {
+    // the pointing hand: moves to `from`, presses, carries to `to` (a drag, with the piece `it` when given) or taps, then lets go
+    api.hand = async (from, to, it) => {
       const svg = bench.querySelector('svg'); if (!svg || !from) return;
       let h = svg.querySelector('.xp-hand');
       if (!h) h = S('g', { class: 'xp-hand', 'pointer-events': 'none' }, S('circle', { class: 'xp-ring', r: 20, fill: 'none', stroke: '#F3BF69', 'stroke-width': 6, opacity: 0 }),
@@ -117,10 +117,10 @@
       svg.append(h); h.style.opacity = 1;
       const set = (x, y, s = 1) => h.setAttribute('transform', `translate(${x} ${y}) scale(${s})`);
       const ring = h.querySelector('.xp-ring');
-      const glide = (a, b, ms) => { const t0 = performance.now(); return new Promise(res => { const f = t => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; set(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); }); };
+      const glide = (a, b, ms, w) => { const t0 = performance.now(); return new Promise(res => { const f = t => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e; set(x, y); if (w) w.place(x, y); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); }); };
       await glide([from[0] + 70, from[1] + 90], from, 450);
       ring.setAttribute('opacity', 1); set(from[0], from[1], .88); await wait(280);
-      if (to) { await glide(from, to, 950); await wait(150); }
+      if (to) { await glide(from, to, 950, it); await wait(150); }
       ring.setAttribute('opacity', 0); set((to || from)[0], (to || from)[1], 1); await wait(380); h.style.opacity = 0; await wait(120);
     };
     wrap.stop = () => { if (inst && inst.stop) try { inst.stop(); } catch (e) { } };
@@ -409,8 +409,11 @@
       const c = qG.cards[spec.conclude[st.q].ok]; return { from: c.mid, to: c.mid, say: 'Use your results to choose.' };
     }
     async function run(hand) {
+      const guide = !!hand;
       for (const it of items) { if (it.done) continue; if (hand) await hand([it.x, it.y], [240, 315]); it.place(240, 315); await zoneT.take(it); await api.wait(250);
-        const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === it.c.v); if (hand) await hand(c.mid, c.mid); read(it.c.v, c); hand = null; await api.wait(400); }
+        const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === it.c.v); if (hand) await hand(c.mid, c.mid);
+        if (guide) { const m = S('rect', { x: 446, y: my(it.c.v) - 13, width: 68, height: 26, rx: 8, fill: 'none', stroke: '#FFB800', 'stroke-width': 5 }); g2.append(m); c.mark('ok'); await api.wait(2000); m.remove(); }   // the line on the scale is marked: time to read it before the choices go
+        read(it.c.v, c); if (guide && T.said) api.say(T.said.replace('{n}', it.c.n[0].toUpperCase() + it.c.n.slice(1)).replace('{v}', it.c.v)); hand = null; await api.wait(guide ? 900 : 400); }
     }
     async function conclude(hand) { await api.wait(1500); while (!api.is('conclude')) { const c = qG.cards[spec.conclude[st.q].ok]; if (hand) await hand(c.mid, c.mid); answer(spec.conclude[st.q].ok); await api.wait(1100); } }
     async function plan(hand) { if (hand) await hand(predC[0].mid, predC[0].mid); predict(0); await api.wait(500); const f = fairC[pl.fair.ok]; if (hand) await hand(f.mid, f.mid); fair(pl.fair.ok); await api.wait(1400); }

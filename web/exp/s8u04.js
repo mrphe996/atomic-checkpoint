@@ -52,7 +52,8 @@
         nucG.innerHTML = ''; eG.innerHTML = '';
         const nuc = []; for (let i = 0; i < Math.max(st.p, st.n); i++) { if (i < st.p) nuc.push('p'); if (i < st.n) nuc.push('n'); }
         nuc.forEach((k, i) => { const r = 6 * Math.sqrt(i), a = i * 2.4; const b = ball(k, CX + Math.cos(a) * r, CY + Math.sin(a) * r, 10); b.style.cursor = 'pointer'; b.addEventListener('click', () => { if (!api.demoing) change(k, -1); }); nucG.append(b); });
-        let left = st.e; SHR.forEach((R, s) => { const n = Math.min(CAP[s], left); left -= n; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI - Math.PI / 2, b = ball('e', CX + Math.cos(a) * R, CY + Math.sin(a) * R, 9); b.style.cursor = 'pointer'; b.addEventListener('click', () => { if (!api.demoing) change('e', -1); }); eG.append(b); } });
+        // in the guide: a ring around the one outer electron of neutral sodium
+        let left = st.e; SHR.forEach((R, s) => { const n = Math.min(CAP[s], left); left -= n; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI - Math.PI / 2, b = ball('e', CX + Math.cos(a) * R, CY + Math.sin(a) * R, 9); if (api.demoing && s === 2 && st.e === 11 && st.p === 11) b.append(S('circle', { r: 17, fill: 'none', stroke: '#FFD84D', 'stroke-width': 3 })); b.style.cursor = 'pointer'; b.addEventListener('click', () => { if (!api.demoing) change('e', -1); }); eG.append(b); } });
         panel();
       }
       function change(k, d) {
@@ -67,6 +68,7 @@
         else if (is(11, 12)) api.done('na', 'Sodium: 11 protons. Its electrons are arranged 2, 8, 1 – one electron in the third shell.');
         else if (st.p && st.e === st.p) api.say(`A neutral ${EL[st.p].split(' ')[0]} atom with mass number ${st.p + st.n}.`);
         else if (st.p && st.e !== st.p) api.say(`This is a ${EL[st.p] ? EL[st.p].split(' ')[0] : ''} ion: protons and electrons are not equal.`);
+        if (api.demoing && is(11, 12)) api.say('Na • 11p = 11e • shells 2, 8, 1', 'ok');   // the guide has 2 s left: a line that can be read in that time
       }
       const atomT = K.target(null, [CX - 220, CY - 220, 440, 440], { label: 'the atom', accept: it => ['p', 'n', 'e'].includes(it.kind), take: async it => {
         const d = Math.hypot(it.x - CX, it.y - CY);
