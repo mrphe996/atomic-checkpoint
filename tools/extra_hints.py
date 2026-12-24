@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SRC = os.pat
 GENERAL = ('Use the link between multiplication and division.', 'Use the decimal point or the ones column as a starting point.', 'Count the zeros in the power of ten. Which way should the digits move?',
            'Line up digits with the same place value.', 'Split the first factor into tens and ones.')
 flat = lambda t: re.sub(r'[^a-z0-9]+', ' ', str(t).lower()).strip()
+js = lambda t: re.sub(r'(?<=\de-)0(?=\d[,}\]])', '', t)   # node writes 2.5e-7, Python 2.5e-07: the same number
 def main():
     tap, num, bad = {}, {}, []
     for f in sorted(glob.glob(SRC + '/*.txt')):
@@ -44,10 +45,10 @@ def main():
                             if re.search(r'(?<![\d.])' + re.escape(str(q['answer'])) + r'(?![\d.])', e['fb']) and str(q['answer']) not in q['prompt']: bad.append(f'{i} feedback gives the answer: {e["fb"]}')
                         if errs and q.get('errs') not in (None, [], errs): bad.append(i + ' already has messages')
                         if errs: q['errs'] = errs
-        if len(done) == n0 or d == json.loads(raw): continue   # nothing to write: a file saved by Node (2.5e-7) is as good as one saved here (2.5e-07)
-        sep = next((x for x in [(',', ':'), (', ', ': ')] if raw.rstrip('\n') == json.dumps(json.loads(raw), ensure_ascii=False, separators=x)), None)
+        if len(done) == n0: continue
+        sep = next((x for x in [(',', ':'), (', ', ': ')] if js(raw.rstrip('\n')) == js(json.dumps(json.loads(raw), ensure_ascii=False, separators=x))), None)
         if not sep: bad.append(f + ' is not written the way this tool writes'); continue
-        new = json.dumps(d, ensure_ascii=False, separators=sep) + ('\n' if raw.endswith('\n') else '')
+        new = js(json.dumps(d, ensure_ascii=False, separators=sep)) + ('\n' if raw.endswith('\n') else '')
         if '--check' not in sys.argv and not bad and new != raw: open(f, 'w', encoding='utf8').write(new)
     bad += [i + ' not in web/content' for i in [*tap, *num] if i not in done]
     print(len(tap), 'tap questions,', len(num), 'number questions,', len(bad), 'problems'); print('\n'.join(bad)); sys.exit(bool(bad))
