@@ -36,5 +36,16 @@ with sync_playwright() as p:
             if not pg.evaluate(f"fetch('content/stage{stg}-unit{u:02d}.json',{{method:'HEAD'}}).then(r=>r.ok)"): break
             r = pg.evaluate(UNIT, [stg, u]); films += r['films']; stops += r['stops']; full += r['full']; bad += [f'Unit {u} {x}' for x in r['bad']]
         tot = [tot[0] + films, tot[1] + stops, tot[2] + full]; ok(not bad and full == films, f'course {stg}: {films} films, {stops} pause questions' + (': ' + '; '.join(bad[:3]) + f' ({len(bad)})' if bad else ''))
+    # a line of the words is a button for the keyboard too: Enter and Space go to its second, never past the open question
+    pg.evaluate("(async()=>{ await Core.switchStage(8); await Core.switchUnit(2); const st = Core.cur(); st.video['2.3'] = { pos: 0, stops: {}, completed: false }; location.hash = '#x'; location.hash = '#v-2-3'; })()"); pg.wait_for_timeout(1200)
+    pg.locator('.side .tabs button', has_text='Transcript').click(); go = lambda i, key: (pg.locator('.side .trans p').nth(i).focus(), pg.keyboard.press(key), pg.wait_for_timeout(250), pg.evaluate("[document.querySelector('.player video').currentTime, document.activeElement.closest('.trans') ? 1 : 0]"))[-1]
+    if pg.evaluate("document.querySelector('.player video').readyState") == 0: pg.evaluate("Object.defineProperty(document.querySelector('.player video'), 'currentTime', { value: 0, writable: true })")   # no film on this machine: watch the number only
+    a, z = go(3, 'Enter'), go(5, ' '); want = pg.evaluate("Core.sec('2.3').lv.captions.slice(0, 6).map(c => c[0])")
+    ok(abs(a[0] - want[3]) < .3 and abs(z[0] - want[5]) < .3 and a[1] and z[1], f'the words answer to Enter and Space, and the place is kept: {a}, {z} for {want[3]}, {want[5]}')
+    ok(pg.locator('.side .trans p').first.get_attribute('role') == 'button', 'and a screen reader calls them buttons')
+    r = pg.evaluate("""async () => { const st = Core.cur(); Core.sec('2.3').stops.forEach(x => { st.video['2.3'].stops[x.id] = { done: true, ok: true, tries: 1 }; }); [...document.querySelectorAll('.side .tabs button')].find(b => /Transcript/.test(b.textContent)).click();
+      const box = () => document.querySelector('.side .trans'), p = box().querySelectorAll('p')[20]; box().scrollTop = 300; p.focus({ preventScroll: true }); await new Promise(r => setTimeout(r, 1700)); document.querySelector('.player video').dispatchEvent(new Event('timeupdate'));
+      return [box().contains(p), box().scrollTop, [...box().querySelectorAll('p')].indexOf(document.activeElement)]; }""")
+    ok(r == [False, 300, 20], f'drawn again while the film plays, the words stay where the learner was reading {r}')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed · {tot[0]} films, {tot[1]} pause questions, {tot[2]} shown in full when finished'); sys.exit(0 if all(LOG) else 1)

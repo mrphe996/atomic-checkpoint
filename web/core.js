@@ -221,6 +221,7 @@
     if (!canOpen(s.id)) return S.guest ? { reason: `This preview opens one topic (${guestSec()}): its lesson and practice. Create an account and choose a plan to open topic ${s.id} and every other lesson.`, what: 'an account and a plan', route: 'signup', paywall: true, guest: true }
       : freeMode() ? { reason: `The free plan opens Unit ${FREE_UNIT} only. Buy Cambridge ${stageName(STAGE)} once to open every unit.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
       : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
+    if (S.guest) return null;   // the one topic of the preview: the lesson before it is closed to guests, so it cannot be asked for (1.1 after 1.0 in ESL 1 and 2)
     return seqLock(C, st, s, UNIT());
   }
   const unitOpen = unit => !!S.tester || TestRules.isOpen(unit);

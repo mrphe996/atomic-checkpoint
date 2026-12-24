@@ -15,8 +15,9 @@ ok(not twice, f'no question code stands twice in one unit {twice[:6]}')
 SIGNUP = "(async()=>{ await Backend.signUp({email:'redo@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); Backend.devTester(Core.cur().id); await Core.boot(Core.C); })()"
 PAIRS = [(24, 2, '2.1', '2.2', 0), (24, 2, '2.1', '2.2', 1), (25, 6, '6.2', '6.5', 0), (25, 6, '6.2', '6.5', 1)]
 # state: every pause answered; `wrong` = the lessons whose pause i went wrong the first time; `old` = written by the site before the split (the shared code in stopsWrong)
-SET = """([a, b, i, wrong, old]) => { const st = Core.cur(), S = id => Core.C.sections.find(s => s.id === id); st.stopsWrong = {}; st.mastered = {}; st.drill = {}; st.items = {};
-  for (const id of [a, b]) { const s = S(id); st.video[id] = { completed: true, pos: 0, stops: Object.fromEntries(s.stops.map((x, k) => [x.id, wrong.includes(id) && k === i ? { done: true, ok: true, tries: 2, everWrong: true } : { done: true, ok: true, tries: 1 }])) }; if (wrong.includes(id)) st.stopsWrong[old ? S(a).stops[i].q.id : s.stops[i].q.id] = true; }
+# `open` = the lessons the learner has been in; the others have no record at all (Codex, 24 Dec: a mistake in the later lesson brought back a question never met)
+SET = """([a, b, i, wrong, old, open]) => { const st = Core.cur(), S = id => Core.C.sections.find(s => s.id === id); st.stopsWrong = {}; st.mastered = {}; st.drill = {}; st.items = {};
+  st.video = {}; for (const id of open || [a, b]) { const s = S(id); st.video[id] = { completed: true, pos: 0, stops: Object.fromEntries(s.stops.map((x, k) => [x.id, wrong.includes(id) && k === i ? { done: true, ok: true, tries: 2, everWrong: true } : { done: true, ok: true, tries: 1 }])) }; if (wrong.includes(id)) st.stopsWrong[old ? S(a).stops[i].q.id : s.stops[i].q.id] = true; }
   Core.persist(); return Object.fromEntries([a, b].map(id => [id, S(id).stops[i].q.prompt])); }"""
 def redo(pg):
     pg.evaluate("location.hash='#x';location.hash='#profile'"); pg.wait_for_selector('#tileWrong'); pg.wait_for_timeout(150); n = pg.inner_text('#tileWrong small'); pg.click('#tileWrong'); pg.wait_for_timeout(250)
@@ -30,6 +31,12 @@ with sync_playwright() as p:
             for wrong in ([a], [c], [a, c]):
                 t = pg.evaluate(SET, [a, c, i, wrong, old]); n, seen = redo(pg); want = [t[x] for x in wrong]
                 ok(sorted(seen) == sorted(want), f'course {stg} pause {i + 1}, wrong in {" and ".join(wrong)}{" before the split" if old else ""}: {n}' + ('' if sorted(seen) == sorted(want) else f' · shown {seen} · wanted {want}'))
+        for old in (False, True):
+            for x in (a, c):
+                t = pg.evaluate(SET, [a, c, i, [x], old, [x]]); n, seen = redo(pg); o = 'never opened the other lesson' + (', before the split' if old else '')
+                ok(seen == [t[x]], f'course {stg} pause {i + 1}, wrong in {x}, {o}: {n}' + ('' if seen == [t[x]] else f' · shown {seen}'))
+                pg.evaluate("([id, i]) => { const st = Core.cur(), q = Core.C.sections.find(s => s.id === id).stops[i].q; (st.mastered = st.mastered || {})[q.id] = true; Core.persist(); Core.flush(); }", [x, i])
+                n, seen = redo(pg); ok(seen == [], f'course {stg} pause {i + 1}, {x} put right in the drill, {o}: {n} {seen}')
     # right first time in the drill: this one leaves the list, the other lesson's stays; closing and opening the page changes nothing
     pg.evaluate("async () => { await Core.switchStage(24); await Core.switchUnit(2); }"); t = pg.evaluate(SET, ['2.1', '2.2', 1, ['2.1', '2.2'], False]); redo(pg)
     card = pg.locator('.qcard', has_text=t['2.2']); card.locator('.opt', has_text='in Africa').click(); btn = card.locator('button', has_text='Check'); btn.click() if btn.count() else None; pg.wait_for_timeout(400)

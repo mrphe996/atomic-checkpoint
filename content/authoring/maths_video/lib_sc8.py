@@ -710,7 +710,7 @@ def blood_groups():
     for i, (x, t) in enumerate(((80, "A"), (230, "B"), (380, "AB"), (530, "O−")), 1):
         out += f'<g data-p="d{i}">{drop(x, t, "#C8102E" if t != "O−" else "#8B0A1E")}</g>'
     out += (f'<path data-p="arrows" d="M500 250C420 320 160 320 80 250M500 250C440 300 290 300 230 250M500 250C470 280 410 280 380 250" fill="none" stroke="{INK}" stroke-width="4" stroke-dasharray="10 7"/>'
-            f'<g data-p="tag"><rect x="120" y="300" width="400" height="44" rx="22" fill="#8B0A1E"/>{label(320, 329, "O negative: the universal donor", size=21, fill="#fff")}</g>')
+            f'<g data-p="tag"><rect x="100" y="300" width="440" height="44" rx="22" fill="#8B0A1E"/>{label(320, 329, "O negative: universal donor of red cells", size=21, fill="#fff")}</g>')
     return svg(640, 360, out)
 
 

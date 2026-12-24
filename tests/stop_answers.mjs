@@ -1,5 +1,5 @@
 /* Typed answers that hang on one letter (tank A, group O, point B): another letter must never pass as a slip of the pen (LETTER-LABEL-01, 24 Dec 2026).
-   node tests/stop_answers.mjs    1) the two pause questions Codex reported  2) every typed question of every course */
+   node tests/stop_answers.mjs    1) the pause questions Codex reported  2) every typed question of every course */
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), G = createRequire(import.meta.url)(path.join(ROOT, 'shared/grade-core.js')), dir = path.join(ROOT, 'web/content');
 const units = fs.readdirSync(dir).filter(f => /^stage\d+-unit\d+\.json$/.test(f)).map(f => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
@@ -10,9 +10,24 @@ want('s8u02v3k7q', false, ['A negative', 'B negative', 'AB negative', 'A neg', '
 want('s8u09v2k1q', true, ['A', 'a', 'A.', 'Tank A', 'tank a', 'Tank A.', 'the tank A', 'Tank A because it is deeper', 'Tank A, because it is deeper.', 'A because the water is deeper', 'Tank A has the greater pressure', 'Tank A has greater water pressure at the bottom.', 'Tank A since its water is 2 m deep']);
 want('s8u09v2k1q', false, ['B', 'Tank B', 'Tank C', 'Tank Z', 'Tank 1', 'Tank 2', 'A or B', 'A and B', 'Tank A or Tank B', 'Tank A and Tank B', 'both', 'tank', 'A B', 'Tank B because it is wider', 'B because A is narrow', 'a tank', '']);
 want('m6u17s2n02', true, ['B', 'b', 'point B', 'Point B.', 'B (-2, -2)', 'B (−2, −2)']); want('m6u17s2n02', false, ['A', 'C', 'point A', 'point C', 'A (-2, 2)']);
+// the reason counts too, when one is given: it is the depth (Codex, 24 Dec)
+want('s8u09v2k1q', true, ['A because the water in it is 2 m deep', 'Tank A because it is deeper than tank B', 'Tank A because depth matters, not width', 'tank A, as the depth is greater', 'Tank A because tank B is shallower', 'A because B is not as deep', 'Tank A (2 m)', 'Tank A, 2 m deep', 'Tank A because it is taller and has more depth']);
+want('s8u09v2k1q', false, ['Tank A because it is shallower', 'Tank A because it is wider', 'Tank A because it is narrow', 'A because Tank B is deeper', 'A because I guess', 'A because it has more water', 'A or B because they have the same depth', 'A and B have the same depth', 'Tank A because it is less deep']);
+// s7u11v3k7: which lamp is meant counts, not only the words (REVERSED-REASON-01); 15% is the figure of the film, 8% the one of the notes
+want('s7u11v3k7q', true, ["The tungsten bulb wastes energy as heat. It is less efficient than the LED.","A tungsten lamp wastes heat and transfers 8% into visible light.",
+"Because most of its energy becomes heat and only 15% becomes light.","It turns only 8 percent of its energy into visible light and wastes the rest as heat.","The tungsten bulb is less efficient because it wastes a lot of energy as heat.",
+"The LED is more efficient. The tungsten bulb loses most of its energy as heat.","The tungsten bulb gives out a lot of heat, so less of its energy becomes light.","Most of the energy is transferred to heat, so the bulb is inefficient.",
+"It wastes 85% as heat, but the LED only wastes 10%, so the LED is more efficient.","The bulb isn't as efficient as the LED because it wastes more energy as heat.","Tungsten bulbs waste energy by heating the surroundings and are not very efficient.",
+"because it wastes most of its energy in the form of thermal energy and its efficiency is low","The old bulb turns 85 per cent of the energy to heat and just 15 per cent to light.","The LED is much more efficient, and the tungsten lamp wastes most of its energy as heat",
+"The tungsten bulb wastes 92% of its energy, only a small part is turned into light.","It is less efficient than an LED since a lot of thermal energy is lost to the surroundings.","The tungsten bulb produces more heat than light so it is less efficient than the LED bulb.",
+"The LED bulb is more efficient than the tungsten bulb, which wastes more energy as heat.","tungsten bulb get very hot and waste energy, LED is more efficient", find('s7u11v3k7q').model]);
+want('s7u11v3k7q', false, ["The tungsten lamp is more efficient because it wastes heat.","An LED turns 15 percent of its energy into heat.","The tungsten bulb is more efficient than the LED because it gives out heat.","The LED is less efficient because it wastes more heat.",
+"The LED wastes heat. It is less efficient than the tungsten bulb.","The tungsten bulb needs more power because it is brighter than the LED.","The tungsten bulb wastes 80% as heat and is very efficient.","The tungsten bulb does not waste heat so it is less efficient.",
+"The tungsten bulb wastes less energy as heat, so it is less efficient.","It turns 80% of its energy into light and wastes heat.","The tungsten bulb needs less power for the same light because it wastes heat.","It is efficient and it uses 15 watts of heat energy.",
+"LEDs waste more energy as heat so they are less efficient.","The tungsten bulb is old and it is made of metal, so it needs power.","I do not know but I think it is about heat.","The LED turns 15% into light and the tungsten bulb wastes heat.", ...find('s7u11v3k7q').wrong]);
 const g = G.grade(find('s8u09v2k1q'), 'Tank B'); n++; if (!/Width does not matter/.test(g.fb.join(' '))) { bad++; console.log('FAIL tank B gets no reason', g.fb); }
 // everywhere: the label of an accepted answer ("tank A", "O negative"), changed to another letter that the question does not accept
 const LABEL = /^((?:the )?(?:[a-z]{3,}s? )?)([A-Z])( (?:negative|positive|neg|pos)(?: blood)?)?$/; let m = 0;
 for (const [f, sec, q] of qs) if (q.type === 'short') for (const a of q.accept || []) { const p = String(a).match(LABEL); if (!p || p[2] === 'I') continue;
   for (const c of 'ABCDOX') { const v = p[1] + c + (p[3] || ''); if (c === p[2] || q.accept.some(x => x.toLowerCase() === v.toLowerCase())) continue; m++; if (G.grade(q, v).ok) { bad++; console.log(`FAIL ${f.slice(0, -5)} ${sec} ${q.id}: "${v}" passes for "${a}"`); } } }
-console.log(`${bad ? bad + ' FAILED' : 'all passed'}: ${n} answers to three questions, ${m} other letters in ${qs.filter(x => x[2].type === 'short').length} typed questions`); process.exit(bad ? 1 : 0);
+console.log(`${bad ? bad + ' FAILED' : 'all passed'}: ${n} answers to four questions, ${m} other letters in ${qs.filter(x => x[2].type === 'short').length} typed questions`); process.exit(bad ? 1 : 0);

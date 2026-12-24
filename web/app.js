@@ -1080,8 +1080,10 @@
     m.append(bar(`Unit ${Core.UNO} › ${s.id} › Video`), tocBtn(), el('div', { class: 'lesson' }, lessonMain, side));
     if (Core.IS_ESL && !Core.TAP && (s.vocab || []).length) m.append(wordPractice(s, st));   // English (not Stage 1, which practices in the tap room): write, use and ask with the lesson's new words
     if (s.read) m.append(sciRead(s, vs)); else if (s.pdf && s.pdf.length && s.pdf[0].kind === 'revision') m.append(docPanel(s));   // ESL 7–9: the Revision Note under the video   // under the video and its chapters, transcript, words and notes
-    const drawSide = () => {
+    const drawSide = () => {   // drawn again every second and a half while the film plays: the place in the words and the keyboard's place stay
+      const KEYS = 'button,[tabindex]', old = sideBody.querySelector('.trans'), top = old ? old.scrollTop : 0, here = document.activeElement, inTabs = tabsBox.contains(here), nth = sideBody.contains(here) ? [...sideBody.querySelectorAll(KEYS)].indexOf(here) : -1;
       tabsBox.innerHTML = ''; [['chapters', 'Chapters'], ['transcript', 'Transcript'], ['words', '⭐ Words'], ['notes', 'My notes']].forEach(([k, t]) => tabsBox.append(el('button', { type: 'button', role: 'tab', 'aria-selected': String(UI.side === k), class: UI.side === k ? 'on' : '', onclick: () => { UI.side = k; drawSide(); } }, t)));
+      if (inTabs) tabsBox.querySelector('.on').focus({ preventScroll: true });
       sideBody.innerHTML = ''; const t = v.currentTime || 0;
       if (UI.side === 'chapters') {
         const items = s.chapters.map(c => ({ t: c[0], label: c[1], kind: 'ch' })).concat(s.stops.map((x, i) => ({ t: x.t, label: x.kind === 'say' ? `🎤 Say “${x.q.word}”` : `Pause question ${i + 1}`, kind: 'stop', x }))).sort((a, b) => a.t - b.t);
@@ -1090,7 +1092,7 @@
             el('span', { class: 'dt' }, done ? '✓' : c.kind === 'stop' ? '?' : String(s.chapters.findIndex(h => h[0] === c.t) + 1)), el('span', { style: 'flex:1' }, el('b', { style: 'font-size:15px' }, c.label), el('br'), el('small', { class: 'muted' }, fmt(c.t))))); });
       } else if (UI.side === 'transcript') {
         const nx = review() ? null : next();   // the first time through, the words stop at the next pause question: the line after it is often its answer
-        const box = el('div', { class: 'trans' }); s.captions.forEach((c, i) => { if (nx && c[0] > nx.t) return; const nt = (s.captions[i + 1] || [s.video.dur])[0]; box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', onclick: () => { v.currentTime = c[0]; } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, nx ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next pause question.') : '');
+        const box = el('div', { class: 'trans' }); s.captions.forEach((c, i) => { if (nx && c[0] > nx.t) return; const nt = (s.captions[i + 1] || [s.video.dur])[0]; const at = () => { v.currentTime = c[0]; }; box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', role: 'button', tabindex: '0', onclick: at, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(); } } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, nx ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next pause question.') : '');
       } else if (UI.side === 'words') {
         sideBody.append(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:14px' }, 'Tap ☆ to keep a word in My word book, so you can practice it later.'));
         const lw = el('div', { class: 'wside' }); (s.vocab || []).forEach(vv => lw.append(el('div', { class: 'wsrow' }, el('button', { type: 'button', class: 'wsplay', 'aria-label': 'Listen: ' + vv.w, onclick: () => Words.say(vv) }, el('span', { class: 'we' }, vv.emoji || '🔤'), el('b', {}, vv.w)), Words.star(vv, sid))));
@@ -1101,6 +1103,7 @@
         const ok = el('span', { class: 'muted' }); ta.oninput = () => { st.notes[sid] = ta.value; Core.persist(); ok.textContent = 'Saved'; };
         sideBody.append(el('label', { style: 'display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px' }, `My notes for ${s.id}`, ta), ok);
       }
+      const now = sideBody.querySelector('.trans'), k = sideBody.querySelectorAll(KEYS)[nth]; if (now) now.scrollTop = top; if (k) k.focus({ preventScroll: true });
     };
     const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
@@ -1131,7 +1134,7 @@
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
     }
     function complete(opened) {   // opened: the page was opened on a finished video (no countdown then)
-      if (next()) return; if (!vs.completed) { vs.completed = true; Core.persist(); bumpXp(); Backend.track('video_complete', { learner: st.id, unit: Core.UNIT, sec: sid }); }
+      if (!opened && next()) return; if (!vs.completed) { vs.completed = true; Core.persist(); bumpXp(); Backend.track('video_complete', { learner: st.id, unit: Core.UNIT, sec: sid }); }
       panel.innerHTML = ''; panel.append(el('section', { class: 'card done' }, el('h3', {}, `✓ Lesson ${s.id} complete`),
         el('p', { style: 'margin:0 0 10px' }, `Next: ${FOUR() ? `${lp(s).total} practice questions in 4 levels (${s.req.length} required to finish the lesson)` : `${lp(s).total} practice questions (${s.req.length} Core)`} for section ${s.id}. You can now skip freely through the video to revise.`),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn gold big shine', type: 'button', onclick: () => go('ex-' + R(sid)) }, `Practice ${s.id}`, el('span', { class: 'arr' }, '→')), s.lab ? el('a', { class: 'btn big', href: '#lab-' + R(sid) }, '🧪 Experiment room') : null)));
@@ -1179,7 +1182,7 @@
       if (seek0) { t0 = seek0.from; segEnd = seek0.to; }
       const nx = next();
       if (!review() && nx && t0 >= nx.t - 0.3) { v.currentTime = nx.t; showStop(nx); } else v.currentTime = Math.min(t0, s.video.dur - 0.5);
-      if (vs.completed && !nx) complete(true);
+      if (review()) complete(true);
       syncUi();
     });
     let lastSide = 0;
@@ -1326,7 +1329,7 @@
       el('div', { class: 'btnrow', style: 'margin-top:8px' },
         el('button', { class: 'btn', type: 'button', id: 'openPdf0', onclick: () => openBook(s, r) }, '📄 Open the document'),
         el('button', { class: 'btn gold shine', type: 'button', id: 'startPractice', onclick: () => {
-          if (Core.stopsLeft(st, s).length) { toast('Answer the check questions in the lesson first.'); return; }
+          if (!Core.videoDone(st, s) && Core.stopsLeft(st, s).length) { toast('Answer the check questions in the lesson first.'); return; }
           if (!vs.completed) { vs.completed = true; vs.pos = s.video.dur; Core.persist(); Backend.track('lesson_done', { learner: st.id, unit: Core.UNIT, sec: s.id }); }
           go('ex-' + R(s.id)); } }, 'Start practice', el('span', { class: 'arr' }, ' →'))),
       el('p', { class: 'muted', style: 'margin:8px 0 0' }, 'In Practice, “Review the PDF” opens the document again and keeps your answers.'));
@@ -1477,10 +1480,10 @@
     const vs = Core.vstate(st, sid); const xp0 = Core.xp(st);
     const mins = Math.max(5, Math.round(s.video.dur / 60)), nIdeas = s.lesson.length;
     const lprog = el('div', { class: 'lprog', id: 'lessonProg' });
-    const drawProg = () => { const left = Core.stopsLeft(st, s).length, got = s.stops.length - left, fin = vs.completed && !left; lprog.innerHTML = '';
+    const drawProg = () => { const left = Core.stopsLeft(st, s).length, got = s.stops.length - left, fin = Core.videoDone(st, s); lprog.innerHTML = '';
       const step = (n, label, state) => el('span', { class: 'lstep ' + state }, el('i', {}, state === 'done' ? '✓' : String(n)), label);
-      lprog.append(el('div', { class: 'lsteprow' }, step(1, 'Read the lesson', fin || got ? 'done' : 'cur'), step(2, `Check questions ${got}/${s.stops.length}`, !left ? 'done' : got ? 'cur' : ''), s.pdf && s.pdf.length ? step(3, 'Read the PDF', vs.pdf ? 'done' : !left ? 'cur' : '') : null, step(s.pdf && s.pdf.length ? 4 : 3, `Practice ${s.id}`, fin ? 'cur' : '')),
-        el('div', { class: 'pbar' + (!left ? ' ok' : '') }, el('i', { style: `width:${s.stops.length ? Math.round(got / s.stops.length * 100) : 100}%` }))); };
+      lprog.append(el('div', { class: 'lsteprow' }, step(1, 'Read the lesson', fin || got ? 'done' : 'cur'), step(2, fin && left ? `${left} new check question${left > 1 ? 's' : ''}` : `Check questions ${got}/${s.stops.length}`, !left ? 'done' : got && !fin ? 'cur' : ''), s.pdf && s.pdf.length ? step(3, 'Read the PDF', vs.pdf ? 'done' : !left ? 'cur' : '') : null, step(s.pdf && s.pdf.length ? 4 : 3, `Practice ${s.id}`, fin ? 'cur' : '')),
+        el('div', { class: 'pbar' + (fin || !left ? ' ok' : '') }, el('i', { style: `width:${s.stops.length && !fin ? Math.round(got / s.stops.length * 100) : 100}%` }))); };
     const head = el('section', { class: 'card lessonhead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `${Core.stageLabel()} · Unit ${Core.UNO} · Lesson ${s.id}`), el('h1', { style: 'margin:4px 0 10px' }, s.title),
       el('div', { class: 'lmeta' }, el('span', {}, `About ${mins} minutes`), el('span', {}, `${nIdeas} part${nIdeas === 1 ? '' : 's'}`), el('span', {}, `${s.stops.length} check question${s.stops.length === 1 ? '' : 's'}`)),
       el('div', { class: 'lgoalbox' }, el('span', { class: 'hl' }, 'In this lesson you will learn to'), el('ul', { class: 'lgoals' }, ...s.objs.map(o => el('li', {}, (C.objectives[o] || {}).t || o)))), lprog);
@@ -1493,8 +1496,9 @@
     const body = el('div', { class: 'lessonbody' + (v4 ? ' v4' : '') }); m.append(body);
     const status = el('div'); m.append(status);
     const drawStatus = () => { drawProg(); status.innerHTML = ''; const left = Core.stopsLeft(st, s).length;
-      if (vs.completed && !left) { const i = C.sections.indexOf(s), nxt = C.sections[i + 1];
+      if (Core.videoDone(st, s)) {
         status.append(el('section', { class: 'card lchoose', id: 'lessonChoose' }, el('b', {}, `✓ Lesson ${s.id} finished. What next? You choose the order.`),
+          left ? el('p', { style: 'margin:6px 0 0' }, `You finished this lesson before it had ${left > 1 ? 'these check questions' : 'this check question'}. Try ${left > 1 ? 'them' : 'it'} if you like: the lesson stays finished.`) : null,
           el('div', { class: 'lchoices' },
             el('button', { class: 'lch', type: 'button', id: 'readNotes', onclick: () => openReader(s.id) }, el('span', { 'aria-hidden': 'true' }, '📖'), el('b', {}, 'Read the lesson notes'), el('small', {}, 'The whole unit, on screen – opens at this lesson')),
             el('button', { class: 'lch go', type: 'button', id: 'toPractice', onclick: () => go('ex-' + R(s.id)) }, el('span', { 'aria-hidden': 'true' }, '✏️'), el('b', {}, `Practice ${s.id}`), el('small', {}, FOUR() ? `The ${s.req.length} required questions unlock the next lesson · ${lp(s).total} in 4 levels` : 'The Core questions unlock the next lesson')))));
@@ -2068,8 +2072,9 @@
       QE.practice(q, card, { rec, onCheck: onCheck(card, q, rec), seed: st.id + d.ns, save: () => Core.persist(), onDone: () => { if (rec.ok && rec.tries === 1) { (st.mastered = st.mastered || {})[id] = true; } Core.persist(); } }); });
   }
   // a pause question goes by its own record (lesson and pause), not by its code: until 24 Dec 2026 two lessons could share a code, and a mistake in one named both
-  const wrongList = () => { const bad = (q, rec) => (rec ? rec.done && rec.everWrong : (st.items[q.id] || {}).everWrong || st.stopsWrong[q.id]) && !(st.mastered || {})[q.id];
-    return allQs(true).filter(q => bad(q)).concat(C.sections.flatMap(s => s.stops.filter(x => bad(x.q, ((st.video[s.id] || {}).stops || {})[x.id])).map(x => x.q))); };
+  // with no record of its own, the shared mark counts only if no other lesson of the unit was the one that went wrong at a pause of that name
+  const wrongList = () => { const own = (s, x) => ((st.video[s.id] || {}).stops || {})[x.id], bad = (q, rec) => (rec ? rec.done && rec.everWrong : (st.items[q.id] || {}).everWrong || st.stopsWrong[q.id]) && !(st.mastered || {})[q.id];
+    return allQs(true).filter(q => bad(q)).concat(C.sections.flatMap(s => s.stops.filter(x => bad(x.q, own(s, x) || (C.sections.some(o => (own(o, x) || {}).everWrong) ? {} : null))).map(x => x.q))); };
 
   /* ---------- profile ---------- */
   function viewTopic() {

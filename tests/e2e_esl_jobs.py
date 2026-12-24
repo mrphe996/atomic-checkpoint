@@ -39,6 +39,10 @@ with sync_playwright() as p:
     old = pg.evaluate("""() => { const st = Core.cur(); st.video['2.2'] = { pos: 0, completed: true, stops: { '5.2-k1': { done: true, ok: true, tries: 2, everWrong: true }, '5.2-k2': { done: true, ok: true, tries: 1 } } }; st.stopsWrong = { e2u05s2k01: true }; Core.persist();
       return [Core.videoDone(st, Core.sec('2.2')), JSON.stringify(st.video['2.2'].stops['5.2-k1'])]; }""")
     ok(old[0] and '"everWrong":true' in old[1], 'a learner who finished with the old film stays finished; the record is not touched')
+    xp = pg.evaluate("Core.xp(Core.cur())"); go(pg, 'v-2-2'); t = pg.inner_text('#lessonProg') + ' | ' + pg.inner_text('#lessonChoose, #main > div:has(#lessonDone)')
+    ok(pg.query_selector('#toPractice') and not pg.query_selector('#lessonDone') and '0/2' not in t, 'opened again, the lesson says it is finished and leads to Practice: ' + ' '.join(t.split())[:150])
+    ok(pg.evaluate("Core.xp(Core.cur())") == xp, 'opening it gives no points'); pick(pg, 0, 'at a fire station'); ok(pg.query_selector('#toPractice') and pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2')) && !!Core.cur().video['2.2'].stops['2.2-k1'].ok"), 'the new questions can still be tried')
+    pg.click('#toPractice'); pg.wait_for_timeout(900); ok(pg.evaluate("location.hash") == '#ex-2-2', 'and Practice opens from there')
     go(pg, 'profile'); ok(pg.inner_text('#tileWrong small').startswith('0 '), 'and the coat question does not come back under Jobs')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 r = subprocess.run(['node', '-e', """const R=require('./shared/test-rules.js'),C=JSON.parse(require('fs').readFileSync('web/content/stage22-unit02.json')),v={};for(const s of C.sections)v[s.id]={completed:true,stops:{}};

@@ -3652,12 +3652,13 @@
   "read": "b813994d9f"
  },
  "s8u02": {
+  "read": "a585deef40",
   "title": "Camday Science Stage 8 · Unit 2: Human Body Systems",
   "pages": 23,
   "dir": "media/books/s8u02/",
   "ext": "webp",
-  "pdf": "media/books/s8u02.pdf?v=c4c91ef2c1",
-  "v": "c4c91ef2c1",
+  "pdf": "media/books/s8u02.pdf?v=e688d15f40",
+  "v": "e688d15f40",
   "secs": {
    "2.1": [
     2,
@@ -3679,8 +3680,7 @@
     23,
     23
    ]
-  },
-  "read": "8b608e650a"
+  }
  },
  "s8u03": {
   "title": "Camday Science Stage 8 · Unit 3: Ecosystems",
