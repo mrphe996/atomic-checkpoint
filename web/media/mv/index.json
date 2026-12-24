@@ -160772,9 +160772,9 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/sc6/2-2.mp4?v=11757088",
+   "src": "media/mv/sc6/2-2-2.mp4?v=11724944",
    "poster": "media/mv/sc6/2-2_poster.jpg",
-   "srt": "media/mv/sc6/2-2.srt",
+   "srt": "media/mv/sc6/2-2-2.srt",
    "dur": 211.56,
    "captions": [
     [
@@ -160839,7 +160839,7 @@
     ],
     [
      40.98,
-     "Hold one end of a metal rod in a flame."
+     "One end of this metal rod is in a flame."
     ],
     [
      44.18,
@@ -165688,9 +165688,9 @@
    "burned": true
   },
   "2.3": {
-   "src": "media/mv/sc4/2-3.mp4?v=6272360",
+   "src": "media/mv/sc4/2-3-2.mp4?v=6228417",
    "poster": "media/mv/sc4/2-3_poster.jpg",
-   "srt": "media/mv/sc4/2-3.srt",
+   "srt": "media/mv/sc4/2-3-2.srt",
    "dur": 149.28,
    "captions": [
     [
@@ -165847,7 +165847,7 @@
     ],
     [
      107.72,
-     "Touch an old bulb, and it is hot!"
+     "Never touch a hot bulb."
     ],
     [
      110.6,
@@ -170412,9 +170412,9 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/sc4/6-3.mp4?v=7033282",
+   "src": "media/mv/sc4/6-3-2.mp4?v=7010492",
    "poster": "media/mv/sc4/6-3_poster.jpg",
-   "srt": "media/mv/sc4/6-3.srt",
+   "srt": "media/mv/sc4/6-3-2.srt",
    "dur": 155.44,
    "captions": [
     [
@@ -170499,7 +170499,7 @@
     ],
     [
      58.29,
-     "Cut a wire open."
+     "Look at the diagram."
     ],
     [
      59.76,
@@ -405923,9 +405923,9 @@
    "oldvoice": true
   },
   "2.3": {
-   "src": "media/mv/sc8/2-3-2.mp4?v=13239070",
+   "src": "media/mv/sc8/2-3-3.mp4?v=13226079",
    "poster": "media/mv/sc8/2-3-2_poster.jpg",
-   "srt": "media/mv/sc8/2-3-2.srt",
+   "srt": "media/mv/sc8/2-3-3.srt",
    "dur": 253.72,
    "captions": [
     [
@@ -406050,11 +406050,15 @@
     ],
     [
      171.98,
-     "People with O negative blood are universal donors: their blood can be given safely to anyone, so it's in high demand for emergencies."
+     "Doctors may use O negative red cells in emergencies."
+    ],
+    [
+     176.2,
+     "Compatibility checks still matter."
     ],
     [
      183.95,
-     "People with AB positive blood are universal recipients: they can receive any blood type."
+     "AB positive patients can receive red cells from all eight common ABO and Rh types."
     ],
     [
      191.0,
@@ -427830,9 +427834,9 @@
    "oldvoice": true
   },
   "9.4": {
-   "src": "media/mv/sc7/9-4-2.mp4?v=11209522",
+   "src": "media/mv/sc7/9-4-3.mp4?v=10923200",
    "poster": "media/mv/sc7/9-4-2_poster.jpg",
-   "srt": "media/mv/sc7/9-4-2.srt",
+   "srt": "media/mv/sc7/9-4-3.srt",
    "dur": 275.2,
    "captions": [
     [
@@ -427973,31 +427977,27 @@
     ],
     [
      138.67,
-     "Add magnesium ribbon to dilute hydrochloric acid, and it fizzes, making hydrogen."
+     "Watch only. These tests are for trained teachers."
     ],
     [
-     143.41,
-     "Hold a lighted splint at the mouth of the tube: a squeaky pop means hydrogen."
+     146.0,
+     "A squeaky pop indicates hydrogen."
     ],
     [
      148.92,
-     "React vinegar with baking soda, and carbon dioxide is given off."
+     "In the next animation, limewater turns milky."
     ],
     [
-     152.77,
-     "Bubble it through limewater: the limewater turns milky as a white precipitate of calcium carbonate forms."
+     156.0,
+     "That indicates carbon dioxide."
     ],
     [
      160.09,
-     "For oxygen, light a wooden splint, then blow it out so it's just glowing."
+     "Watch the third animation."
     ],
     [
-     164.19,
-     "Put it into the gas..."
-    ],
-    [
-     166.43,
-     "...and it relights, or rekindles!"
+     165.5,
+     "The glowing splint relights."
     ],
     [
      168.41,
@@ -429299,9 +429299,9 @@
    "oldvoice": true
   },
   "11.3": {
-   "src": "media/mv/sc7/11-3-2.mp4?v=5565353",
+   "src": "media/mv/sc7/11-3-3.mp4?v=5490349",
    "poster": "media/mv/sc7/11-3-2_poster.jpg",
-   "srt": "media/mv/sc7/11-3-2.srt",
+   "srt": "media/mv/sc7/11-3-3.srt",
    "dur": 118.56,
    "captions": [
     [
@@ -429338,11 +429338,11 @@
     ],
     [
      38.07,
-     "An old tungsten bulb turns only 15 percent of its energy into light, and 85 percent into heat."
+     "In this example, a tungsten bulb turns eight percent of its electrical energy into visible light."
     ],
     [
-     48.31,
-     "A fluorescent lamp gives 80 percent light, and an LED gives 90 percent."
+     48.05,
+     "The fluorescent lamp converts 21 percent and the white LED 31 percent."
     ],
     [
      53.89,
@@ -441195,9 +441195,9 @@
    "burned": true
   },
   "8.2": {
-   "src": "media/mv/e1/8-2.mp4?v=20774484",
+   "src": "media/mv/e1/8-2-2.mp4?v=21027969",
    "poster": "media/mv/e1/8-2_poster.jpg",
-   "srt": "media/mv/e1/8-2.srt",
+   "srt": "media/mv/e1/8-2-2.srt",
    "dur": 457.6,
    "captions": [
     [
@@ -441822,15 +441822,15 @@
     ],
     [
      340.13,
-     "The light is green."
+     "The green man is on."
     ],
     [
-     342.56,
-     "Green means go."
+     342.62,
+     "We check the cars have stopped."
     ],
     [
-     344.48,
-     "We walk across the road."
+     345.55,
+     "We cross with a grown-up."
     ],
     [
      348.09,
@@ -441838,35 +441838,35 @@
     ],
     [
      349.89,
-     "The light is green."
+     "The green man is on."
     ],
     [
-     352.17,
-     "Green means go."
+     352.4,
+     "We check the cars have stopped."
     ],
     [
-     353.97,
-     "We walk across the road."
+     355.35,
+     "We cross with a grown-up."
     ],
     [
      359.79,
      "Well done!"
     ],
     [
-     361.16,
-     "You are safe."
+     361.36,
+     "You checked with a grown-up."
     ],
     [
-     363.49,
+     364.1,
      "Say it with me."
     ],
     [
-     365.65,
+     366.3,
      "Well done!"
     ],
     [
-     367.09,
-     "You are safe."
+     367.9,
+     "You checked with a grown-up."
     ],
     [
      371.91,

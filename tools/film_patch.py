@@ -1,7 +1,9 @@
 """Repair a few seconds inside a published film: new burned subtitle and small picture repairs in a window, every other picture stays the original one.
-  python3 tools/film_patch.py <film.mp4> <patch> <out.mp4>    silent draft: 10 s of the film, the window, 10 s of the film
-Nothing is recorded or published here. Orders of 24 Dec 2026: S04, S05, S17a-c, and E00-E02, S35a-b, whose scenes are drawn again by the film engine; S6 = Science 6 lesson 2.2, S20 = S20 and S21."""
-import os, subprocess, sys
+  python3 tools/film_patch.py <film.mp4> <patch> <out.mp4>             silent draft: 10 s of the film, the window, 10 s of the film
+  python3 tools/film_patch.py <film.mp4> <patch> <out.mp4> <clips>     the whole film with the new sentences <clips>/<patch>-1.wav … at the seconds in `say`; only the pictures of the window are encoded again
+  python3 tools/film_patch.py publish <patch> <new film.mp4>           the lesson, its words and media/mv/index.json point to the new file; the old file stays
+Nothing is recorded here. Orders of 24 Dec 2026: S04, S05, S17a-c, and E00-E02, S35a-b, whose scenes are drawn again by the film engine; S6 = Science 6 lesson 2.2, S20 = S20 and S21."""
+import json, os, subprocess, sys
 import numpy as np
 
 W, H, PAD = 1920, 1080, 10
@@ -11,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def crossing(m):   # ESL 1 lesson 8.2: the green man, the cars have stopped, a grown-up comes along; every line is said twice, as before
     big = lambda t: m.T(f"<b style='font-size:46px'>{t}</b>", x=80, y=220, w=790)
     a, b = "The green man is on. We check the cars have stopped. We cross with a grown-up.", "Well done! You checked with a grown-up."
-    return [("story", "The traffic light game", 339.88, 357.42, [(340.13, 7.4, m.S(a, big(a.replace(". ", ".<br>")), m.PICT("safecross", 880, 110, 350, on="green man"))), (348.09, 9.0, m.S("Say it with me. " + a))]),
-            ("story", "The traffic light game", 359.54, 369.55, [(359.79, 3.3, m.S(b, big(b.replace("! ", "!<br>")), m.PICT("safecross", 880, 110, 350))), (363.49, 5.4, m.S("Say it with me. " + b))])]
+    return [("story", "The traffic light game", 339.88, 357.95, [(340.13, 7.6, m.S(a, big(a.replace(". ", ".<br>")), m.PICT("safecross", 880, 110, 350, on="green man"))), (348.09, 9.0, m.S("Say it with me. " + a))]),
+            ("story", "The traffic light game", 359.54, 370.8, [(359.79, 4.0, m.S(b, big(b.replace("! ", "!<br>")), m.PICT("safecross", 880, 110, 350))), (364.1, 6.4, m.S("Say it with me. " + b))])]
 
 
 def blood(m):   # Science 8 lesson 2.3: red cells, the ABO and Rh groups, and the check that is always made
@@ -27,30 +29,31 @@ def lamps(m):   # Science 7 lesson 11.3: the figures of the Read page, as exampl
     return [("idea", "Comparing lamps", 37.82, 62.44, [
         (38.07, 6.6, m.S("In this example, a tungsten bulb turns eight percent of its electrical energy into visible light.", m.ART("le", m.lamp_eff((8, 21, 31), ("visible light", "not visible light")), 40, 140, 640), *[m.HIDE("le", x) for x in ("l2", "l3", "v2", "v3")])),
         (45.33, 1.0, m.ASK("s7u11v3k2", "", "What percentage does not become visible light?")),
-        (48.31, 5.0, m.S("The fluorescent lamp converts 21 percent and the white LED 31 percent.", m.SHOW("le", "l2", on="fluorescent"), m.SHOW("le", "v2", on="21"), m.SHOW("le", "l3", on="LED"), m.SHOW("le", "v3", on="31"))),
+        (48.05, 5.5, m.S("The fluorescent lamp converts 21 percent and the white LED 31 percent.", m.SHOW("le", "l2", on="fluorescent"), m.SHOW("le", "v2", on="21"), m.SHOW("le", "l3", on="LED"), m.SHOW("le", "v3", on="31"))),
         (53.89, 4.6, m.S("The LED is the most efficient: it wastes the least electricity.", m.NOTE("LED: <b>most efficient</b>", 720, 200, 440, color=m.GREEN, on="efficient"))),
         (58.64, 1.0, m.ASK("s7u11v3k3", "", "Match each lamp to the percentage of its energy that becomes light."))])]
 
 
 # scenes: (module, function, course key, number of the lesson): the window is drawn again by the film engine from the new words · mute: the seconds whose voice is new, if not the whole window (an old subtitle fades one picture longer than its voice)
+# film: folder, course key of the unit file, unit, lesson · say: where the new sentences start · keep: sounds of the film that move [from, to, new start]
 # win: seconds that change · tail: the old subtitle stays on a little longer than its scene: up to here only the subtitle changes · caps: [start, words] · guide: the talking animal stands beside the subtitle · tag: label beside the scene title [left in px of 1280, words]
 # still: in this box (x0, y0, x1, y1) show the clean picture of second `at`; `late` = (box, second): that part comes in later
 PATCHES = {
-    "S04": dict(win=(107.72, 110.64), mute=[(107.72, 110.60)], guide=True, caps=[[107.72, "Never touch a hot bulb."]],
+    "S04": dict(film=("sc4", 4, 2, "2.3"), say=[107.76], win=(107.72, 110.64), mute=[(107.6, 110.75)], guide=True, caps=[[107.72, "Never touch a hot bulb."]],
                 still=dict(box=(980, 270, 1350, 540), at=113.2, late=((1190, 290, 1350, 480), 109.0))),   # the pointing hand leaves the bulb, the flame comes with "hot"
-    "S05": dict(win=(58.29, 59.80), mute=[(58.29, 59.76)], guide=True, caps=[[58.29, "Look at the diagram."]]),
-    "S20": dict(win=(38.07, 62.32), tail=62.47, guide=None, scenes=("sc7_u11", lamps), mute=[(38.07, 46.81), (48.31, 53.89)],
-                caps=[[38.07, "In this example, a tungsten bulb turns eight percent of its electrical energy into visible light."], [48.31, "The fluorescent lamp converts 21 percent and the white LED 31 percent."], [53.89, "The LED is the most efficient: it wastes the least electricity."]]),
-    "S6": dict(win=(40.98, 44.20), mute=[(40.98, 44.18)], guide=True, caps=[[40.98, "One end of this metal rod is in a flame."]]),   # Science 6 lesson 2.2: the picture says so already
+    "S05": dict(film=("sc4", 4, 6, "6.3"), say=[58.24], win=(58.29, 59.80), mute=[(58.15, 60.15)], guide=True, caps=[[58.29, "Look at the diagram."]]),
+    "S20": dict(film=("sc7", 7, 11, "11.3"), say=[38.11, 48.1], win=(38.07, 62.32), tail=62.47, guide=None, scenes=("sc7_u11", lamps), mute=[(38.07, 46.81), (47.9, 53.8)],
+                caps=[[38.07, "In this example, a tungsten bulb turns eight percent of its electrical energy into visible light."], [48.05, "The fluorescent lamp converts 21 percent and the white LED 31 percent."], [53.89, "The LED is the most efficient: it wastes the least electricity."]]),
+    "S6": dict(film=("sc6", 6, 2, "2.2"), say=[41.0], win=(40.98, 44.20), mute=[(40.86, 44.5)], guide=True, caps=[[40.98, "One end of this metal rod is in a flame."]]),   # Science 6 lesson 2.2: the picture says so already
     # words of the order; each sentence is placed so that its word meets the drawing already in the film: pop 146.8, milky 155.7, relights 167.0
-    "S17": dict(win=(138.67, 168.45), mute=[(138.67, 168.41)], guide=False, tag=(500, "Watch only"),
+    "S17": dict(film=("sc7", 7, 9, "9.4"), say=[138.72, 146.05, 148.97, 156.0, 160.14, 165.5], win=(138.67, 168.45), mute=[(138.67, 168.41)], guide=False, tag=(500, "Watch only"),
                 caps=[[138.67, "Watch only. These tests are for trained teachers."], [146.0, "A squeaky pop indicates hydrogen."],
                       [148.92, "In the next animation, limewater turns milky."], [156.0, "That indicates carbon dioxide."],
                       [160.09, "Watch the third animation."], [165.5, "The glowing splint relights."]]),
-    "E0": dict(win=(339.87, 371.6), tail=371.94, guide=21, scenes=("prim", crossing), mute=[(340.13, 348.09), (349.89, 359.79), (361.16, 363.49), (367.09, 371.91)],
-               caps=[[340.13, "The green man is on."], [342.3, "We check the cars have stopped."], [345.2, "We cross with a grown-up."], [348.09, "Say it with me."], [349.89, "The green man is on."], [352.3, "We check the cars have stopped."], [355.4, "We cross with a grown-up."],
-                     [359.79, "Well done!"], [361.16, "You checked with a grown-up."], [363.49, "Say it with me."], [365.65, "Well done!"], [367.09, "You checked with a grown-up."]]),
-    "S35": dict(win=(171.98, 191.0), tail=191.04, guide=None, scenes=("sc8_u02", blood),
+    "E0": dict(film=("e1", 21, 8, "8.2"), say=[340.15, 342.66, 345.6, 349.92, 352.45, 355.4, 361.41, 367.95], keep=[(363.45, 365.35, 364.1), (365.5, 367.1, 366.25)], win=(339.87, 371.6), tail=371.94, guide=21, scenes=("prim", crossing), mute=[(340.0, 347.95), (349.6, 358.3), (361.3, 371.7)],
+               caps=[[340.13, "The green man is on."], [342.62, "We check the cars have stopped."], [345.55, "We cross with a grown-up."], [348.09, "Say it with me."], [349.89, "The green man is on."], [352.4, "We check the cars have stopped."], [355.35, "We cross with a grown-up."],
+                     [359.79, "Well done!"], [361.36, "You checked with a grown-up."], [364.1, "Say it with me."], [366.3, "Well done!"], [367.9, "You checked with a grown-up."]]),
+    "S35": dict(film=("sc8", 8, 2, "2.3"), say=[172.02, 176.2, 184.0], win=(171.98, 191.0), tail=191.04, guide=None, scenes=("sc8_u02", blood),
                 caps=[[171.98, "Doctors may use O negative red cells in emergencies."], [176.2, "Compatibility checks still matter."], [183.95, "AB positive patients can receive red cells from all eight common ABO and Rh types."]]),
 }
 
@@ -76,7 +79,7 @@ def put(frame, box, rgba, k):
     x0, y0, x1, y1 = box; a = rgba[..., 3:] / 255 * k; r = frame[y0:y1, x0:x1]; r[:] = np.rint(r * (1 - a) + rgba[..., :3] * a).astype(np.uint8)
 
 
-def redraw(c, fps, i0, i1):
+def redraw(c, fps, i0, i1, talk=()):
     """the pictures of the window from the film engine (tools/maths_video), one by one; a still picture is taken once"""
     import importlib, io, itertools
     from playwright.sync_api import sync_playwright
@@ -90,7 +93,7 @@ def redraw(c, fps, i0, i1):
             done.append(dict(st, start=t, dur=dur))
         for a, b in zip(done, done[1:]): a["next"] = b["start"]
         out.append(dict(kind=kind, title=title, start=start, end=end, steps=done))
-    spec = dict(stageLabel="", lessonId="", lessonTitle="", introEnd=0.2, outroStart=9e3, total=9.1e3, scenes=out, guide=c["guide"], pointer=bool(c["guide"]), talk=[], hello=None, caps=c["caps"] + [[c.get("tail", c["win"][1]), ""]], goal=None, goalAt=None, tocAt=None, toc=None, bye=None, logo="", icon="")
+    spec = dict(stageLabel="", lessonId="", lessonTitle="", introEnd=0.2, outroStart=9e3, total=9.1e3, scenes=out, guide=c["guide"], pointer=bool(c["guide"]), talk=list(talk), hello=None, caps=c["caps"] + [[c.get("tail", c["win"][1]), ""]], goal=None, goalAt=None, tocAt=None, toc=None, bye=None, logo="", icon="")
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5); f = "/tmp/film_patch_scene.html"; open(f, "w").write(B.page(spec)); pg.goto("file://" + f); pg.wait_for_timeout(900)
         stage, shot = pg.query_selector("#stage"), None
@@ -109,24 +112,23 @@ def frames(film, t0, n):
     p.wait()
 
 
-def draft(film, name, out):
-    c = PATCHES[name]; w0, w1 = c["win"]
-    n, d = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip().strip(",").split("/"); FPS = int(n) // int(d)   # 15 for Stage 1, else 25
-    i0, i1 = round(w0 * FPS), round(w1 * FPS); i2 = round(c.get("tail", w1) * FPS); a = max(0, i0 - PAD * FPS); n = i1 + PAD * FPS - a
-    new = redraw(c, FPS, i0, i2) if c.get("scenes") else None; bars = [] if new else [(t, *bar(text, c["guide"])) for t, text in c["caps"]]; tag = c.get("tag"); st = c.get("still")
-    mark = overlay("<div style='position:absolute;left:0;right:150px;top:15px;text-align:center;font:700 17px Inter,Arial;color:#C2261B'>DRAFT: these seconds are new, voice not recorded yet</div>")
+def rate(film):
+    n, d = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip().strip(",").split("/"); return int(n) // int(d)   # 15 for Stage 1, else 25
+
+
+def passage(film, c, FPS, a, n, draft=False, talk=()):
+    """pictures a … a+n-1 of the film with the window changed"""
+    w0, w1 = c["win"]; i0, i1 = round(w0 * FPS), round(w1 * FPS); i2 = round(c.get("tail", w1) * FPS)
+    new = redraw(c, FPS, i0, i2, talk) if c.get("scenes") else None; bars = [] if new else [(t, *bar(text, c["guide"])) for t, text in c["caps"]]; tag = c.get("tag"); st = c.get("still")
+    if draft: mark = overlay("<div style='position:absolute;left:0;right:150px;top:15px;text-align:center;font:700 17px Inter,Arial;color:#C2261B'>DRAFT: these seconds are new, voice not recorded yet</div>")
     if tag: tag = overlay(f"<div class=shead style='left:{tag[0]}px;height:44px'><span class=chip style='background:#FDE2E2'>{tag[1]}</span></div>")
     if st:
         clean = next(frames(film, st["at"], 1)); x0, y0, x1, y1 = st["box"]; paper = clean[y0 + 2, x0 + 2].copy(); full = clean[y0:y1, x0:x1].copy(); early = full.copy()
         (u0, v0, u1, v1), late = st["late"]; early[v0 - y0:v1 - y0, u0 - x0:u1 - x0] = paper
-    ramp = lambda t, s, d: float(np.clip((t - s) / d, 0, 1))
-    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{a / FPS:.3f}", "-t", f"{n / FPS:.3f}", "-i", film,
-                            "-map", "0:v", "-map", "1:a", "-af", ",".join(f"volume=0:enable='between(t,{x - a / FPS + .07:.3f},{y - a / FPS:.3f})'" for x, y in c.get("mute") or [c["win"]]),
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    ramp = lambda t, s, d: float(np.clip((t - s) / d, 0, 1)); left, right = 36, 1470 if c["guide"] else 1884
     for k, f in enumerate(frames(film, a / FPS, n)):
         t = (a + k) / FPS
         if i0 <= a + k < i1:
-            left, right = 36, 1470 if c["guide"] else 1884
             if new: f[84:1068] = next(new)[84:1068]   # all but the head line and the progress bar
             else: f[885:1041, left:right] = f[880, left + 20]   # the paper behind the old subtitle (one or two lines: 1041 - 147 px)
             for j, (s, box, img) in enumerate(bars):
@@ -136,11 +138,86 @@ def draft(film, name, out):
                 mix = full if t >= late + .25 else np.rint(early + (full.astype(np.float32) - early) * ramp(t, late, .25)).astype(np.uint8)
                 g = min(ramp(t, w0 - .04, .2), 1 - ramp(t, w1 - .16, .16)); r = f[y0:y1, x0:x1]; r[:] = np.rint(r * (1 - g) + mix * g).astype(np.uint8)
             if tag: put(f, *tag, min(ramp(t, w0, .3), 1 - ramp(t, w1 - .3, .3)))
-            put(f, *mark, 1)
-        elif i1 <= a + k < i2: f[885:1041, 36:1470 if c["guide"] else 1884] = next(new)[885:1041, 36:1470 if c["guide"] else 1884]
-        enc.stdin.write(f.tobytes())
+            if draft: put(f, *mark, 1)
+        elif i1 <= a + k < i2: f[885:1041, left:right] = next(new)[885:1041, left:right]
+        yield f
+
+
+def draft(film, name, out):
+    c = PATCHES[name]; FPS = rate(film); i0, i1, i2 = (round(x * FPS) for x in (*c["win"], c.get("tail", c["win"][1]))); a = max(0, i0 - PAD * FPS); n = i1 + PAD * FPS - a
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{a / FPS:.3f}", "-t", f"{n / FPS:.3f}", "-i", film,
+                            "-map", "0:v", "-map", "1:a", "-af", ",".join(f"volume=0:enable='between(t,{x - a / FPS + .07:.3f},{y - a / FPS:.3f})'" for x, y in c.get("mute") or [c["win"]]),
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for f in passage(film, c, FPS, a, n, draft=True): enc.stdin.write(f.tobytes())
     enc.stdin.close(); assert enc.wait() == 0
     print(f"{name}: {i2 - i0} pictures = {(i2 - i0) / FPS:.2f} s changed, draft {n / FPS:.1f} s → {out}")
 
 
-if __name__ == "__main__": draft(sys.argv[1], sys.argv[2], sys.argv[3])
+ff = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
+probe = lambda f, *a, of="csv=p=0": subprocess.run(["ffprobe", "-v", "error", *a, "-of", of, f], capture_output=True, text=True, check=True).stdout
+RATE = 24000
+
+
+def pcm(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vn", "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32)
+
+
+def level(x):
+    """loudness of the speech in x (dB): the 100 ms pieces within 20 dB of the loudest"""
+    e = np.sqrt((x[:len(x) // 2400 * 2400].reshape(-1, 2400) ** 2).mean(1) + 1e-9); e = e[e > np.quantile(e, .95) / 10]; return 20 * np.log10(np.sqrt((e ** 2).mean()))
+
+
+def sound(film, c, name, clips):
+    """the film's sound with the new sentences as loud as the old ones; under Stages 1-6 the soft music goes on"""
+    sys.path.insert(0, os.path.join(HERE, "maths_video")); import build as B
+    old = pcm(film); n = len(old); new = np.zeros(n, np.float32); stage = c["film"][1] % 10; mute = c.get("mute") or [c["win"]]; talk = []
+    a, b = (int(x * RATE) for x in (max(0, mute[0][0] - 25), mute[-1][1] + 25)); rest = np.concatenate([old[a:int(mute[0][0] * RATE)], old[int(mute[-1][1] * RATE):b]]); want = level(rest)
+    for i, t in enumerate(c["say"]):
+        x = pcm(os.path.join(clips, f"{name}-{i + 1}.wav")); gain = np.clip(want - level(x), -9, 9); x = x * 10 ** (gain / 20); o = int(t * RATE); new[o:o + len(x)] += x; talk.append([t, B.loudness(x.astype(np.int16).tobytes())])
+        print(f"   {t:.2f}–{t + len(x) / RATE:.2f} s, {gain:+.1f} dB")
+        assert t + len(x) / RATE < (c["say"] + [9e9])[i + 1] and any(p <= t and t + len(x) / RATE <= q + .02 for p, q in mute), "the sentence is longer than its place"
+    for p, q, t in c.get("keep", []): x = old[int(p * RATE):int(q * RATE)].copy(); k = 480; x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); new[int(t * RATE):int(t * RATE) + len(x)] += x; talk.append([t, B.loudness(x.astype(np.int16).tobytes())])
+    if stage <= 6: new = np.frombuffer(B.mix_music(new.clip(-32767, 32767).astype(np.int16).tobytes(), stage), np.int16).astype(np.float32)
+    w = np.zeros(n, np.float32)
+    for p, q in mute: w[int(p * RATE):int(q * RATE)] = 1
+    w = np.convolve(w, np.ones(720) / 720, "same"); return (old * (1 - w) + new * w).clip(-32767, 32767).astype(np.int16).tobytes(), talk
+
+
+def final(film, name, out, clips):
+    """whole film: the groups of pictures without a change are copied as they are"""
+    import tempfile
+    c = PATCHES[name]; FPS = rate(film); i0, i2 = round(c["win"][0] * FPS), round(c.get("tail", c["win"][1]) * FPS); d = tempfile.mkdtemp(prefix="film_patch"); p = lambda x: os.path.join(d, x)
+    count = lambda f: int(probe(f, "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets").strip().strip(",")); total = count(film)
+    keys = [round(float(x.strip(",")) * FPS) for x in probe(film, "-select_streams", "v", "-skip_frame", "nokey", "-show_entries", "frame=pts_time").split()] + [total]
+    k0, k1 = max(k for k in keys if k <= i0), min(k for k in keys if k >= i2); tags = json.loads(probe(film, "-select_streams", "v", "-show_entries", "stream=pix_fmt,color_range,color_space,chroma_location", of="json"))["streams"][0]
+    wav, talk = sound(film, c, name, clips); open(p("s.pcm"), "wb").write(wav)
+    ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", tags["pix_fmt"], "-color_range", tags["color_range"], "-colorspace", tags["color_space"], "-chroma_sample_location", tags["chroma_location"], "-x264-params", "stitchable=0", "-vf", "setsar=1"]   # the same headers as tools/maths_video/build.py gives
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *ENC, p("b.mp4")], stdin=subprocess.PIPE)
+    for f in passage(film, c, FPS, k0, k1 - k0, talk=talk): enc.stdin.write(f.tobytes())
+    enc.stdin.close(); assert enc.wait() == 0
+    head = lambda f: [x for x in subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-map", "0:v", "-c", "copy", "-bsf:v", "h264_mp4toannexb", "-frames:v", "1", "-f", "h264", "-"], capture_output=True, check=True).stdout.split(b"\0\0\1") if x and x[0] & 31 in (7, 8)]
+    assert [x.rstrip(b"\0") for x in head(film)] == [x.rstrip(b"\0") for x in head(p("b.mp4"))], "the new part has other encoder headers than the film: it cannot be joined"
+    if k0: ff("-i", film, "-frames:v", str(k0), "-an", "-c:v", "copy", p("a.mp4"))   # no picture looks past a key frame, so the first k0 packets are the first k0 pictures
+    if k1 < total: ff("-ss", f"{-(-k1 * 10 ** 6 // FPS) / 1e6:.6f}", "-i", film, "-an", "-c:v", "copy", p("c.mp4"))
+    open(p("l.txt"), "w").write("".join(f"file '{p(x)}'\nduration {k / FPS:.6f}\n" for x, k in (("a.mp4", k0), ("b.mp4", k1 - k0), ("c.mp4", total - k1)) if k))
+    ff("-f", "concat", "-safe", "0", "-i", p("l.txt"), "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", p("s.pcm"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out)
+    times = lambda f: sorted(round(float(x.strip(",")) * FPS) for x in probe(f, "-select_streams", "v", "-show_entries", "packet=pts_time").split()); assert times(out) == list(range(total)), "a picture is missing or stands at another time than in the film"
+    print(f"{name}: pictures {k0}–{k1} encoded again ({(k1 - k0) / FPS:.1f} s), the others copied; {total} pictures, {os.path.getsize(out)} bytes → {out}")
+
+
+def publish(name, new):
+    import re, shutil
+    c = PATCHES[name]; tag, course, unit, sec = c["film"]; WEB = os.path.join(HERE, "..", "web"); ip = os.path.join(WEB, "media/mv/index.json"); up = os.path.join(WEB, f"content/stage{course}-unit{unit:02d}.json")
+    I = json.load(open(ip)); raw = open(up, encoding="utf8").read(); d = json.loads(raw); lv = next(s for s in d["sections"] if s["id"] == sec)["lv"]; e = I[tag][sec]; assert e["src"] == lv["src"], "the lesson and the index show different films"
+    was = e["src"].split("?")[0]; m = re.fullmatch(r"(.*/\d+-\d+)(?:-(\d+))?\.mp4", was); src = f"{m[1]}-{int(m[2] or 1) + 1}.mp4"; w0, w1 = c["caps"][0][0] - .3, c.get("tail", c["win"][1])
+    caps = sorted([x for x in e["captions"] if not w0 <= x[0] < w1 - .06] + [[round(t, 2), x] for t, x in c["caps"]]); srt = src[:-4] + ".srt"; stamp = lambda t: f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{round(t % 1 * 1000) % 1000:03d}"
+    ends = [min(b[0] - .05, a[0] + 9) for a, b in zip(caps, caps[1:])] + [e["dur"]]
+    open(os.path.join(WEB, srt), "w", encoding="utf8").write("\n".join(f"{i + 1}\n{stamp(t)} --> {stamp(z)}\n{x}\n" for i, ((t, x), z) in enumerate(zip(caps, ends))))
+    for o in (e, lv): o.update(src=f"{src}?v={os.path.getsize(new)}", srt=srt, captions=caps)
+    out = json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ("\n" if raw.endswith("\n") else ""); tidy = lambda x: re.sub(r"(?<=\de-)0(?=\d[,}\]])", "", x); open(up, "w", encoding="utf8").write(tidy(out) if tidy(raw) == raw else out)
+    json.dump(I, open(ip, "w", encoding="utf8"), ensure_ascii=False, indent=1); shutil.copy(new, os.path.join(WEB, src)); print(f"{course} {sec}: {was} → {src}, {len(caps)} lines")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "publish": publish(*sys.argv[2:4])
+    elif len(sys.argv) > 4: final(*sys.argv[1:5])
+    else: draft(*sys.argv[1:4])

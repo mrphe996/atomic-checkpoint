@@ -311,6 +311,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
 ]
 
 L3 = lambda a, b=None: " ".join(OLD_23[a:(b or a) + 1])
+# published film: some of these sentences were replaced on 24 Dec 2026 (red cells, ABO and Rh); after a new render run tools/film_patch.py S35 again
 OLD["2.3"] = ("s8u02_2.3.mp3", "s8u02_2.3.srt")
 VIDEOS["2.3"] = [
     SC("idea", "The circulatory system",

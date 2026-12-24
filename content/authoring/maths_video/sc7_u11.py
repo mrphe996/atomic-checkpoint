@@ -88,11 +88,11 @@ QS["11.3"] = {
     "s7u11v3k1": mt("s7u11v3k1q", "M", O, "Match each device to the energy it is designed to give usefully.",
                     [("a lamp", "light"), ("a fan", "kinetic energy of the blades"), ("a loudspeaker", "sound"), ("a kettle", "heating the water")],
                     hint="What is each device for?", reason="Anything else, like the warmth of a lamp, is wasted energy.", skill="Application"),
-    "s7u11v3k2": fill("s7u11v3k2q", O, "An old tungsten bulb turns 15% of its energy into light. What percentage becomes heat?", [value(85, "%", "percent", "per cent")],
-                      "All the energy has to go somewhere: 100% in total.", "100% − 15% = 85% heat.", mis=[([value(15)], "15% is the light. The rest is heat: 100 − 15.")], skill="Application"),
+    "s7u11v3k2": fill("s7u11v3k2q", O, "In this example, a tungsten bulb turns 8% of its electrical energy into visible light. What percentage does not become visible light?", [value(92, "%", "percent", "per cent")],
+                      "All the energy has to go somewhere: 100% in total.", "100% − 8% = 92% does not become visible light.", mis=[([value(8)], "8% is the visible light. The rest is 100 − 8.")], skill="Application"),
     "s7u11v3k3": mt("s7u11v3k3q", "M", O, "Match each lamp to the percentage of its energy that becomes light.",
-                    [("tungsten bulb", "15%"), ("fluorescent lamp", "80%"), ("LED", "90%")],
-                    hint="The LED is the most efficient.", reason="The more energy that becomes light, the more efficient the lamp.", skill="Data"),
+                    [("tungsten bulb", "8%"), ("fluorescent lamp", "21%"), ("LED", "31%")],
+                    hint="The LED is the most efficient.", reason="In these examples, 8%, 21% and 31% become visible light. Actual lamps vary.", skill="Data"),
     "s7u11v3k4": cloze("s7u11v3k4q", O, "Complete the sentence.", "Most energy transfers waste some energy to the surroundings, usually as {0} or {1}.",
                        [["heat", "sound", "thermal"], ["sound", "heat", "thermal"]], "What can you feel near a lamp, and hear near a fan?", "Wasted energy is usually heat or sound."),
     "s7u11v3k5": cloze("s7u11v3k5q", O, "Complete the sentences.", "Wasted energy spreads out, or {0}, and becomes less useful. {1} tells us how much of the energy we put in is transferred usefully.",
@@ -103,7 +103,7 @@ QS["11.3"] = {
                     hint="Less power → less electricity to pay for.", reason="The most efficient lamp uses the least power for the same light.", skill="Data"),
     "s7u11v3k7": ex("s7u11v3k7q", "H", O, "Why does the tungsten bulb need so much more power than the LED for the same amount of light?",
                     [("it wastes most of its energy as heat", HEAT), ("it is less efficient than the LED: only a small share of its energy becomes light", EFFICIENT)],
-                    "The tungsten bulb wastes about 85% of its energy as heat; only 15% becomes light, so it needs much more power to give the same light. It is far less efficient than the LED.",
+                    "The tungsten bulb wastes most of its energy as heat; only 8% becomes visible light in this example, so it needs much more power to give the same light. It is far less efficient than the LED.",
                     hint="Where does most of the tungsten bulb's energy go?", need=2) | {"reason": "The tungsten bulb wastes most of its energy as heat, so it must take in much more energy to give the same light. The LED turns a bigger share of its energy into light: it is more efficient.", "wrong": ["The tungsten bulb is more efficient than the LED because it gives out heat."]},
 }
 
@@ -276,6 +276,7 @@ OLD_113 = [None] * 1 + [   # the old recording, line by line (index = the line n
 ]
 
 L3 = lambda a, b=None: " ".join(OLD_113[a:(b or a) + 1])
+# published film: some of these sentences were replaced on 24 Dec 2026 (figures of the Read page); after a new render run tools/film_patch.py S20 again
 OLD["11.3"] = ("s7u11_113.mp3", "s7u11_113.srt")
 VIDEOS["11.3"] = [
     SC("hook", "A warm lamp",

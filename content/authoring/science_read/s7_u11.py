@@ -133,7 +133,7 @@ READ["11.2"] = L(
 # =====================================================================================================
 READ["11.3"] = L(
     H("A hot light bulb",
-      "Hold your hand near an old-style glowing light bulb: it is hot. An LED lamp giving the same light is only slightly warm.",
+      "An old-style glowing light bulb gets very hot, so nobody should touch it. An LED lamp giving the same light is only slightly warm.",
       "Where is the energy going in the hot bulb? Which lamp is the better choice?"),
     I("Useful and wasted energy",
       "Devices transfer energy into **useful** forms – the ones we want – and **wasted** forms we do not want.",
