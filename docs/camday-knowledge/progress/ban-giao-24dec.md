@@ -53,7 +53,7 @@ Các mục đã đạt từ lần 1 giữ nguyên: T01 chống lộ lời giải
 
 ## 4. Cần thầy Nghĩa quyết định
 
-1. **Đưa phim đã sửa vào kho riêng của dự án staging.** Tối 24/12, 22:08, bộ kiểm tra an toàn tự động chặn cách chuyển qua nhánh GitHub tạm và địa chỉ công khai của hàm `media-in` (“Unauthorized Access”); chưa có gì chạy. Đề nghị: tải thẳng từ máy Mac của thầy, khi thầy nhắn đồng ý.
+1. **Đưa phim đã sửa vào kho riêng của dự án staging.** Tối 24/12, 22:08, bộ kiểm tra an toàn tự động chặn cách chuyển qua nhánh GitHub tạm và địa chỉ công khai của hàm `media-in` (“Unauthorized Access”); chưa có gì chạy. Đề nghị: tải thẳng từ máy Mac của thầy, khi thầy nhắn đồng ý. Sau đó chỉ còn đổi biến `VIDEO_GATE` của riêng nhánh thử sang cổng `media` của staging (đã dựng: đọc kho thử trước, rồi mới tới kho chính) và nhập `films-24dec` vào nhánh thử.
 2. Sáu phim quá ngưỡng ở mục 3: duyệt bản đã sửa hay không.
 3. X6: thay tệp phim hướng dẫn “Build an atom” bằng bản nháp.
 4. U08: đổi số liệu trong đề và khoá chấm trong cùng một lần triển khai máy chủ, theo đúng đề nghị của Codex.
@@ -103,5 +103,5 @@ ffmpeg -v error -i phim.mp4 -map 0:v -c copy -bsf:v h264_mp4toannexb,filter_unit
 ## 7. Trước khi nhập vào staging
 
 - Triển khai lại hàm `api` của staging cùng lúc với giao diện: mã cũ đi với dữ liệu mới sẽ chặn nhầm người học ESL 2 Unit 2 (3 trong 8 ca). Gói đáp án không đổi.
-- Phim: nhập `films-24dec` chỉ khi đủ 49 phim đã ở trong kho, nếu không trang sẽ gọi tên phim chưa có.
+- Phim: trang staging và bản chính cùng đọc kho phim của bản chính. Trước khi nhập `films-24dec` vào staging phải tải 49 tệp mới lên kho đó (tên mới, không đè tệp cũ); việc này cần thầy Nghĩa duyệt riêng. Thiếu phim thì trang sẽ gọi tên phim chưa có.
 - Sau khi nhập: gỡ biến `API_BASE` của nhánh trên Vercel và đổi `api-trial` thành bản rỗng 410.
