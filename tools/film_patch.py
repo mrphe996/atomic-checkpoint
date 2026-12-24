@@ -296,6 +296,7 @@ def swapped(film, name, c, FPS, total, d):
     for i, x, y, p, q in zip(todo, o, n, yuv(o, d), yuv(n, d)):
         m = differ(p, q) if x != y else None
         if m is None: continue
+        if c.get("whole", (0, 0))[0] <= i / FPS < c.get("whole", (0, 0))[1]: m[11:133, :185] = True
         new[i] = m, y
         if len(new) % 20 == 1: off.append(np.abs(planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064].mean())
     assert np.median(off) < 1, ("the old pictures are not the film's", off)

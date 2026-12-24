@@ -55,7 +55,9 @@ if old.get("talk"):   # the mouth of the guide follows the new voice in the chan
             else: piece[1].append(v)
     new["talk"] = talk + [[p, B.loudness(pcm[int(p * RATE) * 2:int(q * RATE) * 2])] for p, q in c["mute"]]
 spans = [[a["start"] - .3, a["end"] + .3] for a, b in zip(old["scenes"], new["scenes"]) if json.dumps(a, sort_keys=True) != json.dumps(b, sort_keys=True)]
-if old.get("caps"): spans += [[a - .3, b + .7] for a, b, _ in c["caps"]]
+if old.get("caps"):   # all the seconds that show another subtitle: it stays until the next one comes
+    live = lambda q, t: next((x for s, x in reversed(q) if s <= t), ""); cut = sorted({t for q in (old["caps"], new["caps"]) for t, _ in q} | {job["dur"]})
+    spans += [[p - .3, q + .3] for p, q in zip(cut, cut[1:]) if live(old["caps"], p) != live(new["caps"], p)]
 if old.get("talk"): spans += [[p - .2, q + .3] for p, q in c["mute"]]
 for name, x in (("O", old), ("N", new)): open(os.path.join(job["out"], name + ".html"), "w").write(B.page(x))
 json.dump(dict(spans=spans, titles=[[round(a["start"], 2), b["title"]] for a, b in zip(old["scenes"], new["scenes"]) if a["title"] != b["title"]]), open(os.path.join(job["out"], "res.json"), "w"))
