@@ -81,8 +81,9 @@ npm run test:sql     # schema + RLS on local Postgres  npm run test:e2e    # 61 
 
 ## Prices – bought once (26/11/2026)
 
-No subscription. One-time prices, two ways to pay: Vietnamese bank transfer (VietQR, `supabase/functions/sepay`) and international card through
-Dodo Payments (merchant of record, adds VAT/GST where it applies; `supabase/functions/dodo`, Vercel env `CARD_PAY=dodo`).
+No subscription. One-time prices, two ways to pay: Vietnamese bank transfer through payOS (by Casso; `supabase/functions/payos`, Vercel env `PAYOS=on`)
+and international card through Dodo Payments (merchant of record, adds VAT/GST where it applies; `supabase/functions/dodo`, Vercel env `CARD_PAY=dodo`).
+With `PAYOS` off the bank transfer is the older VietQR card (`VIETQR_*`, `supabase/functions/sepay`); with `PAYOS=on` that account is not published at all.
 
 | Plan | 6 months | 1 year |
 | --- | --- | --- |
@@ -94,6 +95,11 @@ Dodo Payments (merchant of record, adds VAT/GST where it applies; `supabase/func
 * **One year without study:** bought courses expire (`enrolments.status = 'expired'`) and must be bought again. Study = saving progress or sitting a test
   (`learners.last_active_at`, triggers on `progress` / `attempts`). Checked when a learner is opened (`check_access`), by the API before a Unit Test,
   and daily by pg_cron (`expire-idle-learners`). Admin grants and testers never expire.
+* **payOS checkout:** `/functions/v1/payos/checkout` (same checks) writes the order to `bank_txns` (`payos:<order>`, `ordered`) and sends the family to payOS's
+  page → webhook `/functions/v1/payos/webhook` (checksum signature), or `/payos/check` when the family is back first → `bank_auto_confirm`, once per order
+  (`sepay:payos:<order>`). Edge secrets `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` come from the payment channel on my.payos.vn; save them first, then
+  the channel's webhook address (one address per channel). Prices are in two places and must match: `VND_COURSE`, `VND_BUNDLE`, `VAT_PCT`, `PLAN_YEAR_OFF` in
+  Vercel (what the app shows) and in the edge secrets (what is charged). payOS has no test mode: on staging set the edge secret `VND_COURSE=2000` and pay 2.200đ.
 * **Card checkout:** `/functions/v1/dodo/checkout` (owner and already-enrolled checks) → Dodo hosted checkout with `metadata { learner_id, stages, term }`
   → webhook `/functions/v1/dodo/webhook` (`payment.succeeded`, read back from Dodo) → `card_grant`. The product decides how many courses open; a
   mismatch is stored in `bank_txns` as `needs_review` and nothing opens.

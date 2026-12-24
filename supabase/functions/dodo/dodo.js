@@ -9,7 +9,7 @@ const STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2
 const SITE = /^(https:\/\/(camday\.academy|atomic-checkpoint-[a-z0-9-]+-mrphe996s-projects\.vercel\.app)|http:\/\/localhost:\d+)$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const base = env => (env('DODO_ENV') === 'live' ? 'https://live.dodopayments.com' : 'https://test.dodopayments.com');
-const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+export const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
 // test-mode products (Dodo dashboard, 14 Dec 2026): 1, 2, 3 courses; live mode needs DODO_PRODUCTS (its ids differ)
 const TEST_PRODUCTS = { '6m': ['pdt_0Nu5TMp8mRoD8rEjU2Q8L', 'pdt_0Nu5TTZFGYqT6EP6pTwz6', 'pdt_0Nu5TaJ9dQZwhMetCVaML'], '12m': ['pdt_0Nu5TeIqqzx0jOTzZnUkl', 'pdt_0Nu5TiG8TujbuxseEZbLp', 'pdt_0Nu5Tl4MCDn8CqG5JVVXz'] };
@@ -25,28 +25,37 @@ export function checkCourses(stages, term) {
   return null;
 }
 
+// who buys what: the login token, a learner of that account and courses not open yet; { fail } is the answer when something is wrong (also used by payos)
+export async function buyer(auth, body, env, f) {
+  const fail = (status, error) => ({ fail: [status, { error }] });
+  const tok = String(auth || '').replace(/^Bearer\s+/i, '');
+  if (!tok) return fail(401, 'sign_in');
+  const svc = env('SUPABASE_SERVICE_ROLE_KEY'), db = p => f(`${env('SUPABASE_URL')}${p}`, { headers: { apikey: svc, Authorization: `Bearer ${svc}` } });
+  const ur = await f(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { apikey: env('SUPABASE_ANON_KEY') || svc, Authorization: `Bearer ${tok}` } });
+  if (!ur.ok) return fail(401, 'sign_in');
+  const user = await ur.json();
+  const { learner, stages, term } = body || {};
+  const bad = checkCourses(stages, term); if (bad) return fail(400, bad);
+  if (!UUID.test(String(learner || '')) || !UUID.test(String(user.id || ''))) return fail(400, 'bad_learner');
+  const lr = await db(`/rest/v1/learners?id=eq.${learner}&or=(user_id.eq.${user.id},parent_id.eq.${user.id})&select=id`);
+  if (!lr.ok) return fail(500, 'db');
+  if (!(await lr.json()).length) return fail(403, 'not_your_learner');
+  const er = await db(`/rest/v1/enrolments?learner_id=eq.${learner}&status=eq.active&stage=in.(${stages.join(',')})&select=stage`);
+  if (er.ok && (await er.json()).length) return fail(409, 'already_enrolled');
+  return { user, learner, stages, term };
+}
+// the page the family came from, when it is ours
+export const siteOf = (origin, env) => (SITE.test(origin || '') ? origin : (env('SITE_URL') || 'https://camday.academy'));
+
 export async function checkout(auth, origin, body, env, f = fetch) {
   const key = env('DODO_API_KEY');
   if (!key) return [503, { error: 'payments_closed' }];
-  const tok = String(auth || '').replace(/^Bearer\s+/i, '');
-  if (!tok) return [401, { error: 'sign_in' }];
-  const svc = env('SUPABASE_SERVICE_ROLE_KEY'), db = p => f(`${env('SUPABASE_URL')}${p}`, { headers: { apikey: svc, Authorization: `Bearer ${svc}` } });
-  const ur = await f(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { apikey: env('SUPABASE_ANON_KEY') || svc, Authorization: `Bearer ${tok}` } });
-  if (!ur.ok) return [401, { error: 'sign_in' }];
-  const user = await ur.json();
-  const { learner, stages, term } = body || {};
-  const bad = checkCourses(stages, term); if (bad) return [400, { error: bad }];
-  if (!UUID.test(String(learner || '')) || !UUID.test(String(user.id || ''))) return [400, { error: 'bad_learner' }];
-  const lr = await db(`/rest/v1/learners?id=eq.${learner}&or=(user_id.eq.${user.id},parent_id.eq.${user.id})&select=id`);
-  if (!lr.ok) return [500, { error: 'db' }];
-  if (!(await lr.json()).length) return [403, { error: 'not_your_learner' }];
-  const er = await db(`/rest/v1/enrolments?learner_id=eq.${learner}&status=eq.active&stage=in.(${stages.join(',')})&select=stage`);
-  if (er.ok && (await er.json()).length) return [409, { error: 'already_enrolled' }];
+  const { fail, user, learner, stages, term } = await buyer(auth, body, env, f);
+  if (fail) return fail;
   const product = productFor(env, stages.length, term);
   if (!product) return [503, { error: 'payments_closed' }];
-  const site = SITE.test(origin || '') ? origin : (env('SITE_URL') || 'https://camday.academy');
   const r = await f(`${base(env)}/checkouts`, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ product_cart: [{ product_id: product, quantity: 1 }], customer: { email: user.email }, return_url: `${site}/?card=back`,
+    body: JSON.stringify({ product_cart: [{ product_id: product, quantity: 1 }], customer: { email: user.email }, return_url: `${siteOf(origin, env)}/?card=back`,
       metadata: { learner_id: learner, stages: stages.join(','), term } }) });
   if (!r.ok) { console.error('dodo checkout', r.status, await r.text().catch(() => '')); return [502, { error: 'payments_unavailable' }]; }
   const j = await r.json();
