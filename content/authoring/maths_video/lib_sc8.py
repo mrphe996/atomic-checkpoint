@@ -98,7 +98,7 @@ DROP = [{"opacity": 0, "transform": "translateY(-160px)"}, {"opacity": 1, "trans
 
 # ---------------------------------------------------------------- 2. the nutrient plate: five parts, then water and fibre beside it
 def plate():
-    """parts s1–s5 (carbohydrates, proteins, fats and oils, vitamins, minerals), w (water), f (fibre), tag (the 'not nutrients' tag)"""
+    """parts s1–s5 (carbohydrates, proteins, fats and oils, vitamins, minerals), w (water), f (fibre), tag (the 'we need both' tag)"""
     import math
     cx, cy, r = 250, 230, 180
     out = f'<circle cx="{cx}" cy="{cy}" r="{r + 18}" fill="#fff" {SW}/><circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="{PALE}"/>'
@@ -112,7 +112,7 @@ def plate():
                 f'{food(*SPOT[i][0], 0.85)}{label(*SPOT[i][1], name, size=18)}</g>')
     out += (f'<g data-p="w">{glass(520, 150, 1.25)}{label(520, 232, "water", size=22)}</g>'
             f'<g data-p="f">{broccoli(520, 300, 1.15)}{label(520, 364, "fibre", size=22)}</g>'
-            f'<g data-p="tag"><rect x="450" y="384" width="140" height="36" rx="18" fill="{INK}"/>{label(520, 409, "not nutrients", size=18, fill="#fff")}</g>')
+            f'<g data-p="tag"><rect x="450" y="384" width="140" height="36" rx="18" fill="{INK}"/>{label(520, 409, "we need both", size=18, fill="#fff")}</g>')
     return svg(600, 430, out)
 
 
@@ -325,7 +325,7 @@ def calcium():
 # ---------------------------------------------------------------- 14. the order the body uses its stores (carbohydrate → fat → protein)
 def fuel_order():
     """parts c1 c2 c3 (the three stores, SHOW in turn), a1 a2 (arrows, DRAW), bal (the 'balance' tag)"""
-    items = [("1", "carbohydrate", "#E7B46A", "glycogen (liver)"), ("2", "fat", "#F7D046", "the main store"), ("3", "protein", "#F7B2AC", "last: muscle")]
+    items = [("1", "carbohydrate", "#E7B46A", "glycogen (liver)"), ("2", "fat", "#F7D046", "the main store"), ("3", "protein", "#F7B2AC", "also gives energy")]
     out = ""
     for i, (n, name, col, sub) in enumerate(items):
         x = 20 + i * 210
