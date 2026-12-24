@@ -21,7 +21,7 @@ READ["1.1"] = L(
              ["**fats and oils**", "store energy; insulate the body; protect organs; build cell membranes", "butter, cooking oil, nuts, avocado"],
              ["**vitamins**", "help the body work correctly (needed in tiny amounts)", "fruit, vegetables, milk, fish"],
              ["**minerals**", "help the body grow and work properly (tiny amounts)", "milk, green vegetables, red meat, beans"]],
-      then=["We also need **water** (most of blood and cells is water; it is needed for chemical reactions) and **fibre** (keeps the gut working). They are essential but are not usually called nutrients."]),
+      then=["We also need **water** (most of blood and cells is water; it is needed for chemical reactions) and **fibre** (keeps the gut working). Both have important roles."]),
     I("Predict, watch, explain: which foods contain starch?",
       "**Iodine solution** is orange-brown. It turns **blue-black** when **starch** is present. A drop is put on four foods.",
       table=[["Food", "Colour with iodine", "Starch?"], ["cooked rice", "blue-black", "yes"], ["a slice of cucumber", "orange-brown", "no (hardly any)"],

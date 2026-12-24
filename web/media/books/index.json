@@ -3621,35 +3621,35 @@
   "read": "c39603e010"
  },
  "s8u01": {
+  "read": "5722af7078",
   "title": "Camday Science Stage 8 · Unit 1: Diet and Growth",
-  "pages": 21,
+  "pages": 22,
   "dir": "media/books/s8u01/",
   "ext": "webp",
-  "pdf": "media/books/s8u01.pdf?v=590c55e409",
-  "v": "590c55e409",
+  "pdf": "media/books/s8u01.pdf?v=1a13864711",
+  "v": "1a13864711",
   "secs": {
    "1.1": [
     2,
-    7
+    8
    ],
    "1.2": [
-    8,
-    13
+    9,
+    14
    ],
    "1.3": [
-    14,
-    18
+    15,
+    19
    ],
    "experiment": [
-    19,
-    20
+    20,
+    21
    ],
    "answers": [
-    21,
-    21
+    22,
+    22
    ]
-  },
-  "read": "b813994d9f"
+  }
  },
  "s8u02": {
   "read": "a585deef40",

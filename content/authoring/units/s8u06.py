@@ -89,7 +89,7 @@ for p, r, w in [
 ]:
     u.mc("p", p, r, w)
 u.od("p", "Order by reactivity with water, most reactive first.", ["Potassium", "Sodium", "Calcium", "Magnesium", "Copper"])
-u.ms("p", "Select ALL the metals that do not react with water at all.", ["Copper", "Silver", "Gold"], ["Calcium", "Sodium"])
+u.ms("p", "Select ALL the metals that do not react with water or steam.", ["Copper", "Silver", "Gold"], ["Calcium", "Sodium"])
 u.gd("p", "Cold water, hot water/steam only, or no reaction?", "Reacts with", [("Calcium", "Cold water"), ("Zinc", "Hot water or steam only"), ("Gold", "No reaction")])
 u.ex("a", "* Advanced. Explain how you could show safely that the gas produced when calcium reacts with water is hydrogen.", [("collect gas in a test tube", ["collect|test tube"]), ("lighted splint – squeaky pop", ["squeaky|pop|splint"])],
      "Collect the gas in an upside-down test tube and hold a lighted splint at the mouth. A squeaky pop shows the gas is hydrogen.")

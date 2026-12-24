@@ -364,7 +364,7 @@ STOPS = {
             K("O6", "I can't keep ___ with the others.", "up", "on", "off", "keep up with."),
             K("O6", "I could ___ with some help.", "do", "make", "get", "could do with."),
             K("O6", "Which sentence is correct?", "Get on with your work!", "Get on your work!", "Get with on your work!", "get on with.")],
-    "6.7": [K("O7", "In the model account, where is Ba Be Lake?", "in Bac Kan", "in Hue", "in Ninh Binh", "Bac Kan."),
+    "6.7": [K("O7", "In the model account, where does Lan live?", "in Bac Kan", "in Hue", "in Ninh Binh", "Bac Kan."),
             K("O7", "Which word means “extremely beautiful”?", "breathtaking", "unspoilt", "heritage", "breathtaking."),
             K("O7", "Paragraph 2 of the account is about …", "getting there", "why it's special", "your name", "getting there."),
             K("O7", "It's one of the most beautiful places I have ___ seen.", "ever", "never", "already", "ever."),

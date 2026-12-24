@@ -144,7 +144,7 @@ SECTIONS, POOLS, STOPS = u.export(SECTIONS)
 MINDMAP = {"id": "root", "t": "Diet and growth", "sec": None, "kids": [
     {"id": "nut", "t": "Nutrients", "d": "Carbohydrates – energy • Proteins – growth and repair • Fats – energy store • Vitamins and minerals", "obj": "O1", "sec": "1.1"},
     {"id": "vit", "t": "Vitamins and minerals", "d": "A – eyes • C – gums, healing • D – calcium • Calcium – bones • Iron – haemoglobin", "obj": "O1", "sec": "1.1"},
-    {"id": "wf", "t": "Water and fibre", "d": "Not nutrients but essential • Water – blood, reactions • Fibre – healthy gut", "obj": "O1", "sec": "1.1"},
+    {"id": "wf", "t": "Water and fibre", "d": "Both have important roles • Water – blood, reactions • Fibre – healthy gut", "obj": "O1", "sec": "1.1"},
     {"id": "bal", "t": "Balanced diet", "d": "Energy in = energy out • Half fruit and veg • Quarter starch • Quarter protein", "obj": "O3", "sec": "1.2"},
     {"id": "mal", "t": "Malnutrition", "d": "Too little or too much • Kwashiorkor • Obesity", "obj": "O3", "sec": "1.2"},
     {"id": "hab", "t": "Healthy habits", "d": "Sleep about 8 hours • Regular exercise • Warm up and cool down", "obj": "O4", "sec": "1.3"},

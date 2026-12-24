@@ -283,7 +283,7 @@ NOTES[(5, "5.3")] = L(
       "To draw a quadrilateral: sketch, draw one side, then measure angles and lengths.",
       "Check opposite sides and angles; label everything."),
     stops=[
-        (0, mcq("m7u05s3k01", "Before you read on: which property guarantees the gardener's rectangle has right-angled corners?", [("The two diagonals are equal", True, "A parallelogram with equal diagonals is a rectangle."), ("All sides are equal", False, "A rhombus has equal sides but not always right angles."), ("Opposite sides are equal", False, "That is true for any parallelogram.")],
+        (0, mcq("m7u05s3k01", "Both pairs of opposite sides are equal. Which extra check proves the flower bed is rectangular?", [("The two diagonals are equal", True, "A parallelogram with equal diagonals is a rectangle."), ("All sides are equal", False, "A rhombus has equal sides but not always right angles."), ("Opposite sides are equal", False, "That is true for any parallelogram.")],
                 "Think about what makes a rectangle special.", "Equal diagonals.")),
         (4, mcq("m7u05s3k02", "Lines marked with matching arrows are …", [("parallel", True, ""), ("perpendicular", False, ""), ("equal in length", False, "That is shown by ticks.")], "", "Parallel.")),
         (9, num("m7u05s3k03", "A parallelogram has an angle of 64°. What is the angle next to it?", 116, "", "116°.")),
