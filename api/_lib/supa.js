@@ -61,10 +61,12 @@ export function loadUnit(unit) {
   return { content: pub, papers: priv.papers };
 }
 
+// a purpose the family said yes to (public.consents: the last row decides, no row = no)
+export async function may(learnerId, kind, f) { return (await db('rpc/may', { method: 'POST', body: { p_learner: learnerId, p_kind: kind } }, f)) === true; }
 export async function ownsLearner(userId, learnerId, f) {
   if (!/^[0-9a-f-]{36}$/i.test(String(learnerId))) return null;
   // the parent, or the student themself once parental consent is settled
-  const rows = await db(`learners?id=eq.${learnerId}&or=(parent_id.eq.${userId},and(user_id.eq.${userId},consent_status.neq.pending))&select=id,nickname,stage`, {}, f);
+  const rows = await db(`learners?id=eq.${learnerId}&or=(parent_id.eq.${userId},and(user_id.eq.${userId},consent_status.neq.pending))&select=id,nickname,certificate_name,stage`, {}, f);
   return rows && rows[0] ? rows[0] : null;
 }
 export async function role(userId, f) {

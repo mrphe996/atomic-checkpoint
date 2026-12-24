@@ -26,9 +26,9 @@ assert.deepStrictEqual([[1, '6m'], [2, '6m'], [3, '6m'], [1, '12m'], [3, '12m']]
 assert.strictEqual(dueFor(env({ ...V, VND_COURSE: '2000' }), 1, '6m'), 2200, 'a small price for a real test transfer');
 
 // checkout
-const order = { learner: L, stages: [4, 14], term: '12m' };
+const order = { learner: L, stages: [4, 14], term: '12m', agree: '2026-12-24', total: 3850000 };
 const paidLink = { code: '00', desc: 'success', data: { orderCode: NOW, checkoutUrl: 'https://pay.payos.vn/web/abc', status: 'PENDING' } };
-const R = [[/auth\/v1\/user/, [200, { id: U, email: 'mum@example.com' }]], [/learners\?/, [200, [{ id: L }]]], [/enrolments\?/, [200, []]], [/rest\/v1\/bank_txns/, [201, null]], [/api-merchant\.payos\.vn\/v2\/payment-requests$/, [200, paidLink]]];
+const R = [[/auth\/v1\/user/, [200, { id: U, email: 'mum@example.com', user_metadata: { display_name: 'Trần Thị Mai' } }]], [/learners\?/, [200, [{ id: L }]]], [/enrolments\?/, [200, []]], [/rest\/v1\/bank_txns/, [201, null]], [/api-merchant\.payos\.vn\/v2\/payment-requests$/, [200, paidLink]]];
 const swap = (i, res) => R.map((r, k) => (k === i ? [r[0], res] : r));
 for (const k of ['PAYOS_CLIENT_ID', 'PAYOS_API_KEY', 'PAYOS_CHECKSUM_KEY'])
   assert.deepStrictEqual(await checkout('Bearer t', null, order, env({ ...V, [k]: '' }), fake(R), NOW), [503, { error: 'payments_closed' }], `closed without ${k}`);
@@ -37,8 +37,14 @@ assert.strictEqual((await checkout('Bearer t', null, { ...order, stages: [4, 15]
 assert.strictEqual((await checkout('Bearer t', null, order, E, fake(swap(1, [200, []])), NOW))[0], 403, 'not this account\'s learner');
 assert.deepStrictEqual(await checkout('Bearer t', null, order, E, fake(swap(2, [200, [{ stage: 4 }]])), NOW), [409, { error: 'already_enrolled' }]);
 calls = [];
+assert.deepStrictEqual(await checkout('Bearer t', null, { ...order, agree: undefined }, E, fake(R), NOW), [400, { error: 'agree_first' }]);
+for (const total of [3500000, undefined]) assert.deepStrictEqual(await checkout('Bearer t', null, { ...order, total }, E, fake(R), NOW), [409, { error: 'price_changed' }]);
+assert.ok(!calls.some(c => c.o.method === 'POST'), 'no order without a yes to its price and terms, and none for another price than the one on screen');
+assert.strictEqual((await checkout('Bearer t', null, order, env({ ...V, SUPABASE_URL: 'https://condufamthngjudcdtgs.supabase.co', VND_COURSE: '2000' }), fake(R), NOW))[0], 200, 'the staging project may take a small test price');
+calls = [];
 assert.deepStrictEqual(await checkout('Bearer t', 'https://evil.example', { ...order, amount: 1000 }, E, fake(R), NOW), [200, { url: 'https://pay.payos.vn/web/abc', order: NOW }]);
-assert.deepStrictEqual(sent(/bank_txns/), { txn: `payos:${NOW}`, learner_id: L, stages: [4, 14], amount: 3850000, status: 'ordered', note: '12m' });
+assert.deepStrictEqual(sent(/bank_txns/), { txn: `payos:${NOW}`, learner_id: L, stages: [4, 14], amount: 3850000, status: 'ordered', note: '12m',
+  detail: { buyer: { name: 'Trần Thị Mai', email: 'mum@example.com' }, base: 3500000, vat: 350000, version: '2026-12-24', agreed_at: new Date(NOW).toISOString() } });
 assert.ok(calls.findIndex(c => /bank_txns/.test(c.url)) < calls.findIndex(c => /payos\.vn/.test(c.url)), 'the order is written down before anybody can pay it');
 const q = sent(/payos\.vn/), back = 'https://camday.academy/?card=back';
 assert.deepStrictEqual([q.orderCode, q.amount, q.description, q.returnUrl, q.cancelUrl], [NOW, 3850000, 'CAMDAY', back, back], 'the server sets the price; an unknown origin never becomes the return address');

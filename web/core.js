@@ -112,7 +112,7 @@
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
     const pick = (wantL && S.learners.find(l => l.id === wantL)) || own;
-    if (pick) { await selectLearner(pick.id); await adoptGuest(); await ensureOwnStage(true); }
+    if (pick) { await selectLearner(pick.id); if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
     return S;
   }
 
@@ -138,17 +138,20 @@
     try { localStorage.removeItem(gkey()); } catch (e) { }
     return !!(g && empty);
   }
+  // what the family allowed (newest row first); no row = no. Visitors have nobody to ask, so nothing optional is on for them
+  const may = kind => { if (S.guest) return false; const r = (S.choices || []).find(x => x.kind === kind); return !!(r && r.given); };
+  const refreshChoices = async () => { S.choices = await Backend.choices(S.current); return S.choices; };
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
   async function selectLearner(id) {
     const l = S.learners.find(x => x.id === id); if (!l) return null;
     // the learner's records load side by side (one round trip to the server, not ten one after the other)
     const opt = (f, d) => Promise.resolve().then(f).catch(() => d);
-    const [saved, attempts, results, days, cert, states, enrol, tester] = await Promise.all([
+    const [saved, attempts, results, days, cert, states, enrol, tester, choices] = await Promise.all([
       Backend.loadProgress(id, UNIT()), Backend.attempts(id, UNIT()), Backend.unitResults(id),
       opt(() => Backend.allDays ? Backend.allDays(id) : [], []), Backend.certificate(id, STAGE),
       opt(() => (Backend.allStates ? Backend.allStates(id) : {}), {}),
       opt(async () => { if (Backend.checkAccess) await Backend.checkAccess(id).catch(() => { }); return Backend.enrolments ? Backend.enrolments(id) : []; }, []),   // a year without study closes bought courses: check first, then read them
-      opt(() => (Backend.isTester ? Backend.isTester(id) : false), false)]);
+      opt(() => (Backend.isTester ? Backend.isTester(id) : false), false), opt(() => Backend.choices(id), [])]);
     const st = Object.assign(fresh(l), saved || {});
     st.id = l.id; st.name = l.certificate_name || l.nickname; st.alias = l.nickname; st.learner = l;
     st.test = st.test || { drafts: {}, attempts: [] };
@@ -156,7 +159,7 @@
     st.results = results;
     st.days = Array.from(new Set([...(st.days || []), ...(days || [])]));   // the streak counts every unit
     st.cert = cert;
-    S.states = states || {}; S.enrolments = enrol || []; S.tester = !!tester;
+    S.states = states || {}; S.enrolments = enrol || []; S.tester = !!tester; S.choices = choices || [];
     S.multiStage = !!(Backend.isMultiStage && Backend.isMultiStage(id));   // preview only (automated tests)
     S.profiles = { [id]: st }; S.current = id; S.states[UNIT()] = strip(st); lastXp = xpNow();
     refreshView();   // free plan: hide what the learner has not bought
@@ -263,8 +266,8 @@
   const enrolled = stage => stageLocked(stage) ? false : S.guest ? stage === 7 : isAdminMe(S.me) ? true : myCourses().includes(stage);   // admins can open every course
   async function enrol(stage, amount) { const st = cur(); await Backend.enrol(st.id, stage, amount); await afterPurchase(); return true; }
   // one checkout for one or more courses of the same stage (Paddle when billing is on, the test checkout otherwise)
-  async function buy(stages, amount, term, via) { const st = cur();   // term: '6m' (default) or '12m'; via: 'payos' = bank transfer on payOS's page, else the card checkout
-    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term, via); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
+  async function buy(stages, amount, term, via, order) { const st = cur();   // term: '6m' (default) or '12m'; via: 'payos' = bank transfer on payOS's page, else the card checkout; order: { version, base, vat, total } the buyer agreed to
+    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term, via, order); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
     await afterPurchase(); return true; }
   async function afterPurchase() { const st = cur(); S.enrolments = await Backend.enrolments(st.id); refreshView();
     const L = await Backend.learners().catch(() => null); const l = L && L.find(x => x.id === st.id); if (l) { st.learner = l; S.learners = L; } return true; }
@@ -465,6 +468,6 @@
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,
-    week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile
+    may, refreshChoices, week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile
   };
 })();

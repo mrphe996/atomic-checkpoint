@@ -173,6 +173,12 @@
   }
 
   /* ---------- shell ---------- */
+  // The menu, the level and the buttons share one line, and its length changes with the language, the font and the login. When it is too long, the level goes first; if that is not enough, the menu moves behind the ☰ button
+  function fitTop() {
+    const end = document.querySelector('.topright'), c = document.body.classList; if (!end) return;
+    for (const k of ['', 'top-1', 'top-2']) { c.remove('top-1', 'top-2'); if (k) c.add(k); if (end.getBoundingClientRect().right <= document.documentElement.clientWidth) break; }
+  }
+  addEventListener('resize', fitTop); if (document.fonts) document.fonts.addEventListener('loadingdone', fitTop);
   function navLink(href, label, on) { return el('a', { href: '#' + href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label); }
   function shell(opts) {
     const r = location.hash.slice(1) || 'home'; const app = document.getElementById('app'); app.innerHTML = '';
@@ -237,11 +243,12 @@
         fcol('Learners', [['All courses', '#courses'], [Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', '#pricing'], ['Verify a certificate', '#verify'], [me ? 'My progress' : 'Log in', me ? '#profile' : '#signin']]),
         fcol('Products', [['Camday learning platform', '#courses'], ['Tutor Camday (AI)', '#plans'], ['Camday for schools', '#schools'], ['Experiments & simulations', 'sim/']]),
         fcol('Camday', [['Home', '#home'], ['News & roadmap', '#news'], ['Help & contact', '#help'], ['Contact', '#contact']]),
-        fcol('Legal', [['Terms & conditions', '#terms'], ['Refund & after-sales policy', '#refund'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
+        fcol('Legal', [['Terms & conditions', '#terms'], ['Prices & payment', '#payment'], ['Refund & after-sales policy', '#refund'], ['Privacy policy', '#privacy'], ['Privacy for learners', '#privacy-kids'], ['Cookie policy', '#cookies']]),
         el('div', { class: 'fbrand' }, el('img', { src: 'camday_logo.svg', alt: 'Camday — Daily practice for Cambridge learners' }), el('span', { class: 'tag2' }, 'Daily practice for Cambridge learners'), langPick(), dmcaBadge())),
       el('div', { class: 'fbase' },
         el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education', ...companyLine()))));
     app.append(...[demoBar, header, sub, wrap, foot].filter(Boolean));
+    requestAnimationFrame(() => requestAnimationFrame(fitTop));   // after the translation, which runs on the first frame
     lastXp = null;
   }
   function bell() {
@@ -683,7 +690,7 @@
       el('div', { class: 'frin' }, inp, el('button', { type: 'button', class: 'btn small primary', id: 'friendAddBtn', onclick: async () => { const c = inp.value.trim(); if (c.length < 6) { msg.textContent = 'A code has 6 letters and numbers.'; return; }
         const r = await Backend.friendAdd(st.id, c).catch(() => 'error'); if (r === 'ok') { msg.textContent = 'Added!'; inp.value = ''; form.hidden = true; addB.hidden = false; draw(); } else msg.textContent = MSG[r] || 'Something went wrong. Please try again.'; } }, 'Add')), msg,
       el('small', { class: 'muted' }, 'Only your nickname and your days in a row are shared.'));
-    const addB = el('button', { type: 'button', class: 'btn small ghost', id: 'friendOpen', onclick: () => { form.hidden = false; addB.hidden = true; Backend.friendCode(st.id).then(c => { codeB.textContent = c; }).catch(() => { }); inp.focus(); } }, 'Add a study friend');
+    const addB = el('button', { type: 'button', class: 'btn small ghost', id: 'friendOpen', onclick: () => { if (!Core.may('leaderboard')) { addB.replaceWith(el('p', { class: 'muted', id: 'friendAsk', 'data-notr': '1' }, ...Family.bi('Cha mẹ cần cho phép bạn khác thấy biệt danh trước: Cài đặt → Quyền dữ liệu của con.', 'A parent has to allow others to see the nickname first: Settings → Your child’s data choices.'))); return; } form.hidden = false; addB.hidden = true; Backend.friendCode(st.id).then(c => { codeB.textContent = c; }).catch(() => { }); inp.focus(); } }, 'Add a study friend');
     box.append(el('b', { class: 'frh' }, 'Study friends'), list, addB, form); draw(); return box;
   }
   // ---- study tools (paid course): strengths and weaknesses, Target practice, review cards and the Today list; the rules are in shared/study-core.js ----
@@ -870,7 +877,7 @@
     const out = el('p', { 'aria-live': 'polite' });
     $main().append(narrow(el('h1', {}, 'Weekly report e-mails'), el('p', {}, 'Stop the weekly progress e-mails for this learner? / Ngừng nhận email báo cáo hằng tuần?'),
       el('button', { class: 'btn primary', type: 'button', id: 'unsubBtn', onclick: async ev => { ev.target.disabled = true;
-        try { const ok = await Backend.reportUnsubscribe(token); out.textContent = ok ? 'Done – no more weekly reports. The learner can switch them on again in Settings. / Đã ngừng gửi.' : 'This link is not valid any more.'; }
+        try { const ok = await Backend.reportUnsubscribe(token); out.textContent = ok ? 'Done – no more weekly reports. You can switch them on again in Settings. / Đã ngừng gửi. Bật lại được trong Cài đặt.' : 'This link is not valid any more.'; }
         catch (x) { ev.target.disabled = false; out.textContent = 'Something went wrong. Please try again.'; } } }, 'Stop the weekly e-mails'), out));
   }
   const statTile = (ic, big, small) => el('div', { class: 'tile', style: 'cursor:default' }, el('span', { class: 'ti' }, ic), el('b', {}, big), el('small', {}, small));
@@ -2155,7 +2162,7 @@
   const CARD = (window.ATOMIC_CONFIG || {}).cardPay === 'dodo';   // international card through Dodo Payments (hosted checkout, every plan)
   const NOPAY = !CARD && (window.ATOMIC_CONFIG || {}).env === 'production';
   const buyErr = x => ({ payments_closed: 'Payments are not open yet.', checkout_closed: 'The payment window was closed – nothing was charged.', payment_pending: 'Payment received – your course opens in a minute. Reload the page if it does not.',
-    stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
+    stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.', price_changed: 'The price has changed. Reload the page to see it – nothing was charged.' }[x && x.code] || errText(x));
   const crumbs = (...tail) => el('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '#home' }, 'Dashboard'), ' › ', el('a', { href: '#level' }, Core.levelName(Core.STAGE)), ...tail.flatMap(t => [' › ', t]));
   // ---- course catalogue: subjects × levels (the page shows Stages 1–9; IGCSE and A Level entries stay in the catalogue for later) ----
   let CATALOG = null;
@@ -2555,7 +2562,8 @@
   }
   // choose (or complete) a plan for the learner's stage: one subject, or every subject of the stage
   async function viewPlans() {
-    const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; } const lv = Core.learnerStage(); const e = errBox();
+    const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; }
+    const first = !Core.myCourses().length, lv = (first && UI.wiz && UI.wiz.lv) || Core.learnerStage(); const e = errBox();   // nothing bought yet: a wrong Stage can still be changed here
     const avail = Core.subjectKeys(lv).filter(k => !Core.stageLocked(k)), todo = isGuest() ? avail : avail.filter(k => !Core.enrolled(k));   // a guest "has" Science 7 only as the free try-out
     pageHero('YOUR PLAN', `Cambridge Stage ${lv}`, Core.myCourses().length ? 'Add another subject of your stage.' : 'Choose what you want to study in your stage.');
     if (!todo.length) { m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ You have every subject of Stage ${lv}`), el('a', { class: 'btn primary small', href: '#home' }, 'Go to my dashboard'))); return; }
@@ -2575,7 +2583,8 @@
     const pickCard = (cls, data, on, ic, title, price, note, off) => el('button', { type: 'button', class: `wizcard ${cls}` + (on ? ' on' : '') + (off ? ' off' : ''), ...data, 'aria-pressed': String(!!on), disabled: !!off },
       artIcon(ic, 44), el('span', { class: 'wctext' }, el('b', {}, title), note ? el('small', {}, note) : null), price ? el('span', { class: 'wcprice' }, price) : null);
     if (step === 1) {
-      sec.append(el('h2', {}, 'Choose your plan'), termPicker(Math.max(1, (W.keys || []).length), () => render()), nav(true, () => to(2)));
+      sec.append(el('h2', {}, 'Choose your plan'), first ? field('Your Stage', el('select', { id: 'wizStage', onchange: ev => { W.lv = Number(ev.target.value); W.keys = W.keys && W.keys.map(k => k - lv + W.lv); render(); } },
+        ...[1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => !Core.stageLocked(n)).map(n => el('option', { value: n, selected: n === lv }, `Cambridge Stage ${n}`)))) : '', termPicker(Math.max(1, (W.keys || []).length), () => render()), nav(true, () => to(2)));
     } else if (step === 2) {
       const opts = (todo.length >= 2 ? [[todo, 'trophy', `Whole Stage ${lv}`, todo.map(SUBJ_NAME).join(', ')]] : [])
         .concat(todo.map(k => [[k], k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope', `${SUBJ_NAME(k)} · Stage ${lv}`, '']));
@@ -2641,7 +2650,7 @@
   }
   // everything a family gets, listed before they pay
   const planSummary = (keys, t) => el('div', { class: 'plansum', id: 'planSum' },
-    el('p', { class: 'paylead' }, 'The ', el('b', { id: 'sumTerm' }, TERM_NAME[t]), ' plan for ', el('b', {}, keys.map(k => `${SUBJ_NAME(k)} Stage ${Core.levelOf(k)}`).join(', ')),
+    PAYOS ? null : el('p', { class: 'paylead' }, 'The ', el('b', { id: 'sumTerm' }, TERM_NAME[t]), ' plan for ', el('b', {}, keys.map(k => `${SUBJ_NAME(k)} Stage ${Core.levelOf(k)}`).join(', ')),
       ' – open until ', el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString('vi-VN')), '. One payment, no automatic renewal.'),
     el('small', { class: 'eyebrow' }, 'INCLUDED'), el('ul', { class: 'sumlist' }, ...IN_PLAN.map(x => el('li', {}, bold(x))),
       ...IN_YEAR.slice(0, 2).map(x => el('li', { class: t === '12m' ? 'yr' : 'no' }, bold(x + (t === '12m' ? '' : ' – not in this plan (1-year plan only)'))))));
@@ -2653,12 +2662,14 @@
     const sum = [el('div', { class: 'paytotal' }, el('small', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
       el('p', { class: 'paysub' }, `Học phí ${t === '12m' ? '1 năm (đã giảm ' + OFF12 + '%)' : '6 tháng'} `, el('b', { id: 'vqrBase' }, vnd(base)), ...(tax ? [` + VAT ${vat}% `, el('b', { id: 'vqrTax' }, vnd(tax))] : []))];
     if (PAYOS) {
-      const pay = el('button', { class: 'btn gold big', type: 'button', id: 'payosPay', onclick: async () => { e.textContent = ''; pay.disabled = true; pay.classList.add('busy');
-        try { await Core.buy(keys, vnd(amount), t, 'payos'); } catch (x) { pay.disabled = false; pay.classList.remove('busy'); e.textContent = buyErr(x); } } }, `Thanh toán ${vnd(amount)}`);
-      return el('section', { class: 'card paycard', id: 'payos' }, el('h2', {}, 'Thanh toán chuyển khoản'), el('div', { class: 'payinfo' }, planSummary(keys, t)),
+      const O = Family.orderBox({ keys, term: t, base, vat: tax, vatPct: vat, back: () => { UI.wiz = Object.assign(UI.wiz || {}, { keys }); location.hash = 'plans-1'; },
+        offer: [t === '12m' && OFF12 ? `gói 1 năm: giảm ${OFF12}% so với hai gói 6 tháng` : '', keys.length >= 3 && vndFor(3) < 3 * vndFor(1) ? 'giá trọn bộ ba môn' : ''].filter(Boolean).join('; ') });
+      const pay = el('button', { class: 'btn gold big', type: 'button', id: 'payosPay', onclick: async () => { e.textContent = ''; if (!O.ok()) { e.textContent = 'Hãy đọc đơn hàng và tích ô đồng ý trước khi thanh toán.'; O.box.focus(); return; } pay.disabled = true; pay.classList.add('busy');
+        try { await Core.buy(keys, vnd(amount), t, 'payos', O.order); } catch (x) { pay.disabled = false; pay.classList.remove('busy'); e.textContent = buyErr(x); } } }, `Thanh toán ${vnd(amount)}`);
+      return el('section', { class: 'card paycard', id: 'payos' }, el('h2', {}, 'Thanh toán chuyển khoản'), el('div', { class: 'payinfo' }, O.node, planSummary(keys, t)),
         el('div', { class: 'paybox' }, ...sum, el('p', { class: 'paysub' }, 'Bấm nút bên dưới để mở trang thanh toán payOS, rồi quét mã VietQR bằng ứng dụng ngân hàng – số tiền đã điền sẵn. Người nhận: ',
             el('b', {}, ((window.ATOMIC_CONFIG.company || {}).name || 'Camday').split(' (')[0]), '.'),
-          el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút), rồi bạn được đưa về Camday.'), e, pay));
+          el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút), rồi bạn được đưa về Camday. Quá 30 phút chưa mở, hãy gọi 0333 373 106.'), e, pay));
     }
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
     // after "Tôi đã chuyển khoản": waiting, then after MISS_MS without the course opening, what to check (the watcher below keeps looking)
@@ -4387,7 +4398,7 @@
     const step = (n, cls, t, d) => el('div', { class: 'card lift lp-how' }, el('span', { class: 'lp-num ' + cls }, String(n)), el('b', {}, t), el('p', { class: 'muted', style: 'margin:0' }, d));
     m.append(el('section', { class: 'lp-hows' }, el('div', { style: 'text-align:center' }, el('small', { class: 'lp-eyebrow gold' }, 'HOW IT WORKS'), el('h2', { style: 'margin:6px 0 0' }, 'Three steps to start')),
       el('div', { class: 'lp-hgrid' }, step(1, 'b', 'Try it straight away', 'Choose a subject and stage above and open its first topic – no account needed. Watch and practice; your progress is kept on this device.'),
-        step(2, 'g', 'Create an account and choose a plan', 'Your name and email, your stage and subjects. A short placement quiz helps you pick the right stage. A parent’s email is optional.'),
+        step(2, 'g', 'Create an account and choose a plan', 'A parent signs up for a child under 16. Choose the stage and subjects; a short placement quiz helps you pick the right stage.'),
         step(3, 'gr', 'Learn, keep your streak, pass the test', 'Lessons, practice and a Unit Test for every topic. Learn a little every day to grow your streak.')),
       el('div', { style: 'text-align:center' }, el('a', { class: 'btn gold', href: '#signup' }, 'Create a free account'), el('a', { class: 'lp-prices', id: 'lpPrices', href: '#pricing' }, 'See prices ', el('span', { class: 'arr' }, '→')))));
     m.append(faq());
@@ -4416,7 +4427,7 @@
       ['Is it a subscription?', 'No. You pay once for 6 months or for 1 year, for one, two or all three subjects of your stage. Nothing renews by itself. When the plan ends the course closes; your progress is kept, and you can renew at any time.'],
       ['What is the difference between the two plans?', `Both open everything in the course: lessons, reading notes and lesson books, practice, experiments, Unit Tests and exam papers. The 1-year plan costs ${OFF12}% less than two 6-month plans and adds Tutor Camday – an AI tutor you can ask about any lesson – and speaking practice with the Tutor.`],
       ['What is Tutor Camday?', 'An AI tutor inside the course. It knows the lesson you are on, gives a hint first and helps you reach the answer yourself. It is closed during tests. Speaking with the Tutor is a short spoken conversation about each lesson, with feedback.'],
-      ['Will my parents know how I am doing?', 'If you add a parent’s email when you sign up (it is optional), we send them a short email when you finish a unit. You can add or remove it any time in Settings.'],
+      ['Will my parents know how I am doing?', 'The parent who opened the account can switch on study reports: an email every week and when a unit is finished. It can be switched off at any time in Settings.'],
       ['How are Unit Tests marked?', 'Multiple-choice, diagram and data questions are marked automatically. Written answers are marked by the Camday teaching team; you get a notification when it is done.'],
       ['Can I delete my data?', 'Yes. In Settings you can download everything we hold about you or delete your account, which removes all your learning records.']];
     return el('section', { class: 'card' }, el('h2', {}, 'Questions'), ...qa.map(([q, a]) => el('details', { class: 'faq' }, el('summary', {}, q), el('p', {}, a))));
@@ -4452,7 +4463,8 @@
   function viewSignup() {
     const m = $main(); const e = errBox(); const F = UI.su = UI.su || { step: 1 };
     const card = el('section', { class: 'card narrow signup authcard' }); m.append(authShell('signup', card)); document.getElementById('wrap').classList.add('authpage');
-    const dots = () => el('div', { class: 'steps', 'aria-label': `Step ${F.step} of 4` }, ...[1, 2, 3, 4].map(i => el('span', { class: i < F.step ? 'done' : i === F.step ? 'on' : '' }, String(i))));
+    const { bi, t2, nt } = Family;
+    const dots = () => el('div', { class: 'steps', 'aria-label': `Step ${F.step} of 5` }, ...[1, 2, 3, 4, 5].map(i => el('span', { class: i < F.step ? 'done' : i === F.step ? 'on' : '' }, String(i))));
     const next = () => { e.textContent = ''; F.step++; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
     // placement quiz after choosing a stage (2–9): questions from the previous stage's units, marked in the browser.
@@ -4545,36 +4557,59 @@
       card.innerHTML = ''; m.querySelectorAll('.plbox').forEach(b => b.remove());
       if (F.step === 3 && F.pl) placement();
       else if (F.step === 1) {
-        const name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
-        card.append(dots(), el('h1', {}, 'Create your account'), el('p', { class: 'muted' }, 'It takes a minute. You can start learning straight after.'),
-          el('div', { class: 'form' }, field('Your full name', name, 'Printed on your certificate. Only your first name is shown in the app.'), field('Email', email), field('Password', pw, 'At least 8 characters.'), e,
+        // who is opening the account comes first: a child under 16 is told to fetch a parent and nothing at all is kept
+        const who = (v, id, ic, vi, vd, en, ed) => el('button', { type: 'button', class: 'whocard' + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, birthYear: null }); draw(); } }, artIcon(ic, 40), el('span', {}, el('b', {}, ...bi(vi, en)), el('small', {}, ...bi(vd, ed))));
+        card.append(dots(), el('h1', {}, 'Create your account'), nt('div', { class: 'whogrid', role: 'group', 'aria-label': t2('Ai đang đăng ký?', 'Who is signing up?') },
+          who('parent', 'whoParent', 'family', 'Cha, mẹ hoặc người giám hộ', 'Đăng ký cho con dưới 16 tuổi', 'Parent or guardian', 'For a child under 16'), who('self', 'whoSelf', 'backpack', 'Học sinh từ 16 tuổi', 'Tự đăng ký cho mình', 'Learner of 16 or over', 'For myself'),
+          who('child', 'whoChild', 'boy', 'Học sinh dưới 16 tuổi', 'Nhờ cha mẹ đăng ký', 'Learner under 16', 'Ask a parent')));
+        if (F.who === 'child') {
+          const link = location.origin + location.pathname + '#signup', ok = el('span', { class: 'muted', 'aria-live': 'polite' });
+          card.append(nt('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
+            el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'askCopy', onclick: async () => { try { if (navigator.share) await navigator.share({ title: 'Camday', url: link }); else { await navigator.clipboard.writeText(link); ok.textContent = t2('Đã chép đường dẫn.', 'Link copied.'); } } catch (x) { ok.textContent = link; } } }, ...bi('Gửi đường dẫn cho cha mẹ', 'Send the link to a parent')), ok),
+            el('p', {}, el('a', { href: '#home' }, ...bi('Trong lúc chờ, con xem thử một bài', 'While you wait, try one lesson')))));
+        } else if (F.who && F.asking) {
+          card.append(nt('h2', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
+            check: async code => { const r = await Backend.signupCheck(F.email, code); if (r.taken) { F.asking = false; draw(); card.append(nt('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password')))); return; }
+              Object.assign(F, { ticket: r.ticket, ticketFor: F.email, asking: false }); next(); } }));
+        } else if (F.who) {
+          const parent = F.who === 'parent', name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
+          card.append(el('div', { class: 'form' }, field('Your full name', name, parent ? t2('Họ tên của bạn, không phải của con.', 'Your own name, not the child’s.') : 'Printed on your certificate. Only your first name is shown in the app.'),
+            field('Email', email, parent ? t2('Email của bạn. Camday gửi mã xác nhận tới đây.', 'Your own address. Camday sends a code there.') : t2('Camday gửi mã xác nhận tới đây.', 'Camday sends a code there.')), field('Password', pw, 'At least 8 characters.'), e,
             el('button', { class: 'btn primary', type: 'button', id: 'suNext1', onclick: () => {
               if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; }
               if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.textContent = ERR.bad_email; return; }
               if (pw.value.length < 8) { e.textContent = ERR.weak_password; return; }
-              Object.assign(F, { name: name.value.trim(), email: email.value.trim(), password: pw.value }); next(); } }, 'Next', el('span', { class: 'arr' }, ' →'))),
-          el('p', { class: 'muted' }, 'Already have an account? ', el('a', { href: '#signin' }, 'Log in')));
+              Object.assign(F, { name: name.value.trim(), email: email.value.trim(), password: pw.value });
+              if (F.ticket && F.ticketFor === F.email) { next(); return; } F.asking = true; e.textContent = ''; draw(); } }, 'Next', el('span', { class: 'arr' }, ' →'))));
+        }
+        card.append(el('p', { class: 'muted' }, 'Already have an account? ', el('a', { href: '#signin' }, 'Log in')));
       } else if (F.step === 2) {
-        const now = new Date().getFullYear();
-        const by = el('select', { id: 'suYear' }, el('option', { value: '' }, 'Choose…'), ...Array.from({ length: 13 }, (_, i) => now - 5 - i).map(y => el('option', { value: y }, `${y} (about ${now - y} years old)`)));
+        const now = new Date().getFullYear(), parent = F.who === 'parent', years = parent ? Array.from({ length: 12 }, (_, i) => now - 5 - i) : Array.from({ length: now - 16 - 2004 }, (_, i) => now - 16 - i);
+        const by = el('select', { id: 'suYear' }, el('option', { value: '' }, 'Choose…'), ...years.map(y => el('option', { value: y }, `${y} (about ${now - y} years old)`)));
         const gr = el('select', { id: 'suGrade' }, el('option', { value: '' }, 'Choose…'), ...SCHOOL_YEARS.map(([y]) => el('option', { value: y }, y)));
-        const school = el('input', { type: 'text', id: 'suSchool', maxlength: 120, value: F.school || '', placeholder: 'e.g. Hanoi International School', autocomplete: 'organization' });
-        const town = el('input', { type: 'text', id: 'suTown', maxlength: 80, value: F.town || '', placeholder: 'optional – e.g. Hanoi, Vietnam' });
-        const parent = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '', placeholder: 'optional' });
+        const child = el('input', { type: 'text', id: 'suChild', maxlength: 24, value: F.child || '', autocomplete: 'off' });
+        const school = el('input', { type: 'text', id: 'suSchool', maxlength: 120, value: F.school || '', placeholder: 'optional', autocomplete: 'organization' });
+        const mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '', placeholder: 'optional' });
         by.value = F.birthYear || ''; gr.value = F.grade || '';
-        card.append(dots(), el('h1', {}, 'About you and your school'), el('p', { class: 'muted' }, 'This helps us suggest the right stage. It is never shown to anyone.'),
-          el('div', { class: 'form' }, field('Year of birth', by), field('School year', gr), field('Your school', school, 'Type the name of your school.'), field('Town and country', town),
-            field('Parent or guardian’s email (optional)', parent, 'If you add it, we send them one short email when you finish a unit – nothing else. You can change it in Settings.'), e,
+        // only the year is asked; in the year of the 16th birthday one more question settles who decides
+        const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = nt('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
+        const show16 = () => { box16.hidden = Number(by.value) !== now - 16; }; by.onchange = show16; show16();
+        card.append(dots(), nt('h1', {}, ...(parent ? bi('Về con bạn', 'About your child') : bi('Về bạn', 'About you'))), nt('p', { class: 'muted' }, ...bi('Camday chỉ hỏi điều cần để chọn bài vừa sức. Không ai khác thấy các thông tin này.', 'Camday only asks what it needs to choose suitable work. Nobody else sees it.')),
+          el('div', { class: 'form' }, parent ? field(t2('Tên gọi của con', 'What to call your child'), child, t2('Hiện trong ứng dụng, biệt danh cũng được. Họ tên đầy đủ để in chứng nhận thêm sau trong Cài đặt.', 'Shown in the app; a nickname is fine. Add the full name for certificates later in Settings.')) : null,
+            field('Year of birth', by), box16, field('School year', gr), field(t2('Trường (không bắt buộc)', 'School (optional)'), school),
+            parent ? null : field(t2('Email cha mẹ, nếu muốn gửi báo cáo (không bắt buộc)', 'A parent’s email, if you want reports sent (optional)'), mum), e,
             el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'),
               el('button', { class: 'btn primary', type: 'button', id: 'suNext2', onclick: () => {
-                if (!by.value) { e.textContent = 'Please choose your year of birth.'; return; }
+                if (parent && child.value.trim().length < 2) { e.textContent = ERR.bad_nickname; return; }
+                if (!by.value) { e.textContent = t2('Hãy chọn năm sinh.', 'Please choose the year of birth.'); return; }
+                if (!box16.hidden && !s16.value) { e.textContent = t2('Hãy cho biết đã đủ 16 tuổi chưa.', 'Please say whether the 16th birthday has passed.'); return; }
+                if (!box16.hidden && parent === (s16.value === 'yes')) { e.textContent = Family.say({ code: parent ? 'self_first' : 'parent_first' }); return; }
                 if (!gr.value) { e.textContent = 'Please choose your school year.'; return; }
-                if (school.value.trim().length < 2) { e.textContent = 'Please type the name of your school.'; return; }
-                const pe = parent.value.trim();
+                const pe = mum.value.trim();
                 if (pe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) { e.textContent = 'That parent email does not look right – check it or leave it empty.'; return; }
                 if (pe && pe.toLowerCase() === F.email.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
                 const sug = (SCHOOL_YEARS.find(([y]) => y === gr.value) || [0, 0])[1];
-                Object.assign(F, { birthYear: Number(by.value), grade: gr.value, school: school.value.trim(), town: town.value.trim(), parentEmail: pe });
+                Object.assign(F, { child: child.value.trim(), birthYear: Number(by.value), turned16: !parent, grade: gr.value, school: school.value.trim(), parentEmail: pe });
                 if (!F.stage && sug && open(sug).length) F.stage = sug; next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
       } else if (F.step === 3) {
         const sug = (SCHOOL_YEARS.find(([y]) => y === F.grade) || [0, 0])[1];
@@ -4590,12 +4625,17 @@
           el('div', { class: 'form' }, grid, e, el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'),
             el('button', { class: 'btn primary', type: 'button', id: 'suNext3', onclick: () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
               if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
+      } else if (F.step === 4) {
+        const A = Family.agreeForm({ self: F.who === 'self', was: F.agree || {} });
+        card.append(dots(), nt('h1', {}, ...(F.who === 'self' ? bi('Bạn đồng ý với điều gì', 'What you agree to') : bi(`Bạn cho phép gì với dữ liệu của ${F.child}`, `What you allow for ${F.child}`))), A.node, e,
+          el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.agree = A.read(); back(); } }, '← Back'),
+            el('button', { class: 'btn primary', type: 'button', id: 'suNext4', onclick: () => { F.agree = A.read(); if (A.missing()) { e.textContent = A.missing(); return; } next(); } }, 'Next', el('span', { class: 'arr' }, ' →'))));
       } else {
         const lv = F.stage, keys = Core.subjectKeys(lv), avail = open(lv), bundleOk = avail.length >= 2;
         // parents drag the subjects their child will study into the plan (or tap them): 1 subject, 2 subjects or the whole stage
         if (!Array.isArray(F.pick) || F.pickStage !== lv) { F.pick = []; F.pickStage = lv; }
         const isAll = () => avail.length > 1 && avail.every(k => F.pick.includes(k));
-        const total = el('b', { id: 'suTotal' }), totalNote = el('small', { class: 'muted', id: 'suTotalNote' }); const terms = el('input', { type: 'checkbox', id: 'suTerms' });
+        const total = el('b', { id: 'suTotal' }), totalNote = el('small', { class: 'muted', id: 'suTotalNote' });
         const chosen = () => avail.filter(k => F.pick.includes(k));
         const opts = el('div', { class: 'su-plans', role: 'group', 'aria-label': 'Subjects' });
         const basket = el('div', { class: 'su-basket', id: 'suBasket', 'aria-live': 'polite' });
@@ -4631,28 +4671,26 @@
         const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: async () => {
           e.textContent = '';
           if (!chosen().length) { e.textContent = 'Please choose at least one subject.'; return; }
-          if (!terms.checked) { e.textContent = 'Please agree to the Terms and the Privacy notice.'; return; }
           b.disabled = true; b.classList.add('busy'); setTimeout(() => b.classList.remove('busy'), 20000);
           const courses = chosen(), all = isAll(), amount = `${courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ` : ''}${planPrice(courses.length, TERM())} · ${TERM_NAME[TERM()]}`;
           try {
-            const who = { name: F.name, birthYear: F.birthYear, grade: F.grade, stage: lv, schoolOther: [F.school, F.town].filter(Boolean).join(', ').slice(0, 120), parentEmail: F.parentEmail || null };
-            await Backend.signUp({ ...who, email: F.email, password: F.password, country: 'XX', schoolId: null });
+            await Backend.signUp({ who: F.who, ticket: F.ticket, agree: F.agree, name: F.name, email: F.email, password: F.password, child: F.child, birthYear: F.birthYear, turned16: F.turned16, grade: F.grade, stage: lv, schoolOther: F.school || null, parentEmail: F.parentEmail || null, country: LANG === 'vi' ? 'VN' : 'XX' });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
             let paid = !later; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); } catch (x) { } C = Core.C; st = Core.cur(); }
-            if (F.plDone && st && st.id) { const pl = Object.assign({ chose_stage: lv }, F.plDone); (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); }   // placement quiz results, shown to staff in Admin › Users
+            if (F.plDone && st && st.id) { const pl = Object.assign({ chose_stage: lv }, F.plDone); if (st.learner && st.learner.consent_status === 'pending') try { localStorage.setItem('camday.placement', JSON.stringify({ lid: st.id, pl })); } catch (x) { } else { (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); } }   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `You are on the free plan: Unit ${Core.FREE_UNIT} is open.`);
             if (later) { UI.vqrKeys = courses; go('plans'); return; }
             UI.arrived = F.stage; confetti(); go('home');
-          } catch (x) { e.textContent = errText(x); b.disabled = false; if (x && x.code === 'email_taken') { F.step = 1; draw(); } }
+          } catch (x) { b.disabled = false; if (x && ['email_taken', 'code_first', 'self_first', 'parent_first'].includes(x.code)) { F.step = 1; F.ticket = null; draw(); } e.textContent = Family.say(x); }
         } }, later ? 'Create my account and pay' : 'Create my account and enrol');
         card.append(dots(), el('h1', {}, `Stage ${lv}: choose your plan`), el('p', { class: 'muted' }, 'Drag the subjects your child will study into the plan, or tap them. The more subjects, the lower the price per subject. You can add another subject later.'),
           el('div', { class: 'form su-form4' }, priceList, el('div', { class: 'su-dnd' }, opts, basket), el('div', { class: 'ordrow su-total' }, el('span', {}, 'Total', el('br'), totalNote), total), el('div', { id: 'suSum' }),
             el('p', { class: 'muted' }, `One payment – no automatic renewal. Closing the payment window keeps you on the free plan (Unit ${Core.FREE_UNIT} lessons and Core questions).`),
             later ? el('div', { class: 'banner info', id: 'suBank' }, el('b', {}, 'Thanh toán bằng chuyển khoản. '), 'Sau khi tạo tài khoản, bạn quét mã VietQR để chuyển khoản; Camday mở khoá học khi tiền về. / After creating the account you pay by bank transfer.')
               : CARD ? el('div', {}) : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: no money is taken.'),
-            el('label', { class: 'check' }, terms, el('span', {}, 'I agree to the ', el('a', { href: '#terms', target: '_blank' }, 'Terms'), ' and have read the ', el('a', { href: '#privacy', target: '_blank' }, 'Privacy notice'), ' (', el('a', { href: '#privacy-kids', target: '_blank' }, 'short version'), ').')), e,
+            e,
             el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'), b)));
         refresh();
       }
@@ -4688,27 +4726,25 @@
     const nick = el('input', { type: 'text', id: 'setNick', value: l.nickname || '', maxlength: 24 }), full = el('input', { type: 'text', id: 'setName', value: l.certificate_name || '', maxlength: 80 });
     const gr = el('select', { id: 'setGrade' }, el('option', { value: '' }, '—'), ...SCHOOL_YEARS.map(([y]) => el('option', { value: y }, y))); if (l.grade && !SCHOOL_YEARS.some(([y]) => y === l.grade)) gr.append(el('option', { value: l.grade }, l.grade)); gr.value = l.grade || '';
     const school = el('input', { type: 'text', id: 'setSchool', value: l.school_other || '', maxlength: 120, placeholder: 'Type the name of your school' });
-    const parent = el('input', { type: 'email', id: 'setParent', value: l.parent_email || '', placeholder: 'optional' });
-    const weekly = el('input', { type: 'checkbox', id: 'setWeekly' }); weekly.checked = l.report_weekly !== false;
     const save = el('button', { class: 'btn primary', type: 'button', id: 'setSave', onclick: async () => {
       e.textContent = ''; msg.textContent = '';
-      const pe = parent.value.trim(); if (pe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) { e.textContent = 'That parent email does not look right.'; return; }
       if (nick.value.trim().length < 2) { e.textContent = ERR.bad_nickname; return; }
-      try { await Backend.updateLearner(l.id, { nickname: nick.value.trim(), certificate_name: full.value.trim() || null, grade: gr.value || null, school_id: null, school_other: school.value.trim() || null, parent_email: pe || null, report_weekly: weekly.checked });
+      try { await Backend.updateLearner(l.id, { nickname: nick.value.trim(), certificate_name: full.value.trim() || null, grade: gr.value || null, school_id: null, school_other: school.value.trim() || null });
         await Core.refreshAccount(); const nl = Core.S.learners.find(x => x.id === l.id); if (nl) { st.learner = nl; st.alias = nl.nickname; st.name = nl.certificate_name || nl.nickname; } QE.setTxt(msg, 'Saved ✓'); } catch (x) { e.textContent = errText(x); }
     } }, 'Save changes');
     const lb = el('input', { type: 'checkbox', id: 'setBoard' }); lb.checked = !!l.leaderboard_opt_in;
-    lb.onchange = () => { if (lb.checked) modal('Show me on the leaderboard?', 'Your nickname and ranking score will be visible to other Camday learners. Nothing else is shown. You can switch this off at any time.', [{ t: 'Keep me hidden', cls: 'ghost', on: () => { lb.checked = false; } }, { t: 'Show my nickname', cls: 'primary', on: async () => { await Backend.updateLearner(l.id, { leaderboard_opt_in: true }); await Core.refreshAccount(); st.learner = Core.S.learners.find(x => x.id === l.id); } }]); else Backend.updateLearner(l.id, { leaderboard_opt_in: false }).then(async () => { await Core.refreshAccount(); st.learner = Core.S.learners.find(x => x.id === l.id); }); };
+    // a child's own switch: it works once the parent has allowed the nickname to be seen (Family.choicesCard)
+    const board = async on => { try { await Backend.setChoice(l.id, l.consent_status === 'not_required' && !Family.needsParent() ? 'leaderboard' : 'child_board', on); await Core.refreshChoices(); await Core.refreshAccount(); st.learner = Core.S.learners.find(x => x.id === l.id); } catch (x) { lb.checked = !on; toast(Family.say(x)); } };
+    lb.disabled = !lb.checked && !Core.may('leaderboard') && !(l.consent_status === 'not_required' && !Family.needsParent() && !l.org_id);
+    lb.onchange = () => { if (lb.checked) modal('Show me on the leaderboard?', 'Your nickname and ranking score will be visible to other Camday learners. Nothing else is shown. You can switch this off at any time.', [{ t: 'Keep me hidden', cls: 'ghost', on: () => { lb.checked = false; } }, { t: 'Show my nickname', cls: 'primary', on: () => board(true) }]); else board(false); };
     pageHero('ACCOUNT', 'Settings', `Signed in as ${Core.S.me.user.email}`, statCard(initialChip(44), st.alias, l.grade || `Cambridge ${Core.stageLabel()} learner`));
     m.append(
       el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school))),
-      el('section', { class: 'card' }, el('h2', {}, '📧 Parent or guardian'), el('div', { class: 'form' }, field('Parent or guardian’s email (optional)', parent, 'We send them one short email when you finish a unit. Leave empty to send nothing.'),
-        el('label', { class: 'chk', style: 'display:flex;gap:10px;align-items:flex-start' }, weekly, el('span', {}, el('b', {}, 'Weekly report every Sunday'), el('br'), el('small', { class: 'muted' }, 'Minutes studied, lessons and Unit Tests done, units to work on, and the exam estimate. Every e-mail has a link to stop them.'))))),
       el('div', { class: 'btnrow' }, save, msg), e,
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
         return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : '',
-      el('section', { class: 'card' }, el('h2', {}, 'Leaderboards'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show my nickname on leaderboards'), el('br'), el('small', { class: 'muted' }, 'Off by default: others see you as “Camday learner”. When it is on, only your nickname and score are shown (Progress Check papers).')))),
-      appCard(),
+      el('section', { class: 'card' }, el('h2', {}, 'Leaderboards'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show my nickname on leaderboards'), el('br'), el('small', { class: 'muted' }, 'Off by default: others see you as “Camday learner”. When it is on, only your nickname and score are shown (Progress Check papers).'))), lb.disabled ? el('p', { class: 'muted', 'data-notr': '1' }, ...Family.bi('Cha mẹ cần cho phép ở mục “Quyền dữ liệu của con” trước.', 'A parent has to allow this first, under “Your child’s data choices”.')) : null),
+      Family.choicesCard(), await Family.ordersCard(), appCard(),
       el('section', { class: 'card' }, el('h2', {}, 'Your data'), el('p', {}, 'Download a copy of everything we hold about you, or delete your account and all learning records.'),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn small', type: 'button', id: 'exportBtn', onclick: async () => { const d = await Backend.exportData(); const r = await Core.saveFile('atomic-data-export.json', new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); msg3.textContent = r === 'saved' ? 'Downloaded.' : 'Could not download.'; } }, '⬇ Download my data (JSON)'),
           el('button', { class: 'btn small ghost', type: 'button', id: 'deleteBtn', onclick: () => deleteAccountFlow() }, 'Delete account…')), el('p', { class: 'muted', id: 'msg3', 'aria-live': 'polite' })));
@@ -4740,7 +4776,7 @@
   }
   function deleteAccountFlow() {
     const inp = el('input', { type: 'text', id: 'delConfirm', placeholder: 'DELETE MY ACCOUNT' }); const e = errBox();
-    modal('Delete your account?', el('div', { class: 'form' }, el('p', {}, 'This deletes your account, all progress, tests and certificates. This cannot be undone.'), field('Type DELETE MY ACCOUNT to confirm', inp), e),
+    modal('Delete your account?', el('div', { class: 'form' }, el('p', {}, 'This deletes your account, all progress, tests and certificates. This cannot be undone.'), el('p', { class: 'muted', 'data-notr': '1' }, ...Family.bi('Muốn được hoàn phần chưa dùng của gói thì gửi yêu cầu ở “Đơn hàng và hợp đồng” trước khi xoá. Hợp đồng đã trả tiền và nhật ký đồng ý được giữ riêng 3 năm theo luật.', 'If part of a plan should be refunded, ask under “Orders and contracts” before you delete. Paid contracts and the log of permissions are kept apart for 3 years, as the law asks.')), field('Type DELETE MY ACCOUNT to confirm', inp), e),
       [{ t: 'Cancel', cls: 'ghost' }, { t: 'Delete everything', cls: 'primary', on: async () => { try { await Backend.deleteAccount(inp.value.trim()); await Core.boot(C); st = null; go('home'); } catch (x) { e.textContent = errText(x); return true; } } }]);
   }
 
@@ -4775,11 +4811,11 @@
   /* ---------- help, reports ---------- */
   function viewHelp() {
     const m = $main(); const e = errBox(); const ok = el('p', { class: 'muted', 'aria-live': 'polite' });
-    const kind = el('select', { id: 'helpKind' }, ...[['bug', 'Something is not working'], ['billing', 'Plans and payments'], ['other', 'Something else']].map(([v, t]) => el('option', { value: v }, t)));
+    const kind = el('select', { id: 'helpKind' }, ...[['bug', 'Something is not working'], ['billing', 'Plans and payments'], ['refund', 'Change of plan or refund'], ['privacy', 'Personal data'], ['complaint', 'Complaint, or a mark to be checked again'], ['other', 'Something else']].map(([v, t]) => el('option', { value: v }, t)));
     const msg = el('textarea', { rows: 5, id: 'helpMsg' });
     m.append(el('div', {}, el('span', { class: 'eyebrow' }, 'HELP CENTRE'), el('h1', { style: 'margin:4px 0' }, 'How can we help?')), faq(),
       el('section', { class: 'card' }, el('h2', {}, 'Contact us'),
-        Core.S.me ? el('div', { class: 'form' }, field('Topic', kind), field('Message', msg), e, el('button', { class: 'btn primary', type: 'button', id: 'helpSend', onclick: async () => { try { await Backend.report({ kind: kind.value, message: msg.value.trim() }); msg.value = ''; ok.textContent = 'Thanks – we have your message and will reply by email.'; } catch (x) { e.textContent = errText(x); } } }, 'Send'), ok)
+        Core.S.me ? el('div', { class: 'form' }, field('Topic', kind), field('Message', msg), e, el('button', { class: 'btn primary', type: 'button', id: 'helpSend', onclick: async () => { try { const r = await Backend.report({ kind: kind.value, message: msg.value.trim() }); msg.value = ''; ok.textContent = 'Thanks – we have your message and will reply by email.'; Family.receipt(r, kind.value); } catch (x) { e.textContent = errText(x); } } }, 'Send'), ok)
           : el('p', {}, 'Email ', el('b', {}, ((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com'), ' or ', el('a', { href: '#signin' }, 'sign in'), ' to send a message from here.'),
         el('p', { class: 'muted' }, 'Hotline 0333 373 106 · ', el('a', { href: '#contact' }, 'All contact details'), ' · ', el('a', { href: '#refund' }, 'Refund and after-sales policy'))));
   }
@@ -4797,74 +4833,10 @@
       el('button', { class: 'btn primary', type: 'button', id: 'vfBtn', onclick: async () => { const r = await Backend.verifyCertificate(code.value); out.innerHTML = ''; out.append(r ? el('div', { class: 'banner ok' }, `✓ Genuine: ${r.name_on_certificate} completed the Camday course for Cambridge Stage ${r.stage} Science on ${String(r.issued_at).slice(0, 10)}.`) : el('div', { class: 'banner adv' }, 'No certificate has this code.')); } }, 'Check'), out)));
   }
 
-  /* ---------- legal: terms, refund and after-sales, privacy, cookies, contact (in force from 16 Dec 2026) ---------- */
-  function li(items) { // a string, or a run [text, ['a', route, label], text] that ends at a closing ')' item
-    const out = []; let cur = null;
-    items.forEach(x => { if (Array.isArray(x)) { cur.append(el('a', { href: '#' + x[1] }, x[2])); } else if (cur && (x === ').' || x === '.')) { cur.append(x); cur = null; } else { cur = el('li', {}, x); out.push(cur); } });
-    return out;
-  }
-  function legal(title, sections) {
-    const m = $main();
-    m.append(el('article', { class: 'card legal' }, el('p', { class: 'muted', id: 'legalVer' }, 'In force from 16 December 2026.'), LANG !== 'en' ? el('div', { class: 'banner info', id: 'legalLangNote' }, 'This translation is for reference. The English version is the one that applies.') : null,
-      el('h1', {}, title), ...sections.flatMap(([h, ...ps]) => [el('h2', {}, h), ...ps.map(p => Array.isArray(p) ? el('ul', {}, ...li(p)) : el('p', {}, p))])));
-  }
-  const viewPrivacy = () => legal('Privacy notice', [
-    ['Who we are', 'Camday is run by Atomic Education Training and Technology Company Limited (tax code 0110603466), which decides how your personal data is used. Privacy questions and requests: privacy@camday.academy.'],
-    ['Who this notice is for', 'Learners who use Camday and their parents or guardians.', ['A short version written for learners (see ', ['a', 'privacy-kids', 'For learners'], ').']],
-    ['What we collect and why', ['Guests: nothing is sent to us. A guest’s progress is kept only in their own browser until they create an account.',
-      'Account: name, email, password (stored hashed by our authentication provider), year of birth, school year, country and school – to run the account, check the course suits you and apply the right law.',
-      'Optional parent or guardian email: used only to send one short email when the learner finishes a unit. It can be changed or removed at any time in Settings.',
-      'Learning records: answers, progress, test results – to give feedback, mark tests, show progress and issue certificates.',
-      'Payments: plans are paid by bank transfer. To confirm your order we receive the details our bank shows us – payer name, amount, time and transfer message. We never see your card or your bank login.']],
-    ['High privacy by default', 'We follow the UK Age Appropriate Design Code (Children’s code): we collect the minimum, there is no advertising and no profiling for advertising, no geolocation and no public profile.'],
-    ['Where data is stored', 'Our database and authentication run on Supabase; the website runs on Vercel; emails will be sent by an email provider such as Resend. Data may be processed outside your country; we use contractual safeguards for international transfers.'],
-    ['How long we keep data', 'While the account is open. When you delete the account, all your data is deleted at once; backups are overwritten within 30 days.'],
-    ['Children and consent', 'Several of our markets require a parent’s or guardian’s consent before a child’s personal data is used (for example Singapore under 13, Vietnam under 16, Malaysia, Indonesia and the Philippines under 18, Thailand for younger minors). During the test phase learners sign up themselves; before Camday is offered commercially we will add the parental-consent step each country requires. If you are a parent and want your child’s account removed, contact us and we will delete it.'],
-    ['Your rights', 'Download a copy of your data or delete your account at any time from Settings. You can also ask us to correct data, object to or restrict processing, or complain to your data protection authority (UK: ICO; Singapore: PDPC; Vietnam: the Ministry of Public Security’s data protection authority).']]);
-  function viewKidsPrivacy() {
-    const m = $main(); const row = (i, t, d) => el('div', { class: 'card', style: 'display:flex;gap:14px;align-items:flex-start' }, el('span', { style: 'font-size:28px' }, i), el('div', {}, el('b', { class: 'lex' }, t), el('p', { style: 'margin:4px 0 0' }, d)));
-    m.append(el('div', { style: 'max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px' }, el('span', { class: 'eyebrow' }, 'FOR LEARNERS'), el('h1', { style: 'margin:0' }, 'Your data at Camday – the short version'),
-      row('🙂', 'We only ask for what we need', 'Your name, email, age, school year and school. We never ask for your address, photo or where you are.'),
-      row('📝', 'We keep your answers to help you learn', 'Your answers, scores and progress let us give you hints, mark your tests and show you how you are doing.'),
-      row('📧', 'Your parent’s email is up to you', 'If you add it, we only send them a short message when you finish a unit.'),
-      LEADERBOARD ? row('🙈', 'You are hidden on the leaderboard', 'Nobody else sees you unless you switch it on. Even then, they only see your nickname and score.') : null,
-      row('🚫', 'No adverts, no selling', 'We never show you adverts and we never sell your information to anyone.'),
-      row('🗑️', 'You can delete it', 'In Settings you can download or delete everything at any time.'),
-      row('💬', 'Worried about something?', 'Talk to a grown-up you trust, or contact us through Help.'),
-      el('p', { class: 'muted' }, 'This is a short summary of our ', el('a', { href: '#privacy' }, 'Privacy notice'), '.')));
-  }
-  const viewTerms = () => legal('Terms of use', [
-    ['The service', 'Camday is an online learning platform owned and run by Atomic Education Training and Technology Company Limited (CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC), tax code 0110603466. It offers Science, Mathematics and English as a Second Language courses for Cambridge Primary and Lower Secondary learners, Stages 1 to 9: lesson videos, practice, Unit Tests and certificates. Courses are written by Camday and follow the Cambridge curriculum frameworks; Camday is not affiliated with or endorsed by Cambridge University Press & Assessment.'],
-    ['Who the courses are for', 'Learners aged about 5 to 14, their parents or guardians, and schools, centres and tutors. A parent or guardian should create or approve the account of a younger child.'],
-    ['Accounts', 'One account per learner. Keep your password private. If you are under the age of digital consent where you live, ask a parent or guardian before you sign up.'],
-    ['Plans and prices', 'A plan is bought with one payment for 6 months or for 1 year, for one, two or all three subjects of a stage. Prices are shown on the Prices page in Vietnamese dong before VAT; 10% VAT is added and shown before you pay. The 1-year plan includes Tutor Camday; the 6-month plan does not. Plans do not renew and never charge you automatically.'],
-    ['Payment and activation', 'Payment is by bank transfer with the VietQR code shown at checkout; the transfer message identifies your order. The course opens as soon as the payment is confirmed – usually within a few minutes and at the latest within 1 working day. When a plan ends the course closes; your learning records are kept and open again with a new plan.'],
-    ['Refunds and support', ['Refunds, activation and after-sales support are set out in our ', ['a', 'refund', 'Refund and after-sales policy'], '.']],
-    ['Fair use', 'Course content is for your own personal learning. Do not copy, share or resell videos, questions, tests or worksheets.'],
-    ['Tests and certificates', 'Unit Tests and exams are marked automatically, including typed answers. A certificate confirms completion of a Camday course; it is not a Cambridge qualification.'],
-    ['Changes and contact', 'We tell you about important changes by email, and each policy shows the date from which it applies. Questions: support@camday.academy or 0333 373 106.', ['All addresses and phone numbers are on our ', ['a', 'contact', 'Contact page'], '.']]]);
-  const viewRefund = () => legal('Refund and after-sales policy', [
-    ['Try before you buy', 'Every subject has a free part: a guest can try one topic without an account, and a free account opens Unit 3 of each course with every lesson video and its Core practice. Please use it to check that Camday suits the learner before you buy a plan.'],
-    ['No refunds for a change of mind', 'Plans are digital services that open at once. Once a plan is active we do not refund it because the learner changed their mind, studied less than planned or no longer needs the course.'],
-    ['When we refund', ['You paid twice for the same plan, or paid more than the price shown.', 'You paid, but the course did not open within 1 working day and we cannot open it.', 'You were charged for a course or plan you did not choose.', 'Camday can no longer provide the course you bought – we then refund the unused part of the plan.']],
-    ['How to ask for a refund', 'Email billing@camday.academy within 30 days of the payment with the learner’s account email, the amount, the date and time of the transfer, the bank and the transfer message (a screenshot of the transfer is enough).'],
-    ['How refunds are paid', 'We reply within 2 working days. An approved refund is sent by bank transfer to the account the payment came from, within 7 working days of approval. We do not refund in cash or to another person’s account.'],
-    ['After-sales support', ['Help with your account, payments and lessons: support@camday.academy or 0333 373 106. We reply within 1 working day.', 'A question with a wrong answer or unclear wording can be reported from the question itself; our teaching team checks every report.', 'Your learning records are kept when a plan ends and open again when you buy a new plan.', 'If Camday is unavailable through our fault for more than 24 hours in a row, we extend the plans of the learners affected by the time lost.', 'The app reminds you before a plan ends. Plans never renew or charge you automatically.']],
-    ['Complaints', 'If you are not happy with how we handled a request, write to legal@camday.academy. We confirm receipt within 2 working days and give our answer within 15 working days. You can also contact the consumer protection authority of the Ministry of Industry and Trade of Vietnam.']]);
-  function viewContact() {
-    const c = (window.ATOMIC_CONFIG || {}).company || {}, row = (k, v) => el('li', {}, el('b', {}, k), ' ', v);
-    const mail = a => el('a', { href: 'mailto:' + a }, a);
-    $main().append(el('article', { class: 'card legal', id: 'contactPage' }, el('h1', {}, 'Contact Camday'),
-      el('h2', {}, 'Company'), el('ul', {}, c.name ? el('li', { class: 'fco' }, el('b', {}, c.name)) : null, row('Tax code:', c.taxId || '0110603466'), row('Address:', c.address || ''),
-        row('Hotline:', el('a', { href: 'tel:0333373106' }, '0333 373 106'))),
-      el('h2', {}, 'Email'), el('ul', {}, row('Learner support:', mail('support@camday.academy')), row('Payments, invoices and refunds:', mail('billing@camday.academy')),
-        row('Complaints and legal matters:', mail('legal@camday.academy')), row('Personal data:', mail('privacy@camday.academy'))),
-      el('p', {}, 'We reply to emails and calls within 1 working day.'),
-      el('p', {}, el('a', { href: '#refund' }, 'Refund and after-sales policy'), ' · ', el('a', { href: '#terms' }, 'Terms of use'), ' · ', el('a', { href: '#privacy' }, 'Privacy notice'))));
-  }
-  const viewCookies = () => legal('Cookies and local storage', [
-    ['What we use', 'Only what the site needs to work: keeping you signed in, and keeping a guest’s progress on this device until they sign up. We do not use advertising or third-party tracking cookies, so we do not show a cookie banner.'],
-    ['Payments', 'Paying by bank transfer sets no cookies on Camday.']]);
+  /* ---------- the family: permissions, codes, contracts and the policy pages (web/family.js, texts in web/legal) ---------- */
+  const Family = window.AtomicFamily({ LANG, modal, toast, errText: e => errText(e), field, errBox, $main, render: () => render(), go, vnd: n => vnd(n),
+    courseNames: ks => `${ks.map(k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học')).join(', ')} Stage ${Core.levelOf(ks[0])}`, deleteFlow: () => deleteAccountFlow() });
+  const legalView = k => () => Family.legalPage(k);
 
   /* ---------- staff: marking, reports, item statistics ---------- */
   async function viewStaff() {
@@ -4895,16 +4867,19 @@
 
   /* ---------- router ---------- */
   const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'xp', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
-  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: viewPrivacy, 'privacy-kids': viewKidsPrivacy, terms: viewTerms, refund: viewRefund, contact: viewContact, cookies: viewCookies, verify: viewVerify, challenge: viewChallenge, games: viewGames };
+  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => viewLanding(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: legalView('privacy'), 'privacy-kids': legalView('kids'), terms: legalView('terms'), payment: legalView('payment'), refund: legalView('refund'), contact: legalView('contact'), cookies: legalView('cookies'), verify: viewVerify, challenge: viewChallenge, games: viewGames };
+  const PUBLIC_ALWAYS = Object.fromEntries(['schools', 'news', 'welcome', 'pricing', 'help', 'privacy', 'privacy-kids', 'terms', 'payment', 'refund', 'contact', 'cookies', 'verify'].map(k => [k, 1]));
   const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
   const School = window.AtomicSchool ? window.AtomicSchool({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;   // web/school.js
   window.CamdaySchool = School;   // the admin console's Schools tab
   const PAPERS_ON = false;   // past papers paused (10 Dec 2026): tab and #pp-/#ppm- pages hidden; code, tables and files kept
   const PP = PAPERS_ON && window.AtomicPapers ? window.AtomicPapers({ modal, toast, errText: e => errText(e), $main, render: () => render(), go }) : null;
   const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin(), school: () => School && School.view() };
-  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, utprint: viewTestPrint, eou: () => viewEou(false), eouk: () => viewEou(true), tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans };
+  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, utprint: viewTestPrint, eou: () => viewEou(false), eouk: () => viewEou(true), tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans, family: () => Family.confirmPage(), sixteen: () => Family.sixteenPage() };
   const GUEST_WALL = { board: 'Sign up free to join the leaderboard', cert: 'Sign up free to earn a certificate', result: 'Sign up free to take the Unit Test', remedial: 'Sign up free to take the Unit Test', settings: 'Sign up free to get your own account' };
   let renderSeq = 0;
+  // pages of the learner: closed until the child (or, for an old account, a parent) has said yes. What a parent needs stays open
+  const needsLearnerPage = r => !['plans', 'settings', 'family', 'sixteen'].includes(r) && !/^(checkout|contract)-/.test(r) && !PUBLIC_ALWAYS[r];
   // Stages 7–9 practice on normal pages: leaving a practice or experiment page with work left shows a reminder.
   let lastWork = null;
   function remindUnfinished(r) {
@@ -4941,7 +4916,7 @@
     document.body.classList.remove('menu-open', 'toc-open');
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
-    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^(pcx|pcr|pcd|pcms)-[a-z0-9-]{3,40}(~\d+)?$/.test(r) || /^pc(-\d+)?$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r);
+    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^(pcx|pcr|pcd|pcms)-[a-z0-9-]{3,40}(~\d+)?$/.test(r) || /^pc(-\d+)?$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r) || /^contract-\d+$/.test(r);
     const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r) || /^pc(-\d+)?$/.test(r);   // course pages and the Progress Check list are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
     if (r === 'board' && !LEADERBOARD) { location.replace('#home'); return; }   // old parent-area links
@@ -4961,10 +4936,13 @@
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const pcm = r.match(/^(pcx|pcr|pcd|pcms)-([a-z0-9-]{3,40})(?:~(\d+))?$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
       if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
+      else if (me && st && needsLearnerPage(r) && Family.gateFor()) Family.gate();
+      else if (st && !isGuest() && /^contract-\d+$/.test(r)) await Family.contractPage(r.slice(9));
       else if (r.startsWith('ctest-')) await viewClassTest(r.slice(6));
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   /* old Read links open the Reading round of Practice */ else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); await viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (PP && /^ppm?-[0-9a-f-]{36}$/.test(r)) { if (!me) go('signin'); else if (r.startsWith('ppm-')) await PP.markView(r.slice(4)); else await PP.view(r.slice(3)); }
       else if (/^unsub-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(6));
+      else if (/^report-[0-9a-f-]{36}$/.test(r)) await Family.reportPage(r.slice(7));
       else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
@@ -4979,14 +4957,15 @@
     } catch (e) { console.error(e); if (seq === renderSeq) m.append(el('div', { class: 'banner adv', role: 'alert' }, 'Something went wrong loading this page. ', el('button', { class: 'btn small', type: 'button', onclick: () => render() }, 'Try again'))); }
     clearTimeout(skT); mo.disconnect(); if (skel) { skel.remove(); skel = null; }
     if (seq !== renderSeq) return;
-    if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'checkpoint', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon')) m.prepend(stageSwitcher());
+    if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'checkpoint', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon,#childGate,#sixteen,#familyConfirm')) m.prepend(stageSwitcher());
+    if (st && !isGuest() && ['home', 'profile', 'settings'].includes(r)) { const fb = Family.banner(); if (fb) m.prepend(fb); }
     document.title = pageTitle(location.hash.slice(1) || r);
-    tutorDock(location.hash.slice(1) || r);
+    if (st && Family.gateFor()) { const d = document.getElementById('tutorDock'); if (d) d.remove(); } else tutorDock(location.hash.slice(1) || r);
     m.focus({ preventScroll: true }); window.scrollTo(0, 0);
   }
   // the browser tab names the page itself; course pages name their own course, not the one last opened
   const PAGE_TITLES = { welcome: 'Camday – Science, Mathematics and English for Cambridge Stages 1 to 9', pricing: 'Camday – Prices', help: 'Camday – Help',
-    signin: 'Camday – Log in', signup: 'Camday – Sign up', courses: 'Camday – Courses', terms: 'Camday – Terms', privacy: 'Camday – Privacy', 'privacy-kids': 'Camday – Privacy for children',
+    signin: 'Camday – Log in', signup: 'Camday – Sign up', courses: 'Camday – Courses', terms: 'Camday – Terms', payment: 'Camday – Prices and payment', family: 'Camday – A parent confirms', sixteen: 'Camday – My own choices', privacy: 'Camday – Privacy', 'privacy-kids': 'Camday – Privacy for children',
     cookies: 'Camday – Cookies', refund: 'Camday – Refund and after-sales policy', contact: 'Camday – Contact', news: 'Camday – News', verify: 'Camday – Check a certificate', admin: 'Camday – Admin', staff: 'Camday – Staff' };
   function pageTitle(r) {
     if (PAGE_TITLES[r]) return PAGE_TITLES[r];
@@ -5011,7 +4990,7 @@
     if (dock) dock.remove();
     const chat = el('div', { class: 'spchat tdchat', id: 'tdChat', 'aria-live': 'polite' });
     const say = (who, text) => { chat.append(el('div', { class: 'spb ' + who }, el('small', {}, who === 'a' ? 'Tutor Camday' : st.alias || 'You'), el('p', { style: 'white-space:pre-line' }, text))); chat.scrollTop = chat.scrollHeight; };
-    const NONE = { plan: 'Tutor Camday is part of the 1-year plan.', test: 'Tutor Camday is closed while a test is open. Good luck!', limit: 'You have used today’s questions. Come back tomorrow, or ask your teacher.', not_enrolled: 'Tutor Camday is for learners on this course.', off: 'Tutor Camday is not switched on yet.' };
+    const NONE = { plan: 'Tutor Camday is part of the 1-year plan.', test: 'Tutor Camday is closed while a test is open. Good luck!', limit: 'You have used today’s questions. Come back tomorrow, or ask your teacher.', not_enrolled: 'Tutor Camday is for learners on this course.', off: 'Tutor Camday is not switched on yet.', consent: Family.t2('Tutor đang tắt. Cha mẹ bật ở Cài đặt → Quyền dữ liệu của con.', 'The Tutor is off. A parent can switch it on in Settings → Your child’s data choices.') };
     const input = el('textarea', { id: 'tdInput', rows: 2, maxlength: 600, placeholder: 'Ask about this lesson…', 'aria-label': 'Your question' });
     const send = el('button', { class: 'btn primary', type: 'button', id: 'tdSend' }, 'Send');
     const ask = async () => { const q = input.value.trim(); if (!q || T.busy) return;
@@ -5054,7 +5033,7 @@
     await loadLang();
     // paragraph answers in practice are marked on the server (AI against the mark scheme) once signed in
     if (Backend.aiMark && window.QE) QE.aiMark = (q, text) => (q.type === 'explain' ? Backend.explainMark : Backend.aiMark).call(Backend, { unit: Core.UNIT, qid: q.id, text: String(text || '') });
-    if (Backend.working && window.QE) QE.working = { can: () => !!(st && !isGuest() && (Core.hasTutor() || Core.S.tester)), send: (q, image) => Backend.working({ learnerId: st.id, unit: Core.UNIT, qid: q.id, image }) };
+    if (Backend.working && window.QE) QE.working = { can: () => !!(st && !isGuest() && Core.may('ai_photo') && (Core.hasTutor() || Core.S.tester)), send: (q, image) => Backend.working({ learnerId: st.id, unit: Core.UNIT, qid: q.id, image }) };
     // a slow first load: once the splash logo has been written once, show the page's shape instead
     const bootSk = setTimeout(() => { Loading.bootSkeleton(Loading.kindFor(location.hash.slice(1) || 'home')); Loading.hideSplash(); }, Math.max(250, 1100 - performance.now()));
     try {
@@ -5094,6 +5073,6 @@
   }
   setInterval(deviceCheck, 20000); addEventListener('focus', deviceCheck); document.addEventListener('visibilitychange', () => { if (!document.hidden) deviceCheck(); });
   for (const fn of ['startTest', 'submitTest']) { const orig = Backend[fn] && Backend[fn].bind(Backend); if (orig) Backend[fn] = async b => { if (!(await deviceCheck())) throw Object.assign(new Error('other_device'), { code: 'other_device' }); return orig(b); }; }
-  window.AtomicApp = { render, go, get st() { return st; }, UI, get C() { return C; } };
+  window.AtomicApp = { render, go, family: Family, get st() { return st; }, UI, get C() { return C; } };
   boot();
 })();

@@ -193,11 +193,11 @@ import sys; sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'i18n'))
 from vi_public import VI
 from app_a import ROWS as A
 from app_b import ROWS as B
-from app_legal import ROWS as LEGAL
 from app_policy import ROWS as POLICY
+from app_family import ROWS as FAMILY
 from patterns import PATTERNS
 assert len(VI) == len(ROWS), (len(VI), len(ROWS))
-ALL = [(r[0], v, r[1], r[2], r[3]) for r, v in zip(ROWS, VI)] + A + B + LEGAL + POLICY + PATTERNS   # (English, vi, ar, hi, zh)
+ALL = [(r[0], v, r[1], r[2], r[3]) for r, v in zip(ROWS, VI)] + A + B + POLICY + FAMILY + PATTERNS   # (English, vi, ar, hi, zh)
 seen = {}
 for r in ALL:
     assert len(r) == 5 and all(x.strip() for x in r), r[0][:50]

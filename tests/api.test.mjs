@@ -46,6 +46,7 @@ function fakeSupabase() {
     if (u.pathname === '/auth/v1/user') { const id = tokens[(opt.headers.Authorization || '').slice(7)]; return id ? json(200, { id, email: id.slice(-1) + '@test' }) : json(401, {}); }
     if (u.pathname.startsWith('/auth/v1/admin/users/')) { const id = u.pathname.split('/').pop(); if (m === 'DELETE') { T.deleted.push(id); return json(200, {}); } return json(200, { id, email: 'parent@test' }); }
     const t = u.pathname.replace('/rest/v1/', '');
+    if (t === 'rpc/may') return json(200, true);   // the family said yes; tests/test_tutor.mjs and tests/test_signup.mjs cover a no
     if (t === 'rpc/has_subscription') return json(200, T.subscriptions.some(s => s.parent_id === JSON.parse(opt.body).p_parent && ['active', 'trialing'].includes(s.status)));
     const rows = T[t]; if (!rows) return json(404, {});
     if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }

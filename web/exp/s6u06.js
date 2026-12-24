@@ -5,7 +5,7 @@
     title: 'Light and space lab',
     aim: 'Turn a mirror so a torch beam hits a star, use water to bend light and reveal a hidden coin, then put the planets in order from the Sun.',
     goal: 'use reflection and refraction, and order the eight planets from the Sun.',
-    video: 'media/xp/s6u06-guide.mp4', poster: 'media/xp/s6u06-guide.jpg',
+    video: 'media/xpv/s6u06-guide.mp4', poster: 'media/xpv/s6u06-guide.jpg',
     brief: {
       task: 'Light travels in straight lines. A mirror reflects it; water bends it (refraction). Then build the Solar System.',
       todo: ['Slide the mirror angle until the beam hits the star.', 'Drag the jug onto the cup.', 'Drag each planet into its place, nearest the Sun first.'],
@@ -35,18 +35,19 @@
       const sl = slider(svg, 120, 290, 240, 20, 80, 5, 30, a => { draw(a); if (a === 60 && !api.is('mirror')) { star.setAttribute('fill', '#F5C542'); tone('clink'); api.done('mirror', 'The light hits the mirror and reflects off at the same angle – the star lights up.'); } }, api, { title: 'Mirror angle', label: 'mirror angle', unit: '°' });
       sl.set(30, true); draw(30);
       // coin in a cup
-      const eye = [560, 100], cupX = 740, cupY = 260;
+      const eye = [560, 62], cupX = 740, cupY = 260, surface = [708, 172];   // surface: where the light leaves the water (n = 1.33), 9 px above the rim of the cup at its side
       add(S('circle', { cx: eye[0], cy: eye[1], r: 14, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 2 }), S('circle', { cx: eye[0] + 4, cy: eye[1], r: 5, fill: '#2F3B57' }), S('text', { x: eye[0], y: eye[1] - 24, 'text-anchor': 'middle', class: 'xp-sm2' }, 'your eye'));
       const water = add(S('rect', { x: cupX - 60, y: cupY - 10, width: 120, height: 0, fill: '#9CC9EC', opacity: .8 }));
       add(S('path', { d: `M${cupX - 60} ${cupY - 100}v100h120v-100`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 4 }));
       const coin = add(S('ellipse', { cx: cupX + 30, cy: cupY - 6, rx: 18, ry: 5, fill: '#E7C04E', stroke: '#2F3B57' }));
-      const sight = add(S('path', { d: `M${eye[0]} ${eye[1]}L${cupX - 60} ${cupY - 100}l40 40`, fill: 'none', stroke: '#2F3B57', 'stroke-dasharray': '6 6', 'stroke-width': 2 }));
+      const sight = add(S('path', { d: `M${cupX + 30} ${cupY - 6}L${cupX - 60} 172`, fill: 'none', stroke: '#2F3B57', 'stroke-dasharray': '6 6', 'stroke-width': 2 }));
+      const block = add(S('text', { x: cupX - 70, y: 196, 'text-anchor': 'end', class: 'xp-sm2' }, 'the cup blocks the light'));
       const coinLbl = add(S('text', { x: cupX, y: cupY + 26, 'text-anchor': 'middle', class: 'xp-sm2' }, 'Can you see the coin? Not yet.'));
       const jug = K.item(add(S('g', {}, S('path', { d: 'M-24 -30h40l6 50h-52z', fill: '#BFE3F7', stroke: '#2F3B57', 'stroke-width': 2 }), S('path', { d: 'M16 -20q20 4 10 24', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 }))), { label: 'jug of water', kind: 'jug', home: [880, 90] });
       const cupT = K.target(null, [cupX - 70, cupY - 120, 140, 130], { label: 'the cup', accept: it => it.kind === 'jug', take: async it => {
         await K.tween(it, [cupX - 30, cupY - 130], 200); tone('pour');
-        for (let k = 1; k <= 15; k++) { water.setAttribute('y', cupY - k * 5); water.setAttribute('height', k * 5); await api.wait(50); }
-        sight.setAttribute('d', `M${eye[0]} ${eye[1]}L${cupX - 30} ${cupY - 75}L${cupX + 30} ${cupY - 8}`); sight.setAttribute('stroke', '#F5C542'); sight.setAttribute('stroke-dasharray', '');
+        for (let k = 1; k <= 16; k++) { water.setAttribute('y', cupY - k * 5.5); water.setAttribute('height', k * 5.5); await api.wait(50); }
+        block.textContent = ''; sight.setAttribute('d', `M${cupX + 30} ${cupY - 6}L${surface[0]} ${surface[1]}L${eye[0]} ${eye[1]}`); sight.setAttribute('stroke', '#F5C542'); sight.setAttribute('stroke-dasharray', '');
         coinLbl.textContent = 'Now you can see it!'; it.g.style.display = 'none';
         api.done('coin', 'Light bends (refracts) as it leaves the water, so the coin comes into view.'); return true; } });
       // solar system

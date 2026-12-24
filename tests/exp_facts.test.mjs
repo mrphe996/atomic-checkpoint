@@ -1,0 +1,29 @@
+// Facts the unit experiments must keep (faults found on 24 Dec 2026, docs/camday-knowledge/experience/mistakes.jsonl EXP-FACTS-01).  node --test tests/exp_facts.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+const WEB = new URL('../web/', import.meta.url), dir = new URL('exp/', WEB);
+const SRC = Object.fromEntries(fs.readdirSync(dir).filter(f => /^s\du\d\d\.js$/.test(f)).map(f => [f.slice(0, 5), fs.readFileSync(new URL(f, dir), 'utf8')]));
+
+test('every experiment has its guide clip and poster in the site or in the private list', () => {
+  const priv = fs.readFileSync(new URL('../tools/private-files.txt', import.meta.url), 'utf8');
+  for (const [k, s] of Object.entries(SRC)) for (const [, p] of s.matchAll(/(?:video|poster): '([^']+)'/g)) assert.ok(fs.existsSync(new URL(p, WEB)) || priv.includes('web/' + p), `${k}: ${p}`);
+});
+test('a moment is force × distance, never mass × distance', () => {
+  for (const [k, s] of Object.entries(SRC)) assert.doesNotMatch(s, /mass (?:times|×) (?:the )?distance|kg × \$\{?/i, k);
+});
+test('melting times are not called melting temperatures', () => {
+  for (const [k, s] of Object.entries(SRC)) if (/Time to melt/i.test(s)) assert.doesNotMatch(s, /melt at different temperatures/i, k);
+});
+test('an object that children could burn at home carries the warning', () => {
+  for (const [k, s] of Object.entries(SRC)) if (/burn (?:the )?paper|paper burn/i.test(s)) assert.match(s, /never try this with real fire/i, k);
+});
+test('the atom guide builds the atoms its goals name', () => {
+  const goals = [...SRC.s8u04.matchAll(/is\((\d+), (\d+)\)\) api\.done/g)].map(m => m.slice(1).join()), demo = [...SRC.s8u04.matchAll(/await makeTo\((\d+), (\d+), a\.hand\)/g)].map(m => m.slice(1).join());
+  assert.deepEqual(demo, goals);
+});
+test('the coin ray obeys refraction (n = 1.33) and clears the rim of the cup', () => {
+  const [, ex, ey, cx, cy, sx, sy] = SRC.s6u06.match(/eye = \[(\d+), (\d+)\], cupX = (\d+), cupY = (\d+), surface = \[(\d+), (\d+)\]/).map(Number);
+  const sin = (x0, y0, x1, y1) => Math.abs(x1 - x0) / Math.hypot(x1 - x0, y1 - y0), n = sin(sx, sy, ex, ey) / sin(cx + 30, cy - 6, sx, sy);
+  assert.ok(Math.abs(n - 1.33) < .03, 'n = ' + n.toFixed(3));
+  const rimX = cx - 60, rimY = cy - 100, at = (x0, y0, x1, y1) => y0 + (rimX - x0) * (y1 - y0) / (x1 - x0);
+  assert.ok(at(sx, sy, ex, ey) < rimY, 'with water the ray passes above the rim'); assert.ok(at(cx + 30, cy - 6, ex, ey) > rimY, 'without water the cup is in the way');
+});

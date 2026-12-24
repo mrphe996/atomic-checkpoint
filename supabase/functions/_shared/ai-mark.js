@@ -2,7 +2,8 @@
 // Marks a practice paragraph answer against its mark scheme with Claude (Anthropic API, ANTHROPIC_API_KEY secret).
 // Signed-in users only, AI_DAILY marks per user per day. Without a key, or if the model fails, the keyword mark scheme is used.
 // aiGrade() is also used by submit-test.js for paragraph questions in Unit Tests.
-import { send, readJson, getUser, db, loadUnit, env, G } from './supa.js';
+import { send, readJson, getUser, db, loadUnit, env, G, may } from './supa.js';
+import { hide } from './hide.js';
 
 const MAX_TEXT = 3000;
 
@@ -56,11 +57,13 @@ export async function handle(req, f = fetch) {
   const q = findPara(pack.content, String(qid || '')); if (!q) return [404, { error: 'unknown_question' }];
   const kw = G.grade(q, text);
   if (kw.short || kw.answered === false) return [200, { ...pub(kw), answered: false, via: 'length' }];
+  const l = ((await db(`learners?or=(user_id.eq.${user.id},parent_id.eq.${user.id})&select=id,nickname,certificate_name&limit=1`, {}, f)) || [])[0];
+  if (!l || !(await may(l.id, 'ai_text', f))) return [200, { ...pub(kw), via: 'keywords' }];   // no yes to AI: the keyword mark scheme answers
   // daily limit per user: over it, the keyword mark scheme still answers
   const since = new Date(Date.now() - 864e5).toISOString();
   let used = 0; try { used = ((await db(`ai_marks?user_id=eq.${user.id}&at=gte.${since}&select=id`, {}, f)) || []).length; } catch (e) { used = 0; }
   if (used >= Number(env('AI_DAILY', '60'))) return [200, { ...pub(kw), via: 'keywords', limited: true }];
-  const g = await aiGrade(q, text, f);
+  const g = await aiGrade(q, hide(text, l), f);
   if (!g.ai) return [200, { ...pub(kw), via: 'keywords' }];
   try { await db('ai_marks', { method: 'POST', body: { user_id: user.id, unit, qid: q.id } }, f); } catch (e) { /* the mark still counts */ }
   const res = G.grade(q, { text, ai: g.ai });

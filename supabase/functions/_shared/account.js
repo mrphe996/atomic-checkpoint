@@ -1,10 +1,11 @@
 // Parent data rights (UK GDPR, Singapore PDPA, Vietnam PDPL):
 // GET  /api/account?export=1        → every row about this family as one JSON download
-// POST /api/account { confirm: "DELETE MY ACCOUNT" } → deletes the auth user; foreign keys cascade to all family data.
+// POST /api/account { confirm: "DELETE MY ACCOUNT" } → deletes the auth user; foreign keys cascade to all family data;
+// paid orders and the permissions given stay apart in public.closed_accounts for 3 years (trigger keep_on_close).
 import { send, readJson, getUser, db, env } from './supa.js';
 
-const TABLES = [['profiles', 'id'], ['consents', 'parent_id'], ['learners', 'parent_id'], ['subscriptions', 'parent_id'], ['reports', 'reporter_id'], ['notifications', 'parent_id']];
-const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'events'];
+const TABLES = [['profiles', 'id'], ['consents', 'parent_id'], ['learners', 'parent_id'], ['subscriptions', 'parent_id'], ['reports', 'reporter_id'], ['notifications', 'parent_id'], ['ai_marks', 'user_id'], ['paper_attempts', 'user_id']];
+const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'events', 'enrolments', 'bank_txns', 'challenge_practice', 'test_starts', 'weekly_snapshots', 'email_outbox', 'push_subs'];
 
 export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
@@ -14,6 +15,7 @@ export async function handle(req, f = fetch) {
     if (!out.learners.length) out.learners = await db(`learners?user_id=eq.${user.id}`, {}, f); // a student's own profile
     const ids = out.learners.map(l => l.id);
     for (const t of BY_LEARNER) out[t] = ids.length ? await db(`${t}?learner_id=in.(${ids.join(',')})`, {}, f) : [];
+    out.email_outbox = out.email_outbox.concat(await db(`email_outbox?learner_id=is.null&to_email=eq.${encodeURIComponent(user.email)}`, {}, f));   // codes and the welcome letter
     return [200, out, { 'Content-Disposition': 'attachment; filename="atomic-data-export.json"' }];
   }
   if (req.method !== 'POST') return [405, { error: 'method' }];
