@@ -117,6 +117,7 @@ select 'and nobody else''s', count(*) = 0 from public.my_orders(:teenkid);
 reset role;
 delete from auth.users where id = :mum;
 select 'closing removes the child and all learning', (select count(*) = 0 from public.learners where id = :kid) and (select count(*) = 0 from public.progress);
+select 'the family gets a letter that it is done; our own list outside the database gets the number, no name', (select count(*) = 1 from public.email_outbox where kind = 'account_closed' and to_email = (select email from public.closed_accounts where id = :mum)) and (select count(*) = 1 and bool_and(subject || body !~* 'an|@') from public.email_outbox where to_email = 'privacy@camday.academy' and subject = 'closed ' || :mum);
 select 'keeps the paid order and the permissions for three years', jsonb_array_length(orders) = 2 and jsonb_array_length(consents) > 10 and name = 'Mẹ An' and erase_at > now() + interval '1094 days' from public.closed_accounts where id = :mum;
 select 'the open ledger has no name left', count(*) = 0 from public.bank_txns where detail ? 'buyer';
 delete from auth.users where id = :teen;

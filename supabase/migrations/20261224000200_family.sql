@@ -234,6 +234,16 @@ begin
     insert into public.closed_accounts (id, email, name, orders, consents, erase_at)
     values (old.id, old.email, old.raw_user_meta_data ->> 'display_name', v_o, v_c, now() + interval '3 years') on conflict (id) do nothing;
   end if;
+  if old.email not ilike '%.students.camday.academy' then
+    insert into public.email_outbox (to_email, kind, subject, body)
+    values (old.email, 'account_closed', 'Camday: tài khoản đã được xoá / your account has been deleted',
+      'Xin chào,' || E'\n\n' || 'Tài khoản Camday dùng email này đã được xoá lúc ' || to_char(now() at time zone 'Asia/Ho_Chi_Minh', 'HH24:MI DD/MM/YYYY') || ', cùng hồ sơ học sinh, bài làm, điểm và chứng nhận. Tài khoản được xoá khi bạn yêu cầu, hoặc khi con chưa đồng ý học trong 7 ngày sau khi cha mẹ đăng ký.'
+      || E'\n' || 'Camday chỉ giữ riêng hợp đồng đã trả tiền (nếu có) và nhật ký đồng ý trong 3 năm.' || E'\n' || 'Nếu bạn không yêu cầu việc này, hãy viết ngay tới privacy@camday.academy.'
+      || E'\n\n' || 'Hello,' || E'\n\n' || 'The Camday account with this address has been deleted, together with the learner profile, all work, marks and certificates. This happens when you ask for it, or when a child has not said yes within 7 days after a parent signed up.'
+      || E'\n' || 'Camday only keeps paid contracts (if any) and the log of permissions, apart, for 3 years.' || E'\n' || 'If you did not ask for this, write to privacy@camday.academy at once.' || E'\n\n' || 'Camday');
+  end if;
+  -- a list of closed accounts outside this database, numbers only: tools/after_restore.sql deletes them again if an older copy is ever put back
+  insert into public.email_outbox (to_email, kind, subject, body) values ('privacy@camday.academy', 'account_closed', 'closed ' || old.id, to_char(now() at time zone 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD HH24:MI'));
   return old;
 end $$;
 drop trigger if exists keep_on_close on auth.users;
