@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -88,7 +88,8 @@
   "22 Dec 23:00: Stages 1-2 Practice and Unit Tests finished: all 3,849 questions read, 1,327 more rewritten, 569 pictures added. See progress/stage-1-6-tests.md.",
   "24 Dec 18:20: family accounts, permissions, contracts and draft policies on staging, production waits for the owner and his lawyer. See standards/family-law.md. Video check and repairs went to ChatGPT.",
   "24 Dec 19:45: first repairs of the outside check of 24 Dec on the trial branch codex-fix-24dec (transcript, three questions, four shared codes, ESL 2 Jobs) and three silent film drafts; waiting for Codex and the owner. See progress/ban-giao-24dec.md.",
-  "24 Dec 21:10: branch codex-fix-24dec, second round after Codex's re-check: T03, T04, R01-R04, L34, guest preview, keyboard and the text of S35 repaired and tested; own trial server api-trial; seven silent drafts wait for a voice limit (780 characters). Not in staging. Table: progress/ban-giao-24dec.md."
+  "24 Dec 21:10: branch codex-fix-24dec, second round after Codex's re-check: T03, T04, R01-R04, L34, guest preview, keyboard and the text of S35 repaired and tested; own trial server api-trial; seven silent drafts wait for a voice limit (780 characters). Not in staging. Table: progress/ban-giao-24dec.md.",
+  "25 Dec 02:00: branch codex-fix-24dec, third round: 155 of the 156 rows marked to repair are done or drafted (49 films with new sentences and drawings, 79 films of the older lesson list name the current lesson, 55 cards beside them teach what they leave out, nine Unit Test pictures, six experiment guides; X6 waits for approval of its clip, U08 for the private key pack). The films are not in the trial store yet: the owner has to ask for it. Their lesson data is on branch films-24dec, never merge it before the films are in the store. Not in staging, not on production. Tables: progress/ban-giao-24dec.md and progress/ban-giao-24dec-tung-ma.md."
  ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",
