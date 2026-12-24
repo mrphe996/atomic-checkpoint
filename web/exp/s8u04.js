@@ -6,7 +6,7 @@
     title: 'Build an atom',
     aim: 'Build atoms from protons, neutrons and electrons, and find out what decides which element an atom is.',
     goal: 'build atoms and see how protons, neutrons and electrons are arranged.',
-    video: 'media/xp/s8u04-guide.mp4', poster: 'media/xp/s8u04-guide.jpg',
+    video: 'media/xpv/s8u04-guide.mp4', poster: 'media/xpv/s8u04-guide.jpg',
     brief: {
       task: 'Drag protons and neutrons into the nucleus, and electrons into the shells around it. The panel tells you what you have made. Build a helium atom, a carbon atom and a sodium atom – each one neutral.',
       todo: ['Drag (or tap) particles from the left to add them. Tap a particle in the atom to take it out.', 'Watch the panel: the number of protons decides the element.', 'Make each atom neutral: the same number of electrons as protons.'],
@@ -87,7 +87,7 @@
         await say('Welcome to the atom lab. Drag protons and neutrons into the nucleus, and electrons into the shells around it.'); await cue(0, 4000);
         await say('Goal one. Helium has two protons, two neutrons and two electrons. Watch the panel name your atom.'); await makeTo(2, 2, a.hand); await cue(1, 800);
         await say('Goal two. Carbon has six protons. Its six electrons fill the shells: two, then four.'); await makeTo(6, 6, a.hand); await cue(2, 800);
-        await say('Goal three. Build sodium. The number of protons decides the element. Keep the atom neutral.'); await makeTo(8, 8); await cue(3, 1500);
+        await say('Goal three. Build sodium. The number of protons decides the element. Keep the atom neutral.'); await makeTo(11, 12, a.hand); await cue(3, 1500);
       }
       async function auto() { await makeTo(2, 2); await makeTo(6, 6); await makeTo(11, 12); }   // tests only
       const report = () => ['The number of protons decides the element: 2 is helium, 6 is carbon, 11 is sodium.', 'Mass number = protons + neutrons. A neutral atom has as many electrons as protons.', 'Electrons fill shells from the inside: 2, then 8, then 8. Sodium is 2, 8, 1.'];
