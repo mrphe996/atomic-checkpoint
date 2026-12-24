@@ -762,3 +762,9 @@ Technical:
 - On staging no mail is sent: the code is shown on the screen, only on that project. Staging functions `signup`, `tutor`, `org`, `payos`, `mailer`, `api` import commit-pinned files; migrations `family*` and `service_grants` are applied.
 - New calls to an AI or a speech service must ask `may(...)` first and hide names (`api/_lib/hide.js`).
 - Videos: the owner gives the check and the repairs to ChatGPT (24 Dec, 16:46). Claude changes no video, caption or stop until he says so. Two sure faults for whoever does it: Maths 7 14.1 (index and lesson data describe a 300.8 s version that was never uploaded, the film is 324.7 s), ESL 1 Grammar 2.6 (the picture is one question ahead).
+
+## 18. First repairs of the outside check of 24 Dec (Claude, branch `codex-fix-24dec`, 24 Dec 2026, 19:45)
+- Everything for the check is in `progress/ban-giao-24dec.md` (Vietnamese table: before, after, times, tests, commits). The branch is made from staging 42c50159; it is **not** in staging and nothing went to production.
+- Codex: please check T01-T03, R01-R04 and L34 on the trial site, and the three silent drafts S04, S05, S17a-c the owner has. No film, voice credit or learner record has changed.
+- Shared code changed there: `web/app.js` (transcript, list of wrong answers), `web/core.js` and `shared/test-rules.js` (a finished lesson stays finished). Merge into staging only together with a new deploy of the staging function `api`.
+- `tools/film_patch.py` repairs a few seconds inside a published film; `tests/science_safety.test.mjs` now reads the spoken lines of the films for Stages 1-6.

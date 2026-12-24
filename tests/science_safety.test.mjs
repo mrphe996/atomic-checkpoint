@@ -11,3 +11,12 @@ let n = 0; const hit = [];
 const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.id && o.prompt) { n++; if (unsafe(o)) hit.push(o.id + ' ' + [o.ctx, o.prompt].filter(Boolean).join(' ').slice(0, 160)); } Object.values(o).forEach(walk); } };
 for (const f of fs.readdirSync(DIR).filter(f => /^stage[1-9]-unit\d+\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(DIR + f, 'utf8')));
 assert.deepStrictEqual(hit, []); console.log(n, 'Science questions, none heats a closed container');
+// SPOKEN-ORDER-01: no film for Stages 1-6 tells a child to touch, cut, hold or light something that burns or carries electricity.
+// WAIT: found on 24 Dec 2026, each needs a new sentence in the guide's voice (tools/film_patch.py); take the line out when its film is repaired.
+const WAIT = ['sc4 2.3 Touch an old bulb, and it is hot!', 'sc4 6.3 Cut a wire open.', 'sc6 2.2 Hold one end of a metal rod in a flame.'];
+const ORDER = /(?:^|[.!?:;] |\b(?:then|now) )(?:touch|cut|hold|light(?= (?:an?|the|some|your) )|put|stick|poke|open|plug|unplug|pull|bend|grab|pick up)\b[^.?!]*\b(?:hot|flame|fire|candle|match|matches|bulb|wires?|plug|socket|mains|battery|batteries|boiling|kettle|oven|iron)\b/i;
+assert(ORDER.test('Look! Touch the hot pan.') && !ORDER.test('Never touch a hot bulb.') && !ORDER.test('Look at the diagram.'));
+const mv = JSON.parse(fs.readFileSync(new URL('../web/media/mv/index.json', import.meta.url), 'utf8')); let lines = 0; const said = [];
+for (const [c, less] of Object.entries(mv)) if (/^(?:sc|e|e\dg|)[1-6]g?$/.test(c)) for (const [s, v] of Object.entries(less)) for (const [, t] of v.captions || []) { lines++; if (ORDER.test(t)) said.push(`${c} ${s} ${t}`); }
+assert(lines > 40000, 'the subtitles were not found'); assert.deepStrictEqual(said.filter(x => !WAIT.includes(x)), []); assert.deepStrictEqual(WAIT.filter(x => !said.includes(x)), [], 'repaired: take it out of WAIT');
+console.log(lines, 'spoken lines of Stages 1-6,', said.length, 'dangerous orders, all waiting for their new voice');
