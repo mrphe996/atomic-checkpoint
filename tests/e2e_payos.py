@@ -52,8 +52,16 @@ with sync_playwright() as p:
     # the order page of one course
     pg.evaluate("document.querySelectorAll('.modal .btn').forEach(x => x.textContent === 'Later' && x.click()); location.hash='checkout-17'"); pg.wait_for_selector('#payosPay')
     ok(pg.query_selector('#payBtn') is None and 'bank transfer' in pg.inner_text('#noPay') and pg.inner_text('#vqrTotal').endswith('đ') and clean(), 'Y14 One course (#checkout): the same payOS card')
-    # a new family picks its courses at sign-up and lands on the payment
-    pg.evaluate("UI = AtomicApp.UI; UI.vqrKeys = [17]; location.hash='plans'"); pg.wait_for_function("location.hash === '#plans-4'"); pg.wait_for_selector('#payosPay')
-    ok(clean() and not any('vietqr.io' in u for u in seen), 'Y15 From sign-up straight to the payOS step; the old QR picture was never asked for')
+    # a new family picks its courses at sign-up and lands on payOS, also where the international card is open (staging)
+    for card in ('off', 'dodo'):
+        cfg = open('web/config.js', encoding='utf8').read().replace('"cardPay": "off"', f'"cardPay": "{card}"')
+        pg.route('**/config.js', lambda r: r.fulfill(content_type='application/javascript', body=cfg))
+        pg.goto(BASE + f'?reset=1&card_is={card}#signup'); pg.wait_for_selector('#suName'); pg.fill('#suName', 'Minh Tran'); pg.fill('#suEmail', card + '@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1')
+        pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=6); pg.select_option('#suGrade', index=6); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2')
+        pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); pg.wait_for_selector('.su-plan[data-plan="17"]')
+        pg.evaluate("document.querySelectorAll('.su-plan.on').forEach(x => x.click())"); pg.click('.su-plan[data-plan="17"]'); pg.check('.su-form4 .check input'); told = pg.query_selector('#suBank') is not None; pg.click('#suBtn')
+        pg.wait_for_selector('#payosPay', timeout=15000)
+        ok(pg.evaluate('ATOMIC_CONFIG.cardPay') == card and told and pg.evaluate("location.hash") == '#plans-4' and pg.inner_text('#vqrTotal') == '1.375.000đ' and not pg.evaluate('Core.enrolled(17)') and clean(), f'Y15 Sign-up with one subject (card {card}): the account, then the payOS step; nothing is open yet')
+    ok(not any('vietqr.io' in u for u in seen), 'Y17 The old QR picture was never asked for')
     ok(not errs, 'Y16 No page errors ' + ' | '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)
