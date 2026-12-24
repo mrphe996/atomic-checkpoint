@@ -64,9 +64,11 @@ def film(p):   # all frames at 5 a second, small and grey; full size on demand
     c.release(); return np.array(small), np.array(T), k / fps, bad, (im.shape if small else None)
 
 
-def main(p, out, caps, burned=True):
-    global CAP
-    if not burned: CAP = 1040
+def main(p, out, caps, mode=''):   # mode: m = a guide character stands bottom right, p = no captions in the picture, x = experiment guide
+    global CAP, GX, HEAD
+    if 'p' in mode: CAP = 1040
+    if 'm' not in mode: GX = 9999
+    if 'x' in mode: HEAD, CAP = 66, 910
     import time; tm = [time.time()]; lap = lambda k: (o.setdefault('sec', {}).__setitem__(k, round(time.time() - tm[0], 1)), tm.__setitem__(0, time.time()))
     name = os.path.splitext(os.path.basename(p))[0]; o = {'name': name, **probe(p), 'loud': loud(p)}
     o['errors'] = run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:a', '-f', 'null', '-']).stderr.decode(errors='ignore').strip()[:400]
@@ -120,7 +122,12 @@ def main(p, out, caps, burned=True):
             j = a
             while j + 1 < len(A) and np.abs(A[j + 1, Y0:Y1, X0:X1].astype(np.int16) - ref).mean() < 7: j += 1
             st['w'].append([round(float(T[i]), 1), round(float(T[j]), 1), h, txt, [x0, y0 + HEAD, x1, y1 + HEAD]])
-        o['states'].append(st); cells.append((st['t'], area))
+        tx = ' '.join(z[5] for z in t); g = cv2.cvtColor(area, cv2.COLOR_BGR2GRAY); m = (cv2.absdiff(g, np.full_like(g, int(np.median(g[:, 4:40])))) > 14).astype(np.uint8)
+        for z in t: m[max(0, z[1] - 16):z[3] + 20, max(0, z[0] - 24):z[2] + 24] = 0
+        st['art'] = int(m.sum()); o['states'].append(st)          # ink that is not words: drawings, formulas the reader could not read
+        if re.search(r'video stops so|stops so you can', tx) or ('Camday' in tx and re.search(r'STAGE|Great|Well done|practi', tx)): st['card'] = 1; continue
+        key = '|'.join(sorted(z[5] for z in t)); cells.append((st['t'], area, .40 if st['art'] > 9000 else .24, key))
+        if len(cells) > 2 and cells[-3][3] == cells[-2][3] == key: del cells[-2]          # a moving picture with the same words: its first and its last look
     sheets(cells, out, name); lap('ocr'); json.dump(o, open(f'{out}/{name}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(name, round(o['dur'], 1), 's', len(o['words']), 'words', len(look), 'looks', len(cells), 'states', o['sec'], flush=True)
 
@@ -141,11 +148,11 @@ def ocr(im):   # lines of text with their box and letter height
     return sorted(out, key=lambda z: (z[1] // 40, z[0]))
 
 
-def sheets(cells, out, name, W=1560, H=1250, sc=.40):   # every state cropped to what is on it, packed in rows
+def sheets(cells, out, name, W=1560, H=1250):   # every state cropped to what is on it, packed in rows
     im, x, y, rowh, n = None, 0, 0, 0, 0
     def new(): return np.full((H, W, 3), 255, np.uint8)
-    def save(im, y): cv2.imwrite(f'{out}/{name}-{n}.jpg', im[:min(H, y + 4)], [cv2.IMWRITE_JPEG_QUALITY, 72])
-    for t, a in cells:
+    def save(im, y): cv2.imwrite(f'{out}/{name}-{n}.jpg', im[:min(H, y + 4)], [cv2.IMWRITE_JPEG_QUALITY, 62])
+    for t, a, sc, _ in cells:
         g = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY); m = np.abs(g.astype(np.int16) - int(np.median(g[:, 4:40]))) > 12; ys, xs = np.where(m)
         if not len(ys): continue
         x0, x1, y0, y1 = max(0, xs.min() - 12), min(a.shape[1], xs.max() + 12), max(0, ys.min() - 8), min(a.shape[0], ys.max() + 10)
@@ -160,4 +167,4 @@ def sheets(cells, out, name, W=1560, H=1250, sc=.40):   # every state cropped to
 
 
 if __name__ == '__main__':
-    os.makedirs(sys.argv[2], exist_ok=True); main(sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])) if len(sys.argv) > 3 and sys.argv[3] != '-' else None, not (len(sys.argv) > 4 and sys.argv[4] == 'plain'))
+    os.makedirs(sys.argv[2], exist_ok=True); main(sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])) if len(sys.argv) > 3 and sys.argv[3] != '-' else None, sys.argv[4] if len(sys.argv) > 4 else '')
