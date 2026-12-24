@@ -746,3 +746,8 @@ Technical:
 - `shared/grade-core.js` changed (a5c4a2eb): MARKER-OR-02 and MARKER-CLEAN-03. Staging `api` v140 and `paper` v16 import a5c4a2eb; health: 762 papers, 0 short. **Production still runs 5f87b7ea** and has Papers 1-5 only.
 - `web/qengine.js`: rows of pictures use `Art.thing` (small animals fill their picture); the list CLOSE is gone. Drawings `museum` (an old vase) and `jumper` (long sleeves) changed, `goat` measured.
 - `tools/xfer/load.ts`: loader for a temporary function; the loader functions are 410 stubs again.
+
+## 16. Payment through payOS (Claude, 24 Dec 2026, 10:10)
+- Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. Staging only: Vercel env `PAYOS=on` (preview), function `payos` v1 pinned to 6ef3e1a6, migration `payos_orders` (a grant on `bank_txns`). Production still shows the old VietQR card.
+- What and how: README "Prices", `supabase/functions/payos/payos.js`. Shared code: `buyer`, `siteOf` (dodo.js) and `prices`, `confirm` (sepay.js) are used by payos too: change them with all three tests (`tests/test_payos.mjs`, `test_dodo.mjs`, `test_sepay.mjs`). Browser: `tests/e2e_payos.py`.
+- Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.
