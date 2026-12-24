@@ -78,6 +78,14 @@
     const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
     return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?:^|[^a-z°])' + UTOK, 'gi'), true)]) };
   }
+  /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
+  const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
+  const degC = s => String(s).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/(\d)\s*o\s*C(?![a-z])/i, '$1 °C').replace(/(\d)\s*(?:°|deg(?:ree)?s?\.?)?\s*(?:c|celsius|celcius|centigrade)(?![a-z])/i, '$1 °C');
+  /* a rate typed another way: "km per year" = "km/year", "grams per hour" = "g/h", "20 degrees a minute" where the question asks how many degrees each minute (MARKER-RATE-01) */
+  const rateKey = (s, C) => { const m = String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').match(/^(.+?)(?:\s*\/\s*| (?:per|an?|each|every) )(.+)$/); if (!m) return null; const a = unitKey(m[1]), b = unitKey(m[2]).replace(/([a-z]{2}[^s])s$/, '$1'); return (C && a === '°' ? '°c' : a) + '/' + b; };
+  const ratesAsked = q => { const p = String(q.prompt || ''), C = aboutC(q), o = new Set(); if (q.unit !== '×') o.add(rateKey(q.unit, C));
+    for (const m of p.matchAll(/(?:\(|\bin )((?:°\s?)?[$a-zµ]+[²³]?(?:\/| per )[a-z]+[²³]?(?: [a-z]+)?)(?=[)?.,\s])/gi)) o.add(rateKey(m[1], C));
+    for (const m of p.matchAll(/\bhow many (?:more |fewer )?(°\s?C|[a-z]+)\b[^?.]*?\b(per|an?|each|every) ([a-z]+)/gi)) o.add(rateKey(`${m[1]} per ${m[3]}`, C)); o.delete(null); return o; };
   // decimal places / significant figures a typed number shows ("3.50" → 2 dp, 3 sf)
   const dpOf = s => { const m = String(s).match(/\.(\d+)/); return m ? m[1].length : 0; };
   const sfOf = s => { const d = String(s).replace(/^[^\d]*/, '').replace(/[^\d.]/g, ''); const t = d.includes('.') ? d.replace('.', '').replace(/^0+/, '') : d.replace(/^0+/, '').replace(/0+$/, ''); return t.length; };
@@ -161,12 +169,14 @@
      A point (or the word itself) that is about something NOT happening is left alone, and so is a contrast ("ice does not melt faster when it is cold"). */
   const UNSURE = /\b(?:but |and )?I(?: am|['’]?m)(?: still)? not (?:very |really |quite |completely )?sure\b[^.!?;,]*|\b(?:but |and )?I (?:do not|don['’]?t|did not|didn['’]?t) (?:know|understand)\b(?! that)[^.!?;,]*|\bI (?:think I )?need (?:more |some )?(?:time|help)\b[^.!?;]*|\bI (?:would like|['’]d like|want|need) to check (?:the|my) answers?\b[^.!?;]*/gi;
   const NEG = /\b(?:not|no|never|without|cannot|nor|neither|none)\b|n['’]?t\b/i;
+  // "faster", "water": the word in the answer must end there, "discovered" is no comparing word (MARKER-DENY-ER-01); "never pour water into acid" is advice, not a denial
+  const MORE = /^\W*(?:\w+er|more|less|increas\w*|decreas\w*|rises?|rising)\b/i, ADVICE = /^\s*(?:so |and |but )?never\s+(?:\w+\s+){1,2}$/i;
   function denied(t, i, m, p) {
     if (NEG.test(m) || NEG.test(p.pt || '')) return false;
     const c = t.slice(0, i).split(/[.!?;:]|,|\b(?:because|since|as|so|but|while|although|and)\b/i).pop();
     if (/\bI (?:do not|don['’]?t|cannot|can['’]?t) (?:think|believe)\b|\b(?:it is|it['’]?s|that is) (?:not true|not correct|wrong|false|incorrect)(?: to (?:say|think))? that\b/i.test(c)) return true;
     if (/\b(?:do|does|did)(?: not|n['’]?t) (?:need|have to|matter)(?: to)?(?: have| be| get)?\s+(?:\w+\s+)?$/i.test(c)) return true;
-    return /^\W*(?:\w+er|more|less|increas\w*|decreas\w*|rises?|rising)\b/i.test(m) && !/\b(?:only|if|when|unless|other|cold\w*|cool\w*)\b/i.test(c + ' ' + t.slice(i + m.length).split(/[.!?;,]/)[0])
+    return MORE.test(m) && MORE.test(t.slice(i)) && !ADVICE.test(c) && !/\b(?:only|if|when|unless|other|cold\w*|cool\w*)\b/i.test(c + ' ' + t.slice(i + m.length).split(/[.!?;,]/)[0])
       && /(?:\b(?:do|does|did|will|would|is|are|was|were|has|have|had|can|could)(?: not|n['’]?t)|\bwon['’]?t|\bnever)\s+(?:\w+\s+){0,2}$/i.test(c);
   }
   const kwSaid = (q, k, txts, p) => kwRes(q, k).some(s => { const r0 = toRe(s, 'i'), re = new RegExp(r0.source, r0.flags.includes('g') ? r0.flags : r0.flags + 'g');
@@ -206,8 +216,18 @@
   const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s).replace(new RegExp(`(\\w)'d (?=(?:(?:never|already|just|always|ever|only) )?(?:${HADP})\\b)`, 'g'), '$1 had ')).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
   // "n.?t" in a pattern means the end of don't, isnt, can't ...; on its own it also met magnet, plant and want ("the plant grows" read as "n't grow")
   let NT = "(?:(?<=\\b(?:do|doe|does|doese|dos|dose|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need))n.?t|n['’]t)";
-  try { new RegExp(NT); } catch (e) { NT = "n.?t"; }   // Safari before 16.4 has no look-behind (OLD-IPAD-01): never write one as /…/, the whole file would not load there
-  const toRe = (src, flags) => new RegExp(src.replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
+  try { new RegExp(NT); } catch (e) { NT = "(?:\\b(?:do|does|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need)n.?t|n['’]t)"; }   // Safari before 16.4 has no look-behind (OLD-IPAD-01): never write one as /…/, the whole file would not load there
+  // the question files hold look-behinds too (Science 7 alone has over 3,000): on those iPads every such answer list failed. There, "after x" reads x itself and "not after x" is left out, so a mark can be kinder there, never missing (OLD-IPAD-02)
+  const LB = (() => { try { return !!new RegExp('(?<' + '!a)b'); } catch (e) { return false; } })();
+  const plainRe = src => { let out = '', set = false; const open = [];   // open: one entry a bracket, 'n' for "(?!": in there leaving it out would refuse more, so that choice never fits
+    for (let i = 0; i < src.length; i++) { const c = src[i]; if (c === '\\') { out += c + (src[++i] || ''); continue; } if (set) { set = c !== ']'; out += c; continue; } if (c === '[') { set = true; out += c; continue; }
+      if (c === ')') { open.pop(); out += c; continue; } if (c !== '(') { out += c; continue; }
+      const k = src.slice(i, i + 4); if (k === '(?<' + '=') { out += '(?:'; open.push(''); i += 3; continue; }
+      if (k !== '(?<' + '!') { open.push(src.startsWith('(?!', i) ? 'n' : ''); out += c; continue; }
+      let d = 0, b = false; for (; i < src.length; i++) { const x = src[i]; if (x === '\\') i++; else if (b) b = x !== ']'; else if (x === '[') b = true; else if (x === '(') d++; else if (x === ')' && !--d) break; }
+      if (open.filter(x => x).length % 2) out += '(?!)'; }
+    return out; };
+  const toRe = (src, flags) => new RegExp((LB ? src : plainRe(src)).replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
   // a pattern sees what was typed, then (if that fails) the same text with the typed minus as "-" and a final full stop dropped
   // and, for an answer typed with its working ("1 − 0.15 = 0.85"), what comes after the last "="
   const reOk = (re, raw) => { const c = String(raw).replace(/[−–]/g, '-').trim().replace(/[.!]+$/, '').trim(); const lead = c.replace(/\s*[,;:(-]?\s*\b(because|since|as|so)\b[\s\S]*$/i, '').trim();   // "Day 8 because 67 > 60": the answer comes before its reason
@@ -281,7 +301,8 @@
       }
       case 'num': case 'scale': {
         const old = q.qn != null, calc = !old && /\d\s*[×x*·÷:+]\s*\d/i.test(String(r.v == null ? '' : r.v));
-        let v = parseNum(r.v, old), u = r.u || q.unit, raw = String(r.v == null ? '' : r.v).trim(), typedU = false;
+        const inC = !old && aboutC(q), typed = inC ? degC(r.v == null ? '' : r.v) : r.v;
+        let v = parseNum(typed, old), u = r.u || q.unit, raw = String(typed == null ? '' : typed).trim(), typedU = false;
         if (v == null && !(calc && /\d\s*x\s*\d/i.test(raw))) { const m = raw.match(/^(.*?\d)\s*([a-zµ°%Ω$][a-zµ°%Ω²³\/^\d ]*)$/i); if (m && parseNum(m[1], old) != null) { v = parseNum(m[1], old); u = m[2]; raw = m[1]; typedU = true; } }   // "22 pupils", "12.5 cm": the unit typed in the box
         if (v == null) { out.fb.push(calc ? 'Work it out and type one number, not a calculation.' : 'Please enter a number.'); out.answered = false; break; }
         if (!old && /^\D?\d+,\d+$/.test(raw)) { if (/,\d{3}$/.test(raw) && !Number.isInteger(q.answer) && near(v / 1000, q.answer, Math.min(q.tol || 0, 0.0005))) v /= 1000; if (!Number.isInteger(v)) raw = raw.replace(',', '.'); }   // "1,331" for 1.331: a decimal comma
@@ -291,9 +312,11 @@
         const uk = unitKey(u), qk = unitKey(q.unit), fam = uk !== qk && family(uk, qk);
         let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c'));   // "8.8 degrees" for °C
         // a bare-number answer ("×"): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
+        if (!old && q.unit === '×' && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
         const pk = q.qn == null && q.unit === '×' && u && u !== '×' ? physKey(u) : null;
-        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)); }
-        else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
+        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)) || (pk === '°c' && inC && !/°\s*F\b/.test(q.prompt)); }
+        else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (inC && w === '°') || (w === '¢' && /\bcents?\b/.test(pr)) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
+        if (!unitOk && !old && u && u !== '×') { const k = rateKey(u, inC); unitOk = !!k && ratesAsked(q).has(k); }
         // another unit of the same quantity is converted (µm/mm/cm always; others unless the question asks for its unit or a conversion)
         const conv = !unitOk && ((LEN[u] && LEN[q.unit]) || (fam && !/\bconvert|\bchange\b/i.test(q.prompt) && !new RegExp('\\bin\\s+' + esc(String(q.unit)) + '(?![a-z])', 'i').test(q.prompt)));
         if (conv) vInQ = LEN[u] && LEN[q.unit] ? v * LEN[u] / LEN[q.unit] : v * fam[uk] / fam[qk];
@@ -413,6 +436,7 @@
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
+        if (q.qn == null && r && q.unit === '°C' && r.v != null) r = Object.assign({}, r, { v: degC(r.v) });
         const cur = x => String(x == null ? '' : x).replace(/(^|=)(\s*)[-−–]\s?[$£€¥₹]\s?(?=\d)/g, q.qn == null ? '$1$2-' : '$&').replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
         const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
         // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)

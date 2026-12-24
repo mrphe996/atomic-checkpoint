@@ -751,3 +751,9 @@ Technical:
 - Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. Staging only: Vercel env `PAYOS=on` (preview), function `payos` v1 pinned to 6ef3e1a6, migration `payos_orders` (a grant on `bank_txns`). Production still shows the old VietQR card.
 - What and how: README "Prices", `supabase/functions/payos/payos.js`. Shared code: `buyer`, `siteOf` (dodo.js) and `prices`, `confirm` (sepay.js) are used by payos too: change them with all three tests (`tests/test_payos.mjs`, `test_dodo.mjs`, `test_sepay.mjs`). Browser: `tests/e2e_payos.py`.
 - Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.
+
+## Marker repairs of 24 Dec (branch `marker-celsius-24dec`, waits for the owner before staging)
+- MARKER-CELSIUS-01, MARKER-RATE-01, MARKER-DENY-ER-01, OLD-IPAD-02 (experience/mistakes.jsonl). Files: `shared/grade-core.js` and its two copies, two answer lists (Science 7 Unit 1, Science 8 Unit 1), tests.
+- After the merge: deploy staging `api` and `paper` pinned to the merge commit, so Unit Tests are marked the same way as Practice.
+- The live site has no look-behind in its question files today. Release Maths and Science only together with OLD-IPAD-02, or old iPads cannot check 461 questions there.
+- Not checked here: `tests/align_maths_marker.test.mjs` and `tests/align_science_marker.test.mjs` need the private cases. Run both after the merge; if one Science case still fails, its id is on the ✗ line.
