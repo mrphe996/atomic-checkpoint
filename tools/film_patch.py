@@ -201,7 +201,7 @@ def final(film, name, out, clips):
         parts = [(round(c["win"][0] * FPS), round(c.get("tail", c["win"][1]) * FPS), lambda k0, n: (f.tobytes() for f in passage(film, c, FPS, k0, n, talk=talk)), "rgb24")]
     keys = [round(float(x.strip(",")) * FPS) for x in probe(film, "-select_streams", "v", "-skip_frame", "nokey", "-show_entries", "frame=pts_time").split()] + [total]
     tags = json.loads(probe(film, "-select_streams", "v", "-show_entries", "stream=pix_fmt,color_range,color_space,chroma_location", of="json"))["streams"][0]
-    ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", tags["pix_fmt"], "-color_range", tags["color_range"], "-colorspace", tags["color_space"], "-chroma_sample_location", tags["chroma_location"], "-x264-params", "stitchable=0", "-vf", "setsar=1"]   # the same headers as tools/maths_video/build.py gives
+    ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", tags["pix_fmt"], "-color_range", tags["color_range"], "-colorspace", tags["color_space"], "-chroma_sample_location", tags["chroma_location"], "-x264-params", f"stitchable={int(b' stitchable=1' in open(film, 'rb').read())}", "-vf", "setsar=1"]   # the same headers as tools/maths_video/build.py gives; the encoder wrote its settings into the film
     head = lambda f: [x for x in subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-map", "0:v", "-c", "copy", "-bsf:v", "h264_mp4toannexb", "-frames:v", "1", "-f", "h264", "-"], capture_output=True, check=True).stdout.split(b"\0\0\1") if x and x[0] & 31 in (7, 8)]
     files, at = [], 0
     def copy(a, b):   # no picture looks past a key frame, so the packets a … b-1 are the pictures a … b-1
