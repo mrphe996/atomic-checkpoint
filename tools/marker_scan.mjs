@@ -3,13 +3,24 @@
 // (other order, equivalent fraction/decimal, unit typed in the box, terms in another order, "y = ..." in front).
 // It also checks that "Expand / Factorise" questions refuse the expression copied from the question.
 // Usage: node tools/marker_scan.mjs [--json out.json] [--strict] [unit-prefix ...]   (prints counts; --strict exits 1 on a self-failing model answer or a form leak)
+// --reversed [unit-prefix ...]: explanations whose model answer still passes with one comparison turned round ("more" for "less"), all courses; an upper bound to read, not a verdict (REVERSED-REASON-01)
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const G = createRequire(import.meta.url)(process.env.GC || path.join(ROOT, 'shared/grade-core.js'));   // GC=<old copy> to measure before a change
-const args = process.argv.slice(2).filter(a => a !== "--strict"), jo = args.indexOf('--json'), jsonOut = jo >= 0 ? args.splice(jo, 2)[1] : null;
+const args = process.argv.slice(2).filter(a => a !== "--strict" && a !== "--reversed"), jo = args.indexOf('--json'), jsonOut = jo >= 0 ? args.splice(jo, 2)[1] : null;
 const pre = args.length ? args : ['stage7-', 'stage8-', 'stage9-', 'stage17-', 'stage18-', 'stage19-'];
 const files = fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f) && pre.some(p => f.startsWith(p))).sort();
 const POOLS = ['req', 'prac', 'adv', 'more', 'reserve'];
+if (process.argv.includes('--reversed')) {
+  const T = new Map(['more less', 'higher lower', 'increases decreases', 'increase decrease', 'faster slower', 'greater smaller', 'bigger smaller', 'larger smaller', 'hotter colder', 'warmer cooler', 'most least', 'stronger weaker', 'longer shorter', 'heavier lighter', 'rises falls', 'expand contract', 'expands contracts', 'thicker thinner', 'closer further', 'easier harder'].flatMap(x => { const [a, b] = x.split(' '); return [[b, a], [a, b]]; }));
+  const re = new RegExp('\\b(' + [...T.keys()].join('|') + ')\\b', 'gi'); let n = 0, has = 0, all = 0;
+  for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f) && (!args.length || args.some(p => f.startsWith(p)))).sort()) for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).sections)
+    for (const q of [...(s.stops || []).map(x => x.q), ...['req', 'prac', 'adv', 'ext'].flatMap(k => s[k] || [])].filter(q => q.type === 'explain' && q.rubric && q.model)) {
+      n++; const hits = [...q.model.matchAll(re)]; if (!hits.length || !G.grade(q, q.model, false).ok) continue; has++;
+      if (hits.every(m => G.grade(q, q.model.slice(0, m.index) + T.get(m[0].toLowerCase()) + q.model.slice(m.index + m[0].length), false).ok)) { all++; if (args.length) console.log(f.slice(0, -5), s.id, q.id, '·', q.model.slice(0, 160)); }
+    }
+  console.log(`${n} explanations, ${has} with a comparison in the model answer, ${all} still full marks with any one of them turned round`); process.exit(0);
+}
 const plain = a => !(String(a)[0] === '/' && String(a).lastIndexOf('/') > 0);
 const FORMW = /fraction|decimal|percent|simplest|lowest terms|standard form|decimal place|d\.p\.|significant|s\.f\.|nearest|round/i;
 const frac = v => { for (let d = 2; d <= 10000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return (n < 0 ? '-' : '') + Math.abs(n) + '/' + d; } return null; };

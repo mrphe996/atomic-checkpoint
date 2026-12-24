@@ -1,6 +1,6 @@
 """Repair a few seconds inside a published film: new burned subtitle and small picture repairs in a window, every other picture stays the original one.
   python3 tools/film_patch.py <film.mp4> <patch> <out.mp4>    silent draft: 10 s of the film, the window, 10 s of the film
-Nothing is recorded or published here. Orders of 24 Dec 2026: S04, S05, S17a-c, and E00-E02, S35a-b, whose scenes are drawn again by the film engine."""
+Nothing is recorded or published here. Orders of 24 Dec 2026: S04, S05, S17a-c, and E00-E02, S35a-b, whose scenes are drawn again by the film engine; S6 = Science 6 lesson 2.2, S20 = S20 and S21."""
 import os, subprocess, sys
 import numpy as np
 
@@ -23,22 +23,34 @@ def blood(m):   # Science 8 lesson 2.3: red cells, the ABO and Rh groups, and th
         (183.95, 5.6, m.S("AB positive patients can receive red cells from all eight common ABO and Rh types.", m.NOTE("<b>AB positive</b>: universal recipient of red cells.", m.R, 330, 540, color=m.RED, on="receive")))])]
 
 
-# scenes: (module, function, course key, number of the lesson): the window is drawn again by the film engine from the new words · mute: the seconds whose voice is new, if not the whole window
-# win: seconds that change · caps: [start, words] · guide: the talking animal stands beside the subtitle · tag: label beside the scene title [left in px of 1280, words]
+def lamps(m):   # Science 7 lesson 11.3: the figures of the Read page, as examples; what is not visible light is not called heat; 92 is not shown before the question about it
+    return [("idea", "Comparing lamps", 37.82, 62.44, [
+        (38.07, 6.6, m.S("In this example, a tungsten bulb turns eight percent of its electrical energy into visible light.", m.ART("le", m.lamp_eff((8, 21, 31), ("visible light", "not visible light")), 40, 140, 640), *[m.HIDE("le", x) for x in ("l2", "l3", "v2", "v3")])),
+        (45.33, 1.0, m.ASK("s7u11v3k2", "", "What percentage does not become visible light?")),
+        (48.31, 5.0, m.S("The fluorescent lamp converts 21 percent and the white LED 31 percent.", m.SHOW("le", "l2", on="fluorescent"), m.SHOW("le", "v2", on="21"), m.SHOW("le", "l3", on="LED"), m.SHOW("le", "v3", on="31"))),
+        (53.89, 4.6, m.S("The LED is the most efficient: it wastes the least electricity.", m.NOTE("LED: <b>most efficient</b>", 720, 200, 440, color=m.GREEN, on="efficient"))),
+        (58.64, 1.0, m.ASK("s7u11v3k3", "", "Match each lamp to the percentage of its energy that becomes light."))])]
+
+
+# scenes: (module, function, course key, number of the lesson): the window is drawn again by the film engine from the new words · mute: the seconds whose voice is new, if not the whole window (an old subtitle fades one picture longer than its voice)
+# win: seconds that change · tail: the old subtitle stays on a little longer than its scene: up to here only the subtitle changes · caps: [start, words] · guide: the talking animal stands beside the subtitle · tag: label beside the scene title [left in px of 1280, words]
 # still: in this box (x0, y0, x1, y1) show the clean picture of second `at`; `late` = (box, second): that part comes in later
 PATCHES = {
-    "S04": dict(win=(107.72, 110.60), guide=True, caps=[[107.72, "Never touch a hot bulb."]],
+    "S04": dict(win=(107.72, 110.64), mute=[(107.72, 110.60)], guide=True, caps=[[107.72, "Never touch a hot bulb."]],
                 still=dict(box=(980, 270, 1350, 540), at=113.2, late=((1190, 290, 1350, 480), 109.0))),   # the pointing hand leaves the bulb, the flame comes with "hot"
-    "S05": dict(win=(58.29, 59.76), guide=True, caps=[[58.29, "Look at the diagram."]]),
+    "S05": dict(win=(58.29, 59.80), mute=[(58.29, 59.76)], guide=True, caps=[[58.29, "Look at the diagram."]]),
+    "S20": dict(win=(38.07, 62.32), tail=62.47, guide=None, scenes=("sc7_u11", lamps), mute=[(38.07, 46.81), (48.31, 53.89)],
+                caps=[[38.07, "In this example, a tungsten bulb turns eight percent of its electrical energy into visible light."], [48.31, "The fluorescent lamp converts 21 percent and the white LED 31 percent."], [53.89, "The LED is the most efficient: it wastes the least electricity."]]),
+    "S6": dict(win=(40.98, 44.20), mute=[(40.98, 44.18)], guide=True, caps=[[40.98, "One end of this metal rod is in a flame."]]),   # Science 6 lesson 2.2: the picture says so already
     # words of the order; each sentence is placed so that its word meets the drawing already in the film: pop 146.8, milky 155.7, relights 167.0
-    "S17": dict(win=(138.67, 168.41), guide=False, tag=(500, "Watch only"),
+    "S17": dict(win=(138.67, 168.45), mute=[(138.67, 168.41)], guide=False, tag=(500, "Watch only"),
                 caps=[[138.67, "Watch only. These tests are for trained teachers."], [146.0, "A squeaky pop indicates hydrogen."],
                       [148.92, "In the next animation, limewater turns milky."], [156.0, "That indicates carbon dioxide."],
                       [160.09, "Watch the third animation."], [165.5, "The glowing splint relights."]]),
-    "E0": dict(win=(339.87, 371.6), guide=21, scenes=("prim", crossing), mute=[(340.13, 348.09), (349.89, 359.79), (361.16, 363.49), (367.09, 371.91)],
+    "E0": dict(win=(339.87, 371.6), tail=371.94, guide=21, scenes=("prim", crossing), mute=[(340.13, 348.09), (349.89, 359.79), (361.16, 363.49), (367.09, 371.91)],
                caps=[[340.13, "The green man is on."], [342.3, "We check the cars have stopped."], [345.2, "We cross with a grown-up."], [348.09, "Say it with me."], [349.89, "The green man is on."], [352.3, "We check the cars have stopped."], [355.4, "We cross with a grown-up."],
                      [359.79, "Well done!"], [361.16, "You checked with a grown-up."], [363.49, "Say it with me."], [365.65, "Well done!"], [367.09, "You checked with a grown-up."]]),
-    "S35": dict(win=(171.98, 191.0), guide=None, scenes=("sc8_u02", blood),
+    "S35": dict(win=(171.98, 191.0), tail=191.04, guide=None, scenes=("sc8_u02", blood),
                 caps=[[171.98, "Doctors may use O negative red cells in emergencies."], [176.2, "Compatibility checks still matter."], [183.95, "AB positive patients can receive red cells from all eight common ABO and Rh types."]]),
 }
 
@@ -78,7 +90,7 @@ def redraw(c, fps, i0, i1):
             done.append(dict(st, start=t, dur=dur))
         for a, b in zip(done, done[1:]): a["next"] = b["start"]
         out.append(dict(kind=kind, title=title, start=start, end=end, steps=done))
-    spec = dict(stageLabel="", lessonId="", lessonTitle="", introEnd=0.2, outroStart=9e3, total=9.1e3, scenes=out, guide=c["guide"], pointer=bool(c["guide"]), talk=[], hello=None, caps=c["caps"] + [[c["win"][1], ""]], goal=None, goalAt=None, tocAt=None, toc=None, bye=None, logo="", icon="")
+    spec = dict(stageLabel="", lessonId="", lessonTitle="", introEnd=0.2, outroStart=9e3, total=9.1e3, scenes=out, guide=c["guide"], pointer=bool(c["guide"]), talk=[], hello=None, caps=c["caps"] + [[c.get("tail", c["win"][1]), ""]], goal=None, goalAt=None, tocAt=None, toc=None, bye=None, logo="", icon="")
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5); f = "/tmp/film_patch_scene.html"; open(f, "w").write(B.page(spec)); pg.goto("file://" + f); pg.wait_for_timeout(900)
         stage, shot = pg.query_selector("#stage"), None
@@ -100,9 +112,9 @@ def frames(film, t0, n):
 def draft(film, name, out):
     c = PATCHES[name]; w0, w1 = c["win"]
     n, d = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", film], capture_output=True, text=True).stdout.strip().strip(",").split("/"); FPS = int(n) // int(d)   # 15 for Stage 1, else 25
-    i0, i1 = round(w0 * FPS), round(w1 * FPS); a = max(0, i0 - PAD * FPS); n = i1 + PAD * FPS - a
-    new = redraw(c, FPS, i0, i1) if c.get("scenes") else None; bars = [] if new else [(t, *bar(text, c["guide"])) for t, text in c["caps"]]; tag = c.get("tag"); st = c.get("still")
-    mark = overlay("<div style='position:absolute;left:0;right:0;top:15px;text-align:center;font:700 17px Inter,Arial;color:#C2261B'>DRAFT: these seconds are new, voice not recorded yet</div>")
+    i0, i1 = round(w0 * FPS), round(w1 * FPS); i2 = round(c.get("tail", w1) * FPS); a = max(0, i0 - PAD * FPS); n = i1 + PAD * FPS - a
+    new = redraw(c, FPS, i0, i2) if c.get("scenes") else None; bars = [] if new else [(t, *bar(text, c["guide"])) for t, text in c["caps"]]; tag = c.get("tag"); st = c.get("still")
+    mark = overlay("<div style='position:absolute;left:0;right:150px;top:15px;text-align:center;font:700 17px Inter,Arial;color:#C2261B'>DRAFT: these seconds are new, voice not recorded yet</div>")
     if tag: tag = overlay(f"<div class=shead style='left:{tag[0]}px;height:44px'><span class=chip style='background:#FDE2E2'>{tag[1]}</span></div>")
     if st:
         clean = next(frames(film, st["at"], 1)); x0, y0, x1, y1 = st["box"]; paper = clean[y0 + 2, x0 + 2].copy(); full = clean[y0:y1, x0:x1].copy(); early = full.copy()
@@ -125,9 +137,10 @@ def draft(film, name, out):
                 g = min(ramp(t, w0 - .04, .2), 1 - ramp(t, w1 - .16, .16)); r = f[y0:y1, x0:x1]; r[:] = np.rint(r * (1 - g) + mix * g).astype(np.uint8)
             if tag: put(f, *tag, min(ramp(t, w0, .3), 1 - ramp(t, w1 - .3, .3)))
             put(f, *mark, 1)
+        elif i1 <= a + k < i2: f[885:1041, 36:1470 if c["guide"] else 1884] = next(new)[885:1041, 36:1470 if c["guide"] else 1884]
         enc.stdin.write(f.tobytes())
     enc.stdin.close(); assert enc.wait() == 0
-    print(f"{name}: {i1 - i0} pictures = {(i1 - i0) / FPS:.2f} s changed, draft {n / FPS:.1f} s → {out}")
+    print(f"{name}: {i2 - i0} pictures = {(i2 - i0) / FPS:.2f} s changed, draft {n / FPS:.1f} s → {out}")
 
 
 if __name__ == "__main__": draft(sys.argv[1], sys.argv[2], sys.argv[3])
