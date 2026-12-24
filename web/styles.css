@@ -1390,6 +1390,8 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:#F1F5FB;
 
 /* ---------- questions on the video (also in full screen) ---------- */
 .pwrap{display:flex;flex-direction:column;gap:12px}
+.curles{margin:0;padding:9px 14px;border-radius:12px;background:#FFF1B8;color:#1F2A37;font-size:17px;line-height:1.35}
+.excard video{display:block;width:100%;max-height:46vh;margin:4px 0 12px;border-radius:12px;background:#000}
 .qlayer{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,22,48,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .qlayer[hidden]{display:none}
 .qlayer .stop{width:min(860px,100%);max-height:100%;overflow:auto;margin:0;padding:20px 22px;border-radius:24px;overscroll-behavior:contain}
