@@ -120,7 +120,7 @@ NOTES[(4, "4.2")] = L(
       table=[["Dice number", "Tally", "Total"], ["1", "𝍸 𝍸", "10"], ["2", "𝍸 𝍸 |", "11"], ["3", "𝍸 ||||", "9"], ["4", "𝍸 𝍸", "10"], ["5", "𝍸 𝍸 ||", "12"], ["6", "𝍸 ||||", "8"]],
       then=["60 rolls: each number came up about 10 times. The numbers are **equally likely** – 6 is not harder."]),
     I("Equally likely",
-      "On a fair dice each number has the **same chance**. Results are never exactly equal, but with many tries they are **close**.",
+      "On a fair die, each number has the **same chance**. The counts can be equal or different. With many rolls, the fraction of rolls for each number usually gets close to one sixth.",
       "Outcomes are **not** equally likely if, for example, a spinner has a bigger section of one colour."),
     Y("Total",
       num("m4u04s2t02", "How many rolls altogether? (10 + 11 + 9 + 10 + 12 + 8)", 60, "", "60.")),
