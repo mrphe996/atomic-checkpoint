@@ -1,0 +1,30 @@
+# Looks at and listens to lesson videos (read only): words heard, loudness, every state of the picture. Throw-away branch, never merged.
+name: mv-check
+on:
+  push:
+    branches: [mv-check]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { n: "${{ steps.b.outputs.n }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: b
+        run: python3 -c "import json;print('n='+json.dumps(list(range(len(json.load(open('jobs.json')))))))" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { k: "${{ fromJson(needs.plan.outputs.n) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr >/dev/null
+          pip install -q numpy opencv-python-headless sherpa-onnx==2.0.4
+          curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C /tmp
+      - run: ASR=/tmp/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 ASR_T=1 python3 run.py ${{ matrix.k }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "check-${{ matrix.k }}", path: out, retention-days: 3, compression-level: 3 }
