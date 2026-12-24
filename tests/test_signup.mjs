@@ -1,6 +1,6 @@
 // node tests/test_signup.mjs — sign-up, the four age groups, codes and permissions with a fake database (EDGE=1: the deployed build)
 import assert from 'node:assert/strict';
-Object.assign(process.env, { SUPABASE_URL: 'http://db', SUPABASE_ANON_KEY: 'a', SUPABASE_SERVICE_ROLE_KEY: 'service', CODE_ECHO: 'on' });
+Object.assign(process.env, { SUPABASE_URL: 'https://condufamthngjudcdtgs.supabase.co', SUPABASE_ANON_KEY: 'a', SUPABASE_SERVICE_ROLE_KEY: 'service' });
 if (process.env.EDGE) { globalThis.self = globalThis; globalThis.Deno = { env: { get: k => process.env[k] } }; }
 const { handle } = await import(process.env.EDGE ? '../supabase/functions/_shared/signup.js' : '../api/signup.js');
 
@@ -87,5 +87,5 @@ assert.equal(await err(conf, ot), 'code_first');
 t = (await verify('dad@x.vn')).ticket; assert.equal(await err({ ...conf, ticket: t, agree: {} }, ot), 'agree_first');
 assert.deepEqual((await call({ ...conf, ticket: t }, ot))[1], { status: 'pending' }); assert.equal(old.consent_status, 'pending');
 assert.equal(await err({ ...conf, ticket: t }, ot), 'nothing_to_confirm');
-delete process.env.CODE_ECHO; assert.deepEqual((await call({ action: 'code', email: 'z@x.vn' }))[1], { sent: true }, 'without the test switch the code is only in the letter');
+process.env.SUPABASE_URL = 'https://camrubtiydncxqyjmkja.supabase.co'; assert.deepEqual((await call({ action: 'code', email: 'z@x.vn' }))[1], { sent: true }, 'on production the code is only in the letter');
 console.log('signup: all checks passed');

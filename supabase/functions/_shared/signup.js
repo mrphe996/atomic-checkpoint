@@ -6,7 +6,7 @@
 //       self:   someone of 16 or over
 //   signed in: { action: 'confirm', learner, email, ticket, name, agree, version }   a parent stands behind an account a child made before these rules
 //              { action: 'choose', learner, kind, code, version }                    no code yet: one goes to the parent's address; with it the purpose is switched on
-// The courses of the stage are bought next. DIRECT_SIGNUP=off closes sign-up. CODE_ECHO=on (a test server without a mail key, never production) answers with the code.
+// The courses of the stage are bought next. DIRECT_SIGNUP=off closes sign-up. The staging project has no mail key: only there the answer also carries the code.
 import { send, readJson, env, db } from './mini.js';
 
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
@@ -28,7 +28,7 @@ async function sendCode(email, f) {
   if (r !== 'ok') return [429, { error: 'code_' + r }];
   await db('email_outbox', { method: 'POST', prefer: 'return=minimal', body: { to_email: email, kind: 'code', subject: `${code} là mã xác nhận Camday / is your Camday code`,
     body: `Xin chào,\n\nMã xác nhận Camday của bạn là ${code}. Mã dùng được trong 10 phút.\nCamday không bao giờ gọi điện hỏi mã này. Nếu bạn không yêu cầu, hãy bỏ qua email.\n\nHello,\n\nYour Camday code is ${code}. It works for 10 minutes.\nCamday never calls to ask for it. If you did not ask for a code, ignore this email.\n\nCamday` } }, f);
-  return [200, { sent: true, ...(env('CODE_ECHO') === 'on' ? { echo: code } : {}) }];
+  return [200, { sent: true, ...(env('SUPABASE_URL').startsWith('https://condufamthngjudcdtgs.') ? { echo: code } : {}) }];
 }
 const goodCode = async (email, code, f) => /^\d{6}$/.test(String(code || '')) && rpc('code_check', { p_email: email, p_hash: await hmac(`${email}|${code}`) }, f);
 const ticketFor = async (email, now) => { const exp = now + 72e5; return `${exp}.${await hmac(`ticket|${email}|${exp}`)}`; };
