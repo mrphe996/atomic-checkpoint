@@ -173,6 +173,12 @@
   }
 
   /* ---------- shell ---------- */
+  // The menu, the level and the buttons share one line, and its length changes with the language, the font and the login. When it is too long, the level goes first; if that is not enough, the menu moves behind the ☰ button
+  function fitTop() {
+    const end = document.querySelector('.topright'), c = document.body.classList; if (!end) return;
+    for (const k of ['', 'top-1', 'top-2']) { c.remove('top-1', 'top-2'); if (k) c.add(k); if (end.getBoundingClientRect().right <= document.documentElement.clientWidth) break; }
+  }
+  addEventListener('resize', fitTop); if (document.fonts) document.fonts.addEventListener('loadingdone', fitTop);
   function navLink(href, label, on) { return el('a', { href: '#' + href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label); }
   function shell(opts) {
     const r = location.hash.slice(1) || 'home'; const app = document.getElementById('app'); app.innerHTML = '';
@@ -242,6 +248,7 @@
       el('div', { class: 'fbase' },
         el('p', { class: 'fcopy' }, el('b', {}, `© Atomic Education ${new Date().getFullYear()}`), el('br'), 'Written by the Camday teaching team · Camday is made by Atomic Education', ...companyLine()))));
     app.append(...[demoBar, header, sub, wrap, foot].filter(Boolean));
+    requestAnimationFrame(() => requestAnimationFrame(fitTop));   // after the translation, which runs on the first frame
     lastXp = null;
   }
   function bell() {

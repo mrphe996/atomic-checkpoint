@@ -70,6 +70,15 @@ with sync_playwright() as p:
         pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===3", timeout=8000); pg.wait_for_timeout(700); unlock(pg)
         run('stage 3', PRIM)
         ctx.close()
+    # tablets and laptops: the header has the longest menu for a guest who opened a lesson, and other languages are longer still
+    for lang in ('en', 'vi', 'ar'):
+        ctx = b.new_context(viewport={'width': 1366, 'height': 768}); pg = ctx.new_page(); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+        pg.evaluate(f"localStorage.setItem('camday.lang', '{lang}')"); pg.goto(BASE + '#u-1'); pg.reload(); pg.wait_for_selector('#signUpLink'); pg.wait_for_timeout(900)
+        for w in (1024, 1080, 1180, 1280, 1366, 1440, 1536):
+            pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(120)
+            r = pg.evaluate("[document.querySelector('#signUpLink').getBoundingClientRect().right, document.documentElement.scrollWidth, ['.mainnav', '.menu-btn'].filter(q => document.querySelector(q).offsetWidth).length]")
+            ok(r[0] <= w and r[1] <= w and r[2] == 1, f'T {w}px {lang}: Sign up is in full and the menu or its button shows ({r})')
+        ctx.close()
     ok(not errs, 'M9 No page errors' + (': ' + errs[0][:120] if errs else ''))
     b.close()
 print(f"{sum(1 for l in LOG if l.startswith('PASS'))}/{len(LOG)} passed")

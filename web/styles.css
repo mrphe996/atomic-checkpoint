@@ -2060,6 +2060,13 @@ a.pt-row:hover{background:#FFF7CC}
 @media (max-width:560px){.qbquicks{grid-template-columns:1fr}.qbquick{min-height:0;flex-direction:row;align-items:center;gap:12px}.qbquick b{font-size:24px}.qbquick small{display:none}}
 /* header: never break a menu word */
 .mainnav a,.mainnav button{white-space:nowrap}
+/* the line is full (fitTop in app.js): the level goes first, then the menu moves behind the button, as on a phone */
+body.top-1 .topright .lvx,body.top-1 .topright .pill.streak{display:none}
+@media (min-width:981px){
+  body.top-2 .menu-btn{display:block}
+  body.top-2 .mainnav{display:none;position:fixed;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 16px;border-bottom:3px solid var(--blue);z-index:45;margin:0}
+  body.top-2.menu-open .mainnav{display:flex}
+}
 @media (max-width:1280px){.mainnav a,.mainnav button{padding:8px 5px!important;font-size:14px}.topright{gap:6px}.topright .pill.streak{display:none}}
 /* Camday logo */
 .brand img{height:38px;width:auto}
