@@ -9,6 +9,6 @@ test('every Progress Check page leads to its own course', () => {
   for (const d of fs.readdirSync(T + '/web/progress-check')) { const m = d.match(/^stage-(\d)-([a-z]+)-/); if (!m) continue; n[m[2]]++;
     const route = fs.readFileSync(`${T}/web/progress-check/${d}/index.html`, 'utf8').match(/camday-route" content="([^"]+)"/)[1];
     assert.equal(route, 'pc-' + (+m[1] + { science: 0, mathematics: 10, maths: 10, english: 20 }[m[2]]), d); }
-  assert.equal(n.science + n.mathematics + n.maths + n.english, JSON.parse(fs.readFileSync(R + 'web/content/pc-papers.json')).length); assert(n.english === 45);
+  assert.equal(n.science + n.mathematics + n.maths + n.english, JSON.parse(fs.readFileSync(R + 'web/content/pc-papers.json')).length); assert(n.english === 90);
   fs.rmSync(T, { recursive: true });
 });

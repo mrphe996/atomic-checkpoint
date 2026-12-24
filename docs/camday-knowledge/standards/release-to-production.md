@@ -17,6 +17,8 @@ First used on 24 Dec 2026 (English only). Production = branch `main` (Vercel bui
 ## The servers (keys never pass through a person or a chat)
 - `tools/xfer/in.ts` (production) and `tools/xfer/out.ts` (staging) are one-off functions. `do=key` on production makes a key pair; its public half goes into `out.ts`; staging then answers in a form only production can read.
 - `do=papers&from=0,9,…` copies Progress Check rows hidden (`live: false`); compare the checksum with staging.
+- Compare what the page gets, not only the papers: `select * from pc_list(n)` in both projects, every column (on 24 Dec the column `level` was missing on production: REL-LEVEL-01).
+- Database changes: `apply_migration` asks the owner to confirm a statement that drops something; he has two minutes. Do it while he is there, before anything else.
 - `do=check` merges the units in memory and marks all papers with their own keys and the new marker; go on only with `short: []`. `do=write&sha=…` makes a backup and writes; `do=done` removes the key. Then both functions become 410 stubs.
 - Edit `UNIT` and `PAPER` in `out.ts` to what was approved.
 

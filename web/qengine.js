@@ -316,13 +316,10 @@
     if (parts.length < 2 || parts.length > 8) return el('p', { class: 'reason' }, t);
     return el('ol', { class: 'steps' }, ...parts.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
   }
-  // drawings that fill only a small part of their frame are shown closer in a row of pictures to choose from
-  const CLOSE = { bee: '31 22 56 56', bird: '31 44 56 56', frog: '31 46 56 56', cup: '25 22 64 64', cake: '21 18 72 72', cat: '25 28 74 74', dog: '25 28 74 74', flower: '17 14 78 78', door: '15 12 80 80' };
-  const closer = (e, pic) => { const z = CLOSE[String(e).slice(1)], g = z && pic.querySelector('svg'); if (g) g.setAttribute('viewBox', z); return pic; };
   // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
   function picStrip(P) {
     if (!P || !P.length) return null;
-    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, closer(p.e, Object.assign(artPic(p.e), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') })), el('figcaption', {}, p.t))));
+    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e, true), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
   }
   // a listening panel (practice, tests, listen-and-repeat): the headphones, what the recording is about, the pictures it talks about, a big play button,
   // a slow button and a sound wave that moves while it plays; after a first try the words can be shown as a conversation
@@ -543,7 +540,7 @@
 
   // read text aloud (British English voice, a little slower for young children)
   // a picture card: '@name' is a Camday drawing (art1.js), anything else an emoji
-  function artPic(e) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = Art.svg(e.slice(1), 120); return sp; }
+  function artPic(e, thing) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = (thing && Art.thing || Art.svg)(e.slice(1), 120); return sp; }
     // an emoji picture (one or a few emoji): the library drawings instead, as large as a drawn picture
     const CE = window.CamEmoji, m = CE && String(e).match(CE.RE), names = m && m.map(CE.name);
     if (names && names.every(n => n && Art.has(n)) && !String(e).replace(CE.RE, '').trim()) { sp.classList.add('drawn'); if (names.length > 1) sp.classList.add('n' + Math.min(names.length, 3)); sp.innerHTML = names.map(n => Art.svg(n, names.length > 1 ? 80 : 120)).join(''); return sp; }

@@ -2,6 +2,7 @@
 // Writes web/config.js from environment variables (public values only).
 import fs from 'node:fs';
 const e = (k, d = '') => process.env[k] || d;
+const payos = e('PAYOS', 'off') === 'on';
 const cfg = {
   // env: 'test' (staging, data may be reset) | 'production' (real families) | 'demo' (no server)
   env: e('ATOMIC_ENV', process.env.ATOMIC_MODE !== 'live' ? 'demo' : process.env.VERCEL_ENV === 'production' ? 'production' : 'test'),
@@ -18,8 +19,9 @@ const cfg = {
   videoBase: e('VIDEO_BASE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/storage/v1/object/public/lesson-videos/' : ''),
   // the private bucket's gate: signed links for the videos the account may watch (supabase/functions/media); empty = plain links (local preview)
   videoGate: e('VIDEO_GATE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/functions/v1/media' : ''),
-  // Vietnamese families pay by bank transfer (VietQR); an admin opens the course after the money arrives. Shown only when the bank and account are set.
-  vietqr: { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME'), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')), off12: Number(e('PLAN_YEAR_OFF', '30')) },   // PLAN_YEAR_OFF: percent off two 6-month plans for the 1-year plan;   // VAT_PCT: tax added on top of the price (percent)
+  // Vietnamese families pay by bank transfer. PAYOS=on: on payOS's page, into the company's account (supabase/functions/payos); the old VietQR account is locked, not even published.
+  // PAYOS off: our own VietQR card with that account, shown only when the bank and account are set.
+  payos, vietqr: { ...(payos ? {} : { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME') }), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')), off12: Number(e('PLAN_YEAR_OFF', '30')) },   // PLAN_YEAR_OFF: percent off two 6-month plans for the 1-year plan;   // VAT_PCT: tax added on top of the price (percent)
   // the company line in the footer (each part shown only when set): COMPANY_NAME, COMPANY_TAX_ID, COMPANY_ADDRESS
   // from the business registration certificate (public company details); env vars override
   company: { name: e('COMPANY_NAME', 'CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC (Atomic Education Training and Technology Company Limited)'), taxId: e('COMPANY_TAX_ID', '0110603466'), phone: e('COMPANY_PHONE', '0333 373 106'), email: e('COMPANY_EMAIL', 'support@camday.academy'),

@@ -733,7 +733,13 @@ Technical:
 ## 13. ESL Progress Check (Claude, 23 Dec 2026)
 - 45 papers `esl1-a-p1` … `esl9-e-p1` in staging `pc_papers` (326 rows in all; every body equals the local file). Recordings: `web/media/papers/esl*/`. What and how: `progress/esl.md`, `standards/esl.md`, `pc-fast/english-BRIEF.md`.
 - Shared code: `shared/grade-core.js` and `shared/paper-core.js` (English papers: slips word by word, articles, common grammar mistakes, capitals; field `say:`). Maths and Science papers mark as before (240 papers compared). Staging `api` v138 and `paper` v13 are pinned to 5f87b7ea (marker of 5f0316e2): same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin 71fd6676 (`api`) and 2f9f7abc (`paper`).
-- Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production has two until its next release.
+- Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production repaired on 24 Dec (34ce9d62).
+
+## 14. English on production (Claude, 24 Dec 2026, 01:40)
+- `main` = 013a9b25: the shared code of staging e27e3ba0, ESL content of Stages 1-9 (Stages 1-2 followed at 02:00, asked for by the owner: Grammar cards, 111 repaired questions, 221 clips; their Unit Tests are unchanged) and the first 45 English papers. **Maths, Science and the End of Unit Tests are not on production.**
+- The commit HOLD-MS on `main` keeps what Maths and Science learners have there now (old end-of-year exams, three practice sets, one question a page in Unit Tests). Do not merge staging into `main`, do not copy `web/app.js` alone: read `standards/release-to-production.md` first.
+- Production functions: `api` v16 and `paper` v3 import 5f87b7ea, as on staging. Its key pack holds the new keys of Stages 23-29 only: a change of a Maths or Science Unit Test on staging does not reach production.
+- 01:50: migration `pc_level_and_takers` ran on production after the owner's yes: `pc_papers.level` and the list with level and number of learners are as on staging; Papers 4 and 5 of every English stage say "Hard".
 
 ## Unit Test A/B balance in 21 units (branch `ab-balance-24dec`, 24 Dec 2026): waits for the keys on staging, do not merge before
 - 29 swaps of questions worth the same marks between A and B; no new question, no changed answer, 30 marks and the same number of questions in every paper. Goals that differ by 6 marks or more between A and B: 30 before, 0 after.
@@ -744,3 +750,14 @@ Technical:
 - If staging has moved on and a lesson file clashes at the merge: take the staging file and run `python3 tools/ab_swap.py` again (it only moves the listed questions).
 - This branch replaces `ab-balance`: it is made on staging e27e3ba0 (Unit Test questions that share a text or recording are parts of one question; the swaps split no such group).
 - Release: page and keys of these 21 units go to production together, with the Maths and Science release.
+
+## 15. Ten English papers a stage (Claude, 24 Dec 2026, 04:45)
+- Staging: `pc_papers` holds 90 English papers (Papers 6-10 new, 5 normal and 5 hard a stage); checksum of all `esl%` rows `bd0c2f91ce81ad033e3ead0848e13e8a`. In 16 older papers one writing task says now "Join your ideas with words such as …", because these words are marked.
+- `shared/grade-core.js` changed (a5c4a2eb): MARKER-OR-02 and MARKER-CLEAN-03. Staging `api` v140 and `paper` v16 import a5c4a2eb; health: 762 papers, 0 short. **Production still runs 5f87b7ea** and has Papers 1-5 only.
+- `web/qengine.js`: rows of pictures use `Art.thing` (small animals fill their picture); the list CLOSE is gone. Drawings `museum` (an old vase) and `jumper` (long sleeves) changed, `goat` measured.
+- `tools/xfer/load.ts`: loader for a temporary function; the loader functions are 410 stubs again.
+
+## 16. Payment through payOS (Claude, 24 Dec 2026, 10:10)
+- Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. Staging only: Vercel env `PAYOS=on` (preview), function `payos` v1 pinned to 6ef3e1a6, migration `payos_orders` (a grant on `bank_txns`). Production still shows the old VietQR card.
+- What and how: README "Prices", `supabase/functions/payos/payos.js`. Shared code: `buyer`, `siteOf` (dodo.js) and `prices`, `confirm` (sepay.js) are used by payos too: change them with all three tests (`tests/test_payos.mjs`, `test_dodo.mjs`, `test_sepay.mjs`). Browser: `tests/e2e_payos.py`.
+- Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.

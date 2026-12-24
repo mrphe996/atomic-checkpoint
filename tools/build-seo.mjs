@@ -26,7 +26,7 @@ const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
 PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 1 to 9 – Camday',
   'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2) at Normal and Hard level, timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
 for (const p of PCP) {
-  const hard = p.level === 'hard' ? 'Hard' : 'Normal', eng = /^English/.test(p.subject), no = eng ? 'ABCDE'.indexOf(p.set) + 1 : p.number;   // English: five papers a stage, each with every skill (sets A to E are Papers 1 to 5)
+  const hard = p.level === 'hard' ? 'Hard' : 'Normal', eng = /^English/.test(p.subject), no = eng ? p.set.charCodeAt(0) - 64 : p.number;   // English: every paper has all skills, so a set is one paper (Set A is Paper 1, Set J Paper 10)
   PAGES.push([`progress-check/stage-${p.stage}-${eng ? 'english' : `${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}`}-paper-${no}`, `pc-${p.stage + (eng ? 20 : /^Math/.test(p.subject) ? 10 : 0)}`,
     `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${no}${eng ? '' : `, Set ${p.set}`} (${hard}) – Camday`,
     `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${no}${eng ? ' with listening, reading, Use of English and writing' : `, Set ${p.set}`}, ${hard} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
