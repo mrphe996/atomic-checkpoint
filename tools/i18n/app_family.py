@@ -33,6 +33,8 @@ ROWS = [
      "دفعة واحدة دون تجديد تلقائي. إذا أغلقت نافذة الدفع تبقى على الخطة المجانية (دروس الوحدة {} والأسئلة الأساسية).",
      "एक ही भुगतान, अपने-आप नवीनीकरण नहीं। भुगतान विंडो बंद करने पर आप मुफ़्त प्लान पर बने रहते हैं (यूनिट {} के पाठ और Core सवाल)।",
      "一次付款，不会自动续费。关闭付款窗口后，您仍使用免费套餐（第{}单元课程和核心题）。"),
+    ("The price has changed. Reload the page to see it – nothing was charged.", "Giá đã thay đổi. Hãy tải lại trang để xem giá mới; bạn chưa bị trừ tiền.", "تغيّر السعر. أعد تحميل الصفحة لرؤيته، ولم يُخصم أي مبلغ.", "कीमत बदल गई है। देखने के लिए पेज फिर से लोड करें; कोई पैसा नहीं कटा।", "价格已变动。请重新加载页面查看，尚未扣款。"),
+    ("Your Stage", "Stage của con", "مرحلتك", "आपका स्टेज", "您的年级"),
     ("Create my account and pay", "Tạo tài khoản và thanh toán", "أنشئ حسابي وادفع", "मेरा खाता बनाएँ और भुगतान करें", "创建账号并付款"),
     ("INCLUDED", "GÓI GỒM", "تشمل الخطة", "प्लान में शामिल", "套餐包含"),
     ("**Tutor Camday**: ask the AI tutor about any lesson – it gives hints first, never just the answer – not in this plan (1-year plan only)",

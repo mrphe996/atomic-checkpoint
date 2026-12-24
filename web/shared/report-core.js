@@ -45,7 +45,7 @@
       tests: 'Unit Tests this week', none: 'No Unit Test this week.', passed: 'passed', notyet: 'not passed yet', weak: 'Needs more work', allGood: 'No weak units at the moment – well done.',
       next: 'Next week', cont: (u) => `Carry on with ${u}.`, redo: u => `Practise ${u} again, then retake its Unit Test.`, idle: n => `${n} did not study this week. 20 minutes a day keeps the streak going.`,
       est: c => isCheckpoint(c) ? 'Checkpoint estimate (if sat today)' : 'End-of-stage estimate (if sat today)', estLine: e => `about ${e.scale} / 6.0 (range ${e.low}–${e.high}), from ${e.tested} of ${e.total} Unit Tests`, estRange: e => `range ${e.low}–${e.high}, from ${e.tested} of ${e.total} Unit Tests`,
-      weeks: (w, k) => `${w} weeks to the ${k} sitting`, open: 'Open Camday', unsub: 'Stop these weekly e-mails', why: n => `You get this because ${n} added your e-mail address on Camday.`,
+      weeks: (w, k) => `${w} weeks to the ${k} sitting`, open: 'See the latest report (no login)', unsub: 'Stop these weekly e-mails', why: n => `You get this because study reports are switched on for ${n} on Camday.`,
       plSub: n => `${n}'s placement quiz result – Camday`, plTitle: n => `${n}'s placement quiz`, plLvl: (s, p) => `Stage ${s} quiz: ${p}%`, plReady: s => `Ready to start Stage ${s}.`, plBack: s => `We suggest studying Stage ${s} first.`,
       plGaps: 'Units that are not secure yet (below 60%)', plNoGaps: 'Every unit is secure.', plPlan: 'With a Camday plan, your child gets a gap-repair practice set for each of these units, then the full course.', plCta: 'See the plans', est0: 'Estimate',
       hw: 'Homework from school', hwDue: d => `due ${d}`, hwDone: 'done', hwStarted: 'started, not passed yet', hwTodo: 'not started' },
@@ -53,7 +53,7 @@
       tests: 'Unit Test trong tuần', none: 'Tuần này con chưa làm Unit Test nào.', passed: 'đạt', notyet: 'chưa đạt', weak: 'Cần ôn thêm', allGood: 'Hiện chưa có unit nào yếu – rất tốt.',
       next: 'Tuần tới', cont: u => `Học tiếp ${u}.`, redo: u => `Ôn lại ${u}, rồi làm lại Unit Test.`, idle: n => `Tuần này ${n} chưa học. Mỗi ngày 20 phút là đủ giữ nhịp học.`,
       est: c => isCheckpoint(c) ? 'Dự đoán điểm Checkpoint (nếu thi hôm nay)' : 'Dự đoán bài kiểm tra cuối Stage (nếu thi hôm nay)', estLine: e => `khoảng ${e.scale} / 6.0 (từ ${e.low} đến ${e.high}), dựa trên ${e.tested}/${e.total} Unit Test`, estRange: e => `từ ${e.low} đến ${e.high}, dựa trên ${e.tested}/${e.total} Unit Test`,
-      weeks: (w, k) => `còn ${w} tuần đến kỳ thi ${k}`, open: 'Mở Camday', unsub: 'Ngừng nhận email hằng tuần', why: n => `Quý phụ huynh nhận email này vì ${n} đã thêm địa chỉ email của Quý phụ huynh trên Camday.`,
+      weeks: (w, k) => `còn ${w} tuần đến kỳ thi ${k}`, open: 'Xem báo cáo mới nhất (không cần đăng nhập)', unsub: 'Ngừng nhận email hằng tuần', why: n => `Quý phụ huynh nhận email này vì báo cáo học tập của ${n} trên Camday đang bật.`,
       plSub: n => `Kết quả kiểm tra đầu vào của ${n} – Camday`, plTitle: n => `Kết quả kiểm tra đầu vào của ${n}`, plLvl: (s, p) => `Bài kiểm tra Stage ${s}: ${p}%`, plReady: s => `Con đã sẵn sàng học Stage ${s}.`, plBack: s => `Camday khuyên con nên học Stage ${s} trước.`,
       plGaps: 'Các unit con chưa vững (dưới 60%)', plNoGaps: 'Con đã vững tất cả các unit.', plPlan: 'Khi đăng ký gói Camday, con có bộ bài tập vá lỗ hổng cho từng unit trên, sau đó học toàn bộ khoá học.', plCta: 'Xem các gói học', est0: 'Dự đoán',
       hw: 'Bài về nhà của trường', hwDue: d => `hạn ${d}`, hwDone: 'đã xong', hwStarted: 'đang làm, chưa đạt', hwTodo: 'chưa bắt đầu' }
@@ -74,6 +74,7 @@
   const stat = (big, small) => `<td width="33%" align="center" style="padding:12px 6px;background:#F4F8FD;border-radius:12px"><div style="font-size:26px;font-weight:bold">${big}</div><div style="font-size:12px;color:#6B7280">${esc(small)}</div></td>`;
 
   // d: { lang, name, first, mins, homework?:[{unit,n,t,due,passed,started}], mins_prev, lessons, questions, tests:[{unit,n,t,pct,passed}], current:{unit,n,t}, courses:[{code, units:[{unit,n,t,best}]}], exam, unsub, site }
+  // d.live: the same report on the page #report-… of the site (no letter around it)
   function weeklyEmail(d, now = new Date()) {
     const L = T[d.lang === 'vi' ? 'vi' : 'en'], lang = d.lang === 'vi' ? 'vi' : 'en', site = d.site || 'https://camday.academy';
     const weak = []; (d.courses || []).forEach(c => c.units.forEach(u => { if (u.best != null && u.best < 70) weak.push(u); }));
@@ -92,7 +93,7 @@
       L.tests + ':', ...(d.tests.length ? d.tests.map(t => '- ' + tline(t)) : [L.none]), '',
       L.weak + ':', ...(weak.length ? weak.map(u => `- ${unitName(u, lang)} (${u.best}%)`) : [L.allGood]), '',
       ...ests.flatMap(({ c, e }) => [`${L.est(c.code)} – ${courseName(c.code, lang)}: ${L.estLine(e)}; ${L.weeks(wl, sessionLabel(exam, lang))}`]), '',
-      L.next + ':', ...next.map(x => '- ' + x), '', `${L.open}: ${site}`, '', L.why(d.name), `${L.unsub}: ${site}/#unsub-${d.unsub}`].join('\n');
+      L.next + ':', ...next.map(x => '- ' + x), '', `${L.open}: ${site}/#report-${d.unsub}`, '', L.why(d.name), `${L.unsub}: ${site}/#unsub-${d.unsub}`].join('\n');
     const html = pageHtml(L.wk(d.name), [
       p(esc(L.hi(d.name))), d.first ? p(esc(L.first), 'color:#6B7280;font-size:13px') : '',
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="6"><tr>${stat(d.mins, L.mins)}${stat(d.lessons, L.lessons)}${stat(d.questions, L.qs)}</tr></table>`,
@@ -101,8 +102,8 @@
       h2(L.tests), d.tests.length ? d.tests.map(t => bar(`${unitName(t, lang)} – ${t.passed ? L.passed : L.notyet}`, Math.round(t.pct), !t.passed)).join('') : p(esc(L.none)),
       h2(L.weak), weak.length ? weak.map(u => bar(unitName(u, lang), u.best, true)).join('') : p(esc(L.allGood)),
       ...ests.map(({ c, e }) => h2(`${L.est(c.code)} – ${courseName(c.code, lang)}`) + p(`<b style="font-size:20px">${e.scale} / 6.0</b> &nbsp;${esc(L.estRange(e))}`) + p(esc(L.weeks(wl, sessionLabel(exam, lang))), 'color:#6B7280;font-size:13px')),
-      h2(L.next), `<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, btn(site, L.open)
-    ], `${esc(L.why(d.name))}<br><a href="${esc(site)}/#unsub-${esc(d.unsub)}" style="color:#6B7280">${esc(L.unsub)}</a>`);
+      h2(L.next), `<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, d.live ? '' : btn(`${site}/#report-${d.unsub}`, L.open)
+    ], `${d.live ? '' : esc(L.why(d.name)) + '<br>'}<a href="${esc(site)}/#unsub-${esc(d.unsub)}" style="color:#6B7280">${esc(L.unsub)}</a>`);
     return { text, html };
   }
   // d: { lang, name, chose_stage, quiz_stage, results: { code: { pct, units:[{n,t,pct}] } }, site }

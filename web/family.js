@@ -161,7 +161,9 @@
     }
     function choicesCard() {
       const l = learner(), org = !!l.org_id, wait = needsParent(l), log = Core.S.choices || [], self = l.consent_status === 'not_required' && !org && !wait;
-      const rows = PURPOSES.map(([k, vi, vd, en, ed]) => { const c = el('input', { type: 'checkbox', id: 'ch-' + k, disabled: org || wait || null }); c.checked = Core.may(k); c.onchange = () => onOff(l, k, t2(vi, en), c); return el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, ...bi(vi, en)), el('small', { class: 'why2' }, ...bi(vd, ed)))); });
+      const rows = PURPOSES.map(([k, vi, vd, en, ed]) => { const c = el('input', { type: 'checkbox', id: 'ch-' + k, disabled: org || wait || null }); c.checked = Core.may(k); c.onchange = () => onOff(l, k, t2(vi, en), c); const row = el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, ...bi(vi, en)), el('small', { class: 'why2' }, ...bi(vd, ed))));
+        return k !== 'weekly_report' || !c.checked ? row : el('div', {}, row, el('p', { class: 'reportlink' }, el('a', { id: 'reportLink', href: '#report-' + (l.report_token || l.id), target: '_blank' }, ...bi('Mở báo cáo bây giờ', 'Open the report now')),
+          el('small', { class: 'why2' }, ...bi('Cha mẹ mở trên máy của mình, không cần đăng nhập, nên con vẫn học bình thường. Ai có đường dẫn này đều xem được báo cáo: chỉ gửi cho người nhà.', 'Parents open it on their own device without logging in, so the child’s lesson goes on. Anyone with this link can see the report: share it only within the family.')))); });
       const who = r => (WHO[r.actor] || WHO.account)[VI ? 0 : 1];
       return nt('section', { class: 'card agree', id: 'choicesCard' }, el('h2', {}, ...bi(self ? 'Quyền dữ liệu của em' : 'Quyền dữ liệu của con', self ? 'Your data choices' : 'Your child’s data choices')),
         el('p', { class: 'muted' }, ...(org ? bi('Tài khoản này do nhà trường cấp. Nhà trường quyết định các mục dưới đây theo sự đồng ý của cha mẹ.', 'This account belongs to a school. The school decides the points below with the parents’ agreement.')
@@ -171,6 +173,12 @@
         el('details', { id: 'choiceLog' }, el('summary', {}, ...bi('Ai đã chọn gì, lúc nào', 'Who chose what, and when')), log.length ? el('ul', { class: 'choicelog' }, ...log.slice(0, 60).map(r => el('li', {}, `${dateTime(r.at)} · ${who(r)} · ${(KIND[r.kind] || [r.kind, r.kind])[VI ? 0 : 1]}: ${r.given ? t2('đồng ý', 'yes') : t2('không', 'no')} `, el('small', { class: 'muted' }, `(${r.version})`)))) : el('p', { class: 'muted' }, ...bi('Chưa có lựa chọn nào.', 'Nothing yet.'))),
         l.consent_status === 'approved' && age(l.birth_year) === 16 ? el('p', {}, el('a', { href: '#sixteen' }, ...bi('Con đã đủ 16 tuổi: chuyển quyền quyết định cho con', 'Already 16: let the learner decide'))) : null,
         org ? null : el('p', { class: 'muted' }, ...bi('Muốn rút đồng ý với dữ liệu học thì Camday không dạy tiếp được: tài khoản sẽ được xoá.', 'If you take back permission for learning data, Camday cannot teach: the account is deleted.'), ' ', el('button', { class: 'btn small ghost', type: 'button', id: 'withdrawAll', onclick: () => deleteFlow() }, ...bi('Rút đồng ý và xoá tài khoản', 'Withdraw and delete the account'))));
+    }
+    // the report by its link (public.report_view): no login, so a child who is learning or sitting a test is not signed out
+    async function reportPage(token) {
+      const m = $main(); let d = null; try { d = await Backend.reportView(token); } catch (e) { }
+      m.append(d ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(window.ReportCore.weeklyEmail({ ...d, live: true }).html, 'text/html').body.innerHTML })
+        : nt('section', { class: 'card narrow' }, el('h1', {}, ...bi('Đường dẫn này không còn dùng được', 'This link no longer works')), el('p', {}, ...bi('Báo cáo đã tắt hoặc đường dẫn đã đổi. Cha mẹ lấy đường dẫn mới ở Cài đặt → Quyền dữ liệu của con.', 'The reports are off or the link has changed. A parent finds the new link in Settings → Your child’s data choices.'))));
     }
     const micOff = () => toast(Core.S.guest ? t2('Micro mở khi có tài khoản và cha mẹ cho phép.', 'The microphone opens with an account and a parent’s permission.') : t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));
 
@@ -225,6 +233,6 @@
     function receipt(r, kind) { const [a, b] = DUE[kind] || [1, 0];
       modal(t2('Đã nhận yêu cầu', 'Request received'), nt('div', { id: 'requestReceipt' }, el('p', {}, ...bi(`Mã yêu cầu: ${String(r && r.id || '').slice(0, 8)}`, `Request number: ${String(r && r.id || '').slice(0, 8)}`)), el('p', {}, ...bi(`Camday trả lời qua email của tài khoản, chậm nhất ngày ${workday(a)}${b > a ? `, và có kết quả chậm nhất ngày ${workday(b)}` : ''} (chưa tính ngày lễ).`, `Camday answers to the email of the account by ${workday(a)}${b > a ? ` and gives the result by ${workday(b)}` : ''} (public holidays not counted).`))), [{ t: t2('Đóng', 'Close'), cls: 'primary' }]); }
 
-    return { legalPage, agreeForm, codeBox, say, bi, t2, nt, gate, gateFor, banner, confirmPage, sixteenPage, choicesCard, ordersCard, contractPage, orderBox, receipt, micOff, unused, needsParent: () => needsParent(learner()), age };
+    return { reportPage, legalPage, agreeForm, codeBox, say, bi, t2, nt, gate, gateFor, banner, confirmPage, sixteenPage, choicesCard, ordersCard, contractPage, orderBox, receipt, micOff, unused, needsParent: () => needsParent(learner()), age };
   };
 })();

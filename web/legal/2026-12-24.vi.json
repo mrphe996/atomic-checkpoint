@@ -287,7 +287,7 @@
       "**Trợ lý AI đọc chữ con viết:** câu hỏi con gửi Tutor, lời luyện nói đã thành chữ và một số câu trả lời viết cần chấm được gửi tới AI Claude của Anthropic (Hoa Kỳ).",
       "**Trợ lý AI xem ảnh bài làm:** ảnh chụp lời giải viết tay được gửi tới Anthropic để chỉ chỗ sai đầu tiên. Camday không lưu ảnh. Chỉ chụp phần lời giải, không chụp mặt hay tên.",
       "**Micro:** khi luyện nói, trình duyệt của bạn đổi giọng nói thành chữ; nhà cung cấp trình duyệt (Google, Apple hoặc Microsoft) có thể nhận âm thanh đó. Camday không ghi và không lưu giọng nói. Không bật micro thì con gõ chữ.",
-      "**Báo cáo cho cha mẹ:** email mỗi tuần, khi con xong một unit và khi con nghỉ học vài ngày.",
+      "**Báo cáo cho cha mẹ:** email mỗi tuần, khi con xong một unit và khi con nghỉ học vài ngày, cùng một đường dẫn riêng để cha mẹ xem báo cáo mà không cần đăng nhập. Ai có đường dẫn đều xem được, nên chỉ gửi trong gia đình. Tắt mục này thì đường dẫn hết tác dụng.",
       "**Cho bạn học khác thấy biệt danh:** trên bảng xếp hạng và trong nhóm bạn cùng học. Cần cả cha mẹ cho phép và con tự bật. Không ai thấy họ tên, trường hay bài làm."
      ],
      "Trước khi gửi chữ tới Anthropic, Camday bỏ tên của học sinh, địa chỉ email và số điện thoại mà máy nhận ra. Anthropic cam kết không dùng nội dung này để huấn luyện AI và xoá trong 30 ngày, trừ nội dung bị hệ thống an toàn của họ đánh dấu vi phạm hoặc phải giữ theo luật."

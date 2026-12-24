@@ -1,5 +1,5 @@
 // payOS (Casso): bank transfer by VietQR into the company's account. One edge function, verify_jwt off, three routes:
-//   POST …/payos/checkout  signed-in account: { learner, stages: [course keys], term, agree: version of the terms on screen } → { url, order }: payOS's payment page and the order number
+//   POST …/payos/checkout  signed-in account: { learner, stages: [course keys], term, agree: version of the terms on screen, total: the price on screen } → { url, order }: payOS's payment page and the order number
 //   POST …/payos/webhook   payOS, signed with the checksum key: the order is paid, public.bank_auto_confirm opens the courses, once per order
 //   POST …/payos/check     { order } from the family's browser on the way back → { status }: asks payOS too, so a late or lost webhook does not matter
 // payOS keeps no note of the learner or the courses, so each order is written to public.bank_txns before it can be paid: 'payos:<order>', status
@@ -45,6 +45,7 @@ export async function checkout(auth, origin, body, env, f = fetch, now = Date.no
   if (fail) return fail;
   const version = String(body.agree || '').slice(0, 40); if (!version) return [400, { error: 'agree_first' }];   // no order without a yes to its price and terms
   const { base, vat } = priceOf(env, stages.length, term), amount = base + vat, order = now;   // the time in ms: one number per order, also when two sites share a channel
+  if (Number(body.total) !== amount && !env('SUPABASE_URL').startsWith('https://condufamthngjudcdtgs.')) return [409, { error: 'price_changed' }];   // never charge another sum than the one agreed to (staging takes a small test price)
   const w = await ledger(env, f, '', { txn: `payos:${order}`, learner_id: learner, stages, amount, status: 'ordered', note: term,
     detail: { buyer: { name: (user.user_metadata || {}).display_name || '', email: user.email || '' }, base, vat, version, agreed_at: new Date(now).toISOString() } });
   if (!w.ok) return [500, { error: 'db' }];

@@ -15,6 +15,7 @@ export async function handle(req, f = fetch) {
     if (!out.learners.length) out.learners = await db(`learners?user_id=eq.${user.id}`, {}, f); // a student's own profile
     const ids = out.learners.map(l => l.id);
     for (const t of BY_LEARNER) out[t] = ids.length ? await db(`${t}?learner_id=in.(${ids.join(',')})`, {}, f) : [];
+    out.email_outbox = out.email_outbox.concat(await db(`email_outbox?learner_id=is.null&to_email=eq.${encodeURIComponent(user.email)}`, {}, f));   // codes and the welcome letter
     return [200, out, { 'Content-Disposition': 'attachment; filename="atomic-data-export.json"' }];
   }
   if (req.method !== 'POST') return [405, { error: 'method' }];

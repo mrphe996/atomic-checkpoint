@@ -287,7 +287,7 @@
       "**The AI assistant reads what the child writes:** questions to the Tutor, speaking practice after it was turned into text, and some written answers to be marked go to the AI Claude of Anthropic (USA).",
       "**The AI assistant looks at a photo of working:** a photo of handwritten working goes to Anthropic to point out the first mistake. Camday does not keep it. Photograph the working only, no face and no name.",
       "**Microphone:** in speaking practice your browser turns the voice into text; the maker of the browser (Google, Apple or Microsoft) may receive that sound. Camday does not record or keep voices. Without a microphone the child types.",
-      "**Reports to the parent:** an email every week, when the child finishes a unit, and when the child has not studied for some days.",
+      "**Reports to the parent:** an email every week, when the child finishes a unit, and when the child has not studied for some days, and a private link that opens the report without logging in. Anyone with the link can see it, so share it only within the family. The link stops working when this is switched off.",
       "**Other learners see the nickname:** on leaderboards and among study friends. This needs the parent’s permission and the child’s own switch. Nobody sees the full name, the school or the work."
      ],
      "Before text goes to Anthropic, Camday takes out the learner’s name, email addresses and phone numbers it recognises. Anthropic states that it does not train AI on this content and deletes it within 30 days, except content its safety system flags as a violation or that the law requires it to keep."

@@ -85,11 +85,32 @@ update public.email_codes set last_at = now() - interval '1 minute', sent = 1; s
 update public.email_codes set expires_at = now() - interval '1 second';
 select 'ten minutes', not public.code_check('a@x.vn', 'h5');
 
+-- the report by its link: no login, only while the reports are on, and a new link after they were off
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f1', 'f1@x.vn'); insert into public.profiles (id) values ('00000000-0000-0000-0000-0000000000f1');
+insert into public.learners (id, user_id, nickname, consent_status) values ('10000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f1', 'Fi', 'approved');
+select report_token as tok0 from public.learners where nickname = 'Fi' \gset
+set role anon;
+select 'reports off: the link shows nothing', public.report_view(:'tok0') is null;
+reset role;
+insert into public.consents (parent_id, learner_id, kind, version, given, actor, who) values ('00000000-0000-0000-0000-0000000000f1', '10000000-0000-0000-0000-0000000000f1', 'weekly_report', 'v', true, 'parent', 'Mẹ <f1@x.vn>');
+select report_token as tok1 from public.learners where nickname = 'Fi' \gset
+set role anon;
+select 'switched on: a fresh link', public.report_view(:'tok0') is null and public.report_view(:'tok1') ->> 'name' = 'Fi';
+select 'a guess shows nothing', public.report_view('00000000-0000-0000-0000-000000000000') is null;
+reset role;
+select public.report_unsubscribe(:'tok1') as x \gset
+set role anon;
+select 'and dead once they are off', public.report_view(:'tok1') is null;
+reset role;
+delete from auth.users where id = '00000000-0000-0000-0000-0000000000f1'; delete from public.closed_accounts where id = '00000000-0000-0000-0000-0000000000f1';
+
 -- orders and closing
 insert into public.bank_txns (txn, learner_id, stages, amount, status, note, detail) values ('payos:1', :kid, '{7}', 1100, 'ordered', '6m', '{"buyer":{"name":"Mẹ An"},"base":1000,"vat":100}'), ('payos:2', :kid, '{17}', 1100, 'ordered', '6m', '{"buyer":{"name":"Mẹ An"}}');
 update public.enrolments set expires_at = '2027-06-24' where learner_id = :kid;
 insert into public.bank_txns (txn, amount, status) values ('sepay:payos:1', 1100, 'received');
+update public.learners set stage = 5 where id = :kid;
 update public.bank_txns set status = 'granted', learner_id = :kid, stages = '{7}' where txn = 'sepay:payos:1';
+select 'the learner''s Stage follows the course that was paid for', stage = 7 from public.learners where id = :kid;
 set role authenticated;
 select 'the family sees both orders, one paid with its last day', count(*) = 2 and count(paid_at) = 1 and max(ends) = '2027-06-24' from public.my_orders(:kid);
 select 'and nobody else''s', count(*) = 0 from public.my_orders(:teenkid);

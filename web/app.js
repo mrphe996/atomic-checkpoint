@@ -870,7 +870,7 @@
     const out = el('p', { 'aria-live': 'polite' });
     $main().append(narrow(el('h1', {}, 'Weekly report e-mails'), el('p', {}, 'Stop the weekly progress e-mails for this learner? / Ngừng nhận email báo cáo hằng tuần?'),
       el('button', { class: 'btn primary', type: 'button', id: 'unsubBtn', onclick: async ev => { ev.target.disabled = true;
-        try { const ok = await Backend.reportUnsubscribe(token); out.textContent = ok ? 'Done – no more weekly reports. The learner can switch them on again in Settings. / Đã ngừng gửi.' : 'This link is not valid any more.'; }
+        try { const ok = await Backend.reportUnsubscribe(token); out.textContent = ok ? 'Done – no more weekly reports. You can switch them on again in Settings. / Đã ngừng gửi. Bật lại được trong Cài đặt.' : 'This link is not valid any more.'; }
         catch (x) { ev.target.disabled = false; out.textContent = 'Something went wrong. Please try again.'; } } }, 'Stop the weekly e-mails'), out));
   }
   const statTile = (ic, big, small) => el('div', { class: 'tile', style: 'cursor:default' }, el('span', { class: 'ti' }, ic), el('b', {}, big), el('small', {}, small));
@@ -2155,7 +2155,7 @@
   const CARD = (window.ATOMIC_CONFIG || {}).cardPay === 'dodo';   // international card through Dodo Payments (hosted checkout, every plan)
   const NOPAY = !CARD && (window.ATOMIC_CONFIG || {}).env === 'production';
   const buyErr = x => ({ payments_closed: 'Payments are not open yet.', checkout_closed: 'The payment window was closed – nothing was charged.', payment_pending: 'Payment received – your course opens in a minute. Reload the page if it does not.',
-    stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.' }[x && x.code] || errText(x));
+    stage_locked: 'You must finish 70% of the practice and Unit Tests of your current stage before you can open a new stage.', already_enrolled: 'You already have this course.', payments_unavailable: 'The payment page could not load. Check your connection and try again.', price_changed: 'The price has changed. Reload the page to see it – nothing was charged.' }[x && x.code] || errText(x));
   const crumbs = (...tail) => el('nav', { class: 'crumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '#home' }, 'Dashboard'), ' › ', el('a', { href: '#level' }, Core.levelName(Core.STAGE)), ...tail.flatMap(t => [' › ', t]));
   // ---- course catalogue: subjects × levels (the page shows Stages 1–9; IGCSE and A Level entries stay in the catalogue for later) ----
   let CATALOG = null;
@@ -2555,7 +2555,8 @@
   }
   // choose (or complete) a plan for the learner's stage: one subject, or every subject of the stage
   async function viewPlans() {
-    const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; } const lv = Core.learnerStage(); const e = errBox();
+    const m = $main(); if (Core.orgStudent()) { m.append(el('section', { class: 'card narrow', id: 'orgManaged' }, el('h1', {}, 'Your school manages your course'), el('p', {}, 'Your courses are given by your school. Ask your teacher if a course is missing.'), el('a', { class: 'btn primary', href: '#home' }, 'Back to my course'))); return; }
+    const first = !Core.myCourses().length, lv = (first && UI.wiz && UI.wiz.lv) || Core.learnerStage(); const e = errBox();   // nothing bought yet: a wrong Stage can still be changed here
     const avail = Core.subjectKeys(lv).filter(k => !Core.stageLocked(k)), todo = isGuest() ? avail : avail.filter(k => !Core.enrolled(k));   // a guest "has" Science 7 only as the free try-out
     pageHero('YOUR PLAN', `Cambridge Stage ${lv}`, Core.myCourses().length ? 'Add another subject of your stage.' : 'Choose what you want to study in your stage.');
     if (!todo.length) { m.append(el('section', { class: 'card done' }, el('h2', {}, `✓ You have every subject of Stage ${lv}`), el('a', { class: 'btn primary small', href: '#home' }, 'Go to my dashboard'))); return; }
@@ -2575,7 +2576,8 @@
     const pickCard = (cls, data, on, ic, title, price, note, off) => el('button', { type: 'button', class: `wizcard ${cls}` + (on ? ' on' : '') + (off ? ' off' : ''), ...data, 'aria-pressed': String(!!on), disabled: !!off },
       artIcon(ic, 44), el('span', { class: 'wctext' }, el('b', {}, title), note ? el('small', {}, note) : null), price ? el('span', { class: 'wcprice' }, price) : null);
     if (step === 1) {
-      sec.append(el('h2', {}, 'Choose your plan'), termPicker(Math.max(1, (W.keys || []).length), () => render()), nav(true, () => to(2)));
+      sec.append(el('h2', {}, 'Choose your plan'), first ? field('Your Stage', el('select', { id: 'wizStage', onchange: ev => { W.lv = Number(ev.target.value); W.keys = W.keys && W.keys.map(k => k - lv + W.lv); render(); } },
+        ...[1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => !Core.stageLocked(n)).map(n => el('option', { value: n, selected: n === lv }, `Cambridge Stage ${n}`)))) : '', termPicker(Math.max(1, (W.keys || []).length), () => render()), nav(true, () => to(2)));
     } else if (step === 2) {
       const opts = (todo.length >= 2 ? [[todo, 'trophy', `Whole Stage ${lv}`, todo.map(SUBJ_NAME).join(', ')]] : [])
         .concat(todo.map(k => [[k], k >= 20 ? 'speech' : k >= 10 ? 'calculator' : 'microscope', `${SUBJ_NAME(k)} · Stage ${lv}`, '']));
@@ -4933,6 +4935,7 @@
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   /* old Read links open the Reading round of Practice */ else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); await viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (PP && /^ppm?-[0-9a-f-]{36}$/.test(r)) { if (!me) go('signin'); else if (r.startsWith('ppm-')) await PP.markView(r.slice(4)); else await PP.view(r.slice(3)); }
       else if (/^unsub-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(6));
+      else if (/^report-[0-9a-f-]{36}$/.test(r)) await Family.reportPage(r.slice(7));
       else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));

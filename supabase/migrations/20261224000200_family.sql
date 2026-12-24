@@ -29,7 +29,7 @@ $$;
 create or replace function public.consents_apply() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if new.kind = 'weekly_report' then
-    update public.learners set report_weekly = new.given, parent_email = case when new.given then coalesce(parent_email,
+    update public.learners set report_weekly = new.given, report_token = case when new.given then gen_random_uuid() else report_token end, parent_email = case when new.given then coalesce(parent_email,
         (select substring(who from '<([^<>]+)>$') from public.consents where learner_id = new.learner_id and kind = 'parental_consent' and given order by id desc limit 1)) end
       where id = new.learner_id;
     if not new.given then delete from public.email_outbox where learner_id = new.learner_id and status = 'queued' and kind in ('weekly_report', 'study_nudge', 'unit_complete'); end if;
@@ -112,6 +112,17 @@ begin
   return true;
 end $$;
 
+-- the parent's own look at the report, by the link in the letters and in Settings: no login, so the child's lesson or test goes on undisturbed. Read only; dead while the reports are off
+create or replace function public.report_view(p_token uuid) returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_l uuid;
+begin
+  select id into v_l from public.learners where report_token = p_token and consent_status <> 'pending';
+  if v_l is null or not public.may(v_l, 'weekly_report') then return null; end if;
+  return public.weekly_report_data(v_l, false);
+end $$;
+revoke all on function public.report_view(uuid) from public;
+grant execute on function public.report_view(uuid) to anon, authenticated;
+
 -- swapping friend codes shows a nickname to another learner: the same permission as the leaderboards
 create or replace function public.friend_code(p_learner uuid) returns text language plpgsql security definer set search_path = public as $$
 declare v text;
@@ -190,6 +201,7 @@ alter table public.bank_txns add column if not exists detail jsonb;   -- an orde
 create or replace function public.bank_txns_ends() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   new.detail := coalesce(new.detail, '{}') || jsonb_build_object('ends', (select max(expires_at) from public.enrolments where learner_id = new.learner_id and stage = any (new.stages)));
+  update public.learners set stage = new.stages[1] % 10 where id = new.learner_id;   -- a family may pick another Stage right up to paying; enrol_stage does the same
   return new;
 end $$;
 drop trigger if exists bank_txns_ends on public.bank_txns;

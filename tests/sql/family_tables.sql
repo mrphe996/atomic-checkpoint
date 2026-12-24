@@ -28,3 +28,4 @@ grant usage on schema public to anon, authenticated, service_role;
 grant select, insert, delete on public.learners to authenticated; grant update (nickname, certificate_name, birth_year, leaderboard_opt_in, parent_email, report_weekly) on public.learners to authenticated;
 grant select, insert on public.consents to authenticated; grant select on public.enrolments to authenticated; grant select, insert, update on public.progress to authenticated;
 create function public.prune_client_errors() returns void language sql as $$ select $$;
+create function public.weekly_report_data(p uuid, b boolean default false) returns jsonb language sql as $$ select jsonb_build_object('name', nickname, 'unsub', report_token) from public.learners where id = p $$;

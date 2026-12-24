@@ -291,6 +291,10 @@
         save(); },
       async bestScores(lid) { mine(lid); const out = {}; for (const [u, list] of Object.entries(D.attempts[lid] || {})) for (const a of list) if (a.status === 'final' && a.pct != null) out[u] = Math.max(out[u] || 0, Number(a.pct)); return out; },
       async reportUnsubscribe() { return true; },
+      async reportView(token) {   // preview: the link carries the learner's id; the sums of public.weekly_report_data in short
+        const a = Object.values(D.accounts).find(x => (x.learners || []).some(l => l.id === token)), l = a && a.learners.find(x => x.id === token); if (!l || !l.report_weekly) return null;
+        const S = Object.values(D.progress[l.id] || {}), n = f => S.reduce((t, s) => t + f(s || {}), 0);
+        return { lang: 'vi', name: l.nickname, first: true, mins: Math.round(n(s => s.time || 0) / 60), mins_prev: null, lessons: n(s => Object.values(s.video || {}).filter(v => v.completed).length), questions: n(s => Object.values(s.items || {}).filter(i => i.done).length), tests: [], current: null, courses: [], unsub: token, site: location.origin }; },
       // Maths Challenge practice (same rules as api/challenge.js): first answer kept, full solution returned
       async challenge({ action, learnerId, unit, form, qid, answer }) { need(); mine(learnerId); if (!/^ch-[a-z]+$/.test(String(unit))) throw err('unknown_unit');
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json()); const byId = {}; for (const [k, p] of Object.entries(keys.papers)) for (const q of p) byId[q.id] = { q, form: k };
@@ -537,6 +541,7 @@
       const t = await r.text(); if (!r.ok) throw err('db', { status: r.status, detail: t.slice(0, 200) }); return t ? JSON.parse(t) : null;
     }
     const rpc = (fn, args) => rest(`rpc/${fn}`, { method: 'POST', body: args || {} });
+    const anonRpc = async (fn, args) => { const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) }); if (!r.ok) throw err('db', { status: r.status }); return r.json(); };
     const AUD = {};
     async function api(path, { method = 'GET', body } = {}) {
       const r = await fetch(`${CFG.apiBase || '/api'}/${path}`, { method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body == null ? undefined : JSON.stringify(body) });
@@ -608,7 +613,7 @@
       async buyCourses(lid, stages, amount, term, via = CFG.cardPay, order) {
         if (via === 'dodo' || via === 'payos') {   // the app watches for the courses on the way back (?card=back)
           const r = await fetch(`${URL_}/functions/v1/${via}/checkout`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ learner: lid, stages, term: term === '12m' ? '12m' : '6m', agree: order && order.version }) }).catch(() => null);
+            body: JSON.stringify({ learner: lid, stages, term: term === '12m' ? '12m' : '6m', agree: order && order.version, total: order && order.total }) }).catch(() => null);
           const j = r ? await r.json().catch(() => ({})) : {};
           if (!r || !r.ok || !j.url) throw err(j.error || 'payments_unavailable');
           cardPending({ lid, stages, term: term === '12m' ? '12m' : '6m', order: j.order, at: Date.now() }); location.assign(j.url); return new Promise(() => { });   // the page leaves for the checkout
@@ -622,9 +627,9 @@
       async enrol(lid, stage, amount, term) { try { return await rpc('enrol_stage', { p_learner: lid, p_stage: stage, p_amount: amount || null, p_term: term === '12m' ? '12m' : '6m' }); } catch (e) { throw err(/not open/.test(e.detail || '') ? 'payments_closed' : /stage locked/.test(e.detail || '') ? 'stage_locked' : 'enrol_failed', { detail: e.detail }); } },
       async startTest(b) { return api('start-test', { method: 'POST', body: b }); },
       async bestScores(lid) { const out = {}; for (const a of await rest(`attempts?learner_id=eq.${lid}&status=eq.final&select=unit,pct`)) if (a.pct != null) out[a.unit] = Math.max(out[a.unit] || 0, Number(a.pct)); return out; },
-      async reportUnsubscribe(token) {   // the e-mail link works without signing in
-        const r = await fetch(`${URL_}/rest/v1/rpc/report_unsubscribe`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) });
-        if (!r.ok) throw err('db', { status: r.status }); return r.json(); },
+      // the links of the letters work without signing in
+      async reportUnsubscribe(token) { return anonRpc('report_unsubscribe', { p_token: token }); },
+      async reportView(token) { return anonRpc('report_view', { p_token: token }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
       async attempts(lid, unit) { const rows = await rest(`attempts?learner_id=eq.${lid}&unit=eq.${unit}&order=n.asc`);
         return rows.map(r => ({ id: r.id, n: r.n, form: r.form, ts: Date.parse(r.created_at), answers: r.answers, per: r.per, auto: Number(r.auto), pending: Object.keys(r.per).filter(k => r.per[k].teacher), status: r.status, score: r.score == null ? null : Number(r.score), pct: r.pct == null ? null : Number(r.pct), passed: r.passed, byObj: r.by_obj, weak: r.weak || [], remed: r.remed || [], duration: r.duration_s, overtime: !!r.overtime, leaves: Number(r.leaves || 0), autoSubmitted: !!r.auto_submitted })); },

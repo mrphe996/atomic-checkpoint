@@ -92,7 +92,7 @@
       : /^(v|vw)-/.test(r) || r === 'xp' ? 'video'
       : /^(rd|gr|ws|sp|lab|gm)-/.test(r) ? 'reading'
       : /^(profile|cert)$/.test(r) ? 'profile'
-      : /^(signin|signup|forgot|verify|contact|settings)$|^(checkout|unsub)-/.test(r) ? 'form'
+      : /^(signin|signup|forgot|verify|contact|settings)$|^(checkout|unsub|report)-/.test(r) ? 'form'
       : /^(admin|staff|teacher|school)$/.test(r) ? 'console'
       : /^(welcome|schools)$/.test(r) ? 'landing'
       : /^(pricing|plans)$/.test(r) ? 'plans'

@@ -166,6 +166,7 @@ html.dark .fig *{color:#222}
 html.dark img.thumb,html.dark video{filter:brightness(.92)}
 html.dark .card,html.dark .modal{box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.35)}
 html.dark ::placeholder{color:#8F959E}
+html.dark input[type=checkbox],html.dark input[type=radio]{accent-color:#9CC2FF}
 html.dark .drow b{color:#9CC2FF!important}
 html.dark .qbbar{background:rgba(31,35,41,.95)}
 .brand img{mix-blend-mode:multiply}
