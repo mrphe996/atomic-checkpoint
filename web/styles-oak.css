@@ -3348,7 +3348,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcfsel select{appearance:none;-webkit-appearance:none;padding:8px 34px 8px 14px;border:0;border-radius:6px;background:var(--b-222222,#222222) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;color:#FFFFFF;font:700 14px Lexend,sans-serif;cursor:pointer}.pcfsel select:focus-visible{outline:3px solid var(--l-FFE555,#FFE555);outline-offset:2px}
 .pctabs a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:6px;font:600 14px Lexend,sans-serif;color:var(--t-555555,#555555);text-decoration:none}.pctabs a.on{background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pctoolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
-.pctabs{display:inline-flex;gap:4px;padding:4px;border-radius:6px;background:var(--b-F2F2F2,#F2F2F2)}
+.pctabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:6px;background:var(--b-F2F2F2,#F2F2F2)}
 .pctabs button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:6px;background:none;font:600 14px Lexend,sans-serif;color:var(--t-555555,#555555);cursor:pointer}
 .pctabs button small{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--b-E4E4E4,#E4E4E4);color:var(--t-555555,#555555)}
 .pctabs button.on{background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);box-shadow:0 1px 3px rgba(0,0,0,.12)}.pctabs button.on small{background:var(--b-FFE555,#FFE555);color:var(--t-222222,#222222)}

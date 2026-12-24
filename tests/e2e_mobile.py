@@ -58,6 +58,8 @@ with sync_playwright() as p:
                 bad = pg.evaluate(CHECK); ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
         run('guest', GUEST)
         ok(pg.is_visible('#signUpLink') and pg.evaluate("document.querySelector('#signUpLink').getBoundingClientRect().right <= document.documentElement.clientWidth"), f'M {w}px Guest header shows Log in and Sign up in full')
+        if dark: pg.evaluate("AtomicTheme.setMode('dark')")
+        ok(pg.evaluate("getComputedStyle(document.querySelector('.menu-btn svg path')).stroke === getComputedStyle(document.querySelector('.menu-btn')).color"), f'M {w}px {"dark" if dark else "light"} The menu sign has the colour of its button text')
         pg.click('.menu-btn'); pg.wait_for_timeout(200)
         ok(pg.is_visible('.mainnav .navmode'), f'M {w}px The light/dark switch is in the phone menu')
         pg.click('.menu-btn')

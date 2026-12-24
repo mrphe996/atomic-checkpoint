@@ -3347,7 +3347,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcfsel select{appearance:none;-webkit-appearance:none;padding:8px 34px 8px 14px;border:0;border-radius:12px;background:#222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:700 14px Lexend,sans-serif;cursor:pointer}.pcfsel select:focus-visible{outline:3px solid #FFE555;outline-offset:2px}
 .pctabs a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:9px;font:600 14px Lexend,sans-serif;color:#555;text-decoration:none}.pctabs a.on{background:#fff;color:#222;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pctoolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
-.pctabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#F2F2F2}
+.pctabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:#F2F2F2}
 .pctabs button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:9px;background:none;font:600 14px Lexend,sans-serif;color:#555;cursor:pointer}
 .pctabs button small{font-size:11px;padding:1px 7px;border-radius:999px;background:#E4E4E4;color:#555}
 .pctabs button.on{background:#fff;color:#222;box-shadow:0 1px 3px rgba(0,0,0,.12)}.pctabs button.on small{background:#FFE555;color:#222}
