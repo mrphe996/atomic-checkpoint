@@ -88,7 +88,7 @@
         await say('Welcome to the forces workshop!'); await cue(0, 2400);
         await say('Goal one. Hang each mass on the forcemeter. One kilogram weighs about ten newtons.'); for (const [i, m] of M.entries()) await put(m.it, hookT, [170, 300], i ? null : a.hand); await cue(1, 600);
         await say('Goal two. Put each object in the water. Does it float or sink?'); for (const [i, o] of O.entries()) await put(o.it, tankT, [o.x, 400], i ? null : a.hand); await cue(2, 600);
-        await say('Goal three. Put the cell and the bulb in the gaps, then close the switch.'); await put(cell, cellT, [cx, cy + 100], a.hand); await put(bulb, bulbT, [cx + 100, cy]); flip(); await cue(3, 1500);
+        await say('Goal three. Put the cell and the bulb in the gaps, then close the switch.'); await put(cell, cellT, [cx, cy + 100], (f, t) => a.hand(f, t, cell)); await put(bulb, bulbT, [cx + 100, cy], (f, t) => a.hand(f, t, bulb)); a.say('Press Switch to close the circuit.'); await api.wait(1000); await a.hand([820, 560]); flip(); await cue(3, 1500);
       }
       async function auto() { for (const m of M) await put(m.it, hookT, [170, 300]); for (const o of O) await put(o.it, tankT, [o.x, 400]); await put(cell, cellT, [cx, cy + 100]); await put(bulb, bulbT, [cx + 100, cy]); flip(); }   // tests only
       const report = () => ['Weight is a force measured in newtons: 1 kg weighs about 10 N on Earth.', 'Wood and apples float because upthrust balances their weight; coins and stones sink.', 'A bulb only lights when the circuit is complete and the switch is closed.'];
