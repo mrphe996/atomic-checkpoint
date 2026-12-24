@@ -156,6 +156,12 @@ update public.learners l set leaderboard_opt_in = false where leaderboard_opt_in
 -- the browser no longer makes learner profiles or edits what the rules above decide
 revoke insert on public.learners from authenticated;
 revoke update (birth_year, leaderboard_opt_in, parent_email, report_weekly) on public.learners from authenticated;
+-- the invite codes of November let any second account say yes for a waiting child: closed
+do $$ declare f text; begin
+  foreach f in array array['public.approve_learner(text)', 'public.learner_invite(text)'] loop
+    if to_regprocedure(f) is not null then execute format('revoke all on function %s from public, anon, authenticated', f); end if;
+  end loop;
+end $$;
 -- a parent may buy, and see the course open, before the child's first visit
 drop policy if exists enrolments_mine on public.enrolments;
 create policy enrolments_mine on public.enrolments for select using (exists (select 1 from public.learners l where l.id = learner_id and l.user_id = auth.uid()));

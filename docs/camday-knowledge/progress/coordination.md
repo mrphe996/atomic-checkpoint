@@ -755,3 +755,10 @@ Technical:
 - Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.
 - `sepay` still runs on production, so a transfer to the old account with the right message still opens its course.
 - Not done: no real money has gone through yet (the owner chose to go live without the 2.200đ test).
+
+## 17. Family accounts, permissions, contracts and policies (Claude, 24 Dec 2026, 18:20)
+- Staging only; production is unchanged and waits for the owner and his lawyer. What and where: `standards/family-law.md`.
+- Sign-up has five steps (who, code, child, permissions, plan). A browser test that signs up uses `tests/family_help.py`; `Backend.signUp({...})` without `who` still makes a test account with everything allowed.
+- On staging no mail is sent: the code is shown on the screen, only on that project. Staging functions `signup`, `tutor`, `org`, `payos`, `mailer`, `api` import commit-pinned files; migrations `family*` and `service_grants` are applied.
+- New calls to an AI or a speech service must ask `may(...)` first and hide names (`api/_lib/hide.js`).
+- Videos: the owner gives the check and the repairs to ChatGPT (24 Dec, 16:46). Claude changes no video, caption or stop until he says so. Two sure faults for whoever does it: Maths 7 14.1 (index and lesson data describe a 300.8 s version that was never uploaded, the film is 324.7 s), ESL 1 Grammar 2.6 (the picture is one question ahead).

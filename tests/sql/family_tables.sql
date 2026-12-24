@@ -19,6 +19,7 @@ create table public.attempts (id bigserial primary key, learner_id uuid referenc
 create table public.ai_marks (id bigserial primary key, user_id uuid, unit text, qid text, at timestamptz default now());
 create function public.owns_learner(l uuid) returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.learners where id = l and (parent_id = auth.uid() or (user_id = auth.uid() and consent_status <> 'pending'))) $$;
+create function public.approve_learner(p_code text) returns uuid language sql as $$ select null::uuid $$; grant execute on function public.approve_learner(text) to authenticated;
 create function public.report_unsubscribe(p_token uuid) returns boolean language sql as $$ select true $$;
 alter table public.learners enable row level security; alter table public.consents enable row level security; alter table public.enrolments enable row level security; alter table public.progress enable row level security; alter table public.bank_txns enable row level security;
 create policy l1 on public.learners for select using (user_id = auth.uid()); create policy l2 on public.learners for update using (user_id = auth.uid()) with check (user_id = auth.uid()); create policy l3 on public.learners for all using (parent_id = auth.uid()) with check (parent_id = auth.uid());

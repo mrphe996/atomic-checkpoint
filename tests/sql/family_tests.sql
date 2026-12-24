@@ -85,6 +85,8 @@ update public.email_codes set last_at = now() - interval '1 minute', sent = 1; s
 update public.email_codes set expires_at = now() - interval '1 second';
 select 'ten minutes', not public.code_check('a@x.vn', 'h5');
 
+select 'the old invite codes are closed', not has_function_privilege('authenticated', 'public.approve_learner(text)', 'execute');
+
 -- the report by its link: no login, only while the reports are on, and a new link after they were off
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f1', 'f1@x.vn'); insert into public.profiles (id) values ('00000000-0000-0000-0000-0000000000f1');
 insert into public.learners (id, user_id, nickname, consent_status) values ('10000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f1', 'Fi', 'approved');

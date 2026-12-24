@@ -1,0 +1,32 @@
+# Family accounts, permissions, orders, policies
+
+Read before touching sign-up, Settings, payments, AI calls, letters or the policy pages. Rules of 24 Dec 2026 (draft texts, a lawyer still has to read them).
+
+## The rules
+- Under 16: a parent registers with their own name and address, checked by a six-digit code. From 7 the child says yes on the first visit; until then nothing they do is saved (`consent_status = 'pending'`, left out by `owns_learner`). From 16 the learner registers and decides alone. Only the year of birth is asked, so the year someone turns 16 needs the extra question.
+- Every purpose is asked for on its own, nothing is ticked in advance, refusing costs no learning: `ai_text`, `ai_photo`, `voice`, `weekly_report`, `leaderboard`. The last row of `public.consents` decides (`public.may`). Off works at once for either of them; on needs the parent's code.
+- A new flow that sends a learner's words, picture or voice to another company: gate it with `may(...)` on the server, take names out with `api/_lib/hide.js`, add the receiver to the privacy page, and give it its own purpose if the use is new.
+- Before paying the family sees every line of the order and ticks one box; the server refuses another sum than the one on screen. The order (`bank_txns.detail`) and the terms version make the contract page, which stays readable and can be downloaded.
+- A policy text is a file per version, `web/legal/<date>.<vi|en>.json`. Vietnamese is binding. A published version is never edited: add a new file, change `legalVersion` in `tools/write-config.mjs`, write to the families 15 days before.
+
+## Where it is
+| Piece | File |
+|---|---|
+| Rules in the database | `supabase/migrations/20261224000200_family.sql` (tests: `sh tests/sql/family.sh`, `sh tests/sql/restore.sh`) |
+| Sign-up, codes, parent's yes later | `api/signup.js` → function `signup` (`node tests/test_signup.mjs`) |
+| Screens | `web/family.js`, the sign-up steps and Settings in `web/app.js` (`python3 tests/e2e_family.py`, also with `PHONE=1`) |
+| Steps shared by browser tests | `tests/family_help.py` (the preview's code is 123456) |
+
+## How long things are kept
+Codes 2 days · a profile waiting for the child 7 days · letters, AI log, page errors, unpaid orders 90 days (`tidy_family`, every night) · paid orders and the log of permissions 3 years after closing (`closed_accounts`) · everything else until the account is deleted.
+
+## Releasing it (each step only with the owner's yes)
+1. The mail key works and the mailboxes support@, billing@, legal@, privacy@ are read by someone: without mail nobody can sign up.
+2. The lawyer's text is in a new version file; `COMPANY_REP` (legal representative) is set; the draft note is gone.
+3. Migrations 20261224000200 and 20261224000300, then functions `signup`, `tutor`, `org`, `payos`, `mailer`, `api` (move the pinned commit), then the site. In this order: the old site keeps working with the new database except for sign-up.
+4. Supabase → Authentication: "Allow new users to sign up" off (our function creates the accounts).
+5. `FAMILY_BY`: the day from which an account of a child without a parent waits for one. Empty = a reminder only.
+
+## When something goes wrong
+- Restoring an older copy: first save the ids in `closed_accounts` (or the letters "closed <id>" in privacy@), restore, run `tools/after_restore.sql`, only then open the site.
+- A leak or loss that can hurt someone: stop it (switch the function or key off), write down what, when, whose data; within 72 hours tell the authority for personal data and the families; then the cause, a fix, a test.
