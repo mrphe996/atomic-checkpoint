@@ -31,12 +31,12 @@ It has three parts: the heart, the blood vessels and the blood.
 The heart is a double pump: the right side pumps deoxygenated blood to the lungs, and the left side pumps oxygenated blood to the rest of the body.
 
 9
-00:00:45,380 --> 00:00:48,490
-Arteries carry oxygenated blood away from the heart.
+00:00:45,550 --> 00:00:48,900
+Arteries carry blood away from the heart.
 
 10
-00:00:48,540 --> 00:00:51,460
-Veins carry deoxygenated blood back to the heart.
+00:00:48,950 --> 00:00:51,460
+Veins bring it back.
 
 11
 00:00:51,510 --> 00:01:00,510
@@ -107,12 +107,12 @@ Platelets are bits of cells that help blood clot and form scabs over cuts, keepi
 And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide.
 
 28
-00:02:40,570 --> 00:02:42,100
+00:02:40,570 --> 00:02:42,250
 Donating blood saves lives.
 
 29
-00:02:42,150 --> 00:02:46,510
-We have different blood types, based partly on the antibodies in our blood.
+00:02:42,300 --> 00:02:46,510
+ABO groups depend on markers on red blood cells.
 
 30
 00:02:46,560 --> 00:02:51,930
