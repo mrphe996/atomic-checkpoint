@@ -44,7 +44,7 @@ def main():
                             if re.search(r'(?<![\d.])' + re.escape(str(q['answer'])) + r'(?![\d.])', e['fb']) and str(q['answer']) not in q['prompt']: bad.append(f'{i} feedback gives the answer: {e["fb"]}')
                         if errs and q.get('errs') not in (None, [], errs): bad.append(i + ' already has messages')
                         if errs: q['errs'] = errs
-        if len(done) == n0: continue
+        if len(done) == n0 or d == json.loads(raw): continue   # nothing to write: a file saved by Node (2.5e-7) is as good as one saved here (2.5e-07)
         sep = next((x for x in [(',', ':'), (', ', ': ')] if raw.rstrip('\n') == json.dumps(json.loads(raw), ensure_ascii=False, separators=x)), None)
         if not sep: bad.append(f + ' is not written the way this tool writes'); continue
         new = json.dumps(d, ensure_ascii=False, separators=sep) + ('\n' if raw.endswith('\n') else '')

@@ -5,21 +5,21 @@
     title: 'Speed and turning forces',
     aim: 'Measure the speed of a toy car with two light gates, see how the ramp height changes it, and balance a seesaw using moments.',
     goal: 'measure speed with light gates and balance moments on a seesaw.',
-    video: 'media/xp/s8u08-guide.mp4', poster: 'media/xp/s8u08-guide.jpg',
+    video: 'media/xpv/s8u08-guide.mp4', poster: 'media/xpv/s8u08-guide.jpg',
     brief: {
       task: 'The two light gates are 1 metre apart. A timer measures how long the car takes to pass between them, so speed = distance ÷ time. Then balance the seesaw: moment = force × distance from the pivot.',
-      todo: ['Set the ramp height and press Release.', 'Try three different ramp heights.', 'Drag masses onto the right side of the seesaw until it balances.'],
-      nottodo: ['Divide the numbers yourself – the speed is worked out for you.', 'Use every mass.', 'Get it right first time – start again whenever you like.']
+      todo: ['Set the ramp height and press Release.', 'Try three different ramp heights.', 'Drag weights onto the right side of the seesaw until it balances.'],
+      nottodo: ['Divide the numbers yourself – the speed is worked out for you.', 'Use every weight.', 'Get it right first time – start again whenever you like.']
     },
     start: 'Goal 1: press Release and watch the light gates.',
     missions: [
       { id: 'speed', short: 'Measure a speed', t: 'Measure the speed of the car', how: 'Press Release. The timer measures the time between the two gates.' },
       { id: 'heights', short: 'Try three heights', t: 'Measure the speed from three ramp heights', how: 'Change the ramp height and press Release. Do three different heights.' },
-      { id: 'balance', short: 'Balance the seesaw', t: 'Balance the seesaw', how: 'The 2 kg mass on the left is 3 steps from the pivot. Drag masses onto the right side so the clockwise and anticlockwise moments are equal.' }
+      { id: 'balance', short: 'Balance the seesaw', t: 'Balance the seesaw', how: 'The 20 N weight on the left is 0.3 m from the pivot. Drag weights onto the right side so the clockwise and anticlockwise moments are equal.' }
     ],
     build(el, api) {
       const { S } = api;
-      const svg = S('svg', { viewBox: '0 0 960 600', class: 'xp-svg', role: 'application', 'aria-label': 'A ramp and track with two light gates and a toy car, and a seesaw with masses' });
+      const svg = S('svg', { viewBox: '0 0 960 600', class: 'xp-svg', role: 'application', 'aria-label': 'A ramp and track with two light gates and a toy car, and a seesaw with weights' });
       el.append(svg); const add = (...n) => (svg.append(...n), n[0]);
       add(S('rect', { x: 0, y: 0, width: 960, height: 600, fill: '#F4F8FD' }), S('rect', { x: 0, y: 528, width: 960, height: 72, fill: '#D8C3A5' }), S('rect', { x: 0, y: 520, width: 960, height: 10, fill: '#B89A74' }));
       const K = dragKit(svg, api);
@@ -50,12 +50,12 @@
         await api.wait(400); drawRamp(); st.busy = false;
       }
       // the seesaw
-      const PX = 560, PY = 470, STEP = 50;
+      const PX = 560, PY = 470, STEP = 50;   // one step = 0.1 m and 1 kg weighs 10 N, so kg × steps = moment in N m
       add(S('path', { d: `M${PX} ${PY}l-26 46h52z`, fill: '#5B6577' }), S('text', { x: PX, y: PY + 64, 'text-anchor': 'middle', class: 'xp-sm2' }, 'pivot'));
-      const beam = add(S('g', {}, S('rect', { x: -5.4 * STEP, y: -8, width: 10.8 * STEP, height: 12, rx: 4, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), ...[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].map(d => S('text', { x: d * STEP, y: 20, 'text-anchor': 'middle', style: 'font:600 11px system-ui;fill:#7A5230' }, Math.abs(d)))));
-      const massG = (kg, col) => S('g', {}, S('rect', { x: -14 - kg * 3, y: -26 - kg * 6, width: 28 + kg * 6, height: 26 + kg * 6, rx: 4, fill: col, stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: -10 - kg * 3, 'text-anchor': 'middle', style: 'font:700 12px system-ui;fill:#fff' }, kg + ' kg'));
+      const beam = add(S('g', {}, S('rect', { x: -5.4 * STEP, y: -8, width: 10.8 * STEP, height: 12, rx: 4, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), ...[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].map(d => S('text', { x: d * STEP, y: 20, 'text-anchor': 'middle', style: 'font:600 11px system-ui;fill:#7A5230' }, '0.' + Math.abs(d) + (Math.abs(d) === 5 ? ' m' : '')))));
+      const massG = (kg, col) => S('g', {}, S('rect', { x: -14 - kg * 3, y: -26 - kg * 6, width: 28 + kg * 6, height: 26 + kg * 6, rx: 4, fill: col, stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: -10 - kg * 3, 'text-anchor': 'middle', style: 'font:700 12px system-ui;fill:#fff' }, kg * 10 + ' N'));
       const fixed = { kg: 2, d: -3, g: add(massG(2, '#5B6577')) };
-      const W = [1, 2, 3].map((kg, i) => { const it = K.item(add(massG(kg, ['#2363AE', '#2E8B3E', '#8C4F8A'][i])), { label: kg + ' kg mass', kind: 'mass', home: [130 + i * 70, 500] }); it.kg = kg; it.d = null; return it; });
+      const W = [1, 2, 3].map((kg, i) => { const it = K.item(add(massG(kg, ['#2363AE', '#2E8B3E', '#8C4F8A'][i])), { label: kg * 10 + ' N weight', kind: 'mass', home: [130 + i * 70, 500] }); it.kg = kg; it.d = null; return it; });
       let tilt = 0, raf = 0;
       const net = () => W.reduce((a, w) => a + (w.d ? w.kg * w.d : 0), fixed.kg * fixed.d);   // + = clockwise (right side down)
       const pos = d => { const a = tilt * Math.PI / 180; return [PX + d * STEP * Math.cos(a), PY - 14 + d * STEP * Math.sin(a)]; };
@@ -70,18 +70,18 @@
       W.forEach(w => { w.pick = () => { w.d = null; }; });
       const beamT = K.target(null, [PX - 6 * STEP, PY - 120, 12 * STEP, 160], { label: 'the seesaw', accept: it => it.kind === 'mass', take: async it => {
         const d = Math.round((it.x - PX) / STEP);
-        if (d === 0 || Math.abs(d) > 5) return api.slip('Put the mass on one of the numbered steps of the beam.'), false;
-        if (d < 0) return api.slip('Put the masses on the right side, to balance the 2 kg on the left.'), false;
-        if (W.some(w => w !== it && w.d === d)) return api.slip('That step already has a mass.'), false;
+        if (d === 0 || Math.abs(d) > 5) return api.slip('Put the weight on one of the marks on the beam.'), false;
+        if (d < 0) return api.slip('Put the weights on the right side, to balance the 20 N on the left.'), false;
+        if (W.some(w => w !== it && w.d === d)) return api.slip('That mark already has a weight.'), false;
         it.d = d; tone('clink');
         const n = net(), left = fixed.kg * 3, right = left + n;
-        if (n === 0) api.done('balance', `Balanced! Anticlockwise moment: 2 kg × 3 = 6. Clockwise moment: ${W.filter(w => w.d).map(w => w.kg + ' kg × ' + w.d).join(' + ')} = 6.`);
-        else api.say(`Clockwise moment ${right}, anticlockwise moment ${left}. ${n > 0 ? 'Too much on the right – move a mass closer to the pivot.' : 'Not enough on the right – add a mass or move it further out.'}`);
+        if (n === 0) api.done('balance', `Balanced! Anticlockwise moment: 20 N × 0.3 m = 6 N m. Clockwise moment: ${W.filter(w => w.d).map(w => w.kg * 10 + ' N × 0.' + w.d + ' m').join(' + ')} = 6 N m.`);
+        else api.say(`Clockwise moment ${right} N m, anticlockwise moment ${left} N m. ${n > 0 ? 'Too much on the right – move a weight closer to the pivot.' : 'Not enough on the right – add a weight or move it further out.'}`);
         return true; } });
       function hint(mid) {
         if (mid === 'speed') return { from: [370, 304], say: 'Press Release.' };
         if (mid === 'heights') return st.runs[st.h] != null ? { from: hS.knobXY(), to: hS.xyOf(st.h >= 40 ? 10 : st.h + 20), say: 'Choose a new ramp height, then press Release.' } : { from: [370, 304], say: 'Press Release.' };
-        const w3 = W[2]; return { from: [w3.x, w3.y - 20], to: pos(2), say: 'Try the 3 kg mass on step 2: 3 × 2 = 6, the same as 2 × 3.' };
+        const w3 = W[2]; return { from: [w3.x, w3.y - 20], to: pos(2), say: 'Try the 30 N weight at 0.2 m: 30 × 0.2 = 6, the same as 20 × 0.3.' };
       }
       const untilFree = async () => { while (st.busy) await api.wait(60); };
       async function demo(a) {
@@ -90,7 +90,7 @@
         await say('Welcome to the lab. You will measure the speed of a car with light gates, and then balance a seesaw.'); await cue(0, 3800);
         await say('Goal one. Press Release. The timer starts at gate one and stops at gate two. Speed is distance divided by time.'); await a.hand([370, 304]); release(); await untilFree(); await cue(1, 600);
         await say('Goal two. Try a higher ramp. The higher the ramp, the faster the car goes.'); await a.hand(hS.knobXY(), hS.xyOf(50)); hS.set(50); release(); await untilFree(); await cue(2, 600);
-        await say('Goal three. Balance the seesaw. The moment is the mass times the distance from the pivot. Two times three is six, so try three kilograms on step two.'); await a.hand([W[2].x, W[2].y - 20], pos(2)); W[2].place(...pos(2)); await beamT.take(W[2]); await cue(3, 2000);
+        await say('Goal three. Balance the seesaw. Moment = force × distance from the pivot. 20 N × 0.3 m = 6 N m, so try 30 N at 0.2 m.'); await a.hand([W[2].x, W[2].y - 20], pos(2)); W[2].place(...pos(2)); await beamT.take(W[2]); await cue(3, 2000);
       }
       async function auto() {   // tests only: reach every goal
         for (const h of [20, 40, 10]) { hS.set(h); await release(); }

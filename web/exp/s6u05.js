@@ -5,7 +5,7 @@
     title: 'Forces and circuits workshop',
     aim: 'Hang masses on a forcemeter to find their weight, test which objects float, then build a circuit that lights a bulb.',
     goal: 'measure weight in newtons, sort objects that float or sink, and complete a circuit.',
-    video: 'media/xp/s6u05-guide.mp4', poster: 'media/xp/s6u05-guide.jpg',
+    video: 'media/xpv/s6u05-guide.mp4', poster: 'media/xpv/s6u05-guide.jpg',
     brief: {
       task: 'Mass is how much stuff is in an object (g or kg). Weight is the pull of gravity on it, measured in newtons (N). Weigh, float and then wire up a bulb.',
       todo: ['Drag each mass onto the forcemeter hook.', 'Drag each object into the water.', 'Drag the cell and the bulb into the circuit, then press the switch.'],
@@ -56,7 +56,8 @@
       const gapA = add(S('rect', { x: cx - 30, y: cy + 60, width: 60, height: 80, fill: '#F4F8FD', stroke: '#8A94A6', 'stroke-dasharray': '6 5' }));
       const gapB = add(S('rect', { x: cx + 70, y: cy - 30, width: 60, height: 60, fill: '#F4F8FD', stroke: '#8A94A6', 'stroke-dasharray': '6 5' }));
       add(S('text', { x: cx - 40, y: cy + 160, 'text-anchor': 'end', class: 'xp-sm2' }, 'cell'), S('text', { x: cx + 100, y: cy - 40, 'text-anchor': 'middle', class: 'xp-sm2' }, 'bulb'));
-      const sw = add(S('path', { d: `M${cx + 200} ${cy + 80}l30 -30`, stroke: '#2F3B57', 'stroke-width': 4 })); add(S('rect', { x: cx + 190, y: cy + 80, width: 20, height: 40, fill: '#F4F8FD' }));
+      add(S('rect', { x: cx + 190, y: cy + 80, width: 20, height: 40, fill: '#F4F8FD' })); const sw = add(S('path', { d: `M${cx + 200} ${cy + 80}l28 32`, stroke: '#2F3B57', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      [80, 120].forEach(y => add(S('circle', { cx: cx + 200, cy: cy + y, r: 5, fill: '#2F3B57' })));   // the two contacts: the arm joins them only when the switch is closed
       add(S('text', { x: cx + 212, y: cy + 142, class: 'xp-sm2' }, 'switch'));
       const cell = K.item(add(S('g', {}, S('rect', { x: -16, y: -34, width: 32, height: 68, rx: 4, fill: '#F0A35E', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: -6, y: -40, width: 12, height: 6, fill: '#2F3B57' }))), { label: 'cell (battery)', kind: 'cell', home: [720, 120] });
       const glow = add(S('circle', { cx: cx + 100, cy, r: 46, fill: '#FFE07A', opacity: 0 }));

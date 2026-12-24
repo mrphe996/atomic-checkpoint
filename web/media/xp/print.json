@@ -344,7 +344,7 @@
   "todo": [
    "Set the ramp height and press Release.",
    "Try three different ramp heights.",
-   "Drag masses onto the right side of the seesaw until it balances."
+   "Drag weights onto the right side of the seesaw until it balances."
   ],
   "missions": [
    "Measure the speed of the car",
@@ -989,18 +989,18 @@
  },
  "s6u02": {
   "title": "Can you get it back?",
-  "aim": "Dissolve salt and get it back, melt chocolate and let it set again, then burn paper – and find out which changes can be reversed.",
+  "aim": "Dissolve salt and get it back, melt chocolate and let it set again, then watch paper burn on the screen – and find out which changes can be reversed.",
   "goal": "tell reversible changes from irreversible changes.",
   "task": "Some changes can be undone (reversible). Some cannot (irreversible). Try three changes and see if you can get the material back.",
   "todo": [
    "Stir salt into the water, then press Heat to evaporate the water.",
    "Drag the chocolate onto the warm pan, then press Cool.",
-   "Hold the paper in the candle flame, then press Cool."
+   "Drag the paper to the flame on the screen, then press Cool."
   ],
   "missions": [
    "Dissolve salt, then get it back",
    "Melt chocolate, then let it set",
-   "Burn paper and try to get it back"
+   "See if burnt paper can be brought back (on the screen only)"
   ]
  },
  "s6u03": {

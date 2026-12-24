@@ -9,6 +9,7 @@
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_sci_video.py"""
 import os, json
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/')
 LESSONS = [tuple(x.split(':')) for x in os.environ.get('LESSONS', '7:6:6.1,8:8:8.2,9:8:8.3').split(',')]
@@ -17,9 +18,9 @@ def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], f
 
 def signup(pg, stage):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Sam Science'); pg.fill('#suEmail', f'sci{stage}@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Sam Science', f'sci{stage}@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click(f'.su-plan[data-plan="{stage}"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
+    pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click(f'.su-plan[data-plan="{stage}"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
 
 def answer(pg, box, q, right):
     """fill in the question in `box` (a CSS selector) wrongly or rightly, as a learner would, and press Check"""

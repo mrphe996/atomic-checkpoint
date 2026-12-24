@@ -2,7 +2,8 @@
 // ESL speaking practice: the learner talks, an AI tutor answers one short turn at a time (Anthropic API, ANTHROPIC_API_KEY secret).
 // Signed-in users only, for a learner of theirs with the 1-year plan (has_tutor) or a tester; SPEAK_DAILY turns per user per day. Without a key, over the limit, or if the model fails, it answers
 // { via: 'none' } and the browser uses its own scripted partner, so the room always works. Nothing the learner says is stored.
-import { send, readJson, getUser, db, env, ownsLearner } from './supa.js';
+import { send, readJson, getUser, db, env, ownsLearner, may } from './supa.js';
+import { hide } from './hide.js';
 
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>{}`]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const LEVEL = n => (n <= 3 ? 'a complete beginner aged about 7 (CEFR pre-A1 to A1): use sentences of at most 7 very common words'
@@ -46,13 +47,14 @@ export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
   const b = (await readJson(req)) || {};
   if (!b.topic || typeof b.topic !== 'string') return [400, { error: 'bad_request' }];
-  if (!(await ownsLearner(user.id, b.learnerId, f))) return [403, { error: 'not_your_learner' }];
+  const l = await ownsLearner(user.id, b.learnerId, f); if (!l) return [403, { error: 'not_your_learner' }];
+  if (!(await may(l.id, 'ai_text', f))) return [200, { via: 'none', reason: 'consent' }];   // the scripted partner answers instead
   // the AI partner belongs to the 1-year plan; without it the browser's scripted partner answers (costs nothing)
   if (!(await db('rpc/has_tutor', { method: 'POST', body: { p_learner: b.learnerId } }, f))) return [200, { via: 'none', reason: 'plan' }];
   const since = new Date(Date.now() - 864e5).toISOString();
   let used = 0; try { used = ((await db(`ai_marks?user_id=eq.${user.id}&unit=eq.speak&at=gte.${since}&select=id`, {}, f)) || []).length; } catch (e) { used = 0; }
   if (used >= Number(env('SPEAK_DAILY', '80'))) return [200, { via: 'none', limited: true }];
-  const out = await tutor(b, f);
+  const out = await tutor({ ...b, history: (Array.isArray(b.history) ? b.history : []).map(h => ({ r: h && h.r, t: hide(h && h.t, l) })) }, f);
   if (!out) return [200, { via: 'none' }];
   try { await db('ai_marks', { method: 'POST', body: { user_id: user.id, unit: 'speak', qid: 'turn' } }, f); } catch (e) { /* the reply still counts */ }
   return [200, out];

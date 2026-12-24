@@ -2,17 +2,18 @@
 Mathematics Stage 9 is locked by the test itself (config.js is patched with lockedStages = [19])."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def signup(pg):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Uma Interface'); pg.fill('#suEmail', 'ui@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Uma Interface', 'ui@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('.su-plan[data-plan="17"]')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('.su-plan[data-plan="17"]')
     ok(pg.inner_text('#suTotal').strip() == 'US$95' and pg.query_selector_all('#suBasket .su-chip').__len__() == 2, 'U27 Two subjects (Science + Mathematics, no ESL) cost US$95')
     pg.click('.su-plan[data-plan="27"]'); ok(pg.inner_text('#suTotal').strip() == 'US$119', 'U28 Ticking all three subjects gives the whole-stage price')
     pg.click('#suBasket .su-chip[data-k="27"] .su-x'); ok(pg.inner_text('#suTotal').strip() == 'US$95', 'U30 Removing a subject from the plan updates the price')
-    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
+    pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
     ok(pg.evaluate("Core.enrolled(7) && Core.enrolled(17) && !Core.enrolled(27)"), 'U29 Sign-up enrols in exactly the ticked subjects')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1300, 'height': 900}); errs = []

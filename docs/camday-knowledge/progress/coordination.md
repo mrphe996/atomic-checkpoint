@@ -747,13 +747,25 @@ Technical:
 - `web/qengine.js`: rows of pictures use `Art.thing` (small animals fill their picture); the list CLOSE is gone. Drawings `museum` (an old vase) and `jumper` (long sleeves) changed, `goat` measured.
 - `tools/xfer/load.ts`: loader for a temporary function; the loader functions are 410 stubs again.
 
-## 16. Payment through payOS (Claude, 24 Dec 2026, 10:10)
-- Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. Staging only: Vercel env `PAYOS=on` (preview), function `payos` v1 pinned to 6ef3e1a6, migration `payos_orders` (a grant on `bank_txns`). Production still shows the old VietQR card.
-- What and how: README "Prices", `supabase/functions/payos/payos.js`. Shared code: `buyer`, `siteOf` (dodo.js) and `prices`, `confirm` (sepay.js) are used by payos too: change them with all three tests (`tests/test_payos.mjs`, `test_dodo.mjs`, `test_sepay.mjs`). Browser: `tests/e2e_payos.py`.
-- Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.
-
 ## Marker repairs of 24 Dec (branch `marker-celsius-24dec`, waits for the owner before staging)
 - MARKER-CELSIUS-01, MARKER-RATE-01, MARKER-DENY-ER-01, OLD-IPAD-02 (experience/mistakes.jsonl). Files: `shared/grade-core.js` and its two copies, two answer lists (Science 7 Unit 1, Science 8 Unit 1), tests.
 - After the merge: deploy staging `api` and `paper` pinned to the merge commit, so Unit Tests are marked the same way as Practice.
 - The live site has no look-behind in its question files today. Release Maths and Science only together with OLD-IPAD-02, or old iPads cannot check 461 questions there.
+- 25 Dec, 01:15: staging of 24 Dec 18:40 (42c50159) is merged in; it goes in cleanly. The branch `codex-fix-24dec` changes other questions of the same two files: `marker-celsius-on-codex` holds both, joined.
 - Not checked here: `tests/align_maths_marker.test.mjs` and `tests/align_science_marker.test.mjs` need the private cases. Run both after the merge; if one Science case still fails, its id is on the ✗ line.
+
+## 16. Payment through payOS (Claude, 24 Dec 2026, 11:00)
+- Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. On staging and, since 10:57 with his yes, on production (`main` b2c02465): Vercel env `PAYOS=on`,
+  function `payos` v1 pinned to 6ef3e1a6 in both projects, migration `payos_orders` (a grant on `bank_txns`). Way back to the old card: `PAYOS=off` in Vercel and a new build.
+- One payment channel (`camday.academy`) serves both sites; its webhook address is the production one. Orders of staging are opened by `/payos/check` only, when the family is back on the page.
+- What and how: README "Prices", `supabase/functions/payos/payos.js`. Shared code: `buyer`, `siteOf` (dodo.js) and `prices`, `confirm` (sepay.js) are used by payos too: change them with all three tests (`tests/test_payos.mjs`, `test_dodo.mjs`, `test_sepay.mjs`). Browser: `tests/e2e_payos.py`.
+- Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.
+- `sepay` still runs on production, so a transfer to the old account with the right message still opens its course.
+- Not done: no real money has gone through yet (the owner chose to go live without the 2.200đ test).
+
+## 17. Family accounts, permissions, contracts and policies (Claude, 24 Dec 2026, 18:20)
+- Staging only; production is unchanged and waits for the owner and his lawyer. What and where: `standards/family-law.md`.
+- Sign-up has five steps (who, code, child, permissions, plan). A browser test that signs up uses `tests/family_help.py`; `Backend.signUp({...})` without `who` still makes a test account with everything allowed.
+- On staging no mail is sent: the code is shown on the screen, only on that project. Staging functions `signup`, `tutor`, `org`, `payos`, `mailer`, `api` import commit-pinned files; migrations `family*` and `service_grants` are applied.
+- New calls to an AI or a speech service must ask `may(...)` first and hide names (`api/_lib/hide.js`).
+- Videos: the owner gives the check and the repairs to ChatGPT (24 Dec, 16:46). Claude changes no video, caption or stop until he says so. Two sure faults for whoever does it: Maths 7 14.1 (index and lesson data describe a 300.8 s version that was never uploaded, the film is 324.7 s), ESL 1 Grammar 2.6 (the picture is one question ahead).
