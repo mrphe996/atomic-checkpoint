@@ -405,10 +405,10 @@
   };
   // close-up of a measuring cylinder: meniscus, eye too high / level / too low; o.v reading at the bottom of the meniscus
   F.sciMeniscus = (o = {}) => {
-    const v = o.v || 46, x = 190, w = 90, top = 40, bot = 290, lo = v - 6, sc = (bot - top) / 12, Y = t => bot - (t - lo) * sc;
+    const v = o.v || 46, x = 190, w = 90, top = 40, bot = 290, lo = Math.floor(v) - 6, half = v % 1 ? 0.5 : 1, sc = (bot - top) / 12, Y = t => bot - (t - lo) * sc;
     let s = `<path d="M${x} ${top - 10} V${bot} M${x + w} ${top - 10} V${bot}" stroke="${INK}" stroke-width="2.6" fill="none"/>`;
     const yl = Y(v); s += `<path d="M${x + 1.5} ${yl - 12} Q${x + w / 2} ${yl + 12} ${x + w - 1.5} ${yl - 12} V${bot} H${x + 1.5}Z" fill="${SKY}"/><path d="M${x + 1.5} ${yl - 12} Q${x + w / 2} ${yl + 12} ${x + w - 1.5} ${yl - 12}" fill="none" stroke="${BLUE}" stroke-width="2.4"/>`;
-    for (let t = lo; t <= lo + 12; t++) { const y = Y(t), big = t % 5 === 0; s += `<line x1="${x}" y1="${y}" x2="${x + (big ? 26 : 14)}" y2="${y}" stroke="${INK}" stroke-width="${big ? 1.8 : 1}"/>` + (big ? T(x - 8, y + 4, t, { size: 12, anchor: 'end' }) : ''); }
+    for (let t = lo; t <= lo + 12; t += half) { const y = Y(t), big = t % 5 === 0; s += `<line x1="${x}" y1="${y}" x2="${x + (big ? 26 : t % 1 ? 8 : 14)}" y2="${y}" stroke="${INK}" stroke-width="${big ? 1.8 : 1}"/>` + (big ? T(x - 8, y + 4, t, { size: 12, anchor: 'end' }) : ''); }
     s += `<line x1="${x + w / 2 - 30}" y1="${yl}" x2="${x + w + 70}" y2="${yl}" stroke="${DGREEN}" stroke-width="2" stroke-dasharray="5 4" class="sa a-flow"/>` + eye(x + w + 92, yl, DGREEN) + T(x + w + 92, yl + 30, 'eye level', { size: 12, bold: true, fill: DGREEN });
     s += eye(x + w + 92, yl - 70, RED) + T(x + w + 92, yl - 92, 'too high', { size: 12, fill: RED }) + eye(x + w + 92, yl + 74, RED) + T(x + w + 92, yl + 104, 'too low', { size: 12, fill: RED });
     s += lines(78, 120, 'meniscus: read the bottom of the curve', 14, { size: 12, bold: true, fill: BLUE }) + arrow(110, 150, x + w / 2 - 6, yl + 2, BLUE) + T(240, 24, `Reading: ${v} cm³`, { size: 15, bold: true });

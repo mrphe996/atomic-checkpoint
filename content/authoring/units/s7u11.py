@@ -119,7 +119,7 @@ S3_REQ = [
 ]
 S3_PRAC = [
     mc("u11s3p01", "M", "O3", "A tungsten bulb turns ___ of its energy into light.", "15%", [("90%", "LED."), ("80%", "Fluorescent."), ("50%", "No.")]),
-    mc("u11s3p02", "M", "O3", "Holding your hand near a lamp feels warm because…", "some energy is wasted as heat", [("light is cold", "No."), ("lamps make sound", "No."), ("energy is created", "No.")]),
+    mc("u11s3p02", "M", "O3", "The air near a lamp feels warm because…", "some energy is wasted as heat", [("light is cold", "No."), ("lamps make sound", "No."), ("energy is created", "No.")]),
     mc("u11s3p03", "M", "O3", "Most energy transfers…", "waste some energy", [("waste none", "No."), ("create energy", "No."), ("destroy energy", "No.")]),
     mc("u11s3p04", "H", "O3", "Which wastes the least electricity?", "LED", [("Tungsten bulb", "Most waste."), ("Fluorescent", "More waste."), ("All the same", "No.")]),
     nm("u11s3p05", "H", "O3", "A motor gets 400 J and gives 300 J of kinetic energy. Wasted energy?", 100, "J"),
