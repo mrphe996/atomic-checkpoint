@@ -2,6 +2,7 @@
 Run: python3 /home/claude/web/test/rangeserver.py web &  then  python3 tests/e2e.py"""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 
 BASE = os.environ.get('BASE', 'http://localhost:8765/')
 SHOTS = os.environ.get('SHOTS', '/tmp/e2e_shots'); os.makedirs(SHOTS, exist_ok=True)
@@ -50,12 +51,12 @@ def no_vi(pg):   # the language picker names each language in its own language; 
     return not VI.search(t)
 
 def signup(pg, email, name='Mai Tran', country='SG', parent=None, school=True):
-    go(pg, 'signup'); pg.fill('#suName', name); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1')
+    go(pg, 'signup'); account(pg, name, email)
     pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6')
     pg.fill('#suSchool', 'Singapore International School' if school else 'Home learner')
     if parent: pg.fill('#suParent', parent)
-    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
-    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(300)
+    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
+    pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(300)
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
@@ -73,9 +74,9 @@ with sync_playwright() as p:
     go(pg, 'pricing'); t = txt(pg)
     ok('One payment' in t.replace('one payment', 'One payment') and 'US$49' in t and 'US$119' in t and 'VAT' in t and 'Dodo Payments' in t, '1c Pricing shows the 6-month and 1-year plans, VAT/GST note and Dodo Payments as reseller')
     go(pg, 'privacy'); t = txt(pg)
-    ok('In force from 16 December 2026' in t and "Children’s code" in t and 'parent or guardian email' in t, '1d Privacy notice covers the Children’s code and the optional parent email')
+    ok('Trẻ em và sự đồng ý' in t and 'Anthropic' in t and 'Dữ liệu được giữ bao lâu' in t, '1d Privacy notice, Vietnamese first: consent for children, who receives data, how long it is kept')
     pg.evaluate("location.hash='refund'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
-    ok('No refunds for a change of mind' in t and 'billing@camday.academy' in t and '7 working days' in t, '1d2 Refund and after-sales policy: no refund for a change of mind, refund cases, billing@ and 7 working days')
+    ok('Khi chỉ là đổi ý' in t and 'billing@camday.academy' in t and '7 ngày làm việc' in t and 'Đổi gói trong 7 ngày đầu' in t, '1d2 Refund and after-sales policy: change of plan, refund cases, change of mind, billing@ and 7 working days')
     pg.evaluate("location.hash='contact'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
     ok(all(a in t for a in ['support@camday.academy', 'billing@camday.academy', 'legal@camday.academy', 'privacy@camday.academy', '0333 373 106', '0110603466']), '1d3 Contact page: company, tax code, hotline and the four email addresses')
     go(pg, 'parent'); ok(h(pg) == '#home', '1e Old parent-area link goes to the home page')
@@ -101,19 +102,19 @@ with sync_playwright() as p:
     pg.screenshot(path=f'{SHOTS}/02_guest_home.png', full_page=True)
 
     # ---------- 2. four-step student sign-up: account → about you and your school → ONE stage → plan ----------
-    go(pg, 'signup'); pg.fill('#suName', 'Mai Tran'); pg.fill('#suEmail', 'bad'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_timeout(200)
+    go(pg, 'signup'); pg.click('#whoSelf'); pg.fill('#suName', 'Mai Tran'); pg.fill('#suEmail', 'bad'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_timeout(200)
     ok('valid email' in pg.inner_text('.err'), '2a Step 1 checks the email')
-    pg.fill('#suEmail', 'mai@example.com'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Mai Tran', 'mai@example.com')
     pg.click('#suNext2'); pg.wait_for_timeout(200); ok('year of birth' in pg.inner_text('.err'), '2b Step 2 needs year of birth and school year')
-    pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.click('#suNext2'); pg.wait_for_timeout(200)
-    ok('name of your school' in pg.inner_text('.err') and pg.query_selector('#suCountry') is None and pg.get_attribute('#suSchool', 'type') == 'text', '2c The student types their school (no country or school list)')
-    pg.fill('#suSchool', 'Hanoi International School'); pg.fill('#suTown', 'Hanoi'); pg.fill('#suParent', 'mai@example.com'); pg.click('#suNext2'); pg.wait_for_timeout(200)
+    pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6')
+    ok(pg.query_selector('#suCountry') is None and pg.get_attribute('#suSchool', 'type') == 'text', '2c The student types their school if they like (no country or school list)')
+    pg.fill('#suSchool', 'Hanoi International School'); pg.fill('#suParent', 'mai@example.com'); pg.click('#suNext2'); pg.wait_for_timeout(200)
     ok('different from your own' in pg.inner_text('.err'), '2d Parent email must differ from the student email')
     pg.fill('#suParent', 'mum@example.com'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
     ok(pg.eval_on_selector('.su-stage.on', 'e=>e.dataset.stage') == '7' and len(pg.query_selector_all('.su-stage')) == 9, '2c2 Step 3 offers Stages 1–9 and suggests Stage 7 for Year 7 / Grade 6')
-    pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan')
+    pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg, 'weekly_report', 'ai_text')); pg.wait_for_selector('.su-plan')
     ok(pg.query_selector('.su-plan[data-plan="7"]') is not None and pg.inner_text('#suTotal').strip() != '', '2c3 Step 4 shows the plans with a price and total')
-    pg.click('.su-plan[data-plan="7"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(400)
+    pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(400)
     learner = pg.evaluate('Core.cur().learner')
     ok(learner['parent_email'] == 'mum@example.com' and 'Hanoi International School' in (learner['school_other'] or '') and learner['grade'] == 'Year 7 / Grade 6' and learner['stage'] == 7 and pg.evaluate('Core.myCourses()') == [7], '2e Learner saved with the typed school, school year, Stage 7, the Science 7 course and parent email')
     ok(not pg.evaluate('Core.enrolled(8)') and not pg.evaluate('Core.enrolled(17)'), '2e2 Every other course is locked (one stage per learner)')
@@ -194,8 +195,8 @@ with sync_playwright() as p:
     pg.click('#whoBtn'); pg.wait_for_timeout(200); ok(pg.is_visible('#userMenu') and pg.query_selector('#userMenu #signOut') is not None, '7b Avatar opens the account menu')
     go(pg, 'settings'); pg.wait_for_selector('#setNick')
     ok(pg.query_selector('#setBoard') is not None and not pg.is_checked('#setBoard') and 'Show my nickname on leaderboards' in txt(pg), '7c Settings has the leaderboard nickname switch, off by default (Progress Check leaderboards)')
-    pg.fill('#setParent', ''); pg.fill('#setNick', 'Maisy'); pg.click('#setSave'); pg.wait_for_timeout(500)
-    l0 = pg.evaluate("Backend.learners().then(l=>l[0])"); ok(l0['parent_email'] is None and l0['nickname'] == 'Maisy', '7e Student can remove the parent email and change nickname')
+    pg.fill('#setNick', 'Maisy'); pg.click('#setSave'); pg.wait_for_timeout(500); pg.click('#ch-weekly_report'); pg.wait_for_timeout(500)
+    l0 = pg.evaluate("Backend.learners().then(l=>l[0])"); ok(l0['parent_email'] is None and l0['nickname'] == 'Maisy', '7e Student can switch the reports off (no parent email is kept) and change nickname')
     pg.screenshot(path=f'{SHOTS}/06_settings.png', full_page=True)
 
     # ---------- 8. certificate ----------
@@ -235,7 +236,7 @@ with sync_playwright() as p:
     sw = mp.evaluate('document.documentElement.scrollWidth'); ok(sw <= 392, f'11b Mobile landing has no sideways scroll ({sw}px)')
     signup(mp, 'kim@example.com', 'Kim Lee', 'XX', school=False)
     langs = []
-    for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'settings', 'pricing', 'help', 'privacy-kids']:
+    for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'pricing', 'help']:   # Settings and the policies speak Vietnamese first, on purpose
         go(mp, r); langs.append((r, no_vi(mp)))
     ok(all(x for _, x in langs), '11c No Vietnamese text on any screen ' + str([r for r, x in langs if not x]))
     for r in ['home', 'profile', 'signup']:

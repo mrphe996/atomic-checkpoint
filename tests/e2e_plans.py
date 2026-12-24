@@ -2,13 +2,14 @@
 Pricing page, landing sections, the sign-up plan step, the order summary, and the Tutor gate."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def signup(pg, email, term):
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#suName')
-    pg.fill('#suName', 'Minh Tran'); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#whoParent')
+    account(pg, 'Minh Tran', email); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=6); pg.select_option('#suGrade', index=6); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); pg.wait_for_selector('#termPick')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); permissions(pg); pg.wait_for_selector('#termPick')
     pg.click(f'.termcard[data-term="{term}"]'); pg.wait_for_selector(f'.termcard.on[data-term="{term}"]')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}, locale='vi-VN'); errs = []   # a Vietnamese browser still starts in English
@@ -41,13 +42,13 @@ with sync_playwright() as p:
     s = pg.inner_text('#planSum')
     ok('Science Stage 7' in s and len(pg.query_selector_all('#planSum li.yr')) == 2 and 'Tutor Camday' in s and 'Unit experiments' in s and pg.inner_text('#sumEnd') != '', 'S2 The order summary lists the plan, courses, end date and everything included')
     pg.click('.su-plan[data-plan="17"]'); ok(pg.inner_text('#suTotal').strip() == 'US$133', 'S3 Two subjects for 1 year: US$133')
-    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
+    pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
     e = pg.evaluate("Core.S.enrolments.map(x => [x.stage, x.term, !!x.expires_at])")
     ok(sorted(e) == [[7, '12m', True], [17, '12m', True]] and pg.evaluate("Core.hasTutor()"), 'S4 The 1-year enrolment has its term and end date, and opens the Tutor')
     # sign-up, 6 months
     signup(pg, 'half@example.com', '6m'); pg.click('.su-plan[data-plan="7"]')
     ok(pg.inner_text('#suTotal').strip() == 'US$49' and len(pg.query_selector_all('#planSum li.no')) == 2 and 'not in this plan' in pg.inner_text('#planSum'), 'S5 Six months: US$49, and the summary says the Tutor is not included')
-    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
+    pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(800)
     ok(pg.evaluate("Core.S.enrolments[0].term") == '6m' and not pg.evaluate("Core.hasTutor()") and pg.query_selector('#tutorDock') is None, 'S6 The 6-month plan has no Tutor')
     pg.evaluate("Core.S.enrolments[0].expires_at = new Date(Date.now() + 5 * 864e5).toISOString(); location.hash='plans'"); pg.wait_for_timeout(300); pg.evaluate("location.hash='home'"); pg.wait_for_selector('#planEnd', timeout=10000)
     ok('Gói học kết thúc ngày' in pg.inner_text('#planEnd') and pg.query_selector('#planEnd a[href="#plans"]') is not None, 'H1 Home page says when a plan is about to end, with a link to the plans')

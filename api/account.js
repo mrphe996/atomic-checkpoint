@@ -1,10 +1,11 @@
 // Parent data rights (UK GDPR, Singapore PDPA, Vietnam PDPL):
 // GET  /api/account?export=1        → every row about this family as one JSON download
-// POST /api/account { confirm: "DELETE MY ACCOUNT" } → deletes the auth user; foreign keys cascade to all family data.
+// POST /api/account { confirm: "DELETE MY ACCOUNT" } → deletes the auth user; foreign keys cascade to all family data;
+// paid orders and the permissions given stay apart in public.closed_accounts for 3 years (trigger keep_on_close).
 import { send, readJson, getUser, db, env } from './_lib/supa.js';
 
-const TABLES = [['profiles', 'id'], ['consents', 'parent_id'], ['learners', 'parent_id'], ['subscriptions', 'parent_id'], ['reports', 'reporter_id'], ['notifications', 'parent_id']];
-const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'events'];
+const TABLES = [['profiles', 'id'], ['consents', 'parent_id'], ['learners', 'parent_id'], ['subscriptions', 'parent_id'], ['reports', 'reporter_id'], ['notifications', 'parent_id'], ['ai_marks', 'user_id'], ['paper_attempts', 'user_id']];
+const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'events', 'enrolments', 'bank_txns', 'challenge_practice', 'test_starts', 'weekly_snapshots', 'email_outbox', 'push_subs'];
 
 export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];

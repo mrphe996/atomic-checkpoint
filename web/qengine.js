@@ -548,7 +548,7 @@
   // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave)
   function speak(t) { return new Promise(res => { try { const ss = window.speechSynthesis; if (!ss) return res('spoken-end'); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onend = u.onerror = () => res('spoken-end'); ss.speak(u); } catch (e) { res('spoken-end'); } }); }
   // the "Check my working" button: take or choose a photo, shrink it, send it, show the teacher-style reply under the question
-  const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', busy: 'The photo could not be read right now. Please try again.' };
+  const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', consent: 'Photos are switched off. A parent can allow them in Settings.', busy: 'The photo could not be read right now. Please try again.' };
   function shrink(file) { return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file);
     im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.8)); };

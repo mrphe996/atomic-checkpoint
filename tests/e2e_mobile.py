@@ -4,6 +4,7 @@ that the header fits, and that buttons and links do not sit on top of each other
 Run with the default config: `node tools/write-config.mjs`."""
 import os
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 
@@ -32,9 +33,9 @@ CHECK = r"""
 """
 def signup(pg):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Mo Bile'); pg.fill('#suEmail', 'mobile@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Mo Bile', 'mobile@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.check('#suTerms')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]');
     ok(not pg.evaluate(CHECK), 'M0 The last sign-up step fits the phone screen')
     pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(500)
 def unlock(pg):

@@ -33,12 +33,12 @@ with sync_playwright() as p:
     pg.click('#orgTab-classes'); pg.wait_for_selector('#orgClassName'); pg.fill('#orgClassName', '7A'); pg.select_option('#orgClassStage', '7')
     pg.select_option('#orgClassTeacher', label='lan@abc.edu.vn'); pg.click('#orgClassSave'); pg.wait_for_selector('.orgclass')
     ok('7A' in pg.inner_text('#orgClasses') and 'lan@abc.edu.vn' in pg.inner_text('#orgClasses'), 'S3 The manager makes class 7A (Stage 7) for the teacher')
-    pg.click('.orgclass'); pg.wait_for_selector('#orgAddNames'); pg.fill('#orgAddNames', 'Nguyễn Minh An\nNguyen Minh An\nTrần Thu Hà'); pg.click('#orgAddBtn'); pg.wait_for_selector('#orgMade')
+    pg.click('.orgclass'); pg.wait_for_selector('#orgAddNames'); pg.fill('#orgAddNames', 'Nguyễn Minh An\nNguyen Minh An\nTrần Thu Hà'); pg.click('#orgAddBtn'); pg.wait_for_timeout(300); ok(pg.query_selector('#orgMade') is None, 'S3b No student logins before the school says the parents agreed'); pg.check('#orgConsent'); pg.click('#orgAddBtn'); pg.wait_for_selector('#orgMade')
     made = pg.inner_text('#orgMade'); rows = pg.query_selector_all('#orgMade tr')
     ok('an.nguyen@abc' in made and 'an.nguyen2@abc' in made and 'ha.tran@abc' in made and len(rows) == 4, 'S4 Three logins made from the names, the duplicate numbered, accents removed')
     ok(pg.query_selector('#orgSlips') is not None and pg.query_selector('#orgCsv') is not None, 'S4 Print login slips and Download the list are offered')
     spw = pg.inner_text('#orgMade tr:nth-child(2) td:nth-child(3)')
-    pg.fill('#orgAddNames', '\n'.join(f'Học Sinh {i}' for i in range(48))); pg.click('#orgAddBtn'); pg.wait_for_timeout(500)
+    pg.fill('#orgAddNames', '\n'.join(f'Học Sinh {i}' for i in range(48))); pg.check('#orgConsent'); pg.click('#orgAddBtn'); pg.wait_for_timeout(500)
     ok('not enough free seats' in pg.inner_text('#main') and pg.evaluate("Backend.org.me().then(x=>x.org.used)") == 3, 'S6 A batch that passes the 50 seats is refused whole (still 3 used)')
 
     # a student logs in with the slip

@@ -4,6 +4,7 @@ the total). Checks every section of the units listed in UNITS (default Stage 7 U
 Run with the default config: `node tools/write-config.mjs`, then `python3 tests/e2e_video.py`."""
 import os, json, subprocess
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); WEB = os.path.join(os.path.dirname(__file__), '..', 'web')
 UNITS = [tuple(int(v) for v in u.split(":")) for u in os.environ.get("UNITS", "7:3").split(",")]; LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
@@ -14,9 +15,9 @@ def silences(path):
     return list(zip(s, e))
 def signup(pg):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Vic Video'); pg.fill('#suEmail', 'video@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Vic Video', 'video@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
 FILL = """(sid)=>{const st=Core.cur(); for (const s of Core.C.sections){ if (s.id===sid) break; const vs=Core.vstate(st,s.id);
   s.stops.forEach(x=>vs.stops[x.id]={done:true,ok:true,tries:1,sim:true}); vs.completed=true; vs.pos=0;
   s.req.forEach(q=>st.items[q.id]={done:true,ok:true,tries:1,score:1,sim:true}); } Core.persist();}"""

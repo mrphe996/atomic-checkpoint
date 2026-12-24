@@ -1,7 +1,8 @@
 // POST /api/submit-test  { learnerId, unit, form, answers, clientKey, meta: { leaves, auto } }
 // Marks a Unit Test or an end-of-year exam on the server: answer keys never reach the browser before submission.
 // The exam room is timed from the moment the paper was opened (api/start-test.js).
-import { send, readJson, getUser, db, loadUnit, loadPack, ownsLearner, Rules, rowToAttempt } from './supa.js';
+import { send, readJson, getUser, db, loadUnit, loadPack, ownsLearner, Rules, rowToAttempt, may } from './supa.js';
+import { hide } from './hide.js';
 import { aiGrade, confident } from './ai-mark.js';
 import { isChallenge, practised } from './challenge.js';
 
@@ -78,8 +79,8 @@ export async function handle(req, f = fetch) {
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
   const ans = { ...answers }; let marked = paper;
   const paras = paper.filter(q => q.type === 'para' && !q.voided && typeof answers[q.id] === 'string' && answers[q.id].trim());
-  if (paras.length) {
-    const res = await Promise.all(paras.map(q => aiGrade(q, String(answers[q.id]).slice(0, 3000), f)));
+  if (paras.length && await may(learnerId, 'ai_text', f)) {   // no yes to AI: a teacher marks it, as before AI
+    const res = await Promise.all(paras.map(q => aiGrade(q, hide(answers[q.id], learner).slice(0, 3000), f)));
     const sure = new Set();
     paras.forEach((q, i) => { const g = res[i]; if (g.ai) { ans[q.id] = { text: String(answers[q.id]), ai: g.ai, conf: g.confidence, fb: g.fb || '' }; if (confident(g)) sure.add(q.id); } });
     marked = paper.map(q => (sure.has(q.id) ? { ...q, teacher: false } : q));

@@ -1,0 +1,103 @@
+"""The family rules in the browser (preview): who may sign up, the code, permissions, the child's own yes, orders and contracts, taking permissions back.
+python3 tests/e2e_family.py  (needs `node tools/dev-server.mjs`; PHONE=1 for a phone screen, SHOT=<folder> for pictures)"""
+import sys, os, json, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from playwright.sync_api import sync_playwright
+from family_help import account, permissions, child_yes
+B = os.environ.get('BASE', 'http://localhost:8765/'); SHOT = os.environ.get('SHOT'); bad = []; n = 0
+Y = datetime.date.today().year
+def ok(c, t):
+    global n; n += 1; print(('ok   ' if c else 'FAIL ') + t); c or bad.append(t)
+def shot(pg, name, full=True):
+    w = pg.evaluate('document.documentElement.scrollWidth - innerWidth'); w > 0 and ok(False, f'{name}: {w}px wider than the screen')
+    if SHOT: pg.screenshot(path=f'{SHOT}/{name}.png', full_page=full)
+def data(pg): return pg.evaluate("Core.S.choices.slice().reverse().reduce((o, c) => Object.assign(o, { [c.kind]: c.given }), {})")
+def learner(pg): return pg.evaluate("(({consent_status, nickname, certificate_name, leaderboard_opt_in, report_weekly, parent_email}) => ({consent_status, nickname, certificate_name, leaderboard_opt_in, report_weekly, parent_email}))(AtomicApp.st.learner)")
+def go(pg, r): pg.evaluate(f"location.hash = '{r}'"); pg.wait_for_timeout(450)
+def fresh(b, payos=False, **kw):
+    ctx = b.new_context(viewport={'width': 390, 'height': 844} if os.environ.get('PHONE') else {'width': 1180, 'height': 900}, reduced_motion='reduce', **kw); pg = ctx.new_page(); pg.errs = []
+    pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+    if payos: ctx.route('**/config.js', lambda r: r.fulfill(content_type='text/javascript', body=r.fetch().text() + "\nATOMIC_CONFIG.payos = true; ATOMIC_CONFIG.vietqr = Object.assign(ATOMIC_CONFIG.vietqr || {}, { course: 1250000, bundle: 2990000, vat: 10, off12: 30 });"))
+    pg.goto(B + '?reset=1#signup'); return pg
+def signup(pg, email, years, *opts, who='parent', stage=7):
+    account(pg, 'Trần Thị Mai' if who == 'parent' else 'Lê Minh Cam', email, who)
+    if who == 'parent': pg.fill('#suChild', 'An')
+    pg.select_option('#suYear', str(Y - years)); pg.select_option('#suGrade', index=4)
+    if years == 16: pg.select_option('#su16', 'no' if who == 'parent' else 'yes')
+    pg.click('#suNext2'); pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); permissions(pg, *opts)
+def finish(pg, plan='7'):
+    pg.click(f'.su-plan[data-plan="{plan}"]'); pg.click('#suBtn'); pg.wait_for_function("Core.S.me && !location.hash.startsWith('#signup')"); pg.wait_for_timeout(700)
+
+with sync_playwright() as p:
+    b = p.chromium.launch(channel='chrome', args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'])
+    # a child alone: told to fetch a parent, nothing kept
+    pg = fresh(b); pg.wait_for_selector('#whoChild'); before = pg.evaluate("JSON.stringify(localStorage)"); pg.click('#whoChild')
+    ok('Camday không lưu gì' in pg.inner_text('#askParent') and not pg.query_selector('#suName'), 'under 16 alone: no form, a link for the parent')
+    ok(pg.evaluate("JSON.stringify(localStorage)") == before, 'nothing is kept about the child'); shot(pg, 'ask')
+    # the address is checked, and a parent of a 16-year-old is sent the other way
+    pg.click('#whoParent'); pg.fill('#suName', 'Trần Thị Mai'); pg.fill('#suEmail', 'mai@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suCode')
+    pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_function("/chưa đúng/.test(document.querySelector('.codebox .err').textContent)"); ok(not pg.query_selector('#suYear'), 'a wrong code goes no further'); shot(pg, 'code')
+    pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#suYear')
+    ok(pg.query_selector('#suSchool') and not pg.query_selector('#suTown') and not pg.query_selector('#suParent'), 'the school is optional, the town is not asked')
+    pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 16)); pg.select_option('#suGrade', index=6); pg.click('#suNext2'); ok('16 tuổi chưa' in pg.inner_text('.err'), 'year of 16: asks whether the birthday has passed')
+    pg.select_option('#su16', 'yes'); pg.click('#suNext2'); ok('tự đăng ký' in pg.inner_text('.err'), 'already 16: the learner registers alone'); shot(pg, 'child')
+    pg.select_option('#suYear', str(Y - 10)); pg.click('#suNext2'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.click('#plSkip'); pg.wait_for_selector('#suTerms')
+    ok(pg.evaluate("[...document.querySelectorAll('#agreeForm input')].every(x => !x.checked) && document.querySelectorAll('#agreeForm input').length === 8"), 'eight boxes, none ticked in advance'); shot(pg, 'permissions')
+    pg.click('#suNext4'); ok('Cần để học' in pg.inner_text('.signup > .err'), 'the three needed ones are asked for')
+    pg.check('#suOpt-ai_text'); pg.check('#suOpt-weekly_report'); permissions(pg); finish(pg)
+    # waiting for the child
+    ok(learner(pg) == {'consent_status': 'pending', 'nickname': 'An', 'certificate_name': None, 'leaderboard_opt_in': False, 'report_weekly': True, 'parent_email': 'mai@example.com'}, 'the profile holds a nickname only and waits for the child')
+    ok(pg.query_selector('#childGate') is not None, '10 years old: the child is asked first'); shot(pg, 'gate')
+    for r in ('v-3-1', 'ex-3-1', 'test', 'pc', 'words'): go(pg, r); ok(pg.query_selector('#childGate') is not None, f'closed before the yes: #{r}')
+    ok(pg.evaluate("Object.values((JSON.parse(localStorage.getItem('atomic.v2')).progress || {})[AtomicApp.st.id] || {}).every(u => !Object.keys(u.items || {}).length && !Object.keys(u.video || {}).length)"), 'no learning is stored before the yes')
+    for r in ('plans', 'settings', 'terms', 'privacy-kids'): go(pg, r); ok(pg.query_selector('#childGate') is None, f'open for the parent: #{r}')
+    go(pg, 'home'); pg.click('#childNo'); pg.wait_for_selector('#childAsk'); ok(learner(pg)['consent_status'] == 'pending' and pg.evaluate("Backend.choices(AtomicApp.st.id).then(r => r[0].kind === 'child_yes' && r[0].given === false)"), 'the child may ask first, and that is logged')
+    child_yes(pg); ok(learner(pg)['consent_status'] == 'approved', 'the child says yes'); go(pg, 'v-3-1'); ok(pg.query_selector('#childGate') is None, 'and the lessons open')
+    d = data(pg); ok(d['ai_text'] and d['weekly_report'] and not d['voice'] and not d['ai_photo'] and not d['leaderboard'], 'only what the parent ticked is on')
+    ok(pg.evaluate("(async()=>{ try { await navigator.mediaDevices.getUserMedia({audio:true}); return 'on' } catch (e) { return e.name } })()") == 'NotAllowedError', 'the microphone stays off')
+    # Settings: on needs the parent's code, off does not
+    go(pg, 'settings'); pg.wait_for_selector('#choicesCard'); shot(pg, 'settings')
+    pg.click('#ch-voice'); pg.wait_for_selector('.modal #suCode'); ok('m***@example.com' in pg.inner_text('.modal'), 'the code goes to the parent, the address half hidden'); shot(pg, 'switch', False)
+    pg.fill('.modal #suCode', '000000'); pg.click('.modal #suCodeOk'); pg.wait_for_timeout(300); ok(not pg.evaluate("Core.may('voice')"), 'a guess does not switch it on')
+    pg.fill('.modal #suCode', '123456'); pg.click('.modal #suCodeOk'); pg.wait_for_function("Core.may('voice')"); ok(pg.evaluate("(async()=>{ const s = await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(t => t.stop()); return true })()"), 'with the code the microphone works')
+    pg.wait_for_selector('#ch-ai_text:checked'); pg.click('#ch-ai_text'); pg.wait_for_function("!Core.may('ai_text')"); ok(not pg.query_selector('.modal'), 'off at once, no code')
+    pg.wait_for_selector('#ch-weekly_report:checked'); pg.click('#ch-weekly_report'); pg.wait_for_function("!Core.may('weekly_report')"); pg.wait_for_timeout(200); ok(learner(pg)['parent_email'] is None and not learner(pg)['report_weekly'], 'no reports: no address kept for them')
+    ok(pg.query_selector('#setBoard').is_disabled(), 'the child cannot show the nickname without the parent')
+    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Learner · The child says yes: đồng ý / yes' in log and 'Parent · Study reports for the parent: đồng ý / yes' in log, 'the log says who chose what'); ok('2026-12-24' in log, 'and for which version')
+    ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
+
+    # 6: the parent decides alone
+    pg = fresh(b); signup(pg, 'six@example.com', 6); finish(pg); ok(learner(pg)['consent_status'] == 'approved' and pg.query_selector('#childGate') is None, '6 years old: no question to the child'); pg.context.close()
+    # just 16: alone, decides alone, reports need an address
+    pg = fresh(b); signup(pg, 'teen@example.com', 16, 'leaderboard', who='self'); finish(pg); l = learner(pg)
+    ok(l['consent_status'] == 'not_required' and l['nickname'] == 'Cam' and l['leaderboard_opt_in'], '16: own account, own choice')
+    go(pg, 'settings'); pg.click('#ch-voice'); pg.wait_for_function("Core.may('voice')"); ok(not pg.query_selector('.modal'), '16: no code needed'); pg.context.close()
+
+    # an account a child made before the rules: a reminder, the parent confirms, results are kept, then the child is asked
+    pg = fresh(b); pg.evaluate("(async()=>{ await Backend.signUp({email:'old@example.com',password:'password123',name:'Bo Old',birthYear:new Date().getFullYear()-12,grade:'Year 7',stage:7}); Core.S; const k=Object.keys(localStorage).find(k=>/accounts/.test(localStorage[k])); const D=JSON.parse(localStorage[k]); D.accounts['old@example.com'].consents=[]; localStorage[k]=JSON.stringify(D); })()"); pg.goto(B + '#home'); pg.wait_for_selector('#familyBanner'); shot(pg, 'banner', False)
+    pg.evaluate("Backend.saveProgress(AtomicApp.st.id, 'stage7-unit03', { items: { q1: { done: true } }, days: [] })"); pg.click('#familyBanner a'); pg.wait_for_selector('#cfName'); shot(pg, 'confirm')
+    pg.fill('#cfName', 'Phạm Bố'); pg.fill('#cfEmail', 'bo@example.com'); [pg.check(i) for i in ('#suGuardian', '#suTerms', '#suData')]; pg.click('#cfNext'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); child_yes(pg)
+    ok(learner(pg)['consent_status'] == 'approved' and pg.query_selector('#familyBanner') is None and pg.evaluate("Backend.loadProgress(AtomicApp.st.id, 'stage7-unit03').then(p => !!p.items.q1)"), 'an older account: confirmed, nothing lost'); pg.context.close()
+
+    # the order, the contract, asking for a refund
+    pg = fresh(b, payos=True); signup(pg, 'buy@example.com', 9); pg.click('.su-plan[data-plan="17"]'); pg.click('#suBtn'); pg.wait_for_selector('#orderBox'); t = pg.inner_text('#orderBox')
+    for x in ('Toán Stage 7', 'Ngày bắt đầu', 'Ngày hết hạn', '1.250.000đ', '125.000đ', '1.375.000đ', 'không tự gia hạn'): ok(x in t, 'the order shows ' + x)
+    shot(pg, 'order'); pg.click('#payosPay'); ok('tích ô đồng ý' in pg.inner_text('#payos .err') and not pg.evaluate("Backend.orders(AtomicApp.st.id).then(o => o.length)"), 'no order without the tick')
+    pg.click('#orderEdit'); pg.wait_for_selector('#termPick'); ok(pg.url.endswith('#plans-1'), 'the order can be changed'); go(pg, 'plans-4'); pg.wait_for_selector('#orderAgree')
+    pg.check('#orderAgree'); pg.click('#payosPay'); pg.wait_for_selector('#paidWelcome', timeout=20000); ok(learner(pg)['consent_status'] == 'pending', 'paid while the child has not been asked yet')
+    pg.evaluate("document.querySelectorAll('.modal-bg').forEach(x => x.remove())"); go(pg, 'settings'); pg.wait_for_selector('#ordersCard a'); pg.click('#ordersCard a'); pg.wait_for_selector('#contract'); c = pg.inner_text('#contract'); shot(pg, 'contract')
+    for x in ('Hợp đồng cung cấp dịch vụ học trực tuyến', '0110603466', 'Trần Thị Mai', 'buy@example.com', '1.375.000đ', 'Đổi gói, dừng gói', 'Bảo vệ dữ liệu cá nhân', '2026-12-24', datetime.date.today().strftime('%-d/%-m/%Y')): ok(x.lower() in c.lower(), 'the contract has ' + x)
+    with pg.expect_download() as dl: pg.click('#contractSave')
+    f = open(dl.value.path(), encoding='utf-8').read(); ok(dl.value.suggested_filename.startswith('Hop-dong-Camday-') and 'Trần Thị Mai' in f and '15. Ngôn ngữ' in f, 'and can be downloaded whole')
+    pg.click('#contractAsk'); pg.fill('#askWhy', 'Chọn nhầm Stage'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#requestReceipt'); ok('Mã yêu cầu' in pg.inner_text('#requestReceipt') and pg.evaluate("Backend.reports().then(r => r[0].kind + r[0].message)").startswith('refundĐơn '), 'a request gets a number and carries the sums'); shot(pg, 'receipt', False)
+    U = lambda *a: pg.evaluate("a => AtomicApp.family.unused(a[0], a[1], a[2], new Date(a[3]))", list(a))
+    ok(U(1375000, '2027-01-01T10:00', '2027-07-02T10:00', '2027-03-02T23:59') == {'all': 182, 'left': 122, 'back': 922000}, 'unused part: the example of the policy'); ok(U(1375000, '2027-01-01', '2027-07-02', '2027-01-01T08:00')['back'] == 1375000 and U(1375000, '2027-01-01', '2027-07-02', '2027-09-01')['back'] == 0, 'first day: all of it; after the end: nothing')
+    ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
+
+    # policy pages: Vietnamese first, English one press away; every inner link leads somewhere
+    pg = fresh(b)
+    for r in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'cookies', 'contact'):
+        go(pg, r); pg.wait_for_selector('#legalLang'); vi = pg.inner_text('h1'); shot(pg, 'legal-' + r); pg.click('#legalLang'); pg.wait_for_timeout(350); en = pg.inner_text('h1'); ok(vi != en and 'Draft' in pg.inner_text('#legalVer'), f'#{r}: {vi} / {en}'); pg.click('#legalLang'); pg.wait_for_timeout(250)
+        for h in set(pg.evaluate("[...document.querySelectorAll('#main a[href^=\"#\"]')].map(a => a.getAttribute('href').slice(1))")): ok(h in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'contact', 'pricing', 'help', 'cookies'), f'link #{h}')
+    ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); b.close()
+print(f'{n - len(bad)} of {n} passed'); sys.exit(1 if bad else 0)
