@@ -273,11 +273,21 @@ def differ(o, n):
     m[:11] = m[133:] = False; return m
 
 
+def tails(old, caps, c):
+    """speech that goes although its sentence is not replaced (the window of M62 first began inside "0.25" and took "two five" away)"""
+    e = np.sqrt((old[:len(old) // 240 * 240].reshape(-1, 240) ** 2).mean(1)); out = []
+    for p, q in c["mute"]:
+        first = next((t for t, _ in caps if t >= p - .3), p); loud = np.quantile(e[int(max(0, p - 6) * 100):int((q + 6) * 100)], .85) * .2
+        s = (e[int(p * 100):max(int(p * 100), int(first * 100) - 8)] > loud).sum() / 100 - sum(max(0, min(first, b) - max(p, a)) for a, b, _ in c.get("keep", []))
+        if s > .12: out.append(f"{s:.2f} s of speech between {p} s and the first replaced sentence ({first} s) go too: is that wanted?")
+    return out
+
+
 def swapped(film, name, c, FPS, total, d):
     """{number: (blocks, new picture)} for the pictures of the film that change"""
     from concurrent.futures import ProcessPoolExecutor
     tag, course, unit, sec = c["film"]; root = os.path.dirname(HERE); lv = next(s for s in json.loads(subprocess.run(["git", "-C", root, "show", f"{BEFORE}:web/content/stage{course}-unit{unit:02d}.json"], capture_output=True, check=True).stdout)["sections"] if s["id"] == sec)["lv"]
-    open(d + "/old.pcm", "wb").write(pcm(film).astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
+    old = pcm(film); [print(f"{name}: {x}") for x in tails(old, lv["captions"], c)]; open(d + "/old.pcm", "wb").write(old.astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
     subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); spans = json.load(open(d + "/res.json"))["spans"]; new, off = {}, []
     with ProcessPoolExecutor(2) as pool:
         def both(numbers): a, b = [pool.submit(shots, f"{d}/{x}.html", FPS, numbers) for x in "ON"]; return a.result(), b.result()
