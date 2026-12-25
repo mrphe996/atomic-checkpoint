@@ -165,7 +165,7 @@ NOTES[(3, "3.2")] = L(
       "Estimate first.",
       "×: total decimal places.",
       "÷: scale both to make the divisor whole.",
-      "Dividing by a number less than 1 increases a positive number."),
+      "Dividing by a number between 0 and 1 makes a positive number bigger."),
     stops=[
         (0, num("m9u03s2k01", "Before you read on: 0.4 × 52?", 20.8, "", "")),
         (4, num("m9u03s2k02", "0.3 × 0.15?", 0.045, "", "")),

@@ -226,7 +226,7 @@ NOTES[(4, "4.3")] = L(
             "A full tank costs **$57.12**. Estimate check: 1.4 × 40 = 56. ✓"]),
     I("Decimal × decimal",
       "The same idea works with two decimals: count the decimal places in **both** numbers.",
-      "0.3 × 0.2: 3 × 2 = 6; there are 1 + 1 = 2 decimal places → **0.06**.",
+      "0.3 × 0.2: 3 × 2 = 6, and tenths × tenths make hundredths: 6 hundredths. That is 1 + 1 = 2 decimal places → **0.06**.",
       "Notice: multiplying a positive number by a number between 0 and 1 makes it **smaller**."),
     Y("Mental multiplying",
       num("m7u04s3t02", "Work out 0.004 × 7.", 0.028, "4 × 7 = 28, then 3 decimal places.", "0.028.", errs=[(0.28, "0.004 has 3 decimal places, so the answer needs 3."), (0.0028, "Only 3 decimal places in total.")])),
@@ -267,7 +267,7 @@ NOTES[(4, "4.3")] = L(
     K("What to remember",
       "Multiply without the points, then count the decimal places in the question.",
       "The answer has the same total number of decimal places.",
-      "Multiplying by a number between 0 and 1 makes the answer smaller.",
+      "Multiplying a positive number by a number between 0 and 1 makes it smaller.",
       "Always estimate to check where the point goes."),
     stops=[
         (0, num("m7u04s3k01", "Before you read on: estimate the cost of 42 litres at $1.36 by working out 40 × 1.4.", 56, "4 × 14 = 56.", "56.", errs=[(5.6, "40 × 1.4 = 56, bigger than 40."), (560, "1.4 is less than 2: 40 × 1.4 < 80.")])),

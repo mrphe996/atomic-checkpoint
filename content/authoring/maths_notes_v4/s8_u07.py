@@ -436,7 +436,7 @@ NOTES[(7, "7.5")] = L(
       "Write the reciprocal of the fraction (turn it upside down).",
       "Multiply the integer by the reciprocal.",
       "Simplify; write as a mixed number if needed.",
-      "Check: ÷ a proper fraction gives a bigger answer."),
+      "Check: a positive integer ÷ a proper fraction gives a bigger answer."),
     W("Unit fraction",
       "Work out 7 ÷ 1/5.",
       [("7 × 5", ""), ("35", "")],
@@ -469,7 +469,7 @@ NOTES[(7, "7.5")] = L(
     K("What to remember",
       "n ÷ 1/d = n × d.",
       "Divide by a fraction = multiply by its reciprocal.",
-      "The answer is bigger than n.",
+      "When n is positive and the fraction is proper, the answer is bigger than n.",
       "Interpret remainders in context."),
     stops=[
         (0, num("m8u07s5k01", "Before you read on: 6 ÷ 3/8 = ?", 16, "", "16.")),

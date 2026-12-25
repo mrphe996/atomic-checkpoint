@@ -58,7 +58,7 @@ m3u06s1m06 | Is any part left white? | 5 out of 5 is the whole shape, and 5/5 = 
 m3u06s2m01 | Look at the two bars. How many quarters cover the shaded half? | 2 quarters cover one half: 1/2 = 2/4. | 1: One quarter is only half of the shaded part. ;; 3: Three quarters is more than a half.
 m3u06s2m02 | 2/2 is the whole bar. How many quarters fill the whole bar? | A whole has 4 quarters: 2/2 = 4/4. | 2: Two quarters are only half the bar.
 m3u06s2m04 | Look at the two bars. How many tenths cover the shaded half? | Half of 10 is 5, so 1/2 = 5/10. | 2: Two tenths is a small part of the bar. ;; 1: Multiply the top as well as the bottom.
-m3u06s2m06 | The top went from 1 to 2. What must you do to the bottom? | 1 × 2 = 2 on top, so do the same below: 5 × 2 = 10. | 5: Double the bottom too. ;; 6: Multiply, do not add.
+m3u06s2m06 | 1 × what = 2? Multiply the bottom by the same number. | 1 × 2 = 2 on top, so do the same below: 5 × 2 = 10. | 5: Double the bottom too. ;; 6: Multiply, do not add.
 m3u07s1m06 | Find the robin row. Count the marks. | The robin row has 4 single marks, so 4 robins. | 5: Five marks would have a line across. ;; 13: That is the sparrow row. ;; 6: That is the pigeon row.
 m3u07s2m01 | Frequency means how many. Find the apple row. | The apple row shows 5 marks and 2 more: 7. | 10: That is the banana row. ;; 11: That is the mango row. ;; 2: That is the grapes row.
 m3u07s2m02 | Find the mango row. Read the last column. | The mango row shows 5 + 5 + 1 = 11. | 10: That is the banana row. ;; 7: That is the apple row.

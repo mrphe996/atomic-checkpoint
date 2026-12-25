@@ -328,7 +328,7 @@ NOTES[(8, "8.4")] = L(
       "Cancel only after changing ÷ to ×."),
     I("Why it works",
       "Dividing by ⅝ asks 'how many ⅝s fit?'. Dividing by any number b is the same as multiplying by 1/b, and 1 ÷ ⅝ = 8/5.",
-      "Check: 12 × ⅝ = 60/8 = 7½ ✓. Dividing by a fraction less than 1 gives a bigger answer."),
+      "Check: 12 × ⅝ = 60/8 = 7½ ✓. Dividing a positive number by a fraction between 0 and 1 makes it bigger."),
     Y("Divide",
       fr("m9u08s4t02", "Work out 3/4 ÷ 3/8.", 2, 1, "3/4 × 8/3.", "2.")),
     M("How do I divide fractions?",

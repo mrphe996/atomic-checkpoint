@@ -156,7 +156,7 @@ NOTES[(6, "6.2")] = L(
        [("2/4", "")],
        "Find the first wrong line.", id="m3u06s2t04"),
     X("Changing only one number",
-      "Do the same to the top and the bottom."),
+      "Multiply or divide the top and the bottom by the same number. Do not add: 1/2 is not the same as 2/3."),
     T("Real life",
       "Half a pizza is the same as 2 quarters or 4 eighths – however it is cut."),
     K("What to remember",
