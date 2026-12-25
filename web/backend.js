@@ -33,11 +33,11 @@
     async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
       const content = await loadPublic(unit);
       const state = ((D.progress[learnerId] || {})[unit]) || {};
-      const missing = TestRules.missingForTest(content, state, unit); if (missing.length) throw err('locked', { missing });
+      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit); if (missing.length && !tester) throw err('locked', { missing });
       const last = list[list.length - 1];
       if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
       if (last && last.status === 'pending') throw err('awaiting_marking');
-      if (last && !last.passed) { const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done); if (left.length) throw err('review_first', { left }); }
+      if (last && !last.passed) { const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done); if (left.length && !tester) throw err('review_first', { left }); }
       if (form !== TestRules.nextForm(list.length)) throw err('wrong_paper');
       return { content, state };
     }
