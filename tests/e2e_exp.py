@@ -80,12 +80,14 @@ async def play(pg, touch, mode, k):
         if 'every time it pulses' in s['say']: await pulse(lambda: KEY.press('Enter')); continue
         pos = "() => (__want.getAttribute('transform').match(/-?[\\d.]+/g) || []).slice(0, 2).map(Number)"
         if s['role'] == 'slider':
-            down = s['label'].startswith('handle')
-            for _ in range(130):
-                a = (await pg.evaluate(pos))[down]; way = s['to'][down] - a
-                if not down and abs(way) < 1.5: break
-                await KEY.press(('ArrowDown' if way > 0 else 'ArrowUp') if down else 'ArrowRight' if way > 0 else 'ArrowLeft'); b = (await pg.evaluate(pos))[down]
-                if b == a or not down and abs(s['to'][0] - b) >= abs(way): break
+            if s['label'].startswith('handle'):
+                for _ in range(4): await KEY.press('ArrowDown' if s['to'][1] > s['from'][1] else 'ArrowUp')
+            else:
+                for _ in range(130):
+                    a = (await pg.evaluate(pos))[0]; way = s['to'][0] - a
+                    if abs(way) < 1.5: break
+                    await KEY.press('ArrowRight' if way > 0 else 'ArrowLeft'); b = (await pg.evaluate(pos))[0]
+                    if b == a or abs(s['to'][0] - b) >= abs(way): break
             await pg.evaluate('X.still()'); continue
         p0 = await pg.evaluate(pos) if moving else None; await KEY.press('Enter'); await pg.wait_for_timeout(20)
         if not moving or await pg.evaluate('X.held()') != s['label']: await pg.evaluate('X.still()'); continue

@@ -92,7 +92,7 @@
         if (mid === 'safe') return safe.hint;
         if (mid === 'heat') return !burn.on ? { from: [320, 470], say: 'Tap the Bunsen burner to light it.' } : { from: [695, 462], say: 'Press "Take reading" once each minute – listen for the tick.' };
         const k = !placed.melting ? 'melting' : 'boiling', it = k === 'melting' ? fMelt : fBoil, p = G.points.find(q => q[1] === (k === 'melting' ? 0 : 100));
-        return { from: [it.x + 35, it.y - 30], to: p ? G.P(...p) : [770, 200], say: `Drag the ${k} flag onto the flat part of the line at ${k === 'melting' ? '0' : '100'} °C.` };
+        return { from: [it.x + 2, it.y - 12], to: p ? G.P(...p) : [770, 200], say: `Drag the ${k} flag onto the flat part of the line at ${k === 'melting' ? '0' : '100'} °C.` };
       }
       async function demo(a) {
         let line = 0; const say = async t => { a.say(t); if (window.__xpMark) window.__xpMark(line); line++; };

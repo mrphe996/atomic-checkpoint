@@ -73,9 +73,9 @@
       setMode('series');
       function hint(mid) {
         if (mid !== st.mode && !(mid === 'ohm' && st.mode === 'ohm')) { const m = mid === 'ohm' ? 'ohm' : mid; if (st.mode !== m) return { from: [40 + ['series', 'parallel', 'ohm'].indexOf(m) * 190 + 87, 490], say: `Press ${m === 'ohm' ? '"Mystery resistor"' : m[0].toUpperCase() + m.slice(1)}.` }; }
-        if (mid === 'ohm') return st.on !== 'R' ? { from: [vm.x, vm.y], to: [480, 200], say: 'Drag the voltmeter onto the resistor.' } : { from: vS.knobXY(), to: vS.xyOf([2, 4, 8, 6].find(v => !st.ohm[v])), say: 'Change the supply voltage.' };
+        if (mid === 'ohm') return st.on !== 'R' ? { from: [vm.x, vm.y], to: [480, 150], say: 'Drag the voltmeter onto the resistor.' } : { from: vS.knobXY(), to: vS.xyOf([2, 4, 8, 6].find(v => !st.ohm[v])), say: 'Change the supply voltage.' };
         const id = st.seen[st.mode].A ? 'B' : 'A', p = spots().find(s => s[0] === id)[1];
-        return { from: [vm.x, vm.y], to: [p.x, p.y + 80], say: `Drag the voltmeter onto bulb ${id}.` };
+        return { from: [vm.x, vm.y], to: [p.x, p.y + 30], say: `Drag the voltmeter onto bulb ${id}.` };
       }
       async function put(id, hand) { const p = spots().find(s => s[0] === id)[1]; if (hand) await hand([vm.x, vm.y], [p.x, p.y + 30]); vm.place(p.x, p.y + 30); await vmT.take(vm); }
       async function demo(a) {

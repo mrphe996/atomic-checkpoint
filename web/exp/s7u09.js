@@ -51,7 +51,7 @@
       const lime = K.item(add(S('g', {}, lw, S('path', { d: 'M-16 -10v60a16 16 0 0 0 32 0v-60', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M0 50v-90h-40', fill: 'none', stroke: '#8A94A6', 'stroke-width': 4 }))), { label: 'limewater', kind: 'lime', home: [850, 400] });
       add(S('text', { x: 850, y: 500, 'text-anchor': 'middle', class: 'xp-sm2' }, 'limewater'));
       const pop = add(S('text', { x: 0, y: 0, 'text-anchor': 'middle', style: 'font:900 34px system-ui;fill:#E2231A', opacity: 0 }, 'POP!'));
-      const tubeT = T.map(t => K.target(null, [t.x - 50, 100, 100, 270], { label: 'tube ' + t.n, accept: it => ['mg', 'marble', 'splint', 'lime'].includes(it.kind), take: it => use(t, it) }));
+      const tubeT = T.map(t => K.target(null, [t.x - 50, 100, 120, 270], { label: 'tube ' + t.n, accept: it => ['mg', 'marble', 'splint', 'lime'].includes(it.kind), take: it => use(t, it) }));
       async function use(t, it) {
         if (!safe.safe()) return false;
         if (it.kind === 'mg' || it.kind === 'marble') {

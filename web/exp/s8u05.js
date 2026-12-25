@@ -81,7 +81,7 @@
       function hint(mid) {
         if (mid === 'filter') return !st.funnel ? { from: [funnel.x, funnel.y], to: [FX, 340], say: 'Drag the funnel onto the flask.' } : { from: [mix.x, mix.y - 40], to: [FX, 300], say: 'Drag the mixture onto the funnel to pour it.' };
         if (mid === 'evap') return !st.poured ? { from: [FX, 470], to: [DX, DY], say: 'Drag the flask onto the evaporating dish.' } : { from: [DX, 470], say: 'Tap the burner to light it.' };
-        return { from: [paper.x, paper.y + 60], to: [BX, 300], say: 'Hang the paper so the ink spot is just above the water.' };
+        return { from: [paper.x, paper.y + 4], to: [BX, 300], say: 'Hang the paper so the ink spot is just above the water.' };
       }
       async function demo(a) {
         let n = 0; const say = async t => { a.say(t); if (window.__xpMark) window.__xpMark(n); n++; };
