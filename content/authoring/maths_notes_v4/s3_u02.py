@@ -9,7 +9,8 @@ def money(id, prompt, d, c, hint, reason, **kw):
     """an amount like $3.45"""
     s = f"${d}.{c:02d}"
     rx = rf"/^\s*\$?\s*{d}\s*[.,]\s*{c:02d}\s*$/"
-    return short(id, prompt + " Write it like $2.50.", [s, rx], hint, reason, skill="Application", **kw)
+    like = "$4.75" if s == "$2.50" else "$2.50"   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================

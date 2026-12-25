@@ -15,7 +15,8 @@ def hm(id, prompt, h, m, hint, reason, **kw):
 def tm(id, prompt, t, hint, reason, **kw):
     h, m = t.split(":")
     rx = rf"/^\s*0?{int(h)}\s*[:.]\s*{m}\s*$/"
-    return short(id, prompt + " Use the 24-hour clock, like 09:30.", [t, rx], hint, reason, skill="Application", **kw)
+    like = next(x for x in ("09:30", "07:45", "13:10") if not set(x.split(":")) & {h, m})   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Use the 24-hour clock, like {like}.", [t, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================

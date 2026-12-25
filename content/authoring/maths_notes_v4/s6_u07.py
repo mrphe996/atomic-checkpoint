@@ -9,7 +9,8 @@ SH = lambda pts, **k: dict({"kind": "shape", "pts": pts}, **k)
 def hm(id, prompt, h, m, hint, reason, **kw):
     s = f"{h} h {m} min"
     rx = rf"/^\s*{h}\s*(h|hours?|hrs?)\s*(and\s*)?{m}\s*(min|mins|minutes?|m)\s*$/i"
-    return short(id, prompt + " Write it like 2 h 15 min.", [s, rx], hint, reason, skill="Application", **kw)
+    like = next(f"{a} h {b} min" for a, b in ((2, 15), (1, 40), (3, 20)) if a != h and b != m)   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================

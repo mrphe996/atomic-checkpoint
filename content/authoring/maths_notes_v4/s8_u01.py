@@ -26,7 +26,7 @@ NOTES[(1, "1.1")] = L(
       then=["A Venn diagram helps: shared primes go in the overlap. HCF = product of the overlap; LCM = product of everything in the diagram.",
             "Check: HCF × LCM = 6 × 1260 = 7560 = 84 × 90. ✓ (true for any two numbers)"]),
     Y("Prime factors",
-      short("m8u01s1t02", "Write 72 as a product of prime factors in index form (e.g. 2^3 × 3^2).", ["2^3×3^2", "2^3 × 3^2", "2³ × 3²", "2³×3²", "/^\\s*2\\s*(\\^|\\*\\*)?\\s*3\\s*[×x*]\\s*3\\s*(\\^|\\*\\*)?\\s*2\\s*$|^2³\\s*[×x*]\\s*3²$/"],
+      short("m8u01s1t02", "Write 72 as a product of prime factors in index form (e.g. 5^4 × 7).", ["2^3×3^2", "2^3 × 3^2", "2³ × 3²", "2³×3²", "/^\\s*2\\s*(\\^|\\*\\*)?\\s*3\\s*[×x*]\\s*3\\s*(\\^|\\*\\*)?\\s*2\\s*$|^2³\\s*[×x*]\\s*3²$/"],
             "72 = 8 × 9.", "72 = 2³ × 3².")),
     M("How do I find the HCF and LCM using primes?",
       "Write each number as a product of prime factors (factor tree or repeated division).",

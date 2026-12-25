@@ -253,3 +253,11 @@ test('Science 7-9: a question asks only what the film has said by then (ASK-BEFO
     for (const p of [...(q.pairs || []).map(p => `${p.l} ${p.r}`), ...(q.blanks || []).map(plain), ...(q.type === 'short' ? [plain(q.accept)].filter(a => !/^[\d.]/.test(a)) : [])]) { const k = key(p).filter(x => !own.includes(x)), miss = k.filter(x => !said.includes(x) && later.includes(x));
       if (miss.length && miss.length >= .34 * k.length) late.add(`${st} ${s.id} k${i + 1}`); } });
   assert.deepEqual([...late].sort(), Object.values(LEFT).join(', ').split(', ').sort(), 'the film says it only after the question: ask what has been said, or put a line or a look before it, or write down here why it stays'); });
+test('the example that shows how to type an answer tells no part of it, in every typed Maths question (EXAMPLE-ANSWER-01)', () => {
+  const num = s => (String(s).match(/\d+(?:\.\d+)?/g) || []), bad = [];
+  const go = q => { if (Array.isArray(q)) return q.forEach(go); if (!q || typeof q !== 'object') return; Object.values(q).forEach(go);
+    if (q.type !== 'short' || !q.prompt) return; const m = q.prompt.match(/\b(?:like|e\.g\.)\s+([^()?]*?\d[^()?]*?)(?:\)|\.\s*$|\.\s|$|\?)/i), key = (q.accept || []).find(a => a[0] !== '/'); if (!m || !key) return;
+    const own = /10\^/.test(m[1]) ? x => x !== '10' : () => true; if (num(m[1]).filter(own).some(x => num(key).includes(x))) bad.push(`${q.id}: ${m[1]} / ${key}`); };
+  for (const f of fs.readdirSync(new URL('../web/content/', import.meta.url)).filter(f => /^stage1[3-9]-unit\d+\.json$/.test(f))) go(JSON.parse(fs.readFileSync(new URL('../web/content/' + f, import.meta.url))).sections);
+  assert.deepEqual(bad, []);
+});
