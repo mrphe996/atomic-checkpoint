@@ -207,7 +207,7 @@ def main():
         if clip: x["clip"] = film(st, clip)
         s["stops"] = sorted([y for y in s["stops"] if y["id"] != k] + [x], key=lambda y: lv["times"][y["id"]])
     for st, sid, a, b, text, line in NOTES:
-        s = load(st, sid); assert s["rd"]["paras"][0].startswith(line), sid; s["fnotes"] = [{"from": a, "to": b, "t": text}]
+        s = load(st, sid); assert s["rd"]["paras"][0].startswith(line), sid; s["fnotes"] = [{"from": a, "to": b, "t": text, "y": 75}]   # y: under the four lines of the film, above its subtitle
     for st, sid, at, qs, clip, say in CARDS:
         s = load(st, sid); lv = s.get("lv"); c = {}
         if at is not None: pause(lv, at, (st, sid)); c["t"] = at

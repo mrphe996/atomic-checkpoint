@@ -1129,7 +1129,7 @@
       const wait = !v.paused && !has() && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
       vnote.hidden = !wait && !lost; if (wait) vnote.textContent = 'Loading the film…'; track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
       big.hidden = playing || wait || lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
-      const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n && fnote.textContent !== n.t) fnote.textContent = n.t;
+      const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n && fnote.textContent !== n.t) { fnote.textContent = n.t; fnote.style.top = (n.y || 65) + '%'; }
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
     function showStop(x, again) {
       openStop = again ? null : x; panel.innerHTML = ''; const i = s.stops.indexOf(x);
