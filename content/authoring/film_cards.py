@@ -51,8 +51,8 @@ def bare(accept): return [re.sub(r"^/\^\(\?!.*?\(\?:\)", "/^", re.sub(r"^/\^.*\[
 def sure(a, no):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right. no: the known wrong answers, so "steel and aluminium" is not right either
     k = a.rfind("/")
     if a[0] != "/" or a[k - 1] == "$" and a[1] == "^": return a
-    rest, no = a[2:k] if a[1] == "^" else a[1:k], "|".join(map(re.escape, no)); the = r"\s*(?:an?\s+|the\s+)?"
-    both = rf"(?!.*(?:,|\band|\bor|&|\/){the}(?:{no})\W*$)(?!(?:.*\s)?(?:{no})\s*(?:and\b|or\b|&|\/){the}(?:{rest}))" if no else ""
+    rest, no = a[2:k] if a[1] == "^" else a[1:k], "|".join(map(re.escape, no)); the = r"\s*(?:an?\s+|the\s+)?"; inner = re.sub(r"(?<!\\)\((?!\?)", "(?:", rest)   # no brackets that count: \1 is the denial
+    both = rf"(?!.*(?:,|\band|\bor|&|\/){the}(?:{no})\W*$)(?!(?:.*\s)?(?:{no})\s*(?:and\b|or\b|&|\/){the}(?:{inner}))" if no else ""
     if a[1] == "^": return rf"/^{both}(?:){rest}{a[k:]}" if no else a
     return rf"/^{both}(?:(?=(\bno\b(?:\s+[\w'’-]+)?|{DENY}(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{rest}){a[k:]}"
 SIGNS = {"-": "[-−]", "−": "[-−]", "(": r"\(?", ")": r"\)?", ",": "[,;]", ".": "[.,]", ":": "(?::|to)", "×": "[×x*·]", "°": "(?:°|degrees?)"}
