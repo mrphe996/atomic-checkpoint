@@ -73,7 +73,7 @@ with sync_playwright() as p:
         pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===3", timeout=8000); pg.wait_for_timeout(700); unlock(pg)
         run('stage 3', PRIM)
         # a number box: the keypad of a phone has no minus, no fraction bar and no space (PHONE-MINUS-01); a cell of a test may want a word
-        pg.evaluate("""() => { const m = document.querySelector('#main'); m.innerHTML = '<section class="card"><div id="kq" class="qcard"></div></section>';
+        pg.evaluate("""() => { document.querySelectorAll('.storyov').forEach(x => x.remove()); const m = document.querySelector('#main'); m.innerHTML = '<section class="card"><div id="kq" class="qcard"></div></section>';
           for (const q of [{ id: 'k1', type: 'num', prompt: '1 − 2 1/2 = ?', unit: 'cm', units: ['cm', 'm'] }, { id: 'k2', type: 'table', prompt: 'Fill in.', head: ['n', 'value'], rows: [['1', { blank: true }], ['2', { ans: -4 }]] }]) {
             const d = document.createElement('div'); d.id = q.id; document.querySelector('#kq').append(d); QE.renderBody(q, d, { seed: 'x', onChange() { } }); } }""")
         pg.tap('#k1 .numin')
