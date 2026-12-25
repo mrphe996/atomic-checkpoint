@@ -264,6 +264,23 @@
   const whereTo = q => q.ev ? `Read paragraph ${q.ev} again: the answer is there.` : q.listen || q.audio ? 'Listen again. Wait for the words about this question.' : q.ctx ? 'Look back at the text: the answer is there.' : '';
   // Practice, video questions and Unit Tests of Maths and Science. Check Progress papers (qn) and English (ids "e7u…") keep the marking they were reviewed with.
   const ms = q => q.qn == null && !/^e\d+u/.test(String(q.id || ''));
+  const asks = (q, txt) => !!q.follow && new RegExp(q.follow.when, 'i').test(txt);   // the reason typed is not known to be right: the page may ask the learner to choose it
+  /* A pause question where the reason counts (q.says): the answer is cut into statements, and every one must be a known true one about its own subject. A reason
+     that is turned round, denied or made up never passes because it holds the right word; one that is not known is not full marks, and the page then lets the
+     learner choose the reason (q.follow). who = { key: pattern of the name } (the first one is meant until another is named), fix = [[pattern, spelling]], say = { key: [[tag, pattern]], any: the same for sentences that name nobody } (REASON-ONLY-01) */
+  function saysOnly(c, txt) {
+    const t = (c.fix || []).reduce((x, [a, b]) => x.replace(new RegExp(a, 'g'), b), String(txt).toLowerCase()).replace(/[’‘`´]/g, "'").replace(/\bper ?cent\b/g, '%').replace(/\s+%/g, '%').replace(/\b(is|are|was|does|do|has|have|could|would)n't\b/g, '$1 not').replace(/\bcan't\b/g, 'cannot')
+      .replace(/\b(it|that|there|which|they)'(?:s|re)\b/g, (m, w) => w + (w === 'they' ? ' are' : ' is')).replace(/'s\b(?= (?:water|depth|energy|efficiency|column|level|pressure))/g, '').replace(/'s\b/g, ' is').replace(/\bwhich\b/g, '|which').replace(new RegExp(c.cut, 'g'), '|');
+    const keys = Object.keys(c.who), tags = new Set(); let who = keys[0], prev = '', ok = false;
+    for (const p of t.split('|').map(x => x.replace(/["']/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean)) {
+      const k = keys.find(x => new RegExp(`^(?:${c.who[x]})(?![a-z])`).test(p)); let rest = p;
+      if (k) { who = k; tags.add('is' + k); rest = p.replace(new RegExp(`^(?:${c.who[k]})(?![a-z])`), ''); }
+      else if (/^which\b/.test(p)) { const at = x => { const m = [...prev.matchAll(new RegExp(`(?:^| )(?:${c.who[x]})(?![a-z])`, 'g'))]; return m.length ? m[m.length - 1].index : -1; }; who = keys.slice().sort((a, b) => at(b) - at(a))[0]; }
+      rest = rest.replace(/^ *(?:it|they|this|that|which|these|its|their)(?![a-z])/, '').trim(); prev = p;
+      const on = x => t => new RegExp(`^(?:${t[1]})$`).test(x), hit = (c.say[who] || []).find(on(rest)) || !k && (c.say.any || []).find(on(p)); if (!hit) return { ok: false, tags }; tags.add(hit[0]); ok = true;
+    }
+    return { ok: ok && c.need.every(x => tags.has(x)) && (!c.fact || !tags.has('fact') || tags.has(c.fact)), tags };
+  }
   function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
     if (r == null) { out.fb.push('You haven\'t answered yet.'); return out; }
@@ -337,10 +354,11 @@
       }
       case 'explain': {
         const now = ms(q), txt = now ? String(r || '').replace(UNSURE, ' ') : String(r || ''), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
-        const hits = q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
-        const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = n >= q.need;
+        const said = q.says && saysOnly(q.says, txt), hits = said ? q.rubric.map((p, i) => said.ok || said.tags.has(q.says.need[i])) : q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
+        const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
         if (!q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
+        else if (!out.ok && asks(q, txt)) { out.ask = true; out.fb.push('Look at each reason again: is it true for that lamp?'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
         break;
       }
@@ -396,10 +414,10 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
+        out.ok = q.says ? saysOnly(q.says, txt).ok : typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
         if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && !/(?:\b(?:not?|nobody|nothing|never|without|cannot)\b|n['’]t\b).*\sor\s/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = one(txt).split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right ("nobody shouted or ran" is not)
         out.frac = out.ok ? 1 : 0;
-        if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
+        if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); out.ask = asks(q, txt); } break;
       }
       case 'expr': {
         let txt = exprClean(r, q.lhs, q.vars); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }

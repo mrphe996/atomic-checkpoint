@@ -420,9 +420,18 @@
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
     if (camBtn) actions.append(camBtn);
-    host.append(hintBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
+    const whyBox = el('div', { class: 'twin whybox', hidden: true }); host.append(hintBox, whyBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
     let lastBad = null;   // the answer that was just marked wrong
-    const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
+    // the reason typed is not one the marker knows: it is not counted as a try, the learner chooses the reason instead (q.follow, REASON-STEP-01)
+    let picks = null;
+    function askWhy() {
+      api.lock(); whyBox.hidden = false; whyBox.append(el('b', {}, q.follow.ask));
+      picks = q.follow.lines.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t, options: l.options }, box = el('div', { role: 'group', 'aria-label': l.t }); whyBox.append(el('p', { class: 'qp' }, l.t), box); return { p, api: renderBody(p, box, { seed: o.seed, live: true, onChange() { } }) }; });
+      fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; o.save && o.save(rec); whyBox.scrollIntoView({ block: 'nearest' });
+    }
+    const whyMark = () => { const m = picks.map(x => grade(x.p, x.api.get())); return m.every(x => x.answered) ? { ok: m.every(x => x.ok), answered: true, fb: m.filter(x => !x.ok).flatMap(x => x.fb), hits: m.map(x => x.ok) } : { answered: false, fb: [picks.length > 1 ? 'Choose one answer in each part.' : 'Choose a reason first.'] }; };
+    const shut = () => { api.lock(); (picks || []).forEach(x => { x.api.lock(); x.api.markOpts(); }); };
+    const finish = (msg) => { shut(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
     // Maths and Science: a small spelling slip is still right, and the learner sees how the word is written (SPELL-SHOW-01)
     const spelt = () => { if (/^e\d+u/.test(String(q.id || '')) || q.strict || !/^(short|cloze)$/.test(q.type)) return [];
       return (q.type === 'cloze' ? q.blanks.map((b, i) => [(rec.resp || [])[i], b]) : [[rec.resp, q.accept]]).map(([v, list]) => { v = String(v || '').trim();
@@ -455,11 +464,12 @@
     }
     checkBtn.onclick = async () => {
       // the same wrong answer checked again (a double press) does not use up the second try (DOUBLE-CHECK-01)
-      if (lastBad !== null && q.type !== 'say' && !/^e\d+u/.test(String(q.id || '')) && JSON.stringify(api.get()) === lastBad) { if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
-      let g = grade(q, api.get());
+      if (!picks && lastBad !== null && q.type !== 'say' && !/^e\d+u/.test(String(q.id || '')) && JSON.stringify(api.get()) === lastBad) { if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
+      let g = picks ? whyMark() : grade(q, api.get());
+      if (g.ask) { rec.resp = api.get(); askWhy(); return; }
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
       // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI
-      const aiWorth = q.type === 'para' ? g.answered !== false && !g.short : q.type === 'explain' && !g.ok && String(api.get() || '').trim().split(/\s+/).length >= 6;
+      const aiWorth = picks ? false : q.type === 'para' ? g.answered !== false && !g.short : q.type === 'explain' && !g.ok && String(api.get() || '').trim().split(/\s+/).length >= 6;
       if (aiWorth && QE.aiMark) {
         checkBtn.disabled = true; const t0 = checkBtn.textContent; checkBtn.textContent = 'Marking…';
         try { const r = await QE.aiMark(q, api.get()); if (r && Array.isArray(r.hits)) g = Object.assign({}, g, r, { answered: true }); } catch (e) { /* keyword mark stands */ }
@@ -472,7 +482,7 @@
       if (g.ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0; fx(rec.wrong ? 'sua-dung' : 'dung'); showSolved(g); finish(); return; }
       if (g.trap && g.trap.fig) { const fx = host.querySelector('.qbody > .fig'); if (fx) fx.innerHTML = Fig.get(g.trap.fig.kind, g.trap.fig).svg; }   // show the angle (or part) the learner actually found
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get(); fx('sai');
-      if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
+      if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); shut(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
       add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
