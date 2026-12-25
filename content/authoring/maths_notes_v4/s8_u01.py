@@ -68,10 +68,10 @@ NOTES[(1, "1.1")] = L(
       "HCF: shared primes, lowest powers. LCM: all primes, highest powers.",
       "HCF × LCM = product of the two numbers."),
     stops=[
-        (0, short("m8u01s1k01", "Before you read on: which two primes multiply to make 91? (e.g. 3 × 31)", ["7×13", "7 × 13", "13×7", "13 × 7", "7x13", "13x7", "7 and 13", "13 and 7", "7×13=91", "13×7=91"], "Try 7.", "7 × 13.")),
-        (4, short("m8u01s1k02", "Write 100 as a product of primes in index form.", ["2^2×5^2", "2^2 × 5^2", r"/^\s*(?:2\s*(?:\^\s*2|²)\s*[×xX*·]\s*5\s*(?:\^\s*2|²)|5\s*(?:\^\s*2|²)\s*[×xX*·]\s*2\s*(?:\^\s*2|²))\s*$/"], "", "2² × 5².")),
+        (0, short("m8u01s1k01", "Before you go on: which two primes multiply to make 91? Write it like 3 × 31.", ["7×13", "7 × 13", "13×7", "13 × 7", "7x13", "13x7", "7 and 13", "13 and 7", "7×13=91", "13×7=91", "/^\\s*(?:7\\s*times\\s*13|13\\s*times\\s*7)\\s*$/i"], "Try the primes in order: 2, 3, 5, 7, …", "91 ÷ 7 = 13, and 7 and 13 are both prime: 7 × 13.")),
+        (4, short("m8u01s1k02", "Write 100 as a product of primes in index form. (Type ^ before each power.)", ["2^2×5^2", "2^2 × 5^2", r"/^\s*(?:2\s*(?:\^\s*2|²)\s*[×xX*·]\s*5\s*(?:\^\s*2|²)|5\s*(?:\^\s*2|²)\s*[×xX*·]\s*2\s*(?:\^\s*2|²))\s*$/"], "100 = 10 × 10. Split each 10 into primes.", "100 = 2 × 2 × 5 × 5 = 2² × 5².", mis=[[["2 × 2 × 5 × 5", "2x2x5x5", "2 x 2 x 5 x 5"], "These are the right primes. Now write them in index form."]])),
         (9, num("m8u01s1k03", "HCF of 2² × 3 × 7 and 2 × 3² × 7?", 42, "", "2 × 3 × 7 = 42.")),
-        (14, num("m8u01s1k04", "Quick check: HCF × LCM of 12 and 18 = ?", 216, "Same as 12 × 18.", "216.")),
+        (14, num("m8u01s1k04", "Quick check: HCF × LCM of 12 and 18 = ?", 216, "Same as 12 × 18.", "The HCF is 6 and the LCM is 36: 6 × 36 = 216, the same as 12 × 18.")),
     ],
     practice={
         "req": [
@@ -171,7 +171,7 @@ NOTES[(1, "1.2")] = L(
       "Order: brackets, indices, × ÷, + −.",
       "(−a)² is positive; −a² is negative."),
     stops=[
-        (0, num("m8u01s2k01", "Before you read on: 6 × (−3) = ?", -18, "", "−18.")),
+        (0, num("m8u01s2k01", "Before you go on: 6 × (−3) = ?", -18, "", "−18.")),
         (4, num("m8u01s2k02", "(−9) × (−4) = ?", 36, "", "36.")),
         (9, num("m8u01s2k03", "(−2)³ = ?", -8, "(−2) × (−2) × (−2).", "−8.", errs=[(8, "Three negatives give a negative.")])),
         (14, num("m8u01s2k04", "Quick check: 20 ÷ (−4) − (−3) = ?", -2, "", "−5 + 3 = −2.")),
@@ -273,9 +273,9 @@ NOTES[(1, "1.3")] = L(
       "Estimate roots using the squares (or cubes) either side.",
       "Natural numbers ⊂ integers ⊂ rational numbers."),
     stops=[
-        (0, mcq("m8u01s3k01", "Before you read on: the side of a 50 m² square is …", [("between 7 m and 8 m", True, "49 < 50 < 64."), ("exactly 25 m", False, "That is half, not the square root.")], "", "")),
-        (4, short("m8u01s3k02", "Write the square roots of 144.", ["±12", "12 and -12", r"/^\s*(?:\+\s*\/?\s*[-−]\s*12|\+?\s*12\s*(?:,|;|and|or)\s*[-−]\s*12|[-−]\s*12\s*(?:,|;|and|or)\s*\+?\s*12)\s*$/i"], "", "±12.")),
-        (9, num("m8u01s3k03", "∛(−8) = ?", -2, "", "−2.")),
+        (0, mcq("m8u01s3k01", "Before you go on: the side of a 50 m² square is …", [("between 7 m and 8 m", True, "49 < 50 < 64."), ("exactly 25 m", False, "That is half, not the square root.")], "", "")),
+        (4, short("m8u01s3k02", "Write the square roots of 144.", ["±12", "12 and -12", r"/^\s*(?:\+\s*\/?\s*[-−]\s*12|\+?\s*12\s*(?:,|;|and|or)\s*[-−]\s*12|[-−]\s*12\s*(?:,|;|and|or)\s*\+?\s*12)\s*$/i", "plus or minus 12"], "144 has two square roots: a positive one and a negative one.", "12² = 144 and (−12)² = 144: ±12.", mis=[[["12"], "That is only one of them. Which negative number squared is 144?"]])),
+        (9, num("m8u01s3k03", "∛(−8) = ?", -2, "", "(−2) × (−2) × (−2) = −8.")),
         (14, mcq("m8u01s3k04", "Quick check: √70 is closest to …", [("8.4", True, "8.4² = 70.56."), ("8.9", False, ""), ("35", False, "")], "", "")),
     ],
     practice={
@@ -378,10 +378,10 @@ NOTES[(1, "1.4")] = L(
       "a⁰ = 1 (a ≠ 0).",
       "The rules need the same base."),
     stops=[
-        (0, num("m8u01s4k01", "Before you read on: 2¹⁰ = ?", 1024, "", "1024.")),
-        (4, short("m8u01s4k02", "Simplify 10⁴ × 10³.", ["10^7", "10⁷"], "", "10⁷.")),
-        (9, num("m8u01s4k03", "Work out 123⁰.", 1, "", "1.")),
-        (14, short("m8u01s4k04", "Quick check: simplify y⁹ ÷ y⁹.", ["1", "y^0", "y⁰"], "", "y⁰ = 1.")),
+        (0, num("m8u01s4k01", "Before you go on: 2¹⁰ = ?", 1024, "", "2⁵ = 32, and 2¹⁰ = 32 × 32 = 1024.")),
+        (4, short("m8u01s4k02", "Simplify 10⁴ × 10³. Write it as one power of 10. (Type ^ before the power.)", ["10^7", "10⁷"], "Four tens times three tens: how many tens are multiplied?", "4 + 3 = 7, so 10⁷.", mis=[[["10000000", "10 000 000", "10,000,000"], "The value is right. Write it as one power of 10."]])),
+        (9, num("m8u01s4k03", "Work out 123⁰.", 1, "", "Every number except 0 gives 1 when the power is 0.")),
+        (14, short("m8u01s4k04", "Quick check: simplify y⁹ ÷ y⁹.", ["1", "y^0", "y⁰"], "What is any number divided by itself?", "9 − 9 = 0, and y⁰ = 1.")),
     ],
     practice={
         "req": [

@@ -80,7 +80,7 @@ NOTES[(1, "1.1")] = L(
       "Subtracting a negative = adding: 2 − (−3) = 2 + 3.",
       "Difference = bigger number − smaller number, even when one is negative."),
     stops=[
-        (0, num("m7u01s1k01", "Before you read on: it is −4 °C and it gets 9 degrees warmer. What is the temperature now (°C)?", 5, "Start at −4, move 9 up.", "−4 + 9 = 5.",
+        (0, num("m7u01s1k01", "Before you go on: it is −4 °C and it gets 9 degrees warmer. What is the temperature now (°C)?", 5, "Start at −4, move 9 up.", "−4 + 9 = 5.",
                 errs=[(-13, "Warmer means up, so add 9."), (13, "Start at −4, not 4.")])),
         (4, num("m7u01s1k02", "Work out −2 − (−9).", 7, "Subtracting −9 is adding 9.", "−2 + 9 = 7.", errs=[(-11, "That is −2 − 9. Subtracting a negative means adding.")])),
         (9, num("m7u01s1k03", "It is 15 °C in Lima and −8 °C in Moscow. How many degrees warmer is Lima?", 23, "Higher − lower.", "15 − (−8) = 15 + 8 = 23.",
@@ -330,7 +330,7 @@ NOTES[(1, "1.3")] = L(
       "The LCM is between the bigger number and the product of the numbers.",
       "Problems about things 'happening together again' or 'equal packs' use the LCM."),
     stops=[
-        (0, num("m7u01s3k01", "Before you read on: buses leave every 6 and every 8 minutes, together at 9:00. After how many minutes do they next leave together?", 24, "Find a number in both tables.", "6, 12, 18, 24 and 8, 16, 24: after 24 minutes.",
+        (0, num("m7u01s3k01", "Before you go on: buses leave every 6 and every 8 minutes, together at 9:00. After how many minutes do they next leave together?", 24, "Find a number in both tables.", "6, 12, 18, 24 and 8, 16, 24: after 24 minutes.",
                 errs=[(48, "48 works, but 24 comes first."), (14, "Add? No – find a common multiple.")])),
         (3, num("m7u01s3k02", "Find the LCM of 8 and 12.", 24, "Multiples of 12: 12, 24 …", "24 ÷ 8 = 3 ✓.", errs=[(96, "Common, but not lowest."), (4, "That is the HCF.")])),
         (9, num("m7u01s3k03", "Find the LCM of 3, 5 and 6.", 30, "LCM of 5 and 6 first.", "LCM(5, 6) = 30, and 3 divides 30.", errs=[(90, "Not the lowest.")])),
@@ -448,7 +448,7 @@ NOTES[(1, "1.4")] = L(
       "The HCF is at most the smaller number, and at least 1.",
       "Problems about 'largest equal groups' or 'biggest equal tiles' use the HCF."),
     stops=[
-        (0, num("m7u01s4k01", "Before you read on: 24 sweets and 36 stickers go into identical bags with none left over. Greatest number of bags?", 12, "Find a number that divides both.", "12 divides 24 and 36.",
+        (0, num("m7u01s4k01", "Before you go on: 24 sweets and 36 stickers go into identical bags with none left over. Greatest number of bags?", 12, "Find a number that divides both.", "12 divides 24 and 36.",
                 errs=[(6, "6 works, but there is a bigger one."), (72, "72 is a common multiple.")])),
         (3, num("m7u01s4k02", "Find the HCF of 12 and 18.", 6, "Factors of 12 from the top.", "12 (no), 6 (18 ÷ 6 = 3 ✓).", errs=[(36, "That is the LCM."), (3, "3 works, but 6 is bigger.")])),
         (9, num("m7u01s4k03", "Find the HCF of 20, 30 and 50.", 10, "HCF of 20 and 30 first.", "10, and 10 divides 50.")),
@@ -559,7 +559,7 @@ NOTES[(1, "1.5")] = L(
       "6: divisible by 2 and by 3.",
       "Use the tests to find factors and missing digits quickly."),
     stops=[
-        (-1, mcq("m7u01s5k01", "Before you read on: 6 divides 12 and 3 divides 12. Does 'divisible by 3' always mean 'divisible by 6'?",
+        (-1, mcq("m7u01s5k01", "Before you go on: 6 divides 12 and 3 divides 12. Does 'divisible by 3' always mean 'divisible by 6'?",
                  [("No", True, "9 is divisible by 3 but not by 6."), ("Yes", False, "Try 9 or 15.")], "Find an odd multiple of 3.", "9 is divisible by 3 but not 6, so no.")),
         (4, mcq("m7u01s5k02", "Which number is divisible by 4?", [("1 316", True, "16 is a multiple of 4."), ("1 318", False, "18 is not."), ("1 326", False, "26 is not."), ("1 334", False, "34 is not.")],
                 "Last two digits.", "16 ÷ 4 = 4.")),
@@ -681,7 +681,7 @@ NOTES[(1, "1.6")] = L(
       "Squares to 400 (20²) and cubes to 125 (5³) are worth knowing by heart.",
       "To estimate √n, use the square numbers either side."),
     stops=[
-        (0, num("m7u01s6k01", "Before you read on: a square garden has area 169 m². Length of each side (m)?", 13, "Which number times itself makes 169?", "13 × 13 = 169.",
+        (0, num("m7u01s6k01", "Before you go on: a square garden has area 169 m². Length of each side (m)?", 13, "Which number times itself makes 169?", "13 × 13 = 169.",
                 errs=[(84.5, "Square root is not halving."), (42.25, "Divide? No – find the number times itself.")])),
         (4, num("m7u01s6k02", "Find √144.", 12, "Which number times itself?", "12 × 12 = 144.", errs=[(72, "Not half.")])),
         (9, num("m7u01s6k03", "Work out √49 − ∛27.", 4, "Roots first.", "7 − 3 = 4.")),

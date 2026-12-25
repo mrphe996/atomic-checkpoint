@@ -73,7 +73,7 @@ NOTES[(7, "7.1")] = L(
       "Change improper fractions to mixed numbers and compare whole parts first.",
       "Give the answer using the original fractions."),
     stops=[
-        (0, mcq("m7u07s1k01", "Before you read on: which class did best: A (7/10), B (5/8) or C (2/3)?", [("A", True, "7/10 = 0.7 is the largest."), ("B", False, "5/8 = 0.625."), ("C", False, "2/3 = 0.666…")], "Convert to decimals.", "A.")),
+        (0, mcq("m7u07s1k01", "Before you go on: which class did best: A (7/10), B (5/8) or C (2/3)?", [("A", True, "7/10 = 0.7 is the largest."), ("B", False, "5/8 = 0.625."), ("C", False, "2/3 = 0.666…")], "Convert to decimals.", "A.")),
         (4, mcq("m7u07s1k02", "Which is larger: 5/6 or 7/9?", [("5/6", True, "15/18 > 14/18."), ("7/9", False, "")], "Denominator 18.", "5/6.")),
         (9, mcq("m7u07s1k03", "Which is larger: 17/5 or 3 1/4?", [("17/5", True, "17/5 = 3 2/5 > 3 1/4."), ("3 1/4", False, "")], "", "17/5.")),
         (14, mcq("m7u07s1k04", "Quick check: which fraction is between 1/4 and 1/2?", [("3/8", True, ""), ("1/5", False, ""), ("5/8", False, "")], "", "3/8.")),
@@ -176,7 +176,7 @@ NOTES[(7, "7.2")] = L(
       "For subtraction, improper fractions avoid problems.",
       "Estimate with whole numbers; give answers in simplest form."),
     stops=[
-        (0, mcq("m7u07s2k01", "Before you read on: 2 1/4 + 1 2/3 cups. More or less than 4?", [("Less than 4", True, "1/4 + 2/3 = 11/12, less than 1."), ("More than 4", False, "")], "Add the wholes, then think about 1/4 + 2/3.", "3 11/12.")),
+        (0, mcq("m7u07s2k01", "Before you go on: 2 1/4 + 1 2/3 cups. More or less than 4?", [("Less than 4", True, "1/4 + 2/3 = 11/12, less than 1."), ("More than 4", False, "")], "Add the wholes, then think about 1/4 + 2/3.", "3 11/12.")),
         (4, fr("m7u07s2k02", "Work out 1 1/5 + 2 2/5.", 18, 5, "", "3 3/5.")),
         (9, fr("m7u07s2k03", "Work out 2 3/4 + 1 1/2.", 17, 4, "", "4 1/4.")),
         (14, fr("m7u07s2k04", "Quick check: 3 − 1 1/3 = ?", 5, 3, "", "1 2/3.")),
@@ -280,7 +280,7 @@ NOTES[(7, "7.3")] = L(
       "Cancel common factors first to make it easier.",
       "Whole number n = n/1. A positive number × a proper fraction gets smaller."),
     stops=[
-        (0, fr("m7u07s3k01", "Before you read on: 2/3 of the 3/4 lawn is mown. What fraction of the whole garden?", 1, 2, "2/3 × 3/4.", "1/2.", errs=[((5, 7), "Multiply, don't add.")])),
+        (0, fr("m7u07s3k01", "Before you go on: 2/3 of the 3/4 lawn is mown. What fraction of the whole garden?", 1, 2, "2/3 × 3/4.", "1/2.", errs=[((5, 7), "Multiply, don't add.")])),
         (4, fr("m7u07s3k02", "Work out 1/3 × 1/4.", 1, 12, "", "1/12.")),
         (9, fr("m7u07s3k03", "Work out 4 × 3/10.", 6, 5, "", "12/10 = 1 1/5.")),
         (14, mcq("m7u07s3k04", "Quick check: 3/4 × 4/5 is …", [("less than 3/4", True, "× 4/5 makes it smaller."), ("more than 3/4", False, "")], "", "3/5.")),
@@ -383,7 +383,7 @@ NOTES[(7, "7.4")] = L(
       "Keep the first fraction; flip only the second.",
       "A positive number ÷ a proper fraction gets bigger."),
     stops=[
-        (0, fr("m7u07s4k01", "Before you read on: 3/4 of a pizza shared by 3. Each gets?", 1, 4, "3 quarters ÷ 3.", "1/4.", errs=[((9, 4), "Sharing makes it smaller.")])),
+        (0, fr("m7u07s4k01", "Before you go on: 3/4 of a pizza shared by 3. Each gets?", 1, 4, "3 quarters ÷ 3.", "1/4.", errs=[((9, 4), "Sharing makes it smaller.")])),
         (4, fr("m7u07s4k02", "Work out 8/9 ÷ 4.", 2, 9, "", "2/9.")),
         (9, num("m7u07s4k03", "How many 1/6s are in 2/3?", 4, "2/3 = 4/6.", "4.")),
         (14, fr("m7u07s4k04", "Quick check: 1/2 ÷ 1/4 = ?", 2, 1, "", "2.", errs=[((1, 8), "That is ×, not ÷.")])),
@@ -485,7 +485,7 @@ NOTES[(7, "7.5")] = L(
       "Cancel before multiplying; re-order when it helps.",
       "Follow the order of operations."),
     stops=[
-        (0, num("m7u07s5k01", "Before you read on: 5/6 of $480 = ?", 400, "Find 1/6 and subtract it.", "480 − 80 = 400.")),
+        (0, num("m7u07s5k01", "Before you go on: 5/6 of $480 = ?", 400, "Find 1/6 and subtract it.", "480 − 80 = 400.")),
         (4, num("m7u07s5k02", "Work out 4/5 of 650.", 520, "", "650 − 130 = 520.")),
         (9, num("m7u07s5k03", "Work out 1/20 of 1800.", 90, "1/2 of 1/10.", "90.")),
         (14, fr("m7u07s5k04", "Quick check: 1/3 + 2/3 × 1/2 = ?", 2, 3, "Multiply first.", "1/3 + 1/3 = 2/3.", errs=[((1, 2), "Multiply before adding.")])),

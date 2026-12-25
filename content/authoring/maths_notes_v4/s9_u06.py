@@ -65,7 +65,7 @@ NOTES[(6, "6.1")] = L(
       "Random, systematic, stratified; avoid convenience.",
       "Bigger samples are usually more reliable."),
     stops=[
-        (0, mcq("m9u06s1k01", "Before you read on: best first step?", [("write a clear question and predictions", True, ""), ("ask your friends", False, "")], "", "")),
+        (0, mcq("m9u06s1k01", "Before you go on: best first step?", [("write a clear question and predictions", True, ""), ("ask your friends", False, "")], "", "")),
         (4, mcq("m9u06s1k02", "A prediction to test is a …", [("hypothesis", True, ""), ("sample", False, "")], "", "")),
         (9, mcq("m9u06s1k03", "Every 20th name is …", [("systematic sampling", True, ""), ("stratified sampling", False, "")], "", "")),
         (14, num("m9u06s1k04", "Quick check: 1200 students, sample 10%. Size?", 120, "", "")),
@@ -166,7 +166,7 @@ NOTES[(6, "6.2")] = L(
       "Check graphs and claims for missing information.",
       "Big ≠ unbiased."),
     stops=[
-        (0, mcq("m9u06s2k01", "Before you read on: the main problems are …", [("biased sample and leading question", True, ""), ("nothing", False, "")], "", "")),
+        (0, mcq("m9u06s2k01", "Before you go on: the main problems are …", [("biased sample and leading question", True, ""), ("nothing", False, "")], "", "")),
         (4, mcq("m9u06s2k02", "'Don't you agree…?' is a …", [("leading question", True, ""), ("neutral question", False, "")], "", "")),
         (9, mcq("m9u06s2k03", "A cut-off vertical axis can be …", [("misleading", True, ""), ("always fine", False, "")], "", "")),
         (14, mcq("m9u06s2k04", "Quick check: 80 replies from 1000 letters risks …", [("non-response bias", True, ""), ("no bias", False, "")], "", "")),

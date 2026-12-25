@@ -166,7 +166,7 @@ NOTES[(4, "4.2")] = L(
       "Use the integer rules for negative decimals.",
       "Estimate first and check by the inverse operation."),
     stops=[
-        (0, num("m7u04s2k01", "Before you read on: how much change from $20 for $7.85 + $2.40?", 9.75, "First add, then subtract from 20.", "20 − 10.25 = 9.75.", errs=[(10.25, "That is the total spent."), (9.85, "7.85 + 2.40 = 10.25.")])),
+        (0, num("m7u04s2k01", "Before you go on: how much change from $20 for $7.85 + $2.40?", 9.75, "First add, then subtract from 20.", "20 − 10.25 = 9.75.", errs=[(10.25, "That is the total spent."), (9.85, "7.85 + 2.40 = 10.25.")])),
         (4, num("m7u04s2k02", "Work out 0.9 + 0.35.", 1.25, "", "1.25.", errs=[(0.44, "Line up the points: 0.90 + 0.35.")])),
         (9, num("m7u04s2k03", "Work out 2.5 − (−0.7).", 3.2, "Subtracting a negative = adding.", "3.2.", errs=[(1.8, "Subtracting −0.7 is adding 0.7.")])),
         (14, num("m7u04s2k04", "Quick check: 10 − 0.01 = ?", 9.99, "", "9.99.", errs=[(9.9, "Take away 1 hundredth, not 1 tenth.")])),
@@ -270,7 +270,7 @@ NOTES[(4, "4.3")] = L(
       "Multiplying a positive number by a number between 0 and 1 makes it smaller.",
       "Always estimate to check where the point goes."),
     stops=[
-        (0, num("m7u04s3k01", "Before you read on: estimate the cost of 42 litres at $1.36 by working out 40 × 1.4.", 56, "4 × 14 = 56.", "56.", errs=[(5.6, "40 × 1.4 = 56, bigger than 40."), (560, "1.4 is less than 2: 40 × 1.4 < 80.")])),
+        (0, num("m7u04s3k01", "Before you go on: estimate the cost of 42 litres at $1.36 by working out 40 × 1.4.", 56, "4 × 14 = 56.", "56.", errs=[(5.6, "40 × 1.4 = 56, bigger than 40."), (560, "1.4 is less than 2: 40 × 1.4 < 80.")])),
         (4, num("m7u04s3k02", "Work out 2.7 × 3.", 8.1, "", "8.1.", errs=[(81, "Put back 1 decimal place.")])),
         (9, num("m7u04s3k03", "Work out 0.9 × 0.9.", 0.81, "", "0.81.", errs=[(8.1, "2 decimal places in total.")])),
         (14, mcq("m7u04s3k04", "Quick check: which answer is smaller than 12?", [("12 × 0.8", True, "0.8 < 1."), ("12 × 1.8", False, ""), ("12 × 8", False, "")], "", "12 × 0.8 = 9.6.")),
@@ -372,7 +372,7 @@ NOTES[(4, "4.4")] = L(
       "Add zeros after the point to keep dividing.",
       "Estimate first; check by multiplying."),
     stops=[
-        (0, num("m7u04s4k01", "Before you read on: $38.70 shared by 6. How much each ($)?", 6.45, "38 ÷ 6 = 6 r 2 …", "6.45.", errs=[(64.5, "Keep the point: the answer is about 6.")])),
+        (0, num("m7u04s4k01", "Before you go on: $38.70 shared by 6. How much each ($)?", 6.45, "38 ÷ 6 = 6 r 2 …", "6.45.", errs=[(64.5, "Keep the point: the answer is about 6.")])),
         (4, num("m7u04s4k02", "Work out 8.4 ÷ 2.", 4.2, "", "4.2.")),
         (9, num("m7u04s4k03", "Work out 3 ÷ 8.", 0.375, "Write 3 as 3.000.", "0.375.", errs=[(2.67, "That is 8 ÷ 3.")])),
         (14, num("m7u04s4k04", "Quick check: 0.9 ÷ 3 = ?", 0.3, "", "0.3.", errs=[(3, "The answer is less than 0.9.")])),
@@ -477,7 +477,7 @@ NOTES[(4, "4.5")] = L(
       "Re-order to use easy pairs like 0.25 × 4 = 1.",
       "A decimal is a division: 0.06 = 6 ÷ 100."),
     stops=[
-        (0, num("m7u04s5k01", "Before you read on: 9 boxes at $6.80 each. Total ($)?", 61.2, "10 boxes, then take one away.", "68 − 6.80 = 61.20.", errs=[(67, "Take off one box ($6.80), not $1.")])),
+        (0, num("m7u04s5k01", "Before you go on: 9 boxes at $6.80 each. Total ($)?", 61.2, "10 boxes, then take one away.", "68 − 6.80 = 61.20.", errs=[(67, "Take off one box ($6.80), not $1.")])),
         (4, num("m7u04s5k02", "Work out 0.5 × 4.6 × 2.", 4.6, "0.5 × 2 = 1.", "4.6.")),
         (9, num("m7u04s5k03", "Work out 8.4 ÷ 20.", 0.42, "÷ 2 then ÷ 10.", "0.42.", errs=[(4.2, "Then divide by 10.")])),
         (14, num("m7u04s5k04", "Quick check: 99 × 0.3 = ?", 29.7, "100 × 0.3 − 0.3.", "30 − 0.3 = 29.7.")),

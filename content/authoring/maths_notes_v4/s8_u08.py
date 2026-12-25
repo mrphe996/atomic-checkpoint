@@ -65,7 +65,7 @@ NOTES[(8, "8.1")] = L(
       "Regular n-gon: n lines of symmetry, order n.",
       "Name the most specific shape that fits."),
     stops=[
-        (0, mcq("m8u08s1k01", "Before you read on: is a square a rectangle?", [("Yes", True, "It has 4 right angles and opposite sides equal."), ("No", False, "")], "", "")),
+        (0, mcq("m8u08s1k01", "Before you go on: is a square a rectangle?", [("Yes", True, "It has 4 right angles and opposite sides equal."), ("No", False, "")], "", "")),
         (4, mcq("m8u08s1k02", "Diagonals cross at 90° and only one bisects the other: …", [("kite", True, ""), ("rectangle", False, "")], "", "")),
         (9, num("m8u08s1k03", "Order of rotational symmetry of a parallelogram?", 2, "", "2.")),
         (14, mcq("m8u08s1k04", "Quick check: a rhombus with a right angle is a …", [("square", True, ""), ("kite only", False, "")], "", "")),
@@ -168,7 +168,7 @@ NOTES[(8, "8.2")] = L(
       "d = C ÷ π.",
       "Round sensibly; estimate with 3 × d."),
     stops=[
-        (0, mcq("m8u08s2k01", "Before you read on: one turn of a 70 cm wheel is about …", [("3 × 70 = 210 cm", True, ""), ("2 × 70 = 140 cm", False, "")], "", "")),
+        (0, mcq("m8u08s2k01", "Before you go on: one turn of a 70 cm wheel is about …", [("3 × 70 = 210 cm", True, ""), ("2 × 70 = 140 cm", False, "")], "", "")),
         (4, num("m8u08s2k02", "C ÷ d for any circle ≈ ? (2 d.p.)", 3.14, "", "3.14.")),
         (9, num("m8u08s2k03", "C for d = 20 cm (1 d.p.)?", 62.8, "", "62.8.", tol=0.05)),
         (14, num("m8u08s2k04", "Quick check: C = 25.1 cm. Diameter (nearest cm)?", 8, "", "8.")),
@@ -270,7 +270,7 @@ NOTES[(8, "8.3")] = L(
       "Draw views to scale.",
       "Use several views to identify a solid."),
     stops=[
-        (0, mcq("m8u08s3k01", "Before you read on: could two different solids have the same front view?", [("Yes", True, ""), ("No", False, "")], "", "")),
+        (0, mcq("m8u08s3k01", "Before you go on: could two different solids have the same front view?", [("Yes", True, ""), ("No", False, "")], "", "")),
         (4, num("m8u08s3k02", "F + V − E for a cube?", 2, "", "2.")),
         (9, mcq("m8u08s3k03", "The plan of a cylinder standing up is …", [("a circle", True, ""), ("a rectangle", False, "")], "", "")),
         (14, num("m8u08s3k04", "Quick check: a prism has 15 edges. How many vertices?", 10, "Pentagonal prism.", "10.")),

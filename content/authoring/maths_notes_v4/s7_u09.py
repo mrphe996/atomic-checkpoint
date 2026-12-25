@@ -167,12 +167,12 @@ NOTES[(9, "9.1")] = L(
       "Two terms are not enough to find a rule; test a rule on every gap.",
       "Check by following the rule from the first term, left to right."),
     stops=[
-        (0, mcq("m7u09s1k01", "Before you read on: in week 1 Lena has $6 and she adds $5 every week. How much does she have at the end of week 4?",
+        (0, mcq("m7u09s1k01", "Before you go on: in week 1 Lena has $6 and she adds $5 every week. How much does she have at the end of week 4?",
                 [("$21", True, "Yes: 6, 11, 16, 21."), ("$26", False, "That is week 5: you added 5 four times, but week 1 already has $6 in it."),
                  ("$20", False, "4 × 5 = 20 forgets the $6 she started with."), ("$11", False, "That is only week 2.")],
                 "Write the amount for week 1, week 2, week 3 and week 4.",
                 "Week 1: 6. Week 2: 6 + 5 = 11. Week 3: 11 + 5 = 16. Week 4: 16 + 5 = 21.")),
-        (5, mcq("m7u09s1k02", "Before you read on: a sequence starts 2, 4, … What is the next term?",
+        (5, mcq("m7u09s1k02", "Before you go on: a sequence starts 2, 4, … What is the next term?",
                 [("6", False, "That works for the rule 'add 2' – but is that the only rule that takes 2 to 4?"),
                  ("8", False, "That works for the rule 'multiply by 2' – but is that the only rule?"),
                  ("You cannot tell from two terms", True, "Right. 'Add 2' gives 6 and 'multiply by 2' gives 8. Two terms are not enough."),
@@ -455,8 +455,8 @@ NOTES[(9, "9.2")] = L(
       "To find which pattern has a given number of pieces, work backwards: subtract the first term, divide by the step, then add 1 to the number of steps.",
       "Check every difference – one different difference means not linear."),
     stops=[
-        (0, num("m7u09s2k01", "Here are Patterns 1, 2 and 3 of a tile design. How many tiles will Pattern 4 have?", 9, "What is added to the picture from one pattern to the next?", "One tile is added to each arm, so 2 tiles each time: 3, 5, 7, 9.", errs=[(8, "Count again: Pattern 4 has a corner tile and two arms of 4 tiles."), (12, "Each pattern adds 2 tiles, not 3: 3, 5, 7, 9.")], fig={'kind': 'cells', 'cells': [[0, 3], [1, 3], [0, 2], [3, 3], [4, 3], [5, 3], [3, 2], [3, 1], [7, 3], [8, 3], [9, 3], [10, 3], [7, 2], [7, 1], [7, 0]], 'cols': 11, 'rows': 4})),
-        (2, mcq("m7u09s2k02", "Before you read on: which of these goes up by the SAME amount every time?",
+        (0, num("m7u09s2k01", "Here are Patterns 1, 2 and 3 of a tile design. How many tiles will Pattern 4 have?", 9, "What is added to the picture from one pattern to the next?", "One tile is added to each arm, so 2 tiles each time: 3, 5, 7, 9.", errs=[(8, "Count again: Pattern 4 has a corner tile and two arms of 4 tiles."), (12, "Each pattern adds 2 tiles, not 3.")], fig={'kind': 'cells', 'cells': [[0, 3], [1, 3], [0, 2], [3, 3], [4, 3], [5, 3], [3, 2], [3, 1], [7, 3], [8, 3], [9, 3], [10, 3], [7, 2], [7, 1], [7, 0]], 'cols': 11, 'rows': 4})),
+        (2, mcq("m7u09s2k02", "Before you go on: which of these goes up by the SAME amount every time?",
                 [("4, 7, 10, 13", True, "Yes: +3 every time."), ("1, 4, 9, 16", False, "+3, then +5, then +7 – the amount changes."),
                  ("Both of them", False, "Look at 1, 4, 9, 16 again: +3, +5, +7."), ("Neither of them", False, "4, 7, 10, 13 goes up by 3 each time.")],
                 "Work out the differences for each list.", "4, 7, 10, 13: +3, +3, +3. 1, 4, 9, 16: +3, +5, +7.")),
@@ -686,7 +686,7 @@ NOTES[(9, "9.3")] = L(
       "To find a term, substitute its position. To find a position, undo the rule.",
       "Check every rule with at least two positions."),
     stops=[
-        (0, mcq("m7u09s3k01", "Before you read on: tickets cost $7 each. How much do 20 tickets cost?",
+        (0, mcq("m7u09s3k01", "Before you go on: tickets cost $7 each. How much do 20 tickets cost?",
                 [("$140", True, "Yes: 20 × 7 = 140."), ("$27", False, "That adds 7 and 20. Each ticket costs $7, so multiply."),
                  ("$147", False, "That is 21 tickets."), ("$133", False, "That is 19 tickets.")],
                 "Each ticket adds $7.", "20 tickets cost 20 × 7 = $140.")),
@@ -864,7 +864,7 @@ NOTES[(9, "9.4")] = L(
       "To find an input, use the **inverse operation** on the output.",
       "To find the rule, test it on **every** pair; one pair is not enough."),
     stops=[
-        (0, num("m7u09s4k01", "Before you read on: the rule is × 4. Someone receives 36. How many dollars did they hand in?", 9, "Which number × 4 gives 36?", "36 ÷ 4 = 9 dollars.",
+        (0, num("m7u09s4k01", "Before you go on: the rule is × 4. Someone receives 36. How many dollars did they hand in?", 9, "Which number × 4 gives 36?", "36 ÷ 4 = 9 dollars.",
                 errs=[(144, "You went forwards. Go backwards: 36 ÷ 4."), (32, "Undo × 4 by dividing, not subtracting.")])),
         (3, num("m7u09s4k02", "Input 8 → − 3 → output. What is the output?", 5, "Subtract 3.", "8 − 3 = 5.", errs=[(11, "The machine subtracts.")])),
         (9, num("m7u09s4k03", "Input → + 7 → output. The output is 12. What was the input?", 5, "Undo + 7.", "12 − 7 = 5.", errs=[(19, "You went forwards. Subtract 7.")])),

@@ -72,7 +72,7 @@ NOTES[(13, "13.1")] = L(
       "Write probabilities as fractions, decimals or percentages.",
       "Never below 0 or above 1."),
     stops=[
-        (0, mcq("m7u13s1k01", "Before you read on: a 70% chance of rain is …", [("likely", True, ""), ("certain", False, "Only 100% is certain."), ("unlikely", False, "")], "", "")),
+        (0, mcq("m7u13s1k01", "Before you go on: a 70% chance of rain is …", [("likely", True, ""), ("certain", False, "Only 100% is certain."), ("unlikely", False, "")], "", "")),
         (4, mcq("m7u13s1k02", "Probability 1 means …", [("certain", True, ""), ("even chance", False, "")], "", "")),
         (9, mcq("m7u13s1k03", "More likely: 0.45 or 2/5?", [("0.45", True, "2/5 = 0.4."), ("2/5", False, "")], "", "")),
         (14, mcq("m7u13s1k04", "Quick check: which is a valid probability?", [("3/4", True, ""), ("4/3", False, ""), ("110%", False, "")], "", "")),
@@ -174,7 +174,7 @@ NOTES[(13, "13.2")] = L(
       "All the mutually exclusive outcomes add to 1.",
       "P(not A) = 1 − P(A)."),
     stops=[
-        (0, fr("m7u13s2k01", "Before you read on: 5 red, 3 green, 2 yellow. P(green)?", 3, 10, "", "3/10.")),
+        (0, fr("m7u13s2k01", "Before you go on: 5 red, 3 green, 2 yellow. P(green)?", 3, 10, "", "3/10.")),
         (4, fr("m7u13s2k02", "A fair dice: P(a 6)?", 1, 6, "", "1/6.")),
         (9, num("m7u13s2k03", "P(win) = 0.07. P(not win)?", 0.93, "", "0.93.")),
         (14, mcq("m7u13s2k04", "Quick check: on one dice roll, 'odd' and 'a 2' are …", [("mutually exclusive", True, ""), ("not mutually exclusive", False, "")], "", "")),
@@ -276,7 +276,7 @@ NOTES[(13, "13.3")] = L(
       "More trials give a more reliable estimate.",
       "Results far from expected over many trials suggest bias."),
     stops=[
-        (0, num("m7u13s3k01", "Before you read on: expected sixes in 60 rolls of a fair dice?", 10, "1/6 of 60.", "10.")),
+        (0, num("m7u13s3k01", "Before you go on: expected sixes in 60 rolls of a fair dice?", 10, "1/6 of 60.", "10.")),
         (4, num("m7u13s3k02", "Green came up 12 times in 40 spins. Experimental P(green) as a decimal?", 0.3, "", "0.3.")),
         (9, num("m7u13s3k03", "P(red) = 0.2. Expected reds in 150 trials?", 30, "", "30.")),
         (14, mcq("m7u13s3k04", "Quick check: which estimate is more reliable?", [("from 500 trials", True, ""), ("from 20 trials", False, "")], "", "")),

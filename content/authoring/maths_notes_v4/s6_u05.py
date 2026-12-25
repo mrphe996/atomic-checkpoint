@@ -65,7 +65,7 @@ NOTES[(5, "5.1")] = L(
       "Trapezium: exactly 1 pair of parallel sides.",
       "Kite: 2 pairs of equal neighbouring sides."),
     stops=[
-        (0, mcq("m6u05s1k01", "Before you read on: shapes differ in …", [("sides, angles and diagonals", True, ""), ("only colour", False, "")], "", "")),
+        (0, mcq("m6u05s1k01", "Before you go on: shapes differ in …", [("sides, angles and diagonals", True, ""), ("only colour", False, "")], "", "")),
         (4, mcq("m6u05s1k02", "Rectangle diagonals are …", [("equal", True, ""), ("always at 90°", False, "")], "", "")),
         (9, mcq("m6u05s1k03", "Every square is a rectangle?", [("True", True, ""), ("False", False, "")], "", "")),
         (14, num("m6u05s1k04", "Quick check: kite 110°, 110°, 90°, x. x?", 50, "", "")),
@@ -167,7 +167,7 @@ NOTES[(5, "5.2")] = L(
       "Compasses are set to the radius.",
       "All points on a circle are the same distance from the centre."),
     stops=[
-        (0, mcq("m6u05s2k01", "Before you read on: why a perfect circle?", [("every point is 9.15 m from the peg", True, ""), ("the rope is straight", False, "")], "", "")),
+        (0, mcq("m6u05s2k01", "Before you go on: why a perfect circle?", [("every point is 9.15 m from the peg", True, ""), ("the rope is straight", False, "")], "", "")),
         (4, num("m6u05s2k02", "The centre circle of a football pitch has a radius of 9.15 m. What is its diameter, in metres?", 18.3, "The diameter goes right across, through the centre.", "2 × 9.15 = 18.3 m.", errs=[(4.575, "That is half of the radius. The diameter is longer than the radius.")])),
         (9, mcq("m6u05s2k03", "Compasses are set to the …", [("radius", True, ""), ("diameter", False, "")], "", "")),
         (14, num("m6u05s2k04", "Quick check: d = 24 cm. r?", 12, "", "")),

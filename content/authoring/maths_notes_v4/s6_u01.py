@@ -63,7 +63,7 @@ NOTES[(1, "1.1")] = L(
       "× moves digits left; ÷ moves digits right.",
       "Compare decimals from the left."),
     stops=[
-        (0, mcq("m6u01s1k01", "Before you go on: who won?", [("Leo (52.307 s)", True, ""), ("Mia (52.37 s)", False, "")], "", "")),
+        (0, mcq("m6u01s1k01", "Before you go on: Leo and Mia swim a race. Who won?", [("Leo (52.307 s)", True, ""), ("Mia (52.37 s)", False, "52.37 s is the same as 52.370 s. Compare it with 52.307 s: the shorter time wins.")], "The shorter time wins. Compare the tenths, then the hundredths.", "Both have 3 tenths. Leo has 0 hundredths and Mia has 7, so Leo’s time is shorter.")),
         (4, num("m6u01s1k02", "In 52.307, what is the 7 worth? Write it as a decimal.", 0.007, "The 7 is worth 7 thousandths. Which place after the decimal point is that?", "7 thousandths = 0.007.", errs=[(0.07, '0.07 is 7 hundredths. The 7 stands one place further to the right.')])),
         (9, num("m6u01s1k03", "0.475 × 100?", 47.5, "", "")),
         (14, num("m6u01s1k04", "Quick check: 3.2 × 1000?", 3200, "", "")),
@@ -164,7 +164,7 @@ NOTES[(1, "1.2")] = L(
       "5 or more rounds up.",
       "Rounding is used for estimates."),
     stops=[
-        (0, mcq("m6u01s2k01", "Before you read on: who is right?", [("both – different accuracy", True, ""), ("only Dad", False, "")], "", "")),
+        (0, mcq("m6u01s2k01", "A shopping receipt says $23.68. Dad says: “About $24.” The shop’s app says: “About $23.70.” Who is right?", [("both – different accuracy", True, ""), ("only Dad", False, "Dad rounded to the nearest dollar. The app rounded to the nearest ten cents. Is that wrong?")], "Round $23.68 to the nearest dollar. Then round it to the nearest ten cents.", "$24 is right to the nearest dollar, and $23.70 is right to the nearest ten cents.")),
         (4, num("m6u01s2k02", "Round 7.45 to the nearest whole number.", 7, "", "")),
         (9, num("m6u01s2k03", "Round 2.96 to the nearest tenth.", 3, "3.0", "")),
         (14, num("m6u01s2k04", "Quick check: 12.5 to the nearest whole?", 13, "", "")),

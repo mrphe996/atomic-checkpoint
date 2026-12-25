@@ -168,7 +168,7 @@ NOTES[(11, "11.2")] = L(
       "Check that the answer makes sense."),
     stops=[
         (0, num("m9u11s2k01", "4 painters take 6 days to paint a school hall. How many days do 8 painters take?", 3, "Do more painters need more time, or less?", "Twice as many painters need half the time: 6 ÷ 2 = 3 days.", errs=[(12, "More painters need less time, not more.")])),
-        (4, num("m9u11s2k02", "4 painters take 6 days to paint a school hall. One painter working for one day is one painter-day. How many painter-days does the hall need?", 24, "How many painter-days is one day with 4 painters?", "4 × 6 = 24.", errs=[(10, "That is 4 + 6. Each of the 4 painters works for 6 days.")])),
+        (4, num("m9u11s2k02", "4 painters take 6 days to paint a school hall. One painter working for one day is one painter-day. How many painter-days does the hall need? Type only the number.", 24, "How many painter-days is one day with 4 painters?", "4 × 6 = 24.", errs=[(10, "That is 4 + 6. Each of the 4 painters works for 6 days.")])),
         (9, num("m9u11s2k03", "Painting a school hall needs 24 painter-days. How many days do 12 painters take?", 2, "Share the painter-days between the painters.", "24 ÷ 12 = 2 days.", errs=[(288, "That is 24 × 12. More painters need fewer days.")])),
         (14, mcq("m9u11s2k04", "Quick check: speed and time for a fixed journey …", [("inverse", True, ""), ("direct", False, "")], "", "")),
     ],

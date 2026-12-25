@@ -175,8 +175,8 @@ NOTES[(9, "9.2")] = L(
       "Solve nth term = value to test membership."),
     stops=[
         (0, num("m9u09s2k01", "In a cinema, row 1 has 18 seats, row 2 has 22 and row 3 has 26. The pattern goes on in the same way. How many seats are in row 40?", 174, "How many steps are there from row 1 to row 40?", "18 + 39 × 4 = 174.", errs=[(178, "That is 18 + 40 × 4. From row 1 to row 40 there are 39 steps.")])),
-        (4, ex("m9u09s2k02", "nth term of 18, 22, 26?", "4n + 14", "", "", v="n")),
-        (9, seq("m9u09s2k03", "First four terms of n² + 3?", [4, 7, 12, 19], "", "")),
+        (4, ex("m9u09s2k02", "nth term of 18, 22, 26?", "4n + 14", "How much do you add each time? Compare with that times table.", "Add 4 each time. 4, 8, 12 are all 14 too small: 4n + 14.", v="n")),
+        (9, seq("m9u09s2k03", "First four terms of n² + 3?", [4, 7, 12, 19], "Put in n = 1, 2, 3 and 4.", "1 + 3, 4 + 3, 9 + 3 and 16 + 3: 4, 7, 12, 19.")),
         (14, num("m9u09s2k04", "Quick check: which term of 2n + 1 is 41?", 20, "", "")),
     ],
     practice={
@@ -277,7 +277,7 @@ NOTES[(9, "9.3")] = L(
       "Inverse operations in reverse order.",
       "Squares: two inputs can give the same output."),
     stops=[
-        (0, num("m9u09s3k01", "An app squares the side x of a tile, then adds 4. The output is 85. What was the input x? Give the positive answer.", 9, "Work backwards: which step do you undo first?", "85 − 4 = 81, and √81 = 9.", errs=[(40.5, "That is 81 ÷ 2. Undo “squared” with a square root.")])),
+        (0, num("m9u09s3k01", "An app squares the side x of a tile, in centimetres, then adds 4. The output is 85. What was the input x? Give the positive answer.", 9, "Work backwards: which step do you undo first?", "85 − 4 = 81, and √81 = 9.", errs=[(40.5, "That is 81 ÷ 2. Undo “squared” with a square root.")])),
         (4, num("m9u09s3k02", "y = x² + 4 at x = −3?", 13, "", "")),
         (9, mcq("m9u09s3k03", "'× 2 then square' is …", [("y = 4x²", True, ""), ("y = 2x²", False, "")], "", "")),
         (14, num("m9u09s3k04", "Quick check: y = x³ at x = −2?", -8, "", "")),

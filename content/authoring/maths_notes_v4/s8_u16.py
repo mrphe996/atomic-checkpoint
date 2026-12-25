@@ -70,7 +70,7 @@ NOTES[(16, "16.1")] = L(
       "Continuous → no gaps between bars; discrete → gaps.",
       "Modal class = highest frequency."),
     stops=[
-        (0, mcq("m8u16s1k01", "Before you read on: best idea?", [("group the times into classes", True, ""), ("one bar per minute", False, "")], "", "")),
+        (0, mcq("m8u16s1k01", "Before you go on: best idea?", [("group the times into classes", True, ""), ("one bar per minute", False, "")], "", "")),
         (4, mcq("m8u16s1k02", "Mass is …", [("continuous", True, ""), ("discrete", False, "")], "", "")),
         (9, mcq("m8u16s1k03", "Bars for continuous data have …", [("no gaps", True, ""), ("gaps", False, "")], "", "")),
         (14, num("m8u16s1k04", "Quick check: frequencies 4, 9, 2. Modal class frequency?", 9, "", "9.")),
@@ -171,9 +171,9 @@ NOTES[(16, "16.2")] = L(
       "Describe the trend.",
       "In-between and future values are estimates."),
     stops=[
-        (0, mcq("m8u16s2k01", "Before you read on: is the fall roughly steady?", [("Yes – about 11–13% an hour", True, ""), ("No – it speeds up a lot", False, "")], "", "")),
+        (0, mcq("m8u16s2k01", "A phone records its battery level every hour from 8 am to 2 pm: 100%, 88%, 75%, 66%, 52%, 40% and 31%. Is the battery running down roughly steadily?", [("Yes – about 11–13% an hour", True, ""), ("No – it speeds up a lot", False, "The falls are 12, 13, 9, 14, 12 and 9. Do they get bigger and bigger?")], "How much does the level fall in each hour?", "It falls by 12, 13, 9, 14, 12 and 9. These numbers are close together, so the fall is roughly steady.")),
         (4, mcq("m8u16s2k02", "The battery's trend is …", [("downward", True, ""), ("upward", False, "")], "", "")),
-        (9, num("m8u16s2k03", "A phone battery is at 40% at 1 pm and at 31% at 2 pm. How much does it drop in this hour, in %?", 9, "Take the second value away from the first one.", "40 − 31 = 9, so 9%.")),
+        (9, num("m8u16s2k03", "A phone battery is at 40% at 1 pm and at 31% at 2 pm. By how many percent (%) does it drop in this hour?", 9, "Take the second value away from the first one.", "40 − 31 = 9, so 9%.")),
         (14, mcq("m8u16s2k04", "Quick check: a prediction 3 days ahead is …", [("less reliable", True, ""), ("certain", False, "")], "", "")),
     ],
     practice={
@@ -272,7 +272,7 @@ NOTES[(16, "16.3")] = L(
       "Always give a key.",
       "Find median, mode and range directly."),
     stops=[
-        (0, mcq("m8u16s3k01", "Before you read on: a diagram that keeps all values in order?", [("a stem-and-leaf diagram", True, ""), ("a pie chart", False, "")], "", "")),
+        (0, mcq("m8u16s3k01", "Before you go on: a diagram that keeps all values in order?", [("a stem-and-leaf diagram", True, ""), ("a pie chart", False, "")], "", "")),
         (4, num("m8u16s3k02", "The stem-and-leaf diagram shows 15 reaction times. What is the median?", 28, "The middle one of 15 values is the 8th.", "18, 19, 22, 24, 25, 26, 27, 28: the 8th value is 28.", errs=[(8, "That is only the leaf. Read the stem, too."), (29.5, "That is halfway between the smallest and the largest. Find the value in the middle of the list.")], fig={'kind': 'stemleaf', 'stems': [1, 2, 3, 4], 'right': [[8, 9], [2, 4, 5, 6, 7, 8, 9], [0, 1, 3, 5, 7], [1]], 'key': 'Key: 2 | 4 means 24'})),
         (9, num("m8u16s3k03", "Median of 47, 49, 50, 52, 55, 58, 61, 63?", 53.5, "", "53.5.")),
         (14, mcq("m8u16s3k04", "Quick check: a stem-and-leaf diagram needs …", [("a key", True, ""), ("a title only", False, "")], "", "")),
@@ -374,10 +374,10 @@ NOTES[(16, "16.4")] = L(
       "Compare proportions by angle; compare amounts by calculating.",
       "Check totals before deciding."),
     stops=[
-        (0, mcq("m8u16s4k01", "Before you read on: same number cycle?", [("No – 10 vs 50", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m8u16s4k01", "Two clubs show in pie charts how their members travel there. In both charts the sector for cycling is 90°. Club A has 40 members and club B has 200. Do the same number of people cycle to each club?", [("No – 10 vs 50", True, ""), ("Yes", False, "The sectors are equal, but the clubs are not. How many people are a quarter of 40, and a quarter of 200?")], "What fraction of a circle is 90°? Find this fraction of 40 and of 200.", "90° is a quarter of the circle. A quarter of 40 is 10, and a quarter of 200 is 50.")),
         (4, num("m8u16s4k02", "A pie chart shows how the 200 members of a club travel there. The sector for cycling has an angle of 90°. How many members cycle?", 50, "What fraction of a full circle is 90°?", "90/360 = 1/4, and 200 ÷ 4 = 50.", errs=[(90, "90 is the angle. What fraction of the 200 members is it?")])),
         (9, num("m8u16s4k03", "A pie chart shows 45 people. One sector has an angle of 120°. How many people does it stand for?", 15, "What fraction of a full circle is 120°?", "120/360 = 1/3, and 45 ÷ 3 = 15.")),
-        (14, num("m8u16s4k04", "Quick check: 72° as a percentage?", 20, "", "20.")),
+        (14, num("m8u16s4k04", "Quick check: a sector of a pie chart has an angle of 72°. What percentage (%) is that?", 20, "What fraction of 360° is 72°?", "72 ÷ 360 = 0.2 = 20%.", errs=[(0.2, "That is the decimal. How many out of 100 is it?")])),
     ],
     practice={
         "req": [
@@ -475,7 +475,7 @@ NOTES[(16, "16.5")] = L(
       "Comparison → bar or dual bar; grouped continuous → frequency diagram.",
       "Always justify your choice."),
     stops=[
-        (0, mcq("m8u16s5k01", "Before you read on: attendance per month?", [("time series graph", True, ""), ("Venn diagram", False, "")], "", "")),
+        (0, mcq("m8u16s5k01", "Before you go on: attendance per month?", [("time series graph", True, ""), ("Venn diagram", False, "")], "", "")),
         (4, mcq("m8u16s5k02", "Sorting shapes by 'has right angle' and 'is quadrilateral'?", [("Carroll diagram", True, ""), ("line graph", False, "")], "", "")),
         (9, mcq("m8u16s5k03", "Relationship between revision time and score?", [("scatter graph", True, ""), ("pie chart", False, "")], "", "")),
         (14, mcq("m8u16s5k04", "Quick check: 'justify' means …", [("give a reason", True, ""), ("draw neatly", False, "")], "", "")),
@@ -577,7 +577,7 @@ NOTES[(16, "16.6")] = L(
       "Median resists outliers; mode for categories.",
       "Conclude in context with numbers."),
     stops=[
-        (0, mcq("m8u16s6k01", "Before you read on: a reliable choice?", [("Asha (more consistent)", True, ""), ("Ben", False, "")], "", "")),
+        (0, mcq("m8u16s6k01", "A cricket coach must pick one bowler. These are the runs each bowler gave away per over: Asha 4, 5, 4, 6, 5 and Ben 1, 9, 2, 8, 5. Which bowler is the more reliable choice?", [("Asha (more consistent)", True, ""), ("Ben", False, "Ben had the best over, with 1 run, but also the worst, with 9.")], "Whose numbers stay close together?", "Asha’s runs are always between 4 and 6, but Ben’s go from 1 to 9. The averages are almost the same, so Asha is the more reliable choice.")),
         (4, num("m8u16s6k02", "Asha is a cricket bowler. In five games she gave away 4, 5, 4, 6 and 5 runs per over. What is the range?", 2, "Take the smallest value away from the largest.", "6 − 4 = 2.", errs=[(1, "That is the last value minus the first. Take the largest and the smallest."), (4.8, "That is the mean.")])),
         (9, mcq("m8u16s6k03", "With an outlier, use …", [("the median", True, ""), ("the mean", False, "")], "", "")),
         (14, mcq("m8u16s6k04", "Quick check: range tells you about …", [("spread", True, ""), ("the typical value", False, "")], "", "")),
