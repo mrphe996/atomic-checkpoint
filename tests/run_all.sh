@@ -9,12 +9,11 @@
 cd "$(dirname "$0")/.." || exit 1
 export P=${PORT:-8765} L=${LOGS:-/tmp/camday-tests-${PORT:-8765}}; mkdir -p "$L"
 one() {
-  local name log slot run=node r; name=$(basename "$1"); log=$L/$name.log; [[ $1 == *.py ]] && run=python3
-  if [[ $name == e2e* ]]; then for k in 1 2; do exec 9>/tmp/browser-slot-$k; flock -n 9 && slot=$k && break; done
-    # both taken: stand in the shorter line. Who only looks now and then never gets in while others wait
-    [ "$slot" ] || { k=$(for i in 1 2; do echo "$(lslocks -o MODE,PATH | grep -c "\*.*slot-$i\$") $i"; done | sort -n | head -1 | cut -d' ' -f2); exec 9>/tmp/browser-slot-$k; flock 9; }; fi
-  for _ in 1 2; do BASE=http://localhost:$P/ timeout 2400 $run "$1" >"$log" 2>&1 9>&-; r=$?; grep -qE 'Target crashed|Page crashed' "$log" || break; done
-  exec 9>&-
+  local name log run=node r; name=$(basename "$1"); log=$L/$name.log; [[ $1 == *.py ]] && run=python3
+  if [[ $name == e2e* ]]; then   # in both lines at once, the first slot that opens is ours: who only looks now and then never gets in while others wait
+    exec 7>/tmp/browser-slot-1 8>/tmp/browser-slot-2; { flock 7 & flock 8 & wait -n; kill $(jobs -p); wait; } 2>/dev/null; flock -n 7 && flock -u 8; fi
+  for _ in 1 2; do BASE=http://localhost:$P/ timeout 2400 $run "$1" >"$log" 2>&1 7>&- 8>&-; r=$?; grep -qE 'Target crashed|Page crashed' "$log" || break; done
+  exec 7>&- 8>&-
   if grep -q '^skipped' "$log"; then echo "skip $name · $(grep -m1 '^skipped' "$log" | cut -c1-140)"
   elif [ $r = 0 ] && ! grep -qE '^(FAIL|not ok)' "$log"; then echo "ok   $name · $(grep -hoE '[0-9]+ ?(/|of) ?[0-9]+ passed' "$log" | tail -1)"
   else echo "RED  $name (exit $r) · $(grep -E '^(FAIL|not ok)|Error: ' "$log" | head -3 | cut -c1-160 | paste -sd'|')"; fi
