@@ -2637,6 +2637,12 @@ body:has(.isle-sea){overflow-x:hidden}
 #lpUnits .lp-unit{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;text-align:left;min-height:150px}
 #lpUnits .lp-unit .lp-ut{flex:1}
 #lpUnits .lp-unit .lp-free,#lpUnits .lp-unit .lp-tag{margin-top:auto}
+#lpUnits .lp-more summary{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1;width:100%;cursor:pointer;list-style:none;border-radius:10px}
+#lpUnits .lp-more summary::-webkit-details-marker{display:none}
+#lpUnits .lp-more ul{margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5}
+#lpUnits .lp-more li{padding:3px 0;border-top:1px solid var(--line2)}
+#lpUnits .lp-more p{margin:8px 0 0;font-size:13.5px}
+#lpUnits .lp-ugrid:has(details[open]){align-items:start}
 
 /* ---------- home: the chosen course's journey (world, story, rewards, map) ---------- */
 .lp-world{margin:64px 0 0}

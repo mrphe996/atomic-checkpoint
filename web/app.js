@@ -4379,10 +4379,14 @@
   function lpUnits(g) {
     const grid = el('div', { class: 'lp-ugrid' }), sec = el('section', { class: 'lp-units', id: 'lpUnits' }, el('div', { class: 'btnrow between', style: 'margin:0 0 18px' }, el('h2', { style: 'margin:0' }, `Everything in Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}`),
       el('button', { type: 'button', class: 'btn small', id: 'lpOpenCourse', onclick: () => openPreview(g, ((UI.lpIdx || {}).units || []).filter(u => u.ready).map(u => u.n)[0] || 1) }, 'Open the course ', el('span', { class: 'arr' }, '→'))), grid,
-      el('p', { class: 'muted lp-unote' }, 'The preview opens the first topic of a unit: its lesson and practice. Every other lesson, the Unit Tests and the exam papers open when you create an account and choose a plan.'));
+      el('p', { class: 'muted lp-unote' }, `Without an account: the first topic of Units ${Core.PREVIEW.join(' and ')}, its lesson and practice. With a free account: every lesson of Unit ${Core.FREE_UNIT}. With a plan: every unit, the Unit Tests and the exam papers.`));
     fetch(`content/stage${g}.json`).then(r => r.json()).then(idx => { UI.lpIdx = idx;
-      idx.units.forEach(({ n, t, ready }) => grid.append(el(ready ? 'button' : 'div', ready ? { type: 'button', class: 'card lift lp-unit', onclick: () => openPreview(g, n) } : { class: 'card lp-unit off', title: 'Coming soon' },
-        unitIcon(n, g), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), ready ? el('span', { class: 'lp-free' }, 'Preview →') : el('span', { class: 'lp-tag' }, 'Soon')))); }).catch(() => { });
+      // the invitation to try stands only where a visitor may watch (Core.PREVIEW, the same list as the film gate); every other unit shows its lessons and what opens them (PREVIEW-RIGHT-01)
+      idx.units.forEach(({ n, t, ready, sections }) => { const head = tag => [unitIcon(n, g), el('span', { class: 'lp-ut' }, el('small', {}, 'UNIT ' + n), el('br'), el('b', {}, t)), tag];
+        grid.append(!ready ? el('div', { class: 'card lp-unit off', title: 'Coming soon' }, ...head(el('span', { class: 'lp-tag' }, 'Soon')))
+          : Core.PREVIEW.includes(n) ? el('button', { type: 'button', class: 'card lift lp-unit', onclick: () => openPreview(g, n) }, ...head(el('span', { class: 'lp-free' }, `Preview ${n}.1 →`)))
+          : el('details', { class: 'card lp-unit lp-more' }, el('summary', {}, ...head(el('span', { class: 'lp-tag' }, 'See the lessons'))),
+            el('ul', {}, ...(sections || []).map(x => el('li', {}, `${x.id} ${x.t}`))), el('p', {}, 'These lessons open with an account and a plan. ', el('a', { href: '#signup' }, 'Create an account')))); }); }).catch(() => { });
     return sec;
   }
   // the chosen course's journey: its world and story, what a learner collects, and the map of its units (read-only here; the full map opens on the course page)
