@@ -7,7 +7,7 @@ power, says e too (words: q must be named); size = figures given in the question
 
 _OTHER = r"(?:the )?other (?:light )?(?:tank|one|bulb|lamp|light)s?|the other(?= (?:\||$))"
 _BC = ["because", r"\bb[/.]c\b\.?"]
-_RUN_ON = ["$1 |, $2", r"([AB] [+-]?[#_]\w) ([AB])(?= [+-]?[#_])"]   # "even though B is wider A is deeper"
+_RUN_ON = ["$1 |, $2", r"([AB] (?:[!=] )?(?:[+-] ?)?[#_]\w) ([AB])(?= (?:[!=] )?(?:[+-] ?)?[#_])"]   # "even though B is wider A is deeper"
 _CAUSE = "because|cause|cos|coz|cuz|cus|bc|bcs|bcz|bcuz|bcoz|bcos|since"
 
 # the words every such question shares, in this order
@@ -33,7 +33,7 @@ SAID = [
     ['-', r"half(?: as)?(?: much| many)?"],
     ['$1', r"(not (?:[^| ]+ ){1,3}?)(?:as|so)(?= (?:much|many|[+-]?#. ))"],
     ['$1 =', r"(is|are|was|were|be|just|equally|about|nearly|almost) as(?= [+-][#_]\w(?! as ))"],
-    ['=', r"(?:just |exactly )?(?:(?:the )?same(?: as)?|as (?=[+-]?[#_]. as )|as (?:much|many))|equal|equals|equally|identical"],
+    ['=', r"(?:just |exactly )?(?:(?:the )?same(?: as)?|as(?= [+-][#_]. as )|as (?:much|many))|equal|equals|equally|identical"],
     ['|b', r"but|however|yet"],
     ['|k', r"although|though|despite|even if"],
     ['|h', r"while|whilst|whereas"],
@@ -77,7 +77,7 @@ TANK = {
         ["|, ~ #d", r"(?:but )?(?:only|just) (?:the )?#d(?= (?:(?:it|is|the|of|_v|tank|water) )*(?:\||$))"], ["! ~", "makes? no difference(?: to)?|cancels out|irrelevant|unimportant|(?:has|have) nothing to do with"], ["=", "no difference"], ["~", "matters|matter|important|depends|depend|affects|affect|affected|changes|change|changing|counts|count|decides|decide|determines|determine|proportional|relies|cares"],
         ["$1 |x", r"([+-]?#[a-z]|~|\|,) (?:and |but )?not(?= (?:(?:because|on|by|of|the|its|how) )*[+-]?#[a-z] (?:(?:it|is|of|the|a|has|have|there|tanks?) )*(?:\||$))"],   # "the depth, not the width"
         *SAID, ["", "tanks?|if|bottom|base|floor|surface|top|side|body|above|below|under|inside|gives|give|giving|makes?|created?|holds?|contains|supports|carries|exerts|exert|lies|filled|full|choose|chose|pick|picked|(?:go|goes) for|right|correct|wins|sure|metres?|now|well|whole|looks?|seems?|appears|adds?|adding|dive|diving|swim|swimming|pool|sea|ocean"],
-        _RUN_ON, ["$1 |, $2", r"(\|k [^|]*?[+-]?[#_]\w) ([+-] ?#p)"]],
+        _RUN_ON, ["$1 |, $2", r"(! [AB]) (\d[\d.]*\$|[+-]?#d)"], ["$1 |, $2", r"(\|k [^|]*?[+-]?[#_]\w) ([+-] ?#p)"]],
     "is": {"p": 1, "d": 1, "w": -1, "t": 1, "v": -1, "s": -1, "u": 1}, "with": {"u": "d"}, "size": {"d": [2, 1]}, "pick": True, "main": "p", "need": ["d"], "none": "", "never": "wvs",
     "fb": {"p": "Width does not matter: the deeper water gives the greater pressure.", "d": "Look again: tank A has 2 m of water, tank B has 1 m.", "v": "A wide tank can hold more water and still have less pressure at the bottom."}}
 TANK_FOLLOW = {"ask": "Tank A is right. Now choose the reason.",

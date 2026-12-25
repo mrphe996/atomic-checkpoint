@@ -307,6 +307,7 @@
       if (!q && c.pick && !matter && !size) { if (!named && v === null) return !denied; q = c.main; if (v === null) v = 1; }   // "A", "not B", "A has more"
       else if (!q) { if (bare && !denied) return true; if (!about) return false; q = about; if (bare) v = last || 1; }   // "the LED only 10%", "an LED does not": what was spoken of before
       if (by === 'k' && [...q].some(idea) && (n === 'A' || v !== null || size)) return false;   // "although it is deeper": the reason stands on the wrong side
+      if (q.length > 1 && names.some(m => m !== me)) return false;   // two things and two quantities in one breath: who has which?
       if (c.pick && q.length === 2 && q.includes(c.main)) {   // "pressure increases with depth": both go the same way, or it is not true
         q = q.replace(c.main, ''); reason = true; about = q; const up = matter || v === null ? !denied : v > 0 === !denied && !same;
         if (never(q)) { if (!matter || !denied) no.add(q); } else if (!note(up, q)) hint.add(false);
