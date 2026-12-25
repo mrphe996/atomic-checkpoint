@@ -68,6 +68,7 @@
           const prev = t[p - 1];
           // two numbers side by side: a mixed number 2 1/2, otherwise not maths
           if (x.k === 'n' && prev && prev.k === 'n') { if (t[p + 1] && t[p + 1].k === '/' && t[p + 2] && t[p + 2].k === 'n') { p++; p++; const d = t[p++]; last += `\\tfrac{${x.v}}{${d.v}}`; continue; } throw 0; }
+          if (x.k === 'n' && prev && prev.k === 'v' && !x.sup) throw 0;   // no product (TIMES-SIGN-01)
           last += (x.k === 'n' ? ' \\times ' : x.k === 'v' && prev && prev.k === 'v' ? '\\,' : '') + power(); continue;
         }
         return pre + last;
@@ -100,7 +101,11 @@
   function runs(text) {
     const toks = []; let m; TOK.lastIndex = 0;
     while ((m = TOK.exec(text))) { const [s, num, word, sup, sp, op] = m; toks.push({ s, i: m.index, k: num ? 'n' : word ? 'w' : sup ? 'sup' : sp ? 'sp' : op ? 'op' : 'x' }); }
+    const part = j => ['(', null, ')'].every((c, k) => { const x = toks[j + k]; return x && (c ? x.s === c : x.k === 'w' && x.s.length === 1); }) && !(toks[j - 1] && /^(n|w|sup)$/.test(toks[j - 1].k));   // (a), (b): the name of a part, no factor
     const cand = (tk, j) => {
+      if (part(j) || part(j - 1) || part(j - 2)) return false;
+      const colon = (a, b) => toks[j + a] && toks[j + a].s === ':' && toks[j + b] && toks[j + b].k === 'n';
+      if (tk.k === 'n' && (colon(-1, -2) || colon(1, 2))) return false;   // 18:40 + 1 h, 2:3 = 4:6: a time or a ratio stays whole
       if (tk.k === 'n' || tk.k === 'sup' || tk.k === 'op') return true;
       if (tk.k !== 'w') return false;
       const prev = toks[j - 1], next = toks[j + 1];
@@ -114,13 +119,15 @@
     };
     const out = []; let cur = null;
     toks.forEach((tk, j) => {
+      if (cur && tk.k === 'n' && toks[j - 1].k === 'sp' && toks[j - 2] && toks[j - 2].s === '°') { out.push(cur); cur = null; }   // 180 − 26 = 154° 154 ÷ 2 = 77°: two lines
       if (cand(tk, j) || (tk.k === 'sp' && cur)) { if (!cur) cur = { a: tk.i, toks: [] }; cur.toks.push(tk); cur.b = tk.i + tk.s.length; }
       else if (cur) { out.push(cur); cur = null; }
     });
     if (cur) out.push(cur);
     // a bracket the sentence opens or closes ("4/12 (1, 3…", "2.25 (6 × 3/8, multiplying…") splits the run: maths on each side of it
     // an English word ("(or 1 440 000 cm³)", "(no ÷ 2") splits it too; units, letters after a number (3ab) and labels (AB²) stay
-    const word = (x, k, t) => x.k === 'w' && x.s.length > 1 && /[a-z]/.test(x.s) && !UNITS.has(x.s) && !(t[k - 1] && t[k - 1].k === 'n');
+    const behind = (t, k) => { const n = t[k + 1] && t[k + 1].k === 'sp' ? t[k + 2] : t[k + 1]; return n && n.k === 'n'; };   // a letter with a number behind it is no factor: 8 r 5, 1 h 20, (M1) (TIMES-SIGN-01)
+    const word = (x, k, t) => x.k === 'w' && (behind(t, k) || x.s.length > 1 && /[a-z]/.test(x.s) && !UNITS.has(x.s) && !(t[k - 1] && t[k - 1].k === 'n'));
     return out.flatMap(r => { const segs = [[]]; r.toks.forEach((x, k) => word(x, k, r.toks) ? segs.push([]) : segs[segs.length - 1].push(x));
       return segs.filter(t => t.length).map(t => ({ a: t[0].i, toks: t })); }).flatMap(r => { const open = [], lone = new Set();
       r.toks.forEach((x, k) => { if (x.s === '(') open.push(k); else if (x.s === ')') { if (open.length) { const o = open.pop(); const n = r.toks.slice(o + 1).find(y => y.k !== 'sp'); if (n && n.s === '=') lone.add(o).add(k); } else lone.add(k); } }); open.forEach(k => lone.add(k));   // "√20.25 (= 4.5)": an aside in brackets is its own run
