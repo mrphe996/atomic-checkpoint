@@ -611,8 +611,11 @@ VIDEOS["6.6"] = [
 ]
 
 QS["6.6"] = {
-    "s7u06v6k1": fill("s7u06v6k1q", O7, "Iron filings are mixed with sand. Which method separates them: filtering, evaporating or a magnet?", ["a magnet", "/magnet/i"], "Which one is magnetic?", "A magnet: the iron is not joined to the sand, so the magnet pulls the iron out.", skill="Application",
-                       mis=[(["filtering", "filter"], "Both are solids: they would both stay in the filter paper.")]),
+    "s7u06v6k1": cloze("s7u06v6k1q", O7, "How could you get the parts of these mixtures back? Complete the sentences.",
+                       "To get the salt back from sea water, let the water {0}. To get iron filings out of sand, use a {1}.",
+                       [["evaporate", "evaporate away", "boil away", "boil", "dry up"], ["magnet", "strong magnet"]], "What happens to sea water in a dish in the hot sun? And what pulls iron?",
+                       "The parts of a mixture are not chemically joined, so they can be separated. The water evaporates and leaves the salt behind. The magnet pulls out the iron, but not the sand.",
+                       mis=[(["filter", "filtering", "be filtered"], "The salt is dissolved: it goes through the filter paper with the water.")], skill="Application"),
     "s7u06v6k2": mt("s7u06v6k2q", "M", O7, "Match each description to the type of substance.",
                     [("only one kind of atom", "an element"), ("different atoms joined in fixed groups", "a compound"), ("different particles, not joined", "a mixture"), ("a metal mixed with other elements", "an alloy")],
                     hint="Look for 'joined' and 'one kind'.", reason="Element, compound, mixture, alloy (a kind of mixture)."),
@@ -1074,7 +1077,7 @@ VIDEOS["6.6"] = [
        S(L6(12, 13), NOTE('Stainless steel: iron + chromium + nickel', 140, 320, 1000, color=GREY, on='Stainless', id='l3')),
        S(L6(14), NOTE('Orange juice: water, sugars, acids, fruit', 140, 420, 1000, color=ORANGE, on='Orange', id='l4')),
        S(L6(15, 16)),
-       ASK("s7u06v6k1", "", 'Iron filings are mixed with sand. Which method separates them: filtering, evaporating or a magnet?'), ASK("s7u06v6k2", "", 'Match each description to the type of substance.')),
+       ASK("s7u06v6k1", "", "How could you get the salt back from sea water, and iron filings out of sand?"), ASK("s7u06v6k2", "", 'Match each description to the type of substance.')),
     SC("idea", "Alloys",
        S(L6(17, 19), ART("ar", alloy_rows(), 140, 120, 700), HIDE("ar", "alloy"), SHOW("ar", "alloy", on="alloys")),
        S(L6(20, 21), NOTE('Brass: trumpets · steel: buildings and nails', 140, 400, 1000, color=ORANGE, on='Brass', id='y1')),

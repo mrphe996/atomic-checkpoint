@@ -57,9 +57,9 @@ QS["4.2"] = {
     "s9u04v2k6": mt("s9u04v2k6q", "M", "O4", "Match each alkali metal to how it reacts with water.",
                     [("lithium", "floats and fizzes gently"), ("sodium", "whizzes around and melts into a ball"), ("potassium", "the hydrogen catches fire with a lilac flame")],
                     hint="More violent down the group.", reason="Reactivity increases down Group 1."),
-    "s9u04v2k7": mt("s9u04v2k7q", "M", "O4", "Match each alkali metal to its melting point.",
-                    [("lithium", "181 °C"), ("sodium", "98 °C"), ("potassium", "64 °C"), ("caesium", "28.5 °C")],
-                    hint="Melting points decrease down the group.", reason="Melting point falls down Group 1, so francium would be predicted to melt below 28.5 °C.", skill="Data"),
+    "s9u04v2k7": mt("s9u04v2k7q", "M", "O4", "What is the trend in melting point down Group 1, and what would you predict for francium? Match each alkali metal to its melting point.",
+                    [("lithium", "181 °C"), ("sodium", "98 °C"), ("potassium", "64 °C"), ("caesium", "28.5 °C"), ("francium, the element below caesium", "below 28.5 °C (a prediction)")],
+                    hint="Down the group the melting points get lower and lower.", reason="The melting point falls down Group 1, so francium, below caesium, should melt below 28.5 °C.", skill="Data"),
 }
 
 

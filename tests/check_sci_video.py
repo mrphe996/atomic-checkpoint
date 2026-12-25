@@ -5,6 +5,7 @@
   - Practice has ≥ 4 typed, ≥ 2 match and ≥ 3 others; every question has a hint and a reason or model answer
   - every question's own model answer is marked correct by shared/grade-core.js (the marker the site uses)
   - the question card drawn in the film has no number that the question on the page does not have (CARD-NUMBER-01), and no picture shows the code of a sign, such as \\u201c (RAW-CODE-01)
+  - the lesson file has the pause questions of the script word for word (film_cards.py only adds accepted answers and gives a new question its own code): SCRIPT-STEP-01
   - once rendered (web/media/mv/index.json): a pause time for every question, inside the video, in order, with a "Watch this part again" start before it
 Usage: python3 tests/check_sci_video.py [sc8_u08 …]"""
 import glob, importlib, json, os, re, subprocess, sys
@@ -13,10 +14,12 @@ sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
 mods = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "content", "authoring", "maths_video", "sc[789]_u*.py")))
 idx = json.load(open(os.path.join(ROOT, "web", "media", "mv", "index.json")))
 TYPED = ("short", "cloze")
+words = lambda q: {k: [a for a in v if a[0] != "/"] if k == "accept" else v for k, v in json.loads(json.dumps(q)).items() if k != "id"}
 numbers = lambda o: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"<[^>]+>|(?<=\d),(?=\d{3})", "", json.dumps(o, ensure_ascii=False))))
 bad, allq, n = [], [], 0
 for name in mods:
     M = importlib.import_module(f"maths_video.{name}"); tag = name.split("_")[0]
+    lessons = {s["id"]: {x["id"]: x["q"] for x in s["stops"]} for s in json.load(open(os.path.join(ROOT, "web", "content", f"stage{name[2]}-unit{name[-2:]}.json"), encoding="utf-8"))["sections"]}
     for sec in dict.fromkeys(list(M.VIDEOS) + list(M.QS)):   # QS without VIDEOS: an old video in the new frame (reframe.py), new pause questions only
         n += 1; L = f"{tag} {sec}"; qs = M.QS.get(sec, {}); pr = M.PRAC.get(sec, []); scenes = M.VIDEOS.get(sec)
         asked = [st["pause"] for sc in scenes for st in sc["steps"] if st.get("pause")] if scenes else list(qs)
@@ -25,6 +28,9 @@ for name in mods:
             if re.search(r"\\\\u[0-9a-f]{4}", json.dumps(st)): bad.append(f"{L}: the picture shows the code of a sign: {st['do']}")
             more = numbers([d.get("html") for d in st["do"]]) - numbers(qs.get(st["pause"])) if st.get("pause") else 0
             if more: bad.append(f"{L} {st['pause']}: the card in the film says {sorted(more)}, the question does not")
+        for k, q in qs.items():
+            x = lessons[sec].get(k) or lessons[sec].get(sec + "-k" + k.split("k")[-1])
+            if not x or words(x) != words(q): bad.append(f"{L} {k}: the lesson has {'no such question' if not x else 'other words: ' + ', '.join(a for a in {**q, **x} if a != 'id' and words(q).get(a) != words(x).get(a))}")
         kinds = [q["type"] for q in qs.values()]
         t, m = sum(k in TYPED for k in kinds), kinds.count("match")
         if len(kinds) < 7 or t < 3 or m < 2 or len(kinds) - t - m < 2: bad.append(f"{L}: pauses {len(kinds)} (typed {t}, match {m}, other {len(kinds) - t - m})")

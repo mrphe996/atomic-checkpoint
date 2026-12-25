@@ -59,9 +59,11 @@ QS["9.1"] = {
     "s9u09v1k4": mc("s9u09v1k4q", "M", O2, "Two blocks are the same size (10 cm³); A has a mass of 27 g, B 79 g. Predict: which is denser?",
                     ("Block B", "Yes – more mass in the same volume: 7.9 g/cm³."), [("Block A", "A has less mass in the same volume."), ("They are the same: same size.", "Same volume, different mass."), ("You need to know their shapes.", "Only mass and volume matter.")],
                     hint="Same volume – which has more mass?", reason="Density = m ÷ V: B is 7.9 g/cm³, A is 2.7 g/cm³.", skill="Reasoning"),
-    "s9u09v1k5": mc("s9u09v1k5q", "M", O2, "A metal block has a mass of 54 g and a volume of 20 cm³. Which metal is it most likely to be? (aluminium 2.7, iron 7.9, copper 8.9, gold 19.3 g/cm³)",
-                    ("aluminium", "Yes – 54 ÷ 20 = 2.7 g/cm³."), [("iron", "Work out 54 ÷ 20 first."), ("copper", "Copper is much denser."), ("gold", "Gold is far denser.")],
-                    hint="Calculate the density, then compare.", reason="54 ÷ 20 = 2.7 g/cm³, matching aluminium (check another property to be sure).", skill="Reasoning"),
+    "s9u09v1k5": mc("s9u09v1k5q", "M", O2, "10 cm³ of aluminium has a mass of 27 g, and 20 cm³ has a mass of 54 g. What is the density of aluminium, and would a 50 cm³ block have the same density?",
+                    ("2.7 g/cm³, and the 50 cm³ block has the same density", "Yes – 27 ÷ 10 and 54 ÷ 20 are both 2.7."),
+                    [("2.7 g/cm³, but the 50 cm³ block has a greater density", "The bigger block has more mass, but also more volume. Mass ÷ volume stays the same."), ("0.37 g/cm³, and the 50 cm³ block has the same density", "That is volume ÷ mass. Density is mass ÷ volume: 27 ÷ 10."),
+                     ("27 g/cm³, but the 50 cm³ block has a smaller density", "27 g is the mass of 10 cm³. One cm³ has a mass of 2.7 g.")],
+                    hint="density = mass ÷ volume. Try it for both blocks.", reason="27 ÷ 10 = 2.7 g/cm³ and 54 ÷ 20 = 2.7 g/cm³. Density belongs to the material, not to the size of the block.", skill="Reasoning"),
     "s9u09v1k6": mt("s9u09v1k6q", "M", O1, "Match each object to the best way to find its volume.",
                     [("a wooden cube", "measure length × width × height"), ("an irregular stone", "displacement in a measuring cylinder"), ("some cooking oil", "pour into a measuring cylinder and read it")],
                     hint="Regular, irregular, liquid.", reason="Each needs a different method."),
@@ -138,9 +140,9 @@ QS["9.2"] = {
                     ("Pumice has many trapped gas bubbles, so its average density is less than water's.", "Yes."), [("Pumice is made of lighter atoms.", "Both are rock; the difference is the trapped gas."), ("Granite is bigger.", "Size alone does not decide floating."), ("Pumice is hollow in the middle, like a ball.", "The gas is in thousands of tiny bubbles throughout.")],
                     hint="What is trapped inside pumice?", reason="Gas lowers the average density below 1 g/cm³.", skill="Reasoning"),
     "s9u09v2k5": fill("s9u09v2k5q", O3, "A student tests five rocks. All five sink. She concludes: 'All rocks sink in water.' Which rock from this lesson shows she is wrong?", ["pumice", "/pumice/i"], "Think back to the start of the lesson.", "Pumice floats, so one counter-example shows the conclusion is too strong.", skill="Evaluation", mis=[(["granite"], "Granite sinks, so it agrees with her.")]),
-    "s9u09v2k6": mt("s9u09v2k6q", "M", O3, "Match each observation to its explanation.",
-                    [("ice floats on water", "ice is less dense than liquid water"), ("hot air rises", "heated air is less dense than cold air"), ("a steel ball sinks", "steel is denser than water")],
-                    hint="Compare each density with its surroundings.", reason="Less dense rises or floats; denser sinks."),
+    "s9u09v2k6": mt("s9u09v2k6q", "M", O3, "Which of these materials would float in water (1 g/cm³), and which would sink? Match each one to what happens.",
+                    [("cork: 0.24 g/cm³", "floats high: it is much less dense than water"), ("ice: 0.92 g/cm³", "only just floats: it is a little less dense than water"), ("lead: 11.3 g/cm³", "sinks: it is denser than water")],
+                    hint="Compare each density with the density of water.", reason="Less dense than water: it floats, like cork and ice. Denser than water: it sinks, like aluminium, iron and lead.", skill="Data"),
     "s9u09v2k7": mt("s9u09v2k7q", "M", O3, "Use the table (cork 0.24, ice 0.92, iron 7.9, lead 11.3 g/cm³) to match each sample to its mass.", [("10 cm³ of iron", "79 g"), ("10 cm³ of cork", "2.4 g"), ("100 cm³ of ice", "92 g"), ("10 cm³ of lead", "113 g")], hint="mass = density × volume.", reason="Multiply each density by the volume."),
 }
 
@@ -297,7 +299,7 @@ VIDEOS["9.1"] = [
        S(L1(24), SHOW("ag", "p20", on="54")),
        S(L1(25), DRAW("ag", "ln", 1.5, on="straight")),
        S(L1(26, 27), NOTE("The density of aluminium?", R, 170, 540, color=YEL, on="Pause")),
-       ASK("s9u09v1k5", "", "A metal block has a mass of 54 g and a volume of 20 cm³. Which metal is it most likely to be? (aluminium 2.7, iron 7.9, copper 8.9, gold 19.3 g/cm³)"),
+       ASK("s9u09v1k5", "", "What is the density of aluminium, and would a 50 cm³ block have the same density?"),
        ASK("s9u09v1k6", "", "Match each object to the best way to find its volume."),
        ASK("s9u09v1k7", "", "Match each conclusion to the best judgement of it.")),
 ]
@@ -335,7 +337,7 @@ VIDEOS["9.2"] = [
        S(L2(9), ART("dt", dens_table(), 40, 110, 600), *[HIDE("dt", f"{p}{i}") for p in "bv" for i in range(1, 7)], HIDE("dt", "wl")),
        S(L2(10), *[SHOW("dt", f"{p}{i}", on=w) for i, w in ((1, "Cork"), (2, "ice"), (3, "water"), (4, "Aluminium"), (5, "iron"), (6, "lead")) for p in "bv"]),
        S(L2(11), SHOW("dt", "wl", on="float"), NOTE("Which <b>float</b>, which sink?", R, 170, 540, color=YEL, on="Pause")),
-       ASK("s9u09v2k6", "", "Match each observation to its explanation."),
+       ASK("s9u09v2k6", "", "Which of these materials would float in water, and which would sink?"),
        ASK("s9u09v2k7", "", "Use the table (cork 0.24, ice 0.92, iron 7.9, lead 11.3 g/cm³) to match each sample to its mass.")),
 ]
 

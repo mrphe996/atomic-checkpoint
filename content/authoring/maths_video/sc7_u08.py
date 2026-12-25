@@ -51,16 +51,17 @@ QS["8.2"] = {
                        [["bitter"], ["soapy", "slippery"], ["corrosive"]], "Acids taste sour; alkalis taste …", "Alkalis: bitter, soapy, conduct electricity; strong ones are corrosive.",
                        mis=[(["sour"], "Acids taste sour. Alkalis taste bitter.")]),
     "s7u08v2k4": cloze("s7u08v2k4q", O, "Complete the sentences.", "Alkalis turn red litmus {0}. They react with acids to make a {1} and {2}.",
-                       [["blue"], ["salt"], ["water"]], "Alkalis are the opposite of acids.", "Red litmus → blue in an alkali; acid + alkali → salt + water."),
+                       [["blue"], ["salt", "water"], ["water", "salt"]], "Alkalis are the opposite of acids.", "Red litmus → blue in an alkali; acid + alkali → salt + water."),
     "s7u08v2k5": fill("s7u08v2k5q", O, "Bacteria in your mouth make acid. Which everyday alkaline product neutralises it and helps protect your teeth?", ["toothpaste"],
                       "You use it twice a day.", "Mildly alkaline toothpaste neutralises the acid made by bacteria.", skill="Application"),
     "s7u08v2k6": ex("s7u08v2k6q", "M", O, "Oven cleaner contains sodium hydroxide. Explain why you should wear gloves when you use it.",
                     [("it is a strong alkali / corrosive", ["corrosive|strong"]), ("it can burn or damage skin", ["skin|burn|hurt|damage"])],
                     "Sodium hydroxide is a strong alkali, so it is corrosive and could burn or damage your skin.",
                     hint="What does 'corrosive' mean?", need=2),
-    "s7u08v2k7": mt("s7u08v2k7q", "M", O, "Match each alkaline product to how it helps us.",
-                    [("toothpaste", "neutralises acid in your mouth"), ("soap", "lifts grease off your skin"), ("oven cleaner", "breaks down burnt-on grease"), ("antacid tablet", "eases indigestion")],
-                    hint="All four would turn red litmus blue.", reason="Each product uses an alkali to neutralise acid or break down grease.", skill="Application"),
+    "s7u08v2k7": mt("s7u08v2k7q", "M", O, "Which of these four products would turn red litmus paper blue? Decide, then match each one to how it helps us.",
+                    [("toothpaste", "neutralises acid in your mouth"), ("soap", "lifts grease off your skin"), ("oven cleaner", "breaks down burnt-on grease"), ("antacid tablet", "eases indigestion"),
+                     ("all four of them", "turn red litmus paper blue")],
+                    hint="Alkalis turn red litmus blue. Which of the four are alkaline?", reason="All four are alkaline, so all four turn red litmus blue. An alkali neutralises acid or breaks down grease.", skill="Application"),
 }
 
 # ---------------------------------------------------------------- 8.3 Indicators and pH

@@ -81,9 +81,10 @@ QS["6.3"] = {
                       "It starts with 'in…'.", "A substance that does not react is inert."),
     "s8u06v3k6": fill("s8u06v3k6q", O, "A reaction makes a mixture of products, but only one is wanted. What are the unwanted substances called?", ["impurities", "impurity"],
                       "They make the product less pure.", "Unwanted substances are impurities, and they must be removed, e.g. from medicines."),
-    "s8u06v3k7": mt("s8u06v3k7q", "M", O, "The same mass of each metal powder is added to the same acid. Match each metal to its temperature rise.",
-                    [("magnesium", "18 °C"), ("zinc", "6 °C"), ("iron", "3 °C"), ("copper", "no change")],
-                    hint="The more reactive, the more heat released.", reason="A bigger temperature rise means a more vigorous reaction, so it can order the metals.", skill="Data"),
+    "s8u06v3k7": mt("s8u06v3k7q", "M", O, "Why can the temperature rise be used to put the metals in order of reactivity? Match each part of the test to what it tells you.",
+                    [("the same mass of metal and the same acid each time", "the test is fair: only the metal is different"), ("magnesium: 18 °C warmer", "the most vigorous reaction, so the most reactive metal"),
+                     ("iron: only 3 °C warmer", "a slow reaction, so a metal low in the order"), ("copper: no change", "no reaction with this acid")],
+                    hint="The more vigorous the reaction, the more heat is released.", reason="The mass and the acid are the same, so a bigger temperature rise means a more vigorous reaction: a more reactive metal. The order is magnesium, zinc, iron, copper.", skill="Data"),
 }
 
 # ---------------------------------------------------------------- 6.4 The reactivity series
@@ -273,7 +274,7 @@ VIDEOS["6.3"] = [
        S(L3(13), PA("tb", "b1", GROW, 1.0, on="Magnesium"), SHOW("tb", "v1", on="18"), PA("tb", "b2", GROW, 1.0, on="zinc"), SHOW("tb", "v2", on="6"),
          PA("tb", "b3", GROW, 1.0, on="iron"), SHOW("tb", "v3", on="3"), SHOW("tb", "v4", on="copper")),
        S(L3(14), NOTE("More reactive metal → <b>more heat</b> released.", R, 170, 540, color=YEL, on="temperature")),
-       ASK("s8u06v3k7", "", "The same mass of each metal powder is added to the same acid. Match each metal to its temperature rise.")),
+       ASK("s8u06v3k7", "", "Why can the temperature rise be used to put the metals in order of reactivity? Match each part of the test to what it tells you.")),
 ]
 
 OLD_64 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)

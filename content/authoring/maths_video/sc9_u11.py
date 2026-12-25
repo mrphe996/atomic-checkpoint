@@ -31,8 +31,12 @@ QS["11.1"] = {
     "s9u11v1k6": mt("s9u11v1k6q", "M", O, "Match each material to the speed of sound in it.",
                     [("air at 20 °C", "about 343 m/s"), ("water", "about 1480 m/s"), ("steel", "nearly 6000 m/s")],
                     hint="Closer particles → faster sound.", reason="Sound is fastest in solids, then liquids, then gases.", skill="Data"),
-    "s9u11v1k7": fill("s9u11v1k7q", O, "Sound travels at about 1480 m/s in water and 343 m/s in air. About how many times faster is it in water? Give a whole number.", [value(4, "times", "x", "×")],
-                      "Divide 1480 by 343.", "1480 ÷ 343 ≈ 4.3, so about 4 times faster.", mis=[([value(1137)], "That is the difference. 'How many times' means divide.")], skill="Data"),
+    "s9u11v1k7": cloze("s9u11v1k7q", O, "Why is sound fastest in steel and slowest in air? Complete the sentences.",
+                      "Sound travels at about 343 m/s in air and 1480 m/s in water, so it is about {0} times as fast in water. It is fastest in steel, because there the particles are {1}. It is slowest in air, because there they are {2}.",
+                      [[value(4, "times", "x", "×"), "4.3"], ["closest together", "very close together", "close together", "close", "closest", "close to each other", "packed closely together", "closely packed", "tightly packed", "touching"],
+                       ["far apart", "furthest apart", "farthest apart", "very far apart", "further apart", "spread out", "widely spaced", "not close together"]],
+                      "Divide 1480 by 343. Then think: how close are the particles in a solid and in a gas?", "1480 ÷ 343 ≈ 4. The closer the particles, the faster they pass the vibrations on: fastest in solids, then liquids, then gases.",
+                      mis=[([value(1137)], "That is the difference. 'How many times' means divide.")], skill="Reasoning"),
 }
 
 # ---------------------------------------------------------------- 11.2 Sound waves and waveforms

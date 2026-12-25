@@ -335,6 +335,11 @@ card(7, "7.1", 207.86, ask("PREDICT: a steel spoon, a wooden spoon and a plastic
     ("the bead on the wooden spoon", "Heat travels only slowly through wood."), ("the bead on the plastic spoon", "Heat travels only slowly through plastic."), ("all three at the same time", "The water is equally hot, but heat does not travel equally fast through steel, wood and plastic."),
     why="Heat travels quickly through a metal such as steel, so the butter on the steel spoon gets warm first. Now watch."))
 renew(7, "7.1-k4 13.1-k4 14.2-k4"); renew(8, "6.2-k2 6.2-k7 10.1-k1 14.2-k2 14.2-k3")   # the right answer changed: other pairs, another number, a second part
+# the voice asks one thing and the question that opens asked another (VOICE-ASKS-01, 26 Dec 2026): the question now asks what the voice asks; only where the voice goes on with "Pause and decide." is there room for a card. The second of the card: .21 s before that sentence, quiet in four films with the same voice
+card(9, "8.3", 37.32, ask("PREDICT: two identical tablets go into water at 20 °C. One is whole, the other is crushed into powder. Which one will stop fizzing first?", "the crushed one", ("the whole one", "The water reaches only the outside of a whole tablet. It reaches much more of the powder at once."),
+    ("both at the same time", "The mass is the same, but the water reaches many more particles of the powder at once."), ("neither: they never stop", "The fizzing stops when the tablet is used up."),
+    why="The powder has a much larger surface area, so it reacts faster and is used up first. Now watch."))
+renew(7, "6.6-k1 7.1-k7 7.3-k6 7.4-k5 8.2-k7"); renew(8, "2.2-k5 6.3-k7 9.2-k4"); renew(9, "2.1-k5 4.2-k7 8.2-k2 8.2-k3 8.2-k5 9.1-k5 9.2-k6 11.1-k7")
 # why two decimal places: hundredths to count (the film only counts places)
 def hundred(c, r):   # a big square of 100 small ones: c columns are blue, r rows are yellow, green where they cross
     x, y, k = 118, 40, 26; return scene(312, boxes=[[x, y, 10 * k, 10 * k, "#FFFFFF"], [x, y, c * k, 10 * k, "#9EC1F2"], [x, y, 10 * k, r * k, "#FFE08A"], [x, y, c * k, r * k, "#7FC58B"]],

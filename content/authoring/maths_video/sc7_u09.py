@@ -60,7 +60,7 @@ QS["9.2"] = {
                     hint="Where did the gas go?", need=2),
     "s7u09v2k6": fill("s7u09v2k6q", O, "Two hydrogen molecules (4 H atoms) react with one oxygen molecule (2 O atoms). How many water molecules are made?", [value(2, "molecules", "water molecules")],
                       "Each water molecule has 2 hydrogen atoms and 1 oxygen atom.", "4 H and 2 O make 2 molecules of water: still 4 H and 2 O.", mis=[([value(3)], "Count the atoms: each water molecule needs 1 oxygen atom, and there are only 2.")], skill="Application"),
-    "s7u09v2k7": mt("s7u09v2k7q", "M", O, "Match each to what happens to the mass.",
+    "s7u09v2k7": mt("s7u09v2k7q", "M", O, "Atoms cannot be destroyed, so why did the mass of the open flask go down? Match each to what happens.",
                     [("a sealed flask with a balloon over it", "the mass stays the same"), ("an open flask, as gas is made", "the mass goes down as the gas escapes"),
                      ("the atoms in any reaction", "are rearranged, never destroyed")],
                     hint="Where can the gas go?", reason="In the open flask the mass fell by 1.3 g because carbon dioxide escaped into the air.", skill="Reasoning"),
