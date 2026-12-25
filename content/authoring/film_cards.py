@@ -45,29 +45,42 @@ FRESH = []
 def renew(stage, which): FRESH.extend((stage, *w.split("-k")) for w in which.split())
 NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 DENY = r"\b(?:not|never|without|cannot|(?:is|are|was|were|do|does|did|wo|ca|has|have|could|would|should)n['’]?t)\b"
-SAID = rf"(?:(?:(?!{DENY})[a-z'’]+\s+){{0,4}}(?:is|are|was|were|(?:it|that|they).(?:s|re))\s+(?:called\s+)?)?"   # "it is", "they're", "the answer is", "London time is", but not "I don't think it is"
-AROUND = SAID + r"(?:(?:about|around|roughly|approximately|still|now)\s+)*"
-def bare(accept): return [re.sub(r"^/\^\(\?!.*?\(\?:\)", "/^", re.sub(r"^/\^.*\[\\s\\S\]\)\*\?\(\?:(.*)\)(/\w*)$", r"/\1\2", a)) for a in accept if not a.startswith(r"/^\s*(?:(?:(?")]   # the accepted answers as the script has them, without what sure() and freer() added on an earlier run
-def sure(a, no):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right. no: the known wrong answers, so "steel and aluminium" is not right either
+SAID = rf"(?:(?:(?!{DENY})[a-z'’]+\s+){{0,4}}(?:is|are|was|were|be|looks?|gets?|turns?|becomes?|stays?|makes?|forms?|gives?(?:\s+off)?|reads?|goes|stored|call(?:ed)?(?:\s+(?:it|them))?|(?:it|that|they).(?:s|re))\s+(?:called\s+)?)?"   # "it looks", "it makes", "it is", "they're", "the answer is", "London time is", but not "I don't think it is"
+AROUND = SAID + r"(?:(?:about|around|roughly|approximately|still|now|also|only|just)\s+)*"   # not "almost": energy does not stay "almost the same"
+LEAD = rf"(?:(?:(?!{DENY}|\b(?:no|non|or|between|than|half|third|quarter|fifth|sixth|tenth|twice|double|minus|under|over|below|above|zero|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|hundred|thousand)\b)[a-z'’]+[,:]?\s+){{0,8}})"   # before a number: "He improved by 6 s", "the acid with pH 3", but not "a sixth of 70 kg", "twenty six"
+TAIL = r"(?:,?\s+(?:left|away|ago|long|high|thick|each|altogether|in\s+total|the\s+same|(?:faster|quicker|bigger|larger|greater|denser|more)(?:\s+than(?:\s+[a-z]+){1,3})?|(?:of|as|is|are|in|on|from)(?:\s+(?!(?:or|not|no)\b)[a-z]+){1,5}))?"   # behind it: "60 g left", "1.6 g of oxygen", "85 J are wasted"
+UNITS = {"s": r"s(?:ec(?:ond)?s?)?", "g": r"g(?:r(?:am(?:me)?s?)?)?", "kg": r"kg|kilos?|kilogram(?:me)?s?", "mm": r"mm|millimet(?:re|er)s?", "cm": r"cm|centimet(?:re|er)s?", "m": r"m|met(?:re|er)s?", "N": r"n(?:ewtons?)?", "J": r"j(?:oules?)?", "A": r"a(?:mp(?:ere)?s?)?",
+    **{f"cm{x}": rf"cm\s*(?:{x}|\^?\s*{n}|{w})|{pre}\.?\s*(?:cm|centimet(?:re|er)s?)|centimet(?:re|er)s?\s*{w}{more}" for x, n, w, pre, more in (("²", 2, "sq(?:uared)?", "sq(?:uare)?", "|squares"), ("³", 3, "cubed", "cu(?:bic)?", "|ml|millilit(?:re|er)s?"))},
+    "°C": r"(?:[°º˚o]|deg(?:ree)?s?)?\s*c(?:elsius|entigrade)?|℃|[°º˚]|deg(?:ree)?s?", "°": r"[°º˚o]|deg(?:ree)?s?", "%": r"%|per\s*cent"}   # every way to write a unit
+def bare(accept): return [re.sub(r"^/\^\(\?!.*?\(\?:\)", "/^", re.sub(r"^/\^.*\[\\s\\S\]\)\*\?\(\?:(.*)\)(/\w*)$", r"/\1\2", a)) for a in accept if not a.startswith(r"/^\s*(?:(?:(?")]   # the accepted answers as the script has them, without what sure() and freer() added on an earlier run (freer(): three brackets at the start)
+def sure(a, no):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right. no: the known wrong answers, so "steel and aluminium" and "iron because gold is soft" are not right either
     k = a.rfind("/")
     if a[0] != "/" or a[k - 1] == "$" and a[1] == "^": return a
     rest, no = a[2:k] if a[1] == "^" else a[1:k], "|".join(map(re.escape, no)); the = r"\s*(?:an?\s+|the\s+)?"; inner = re.sub(r"(?<!\\)\((?!\?)", "(?:", rest)   # no brackets that count: \1 is the denial
-    both = rf"(?!.*(?:,|\band|\bor|&|\/){the}(?:{no})\W*$)(?!(?:.*\s)?(?:{no})\s*(?:and\b|or\b|&|\/){the}(?:{inner}))" if no else ""
+    both = rf"(?!.*(?:,|\band|\bor|&|\/){the}(?:{no})\W*$)(?!(?:.*\s)?(?:{no})\s*(?:and\b|or\b|&|\/){the}(?:{inner}))(?!{the}(?:it\s+is\s+)?(?:{no})\s+(?:because|since)\b)" if no else ""
     if a[1] == "^": return rf"/^{both}(?:){rest}{a[k:]}" if no else a
     return rf"/^{both}(?:(?=(\bno\b(?:\s+[\w'’-]+)?|{DENY}(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{rest}){a[k:]}"
 SIGNS = {"-": "[-−]", "−": "[-−]", "(": r"\(?", ")": r"\)?", ",": "[,;]", ".": "[.,]", ":": "(?::|to)", "×": "[×x*·]", "°": "(?:°|degrees?)"}
 def body(a): return a[5:a.rindex(r"\s*$")].replace("[,; ]", r"(?:[,; ]|,?\s*and\b)") if a[0] == "/" else r"\s*".join(SIGNS.get(s, re.escape(s)) for s in re.findall(r"\d+|[a-z]+|\S", a, re.I))
 def freer(q, exact=False):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
-    A = [sure(a, [w for m in q.get("mis") or [] for w in m[0] if w[0] != "/"]) for a in bare(q["accept"])]
+    no = [w for m in q.get("mis") or [] for w in m[0] if w[0] != "/"]; A = [sure(a, no) for a in bare(q["accept"])]
     if exact:   # Mathematics, one exact value: "It is 9:25", "B(4, 4)", "3 to 2", "270 degrees", "21 and 28", but never "about"
         rx = [re.compile(a[1:a.rindex("/")], re.I) for a in A if a[0] == "/"]; own = dict.fromkeys(body(a) for a in A if a[0] == "/" or not any(x.match(a) for x in rx))
         q["accept"] = A + [rf"/^\s*{SAID}(?:(?:now|at)\s+)?(?:an?\s+|[a-z]['’]?\s*(?=\())?(?:" + "|".join(own) + ")" + (r"\s*(?:\$|dollars?)?" if A[0][0] == "$" else "") + r"\s*$/i"]; return
     num = [m for a in A if (m := re.fullmatch(r"/\^\\s\*([\d\\.]+)(?:\\s\*(\(.*\))\?)?\\s\*\\\.\?\\s\*\$/i?", a))]   # the numbers with a unit that value() in maths_video/sci.py writes
+    side = r"(?:(?:(?!.*\bleft\b)))" if num and re.search(r"\bright\b", q["prompt"]) else ""   # the question speaks of right and left: "18 N left" is another answer
     for m in num:
-        n = m[1].replace("\\.", "[.,]"); unit = re.sub("(met|lit)re(s?)", lambda w: w[1] + "(?:re|er)" + w[2] + "?" * len(w[2]), m[2] or ""); before, after = (rf"(?:{unit}\s+)?", rf"\s*{unit}?") if unit else ("", "")
+        n = m[1].replace("\\.", "[.,]"); unit = re.sub(r"(?<=[a-z]{2})s\b", "s?", re.sub("(met|lit)re(s?)", lambda w: w[1] + "(?:re|er)" + w[2] + "?" * len(w[2]), m[2] or "")); more = next((UNITS[x] for x in (m[2] or "").strip("()").split("|") if x in UNITS), None)   # "8 hour"
+        if more: unit = f"(?:{more}|{unit[1:]}"
+        before, after = (rf"(?:{unit}\s*)?", rf"\s*(?:{unit}(?![a-z²³/]))?") if unit else ("", "")   # "x400", "pH3"
         n = re.sub("^0(?=.)", "0?", n) + "0*" if "," in n else (n[:-3] + "[ ,]?" + n[-3:] if len(n) > 3 else f"(?:{n}|{NUMBERS[int(n)]})" if int(n) < 13 else n) + r"(?:[.,]0+)?"
-        A.append(rf"/^\s*{AROUND}{before}{n}{after}\s*\.?\s*$/i")
-    if not num: gap = re.search(r"([A-Za-z]+)(?: _{3,}|…$)", q["prompt"]); A.append(rf"/^\s*{AROUND}(?:(?:in|by|from|at|as)\s+)?(?:(?:the|an?)\s+)?" + (rf"(?:{gap[1]}\s+)?" if gap else "") + "(?:" + "|".join(re.escape(a) for a in A if a[0] != "/") + r")\s*\.?\s*$/i")
+        A.append(rf"/^\s*{side}{LEAD}{before}{n}{after}{TAIL}\s*\.?\s*$/i")
+    if not num:   # and the words round the gap: "Sun's gravity", "straight lines", "the centre of the Earth"
+        gap = re.search(r"([A-Za-z]+(?:['’][a-z]+)?)(?: _{3,}|…$)", q["prompt"]); rest = ""
+        for w in reversed((re.search(r"_{3,}((?: [A-Za-z]+)*)", q["prompt"]) or ["", ""])[1].split()[:4]): rest = rf"(?:\s+{re.sub('s$', 's?', w)}{rest})?"
+        bad = "|".join(map(re.escape, no)); nay = rf"(?:,?\s+(?:but\s+)?not\s+(?:an?\s+|the\s+)?(?:{bad}))?" if no else ""   # "acidic, not alkaline"
+        first = rf"(?:(?:(?!(?:{bad})\s+(?:because|since)\b)))" if no else ""   # not "strong because it is hard"
+        A.append(rf"/^\s*{first}{AROUND}(?:(?:in|into|by|from|at|as|to)\s+)?(?:(?:the|an?|my|your)\s+)?" + (rf"(?:{gap[1]}\s+)?" if gap else "") + "(?:" + "|".join(re.escape(a) for a in A if a[0] != "/") + rf"){rest}(?:\s+gas)?{nay}\s*\.?\s*$/i")
     q["accept"] = A
 INK = "#1F2A37"
 scene = lambda h, **k: {"kind": "scene", "h": h, **k}
