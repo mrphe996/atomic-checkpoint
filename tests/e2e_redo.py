@@ -62,10 +62,10 @@ with sync_playwright() as p:
     # wrong twice: the explanation comes; the go is over whether the learner presses the button under it or just leaves
     q, qid = t[c], gid
     for stay in (True, False):
-        pg.evaluate(SET, [a, c, i, [c], False]); redo(pg); tap(pg, q, no); r = tap(pg, q, 'expensive'); btn = card(pg, q).locator('button', has_text='I understand')
+        pg.evaluate(SET, [a, c, i, [c], False]); redo(pg); tap(pg, q, no); r = told = tap(pg, q, 'expensive'); btn = card(pg, q).locator('button', has_text='I understand')
         if stay: btn.click(); pg.wait_for_timeout(200)
         reopen(pg); n, seen = redo(pg); new = is_new(pg, q); r = r and tap(pg, q, yes) if new else ''; g = pg.evaluate(GOES, qid); reopen(pg); n2, left = redo(pg)
-        ok(seen == [q] and new and 'Spot on' in r and g == [[2, False, stay], [1, True, True]] and left == [], f'wrong twice, {"read the explanation and went on" if stay else "left at the explanation"}: a new go is open next time, right first time takes it off the list ({n} then {n2}, goes {g})')
+        ok(seen == [q] and new and 'step by step' in told and 'similar question' not in told and 'Spot on' in r and g == [[2, False, stay], [1, True, True]] and left == [], f'wrong twice (the steps come; no similar question is promised where there is none), {"read the explanation and went on" if stay else "left at the explanation"}: a new go is open next time, right first time takes it off the list ({n} then {n2}, goes {g})')
     # half-way: one wrong try, page opened again – the same go goes on, so right now is right on the second try
     pg.evaluate(SET, [a, c, i, [c], False]); redo(pg); tap(pg, q, no); reopen(pg); redo(pg); o = is_open(pg, q); g0 = pg.evaluate(GOES, qid); r = tap(pg, q, yes); g1 = pg.evaluate(GOES, qid); reopen(pg); n, seen = redo(pg)
     ok(o and g0 == [[1, False, False]] and 'attempt 2' in r and g1 == [[2, True, True]] and seen == [q], f'left after one wrong try: the same go goes on (goes {g0} then {g1}) and the question stays in the list ({n})')

@@ -821,7 +821,7 @@
         el('h2', {}, `${pct}% right first time.`), el('p', {}, 'Your teacher can see your score. Well done for finishing!'), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))));
       if (pct >= 75) confetti(); };
     qs.forEach((q, i) => { const card = el('div', { class: 'qcard revq' }); m.append(el('section', { class: 'card tgq', style: `--d:${Math.min(i, 3)}` }, el('p', { class: 'tgsrc' }, el('b', {}, `${i + 1}/${qs.length}`)), card));
-      QE.practice(q, card, { rec: recs[i], seed: st.id, onCheck: onCheck(card, q, recs[i]), save: () => Core.persist(), onDone: () => { recs[i].done = true; prog.children[i].className = right(recs[i]) ? 'ok' : 'no'; Core.persist(); finish(); } }); });
+      QE.practice(q, card, { rec: recs[i], free: Core.banked(st, q.id, recs[i]), seed: st.id, onCheck: onCheck(card, q, recs[i]), save: () => Core.persist(), onDone: () => { recs[i].done = true; prog.children[i].className = right(recs[i]) ? 'ok' : 'no'; Core.persist(); finish(); } }); });
     m.append(result); finish();
   }
   async function viewReview() {
@@ -1761,7 +1761,7 @@
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
-    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
+    T = CamTap.run(inner, items, { rec: q => { const r = st.items[q.id] = st.items[q.id] || { tries: 0 }; Core.banked(st, q.id, r); return r; }, seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
       gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '', cards: (s.cards || []).filter(c => c.t == null).map(c => () => extraCard(c, Core.vstate(st, s.id))) } : null,
       toGram: !gram && g ? () => { T.stop(); focusOff(); document.querySelector('.tp-room') && document.querySelector('.tp-room').remove(); viewTapRoom(s, true); } : null });
   }
@@ -1973,7 +1973,7 @@
     };
     const aside = el('aside', { class: 'aside' }, solTabs, solBody,
       el('div', { class: 'card', style: 'padding:18px 20px' }, el('b', { class: 'lex' }, 'Learning objective'), el('p', { style: 'margin:4px 0 0;font-size:15px' }, `${q.obj}: ${C.objectives[q.obj].t}`)),
-      el('div', { class: 'goal' }, el('span', { class: 'gi' }, svgI(I.bulb, 16, '#1C2A3A', 2)), el('span', {}, tab === 'req' ? 'Right first time: 1 mark · second try: ½ mark. Two wrong tries: you get guided reasoning and a similar question.' : tab === 'adv' ? '* Advanced – optional. Written by Camday from the real source named on each question.' : tab === 'ext' ? 'Extreme – optional and very hard: new situations, several steps and written paragraphs. Each one you finish earns a badge.' : 'Practice – optional for unlocking, but it makes you stronger before the Unit Test.')));
+      el('div', { class: 'goal' }, el('span', { class: 'gi' }, svgI(I.bulb, 16, '#1C2A3A', 2)), el('span', {}, tab === 'req' ? 'Right first time: 1 mark · second try: ½ mark. Two wrong tries: the answer is explained step by step' + (q.twin ? ', and a similar question comes.' : '.') : tab === 'adv' ? '* Advanced – optional. Written by Camday from the real source named on each question.' : tab === 'ext' ? 'Extreme – optional and very hard: new situations, several steps and written paragraphs. Each one you finish earns a badge.' : 'Practice – optional for unlocking, but it makes you stronger before the Unit Test.')));
     m.append(...[bar(`Unit ${Core.UNO} › ${s.id} › ${tabName} › question ${idx + 1}`), tocBtn(), doneBanner, tab === 'req' && window.Primary ? Primary.wordBank(s) : null, tabs, chips, el('div', { class: 'exgrid' }, el('div', { class: 'q' }, card), aside)].filter(Boolean));
     if (s.lab) tabs.append(el('a', { class: 'chip', href: '#lab-' + R(sid), id: 'labLink' }, '🧪 Experiment'));
     showBanner(); drawSol();
@@ -5005,9 +5005,9 @@
     clearInterval(timer); const seq = ++renderSeq;
     let r = location.hash.slice(1) || (Core.S.me ? 'home' : 'welcome');   // a visitor who is not signed in starts on the introduction
     if (window.Primary && !(Guard.on && r === Guard.route)) Primary.stop();   // leaving a page silences its recording (the exam room decides per question)
-    if (Guard.on && r !== Guard.route) { location.replace('#' + Guard.route); leave('navigate'); return; }   // Back / links are closed during an exam
+    if (Guard.on && r !== Guard.route) { if (Core.cur()) { location.replace('#' + Guard.route); leave('navigate'); return; } guardOff(); }   // Back / links are closed during an exam; a learner who has been signed out is let go, here and in the practice room (KICK-ROOM-01)
     if (Focus.on && r !== Focus.route) {   // leaving an unfinished room (Back button, a link): stay, and ask first
-      if (Focus.left() > 0) { history.replaceState(null, '', '#' + Focus.route); confirmLeave(r); return; }
+      if (Core.cur() && Focus.left() > 0) { history.replaceState(null, '', '#' + Focus.route); confirmLeave(r); return; }
       focusOff();
     }
     remindUnfinished(r);

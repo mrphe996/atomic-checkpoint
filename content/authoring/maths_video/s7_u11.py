@@ -92,7 +92,7 @@ VIDEOS["11.1"] = [
         dict(say="To remember: a function turns each input into exactly 1 output, using a rule.", do=[T("• **Function**: each input → 1 output", x=80, y=170)]),
         dict(say="Write the rule in words, or as an equation, like y equals 3 x plus 2.", do=[T("• Words or an equation: **y = 3x + 2**", x=80, y=250)]),
         dict(say="Find outputs by substituting. Find inputs with inverse operations, in reverse order.", do=[T("• Inputs: **inverse** operations, **reverse** order", x=80, y=330)]),
-        dict(say="In a table, the step in y gives the number that multiplies x.", do=[T("• Table: the step in y → the **multiplier** of x", x=80, y=410)]),
+        dict(say="For a linear rule, use the change in y when x increases by one.", do=[T("• Linear rule: change in y when x goes up by 1 → **multiplier**", x=80, y=410)]),
     ]),
 ]
 
@@ -324,7 +324,7 @@ VIDEOS["11.4"] = [
         dict(say="Faster. A steeper line covers more distance in the same time.", do=[BIKE(), B("faster", x=80, y=190, color=GREEN), T("more distance in the same time", x=80, y=300)]),
     ]),
     dict(kind="summary", title="What to remember", steps=[
-        dict(say="To remember: a conversion graph is a straight line through 0, 0.", do=[T("• Conversion graph: a line through **(0, 0)**", x=80, y=170)]),
+        dict(say="For directly proportional conversions, the graph is a straight line through the origin.", do=[T("• Directly proportional: a straight line through **(0, 0)**", x=80, y=170)]),
         dict(say="Read up and across, or across and down, using the scale carefully.", do=[T("• Up and across, or across and down", x=80, y=250)]),
         dict(say="For values beyond the graph, use multiples.", do=[T("• Beyond the graph? Use **multiples**", x=80, y=330)]),
         dict(say="On a distance time graph: up is away, flat is stopped, down is coming back, and steeper is faster.", do=[T("• up = away · flat = stopped · down = back · **steeper = faster**", x=80, y=410)]),

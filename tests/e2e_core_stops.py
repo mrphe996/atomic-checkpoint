@@ -71,9 +71,9 @@ with sync_playwright() as p:
     for full in (False, True):
         if full: pg.evaluate("document.querySelector('.pwrap').classList.add('fakefs')"); pg.wait_for_timeout(300)
         for n in s['fnotes']:
-            play(n['from'] + .5); pg.wait_for_timeout(500)
-            g = pg.evaluate("() => { const v = document.querySelector('.player video').getBoundingClientRect(), n = document.querySelector('.player .fnote'), r = n.getBoundingClientRect(), h = Math.min(v.height, v.width * 9 / 16); return n.hidden ? [0, 0, ''] : [(r.top + r.height / 2 - v.top - (v.height - h) / 2) / h * 100, r.height / h * 100, n.textContent]; }")
-            if g[2] != n['t'] or abs(g[0] - n.get('y', 65)) > 1 or g[1] > 18: bad.append((full, n['from'], n.get('y'), [round(z, 1) for z in g[:2]]))
+            play(n['from'] + .5)
+            try: pg.wait_for_function("([t, y]) => { const v = document.querySelector('.player video').getBoundingClientRect(), n = document.querySelector('.player .fnote'), r = n.getBoundingClientRect(), h = Math.min(v.height, v.width * 9 / 16); return n.textContent === t && r.height > 0 && r.height / h < .18 && Math.abs((r.top + r.height / 2 - v.top - (v.height - h) / 2) / h * 100 - y) < 1; }", arg=[n['t'], n.get('y', 65)], timeout=3500)
+            except Exception: bad.append((full, n['from'], n.get('y')))
     ok(not bad and len({n['t'] for n in s['fnotes']}) < len(s['fnotes']), f"Maths 7 4.3: {len(s['fnotes'])} lines at their height, in the page and in full screen {bad or ''}")
     ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'nothing is wider than the screen'); ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

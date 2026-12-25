@@ -94,7 +94,7 @@ VIDEOS["6.3"] = [
        S("Your turn. Why is the outside of a plug made of plastic? Pause the video and choose.", pause="v63a", do=[PAUSE("Why is the outside of a plug made of plastic?")]),
        S("Plastic is an insulator, so it keeps us safe!", PA(TS, ["copper", "glow"], [{"opacity": 1}, {"opacity": 0}], 0.3, fill="forwards", at=0.05, nopoint=True), *test_with(TS, "ruler", False, at=0.1), B("an insulator: safe", x=80, y=220, w=420, color=GREEN))),
     SC("idea", "Inside a wire",
-       S("Cut a wire open. Inside, there is a thin copper core. Outside, there is a plastic coat.", ART(CB, cable(), 520, 170, 460), HIDE(CB, ["lCore", "lCoat", "coat"]), PA(CB, "coat", [{"opacity": 1}, {"opacity": 0}], 0.8, fill="both", on="Cut a wire", nopoint=True), T("copper inside, plastic outside", x=80, y=200, w=440, on="copper core"))),
+       S("Look at the diagram. Inside, there is a thin copper core. Outside, there is a plastic coat.", ART(CB, cable(), 520, 170, 460), HIDE(CB, ["lCore", "lCoat", "coat"]), PA(CB, "coat", [{"opacity": 1}, {"opacity": 0}], 0.8, fill="both", on="Look at", nopoint=True), T("copper inside, plastic outside", x=80, y=200, w=440, on="copper core"))),
     SC("ido", "Watch me",
        S("Watch me look at an electrician's screwdriver. The tip is metal, to turn screws. The handle is thick rubber, to keep her hand safe.", EMO("🪛", 660, 200, 150, on="screwdriver"), T("tip: metal", x=80, y=200, on="The tip"), T("handle: rubber", x=80, y=260, on="handle"))),
     SC("wedo", "Together",

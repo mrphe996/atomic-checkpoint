@@ -97,3 +97,7 @@ test('ESL: the name of the person one speaks to is not part of the answer (MARKE
   for (const a of ['Will you swim today, Leo?', 'Will you swim, Dad?', 'Dad']) assert.ok(!g(q, a).ok, a);
   assert.ok(!g({ ...q, prompt: 'Who is the tallest: Tom, Leo or Ben? Type one name.', accept: ['Tom'] }, 'Tom, Leo').ok);   // two names are two answers
 });
+test('the words after a wrong answer fit every question, not only the cells of Science 7 Unit 3 (CELL-WORDS-01)', () => {
+  const odd = /main job|made from it|does this cell need/i, miss = q => q.type === 'match' ? Object.fromEntries(q.pairs.map(p => [p.l, '?'])) : q.type === 'order' ? [...q.items].reverse() : q.rows.map(w => w.a.map(() => '?'));
+  const asked = all.filter(q => ['match', 'order', 'grid'].includes(q.type)); assert.ok(asked.length > 1900); assert.deepEqual(asked.filter(q => g(q, miss(q)).fb.some(t => odd.test(t.replace(/“[^”]*”/g, '')))).map(q => q.id), []);
+});

@@ -421,9 +421,9 @@
    "burned": true
   },
   "1.2": {
-   "src": "media/mv/s7/1-2.mp4?v=13161911",
+   "src": "media/mv/s7/1-2-2.mp4?v=13219881",
    "poster": "media/mv/s7/1-2_poster.jpg",
-   "srt": "media/mv/s7/1-2.srt",
+   "srt": "media/mv/s7/1-2-2.srt",
    "dur": 329.2,
    "captions": [
     [
@@ -547,11 +547,15 @@
      "Here is the rule."
     ],
     [
-     88.02,
-     "When exactly one of the numbers is negative, the product is negative."
+     88,
+     "Positive times negative gives a negative product."
     ],
     [
-     92.72,
+     91.3,
+     "A zero factor gives zero."
+    ],
+    [
+     93.15,
      "So find the size first, then put a minus sign in front."
     ],
     [
@@ -632,7 +636,7 @@
     ],
     [
      144.55,
-     "If exactly one is negative, the answer is negative."
+     "For non-zero numbers, opposite signs give a negative answer."
     ],
     [
      148.27,
@@ -11817,9 +11821,9 @@
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/s7/5-3.mp4?v=12375331",
+   "src": "media/mv/s7/5-3-2.mp4?v=12578067",
    "poster": "media/mv/s7/5-3_poster.jpg",
-   "srt": "media/mv/s7/5-3.srt",
+   "srt": "media/mv/s7/5-3-2.srt",
    "dur": 298.68,
    "captions": [
     [
@@ -11875,8 +11879,12 @@
      "A shape with the correct sides can still lean over, like a parallelogram."
     ],
     [
-     50.24,
-     "But when the two diagonals are the same length, the shape must be a rectangle, with 4 right angles."
+     49.72,
+     "Both pairs of opposite sides are equal, so we have a parallelogram."
+    ],
+    [
+     53.87,
+     "Equal diagonals now prove it is a rectangle."
     ],
     [
      56.74,
@@ -12155,12 +12163,16 @@
      "To draw a quadrilateral: sketch, draw one side, measure the angles, mark the lengths."
     ],
     [
-     285.7,
-     "Check with what you know: equal diagonals, equal opposite angles, and neighbours that add up to 180."
+     285.1,
+     "In parallelograms, opposite angles match and adjacent angles total 180 degrees."
     ],
     [
-     292.69,
-     "Great work! Now practice lesson 5.3 on Camday."
+     290.57,
+     "Rectangles also have equal diagonals."
+    ],
+    [
+     293.07,
+     "Great work! Now practise lesson 5.3 on Camday."
     ]
    ],
    "times": {
@@ -15989,9 +16001,9 @@
    "burned": true
   },
   "11.4": {
-   "src": "media/mv/s7/11-4.mp4?v=11700273",
+   "src": "media/mv/s7/11-4-2.mp4?v=11812224",
    "poster": "media/mv/s7/11-4_poster.jpg",
-   "srt": "media/mv/s7/11-4.srt",
+   "srt": "media/mv/s7/11-4-2.srt",
    "dur": 269.32,
    "captions": [
     [
@@ -16339,11 +16351,11 @@
      "A steeper line covers more distance in the same time."
     ],
     [
-     244.83,
-     "To remember: a conversion graph is a straight line through 0, 0."
+     244.6,
+     "For directly proportional conversions, the graph is a straight line through the origin."
     ],
     [
-     249.44,
+     250,
      "Read up and across, or across and down, using the scale carefully."
     ],
     [
@@ -16933,9 +16945,9 @@
    "burned": true
   },
   "11.1": {
-   "src": "media/mv/s7/11-1.mp4?v=10943125",
+   "src": "media/mv/s7/11-1-2.mp4?v=11000807",
    "poster": "media/mv/s7/11-1_poster.jpg",
-   "srt": "media/mv/s7/11-1.srt",
+   "srt": "media/mv/s7/11-1-2.srt",
    "dur": 292.16,
    "captions": [
     [
@@ -17375,8 +17387,8 @@
      "Find inputs with inverse operations, in reverse order."
     ],
     [
-     281.97,
-     "In a table, the step in y gives the number that multiplies x."
+     281.9,
+     "For a linear rule, use the change in y when x increases by one."
     ],
     [
      286.0,
@@ -33570,9 +33582,9 @@
    "up": true
   },
   "3.1": {
-   "src": "media/mv/s8/3-1.mp4",
+   "src": "media/mv/s8/3-1-2.mp4?v=7459510",
    "poster": "media/mv/s8/3-1_poster.jpg",
-   "srt": "media/mv/s8/3-1.srt",
+   "srt": "media/mv/s8/3-1-2.srt",
    "dur": 285.52,
    "captions": [
     [
@@ -33900,12 +33912,12 @@
      "Divide by 0.01 is the same as times 100."
     ],
     [
-     270.78,
-     "Multiplying by a number less than 1 makes the answer smaller."
+     270.8,
+     "Start with a positive number."
     ],
     [
-     275.75,
-     "Dividing by a number less than 1 makes the answer bigger."
+     273.15,
+     "For a factor between zero and one, multiplying makes it smaller and dividing makes it larger."
     ],
     [
      280.35,
@@ -93648,9 +93660,9 @@
    "burned": true
   },
   "4.2": {
-   "src": "media/mv/s4/4-2.mp4",
+   "src": "media/mv/s4/4-2-2.mp4?v=8460919",
    "poster": "media/mv/s4/4-2_poster.jpg",
-   "srt": "media/mv/s4/4-2.srt",
+   "srt": "media/mv/s4/4-2-2.srt",
    "dur": 150.72,
    "captions": [
     [
@@ -93758,8 +93770,8 @@
      "On a fair dice, each number has the same chance."
     ],
     [
-     45.02,
-     "The results are never exactly equal, but with lots of tries, they're close."
+     45.1,
+     "Counts can match, but they don't have to."
     ],
     [
      48.59,
@@ -106020,9 +106032,9 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/s5/2-2.mp4",
+   "src": "media/mv/s5/2-2-2.mp4?v=9711118",
    "poster": "media/mv/s5/2-2_poster.jpg",
-   "srt": "media/mv/s5/2-2.srt",
+   "srt": "media/mv/s5/2-2-2.srt",
    "dur": 214.56,
    "captions": [
     [
@@ -106218,12 +106230,12 @@
      "Fold along a diagonal, and the halves don't fit!"
     ],
     [
-     152.97,
-     "A rectangle only has 2 lines of symmetry."
+     152.82,
+     "This non-square rectangle has 2 lines of symmetry."
     ],
     [
-     156.2,
-     "Remember: only a square has diagonal lines of symmetry."
+     156.15,
+     "Among rectangles, only squares have diagonal lines of symmetry."
     ],
     [
      160.38,
@@ -118514,9 +118526,9 @@
  },
  "6": {
   "1.1": {
-   "src": "media/mv/s6/1-1.mp4",
+   "src": "media/mv/s6/1-1-2.mp4?v=9764680",
    "poster": "media/mv/s6/1-1_poster.jpg",
-   "srt": "media/mv/s6/1-1.srt",
+   "srt": "media/mv/s6/1-1-2.srt",
    "dur": 239.0,
    "captions": [
     [
@@ -118740,20 +118752,20 @@
      "Can you spot the mistake?"
     ],
     [
-     175.14,
-     "Divide makes a number smaller!"
+     173.3,
+     "Dividing 2.5 by 10 makes it smaller."
     ],
     [
-     177.77,
+     176.55,
      "The digits move right: 0.25."
     ],
     [
-     180.79,
-     "Remember: times makes bigger."
+     179.65,
+     "For positive numbers, multiplying by 10 makes them larger."
     ],
     [
-     183.14,
-     "Divide makes smaller."
+     183.35,
+     "Dividing by 10 makes them smaller."
     ],
     [
      185.39,
@@ -148168,9 +148180,9 @@
    "burned": true
   },
   "5.2": {
-   "src": "media/mv/sc3/5-2.mp4?v=6794057",
+   "src": "media/mv/sc3/5-2-2.mp4?v=7123688",
    "poster": "media/mv/sc3/5-2_poster.jpg",
-   "srt": "media/mv/sc3/5-2.srt",
+   "srt": "media/mv/sc3/5-2-2.srt",
    "dur": 126.92,
    "captions": [
     [
@@ -148354,11 +148366,15 @@
      "The gas inside the balloon is lighter than air, so air pushes it up."
     ],
     [
-     102.12,
-     "Without gravity, astronauts in space float about, and drinks float out of cups!"
+     101.95,
+     "Astronauts and their spacecraft fall together as they orbit Earth."
     ],
     [
-     107.93,
+     106.05,
+     "That's why they float."
+    ],
+    [
+     108.3,
      "So Lily's ball came back down because gravity pulled it towards the Earth!"
     ],
     [
@@ -150336,9 +150352,9 @@
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/sc3/6-2.mp4?v=7253113",
+   "src": "media/mv/sc3/6-2-2.mp4?v=7330625",
    "poster": "media/mv/sc3/6-2_poster.jpg",
-   "srt": "media/mv/sc3/6-2.srt",
+   "srt": "media/mv/sc3/6-2-2.srt",
    "dur": 126.28,
    "captions": [
     [
@@ -150430,12 +150446,12 @@
      "It has big round holes, called craters."
     ],
     [
-     51.78,
-     "There is no air and no water."
+     51.65,
+     "There is no breathable air."
     ],
     [
-     53.72,
-     "Nothing lives there."
+     53.6,
+     "Some craters hold ice."
     ],
     [
      55.62,
@@ -153342,9 +153358,9 @@
    "burned": true
   },
   "3.1": {
-   "src": "media/mv/sc5/3-1.mp4?v=7259052",
+   "src": "media/mv/sc5/3-1-2.mp4?v=7276893",
    "poster": "media/mv/sc5/3-1_poster.jpg",
-   "srt": "media/mv/sc5/3-1.srt",
+   "srt": "media/mv/sc5/3-1-2.srt",
    "dur": 146.0,
    "captions": [
     [
@@ -153440,8 +153456,8 @@
      "We breathe in oxygen."
     ],
     [
-     63.91,
-     "Every living thing needs it."
+     64.35,
+     "Many living things need it."
     ],
     [
      66.53,
@@ -160772,9 +160788,9 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/sc6/2-2.mp4?v=11757088",
+   "src": "media/mv/sc6/2-2-2.mp4?v=11724944",
    "poster": "media/mv/sc6/2-2_poster.jpg",
-   "srt": "media/mv/sc6/2-2.srt",
+   "srt": "media/mv/sc6/2-2-2.srt",
    "dur": 211.56,
    "captions": [
     [
@@ -160839,7 +160855,7 @@
     ],
     [
      40.98,
-     "Hold one end of a metal rod in a flame."
+     "One end of this metal rod is in a flame."
     ],
     [
      44.18,
@@ -165688,9 +165704,9 @@
    "burned": true
   },
   "2.3": {
-   "src": "media/mv/sc4/2-3.mp4?v=6272360",
+   "src": "media/mv/sc4/2-3-2.mp4?v=6228417",
    "poster": "media/mv/sc4/2-3_poster.jpg",
-   "srt": "media/mv/sc4/2-3.srt",
+   "srt": "media/mv/sc4/2-3-2.srt",
    "dur": 149.28,
    "captions": [
     [
@@ -165847,7 +165863,7 @@
     ],
     [
      107.72,
-     "Touch an old bulb, and it is hot!"
+     "Never touch a hot bulb."
     ],
     [
      110.6,
@@ -170412,9 +170428,9 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/sc4/6-3.mp4?v=7033282",
+   "src": "media/mv/sc4/6-3-2.mp4?v=6931397",
    "poster": "media/mv/sc4/6-3_poster.jpg",
-   "srt": "media/mv/sc4/6-3.srt",
+   "srt": "media/mv/sc4/6-3-2.srt",
    "dur": 155.44,
    "captions": [
     [
@@ -170499,7 +170515,7 @@
     ],
     [
      58.29,
-     "Cut a wire open."
+     "Look at the diagram."
     ],
     [
      59.76,
@@ -180554,9 +180570,9 @@
    "burned": true
   },
   "2.6": {
-   "src": "media/mv/e6/2-6.mp4?v=23604283",
+   "src": "media/mv/e6/2-6-2.mp4?v=23696922",
    "poster": "media/mv/e6/2-6_poster.jpg",
-   "srt": "media/mv/e6/2-6.srt",
+   "srt": "media/mv/e6/2-6-2.srt",
    "dur": 506.36,
    "captions": [
     [
@@ -180936,8 +180952,12 @@
      "The Red team dropped the baton."
     ],
     [
-     293.23,
-     "Drop has one vowel and one consonant, so we double the p: dropped."
+     292.95,
+     "Drop ends in one short vowel sound and one consonant letter."
+    ],
+    [
+     297.2,
+     "Double the p in dropped."
     ],
     [
      298.76,
@@ -195017,9 +195037,9 @@
    "burned": true
   },
   "6.1": {
-   "src": "media/mv/e6/6-1.mp4?v=21647714",
+   "src": "media/mv/e6/6-1-2.mp4?v=21693303",
    "poster": "media/mv/e6/6-1_poster.jpg",
-   "srt": "media/mv/e6/6-1.srt",
+   "srt": "media/mv/e6/6-1-2.srt",
    "dur": 467.92,
    "captions": [
     [
@@ -195283,8 +195303,8 @@
      "She's very good at maths."
     ],
     [
-     215.8,
-     "Good always goes with at."
+     216.05,
+     "Use good at for skills."
     ],
     [
      218.28,
@@ -201746,9 +201766,9 @@
    "burned": true
   },
   "7.4": {
-   "src": "media/mv/e6/7-4.mp4?v=22839657",
+   "src": "media/mv/e6/7-4-2.mp4?v=22880722",
    "poster": "media/mv/e6/7-4_poster.jpg",
-   "srt": "media/mv/e6/7-4.srt",
+   "srt": "media/mv/e6/7-4-2.srt",
    "dur": 489.6,
    "captions": [
     [
@@ -202236,8 +202256,8 @@
      "Sentence A."
     ],
     [
-     395.06,
-     "Famous always goes with for."
+     395.15,
+     "Use famous for to give the reason."
     ],
     [
      397.95,
@@ -202479,9 +202499,9 @@
    "burned": true
   },
   "7.5": {
-   "src": "media/mv/e6/7-5.mp4?v=21935019",
+   "src": "media/mv/e6/7-5-2.mp4?v=21930563",
    "poster": "media/mv/e6/7-5_poster.jpg",
-   "srt": "media/mv/e6/7-5.srt",
+   "srt": "media/mv/e6/7-5-2.srt",
    "dur": 485.56,
    "captions": [
     [
@@ -202986,7 +203006,7 @@
     ],
     [
      381.74,
-     "Which pair has rhythm?"
+     "Which pair rhymes?"
     ],
     [
      383.43,
@@ -216358,9 +216378,9 @@
    "burned": true
   },
   "1.2": {
-   "src": "media/mv/e4/b1-2.mp4?v=7818208",
+   "src": "media/mv/e4/b1-2-2.mp4?v=7801262",
    "poster": "media/mv/e4/b1-2_poster.jpg",
-   "srt": "media/mv/e4/b1-2.srt",
+   "srt": "media/mv/e4/b1-2-2.srt",
    "dur": 155.72,
    "captions": [
     [
@@ -216496,16 +216516,16 @@
      "Leo writes: Leo loves to swim in the sea."
     ],
     [
-     116.69,
-     "Can you spot the mistake?"
+     117.15,
+     "Can you use the -ing form?"
     ],
     [
-     122.41,
-     "We need swimming."
-    ],
-    [
-     123.92,
+     122.4,
      "Leo loves swimming in the sea."
+    ],
+    [
+     125.05,
+     "Both forms work."
     ],
     [
      127.12,
@@ -216575,7 +216595,7 @@
     ],
     [
      112.88,
-     "Spot the mistake"
+     "Say it another way"
     ],
     [
      126.87,
@@ -218858,9 +218878,9 @@
    "burned": true
   },
   "3.1": {
-   "src": "media/mv/e4/b3-1.mp4?v=8406921",
+   "src": "media/mv/e4/b3-1-2.mp4?v=8487770",
    "poster": "media/mv/e4/b3-1_poster.jpg",
-   "srt": "media/mv/e4/b3-1.srt",
+   "srt": "media/mv/e4/b3-1-2.srt",
    "dur": 169.96,
    "captions": [
     [
@@ -219008,15 +219028,15 @@
      "Leo writes: She doesn't like to share a bedroom."
     ],
     [
-     129.42,
-     "Can you spot the mistake?"
+     129.75,
+     "What if she were choosing a room?"
     ],
     [
-     135.17,
-     "We need wouldn't."
+     132.4,
+     "Use wouldn't like."
     ],
     [
-     136.65,
+     136.8,
      "She wouldn't like to share a bedroom."
     ],
     [
@@ -219087,7 +219107,7 @@
     ],
     [
      124.96,
-     "Spot the mistake"
+     "Doesn't like or wouldn't like?"
     ],
     [
      140.19,
@@ -221930,9 +221950,9 @@
    "burned": true
   },
   "5.5": {
-   "src": "media/mv/e4/b5-5.mp4?v=9023109",
+   "src": "media/mv/e4/b5-5-2.mp4?v=9056815",
    "poster": "media/mv/e4/b5-5_poster.jpg",
-   "srt": "media/mv/e4/b5-5.srt",
+   "srt": "media/mv/e4/b5-5-2.srt",
    "dur": 181.64,
    "captions": [
     [
@@ -222080,16 +222100,12 @@
      "Leo writes: Can't you see the mountain from the village?"
     ],
     [
-     138.82,
-     "Can you spot the mistake?"
+     138.75,
+     "Ask a neutral question about yesterday."
     ],
     [
-     144.47,
-     "We need Could."
-    ],
-    [
-     145.68,
-     "Could you see the mountain from the village?"
+     145.85,
+     "Could you see the mountain from the village yesterday?"
     ],
     [
      150.04,
@@ -222167,7 +222183,7 @@
     ],
     [
      133.87,
-     "Spot the mistake"
+     "Ask about yesterday"
     ],
     [
      149.79,
@@ -231772,9 +231788,9 @@
    "burned": true
   },
   "2.5": {
-   "src": "media/mv/e3/b2-5.mp4?v=6862957",
+   "src": "media/mv/e3/b2-5-2.mp4?v=6792744",
    "poster": "media/mv/e3/b2-5_poster.jpg",
-   "srt": "media/mv/e3/b2-5.srt",
+   "srt": "media/mv/e3/b2-5-2.srt",
    "dur": 123.8,
    "captions": [
     [
@@ -231902,8 +231918,8 @@
      "Last year Linh blank ride a bike."
     ],
     [
-     80.44,
-     "Now she is very good."
+     80.37,
+     "She rode to school every day last year."
     ],
     [
      85.38,
@@ -231912,10 +231928,6 @@
     [
      85.8,
      "Last year Linh could ride a bike."
-    ],
-    [
-     88.11,
-     "Now she is very good."
     ],
     [
      90.13,
@@ -233552,9 +233564,9 @@
    "burned": true
   },
   "4.4": {
-   "src": "media/mv/e3/b4-4.mp4?v=6904856",
+   "src": "media/mv/e3/b4-4-2.mp4?v=6966470",
    "poster": "media/mv/e3/b4-4_poster.jpg",
-   "srt": "media/mv/e3/b4-4.srt",
+   "srt": "media/mv/e3/b4-4-2.srt",
    "dur": 125.96,
    "captions": [
     [
@@ -233638,8 +233650,8 @@
      "Why does it sink?"
     ],
     [
-     46.75,
-     "Because the egg is heavier than the water."
+     46.65,
+     "Because it weighs more than the same volume of water."
     ],
     [
      50.26,
@@ -242426,9 +242438,9 @@
    "from": "old Stage 5 lesson 2.2: How does it work?"
   },
   "8.5": {
-   "src": "media/mv/e5/3-1.mp4?v=8313378",
+   "src": "media/mv/e5/3-1-2.mp4?v=8203794",
    "poster": "media/mv/e5/3-1_poster.jpg",
-   "srt": "media/mv/e5/3-1.srt",
+   "srt": "media/mv/e5/3-1-2.srt",
    "dur": 167.56,
    "captions": [
     [
@@ -242616,20 +242628,16 @@
      "Leo writes: The tired old bus went up the hill."
     ],
     [
-     129.82,
-     "(a human action) Can you spot the mistake?"
+     130.25,
+     "Which verb gives the bus a human sound?"
     ],
     [
-     136.3,
-     "We need groaned."
+     136.35,
+     "Try groaned."
     ],
     [
-     137.4,
+     137.7,
      "The tired old bus groaned up the hill."
-    ],
-    [
-     140.01,
-     "(a human action)."
     ],
     [
      141.73,
@@ -242715,7 +242723,7 @@
     ],
     [
      126.28,
-     "Spot the mistake"
+     "A verb with a human sound"
     ],
     [
      141.48,
@@ -264443,9 +264451,9 @@
    "burned": true
   },
   "2.4": {
-   "src": "media/mv/e7/2-4.mp4?v=16159447",
+   "src": "media/mv/e7/2-4-2.mp4?v=16172700",
    "poster": "media/mv/e7/2-4_poster.jpg",
-   "srt": "media/mv/e7/2-4.srt",
+   "srt": "media/mv/e7/2-4-2.srt",
    "dur": 435.52,
    "captions": [
     [
@@ -264614,11 +264622,11 @@
     ],
     [
      136.91,
-     "The answer is: 12–14."
+     "The answer is: 13."
     ],
     [
-     139.04,
-     "Early teens means 12 to 14."
+     139.35,
+     "Thirteen is in your early teens."
     ],
     [
      142.34,
@@ -264857,8 +264865,8 @@
      "He's in his early teens."
     ],
     [
-     278.43,
-     "12 to 14 is early teens."
+     278.4,
+     "Thirteen is in your early teens."
     ],
     [
      281.01,
@@ -303612,9 +303620,9 @@
    "burned": true
   },
   "9.5": {
-   "src": "media/mv/e7/9-5.mp4?v=15752535",
+   "src": "media/mv/e7/9-5-2.mp4?v=15753945",
    "poster": "media/mv/e7/9-5_poster.jpg",
-   "srt": "media/mv/e7/9-5.srt",
+   "srt": "media/mv/e7/9-5-2.srt",
    "dur": 417.28,
    "captions": [
     [
@@ -304014,8 +304022,8 @@
      "Look at these two sentences."
     ],
     [
-     283.28,
-     "If you water the plants, they will grow."
+     283.2,
+     "If you don't water the plants, they won't grow."
     ],
     [
      285.95,
@@ -332918,9 +332926,9 @@
    "burned": true
   },
   "5.6": {
-   "src": "media/mv/e8/5-6.mp4?v=14892623",
+   "src": "media/mv/e8/5-6-2.mp4?v=14956300",
    "poster": "media/mv/e8/5-6_poster.jpg",
-   "srt": "media/mv/e8/5-6.srt",
+   "srt": "media/mv/e8/5-6-2.srt",
    "dur": 393.32,
    "captions": [
     [
@@ -333048,12 +333056,12 @@
      "Ought to have means the same as should have."
     ],
     [
-     103.18,
-     "Criticism: they didn't do it, but it was a good idea."
+     103.2,
+     "Criticism judges a choice."
     ],
     [
-     107.22,
-     "Regret: we did it, but it was a mistake."
+     106.5,
+     "Regret means wishing you had chosen differently."
     ],
     [
      110.34,
@@ -403833,9 +403841,9 @@
    "oldvoice": true
   },
   "10.1": {
-   "src": "media/mv/sc8/10-1-2.mp4?v=9180136",
+   "src": "media/mv/sc8/10-1-3.mp4?v=9233604",
    "poster": "media/mv/sc8/10-1-2_poster.jpg",
-   "srt": "media/mv/sc8/10-1-2.srt",
+   "srt": "media/mv/sc8/10-1-3.srt",
    "dur": 212.08,
    "captions": [
     [
@@ -403971,12 +403979,12 @@
      "Materials affect light differently."
     ],
     [
-     159.23,
-     "Transparent materials, like clear glass, let almost all light through, so we can see clearly."
+     159.55,
+     "Transparent materials can be tinted and still give a clear view."
     ],
     [
-     165.84,
-     "Translucent materials, like frosted glass and sunglasses, let some light through, but we can't see clearly."
+     165.9,
+     "Translucent materials, such as frosted glass, scatter light."
     ],
     [
      172.99,
@@ -404680,9 +404688,9 @@
    "oldvoice": true
   },
   "1.1": {
-   "src": "media/mv/sc8/1-1-2.mp4?v=17919717",
+   "src": "media/mv/sc8/1-1-3.mp4?v=17903989",
    "poster": "media/mv/sc8/1-1-2_poster.jpg",
-   "srt": "media/mv/sc8/1-1-2.srt",
+   "srt": "media/mv/sc8/1-1-3.srt",
    "dur": 347.28,
    "captions": [
     [
@@ -404742,8 +404750,8 @@
      "We also need water and fibre."
     ],
     [
-     63.37,
-     "They aren't nutrients, but they're essential."
+     63.85,
+     "Water and fibre both have important roles."
     ],
     [
      66.99,
@@ -404830,8 +404838,8 @@
      "Fibre is also a carbohydrate, found in fruit, vegetables, whole grains, nuts and seeds."
     ],
     [
-     163.84,
-     "We can't digest it, so it's not a nutrient."
+     163.7,
+     "Our enzymes cannot fully digest fibre."
     ],
     [
      166.25,
@@ -404874,8 +404882,8 @@
      "The liver also stores a little carbohydrate, called glycogen."
     ],
     [
-     221.55,
-     "Only when carbohydrates and fats run out does the body use protein, breaking down muscle."
+     222.95,
+     "The body can also use protein for energy."
     ],
     [
      227.48,
@@ -405186,9 +405194,9 @@
    "oldvoice": true
   },
   "1.3": {
-   "src": "media/mv/sc8/1-3-2.mp4?v=11876395",
+   "src": "media/mv/sc8/1-3-3.mp4?v=11907820",
    "poster": "media/mv/sc8/1-3-2_poster.jpg",
-   "srt": "media/mv/sc8/1-3-2.srt",
+   "srt": "media/mv/sc8/1-3-3.srt",
    "dur": 268.48,
    "captions": [
     [
@@ -405293,7 +405301,7 @@
     ],
     [
      137.21,
-     "Tobacco smoke contains nicotine, which is addictive and raises heart rate and blood pressure; carbon monoxide, which stops the blood carrying oxygen; and tar, which coats the lungs and increases the risk of lung cancer."
+     "Tobacco smoke contains nicotine, which is addictive and raises heart rate and blood pressure; carbon monoxide, which reduces the amount of oxygen the blood can carry; and tar, which coats the lungs and increases the risk of lung cancer."
     ],
     [
      151.12,
@@ -405923,9 +405931,9 @@
    "oldvoice": true
   },
   "2.3": {
-   "src": "media/mv/sc8/2-3-2.mp4?v=13239070",
+   "src": "media/mv/sc8/2-3-3.mp4?v=13005657",
    "poster": "media/mv/sc8/2-3-2_poster.jpg",
-   "srt": "media/mv/sc8/2-3-2.srt",
+   "srt": "media/mv/sc8/2-3-3.srt",
    "dur": 253.72,
    "captions": [
     [
@@ -405961,12 +405969,12 @@
      "The heart is a double pump: the right side pumps deoxygenated blood to the lungs, and the left side pumps oxygenated blood to the rest of the body."
     ],
     [
-     45.38,
-     "Arteries carry oxygenated blood away from the heart."
+     45.55,
+     "Arteries carry blood away from the heart."
     ],
     [
-     48.54,
-     "Veins carry deoxygenated blood back to the heart."
+     48.95,
+     "Veins bring it back."
     ],
     [
      51.51,
@@ -406041,8 +406049,8 @@
      "Donating blood saves lives."
     ],
     [
-     162.15,
-     "We have different blood types, based partly on the antibodies in our blood."
+     162.3,
+     "ABO groups depend on markers on red blood cells."
     ],
     [
      166.56,
@@ -406050,11 +406058,15 @@
     ],
     [
      171.98,
-     "People with O negative blood are universal donors: their blood can be given safely to anyone, so it's in high demand for emergencies."
+     "Doctors may use O negative red cells in emergencies."
+    ],
+    [
+     176.2,
+     "Compatibility checks still matter."
     ],
     [
      183.95,
-     "People with AB positive blood are universal recipients: they can receive any blood type."
+     "AB positive patients can receive red cells from all eight common ABO and Rh types."
     ],
     [
      191.0,
@@ -407680,9 +407692,9 @@
    "oldvoice": true
   },
   "5.3": {
-   "src": "media/mv/sc8/5-3-2.mp4?v=9053199",
+   "src": "media/mv/sc8/5-3-3.mp4?v=9073632",
    "poster": "media/mv/sc8/5-3-2_poster.jpg",
-   "srt": "media/mv/sc8/5-3-2.srt",
+   "srt": "media/mv/sc8/5-3-3.srt",
    "dur": 217.48,
    "captions": [
     [
@@ -407710,8 +407722,8 @@
      "Solutions are everywhere: lemonade, rubbing alcohol and the saline used in hospitals."
     ],
     [
-     28.37,
-     "Concentration tells us how much solute is dissolved in a given amount of solvent."
+     28.67,
+     "Here, concentration is the mass of solute per unit volume of solution."
     ],
     [
      34.22,
@@ -408914,9 +408926,9 @@
    "oldvoice": true
   },
   "6.2": {
-   "src": "media/mv/sc8/6-2-2.mp4?v=6781088",
+   "src": "media/mv/sc8/6-2-3.mp4?v=6764766",
    "poster": "media/mv/sc8/6-2-2_poster.jpg",
-   "srt": "media/mv/sc8/6-2-2.srt",
+   "srt": "media/mv/sc8/6-2-3.srt",
    "dur": 128.39,
    "captions": [
     [
@@ -408964,12 +408976,24 @@
      "Magnesium reacts only slowly with cold water."
     ],
     [
-     62.9,
-     "Heated, it reacts with hot water or steam, but forms magnesium oxide instead of the hydroxide, an unexpected result, called an anomaly."
+     63,
+     "Liquid water and steam can give different products."
     ],
     [
-     74.96,
-     "Zinc and iron only react with hot water, and copper, silver and gold don't react with water at all."
+     66.35,
+     "With steam, magnesium forms an oxide."
+    ],
+    [
+     69.05,
+     "A result outside a pattern is called an anomaly."
+    ],
+    [
+     74.92,
+     "Heated zinc and iron also react with steam."
+    ],
+    [
+     77.85,
+     "Copper, silver and gold do not under these conditions."
     ],
     [
      85.46,
@@ -410880,9 +410904,9 @@
    "oldvoice": true
   },
   "14.2": {
-   "src": "media/mv/sc8/14-2-2.mp4?v=8276977",
+   "src": "media/mv/sc8/14-2-3.mp4?v=8327813",
    "poster": "media/mv/sc8/14-2-2_poster.jpg",
-   "srt": "media/mv/sc8/14-2-2.srt",
+   "srt": "media/mv/sc8/14-2-3.srt",
    "dur": 175.04,
    "captions": [
     [
@@ -410931,7 +410955,7 @@
     ],
     [
      58.78,
-     "That's why stars twinkle but planets shine with a steady light."
+     "Moving air bends starlight, making stars appear to twinkle."
     ],
     [
      62.56,
@@ -414196,9 +414220,9 @@
    "oldvoice": true
   },
   "5.1": {
-   "src": "media/mv/sc9/5-1-2.mp4?v=4917019",
+   "src": "media/mv/sc9/5-1-3.mp4?v=4945527",
    "poster": "media/mv/sc9/5-1-2_poster.jpg",
-   "srt": "media/mv/sc9/5-1-2.srt",
+   "srt": "media/mv/sc9/5-1-3.srt",
    "dur": 98.32,
    "captions": [
     [
@@ -414242,8 +414266,16 @@
      "The outer shell matters most."
     ],
     [
-     50.9,
-     "Group 18 atoms, like neon, have a full outer shell of 8 electrons: a stable electronic configuration."
+     50.68,
+     "Group 18 atoms have full outer shells."
+    ],
+    [
+     53.67,
+     "Helium has two outer electrons."
+    ],
+    [
+     55.93,
+     "Neon has eight."
     ],
     [
      57.1,
@@ -417143,9 +417175,9 @@
    "oldvoice": true
   },
   "13.1": {
-   "src": "media/mv/sc9/13-1-2.mp4?v=7850936",
+   "src": "media/mv/sc9/13-1-3.mp4?v=7877452",
    "poster": "media/mv/sc9/13-1-2_poster.jpg",
-   "srt": "media/mv/sc9/13-1-2.srt",
+   "srt": "media/mv/sc9/13-1-3.srt",
    "dur": 141.08,
    "captions": [
     [
@@ -417233,8 +417265,12 @@
      "Earth's crust is made of huge rigid tectonic plates."
     ],
     [
-     104.02,
-     "Below, in the mantle, hot magma rises, cools near the crust, and sinks again: a convection current."
+     103.95,
+     "Mostly solid mantle rock moves very slowly."
+    ],
+    [
+     107.15,
+     "Warmer rock rises and cooler rock sinks."
     ],
     [
      109.84,
@@ -419036,9 +419072,9 @@
    "oldvoice": true
   },
   "6.5": {
-   "src": "media/mv/sc7/6-5-2.mp4?v=9126981",
+   "src": "media/mv/sc7/6-5-3.mp4?v=9149438",
    "poster": "media/mv/sc7/6-5-2_poster.jpg",
-   "srt": "media/mv/sc7/6-5-2.srt",
+   "srt": "media/mv/sc7/6-5-3.srt",
    "dur": 210.28,
    "captions": [
     [
@@ -419082,8 +419118,12 @@
      "The elements cannot be separated just by picking them apart."
     ],
     [
-     48.78,
-     "Water, vinegar, aspirin and baking soda are all compounds too."
+     48.85,
+     "Water, aspirin and baking soda are compounds."
+    ],
+    [
+     51.85,
+     "Vinegar is a mixture."
     ],
     [
      57.64,
@@ -419514,9 +419554,9 @@
    "oldvoice": true
   },
   "7.1": {
-   "src": "media/mv/sc7/7-1-2.mp4?v=13729031",
+   "src": "media/mv/sc7/7-1-3.mp4?v=13758504",
    "poster": "media/mv/sc7/7-1-2_poster.jpg",
-   "srt": "media/mv/sc7/7-1-2.srt",
+   "srt": "media/mv/sc7/7-1-3.srt",
    "dur": 363.16,
    "captions": [
     [
@@ -419780,8 +419820,8 @@
      "Density measures how much matter is packed into a space."
     ],
     [
-     304.69,
-     "Silver has more atoms in each cubic centimetre, so it is denser than wood."
+     304.6,
+     "For the same volume, silver has more mass than wood, so it is denser."
     ],
     [
      309.83,
@@ -420450,9 +420490,9 @@
    "oldvoice": true
   },
   "1.1": {
-   "src": "media/mv/sc7/1-1-2.mp4?v=11272411",
+   "src": "media/mv/sc7/1-1-3.mp4?v=11248711",
    "poster": "media/mv/sc7/1-1-2_poster.jpg",
-   "srt": "media/mv/sc7/1-1-2.srt",
+   "srt": "media/mv/sc7/1-1-3.srt",
    "dur": 271.56,
    "captions": [
     [
@@ -420648,8 +420688,12 @@
      "Ibn Sina set up the idea of collecting evidence to check whether medical treatments really work."
     ],
     [
-     230.77,
-     "Marie Curie worked on radioactivity, which led to X-rays and cancer treatments."
+     230.9,
+     "Röntgen discovered X-rays."
+    ],
+    [
+     233.35,
+     "Marie Curie studied radioactivity."
     ],
     [
      236.49,
@@ -421347,9 +421391,9 @@
    "oldvoice": true
   },
   "1.4": {
-   "src": "media/mv/sc7/1-4-2.mp4?v=14057186",
+   "src": "media/mv/sc7/1-4-3.mp4?v=14031951",
    "poster": "media/mv/sc7/1-4-2_poster.jpg",
-   "srt": "media/mv/sc7/1-4-2.srt",
+   "srt": "media/mv/sc7/1-4-3.srt",
    "dur": 341.36,
    "captions": [
     [
@@ -421537,8 +421581,12 @@
      "Science and technology can solve many problems, but not all of them."
     ],
     [
-     242.58,
-     "Scientists have found treatments for many diseases, yet there is still no drug that completely prevents or cures cancer."
+     242.9,
+     "Some cancers can be cured."
+    ],
+    [
+     245.65,
+     "Different cancers need different treatments."
     ],
     [
      250.73,
@@ -421670,9 +421718,9 @@
    "oldvoice": true
   },
   "2.1": {
-   "src": "media/mv/sc7/2-1-2.mp4?v=9580553",
+   "src": "media/mv/sc7/2-1-3.mp4?v=9535604",
    "poster": "media/mv/sc7/2-1-2_poster.jpg",
-   "srt": "media/mv/sc7/2-1-2.srt",
+   "srt": "media/mv/sc7/2-1-3.srt",
    "dur": 234.96,
    "captions": [
     [
@@ -421828,8 +421876,12 @@
      "So people began to use sticks and pieces of string marked with standard lengths."
     ],
     [
-     175.75,
-     "In 1875, scientists agreed to define the metre using a special bar made of a hard platinum and iridium alloy, which does not rust or scratch easily."
+     176.05,
+     "The Metre Convention was signed in 1875."
+    ],
+    [
+     180.25,
+     "The international prototype metre was adopted in 1889."
     ],
     [
      184.99,
@@ -424519,9 +424571,9 @@
    "oldvoice": true
   },
   "4.2": {
-   "src": "media/mv/sc7/4-2-2.mp4?v=7356726",
+   "src": "media/mv/sc7/4-2-3.mp4?v=7355233",
    "poster": "media/mv/sc7/4-2-2_poster.jpg",
-   "srt": "media/mv/sc7/4-2-2.srt",
+   "srt": "media/mv/sc7/4-2-3.srt",
    "dur": 168.84,
    "captions": [
     [
@@ -424597,8 +424649,8 @@
      "Viruses are not made of cells."
     ],
     [
-     76.36,
-     "They have no mitochondria, so they don't respire."
+     76.6,
+     "Viruses cannot respire on their own."
     ],
     [
      79.22,
@@ -427830,9 +427882,9 @@
    "oldvoice": true
   },
   "9.4": {
-   "src": "media/mv/sc7/9-4-2.mp4?v=11209522",
+   "src": "media/mv/sc7/9-4-3.mp4?v=10923200",
    "poster": "media/mv/sc7/9-4-2_poster.jpg",
-   "srt": "media/mv/sc7/9-4-2.srt",
+   "srt": "media/mv/sc7/9-4-3.srt",
    "dur": 275.2,
    "captions": [
     [
@@ -427973,31 +428025,27 @@
     ],
     [
      138.67,
-     "Add magnesium ribbon to dilute hydrochloric acid, and it fizzes, making hydrogen."
+     "Watch only. These tests are for trained teachers."
     ],
     [
-     143.41,
-     "Hold a lighted splint at the mouth of the tube: a squeaky pop means hydrogen."
+     146.0,
+     "A squeaky pop indicates hydrogen."
     ],
     [
      148.92,
-     "React vinegar with baking soda, and carbon dioxide is given off."
+     "In the next animation, limewater turns milky."
     ],
     [
-     152.77,
-     "Bubble it through limewater: the limewater turns milky as a white precipitate of calcium carbonate forms."
+     156.0,
+     "That indicates carbon dioxide."
     ],
     [
      160.09,
-     "For oxygen, light a wooden splint, then blow it out so it's just glowing."
+     "Watch the third animation."
     ],
     [
-     164.19,
-     "Put it into the gas..."
-    ],
-    [
-     166.43,
-     "...and it relights, or rekindles!"
+     165.5,
+     "The glowing splint relights."
     ],
     [
      168.41,
@@ -428674,9 +428722,9 @@
    "oldvoice": true
   },
   "10.4": {
-   "src": "media/mv/sc7/10-4-2.mp4?v=10730094",
+   "src": "media/mv/sc7/10-4-3.mp4?v=10761688",
    "poster": "media/mv/sc7/10-4-2_poster.jpg",
-   "srt": "media/mv/sc7/10-4-2.srt",
+   "srt": "media/mv/sc7/10-4-3.srt",
    "dur": 267.76,
    "captions": [
     [
@@ -428825,7 +428873,11 @@
     ],
     [
      169.38,
-     "Later, Galileo Galilei experimented with falling objects and showed that objects of the same shape and size fall at the same rate, whatever their weight."
+     "Later, Galileo Galilei experimented with falling objects."
+    ],
+    [
+     172.78,
+     "When air resistance is negligible, objects released together from rest fall at the same rate, whatever their mass."
     ],
     [
      179.21,
@@ -429299,9 +429351,9 @@
    "oldvoice": true
   },
   "11.3": {
-   "src": "media/mv/sc7/11-3-2.mp4?v=5565353",
+   "src": "media/mv/sc7/11-3-3.mp4?v=5633219",
    "poster": "media/mv/sc7/11-3-2_poster.jpg",
-   "srt": "media/mv/sc7/11-3-2.srt",
+   "srt": "media/mv/sc7/11-3-3.srt",
    "dur": 118.56,
    "captions": [
     [
@@ -429325,8 +429377,8 @@
      "We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember."
     ],
     [
-     22.46,
-     "Hold your hand near a lamp, and you'll feel it's warm."
+     22.55,
+     "Look at the heat shown around the lamp."
     ],
     [
      25.58,
@@ -429338,11 +429390,11 @@
     ],
     [
      38.07,
-     "An old tungsten bulb turns only 15 percent of its energy into light, and 85 percent into heat."
+     "In this example, a tungsten bulb turns eight percent of its electrical energy into visible light."
     ],
     [
-     48.31,
-     "A fluorescent lamp gives 80 percent light, and an LED gives 90 percent."
+     48.05,
+     "The fluorescent lamp converts 21 percent and the white LED 31 percent."
     ],
     [
      53.89,
@@ -430441,9 +430493,9 @@
    "oldvoice": true
   },
   "13.1": {
-   "src": "media/mv/sc7/13-1-2.mp4?v=7469284",
+   "src": "media/mv/sc7/13-1-3.mp4?v=7444544",
    "poster": "media/mv/sc7/13-1-2_poster.jpg",
-   "srt": "media/mv/sc7/13-1-2.srt",
+   "srt": "media/mv/sc7/13-1-3.srt",
    "dur": 170.44,
    "captions": [
     [
@@ -430499,8 +430551,8 @@
      "Below is the mantle."
     ],
     [
-     56.26,
-     "The upper mantle is semi-molten rock called magma."
+     56.4,
+     "Most of the upper mantle is solid rock."
     ],
     [
      59.23,
@@ -430548,7 +430600,7 @@
     ],
     [
      120.97,
-     "Scientists believe they move because the hot core heats magma in the mantle, making it rise, spread and sink, dragging the plates along."
+     "Scientists believe they move because the hot core heats the mantle, making it rise, spread and sink, dragging the plates along."
     ],
     [
      134.45,
@@ -431524,9 +431576,9 @@
    "oldvoice": true
   },
   "14.2": {
-   "src": "media/mv/sc7/14-2-2.mp4?v=6664517",
+   "src": "media/mv/sc7/14-2-3.mp4?v=6856535",
    "poster": "media/mv/sc7/14-2-2_poster.jpg",
-   "srt": "media/mv/sc7/14-2-2.srt",
+   "srt": "media/mv/sc7/14-2-3.srt",
    "dur": 152.72,
    "captions": [
     [
@@ -431566,12 +431618,20 @@
      "The ocean on the side facing the Moon bulges towards it."
     ],
     [
-     40.54,
-     "There's also a bulge on the opposite side, because Earth's rotation makes the ocean fly outwards, like water swinging in a glass."
+     40.5,
+     "The Moon pulls less strongly on the far side than on Earth's centre."
     ],
     [
-     48.28,
-     "As Earth turns once every 24 hours, each place passes through two bulges, giving two high tides and two low tides each day."
+     44.85,
+     "This difference helps form the second bulge."
+    ],
+    [
+     47.95,
+     "Many coasts have two high tides and two low tides in a lunar day, about 24 hours and 50 minutes."
+    ],
+    [
+     54.9,
+     "Local patterns vary."
     ],
     [
      60.56,
@@ -441195,9 +441255,9 @@
    "burned": true
   },
   "8.2": {
-   "src": "media/mv/e1/8-2.mp4?v=20774484",
+   "src": "media/mv/e1/8-2-2.mp4?v=21027969",
    "poster": "media/mv/e1/8-2_poster.jpg",
-   "srt": "media/mv/e1/8-2.srt",
+   "srt": "media/mv/e1/8-2-2.srt",
    "dur": 457.6,
    "captions": [
     [
@@ -441822,15 +441882,15 @@
     ],
     [
      340.13,
-     "The light is green."
+     "The green man is on."
     ],
     [
-     342.56,
-     "Green means go."
+     342.62,
+     "We check the cars have stopped."
     ],
     [
-     344.48,
-     "We walk across the road."
+     345.55,
+     "We cross with a grown-up."
     ],
     [
      348.09,
@@ -441838,35 +441898,35 @@
     ],
     [
      349.89,
-     "The light is green."
+     "The green man is on."
     ],
     [
-     352.17,
-     "Green means go."
+     352.4,
+     "We check the cars have stopped."
     ],
     [
-     353.97,
-     "We walk across the road."
+     355.35,
+     "We cross with a grown-up."
     ],
     [
      359.79,
      "Well done!"
     ],
     [
-     361.16,
-     "You are safe."
+     361.36,
+     "You checked with a grown-up."
     ],
     [
-     363.49,
+     364.1,
      "Say it with me."
     ],
     [
-     365.65,
+     366.3,
      "Well done!"
     ],
     [
-     367.09,
-     "You are safe."
+     367.9,
+     "You checked with a grown-up."
     ],
     [
      371.91,
@@ -442951,9 +443011,9 @@
    "burned": true
   },
   "9.6": {
-   "src": "media/mv/e1/9-6.mp4?v=22947239",
+   "src": "media/mv/e1/9-6-2.mp4?v=23025067",
    "poster": "media/mv/e1/9-6_poster.jpg",
-   "srt": "media/mv/e1/9-6.srt",
+   "srt": "media/mv/e1/9-6-2.srt",
    "dur": 498.6,
    "captions": [
     [
@@ -443073,11 +443133,11 @@
      "Great!"
     ],
     [
-     69.78,
-     "A boy hen that says cock-a-doodle-doo."
+     69.87,
+     "An adult male chicken that says cock-a-doodle-doo."
     ],
     [
-     74.18,
+     74.45,
      "Rooster!"
     ],
     [

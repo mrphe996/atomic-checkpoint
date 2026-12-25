@@ -107,7 +107,7 @@ VIDEOS["2.3"] = [
        S("Movement! The blades spin.", MOVE("f", 0, 0, rot=720, dur=1.5, at=0.2), B("movement", x=80, y=200, color=GREEN))),
     SC("error", "Spot the mistake",
        S("Kiko said: a light bulb only makes light. Can you spot the mistake?", EMO("💡", 640, 190, 110), T("only light?", x=80, y=200, id="bad", at=0.3), wait=3),
-       S("Touch an old bulb, and it is hot! It makes light and some heat too.", CROSS("bad", on="it is hot"), EMO("🔥", 800, 220, 70, on="hot"), B("light and heat", x=80, y=290, color=GREEN, on="some heat"))),
+       S("Never touch a hot bulb. It makes light and some heat too.", CROSS("bad", on="Never"), EMO("🔥", 800, 220, 70, on="hot"), B("light and heat", x=80, y=290, color=GREEN, on="some heat"))),
     SC("life", "In real life",
        S("Solar panels change light from the Sun into electricity!", ART(P3, path3("☀️", "🔲", "⚡", "light", "solar panel", "electricity"), 520, 150, 460), *flow3(P3, on="Solar panels"))),
     SC("story", "Back to the tent",

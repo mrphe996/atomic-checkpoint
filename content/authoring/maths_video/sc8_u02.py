@@ -276,7 +276,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
           'It has three parts: the heart, the blood vessels and the blood.',
           'The heart is a double pump: the right side pumps deoxygenated blood to the lungs,',
           'and the left side pumps oxygenated blood to the rest of the body.',
-          'Arteries carry oxygenated blood away from the heart. Veins carry deoxygenated blood back to the heart.',
+          'Arteries carry blood away from the heart. Veins bring it back.',
           'Tiny capillaries connect them,',
           'delivering oxygen and nutrients to cells and taking away waste like carbon dioxide.',
           'When blood is spun in a centrifuge, it separates into layers.',
@@ -297,7 +297,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
           'Others make antibodies that disable microorganisms.',
           'Platelets are bits of cells that help blood clot and form scabs over cuts, keeping pathogens out.',
           'And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide.',
-          'Donating blood saves lives. We have different blood types, based partly on the antibodies in our blood.',
+          'Donating blood saves lives. ABO groups depend on markers on red blood cells.',
           'The main blood groups are A, B, AB and O, each either positive or negative.',
           'People with O negative blood are universal donors: their blood can be given safely to anyone,',
           "so it's in high demand for emergencies.",
@@ -314,6 +314,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
 ]
 
 L3 = lambda a, b=None: " ".join(OLD_23[a:(b or a) + 1])
+# published film: some of these sentences were replaced on 24 Dec 2026 (red cells, ABO and Rh); after a new render run tools/film_patch.py S35 again
 OLD["2.3"] = ("s8u02_2.3.mp3", "s8u02_2.3.srt")
 VIDEOS["2.3"] = [
     SC("idea", "The circulatory system",

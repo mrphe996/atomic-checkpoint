@@ -257,7 +257,7 @@ OLD_42 = [None] * 1 + [   # the old recording, line by line (index = the line nu
           'The new viruses burst out, often destroying the cell, and go on to infect other cells.',
           'So, are viruses alive? Scientists are still debating this question!',
           "Let's test them against the characteristics of living things.",
-          "Viruses are not made of cells. They have no mitochondria, so they don't respire. They don't feed or excrete,",
+          "Viruses are not made of cells. Viruses cannot respire on their own. They don't feed or excrete,",
           "and they can't move by themselves; they are carried by air or liquids, like when you sneeze.",
           'But viruses do have genetic material, and they can make copies of themselves inside a suitable host cell.',
           'Those are features of living things.',

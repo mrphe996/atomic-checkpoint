@@ -1,7 +1,7 @@
 """Repair a few seconds inside a published film: new burned subtitle and small picture repairs in a window, every other picture stays the original one.
   python3 tools/film_patch.py <film.mp4> <patch> <out.mp4>             silent draft: 10 s of the film, the window, 10 s of the film
   python3 tools/film_patch.py <film.mp4> <patch> <out.mp4> <clips>     the whole film with the new sentences <clips>/<patch>-1.wav … at the seconds in `say`; only the pictures of the window are encoded again
-  python3 tools/film_patch.py publish <patch> <new film.mp4>           the lesson, its words and media/mv/index.json point to the new file; the old file stays
+  python3 tools/film_patch.py publish <patch> <new film.mp4> [again]   the lesson, its words and media/mv/index.json point to the new file; the old file stays (again: the lesson has the repaired film already, but nobody has seen it: same name, new size)
 Nothing is recorded here. Orders of 24 Dec 2026: S04, S05, S17a-c, and E00-E02, S35a-b, whose scenes are drawn again by the film engine; S6 = Science 6 lesson 2.2, S20 = S20 and S21.
 The names of content/authoring/film_swaps.py (other words in 42 more films) work the same way, without a draft: their scenes are drawn with the code of the day the film was made, once with the old and once with the new words, and only the blocks that differ replace the film's."""
 import json, os, subprocess, sys
@@ -190,7 +190,7 @@ def final(film, name, out, clips):
     count = lambda f: int(probe(f, "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets").strip().strip(",")); total = count(film)
     if swap:   # the recordings at the speed of the order
         for i, (x, t, k) in enumerate(swap["say"]): ff("-i", os.path.join(clips, x + ".wav"), *(["-af", f"atempo={k}"] if k != 1 else []), "-ar", str(RATE), p(f"{name}-{i + 1}.wav"))
-        wav, talk = sound(film, dict(swap, say=[t for _, t, _ in swap["say"]], mute=swap["mute"]), name, d); open(p("s.pcm"), "wb").write(wav); new = swapped(film, name, swap, FPS, total, d)
+        wav = sound(film, dict(swap, say=[t for _, t, _ in swap["say"]], mute=swap["mute"]), name, d)[0] if swap["say"] else pcm(film).astype(np.int16).tobytes(); open(p("s.pcm"), "wb").write(wav); new = swapped(film, name, swap, FPS, total, d)
         runs = []   # changed pictures, together when less than 10 s apart
         for i in sorted(new):
             if runs and i - runs[-1][1] < 10 * FPS: runs[-1][1] = i + 1
@@ -214,7 +214,8 @@ def final(film, name, out, clips):
         assert [x.rstrip(b"\0") for x in head(film)] == [x.rstrip(b"\0") for x in head(f)], "the new part has other encoder headers than the film: it cannot be joined"
         files.append((f, k1 - k0)); at = k1; print(f"{name}: changed {i0 / FPS:.2f}–{i2 / FPS:.2f} s, pictures {k0}–{k1} encoded again ({(k1 - k0) / FPS:.1f} s)")
     copy(at, total); open(p("l.txt"), "w").write("".join(f"file '{f}'\nduration {k / FPS:.6f}\n" for f, k in files))
-    ff("-f", "concat", "-safe", "0", "-i", p("l.txt"), "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", p("s.pcm"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out)
+    voice = [["-i", film], ["copy"]] if swap and not swap["say"] else [["-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", p("s.pcm")], ["aac", "-b:a", "96k"]]   # no new sentence: the sound is copied too
+    ff("-f", "concat", "-safe", "0", "-i", p("l.txt"), *voice[0], "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", *voice[1], "-movflags", "+faststart", out)
     times = lambda f: sorted(round(float(x.strip(",")) * FPS) for x in probe(f, "-select_streams", "v", "-show_entries", "packet=pts_time").split()); assert times(out) == list(range(total)), "a picture is missing or stands at another time than in the film"
     print(f"{name}: all other pictures copied; {total} pictures, {os.path.getsize(out)} bytes → {out}")
 
@@ -240,13 +241,13 @@ def old_code(c):
 
 
 def shots(html, fps, numbers):
-    """pictures of a page of the film engine, taken as tools/maths_video/build.py takes them"""
+    """pictures of a page of the film engine, taken as tools/maths_video/build.py takes them; small drawings that move by themselves run by the clock of the film, so that the old and the new page show them alike (E26: a girl put together from two moments)"""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5); pg.goto("file://" + html); pg.wait_for_timeout(900); stage, out = pg.query_selector("#stage"), []
         for k, i in enumerate(numbers):   # as there: a still picture is taken twice a second
             t = i / fps
-            if not k or i % 12 == 0 or numbers[k - 1] != i - 1 or pg.evaluate(f"!window.busy || busy({t}) || !!(window.gbusy && gbusy({t}))"): pg.evaluate(f"seek({t})"); shot = stage.screenshot(type="jpeg", quality=97)
+            if not k or i % 12 == 0 or numbers[k - 1] != i - 1 or pg.evaluate(f"!window.busy || busy({t}) || !!(window.gbusy && gbusy({t}))"): pg.evaluate(f"seek({t}); (window.own ??= document.getAnimations().filter(a => a.playState == 'running')).forEach(a => {{ a.pause(); a.currentTime = {t * 1000} }})"); shot = stage.screenshot(type="jpeg", quality=97)
             out.append(shot)
         b.close(); return out
 
@@ -287,18 +288,18 @@ def swapped(film, name, c, FPS, total, d):
     """{number: (blocks, new picture)} for the pictures of the film that change"""
     from concurrent.futures import ProcessPoolExecutor
     tag, course, unit, sec = c["film"]; root = os.path.dirname(HERE); lv = next(s for s in json.loads(subprocess.run(["git", "-C", root, "show", f"{BEFORE}:web/content/stage{course}-unit{unit:02d}.json"], capture_output=True, check=True).stdout)["sections"] if s["id"] == sec)["lv"]
-    old = pcm(film); [print(f"{name}: {x}") for x in tails(old, lv["captions"], c)]; open(d + "/old.pcm", "wb").write(old.astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
+    old = pcm(film); [print(f"{name}: {x}") for x in tails(old, lv["captions"], c)]; open(d + "/old.pcm", "wb").write(old.astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], times=lv["times"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
     subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); spans = json.load(open(d + "/res.json"))["spans"]; new, off = {}, []
     with ProcessPoolExecutor(2) as pool:
         def both(numbers): a, b = [pool.submit(shots, f"{d}/{x}.html", FPS, numbers) for x in "ON"]; return a.result(), b.result()
         look = sorted({i for a, b in spans for i in range(max(0, round(a * FPS)), min(total, round(b * FPS)), 5)}); o, n = both(look); hit = {i for i, x, y in zip(look, o, n) if x != y}
-        o, n = both(todo := sorted({j for i in hit for j in range(max(0, i - 5), min(total, i + 6))}))
+        a, b = c.get("win", (0, 9e9)); o, n = both(todo := sorted({j for i in hit for j in range(max(0, i - 5), min(total, i + 6)) if a <= j / FPS < b}))
     for i, x, y, p, q in zip(todo, o, n, yuv(o, d), yuv(n, d)):
         m = differ(p, q) if x != y else None
         if m is None: continue
         if c.get("whole", (0, 0))[0] <= i / FPS < c.get("whole", (0, 0))[1]: m[11:133, :185] = True
         new[i] = m, y
-        if len(new) % 20 == 1: off.append(np.abs(planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064].mean())
+        if len(new) % 20 == 1: e = (planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064]; off.append(np.abs(e - np.median(e)).mean())   # a film repaired by `passage` went through RGB: one level darker as a whole
     assert np.median(off) < 1, ("the old pictures are not the film's", off)
     return new
 
@@ -313,11 +314,11 @@ def mixed(film, FPS, k0, n, new):
         yield f.tobytes()
 
 
-def publish(name, new):
+def publish(name, new, again=""):
     import re, shutil
     c = PATCHES.get(name) or swaps()[name]; tag, course, unit, sec = c["film"]; WEB = os.path.join(HERE, "..", "web"); ip = os.path.join(WEB, "media/mv/index.json"); up = os.path.join(WEB, f"content/stage{course}-unit{unit:02d}.json")
     I = json.load(open(ip)); raw = open(up, encoding="utf8").read(); d = json.loads(raw); lv = next(s for s in d["sections"] if s["id"] == sec)["lv"]; e = I[tag][sec]; assert e["src"] == lv["src"], "the lesson and the index show different films"
-    was = e["src"].split("?")[0]; m = re.fullmatch(r"(.*/b?\d+-\d+)(?:-(\d+))?\.mp4", was); src = was if c.get("base") else f"{m[1]}-{int(m[2] or 1) + 1}.mp4"   # base: that version has not been shown to anybody yet
+    was = e["src"].split("?")[0]; m = re.fullmatch(r"(.*/b?\d+-\d+)(?:-(\d+))?\.mp4", was); src = was if c.get("base") or again else f"{m[1]}-{int(m[2] or 1) + 1}.mp4"   # base, again: that version has not been shown to anybody yet
     cut = c["caps"] if name not in PATCHES else [(c["caps"][0][0] - .3, c.get("tail", c["win"][1]) - .06, c["caps"])]; old, title = c.get("title", ("", ""))
     caps = sorted([x for x in e["captions"] if not any(a <= x[0] < b for a, b, _ in cut)] + [[round(t, 2), x] for _, _, q in cut for t, x in q]); srt = src[:-4] + ".srt"; stamp = lambda t: f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{round(t % 1 * 1000) % 1000:03d}"
     ends = [min(b[0] - .05, a[0] + 9) for a, b in zip(caps, caps[1:])] + [e["dur"]]
@@ -330,6 +331,6 @@ def publish(name, new):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "publish": publish(*sys.argv[2:4])
+    if sys.argv[1] == "publish": publish(*sys.argv[2:5])
     elif len(sys.argv) > 4: final(*sys.argv[1:5])
     else: draft(*sys.argv[1:4])

@@ -3481,12 +3481,13 @@
   "read": "00cb7f9b14"
  },
  "s7u11": {
+  "read": "8f81e5dd51",
   "title": "Camday Science Stage 7 · Unit 11: Energy",
   "pages": 23,
   "dir": "media/books/s7u11/",
   "ext": "webp",
-  "pdf": "media/books/s7u11.pdf?v=463c0e06de",
-  "v": "463c0e06de",
+  "pdf": "media/books/s7u11.pdf?v=385386a239",
+  "v": "385386a239",
   "secs": {
    "11.1": [
     2,
@@ -3512,8 +3513,7 @@
     23,
     23
    ]
-  },
-  "read": "2ee29e323c"
+  }
  },
  "s7u12": {
   "title": "Camday Science Stage 7 · Unit 12: Electricity",
