@@ -189,6 +189,10 @@ def answers(stage, d, secs):
     return "".join(out) + "</div>"
 
 
+# a flat picture (number line, bar, counters) does not bring an empty band above and below it onto the paper
+TRIM = "document.querySelectorAll('.fig>svg').forEach(s=>{const v=s.viewBox.baseVal,b=s.getBBox(),h=b.height+12;if(h<v.height*.7)s.setAttribute('viewBox',[v.x,b.y-6,v.width,h]);});"
+
+
 def page_html(body):
     scripts = "".join(f"<script src='file://{os.path.join(WEB, x)}'></script>" for x in SCRIPTS)
     kx = os.path.join(WEB, "vendor/katex")
@@ -199,7 +203,7 @@ def page_html(body):
             f"<script src='file://{os.path.join(WEB, 'mathtype.js')}'></script>"
             f"<script>document.querySelectorAll('[data-fig]').forEach(d=>{{const f=JSON.parse(d.dataset.fig);"
             f"const g=window.AtomicFig&&window.AtomicFig.get(f.kind,f);if(g)d.innerHTML=g.svg;}});"
-            f"{'try{AtomicMath.typeset(document.body)}catch(e){}' if SUBJ == 'Mathematics' else ''}</script></body></html>")
+            f"{TRIM + 'try{AtomicMath.typeset(document.body)}catch(e){}' if SUBJ == 'Mathematics' else ''}</script></body></html>")
 
 
 SUBJ = "Mathematics"; PRIMARY = False

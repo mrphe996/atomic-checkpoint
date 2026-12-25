@@ -5,7 +5,7 @@ check questions as "Try it". Printed with headless Chromium (Playwright). Afterw
 Usage: python3 tools/build_read_packs.py 6 [units …]"""
 import base64, glob, html, json, os, re, sys
 from playwright.sync_api import sync_playwright
-from build_books import SCRIPTS, fig, qtext, solved, table
+from build_books import SCRIPTS, TRIM, fig, qtext, solved, table
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOGO = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(ROOT, "web", "camday_logo.svg"), "rb").read()).decode()
@@ -102,7 +102,7 @@ def main(stage, units):
             if units and n not in units: continue
             if not any(s.get("notes") in ("v3", "v4") for s in d["sections"]): continue
             pg.set_content(page(d, stage)); [pg.add_script_tag(path=os.path.join(ROOT, "web", x)) for x in SCRIPTS]
-            pg.evaluate("document.querySelectorAll('[data-fig]').forEach(d => { const f = JSON.parse(d.dataset.fig); d.innerHTML = AtomicFig.get(f.kind, f).svg; })"); pg.wait_for_timeout(100)
+            pg.evaluate("document.querySelectorAll('[data-fig]').forEach(d => { const f = JSON.parse(d.dataset.fig); d.innerHTML = AtomicFig.get(f.kind, f).svg; })"); pg.evaluate(TRIM); pg.wait_for_timeout(100)
             foot = (f"<div style='font-size:8px;width:100%;padding:0 15mm;display:flex;justify-content:space-between;color:#555;font-family:Arial'><span><img src='{ICON}' style='height:10px;vertical-align:middle'> "
                     f"<b>Camday</b> · Stage {stage} Mathematics · Unit {n} {html.escape(d['unit']['title'])}</span><span>page <span class='pageNumber'></span> of <span class='totalPages'></span></span></div>")
             out = os.path.join(ROOT, "web", "media", "read", f"m{stage}u{n:02d}.pdf")
