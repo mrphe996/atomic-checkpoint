@@ -289,7 +289,7 @@ def esl_section(stage, unit, s, d, G):
     blk = lambda k, t, inner: f"<div class='blk k-{k}'><div class='k'>{KIND.get(k, 'Key idea')}</div><div class='in'><h3>{md(t)}</h3>{inner}</div></div>"
     C, H = G["context"], []
     H.append(blk("hook", C["title"], "".join(f"<p>{md(x)}</p>" for x in C["lines"]) + f"<p><b>Notice:</b> <i>{md(G['notice'][0])}</i> <span class='chk'>{md(G['notice'][2])}</span></p>"))
-    line = "" if (stage, s["id"]) == (7, "2.4") else f"<div class='fig'>{timeline(G['timeline']['marks'])}</div>" if G.get("timeline") else ""   # 7 2.4: the ages of a life do not fit a line past – now – future
+    line = "" if (stage, s["id"]) in ((7, "2.4"), (7, "9.3")) else f"<div class='fig'>{timeline(G['timeline']['marks'])}</div>" if G.get("timeline") else ""   # the ages of a life (2.4) and per cents (9.3) do not fit a line past – now – future
     tl = line + "".join(f"<p>{md(t)}</p>" for _, t in G["timeline"]["say"]) if G.get("timeline") else ""
     H.append(blk("idea", G["name"], f"<p>{md(G['meaning'])}</p>" + "".join(f"<p>🔎 {md(c)}</p>" for _, c in G["cues"]) + tl))
     H.append(blk("method", "How to make it", "<table class='steps'>" + "".join(f"<tr><td>{md(h)}</td><td>{md(say)}</td></tr>" for say, h in G["form"]) + "</table>"))
