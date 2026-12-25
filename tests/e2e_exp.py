@@ -1,13 +1,14 @@
 """Every Science unit experiment played to its end on the real page: a learner needs it to be allowed into the Unit Test (XP-HOLD-01, XP-REACH-01, XP-PANEL-01, 25 Dec 2026).
 The bench itself gives the next move (its own "Show me" hint: from, to); the test only makes the move and looks what happens.
-  tap   phone, touch: tap the thing, then tap the place where it goes          key   computer: Tab, Enter and the arrow keys only          drag   phone: the finger carries the thing
+  tap   phone, touch: tap the thing, then tap the place where it goes          side   the same on a phone held sideways (every sixth unit, or the units you name)
+  key   computer: Tab, Enter and the arrow keys only                           drag   phone: the finger carries the thing
 Fails when a goal cannot be reached, a thing leaves its place while it is held, a thing or a place cannot be hit or has no name, Tab never gets there, or the page throws an error.
-Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_exp.py [tap] [key] [drag] [s7u05 ...]   (default: tap and key, all 78; PAGES=3 at once in one browser)"""
+Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_exp.py [tap] [side] [key] [drag] [s7u05 ...]   (default: tap, side and key, all 78; PAGES=3 at once in one browser)"""
 import asyncio, math, os, re, sys, time
 from playwright.async_api import async_playwright
 from _nostory import JS as NOSTORY
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-MODES = [a for a in sys.argv[1:] if a in ('tap', 'key', 'drag')] or ['tap', 'key']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
+MODES = [a for a in sys.argv[1:] if a in ('tap', 'side', 'key', 'drag')] or ['tap', 'side', 'key']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
 UNITS = ONLY or [f's{s}u{u:02d}' for s in range(1, 10) for u in range(1, (14 if s >= 7 else 6) + 1)]
 SIGNUP = re.search(r'^SIGNUP = "(.*)"$', open(os.path.join(ROOT, 'tests/e2e_redo.py')).read(), re.M).group(1).replace('redo@', 'xp@')
 FAST = {'s6u01': 2, 's7u06': 1, 's8u02': 1}   # the page's clock runs 6 times as fast, except where the learner has to keep time
@@ -89,7 +90,7 @@ async def play(pg, touch, mode, k):
         # keys only
         if s['label'] == 'daisy' and await pg.evaluate("document.activeElement.getAttribute('aria-label')") == 'daisy': await KEY.press('Enter'); continue
         if s['label'].endswith(' moth'): await pg.wait_for_timeout(200); continue   # the goals are reached without a catch
-        if not await tab_to("p => X.near(X.at(p))", s['from']): return f"Tab never gets to the {s['label']}: {say(s)}"
+        if not await tab_to("() => __t"): return f"Tab never gets to the {s['label']}: {say(s)}"
         if 'every time it pulses' in s['say']: await pulse(lambda: KEY.press('Enter')); continue
         pos = "() => (__want.getAttribute('transform').match(/-?[\\d.]+/g) || []).slice(0, 2).map(Number)"
         if s['role'] == 'slider':
@@ -118,7 +119,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--mute-audio'])
         async def worker(todo):
-            phone = mode != 'key'; x = await b.new_context(viewport={'width': 390, 'height': 844} if phone else {'width': 1280, 'height': 900}, is_mobile=phone, has_touch=phone); pg = await x.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); await pg.add_init_script(INIT)
+            phone = mode != 'key'; x = await b.new_context(viewport=dict(zip(('width', 'height'), {'key': (1280, 900), 'side': (667, 375)}.get(mode, (390, 844)))), is_mobile=phone, has_touch=phone); pg = await x.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); await pg.add_init_script(INIT)
             await pg.goto(BASE + '?reset=1'); await pg.wait_for_function('window.Backend && window.Core && window.CamExp && window.StudyCore'); await pg.evaluate(SIGNUP); await pg.wait_for_timeout(1200); touch = await x.new_cdp_session(pg)
             while todo:
                 k = todo.pop(0); errs.clear(); t = time.time()
@@ -129,8 +130,8 @@ async def main():
                 elif os.environ.get('V'): print(f'      {mode} {k} {time.time() - t:.0f} s', flush=True)
             await x.close()
         for mode in MODES:
-            n, t, todo = len(bad), time.time(), list(UNITS); await asyncio.gather(*(worker(todo) for _ in range(int(os.environ.get('PAGES', 3))))); n = len(UNITS) - len(bad) + n
-            print(f"{'PASS' if n == len(UNITS) else 'FAIL'}  {mode}: {n} of {len(UNITS)} experiments played to the end ({time.time() - t:.0f} s)", flush=True)
+            n, t, all_ = len(bad), time.time(), UNITS[::6] if mode == 'side' and not ONLY else UNITS; todo = list(all_); await asyncio.gather(*(worker(todo) for _ in range(int(os.environ.get('PAGES', 3))))); n = len(all_) - len(bad) + n
+            print(f"{'PASS' if n == len(all_) else 'FAIL'}  {mode}: {n} of {len(all_)} experiments played to the end ({time.time() - t:.0f} s)", flush=True)
         await b.close()
     raise SystemExit(1 if bad else 0)
 asyncio.run(main())
