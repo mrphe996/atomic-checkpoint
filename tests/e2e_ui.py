@@ -94,5 +94,10 @@ with sync_playwright() as p:
     ok(one <= 3 and len(shown) == 4 and shown[0] == '#stage-8' and shown[-1] == '#courses' and pg.query_selector('.tshowall') is not None and pg.query_selector('.tnext') is None,
        'U24 The sidebar course menu shows only the learner\'s own courses (3 + "Show all"), no suggestion before finishing')
     pg.evaluate("Core.S.enrolments=[]")
+    shut = lambda b, m: (pg.click(b), pg.wait_for_timeout(100), pg.is_visible(m), pg.mouse.click(700, 890), pg.wait_for_timeout(100), not pg.is_visible(m))[2::3] == (True, True)
+    ok(all([shut('#whoBtn', '#userMenu'), shut('#whoBtn', '#userMenu'), shut('#stagesBtn', '#stagesMenu')]), 'U30 A press beside the account menu or the stages menu closes it, every time (IOS-MENU-01)')
+    pg.set_viewport_size({'width': 390, 'height': 800}); pg.locator('.tocbtn:visible').first.click(); up = pg.is_visible('.toc'); pg.click('.toc .tocbtn'); ok(up and not pg.is_visible('.toc'), 'U31 On a phone the list of the course has a button that closes it')
+    line = pg.evaluate("""()=>{ const d=document.createElement('div'); document.body.append(d); QE.renderBody({id:'o',type:'order',prompt:'Order',items:['a','b','c','d'],pts:1}, d, {seed:3,resp:['b','a','d','c'],onChange(){}});
+      const L=()=>[...d.querySelectorAll('.order li')]; L()[2].querySelector('.mv').click(); const k=L().findIndex(x=>x.contains(document.activeElement)); d.remove(); return k; }"""); ok(line == 1, 'U32 "Put in order" by keys: the keys stay on the line that moved')
     ok(not errs, 'U22 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

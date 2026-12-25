@@ -149,7 +149,7 @@
   function dragKit(svg, api) {
     const targets = []; let held = null, spots = [];
     const glow = (id, ...c) => S('filter', { id, x: '-30%', y: '-30%', width: '160%', height: '160%' }, ...c.map(([d, f]) => S('feDropShadow', { dx: 0, dy: 0, stdDeviation: d, 'flood-color': f })));
-    svg.append(S('defs', {}, glow('xpGlow', [4, '#F3BF69'], [1.5, '#C48A2C']), glow('xpHalo', [.5, '#fff'], [1, '#fff'])));   // Safari draws no drop-shadow() of the style sheet on parts of a picture (XP-SAFARI-02)
+    svg.append(S('defs', {}, glow('xpGlow', [4, '#F3BF69'], [1.5, '#C48A2C']), glow('xpHalo', [.5, '#fff'], [1, '#fff']), glow('xpFocus', [1.5, '#0149AF'], [1.5, '#0149AF'], [1, '#F3BF69'], [3, '#F3BF69'])), S('style', {}, '.xp-tap:focus-visible{filter:url(#xpFocus)}'));   // Safari draws no drop-shadow() of the style sheet on parts of a picture (XP-SAFARI-02)
     const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
     const near = (u, px = 5) => Math.max(u, px / svg.getScreenCTM().a);   // u units, but never less than px of the screen: on a phone no finger is more exact
     const takes = (t, it) => (!t.accept || t.accept(it)) && !away(t.el);   // a place on a panel that is put away takes nothing

@@ -54,6 +54,9 @@ with sync_playwright() as p:
         # the dock stays on screen wherever the learner is in the paper
         pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(300)
         box = pg.locator('#pcDock').bounding_box(); ok(box and box['y'] >= 0 and box['y'] + box['height'] <= size[1] + 1, f'[{tag}] D1 The tools dock is on screen at the end of the paper')
+        c = pg.locator('#examClock').bounding_box(); ok(c and c['y'] >= 0 and c['y'] + c['height'] <= 80, f'[{tag}] D1b The clock is on screen at the end of the paper (EXAM-CLOCK-01)')
+        pg.click('#pcTools'); pg.click('#pcPeriodic'); pg.wait_for_selector('#pcDrawer .ptgrid'); pg.locator('#pcDrawer .ptel[data-z="92"]').click(); pg.wait_for_timeout(200); i, d = (pg.locator(x).bounding_box() for x in ('#pcDrawer .ptinfo', '#pcDrawer'))
+        ok('Uranium' in pg.inner_text('#pcDrawer .ptinfo') and i['y'] >= d['y'], f'[{tag}] D1c The words about an element of the last row are in sight'); pg.click('#pcDrawer .pcdhead button')
         pg.click('#pcTools'); pg.click('#pcNav'); pg.wait_for_selector('#pcDrawer .pcnav'); ok(pg.locator('#pcDrawer .pcnav button.ans').count() == 5 and pg.locator('#pcDrawer .pcnav button.saved').count() == 1, f'[{tag}] D2 Questions panel: answered and saved parts are marked')
         pg.locator('#pcDrawer .pcnavq').nth(1).locator('button').first.click(); pg.wait_for_timeout(1500)
         ok(pg.evaluate("(()=>{const r=document.getElementById('pcp-sci7-zz-p1-q2a').getBoundingClientRect();return r.top>=0&&r.top<innerHeight})()"), f'[{tag}] D3 A question button jumps to that part')

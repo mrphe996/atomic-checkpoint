@@ -37,10 +37,13 @@ Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 l�
 | **Thí nghiệm không làm xong được** | Vật được chạm nhảy vào góc bàn ở 71/78 thí nghiệm; 62 chỗ đặt chỉ nhận kéo thả. Chạm trên điện thoại: tối đa 38/78 làm xong; chỉ bàn phím: 5/78; Science 4 Unit 2 và Science 5 Unit 5 không làm xong bằng cách nào. Chưa xong thí nghiệm thì chưa vào được Unit Test | Sửa ở bộ dùng chung và 27 thí nghiệm. Nay chạm, kéo, bàn phím, điện thoại nằm ngang: 78/78 | `e2e_exp`: máy chơi hết 78 thí nghiệm bằng đúng các bước “Show me”; TĐ. Chơi lại cả 78 trong WebKit (nhân của Safari): tìm thêm 4 thí nghiệm kẹt chỉ trên Safari, đã sửa, 78/78 |
 | Công thức hiện sai | “53 ÷ 6 = 8 r 5” hiện thành “8r × 5”, “1 h 20” thành “1h × 20”, “(a) 8 × 5” thành “(a) × 8 × 5”: khoảng 400 chỗ; “2πr” hiện mã đỏ “\pir”: 193 chỗ ở Toán 8, 9 | Bộ xếp chữ công thức | `mathtype.test.mjs`: xếp thử mọi công thức của Toán; MÃ |
 | Mất chỗ đang xem | Rời bài đúng lúc phim vừa tới thì lần sau phim chạy lại từ đầu | Chỗ đang xem được giữ | `e2e_film_load` 27/27; TĐ |
+| **Phòng thi trên iPad** | Phòng thi mở toàn màn hình; iPad tự thoát khi vuốt xuống hoặc khi hiện cảnh báo gõ phím, mỗi lần tính là một lần rời phòng, lần thứ ba nộp bài | Trên iPad không mở toàn màn hình; đổi thẻ hay ứng dụng vẫn tính | `old-ipad.test.mjs`. Cần thử trên iPad thật |
+| Đồng hồ phòng thi | Đề một trang dài: cuộn xuống là mất đồng hồ, trên mọi thiết bị; phần giải thích nguyên tố ở hàng dưới nằm ngoài tầm nhìn; phím toán trong đề rộng 18 px trên điện thoại | Thanh có đồng hồ luôn ở trên cùng; lời giải thích dính đầu bảng; bốn phím một hàng | `e2e_progress` 78/78 |
+| Lời sau “Check answer” trên điện thoại | Nằm dưới thanh Back/Next | Trang tự cuộn đủ chỗ | `e2e_mobile` |
 | Điểm bị giảm | Đúng ở Question Bank rồi sai ở Practice, ở lớp học hay phòng chạm Stage 1–2: mất tối đa 10 | Điểm đã nhận không bao giờ giảm. Bản ghi cũ giữ nguyên, không cộng không trừ | 200 000 bản ghi giả: 0 lần giảm; hai máy; MÃ, TĐ |
 | Đáp án lộ dưới câu hỏi | Phụ đề vẽ trong phim đọc được dưới thẻ câu hỏi (888 phim) | Lớp che đậm hơn | `e2e_core_stops`; TĐ |
 | “Keep watching” nằm dưới mép màn hình | Mọi phim, máy tính xách tay; trên điện thoại cả lời giải thích sau câu sai | Trang tự đưa phần vừa hiện vào tầm nhìn | `e2e_sci_video` 296, `e2e_core_stops`; TĐ |
-| Toàn màn hình trên iPhone | Khung nằm lệch trong trang, nút thoát ngoài màn hình; bấm Back xong trang sau không cuộn được | Khung phủ đúng màn hình, trang sau cuộn được | Trình duyệt bỏ lệnh toàn màn hình như iPhone; TĐ. Chưa thử Safari thật |
+| Toàn màn hình trên iPhone | Khung nằm lệch trong trang, nút thoát ngoài màn hình; bấm Back xong trang sau không cuộn được | Khung phủ đúng màn hình, trang sau cuộn được | Trình duyệt bỏ lệnh toàn màn hình như iPhone; TĐ. Đã thử trong WebKit; chưa thử iPhone thật |
 | Bảng tuần hoàn trong phòng thi | Cột 1–6 không cuộn tới được trên điện thoại, iPad đứng | Bắt đầu từ cột 1 | `e2e_progress`; TĐ |
 | Đăng nhập ở máy khác | Phòng luyện tập và phòng thi vẫn mở, làm tiếp không được lưu | Phòng tự đóng, trang đăng nhập nói lý do | `e2e_device` 10/10; TĐ |
 | Câu đúng bị chấm sai | “20 °C”, “g per cm³”, “80 cm”, “about 8 hours”, “It is 45” trong phim… | Bộ chấm và danh sách câu trả lời của 357 câu gõ trong phim | Mục 4 |
@@ -69,7 +72,13 @@ Bộ chấm bỏ những từ không nói gì thêm (“It is …”, “The ans
 
 Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching”, toàn màn hình iPhone), 6 lỗi vừa, còn lại nhỏ. Tất cả đã sửa, trừ các việc ở mục 6. Hai dòng trên hình bị mất khi ghép ba nhánh cũng do người kiểm phát hiện; nay `film_cards.py` dừng lại nếu một dòng sắp bị bỏ.
 
-QAFINAL
+| Người kiểm | Phạm vi | Tìm thấy | Kết quả |
+|---|---|---|---|
+| 1. Dòng còn chờ | 46 dòng của bản kiểm định, trong Chrome, máy tính và điện thoại | 2 nặng, 6 vừa, còn lại nhỏ | 45 dòng sửa: nhận cả 45; S15 đóng bằng nguồn |
+| 2. Safari | 78 thí nghiệm, bốn phim, mọi dạng câu hỏi, ba đề thi trong WebKit (nhân của Safari), khổ iPhone | 1 nặng (4 thí nghiệm kẹt), 2 vừa (vật đang cầm không sáng, toàn màn hình của iPhone cũ), vài lỗi nhỏ | Đã sửa, đã chơi lại |
+| 3. Đọc Toán | 269 câu dừng vừa đổi | 6 phải sửa, 75 nên sửa | Đã sửa hết |
+| 4. Đọc Science 7 và các stage nhỏ | 127 câu vừa đổi | 14 phải sửa, 76 nên sửa | SCI7 |
+| 5. Đọc Science 8, 9 | 223 câu vừa đổi | 10 phải sửa và một nhóm câu đúng bị từ chối, 30 nên sửa | SCI89 |
 
 ## 6. Chưa đóng
 
