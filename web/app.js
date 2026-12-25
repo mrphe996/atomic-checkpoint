@@ -1288,6 +1288,7 @@
   // the "Spot the mistake" question: which line is the first wrong one?
   const errQ = (b, id) => ({ id, type: 'mcq', fixed: true, prompt: 'Which line is the first one that is wrong?', hint: b.hint || 'Check each line in turn. Does it follow from the line before it?',
     options: b.lines.map((_, i) => ({ t: 'Line ' + (i + 1), ok: i === b.bad, fb: i < b.bad ? `Line ${i + 1} is correct. Read on.` : i > b.bad ? 'This line is wrong, but the mistake starts earlier.' : '' })), reason: b.why });
+  const tryIt = (q, ...more) => { const cx = QE.contextBox(q); return el('div', { class: 'rdtry' }, el('b', {}, 'Try it: '), ...rich(q.prompt), cx.firstChild ? cx : null, ...more); };   // in the notes, too, a question brings its table or picture along
   // fill a lesson card. live(q, host, after) shows a question the learner can answer (lesson page); without it the answer is printed (notes reader).
   function fillBlock(card, b, live) {
     if (b.k === 'summary') card.append(el('ul', { class: 'lsum' }, ...(b.p || []).map(t => el('li', {}, ...rich(t)))));
@@ -1309,7 +1310,7 @@
     }
     if (b.qq) {
       if (live) { const host = el('div', { class: 'ltry' }); card.append(host); live(b.qq, host); }
-      else card.append(el('div', { class: 'rdtry' }, el('b', {}, 'Try it: '), ...rich(b.qq.prompt), el('details', {}, el('summary', {}, 'Answer'), el('p', {}, QE.answerText ? QE.answerText(b.qq) : ''), b.qq.reason ? el('p', { class: 'muted' }, b.qq.reason) : null)));
+      else card.append(tryIt(b.qq, el('details', {}, el('summary', {}, 'Answer'), el('p', {}, QE.answerText ? QE.answerText(b.qq) : ''), b.qq.reason ? el('p', { class: 'muted' }, b.qq.reason) : null)));
     }
     return card;
   }
@@ -1545,8 +1546,8 @@
     body.append(el('header', { class: 'rdhead' }, el('p', { class: 'eyebrow' }, `${Core.stageLabel()} · Unit ${Core.UNO}`), el('h1', {}, C.unit.title), C.unit.blurb ? el('p', { class: 'muted' }, C.unit.blurb) : null));
     C.sections.forEach(s => {
       const sec = el('section', { class: 'rdsec', id: 'rd-' + R(s.id), 'data-sid': s.id }, el('h2', {}, `${s.id} ${s.title}`, pages[s.id] ? el('small', { class: 'rdpg' }, `PDF pages ${pages[s.id][0]}–${pages[s.id][1]}`) : null));
-      (s.stops || []).filter(x => x.after === -1).forEach(x => sec.append(el('div', { class: 'rdtry' }, el('b', {}, 'Try it: '), x.q.prompt)));
-      (s.lesson || []).forEach((b, bi) => { sec.append(noteBlock(b)); (s.stops || []).filter(x => x.after === bi).forEach(x => sec.append(el('div', { class: 'rdtry' }, el('b', {}, 'Try it: '), x.q.prompt))); });
+      (s.stops || []).filter(x => x.after === -1).forEach(x => sec.append(tryIt(x.q)));
+      (s.lesson || []).forEach((b, bi) => { sec.append(noteBlock(b)); (s.stops || []).filter(x => x.after === bi).forEach(x => sec.append(tryIt(x.q))); });
       body.append(sec);
     });
     ov.append(bar, body); document.body.append(ov); document.addEventListener('keydown', esc); setZoom(zoom);

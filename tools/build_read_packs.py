@@ -5,6 +5,7 @@ check questions as "Try it". Printed with headless Chromium (Playwright). Afterw
 Usage: python3 tools/build_read_packs.py 6 [units …]"""
 import base64, glob, html, json, os, re, sys
 from playwright.sync_api import sync_playwright
+from build_books import SCRIPTS, fig, table
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOGO = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(ROOT, "web", "camday_logo.svg"), "rb").read()).decode()
@@ -29,7 +30,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margi
 table { border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; } td, th { border: 1px solid #bbb; padding: 3px 7px; text-align: left; } th { background: #eee; }
 ol { margin: 4px 0 4px 18px; padding: 0; } code { font-family: inherit; font-weight: 600; }
 .q { font-weight: 600; } .a { background: #E9F7EC; padding: 3px 8px; border-radius: 3px; display: inline-block; }
-.try { border: 2px dashed #111; padding: 6px 10px; margin: 10px 0; break-inside: avoid; } .try b { letter-spacing: .06em; }
+.try { border: 2px dashed #111; padding: 6px 10px; margin: 10px 0; break-inside: avoid; } .try b { letter-spacing: .06em; } .try .fig svg { max-width: 100mm; max-height: 60mm; }
 ul { margin: 4px 0 8px 18px; padding: 0; }
 """
 
@@ -72,6 +73,10 @@ def block(b):
     return "".join(out) + "</div>"
 
 
+def tryit(q):   # a question of the film brings its table or picture along
+    return f"<div class='try'><b>TRY IT</b><br>{md(q.get('prompt', ''))}{table(q['data']) if q.get('data') else ''}{fig(q['fig']) if q.get('fig') else ''}</div>"
+
+
 def page(d, stage):
     u = d["unit"]; secs = d["sections"]
     h = [f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='cover'><img src='{LOGO}' alt='Camday' style='height:34px;margin-bottom:14px'>",
@@ -87,11 +92,11 @@ def page(d, stage):
     for s in secs:
         h.append(f"<div class='sec'><h2>{s['id']} {md(s['title'])}</h2>")
         for x in s.get("stops") or []:
-            if x.get("after") == -1: h.append(f"<div class='try'><b>TRY IT</b><br>{md(x['q'].get('prompt', ''))}</div>")
+            if x.get("after") == -1: h.append(tryit(x["q"]))
         for i, b in enumerate(s.get("lesson") or []):
             h.append(block(b))
             for x in s.get("stops") or []:
-                if x.get("after") == i: h.append(f"<div class='try'><b>TRY IT</b><br>{md(x['q'].get('prompt', ''))}</div>")
+                if x.get("after") == i: h.append(tryit(x["q"]))
         h.append("</div>")
     return "".join(h) + "</body></html>"
 
@@ -104,7 +109,8 @@ def main(stage, units):
             d = json.load(open(f, encoding="utf-8")); n = d["unit"]["n"]
             if units and n not in units: continue
             if not any(s.get("notes") in ("v3", "v4") for s in d["sections"]): continue
-            pg.set_content(page(d, stage)); pg.wait_for_timeout(100)
+            pg.set_content(page(d, stage)); [pg.add_script_tag(path=os.path.join(ROOT, "web", x)) for x in SCRIPTS]
+            pg.evaluate("document.querySelectorAll('[data-fig]').forEach(d => { const f = JSON.parse(d.dataset.fig); d.innerHTML = AtomicFig.get(f.kind, f).svg; })"); pg.wait_for_timeout(100)
             foot = (f"<div style='font-size:8px;width:100%;padding:0 15mm;display:flex;justify-content:space-between;color:#555;font-family:Arial'><span><img src='{ICON}' style='height:10px;vertical-align:middle'> "
                     f"<b>Camday</b> · Stage {stage} Mathematics · Unit {n} {html.escape(d['unit']['title'])}</span><span>page <span class='pageNumber'></span> of <span class='totalPages'></span></span></div>")
             out = os.path.join(ROOT, "web", "media", "read", f"m{stage}u{n:02d}.pdf")
