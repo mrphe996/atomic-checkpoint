@@ -69,7 +69,7 @@ NOTES[(11, "11.1")] = L(
     stops=[
         (0, num("m7u11s1k01", "Before you read on: a 5 km taxi ride at $3 per km plus $2. Cost ($)?", 17, "", "15 + 2 = 17.", errs=[(25, "Multiply 5 by 3, then add 2.")])),
         (4, num("m7u11s1k02", "y = 3x + 2. Find y when x = 10.", 32, "", "32.")),
-        (9, num("m7u11s1k03", "y = 2x − 7. Which x gives y = 9?", 8, "", "16 ÷ 2 = 8.")),
+        (9, num("m7u11s1k03", "y = 2x − 7. Which x gives y = 9?", 8, "Work backwards. First undo the − 7.", "First undo − 7: 9 + 7 = 16. Then undo × 2: 16 ÷ 2 = 8.", errs=[(1, 'You took 7 away once more. To undo − 7, add 7.')])),
         (14, expr("m7u11s1k04", "Quick check: x: 1, 2, 3; y: 7, 10, 13. y = ?", "3x+4", "", "y = 3x + 4.", vars="x", lhs="y")),
     ],
     practice={
@@ -381,9 +381,9 @@ NOTES[(11, "11.4")] = L(
       "Distance–time: up = away, flat = stopped, down = back; steeper = faster."),
     stops=[
         (0, num("m7u11s4k01", "Before you read on: $40 at €0.9 per $1 = ? euros", 36, "", "36.")),
-        (4, num("m7u11s4k02", "Using €0.9 per $1, how many dollars is €18?", 20, "", "20.")),
-        (9, num("m7u11s4k03", "The cyclist was stopped for how many minutes?", 10, "Flat section 20 → 30.", "10.")),
-        (14, mcq("m7u11s4k04", "Quick check: steeper line on a distance–time graph means …", [("faster", True, ""), ("slower", False, "")], "", "")),
+        (4, num("m7u11s4k02", "Use the graph: how many dollars is €18?", 20, "Start at 18 on the euros axis. Go across to the line, then down.", "Across from €18 to the line, then down: $20. Check: 20 × 0.9 = 18.", errs=[(16.2, 'That is 18 × 0.9. Here you know the euros and look for the dollars.')], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 60, 'step': 10, 'label': 'Dollars ($)'}, 'y': {'min': 0, 'max': 54, 'step': 2, 'label': 'Euros (€)'}, 'series': [{'pts': [[0, 0], [60, 54]], 'dots': False}]})),
+        (9, num("m7u11s4k03", "Look at the graph. For how many minutes was the cyclist stopped?", 10, "When you stop, your distance from home stays the same. Where is the line flat?", "The line is flat from 20 to 30 minutes: 30 − 20 = 10.", errs=[(30, 'At 30 minutes the cyclist starts again. When did the stop begin?'), (20, 'At 20 minutes the stop begins. When does it end?')], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 60, 'step': 10, 'label': 'Time (minutes)'}, 'y': {'min': 0, 'max': 6, 'step': 1, 'label': 'Distance from home (km)'}, 'series': [{'pts': [[0, 0], [20, 4], [30, 4], [60, 0]]}]})),
+        (14, mcq("m7u11s4k04", "Quick check: what does a steeper line mean on a distance–time graph?", [("faster", True, ""), ("slower", False, "Think of two rides of 4 km: the steeper line takes less time."), ("the same speed for longer", False, "More time makes the line longer, not steeper.")], "", "A steeper line covers more distance in the same time.")),
     ],
     practice={
         "req": [

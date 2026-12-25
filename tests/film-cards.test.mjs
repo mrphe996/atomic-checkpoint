@@ -46,7 +46,7 @@ test('what the lesson is about must be answered, what it is not about may be ski
 // second check of 25 Dec 2026 (L30, L37, L39, L40): a question about something the film never shows comes after a look that teaches it, with other things than the question asks about
 test('what the film does not show is shown, heard and said before the question about it', () => {
   const see = S.flatMap(({ st, s }) => (s.stops || []).filter(x => x.look && x.look.fig).map(x => ({ st, s, x, k: x.look }))), slug = t => t.toLowerCase().replace(/[[\]]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
-  assert.deepEqual([...new Set(see.map(y => `${y.st} ${y.s.id}`))].sort(), ['12 13.1', '22 4.5', '22 6.2', '22 7.4']);
+  assert.deepEqual([...new Set(see.map(y => `${y.st} ${y.s.id}`))].sort(), ['12 13.1', '17 11.4', '21 8.2', '22 4.5', '22 6.2', '22 7.4', '3 6.2']);
   for (const { st, s, x, k } of see) { const at = `${st} ${s.id} ${x.id}`; assert.ok(k.t && w.AtomicFig.get(k.fig.kind, k.fig).svg.length > 200, at); assert.notDeepEqual(k.fig, x.q.fig === undefined ? null : x.id === '6.2-k1' ? null : x.q.fig, `${at}: the question has a picture of its own`);
     for (const t of k.say || []) assert.ok(fs.existsSync(`${R}media/practice/s${st}/${slug(t)}.mp3`), `${at}: no recording of "${t}"`); }
   const first = (st, id) => see.find(y => y.st === st && y.s.id === id && y.k.first), i = first(22, '4.5'); assert.equal(i.x.id, '4.5-k1'); assert.deepEqual(i.k.say, ['k[i]t[e]', 'n[igh]t', 'fl[y]']);

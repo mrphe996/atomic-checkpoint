@@ -167,9 +167,9 @@ NOTES[(2, "2.2")] = L(
       "Lines can be vertical, horizontal or diagonal."),
     stops=[
         (0, mcq("m5u02s2k01", "Before you read on: the halves match because …", [("one half is a mirror image of the other", True, ""), ("the paper is thin", False, "")], "", "")),
-        (4, num("m5u02s2k02", "Rectangle lines?", 2, "", "")),
-        (9, num("m5u02s2k03", "Regular hexagon lines?", 6, "", "")),
-        (14, num("m5u02s2k04", "Quick check: letter H lines?", 2, "", "")),
+        (4, num("m5u02s2k02", "How many lines of symmetry does a rectangle have? (Not a square.)", 2, "Think of folding: in which ways do the two halves fit exactly?", "It folds from top to bottom and from side to side. Along a diagonal the halves do not fit.", errs=[(4, 'Fold a sheet of paper along its diagonal: the halves do not fit. Only a square has 4.')])),
+        (9, num("m5u02s2k03", "How many lines of symmetry does a regular hexagon have?", 6, "Count the lines through opposite corners. Then count the lines through opposite sides.", "3 lines through opposite corners and 3 through opposite sides: 3 + 3 = 6.", errs=[(3, 'That is only half of them. Lines go through opposite corners and through opposite sides.')])),
+        (14, num("m5u02s2k04", "Quick check: how many lines of symmetry does the letter H have?", 2, "Fold it from top to bottom, then from side to side.", "Both folds fit: from top to bottom and from side to side.", errs=[(1, 'Fold it the other way, too.')])),
     ],
     practice={
         "req": [
@@ -202,7 +202,7 @@ NOTES[(2, "2.2")] = L(
             num("m5u02s2m02", "Letter T lines?", 1, "", "", obj="O2"),
             num("m5u02s2m03", "Letter O (oval) lines?", 2, "", "", obj="O2"),
             num("m5u02s2m04", "Letter Z lines?", 0, "", "", obj="O2"),
-            num("m5u02s2m05", "Regular hexagon lines?", 6, "", "", obj="O2"),
+            num("m5u02s2m05", "How many lines of symmetry does a regular hexagon have?", 6, "", "", obj="O2"),
             mcq("m5u02s2m06", "Mirror image distance …", [("same on both sides", True, ""), ("double", False, "")], "", "", obj="O2"),
         ],
     },

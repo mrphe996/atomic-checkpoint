@@ -109,7 +109,7 @@ s straight | strait, straigt
 s bridge | brige, bridje
 L 6.4 | A special journey | Use like as a preposition to describe things, and write about a special journey.
 W train | it travels on a railway and has many carriages | @train
-W mountain | a very high hill | @volcano
+W mountain | a very high hill | @mountain
 W lake | a big area of water with land all around it | @lake
 W boat | it carries people across water | @boat
 W plane | it flies people through the sky | @plane

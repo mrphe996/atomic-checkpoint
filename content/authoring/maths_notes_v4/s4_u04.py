@@ -165,8 +165,8 @@ NOTES[(4, "4.2")] = L(
       "Few tries can mislead."),
     stops=[
         (0, mcq("m4u04s2k01", "Before you read on: how could you test it?", [("roll a dice many times and record", True, ""), ("roll once", False, "")], "", "")),
-        (4, num("m4u04s2k02", "How many times did 6 come up?", 8, "", "")),
-        (9, mcq("m4u04s2k03", "Red 31, blue 9 – equally likely?", [("no", True, ""), ("yes", False, "")], "", "")),
+        (4, num("m4u04s2k02", "Look at the table. How many times did 6 come up?", 8, "Each bundle with a line through it is 5. Then count on.", "5 + 3 = 8.", errs=[(6, '6 is the number on the dice. Count the tally marks in its row.'), (5, 'That is only the bundle. Count the single marks, too.')], fig={'kind': 'ctable', 'rh': 34, 'cols': ['Dice number', 'Tally'], 'rows': [['1', '||||/  ||||/'], ['2', '||||/  ||||/  |'], ['3', '||||/  ||||'], ['4', '||||/  ||||/'], ['5', '||||/  ||||/  ||'], ['6', '||||/  |||']]})),
+        (9, mcq("m4u04s2k03", "A spinner landed on red 31 times and on blue 9 times. Are red and blue equally likely?", [("no", True, ""), ("yes", False, "")], "", "Red came up much more often. So the red part of the spinner is probably bigger.")),
         (14, mcq("m4u04s2k04", "Quick check: 4 rolls, no 6. Is 6 harder to roll?", [("can't tell – do more", True, ""), ("yes", False, "")], "", "")),
     ],
     practice={

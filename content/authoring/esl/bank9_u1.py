@@ -330,7 +330,7 @@ STOPS = {
     "1.3": [K("O3", "In the opening blog, what is Aunt Thu's job?", "a nurse", "a teacher", "a singer", "a nurse."),
             K("O3", "Which words mean “admire and respect”?", "look up to", "look after", "look for", "look up to."),
             K("O3", "We use the present continuous for …", "things happening now and arrangements", "habits", "facts", "now and arrangements."),
-            K("O3", "My coach ___ me to believe in myself.", "encourages", "is encouraging", "encourage", "habit."),
+            K("O3", "Every week, my coach ___ me to believe in myself.", "encourages", ("is encouraging", "“Every week” shows a habit. For a habit we use the present simple."), ("encourage", "My coach is one person: he or she. Which ending does the verb need?"), "“Every week” shows a habit, so we use the present simple. My coach = he or she, so the verb takes -s: encourages."),
             K("O3", "I ___ a book about her at the moment.", "'m reading", "read", "reads", "now."),
             K("O3", "She ___ to a tennis camp next month.", "'s going", "goes", "go", "arrangement."),
             K("O3", "Which sentence is correct?", "He's always helping other people.", "He always is helping other people.", "He's always help other people.", "always + continuous.")],

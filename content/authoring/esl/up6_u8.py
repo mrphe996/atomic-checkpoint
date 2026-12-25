@@ -49,7 +49,7 @@ STOPS = {
             K("O6", "Which word means “extremely funny”?", "hilarious", "gripping", "predictable", "The jokes are hilarious."),
             K("O6", "A review starts with …", "the title and the genre", "the ending of the film", "your address", "'Lost Robot' is an animated adventure."),
             K("O6", "We tell the plot in …", "the present simple", "the past continuous", "the future", "A robot gets lost."),
-            K("O6", "In the film, a robot ___ lost in a big city.", "gets", "got", "is getting", "the plot → present simple."),
+            K("O6", "Tell the plot in the present simple: In the film, a robot ___ lost in a big city.", "gets", ("got", "“Got” is the past simple. The question asks for the present simple."), ("is getting", "“Is getting” is the present continuous. The question asks for the present simple."), "In a review we tell the plot in the present simple: a robot gets lost."),
             K("O6", "I would recommend it ___ anyone who loves animals.", "to", "for", "at", "recommend it to someone."),
             K("O6", "What should a review NOT tell you?", "the ending", "the genre", "the rating", "don't spoil the ending.")],
 }
