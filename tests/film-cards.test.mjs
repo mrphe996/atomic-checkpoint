@@ -43,13 +43,30 @@ test('what the lesson is about must be answered, what it is not about may be ski
 });
 // second check of 25 Dec 2026 (L30, L37, L39, L40): a question about something the film never shows comes after a look that teaches it, with other things than the question asks about
 test('what the film does not show is shown, heard and said before the question about it', () => {
-  const see = S.flatMap(({ st, s }) => (s.stops || []).filter(x => x.look).map(x => ({ st, s, x, k: x.look }))), slug = t => t.toLowerCase().replace(/[[\]]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+  const see = S.flatMap(({ st, s }) => (s.stops || []).filter(x => x.look && x.look.fig).map(x => ({ st, s, x, k: x.look }))), slug = t => t.toLowerCase().replace(/[[\]]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   assert.deepEqual([...new Set(see.map(y => `${y.st} ${y.s.id}`))].sort(), ['12 13.1', '22 4.5', '22 6.2', '22 7.4']);
   for (const { st, s, x, k } of see) { const at = `${st} ${s.id} ${x.id}`; assert.ok(k.t && w.AtomicFig.get(k.fig.kind, k.fig).svg.length > 200, at); assert.notDeepEqual(k.fig, x.q.fig === undefined ? null : x.id === '6.2-k1' ? null : x.q.fig, `${at}: the question has a picture of its own`);
     for (const t of k.say || []) assert.ok(fs.existsSync(`${R}media/practice/s${st}/${slug(t)}.mp3`), `${at}: no recording of "${t}"`); }
   const first = (st, id) => see.find(y => y.st === st && y.s.id === id && y.k.first), i = first(22, '4.5'); assert.equal(i.x.id, '4.5-k1'); assert.deepEqual(i.k.say, ['k[i]t[e]', 'n[igh]t', 'fl[y]']);
   assert.ok(first(12, '13.1').k.fig.value === 20 && first(22, '7.4').x.id === '7.4-k2' && see.filter(y => y.st === 22 && y.s.id === '6.2' && y.k.first).length === 2);
 });
+// READ-FIRST-01 (Codex E93, E97, E98, E101 and its 111 first questions; all 270 films of English 6-9 read on 25 Dec 2026): a question about the reading comes after its paragraph
+const SMALL = /^(a|an|the|and|for|with|that|this|these|those|she|he|it|its|they|you|your|his|her|our|their|was|were|are|is|in|on|at|of|to|about|by|from|than|because|so|as|like|when|while)$/;
+const key = t => [...new Set((t.toLowerCase().replace(/[’']/g, '').match(/[a-z]+|\d+(?:[.,]\d+)*/g) || []).filter(w => !SMALL.test(w)).map(w => w.replace(/(ing|ed|es|s|ly)$/, '')))], right = x => x.q.options.filter(o => o.ok).map(o => o.t);
+const E69 = S.filter(x => x.st >= 26).flatMap(({ st, s }) => s.stops.map(x => ({ at: `${st} ${x.id}`, st, s, x, first: x.id.endsWith('-k1') })));
+test('English 6-9: a question about the reading comes after its paragraph, word for word, and the paragraph holds the answer', () => {
+  const read = E69.filter(y => y.x.look), n = {}; read.forEach(y => { const k = `${y.st}${y.first ? '' : ' later'}`; n[k] = (n[k] || 0) + 1; }); assert.deepEqual(n, { 26: 4, 27: 6, 28: 41, '28 later': 10, 29: 51, '29 later': 24 });
+  const OTHER = { '28 1.6-k1': 'it was a piece of cake', '28 5.9-k7': 'will you act now?', '28 9.9-k7': 'my hands were shaking', '29 3.2-k7': 'I want to see the old houses first' };   // the text says it in other words
+  for (const { at, s, x } of read) { const k = x.look, P = k.t.split('\n'), T = new Set(key(k.t)), need = key(right(x)[0]); assert.ok(k.first && k.do && !k.fig && P.length <= 2 && P.every(p => s.rd.paras.includes(p)), `${at}: not the words of the reading`); assert.ok(k.t.split(/\s+/).length <= 90, `${at}: too long for a pause`);
+    assert.ok(OTHER[at] ? k.t.includes(OTHER[at]) : need.filter(w => T.has(w)).length * 2 >= need.length, `${at}: "${right(x)}" is not in the text`); assert.equal(right(x).length, 1, at); }
+  for (const { at, x } of E69) assert.equal(x.q.options.filter(o => /^The text gives another answer/.test(o.fb)).length, x.look ? x.q.options.length - 1 : 0, `${at}: what a wrong answer says`); });
+test('English 6-9: no first question asks for what was neither said, shown nor read', () => {
+  // the film says it in other words: this sentence comes before the question
+  const SAYS = { '26 5.4-k1': 'a little pocket money is a good idea', '26 5.5-k1': 'every guest got a big bag of presents', '26 7.2-k1': 'the pieces of ice bump into each other', '26 8.2-k1': 'music was played by a pianist', '27 1.9-k1': 'He was proud', '27 2.7-k1': 'we lift it up together, which is the most exciting moment',
+    '27 3.1-k1': 'the first thing I do is take off my uniform', '27 4.5-k1': 'an imaginary city', '27 4.7-k1': 'one of the busiest ports', '27 6.6-k1': "I don't think it's fair", '27 6.7-k1': 'para-swimmers', '27 6.9-k1': "hers wasn't there", '27 8.7-k1': 'he fell into the Perfume River', '28 6.9-k1': 'It was a young dolphin', '29 1.5-k1': 'Young people speak up for their river' };
+  const said = ({ s, x }) => s.lv.captions.filter(c => c[0] < s.lv.times[x.id]).map(c => c[1]).concat((s.fnotes || []).filter(n => n.to <= s.lv.times[x.id]).map(n => n.t)), one = y => said(y).some(t => { const w = new Set(key(t)); return key(right(y.x)[0]).every(z => w.has(z)); });
+  const left = E69.filter(y => y.first && !y.x.look && !one(y)); assert.deepEqual(left.map(y => y.at).sort(), Object.keys(SAYS).sort(), 'put the paragraph before it (read_first in film_cards.py), or write down the sentence that says it'); for (const y of left) assert.ok(said(y).join(' ').includes(SAYS[y.at]), y.at);
+  const n = L(29, '1.9').fnotes[0]; assert.ok(/^First person: I, me, my\./.test(n.t) && n.to - n.from > 6 && n.to < L(29, '1.9').lv.times['1.9-k3']); });   // a term the film explains only after the question
 test('a card asks about nothing the film has not said yet, or shows it first (independent check, 25 Dec 2026)', () => {
   const has = (st, id, re) => { const s = L(st, id); return [s, s.cards.find(c => re.test(JSON.stringify(c.qs)))]; };
   const [m, c] = has(12, '13.1', /in degrees Celsius/); assert.ok(c.t > m.lv.times['13.1-k3'] && c.qs.length === 1, 'degrees Celsius: after the thermometer');

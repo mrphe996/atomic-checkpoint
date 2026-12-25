@@ -221,8 +221,8 @@ def esl_section(stage, unit, s, d, G):
 ESL_PRINTED = ("today", "why", "context", "notice", "name", "meaning", "cues", "timeline", "form", "examples", "pairs", "error", "finale", "recap")
 def esl_print_hash(PLAN, secs):
     """fingerprint of what a revision note prints: the video plan's printed fields, the words and the check questions (tests/check_books.py)"""
-    import hashlib
-    rows = [[{k: PLAN[x["id"]].get(k) for k in ESL_PRINTED}, [list(w) for w in x.get("_words", [])], x.get("stops")] for x in secs]
+    import hashlib; from copy import deepcopy; from film_cards import unread   # the paragraph before a question about the reading is not printed
+    rows = [[{k: PLAN[x["id"]].get(k) for k in ESL_PRINTED}, [list(w) for w in x.get("_words", [])], [unread(q) for q in deepcopy(x["stops"])]] for x in secs]
     return hashlib.sha1(json.dumps(rows, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:10]
 
 

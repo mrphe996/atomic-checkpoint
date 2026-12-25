@@ -1403,6 +1403,8 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:#F1F5FB;
 .fig.hid{visibility:hidden}
 .looks{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 12px;max-width:480px}
 .looks.words{display:grid;grid-template-columns:repeat(3,1fr)}   /* a word under each of the three pictures */
+.readit{max-width:62ch;margin:4px 0;font-size:19px;line-height:1.65}.readit h3{margin:0 0 6px;font-size:18px}.readit p{margin:0 0 .7em}   /* a paragraph of the reading before a question about it */
+@media (max-width:720px){.readit{font-size:17px;line-height:1.55}}
 .btn.look{font-size:19px;font-weight:500;width:100%;justify-content:center}.btn.look .snd{color:#C2410C;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .model p{margin:4px 0;font-size:19px}
 .curles{margin:0;padding:9px 14px;border-radius:12px;background:#FFF1B8;color:#1F2A37;font-size:17px;line-height:1.35}
