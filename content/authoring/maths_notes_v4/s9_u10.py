@@ -375,7 +375,7 @@ NOTES[(10, "10.4")] = L(
       "Straight lines give equations for predictions."),
     stops=[
         (0, mcq("m9u10s4k01", "Before you read on: flat means …", [("stopped", True, ""), ("fastest", False, "")], "", "")),
-        (4, num("m9u10s4k02", "Return speed (km/h)?", 20, "", "")),
+        (4, num("m9u10s4k02", "The graph shows Amara's bike ride. What is her speed on the way back, in km/h?", 20, "How far does she ride on the way back? How long does it take?", "10 km in 30 minutes, which is half an hour: 10 ÷ 0.5 = 20 km/h.", errs=[(30, "That is her speed on the way out."), (10, "10 km is the distance. She needs only half an hour for it.")], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 60, 'step': 10, 'label': 'Time (minutes)'}, 'y': {'min': 0, 'max': 12, 'step': 2, 'label': 'Distance from home (km)'}, 'series': [{'pts': [[0, 0], [20, 10], [30, 10], [60, 0]]}]})),
         (9, num("m9u10s4k03", "d = 2.4t; t = 900. d?", 2160, "", "")),
         (14, num("m9u10s4k04", "Quick check: 30 L to 90 L in 4 min. Rate?", 15, "", "")),
     ],

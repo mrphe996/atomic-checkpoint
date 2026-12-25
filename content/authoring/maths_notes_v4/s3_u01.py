@@ -64,7 +64,7 @@ NOTES[(1, "1.1")] = L(
       "346 = 300 + 40 + 6.",
       "Zero holds an empty place."),
     stops=[
-        (0, num("m3u01s1k01", "Before you read on: how many stickers?", 346, "", "")),
+        (0, num("m3u01s1k01", "Mia has 3 big sheets with 100 stickers on each, 4 strips with 10 stickers on each, and 6 loose stickers. How many stickers does Mia have?", 346, "How many stickers are on the 3 sheets? Then add the strips and the loose stickers.", "300 + 40 + 6 = 346.", errs=[(13, "That counts the sheets, the strips and the loose stickers. How many stickers are on each sheet?")])),
         (4, num("m3u01s1k02", "Value of the 3 in 346?", 300, "", "")),
         (9, num("m3u01s1k03", "Seven hundred and nine?", 709, "", "")),
         (14, num("m3u01s1k04", "Quick check: 10 more than 395?", 405, "", "")),

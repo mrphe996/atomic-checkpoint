@@ -181,9 +181,9 @@ NOTES[(14, "14.2")] = L(
       "Missing end: repeat the step from end to midpoint.",
       "Diagonals of parallelograms meet at their midpoints."),
     stops=[
-        (0, pt("m8u14s2k01", "Before you read on: meeting point?", 6, 5, "", "(6, 5).")),
+        (0, pt("m8u14s2k01", "Two friends live at (2, 7) and (10, 3). They want to meet exactly halfway between their homes. What are the coordinates of the meeting point?", 6, 5, "What is halfway between 2 and 10? And between 7 and 3?", "(2 + 10) ÷ 2 = 6 and (7 + 3) ÷ 2 = 5: (6, 5).", mis=[[["(5, 6)"], "Across comes first, then up."], [["(12, 10)"], "Those are the two sums. Halfway is half of each."]])),
         (4, pt("m8u14s2k02", "Midpoint of (0, 0) and (8, 6)?", 4, 3, "", "(4, 3).")),
-        (9, pt("m8u14s2k03", "M(2, 2), A(0, 0). B?", 4, 4, "", "(4, 4).")),
+        (9, pt("m8u14s2k03", "M (2, 2) is the midpoint of the line segment AB. A is at (0, 0). Where is B?", 4, 4, "Go from A to M. Then take the same step again.", "From A to M is 2 across and 2 up. The same step from M goes to (4, 4).", mis=[[["(1, 1)"], "That is halfway between A and M. B is on the other side of M."]])),
         (14, pt("m8u14s2k04", "Quick check: midpoint of (−4, 0) and (4, 0)?", 0, 0, "", "(0, 0).")),
     ],
     practice={
@@ -285,7 +285,7 @@ NOTES[(14, "14.3")] = L(
     stops=[
         (0, mcq("m8u14s3k01", "Before you read on: the sofa move?", [("(5 over −2)", True, ""), ("(−2 over 5)", False, "")], "", "")),
         (4, mcq("m8u14s3k02", "A translated image is …", [("congruent", True, ""), ("larger", False, "")], "", "")),
-        (9, pt("m8u14s3k03", "(0, 0) by (−3 over −4)?", -3, -4, "", "")),
+        (9, pt("m8u14s3k03", "The point (0, 0) is translated by the vector (−3 over −4). Where is its image?", -3, -4, "The top number is for across, the bottom number for up or down.", "3 left and 4 down from (0, 0): (−3, −4).", mis=[[["(3, 4)"], "Both numbers are negative: left and down."], [["(-4, -3)"], "The top number is for across."]])),
         (14, mcq("m8u14s3k04", "Quick check: reverse of (2 over −5)?", [("(−2 over 5)", True, ""), ("(5 over −2)", False, "")], "", "")),
     ],
     practice={

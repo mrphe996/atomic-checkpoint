@@ -176,9 +176,9 @@ NOTES[(16, "16.2")] = L(
       "Watch for changing day at midnight.",
       "Flights: add journey time, then the time difference."),
     stops=[
-        (0, tm("m5u16s2k01", "Before you read on: London time?", "12:00", "", "")),
-        (4, tm("m5u16s2k02", "London 15:00. New York?", "10:00", "", "")),
-        (9, tm("m5u16s2k03", "Dubai 09:00. Hanoi?", "12:00", "", "")),
+        (0, tm("m5u16s2k01", "It is 19:00 in Hanoi. Hanoi is 7 hours ahead of London. What time is it in London?", "12:00", "Hanoi is ahead. So is it earlier or later in London?", "19:00 − 7 hours = 12:00.", mis=[[["02:00", "2:00", "26:00"], "Hanoi is ahead, so it is earlier in London."]])),
+        (4, tm("m5u16s2k02", "It is 15:00 in London. New York is 5 hours behind London. What time is it in New York?", "10:00", "Behind: is that earlier or later?", "15:00 − 5 hours = 10:00.", mis=[[["20:00"], "New York is behind, so it is earlier there."]])),
+        (9, tm("m5u16s2k03", "It is 09:00 in Dubai. Dubai is 4 hours ahead of London, and Hanoi is 7 hours ahead of London. What time is it in Hanoi?", "12:00", "How many hours is Hanoi ahead of Dubai?", "7 − 4 = 3 hours ahead: 09:00 + 3 hours = 12:00.", mis=[[["16:00"], "7 hours is the difference from London, not from Dubai."], [["06:00", "6:00"], "Hanoi is ahead of Dubai, so it is later there."]])),
         (14, mcq("m5u16s2k04", "Quick check: a place 'behind' shows…", [("an earlier time", True, ""), ("a later time", False, "")], "", "")),
     ],
     practice={

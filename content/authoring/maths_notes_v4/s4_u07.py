@@ -161,7 +161,7 @@ NOTES[(7, "7.2")] = L(
       "Non-unit: ÷ denominator, × numerator.",
       "Check the answer makes sense."),
     stops=[
-        (0, num("m4u07s2k01", "Before you read on: children on the trip?", 8, "", "")),
+        (0, num("m4u07s2k01", "There are 24 children in a class. 1/3 of them go on a trip. How many children go on the trip?", 8, "Share 24 into 3 equal groups.", "24 ÷ 3 = 8.", errs=[(16, "That is how many children stay at school."), (72, "That is 24 × 3. One third is smaller than the whole class.")])),
         (4, num("m4u07s2k02", "¾ of 24?", 18, "", "")),
         (9, num("m4u07s2k03", "⅔ of 27?", 18, "", "")),
         (14, num("m4u07s2k04", "Quick check: ¾ of $60?", 45, "", "")),

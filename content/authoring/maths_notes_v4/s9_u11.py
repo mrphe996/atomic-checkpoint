@@ -64,8 +64,8 @@ NOTES[(11, "11.1")] = L(
       "Recalculate actual amounts when a ratio changes.",
       "Ratios ↔ fractions of the total."),
     stops=[
-        (0, num("m9u11s1k01", "Before you read on: total prize ($)?", 225, "", "")),
-        (4, num("m9u11s1k02", "B's share ($)?", 60, "", "")),
+        (0, num("m9u11s1k01", "Three friends share prize money in the ratio 3 : 4 : 8. The smallest share is $45. How many dollars is the prize altogether?", 225, "The smallest share is 3 parts. How much is 1 part?", "45 ÷ 3 = 15, and 3 + 4 + 8 = 15 parts: 15 × 15 = 225.", errs=[(675, "$45 is 3 parts, not one part."), (135, "45 × 3 is not the total. Find 1 part first.")])),
+        (4, num("m9u11s1k02", "Friends A, B and C share prize money in the ratio 3 : 4 : 8. One part is $15. How many dollars does B get?", 60, "Which number of the ratio belongs to B?", "4 × 15 = 60: $60.", errs=[(45, "That is A's share."), (120, "That is C's share.")])),
         (9, num("m9u11s1k03", "Ratio 5 : 2, difference 27. Total?", 63, "", "")),
         (14, mcq("m9u11s1k04", "Quick check: in 1 : 2 : 5, gravel's fraction is …", [("5/8", True, ""), ("5/7", False, "")], "", "")),
     ],
@@ -167,9 +167,9 @@ NOTES[(11, "11.2")] = L(
       "Unit method for direct; total method for inverse.",
       "Check that the answer makes sense."),
     stops=[
-        (0, num("m9u11s2k01", "Before you read on: days for 8 painters?", 3, "", "")),
-        (4, num("m9u11s2k02", "Painter-days?", 24, "", "")),
-        (9, num("m9u11s2k03", "12 painters: days?", 2, "", "")),
+        (0, num("m9u11s2k01", "4 painters take 6 days to paint a school hall. How many days do 8 painters take?", 3, "Do more painters need more time, or less?", "Twice as many painters need half the time: 6 ÷ 2 = 3 days.", errs=[(12, "More painters need less time, not more.")])),
+        (4, num("m9u11s2k02", "4 painters take 6 days to paint a school hall. One painter working for one day is one painter-day. How many painter-days does the hall need?", 24, "How many painter-days is one day with 4 painters?", "4 × 6 = 24.", errs=[(10, "That is 4 + 6. Each of the 4 painters works for 6 days.")])),
+        (9, num("m9u11s2k03", "Painting a school hall needs 24 painter-days. How many days do 12 painters take?", 2, "Share the painter-days between the painters.", "24 ÷ 12 = 2 days.", errs=[(288, "That is 24 × 12. More painters need fewer days.")])),
         (14, mcq("m9u11s2k04", "Quick check: speed and time for a fixed journey …", [("inverse", True, ""), ("direct", False, "")], "", "")),
     ],
     practice={

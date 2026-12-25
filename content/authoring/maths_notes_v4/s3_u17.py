@@ -66,8 +66,8 @@ NOTES[(17, "17.1")] = L(
     stops=[
         (0, mcq("m3u17s1k01", "Before you read on: the wings match because…", [("the fold is a line of symmetry", True, ""), ("the paper is red", False, "")], "", "")),
         (4, num("m3u17s1k02", "Sides on a hexagon?", 6, "", "")),
-        (9, num("m3u17s1k03", "Lines in the letter A?", 1, "", "")),
-        (14, num("m3u17s1k04", "Quick check: lines in a rectangle?", 2, "", "")),
+        (9, num("m3u17s1k03", "How many lines of symmetry does the letter A have?", 1, "Think of folding: in which ways do the two halves fit exactly?", "Only the fold straight down the middle fits: 1 line.", errs=[(3, "That is the number of strokes. How many folds fit exactly?"), (2, "Fold it across the middle: the halves do not fit.")])),
+        (14, num("m3u17s1k04", "Quick check: how many lines of symmetry does a rectangle have? (Not a square.)", 2, "Think of folding: in which ways do the two halves fit exactly?", "It folds from top to bottom and from side to side: 2 lines.", errs=[(4, "Fold a sheet of paper along its diagonal: the halves do not fit. Only a square has 4.")])),
     ],
     practice={
         "req": [
@@ -165,7 +165,7 @@ NOTES[(17, "17.2")] = L(
       "Symmetrical: matches on both sides."),
     stops=[
         (0, mcq("m3u17s2k01", "Before you read on: the 10th bead?", [("red", True, ""), ("blue", False, "")], "", "")),
-        (4, num("m3u17s2k02", "How long is the repeating unit?", 3, "", "")),
+        (4, num("m3u17s2k02", "The beads go red, blue, blue, red, blue, blue, red, blue, blue. How many beads are in the repeating unit?", 3, "Where does the pattern start again?", "Red, blue, blue. Then it starts again: 3 beads.", errs=[(2, "There are two colours. How many beads come before the pattern starts again?"), (9, "Those are all the beads. How many come before the pattern starts again?")], fig={'kind': 'cells', 'cells': [[0, 0, '#F4A6A6', 'R'], [1, 0, '#9EC1F2', 'B'], [2, 0, '#9EC1F2', 'B'], [3, 0, '#F4A6A6', 'R'], [4, 0, '#9EC1F2', 'B'], [5, 0, '#9EC1F2', 'B'], [6, 0, '#F4A6A6', 'R'], [7, 0, '#9EC1F2', 'B'], [8, 0, '#9EC1F2', 'B']], 'cols': 9, 'rows': 1})),
         (9, mcq("m3u17s2k03", "The 12th bead?", [("blue", True, ""), ("red", False, "")], "", "")),
         (14, mcq("m3u17s2k04", "Quick check: unit of ● ● ■ ● ● ■?", [("● ● ■", True, ""), ("● ■", False, "")], "", "")),
     ],

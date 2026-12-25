@@ -70,7 +70,7 @@ NOTES[(11, "11.1")] = L(
       "Substitute for outputs; solve for inputs.",
       "The same rule can be words, machine, table, graph or equation."),
     stops=[
-        (0, num("m8u11s1k01", "Before you read on: 3-hour hall hire ($)?", 135, "", "135.")),
+        (0, num("m8u11s1k01", "A hall costs a booking fee of $15 plus $40 for each hour. How many dollars does a 3-hour party cost?", 135, "Find the cost of the 3 hours. How often do you pay the fee?", "3 × 40 + 15 = 135: $135.", errs=[(165, "You pay the booking fee only once."), (120, "Add the booking fee, too.")])),
         (4, num("m8u11s1k02", "C = 40h + 15. Cost for 5 hours?", 215, "", "215.")),
         (9, ex("m8u11s1k03", "$10 fee plus $3 per km. y = … (x km)", "3x+10", "", "y = 3x + 10.")),
         (14, mcq("m8u11s1k04", "Quick check: x → x² is a function?", [("Yes – one output each", True, ""), ("No", False, "")], "", "")),

@@ -66,9 +66,9 @@ NOTES[(15, "15.1")] = L(
       "Km is about 1.6 times the miles.",
       "Speeds: mph ↔ km/h the same way."),
     stops=[
-        (0, num("m8u15s1k01", "Before you read on: 45 miles in km?", 72, "", "72.")),
-        (4, num("m8u15s1k02", "15 miles in km?", 24, "", "24.")),
-        (9, num("m8u15s1k03", "200 km in miles?", 125, "", "125.")),
+        (0, num("m8u15s1k01", "5 miles is about 8 km. A road sign says: Edinburgh, 45 miles. How many kilometres is that?", 72, "How many lots of 5 miles are in 45 miles?", "45 ÷ 5 = 9, and 9 × 8 = 72 km.", errs=[(28.125, "That is 45 ÷ 8 × 5. A mile is longer than a kilometre, so the number of kilometres is bigger.")])),
+        (4, num("m8u15s1k02", "5 miles is about 8 km. How many kilometres is 15 miles?", 24, "How many lots of 5 miles are in 15 miles?", "15 ÷ 5 = 3, and 3 × 8 = 24 km.", errs=[(9.375, "That is 15 ÷ 8 × 5. A mile is longer than a kilometre, so the number of kilometres is bigger.")])),
+        (9, num("m8u15s1k03", "8 km is about 5 miles. How many miles is 200 km?", 125, "How many lots of 8 km are in 200 km?", "200 ÷ 8 = 25, and 25 × 5 = 125 miles.", errs=[(320, "That is 200 ÷ 5 × 8. A mile is longer than a kilometre, so the number of miles is smaller.")])),
         (14, mcq("m8u15s1k04", "Quick check: longer?", [("1 mile", True, ""), ("1 km", False, "")], "", "")),
     ],
     practice={
@@ -224,7 +224,7 @@ NOTES[(15, "15.3")] = L(
       "A **prism** has the same **cross-section** all along its length. Volume = **area of cross-section × length**.",
       "A cuboid fits this: cross-section w × h, times l.",
       "For a **triangular prism**: V = ½ × b × h × l.",
-      fig=SOLID("triprism", a="3 m", b="2 m", c="1.5 m")),
+      fig=SOLID("triprism", a="2 m", b="1.5 m", c="3 m")),
     I("The tent",
       "Cross-section area = ½ × 2 × 1.5 = 1.5 m². Volume = 1.5 × 3 = **4.5 m³**.",
       "Units: cm³, m³. 1 litre = 1000 cm³."),
@@ -270,7 +270,7 @@ NOTES[(15, "15.3")] = L(
       "Rearrange to find a missing length.",
       "1 litre = 1000 cm³."),
     stops=[
-        (0, num("m8u15s3k01", "Before you read on: tent volume (m³)?", 4.5, "", "4.5.")),
+        (0, num("m8u15s3k01", "A tent is a triangular prism, 3 m long. Its end is a triangle 2 m wide and 1.5 m high. What is the volume of the tent, in m³?", 4.5, "First find the area of the triangle at the end.", "2 × 1.5 ÷ 2 = 1.5 m², and 1.5 × 3 = 4.5 m³.", errs=[(9, "That is a cuboid. The end is a triangle, so take half.")])),
         (4, num("m8u15s3k02", "Cross-section 5 m², length 4 m. V?", 20, "", "20.")),
         (9, num("m8u15s3k03", "Triangle 4 × 3 (b × h), length 10. V?", 60, "", "60.")),
         (14, num("m8u15s3k04", "Quick check: 5000 cm³ in litres?", 5, "", "5.")),

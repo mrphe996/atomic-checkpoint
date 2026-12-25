@@ -167,7 +167,7 @@ NOTES[(8, "8.2")] = L(
       "Estimate first.",
       "Simplify at the end."),
     stops=[
-        (0, fr("m9u08s2k01", "Before you read on: total flour (cups)?", 121, 24, "", "")),
+        (0, fr("m9u08s2k01", "A cake recipe needs 1 3/4 cups of flour. You make it 2 1/2 times and use another 2/3 of a cup to dust the table. How many cups of flour do you use altogether?", 121, 24, "Multiply first: 7/4 × 5/2. Then add.", "35/8 + 2/3 = 105/24 + 16/24 = 121/24.", errs=[(35 / 8, "Add the 2/3 of a cup for the table, too.")])),
         (4, fr("m9u08s2k02", "7/4 × 5/2?", 35, 8, "", "")),
         (9, fr("m9u08s2k03", "(2/3 + 1/6) ÷ 1/2?", 5, 3, "", "")),
         (14, fr("m9u08s2k04", "Quick check: 1 − 1/2 × 1/2?", 3, 4, "", "")),
@@ -269,7 +269,7 @@ NOTES[(8, "8.3")] = L(
       "Multiply tops and bottoms.",
       "Only cancel in multiplication."),
     stops=[
-        (0, fr("m9u08s3k01", "Before you read on: reseeded fraction of an acre?", 1, 4, "", "")),
+        (0, fr("m9u08s3k01", "A garden is 15/16 of an acre. 8/9 of it is lawn, and 3/10 of the lawn is reseeded. What fraction of an acre is reseeded?", 1, 4, "“Of” means multiply. Cancel before you multiply.", "15/16 × 8/9 × 3/10 = 1/4.", errs=[(5 / 6, "That is the whole lawn. Only 3/10 of it is reseeded.")])),
         (4, fr("m9u08s3k02", "18 × 5/12?", 15, 2, "", "")),
         (9, fr("m9u08s3k03", "2⅔ × 1⅛?", 3, 1, "", "")),
         (14, fr("m9u08s3k04", "Quick check: 6/7 × 7/12?", 1, 2, "", "")),
@@ -371,7 +371,7 @@ NOTES[(8, "8.4")] = L(
       "Improper fractions first.",
       "Check by multiplying."),
     stops=[
-        (0, num("m9u08s4k01", "Before you read on: number of bows?", 12, "", "")),
+        (0, num("m9u08s4k01", "A craft shop has 7 1/2 metres of ribbon. Each bow needs 5/8 of a metre. How many bows can be made?", 12, "Divide 7 1/2 by 5/8.", "15/2 × 8/5 = 12.", errs=[(4.6875, "That is 7 1/2 × 5/8. How many times does 5/8 fit into 7 1/2?")])),
         (4, mcq("m9u08s4k02", "To divide by 5/8, multiply by …", [("8/5", True, ""), ("5/8", False, "")], "", "")),
         (9, fr("m9u08s4k03", "4/5 ÷ 6?", 2, 15, "", "")),
         (14, num("m9u08s4k04", "Quick check: 9 ÷ 3/4?", 12, "", "")),

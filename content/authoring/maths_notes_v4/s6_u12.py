@@ -70,7 +70,7 @@ NOTES[(12, "12.1")] = L(
       "Simplest form: divide by the HCF.",
       "Never add the same number to both parts."),
     stops=[
-        (0, num("m6u12s1k01", "Before you read on: cups of apple juice?", 12, "", "")),
+        (0, num("m6u12s1k01", "Sara makes fruit punch with 3 cups of apple juice for every 2 cups of orange juice. She uses 8 cups of orange juice. How many cups of apple juice does she need?", 12, "What do you multiply 2 by to get 8?", "2 × 4 = 8, so 3 × 4 = 12.", errs=[(9, "You added 6 to both. Multiply both by the same number.")])),
         (4, num("m6u12s1k02", "2 : 3 = 6 : ?", 9, "", "")),
         (9, rt("m6u12s1k03", "Simplify 12 : 18.", "2:3", "", "")),
         (14, num("m6u12s1k04", "Quick check: boys : girls 4 : 5, 20 girls. Boys?", 16, "", "")),
@@ -171,9 +171,9 @@ NOTES[(12, "12.2")] = L(
       "Or scale with a friendly factor.",
       "Check the answer is sensible."),
     stops=[
-        (0, num("m6u12s2k01", "Before you read on: butter for 30 cookies (g)?", 375, "", "")),
-        (4, num("m6u12s2k02", "Butter for 6 cookies (g)?", 75, "", "")),
-        (9, num("m6u12s2k03", "Butter for 1 cookie (g)?", 12.5, "", "")),
+        (0, num("m6u12s2k01", "A recipe uses 150 g of butter for 12 cookies. How many grams of butter do you need for 30 cookies?", 375, "How much butter do 6 cookies need?", "6 cookies need 75 g, and 30 cookies are 5 lots of 6: 5 × 75 = 375 g.", errs=[(168, "You added 18 to both. Multiply both by the same number."), (300, "That is for 24 cookies.")])),
+        (4, num("m6u12s2k02", "A recipe uses 150 g of butter for 12 cookies. How many grams of butter do you need for 6 cookies?", 75, "What part of 12 is 6?", "Half the cookies need half the butter: 150 ÷ 2 = 75 g.", errs=[(144, "You took 6 away from both. Divide both by the same number.")])),
+        (9, num("m6u12s2k03", "6 cookies need 75 g of butter. How many grams of butter does 1 cookie need?", 12.5, "Share 75 g between 6 cookies.", "75 ÷ 6 = 12.5 g.", errs=[(12, "12 × 6 is 72. Share the other 3 g, too.")])),
         (14, num("m6u12s2k04", "Quick check: 3 eggs for 2 cakes. Eggs for 6 cakes?", 9, "", "")),
     ],
     practice={

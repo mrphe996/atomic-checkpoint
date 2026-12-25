@@ -167,7 +167,7 @@ NOTES[(10, "10.2")] = L(
       "Missing angle = 180° − known angles.",
       "Check your total."),
     stops=[
-        (0, num("m5u10s2k01", "Before you read on: the other angle?", 115, "", "")),
+        (0, num("m5u10s2k01", "A straight straw is bent. One part makes an angle of 65° with the table. How big is the angle on the other side, in degrees?", 115, "The two angles lie on a straight line.", "180 − 65 = 115°.", errs=[(25, "That makes 90° together. A straight line is 180°."), (295, "That makes a full turn. A straight line is only half a turn.")], fig={'kind': 'anglept', 'angles': [65, 115], 'start': 0, 'labels': ['65°', '?'], 'line': True})),
         (4, num("m5u10s2k02", "180 − 65?", 115, "", "")),
         (9, num("m5u10s2k03", "180 − 108?", 72, "", "")),
         (14, num("m5u10s2k04", "Quick check: 90° and ? on a straight line.", 90, "", "")),

@@ -369,7 +369,7 @@ NOTES[(3, "3.4")] = L(
       "Upper bound itself rounds up.",
       "Check the accuracy carefully (d.p., s.f., nearest n)."),
     stops=[
-        (0, num("m9u03s4k01", "Before you read on: smallest possible crowd?", 64500, "", "")),
+        (0, num("m9u03s4k01", "A news report says that 65 000 fans watched a match. The number is rounded to the nearest thousand. What is the smallest the real crowd could have been?", 64500, "Which number is halfway between 64 000 and 65 000?", "64 500 is the smallest number that rounds up to 65 000.", errs=[(64000, "64 000 stays 64 000 to the nearest thousand."), (64999, "Smaller numbers round up to 65 000, too.")])),
         (4, num("m9u03s4k02", "4.7 m to 1 d.p. Upper bound?", 4.75, "", "")),
         (9, mcq("m9u03s4k03", "Bounds of 320 g to the nearest 10 g?", [("315 ≤ m < 325", True, ""), ("310 ≤ m < 330", False, "")], "", "")),
         (14, num("m9u03s4k04", "Quick check: 90 to the nearest 10. Lower bound?", 85, "", "")),

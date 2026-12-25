@@ -166,9 +166,9 @@ NOTES[(16, "16.2")] = L(
       "Use the mode to compare groups."),
     stops=[
         (0, mcq("m4u16s2k01", "Before you read on: a quick way to show sizes?", [("a dot plot", True, ""), ("a timetable", False, "")], "", "")),
-        (4, num("m4u16s2k02", "Children with size 4?", 6, "", "")),
-        (9, num("m4u16s2k03", "Children altogether?", 15, "", "")),
-        (14, num("m4u16s2k04", "Quick check: the mode?", 4, "", "")),
+        (4, num("m4u16s2k02", "Each dot is one child. How many children wear size 4?", 6, "Find 4 on the line. Count the dots above it.", "There are 6 dots above 4.", errs=[(4, "4 is the shoe size. Count the dots above it.")], fig={'kind': 'dotplot', 'labels': ['2', '3', '4', '5', '6'], 'counts': [1, 3, 6, 4, 1], 'xlabel': 'Shoe size'})),
+        (9, num("m4u16s2k03", "Each dot is one child. How many children are there altogether?", 15, "Count the dots above each size. Then add.", "1 + 3 + 6 + 4 + 1 = 15.", errs=[(5, "That is the number of sizes. Count the dots."), (20, "That adds the sizes. Count the dots.")], fig={'kind': 'dotplot', 'labels': ['2', '3', '4', '5', '6'], 'counts': [1, 3, 6, 4, 1], 'xlabel': 'Shoe size'})),
+        (14, num("m4u16s2k04", "Quick check: what is the mode of the shoe sizes?", 4, "The mode is the value that comes most often.", "Size 4 has the most dots, so the mode is 4.", errs=[(6, "6 children wear that size. The mode is the size itself.")], fig={'kind': 'dotplot', 'labels': ['2', '3', '4', '5', '6'], 'counts': [1, 3, 6, 4, 1], 'xlabel': 'Shoe size'})),
     ],
     practice={
         "req": [

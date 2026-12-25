@@ -67,7 +67,7 @@ NOTES[(12, "12.1")] = L(
       "Totals check your work."),
     stops=[
         (0, mcq("m5u12s1k01", "Before you read on: a good way to show the choices?", [("a bar chart", True, ""), ("a long list of names", False, "")], "", "")),
-        (4, num("m5u12s1k02", "Pupils who chose rice or salad?", 20, "", "")),
+        (4, num("m5u12s1k02", "The bar chart shows what pupils chose for lunch. How many pupils chose rice or salad?", 20, "Read both bars. Then add.", "10 + 10 = 20.", errs=[(10, "That is only one of the two. Add the other one, too.")], fig={'kind': 'barchart', 'labels': ['pasta', 'rice', 'soup', 'salad'], 'values': [14, 10, 6, 10], 'ymax': 16, 'step': 2, 'ylabel': 'Pupils'})),
         (9, num("m5u12s1k03", "★ = 6. ★★★ and a half = ?", 21, "", "")),
         (14, num("m5u12s1k04", "Quick check: ■ = 5. ■■■ = ?", 15, "", "")),
     ],
@@ -168,8 +168,8 @@ NOTES[(12, "12.2")] = L(
       "Read scales carefully; describe the trend."),
     stops=[
         (0, mcq("m5u12s2k01", "Before you read on: weekly heights of one plant need a…", [("line graph", True, ""), ("pictogram", False, "")], "", "")),
-        (4, num("m5u12s2k02", "Seedlings in all groups?", 30, "", "")),
-        (9, num("m5u12s2k03", "Growth from week 3 to week 4 (cm)?", 18, "", "")),
+        (4, num("m5u12s2k02", "The table shows the heights of some seedlings. How many seedlings are there in all the groups?", 30, "Add up the frequencies.", "4 + 11 + 12 + 3 = 30.", errs=[(4, "That is only the first group. Add all four."), (12, "That is only the biggest group. Add all four.")], data={'head': ['Height (cm)', 'Frequency'], 'rows': [['0–9', '4'], ['10–19', '11'], ['20–29', '12'], ['30–39', '3']]})),
+        (9, num("m5u12s2k03", "A sunflower was 42 cm tall in week 3 and 60 cm tall in week 4. How many centimetres did it grow from week 3 to week 4?", 18, "Take the first height away from the second one.", "60 − 42 = 18 cm.", errs=[(22, "0 − 2 does not work. Change 1 ten into 10 ones first."), (102, "You added. How much taller is it in week 4?")])),
         (14, mcq("m5u12s2k04", "Quick check: groups 0–10 and 10–20 are…", [("overlapping – wrong", True, ""), ("fine", False, "")], "", "")),
     ],
     practice={

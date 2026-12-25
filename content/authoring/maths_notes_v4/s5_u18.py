@@ -65,7 +65,7 @@ NOTES[(18, "18.1")] = L(
       "Order matters.",
       "Use coordinates to find missing vertices."),
     stops=[
-        (0, pt("m5u18s1k01", "Before you read on: treasure position?", 5, 3, "", "")),
+        (0, pt("m5u18s1k01", "The treasure T is 5 squares across and 3 squares up from the corner. Write its position as coordinates.", 5, 3, "Across comes first, then up. Put the two numbers in brackets with a comma between them.", "5 across and 3 up: (5, 3).", mis=[[["(3, 5)"], "Across comes first, then up."]], fig={'kind': 'coord', 'x': [0, 8], 'y': [0, 6], 'points': [{'x': 5, 'y': 3, 'l': 'T'}]})),
         (4, mcq("m5u18s1k02", "First number in (x, y) is…", [("across", True, ""), ("up", False, "")], "", "")),
         (9, mcq("m5u18s1k03", "(0, 5) is on the…", [("y-axis", True, ""), ("x-axis", False, "")], "", "")),
         (14, pt("m5u18s1k04", "Quick check: square (2, 1), (5, 1), (5, 4). Fourth?", 2, 4, "", "")),

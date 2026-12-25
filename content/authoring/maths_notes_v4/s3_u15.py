@@ -65,7 +65,7 @@ NOTES[(15, "15.1")] = L(
       "Tallest bar = most."),
     stops=[
         (0, mcq("m3u15s1k01", "Before you read on: the winning pet?", [("dog", True, ""), ("cat", False, "")], "", "")),
-        (4, num("m3u15s1k02", "Rabbit votes?", 6, "", "")),
+        (4, num("m3u15s1k02", "Look at the pictogram. How many votes did rabbit get?", 6, "Read the key first: what does one paw print mean?", "3 paw prints are 3 × 2 = 6 votes.", errs=[(3, "That is the number of paw prints. Read the key again.")], data={'head': ['Pet', 'Votes (key: 🐾 = 2 votes)'], 'rows': [['dog', '🐾🐾🐾🐾🐾'], ['cat', '🐾🐾🐾🐾'], ['fish', '🐾🐾'], ['rabbit', '🐾🐾🐾']]})),
         (9, num("m3u15s1k03", "⭐ = 10. ⭐⭐ and half = ?", 25, "", "")),
         (14, num("m3u15s1k04", "Quick check: 🐾 = 2. 🐾🐾🐾 = ?", 6, "", "")),
     ],

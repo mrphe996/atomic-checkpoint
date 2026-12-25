@@ -163,7 +163,7 @@ NOTES[(2, "2.2")] = L(
       "60 minutes = 1 hour."),
     stops=[
         (0, num("m4u02s2k01", "Before you read on: minutes from 08:40 to 09:35?", 55, "", "")),
-        (4, tm("m4u02s2k02", "Bus C at the zoo?", "14:20", "", "")),
+        (4, tm("m4u02s2k02", "Look at the timetable. When does Bus C get to the zoo?", "14:20", "Find the column for Bus C. Then go down to the row for the zoo.", "Bus C is at the zoo at 14:20.", mis=[[["11:05"], "That is Bus B."], [["13:50"], "That is the park. Go down one more row."]], data={'head': ['Stop', 'Bus A', 'Bus B', 'Bus C'], 'rows': [['School', '08:40', '10:10', '13:25'], ['Park', '09:05', '10:35', '13:50'], ['Zoo', '09:35', '11:05', '14:20']]})),
         (9, hm("m4u02s2k03", "09:50 to 12:15?", 2, 25, "", "")),
         (14, num("m4u02s2k04", "Quick check: days from 5 May to 19 May?", 14, "", "")),
     ],

@@ -65,7 +65,7 @@ NOTES[(6, "6.1")] = L(
       "Unit fractions have 1 on top."),
     stops=[
         (0, mcq("m3u06s1k01", "Before you read on: are big and small pieces halves?", [("no", True, ""), ("yes", False, "")], "", "")),
-        (4, fr("m3u06s1k02", "Fraction of the bar shaded?", 3, 4, "", "")),
+        (4, fr("m3u06s1k02", "A bar has 4 equal parts. 3 parts are shaded. What fraction of the bar is shaded?", 3, 4, "The bottom number says how many equal parts there are.", "3 of the 4 equal parts are shaded: 3/4.", errs=[(0.25, "That is the part that is not shaded.")])),
         (9, fr("m3u06s1k03", "10 equal parts, 7 shaded?", 7, 10, "", "")),
         (14, fr("m3u06s1k04", "Quick check: 4 parts, 1 shaded. Not shaded?", 3, 4, "", "")),
     ],

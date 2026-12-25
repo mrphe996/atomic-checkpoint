@@ -68,7 +68,7 @@ NOTES[(15, "15.1")] = L(
     stops=[
         (0, mcq("m9u15s1k01", "Before you read on: a clearer way?", [("two frequency polygons on one graph", True, ""), ("two pie charts far apart", False, "")], "", "")),
         (4, mcq("m9u15s1k02", "Points are plotted at …", [("midpoints", True, ""), ("lower boundaries", False, "")], "", "")),
-        (9, num("m9u15s1k03", "Pupils in 9B?", 28, "", "")),
+        (9, num("m9u15s1k03", "The graph shows how long pupils travel to school. The dashed line is class 9B. How many pupils are in 9B?", 28, "Each point gives the frequency of one group.", "9 + 11 + 6 + 2 = 28.", errs=[(11, "That is only the highest point. Add all four.")], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 40, 'step': 5, 'label': 'Time (minutes)'}, 'y': {'min': 0, 'max': 14, 'step': 1, 'label': 'Frequency'}, 'series': [{'pts': [[5, 4], [15, 12], [25, 9], [35, 3]], 'names': ['9A']}, {'pts': [[5, 9], [15, 11], [25, 6], [35, 2]], 'names': ['9B'], 'dash': True}]})),
         (14, mcq("m9u15s1k04", "Quick check: which class has shorter journeys overall?", [("9B", True, ""), ("9A", False, "")], "", "")),
     ],
     practice={
@@ -170,7 +170,7 @@ NOTES[(15, "15.2")] = L(
     stops=[
         (0, mcq("m9u15s2k01", "Before you read on: best graph?", [("a scatter graph", True, ""), ("a pie chart", False, "")], "", "")),
         (4, mcq("m9u15s2k02", "Temperature and sales show …", [("positive correlation", True, ""), ("negative correlation", False, "")], "", "")),
-        (9, num("m9u15s2k03", "Estimate at 26 °C?", 64, "", "", tol=5)),
+        (9, num("m9u15s2k03", "The graph shows the ice creams a kiosk sold on 10 days, and the line of best fit. About how many ice creams do you expect at 26 °C?", 64, "Go up from 26 to the line, then across to the other scale.", "At 26 °C the line is at about 64.", tol=5, fig={'kind': 'linegraph', 'x': {'min': 10, 'max': 36, 'step': 2, 'label': 'Temperature (°C)'}, 'y': {'min': 0, 'max': 120, 'step': 10, 'label': 'Ice creams sold'}, 'series': [{'pts': [[14, 10], [16, 18], [18, 22], [20, 30], [22, 41], [24, 50], [27, 68], [29, 80], [31, 86], [34, 104]], 'line': False}, {'pts': [[16, 12], [34, 106]], 'c': '#E2483D', 'dots': False}]})),
         (14, mcq("m9u15s2k04", "Quick check: correlation proves cause?", [("No", True, ""), ("Yes", False, "")], "", "")),
     ],
     practice={
@@ -271,8 +271,8 @@ NOTES[(15, "15.3")] = L(
       "Compare medians and ranges."),
     stops=[
         (0, mcq("m9u15s3k01", "Before you read on: one diagram for two sets?", [("back-to-back stem-and-leaf", True, ""), ("pie chart", False, "")], "", "")),
-        (4, num("m9u15s3k02", "Hawks' lowest score?", 34, "", "")),
-        (9, num("m9u15s3k03", "Owls' median?", 43, "", "")),
+        (4, num("m9u15s3k02", "The diagram shows the scores of two basketball teams. What was the Hawks' lowest score?", 34, "The Hawks are on the right. Read the stem first, then the leaf.", "Stem 3, leaf 4: 34.", errs=[(4, "That is only the leaf. Read the stem, too."), (32, "That is the Owls' lowest score.")], fig={'kind': 'stemleaf', 'stems': [3, 4, 5, 6], 'left': [[2, 6, 9], [0, 1, 2, 4, 7], [3, 5, 8], [0]], 'right': [[4, 8], [1, 3, 5, 6, 9], [0, 2, 7], [1, 4]], 'titles': ['Owls', 'Hawks'], 'key': 'Key: 4 | 1 = 41 for the Hawks · 2 | 3 = 32 for the Owls'})),
+        (9, num("m9u15s3k03", "The diagram shows the scores of two basketball teams. What is the Owls' median?", 43, "The Owls have 12 scores, so the median is halfway between the 6th and the 7th.", "The 6th is 42 and the 7th is 44: the median is 43.", errs=[(47.5, "That is the Hawks' median."), (46, "That is halfway between the lowest and the highest score.")], fig={'kind': 'stemleaf', 'stems': [3, 4, 5, 6], 'left': [[2, 6, 9], [0, 1, 2, 4, 7], [3, 5, 8], [0]], 'right': [[4, 8], [1, 3, 5, 6, 9], [0, 2, 7], [1, 4]], 'titles': ['Owls', 'Hawks'], 'key': 'Key: 4 | 1 = 41 for the Hawks · 2 | 3 = 32 for the Owls'})),
         (14, mcq("m9u15s3k04", "Quick check: higher median?", [("Hawks", True, ""), ("Owls", False, "")], "", "")),
     ],
     practice={
@@ -373,9 +373,9 @@ NOTES[(15, "15.4")] = L(
       "Median class: from running totals."),
     stops=[
         (0, mcq("m9u15s4k01", "Before you read on: can she find an average?", [("Yes – an estimate", True, ""), ("No", False, "")], "", "")),
-        (4, num("m9u15s4k02", "Estimated mean (h)?", 20.25, "", "")),
+        (4, num("m9u15s4k02", "The table shows the battery life t of 40 phones, in hours, with the midpoints. What is the estimated mean?", 20.25, "Divide the total of f × x by the number of phones.", "810 ÷ 40 = 20.25 hours.", errs=[(202.5, "Divide by the 40 phones, not by the 4 classes."), (20, "That is the mean of the midpoints. Some classes have more phones than others.")], data={'head': ['Battery life t (h)', 'f', 'Midpoint x', 'f × x'], 'rows': [['10 ≤ t < 15', '6', '12.5', '75'], ['15 ≤ t < 20', '14', '17.5', '245'], ['20 ≤ t < 25', '12', '22.5', '270'], ['25 ≤ t < 30', '8', '27.5', '220'], ['Total', '40', '', '810']]})),
         (9, mcq("m9u15s4k03", "Modal class?", [("15 ≤ t < 20", True, ""), ("20 ≤ t < 25", False, "")], "", "")),
-        (14, num("m9u15s4k04", "Quick check: estimated range?", 20, "", "")),
+        (14, num("m9u15s4k04", "Quick check: the table shows the battery life t of 40 phones, in hours. Estimate the range: the largest possible value minus the smallest possible value.", 20, "Where does the first class begin? Where does the last class end?", "30 − 10 = 20 hours.", errs=[(15, "That is from midpoint to midpoint. Use the ends of the classes."), (8, "Those are frequencies. Use the hours.")], data={'head': ['Battery life t (h)', 'Phones'], 'rows': [['10 ≤ t < 15', '6'], ['15 ≤ t < 20', '14'], ['20 ≤ t < 25', '12'], ['25 ≤ t < 30', '8']]})),
     ],
     practice={
         "req": [

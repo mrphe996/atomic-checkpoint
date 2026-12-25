@@ -162,8 +162,8 @@ NOTES[(13, "13.2")] = L(
       "Keep the denominator.",
       "1 = n/n."),
     stops=[
-        (0, fr("m4u13s2k01", "Before you read on: painted altogether?", 5, 7, "", "")),
-        (4, fr("m4u13s2k02", "Left to paint?", 2, 7, "", "")),
+        (0, fr("m4u13s2k01", "Tom paints 2/7 of a fence on Saturday and 3/7 on Sunday. What fraction of the fence has he painted altogether?", 5, 7, "The parts are all sevenths. Add the top numbers only.", "2/7 + 3/7 = 5/7.", errs=[(5 / 14, "Do not add the bottom numbers. The parts are still sevenths.")])),
+        (4, fr("m4u13s2k02", "Tom has painted 5/7 of a fence. What fraction of the fence is left to paint?", 2, 7, "The whole fence is 7/7.", "7/7 − 5/7 = 2/7.", errs=[(5 / 7, "That is the part he has painted.")])),
         (9, fr("m4u13s2k03", "7/8 − 2/8?", 5, 8, "", "")),
         (14, fr("m4u13s2k04", "Quick check: 1 − 1/3?", 2, 3, "", "")),
     ],

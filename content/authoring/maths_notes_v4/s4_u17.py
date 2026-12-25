@@ -163,7 +163,7 @@ NOTES[(17, "17.2")] = L(
       "Remainder < divisor.",
       "Round up or down depending on the story."),
     stops=[
-        (0, num("m4u17s2k01", "Before you read on: trays?", 26, "", "")),
+        (0, num("m4u17s2k01", "A farm packs 156 apples in trays of 6. How many trays do they fill?", 26, "20 trays hold 120 apples. How many apples are left then?", "120 ÷ 6 = 20 and 36 ÷ 6 = 6: 26 trays.", errs=[(20, "That is only for 120 apples. Pack the other 36, too.")])),
         (4, num("m4u17s2k02", "182 ÷ 7?", 26, "", "")),
         (9, rem("m4u17s2k03", "130 ÷ 4?", 32, 2, "", "")),
         (14, num("m4u17s2k04", "Quick check: 150 children, 8 per tent. Tents?", 19, "", "")),

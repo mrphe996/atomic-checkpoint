@@ -67,8 +67,8 @@ NOTES[(14, "14.1")] = L(
       "Same area can have different perimeters."),
     stops=[
         (0, mcq("m4u14s1k01", "Before you read on: to compare sticker sizes, count…", [("the squares they cover", True, ""), ("their corners", False, "")], "", "")),
-        (4, num("m4u14s1k02", "Area of the T-shape (cm²)?", 5, "", "")),
-        (9, num("m4u14s1k03", "Perimeter of the T-shape (cm)?", 12, "", "")),
+        (4, num("m4u14s1k02", "Each small square is 1 cm². What is the area of the T-shape, in cm²?", 5, "Area is the space inside. Count the coloured squares.", "5 squares of 1 cm² are 5 cm².", errs=[(12, "That is the way round the edge, the perimeter. Count the squares inside."), (9, "That is the whole grid. Count only the T-shape.")], fig={'kind': 'cells', 'cells': [[0, 0], [1, 0], [2, 0], [1, 1], [1, 2]], 'cols': 3, 'rows': 3, 'grid': True})),
+        (9, num("m4u14s1k03", "Each side of a small square is 1 cm. What is the perimeter of the T-shape, in centimetres?", 12, "Go all the way round the outside and count every edge.", "12 edges of 1 cm are 12 cm.", errs=[(5, "That is the area. Go round the outside edge."), (20, "Do not count the edges inside the shape.")], fig={'kind': 'cells', 'cells': [[0, 0], [1, 0], [2, 0], [1, 1], [1, 2]], 'cols': 3, 'rows': 3, 'grid': True})),
         (14, num("m4u14s1k04", "Quick check: 6 whole + 4 half squares ≈ ? cm²", 8, "", "")),
     ],
     practice={
@@ -165,8 +165,8 @@ NOTES[(14, "14.2")] = L(
       "Perimeter = l + w + l + w (m, cm).",
       "Square: area side × side; perimeter 4 × side."),
     stops=[
-        (0, num("m4u14s2k01", "Before you read on: floor covered (m²)?", 12, "", "")),
-        (4, num("m4u14s2k02", "Ribbon round the edge (m)?", 14, "", "")),
+        (0, num("m4u14s2k01", "A rug is 4 metres long and 3 metres wide. How many square metres of floor does it cover?", 12, "Think of rows of squares: 1 metre by 1 metre each.", "4 × 3 = 12 m².", errs=[(14, "That is the way round the rug. How much floor is under it?"), (7, "That is 4 + 3. Think of rows of squares.")])),
+        (4, num("m4u14s2k02", "A rug is 4 metres long and 3 metres wide. A ribbon goes all the way round its edge. How many metres long is the ribbon?", 14, "Add all four sides.", "4 + 3 + 4 + 3 = 14 m.", errs=[(12, "That is 4 × 3, the area. The ribbon goes round the edge."), (7, "That is only two sides.")])),
         (9, num("m4u14s2k03", "Area of 6 cm by 4 cm?", 24, "", "")),
         (14, num("m4u14s2k04", "Quick check: area 18, length 6. Width?", 3, "", "")),
     ],

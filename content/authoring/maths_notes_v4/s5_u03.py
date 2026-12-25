@@ -65,7 +65,7 @@ NOTES[(3, "3.1")] = L(
       "Term-to-term rule: e.g. 'add 0.75'.",
       "Use the rule forwards or backwards."),
     stops=[
-        (0, num("m5u03s1k01", "Before you read on: money after 4 weeks ($)?", 6.5, "", "")),
+        (0, num("m5u03s1k01", "Leo has $3.50 in his money box. He adds $0.75 every week. How many dollars will he have after 4 weeks?", 6.5, "Count on four times from 3.50.", "4 × 0.75 = 3, and 3.50 + 3 = 6.50: $6.50.", errs=[(3, "That is only what he adds. He has $3.50 at the start."), (4.25, "That is after 1 week.")])),
         (4, num("m5u03s1k02", "10, 8.5, 7, … next?", 5.5, "", "")),
         (9, mcq("m5u03s1k03", "5, 2, −1, −4 rule?", [("subtract 3", True, ""), ("add 3", False, "")], "", "")),
         (14, num("m5u03s1k04", "Quick check: 12, ?, 20, 24?", 16, "", "")),
@@ -166,7 +166,7 @@ NOTES[(3, "3.2")] = L(
       "Square = n × n.",
       "Triangular: add 1, 2, 3, …"),
     stops=[
-        (0, num("m5u03s2k01", "Before you read on: pins for 5 rows?", 15, "", "")),
+        (0, num("m5u03s2k01", "Bowling pins stand in a triangle: 1 pin in the first row, then 2, then 3, then 4. How many pins do 5 rows have altogether?", 15, "4 rows have 10 pins. How many pins are in the fifth row?", "1 + 2 + 3 + 4 + 5 = 15.", errs=[(5, "That is only the fifth row. Add all the rows.")])),
         (4, num("m5u03s2k02", "8th square number?", 64, "", "")),
         (9, num("m5u03s2k03", "6th triangular number?", 21, "", "")),
         (14, num("m5u03s2k04", "Quick check: 10th square number?", 100, "", "")),

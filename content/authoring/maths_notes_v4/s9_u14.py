@@ -25,7 +25,7 @@ NOTES[(14, "14.1")] = L(
     I("Any prism",
       "A **prism** has the same cross-section all along its length: triangle, trapezium, hexagon … **V = A × l**.",
       "Trapezium trough: parallel sides 0.5 m and 0.3 m, height 0.4 m, length 2 m → A = ½(0.5 + 0.3) × 0.4 = 0.16 m²; V = **0.32 m³ = 320 L**.",
-      fig=SOLID("triprism", a="l", b="b", c="h")),
+      fig=SOLID("triprism", a="b", b="h", c="l")),
     I("Cylinders",
       "A **cylinder** is like a prism with a circular cross-section: **V = πr²h**.",
       "Tank: r = 0.6 m, h = 1.5 m → V = π × 0.36 × 1.5 ≈ **1.696 m³ ≈ 1696 litres** (1 m³ = 1000 L).",
@@ -73,8 +73,8 @@ NOTES[(14, "14.1")] = L(
       "Halve diameters."),
     stops=[
         (0, mcq("m9u14s1k01", "Before you read on: a cylinder is …", [("like a prism with a circular cross-section", True, ""), ("a pyramid", False, "")], "", "")),
-        (4, num("m9u14s1k02", "Trough volume in litres?", 320, "", "")),
-        (9, d1("m9u14s1k03", "Tank volume (m³)?", PI * 0.36 * 1.5, "", "")),
+        (4, num("m9u14s1k02", "A trough is a prism, 2 metres long. Its cross-section has an area of 0.16 m². What is its volume in litres? (1 m³ = 1000 litres)", 320, "First find the volume in m³.", "0.16 × 2 = 0.32 m³, which is 320 litres.", errs=[(0.32, "That is in m³. How many litres is it?"), (160, "Multiply by the length of the trough, too.")])),
+        (9, d1("m9u14s1k03", "A water tank is a cylinder, 1.2 metres across and 1.5 metres tall. What is its volume, in m³?", PI * 0.36 * 1.5, "1.2 metres is the diameter. What is the radius?", "π × 0.6² × 1.5 = 1.696, which is about 1.7 m³.", errs=[(6.8, "1.2 metres is the diameter, not the radius.")])),
         (14, d1("m9u14s1k04", "Quick check: cylinder r = 1, h = 1?", PI, "", "")),
     ],
     practice={
@@ -176,8 +176,8 @@ NOTES[(14, "14.2")] = L(
       "Check for open faces."),
     stops=[
         (0, mcq("m9u14s2k01", "Before you read on: the unrolled label is …", [("a rectangle", True, ""), ("a circle", False, "")], "", "")),
-        (4, d1("m9u14s2k02", "Label area (cm²)?", 48 * PI, "", "")),
-        (9, d1("m9u14s2k03", "Total surface of the tin (cm²)?", 66 * PI, "", "")),
+        (4, d1("m9u14s2k02", "A tin is 8 cm tall and has a radius of 3 cm. A paper label goes all round its side. What is the area of the label, in cm²?", 48 * PI, "Unrolled, the label is a rectangle. How long are its sides?", "2 × π × 3 × 8 = 150.8 cm².", errs=[(75.4, "The label goes all the way round: 2 × π × r, not π × r."), (226.2, "That is the volume of the tin.")])),
+        (9, d1("m9u14s2k03", "A tin is 8 cm tall and has a radius of 3 cm. What is the total surface area of the closed tin, in cm²?", 66 * PI, "Add the top and the bottom to the curved side.", "2 × π × 3 × 8 + 2 × π × 3² = 207.3 cm².", errs=[(150.8, "That is only the curved side."), (179.1, "There are two circles: the top and the bottom.")])),
         (14, mcq("m9u14s2k04", "Quick check: r = 5, h = 6 in terms of π?", [("110π", True, ""), ("80π", False, "")], "", "")),
     ],
     practice={
@@ -277,9 +277,9 @@ NOTES[(14, "14.3")] = L(
       "Prism: lines of the end shape + 1.",
       "Cylinders and cones: infinitely many."),
     stops=[
-        (0, num("m9u14s3k01", "Before you read on: ways to cut the cake?", 3, "", "")),
-        (4, num("m9u14s3k02", "Planes of a square-based cuboid (not cube)?", 5, "", "")),
-        (9, num("m9u14s3k03", "Planes of a regular hexagonal prism?", 7, "", "")),
+        (0, num("m9u14s3k01", "A rectangular cake is a cuboid. Its length, width and height are all different. In how many ways can one straight cut make two halves that are exact mirror images?", 3, "Every cut goes through the middle.", "Across the length, across the width or across the height: 3 ways.", errs=[(2, "You can cut it flat, too, halfway up."), (9, "That is for a cube. Here the three edges are different.")])),
+        (4, num("m9u14s3k02", "How many planes of symmetry does a square-based cuboid have? (It is not a cube.)", 5, "How many lines of symmetry does the square end have? Then look halfway along the cuboid.", "4 along its length and 1 halfway along: 5.", errs=[(4, "Cut it halfway along, too."), (3, "That is for three different edges. Here the ends are squares.")])),
+        (9, num("m9u14s3k03", "How many planes of symmetry does a regular hexagonal prism have?", 7, "How many lines of symmetry does the hexagon have? Then look halfway along the prism.", "6 along its length and 1 halfway along: 7.", errs=[(6, "Cut it halfway along, too.")])),
         (14, mcq("m9u14s3k04", "Quick check: a sphere has …", [("infinitely many planes", True, ""), ("1 plane", False, "")], "", "")),
     ],
     practice={

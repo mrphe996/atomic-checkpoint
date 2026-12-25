@@ -63,7 +63,7 @@ NOTES[(4, "4.1")] = L(
       "More digits does not mean bigger.",
       "With negatives, the number further from zero is smaller."),
     stops=[
-        (0, num("m7u04s1k01", "Before you read on: which time won (the smallest)? Type it.", 58.04, "Compare the tenths.", "58.04 s.", errs=[(58.39, "58.04 has 0 tenths – smaller still.")])),
+        (0, num("m7u04s1k01", "Four swimmers finish a race in 58.4 s, 58.39 s, 58.04 s and 58.415 s. The smallest time wins. Which time won?", 58.04, "Compare the tenths.", "58.04 has 0 tenths, the others have 3 or 4.", errs=[(58.39, "3 tenths is less than 4 tenths. Is there a time with fewer tenths still?"), (58.415, "More digits do not make a number smaller. Compare the tenths.")])),
         (4, mcq("m7u04s1k02", "Which is the largest?", [("0.6", True, "6 tenths."), ("0.59", False, "5 tenths."), ("0.599", False, "5 tenths.")], "Compare tenths.", "0.6.")),
         (9, mcq("m7u04s1k03", "Which is smaller: −0.3 or −0.25?", [("−0.3", True, "It is further below zero."), ("−0.25", False, "")], "Think of a number line.", "−0.3.")),
         (14, num("m7u04s1k04", "Quick check: how many of 1.5, 1.05, 1.505, 1.055 are greater than 1.1?", 2, "", "1.5 and 1.505.")),

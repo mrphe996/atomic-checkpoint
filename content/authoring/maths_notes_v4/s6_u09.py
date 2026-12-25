@@ -66,9 +66,9 @@ NOTES[(9, "9.1")] = L(
       "Mutually exclusive chances add to 1.",
       "Expected number = chance × trials."),
     stops=[
-        (0, fr("m6u09s1k01", "Before you read on: chance of gold?", 1, 8, "", "")),
-        (4, num("m6u09s1k02", "Chance of red as a percentage?", 50, "", "")),
-        (9, num("m6u09s1k03", "Expected golds in 40 spins?", 5, "", "")),
+        (0, fr("m6u09s1k01", "A spinner has 8 equal parts: 1 gold, 4 red and 3 blue. What is the chance of gold?", 1, 8, "How many of the 8 parts are gold?", "1 of 8 equal parts is gold: 1/8.", errs=[(1 / 7, "Count all the parts, the gold one, too."), (1 / 3, "There are 3 colours, but they do not have the same number of parts.")])),
+        (4, num("m6u09s1k02", "A spinner has 8 equal parts: 1 gold, 4 red and 3 blue. What is the chance of red, as a percentage?", 50, "Write it as a fraction first. Can you make the fraction simpler?", "4/8 = 1/2 = 50%.", errs=[(4, "That is the number of red parts. What part of the whole spinner is it?"), (0.5, "That is the decimal. How many out of 100 is it?")])),
+        (9, num("m6u09s1k03", "1/8 of a spinner is gold. You spin it 40 times. How many golds do you expect?", 5, "Find 1/8 of 40.", "40 ÷ 8 = 5.", errs=[(8, "8 is the number of parts. Find 1/8 of 40."), (320, "That is 40 × 8. Only some of the 40 spins are gold.")])),
         (14, fr("m6u09s1k04", "Quick check: chance of a 6 on a dice?", 1, 6, "", "")),
     ],
     practice={

@@ -62,7 +62,7 @@ NOTES[(3, "3.1")] = L(
       "Inverse: + undoes −, − undoes +.",
       "Always check by substituting."),
     stops=[
-        (0, num("m4u03s1k01", "Before you read on: marbles in the box?", 27, "", "")),
+        (0, num("m4u03s1k01", "Leo has 45 marbles altogether. 18 of them are outside the box. How many marbles are in the box?", 27, "What do you add to 18 to make 45?", "45 − 18 = 27.", errs=[(63, "That is 45 + 18. The 45 are all his marbles."), (33, "5 − 8 does not work. Change 1 ten into 10 ones first.")])),
         (4, num("m4u03s1k02", "☐ + 15 = 40", 25, "", "")),
         (9, num("m4u03s1k03", "☐ − 16 = 25", 41, "", "")),
         (14, num("m4u03s1k04", "Quick check: 90 − ☐ = 55", 35, "", "")),

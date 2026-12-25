@@ -163,8 +163,8 @@ NOTES[(4, "4.2")] = L(
       "Cube/cuboid: 6, 12, 8.",
       "Count the hidden ones too."),
     stops=[
-        (0, num("m3u04s2k01", "Before you read on: straws for a cube?", 12, "", "")),
-        (4, num("m3u04s2k02", "Clay balls (vertices) for a cube?", 8, "", "")),
+        (0, num("m3u04s2k01", "Sam builds a cube with straws and clay balls. The straws make the edges. How many straws does Sam need?", 12, "Count the straws at the top, at the bottom and between them.", "4 at the top, 4 at the bottom and 4 between them: 12.", errs=[(8, "That is the number of corners."), (6, "That is the number of faces.")])),
+        (4, num("m3u04s2k02", "Sam builds a cube with straws and clay balls. There is a clay ball at every corner. How many clay balls does Sam need?", 8, "Count the corners at the top. Then count the corners at the bottom.", "4 at the top and 4 at the bottom: 8.", errs=[(12, "That is the number of edges."), (4, "Those are only the corners at the top.")])),
         (9, num("m3u04s2k03", "Vertices on a triangular prism?", 6, "", "")),
         (14, num("m3u04s2k04", "Quick check: faces on a cube?", 6, "", "")),
     ],

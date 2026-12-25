@@ -65,7 +65,7 @@ NOTES[(6, "6.1")] = L(
       "Improper fractions are more than 1 whole.",
       "Change mixed and improper fractions as needed."),
     stops=[
-        (0, fr("m6u06s1k01", "Before you read on: pizza each?", 3, 4, "", "")),
+        (0, fr("m6u06s1k01", "3 pizzas are shared equally between 4 friends. What fraction of a pizza does each friend get?", 3, 4, "Cut every pizza into 4 equal parts. How many parts does each friend get?", "3 ÷ 4 = 3/4.", errs=[(4 / 3, "That is 4 ÷ 3. There are fewer pizzas than friends, so each gets less than one."), (0.25, "That is from one pizza. There are 3 pizzas.")])),
         (4, mcq("m6u06s1k02", "11 ÷ 3 = ?", [("3⅔", True, ""), ("3⅓", False, "")], "", "")),
         (9, num("m6u06s1k03", "⅗ of 40?", 24, "", "")),
         (14, num("m6u06s1k04", "Quick check: 5/4 of 20?", 25, "", "")),
@@ -167,7 +167,7 @@ NOTES[(6, "6.2")] = L(
       "Build percentages from 10%, 5%, 1%.",
       "50% = ½, 25% = ¼, 75% = ¾."),
     stops=[
-        (0, num("m6u06s2k01", "Before you read on: price after 30% off ($)?", 42, "", "")),
+        (0, num("m6u06s2k01", "A pair of trainers costs $60. The shop takes 30% off the price. How many dollars do you pay?", 42, "How much is 10% of 60? And 30%?", "30% of 60 is 18, and 60 − 18 = 42: $42.", errs=[(18, "That is what you save. How much do you pay?"), (30, "30% is not $30. Find 30% of 60 first.")])),
         (4, num("m6u06s2k02", "5% of 60?", 3, "", "")),
         (9, num("m6u06s2k03", "35% of 80?", 28, "", "")),
         (14, num("m6u06s2k04", "Quick check: 25% of 60?", 15, "", "")),

@@ -164,10 +164,10 @@ NOTES[(10, "10.2")] = L(
       "Remainders: round up, round down, or as a fraction.",
       "Check by multiplying back."),
     stops=[
-        (0, num("m6u10s2k01", "Before you read on: coaches needed?", 25, "", "")),
+        (0, num("m6u10s2k01", "1176 people are going on a school trip. Each coach holds 48 people. How many coaches do they need?", 25, "20 coaches hold 960 people. How many people are left then?", "1176 ÷ 48 = 24.5, so 24 coaches are not enough: 25.", errs=[(24, "24 coaches hold 1152 people. What about the others?"), (24.5, "Nobody can order half a coach.")])),
         (4, num("m6u10s2k02", "945 ÷ 7?", 135, "", "")),
         (9, num("m6u10s2k03", "936 ÷ 24?", 39, "", "")),
-        (14, num("m6u10s2k04", "Quick check: $15 tickets with $200?", 13, "", "")),
+        (14, num("m6u10s2k04", "Quick check: tickets cost $15 each. How many tickets can you buy with $200?", 13, "10 tickets cost $150. How many more can you buy with the rest?", "14 × 15 = 210 is too much, and 13 × 15 = 195: 13 tickets.", errs=[(14, "14 tickets cost $210. You have only $200."), (13.3, "You cannot buy a part of a ticket.")])),
     ],
     practice={
         "req": [

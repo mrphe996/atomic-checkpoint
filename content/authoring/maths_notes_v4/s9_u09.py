@@ -72,7 +72,7 @@ NOTES[(9, "9.1")] = L(
       "Constant second differences → quadratic.",
       "Rules act on the previous term."),
     stops=[
-        (0, seq("m9u09s1k01", "Before you read on: next two totals?", [21, 28], "", "")),
+        (0, seq("m9u09s1k01", "Bowling pins stand in a triangle: 1 pin in the first row, then 2, then 3, and so on. The running totals are 1, 3, 6, 10, 15. What are the next two totals?", [21, 28], "Look at the steps: + 2, + 3, + 4, + 5.", "15 + 6 = 21 and 21 + 7 = 28.", mis=[[["20, 25"], "The step grows by 1 each time."]])),
         (4, mcq("m9u09s1k02", "1½, 4, 6½, 9 is …", [("linear", True, ""), ("non-linear", False, "")], "", "")),
         (9, num("m9u09s1k03", "Next term of 50, 41, 33, 26, 20?", 15, "", "")),
         (14, mcq("m9u09s1k04", "Quick check: 3, 6, 12, 24 is …", [("non-linear (× 2)", True, ""), ("linear", False, "")], "", "")),
@@ -174,7 +174,7 @@ NOTES[(9, "9.2")] = L(
       "Quadratic: compare with n².",
       "Solve nth term = value to test membership."),
     stops=[
-        (0, num("m9u09s2k01", "Before you read on: seats in row 40?", 174, "", "")),
+        (0, num("m9u09s2k01", "In a cinema, row 1 has 18 seats, row 2 has 22 and row 3 has 26. The pattern goes on in the same way. How many seats are in row 40?", 174, "How many steps are there from row 1 to row 40?", "18 + 39 × 4 = 174.", errs=[(178, "That is 18 + 40 × 4. From row 1 to row 40 there are 39 steps.")])),
         (4, ex("m9u09s2k02", "nth term of 18, 22, 26?", "4n + 14", "", "", v="n")),
         (9, seq("m9u09s2k03", "First four terms of n² + 3?", [4, 7, 12, 19], "", "")),
         (14, num("m9u09s2k04", "Quick check: which term of 2n + 1 is 41?", 20, "", "")),
@@ -277,7 +277,7 @@ NOTES[(9, "9.3")] = L(
       "Inverse operations in reverse order.",
       "Squares: two inputs can give the same output."),
     stops=[
-        (0, num("m9u09s3k01", "Before you read on: input for output 85 (positive)?", 9, "", "")),
+        (0, num("m9u09s3k01", "An app squares the side x of a tile, then adds 4. The output is 85. What was the input x? Give the positive answer.", 9, "Work backwards: which step do you undo first?", "85 − 4 = 81, and √81 = 9.", errs=[(40.5, "That is 81 ÷ 2. Undo “squared” with a square root.")])),
         (4, num("m9u09s3k02", "y = x² + 4 at x = −3?", 13, "", "")),
         (9, mcq("m9u09s3k03", "'× 2 then square' is …", [("y = 4x²", True, ""), ("y = 2x²", False, "")], "", "")),
         (14, num("m9u09s3k04", "Quick check: y = x³ at x = −2?", -8, "", "")),

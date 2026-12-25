@@ -164,7 +164,7 @@ NOTES[(12, "12.2")] = L(
       "Count and match the faces.",
       "Imagine folding to check."),
     stops=[
-        (0, num("m4u12s2k01", "Before you read on: squares in the flat box?", 6, "", "")),
+        (0, num("m4u12s2k01", "A gift box comes flat in the post. You fold it up along the lines, and it makes a cube. How many squares does the flat shape have?", 6, "Count the squares, or think of the faces of a cube.", "A cube has 6 faces, so the flat shape has 6 squares.", errs=[(4, "That is only the long row. Count the squares above and below it, too.")], fig={'kind': 'cells', 'cells': [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], 'cols': 4, 'rows': 3})),
         (4, mcq("m4u12s2k02", "Cross of 6 squares folds into…", [("a cube", True, ""), ("a pyramid", False, "")], "", "")),
         (9, mcq("m4u12s2k03", "6 squares in a line – a cube net?", [("no", True, ""), ("yes", False, "")], "", "")),
         (14, num("m4u12s2k04", "Quick check: faces in a triangular prism net?", 5, "", "")),

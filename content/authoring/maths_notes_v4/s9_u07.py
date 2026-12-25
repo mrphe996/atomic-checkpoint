@@ -176,8 +176,8 @@ NOTES[(7, "7.2")] = L(
       "Estimate to check."),
     stops=[
         (0, mcq("m9u07s2k01", "Before you read on: split the field into …", [("a rectangle and a circle (two semicircles)", True, ""), ("triangles only", False, "")], "", "")),
-        (4, d1("m9u07s2k02", "Area of the field (m²)?", 4800 + 900 * PI, "", "")),
-        (9, d1("m9u07s2k03", "Tile 20 cm with hole r = 4. Area?", 400 - 16 * PI, "", "")),
+        (4, d1("m9u07s2k02", "A sports field is a rectangle, 80 metres by 60 metres, with a semicircle on each short end. What is its area, in m²?", 4800 + 900 * PI, "The two semicircles make one circle. The short end is its diameter.", "80 × 60 + π × 30² = 4800 + 2827.4 = 7627.4 m².", errs=[(16109.7, "60 metres is the diameter of the circle, not the radius."), (6213.7, "There are two semicircles.")])),
+        (9, d1("m9u07s2k03", "A square tile has sides of 20 cm. A round hole with a radius of 4 cm is cut out of it. What area of the tile is left, in cm²?", 400 - 16 * PI, "Which area do you take away from the square?", "20² − π × 4² = 400 − 50.3 = 349.7 cm².", errs=[(374.9, "2 × π × 4 is the way round the hole. Its area is π × 4²."), (450.3, "The hole is cut out. Take its area away.")])),
         (14, num("m9u07s2k04", "Quick check: 10 × 8 minus 4 × 3?", 68, "", "")),
     ],
     practice={

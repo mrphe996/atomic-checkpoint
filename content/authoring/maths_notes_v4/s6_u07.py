@@ -71,10 +71,10 @@ NOTES[(7, "7.1")] = L(
       "Height is at right angles to the base.",
       "Square units."),
     stops=[
-        (0, num("m6u07s1k01", "Before you read on: sail area (m²)?", 12, "", "")),
+        (0, num("m6u07s1k01", "A boat's sail is a right-angled triangle. It is 4 metres along the bottom and 6 metres high. What is its area, in m²?", 12, "The triangle is half of a rectangle.", "4 × 6 ÷ 2 = 12 m².", errs=[(24, "That is the whole rectangle. The sail is half of it.")])),
         (4, mcq("m6u07s1k02", "A triangle is … of its rectangle", [("half", True, ""), ("a quarter", False, "")], "", "")),
         (9, num("m6u07s1k03", "Base 8, height 5. Area?", 20, "", "")),
-        (14, num("m6u07s1k04", "Quick check: base 2, height 7?", 7, "", "")),
+        (14, num("m6u07s1k04", "Quick check: a triangle has a base of 2 cm and a height of 7 cm. What is its area, in cm²?", 7, "The triangle is half of a rectangle.", "2 × 7 ÷ 2 = 7 cm².", errs=[(14, "That is the whole rectangle. The triangle is half of it.")])),
     ],
     practice={
         "req": [
