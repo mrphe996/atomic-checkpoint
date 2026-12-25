@@ -1,13 +1,22 @@
-"""Maths Challenge checks (preview build). Run after `node tools/write-config.mjs` with the range server on :8765."""
+"""Maths Challenge checks (preview build). Run after `node tools/write-config.mjs` with the range server on :8765.
+The real answers are private and not on every machine: the test makes its own keys from the public papers and says itself which answer is right."""
 import os, json
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEYS = json.load(open(os.path.join(ROOT, 'web/content/demo/ch-junior.tests.json')))
-KANG = json.load(open(os.path.join(ROOT, 'web/content/demo/ch-kangaroo.tests.json')))
+def keys(unit):
+    k = json.load(open(os.path.join(ROOT, f'web/content/{unit}.json')))
+    for paper in k['papers'].values():
+        for i, q in enumerate(paper):
+            q['reason'] = f'Made-up solution {i + 1}.'
+            if q['type'] == 'mcq': q['options'] = [{**o, 'ok': j == i % len(q['options'])} for j, o in enumerate(q['options'])]
+            else: q.update(answer=i + 3, tol=0)
+    return k
+KEYS, KANG = keys('ch-junior'), keys('ch-kangaroo')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1360, 'height': 1000}, reduced_motion='reduce'); pg = ctx.new_page(); errs = []
+    ctx.route('**/content/demo/ch-junior.tests.json', lambda r: r.fulfill(json=KEYS)); ctx.route('**/content/demo/ch-kangaroo.tests.json', lambda r: r.fulfill(json=KANG))
     pg.on('pageerror', lambda e: errs.append(str(e)))
     # a visitor can browse
     pg.goto(BASE + '?reset=1#challenge'); pg.wait_for_timeout(1500)
