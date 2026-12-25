@@ -293,12 +293,12 @@
     const note = (ok, q) => { (ok ? yes : no).add(q); return ok; }, say = (q, n, v) => note(v === c.is[q] * (n === 'A' ? 1 : -1), q);
     const useful = n => (share[n + 'l'] != null ? share[n + 'l'] : share[n + 'e'] != null ? share[n + 'e'] : share[n + 'h'] != null ? 100 - share[n + 'h'] : null);
     const read = ({ by, p, role }) => {   // false: a word that is not known, or two things at once
-      const was = about, wasV = last, near0 = beside; beside = ''; p = p.replace(/O/g, other(who));
+      const far = c.pick && !seen && /O/.test(p) && !/[AB]/.test(p), was = about, wasV = last, near0 = beside; beside = ''; p = p.replace(/O/g, other(who));   // far: "deeper than the other one", and nobody has been named
       const than = (p.match(/> ([AB]|[+-]?[#_].|\d[\d.]*)/) || ['', ''])[1], cmp = /[AB]/.test(than) ? than : '', x = p.replace(/> (?:[AB]|[+-]?[#_].|[\d.]+[%$&]?)/g, ''), names = x.match(/[AB]/g) || [], me = names[0];
       const nots = (x.match(/!/g) || []).length, denied = nots === 1, bare = !/[#_\d=~*+-]/.test(x), signs = x.match(/[+-]/g), same = /=/.test(x), [, size, unit] = x.match(/([\d.]+)([%$&])/) || [], one = re => [...new Set((x.match(re) || []).map(s => s[1]))].sort().join('');
       // about whom: a name, "which" the last one named, "it" the one spoken of, who cannot be compared with itself
       if (me && !(c.pick && seen && nots && bare)) who = me; else if (!me && by === 'w') who = (before.match(/[AB]/g) || [who]).pop(); else if (!me && cmp === who) who = other(cmp);
-      const n = me || who, named = me || cmp; before = p; seen = seen || !!named; reason = reason || /[cx]/.test(by); if (!p) return true; if (odd && !named) return false;   // "it" may be something in the part that was not understood
+      if (far && me) return false; const n = me || who, named = far ? '' : me || cmp; before = p; seen = seen || !!named; reason = reason || /[cx]/.test(by); if (!p) return true; if (odd && !named) return false;   // "it" may be something in the part that was not understood
       if (x.replace(/[AB@!=~*]|[+-]?[#_].|[\d.]+[%$&]|[+-]/g, '').trim() || nots > 1 || />/.test(x) || me === cmp || names.some(m => m !== me) && (bare || !c.pick) || same && nots) return false;
       // which quantity, and how much of it: v = 1 more, -1 less, 0 the same, null only named
       let q = one(/#./g) || one(/_./g), v = same ? 0 : signs ? (signs.filter(s => s === '-').length % 2 ? -1 : 1) : null; if (unit === '&') { watt[n + (q || 'p')] = +size; return true; } if (unit === '$' && !/#/.test(x) && (!signs || /\d/.test(than))) q = 'd';
@@ -341,7 +341,7 @@
     for (const q in c.with || {}) if (yes.has(q) && !yes.has(c.with[q])) odd = true;   // more water above the bottom: true of the deeper tank, but the wide one holds more
     const chosen = no.has(c.main); if (c.pick && !yes.has(c.main) && !no.has(c.main)) hint.forEach(h => (h ? !aside : !odd) && note(h, c.main));   // "A is narrow, with 2 m of water" only says the question again
     const hits = c.need.map(s => [...s].some(q => yes.has(q))), main = yes.has(c.main), anti = no.has(c.main) && (chosen || !odd), ok = !odd && !no.size && (c.pick ? main && (!reason || hits.every(Boolean)) : hits.every(Boolean));
-    return { ok, hits, sure: main && !anti, wrong: !ok && (noise || anti && !main || !c.pick && !odd && !list.guess && no.size > 0 && !hits.some(Boolean)), fb: [...no].map(q => c.fb[q]).filter((f, i, a) => f && a.indexOf(f) === i) };
+    return { ok, hits, sure: main && !anti && !/\bor\b/i.test(plain(txt)), wrong: !ok && (noise || anti && !main || !c.pick && !odd && !list.guess && no.size > 0 && !hits.some(Boolean)), fb: [...no].map(q => c.fb[q]).filter((f, i, a) => f && a.indexOf(f) === i) };
   }
   function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };

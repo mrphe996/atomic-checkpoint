@@ -424,7 +424,9 @@
     // the reason typed is not one the marker knows: it is not counted as a try, the learner chooses the reason instead (q.follow, REASON-STEP-01); follow.first is asked too when the main point is not clear
     let picks = null; const full = (l, o) => l.t.replace(/…$/, '') + o.t;   // "The pressure is greater because …" and "the water is deeper."
     // the answer that was just marked wrong, typed or chosen; after "Watch again" or a reload it is known from the record (DOUBLE-CHECK-01)
-    let lastBad = rec.tries === 1 && rec.firstWrong != null ? JSON.stringify(rec.firstWrong) : null; const given = () => JSON.stringify(picks ? picks.map(x => x.api.get()) : api.get());
+    // … and whatever was pressed first: options ticked, points plotted, labels placed
+    const same = v => JSON.stringify(Array.isArray(v) ? (q.type === 'multi' ? [...v].sort() : v) : v && v.pts ? [v.pts.map(String).sort(), v.f] : v && typeof v === 'object' ? Object.entries(v).sort() : typeof v === 'string' ? v.trim() : v);
+    let lastBad = rec.tries === 1 && rec.firstWrong != null ? same(rec.firstWrong) : null; const given = () => picks ? JSON.stringify(picks.map(x => x.api.get())) : same(api.get());
     function askWhy(sure, kept) {
       const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; whyBox.append(el('b', {}, (L === F.lines ? F : F.first).ask));
       picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
