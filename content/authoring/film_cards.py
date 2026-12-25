@@ -241,7 +241,7 @@ read_first(28, "1.2-k1:0 1.5-k1:1 1.6-k1:0+1 1.7-k1:1 2.5-k1:0 2.6-k1:0 2.9-k1:1
 read_first(28, "3.5-k7:2 4.5-k6:2 4.5-k7:3 4.9-k7:2 5.9-k7:4 6.2-k7:3 7.2-k7:2 7.9-k7:4 9.7-k6:2 9.9-k7:3")
 read_first(29, "1.1-k1:1 1.2-k1:1 1.4-k1:1 1.7-k1:0 2.2-k1:0 2.3-k1:3 2.5-k1:2 2.9-k1:0 3.2-k1:0+4 3.4-k1:3 3.6-k1:0 3.9-k1:1 4.1-k1:1 4.4-k1:2 4.6-k1:3 5.1-k1:3 5.2-k1:2 5.3-k1:0 5.4-k1:3 5.5-k1:0 6.1-k1:3 6.2-k1:2 6.3-k1:2 6.4-k1:2 6.6-k1:0"
                " 6.7-k1:1 6.9-k1:0+3 7.1-k1:0 7.2-k1:2 7.3-k1:2 7.4-k1:2 7.5-k1:4 7.6-k1:3 7.7-k1:2 7.9-k1:3 8.1-k1:2 8.2-k1:4 8.3-k1:1 8.4-k1:2 8.5-k1:3 8.6-k1:2 8.7-k1:2 8.9-k1:2 9.1-k1:1 9.2-k1:3 9.3-k1:3 9.4-k1:3 9.5-k1:3 9.6-k1:1 9.7-k1:1 9.9-k1:3")
-read_first(29, "1.2-k6:3 1.5-k7:2+4 1.9-k6:2 1.9-k7:4 2.9-k6:2 2.9-k7:4 3.2-k7:4 3.9-k6:2 3.9-k7:3 4.9-k6:4 5.5-k7:4 5.9-k6:2 5.9-k7:4 6.2-k7:4 6.6-k7:4 6.9-k6:2 6.9-k7:4 7.5-k7:4 8.2-k7:1 8.4-k7:4 8.5-k7:2 8.9-k7:4 9.5-k7:4 9.9-k7:3")
+read_first(29, "1.2-k6:3 1.5-k7:2+4 1.9-k6:2 1.9-k7:4 2.9-k6:2 2.9-k7:4 3.2-k7:4 3.9-k6:2 3.9-k7:3 4.9-k6:3+4 5.5-k7:4 5.9-k6:2 5.9-k7:4 6.2-k7:4 6.6-k7:4 6.9-k6:2 6.9-k7:4 7.5-k7:4 8.2-k7:1 8.4-k7:4 8.5-k7:2 8.9-k7:4 9.5-k7:4 9.9-k7:3")
 note(29, "1.9", 98.0, 107.2, "First person: I, me, my.")   # question 3 asks for "first person"; this film says it only afterwards, English 7 7.9 with these words before
 
 # ---------- Science: the guide's voice tells the learner to do something that is only to watch, or never to do. Until the film has its new sentence the picture says the safe thing (said: gone when the film no longer says it; Codex, 25 Dec 2026)
@@ -260,7 +260,7 @@ WARM = "Better numbers: about 15 °C on average in warm periods like today, abou
 for st, sid, *lines in (
     (11, "7.2", (86.9, 95, "The duck goes away.", 77, "How many are in the circle Lives in water")),   # the question after it is about the picture without the duck (its own words: young/maths_book.py)
     (13, "6.2", (191.7, 202, SAME, 80, "do the same to the top and the bottom"), (235.1, 241, SAME, 76, "do the same to the top and the bottom")),
-    (14, "4.2", (32.2, 36.6, "This fits a fair dice.", 81.5, "So the numbers are equally likely"), (57.1, 60.6, "This fits a fair coin.", 77, "So heads and tails are equally likely")),
+    (14, "4.2", (32.2, 36.6, "This fits a fair dice.", 81.5, "So the numbers are equally likely"), (57.1, 60.6, "This fits a fair coin.", 77, "So heads and tails are equally likely"), (80.2, 82.3, "The red part is probably bigger.", 81.5, "The red part must be bigger"), (97.4, 99.9, "Yes: this fits a fair coin.", 81.5, "26 and 24 are both close to 25")),
     (15, "7.1", (171.8, 177.4, SAME, 76, "do the same to the top and the bottom")),
     (16, "1.1", (175.1, 185.2, "Positive number: × 10 → bigger, ÷ 10 → smaller", 77, "Divide makes a number smaller")),
     (17, "3.1", (140.8, 145.3, "Positive number: × 10, 100 or 1000 → bigger, ÷ → smaller", 79, "Multiplying makes the number bigger"), (281.9, 286.3, "Positive number: × 10, 100 or 1000 → bigger, ÷ → smaller", 76, "multiplying makes it bigger")),
@@ -351,10 +351,10 @@ note(21, "5.4", 229.3, 241.1, "Are the potatoes in the ground?", y=71, said="Yes
 note(21, "6.2", 243.5, 255.9, "Are you playing the piano?", y=71, said="Yes, I am.")   # the picture is a piano, the question before it was about a guitar
 note(21, "9.4", 228.2, 240.4, "Does the paper clip float?", y=71, said="No, it doesn't.")
 note(22, "6.4", 185.4, 195.5, "Do butterflies taste with their feet?", y=71, said="Yes, they do.")   # E22
-note(22, "8.3", 50.6, 54.8, "A building can be a house, a shop or a school.", y=62, said="A very tall house with many homes.")   # E25
+note(22, "8.3", 50.6, 54.8, "Building: a house, a shop or a school.", y=62, said="A very tall house with many homes.")   # E25
 note(22, "8.4", 170.5, 190.8, "Will the ball slide down the slide?", y=71, said="Will it slide?")
 note(22, "8.4", 191.1, 201.1, "Will the ball stay at the top?", y=71, said="No, it won't.")
-note(23, "3.2", 86.5, 94.4, "This was last week.", said="They see a tent")   # good English on its own: without the time nobody can find a mistake
+note(23, "3.2", 86.5, 94.4, "This is about the past.", said="They see a tent")   # good English on its own: without the time nobody can find a mistake
 note(23, "5.3", 113.5, 117.4, "The missing word is “of”: a lot of straws.", said="We need Some.")   # E28
 note(23, "5.6", 97.2, 105.5, "Linh is the writer.", said="written with Linh.")   # with Linh = together with her
 note(24, "1.1", 94.0, 97.6, "Twelve! Leo has twelve cousins.", said="Leo has ten")   # E29
@@ -374,7 +374,7 @@ note(26, "6.3", 162.6, 166.1, "Astronauts feel no gravity, but it is there.", sa
 note(26, "7.5", 348.3, 363.6, "You are glad that it rained. Which line says so?", said="Thank you for the rain.")   # the poem thanks the sun, so both lines are English
 note(26, "7.5", 364.2, 368.1, "B is right English, too: to + who you thank.", said="not thank you to")
 note(26, "9.6", 428.0, 432.3, "If you are back, say: I have been to the Art Quarter.", said="Go becomes gone.")   # ESL 7 1.6 teaches it: gone = still there
-note(27, "1.2", 171.4, 179.6, "Only at the end. Not w, x, y: played.", said="double the consonant")
+note(27, "1.2", 171.4, 179.6, "The word must end like this: stop, plan. Not play.", said="double the consonant")
 note(27, "3.2", 376.1, 381.3, "You may also hear: made from gold.", said="so made of.")
 note(27, "4.6", 133.2, 136.9, "Fact check: wood does not get harder in water.", said="Surprisingly, for something")   # E87-E89
 note(27, "4.6", 185.7, 200.6, "Fact check: the wood does not get harder. The mud keeps out the air, so it lasts.", said="wood becomes harder")
