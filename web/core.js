@@ -419,7 +419,8 @@
 
   /* ---------- next activity ---------- */
   function nextActivity(st) {
-    for (const s of secs()) {
+    const k = S.guest ? Math.max(0, secs().findIndex(s => canOpen(s.id))) : 0;   // a guest starts with the open topic, also where lesson 1.0 comes before it
+    for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);
       if (lock) { if (lock.guest) return { label: `Sign up free to unlock topic ${s.id}`, route: 'signup' }; if (lock.paywall) return { label: 'Unlock the rest of Cambridge Stage 7', route: 'pricing' }; break; }
       if (!videoDone(st, s)) return { label: isRead(s) ? `Read the section ${s.id} lesson` : `Watch the section ${s.id} video`, route: 'v-' + s.id.replace('.', '-') };

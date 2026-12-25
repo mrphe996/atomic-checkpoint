@@ -14,12 +14,12 @@
   const lvSrc = V => CFG_VIDEO ? CFG_VIDEO + V.src.replace('media/mv/', '') : V.src;
   // lesson videos, books, reading packs and experiment media sit in private buckets: the gate (edge function `media`) checks the account and
   // course and returns a link for a few hours; without a gate (local preview) the plain file is used
-  const VGATE = (window.ATOMIC_CONFIG || {}).videoGate, vlinks = {};
+  const VGATE = (window.ATOMIC_CONFIG || {}).videoGate, vlinks = {}, vwhy = {};
   async function signed(f) {
     const c = vlinks[f]; if (c && c.until > Date.now()) return c.url;
     const tok = await Backend.accessToken().catch(() => null);
-    const j = await fetch(VGATE, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ f }) }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-    if (j.url) vlinks[f] = { url: j.url, until: Date.now() + 3 * 3600e3 };
+    const j = await fetch(VGATE, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ f }) }).then(r => (r.ok ? r.json() : { why: 'gate ' + r.status })).catch(() => ({ why: 'no answer' }));
+    vwhy[f] = j.why; if (j.url) vlinks[f] = { url: j.url, until: Date.now() + 3 * 3600e3 };
     return j.url || '';
   }
   async function videoUrl(V) {
@@ -506,7 +506,7 @@
       goNext(target);
     };
     // the topic in progress: first section not finished (or the last one)
-    const cur = C.sections.find(s => !Core.secDone(st, s) && !Core.secLock(st, s)) || C.sections.find(s => !Core.secDone(st, s)) || C.sections[C.sections.length - 1];
+    const cur = (isGuest() && Core.sec(Core.guestSec())) || C.sections.find(s => !Core.secDone(st, s) && !Core.secLock(st, s)) || C.sections.find(s => !Core.secDone(st, s)) || C.sections[C.sections.length - 1];
     const vs = Core.vstate(st, cur.id), pausesDone = cur.stops.filter(t => (vs.stops[t.id] || {}).done).length, curLock = Core.secLock(st, cur);
     const allQ = C.sections.reduce((a, s) => a + lp(s).total, 0), doneQ = C.sections.reduce((a, s) => a + lp(s).done, 0);
     const pct = allQ ? Math.round(doneQ / allQ * 100) : 0, sk = Core.streak(st), hr = new Date().getHours();
@@ -516,7 +516,7 @@
     document.getElementById('wrap').before(el('section', { class: 'dhero dots' }, el('div', { class: 'dhero-in' },
       el('div', { class: 'dhero-txt' }, el('span', { class: 'eyebrow' }, isGuest() ? 'GUEST · TOPIC ' + Core.guestSec() + ' IS OPEN' : dateTxt),
         el('h1', {}, isGuest() ? 'Welcome to Camday ' : `${greet}, ${st.alias} `, el('span', { class: 'wobble', style: 'display:inline-block;color:var(--gold)' }, '✦')),
-        el('p', {}, started ? `You are on ${cur.id} ${cur.title} — next: ${nx.label.charAt(0).toLowerCase() + nx.label.slice(1)}.` : `Start with Unit ${Core.UNO}: ${C.unit.title} – topic ${C.sections[0] ? C.sections[0].id : '3.1'}. ${Core.isRead(C.sections[0] || {}) ? 'Read the lesson' : 'Watch the lesson'}, then practice.`)),
+        el('p', {}, started ? `You are on ${cur.id} ${cur.title} — next: ${nx.label.charAt(0).toLowerCase() + nx.label.slice(1)}.` : `Start with Unit ${Core.UNO}: ${C.unit.title} – topic ${cur.id}. ${Core.isRead(cur) ? 'Read the lesson' : 'Watch the lesson'}, then practice.`)),
       el('div', { class: 'dstats' },
         el('a', { class: 'card dstat', href: '#profile', id: 'streakCard' }, el('span', { class: 'bob', html: AtomicIcons.html('flame', { filled: true, size: 34, color: '#E8590C' }) }),
           el('span', {}, el('b', {}, `${sk} day${sk === 1 ? '' : 's'}`), el('br'), el('small', {}, 'learning streak'))),
@@ -1059,7 +1059,20 @@
     const fs = el('button', { class: 'chip', type: 'button', 'aria-label': 'Full screen' }, svgI(I.full, 16));
     const ctrl = el('div', { class: 'card ctrl' }, ppBtn, track, time, spd, cc, fs);
     const capP = el('p', { class: 'cap', hidden: !UI.cc || !!s.video.burned }); const capT = el('span'); capP.append(el('b', {}, 'Narrator: '), capT);
-    let openStop = null, lastSave = 0, segEnd = null;
+    // the film's link comes from the gate, its length with the first bytes. Until then the player says "Loading" and nothing can be moved; a film that does not come says so (PLAYER-STUCK-01)
+    let lost = false; const has = () => v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
+    const seekTo = t => { if (has()) v.currentTime = t; };
+    const vfile = () => String(s.lv ? s.lv.src : s.video.src).split('?')[0].replace('media/mv/', '');
+    function noFilm(why) {
+      if (lost) return; lost = true; v.pause(); vnote.innerHTML = ''; vnote.append(el('b', {}, 'The film did not load.'), el('span', {}, 'Check the internet, then try again.'), el('button', { class: 'btn small gold', type: 'button', id: 'filmAgain', onclick: () => loadFilm(true) }, 'Try again')); syncUi();
+      if (Backend.logError) Backend.logError({ msg: `film ${vfile()}: ${why}`, route: location.hash.slice(1) });   // the file and the reason only: the link and the login never go into the log
+    }
+    function loadFilm(again) {
+      const play = again === true; lost = false; triedBlob = false; if (play) { delete vlinks[vfile()]; s.video.src = src0; }
+      setVideo(v, s.video).then(u => { if (!document.body.contains(v)) return; if (!u) return noFilm(vwhy[vfile()] || 'no link'); s.video.src = u; if (play) v.play().catch(() => { }); }); syncUi();
+    }
+    const src0 = s.video.src;
+    let openStop = null, lastSave = 0, segEnd = null, triedBlob = false;
     player.append(qlayer);
     // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the frame names the lesson the learner is in
     const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean);
@@ -1090,11 +1103,11 @@
       if (UI.side === 'chapters') {
         const items = s.chapters.map(c => ({ t: c[0], label: c[1], kind: 'ch' })).concat(s.stops.map((x, i) => ({ t: x.t, label: x.kind === 'say' ? `🎤 Say “${x.q.word}”` : `Pause question ${i + 1}`, kind: 'stop', x }))).sort((a, b) => a.t - b.t);
         items.forEach((c, i) => { const nextT = (items[i + 1] || { t: s.video.dur }).t; const done = c.kind === 'stop' ? Core.stopDone(st, sid, c.x) : t >= nextT - 0.2 || review(); const cur = !done && t >= c.t - 0.2;
-          sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => { segEnd = null; v.currentTime = c.t + (c.kind === 'stop' ? 0 : 0.01); } },
+          sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => { segEnd = null; seekTo(c.t + (c.kind === 'stop' ? 0 : 0.01)); } },
             el('span', { class: 'dt' }, done ? '✓' : c.kind === 'stop' ? '?' : String(s.chapters.findIndex(h => h[0] === c.t) + 1)), el('span', { style: 'flex:1' }, el('b', { style: 'font-size:15px' }, c.label), el('br'), el('small', { class: 'muted' }, fmt(c.t))))); });
       } else if (UI.side === 'transcript') {
         const nx = review() ? null : next();   // the first time through, the words stop at the next pause question: the line after it is often its answer
-        const box = el('div', { class: 'trans' }); s.captions.forEach((c, i) => { if (nx && c[0] > nx.t) return; const nt = (s.captions[i + 1] || [s.video.dur])[0]; const at = () => { v.currentTime = c[0]; }; box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', role: 'button', tabindex: '0', onclick: at, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(); } } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, nx ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next pause question.') : '');
+        const box = el('div', { class: 'trans' }); s.captions.forEach((c, i) => { if (nx && c[0] > nx.t) return; const nt = (s.captions[i + 1] || [s.video.dur])[0]; const at = () => seekTo(c[0]); box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', role: 'button', tabindex: '0', onclick: at, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(); } } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, nx ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next pause question.') : '');
       } else if (UI.side === 'words') {
         sideBody.append(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:14px' }, 'Tap ☆ to keep a word in My word book, so you can practice it later.'));
         const lw = el('div', { class: 'wside' }); (s.vocab || []).forEach(vv => lw.append(el('div', { class: 'wsrow' }, el('button', { type: 'button', class: 'wsplay', 'aria-label': 'Listen: ' + vv.w, onclick: () => Words.say(vv) }, el('span', { class: 'we' }, vv.emoji || '🔤'), el('b', {}, vv.w)), Words.star(vv, sid))));
@@ -1110,8 +1123,9 @@
     const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
-      const playing = !v.paused; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      big.hidden = playing || !!openStop; player.classList.toggle('paused-q', !!openStop);
+      const wait = !v.paused && !has() && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
+      vnote.hidden = !wait && !lost; if (wait) vnote.textContent = 'Loading the film…'; track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
+      big.hidden = playing || wait || lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
     function showStop(x, again) {
       openStop = again ? null : x; panel.innerHTML = ''; const i = s.stops.indexOf(x);
@@ -1168,10 +1182,10 @@
             el('button', { class: 'btn big', type: 'button', onclick: () => { fs.click(); closeQ(); } }, 'Exit full screen')))); }
     }
     const nudge = () => { const b = qlayer.querySelector('.stop'); if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } };
-    const togglePlay = () => { if (openStop) { nudge(); return; } if (v.paused) v.play().catch(() => { }); else v.pause(); };
+    const togglePlay = () => { if (openStop) { nudge(); return; } if (lost) return loadFilm(true); if (v.paused) v.play().catch(() => { }); else v.pause(); };
     ppBtn.onclick = togglePlay; big.onclick = togglePlay;
-    track.addEventListener('click', e => { const r = track.getBoundingClientRect(); segEnd = null; v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur; });
-    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') v.currentTime = Math.min(s.video.dur, v.currentTime + 5); if (e.key === 'ArrowLeft') v.currentTime = Math.max(0, v.currentTime - 5); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
+    track.addEventListener('click', e => { const r = track.getBoundingClientRect(); segEnd = null; seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekTo(Math.min(s.video.dur, v.currentTime + 5)); if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5)); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
     spd.onclick = () => { const S = [1, 0.75, 1.25, 1.5, 2]; /* the first press slows the lesson down */ UI.speed = S[(S.indexOf(UI.speed) + 1) % S.length]; v.playbackRate = UI.speed; spd.textContent = UI.speed + '×'; spd.classList.toggle('on', UI.speed < 1); };
     cc.onclick = () => { UI.cc = !UI.cc; capP.hidden = !UI.cc; cc.classList.toggle('on', UI.cc); cc.setAttribute('aria-pressed', String(UI.cc)); };
     // full screen covers the video, its controls and the question layer; where the browser cannot (iPhone), the page fakes it
@@ -1196,6 +1210,7 @@
     });
     let lastSide = 0;
     v.addEventListener('timeupdate', () => {
+      if (!has()) return;   // pause() also fires this event, with no film and time 0
       const t = v.currentTime;
       if (!review()) { const nx = next(); if (nx && t >= nx.t - 0.04 && openStop !== nx) { v.pause(); v.currentTime = nx.t; showStop(nx); } }
       const card = qlayer.hidden && (s.cards || []).find(c => c.t != null && !seen.has(c) && t >= c.t - 0.04 && t < c.t + 1); if (card) showCard(card);
@@ -1210,12 +1225,11 @@
       if (nx && v.currentTime > nx.t + 0.05) { v.currentTime = nx.t; if (openStop !== nx) showStop(nx); }
     });
     v.addEventListener('play', () => { if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden) closeQ(); syncUi(); });
-    v.addEventListener('pause', () => { vs.pos = v.currentTime; Core.persist(); syncUi(); });
+    v.addEventListener('pause', () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } syncUi(); });   // a film that never came must not set the place back to 0
     v.addEventListener('ended', () => complete());
     v.addEventListener('click', togglePlay);
-    let triedBlob = false;
-    v.addEventListener('error', async () => { if (triedBlob) return; triedBlob = true; try { const b = await (await fetch(s.video.src)).blob(); v.src = URL.createObjectURL(b); } catch (e) { panel.append(el('p', { class: 'err' }, 'The video could not be loaded.')); } });
-    setVideo(v, s.video).then(u => { if (u) s.video.src = u; }); drawMarks(); drawSide(); syncUi();
+    v.addEventListener('error', async () => { if (lost) return; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) return noFilm('file ' + r.status); v.src = URL.createObjectURL(await r.blob()); } catch (e) { noFilm('no answer'); } });
+    loadFilm(); drawMarks(); drawSide(); syncUi();
   }
 
   /* ---------- lesson notes reader: the whole unit's notes on the site (the same content as the PDF reading pack).
@@ -2356,6 +2370,7 @@
         lessons.push(L); });
       const res = (st.results || {})[isleKey(u.n)];
       units.push({ n: u.n, title: u.t, blurb: (pack.unit || {}).blurb || '', lessons, testDone: !!res, testPct: res ? res.pct : null }); });
+    if (isGuest()) here = units.flatMap(u => u.lessons).find(l => l.id === Core.guestSec()) || here;   // ESL 1 and 2 start with lesson 1.0, which is closed to guests
     if (!here) { const all = units.flatMap(u => u.lessons); here = all.find(l => l.stars < 2) || all.find(l => l.stars < 3) || all[all.length - 1]; }
     if (here) here.here = true;
     return { units, here };
@@ -2478,7 +2493,7 @@
     }
     function report(u) {
       announce(`${T.guide} reports · Unit ${u.n}: ${u.title}`, Islands.talk(W, u), Islands.voice(W, 'talk', units.indexOf(u) + 1),
-        [{ t: `Start Unit ${u.n}`, on: () => sail(u.lessons.find(l => l.stars < 3) || u.lessons[0]) }]);
+        [{ t: `Start Unit ${u.n}`, on: () => sail(u.lessons.find(l => (isGuest() ? l.id === Core.guestSec() : l.stars < 3)) || u.lessons[0]) }]);
     }
     // the last expedition: Captain Shelly sends the learner off to bring the treasure home (every Unit Test is needed)
     function finale() {
@@ -4291,7 +4306,7 @@
     const card = el('div', { class: 'card lp-demo', id: 'courseDemo' }, el('p', { class: 'muted', style: 'padding:28px', role: 'status' }, 'Loading the lesson…')); host.append(card);
     (async () => {
       const idx = await (await fetch(`content/stage${g}.json`)).json(), u = idx.units.find(x => x.ready); if (!u) throw new Error('none');
-      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections[0], V = s.lv ? { src: await videoUrl(s.lv), poster: s.lv.poster } : {};
+      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections.find(x => x.id === u.n + '.1') || d.sections[0], V = s.lv ? { src: await videoUrl(s.lv), poster: s.lv.poster } : {};
       const qs = (s.req || []).concat(s.prac || []).filter(q => !['say', 'explain', 'para', 'steps'].includes(q.type) && !q.teacher && !JSON.stringify(q).includes('"audio"')).slice(0, 3);
       sub.textContent = `A real lesson from Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}, Unit ${u.n}: ${u.t}. Watch it and try the practice questions.`;
       const panel2 = el('div', { class: 'lp-panel' }), nav2 = el('nav', { class: 'lp-steps', 'aria-label': 'Preview steps' });
