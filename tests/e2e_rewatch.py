@@ -48,7 +48,7 @@ with sync_playwright() as p:
     ok(len(i) == 1 and 'I live in Bac Kan' in w[i[0]] and not any('answer is' in z for z in w) and 24 < a < 27 and pg.locator('.player .fnote').is_visible(), f'ESL 8 6.7: straight to question 1 from Chapters, then the part again: Lan\'s line is on the picture at {a:.1f} s and in the words ({w[i[0]] if i else "missing"})')
     # the questions that may be skipped
     n = 0; bad = []
-    for c, l in ((12, '4.1'), (12, '9.2'), (12, '13.1'), (22, '4.5'), (22, '6.2')):
+    for c, l in ((12, '4.1'), (12, '9.2'), (12, '13.1'), (22, '4.5'), (22, '6.2'), (22, '7.4'), (24, '8.4')):
         s = sec(c, l); T = s['lv']['times']
         for cd in [z for z in s['cards'] if z.get('was')]:
             n += 1; t = cd['t']; st = {'pos': 0, 'stops': {z['id']: done for z in s['stops'] if T[z['id']] < t}}; tag = f'course {c} {l} at {t}'
@@ -57,6 +57,6 @@ with sync_playwright() as p:
             opened(c, l, st); pg.evaluate("document.querySelector('.player video').playbackRate = 2"); to(max(0, t - 1.2)); pg.wait_for_selector('.qlayer .excard', timeout=8000); pg.evaluate("Core.flush && Core.flush()"); pg.reload(); pg.wait_for_function('window.Core && Core.C && Core.cur()'); pg.wait_for_timeout(700); pg.evaluate(DO, [c, int(l.split('.')[0])]); show(l); h3 = has()   # at double speed, then the page loaded again while the card is open
             to(t + 1.6); pg.wait_for_timeout(500); h4 = has()   # moved past it
             if [h0, h1, h2, h3, h4] != [False, False, True, False, True]: bad.append((tag, h0, h1, h2, h3, h4))
-    ok(n == 7 and not bad, f'{n} questions that may be skipped: the words that answer them wait until they are skipped or passed, and never for good {bad}')
+    ok(n == 9 and not bad, f'{n} questions that may be skipped: the words that answer them wait until they are skipped or passed, and never for good {bad}')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

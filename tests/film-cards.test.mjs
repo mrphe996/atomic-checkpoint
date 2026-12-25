@@ -20,7 +20,7 @@ test('every question of a card has one right answer, says why a wrong one is wro
       assert.ok(q.reason, at);
       if (q.type === 'short') { assert.ok(q.accept.length, at); continue; }
       if (q.type === 'match') { assert.ok(new Set(q.pairs.map(p => p.r)).size === q.pairs.length && q.hint, at); continue; }
-      assert.equal(q.type, 'mcq', at); assert.equal(q.options.filter(o => o.ok).length, 1, at); assert.equal(new Set(q.options.map(o => o.t)).size, q.options.length, at); q.options.forEach(o => assert.ok(o.fb, at)); } } });
+      assert.ok(q.type === 'mcq' ? q.options.filter(o => o.ok).length === 1 : q.type === 'multi' && q.options.filter(o => o.ok).length === 2 && /two/.test(q.prompt), at); assert.equal(new Set(q.options.map(o => o.t)).size, q.options.length, at); q.options.forEach(o => assert.ok(o.fb || (o.ok && q.type === 'multi'), at)); } } });
 test('a card opens in the pause before a sentence, away from the pause questions; a clip comes from the film of that lesson', () => {
   for (const { st, s } of with_) for (const c of s.cards) { if (c.t == null) { assert.equal(st, 22, 'only English Stage 2 shows a card on the Grammar page'); continue; }
     const at = `${st} ${s.id} at ${c.t}`, nx = Math.min(...s.lv.captions.map(x => x[0]).filter(x => x > c.t)) - c.t; assert.ok(nx > .2 && nx < 1.3, `${at}: the next sentence starts ${nx} s later`);
@@ -33,21 +33,34 @@ test('the pictures draw, and the spoken sentences have a recording', () => {
 // Codex, 25 Dec 2026 (L21, L26, L30, L37, L39): what must be answered to finish the lesson, and what may be skipped
 const L = (st, id) => S.find(x => x.st === st && x.s.id === id).s;
 test('what the lesson is about must be answered, what it is not about may be skipped', () => {
-  for (const [st, id, must, may] of [[12, '4.1', /tally.*14.*Carroll.*7/s, /Key: @ball/], [12, '9.2', /cats.*4 balls/s, /Where does 14/], [12, '13.1', /mass of a dog.*thermometer/s, /1 litre/], [22, '4.5', /kite.*fly.*night/s, /sun is shining.*weather/s], [22, '6.2', /legs.*insect/s, /long ears.*pets/s]]) {
+  for (const [st, id, must, may] of [[12, '4.1', /tally.*14.*Carroll.*7/s, /Key: @ball/], [12, '9.2', /cats.*4 balls/s, /Where does 14/], [12, '13.1', /mass of a dog.*thermometer/s, /1 litre/], [22, '4.5', /kite.*fly.*light/s, /sun is shining.*weather/s], [22, '6.2', /legs.*insect/s, /long ears.*pets/s],
+    [22, '7.4', /market.*tomatoes and the apples/s, /buy first/], [24, '8.4', /headline|title of a news story.*in the order it happened/s, /hero of the report/]]) {
     const s = L(st, id), spare = s.cards.filter(c => c.was), at = `${st} ${id}`; assert.match(s.stops.map(x => x.q.prompt).join('\n'), must, at); assert.match(spare.flatMap(c => c.qs.map(q => q.prompt)).join('\n'), may, at);
     for (const x of s.stops) assert.ok(!may.test(x.q.prompt), at);
     assert.deepEqual(Object.keys(s.lv.times).sort(), s.stops.map(x => x.id).sort(), `${at}: every pause question has its second`); const T = s.stops.map(x => s.lv.times[x.id]); assert.deepEqual(T, [...T].sort((a, b) => a - b), `${at}: in the order of the film`);
     for (const x of s.stops) { const nx = Math.min(...s.lv.captions.map(c => c[0]).filter(c => c > s.lv.times[x.id])) - s.lv.times[x.id]; assert.ok(nx > .2 && nx < 1.3, `${at} ${x.id}: the next sentence starts ${nx} s later`); if (x.q.fig) assert.ok(w.AtomicFig.get(x.q.fig.kind, x.q.fig).svg.length > 200, x.id); } }
-  assert.deepEqual(L(22, '4.5').stops.map(x => x.q.options.find(o => o.ok).t), ['i_e', 'y', 'igh'], 'all three spellings are asked');
+  assert.deepEqual(L(22, '4.5').stops.map(x => x.q.options.find(o => o.ok).t), ['i_e', 'y', 'night'], 'all three spellings are asked, the last one with a new word');
+});
+// second check of 25 Dec 2026 (L30, L37, L39, L40): a question about something the film never shows comes after a look that teaches it, with other things than the question asks about
+test('what the film does not show is shown, heard and said before the question about it', () => {
+  const see = S.flatMap(({ st, s }) => (s.stops || []).filter(x => x.look).map(x => ({ st, s, x, k: x.look }))), slug = t => t.toLowerCase().replace(/[[\]]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+  assert.deepEqual([...new Set(see.map(y => `${y.st} ${y.s.id}`))].sort(), ['12 13.1', '22 4.5', '22 6.2', '22 7.4']);
+  for (const { st, s, x, k } of see) { const at = `${st} ${s.id} ${x.id}`; assert.ok(k.t && w.AtomicFig.get(k.fig.kind, k.fig).svg.length > 200, at); assert.notDeepEqual(k.fig, x.q.fig === undefined ? null : x.id === '6.2-k1' ? null : x.q.fig, `${at}: the question has a picture of its own`);
+    for (const t of k.say || []) assert.ok(fs.existsSync(`${R}media/practice/s${st}/${slug(t)}.mp3`), `${at}: no recording of "${t}"`); }
+  const first = (st, id) => see.find(y => y.st === st && y.s.id === id && y.k.first), i = first(22, '4.5'); assert.equal(i.x.id, '4.5-k1'); assert.deepEqual(i.k.say, ['k[i]t[e]', 'n[igh]t', 'fl[y]']);
+  assert.ok(first(12, '13.1').k.fig.value === 20 && first(22, '7.4').x.id === '7.4-k2' && see.filter(y => y.st === 22 && y.s.id === '6.2' && y.k.first).length === 2);
+});
+test('the parts of a film about something else are called review, and its end says the key point of this lesson (L37, L39)', () => {
+  for (const [id, say] of [['4.5', /kite \(i_e\), night \(igh\), fly \(y\)/], ['6.2', /insect.*six legs/]]) { const s = L(22, id), n = s.fnotes.at(-1), end = s.lv.captions.at(-1)[0]; assert.match(s.lv.chapters[0][1], /^Review: /); assert.match(n.t, say); assert.ok(n.from > Math.max(...s.stops.map(x => s.lv.times[x.id])) && n.to < end, id); }
 });
 test('the learner tries before the words are shown (L10, L24, L28, L46, L48, L54, L57)', () => {
-  const c = (st, id) => L(st, id).cards.find(x => x.t != null).qs;
+  const c = (st, id) => L(st, id).cards.find(x => x.t != null && !x.was).qs;
   assert.ok(c(11, '9.2')[0].flash <= 4, 'the dots show for a moment'); assert.ok(!c(11, '9.2')[1].flash, 'and stay for counting');
   assert.ok(c(12, '7.1')[1].do && /5 April/.test(JSON.stringify(c(12, '7.1')[2])) && !/5 April/.test(JSON.stringify(c(12, '7.1').slice(0, 2))), 'the date is written before it is seen');
   const four = ['34 + 23 = 57', '23 + 34 = 57', '57 − 23 = 34', '57 − 34 = 23'], q = c(12, '10.2'); assert.ok(q[1].do && four.every(x => q[1].model.includes(x)) && !four.some(x => (q[0].prompt + q[1].prompt).includes(x)));
-  assert.ok(c(24, '6.4')[2].do && /looked like.*sounded like/.test(c(24, '6.4')[2].prompt)); assert.ok(c(24, '8.4')[0].do && c(25, '3.2')[0].do); assert.match(JSON.stringify(c(25, '3.2')[0].fig), /painteddoor/);
-  const m = c(25, '6.1')[0], ok = Object.fromEntries(m.pairs.map(p => [p.l, p.r])); assert.deepEqual(Object.keys(ok), ['first', 'also', 'but', 'so']); assert.ok(w.GradeCore.grade(m, ok).ok); assert.ok(!w.GradeCore.grade(m, { ...ok, but: ok.so, so: ok.but }).ok);
+  assert.ok(c(24, '6.4')[2].do && /looked like.*sounded like/.test(c(24, '6.4')[2].prompt)); assert.ok(c(24, '8.4')[0].do && c(25, '3.2')[0].do); const d = c(25, '3.2'); assert.match(JSON.stringify(d[0].fig), /painteddoor/); assert.ok(d[1].type === 'multi' && /bricks under it and no step/.test(JSON.stringify(d[1])), 'a second clue beside the paint'); assert.ok(d[3].do && d[3].model && !/painteddoor/.test(JSON.stringify(d[3].fig)), 'then a door that was not seen before');
+  const m = c(25, '6.1')[0], ok = Object.fromEntries(m.pairs.map(p => [p.l, p.r])); assert.deepEqual(Object.keys(ok), ['first', 'also', 'but', 'so']); assert.ok(w.GradeCore.grade(m, ok).ok); assert.ok(!w.GradeCore.grade(m, { ...ok, but: ok.so, so: ok.but }).ok); assert.equal(ok.but, 'shows a contrast'); assert.match(c(25, '6.1')[1].prompt, /but it was warm/);
 });
-test('no feedback says "These is" or "Those is" (L40)', () => { for (const c of L(22, '7.4').cards) for (const q of c.qs) for (const o of q.options) assert.doesNotMatch(o.fb, /\b(These|Those) is\b/); });
+test('no feedback says "These is" or "Those is" (L40)', () => { for (const c of L(22, '7.4').cards) for (const q of c.qs) for (const o of q.options || []) assert.doesNotMatch(o.fb || '', /\b(These|Those) is\b/); });
 test("Lan's home is on the picture before the question about it, and not during it (E103)", () => {
   const s = L(28, '6.7'), n = s.fnotes[0]; assert.ok(n.t.includes(s.rd.paras[0].split('.')[0])); assert.ok(n.from > 20 && n.to - n.from > 20 && n.to < s.lv.times[s.stops[0].id]); });

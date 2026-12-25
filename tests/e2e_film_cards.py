@@ -15,7 +15,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'web/content/stage*-unit*.json'))):
     st, u = map(int, re.search(r'stage(\d+)-unit(\d+)', f).groups())
     for s in json.load(open(f))['sections']:
         cap = ((s.get('lv') or {}).get('captions') or [])[:12]; m = next((x for x in (re.search(r'\blesson (\d+\.\d+)', c[1], re.I) for c in cap) if x), None)
-        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'last': (((s.get('lv') or {}).get('captions') or [[0, '']])[-1]), 'same': bool(m and m.group(1) == s['id'])})
+        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'key': (s.get('fnotes') or [{}])[-1].get('t', ''), 'last': (((s.get('lv') or {}).get('captions') or [[0, '']])[-1]), 'same': bool(m and m.group(1) == s['id'])})
 OLD = [x for x in ALL if x['old']]; want = [x for x in ALL if x['old'] or x['cards']]
 if ONLY: want = [x for x in want if f"{x['st']}:{x['id']}" in ONLY]
 else: ok(len(OLD) == 79, f'{len(OLD)} films say the number of another lesson')
@@ -24,6 +24,10 @@ def pick(pg, box, q, right):
     if q['type'] == 'short': pg.fill(f'{box} .shortin', q['accept'][0] if right else 'zzz')
     elif q['type'] == 'match':
         for i, p in enumerate(q['pairs']): pg.locator(f'{box} .mrow select').nth(i).select_option(q['pairs'][i if right else i - 1]['r'])
+    elif q['type'] == 'multi':
+        for i, o in enumerate(q['options']):
+            e = pg.locator(f'{box} .opt[data-oi="{i}"]')
+            if ('sel' in e.get_attribute('class').split()) != (o['ok'] == right): e.click()
     else: pg.click(f'{box} .opt[data-oi="{next(i for i, o in enumerate(q["options"]) if o["ok"] == right)}"]')
     pg.click(f'{box} button:has-text("Check")')
 def questions(pg, c, box, tag):
@@ -81,7 +85,7 @@ with sync_playwright() as p:
             pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); v.completed = true; Core.persist(); }", s['id'])
             lesson(s, 'vw'); g = pg.locator('.card.done .btn.gold'); g.wait_for(timeout=15000)
             say = lambda t: pg.evaluate("t => { const v = document.querySelector('.player video'), n = document.querySelector('.player .fnote'); return new Promise(r => { v.addEventListener('timeupdate', () => setTimeout(() => r(n.hidden ? '' : n.textContent), 0), { once: true }); v.currentTime = t; }); }", t)
-            a, z = say(s['last'][0] - 1.5), say(s['last'][0] + .5); ok(a == '' and z == f"This is lesson {s['id']}. Next: Practice {s['id']}.", f"{tag[0]} {s['id']}: while the film says {s['last'][1][-32:]!r}, the picture says {z!r}")
+            a, z = say(s['last'][0] - 1.5), say(s['last'][0] + .5); ok(a == s['key'] and z == f"This is lesson {s['id']}. Next: Practice {s['id']}.", f"{tag[0]} {s['id']}: while the film says {s['last'][1][-32:]!r}, the picture says {z!r}")
             name = g.inner_text(); g.click(); pg.wait_for_timeout(200); h = pg.evaluate('location.hash')
             ok(name.startswith(f"Practice {s['id']}") and h == f"#ex-{s['id'].replace('.', '-')}", f"{tag[0]} {s['id']}: {name.split(chr(10))[0]!r} opens {h}")
             if pg.locator('.tp-tools .tp-x').count(): pg.click('.tp-tools .tp-x'); pg.wait_for_timeout(100)
