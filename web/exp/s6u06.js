@@ -60,7 +60,7 @@
         p.lbl = add(S('text', { x: p.x, y: p.y + 50, 'text-anchor': 'middle', style: 'font-size:13px;fill:#8A94A6' }, String(i + 1)));
       });
       order.forEach((pi, k) => { const p = PL[pi]; p.it = K.item(add(S('g', {}, S('circle', { r: p.r, fill: p.c, stroke: '#fff', 'stroke-width': 1.5 }), p.n === 'Saturn' ? S('ellipse', { rx: 34, ry: 7, fill: 'none', stroke: '#E7D08A', 'stroke-width': 3 }) : S('g', {}), S('text', { y: -40, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:700;fill:#E6ECF4' }, p.n))), { label: `planet ${p.n}`, kind: p.n, home: [130 + k * 102, 560] }); });
-      PL.forEach((p, i) => p.t = K.target(null, [p.x - 40, p.y - 40, 80, 80], { label: `place ${i + 1} from the Sun`, accept: () => true, take: async it => {
+      PL.forEach((p, i) => p.t = K.target(null, [p.x - 40, p.y - 40, 80, 80], { label: `place ${i + 1} from the Sun`, accept: it => it.kind !== 'jug', take: async it => {
         if (p.done) return false;
         if (it.kind !== p.n) { api.slip(`Not ${it.kind}. Which planet is number ${i + 1} from the Sun?`); return false; }
         await K.tween(it, [p.x, p.y], 150); it.lock = true; p.done = true; p.lbl.style.fill = '#E6ECF4'; p.lbl.textContent = String(i + 1); tone('clink');

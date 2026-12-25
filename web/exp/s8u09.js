@@ -47,7 +47,7 @@
       add(S('rect', { x: BX - 50, y: 140, width: 100, height: 300, rx: 12, fill: '#DDEFFA', stroke: '#2F3B57', 'stroke-width': 3 }), S('rect', { x: BX - 46, y: 170, width: 92, height: 266, fill: '#9CC9EC', opacity: .8 }), S('rect', { x: BX - 18, y: 120, width: 36, height: 22, fill: '#2F3B57' }), S('text', { x: BX, y: 462, 'text-anchor': 'middle', class: 'xp-sm2' }, 'tap the tape'));
       H.forEach((h, i) => {
         h.jet = add(S('path', { d: `M${BX + 50} ${h.y}q${20 + h.d * 25} 0 ${30 + h.d * 45} ${510 - h.y}`, fill: 'none', stroke: '#3B9BE0', 'stroke-width': 5, opacity: 0, 'stroke-dasharray': '10 6', class: 'xp-flow' }));
-        h.tape = add(S('g', { style: 'cursor:pointer' }, S('rect', { x: BX + 22, y: h.y - 32, width: 80, height: 64, fill: '#fff', 'fill-opacity': 0 }), S('rect', { x: BX + 40, y: h.y - 9, width: 34, height: 18, rx: 3, fill: '#F2D43D', stroke: '#B59A1C' })));   // the see-through part is room for a finger
+        h.tape = add(S('rect', { x: BX + 40, y: h.y - 9, width: 34, height: 18, rx: 3, fill: '#F2D43D', stroke: '#B59A1C', style: 'cursor:pointer' }));
         press(h.tape, `tape on hole ${h.d}`, () => { if (!api.demoing) open(h); });
       });
       function open(h) {
