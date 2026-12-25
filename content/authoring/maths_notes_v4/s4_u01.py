@@ -64,7 +64,7 @@ NOTES[(1, "1.1")] = L(
       "Sequences can go down and below zero.",
       "Describe the rule: start and step."),
     stops=[
-        (0, num("m4u01s1k01", "Before you read on: the next stone?", 16, "", "")),
+        (0, num("m4u01s1k01", "A frog hops along stones with the numbers 4, 7, 10, 13. What is the number of the next stone?", 16, "How much do you add each time?", "Add 3 each time: 13 + 3 = 16.", errs=[(14, "From 4 to 7 is 3, not 1. Look at the step again.")])),
         (4, mcq("m4u01s1k02", "Does the frog land on 30?", [("no", True, ""), ("yes", False, "")], "", "")),
         (9, num("m4u01s1k03", "100, 90, 80, ?", 70, "", "")),
         (14, num("m4u01s1k04", "Quick check: 9, 6, 3, 0, ?", -3, "", "")),

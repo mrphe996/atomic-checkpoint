@@ -266,9 +266,9 @@ NOTES[(8, "8.3")] = L(
       "Decide acute/obtuse first.",
       "Clock hours are 30° apart."),
     stops=[
-        (0, num("m4u08s3k01", "Before you read on: half a right angle?", 45, "", "")),
-        (4, num("m4u08s3k02", "A right angle and a half?", 135, "", "")),
-        (9, num("m4u08s3k03", "Clock hands at 1 o'clock?", 30, "", "")),
+        (0, num("m4u08s3k01", "How many degrees is half a right angle?", 45, "How many degrees is a right angle?", "90 ÷ 2 = 45°.", errs=[(90, "That is the whole right angle.")])),
+        (4, num("m4u08s3k02", "How many degrees is a right angle and a half?", 135, "How many degrees is a right angle? And half of it?", "90 + 45 = 135°.", errs=[(45, "That is only the half."), (180, "Those are two right angles.")])),
+        (9, num("m4u08s3k03", "It is 1 o'clock. How big is the smaller angle between the clock hands, in degrees?", 30, "A full turn is 360°. There are 12 equal steps round the clock.", "360 ÷ 12 = 30°.", errs=[(60, "That is the angle at 2 o'clock.")], fig={'kind': 'clock', 'h': 1, 'm': 0})),
         (14, EST("m4u08s3k04", "Quick check: a little more than a right angle:", "about 100°", "about 45°")),
     ],
     practice={

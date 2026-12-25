@@ -65,7 +65,7 @@ NOTES[(5, "5.1")] = L(
       "Exchange when needed.",
       "Estimate and check."),
     stops=[
-        (0, num("m5u05s1k01", "Before you read on: money left ($)?", 4.5, "", "")),
+        (0, num("m5u05s1k01", "Sara has $12.75. She buys a book for $6.40 and a pen for $1.85. How many dollars does she have left?", 4.5, "First add the two prices.", "6.40 + 1.85 = 8.25, and 12.75 − 8.25 = 4.50: $4.50.", errs=[(8.25, "That is what she spends. How much is left?"), (6.35, "Take away the price of the pen, too.")])),
         (4, num("m5u05s1k02", "6.40 + 1.85?", 8.25, "", "")),
         (9, num("m5u05s1k03", "5.6 + 2.9?", 8.5, "", "")),
         (14, num("m5u05s1k04", "Quick check: 3.5 + 1.5?", 5, "", "")),
@@ -167,7 +167,7 @@ NOTES[(5, "5.2")] = L(
       "Cross zero in two steps.",
       "Rise = difference between temperatures."),
     stops=[
-        (0, num("m5u05s2k01", "Before you read on: new temperature?", -11, "", "")),
+        (0, num("m5u05s2k01", "A freezer shows −18 °C. The door is left open, and the temperature rises by 7 degrees. What does the display show now, in °C?", -11, "Start at −18 on a number line. Which way do you go when it gets warmer?", "−18 + 7 = −11.", errs=[(-25, "It gets warmer, so the temperature goes up."), (11, "It is still below zero.")])),
         (4, num("m5u05s2k02", "−6 + 4?", -2, "", "")),
         (9, num("m5u05s2k03", "3 − 8?", -5, "", "")),
         (14, num("m5u05s2k04", "Quick check: −1 − 4?", -5, "", "")),

@@ -64,9 +64,9 @@ NOTES[(10, "10.1")] = L(
       "Frequency = total for each choice."),
     stops=[
         (0, mcq("m4u10s1k01", "Before you read on: a good question gives…", [("set choices to pick from", True, ""), ("no choices", False, "")], "", "")),
-        (4, num("m4u10s1k02", "Pupils asked altogether?", 29, "", "")),
+        (4, num("m4u10s1k02", "Each pupil chose the flower they like best. Look at the table. How many pupils were asked altogether?", 29, "Add up the frequencies.", "8 + 12 + 5 + 4 = 29.", errs=[(4, "That is the number of flowers. Add up the frequencies.")], data={'head': ['Flower', 'Tally', 'Frequency'], 'rows': [['rose', '𝍸 |||', '8'], ['sunflower', '𝍸 𝍸 ||', '12'], ['tulip', '𝍸', '5'], ['daisy', '||||', '4']]})),
         (9, mcq("m4u10s1k03", "Least popular flower?", [("daisy", True, ""), ("tulip", False, "")], "", "")),
-        (14, num("m4u10s1k04", "Quick check: sunflower − tulip?", 7, "", "")),
+        (14, num("m4u10s1k04", "Quick check: look at the table. How many more pupils chose sunflower than tulip?", 7, "Find the two frequencies. What is the difference?", "12 − 5 = 7.", errs=[(17, "That is both together. “How many more” asks for the difference.")], data={'head': ['Flower', 'Tally', 'Frequency'], 'rows': [['rose', '𝍸 |||', '8'], ['sunflower', '𝍸 𝍸 ||', '12'], ['tulip', '𝍸', '5'], ['daisy', '||||', '4']]})),
     ],
     practice={
         "req": [
@@ -167,7 +167,7 @@ NOTES[(10, "10.2")] = L(
         (0, mcq("m4u10s2k01", "Before you read on: which number is both even and a multiple of 3?", [("6", True, ""), ("9", False, "")], "", "")),
         (4, mcq("m4u10s2k02", "Where do 'both' items go?", [("the overlap", True, ""), ("outside", False, "")], "", "")),
         (9, mcq("m4u10s2k03", "Where does 7 go?", [("outside", True, ""), ("the overlap", False, "")], "", "")),
-        (14, num("m4u10s2k04", "Quick check: how many even numbers?", 5, "", "")),
+        (14, num("m4u10s2k04", "Quick check: how many even numbers are in the Venn diagram?", 5, "The middle part belongs to both circles.", "4, 10, 20, 6 and 12: 5 even numbers.", errs=[(3, "The numbers in the middle are even, too."), (2, "Those are only the numbers in the middle.")], fig={'kind': 'venn', 'sets': ['even', 'multiple of 3'], 'a': ['4', '10', '20'], 'ab': ['6', '12'], 'b': ['3', '9', '15']})),
     ],
     practice={
         "req": [

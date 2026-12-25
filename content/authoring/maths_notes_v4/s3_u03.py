@@ -65,7 +65,7 @@ NOTES[(3, "3.1")] = L(
       "÷ = sharing or grouping.",
       "× and ÷ are inverses."),
     stops=[
-        (0, num("m3u03s1k01", "Before you read on: eggs in a box?", 12, "", "")),
+        (0, num("m3u03s1k01", "An egg box has 2 rows with 6 eggs in each row. How many eggs are in the box?", 12, "Count the eggs in one row. Then count the second row, too.", "2 × 6 = 12.", errs=[(8, "That is 2 + 6. There are 6 eggs in each row.")])),
         (4, num("m3u03s1k02", "6 × 2?", 12, "", "")),
         (9, num("m3u03s1k03", "18 ÷ 2?", 9, "", "")),
         (14, num("m3u03s1k04", "Quick check: 3 bags of 4?", 12, "", "")),
@@ -263,7 +263,7 @@ NOTES[(3, "3.3")] = L(
       "9× = 10× − 1×.",
       "9× digits add to 9."),
     stops=[
-        (0, num("m3u03s3k01", "Before you read on: wheels on 6 tricycles?", 18, "", "")),
+        (0, num("m3u03s3k01", "A tricycle has 3 wheels. How many wheels do 6 tricycles have?", 18, "Count in threes, one step for each tricycle.", "6 × 3 = 18.", errs=[(9, "That is 6 + 3. Each tricycle has 3 wheels.")])),
         (4, num("m3u03s3k02", "6 × 6?", 36, "", "")),
         (9, num("m3u03s3k03", "7 × 9?", 63, "", "")),
         (14, num("m3u03s3k04", "Quick check: 8 × 9?", 72, "", "")),

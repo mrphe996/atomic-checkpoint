@@ -163,7 +163,7 @@ NOTES[(11, "11.2")] = L(
       "Remainder: round down, round up or keep it – the context decides."),
     stops=[
         (0, num("m5u11s2k01", "Before you read on: estimate 150 ÷ 6.", 25, "", "")),
-        (4, num("m5u11s2k02", "Boxes for all 152 eggs?", 26, "", "")),
+        (4, num("m5u11s2k02", "A farm collects 152 eggs. Each box holds 6 eggs. How many boxes are needed for all the eggs?", 26, "What happens to the eggs that do not fill a whole box?", "152 ÷ 6 = 25, remainder 2. The 2 eggs need a box, too: 26 boxes.", errs=[(25, "Those are the full boxes. Where do the other 2 eggs go?")])),
         (9, num("m5u11s2k03", "378 ÷ 3?", 126, "", "")),
         (14, num("m5u11s2k04", "Quick check: 130 children, 8 per minibus. Minibuses?", 17, "", "")),
     ],

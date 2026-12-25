@@ -259,7 +259,7 @@ NOTES[(10, "10.3")] = L(
       "Split tens and ones; multiply both.",
       "Estimate to check."),
     stops=[
-        (0, num("m3u10s3k01", "Before you read on: stickers altogether?", 92, "", "")),
+        (0, num("m3u10s3k01", "A sticker book has 4 pages with 23 stickers on each page. How many stickers are there altogether?", 92, "Split 23 into 20 and 3. Multiply both by 4.", "4 × 20 = 80 and 4 × 3 = 12: 92 stickers.", errs=[(27, "That is 23 + 4. There are 23 stickers on each page."), (82, "4 × 3 = 12. Do not forget the new ten.")])),
         (4, num("m3u10s3k02", "23 × 10?", 230, "", "")),
         (9, num("m3u10s3k03", "18 × 5?", 90, "", "")),
         (14, num("m3u10s3k04", "Quick check: 23 × 4?", 92, "", "")),

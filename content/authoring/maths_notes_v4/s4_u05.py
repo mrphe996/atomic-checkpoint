@@ -63,7 +63,7 @@ NOTES[(5, "5.1")] = L(
       "Factors: divide exactly; find them in pairs.",
       "Know tables to 10 × 10."),
     stops=[
-        (0, num("m4u05s1k01", "Before you read on: chairs in each row if there are 4 rows?", 6, "", "")),
+        (0, num("m4u05s1k01", "A teacher puts 24 chairs in 4 equal rows. How many chairs are in each row?", 6, "Which number times 4 makes 24?", "24 ÷ 4 = 6.", errs=[(20, "That is 24 − 4. Share the chairs between the 4 rows.")])),
         (4, num("m4u05s1k02", "How many factors does 24 have?", 8, "", "")),
         (9, seq("m4u05s1k03", "Factors of 18?", [1, 2, 3, 6, 9, 18], "", "")),
         (14, num("m4u05s1k04", "Quick check: 56 ÷ 7?", 8, "", "")),

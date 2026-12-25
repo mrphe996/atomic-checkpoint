@@ -162,10 +162,10 @@ NOTES[(5, "5.2")] = L(
       "Add every side.",
       "Opposite sides of rectangles are equal."),
     stops=[
-        (0, num("m3u05s2k01", "Before you read on: how far does the ant walk?", 26, "", "")),
+        (0, num("m3u05s2k01", "An ant walks all the way round the edge of a card. The card is 8 cm long and 5 cm wide. How many centimetres does the ant walk?", 26, "The card has 4 edges: two long ones and two short ones.", "8 + 5 + 8 + 5 = 26 cm.", errs=[(13, "That is only two edges. The ant walks round all four."), (40, "That is 8 × 5. The ant walks along the edges, so add them.")])),
         (4, num("m3u05s2k02", "Perimeter of a triangle 3, 4, 5 cm?", 12, "", "")),
         (9, num("m3u05s2k03", "Perimeter of 10 cm by 3 cm?", 26, "", "")),
-        (14, num("m3u05s2k04", "Quick check: rectangle 4 squares by 2 squares?", 12, "", "")),
+        (14, num("m3u05s2k04", "Quick check: a rectangle is 4 cm long and 2 cm wide. What is its perimeter, in centimetres?", 12, "Go all the way round. Add every side.", "4 + 2 + 4 + 2 = 12 cm.", errs=[(6, "That is only two sides. Go all the way round."), (8, "That is 4 × 2. The perimeter goes round the edge, so add the sides.")])),
     ],
     practice={
         "req": [

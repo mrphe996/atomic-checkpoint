@@ -168,7 +168,7 @@ NOTES[(15, "15.2")] = L(
       "Multiples: times-table numbers.",
       "Common multiples: in both lists."),
     stops=[
-        (0, num("m4u15s2k01", "Before you read on: the next patio?", 16, "", "")),
+        (0, num("m4u15s2k01", "A builder makes square patios. The first has 1 tile, the next has 4 tiles and the next has 9 tiles. How many tiles will the next patio have?", 16, "1 × 1, 2 × 2, 3 × 3 …", "4 × 4 = 16.", errs=[(14, "The step grows: + 3, + 5, …")])),
         (4, num("m4u15s2k02", "8 × 8?", 64, "", "")),
         (9, num("m4u15s2k03", "First common multiple of 3 and 5?", 15, "", "")),
         (14, num("m4u15s2k04", "Quick check: the square of 7?", 49, "", "")),

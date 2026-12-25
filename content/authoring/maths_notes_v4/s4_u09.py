@@ -168,8 +168,8 @@ NOTES[(9, "9.2")] = L(
       "Remainder < divisor.",
       "Check by multiplying and adding the remainder."),
     stops=[
-        (0, num("m4u09s2k01", "Before you read on: full teams?", 11, "", "")),
-        (4, num("m4u09s2k02", "Children left over?", 3, "", "")),
+        (0, num("m4u09s2k01", "58 children want to play football. Each team needs 5 players. How many full teams can they make?", 11, "10 teams need 50 children. How many children are left then?", "58 ÷ 5 = 11, remainder 3: 11 full teams.", errs=[(12, "12 teams need 60 children."), (10, "8 children are left then. They can make one more team.")])),
+        (4, num("m4u09s2k02", "58 children make as many teams of 5 as they can. How many children are left over?", 3, "11 teams need 55 children.", "58 − 55 = 3.", errs=[(8, "After 10 teams 8 children are left. They can make one more team.")])),
         (9, num("m4u09s2k03", "72 ÷ 6?", 12, "", "")),
         (14, rem("m4u09s2k04", "Quick check: 38 ÷ 4?", 9, 2, "", "")),
     ],

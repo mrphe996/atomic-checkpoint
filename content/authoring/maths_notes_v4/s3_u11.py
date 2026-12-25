@@ -63,8 +63,8 @@ NOTES[(11, "11.1")] = L(
       "1/4 of 12 = 3; 3/4 of 12 = 9.",
       "Draw groups to check."),
     stops=[
-        (0, num("m3u11s1k01", "Before you read on: strawberries for Sam?", 3, "", "")),
-        (4, num("m3u11s1k02", "Strawberries for Ana?", 9, "", "")),
+        (0, num("m3u11s1k01", "There are 12 strawberries. Sam gets 1/4 of them. How many strawberries does Sam get?", 3, "Share 12 into 4 equal groups.", "12 ÷ 4 = 3.", errs=[(4, "4 is the number of groups. How many are in one group?")])),
+        (4, num("m3u11s1k02", "1/4 of 12 strawberries is 3. Ana gets 3/4 of them. How many strawberries does Ana get?", 9, "Three quarters is three lots of one quarter.", "3 × 3 = 9.", errs=[(3, "That is one quarter. Ana gets three of them.")])),
         (9, num("m3u11s1k03", "2/5 of 30?", 12, "", "")),
         (14, num("m3u11s1k04", "Quick check: 3/4 of 12?", 9, "", "")),
     ],
@@ -261,8 +261,8 @@ NOTES[(11, "11.3")] = L(
       "Keep the bottom.",
       "1 whole = 4/4 = 5/5 = …"),
     stops=[
-        (0, fr("m3u11s3k01", "Before you read on: how much painted?", 3, 5, "", "")),
-        (4, fr("m3u11s3k02", "How much left?", 2, 5, "", "")),
+        (0, fr("m3u11s3k01", "Leo paints 2/5 of a wall on Monday and 1/5 more on Tuesday. What fraction of the wall has he painted?", 3, 5, "The parts are all fifths. Add the top numbers only.", "2/5 + 1/5 = 3/5.", errs=[(0.3, "Do not add the bottom numbers. The parts are still fifths.")])),
+        (4, fr("m3u11s3k02", "Leo has painted 3/5 of a wall. What fraction of the wall is left to paint?", 2, 5, "The whole wall is 5/5.", "5/5 − 3/5 = 2/5.", errs=[(0.6, "That is the part he has painted.")])),
         (9, num("m3u11s3k03", "3/4 + 1/4?", 1, "", "")),
         (14, fr("m3u11s3k04", "Quick check: 2/5 + 1/5?", 3, 5, "", "")),
     ],
