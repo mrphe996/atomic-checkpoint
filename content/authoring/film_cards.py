@@ -255,6 +255,7 @@ note(27, "1.2", 171.4, 179.6, "Only at the end. Not w, x, y: played.", said="dou
 note(27, "3.2", 376.1, 381.3, "You may also hear: made from gold.", said="so made of.")
 note(27, "4.6", 133.2, 136.9, "Fact check: wood does not get harder in water.", said="Surprisingly, for something")   # E87-E89
 note(27, "4.6", 185.7, 200.6, "Fact check: the wood does not get harder. The mud keeps out the air, so it lasts.", said="wood becomes harder")
+note(27, "4.6", 293.7, 296.0, "Wood does not get harder.", y=80, said="Pause the video and answer.")   # the card of the film still shows the old sentence of 4.6-k6: take this line out with the new film
 note(27, "4.6", 324.4, 344.2, "Look at the words, not at the fact: wood does not get harder under water.", said="Wood gets harder")
 note(27, "5.1", 113.8, 119.0, "For verbs. A noun is fine: good at maths.", said="we always use the i n g form")
 note(27, "5.5", 129.9, 133.0, "But long → the longest, new → the newest.", said="Double the last letter")
