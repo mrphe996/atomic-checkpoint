@@ -1117,7 +1117,7 @@
         onDone: () => {
           rec.done = true; if (rec.everWrong) st.stopsWrong[x.q.id] = true; Core.persist(); openStop = null; drawMarks(); drawSide(); bumpXp(); syncUi();
           const cont = el('button', { class: 'btn primary big shine', type: 'button', id: 'continueVideo', onclick: () => { closeQ(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } v.currentTime = x.t; v.play().catch(() => { }); } }, '▶ Keep watching');
-          box.append(el('div', { class: 'controw' }, cont)); setTimeout(() => { try { cont.focus({ preventScroll: true }); box.scrollTop = box.scrollHeight; } catch (e) { } }, 60);
+          box.append(el('div', { class: 'controw' }, cont)); setTimeout(() => { cont.focus({ preventScroll: true }); fitQ(); cont.scrollIntoView({ block: 'nearest' }); }, 100);   // the way on may lie below the edge of a phone (WAY-ON-01)
         } });
       v.pause(); syncUi(); drawSide();
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
@@ -4959,6 +4959,7 @@
   }
   async function render() {
     if (labStop) { try { labStop(); } catch (e) { } labStop = null; }
+    document.body.classList.remove('nofscroll');   // left with Back from the page's own full screen (iPhone): the next page must scroll (FS-BACK-01)
     if (activeVideo) { try { activeVideo.pause(); } catch (e) { } activeVideo = null; }
     if (window.Games) Games.stop();
     clearInterval(timer); const seq = ++renderSeq;
