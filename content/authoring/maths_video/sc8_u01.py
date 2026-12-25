@@ -203,12 +203,12 @@ AT["1.2"] = {"s8u01v2k1": 13.1, "s8u01v2k2": 17.1, "s8u01v2k3": 33.3, "s8u01v2k4
 QS["1.2"] = {
     "s8u01v2k1": cloze("s8u01v2k1q", O3, "Complete the sentence.", "The energy in food is measured in {0} or kilocalories. To keep a healthy body mass, we balance the energy we take in with the energy we {1}.",
                        [["kilojoules", "kJ", "kilojoule"], ["use", "use up", "spend"]], "It is shown on food labels.", "Energy in (kJ from food) should balance energy out (activity and body processes)."),
-    "s8u01v2k2": fill("s8u01v2k2q", O3, "If you take in more energy than you use, how is the extra stored in the body?", ["fat", "as fat", "body fat"],
+    "s8u01v2k2": fill("s8u01v2k2q", O3, "If you take in more energy than you use, how is the extra stored in the body?", ["fat", "as fat", "body fat", "fats", "fat cells", "fat tissue", "fat stores"],
                       "It is the body's main energy store.", "Extra energy is stored as fat.", mis=[(["muscle"], "Extra energy is stored as fat, not muscle.")]),
     "s8u01v2k3": mt("s8u01v2k3q", "M", O3, "Match each person to what they especially need.",
                     [("a growing child", "plenty of calcium and protein for bones and muscles"), ("an older adult", "more vitamin D and fibre"), ("a very active athlete", "more energy from food")],
                     hint="Energy needs depend on age, sex and activity.", reason="Not everyone needs the same amount of each nutrient.", skill="Application"),
-    "s8u01v2k4": fill("s8u01v2k4q", O3, "On a healthy eating plate, what fraction should be fruit and vegetables?", ["half", "1/2", "a half", "one half", "50%"],
+    "s8u01v2k4": fill("s8u01v2k4q", O3, "On a healthy eating plate, what fraction should be fruit and vegetables?", ["half", "1/2", "a half", "one half", "50%", "½", "0.5", "50 percent", "50 per cent"],
                       "It is the biggest part of the plate.", "Half fruit and vegetables, a quarter starchy foods, a quarter protein.", mis=[(["a quarter", "1/4", "quarter"], "A quarter is starchy foods, and a quarter protein. Fruit and vegetables are half.")]),
     "s8u01v2k5": mt("s8u01v2k5q", "M", O3, "Match each kind of malnutrition to its effect.",
                     [("a severe lack of protein", "kwashiorkor"), ("much more energy than is used, for a long time", "obesity"), ("eating too little", "a weak and tired body")],
@@ -291,7 +291,7 @@ VIDEOS["1.2"] = [
 O4 = "O4"
 AT["1.3"] = {"s8u01v3k1": 10.5, "s8u01v3k2": 34.0, "s8u01v3k3": 56.8, "s8u01v3k4": 69.9, "s8u01v3k5": 117.2, "s8u01v3k6": 131.3, "s8u01v3k7": 173.3}
 QS["1.3"] = {
-    "s8u01v3k1": fill("s8u01v3k1q", O4, "About how many hours of good-quality sleep help you feel rested and help your brain work better?", [value(8, "hours", "h", "hrs", "hours a night"), value(9, "hours", "h", "hrs"), value(10, "hours", "h", "hrs"), r"/^\s*(?:about\s+)?8\s*(?:-|–|to)\s*(?:9|10)\s*(?:hours|h|hrs)?\s*\.?\s*$/i"],
+    "s8u01v3k1": fill("s8u01v3k1q", O4, "About how many hours of good-quality sleep help you feel rested and help your brain work better?", [value(8, "hours", "h", "hrs", "hours a night"), value(9, "hours", "h", "hrs"), value(10, "hours", "h", "hrs"), r"/^\s*(?:about\s+)?8\s*(?:-|–|to)\s*(?:9|10)\s*(?:hours|h|hrs)?\s*\.?\s*$/i", "/^\\s*at least\\s+(?:8|eight)\\s*(?:hours|h|hrs)?\\s*\\.?\\s*$/i"],
                       "Most of a night.", "About 8 hours. Teenagers need 8 to 10 hours of good-quality sleep.", skill="Knowledge"),
     "s8u01v3k2": mt("s8u01v3k2q", "M", O4, "Match each kind of exercise to its main benefit.",
                     [("running and jumping", "strengthen the heart"), ("lifting weights", "builds muscle strength"), ("stretching and yoga", "make joints and muscles flexible")],
@@ -304,13 +304,13 @@ QS["1.3"] = {
                     hint="What changes about each beat?", need=2),
     "s8u01v3k5": mt("s8u01v3k5q", "M", O4, "Match each substance in tobacco smoke to its effect.",
                     [("nicotine", "addictive; raises heart rate and blood pressure"), ("carbon monoxide", "reduces the amount of oxygen the blood can carry"), ("tar", "coats the lungs and raises the risk of lung cancer")],
-                    hint="Which one is addictive?", reason="Smoking and vaping are very harmful – to smokers and to people nearby."),
+                    hint="Which one is addictive?", reason="Nicotine makes people addicted, carbon monoxide takes the place of oxygen in the blood, tar coats the lungs."),
     "s8u01v3k6": mc("s8u01v3k6q", "M", O4, "Why does a growing demand for meat affect forests?",
                     ("More land is needed for grazing and animal feed, so forests are cut down.", "Yes – this leads to deforestation."),
                     [("Cattle eat the trees.", "Cattle eat grass and feed; the land is cleared to grow it."), ("Meat factories are built in forests.", "The main cause is land for grazing and feed."),
                      ("Methane from cattle kills trees.", "Methane is a greenhouse gas; the forests are lost because land is cleared.")],
                     hint="Where do the cattle and their food grow?", reason="More meat → more land for grazing and feed → deforestation.", skill="Reasoning"),
-    "s8u01v3k7": fill("s8u01v3k7q", O4, "Which nutrient is needed for the growth and repair of cells?", ["protein", "proteins"],
+    "s8u01v3k7": fill("s8u01v3k7q", O4, "Which nutrient is needed for the growth and repair of cells?", ["protein", "proteins", "/^\\s*proteins?\\s+(?:is|are)\\s+needed\\b(?!.*\\bnot\\b).*$/i"],
                       "Meat, fish, eggs and beans are rich in it.", "Proteins are needed for growth and repair.", mis=[(["carbohydrates", "carbohydrate"], "Carbohydrates give energy; proteins build and repair.")]),
 }
 

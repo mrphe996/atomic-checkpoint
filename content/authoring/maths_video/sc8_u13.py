@@ -28,16 +28,16 @@ QS["13.1"] = {
                     [("at an angle the same light/energy spreads over a bigger area", ["spread|bigger area|larger area|angle"]), ("near the poles the Sun's rays arrive at a low angle, so less energy per area / colder", ["pole|low angle|less energy|colder|cold"])],
                     "The tilted torch spreads the same light over a bigger area, so each square gets less. Near the poles the Sun's rays arrive at a low angle, so their energy is spread out and it is colder.",
                     hint="Compare the two patches of light.", need=2),
-    "s8u13v1k6": fill("s8u13v1k6q", "O2", "The further a place is from the equator, the ______ its climate.", ["cooler", "colder", "cold", "cool"],
+    "s8u13v1k6": fill("s8u13v1k6q", "O2", "The further a place is from the equator, the ______ its climate.", ["cooler", "colder", "cold", "cool", "less warm", "less hot"],
                       "Think of the poles.", "Further from the equator → the rays are spread out → cooler climate.", mis=[(["warmer", "hotter"], "The equator is hottest; it gets cooler towards the poles.")]),
-    "s8u13v1k7": fill("s8u13v1k7q", "O2", "Name one of the four main factors that affect climate.", ["latitude", "/latitude|altitude|relief|water mass|height|distance from the equator|mountain|near the sea|ocean|large body of water/i"],
-                      "Think: distance from the equator, height, landscape, water.", "Latitude, altitude, relief and water mass all affect climate."),
+    "s8u13v1k7": fill("s8u13v1k7q", "O2", "Name one of the four main factors that affect climate.", ["latitude", "/latitude|altitude|relief|water mass|height|distance from the equator|mountain|near the sea|ocean|large body of water/i", "/\\belevation\\b|\\bhow high\\b|\\bhow (?:far|close|near)\\b.*\\b(?:equator|sea|ocean|coast|water)\\b|\\b(?:distance|nearness|closeness)\\b.*\\b(?:equator|sea|ocean|coast|water)\\b|\\b(?:near|by|close to|next to) (?:the )?(?:sea|ocean|coast|water)\\b|\\bbod(?:y|ies) of water\\b/i", "the sea", "seas", "water", "landscape", "hills"],
+                      "Why is Singapore hot all year? And why is there always snow on Mount Everest?", "Latitude, altitude, relief and water mass all affect climate.", mis=[(["longitude"], "Longitude says how far east or west a place is. Which line tells you how far it is from the equator?")]),
 }
 
 # ---------------------------------------------------------------- 13.2 Earth's climate cycles and climate change
 AT["13.2"] = {"s8u13v2k1": 15.4, "s8u13v2k2": 30.3, "s8u13v2k3": 45.5, "s8u13v2k4": 78.2, "s8u13v2k5": 90.6, "s8u13v2k6": 127.2, "s8u13v2k7": 158.1}
 QS["13.2"] = {
-    "s8u13v2k1": fill("s8u13v2k1q", "O3", "What are the cold periods in Earth's history called?", ["ice ages", "ice age", "glacials", "glacial periods"],
+    "s8u13v2k1": fill("s8u13v2k1q", "O3", "What are the cold periods in Earth's history called?", ["ice ages", "ice age", "glacials", "glacial periods", "glaciations"],
                       "There have been five major ones.", "Cold periods are ice ages – and we are in the fifth."),
     "s8u13v2k2": mt("s8u13v2k2q", "M", "O3", "Match each period to what happens.",
                     [("glacial", "colder; glaciers spread and sea levels fall"), ("interglacial", "warmer; ice melts and sea levels rise")],
@@ -55,7 +55,7 @@ QS["13.2"] = {
                     [("light passes in, but the lid stops warm air escaping / traps heat", ["trap|escap|lid|stop"]), ("greenhouse gases let sunlight in but trap heat that Earth gives off", ["greenhouse|carbon dioxide|methane|atmosphere"])],
                     "Light passes through the lid and warms the jar, but the lid stops the warm air escaping, so heat builds up. Greenhouse gases let sunlight in but trap some of the heat Earth gives off, keeping it warmer.",
                     hint="What does the lid act like?", need=2),
-    "s8u13v2k7": fill("s8u13v2k7q", "O4", "Name one greenhouse gas.", ["carbon dioxide", "methane", "CO2", "CH4", "water vapour", "water vapor", "nitrous oxide", "ozone"],
+    "s8u13v2k7": fill("s8u13v2k7q", "O4", "Name one greenhouse gas.", ["carbon dioxide", "methane", "CO2", "CH4", "water vapour", "water vapor", "nitrous oxide", "ozone", "CFCs", "steam", "/^\\s*(?:(?:carbon dioxide|co2|co₂|methane|ch4|ch₄|water vapou?r|nitrous oxide|ozone|cfcs?)(?:\\s+gas)?(?:\\s*(?:,|and|or|&)\\s*|\\s*\\.?\\s*$)){2,4}$/i"],
                       "One comes from burning fuels; one from farm animals.", "Carbon dioxide and methane are greenhouse gases."),
 }
 

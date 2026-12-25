@@ -388,10 +388,14 @@
     for (let j = 0, v = Y.min; v <= Y.max + 1e-9; j++, v += Y.step) s += L(px0, sy(v), px1, sy(v), { w: 0.6, c: '#D6E0EE' }) + (j % ky ? '' : T(px0 - 8, sy(v) + 4, +v.toFixed(3), { size: 11, anchor: 'end' }));
     s += L(px0, py0, px1, py0) + L(px0, py0, px0, py1) + T((px0 + px1) / 2, 314, X.label, { size: 12, bold: true }) + T(16, (py0 + py1) / 2, Y.label, { size: 12, bold: true, rot: -90 });
     const cols = [C.blue, C.red, C.dgreen, C.orange];
+    // a name stands over the end of its line; where two would lie on top of each other the lower line has its name under its end, clear of the line itself (NAMES-OVER-01)
+    const ends = (o.series || []).map(sr => { if (!sr.label) return null; const P = sr.pts.map(p => [sx(p[0]), sy(p[1])]), [x, y] = P[P.length - 1], x0 = x - 6 - String(sr.label).length * 7.5, i = P.findIndex(p => p[0] > x0), a = P[Math.max(0, i - 1)], b = P[i];
+      return { x0, x: x - 6, y, low: Math.max(a[1] + (b[1] - a[1]) * Math.max(0, x0 - a[0]) / (b[0] - a[0] || 1), ...P.slice(i).map(p => p[1])) }; });
+    const under = (n, k) => ends.some((e, j) => e && j !== k && Math.abs(e.y - n.y) < 14 && e.x0 < n.x && n.x0 < e.x && (n.y > e.y || n.y === e.y && k > j));
     (o.series || []).forEach((sr, k) => { const c = sr.c || cols[k % 4]; if (sr.line !== false) s += `<path d="${sr.pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5" ${sr.dash ? 'stroke-dasharray="7 5"' : ''}/>`;
       if (sr.dots !== false) sr.pts.forEach(p => { s += `<path d="M${sx(p[0]) - 5} ${sy(p[1]) - 5} l10 10 M${sx(p[0]) + 5} ${sy(p[1]) - 5} l-10 10" stroke="${c}" stroke-width="2"/>`; });
       if (sr.names) sr.pts.forEach((p, i) => { if (sr.names[i]) s += T(sx(p[0]) - 10, sy(p[1]) - 10, sr.names[i], { size: 14, bold: true }); }); // point letters (A, B …)
-      if (sr.label) { const p = sr.pts[sr.pts.length - 1]; s += T(sx(p[0]) - 6, sy(p[1]) - 10, sr.label, { size: 13, bold: true, fill: c, anchor: 'end' }); } });
+      const n = ends[k]; if (n) s += T(n.x, under(n, k) ? n.low + 18 : n.y - 10, sr.label, { size: 13, bold: true, fill: c, anchor: 'end' }); });
     return { svg: W(s), a: {} };
   };
   // bar chart
