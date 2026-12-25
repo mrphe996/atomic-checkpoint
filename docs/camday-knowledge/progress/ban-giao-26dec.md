@@ -47,6 +47,11 @@ Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 l�
 | Bảng tuần hoàn trong phòng thi | Cột 1–6 không cuộn tới được trên điện thoại, iPad đứng | Bắt đầu từ cột 1 | `e2e_progress`; TĐ |
 | Đăng nhập ở máy khác | Phòng luyện tập và phòng thi vẫn mở, làm tiếp không được lưu | Phòng tự đóng, trang đăng nhập nói lý do | `e2e_device` 10/10; TĐ |
 | Câu đúng bị chấm sai | “20 °C”, “g per cm³”, “80 cm”, “about 8 hours”, “It is 45” trong phim… | Bộ chấm và danh sách câu trả lời của 357 câu gõ trong phim | Mục 4 |
+| Gợi ý nói luôn đáp án | Sau lần sai thứ nhất, 51 gợi ý ở Science 7, 83 ở Science 8–9 và 18 ở Toán 5–9 nói ra đáp án nên lần thử thứ hai chỉ là chép lại | Gợi ý chỉ chỗ cần nhìn hoặc hỏi bước nhỏ hơn. Câu điền ô trống chỉ nhắc về ô đang sai | HINT-TELLS-01: bộ chấm tự đọc mọi gợi ý của 1 367 câu gõ |
+| Kiến thức sai ở Science 8 14.3 | “Cánh buồm Mặt Trời được gió Mặt Trời đẩy” ở phim, bài đọc, luyện tập, sơ đồ, sách in. Thật ra là ánh sáng đẩy | Đã sửa mọi chỗ trên trang; trên phim có dòng đúng, câu nói chờ thu giọng | MÃ |
+| Tên hai đường trên đồ thị đè lên nhau | 19 đồ thị đường ở Science 7–9, có đề Unit Test | Tên đường thấp nằm dưới đường | NAMES-OVER-01; vẽ lại cả 1 256 đồ thị để so |
+| Bảng tên đảo ở giao diện tối | Chữ trắng trên nền trắng, không đọc được tên bài (Stage 1–6) | Bản đồ giữ màu sáng | Xem trên Chrome |
+| Menu tài khoản, Stages, danh sách bài học trên iPhone | Chạm ra ngoài không đóng; danh sách che luôn nút của chính nó | Chạm ra ngoài là đóng; có nút Close | `e2e_ui` U30, U31 |
 | Câu sai được chấm đúng | “not steel”, “steel and aluminium”, “30 km” cho câu hỏi vận tốc | Phủ định và nêu cả hai đáp án không được điểm | Mục 4 |
 | Câu hỏi hỏi điều phim chưa nói, hoặc khác điều lời nói vừa hỏi | 10 và 17 bài Science 7–9 | Hỏi đúng điều vừa nói; câu đổi đáp án có mã riêng, bài đã xong vẫn là đã xong | `film-cards.test.mjs`; MÃ |
 | Câu hỏi thiếu bảng, đồ thị, số liệu | 16 câu cần bảng hay đồ thị bị thẻ che; 199 câu Toán 3–9 chỉ có số liệu trong phim (“how many stickers?”); hai câu lấy đáp án khác với phim | Bảng, đồ thị, số liệu nằm ngay trên câu hỏi, kèm gợi ý và lời giải | HIDDEN-TABLE-01, HIDDEN-NUMBER-01, OTHER-ANSWER-01; MÃ |
@@ -89,7 +94,7 @@ Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching�
 | Việc | Vì sao | Cần gì |
 |---|---|---|
 | 14 phim vẽ lại chưa vào kho | Chờ tải lên | Thầy Nghĩa tải thư mục `CamDay-phim-ve-lai` |
-| 74 câu cần thu lại giọng, 4 126 ký tự (31 câu nên thu ngay: 1 713) | Lời nói sai hoặc quá hẹp; trên hình đã có dòng đúng | Thầy Nghĩa duyệt câu và ký tự |
+| 75 câu cần thu lại giọng, 4 205 ký tự (32 câu nên thu ngay: 1 792) | Lời nói sai hoặc quá hẹp; trên hình đã có dòng đúng | Thầy Nghĩa duyệt câu và ký tự |
 | Sáu phim Science vượt 30 s hoặc 15% | Vượt mức cho phép | Thầy Nghĩa |
 | T02, câu về máu ở Science 8 2.3 | Lệnh yêu cầu giáo viên duyệt | Giáo viên môn |
 | Sách in | 171 tập khác bài học hiện tại, phần lớn từ các đợt trước | In lại và đưa lên kho tài liệu cùng đợt phát hành |
@@ -109,4 +114,17 @@ python3 tests/e2e_exp.py               # 78 thí nghiệm bằng chạm, bàn ph
 python3 content/authoring/film_cards.py --check; python3 content/authoring/film_rev.py
 ```
 
-KETQUA
+Kết quả trên bản cuối của nhánh (đêm 26/12):
+
+| Phép thử | Kết quả |
+|---|---|
+| `tests/*.test.mjs` (không có `api`, cần đáp án riêng tư) | 174/174 |
+| `check_sci_video`, `check_maths_video`, `stop_answers`, `marker_scan`, `film_cards --check` | 147 bài, 66 bài, 1 638 câu trả lời: 0 lỗi |
+| `e2e_exp` (chạm, nằm ngang, bàn phím) | 78/78, 13/13, 78/78 |
+| `e2e` · `e2e_ui` · `e2e_mobile` · `e2e_progress` | 74/74 · 34/34 · 142/142 · 78/78 |
+| `e2e_film_cards` · `e2e_sci_video` · `e2e_core_stops` · `e2e_rewatch` · `e2e_film_load` | 627/627 · 296/296 · 26/26 · 15/15 · 27/27 |
+| `e2e_eou` · `e2e_maths_book` · `e2e_maths` · `e2e_study` · `e2e_homework` · `e2e_device` · `e2e_profile` | 955/955 · 98/98 · 20/20 · 11/11 · 9/9 · 10/10 · 13/13 |
+| Máy chủ thử `api-trial` | 762 đề, 0 đề thiếu; chạy đúng bộ chấm của trang |
+| Tệp trên trang thử | app, bộ chấm, thí nghiệm, kiểu chữ và bốn tệp bài học: giống hệt nhánh |
+
+Chưa chạy: `api.test.mjs` và mọi thứ cần điện thoại thật, tiếng thật, học sinh thật.
