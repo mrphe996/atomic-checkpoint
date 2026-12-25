@@ -14,7 +14,7 @@ O = "O1"
 AT["11.1"] = {"s8u11v1k1": 38.7, "s8u11v1k2": 50.2, "s8u11v1k3": 65.5, "s8u11v1k4": 78.6, "s8u11v1k5": 110.7, "s8u11v1k6": 129.3, "s8u11v1k7": 185.4}
 QS["11.1"] = {
     "s8u11v1k1": fill("s8u11v1k1q", O, "Two North poles are brought together. Do they attract or repel?", ["repel", "they repel", "repulsion", "push apart", "repelled", "push away", "push each other away"],
-                      "Like poles…", "Like poles repel; unlike poles attract.", mis=[(["attract"], "North and North are like poles, so they repel.")]),
+                      "Like poles…", "Like poles repel; unlike poles attract.", mis=[(["attract"], "Unlike poles attract. Are North and North like poles or unlike poles?")]),
     "s8u11v1k2": cloze("s8u11v1k2q", O, "Complete the list of magnetic materials.", "iron, nickel, {0} and {1}",
                        [["cobalt", "steel"], ["steel", "cobalt"]], "One is an alloy of iron.", "Iron, nickel, cobalt and steel are magnetic; copper and aluminium are not."),
     "s8u11v1k3": mt("s8u11v1k3q", "M", O, "Match each kind of magnet to its description.",
@@ -29,7 +29,7 @@ QS["11.1"] = {
                     hint="Which metals stayed on the table?", need=2),
     "s8u11v1k6": fill("s8u11v1k6q", O, "Where is the magnetic field of a bar magnet strongest?", ["at the poles", "poles", "the poles", "at the ends", "ends", "/^\\s*(?:it is strongest\\s+|it is\\s+)?(?:at |near |close to |by |around )?(?:(?:the|its|both|two)\\s+){0,2}(?:(?:north|n)(?: pole)? and (?:the )?(?:south|s)\\s+)?(?:poles?|ends?)(?:\\s+of the magnet)?\\s*\\.?\\s*$/i"],
                       "Where are the field lines closest together?", "The field lines are closest together at the poles, so the field is strongest there.",
-                      mis=[(["in the middle", "middle", "centre"], "The field is weakest in the middle; field lines bunch together at the poles.")]),
+                      mis=[(["in the middle", "middle", "centre"], "The field is weakest in the middle, where the field lines are far apart. Where are they closest together?")]),
     "s8u11v1k7": mt("s8u11v1k7q", "M", O, "Match each to how Earth's magnetic field helps.",
                     [("a compass", "its needle points north"), ("migrating birds", "use it to navigate"), ("fast charged particles from the Sun", "the field protects us from them")],
                     hint="Earth's field is shaped like a bar magnet's.", reason="Moving molten metal in the outer core makes Earth's field."),
@@ -57,7 +57,7 @@ QS["11.2"] = {
                     [("10 turns", "3 clips"), ("20 turns", "6 clips"), ("30 turns", "9 clips")],
                     hint="The points rise in an almost straight line.", reason="More turns → more paper clips, in proportion.", skill="Data"),
     "s8u11v2k7": fill("s8u11v2k7q", O, "Use the pattern (10 turns → 3 clips). How many clips would you expect with 60 turns?", [value(18, "clips", "paper clips")],
-                      "Each 10 turns picks up about 3 more clips.", "60 turns is 6 × 10 turns, so about 6 × 3 = 18 clips.", mis=[([value(12)], "Check: 30 turns → 9 clips, so 60 turns → 18.")], skill="Data"),
+                      "Each 10 turns picks up about 3 more clips.", "60 turns is 6 × 10 turns, so about 6 × 3 = 18 clips.", mis=[([value(12)], "12 clips would be right for 40 turns. Go on with the pattern to 50 and 60 turns.")], skill="Data"),
 }
 
 # ---------------------------------------------------------------- 11.3 Uses of electromagnets

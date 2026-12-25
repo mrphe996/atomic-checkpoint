@@ -46,7 +46,7 @@ QS["6.2"] = {
                     [("potassium", "whizzes around violently; the hydrogen may burn"), ("sodium", "reacts violently, but less than potassium"), ("calcium", "reacts steadily, forming a milky precipitate")],
                     hint="Potassium is the most reactive.", reason="The more reactive the metal, the more violent the reaction with water."),
     "s8u06v2k3": fill("s8u06v2k3q", O, "The solutions made when metals react with water are tested with Universal Indicator. Are they acidic, neutral or alkaline?", ["alkaline", "alkali", "alkalis", "alkaline solution", "alkaline solutions"],
-                      "Universal Indicator turns blue or purple in them.", "Metal hydroxide solutions are alkaline.", mis=[(["acidic", "acid"], "Metal hydroxides are alkalis.")]),
+                      "Universal Indicator turns blue or purple in them.", "Metal hydroxide solutions are alkaline.", mis=[(["acidic", "acid"], "Acids turn Universal Indicator red, but these solutions turn it blue or purple. What does that mean?")]),
     "s8u06v2k4": fill("s8u06v2k4q", O, "What do we call a result that does not fit a pattern?", ["anomaly", "an anomaly", "anomalous result", "anomalous", "outlier"],
                       "It starts with 'anom…'.", "A result that does not fit a pattern is called an anomaly."),
     "s8u06v2k5": ms("s8u06v2k5q", "M", O, "Select ALL the metals that do not react with water or steam.", ["copper", "silver", "gold"],

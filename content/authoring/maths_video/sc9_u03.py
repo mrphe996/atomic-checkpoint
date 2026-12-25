@@ -84,7 +84,7 @@ QS["3.3"] = {
                     hint="Which one was decided before you were born?", reason="Eye colour is inherited. A scar and a language come from what happens to you after you are born."),
     "s9u03v3k7": cloze("s9u03v3k7q", O, "Complete the conclusion about the height data.", "Height is {0} variation, because it can be any value in a range. It is caused by {1} genes and the environment.",
                        [["continuous"], ["both"]], "Blood group is discontinuous: only a few set groups.", "Height is continuous and is affected by both genes and environment (e.g. nutrition).",
-                       mis=[(["discontinuous"], "Height can be any value, like 152.3 cm, so it is continuous.")], skill="Data"),
+                       mis=[(["discontinuous"], "Discontinuous data fall into a few separate groups. Can height also be 152.3 cm?")], skill="Data"),
 }
 
 # ---------------------------------------------------------------- 3.4 Natural selection
@@ -103,7 +103,7 @@ QS["3.4"] = {
                     hint="Who survives to have offspring?", need=2),
     "s9u03v4k4": cloze("s9u03v4k4q", O, "Complete the mouse example.", "Owls spot the {0} grey mice more easily at night, so the {1} grey mice survive and pass on their fur colour.",
                        [["light", "pale"], ["dark"]], "Which colour shows up at night?", "Dark mice survive and breed, so over generations almost all the mice become dark.",
-                       mis=[(["dark"], "The owls find the LIGHT mice more easily.")], skill="Application"),
+                       mis=[(["dark"], "Dark fur is hard for an owl to see. Which mice do the owls find more easily?")], skill="Application"),
     "s9u03v4k5": mt("s9u03v4k5q", "M", O, "Match each part of Darwin's theory to its meaning.",
                     [("individuals vary", "members of a species are not all the same"), ("more are born than can survive", "there is competition for food and space"),
                      ("favourable variations", "those individuals survive and pass them on"), ("over a very long time", "new species can form")],

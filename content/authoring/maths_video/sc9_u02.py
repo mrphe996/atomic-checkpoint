@@ -15,7 +15,7 @@ QS["2.1"] = {
                     [("lungs", "carbon dioxide and water vapour"), ("skin", "water, salts and a little urea, in sweat"), ("kidneys", "excess water, salts and urea, in urine")],
                     hint="Breath, sweat, urine.", reason="Excretion removes waste made by metabolism."),
     "s9u02v1k2": fill("s9u02v1k2q", "O1", "Urea is made when the body breaks down which nutrient?", ["protein", "proteins"],
-                      "Eating more of it than you need means more urea.", "Urea comes from breaking down proteins.", mis=[(["fat", "fats", "carbohydrate"], "Urea contains nitrogen, which comes from proteins.")]),
+                      "Eating more of it than you need means more urea.", "Urea comes from breaking down proteins.", mis=[(["fat", "fats", "carbohydrate"], "Urea contains nitrogen, but fats and carbohydrates do not. Which nutrient does?")]),
     "s9u02v1k3": mc("s9u02v1k3q", "M", "O1", "PREDICT: a student breathes out gently onto a cold mirror. What will appear?",
                     ("a misty patch of tiny water droplets", "Yes – water vapour in the breath condenses."), [("nothing at all", "Breathed-out air contains water vapour."), ("a white powder", "The mist is water, which slowly disappears."),
                                                                                                        ("ice crystals", "The mirror is cold, not freezing.")],
@@ -34,8 +34,8 @@ QS["2.1"] = {
                     [("ureter", "carries urine from a kidney to the bladder"), ("bladder", "stores urine"), ("urethra", "urine leaves the body through it"), ("renal vein", "carries cleaned blood away from the kidney")],
                     hint="Ureter: kidney → bladder. Urethra: bladder → out.", reason="Kidneys → ureters → bladder → urethra.", skill="Knowledge"),
     "s9u02v1k7": cloze("s9u02v1k7q", "O4", "Complete how a kidney works.", "Blood enters through the renal {0}. The kidney filters out urea, excess water and excess {1}. Clean blood leaves through the renal {2}.",
-                       [["artery"], ["salts", "salt"], ["vein"]], "Arteries in, veins out.", "Renal artery in → filtering → renal vein out; urine goes to the bladder.",
-                       mis=[(["vein"], "Blood ENTERS the kidney through the renal artery.")]),
+                       [["artery"], ["salts", "salt"], ["vein"]], "Which vessel brings blood from the heart, and which one takes it back? What is in sweat besides water and urea?", "Renal artery in → filtering → renal vein out; urine goes to the bladder.",
+                       mis=[(["vein"], "Veins take blood back to the heart. Which vessel brings it from the heart to the kidney?")]),
 }
 
 

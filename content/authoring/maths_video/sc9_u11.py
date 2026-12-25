@@ -35,7 +35,7 @@ QS["11.1"] = {
                       "Sound travels at about 343 m/s in air and 1480 m/s in water, so it is about {0} times as fast in water. It is fastest in steel, because there the particles are {1}. It is slowest in air, because there they are {2}.",
                       [["4", value(4, "times", "x", "×"), "4.3", "/^\\s*(?:(?:about|around|roughly)\\s+)?(?:4|four|4[.,]3\\d*)\\s*(?:times|x|×)?\\s*\\.?\\s*$/i"], ["closest together", "very close together", "close together", "close", "closest", "close to each other", "packed closely together", "closely packed", "tightly packed", "touching", "/^(?!.*\\b(?:not|far|further|furthest|farther|apart|less)\\b)(?=.*\\b(?:clos\\w*|tight\\w*|near\\w*|touching|packed)\\b).*/i"],
                        ["far apart", "furthest apart", "farthest apart", "very far apart", "further apart", "spread out", "widely spaced", "not close together", "/^(?!.*\\bnot (?:far|spread|very far)\\b)(?=.*\\b(?:far|further|furthest|farther|farthest|apart|spread|spaced|not (?:very |so )?close|less close)\\b).*/i"]],
-                      "Divide 1480 by 343. Then think: how close are the particles in a solid and in a gas?", "1480 ÷ 343 ≈ 4. The closer the particles, the faster they pass the vibrations on: fastest in solids, then liquids, then gases.",
+                      "Divide 1480 by 343. Then think: how are the particles arranged in a solid, and how in a gas?", "1480 ÷ 343 ≈ 4. The closer the particles, the faster they pass the vibrations on: fastest in solids, then liquids, then gases.",
                       mis=[([value(1137)], "That is the difference. 'How many times' means divide.")], skill="Reasoning"),
 }
 
@@ -54,7 +54,7 @@ QS["11.2"] = {
                                                                                                 ("They have a lower frequency.", "Lower frequency gives lower pitch."), ("They travel faster.", "All sounds travel at the same speed in air.")],
                     hint="Pitch depends on the number of waves per second.", reason="Frequency (Hz) decides pitch.", skill="Application"),
     "s9u11v2k5": fill("s9u11v2k5q", "O3", "Humans hear from about 20 Hz up to about how many hertz?", [value(20000, "Hz", "hertz"), "/^\\s*(?:about |up to )?20\\s*(?:khz|kilohertz)\\s*\\.?\\s*$/i"],
-                      "It is a thousand times 20 Hz.", "About 20 to 20 000 Hz.", mis=[([value(200), value(2000)], "It is much higher: about twenty thousand hertz.")]),
+                      "It is a thousand times 20 Hz.", "About 20 to 20 000 Hz.", mis=[([value(200), value(2000)], "It is much higher: a thousand times the lowest frequency, 20 Hz.")]),
     "s9u11v2k6": mt("s9u11v2k6q", "M", "O3", "Match each sound to its typical loudness.",
                     [("a whisper", "30 dB"), ("normal conversation", "60 dB"), ("a lawnmower", "90 dB"), ("an emergency siren", "120 dB"), ("a jet taking off", "140 dB")],
                     hint="Quietest to loudest.", reason="The decibel scale runs from rustling leaves to a jet taking off.", skill="Data"),
@@ -73,7 +73,7 @@ QS["11.4"] = {
                     "When the waves are in phase, crests line up with crests, so their amplitudes add together. A bigger amplitude makes a louder sound.",
                     hint="What happens to the amplitudes?", need=2),
     "s9u11v4k2": fill("s9u11v4k2q", O, "Waves in phase add together. What is this kind of interference called?", ["constructive", "constructive interference"],
-                      "It 'builds up' the sound.", "Constructive interference – used in some hearing aids.", mis=[(["destructive"], "Destructive interference cancels sound. Adding up is constructive.")]),
+                      "It 'builds up' the sound.", "Constructive interference – used in some hearing aids.", mis=[(["destructive"], "Destructive interference cancels sound. Which word is the opposite of 'destructive'?")]),
     "s9u11v4k3": fill("s9u11v4k3q", O, "Waves out of phase: crests meet troughs and cancel out. What is this called?", ["destructive", "destructive interference"],
                       "It 'destroys' the sound.", "Crests meet troughs, so the two waves cancel each other."),
     "s9u11v4k4": mc("s9u11v4k4q", "M", O, "How do noise-cancelling headphones work?",

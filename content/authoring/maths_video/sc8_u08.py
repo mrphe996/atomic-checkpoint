@@ -86,7 +86,7 @@ VIDEOS["8.2"] = [
 QS["8.2"] = {
     "s8u08v2k1": cloze("s8u08v2k1q", O, "Complete the sentence about the variables on a distance–time graph.", "You choose when to take each reading, so time is the {0} variable and goes on the horizontal axis. You measure the distance at each time, so distance is the {1} variable.",
                        [["independent"], ["dependent"]], "Which one do you choose, and which one do you find out?", "Time is the independent variable (horizontal axis); distance is the dependent variable (vertical axis).",
-                       mis=[(["dependent"], "You choose the times, so time is the independent variable.")]),
+                       mis=[(["dependent"], "The dependent variable is the one you measure. Do you measure the times, or do you choose them?")]),
     "s8u08v2k3": mc("s8u08v2k3q", "M", O, "The red car goes twice as fast as the blue car. Predict: how will the red car's line look?", ("Steeper than the blue line.", "Yes – it covers more distance in each second, so its line climbs faster."),
                     [("Less steep than the blue line.", "A faster car covers more metres each second, so its line climbs faster, not slower."),
                      ("Exactly the same as the blue line.", "The lines are the same only if the speeds are the same."), ("Flat.", "A flat line means the car is not moving.")],
@@ -387,7 +387,7 @@ VIDEOS["8.4"] = [
 ]
 
 QS["8.4"] = {
-    "s8u08v4k1": fill("s8u08v4k1q", O4, "Which force has the bigger moment: 30 N at 0.5 m from the pivot, or 50 N at 0.2 m? Type the bigger moment, in N m.", [value(15, "N m", "Nm", "newton metres", "newton meters", "N·m")], "Work out force × distance for both.", "30 × 0.5 = 15 N m; 50 × 0.2 = 10 N m. The smaller force has the bigger moment: 15 N m.", skill="Reasoning", mis=[([value(30, "N", "newtons"), "the 30 N force", "30 N force"], "Yes, that force. Now type its moment: 30 × 0.5."), ([value(10, "N m", "Nm", "newton metres", "newton meters", "N·m")], "That is the moment of the 50 N force. Compare: 30 × 0.5 = 15.")]),
+    "s8u08v4k1": fill("s8u08v4k1q", O4, "Which force has the bigger moment: 30 N at 0.5 m from the pivot, or 50 N at 0.2 m? Type the bigger moment, in N m.", [value(15, "N m", "Nm", "newton metres", "newton meters", "N·m")], "Work out force × distance for both.", "30 × 0.5 = 15 N m; 50 × 0.2 = 10 N m. The smaller force has the bigger moment: 15 N m.", skill="Reasoning", mis=[([value(30, "N", "newtons"), "the 30 N force", "30 N force"], "Yes, that force. Now type its moment: 30 × 0.5."), ([value(10, "N m", "Nm", "newton metres", "newton meters", "N·m")], "That is the moment of the 50 N force. Now work out 30 × 0.5 and compare.")]),
     "s8u08v4k2": fill("s8u08v4k2q", O4, "A 50 N force acts 0.4 m from a pivot. What is its moment, in N m?", [value(20, "N m", "Nm", "newton metres", "newton meters", "N·m")], "moment = force × distance", "50 × 0.4 = 20 N m.",
                       mis=[([value(125), value(0.008)], "Multiply the force by the distance.")], skill="Application"),
     "s8u08v4k3": mc("s8u08v4k3q", "M", O4, "Two coins sit 10 cm left of a pivot; one coin sits 10 cm right. Predict: what does the ruler do?", ("It tips to the left (anticlockwise).", "Yes – the left side has the bigger moment: 2 coins × 10 cm."),

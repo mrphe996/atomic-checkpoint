@@ -85,7 +85,7 @@ NOTES[(1, "1.1")] = L(
         (4, num("m7u01s1k02", "Work out −2 − (−9).", 7, "Subtracting −9 is adding 9.", "−2 + 9 = 7.", errs=[(-11, "That is −2 − 9. Subtracting a negative means adding.")])),
         (9, num("m7u01s1k03", "It is 15 °C in Lima and −8 °C in Moscow. How many degrees warmer is Lima?", 23, "Higher − lower.", "15 − (−8) = 15 + 8 = 23.",
                 errs=[(7, "15 − 8 = 7 forgets that −8 is below zero.")])),
-        (14, num("m7u01s1k04", "Quick check: work out −6 + (−7).", -13, "Adding a negative means subtracting.", "−6 − 7 = −13.", errs=[(1, "Adding −7 moves LEFT."), (13, "Both are negative: the answer is −13.")])),
+        (14, num("m7u01s1k04", "Quick check: work out −6 + (−7).", -13, "Adding a negative means subtracting.", "−6 − 7 = −13.", errs=[(1, "Adding −7 moves LEFT."), (13, "Both numbers are negative. Is the answer to the left or to the right of 0?")])),
     ],
     practice={
         "req": [
@@ -331,10 +331,10 @@ NOTES[(1, "1.3")] = L(
       "Problems about things 'happening together again' or 'equal packs' use the LCM."),
     stops=[
         (0, num("m7u01s3k01", "Before you go on: buses leave every 6 and every 8 minutes, together at 9:00. After how many minutes do they next leave together?", 24, "Find a number in both tables.", "6, 12, 18, 24 and 8, 16, 24: after 24 minutes.",
-                errs=[(48, "48 works, but 24 comes first."), (14, "Add? No – find a common multiple.")])),
-        (3, num("m7u01s3k02", "Find the LCM of 8 and 12.", 24, "Multiples of 12: 12, 24 …", "24 ÷ 8 = 3 ✓.", errs=[(96, "Common, but not lowest."), (4, "That is the HCF.")])),
+                errs=[(48, "48 works, but a smaller number does, too. Look at both tables again."), (14, "Add? No – find a common multiple.")])),
+        (3, num("m7u01s3k02", "Find the LCM of 8 and 12.", 24, "Multiples of 12: 12, … Which is the first that is also a multiple of 8?", "24 ÷ 8 = 3 ✓.", errs=[(96, "Common, but not lowest."), (4, "That is the HCF.")])),
         (9, num("m7u01s3k03", "Find the LCM of 3, 5 and 6.", 30, "LCM of 5 and 6 first.", "LCM(5, 6) = 30, and 3 divides 30.", errs=[(90, "Not the lowest.")])),
-        (14, num("m7u01s3k04", "Quick check: find the LCM of 9 and 15.", 45, "Multiples of 15: 15, 30, 45.", "45 ÷ 9 = 5 ✓.", errs=[(135, "Not the lowest."), (3, "That is the HCF.")])),
+        (14, num("m7u01s3k04", "Quick check: find the LCM of 9 and 15.", 45, "Multiples of 15: 15, 30, … Which is the first that is also a multiple of 9?", "45 ÷ 9 = 5 ✓.", errs=[(135, "Not the lowest."), (3, "That is the HCF.")])),
     ],
     practice={
         "req": [
@@ -450,9 +450,9 @@ NOTES[(1, "1.4")] = L(
     stops=[
         (0, num("m7u01s4k01", "Before you go on: 24 sweets and 36 stickers go into identical bags with none left over. Greatest number of bags?", 12, "Find a number that divides both.", "12 divides 24 and 36.",
                 errs=[(6, "6 works, but there is a bigger one."), (72, "72 is a common multiple.")])),
-        (3, num("m7u01s4k02", "Find the HCF of 12 and 18.", 6, "Factors of 12 from the top.", "12 (no), 6 (18 ÷ 6 = 3 ✓).", errs=[(36, "That is the LCM."), (3, "3 works, but 6 is bigger.")])),
+        (3, num("m7u01s4k02", "Find the HCF of 12 and 18.", 6, "Factors of 12 from the top.", "12 (no), 6 (18 ÷ 6 = 3 ✓).", errs=[(36, "That is the LCM."), (3, "3 works, but a bigger number does, too. Try the other factors of 12.")])),
         (9, num("m7u01s4k03", "Find the HCF of 20, 30 and 50.", 10, "HCF of 20 and 30 first.", "10, and 10 divides 50.")),
-        (14, num("m7u01s4k04", "Quick check: find the HCF of 27 and 63.", 9, "Factors of 27: 27, 9, 3, 1.", "63 ÷ 9 = 7 ✓.", errs=[(3, "3 works, but 9 is bigger.")])),
+        (14, num("m7u01s4k04", "Quick check: find the HCF of 27 and 63.", 9, "Write the factors of 27, the biggest first. Which is the first that also divides 63?", "63 ÷ 9 = 7 ✓.", errs=[(3, "3 works, but a bigger number does, too. Try the other factors of 27.")])),
     ],
     practice={
         "req": [

@@ -20,8 +20,8 @@ QS["5.1"] = {
                     [("soil", "You can see the different parts of soil: heterogeneous."), ("oil and water", "Oil and water stay in separate layers: heterogeneous.")],
                     reason="Homogeneous: evenly spread, one state, parts cannot be seen.", skill="Application"),
     "s8u05v1k3": cloze("s8u05v1k3q", "O1", "Complete the sentence about salt water.", "The salt, which dissolves, is the {0}. The water, which does the dissolving, is the {1}.",
-                       [["solute"], ["solvent"]], "Solute = what dissolves.", "Solute dissolves in the solvent to make a solution.",
-                       mis=[(["solvent"], "The salt is the substance that dissolves: the solute.")]),
+                       [["solute"], ["solvent"]], "Think of sugar in water. What did the video call the sugar, and what did it call the water?", "Solute dissolves in the solvent to make a solution.",
+                       mis=[(["solvent"], "The solvent does the dissolving. What do we call the substance that dissolves in it?")]),
     "s8u05v1k4": fill("s8u05v1k4q", "O2", "A 50 g coin contains 40 g of copper. What is its percentage purity of copper?", ["80%", value(80, "%", "percent", "per cent")],
                       "mass of pure substance ÷ total mass × 100", "40 ÷ 50 × 100 = 80%.", mis=[([value(125)], "Divide the copper by the TOTAL mass: 40 ÷ 50."), ([value(0.8)], "Now multiply by 100.")], skill="Application"),
     "s8u05v1k5": ex("s8u05v1k5q", "M", "O2", "Give two reasons why purity matters.",
@@ -32,7 +32,7 @@ QS["5.1"] = {
                     [("24 carat gold", "99.9% gold"), ("18 carat gold", "75% gold")],
                     hint="More carats = purer gold.", reason="Jewellers describe the purity of gold in carats.", skill="Data"),
     "s8u05v1k7": fill("s8u05v1k7q", "O2", "An 18 carat gold ring (75% gold) has a mass of 8 g. What mass of gold does it contain, in g?", [value(6, "g", "grams")],
-                      "Find 75% of 8 g.", "0.75 × 8 = 6 g of gold.", mis=[([value(2)], "That is the mass of the other metals. 75% of 8 g is 6 g.")], skill="Data"),
+                      "Find 75% of 8 g.", "0.75 × 8 = 6 g of gold.", mis=[([value(2)], "That is the mass of the other metals. How much of the 8 g is left for the gold?")], skill="Data"),
 }
 
 # ---------------------------------------------------------------- 5.2 Separating mixtures
@@ -40,8 +40,8 @@ O = "O3"
 AT["5.2"] = {"s8u05v2k1": 24.8, "s8u05v2k2": 47.1, "s8u05v2k3": 50.0, "s8u05v2k4": 64.2, "s8u05v2k5": 97.2, "s8u05v2k6": 124.5, "s8u05v2k7": 128.4}
 QS["5.2"] = {
     "s8u05v2k1": cloze("s8u05v2k1q", O, "Complete the sentence about filtration.", "The liquid that passes through the filter paper is the {0}. The solid that stays behind is the {1}.",
-                       [["filtrate"], ["residue"]], "Filtr-ate passes through the filter.", "Filtrate passes through; residue stays on the paper.",
-                       mis=[(["residue"], "The residue is the solid left behind. The liquid is the filtrate.")]),
+                       [["filtrate"], ["residue"]], "One of the two names sounds like 'filter'. Does it mean the liquid or the solid?", "Filtrate passes through; residue stays on the paper.",
+                       mis=[(["residue"], "The residue is the solid left behind. The name of the liquid sounds like 'filter'.")]),
     "s8u05v2k2": fill("s8u05v2k2q", O, "In distillation, what is the liquid collected after it cools and condenses called?", ["distillate"],
                       "It is named after the method.", "The condensed liquid is the distillate."),
     "s8u05v2k3": mt("s8u05v2k3q", "M", O, "Match each job to the best separation method.",

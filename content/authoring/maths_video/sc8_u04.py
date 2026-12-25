@@ -12,7 +12,7 @@ OLD = {}
 AT["4.1"] = {"s8u04v1k1": 30.9, "s8u04v1k2": 91.7, "s8u04v1k3": 102.4, "s8u04v1k4": 135.4, "s8u04v1k5": 192.7, "s8u04v1k6": 234.4, "s8u04v1k7": 289.3}
 QS["4.1"] = {
     "s8u04v1k1": fill("s8u04v1k1q", "O1", "What is the smallest particle of an element that can exist?", ["atom", "an atom", "atoms"],
-                      "The ancient Greeks called it 'atomos'.", "Atoms are the smallest particles of an element.", mis=[(["molecule"], "A molecule is atoms joined together. The smallest particle of an element is an atom.")]),
+                      "Its name comes from a Greek word that means 'uncuttable'.", "Atoms are the smallest particles of an element.", mis=[(["molecule"], "A molecule is two or more particles joined together. What is each of these particles called?")]),
     "s8u04v1k2": mt("s8u04v1k2q", "M", "O1", "Match each particle to its charge and place.",
                     [("proton", "positive, in the nucleus"), ("neutron", "no charge, in the nucleus"), ("electron", "negative, orbiting the nucleus")],
                     hint="Neutrons are neutral.", reason="Equal numbers of protons and electrons make an atom neutral."),
@@ -38,7 +38,7 @@ O = "O4"
 AT["4.2"] = {"s8u04v2k1": 22.0, "s8u04v2k2": 52.1, "s8u04v2k3": 67.5, "s8u04v2k4": 102.0, "s8u04v2k5": 104.9, "s8u04v2k6": 131.0, "s8u04v2k7": 142.1}
 QS["4.2"] = {
     "s8u04v2k1": fill("s8u04v2k1q", O, "Who suggested the 'plum pudding' model of the atom?", ["Thomson", "J. J. Thomson", "JJ Thomson", "J.J. Thomson", "J J Thomson", "Joseph John Thomson", "Joseph Thomson"],
-                      "He had discovered electrons.", "J. J. Thomson: electrons stuck in a positive 'soup'.", mis=[(["Rutherford"], "Rutherford replaced the plum pudding model. It was Thomson's.")]),
+                      "He had discovered electrons.", "J. J. Thomson: electrons stuck in a positive 'soup'.", mis=[(["Rutherford"], "Rutherford replaced the plum pudding model. It was the idea of the scientist who had discovered electrons.")]),
     "s8u04v2k2": mt("s8u04v2k2q", "M", O, "Match each scientist to their idea.",
                     [("John Dalton", "atoms are tiny, solid balls"), ("J. J. Thomson", "the plum pudding model"), ("Ernest Rutherford", "a tiny, dense nucleus"), ("Niels Bohr", "electrons in fixed shells"),
                      ("James Chadwick", "discovered the neutron")],
@@ -56,9 +56,9 @@ QS["4.2"] = {
                     [("most particles pass straight through", "the atom is mostly empty space"), ("a very few bounce straight back", "there is a tiny, dense, positive nucleus")],
                     hint="Empty space lets things through.", reason="Evidence from the gold foil experiment built the nuclear model."),
     "s8u04v2k6": fill("s8u04v2k6q", O, "Oxygen's atomic number is 8. How many electrons does a neutral oxygen atom have?", [value(8, "electrons")],
-                      "Atomic number = number of protons = number of electrons.", "8 electrons: two in the first shell and six in the second.", mis=[([value(6)], "6 is the number in the outer shell. The total is 8.")], skill="Application"),
+                      "Atomic number = number of protons = number of electrons.", "8 electrons: two in the first shell and six in the second.", mis=[([value(6)], "6 is the number in the outer shell. Add the electrons in the first shell.")], skill="Application"),
     "s8u04v2k7": fill("s8u04v2k7q", O, "Which force holds the electrons in an atom? (two words)", ["electrostatic force", "electrostatic", "electrostatic attraction", "electric force", "electrical force", "electromagnetic force"],
-                      "Opposite charges attract.", "The electrostatic force: positive protons attract negative electrons.", mis=[(["nuclear force"], "The nuclear force holds the nucleus together. Electrons are held by the electrostatic force.")]),
+                      "Opposite charges attract.", "The electrostatic force: positive protons attract negative electrons.", mis=[(["nuclear force"], "The nuclear force holds the nucleus together. Which force acts between positive and negative charges?")]),
 }
 
 

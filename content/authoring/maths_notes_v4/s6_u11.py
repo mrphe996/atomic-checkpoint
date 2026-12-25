@@ -171,7 +171,7 @@ NOTES[(11, "11.2")] = L(
         (0, mcq("m6u11s2k01", "Before you go on: are space taken up and water inside the same?", [("No", True, ""), ("Yes", False, "")], "", "")),
         (4, num("m6u11s2k02", "A fish tank is 50 cm long, 40 cm wide and 30 cm high. What is its volume, in cm³?", 60000, "Volume = length × width × height.", "50 × 40 × 30 = 60 000 cm³.", errs=[(120, "That is 50 + 40 + 30. Multiply the three lengths."), (2000, "That is only the bottom of the tank. Multiply by the height, too.")])),
         (9, num("m6u11s2k03", "The water in a fish tank is 50 cm long, 40 cm wide and 22.5 cm high. That is 45 000 cm³. How many litres is it?", 45, "1 litre is 1000 cm³.", "45 000 ÷ 1000 = 45 litres.", errs=[(45000, "Those are cm³. 1000 cm³ make 1 litre."), (450, "Divide by 1000, not by 100.")])),
-        (14, num("m6u11s2k04", "Quick check: how many litres is 1000 cm³?", 1, "1 cm³ holds 1 ml.", "1000 cm³ holds 1000 ml, and that is 1 litre.", errs=[(1000, "Those are millilitres. 1000 ml make 1 litre.")])),
+        (14, num("m6u11s2k04", "Quick check: how many litres is 1000 cm³?", 1, "1000 cm³ is the same as 1000 ml. How many litres is that?", "1000 cm³ holds 1000 ml, and that is 1 litre.", errs=[(1000, "That is the number of millilitres. How many litres is it?")])),
     ],
     practice={
         "req": [

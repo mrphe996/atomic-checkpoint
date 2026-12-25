@@ -269,7 +269,7 @@ NOTES[(3, "3.3")] = L(
       "Round at the end."),
     stops=[
         (0, mcq("m9u03s3k01", "Ravi puts $2000 in a savings account. It pays 4% interest each year, and the interest is added to the account. After 3 years, has the money grown by exactly 12%?", [("No – slightly more than 12%", True, ""), ("Yes, exactly", False, "3 × 4% = 12% would be right if the 4% were of $2000 every year. But the amount grows.")], "In the second year, is the 4% taken of $2000 or of more?", "Each year the 4% is taken of a bigger amount. 2000 × 1.04³ = 2249.73, but 12% more would be only 2240.")),
-        (4, num("m9u03s3k02", "Multiplier for 4% each year for 3 years (3 d.p.)?", 1.125, "1.04³ = 1.124864.", "", tol=0.0005)),
+        (4, num("m9u03s3k02", "Multiplier for 4% each year for 3 years (3 d.p.)?", 1.125, "Each year is × 1.04. Write 3 years as a power, then round to 3 decimal places.", "", tol=0.0005)),
         (9, num("m9u03s3k03", "Multiplier for a 15% decrease?", 0.85, "", "")),
         (14, num("m9u03s3k04", "Quick check: +10% then −10% multiplier?", 0.99, "", "")),
     ],

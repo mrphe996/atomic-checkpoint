@@ -165,7 +165,7 @@ QS["9.2"] = {
 }
 
 PRAC["9.2"] = [
-    fill("s8u09s2f1", O2, "In which directions does pressure in a liquid act?", ["all directions", "all", "every direction", "/all|every/i"], "Think of a diver's ears and a ball pushed up.", "In all directions."),
+    fill("s8u09s2f1", O2, "In which directions does pressure in a liquid act?", ["all directions", "all", "every direction", "/\\ball\\b|\\bevery/i"], "Think of a diver's ears and a ball pushed up.", "In all directions."),
     cloze("s8u09s2f2", O2, "Complete the sentence.", "The deeper you go in water, the {0} the pressure.", [["greater", "higher", "bigger", "more"]], "More water above…", "Pressure increases with depth."),
     fill("s8u09s2f3", O2, "Water pressure rises by about 10 kN/m² per metre. What is it at 25 m, in kN/m²?", value(250, "kN/m²", "kN/m2", "kPa"), "25 × 10.", "250 kN/m².", skill="Application"),
     fill("s8u09s2f4", O2, "At what depth is the water pressure 300 kN/m², if it rises by 100 kN/m² every 10 m?", value(30, "m", "metres"), "Read across the graph from 300.", "30 m.", skill="Data"),
@@ -226,8 +226,8 @@ VIDEOS["9.3"] = [
 ]
 
 QS["9.3"] = {
-    "s8u09v3k1": fill("s8u09v3k1q", O3, "Twice as many air particles are pumped into the same ball, at the same temperature. What happens to the number of hits on the inside walls each second: doubles, halves or stays the same?", ["doubles", "/doubl|twice|2\\s*(x|×|times)/i"], "Same speed, twice as many particles…", "It doubles: twice as many particles make twice as many hits, so the pressure doubles.", skill="Reasoning",
-                       mis=[(["stays the same"], "Each particle still hits the walls, and now there are twice as many.")]),
+    "s8u09v3k1": fill("s8u09v3k1q", O3, "Twice as many air particles are pumped into the same ball, at the same temperature. What happens to the number of hits on the inside walls each second: doubles, halves or stays the same?", ["doubles", "/doubl|twice|2\\s*(x|×|times)/i"], "Each particle is as fast as before. What else has changed in the ball?", "It doubles: twice as many particles make twice as many hits, so the pressure doubles.", skill="Reasoning",
+                       mis=[(["stays the same"], "That is true for the speed of each particle. But what happens when there are more particles to hit the walls?")]),
     "s8u09v3k2": mt("s8u09v3k2q", "M", O3, "Match each change to its effect on gas pressure.",
                     [("a sealed can is heated", "pressure increases: particles hit harder"), ("a balloon is put in a freezer", "pressure decreases: particles slow down"), ("more air is pumped into a tyre", "pressure increases: more particles")],
                     hint="More hits or fewer?", reason="Heating and adding gas raise the pressure; cooling lowers it."),
@@ -241,7 +241,7 @@ QS["9.3"] = {
                     [("It swells up.", "The pressure outside increases, not inside."), ("Nothing at all.", "The outside pressure changes."), ("It bursts open.", "The push from outside is stronger, not inside.")],
                     hint="Where is atmospheric pressure higher?", reason="Inside is still at low mountain pressure; the higher valley pressure crushes it.", skill="Reasoning"),
     "s8u09v3k5": fill("s8u09v3k5q", O3, "A football is pumped up hard on a hot afternoon. That night it feels softer, but no air leaked out. Did the number of air particles inside change? (yes or no)", ["no", "/^\\s*(?:no\\b(?!\\s+(?:idea|clue|doubt|problem)\\b)|nope\\b|it (?:did not|didn'?t|stay(?:s|ed) the same))(?!.*\\byes\\b)/i", "the same", "stayed the same"], "Nothing got in or out. What changed instead?", "No: the same particles move more slowly in the cold, so they hit the walls less often and less hard.", skill="Reasoning",
-                       mis=[(["yes"], "No air leaked out, so the number of particles is the same. They just move more slowly.")]),
+                       mis=[(["yes"], "The ball is softer because the particles move more slowly in the cold. Could any of them get out?")]),
     "s8u09v3k6": mt("s8u09v3k6q", "M", O3, "Match each situation to what happens to the gas pressure.",
                     [("a bike pump squashes air", "increases"), ("a car tyre cools at night", "decreases"), ("going up a mountain", "atmospheric pressure decreases"), ("pumping up a ball", "increases: more particles")],
                     hint="Squash, cool, climb, add.", reason="Each change alters how often particles hit the walls."),

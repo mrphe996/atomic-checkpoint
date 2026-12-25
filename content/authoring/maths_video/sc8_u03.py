@@ -30,9 +30,9 @@ QS["3.1"] = {
                        "The non-living factor that most affects where daisies grow is {0}. We place many quadrats at {1} so the sample is fair and represents the whole field.",
                        [["light", "sunlight", "sun"], ["random"]], "Where were there most daisies?", "More light → more daisies; random quadrats avoid bias.", skill="Data"),
     "s8u03v1k6": fill("s8u03v1k6q", "O2", "Dolphins live in groups called pods and communicate with each other. Is this a physical or a behavioural adaptation?", ["behavioural", "behavioral", "behaviour", "behavior"],
-                      "Is it a body feature, or something they do?", "Living in pods is something dolphins do, so it is a behavioural adaptation.", mis=[(["physical"], "Physical adaptations are body features, like blubber. Living in pods is behaviour.")]),
+                      "Is it a body feature, or something they do?", "Living in pods is something dolphins do, so it is a behavioural adaptation.", mis=[(["physical"], "Physical adaptations are body features, like blubber. Is living in a group a body feature?")]),
     "s8u03v1k7": cloze("s8u03v1k7q", "O2", "Complete the sentence about seed banks.", "Seeds are kept in the {0}, with low humidity, at about minus {1} degrees Celsius, so they will not start to {2}.",
-                       [["dark"], ["20"], ["grow", "germinate"]], "Seeds need light, water and warmth to grow.", "Dark, dry and very cold conditions keep seeds dormant for many years."),
+                       [["dark"], ["20"], ["grow", "germinate"]], "How light and how cold is it in a seed bank? What does a seed do in warm, wet soil?", "Dark, dry and very cold conditions keep seeds dormant for many years."),
 }
 
 # ---------------------------------------------------------------- 3.2 Human impact on ecosystems

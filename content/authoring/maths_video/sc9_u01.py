@@ -13,7 +13,7 @@ AT["1.1"] = {"s9u01v1k1": 53.4, "s9u01v1k2": 78.6, "s9u01v1k3": 111.7, "s9u01v1k
 QS["1.1"] = {
     "s9u01v1k1": cloze("s9u01v1k1q", "O1", "Complete the word equation for photosynthesis.", "carbon dioxide + {0} → {1} + {2} (in the presence of light and chlorophyll)",
                        [["water"], ["glucose"], ["oxygen"]], "Which gas do plants give off?", "carbon dioxide + water → glucose + oxygen.",
-                       mis=[(["oxygen"], "Oxygen is a product, on the right. The other reactant is water.")]),
+                       mis=[(["oxygen"], "Oxygen is a product, on the right. What else does the plant take in, from the soil?")]),
     "s9u01v1k2": mc("s9u01v1k2q", "M", "O1", "PREDICT: one piece of pondweed has a lamp 10 cm away; another has a lamp 50 cm away. Which will give off more bubbles of gas?",
                     ("the pondweed with the lamp 10 cm away", "Yes – about 40 bubbles a minute, against about 6."), [("the pondweed with the lamp 50 cm away", "It gets less light, so it photosynthesises more slowly."),
                                                                                                              ("both the same", "The light is different, so the rate is different."), ("neither – pondweed does not make gas", "The bubbles are oxygen from photosynthesis.")],
@@ -31,7 +31,7 @@ QS["1.1"] = {
                      ("root hairs", "absorb water from the soil")],
                     hint="Each feature helps with light, gases or water.", reason="Plants are well adapted to collect light, carbon dioxide and water."),
     "s9u01v1k6": fill("s9u01v1k6q", "O2", "The plant uses glucose for energy. In what form is extra glucose stored in leaves, roots, stems and fruits?", ["starch"],
-                      "Iodine tests for it.", "Extra glucose is stored as starch.", mis=[(["fat", "oil"], "Plants store extra glucose as starch.")]),
+                      "Iodine tests for it.", "Extra glucose is stored as starch.", mis=[(["fat", "oil"], "Fats and oils are stored mostly in seeds. Which substance in potatoes, rice and bread turns iodine blue-black?")]),
     "s9u01v1k7": mt("s9u01v1k7q", "M", "O2", "Testing a leaf for starch: match each step to why it is done.",
                     [("keep the plant in the dark for 48 hours", "it uses up its stored starch"), ("boil the leaf in water", "it stops all the reactions"), ("heat it in ethanol in hot water", "it removes the green chlorophyll"),
                      ("add iodine solution", "it turns blue-black where starch is present")],
@@ -41,10 +41,10 @@ QS["1.1"] = {
 # ---------------------------------------------------------------- 1.2 Absorption and transport of water and mineral salts
 AT["1.2"] = {"s9u01v2k1": 11.6, "s9u01v2k2": 24.3, "s9u01v2k3": 37.0, "s9u01v2k4": 47.5, "s9u01v2k5": 79.5, "s9u01v2k6": 108.5, "s9u01v2k7": 119.9}
 QS["1.2"] = {
-    "s9u01v2k1": fill("s9u01v2k1q", "O3", "Give one use of water in a plant.", ["photosynthesis", "/photosynth|mineral|salt|temperature|transpir|germinat|firm|turgid|cool|transport|carr|support|upright|(?:mak|produc)\\w*\\s+(?:\\w+\\s+)?(?:food|glucose|sugar)/i", "/^.*(?:\\b(?:not|never|stops?|prevents?)|n['’]?t)\\b.*\\bwilt/i"],
+    "s9u01v2k1": fill("s9u01v2k1q", "O3", "Give one use of water in a plant.", ["photosynthesis", "/photosynth|mineral|salt|temperature|transpir|germinat|firm|turgid|cool|transport|\\bcarr(?:y|ie[sdr])|support|upright|(?:mak|produc)\\w*\\s+(?:\\w+\\s+)?(?:food|glucose|sugar)/i", "/^.*(?:\\b(?:not|never|stops?|prevents?)|n['’]?t)\\b.*\\bwilt/i"],
                       "What does a leaf make in sunlight? What happens to a plant without water?", "Water carries mineral salts, is a raw material for photosynthesis, cools the plant and helps seeds germinate."),
     "s9u01v2k2": cloze("s9u01v2k2q", "O3", "Complete the sentences.", "When water fills the vacuole and pushes against the cell wall, the cell is {0}. Without enough water the cell becomes {1}, and the plant {2}.",
-                       [["turgid", "firm"], ["flaccid", "floppy", "soft"], ["wilts", "droops", "wilt"]], "Turgid = firm.", "Full vacuoles → turgid cells → upright plant; too little water → flaccid → wilting."),
+                       [["turgid", "firm"], ["flaccid", "floppy", "soft"], ["wilts", "droops", "wilt"]], "Think of a bicycle tyre, first full and then nearly empty. Which words did the video use for such cells, and for the plant?", "Full vacuoles → turgid cells → upright plant; too little water → flaccid → wilting."),
     "s9u01v2k3": mt("s9u01v2k3q", "M", "O3", "Match each to its role or effect.",
                     [("nitrates", "used to make proteins and chlorophyll"), ("magnesium", "used to make chlorophyll"), ("a lack of nitrates", "pale or yellow leaves")],
                     hint="Chlorophyll needs both.", reason="Farmers add fertilisers to give crops mineral salts."),
@@ -57,7 +57,7 @@ QS["1.2"] = {
                     "The red water travelled up the stalk in the xylem vessels. Water evaporating from the leaves (transpiration) pulled more water up behind it, so the leaves got red veins.",
                     hint="Why did the red only show as a ring of dots?", need=2),
     "s9u01v2k6": fill("s9u01v2k6q", "O4", "Xylem vessels form long hollow tubes. Are they made of living or dead cells?", ["dead", "dead cells", "dead cells without end walls", "/^\\s*(?:they are\\s+)?not\\s+(?:living|alive)(?:\\s+(?:cells|any ?more))?\\s*\\.?\\s*$/i"],
-                      "They have lost their contents and end walls.", "Xylem vessels are dead cells with no contents or end walls, forming hollow tubes.", mis=[(["living", "live"], "Xylem cells have lost their contents – they are dead.")]),
+                      "They have lost their contents and end walls.", "Xylem vessels are dead cells with no contents or end walls, forming hollow tubes.", mis=[(["living", "live"], "Xylem cells have lost their contents. Can an empty cell live?")]),
     "s9u01v2k7": mt("s9u01v2k7q", "M", "O4", "Match each part to its job in moving water.",
                     [("root hairs", "give a huge surface area for absorbing water"), ("xylem", "hollow tubes carrying water and mineral salts up the plant"), ("stomata", "where water evaporates out of the leaves")],
                     hint="Follow the water from soil to air.", reason="Root hairs → xylem → leaves → stomata: transpiration pulls water up like a straw."),

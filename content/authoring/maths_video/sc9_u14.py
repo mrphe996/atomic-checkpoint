@@ -22,7 +22,7 @@ QS["14.1"] = {
     "s9u14v1k3": fill("s9u14v1k3q", O, "The asteroid struck the Gulf of Mexico. About how many kilometres wide is its crater?", [value(200, "km", "kilometres", "kilometers")],
                       "About as far as a car drives in two hours on a motorway.", "About 200 km wide: the Chicxulub crater."),
     "s9u14v1k4": cloze("s9u14v1k4q", O, "Complete the sentence.", "Dust blocked {0}, so plants couldn't {1} and temperatures dropped.",
-                       [["sunlight", "light", "the sunlight", "the sun"], ["photosynthesise", "photosynthesize", "make food"]], "Plants need light to make food.",
+                       [["sunlight", "light", "the sunlight", "the sun"], ["photosynthesise", "photosynthesize", "make food"]], "Dust filled the sky. What could no longer reach the leaves, and what do leaves use it for?",
                        "Dust blocked sunlight, so plants couldn't photosynthesise."),
     "s9u14v1k5": mt("s9u14v1k5q", "M", O, "Match each part of the story to what happened.",
                     [("most dinosaurs", "became extinct"), ("small dinosaurs", "survived and evolved into birds"), ("asteroid dust found in the crater", "confirmed the idea")],
