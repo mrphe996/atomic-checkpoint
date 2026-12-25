@@ -45,6 +45,7 @@ Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 l�
 | Câu hỏi hỏi điều phim chưa nói, hoặc khác điều lời nói vừa hỏi | 10 và 17 bài Science 7–9 | Hỏi đúng điều vừa nói; câu đổi đáp án có mã riêng, bài đã xong vẫn là đã xong | `film-cards.test.mjs`; MÃ |
 | Câu hỏi thiếu bảng, đồ thị, số liệu | 16 câu cần bảng hay đồ thị bị thẻ che; MATHS142 | Bảng, đồ thị, số liệu nằm ngay trên câu hỏi | HIDDEN-TABLE-01; MÃ |
 | Lời sau câu sai không khớp | “What is its main job?”, “does this cell need it?” ở hơn 1 200 câu không liên quan | Lời chung đúng nghĩa | `learner-marking.test.mjs`; MÃ |
+| Lời giới thiệu không đúng | Trang giới thiệu hứa mỗi câu sai có “a similar question”: chỉ đúng với 31 câu | Nói đúng cách làm việc: gợi ý, lần thử thứ hai, rồi lời giải từng bước (năm ngôn ngữ) | Đọc |
 | Tập ghi chú in tiếng Anh 6–9 | 134 câu hỏi về bài đọc mà tập in không có đoạn văn; vài quy tắc cũ | Đoạn văn đứng trên câu hỏi, câu chữ đúng. In lại cùng đợt phát hành | `check_books.py`; MÃ |
 
 ## 4. Bộ chấm
@@ -67,7 +68,6 @@ QAFINAL
 | T02, câu về máu ở Science 8 2.3 | Lệnh yêu cầu giáo viên duyệt | Giáo viên môn |
 | Sách in | 171 tập khác bài học hiện tại, phần lớn từ các đợt trước | In lại và đưa lên kho tài liệu cùng đợt phát hành |
 | Khoảng 1 380 câu dừng (Science 1–6, Toán) chỉ có lời nhắc chung sau hai lần sai | Tìm thấy trong đợt này, chưa làm | Đợt sau |
-| Trang giới thiệu nói “A wrong answer gets a hint and a similar question”: chỉ đúng với 31 câu | Lời quảng bá | Thầy Nghĩa chọn: sửa lời hay thêm câu |
 | 10 phim khác có “now” sai chỗ, 3 phim mạch điện | Đã có dòng trên hình; cần vẽ lại | Đợt vẽ sau |
 | Điện thoại thật, iPhone thật, trình đọc màn hình, học sinh thật | Chỉ có mô phỏng | Người thử |
 

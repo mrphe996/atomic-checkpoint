@@ -4521,7 +4521,7 @@
       el('div', { class: 'lp-ingrid' },
         box('play', 'Lessons that ask questions', 'A short video for every lesson. It stops to ask a question, so the learner thinks instead of just watching. Subtitles and a transcript are included.'),
         box('book', 'Read the lesson + lesson book', 'The same lesson as illustrated notes, with “Your turn” questions and common mistakes – and a PDF book for every unit to print or revise from.'),
-        box('pencil', 'Practice with instant feedback', 'Core questions for every topic, then * Advanced ones. A wrong answer gets a hint and a similar question to try again.'),
+        box('pencil', 'Practice with instant feedback', 'Core questions for every topic, then * Advanced ones. A wrong answer gets a hint and a second try, then a step-by-step explanation.'),
         box('testtube', 'Unit experiments', 'Every Science unit ends with a hands-on experiment on screen: predict, plan a fair test, measure, conclude. A worksheet to print goes with it.'),
         box('medal', 'Unit Tests and a certificate', 'A test for every unit, marked by Camday – written answers too. Pass the stage to earn the certificate.'),
         box('clipboard', 'Exam papers', 'End-of-stage and Checkpoint-style papers with a timer, so exam day is not the first time.'),
