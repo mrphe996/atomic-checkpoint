@@ -268,10 +268,10 @@ NOTES[(2, "2.3")] = L(
       "100 cents = $1.",
       "Change: count on from cost to amount paid."),
     stops=[
-        (0, money("m3u02s3k01", "A sandwich costs $2.50 and a juice costs $1.25. How much does Leo spend?", 3, 75, "Add the dollars. Then add the cents.", "$2 + $1 = $3, and 50 + 25 = 75 cents: $3.75.")),
-        (4, money("m3u02s3k02", "Leo spends $3.75. He pays with a $5 note. How much change does he get?", 1, 25, "Count on from $3.75 to $4. Then count on to $5.", "25 cents to $4 and $1 more: $1.25.", mis=[[["$2.25", "2.25"], "From $4 to $5 is only $1. Count on again."]])),
-        (9, money("m3u02s3k03", "$3.40 + $1.80?", 5, 20, "", "")),
-        (14, money("m3u02s3k04", "Quick check: change from $10 for $6.70?", 3, 30, "", "")),
+        (0, money("m3u02s3k01", "A sandwich costs $2.50 and a juice costs $1.25. How much does Leo spend?", 3, 75, "Add the dollars. Then add the cents.", "$2 + $1 = $3, and 50 + 25 = 75 cents: $3.75.", mis=[[["3 dollars 75", "3 dollars 75 cents", "3 dollars and 75 cents", "375 cents"], "That is right. Now write it like $2.50."]])),
+        (4, money("m3u02s3k02", "Leo spends $3.75. He pays with a $5 note. How much change does he get?", 1, 25, "Count on from $3.75 to $4. Then count on to $5.", "25 cents to $4 and $1 more: $1.25.", mis=[[["$2.25", "2.25"], "From $4 to $5 is only $1. Count on again."], [["1 dollar 25", "1 dollar 25 cents", "1 dollar and 25 cents", "125 cents"], "That is right. Now write it like $2.50."]])),
+        (9, money("m3u02s3k03", "$3.40 + $1.80?", 5, 20, "Add the dollars. Then add the cents. 100 cents make 1 dollar.", "$3 + $1 = $4, and 40 + 80 = 120 cents, which is $1.20: $5.20.", mis=[[["5 dollars 20", "5 dollars 20 cents", "5 dollars and 20 cents", "520 cents", "$5.2"], "That is right. Now write it like $2.50."]])),
+        (14, money("m3u02s3k04", "Quick check: something costs $6.70. You pay with $10. How much change do you get?", 3, 30, "Count on from $6.70 to $7. Then count on to $10.", "30 cents to $7 and $3 more: $3.30.", mis=[[["3 dollars 30", "3 dollars 30 cents", "3 dollars and 30 cents", "330 cents", "$3.3"], "That is right. Now write it like $2.50."]])),
     ],
     practice={
         "req": [

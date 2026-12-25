@@ -63,7 +63,7 @@ NOTES[(13, "13.1")] = L(
       "Pair to make 10 or 100.",
       "Columns for harder sums; estimate to check."),
     stops=[
-        (0, num("m4u13s1k01", "Before you read on: 299 + 145?", 444, "", "")),
+        (0, num("m4u13s1k01", "Before you go on: 299 + 145?", 444, "", "")),
         (4, num("m4u13s1k02", "37 + 28 + 63?", 128, "", "")),
         (9, num("m4u13s1k03", "802 − 795?", 7, "", "")),
         (14, num("m4u13s1k04", "Quick check: 456 − 199?", 257, "", "")),

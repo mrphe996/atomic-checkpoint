@@ -62,7 +62,7 @@ NOTES[(9, "9.1")] = L(
       "Otherwise make the denominators the same first.",
       "Simplify; change improper fractions to mixed numbers."),
     stops=[
-        (0, mcq("m5u09s1k01", "Before you read on: ⅜ + ¼ = 4/12?", [("No", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m5u09s1k01", "Before you go on: ⅜ + ¼ = 4/12?", [("No", True, ""), ("Yes", False, "")], "", "")),
         (4, fr("m5u09s1k02", "2/7 + 3/7?", 5, 7, "", "")),
         (9, fr("m5u09s1k03", "1/3 + 1/6?", 1, 2, "", "")),
         (14, fr("m5u09s1k04", "Quick check: 1/4 + 1/8?", 3, 8, "", "")),
@@ -161,7 +161,7 @@ NOTES[(9, "9.2")] = L(
       "1 = n/n.",
       "Simplify."),
     stops=[
-        (0, fr("m5u09s2k01", "Before you read on: ⅚ − ⅓?", 1, 2, "", "")),
+        (0, fr("m5u09s2k01", "Before you go on: ⅚ − ⅓?", 1, 2, "", "")),
         (4, fr("m5u09s2k02", "7/9 − 2/9?", 5, 9, "", "")),
         (9, fr("m5u09s2k03", "¾ − ⅜?", 3, 8, "", "")),
         (14, fr("m5u09s2k04", "Quick check: 1 − 2/5?", 3, 5, "", "")),

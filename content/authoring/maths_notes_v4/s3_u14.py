@@ -66,7 +66,7 @@ NOTES[(14, "14.1")] = L(
       "Half = 2, three-quarter = 3, whole = 4 right angles.",
       "Compare angles with a right angle."),
     stops=[
-        (0, TURN("m3u14s1k01", "Before you read on: board to right wall is a…", "quarter turn")),
+        (0, mcq("m3u14s1k01", "You face the board. You turn to the right until you face the wall on your right. How much of a full turn is that?", [("quarter turn", True, ""), ("half turn", False, "After a half turn the board is behind you."), ("three-quarter turn", False, "After a three-quarter turn to the right you face the wall on your left."), ("whole turn", False, "After a whole turn you face the board again.")], "Try it: stand up, look at one wall and turn to the wall on your right.", "From the board to the wall on your right is 1 right angle: a quarter turn.", fixed=True)),
         (4, num("m3u14s1k02", "Right angles in a whole turn?", 4, "", "")),
         (9, TURN("m3u14s1k03", "Minute hand 12 to 6:", "half turn")),
         (14, TURN("m3u14s1k04", "Quick check: front to back:", "half turn")),
@@ -165,7 +165,7 @@ NOTES[(14, "14.2")] = L(
       "Position: across then up.",
       "Describe moves by squares and direction."),
     stops=[
-        (0, mcq("m3u14s2k01", "Before you read on: is the pirate further east?", [("yes", True, ""), ("no", False, "")], "", "")),
+        (0, mcq("m3u14s2k01", "A pirate starts at a palm tree. He walks 3 squares east and then 2 squares north. Is he further east than the palm tree now?", [("yes", True, ""), ("no", False, "He walked 3 squares east. Going north does not take him back.")], "Does walking north take him back to the west?", "He is 3 squares east of the palm tree. Going north does not change that.")),
         (4, DIR("m3u14s2k02", "Down the map is…", "south")),
         (9, mcq("m3u14s2k03", "From (2, 2), 3 north is…", [("(2, 5)", True, ""), ("(5, 2)", False, "")], "", "")),
         (14, DIR("m3u14s2k04", "Quick check: right on the map is…", "east")),

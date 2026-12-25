@@ -163,7 +163,7 @@ NOTES[(1, "1.2")] = L(
       "< less than, > greater than, = equal.",
       "Order smallest to largest or largest to smallest."),
     stops=[
-        (0, mcq("m3u01s2k01", "Before you read on: more beans?", [("Class B (482)", True, ""), ("Class A (428)", False, "")], "", "")),
+        (0, mcq("m3u01s2k01", "Before you go on: more beans?", [("Class B (482)", True, ""), ("Class A (428)", False, "")], "", "")),
         (4, SIGN("m3u01s2k02", "615 ☐ 561", ">")),
         (9, SIGN("m3u01s2k03", "706 ☐ 760", "<")),
         (14, SIGN("m3u01s2k04", "Quick check: 289 ☐ 312", "<")),
@@ -263,7 +263,7 @@ NOTES[(1, "1.3")] = L(
       "Nearest 100: look at tens.",
       "5 or more → up."),
     stops=[
-        (0, mcq("m3u01s3k01", "Before you read on: is 287 closer to…", [("300", True, ""), ("200", False, "")], "", "")),
+        (0, mcq("m3u01s3k01", "Before you go on: is 287 closer to…", [("300", True, ""), ("200", False, "")], "", "")),
         (4, num("m3u01s3k02", "287 to the nearest 10?", 290, "", "")),
         (9, num("m3u01s3k03", "751 to the nearest 100?", 800, "", "")),
         (14, num("m3u01s3k04", "Quick check: 145 to the nearest 10?", 150, "", "")),

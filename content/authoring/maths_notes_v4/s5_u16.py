@@ -8,7 +8,8 @@ NOTES = {}
 def hm(id, prompt, h, m, hint, reason, **kw):
     s = f"{h} h {m} min"
     rx = rf"/^\s*{h}\s*(h|hours?|hrs?)\s*(and\s*)?{m}\s*(min|mins|minutes?|m)\s*$/i"
-    return short(id, prompt + " Write it like 2 h 15 min.", [s, rx], hint, reason, skill="Application", **kw)
+    like = next(f"{a} h {b} min" for a, b in ((2, 15), (1, 40), (3, 20)) if a != h and b != m)   # an example that gives no part of the answer away
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 def tm(id, prompt, t, hint, reason, **kw):
@@ -75,10 +76,10 @@ NOTES[(16, "16.1")] = L(
       "Count on: to the next hour, whole hours, then minutes.",
       "60 s = 1 min; 60 min = 1 h."),
     stops=[
-        (0, mcq("m5u16s1k01", "Before you read on: journey time?", [("3 h 35 min", True, ""), ("3 h 75 min", False, "")], "", "")),
+        (0, mcq("m5u16s1k01", "A train leaves at 09:45 and arrives at 13:20. How long is the journey?", [("3 h 35 min", True, ""), ("3 h 75 min", False, "75 minutes is more than an hour. One hour has 60 minutes, not 100, so count on instead.")], "Count on from 09:45 to 10:00, then to 13:00, then to 13:20.", "15 minutes, 3 hours and 20 minutes: 3 h 35 min.")),
         (4, mcq("m5u16s1k02", "11:05 p.m. is…", [("23:05", True, ""), ("13:05", False, "")], "", "")),
         (9, num("m5u16s1k03", "10:50 to 11:25 in minutes?", 35, "", "")),
-        (14, tm("m5u16s1k04", "Quick check: 18:40 + 1 h 55 min?", "20:35", "", "")),
+        (14, tm("m5u16s1k04", "Quick check: what time is 1 hour 55 minutes after 18:40?", "20:35", "Count on 1 hour first. Then count on to the next full hour.", "18:40 to 19:40 is 1 hour, 20 minutes to 20:00 and 35 more: 20:35.", mis=[[["2035", "8:35 pm", "8:35 p.m."], "The time is right. Write it like 09:30."]])),
     ],
     practice={
         "req": [
@@ -176,9 +177,9 @@ NOTES[(16, "16.2")] = L(
       "Watch for changing day at midnight.",
       "Flights: add journey time, then the time difference."),
     stops=[
-        (0, tm("m5u16s2k01", "It is 19:00 in Hanoi. Hanoi is 7 hours ahead of London. What time is it in London?", "12:00", "Hanoi is ahead. So is it earlier or later in London?", "19:00 − 7 hours = 12:00.", mis=[[["02:00", "2:00", "26:00"], "Hanoi is ahead, so it is earlier in London."]])),
-        (4, tm("m5u16s2k02", "It is 15:00 in London. New York is 5 hours behind London. What time is it in New York?", "10:00", "Behind: is that earlier or later?", "15:00 − 5 hours = 10:00.", mis=[[["20:00"], "New York is behind, so it is earlier there."]])),
-        (9, tm("m5u16s2k03", "It is 09:00 in Dubai. Dubai is 4 hours ahead of London, and Hanoi is 7 hours ahead of London. What time is it in Hanoi?", "12:00", "How many hours is Hanoi ahead of Dubai?", "7 − 4 = 3 hours ahead: 09:00 + 3 hours = 12:00.", mis=[[["16:00"], "7 hours is the difference from London, not from Dubai."], [["06:00", "6:00"], "Hanoi is ahead of Dubai, so it is later there."]])),
+        (0, tm("m5u16s2k01", "It is 19:00 in Hanoi. Hanoi is 7 hours ahead of London. What time is it in London?", "12:00", "Hanoi is ahead. So is it earlier or later in London?", "19:00 − 7 hours = 12:00.", mis=[[["02:00", "2:00", "26:00"], "Hanoi is ahead, so it is earlier in London."], [["12", "1200", "12 o'clock", "12 noon", "noon", "12 pm", "12 p.m.", "12:00 pm", "12:00 p.m."], "The time is right. Write it like 09:30."]])),
+        (4, tm("m5u16s2k02", "It is 15:00 in London. New York is 5 hours behind London. What time is it in New York?", "10:00", "Behind: is that earlier or later?", "15:00 − 5 hours = 10:00.", mis=[[["20:00"], "New York is behind, so it is earlier there."], [["10", "1000", "10 o'clock", "10 am", "10 a.m.", "10:00 am", "10:00 a.m."], "The time is right. Write it like 09:30."]])),
+        (9, tm("m5u16s2k03", "It is 09:00 in Dubai. Dubai is 4 hours ahead of London, and Hanoi is 7 hours ahead of London. What time is it in Hanoi?", "12:00", "How many hours is Hanoi ahead of Dubai?", "7 − 4 = 3 hours ahead: 09:00 + 3 hours = 12:00.", mis=[[["16:00"], "7 hours is the difference from London, not from Dubai."], [["06:00", "6:00"], "Hanoi is ahead of Dubai, so it is later there."], [["12", "1200", "12 o'clock", "12 noon", "noon", "12 pm", "12 p.m.", "12:00 pm", "12:00 p.m."], "The time is right. Write it like 09:30."]])),
         (14, mcq("m5u16s2k04", "Quick check: a place 'behind' shows…", [("an earlier time", True, ""), ("a later time", False, "")], "", "")),
     ],
     practice={

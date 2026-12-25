@@ -63,7 +63,7 @@ NOTES[(17, "17.1")] = L(
       "Split by place value; multiply each part.",
       "Add the parts; check."),
     stops=[
-        (0, num("m4u17s1k01", "Before you read on: estimate 100 × 8.", 800, "", "")),
+        (0, num("m4u17s1k01", "Before you go on: estimate 100 × 8.", 800, "", "")),
         (4, num("m4u17s1k02", "124 × 8?", 992, "", "")),
         (9, num("m4u17s1k03", "235 × 4?", 940, "", "")),
         (14, num("m4u17s1k04", "Quick check: 306 × 5?", 1530, "", "")),
@@ -165,7 +165,7 @@ NOTES[(17, "17.2")] = L(
     stops=[
         (0, num("m4u17s2k01", "A farm packs 156 apples in trays of 6. How many trays do they fill?", 26, "20 trays hold 120 apples. How many apples are left then?", "120 ÷ 6 = 20 and 36 ÷ 6 = 6: 26 trays.", errs=[(20, "That is only for 120 apples. Pack the other 36, too.")])),
         (4, num("m4u17s2k02", "182 ÷ 7?", 26, "", "")),
-        (9, rem("m4u17s2k03", "130 ÷ 4?", 32, 2, "", "")),
+        (9, rem("m4u17s2k03", "130 ÷ 4?", 32, 2, "30 fours are 120. How many fours are in the 10 that is left?", "30 fours are 120 and 2 fours are 8, so 2 are left over: 32 r 2.")),
         (14, num("m4u17s2k04", "Quick check: 150 children, 8 per tent. Tents?", 19, "", "")),
     ],
     practice={

@@ -63,7 +63,7 @@ NOTES[(7, "7.1")] = L(
       "Numerator: parts we have.",
       "a ÷ b = a/b."),
     stops=[
-        (0, mcq("m4u07s1k01", "Before you read on: each friend gets…", [("¾ of a pizza", True, ""), ("more than 1 pizza", False, "")], "", "")),
+        (0, mcq("m4u07s1k01", "4 friends share 3 pizzas equally. How much does each friend get?", [("¾ of a pizza", True, ""), ("more than 1 pizza", False, "There are only 3 pizzas for 4 friends. That is not even one pizza each.")], "Are there enough pizzas for one each?", "Cut every pizza into 4 quarters. Each friend gets 1 quarter of each of the 3 pizzas: ¾.")),
         (4, num("m4u07s1k02", "The denominator of 5/8?", 8, "", "")),
         (9, fr("m4u07s1k03", "8 parts, 3 shaded. Not shaded?", 5, 8, "", "")),
         (14, fr("m4u07s1k04", "Quick check: 1 ÷ 6?", 1, 6, "", "")),

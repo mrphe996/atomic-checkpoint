@@ -66,7 +66,7 @@ NOTES[(15, "15.1")] = L(
       "Negatives: further from zero → smaller.",
       "Positives: compare from the left."),
     stops=[
-        (0, mcq("m4u15s1k01", "Before you read on: who won?", [("Dev (−5)", True, ""), ("Bea (+2)", False, "")], "", "")),
+        (0, mcq("m4u15s1k01", "In golf, the lowest score wins. Ali has −3, Bea has +2, Cal has 0 and Dev has −5. Who won?", [("Dev (−5)", True, ""), ("Bea (+2)", False, "+2 is the highest score. In golf the lowest score wins.")], "Which score is furthest to the left on a number line?", "−5 is the lowest number, so Dev won.")),
         (4, SIGN("m4u15s1k02", "−5 ☐ −3", "<")),
         (9, SIGN("m4u15s1k03", "6702 ☐ 6720", "<")),
         (14, SIGN("m4u15s1k04", "Quick check: −7 ☐ −2", "<")),
@@ -267,7 +267,7 @@ NOTES[(15, "15.3")] = L(
       "25, 50, 100: last two digits.",
       "A number can pass many tests."),
     stops=[
-        (0, DV("m4u15s3k01", "Before you read on: will 475 coins fill rolls of 25 exactly?", True)),
+        (0, DV("m4u15s3k01", "Before you go on: will 475 coins fill rolls of 25 exactly?", True)),
         (4, DV("m4u15s3k02", "Is 600 divisible by 100?", True)),
         (9, DV("m4u15s3k03", "Is 2050 divisible by 100?", False)),
         (14, DV("m4u15s3k04", "Quick check: is 135 divisible by 25?", False)),

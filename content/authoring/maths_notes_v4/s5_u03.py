@@ -267,7 +267,7 @@ NOTES[(3, "3.3")] = L(
       "1 is neither; 2 is the only even prime.",
       "Test by dividing by small primes."),
     stops=[
-        (0, mcq("m5u03s3k01", "Before you read on: 13 works only one way because …", [("it has only 2 factors", True, ""), ("it is odd", False, "")], "", "")),
+        (0, mcq("m5u03s3k01", "Before you go on: 13 works only one way because …", [("it has only 2 factors", True, ""), ("it is odd", False, "")], "", "")),
         (4, mcq("m5u03s3k02", "Is 1 prime?", [("No", True, ""), ("Yes", False, "")], "", "")),
         (9, mcq("m5u03s3k03", "15 is …", [("composite", True, ""), ("prime", False, "")], "", "")),
         (14, num("m5u03s3k04", "Quick check: the only even prime?", 2, "", "")),

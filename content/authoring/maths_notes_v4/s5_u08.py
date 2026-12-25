@@ -70,7 +70,7 @@ NOTES[(8, "8.1")] = L(
       "Count outcomes and compare with half.",
       "Possible does not mean likely."),
     stops=[
-        (0, mcq("m5u08s1k01", "Before you read on: which tells you more?", [("90% chance of rain", True, ""), ("it might rain", False, "")], "", "")),
+        (0, mcq("m5u08s1k01", "Before you go on: which tells you more?", [("90% chance of rain", True, ""), ("it might rain", False, "")], "", "")),
         (4, lk("m5u08s1k02", "A coin lands heads:", "even chance")),
         (9, lk("m5u08s1k03", "Rolling a 0 on a 1–6 dice:", "impossible")),
         (14, lk("m5u08s1k04", "Quick check: 9 blue counters and 1 red. Blue is…", "likely")),
@@ -171,7 +171,7 @@ NOTES[(8, "8.2")] = L(
       "Results vary; more trials → more reliable.",
       "A simulation models a real event."),
     stops=[
-        (0, mcq("m5u08s2k01", "Before you read on: how could you find out?", [("flip it many times and record", True, ""), ("flip it once", False, "")], "", "")),
+        (0, mcq("m5u08s2k01", "Before you go on: how could you find out?", [("flip it many times and record", True, ""), ("flip it once", False, "")], "", "")),
         (4, num("m5u08s2k02", "Total trials: 8 + 10 + 32?", 50, "", "")),
         (9, num("m5u08s2k03", "A fair coin, 50 flips. Expected heads?", 25, "", "")),
         (14, mcq("m5u08s2k04", "Quick check: 10 flips, 7 heads. Unfair?", [("can't tell yet", True, ""), ("yes, definitely", False, "")], "", "")),
