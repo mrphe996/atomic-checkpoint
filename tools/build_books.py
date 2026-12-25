@@ -190,6 +190,66 @@ XP = _j(WEB, "media", "xp", "print.json")   # unit experiment text (tools/xp_pic
 EXF = _j(ROOT, "content", "authoring", "science_read", "exfigs.json")   # paper exercise pictures (tools/book_ex_figs.py)
 
 
+# What a film of English 6–9 still says until it has a new voice (a line on its picture puts it right: film_cards.py) and what the paper says already.
+# Key: a sentence of the film's plan, or the first sentence of a pair or a "how to make it" line that is replaced as a whole. An entry must go when the plan is right (esl_plan stops).
+TWO = "Both can be right. Which one moves the tense back?"
+ESL_PAPER = {
+    "e6u02": {"We always say was born.": "I, he or she was born. You, we or they were born."},
+    "e6u04": {"Furthermore adds another, more important reason.": "Furthermore adds one more reason."},
+    "e6u06": {"When we talk about jobs, we often say what we are good at and interested in. These phrases always use the same small word.": "When we talk about jobs, we often say what we are good at and interested in. Each phrase has its own small word.",
+              "Interested always goes with in.": "Before a noun, say interested in."},
+    "e6u07": {"Thank you **for** the rain.": ("Thank you **for** the rain.", "Thank you **to** the rain.", "You are glad that it rained. Which line says so?", "Line A. We thank a person for something: thank you **to** my teacher **for** the lesson.")},
+    "e6u09": {"Go becomes gone.": "Go becomes gone. (Are you back? Then say: I have been to the Art Quarter.)"},
+    "e7u01": {"A short word with one vowel and one consonant: double the consonant. Stop becomes stopped. Plan becomes planned.": "A short word that ends in one vowel and one consonant: double the consonant (but not w, x or y: played). Stop becomes stopped. Plan becomes planned."},
+    "e7u03": {"You can see the gold in the sandals, so made of.": "You can see the gold in the sandals, so made of. (You may also hear made from gold.)"},
+    "e7u04": {"**Surprisingly,** wood gets harder.": "**Surprisingly,** the palaces stand on wood.",
+              "___, wood becomes harder in salt water. (a surprise)": "___, the palaces stand on wooden platforms. (a surprise)",
+              "Wood gets harder under water.": ("The palaces stand on wooden platforms.", "**Surprisingly**, the palaces stand on wooden platforms.", "What does B add?", "B shows that the writer thinks this is surprising.")},
+    "e7u05": {"Big, the biggest. Double the last letter after one vowel.": "Big, the biggest. One vowel, then one consonant: double the consonant (but not w: newest)."},
+    "e7u07": {"An before a vowel sound: an accountant.": "An before a vowel sound: an accountant. (In a big company is right, too.)",
+              "Some adjectives are always followed by the same preposition. After the preposition, we use a noun or an i n g form.": "Many adjectives go with one preposition. After the preposition, we use a noun or an -ing form.",
+              "A. Interested always takes in.": "A. Before a noun, say interested in.",
+              "Not the i n g form: It's hard reading is wrong.": ("People also say hard reading. Here we practise hard + to + verb.", "It's hard **to read**"),
+              "It's hard **to read** the menu.": ("It's hard **to read** the menu.", "It's hard **reading** the menu.", "Both are English. Which one has to + verb?", "A. Hard, then to, then the verb."),
+              "It's hard reading the menu and I'm embarrassed for ask.": "It's hard read the menu and I'm embarrassed for ask.",
+              "B. Enjoy is always followed by the i n g form.": "B. After enjoy, a verb takes the -ing form."},
+    "e7u08": {"Neither of them plus a singular verb: likes.": "Neither of them plus a singular verb: likes. (Neither of them like is informal.)", "neither … like ✗ · likes ✓": "neither … likes ✓"},
+    "e7u09": {"Live moves back to lived.": "Live moves back to lived. (I live is right, too, if it is still true.)"},
+    "e8u03": {"Finland has about five millions people and around of 188,000 lakes.": "Finland has about 5.6 millions people and around of 188,000 lakes.", "Five million, no s.": "5.6 million, no s.",
+              "Finland has about five **million** people and **around** 188,000 lakes.": "Finland has about 5.6 **million** people and **around** 188,000 lakes."},
+    "e8u06": {"Ha Noi isn't as hot ___ Ho Chi Minh City.": "In winter, Ha Noi isn't as hot ___ Ho Chi Minh City."},
+    "e8u07": {"She insisted on **help**.": ("She insisted on **help**.", "She insisted on **helping**.", "She wanted to help. Which one says so?", "B. After a preposition, a verb takes the -ing form."),
+              "He said he **has seen** the film.": ("He said he **has seen** the film.", "He said he **had seen** the film.", TWO, "B. One step back: has seen becomes had seen.")},
+    "e8u08": {"haven't yet finished ✗ · haven't finished yet ✓": "haven't finished **yet** ✓ (haven't yet finished is right, too, but less common)",
+              "I've finished already the book but my brother hasn't yet started it.": "I've finished already the book but my brother hasn't started yet it."},
+    "e8u09": {"special for me ✗ · special to me ✓": "special **to** me ✓ (you may also hear special for me)",
+              "One song that is special for me are the song we sang at my sister's wedding.": "One song that is special with me are the song we sang at my sister's wedding."},
+    "e9u02": {"After the verb.": ("After the verb, or before it.", "He shouted **angrily**. · He **angrily** shouted."),
+              "B. We need the adverb after the verb.": "B. Wise is an adjective. With a verb, use the adverb: wisely."},
+    "e9u03": {"While we cycled to the lake, it was starting to rain and we were soaking.": "While we are cycling to the lake, it was start to rain and we were soak."},
+    "e9u06": {"He asked if he **can** borrow my bike.": ("He asked if he **can** borrow my bike.", "He asked if he **could** borrow my bike.", TWO, "B. One step back: can becomes could.")},
+    "e9u07": {"He said he **has been** helped by his coach.": ("He said he **has been** helped by his coach.", "He said he **had been** helped by his coach.", TWO, "B. One step back: has been becomes had been.")},
+    "e9u08": {"It often rains.": "More common: it often rains. (It rains often is right, too.)",
+              "Some verbs are followed by the -ing form, not to plus infinitive. Common ones are avoid, consider, discuss, feel like, give up, imagine, keep, mention, spend time, stop and suggest.": "Some verbs are followed by the -ing form, not to plus infinitive. Common ones are avoid, consider, discuss, feel like, give up, imagine, keep, mention, spend time and suggest. Stop buying means buy no more; stop to buy means make a stop in order to buy.",
+              "My mum suggested to take our own bags and we stopped to buy bottled water.": "My mum suggested to take our own bags and we stopped to buy bottled water. (We don't buy it any more.)"},
+    "e9u09": {"She said she **is** training for the Olympics.": ("She said she **is** training for the Olympics.", "She said she **was** training for the Olympics.", TWO, "B. One step back: is becomes was."),
+              "He was very happy.": "He was very happy. (He is very happy is right, too, if it is still true.)"},
+}
+
+
+def esl_plan(stage, n):
+    """the film plans a revision note is printed from, with the paper's own words"""
+    import importlib
+    sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); M = importlib.import_module(f"maths_video.e{stage}_u{n:02d}"); new = ESL_PAPER.get(f"e{stage}u{n:02d}", {}); used = set()
+    def paper(o):
+        key = o if isinstance(o, str) else o[0] if isinstance(o, (list, tuple)) and o and isinstance(o[0], str) else None
+        if key in new and isinstance(new[key], str) == isinstance(o, str): used.add(key); return new[key]
+        return {a: paper(b) for a, b in o.items()} if isinstance(o, dict) else type(o)(paper(x) for x in o) if isinstance(o, (list, tuple)) else o
+    plan = {sid: {k: paper(G[k]) for k in ESL_PRINTED if k in G} for sid, G in M.PLAN.items()}
+    assert used == set(new), (stage, n, "the film plan no longer says this: take the entry out of ESL_PAPER", set(new) - used)
+    return plan, M.LESSONS
+
+
 def esl_section(stage, unit, s, d, G):
     """English revision note for one lesson: the whole lesson video on paper – goals and why, words, the text, meaning, form,
     worked examples (answer | why | another choice), spot the difference, the common mistake, use it, key points, check questions"""
@@ -211,7 +271,10 @@ def esl_section(stage, unit, s, d, G):
     H.append(blk("mistake", "Fix the mistake", f"<p>✗ {md(E['wrong'])}</p><ol>" + "".join(f"<li>{md(x)}</li>" for x in E["steps"]) + f"</ol><p><span class='ans'>✓ {md(E['right'])}</span></p>"))
     H.append(blk("use", G["finale"]["title"], "".join(f"<p>{md(x)}</p>" for x in G["finale"]["lines"])))
     H.append(blk("summary", "Key points", "<ul class='sum'>" + "".join(f"<li>{md(t)}</li>" for _, t in G["recap"]) + "</ul>"))
-    qs = "".join(f"<div class='qq'><span class='n'>{i}</span><div>{qtext(q['q'])}</div></div>" for i, q in enumerate(s.get("stops", []), 1))
+    qs, at = "", {}
+    for i, x in enumerate(s.get("stops", []), 1):   # a question about the lesson's reading has its paragraph above it, as on the screen
+        t = x.get("look", {}).get("t"); read = f"It is the text above question {at[t]}." if t in at else "<br>".join(md(p) for p in (t or "").split("\n")); at.setdefault(t, i)
+        qs += f"<div style='break-inside:avoid'>{f'<div class=tip><b>Read this first.</b> {read}</div>' if t else ''}<div class='qq'><span class='n'>{i}</span><div>{qtext(x['q'])}</div></div></div>"
     check = "".join(f"<p>I can {md(t)}.</p>" for t in G.get("today", []))
     return (f"<div class='sec'>{head(stage, d['unit']['title'], unit, s)}<div class='goal'><b>In this lesson you will learn to</b>{goals}<p><b>Why?</b> {md(G.get('why', ''))}</p></div>"
             f"<div class='keys'><h3>Words to know</h3>{keys}</div>{''.join(H)}"
@@ -221,8 +284,8 @@ def esl_section(stage, unit, s, d, G):
 ESL_PRINTED = ("today", "why", "context", "notice", "name", "meaning", "cues", "timeline", "form", "examples", "pairs", "error", "finale", "recap")
 def esl_print_hash(PLAN, secs):
     """fingerprint of what a revision note prints: the video plan's printed fields, the words and the check questions (tests/check_books.py)"""
-    import hashlib; from copy import deepcopy; from film_cards import unread   # the paragraph before a question about the reading is not printed
-    rows = [[{k: PLAN[x["id"]].get(k) for k in ESL_PRINTED}, [list(w) for w in x.get("_words", [])], [unread(q) for q in deepcopy(x["stops"])]] for x in secs]
+    import hashlib
+    rows = [[{k: PLAN[x["id"]].get(k) for k in ESL_PRINTED}, [list(w) for w in x.get("_words", [])], x["stops"]] for x in secs]
     return hashlib.sha1(json.dumps(rows, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:10]
 
 
@@ -259,10 +322,9 @@ def build(stage, units, sci=False, esl=False):
             if esl:   # English: the revision note is written from the lesson video's plan (content/authoring/maths_video/e{stage}_uNN.py)
                 vp = os.path.join(ROOT, "content", "authoring", "maths_video", f"e{stage}_u{n:02d}.py")
                 if not os.path.exists(vp): continue
-                sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); import importlib
-                M = importlib.import_module(f"maths_video.e{stage}_u{n:02d}"); PLAN = M.PLAN
+                PLAN, LESSONS = esl_plan(stage, n)
                 for s in d["sections"]:
-                    if s["id"] in PLAN: s["book"] = {}; s["_words"] = [(w[0], w[1]) for w in M.LESSONS[s["id"]]["W"]]
+                    if s["id"] in PLAN: s["book"] = {}; s["_words"] = [(w[0], w[1]) for w in LESSONS[s["id"]]["W"]]
             secs = [s for s in d["sections"] if s.get("book") is not None and "book" in s]
             if not secs: continue
             key = f"{'e' if esl else 's' if sci else 'c'}{stage}u{n:02d}"; tmp = tempfile.mkdtemp(); parts = []

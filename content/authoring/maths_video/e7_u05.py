@@ -62,7 +62,7 @@ PLAN = {
     meaning="We use the present simple for facts and habits, and the present continuous for actions happening now or around now, and for changes in progress.",
     cues=[("Present simple words: always, usually, often, every day.", "always · usually · every day → present simple"),
           ("Present continuous words: now, right now, at the moment, these days.", "now · at the moment · these days → present continuous")],
-    timeline=dict(marks=[(0.1, "every weekend", "#2F6FEB", "span"), (0.75, "now", "#D9480F", "dot")], say=[
+    timeline=dict(marks=[(0.1, "every weekend", "#2F6FEB", "span"), (1, "now", "#D9480F", "dot")], say=[
         ("A habit happens again and again: I walk in the park every weekend.", "habit → I walk … every weekend"),
         ("Something happening now is a single moment: I'm listening to the birds.", "now → I'm listening …")]),
     form=[("Present simple: I walk, she walks. He, she, it add s.", "I walk · she walk**s**"),
@@ -237,7 +237,7 @@ PLAN = {
     meaning="We use the present continuous for fixed arrangements, going to for plans and predictions from what we can see, will for information, predictions and quick decisions, and Shall I …? to ask for advice.",
     cues=[("An arrangement has a time and is already organised: I'm flying on the 21st.", "arrangement → I'm flying on the 21st"),
           ("A quick decision is made at the moment of speaking: I'll answer it!", "quick decision → I'll …")],
-    timeline=dict(marks=[(0.3, "now", "#2F6FEB", "dot"), (0.8, "21st Dec", "#D9480F", "dot")], say=[
+    timeline=dict(marks=[(1, "now", "#2F6FEB", "dot"), (1.25, "21st Dec", "#D9480F", "dot")], say=[
         ("Now, Alana's ticket is booked. The flight is on the 21st: a fixed arrangement.", "booked now → I'm flying on the 21st"),
         ("We can also make predictions about that time: It'll be warm.", "prediction → It'll be warm")]),
     form=[("Arrangements: present continuous. I'm flying on Friday.", "I'**m flying** on Friday."),

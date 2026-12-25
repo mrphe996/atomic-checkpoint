@@ -37,12 +37,12 @@ for st in [x for x in stages if 13 <= x <= 19]:   # Maths: the notes the book wa
         secs = [x for x in json.load(open(f))["sections"] if x.get("pdf")]
         if ix.get("read") != hashlib.sha1(json.dumps([x.get("read") or x.get("lesson") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]: bad.append(f"{key}: lesson notes changed after the book was printed – rebuild it")
 for st in [x for x in stages if x >= 26]:   # English: the revision note was printed from the current video plan, words and check questions
-    sys.path.insert(0, os.path.join(ROOT, "tools")); sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); import importlib, build_books as B
+    sys.path.insert(0, os.path.join(ROOT, "tools")); import build_books as B
     for f in sorted(glob.glob(os.path.join(WEB, "content", f"stage{st}-unit[0-9][0-9].json"))):
-        key = f"e{st - 20}u{f[-7:-5]}"; M = importlib.import_module(f"maths_video.e{st - 20}_u{f[-7:-5]}"); d = json.load(open(f))
-        secs = [x for x in d["sections"] if x["id"] in M.PLAN and x.get("pdf")]
-        for x in secs: x["_words"] = [(w[0], w[1]) for w in M.LESSONS[x["id"]]["W"]]
-        if json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {}).get("read") != B.esl_print_hash(M.PLAN, secs): bad.append(f"{key}: the lesson video plan or check questions changed after the revision note was printed – rebuild it")
+        key = f"e{st - 20}u{f[-7:-5]}"; PLAN, LESSONS = B.esl_plan(st - 20, int(f[-7:-5])); d = json.load(open(f))
+        secs = [x for x in d["sections"] if x["id"] in PLAN and x.get("pdf")]
+        for x in secs: x["_words"] = [(w[0], w[1]) for w in LESSONS[x["id"]]["W"]]
+        if json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {}).get("read") != B.esl_print_hash(PLAN, secs): bad.append(f"{key}: the lesson video plan or check questions changed after the revision note was printed – rebuild it")
 MXF = json.load(open(os.path.join(ROOT, "content/authoring/maths_notes_v4/exfigs.json")))
 for k, v in MXF.items():   # Maths paper exercise pictures (tools/maths_ex_figs.py) must draw
     if int(k.split(":")[0]) + 10 in stages and int(k.split(":")[0]) <= 9: figs += [(f"Maths exercise {k}", g) for g in ([v["fig"]] if "fig" in v else list(v["parts"].values()))]

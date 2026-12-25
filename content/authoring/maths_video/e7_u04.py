@@ -62,7 +62,7 @@ PLAN = {
     meaning="We use the past simple passive to talk about past actions when the action is more important than the person who did it. Add by if we want to say who or what did it.",
     cues=[("History texts often use the passive: was built, was invented, was opened.", "was built · was invented · was opened"),
           ("Use by to say who or what did the action.", "pulled **by** horses · built **by** engineers")],
-    timeline=dict(marks=[(0.2, "1825", "#2F6FEB", "dot"), (0.45, "1863", "#1F9D61", "dot"), (0.9, "today", "#D9480F", "dot")], say=[
+    timeline=dict(marks=[(0.2, "1825", "#2F6FEB", "dot"), (0.45, "1863", "#1F9D61", "dot"), (1, "today", "#D9480F", "dot")], say=[
         ("The first public railway was opened in 1825. The underground was opened in 1863.", "1825 · 1863: finished → was opened"),
         ("Those times are finished, so we use was or were plus the past participle.", "finished past → was / were + past participle")]),
     form=[("One thing: was plus past participle. The railway was opened.", "one → **was** + past participle"),

@@ -186,7 +186,7 @@ PLAN = {
     meaning="The zero conditional is for things that are always true. The first conditional is for real possibilities in the future. Unless means if not.",
     cues=[("Zero conditional: if plus present, present.", "If plants **don't get** light, they **die**."),
           ("First conditional: if plus present, will plus verb.", "If it **rains**, we **won't need** to water.")],
-    timeline=dict(marks=[(0.5, "now", "#2F6FEB", "dot"), (0.8, "future result", "#D9480F", "dot")], say=[
+    timeline=dict(marks=[(1, "now", "#2F6FEB", "dot"), (1.25, "future result", "#D9480F", "dot")], say=[
         ("The condition is possible now or soon.", "If farmers use drones …"),
         ("The result is in the future.", "… they will save time.")]),
     form=[("Always true: if plus present, present.", "If you heat ice, it **melts**."),
@@ -204,7 +204,7 @@ PLAN = {
         ("If you heat water to 100 degrees, it ___. (boil)", "boils", "Always true: boils.", None),
         ("If farmers use drones, they ___ save time.", "will", "Will plus the verb.", None),
         ("Plants won't grow ___ they get enough water.", "unless", "Unless: if not.", None)],
-    pairs=[("**If** you water the plants, they will grow.", "**Unless** you water the plants, they won't grow.", "Do they mean the same thing?",
+    pairs=[("**If** you don't water the plants, they won't grow.", "**Unless** you water the plants, they won't grow.", "Do they mean the same thing?",
             "Yes. Both say the plants need water. Unless means if not."),
            ("If you heat ice, it **melts**.", "If it's sunny tomorrow, we **will** go to the farm.", "What is the difference?",
             "A is always true: the zero conditional. B is one possible future event: the first conditional.")],

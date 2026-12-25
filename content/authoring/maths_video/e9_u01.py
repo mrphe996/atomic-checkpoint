@@ -101,7 +101,7 @@ PLAN = {
     meaning="We use the present simple for habits and facts. We use the present continuous for things happening now, temporary situations and fixed future arrangements. With always, the present continuous shows something happens more than usual.",
     cues=[("Habits and facts: present simple.", "She **works** long hours."),
           ("Now, temporary, arranged: continuous.", "She**'s doing** a course.")],
-    timeline=dict(marks=[(0.2, "habit", "#2F6FEB", "dot"), (0.5, "now", "#E8590C", "dot"), (0.8, "arranged", "#2F6FEB", "dot")], say=[
+    timeline=dict(marks=[(0.2, "habit", "#2F6FEB", "dot"), (1, "now", "#E8590C", "dot"), (1.25, "arranged", "#2F6FEB", "dot")], say=[
         ("A habit happens again and again.", "She works long hours."),
         ("Now and next: the present continuous.", "She's doing a course · She's taking me to a camp.")]),
     form=[("Present simple: he, she, it add s.", "She **works**. He **plays**."),

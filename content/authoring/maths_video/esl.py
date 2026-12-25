@@ -60,8 +60,13 @@ def flow(kind, title, items):
     return out
 
 
+def lesson_file(stage, unit):
+    """the lesson's own questions; web/content may hold a reused video's, but it is all there is on a machine without the private folder"""
+    return json.load(open(next(f for f in (os.path.join(ROOT, d, f"stage{20 + stage}-unit{unit:02d}.json") for d in ("content/src", "web/content")) if os.path.exists(f))))
+
+
 def stop(stage, unit, sec, k):
-    d = json.load(open(os.path.join(ROOT, "content", "src", f"stage{20 + stage}-unit{unit:02d}.json")))   # the lesson's own questions (web/content may hold a reused video's)
+    d = lesson_file(stage, unit)
     s = next(x for x in d["sections"] if x["id"] == sec)
     q = next(x for x in s["stops"] if x["id"] == f"{sec}-k{k}")["q"]
     return q["prompt"], next(o["t"] for o in q["options"] if o["ok"])
@@ -320,7 +325,8 @@ def videos(stage, unit, skip=()):
 
 # ------------------------------------------------------------------ Lower Secondary grammar videos (Stage 7–9), hand-written per grammar point
 def timeline(marks):
-    """a past → now → future line; marks = [(position 0–1, label, colour, kind)] kind 'dot' (a finished moment) or 'span' (from a point up to now)"""
+    """a past → now → future line; marks = [(position, label, colour, kind)] 0 = long ago, 1 = the line NOW, up to 1.35 = future; kind 'dot' (one moment) or 'span' (from a point up to now)"""
+    assert all(pos >= 1 for pos, label, *_ in marks if label in ("now", "today")), ("now stands on the line NOW", marks)   # the films of ESL 7 3.2, 4.2, 5.2, 5.6, 8.1, ESL 8 1.4, 3.6, 7.4, 8.3 and ESL 9 1.3 still show it in the past
     out = ['<svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,Arial,sans-serif" font-size="22">',
            '<line x1="20" y1="90" x2="830" y2="90" stroke="#0E1B3D" stroke-width="4"/><path d="M830 78l22 12-22 12z" fill="#0E1B3D"/>',
            '<line x1="600" y1="60" x2="600" y2="120" stroke="#E0483E" stroke-width="5"/><text x="600" y="150" text-anchor="middle" fill="#E0483E" font-weight="700">NOW</text>',
@@ -335,7 +341,7 @@ def timeline(marks):
 
 def stopq(stage, unit, sec, k):
     """pause question k of a lesson: prompt, right answer, reason (web/content)"""
-    d = json.load(open(os.path.join(ROOT, "content", "src", f"stage{20 + stage}-unit{unit:02d}.json")))   # the lesson's own questions (web/content may hold a reused video's)
+    d = lesson_file(stage, unit)
     q = next(x for x in next(x for x in d["sections"] if x["id"] == sec)["stops"] if x["id"] == f"{sec}-k{k}")["q"]
     return q["prompt"], next(o["t"] for o in q["options"] if o["ok"]), q.get("reason", "")
 

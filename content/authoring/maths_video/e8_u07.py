@@ -145,7 +145,7 @@ PLAN = {
     meaning="We use the past perfect, had plus past participle, when we are already talking about the past and want to talk about an earlier past time.",
     cues=[("Earlier past: had plus past participle.", "he **had** already **played**"),
           ("Often with by, when, already and never.", "**By** the age of five, he **had written** …")],
-    timeline=dict(marks=[(0.25, "had played", "#2F6FEB", "dot"), (0.55, "arrived", "#E8590C", "dot"), (0.85, "now", "#888", "dot")], say=[
+    timeline=dict(marks=[(0.25, "had played", "#2F6FEB", "dot"), (0.55, "arrived", "#E8590C", "dot"), (1, "now", "#888", "dot")], say=[
         ("First: he played for kings.", "He had already played for kings …"),
         ("Later: he arrived in London.", "… when he arrived in London.")]),
     form=[("Had plus past participle.", "**had written** · **had played**"),
