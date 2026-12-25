@@ -158,9 +158,9 @@ const dark = `
 /* ---------- dark mode: values for the themed colours (generated) ---------- */
 html.dark{color-scheme:dark;${Object.entries(T.defs).map(([n, d]) => n + ':' + d).join(';')}}
 html.dark body{background:#14171B;color:#ECEBE7}
-/* printed pages (worksheets, certificates) and the benches of the experiments stay light in dark mode: their colours fall back to the light values */
-html.dark .a4,html.dark .xp-svg{color-scheme:light;${Object.keys(T.defs).map(n => n + ':initial').join(';')}}
-html.dark .brand img{background:#FBFAF6;border-radius:6px;padding:2px 6px}
+/* printed pages (worksheets, certificates), the benches of the experiments and the island map stay light in dark mode: their colours fall back to the light values */
+html.dark .a4,html.dark .xp-svg,html.dark .isle-map{color-scheme:light;${Object.keys(T.defs).map(n => n + ':initial').join(';')}}
+html.dark .brand img,html.dark .authmark img{background:#FBFAF6;border-radius:6px;padding:2px 6px}
 html.dark .fig,html.dark .pfig,html.dark .scope,html.dark .cmap svg,html.dark .ws{background:#F3F1EB;border-radius:6px;color:#222}
 html.dark .fig *{color:#222}
 html.dark img.thumb,html.dark video{filter:brightness(.92)}
