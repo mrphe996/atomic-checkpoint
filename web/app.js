@@ -1162,7 +1162,7 @@
       function begin() { asks = x.q; if (again && rec.done) tryAgain(); else start(); }
       const tryAgain = () => { if (!redo[x.id] || redo[x.id].done) redo[x.id] = {}; QE.practice(x.q, qh, { rec: redo[x.id], free: true, seed: st.id, save: () => { }, onDone: () => { } }); };
       if (again && rec.done) {
-        tryAgain();
+        tryAgain(); if (rec.why) qh.before(QE.chose(rec));
         box.append(el('button', { class: 'btn primary big', type: 'button', onclick: () => { closeQ(); v.play().catch(() => { }); } }, 'Close & keep watching ▶'));
         return;
       }

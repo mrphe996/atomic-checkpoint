@@ -46,7 +46,7 @@ def answer(pg, box, q, right):
         pg.fill(f'{box} .numin', str(q['answer'] if right else q['answer'] * 10 + 999))
         if q.get('unit') != '×': pg.select_option(f'{box} .numrow select', q['units'][0])
     elif t == 'explain':
-        pg.fill(f'{box} textarea', q['model'] if right else 'I am not sure about this one at all.')
+        pg.fill(f'{box} textarea', q['model'] if right else (q.get('wrong') or ['I am not sure about this one at all.'])[0])   # to "not sure" the lamp question of Science 7 11.3 answers with its reason step
     pg.click(f'{box} button:has-text("Check")')
 
 FILL = """(sid)=>{const st=Core.cur(); for (const s of Core.C.sections){ if (s.id===sid) break; const vs=Core.vstate(st,s.id);
