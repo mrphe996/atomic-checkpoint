@@ -166,8 +166,8 @@ NOTES[(14, "14.2")] = L(
       "Simplify; use mixed numbers.",
       "× a whole number above 1 makes it bigger, ÷ makes it smaller."),
     stops=[
-        (0, fr("m6u14s2k01", "Before you read on: pizza eaten?", 3, 2, "", "")),
-        (4, fr("m6u14s2k02", "Cake per adult?", 1, 6, "", "")),
+        (0, fr("m6u14s2k01", "3 friends each eat 1/2 of a pizza. How much pizza do they eat altogether?", 3, 2, "Add three halves.", "3 × 1/2 = 3/2, which is one and a half pizzas.", errs=[(0.5, "That is what one friend eats, or 3/6. Multiply only the top number by 3.")])),
+        (4, fr("m6u14s2k02", "Half a cake is left. 3 adults share it equally. What fraction of a whole cake does each adult get?", 1, 6, "Cut the half into 3 equal parts. How many of these parts make a whole cake?", "1/2 ÷ 3 = 1/6.", errs=[(1 / 3, "That is 1/3 of the half. How much of the whole cake is it?"), (1.5, "That is 1/2 × 3. Each adult gets less than half a cake.")])),
         (9, fr("m6u14s2k03", "⅔ × 6?", 4, 1, "", "")),
         (14, fr("m6u14s2k04", "Quick check: ¾ ÷ 2?", 3, 8, "", "")),
     ],
@@ -268,7 +268,7 @@ NOTES[(14, "14.3")] = L(
       "Add zeros to keep dividing.",
       "Check by multiplying back."),
     stops=[
-        (0, num("m6u14s3k01", "Before you read on: each friend pays ($)?", 14.65, "", "")),
+        (0, num("m6u14s3k01", "4 friends share a lunch bill of $58.60 equally. How many dollars does each friend pay?", 14.65, "How much is 56 ÷ 4? Then share the rest.", "56 ÷ 4 = 14 and 2.60 ÷ 4 = 0.65: $14.65.", errs=[(14, "That is for $56. Share the other $2.60, too.")])),
         (4, num("m6u14s3k02", "7.3 ÷ 2?", 3.65, "", "")),
         (9, num("m6u14s3k03", "12.6 ÷ 14?", 0.9, "", "")),
         (14, num("m6u14s3k04", "Quick check: 4.8 ÷ 6?", 0.8, "", "")),

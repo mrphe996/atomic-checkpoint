@@ -170,7 +170,7 @@ NOTES[(16, "16.2")] = L(
       "For a stacked section: top − bottom."),
     stops=[
         (0, mcq("m7u16s2k01", "Before you read on: which chart compares boys and girls day by day?", [("a dual bar chart", True, ""), ("a single bar chart of totals", False, "")], "", "")),
-        (4, num("m7u16s2k02", "From the screen time data: total hours (boys + girls) on Saturday?", 7, "", "7.")),
+        (4, num("m7u16s2k02", "The dual bar chart shows hours of screen time. What is the total for boys and girls on Saturday, in hours?", 7, "Read the two bars for Saturday. Then add.", "4 + 3 = 7 hours.", errs=[(4, "That is only the boys. Add the girls, too."), (16, "Those are all four bars. Only Saturday counts.")], fig={'kind': 'barchart', 'labels': ['Sat boys', 'Sat girls', 'Sun boys', 'Sun girls'], 'values': [4, 3, 5, 4], 'ymax': 6, 'step': 1, 'ylabel': 'Hours', 'colours': ['#3B7DD8', '#E07A3F', '#3B7DD8', '#E07A3F']})),
         (9, num("m7u16s2k03", "A compound bar reaches 40; the bottom section reaches 22. Top section?", 18, "", "18.")),
         (14, mcq("m7u16s2k04", "Quick check: to show totals AND parts, use a …", [("compound bar chart", True, ""), ("dual bar chart", False, "")], "", "")),
     ],
@@ -272,7 +272,7 @@ NOTES[(16, "16.3")] = L(
       "Waffle diagram: 100 squares, each 1%.",
       "Pie charts show proportions; check the total before comparing."),
     stops=[
-        (0, num("m7u16s3k01", "Before you read on: what angle shows 'half walk'?", 180, "", "180°.")),
+        (0, num("m7u16s3k01", "A pie chart shows how students travel to school. Half of them walk. What is the angle of the slice for walking, in degrees?", 180, "How many degrees is a full circle?", "360 ÷ 2 = 180°.", errs=[(50, "50 is the percentage. How many degrees is half a circle?")])),
         (4, num("m7u16s3k02", "Total 72; one group 18. Angle?", 90, "", "90°.")),
         (9, num("m7u16s3k03", "Total 180; sector 60°. Frequency?", 30, "", "30.")),
         (14, num("m7u16s3k04", "Quick check: a waffle with 27 squares shaded shows ?%", 27, "", "27.")),

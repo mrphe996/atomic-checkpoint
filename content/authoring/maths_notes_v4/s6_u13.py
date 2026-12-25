@@ -172,7 +172,7 @@ NOTES[(13, "13.2")] = L(
         (0, mcq("m6u13s2k01", "Before you read on: the corners make …", [("a straight line", True, ""), ("a full circle", False, "")], "", "")),
         (4, num("m6u13s2k02", "Angles in a triangle add to?", 180, "", "")),
         (9, num("m6u13s2k03", "Missing angle 180 − 58 − 39?", 83, "", "")),
-        (14, num("m6u13s2k04", "Quick check: equilateral angle?", 60, "", "")),
+        (14, num("m6u13s2k04", "Quick check: how big is each angle of an equilateral triangle, in degrees?", 60, "The three angles are equal. What do they add up to?", "180 ÷ 3 = 60°.", errs=[(180, "That is all three angles together."), (90, "Three right angles are more than a triangle has.")])),
     ],
     practice={
         "req": [

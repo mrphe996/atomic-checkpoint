@@ -169,8 +169,8 @@ NOTES[(11, "11.2")] = L(
       "1 cm³ = 1 mL."),
     stops=[
         (0, mcq("m6u11s2k01", "Before you read on: are space taken up and water inside the same?", [("No", True, ""), ("Yes", False, "")], "", "")),
-        (4, num("m6u11s2k02", "Tank volume (cm³)?", 60000, "", "")),
-        (9, num("m6u11s2k03", "Water in the tank (L)?", 45, "", "")),
+        (4, num("m6u11s2k02", "A fish tank is 50 cm long, 40 cm wide and 30 cm high. What is its volume, in cm³?", 60000, "Volume = length × width × height.", "50 × 40 × 30 = 60 000 cm³.", errs=[(120, "That is 50 + 40 + 30. Multiply the three lengths."), (2000, "That is only the bottom of the tank. Multiply by the height, too.")])),
+        (9, num("m6u11s2k03", "The water in a fish tank is 50 cm long, 40 cm wide and 22.5 cm high. That is 45 000 cm³. How many litres is it?", 45, "1 litre is 1000 cm³.", "45 000 ÷ 1000 = 45 litres.", errs=[(45000, "Those are cm³. 1000 cm³ make 1 litre."), (450, "Divide by 1000, not by 100.")])),
         (14, num("m6u11s2k04", "Quick check: 1000 cm³ = ? L", 1, "", "")),
     ],
     practice={
