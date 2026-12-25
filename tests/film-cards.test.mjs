@@ -286,3 +286,8 @@ test('a neighbouring number never passes for the right one in a typed film quest
   for (const { st, s } of S) if (st > 6 && st < 10 || st > 12 && st < 20) (s.stops || []).forEach(({ q }, i) => { if (q.type !== 'short' || q.says) return; const z = String(q.accept.find(a => a[0] !== '/')).replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').match(/^[^\d-]{0,2}(-?\d+(?:\.\d+)?)(?!.*\d)/); if (!z) return; const v = +z[1]; n++;
     if ([Math.floor(v), Math.ceil(v), v + 1, v - 1, v * 10, v / 10, v * 2, v / 2].map(t => String(+t.toFixed(6))).some(t => t !== String(v) && G.grade(q, t).ok)) takes.push(`${st} ${s.id} k${i + 1}`); });
   assert.ok(n > 110, `${n} questions`); assert.deepEqual(takes.sort(), Object.keys(RANGE).sort(), 'another number is taken for the right one: mend the pattern, or write down here why a range is meant'); });
+// 26 Dec 2026: "Opening a drawer is a pull" stood beside a picture whose arrow "pull" was cut off
+test('stills from the films keep their repairs, and long names beside a pie chart are not cut (BOOK-EDGES-01)', () => {
+  const R = new URL('../', import.meta.url); for (const [k, L] of Object.entries(JSON.parse(fs.readFileSync(new URL('content/authoring/vfig_fixes.json', R))))) { const s = fs.readFileSync(new URL(`web/library/vfig/${k}.svg`, R), 'utf8'); for (const [, b] of L) assert.ok(s.includes(b), `${k}: ${b}`); }
+  const wide = t => +/viewBox="0 0 (\d+) 320"/.exec(w.AtomicFig.get('pie', { labels: ['a', t], values: [1, 2] }).svg)[1]; assert.equal(wide('did not'), 480); assert.ok(wide('hospitals, offices and data centres 12%') > 595);
+});

@@ -21,7 +21,7 @@ g She was reading when the lights ___ out. (go) | went | were going, go | interr
 g What ___ you doing when I called? | were | did, was | were you doing
 g I ___ across the story while I was reading. (come) | came | was coming, come | past simple
 g They were sailing ___ the storm started. | when | while, during | when + past simple
-g ___ she was travelling, she wrote a diary. | While | When, During | while + past continuous
+g ___ she was travelling, she wrote a diary. | While | Despite, During | while + past continuous
 g He ___ not listening when the teacher explained. | was | were, did | was not + -ing
 T The traveller who never stopped | magazine article
 > While Minh was doing a school project on great explorers, he came across the story of a man who travelled for almost thirty years.

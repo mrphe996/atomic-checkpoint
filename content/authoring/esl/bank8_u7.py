@@ -328,7 +328,7 @@ STOPS = {
             K("O1", "The past continuous is for …", "a longer action in progress", "a short finished action", "the future", "was doing."),
             K("O1", "We ___ doing a project when I found his story.", "were", "was", "did", "were doing."),
             K("O1", "She was reading when the lights ___ out.", "went", "were going", "go", "went."),
-            K("O1", "___ she was travelling, she wrote a diary.", "While", "When", "During", "while + continuous."),
+            K("O1", "___ she was travelling, she wrote a diary.", "While", "Despite", "During", "while + continuous."),
             K("O1", "Which sentence is correct?", "While I was walking home, I saw an accident.", "While I walked home, I was seeing an accident.", "While I was walk home, I saw an accident.", "long + short.")],
     "7.2": [K("O2", "In the opening text, when did the sisters lead the rebellion?", "AD 40", "AD 400", "1040", "AD 40."),
             K("O2", "Which word means “a fight against the people in power”?", "rebellion", "legend", "troops", "rebellion."),

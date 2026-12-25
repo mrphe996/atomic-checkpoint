@@ -23,7 +23,8 @@
       a0 = a1;
     });
     if (o.title) s += T(240, 306, o.title, { size: 13, fill: GREY });
-    return { svg: W(o.shade ? `<g transform="translate(70 0)">${s}</g>` : s + key), a: {} };
+    const wide = o.shade ? 480 : Math.ceil(Math.max(480, ...lb.map(t => 346 + 6.7 * String(t).length)));   // long names beside the circle were cut
+    return { svg: W(o.shade ? `<g transform="translate(70 0)">${s}</g>` : s + key).replace('0 0 480 320', `0 0 ${wide} 320`), a: {} };
   };
   // 10 × 10 grid with n squares shaded (percentages)
   F.waffle = (o) => {
