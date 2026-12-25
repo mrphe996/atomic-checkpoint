@@ -222,7 +222,7 @@
       return { rec: go, free: review || go !== r };
     });
   }
-  const banked = (st, id) => Object.entries(st.drill || {}).some(([k, r]) => k.endsWith(':' + id) && r.done && !r.extra);   // done in the Question Bank: its points are counted (TestRules.xpOfState), so Practice promises none
+  const banked = (st, id, rec) => { const b = Object.entries(st.drill || {}).find(([k, r]) => k.endsWith(':' + id) && r.done && !r.extra); if (b && !rec.done) rec.bank = TestRules.pts(b[1]); return !!b; };   // done in the Question Bank: its points are counted (TestRules.xpOfState), so Practice promises none, and its record keeps them
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)

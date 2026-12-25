@@ -99,3 +99,11 @@ test('a mark a person chose stands; without one the chapter after the question b
   assert.deepEqual(S.filmPart({ ...lv, rev: { b: 60 } }, 'b'), [60, 100]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: [60, 75] } }, 'b'), [60, 75]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: 0 } }, 'b'), [0, 100], 'the whole film, when somebody chose it');
   assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart({ times: lv.times }, k)), [[0, 40], [40, 100], [40, 108]]);
 });
+// points (shared/test-rules.js): a question stands in the Question Bank and in Practice; its points are counted once, and what was received never falls (POINTS-FALL-01, independent check of 25 Dec 2026)
+const T = createRequire(import.meta.url)('../shared/test-rules.js');
+test('Practice after the Question Bank never takes points back; records of before keep the points they have', () => {
+  const xp = (drill, item) => T.xpOfState({ drill: { 'bank:q': drill }, items: item ? { q: item } : {} }), right = { done: true, ok: true, tries: 1, score: 1 }, second = { done: true, ok: true, tries: 2, score: .5 }, wrong = { done: true, ok: false, tries: 2, score: 0 };
+  assert.deepEqual([xp(right), xp(second), xp(wrong)], [12, 7, 2]);
+  assert.deepEqual([xp(right, { ...wrong, bank: 12 }), xp(right, { ...second, bank: 12 }), xp(second, { ...wrong, bank: 7 }), xp(second, { ...right, bank: 7 })], [12, 12, 7, 12]);
+  assert.deepEqual([xp(right, { tries: 1, bank: 12 }), xp(right, wrong), xp(second, right)], [12, 2, 12], 'not done yet: the bank counts; a record from before this rule is not touched');
+});

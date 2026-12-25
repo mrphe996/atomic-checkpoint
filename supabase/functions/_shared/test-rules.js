@@ -17,14 +17,15 @@
 
   /* ---------- XP and levels (motivation; the end-of-year exam needs FINAL_LEVEL) ---------- */
   const FINAL_LEVEL = 10;
+  const pts = r => 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10);   // the points of one finished question
   function xpOfState(state) {           // one unit's saved progress → XP (extra: review – a question that came into a lesson after it was finished, or one answered before and done again in a drill)
     state = state || {}; let x = 0;
-    for (const r of Object.values(state.items || {})) if (r && r.done) x += 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10);
+    for (const r of Object.values(state.items || {})) if (r && r.done) x += Math.max(pts(r), r.bank || 0);   // bank: what the Question Bank had given for it; points that were received never fall (POINTS-FALL-01)
     for (const v of Object.values(state.video || {})) { if (!v) continue; if (v.completed) x += 20; for (const t of Object.values(v.stops || {})) if (t && t.done && !t.extra) x += t.ok && t.tries === 1 ? 10 : 5; }
     x += (state.ws || []).length * 5;
     // Question Bank / revision drills: each question counts once, and only if not already counted above
     const items = state.items || {}, seen = {};
-    for (const [k, r] of Object.entries(state.drill || {})) { const q = k.slice(k.indexOf(':') + 1); if (!r || !r.done || r.extra || (items[q] && items[q].done) || seen[q]) continue; seen[q] = 1; x += 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10); }
+    for (const [k, r] of Object.entries(state.drill || {})) { const q = k.slice(k.indexOf(':') + 1); if (!r || !r.done || r.extra || (items[q] && items[q].done) || seen[q]) continue; seen[q] = 1; x += pts(r); }
     return x;
   }
   const xpTotal = (states, passes) => Object.values(states || {}).reduce((a, s) => a + xpOfState(s), 0) + (passes || 0) * 100;
@@ -96,5 +97,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });
