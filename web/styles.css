@@ -2778,9 +2778,9 @@ body.exam-mode .tddock{display:none}
 @media (max-width:600px) and (orientation:portrait){.xp-turn{display:block}.xp-bench{margin:0 calc(50% - 50vw);border-radius:0}}
 @media (orientation:landscape) and (max-height:500px){
 body:has(.xp-bench) .top{position:static}
-.xp-play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:12px}
+.xp-play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:12px;overflow-anchor:none}   /* no anchor: the page scrolled by itself, away under the finger, whenever the message beside the bench got longer */
 .xp-grid{display:contents}
-.xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:calc(100vh - 16px)}
+.xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:min(100vh - 16px,(100vw - 240px)/1.6)}   /* 170 px are left for the message */
 .xp-msg{grid-area:1/2}.xp-missions{grid-area:2/2;margin:0}.xp-side,.xp-pass{grid-column:1/-1}
 }
 .xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px}
@@ -2844,6 +2844,7 @@ body:has(.xp-bench) .top{position:static}
 @media (max-width:600px),(orientation:landscape) and (max-height:500px){.xp-cheer{position:fixed;z-index:100;overflow:auto;place-items:normal;padding:56px 16px 16px}.xp-cheercard{margin:auto;max-width:720px}   /* higher than the bench of a phone: the buttons were cut off */
 .xp-svg{touch-action:pinch-zoom}}   /* the letters are small on a phone: two fingers may zoom, one finger still drags */
 .xp-badge{width:76px;height:76px;margin:-58px auto 0;border-radius:50%;background:#F3BF69;color:#fff;font-size:46px;line-height:76px;box-shadow:0 0 0 6px #fff,0 0 0 9px #F3BF69;animation:xpspin 1.2s ease-out}
+@media (orientation:landscape) and (max-height:500px){.xp-cheer{padding:16px}.xp-badge{display:none}}   /* no room for the star: the buttons come first */
 .xp-cheerbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .xp-confetti i{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:xpfall linear forwards}
 @keyframes xpfall{to{transform:translateY(720px) rotate(540deg);opacity:.7}}
