@@ -1130,7 +1130,7 @@
     function showStop(x, again) {
       openStop = again ? null : x; panel.innerHTML = ''; const i = s.stops.indexOf(x);
       if (!again) { vs.pos = x.t; Core.persist(); }
-      const rec = (vs.stops[x.id] = vs.stops[x.id] || { tries: 0 });
+      const rec = Core.stopRec(vs, x.id);
       const box = el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `${Core.IS_PRIMARY ? '🤔' : '⏸'} QUESTION ${i + 1} OF ${s.stops.length}`),
         el('span', { class: 'sbtns' }, ('speechSynthesis' in window) ? el('button', { class: 'btn small ghost readme', type: 'button', onclick: () => readAloud(x.q) }, '🔊 Read to me') : null,
           el('button', { class: 'btn small ghost', type: 'button', onclick: () => { closeQ(); openStop = null; segEnd = null; v.currentTime = x.review[0]; v.play().catch(() => { }); } }, '↺ Watch again'))));
@@ -1140,7 +1140,7 @@
         box.append(el('button', { class: 'btn primary big', type: 'button', onclick: () => { closeQ(); v.play().catch(() => { }); } }, 'Close & keep watching ▶'));
         return;
       }
-      QE.practice(x.q, qh, { rec, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
+      QE.practice(x.q, qh, { rec, free: !!rec.extra, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
         onDone: () => {
           rec.done = true; if (rec.everWrong) st.stopsWrong[x.q.id] = true; Core.persist(); openStop = null; drawMarks(); drawSide(); bumpXp(); syncUi();
           const cont = el('button', { class: 'btn primary big shine', type: 'button', id: 'continueVideo', onclick: () => { closeQ(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } v.currentTime = x.t; v.play().catch(() => { }); } }, '▶ Keep watching');
@@ -1547,10 +1547,10 @@
     const stopFor = {}; s.stops.forEach(x => { (stopFor[x.after] = stopFor[x.after] || []).push(x); });
     const para = t => el('p', { class: 'lp' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part));
     const addStop = x => {
-        const i = s.stops.indexOf(x); const rec = (vs.stops[x.id] = vs.stops[x.id] || { tries: 0 });
+        const i = s.stops.indexOf(x); const rec = Core.stopRec(vs, x.id);
         const box = el('section', { class: 'card stop lcheck' }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `CHECK QUESTION ${i + 1} OF ${s.stops.length}`), rec.done ? el('span', { class: 'chip on' }, '✓ done') : null));
         const qh = el('div'); box.append(qh); body.append(box);
-        QE.practice(x.q, qh, { rec, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
+        QE.practice(x.q, qh, { rec, free: !!rec.extra, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
           onDone: () => { rec.done = true; if (rec.everWrong) st.stopsWrong[x.q.id] = true; Core.persist(); xpTick(); drawStatus(); } });
       };
     (stopFor[-1] || []).forEach(addStop);   // "before you read on" questions that come before the first part

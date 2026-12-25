@@ -378,7 +378,7 @@
         el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '?'), el('span', {}, el('b', {}, o.num ? `Question ${o.num}` : 'Question'), o.of ? el('small', {}, ` of ${o.of}`) : null)),
         el('div', { class: 'qchips' }, el('span', { class: 'qpill ' + lvKey }, el('i', { 'aria-hidden': 'true', style: 'background:' + ({ 'lv-req': '#1F9D5C', 'd-M': '#1F9D5C', 'lv-prac': '#E0A800', 'd-H': '#E0A800', 'lv-adv': '#D64545', 'd-VH': '#D64545', 'lv-ext': '#1C2A3A' }[lvKey] || '#8A94A6') }), lvName), el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type),
           q.adv ? el('span', { class: 'qkind adv' }, '⭐ Advanced') : null,
-          rec.done ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, rec.tries ? '+7 XP' : '+12 XP'),
+          rec.done || o.free ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, rec.tries ? '+7 XP' : '+12 XP'),
           QE.showIds ? el('code', { class: 'qid' }, q.id + ' · ' + q.obj) : null));
     host.append(head, el('p', { class: 'qp' }, q.prompt.replace(/^\* Advanced\.\s*/, '')));
     // Stages 1–2: children who cannot read well yet can hear the question and the answers

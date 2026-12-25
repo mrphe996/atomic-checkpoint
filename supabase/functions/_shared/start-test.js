@@ -2,6 +2,7 @@
 // Opens the exam room: records when the paper was first opened (kept until the paper is submitted) and returns the
 // deadline, so a reload or another device keeps the same countdown.
 import { send, readJson, getUser, db, loadUnit, loadPack, ownsLearner, Rules } from './supa.js';
+import { gate } from './submit-test.js';
 
 export async function handle(req, f = fetch) {
   if (req.method !== 'POST') return [405, { error: 'method' }];
@@ -10,6 +11,7 @@ export async function handle(req, f = fetch) {
   const learner = await ownsLearner(user.id, learnerId, f); if (!learner) return [403, { error: 'not_your_learner' }];
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
   if (!pack.papers[form]) return [400, { error: 'wrong_paper' }];
+  const { no } = await gate(user, learner, learnerId, unit, form, pack, f); if (no) return no;   // before the clock is written: a paper that cannot be handed in does not start
   await db('test_starts?on_conflict=learner_id,unit,form', { method: 'POST', body: { learner_id: learnerId, unit, form }, prefer: 'resolution=ignore-duplicates' }, f);
   const q = `test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`;
   const r = await db(`${q}&select=started_at`, {}, f);
