@@ -31,6 +31,7 @@ with sync_playwright() as p:
         for n, (t, kind, k) in enumerate(way):
             play(max(0, t - .7))
             pg.wait_for_selector('.qlayer .excard' if kind == 'card' else '.qlayer .stop:not(.excard)', timeout=8000); pg.wait_for_timeout(150); txt = pg.inner_text('.qlayer')
+            if pg.evaluate("parseFloat((/,\\s*([\\d.]+)\\)$/.exec(getComputedStyle(document.querySelector('.qlayer')).backgroundColor.replace('rgb(', 'rgba(1, ')) || [0, 1])[1])") < .9: bad.append('the subtitle of the film can be read under the question')   # it often says the answer (ANSWER-UNDER-01)
             if abs(at() - t) > .15: bad.append(f'{kind} at {at():.1f}, not {t}')
             if SHOTS: pg.wait_for_timeout(200); pg.locator('.qlayer .stop').screenshot(path=f"{SHOTS}/{c}-{l}-{kind}{n}{'-phone' if phone else ''}.png")
             if kind == 'card':
