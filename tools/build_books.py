@@ -156,7 +156,7 @@ def experiment(stage, d, key):
     """the unit experiment on paper: the app's aim, task and goals, the bench as it starts (tools/xp_pics.py), then plan and record"""
     x = XP.get(key); img = os.path.join(WEB, "media", "xp", key + "-bench.webp")
     if not x: return None
-    pic = f"<div class='fig'><img src='file://{img}' style='width:100%;border:1px solid #ccc;border-radius:6px' alt='The experiment bench'></div><p class='cap'>The bench in the app, before you start.</p>" if os.path.exists(img) else ""
+    pic = f"<div class='fig'><img src='file://{img}' style='width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:6px' alt='The experiment bench'></div><p class='cap'>The bench in the app, before you start.</p>" if os.path.exists(img) else ""
     lines = lambda k: "<div class='wl'></div>" * k
     grid = lambda head, n: "<table class='wt'><tr>" + "".join(f"<th>{md(h)}</th>" for h in head) + "</tr>" + ("<tr>" + "<td></td>" * len(head) + "</tr>") * n + "</table>"
     qs = [("Predict", "Before you start: what do you think will happen? Give a reason." + lines(3)),
