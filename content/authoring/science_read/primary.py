@@ -60,6 +60,8 @@ def make(st, u, SPEC):
         for q in (s.get("prac") or []) + (s.get("adv") or []) + (s.get("req") or []):
             e = paper_q(q)
             if e and e["q"] not in seen and len(ex) < 5: seen.add(e["q"]); ex.append(e)
+        for i, e in enumerate(ex):   # the same picture again under the next exercise says nothing new and fills a third of the page
+            if e.get("fig") and e["fig"] in [x.get("fig") for x in ex[:i]]: del e["fig"]
         keys = [(v["w"], v["def"]) for v in s.get("vocab") or []][:8]
         check = [re.sub(r"\.$", "", (d["objectives"].get(o) or {}).get("t", "")) for o in s.get("objs") or []]
         READ[s["id"]] = {"blocks": blocks, "book": {"keys": keys, "intro": [], "examples": [], "exercise": ex,
