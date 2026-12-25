@@ -34,7 +34,7 @@ QS["10.1"] = {
     "s7u10v1k6": cloze("s7u10v1k6q", O, "Complete the sentences about force diagrams.", "Each arrow shows the {0} of a force, and the arrow's {1} shows its size. Force is measured in {2}.",
                        [["direction"], ["length", "size"], ["newtons", "newton", "N"]], "A longer arrow means a bigger force.", "Arrow direction = force direction; arrow length = size; unit: newtons (N)."),
     "s7u10v1k7": fill("s7u10v1k7q", O, "A 100 g apple is pulled down by gravity with about 1 N. About how big is the pull of gravity on a 500 g bag of sugar, in N?", [value(5, "N", "newtons")],
-                      "500 g is five times 100 g.", "5 × 100 g → 5 × 1 N = about 5 N.", mis=[([value(500)], "Grams are not newtons. 100 g → 1 N, so 500 g → 5 N.")], skill="Application"),
+                      "How many times 100 g is 500 g?", "5 × 100 g → 5 × 1 N = about 5 N.", mis=[([value(500)], "Grams are not newtons. 100 g is pulled with 1 N. How many times 100 g is the bag?")], skill="Application"),
 }
 
 # ---------------------------------------------------------------- 10.2 Gravity
@@ -50,10 +50,10 @@ QS["10.2"] = {
                     hint="It is falling – but it is also moving sideways.", need=2),
     "s7u10v2k3": cloze("s7u10v2k3q", O, "Complete the sentence.", "Objects with larger {0} pull with a greater gravitational force.",
                        [["mass", "masses"]], "Why do we notice Earth's gravity so easily?", "The bigger the mass, the bigger the pull of gravity."),
-    "s7u10v2k4": fill("s7u10v2k4q", O, "Complete: the further apart two objects are, the ______ the gravitational force between them.", ["weaker", "smaller", "less"],
-                      "Astronauts far out in space feel almost weightless.", "More distance → weaker gravitational force.", mis=[(["stronger", "bigger"], "Further apart means a weaker pull.")]),
-    "s7u10v2k5": fill("s7u10v2k5q", O, "Rain falls because Earth's gravity pulls every raindrop towards the ______ of the Earth.", ["centre", "center", "middle"],
-                      "Gravity pulls towards the middle of the planet.", "Gravity pulls everything towards the centre of the Earth."),
+    "s7u10v2k4": fill("s7u10v2k4q", O, "Complete: the further apart two objects are, the ______ the gravitational force between them.", ["weaker", "smaller", "less", "less strong", "/^\\s*(?:the\\s+)?(?:lower|lesser)\\b(?:\\s+the\\s+gravitational\\s+force)?\\s*\\.?\\s*$/i"],
+                      "Astronauts far out in space feel almost weightless.", "More distance → weaker gravitational force.", mis=[(["stronger", "bigger"], "Think of astronauts far out in space: do they feel a big pull or hardly any?")]),
+    "s7u10v2k5": fill("s7u10v2k5q", O, "Rain falls because Earth's gravity pulls every raindrop towards the ______ of the Earth.", ["centre", "center", "middle", "core", "center point", "central point", "very centre", "Earth's centre"],
+                      "Imagine digging straight down from every country. Where would all the holes meet?", "Gravity pulls everything towards the centre of the Earth."),
     "s7u10v2k6": mt("s7u10v2k6q", "M", O, "Match each effect to the gravity that causes it.",
                     [("the tides", "the Moon's gravity pulling on the oceans"), ("the air staying around our planet", "Earth's gravity holding the atmosphere"), ("satellites staying in orbit", "Earth's gravity pulling them round")],
                     hint="Which one involves the Moon?", reason="Gravity is at work everywhere, from raindrops to the whole Solar System.", skill="Application"),
@@ -67,17 +67,17 @@ QS["10.2"] = {
 O = "O3"
 AT["10.3"] = {"s7u10v3k1": 9.1, "s7u10v3k2": 18.7, "s7u10v3k3": 30.7, "s7u10v3k4": 33.6, "s7u10v3k5": 47.5, "s7u10v3k6": 70.4, "s7u10v3k7": 78.6}
 QS["10.3"] = {
-    "s7u10v3k1": fill("s7u10v3k1q", O, "On Earth, gravity pulls on a 10 kg object with a force of about 98 N. What is this force called?", ["weight", "its weight"],
-                      "It is the pull of gravity on the object.", "The pull of gravity on an object is its weight, in newtons.", mis=[(["mass"], "Mass is in kilograms. The pull of gravity, in newtons, is weight.")]),
+    "s7u10v3k1": fill("s7u10v3k1q", O, "On Earth, gravity pulls on a 10 kg object with a force of about 98 N. What is this force called?", ["weight", "its weight", "the object's weight", "the weight of the object", "weight force"],
+                      "It is the pull of gravity on the object.", "The pull of gravity on an object is its weight, in newtons.", mis=[(["mass"], "Mass is in kilograms. This is a force, in newtons.")]),
     "s7u10v3k2": mc("s7u10v3k2q", "M", O, "The 10 kg object is taken to the Moon. What is its mass there?",
                     ("10 kg", "Yes – it still contains the same amount of matter."), [("16 kg", "16 N is its weight on the Moon, not its mass."), ("0 kg", "The matter has not gone anywhere."),
                                                                                ("about 1.6 kg", "Mass does not depend on gravity.")],
                     hint="Has any matter been added or taken away?", reason="Mass is the same everywhere; only weight changes.", skill="Reasoning"),
     "s7u10v3k3": fill("s7u10v3k3q", O, "In outer space, far from any planet, there is almost no gravity. About what is the 10 kg object's weight there, in N?", [value(0, "N", "newtons")],
-                      "Weight is the pull of gravity.", "Almost no gravity → weight of about 0 N (but the mass is still 10 kg).", mis=[([value(10)], "10 is its mass in kg. With no gravity, the weight is about 0 N.")], skill="Application"),
+                      "Weight is the pull of gravity.", "Almost no gravity → weight of about 0 N (but the mass is still 10 kg).", mis=[([value(10)], "10 is its mass, in kg. How hard can gravity pull where there is almost no gravity?")], skill="Application"),
     "s7u10v3k4": mt("s7u10v3k4q", "M", O, "Match each quantity to its description.",
-                    [("mass", "the amount of matter, in kilograms – the same everywhere"), ("weight", "the pull of gravity, in newtons – changes from place to place")],
-                    hint="Which one is measured on a force meter?", reason="Mass (kg) never changes; weight (N) depends on gravity."),
+                    [("mass", "stays the same on the Moon and in outer space"), ("weight", "changes from place to place")],
+                    hint="Think of the 10 kg object on its way to the Moon. What did not change?", reason="On the Moon the object is still a 10 kg object, but it is pulled down much less than on Earth."),
     "s7u10v3k5": cloze("s7u10v3k5q", O, "Complete the sentences.", "Mass is the amount of {0} in an object, measured in kilograms. Weight is the pull of {1}, measured in {2}.",
                        [["matter"], ["gravity"], ["newtons", "newton", "N"]], "People often mix them up!", "Mass = matter (kg); weight = pull of gravity (N)."),
     "s7u10v3k6": mt("s7u10v3k6q", "M", O, "A 10 kg mass is taken to different worlds. Match each world to its weight there.",
