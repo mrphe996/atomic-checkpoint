@@ -169,7 +169,7 @@ NOTES[(7, "7.2")] = L(
       "For negatives, the bigger size is the smaller number.",
       "Choose the method that suits the numbers."),
     stops=[
-        (0, num("m8u07s2k01", "Before you read on: deepest diver? Type the decimal.", -2.75, "", "−2.75.")),
+        (0, num("m8u07s2k01", "Three divers are at −2 3/4 m, −2 5/7 m and −2.7 m. Type the depth of the deepest diver as a decimal.", -2.75, "3/4 = 0.75 and 5/7 is about 0.714.", "−2.75 is further below zero than −2.714… and −2.7.", errs=[(2.75, "The diver is below the surface, so the number is negative."), (-2.7, "That diver is closest to the surface.")])),
         (4, mcq("m8u07s2k02", "Larger: −2/9 or −1/4?", [("−2/9", True, "0.222 < 0.25."), ("−1/4", False, "")], "", "")),
         (9, mcq("m8u07s2k03", "Larger: 19/7 or 2 3/4?", [("2 3/4", True, "2.75 > 2.714."), ("19/7", False, "")], "", "")),
         (14, mcq("m8u07s2k04", "Quick check: −0.6 ☐ −2/3", [(">", True, ""), ("<", False, "")], "", "")),

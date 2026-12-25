@@ -167,7 +167,7 @@ NOTES[(5, "5.2")] = L(
         (0, mcq("m9u05s2k01", "Before you read on: split into …", [("triangles", True, ""), ("circles", False, "")], "", "")),
         (4, num("m9u05s2k02", "Octagon angle sum?", 1080, "", "")),
         (9, num("m9u05s2k03", "Regular octagon interior angle?", 135, "", "")),
-        (14, num("m9u05s2k04", "Quick check: decagon sum?", 1440, "", "")),
+        (14, num("m9u05s2k04", "Quick check: what is the angle sum of a decagon, a polygon with 10 sides?", 1440, "Into how many triangles can you cut it from one corner?", "(10 − 2) × 180 = 1440°.", errs=[(1800, "That is 10 × 180. From one corner you get fewer than 10 triangles.")])),
     ],
     practice={
         "req": [
@@ -265,9 +265,9 @@ NOTES[(5, "5.3")] = L(
       "Interior + exterior = 180°.",
       "n = 360 ÷ exterior."),
     stops=[
-        (0, num("m9u05s3k01", "Before you read on: total turn?", 360, "", "")),
-        (4, num("m9u05s3k02", "Each corner of a regular hexagon?", 60, "", "")),
-        (9, num("m9u05s3k03", "Regular 9-gon exterior?", 40, "", "")),
+        (0, num("m9u05s3k01", "A robot goes once round the edge of a room shaped like a regular hexagon. It turns at each corner, until it faces the way it started. How many degrees has it turned altogether?", 360, "Which way does it face at the end?", "It faces the same way again: one full turn, 360°.", errs=[(720, "That is the sum of the angles inside the hexagon. How far does the robot turn?")])),
+        (4, num("m9u05s3k02", "A robot goes once round the edge of a room shaped like a regular hexagon. How many degrees does it turn at each corner?", 60, "It turns 360° altogether. How many corners are there?", "360 ÷ 6 = 60°.", errs=[(120, "That is the angle inside the room. The robot turns through the exterior angle.")])),
+        (9, num("m9u05s3k03", "How big is each exterior angle of a regular polygon with 9 sides, in degrees?", 40, "What do the exterior angles of a polygon add up to?", "360 ÷ 9 = 40°.", errs=[(140, "That is the interior angle.")])),
         (14, num("m9u05s3k04", "Quick check: exterior 45°. Interior?", 135, "", "")),
     ],
     practice={
@@ -371,7 +371,7 @@ NOTES[(5, "5.4")] = L(
     stops=[
         (0, mcq("m9u05s4k01", "Before you read on: a protractor is …", [("not allowed – use compasses", True, ""), ("needed", False, "")], "", "")),
         (4, num("m9u05s4k02", "Bisect 60° gives?", 30, "", "")),
-        (9, num("m9u05s4k03", "Points stepped round a circle with the radius?", 6, "", "")),
+        (9, num("m9u05s4k03", "You step the radius round a circle with your compasses. How many points do you mark?", 6, "The points are the corners of a regular polygon. Which one?", "They are the corners of a regular hexagon: 6 points.")),
         (14, num("m9u05s4k04", "Quick check: bisect 45°?", 22.5, "", "")),
     ],
     practice={
@@ -471,7 +471,7 @@ NOTES[(5, "5.5")] = L(
       "Hypotenuse is the longest side.",
       "Converse: if a² + b² = c², the angle is 90°."),
     stops=[
-        (0, num("m9u05s5k01", "Before you read on: height (m)?", 4.8, "", "")),
+        (0, num("m9u05s5k01", "A 5-metre ladder leans against a wall. Its foot is 1.4 metres from the wall. How many metres up the wall does the ladder reach?", 4.8, "The ladder is the longest side of a right-angled triangle.", "5² − 1.4² = 23.04, and √23.04 = 4.8 m.", errs=[(3.6, "That is 5 − 1.4. Square the lengths first.")])),
         (4, mcq("m9u05s5k02", "The hypotenuse is …", [("opposite the right angle", True, ""), ("the shortest side", False, "")], "", "")),
         (9, num("m9u05s5k03", "Sides 9 and 12. Hypotenuse?", 15, "", "")),
         (14, mcq("m9u05s5k04", "Quick check: 5, 6, 8 is right-angled?", [("No", True, "25 + 36 ≠ 64."), ("Yes", False, "")], "", "")),

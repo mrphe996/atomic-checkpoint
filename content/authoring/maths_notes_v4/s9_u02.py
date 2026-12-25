@@ -65,7 +65,7 @@ NOTES[(2, "2.1")] = L(
       "Indices before × ÷, before + −.",
       "One counter-example disproves a statement."),
     stops=[
-        (0, num("m9u02s1k01", "Before you read on: value at v = 30?", 55, "", "55.")),
+        (0, num("m9u02s1k01", "An app estimates the braking distance of a car, in metres, with v²/20 + v/3. Here v is the speed in km/h. What is its value when v = 30?", 55, "Square 30 first.", "900/20 + 30/3 = 45 + 10 = 55.", errs=[(13, "v² means 30 × 30, not 30 × 2.")])),
         (4, num("m9u02s1k02", "(−3)² = ?", 9, "", "9.")),
         (9, num("m9u02s1k03", "x³ at x = −2?", -8, "", "−8.")),
         (14, num("m9u02s1k04", "Quick check: −x² at x = 4?", -16, "", "−16.")),
@@ -367,7 +367,7 @@ NOTES[(2, "2.4")] = L(
       "(x + a)(x − a) = x² − a².",
       "Collect like terms; check with a number."),
     stops=[
-        (0, num("m9u02s4k01", "Before you read on: new area when x = 10?", 156, "13 × 12.", "156.")),
+        (0, num("m9u02s4k01", "A square garden has sides of x metres. The owner makes it 3 metres longer and 2 metres wider. What is the new area when x = 10, in m²?", 156, "How long and how wide is the new garden?", "(10 + 3) × (10 + 2) = 13 × 12 = 156 m².", errs=[(106, "That is 10² + 6. Multiply the new length by the new width.")])),
         (4, ex("m9u02s4k02", "(x + 3)(x + 2)?", "x^2 + 5x + 6", "", "", must=NB)),
         (9, ex("m9u02s4k03", "(y + 5)(y − 5)?", "y^2 - 25", "", "", v="y", must=NB)),
         (14, num("m9u02s4k04", "Quick check: 31 × 29 using difference of two squares?", 899, "", "899.")),
@@ -471,7 +471,7 @@ NOTES[(2, "2.5")] = L(
     stops=[
         (0, ex("m9u02s5k01", "Before you read on: x/3 + x/4 = ?", "7x/12", "", "")),
         (4, mcq("m9u02s5k02", "2/a + 3/b = ?", [("(2b + 3a)/(ab)", True, ""), ("5/(a + b)", False, "")], "", "")),
-        (9, ex("m9u02s5k03", "6x²/(9x)?", "2x/3", "", "")),
+        (9, ex("k9u02s5k03", "Simplify 5x²/(10x).", "x/2", "Divide the top and the bottom by the same term.", "Divide the top and the bottom by 5x: x/2.")),
         (14, ex("m9u02s5k04", "Quick check: y/2 − y/6?", "y/3", "", "", v="y")),
     ],
     practice={
@@ -571,7 +571,7 @@ NOTES[(2, "2.6")] = L(
       "Square ↔ square root.",
       "Check with numbers."),
     stops=[
-        (0, num("m9u02s6k01", "Before you read on: find a.", 3, "", "3.")),
+        (0, num("m9u02s6k01", "A cyclist's speed is v = u + at. Her final speed v is 14, her starting speed u is 2 and the time t is 4. What is her acceleration a?", 3, "Put in the numbers: 14 = 2 + 4a.", "14 − 2 = 12, and 12 ÷ 4 = 3.", errs=[(4, "Take 2 away first. Do not add it."), (1.5, "Take 2 away before you divide by 4.")])),
         (4, ex("m9u02s6k02", "Make t the subject of v = u + at.", "(v - u)/a", "", "", v="vua", lhs="t")),
         (9, ex("m9u02s6k03", "Make b the subject of A = ½bh.", "2A/h", "", "", v="ah", lhs="b")),
         (14, ex("m9u02s6k04", "Quick check: make x the subject of y = x/4.", "4y", "", "", v="y", lhs="x")),

@@ -173,7 +173,7 @@ NOTES[(16, "16.2")] = L(
     stops=[
         (0, mcq("m8u16s2k01", "Before you read on: is the fall roughly steady?", [("Yes – about 11–13% an hour", True, ""), ("No – it speeds up a lot", False, "")], "", "")),
         (4, mcq("m8u16s2k02", "The battery's trend is …", [("downward", True, ""), ("upward", False, "")], "", "")),
-        (9, num("m8u16s2k03", "Drop from 1 pm to 2 pm (%)?", 9, "", "9.")),
+        (9, num("m8u16s2k03", "A phone battery is at 40% at 1 pm and at 31% at 2 pm. How much does it drop in this hour, in %?", 9, "Take the second value away from the first one.", "40 − 31 = 9, so 9%.")),
         (14, mcq("m8u16s2k04", "Quick check: a prediction 3 days ahead is …", [("less reliable", True, ""), ("certain", False, "")], "", "")),
     ],
     practice={
@@ -273,7 +273,7 @@ NOTES[(16, "16.3")] = L(
       "Find median, mode and range directly."),
     stops=[
         (0, mcq("m8u16s3k01", "Before you read on: a diagram that keeps all values in order?", [("a stem-and-leaf diagram", True, ""), ("a pie chart", False, "")], "", "")),
-        (4, num("m8u16s3k02", "Median of the reaction times?", 28, "", "28.")),
+        (4, num("m8u16s3k02", "The stem-and-leaf diagram shows 15 reaction times. What is the median?", 28, "The middle one of 15 values is the 8th.", "18, 19, 22, 24, 25, 26, 27, 28: the 8th value is 28.", errs=[(8, "That is only the leaf. Read the stem, too."), (29.5, "That is halfway between the smallest and the largest. Find the value in the middle of the list.")], fig={'kind': 'stemleaf', 'stems': [1, 2, 3, 4], 'right': [[8, 9], [2, 4, 5, 6, 7, 8, 9], [0, 1, 3, 5, 7], [1]], 'key': 'Key: 2 | 4 means 24'})),
         (9, num("m8u16s3k03", "Median of 47, 49, 50, 52, 55, 58, 61, 63?", 53.5, "", "53.5.")),
         (14, mcq("m8u16s3k04", "Quick check: a stem-and-leaf diagram needs …", [("a key", True, ""), ("a title only", False, "")], "", "")),
     ],
@@ -375,8 +375,8 @@ NOTES[(16, "16.4")] = L(
       "Check totals before deciding."),
     stops=[
         (0, mcq("m8u16s4k01", "Before you read on: same number cycle?", [("No – 10 vs 50", True, ""), ("Yes", False, "")], "", "")),
-        (4, num("m8u16s4k02", "Club B: number who cycle?", 50, "", "50.")),
-        (9, num("m8u16s4k03", "120° of 45?", 15, "", "15.")),
+        (4, num("m8u16s4k02", "A pie chart shows how the 200 members of a club travel there. The sector for cycling has an angle of 90°. How many members cycle?", 50, "What fraction of a full circle is 90°?", "90/360 = 1/4, and 200 ÷ 4 = 50.", errs=[(90, "90 is the angle. What fraction of the 200 members is it?")])),
+        (9, num("m8u16s4k03", "A pie chart shows 45 people. One sector has an angle of 120°. How many people does it stand for?", 15, "What fraction of a full circle is 120°?", "120/360 = 1/3, and 45 ÷ 3 = 15.")),
         (14, num("m8u16s4k04", "Quick check: 72° as a percentage?", 20, "", "20.")),
     ],
     practice={
@@ -578,7 +578,7 @@ NOTES[(16, "16.6")] = L(
       "Conclude in context with numbers."),
     stops=[
         (0, mcq("m8u16s6k01", "Before you read on: a reliable choice?", [("Asha (more consistent)", True, ""), ("Ben", False, "")], "", "")),
-        (4, num("m8u16s6k02", "Range of Asha's runs?", 2, "", "2.")),
+        (4, num("m8u16s6k02", "Asha is a cricket bowler. In five games she gave away 4, 5, 4, 6 and 5 runs per over. What is the range?", 2, "Take the smallest value away from the largest.", "6 − 4 = 2.", errs=[(1, "That is the last value minus the first. Take the largest and the smallest."), (4.8, "That is the mean.")])),
         (9, mcq("m8u16s6k03", "With an outlier, use …", [("the median", True, ""), ("the mean", False, "")], "", "")),
         (14, mcq("m8u16s6k04", "Quick check: range tells you about …", [("spread", True, ""), ("the typical value", False, "")], "", "")),
     ],

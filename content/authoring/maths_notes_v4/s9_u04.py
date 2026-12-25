@@ -72,7 +72,7 @@ NOTES[(4, "4.1")] = L(
       "Do the same to both sides.",
       "Check in the original problem."),
     stops=[
-        (0, num("m9u04s1k01", "Before you read on: minutes for equal cost?", 80, "", "")),
+        (0, num("m9u04s1k01", "Plan A costs $20 a month plus $0.10 a minute. Plan B costs $8 a month plus $0.25 a minute. For how many minutes do the two plans cost the same?", 80, "Let m be the minutes: 20 + 0.1m = 8 + 0.25m.", "12 = 0.15m, so m = 80.")),
         (4, num("m9u04s1k02", "Solve 3(2x − 1) = 2(x + 7).", 4.25, "", "")),
         (9, num("m9u04s1k03", "Solve x/2 + x/5 = 14.", 20, "", "")),
         (14, num("m9u04s1k04", "Quick check: solve 2x + 9 = 5x.", 3, "", "")),
@@ -277,7 +277,7 @@ NOTES[(4, "4.3")] = L(
       "Open circle < >, closed ≤ ≥.",
       "Check with a value."),
     stops=[
-        (0, num("m9u04s3k01", "Before you read on: maximum boxes?", 22, "", "")),
+        (0, num("m9u04s3k01", "A lift can carry at most 630 kg. A worker weighs 80 kg, and each box weighs 25 kg. What is the largest number of boxes she can take with her?", 22, "80 + 25b must not be more than 630.", "25b ≤ 550, so b ≤ 22.", errs=[(25, "That is 630 ÷ 25. The worker is in the lift, too.")])),
         (4, mcq("m9u04s3k02", "x ≤ 3 on a number line uses …", [("a closed circle", True, ""), ("an open circle", False, "")], "", "")),
         (9, mcq("m9u04s3k03", "−3x < 12 gives …", [("x > −4", True, ""), ("x < −4", False, "")], "", "")),
         (14, num("m9u04s3k04", "Quick check: largest integer with 2x < 9?", 4, "", "")),

@@ -64,7 +64,7 @@ NOTES[(4, "4.1")] = L(
       "Use =, ≠, <, > carefully.",
       "Sketch a number line if unsure."),
     stops=[
-        (0, num("m8u04s1k01", "Before you read on: type the coldest temperature.", -2.5, "Biggest size among the negatives.", "−2.5.")),
+        (0, num("m8u04s1k01", "The overnight temperatures in four cities are −2.45 °C, −2.5 °C, −2.405 °C and −2.054 °C. Type the coldest temperature.", -2.5, "The coldest one is furthest below zero.", "−2.5 = −2.500 is further below zero than −2.450, −2.405 and −2.054.", errs=[(-2.054, "That one is closest to zero, so it is the warmest."), (-2.405, "More digits do not make it colder. Write all four numbers with 3 decimal places.")])),
         (4, mcq("m8u04s1k02", "Which is smaller: −3.9 or −3.85?", [("−3.9", True, ""), ("−3.85", False, "")], "", "")),
         (9, mcq("m8u04s1k03", "= or ≠? −2.30 ☐ −2.3", [("=", True, ""), ("≠", False, "")], "", "")),
         (14, num("m8u04s1k04", "Quick check: write a number halfway between −0.4 and −0.5.", -0.45, "", "−0.45.")),
