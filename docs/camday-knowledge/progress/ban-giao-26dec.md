@@ -66,7 +66,9 @@ Bộ chấm bỏ những từ không nói gì thêm (“It is …”, “The ans
 | Đáp án sai khác | sai | sai | 0 thay đổi trong 171 429 lần |
 | Số trong một câu (“It is 45”) | “Please enter a number.” | đọc được số | cả 9 658 câu |
 
-240 đề Progress Check, 90 đề tiếng Anh và 7 647 câu gõ tiếng Anh: điểm không đổi. **Chưa so được Unit Test của Toán và Science** vì đáp án riêng tư không có trên máy này; lệnh chạy đã ghi lại cho người có đáp án.
+240 đề Progress Check, 90 đề tiếng Anh và 7 647 câu gõ tiếng Anh: điểm không đổi.
+
+**Unit Test của Toán và Science (có đáp án riêng tư)** so ngay trên máy chủ thử của staging; máy chủ chỉ trả về số đếm, không trả đáp án (hàm tạm đã đóng lại ngay sau khi chạy). 226 Unit, 401 câu gõ và 3 469 câu số: không câu trả lời đúng nào bị mất điểm; không câu trả lời sai nào được thêm điểm; “It is A” đúng thêm 2 695 trong 3 300 lần, số nằm trong câu đọc được thêm 7 564 trong 10 407 lần; “not A” hết được điểm (15 lần). 6 570 câu dạng khác (chọn, nối, bảng, bài giải) không đi qua phần chấm vừa đổi.
 
 ## 5. Người kiểm độc lập
 
