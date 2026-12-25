@@ -207,7 +207,7 @@ QS["7.3"] = {
                     hint="Dull → metal or non-metal?", reason="Dull, non-conducting → non-metal (sulfur).", skill="Reasoning"),
     "s7u07v3k3": fill("s7u07v3k3q", O3, "You need a rod made of a non-metal to carry electricity in a circuit. Which should you use: graphite or sulfur?", ["graphite", "/graphite/i"], "Which non-metal is the exception?", "Graphite: it is a form of carbon that conducts electricity, unlike most non-metals.", skill="Application",
                        mis=[(["sulfur", "sulphur"], "Sulfur, like most non-metals, does not conduct electricity.")]),
-    "s7u07v3k4": fill("s7u07v3k4q", O3, "An element is dull, brittle and does not conduct electricity. Is it a metal or a non-metal?", ["non-metal", "nonmetal", "non metal", "a non-metal", "/non[\\s-]?metal/i"], "Check each property.", "All three are non-metal properties.",
+    "s7u07v3k4": fill("s7u07v3k4q", O3, "An element is dull, brittle and does not conduct electricity. Is it a metal or a non-metal?", ["non-metal", "nonmetal", "non metal", "a non-metal", "not a metal", "/non[\\s-]?metal/i"], "Check each property.", "All three are non-metal properties.",
                       skill="Reasoning", mis=[(["metal", "a metal"], "Metals are shiny, bend and conduct.")]),
     "s7u07v3k5": mc("s7u07v3k5q", "M", O3, "A thick pencil line on paper is connected in a circuit with a buzzer. Predict: does it sound?",
                     ("Yes: pencil lead is graphite, which conducts.", "Yes."), [("No: carbon is a non-metal, so it cannot conduct.", "Graphite is the exception."), ("No: paper blocks it.", "The current flows through the graphite line."), ("Only if the pencil is metal.", "Pencil lead is graphite.")],

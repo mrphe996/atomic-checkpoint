@@ -44,8 +44,11 @@ def unread(x):   # a pause question without its paragraph: written again below; 
 FRESH = []
 def renew(stage, which): FRESH.extend((stage, *w.split("-k")) for w in which.split())
 AROUND = r"(?:(?:(?:it|they)(?:.s|.re| is| are)|about|around|roughly|approximately|still|now)\s+)*"; NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+DENY = r"\b(?:not|never|without|cannot)\b|n.t\b"
+def sure(a):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right
+    k = a.rfind("/"); return a if a[0] != "/" or a[1] == "^" else rf"/^(?:(?=(\bno\b(?:\s+[\w'’-]+)?|(?:{DENY})(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{a[1:k]}){a[k:]}"
 def freer(q):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
-    A = [a for a in q["accept"] if AROUND not in a]; num = [m for a in A if (m := re.fullmatch(r"/\^\\s\*([\d\\.]+)(?:\\s\*(\(.*\))\?)?\\s\*\\\.\?\\s\*\$/i?", a))]   # the numbers with a unit that value() in maths_video/sci.py writes
+    A = [sure(a) for a in q["accept"] if AROUND not in a]; num = [m for a in A if (m := re.fullmatch(r"/\^\\s\*([\d\\.]+)(?:\\s\*(\(.*\))\?)?\\s\*\\\.\?\\s\*\$/i?", a))]   # the numbers with a unit that value() in maths_video/sci.py writes
     for m in num:
         n = m[1].replace("\\.", "[.,]"); unit = re.sub("(met|lit)re(s?)", lambda w: w[1] + "(?:re|er)" + w[2] + "?" * len(w[2]), m[2] or ""); before, after = (rf"(?:{unit}\s+)?", rf"\s*{unit}?") if unit else ("", "")
         n = re.sub("^0(?=.)", "0?", n) + "0*" if "," in n else (n[:-3] + "[ ,]?" + n[-3:] if len(n) > 3 else f"(?:{n}|{NUMBERS[int(n)]})" if int(n) < 13 else n) + r"(?:[.,]0+)?"

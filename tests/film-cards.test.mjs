@@ -189,14 +189,16 @@ test('the questions that close a unit are called a review of the unit (S36)', ()
     const q = C.slice(i).find(c => /^Question 1/.test(c[1]))[0], l = (s.fnotes || []).find(x => x.t.startsWith(`Unit ${parseInt(s.id)} review`)); assert.ok(l && l.from <= C[i][0] + .1 && l.to < q, `${st} ${s.id}`); }
   assert.ok(n > 35, `${n} films`); });
 // two viewers of the repaired films, 25 Dec 2026 (S18, S24, S32, S38, S41-S43): the right answer in the learner's own words was marked wrong (freer() in film_cards.py)
-test("Science 7-9: a typed answer in the learner's own words is right, another answer is not (RIGHT-REFUSED-01)", () => {
+test("Science 7-9: a typed answer in the learner's own words is right, another answer or a denial is not (RIGHT-REFUSED-01, DENIED-RIGHT-01)", () => {
   const G = w.GradeCore; let n = 0;
   for (const { st, s } of S) if (st > 6 && st < 10) for (const { q } of s.stops) if (q.type === 'short' && !q.says) { n++; const a = q.accept.find(x => x[0] !== '/'), at = `${st} ${s.id} ${q.id}`;
     for (const t of [a, `${a}.`, `It is ${a}`, `about ${a}`]) assert.ok(G.grade(q, t).ok, `${at}: "${t}" is refused`);
+    for (const t of [`not ${a}`, `It is not ${a}`, `It isn't ${a}`]) assert.ok(!G.grade(q, t).ok, `${at}: "${t}" is taken`);
     for (const [no] of q.mis || []) for (const t of no) if (t[0] !== '/') assert.ok(!G.grade(q, t).ok, `${at}: "${t}" is taken`); }
   assert.ok(n > 280, `${n} typed answers`);
   for (const [st, id, k, yes, no] of [[7, '7.1', 2, ['six', '6.0', 'about 6'], ['5.5', '60', '7']], [7, '14.2', 3, ['12½', '12 1/2 hours', '12 and a half hours', '12 hours 30 minutes'], ['12', '12 hours', '24', '125', '12.5 minutes']], [7, '14.2', 4, ['4', '4.0 m', 'four metres'], ['3.8', '6', '40']],
-    [8, '1.3', 1, ['eight hours', 'about 8 hours', '8 to 10 hours'], ['5 hours', '18', '8 minutes']], [8, '10.1', 7, ['1,700 m', '1 700', '1700 meters'], ['170', '17', '1.7 m']], [8, '14.2', 1, ['the force of gravity', 'gravitational pull'], ['friction', 'the Sun']], [9, '5.1', 6, ['chemical bonds'], ['chemical reactions']], [9, '13.1', 5, ['in the mantle', "the Earth's mantle"], ['crust', 'in the core']]]) {
+    [8, '1.3', 1, ['eight hours', 'about 8 hours', '8 to 10 hours'], ['5 hours', '18', '8 minutes']], [8, '10.1', 7, ['1,700 m', '1 700', '1700 meters'], ['170', '17', '1.7 m']], [8, '14.2', 1, ['the force of gravity', 'gravitational pull'], ['friction', 'the Sun']], [7, '6.4', 6, ['steel, not aluminium', 'not aluminium but steel'], ['aluminium, not steel', "it doesn't pull out the steel"]], [7, '7.2', 6, ['argon does not react', 'because it is not reactive'], ['it is not unreactive']], [7, '7.3', 4, ['It is not a metal'], ['it is not a non-metal', 'a metal']],
+      [8, '14.1', 1, ['No we see the past', 'not as they are now, as they were in the past'], ['not in the past but now']], [9, '10.5', 4, ['not only the temperature but also the wind'], ['no wind']], [9, '5.1', 6, ['chemical bonds'], ['chemical reactions']], [9, '13.1', 5, ['in the mantle', "the Earth's mantle"], ['crust', 'in the core']]]) {
     const q = L(st, id).stops[k - 1].q; for (const t of yes) assert.ok(G.grade(q, t).ok, `${st} ${id}: "${t}" is refused`); for (const t of no) assert.ok(!G.grade(q, t).ok, `${st} ${id}: "${t}" is taken`); } });
 // 26 Dec 2026: in 17 lessons the voice said "Pause and decide: how could you get the salt back?" and the page asked about iron filings
 test('Science 7-9: the question that opens asks what the voice has just asked (VOICE-ASKS-01)', () => {
