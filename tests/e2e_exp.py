@@ -10,7 +10,7 @@ BASE = os.environ.get('BASE', 'http://localhost:8765/'); ROOT = os.path.join(os.
 MODES = [a for a in sys.argv[1:] if a in ('tap', 'key', 'drag')] or ['tap', 'key']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
 UNITS = ONLY or [f's{s}u{u:02d}' for s in range(1, 10) for u in range(1, (14 if s >= 7 else 6) + 1)]
 SIGNUP = re.search(r'^SIGNUP = "(.*)"$', open(os.path.join(ROOT, 'tests/e2e_redo.py')).read(), re.M).group(1).replace('redo@', 'xp@')
-FAST = {'s6u01': 2, 's7u06': 3, 's8u02': 1}   # the page's clock runs 6 times as fast, except where the learner has to keep time
+FAST = {'s6u01': 2, 's7u06': 1, 's8u02': 1}   # the page's clock runs 6 times as fast, except where the learner has to keep time
 INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.now.bind(performance), raf = requestAnimationFrame.bind(window), later = setTimeout.bind(window), t = () => v + (now() - r) * F;
   window.__fast = f => { v = t(); r = now(); F = f; }; performance.now = t; window.requestAnimationFrame = f => raf(() => f(t())); window.setTimeout = (f, ms, ...a) => later(f, (ms || 0) / F, ...a);
   const wait = () => { if (!window.CamExp) return later(wait, 5); const add = CamExp.add; CamExp.add = (id, def) => { const b = def.build; def.build = (el, api) => { window.__def = def; return window.__inst = b(el, api) || {}; }; add(id, def); }; }; wait();
@@ -19,16 +19,19 @@ INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.n
     part: q => { const e = document.elementFromPoint(q[0], q[1]); return e && e.closest('.xp-bench .xp-tap, .xp-bench .xp-spot, .xp-bench [role=button]'); },
     mid: e => { const r = e.getBoundingClientRect(), b = X.svg().getBoundingClientRect(); return [r.x + r.width / 2 - b.x, r.y + r.height / 2 - b.y]; }, spot: p => [...document.querySelectorAll('.xp-spot')].find(a => ['x', 'y'].every((k, i) => p[i] >= +a.getAttribute(k) && p[i] <= +a.getAttribute(k) + +a.getAttribute(i ? 'height' : 'width'))),
     near: q => { const far = g => { const r = g.getBoundingClientRect(); return r.width ? Math.hypot(Math.max(r.left - q[0], 0, q[0] - r.right), Math.max(r.top - q[1], 0, q[1] - r.bottom)) : 99; }; return X.part(q) || [...document.querySelectorAll('.xp-bench .xp-tap')].filter(g => far(g) < 12).sort((a, b) => far(a) - far(b))[0]; },   // what a finger gets there
-    step: () => { const i = [...document.querySelectorAll('.xp-missions li')].findIndex(l => l.classList.contains('cur')); if (i < 0) return { over: true }; let h = null; try { h = __inst.hint(__def.missions[i].id); } catch (e) { return { fault: String(e) }; } if (!h) return {};
+    step: () => { if (!X.svg()) return (Core.cur().exp || {}).done ? { over: true } : { fault: 'the bench is gone' }; const i = [...document.querySelectorAll('.xp-missions li')].findIndex(l => l.classList.contains('cur')); if (i < 0) return { over: true }; let h = null; try { h = __inst.hint(__def.missions[i].id); } catch (e) { return { fault: String(e) }; } if (!h) return {};
       const a = h.from && X.at(h.from), b = h.to && X.at(h.to), t = window.__t = a && X.near(a); return { goal: __def.missions[i].id, key: JSON.stringify([h.say, X.msg(), X.svg().textContent, document.querySelector('.xp-side').textContent]), say: h.say, from: h.from, to: h.to, a, b, label: t && t.getAttribute('aria-label'), role: t && t.getAttribute('role'), thing: !!t && /^translate/.test(t.getAttribute('transform') || '') }; },
-    still: () => new Promise(res => { let k = '', n = 0, t = 0; const f = () => { const q = X.svg().textContent + X.msg() + X.ok() + [...document.querySelectorAll('.xp-bench .xp-tap')].map(g => g.getAttribute('transform')).join(); n = q === k ? n + 1 : 0; k = q; if (n > 5 || ++t > 130) res(); else raf(f); }; f(); }) }; })()"""
+    still: () => new Promise(res => { let k = '', n = 0, t = 0; const f = () => { if (!X.svg()) return res(); const q = X.msg() + X.ok() + [...document.querySelectorAll('.xp-bench .xp-tap')].map(g => g.getAttribute('transform')).join(); n = q === k ? n + 1 : 0; k = q; if (n > 5 || ++t > 130) res(); else raf(f); }; f(); }) }; })()"""
 async def play(pg, touch, mode, k):
     """plays one experiment; None = every goal reached, otherwise what went wrong"""
-    say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, empty, again, KEY = None, 0, 0, {}, pg.keyboard
+    say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, empty, jumps, again, KEY = None, 0, 0, 0, {}, pg.keyboard
     await pg.evaluate("async ([s, u]) => { __fast(1); location.hash = '#home'; if (Core.STAGE !== s) await Core.switchStage(s); await Core.switchUnit(u); delete Core.cur().exp; window.__inst = null; }", [int(k[1]), int(k[3:])])
     await pg.wait_for_timeout(60); await pg.evaluate("location.hash = '#xp'"); await pg.click('.xp-intro .btn.primary'); await pg.wait_for_function('window.__inst && X.svg()')
     await pg.evaluate("document.querySelector('.xp-bench').scrollIntoView({ block: 'center', behavior: 'instant' })"); await pg.evaluate(f"__fast({FAST.get(k, 6)})")
     async def tap(p): await (pg.touchscreen.tap(*p) if mode != 'key' else pg.mouse.click(*p))
+    async def until(js, ms=2000):   # the browser sends the click of a tap a moment later
+        try: await pg.wait_for_function(js, timeout=ms)
+        except Exception: pass
     async def drag(a, b):
         async def ev(kind, p=None): await touch.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': [{'x': p[0], 'y': p[1]}] if p else []})
         await ev('touchStart', a)
@@ -52,8 +55,10 @@ async def play(pg, touch, mode, k):
     while time.time() - t0 < 170:
         s = await pg.evaluate('X.step()')
         if s.get('over'): return '; '.join(faults) or None
-        if s.get('fault'): return 'the hint fails: ' + s['fault']
-        if not s.get('say'): await pg.wait_for_timeout(60); continue   # between two moves
+        if s.get('fault') or not s.get('say'):   # between two moves
+            empty += 1; await pg.wait_for_timeout(80)
+            if empty < 60: continue
+            return f"no next move: {s.get('fault')} | {await pg.evaluate('X.msg()')}"
         same = same + 1 if s['key'] == last else 0; last = s['key']
         if same > 14: return '; '.join(faults + [f"stuck at {say(s)} | {await pg.evaluate('X.msg()')}"])
         if same > 1: await pg.wait_for_timeout(60 * same)
@@ -70,13 +75,17 @@ async def play(pg, touch, mode, k):
             if 'every time it pulses' in s['say']: await pulse(lambda: tap(s['a'])); continue
             if not moving: await tap(s['a']); await pg.evaluate('X.still()'); continue
             if s['role'] == 'slider' or mode == 'drag': await drag(s['a'], s['b']); await pg.evaluate('X.still()'); continue
-            before = await pg.evaluate('X.mid(__t)'); await tap(s['a']); await pg.wait_for_timeout(50); after = await pg.evaluate('X.mid(__t)')
-            if math.dist(before, after) > 6 and await pg.evaluate('X.held()'): return f"the {s['label']} leaves its place when it is held: {[round(v) for v in before + after]}"
+            before = await pg.evaluate('X.mid(__t)'); await tap(s['a']); await until('X.held()', 400); after = await pg.evaluate('X.mid(__t)')
+            if math.dist(before, after) > 6 and await pg.evaluate('X.held()'):   # once: it was still on its way home
+                jumps += 1
+                if jumps > 2: return f"the {s['label']} leaves its place when it is held: {[round(v) for v in before + after]}"
+                await pg.evaluate('X.still()'); continue
+            jumps = 0
             if await pg.evaluate('X.held()') != s['label']: await pg.evaluate('X.still()'); continue   # used at once (a proton), or busy
             if not await pg.evaluate("p => X.part(p) && X.part(p).matches('.xp-spot')", s['b']): return f'no place to tap: {say(s)}'
             names = await pg.evaluate("[...document.querySelectorAll('.xp-spot')].map(a => a.getAttribute('aria-label'))")
             if len(set(names)) < len(names) or not all(names): faults.append(f"places without a name of their own for the {s['label']}: {names}")
-            await tap(s['b']); await pg.evaluate('X.still()'); continue
+            await tap(s['b']); await until('!X.held()'); await pg.evaluate('X.still()'); continue
         # keys only
         if s['label'] == 'daisy' and await pg.evaluate("document.activeElement.getAttribute('aria-label')") == 'daisy': await KEY.press('Enter'); continue
         if s['label'].endswith(' moth'): await pg.wait_for_timeout(200); continue   # the goals are reached without a catch

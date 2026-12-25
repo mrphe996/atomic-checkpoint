@@ -1804,7 +1804,7 @@
     st.last = { route: 'xp' }; Core.persist();
     const r = CamExp.room(Object.assign({ next: '#test' }, def), st.exp, rec => { st.exp = rec; Core.persist(); refreshToc(); });
     labStop = r.stop;
-    m.append(bar(`Unit ${Core.UNO} › Unit experiment`), tocBtn(), el('section', { class: 'card' }, r));
+    m.append(bar(`Unit ${Core.UNO} › Unit experiment`), tocBtn(), el('section', { class: 'card xp-room' }, r));
     const bk = (await bookIndex())[id.replace(/^stage(\d+)-unit/, 's$1u')], xs = bk && bk.secs && bk.secs.experiment;   // the same experiment as a worksheet in the unit's lesson PDF
     if (xs && bk.pdf) r.querySelector('.xp-head').append(el('a', { class: 'btn small', id: 'xpSheet', href: `${bk.pdf}#page=${xs[0]}`, target: '_blank', rel: 'noopener' }, '🖨 Worksheet to print (PDF)'));
   }

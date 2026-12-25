@@ -62,16 +62,17 @@
         if (burn.on && Math.floor(st.t) > st.lastTick) { st.lastTick = Math.floor(st.t); tone('drip'); recBtn.classList.add('xp-pulse'); setTimeout(() => recBtn.classList.remove('xp-pulse'), 600); }
       }
       raf = requestAnimationFrame(frame);
+      const full = () => st.t >= 14 && !api.is('heat') && 'The timer is full. You need at least two readings while the ice melts and two while the water boils – press Start again and take readings more often.';
       function take() {
         if (!safe.safe()) return;
         if (st.t === 0 && !burn.on) return api.slip('Light the burner first – tap it.');
         const t = Math.round(st.t * 10) / 10, T = Math.round(temp(st.t));
-        if (st.read.length && t - st.read[st.read.length - 1][0] < 0.5) return api.slip('Too soon – wait for the next tick, about one minute after your last reading.');
+        if (st.read.length && t - st.read[st.read.length - 1][0] < 0.5) return api.slip(full() || 'Too soon – wait for the next tick, about one minute after your last reading.');
         st.read.push([t, T]); G.add(t, T); tone('clink'); nb.row(st.read.length, [t.toFixed(1), T, seeAt(st.t)]);
         api.say(`Reading ${st.read.length}: ${T} °C after ${t.toFixed(1)} minutes – ${seeAt(st.t)}.`);
         const at0 = st.read.filter(r => r[1] === 0).length, at100 = st.read.filter(r => r[1] === 100).length;
         if (!api.is('heat') && st.read.length >= 6 && at0 >= 2 && at100 >= 2) { api.done('heat', 'Look at the shape of your graph: where does it go flat?'); burn.set(false); }
-        else if (!api.is('heat') && st.t >= 14) api.say('The timer is full. You need at least two readings while the ice melts and two while the water boils – press Start again and take readings more often.', 'warn');
+        else if (full()) api.say(full(), 'warn');
       }
       // flags for the flat parts
       const flag = (name, c, x) => K.item(add(S('g', {}, S('path', { d: 'M0 0v-44', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M0 -44h70v24h-70z', fill: c, stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { x: 35, y: -27, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#fff!important;font-weight:700' }, name))), { label: name + ' flag', kind: name, home: [x, 455] });
@@ -90,7 +91,7 @@
       // the next move, for the hand
       function hint(mid) {
         if (mid === 'safe') return safe.hint;
-        if (mid === 'heat') return !burn.on ? { from: [320, 470], say: 'Tap the Bunsen burner to light it.' } : { from: [695, 462], say: 'Press "Take reading" once each minute – listen for the tick.' };
+        if (mid === 'heat') return full() ? { from: null, say: full() } : !burn.on ? { from: [320, 470], say: 'Tap the Bunsen burner to light it.' } : { from: [695, 462], say: 'Press "Take reading" once each minute – listen for the tick.' };
         const k = !placed.melting ? 'melting' : 'boiling', it = k === 'melting' ? fMelt : fBoil, p = G.points.find(q => q[1] === (k === 'melting' ? 0 : 100));
         return { from: [it.x + 2, it.y - 12], to: p ? G.P(...p) : [770, 200], say: `Drag the ${k} flag onto the flat part of the line at ${k === 'melting' ? '0' : '100'} °C.` };
       }

@@ -38,7 +38,7 @@
     const restart = H('button', { type: 'button', class: 'btn small', onclick: () => { if (Object.keys(now).length && !confirm('Start the experiment again from the beginning? The bench is cleared and the amounts change.')) return; setup(); } }, '↺ Start again');
     const briefBtn = H('button', { type: 'button', class: 'btn small ghost', onclick: () => intro() }, '📋 Task and guide video');
     const head = H('div', { class: 'xp-head' }, H('div', {}, H('p', { class: 'eyebrow', style: 'margin:0' }, 'Unit experiment'), H('h2', { style: 'margin:2px 0 4px' }, def.title), H('p', { class: 'muted', style: 'margin:0' }, def.aim)), H('div', { class: 'xp-tools' }, briefBtn, showMe, restart));
-    const play = H('div', { class: 'xp-play' }, list, H('div', { class: 'xp-grid' }, bench, msg, side), passBox);   // the message right under the bench: on a phone it was up to 550 px further down, under the results
+    const play = H('div', { class: 'xp-play' }, list, H('p', { class: 'xp-turn' }, 'Turn your phone sideways for a bigger bench.'), H('div', { class: 'xp-grid' }, bench, msg, side), passBox);   // the message right under the bench: on a phone it was up to 550 px further down, under the results
     const introBox = H('div', { class: 'xp-intro' });
     wrap.append(head, introBox, play);
 
@@ -96,7 +96,7 @@
         H('div', {}, H('h3', { style: 'margin:0 0 6px' }, 'Your task'), H('p', { style: 'margin:0 0 10px' }, b.task || def.aim),
           H('div', { class: 'xp-dodont' }, H('div', { class: 'xp-do' }, H('b', {}, '✓ You need to'), H('ol', {}, (b.todo || def.missions.map(m => m.t)).map(t => H('li', {}, t)))),
             H('div', { class: 'xp-dont' }, H('b', {}, '✗ You do not need to'), H('ul', {}, (b.nottodo || []).map(t => H('li', {}, t))))),
-          H('p', { class: 'muted', style: 'margin:10px 0 0;font-size:14px' }, 'Slipped three times on a step? A hand will show you the next move. You can also press 👆 Show me at any time.')),
+          H('p', { class: 'muted', style: 'margin:10px 0 0;font-size:14px' }, 'Drag a thing to its place, or tap it and then tap the place. Slipped three times on a step? A hand will show you the next move. You can also press 👆 Show me at any time.')),
         H('div', { class: 'xp-vidbox' }, H('b', {}, '▶ Guide video'), vid,
           H('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px' }, guideBtn,
             H('button', { type: 'button', class: 'btn primary', onclick: () => { if (vid) vid.pause(); introBox.hidden = true; play.hidden = false; setup(); } }, 'Start the experiment →')))));
@@ -160,7 +160,7 @@
       g.classList.add('xp-tap'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', o.label);
       let start = null, off = null, moved = false;
       g.addEventListener('pointerdown', e => {
-        if (api.demoing || it.lock) return; if (it.pick && it.pick() === false) return;
+        if (api.demoing || it.lock || it.busy) return; if (it.pick && it.pick() === false) return;
         e.preventDefault(); const p = pt(e), on = g.parentNode; start = e; off = [p.x - it.x, p.y - it.y]; moved = false; if (g.nextSibling) on.insertBefore(g, on === svg ? svg.querySelector('.xp-hand') : null); try { g.setPointerCapture(e.pointerId); } catch (x) { } g.classList.add('xp-lift');
       });
       g.addEventListener('pointermove', e => {
@@ -172,7 +172,7 @@
         if (!moved) { if (!it.tap || it.tap() === false) choose(it); return; }
         const t = hit(p.x, p.y, it); if (t) dropOn(it, t); else it.back();
       });
-      g.addEventListener('keydown', e => { if (!api.demoing && !it.lock) keys(e, () => { if (it.tap && it.tap() !== false) return; if (!it.pick || it.pick() !== false) choose(it, true); }); });
+      g.addEventListener('keydown', e => { if (!api.demoing && !it.lock && !it.busy) keys(e, () => { if (it.tap && it.tap() !== false) return; if (!it.pick || it.pick() !== false) choose(it, true); }); });
       return it;
     }
     const ARROW = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
@@ -188,10 +188,10 @@
     function rest(it) { const t = hit(it.x, it.y, it); if (t) dropOn(it, t); else it.back(); }   // let go where it is
     function letGo() { const it = free(); if (!it) return; it.place(...it.from); if (it.pick) rest(it); }   // put down where it was picked up; pick() may have taken it out of a place, so it goes back in
     function choose(it, key) {
-      if (held === it) { if (it.x !== it.from[0] || it.y !== it.from[1]) return rest(free()); letGo(); return api.say(`You put the ${it.label} down.`); }
+      if (held === it) { if (it.x !== it.from[0] || it.y !== it.from[1]) return rest(free()); letGo(); return api.say(`You put it down: ${it.label}.`); }
       letGo(); held = it; it.from = it.run ? it.run.to : [it.x, it.y]; it.g.classList.add('xp-hold');
       targets.forEach(t => { if (takes(t, it)) ((t.at && t.at(it)) || [[t.label, t.box]]).forEach(([label, box]) => spots.push(spot(t, label, box))); }); it.g.after(...spots);
-      api.say(`You are holding the ${it.label}. ${key ? 'Press Tab to go to a place and Enter to put it there. The arrow keys move it.' : 'Now tap where it goes, or drag it there.'}`);
+      api.say(`You are holding: ${it.label}. ${key ? 'Press Tab to go to a place and Enter to put it there. The arrow keys move it.' : 'Now tap where it goes, or drag it there.'}`);
     }
     function spot(t, label, [x, y, width, height]) {   // a place while something is held: all of it, outlined and see-through, takes a tap, Enter or a screen reader
       const mid = [x + width / 2, y + height / 2], a = S('rect', { class: 'xp-spot', x, y, width, height, rx: 12, tabindex: 0, role: 'button', 'aria-label': label });
@@ -206,7 +206,7 @@
       if (el) { el.classList.add('xp-target'); el.addEventListener('click', () => { if (!held || api.demoing) return; const it = held; if (takes(t, it)) { free(); dropOn(it, t); } else { letGo(); api.slip(`The ${it.label} does not go there.`); } }); }
       return t;
     }
-    async function dropOn(it, t) { const used = await t.take(it); if (!used) it.back(); }
+    async function dropOn(it, t) { let used; it.busy = true; try { used = await t.take(it); } finally { it.busy = false; } if (!used) it.back(); }   // busy: nobody picks up a jug while it pours
     return { item, target, tween, targets, pt, near };
   }
 
@@ -413,7 +413,7 @@
       readQ.replaceChildren(); textBox(readQ, 240, 412, 'What does the meter show?', 40, { size: 14, weight: 700 });
       const opts = [...new Set([v, +(v + M.step).toFixed(2), +(v - M.step).toFixed(2), +(v + 2 * M.step).toFixed(2)].filter(x => x >= 0 && x <= M.max))].slice(0, 3);
       api.shuffle(opts).forEach((o, k) => { const cc = card(readQ, 60 + k * 125, 424, 110, 40, { text: `${o}${M.unit ? ' ' + M.unit : ''}`, onTap: () => read(o, cc) }); cc.val = o; });
-      api.say(`Read the meter for ${it.c.n}.`); return true; } });
+      api.say(`Read the meter: ${it.c.n}.`); return true; } });
     function read(o, cc) {
       const it = busy; if (!it) return;
       if (o !== it.c.v) { cc.mark('bad'); return api.slip('Look carefully at where the red bar stops on the scale.'); }
@@ -446,8 +446,8 @@
     const nextIt = () => items.find(it => !it.done);
     function hint(mid) {
       if (mid === 'plan') return st.pred == null ? { from: predC[0].mid, to: predC[0].mid, say: 'Tap the answer you think is right.' } : { from: fairC[pl.fair.ok].mid, to: fairC[pl.fair.ok].mid, say: 'Which thing must stay the same every time?' };
-      if (mid === 'test') { if (busy) { const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === busy.c.v); return c && { from: c.mid, to: c.mid, say: 'Tap the number where the red bar stops.' }; } const it = nextIt(); return { from: [it.x, it.y], to: [240, 315], say: `Drag the ${it.c.n} into the test area.` }; }
-      const c = qG.cards && qG.cards[spec.conclude[st.q].ok]; return c && { from: c.mid, to: c.mid, say: 'Use your results to choose.' };
+      if (mid === 'test') { if (busy) { const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === busy.c.v); return c && { from: c.mid, to: c.mid, say: 'Tap the number where the red bar stops.' }; } const it = nextIt(); return { from: [it.x, it.y], to: [240, 315], say: `Drag “${it.c.n}” into the test area.` }; }
+      const c = !st.next && qG.cards && qG.cards[spec.conclude[st.q].ok]; return c && { from: c.mid, to: c.mid, say: 'Use your results to choose.' };
     }
     async function run(hand) {
       const guide = !!hand;
