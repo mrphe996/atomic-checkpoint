@@ -258,7 +258,7 @@ ESL_PAPER = {
 }
 
 
-SPELT = re.compile(r"(?<![\w'’])(?:i n g|e r|e s t|l y|e d|e s|n e s s|s h i p|m e n t|i o n|i t y|s e l v e s|s h|c h)(?![\w'’])")   # endings the voice says letter by letter
+SPELT = re.compile(r"(?<![\w'’])(?:i n g|e r|e s t|l y|e d|e s|n e s s|s h i p|m e n t|i o n|i t y|s e l v e s|s h|c h)(?![\w'’])|(?<![\w'’*…-])(?:ing|ed|er|est|i?ly|ness)(?![\w'’*-])")   # endings the voice says, letter by letter or as a word: -ing
 def esl_plan(stage, n):
     """the film plans a revision note is printed from, with the paper's own words"""
     import importlib
@@ -281,7 +281,7 @@ def esl_section(stage, unit, s, d, G):
     keys = "".join(f"<p><b>{md(w)}</b> – {md(m)}</p>" for w, m in s.get("_words", []))
     blk = lambda k, t, inner: f"<div class='blk k-{k}'><div class='k'>{KIND.get(k, 'Key idea')}</div><div class='in'><h3>{md(t)}</h3>{inner}</div></div>"
     C, H = G["context"], []
-    H.append(blk("hook", C["title"], "".join(f"<p>{md(x)}</p>" for x in C["lines"]) + f"<p class='chk'><b>Notice:</b> {md(G['notice'][2])}</p>"))
+    H.append(blk("hook", C["title"], "".join(f"<p>{md(x)}</p>" for x in C["lines"]) + f"<p><b>Notice:</b> <i>{md(G['notice'][0])}</i> <span class='chk'>{md(G['notice'][2])}</span></p>"))
     line = "" if (stage, s["id"]) == (7, "2.4") else f"<div class='fig'>{timeline(G['timeline']['marks'])}</div>" if G.get("timeline") else ""   # 7 2.4: the ages of a life do not fit a line past – now – future
     tl = line + "".join(f"<p>{md(t)}</p>" for _, t in G["timeline"]["say"]) if G.get("timeline") else ""
     H.append(blk("idea", G["name"], f"<p>{md(G['meaning'])}</p>" + "".join(f"<p>🔎 {md(c)}</p>" for _, c in G["cues"]) + tl))
