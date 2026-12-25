@@ -100,9 +100,9 @@ def qanswer(q):
 def solved(q):
     """the answer, then the reason where it says more than the answer (7. 7. → 7;  60. 60°. → 60°.)"""
     a, r = qanswer(q).strip(), (q.get("reason") or "").strip()
-    if not r or q.get("type") == "explain" or r.rstrip(".") == a.rstrip("."): return a
+    if not r or q.get("type") == "explain" or r.rstrip(".") in a: return a
     if q.get("type") == "num" and r.startswith(a) and re.fullmatch(r"(\.0+)?[^\d=]*", r[len(a):]): return r
-    if q.get("type") == "num" and q["answer"] % 1 and "fraction" in q["prompt"]: return r   # 5/7 is kept as 0.7142857142857143
+    if q.get("type") == "num" and q["answer"] % 1 and ("fraction" in q["prompt"] or re.search(r"\.\d{5}", a)): return r   # 5/7 is kept as 0.7142857142857143
     return a + (" " if a[-1:] in ".!?…" else ". ") + r
 
 
