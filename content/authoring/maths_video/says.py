@@ -56,7 +56,7 @@ BULB = {
     "who": {"T": r"(?:(?:the|a|an|this|that|these|those|old|normal|ordinary|white|hot|other|first) )*(?:(?:tungsten|filament|incandescent)(?: (?:filament|light))?(?: ?(?:bulbs?|lamps?|lights?|ones?))?|(?:bulb|lamp))",
             "L": r"(?:(?:the|a|an|this|that|modern|white|new|other) )*leds?(?: ?(?:bulbs?|lamps?|lights?|ones?))?"},
     "cut": r"[;:!?()]+|\.(?!\d)|[,\n–—]| - |\b(?:because|since|although|though|even|but|while|whereas|however|therefore|and)\b|\bso(?: that)?\b(?! (?:much|many|hot|efficient|little))|\bas (?=(?:it|its|the|most|tungsten|an|led|leds|they|more|only)\b(?! (?:led|leds)))",
-    "fix": [[r"\b(in|un)?ef+[ie]+c+[iea]+n(t|cy)\w*", "$1efficien$2"], [r"\bunefficient", "inefficient"], [r"\btu?ngst?[aeiou]+n\b", "tungsten"], [r"\bi think (?:that )?", ""]],
+    "fix": [[r"\b(in|un)?ef+[ie]+c+[iea]+n(t|cy)\w*", "$1efficien$2"], [r"\bunefficient", "inefficient"], [r"\btu?ngst?[aeiou]+n\b", "tungsten"], [r"\bi think (?:that )?", ""], [r",?\s*\b(?:in|from) (?:this|the) (?:example|table|picture|video|lesson)\b", ""]],
     "need": ["heat", "eff"], "fact": "heat",
     "say": {
         "T": [["heat", _SO + rf"(?:wastes?|wasting|wasted|loses?|losing|lost)(?: {_BIG})?{_EN}(?:(?: of)? heat)?" + _VS(_L) + _HOT + _VS(_L)],
