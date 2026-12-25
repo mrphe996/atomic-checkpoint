@@ -68,5 +68,9 @@ with sync_playwright() as p:
     ok(a.startswith('This film did not load') and not h and pg.locator('.grvid video').is_visible() and not pg.locator('.grvid .pgerr').is_visible(), 'the grammar film: it says it did not load, and Try again brings it'); pg.evaluate("(async () => { await Core.switchStage(7); await Core.switchUnit(3); })()"); pg.wait_for_timeout(600)
     mode['gate'] = 401; pg.evaluate("location.hash = '#x'"); pg.wait_for_timeout(200); pg.evaluate("location.hash = '#v-3-1'"); pg.wait_for_selector('.vnote #filmFix'); u = pg.evaluate(UI)['note']; pg.click('#filmFix'); pg.wait_for_function("location.hash === '#signin'")
     ok('log in again' in u and 'saved' in u and pg.locator('#deviceKick').count() == 0, 'a login that has ended: the button leads to the login page ' + u)
+    # the login ended because the account was opened on another device, and the button is pressed before the page has noticed: the login page says so
+    pg.evaluate("(async () => { await Backend.signIn({email:'film@example.com',password:'password123'}); await Core.boot(Core.C); await Core.switchStage(7); await Core.switchUnit(3); })()"); pg.wait_for_timeout(1500); pg.evaluate("location.hash = '#x'"); pg.wait_for_timeout(200); pg.evaluate("location.hash = '#v-3-1'"); pg.wait_for_selector('.vnote #filmFix')
+    pg.evaluate("(() => { const D = JSON.parse(localStorage['atomic.v2']); D.dev['film@example.com'] = 'another'; localStorage['atomic.v2'] = JSON.stringify(D); document.querySelector('.vnote #filmFix').click(); })()"); pg.wait_for_function("location.hash === '#signin'"); pg.wait_for_timeout(500)
+    ok(pg.locator('#deviceKick').count() == 1 and 'another device' in pg.inner_text('#deviceKick'), 'the account opened on another device: the login page says why')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

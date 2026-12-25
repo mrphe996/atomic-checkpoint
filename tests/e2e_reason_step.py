@@ -20,6 +20,7 @@ with sync_playwright() as p:
     pg.evaluate(SHOW, tank); typed('Tank A because it is deeper'); s = state(); ok(s['done'] == 1 and s['score'] == 1 and not s['step'], 'Tank A with a right reason: full marks at once')
     pg.evaluate(SHOW, tank); typed('Tank B'); s = state(); ok(not s['step'] and s['tries'] == 1 and 'Width does not matter' in s['t'], 'Tank B is wrong and hears why')
     pg.evaluate(SHOW, tank); typed('Tank A because depth does not matter'); s = state(); ok(s['step'] and s['tries'] == 0 and s['done'] == 0, 'Tank A with a reason that is not known: choose the reason, no try is used')
+    ok(pg.evaluate("(() => { const a = document.activeElement, b = document.querySelector('#tq .whybox'); return b.contains(a) && b.innerText.startsWith(a.innerText.trim().slice(0, 12)) && a.innerText.length > 5; })()"), 'the keyboard and the screen reader are at the first words of the step')
     check(); ok('Choose a reason first' in state()['t'], 'an empty choice is asked for')
     pick('tank A holds more water.'); check(); s = state(); ok(s['tries'] == 1 and s['done'] == 0 and 'less pressure at the bottom' in s['t'], 'a wrong reason explains itself')
     pick('the water in tank A is deeper.'); check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, f"then the right one: done, half ({s['score']})")
