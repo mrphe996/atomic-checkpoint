@@ -209,12 +209,17 @@
   const sec = id => C.sections.find(s => s.id === id);
   const vstate = (st, sid) => (st.video[sid] = st.video[sid] || { pos: 0, stops: {}, completed: false });
   const stopRec = (vs, id) => { const r = vs.stops[id] = vs.stops[id] || { tries: 0 }; if (vs.completed && !r.done) r.extra = true; return r; };   // a question still open in a finished lesson came later: it is review and earns no XP, also when it was opened before this mark (JOBS-XP-01)
-  // a question of a drill (Redo wrong answers, Question Bank, Revise by topic). Answered before – in Practice, at its pause in the lesson or in another drill – it is review and earns no XP
-  function drillRec(st, ns, id) {
-    const D = st.drill = st.drill || {}, k = ns + ':' + id, r = D[k] = D[k] || { tries: 0 };
-    const review = !!(st.items[id] || {}).done || C.sections.some(s => s.stops.some(x => x.q.id === id)) || Object.keys(D).some(x => x !== k && x.endsWith(':' + id) && D[x].done);
-    if (review && !r.done) r.extra = true;
-    return { rec: r, free: review };
+  // Redo wrong answers, Question Bank, Revise by topic: a finished go opens locked, so it stays as history and a new one is put after it in `again` (REDO-LOCK-01); only the first go can earn XP
+  function openDrill(st, ns, ids) {
+    const D = st.drill = st.drill || {}, last = r => (r.again || [r]).slice(-1)[0], over = r => !!(r.done || r.score != null);   // a score: right, or both tries used (the learner may leave at the explanation)
+    const all = ids.every(id => D[ns + ':' + id] && over(last(D[ns + ':' + id])));   // nothing left to do in this list: it starts again
+    return ids.map(id => {
+      const k = ns + ':' + id, r = D[k] = D[k] || { tries: 0 }; let go = last(r);
+      const review = !!(st.items[id] || {}).done || C.sections.some(s => s.stops.some(x => x.q.id === id)) || Object.keys(D).some(x => x !== k && x.endsWith(':' + id) && over(D[x]));   // answered before: in Practice, at its pause in the lesson or in another drill
+      if (review && !r.done) r.extra = true;
+      if (over(go) && (all || !(go.ok && go.tries === 1))) (r.again = r.again || []).push(go = { tries: 0 });
+      return { rec: go, free: review || go !== r };
+    });
   }
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
@@ -475,7 +480,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    stopRec, drillRec, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    stopRec, openDrill, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
