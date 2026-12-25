@@ -39,7 +39,7 @@
       if (x.k === 'v') { const pr = t[p - 1]; p++;
         if (UNITS.has(x.v) && (x.v.length > 1 || (pr && pr.k === 'n' && pr.sp))) return `\\,\\mathrm{${x.v}}`;   // 5 cm², 60 m
         return x.v.length > 1 && !/^[a-z]{1,3}$/.test(x.v) ? `\\text{${x.v}}` : x.v; }
-      if (x.k === 'π') { p++; return '\\pi'; }
+      if (x.k === 'π') { p++; return '\\pi '; }   // the space ends the command: 2πr is 2\pi r, not \pir (KaTeX shows an unknown command in red)
       if (x.k === '(' || x.k === '[') { p++; const e = rel(); if (!eat(x.k === '(' ? ')' : ']')) { if (!live) throw 0; } return x.k === '(' ? `\\left(${e}\\right)` : `\\left[${e}\\right]`; }
       if (x.k === '√' || x.k === '∛') { p++; const a = power(); return `\\sqrt${x.k === '∛' ? '[3]' : ''}{${bare(a)}}`; }
       if (live) return '\\square';

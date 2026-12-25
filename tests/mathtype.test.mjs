@@ -7,8 +7,9 @@ test('a letter with a number behind it is no product, a time stays whole', () =>
   assert.equal(show('53 ÷ 6 = 8 r 5.'), '⟨53 \\div 6 = 8⟩ r 5.'); assert.equal(show('18:40 + 1 h 55 min?'), '18:40 + 1 h 55 min?'); assert.equal(show('15m + 20 = 185 (M1).'), '⟨15m + 20 = 185⟩ (M1).');
   assert.equal(show('Class A 120/360 × 30 = 10'), 'Class A ⟨\\frac{120}{360} \\times 30 = 10⟩'); assert.equal(show('2(x + 3) = 4 × 5'), '⟨2\\left(x + 3\\right) = 4 \\times 5⟩'); assert.equal(show('(a) 8 × 5 = 40'), '(a) ⟨8 \\times 5 = 40⟩'); assert.match(show('f(x) = 2x'), /f/);
 });
-test('no Maths text gets a times sign that nobody wrote', () => {
-  const bad = [], go = (v, id) => { if (typeof v === 'string') { if (!/^media\//.test(v)) for (const r of M.runs(v)) { const x = M.runTex(r.s.trim()) || ''; if (x.split('\\times').length > r.s.split(/[×·*]/).length) bad.push(`${id}: ${r.s} → ${x}`); } } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'accept') go(x, v.id || id); };
+test('no Maths text gets a times sign that nobody wrote, and every formula can be set (PI-RED-01: 2πr stood in red as \\pir)', () => {
+  const k = vm.createContext({ console }); vm.runInContext(fs.readFileSync(new URL('vendor/katex/katex.min.js', WEB), 'utf8'), k); const katex = vm.runInContext('katex', k), seen = new Set(), set = (x, at) => { if (!x || seen.has(x)) return; seen.add(x); try { katex.renderToString(x, { throwOnError: true, strict: 'ignore' }); } catch (e) { bad.push(`${at}: ${x} ${e.message}`); } };
+  const bad = [], go = (v, id) => { if (typeof v === 'string') { if (!/^media\//.test(v)) for (const r of M.runs(v)) { const x = M.runTex(r.s.trim()) || ''; set(x, id); if (x.split('\\times').length > r.s.split(/[×·*]|\)(?=\d)/).length) bad.push(`${id}: ${r.s} → ${x}`); } } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'accept') go(x, v.id || id); };
   for (const f of fs.readdirSync(new URL('content/', WEB)).filter(f => /^stage1\d-unit\d+\.json$/.test(f))) go(JSON.parse(fs.readFileSync(new URL('content/' + f, WEB))), f);
   assert.deepEqual(bad, []);
 });
