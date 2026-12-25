@@ -63,5 +63,8 @@ with sync_playwright() as p:
             to(t + 1.6); pg.wait_for_timeout(500); h4 = has()   # moved past it
             if [h0, h1, h2, h3, h4] != [False, False, True, False, True]: bad.append((tag, h0, h1, h2, h3, h4))
     ok(n == 9 and not bad, f'{n} questions that may be skipped: the words that answer them wait until they are skipped or passed, and never for good {bad}')
+    # a browser that has no full screen for a lesson (iPhone): the page does it itself, and the page after Back can be scrolled (FS-BACK-01)
+    opened(12, '4.1', {'pos': 0, 'stops': {}}); pg.evaluate("Element.prototype.requestFullscreen = Element.prototype.webkitRequestFullscreen = undefined"); HOLD = "[!!document.querySelector('.pwrap.fakefs'), getComputedStyle(document.body).overflowY]"
+    pg.click('.ctrl [aria-label="Full screen"]'); a = pg.evaluate(HOLD); pg.evaluate("location.hash='#home'"); pg.wait_for_timeout(700); z = pg.evaluate(HOLD); ok(a == [True, 'hidden'] and not z[0] and z[1] != 'hidden', f'left with Back in the page\'s own full screen: the next page scrolls {a} {z}')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)
