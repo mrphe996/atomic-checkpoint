@@ -189,9 +189,15 @@ def answers(stage, d, secs):
     return "".join(out) + "</div>"
 
 
-# a flat picture (number line, bar, counters) does not bring an empty band above and below it onto the paper; getBBox does not count the width of a line
-TRIM = ("document.querySelectorAll('.fig svg').forEach(s=>{const v=s.viewBox.baseVal,b=s.getBBox(),p=Math.max(6,...[...s.querySelectorAll('[stroke-width]')].map(e=>e.getAttribute('stroke-width')/2+2)),h=b.height+2*p;"
-        "if(h<v.height*.7)s.setAttribute('viewBox',[v.x,b.y-p,v.width,h]);});")
+# the edges of a picture on paper: no empty band above and below a flat one (number line, bar, counters), and nothing cut that stands beside its own edge (the arrow "pull" of 3 5.1)
+TRIM = """document.querySelectorAll('.fig svg').forEach(s => {
+  const cut = [...s.querySelectorAll('[clip-path]')]; cut.forEach(e => e.setAttribute('display', 'none')); const v = s.viewBox.baseVal, b = s.getBBox(); cut.forEach(e => e.removeAttribute('display'));
+  if (!b.height) return; const room = head => Math.max(6, ...[...s.querySelectorAll('[stroke-width]')].map(e => e.getAttribute('stroke-width') * (head && e.hasAttribute('marker-end') ? 2 : .5) + 2));   // getBBox counts neither the width of a line nor its arrowhead
+  const p = room(false), q = room(true), flat = b.height + 2 * p < v.height * .7, far = flat ? 0 : 8; let l = v.x, r = l + v.width, t = v.y, u = t + v.height;
+  if (l - b.x > far) l = b.x - q; if (b.x + b.width - r > far) r = b.x + b.width + q;
+  if (flat) { t = b.y - p; u = b.y + b.height + p; } else { if (t - b.y > far) t = b.y - q; if (b.y + b.height - u > far) u = b.y + b.height + q; }
+  s.setAttribute('viewBox', [l, t, r - l, u - t]);
+});"""
 
 
 def page_html(body):
