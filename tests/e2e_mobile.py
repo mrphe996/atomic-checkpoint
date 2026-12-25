@@ -63,6 +63,11 @@ with sync_playwright() as p:
         signup(pg); unlock(pg)
         if dark: pg.evaluate("AtomicTheme.setMode('dark')")
         run('learner', LEARN)
+        # the practice room: what a check says stands above the bar with Back and Next (WORDS-HIDDEN-01)
+        pg.evaluate("(async()=>{ Backend.devTester(Core.cur().id); await Core.boot(Core.C); location.hash='ex-1-1'; })()"); pg.wait_for_selector('.froom .fcard .opt'); pg.wait_for_timeout(500)
+        r = pg.evaluate("""async () => { const c = document.querySelector('.froom .fcard'), y = q => c.querySelector(q) ? c.querySelector(q).getBoundingClientRect() : document.querySelector(q).getBoundingClientRect(); c.querySelectorAll('.opt')[1].click();
+          [...c.querySelectorAll('button')].find(x => /^Check/.test(x.textContent.trim())).click(); await new Promise(r => setTimeout(r, 700)); return [Math.round(y('.fb').height), Math.round(y('.fb').bottom), Math.round(y('.ffoot').top)]; }""")
+        ok(r[0] > 30 and r[1] <= r[2] + 1, f'M {w}px The words after a check stand above the bar of the practice room {r}')
         pg.evaluate("Backend.devMultiStage(Core.cur().id); Core.S.multiStage = true")   # one stage per learner: this test also checks Stage 3 screens, as a tester
         pg.evaluate("location.hash='checkout-3'"); pg.wait_for_timeout(700)
         if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(700)   # the practice room asks before letting a learner leave
