@@ -47,7 +47,7 @@ with sync_playwright() as p:
     pg.unroute('**/media/mv/**/*.mp4*')   # the words of every lesson: no film is needed
     tot = [0, 0, 0]; cat = pg.evaluate("fetch('content/catalog.json').then(r => r.json())")
     for stg in STAGES:
-        films = stops = full = 0; bad = []
+        films = stops = full = 0; bad = []; pg.goto('about:blank'); pg.goto(BASE + '#home'); pg.wait_for_function('window.Core && Core.C && Core.cur()')   # a fresh page for each course: 900 lessons in one page fill the memory of the tab
         for u in range(1, 20):
             if not pg.evaluate(f"fetch('content/stage{stg}-unit{u:02d}.json',{{method:'HEAD'}}).then(r=>r.ok)"): break
             r = pg.evaluate(UNIT, [stg, u]); films += r['films']; stops += r['stops']; full += r['full']; bad += [f'Unit {u} {x}' for x in r['bad']]

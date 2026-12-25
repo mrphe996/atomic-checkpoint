@@ -10,7 +10,9 @@ cd "$(dirname "$0")/.." || exit 1
 export P=${PORT:-8765} L=${LOGS:-/tmp/camday-tests-${PORT:-8765}}; mkdir -p "$L"
 one() {
   local name log slot run=node r; name=$(basename "$1"); log=$L/$name.log; [[ $1 == *.py ]] && run=python3
-  if [[ $name == e2e* ]]; then until [ "$slot" ]; do for k in 1 2; do exec 9>/tmp/browser-slot-$k; flock -n 9 && slot=$k && break; done; [ "$slot" ] || sleep 2; done; fi
+  if [[ $name == e2e* ]]; then for k in 1 2; do exec 9>/tmp/browser-slot-$k; flock -n 9 && slot=$k && break; done
+    # both taken: stand in the shorter line. Who only looks now and then never gets in while others wait
+    [ "$slot" ] || { k=$(for i in 1 2; do echo "$(lslocks -o MODE,PATH | grep -c "\*.*slot-$i\$") $i"; done | sort -n | head -1 | cut -d' ' -f2); exec 9>/tmp/browser-slot-$k; flock 9; }; fi
   for _ in 1 2; do BASE=http://localhost:$P/ timeout 2400 $run "$1" >"$log" 2>&1 9>&-; r=$?; grep -qE 'Target crashed|Page crashed' "$log" || break; done
   exec 9>&-
   if grep -q '^skipped' "$log"; then echo "skip $name · $(grep -m1 '^skipped' "$log" | cut -c1-140)"
