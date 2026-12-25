@@ -42,7 +42,7 @@
       const P = add(S('g'));
       function panel() {
         P.innerHTML = '';
-        const name = EL[st.p] || (st.p ? 'element ' + st.p : 'nothing yet'), q = st.p - st.e;
+        const name = EL[st.p] || (st.p ? 'element ' + st.p : 'empty'), q = st.p - st.e;
         P.append(S('rect', { x: 720, y: 60, width: 220, height: 300, rx: 14, fill: '#1F2840', stroke: '#3B4766', 'stroke-width': 2 }),
           S('text', { x: 830, y: 100, 'text-anchor': 'middle', style: 'font:800 26px system-ui;fill:#FFD84D' }, name.split(' ')[1] || '?'),
           S('text', { x: 830, y: 128, 'text-anchor': 'middle', class: 'xp-lbl2', style: 'fill:#fff!important' }, name.split(' ')[0]),
