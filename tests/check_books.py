@@ -2,11 +2,12 @@
 English 6–9 (revision notes from the lesson video plan; give 26–29).
 For every lesson: each Read block title is printed on that lesson's PDF pages, every video still the app shows exists,
 every other figure can be drawn, the PDF was printed from the current Read blocks,
-every paper exercise picture exists and every unit experiment is printed; the old Maths notes are never written over a lesson (tools/apply_notes_v3.py).
+every paper exercise picture exists and every unit experiment is printed; the old Maths notes are never written over a lesson (tools/apply_notes_v3.py);
+the Maths notes to download (tools/build_read_packs.py) bring every picture, choice and answer along.
 Usage: python3 tests/check_books.py [7 8 9 13 … 19]   (BOOKS=<folder with content/ and media/>: books printed into a scratch copy of web/)"""
 import glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import build_books as B
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import build_books as B, build_read_packs as R
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.environ.get("BOOKS") or os.path.join(ROOT, "web")
 norm = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\*\*", "", t).lower())
 stages = [int(a) for a in sys.argv[1:]] or [3, 4, 5, 6, 7, 8, 9] + list(range(13, 20)) + [26, 27, 28, 29]; figs, bad, n = [], [], 0
@@ -38,6 +39,8 @@ for st in [x for x in stages if 13 <= x <= 19]:   # Maths: the notes the book wa
         key = f"c{st - 10}u{f[-7:-5]}"; ix = json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {})
         secs = [x for x in json.load(open(f))["sections"] if x.get("pdf")]
         if ix.get("read") != hashlib.sha1(json.dumps([x.get("read") or x.get("lesson") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]: bad.append(f"{key}: lesson notes changed after the book was printed – rebuild it")
+        d = json.load(open(f, encoding="utf-8")); h = R.page(d, st - 10); bs = [b for s in d["sections"] for b in s.get("lesson") or []]; qs = [b["qq"] for b in bs if b.get("qq")] + [x["q"] for s in d["sections"] for x in s.get("stops") or []]
+        if h.count("class='fig'") != sum(bool(x.get("fig")) for x in bs + qs) or any(R.md(o["t"]) not in h for q in qs for o in q.get("options", [])) or re.search(r"Answer:</b>[\s.]*</p>", h): bad.append(f"m{key[1:]}: the notes to download leave out a picture, a choice or an answer")
     with tempfile.TemporaryDirectory() as t:   # the step that once stood before the print, on a copy: whatever it does, no lesson may say something else afterwards
         os.makedirs(t + "/web/content"); os.makedirs(t + "/tools"); shutil.copy(os.path.join(ROOT, "tools/apply_notes_v3.py"), t + "/tools"); os.symlink(os.path.abspath(os.path.join(ROOT, "content")), t + "/content")
         fs = sorted(glob.glob(os.path.join(WEB, "content", f"stage{st}-unit[0-9][0-9].json"))); [shutil.copy(f, t + "/web/content") for f in fs]
