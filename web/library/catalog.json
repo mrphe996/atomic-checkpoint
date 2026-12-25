@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "layers": [
   "bg",
   "char",
@@ -28291,6 +28291,19 @@
    ],
    "animated": true,
    "use": "Art.svg('emu', size)"
+  },
+  {
+   "id": "art/painteddoor",
+   "kind": "asset",
+   "set": "art",
+   "name": "painteddoor",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('painteddoor', size)"
   },
   {
    "id": "art/dotred",

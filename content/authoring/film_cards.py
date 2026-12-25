@@ -2,11 +2,15 @@
 """Extra cards beside a lesson film (`cards` of a section): a picture and one to four short questions about something the film leaves out or says about an older lesson list
 (Codex check of 24 Dec 2026: L08-L62, M74, M82). The film itself is not touched: at second `t` it waits, the learner tries the card and goes on, or skips it.
 A card gives no points and never counts for finishing a lesson; a card without `t` stands on the Grammar page (English Stage 2). `clip` plays a few seconds of another lesson's film.
+Codex, 25 Dec 2026: the learner tries first (`alone`: says it aloud or writes it on paper, then sees the words), and what a lesson is about is asked in the lesson itself:
+  stop()  a pause question the lesson needs (L21, L26, L30, L37, L39); it counts like every other pause question
+  spare() a pause question about something else becomes a card at the same second: it may be skipped, and a learner who answered it before does not see it again (`was`)
+  note()  one line of the reading on the picture, for a pause question that needs it (E103)
 The second of a card is the start of the pause before a sentence, measured in the sound of the film (so the film never stops inside a word); so are the ends of a clip.
 Run it again after a rebuild of these units (tests/film-cards.test.mjs says so).   python3 content/authoring/film_cards.py"""
 import datetime, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-CARDS = []
+CARDS, STOPS, SPARE, NOTES = [], [], [], []
 
 
 def ask(prompt, right, *wrong, why, fig=None):
@@ -16,7 +20,11 @@ def ask(prompt, right, *wrong, why, fig=None):
     return {**q, "fig": fig} if fig else q
 
 
+def alone(prompt, done, fig=None, model=None): return {"do": done, "prompt": prompt, **({"fig": fig} if fig else {}), **({"model": model} if model else {})}
 def card(stage, lesson, at, *qs, clip=None, say=None): CARDS.append((stage, lesson, at, qs, clip, say))
+def stop(stage, lesson, n, at, q, clip=None): STOPS.append((stage, lesson, n, at, q, clip))
+def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
+def note(stage, lesson, a, b, text, line): NOTES.append((stage, lesson, a, b, text, line))
 
 
 INK = "#1F2A37"
@@ -30,7 +38,7 @@ dots = lambda rows, cols: scene(30 + 56 * rows, ovals=[[128 + 56 * c, 42 + 56 * 
 card(11, "8.1", 80.1, ask("Can you show eight o’clock? Which clock is right?", "Clock B", ("Clock A", "Here the long hand points to 8. At eight o’clock it points to 12."), ("Clock C", "The short hand points to 9. That is nine o’clock."),
      why="The long hand points to 12 and the short hand points to 8. It is eight o’clock.", fig=row(clock(12, 40), clock(8), clock(9), caps="ABC", h=215)), clip=("15.1", 19.19, 31.83))
 SCATTER = scene(230, ovals=[[x, y, 15, 15, "#3B7DD8"] for x, y in ((60, 50), (130, 92), (92, 152), (182, 42), (212, 122), (160, 186), (262, 70), (288, 164), (332, 42), (346, 116), (396, 178), (420, 76), (236, 200))])
-card(11, "9.2", 91.01, ask("Guess first. Do not count yet. Is it closer to 5 or to 15?", "15", ("5", "Five is one hand. There are many more dots than that."), why="There are a lot of dots. It is closer to 15.", fig=SCATTER),
+card(11, "9.2", 91.01, {**ask("Look fast, then guess. Do not count. Is it closer to 5 or to 15?", "15", ("5", "Five is one hand. There are many more dots than that."), why="There are a lot of dots. It is closer to 15.", fig=SCATTER), "flash": 3},
      ask("Now count to check. How many dots are there?", "13", ("12", "Touch each dot once. One dot is missing."), ("15", "Touch each dot only once."), why="There are 13 dots. 13 is close to 15, so 15 was a good guess.", fig=SCATTER))
 card(11, "12.1", 48.45, ask("Jar A holds 2 cups of water. Jar B holds 4 cups of water. Both jars are empty now. Which jar holds more?", "Jar B", ("Jar A", "Jar A holds only 2 cups."), ("They hold the same.", "They are both empty now, but how much fits in each jar?"),
      why="Jar B holds 4 cups and jar A holds 2 cups. What a jar can hold does not change when it is empty.",
@@ -57,27 +65,33 @@ card(12, "2.2", 87.65, ask("Which line is the line of symmetry of the butterfly?
 card(12, "3.1", 88.49, ask("One pencil is 15 cm long. The other is 9 cm long. How much longer is the first pencil?", "6 cm", ("24 cm", "That is both pencils together. Find the difference."), ("9 cm", "9 cm is the length of the short pencil."), why="15 − 9 = 6. The first pencil is 6 cm longer.",
      fig=scene(190, boxes=[[40, 40, 375, 30, "#F5B83D", INK], [40, 116, 225, 30, "#8CC5E8", INK]], lines=[[40, 22, 40, 166, "#8A94A6", 3]], text=[["15 cm", 228, 56, 20], ["9 cm", 152, 132, 20]])))
 CARROLL = {"kind": "ctable", "cols": ["even", "not even"], "rows": [["8", "5"], ["12", ""]]}
-card(12, "4.1", 85.6, ask("Where does 14 go in this Carroll diagram?", "even", ("not even", "14 ends in 4. It shares into 2 equal groups."), why="14 ends in 4, so it is even: 7 and 7.", fig=CARROLL),
-     ask("What about 7?", "not even", ("even", "Share 7 into 2 equal groups: one is left over."), why="7 has one left over, so it is not even.", fig=CARROLL), clip=("9.2", 41.8, 52.31))
+BALLS = scene(156, art=[["@ball", 90 + 100 * i, 58, 104] for i in range(4)], text=[["Key: 1 ball = 2 children", 240, 132, 20]])
+stop(12, "4.1", 3, 85.6, ask("Where does 14 go in this Carroll diagram?", "even", ("not even", "14 ends in 4. It shares into 2 equal groups."), why="14 ends in 4, so it is even: 7 and 7.", fig=CARROLL), clip=("9.2", 41.8, 52.31))
+stop(12, "4.1", 4, 85.9, ask("Where does 7 go?", "not even", ("even", "Share 7 into 2 equal groups: one is left over."), why="7 has one left over, so it is not even.", fig=CARROLL))
+spare(12, "4.1", "8.1-k2")   # the pictogram
 card(12, "5.3", 106.74, ask("This array has 3 rows of 5. How many dots are there in all?", "15", ("8", "That is 3 + 5. Count in fives: 5, 10, 15."), ("10", "That is only 2 rows. Count the last row too."), why="3 rows of 5: 5, 10, 15. So 3 × 5 = 15.", fig=dots(3, 5)),
      ask("What if there is only one row of 5?", "5 dots", ("1 dot", "There is 1 row, but how many dots are in it?"), ("6 dots", "That is 1 + 5. One row of 5 is just 5."), why="1 row of 5 is 5. So 1 × 5 = 5.", fig=dots(1, 5)))
 card(12, "5.4", 42.74, ask("Make groups of 5. Start at 20 and take away 5 each time: 15, 10, 5, 0. How many groups of 5 did you take away?", "4", ("5", "5 is the size of each group. Count the jumps."), ("3", "Keep going until you reach 0."), why="Four jumps of 5 go from 20 to 0. So 20 ÷ 5 = 4.", fig=line(0, 20, (20, -5), 4, 5)))
 MON = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; first = datetime.date(2027, 4, 1).weekday(); days = [""] * first + [str(d) for d in range(1, 31)]; days += [""] * (-len(days) % 7)
 APRIL = {"kind": "ctable", "rh": 36, "cols": MON, "rows": [days[i:i + 7] for i in range(0, len(days), 7)]}; DAY = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 card(12, "7.1", 81.04, ask("This is the month of April. Find the fifth of April. Which day is it?", DAY[datetime.date(2027, 4, 5).weekday()], ("Friday", "Look for the number 5 and read the day at the top of its column."), ("Thursday", "April starts on Thursday. Find the number 5."), why="The number 5 is in the Monday column.", fig=APRIL),
-     ask("How do we write this date?", "5 April", ("5 May", "This is the month of April."), ("April", "Write the day too."), why="First the number of the day, then the month: 5 April."))
+     alone("Now take some paper. Look at the fifth of April again. Write its date: the number, then the month.", "✏️ I wrote it", fig=APRIL),
+     ask("Look at your paper. How do we write this date?", "5 April", ("5 May", "This is the month of April."), ("April", "Write the day too."), why="First the number of the day, then the month: 5 April."))
 card(12, "8.2", 97.47, ask("One quarter and one more quarter make two quarters. What is another name for two quarters?", "one half", ("one quarter", "One quarter is only one of the four parts."), ("three quarters", "Only two of the four parts have a colour."), why="Two of the four equal parts cover half of the shape. Two quarters are the same as one half.",
      fig={"kind": "pie", "values": [1, 1, 1, 1], "shade": [0, 1], "labels": ["", "", "", ""]}))
-card(12, "9.2", 76.92, ask("One ball stands for 2 children. How many children do 4 balls show?", "8", ("4", "Read the key: each ball is 2 children."), ("6", "That is 3 balls. Count in twos four times."), why="Count in twos: 2, 4, 6, 8.", fig=scene(156, art=[["@ball", 90 + 100 * i, 58, 104] for i in range(4)], text=[["Key: 1 ball = 2 children", 240, 132, 20]])), clip=("4.1", 42.62, 56.24))
+stop(12, "9.2", 3, 76.92, ask("One ball stands for 2 children. How many children do 4 balls show?", "8", ("4", "Read the key: each ball is 2 children."), ("6", "That is 3 balls. Count in twos four times."), why="Count in twos: 2, 4, 6, 8.", fig=BALLS), clip=("4.1", 42.62, 56.24))
+spare(12, "9.2", "8.2-k2")   # the Carroll diagram
 card(12, "10.1", 116.05, ask("We found 34 + 25 = 59. Now try 59 − 25. First take away the tens: what is 59 − 20?", "39", ("57", "That takes away 2 ones. Take away 2 tens."), ("49", "That takes away only 1 ten."), why="5 tens take away 2 tens is 3 tens. The 9 ones stay: 39."),
      ask("Now take away the ones: what is 39 − 5?", "34", ("44", "That is adding 5. Take away 5."), ("35", "9 ones take away 5 ones is 4 ones."), why="39 − 5 = 34. So 59 − 25 = 34."), clip=("10.2", 16.71, 32.01))
 card(12, "10.2", 104.01, ask("57 is close to 60. 23 is close to 20. About how many are left when we take 23 away from 57?", "about 40", ("about 80", "That is adding. How many are left?"), ("about 60", "60 is about how many there were at the start."), why="60 − 20 = 40, so about 40 are left. The exact answer is 34."),
-     ask("Four facts use the numbers 57, 23 and 34. Here are three: 34 + 23 = 57, 23 + 34 = 57, 57 − 23 = 34. Which is the fourth?", "57 − 34 = 23", ("34 − 23 = 57", "57 is the biggest number, so the take away starts with 57."), ("57 + 34 = 23", "Adding makes the number bigger."), why="There are two additions and two take aways: 57 − 23 = 34 and 57 − 34 = 23."))
+     alone("Now take some paper. Use only the numbers 57, 23 and 34. Write four calculations: two add and two take away.", "✏️ I wrote four", model=["Look at your paper. Have you got all four?", "34 + 23 = 57", "23 + 34 = 57", "57 − 23 = 34", "57 − 34 = 23"]),
+     ask("Kiko wrote one more. Which one is wrong?", "23 − 57 = 34", ("57 − 23 = 34", "57 take away 23 is 34. This one is right."), ("23 + 34 = 57", "23 and 34 make 57. This one is right."), why="57 is the biggest number, so both take aways start with 57."))
 card(12, "12.1", 84.6, ask("Count in fives round to the 4: 5, 10, 15, 20. The long hand shows 20 minutes. Which digital clock matches?", "04:20", ("04:04", "The long hand on 4 means 20 minutes, not 4."), ("05:20", "The short hand is just past 4, so the hour is 4."), why="The hour is 4 and the long hand shows 20 minutes: 04:20.", fig=clock(4, 20)),
      ask("Now the long hand is on 5. Which digital clock matches?", "04:25", ("04:05", "The long hand on 5 means 25 minutes, not 5."), ("04:20", "Count one more five: 20, 25."), why="5, 10, 15, 20, 25 minutes: 04:25.", fig=clock(4, 25)))
 card(12, "13.1", 42.64, ask("Read the scale. It shows grams, and each mark is 100 g more. What is the mass?", "300 g", ("3 g", "Each mark is 100 g, not 1 g."), ("200 g", "Look at the pointer again: it is on the next mark."), why="The pointer is on 300. The mass is 300 g.", fig={"kind": "meter", "max": 500, "value": 300, "unit": " ", "minor": 100, "major": 100}),
-     ask("Read the thermometer. Each mark is 5 degrees more. What is the temperature?", "25 °C", ("21 °C", "One mark is 5 degrees more, not 1."), ("20 °C", "The red line is one mark above 20."), why="One mark above 20 is 25. The temperature is 25 °C.", fig={"kind": "thermometer", "min": 10, "max": 30, "value": 25, "minor": 5, "major": 10}))
-card(12, "13.1", 94.02, ask("What do we measure in degrees Celsius?", "temperature", ("mass", "We measure mass in grams and kilograms."), ("capacity", "We measure capacity in millilitres and litres."), why="Temperature is measured in degrees Celsius (°C)."))
+     ask("What do we measure in degrees Celsius?", "temperature", ("mass", "We measure mass in grams and kilograms."), ("capacity", "We measure capacity in millilitres and litres."), why="Temperature is measured in degrees Celsius (°C)."))
+stop(12, "13.1", 3, 94.02, ask("Read the thermometer. Each mark is 5 degrees more. What is the temperature?", "25 °C", ("21 °C", "One mark is 5 degrees more, not 1."), ("20 °C", "The red line is one mark above 20."), why="One mark above 20 is 25. The temperature is 25 °C.", fig={"kind": "thermometer", "min": 10, "max": 30, "value": 25, "minor": 5, "major": 10}))
+spare(12, "13.1", "6.2-k2")   # the litre
 
 # ---------- Mathematics Stage 6 (16) and Stage 7 (17)
 card(16, "7.2", 194.95, {"type": "short", "prompt": "A train leaves at 11:48 p.m. and arrives at 00:13 the next day. Write the time it leaves in 24-hour time.", "accept": ["23:48", "23.48", "2348"], "hint": "It is after midday. Add 12 to the hours.", "reason": "11 + 12 = 23, so 11:48 p.m. is 23:48."},
@@ -90,27 +104,32 @@ card(17, "1.5", 112.64, ask("1316 = 1300 + 16. Why can we ignore the 1300 when w
 pics = lambda *n, h=130, z=108: scene(h, art=[["@" + x, 240 + (i - (len(n) - 1) / 2) * 150, h / 2, z] for i, x in enumerate(n)])
 card(24, "2.2", 142.85, ask("No planet is bigger than Jupiter. Which sentence is right?", "Jupiter is the biggest planet.", ("Jupiter is the most big planet.", "Big is a short adjective: big → the biggest."), ("Jupiter is the bigger planet.", "Bigger compares two things. Jupiter is number one of all the planets."), why="Big is short, so add -est and use the: the biggest.", fig=scene(170, ovals=[[190, 72, 64, 64, "#E3B07A"], [366, 72, 6, 6, "#3B7DD8"]], lines=[[132, 56, 248, 56, "#C98A4B", 7], [127, 82, 253, 82, "#B97A3F", 6], [139, 104, 241, 104, "#C98A4B", 5]], text=[["Jupiter", 190, 152, 18], ["Earth", 366, 100, 18]])))
 card(24, "4.3", 131.13, ask("You want to grow a plant. This is step 1. Which sentence is right?", "First, fill the pot with soil.", ("Finally, fill the pot with soil.", "Finally is for the last step."), ("First, you filling the pot with soil.", "For instructions, start with the verb: fill."), why="First shows step 1. Then comes the verb: fill.", fig=scene(160, boxes=[[266, 68, 92, 70, "#D07A45", INK], [254, 48, 116, 24, "#D07A45", INK]], art=[["@soil", 120, 82, 104]], arrows=[[178, 52, 246, 40]])))
+named = lambda *n: scene(190, art=[["@" + x, 66 + 116 * i, 74, 104] for i, x in enumerate(n)], text=[[x, 66 + 116 * i, 158, 22] for i, x in enumerate(n)])
 FRUIT = scene(140, boxes=[[356, 26, 58, 90, "#FFFFFF", INK], [359, 90, 52, 23, "#F5A623"]], art=[["@strawberry", x, 72, 84] for x in (70, 150, 230)])   # three strawberries, a little juice in the glass
 card(24, "4.4", 126.69, ask("You can count strawberries. You have three of them. What do you say?", "a few strawberries", ("a little strawberries", "A little is for things you cannot count."), ("a few strawberry", "More than one: strawberries."), why="Strawberries can be counted: a few strawberries.", fig=FRUIT),
      ask("You cannot count juice. There is not much in the glass. What do you say?", "a little juice", ("a few juice", "A few is for things you can count."), ("many juice", "Many is for things you can count."), why="Juice cannot be counted: a little juice. A lot of works for both: a lot of fruit.", fig=FRUIT))
 card(24, "4.5", 124.78, ask("She did not hurry. How did she open the door?", "She opened the door slowly.", ("She opened the door slow.", "Tell how she did it: slow → slowly."), ("She slowly the door opened.", "First the verb and the door, then how: opened the door slowly."), why="An adverb tells how: slow + ly = slowly.", fig=pics("door")))
 card(24, "5.4", 126.1, ask("Tom asks a question. Which line is right?", "‘Where is the cave?’ asked Tom.", ("‘Where is the cave’? asked Tom.", "The question mark goes inside the speech marks."), ("Where is the cave? ‘asked Tom.’", "Put the speech marks round the words Tom says."), why="The speech marks go round Tom’s words, with the question mark inside."))
 card(24, "6.4", 121.38, ask("The lake was still and shiny. Which sentence is right?", "The lake looked like a mirror.", ("The lake looked a mirror.", "Use like before the thing: looked like a mirror."), ("The lake like looked a mirror.", "First the verb, then like: looked like."), why="looked + like + a noun: looked like a mirror.", fig=pics("lake", "mirror")),
-     ask("You hear a loud train. Which sentence is right?", "The train sounded like a dragon.", ("The train sounded like loud.", "After like comes a noun: a dragon."), ("The train sounded a dragon.", "Use like before the thing: sounded like a dragon."), why="sounded + like + a noun: sounded like a dragon.", fig=pics("train", "dragon")))
+     ask("You hear a loud train. Which sentence is right?", "The train sounded like a dragon.", ("The train sounded like loud.", "After like comes a noun: a dragon."), ("The train sounded a dragon.", "Use like before the thing: sounded like a dragon."), why="sounded + like + a noun: sounded like a dragon.", fig=pics("train", "dragon")),
+     alone("Your turn. Look at the new pictures. Make two sentences and say them aloud: one with looked like, one with sounded like.", "🗣 I said them aloud", fig=named("cloud", "sheep", "thunder", "drum"), model=["Did you use like and a noun? You can say:", "The cloud looked like a sheep.", "The thunder sounded like a drum."]))
 card(24, "6.5", 144.88, ask("Rina looked for water for a long time. Then a bell rang. Which sentence is right?", "Rina was looking for water when she heard a bell.", ("Rina looked for water when she was hearing a bell.", "The long action is was + -ing: was looking. The short one is heard."), ("Rina was look for water when she heard a bell.", "was + look + -ing: was looking."), why="The long action: was looking. The short action that stops it: heard."))
-card(24, "8.4", 130.96, ask("Yesterday a class cleaned the park. Which list is in the right order?", "First, we picked up litter. Then we sorted it. In the end, the park was clean.", ("In the end, we picked up litter. First, we sorted it. Then the park was clean.", "In the end is for the last thing that happened."), ("First, the park was clean. Then we sorted the litter. In the end, we picked it up.", "Was the park clean before they picked up the litter?"), why="First they picked up litter, then they sorted it, and in the end the park was clean."),
+card(24, "8.4", 130.96, alone("Yesterday a class cleaned the park. Look at the three pictures. Tell the story aloud first: First … Then … In the end …", "🗣 I told the story", fig=scene(190, art=[["@throwaway", 90, 78, 120], ["@recycle", 240, 78, 120], ["@park", 390, 78, 120]], tags=[["1", 90, 166], ["2", 240, 166], ["3", 390, 166]])),
+     ask("Now read three stories. Which one is in the right order, like the pictures?", "First, we picked up litter. Then we sorted it. In the end, the park was clean.", ("In the end, we picked up litter. First, we sorted it. Then the park was clean.", "In the end is for the last thing that happened."), ("First, the park was clean. Then we sorted the litter. In the end, we picked it up.", "Was the park clean before they picked up the litter?"), why="First they picked up litter, then they sorted it, and in the end the park was clean."),
      ask("Which sentence tells about yesterday?", "We picked up litter.", ("We pick up litter.", "That is about every day. Yesterday: picked."), ("We picking up litter.", "Yesterday: pick + ed."), why="The past simple tells what happened yesterday: picked, sorted, was."))
 card(24, "8.5", 134.11, ask("In the city of 2080 this is a rule for every house. Which sentence is right?", "Every house must have a solar panel.", ("Every house must has a solar panel.", "Must never changes the verb: must have."), ("Every house must to have a solar panel.", "No to after must."), why="must + verb: must have.", fig=pics("house", "solarpanel")))
 card(24, "9.2", 133.13, ask("This is your plan for the summer camp. Which sentence is right?", "I’m going to learn to code.", ("I going to learn to code.", "Do not forget am: I’m going to."), ("I’m going to learning to code.", "going to + verb: learn."), why="am + going to + verb: I’m going to learn to code."))
 card(25, "1.4", 117.46, ask("‘She is a good swimmer.’ Which word is stronger and more exact than good?", "brilliant", ("nice", "Nice is as plain as good."), ("slow", "Slow has a different meaning."), why="Brilliant means very, very good: She is a brilliant swimmer."))
 card(25, "1.5", 116.0, ask("An owl is wise, and my grandpa is just as wise. Which sentence is right?", "My grandpa is as wise as an owl.", ("My grandpa is as wise than an owl.", "as + adjective + as."), ("My grandpa is wiser as an owl.", "The adjective does not change: as wise as."), why="as + wise + as: the two are the same.", fig=pics("grandpa", "owl")))
 card(25, "2.4", 108.37, ask("Drink more water. The result: more energy. Which sentence is right?", "If you drink more water, you will have more energy.", ("If you will drink more water, you have more energy.", "No will after if. Will goes in the result."), ("If you drink more water, you had more energy.", "The result is in the future: you will have."), why="If + present simple, will + verb.", fig=pics("bottle")))
-card(25, "3.2", 111.59, ask("Is this a real door, or a painting on the wall? You are not sure. Which sentence gives a guess and a reason?", "It could be a real door because it has a handle.", ("It is a real door.", "You are not sure, so use could or might."), ("It could be a real door.", "Good guess. Now give a reason with because."), why="Could shows a guess, and because gives the reason: it has a handle.",
-     fig=scene(230, boxes=[[20, 12, 440, 190, "#E8C9A6", "#B98A5E"]], lines=[[20, y, 460, y, "#D2A878", 2] for y in (50, 88, 126, 164)], art=[["@door", 180, 118, 160], ["@paint", 330, 160, 74]])))
+DOOR = scene(300, art=[["@painteddoor", 240, 150, 292]])
+card(25, "3.2", 111.59, alone("Look at the wall. Is it a real door, or is it a painting? Say your guess and one clue that you can see. Start with: It could be … because …", "🗣 I said my guess and my clue", fig=DOOR),
+     ask("Look closely. Which clue shows that somebody painted this door on the wall?", "The paint has run down over the bricks.", ("There is a path behind the door.", "A painter can paint a path too."), ("The door is open.", "A painter can paint an open door too."), why="Paint runs down, a real door does not. You can also see bricks in the sky and bricks under the door.", fig=DOOR),
+     ask("Before you looked closely, you were not sure. Which sentence gives a guess and a reason?", "It could be a painting because the paint has run down.", ("It is a painting.", "You are not sure, so use could or might."), ("It could be a painting.", "Good guess. Now give a reason with because."), why="Could shows a guess, and because gives the reason. ‘It might be a real door because it is open’ is a good guess too."))
 card(25, "4.2", 115.27, ask("Say which person a pilot is. Which sentence is right?", "A pilot is a person who flies planes.", ("A pilot is a person which flies planes.", "Which is for things. For people, use who."), ("A pilot is a person where flies planes.", "Where is for places. For people, use who."), why="A pilot is a person, so use who.", fig=pics("pilot")))
 card(25, "4.4", 108.66, ask("Somebody makes the cakes. We do not say who. Which sentence is right?", "The cakes are made from sticky rice.", ("The cakes make from sticky rice.", "The cakes do not make anything. Use are made."), ("The cakes is made from sticky rice.", "More than one cake: are."), why="are + past participle: are made."))
-card(25, "6.1", 116.19, ask("‘First, we found a clue. We also found a map, but it was wet, so we dried it.’ Which word shows a result?", "so", ("but", "But shows a problem or a contrast."), ("also", "Also adds one more thing."), ("first", "First shows the order."), why="The map was wet. The result: they dried it. So shows a result."),
-     ask("In the same sentences, which word adds one more thing?", "also", ("first", "First shows the order."), ("but", "But shows a problem or a contrast."), ("so", "So shows a result."), why="They found a clue, and also a map. First = order, also = one more, but = contrast, so = result.", fig=pics("clue", "map")))
+card(25, "6.1", 116.19, {"type": "match", "prompt": "‘First, we found a clue. We also found a map, but it was wet, so we dried it.’ Match each word with its job in these sentences.", "pairs": [{"l": "first", "r": "shows the order"}, {"l": "also", "r": "adds one more thing"}, {"l": "but", "r": "shows a problem"}, {"l": "so", "r": "shows a result"}],
+     "hint": "What came at the start? What did they find too? What was wrong with the map? What did they do then?", "reason": "First shows the order, also adds the map, but shows the problem (it was wet), so shows the result (we dried it).", "fig": pics("clue", "map")})
 card(25, "6.5", 131.69, ask("‘I am thirsty,’ said Amina. How do you report this?", "Amina said that she was thirsty.", ("Amina said that I am thirsty.", "Change I to she and am to was."), ("Amina said that she is thirsty before.", "The verb goes one step back: is → was."), why="I → she, am → was: Amina said that she was thirsty."))
 card(25, "7.1", 114.48, ask("Which sentence is a fact that you can check?", "I know that the Romans built roads.", ("I think that their roads were impressive.", "Impressive is what somebody thinks: an opinion."), ("I believe that maps make history easier.", "This is what somebody believes: an opinion."), why="You can check in a history book that the Romans built roads."),
      ask("Which words can come after ‘I think that …’?", "Roman roads were useful", ("useful Roman roads", "After that, you need a subject and a verb."), ("the roads useful", "The verb is missing: were."), why="that + subject + verb: I think that Roman roads were useful. Now say your own opinion with I think that."))
@@ -137,44 +156,72 @@ KICK = scene(180, ovals=[[212, 62, 28, 33, "#3B2A1E"]], art=[["@kick", 240, 90, 
 card(22, "3.4", None, ask("Look at the boy. What is he doing?", "He is jumping.", ("She is jumping.", "A boy: he."), ("He is jump.", "Say is, then jumping."), why="He + is + jumping.", fig=pics("benjump", h=180, z=165)), ask("Look at the girl. What is she doing?", "She is kicking the ball.", ("He is kicking the ball.", "A girl: she."), ("She is kick the ball.", "Say is, then kicking."), why="She + is + kicking.", fig=KICK),
      say=["He is jumping.", "She is kicking the ball."])
 I3 = scene(190, art=[["@kite", 90, 78, 120], ["@night", 240, 78, 120], ["@fly", 390, 78, 120]], text=[["kite", 90, 168, 24], ["night", 240, 168, 24], ["fly", 390, 168, 24]])
-card(22, "4.5", None, ask("Kite, night and fly have the same i sound. Which letters say it in night?", "igh", ("i_e", "That is in kite."), ("y", "That is in fly."), why="kite: i_e. night: igh. fly: y.", fig=I3), ask("Which word is like night: the same letters and the same sound?", "high", ("my", "My is like fly: y."), ("like", "Like is like kite: i_e."), why="high and night both have igh.", fig=I3),
-     say=["Kite.", "Night.", "Fly.", "My kite can fly high."])
+one = lambda w, h=176: scene(h, art=[["@" + w, 240, 74, 128]], text=[[w, 240, 160, 28]])
+stop(22, "4.5", 1, 47.31, ask("Kite has a long i sound. Which letters make this sound in kite?", "i_e", ("igh", "Igh is in night."), ("y", "Y is in fly."), why="kite: i, then e at the end. We write i_e.", fig=one("kite")))
+stop(22, "4.5", 2, 78.78, ask("Sky and fly have a long i sound too. Which letter makes this sound in fly?", "y", ("i_e", "I and e are in kite."), ("igh", "Igh is in night."), why="fly, sky: the letter y at the end.", fig=one("fly")))
+stop(22, "4.5", 3, 144.84, ask("Now it is night. Which letters make the long i sound in night?", "igh", ("y", "Y is in fly."), ("i_e", "I and e are in kite."), why="night: igh. So kite has i_e, night has igh and fly has y.", fig=one("night")))
+spare(22, "4.5", "5.1-k1"); spare(22, "4.5", "5.1-k2")   # the weather
+card(22, "4.5", None, ask("Look at kite, night and fly. Which word is like night?", "high", ("my", "My is like fly: y."), ("like", "Like is like kite: i_e."), why="high and night both have igh.", fig=I3), ask("Which word is like kite?", "like", ("high", "High is like night: igh."), ("my", "My is like fly: y."), why="like and kite both have i_e.", fig=I3),
+     ask("Which word is like fly?", "my", ("like", "Like is like kite: i_e."), ("high", "High is like night: igh."), why="my and fly both have y.", fig=I3), say=["Kite.", "Night.", "Fly.", "My kite can fly high."])
 ZOO = scene(180, art=[["@zoo", 90, 78, 120], ["@lion", 240, 78, 120], ["@lunch", 390, 78, 120]], tags=[["1", 90, 158], ["2", 240, 158], ["3", 390, 158]])
 card(22, "5.4", None, ask("Picture 1. Yesterday we … to the zoo.", "went", ("go", "Today we go. Yesterday we went."), ("goed", "Go changes to went."), why="go → went", fig=ZOO), ask("Picture 2. We … a lion.", "saw", ("see", "Today we see. Yesterday we saw."), ("seed", "See changes to saw."), why="see → saw", fig=ZOO),
      ask("Picture 3. We … lunch.", "ate", ("eat", "Today we eat. Yesterday we ate."), ("eated", "Eat changes to ate."), why="eat → ate", fig=ZOO), say=["Yesterday we went to the zoo.", "We saw a lion.", "We ate lunch."])
-CRICKET = scene(196, art=[["@cricket", 240, 100, 200]], lines=[[235, 118, 227, 152, "#7A8794", 6], [260, 118, 267, 152, "#7A8794", 6], [278, 78, 297, 42, "#7A8794", 6], [297, 42, 306, 146, "#7A8794", 6]])   # the drawing is a side view with 3 legs: the other 3 stand behind them
-card(22, "6.2", None, ask("A cricket is an insect. Count its legs. How many legs are there?", "six", ("four", "Count again: 3 legs in front and 3 legs behind them."), ("eight", "Count again. A spider has eight legs."), why="Three legs on each side: six legs.", fig=CRICKET), ask("Which sentence is right?", "An insect has six legs.", ("An insect have six legs.", "One insect: it has."), why="One insect: it has.", fig=CRICKET),
+legs = lambda x, y, z: [[x + a * z / 200, y + b * z / 200, x + c * z / 200, y + d * z / 200, "#7A8794", 6 * z / 200] for a, b, c, d in ((-5, 18, -13, 52), (20, 18, 27, 52), (38, -22, 57, -58), (57, -58, 66, 46))]   # the drawing is a side view with 3 legs: the other 3 stand behind them
+CRICKET = scene(196, art=[["@cricket", 240, 100, 200]], lines=legs(240, 100, 200))
+stop(22, "6.2", 1, 55.68, ask("A hamster has four legs. A cricket is an insect. Count its legs. How many legs has it got?", "six", ("four", "Count again: 3 legs in front and 3 legs behind them."), ("eight", "Count again. A spider has eight legs."), why="Three legs on each side: six legs. An insect has six legs.", fig=CRICKET))
+stop(22, "6.2", 2, 149.21, ask("Look at the legs. Which animal is an insect?", "the cricket", ("the rabbit", "A rabbit has four legs. An insect has six."), ("the parrot", "A parrot has two legs. An insect has six."), why="A cricket has six legs, so it is an insect.",
+     fig=scene(176, art=[["@rabbit", 90, 76, 128], ["@parrot", 240, 76, 128], ["@cricket", 390, 76, 136]], lines=legs(390, 76, 136), text=[["rabbit", 90, 160, 22], ["parrot", 240, 160, 22], ["cricket", 390, 160, 22]])))
+spare(22, "6.2", "3.1-k1"); spare(22, "6.2", "3.1-k2")   # Kim's pets
+card(22, "6.2", None, ask("A cricket … an insect.", "is", ("are", "One cricket: say is."), ("has", "A cricket is an insect. It has six legs."), why="One cricket: it is.", fig=pics("cricket")), ask("Which sentence is right?", "An insect has six legs.", ("An insect have six legs.", "One insect: it has."), why="One insect: it has.", fig=CRICKET),
      say=["A cricket is an insect.", "An insect has six legs."])
 FAR = scene(300, boxes=[[8, 8, 464, 100, "#EAF4FB"], [8, 116, 464, 176, "#FFF6DF"]], art=[["@pear", 130, 58, 44], ["@pear", 300, 58, 44], ["@pear", 344, 58, 44], ["@pear", 388, 58, 44], ["@girl", 60, 214, 130], ["@mango", 160, 222, 78], ["@mango", 288, 222, 78], ["@mango", 354, 222, 78], ["@mango", 420, 222, 78]],
             text=[["over there", 240, 24, 15], ["here", 240, 134, 15]], tags=[["A", 160, 164], ["B", 354, 164], ["C", 92, 58], ["D", 262, 58]])
-W = {"This": "This is for one thing here.", "These": "These is for many things here.", "That": "That is for one thing over there.", "Those": "Those is for many things over there."}
+W = {"This": "Use this for one thing here.", "These": "Use these for more than one thing here.", "That": "Use that for one thing over there.", "Those": "Use those for more than one thing over there."}
 which = lambda t, right, why: ask(t, right, *[(w, W[w]) for w in W if w != right], why=why, fig=FAR)
 card(22, "7.4", None, which("Look at A. … mango is here.", "This", "One, here: this."), which("Look at B. … mangoes are here.", "These", "Many, here: these."), which("Look at C. … pear is over there.", "That", "One, over there: that."), which("Look at D. … pears are over there.", "Those", "Many, over there: those."),
      say=["This mango is here.", "These mangoes are here.", "That pear is over there.", "Those pears are over there."])
 
+# ---------- English Stage 8: the film starts with the second sentence of Lan's account; the first pause question asks about the first one
+note(28, "6.7", 24.75, 51.3, "The account begins: “My name is Lan and I live in Bac Kan.”", "My name is Lan and I live in Bac Kan.")
+
+
 def main():
-    files = {}
+    files, was = {}, {}
     def load(st, sid):
         p = os.path.join(ROOT, f"web/content/stage{st}-unit{int(sid.split('.')[0]):02d}.json")
-        if p not in files: raw = open(p, encoding="utf-8").read(); files[p] = (raw, json.loads(raw)); [s.pop("cards", None) for s in files[p][1]["sections"]]
+        if p not in files:
+            raw = open(p, encoding="utf-8").read(); files[p] = (raw, json.loads(raw))
+            for s in files[p][1]["sections"]:
+                for c in s.pop("cards", []): was[st, s["id"], c.get("was")] = c   # a question that was moved on an earlier run
+                s.pop("fnotes", None)
         return next(s for s in files[p][1]["sections"] if s["id"] == sid)
+    code = lambda st, sid: ("m" if st in (16, 17) else "k" if st < 20 else "e") + f"{st % 10}u{int(sid.split('.')[0]):02d}s{sid.split('.')[1]}"
+    def pause(lv, at, tag): after = min(x[0] - at for x in lv["captions"] if x[0] > at); assert .2 < after < 1.3, (tag, at, after)   # a sentence starts soon after it
+    film = lambda st, clip: {"src": load(st, clip[0])["lv"]["src"], "poster": load(st, clip[0])["lv"]["poster"], "from": clip[1], "to": clip[2]}
+    for st, sid, k in SPARE:
+        s = load(st, sid); lv = s["lv"]; x = next((x for x in s["stops"] if x["id"] == k), None)
+        s.setdefault("cards", []).append({"t": lv["times"].pop(k), "was": k, "qs": [x["q"]]} if x else was[st, sid, k]); s["stops"] = [y for y in s["stops"] if y["id"] != k]
+    for st, sid, n, at, q, clip in STOPS:
+        s = load(st, sid); lv = s["lv"]; k = f"{sid}-k{n}"; pause(lv, at, (st, sid)); lv["times"][k] = at
+        x = {"id": k, "t": n, "review": [0, 0], "note": "Pause question", "q": {"id": f"{code(st, sid)}k{n:02d}" + ("v2" if st > 20 else ""), "diff": "M", "obj": s["objs"][0], "skill": "Reasoning", **q}}   # v2: the plain codes went to the films' own lessons
+        if clip: x["clip"] = film(st, clip)
+        s["stops"] = sorted([y for y in s["stops"] if y["id"] != k] + [x], key=lambda y: lv["times"][y["id"]])
+    for st, sid, a, b, text, line in NOTES:
+        s = load(st, sid); assert s["rd"]["paras"][0].startswith(line), sid; s["fnotes"] = [{"from": a, "to": b, "t": text}]
     for st, sid, at, qs, clip, say in CARDS:
         s = load(st, sid); lv = s.get("lv"); c = {}
-        if at is not None:
-            after = min(x[0] - at for x in lv["captions"] if x[0] > at); assert .2 < after < 1.3, (st, sid, at, after)   # a sentence starts soon after it
-            c["t"] = at
-        if clip:
-            o = load(st, clip[0])["lv"]; c["clip"] = {"src": o["src"], "poster": o["poster"], "from": clip[1], "to": clip[2]}
+        if at is not None: pause(lv, at, (st, sid)); c["t"] = at
+        if clip: c["clip"] = film(st, clip)
         if say: c["say"] = say
-        n = sum(len(x["qs"]) for x in s.get("cards", [])); pre = ("m" if st in (16, 17) else "k" if st < 20 else "e") + f"{st % 10}u{int(sid.split('.')[0]):02d}s{sid.split('.')[1]}c"
-        c["qs"] = [{"id": f"{pre}{n + k + 1:02d}", **q} for k, q in enumerate(qs)]
+        n = sum(len(x["qs"]) for x in s.get("cards", []) if "was" not in x)
+        c["qs"] = [{"id": f"{code(st, sid)}c{n + k + 1:02d}", **q} for k, q in enumerate(qs)]
         s.setdefault("cards", []).append(c)
     tidy = lambda x: re.sub(r"(?<=\de-)0(?=\d[,}\]])", "", x)   # 1e-05 and 1e-5 are the same number
     for p, (raw, d) in files.items():
         sep = next(x for x in ((",", ":"), (", ", ": ")) if tidy(raw.rstrip("\n")) == tidy(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written
         out = tidy(json.dumps(d, ensure_ascii=False, separators=sep)) + ("\n" if raw.endswith("\n") else "")
         if out != raw: open(p, "w", encoding="utf-8").write(out)
-    print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "questions,", len(files), "unit files")
+    print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", len(NOTES), "note,", len(files), "unit files")
 
 
 if __name__ == "__main__": main()

@@ -1062,6 +1062,9 @@
     // the film's link comes from the gate, its length with the first bytes. Until then the player says "Loading" and nothing can be moved; a film that does not come says so (PLAYER-STUCK-01)
     let lost = false; const has = () => v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
     const seekTo = t => { if (has()) v.currentTime = t; };
+    // words on the picture for a few seconds: a line of the reading that a pause question needs (s.fnotes); in the last sentence of a film made for an older lesson list, the lesson it belongs to now (FILM-END-01)
+    const bye = (s.captions || []).slice(-2).find(c => { const m = /\blesson (\d+\.\d+)/i.exec(c[1]); return m && m[1] !== s.id; });
+    const fnotes = (s.fnotes || []).concat(bye ? [{ from: bye[0], to: Infinity, t: `This is lesson ${s.id}. Next: Practice ${s.id}.` }] : []), fnote = el('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
     const vfile = () => String(s.lv ? s.lv.src : s.video.src).split('?')[0].replace('media/mv/', '');
     function noFilm(why) {
       if (lost) return; lost = true; v.pause(); vnote.innerHTML = ''; vnote.append(el('b', {}, 'The film did not load.'), el('span', {}, 'Check the internet, then try again.'), el('button', { class: 'btn small gold', type: 'button', id: 'filmAgain', onclick: () => loadFilm(true) }, 'Try again')); syncUi();
@@ -1126,6 +1129,7 @@
       const wait = !v.paused && !has() && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
       vnote.hidden = !wait && !lost; if (wait) vnote.textContent = 'Loading the film…'; track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
       big.hidden = playing || wait || lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
+      const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n && fnote.textContent !== n.t) fnote.textContent = n.t;
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
     function showStop(x, again) {
       openStop = again ? null : x; panel.innerHTML = ''; const i = s.stops.indexOf(x);
@@ -1140,12 +1144,13 @@
         box.append(el('button', { class: 'btn primary big', type: 'button', onclick: () => { closeQ(); v.play().catch(() => { }); } }, 'Close & keep watching ▶'));
         return;
       }
-      QE.practice(x.q, qh, { rec, free: !!rec.extra, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
+      const start = () => QE.practice(x.q, qh, { rec, free: !!rec.extra, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
         onDone: () => {
           rec.done = true; if (rec.everWrong) st.stopsWrong[x.q.id] = true; Core.persist(); openStop = null; drawMarks(); drawSide(); bumpXp(); syncUi();
           const cont = el('button', { class: 'btn primary big shine', type: 'button', id: 'continueVideo', onclick: () => { closeQ(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } v.currentTime = x.t; v.play().catch(() => { }); } }, '▶ Keep watching');
           box.append(el('div', { class: 'controw' }, cont)); setTimeout(() => { try { cont.focus({ preventScroll: true }); box.scrollTop = box.scrollHeight; } catch (e) { } }, 60);
         } });
+      if (x.clip && !rec.tries) clipFirst(x.clip, qh, start); else start();
       v.pause(); syncUi(); drawSide();
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
     }
@@ -1213,7 +1218,7 @@
       if (!has()) return;   // pause() also fires this event, with no film and time 0
       const t = v.currentTime;
       if (!review()) { const nx = next(); if (nx && t >= nx.t - 0.04 && openStop !== nx) { v.pause(); v.currentTime = nx.t; showStop(nx); } }
-      const card = qlayer.hidden && (s.cards || []).find(c => c.t != null && !seen.has(c) && t >= c.t - 0.04 && t < c.t + 1); if (card) showCard(card);
+      const card = qlayer.hidden && (s.cards || []).find(c => c.t != null && !seen.has(c) && t >= c.t - 0.04 && t < c.t + 1 && !(vs.stops[c.was] || {}).done); if (card) showCard(card);   // c.was: once a pause question of this lesson
       if (segEnd != null && t >= segEnd) { v.pause(); segEnd = null; }
       if (Date.now() - lastSave > 2000) { vs.pos = t; lastSave = Date.now(); Core.persist(); }
       if (Date.now() - lastSide > 1500 && UI.side !== 'notes' && UI.side !== 'words') { lastSide = Date.now(); drawSide(); }
@@ -1363,15 +1368,24 @@
   // No points, and never needed to finish a lesson
   function extraCard(c, vs) {
     vs.tries = vs.tries || {}; const live = liveTry(vs), step = el('div', { class: 'exstep' });
-    const next = (t, i) => el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: () => ask(i) }, t));
-    const ask = i => { const h = el('div'), more = step.children.length; step.replaceChildren(h); live(c.qs[i], h, () => { if (c.qs[i + 1] && !step.children[1]) step.append(next('Next question ▶', i + 1)); });
+    const next = i => { if (c.qs[i + 1] && !step.children[1]) step.append(el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: () => ask(i + 1) }, 'Next question ▶'))); };
+    // q.do: the learner says or writes it alone; only then come the words of q.model, or the next question with its answers
+    const alone = (q, h, i) => h.append(el('p', { class: 'qp' }, q.prompt), ...(document.body.classList.contains('tiny') && ('speechSynthesis' in window) ? [el('button', { class: 'btn small ghost readq', type: 'button', onclick: () => QE.speak([q.prompt]) }, '🔊 Read to me')] : []), ...(q.fig ? [figEl(q.fig)] : []),
+      el('div', { class: 'btnrow' }, el('button', { class: 'btn primary big', type: 'button', onclick: e => { if (!q.model) return ask(i + 1); e.target.parentNode.replaceWith(el('div', { class: 'fb ok model' }, ...q.model.map((t, k) => el('p', {}, k ? t : el('b', {}, t))))); next(i); } }, q.do)));
+    // q.flash: the picture shows for so many seconds only, so the learner guesses and does not count
+    const peek = (h, sec) => { const f = h.querySelector('.fig'); f.classList.add('hid'); f.before(el('div', { class: 'btnrow' }, el('button', { class: 'btn gold', type: 'button', onclick: e => { const b = e.currentTarget; f.classList.remove('hid'); b.disabled = true; setTimeout(() => { f.classList.add('hid'); b.disabled = false; b.textContent = 'Look again'; }, sec * 1000); } }, 'Show the picture'))); };
+    const ask = i => { const q = c.qs[i], h = el('div'), more = step.children.length; step.replaceChildren(h); if (q.do) alone(q, h, i); else live(q, h, () => next(i)); if (q.flash) peek(h, q.flash);
       const p = more && h.querySelector('.qp'); if (p) p.scrollIntoView({ block: 'center' }); };
-    if (c.clip) { const { from, to, poster } = c.clip, v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster, 'aria-label': 'Watch this part first' });
-      v.addEventListener('timeupdate', () => { if (v.currentTime >= to) { v.pause(); v.currentTime = from; } });
-      const none = () => { if (v.isConnected) ask(0); }; v.addEventListener('error', none);   // the film does not come: straight to the question
-      step.append(v, next('Now try it ▶', 0)); setVideo(v, c.clip, `#t=${from},${to}`).then(u => { if (!u) none(); }); } else ask(0);
+    if (c.clip) clipFirst(c.clip, step, () => ask(0)); else ask(0);
     return el('section', { class: 'card stop excard' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, c.clip ? 'WATCH AND TRY · NO POINTS' : 'TRY IT · NO POINTS'),
       c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { for (const t of c.say) await CamTap.say(t); } }, '🔊 Listen') : null), step);
+  }
+  // a few seconds of another lesson's film, then the question; when that film does not come, straight to the question
+  function clipFirst(c, host, then) {
+    const { from, to, poster } = c, v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster, 'aria-label': 'Watch this part first' });
+    v.addEventListener('timeupdate', () => { if (v.currentTime >= to) { v.pause(); v.currentTime = from; } });
+    const none = () => { if (v.isConnected) then(); }; v.addEventListener('error', none);
+    host.replaceChildren(v, el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: then }, 'Now try it ▶'))); setVideo(v, c, `#t=${from},${to}`).then(u => { if (!u) none(); });
   }
   const liveTry = vs => (q, host, after) => { const rec = (vs.tries[q.id] = vs.tries[q.id] || { tries: 0 });
     QE.practice(q, host, { rec, seed: st.id, nested: true, free: true, save: () => Core.persist(), onDone: () => { Core.persist(); after && after(); } });
