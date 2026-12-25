@@ -93,7 +93,7 @@ AT["13.4"] = {"s7u13v4k1": 21.1, "s7u13v4k2": 39.4, "s7u13v4k3": 67.1, "s7u13v4k
 QS["13.4"] = {
     "s7u13v4k1": cloze("s7u13v4k1q", O, "Name the two processes.", "The Sun heats water and it turns into water vapour: this is {0}. Rising water vapour cools into tiny droplets: this is {1}.",
                        [["evaporation"], ["condensation"]], "One makes vapour; the other makes clouds.", "Evaporation: liquid → vapour. Condensation: vapour → droplets.",
-                       mis=[(["condensation"], "Turning liquid water into vapour is evaporation.")]),
+                       mis=[(["condensation"], "Condensation makes drops out of vapour. What do we call the change from liquid water to vapour?")]),
     "s7u13v4k2": mt("s7u13v4k2q", "M", O, "Match each stage of the water cycle to what happens.",
                     [("evaporation", "liquid water turns into water vapour"), ("condensation", "water vapour cools into droplets"), ("precipitation", "rain or snow falls"), ("run-off", "water flows across the land")],
                     hint="Precipitation is anything that falls from clouds.", reason="The cycle goes on and on."),

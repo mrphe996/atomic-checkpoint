@@ -620,7 +620,7 @@
         const a = gapsTyped(q, r); if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
         const hits = clozeHits(q, a); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
-        if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
+        if (!out.ok) { const m = (q.mis || []).find(x => a.some((v, i) => !hits[i] && typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
       }
       case 'sim': {
         const t = r.trials || []; const objs = new Set(t.map(x => x.obj));

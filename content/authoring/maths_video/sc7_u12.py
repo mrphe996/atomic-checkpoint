@@ -53,7 +53,7 @@ QS["12.2"] = {
                     hint="Is the fridge light on when the door is shut?", reason="Door shut → switch open → no current → light off.", skill="Reasoning"),
     "s7u12v2k5": cloze("s7u12v2k5q", O, "Complete the sentence about the cell symbol.", "The long line is the {0} terminal, and the short line is the {1} terminal.",
                        [["positive", "+"], ["negative", "-", "−"]], "Long = plus.", "Long line = positive; short line = negative.",
-                       mis=[(["negative"], "The LONG line is the positive terminal.")]),
+                       mis=[(["negative"], "The SHORT line looks like a minus sign. Which terminal does the long line show?")]),
     "s7u12v2k6": ex("s7u12v2k6q", "M", O, "A doorbell is built with a cell, wires and a buzzer. Explain why it also needs a switch.",
                     [("a switch opens and closes the circuit", ["open|close|break|complete"]), ("so the bell only rings when pressed / does not ring all the time", ["stop|all the time|never stops|only|when pressed|always"])],
                     "Without a switch the circuit would always be closed and the bell would never stop ringing. A push switch closes the circuit only while it is pressed.",

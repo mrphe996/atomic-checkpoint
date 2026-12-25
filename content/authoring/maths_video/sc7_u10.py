@@ -30,7 +30,7 @@ QS["10.1"] = {
                     hint="Why does sandpaper need the biggest pull?", need=2),
     "s7u10v1k5": cloze("s7u10v1k5q", O, "Complete the sentences about forces that act at a distance.", "Opposite charges {0}, and like charges {1}. Gravity, electrical and {2} forces act without touching.",
                        [["attract"], ["repel"], ["magnetic"]], "Magnets and charges both push and pull.", "Opposites attract, likes repel; gravity, electrical and magnetic forces act at a distance.",
-                       mis=[(["repel"], "Opposite charges attract each other.")]),
+                       mis=[(["repel"], "Like charges repel. Do opposite charges do the same?")]),
     "s7u10v1k6": cloze("s7u10v1k6q", O, "Complete the sentences about force diagrams.", "Each arrow shows the {0} of a force, and the arrow's {1} shows its size. Force is measured in {2}.",
                        [["direction"], ["length", "size"], ["newtons", "newton", "N"]], "A longer arrow means a bigger force.", "Arrow direction = force direction; arrow length = size; unit: newtons (N)."),
     "s7u10v1k7": fill("s7u10v1k7q", O, "A 100 g apple is pulled down by gravity with about 1 N. About how big is the pull of gravity on a 500 g bag of sugar, in N?", [value(5, "N", "newtons")],

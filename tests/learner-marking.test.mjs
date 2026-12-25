@@ -196,3 +196,7 @@ test('"now living" is no slip of the pen for "not living", nor "90 change" for "
   const bad = []; let n = 0; for (const q of typedAll) for (const a of plainA(q).filter(a => /\bnot?\b/i.test(a))) for (const x of ['now', 'to', '10', '90']) { const t = a.replace(/\bnot?\b/i, x), rest = a.replace(/\bnot?\b ?/i, ''); n++; if (G.grade(q, t).ok && !G.grade(q, rest).ok) bad.push(`${q.id}: "${t}" passes for "${a}"`); }
   assert.ok(n > 40, `${n} tried`); assert.deepEqual(bad, []);
 });
+test('a gap question: the words for a wrong answer come only when that word stands in a wrong gap (HINT-TELLS-01)', () => {
+  const q = { id: 's7u01v2k9', type: 'cloze', prompt: 'Fill the gaps.', text: 'Plants have {0} cells, bacteria have {1}.', blanks: [['many'], ['one']], mis: [[['one'], 'WORDS']], hint: 'HINT', pts: 1 };
+  assert.deepEqual([['one', 'one'], ['few', 'one'], ['one', 'many']].map(a => G.grade(q, a).fb), [['WORDS'], ['HINT'], ['WORDS']]);
+});
