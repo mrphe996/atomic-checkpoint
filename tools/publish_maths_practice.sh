@@ -4,7 +4,7 @@
 # Usage: tools/publish_maths_practice.sh 7
 set -e
 cd "$(dirname "$0")/.."
-python3 tools/apply_notes_v3.py "$1" | tail -1
+python3 tools/apply_notes_v3.py "$1"   # stops here when a lesson file has repairs that the notes do not have
 python3 tools/maths_video/apply.py "$1"
 python3 - "$1" <<'P'
 import glob, json, sys

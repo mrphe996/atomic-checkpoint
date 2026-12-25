@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Camday book pages – the 'Read the PDF' step of a Maths lesson.
-For each unit whose sections carry a `book` (maths_notes_v4 BK(...)), prints Camday's own textbook-style pages
-(key words, explanation, worked examples, exercise, 'Think like a mathematician', checklist; answers at the back),
+Prints Camday's own textbook-style pages (key words, explanation, worked examples, exercise, 'Think like a mathematician', checklist;
+answers at the back). The lesson is printed as its lesson file has it today; the notes (maths_notes_v4 BK(...)) give only the page plan: key words,
+exercise and checklist, with the exercise pictures of maths_notes_v4/exfigs.json,
 then turns every page into an image for the on-site viewer:
   web/media/books/c{stage}u{NN}/p0001.webp …   web/media/books/c{stage}u{NN}.pdf   web/media/books/index.json
 and writes each section's `pdf` reference (book, p0, p1, label, note, look) into web/content/stage1N-unitNN.json.
-Run after tools/apply_notes_v3.py. Usage: python3 tools/build_books.py 7 [units …]
+A print changes nothing else in a lesson file. Usage: python3 tools/build_books.py 7 [units …]
 Science: python3 tools/build_books.py s7 [units …] takes each lesson's Read blocks and pages from content/authoring/science_read/s7_uNN.py
 (READ[sid] = L(blocks…, book=BK(…))), writes them as the section's `read` and `pdf`, books s{stage}u{NN}."""
-import glob, html, json, os, re, subprocess, sys, tempfile
+import copy, glob, html, json, os, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 from PIL import Image
@@ -20,7 +21,7 @@ import base64
 LOGO = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(WEB, "camday_logo.svg"), "rb").read()).decode()
 ICON = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(WEB, "camday_icon.svg"), "rb").read()).decode()
 KIND = {"hook": "Start here", "recall": "Remember", "idea": "Key idea", "method": "Method", "example": "Worked example", "try": "Try it",
-        "error": "Spot the mistake", "mistake": "Common mistake", "tip": "Exam tip", "summary": "Key points", "use": "Use it"}
+        "error": "Spot the mistake", "mistake": "Common mistake", "tip": "Exam tip", "summary": "Key points", "use": "Use it", "ext": "Beyond the Curriculum · optional"}
 CSS = """
 @page { size: A4; margin: 12mm 11mm 18mm; }
 body { font-family: 'Lexend', 'Inter', Arial, sans-serif; color: #1B1B1B; font-size: 12.5pt; line-height: 1.5; margin: 0; }
@@ -38,6 +39,7 @@ body { font-family: 'Lexend', 'Inter', Arial, sans-serif; color: #1B1B1B; font-s
 .k-mistake .k { background: #FDE2E2; } .k-use .k { background: #E4F6E4; } .k-tip .k { background: #E4F6E4; } .k-summary .k { background: #FFE555; } .k-summary { border-color: #222; }
 table { border-collapse: collapse; margin: 6px 0; font-size: 10pt; } td, th { border: 1px solid #BDBDBD; padding: 3px 8px; text-align: left; } th { background: #F2F2F2; }
 .steps { width: 100%; } .steps td { border: 0; border-top: 1px dotted #D8C77A; vertical-align: top; } .steps td:first-child { font-weight: 700; width: 50%; } .steps td:last-child { color: #555; }
+.steps.nr td:first-child { width: 4%; } .steps.nr td:nth-child(2) { width: 48%; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margin: 4px 0; font-size: 10pt; } dt { font-weight: 700; } dd { margin: 0; }
 .ans { background: #EEF8EE; border-radius: 6px; padding: 3px 8px; display: inline-block; font-weight: 600; } .chk { color: #1E6B35; font-size: 10pt; }
 .lines { counter-reset: ln; padding: 0; list-style: none; } .lines li { counter-increment: ln; padding: 2px 0; } .lines li:before { content: 'Line ' counter(ln) '   '; font-weight: 700; color: #8A5A2B; }
@@ -49,8 +51,8 @@ ul.sum { margin: 2px 0 2px 18px; padding: 0; }
 .qq ol { list-style: lower-alpha; margin: 3px 0 0 16px; padding: 0; } .qq li { margin: 2px 0; }
 .think { border: 2px dashed #222; border-radius: 8px; padding: 6px 8px; } .think .tag { font-weight: 800; font-size: 8.5pt; letter-spacing: .06em; background: #FFE555; padding: 1px 6px; border-radius: 4px; }
 .tip { background: #F4F4F4; border-left: 4px solid #222; padding: 3px 8px; font-size: 9.5pt; margin-top: 4px; }
-.check { border: 2px solid #222; border-radius: 10px; padding: 6px 12px; margin-top: 12px; break-inside: avoid; } .check h3 { margin: 0 0 4px; font-size: 12pt; } .check p:before { content: '☐  '; }
-.anshead h2 { font-size: 15pt; } .anshead h3 { font-size: 11pt; margin: 10px 0 2px; } .anshead p { margin: 1px 0; font-size: 9.5pt; }
+.check { border: 2px solid #222; border-radius: 10px; padding: 6px 12px; margin-top: 12px; break-inside: avoid; break-before: avoid; } .check h3 { margin: 0 0 4px; font-size: 12pt; } .check p:before { content: '☐  '; }
+.anshead h2 { font-size: 15pt; } .anshead h3 { font-size: 11pt; margin: 10px 0 2px; break-after: avoid; } .anshead p { margin: 1px 0; font-size: 9.5pt; }
 .cover { text-align: center; padding-top: 55mm; } .cover img { height: 46px; } .cover h1 { font-size: 30pt; margin: 18mm 0 4mm; } .cover .st { font-size: 12pt; letter-spacing: .1em; font-weight: 700; }
 .cover ol { text-align: left; display: inline-block; font-size: 12pt; margin-top: 10mm; } .cover .bar { height: 10px; background: #FFE555; margin: 14mm 30mm 0; border-radius: 6px; }
 """
@@ -79,6 +81,7 @@ def qtext(q):
         return md(q["prompt"]) + "<span style='display:block;margin:4px 0 0 10px;line-height:2.1'>" + "<br>".join(f"<b>{'ABCDEF'[i]}</b>  {md(o['t'])}" for i, o in enumerate(q["options"])) + "</span>"
     if q.get("type") == "grid":
         return md(q["prompt"]) + f" ({', '.join(md(c) for c in q['cols'])})<ol>" + "".join(f"<li>{md(r['l'])}</li>" for r in q["rows"]) + "</ol>"
+    if q.get("type") == "order": return md(q["prompt"]) + "<ul>" + "".join(f"<li>{md(x)}</li>" for x in sorted(q["items"])) + "</ul>"   # the lesson keeps them in the right order
     return md(q.get("prompt", ""))
 
 
@@ -89,7 +92,17 @@ def qanswer(q):
     if t == "table": return ", ".join(str(c["ans"]).replace("-", "−") for r in q["rows"] for c in r if isinstance(c, dict))
     if t == "short": return str((q.get("accept") or [""])[0])
     if t == "expr": return q.get("show") or q.get("expr", "")
+    if t == "grid": return "; ".join(f"{i} {', '.join(r['a'])}" for i, r in enumerate(q["rows"], 1))
+    if t == "order": return " → ".join(x.rstrip(".") for x in q["items"])
     return q.get("model") or q.get("reason") or ""
+
+
+def solved(q):
+    """the answer, then the reason where it says more than the answer (7. 7. → 7;  60. 60°. → 60°.)"""
+    a, r = qanswer(q).strip(), (q.get("reason") or "").strip()
+    if not r or q.get("type") == "explain" or r.rstrip(".") == a.rstrip("."): return a
+    if q.get("type") == "num" and r.startswith(a) and not re.search(r"[\d=]", r[len(a):]): return r
+    return a + (" " if a[-1:] in ".!?…" else ". ") + r
 
 
 def block(b, tries):
@@ -106,11 +119,12 @@ def block(b, tries):
     if b.get("a"): h.append(f"<p><span class='ans'>Answer: {md(b['a'])}</span></p>")
     if b.get("check"): h.append(f"<p class='chk'><b>Check:</b> {md(b['check'])}</p>")
     if k == "error" and b.get("lines"):
-        tries.append(("Spot the mistake: " + b["t"], f"Line {b['bad'] + 1} is the first wrong line. {b.get('why', '')} " + " ".join(f[0] for f in b.get("fix", []))))
+        why = b.get("why", ""); right = [f[0] for f in b.get("fix", []) if f[0] not in why]
+        tries.append(("Spot the mistake: " + b["t"], f"Line {b['bad'] + 1} is the first wrong line. {why} " + ("; ".join(f[0] for f in b["fix"]) if right else "")))
         h.append("<ol class='lines'>" + "".join(f"<li>{md(l)}</li>" for l in b["lines"]) + "</ol><p><i>Which line is the first one that is wrong? Decide, then check the answers at the back.</i></p>")
     if b.get("qq"):
-        tries.append((b["t"], qanswer(b["qq"]) + (". " + b["qq"]["reason"] if b["qq"].get("reason") and b["qq"].get("type") != "explain" else "")))
-        h.append(f"<p><b>Try it ({len(tries)}):</b> {qtext(b['qq'])}</p>")
+        tries.append((b["t"], solved(b["qq"])))
+        h.append(f"<p><b>Try it ({len(tries)}):</b> {qtext(b['qq'])}</p>{fig(b['qq']['fig']) if b['qq'].get('fig') else ''}")
     return "".join(h) + "</div></div>"
 
 
@@ -162,10 +176,10 @@ def answers(stage, d, secs):
     letters = "abcdefghij"
     for s in secs:
         out.append(f"<h3>Lesson {s['id']} {md(s['title'])} – Try it</h3>")
-        out += [f"<p><b>{i}</b> {md(t)}: {md(a)}</p>" for i, (t, a) in enumerate(s.get("_tries", []), 1)]
+        out += [f"<p><b>{i}</b> {md(t)}{'' if t.endswith('?') else ':'} {md(a)}</p>" for i, (t, a) in enumerate(s.get("_tries", []), 1)]
         out.append(f"<h3>Lesson {s['id']} – Practice on paper</h3>")
         for i, e in enumerate(s["book"]["exercise"], 1):
-            a = "; ".join(f"({letters[k]}) {md(p['a'])}" for k, p in enumerate(e["parts"]) if p.get("a"))
+            a = "; ".join(f"<b>({letters[k]})</b> {md(p['a'])}" for k, p in enumerate(e["parts"]) if p.get("a"))   # bold = its own text: the typesetting must not read (a) as a factor
             if e.get("a"): a = (a + " " if a else "") + md(e["a"])
             out.append(f"<p><b>{i}</b> {a}</p>")
     return "".join(out) + "</div>"
@@ -177,7 +191,7 @@ def page_html(body):
     # maths is typeset exactly as in the app (KaTeX via mathtype.js): fractions, powers, equations
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'><link rel='stylesheet' href='file://{kx}/katex.min.css'><style>{CSS}"
             f" .lblock .katex{{font-size:1.08em}} .lblock .katex .mfrac{{font-size:1.06em}}{(' .fig svg{width:94%;max-height:' + ('62mm' if PRIMARY else '96mm') + '} .vfig text{font-weight:700}') if SUBJ == 'Science' else ''}</style></head><body><div class='lblock'>{body}</div>"
-            f"<script>window.AtomicTheme=null;window.Core={{IS_MATHS:true}};</script>{scripts}<script src='file://{kx}/katex.min.js'></script>"
+            f"<script>window.AtomicTheme=null;window.Core={{IS_MATHS:{'true' if SUBJ == 'Mathematics' else 'false'}}};</script>{scripts}<script src='file://{kx}/katex.min.js'></script>"
             f"<script src='file://{os.path.join(WEB, 'mathtype.js')}'></script>"
             f"<script>document.querySelectorAll('[data-fig]').forEach(d=>{{const f=JSON.parse(d.dataset.fig);"
             f"const g=window.AtomicFig&&window.AtomicFig.get(f.kind,f);if(g)d.innerHTML=g.svg;}});"
@@ -188,6 +202,7 @@ SUBJ = "Mathematics"; PRIMARY = False
 _j = lambda *p: (json.load(open(os.path.join(*p), encoding="utf-8")) if os.path.exists(os.path.join(*p)) else {})
 XP = _j(WEB, "media", "xp", "print.json")   # unit experiment text (tools/xp_pics.py)
 EXF = _j(ROOT, "content", "authoring", "science_read", "exfigs.json")   # paper exercise pictures (tools/book_ex_figs.py)
+MXF = _j(ROOT, "content", "authoring", "maths_notes_v4", "exfigs.json")   # the same for Maths (tools/maths_ex_figs.py)
 
 
 # What a film of English 6–9 still says until it has a new voice (a line on its picture puts it right: film_cards.py) and what the paper says already.
@@ -241,6 +256,7 @@ ESL_PAPER = {
 }
 
 
+SPELT = re.compile(r"(?<![\w'’])(?:i n g|e r|e s t|l y|e d|e s|n e s s|s h i p|m e n t|i o n|i t y|s e l v e s|s h|c h)(?![\w'’])")   # endings the voice says letter by letter
 def esl_plan(stage, n):
     """the film plans a revision note is printed from, with the paper's own words"""
     import importlib
@@ -248,7 +264,7 @@ def esl_plan(stage, n):
     def paper(o):
         key = o if isinstance(o, str) else o[0] if isinstance(o, (list, tuple)) and o and isinstance(o[0], str) else None
         if key in new and isinstance(new[key], str) == isinstance(o, str): used.add(key); return new[key]
-        return {a: paper(b) for a, b in o.items()} if isinstance(o, dict) else type(o)(paper(x) for x in o) if isinstance(o, (list, tuple)) else o
+        return {a: paper(b) for a, b in o.items()} if isinstance(o, dict) else type(o)(paper(x) for x in o) if isinstance(o, (list, tuple)) else SPELT.sub(lambda m: ("" if m[0] in ("s h", "c h") else "-") + m[0].replace(" ", ""), o) if isinstance(o, str) else o
     plan = {sid: {k: paper(G[k]) for k in ESL_PRINTED if k in G} for sid, G in M.PLAN.items()}
     assert used == set(new), (stage, n, "the film plan no longer says this: take the entry out of ESL_PAPER", set(new) - used)
     return plan, M.LESSONS
@@ -258,7 +274,7 @@ def esl_section(stage, unit, s, d, G):
     """English revision note for one lesson: the whole lesson video on paper – goals and why, words, the text, meaning, form,
     worked examples (answer | why | another choice), spot the difference, the common mistake, use it, key points, check questions"""
     from maths_video.esl import timeline
-    tries = s["_tries"] = [(q["q"]["prompt"], qanswer(q["q"]) + (". " + q["q"]["reason"] if q["q"].get("reason") else "")) for q in s.get("stops", [])]
+    tries = s["_tries"] = [(q["q"]["prompt"], solved(q["q"])) for q in s.get("stops", [])]
     goals = "".join(f"<p>• {md(t)}</p>" for t in G.get("today", []))
     keys = "".join(f"<p><b>{md(w)}</b> – {md(m)}</p>" for w, m in s.get("_words", []))
     blk = lambda k, t, inner: f"<div class='blk k-{k}'><div class='k'>{KIND.get(k, 'Key idea')}</div><div class='in'><h3>{md(t)}</h3>{inner}</div></div>"
@@ -270,7 +286,7 @@ def esl_section(stage, unit, s, d, G):
     H.append(blk("method", "How to make it", "<table class='steps'>" + "".join(f"<tr><td>{md(h)}</td><td>{md(say)}</td></tr>" for say, h in G["form"]) + "</table>"))
     rows = "".join(f"<tr><td><b>{i}</b></td><td>{md(re.sub(r' *[(][^)]*[)]', '', g).replace('___', '**' + a + '**'))}</td><td>{md(w)}{'<br><i>↔ ' + md(alt[1]) + '</i>' if alt else ''}</td></tr>"
                    for i, (g, a, w, alt) in enumerate(G["examples"], 1))
-    H.append(blk("example", "Worked examples", f"<table class='steps'><tr><th></th><th>Answer</th><th>Why (and what another choice would mean)</th></tr>{rows}</table>"))
+    H.append(blk("example", "Worked examples", f"<table class='steps nr'><tr><th></th><th>Answer</th><th>Why (and what another choice would mean)</th></tr>{rows}</table>"))
     H.append(blk("try", "Spot the difference", "".join(f"<p><b>A</b> {md(a)}<br><b>B</b> {md(b)}<br><i>{md(q)}</i><br><span class='chk'>{md(w)}</span></p>" for a, b, q, w in G["pairs"])))
     E = G["error"]
     H.append(blk("mistake", "Fix the mistake", f"<p>✗ {md(E['wrong'])}</p><ol>" + "".join(f"<li>{md(x)}</li>" for x in E["steps"]) + f"</ol><p><span class='ans'>✓ {md(E['right'])}</span></p>"))
@@ -323,6 +339,16 @@ def build(stage, units, sci=False, esl=False):
                     if s["id"] in READ: s["read"] = s.get("read") or READ[s["id"]]["blocks"]; s["book"] = READ[s["id"]]["book"]
                     if s["id"] in READ:
                         for i, e in enumerate(s["book"]["exercise"], 1): e.update({k: v for k, v in EXF.get(f"{stage}:{s['id']}:{i}", {}).items() if not e.get(k)})   # tools/book_ex_figs.py   # the app's Read blocks win (tools/video_figs.py edits them there), so the PDF matches the lesson
+            if not sci and not esl:   # Maths: the lesson as its file has it; only the page plan and its pictures come from the notes
+                sys.path.insert(0, os.path.join(ROOT, "content", "authoring")); from maths_notes_v3.apply import notes_for
+                N = notes_for(stage)
+                for s in d["sections"]:
+                    if not s.get("lesson") or not N.get((n, s["id"]), {}).get("book"): continue
+                    s["book"] = copy.deepcopy(N[n, s["id"]]["book"])
+                    for i, e in enumerate(s["book"]["exercise"], 1):
+                        x = MXF.get(f"{stage}:{s['id']}:{i}", {})
+                        if x.get("fig") and not e.get("fig"): e["fig"] = x["fig"]
+                        for k, g in x.get("parts", {}).items(): e["parts"][int(k)]["fig"] = g
             PLAN = {}
             if esl:   # English: the revision note is written from the lesson video's plan (content/authoring/maths_video/e{stage}_uNN.py)
                 vp = os.path.join(ROOT, "content", "authoring", "maths_video", f"e{stage}_u{n:02d}.py")
@@ -332,6 +358,8 @@ def build(stage, units, sci=False, esl=False):
                     if s["id"] in PLAN: s["book"] = {}; s["_words"] = [(w[0], w[1]) for w in LESSONS[s["id"]]["W"]]
             secs = [s for s in d["sections"] if s.get("book") is not None and "book" in s]
             if not secs: continue
+            for a, b in zip(json.load(open(f, encoding="utf-8"))["sections"], d["sections"]):
+                assert all(b[k] == v for k, v in a.items() if k != "pdf"), (f, a["id"], "a print must not change the lesson")
             key = f"{'e' if esl else 's' if sci else 'c'}{stage}u{n:02d}"; tmp = tempfile.mkdtemp(); parts = []
             title = f"Camday {'English' if esl else 'Science' if sci else 'Maths'} Stage {stage} · Unit {n}: {d['unit']['title']}"
             cover = (f"<div class='cover'><img src='{LOGO}' alt='Camday'><p class='st'>STAGE {stage} {SUBJ.upper()}</p><h1>Unit {n}<br>{md(d['unit']['title'])}</h1>"
@@ -343,6 +371,7 @@ def build(stage, units, sci=False, esl=False):
             for name, body, label in chunks:
                 hp = os.path.join(tmp, f"{len(parts):02d}.html"); open(hp, "w", encoding="utf-8").write(page_html(body))
                 pg.goto("file://" + hp); pg.wait_for_timeout(350)
+                lost = pg.evaluate("[...document.querySelectorAll('[data-fig]')].filter(d => !d.firstElementChild).map(d => d.dataset.fig)"); assert not lost, (key, name, "pictures that are not drawn", lost)
                 pp = os.path.join(tmp, f"{len(parts):02d}.pdf")
                 pg.pdf(path=pp, format="A4", print_background=True, display_header_footer=True, header_template="<span></span>",
                        footer_template=(f"<div style='font-size:8px;width:100%;padding:0 10mm;display:flex;justify-content:space-between;align-items:center;color:#555;font-family:Arial'>"

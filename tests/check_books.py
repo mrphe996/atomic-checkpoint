@@ -2,10 +2,12 @@
 English 6–9 (revision notes from the lesson video plan; give 26–29).
 For every lesson: each Read block title is printed on that lesson's PDF pages, every video still the app shows exists,
 every other figure can be drawn, the PDF was printed from the current Read blocks,
-every paper exercise picture exists and every unit experiment is printed. Usage: python3 tests/check_books.py [7 8 9 13 … 19]"""
-import glob, hashlib, json, os, re, subprocess, sys
+every paper exercise picture exists and every unit experiment is printed; the old Maths notes are never written over a lesson (tools/apply_notes_v3.py).
+Usage: python3 tests/check_books.py [7 8 9 13 … 19]   (BOOKS=<folder with content/ and media/>: books printed into a scratch copy of web/)"""
+import glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.path.join(ROOT, "web")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import build_books as B
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); WEB = os.environ.get("BOOKS") or os.path.join(ROOT, "web")
 norm = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\*\*", "", t).lower())
 stages = [int(a) for a in sys.argv[1:]] or [3, 4, 5, 6, 7, 8, 9] + list(range(13, 20)) + [26, 27, 28, 29]; figs, bad, n = [], [], 0
 for st in stages:
@@ -36,8 +38,13 @@ for st in [x for x in stages if 13 <= x <= 19]:   # Maths: the notes the book wa
         key = f"c{st - 10}u{f[-7:-5]}"; ix = json.load(open(os.path.join(WEB, "media/books/index.json"))).get(key, {})
         secs = [x for x in json.load(open(f))["sections"] if x.get("pdf")]
         if ix.get("read") != hashlib.sha1(json.dumps([x.get("read") or x.get("lesson") for x in secs], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]: bad.append(f"{key}: lesson notes changed after the book was printed – rebuild it")
+    with tempfile.TemporaryDirectory() as t:   # the step that once stood before the print, on a copy: whatever it does, no lesson may say something else afterwards
+        os.makedirs(t + "/web/content"); os.makedirs(t + "/tools"); shutil.copy(os.path.join(ROOT, "tools/apply_notes_v3.py"), t + "/tools"); os.symlink(os.path.abspath(os.path.join(ROOT, "content")), t + "/content")
+        fs = sorted(glob.glob(os.path.join(WEB, "content", f"stage{st}-unit[0-9][0-9].json"))); [shutil.copy(f, t + "/web/content") for f in fs]
+        subprocess.run([sys.executable, t + "/tools/apply_notes_v3.py", str(st - 10)], capture_output=True)
+        said = lambda f: [{k: v for k, v in s.items() if k != "book"} for s in json.load(open(f, encoding="utf-8"))["sections"]]
+        bad += [f"{os.path.basename(f)}: tools/apply_notes_v3.py puts old notes over the lesson" for f in fs if said(f) != said(f"{t}/web/content/{os.path.basename(f)}")]
 for st in [x for x in stages if x >= 26]:   # English: the revision note was printed from the current video plan, words and check questions
-    sys.path.insert(0, os.path.join(ROOT, "tools")); import build_books as B
     for f in sorted(glob.glob(os.path.join(WEB, "content", f"stage{st}-unit[0-9][0-9].json"))):
         key = f"e{st - 20}u{f[-7:-5]}"; PLAN, LESSONS = B.esl_plan(st - 20, int(f[-7:-5])); d = json.load(open(f))
         secs = [x for x in d["sections"] if x["id"] in PLAN and x.get("pdf")]
@@ -59,7 +66,7 @@ for st in [x for x in stages if x <= 9]:   # every unit with an experiment print
 with sync_playwright() as p:   # every non-still figure must draw with the same scripts the app and the PDF use
     b = p.chromium.launch(); pg = b.new_page(); pg.set_content("<html><body></body></html>")
     pg.evaluate("window.Core={IS_MATHS:true}")
-    for x in ["figures.js", "figures2.js", "figures3.js", "figures4.js", "figures5.js", "figures6.js"]: pg.add_script_tag(path=os.path.join(WEB, x))
+    for x in B.SCRIPTS: pg.add_script_tag(path=os.path.join(WEB, x))
     ok = pg.evaluate("fs => fs.map(f => { try { const g = AtomicFig.get(f.kind, f); return !!(g && g.svg && g.svg.length > 80); } catch (e) { return false; } })", [g for _, g in figs])
     bad += [f"{w}: figure '{g.get('kind')}' does not draw" for (w, g), k in zip(figs, ok) if not k]; b.close()
 for x in bad: print("FAIL ", x)

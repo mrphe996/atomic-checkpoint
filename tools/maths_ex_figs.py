@@ -4,7 +4,7 @@
 - Otherwise the unit's own question-picture rule draws one (pic_primary.pic for Stages 3–6, the unit's _pic for 7–9): the exercise's
   numbers as a model with the answer left as '?'. Only one-part exercises, or a shared stem of a multi-part one, get a rule picture.
 - Nothing is added to exercises that ask the learner to draw, copy, construct or design.
-→ content/authoring/maths_notes_v4/exfigs.json {"3:1.1:2": {"fig": …} | {"parts": {"0": fig, …}}} (used by tools/build_maths_books.py). Usage: python3 tools/maths_ex_figs.py 3 4 … 9"""
+→ content/authoring/maths_notes_v4/exfigs.json {"3:1.1:2": {"fig": …} | {"parts": {"0": fig, …}}} (used by tools/build_books.py). Usage: python3 tools/maths_ex_figs.py 3 4 … 9"""
 import glob, importlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
 OUT = os.path.join(ROOT, "content/authoring/maths_notes_v4/exfigs.json")
@@ -27,6 +27,7 @@ MANUAL = {
     "4:10.2:1": {"fig": {"kind": "venn", "sets": ["odd", "more than 10"]}},
     "3:15.2:1": {"fig": {"kind": "venn", "sets": ["even", "more than 10"]}},
     "4:4.1:2": {"fig": SCALE}, "7:13.1:4": {"fig": SCALE},
+    "8:5.1:2": {"fig": {"kind": "parallel", "labels": {"c": "5x − 12", "e": "3x + 20"}}}, "8:5.1:3": {"fig": {"kind": "parallel", "labels": {"a": "81°", "e": "79°"}}},   # the rule read "are 5x − 12", "are 81°"
     "8:14.6:2": {"fig": {"kind": "coord", "x": [0, 7], "y": [0, 7], "polys": [{"pts": [[1, 1], [2, 1], [2, 2], [1, 2]], "l": "A"}]}},
     "9:13.4:2": {"fig": {"kind": "coord", "x": [0, 7], "y": [0, 11], "polys": [{"pts": [[1, 2], [3, 2], [1, 5]], "l": "T"}], "points": [{"x": 0, "y": 1, "l": "centre"}]}},
 }
