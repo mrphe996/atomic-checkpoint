@@ -18,6 +18,16 @@ test('a number with the wrong unit is not full marks (MARKER-BAREUNIT-01)', () =
   assert.equal(num(q('A runner takes 3.75 min. In seconds?', 225), '225 min'), 0.5); assert.equal(num(q('How many km per hour faster is the cyclist?', 5), '5 km/h'), 1);
   assert.equal(num(q('How many pupils walk to school?', 12), '12 pupils'), 1); assert.equal(num(q('A boat is 7 m long. How long are two boats?', 14), '14 m'), 1); assert.equal(num(q('A boat is 7 m long. How long are two boats?', 14), '14 A'), 0.5);
 });
+test('the right unit is full marks in every way of writing it: °C for degrees of temperature, "per" for "/", the unit in brackets (MARKER-DEGREE-01, MARKER-PER-01, MARKER-BRACKET-01)', () => {
+  for (const a of ['20', '20 °C', '20 degrees', '20 °C per minute', '20 °C/min', '20 °C each minute', '20 degrees per minute']) assert.equal(num('m8u11s4n06', a), 1, a); for (const a of ['20 minutes', '20 °F', '20 cm']) assert.equal(num('m8u11s4n06', a), 0.5, a);   // By how many degrees does its temperature rise each minute (°C per minute)?
+  assert.equal(num('m7u01s2n08', '-6 °C'), 1); assert.equal(num('m7u11s4a02', '122 °F'), 1); assert.equal(num('m7u11s4a02', '122 °C'), 0.5);   // What is 50 °C in °F?
+  assert.equal(num('m5u12s2r03', '80 cm'), 1);   // Growth from week 0 to week 6 (cm)?
+  assert.equal(num('m9u10s4r01', '30 km/h'), 1); for (const a of ['30 km', '30 min']) assert.equal(num('m9u10s4r01', a), 0.5, a);   // 15 km in 30 min. Speed (km/h)?
+  const u = (id, v) => g(id, { v, u: byId(id).unit }).frac; assert.equal(u('u6s2a4', '10 °C per minute'), 1); assert.equal(u('u6s2a4', '10 °C'), 0.5); assert.equal(u('u7s1p14', '2.7 g per cm³'), 1); assert.equal(u('u7s1p14', '2.7 kg per m³'), 0.5);
+  const w = (unit, typed) => g({ type: 'num', prompt: 'Work it out.', answer: 5, unit, units: [unit], tol: 0 }, { v: '5 ' + typed, u: unit }).frac;   // units written out
+  for (const [k, l] of Object.entries({ 'cm³': 'cubic centimetres|centimetres cubed|cm cubed|cm3', 'm²': 'square metres|metres squared|sq m', 'g/cm³': 'grams per cubic centimetre|g per cm3', 'N/m²': 'newtons per square metre|N per m²', 'km/h': 'km each hour|km per h|kilometres per hour', N: 'newtons|newton', Ω: 'ohms', A: 'amps|amperes', mA: 'milliamps', V: 'volts', W: 'watts', J: 'joules', '%': 'per cent|percent', days: 'day' })) for (const a of l.split('|')) assert.equal(w(k, a), 1, a + ' for ' + k);
+  for (const [k, a] of [['cm³', 'square centimetres'], ['cm³', 'cm'], ['m²', 'metres'], ['g/cm³', 'grams'], ['N/m²', 'newtons'], ['km/h', 'km'], ['A', 'volts'], ['mA', 'amps'], ['days', 'weeks']]) assert.equal(w(k, a), 0.5, a + ' for ' + k);
+});
 test('× and ÷ are not the same sign (MARKER-OPS-01)', () => {
   for (const [id, bad, good] of [['m8u01s1r01', '2^4 ÷ 3', ['2^4 × 3', '2⁴ × 3', '2^4x3', '3 × 2^4', '2^4*3']], ['m9u01s2r01', '7 ÷ 10^3', ['7 × 10^3', '7×10³', '7 x 10^3']], ['m7u09s1r07', '÷2', ['×2', 'x2', '* 2']], ['m8u01s1k01', '7 ÷ 13', ['7 × 13', '13x7', '7*13']]]) { assert.ok(!g(id, bad).ok, bad); for (const a of good) assert.ok(g(id, a).ok, id + ' ' + a); }
   assert.ok(!g('m8u01s3k02', '12').ok); assert.ok(g('m8u01s3k02', '±12').ok); assert.ok(g('s9u12v5k1q', 'Ω').ok);
@@ -75,6 +85,7 @@ test('explanations: a denied key word, "I am not sure" and free numbers (MARKER-
     m3u09s2a02: [['410 and 299'], ['222 − 111 = 111']], m3u09s3a03: [['250 + 750, 450 + 550, 910 + 90'], ['250 + 750', '100 + 900, 200 + 800, 300 + 700']], m3u10s1a02: [['3 × 8 and 4 × 6', '2x12, 24 x 1'], ['3 × 8']], m6u02s2a01: [['3² + 4² = 5²', '36 and 64'], ['9 + 9 = 18']],
     p5u02s4n01: [["It gets higher because there are more vibrations and the ruler doesn't bend as much"], ["I don't think the pitch gets higher because the ruler won't vibrate faster."]],
     v2_s8u01_1_1_01: [['The iodine test only shows starch, it does not show sugar, but apple and honey have sugar in them.'], ['Iodine only tests for starch. The apple and honey contain no sugar either.']],
+    u2s5n15: [['Jewellery is small and expensive. A truck weighs tonnes, so 10 kg does not matter compared to its mass.'], ['A ring is tiny and a lorry weighs tonnes. It does not matter which size it is.']],
     s9u08s2r04: [["Some particles do not have enough energy and some don't hit in the right direction."], ['Particles must collide the right way round but do not need enough energy to react.']],
     m5u02s1p04: [['It has 3 equal sides so at least two are the same.', 'isosceles needs 2 sides the same length'], ['There are more than two types of things here, but I am not sure how to explain them.']], m5u11s2a03: [['75 children go in cars of 8. How many cars do they need?'], ['I did not understand this question and I need help.']] };
   for (const [id, [yes, no]] of Object.entries(T)) { yes.forEach(a => assert.equal(g(id, a).frac, 1, id + ' ' + a)); no.forEach(a => assert.ok(g(id, a).frac < 1, id + ' ' + a)); }
