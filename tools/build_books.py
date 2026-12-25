@@ -104,7 +104,7 @@ def solved(q):
     if not r or q.get("type") == "explain" or r.rstrip(".") in a: return a
     if q.get("type") == "num" and r.startswith(a) and re.fullmatch(r"(\.0+)?[^\d=]*", r[len(a):]): return r
     if q.get("type") == "num" and q["answer"] % 1 and ("fraction" in q["prompt"] or re.search(r"\.\d{5}", a)): return r   # 5/7 is kept as 0.7142857142857143
-    return a + (" " if a[-1:] in ".!?…" else ". ") + r
+    return a + (" " if a[-1:] in ".!?…" else ". ") + (r[:1].upper() + r[1:] if SUBJ == "English" else r)
 
 
 def block(b, tries):
@@ -259,6 +259,7 @@ ESL_PAPER = {
 
 
 SPELT = re.compile(r"(?<![\w'’])(?:i n g|e r|e s t|l y|e d|e s|n e s s|s h i p|m e n t|i o n|i t y|s e l v e s|s h|c h)(?![\w'’])|(?<![\w'’*…-])(?:ing|ed|er|est|i?ly|ness)(?![\w'’*-])")   # endings the voice says, letter by letter or as a word: -ing
+PRACTISE = re.compile(r"\bpractic(?:ing|ed|es)\b|\bPractice(?= plus)|(?:(?<=\bI )|(?<=\bto )|(?<=, )|(?<=love and )|(?<=[(]))practice\b")   # the verb in the films' American spelling
 def esl_plan(stage, n):
     """the film plans a revision note is printed from, with the paper's own words"""
     import importlib
@@ -266,7 +267,7 @@ def esl_plan(stage, n):
     def paper(o):
         key = o if isinstance(o, str) else o[0] if isinstance(o, (list, tuple)) and o and isinstance(o[0], str) else None
         if key in new and isinstance(new[key], str) == isinstance(o, str): used.add(key); return new[key]
-        return {a: paper(b) for a, b in o.items()} if isinstance(o, dict) else type(o)(paper(x) for x in o) if isinstance(o, (list, tuple)) else SPELT.sub(lambda m: ("" if m[0] in ("s h", "c h") else "-") + m[0].replace(" ", ""), o) if isinstance(o, str) else o
+        return {a: paper(b) for a, b in o.items()} if isinstance(o, dict) else type(o)(paper(x) for x in o) if isinstance(o, (list, tuple)) else PRACTISE.sub(lambda m: m[0].replace("ractic", "ractis"), SPELT.sub(lambda m: ("" if m[0] in ("s h", "c h") else "-") + m[0].replace(" ", ""), o)) if isinstance(o, str) else o
     plan = {sid: {k: paper(G[k]) for k in ESL_PRINTED if k in G} for sid, G in M.PLAN.items()}
     assert used == set(new), (stage, n, "the film plan no longer says this: take the entry out of ESL_PAPER", set(new) - used)
     return plan, M.LESSONS
