@@ -1227,7 +1227,7 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:#F1F5FB;
 .btn.primary.busy::after,.btn.navy.busy::after{border-color:rgba(255,255,255,.35);border-top-color:#fff}
 .btn.busy:disabled{opacity:.85}
 /* pages arrive with a short fade so a switch reads as one movement */
-#main>*{animation:pagein .32s ease both}
+#main>*{animation:pagein .32s ease backwards}   /* not both: a kept transform would hold the full screen of an iPhone (.fakefs, position:fixed) inside the page */
 #main>*:nth-child(2){animation-delay:.04s}#main>*:nth-child(3){animation-delay:.08s}#main>*:nth-child(4){animation-delay:.12s}
 @keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .inl-spin{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
