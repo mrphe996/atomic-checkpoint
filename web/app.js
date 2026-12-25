@@ -1256,7 +1256,7 @@
     v.addEventListener('click', togglePlay);
     ['playing', 'waiting'].forEach(ev => v.addEventListener(ev, () => { live = ev === 'playing'; if (live) renewed = false; mind(); syncUi(); }));
     // a link lasts four hours: when the store refuses it, a new one is asked for once
-    v.addEventListener('error', async () => { if (lost) return; const again = on; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) { if (!VGATE || renewed) return noFilm('file ' + r.status); renewed = true; return loadFilm(true, again); } v.src = URL.createObjectURL(await r.blob()); if (again) v.play().catch(() => { }); } catch (e) { noFilm('no answer'); } });
+    v.addEventListener('error', async () => { if (lost) return; const again = on; if (has()) vs.pos = v.currentTime; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) { if (!VGATE || renewed) return noFilm('file ' + r.status); renewed = true; return loadFilm(true, again); } v.src = URL.createObjectURL(await r.blob()); if (again) v.play().catch(() => { }); } catch (e) { noFilm('no answer'); } });
     loadFilm(); drawMarks(); drawSide(); syncUi();
   }
 
@@ -3212,25 +3212,26 @@
   /* ---------- Tests & exams hub: every Unit Test of the stage + Progress Check (the end-of-year papers) ---------- */
   async function viewTests() {
     const m = $main(); await Core.refreshFinal().catch(() => { });
-    const li = Core.levelInfo(), papers = isGuest() ? [] : await Backend.allAttempts(st.id).catch(() => []);
+    const li = Core.levelInfo(), papers = isGuest() ? [] : await Backend.allAttempts(st.id).catch(() => null);   // null: not known, so no paper is called ready
     pageHero(`CAMBRIDGE ${Core.stageName(Core.STAGE).toUpperCase()} · EXAM ROOM`, 'Tests & exams', `Every Unit Test is timed (${TestRules.UNIT_MINUTES} minutes, pass above 70%). Open any unit's test whenever you are ready.`,
       [statCard(el('span', { class: 'ti big' }, '📝'), `${Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length} / ${Core.unitCount()}`, 'Unit Tests passed'), statCard(el('span', { class: 'ti big' }, '⭐'), `Level ${li.level}`, `${li.xp} XP`)]);
     const rows = Core.INDEX.units.map(u => {
       const res = (st.results || {})[u.id]; const state = Core.S.states[u.id] || {}; const core = u.sections ? u.sections.reduce((a, x) => a + (x.r || 8), 0) : 32;
       const coreDone = Object.entries(state.items || {}).filter(([k, v]) => v && v.done && /r\d+$/.test(k)).length;
       // lessons and the unit experiment by the rule of the test itself; the index has no codes of the Core questions, so those are counted
-      const sat = papers.filter(a => a.unit === u.id), left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, sat.length), films = left.filter(x => x.kind === 'video').length;
+      const sat = (papers || []).filter(a => a.unit === u.id), left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, sat.length), films = left.filter(x => x.kind === 'video').length;
       const todo = [films ? `${films} lesson${films === 1 ? '' : 's'}` : '', left.length > films ? 'the unit experiment' : ''].filter(Boolean).join(', ');
       const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat } }), done ? [] : [u]);   // the same words as the unit's own page
-      const ready = ts.state === 'ready', waits = ts.state === 'pending', again = ts.state === 'remediate';
+      const ready = !!papers && ts.state === 'ready', waits = ts.state === 'pending', again = ts.state === 'remediate';
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100);
       const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : waits ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : again ? el('span', { class: 'status cur' }, `Review first · ${ts.left.length} question${ts.left.length === 1 ? '' : 's'}`)
-        : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${done ? ' · needs the full course' : coreDone >= core ? ` · still to do: ${todo}` : ''}`));
+        : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${done ? (papers ? ' · needs the full course' : ' · open it to see if it is ready') : coreDone >= core ? ` · still to do: ${todo}` : ''}`));
       return el('div', { class: 'lbrow trow' + (res ? ' passed' : '') }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit Test ${u.n}`), el('br'), el('small', { class: 'muted' }, u.t)),
         el('span', { class: 'tmeta' }, el('b', {}, `${TestRules.UNIT_MINUTES} min`), el('small', { class: 'muted' }, 'pass above 70%')), el('span', {}, status),
         el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits ? 'result' : again ? 'remedial' : 'test')) }, res || waits ? 'Results' : again ? 'Review' : ready ? 'Start' : 'Preview', el('span', { class: 'arr' }, ' →')));
     });
     const passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length, need = Core.unitCount();
+    if (!papers) m.append(el('div', { class: 'banner adv', role: 'status' }, 'We could not load your papers. Check the internet, then open this page again.'));
     m.append(el('section', { class: 'card tsum', id: 'testsSummary' },
       el('div', {}, el('span', { class: 'hl' }, 'How Unit Tests work'), el('h2', {}, `Finish the ${REQW()} questions, then sit the test`)),
       el('ol', { class: 'tsteps' }, el('li', {}, el('b', {}, 'Get ready'), el('span', {}, FOUR() ? 'Finish every lesson and its required questions (the other Practice questions are optional).' : 'Finish every lesson and Core question of the unit.')), el('li', {}, el('b', {}, 'Sit the test'), el('span', {}, `${TestRules.UNIT_MINUTES} minutes in the exam room. The clock keeps running.`)), el('li', {}, el('b', {}, 'Pass above 70%'), el('span', {}, `Pass all ${need} tests for your ${Core.stageLabel()} certificate – you have ${passedN}.`)))));

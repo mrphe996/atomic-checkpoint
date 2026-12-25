@@ -87,6 +87,12 @@ test('English: the part to watch again says the right answer when the film said 
       if (said(a, b).some(s => need.some(w => s.has(w)))) continue;   // the part has a word of the answer
       const near = said(0, a).filter(s => need.every(w => s.has(w)) && (tap || [...ask].filter(w => s.has(w)).length * 2 >= ask.size)); if (near.length) late.push(`${f} ${id} ${x.id} "${right}": shown ${a}-${b}`); } }
   assert.ok(n > 1500, `only ${n} questions looked at`); assert.deepEqual(late, []); });
+test('where the film tells the answer at a known second, that second is in the part (103 places read by the independent checker, 25 Dec 2026; the list is TOLD in film_rev.py)', () => {
+  const src = fs.readFileSync(new URL('../content/authoring/film_rev.py', import.meta.url), 'utf8'), body = src.slice(src.indexOf('\nTOLD = {'), src.indexOf('}', src.indexOf('\nTOLD = {'))), bad = []; let n = 0;
+  const look = (g, id, k, at) => { const m = films.find(x => x.f.startsWith(`stage${g}-unit`) && x.id === id), x = m.stops.find(x => x.id.split('-').pop() === k), [a, b] = S.filmPart(m.lv, x.id); n++; if (!(a - .35 <= at && at < b)) bad.push(`${g} ${id} ${k}: ${at} is not in ${a}-${b}`); };
+  for (const [, g, list] of body.matchAll(/(\d+): "([^"]+)"/g)) for (const z of list.split(' ')) { const [, id, k, at] = /^([\d.]+)-(\w+)@([\d.]+)$/.exec(z); look(+g, id, k, +at); }
+  for (const id of '1.1 1.3 1.4 2.2 2.4 2.6 3.3 3.5 3.6 4.4 5.6 6.1 6.3 6.4 6.6 7.5 8.1 8.5 9.1 9.5'.split(' ')) look(23, id, 'k2', 8.6);   // English 3: the text that opens the film
+  look(18, '16.2', 'k4', 77.05); look(19, '10.1', 'k4', 65.55); assert.equal(n, 103); assert.deepEqual(bad, []); });
 test('a mark a person chose stands; without one the chapter after the question before; without chapters that question', () => {
   const lv = { times: { a: 40, b: 100, c: 108 }, chapters: [[7, "Today's lesson"], [20, 'New words'], [38, 'Pause question'], [44, 'What it means'], [60, 'How to make it'], [97, 'Pause question']] };
   assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart(lv, k)), [[20, 40], [44, 100], [44, 108]]);
