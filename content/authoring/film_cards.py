@@ -5,7 +5,7 @@ A card gives no points and never counts for finishing a lesson; a card without `
 Codex, 25 Dec 2026: the learner tries first (`alone`: says it aloud or writes it on paper, then sees the words), and what a lesson is about is asked in the lesson itself:
   stop()  a pause question the lesson needs (L21, L26, L30, L37, L39); it counts like every other pause question
   spare() a pause question about something else becomes a card at the same second: it may be skipped, and a learner who answered it before does not see it again (`was`)
-  note()  one line on the picture: a line of the reading for a pause question that needs it (E103), or the key point of the lesson at the end of a film about something else (L37, L39)
+  note()  one line on the picture: a line of the reading for a pause question that needs it (E103), the key point of the lesson at the end of a film about something else (L37, L39), or the safe thing while the voice says another (said=)
 Codex, second check of 25 Dec 2026: a question about something the film never shows comes after a look (stop(look=)): a picture, a short text and model words or sentences to hear and say; letters in
 [ ] are coloured. "Look again" opens it again. chapters() gives the parts of an older film their name in this lesson.
 The second of a card is the start of the pause before a sentence, measured in the sound of the film (so the film never stops inside a word); so are the ends of a clip.
@@ -28,7 +28,7 @@ def stop(stage, lesson, n, at, q, clip=None, look=None): STOPS.append((stage, le
 def look(text, fig, *say, done=None, first=True): return {"t": text, "fig": fig, **({"say": list(say)} if say else {}), **({"do": done} if done else {}), **({"first": True} if first else {})}   # first: it opens by itself before the question
 def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
 def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
-def note(stage, lesson, a, b, text, line=None, y=75): NOTES.append((stage, lesson, a, b, text, line, y))
+def note(stage, lesson, a, b, text, line=None, y=75, said=None): NOTES.append((stage, lesson, a, b, text, line, y, said))
 
 
 INK = "#1F2A37"
@@ -211,6 +211,14 @@ spare(22, "7.4", "4.2-k2")   # what Mum buys first
 # ---------- English Stage 8: the film starts with the second sentence of Lan's account; the first pause question asks about the first one
 note(28, "6.7", 24.75, 51.3, "The account begins: “My name is Lan and I live in Bac Kan.”", "My name is Lan and I live in Bac Kan.")
 
+# ---------- Science: the guide's voice tells the learner to do something that is only to watch, or never to do. Until the film has its new sentence the picture says the safe thing (said: gone when the film no longer says it; Codex, 25 Dec 2026)
+note(4, "2.3", 107.72, 113.9, "Never touch a hot bulb!", y=68, said="Touch an old bulb")
+note(4, "6.3", 58.29, 63.0, "Look at the drawing. Never cut a wire.", y=68, said="Cut a wire open")
+note(6, "2.2", 40.98, 47.7, "Only watch. Never hold metal in a flame.", y=68, said="Hold one end of a metal rod")
+note(7, "9.4", 122.65, 133.0, "Watch two clear solutions mix. Do not try this.", said="Now mix two clear solutions")
+note(7, "9.4", 138.67, 148.9, "Watch the gas tests. Do not try them yourself.", said="Hold a lighted splint")
+note(7, "11.3", 22.46, 27.0, "Do not touch a lamp that is on. It can be hot.", said="Hold your hand near a lamp")
+
 
 def main():
     files, was = {}, {}
@@ -234,8 +242,10 @@ def main():
         if clip: x["clip"] = film(st, clip)
         if see: x["look"] = see
         s["stops"] = sorted([y for y in s["stops"] if y["id"] != k] + [x], key=lambda y: lv["times"][y["id"]])
-    for st, sid, a, b, text, line, y in NOTES:
-        s = load(st, sid); assert not line or s["rd"]["paras"][0].startswith(line), sid; s.setdefault("fnotes", []).append({"from": a, "to": b, "t": text, "y": y})   # y: under the lines of the film, above its subtitle
+    for st, sid, a, b, text, line, y, said in NOTES:
+        s = load(st, sid)
+        if said and not any(said in c[1] for c in s["lv"]["captions"]): continue
+        assert not line or s["rd"]["paras"][0].startswith(line), sid; s.setdefault("fnotes", []).append({"from": a, "to": b, "t": text, "y": y})   # y: under the lines of the film, above its subtitle
     for (st, sid), names in NAMES.items():
         lv = load(st, sid)["lv"]; lv["chapters"] = [[a, names.get(b, b)] for a, b in lv["chapters"]]; assert set(names.values()) <= {b for _, b in lv["chapters"]}, (st, sid)
     for st, sid, at, qs, clip, say in CARDS:
