@@ -6,7 +6,7 @@ facts that are not the cause; none = quantities that neither thing is without; s
 
 _OTHER = r"(?:the )?other (?:light )?(?:tank|one|bulb|lamp|light)s?|the other(?= (?:\||$))"
 _BC = ["because", r"\bb[/.]c\b\.?"]
-_CAUSE = "because|cause|cos|coz|cuz|cus|bc|bcs|bcz|bcuz|since"
+_CAUSE = "because|cause|cos|coz|cuz|cus|bc|bcs|bcz|bcuz|bcoz|bcos|since"
 
 # the words every such question shares, in this order
 SAID = [
@@ -44,7 +44,7 @@ SAID = [
     ['-', r"(?:almost|nearly|next to) (?:no|none|nothing|zero)|hardly(?: any)?|barely(?: any)?|only (?:some|part)|(?:little|small|tiny)(?: little| tiny| bits?)?|less|lower|lowest|fewer|least|low|few|poor|poorer|decreases|decreasing|reduces|reducing|falls|drops|goes down|a bit(?= of)"],
     ['+', r"more|most|greater|greatest|higher|highest|high|further|farther|extra|lots|lot|alot|loads|heaps|tons|plenty|much|great|increases|increasing|rises|rising|grows|goes up|majority"],
     ['!', r"not|no|never|without|none|nothing|zero|0|0%|wrong|incorrect|false|neither"],
-    ['', r"the|teh|an?|its?|they|them|their|theirs|there|theres|here|this|that|thats|these|those|is|are|was|were|be|been|being|am|has|have|had|having|do|does|did|will|would|can|could|must|should|might|may|maybe|probably|of|in|into|to|by|for|from|with|through|at|on|onto|up|out|off|away|down|over|just|only|also|too|very|really|so|quite|such|even|still|already|always|usually|normally|actually|basically|then|when|what|how|any|anything|some|enough|ones?|things?|ways?|get|gets|got|getting|goes|go|going|stay|stays|staying|come|comes|coming|become|becomes|becoming|ends?|ending|i|im|we|you|my|our|me|us|think|know|say|believe|reckon|bits?|amounts?|quantity|answer|reason|obviously|definitely|clearly|simply|true|far|way|kind|sort|about|around|roughly|approximately|nearly|almost|same|each other"],
+    ['', r"the|teh|an?|its?|they|them|their|theirs|there|theres|here|this|that|thats|these|those|is|are|was|were|be|been|being|am|has|have|had|having|do|does|did|will|would|can|could|must|should|might|may|maybe|probably|of|in|into|to|by|for|from|with|through|at|on|onto|up|out|off|away|down|over|just|only|also|too|very|really|super|extremely|pretty|so|quite|such|even|still|already|always|usually|normally|actually|basically|then|when|what|how|any|anything|some|enough|ones?|things?|ways?|get|gets|got|getting|goes|go|going|stay|stays|staying|feel|feels|come|comes|coming|become|becomes|becoming|ends?|ending|i|im|we|you|my|our|me|us|think|know|say|believe|reckon|bits?|amounts?|quantity|answer|reason|obviously|definitely|clearly|simply|true|far|way|kind|sort|about|around|roughly|approximately|nearly|almost|same|each other"],
 ]
 
 # ---------- Science 8 lesson 9.2: tank A (tall, water 2 m deep) or tank B (wide, 1 m deep)?  d depth is the cause; w width, v how much water and s size never are; p pressure, t tall
@@ -56,7 +56,7 @@ TANK = {
     "words": [
         ["O", _OTHER], ["B", "(?:the )?(?:tank )*b|tankb"], ["A", rf"(?:the )?(?:tank )+a|tanka|a(?= (?:$|\||\d|(?:B|{_AFTER_A}) ))"],
         ["$1 is $2", r"([AB]) (?:is|was) the (\w+) (?:tank|one)"], ["A |, $1", "the (deep|deeper|deepest) (?:tank|one)"], ["B", r"the (?:shallow|shallower|wide|wider)(?: (?!the )\w+)? (?:tank|one)"], ["A", r"the (?:tall|taller|narrow|narrower|thin)(?: (?!the )\w+)? (?:tank|one)"],
-        [" either", r"[AB](?: \|, \w+)? or [AB]"], ["=", r"both|neither|[AB] and [AB](?= (?:\||$|are |have |both |do |will |would |= ))"],
+        [" either", r"\S+ or [AB]"], ["=", r"both|neither|[AB] and [AB](?= (?:\||$|are |have |both |do |will |would |= ))"],
         ["", "at (?:any|a|an|the same|one) (?:fixed |given |certain |equal )?depth|(?:at|on|to) (?:the |its )?(?:very )?(?:bottom|base)"],
         # figures: a number alone is a depth in metres
         ["$1$", r"([\d.]+)"], ["", r"(?:goes|go|going) down(?= [\d.]+\$)"], ["$1#d", r"([\d.]+\$ )(?:deep|high|tall|down|(?:below|under) (?:the )?(?:water )?(?:surface|top))"], ["$1|, !", r"([\d.]+\$ (?:#d )?)(?:\|, )?(?:and |but )?not(?: just| only)?(?= [\d.])"],
@@ -68,7 +68,7 @@ TANK = {
         ["-#w", "narrower|narrowest|narrow|thinner|thinnest|thin|skinnier|skinny|slimmer|slim"], ["+#w", "wider|widest|wide|broader|broad"], ["#w", "how [+]#w|widths?|area|shape|diameter|size|narrowness"],
         ["+#p", "(?:pushes|pushing|push|presses|pressing|press) (?:down )?(?:on it )?(?:much |even )?(?:harder|more)(?: down)?"], ["", "(?:pushes|pushing|push|presses|pressing|press) down(?: on (?:it|the bottom|the base))?"], ["#p", "pressures?"], ["$1", "_v ([+-]?#[pd])"],
         ["+_t", "taller|tallest|tall|higher|highest|high|longer"], ["-_t", "lower|lowest|low|shorter|short"], ["+_s", "bigger|biggest|larger|largest|big|large"], ["-_s", "smaller|smallest|small"],
-        ["$1#d", "_v ([^|#]*?[+-])_t"], ["$1#d", "([+-])_t _v"], ["$1#v", "([+-])_s (?:amounts? |quantity )?(?:of )?(?:the )?_v"],
+        ["$1#d", "_v ([^|#]*?[+-])_t"], ["$1#d", "([+-])_t (?:of )?(?:the )?_v"], ["$1#v", "([+-])_s (?:amounts? |quantity )?(?:of )?(?:the )?_v"],
         ["! ~", "makes? no difference(?: to)?|cancels out|irrelevant|unimportant|(?:has|have) nothing to do with"], ["=", "no difference"], ["~", "matters|matter|important|depends|depend|affects|affect|affected|changes|change|changing|counts|count|decides|decide|determines|determine|proportional|relies|cares"],
         ["$1 |x", r"([+-]?#[a-z]|~|\|,) (?:and |but )?not(?= (?:(?:because|on|by|of|the|its|how) )*[+-]?#[a-z] (?:(?:it|is|of|the|a|tanks?) )*(?:\||$))"],   # "the depth, not the width"
         *SAID, ["", "tanks?|if|bottom|base|floor|surface|top|side|body|above|below|under|inside|gives|give|giving|makes?|created?|holds?|contains|supports|carries|exerts|exert|lies|filled|full|choose|chose|pick|picked|(?:go|goes) for|right|correct|wins|sure|metres?|now"]],
@@ -86,7 +86,7 @@ _SAME = r"(?:the |about the |about )*same (?:amount of |level of )?(?:visible |u
 _AT = "(?:turning|making|converting|producing|giving|changing|transferring|using)(?: [a-z]+){0,4} #l"
 _USEFUL = "Efficient means a big share of the energy does the useful job. Here the useful job is light."
 BULB = {
-    "fix": [_BC, ["inefficient", r"\b(?:in|un)[ -]?eff?ici?ent\b"]],
+    "fix": [_BC, [" becomes ", r"(?:→|[=-]>)(?= *(?:heat|light|thermal))"], ["inefficient", r"\b(?:in|un)[ -]?eff?ici?ent\b"]],
     "words": [
         ["O", _OTHER], ["B", rf"(?:(?:the|an?|this|that|these|those|modern|white|new|newer) )*(?:leds?|light emitting diodes?){_ONE}?|(?:the )?(?:modern|new|newer){_ONE}"], ["B", rf"B(?: (?:white|modern|new|energy|saving|(?:type|kind|sort)s? of))*{_ONE}"],
         ["A", rf"(?:(?:the|an?|this|that|these|those|old|older|normal|ordinary|traditional|white|hot|(?:type|kind|sort) of) )*(?:(?:tungsten|filament|incandescent)(?: (?:filament|light))?{_ONE}?|(?:light )?(?:bulbs?|lamps?)|(?:old|older) ones?)"],

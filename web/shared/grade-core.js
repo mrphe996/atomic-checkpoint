@@ -299,7 +299,7 @@
       const n = me || who, named = me || cmp; before = p; seen = seen || !!named; reason = reason || /[cxr]/.test(by); if (!p) return true; if (odd && !named) return false;   // "it" may be something in the part that was not understood
       if (x.replace(/[AB@!=~*]|[+-]?[#_].|[\d.]+[%$&]|[+-]/g, '').trim() || nots > 1 || />/.test(x) || me === cmp || names.some(m => m !== me) && bare || same && nots) return false;
       // which quantity, and how much of it: v = 1 more, -1 less, 0 the same, null only named
-      let q = one(/#./g) || one(/_./g), v = same ? 0 : signs ? (signs.filter(s => s === '-').length % 2 ? -1 : 1) : null; if (unit === '&') return true; if (unit === '$' && !signs && !/#/.test(x)) q = 'd';
+      let q = one(/#./g) || one(/_./g), v = same ? 0 : signs ? (signs.filter(s => s === '-').length % 2 ? -1 : 1) : null; if (unit === '&') return true; if (unit === '$' && !/#/.test(x) && (!signs || /\d/.test(than))) q = 'd';
       const matter = /~/.test(x) || mattered && denied && v === null; mattered = matter;   // "depth matters, width does not"
       if (matter && q === c.main) q = '';   // "… decides the pressure"
       if (!q && c.pick && !matter && !size) { if (!named && v === null) return !denied; q = c.main; if (v === null) v = 1; }   // "A", "not B", "A has more"
