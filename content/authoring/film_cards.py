@@ -220,6 +220,69 @@ note(7, "9.4", 122.65, 133.0, "Watch two clear solutions mix. Do not try this.",
 note(7, "9.4", 138.67, 148.9, "Watch the gas tests. Do not try them yourself.", said="Hold a lighted splint")
 note(7, "11.3", 22.46, 27.0, "Do not touch a lamp that is on. It can be hot.", said="Hold your hand near a lamp")
 
+# ---------- 25 rows of the outside check that waited for proof, and the same statements elsewhere (25 Dec 2026, evening): the voice stays, the picture gives a rule its condition (RULE-LIMIT-01), says the safe thing (SPOKEN-TASTE-01) or the right number.
+# each line: from, to, words, y, and a piece of the old sentence: the line goes by itself when the film says it better
+TIMES, OVER = "Positive number × number between 0 and 1 → smaller", "Positive number ÷ number between 0 and 1 → bigger"; SAME, TASTE = "Multiply or divide both by the same number. Never add.", "Never taste things in a science lesson."
+LESS, LAMPS = "Multiplying by a number less than 1 makes the answer smaller", "Example numbers: real lamps turn less of the energy into light."
+WARM = "Better numbers: about 15 °C on average in warm periods like today, about 5 °C colder in cold periods."
+for st, sid, *lines in (
+    (11, "7.2", (86.9, 95, "The duck goes away.", 77, "How many are in the circle Lives in water")),   # the question after it is about the picture without the duck (its own words: young/maths_book.py)
+    (13, "6.2", (191.7, 202, SAME, 80, "do the same to the top and the bottom"), (235.1, 241, SAME, 76, "do the same to the top and the bottom")),
+    (14, "4.2", (32.2, 36.6, "This fits a fair dice.", 81.5, "So the numbers are equally likely"), (57.1, 60.6, "This fits a fair coin.", 77, "So heads and tails are equally likely")),
+    (15, "7.1", (171.8, 177.4, SAME, 76, "do the same to the top and the bottom")),
+    (16, "1.1", (175.1, 185.2, "Positive number: × 10 → bigger, ÷ 10 → smaller", 77, "Divide makes a number smaller")),
+    (17, "3.1", (140.8, 145.3, "Positive number: × 10, 100 or 1000 → bigger, ÷ → smaller", 79, "Multiplying makes the number bigger"), (281.9, 286.3, "Positive number: × 10, 100 or 1000 → bigger, ÷ → smaller", 76, "multiplying makes it bigger")),
+    (17, "4.3", (105.7, 110.9, TIMES, 63.5, LESS), (237.4, 244.2, TIMES, 50, LESS), (253.9, 262, TIMES, 70, "Multiplying by a number between 0 and 1 makes the answer smaller")),
+    (17, "7.3", (245.2, 253, TIMES, 70, "Multiplying by a fraction smaller than 1"), (265.7, 270, "Positive number × proper fraction → smaller", 77, "multiplying by a proper fraction")),
+    (17, "7.4", (248, 251.6, "Positive number ÷ proper fraction → bigger", 77, "Dividing by a proper fraction")),
+    (18, "1.4", (130.6, 137.2, "Any number except 0: we cannot work out 0 ÷ 0.", 84, "any number divided by itself is 1"), (261.7, 267, "True for every y except 0.", 62, "anything divided by itself is 1")),
+    (18, "3.1", (112.4, 117.2, OVER, 84, "Dividing by a number between 0 and 1"), (137.5, 144.8, "Positive number: × between 0 and 1 → smaller, ÷ → bigger", 84, "Multiplying by a number less than 1 gives"), (270.8, 280.2, "Positive number: × between 0 and 1 → smaller, ÷ → bigger", 80, LESS)),
+    (18, "4.2", (265.4, 274.1, TIMES, 70, "Multiplying by a number between 0 and 1")),
+    (18, "4.3", (76.5, 86, OVER, 80, "Dividing by a number between 0 and 1"), (241.6, 249, OVER, 73, "Dividing by a number between 0 and 1")),
+    (18, "7.5", (73.8, 78.8, OVER, 74, "Dividing by a fraction less than 1"), (95.5, 99.7, "Positive number ÷ proper fraction → bigger", 82, "Dividing by a proper fraction")),
+    (18, "9.1", (213.7, 222, "True for ordinary paper. A huge, thin sheet can be folded more often.", 68, "too thick to fold again")),
+    (19, "1.2", (65.7, 69.7, "Positive numbers between 0 and 1 → negative power", 86, "Small numbers, less than 1"), (108.6, 112.2, "Positive numbers between 0 and 1 → negative power", 72, "A number less than 1 gets a negative power")),
+    (19, "3.2", (201.9, 206.8, OVER, 78, "Dividing by a number less than 1")),
+    (19, "8.4", (171.6, 176.2, OVER, 78, "Dividing by a fraction less than 1")),
+    (3, "2.3", (94.9, 100.4, TASTE, 77, "Taste it.")),
+    (3, "2.5", (100.9, 106.1, "Iron and steel stick to a magnet.", 77, "Only iron does")),
+    (5, "2.4", (10.2, 18, "When you tap: more water → lower note", 62, "taps them"), (127, 133.9, "Tap: more water → lower note. Blow: more water → higher note.", 62, "Jay's bottles")),   # over the words in the drawing: they are right for blowing only
+    (5, "3.4", (118.8, 124, TASTE, 77, "You can taste it")),
+    (7, "4.3", (27, 36, "Estimates differ. One careful estimate is about 8.7 million species.", 52, "30 to 50 million on Earth")),
+    (7, "6.2", (194.3, 207, "Only in the school lab, with your teacher.", 75, "Heat crushed ice")),
+    (7, "8.1", (173.6, 179.1, "Watch only. Do not try this test yourself.", 73, "hold a lighted splint")),
+    (7, "8.2", (43.9, 52.6, "Never taste or touch a chemical to test it.", 71, "Alkalis taste bitter")),
+    (7, "8.3", (37.9, 57, "Ask an adult to help. Do not use bleach or cleaning products.", 76, "different household liquids"), (215.1, 222.4, "The results were published in 2017.", 69, "In 2013, a team")),
+    (7, "9.4", (48.6, 57.9, "Never try this. Concentrated sulfuric acid burns skin and eyes.", 76, "sulfuric acid with white sugar"), (109.9, 118.3, "Only with your teacher: copper sulfate is harmful.", 77, "Place an iron nail"), (160.1, 168.3, "Watch only. Do not try this test yourself.", 75, "light a wooden splint")),
+    (7, "10.4", (126, 131.7, "True when air resistance is too small to matter.", 60, "hit the ground together")),
+    (7, "11.3", (48.3, 57, LAMPS, 72, "an LED gives 90 percent")),
+    (7, "12.1", (169.9, 179.7, "Safe only if the plastic is not broken and your hands are dry.", 77, "touch them safely")),
+    (7, "12.4", (102.9, 108.6, "Gravity still pulls them. They float because they fall around Earth with the station.", 68, "Without gravity"), (108.7, 121, "Only trained people do this. Never put electricity on your body.", 70, "electrical muscle stimulation")),
+    (7, "13.4", (103.2, 108, "The water in the cup is not salty. Never taste an experiment.", 77, "does not taste salty")),
+    (7, "14.4", (27.8, 33.9, "His book with this model is from about 150 CE.", 45, "Around 100 CE, Ptolemy")),
+    (8, "1.1", (117.9, 122.5, "The colour shows it: orange-brown means no starch was found.", 84, "so it has no starch"), (202.3, 207, "Not every plant fat: coconut oil is mostly saturated fat.", 79, "healthier than animal fats")),
+    (8, "2.3", (95, 107, "Usually about 44% is red blood cells: 55 + 44 + 1 = 100.", 71, "41 percent is red blood cells")),
+    (8, "7.2", (91, 98.4, "Sherbet is a sweet. Never taste things in a science lesson.", 72, "Add water, and they react"), (109.2, 117.5, "Only in the school lab, with your teacher.", 72, "heat green copper carbonate")),
+    (8, "9.2", (65.9, 79.4, "Every scuba diver must come up slowly, from any depth, to avoid decompression sickness. Submarines need strong hulls.", 29, "deeper than about 40 metres")),   # over the card of the film, which names a depth too
+    (8, "13.2", (26.5, 42.4, WARM, 26, "between about 4.5 and 12 degrees"), (42.7, 60.4, WARM, 26, "between about 4.5 and 12 degrees")),   # over the card of the film with the same numbers, until it goes
+    (9, "1.1", (219.1, 228.3, "Only with your teacher. Keep ethanol away from every flame.", 42, "then in ethanol")),
+    (9, "6.2", (72.5, 89.7, "Only with your teacher: these solutions can harm skin and eyes.", 74, "Drop copper into silver nitrate"), (89.9, 99.5, "Only with your teacher: copper sulfate is harmful.", 74, "Hang a clean iron nail")),
+    (9, "7.2", (108.2, 121.5, "Only in the school lab, with your teacher. Wear goggles.", 45, "warm dilute sulfuric acid")),
+    (9, "10.2", (58.7, 65.4, LAMPS, 79, "An LED lamp gives 75 joules"))):
+    for a, b, text, y, old in lines: note(st, sid, a, b, text, y=y, said=old)
+# the last film of a unit in Science 7-9 ends with questions about the whole unit; its picture only says "Your turn to shine"
+for st, u in [(st, u) for st in (7, 8, 9) for u in range(1, 15)]:
+    for s in json.load(open(os.path.join(ROOT, f"web/content/stage{st}-unit{u:02d}.json"), encoding="utf-8"))["sections"]:
+        c = (s.get("lv") or {}).get("captions") or []; i = next((i for i, x in enumerate(c) if x[1] == "Now it is your turn to shine!"), None)
+        if i is not None: note(st, s["id"], c[i][0], next(x[0] for x in c[i:] if x[1].startswith("Question 1")) - .1, f"Unit {u} review: these questions are about the whole unit.")
+# why two decimal places: hundredths to count (the film only counts places)
+def hundred(c, r):   # a big square of 100 small ones: c columns are blue, r rows are yellow, green where they cross
+    x, y, k = 118, 40, 26; return scene(312, boxes=[[x, y, 10 * k, 10 * k, "#FFFFFF"], [x, y, c * k, 10 * k, "#9EC1F2"], [x, y, 10 * k, r * k, "#FFE08A"], [x, y, c * k, r * k, "#7FC58B"]],
+        lines=[[x + i * k, y, x + i * k, y + 10 * k, INK, 1.2] for i in range(11)] + [[x, y + i * k, x + 10 * k, y + i * k, INK, 1.2] for i in range(11)], text=[[f"0.{c}", x + c * k / 2, 22, 20], [f"0.{r}", 92, y + r * k / 2, 20]])
+card(17, "4.3", 105.3, ask("Why are there 2 decimal places? The big square is 1. It has 100 small squares, so each one is a hundredth. 0.3 is blue and 0.2 is yellow. In how many small squares do they cross?", "6", ("5", "That is 3 + 2. Count the green squares."), ("50", "That is 30 blue and 20 yellow squares. Count only the green ones, where they cross."),
+     why="6 small squares are 6 hundredths: 0.3 × 0.2 = 6/100 = 0.06. Tenths × tenths make hundredths, so there are 2 decimal places.", fig=hundred(3, 2)),
+     ask("Now 0.4 is blue and 0.3 is yellow. What is 0.4 × 0.3?", "0.12", ("1.2", "The 12 green squares are hundredths, not tenths."), ("0.7", "That is 0.4 + 0.3. Count the green squares: 3 rows of 4."), why="3 rows of 4 make 12 green squares: 12 hundredths. 0.4 × 0.3 = 0.12.", fig=hundred(4, 3)))
+
 
 def main():
     files, was = {}, {}
@@ -260,8 +323,8 @@ def main():
         s.setdefault("cards", []).append(c)
     tidy = lambda x: re.sub(r"(?<=\de-)0(?=\d[,}\]])", "", x)   # 1e-05 and 1e-5 are the same number
     for p, (raw, d) in files.items():
-        sep = next(x for x in ((",", ":"), (", ", ": ")) if tidy(raw.rstrip("\n")) == tidy(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written
-        out = tidy(json.dumps(d, ensure_ascii=False, separators=sep)) + ("\n" if raw.endswith("\n") else "")
+        sep, how = next((x, h) for h in (str, tidy) for x in ((",", ":"), (", ", ": ")) if raw.rstrip("\n") == h(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written, its small numbers too
+        out = how(json.dumps(d, ensure_ascii=False, separators=sep)) + ("\n" if raw.endswith("\n") else "")
         if out != raw: open(p, "w", encoding="utf-8").write(out)
     print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", sum(len(x.get("fnotes", [])) for _, d in files.values() for x in d["sections"]), "lines on a picture,", len(files), "unit files")
 

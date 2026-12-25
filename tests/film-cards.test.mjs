@@ -7,7 +7,7 @@ w.document = { createElement: () => ({ style: {}, setAttribute() { }, append() {
 for (const f of ['../shared/grade-core.js', 'figures.js', 'figures2.js', 'figures3.js', 'figures4.js', 'figures5.js', 'figures6.js']) vm.runInContext(fs.readFileSync(R + f, 'utf8'), w);
 const ART = new Set(JSON.parse(fs.readFileSync(R + 'library/catalog.json', 'utf8')).assets.map(a => a.id));
 const S = []; for (const f of fs.readdirSync(R + 'content')) { const m = /^stage(\d+)-unit\d+\.json$/.exec(f); if (m) for (const s of JSON.parse(fs.readFileSync(R + 'content/' + f, 'utf8')).sections) S.push({ st: +m[1], s }); }
-const NEED = { 11: '8.1 9.2 12.1 13.1 13.2 14.1', 12: '1.3 2.1 2.2 3.1 4.1 5.3 5.4 7.1 8.2 9.2 10.1 10.2 12.1 13.1', 16: '7.2', 17: '1.5', 22: '1.1 1.4 1.6 2.2 3.2 3.4 4.5 5.4 6.2 7.4',
+const NEED = { 11: '8.1 9.2 12.1 13.1 13.2 14.1', 12: '1.3 2.1 2.2 3.1 4.1 5.3 5.4 7.1 8.2 9.2 10.1 10.2 12.1 13.1', 16: '7.2', 17: '1.5 4.3', 22: '1.1 1.4 1.6 2.2 3.2 3.4 4.5 5.4 6.2 7.4',
   24: '2.2 4.3 4.4 4.5 5.4 6.4 6.5 8.4 8.5 9.2', 25: '1.4 1.5 2.4 3.2 4.2 4.4 6.1 6.5 7.1 7.5 8.2 8.5' };
 const with_ = S.filter(x => x.s.cards);
 test('the lessons that need a card have one', () => { for (const [st, l] of Object.entries(NEED)) for (const id of l.split(' ')) assert.ok(with_.some(x => x.st === +st && x.s.id === id), `course ${st} lesson ${id} has no card`); });
@@ -75,3 +75,15 @@ test('Science 7 9.4: where the film says "Now mix ...", "Hold a lighted splint .
     const n = (s.fnotes || []).find(x => x.from <= at + .1 && x.to > at + 3); assert.ok(n && line.test(n.t), String(said)); assert.ok(s.stops.every(x => !(s.lv.times[x.id] > n.from && s.lv.times[x.id] < n.to)), 'gone before a question'); } });
 test("Lan's home is on the picture before the question about it, and not during it (E103)", () => {
   const s = L(28, '6.7'), n = s.fnotes[0]; assert.ok(n.t.includes(s.rd.paras[0].split('.')[0])); assert.ok(n.from > 20 && n.to - n.from > 20 && n.to < s.lv.times[s.stops[0].id]); });
+// outside check, 25 Dec 2026 (M60-M86, S36): the voice stays until it is recorded again, so the picture completes it
+test('a Maths rule has its condition: on the picture while the voice leaves it out, and in our own explanation (RULE-LIMIT-01)', () => {
+  const RULES = [[/\b(?:multiplying|dividing|times|divide)(?! \d).*\b(?:(?:(?:less|smaller) than 1|between 0 and 1|proper fraction)\b.*\b|makes (?:a number |the number |it )?)(?:bigger|smaller)\b/i, /positive/i], [/divided by itself is 1\b/i, /except 0|non-zero/i], [/do the same to the top/i, /same number/i], [/less than 1\b.*negative power/i, /positive/i]];
+  let n = 0; for (const { st, s } of S) if (st > 10 && st < 20) for (const [rule, limit] of RULES) {
+    ((s.lv || {}).captions || []).forEach(([t, x], i, C) => { if (!rule.test(x) || limit.test((C[i - 1] || [0, ''])[1] + x)) return; n++; assert.ok((s.fnotes || []).some(l => l.from <= t + .2 && l.to >= t + 2 && limit.test(l.t)), `${st} ${s.id} at ${t} s: ${x}`); });
+    for (const b of s.lesson || []) for (const x of [...(b.p || []), ...(b.p2 || [])]) if (rule.test(x)) assert.match(x, new RegExp(limit.source + '|proper fraction by a whole number', 'i'), `${st} ${s.id}, explanation`); }
+  assert.ok(n > 15, `${n} spoken rules`); });
+test('the question after "The duck goes in the middle" has a picture without the duck, and says so (M60)', () => { const s = L(11, '7.2'), q = s.stops[1].q; assert.ok(!q.fig.ab.length && /^The duck goes away\./.test(q.prompt) && q.tap.show === q.prompt && s.fnotes[0].t === 'The duck goes away.' && s.fnotes[0].to < s.lv.times['7.2-k2']); });
+test('the questions that close a unit are called a review of the unit (S36)', () => {
+  let n = 0; for (const { st, s } of S) if (st > 6 && st < 10) { const C = (s.lv || {}).captions || [], i = C.findIndex(c => /your turn to shine/i.test(c[1])); if (i < 0) continue; n++;
+    const q = C.slice(i).find(c => /^Question 1/.test(c[1]))[0], l = (s.fnotes || []).find(x => x.t.startsWith(`Unit ${parseInt(s.id)} review`)); assert.ok(l && l.from <= C[i][0] + .1 && l.to < q, `${st} ${s.id}`); }
+  assert.ok(n > 35, `${n} films`); });
