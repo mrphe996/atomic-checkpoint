@@ -43,12 +43,20 @@ def unread(x):   # a pause question without its paragraph: written again below; 
 
 FRESH = []
 def renew(stage, which): FRESH.extend((stage, *w.split("-k")) for w in which.split())
-AROUND = r"(?:(?:(?:it|they)(?:.s|.re| is| are)|about|around|roughly|approximately|still|now)\s+)*"; NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
-DENY = r"\b(?:not|never|without|cannot)\b|n.t\b"
+NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+DENY = r"\b(?:not|never|without|cannot|(?:is|are|was|were|do|does|did|wo|ca|has|have|could|would|should)n['’]?t)\b"
+SAID = rf"(?:(?:(?!{DENY})[a-z'’]+\s+){{0,4}}(?:is|are|was|were|(?:it|that|they).(?:s|re))\s+(?:called\s+)?)?"   # "it is", "they're", "the answer is", "London time is", but not "I don't think it is"
+AROUND = SAID + r"(?:(?:about|around|roughly|approximately|still|now)\s+)*"
 def sure(a):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right
-    k = a.rfind("/"); return a if a[0] != "/" or a[1] == "^" else rf"/^(?:(?=(\bno\b(?:\s+[\w'’-]+)?|(?:{DENY})(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{a[1:k]}){a[k:]}"
-def freer(q):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
-    A = [sure(a) for a in q["accept"] if AROUND not in a]; num = [m for a in A if (m := re.fullmatch(r"/\^\\s\*([\d\\.]+)(?:\\s\*(\(.*\))\?)?\\s\*\\\.\?\\s\*\$/i?", a))]   # the numbers with a unit that value() in maths_video/sci.py writes
+    k = a.rfind("/"); return a if a[0] != "/" or a[1] == "^" else rf"/^(?:(?=(\bno\b(?:\s+[\w'’-]+)?|{DENY}(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{a[1:k]}){a[k:]}"
+SIGNS = {"-": "[-−]", "−": "[-−]", "(": r"\(?", ")": r"\)?", ",": "[,;]", ".": "[.,]", ":": "(?::|to)", "×": "[×x*·]", "°": "(?:°|degrees?)"}
+def body(a): return a[5:a.rindex(r"\s*$")].replace("[,; ]", r"(?:[,; ]|,?\s*and\b)") if a[0] == "/" else r"\s*".join(SIGNS.get(s, re.escape(s)) for s in re.findall(r"\d+|[a-z]+|\S", a, re.I))
+def freer(q, exact=False):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
+    A = [sure(a) for a in q["accept"] if SAID not in a]
+    if exact:   # Mathematics, one exact value: "It is 9:25", "B(4, 4)", "3 to 2", "270 degrees", "21 and 28", but never "about"
+        rx = [re.compile(a[1:a.rindex("/")], re.I) for a in A if a[0] == "/"]; own = dict.fromkeys(body(a) for a in A if a[0] == "/" or not any(x.match(a) for x in rx))
+        q["accept"] = A + [rf"/^\s*{SAID}(?:(?:now|at)\s+)?(?:an?\s+|[a-z]['’]?\s*(?=\())?(?:" + "|".join(own) + ")" + (r"\s*(?:\$|dollars?)?" if A[0][0] == "$" else "") + r"\s*$/i"]; return
+    num = [m for a in A if (m := re.fullmatch(r"/\^\\s\*([\d\\.]+)(?:\\s\*(\(.*\))\?)?\\s\*\\\.\?\\s\*\$/i?", a))]   # the numbers with a unit that value() in maths_video/sci.py writes
     for m in num:
         n = m[1].replace("\\.", "[.,]"); unit = re.sub("(met|lit)re(s?)", lambda w: w[1] + "(?:re|er)" + w[2] + "?" * len(w[2]), m[2] or ""); before, after = (rf"(?:{unit}\s+)?", rf"\s*{unit}?") if unit else ("", "")
         n = re.sub("^0(?=.)", "0?", n) + "0*" if "," in n else (n[:-3] + "[ ,]?" + n[-3:] if len(n) > 3 else f"(?:{n}|{NUMBERS[int(n)]})" if int(n) < 13 else n) + r"(?:[.,]0+)?"
@@ -525,8 +533,9 @@ def main():
         n = sum(len(x["qs"]) for x in s.get("cards", []) if "was" not in x)
         c["qs"] = [{"id": f"{code(st, sid)}c{n + k + 1:02d}", **q} for k, q in enumerate(qs)]
         s.setdefault("cards", []).append(c)
-    for (_, d) in [v for p, v in files.items() if re.search(r"stage[789]-", p)]:
-        for x in [x for s in d["sections"] for x in s["stops"] if x["q"]["type"] == "short" and not x["q"].get("says")]: freer(x["q"])
+    for st, u in [(int(m[1]), int(m[2])) for f in sorted(os.listdir(os.path.join(ROOT, "web/content"))) if (m := re.fullmatch(r"stage([789]|1[3-9])-unit(\d+)\.json", f))]:   # Science 7-9, Mathematics 3-9
+        load(st, f"{u}.1")
+        for x in [x for s in files[os.path.join(ROOT, f"web/content/stage{st}-unit{u:02d}.json")][1]["sections"] for x in s["stops"] if x["q"]["type"] == "short" and not x["q"].get("says")]: freer(x["q"], st > 9)
     tidy = lambda x: re.sub(r"(?<=\de-)0(?=\d[,}\]])", "", x)   # 1e-05 and 1e-5 are the same number
     for p, (raw, d) in files.items():
         sep, how = next((x, h) for h in (str, tidy) for x in ((",", ":"), (", ", ": ")) if raw.rstrip("\n") == h(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written, its small numbers too

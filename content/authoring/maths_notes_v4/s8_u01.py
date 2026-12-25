@@ -68,8 +68,8 @@ NOTES[(1, "1.1")] = L(
       "HCF: shared primes, lowest powers. LCM: all primes, highest powers.",
       "HCF × LCM = product of the two numbers."),
     stops=[
-        (0, short("m8u01s1k01", "Before you read on: which two primes multiply to make 91? (e.g. 3 × 31)", ["7×13", "7 × 13", "13×7", "13 × 7", "7x13", "13x7"], "Try 7.", "7 × 13.")),
-        (4, short("m8u01s1k02", "Write 100 as a product of primes in index form.", ["2^2×5^2", "2^2 × 5^2", "2²×5²", "2² × 5²"], "", "2² × 5².")),
+        (0, short("m8u01s1k01", "Before you read on: which two primes multiply to make 91? (e.g. 3 × 31)", ["7×13", "7 × 13", "13×7", "13 × 7", "7x13", "13x7", "7 and 13", "13 and 7", "7×13=91", "13×7=91"], "Try 7.", "7 × 13.")),
+        (4, short("m8u01s1k02", "Write 100 as a product of primes in index form.", ["2^2×5^2", "2^2 × 5^2", r"/^\s*(?:2\s*(?:\^\s*2|²)\s*[×xX*·]\s*5\s*(?:\^\s*2|²)|5\s*(?:\^\s*2|²)\s*[×xX*·]\s*2\s*(?:\^\s*2|²))\s*$/"], "", "2² × 5².")),
         (9, num("m8u01s1k03", "HCF of 2² × 3 × 7 and 2 × 3² × 7?", 42, "", "2 × 3 × 7 = 42.")),
         (14, num("m8u01s1k04", "Quick check: HCF × LCM of 12 and 18 = ?", 216, "Same as 12 × 18.", "216.")),
     ],
@@ -274,7 +274,7 @@ NOTES[(1, "1.3")] = L(
       "Natural numbers ⊂ integers ⊂ rational numbers."),
     stops=[
         (0, mcq("m8u01s3k01", "Before you read on: the side of a 50 m² square is …", [("between 7 m and 8 m", True, "49 < 50 < 64."), ("exactly 25 m", False, "That is half, not the square root.")], "", "")),
-        (4, short("m8u01s3k02", "Write the square roots of 144.", ["±12", "12 and -12", "12, -12", "12 and −12", "12, −12", "-12 and 12", "−12 and 12"], "", "±12.")),
+        (4, short("m8u01s3k02", "Write the square roots of 144.", ["±12", "12 and -12", r"/^\s*(?:\+\s*\/?\s*[-−]\s*12|\+?\s*12\s*(?:,|;|and|or)\s*[-−]\s*12|[-−]\s*12\s*(?:,|;|and|or)\s*\+?\s*12)\s*$/i"], "", "±12.")),
         (9, num("m8u01s3k03", "∛(−8) = ?", -2, "", "−2.")),
         (14, mcq("m8u01s3k04", "Quick check: √70 is closest to …", [("8.4", True, "8.4² = 70.56."), ("8.9", False, ""), ("35", False, "")], "", "")),
     ],

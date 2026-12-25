@@ -41,4 +41,5 @@ def seq(id, prompt, terms, hint, reason, **kw):
     """a list of numbers typed with commas, e.g. 4, 7, 12"""
     s = ", ".join(str(t) for t in terms)
     rx = r"/^\s*" + r"\s*[,; ]\s*".join(str(t).replace("-", "[-−]").replace(".", r"\.") for t in terms) + r"\s*$/"
+    if prompt.startswith("Factors of"): rx = r"/^\s*" + "".join(rf"(?=(?:.*\D)?{t}(?!\d))" for t in terms) + rf"\d+(?:[,;\s]+(?:and\s+)?\d+){{{len(terms) - 1}}}\s*$/i"   # in any order: they are found in pairs, 1 and 18, 2 and 9, 3 and 6
     return short(id, prompt + " Separate them with commas.", [s, rx], hint, reason, skill="Application", **kw)
