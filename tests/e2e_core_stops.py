@@ -2,6 +2,7 @@
   - a new learner: the film waits at the new questions and cannot be moved past them; the older film's question opens at its own second, "Keep watching" goes on without an answer; the lesson finishes without it
   - a learner who finished with the older questions stays finished with the same points, and an old question already answered does not come back; one who was half-way answers only what is new
   - ESL 8 6.7: Lan's home stands on the picture before the question about it, without opening the reading; ESL 2 4.5: the last sentence of the film says 5.1, the picture says 4.5
+  - a line on the picture stands at its height of the film, also in full screen (Maths 7 4.3)
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_core_stops.py   (PHONE=1 for a phone; SHOTS=folder keeps pictures)"""
 import os, sys, json, re
 from playwright.sync_api import sync_playwright
@@ -65,5 +66,14 @@ with sync_playwright() as p:
     s = sec(22, '4.5'); opened(22, '4.5', {'completed': True, 'stops': {}}); play(s['lv']['captions'][-1][0] - 2); pg.wait_for_timeout(500); a = note.inner_text() if note.is_visible() else ''; play(s['lv']['captions'][-1][0] + .5); pg.wait_for_timeout(500); t = note.inner_text() if note.is_visible() else ''
     if SHOTS: pg.locator('.pwrap').screenshot(path=f"{SHOTS}/end{'-phone' if phone else ''}.png")
     ok(a == s['fnotes'][-1]['t'] and t == 'This is lesson 4.5. Next: Practice 4.5.', f'the key point of the lesson at the end ({a!r}); then the film says "{s["lv"]["captions"][-1][1]}", the picture says {t!r}')
+    # every line stands at its own height of the film, also when the same words come a second time and in full screen, where the film is smaller than its box (LINE-PLACE-01)
+    s = sec(17, '4.3'); opened(17, '4.3', {'completed': True, 'stops': {}}); bad = []
+    for full in (False, True):
+        if full: pg.evaluate("document.querySelector('.pwrap').classList.add('fakefs')"); pg.wait_for_timeout(300)
+        for n in s['fnotes']:
+            play(n['from'] + .5); pg.wait_for_timeout(500)
+            g = pg.evaluate("() => { const v = document.querySelector('.player video').getBoundingClientRect(), n = document.querySelector('.player .fnote'), r = n.getBoundingClientRect(), h = Math.min(v.height, v.width * 9 / 16); return n.hidden ? [0, 0, ''] : [(r.top + r.height / 2 - v.top - (v.height - h) / 2) / h * 100, r.height / h * 100, n.textContent]; }")
+            if g[2] != n['t'] or abs(g[0] - n.get('y', 65)) > 1 or g[1] > 18: bad.append((full, n['from'], n.get('y'), [round(z, 1) for z in g[:2]]))
+    ok(not bad and len({n['t'] for n in s['fnotes']}) < len(s['fnotes']), f"Maths 7 4.3: {len(s['fnotes'])} lines at their height, in the page and in full screen {bad or ''}")
     ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'nothing is wider than the screen'); ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

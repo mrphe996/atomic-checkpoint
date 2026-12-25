@@ -1143,12 +1143,15 @@
     };
     const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } else seekTo(x.t); } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
+    const placeNote = n => { const r = v.getBoundingClientRect(), h = Math.min(r.height, r.width * 9 / 16);   // height and size go with the film, which may be smaller than its box (full screen) or small itself (phone)
+      if (fnote.textContent !== n.t) fnote.textContent = n.t; fnote.style.fontSize = Math.max(11, Math.min(32, h / 24.6)) + 'px'; fnote.style.top = r.top - player.getBoundingClientRect().top + (r.height - h) / 2 + h * (n.y || 65) / 100 + 'px'; };
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
       const wait = !v.paused && !live && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
       drawNote(wait); track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
       big.hidden = playing || wait || slow || !!lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
-      const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n && fnote.textContent !== n.t) { fnote.textContent = n.t; fnote.style.top = (n.y || 65) + '%'; }
+      const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n) placeNote(n);
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
+    if (window.ResizeObserver) new ResizeObserver(() => syncUi()).observe(v);   // full screen, a phone that is turned: the line on the picture goes with the film
     const watchFrom = (t, part) => { closeQ(); openStop = null; seg = part; v.currentTime = t; v.play().catch(() => { }); }, redo = {};   // redo: what is typed in a finished question that is tried again, for this visit
     function showStop(x, again) {
       openStop = again ? null : x; seg = null; panel.innerHTML = ''; const i = s.stops.indexOf(x);
