@@ -1250,7 +1250,7 @@
       if (review()) return; const nx = next();
       if (nx && v.currentTime > nx.t + 0.05) { v.currentTime = nx.t; if (openStop !== nx) showStop(nx); }
     });
-    v.addEventListener('play', () => { on = true; live = false; mind(); if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden) closeQ(); syncUi(); });
+    v.addEventListener('play', () => { on = true; live = false; mind(); if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden && !v.paused) closeQ(); syncUi(); });   // the word that it plays can come after it was stopped again and a finished question was opened: that question stays (LATE-PLAY-01)
     v.addEventListener('pause', () => { on = false; live = false; mind(); if (has()) { vs.pos = v.currentTime; Core.persist(); } syncUi(); });   // a film that never came must not set the place back to 0
     v.addEventListener('ended', () => complete());
     v.addEventListener('click', togglePlay);
