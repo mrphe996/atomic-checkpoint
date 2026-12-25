@@ -133,7 +133,7 @@ S3_PRAC = [
     mc("u8s3p13", "H", "O3", "Universal Indicator is used by…", "comparing its colour with a chart", [("smelling it", "No."), ("tasting it", "Never."), ("weighing it", "No.")]),
     nm("u8s3p14", "H", "O3", "A solution changes from pH 3 to pH 7. By how many pH units did it rise?", 4, ""),
     mc("u8s3p15", "H", "O3", "Hydrangeas with pink flowers grow in soil that is…", "neutral to alkaline", [("strongly acidic", "Blue."), ("frozen", "No."), ("pure water", "No.")]),
-    mc("u8s3p16", "M", "O3", "In 2013, Dr Franz Schilling's team found an acid detectable by MRI called…", "zymonic acid", [("citric acid", "No."), ("lactic acid", "No."), ("nitric acid", "No.")]),
+    mc("u8s3p16", "M", "O3", "Dr Franz Schilling's team found an acid that MRI scans can detect. It is called…", "zymonic acid", [("citric acid", "No."), ("lactic acid", "No."), ("nitric acid", "No.")]),
     mc("u8s3p17", "H", "O3", "Above pH 7, the higher the number…", "the more alkaline", [("the more acidic", "No."), ("the more neutral", "No."), ("the colder", "No.")]),
     od("u8s3p18", "M", "O3", "Order by pH, lowest first.", ["Battery acid (0)", "Vinegar (3)", "Milk (6)", "Soap (10)", "Drain cleaner (14)"], skill="Data"),
 ]

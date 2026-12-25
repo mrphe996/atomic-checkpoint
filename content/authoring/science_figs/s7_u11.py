@@ -46,7 +46,7 @@ for ids, f in [
     ("u11s3p02", CARD("bulb", "A hand held near a glowing lamp")), ("u11s3p05", SK("motor", ("400 J in", 400), ("300 J kinetic", 300), ("wasted ?", 100))),
     ("v2_s7u11_11_3_03", SK("lamp", ("100 J in", 100), ("20 J light", 20), ("80 J heat", 80))), ("u11s3p06", SK("motor", ("400 J in", 400), ("300 J useful", 300), ("100 J wasted", 100))),
     ("u11s3p07", CARD("bike", "A squeaky bicycle chain")), ("u11s3p11", CARD("car", "A car engine")),
-    ("u11s3p12", SK("fluorescent lamp", ("50 J in", 50), ("light ?", 40), ("heat", 10))), ("u11s3p13 u11s3p23", CARD("pan", "A kettle")),
+    ("u11s3p12", SK("example lamp", ("50 J in", 50), ("light ?", 40), ("heat", 10))), ("u11s3p13 u11s3p23", CARD("pan", "A kettle")),
     ("u11s3p15", CARD("", "A TV")), ("u11s3p17", CARD("bulb", "A tungsten bulb")),
     ("u11s3a2", SK("tungsten bulb", ("energy in ?", 100), ("light 1000 J", 15), ("heat", 85))), ("u11s3a3", SK("machine", ("input ?", 100), ("useful", 60), ("240 J wasted", 40))),
     ("s7u11s3h01", SK("motor", ("800 J in", 800), ("useful ?", 520), ("280 J wasted", 280))), ("u11s3a5", CARDS(("bulb", "60 W traditional bulb"), ("bulb", "LED bulb"))),

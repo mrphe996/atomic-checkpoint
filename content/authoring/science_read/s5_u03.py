@@ -25,7 +25,7 @@ SPEC = {
              [("Dissolving", "The sugar **dissolved**: it broke into tiny particles that spread out between the water particles. A liquid with something dissolved in it is a **solution**."),
               ("Soluble and insoluble", "Salt and sugar are **soluble**. Sand sinks and oil floats on top: they are **insoluble**."),
               ("Faster dissolving and getting it back", "Hot water, stirring and small pieces dissolve faster. To get salt back, leave salty water somewhere warm so the water **evaporates**.")],
-             ("Dissolved sugar is gone forever", "When sugar dissolves, it is gone forever.", "It is still there: you can taste it, and get it back by **evaporating** the water."),
+             ("Dissolved sugar is gone forever", "When sugar dissolves, it is gone forever.", "It is still there: the tea is sweet, and you can get the sugar back by **evaporating** the water."),
              ["A solution is a liquid with something dissolved in it.", "Heat, stirring and small pieces make things dissolve faster.", "Evaporating the water gets a solid back."]),
 }
 READ = make(5, 3, SPEC)

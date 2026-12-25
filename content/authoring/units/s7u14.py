@@ -157,7 +157,7 @@ S4_REQ = [
     mc("u14s4r8", "VH", "O4", "Neptune was predicted with Newton's laws before it was seen. Why is this strong evidence for the laws?", ("A correct prediction of something new tests the theory.", "Correct."), [("It was a lucky guess", "No."), ("Newton saw it", "No."), ("It proves Ptolemy right", "No.")], skill="Reasoning"),
 ]
 S4_PRAC = [
-    mc("u14s4p01", "M", "O4", "Ptolemy built his model around…", "100 CE", [("1543", "No."), ("2300 BCE", "No."), ("1846", "No.")]),
+    mc("u14s4p01", "M", "O4", "Which of these dates is closest to when Ptolemy built his model?", ("100 CE", "Correct. He wrote his great book in about 150 CE."), [("1543", "That is when Copernicus published his Sun-centred model."), ("2300 BCE", "That is over 2000 years too early."), ("1846", "That is when Neptune was discovered.")]),
     mc("u14s4p02", "M", "O4", "Ptolemy also gave us…", "longitude and latitude", [("the telescope", "No."), ("gravity laws", "No."), ("pulsars", "No.")]),
     mc("u14s4p03", "H", "O4", "In the 10th century, Al-Sijzi suggested…", "the Earth rotates", [("the Earth is flat", "No."), ("Neptune exists", "No."), ("the Universe expands", "No.")]),
     mc("u14s4p04", "H", "O4", "In 1261, al-Tusi…", "listed 16 problems with Ptolemy's model", [("discovered Uranus", "No."), ("built a telescope", "No."), ("found pulsars", "No.")]),

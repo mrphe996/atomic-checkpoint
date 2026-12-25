@@ -334,7 +334,7 @@ NOTES[(1, "1.4")] = L(
       then=["Bacteria: 2¹⁰ = 1024 cells after 10 hours; after 15 hours 2¹⁰ × 2⁵ = **2¹⁵** = 32 768."]),
     I("The zero index",
       "Look at the pattern: 5³ = 125, 5² = 25, 5¹ = 5, 5⁰ = ? – each step divides by 5, so 5⁰ = 5 ÷ 5 = **1**.",
-      "Also 5³ ÷ 5³ = 5⁰, and any number divided by itself is 1. So **a⁰ = 1** for any non-zero a.",
+      "Also 5³ ÷ 5³ = 5⁰, and any number except 0, divided by itself, is 1. So **a⁰ = 1** for any non-zero a.",
       "The rules only work when the **bases are the same**: 2³ × 3² can't be simplified to one power."),
     Y("Simplify",
       short("m8u01s4t02", "Write 4⁷ × 4³ as a single power of 4.", ["4^10", "4¹⁰"], "Add the indices.", "4¹⁰.")),

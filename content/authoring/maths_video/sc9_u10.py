@@ -54,7 +54,7 @@ QS["10.2"] = {
                     hint="Compare the heat for every 100 J supplied.", reason="Incandescent: 90 J heat; LED: 25 J heat.", skill="Data"),
     "s9u10v2k6": mt("s9u10v2k6q", "M", O, "For every 100 J supplied, match each lamp to its energy output.",
                     [("incandescent lamp", "10 J of light and 90 J of heat"), ("LED lamp", "75 J of light and 25 J of heat")],
-                    hint="Which is more efficient?", reason="Light + heat = 100 J in both: energy is conserved.", skill="Data"),
+                    hint="Which is more efficient?", reason="Light + heat = 100 J in both: energy is conserved. These are the example figures of the video; real lamps turn less into light, but the order is the same.", skill="Data"),
     "s9u10v2k7": ex("s9u10v2k7q", "H", O, "The 'lost' energy from a lamp has not vanished. Where has it gone, and why do efficient devices help the environment?",
                     [("it has gone to stores that are not useful, mostly heat", ["heat|thermal|surroundings|not useful|wasted"]), ("efficient devices waste less, so less energy/fuel is needed", ["waste less|less energy|less fuel|less electricity|environment"])],
                     "The energy has gone to stores that are not useful, mostly heat in the surroundings. Efficient devices waste less, so less energy has to be generated, which helps protect the environment.",

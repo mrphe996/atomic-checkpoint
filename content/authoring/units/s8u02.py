@@ -104,7 +104,7 @@ u.stop("turns limewater milky", "Aerobic respiration produces…", "carbon dioxi
 u.sec("2.3", "O4")
 u.gd("r", "Which part of the blood does each job?", "Part", [("Carries oxygen", "Red blood cells"), ("Fights pathogens", "White blood cells"), ("Helps blood clot", "Platelets"), ("Carries dissolved glucose", "Plasma")])
 u.mc("r", "Arteries carry blood…", "away from the heart", [("towards the heart", "That is veins."), ("only to the lungs", "No."), ("only to the brain", "No.")])
-u.tb("r", "Blood separated in a centrifuge. Complete the table.", ["Layer", "Percentage"], [["Plasma", "55"], ["Red blood cells", B(41)], ["White cells and platelets", "4"]])
+u.tb("r", "One adult's blood is separated in a centrifuge. Complete the table.", ["Layer", "Percentage"], [["Plasma", "58"], ["Red blood cells", B(41)], ["White cells and platelets", "1"]])
 u.ex("r", "Explain how the shape and structure of a red blood cell help it carry oxygen.", [("no nucleus – more room for haemoglobin", ["no nucleus|haemoglobin"]), ("biconcave disc – large surface area", ["biconcave|surface area|disc"]), ("take in / release oxygen quickly", ["quick|fast|oxygen"])],
      "It has no nucleus, so there is more room for haemoglobin, and its biconcave disc shape gives a large surface area, so it takes in and releases oxygen quickly.")
 u.mc("r", "Why is the heart called a double pump?", "One side pumps blood to the lungs and the other pumps blood to the rest of the body.", [("It beats twice as fast as other muscles.", "No."), ("It has two hearts inside.", "No."), ("It pumps air and blood.", "No.")], d="H")

@@ -109,7 +109,7 @@ QS["10.4"] = {
     "s7u10v4k5": fill("s7u10v4k5q", O, "What do we call a space with no matter in it, not even air?", ["vacuum", "a vacuum"],
                       "Outer space is almost one.", "In a vacuum there is no air resistance, so a feather and a ball fall at the same rate."),
     "s7u10v4k6": mt("s7u10v4k6q", "M", O, "Match each scientist to their idea about gravity.",
-                    [("Brahmagupta", "first described objects falling because of Earth's attraction"), ("Galileo Galilei", "objects of the same shape and size fall at the same rate"),
+                    [("Brahmagupta", "first described objects falling because of Earth's attraction"), ("Galileo Galilei", "without air resistance, all objects fall at the same rate"),
                      ("Isaac Newton", "published the Law of Universal Gravitation in 1687")],
                     hint="From the oldest to the newest.", reason="Newton 'stood on the shoulders of giants': he built on earlier work."),
     "s7u10v4k7": fill("s7u10v4k7q", O, "An astronaut has a mass of 70 kg on Earth. What is her mass on the Moon, in kg?", [value(70, "kg", "kilograms")],

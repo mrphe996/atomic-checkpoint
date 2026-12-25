@@ -108,3 +108,8 @@ test('a question about a lab\'s results shows the results table', () => {
   for (const {s} of lessons) for (const q of questions(s))
     if (q.type === 'mcq' && /^In the (lab )?“/.test(q.prompt)) assert.ok(q.data && q.data.rows.length, q.id);
 });
+test('a tally has as many marks as the number beside it (TALLY-COUNT-01, Maths 4 4.2: nine marks for 8)', () => {
+  let n = 0;
+  for (const stage of [11, 12, 13, 14, 15, 16, 17, 18, 19]) for (const u of json('stage' + stage).units) for (const [, tally, total] of JSON.stringify(json(u.id)).matchAll(/"([𝍸| ]*[𝍸|])","(\d+)"/gu)) {
+    n++; assert.equal(5 * tally.split('𝍸').length - 5 + tally.split('|').length - 1, +total, `${u.id}: ${tally}`); }
+  assert.ok(n > 60, `${n} tallies`); });

@@ -56,7 +56,7 @@ NOTES[(7, "7.1")] = L(
        [("2/6", "")],
        "Find the first wrong line.", id="m5u07s1t04"),
     X("Changing only one part",
-      "Do the same to the numerator and denominator."),
+      "Multiply or divide the numerator and the denominator by the same number."),
     T("Real life",
       "Pizzas, chocolate and measuring cups show that 2/8 and 1/4 are the same amount."),
     K("What to remember",
