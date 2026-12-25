@@ -43,3 +43,6 @@ test('a thing that is held keeps its place, and what can be clicked also works w
   for (const f of ['styles.css', 'styles-oak.css']) { const [, rule] = fs.readFileSync(new URL(f, WEB), 'utf8').match(/\.xp-hold\{([^}]*)\}/); assert.doesNotMatch(rule, /transform/, f + ': CSS transform replaces the place of the drawing'); }
   for (const [k, s] of Object.entries(SRC)) { if (/addEventListener\('(?:click|pointerdown)'/.test(s)) assert.match(s, /\bpress\(|'keydown'/, k); assert.equal(s.split('K.target(').length, s.split(/K\.target\((?:[^{]|\{(?! label: ))*\{ label: /).length, k + ': every place has a name'); }
 });
+test('a hidden part of a bench is known by its style: Safari gives it its full size (XP-SAFARI-01)', () => {
+  for (const [k, s] of Object.entries({ ...SRC, kit: fs.readFileSync(new URL('exp.js', WEB), 'utf8') })) assert.doesNotMatch(s, /getClientRects|getBBox|offsetParent/, k);
+});

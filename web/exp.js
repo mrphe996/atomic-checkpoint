@@ -12,6 +12,7 @@
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  const away = e => { for (; e && e.style; e = e.parentNode) if (e.style.display === 'none') return true; return false; };   // on a panel that is put away; Safari still gives such a part its full size (XP-SAFARI-01)
   const REG = {};
   const EXP_SRC = (document.currentScript && document.currentScript.src) || '', EXP_BASE = /exp\.js/.test(EXP_SRC) ? EXP_SRC.replace(/exp\.js.*$/, '') : '';   // site root, also when the scripts are bundled
 
@@ -127,7 +128,7 @@
     let by = null; const PART = '.xp-tap,.xp-spot';
     const beside = e => {
       if (api.demoing || e.target.closest(PART + ',.xp-target,.xp-cheer')) return null;
-      const far = g => { const r = g.getBoundingClientRect(); return r.width ? Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)) : 99; };
+      const far = g => { const r = g.getBoundingClientRect(); return r.width && !away(g) ? Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)) : 99; };
       return [...bench.querySelectorAll(PART)].filter(g => far(g) <= (e.pointerType === 'mouse' ? 0 : 12)).sort((a, b) => far(a) - far(b))[0];
     };
     const pass = (e, Kind) => by.dispatchEvent(new Kind(e.type, { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId, detail: 1, cancelable: true }));
@@ -149,7 +150,7 @@
     const targets = []; let held = null, spots = [];
     const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
     const near = (u, px = 5) => Math.max(u, px / svg.getScreenCTM().a);   // u units, but never less than px of the screen: on a phone no finger is more exact
-    const takes = (t, it) => (!t.accept || t.accept(it)) && (!t.el || t.el.getClientRects().length > 0);   // a place on a panel that is put away takes nothing
+    const takes = (t, it) => (!t.accept || t.accept(it)) && !away(t.el);   // a place on a panel that is put away takes nothing
     const hit = (x, y, it) => targets.find(t => takes(t, it) && x >= t.box[0] && x <= t.box[0] + t.box[2] && y >= t.box[1] && y <= t.box[1] + t.box[3]);
     const lit = t => targets.forEach(x => x.el && x.el.classList.toggle('xp-over', x === t));
     function tween(it, to, ms, r = 0) { const a = [it.x, it.y], r0 = it.r || 0, run = it.run = { to }; const t0 = performance.now(); return new Promise(res => { const f = t => { if (it.run !== run) return res(); const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); it.place(a[0] + (to[0] - a[0]) * e, a[1] + (to[1] - a[1]) * e, r0 + (r - r0) * e); if (k < 1) requestAnimationFrame(f); else { it.run = null; res(); } }; requestAnimationFrame(f); }); }
