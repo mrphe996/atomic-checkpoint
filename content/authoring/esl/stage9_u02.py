@@ -306,7 +306,7 @@ W coin | a small round piece of metal money | 🪙
 W demand | ask for something firmly | ✋
 W fair | treating everyone in the right way | 🤝
 W wisely | in a clever and sensible way | 🦉
-G Adverbs that show feelings | Storytellers use adverbs to show how characters feel and act: angrily, nervously, proudly, calmly, wisely. Most adverbs are adjective + -ly; -y becomes -ily and -le becomes -ly. | The merchant shouted angrily. · The student answered nervously. · The judge smiled calmly. · He spoke gently.
+G Adverbs that show feelings | Storytellers use adverbs to show how characters feel and act: angrily, nervously, proudly, calmly, wisely. Most adverbs are adjective + -ly; -y becomes -ily and -le becomes -ly. An adverb can stand after the verb (He shouted angrily.) or before it (He happily ate his rice.), but not between the verb and its object. | The merchant shouted angrily. · The student answered nervously. · The judge smiled calmly. · He spoke gently.
 g The merchant shouted ___. (angry) | angrily | angry, angryly | -y → -ily
 g The student answered ___. (nervous) | nervously | nervous, nervousely | adjective + -ly
 g The judge smiled ___. (calm) | calmly | calm, calmely | adjective + -ly

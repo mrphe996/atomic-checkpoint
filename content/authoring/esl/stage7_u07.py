@@ -95,7 +95,7 @@ W independent | able to do things without help | 🙋
 W embarrassing | making you feel shy or silly | 😳
 W useful | helpful | 🧰
 W come up with | think of an idea | 💭
-G Adjective + infinitive | Many adjectives, especially for feelings and opinions, are followed by to + infinitive: pleased to, happy to, sorry to, surprised to, ready to. We also use It's + adjective + to: It's hard to …, It's easy to …, It's embarrassing to … | I was pleased to hear about the app. · I'm happy to try something new. · It's hard to read the menu. · It's useful to know where to go.
+G Adjective + infinitive | Many adjectives, especially for feelings and opinions, are followed by to + infinitive: pleased to, happy to, sorry to, surprised to, ready to. We also use It's + adjective + to: It's hard to …, It's easy to …, It's embarrassing to … You may also hear It's hard reading …; in this lesson we practise to + verb. | I was pleased to hear about the app. · I'm happy to try something new. · It's hard to read the menu. · It's useful to know where to go.
 g I was really pleased ___ hear about the app. | to | for, at | adjective + to + infinitive
 g It's hard ___ read small print. | to | for, of | It's hard to …
 g Grandma was happy ___ learn something new. | to | for, with | happy to

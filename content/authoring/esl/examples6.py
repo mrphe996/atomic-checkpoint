@@ -331,7 +331,7 @@ protect | The helmet protects your head. | What protects your eyes from the sun?
 put("6.3", """
 astronaut | The astronaut lived in space for six months. | Would you like to be an astronaut? | 👩‍🚀🚀
 spacewalk | Her first spacewalk lasted seven hours. | What happens on a spacewalk? | 🧑‍🚀🌌
-gravity | There is almost no gravity on the space station. | What would you do without gravity? | 🍎⬇️
+gravity | Astronauts feel no gravity on the space station. | What would you do without gravity? | 🍎⬇️
 float | In space, the astronauts float around. | Can you float in a swimming pool? | 🧑‍🚀🎈
 mission | The mission was to fix a solar panel. | What is the mission of the rescue team? | 🎯🛰️
 patient | You have to be patient when you wait for news. | Are you a patient person? | ⏳🙂

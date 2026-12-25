@@ -24,7 +24,7 @@ STOPS = {
             K("O2", "The boots are suitable ___ wet ground.", "for", "to", "at", "suitable for."),
             K("O2", "Which sentence is correct?", "It is made of waterproof material.", "It is made from of waterproof material.", "It made of waterproof material.", "It is made of …")],
     "6.3": [K("O3", "What did Commander Lee say was the hardest part of her job?", "the training", "the food", "the spacewalks", "the training was the hardest part."),
-            K("O3", "Which word means “the force that pulls things down to the ground”?", "gravity", "mission", "spacewalk", "there is no gravity on the space station."),
+            K("O3", "Which word means “the force that pulls things down to the ground”?", "gravity", "mission", "spacewalk", "Gravity pulls things down: an apple falls to the ground."),
             K("O3", "In reported speech, the verb usually …", "moves one step back in time", "stays the same", "moves to the future", "is → was."),
             K("O3", "In reported speech, can becomes …", "could", "can't", "will", "can → could."),
             K("O3", "'I love my job.' She said that she ___ her job.", "loved", "loves", "will love", "present simple → past simple."),

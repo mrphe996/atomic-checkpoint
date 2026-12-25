@@ -353,7 +353,7 @@ STOPS = {
             K("O6", "Sentence adverbs like 'unfortunately' show …", "what the speaker thinks about the information", "the time", "the place", "good news, bad news, a surprise …"),
             K("O6", "___, the city is sinking. (bad news)", "Unfortunately", "Fortunately", "Luckily", "Bad news → Unfortunately."),
             K("O6", "___, there are plans to save it. (good news)", "Fortunately", "Unfortunately", "Sadly", "Good news → Fortunately."),
-            K("O6", "___, wood gets harder in salt water. (a surprise)", "Surprisingly", "Unfortunately", "Certainly", "A surprise → Surprisingly."),
+            K("O6", "___, the palaces stand on wooden platforms. (a surprise)", "Surprisingly", "Unfortunately", "Certainly", "A surprise → Surprisingly."),
             K("O6", "Which sentence is correct?", "Unfortunately, the city is sinking.", "Unfortunate, the city is sinking.", "Unfortunately the city sinking.", "Unfortunately + comma.")],
     "4.7": [K("O7", "In the opening guide, what was Hoi An once?", "a busy port", "a capital city", "a small farm", "one of the busiest ports in South-East Asia."),
             K("O7", "Which word means “a famous place that visitors want to see”?", "sight", "guide", "local", "sight."),

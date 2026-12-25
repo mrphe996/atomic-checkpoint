@@ -1168,7 +1168,7 @@ W essay | a short piece of writing about one subject | 📝
 W opinion | what you think about something | 💭
 W revolutionary | changing things completely | 🔄
 W communicate | to share information with other people | 💬
-W furthermore | also; and more importantly | ➕
+W furthermore | also; as well as that | ➕
 W conclusion | the end part of an essay | 🏁
 W argument | a reason that supports an opinion | ⚖️
 G Opinions and reasons in a persuasive essay | Start with your opinion (In my opinion, I strongly believe). Give reasons in order (Firstly, Secondly, Furthermore) with examples (For example). End with a conclusion (To conclude, That is why). | In my opinion, the printing press changed the world. / Firstly, it made books cheaper. / To conclude, ...

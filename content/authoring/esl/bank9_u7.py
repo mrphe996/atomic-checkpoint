@@ -341,7 +341,7 @@ STOPS = {
             K("O4", "Her kite had ___ chosen as the best.", "been", "be", "being", "been."),
             K("O4", "It had been ___ from bamboo and silk.", "made", "make", "making", "participle."),
             K("O4", "More than 200 contestants ___ entered.", "had", "has", "was", "had."),
-            K("O4", "Which sentence is correct?", "She said she had been helped by her coach.", "She said she has been helped by her coach.", "She said she had helped by her coach.", "reported passive.")],
+            K("O4", "Which sentence is correct?", "She said she had been helped by her coach.", "She said she had been help by her coach.", "She said she had helped by her coach.", "reported passive.")],
     "7.5": [K("O5", "On the website, what did last year's winner photograph?", "a kingfisher", "a tiger", "a flower", "kingfisher."),
             K("O5", "Which word means “a stand with three legs that holds a camera”?", "tripod", "flash", "lens", "tripod."),
             K("O5", "A dark shape against a bright sky is a …", "silhouette", "background", "subject", "silhouette."),
