@@ -9,7 +9,7 @@ N[(12, "12.1")]["book"] = BK(
     keys=[("frequency", "how many times something happens"), ("key", "shows what one symbol stands for")],
     intro=[], examples=[],
     exercise=[
-        Ex("Key ● = 4 people. How many people?", ("●●●", "12"), ("●●◐", "10"), ("●●●●●◐", "22")),
+        Ex("Key ● = 4 people. How many people?", ("●●●", "12"), ("●● and half a ●", "10"), ("●●●●● and half a ●", "22")),
         Ex("Favourite sports: football 11, swimming 7, tennis 5, cricket 9. Draw a bar chart. Which is the mode?", ans="football"),
         Ex("Collect the shoe sizes of 10 people and draw a dot plot.", ans="Answers vary.", think=True),
     ],
