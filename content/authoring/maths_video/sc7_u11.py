@@ -23,8 +23,8 @@ QS["11.1"] = {
     "s7u11v1k3": cloze("s7u11v1k3q", O, "Complete the sentences.", "Energy is measured in {0}. 1 kilojoule = {1} joules, so a 1000 kJ chocolate bar stores {2} joules.",
                        [["joules", "joule", "J"], ["1000", "1 000", "1,000"], ["1000000", "1 000 000", "1,000,000", "a million", "one million"]],
                        "Kilo means a thousand.", "1 kJ = 1000 J, so 1000 kJ = 1 000 000 J.", skill="Application"),
-    "s7u11v1k4": fill("s7u11v1k4q", O, "Nuclear energy is stored in which part of an atom?", ["nucleus", "the nucleus", "centre", "center"],
-                      "It is the centre of the atom.", "Nuclear energy is stored in the nucleus, the centre of an atom."),
+    "s7u11v1k4": fill("s7u11v1k4q", O, "Nuclear energy is stored in which part of an atom?", ["nucleus", "the nucleus", "centre", "center", "middle", "the centre of the atom", "the center of the atom", "the middle of the atom"],
+                      "A cell has a part with the same name.", "Nuclear energy is stored in the nucleus, the centre of an atom."),
     "s7u11v1k5": mt("s7u11v1k5q", "M", O, "Match each example to its energy store.",
                     [("the stretched springs of a trampoline", "elastic potential"), ("a hot geyser", "thermal"), ("the fuel in a nuclear power station", "nuclear")],
                     hint="Stretched or squashed → elastic.", reason="Elastic potential, thermal and nuclear are three more energy stores.", skill="Application"),
@@ -33,7 +33,7 @@ QS["11.1"] = {
                     "A ball dropped from higher up starts with more gravitational potential energy, so more energy is transferred to make it bounce higher.",
                     hint="Which energy store depends on height?", need=2),
     "s7u11v1k7": fill("s7u11v1k7q", O, "The ball bounces to about 70% of its drop height. Predict the bounce height, in cm, for a drop of 250 cm.",
-                      ["175", "/^\\s*(about\\s+)?(17[0-9]|180)\\s*(cm|centimetres)?\\s*\\.?\\s*$/i"],
+                      [value(175, "cm", "centimetres"), "/^\\s*(?:about\\s+|around\\s+|approximately\\s+)?(?:17[0-9]|180)\\s*(?:cm|centimetres)?\\s*\\.?\\s*$/i"],
                       "Find 70% of 250 cm.", "70% of 250 = 0.7 × 250 = 175 cm.", mis=[(["250"], "The bounce is always lower than the drop: about 70% of it."), (["75"], "That is 30%. Find 70%: 0.7 × 250.")], skill="Data"),
 }
 
@@ -44,8 +44,8 @@ QS["11.2"] = {
     "s7u11v2k1": cloze("s7u11v2k1q", O, "Complete the key idea.", "Energy cannot be {0} or {1}. It can only be {2} from one store to another.",
                        [["created", "destroyed", "made"], ["destroyed", "created", "made"], ["transferred", "moved"]], "This is the law of conservation of energy.",
                        "Energy is never created or destroyed – only transferred between stores."),
-    "s7u11v2k2": fill("s7u11v2k2q", O, "When you lift a box, energy moves from the chemical store in your muscles to which store of the box? (two words)", ["gravitational potential", "gravitational potential energy", "gravitational", "GPE"],
-                      "The box is now higher up.", "Chemical store (muscles) → gravitational potential store (box).", mis=[(["kinetic"], "Once it is on the shelf the box is still; its height gives it gravitational potential energy.")]),
+    "s7u11v2k2": fill("s7u11v2k2q", O, "When you lift a box, energy moves from the chemical store in your muscles to which store of the box? (two words)", ["gravitational potential", "gravitational potential energy", "gravitational", "GPE", "gravitational potential store", "gravitational potential energy store", "gravitational store", "gravitational energy"],
+                      "The box is now higher up.", "Chemical store (muscles) → gravitational potential store (box).", mis=[(["kinetic"], "It moves only while you lift it. Which store is fuller because the box is higher up?")]),
     "s7u11v2k3": mc("s7u11v2k3q", "M", O, "PREDICT: a ball is dropped from 1 m onto a hard floor. How high will it bounce?",
                     ("lower than 1 m", "Yes – some energy is transferred to the surroundings."), [("exactly 1 m", "Some energy is transferred to the surroundings when it hits the floor."),
                                                                                          ("higher than 1 m", "The ball cannot gain extra energy from nowhere."), ("it will not bounce at all", "It does bounce, but not as high.")],
@@ -106,8 +106,8 @@ QS["11.4"] = {
                     hint="What carries the vibrations from the bell to your ear?", need=2),
     "s7u11v4k3": cloze("s7u11v4k3q", O, "Complete the sentences.", "Sound is made when objects {0}. Sound travels fastest in {1}, where the particles are closest together.",
                        [["vibrate", "vibrates"], ["solids", "solid"]], "Think about a violin string.", "Sound comes from vibrations, and it is fastest in solids."),
-    "s7u11v4k4": fill("s7u11v4k4q", O, "Sound travels at about 340 m/s in air, and about four times faster in water. About how fast does it travel in water, in m/s?", [value(1360, "m/s", "metres per second")],
-                      "Multiply by 4.", "340 × 4 = 1360 m/s.", mis=[([value(85)], "Faster means multiply, not divide.")], skill="Data"),
+    "s7u11v4k4": fill("s7u11v4k4q", O, "Sound travels at about 340 m/s in air, and about four times faster in water. About how fast does it travel in water, in m/s?", [value(x, "m/s", "metres per second") for x in (1360, 1400, 1480, 1500)],
+                      "Multiply by 4.", "340 × 4 = 1360 m/s. The measured value, on the chart in the film, is 1480 m/s: a little more than four times.", mis=[([value(85)], "Faster means multiply, not divide.")], skill="Data"),
     "s7u11v4k5": mt("s7u11v4k5q", "M", O, "Match each use of sound to who uses it.",
                     [("echolocation to find prey", "bats and dolphins"), ("sonar to map the seabed", "ships"), ("ultrasound pictures of the inside of the body", "doctors")],
                     hint="Which uses sound too high for us to hear?", reason="All three use echoes. The time an echo takes tells how far away something is.", skill="Application"),
@@ -115,7 +115,7 @@ QS["11.4"] = {
                     [("solar panels", "the energy of sunlight"), ("wind turbines", "the kinetic energy of the wind"), ("hydropower", "the gravitational potential energy of water behind a dam")],
                     hint="Sun, wind, water.", reason="Renewable resources never run out, unlike fossil fuels."),
     "s7u11v4k7": fill("s7u11v4k7q", O, "A tungsten lamp uses 100 J. It turns 15% into light. How much energy is wasted as heat, in J?", [value(85, "J", "joules")],
-                      "100 J − the 15 J of light.", "100 − 15 = 85 J wasted as heat.", mis=[([value(15)], "15 J is the useful light. The rest is wasted.")], skill="Application"),
+                      "100 J − the 15 J of light.", "100 − 15 = 85 J wasted as heat.", mis=[([value(15)], "15 J is the useful light. The rest is wasted."), ([value(92)], "The lamp in lesson 11.3 turned 8% into light. This one turns 15% into light.")], skill="Application"),
 }
 
 

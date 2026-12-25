@@ -17,8 +17,8 @@ QS["5.1"] = {
     "s7u05v1k2": mt("s7u05v1k2q", "M", "O1", "Match each microorganism to its description.",
                     [("bacteria", "single cells found almost everywhere"), ("moulds", "tiny fungi"), ("algae", "protists that can photosynthesise"), ("amoebae", "protists that cannot photosynthesise")],
                     hint="Algae and amoebae are both protists – which one makes its own food?", reason="Bacteria, fungi and protists are the main kinds of microorganism."),
-    "s7u05v1k3": fill("s7u05v1k3q", "O1", "What do we call a microorganism that causes disease?", ["pathogen", "a pathogen", "germ"],
-                      "It starts with p.", "A microorganism that causes disease is a pathogen.", mis=[(["decomposer"], "Decomposers break down dead matter; a pathogen causes disease.")]),
+    "s7u05v1k3": fill("s7u05v1k3q", "O1", "What do we call a microorganism that causes disease?", ["pathogen", "a pathogen", "germ", "/^\\s*(?:they\\s+are\\s+)?germs\\s*\\.?\\s*$/i"],
+                      "It starts with p.", "A microorganism that causes disease is a pathogen.", mis=[(["decomposer"], "Decomposers break down dead matter. We need the word for one that makes you ill.")]),
     "s7u05v1k4": mc("s7u05v1k4q", "M", "O1", "PREDICT: slice A is damp and warm, B is damp but in a fridge, C is dry and warm. Which slice will grow the most mould?",
                     ("Slice A, damp and warm.", "Yes – microorganisms grow fastest when it is warm and moist."),
                     [("Slice B, in the fridge.", "Cold slows microorganisms down."), ("Slice C, dry and warm.", "Without water, microorganisms cannot grow."), ("All three the same.", "The conditions are different, so the growth will be different.")],
@@ -31,9 +31,11 @@ QS["5.1"] = {
                        "Microorganisms feed on dead matter and break it down into simpler substances. This is called {0}. It releases mineral {1} into the soil, which plants absorb through their {2}.",
                        [["decomposition", "decomposing", "rotting"], ["salts", "salt", "nutrients"], ["roots", "root"]],
                        "It works like a recycling system.", "Decomposers break down dead matter and return mineral salts to the soil for plants."),
-    "s7u05v1k7": fill("s7u05v1k7q", "O2", "A bag of dead leaves has a mass of 200 g. After nine months it has lost 70% of its mass. What mass is left, in g?", [value(60, "g", "grams")],
-                      "Find 70% of 200 g, then subtract it – or find 30%.", "70% of 200 g = 140 g lost, so 200 − 140 = 60 g left.",
-                      mis=[([value(140)], "That is the mass lost. Subtract it from 200 g."), ([value(130)], "70% of 200 is 140, not 70.")], skill="Data"),
+    "s7u05v1k7": fill("s7u05v1k7q", "O2", "The leaves had lost 20% of their mass after one month, 45% after three months and 70% after nine months. Predict: after a year, will they have lost more than 70%, exactly 70% or less than 70%?",
+                      ["more than 70%", "more", "a little more", "/^\\s*(?:(?:they|it|the\\s+leaves)\\s+(?:will\\s+have\\s+lost|will\\s+lose|lost|lose)\\s+)?(?:about\\s+|around\\s+|probably\\s+|maybe\\s+)?(?:(?:a\\s+(?:little|bit)|slightly|much)\\s+)?(?:more\\b(?!\\s+or\\s+less)|over\\b|(?:7[1-9]|8\\d)(?:[.,]\\d+)?\\s*(?:%|per\\s*cent)?\\s*$)/i"],
+                      "What do the decomposers go on doing after nine months?", "More than 70%: the decomposers go on breaking the leaves down. But the loss gets slower and slower, so after a year it is only a little more.",
+                      mis=[(["exactly 70%", "70%", "70", "the same"], "The decomposers do not stop after nine months."), (["less than 70%", "less"], "Dead leaves cannot grow, so they do not get their mass back."),
+                           (["100%", "100", "all", "all of it", "everything"], "Look at the numbers: the loss gets slower and slower. Will nothing at all be left?")], skill="Prediction"),
 }
 
 # ---------------------------------------------------------------- 5.2 Food chains and food webs
@@ -41,7 +43,7 @@ AT["5.2"] = {"s7u05v2k1": 25.6, "s7u05v2k2": 67.0, "s7u05v2k3": 96.9, "s7u05v2k4
 QS["5.2"] = {
     "s7u05v2k1": cloze("s7u05v2k1q", "O3", "Complete the sentence about food chains.", "In a food chain, each arrow means '{0}'. The arrows point in the direction that {1} flows.",
                        [["is eaten by", "eaten by"], ["energy"]], "Seaweed → fish: the seaweed is … by the fish.", "Arrows mean 'is eaten by' and show the direction of energy flow.",
-                       mis=[(["eats"], "The arrow points from the food to the feeder, so it means 'is eaten by'.")]),
+                       mis=[(["eats"], "The arrow starts at the food and points to the animal. What happens to the food?")]),
     "s7u05v2k2": cloze("s7u05v2k2q", "O3", "Complete the sentence about photosynthesis.",
                        "Using light energy, a producer turns carbon dioxide and {0} into {1}, its food, and releases {2}.",
                        [["water"], ["glucose", "sugar"], ["oxygen"]], "What does a leaf take in, and what does it give out?", "Carbon dioxide + water → glucose + oxygen, using light energy."),
@@ -166,7 +168,7 @@ VIDEOS["5.1"] = [
        S(L1(46), SHOW("lm", "b9", on="nine"), SHOW("lm", "v9", on="70")),
        S(L1(47, 48), NOTE("Independent: <b>time</b> · dependent: <b>mass</b>", 720, 160, 440, color=BLUE, on="independent", id="r1")),
        S(L1(49), NOTE("After a <b>year</b>?", 720, 300, 440, color=YEL, on="year", id="r2")),
-       ASK("s7u05v1k7", "", "A 200 g bag of leaves loses 70% of its mass. What mass is left, in g?")),
+       ASK("s7u05v1k7", "", "Predict: after a year, will the leaves have lost more than 70%, exactly 70% or less than 70%?")),
     SC("summary", "Ecosystems",
        S(L1(50, 51), NOTE("<b>Ecosystem</b>: living and non-living parts of an area", 140, 120, 1000, color=GREEN, id="e1")),
        S(L1(52, 53), NOTE("Animals rely on plants · plants need light, CO₂, water, soil", 140, 240, 1000, color=BLUE, on="interact", id="e2")),

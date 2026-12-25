@@ -343,7 +343,7 @@ for st, sid, *lines in (
     (7, "1.4", (243, 250.6, "But not every cancer can be cured yet.", 50, "Some cancers can be cured"), (296.5, 310.3, "2. “Plants are happier under blue light”: is this a testable hypothesis? Why, or why not?", 28.7, "plants are happier under blue light")),   # over the card: it shows the code of its quotation marks
     (7, "2.1", (114.1, 119.8, "SI units: metre, kilogram, second, kelvin …", 74, "already given in an SI unit"),
      (176.15, 180.1, "Convention = agreement: many countries agreed to use the same units.", 75.5, "The Metre Convention was signed"), (180.35, 188, "Prototype metre = a metal bar that showed exactly how long one metre is.", 75.5, "The international prototype metre")),
-    (7, "6.5", *[(48.9, 53.6, "Vinegar: water and acetic acid mixed together, not chemically combined.", 66, x) for x in ("vinegar, aspirin and baking soda are all compounds", "Vinegar is a mixture")]),
+    (7, "6.5", *[(48.9, 53.6, "Vinegar: water and ethanoic acid mixed together, not chemically combined.", 66, x) for x in ("vinegar, aspirin and baking soda are all compounds", "Vinegar is a mixture")]),
     (7, "13.1", (110.4, 118, "Plate = crust + the stiff top of the mantle: together about 100 km thick.", 55, "The plates are about 100 kilometres thick")),
     (7, "14.2", (48.1, 51.6, "Earth turns: coasts pass through both bulges.", 73, "two high tides and two low tides in a lunar day")),
     (8, "1.1", (226, 230.8, "1, 2, 3 are energy sources, not a fixed order.", 75, "So we need a balance of all nutrients")),
@@ -370,6 +370,7 @@ card(9, "8.3", 37.32, ask("PREDICT: two identical tablets go into water at 20 °
     ("both at the same time", "The mass is the same, but the water reaches many more particles of the powder at once."), ("neither: they never stop", "The fizzing stops when the tablet is used up."),
     why="The powder has a much larger surface area, so it reacts faster and is used up first. Now watch."))
 renew(7, "6.6-k1 7.1-k7 7.3-k6 7.4-k5 8.2-k7"); renew(8, "2.2-k5 6.3-k7 9.2-k4"); renew(9, "2.1-k5 4.2-k7 8.2-k2 8.2-k3 8.2-k5 9.1-k5 9.2-k6 11.1-k7")
+renew(7, "5.1-k7 6.6-k5 7.2-k6 7.3-k3 7.4-k2 9.1-k5 10.3-k4")   # an independent reader (26 Dec 2026): what the voice asks (5.1), and questions that had the answer of the next one or asked the same thing twice
 # asked before it is said (ASK-BEFORE-TOLD-01): pairs that the film has said by then; once a line says it before the question
 renew(7, "3.3-k2 9.1-k2 9.2-k3 11.4-k5 13.2-k4"); renew(8, "9.4-k3"); renew(9, "3.1-k5 3.3-k6 11.1-k2")
 note(7, "13.3", 98.1, 101.6, "Extra carbon dioxide traps more heat: global warming.", y=77, said="It also increases the carbon dioxide in the air")
@@ -410,7 +411,7 @@ note(26, "6.1", 397.8, 402.7, "Also right: I'm interested to hear more.", said="
 note(26, "6.3", 109.3, 113.1, "Astronauts feel no gravity, but it is there.", said="almost no gravity")
 note(26, "6.3", 162.6, 166.1, "Astronauts feel no gravity, but it is there.", said="There is no gravity")
 note(26, "7.5", 348.3, 363.6, "You are glad that it rained. Which line says so?", said="Thank you for the rain.")   # the poem thanks the sun, so both lines are English
-note(26, "7.5", 364.2, 368.1, "B is right English, too: to + who you thank.", said="not thank you to")
+note(26, "7.5", 364.2, 368.1, "B is right English, too: here you thank the rain.", said="not thank you to")
 note(26, "9.6", 428.0, 432.3, "If you are back, say: I have been to the Art Quarter.", said="Go becomes gone.")   # ESL 7 1.6 teaches it: gone = still there
 note(27, "1.2", 171.4, 179.6, "The word must end like this: stop, plan. Not play.", said="double the consonant")
 note(27, "3.2", 376.1, 381.3, "You may also hear: made from gold.", said="so made of.")
