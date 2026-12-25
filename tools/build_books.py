@@ -293,7 +293,8 @@ def esl_section(stage, unit, s, d, G):
     E = G["error"]
     H.append(blk("mistake", "Fix the mistake", f"<p>✗ {md(E['wrong'])}</p><ol>" + "".join(f"<li>{md(x)}</li>" for x in E["steps"]) + f"</ol><p><span class='ans'>✓ {md(E['right'])}</span></p>"))
     H.append(blk("use", G["finale"]["title"], "".join(f"<p>{md(x)}</p>" for x in G["finale"]["lines"])))
-    H.append(blk("summary", "Key points", "<ul class='sum'>" + "".join(f"<li>{md(t)}</li>" for _, t in G["recap"]) + "</ul>"))
+    points = [t.removesuffix("→ now go to Practice").strip() for _, t in G["recap"]]   # the last words of the film
+    H.append(blk("summary", "Key points", "<ul class='sum'>" + "".join(f"<li>{md(t)}</li>" for t in points if t) + "</ul>"))
     qs, at = [], {}
     for i, x in enumerate(s.get("stops", []), 1):   # a question about the lesson's reading has its paragraph above it, as on the screen
         t = x.get("look", {}).get("t"); read = f"It is the text above question {at[t]}." if t in at else "<br>".join(md(p) for p in (t or "").split("\n")); at.setdefault(t, i)
