@@ -32,7 +32,7 @@
       const bub = add(S('g'));
       // the ruler
       add(S('rect', { x: Z, y: 470, width: 50 * CM + 20, height: 30, fill: '#FFE9A8', stroke: '#2F3B57', 'stroke-width': 2 }));
-      for (let c = 0; c <= 50; c += 5) add(S('path', { d: `M${Z + c * CM} 470v${c % 10 ? 8 : 14}`, stroke: '#2F3B57', 'stroke-width': 2 }), ...(c % 10 ? [] : [S('text', { x: Z + c * CM, y: 495, 'text-anchor': 'middle', class: 'xp-sm2' }, String(c))]));
+      for (let c = 0; c <= 50; c += 5) add(S('path', { d: `M${Z + c * CM} 470v${c % 10 ? 8 : 14}`, stroke: '#2F3B57', 'stroke-width': 2 }), ...(c % 10 ? [] : [S('text', { x: Z + c * CM + (c ? 0 : 9), y: 495, 'text-anchor': 'middle', class: 'xp-sm2' }, String(c))]));
       add(S('text', { x: Z + 50 * CM + 30, y: 494, class: 'xp-sm2' }, 'cm'));
       const beam = add(S('path', { d: '', fill: '#FFE14D', opacity: .2 }));
       const lamp = K.item(add(S('g', {}, S('path', { d: 'M-24 0l8 -40h32l8 40z', fill: '#5B6577', stroke: '#2F3B57', 'stroke-width': 2, transform: 'rotate(-90)' }), S('circle', { cx: -4, r: 10, fill: '#FFE14D' }), S('path', { d: 'M0 22v40', stroke: '#2F3B57', 'stroke-width': 4 }))), { label: 'lamp', kind: 'lamp', home: [700, 400] });

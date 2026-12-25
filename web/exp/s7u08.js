@@ -35,7 +35,7 @@
           S('circle', { cx: 54, cy: 74, r: 4, fill: '#2F3B57' }), S('circle', { cx: 86, cy: 74, r: 4, fill: '#2F3B57' }), S('path', { class: 'xp-mouth', d: 'M58 96q12 6 24 0', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3, 'stroke-linecap': 'round' })));
         const gogG = add(S('g', {}, S('path', { d: 'M0 14q0 -14 20 -14h46q20 0 20 14v8q0 14 -18 14h-10q-8 0 -12 -8q-4 8 -12 8h-16q-18 0 -18 -14z', fill: '#BFE3F7', 'fill-opacity': .85, stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M0 16h-10M86 16h10', stroke: '#2F3B57', 'stroke-width': 4 })));
         const gog = K.item(gogG, { label: 'safety goggles', kind: 'goggles', home: [30, 470] });
-        const gogLbl = add(S('text', { x: 72, y: 518, 'text-anchor': 'middle', class: 'xp-sm2' }, 'safety goggles'));
+        const gogLbl = add(S('text', { x: 72, y: 543, 'text-anchor': 'middle', class: 'xp-sm2' }, 'safety goggles'));
         const faceT = K.target(sci, [10, 250, 150, 160], { label: 'the scientist', accept: it => it.kind === 'goggles', take: async it => { await K.tween(it, [47, 306], 250); it.lock = true; st.goggles = true; gogLbl.remove(); tone('clink'); sci.querySelector('.xp-mouth').setAttribute('d', 'M56 92q14 14 28 0'); api.done('safe', 'Now the bottles are safe to use.'); return true; } });
         const safe = () => { if (st.goggles) return true; api.slip('Stop! Put on the safety goggles first: acids and alkalis can hurt your eyes.'); return false; };
         // ---- liquid bottles on the shelf

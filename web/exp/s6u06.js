@@ -57,7 +57,7 @@
       const order = [5, 2, 7, 0, 4, 1, 6, 3];
       PL.forEach((p, i) => {
         add(S('circle', { cx: p.x, cy: p.y, r: 30, fill: 'none', stroke: '#5B6577', 'stroke-dasharray': '5 5', 'stroke-width': 2 }));
-        p.lbl = add(S('text', { x: p.x, y: p.y + 50, 'text-anchor': 'middle', style: 'font-size:13px;fill:#8A94A6' }, String(i + 1)));
+        p.lbl = add(S('text', { x: p.x - 38, y: p.y - 24, 'text-anchor': 'middle', style: 'font-size:13px;fill:#C9D3E0' }, String(i + 1)));
       });
       order.forEach((pi, k) => { const p = PL[pi]; p.it = K.item(add(S('g', {}, S('circle', { r: p.r, fill: p.c, stroke: '#fff', 'stroke-width': 1.5 }), p.n === 'Saturn' ? S('ellipse', { rx: 34, ry: 7, fill: 'none', stroke: '#E7D08A', 'stroke-width': 3 }) : S('g', {}), S('text', { y: -40, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:700;fill:#E6ECF4' }, p.n))), { label: `planet ${p.n}`, kind: p.n, home: [130 + k * 102, 560] }); });
       PL.forEach((p, i) => p.t = K.target(null, [p.x - 40, p.y - 40, 80, 80], { label: `place ${i + 1} from the Sun`, accept: it => it.kind !== 'jug', take: async it => {

@@ -42,7 +42,7 @@
       // weather
       const W = { sunny: { solar: 30, wind: 5, hydro: 25, coal: 40 }, windy: { solar: 0, wind: 35, hydro: 25, coal: 40 } };
       let weather = 'sunny';
-      const sun = add(S('circle', { cx: 900, cy: 120, r: 26, fill: '#FFD84D' })), moon = add(S('circle', { cx: 900, cy: 120, r: 20, fill: '#F4F4F0', opacity: 0 }));
+      const sun = add(S('circle', { cx: 925, cy: 202, r: 26, fill: '#FFD84D' })), moon = add(S('circle', { cx: 925, cy: 202, r: 20, fill: '#F4F4F0', opacity: 0 }));
       const wBtn = { sunny: sbutton(svg, 560, 180, 170, 'Sunny, calm day', () => setW('sunny'), api, { h: 36 }), windy: sbutton(svg, 740, 180, 140, 'Windy night', () => setW('windy'), api, { h: 36 }) };
       wBtn.windy.querySelector('rect').setAttribute('fill', '#fff');
       function setW(w) { if (!api.is('sunny') && w === 'windy') return api.slip('First power the town on the sunny day.'); weather = w; sky.setAttribute('fill', w === 'sunny' ? '#DDEFFA' : '#24304A'); sun.setAttribute('opacity', w === 'sunny' ? 1 : 0); moon.setAttribute('opacity', w === 'sunny' ? 0 : 1); Object.entries(wBtn).forEach(([k, b]) => b.querySelector('rect').setAttribute('fill', k === w ? '#FFD84D' : '#fff')); tone('clink'); update(); }

@@ -35,7 +35,7 @@
       add(S('path', { d: `M${TX - 210} ${WY - 40}v150h420v-150`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 4 }), S('text', { x: TX, y: 498, 'text-anchor': 'middle', class: 'xp-sm2' }, 'water + universal indicator'));
       const fx = add(S('g'));
       const screenG = add(S('g', {}, S('rect', { x: -110, y: -110, width: 220, height: 160, rx: 8, fill: '#DDEFFA', 'fill-opacity': .35, stroke: '#7FB2D9', 'stroke-width': 3 }), S('text', { y: -90, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, 'safety screen')));
-      const screen = K.item(screenG, { label: 'safety screen', kind: 'screen', home: [210, 170] });
+      const screen = K.item(screenG, { label: 'safety screen', kind: 'screen', home: [252, 170] });
       const st = { screen: false, busy: false, done: {} };
       const screenT = K.target(null, [TX - 230, WY - 150, 460, 240], { label: 'the trough', accept: it => it.kind === 'screen' || it.kind === 'metal', take: async it => it.kind === 'screen' ? putScreen(it) : react(it) });
       async function putScreen(it) { if (st.screen) return false; await K.tween(it, [TX, WY + 60], 220); it.lock = true; st.screen = true; tone('clink'); api.done('screen', 'Now drop a metal into the water.'); return true; }

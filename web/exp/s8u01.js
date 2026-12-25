@@ -33,7 +33,7 @@
       // spotting tile
       add(S('rect', { x: 280, y: 90, width: 440, height: 110, rx: 14, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }), S('text', { x: 500, y: 80, 'text-anchor': 'middle', class: 'xp-sm2' }, 'spotting tile'));
       F.forEach((f, i) => { f.x = 335 + i * 110; add(S('circle', { cx: f.x, cy: 140, r: 34, fill: '#EEF2F6', stroke: '#9AA6B8', 'stroke-width': 2 })); f.spot = add(S('circle', { cx: f.x, cy: 140, r: 22, fill: f.col, stroke: '#B88A3E' })); add(S('text', { x: f.x, y: 216, 'text-anchor': 'middle', class: 'xp-sm2' }, f.n)); });
-      const bath = add(S('g', { opacity: .35 }, S('rect', { x: 290, y: 300, width: 430, height: 130, rx: 10, fill: '#BFE3F7', opacity: .6 }), S('text', { x: 400, y: 470, 'text-anchor': 'middle', class: 'xp-sm2' }, 'water bath 80 °C')));
+      const bath = add(S('g', { opacity: .35 }, S('rect', { x: 290, y: 300, width: 430, height: 130, rx: 10, fill: '#BFE3F7', opacity: .6 }))); add(S('text', { x: 400, y: 470, 'text-anchor': 'middle', class: 'xp-sm2' }, 'water bath 80 °C'));
       // rack of test tubes
       add(S('rect', { x: 290, y: 390, width: 430, height: 16, rx: 4, fill: '#B88552', stroke: '#7A5230', 'stroke-width': 2 }));
       F.forEach((f, i) => { f.liq = add(S('path', { d: `M${f.x - 14} 350v48a14 14 0 0 0 28 0v-48z`, fill: f.col })); add(S('path', { d: `M${f.x - 16} 290v108a16 16 0 0 0 32 0v-108`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 }), S('text', { x: f.x, y: 440, 'text-anchor': 'middle', class: 'xp-sm2' }, f.n)); });

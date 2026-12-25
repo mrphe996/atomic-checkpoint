@@ -40,7 +40,7 @@
         it.n = n; it.fill = fill; it.tag = tag; it.on = null; it.T = 20; return it;
       });
       const TH = J.map((j, i) => { const t = thermometer(svg, 545 + i * 100, 130, 150, 15, 35); t.set(20); add(S('text', { x: 545 + i * 100, y: 312, 'text-anchor': 'middle', class: 'xp-sm2' }, 'jar ' + j.n)); return t; });
-      const co2 = K.item(add(S('g', {}, S('rect', { x: -14, y: -46, width: 28, height: 70, rx: 10, fill: '#9AA6B8', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: -8, 'text-anchor': 'middle', style: 'font:800 12px system-ui;fill:#fff' }, 'CO₂'))), { label: 'carbon dioxide', kind: 'co2', home: [180, 250] });
+      const co2 = K.item(add(S('g', {}, S('rect', { x: -14, y: -46, width: 28, height: 70, rx: 10, fill: '#9AA6B8', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: -8, 'text-anchor': 'middle', style: 'font:800 12px system-ui' }, 'CO₂'))), { label: 'carbon dioxide', kind: 'co2', home: [180, 250] });
       add(S('text', { x: 180, y: 300, 'text-anchor': 'middle', class: 'xp-sm2' }, 'carbon dioxide'));
       const rows = () => J.forEach(j => nb.row(j.n, ['jar ' + j.n + (st.co2 === j ? ' (extra CO₂)' : ' (normal air)'), '20 °C', st.min >= 20 ? j.T.toFixed(1) + ' °C' : null]));
       rows();
@@ -62,7 +62,7 @@
       const YRS = [[1880, 291, -.2], [1900, 296, -.1], [1920, 303, -.25], [1940, 311, .05], [1960, 317, 0], [1980, 339, .25], [2000, 369, .45], [2020, 414, 1.0]];
       const g1 = graph(svg, 750, 40, 180, 170, [1880, 2020], [280, 420], { xl: 'year', yl: 'CO₂ (ppm)' }), g2 = graph(svg, 750, 290, 180, 170, [1880, 2020], [-.5, 1.5], { xl: 'year', yl: 'temperature change (°C)' });
       let shown = 0;
-      const yS = slider(svg, 600, 550, 230, 1880, 2020, 20, 1880, v => { if (!api.is('warm')) { yS.set(1880, true); return api.slip('Finish the jar experiment first.'); } while (shown < YRS.length && YRS[shown][0] <= v) { const [y, c, t] = YRS[shown++]; g1.add(y, c); g2.add(y, t); tone('drip'); } if (v >= 2020) api.done('data', 'Since 1880, carbon dioxide in the air has gone up by over 40%, and Earth has warmed by about 1 °C – like your jar.'); }, api, { title: 'years', label: 'year' });
+      const yS = slider(svg, 600, 566, 230, 1880, 2020, 20, 1880, v => { if (!api.is('warm')) { yS.set(1880, true); return api.slip('Finish the jar experiment first.'); } while (shown < YRS.length && YRS[shown][0] <= v) { const [y, c, t] = YRS[shown++]; g1.add(y, c); g2.add(y, t); tone('drip'); } if (v >= 2020) api.done('data', 'Since 1880, carbon dioxide in the air has gone up by over 40%, and Earth has warmed by about 1 °C – like your jar.'); }, api, { title: 'years', label: 'year' });
       function hint(mid) {
         if (mid === 'setup') { const j = J.find(j => !j.on); if (j) { const x = MARK.find(m => !J.some(k => k.on === m)); return { from: [j.x, j.y - 60], to: [x, 420], say: `Drag jar ${j.n} onto the red mark.` }; } return { from: [co2.x, co2.y], to: [J[1].on, 400], say: 'Drag the carbon dioxide onto one jar.' }; }
         if (mid === 'warm') return !st.lamp ? { from: [585, 48], say: 'Press Lamp on.' } : { from: mS.knobXY(), to: mS.xyOf(20), say: 'Drag the minutes slider to 20.' };

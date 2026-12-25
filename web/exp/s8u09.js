@@ -25,7 +25,7 @@
       const K = dragKit(svg, api);
       const nb = notebook(api, 'Results', ['Test', 'Result', 'Notes']);
       // clay
-      add(S('rect', { x: 20, y: 430, width: 340, height: 90, rx: 8, fill: '#D97B5A', stroke: '#9A4A30', 'stroke-width': 2 }), S('text', { x: 190, y: 510, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#fff!important' }, 'soft clay'));
+      add(S('rect', { x: 20, y: 430, width: 340, height: 90, rx: 8, fill: '#D97B5A', stroke: '#9A4A30', 'stroke-width': 2 }), S('text', { x: 190, y: 510, 'text-anchor': 'middle', class: 'xp-sm2' }, 'soft clay'));
       const O = [
         { n: 'block lying flat', a: 20, x: 80, w: 80, h: 24, dent: 4 }, { n: 'block on its end', a: 5, x: 200, w: 24, h: 80, dent: 14 }, { n: 'drawing pin', a: .01, x: 300, w: 4, h: 30, dent: 30, pin: true }
       ];
