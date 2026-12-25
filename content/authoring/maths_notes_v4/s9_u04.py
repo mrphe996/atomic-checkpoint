@@ -9,7 +9,8 @@ INEQ = lambda **k: dict({"kind": "ineq", "min": -5, "max": 5}, **k)
 
 def xy(id, prompt, x, y, hint, reason, **kw):
     s = f"x = {x}, y = {y}"
-    return short(id, prompt + " Write it like x = 2, y = 3.", [s, rf"/^\s*x\s*=\s*{x}\s*[,;and ]+\s*y\s*=\s*{y}\s*$/".replace("-", "[-−]")], hint, reason, skill="Application", **kw)
+    like = next(f"x = {a}, y = {b}" for a, b in ((2, 3), (5, 1), (7, 4), (10, 12)) if not {str(a), str(b)} & {str(x).strip("-−"), str(y).strip("-−")})   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rf"/^\s*x\s*=\s*{x}\s*[,;and ]+\s*y\s*=\s*{y}\s*$/".replace("-", "[-−]")], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================

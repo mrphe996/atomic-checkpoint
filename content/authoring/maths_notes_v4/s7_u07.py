@@ -83,7 +83,7 @@ NOTES[(7, "7.1")] = L(
             mcq("m7u07s1r01", "Which is larger: 2/3 or 3/5?", [("2/3", True, ""), ("3/5", False, "")], "", "10/15 > 9/15.", obj="O1"),
             mcq("m7u07s1r02", "Which is smaller: 4/7 or 1/2?", [("1/2", True, ""), ("4/7", False, "")], "", "7/14 < 8/14.", obj="O1"),
             mcq("m7u07s1r03", "Smallest first: 1/2, 3/8, 5/16", [("5/16, 3/8, 1/2", True, ""), ("1/2, 3/8, 5/16", False, "")], "", "", obj="O1"),
-            num("m7u07s1r04", "Write 17/3 as a mixed number. Type it like 5 2/3.", 17 / 3, "", "5 2/3.", tol=1e-6, obj="O1"),
+            num("m7u07s1r04", "Write 17/3 as a mixed number. Type it like 7 1/4.", 17 / 3, "", "5 2/3.", tol=1e-6, obj="O1"),
             num("m7u07s1r05", "Write 4 3/5 as an improper fraction.", 23 / 5, "4 × 5 + 3.", "23/5.", tol=1e-6, obj="O1"),
             mcq("m7u07s1r06", "Which is larger: 11/4 or 2 5/8?", [("11/4", True, "2 6/8 > 2 5/8."), ("2 5/8", False, "")], "", "", obj="O1"),
             mcq("m7u07s1r07", "Largest first: 0.7, 3/4, 2/3", [("3/4, 0.7, 2/3", True, ""), ("0.7, 3/4, 2/3", False, "")], "", "0.75, 0.7, 0.666…", obj="O1"),

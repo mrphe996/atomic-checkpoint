@@ -33,7 +33,10 @@ Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 l�
 
 | Lỗi | Ảnh hưởng | Sửa | Kiểm |
 |---|---|---|---|
-| **Thí nghiệm không làm xong được** | Vật được chạm nhảy vào góc bàn ở 71/78 thí nghiệm; 62 chỗ đặt chỉ nhận kéo thả. Chạm trên điện thoại: tối đa 38/78 làm xong; chỉ bàn phím: 5/78; Science 4 Unit 2 và Science 5 Unit 5 không làm xong bằng cách nào. Chưa xong thí nghiệm thì chưa vào được Unit Test | Sửa ở bộ dùng chung và 27 thí nghiệm. Nay chạm, kéo, bàn phím, điện thoại nằm ngang: 78/78 | `e2e_exp`: máy chơi hết 78 thí nghiệm bằng đúng các bước “Show me”; TĐ |
+| **Bàn phím số của iPhone** | Ô nhập số mở bàn phím không có dấu trừ, dấu gạch phân số và dấu cách: 267 đáp án âm, khoảng 570 phân số và 159 hỗn số của Toán không gõ được; ô bảng trong Unit Test không gõ được chữ | Ba phím “−”, “/”, “space” cạnh mọi ô nhập số trên màn hình chạm (luôn đủ ba phím nên không gợi ý đáp án); ô bảng của đề mở bàn phím đầy đủ | `e2e_mobile`; TĐ. Cần thử trên iPhone thật |
+| **Thí nghiệm không làm xong được** | Vật được chạm nhảy vào góc bàn ở 71/78 thí nghiệm; 62 chỗ đặt chỉ nhận kéo thả. Chạm trên điện thoại: tối đa 38/78 làm xong; chỉ bàn phím: 5/78; Science 4 Unit 2 và Science 5 Unit 5 không làm xong bằng cách nào. Chưa xong thí nghiệm thì chưa vào được Unit Test | Sửa ở bộ dùng chung và 27 thí nghiệm. Nay chạm, kéo, bàn phím, điện thoại nằm ngang: 78/78 | `e2e_exp`: máy chơi hết 78 thí nghiệm bằng đúng các bước “Show me”; TĐ. Chơi lại cả 78 trong WebKit (nhân của Safari): tìm thêm 4 thí nghiệm kẹt chỉ trên Safari, đã sửa, 78/78 |
+| Công thức hiện sai | “53 ÷ 6 = 8 r 5” hiện thành “8r × 5”, “1 h 20” thành “1h × 20”, “(a) 8 × 5” thành “(a) × 8 × 5”: khoảng 400 chỗ; “2πr” hiện mã đỏ “\pir”: 193 chỗ ở Toán 8, 9 | Bộ xếp chữ công thức | `mathtype.test.mjs`: xếp thử mọi công thức của Toán; MÃ |
+| Mất chỗ đang xem | Rời bài đúng lúc phim vừa tới thì lần sau phim chạy lại từ đầu | Chỗ đang xem được giữ | `e2e_film_load` 27/27; TĐ |
 | Điểm bị giảm | Đúng ở Question Bank rồi sai ở Practice, ở lớp học hay phòng chạm Stage 1–2: mất tối đa 10 | Điểm đã nhận không bao giờ giảm. Bản ghi cũ giữ nguyên, không cộng không trừ | 200 000 bản ghi giả: 0 lần giảm; hai máy; MÃ, TĐ |
 | Đáp án lộ dưới câu hỏi | Phụ đề vẽ trong phim đọc được dưới thẻ câu hỏi (888 phim) | Lớp che đậm hơn | `e2e_core_stops`; TĐ |
 | “Keep watching” nằm dưới mép màn hình | Mọi phim, máy tính xách tay; trên điện thoại cả lời giải thích sau câu sai | Trang tự đưa phần vừa hiện vào tầm nhìn | `e2e_sci_video` 296, `e2e_core_stops`; TĐ |
@@ -43,14 +46,24 @@ Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 l�
 | Câu đúng bị chấm sai | “20 °C”, “g per cm³”, “80 cm”, “about 8 hours”, “It is 45” trong phim… | Bộ chấm và danh sách câu trả lời của 357 câu gõ trong phim | Mục 4 |
 | Câu sai được chấm đúng | “not steel”, “steel and aluminium”, “30 km” cho câu hỏi vận tốc | Phủ định và nêu cả hai đáp án không được điểm | Mục 4 |
 | Câu hỏi hỏi điều phim chưa nói, hoặc khác điều lời nói vừa hỏi | 10 và 17 bài Science 7–9 | Hỏi đúng điều vừa nói; câu đổi đáp án có mã riêng, bài đã xong vẫn là đã xong | `film-cards.test.mjs`; MÃ |
-| Câu hỏi thiếu bảng, đồ thị, số liệu | 16 câu cần bảng hay đồ thị bị thẻ che; MATHS142 | Bảng, đồ thị, số liệu nằm ngay trên câu hỏi | HIDDEN-TABLE-01; MÃ |
+| Câu hỏi thiếu bảng, đồ thị, số liệu | 16 câu cần bảng hay đồ thị bị thẻ che; 199 câu Toán 3–9 chỉ có số liệu trong phim (“how many stickers?”); hai câu lấy đáp án khác với phim | Bảng, đồ thị, số liệu nằm ngay trên câu hỏi, kèm gợi ý và lời giải | HIDDEN-TABLE-01, HIDDEN-NUMBER-01, OTHER-ANSWER-01; MÃ |
 | Lời sau câu sai không khớp | “What is its main job?”, “does this cell need it?” ở hơn 1 200 câu không liên quan | Lời chung đúng nghĩa | `learner-marking.test.mjs`; MÃ |
 | Lời giới thiệu không đúng | Trang giới thiệu hứa mỗi câu sai có “a similar question”: chỉ đúng với 31 câu | Nói đúng cách làm việc: gợi ý, lần thử thứ hai, rồi lời giải từng bước (năm ngôn ngữ) | Đọc |
 | Tập ghi chú in tiếng Anh 6–9 | 134 câu hỏi về bài đọc mà tập in không có đoạn văn; vài quy tắc cũ | Đoạn văn đứng trên câu hỏi, câu chữ đúng. In lại cùng đợt phát hành | `check_books.py`; MÃ |
 
 ## 4. Bộ chấm
 
-MARKERROUND
+Bộ chấm bỏ những từ không nói gì thêm (“It is …”, “The answer is …”, “x = …”, dấu chấm cuối) rồi mới chấm; câu phủ định hoặc nêu cả đáp án đúng lẫn đáp án sai thì không được điểm. “does not change”, “no vegetables” (khi câu hỏi hỏi thiếu gì), “not only oxygen” vẫn đúng.
+
+| Dạng trả lời | Trước | Sau | Số lần thử |
+|---|---|---|---|
+| “It is A”, “A.”, “x = 45” | sai | đúng | 35 996 trong 58 496 lần |
+| “not A”, “It isn't A” | đúng | sai | 735 trong 19 674 lần |
+| Nêu A cùng một đáp án sai đã biết | đúng | sai | 105 trong 1 990 lần |
+| Đáp án sai khác | sai | sai | 0 thay đổi trong 171 429 lần |
+| Số trong một câu (“It is 45”) | “Please enter a number.” | đọc được số | cả 9 658 câu |
+
+240 đề Progress Check, 90 đề tiếng Anh và 7 647 câu gõ tiếng Anh: điểm không đổi. **Chưa so được Unit Test của Toán và Science** vì đáp án riêng tư không có trên máy này; lệnh chạy đã ghi lại cho người có đáp án.
 
 ## 5. Người kiểm độc lập
 

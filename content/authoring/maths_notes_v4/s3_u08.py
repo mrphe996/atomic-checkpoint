@@ -10,7 +10,8 @@ def t12(id, prompt, h, m, hint, reason, **kw):
     """a 12-hour digital time like 3:25"""
     s = f"{h}:{m:02d}"
     rx = rf"/^\s*0?{h}\s*[:.]\s*{m:02d}\s*(a\.?m\.?|p\.?m\.?)?\s*$/i"
-    return short(id, prompt + " Write it like 4:05.", [s, rx], hint, reason, skill="Application", **kw)
+    like = next(t for t in ("4:05", "8:25", "2:50") if not set(t.split(":")) & {str(h), f"{m:02d}"})   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================
