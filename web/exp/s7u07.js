@@ -69,12 +69,13 @@
       // the magnet: sweep it over the tray
       const magnet = K.item(add(S('g', {}, S('path', { d: 'M-30 -30v34a30 30 0 0 0 60 0v-34h-18v34a12 12 0 0 1 -24 0v-34z', fill: '#E2231A', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: -30, y: -30, width: 18, height: 12, fill: '#C9D3E0' }), S('rect', { x: 12, y: -30, width: 18, height: 12, fill: '#C9D3E0' }))), { label: 'magnet', kind: 'magnet', home: [640, 110] });
       add(S('text', { x: 640, y: 160, 'text-anchor': 'middle', class: 'xp-sm2' }, 'magnet'));
+      MAT.forEach(m => K.target(null, [m.it.x - 46, 390, 92, 122], { label: m.name, accept: it => it.kind === 'magnet', at: () => [[m.name, [m.it.x - 46, m.it.y - 66, 92, 122]]], take: async it => { await K.tween(it, [m.it.x, m.it.y - 40], 250); await api.wait(400); return false; } }));
       let raf = 0;
       function frame() {
         if (magnet.x !== magnet.home[0] || magnet.y !== magnet.home[1]) MAT.forEach(m => {
-          if (m.g || inGap === m) return;
+          if (m.g) return;
           const d = Math.hypot(m.it.x - magnet.x, m.it.y - (magnet.y + 40));
-          if (d < 50 && m.m == null) { m.m = m.mag; draw(); if (m.mag) { tone('clink'); K.tween(m.it, [m.it.x, m.it.y - 22], 120).then(() => K.tween(m.it, m.it.home, 300)); api.say(`Click! The ${m.name} is pulled to the magnet – it is magnetic.`, 'ok'); } else api.say(`Nothing happens: ${m.name} is not magnetic.`); if (!api.is('mag') && MAT.every(x => x.m != null)) api.done('mag', 'Only iron was magnetic. Now sort the materials.'); }
+          if (d < 50 && m.m == null) { m.m = m.mag; draw(); if (m.mag) { tone('clink'); K.tween(m.it, [m.it.x, m.it.y - 22], 120).then(() => m.it.back()); api.say(`Click! The ${m.name} is pulled to the magnet – it is magnetic.`, 'ok'); } else api.say(`Nothing happens: ${m.name} is not magnetic.`); if (!api.is('mag') && MAT.every(x => x.m != null)) api.done('mag', 'Only iron was magnetic. Now sort the materials.'); }
         });
         raf = requestAnimationFrame(frame);
       }

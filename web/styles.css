@@ -2772,10 +2772,24 @@ body.exam-mode .tddock{display:none}
 .xp-bench{background:#F4F8FD;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .xp-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 .xp-svg text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink)}
-.xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px;fill:var(--muted)!important}
+/* a phone: upright the bench takes the whole width; on its side all of it fits the screen, and the message and the goals stand beside it */
+.xp-turn{display:none;margin:0 0 8px;font-size:13px;color:var(--muted)}
+@media (max-width:600px) and (orientation:portrait){.xp-turn{display:block}.xp-bench{margin:0 calc(50% - 50vw);border-radius:0}}
+@media (orientation:landscape) and (max-height:500px){
+body:has(.xp-bench) .top{position:static}
+.xp-play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:12px;overflow-anchor:none}   /* no anchor: the page scrolled by itself, away under the finger, whenever the message beside the bench got longer */
+.xp-grid{display:contents}
+.xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:min(100vh - 16px,(100vw - 240px)/1.6)}   /* 170 px are left for the message */
+.xp-msg{grid-area:1/2}.xp-missions{grid-area:2/2;margin:0}.xp-side,.xp-pass{grid-column:1/-1}
+}
+.xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px}
 .xp-tap{cursor:pointer;outline:none;transition:transform .15s}
 .xp-tap:hover,.xp-tap:focus-visible{filter:drop-shadow(0 0 6px rgba(1,73,175,.45))}
-.xp-hold{filter:drop-shadow(0 0 8px #F3BF69) drop-shadow(0 0 3px #C48A2C)!important;transform:translateY(-6px)}
+.xp-tap:focus-visible{filter:drop-shadow(0 0 2px #0149AF) drop-shadow(0 0 4px #F3BF69)}
+.xp-hold{filter:drop-shadow(0 0 8px #F3BF69) drop-shadow(0 0 3px #C48A2C)!important;translate:0 -6px}
+.xp-spot{fill:#F3BF69;fill-opacity:0;stroke:#C48A2C;stroke-width:3;stroke-dasharray:9 7;cursor:pointer;outline:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+.xp-spot:focus{fill-opacity:.25;stroke-dasharray:none}
+@media (hover:hover){.xp-spot:hover{fill-opacity:.25;stroke-dasharray:none}}
 .xp-liq{transition:fill 1.2s ease,height .5s ease,y .5s ease}
 .xp-drop{animation:xpdrop .4s ease-in forwards}
 @keyframes xpdrop{to{transform:translateY(60px);opacity:.2}}
@@ -2788,7 +2802,7 @@ body.exam-mode .tddock{display:none}
 .xp-note{margin:0;font-size:14px;color:var(--muted)}
 .xp-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
 .xp-ctrl b{width:100%}
-.xp-msg{min-height:28px;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--blue05);font-weight:600}
+.xp-msg{min-height:28px;margin:0;padding:8px 12px;border-radius:10px;background:var(--blue05);font-weight:600}
 .xp-msg.ok{background:var(--okbg);color:var(--okt)}.xp-msg.warn{background:var(--warnbg);color:var(--goldt)}
 .xp-done{margin-top:10px;padding:12px;border-radius:12px;background:var(--okbg);color:var(--okt);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media (prefers-reduced-motion:reduce){.xp-liq,.xp-tap{transition:none}.xp-drop{animation:none}}
@@ -2825,7 +2839,11 @@ body.exam-mode .tddock{display:none}
 .xp-cheercard{position:relative;max-width:520px;margin:16px;background:#fff;border-radius:20px;padding:22px 24px;text-align:center;box-shadow:0 18px 40px rgba(20,30,50,.3);animation:xpbounce .6s cubic-bezier(.3,1.6,.5,1)}
 .xp-cheercard h3{margin:4px 0 6px;font-size:26px}.xp-cheercard p{margin:0 0 10px}
 .xp-cheercard ul{text-align:left;margin:0 0 14px;padding-left:20px;display:grid;gap:4px;font-size:15px}
+#main>.xp-room{animation:none}   /* an animated parent would hold the last card inside it */
+@media (max-width:600px),(orientation:landscape) and (max-height:500px){.xp-cheer{position:fixed;z-index:100;overflow:auto;place-items:normal;padding:56px 16px 16px}.xp-cheercard{margin:auto;max-width:720px}   /* higher than the bench of a phone: the buttons were cut off */
+.xp-svg{touch-action:pinch-zoom}}   /* the letters are small on a phone: two fingers may zoom, one finger still drags */
 .xp-badge{width:76px;height:76px;margin:-58px auto 0;border-radius:50%;background:#F3BF69;color:#fff;font-size:46px;line-height:76px;box-shadow:0 0 0 6px #fff,0 0 0 9px #F3BF69;animation:xpspin 1.2s ease-out}
+@media (orientation:landscape) and (max-height:500px){.xp-cheer{padding:16px}.xp-badge{display:none}}   /* no room for the star: the buttons come first */
 .xp-cheerbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .xp-confetti i{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:xpfall linear forwards}
 @keyframes xpfall{to{transform:translateY(720px) rotate(540deg);opacity:.7}}

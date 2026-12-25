@@ -39,3 +39,7 @@ test('in the guides the result comes after the hand has pressed the button, and 
   assert.match(SRC.s6u02, /await a\.hand\(\[480, 508\]\);[^;]*;? ?await doCool\(\)/); assert.match(SRC.s6u05, /await a\.hand\(\[820, 560\]\); flip\(\)/);
   assert.match(SRC.s4u06, /if \(!api\.demoing\) setTimeout\(\(\) => show\(2\)/); assert.match(SRC.s4u06, /show\(2\); await say\('Goal three/);
 });
+test('a thing that is held keeps its place, and what can be clicked also works with the keys (XP-HOLD-01, XP-REACH-01)', () => {   // the benches themselves are played by tests/e2e_exp.py
+  for (const f of ['styles.css', 'styles-oak.css']) { const [, rule] = fs.readFileSync(new URL(f, WEB), 'utf8').match(/\.xp-hold\{([^}]*)\}/); assert.doesNotMatch(rule, /transform/, f + ': CSS transform replaces the place of the drawing'); }
+  for (const [k, s] of Object.entries(SRC)) { if (/addEventListener\('(?:click|pointerdown)'/.test(s)) assert.match(s, /\bpress\(|'keydown'/, k); assert.equal(s.split('K.target(').length, s.split(/K\.target\((?:[^{]|\{(?! label: ))*\{ label: /).length, k + ': every place has a name'); }
+});

@@ -1,6 +1,6 @@
 /* Stage 7 · Unit 1 · Being a scientist – unit experiment: a fair test (does salt make ice melt faster?) */
 (function () {
-  const { tone, dragKit, sbutton, notebook, clockFace } = CamExp.kit;
+  const { tone, dragKit, sbutton, notebook, clockFace, press } = CamExp.kit;
   CamExp.add('stage7-unit01', {
     title: 'A fair test: salt and ice',
     aim: 'Plan a fair test to find out if salt makes ice melt faster, time the ice as it melts, and repeat the test.',
@@ -30,12 +30,12 @@
       const st = { run: -1, t: 0, going: false };
       D.forEach(d => {
         d.g = add(S('g', {}, S('ellipse', { cx: d.x, cy: 430, rx: 92, ry: 26, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }), S('ellipse', { cx: d.x, cy: 424, rx: 74, ry: 16, fill: '#EAF2FA' })));
-        d.puddle = add(S('ellipse', { cx: d.x, cy: 426, rx: 0, ry: 0, fill: '#9CC9EC', opacity: .8 }));
-        d.saltG = add(S('g'));
+        d.puddle = d.g.appendChild(S('ellipse', { cx: d.x, cy: 426, rx: 0, ry: 0, fill: '#9CC9EC', opacity: .8 }));   // in the dish: a tap on the water is a tap on the dish
+        d.saltG = d.g.appendChild(S('g'));
         add(S('rect', { x: d.x - 60, y: 472, width: 120, height: 34, rx: 8, fill: '#fff', stroke: '#C9D3E0' }), S('text', { x: d.x, y: 495, 'text-anchor': 'middle', class: 'xp-lbl2' }, ['no salt', '1 spoon of salt', '2 spoons of salt'][d.k]));
         d.time = add(S('text', { x: d.x, y: 372, 'text-anchor': 'middle', class: 'xp-lbl2' }, ''));
         d.tg = K.target(d.g, [d.x - 100, 330, 200, 140], { label: 'dish ' + (d.k + 1), accept: it => it.kind === 'big' || it.kind === 'small' || it.kind === 'salt', take: it => drop(d, it) });
-        d.g.addEventListener('click', () => tapDish(d));
+        press(d.g, 'dish ' + (d.k + 1), () => tapDish(d));
       });
       // ice tray: three big cubes, two small ones (mixed up)
       add(S('rect', { x: 30, y: 60, width: 330, height: 110, rx: 14, fill: '#DDE7F2', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { x: 195, y: 190, 'text-anchor': 'middle', class: 'xp-sm2' }, 'ice cubes'));

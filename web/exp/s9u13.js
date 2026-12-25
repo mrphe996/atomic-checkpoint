@@ -25,19 +25,19 @@
       const K = dragKit(svg, api);
       // continents: Africa fixed on the right, South America to drag
       const AF = 'M0 -90l40 -10l60 20l20 40l-10 50l-30 60l-30 50l-30 10l-10 -50l-30 -40l-20 -40l10 -40z';
-      const africa = add(S('g', { transform: 'translate(400 150)' }, S('path', { d: AF, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), S('text', { x: 20, y: 0, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'Africa'), S('rect', { x: -20, y: -16, width: 30, height: 10, rx: 4, fill: '#2E8B3E', opacity: .9 })));
+      const africa = add(S('g', { transform: 'translate(400 150)' }, S('path', { d: AF, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), S('text', { x: 20, y: 16, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'Africa'), S('rect', { x: -20, y: -16, width: 30, height: 10, rx: 4, fill: '#2E8B3E', opacity: .9 })));
       const SA = 'M-20 -90l40 0l30 40l30 40l-20 40l-40 40l-20 50l-20 -10l0 -60l-20 -50l-10 -50z';
       const fitAt = [400 - 92, 150 + 6];
       const sa = K.item(add(S('g', {}, S('path', { d: SA, fill: '#B5D99C', stroke: '#3E7B2E', 'stroke-width': 2 }), S('text', { y: 10, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'S. America'), S('rect', { x: 52, y: -16, width: 30, height: 10, rx: 4, fill: '#2E8B3E', opacity: .9 }))), { label: 'South America', kind: 'sa', home: [140, 160] });
-      add(S('text', { x: 60, y: 276, class: 'xp-sm2' }, 'green band: Mesosaurus fossils'));
-      const fitT = K.target(null, [200, 40, 330, 250], { label: 'the coast of Africa', accept: it => it.kind === 'sa', take: async it => {
+      add(S('text', { x: 60, y: 44, class: 'xp-sm2' }, 'green band: Mesosaurus fossils'));
+      const fitT = K.target(null, [200, 40, 330, 250], { label: 'the coast of Africa', accept: it => it.kind === 'sa', at: () => [['the west coast of Africa', [fitAt[0] - 31, fitAt[1] - 31, 62, 62]]], take: async it => {
         if (Math.hypot(it.x - fitAt[0], it.y - fitAt[1]) > 45) return api.slip('Move it closer – fit the bulge of South America into the curve of Africa.'), false;
         await K.tween(it, fitAt, 250); it.lock = true; tone('clink');
         api.done('fit', 'The coasts fit like a jigsaw, and the same fossils are found on both. They were once joined – the plates have moved apart.'); return true; } });
       // plates cross-section
       const PX = 740, PY = 160;
       const magma = add(S('rect', { x: 560, y: PY + 20, width: 370, height: 60, fill: '#E2702A' }));
-      add(S('text', { x: 745, y: PY + 74, 'text-anchor': 'middle', style: 'font:700 12px system-ui;fill:#fff' }, 'mantle (convection currents)'));
+      add(S('text', { x: 745, y: PY + 74, 'text-anchor': 'middle', style: 'font:700 12px system-ui' }, 'mantle (convection currents)'));
       const plL = add(S('rect', { x: 560, y: PY - 20, width: 180, height: 40, fill: '#8A8F98', stroke: '#2F3B57', 'stroke-width': 2 })), plR = add(S('rect', { x: 740, y: PY - 20, width: 190, height: 40, fill: '#A9B4C2', stroke: '#2F3B57', 'stroke-width': 2 }));
       const feat = add(S('g')), pTxt = add(S('text', { x: PX, y: 36, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'two plates'));
       const st = { apart: false, together: false, trees: 0, green: false };

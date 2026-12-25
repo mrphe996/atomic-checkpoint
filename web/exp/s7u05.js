@@ -50,7 +50,7 @@
         if (st.day > 0) return false;
         if (b.damp) return api.slip(`${b.label} is already damp.`), false;
         await K.tween(it, [b.x + 40, b.y - 60], 200); tone('pour'); b.damp = true; b.drops.setAttribute('opacity', 1); api.say(`${b.label} is now damp.`); return false; } }));
-      SLOT.forEach(s => K.target(null, [s.x - 90, s.y - 75, 180, 150], { label: `a shelf in the ${s.t === 'cold' ? 'fridge' : 'warm cupboard'}`, accept: it => it.kind === 'bag', take: async it => {
+      SLOT.forEach(s => K.target(null, [s.x - 90, s.y - 75, 180, 150], { label: `a shelf in the ${s.t === 'cold' ? 'fridge' : 'warm cupboard'}, ${s.y < 300 ? 'top' : 'bottom'}`, accept: it => it.kind === 'bag', take: async it => {
         if (st.day > 0) return false;
         if (s.bag) return api.slip('That shelf already has a bag.'), false;
         s.bag = it; it.slot = s; await K.tween(it, [s.x, s.y], 220); tone('clink'); checkSetup(); return true; } }));
@@ -72,7 +72,7 @@
       }
       const ribbon = K.item(add(S('g', {}, S('path', { d: 'M-50 -16h100l-12 16l12 16h-100l12 -16z', fill: '#E2231A', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { x: 0, y: 5, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#fff!important;font-weight:700' }, 'most mould'))), { label: 'most mould ribbon', kind: 'ribbon', home: [300, 60] });
       const best = () => bags.find(b => cond(b) === 'warm,1');
-      SLOT.forEach(s => K.target(null, [s.x - 90, s.y - 75, 180, 150], { label: `the bag on a ${s.t} shelf`, accept: it => it.kind === 'ribbon', take: async it => {
+      SLOT.forEach(s => K.target(null, [s.x - 90, s.y - 75, 180, 150], { label: `the bag on the ${s.y < 300 ? 'top' : 'bottom'} ${s.t} shelf`, accept: it => it.kind === 'ribbon', take: async it => {
         if (!api.is('days')) return api.slip('Wait a week first – move the days slider to 7.'), false;
         if (s.bag !== best()) return api.slip('Look closely – which bag has the most green and blue spots?'), false;
         await K.tween(it, [s.x, s.y - 74], 200); it.lock = true; tone('clink');

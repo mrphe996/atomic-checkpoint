@@ -1,6 +1,6 @@
 /* Stage 9 · Unit 2 · Excretion – unit experiment: a kidney filter model */
 (function () {
-  const { tone, dragKit, sbutton, slider } = CamExp.kit;
+  const { tone, dragKit, sbutton, slider, press } = CamExp.kit;
   CamExp.add('stage9-unit02', {
     title: 'A model kidney',
     aim: 'Choose the right filter for a model kidney, reabsorb the useful glucose, and see how the water you drink changes your urine.',
@@ -51,7 +51,7 @@
         if (out.includes('cell') || out.includes('protein')) return api.slip('Blood cells and proteins went into the urine! These pores are too big. Press Start again and try another filter.');
         if (!out.length) return api.slip('Nothing got through – waste urea is stuck in the blood. These pores are too small. Press Start again and try another filter.');
         st.filtered = true; st.glucose = pass.filter(x => x[1] === 'glucose').map(x => x[0]);
-        st.glucose.forEach(g => { g.style.cursor = 'pointer'; g.setAttribute('stroke', '#2F3B57'); g.addEventListener('click', () => { if (!api.demoing) reabsorb(g); }); });
+        st.glucose.forEach(g => { g.setAttribute('stroke', '#2F3B57'); press(g, 'glucose particle', () => { if (!api.demoing) reabsorb(g); }); });
         api.done('filter', 'Small particles – glucose, urea and water – are filtered out. Cells and proteins stay in the blood. But glucose is useful!');
       }
       function anim(fs, ms) { return new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); fs.forEach(g => g(k)); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); }); }

@@ -1,6 +1,6 @@
 /* Stage 9 · Unit 3 · Variation and inheritance – unit experiment: natural selection of peppered moths */
 (function () {
-  const { tone, sbutton, notebook } = CamExp.kit;
+  const { tone, sbutton, notebook, press } = CamExp.kit;
   CamExp.add('stage9-unit03', {
     title: 'Peppered moths',
     aim: 'Be a hungry bird hunting moths on a tree, then watch over several generations how the moth population changes – first on pale bark, then on bark blackened by pollution.',
@@ -32,7 +32,7 @@
       function populate() {
         mothG.innerHTML = ''; st.moths = [];
         const n = 20, nd = Math.round(n * st.dark);
-        for (let i = 0; i < n; i++) { const dark = i < nd, x = api.rnd(190, 650), y = api.rnd(50, 490); const g = S('g', { transform: `translate(${x} ${y}) rotate(${api.rnd(-30, 30)})`, style: 'cursor:pointer' }, S('circle', { r: 18, fill: '#fff', 'fill-opacity': .01 }), mothArt(dark)); mothG.append(g); const m = { dark, g, x, y, alive: true }; g.addEventListener('pointerdown', () => { if (!api.demoing) eat(m); }); st.moths.push(m); }
+        for (let i = 0; i < n; i++) { const dark = i < nd, x = api.rnd(190, 650), y = api.rnd(50, 490); const g = S('g', { transform: `translate(${x} ${y}) rotate(${api.rnd(-30, 30)})`, style: 'cursor:pointer' }, S('circle', { r: 18, fill: '#fff', 'fill-opacity': .01 }), mothArt(dark)); mothG.append(g); const m = { dark, g, x, y, alive: true }; g.addEventListener('pointerdown', () => { if (!api.demoing) eat(m); }); press(g, dark ? 'dark moth' : 'pale moth', () => { if (!api.demoing) eat(m); }); g.setAttribute('tabindex', '-1'); st.moths.push(m); }
       }
       populate();
       function eat(m) { if (!st.hunting || !m.alive) return; m.alive = false; m.g.remove(); tone('clink'); caught.textContent = ++st.caught + ' caught'; }
@@ -46,7 +46,7 @@
       const huntB = sbutton(svg, 720, 340, 210, 'Hunt (8 seconds)', () => hunt(), api, { h: 42 });
       sbutton(svg, 720, 400, 210, 'Sooty bark (pollution)', () => pollute(), api, { h: 42 });
       async function hunt(auto) {
-        if (st.hunting) return; st.hunting = true; st.caught = 0; caught.textContent = '0 caught';
+        if (st.hunting) return; st.hunting = true; st.caught = 0; caught.textContent = '0 caught'; st.moths.forEach(m => m.g.setAttribute('tabindex', '0'));
         const T = api.demoing || auto ? 3500 : 8000, t0 = performance.now();
         if (auto) (async () => { const vis = st.moths.filter(m => m.dark !== st.sooty); for (const m of vis.slice(0, 6)) { await api.wait(T / 8); if (api.demoing && auto !== 'quiet') await auto([m.x, m.y]); eat(m); } })();
         while (performance.now() - t0 < T) { await api.wait(100); huntB.querySelector('text').textContent = 'Hunting… ' + Math.ceil((T - (performance.now() - t0)) / 1000) + ' s'; }

@@ -49,7 +49,7 @@
       const legs = (n, w, sp) => Array.from({ length: n }, (_, i) => { const k = Math.floor(i / 2), sd = i % 2 ? 1 : -1, x = -w / 2 + (k + .5) * w / (n / 2); return S('path', { d: `M${x} 0l${sd * 4} ${sd * sp}l${sd * 3} ${sd * 6}`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 2.5 }); });
       const ART = {
         beetle: () => [...legs(6, 34, 16), S('ellipse', { rx: 22, ry: 13, fill: '#3B7D4F', stroke: '#2F3B57', 'stroke-width': 2 }), S('circle', { cx: 24, cy: 0, r: 6, fill: '#2F3B57' })],
-        spider: () => [...legs(8, 34, 18), S('circle', { cx: -6, r: 13, fill: '#5A4636', stroke: '#2F3B57', 'stroke-width': 2 }), S('circle', { cx: 13, r: 7, fill: '#5A4636', stroke: '#2F3B57', 'stroke-width': 2 })],
+        spider: () => [...legs(8, 34, 16), S('circle', { cx: -6, r: 13, fill: '#5A4636', stroke: '#2F3B57', 'stroke-width': 2 }), S('circle', { cx: 13, r: 7, fill: '#5A4636', stroke: '#2F3B57', 'stroke-width': 2 })],
         centipede: () => [...legs(24, 70, 10), S('rect', { x: -38, y: -6, width: 76, height: 12, rx: 6, fill: '#B5652A', stroke: '#2F3B57', 'stroke-width': 2 })],
         snail: () => [S('path', { d: 'M-30 10h56q6 0 6 -6', fill: 'none', stroke: '#C9A56A', 'stroke-width': 8, 'stroke-linecap': 'round' }), S('circle', { cx: -4, cy: -6, r: 16, fill: '#D99A4E', stroke: '#2F3B57', 'stroke-width': 2 }), S('path', { d: 'M-4 -6m-9 0a9 9 0 1 1 9 9a5 5 0 1 1 -4 -5', fill: 'none', stroke: '#2F3B57', 'stroke-width': 2 })],
         worm: () => [S('path', { d: 'M-36 4q12 -16 24 0t24 0t24 -6', fill: 'none', stroke: '#E58AA0', 'stroke-width': 9, 'stroke-linecap': 'round' })],
@@ -62,14 +62,14 @@
       ];
       A.forEach((a, i) => {
         a.inner = S('g', { transform: a.tiny ? 'scale(.25)' : '' }, ...ART[a.id]());
-        a.it = K.item(add(S('g', {}, S('circle', { r: 34, fill: '#fff', 'fill-opacity': .01 }), a.inner)), { label: a.name, kind: 'animal', home: [116, 150 + i * 68] });
+        a.it = K.item(add(S('g', {}, S('circle', { r: 34, fill: '#fff', 'fill-opacity': .01 }), a.inner)), { label: a.name, kind: 'animal', home: [116, 146 + i * 67] });
         a.it.a = a; a.node = 'q1';
-        a.tag = add(S('text', { x: 116, y: 150 + i * 68 + 32, 'text-anchor': 'middle', class: 'xp-sm2' }, a.tiny ? 'mystery (very small)' : a.name));
+        a.tag = add(S('text', { x: 116, y: 146 + i * 67 + 32, 'text-anchor': 'middle', class: 'xp-sm2' }, a.tiny ? 'mystery (very small)' : a.name));
       });
-      const lens = K.item(add(S('g', {}, S('circle', { r: 22, fill: '#DDEFFA', 'fill-opacity': .5, stroke: '#2F3B57', 'stroke-width': 4 }), S('path', { d: 'M16 16l24 24', stroke: '#8C4F2A', 'stroke-width': 9, 'stroke-linecap': 'round' }))), { label: 'hand lens', kind: 'lens', home: [86, 84] });
+      const lens = K.item(add(S('g', {}, S('circle', { r: 22, fill: '#DDEFFA', 'fill-opacity': .5, stroke: '#2F3B57', 'stroke-width': 4 }), S('path', { d: 'M16 16l24 24', stroke: '#8C4F2A', 'stroke-width': 9, 'stroke-linecap': 'round' }))), { label: 'hand lens', kind: 'lens', home: [86, 80] });
       add(S('text', { x: 160, y: 90, 'text-anchor': 'middle', class: 'xp-sm2' }, 'hand lens'));
       const mite = A[5];
-      K.target(null, [56, 150 + 5 * 68 - 36, 120, 72], { label: 'the mystery animal', accept: it => it.kind === 'lens', take: async it => {
+      K.target(null, [56, 146 + 5 * 67 - 36, 120, 72], { label: 'the mystery animal', accept: it => it.kind === 'lens', take: async it => {
         if (mite.seen) return false; await K.tween(it, [mite.it.x, mite.it.y], 200); mite.seen = true; tone('clink');
         mite.inner.setAttribute('transform', 'scale(1)'); mite.tag.textContent = 'mystery: 8 legs'; api.say('Through the lens you can see it clearly: it has 8 legs. Now key it out.'); return false; } });
       const seen = [];

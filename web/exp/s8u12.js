@@ -1,6 +1,6 @@
 /* Stage 8 · Unit 12 · Energy resources – unit experiment: the power station chain, and powering a town with renewables */
 (function () {
-  const { tone, dragKit, sbutton } = CamExp.kit;
+  const { tone, dragKit, sbutton, press } = CamExp.kit;
   CamExp.add('stage8-unit12', {
     title: 'Power the town',
     aim: 'Put the stages of a fossil-fuel power station in order, then power a town using renewable energy resources on a sunny day and on a windy night.',
@@ -42,7 +42,7 @@
       // weather
       const W = { sunny: { solar: 30, wind: 5, hydro: 25, coal: 40 }, windy: { solar: 0, wind: 35, hydro: 25, coal: 40 } };
       let weather = 'sunny';
-      const sun = add(S('circle', { cx: 900, cy: 120, r: 26, fill: '#FFD84D' })), moon = add(S('circle', { cx: 900, cy: 120, r: 20, fill: '#F4F4F0', opacity: 0 }));
+      const sun = add(S('circle', { cx: 925, cy: 202, r: 26, fill: '#FFD84D' })), moon = add(S('circle', { cx: 925, cy: 202, r: 20, fill: '#F4F4F0', opacity: 0 }));
       const wBtn = { sunny: sbutton(svg, 560, 180, 170, 'Sunny, calm day', () => setW('sunny'), api, { h: 36 }), windy: sbutton(svg, 740, 180, 140, 'Windy night', () => setW('windy'), api, { h: 36 }) };
       wBtn.windy.querySelector('rect').setAttribute('fill', '#fff');
       function setW(w) { if (!api.is('sunny') && w === 'windy') return api.slip('First power the town on the sunny day.'); weather = w; sky.setAttribute('fill', w === 'sunny' ? '#DDEFFA' : '#24304A'); sun.setAttribute('opacity', w === 'sunny' ? 1 : 0); moon.setAttribute('opacity', w === 'sunny' ? 0 : 1); Object.entries(wBtn).forEach(([k, b]) => b.querySelector('rect').setAttribute('fill', k === w ? '#FFD84D' : '#fff')); tone('clink'); update(); }
@@ -54,10 +54,10 @@
         coal: () => [S('rect', { x: -24, y: -6, width: 48, height: 26, fill: '#8A5A3C', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: 8, y: -28, width: 10, height: 22, fill: '#8A5A3C', stroke: '#2F3B57' }), S('circle', { cx: 14, cy: -36, r: 7, fill: '#9AA6B8', opacity: .7 })]
       };
       const NAME = { solar: 'solar panels', wind: 'wind turbines', hydro: 'hydroelectric dam', coal: 'coal power station' };
-      const SRC = Object.keys(ICON).map((k, i) => { add(S('text', { x: 50 + (i % 2) * 85, y: 290 + Math.floor(i / 2) * 110 + 44, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, { solar: 'solar', wind: 'wind', hydro: 'hydro', coal: 'coal' }[k])); const it = K.item(add(S('g', {}, S('rect', { x: -40, y: -26, width: 80, height: 52, fill: '#fff', 'fill-opacity': .01 }), ...ICON[k]())), { label: NAME[k], kind: k, home: [50 + (i % 2) * 85, 290 + Math.floor(i / 2) * 110] }); it.tap = () => { const p = P.find(x => !x.k); if (p) place(p, k); }; return it; });
-      const P = Array.from({ length: 6 }, (_, i) => { const x = 230 + (i % 3) * 120, y = 320 + Math.floor(i / 3) * 110; const g = add(S('g', { class: 'xp-tap', style: 'cursor:pointer' }, S('rect', { x: x - 50, y: y - 40, width: 100, height: 84, rx: 10, fill: '#fff', 'fill-opacity': .5, stroke: '#7FA86A', 'stroke-dasharray': '6 5', 'stroke-width': 2 }))); const icon = add(S('g', { transform: `translate(${x} ${y - 4})` })); const out = add(S('text', { x, y: y + 38, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, '')); const p = { x, y, g, icon, out, k: null }; g.addEventListener('click', () => { if (!api.demoing && p.k) { p.k = null; p.icon.innerHTML = ''; tone('drip'); update(); } }); return p; });
+      const SRC = Object.keys(ICON).map((k, i) => { add(S('text', { x: 50 + (i % 2) * 85, y: 290 + Math.floor(i / 2) * 110 + 44, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, { solar: 'solar', wind: 'wind', hydro: 'hydro', coal: 'coal' }[k])); const it = K.item(add(S('g', {}, S('rect', { x: -40, y: -26, width: 80, height: 52, fill: '#fff', 'fill-opacity': .01 }), ...ICON[k]())), { label: NAME[k], kind: k, home: [50 + (i % 2) * 85, 290 + Math.floor(i / 2) * 110] }); it.tap = () => { const p = P.find(x => !x.k); if (!p) return false; place(p, k); }; return it; });   // no free plot: hold it, then tap the plot to change
+      const P = Array.from({ length: 6 }, (_, i) => { const x = 230 + (i % 3) * 120, y = 320 + Math.floor(i / 3) * 110; const g = add(S('g', { class: 'xp-tap', style: 'cursor:pointer' }, S('rect', { x: x - 50, y: y - 40, width: 100, height: 84, rx: 10, fill: '#fff', 'fill-opacity': .5, stroke: '#7FA86A', 'stroke-dasharray': '6 5', 'stroke-width': 2 }))); const icon = g.appendChild(S('g', { transform: `translate(${x} ${y - 4})` })); const out = g.appendChild(S('text', { x, y: y + 38, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, '')); const p = { x, y, g, icon, out, k: null }; press(g, `plot ${i + 1}: clear it`, () => { if (!api.demoing && p.k) { p.k = null; p.icon.innerHTML = ''; tone('drip'); update(); } }); return p; });
       function place(p, k) { p.k = k; p.icon.innerHTML = ''; p.icon.append(...ICON[k]()); tone('clink'); update(); }
-      const plotT = P.map(p => K.target(null, [p.x - 55, p.y - 45, 110, 90], { label: 'plot', accept: it => !!ICON[it.kind], take: async it => { place(p, it.kind); return false; } }));
+      const plotT = P.map((p, i) => K.target(null, [p.x - 55, p.y - 45, 110, 90], { label: 'plot ' + (i + 1), accept: it => !!ICON[it.kind], take: async it => { place(p, it.kind); return false; } }));
       // the town
       const houses = Array.from({ length: 6 }, (_, i) => add(S('g', { transform: `translate(${680 + (i % 3) * 60} ${330 + Math.floor(i / 3) * 70})` }, S('path', { d: 'M-20 0v-30l20 -18l20 18v30z', fill: '#F2C9A0', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { class: 'xp-win', x: -8, y: -24, width: 16, height: 14, fill: '#5B6577' }))));
       add(S('rect', { x: 660, y: 470, width: 220, height: 20, rx: 6, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 2 }));

@@ -32,7 +32,7 @@
       add(S('text', { x: 120, y: 170, 'text-anchor': 'middle', class: 'xp-sm2' }, 'iron nail'));
       const drop = K.item(add(S('g', {}, S('rect', { x: -7, y: -50, width: 14, height: 40, rx: 4, fill: '#BFE3F7', stroke: '#2F3B57', 'stroke-width': 2 }), S('path', { d: 'M-7 -10l7 12l7 -12z', fill: '#BFE3F7', stroke: '#2F3B57' }), S('rect', { x: -9, y: -66, width: 18, height: 18, rx: 6, fill: '#2F3B57' }))), { label: 'dropper of water', kind: 'drop', home: [300, 130] });
       add(S('text', { x: 300, y: 170, 'text-anchor': 'middle', class: 'xp-sm2' }, 'dropper'));
-      const rockT = K.target(null, [30, 230, 440, 110], { label: 'the rocks', accept: it => it.kind === 'nail' || it.kind === 'drop', take: async it => {
+      const rockT = K.target(null, [30, 230, 440, 110], { label: 'the rocks', accept: it => it.kind === 'nail' || it.kind === 'drop', at: () => R.map(r => [r.n, [r.x - 55, 230, 110, 110]]), take: async it => {
         const r = R.reduce((a, b) => Math.abs(b.x - it.x) < Math.abs(a.x - it.x) ? b : a);
         await K.tween(it, [r.x, 255], 150);
         if (it.kind === 'nail') { if (r.s != null) return api.slip(`You already scratch-tested the ${r.n}.`), false; tone('clink'); r.s = !r.hard; if (r.s) r.g.append(S('path', { d: `M${r.x - 20} 270l40 8`, stroke: '#7A5230', 'stroke-width': 3 })); api.say(r.s ? `The nail scratches the ${r.n}: it is soft.` : `No scratch on the ${r.n}: it is hard.`); }
@@ -46,7 +46,7 @@
       SO.forEach((s, i) => { s.x = 590 + i * 130; add(S('path', { d: `M${s.x - 45} 200h90l-38 60v30h-14v-30z`, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: `M${s.x - 38} 206h76l-28 40h-20z`, fill: s.col })); s.lvl = add(S('rect', { x: s.x - 26, y: 470, width: 52, height: 0, fill: '#9CC9EC' })); add(S('path', { d: `M${s.x - 28} 330v142h56v-142`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 }), S('text', { x: s.x, y: 500, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, s.n)); s.t = add(S('text', { x: s.x, y: 320, 'text-anchor': 'middle', class: 'xp-sm2' }, '')); });
       const jug = K.item(add(S('g', {}, S('path', { d: 'M-24 -30h40l6 50h-52z', fill: '#BFE3F7', stroke: '#2F3B57', 'stroke-width': 2 }), S('path', { d: 'M16 -20q20 4 10 24', fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 }))), { label: 'jug of water', kind: 'jug', home: [720, 100] });
       add(S('text', { x: 720, y: 140, 'text-anchor': 'middle', class: 'xp-sm2' }, '100 ml of water'));
-      const soilT = K.target(null, [530, 170, 400, 140], { label: 'the soils', accept: it => it.kind === 'jug', take: async it => {
+      const soilT = K.target(null, [530, 170, 400, 140], { label: 'the soils', accept: it => it.kind === 'jug', at: () => SO.map(s => [s.n, [s.x - 65, 170, 130, 140]]), take: async it => {
         const s = SO.reduce((a, b) => Math.abs(b.x - it.x) < Math.abs(a.x - it.x) ? b : a);
         if (s.done) return api.slip(`You already tested the ${s.n}.`), false;
         await K.tween(it, [s.x - 10, 180], 200); tone('pour');

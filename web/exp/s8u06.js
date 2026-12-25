@@ -36,7 +36,7 @@
       const T = [0, 1, 2, 3].map(i => { const x = 335 + i * 95; add(S('path', { d: `M${x - 18} 220v100a18 18 0 0 0 36 0v-100z`, fill: '#DDF1E0' })); const t = { x, m: null, g: add(S('g')) }; add(S('path', { d: `M${x - 20} 110v210a20 20 0 0 0 40 0v-210`, fill: 'none', stroke: '#2F3B57', 'stroke-width': 3 })); t.lbl = add(S('text', { x, y: 380, 'text-anchor': 'middle', class: 'xp-sm2' }, '')); return t; });
       // the metals
       M.forEach(m => { m.it = K.item(add(S('g', {}, S('rect', { x: -14, y: -8, width: 28, height: 16, rx: 4, fill: m.col, stroke: '#2F3B57', 'stroke-width': 2 }))), { label: m.n, kind: 'metal', home: m.home }); m.it.m = m; m.tag = add(S('text', { x: m.home[0], y: m.home[1] + 30, 'text-anchor': 'middle', class: 'xp-sm2' }, m.n)); });
-      const tubeT = K.target(null, [290, 100, 380, 250], { label: 'the test tubes', accept: it => it.kind === 'metal', take: async it => {
+      const tubeT = K.target(null, [290, 100, 380, 250], { label: 'the test tubes', accept: it => it.kind === 'metal', at: () => T.map((t, i) => ['test tube ' + (i + 1), [t.x - 47, 100, 94, 250]]), take: async it => {
         if (!safe.safe()) return false;
         const t = T.reduce((a, b) => Math.abs(b.x - it.x) < Math.abs(a.x - it.x) ? b : a), m = it.m;
         if (t.m) return api.slip('That tube is already used. Pick an empty one.'), false;

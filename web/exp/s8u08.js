@@ -52,7 +52,7 @@
       // the seesaw
       const PX = 560, PY = 470, STEP = 50;   // one step = 0.1 m and 1 kg weighs 10 N, so kg × steps = moment in N m
       add(S('path', { d: `M${PX} ${PY}l-26 46h52z`, fill: '#5B6577' }), S('text', { x: PX, y: PY + 64, 'text-anchor': 'middle', class: 'xp-sm2' }, 'pivot'));
-      const beam = add(S('g', {}, S('rect', { x: -5.4 * STEP, y: -8, width: 10.8 * STEP, height: 12, rx: 4, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), ...[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].map(d => S('text', { x: d * STEP, y: 20, 'text-anchor': 'middle', style: 'font:600 11px system-ui;fill:#7A5230' }, '0.' + Math.abs(d) + (Math.abs(d) === 5 ? ' m' : '')))));
+      const beam = add(S('g', {}, S('rect', { x: -5.4 * STEP, y: -8, width: 10.8 * STEP, height: 12, rx: 4, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), ...[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].map(d => S('text', { x: d * STEP, y: 20, 'text-anchor': 'middle', style: 'font:600 11px system-ui' }, '0.' + Math.abs(d) + (Math.abs(d) === 5 ? ' m' : '')))));
       const massG = (kg, col) => S('g', {}, S('rect', { x: -14 - kg * 3, y: -26 - kg * 6, width: 28 + kg * 6, height: 26 + kg * 6, rx: 4, fill: col, stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: -10 - kg * 3, 'text-anchor': 'middle', style: 'font:700 12px system-ui;fill:#fff' }, kg * 10 + ' N'));
       const fixed = { kg: 2, d: -3, g: add(massG(2, '#5B6577')) };
       const W = [1, 2, 3].map((kg, i) => { const it = K.item(add(massG(kg, ['#2363AE', '#2E8B3E', '#8C4F8A'][i])), { label: kg * 10 + ' N weight', kind: 'mass', home: [130 + i * 70, 500] }); it.kg = kg; it.d = null; return it; });
@@ -68,7 +68,7 @@
       }
       raf = requestAnimationFrame(frame);
       W.forEach(w => { w.pick = () => { w.d = null; }; });
-      const beamT = K.target(null, [PX - 6 * STEP, PY - 120, 12 * STEP, 160], { label: 'the seesaw', accept: it => it.kind === 'mass', take: async it => {
+      const beamT = K.target(null, [PX - 5.5 * STEP, PY - 120, 11 * STEP, 160], { label: 'the seesaw', accept: it => it.kind === 'mass', at: () => [1, 2, 3, 4, 5, 0, -1, -2, -3, -4, -5].map(d => [d ? `0.${Math.abs(d)} m on the ${d > 0 ? 'right' : 'left'}` : 'the pivot', [PX + (d - .5) * STEP, PY - 120, STEP, 160]]), take: async it => {
         const d = Math.round((it.x - PX) / STEP);
         if (d === 0 || Math.abs(d) > 5) return api.slip('Put the weight on one of the marks on the beam.'), false;
         if (d < 0) return api.slip('Put the weights on the right side, to balance the 20 N on the left.'), false;

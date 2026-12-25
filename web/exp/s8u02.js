@@ -1,6 +1,6 @@
 /* Stage 8 · Unit 2 · Human body systems – unit experiment: a bell-jar lung model and pulse rate after exercise */
 (function () {
-  const { tone, sbutton, notebook } = CamExp.kit;
+  const { tone, sbutton, notebook, press } = CamExp.kit;
   CamExp.add('stage8-unit02', {
     title: 'Breathing and pulse rate',
     aim: 'Use a bell-jar model to see how the diaphragm makes the lungs fill, then measure a pulse rate at rest and after exercise.',
@@ -30,13 +30,13 @@
       const lungs = [-1, 1].map(s => add(S('ellipse', { cx: JX + s * 46, cy: 240, rx: 20, ry: 24, fill: '#E58AA0', stroke: '#B0475E', 'stroke-width': 2 })));
       add(S('text', { x: JX - 100, y: 320, class: 'xp-sm2' }, 'balloons = lungs'));
       const sheet = add(S('path', { d: '', fill: '#C98A2A', 'fill-opacity': .35, stroke: '#7A5230', 'stroke-width': 4 }));
-      const handle = add(S('g', { style: 'cursor:grab' }, S('path', { d: 'M0 0v34', stroke: '#2F3B57', 'stroke-width': 4 }), S('circle', { cy: 44, r: 16, fill: '#FFD84D', stroke: '#2F3B57', 'stroke-width': 3 })));
+      const handle = add(S('g', { class: 'xp-tap', tabindex: 0, role: 'slider', 'aria-label': 'handle of the rubber sheet: arrow down pulls, arrow up pushes', 'aria-valuemin': 0, 'aria-valuemax': 100 }, S('path', { d: 'M0 0v34', stroke: '#2F3B57', 'stroke-width': 4 }), S('circle', { cy: 44, r: 16, fill: '#FFD84D', stroke: '#2F3B57', 'stroke-width': 3 })));
       add(S('text', { x: JX + 120, y: 470, class: 'xp-sm2' }, 'rubber sheet = diaphragm'));
       const arrowTxt = add(S('text', { x: JX, y: 40, 'text-anchor': 'middle', class: 'xp-lbl2' }, ''));
       const st = { pull: 0, down: false, beats: 0, counting: false, taps: 0, rate: api.rnd(66, 78), jogged: false };
       function setPull(p) {
         st.pull = Math.max(0, Math.min(1, p)); const d = st.pull * 60;
-        sheet.setAttribute('d', `M${JX - 110} ${BOT}Q${JX} ${BOT + d * 1.6} ${JX + 110} ${BOT}`); handle.setAttribute('transform', `translate(${JX} ${BOT + d * .8})`);
+        sheet.setAttribute('d', `M${JX - 110} ${BOT}Q${JX} ${BOT + d * 1.6} ${JX + 110} ${BOT}`); handle.setAttribute('transform', `translate(${JX} ${BOT + d * .8})`); handle.setAttribute('aria-valuenow', Math.round(st.pull * 100));
         lungs.forEach(l => { l.setAttribute('rx', 20 + st.pull * 18); l.setAttribute('ry', 24 + st.pull * 22); });
         arrowTxt.textContent = st.pull > .6 ? 'air rushes in ↓' : st.pull < .15 && st.down ? 'air is pushed out ↑' : '';
         if (st.pull > .9) st.down = true;
@@ -47,6 +47,7 @@
       handle.addEventListener('pointerdown', e => { if (api.demoing) return; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; drag = { y: pt.matrixTransform(svg.getScreenCTM().inverse()).y, p: st.pull }; handle.setPointerCapture(e.pointerId); });
       handle.addEventListener('pointermove', e => { if (!drag) return; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const y = pt.matrixTransform(svg.getScreenCTM().inverse()).y; setPull(drag.p + (y - drag.y) / 48); });
       handle.addEventListener('pointerup', () => { drag = null; });
+      handle.addEventListener('keydown', e => { const d = { ArrowDown: .25, ArrowUp: -.25 }[e.key]; if (!d || api.demoing) return; e.preventDefault(); setPull(st.pull + d); });
       // the person and the wrist
       const PX = 690;
       const body = add(S('g', {}, S('circle', { cx: PX, cy: 130, r: 34, fill: '#F2C9A0', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: `M${PX - 46} 330v-120q0 -40 46 -40q46 0 46 40v120z`, fill: '#2363AE', stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: `M${PX - 30} 330v110M${PX + 30} 330v110`, stroke: '#2F3B57', 'stroke-width': 18, 'stroke-linecap': 'round' }), S('path', { d: `M${PX + 46} 200l80 60`, stroke: '#F2C9A0', 'stroke-width': 18, 'stroke-linecap': 'round' })));
@@ -63,7 +64,7 @@
         raf = requestAnimationFrame(frame);
       }
       raf = requestAnimationFrame(frame);
-      wrist.addEventListener('click', () => { if (!api.demoing) tap(); });
+      press(wrist, 'wrist: tap each beat', () => { if (!api.demoing) tap(); });
       function tap() { if (!st.counting) return api.slip('Press "Count for 10 s" first, then tap each beat.'); st.taps++; tapTxt.textContent = st.taps + ' beats'; tone('drip'); }
       async function count() {
         if (st.counting) return;

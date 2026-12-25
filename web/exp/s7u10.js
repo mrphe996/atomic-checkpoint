@@ -31,7 +31,7 @@
       // stand and newton meter: 0–10 N, 20 px a newton
       const MX = 230, M0 = 110, PXN = 20;
       add(S('path', { d: 'M90 515v-450h160', fill: 'none', stroke: '#5B6577', 'stroke-width': 10 }), S('rect', { x: 60, y: 505, width: 90, height: 14, fill: '#5B6577' }), S('path', { d: `M${MX} 65v20`, stroke: '#2F3B57', 'stroke-width': 3 }));
-      add(S('rect', { x: MX - 22, y: 84, width: 84, height: 232, rx: 8, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }));
+      add(S('rect', { x: MX - 22, y: 84, width: 84, height: 240, rx: 8, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 3 }));
       for (let n = 0; n <= 10; n++) add(S('path', { d: `M${MX - 22} ${M0 + n * PXN}h12`, stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { x: MX + 30, y: M0 + n * PXN + 5, class: 'xp-sm2' }, n + (n === 10 ? ' N' : '')));
       const spring = add(S('path', { d: '', fill: 'none', stroke: '#8A94A6', 'stroke-width': 3 }));
       const ptr = add(S('path', { d: '', fill: '#E2231A' }));
@@ -50,7 +50,7 @@
       // the masses (100 g, 200 g, 500 g)
       const MASS = [100, 200, 500].map((g, i) => {
         const h = 20 + g / 20;
-        const it = K.item(add(S('g', {}, S('path', { d: `M10 0v-8`, stroke: '#2F3B57', 'stroke-width': 3 }), S('rect', { x: -12, y: 0, width: 44, height: h, rx: 4, fill: '#8A94A6', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { x: 10, y: h / 2 + 5, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#fff!important;font-weight:700' }, g + ' g'))), { label: g + ' g mass', kind: 'mass', home: [320 + i * 56, 470 - h] });
+        const it = K.item(add(S('g', {}, S('path', { d: `M10 0v-8`, stroke: '#2F3B57', 'stroke-width': 3 }), S('rect', { x: -12, y: 0, width: 44, height: h, rx: 4, fill: '#8A94A6', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { x: 10, y: h / 2 + 5, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, g + ' g'))), { label: g + ' g mass', kind: 'mass', home: [320 + i * 56, 470 - h] });
         it.g0 = g; it.res = {}; return it;
       });
       const rowM = m => nb.row(m.g0, [m.g0 + ' g', m.res.earth != null ? m.res.earth.toFixed(1) + ' N' : null, m.res.moon != null ? m.res.moon.toFixed(1) + ' N' : null]);
@@ -58,7 +58,7 @@
       const hookT = K.target(null, [MX - 60, 300, 120, 220], { label: 'the hook of the newton meter', accept: it => it.kind === 'mass', take: async it => {
         if (st.hung && st.hung !== it) { const old = st.hung; st.hung = null; old.back(); }
         st.hung = it; meter(shown); tone('clink'); await weigh(); return true; } });
-      MASS.forEach(m => { const back = m.back; m.back = () => { if (st.hung === m) { st.hung = null; settle(0); } return back(); }; m.tap = () => { if (st.hung === m) m.back(); }; });
+      MASS.forEach(m => { const back = m.back; m.back = () => { if (st.hung === m) { st.hung = null; settle(0); } return back(); }; m.tap = () => st.hung === m && m.back(); });
       async function weigh() {
         const m = st.hung; if (!m) return settle(0);
         const N = Math.round(m.g0 / 1000 * G[st.where] * 100) / 100; await settle(N);

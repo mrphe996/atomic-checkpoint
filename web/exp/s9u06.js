@@ -32,7 +32,7 @@
       const W = MET.map((m, r) => { add(S('text', { x: X0 - 80, y: Y0 + r * DY + 5, 'text-anchor': 'end', class: 'xp-sm2', style: 'font-weight:700' }, m.n)); return SOL.map((s, c) => ({ m, s, x: X0 + c * DX, y: Y0 + r * DY, well: add(S('circle', { cx: X0 + c * DX, cy: Y0 + r * DY, r: 32, fill: s.col, stroke: '#9AA6B8', 'stroke-width': 2 })), done: false, same: m.s === s.s })); });
       W.flat().filter(w => w.same).forEach(w => add(S('text', { x: w.x, y: w.y + 5, 'text-anchor': 'middle', class: 'xp-sm2' }, '—')));
       const items = MET.map((m, i) => { const it = K.item(add(S('g', {}, S('rect', { x: -16, y: -10, width: 32, height: 20, rx: 4, fill: m.col, stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: 32, 'text-anchor': 'middle', class: 'xp-sm2', style: 'font-weight:700' }, m.n))), { label: m.n, kind: 'metal', home: [820, 110 + i * 100] }); it.m = m; return it; });
-      const tileT = K.target(null, [X0 - 70, Y0 - 50, DX * 3 + 10, DY * 4 + 20], { label: 'the spotting tile', accept: it => it.kind === 'metal', take: async it => {
+      const tileT = K.target(null, [X0 - 70, Y0 - 50, DX * 3 + 10, DY * 4 + 20], { label: 'the spotting tile', accept: it => it.kind === 'metal', at: () => SOL.map((s, c) => [s.n, [X0 + (c - .5) * DX, Y0 - 50, DX, DY * 4 + 20]]), take: async it => {
         if (!safe.safe()) return false;
         const c = Math.max(0, Math.min(2, Math.round((it.x - X0) / DX))), w = W[MET.indexOf(it.m)][c];
         if (w.same) return api.slip(`That is ${it.m.n} in its own solution – nothing can happen. Try another column.`), false;

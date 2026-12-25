@@ -39,7 +39,7 @@
         row(c);
       });
       add(S('text', { x: 450, y: 70, 'text-anchor': 'middle', class: 'xp-sm2' }, 'solids to add'));
-      const cupT = K.target(null, [210, 180, 480, 280], { label: 'the cups', accept: it => it.kind === 'solid', take: async it => {
+      const cupT = K.target(null, [210, 180, 480, 280], { label: 'the cups', accept: it => it.kind === 'solid', at: () => C.map(c => ['cup ' + c.id, [c.x - 60, 180, 120, 280]]), take: async it => {
         if (!safe.safe()) return false;
         const cup = C.reduce((a, b) => Math.abs(b.x - it.x) < Math.abs(a.x - it.x) ? b : a), c = it.c;
         if (cup !== c) return api.slip(`The ${c.sol} goes in cup ${c.id} – read the labels.`), false;

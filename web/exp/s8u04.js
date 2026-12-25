@@ -1,6 +1,6 @@
 /* Stage 8 · Unit 4 · The structure of an atom – unit experiment: build atoms from protons, neutrons and electrons */
 (function () {
-  const { tone, dragKit } = CamExp.kit;
+  const { tone, dragKit, press } = CamExp.kit;
   const EL = ['', 'hydrogen H', 'helium He', 'lithium Li', 'beryllium Be', 'boron B', 'carbon C', 'nitrogen N', 'oxygen O', 'fluorine F', 'neon Ne', 'sodium Na', 'magnesium Mg', 'aluminium Al'];
   CamExp.add('stage8-unit04', {
     title: 'Build an atom',
@@ -42,18 +42,19 @@
       const P = add(S('g'));
       function panel() {
         P.innerHTML = '';
-        const name = EL[st.p] || (st.p ? 'element ' + st.p : 'nothing yet'), q = st.p - st.e;
+        const name = EL[st.p] || (st.p ? 'element ' + st.p : 'empty'), q = st.p - st.e;
         P.append(S('rect', { x: 720, y: 60, width: 220, height: 300, rx: 14, fill: '#1F2840', stroke: '#3B4766', 'stroke-width': 2 }),
           S('text', { x: 830, y: 100, 'text-anchor': 'middle', style: 'font:800 26px system-ui;fill:#FFD84D' }, name.split(' ')[1] || '?'),
           S('text', { x: 830, y: 128, 'text-anchor': 'middle', class: 'xp-lbl2', style: 'fill:#fff!important' }, name.split(' ')[0]),
           ...[['protons', st.p], ['neutrons', st.n], ['electrons', st.e], ['mass number', st.p + st.n], ['charge', q === 0 ? '0 (neutral)' : (q > 0 ? '+' : '−') + Math.abs(q) + ' (an ion)']].map(([a, b], i) => S('text', { x: 740, y: 170 + i * 36, class: 'xp-lbl2', style: 'fill:#C9D3E0!important' }, `${a}: ${b}`)));
       }
+      const out = (b, k, stop) => { const f = () => { if (!api.demoing) change(k, -1); }; if (stop) press(b, `take out one ${{ p: 'proton', n: 'neutron', e: 'electron' }[k]}`, f); else b.addEventListener('click', f); b.style.cursor = 'pointer'; return b; };   // one stop for the tab key per kind
       function draw() {
         nucG.innerHTML = ''; eG.innerHTML = '';
         const nuc = []; for (let i = 0; i < Math.max(st.p, st.n); i++) { if (i < st.p) nuc.push('p'); if (i < st.n) nuc.push('n'); }
-        nuc.forEach((k, i) => { const r = 6 * Math.sqrt(i), a = i * 2.4; const b = ball(k, CX + Math.cos(a) * r, CY + Math.sin(a) * r, 10); b.style.cursor = 'pointer'; b.addEventListener('click', () => { if (!api.demoing) change(k, -1); }); nucG.append(b); });
+        nuc.forEach((k, i) => { const r = 6 * Math.sqrt(i), a = i * 2.4; nucG.append(out(ball(k, CX + Math.cos(a) * r, CY + Math.sin(a) * r, 10), k, i === nuc.lastIndexOf(k))); });
         // in the guide: a ring around the one outer electron of neutral sodium
-        let left = st.e; SHR.forEach((R, s) => { const n = Math.min(CAP[s], left); left -= n; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI - Math.PI / 2, b = ball('e', CX + Math.cos(a) * R, CY + Math.sin(a) * R, 9); if (api.demoing && s === 2 && st.e === 11 && st.p === 11) b.append(S('circle', { r: 17, fill: 'none', stroke: '#FFD84D', 'stroke-width': 3 })); b.style.cursor = 'pointer'; b.addEventListener('click', () => { if (!api.demoing) change('e', -1); }); eG.append(b); } });
+        let left = st.e; SHR.forEach((R, s) => { const n = Math.min(CAP[s], left); left -= n; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI - Math.PI / 2, b = ball('e', CX + Math.cos(a) * R, CY + Math.sin(a) * R, 9); if (api.demoing && s === 2 && st.e === 11 && st.p === 11) b.append(S('circle', { r: 17, fill: 'none', stroke: '#FFD84D', 'stroke-width': 3 })); eG.append(out(b, 'e', !left && i === n - 1)); } });
         panel();
       }
       function change(k, d) {

@@ -63,7 +63,7 @@
       const glow = add(S('circle', { cx: cx + 100, cy, r: 46, fill: '#FFE07A', opacity: 0 }));
       const bulb = K.item(add(S('g', {}, S('circle', { r: 22, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 2 }), S('path', { d: 'M-8 4l4 -8l4 8l4 -8l4 8', fill: 'none', stroke: '#8A94A6', 'stroke-width': 2 }))), { label: 'bulb', kind: 'bulb', home: [840, 120] });
       const st = {};
-      const slotT = (kind, xy, box) => K.target(null, [xy[0] - 40, xy[1] - 45, 80, 90], { label: kind === 'cell' ? 'the cell gap' : 'the bulb gap', accept: () => true, take: async it => {
+      const slotT = (kind, xy, box) => K.target(null, [xy[0] - 40, xy[1] - 45, 80, 90], { label: kind === 'cell' ? 'the cell gap' : 'the bulb gap', accept: it => it === cell || it === bulb, take: async it => {
         if (it.kind !== kind) return api.slip(`The ${it.kind} goes in the other gap.`), false;
         await K.tween(it, xy, 150); it.lock = true; st[kind] = 1; box.setAttribute('opacity', 0); tone('clink');
         api.say(st.cell && st.bulb ? 'The circuit is complete except for the switch. Press Switch.' : 'Good. Now the other gap.'); return true; } });
