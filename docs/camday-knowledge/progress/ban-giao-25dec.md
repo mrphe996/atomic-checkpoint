@@ -3,6 +3,7 @@
 Theo “Sửa 20 mã còn trượt và kiểm lại bản thử ngày 25/12/2026”. Mốc so sánh “trước” là `d7b84f99`. **Chưa nhập staging, không đổi bản chính, không thu giọng, không đưa phim lên kho, không đụng dữ liệu người học.**
 
 - Trang thử: https://atomic-checkpoint-git-codex-fix-24dec-mrphe996s-projects.vercel.app (máy chủ riêng `api-trial`). Đường dẫn dạng `#vw-4-1` mở đúng bài sau khi đã đăng nhập và chọn khoá, unit.
+- Trang thử đã dựng xong với commit `2a258f08`; `api-trial` chạy mã của nhánh này, tự chấm lại 762 đề bằng đáp án của chính nó: 0 đề thiếu điểm.
 - Đã thử thế nào: trình duyệt tự động trên bản chạy ở máy làm việc, với **dữ liệu mô phỏng và phim giả** (đúng độ dài, không có hình). Chưa mở trang thử bằng trình duyệt thật, chưa dùng tài khoản học sinh thật. Phần nào chỉ có mã thì ghi rõ.
 - Tệp này nằm trong kho mã công khai nên không ghi đáp án của Unit Test.
 
@@ -10,8 +11,8 @@ Theo “Sửa 20 mã còn trượt và kiểm lại bản thử ngày 25/12/2026
 
 | Mã | Chỗ xem | Trước (`d7b84f99`) | Sau | Phép thử (kết quả) | Commit | Phim |
 |---|---|---|---|---|---|---|
-| L31 | Khách, ESL 2, 3, 4, 5 → Unit 1 → 1.1 → Play | Nút chuyển sang Pause, đứng ở 0:00. ESL 2 có nút Start mở 1.0 đang khoá. Cổng phim đoán bài từ tên tệp: `e2/2-1` thành bài 2.1, `b1-1` bị từ chối (400) | Cổng tra danh sách `media/open.js` làm từ chính dữ liệu bài học: 58 phim mở cho khách, 124 cho tài khoản thường, còn lại vẫn khoá. Nút Start, Next, bản đồ và Course của khách mở đúng 1.1. Trình phát ghi “Loading the film…”, khi hỏng ghi “The film did not load.” và nút Try again; chỉ tua khi đã có độ dài; nhật ký chỉ ghi tên tệp và lý do | `test_media.mjs` (mọi phim của mọi bài), `e2e_film_load.py` 9/9, `e2e_guest_topic.py` 6/6 | 7673a31e | **Chỉ có mã. Bốn phim này chưa phát được trên trang thử**: trang thử hỏi cổng phim của bản chính, cổng đó chưa cập nhật (mục 3) |
-| T03 | Science 8 → 9.2, 28,47 s | 4 câu đúng bị loại, 7 câu sai được nhận trong 40 ca | Chỉ nhận lý do khi mọi ý trong câu là ý đúng đã biết và đúng bể. Câu chưa nhận ra: học sinh chọn lý do ở bước riêng, không mất lượt | 40 ca của Codex: 40/40; thêm 158 câu tự đặt; `stop_answers.mjs` 351 câu; `e2e_reason_step.py` 11/11 | bbe7d224 | 0 s |
+| L31 | Khách, ESL 2, 3, 4, 5 → Unit 1 → 1.1 → Play | Nút chuyển sang Pause, đứng ở 0:00. ESL 2 có nút Start mở 1.0 đang khoá. Cổng phim đoán bài từ tên tệp: `e2/2-1` thành bài 2.1, `b1-1` bị từ chối (400) | Cổng tra danh sách `media/open.js` làm từ chính dữ liệu bài học: 58 phim mở cho khách, 124 cho tài khoản thường, còn lại vẫn khoá. Nút Start, Next, bản đồ và Course của khách mở đúng 1.1. Trình phát ghi “Loading the film…”, khi hỏng ghi “The film did not load.” và nút Try again; chỉ tua khi đã có độ dài; nhật ký chỉ ghi tên tệp và lý do | `test_media.mjs` (mọi phim của mọi bài), `e2e_film_load.py` 9/9, `e2e_guest_topic.py` 6/6 | 7673a31e | **Chỉ có mã. Bốn phim này chưa phát được trên trang thử**: trang thử hỏi cổng phim của bản chính, cổng đó chưa cập nhật (mục 3). Hỏi cổng như một khách, 25/12 12:10: 23/27 phim bài 1.1 được cấp liên kết; ESL 2 trả 401, ESL 3, 4, 5 trả 400 |
+| T03 | Science 8 → 9.2, 28,47 s | 4 câu đúng bị loại, 7 câu sai được nhận trong 40 ca | Chỉ nhận lý do khi mọi ý trong câu là ý đúng đã biết và đúng bể. Câu chưa nhận ra: học sinh chọn lý do ở bước riêng, không mất lượt | 40 ca của Codex: 40/40; thêm 158 câu tự đặt; `stop_answers.mjs` 354 câu; `e2e_reason_step.py` 11/11 | bbe7d224, 2a258f08 | 0 s |
 | T04 | Science 7 → 11.3, 112,11 s | 1 câu đúng bị loại, 3 câu sai được nhận | Như trên: xét đúng bóng nào, có phủ định hay không, hai ý không được trái nhau. Ví dụ 8%, 21%, 31% đổi cùng phim mới, chưa đổi ở trang thử | như T03 | bbe7d224 | 0 s |
 | L34 | ESL 2 → 2.2 và Unit Test 2 | Người học xong bằng phim cũ: 35 XP thành 55 sau hai câu ôn. Hồ sơ thiếu bài vẫn được bật đồng hồ thi | 35 vẫn là 35. `start-test` hỏi cùng một bộ điều kiện với `submit-test` trước khi ghi giờ | `unit-gate.test.mjs` 10/10: hai hồ sơ đủ bắt đầu và nộp được, ba hồ sơ thiếu bị chặn, không có bản ghi giờ. `e2e_esl_jobs.py` 25/25; 48 ca Redo nằm trong `e2e_redo.py` 59/59 | 058d66cd | 0 s |
 | E103 | ESL 8 → 6.7 | Trước giây 53,78 không chỗ nào nói Lan ở đâu | Từ 24,75 đến 51,3 s có dòng trên hình: “The account begins: ‘My name is Lan and I live in Bac Kan.’”. Dòng tắt trước khi câu hỏi hiện | `e2e_core_stops.py`: không mở Read | f750680b | 0 s |
@@ -43,7 +44,7 @@ Theo “Sửa 20 mã còn trượt và kiểm lại bản thử ngày 25/12/2026
 ## 3. Chờ thầy Nghĩa quyết định
 
 1. **Cổng phim của bản chính** (hàm `media`): cần cập nhật thì L31 mới phát được trên trang thử. Chi tiết gửi riêng thầy Nghĩa.
-2. 49 phim đã sửa: chưa vào kho thử, trang thử vẫn phát phim cũ. Dữ liệu bài đi kèm ở nhánh `films-24dec`.
+2. 49 phim đã sửa: chưa vào kho thử, trang thử vẫn phát phim cũ. Dữ liệu bài đi kèm, đã nối với 20 mã này, ở nhánh `films-24dec` (`454eba6d`).
 3. Sáu bài Science vượt mức 30 giây hoặc 15%: Science 7 11.3 và 13.1, Science 8 1.1 và 6.2, Science 9 5.1 và 13.1. Không làm thêm gì.
 4. Science 7 9.4, 122,65 s: câu “Watch two clear solutions mix.” cần thu giọng.
 5. X6 · Science 8 Unit 4: bản nháp chờ thay tệp.
