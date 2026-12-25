@@ -77,6 +77,7 @@
           if (!bulb.slot) return { from: [bulb.x, bulb.y], to: [SL[1].x, SL[1].y], say: 'Swap in the bulb.' };
           return { from: [sw.x, sw.y], say: 'Tap the switch to close it.' };
         }
+        if (amm.slot && sw.slot && !sw.closed) return { from: [sw.x, sw.y], say: 'Tap the switch to close it.' };
         if (mid === 'amm') { const s = wire.slot || SL.find(x => !x.cell && x.items[0] !== bulb && x.items[0] !== sw); return { from: [amm.x, amm.y], to: [s.x, s.y], say: 'Drag the ammeter into this gap, in place of the wire.' }; }
         const free = cells.find(c => !c.slot); const n = SL[0].items.length;
         return free && !seen[n + 1] ? { from: [free.x, free.y], to: [SL[0].x, SL[0].y], say: 'Add another cell to the holder.' } : { from: [SL[0].items[0].x, SL[0].items[0].y], say: 'Tap a cell to take it out, and read the ammeter again.' };

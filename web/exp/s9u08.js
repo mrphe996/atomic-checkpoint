@@ -62,14 +62,15 @@
         await api.wait(500); setV(0); chips.setAttribute('opacity', 0); timer.textContent = '0 s'; st.busy = false;
       }
       paint();
+      const at = (k, v) => k === 'T' ? { from: tS.knobXY(), to: tS.xyOf(v) } : { from: [v === 'dilute' || v === 'chips' ? 90 : 220, k === 'conc' ? 88 : 188] };   // the control that sets k to v
       function hint(mid) {
         const key = { conc: 'conc', temp: 'T', area: 'area' }[mid], other = ['conc', 'T', 'area'].filter(k => k !== key);
-        const base = st.runs.find(a => !st.runs.some(b => a[key] !== b[key] && other.every(o => a[o] === b[o])));
-        if (!st.runs.length || !base) return { from: [725, 441], say: 'Press "Add marble + start".' };
-        const same = other.every(o => st[o] === base[o]) && st[key] !== base[key];
-        if (same) return { from: [725, 441], say: 'Now press "Add marble + start".' };
-        if (other.some(o => st[o] !== base[o])) return { from: [140, 30], say: `Keep everything else the same as before: ${base.conc} acid, ${base.T} °C, ${base.area}.` };
-        return key === 'T' ? { from: tS.knobXY(), to: tS.xyOf(base.T === 20 ? 40 : 20), say: 'Change only the temperature.' } : { from: key === 'conc' ? [155, 88] : [155, 188], say: `Change only the ${key === 'conc' ? 'acid' : 'marble'}.` };
+        const open = st.runs.filter(a => !st.runs.some(b => a[key] !== b[key] && other.every(o => a[o] === b[o]))), base = open.find(a => other.every(o => st[o] === a[o])) || open[0];
+        if (!base) return { from: [725, 441], say: 'Press "Add marble + start".' };
+        const off = other.find(o => st[o] !== base[o]);
+        if (!off && st[key] !== base[key]) return { from: [725, 441], say: 'Now press "Add marble + start".' };
+        if (off) return { ...at(off, base[off]), say: `Keep everything else the same as before: ${base.conc} acid, ${base.T} °C, ${base.area}.` };
+        return { ...at(key, key === 'T' ? (base.T === 20 ? 40 : 20) : { dilute: 'concentrated', concentrated: 'dilute', chips: 'powder', powder: 'chips' }[base[key]]), say: `Change only the ${{ conc: 'acid', T: 'temperature', area: 'marble' }[key]}.` };
       }
       async function demo(a) {
         let n = 0; const say = async t => { a.say(t); if (window.__xpMark) window.__xpMark(n); n++; };
