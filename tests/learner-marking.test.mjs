@@ -101,3 +101,29 @@ test('the words after a wrong answer fit every question, not only the cells of S
   const odd = /main job|made from it|does this cell need/i, miss = q => q.type === 'match' ? Object.fromEntries(q.pairs.map(p => [p.l, '?'])) : q.type === 'order' ? [...q.items].reverse() : q.rows.map(w => w.a.map(() => '?'));
   const asked = all.filter(q => ['match', 'order', 'grid'].includes(q.type)); assert.ok(asked.length > 1900); assert.deepEqual(asked.filter(q => g(q, miss(q)).fb.some(t => odd.test(t.replace(/“[^”]*”/g, '')))).map(q => q.id), []);
 });
+/* 24 Dec 2026 */
+const FS = await import('node:fs'), VM = await import('node:vm'), file = f => new URL('../' + f, import.meta.url);
+const unitQ = (u, id) => { let r; const w = x => { if (Array.isArray(x)) x.forEach(w); else if (x && typeof x === 'object') { if (x.id === id && x.type) r = x; else Object.values(x).forEach(w); } }; w(JSON.parse(FS.readFileSync(file(`web/content/${u}.json`), 'utf8')).sections); return r; };
+test('°C is taken the way learners type it (MARKER-CELSIUS-01)', () => {
+  const oven = unitQ('stage18-unit11', 'm8u11s4n06'), g = (q, v) => G.grade(q, { v, u: q.unit }).ok;
+  for (const v of ['20', '20 °C', '20°C', '20 C', '20oC', '20 ºC', '20℃', '20 degrees', '20 degrees C', '20 degrees Celsius', '20 °C per minute', '20 °C/min', '20 degrees a minute', '20 °C each minute']) assert.ok(g(oven, v), v);
+  for (const v of ['20 cm', '20 kg', '20 °C per hour', '20 °F', '160 °C', '22.5 °C']) assert.ok(!g(oven, v), v);
+  const final = unitQ('stage17-unit01', 'm7u01s2p06'); assert.ok(g(final, `${final.answer} C`)); assert.ok(!g(final, `${final.answer} °C per hour`));   // a temperature, not a rate
+  const pairs = unitQ('stage17-unit01', 'm7u01s1n13'); assert.ok(!g(pairs, `${pairs.answer} °C`));   // it counts pairs
+  const gas = unitQ('stage9-unit10', 's9u10s5a02'); assert.ok(g(gas, '6 grams per hour')); assert.ok(!g(gas, '6 g'));   // MARKER-RATE-01
+});
+test('a right explanation keeps its mark beside "not … discovered" and "never pour water" (MARKER-DENY-ER-01)', () => {
+  const m = unitQ('stage7-unit06', 's7u06s4a3'); assert.ok(G.grade(m, 'He left gaps for elements that had not been discovered yet and predicted their properties.').ok);
+  const a = unitQ('stage7-unit08', 'u8s1r6'); assert.ok(G.grade(a, 'Never pour water into acid – it can spit.').frac > 0);
+  assert.ok(!G.grade(unitQ('stage7-unit08', 'u8s1a1'), 'Hydrogen does not turn limewater milky.').ok);   // a real denial still scores nothing for that point
+  assert.ok(G.grade(unitQ('stage7-unit01', 'u1s2n10'), 'Not supported: light made no difference. She needs to change her idea, then run it again to be sure.').ok);
+  const z = unitQ('stage8-unit01', 'v2_s8u01_1_1_01'); assert.ok(G.grade(z, 'Iodine only shows starch, it does not show any sugar, which is also a carbohydrate in apple and honey.').ok); assert.ok(!G.grade(z, 'The apple and honey contain no sugar and iodine only shows starch.').ok);
+});
+test('answer lists work on an old iPad: every model answer gets its mark (OLD-IPAD-02)', () => {
+  const ctx = { module: { exports: {} } }; VM.createContext(ctx);
+  VM.runInContext(`{ const R = RegExp, F = function (a, b) { if (/\\(\\?<[=!]/.test(a instanceof R ? a.source : String(a))) throw new SyntaxError('invalid group specifier name'); return b === undefined ? new R(a) : new R(a, b); }; F.prototype = R.prototype; globalThis.RegExp = F; }`, ctx);
+  VM.runInContext(FS.readFileSync(file('web/shared/grade-core.js'), 'utf8'), ctx); const old = ctx.module.exports.grade ? ctx.module.exports : ctx.GradeCore, bad = []; let n = 0;
+  for (const f of FS.readdirSync(file('web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) { const w = q => { if (Array.isArray(q)) q.forEach(w); else if (q && typeof q === 'object') { if (q.id && q.prompt && (q.type === 'explain' || q.type === 'short')) { const m = q.type === 'explain' ? q.model : G.answerText(q);
+    if (m && G.grade(q, m).ok) { n++; let ok = false; try { ok = old.grade(q, m).ok; } catch (e) { /* the page would stop here */ } if (!ok) bad.push(q.id); } } else Object.values(q).forEach(w); } }; w(JSON.parse(FS.readFileSync(file('web/content/' + f), 'utf8')).sections); }
+  assert.ok(n > 9000); assert.deepEqual(bad, []);
+});

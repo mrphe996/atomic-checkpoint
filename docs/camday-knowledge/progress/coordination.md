@@ -747,6 +747,14 @@ Technical:
 - `web/qengine.js`: rows of pictures use `Art.thing` (small animals fill their picture); the list CLOSE is gone. Drawings `museum` (an old vase) and `jumper` (long sleeves) changed, `goat` measured.
 - `tools/xfer/load.ts`: loader for a temporary function; the loader functions are 410 stubs again.
 
+## Marker repairs of 24 Dec (branch `marker-celsius-24dec`, waits for the owner before staging)
+- MARKER-CELSIUS-01, MARKER-RATE-01, MARKER-DENY-ER-01, OLD-IPAD-02 (experience/mistakes.jsonl). Files: `shared/grade-core.js` and its two copies, two answer lists (Science 7 Unit 1, Science 8 Unit 1), tests.
+- After the merge: deploy staging `api` and `paper` pinned to the merge commit, so Unit Tests are marked the same way as Practice.
+- The live site has no look-behind in its question files today. Release Maths and Science only together with OLD-IPAD-02, or old iPads cannot check 461 questions there.
+- 25 Dec, 01:15: staging of 24 Dec 18:40 (42c50159) is merged in; it goes in cleanly. The branch `codex-fix-24dec` changes other questions of the same two files: `marker-celsius-on-codex` holds both, joined.
+- 26 Dec, 01:20: `marker-celsius-on-codex` joined again with `codex-fix-24dec` 47999d29; all tests that need no private file pass, with the 1,638 typed answers of tests/stop_answers.mjs. In 1.9 million answers no mark is lower through these repairs. Order: `marker-celsius-24dec` can go into staging alone (no key pack); `codex-fix-24dec` goes later in one step with `api` and the key pack, by merging this joined branch.
+- Not checked here: `tests/align_maths_marker.test.mjs` and `tests/align_science_marker.test.mjs` need the private cases. Run both after the merge; if one Science case still fails, its id is on the ✗ line.
+
 ## 16. Payment through payOS (Claude, 24 Dec 2026, 11:00)
 - Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. On staging and, since 10:57 with his yes, on production (`main` b2c02465): Vercel env `PAYOS=on`,
   function `payos` v1 pinned to 6ef3e1a6 in both projects, migration `payos_orders` (a grant on `bank_txns`). Way back to the old card: `PAYOS=off` in Vercel and a new build.
