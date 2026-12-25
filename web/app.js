@@ -15,24 +15,24 @@
   // lesson videos, books, reading packs and experiment media sit in private buckets: the gate (edge function `media`) checks the account and
   // course and returns a link for a few hours; without a gate (local preview) the plain file is used
   const VGATE = (window.ATOMIC_CONFIG || {}).videoGate, vlinks = {}, vwhy = {};
-  async function signed(f) {
+  async function signed(f, signal) {
     const c = vlinks[f]; if (c && c.until > Date.now()) return c.url;
     const tok = await Backend.accessToken().catch(() => null);
-    const j = await fetch(VGATE, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ f }) }).then(r => (r.ok ? r.json() : { why: 'gate ' + r.status })).catch(() => ({ why: 'no answer' }));
+    const j = await fetch(VGATE, { method: 'POST', signal, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ f }) }).then(r => (r.ok ? r.json() : { why: 'gate ' + r.status })).catch(() => ({ why: 'no answer' }));
     vwhy[f] = j.why; if (j.url) vlinks[f] = { url: j.url, until: Date.now() + 3 * 3600e3 };
     return j.url || '';
   }
-  async function videoUrl(V) {
+  async function videoUrl(V, signal) {
     const raw = String((V && V.src) || ''); if (!VGATE || !raw) return raw && !/^(https?:|blob:)/.test(raw) ? lvSrc(V) : raw;
     const f = raw.replace(CFG_VIDEO || '\u0000', '').replace(/^media\/mv\//, '').split('?')[0]; if (/^(https?:|blob:)/.test(f)) return raw;
-    return signed(f);
+    return signed(f, signal);
   }
   const DOCF = /^media\/((?:books|read|xp)\/[^?#]+\.(?:pdf|webp|jpg|mp4))(?:\?[^#]*)?(#.*)?$/;
   const docUrl = p => { const m = DOCF.exec(String(p || '')); return VGATE && m ? signed(m[1]).then(u => (u ? u + (m[2] || '') : '')) : Promise.resolve(String(p || '')); };
   const gsrc = (el, p) => { el._page = p; return docUrl(p).then(u => { if (u && el._page === p) el.src = u; return u; }); };   // a page that arrives late never covers the page now open
   // a book page that does not load says so and can be tried again (PAGE-RETRY-01)
-  const pageRetry = (img, again) => { const box = el('p', { class: 'muted pgerr', hidden: true }, 'This page did not load. ', el('button', { type: 'button', class: 'btn small', onclick: () => { for (const k in vlinks) delete vlinks[k]; again(); } }, 'Try again'));
-    img.addEventListener('error', () => { img.hidden = true; box.hidden = false; }); img.addEventListener('load', () => { img.hidden = false; box.hidden = true; }); return box; };
+  const pageRetry = (img, again, what = 'page') => { const box = el('p', { class: 'muted pgerr', hidden: true }, `This ${what} did not load. `, el('button', { type: 'button', class: 'btn small', onclick: () => { for (const k in vlinks) delete vlinks[k]; again(); } }, 'Try again'));
+    img.addEventListener('error', () => { img.hidden = true; box.hidden = false; }); ['load', 'loadedmetadata'].forEach(ev => img.addEventListener(ev, () => { img.hidden = false; box.hidden = true; })); return box; };
   window.CamGate = docUrl;   // for web/exp.js (the experiment room)
   // any link to a book, reading pack or experiment file opens its signed copy in a new tab (the tab opens first so it is not blocked)
   if (VGATE) document.addEventListener('click', e => {
@@ -40,7 +40,7 @@
     e.preventDefault(); const w = window.open('', '_blank');
     docUrl(h).then(u => { if (u && w) w.location = u; else { if (w) w.close(); toast(Core.S.guest ? 'Create a free account to open this.' : 'This is part of a course you have not opened yet.'); } });
   }, true);
-  const setVideo = (v, V, frag) => videoUrl(V).then(u => { if (u) v.src = u + (frag || ''); return u; });
+  const setVideo = (v, V, frag, signal) => videoUrl(V, signal).then(u => { if (u && !(signal && signal.aborted)) v.src = u + (frag || ''); else if (!u && !signal) v.dispatchEvent(new Event('error')); return u; });   // signal: the lesson player, which has its own words for a film that does not come
   const fullT = (s, t) => fmt(s.video.offset + t);
   const go = (r, opts) => { if (opts) Object.assign(UI, opts); if (location.hash.slice(1) === r) render(); else location.hash = r; };
   const svgI = (name, size = 16, color) => AtomicIcons.ic(name, { size, filled: /^player-/.test(name), color: color && color !== 'currentColor' && color !== '#1C2A3A' ? color : null });
@@ -925,13 +925,13 @@
     const V = g.v || s.lv; st.grpos = st.grpos || {};
     const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': g.label || `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
     const cap = el('p', { class: 'cap', style: 'margin:6px 0 0', hidden: !!V.burned }); let last = 0;
-    setVideo(v, V, `#t=${g.from},${g.to}`);
+    const load = () => setVideo(v, V, `#t=${g.from},${g.to}`), gone = pageRetry(v, load, 'film'); load();
     v.addEventListener('loadedmetadata', () => { const p = st.grpos[s.id]; v.currentTime = p > g.from && p < g.to - 1 ? p : g.from; });
     v.addEventListener('timeupdate', () => { const t = v.currentTime;
       if (t >= g.to) { v.pause(); v.currentTime = g.from; st.grpos[s.id] = g.from; Core.persist(); return; }
       if (Math.abs(t - last) > 3) { last = t; st.grpos[s.id] = t; Core.persist(); }
       const c = (V.captions || []).filter(x => x[0] <= t + 0.05).pop(); cap.textContent = V.burned || !c || c[0] < g.from ? '' : c[1]; });
-    return el('div', { class: 'grvid' }, v, cap, g.kid ? null : el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
+    return el('div', { class: 'grvid' }, v, gone, cap, g.kid ? null : el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
   }
   function gramPanel(s, g, open) {
     return el('details', { class: 'card rdbox grbox', id: 'grPanel', open: open ? '' : null }, el('summary', {}, el('b', {}, `Grammar · ${g.name}`)),
@@ -1059,23 +1059,36 @@
     const fs = el('button', { class: 'chip', type: 'button', 'aria-label': 'Full screen' }, svgI(I.full, 16));
     const ctrl = el('div', { class: 'card ctrl' }, ppBtn, track, time, spd, cc, fs);
     const capP = el('p', { class: 'cap', hidden: !UI.cc || !!s.video.burned }); const capT = el('span'); capP.append(el('b', {}, 'Narrator: '), capT);
-    // the film's link comes from the gate, its length with the first bytes. Until then the player says "Loading" and nothing can be moved; a film that does not come says so (PLAYER-STUCK-01)
-    let lost = false; const has = () => v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
+    // the film's link comes from the gate, its length with the first bytes. Until a picture moves the player says "Loading"; a film that does not come says why (PLAYER-STUCK-01).
+    // After 12 s it offers another try or the way back, and goes on waiting (PLAYER-SLOW-01). ask: the request on its way · live: the picture moves
+    let lost = null, slow = false, live = false, ask = null, clock = 0; const has = () => v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
+    const mind = () => { clearTimeout(clock); slow = false; if (!lost && (ask || (!v.paused && !live))) clock = setTimeout(() => { slow = true; syncUi(); }, 12000); };
     const seekTo = t => { if (has()) v.currentTime = t; };
     // words on the picture for a few seconds: a line of the reading that a pause question needs (s.fnotes); in the last sentence of a film made for an older lesson list, the lesson it belongs to now (FILM-END-01)
     const bye = (s.captions || []).slice(-2).find(c => { const m = /\blesson (\d+\.\d+)/i.exec(c[1]); return m && m[1] !== s.id; });
     const fnotes = (s.fnotes || []).concat(bye ? [{ from: bye[0], to: Infinity, t: `This is lesson ${s.id}. Next: Practice ${s.id}.` }] : []), fnote = el('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
     const vfile = () => String(s.lv ? s.lv.src : s.video.src).split('?')[0].replace('media/mv/', '');
+    // what the learner reads: only a missing answer is about the internet; a visitor cannot be asked to log in for a lesson that is open to visitors
+    const faultOf = why => why === 'no answer' ? ['The film did not load.', 'Check the internet, then try again.'] : why === 'gate 401' && !isGuest() ? ['Please log in again.', 'Your login has ended. Your place in the lesson is saved.', 'Log in', () => toLogin()]
+      : why === 'gate 403' ? ['This film is not open in your account.', 'It belongs to a course that your account does not have.', 'See plans', () => go('plans')] : ['The film did not load.', 'The problem is on our side, not your internet. Please try again in a few minutes.'];
+    function drawNote(wait) {
+      const k = lost || (slow ? 'slow' : wait ? 'wait' : ''); vnote.hidden = !k; if (vnote.dataset.k === k) return; vnote.dataset.k = k; vnote.classList.toggle('soon', k === 'wait');
+      if (k === 'wait') { vnote.textContent = 'Loading the film…'; return; }
+      const [head, text, act, on] = slow && !lost ? ['The film is slow to load.', 'You can wait, or try again.'] : faultOf(k);
+      vnote.replaceChildren(el('b', {}, head), el('span', {}, text), el('div', { class: 'btnrow' }, act ? el('button', { class: 'btn small gold', type: 'button', id: 'filmFix', onclick: on }, act) : el('button', { class: 'btn small gold', type: 'button', id: 'filmAgain', onclick: () => loadFilm(true, true) }, 'Try again'),
+        el('a', { class: 'btn small', id: 'filmBack', href: '#u-' + Core.UNO }, 'Back to the lessons')));
+    }
     function noFilm(why) {
-      if (lost) return; lost = true; v.pause(); vnote.innerHTML = ''; vnote.append(el('b', {}, 'The film did not load.'), el('span', {}, 'Check the internet, then try again.'), el('button', { class: 'btn small gold', type: 'button', id: 'filmAgain', onclick: () => loadFilm(true) }, 'Try again')); syncUi();
+      if (lost) return; lost = why; v.pause(); mind(); syncUi();
       if (Backend.logError) Backend.logError({ msg: `film ${vfile()}: ${why}`, route: location.hash.slice(1) });   // the file and the reason only: the link and the login never go into the log
     }
-    function loadFilm(again) {
-      const play = again === true; lost = false; triedBlob = false; if (play) { delete vlinks[vfile()]; s.video.src = src0; }
-      setVideo(v, s.video).then(u => { if (!document.body.contains(v)) return; if (!u) return noFilm(vwhy[vfile()] || 'no link'); s.video.src = u; if (play) v.play().catch(() => { }); }); syncUi();
+    function loadFilm(fresh, play) {   // fresh: ask for a new link. An answer to an earlier request is not used any more
+      if (ask) ask.abort(); const me = ask = new AbortController(); lost = null; live = false; triedBlob = false; if (fresh) { delete vlinks[vfile()]; s.video.src = src0; }
+      setVideo(v, s.video, '', me.signal).then(u => { if (me !== ask) return; ask = null; mind(); if (!u) return noFilm(vwhy[vfile()] || 'no link'); s.video.src = u; if (play) v.play().catch(() => { }); syncUi(); }); mind(); syncUi();
     }
+    v._off = () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } lost = 'left'; clearTimeout(clock); if (ask) ask.abort(); ask = null; v.removeAttribute('src'); v.load(); };   // leaving the lesson stops the request and the download
     const src0 = s.video.src;
-    let openStop = null, lastSave = 0, segEnd = null, triedBlob = false;
+    let openStop = null, lastSave = 0, segEnd = null, triedBlob = false, renewed = false;
     player.append(qlayer);
     // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the frame names the lesson the learner is in
     const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean);
@@ -1126,9 +1139,9 @@
     const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
-      const wait = !v.paused && !has() && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
-      vnote.hidden = !wait && !lost; if (wait) vnote.textContent = 'Loading the film…'; track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
-      big.hidden = playing || wait || lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
+      const wait = !v.paused && !live && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
+      drawNote(wait); track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
+      big.hidden = playing || wait || slow || !!lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
       const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n && fnote.textContent !== n.t) { fnote.textContent = n.t; fnote.style.top = (n.y || 65) + '%'; }
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
     function showStop(x, again) {
@@ -1187,7 +1200,7 @@
             el('button', { class: 'btn big', type: 'button', onclick: () => { fs.click(); closeQ(); } }, 'Exit full screen')))); }
     }
     const nudge = () => { const b = qlayer.querySelector('.stop'); if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } };
-    const togglePlay = () => { if (openStop) { nudge(); return; } if (lost) return loadFilm(true); if (v.paused) v.play().catch(() => { }); else v.pause(); };
+    const togglePlay = () => { if (openStop) { nudge(); return; } if (lost) return loadFilm(true, true); if (v.paused) v.play().catch(() => { }); else v.pause(); };
     ppBtn.onclick = togglePlay; big.onclick = togglePlay;
     track.addEventListener('click', e => { const r = track.getBoundingClientRect(); segEnd = null; seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekTo(Math.min(s.video.dur, v.currentTime + 5)); if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5)); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
@@ -1229,11 +1242,13 @@
       if (review()) return; const nx = next();
       if (nx && v.currentTime > nx.t + 0.05) { v.currentTime = nx.t; if (openStop !== nx) showStop(nx); }
     });
-    v.addEventListener('play', () => { if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden) closeQ(); syncUi(); });
-    v.addEventListener('pause', () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } syncUi(); });   // a film that never came must not set the place back to 0
+    v.addEventListener('play', () => { live = false; mind(); if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden) closeQ(); syncUi(); });
+    v.addEventListener('pause', () => { live = false; mind(); if (has()) { vs.pos = v.currentTime; Core.persist(); } syncUi(); });   // a film that never came must not set the place back to 0
     v.addEventListener('ended', () => complete());
     v.addEventListener('click', togglePlay);
-    v.addEventListener('error', async () => { if (lost) return; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) return noFilm('file ' + r.status); v.src = URL.createObjectURL(await r.blob()); } catch (e) { noFilm('no answer'); } });
+    ['playing', 'waiting'].forEach(ev => v.addEventListener(ev, () => { live = ev === 'playing'; if (live) renewed = false; mind(); syncUi(); }));
+    // a link lasts four hours: when the store refuses it, a new one is asked for once
+    v.addEventListener('error', async () => { if (lost) return; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) { if (!VGATE || renewed) return noFilm('file ' + r.status); renewed = true; return loadFilm(true, !v.paused); } v.src = URL.createObjectURL(await r.blob()); } catch (e) { noFilm('no answer'); } });
     loadFilm(); drawMarks(); drawSide(); syncUi();
   }
 
@@ -4122,8 +4137,8 @@
       if (lock && lock.paywall) { detail.append(el('p', { class: 'muted' }, '🔒 ' + lock.reason), el('a', { class: 'btn small gold', href: '#' + lock.route }, lock.guest ? 'Sign up free' : 'See plans')); return; }
       if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [el('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, `📖 Lesson ${s.id} with check questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
-      else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: null, poster: (s.lv || {}).poster || null }); if (s.lv) setVideo(vid, s.lv);
-      detail.append(el('div', { class: 'cmvid' }, vid), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
+      else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: null, poster: (s.lv || {}).poster || null }), load = () => { if (s.lv) setVideo(vid, s.lv); }, gone = pageRetry(vid, load, 'film'); load();
+      detail.append(el('div', { class: 'cmvid' }, vid, gone), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       if (!st) return;
       if (lock) { detail.append(el('p', { class: 'muted' }, '🔒 Questions for this topic open after: ' + lock.reason)); return; }
       const pool = s.req.concat(s.prac).filter(q => !(st.items[q.id] || {}).done); const qs = (pool.length ? pool : s.req).slice(0, 3);
@@ -4338,7 +4353,7 @@
           const w = el('div', { class: 'lp-watch' });
           if (V.src) w.append(el('div', { class: 'lp-screen' }, el('video', { src: V.src, poster: V.poster || null, controls: true, playsinline: true, preload: 'metadata', class: 'lp-video', 'aria-label': `Lesson video: ${s.title}` })));
           else if (s.lesson) w.append(el('div', { class: 'lp-lesson' }, ...s.lesson.filter(b => ['hook', 'idea', 'recall', 'method'].includes(b.k)).slice(0, 3).map(b => el('div', { class: 'lp-lb' }, el('b', {}, b.t), ...(b.p || []).slice(0, 3).map(t => el('p', { html: lpMd(t) }))))));
-          else w.append(el('p', {}, s.title));
+          else w.append(el('p', {}, s.title), s.lv ? el('p', { class: 'muted' }, 'The film did not load here. Open the lesson to try again.') : '');
           w.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This is the first topic of the course.'),
             el('button', { type: 'button', class: 'btn gold', id: 'cdOpen', onclick: () => openPreview(g, u.n) }, 'Open this lesson ', el('span', { class: 'arr' }, '→'))));
           panel2.append(w);
@@ -4959,7 +4974,7 @@
   }
   async function render() {
     if (labStop) { try { labStop(); } catch (e) { } labStop = null; }
-    if (activeVideo) { try { activeVideo.pause(); } catch (e) { } activeVideo = null; }
+    if (activeVideo) { try { activeVideo.pause(); activeVideo._off(); } catch (e) { } activeVideo = null; }
     if (window.Games) Games.stop();
     clearInterval(timer); const seq = ++renderSeq;
     let r = location.hash.slice(1) || (Core.S.me ? 'home' : 'welcome');   // a visitor who is not signed in starts on the introduction
@@ -5128,12 +5143,13 @@
   // one device at a time (learner accounts): a log-in elsewhere removes this device's session; notice it within ~20 s, on coming back to the tab,
   // and before a Unit Test starts or is sent, then sign out with a message. The server also refuses the old session (see claim_device).
   let kicking = false;
-  async function kickedOut() {
+  async function toLogin(kicked) {
     if (kicking) return; kicking = true;
     try { Core.flush && Core.flush(); } catch (e) { }   // answers waiting to be saved go out first (the old token still writes for a while)
-    await Backend.signOut().catch(() => { }); await Core.boot(C).catch(() => { }); st = null; UI.su = null; UI.kicked = true; go('signin');   // the log-in page shows why
+    await Backend.signOut().catch(() => { }); await Core.boot(C).catch(() => { }); st = null; UI.su = null; UI.kicked = kicked; go('signin');   // the log-in page shows why
     kicking = false;
   }
+  const kickedOut = () => toLogin(true);
   async function deviceCheck() {
     const me = Core.S.me; if (!me || kicking || !st || st.id === 'guest' || ['admin', 'marker'].includes(me.profile && me.profile.role) || Core.S.org || !Backend.deviceOk) return true;
     if (await Backend.deviceOk()) return true; kickedOut(); return false;
