@@ -19,4 +19,7 @@ assert(ORDER.test('Look! Touch the hot pan.') && !ORDER.test('Never touch a hot 
 const mv = JSON.parse(fs.readFileSync(new URL('../web/media/mv/index.json', import.meta.url), 'utf8')); let lines = 0; const said = [];
 for (const [c, less] of Object.entries(mv)) if (/^(?:sc|e|e\dg|)[1-6]g?$/.test(c)) for (const [s, v] of Object.entries(less)) for (const [, t] of v.captions || []) { lines++; if (ORDER.test(t)) said.push(`${c} ${s} ${t}`); }
 assert(lines > 40000, 'the subtitles were not found'); assert.deepStrictEqual(said.filter(x => !WAIT.includes(x)), []); assert.deepStrictEqual(WAIT.filter(x => !said.includes(x)), [], 'repaired: take it out of WAIT');
+// until then the picture says the safe thing while the voice says the other (film_cards.py note(said=)); the line goes by itself with the repaired film
+for (const [, st, u, sec, text] of WAIT.map(w => /^sc(\d) (\d+)\.(\d+) (.*)$/.exec(w))) { const s = JSON.parse(fs.readFileSync(`${DIR}stage${st}-unit${u.padStart(2, '0')}.json`, 'utf8')).sections.find(x => x.id === `${u}.${sec}`), c = s.lv.captions.find(x => x[1] === text);
+  if (c) assert((s.fnotes || []).some(n => n.from <= c[0] + .1 && n.to >= c[0] + 3 && /\b(?:never|do not)\b/i.test(n.t)), `${st} ${u}.${sec}: no safe line on the picture`); }
 console.log(lines, 'spoken lines of Stages 1-6,', said.length, 'dangerous orders, all waiting for their new voice');

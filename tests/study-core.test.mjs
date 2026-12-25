@@ -66,3 +66,36 @@ test('friend streak counts days both studied', () => {
   assert.equal(S.together(me, fr, '2026-12-14'), 3);
   assert.equal(S.together(me, ['2026-12-09'], '2026-12-14'), 0);
 });
+
+// "Watch this part again" (REWATCH-ZERO-01, Codex 25 Dec 2026): 2,684 of 4,014 questions sent the learner back to the first second of the film
+import fs from 'node:fs';
+const W = new URL('../web/content/', import.meta.url);
+const films = fs.readdirSync(W).filter(f => /^stage\d+-unit\d+\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(new URL(f, W))).sections.filter(s => s.lv).map(s => ({ f: f.slice(0, -5), id: s.id, lv: s.lv, stops: s.stops })));
+test('the part to watch again starts where it is explained, ends at the question, and is never the whole film', () => {
+  let n = 0; const bad = [];
+  for (const { f, id, lv, stops } of films) { const first = Math.min(...stops.map(x => lv.times[x.id]));
+    for (const x of stops) { const t = lv.times[x.id], [a, b] = S.filmPart(lv, x.id), say = w => bad.push(`${f} ${id} ${x.id} ${t}: ${a}-${b} ${w}`); n++;
+      if (!(a < b && b <= t)) say('order'); else if (t > first && !(a > 0)) say('from 0'); else if (b - a < 8 && !(lv.rev || {})[x.id]) say('too short'); else if (b - a > 125) say('too long'); } }
+  assert.equal(n, 5254); assert.deepEqual(bad.slice(0, 12), [], `${bad.length} of ${n}`);
+});
+test('English: the part to watch again says the right answer when the film said it (independent check of 25 Dec 2026: 363 of 543 questions of Stages 1-5 did not)', () => {
+  const SMALL = /^(the|and|for|with|that|this|these|those|she|they|you|your|his|her|our|their|been|does|did|not|yes|from|than|then|because|very|can|will|would|there|here|what|which|who|when|where|why|how|has|have|had|one|two|but|about|into|out|down|all|some|more|most|are|was|were|its)$/;
+  const key = t => new Set((String(t).toLowerCase().replace(/[’']/g, '').match(/[a-z]{3,}|\d+/g) || []).filter(w => !SMALL.test(w)).map(w => w.replace(/(ing|ed|es|s|ly)$/, ''))), late = []; let n = 0;
+  for (const { f, id, lv, stops } of films) { if (!/^stage2/.test(f)) continue;
+    for (const x of stops) { if (x.look || x.clip || !x.q.options) continue; const right = x.q.options.filter(o => o.ok).map(o => o.t).join(' '), [a, b] = S.filmPart(lv, x.id), said = (from, to) => lv.captions.filter(c => c[0] >= from - 0.35 && c[0] < to).map(c => key(c[1]));
+      const ask = key(x.q.prompt), tap = /^Tap the picture/.test(x.q.prompt), need = [...key(right)].filter(w => tap || !ask.has(w)); if (!need.length) continue; n++;
+      if (said(a, b).some(s => need.some(w => s.has(w)))) continue;   // the part has a word of the answer
+      const near = said(0, a).filter(s => need.every(w => s.has(w)) && (tap || [...ask].filter(w => s.has(w)).length * 2 >= ask.size)); if (near.length) late.push(`${f} ${id} ${x.id} "${right}": shown ${a}-${b}`); } }
+  assert.ok(n > 1500, `only ${n} questions looked at`); assert.deepEqual(late, []); });
+test('where the film tells the answer at a known second, that second is in the part (103 places read by the independent checker, 25 Dec 2026; the list is TOLD in film_rev.py)', () => {
+  const src = fs.readFileSync(new URL('../content/authoring/film_rev.py', import.meta.url), 'utf8'), body = src.slice(src.indexOf('\nTOLD = {'), src.indexOf('}', src.indexOf('\nTOLD = {'))), bad = []; let n = 0;
+  const look = (g, id, k, at) => { const m = films.find(x => x.f.startsWith(`stage${g}-unit`) && x.id === id), x = m.stops.find(x => x.id.split('-').pop() === k), [a, b] = S.filmPart(m.lv, x.id); n++; if (!(a - .35 <= at && at < b)) bad.push(`${g} ${id} ${k}: ${at} is not in ${a}-${b}`); };
+  for (const [, g, list] of body.matchAll(/(\d+): "([^"]+)"/g)) for (const z of list.split(' ')) { const [, id, k, at] = /^([\d.]+)-(\w+)@([\d.]+)$/.exec(z); look(+g, id, k, +at); }
+  for (const id of '1.1 1.3 1.4 2.2 2.4 2.6 3.3 3.5 3.6 4.4 5.6 6.1 6.3 6.4 6.6 7.5 8.1 8.5 9.1 9.5'.split(' ')) look(23, id, 'k2', 8.6);   // English 3: the text that opens the film
+  look(18, '16.2', 'k4', 77.05); look(19, '10.1', 'k4', 65.55); assert.equal(n, 103); assert.deepEqual(bad, []); });
+test('a mark a person chose stands; without one the chapter after the question before; without chapters that question', () => {
+  const lv = { times: { a: 40, b: 100, c: 108 }, chapters: [[7, "Today's lesson"], [20, 'New words'], [38, 'Pause question'], [44, 'What it means'], [60, 'How to make it'], [97, 'Pause question']] };
+  assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart(lv, k)), [[20, 40], [44, 100], [44, 108]]);
+  assert.deepEqual(S.filmPart({ ...lv, rev: { b: 60 } }, 'b'), [60, 100]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: [60, 75] } }, 'b'), [60, 75]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: 0 } }, 'b'), [0, 100], 'the whole film, when somebody chose it');
+  assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart({ times: lv.times }, k)), [[0, 40], [40, 100], [40, 108]]);
+});

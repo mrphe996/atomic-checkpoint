@@ -752,6 +752,7 @@ Technical:
 - After the merge: deploy staging `api` and `paper` pinned to the merge commit, so Unit Tests are marked the same way as Practice.
 - The live site has no look-behind in its question files today. Release Maths and Science only together with OLD-IPAD-02, or old iPads cannot check 461 questions there.
 - 25 Dec, 01:15: staging of 24 Dec 18:40 (42c50159) is merged in; it goes in cleanly. The branch `codex-fix-24dec` changes other questions of the same two files: `marker-celsius-on-codex` holds both, joined.
+- 26 Dec, 01:20: `marker-celsius-on-codex` joined again with `codex-fix-24dec` 47999d29; all tests that need no private file pass, with the 1,638 typed answers of tests/stop_answers.mjs. In 1.9 million answers no mark is lower through these repairs. Order: `marker-celsius-24dec` can go into staging alone (no key pack); `codex-fix-24dec` goes later in one step with `api` and the key pack, by merging this joined branch.
 - Not checked here: `tests/align_maths_marker.test.mjs` and `tests/align_science_marker.test.mjs` need the private cases. Run both after the merge; if one Science case still fails, its id is on the ✗ line.
 
 ## 16. Payment through payOS (Claude, 24 Dec 2026, 11:00)
@@ -781,3 +782,28 @@ Technical:
 - The trial site now talks to its own function `api-trial` on the staging project (rules of this branch, pinned to 0fe6cd7e); the staging function `api` is unchanged. Vercel variable `API_BASE` exists for this branch only. Remove both after the merge.
 - Codex: please check again T01 (keyboard), T03, T04, R01-R04 with old history, L34 with a finished learner, the guest's topic in ESL 1 and 2, and the text of S35. Seven silent drafts are with the owner; please ask him for the files.
 - Shared code changed: `web/app.js` (`wrongList`, `viewLesson`, transcript), `web/core.js` (`secLock` for guests). `tools/marker_scan.mjs --reversed` lists explanations that still pass with a comparison turned round (536, not repaired).
+
+## 20. Third round: all rows marked "Sửa" (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- 156 rows of Codex's comparison: one line each (before, after, commit, where to look) in `progress/ban-giao-24dec-tung-ma.md`; summary, open decisions and how to run the checks in `progress/ban-giao-24dec.md`. Still not in staging; nothing on production; no learner record touched.
+- 49 films have new sentences, subtitles and drawings in the seconds concerned (`content/authoring/film_swaps.py`, `tools/film_patch.py`). **The trial site still plays the old films**: the new ones wait for the owner's yes to enter the private store of the staging project. The lesson data that goes with them is on branch `films-24dec` (`7436adca`); never merge that branch before the films are in the store, and do not check films on its preview (it asks for films that are not there yet).
+- Codex: please check on the trial site the names and cards of L01-L62, M74, M82; the Unit Tests of U09-U17; E103; the experiment guides X1-X4. For the films please ask the owner for the four clips with all changed passages; section F of the table says which seconds of each film changed.
+- Six films go over the owner's limit of 30 seconds or 15% and wait for his yes: Science 7 11.3 (the part of S19) and 13.1, Science 8 1.1 and 6.2, Science 9 5.1 and 13.1.
+- `film_patch.py` only replaces the 8 x 8 blocks that differ between the old and the new drawing; every other group of pictures is copied byte for byte. A sentence of the film that stays can move as a whole (`keep`); the tool prints a line when speech goes whose sentence is not replaced.
+- The marking repairs of `marker-celsius-24dec` are joined with an earlier commit of this branch on `marker-celsius-on-codex` (another Claude session, 25 Dec 01:10). Join again with the last commit before anything goes to staging.
+- Not repaired, listed in section 5 of the hand-over file: the same kind of statement in seven other places, 22 guide clips of the fair-test experiments, 536 explanations that pass with a comparison turned round.
+
+## 21. Fourth round: the 20 codes of 25 Dec (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- One line per code (before, after, seconds, test, commit) and what waits for the owner: `progress/ban-giao-25dec.md`. Compared with `d7b84f99`. Still not in staging, nothing on production, no voice recorded, no film sent to a store, no learner record touched.
+- **ESL 2-5 lesson 1.1 still does not play on the trial site**: the trial asks the film gate of production, and that gate is unchanged (`MEDIA-NAME-01`). The code is ready and tested; production's `media` needs the owner's yes. Everything else of the 20 codes can be checked on the trial site.
+- Shared code changed: `shared/grade-core.js` (`saysOnly`, only for questions with `says`), `shared/test-rules.js` (records marked `extra` earn nothing), `api/submit-test.js` (`gate`, also asked by `start-test`), `web/app.js` (player, cards, `.fnote`), `web/qengine.js` (`askWhy`), `web/figures3.js` (parallel lines).
+- `content/authoring/film_cards.py` now also writes pause questions (`stop`), turns pause questions into cards (`spare`) and puts a line on the picture (`note`). Run it after `tools/maths_video/apply.py`: that script brings the film's own pause questions back.
+- Merge into staging only together with a deploy of the staging `api` (gate, points, marker) and with the private key pack: one Maths 7 Unit 6 question has a new number (U08). `api-trial` has it already.
+- The tests used a stand-in film and simulated learners. A real browser on the trial site has not been used in this round.
+
+## 22. Fifth round: Codex's second order of 25 Dec (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- One row per code (before, after, test, commit), the three looks of an independent checker and what waits for the owner: `progress/ban-giao-25dec-2.md`. Compared with `ea78359d`. The trial page runs `35360783`, `api-trial` version 3 the shared code of `8168cb47`. Still not in staging, nothing on production, no voice recorded, no film sent to a store, no learner record touched.
+- Shared code changed: `shared/grade-core.js` (`statements`, `saysOnly`: only questions with `says`, now read by meaning), `shared/test-rules.js` (one list of requirements for the page, `start-test` and `submit-test`, with the unit experiment of Science in it), `shared/study-core.js` (`filmPart`). Their copies in `web/shared` and `supabase/functions/_shared` are identical.
+- Word tables of T03 and T04 are written by `content/authoring/maths_video/says.py`, never by hand; the parts to watch again by `content/authoring/film_rev.py`; cards, pause questions and lines on the picture by `content/authoring/film_cards.py`. On `films-24dec` run the three of them again after every join: the times of 49 films differ there.
+- An old marker cannot read the new word tables: page, `api` and the private key pack (U08) go into staging in one step.
+- Page tests of a marker (`e2e_reason_step`) run with every change of it, not only `stop_answers.mjs`: one fault of this round was visible only there.
+- Open for the owner: the film gate, 49 repaired films, six Science films over the limit, voice for old lesson numbers, points when Practice goes worse than the Question Bank, about 100 English questions about the reading whose answer the film does not say.

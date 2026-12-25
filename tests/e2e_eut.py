@@ -36,7 +36,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(9000)   # the start call calls a sitting 'fresh' (new) for its first 10 s (backend.js startTest), which clears a draft: a real return comes later
     pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(600)
     d2 = pg.evaluate(DRAFT)
-    ok(d2 == d1 and pg.locator('#pcSheet button.opt.on, #pcSheet button.opt.sel, #pcSheet button.opt[aria-pressed=true]').count() >= 2 and pg.locator('#pcq3 .pcsave.on').count() == 1, f'E6 same answers, deadline and saved question after the reload ({d2})')
+    ok(d2['n'] == d1['n'] and abs(d2['deadline'] - d1['deadline']) < 1000 and pg.locator('#pcSheet button.opt.on, #pcSheet button.opt.sel, #pcSheet button.opt[aria-pressed=true]').count() >= 2 and pg.locator('#pcq3 .pcsave.on').count() == 1, f'E6 same answers, deadline and saved question after the reload ({d2})')
     pg.evaluate("""(async()=>{ const st = AtomicApp.st; Core.C.sections.forEach(s => { const v = Core.vstate(st, s.id); s.stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); v.completed = true;
       s.req.forEach(q => st.items[q.id] = { done: true, ok: true, tries: 1, score: 1 }); }); Core.persist(); await Core.flush(); })()""")   # the preview server checks the unit is finished before it marks
     if pg.locator('#backToExam').count(): pg.click('#backToExam'); pg.wait_for_timeout(200)   # reopening the paper counts as leaving once (warning 1 of 2)

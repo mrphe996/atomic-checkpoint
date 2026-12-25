@@ -1,7 +1,7 @@
 """Sentences of published films that were not right (Codex, 24 Dec 2026): what is said, written and drawn instead. The rest of each film stays as it was.
   python3 tools/film_patch.py <published film> <name> <new film> <clips>     then: python3 tools/film_patch.py publish <name> <new film>
 name = the first row of Codex's list · rows = all rows this film answers · film = folder, course key of the unit file, unit, lesson · code = the project on the day the film was made (its script and film engine draw the old picture again) · data = a later day for the lesson file, where the script needs it
-say = [new recording, second it starts, how much faster] · keep = voice of the film that moves [from, to, new start] · mute = seconds whose old voice goes · caps = [from, to, the subtitles that now start there] · pic = what changes in the pictures
+say = [new recording, second it starts, how much faster] · keep = voice of the film that moves [from, to, new start] · mute = seconds whose old voice goes · caps = [from, to, the subtitles that now start there] · pic = what changes in the pictures · whole = from, to: seconds that take the whole new picture (all but the guide), because an old one moved about there
 base = the film was repaired before: the new sentences go into that version · script = unit and lesson of its script, where the lessons had other numbers
   python3 content/authoring/film_swaps.py     checks the times and lists every change"""
 
@@ -82,7 +82,7 @@ def e99(v): step(v, 8, 1).append(dict(step(v, 8, 1)[0], html="🔎 I **should ha
 
 
 def m62(v):
-    step(v, 7, 1)[0].pop("on"); step(v, 7, 1)[0]["at"] = 1.5; words(v, 7, 1, "0.25", "0.25", at=3.5); words(v, 7, 2, "**×** bigger · **÷** smaller", "positive numbers: **× 10** → larger · **÷ 10** → smaller")
+    step(v, 7, 1)[0].pop("on"); step(v, 7, 1)[0]["at"] = 1; words(v, 7, 1, "0.25", "0.25", at=2.7); words(v, 7, 2, "**×** bigger · **÷** smaller", "positive numbers: **× 10** → larger · **÷ 10** → smaller")
 
 
 def m72(v):
@@ -90,7 +90,7 @@ def m72(v):
     step(v, 6, 1).append(dict(a="text", html="Never divide by zero.", x=80, y=450, color=RED, at=4.6))
 
 
-def m80(v): words(v, 1, 1, "equal diagonals → a rectangle ✓", "parallelogram + equal diagonals → rectangle ✓", x=570, at=4.2); words(v, 13, 3, "• Check with the shape's properties", "• Parallelogram: opposite angles equal. Rectangle: equal diagonals too")
+def m80(v): words(v, 0, 2, "Which property guarantees that the gardener's rectangle has right-angled corners?", "Both pairs of opposite sides are equal. Which extra check proves the flower bed is rectangular?"); words(v, 1, 1, "equal diagonals → a rectangle ✓", "parallelogram + equal diagonals → rectangle ✓", x=570, at=4.2); words(v, 13, 3, "• Check with the shape's properties", "• Parallelogram: opposite angles equal. Rectangle: equal diagonals too")
 
 
 def m84(v): words(v, 14, 2, "• × a number less than 1 → smaller", "• positive number × factor between 0 and 1 → smaller", at=2.4); words(v, 14, 3, "• ÷ a number less than 1 → bigger", "• positive number ÷ factor between 0 and 1 → larger", at=2.0)
@@ -127,6 +127,17 @@ def s32(v):
         if a.get("on") in ("tar", "coats"): a["at"] = {"tar": 11.87, "coats": 12.52}[a.pop("on")]
 
 
+def s26(v):
+    words(v, 1, 0, "not nutrients", "we need both"); words(v, 1, 3, "Water and fibre are <b>not nutrients</b>, but we still need them.", "Water and fibre both have <b>important roles</b>.")
+    words(v, 3, 4, "We can't digest it, but it keeps the <b>gut moving</b>.", "We can't <b>fully</b> digest it, but it keeps the <b>gut moving</b>."); words(v, 4, 7, "last: muscle", "also gives energy")
+
+
+def s38(v):
+    words(v, 0, 7, "An unexpected result is an <b>anomaly</b>.", "A result outside a pattern is an <b>anomaly</b>.", at=9); words(v, 0, 9, "<b>no reaction</b>.", "<b>no reaction</b> with water or steam.", at=3)
+    words(v, 0, 8, "Heated magnesium forms magnesium oxide with steam instead of the hydroxide. What is an unexpected result like this called?", "What do we call a result that does not fit a pattern?")
+    words(v, 0, 10, "Select ALL the metals that do not react with water at all.", "Select ALL the metals that do not react with water or steam.")
+
+
 def s40(v):
     old = '<path d="M10 120H88" stroke="#FFD84D" stroke-width="10"/><rect x="88" y="60" width="22" height="120" fill="#DFF3FF"'; rays = lambda x1, x2, c="#FFD84D": "".join(f'<path d="M{x1} {y}H{x2}" stroke="{c}" stroke-width="7"/>' for y in (92, 120, 148))
     words(v, 6, 0, old, rays(10, 88) + '<rect x="88" y="60" width="22" height="120" fill="#F7B267"'); words(v, 6, 0, '<path d="M110 120H200" stroke="#FFD84D" stroke-width="10" opacity="1"/>', rays(110, 200, "#F2A65A") + T("tinted glass:", 100, 26, 17) + T("clear view", 100, 46, 17))
@@ -158,8 +169,8 @@ FILMS = {
                 pic=lambda v: (words(v, 10, 0, "In your early teens means you are …", "Which age is an example of early teens?"), words(v, 10, 1, "12–14", "13"), words(v, 10, 1, "Early teens means 12 to 14.", "Thirteen is in your early teens."), words(v, 20, 1, "12 to 14 is early teens.", "Thirteen is in your early teens."))),
     "E95": dict(film=("e7", 27, 9, "9.5"), code="6be5cddd", say=[("E95-1", 283.12, 1.1)], keep=[(285.4, 285.9, 286.06)], mute=[(283, 286.6)], caps=[(283.2, 285.5, [[283.2, "If you don't water the plants, they won't grow."]])], pic=lambda v: words(v, 23, 0, "**If** you water the plants, they will grow.", "**If** you don't water the plants, they won't grow.")),
     "E99": dict(film=("e8", 28, 5, "5.6"), code="51cf0798", say=[("E99-1", 103.25, 1), ("E99-2", 106.55, 1)], mute=[(103, 110.25)], caps=[(103, 110.2, [[103.2, "Criticism judges a choice."], [106.5, "Regret means wishing you had chosen differently."]])], pic=e99),
-    "M62": dict(rows="M62 M63", film=("6", 16, 1, "1.1"), code="1f43617b", say=[("M62-1", 174.05, 1.2), ("M62-2", 179.5, 1.22), ("M62-3", 183.3, 1.22)], mute=[(173.9, 177.16), (179.44, 185.6)],
-                caps=[(175, 185.2, [[174, "Dividing 2.5 by 10 makes it smaller."], [177.25, "The digits move right: 0.25."], [179.45, "For positive numbers, multiplying by 10 makes them larger."], [183.25, "Dividing by 10 makes them smaller."]])], pic=m62),
+    "M62": dict(rows="M62 M63", film=("6", 16, 1, "1.1"), code="1f43617b", say=[("M62-1", 173.35, 1.2), ("M62-2", 179.68, 1.25), ("M62-3", 183.4, 1.25)], keep=[(177.2, 180.2, 176.5)], mute=[(173.2, 185.6)],
+                caps=[(173.2, 185.2, [[173.3, "Dividing 2.5 by 10 makes it smaller."], [176.55, "The digits move right: 0.25."], [179.65, "For positive numbers, multiplying by 10 makes them larger."], [183.35, "Dividing by 10 makes them smaller."]])], pic=m62),
     "M66": dict(film=("4", 14, 4, "4.2"), code="6cca0b99", say=[("M66-1", 45.15, 1)], mute=[(45.02, 48.2)], caps=[(45, 48.4, [[45.1, "Counts can match, but they don't have to."]])], pic=lambda v: words(v, 3, 0, "same chance → results **close**", "same chance → counts **can** match, but don't have to")),
     "M68": dict(film=("5", 15, 2, "2.2"), code="1f43617b", say=[("M68-1", 152.86, 1.1), ("M68-2", 156.2, 1.1)], mute=[(152.7, 160.3)], caps=[(152.8, 160.2, [[152.82, "This non-square rectangle has 2 lines of symmetry."], [156.15, "Among rectangles, only squares have diagonal lines of symmetry."]])],
                 pic=lambda v: (step(v, 7, 1)[1].pop("on"), step(v, 7, 1)[1].update(at=4.75), words(v, 7, 2, "Only a **square** has diagonal lines.", "Among rectangles, only **squares** have diagonal lines."))),
@@ -168,10 +179,10 @@ FILMS = {
                 pic=lambda v: words(v, 14, 0, "• Conversion graph: a line through **(0, 0)**", "• Directly proportional: a straight line through **(0, 0)**")),
     "M72": dict(rows="M72 M73", film=("7", 17, 1, "1.2"), code="183ecccf", say=[("M72-1", 88.05, 1.06), ("M72-2", 91.35, 1.06), ("M73-1", 144.6, 1.18)], keep=[(92.72, 95.95, 93.12)], mute=[(87.96, 96.45), (144.53, 148.25)],
                 caps=[(87.9, 93, [[88, "Positive times negative gives a negative product."], [91.3, "A zero factor gives zero."], [93.15, "So find the size first, then put a minus sign in front."]]), (144.3, 148.1, [[144.55, "For non-zero numbers, opposite signs give a negative answer."]])], pic=m72),
-    "M80": dict(rows="M80 M81", film=("7", 17, 5, "5.3"), code="456608f7", say=[("M80-1", 49.7, 1.12), ("M80-2", 53.92, 1.12), ("M81-1", 285.12, 1.15), ("M81-2", 290.62, 1.15)], keep=[(292.62, 295.9, 293)], mute=[(49.58, 56.7), (285.02, 296.3)],
+    "M80": dict(rows="M79 M80 M81", film=("7", 17, 5, "5.3"), code="456608f7", say=[("M80-1", 49.7, 1.12), ("M80-2", 53.92, 1.12), ("M81-1", 285.12, 1.15), ("M81-2", 290.62, 1.15)], keep=[(292.62, 295.9, 293)], mute=[(49.58, 56.7), (285.02, 296.3)],
                 caps=[(50, 56.6, [[49.72, "Both pairs of opposite sides are equal, so we have a parallelogram."], [53.87, "Equal diagonals now prove it is a rectangle."]]), (285.5, 293, [[285.1, "In parallelograms, opposite angles match and adjacent angles total 180 degrees."], [290.57, "Rectangles also have equal diagonals."], [293.07, "Great work! Now practise lesson 5.3 on Camday."]])], pic=m80),
     "M84": dict(film=("8", 18, 3, "3.1"), code="11ba98f2", say=[("M84-1", 270.85, 1), ("M84-2", 273.2, 1)], mute=[(270.5, 280)], caps=[(270.6, 280.1, [[270.8, "Start with a positive number."], [273.15, "For a factor between zero and one, multiplying makes it smaller and dividing makes it larger."]])], pic=m84),
-    "S02": dict(film=("sc3", 3, 5, "5.2"), code="17711a8c", say=[("S02-1", 101.6, 1.24), ("S02-2", 106.1, 1.24)], keep=[(108, 112.6, 108.28)], mute=[(101.52, 112.92)], caps=[(102, 108.2, [[101.95, "Astronauts and their spacecraft fall together as they orbit Earth."], [106.05, "That's why they float."], [108.3, "So Lily's ball came back down because gravity pulled it towards the Earth!"]])], pic=s02),
+    "S02": dict(whole=(101, 108.4), film=("sc3", 3, 5, "5.2"), code="17711a8c", say=[("S02-1", 101.6, 1.24), ("S02-2", 106.1, 1.24)], keep=[(108, 112.6, 108.28)], mute=[(101.52, 112.92)], caps=[(102, 108.2, [[101.95, "Astronauts and their spacecraft fall together as they orbit Earth."], [106.05, "That's why they float."], [108.3, "So Lily's ball came back down because gravity pulled it towards the Earth!"]])], pic=s02),
     "S03": dict(film=("sc3", 3, 6, "6.2"), code="7a7d8b7d", say=[("S03-1", 51.68, 1.25), ("S03-2", 53.66, 1.25)], mute=[(51.55, 55.5)], caps=[(51.6, 55.4, [[51.65, "There is no breathable air."], [53.6, "Some craters hold ice."]])], pic=s03),
     "S07": dict(film=("sc5", 5, 3, "3.1"), code="8dd077da", say=[("S07-1", 64.42, 1)], mute=[(64.2, 66.4)], caps=[(63.8, 66.3, [[64.35, "Many living things need it."]])]),
     "S09": dict(film=("sc7", 7, 1, "1.1"), code="1b200ab9", say=[("S09-1", 230.95, 1), ("S09-2", 233.4, 1)], mute=[(230.6, 236.4)], caps=[(230.6, 236.3, [[230.9, "Röntgen discovered X-rays."], [233.35, "Marie Curie studied radioactivity."]])], pic=lambda v: words(v, 4, 2, "<b>Marie Curie</b>: radioactivity → X-rays, cancer treatment", "<b>Röntgen</b>: X-rays · <b>Marie Curie</b>: radioactivity")),
@@ -184,15 +195,18 @@ FILMS = {
     "S18": dict(film=("sc7", 7, 10, "10.4"), code="809b77c6", say=[("S18-1", 172.82, 1.18)], mute=[(172.7, 179.7)], caps=[(169.2, 179, [[169.38, "Later, Galileo Galilei experimented with falling objects."], [172.78, "When air resistance is negligible, objects released together from rest fall at the same rate, whatever their mass."]])],
                 pic=lambda v: words(v, 3, 1, "same shape and size fall together", "with no air resistance, all fall together")),
     "S19": dict(base="S20", film=("sc7", 7, 11, "11.3"), code="0e149418", say=[("S19-1", 22.6, 1)], mute=[(22.3, 25.5)], caps=[(22.3, 25.4, [[22.55, "Look at the heat shown around the lamp."]])], pic=s19),
-    "S23": dict(film=("sc7", 7, 13, "13.1"), code="db2e8c10", say=[("S23-1", 56.45, 1)], keep=[(124.83, 129.85, 124.17)], mute=[(56.2, 59.5), (124.17, 129.9)],   # the second passage only loses the words "magma in"
+    "S23": dict(film=("sc7", 7, 13, "13.1"), code="db2e8c10", say=[("S23-1", 56.45, 1)], keep=[(124.765, 129.85, 124.23)], mute=[(56.2, 59.5), (124.23, 129.9)],   # the second passage only loses the words "magma in"
                 caps=[(56.1, 59.1, [[56.4, "Most of the upper mantle is solid rock."]]), (120.9, 121, [[120.97, "Scientists believe they move because the hot core heats the mantle, making it rise, spread and sink, dragging the plates along."]])], pic=s23),
     "S24": dict(rows="S24a S24b", film=("sc7", 7, 14, "14.2"), code="08b9f16d", say=[("S24-1", 40.5, 1.06), ("S24-2", 44.9, 1.06), ("S24-3", 48, 1.06), ("S24-4", 54.95, 1.06)], mute=[(40.2, 56.7)],
                 caps=[(40.4, 56.5, [[40.5, "The Moon pulls less strongly on the far side than on Earth's centre."], [44.85, "This difference helps form the second bulge."], [47.95, "Many coasts have two high tides and two low tides in a lunar day, about 24 hours and 50 minutes."], [54.9, "Local patterns vary."]])], pic=s24),
+    "S26": dict(rows="S26 S28 S30", film=("sc8", 8, 1, "1.1"), code="3b362719", say=[("S26-1", 63.9, 1), ("S28-1", 163.75, 1), ("S30-1", 223, 1)], mute=[(63.45, 66.95), (163, 166.3), (221, 227.4)],
+                caps=[(63.3, 66.9, [[63.85, "Water and fibre both have important roles."]]), (163.6, 166.2, [[163.7, "Our enzymes cannot fully digest fibre."]]), (221.4, 227.4, [[222.95, "The body can also use protein for energy."]])], pic=s26),
     "S32": dict(film=("sc8", 8, 1, "1.3"), code="ee555291", say=[("S32-2", 142.84, 1.1)], keep=[(146.1, 150.15, 146.86)], mute=[(142.76, 151.1)], caps=[(137, 137.5, [[137.21, "Tobacco smoke contains nicotine, which is addictive and raises heart rate and blood pressure; carbon monoxide, which reduces the amount of oxygen the blood can carry; and tar, which coats the lungs and increases the risk of lung cancer."]])], pic=s32),
     "S33": dict(rows="S33 S34", base="S35", film=("sc8", 8, 2, "2.3"), code="3b362719", say=[("S33-1", 45.6, 1), ("S33-2", 49, 1), ("S34-1", 162.36, 1)], mute=[(45.3, 51.25), (162.28, 165.7)],
                 caps=[(45.3, 51.1, [[45.55, "Arteries carry blood away from the heart."], [48.95, "Veins bring it back."]]), (162, 165.6, [[162.3, "ABO groups depend on markers on red blood cells."]])]),
     "S37": dict(film=("sc8", 8, 5, "5.3"), code="a5896555", say=[("S37-1", 28.72, 1)], mute=[(28.6, 33.9)], caps=[(28.3, 33.9, [[28.67, "Here, concentration is the mass of solute per unit volume of solution."]])], pic=lambda v: words(v, 0, 0, "how much solute in a given amount of solvent.", "mass of solute per unit volume of solution.")),
-    "S38": dict(rows="S38b", film=("sc8", 8, 6, "6.2"), code="6ae0eaca", say=[("S38-1", 74.95, 1.05), ("S38-2", 77.9, 1.05)], mute=[(74.6, 81.6)], caps=[(74.8, 81.3, [[74.92, "Heated zinc and iron also react with steam."], [77.85, "Copper, silver and gold do not under these conditions."]])], pic=lambda v: words(v, 0, 9, "<b>no reaction</b>.", "<b>no reaction</b> with water or steam.", at=3)),
+    "S38": dict(rows="S38a S38b", film=("sc8", 8, 6, "6.2"), code="6ae0eaca", say=[("S38a-1", 63.05, 1), ("S38a-2", 66.4, 1), ("S38a-3", 69.1, 1), ("S38-1", 74.95, 1.05), ("S38-2", 77.9, 1.05)], mute=[(62.85, 72.2), (74.6, 81.6)],
+                caps=[(62.8, 73, [[63, "Liquid water and steam can give different products."], [66.35, "With steam, magnesium forms an oxide."], [69.05, "A result outside a pattern is called an anomaly."]]), (74.8, 81.3, [[74.92, "Heated zinc and iron also react with steam."], [77.85, "Copper, silver and gold do not under these conditions."]])], pic=s38),
     "S40": dict(film=("sc8", 8, 10, "10.1"), code="97fcd646", say=[("S40-1", 159.6, 1), ("S40-2", 165.95, 1)], mute=[(159.2, 172.3)], caps=[(159.1, 172.2, [[159.55, "Transparent materials can be tinted and still give a clear view."], [165.9, "Translucent materials, such as frosted glass, scatter light."]])], pic=s40),
     "S41": dict(film=("sc8", 8, 14, "14.2"), code="5477b05c", say=[("S41-1", 58.82, 1.1)], mute=[(58.7, 62.6)], caps=[(58.6, 62.4, [[58.78, "Moving air bends starlight, making stars appear to twinkle."]])], pic=lambda v: words(v, 0, 4, "sunlight: they shine steadily.", "sunlight. Moving air makes stars <b>twinkle</b>.")),
     "S42": dict(film=("sc9", 9, 5, "5.1"), code="dd76bf57", say=[("S42-1", 50.72, 1.05), ("S42-2", 53.72, 1.05), ("S42-3", 55.98, 1.05)], mute=[(50.5, 57.26)], caps=[(50.7, 57, [[50.68, "Group 18 atoms have full outer shells."], [53.67, "Helium has two outer electrons."], [55.93, "Neon has eight."]])], pic=s42),

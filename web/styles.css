@@ -771,6 +771,7 @@ a.lbrow.srow2:hover{background:#F3F7FD}
 .cmn:hover rect,.cmn:focus rect,.cmn.on rect{stroke:var(--blue);stroke-width:3.5}
 .cmvid{border-radius:16px;overflow:hidden;background:#0B2545;margin:10px 0}
 .cmvideo{display:block;width:100%;max-height:300px}
+.cmvid .pgerr{color:#fff;margin:0;padding:14px}
 .cmq{margin:8px 0;padding:16px}
 .certimg{width:100%;max-width:1000px;border-radius:12px;box-shadow:0 10px 30px rgba(11,37,69,.15)}
 .cmdrawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);z-index:80;background:#F7FAFE;box-shadow:-12px 0 40px rgba(11,37,69,.22);overflow:auto;padding:16px;animation:drawin .25s ease-out}
@@ -1390,8 +1391,22 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:#F1F5FB;
 
 /* ---------- questions on the video (also in full screen) ---------- */
 .pwrap{display:flex;flex-direction:column;gap:12px}
+.vnote{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%);width:fit-content;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 22px;border-radius:14px;background:rgba(11,37,69,.88);color:#fff;font-size:17px;text-align:center;z-index:3}
+.vnote[hidden]{display:none}
+.vnote.soon{animation:vnote .2s .5s both}@keyframes vnote{from{opacity:0}}   /* a wait of a moment (a jump in the film) shows nothing */
+.vnote .btnrow{justify-content:center;margin:0}
+@media (max-width:720px){.vnote{font-size:14px;line-height:1.35;gap:6px;padding:10px 12px}.vnote .btnrow{gap:8px;flex-wrap:nowrap}.vnote .btn.small{font-size:14px;padding:0 12px;white-space:nowrap}}
+.track.off{opacity:.5;pointer-events:none}
+.fnote{position:absolute;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:94%;box-sizing:border-box;padding:9px 18px;border-radius:12px;background:#FFF1B8;color:#1F2A37;font-size:20px;font-weight:700;line-height:1.3;text-align:center;pointer-events:none;z-index:2}   /* on the line of the film that says the old lesson number */
+.fnote[hidden]{display:none}
+@media (max-width:720px){.fnote{font-size:14px;padding:4px 10px}}
+.fig.hid{visibility:hidden}
+.looks{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 12px;max-width:480px}
+.looks.words{display:grid;grid-template-columns:repeat(3,1fr)}   /* a word under each of the three pictures */
+.btn.look{font-size:19px;font-weight:500;width:100%;justify-content:center}.btn.look .snd{color:#C2410C;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.model p{margin:4px 0;font-size:19px}
 .curles{margin:0;padding:9px 14px;border-radius:12px;background:#FFF1B8;color:#1F2A37;font-size:17px;line-height:1.35}
-.excard video{display:block;width:100%;max-height:46vh;margin:4px 0 12px;border-radius:12px;background:#000}
+.stop video{display:block;width:100%;max-height:46vh;margin:4px 0 12px;border-radius:12px;background:#000}
 .qlayer{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,22,48,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .qlayer[hidden]{display:none}
 .qlayer .stop{width:min(860px,100%);max-height:100%;overflow:auto;margin:0;padding:20px 22px;border-radius:24px;overscroll-behavior:contain}
@@ -2629,6 +2644,12 @@ body:has(.isle-sea){overflow-x:hidden}
 #lpUnits .lp-unit{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;text-align:left;min-height:150px}
 #lpUnits .lp-unit .lp-ut{flex:1}
 #lpUnits .lp-unit .lp-free,#lpUnits .lp-unit .lp-tag{margin-top:auto}
+#lpUnits .lp-more summary{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1;width:100%;cursor:pointer;list-style:none;border-radius:10px}
+#lpUnits .lp-more summary::-webkit-details-marker{display:none}
+#lpUnits .lp-more ul{margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5}
+#lpUnits .lp-more li{padding:3px 0;border-top:1px solid var(--line2)}
+#lpUnits .lp-more p{margin:8px 0 0;font-size:13.5px}
+#lpUnits .lp-ugrid:has(details[open]){align-items:start}
 
 /* ---------- home: the chosen course's journey (world, story, rewards, map) ---------- */
 .lp-world{margin:64px 0 0}

@@ -50,15 +50,17 @@
     return { svg: W(s), a: {} };
   };
   // two parallel lines cut by a transversal; o.labels: {a..h: text} at the 8 angle positions (a,b,c,d at top crossing clockwise from top-left)
+  // a, c, e, g are the angles under 90°. A number that says otherwise ("134°" at e) turns the crossing line the other way, so no obtuse angle is drawn as an acute one (FIG-ANGLE-01); o.slope below 0 does the same
   F.parallel = (o) => {
-    const id = 'pa' + (++uid), y1 = 110, y2 = 220, sl = o.slope || 1.4, x1 = 210, x2 = x1 + (y2 - y1) / sl;
-    let s = arrow(id) + L(40, y1, 440, y1, { w: 2.4 }) + L(40, y2, 440, y2, { w: 2.4 }) + L(x1 - 80 / sl, y1 - 80, x2 + 80 / sl, y2 + 80, { w: 2.4 });
+    const lab = o.labels || {}, num = c => parseFloat(/^\d+(\.\d+)?(?=\s*°$)/.exec(lab[c] || '')), turn = !o.slope && 'abcdefgh'.split('').some(c => 'aceg'.includes(c) ? num(c) > 90 : num(c) < 90);
+    const id = 'pa' + (++uid), y1 = 110, y2 = 220, sl = turn ? -1.4 : o.slope || 1.4, x1 = sl < 0 ? 300 : 210, x2 = x1 + (y2 - y1) / sl, hx = 80 / sl;
+    let s = arrow(id) + L(40, y1, 440, y1, { w: 2.4 }) + L(40, y2, 440, y2, { w: 2.4 }) + L(x1 - hx, y1 - 80, x2 + hx, y2 + 80, { w: 2.4 });
     s += `<path d="M120 ${y1 - 5} l8 5 l-8 5 M126 ${y1 - 5} l8 5 l-8 5 M120 ${y2 - 5} l8 5 l-8 5 M126 ${y2 - 5} l8 5 l-8 5" fill="none" stroke="${INK}" stroke-width="2"/>`;
     // each label is anchored away from the transversal (end on its left, start on its right), measured where the line comes closest to the text,
     // so long labels ("x + 40", "3a − 10") never sit on the line; y is the text's middle (dominant-baseline), ±10 units leaves room for print enlargement
-    const pos = (X, Y, k) => { const yb = k < 2 ? Y - 16 : Y + 17, top = yb - 10, bot = yb + 10, at = y => X + (y - Y) / sl, gap = 6;
-      return [[at(top) - gap, yb, 'end'], [at(bot) + gap, yb, 'start'], [at(bot) + gap, yb, 'start'], [at(top) - gap, yb, 'end']][k]; };
-    const lab = o.labels || {}; 'abcdefgh'.split('').forEach((c, i) => { if (!lab[c]) return; const [X, Y] = i < 4 ? [x1, y1] : [x2, y2]; const p = pos(X, Y, i % 4); s += T(p[0], p[1], lab[c], { bold: true, fill: BLUE, anchor: p[2] }); });
+    const pos = (X, Y, k) => { const yb = k < 2 ? Y - 16 : Y + 17, top = yb - 10, bot = yb + 10, at = [top, bot].map(y => X + (y - Y) / sl);
+      return k % 3 ? [Math.max(...at) + 6, yb, 'start'] : [Math.min(...at) - 6, yb, 'end']; };
+    'abcdefgh'.split('').forEach((c, i) => { if (!lab[c]) return; const [X, Y] = i < 4 ? [x1, y1] : [x2, y2]; const p = pos(X, Y, i % 4); s += T(p[0], p[1], lab[c], { bold: true, fill: BLUE, anchor: p[2] }); });
     return { svg: W(s), a: {} };
   };
   // circle / semicircle / quarter circle / sector with radius or diameter labelled

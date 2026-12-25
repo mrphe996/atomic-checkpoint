@@ -2,6 +2,7 @@
 """Science Stage 7 · Unit 11 Energy – questions for the old lesson videos in the new frame (tools/maths_video/reframe.py).
 AT[sec] = {stop id: pause time in the OLD video, seconds} (reframe.py moves it by the new intro); QS[sec] = the question at each stop."""
 from maths_video.sci import *
+from maths_video.says import BULB, BULB_FOLLOW
 
 VIDEOS, QS, PRAC, AT = {}, {}, {}, {}
 from maths_video.lib_sc7 import *   # the Stage 7 drawing library
@@ -66,23 +67,7 @@ QS["11.2"] = {
 
 # ---------------------------------------------------------------- 11.3 Efficiency
 O = "O3"
-# 11.3 k7: which lamp is meant counts, not only the words ("The tungsten lamp is more efficient because it wastes heat" had full marks until 24 Dec 2026); tests/stop_answers.mjs
-# written without look-behind (old iPads). _T: still the clause about the tungsten bulb; _NO: sentences that say it the wrong way round, also with "it" in the next sentence
-_S, _T = r"(?:^|[.!?;:,(–—]|\b(?:because|but|while|whereas|since|and|so)\b)", r"(?:(?!\bLED|[.!?;:]|\b(?:but|while|whereas)\b)[\s\S])"
-_B, _EF, _AD, _IT = r"\b(?:tungsten|filament|old)\b", "ef+[ie]c+[iea]+n", "(?:much |far |a lot |also |very |even |more |the )*", r"\b(?:it|this|they)(?: is|.s| are|.re) "
-_NOT, _FIRST = r"(?:^|\s)(?!not\b|\w+n.t\b)[\w'’]+ (?:much |far |a lot |even )*", r"(?:^|[.!?]\s*)(?:(?:because|so|and|since|as|the|an?|this|that|its|white|modern|new|old)\s+)*"
-_MORE, _LESS, _ANY = "(?:more |most |highly |better |very )" + _EF, "(?:less |not (?:as |so |very )?|in)" + _EF, r"[\s\S]"
-_NO = rf"^(?!{_ANY}*(?:" + "|".join([
-    rf"{_B}(?:(?!\bLED|[.!?;:]|\bless\b|\b(?:it|this|they)\b){_ANY}){{0,60}}\b(?:is|are) {_AD}{_MORE}", rf"{_FIRST}{_B}(?:(?!\bLED){_ANY})*?{_IT}{_AD}{_MORE}",
-    rf"{_NOT}(?:more|better) {_EF}\w* than (?:the |an? )?(?:\w+ )?LED", rf"\bLEDs?\b(?:(?!{_B}|[.!?;:]|\b(?:it|this|they)\b){_ANY}){{0,40}}\b(?:is|are) {_AD}{_LESS}",
-    rf"{_FIRST}LEDs?\b(?:(?!{_B}){_ANY})*?{_IT}{_AD}{_LESS}", rf"{_NOT}less {_EF}\w* than (?:the |an? )?{_B}"]) + rf")){_ANY}*?"
-HEAT = [rf"{_S}(?:(?!\b(?:not|never|no)\b){_T})*?\b(?:wast(?!\w* (?:less|little|no|hardly)\b)|los(?:e|es|ing|t)\b)",
-        rf"{_S}{_T}*?\b(?:turn|transfer|convert|giv|gav|produc|releas|becom|mak|chang|go|transform|is|are|escap|us)\w*\b{_T}{{0,45}}\b(?:heat|thermal)",
-        r"\bLEDs?\b[^.!?;:]{0,30}\b(?:wast|los|giv|produc|releas)\w* (?:out |off )?(?:much |far |a lot |way )*less\b[^.!?;:]{0,40}\b(?:heat|energy|thermal)"]
-EFFICIENT = [rf"{_NO}{_S}{_T}*?(?:\b(?:less|low|lower|poor|poorly|worse|least|not|not as|not so|not very|not that|isn.t|isn.t as|isn.t very|aren.t as)[ -]{_EF}|\bin{_EF}|\b{_EF}cy\b{_T}{{0,25}}\b(?:low|lower|less|poor|small|smaller|only)\b)",
-             rf"{_NO}\bLEDs?\b(?:(?!{_B}|\bnot\b){_ANY}){{0,60}}\b(?:more|most|better|higher|very|highly) {_EF}", rf"{_NO}{_FIRST}LEDs?\b[^.!?]{{0,140}}{_IT}{_AD}{_MORE}",
-             rf"{_NO}{_S}(?:{_T}*?[^\d.])??(?:15|8)\s?(?:%|per ?cent)(?:(?!\bheat|\bthermal){_T}){{0,50}}\blight",
-             rf"{_NO}{_S}{_T}*?\b(?:less|little|small|smaller|tiny|not much|hardly any)\b(?:(?!\bpower|\bwatt|\belectricity|\bheat){_T}){{0,45}}\blight"]
+# 11.3 k7: the reasons it takes are in says.py (REASON-ONLY-01)
 AT["11.3"] = {"s7u11v3k1": 7.2, "s7u11v3k2": 18.5, "s7u11v3k3": 28.0, "s7u11v3k4": 34.1, "s7u11v3k5": 43.4, "s7u11v3k6": 60.5, "s7u11v3k7": 67.1}
 QS["11.3"] = {
     "s7u11v3k1": mt("s7u11v3k1q", "M", O, "Match each device to the energy it is designed to give usefully.",
@@ -102,9 +87,9 @@ QS["11.3"] = {
                                                                                                        ("they all cost the same", "They give the same light, but use very different power.")],
                     hint="Less power → less electricity to pay for.", reason="The most efficient lamp uses the least power for the same light.", skill="Data"),
     "s7u11v3k7": ex("s7u11v3k7q", "H", O, "Why does the tungsten bulb need so much more power than the LED for the same amount of light?",
-                    [("it wastes most of its energy as heat", HEAT), ("it is less efficient than the LED: only a small share of its energy becomes light", EFFICIENT)],
+                    [("it wastes most of its energy as heat", []), ("it is less efficient than the LED: only a small share of its energy becomes light", [])],
                     "The tungsten bulb wastes about 85% of its energy as heat; only 15% becomes light, so it needs much more power to give the same light. It is far less efficient than the LED.",
-                    hint="Where does most of the tungsten bulb's energy go?", need=2) | {"reason": "The tungsten bulb wastes most of its energy as heat, so it must take in much more energy to give the same light. The LED turns a bigger share of its energy into light: it is more efficient.", "wrong": ["The tungsten bulb is more efficient than the LED because it gives out heat."]},
+                    hint="Where does most of the tungsten bulb's energy go?", need=2) | {"reason": "The tungsten bulb wastes most of its energy as heat, so it must take in much more energy to give the same light. The LED turns a bigger share of its energy into light: it is more efficient.", "wrong": ["The tungsten bulb is more efficient than the LED because it gives out heat."], "says": BULB, "follow": BULB_FOLLOW},
 }
 
 # ---------------------------------------------------------------- 11.4 Sound

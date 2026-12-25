@@ -30,6 +30,19 @@
     const need = () => { const a = acct(); if (!a) throw err('sign_in'); return a; };
     const ownerOf = lid => Object.values(D.accounts).find(a => a.learners.some(l => l.id === lid));
     const mine = lid => { const a = need(); const l = a.learners.find(x => x.id === lid); if (!l) throw err('not_your_learner'); return l; };
+    // the course of this paper is bought, or a tester or an admin is looking at it (hasStage, isTester and isStaff of api/submit-test.js)
+    const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && stage !== (l.stage || 7) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage) && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
+    async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
+      const content = await loadPublic(unit);
+      const state = ((D.progress[learnerId] || {})[unit]) || {};
+      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit, list.length); if (missing.length && !tester) throw err('locked', { missing });
+      const last = list[list.length - 1];
+      if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
+      if (last && last.status === 'pending') throw err('awaiting_marking');
+      if (last && !last.passed) { const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done); if (left.length && !tester) throw err('review_first', { left }); }
+      if (form !== TestRules.nextForm(list.length)) throw err('wrong_paper');
+      return { content, state };
+    }
     const note = (a, learner, kind, title, body) => a.notifications.unshift({ id: uuid(), kind, title, body: body || '', learner_id: learner, created_at: new Date().toISOString(), read_at: null });
     const subActive = a => !!(a.subscription && ['trialing', 'active', 'past_due'].includes(a.subscription.status) && (!a.subscription.current_period_end || Date.parse(a.subscription.current_period_end) > Date.now()));
     const keyedDemo = (unit, k) => { const ov = {}; Object.entries(((D.admin || {}).overrides) || {}).forEach(([id, o]) => { if (o.unit === unit) ov[id] = { hidden: o.hidden, patch: o.key_patch }; }); return Object.keys(ov).length ? GradeCore.applyOverrides(k, ov, { voidHidden: true }) : k; };
@@ -256,7 +269,8 @@
         if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null, term: T, expires_at: end(T) });
         else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end(T) });
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
-      async startTest({ learnerId, unit, form }) { mine(learnerId); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`; 
+      async startTest({ learnerId, unit, form }) { courseOpen(mine(learnerId), unit); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`;
+        if (/-unit\d+$/.test(unit)) await unitGate(learnerId, unit, form, ((D.attempts[learnerId] || {})[unit]) || []);   // the end-of-year papers are checked when they are handed in (shortcut of the demo)
         const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES;
         if (!D.starts[k] || Date.parse(D.starts[k]) + minutes * 60000 + TestRules.GRACE_S * 1000 < Date.now()) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
         return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(D.starts[k]) < 10000 }; },
@@ -305,10 +319,11 @@
         if (mineP[qid]) return { ok: mineP[qid].ok, first: mineP[qid].answer, ...sol(hit.q), repeat: true };
         const ok = !hit.q.voided && !!GradeCore.grade(hit.q, answer).ok; mineP[qid] = { form, ok, answer }; save(); return { ok, ...sol(hit.q) }; },
       async attempts(lid, unit) { mine(lid); return ((D.attempts[lid] || {})[unit] || []).slice(); },
+      async allAttempts(lid) { mine(lid); return Object.entries(D.attempts[lid] || {}).flatMap(([unit, list]) => list.map(a => ({ unit, n: a.n, form: a.form, status: a.status, passed: a.passed, remed: a.remed || [] }))); },
       async submitTest({ learnerId, unit, form, answers, clientKey, meta }) { // same rules as api/submit-test.js
         const a = need(); const l = mine(learnerId);
         if ((CFG.billing || 'off') !== 'off' && !subActive(a)) throw err('subscription_required');
-        const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && stage !== (l.stage || 7) && !(((D.enrol || {})[learnerId]) || []).some(e => e.stage === stage)) throw err('not_enrolled');
+        courseOpen(l, unit);
         const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []);
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json());
         const same = list.find(x => x.clientKey === clientKey);
@@ -326,14 +341,7 @@
           list.push(at); if (at.status === 'final' && at.passed && !/^ch-/.test(unit)) note(a, learnerId, 'test_passed', `You passed the end-of-year exam (paper ${form})!`, `Score ${at.pct.toFixed(1)}%`); save();
           return { attempt: at, solutions: TestRules.solutions(paper) };
         }
-        const content = await loadPublic(unit);
-        const state = ((D.progress[learnerId] || {})[unit]) || {};
-        const missing = TestRules.missingForTest(content, state, unit); if (missing.length) throw err('locked', { missing });
-        const last = list[list.length - 1];
-        if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
-        if (last && last.status === 'pending') throw err('awaiting_marking');
-        if (last && !last.passed) { const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done); if (left.length) throw err('review_first', { left }); }
-        if (form !== TestRules.nextForm(list.length)) throw err('wrong_paper');
+        const { content, state } = await unitGate(learnerId, unit, form, list);
         const paper = keys.papers[form];
         const at = TestRules.finalize(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, content, state);
         at.duration = duration; at.overtime = duration != null && duration > TestRules.UNIT_MINUTES * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
@@ -631,6 +639,7 @@
       async reportUnsubscribe(token) { return anonRpc('report_unsubscribe', { p_token: token }); },
       async reportView(token) { return anonRpc('report_view', { p_token: token }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
+      async allAttempts(lid) { return rest(`attempts?learner_id=eq.${lid}&select=unit,n,form,status,passed,remed&order=n.asc`); },
       async attempts(lid, unit) { const rows = await rest(`attempts?learner_id=eq.${lid}&unit=eq.${unit}&order=n.asc`);
         return rows.map(r => ({ id: r.id, n: r.n, form: r.form, ts: Date.parse(r.created_at), answers: r.answers, per: r.per, auto: Number(r.auto), pending: Object.keys(r.per).filter(k => r.per[k].teacher), status: r.status, score: r.score == null ? null : Number(r.score), pct: r.pct == null ? null : Number(r.pct), passed: r.passed, byObj: r.by_obj, weak: r.weak || [], remed: r.remed || [], duration: r.duration_s, overtime: !!r.overtime, leaves: Number(r.leaves || 0), autoSubmitted: !!r.auto_submitted })); },
       async submitTest(b) { return api('submit-test', { method: 'POST', body: b }); },

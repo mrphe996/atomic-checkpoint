@@ -1,5 +1,5 @@
 """Films that say an older lesson number, and the extra cards beside them (Codex check of 24 Dec 2026: L01-L62, M74, M82):
-  - every film whose words name another lesson shows "Current lesson n.m · title" on its frame, films that name their own lesson show nothing; Practice opens the lesson the learner is in
+  - every film whose words name another lesson shows "Current lesson n.m · title" on its frame, and during its last sentence ("Now practice lesson …") the right number on the picture; films that name their own lesson show nothing; Practice opens the lesson the learner is in
   - each card opens at its second; a wrong answer says why, the right one brings the next question, "Keep watching" goes on; it can be skipped
   - a card gives no points and finishes nothing: pauses, points and Practice stay as they were
   - English Stage 2: the card stands on the Grammar page before the game, and its sentences have a recording
@@ -15,21 +15,36 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'web/content/stage*-unit*.json'))):
     st, u = map(int, re.search(r'stage(\d+)-unit(\d+)', f).groups())
     for s in json.load(open(f))['sections']:
         cap = ((s.get('lv') or {}).get('captions') or [])[:12]; m = next((x for x in (re.search(r'\blesson (\d+\.\d+)', c[1], re.I) for c in cap) if x), None)
-        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'same': bool(m and m.group(1) == s['id'])})
+        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'key': (s.get('fnotes') or [{}])[-1].get('t', ''), 'last': (((s.get('lv') or {}).get('captions') or [[0, '']])[-1]), 'same': bool(m and m.group(1) == s['id'])})
 OLD = [x for x in ALL if x['old']]; want = [x for x in ALL if x['old'] or x['cards']]
 if ONLY: want = [x for x in want if f"{x['st']}:{x['id']}" in ONLY]
 else: ok(len(OLD) == 79, f'{len(OLD)} films say the number of another lesson')
 STATE = "(id) => { const st = Core.cur(), v = Core.vstate(st, id); return JSON.stringify([Core.xp(st), Object.values(v.stops || {}).filter(r => r.done).length, !!v.completed, Object.keys(st.items || {}).length, Core.reqDone(st, Core.sec(id))]); }"
 def pick(pg, box, q, right):
     if q['type'] == 'short': pg.fill(f'{box} .shortin', q['accept'][0] if right else 'zzz')
+    elif q['type'] == 'match':
+        for i, p in enumerate(q['pairs']): pg.locator(f'{box} .mrow select').nth(i).select_option(q['pairs'][i if right else i - 1]['r'])
+    elif q['type'] == 'multi':
+        for i, o in enumerate(q['options']):
+            e = pg.locator(f'{box} .opt[data-oi="{i}"]')
+            if ('sel' in e.get_attribute('class').split()) != (o['ok'] == right): e.click()
     else: pg.click(f'{box} .opt[data-oi="{next(i for i, o in enumerate(q["options"]) if o["ok"] == right)}"]')
     pg.click(f'{box} button:has-text("Check")')
 def questions(pg, c, box, tag):
     for i, q in enumerate(c['qs']):
         b = f'{box} .exstep'; pg.wait_for_selector(b + ' .qp', timeout=4000)
-        if i: ok(q['prompt'][:20] in pg.inner_text(b), f"{tag[0]} {tag[1]}: the next question comes")
+        here = lambda: pg.evaluate("s => { const a = document.activeElement; return !!a && a !== document.body && !!a.closest(s); }", b)   # the keyboard and the screen reader go on with what has just come
+        if i: ok(q['prompt'][:20] in pg.inner_text(b) and here(), f"{tag[0]} {tag[1]}: the next question comes, and the keyboard is there")
         if SHOTS: pg.wait_for_timeout(250); pg.locator(f'{box} .excard').first.screenshot(path=f'{SHOTS}/{q["id"]}.png')
-        fig = pg.locator(b + ' .fig svg').count(); bad = [] if fig or not q.get('fig') else ['no picture']
+        fig = pg.locator(b + ' .fig svg, ' + b + ' .qfig svg').count(); bad = [] if fig or not q.get('fig') else ['no picture']
+        if q.get('do'):   # the learner tries alone: no answer and no way on before the button, then the words or the next question
+            if pg.locator(f'{b} .opt, {b} .fb, {b} .controw').count(): bad.append('something is shown before the learner has tried')
+            pg.click(f'{b} .btn.primary'); pg.wait_for_timeout(100); t = pg.inner_text(b)
+            if q.get('model'): flat = lambda y: re.sub(r'\s', '', y); bad += [] if all(flat(x) in flat(t) for x in q['model']) else ['the words to compare with do not come']; bad += [] if here() else ['the keyboard is not at the words that came']; c['qs'][i + 1:] and pg.click(b + ' .controw .btn')
+            ok(not bad, f"{tag[0]} {tag[1]} {q['id']}: {q['prompt'][:70]} {bad or ''}"); continue
+        if q.get('flash'):
+            see = lambda: pg.evaluate(f"getComputedStyle(document.querySelector('{b} .fig')).visibility"); a = [see()]; pg.click(b + ' button:has-text("Show the picture")'); a.append(see()); pg.wait_for_timeout(q['flash'] * 1000 + 250); a.append(see())
+            if a != ['hidden', 'visible', 'hidden']: bad.append(f'the picture is {a}')
         pick(pg, b, q, False); pg.wait_for_timeout(120)
         if not pg.locator(b + ' .fb.bad').count(): bad.append('a wrong answer says nothing')
         if q['type'] == 'short': pg.fill(b + ' .shortin', '')
@@ -58,6 +73,7 @@ with sync_playwright() as p:
             except Exception: ok(False, f"{tag[0]} {s['id']}: the card at {c['t']} s does not open"); continue
             at, paused = pg.evaluate("(() => { const v = document.querySelector('.player video'); return [v.currentTime, v.paused]; })()"); ok(paused and abs(at - c['t']) < .1, f"{tag[0]} {s['id']}: the film waits at {c['t']} s")
             if c.get('clip'): f = pg.locator('.qlayer .excard video'); ok(f.count() == 1 and c['clip']['src'].split('?')[0] in (f.get_attribute('src') or ''), f"{tag[0]} {s['id']}: the part of the other film comes first, {c['clip']['from']}–{c['clip']['to']} s"); SHOTS and pg.locator('.qlayer .excard').screenshot(path=f"{SHOTS}/{c['qs'][0]['id']}-clip.png"); pg.click('.exstep .controw .btn')
+            if c.get('look'): t = pg.locator('.qlayer .exstep .qp').first.inner_text(); ok(t == c['look']['t'] and pg.locator('.qlayer .exstep svg').count() >= 1 and pg.locator('.qlayer .opt, .qlayer .mrow').count() == 0, f"{tag[0]} {s['id']}: the short explanation comes first, without the question"); SHOTS and pg.locator('.qlayer .excard').screenshot(path=f"{SHOTS}/{c['qs'][0]['id']}-look.png"); pg.click('#lookGo'); ok(pg.evaluate("!!document.activeElement.closest('.exstep')"), f"{tag[0]} {s['id']}: then the question, and the keyboard is there")
             questions(pg, c, '.qlayer', tag); same = pg.evaluate(STATE, s['id']) == before
             pg.click('#cardGo'); pg.wait_for_timeout(500); at2, paused = pg.evaluate("(() => { const v = document.querySelector('.player video'); return [v.currentTime, v.paused]; })()")
             ok(same and not paused and c['t'] - .2 < at2 < c['t'] + 2 and not pg.locator('.qlayer .excard').count(), f"{tag[0]} {s['id']}: no points, nothing finished, and the film goes on from {at2:.1f} s")
@@ -69,7 +85,10 @@ with sync_playwright() as p:
             pg.click('.tp-tools .tp-x'); pg.wait_for_timeout(200)
         if s['old']:   # finished: the way on is the Practice of this lesson
             pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); v.completed = true; Core.persist(); }", s['id'])
-            lesson(s, 'vw'); g = pg.locator('.card.done .btn.gold'); g.wait_for(timeout=15000); name = g.inner_text(); g.click(); pg.wait_for_timeout(200); h = pg.evaluate('location.hash')
+            lesson(s, 'vw'); g = pg.locator('.card.done .btn.gold'); g.wait_for(timeout=15000)
+            say = lambda t: pg.evaluate("t => { const v = document.querySelector('.player video'), n = document.querySelector('.player .fnote'); return new Promise(r => { v.addEventListener('timeupdate', () => setTimeout(() => r(n.hidden ? '' : n.textContent), 0), { once: true }); v.currentTime = t; }); }", t)
+            a, z = say(s['last'][0] - 1.5), say(s['last'][0] + .5); ok(a == s['key'] and z == f"This is lesson {s['id']}. Next: Practice {s['id']}.", f"{tag[0]} {s['id']}: while the film says {s['last'][1][-32:]!r}, the picture says {z!r}")
+            name = g.inner_text(); g.click(); pg.wait_for_timeout(200); h = pg.evaluate('location.hash')
             ok(name.startswith(f"Practice {s['id']}") and h == f"#ex-{s['id'].replace('.', '-')}", f"{tag[0]} {s['id']}: {name.split(chr(10))[0]!r} opens {h}")
             if pg.locator('.tp-tools .tp-x').count(): pg.click('.tp-tools .tp-x'); pg.wait_for_timeout(100)
             else: pg.evaluate("location.hash='home'"); pg.wait_for_timeout(200); pg.locator('#leaveAnyway').count() and pg.click('#leaveAnyway'); pg.wait_for_timeout(200)   # the practice room of Stages 3-9 asks before it closes

@@ -3,6 +3,7 @@
   - leaving and coming back keeps the answers; the older film stays as an extra and does not count
   - Grammar opens on its own rule, without a clip of another lesson
   - a learner who finished the lesson with the old film is not sent back, on the page or by the server's rule
+  - points: six histories of the lesson, and the same question done again in "Redo wrong answers"
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_esl_jobs.py   (PHONE=1 for a phone)"""
 import os, sys, json, subprocess
 from playwright.sync_api import sync_playwright
@@ -32,6 +33,7 @@ with sync_playwright() as p:
     pick(pg, 0, 'at a fire station'); pick(pg, 1, 'a hose'); ok(not pg.is_disabled('#lessonDone'), 'fire station and hose chosen from the pictures: the lesson can be finished')
     v = pg.locator('#extraFilm video'); ok(v.count() == 1 and 'What are you wearing?' in pg.inner_text('#extraFilm') and not pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2'))"), 'the old film is there as an extra and has finished nothing')
     pg.click('#lessonDone'); pg.wait_for_timeout(300); ok(pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2'))") and not pg.evaluate("Core.secDone(Core.cur(), Core.sec('2.2'))"), 'finished lesson, but the goal still needs its Practice')
+    ok(pg.evaluate("TestRules.xpOfState({ video: { '2.2': Core.vstate(Core.cur(), '2.2') } })") == 35, 'a new learner has 20 for the lesson, 10 for a question right at once and 5 for one right later')
     pg.click('#toPractice'); pg.wait_for_timeout(900); ok(pg.evaluate("location.hash") == '#ex-2-2' and 'locked' not in pg.inner_text('body').lower()[:4000], 'Practice of Jobs opens')
     go(pg, 'gr-2-2'); ok(pg.evaluate("location.hash") == '#gr-2-2' and not pg.locator('video').count() and 'She uses' in pg.inner_text('.tp-room'), 'Grammar opens on the rule of this lesson, without a clip about clothes')
     ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'nothing is wider than the screen')
@@ -39,11 +41,35 @@ with sync_playwright() as p:
     old = pg.evaluate("""() => { const st = Core.cur(); st.video['2.2'] = { pos: 0, completed: true, stops: { '5.2-k1': { done: true, ok: true, tries: 2, everWrong: true }, '5.2-k2': { done: true, ok: true, tries: 1 } } }; st.stopsWrong = { e2u05s2k01: true }; Core.persist();
       return [Core.videoDone(st, Core.sec('2.2')), JSON.stringify(st.video['2.2'].stops['5.2-k1'])]; }""")
     ok(old[0] and '"everWrong":true' in old[1], 'a learner who finished with the old film stays finished; the record is not touched')
-    xp = pg.evaluate("Core.xp(Core.cur())"); go(pg, 'v-2-2'); t = pg.inner_text('#lessonProg') + ' | ' + pg.inner_text('#lessonChoose, #main > div:has(#lessonDone)')
+    XP = "[Core.xp(Core.cur()), TestRules.xpOfState({ video: { '2.2': Core.vstate(Core.cur(), '2.2') } })]"; xp = pg.evaluate(XP); ok(xp[1] == 35, f'the old film gave 35 {xp}'); go(pg, 'v-2-2'); t = pg.inner_text('#lessonProg') + ' | ' + pg.inner_text('#lessonChoose, #main > div:has(#lessonDone)')
     ok(pg.query_selector('#toPractice') and not pg.query_selector('#lessonDone') and '0/2' not in t, 'opened again, the lesson says it is finished and leads to Practice: ' + ' '.join(t.split())[:150])
-    ok(pg.evaluate("Core.xp(Core.cur())") == xp, 'opening it gives no points'); pick(pg, 0, 'at a fire station'); ok(pg.query_selector('#toPractice') and pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2')) && !!Core.cur().video['2.2'].stops['2.2-k1'].ok"), 'the new questions can still be tried')
+    ok(pg.evaluate(XP) == xp, 'opening it gives no points'); chip = pg.locator('.lcheck .qxp').count(); pick(pg, 0, 'at a fire station'); pick(pg, 1, 'a hose'); ok(pg.evaluate(XP) == xp and not chip, 'nor does answering the two questions that came later (Codex, 25 Dec: 35 became 55)'); ok(pg.query_selector('#toPractice') and pg.evaluate("Core.videoDone(Core.cur(), Core.sec('2.2')) && !!Core.cur().video['2.2'].stops['2.2-k1'].ok"), 'the new questions can still be tried')
     pg.click('#toPractice'); pg.wait_for_timeout(900); ok(pg.evaluate("location.hash") == '#ex-2-2', 'and Practice opens from there')
     go(pg, 'profile'); ok(pg.inner_text('#tileWrong small').startswith('0 '), 'and the coat question does not come back under Jobs')
+    # six histories of this lesson; until 25 Dec a learner who had opened the new questions without finishing them gained 15 or 20 points later (JOBS-XP-01)
+    WAS = {'5.2-k1': {'done': True, 'ok': True, 'tries': 2, 'everWrong': True}, '5.2-k2': {'done': True, 'ok': True, 'tries': 1}}
+    SET = "stops => { Object.assign(Core.cur(), { items: {}, drill: {}, mastered: {}, stopsWrong: {}, ws: [], video: stops ? { '2.2': { pos: 0, completed: true, stops } } : {} }); Core.persist(); }"
+    XP2 = "async () => { await Core.flush(); return [Core.xp(Core.cur()), TestRules.xpOfState(await Backend.loadProgress(Core.cur().id, Core.UNIT))]; }"   # the page, and the server's rule on what was saved
+    STOPS = "JSON.stringify(Core.vstate(Core.cur(), '2.2').stops)"
+    for who, stops, slip, x0, x1 in [('finished with the old film, new questions never opened', WAS, False, 35, 35), ('opened them in between and left', {**WAS, '2.2-k1': {'tries': 0}, '2.2-k2': {'tries': 0}}, False, 35, 35),
+        ('the first one right in between', {**WAS, '2.2-k1': {'tries': 1, 'resp': 2, 'ok': True, 'done': True, 'score': 1}, '2.2-k2': {'tries': 0}}, False, 45, 45),
+        ('the first one tried wrong in between', {**WAS, '2.2-k1': {'tries': 1, 'resp': 0, 'wrong': 1, 'everWrong': True, 'firstWrong': 0}, '2.2-k2': {'tries': 0}}, False, 35, 35),
+        ('new learner, both right at once', None, False, 0, 40), ('new learner, one right on the second try', None, True, 0, 35)]:
+        pg.evaluate(SET, stops); got = [pg.evaluate(XP2)]; go(pg, 'u-2'); go(pg, 'v-2-2'); once = pg.evaluate(STOPS); go(pg, 'u-2'); go(pg, 'v-2-2'); twice = pg.evaluate(STOPS); got.append(pg.evaluate(XP2))
+        if slip: pick(pg, 0, 'at a school')
+        for i, w in enumerate(('at a fire station', 'a hose')):
+            if pg.locator('.lcheck').nth(i).locator('button', has_text='Check').count(): pg.locator('.lcheck').nth(i).locator('.opt', has_text=w).click(); pg.locator('.lcheck').nth(i).locator('button', has_text='Check').click(); pg.wait_for_timeout(300)
+        if stops is None: pg.click('#lessonDone'); pg.wait_for_timeout(300)
+        got.append(pg.evaluate(XP2)); ok(got == [[x0, x0], [x0, x0], [x1, x1]] and once == twice and pg.evaluate("Core.stopsLeft(Core.cur(), Core.sec('2.2')).length") == 0, f'{who}: {x0} stays {x1}' if x0 == x1 else f'{who}: {x0} becomes {x1}')
+        if got != [[x0, x0], [x0, x0], [x1, x1]] or once != twice: print('      page and server before, opened twice, answered:', got, '' if once == twice else f'· marks {once} then {twice}')
+    # done again in "Redo wrong answers": review, so the points of the first time stay and no more come; the page says so
+    go(pg, 'profile'); n = pg.inner_text('#tileWrong small'); x0 = pg.evaluate(XP2) + [pg.evaluate('Core.xpNow()')]; pg.click('#tileWrong'); pg.wait_for_timeout(500); top = pg.inner_text('#main > p.muted'); c = pg.locator('.qcard').first; chip = c.locator('.qxp').count()
+    ok(n.startswith('1 ') and 'first time you answer' in top and 'review and gives no XP' in top and not chip, f'the list of wrong answers says that doing a question again gives no XP, and the question promises none: {n} · {top}')
+    c.locator('.opt', has_text='at a fire station').click(); c.locator('button', has_text='Check').click(); pg.wait_for_timeout(400); x1 = pg.evaluate(XP2) + [pg.evaluate('Core.xpNow()')]
+    ok(x1 == x0 and 'Spot on' in c.inner_text() and 'XP' not in c.inner_text(), f'right first time in the drill: page, server and level stay {x0} (Codex, 25 Dec: 35 became 47) {x1}')
+    go(pg, 'profile'); ok(pg.inner_text('#tileWrong small').startswith('0 '), 'and it leaves the list')
+    # points given by the old rule are kept
+    pg.evaluate("() => { const st = Core.cur(), r = st.drill['wrong:' + Core.sec('2.2').stops[0].q.id]; delete r.extra; Core.persist(); }"); x2 = pg.evaluate(XP2); go(pg, 'u-2'); go(pg, 'profile'); ok(x2 == [35, 47] and pg.evaluate(XP2) == x2, f'the 12 points a learner had from such a drill before stay {x2}')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 r = subprocess.run(['node', '-e', """const R=require('./shared/test-rules.js'),C=JSON.parse(require('fs').readFileSync('web/content/stage22-unit02.json')),v={};for(const s of C.sections)v[s.id]={completed:true,stops:{}};
 const items=Object.fromEntries(C.sections.flatMap(s=>s.req).map(q=>[q.id,{done:true}]));const a=R.missingForTest(C,{video:v,items},'stage22-unit02').length;delete v['2.2'];const b=R.missingForTest(C,{video:v,items},'stage22-unit02');console.log(a,b.length,b[0].sec)"""], cwd=ROOT, capture_output=True, text=True).stdout.split()
