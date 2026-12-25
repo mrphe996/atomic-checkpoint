@@ -240,15 +240,15 @@
     const i = s.req.indexOf(q);
     return { what: `the “${QE.TYPE_VI[q.type]}” task (${reqName(s, q)}) in section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' };
   }
+  // the shared rule (the server asks the same at the start and at the hand-in), here in words and with the way to each thing
   function missingForTest(st) {
-    const out = []; if (unitOpen(UNIT())) return out;
-    for (const s of secs()) {
-      if (!videoDone(st, s)) out.push({ what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + s.id.replace('.', '-') });
-      reqLeft(st, s).forEach(q => { const i = s.req.indexOf(q); out.push({ what: `Section ${s.id} · ${reqName(s, q)}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' }); });
-    }
-    const xp = window.CamExp && CamExp.get(UNIT());   // the unit experiment comes last: every goal reached before the Unit Test
-    if (xp && !(st.exp || {}).done) out.push({ what: `The unit experiment – ${xp.title}`, route: 'xp' });
-    return out;
+    if (S.tester) return [];
+    return TestRules.missingForTest(C, st, UNIT(), ((st.test || {}).attempts || []).length).map(m => {
+      if (m.kind === 'exp') { const xp = window.CamExp && CamExp.get(UNIT()); return { what: 'The unit experiment' + (xp ? ` – ${xp.title}` : ''), route: 'xp' }; }
+      const s = sec(m.sec), q = s.req[m.idx], r = s.id.replace('.', '-');
+      if (m.kind === 'video') return { what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + r };
+      return { what: `Section ${s.id} · ${reqName(s, q)}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + r, idx: m.idx, tab: 'req' };
+    });
   }
 
   /* ---------- one stage per learner (B2C plans) ----------
@@ -319,7 +319,7 @@
 
   /* ---------- exam room clock (the server keeps the official start time) ---------- */
   async function startClock(unit, form) {
-    await flush();   // the server looks at the saved work before it starts the clock
+    dirty = true; await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
     const r = await Backend.startTest({ learnerId: cur().id, unit, form });
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
     return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now

@@ -47,7 +47,7 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent =
     return { prev, state: {} };
   }
   const prog = await db(`progress?learner_id=eq.${learnerId}&unit=eq.${unit}&select=state`, {}, f), state = (prog[0] && prog[0].state) || {};
-  const missing = Rules.missingForTest(pack.content, state, unit);
+  const missing = Rules.missingForTest(pack.content, state, unit, prev.length);
   if (missing.length && !tester) return no('locked', { missing });
   if (prev.some(r => r.status === 'final' && r.passed)) return no('already_passed');
   if (last && last.status === 'final' && !last.passed) {
