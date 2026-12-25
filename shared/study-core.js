@@ -68,5 +68,13 @@
   }
   // a friend streak: days in a row on which both learners studied (frozen days count)
   const together = (mine, theirs, today) => { const b = new Set(theirs); return run(new Set([...mine].filter(x => b.has(x))), today); };
-  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together };
+  // "Watch this part again": [from, to] in a film for one of its pause questions. The mark a person chose (lv.rev: a second, or [from, to]) comes first; without one the part
+  // begins with the first chapter after the question before it, or at that question when the film has no chapters. It was second 0 for 2,684 questions (REWATCH-ZERO-01)
+  function filmPart(lv, id) {
+    const t = lv.times[id], own = (lv.rev || {})[id]; if (own != null) return Array.isArray(own) ? own : [own, t];
+    const before = Math.max(0, ...Object.values(lv.times).filter(y => y < t - 12));
+    const ch = (lv.chapters || []).find(c => c[0] > before && c[0] < t - 12 && !/^(pause question|today.s lesson|why do we learn)/i.test(c[1]));
+    return [ch ? ch[0] : before, t];
+  }
+  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart };
 });

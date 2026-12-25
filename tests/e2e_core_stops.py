@@ -21,10 +21,11 @@ with sync_playwright() as p:
     at = lambda: pg.evaluate("document.querySelector('.player video').currentTime")
     def play(t): pg.evaluate("t => { const v = document.querySelector('.player video'); v.muted = true; v.currentTime = t; v.play(); }", t)
     def answer(q):
+        if pg.locator('#lookGo').count(): pg.click('#lookGo')
         if pg.locator('.qlayer .btn:has-text("Now try it")').count(): pg.click('.qlayer .btn:has-text("Now try it")')
         pg.wait_for_selector('.qlayer .opt'); i = next(k for k, o in enumerate(q['options']) if o['ok']); pg.click(f'.qlayer .opt[data-oi="{i}"]'); pg.click('.qlayer button:has-text("Check")'); pg.wait_for_selector('#continueVideo')
     only = os.environ.get('ONLY')
-    for c, l in [z for z in ((12, '4.1'), (12, '9.2'), (12, '13.1'), (22, '4.5'), (22, '6.2')) if not only or z[1] == only]:
+    for c, l in [z for z in ((12, '4.1'), (12, '9.2'), (12, '13.1'), (22, '4.5'), (22, '6.2'), (22, '7.4'), (24, '8.4')) if not only or z[1] == only]:
         s = sec(c, l); T = s['lv']['times']; tag = f'course {c} {l}'; spare = [k for k in s['cards'] if k.get('was')]
         opened(c, l); way = sorted([(T[k['id']], 'stop', k) for k in s['stops']] + [(k['t'], 'card', k) for k in spare], key=lambda z: z[0]); bad = []
         for n, (t, kind, k) in enumerate(way):
@@ -39,6 +40,7 @@ with sync_playwright() as p:
                 pg.evaluate("t => { document.querySelector('.player video').currentTime = t; }", t + 9); pg.wait_for_timeout(200)
                 if at() > t + .3: bad.append(f'the film was moved past the question at {t}')
                 if k.get('clip') and not pg.locator('.qlayer video').count(): bad.append('the part of the other film does not come first')
+                if (k.get('look') or {}).get('first') and (not pg.locator('#lookGo').count() or pg.locator('.qlayer .opt').count()): bad.append('the look does not come first')
                 answer(k['q']); SHOTS and pg.locator('.qlayer .stop').screenshot(path=f"{SHOTS}/{c}-{l}-{kind}{n}-done{'-phone' if phone else ''}.png"); pg.click('#continueVideo')
             pg.wait_for_timeout(120)
         play(s['lv']['dur'] - 1.2); pg.wait_for_function("id => Core.vstate(Core.cur(), id).completed", arg=l, timeout=9000)
@@ -53,14 +55,14 @@ with sync_playwright() as p:
         ok(not seen and xp[1] == 40 and pg.evaluate("[Core.xp(Core.cur()), TestRules.xpOfState({ video: { x: Core.vstate(Core.cur(), '" + l + "') } })]") == xp and pg.evaluate("id => Core.videoDone(Core.cur(), Core.sec(id))", l), f"{tag}: finished before, stays finished with 40 XP, nothing old comes back {seen or ''}")
         # half-way: only what is new is asked, the old points stay
         first = next(k for k in s['stops'] if k['id'] not in old); opened(c, l, {'pos': s['lv']['dur'] - 9, 'stops': dict(old)}); pg.wait_for_timeout(300)
-        ok(abs(at() - T[first['id']]) < .2 and first['q']['prompt'][:20] in pg.inner_text('.qlayer') if not first.get('clip') else pg.locator('.qlayer video').count() == 1, f"{tag}: half-way before, only the new question is asked: {first['q']['prompt'][:50]}")
+        ok(abs(at() - T[first['id']]) < .2 and (first['look']['t'] if (first.get('look') or {}).get('first') else first['q']['prompt'])[:20] in pg.inner_text('.qlayer') if not first.get('clip') else pg.locator('.qlayer video').count() == 1, f"{tag}: half-way before, only the new question is asked: {first['q']['prompt'][:50]}")
     # words on the picture
     s = sec(28, '6.7'); opened(28, '6.7'); note = pg.locator('.player .fnote'); play(20); pg.wait_for_timeout(300); a = note.is_visible(); play(26); pg.wait_for_timeout(400); t = note.inner_text() if note.is_visible() else ''
     if SHOTS: pg.locator('.pwrap').screenshot(path=f"{SHOTS}/lan{'-phone' if phone else ''}.png")
     play(51.5); pg.wait_for_selector('.qlayer .stop', timeout=6000); q = pg.inner_text('.qlayer')
     ok(not a and t == s['fnotes'][0]['t'] and 'where does Lan live' in q and not note.is_visible() and not pg.locator('.rdover, #book').count(), f'ESL 8 6.7: {t!r} before the question, gone when it is asked, the reading was not opened')
-    s = sec(22, '4.5'); opened(22, '4.5', {'completed': True, 'stops': {}}); play(s['lv']['captions'][-1][0] - 2); pg.wait_for_timeout(500); a = note.is_visible(); play(s['lv']['captions'][-1][0] + .5); pg.wait_for_timeout(500); t = note.inner_text() if note.is_visible() else ''
+    s = sec(22, '4.5'); opened(22, '4.5', {'completed': True, 'stops': {}}); play(s['lv']['captions'][-1][0] - 2); pg.wait_for_timeout(500); a = note.inner_text() if note.is_visible() else ''; play(s['lv']['captions'][-1][0] + .5); pg.wait_for_timeout(500); t = note.inner_text() if note.is_visible() else ''
     if SHOTS: pg.locator('.pwrap').screenshot(path=f"{SHOTS}/end{'-phone' if phone else ''}.png")
-    ok(not a and t == 'This is lesson 4.5. Next: Practice 4.5.', f'the film says "{s["lv"]["captions"][-1][1]}", the picture says {t!r}')
+    ok(a == s['fnotes'][-1]['t'] and t == 'This is lesson 4.5. Next: Practice 4.5.', f'the key point of the lesson at the end ({a!r}); then the film says "{s["lv"]["captions"][-1][1]}", the picture says {t!r}')
     ok(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'nothing is wider than the screen'); ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

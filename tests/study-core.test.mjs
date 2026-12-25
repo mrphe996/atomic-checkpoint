@@ -66,3 +66,21 @@ test('friend streak counts days both studied', () => {
   assert.equal(S.together(me, fr, '2026-12-14'), 3);
   assert.equal(S.together(me, ['2026-12-09'], '2026-12-14'), 0);
 });
+
+// "Watch this part again" (REWATCH-ZERO-01, Codex 25 Dec 2026): 2,684 of 4,014 questions sent the learner back to the first second of the film
+import fs from 'node:fs';
+const W = new URL('../web/content/', import.meta.url);
+const films = fs.readdirSync(W).filter(f => /^stage\d+-unit\d+\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(new URL(f, W))).sections.filter(s => s.lv).map(s => ({ f: f.slice(0, -5), id: s.id, lv: s.lv, stops: s.stops })));
+test('the part to watch again starts where it is explained, ends at the question, and is never the whole film', () => {
+  let n = 0; const bad = [];
+  for (const { f, id, lv, stops } of films) { const first = Math.min(...stops.map(x => lv.times[x.id]));
+    for (const x of stops) { const t = lv.times[x.id], [a, b] = S.filmPart(lv, x.id), say = w => bad.push(`${f} ${id} ${x.id} ${t}: ${a}-${b} ${w}`); n++;
+      if (!(a < b && b <= t)) say('order'); else if (t > first && !(a > 0)) say('from 0'); else if (b - a < 8 && !(lv.rev || {})[x.id]) say('too short'); else if (b - a > 125) say('too long'); } }
+  assert.equal(n, 5254); assert.deepEqual(bad.slice(0, 12), [], `${bad.length} of ${n}`);
+});
+test('a mark a person chose stands; without one the chapter after the question before; without chapters that question', () => {
+  const lv = { times: { a: 40, b: 100, c: 108 }, chapters: [[7, "Today's lesson"], [20, 'New words'], [38, 'Pause question'], [44, 'What it means'], [60, 'How to make it'], [97, 'Pause question']] };
+  assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart(lv, k)), [[20, 40], [44, 100], [44, 108]]);
+  assert.deepEqual(S.filmPart({ ...lv, rev: { b: 60 } }, 'b'), [60, 100]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: [60, 75] } }, 'b'), [60, 75]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: 0 } }, 'b'), [0, 100], 'the whole film, when somebody chose it');
+  assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart({ times: lv.times }, k)), [[0, 40], [40, 100], [40, 108]]);
+});

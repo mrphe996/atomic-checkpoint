@@ -30,6 +30,12 @@ assert.ok(issuer(jwt(PROD + '/auth/v1'), env) && issuer(jwt(STG + '/auth/v1'), e
     JSON.parse(fs.readFileSync(new URL(f, W))).sections.forEach((s, i) => { for (const [, k] of JSON.stringify(s).matchAll(/media\/mv\/([\w-]+\/[\w.-]+?\.mp4)/g)) { const v = parse(k); assert.ok(v && v.stage === Number(m[1]), `the gate does not understand ${k}`); all.push([k, v]);
       if (/^[13]\.1$/.test(s.id) || (m[2] === '01' && !i && !k.includes('g/'))) open.add(v.film); if (m[2] === '03') free.add(v.film); if (s.id === '1.1' && k === s.lv.src.split('?')[0].replace('media/mv/', '')) { courses++; assert.ok(openToAll(v), `a guest cannot watch ${k}`); } } }); }
   assert.strictEqual(courses, 27); for (const [k, v] of all) { assert.strictEqual(openToAll(v), open.has(v.film), 'guest ' + k); assert.strictEqual(freePlan(v), free.has(v.film), 'free account ' + k); } }
+// the home page offers a preview exactly where the gate gives the film: 54 of 307 units (Codex, 25 Dec 2026: a Preview button stood on every unit, PREVIEW-RIGHT-01)
+{ const W = new URL('../web/content/', import.meta.url), P = JSON.parse(/ PREVIEW = (\[[\d, ]+\]);/.exec(fs.readFileSync(new URL('../web/core.js', import.meta.url), 'utf8'))[1]); let n = 0, open = 0;
+  for (const f of fs.readdirSync(W).filter(f => /^stage\d+\.json$/.test(f))) for (const u of JSON.parse(fs.readFileSync(new URL(f, W))).units.filter(u => u.ready)) {
+    const s = JSON.parse(fs.readFileSync(new URL(u.id + '.json', W))).sections.find(s => s.id === u.n + '.1'), v = s && s.lv && parse(s.lv.src.split('?')[0].replace('media/mv/', '')); n++; open += !!(v && openToAll(v));
+    assert.strictEqual(!!(v && openToAll(v)), P.includes(u.n), `${u.id}: the page and the gate differ`); }
+  assert.deepStrictEqual([n, open], [307, 54]); }
 
 // visitors: the preview topics only
 assert.strictEqual((await handle(null, { f: 'sc7/1-1-2.mp4?v=9' }, env, fake()))[0], 200);

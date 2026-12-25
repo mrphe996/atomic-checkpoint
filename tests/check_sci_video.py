@@ -4,7 +4,7 @@
     ≥ 3 typed (fill in), ≥ 2 match, ≥ 2 others (predict, read, explain)
   - Practice has ≥ 4 typed, ≥ 2 match and ≥ 3 others; every question has a hint and a reason or model answer
   - every question's own model answer is marked correct by shared/grade-core.js (the marker the site uses)
-  - once rendered (web/media/mv/index.json): a pause time for every question, inside the video, in order, with a "Watch again" start before it
+  - once rendered (web/media/mv/index.json): a pause time for every question, inside the video, in order, with a "Watch this part again" start before it
 Usage: python3 tests/check_sci_video.py [sc8_u08 …]"""
 import glob, importlib, json, os, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
