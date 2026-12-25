@@ -13,7 +13,7 @@ O = "O1"
 AT["14.1"] = {"s8u14v1k1": 28.7, "s8u14v1k2": 44.7, "s8u14v1k3": 59.9, "s8u14v1k4": 74.8, "s8u14v1k5": 91.2, "s8u14v1k6": 111.1, "s8u14v1k7": 142.5}
 QS["14.1"] = {
     "s8u14v1k1": fill("s8u14v1k1q", O, "Starlight takes many years to reach us. So when we look at the stars, are we seeing them as they are now, or as they were in the past?", ["the past", "/past|history|long (?:time )?ago|years ago|before/i", "/^\\s*(?:as|how) they (?:were|used to be)\\s*\\.?\\s*$/i"],
-                      "The light left the star long ago.", "We see stars as they were when the light left them – that is cosmic history."),
+                      "When did this light leave the star?", "We see stars as they were when the light left them – that is cosmic history."),
     "s8u14v1k2": cloze("s8u14v1k2q", O, "Complete the sentence about our galaxy.", "The Milky Way is a {0} galaxy, like a giant spinning pinwheel, containing hundreds of {1} of stars.",
                        [["spiral"], ["billions"]], "It has arms.", "The Milky Way is a spiral galaxy with hundreds of billions of stars."),
     "s8u14v1k3": fill("s8u14v1k3q", O, "Which is our closest major neighbouring galaxy, heading our way?", ["Andromeda", "the Andromeda galaxy", "Andromeda galaxy"],

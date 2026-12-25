@@ -26,7 +26,7 @@ QS["7.1"] = {
                     hint="Bases that dissolve are called alkalis.", reason="Bases are metal oxides and hydroxides; soluble ones are alkalis.", skill="Knowledge"),
     "s9u07v1k5": fill("s9u07v1k5q", "O2", "Hydrochloric acid reacts with potassium hydroxide. Name the salt made.", ["potassium chloride", "KCl"],
                       "The metal comes from the base; the rest from the acid.", "Hydrochloric acid + potassium hydroxide → potassium chloride + water.",
-                      mis=[(["potassium hydroxide"], "That is the base. The salt is potassium chloride.")], skill="Application"),
+                      mis=[(["potassium hydroxide"], "That is the base. The salt keeps its metal, but the rest comes from hydrochloric acid.")], skill="Application"),
     "s9u07v1k6": mt("s9u07v1k6q", "M", "O2", "Match each acid to the salts it makes.",
                     [("hydrochloric acid", "chlorides"), ("sulfuric acid", "sulfates"), ("nitric acid", "nitrates")],
                     hint="Look at the acid's name.", reason="The metal comes from the base; the rest of the name from the acid."),
@@ -55,7 +55,7 @@ QS["7.2"] = {
                      ("heat the filtrate gently", "removes water to make a saturated solution"), ("leave it to cool", "blue crystals form")],
                     hint="Excess → filter → evaporate → crystallise.", reason="This method makes a pure, dry sample of a soluble salt.", skill="Application"),
     "s9u07v2k6": fill("s9u07v2k6q", "O3", "Which gas is given off when an acid reacts with a metal carbonate?", ["carbon dioxide", "CO2"],
-                      "It turns limewater milky.", "Acid + metal carbonate → salt + water + carbon dioxide.", mis=[(["hydrogen"], "Hydrogen comes from acid + metal. A carbonate gives carbon dioxide.")]),
+                      "It turns limewater milky.", "Acid + metal carbonate → salt + water + carbon dioxide.", mis=[(["hydrogen"], "Hydrogen comes from acid + metal. The gas from a carbonate turns limewater milky.")]),
     "s9u07v2k7": fill("s9u07v2k7q", "O3", "Name the salt made from sulfuric acid and magnesium.", ["magnesium sulfate", "MgSO4"],
                       "Metal name + acid's salt name.", "Magnesium sulfate (plus hydrogen).", mis=[(["magnesium chloride"], "Chlorides come from hydrochloric acid. Sulfuric acid makes sulfates.")], skill="Application"),
 }

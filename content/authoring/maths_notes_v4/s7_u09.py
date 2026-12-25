@@ -695,7 +695,7 @@ NOTES[(9, "9.3")] = L(
         (10, num("m7u09s3k03", "The nth term is 6n. Which term is equal to 54?", 9, "Undo × 6.", "6n = 54, so n = 54 ÷ 6 = 9.",
                  errs=[(324, "54 is the value. Find the position: 54 ÷ 6.")])),
         (16, num("m7u09s3k04", "Quick check: the nth term is n − 7. Find the 3rd term.", -4, "Replace n by 3. The answer can be negative.", "3 − 7 = −4.",
-                 errs=[(4, "3 − 7 is negative: −4."), (10, "n − 7 subtracts 7.")])),
+                 errs=[(4, "7 is more than 3. Is 3 − 7 above or below 0?"), (10, "n − 7 subtracts 7.")])),
     ],
     practice={
         "req": [

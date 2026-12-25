@@ -18,7 +18,7 @@ QS["2.1"] = {
                     [("the skull", "protects the brain"), ("the ribs", "protect the heart and lungs"), ("the whole skeleton", "gives the body support and shape, and allows movement")],
                     hint="Which organs are inside the skull and the rib cage?", reason="The skeleton supports, shapes, moves and protects the body."),
     "s8u02v1k2": fill("s8u02v1k2q", O, "Joints in the skull and the pelvis do not move at all. What are they called?", ["fixed joints", "fixed", "fixed joint", "immovable joints", "immoveable joints", "immovable", "immoveable"],
-                      "They cannot move. Which word also means 'held in one place'?", "Joints that do not move are fixed joints.", mis=[(["hinge", "hinge joints"], "Hinge joints move back and forth. Skull joints do not move: they are fixed.")]),
+                      "They cannot move. Which word also means 'held in one place'?", "Joints that do not move are fixed joints.", mis=[(["hinge", "hinge joints"], "Hinge joints move back and forth. Which word means 'held in one place'?")]),
     "s8u02v1k3": mt("s8u02v1k3q", "M", O, "Match each kind of joint to an example.",
                     [("ball-and-socket joint", "shoulder and hip"), ("hinge joint", "elbow and knee"), ("fixed joint", "skull")],
                     hint="Which joint can move in a full circle?", reason="Ball-and-socket: many directions; hinge: one direction; fixed: none.", skill="Application"),
@@ -31,10 +31,10 @@ QS["2.1"] = {
                     "A muscle can only pull, by contracting; it cannot push. So muscles work in pairs that pull in opposite directions: the biceps bends the arm and the triceps straightens it.",
                     hint="What can a muscle NOT do?", need=2),
     "s8u02v1k6": fill("s8u02v1k6q", O, "Skeletal muscles are attached to bones by tough cords. What are they called?", ["tendons", "tendon"],
-                      "They start with t.", "Tendons attach muscles to bones.", mis=[(["ligaments", "ligament"], "Ligaments join bone to bone. Tendons join muscle to bone.")]),
+                      "They start with t.", "Tendons attach muscles to bones.", mis=[(["ligaments", "ligament"], "Ligaments join bone to bone. Which part joins a muscle to a bone, like the one behind your ankle?")]),
     "s8u02v1k7": cloze("s8u02v1k7q", O, "Complete the sentence.", "To bend your arm, the {0} contracts and pulls the lower arm up, while the {1} relaxes.",
-                       [["biceps"], ["triceps"]], "The biceps is on the front of the upper arm.", "Bend: biceps contracts, triceps relaxes. Straighten: the opposite.",
-                       mis=[(["triceps"], "The triceps straightens the arm. To bend it, the biceps contracts.")]),
+                       [["biceps"], ["triceps"]], "Bend your arm and feel the muscle at the front of your upper arm: it gets hard. What is it called, and the one at the back?", "Bend: biceps contracts, triceps relaxes. Straighten: the opposite.",
+                       mis=[(["triceps"], "The triceps straightens the arm. Which muscle, at the front of the upper arm, bends it?")]),
 }
 
 # ---------------------------------------------------------------- 2.2 The respiratory system
@@ -57,7 +57,7 @@ QS["2.2"] = {
                        "Air breathed in has 21% oxygen; air breathed out has 16%. So the body takes in {0}% of the air as oxygen. Our {1} use this oxygen in {2}, and that makes the extra carbon dioxide.",
                        [["5", value(5, "%", "percent", "per cent"), "/^\\s*(?:(?:about|around|roughly)\\s+)?(?:5|five)\\s*(?:%|percent|per\\s*cent)?\\s*\\.?\\s*$/i"], ["cells", "body cells", "living cells", "cells in the body", "cells in our body"], ["respiration", "aerobic respiration", "cell respiration", "cellular respiration"]],
                        "Subtract the two percentages. Then think back to the limewater: where in the body is carbon dioxide made?", "21% − 16% = 5%. The blood carries this oxygen to the cells. Respiration in the cells uses it and makes carbon dioxide.",
-                       mis=[([value(37)], "Subtract, do not add."), (["lungs"], "The lungs only pass the oxygen on to the blood. Where is it used?"), (["breathing"], "Breathing moves air in and out. The reaction that uses oxygen in the cells has another name.")], skill="Data"),
+                       mis=[([value(37)], "Subtract, do not add."), (["lungs"], "The lungs only pass the oxygen on to the blood. Where is it used?"), (["breathing"], "Breathing moves air in and out. The reaction that uses oxygen to release energy has another name.")], skill="Data"),
     "s8u02v2k6": cloze("s8u02v2k6q", "O3", "Complete the sentences about gas exchange.",
                        "Gases move by {0}, from an area of high concentration to an area of {1} concentration. The walls of the alveoli and capillaries are only one {2} thick, so gases pass through quickly.",
                        [["diffusion"], ["low", "lower"], ["cell"]], "Particles spread out from where there are many to where there are few.", "Diffusion: high → low concentration, through very thin walls."),
@@ -72,7 +72,7 @@ O = "O4"
 AT["2.3"] = {"s8u02v3k1": 19.8, "s8u02v3k2": 34.2, "s8u02v3k3": 61.3, "s8u02v3k4": 76.3, "s8u02v3k5": 94.8, "s8u02v3k6": 118.8, "s8u02v3k7": 145.6}
 QS["2.3"] = {
     "s8u02v3k1": fill("s8u02v3k1q", O, "The heart is a double pump. The right side pumps deoxygenated blood to which organs?", ["lungs", "the lungs", "lung", "both lungs"],
-                      "Where does blood pick up oxygen?", "Right side → lungs; left side → the rest of the body.", mis=[(["body", "the body"], "The LEFT side pumps to the body. The right side pumps to the lungs.")]),
+                      "Where does blood pick up oxygen?", "Right side → lungs; left side → the rest of the body.", mis=[(["body", "the body"], "The LEFT side pumps to the body. The right side pumps blood with little oxygen: where can it get more?")]),
     "s8u02v3k2": mt("s8u02v3k2q", "M", O, "Match each blood vessel to its job.",
                     [("arteries", "carry blood away from the heart"), ("veins", "carry blood back to the heart"), ("capillaries", "connect them and deliver oxygen and nutrients to cells")],
                     hint="Arteries – Away.", reason="Arteries away, veins back, capillaries in between."),

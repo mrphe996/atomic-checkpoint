@@ -166,7 +166,7 @@ NOTES[(1, "1.2")] = L(
     stops=[
         (0, mcq("m6u01s2k01", "A shopping receipt says $23.68. Dad says: “About $24.” The shop’s app says: “About $23.70.” Who is right?", [("both – different accuracy", True, ""), ("only Dad", False, "Dad rounded to the nearest dollar. The app rounded to the nearest ten cents. Is that wrong?")], "Round $23.68 to the nearest dollar. Then round it to the nearest ten cents.", "$24 is right to the nearest dollar, and $23.70 is right to the nearest ten cents.")),
         (4, num("m6u01s2k02", "Round 7.45 to the nearest whole number.", 7, "", "")),
-        (9, num("m6u01s2k03", "Round 2.96 to the nearest tenth.", 3, "3.0", "")),
+        (9, num("m6u01s2k03", "Round 2.96 to the nearest tenth.", 3, "The hundredths digit is 6, so round up. What happens when 9 tenths get one more?", "")),
         (14, num("m6u01s2k04", "Quick check: 12.5 to the nearest whole?", 13, "", "")),
     ],
     practice={
