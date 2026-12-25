@@ -11,3 +11,10 @@ test('a selector that an old Safari does not know stands in a rule of its own, o
   const css = fs.readFileSync(W + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), bad = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => /:fullscreen|:has\(/.test(s) && s.split(/,(?![^(]*\))/).some(x => !/:fullscreen|:has\(/.test(x)));
   assert.deepEqual(bad, []);
 });
+test('the exam room never goes to full screen on an iPad, where a swipe down or its own warning would count as leaving (EXAM-IPAD-01)', () => {
+  assert.match(fs.readFileSync(W + 'app.js', 'utf8'), /function fsOn\(\) \{[^\n]*if \(!IPAD && /);
+});
+test('what an older iPad or an iPhone does not have is asked for first: roundRect of a canvas, full screen of a part of the page (IOS-MENU-01)', () => {
+  const app = fs.readFileSync(W + 'app.js', 'utf8'), n = r => (app.match(r) || []).length;
+  assert.equal(n(/\.roundRect\(/g), n(/if \(g\.roundRect\)/g)); assert.equal(n(/: ov\.requestFullscreen\(\)/g), n(/ov\.requestFullscreen && el\(/g));
+});

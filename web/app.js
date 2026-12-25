@@ -205,7 +205,6 @@
           Core.S.org ? el('a', { href: '#school', id: 'schoolLink' }, 'My school') : null,
           el('button', { type: 'button', id: 'signOut', onclick: async () => { Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; go('welcome'); } }, 'Sign out'));
         const av = el('button', { class: 'namechip', type: 'button', id: 'whoBtn', 'aria-label': 'Account menu', 'aria-haspopup': 'true', onclick: ev => { ev.stopPropagation(); menu.hidden = !menu.hidden; } }, initialChip(34), el('span', {}, st.alias));
-        document.addEventListener('click', () => { menu.hidden = true; }, { once: true });
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
       }
       nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), navLink('pc-' + Core.STAGE, 'Progress Check', /^pc(-\d+)?$|^pc(x|r|d|ms)-/.test(r)), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
@@ -231,7 +230,7 @@
     const demoBar = Backend.mode === 'demo' ? el('div', { class: 'demobar', role: 'note' }, 'Preview mode: accounts, payments and marking are simulated and stored only in this browser.')
       : ENV === 'test' ? el('div', { class: 'demobar test', role: 'note', id: 'envBar' }, 'TEST environment – for trying the course only. Data may be reset at any time.') : null;
     const sub = el('div', { id: 'sub' });
-    const side = el('aside', { class: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(toc());
+    const side = el('aside', { class: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(tocBtn('✕ Close'), toc());   // on a phone the list covers the page and its own button
     const main = el('div', { class: 'content', id: 'main', tabindex: '-1' });
     const wrap = el('div', { class: 'wrap' + (opts.toc && st ? '' : ' nosidebar'), id: 'wrap' }, el('div', { class: 'layout' }, side, main));
     // the legal company line, from the site settings (only the parts that are set)
@@ -262,7 +261,9 @@
     modal('Notifications', list.length ? el('ul', { class: 'notes' }, ...list.map(x => el('li', { class: x.read_at ? '' : 'unread' }, el('b', {}, x.title), x.body ? el('span', {}, x.body) : null, el('small', { class: 'muted' }, new Date(x.created_at).toLocaleString('en-GB'))))) : el('p', { class: 'muted' }, 'Nothing new.'),
       [{ t: 'Close', cls: 'primary', on: async () => { await Backend.markNotificationsRead(); Core.S.notes.forEach(x => x.read_at = x.read_at || 1); const d = document.querySelector('#bellBtn .dot'); if (d) d.remove(); } }]);
   }
-  function tocBtn() { return el('button', { class: 'btn small ghost tocbtn', type: 'button', onclick: () => document.body.classList.toggle('toc-open') }, '☰ Course contents'); }
+  // a tap beside an open menu closes it; pointerdown, because an iPhone sends no click from an empty place (IOS-MENU-01)
+  document.addEventListener('pointerdown', e => document.querySelectorAll('.usermenu:not([hidden]),.stmenu:not([hidden])').forEach(m => { if (m.parentElement.contains(e.target)) return; m.hidden = true; const b = m.parentElement.querySelector('[aria-expanded]'); if (b) b.setAttribute('aria-expanded', 'false'); }));
+  function tocBtn(label = '☰ Course contents') { return el('button', { class: 'btn small ghost tocbtn', type: 'button', onclick: () => document.body.classList.toggle('toc-open') }, label); }
   // sidebar: every unit can be opened in place to show all its sections (no need to go back to the course page)
   const hrs = sec => { const m = Math.ceil(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
   const estH = min => `${Math.ceil(min / 60)} h`;   // estimates are always rounded up to whole hours
@@ -409,8 +410,7 @@
     panel.append(side, el('div', { class: 'stm-main' }, head, pills, el('a', { class: 'stm-all', href: '#courses', onclick: () => { panel.hidden = true; } }, 'See all courses  →')));
     draw();
     const b = el('button', { type: 'button', class: 'stm-btn', id: 'stagesBtn', 'aria-haspopup': 'true', 'aria-expanded': 'false',
-      onclick: ev => { ev.stopPropagation(); panel.hidden = !panel.hidden; b.setAttribute('aria-expanded', String(!panel.hidden)); if (!panel.hidden) document.addEventListener('click', () => { panel.hidden = true; b.setAttribute('aria-expanded', 'false'); }, { once: true }); } }, 'Stages ▾');
-    panel.addEventListener('click', ev => ev.stopPropagation());
+      onclick: ev => { ev.stopPropagation(); panel.hidden = !panel.hidden; b.setAttribute('aria-expanded', String(!panel.hidden)); } }, 'Stages ▾');
     return el('span', { class: 'stm-wrap' }, b, panel);
   }
   // course switcher, one block per stage with each subject kept separate: Science, Mathematics (course key 10 + stage) and ESL
@@ -1346,7 +1346,7 @@
       el('button', { type: 'button', class: 'btn small ghost', id: 'bookNext', 'aria-label': 'Next page', onclick: () => show(page + 1) }, '→'),
       el('button', { type: 'button', class: 'btn small ghost', id: 'bookLesson', onclick: () => show(ref.p0) }, 'Lesson pages'), where,
       el('span', { class: 'rdz' }, el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Zoom out', id: 'bookSmall', onclick: () => setZoom(zoom - 0.25) }, '−'), el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Zoom in', id: 'bookBig', onclick: () => setZoom(zoom + 0.25) }, '+')),
-      el('button', { type: 'button', class: 'btn small ghost', id: 'bookFull', onclick: () => { try { document.fullscreenElement ? document.exitFullscreen() : ov.requestFullscreen(); } catch (e) { } } }, '⛶ Full screen'),
+      ov.requestFullscreen && el('button', { type: 'button', class: 'btn small ghost', id: 'bookFull', onclick: () => { try { document.fullscreenElement ? document.exitFullscreen() : ov.requestFullscreen(); } catch (e) { } } }, '⛶ Full screen'),
       el('button', { type: 'button', class: 'btn small primary', id: 'bookClose', onclick: close }, '✕ Close'));
     const guide = el('div', { class: 'bkguide' }, el('b', {}, `Read ${ref.label}. `), ref.note ? rich(ref.note) : null, ...(ref.look || []).map(t => el('p', { class: 'bklook' }, '👀 ', ...rich(t))));
     ov.append(bar, guide, wrap); document.body.append(ov); document.addEventListener('keydown', keys); setZoom(zoom); show(ref.p0);
@@ -1543,7 +1543,7 @@
     const dl = el('a', { class: 'btn small ghost', id: 'readerPdf', target: '_blank', rel: 'noopener', href: pdfLink(sid) || '#' }, '⬇ PDF');
     const bar = el('div', { class: 'rdbar' }, el('b', { class: 'rdttl' }, `📖 Unit ${Core.UNO} notes`), sel,
       el('span', { class: 'rdz' }, el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Smaller', id: 'readerSmall', onclick: () => setZoom(zoom - 0.15) }, 'A−'), el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Bigger', id: 'readerBig', onclick: () => setZoom(zoom + 0.15) }, 'A+')),
-      el('button', { type: 'button', class: 'btn small ghost', id: 'readerFull', onclick: () => { try { document.fullscreenElement ? document.exitFullscreen() : ov.requestFullscreen(); } catch (e) { } } }, '⛶ Full screen'),
+      ov.requestFullscreen && el('button', { type: 'button', class: 'btn small ghost', id: 'readerFull', onclick: () => { try { document.fullscreenElement ? document.exitFullscreen() : ov.requestFullscreen(); } catch (e) { } } }, '⛶ Full screen'),
       C.unit.read ? dl : null, el('button', { type: 'button', class: 'btn small primary', id: 'readerClose', onclick: close }, '✕ Close'));
     body.append(el('header', { class: 'rdhead' }, el('p', { class: 'eyebrow' }, `${Core.stageLabel()} · Unit ${Core.UNO}`), el('h1', {}, C.unit.title), C.unit.blurb ? el('p', { class: 'muted' }, C.unit.blurb) : null));
     C.sections.forEach(s => {
@@ -2206,7 +2206,7 @@
         // achievements row
         const stats = [[c.units || `${Core.unitCount()} / ${Core.unitCount()}`, 'units passed'], [c.avg || '—', 'Unit Test average'], [c.final || '—', c.finalLbl || 'end-of-year exam'], [c.hours || '—', 'hours of study'], [c.level || '—', 'level reached']];
         const bw = 250, gap = 22, x0 = W / 2 - (stats.length * bw + (stats.length - 1) * gap) / 2;
-        stats.forEach(([b, t], i) => { const x = x0 + i * (bw + gap); g.fillStyle = '#FFFFFF'; g.strokeStyle = '#D9C59A'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, 800, bw, 100, 18); g.fill(); g.stroke();
+        stats.forEach(([b, t], i) => { const x = x0 + i * (bw + gap); g.fillStyle = '#FFFFFF'; g.strokeStyle = '#D9C59A'; g.lineWidth = 2; g.beginPath(); if (g.roundRect) g.roundRect(x, 800, bw, 100, 18); else g.rect(x, 800, bw, 100); g.fill(); g.stroke();
           g.textAlign = 'center'; g.fillStyle = BLUE; g.font = '700 40px Outfit, Figtree, Arial'; g.fillText(b, x + bw / 2, 852); g.fillStyle = '#52627A'; g.font = '22px Figtree, Arial'; g.fillText(t, x + bw / 2, 884); });
         // seal
         const sx = 300, sy = 1010; g.fillStyle = GOLD2; g.beginPath(); for (let i = 0; i < 48; i++) { const r = i % 2 ? 92 : 104, a = i / 48 * Math.PI * 2; g.lineTo(sx + r * Math.cos(a), sy + r * Math.sin(a)); } g.closePath(); g.fill();
@@ -3032,7 +3032,9 @@
   const Guard = { on: false, route: '', draft: null, save: null, submit: null, last: 0, exiting: false };
   // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one
   function sitting(draft, c) { if (c.fresh && draft.deadline) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
-  function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
+  // An iPad leaves the full screen by itself (a swipe down, its own warning while the learner types), and every time counted as leaving the exam room: there only another tab or app counts (EXAM-IPAD-01). An iPad says it is a Mac, but a Mac has no touch screen.
+  const IPAD = navigator.maxTouchPoints > 1 && /^(Mac|iPad|iPhone)/.test(navigator.platform);
+  function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
   function guardOn(route, draft, save) { Guard.on = true; Guard.route = route; Guard.draft = draft; Guard.save = save; document.body.classList.add('exam-mode'); }
   function guardOff() {
     Guard.on = false; Guard.draft = null; Guard.submit = null; document.body.classList.remove('exam-mode'); document.querySelectorAll('.leavewarn').forEach(x => x.remove());

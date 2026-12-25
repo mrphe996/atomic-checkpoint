@@ -2131,7 +2131,7 @@ T The traffic light game | story
 > The light is yellow. Yellow means wait. We wait.
 > The green man is on. We check the cars have stopped. We cross with a grown-up.
 > Well done! You checked with a grown-up.
-q What do you look at? | the traffic light | the sky, the shop | Look at the traffic light!
+q You are at the road. What do you look at? | the traffic light | the sky, the shop | Look at the traffic light!
 q What does red mean? | stop | go, run | Red means stop.
 q What does yellow mean? | wait | go, jump | Yellow means wait.
 q What does green mean? | go | stop, sleep | Green means go.

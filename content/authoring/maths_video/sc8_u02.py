@@ -81,7 +81,7 @@ QS["2.3"] = {
                     [("red blood cells; plasma", "That is the wrong way round."), ("platelets; white blood cells", "Platelets clot blood; white cells defend the body."),
                      ("white blood cells; platelets", "Neither of these carries oxygen.")],
                     hint="Which part of the blood is a liquid? Which part is red?", reason="Plasma carries dissolved substances; red blood cells carry oxygen.", skill="Data"),
-    "s8u02v3k4": fill("s8u02v3k4q", O, "An adult has about 5 litres of blood, and about 55% of it is plasma. How many litres of plasma is that?", [value(2.75, "litres", "L", "l", "liters"), "/^\\s*(?:about\\s+)?2[.,]8\\s*(?:lit(?:re|er)s?|l)?\\s*\\.?\\s*$/i", "/^\\s*2\\s*(?:¾|3\\/4)\\s*(?:lit(?:re|er)s?|l)?\\s*\\.?\\s*$/i"],
+    "s8u02v3k4": fill("s8u02v3k4q", O, "An adult has about 5 litres of blood, and about 55% of it is plasma. How many litres of plasma is that?", [value(2.75, "litres", "L", "l", "liters"), "/^\\s*(?:about\\s+)?2[.,]8\\s*(?:lit(?:re|er)s?|l)?\\s*\\.?\\s*$/i", "/^\\s*(?:2\\s*(?:¾|3\\/4)|two and three[ -]quarters)\\s*(?:lit(?:re|er)s?|l)?\\s*\\.?\\s*$/i"],
                       "Find 55% of 5 litres.", "0.55 × 5 = 2.75 litres.", mis=[([value(275)], "Use 55% as 0.55, not 55."), ([value(2.25)], "That is the other 45%.")], skill="Application"),
     "s8u02v3k5": ex("s8u02v3k5q", "H", O, "How do the structure and shape of a red blood cell help it carry oxygen?",
                     [("no nucleus – more room for haemoglobin", ["nucleus|room|space|haemoglobin|hemoglobin"]), ("biconcave disc – large surface area to take in and release oxygen quickly", ["surface area|biconcave|disc|shape"])],

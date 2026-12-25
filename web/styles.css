@@ -982,6 +982,10 @@ body.exam-mode .wrap{max-width:1180px}
 body.exam-mode .top::after{content:"EXAM IN PROGRESS · the site is closed until you hand in";margin-left:auto;font:700 13px Figtree,sans-serif;letter-spacing:.06em;color:#B42318;padding:0 24px;align-self:center}
 body.exam-mode .top{display:flex}
 body.exam-mode .top-in{flex:1}
+/* the clock of an exam room stays in sight: its bar takes the place of the site's own bar; on a small screen the line with the title scrolls away (EXAM-CLOCK-01) */
+body.exam-mode .top{position:static}
+body.exam-mode #sub{position:sticky;top:0;z-index:40}
+@media (max-width:980px){body.exam-mode #sub{top:-36px}body.exam-mode .subbar .ttl{order:-1;height:20px;line-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
 .leavewarn{position:fixed;inset:0;z-index:200;background:rgba(14,27,61,.88);display:grid;place-items:center;padding:20px}
 .leavewarn .lwbox{background:#fff;border-radius:22px;border:2px solid #D64545;max-width:520px;padding:32px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .leavewarn h2{margin:0;font-size:28px}
@@ -1777,7 +1781,7 @@ a.stm-it:hover{background:var(--band)}
 .mathprev:not(.on){display:none}
 .mkgap{min-height:44px}
 .mathprev .mpv .katex{font-size:1.3em}
-@media (max-width:600px){.mkpad{grid-template-columns:repeat(8,1fr);gap:4px;padding:6px}.mkey{min-height:40px;font-size:15px}}
+@media (max-width:600px){.mkpad{grid-template-columns:repeat(8,1fr);gap:4px;padding:6px}.pcsheet .mkpad{grid-template-columns:repeat(4,1fr)}.mkey{min-height:40px;font-size:15px}}   /* the column of a paper is narrow: eight keys in a line were 18 px wide */
 
 /* compact course switcher: only the stage being studied until "All stages" is opened */
 .stsw.compact .swlevel:not(.cur),.stsw.compact .sg:not(.cur){display:none}
@@ -2527,7 +2531,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .pl-lowp{color:#B4471F}
 /* show your working (steps questions) */
 .stepsbox{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border:1.5px solid #D5DEEA;border-radius:12px;background:#FAFCFF}
-.stepl{margin:0;padding-left:26px;display:grid;gap:8px}
+.stepl{margin:0;padding-left:26px}.stepl li+li{margin-top:8px}   /* no grid: Safari draws no numbers on the lines of a grid */
 .stepl li::marker{color:#6B7A90;font-weight:700}
 .stepadd{justify-self:start}
 .stepr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -2786,8 +2790,7 @@ body:has(.xp-bench) .top{position:static}
 }
 .xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px}
 .xp-tap{cursor:pointer;outline:none;transition:transform .15s}
-.xp-tap:hover,.xp-tap:focus-visible{filter:drop-shadow(0 0 6px rgba(1,73,175,.45))}
-.xp-tap:focus-visible{filter:drop-shadow(0 0 2px #0149AF) drop-shadow(0 0 4px #F3BF69)}
+.xp-tap:hover{filter:drop-shadow(0 0 6px rgba(1,73,175,.45))}   /* the ring of the keys is a filter of the picture itself (exp.js) */
 .xp-hold{translate:0 -6px}   /* its glow and the halo of a place are filters of the picture itself (exp.js) */
 .xp-spot{fill:#F3BF69;fill-opacity:0;stroke:#C48A2C;stroke-width:3;stroke-dasharray:9 7;cursor:pointer;outline:none}
 .xp-spot:focus{fill-opacity:.25;stroke-dasharray:none}
@@ -3042,7 +3045,7 @@ ul.todo li.done .trow{background:#E8F9E8;border-color:#BEF2BD}ul.todo li.done .t
 .boxladder{display:flex;gap:4px}.boxladder span{display:flex;flex-direction:column;align-items:center;gap:2px;width:30px}.boxladder i{display:block;width:100%;height:6px;border-radius:99px;background:#E4E4E4}.boxladder small{font-size:11px;color:#575757}
 .boxladder .past i{background:#BEF2BD}.boxladder .on i{background:#287C34;animation:pulse 1.6s ease-in-out infinite}.boxladder i{transition:background .4s}.boxladder .on small{color:#222222;font-weight:700}
 .flip{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;min-height:190px;display:grid}.flip.on{transform:rotateY(180deg)}
-.flip .face{grid-area:1/1;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}.flip .back{transform:rotateY(180deg)}
+.flip .face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}.flip .back{transform:rotateY(180deg)}
 .flip .emo{font-size:46px;animation:bobk 2.2s ease-in-out infinite}.revword{font:700 40px Outfit,sans-serif;letter-spacing:-.01em}.revword.sm{font-size:22px;color:#575757}.revdef{font-size:20px;max-width:46ch;margin:0}
 .revcard>.btn{display:block;margin:14px auto 0}.flip .btnrow{justify-content:center;margin-top:8px}
 .revnext{margin:10px 0 0;font-weight:600;color:#287C34;animation:rise .35s ease both}.revfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #E4E4E4}.revfoot .revnext{margin:0}
@@ -3178,7 +3181,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ptel.mini{display:inline-block;width:14px;height:14px;min-height:14px;padding:0;cursor:default}
 .f-alkali{background:#FFD9D9}.f-alkaline{background:#FFE7C2}.f-transition{background:#FFF4B8}.f-lanthanoid{background:#F7DDF6}.f-actinoid{background:#E7D9FB}
 .f-metal{background:#E2E5EA}.f-metalloid{background:#D6F1EA}.f-nonmetal{background:#DFF5D6}.f-halogen{background:#BFE8F7}.f-noble{background:#E9E3FA}
-.ptbar{margin:0 0 6px}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
+.ptbar{margin:0 0 6px}.pcdrawer .ptinfo{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 -14px #fff}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
 .ptbig{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #222;border-radius:8px;font-size:22px}
 .ptkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#444;margin:8px 0 0}.ptkey span{display:inline-flex;align-items:center;gap:5px}
 .pcdrawer.pcdpt{width:min(1040px,calc(100vw - 48px))}

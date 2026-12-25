@@ -13,26 +13,26 @@ OLD = {}
 O = "O1"
 AT["13.1"] = {"s7u13v1k1": 33.6, "s7u13v1k2": 64.1, "s7u13v1k3": 77.1, "s7u13v1k4": 90.9, "s7u13v1k5": 98.4, "s7u13v1k6": 107.2, "s7u13v1k7": 135.4}
 QS["13.1"] = {
-    "s7u13v1k1": fill("s7u13v1k1q", O, "Heat from deep inside the Earth can be used to generate electricity. What is this energy called?", ["geothermal", "geothermal energy"],
-                      "'Geo' means Earth; 'thermal' means heat.", "Heat from inside the Earth is geothermal energy."),
+    "s7u13v1k1": fill("s7u13v1k1q", O, "Heat from deep inside the Earth can be used to generate electricity. What is this energy called?", ["geothermal", "geothermal energy", "geothermal heat", "geothermal power"],
+                      "Its name has two parts. The first means 'Earth', the second means 'heat'.", "Heat from inside the Earth is geothermal energy."),
     "s7u13v1k2": mt("s7u13v1k2q", "M", O, "Match each layer of the Earth to its description.",
                     [("crust", "a thin layer of solid rock"), ("upper mantle", "mostly solid rock that moves very slowly"), ("outer core", "liquid metal"), ("inner core", "the hottest layer, kept solid by huge pressure")],
-                    hint="The core is made mainly of iron and nickel.", reason="Crust → mantle → outer core → inner core."),
+                    hint="The core is made mainly of iron and nickel.", reason="The deeper the layer, the hotter. The pressure keeps the inner core solid."),
     "s7u13v1k3": cloze("s7u13v1k3q", O, "Complete the sentence about the model of plate tectonics.", "The crust is broken into huge slabs of rock called tectonic {0}. They fit together like a {1} puzzle and rest on the {2}.",
                        [["plates", "plate"], ["jigsaw"], ["mantle"]], "Which layer is under the crust?", "Tectonic plates fit like a jigsaw and rest on the mantle."),
     "s7u13v1k4": mt("s7u13v1k4q", "M", O, "Match each to its description.",
-                    [("oceanic crust", "heavy and dense; forms the ocean floor"), ("continental crust", "less dense; forms the continents"), ("a tectonic plate", "a huge slab of rock that rests on the mantle")],
+                    [("oceanic crust", "heavy and dense; forms the ocean floor"), ("continental crust", "less dense; forms the continents"), ("a tectonic plate", "can carry both kinds of crust")],
                     hint="Which crust is denser?", reason="Oceanic crust is denser than continental crust. A tectonic plate is a huge slab that can carry both kinds."),
     "s7u13v1k5": fill("s7u13v1k5q", O, "A plate moves 5 cm a year. How far does it move in 100 years, in metres?", [value(5, "m", "metres")],
                       "5 cm × 100, then change cm into m.", "5 × 100 = 500 cm = 5 m.", mis=[([value(500)], "That is in centimetres. 100 cm = 1 m."), ([value(0.05)], "Multiply by 100 years first.")], skill="Application"),
     "s7u13v1k6": ex("s7u13v1k6q", "H", O, "Explain why scientists think the tectonic plates move.",
-                    [("the hot core heats the rock in the mantle", ["heat|hot|core"]), ("the mantle rock slowly rises, spreads and sinks, dragging the plates", ["rise|sink|spread|drag|current|flow"])],
+                    [("the hot core heats the rock in the mantle", ["^(?![\\s\\S]*\\bsun(?:light)?\\b)[\\s\\S]*mantle[\\s\\S]*\\b(?:heat|hot|warm|convection)", "^(?![\\s\\S]*\\bsun(?:light)?\\b)[\\s\\S]*\\b(?:heat|hot|warm|convection)[\\s\\S]*mantle"]), ("the mantle rock slowly rises, spreads and sinks, dragging the plates", ["mantle(?!\\W+(?:(?:does|do|is|can|will)(?:\\W+not|n)|never)\\b)(?:\\W+\\w+){0,7}\\W+(?:ris|rose|sink|spread|flow|mov|drag|carr|push|pull|current|convection)", "\\b(?:mov(?:es?|ing)|rising|sinking|flowing)\\W+(?:the\\W+)?mantle", "convection"])],
                     "The hot core heats the rock in the mantle, making it slowly rise, spread and sink. This movement drags the plates along.",
                     hint="What happens to the rock in the mantle when it is heated?", need=2),
     "s7u13v1k7": ex("s7u13v1k7q", "M", O, "Which layer is the thickest, and why is the crust sometimes compared to the skin of an apple?",
                     [("the mantle is the thickest (nearly 3000 km)", ["mantle"]), ("the crust is very thin compared with the rest", ["thin"])],
                     "The mantle is the thickest layer, nearly 3000 km. The crust is like the skin of an apple because it is very thin compared with the rest of the Earth.",
-                    hint="Look at the bar chart.", need=2, skill="Data"),
+                    hint="One layer is nearly 3000 km thick, the crust only about 35 km. How thick is the skin of an apple, compared with the whole apple?", need=2, skill="Data"),
 }
 
 # ---------------------------------------------------------------- 13.2 Movement of tectonic plates
@@ -51,15 +51,15 @@ QS["13.2"] = {
                     "The pushes model two continental plates moving towards each other at a convergent boundary. The rock layers have nowhere to go, so they fold upwards to form fold mountains, like the Himalayas.",
                     hint="What do the hands represent?", need=2),
     "s7u13v2k4": cloze("s7u13v2k4q", O, "Complete the sentences about earthquakes.", "At a transform boundary, {0} can make the plates stick, so stress builds up. When the plates suddenly move, the energy travels as {1} waves, and the ground shakes.",
-                       [["friction"], ["seismic", "shock", "earthquake"]], "Which force stops two rough surfaces from sliding? And what do we call the waves of an earthquake?", "Friction holds the plates until the stress is too great. Then the energy is released as seismic waves, also called shock waves.",
-                       mis=[(["gravity"], "Gravity pulls things down. Here two rough surfaces rub against each other."), (["sound", "light"], "The waves of an earthquake have a name of their own.")]),
-    "s7u13v2k5": fill("s7u13v2k5q", O, "What is magma called when it reaches the surface?", ["lava"],
-                      "It flows down the sides of a volcano.", "Magma that reaches the surface is lava.", mis=[(["magma"], "Underground it is magma; at the surface it is called lava.")]),
+                       [["friction", "friction force"], ["seismic", "shock"]], "Which force stops two rough surfaces from sliding? And what do we call the waves of an earthquake?", "Friction holds the plates until the stress is too great. Then the energy is released as seismic waves, also called shock waves.",
+                       mis=[(["gravity"], "Gravity pulls things down. Here two rough surfaces rub against each other."), (["sound", "light", "earthquake"], "The waves of an earthquake have a name of their own.")]),
+    "s7u13v2k5": fill("s7u13v2k5q", O, "What is magma called when it reaches the surface?", ["lava", "hot lava", "molten lava"],
+                      "It flows down the sides of a volcano.", "Magma that reaches the surface is lava.", mis=[(["magma"], "That is its name underground. At the surface it gets a new name.")]),
     "s7u13v2k6": mt("s7u13v2k6q", "M", O, "Match each to the Earth process behind it.",
                     [("Pompeii was destroyed", "Mount Vesuvius erupted"), ("Indonesia has many earthquakes", "three plates meet there"), ("geothermal power plants", "magma heats underground water into steam")],
                     hint="Volcanoes, plate boundaries and heat from inside the Earth.", reason="Plate movements cause eruptions and earthquakes; magma's heat can make electricity.", skill="Application"),
     "s7u13v2k7": fill("s7u13v2k7q", O, "Mount Everest may be growing by up to 0.5 cm a year. How much could it grow in 100 years, in cm?", [value(50, "cm", "centimetres")],
-                      "0.5 × 100", "0.5 cm × 100 = 50 cm.", mis=[([value(5)], "Check: 0.5 × 100 = 50.")], skill="Application"),
+                      "0.5 × 100", "0.5 cm × 100 = 50 cm.", mis=[([value(5)], "0.5 × 10 is already 5. Now multiply by 100.")], skill="Application"),
 }
 
 # ---------------------------------------------------------------- 13.3 The Earth's atmosphere
@@ -109,8 +109,8 @@ QS["13.4"] = {
                     [("warm water turning to vapour", "evaporation"), ("drops forming under the cold cling film", "condensation"), ("drops falling into the cup", "precipitation")],
                     hint="Heat, cool, fall.", reason="The model shows evaporation, condensation and precipitation."),
     "s7u13v4k6": fill("s7u13v4k6q", O, "Which layer of the Earth is the hottest?", ["inner core", "the inner core", "core"],
-                      "It is right at the centre.", "The inner core is the hottest layer.", mis=[(["mantle"], "The mantle is very hot, but the inner core is hotter.")]),
-    "s7u13v4k7": fill("s7u13v4k7q", O, "Which gas makes up most of the air?", ["nitrogen", "N2"],
+                      "It is right at the centre.", "The inner core is the hottest layer.", mis=[(["mantle"], "The mantle is very hot. But the deeper you go, the hotter it gets.")]),
+    "s7u13v4k7": fill("s7u13v4k7q", O, "Which gas makes up most of the air?", ["nitrogen", "N2", "/^\\s*(?:about\\s+)?(?:78\\s*%\\s*)?nitrogen(?:,?\\s*\\(?(?:about\\s+)?78\\s*%\\)?|\\s+(?:does|makes\\s+up)\\b(?!\\s+not).*)?\\s*\\.?\\s*$/i"],
                       "About four-fifths of the air.", "Nitrogen – about 78%.", mis=[(["oxygen"], "Oxygen is only about 21%.")]),
 }
 

@@ -155,8 +155,9 @@
         if (!resp) { const fit = a => a.filter((x, k) => x === q.items[k]).length; let s = shuffle(q.items, seed); for (let t = 1; t < 40 && fit(s) > Math.floor(q.items.length / 3); t++) s = shuffle(q.items, seed + '#' + t); if (fit(s) > Math.floor(q.items.length / 3)) s = q.items.slice(1).concat(q.items[0]); resp = s; }   // start well away from the right order
         const ol = el('ol', { class: 'order' });
         const draw = () => { ol.innerHTML = ''; resp.forEach((it, i) => ol.append(el('li', {}, el('span', {}, it),
-          el('span', { class: 'mvs' }, el('button', { class: 'mv', type: 'button', 'aria-label': 'Up', disabled: i === 0, onclick: () => { [resp[i - 1], resp[i]] = [resp[i], resp[i - 1]]; draw(); changed(); } }, '▲'),
-            el('button', { class: 'mv', type: 'button', 'aria-label': 'Down', disabled: i === resp.length - 1, onclick: () => { [resp[i + 1], resp[i]] = [resp[i], resp[i + 1]]; draw(); changed(); } }, '▼'))))); };
+          el('span', { class: 'mvs' }, el('button', { class: 'mv', type: 'button', 'aria-label': 'Up', disabled: i === 0, onclick: () => { [resp[i - 1], resp[i]] = [resp[i], resp[i - 1]]; draw(); at(i - 1, 0); changed(); } }, '▲'),
+            el('button', { class: 'mv', type: 'button', 'aria-label': 'Down', disabled: i === resp.length - 1, onclick: () => { [resp[i + 1], resp[i]] = [resp[i], resp[i + 1]]; draw(); at(i + 1, 1); changed(); } }, '▼'))))); };
+        const at = (i, k) => { const b = ol.children[i].querySelectorAll('.mv'); (b[k].disabled ? b[1 - k] : b[k]).focus({ preventScroll: true }); };   // the keys stay on the line that moved
         draw(); W.append(ol); break;
       }
       case 'match': {
