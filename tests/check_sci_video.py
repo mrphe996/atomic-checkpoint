@@ -4,14 +4,16 @@
     ≥ 3 typed (fill in), ≥ 2 match, ≥ 2 others (predict, read, explain)
   - Practice has ≥ 4 typed, ≥ 2 match and ≥ 3 others; every question has a hint and a reason or model answer
   - every question's own model answer is marked correct by shared/grade-core.js (the marker the site uses)
+  - the question card drawn in the film has no number that the question on the page does not have (CARD-NUMBER-01), and no picture shows the code of a sign, such as \\u201c (RAW-CODE-01)
   - once rendered (web/media/mv/index.json): a pause time for every question, inside the video, in order, with a "Watch this part again" start before it
 Usage: python3 tests/check_sci_video.py [sc8_u08 …]"""
-import glob, importlib, json, os, subprocess, sys
+import glob, importlib, json, os, re, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
 mods = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "content", "authoring", "maths_video", "sc[789]_u*.py")))
 idx = json.load(open(os.path.join(ROOT, "web", "media", "mv", "index.json")))
 TYPED = ("short", "cloze")
+numbers = lambda o: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"<[^>]+>|(?<=\d),(?=\d{3})", "", json.dumps(o, ensure_ascii=False))))
 bad, allq, n = [], [], 0
 for name in mods:
     M = importlib.import_module(f"maths_video.{name}"); tag = name.split("_")[0]
@@ -19,6 +21,10 @@ for name in mods:
         n += 1; L = f"{tag} {sec}"; qs = M.QS.get(sec, {}); pr = M.PRAC.get(sec, []); scenes = M.VIDEOS.get(sec)
         asked = [st["pause"] for sc in scenes for st in sc["steps"] if st.get("pause")] if scenes else list(qs)
         if asked != list(qs): bad.append(f"{L}: the video asks {asked}, QS has {list(qs)}")
+        for st in [st for sc in scenes or [] for st in sc["steps"]]:
+            if re.search(r"\\\\u[0-9a-f]{4}", json.dumps(st)): bad.append(f"{L}: the picture shows the code of a sign: {st['do']}")
+            more = numbers([d.get("html") for d in st["do"]]) - numbers(qs.get(st["pause"])) if st.get("pause") else 0
+            if more: bad.append(f"{L} {st['pause']}: the card in the film says {sorted(more)}, the question does not")
         kinds = [q["type"] for q in qs.values()]
         t, m = sum(k in TYPED for k in kinds), kinds.count("match")
         if len(kinds) < 7 or t < 3 or m < 2 or len(kinds) - t - m < 2: bad.append(f"{L}: pauses {len(kinds)} (typed {t}, match {m}, other {len(kinds) - t - m})")

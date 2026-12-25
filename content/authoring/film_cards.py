@@ -9,11 +9,12 @@ Codex, 25 Dec 2026: the learner tries first (`alone`: says it aloud or writes it
 Codex, second check of 25 Dec 2026: a question about something the film never shows comes after a look (stop(look=)): a picture, a short text and model words or sentences to hear and say; letters in
 [ ] are coloured. "Look again" opens it again. chapters() gives the parts of an older film their name in this lesson.
   read_first()  English 6-9: a question about the reading, which the film does not show, comes after its paragraph ("9.5-k1:0" = lesson 9.5, question 1, rd.paras[0]; "+" = two, only where the answer needs both)
+  renew()  a question of the film's own script (QS in maths_video/sc*.py) whose right answer changed: the script holds its words, here it gets a code of its own, so an answer to the old question is not read as one to the new
 The second of a card is the start of the pause before a sentence, measured in the sound of the film (so the film never stops inside a word); so are the ends of a clip.
 Run it again after a rebuild of these units (tests/film-cards.test.mjs says so).   python3 content/authoring/film_cards.py"""
 import datetime, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-CARDS, STOPS, SPARE, NOTES, NAMES, READS = [], [], [], [], {}, []
+CARDS, STOPS, SPARE, NOTES, NAMES, READS, FRESH, LOOKS = [], [], [], [], {}, [], [], []
 
 
 def ask(prompt, right, *wrong, why, fig=None):
@@ -31,6 +32,17 @@ def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
 def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
 def note(stage, lesson, a, b, text, line=None, y=75, said=None): NOTES.append((stage, lesson, a, b, text, line, y, said))
 def read_first(stage, which): READS.extend((stage, *w.split(":")) for w in which.split())
+def before(stage, lesson, k, see): LOOKS.append((stage, lesson, k, see))   # a look before a question of the film's own script
+def renew(stage, which): FRESH.extend((stage, *w.split("-k")) for w in which.split())
+AROUND = r"(?:(?:(?:it|they)(?:.s|.re| is| are)|about|around|roughly|approximately|still|now)\s+)*"; NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+def freer(q):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
+    A = [a for a in q["accept"] if AROUND not in a]; num = [m for a in A if (m := re.fullmatch(r"/\^\\s\*([\d\\.]+)(?:\\s\*(\(.*\))\?)?\\s\*\\\.\?\\s\*\$/i?", a))]   # the numbers with a unit that value() in maths_video/sci.py writes
+    for m in num:
+        n = m[1].replace("\\.", "[.,]"); unit = re.sub("(met|lit)re(s?)", lambda w: w[1] + "(?:re|er)" + w[2] + "?" * len(w[2]), m[2] or ""); before, after = (rf"(?:{unit}\s+)?", rf"\s*{unit}?") if unit else ("", "")
+        n = re.sub("^0(?=.)", "0?", n) + "0*" if "," in n else (n[:-3] + "[ ,]?" + n[-3:] if len(n) > 3 else f"(?:{n}|{NUMBERS[int(n)]})" if int(n) < 13 else n) + r"(?:[.,]0+)?"
+        A.append(rf"/^\s*{AROUND}{before}{n}{after}\s*\.?\s*$/i")
+    if not num: gap = re.search(r"([A-Za-z]+)(?: _{3,}|…$)", q["prompt"]); A.append(rf"/^\s*{AROUND}(?:(?:in|by|from|at|as)\s+)?(?:(?:the|an?)\s+)?" + (rf"(?:{gap[1]}\s+)?" if gap else "") + "(?:" + "|".join(re.escape(a) for a in A if a[0] != "/") + r")\s*\.?\s*$/i")
+    q["accept"] = A
 def wrong(x, fb):   # what the wrong answers of a pause question say
     for o in x["q"]["options"]:
         if not o["ok"]: o["fb"] = fb
@@ -235,7 +247,7 @@ note(29, "1.9", 98.0, 107.2, "First person: I, me, my.")   # question 3 asks for
 note(4, "2.3", 107.72, 113.9, "Never touch a hot bulb!", y=68, said="Touch an old bulb")
 note(4, "6.3", 58.29, 63.0, "Look at the drawing. Never cut a wire.", y=68, said="Cut a wire open")
 note(6, "2.2", 40.98, 47.7, "Only watch. Never hold metal in a flame.", y=68, said="Hold one end of a metal rod")
-note(7, "9.4", 122.65, 133.0, "Watch two clear solutions mix. Do not try this.", said="Now mix two clear solutions")
+note(7, "9.4", 122.65, 133.0, "Do not try this. The drawing still shows the nail, not the two solutions.", said="Now mix two clear solutions")   # the picture of the two solutions comes before question 4
 note(7, "9.4", 138.67, 148.9, "Watch the gas tests. Do not try them yourself.", said="Hold a lighted splint")
 note(7, "11.3", 22.46, 27.0, "Do not touch a lamp that is on. It can be hot.", said="Hold your hand near a lamp")
 
@@ -272,7 +284,7 @@ for st, sid, *lines in (
     (7, "8.1", (173.6, 179.1, "Watch only. Do not try this test yourself.", 73, "hold a lighted splint")),
     (7, "8.2", (43.9, 52.6, "Never taste or touch a chemical to test it.", 71, "Alkalis taste bitter")),
     (7, "8.3", (37.9, 57, "Ask an adult to help. Do not use bleach or cleaning products.", 76, "different household liquids"), (215.1, 222.4, "The results were published in 2017.", 69, "In 2013, a team")),
-    (7, "9.4", (48.6, 57.9, "Never try this. Concentrated sulfuric acid burns skin and eyes.", 76, "sulfuric acid with white sugar"), (109.9, 118.3, "Only with your teacher: copper sulfate is harmful.", 77, "Place an iron nail"), (160.1, 168.3, "Watch only. Do not try this test yourself.", 75, "light a wooden splint")),
+    (7, "9.4", (48.6, 57.9, "Never try this. Concentrated sulfuric acid burns skin and eyes.", 76, "sulfuric acid with white sugar"), (109.9, 113.8, "Only with your teacher: copper sulfate is harmful.", 77, "Place an iron nail"), (113.9, 122, "The drawing stays blue. In real life the solution turns pale green.", 77, "The solution turns pale green"), (160.1, 168.3, "Watch only. Do not try this test yourself.", 75, "light a wooden splint")),
     (7, "10.4", (126, 131.7, "True when air resistance is too small to matter.", 60, "hit the ground together"), (169.4, 179.1, "True when air resistance is too small to matter.", 68, "fall at the same rate, whatever their weight")),
     (7, "11.3", (48.3, 57, LAMPS, 72, "an LED gives 90 percent")),
     (7, "12.1", (169.9, 179.7, "Safe only if the plastic is not broken and your hands are dry.", 77, "touch them safely")),
@@ -294,6 +306,34 @@ for st, u in [(st, u) for st in (7, 8, 9) for u in range(1, 15)]:
     for s in json.load(open(os.path.join(ROOT, f"web/content/stage{st}-unit{u:02d}.json"), encoding="utf-8"))["sections"]:
         c = (s.get("lv") or {}).get("captions") or []; i = next((i for i, x in enumerate(c) if x[1] == "Now it is your turn to shine!"), None)
         if i is not None: note(st, s["id"], c[i][0], next(x[0] for x in c[i:] if x[1].startswith("Question 1")) - .1, f"Unit {u} review: these questions are about the whole unit.")
+# ---------- Science 7-9, the 20 repaired films (S09-S43): what two viewers found from the first second to the last (night of 25 Dec 2026). The seconds of the old and the new film are the same; the piece of the sentence says for which of them a line is
+for st, sid, *lines in (
+    (7, "1.1", (216.7, 223.8, "What we know: a friend asked her for an instrument to measure density.", 55, "Hypatia of Alexandria invented a way")),
+    (7, "1.4", (243, 250.6, "But not every cancer can be cured yet.", 50, "Some cancers can be cured"), (296.5, 310.3, "2. “Plants are happier under blue light”: can we test this?", 30.5, "plants are happier under blue light")),   # over the card: it shows the code of its quotation marks
+    (7, "2.1", (114.1, 119.8, "SI units = the agreed standard units: metre, kilogram, second, kelvin, ampere.", 73, "already given in an SI unit"),
+     (176.15, 180.1, "Convention = agreement: many countries agreed to use the same units.", 77, "The Metre Convention was signed"), (180.35, 188, "Prototype metre = a metal bar that showed exactly how long one metre is.", 77, "The international prototype metre")),
+    (7, "6.5", *[(48.9, 53.6, "Vinegar: water and acetic acid mixed together, not chemically combined.", 66, x) for x in ("vinegar, aspirin and baking soda are all compounds", "Vinegar is a mixture")]),
+    (7, "13.1", (110.4, 118, "Plate = crust + the stiff top of the mantle: together about 100 km thick.", 55, "The plates are about 100 kilometres thick")),
+    (7, "14.2", (48.1, 52.4, "As Earth turns, a coast passes through both bulges.", 73, "two high tides and two low tides in a lunar day")),
+    (8, "1.1", (226, 230.8, "1, 2 and 3 are three sources of energy, not a fixed order.", 75, "So we need a balance of all nutrients")),
+    (8, "1.3", (234.5, 242.4, "Think about the second question: why do we need fibre?", 62, "Question 3: Is fibre a nutrient?"), (242.7, 247.7, "Some books count fibre as a nutrient. We cannot fully digest it, but we need it.", 66, "No, it isn't digested")),
+    (8, "5.3", (85.8, 92.2, "Only a model: hot water dissolves more sugar, but not three times as much.", 73, "one sugar cube might saturate the water"), (100.5, 103.3, "The graph comes in a few seconds.", 50, "Here's a graph of solubility"),
+     (103.5, 116.3, "True for most solids. Gases dissolve less in hot water.", 60, "they all rise as the water gets hotter"), (196.1, 199, "Here “pure” means: only one dye in the ink.", 62, "The ink is a pure substance")),
+    (8, "10.1", (159.6, 165.7, "Tinted = coloured. The light goes straight through, so you see clearly.", 68, "can be tinted and still give a clear view"), (165.95, 172.8, "Scatter = send in many directions. Some light gets through, but you cannot see clearly.", 68, "such as frosted glass, scatter light")),
+    (9, "5.1", (24.9, 33, "Coal is mostly carbon, with other substances mixed in.", 60, "Diamond and coal are both made of carbon")),
+    (9, "13.1", (116.5, 122, "The drawing shows plates moving apart. When plates push together, the rock folds upwards.", 76, "Where plates push together"))):
+    for a, b, text, y, old in lines: note(st, sid, a, b, text, y=y, said=old)
+# the dots of the current run on although the circuit is broken (two films outside those 20): these lines go when the picture is drawn again
+for a, b, old in ((55.7, 65.9, "Open the switch: the current stops"), (69, 73.7, "leave the current on too long")): note(8, "11.2", a, b, "No current flows now: the dots should stop.", y=78, said=old)
+note(9, "12.2", 59.1, 65.9, "The path is broken: the dots should stop.", y=66, said="the only path is broken")
+before(7, "9.4", "s7u09v4k4", look("Here are the two clear solutions. When they are mixed, a white solid appears.", {"kind": "tubes", "items": [{"label": "1", "solution": "silver nitrate"}, {"label": "2", "solution": "sodium chloride"}, {"label": "1 + 2", "solution": "after mixing", "solid": "#FFFFFF"}]}))
+before(8, "5.3", "s8u05v3k5", look("Here is the graph. Each line is one solid. Follow a line from left to right: the water gets hotter. What happens to the mass that dissolves?",
+    {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 20, "label": "temperature (°C)"}, "y": {"min": 0, "max": 300, "step": 50, "label": "mass that dissolves in 100 g of water (g)"},
+     "series": [{"label": "sugar", "pts": [[0, 179], [20, 204], [40, 238], [60, 287]]}, {"label": "potassium nitrate", "pts": [[0, 13], [20, 32], [40, 64], [60, 110]]}]}))
+card(7, "7.1", 207.86, ask("PREDICT: a steel spoon, a wooden spoon and a plastic spoon stand in the same hot water. A small bead of butter is stuck near the top of each handle. Which bead will melt and fall first?", "the bead on the steel spoon",
+    ("the bead on the wooden spoon", "Heat travels only slowly through wood."), ("the bead on the plastic spoon", "Heat travels only slowly through plastic."), ("all three at the same time", "The water is equally hot, but heat does not travel equally fast through steel, wood and plastic."),
+    why="Heat travels quickly through a metal such as steel, so the butter on the steel spoon gets warm first. Now watch."))
+renew(7, "7.1-k4 13.1-k4 14.2-k4"); renew(8, "6.2-k2 6.2-k7 10.1-k1 14.2-k2 14.2-k3")   # the right answer changed: other pairs, another number, a second part
 # why two decimal places: hundredths to count (the film only counts places)
 def hundred(c, r):   # a big square of 100 small ones: c columns are blue, r rows are yellow, green where they cross
     x, y, k = 118, 40, 26; return scene(312, boxes=[[x, y, 10 * k, 10 * k, "#FFFFFF"], [x, y, c * k, 10 * k, "#9EC1F2"], [x, y, 10 * k, r * k, "#FFE08A"], [x, y, c * k, r * k, "#7FC58B"]],
@@ -384,11 +424,16 @@ def main():
             for s in files[p][1]["sections"]:
                 for c in s.pop("cards", []): was[st, s["id"], c.get("was")] = c   # a question that was moved on an earlier run
                 s.pop("fnotes", None)
-                for x in s["stops"]: unread(x)
+                for x in s["stops"]: unread(x).pop("look", None)
         return next(s for s in files[p][1]["sections"] if s["id"] == sid)
     code = lambda st, sid: ("m" if st in (16, 17) else "k" if st < 20 else "e") + f"{st % 10}u{int(sid.split('.')[0]):02d}s{sid.split('.')[1]}"
     def pause(lv, at, tag): after = min(x[0] - at for x in lv["captions"] if x[0] > at); assert .2 < after < 1.3, (tag, at, after)   # a sentence starts soon after it
     film = lambda st, clip: {"src": load(st, clip[0])["lv"]["src"], "poster": load(st, clip[0])["lv"]["poster"], "from": clip[1], "to": clip[2]}
+    for st, sid, n in FRESH:   # nothing to do when it was renamed on an earlier run
+        s = load(st, sid); lv = s["lv"]; x = next((x for x in s["stops"] if re.fullmatch(rf"s\d+u\d+v\d+k{n}", x["id"])), None); k = f"{sid}-k{n}"; assert x or any(y["id"] == k for y in s["stops"]), (st, k)
+        if x:
+            for d in ("times", "rev"): lv[d] = {k if a == x["id"] else a: b for a, b in lv[d].items()}
+            x["id"] = k; x["q"]["id"] = f"{code(st, sid)}k{int(n):02d}"
     for st, sid, k in SPARE:
         s = load(st, sid); lv = s["lv"]; x = next((x for x in s["stops"] if x["id"] == k), None)
         s.setdefault("cards", []).append({"t": lv["times"].pop(k), "was": k, "qs": [x["q"]]} if x else was[st, sid, k]); s["stops"] = [y for y in s["stops"] if y["id"] != k]
@@ -398,6 +443,7 @@ def main():
         if clip: x["clip"] = film(st, clip)
         if see: x["look"] = see
         s["stops"] = sorted([y for y in s["stops"] if y["id"] != k] + [x], key=lambda y: lv["times"][y["id"]])
+    for st, sid, k, see in LOOKS: next(x for x in load(st, sid)["stops"] if x["id"] == k)["look"] = see
     for st, k, ps in READS:   # the text as the lesson has it now
         s = load(st, k.split("-")[0]); x = next(x for x in s["stops"] if x["id"] == k); x["look"] = {"t": "\n".join(s["rd"]["paras"][int(p)] for p in ps.split("+")), "do": "I have read it ▶", "first": True}
         wrong(x, "The text gives another answer. Look again.")   # "Look again" is also the name of the button
@@ -416,6 +462,8 @@ def main():
         n = sum(len(x["qs"]) for x in s.get("cards", []) if "was" not in x)
         c["qs"] = [{"id": f"{code(st, sid)}c{n + k + 1:02d}", **q} for k, q in enumerate(qs)]
         s.setdefault("cards", []).append(c)
+    for (_, d) in [v for p, v in files.items() if re.search(r"stage[789]-", p)]:
+        for x in [x for s in d["sections"] for x in s["stops"] if x["q"]["type"] == "short" and not x["q"].get("says")]: freer(x["q"])
     tidy = lambda x: re.sub(r"(?<=\de-)0(?=\d[,}\]])", "", x)   # 1e-05 and 1e-5 are the same number
     for p, (raw, d) in files.items():
         sep, how = next((x, h) for h in (str, tidy) for x in ((",", ":"), (", ", ": ")) if raw.rstrip("\n") == h(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written, its small numbers too

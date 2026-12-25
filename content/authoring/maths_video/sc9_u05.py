@@ -14,11 +14,11 @@ OLD = {}
 O = "O1"
 AT["5.1"] = {"s9u05v1k1": 23.7, "s9u05v1k2": 35.3, "s9u05v1k3": 41.5, "s9u05v1k4": 43.8, "s9u05v1k5": 51.8, "s9u05v1k6": 55.9, "s9u05v1k7": 62.4}
 QS["5.1"] = {
-    "s9u05v1k1": mc("s9u05v1k1q", "M", O, "Diamond and coal are both made of carbon, yet diamond sparkles and coal is dull and crumbly. Why?",
+    "s9u05v1k1": mc("s9u05v1k1q", "M", O, "Diamond is carbon and coal is mostly carbon, yet diamond sparkles and coal is dull and crumbly. What explains the difference?",
                     ("Their carbon atoms are joined (bonded) in different ways.", "Yes – how atoms are joined changes how a material behaves."),
-                    [("Diamond contains a different element.", "Both are carbon."), ("Coal has been burnt.", "Coal is a fuel, but the difference is in the bonding."),
+                    [("Diamond is made of a different element.", "Diamond is carbon, and coal is mostly carbon."), ("Coal has been burnt.", "Coal is a fuel, but the difference is in the bonding."),
                      ("Diamond is a liquid.", "Diamond is a very hard solid.")],
-                    hint="Same atoms – what else can be different?", reason="Chemical bonding decides the structure and properties.", skill="Reasoning"),
+                    hint="Both have carbon atoms. What else can be different?", reason="Chemical bonding decides the structure and properties.", skill="Reasoning"),
     "s9u05v1k2": fill("s9u05v1k2q", O, "Electrons orbit the nucleus in shells, also called energy ______.", ["levels", "level"],
                       "Energy l…", "Shells are also called energy levels."),
     "s9u05v1k3": cloze("s9u05v1k3q", O, "Complete the sentence about neon.", "Neon has a full outer shell of {0} electrons: a {1} electronic configuration.",
@@ -29,7 +29,7 @@ QS["5.1"] = {
                     hint="Count the outer electrons.", need=2),
     "s9u05v1k5": mt("s9u05v1k5q", "M", O, "Match each atom to its outer shell.",
                     [("sodium", "1 outer electron – not stable"), ("chlorine", "7 outer electrons – not stable"), ("neon", "8 outer electrons – stable")],
-                    hint="A full outer shell has 8.", reason="Atoms with incomplete outer shells react to complete them."),
+                    hint="For these three atoms a full outer shell has 8 electrons.", reason="Atoms with incomplete outer shells react to complete them."),
     "s9u05v1k6": fill("s9u05v1k6q", O, "To reach a full outer shell, atoms form chemical ______.", ["bonds", "bond"],
                       "They join together.", "Atoms form chemical bonds to reach a stable outer shell."),
     "s9u05v1k7": mt("s9u05v1k7q", "M", O, "Match each way of bonding to its name.",

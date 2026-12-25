@@ -103,7 +103,7 @@ u.stop("blue, red and yellow", "Each dye moves up the paper at…", "a different
 u.sec("5.3", "O4")
 u.nm("r", "5 g of sugar is dissolved to make 100 cm³ of solution. What is the concentration in g/cm³?", 0.05, "g/cm³", tol=0.001)
 u.gd("r", "Saturated, unsaturated or supersaturated?", "Solution", [("More solute can still dissolve", "Unsaturated"), ("No more solute will dissolve", "Saturated"), ("Holds more than it normally can, unstable", "Supersaturated")])
-u.tb("r", "Sugar cubes that dissolve in a cup of water. Complete the pattern (it rises by 1 cube for every 15 °C).", ["Temperature (°C)", "Cubes dissolved"], [["10", "1"], ["25", B(2)], ["40", B(3)]])
+u.tb("r", "Level spoons of potassium nitrate that dissolve in a small beaker of water. Complete the pattern (it rises by 1 spoon for every 15 °C).", ["Temperature (°C)", "Spoons dissolved"], [["10", "1"], ["25", B(2)], ["40", B(3)]])
 u.ex("r", "Explain why it is easier to dissolve sugar in hot tea than in iced tea.", [("solubility increases with temperature", ["solubility|temperature|hotter"]), ("more sugar dissolves in hot water", ["more|faster"])],
      "Solubility of most solids increases with temperature, so more sugar can dissolve in hot tea, and it dissolves faster.")
 u.mc("r", "Concentration tells you…", "how much solute is dissolved in a given volume", [("the temperature of a solution", "No."), ("the colour", "No."), ("the boiling point", "No.")])

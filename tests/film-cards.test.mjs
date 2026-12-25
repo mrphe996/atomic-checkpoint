@@ -7,7 +7,7 @@ w.document = { createElement: () => ({ style: {}, setAttribute() { }, append() {
 for (const f of ['../shared/grade-core.js', 'figures.js', 'figures2.js', 'figures3.js', 'figures4.js', 'figures5.js', 'figures6.js']) vm.runInContext(fs.readFileSync(R + f, 'utf8'), w);
 const ART = new Set(JSON.parse(fs.readFileSync(R + 'library/catalog.json', 'utf8')).assets.map(a => a.id));
 const S = []; for (const f of fs.readdirSync(R + 'content')) { const m = /^stage(\d+)-unit\d+\.json$/.exec(f); if (m) for (const s of JSON.parse(fs.readFileSync(R + 'content/' + f, 'utf8')).sections) S.push({ st: +m[1], s }); }
-const NEED = { 11: '8.1 9.2 12.1 13.1 13.2 14.1', 12: '1.3 2.1 2.2 3.1 4.1 5.3 5.4 7.1 8.2 9.2 10.1 10.2 12.1 13.1', 16: '7.2', 17: '1.5 4.3', 22: '1.1 1.4 1.6 2.2 3.2 3.4 4.5 5.4 6.2 7.4',
+const NEED = { 7: '7.1', 11: '8.1 9.2 12.1 13.1 13.2 14.1', 12: '1.3 2.1 2.2 3.1 4.1 5.3 5.4 7.1 8.2 9.2 10.1 10.2 12.1 13.1', 16: '7.2', 17: '1.5 4.3', 22: '1.1 1.4 1.6 2.2 3.2 3.4 4.5 5.4 6.2 7.4',
   24: '2.2 4.3 4.4 4.5 5.4 6.4 6.5 8.4 8.5 9.2', 25: '1.4 1.5 2.4 3.2 4.2 4.4 6.1 6.5 7.1 7.5 8.2 8.5' };
 const with_ = S.filter(x => x.s.cards);
 test('the lessons that need a card have one', () => { for (const [st, l] of Object.entries(NEED)) for (const id of l.split(' ')) assert.ok(with_.some(x => x.st === +st && x.s.id === id), `course ${st} lesson ${id} has no card`); });
@@ -46,7 +46,7 @@ test('what the lesson is about must be answered, what it is not about may be ski
 // second check of 25 Dec 2026 (L30, L37, L39, L40): a question about something the film never shows comes after a look that teaches it, with other things than the question asks about
 test('what the film does not show is shown, heard and said before the question about it', () => {
   const see = S.flatMap(({ st, s }) => (s.stops || []).filter(x => x.look && x.look.fig).map(x => ({ st, s, x, k: x.look }))), slug = t => t.toLowerCase().replace(/[[\]]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
-  assert.deepEqual([...new Set(see.map(y => `${y.st} ${y.s.id}`))].sort(), ['12 13.1', '22 4.5', '22 6.2', '22 7.4']);
+  assert.deepEqual([...new Set(see.map(y => `${y.st} ${y.s.id}`))].sort(), ['12 13.1', '22 4.5', '22 6.2', '22 7.4', '7 9.4', '8 5.3']);
   for (const { st, s, x, k } of see) { const at = `${st} ${s.id} ${x.id}`; assert.ok(k.t && w.AtomicFig.get(k.fig.kind, k.fig).svg.length > 200, at); assert.notDeepEqual(k.fig, x.q.fig === undefined ? null : x.id === '6.2-k1' ? null : x.q.fig, `${at}: the question has a picture of its own`);
     for (const t of k.say || []) assert.ok(fs.existsSync(`${R}media/practice/s${st}/${slug(t)}.mp3`), `${at}: no recording of "${t}"`); }
   const first = (st, id) => see.find(y => y.st === st && y.s.id === id && y.k.first), i = first(22, '4.5'); assert.equal(i.x.id, '4.5-k1'); assert.deepEqual(i.k.say, ['k[i]t[e]', 'n[igh]t', 'fl[y]']);
@@ -90,7 +90,7 @@ test('the learner tries before the words are shown (L10, L24, L28, L46, L48, L54
 });
 test('no feedback says "These is" or "Those is" (L40)', () => { for (const c of L(22, '7.4').cards) for (const q of c.qs) for (const o of q.options || []) assert.doesNotMatch(o.fb || '', /\b(These|Those) is\b/); });
 test('Science 7 9.4: where the film says "Now mix ...", "Hold a lighted splint ...", the picture says that it is something to watch', () => {   // Codex, 25 Dec 2026, part 3: the voice stays until its sentence is recorded again
-  const s = L(7, '9.4'); for (const [said, line] of [[/^Now mix two clear solutions/, /^Watch two clear solutions mix\. Do not try/], [/^Hold a lighted splint/, /^Watch the gas tests\. Do not try/]]) { const at = (s.lv.captions.find(c => said.test(c[1])) || [])[0]; if (at == null) continue;   // the film has its new sentence
+  const s = L(7, '9.4'); for (const [said, line] of [[/^Now mix two clear solutions/, /^Do not try this\. The drawing still shows the nail/], [/^Hold a lighted splint/, /^Watch the gas tests\. Do not try/]]) { const at = (s.lv.captions.find(c => said.test(c[1])) || [])[0]; if (at == null) continue;   // the film has its new sentence
     const n = (s.fnotes || []).find(x => x.from <= at + .1 && x.to > at + 3); assert.ok(n && line.test(n.t), String(said)); assert.ok(s.stops.every(x => !(s.lv.times[x.id] > n.from && s.lv.times[x.id] < n.to)), 'gone before a question'); } });
 test("Lan's home is on the picture before the question about it, and not during it (E103)", () => {
   const s = L(28, '6.7'), n = s.fnotes[0]; assert.ok(n.t.includes(s.rd.paras[0].split('.')[0])); assert.ok(n.from > 20 && n.to - n.from > 20 && n.to < s.lv.times[s.stops[0].id]); });
@@ -178,3 +178,13 @@ test('the questions that close a unit are called a review of the unit (S36)', ()
   let n = 0; for (const { st, s } of S) if (st > 6 && st < 10) { const C = (s.lv || {}).captions || [], i = C.findIndex(c => /your turn to shine/i.test(c[1])); if (i < 0) continue; n++;
     const q = C.slice(i).find(c => /^Question 1/.test(c[1]))[0], l = (s.fnotes || []).find(x => x.t.startsWith(`Unit ${parseInt(s.id)} review`)); assert.ok(l && l.from <= C[i][0] + .1 && l.to < q, `${st} ${s.id}`); }
   assert.ok(n > 35, `${n} films`); });
+// two viewers of the repaired films, 25 Dec 2026 (S18, S24, S32, S38, S41-S43): the right answer in the learner's own words was marked wrong (freer() in film_cards.py)
+test("Science 7-9: a typed answer in the learner's own words is right, another answer is not (RIGHT-REFUSED-01)", () => {
+  const G = w.GradeCore; let n = 0;
+  for (const { st, s } of S) if (st > 6 && st < 10) for (const { q } of s.stops) if (q.type === 'short' && !q.says) { n++; const a = q.accept.find(x => x[0] !== '/'), at = `${st} ${s.id} ${q.id}`;
+    for (const t of [a, `${a}.`, `It is ${a}`, `about ${a}`]) assert.ok(G.grade(q, t).ok, `${at}: "${t}" is refused`);
+    for (const [no] of q.mis || []) for (const t of no) if (t[0] !== '/') assert.ok(!G.grade(q, t).ok, `${at}: "${t}" is taken`); }
+  assert.ok(n > 280, `${n} typed answers`);
+  for (const [st, id, k, yes, no] of [[7, '7.1', 2, ['six', '6.0', 'about 6'], ['5.5', '60', '7']], [7, '14.2', 3, ['12½', '12 1/2 hours', '12 and a half hours', '12 hours 30 minutes'], ['12', '12 hours', '24', '125', '12.5 minutes']], [7, '14.2', 4, ['4', '4.0 m', 'four metres'], ['3.8', '6', '40']],
+    [8, '1.3', 1, ['eight hours', 'about 8 hours', '8 to 10 hours'], ['5 hours', '18', '8 minutes']], [8, '10.1', 7, ['1,700 m', '1 700', '1700 meters'], ['170', '17', '1.7 m']], [8, '14.2', 1, ['the force of gravity', 'gravitational pull'], ['friction', 'the Sun']], [9, '5.1', 6, ['chemical bonds'], ['chemical reactions']], [9, '13.1', 5, ['in the mantle', "the Earth's mantle"], ['crust', 'in the core']]]) {
+    const q = L(st, id).stops[k - 1].q; for (const t of yes) assert.ok(G.grade(q, t).ok, `${st} ${id}: "${t}" is refused`); for (const t of no) assert.ok(!G.grade(q, t).ok, `${st} ${id}: "${t}" is taken`); } });

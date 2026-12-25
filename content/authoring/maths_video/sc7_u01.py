@@ -37,8 +37,8 @@ QS["1.1"] = {
                     "Khorana could build on Franklin's earlier work, so each discovery became a starting point for the next and our knowledge grew.",
                     hint="Could Khorana's work have happened without Franklin's?", need=2),
     "s7u01v1k7": cloze("s7u01v1k7q", O, "Complete the sentence about how scientific knowledge grows.",
-                       "Some scientists work {0} and some work {1}, but each discovery becomes a {2} for the next.",
-                       [["alone", "on their own", "by themselves"], ["together", "in teams", "in a team"], ["starting point", "start", "starting-point"]],
+                       "Some scientists work alone and some work {0}, but each discovery becomes a {1} for the next.",
+                       [["together", "in teams", "in a team", "in groups", "with others"], ["starting point", "start", "starting-point"]],
                        "How did the video describe each discovery?", "Each discovery, by one scientist or a team, is a starting point for the next."),
 }
 
@@ -416,7 +416,7 @@ VIDEOS["1.4"] = [
        S(L4(50), NOTE("Answer each question <b>before</b> you hear the answer.", 200, 200, 880, on="Pause", id="q0")),
        S(L4(51), OUT("q0", at=0.1), NOTE('1. Independent vs dependent variable?', 200, 160, 880, color=YEL, id="q1", at=0.6), wait=3),
        S(L4(52), NOTE('Independent: we change it. Dependent: changes as a result.', 200, 290, 880, color=GREEN, id="a1", on="Answer")),
-       S(L4(53), OUT("q1", at=0.1), OUT("a1", at=0.1), NOTE('2. \\u201cPlants are happier under blue light\\u201d: testable?', 200, 160, 880, color=YEL, id="q2", at=0.6), wait=3),
+       S(L4(53), OUT("q1", at=0.1), OUT("a1", at=0.1), NOTE('2. “Plants are happier under blue light”: testable?', 200, 160, 880, color=YEL, id="q2", at=0.6), wait=3),
        S(L4(54), NOTE('No: happiness cannot be measured.', 200, 290, 880, color=GREEN, id="a2", on="Answer")),
        S(L4(55), OUT("q2", at=0.1), OUT("a2", at=0.1), NOTE('3. What does a flame hazard symbol mean?', 200, 160, 880, color=YEL, id="q3", at=0.6), wait=3),
        S(L4(56), NOTE('Flammable: keep it away from flames.', 200, 290, 880, color=GREEN, id="a3", on="Answer")),
