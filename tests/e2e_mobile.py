@@ -72,6 +72,15 @@ with sync_playwright() as p:
         if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(700)   # the practice room asks before letting a learner leave
         pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===3", timeout=8000); pg.wait_for_timeout(700); unlock(pg)
         run('stage 3', PRIM)
+        # a number box: the keypad of a phone has no minus, no fraction bar and no space (PHONE-MINUS-01); a cell of a test may want a word
+        pg.evaluate("""() => { const m = document.querySelector('#main'); m.innerHTML = '<section class="card"><div id="kq" class="qcard"></div></section>';
+          for (const q of [{ id: 'k1', type: 'num', prompt: '1 − 2 1/2 = ?', unit: 'cm', units: ['cm', 'm'] }, { id: 'k2', type: 'table', prompt: 'Fill in.', head: ['n', 'value'], rows: [['1', { blank: true }], ['2', { ans: -4 }]] }]) {
+            const d = document.createElement('div'); d.id = q.id; document.querySelector('#kq').append(d); QE.renderBody(q, d, { seed: 'x', onChange() { } }); } }""")
+        pg.tap('#k1 .numin')
+        for key, then in (('minus', '1'), ('space', '1'), ('fraction bar', '2')): pg.tap(f'#k1 .signs [aria-label="{key}"]'); pg.keyboard.type(then)
+        pg.tap('#k2 tr:last-child input'); pg.tap('#k2 .signs [aria-label="minus"]'); pg.keyboard.type('4')
+        got = [pg.input_value('#k1 .numin'), pg.input_value('#k2 tr:last-child input'), *pg.eval_on_selector_all('#k2 input', 'l => l.map(i => i.inputMode)')]; bad = pg.evaluate(CHECK)
+        ok(got == ['-1 1/2', '-4', 'text', 'decimal'] and not bad, f'M {w}px Minus, fraction bar and space can be typed beside a number keypad; a cell of a test takes words ({got} {bad})')
         ctx.close()
     # tablets and laptops: the header has the longest menu for a guest who opened a lesson, and other languages are longer still
     for lang in ('en', 'vi', 'ar'):

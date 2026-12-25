@@ -38,6 +38,14 @@
   const near = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1, Math.abs(b)));
   const parseNum = s => { if (s == null) return null; const t = String(s).replace(/[×x,\s]/gi, m => m === ',' ? '.' : '').trim(); if (t === '') return null; const v = Number(t); return isFinite(v) ? v : null; };
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
+  // The number keypad of an iPhone has no minus, no fraction bar and no space (1 1/2). Three keys beside every number box, always all three, so they tell nothing about the answer (PHONE-MINUS-01).
+  function signs(host) {
+    if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return host;
+    let at = null; host.addEventListener('focusin', e => { if (e.target.matches('input')) at = e.target; });
+    const put = c => { const i = at || host.querySelector('input'); if (i.disabled) return; i.focus(); i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.dispatchEvent(new Event('input')); };
+    host.append(el('span', { class: 'signs' }, ...[['−', '-', 'minus'], ['/', '/', 'fraction bar'], ['space', ' ', 'space']].map(([t, c, l]) => el('button', { class: 'mkey', type: 'button', 'aria-label': l, onmousedown: e => e.preventDefault(), onclick: () => put(c) }, t))));
+    return host;
+  }
 
   /* ---------------- grading: the one shared marker (shared/grade-core.js), same as the server ---------------- */
   const GC = window.GradeCore; const grade = GC.grade, typedOk = GC.typedOk, answerText = GC.answerText, isTick = GC.isTick;
@@ -106,7 +114,7 @@
         const npv = el('span', { class: 'mathprev numprev', 'aria-live': 'polite' });
         const nshow = () => { const v = String(inp.value || '').trim(); const t = window.AtomicMath && /[\/^√]/.test(v) ? AtomicMath.tex(v.replace(/^(\d+) (\d+)\/(\d+)$/, '$1 $2/$3')) : null; if (t) AtomicMath.render(t, npv); else npv.textContent = ''; };
         inp.oninput = () => { resp.v = inp.value; changed(); nshow(); };
-        const row = el('div', { class: 'numrow' }, inp);
+        const row = signs(el('div', { class: 'numrow' }, inp));
         if (q.unit !== '×') {
           const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...shuffle(q.units, seed + 'u').map(u => el('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
@@ -190,7 +198,7 @@
         draw();
         W.append(el('div', { class: 'stepsbox' }, el('b', { class: 'stepsh' }, 'Show your working'), el('small', { class: 'muted' }, 'One step on each line: the calculation or equation you use. You may solve it your own way.'), list, more,
           why ? el('label', { class: 'stepr' }, el('b', {}, (q.why.prompt || 'Reason') + ': '), why) : null,
-          el('label', { class: 'stepr' }, el('b', {}, 'Answer: '), fin, q.unit ? el('span', { class: 'unitlbl' }, q.unit) : null)));
+          signs(el('label', { class: 'stepr' }, el('b', {}, 'Answer: '), fin, q.unit ? el('span', { class: 'unitlbl' }, q.unit) : null))));
         const lk = api.lock; api.lock = () => { lk(); more.remove(); };
         break;
       }
@@ -244,8 +252,8 @@
       }
       case 'table': {
         resp = resp || {}; const t = el('table', { class: 'grid' }); t.append(el('tr', {}, ...q.head.map(h => el('th', {}, h))));
-        q.rows.forEach((row, ri) => t.append(el('tr', {}, ...row.map((c, ci) => { if (c && typeof c === 'object') { const i = el('input', { type: 'text', inputmode: typeof c.ans === 'string' ? 'text' : 'decimal', class: 'cellin', 'aria-label': `${q.head[ci]} row ${ri + 1}`, value: (resp[ri] || {})[ci] || '' }); i.oninput = () => { (resp[ri] = resp[ri] || {})[ci] = i.value; changed(); }; return el('td', {}, i); } return el('td', {}, c); }))));
-        W.append(el('div', { class: 'tablewrap' }, t)); break;
+        q.rows.forEach((row, ri) => t.append(el('tr', {}, ...row.map((c, ci) => { if (c && typeof c === 'object') { const i = el('input', { type: 'text', inputmode: typeof c.ans === 'number' ? 'decimal' : 'text', class: 'cellin', 'aria-label': `${q.head[ci]} row ${ri + 1}`, value: (resp[ri] || {})[ci] || '' }); i.oninput = () => { (resp[ri] = resp[ri] || {})[ci] = i.value; changed(); }; return el('td', {}, i); } return el('td', {}, c); }))));
+        W.append(signs(el('div', { class: 'tablewrap' }, t))); break;
       }
       case 'graph': {
         resp = resp || { pts: [], f: null };
@@ -273,7 +281,7 @@
         const kx = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'x' }), ky = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'y' });
         const add = el('button', { class: 'btn small', type: 'button', onclick: () => { const a = parseNum(kx.value), b = parseNum(ky.value); if (a == null || b == null) return; const k = a + ',' + b; if (!resp.pts.some(p => p.join(',') === k)) resp.pts.push([a, b]); draw(); changed(); kx.value = ky.value = ''; } }, 'Add point');
         const clr = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.pts = []; draw(); changed(); } }, 'Clear all');
-        W.append(box, el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr));
+        W.append(box, signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)));
         draw();
         if (q.follow) {
           const f = q.follow, fl = el('div', { class: 'opts' }); W.append(el('p', { class: 'qp' }, f.prompt), fl);
