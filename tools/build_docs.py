@@ -21,7 +21,7 @@ PILOT = [("stage17-unit02", "2.4"), ("stage18-unit11", "11.3"), ("stage19-unit04
 KINDS = {"notes": "Lesson Notes", "worksheet": "Practice Worksheet", "solutions": "Worked Solutions and Mark Scheme", "answers": "Answer Key", "revision": "Quick Revision", "summary": "Unit Summary"}
 PAGE = ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}</style>"
         "<link rel='stylesheet' href='styles-oak.css'><link rel='stylesheet' href='vendor/katex/katex.min.css'></head><body><script>window.AtomicTheme=null;window.Core={IS_MATHS:%s};</script>"
-        + "".join(f"<script src='{s}'></script>" for s in ["shared/grade-core.js", "shared/practice-levels.js", *SCRIPTS, "vendor/katex/katex.min.js", "mathtype.js", "paper.js", "docs.js"])
+        + "".join(f"<script src='{s}'></script>" for s in ["shared/practice-levels.js", *SCRIPTS, "vendor/katex/katex.min.js", "mathtype.js", "paper.js", "docs.js"])
         + "</body></html>")
 RENDER = """async o => {
   const figs = []; const walk = v => { if (v && typeof v === 'object') { if (v.kind) figs.push(v); Object.values(v).forEach(walk); } }; walk(o.sec);

@@ -7,7 +7,7 @@ The narration is voiced with VoiceZuno (one text_to_speech call per lesson, spli
   python3 tools/maths_video/build.py text   7 1 1.1   → /tmp/mv/7_1.1/narration.txt  (paste into text_to_speech, split=paragraph)
   python3 tools/maths_video/build.py audio  7 1 1.1 URL1 URL2 …   (the audio_url of each paragraph, in order)
   python3 tools/maths_video/build.py render 7 1 1.1   → web/media/mv/s7/1-1.mp4 (+ poster) and web/media/mv/index.json
-Then tools/maths_video/apply.py 7 copies the index entry into each lesson's `lv` (rebuild_maths_v4.sh runs it)."""
+Then tools/maths_video/apply.py 7 copies the index entry into each lesson's `lv`."""
 import fcntl, importlib, json, os, re, shutil, subprocess, sys, wave
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 WEB = os.path.join(ROOT, "web")

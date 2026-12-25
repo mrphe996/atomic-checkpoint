@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Replace the lesson notes of Maths sections with the v3 notes (maths_notes_v3/s{stage}.py → NOTES[(unit, sid)]).
-Used by build_maths.py after the unit is built, and by tools/apply_notes_v3.py on the published web/content JSON."""
+Used by build_maths.py after the unit is built. The published web/content files have been repaired since: tools/apply_notes_v3.py refuses to write over a repaired lesson,
+and tools/build_books.py (the print) takes only `book`, the page plan, from notes_for()."""
 import importlib, json, re
 
 WPM = 110   # reading speed of a 9–14 year old on maths notes (words per minute)

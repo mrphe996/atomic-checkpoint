@@ -332,10 +332,10 @@ def timeline(marks):
            '<line x1="600" y1="60" x2="600" y2="120" stroke="#E0483E" stroke-width="5"/><text x="600" y="150" text-anchor="middle" fill="#E0483E" font-weight="700">NOW</text>',
            '<text x="30" y="150" fill="#8A94A6">past</text><text x="800" y="150" text-anchor="end" fill="#8A94A6">future</text>']
     for i, (pos, label, col, kind) in enumerate(marks):
-        x = 20 + pos * 580
+        x = 20 + pos * 580; lx = x + 40 * (kind == "span" and any(k == "dot" and p == pos for p, _, _, k in marks))   # "1990" and "since then" begin at the same point: not one word over the other
         out.append(f'<g data-p="m{i}">' + (f'<circle cx="{x}" cy="90" r="13" fill="{col}"/>' if kind == "dot" else
                    f'<rect x="{x}" y="78" width="{600 - x}" height="24" rx="12" fill="{col}" opacity=".85"/>') +
-                   f'<text x="{x}" y="50" text-anchor="{"middle" if kind == "dot" else "start"}" fill="{col}" font-weight="700">{label}</text></g>')
+                   f'<text x="{lx}" y="50" text-anchor="{"middle" if kind == "dot" else "start"}" fill="{col}" font-weight="700">{label}</text></g>')
     return "".join(out) + "</svg>"
 
 

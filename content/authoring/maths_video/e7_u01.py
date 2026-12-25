@@ -365,7 +365,7 @@ PLAN.update({
     meaning="Time expressions help readers follow a story. They often start a sentence or a paragraph, followed by a comma.",
     cues=[("Some start a story: Once upon a time, Long ago.", "start: Once upon a time · Long ago"),
           ("Some move it on: One morning, The next day, Each evening, Many years later, In the end.", "move on: One morning · The next day · Many years later · In the end")],
-    timeline=dict(marks=[(0.1, "Once upon a time", "#2F6FEB", "dot"), (0.35, "The next day", "#1F9D61", "dot"), (0.8, "Many years later", "#E0483E", "dot")], say=[
+    timeline=dict(marks=[(0.15, "Once upon a time", "#2F6FEB", "dot"), (0.46, "The next day", "#1F9D61", "dot"), (0.8, "Many years later", "#E0483E", "dot")], say=[
         ("Once upon a time takes us to the start, long ago.", "Once upon a time → the start"),
         ("The next day is a small step forward.", "The next day → a small step"),
         ("Many years later is a big jump in time.", "Many years later → a big jump")]),

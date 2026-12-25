@@ -748,7 +748,7 @@
 "fig": {
 "kind": "parallel",
 "labels": {
-"c": "are 5x − 12",
+"c": "5x − 12",
 "e": "3x + 20"
 }
 }
@@ -757,7 +757,7 @@
 "fig": {
 "kind": "parallel",
 "labels": {
-"a": "are 81°",
+"a": "81°",
 "e": "79°"
 }
 }

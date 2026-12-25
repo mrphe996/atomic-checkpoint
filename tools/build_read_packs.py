@@ -5,13 +5,13 @@ check questions as "Try it". Printed with headless Chromium (Playwright). Afterw
 Usage: python3 tools/build_read_packs.py 6 [units …]"""
 import base64, glob, html, json, os, re, sys
 from playwright.sync_api import sync_playwright
-from build_books import SCRIPTS, fig, table
+from build_books import SCRIPTS, TRIM, fig, qtext, solved, table
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOGO = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(ROOT, "web", "camday_logo.svg"), "rb").read()).decode()
 ICON = "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(ROOT, "web", "camday_icon.svg"), "rb").read()).decode()
 KIND = {"idea": "", "method": "Method · ", "example": "Worked example · ", "mistake": "Common mistake · ", "tip": "Exam tip · ",
-        "hook": "Start here · ", "recall": "Remember · ", "try": "Your turn · ", "error": "Spot the mistake · ", "summary": ""}
+        "hook": "Start here · ", "recall": "Remember · ", "try": "Your turn · ", "error": "Spot the mistake · ", "summary": "", "ext": "Beyond the Curriculum · optional · "}
 CSS = """
 @page { size: A4; margin: 16mm 15mm 18mm; }
 body { font-family: 'Lexend', 'Inter', Arial, sans-serif; color: #111; font-size: 11pt; line-height: 1.45; }
@@ -30,7 +30,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margi
 table { border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; } td, th { border: 1px solid #bbb; padding: 3px 7px; text-align: left; } th { background: #eee; }
 ol { margin: 4px 0 4px 18px; padding: 0; } code { font-family: inherit; font-weight: 600; }
 .q { font-weight: 600; } .a { background: #E9F7EC; padding: 3px 8px; border-radius: 3px; display: inline-block; }
-.try { border: 2px dashed #111; padding: 6px 10px; margin: 10px 0; break-inside: avoid; } .try b { letter-spacing: .06em; } .try .fig svg { max-width: 100mm; max-height: 60mm; }
+.try { border: 2px dashed #111; padding: 6px 10px; margin: 10px 0; break-inside: avoid; } .try b { letter-spacing: .06em; } .fig svg { max-width: 100mm; max-height: 60mm; }
 ul { margin: 4px 0 8px 18px; padding: 0; }
 """
 
@@ -44,20 +44,12 @@ def steps_html(st):
     return "<ol>" + "".join(f"<li><code>{md(x[0])}</code>{(' – ' + md(x[1])) if len(x) > 1 and x[1] else ''}</li>" for x in st) + "</ol>"
 
 
-def answer_text(q):
-    if q.get("type") == "num": return str(q.get("answer"))
-    if q.get("type") in ("mcq", "multi"): return "; ".join(o["t"] for o in q.get("options", []) if o.get("ok"))
-    if q.get("type") == "table": return ", ".join(str(c["ans"]) for r in q.get("rows", []) for c in r if isinstance(c, dict))
-    if q.get("type") == "short": return str((q.get("accept") or [""])[0])
-    return q.get("model") or ""
-
-
 def block(b):
     k = b.get("k", "idea"); out = [f'<div class="b {k}"><h3>{KIND.get(k, "")}{md(b["t"])}</h3>']
     if k == "summary": out.append("<ul>" + "".join(f"<li>{md(p)}</li>" for p in b.get("p", [])) + "</ul>")
     else: out += [f"<p>{md(p)}</p>" for p in b.get("p", [])]
-    if b.get("table"):
-        t = b["table"]; out.append("<table><tr>" + "".join(f"<th>{md(h)}</th>" for h in t["head"]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{md(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</table>")
+    if b.get("fig"): out.append(fig(b["fig"]))
+    if b.get("table"): out.append(table(b["table"]))
     out += [f"<p>{md(p)}</p>" for p in b.get("p2", [])]
     if b.get("q"): out.append(f'<p class="q">{"Problem" if k == "error" else "Question"}: {md(b["q"])}</p>')
     gf = [(n, b.get(f)) for n, f in (("What we know", "given"), ("What we need", "find"), ("Plan", "plan")) if b.get(f)]
@@ -69,12 +61,12 @@ def block(b):
         out.append("<ol>" + "".join(f"<li><code>{md(l)}</code></li>" for l in b["lines"]) + "</ol><p>Which line is the first one that is wrong? Decide before you read on.</p>")
         out.append(f'<p class="ans"><b>Answer:</b> line {b["bad"] + 1}. {md(b.get("why", ""))}</p>' + (steps_html(b["fix"]) if b.get("fix") else ""))
     if b.get("qq"):
-        q = b["qq"]; out.append(f'<p class="q">Try it: {md(q.get("prompt", ""))}</p><p class="ans"><b>Answer:</b> {md(answer_text(q))}. {md(q.get("reason", "") if q.get("type") != "explain" else "")}</p>')
+        q = b["qq"]; out.append(f'<div class="q">Try it: {qtext(q)}</div>{fig(q["fig"]) if q.get("fig") else ""}<p class="ans"><b>Answer:</b> {md(solved(q))}</p>')
     return "".join(out) + "</div>"
 
 
 def tryit(q):   # a question of the film brings its table or picture along
-    return f"<div class='try'><b>TRY IT</b><br>{md(q.get('prompt', ''))}{table(q['data']) if q.get('data') else ''}{fig(q['fig']) if q.get('fig') else ''}</div>"
+    return f"<div class='try'><b>TRY IT</b><br>{qtext(q)}{table(q['data']) if q.get('data') else ''}{fig(q['fig']) if q.get('fig') else ''}</div>"
 
 
 def page(d, stage):
@@ -110,7 +102,7 @@ def main(stage, units):
             if units and n not in units: continue
             if not any(s.get("notes") in ("v3", "v4") for s in d["sections"]): continue
             pg.set_content(page(d, stage)); [pg.add_script_tag(path=os.path.join(ROOT, "web", x)) for x in SCRIPTS]
-            pg.evaluate("document.querySelectorAll('[data-fig]').forEach(d => { const f = JSON.parse(d.dataset.fig); d.innerHTML = AtomicFig.get(f.kind, f).svg; })"); pg.wait_for_timeout(100)
+            pg.evaluate("document.querySelectorAll('[data-fig]').forEach(d => { const f = JSON.parse(d.dataset.fig); d.innerHTML = AtomicFig.get(f.kind, f).svg; })"); pg.evaluate(TRIM); pg.wait_for_timeout(100)
             foot = (f"<div style='font-size:8px;width:100%;padding:0 15mm;display:flex;justify-content:space-between;color:#555;font-family:Arial'><span><img src='{ICON}' style='height:10px;vertical-align:middle'> "
                     f"<b>Camday</b> · Stage {stage} Mathematics · Unit {n} {html.escape(d['unit']['title'])}</span><span>page <span class='pageNumber'></span> of <span class='totalPages'></span></span></div>")
             out = os.path.join(ROOT, "web", "media", "read", f"m{stage}u{n:02d}.pdf")

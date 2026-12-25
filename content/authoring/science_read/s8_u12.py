@@ -140,7 +140,7 @@ READ["12.3"] = L(
         [Ex("Give one advantage and one disadvantage of: (a) wind (b) hydroelectric (c) solar.",
             ans="(a) clean / not always windy (b) reliable / floods habitats (c) clean / no power at night"),
          Ex("Why are solar water heater panels black?", ans="Black absorbs the most energy from sunlight."),
-         Ex("Use the graph: how much hotter was the black can than the silver can after 30 minutes?", ans="37 − 26 = 11 °C"),
+         Ex("Use the graph: how much hotter was the black can than the silver can after 30 minutes?", ans="38 − 26 = 12 °C"),
          Ex("Quick quiz.", ("What is an energy resource?", "anything from which we get useful energy"), ("Why are fossil fuels non-renewable?", "they take millions of years to form"),
             ("What is nuclear fission?", "splitting large nuclei to release energy"), ("Name three renewable resources.", "e.g. solar, wind, geothermal")),
          Ex("Your town wants a new power supply. Evaluate wind turbines and a coal power station, then make a recommendation.",

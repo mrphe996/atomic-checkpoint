@@ -7,7 +7,7 @@ NOTES = {}
 NOTE = "The whole lesson as a document you can print, then Practice on paper with answers at the back."
 
 N[(13, "13.1")]["book"] = BK(
-    keys=[("probability", "how likely something is, from 0 to 1"), ("even chance", "probability 0.5"), ("certain / impossible", "probability 1 / 0")],
+    keys=[("probability", "how likely something is, from 0 to 1"), ("even chance", "probability 0.5"), ("certain", "probability 1"), ("impossible", "probability 0")],
     intro=[], examples=[],
     exercise=[
         Ex("Choose a word: impossible, unlikely, even chance, likely, certain.", ("a dice shows a number from 1 to 6", "certain"), ("a coin lands tails", "even chance"), ("a dice shows 6", "unlikely")),

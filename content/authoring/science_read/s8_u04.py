@@ -54,7 +54,7 @@ READ["4.1"] = L(
     book=BK(
         [("proton", "a positive particle in the nucleus"), ("neutron", "a particle with no charge in the nucleus"), ("electron", "a tiny negative particle in a shell round the nucleus"),
          ("nucleus", "the tiny centre of an atom"), ("atomic number", "the number of protons in an atom"), ("electrostatic force", "the force between charged particles"),
-         ("isotopes", "atoms of the same element with different numbers of neutrons")],
+         ("isotopes (beyond Stage 8)", "atoms of the same element with different numbers of neutrons")],
         [], [],
         [Ex("Copy and complete for proton, neutron, electron: charge and position.", ans="proton +, nucleus; neutron 0, nucleus; electron −, shells round the nucleus"),
          Ex("Write the electron arrangement for: (a) oxygen (8) (b) neon (10) (c) phosphorus (15).", ans="(a) 2, 6 (b) 2, 8 (c) 2, 8, 5"),

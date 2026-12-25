@@ -20,16 +20,16 @@ N[(5, "5.1")]["book"] = BK(
     check=["Can I use angles around a point (360°)?", "Can I find a missing angle in a quadrilateral?", "Can I explain why quadrilateral angles add to 360°?"], look=[], note=NOTE)
 
 N[(5, "5.2")]["book"] = BK(
-    keys=[("intersect", "cross or meet"), ("vertically opposite angles", "equal angles opposite each other where two lines cross"), ("transversal", "a line crossing two or more lines"), ("parallel", "always the same distance apart")],
+    keys=[("intersect", "cross or meet"), ("vertically opposite angles", "equal angles opposite each other where two lines cross"), ("transversal (Stage 8)", "a line crossing two or more lines"), ("parallel", "always the same distance apart")],
     intro=[], examples=[],
     exercise=[
         Ex("Two lines cross. One angle is given. Find the other three.", ("52°", "128°, 52°, 128°"), ("97°", "83°, 97°, 83°")),
         Ex("Find x.", ("vertically opposite angles 4x and 100°", "25"), ("angles on a line x and x + 40", "70")),
-        Ex("Parallel lines: one angle is 63°. Find (a) its corresponding angle (b) its alternate angle (c) the angle on a straight line with it.", ("corresponding", "63°"), ("alternate", "63°"), ("straight line", "117°")),
+        Ex("Optional (Stage 8). Parallel lines: one angle is 63°. Find (a) its corresponding angle (b) its alternate angle (c) the angle on a straight line with it.", ("corresponding", "63°"), ("alternate", "63°"), ("straight line", "117°")),
         Ex("A triangle has angles 48° and 67°. Find the third angle and the outside angle next to it.", ans="65° and 115°"),
         Ex("Explain why the outside angle of a triangle equals the sum of the two opposite inside angles.", ans="Both the outside angle and the two opposite angles make 180° with the third inside angle.", think=True),
     ],
-    check=["Can I use vertically opposite angles?", "Can I use corresponding and alternate angles?", "Can I give a reason for each step?"], look=[], note=NOTE)
+    check=["Can I use vertically opposite angles?", "Can I use the angles on a straight line and in a triangle?", "Can I give a reason for each step?"], look=[], note=NOTE)
 
 N[(5, "5.3")]["book"] = BK(
     keys=[("perpendicular", "at right angles (90°)"), ("set square", "a triangle used to draw right angles and parallel lines"), ("protractor", "a tool to measure and draw angles")],

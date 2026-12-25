@@ -11,7 +11,7 @@ N[(4, "4.1")]["book"] = BK(
     exercise=[
         Ex("Work out.", ("−7 + 3", "−4"), ("4 − 10", "−6"), ("−2 − 5", "−7")),
         Ex("Find the difference between", ("−8 and 5", "13"), ("−15 and −6", "9")),
-        Ex("Estimate, then calculate 37 284 − 18 596.", ans="≈ 19 000; 18 688"),
+        Ex("Estimate, then calculate 37 284 − 18 596.", ans="≈ 37 000 − 19 000 = 18 000; 18 688"),
     ],
     check=["Can I add and subtract with negative numbers?"], look=[], note=NOTE)
 
