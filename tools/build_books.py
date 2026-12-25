@@ -197,8 +197,12 @@ ESL_PAPER = {
     "e6u02": {"We always say was born.": "I, he or she was born. You, we or they were born."},
     "e6u04": {"Furthermore adds another, more important reason.": "Furthermore adds one more reason."},
     "e6u06": {"When we talk about jobs, we often say what we are good at and interested in. These phrases always use the same small word.": "When we talk about jobs, we often say what we are good at and interested in. Each phrase has its own small word.",
-              "Interested always goes with in.": "Before a noun, say interested in."},
-    "e6u07": {"Thank you **for** the rain.": ("Thank you **for** the rain.", "Thank you **to** the rain.", "You are glad that it rained. Which line says so?", "Line A. We thank a person for something: thank you **to** my teacher **for** the lesson.")},
+              "Interested always goes with in.": "Before a noun, say interested in.",
+              "Some adjectives are always followed by the same preposition. After the preposition, we use a noun or the i n g form.": "Many adjectives go with one preposition. After the preposition, we use a noun or the -ing form."},
+    "e6u07": {"When we describe places, many adjectives are followed by the same preposition every time. Learn them together.": "When we describe places, most adjectives go with one preposition, and some go with two (covered in snow, covered with snow). Learn them together.",
+              "In a thank-you poem, we talk to the thing we are thanking. We give a reason with for, and we use rhyming words to give the poem rhythm.": "In a thank-you poem, we talk to the thing we are thanking. We give a reason with for, and we use rhyming words and a steady beat (rhythm).",
+              "use rhyming words for rhythm": "use rhyming words and a steady beat",
+              "Thank you **for** the rain.": ("Thank you **for** the rain.", "Thank you **to** the rain.", "You are glad that it rained. Which line says so?", "Line A. We thank a person for something: thank you **to** my teacher **for** the lesson.")},
     "e6u09": {"Go becomes gone.": "Go becomes gone. (Are you back? Then say: I have been to the Art Quarter.)"},
     "e7u01": {"A short word with one vowel and one consonant: double the consonant. Stop becomes stopped. Plan becomes planned.": "A short word that ends in one vowel and one consonant: double the consonant (but not w, x or y: played). Stop becomes stopped. Plan becomes planned."},
     "e7u03": {"You can see the gold in the sandals, so made of.": "You can see the gold in the sandals, so made of. (You may also hear made from gold.)"},
@@ -260,7 +264,8 @@ def esl_section(stage, unit, s, d, G):
     blk = lambda k, t, inner: f"<div class='blk k-{k}'><div class='k'>{KIND.get(k, 'Key idea')}</div><div class='in'><h3>{md(t)}</h3>{inner}</div></div>"
     C, H = G["context"], []
     H.append(blk("hook", C["title"], "".join(f"<p>{md(x)}</p>" for x in C["lines"]) + f"<p class='chk'><b>Notice:</b> {md(G['notice'][2])}</p>"))
-    tl = f"<div class='fig'>{timeline(G['timeline']['marks'])}</div>" + "".join(f"<p>{md(t)}</p>" for _, t in G["timeline"]["say"]) if G.get("timeline") else ""
+    line = "" if (stage, s["id"]) == (7, "2.4") else f"<div class='fig'>{timeline(G['timeline']['marks'])}</div>" if G.get("timeline") else ""   # 7 2.4: the ages of a life do not fit a line past – now – future
+    tl = line + "".join(f"<p>{md(t)}</p>" for _, t in G["timeline"]["say"]) if G.get("timeline") else ""
     H.append(blk("idea", G["name"], f"<p>{md(G['meaning'])}</p>" + "".join(f"<p>🔎 {md(c)}</p>" for _, c in G["cues"]) + tl))
     H.append(blk("method", "How to make it", "<table class='steps'>" + "".join(f"<tr><td>{md(h)}</td><td>{md(say)}</td></tr>" for say, h in G["form"]) + "</table>"))
     rows = "".join(f"<tr><td><b>{i}</b></td><td>{md(re.sub(r' *[(][^)]*[)]', '', g).replace('___', '**' + a + '**'))}</td><td>{md(w)}{'<br><i>↔ ' + md(alt[1]) + '</i>' if alt else ''}</td></tr>"
