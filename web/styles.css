@@ -1753,6 +1753,7 @@ a.stm-it:hover{background:var(--band)}
 .mkey.num{background:#fff}.mkey.op{background:#F7F9FD}.mkey.var{background:#FFF8E6;font-style:italic;font-family:KaTeX_Math,serif}
 .mkey.nav{background:#E6EBF3;font-size:14px}
 .mkey .katex{font-size:1.15em}
+.signs{display:inline-flex;gap:6px}.signs .mkey{min-width:44px;min-height:44px;padding:4px 10px;font-size:18px}.signs .mkey:last-child{font-size:14px}.locked .signs{display:none}   /* minus, fraction bar and space beside a number box on a phone */
 @media (max-width:600px){.mkpad{grid-template-columns:repeat(6,1fr)}}
 .mathprev:not(.on){display:none}
 .mkgap{min-height:44px}

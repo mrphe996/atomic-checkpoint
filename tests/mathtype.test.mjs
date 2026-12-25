@@ -1,0 +1,14 @@
+// The maths typesetter (web/mathtype.js) must not say more than the text it sets (TIMES-SIGN-01: "53 ÷ 6 = 8 r 5" stood on the page as "8r × 5", "1 h 20" as "1h × 20").  node --test tests/mathtype.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm';
+const WEB = new URL('../web/', import.meta.url), w = { matchMedia: () => ({ matches: false }), MutationObserver: class { observe() { } }, document: { readyState: 'loading', addEventListener() { } } }; w.window = w;
+vm.runInContext(fs.readFileSync(new URL('mathtype.js', WEB), 'utf8').replace('window.AtomicMath = {', 'window.AtomicMath = { runTex,'), vm.createContext(w)); const M = w.AtomicMath;
+const show = t => { let o = '', l = 0; for (const r of M.runs(t)) { const x = M.runTex(r.s.trim()); if (x == null) continue; o += t.slice(l, r.a) + '⟨' + x + '⟩'; l = r.b; } return o + t.slice(l); };
+test('a letter with a number behind it is no product, a time stays whole', () => {
+  assert.equal(show('53 ÷ 6 = 8 r 5.'), '⟨53 \\div 6 = 8⟩ r 5.'); assert.equal(show('18:40 + 1 h 55 min?'), '18:40 + 1 h 55 min?'); assert.equal(show('15m + 20 = 185 (M1).'), '⟨15m + 20 = 185⟩ (M1).');
+  assert.equal(show('Class A 120/360 × 30 = 10'), 'Class A ⟨\\frac{120}{360} \\times 30 = 10⟩'); assert.equal(show('2(x + 3) = 4 × 5'), '⟨2\\left(x + 3\\right) = 4 \\times 5⟩'); assert.equal(show('(a) 8 × 5 = 40'), '(a) ⟨8 \\times 5 = 40⟩'); assert.match(show('f(x) = 2x'), /f/);
+});
+test('no Maths text gets a times sign that nobody wrote', () => {
+  const bad = [], go = (v, id) => { if (typeof v === 'string') { if (!/^media\//.test(v)) for (const r of M.runs(v)) { const x = M.runTex(r.s.trim()) || ''; if (x.split('\\times').length > r.s.split(/[×·*]/).length) bad.push(`${id}: ${r.s} → ${x}`); } } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'accept') go(x, v.id || id); };
+  for (const f of fs.readdirSync(new URL('content/', WEB)).filter(f => /^stage1\d-unit\d+\.json$/.test(f))) go(JSON.parse(fs.readFileSync(new URL('content/' + f, WEB))), f);
+  assert.deepEqual(bad, []);
+});
