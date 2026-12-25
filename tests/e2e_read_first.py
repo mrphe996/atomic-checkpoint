@@ -14,6 +14,7 @@ ALL = [(int(re.search(r'stage(\d+)', f)[1]), s) for f in sorted(glob.glob(f'{ROO
 def sec(c, l): return next(s for g, s in ALL if (g, s['id']) == (c, l))
 VOICE = "(() => { window.said = []; Object.defineProperty(window, 'speechSynthesis', { value: { speak: u => said.push(u.text), cancel: () => said.push('#'), getVoices: () => [] } }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; })()"
 DONE = {'done': True, 'ok': True, 'tries': 1}
+STILL = "() => { const y = scrollY; return new Promise(r => setTimeout(() => r(scrollY === y), 120)); }"   # the page glides to the film; beside other work that takes longer than any fixed time
 # how the card stands: text, answers on show, what is hidden inside it, its button in the card and in the window, nothing wider than the screen
 CARD = """() => { const s = document.querySelector('.qlayer .stop'), r = e => e.getBoundingClientRect(), p = [...s.querySelectorAll('.readit p')].map(x => x.textContent), g = s.querySelector('#lookGo') || [...s.querySelectorAll('button')].find(b => /^Check/.test(b.textContent));
   return { t: p.join('\\n'), head: (s.querySelector('.readit h3') || {}).textContent, opts: s.querySelectorAll('.opt').length, over: s.scrollHeight - s.clientHeight, btn: g ? r(s).bottom - r(g).bottom : -1, below: g ? r(g).bottom - innerHeight : 1, wide: document.documentElement.scrollWidth - innerWidth, q: (s.querySelector('.qp') || {}).textContent, null: /\\bnull\\b/.test(s.textContent) }; }"""
@@ -25,7 +26,7 @@ with sync_playwright() as p:
     def unit(c, l): pg.evaluate("async ([s, u]) => { if (Core.STAGE !== s) await Core.switchStage(s); if (Core.UNO !== u) await Core.switchUnit(u); }", [c, int(l.split('.')[0])])
     def show(l): pg.evaluate("location.hash='#x'"); pg.wait_for_timeout(60); pg.evaluate(f"location.hash='#vw-{l.replace('.', '-')}'"); pg.wait_for_selector('.player video'); pg.wait_for_function("document.querySelector('.player video').readyState >= 1", timeout=20000)
     def opened(c, l, video): unit(c, l); pg.evaluate("([id, v]) => { Core.cur().video[id] = v; Core.persist(); }", [l, video]); show(l)
-    def at_question(c, l, k): s = sec(c, l); i = next(n for n, z in enumerate(s['stops']) if z['id'] == f'{l}-{k}'); opened(c, l, {'pos': s['lv']['times'][f'{l}-{k}'], 'stops': {z['id']: DONE for z in s['stops'][:i]}}); pg.wait_for_selector('.qlayer .stop'); pg.wait_for_timeout(180); return s['stops'][i]
+    def at_question(c, l, k): s = sec(c, l); i = next(n for n, z in enumerate(s['stops']) if z['id'] == f'{l}-{k}'); opened(c, l, {'pos': s['lv']['times'][f'{l}-{k}'], 'stops': {z['id']: DONE for z in s['stops'][:i]}}); pg.wait_for_selector('.qlayer .stop'); pg.wait_for_timeout(80); pg.wait_for_function(STILL); return s['stops'][i]
     def again(l): pg.evaluate("Core.flush && Core.flush()"); pg.reload(); ready(); show(l); pg.wait_for_selector('.qlayer .stop'); pg.wait_for_timeout(250)
     at = lambda: pg.evaluate("document.querySelector('.player video').currentTime"); rec = lambda l, k: pg.evaluate("([l, k]) => Core.vstate(Core.cur(), l).stops[k]", [l, k]); focus = lambda: pg.evaluate("document.activeElement.className"); shot = lambda n: SHOTS and pg.locator('.pwrap').screenshot(path=f"{SHOTS}/{n}{'-phone' if phone else ''}.png")
     LOOK, GO = '#lookAgain', '#lookGo'
