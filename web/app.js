@@ -1140,7 +1140,7 @@
           el('button', { class: 'btn small ghost', type: 'button', onclick: () => { closeQ(); openStop = null; segEnd = null; v.currentTime = x.review[0]; v.play().catch(() => { }); } }, '↺ Watch again'))));
       const qh = el('div'); box.append(qh); qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(watchQ, 0);
       if (again && rec.done) {
-        QE.practice(x.q, qh, { rec: {}, seed: st.id, save: () => { }, onDone: () => { } });
+        QE.practice(x.q, qh, { rec: {}, seed: st.id, save: () => { }, onDone: () => { } }); if (rec.why) qh.before(QE.chose(rec));
         box.append(el('button', { class: 'btn primary big', type: 'button', onclick: () => { closeQ(); v.play().catch(() => { }); } }, 'Close & keep watching ▶'));
         return;
       }
