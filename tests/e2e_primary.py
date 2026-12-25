@@ -75,6 +75,10 @@ with sync_playwright() as p:
     # say-the-word: right word first time
     w = pg.evaluate("Core.C.sections[0].req[3].word"); pg.evaluate(f"window.__heard = 'my {w}'")
     ok(pg.query_selector('.micbtn') is not None and pg.inner_text('.sayword') == w, f'P11 Say-the-word shows the word “{w}” and a microphone button')
+    # the family said no to the microphone (the default): the learner types, and nothing asks for the microphone again (MIC-OFF-01)
+    pg.evaluate("Core.may0 = Core.may; Core.may = () => false"); pg.click('.micbtn'); pg.wait_for_timeout(400)
+    ok(pg.query_selector('.micbtn') is None and pg.query_selector('.qcard input[type=text]') is not None and pg.inner_text('.qcard .fb') == '', f"P11a Microphone switched off by the family: the learner types the word ({pg.inner_text('.qcard .fb')!r})")
+    pg.evaluate("Core.may = Core.may0"); pg.click('.froom .fq >> nth=0'); pg.wait_for_timeout(300); pg.click('.froom .fq >> nth=3'); pg.wait_for_timeout(300)
     pg.click('.micbtn'); pg.wait_for_timeout(400)
     ok(pg.evaluate("(Core.cur().items[Core.C.sections[0].req[3].id]||{}).ok === true") and 'Perfect' in pg.inner_text('.qcard .fb'), 'P12 Saying the word correctly passes it')
     # wrong three times: the teacher reads it slowly, and the learner keeps trying until it is right
