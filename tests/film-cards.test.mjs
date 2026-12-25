@@ -50,6 +50,14 @@ test('what the film does not show is shown, heard and said before the question a
   const first = (st, id) => see.find(y => y.st === st && y.s.id === id && y.k.first), i = first(22, '4.5'); assert.equal(i.x.id, '4.5-k1'); assert.deepEqual(i.k.say, ['k[i]t[e]', 'n[igh]t', 'fl[y]']);
   assert.ok(first(12, '13.1').k.fig.value === 20 && first(22, '7.4').x.id === '7.4-k2' && see.filter(y => y.st === 22 && y.s.id === '6.2' && y.k.first).length === 2);
 });
+test('a card asks about nothing the film has not said yet, or shows it first (independent check, 25 Dec 2026)', () => {
+  const has = (st, id, re) => { const s = L(st, id); return [s, s.cards.find(c => re.test(JSON.stringify(c.qs)))]; };
+  const [m, c] = has(12, '13.1', /in degrees Celsius/); assert.ok(c.t > m.lv.times['13.1-k3'] && c.qs.length === 1, 'degrees Celsius: after the thermometer');
+  const [, e] = has(25, '6.1', /shows a contrast/); assert.ok(e.look && /[Bb]ut shows a contrast/.test(e.look.t) && /[Aa]lso adds/.test(e.look.t) && /[Ss]o shows a result/.test(e.look.t) && w.AtomicFig.get(e.look.fig.kind, e.look.fig).svg.length > 200);
+});
+test('the needle of a dial never covers a number or the unit', () => {
+  for (let v = 0; v <= 500; v += 50) { const t = [...w.AtomicFig.get('meter', { kind: 'meter', max: 500, value: v, unit: 'g', minor: 100, major: 100 }).svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</g)]; assert.equal(t.length, 7);
+    for (const [, x, y, n] of t) assert.ok(+y - 6 > 239 || Math.hypot(x - 240, y - 6 - 230) > 156, `${n} at ${x},${y}`); } });
 test('the parts of a film about something else are called review, and its end says the key point of this lesson (L37, L39)', () => {
   for (const [id, say] of [['4.5', /kite \(i_e\), night \(igh\), fly \(y\)/], ['6.2', /insect.*six legs/]]) { const s = L(22, id), n = s.fnotes.at(-1), end = s.lv.captions.at(-1)[0]; assert.match(s.lv.chapters[0][1], /^Review: /); assert.match(n.t, say); assert.ok(n.from > Math.max(...s.stops.map(x => s.lv.times[x.id])) && n.to < end, id); }
 });

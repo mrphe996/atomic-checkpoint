@@ -1399,7 +1399,7 @@
     const peek = (h, sec) => { const f = h.querySelector('.fig'); f.classList.add('hid'); f.before(el('div', { class: 'btnrow' }, el('button', { class: 'btn gold', type: 'button', onclick: e => { const b = e.currentTarget; f.classList.remove('hid'); b.disabled = true; setTimeout(() => { f.classList.add('hid'); b.disabled = false; b.textContent = 'Look again'; }, sec * 1000); } }, 'Show the picture'))); };
     const ask = i => { const q = c.qs[i], h = el('div'), more = step.children.length; step.replaceChildren(h); if (q.do) alone(q, h, i); else live(q, h, () => next(i)); if (q.flash) peek(h, q.flash);
       const p = more && h.querySelector('.qp'); if (p) p.scrollIntoView({ block: 'center' }); };
-    if (c.clip) clipFirst(c.clip, step, () => ask(0)); else ask(0);
+    if (c.clip) clipFirst(c.clip, step, () => ask(0)); else if (c.look) lookFirst(c.look, step, () => ask(0)); else ask(0);
     return el('section', { class: 'card stop excard' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, c.clip ? 'WATCH AND TRY · NO POINTS' : 'TRY IT · NO POINTS'),
       c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { for (const t of c.say) await CamTap.say(t); } }, '🔊 Listen') : null), step);
   }
