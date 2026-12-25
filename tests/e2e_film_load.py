@@ -1,5 +1,5 @@
 """The lesson player while the film is on its way, when it does not come, and after "Try again" (PLAYER-STUCK-01, Codex 25 Dec 2026: the button said Pause at 0:00 for ever).
-Second check of 25 Dec (PLAYER-SLOW-01): after 12 s (1.2 s here) it offers another try or the way back and goes on waiting; it says "playing" only when a picture moves; the
+Second check of 25 Dec (PLAYER-SLOW-01): after 12 s (4 s here: with 1.2 s the first check came too late on a busy machine) it offers another try or the way back and goes on waiting; it says "playing" only when a picture moves; the
 internet is named only when there was no answer; a late answer to an earlier request is not used, and leaving the lesson ends the request.
 The gate is faked here (tests/test_media.mjs has its rules). Start the preview first, then: python3 tests/e2e_film_load.py"""
 import json, os, sys
@@ -21,7 +21,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required']); pg = b.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('**/config.js*', lambda r: r.fulfill(status=200, content_type='text/javascript', body=r.fetch().text() + "\nwindow.ATOMIC_CONFIG.videoGate = 'https://gate.test/media'; window.ATOMIC_CONFIG.videoBase = 'https://bucket.test/';"))
     pg.route('https://gate.test/**', gate); pg.route('https://bucket.test/**', lambda r: None)   # the store never answers
-    pg.add_init_script("{ const f = window.setTimeout; window.setTimeout = (g, ms, ...a) => f(g, ms === 12000 ? 1200 : ms, ...a); }")
+    pg.add_init_script("{ const f = window.setTimeout; window.setTimeout = (g, ms, ...a) => f(g, ms === 12000 ? 4000 : ms, ...a); }")
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core && window.StudyCore'); pg.wait_for_timeout(500); pg.evaluate("Core.startGuest()")
     # on its way
     pg.evaluate(OPEN, 23); pg.wait_for_selector('.player video', state='attached'); pg.wait_for_timeout(400); u = pg.evaluate(UI)
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     except Exception: pass   # the page has given this request up
     pg.wait_for_timeout(400); ok(src.endswith('slow.mp4') and pg.evaluate("document.querySelector('.player video').src") == src, 'the late answer to the first request is not used')
     u = pg.evaluate(UI); ok(u['btn'] == 'Loading the film' and u['note'].startswith('Loading'), f'the link is there and no picture yet: Loading, not Pause {u}')
-    pg.wait_for_timeout(1300); u = pg.evaluate(UI); ok(u['note'].startswith('The film is slow') and u['btn'] == 'Loading the film', f'no picture for 12 s: it says so and goes on waiting {u}')
+    pg.wait_for_function("document.querySelector('.vnote').innerText.startsWith('The film is slow')", timeout=20000); u = pg.evaluate(UI); ok(u['note'].startswith('The film is slow') and u['btn'] == 'Loading the film', f'no picture for 12 s: it says so and goes on waiting {u}')
     mode['gate'] = 'slow'; pg.click('#filmAgain'); pg.wait_for_timeout(200); fails = []; pg.on('requestfailed', lambda q: fails.append(q.url)); pg.click('#filmBack'); pg.wait_for_function("location.hash === '#u-1'"); pg.wait_for_timeout(400)
     ok(any('gate.test' in x for x in fails), f'leaving the lesson ends the request {fails}'); mode['gate'] = 400; pg.evaluate("location.hash = '#v-1-1'"); pg.wait_for_selector('#filmAgain')
     # there
@@ -66,6 +66,9 @@ with sync_playwright() as p:
     pg.route('https://bucket.test/old.mp4', lambda r: r.fulfill(status=400, headers={'Access-Control-Allow-Origin': '*'}, body='{"error":"jwt expired"}')); n = len(asked); mode['gate'] = 'old'
     pg.evaluate("location.hash = '#x'"); pg.wait_for_timeout(150); pg.evaluate("location.reload()"); pg.wait_for_function('window.Core && Core.C && Core.cur()'); pg.evaluate("location.hash = '#v-1-1'")
     pg.wait_for_function("(document.querySelector('.player video') || {}).duration > 1", timeout=15000); u = pg.evaluate(UI); ok(mode['gate'] == 'give' and u['paused'] and not u['note'], f'a link the store refuses is asked for again once, and the film does not start by itself {u}')
+    # the lesson is left in the moment its film has come and still stands at 0: the learner's place stays (PLACE-LOST-01)
+    mode['gate'] = 'give'; pg.evaluate("location.hash = '#x'"); pg.wait_for_timeout(200); pg.evaluate("() => { Core.vstate(Core.cur(), '1.1').pos = 5; addEventListener('loadedmetadata', e => { window.was = e.target.currentTime; history.replaceState(null, '', '#x'); AtomicApp.render(); }, { capture: true, once: true }); location.hash = '#v-1-1'; }")
+    pg.wait_for_function('window.was === 0', timeout=15000); pg.wait_for_timeout(300); u = pg.evaluate("Core.vstate(Core.cur(), '1.1').pos"); ok(u == 5, f'left as the film came: the place stays at 5 s ({u})')
     # with an account: a login that has ended, a course that is not in the account
     mode['gate'] = 'give'; pg.evaluate("(async () => { await Backend.signUp({email:'film@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); await Core.switchStage(7); await Core.switchUnit(3); })()"); pg.wait_for_timeout(1500)
     mode['gate'] = 403; pg.evaluate("location.hash = '#v-3-1'"); pg.wait_for_selector('.vnote #filmFix'); u = pg.evaluate(UI)['note']; ok('not open in your account' in u and 'See plans' in u and 'internet' not in u, 'a course the account does not have: ' + u)

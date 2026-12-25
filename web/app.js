@@ -1061,7 +1061,7 @@
     const capP = el('p', { class: 'cap', hidden: !UI.cc || !!s.video.burned }); const capT = el('span'); capP.append(el('b', {}, 'Narrator: '), capT);
     // the film's link comes from the gate, its length with the first bytes. Until a picture moves the player says "Loading"; a film that does not come says why (PLAYER-STUCK-01).
     // After 12 s it offers another try or the way back, and goes on waiting (PLAYER-SLOW-01). ask: the request on its way · live: the picture moves
-    let lost = null, slow = false, live = false, ask = null, clock = 0; const has = () => v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
+    let lost = null, slow = false, live = false, ask = null, clock = 0, put = false; const has = () => put && v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
     const mind = () => { clearTimeout(clock); slow = false; if (!lost && (ask || (!v.paused && !live))) clock = setTimeout(() => { slow = true; syncUi(); }, 12000); };
     const seekTo = (t, step) => { if (!has()) return; if (!step) seg = null; v.currentTime = t; };   // another place ends the part that is being watched again; five seconds with an arrow key do not
     // words on the picture for a few seconds: a line of the reading that a pause question needs (s.fnotes); in the last sentence of a film made for an older lesson list, the lesson it belongs to now (FILM-END-01)
@@ -1232,8 +1232,9 @@
     const seek0 = UI.seek && UI.seek.sec === sid ? UI.seek : null; UI.seek = null;
     if (seek0) lessonMain.insertBefore(el('div', { class: 'banner info', id: 'segBanner' }, seek0.gram ? `▶ Grammar · ${seek0.gram}: ${fmt(seek0.from)}–${fmt(seek0.to)} – press play to watch. ` : `▶ Review clip ${fmt(seek0.from)}–${fmt(seek0.to)} – press play to watch.`,
       seek0.gram ? el('button', { class: 'btn small primary', type: 'button', id: 'practiceGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } }, 'Practice this grammar', el('span', { class: 'arr' }, ' →')) : null), panel);
+    v.addEventListener('emptied', () => { put = false; });   // put: the film stands at the learner's place. One that has just come stands at 0, and leaving the lesson then set the place back to 0 (PLACE-LOST-01)
     v.addEventListener('loadedmetadata', () => {
-      v.playbackRate = UI.speed; let t0 = vs.pos || 0;
+      put = true; v.playbackRate = UI.speed; let t0 = vs.pos || 0;
       if (seek0) { t0 = seek0.from; seg = { to: seek0.to }; }
       const nx = next();
       if (!review() && nx && t0 >= nx.t - 0.3) { v.currentTime = nx.t; showStop(nx); } else v.currentTime = Math.min(t0, s.video.dur - 0.5);
