@@ -1034,7 +1034,7 @@
     let s = Core.sec(sid); const m = $main(); if (!s) return go('home');
     if (s.lesson && !s.lv) return viewLesson(sid);   // a Maths lesson with a video opens on the video, the lesson to read under it (like Science)
     // a Maths lesson's video: the same check questions, asked as pause questions at the video's own times
-    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: lvSrc(s.lv) }), captions: s.lv.captions, chapters: s.lv.chapters || [[0, s.title]], stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: [(s.lv.rev || {})[x.id] || 0, s.lv.times[x.id]] })) });   // Science lessons with a new video use it too
+    if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: lvSrc(s.lv) }), captions: s.lv.captions, chapters: s.lv.chapters || [[0, s.title]], stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: StudyCore.filmPart(s.lv, x.id) })) });   // Science lessons with a new video use it too
     const lock = Core.secLock(st, s);
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · ${s.title}`));
     if (lock) { m.append(bar(`Section ${s.id} · Video`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
@@ -1065,7 +1065,9 @@
     const mind = () => { clearTimeout(clock); slow = false; if (!lost && (ask || (!v.paused && !live))) clock = setTimeout(() => { slow = true; syncUi(); }, 12000); };
     const seekTo = t => { if (has()) v.currentTime = t; };
     // words on the picture for a few seconds: a line of the reading that a pause question needs (s.fnotes); in the last sentence of a film made for an older lesson list, the lesson it belongs to now (FILM-END-01)
-    const bye = (s.captions || []).slice(-2).find(c => { const m = /\blesson (\d+\.\d+)/i.exec(c[1]); return m && m[1] !== s.id; });
+    // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the strip over the film and the words on the page carry the number and name of the lesson the learner is in
+    const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean), was = said && said[1] !== s.id ? said[1] : null, bye = was && s.captions.slice(-2).find(c => c[1].includes('lesson ' + was));
+    if (was) s = Object.assign({}, s, { captions: s.captions.map(c => [c[0], c[1].replace(new RegExp(`\\blesson ${was.replace('.', '\\.')}(: .*)?`, 'i'), (m, name) => (name ? `Lesson ${s.id}: ${s.title}` : `lesson ${s.id}`))]) });
     const fnotes = (s.fnotes || []).concat(bye ? [{ from: bye[0], to: Infinity, t: `This is lesson ${s.id}. Next: Practice ${s.id}.` }] : []), fnote = el('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
     const vfile = () => String(s.lv ? s.lv.src : s.video.src).split('?')[0].replace('media/mv/', '');
     // what the learner reads: only a missing answer is about the internet; a visitor cannot be asked to log in for a lesson that is open to visitors
@@ -1088,15 +1090,14 @@
     }
     v._off = () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } lost = 'left'; clearTimeout(clock); if (ask) ask.abort(); ask = null; v.removeAttribute('src'); v.load(); };   // leaving the lesson stops the request and the download
     const src0 = s.video.src;
-    let openStop = null, lastSave = 0, segEnd = null, triedBlob = false, renewed = false;
+    let openStop = null, lastSave = 0, seg = null, triedBlob = false, renewed = false;   // seg: the part being watched again, { to, x } – x: the question to come back to
     player.append(qlayer);
-    // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the frame names the lesson the learner is in
-    const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean);
-    const wrap = el('div', { class: 'pwrap' }, said && said[1] !== s.id ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`) : null, player, ctrl);
+    const wrap = el('div', { class: 'pwrap' }, was ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`) : null, player, ctrl);
     const lessonMain = el('section', { class: 'main' }, wrap, panel, capP);
     // on a normal page the player grows so the whole question fits without scrolling inside the video
     let qro = null; const fitQ = () => { const b = qlayer.firstChild; player.style.minHeight = ''; if (!b || isFs()) return; const need = b.scrollHeight + 36; if (need > player.clientHeight) player.style.minHeight = need + 'px'; };
-    const closeQ = () => { qlayer.innerHTML = ''; qlayer.hidden = true; player.classList.remove('qopen'); player.style.minHeight = ''; if (qro) { qro.disconnect(); qro = null; } };
+    let cardOn = null; const seen = new Set();   // the extra cards of the film: each opens once per visit, when the film plays past its second. cardOn: the one on the screen
+    const closeQ = () => { if (cardOn) { cardOn = null; drawSide(); } qlayer.innerHTML = ''; qlayer.hidden = true; player.classList.remove('qopen'); player.style.minHeight = ''; if (qro) { qro.disconnect(); qro = null; } };
     const watchQ = () => { if (qro) qro.disconnect(); if (window.ResizeObserver && qlayer.firstChild) { qro = new ResizeObserver(() => fitQ()); qro.observe(qlayer.firstChild); } fitQ(); };
     const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || wrap.classList.contains('fakefs');
     const fsIcon = () => { fs.innerHTML = ''; fs.append(isFs() ? el('span', { style: 'font-weight:800;font-size:15px' }, '✕ Exit full screen') : svgI(I.full, 16)); fs.setAttribute('aria-label', isFs() ? 'Exit full screen' : 'Full screen'); };
@@ -1119,11 +1120,13 @@
       if (UI.side === 'chapters') {
         const items = s.chapters.map(c => ({ t: c[0], label: c[1], kind: 'ch' })).concat(s.stops.map((x, i) => ({ t: x.t, label: x.kind === 'say' ? `🎤 Say “${x.q.word}”` : `Pause question ${i + 1}`, kind: 'stop', x }))).sort((a, b) => a.t - b.t);
         items.forEach((c, i) => { const nextT = (items[i + 1] || { t: s.video.dur }).t; const done = c.kind === 'stop' ? Core.stopDone(st, sid, c.x) : t >= nextT - 0.2 || review(); const cur = !done && t >= c.t - 0.2;
-          sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => { segEnd = null; seekTo(c.t + (c.kind === 'stop' ? 0 : 0.01)); } },
+          sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => { seg = null; seekTo(c.t + (c.kind === 'stop' ? 0 : 0.01)); } },
             el('span', { class: 'dt' }, done ? '✓' : c.kind === 'stop' ? '?' : String(s.chapters.findIndex(h => h[0] === c.t) + 1)), el('span', { style: 'flex:1' }, el('b', { style: 'font-size:15px' }, c.label), el('br'), el('small', { class: 'muted' }, fmt(c.t))))); });
       } else if (UI.side === 'transcript') {
-        const nx = review() ? null : next();   // the first time through, the words stop at the next pause question: the line after it is often its answer
-        const box = el('div', { class: 'trans' }); s.captions.forEach((c, i) => { if (nx && c[0] > nx.t) return; const nt = (s.captions[i + 1] || [s.video.dur])[0]; const at = () => seekTo(c[0]); box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', role: 'button', tabindex: '0', onclick: at, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(); } } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, nx ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next pause question.') : '');
+        // the first time through, the words stop at the next pause question, or at a question that may be skipped (c.was) until it is answered or passed: the line after it is often its answer
+        const nx = review() ? null : next(), card = !review() && (s.cards || []).find(c => c.was && !(vs.stops[c.was] || {}).done && t <= c.t + 1 && (!seen.has(c) || c === cardOn)), end = Math.min(nx ? nx.t : Infinity, card ? card.t : Infinity);
+        const lines = (s.fnotes || []).map(n => [n.from, 'On the screen: ' + n.t]).concat(s.captions).sort((a, b) => a[0] - b[0]);
+        const box = el('div', { class: 'trans' }); lines.forEach((c, i) => { if (c[0] > end) return; const nt = (lines[i + 1] || [s.video.dur])[0]; const at = () => seekTo(c[0]); box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', role: 'button', tabindex: '0', onclick: at, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(); } } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, end < Infinity ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next ' + (card && end === card.t ? 'question: answer it or skip it.' : 'pause question.')) : '');
       } else if (UI.side === 'words') {
         sideBody.append(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:14px' }, 'Tap ☆ to keep a word in My word book, so you can practice it later.'));
         const lw = el('div', { class: 'wside' }); (s.vocab || []).forEach(vv => lw.append(el('div', { class: 'wsrow' }, el('button', { type: 'button', class: 'wsplay', 'aria-label': 'Listen: ' + vv.w, onclick: () => Words.say(vv) }, el('span', { class: 'we' }, vv.emoji || '🔤'), el('b', {}, vv.w)), Words.star(vv, sid))));
@@ -1136,7 +1139,7 @@
       }
       const now = sideBody.querySelector('.trans'), k = sideBody.querySelectorAll(KEYS)[nth]; if (now) now.scrollTop = top; if (k) k.focus({ preventScroll: true });
     };
-    const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } } }, String(i + 1))); }); };
+    const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } else { seg = null; seekTo(x.t); } } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
       const wait = !v.paused && !live && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
@@ -1144,16 +1147,19 @@
       big.hidden = playing || wait || slow || !!lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
       const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n && fnote.textContent !== n.t) { fnote.textContent = n.t; fnote.style.top = (n.y || 65) + '%'; }
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
+    const watchFrom = (t, part) => { closeQ(); openStop = null; seg = part; v.currentTime = t; v.play().catch(() => { }); }, redo = {};   // redo: what is typed in a finished question that is tried again, for this visit
     function showStop(x, again) {
       openStop = again ? null : x; panel.innerHTML = ''; const i = s.stops.indexOf(x);
       if (!again) { vs.pos = x.t; Core.persist(); }
       const rec = Core.stopRec(vs, x.id);
       const box = el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `${Core.IS_PRIMARY ? '🤔' : '⏸'} QUESTION ${i + 1} OF ${s.stops.length}`),
         el('span', { class: 'sbtns' }, ('speechSynthesis' in window) ? el('button', { class: 'btn small ghost readme', type: 'button', onclick: () => readAloud(x.q) }, '🔊 Read to me') : null,
-          el('button', { class: 'btn small ghost', type: 'button', onclick: () => { closeQ(); openStop = null; segEnd = null; v.currentTime = x.review[0]; v.play().catch(() => { }); } }, '↺ Watch again'))));
+          el('button', { class: 'btn small ghost', type: 'button', onclick: () => watchFrom(x.review[0], { to: x.review[1], x }) }, '↺ Watch this part again'),
+          x.review[0] > 1 ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => watchFrom(0, null) }, '⏮ From the start') : null)));
       const qh = el('div'); box.append(qh); qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(watchQ, 0);
       if (again && rec.done) {
-        QE.practice(x.q, qh, { rec: {}, seed: st.id, save: () => { }, onDone: () => { } });
+        if (!redo[x.id] || redo[x.id].done) redo[x.id] = {};
+        QE.practice(x.q, qh, { rec: redo[x.id], seed: st.id, save: () => { }, onDone: () => { } });
         box.append(el('button', { class: 'btn primary big', type: 'button', onclick: () => { closeQ(); v.play().catch(() => { }); } }, 'Close & keep watching ▶'));
         return;
       }
@@ -1167,9 +1173,8 @@
       v.pause(); syncUi(); drawSide();
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
     }
-    const seen = new Set();   // the extra cards of the film: each opens once per visit, when the film plays past its second
     function showCard(c) {
-      seen.add(c); v.pause(); v.currentTime = c.t; const box = extraCard(c, vs);
+      seen.add(cardOn = c); v.pause(); v.currentTime = c.t; const box = extraCard(c, vs);
       box.append(el('div', { class: 'controw' }, el('button', { class: 'btn primary big', type: 'button', id: 'cardGo', onclick: () => { closeQ(); v.play().catch(() => { }); } }, '▶ Keep watching')));
       qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(() => { watchQ(); if (qro) qro.observe(box.querySelector('.exstep')); }, 0);   // the player grows with each step
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
@@ -1202,7 +1207,7 @@
     const nudge = () => { const b = qlayer.querySelector('.stop'); if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } };
     const togglePlay = () => { if (openStop) { nudge(); return; } if (lost) return loadFilm(true, true); if (v.paused) v.play().catch(() => { }); else v.pause(); };
     ppBtn.onclick = togglePlay; big.onclick = togglePlay;
-    track.addEventListener('click', e => { const r = track.getBoundingClientRect(); segEnd = null; seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
+    track.addEventListener('click', e => { const r = track.getBoundingClientRect(); seg = null; seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekTo(Math.min(s.video.dur, v.currentTime + 5)); if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5)); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
     spd.onclick = () => { const S = [1, 0.75, 1.25, 1.5, 2]; /* the first press slows the lesson down */ UI.speed = S[(S.indexOf(UI.speed) + 1) % S.length]; v.playbackRate = UI.speed; spd.textContent = UI.speed + '×'; spd.classList.toggle('on', UI.speed < 1); };
     cc.onclick = () => { UI.cc = !UI.cc; capP.hidden = !UI.cc; cc.classList.toggle('on', UI.cc); cc.setAttribute('aria-pressed', String(UI.cc)); };
@@ -1220,7 +1225,7 @@
       seek0.gram ? el('button', { class: 'btn small primary', type: 'button', id: 'practiceGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } }, 'Practice this grammar', el('span', { class: 'arr' }, ' →')) : null), panel);
     v.addEventListener('loadedmetadata', () => {
       v.playbackRate = UI.speed; let t0 = vs.pos || 0;
-      if (seek0) { t0 = seek0.from; segEnd = seek0.to; }
+      if (seek0) { t0 = seek0.from; seg = { to: seek0.to }; }
       const nx = next();
       if (!review() && nx && t0 >= nx.t - 0.3) { v.currentTime = nx.t; showStop(nx); } else v.currentTime = Math.min(t0, s.video.dur - 0.5);
       if (review()) complete(true);
@@ -1230,9 +1235,9 @@
     v.addEventListener('timeupdate', () => {
       if (!has()) return;   // pause() also fires this event, with no film and time 0
       const t = v.currentTime;
+      if (seg && t >= seg.to - 0.04) { const x = seg.x; seg = null; v.pause(); if (x) { v.currentTime = x.t; return showStop(x, review() || Core.stopDone(st, sid, x)); } }   // the part watched again is over: back to its question
       if (!review()) { const nx = next(); if (nx && t >= nx.t - 0.04 && openStop !== nx) { v.pause(); v.currentTime = nx.t; showStop(nx); } }
       const card = qlayer.hidden && (s.cards || []).find(c => c.t != null && !seen.has(c) && t >= c.t - 0.04 && t < c.t + 1 && !(vs.stops[c.was] || {}).done); if (card) showCard(card);   // c.was: once a pause question of this lesson
-      if (segEnd != null && t >= segEnd) { v.pause(); segEnd = null; }
       if (Date.now() - lastSave > 2000) { vs.pos = t; lastSave = Date.now(); Core.persist(); }
       if (Date.now() - lastSide > 1500 && UI.side !== 'notes' && UI.side !== 'words') { lastSide = Date.now(); drawSide(); }
       if (!next() && t >= s.video.dur - 0.6 && !vs.completed) complete();

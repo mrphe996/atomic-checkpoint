@@ -1,5 +1,6 @@
 """The Transcript tab of a lesson film never shows words after a pause question that is still open (they often start with its answer).
 Every film of every course, in the real page: first visit, then after each pause question, then with the film finished (all words).
+A line that stands on the picture (fnotes) is in the words too; no line says the number of an older lesson list; the words after a question that may be skipped are in e2e_rewatch.py.
   python3 tests/e2e_transcript.py            all 27 courses (about 4 minutes)
   STAGES=27,8 python3 tests/e2e_transcript.py
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &"""
@@ -16,14 +17,15 @@ UNIT = r"""async ([stage, unit]) => {
   const C = await (await fetch(`content/stage${stage}-unit${String(unit).padStart(2, '0')}.json`)).json(); if (Core.STAGE !== stage) await Core.switchStage(stage); await Core.switchUnit(unit);
   const secs = s => { const [m, x] = s.split(':'); return m * 60 + +x; };
   for (const s of C.sections) {
-    const V = s.lv ? { caps: s.lv.captions || [], t: x => s.lv.times[x.id] } : { caps: s.captions || [], t: x => x.t }; if (!V.caps.length) continue;
-    const st = Core.cur(), vs = Core.vstate(st, s.id); vs.stops = {}; vs.completed = false; vs.pos = 0; out.films++;
+    const own = (s.fnotes || []).map(n => [n.from]); const V = s.lv ? { caps: (s.lv.captions || []).concat(own), t: x => s.lv.times[x.id] } : { caps: s.captions || [], t: x => x.t }; if (!V.caps.length) continue;
+    const st = Core.cur(), vs = Core.vstate(st, s.id); vs.stops = {}; vs.completed = false; vs.pos = 0; out.films++; (s.cards || []).forEach(c => { if (c.was) vs.stops[c.was] = { done: true, ok: true, tries: 1 }; });
     location.hash = '#x'; location.hash = '#' + (s.lv && s.lesson ? 'vw-' : 'v-') + s.id.replace('.', '-');
     let tab = null; for (let i = 0; i < 200 && !tab; i++) { await wait(10); const h = document.querySelector('#sub .ttl'); if (h && h.textContent.includes('Lesson ' + s.id + ' ')) tab = [...document.querySelectorAll('.side .tabs button')].find(b => /Transcript/.test(b.textContent)); }
     if (!tab) { out.bad.push(s.id + ' did not open'); continue; }
     const lines = () => { [...document.querySelectorAll('.side .tabs button')].find(b => /Transcript/.test(b.textContent)).click(); return document.querySelectorAll('.side .trans p').length; };
     for (const x of s.stops) { const want = V.caps.filter(c => c[0] <= V.t(x)).length, got = lines(); out.stops++; if (got !== want) out.bad.push(`${s.id} ${x.id}: ${got} lines on show, ${want} before the question`); vs.stops[x.id] = { done: true, ok: true, tries: 1 }; }
     vs.completed = true; if (lines() === V.caps.length) out.full++; else out.bad.push(s.id + ': words missing in a finished film');
+    const nos = [...document.querySelectorAll('.side .trans p')].map(p => /\blesson (\d+\.\d+)/i.exec(p.textContent)).filter(m => m && m[1] !== s.id); if (nos.length) out.bad.push(`${s.id}: the words say lesson ${nos[0][1]}`);
   }
   return out; }"""
 with sync_playwright() as p:
