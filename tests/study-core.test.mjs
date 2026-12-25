@@ -81,6 +81,6 @@ test('the part to watch again starts where it is explained, ends at the question
 test('a mark a person chose stands; without one the chapter after the question before; without chapters that question', () => {
   const lv = { times: { a: 40, b: 100, c: 108 }, chapters: [[7, "Today's lesson"], [20, 'New words'], [38, 'Pause question'], [44, 'What it means'], [60, 'How to make it'], [97, 'Pause question']] };
   assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart(lv, k)), [[20, 40], [44, 100], [44, 108]]);
-  assert.deepEqual(S.filmPart({ ...lv, rev: { b: 60 } }, 'b'), [60, 100]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: [60, 75] } }, 'b'), [60, 75]);
+  assert.deepEqual(S.filmPart({ ...lv, rev: { b: 60 } }, 'b'), [60, 100]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: [60, 75] } }, 'b'), [60, 75]); assert.deepEqual(S.filmPart({ ...lv, rev: { b: 0 } }, 'b'), [0, 100], 'the whole film, when somebody chose it');
   assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart({ times: lv.times }, k)), [[0, 40], [40, 100], [40, 108]]);
 });
