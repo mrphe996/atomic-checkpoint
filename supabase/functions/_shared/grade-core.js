@@ -280,6 +280,7 @@
     t = c.words.reduce((x, [mark, words]) => x.replace(new RegExp(` (?:${words})(?= )`, 'g'), ' ' + mark).replace(/ +/g, ' '), t);
     for (let u = ''; u !== t;) { u = t; t = t.replace(/([+-]) ([+-])/, (m, a, b) => (a === b ? '+' : '-')); }   // "much less" is less, "less shallow" is more
     const list = t.replace(/ \|[,bwkh](?= \|)/g, '').replace(/ (\|[cxr])(?: \|[,b])+(?= )/g, ' $1').split(' |').slice(1).map(s => ({ by: s[0], p: s.slice(1).trim() }));
+    const z = list.map(s => s.by).lastIndexOf('z'), named = l => l.some(s => /[AB]/.test(s.p)); list.doubt = z >= 0 || /\?/.test(txt); if (z > 0 && named(list.slice(0, z)) && named(list.slice(z))) list.splice(0, z);   // "B. Sorry, I mean A": the last word counts
     list.forEach((s, i) => { if (s.by === ',' && i && list[i - 1].by === 'k' && !/[AB]/.test(s.p) && !s.p.includes('#' + c.main)) s.by = 'k';   // "although it is wider and holds more"
       s.role = /[cx]/.test(s.by) ? s.by : s.by === ',' && i ? list[i - 1].role : '';   // "because … and …": both are given as the cause, and so is what stands before "so"
       if (s.by === 'r') for (let j = i - 1; j >= 0; j--) { list[j].role = list[j].role || 'r'; if (!j || list[j].by !== ',' || /[kh]/.test(list[j - 1].by)) break; } });
@@ -313,7 +314,7 @@
         if (never(q)) { if (!matter || !denied) no.add(q); } else if (!note(up, q)) hint.add(false);
         if (me && !matter && signs && !signs.includes('-') && !denied) say(c.main, me, 1); return true;
       }
-      if (q.length > 1 || signs && signs.includes('+') && signs.includes('-')) return false; about = q; last = v; if (q !== c.main && by !== 'k' && !(matter && denied && !idea(q)) && !(never(q) && n === 'B' && !role)) reason = true;   // "… no matter how wide", "although B is wider", "B is bigger, but …": true, and no reason
+      if (q.length > 1 || signs && signs.includes('+') && signs.includes('-')) return false; about = q; last = v; if (q !== c.main && by !== 'k' && !(matter && denied && !idea(q)) && !(never(q) && n === 'B' && !role && !yes.has(c.main))) reason = true;   // "… no matter how wide", "although B is wider", "B is bigger, but …": true, and no reason; "A. B is really wide" may be meant as one
       if (matter) { if (idea(q) && v < 0) return false; if (idea(q) || !denied) note(idea(q) === !denied, q); return true; }   // "what counts is that it is shallower"
       if (role === 'x') { if (idea(q)) no.add(q); return true; }   // "not because it is narrower"
       if (role && never(q)) no.add(q);   // true or not, it is not the cause
@@ -341,7 +342,7 @@
     for (const q in c.with || {}) if (yes.has(q) && !yes.has(c.with[q])) odd = true;   // more water above the bottom: true of the deeper tank, but the wide one holds more
     const chosen = no.has(c.main); if (c.pick && !yes.has(c.main) && !no.has(c.main)) hint.forEach(h => (h ? !aside : !odd) && note(h, c.main));   // "A is narrow, with 2 m of water" only says the question again
     const hits = c.need.map(s => [...s].some(q => yes.has(q))), main = yes.has(c.main), anti = no.has(c.main) && (chosen || !odd), ok = !odd && !no.size && (c.pick ? main && (!reason || hits.every(Boolean)) : hits.every(Boolean));
-    return { ok, hits, sure: main && !anti && !/\bor\b/i.test(plain(txt)), wrong: !ok && (noise || anti && !main || !c.pick && !odd && !list.guess && no.size > 0 && !hits.some(Boolean)), fb: [...no].map(q => c.fb[q]).filter((f, i, a) => f && a.indexOf(f) === i) };
+    return { ok, hits, sure: main && !anti && !/\bor\b/i.test(plain(txt)), wrong: !ok && (noise || anti && !main && !(list.doubt && /A/.test(rest)) || !c.pick && !odd && !list.guess && no.size > 0 && !hits.some(Boolean)), fb: [...no].map(q => c.fb[q]).filter((f, i, a) => f && a.indexOf(f) === i) };
   }
   function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
