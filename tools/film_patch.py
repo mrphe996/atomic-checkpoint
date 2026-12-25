@@ -1,7 +1,7 @@
 """Repair a few seconds inside a published film: new burned subtitle and small picture repairs in a window, every other picture stays the original one.
   python3 tools/film_patch.py <film.mp4> <patch> <out.mp4>             silent draft: 10 s of the film, the window, 10 s of the film
   python3 tools/film_patch.py <film.mp4> <patch> <out.mp4> <clips>     the whole film with the new sentences <clips>/<patch>-1.wav … at the seconds in `say`; only the pictures of the window are encoded again
-  python3 tools/film_patch.py publish <patch> <new film.mp4> [again]   the lesson, its words and media/mv/index.json point to the new file; the old file stays (again: the lesson has the repaired film already, but nobody has seen it: same name, new size)
+  python3 tools/film_patch.py publish <patch> <new film.mp4> [again]   the lesson, its words and media/mv/index.json point to the new file; the old file stays (again: the lesson has the repaired film and its words already, only pictures were drawn again: the next number, because the store never overwrites a film)
 Nothing is recorded here. Orders of 24 Dec 2026: S04, S05, S17a-c, and E00-E02, S35a-b, whose scenes are drawn again by the film engine; S6 = Science 6 lesson 2.2, S20 = S20 and S21.
 The names of content/authoring/film_swaps.py (other words in 42 more films) work the same way, without a draft: their scenes are drawn with the code of the day the film was made, once with the old and once with the new words, and only the blocks that differ replace the film's."""
 import json, os, subprocess, sys
@@ -241,13 +241,13 @@ def old_code(c):
 
 
 def shots(html, fps, numbers):
-    """pictures of a page of the film engine, taken as tools/maths_video/build.py takes them; small drawings that move by themselves run by the clock of the film, so that the old and the new page show them alike (E26: a girl put together from two moments)"""
+    """pictures of a page of the film engine, taken as tools/maths_video/build.py takes them; small drawings that move by themselves run by the clock of the film, one step in twelve pictures, so that the old and the new page show them alike whenever they are photographed (E26, E33, E42: a child put together from two moments)"""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5); pg.goto("file://" + html); pg.wait_for_timeout(900); stage, out = pg.query_selector("#stage"), []
         for k, i in enumerate(numbers):   # as there: a still picture is taken twice a second
             t = i / fps
-            if not k or i % 12 == 0 or numbers[k - 1] != i - 1 or pg.evaluate(f"!window.busy || busy({t}) || !!(window.gbusy && gbusy({t}))"): pg.evaluate(f"seek({t}); (window.own ??= document.getAnimations().filter(a => a.playState == 'running')).forEach(a => {{ a.pause(); a.currentTime = {t * 1000} }})"); shot = stage.screenshot(type="jpeg", quality=97)
+            if not k or i % 12 == 0 or numbers[k - 1] != i - 1 or pg.evaluate(f"!window.busy || busy({t}) || !!(window.gbusy && gbusy({t}))"): pg.evaluate(f"seek({t}); (window.own ??= document.getAnimations().filter(a => a.playState == 'running')).forEach(a => {{ a.pause(); a.currentTime = {i // 12 * 12 / fps * 1000} }})"); shot = stage.screenshot(type="jpeg", quality=97)
             out.append(shot)
         b.close(); return out
 
@@ -297,7 +297,9 @@ def swapped(film, name, c, FPS, total, d):
     for i, x, y, p, q in zip(todo, o, n, yuv(o, d), yuv(n, d)):
         m = differ(p, q) if x != y else None
         if m is None: continue
-        if c.get("whole", (0, 0))[0] <= i / FPS < c.get("whole", (0, 0))[1]: m[11:133, :185] = True
+        if m[110:131].any(): m[110:131, 4:184 if course % 10 <= 6 else 236] = True   # the subtitle band changes as a whole: it comes and goes within three pictures, and pieces of it from both would show
+        if c.get("own"): x0, y0, x1, y1 = (v // 8 for v in c["own"]); m[y0:y1, x0:x1] = False
+        if any(p0 <= i / FPS < p1 for p0, p1 in c.get("whole", [])): m[11:133, :185 if course % 10 <= 6 else 240] = True
         new[i] = m, y
         if len(new) % 20 == 1: e = (planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064]; off.append(np.abs(e - np.median(e)).mean())   # a film repaired by `passage` went through RGB: one level darker as a whole
     assert np.median(off) < 1, ("the old pictures are not the film's", off)
@@ -318,7 +320,10 @@ def publish(name, new, again=""):
     import re, shutil
     c = PATCHES.get(name) or swaps()[name]; tag, course, unit, sec = c["film"]; WEB = os.path.join(HERE, "..", "web"); ip = os.path.join(WEB, "media/mv/index.json"); up = os.path.join(WEB, f"content/stage{course}-unit{unit:02d}.json")
     I = json.load(open(ip)); raw = open(up, encoding="utf8").read(); d = json.loads(raw); lv = next(s for s in d["sections"] if s["id"] == sec)["lv"]; e = I[tag][sec]; assert e["src"] == lv["src"], "the lesson and the index show different films"
-    was = e["src"].split("?")[0]; m = re.fullmatch(r"(.*/b?\d+-\d+)(?:-(\d+))?\.mp4", was); src = was if c.get("base") or again else f"{m[1]}-{int(m[2] or 1) + 1}.mp4"   # base, again: that version has not been shown to anybody yet
+    was = e["src"].split("?")[0]; m = re.fullmatch(r"(.*/b?\d+-\d+)(?:-(\d+))?\.mp4", was); src = was if c.get("base") and not again else f"{m[1]}-{int(m[2] or 1) + 1}.mp4"   # base: that version has not been shown to anybody yet
+    if again:   # the same words: only the name and the size
+        for f in (up, ip): s = open(f, encoding="utf8").read(); assert s.count(e["src"]) == 1; open(f, "w", encoding="utf8").write(s.replace(e["src"], f"{src}?v={os.path.getsize(new)}"))
+        shutil.copy(new, os.path.join(WEB, src)); return print(f"{course} {sec}: {e['src']} → {src}?v={os.path.getsize(new)}")
     cut = c["caps"] if name not in PATCHES else [(c["caps"][0][0] - .3, c.get("tail", c["win"][1]) - .06, c["caps"])]; old, title = c.get("title", ("", ""))
     caps = sorted([x for x in e["captions"] if not any(a <= x[0] < b for a, b, _ in cut)] + [[round(t, 2), x] for _, _, q in cut for t, x in q]); srt = src[:-4] + ".srt"; stamp = lambda t: f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{round(t % 1 * 1000) % 1000:03d}"
     ends = [min(b[0] - .05, a[0] + 9) for a, b in zip(caps, caps[1:])] + [e["dur"]]
