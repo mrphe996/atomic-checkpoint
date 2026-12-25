@@ -277,7 +277,7 @@ QS["8.2"] = {
     "s9u08v2k5": mt("s9u08v2k5q", "M", O2, "The experiment is repeated with smaller marble chips. Match each statement to the chips it describes.", [("36 cm³ in the first 30 s", "small chips"), ("stops at about 150 s", "big chips"), ("58 cm³ in the end", "both sets of chips")],
                     hint="Compare the two columns of gas in the table.", reason="Small chips start faster and stop sooner. Both make 58 cm³ in the end, because the amounts of marble and acid are the same.", skill="Data",
                     data=dict(head=["time (s)", "big chips: gas (cm³)", "small chips: gas (cm³)"], rows=[["30", "24", "36"], ["60", "40", "50"], ["90", "50", "56"], ["120", "56", "58"], ["150", "58", "58"], ["180", "58", "58"]])),
-    "s9u08v2k6": fill("s9u08v2k6q", O2, "The readings at 120 s, 150 s and 180 s are all 61 cm³. What is the average rate between 120 s and 180 s, in cm³/s?", [value(0, "cm³/s", "cm3/s", "cm³ per second", "cubic centimetres per second")],
+    "s9u08v2k6": fill("s9u08v2k6q", O2, "In another experiment, the readings at 120 s, 150 s and 180 s are all 61 cm³. What is the average rate between 120 s and 180 s, in cm³/s?", [value(0, "cm³/s", "cm3/s", "cm³ per second", "cubic centimetres per second")],
                        "How much gas was made in that time?", "(61 − 61) ÷ 60 = 0 cm³/s: the reaction has stopped, not slowed.", skill="Reasoning", mis=[([value(1), value(61)], "No more gas was made: 61 − 61 = 0.")]),
     "s9u08v2k7": mc("s9u08v2k7q", "M", O3, "Why does the marble chip reaction slow down as time goes on?", ("Reactant particles are used up, so there are fewer collisions each second.", "Yes – fewer particles, fewer collisions."),
                     [("The particles get tired and move more slowly.", "Particles do not get tired; the temperature stays about the same."), ("The gas syringe gets full.", "The syringe only measures the gas."), ("The activation energy goes up.", "The activation energy of a reaction does not change.")],
@@ -383,7 +383,7 @@ VIDEOS["8.2"] = [
        S(L2(15, 16), OUT("cl", at=0.05), NOTE("The minimum energy: <b>activation energy</b>", 140, 230, 1000, color=GREY, at=0.15, id="t2"),
          NOTE("Reactants used up: <b>fewer collisions</b>, slower", 140, 350, 1000, color=RED, on="fewer", id="t3")),
        ASK("s9u08v2k5", "", "Match each statement to the chips it describes."),
-       ASK("s9u08v2k6", "", "The readings at 120 s, 150 s and 180 s are all 61 cm³. What is the average rate between 120 s and 180 s, in cm³/s?"),
+       ASK("s9u08v2k6", "", "In another experiment, the readings at 120 s, 150 s and 180 s are all 61 cm³. What is the average rate between 120 s and 180 s, in cm³/s?"),
        ASK("s9u08v2k7", "", "Why does the marble chip reaction slow down as time goes on?")),
 ]
 
