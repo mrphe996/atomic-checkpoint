@@ -791,3 +791,11 @@ Technical:
 - `content/authoring/film_cards.py` now also writes pause questions (`stop`), turns pause questions into cards (`spare`) and puts a line on the picture (`note`). Run it after `tools/maths_video/apply.py`: that script brings the film's own pause questions back.
 - Merge into staging only together with a deploy of the staging `api` (gate, points, marker) and with the private key pack: one Maths 7 Unit 6 question has a new number (U08). `api-trial` has it already.
 - The tests used a stand-in film and simulated learners. A real browser on the trial site has not been used in this round.
+
+## 22. Fifth round: Codex's second order of 25 Dec (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- One row per code (before, after, test, commit), the three looks of an independent checker and what waits for the owner: `progress/ban-giao-25dec-2.md`. Compared with `ea78359d`. The trial page runs `35360783`, `api-trial` version 3 the shared code of `8168cb47`. Still not in staging, nothing on production, no voice recorded, no film sent to a store, no learner record touched.
+- Shared code changed: `shared/grade-core.js` (`statements`, `saysOnly`: only questions with `says`, now read by meaning), `shared/test-rules.js` (one list of requirements for the page, `start-test` and `submit-test`, with the unit experiment of Science in it), `shared/study-core.js` (`filmPart`). Their copies in `web/shared` and `supabase/functions/_shared` are identical.
+- Word tables of T03 and T04 are written by `content/authoring/maths_video/says.py`, never by hand; the parts to watch again by `content/authoring/film_rev.py`; cards, pause questions and lines on the picture by `content/authoring/film_cards.py`. On `films-24dec` run the three of them again after every join: the times of 49 films differ there.
+- An old marker cannot read the new word tables: page, `api` and the private key pack (U08) go into staging in one step.
+- Page tests of a marker (`e2e_reason_step`) run with every change of it, not only `stop_answers.mjs`: one fault of this round was visible only there.
+- Open for the owner: the film gate, 49 repaired films, six Science films over the limit, voice for old lesson numbers, points when Practice goes worse than the Question Bank, about 100 English questions about the reading whose answer the film does not say.
