@@ -412,10 +412,10 @@
       case 'order': {
         let good = 0; q.items.forEach((it, i) => { if (r[i] === it) good++; });
         out.frac = good / q.items.length; out.ok = good === q.items.length;
-        if (!out.ok) out.fb.push(`${good}/${q.items.length} in the right place. Start with the SMALLEST item / the FIRST step, then ask: what is made from it next?`); break;
+        if (!out.ok) out.fb.push(`${good}/${q.items.length} in the right place. What must come first? Start there, then look for the next one.`); break;
       }
       case 'match': {
-        let good = 0; q.pairs.forEach(p => { if (r[p.l] === p.r) good++; else if (r[p.l]) out.fb.push(`“${p.l}” is not matched correctly. What is its main job?`); });
+        let good = 0; q.pairs.forEach(p => { if (r[p.l] === p.r) good++; else if (r[p.l]) out.fb.push(`“${p.l}” is not matched correctly.`); });
         out.frac = good / q.pairs.length; out.ok = good === q.pairs.length; out.detail = `${good}/${q.pairs.length} pairs correct`; break;
       }
       case 'explain': {
@@ -459,7 +459,7 @@
           else { tot++; if ((r[ri] || [])[0] === row.a[0]) good++; else if ((r[ri] || [])[0]) out.fb.push(`Row “${row.l}” is not right. Which feature decides the column it belongs in?`); }
         });
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
-        if (!out.ok && tick) out.fb.push(`${good}/${tot} cells correct. For each part, ask: does this cell need it, and what for?`); break;
+        if (!out.ok && tick) out.fb.push(`${good}/${tot} cells correct. Look at one row at a time and decide about each box.`); break;
       }
       case 'table': {
         let good = 0, tot = 0;

@@ -453,7 +453,7 @@
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
       if (!quiet && g && g.fb && g.fb.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...g.fb.slice(0, 3).map(t => el('p', {}, t))));
-      add(fbHead('guide', 'Let\'s reason it through step by step', 'Read each step, then try the similar question'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
+      add(fbHead('guide', 'Let\'s reason it through step by step', q.twin ? 'Read each step, then try the similar question' : 'Read each step, then go on'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
         el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), answerText(q)), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
       if (quiet) return;
