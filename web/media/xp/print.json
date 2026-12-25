@@ -1059,12 +1059,216 @@
   "todo": [
    "Slide the mirror angle until the beam hits the star.",
    "Drag the jug onto the cup.",
-   "Drag each planet into its place, nearest the Sun first."
+   "Drag each planet into its place. Place 1 is nearest the Sun."
   ],
   "missions": [
    "Reflect the beam onto the star",
    "Make the hidden coin appear",
    "Put the planets in order"
+  ]
+ },
+ "s1u01": {
+  "title": "Plant growing test",
+  "aim": "Which plant grows tallest in one week? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Plants are alive. They grow. Find out what makes a plant grow well.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s1u02": {
+  "title": "Hearing distance test",
+  "aim": "Which sound can you hear from furthest away? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Sounds can be loud or quiet. Find out which sound you can hear from furthest away.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s1u03": {
+  "title": "Soak-it-up test",
+  "aim": "Which material soaks up the most water? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Materials are different. Find out which one soaks up the most water.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s1u04": {
+  "title": "Warm or cool test",
+  "aim": "Where is it warmest at midday? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "The Sun warms the Earth. Find out where it is warmest.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s1u05": {
+  "title": "Heartbeat test",
+  "aim": "Does moving make your heart beat faster? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Your heart pumps blood. Find out what happens when you move.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s1u06": {
+  "title": "Magnet strength test",
+  "aim": "Which magnet is the strongest? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Magnets pull some metal things. Find out which magnet is the strongest.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s2u01": {
+  "title": "Woodlouse choice test",
+  "aim": "Where do woodlice like to live? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Animals live in habitats that suit them. Find out where woodlice like to be.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s2u02": {
+  "title": "Ramp test",
+  "aim": "Does a higher ramp make the car go further? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Forces make things move. Find out how the height of a ramp changes how far a car goes.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s2u03": {
+  "title": "Raincoat test",
+  "aim": "Which material is best for a raincoat? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Different materials do different jobs. Find the best one for a raincoat.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s2u04": {
+  "title": "Seed test",
+  "aim": "What do seeds need to start growing? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Plants grow from seeds. Find out what seeds need to sprout.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s2u05": {
+  "title": "Shadow test",
+  "aim": "Which material makes the darkest shadow? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "Shadows form when light is blocked. Find which material makes the darkest shadow.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
+  ]
+ },
+ "s2u06": {
+  "title": "Conductor test",
+  "aim": "Which materials let electricity through? Predict, plan a fair test, run it, read the results and decide what they show.",
+  "goal": "plan a fair test, read a meter and draw a conclusion from results.",
+  "task": "A bulb lights when electricity flows round a circuit. Test which materials let it through.",
+  "todo": [
+   "Choose what you think will happen.",
+   "Choose what must stay the same.",
+   "Test each one and read the meter.",
+   "Use your results to answer."
+  ],
+  "missions": [
+   "Plan a fair test",
+   "Run every test",
+   "Draw a conclusion"
   ]
  }
 }
