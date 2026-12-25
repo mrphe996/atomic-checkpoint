@@ -51,7 +51,7 @@ ul.sum { margin: 2px 0 2px 18px; padding: 0; }
 .qq ol { list-style: lower-alpha; margin: 3px 0 0 16px; padding: 0; } .qq li { margin: 2px 0; }
 .think { border: 2px dashed #222; border-radius: 8px; padding: 6px 8px; } .think .tag { font-weight: 800; font-size: 8.5pt; letter-spacing: .06em; background: #FFE555; padding: 1px 6px; border-radius: 4px; }
 .tip { background: #F4F4F4; border-left: 4px solid #222; padding: 3px 8px; font-size: 9.5pt; margin-top: 4px; }
-.check { border: 2px solid #222; border-radius: 10px; padding: 6px 12px; margin-top: 12px; break-inside: avoid; break-before: avoid; } .check h3 { margin: 0 0 4px; font-size: 12pt; } .check p:before { content: '☐  '; }
+.check { border: 2px solid #222; border-radius: 10px; padding: 6px 12px; margin-top: 12px; break-inside: avoid; } .end { break-inside: avoid; } .check h3 { margin: 0 0 4px; font-size: 12pt; } .check p:before { content: '☐  '; }
 .anshead h2 { font-size: 15pt; } .anshead h3 { font-size: 11pt; margin: 10px 0 2px; break-after: avoid; } .anshead p { margin: 1px 0; font-size: 9.5pt; }
 .cover { text-align: center; padding-top: 55mm; } .cover img { height: 46px; } .cover h1 { font-size: 30pt; margin: 18mm 0 4mm; } .cover .st { font-size: 12pt; letter-spacing: .1em; font-weight: 700; }
 .cover ol { text-align: left; display: inline-block; font-size: 12pt; margin-top: 10mm; } .cover .bar { height: 10px; background: #FFE555; margin: 14mm 30mm 0; border-radius: 6px; }
@@ -148,7 +148,7 @@ def section(stage, unit, s, d):
     s["_tries"] = tries
     return (f"<div class='sec'>{head(stage, d['unit']['title'], unit, s)}<div class='goal'><b>In this lesson you will learn to</b>{goals}</div>"
             f"<div class='keys'><h3>Words to know</h3>{keys}</div>{body}"
-            f"<div class='ex'><h2>Practice on paper · Lesson {s['id']}</h2>{''.join(qs)}</div><div class='check'><h3>Can I …?</h3>{check}</div></div>")
+            f"<div class='ex'><h2>Practice on paper · Lesson {s['id']}</h2>{''.join(qs[:-1])}<div class='end'>{''.join(qs[-1:])}<div class='check'><h3>Can I …?</h3>{check}</div></div></div></div>")   # the checklist goes to a new page only with the last exercise
 
 
 def experiment(stage, d, key):
@@ -292,14 +292,14 @@ def esl_section(stage, unit, s, d, G):
     H.append(blk("mistake", "Fix the mistake", f"<p>✗ {md(E['wrong'])}</p><ol>" + "".join(f"<li>{md(x)}</li>" for x in E["steps"]) + f"</ol><p><span class='ans'>✓ {md(E['right'])}</span></p>"))
     H.append(blk("use", G["finale"]["title"], "".join(f"<p>{md(x)}</p>" for x in G["finale"]["lines"])))
     H.append(blk("summary", "Key points", "<ul class='sum'>" + "".join(f"<li>{md(t)}</li>" for _, t in G["recap"]) + "</ul>"))
-    qs, at = "", {}
+    qs, at = [], {}
     for i, x in enumerate(s.get("stops", []), 1):   # a question about the lesson's reading has its paragraph above it, as on the screen
         t = x.get("look", {}).get("t"); read = f"It is the text above question {at[t]}." if t in at else "<br>".join(md(p) for p in (t or "").split("\n")); at.setdefault(t, i)
-        qs += f"<div style='break-inside:avoid'>{f'<div class=tip><b>Read this first.</b> {read}</div>' if t else ''}<div class='qq'><span class='n'>{i}</span><div>{qtext(x['q'])}</div></div></div>"
+        qs.append(f"<div style='break-inside:avoid'>{f'<div class=tip><b>Read this first.</b> {read}</div>' if t else ''}<div class='qq'><span class='n'>{i}</span><div>{qtext(x['q'])}</div></div></div>")
     check = "".join(f"<p>I can {md(t)}.</p>" for t in G.get("today", []))
     return (f"<div class='sec'>{head(stage, d['unit']['title'], unit, s)}<div class='goal'><b>In this lesson you will learn to</b>{goals}<p><b>Why?</b> {md(G.get('why', ''))}</p></div>"
             f"<div class='keys'><h3>Words to know</h3>{keys}</div>{''.join(H)}"
-            f"<div class='ex'><h2>Check yourself · Lesson {s['id']}</h2>{qs}</div><div class='check'><h3>Can I …?</h3>{check}</div></div>")
+            f"<div class='ex'><h2>Check yourself · Lesson {s['id']}</h2>{''.join(qs[:-1])}<div class='end'>{''.join(qs[-1:])}<div class='check'><h3>Can I …?</h3>{check}</div></div></div></div>")
 
 
 ESL_PRINTED = ("today", "why", "context", "notice", "name", "meaning", "cues", "timeline", "form", "examples", "pairs", "error", "finale", "recap")

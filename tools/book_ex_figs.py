@@ -11,6 +11,8 @@ import video_figs as V
 OUT = os.path.join(V.ROOT, "content/authoring/science_read/exfigs.json")
 GENERIC = V.terms("predict prediction investigation investigate experiment result results observe observation conclusion method variable fair test reason explain")
 SHORT = lambda cut: {w for c in cut for w in re.findall(r"\b[A-Z][a-z]?\b", c)} | {w.capitalize() for c in cut for w in re.findall(r"\b[a-z]{1,2}\b", c)}
+# looked at one by one on the contact sheet: the drawing shows something else ("helium" for the atom with 9 protons, a gas for a metal bar, "plates drift apart" for plates that push together)
+SKIP = set("7:7.1:5 7:8.1:4 7:9.2:2 7:9.2:4 7:10.2:2 7:10.2:4 7:14.1:2 8:4.1:3 8:5.2:4 8:9.4:2 8:10.4:2 8:10.5:1 8:10.5:2 8:12.2:1 9:5.3:3 9:5.4:1 9:9.1:4 9:13.1:2 9:14.1:4 9:14.2:1".split())
 DRAW = re.compile(r"\b(draw|sketch|copy|plot|construct|design)\b", re.I)
 USE = [(re.compile(r"periodic table", re.I), ("sciPeriodic",)), (re.compile(r"\bgraph\b", re.I), ("linegraph", "scatter", "graph")),
        (re.compile(r"\b(chart|bar chart|pie)\b", re.I), ("barchart", "pie", "bars"))]
@@ -41,7 +43,7 @@ def unit(st, u, out):
             text = e["q"] + " " + " ".join(p["t"] for p in e["parts"]); key = f"{st}:{s['id']}:{i}"; n[2] += 1
             g = lesson_data(s.get("read") or [], text)
             if g: out[key] = g; n[0] += 1; continue
-            if DRAW.search(text) or V.REFER.search(text) or V.LETTER.search(text) or not K.D: continue
+            if key in SKIP or DRAW.search(text) or V.REFER.search(text) or V.LETTER.search(text) or not K.D: continue
             cut = {V.norm(x) for x in [e.get("a", "")] + [p.get("a", "") for p in e["parts"]] if V.norm(x)}
             given = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", text)}
             words = V.terms(text) - GENERIC
