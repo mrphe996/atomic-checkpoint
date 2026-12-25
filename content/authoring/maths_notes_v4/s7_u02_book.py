@@ -47,7 +47,7 @@ N[(2, "2.4")]["book"] = BK(
     keys=[("expand", "multiply out a bracket"), ("bracket", "( ) – groups terms that are worked on together")],
     intro=[], examples=[],
     exercise=[
-        Ex("Expand.", ("2(x + 8)", "2x + 16"), ("6(y − 3)", "6y − 18"), ("5(3a + 2)", "15a + 10"), ("n(n + 7)", "n² + 7n")),
+        Ex("Expand.", ("2(x + 8)", "2x + 16"), ("6(y − 3)", "6y − 18"), ("5(3a + 2)", "15a + 10"), ("4(7 − 2n)", "28 − 8n")),
         Ex("Expand and simplify.", ("3(k + 4) + 2k", "5k + 12"), ("4(m + 1) + 2(m − 5)", "6m − 6")),
         Ex("A rectangle is 6 cm wide and (2x + 1) cm long. Write its area without brackets.", ans="12x + 6 cm²"),
         Ex("Use a bracket to work out 8 × 205 in your head.", ans="8(200 + 5) = 1600 + 40 = 1640"),
@@ -70,7 +70,7 @@ N[(2, "2.5")]["book"] = BK(
     check=["Can I solve an equation by doing the same to both sides?", "Can I construct an equation from words?", "Can I check my solution by substituting?"], look=[], note=NOTE)
 
 N[(2, "2.6")]["book"] = BK(
-    keys=[("inequality", "a statement using <, >: e.g. x > 3"), ("open circle", "shows the boundary value is not included"), ("integer", "a whole number")],
+    keys=[("inequality", "a statement using <, >, ≤ or ≥: e.g. x > 3"), ("open circle", "shows the boundary value is not included"), ("filled circle", "shows the boundary value is included"), ("integer", "a whole number")],
     intro=[], examples=[],
     exercise=[
         Ex("Write < or > between each pair.", ("−3 ☐ 2", "<"), ("−1 ☐ −6", ">"), ("0.4 ☐ 0.25", ">")),
@@ -80,4 +80,4 @@ N[(2, "2.6")]["book"] = BK(
         Ex("A number line shows open circles at 0 and 5 joined by a line. Write the inequality and give the largest integer.", ans="0 < x < 5; 4"),
         Ex("Zoe says 'x > 2 includes 2'. Explain why she is wrong.", ans="> means strictly greater than, so 2 is not included (open circle).", think=True),
     ],
-    check=["Can I read and write inequalities with < and >?", "Can I show an inequality on a number line?", "Can I list the integers in a range?"], look=[], note=NOTE)
+    check=["Can I read and write inequalities with <, >, ≤ and ≥?", "Can I show an inequality on a number line?", "Can I list the integers in a range?"], look=[], note=NOTE)

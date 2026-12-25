@@ -48,12 +48,12 @@ N[(7, "7.4")]["book"] = BK(
     intro=[], examples=[],
     exercise=[
         Ex("Work out.", ("4/5 ÷ 4", "1/5"), ("6/7 ÷ 3", "2/7"), ("3/8 ÷ 6", "1/16")),
-        Ex("Work out.", ("2/3 ÷ 1/6", "4"), ("3/4 ÷ 3/8", "2"), ("5/6 ÷ 2/3", "1 1/4")),
-        Ex("How many 1/4 hour lessons fit into 2 1/2 hours?", ans="10"),
+        Ex("Optional (Stage 8). Work out.", ("2/3 ÷ 1/6", "4"), ("3/4 ÷ 3/8", "2"), ("5/6 ÷ 2/3", "1 1/4")),
+        Ex("Optional (Stage 8). How many 1/4 hour lessons fit into 2 1/2 hours?", ans="10"),
         Ex("A 3/4 kg bag of nuts is shared equally into 5 bowls. How much in each?", ans="3/20 kg"),
         Ex("Explain why dividing by 1/2 doubles a number.", ans="There are 2 halves in every whole, so n ÷ 1/2 = 2n.", think=True),
     ],
-    check=["Can I divide a fraction by a whole number?", "Can I divide by a fraction using the reciprocal?", "Can I check the size of my answer?"], look=[], note=NOTE)
+    check=["Can I divide a fraction by a whole number?", "Can I explain why ÷ 3 is the same as × 1/3?", "Can I check the size of my answer?"], look=[], note=NOTE)
 
 N[(7, "7.5")]["book"] = BK(
     keys=[("factor", "a number that divides exactly into another"), ("order of operations", "brackets, powers, × and ÷, then + and −")],

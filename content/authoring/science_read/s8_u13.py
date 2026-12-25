@@ -53,7 +53,7 @@ READ["13.1"] = L(
         [], [],
         [Ex("Explain the difference between weather and climate.", ans="Weather is the short-term condition of the atmosphere; climate is the long-term average pattern."),
          Ex("Name the instrument that measures: (a) wind speed (b) humidity (c) rainfall.", ans="(a) anemometer (b) hygrometer (c) rain gauge"),
-         Ex("Use the climate graph: which months are warmest, and what is the range of average temperatures?", ans="July (and August); 20 − 3 = 17 °C"),
+         Ex("Use the climate graph: which months are warmest, and what is the range of average temperatures?", ans="July and August; 19 − 4 = 15 °C"),
          Ex("Why is it colder at the top of a mountain on the equator than at sea level nearby?", ans="Temperature falls with altitude."),
          Ex("Back to 'Start here': was the headline right? Explain.", ans="No – one snowy day is weather; climate is the average over decades.", think=True)],
         ["tell weather from climate", "describe how weather is measured and forecast", "describe climate zones", "explain the factors that affect climate"],

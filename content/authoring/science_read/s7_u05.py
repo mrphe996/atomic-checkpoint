@@ -153,7 +153,7 @@ READ["5.2"] = L(
             ("Name the producer and the secondary consumer.", "rose; ladybird")),
          Ex("Use the food web in this lesson.", ("Name an animal that eats both mice and frogs.", "the snake (or eagle)"),
             ("What might happen to the rabbits if all the eagles were removed?", "they would increase at first, then there might be less grass")),
-         Ex("Explain why every food chain begins with a producer.", ans="Only producers bring energy into the chain by trapping sunlight in photosynthesis; all consumers depend on them."),
+         Ex("Explain why every food chain begins with a producer.", ans="Only producers bring energy into the chain by using sunlight to make food; all consumers depend on them."),
          Ex("A farmer kills all the snakes on her farm. Predict and explain one effect on her maize crop.",
             ans="More mice survive, so more maize is eaten – the crop is smaller.", think=True)],
         ["explain producers and kinds of consumers", "construct and read food chains", "read food webs", "predict the effects of a change in a food web",
