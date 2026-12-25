@@ -73,7 +73,7 @@ VIDEOS["6.1"] = [
 
 QS["6.1"] = {
     "s7u06v1k1": cloze("s7u06v1k1q", O1, "A ball pumped full of air has more mass than the same ball when it is flat. Complete the sentence.", "The air has {0} and it takes up {1}, so air is matter.", [["mass", "weight"], ["space", "room", "volume"]],
-                       "What did the balance show? And what fills the ball?", "Air has mass and takes up space, so air is matter, even though you cannot see it."),
+                       "What does the full ball have more of? And what does the air do inside the ball?", "Air has mass and takes up space, so air is matter, even though you cannot see it."),
     "s7u06v1k2": mt("s7u06v1k2q", "M", O1, "Match each observation to what its particles must be doing.",
                     [("a jelly keeps its shape on a plate", "held close in fixed places, only vibrating"), ("orange juice takes the shape of any glass", "close and touching, sliding past each other"), ("a smell spreads through a whole room", "far apart, moving fast in all directions")],
                     hint="Which state is each one? Then think about its particles.", reason="Keeps shape: solid, fixed particles; takes the container's shape: liquid, sliding particles; spreads out: gas, fast particles far apart.", skill="Reasoning"),

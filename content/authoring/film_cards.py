@@ -340,6 +340,9 @@ card(9, "8.3", 37.32, ask("PREDICT: two identical tablets go into water at 20 °
     ("both at the same time", "The mass is the same, but the water reaches many more particles of the powder at once."), ("neither: they never stop", "The fizzing stops when the tablet is used up."),
     why="The powder has a much larger surface area, so it reacts faster and is used up first. Now watch."))
 renew(7, "6.6-k1 7.1-k7 7.3-k6 7.4-k5 8.2-k7"); renew(8, "2.2-k5 6.3-k7 9.2-k4"); renew(9, "2.1-k5 4.2-k7 8.2-k2 8.2-k3 8.2-k5 9.1-k5 9.2-k6 11.1-k7")
+# asked before it is said (ASK-BEFORE-TOLD-01): pairs that the film has said by then; once a line says it before the question
+renew(7, "3.3-k2 9.1-k2 9.2-k3 11.4-k5 13.2-k4"); renew(8, "9.4-k3"); renew(9, "3.1-k5 3.3-k6 11.1-k2")
+note(7, "13.3", 98.1, 101.6, "Extra carbon dioxide traps more heat: global warming.", y=77, said="It also increases the carbon dioxide in the air")
 # why two decimal places: hundredths to count (the film only counts places)
 def hundred(c, r):   # a big square of 100 small ones: c columns are blue, r rows are yellow, green where they cross
     x, y, k = 118, 40, 26; return scene(312, boxes=[[x, y, 10 * k, 10 * k, "#FFFFFF"], [x, y, c * k, 10 * k, "#9EC1F2"], [x, y, 10 * k, r * k, "#FFE08A"], [x, y, c * k, r * k, "#7FC58B"]],
