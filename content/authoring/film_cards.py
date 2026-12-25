@@ -47,12 +47,18 @@ NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".
 DENY = r"\b(?:not|never|without|cannot|(?:is|are|was|were|do|does|did|wo|ca|has|have|could|would|should)n['’]?t)\b"
 SAID = rf"(?:(?:(?!{DENY})[a-z'’]+\s+){{0,4}}(?:is|are|was|were|(?:it|that|they).(?:s|re))\s+(?:called\s+)?)?"   # "it is", "they're", "the answer is", "London time is", but not "I don't think it is"
 AROUND = SAID + r"(?:(?:about|around|roughly|approximately|still|now)\s+)*"
-def sure(a):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right
-    k = a.rfind("/"); return a if a[0] != "/" or a[1] == "^" else rf"/^(?:(?=(\bno\b(?:\s+[\w'’-]+)?|{DENY}(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{a[1:k]}){a[k:]}"
+def bare(accept): return [re.sub(r"^/\^\(\?!.*?\(\?:\)", "/^", re.sub(r"^/\^.*\[\\s\\S\]\)\*\?\(\?:(.*)\)(/\w*)$", r"/\1\2", a)) for a in accept if not a.startswith(r"/^\s*(?:(?:(?")]   # the accepted answers as the script has them, without what sure() and freer() added on an earlier run
+def sure(a, no):   # DENIED-RIGHT-01: a pattern that looks for a word anywhere passes over what is denied: "not steel", "aluminium, not steel"; "steel, not aluminium" and "not aluminium but steel" stay right. no: the known wrong answers, so "steel and aluminium" is not right either
+    k = a.rfind("/")
+    if a[0] != "/" or a[k - 1] == "$" and a[1] == "^": return a
+    rest, no = a[2:k] if a[1] == "^" else a[1:k], "|".join(map(re.escape, no)); the = r"\s*(?:an?\s+|the\s+)?"
+    both = rf"(?!.*(?:,|\band|\bor|&|\/){the}(?:{no})\W*$)(?!(?:.*\s)?(?:{no})\s*(?:and\b|or\b|&|\/){the}(?:{rest}))" if no else ""
+    if a[1] == "^": return rf"/^{both}(?:){rest}{a[k:]}" if no else a
+    return rf"/^{both}(?:(?=(\bno\b(?:\s+[\w'’-]+)?|{DENY}(?:\s+(?!but\b)[\w'’-]+){{0,4}}))\1|(?!\bno\b|{DENY})[\s\S])*?(?:{rest}){a[k:]}"
 SIGNS = {"-": "[-−]", "−": "[-−]", "(": r"\(?", ")": r"\)?", ",": "[,;]", ".": "[.,]", ":": "(?::|to)", "×": "[×x*·]", "°": "(?:°|degrees?)"}
 def body(a): return a[5:a.rindex(r"\s*$")].replace("[,; ]", r"(?:[,; ]|,?\s*and\b)") if a[0] == "/" else r"\s*".join(SIGNS.get(s, re.escape(s)) for s in re.findall(r"\d+|[a-z]+|\S", a, re.I))
 def freer(q, exact=False):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
-    A = [sure(a) for a in q["accept"] if SAID not in a]
+    A = [sure(a, [w for m in q.get("mis") or [] for w in m[0] if w[0] != "/"]) for a in bare(q["accept"])]
     if exact:   # Mathematics, one exact value: "It is 9:25", "B(4, 4)", "3 to 2", "270 degrees", "21 and 28", but never "about"
         rx = [re.compile(a[1:a.rindex("/")], re.I) for a in A if a[0] == "/"]; own = dict.fromkeys(body(a) for a in A if a[0] == "/" or not any(x.match(a) for x in rx))
         q["accept"] = A + [rf"/^\s*{SAID}(?:(?:now|at)\s+)?(?:an?\s+|[a-z]['’]?\s*(?=\())?(?:" + "|".join(own) + ")" + (r"\s*(?:\$|dollars?)?" if A[0][0] == "$" else "") + r"\s*$/i"]; return

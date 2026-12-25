@@ -79,7 +79,7 @@ QS["11.3"] = {
                     ("It can be switched off to let the door open.", "Yes – a permanent magnet would hold the door shut for ever."), [("It is cheaper than any permanent magnet.", "The key reason is that it can be switched off."),
                                                                                                                        ("It works without electricity.", "An electromagnet needs a current."), ("It is always stronger.", "Strength is not the main reason; switching it off is.")],
                     hint="What happens when a card is accepted?", reason="Electromagnets can be switched on and off.", skill="Reasoning"),
-    "s8u11v3k6": fill("s8u11v3k6q", O, "Give one way to make an electromagnet stronger.", ["more turns", "/(more|extra|add).*(turn|coil|current|cell)|(bigger|larger|higher|increase).*(current)|iron core|steel core|(add|use).*(iron|steel)/i"],
+    "s8u11v3k6": fill("s8u11v3k6q", O, "Give one way to make an electromagnet stronger.", ["more turns", "/(more|extra|add).*(turn|coil|current|cell|batter|volt)|(bigger|larger|higher|stronger|increase).*(current|voltage|batter)|iron core|steel core|(add|use).*(iron|steel)/i"],
                       "Think about the coil, the current and the core.", "More turns, more current, or an iron core."),
     "s8u11v3k7": ex("s8u11v3k7q", "M", O, "Why do scrapyards use electromagnets instead of permanent magnets?",
                     [("they can be switched off", ["switch|turn off|off"]), ("to drop the metal", ["drop|release|let go"])],

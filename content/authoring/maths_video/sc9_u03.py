@@ -56,7 +56,7 @@ QS["3.2"] = {
     "s9u03v2k6": mt("s9u03v2k6q", "M", "O3", "Match each structure to its job.",
                     [("placenta", "passes oxygen, nutrients and antibodies to the fetus"), ("umbilical cord", "connects the fetus to the placenta"), ("amniotic fluid", "cushions the fetus")],
                     hint="Which one also takes away wastes?", reason="Harmful substances can cross the placenta too."),
-    "s9u03v2k7": fill("s9u03v2k7q", "O3", "Name one nutrient that is vital in a pregnant mother's diet.", ["folic acid", "/folic|iron|calcium/i"],
+    "s9u03v2k7": fill("s9u03v2k7q", "O3", "Name one nutrient that is vital in a pregnant mother's diet.", ["folic acid", "/folic|folate|iron|calcium|protein|vitamin|iodine/i"],
                       "One helps the baby's nervous system; one makes blood; one builds bones.", "Folic acid, iron and calcium are vital during pregnancy."),
 }
 
@@ -133,7 +133,7 @@ QS["3.5"] = {
                     [("food/space runs short, so not all can survive or breed", ["food|space|grass|compet|run out|limited"]), ("this is the carrying capacity", ["carrying capacity"])],
                     "As the population grows, food and space become limited, so not every rabbit can survive and breed. The population levels off at the island's carrying capacity.",
                     hint="What runs short as the rabbits multiply?", need=2, skill="Data"),
-    "s9u03v5k6": fill("s9u03v5k6q", O, "Give one example of environmental variation.", ["hydrangea colour", "/hydrangea|muscle|crop|sun|skin|tan|diet|nutrition|soil|exercise/i"],
+    "s9u03v5k6": fill("s9u03v5k6q", O, "Give one example of environmental variation.", ["hydrangea colour", "/hydrangea|muscle|crop|sun|skin|tan|diet|nutrition|soil|exercise|scar|injur|language|accent|weight|body mass|tattoo|pierc|\\bdyed?\\b|hair ?(?:length|cut|style)/i"],
                       "Something the surroundings change, not the genes.", "e.g. hydrangea colour, muscle size or crop height."),
     "s9u03v5k7": mc("s9u03v5k7q", "M", "O5", "Why did insecticide-treated bed nets become less effective at stopping mosquitoes?",
                     ("Resistant mosquitoes survived and bred.", "Yes – natural selection produced resistant mosquitoes."), [("The nets wore out.", "The insecticide itself stopped working against the mosquitoes."),

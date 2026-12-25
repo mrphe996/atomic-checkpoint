@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.join(ROOT, "content", "authoring"))
 mods = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "content", "authoring", "maths_video", "sc[789]_u*.py")))
 idx = json.load(open(os.path.join(ROOT, "web", "media", "mv", "index.json")))
 TYPED = ("short", "cloze")
-words = lambda q: {k: [a for a in v if a[0] != "/"] if k == "accept" else v for k, v in json.loads(json.dumps(q)).items() if k != "id"}
+from film_cards import bare
+words = lambda q: {k: bare(v) if k == "accept" else v for k, v in json.loads(json.dumps(q)).items() if k != "id"}
 numbers = lambda o: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"<[^>]+>|(?<=\d),(?=\d{3})", "", json.dumps(o, ensure_ascii=False))))
 bad, allq, n = [], [], 0
 for name in mods:

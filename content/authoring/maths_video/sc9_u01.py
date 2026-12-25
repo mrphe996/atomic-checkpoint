@@ -41,7 +41,7 @@ QS["1.1"] = {
 # ---------------------------------------------------------------- 1.2 Absorption and transport of water and mineral salts
 AT["1.2"] = {"s9u01v2k1": 11.6, "s9u01v2k2": 24.3, "s9u01v2k3": 37.0, "s9u01v2k4": 47.5, "s9u01v2k5": 79.5, "s9u01v2k6": 108.5, "s9u01v2k7": 119.9}
 QS["1.2"] = {
-    "s9u01v2k1": fill("s9u01v2k1q", "O3", "Give one use of water in a plant.", ["photosynthesis", "/photosynth|mineral|salt|temperature|transpir|germinat|firm|turgid|cool|transport|carr/i"],
+    "s9u01v2k1": fill("s9u01v2k1q", "O3", "Give one use of water in a plant.", ["photosynthesis", "/photosynth|mineral|salt|temperature|transpir|germinat|firm|turgid|cool|transport|carr|support|upright|wilt|(?:mak|produc)\\w*\\s+(?:\\w+\\s+)?(?:food|glucose|sugar)/i"],
                       "Think about food-making, carrying, cooling and seeds.", "Water carries mineral salts, is a raw material for photosynthesis, cools the plant and helps seeds germinate."),
     "s9u01v2k2": cloze("s9u01v2k2q", "O3", "Complete the sentences.", "When water fills the vacuole and pushes against the cell wall, the cell is {0}. Without enough water the cell becomes {1}, and the plant {2}.",
                        [["turgid", "firm"], ["flaccid", "floppy", "soft"], ["wilts", "droops", "wilt"]], "Turgid = firm.", "Full vacuoles → turgid cells → upright plant; too little water → flaccid → wilting."),

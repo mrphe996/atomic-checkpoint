@@ -24,7 +24,7 @@ QS["6.1"] = {
                        [["oxygen"], ["oxide"]], "What does a metal react with in a flame?", "metal + oxygen → metal oxide, e.g. magnesium + oxygen → magnesium oxide."),
     "s8u06v1k4": fill("s8u06v1k4q", O, "Iron reacts slowly with oxygen (and water) over time. What does this form?", ["rust", "iron oxide", "hydrated iron oxide"],
                       "It is orange-brown and flaky.", "Iron slowly reacts to form rust."),
-    "s8u06v1k5": fill("s8u06v1k5q", O, "Name one metal that does not react with oxygen, even when heated.", ["gold", "silver"],
+    "s8u06v1k5": fill("s8u06v1k5q", O, "Name one metal that does not react with oxygen, even when heated.", ["gold", "silver", "platinum"],
                       "They keep their shine – perfect for jewellery.", "Silver and gold do not react with oxygen, even when heated.", mis=[(["copper"], "Copper reacts slowly when heated, forming black copper oxide.")]),
     "s8u06v1k6": ex("s8u06v1k6q", "H", O, "Electrolysis of iron oxide is more expensive than using a blast furnace. When could it still be the better choice? Explain.",
                     [("a blast furnace releases lots of carbon dioxide, a greenhouse gas", ["carbon dioxide|co2|greenhouse"]), ("electrolysis is better when the electricity is from renewable sources", ["renewable|solar|wind|sustainable|green"])],

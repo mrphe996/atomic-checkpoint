@@ -111,8 +111,9 @@ QS["5.4"] = {
     "s9u05v4k6": mt("s9u05v4k6q", "M", O, "Match each solid to its melting point.",
                     [("sulfur", "115 °C"), ("sodium chloride", "801 °C"), ("silicon dioxide", "about 1713 °C"), ("magnesium oxide", "2852 °C")],
                     hint="Small molecules melt at the lowest temperature.", reason="Giant structures need far more energy to break apart.", skill="Data"),
-    "s9u05v4k7": fill("s9u05v4k7q", O, "Sulfur melts at only 115 °C. What type of structure does it have? (two words)", ["simple molecular", "/simple\\s*(molecular|molecules?)|small molecules?|molecular/i"],
-                      "It is made of small, separate molecules.", "Sulfur has a simple molecular structure: weak forces between its molecules break easily.", skill="Data"),
+    "s9u05v4k7": fill("s9u05v4k7q", O, "Sulfur melts at only 115 °C. What type of structure does it have? (two words)", ["simple molecular", "molecular", "/simple\\s*(molecular|molecules?|covalent)|small molecules?/i"],
+                      "It is made of small, separate molecules.", "Sulfur has a simple molecular structure: weak forces between its molecules break easily.", skill="Data",
+                      mis=[(["giant molecular", "giant covalent", "giant ionic", "ionic lattice"], "In a giant structure strong bonds hold everything together, so it melts only when it is very hot. 115 °C is low.")]),
 }
 
 

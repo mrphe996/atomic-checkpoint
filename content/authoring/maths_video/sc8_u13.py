@@ -55,7 +55,7 @@ QS["13.2"] = {
                     [("light passes in, but the lid stops warm air escaping / traps heat", ["trap|escap|lid|stop"]), ("greenhouse gases let sunlight in but trap heat that Earth gives off", ["greenhouse|carbon dioxide|methane|atmosphere"])],
                     "Light passes through the lid and warms the jar, but the lid stops the warm air escaping, so heat builds up. Greenhouse gases let sunlight in but trap some of the heat Earth gives off, keeping it warmer.",
                     hint="What does the lid act like?", need=2),
-    "s8u13v2k7": fill("s8u13v2k7q", "O4", "Name one greenhouse gas.", ["carbon dioxide", "methane", "CO2", "water vapour", "water vapor"],
+    "s8u13v2k7": fill("s8u13v2k7q", "O4", "Name one greenhouse gas.", ["carbon dioxide", "methane", "CO2", "CH4", "water vapour", "water vapor", "nitrous oxide", "ozone"],
                       "One comes from burning fuels; one from farm animals.", "Carbon dioxide and methane are greenhouse gases."),
 }
 
