@@ -172,6 +172,7 @@
         if (!moved) { if (!it.tap || it.tap() === false) choose(it); return; }
         const t = hit(p.x, p.y, it); if (t) dropOn(it, t); else it.back();
       });
+      g.addEventListener('pointercancel', () => { if (!start) return; start = null; g.classList.remove('xp-lift'); lit(null); if (moved) it.back(); });   // the phone takes the finger away: a pinch, a call
       g.addEventListener('keydown', e => { if (!api.demoing && !it.lock && !it.busy) keys(e, () => { if (it.tap && it.tap() !== false) return; if (!it.pick || it.pick() !== false) choose(it, true); }); });
       return it;
     }
@@ -233,7 +234,7 @@
     const gogG = add(S('g', {}, S('path', { d: 'M0 14q0 -14 20 -14h46q20 0 20 14v8q0 14 -18 14h-10q-8 0 -12 -8q-4 8 -12 8h-16q-18 0 -18 -14z', fill: '#BFE3F7', 'fill-opacity': .85, stroke: '#2F3B57', 'stroke-width': 3 }), S('path', { d: 'M0 16h-10M86 16h10', stroke: '#2F3B57', 'stroke-width': 4 })));
     const home = [x + 10, y + 220], face = [x + 27, y + 56];
     const gog = K.item(gogG, { label: 'safety goggles', kind: 'goggles', home });
-    const lbl = add(S('text', { x: x + 52, y: y + 268, 'text-anchor': 'middle', class: 'xp-sm2' }, 'safety goggles'));
+    const lbl = add(S('text', { x: x + 52, y: y + 293, 'text-anchor': 'middle', class: 'xp-sm2' }, 'safety goggles'));
     let on = false;
     const t = K.target(sci, [x - 10, y, 150, 160], { label: 'the scientist', accept: it => it.kind === 'goggles', take: async it => { await K.tween(it, face, 250); it.lock = true; on = true; lbl.remove(); tone('clink'); sci.querySelector('.xp-mouth').setAttribute('d', 'M56 92q14 14 28 0'); api.done('safe', 'Now you can start.'); return true; } });
     return {

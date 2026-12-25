@@ -2783,7 +2783,7 @@ body:has(.xp-bench) .top{position:static}
 .xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:calc(100vh - 16px)}
 .xp-msg{grid-area:1/2}.xp-missions{grid-area:2/2;margin:0}.xp-side,.xp-pass{grid-column:1/-1}
 }
-.xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px;fill:var(--muted)!important}
+.xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px}
 .xp-tap{cursor:pointer;outline:none;transition:transform .15s}
 .xp-tap:hover,.xp-tap:focus-visible{filter:drop-shadow(0 0 6px rgba(1,73,175,.45))}
 .xp-tap:focus-visible{filter:drop-shadow(0 0 2px #0149AF) drop-shadow(0 0 4px #F3BF69)}
@@ -2841,7 +2841,8 @@ body:has(.xp-bench) .top{position:static}
 .xp-cheercard h3{margin:4px 0 6px;font-size:26px}.xp-cheercard p{margin:0 0 10px}
 .xp-cheercard ul{text-align:left;margin:0 0 14px;padding-left:20px;display:grid;gap:4px;font-size:15px}
 #main>.xp-room{animation:none}   /* an animated parent would hold the last card inside it */
-@media (max-width:600px),(orientation:landscape) and (max-height:500px){.xp-cheer{position:fixed;z-index:100;overflow:auto;place-items:normal;padding:56px 16px 16px}.xp-cheercard{margin:auto;max-width:720px}}   /* higher than the bench of a phone: the buttons were cut off */
+@media (max-width:600px),(orientation:landscape) and (max-height:500px){.xp-cheer{position:fixed;z-index:100;overflow:auto;place-items:normal;padding:56px 16px 16px}.xp-cheercard{margin:auto;max-width:720px}   /* higher than the bench of a phone: the buttons were cut off */
+.xp-svg{touch-action:pinch-zoom}}   /* the letters are small on a phone: two fingers may zoom, one finger still drags */
 .xp-badge{width:76px;height:76px;margin:-58px auto 0;border-radius:50%;background:#F3BF69;color:#fff;font-size:46px;line-height:76px;box-shadow:0 0 0 6px #fff,0 0 0 9px #F3BF69;animation:xpspin 1.2s ease-out}
 .xp-cheerbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .xp-confetti i{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:xpfall linear forwards}
@@ -2870,7 +2871,7 @@ body:has(.xp-bench) .top{position:static}
 @keyframes xporbit{to{transform:rotate(360deg)}}
 .xp-flow{animation:xpflow .6s linear infinite}
 @keyframes xpflow{to{stroke-dashoffset:-16}}
-.xp-dark text:not([style]){fill:#C9D3E0!important}
+.xp-dark text:not([style]){fill:#C9D3E0}
 .xp-spin{animation:xporbit 2s linear infinite}
 
 /* plans: 6 months or 1 year */

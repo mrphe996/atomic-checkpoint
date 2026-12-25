@@ -31,9 +31,9 @@
       const e = api.rnd(64, 74) / 100, Y0 = 500, PX = 2, BX = 210, R = 14;
       const st = { h: 100, ball: null, hb: null, rows: {}, busy: false, high: false, low: false };
       // the metre rule (0–200 cm)
-      add(S('rect', { x: 120, y: Y0 - 200 * PX - 6, width: 44, height: 200 * PX + 6, fill: '#FFE9A8', stroke: '#2F3B57', 'stroke-width': 2 }));
-      for (let c = 0; c <= 200; c += 5) { const y = Y0 - c * PX, big = c % 20 === 0; add(S('path', { d: `M164 ${y}h${big ? -16 : -8}`, stroke: '#2F3B57', 'stroke-width': big ? 2 : 1 })); if (big) add(S('text', { x: 142, y: y + 4, 'text-anchor': 'end', class: 'xp-sm2' }, String(c))); }
-      add(S('text', { x: 142, y: Y0 - 200 * PX - 14, 'text-anchor': 'middle', class: 'xp-sm2' }, 'cm'), S('path', { d: `M60 ${Y0}h320`, stroke: '#2F3B57', 'stroke-width': 4 }));
+      add(S('rect', { x: 120, y: Y0 - 200 * PX - 14, width: 44, height: 200 * PX + 14, fill: '#FFE9A8', stroke: '#2F3B57', 'stroke-width': 2 }));
+      for (let c = 0; c <= 200; c += 5) { const y = Y0 - c * PX, big = c % 20 === 0; add(S('path', { d: `M164 ${y}h${big ? -16 : -8}`, stroke: '#2F3B57', 'stroke-width': big ? 2 : 1 })); if (big) add(S('text', { x: 145, y: y + (c ? 4 : -4), 'text-anchor': 'end', class: 'xp-sm2' }, String(c))); }
+      add(S('text', { x: 142, y: Y0 - 200 * PX - 20, 'text-anchor': 'middle', class: 'xp-sm2' }, 'cm'), S('path', { d: `M60 ${Y0}h320`, stroke: '#2F3B57', 'stroke-width': 4 }));
       const ghost = add(S('g', { opacity: 0 }, S('circle', { cx: BX, cy: 0, r: R, fill: '#F28C28', opacity: .35, stroke: '#F28C28', 'stroke-dasharray': '4 3' }), S('path', { d: `M164 ${R}H${BX}`, stroke: '#F28C28', 'stroke-dasharray': '4 4' })));
       const ball = add(S('circle', { cx: BX, cy: Y0 - st.h * PX - R, r: R, fill: '#F28C28', stroke: '#2F3B57', 'stroke-width': 2 }));
       const hS = slider(svg, 40, 560, 200, 40, 200, 10, 100, v => { if (st.busy) return hS.set(st.h, true); st.h = v; ball.setAttribute('cy', Y0 - v * PX - R); ghost.setAttribute('opacity', 0); st.hb = null; }, api, { title: 'drop height', label: 'drop height', unit: ' cm' });

@@ -31,8 +31,8 @@
       const G = graph(svg, 680, 70, 240, 230, [0, 2.8], [0, 4], { xl: 'distance from star (AU)', yl: 'year length (Earth years)', sort: true });
       const COL = ['#3F9BEA', '#E2231A', '#2E8B3E', '#F2A541', '#C79BD0', '#fff'];
       const P = []; let t0 = performance.now(), raf = 0;
-      const maker = K.item(add(S('g', {}, S('circle', { r: 26, fill: '#fff', 'fill-opacity': .01 }), S('circle', { r: 12, fill: '#3F9BEA', stroke: '#fff', 'stroke-width': 2 }))), { label: 'new planet', kind: 'planet', home: [630, 520] });
-      add(S('text', { x: 630, y: 556, 'text-anchor': 'middle', class: 'xp-sm2' }, 'new planet – drag me'));
+      const maker = K.item(add(S('g', {}, S('circle', { r: 26, fill: '#fff', 'fill-opacity': .01 }), S('circle', { r: 12, fill: '#3F9BEA', stroke: '#fff', 'stroke-width': 2 }))), { label: 'new planet', kind: 'planet', home: [650, 520] });
+      add(S('text', { x: 650, y: 556, 'text-anchor': 'middle', class: 'xp-sm2' }, 'new planet – drag me'));
       const info = add(S('text', { x: 800, y: 360, 'text-anchor': 'middle', class: 'xp-lbl2' }, ''));
       function frame(now) {
         const s = (now - t0) / 1000;

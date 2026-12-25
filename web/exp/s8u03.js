@@ -23,7 +23,7 @@
       el.append(svg); const add = (...n) => (svg.append(...n), n[0]);
       add(S('rect', { x: 0, y: 0, width: 960, height: 600, fill: '#DDEFFA' }), S('rect', { x: 0, y: 80, width: 960, height: 440, fill: '#9BCB6B' }), S('rect', { x: 0, y: 520, width: 960, height: 80, fill: '#D8C3A5' }));
       const SH = 640;   // the shade starts here
-      add(S('rect', { x: SH, y: 80, width: 320, height: 440, fill: '#2F5A2A', opacity: .35 }), S('rect', { x: 870, y: 40, width: 30, height: 200, fill: '#7A5230' }), S('circle', { cx: 885, cy: 60, r: 90, fill: '#3E7B2E' }), S('text', { x: 800, y: 500, 'text-anchor': 'middle', class: 'xp-lbl2', style: 'fill:#fff!important' }, 'shade under the tree'), S('text', { x: 320, y: 500, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'open field'));
+      add(S('rect', { x: SH, y: 80, width: 320, height: 440, fill: '#2F5A2A', opacity: .35 }), S('rect', { x: 870, y: 40, width: 30, height: 200, fill: '#7A5230' }), S('circle', { cx: 885, cy: 60, r: 90, fill: '#3E7B2E' }), S('text', { x: 800, y: 500, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'shade under the tree'), S('text', { x: 320, y: 500, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'open field'));
       const nb = notebook(api, 'Results', ['Quadrat', 'Daisies', 'Average per m²']);
       const M = 80;   // 1 m = 80 px
       const plants = [], { pt, near } = dragKit(svg, api);
