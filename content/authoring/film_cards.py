@@ -254,7 +254,7 @@ for st, sid, *lines in (
     (7, "8.2", (43.9, 52.6, "Never taste or touch a chemical to test it.", 71, "Alkalis taste bitter")),
     (7, "8.3", (37.9, 57, "Ask an adult to help. Do not use bleach or cleaning products.", 76, "different household liquids"), (215.1, 222.4, "The results were published in 2017.", 69, "In 2013, a team")),
     (7, "9.4", (48.6, 57.9, "Never try this. Concentrated sulfuric acid burns skin and eyes.", 76, "sulfuric acid with white sugar"), (109.9, 118.3, "Only with your teacher: copper sulfate is harmful.", 77, "Place an iron nail"), (160.1, 168.3, "Watch only. Do not try this test yourself.", 75, "light a wooden splint")),
-    (7, "10.4", (126, 131.7, "True when air resistance is too small to matter.", 60, "hit the ground together")),
+    (7, "10.4", (126, 131.7, "True when air resistance is too small to matter.", 60, "hit the ground together"), (169.4, 179.1, "True when air resistance is too small to matter.", 68, "fall at the same rate, whatever their weight")),
     (7, "11.3", (48.3, 57, LAMPS, 72, "an LED gives 90 percent")),
     (7, "12.1", (169.9, 179.7, "Safe only if the plastic is not broken and your hands are dry.", 77, "touch them safely")),
     (7, "12.4", (102.9, 108.6, "Gravity still pulls them. They float because they fall around Earth with the station.", 68, "Without gravity"), (108.7, 121, "Only trained people do this. Never put electricity on your body.", 70, "electrical muscle stimulation")),
