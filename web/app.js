@@ -1088,7 +1088,7 @@
       if (ask) ask.abort(); const me = ask = new AbortController(); lost = null; live = false; triedBlob = false; if (fresh) { delete vlinks[vfile()]; s.video.src = src0; }
       setVideo(v, s.video, '', me.signal).then(u => { if (me !== ask) return; ask = null; mind(); if (!u) return noFilm(vwhy[vfile()] || 'no link'); s.video.src = u; if (play) v.play().catch(() => { }); syncUi(); }); mind(); syncUi();
     }
-    v._off = () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } lost = 'left'; hush(); clearTimeout(clock); if (ask) ask.abort(); ask = null; v.removeAttribute('src'); v.load(); };   // leaving the lesson stops the request, the download and the voice
+    v._off = () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } lost = 'left'; hush(); clearTimeout(clock); if (ask) ask.abort(); ask = null; v.removeAttribute('src'); v.load(); document.body.classList.remove('nofscroll'); };   // leaving the lesson stops the request, the download and the voice, and ends the page's own full screen (iPhone, FS-BACK-01)
     const src0 = s.video.src;
     let openStop = null, lastSave = 0, seg = null, triedBlob = false, renewed = false, on = false;   // seg: the part being watched again, { to, x } – x: the question to come back to. on: play was pressed; the browser itself stops a film whose link has run out
     player.append(qlayer);
