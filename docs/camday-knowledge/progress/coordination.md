@@ -783,3 +783,11 @@ Technical:
 - `film_patch.py` only replaces the 8 x 8 blocks that differ between the old and the new drawing; every other group of pictures is copied byte for byte. A sentence of the film that stays can move as a whole (`keep`); the tool prints a line when speech goes whose sentence is not replaced.
 - The marking repairs of `marker-celsius-24dec` are joined with an earlier commit of this branch on `marker-celsius-on-codex` (another Claude session, 25 Dec 01:10). Join again with the last commit before anything goes to staging.
 - Not repaired, listed in section 5 of the hand-over file: the same kind of statement in seven other places, 22 guide clips of the fair-test experiments, 536 explanations that pass with a comparison turned round.
+
+## 21. Fourth round: the 20 codes of 25 Dec (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- One line per code (before, after, seconds, test, commit) and what waits for the owner: `progress/ban-giao-25dec.md`. Compared with `d7b84f99`. Still not in staging, nothing on production, no voice recorded, no film sent to a store, no learner record touched.
+- **ESL 2-5 lesson 1.1 still does not play on the trial site**: the trial asks the film gate of production, and that gate is unchanged (`MEDIA-NAME-01`). The code is ready and tested; production's `media` needs the owner's yes. Everything else of the 20 codes can be checked on the trial site.
+- Shared code changed: `shared/grade-core.js` (`saysOnly`, only for questions with `says`), `shared/test-rules.js` (records marked `extra` earn nothing), `api/submit-test.js` (`gate`, also asked by `start-test`), `web/app.js` (player, cards, `.fnote`), `web/qengine.js` (`askWhy`), `web/figures3.js` (parallel lines).
+- `content/authoring/film_cards.py` now also writes pause questions (`stop`), turns pause questions into cards (`spare`) and puts a line on the picture (`note`). Run it after `tools/maths_video/apply.py`: that script brings the film's own pause questions back.
+- Merge into staging only together with a deploy of the staging `api` (gate, points, marker) and with the private key pack: one Maths 7 Unit 6 question has a new number (U08). `api-trial` has it already.
+- The tests used a stand-in film and simulated learners. A real browser on the trial site has not been used in this round.

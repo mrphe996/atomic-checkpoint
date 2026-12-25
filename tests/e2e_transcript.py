@@ -5,6 +5,7 @@ Every film of every course, in the real page: first visit, then after each pause
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &"""
 import os, sys, json
 from playwright.sync_api import sync_playwright
+from _nostory import fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(bool(c)); print(('PASS  ' if c else 'FAIL  ') + m, flush=True)
 SIGNUP = "(async()=>{ await Backend.signUp({email:'words@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); })()"
@@ -29,17 +30,11 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core && window.StudyCore'); pg.evaluate(SIGNUP); pg.wait_for_timeout(1500)
     pg.evaluate("(async()=>{ Backend.devTester(Core.cur().id); await Core.boot(Core.C); })()"); pg.wait_for_timeout(800)   # a tester may open every course
-    tot = [0, 0, 0]; cat = pg.evaluate("fetch('content/catalog.json').then(r => r.json())")
-    for stg in STAGES:
-        films = stops = full = 0; bad = []
-        for u in range(1, 20):
-            if not pg.evaluate(f"fetch('content/stage{stg}-unit{u:02d}.json',{{method:'HEAD'}}).then(r=>r.ok)"): break
-            r = pg.evaluate(UNIT, [stg, u]); films += r['films']; stops += r['stops']; full += r['full']; bad += [f'Unit {u} {x}' for x in r['bad']]
-        tot = [tot[0] + films, tot[1] + stops, tot[2] + full]; ok(not bad and full == films, f'course {stg}: {films} films, {stops} pause questions' + (': ' + '; '.join(bad[:3]) + f' ({len(bad)})' if bad else ''))
+    fakevideo(pg)   # a film with a length: without one the player lets nobody move (PLAYER-STUCK-01)
     # a line of the words is a button for the keyboard too: Enter and Space go to its second, never past the open question
     pg.evaluate("(async()=>{ await Core.switchStage(8); await Core.switchUnit(2); const st = Core.cur(); st.video['2.3'] = { pos: 0, stops: {}, completed: false }; location.hash = '#x'; location.hash = '#v-2-3'; })()"); pg.wait_for_timeout(1200)
     pg.locator('.side .tabs button', has_text='Transcript').click(); go = lambda i, key: (pg.locator('.side .trans p').nth(i).focus(), pg.keyboard.press(key), pg.wait_for_timeout(250), pg.evaluate("[document.querySelector('.player video').currentTime, document.activeElement.closest('.trans') ? 1 : 0]"))[-1]
-    if pg.evaluate("document.querySelector('.player video').readyState") == 0: pg.evaluate("Object.defineProperty(document.querySelector('.player video'), 'currentTime', { value: 0, writable: true })")   # no film on this machine: watch the number only
+    pg.wait_for_function("document.querySelector('.player video').readyState >= 1", timeout=20000)
     a, z = go(3, 'Enter'), go(5, ' '); want = pg.evaluate("Core.sec('2.3').lv.captions.slice(0, 6).map(c => c[0])")
     ok(abs(a[0] - want[3]) < .3 and abs(z[0] - want[5]) < .3 and a[1] and z[1], f'the words answer to Enter and Space, and the place is kept: {a}, {z} for {want[3]}, {want[5]}')
     ok(pg.locator('.side .trans p').first.get_attribute('role') == 'button', 'and a screen reader calls them buttons')
@@ -47,5 +42,13 @@ with sync_playwright() as p:
       const box = () => document.querySelector('.side .trans'), p = box().querySelectorAll('p')[20]; box().scrollTop = 300; p.focus({ preventScroll: true }); await new Promise(r => setTimeout(r, 1700)); document.querySelector('.player video').dispatchEvent(new Event('timeupdate'));
       return [box().contains(p), box().scrollTop, [...box().querySelectorAll('p')].indexOf(document.activeElement)]; }""")
     ok(r == [False, 300, 20], f'drawn again while the film plays, the words stay where the learner was reading {r}')
+    pg.unroute('**/media/mv/**/*.mp4*')   # the words of every lesson: no film is needed
+    tot = [0, 0, 0]; cat = pg.evaluate("fetch('content/catalog.json').then(r => r.json())")
+    for stg in STAGES:
+        films = stops = full = 0; bad = []
+        for u in range(1, 20):
+            if not pg.evaluate(f"fetch('content/stage{stg}-unit{u:02d}.json',{{method:'HEAD'}}).then(r=>r.ok)"): break
+            r = pg.evaluate(UNIT, [stg, u]); films += r['films']; stops += r['stops']; full += r['full']; bad += [f'Unit {u} {x}' for x in r['bad']]
+        tot = [tot[0] + films, tot[1] + stops, tot[2] + full]; ok(not bad and full == films, f'course {stg}: {films} films, {stops} pause questions' + (': ' + '; '.join(bad[:3]) + f' ({len(bad)})' if bad else ''))
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed · {tot[0]} films, {tot[1]} pause questions, {tot[2]} shown in full when finished'); sys.exit(0 if all(LOG) else 1)
