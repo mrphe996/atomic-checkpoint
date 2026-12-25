@@ -63,7 +63,7 @@ test('the learner tries before the words are shown (L10, L24, L28, L46, L48, L54
 });
 test('no feedback says "These is" or "Those is" (L40)', () => { for (const c of L(22, '7.4').cards) for (const q of c.qs) for (const o of q.options || []) assert.doesNotMatch(o.fb || '', /\b(These|Those) is\b/); });
 test('Science 7 9.4: where the film says "Now mix ...", "Hold a lighted splint ...", the picture says that it is something to watch', () => {   // Codex, 25 Dec 2026, part 3: the voice stays until its sentence is recorded again
-  const s = L(7, '9.4'); for (const [said, line] of [[/^Now mix two clear solutions/, /^Watch two clear solutions mix\. Do not try/], [/^Hold a lighted splint/, /^Watch the gas tests\. Do not try/]]) { const at = s.lv.captions.find(c => said.test(c[1]))[0];
+  const s = L(7, '9.4'); for (const [said, line] of [[/^Now mix two clear solutions/, /^Watch two clear solutions mix\. Do not try/], [/^Hold a lighted splint/, /^Watch the gas tests\. Do not try/]]) { const at = (s.lv.captions.find(c => said.test(c[1])) || [])[0]; if (at == null) continue;   // the film has its new sentence
     const n = (s.fnotes || []).find(x => x.from <= at + .1 && x.to > at + 3); assert.ok(n && line.test(n.t), String(said)); assert.ok(s.stops.every(x => !(s.lv.times[x.id] > n.from && s.lv.times[x.id] < n.to)), 'gone before a question'); } });
 test("Lan's home is on the picture before the question about it, and not during it (E103)", () => {
   const s = L(28, '6.7'), n = s.fnotes[0]; assert.ok(n.t.includes(s.rd.paras[0].split('.')[0])); assert.ok(n.from > 20 && n.to - n.from > 20 && n.to < s.lv.times[s.stops[0].id]); });
