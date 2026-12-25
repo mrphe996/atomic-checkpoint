@@ -12,8 +12,8 @@ const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof 
 for (const f of fs.readdirSync(DIR).filter(f => /^stage[1-9]-unit\d+\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(DIR + f, 'utf8')));
 assert.deepStrictEqual(hit, []); console.log(n, 'Science questions, none heats a closed container');
 // SPOKEN-ORDER-01: no film for Stages 1-6 tells a child to touch, cut, hold or light something that burns or carries electricity.
-// WAIT: found on 24 Dec 2026, each needs a new sentence in the guide's voice (tools/film_patch.py); take the line out when its film is repaired.
-const WAIT = ['sc4 2.3 Touch an old bulb, and it is hot!', 'sc4 6.3 Cut a wire open.', 'sc6 2.2 Hold one end of a metal rod in a flame.'];
+// WAIT: lines that still need a new sentence in the guide's voice (tools/film_patch.py); take the line out when its film is repaired. The three of 24 Dec 2026 are repaired.
+const WAIT = [];
 const ORDER = /(?:^|[.!?:;] |\b(?:then|now) )(?:touch|cut|hold|light(?= (?:an?|the|some|your) )|put|stick|poke|open|plug|unplug|pull|bend|grab|pick up)\b[^.?!]*\b(?:hot|flame|fire|candle|match|matches|bulb|wires?|plug|socket|mains|battery|batteries|boiling|kettle|oven|iron)\b/i;
 assert(ORDER.test('Look! Touch the hot pan.') && !ORDER.test('Never touch a hot bulb.') && !ORDER.test('Look at the diagram.'));
 const mv = JSON.parse(fs.readFileSync(new URL('../web/media/mv/index.json', import.meta.url), 'utf8')); let lines = 0; const said = [];

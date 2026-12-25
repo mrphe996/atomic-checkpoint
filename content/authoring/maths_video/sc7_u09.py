@@ -369,6 +369,7 @@ OLD_94 = [None] * 1 + [   # the old recording, line by line (index = the line nu
 ]
 
 L4 = lambda a, b=None: " ".join(OLD_94[a:(b or a) + 1])
+# published film: some of these sentences were replaced on 24 Dec 2026 (orders to do gas tests); after a new render run tools/film_patch.py S17 again
 OLD["9.4"] = ("s7u09_94.mp3", "s7u09_94.srt")
 VIDEOS["9.4"] = [
     SC("idea", "Signs of a reaction",

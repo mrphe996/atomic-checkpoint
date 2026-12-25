@@ -231,7 +231,7 @@ VIDEOS["5.2"] = [
 
 OLD_53 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
           'Solutions are everywhere: lemonade, rubbing alcohol and the saline used in hospitals.',
-          'Concentration tells us how much solute is dissolved in a given amount of solvent.',
+          'Here, concentration is the mass of solute per unit volume of solution.',
           'More solute particles in the same volume means a higher concentration.',
           'Add more sugar to lemonade, and it gets sweeter!',
           'To calculate concentration, divide the mass of the solute by the volume of the solution.',
@@ -266,7 +266,7 @@ L3 = lambda a, b=None: " ".join(OLD_53[a:(b or a) + 1])
 OLD["5.3"] = ("s8u05_5.3.mp3", "s8u05_5.3.srt")
 VIDEOS["5.3"] = [
     SC("idea", "Concentration",
-       S(L3(1, 2), ART("cn", concentration(), 40, 150, 620), HIDE("cn", "high"), NOTE("<b>Concentration</b>: how much solute in a given amount of solvent.", R, 160, 540, on="Concentration", id="k1")),
+       S(L3(1, 2), ART("cn", concentration(), 40, 150, 620), HIDE("cn", "high"), NOTE("<b>Concentration</b>: mass of solute per unit volume of solution.", R, 160, 540, on="concentration", id="k1")),
        S(L3(3, 4), SHOW("cn", "high", on="More"), NOTE("More solute, same volume: <b>higher</b>.", R, 360, 540, color=ORANGE, on="higher", id="k2")),
        ASK("s8u05v3k1", "", "More sugar is dissolved in the same volume of lemonade. What happens to the concentration?"),
        S(L3(5, 6), OUT("cn", at=0.1), OUT("k1", at=0.1), OUT("k2", at=0.1), NOTE("concentration = mass of solute ÷ volume of solution", 140, 170, 1000, color=GREEN, at=0.5),

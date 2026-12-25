@@ -78,8 +78,8 @@ VIDEOS["3.1"] = [
     dict(kind="summary", title="What to remember", steps=[
         dict(say="To remember: times 0.1 is the same as divide by 10. Times 0.01 is the same as divide by 100.", do=[T("• × 0.1 = ÷ 10 · × 0.01 = ÷ 100", x=80, y=170)]),
         dict(say="Divide by 0.1 is the same as times 10. Divide by 0.01 is the same as times 100.", do=[T("• ÷ 0.1 = × 10 · ÷ 0.01 = × 100", x=80, y=250)]),
-        dict(say="Multiplying by a number less than 1 makes the answer smaller.", do=[T("• × a number less than 1 → smaller", x=80, y=330)]),
-        dict(say="Dividing by a number less than 1 makes the answer bigger.", do=[T("• ÷ a number less than 1 → bigger", x=80, y=410)]),
+        dict(say="Start with a positive number. For a factor between zero and one, multiplying makes it smaller.", do=[T("• positive number × factor between 0 and 1 → smaller", x=80, y=330)]),
+        dict(say="And dividing makes it larger.", do=[T("• positive number ÷ factor between 0 and 1 → larger", x=80, y=410)]),
     ]),
 ]
 

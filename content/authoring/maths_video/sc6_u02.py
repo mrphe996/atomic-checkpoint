@@ -63,7 +63,7 @@ VIDEOS["2.2"] = [
        S("Quick question. At what temperature does pure water boil?", T("water boils → ?", x=80, y=290, id="q"), wait=3),
        S("One hundred degrees Celsius!", TICK("q"), B("100 °C", x=80, y=370, color=GREEN))),
     SC("idea", "Conduction",
-       S("Hold one end of a metal rod in a flame. At the hot end, the particles wiggle faster. They bump into their neighbours, and pass the energy along.", ART(RD, rod(), 500, 270, 480), *conduct(RD, 6, on="hot end"), T("particles bump, bump, bump", x=80, y=200, w=420, on="bump")),
+       S("One end of this metal rod is in a flame. At the hot end, the particles wiggle faster. They bump into their neighbours, and pass the energy along.", ART(RD, rod(), 500, 270, 480), *conduct(RD, 6, on="hot end"), T("particles bump, bump, bump", x=80, y=200, w=420, on="bump")),
        S("Step by step, heat moves through the metal, all the way to the cold end. This is called conduction.", B("conduction", x=80, y=290, color=BLUE, on="conduction"))),
     SC("idea", "Conductors and insulators",
        S("Metals let heat through easily. We call them thermal conductors. Wood, plastic, wool and air don't. They are thermal insulators.", T("**thermal conductors**: metals", x=80, y=200, w=440, on="thermal conductors"), T("**thermal insulators**: wood, plastic, wool, air", x=80, y=270, w=440, on="thermal insulators"),

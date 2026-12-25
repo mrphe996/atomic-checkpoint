@@ -1,7 +1,7 @@
 """Sentences of published films that were not right (Codex, 24 Dec 2026): what is said, written and drawn instead. The rest of each film stays as it was.
   python3 tools/film_patch.py <published film> <name> <new film> <clips>     then: python3 tools/film_patch.py publish <name> <new film>
 name = the first row of Codex's list · rows = all rows this film answers · film = folder, course key of the unit file, unit, lesson · code = the project on the day the film was made (its script and film engine draw the old picture again) · data = a later day for the lesson file, where the script needs it
-say = [new recording, second it starts, how much faster] · keep = voice of the film that moves [from, to, new start] · mute = seconds whose old voice goes · caps = [from, to, the subtitles that now start there] · pic = what changes in the pictures · whole = from, to: seconds that take the whole new picture (all but the guide), because an old one moved about there
+say = [new recording, second it starts, how much faster] · keep = voice of the film that moves [from, to, new start] · mute = seconds whose old voice goes · caps = [from, to, the subtitles that now start there] · pic = what changes in the pictures · whole = from, to: seconds that take the whole new picture (all but the guide), because an old one moved about there · win = from, to: only these seconds are drawn again
 base = the film was repaired before: the new sentences go into that version · script = unit and lesson of its script, where the lessons had other numbers
   python3 content/authoring/film_swaps.py     checks the times and lists every change"""
 
@@ -62,6 +62,11 @@ def helium(m=None):
     return SVG(200, 340, f'<circle cx="100" cy="170" r="30" fill="none" stroke="{GREY}" stroke-width="3" stroke-dasharray="8 7"/>{e(140)}{e(200)}{n}' + T("helium 2: full", 100, 320, 19, GREEN))
 
 
+def mark(v, i, old, new):
+    """a mark on the timeline of scene i stands somewhere else (esl.py timeline: 1 = the line NOW, more = future)"""
+    words(v, i, 0, f'x="{20 + old * 580}"', f'x="{20 + new * 580}"')
+
+
 def e27(v): step(v, 4, 3).append(ART("bal", balance(), 540, 420, 490, at=.3)); words(v, 4, 3, "the egg is heavier than the water", "it weighs more than the same volume of water")
 
 
@@ -78,11 +83,19 @@ def e76(v):
     scene(v, 11, "A verb with a human sound"); words(v, 11, 0, " (a human action)", ""); words(v, 11, 1, " (a human action)", ""); words(v, 11, 1, "Groaning is a human action.", "Groaning is a human sound.", y=388)
 
 
-def e99(v): step(v, 8, 1).append(dict(step(v, 8, 1)[0], html="🔎 I **should have called**. I regret not calling.", y=438, at=3.45)); step(v, 8, 2)[0]["y"] = 493
+def e95(v): words(v, 23, 0, "**If** you water the plants, they will grow.", "**If** you don't water the plants, they won't grow."); mark(v, 9, .5, 1); mark(v, 9, .8, 1.25)
+
+
+def e99(v): step(v, 8, 1).append(dict(step(v, 8, 1)[0], html="🔎 I **should have called**. I regret not calling.", y=438, at=3.45)); step(v, 8, 2)[0]["y"] = 493; mark(v, 9, .75, 1)
 
 
 def m62(v):
     step(v, 7, 1)[0].pop("on"); step(v, 7, 1)[0]["at"] = 1; words(v, 7, 1, "0.25", "0.25", at=2.7); words(v, 7, 2, "**×** bigger · **÷** smaller", "positive numbers: **× 10** → larger · **÷ 10** → smaller")
+
+
+def m68(v):
+    side = step(v, 5, 0)[-1]; step(v, 5, 0).extend(dict(side, x1=a, y1=b, x2=440 - a, y2=514 - b) for a, b in ((313, 203), (313, 311)))   # the lines through the other two pairs of opposite sides
+    step(v, 7, 1)[1].pop("on"); step(v, 7, 1)[1].update(at=4.75); words(v, 7, 2, "Only a **square** has diagonal lines.", "Among rectangles, only **squares** have diagonal lines.")
 
 
 def m72(v):
@@ -104,6 +117,11 @@ def s02(v):
 def s03(v):
     words(v, 4, 0, "craters, no air, no water", "craters · no air to breathe · ice in some craters · nothing lives there")
     words(v, 4, 0, '<g data-p="fp">', f'<g data-p="ice"><ellipse cx="300" cy="246" rx="22" ry="13" fill="#CFF3FF" stroke="#7EC8F2" stroke-width="3"/><path d="M288 246l8-5 6 6 9-6" fill="none" stroke="#7EC8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M336 246H372" stroke="#CFF3FF" stroke-width="3"/>{T("ice", 396, 253, 24, "#CFF3FF")}</g><g data-p="fp">'); step(v, 4, 0).extend([HIDE("mc", "ice"), SHOW("mc", "ice", 7.5)])
+
+
+def s05(v):   # with the plastic ruler in the gap no current flows: the dots go with the copper wire and the glow (their path lies in its own group, on top as before)
+    wire = '<path data-p="pWire" d="M70 250 L70 70 L430 70 L430 250 L70 250" fill="none"/>'
+    words(v, 2, 0, wire, ""); words(v, 2, 0, "</svg>", f'<g data-p="dots">{wire}</g></svg>'); step(v, 2, 2)[0]["p"].append("dots")
 
 
 def s19(v): step(v, 0, 0).extend([ART("lh", lamp(), 380, 364, 520, at=.3), dict(a="pa", art="lh", p="heat", kf=[{"opacity": 0, "transform": "translate(0,8px)"}, {"opacity": 1, "transform": "none", "offset": .4}, {"opacity": 0, "transform": "translate(0,-10px)"}], dur=2, rep="end", at=.5, nopoint=True)])
@@ -167,13 +185,13 @@ FILMS = {
     "E85": dict(rows="E85 E86", film=("e7", 27, 2, "2.4"), code="c3f4019d", say=[("E85-1", 136.95, 1), ("E85-2", 139.4, 1), ("E86-1", 278.42, 1)], mute=[(136.2, 142.4), (278.15, 280.9)],
                 caps=[(136.8, 142.2, [[136.91, "The answer is: 13."], [139.35, "Thirteen is in your early teens."]]), (278, 280.9, [[278.4, "Thirteen is in your early teens."]])],
                 pic=lambda v: (words(v, 10, 0, "In your early teens means you are …", "Which age is an example of early teens?"), words(v, 10, 1, "12–14", "13"), words(v, 10, 1, "Early teens means 12 to 14.", "Thirteen is in your early teens."), words(v, 20, 1, "12 to 14 is early teens.", "Thirteen is in your early teens."))),
-    "E95": dict(film=("e7", 27, 9, "9.5"), code="6be5cddd", say=[("E95-1", 283.12, 1.1)], keep=[(285.4, 285.9, 286.06)], mute=[(283, 286.6)], caps=[(283.2, 285.5, [[283.2, "If you don't water the plants, they won't grow."]])], pic=lambda v: words(v, 23, 0, "**If** you water the plants, they will grow.", "**If** you don't water the plants, they won't grow.")),
+    "E95": dict(film=("e7", 27, 9, "9.5"), code="6be5cddd", say=[("E95-1", 283.12, 1.1)], keep=[(285.4, 285.9, 286.06)], mute=[(283, 286.6)], caps=[(283.2, 285.5, [[283.2, "If you don't water the plants, they won't grow."]])], pic=e95),
     "E99": dict(film=("e8", 28, 5, "5.6"), code="51cf0798", say=[("E99-1", 103.25, 1), ("E99-2", 106.55, 1)], mute=[(103, 110.25)], caps=[(103, 110.2, [[103.2, "Criticism judges a choice."], [106.5, "Regret means wishing you had chosen differently."]])], pic=e99),
     "M62": dict(rows="M62 M63", film=("6", 16, 1, "1.1"), code="1f43617b", say=[("M62-1", 173.35, 1.2), ("M62-2", 179.68, 1.25), ("M62-3", 183.4, 1.25)], keep=[(177.2, 180.2, 176.5)], mute=[(173.2, 185.6)],
                 caps=[(173.2, 185.2, [[173.3, "Dividing 2.5 by 10 makes it smaller."], [176.55, "The digits move right: 0.25."], [179.65, "For positive numbers, multiplying by 10 makes them larger."], [183.35, "Dividing by 10 makes them smaller."]])], pic=m62),
     "M66": dict(film=("4", 14, 4, "4.2"), code="6cca0b99", say=[("M66-1", 45.15, 1)], mute=[(45.02, 48.2)], caps=[(45, 48.4, [[45.1, "Counts can match, but they don't have to."]])], pic=lambda v: words(v, 3, 0, "same chance → results **close**", "same chance → counts **can** match, but don't have to")),
     "M68": dict(film=("5", 15, 2, "2.2"), code="1f43617b", say=[("M68-1", 152.86, 1.1), ("M68-2", 156.2, 1.1)], mute=[(152.7, 160.3)], caps=[(152.8, 160.2, [[152.82, "This non-square rectangle has 2 lines of symmetry."], [156.15, "Among rectangles, only squares have diagonal lines of symmetry."]])],
-                pic=lambda v: (step(v, 7, 1)[1].pop("on"), step(v, 7, 1)[1].update(at=4.75), words(v, 7, 2, "Only a **square** has diagonal lines.", "Among rectangles, only **squares** have diagonal lines."))),
+                pic=m68),
     "M69": dict(film=("7", 17, 11, "11.1"), code="8652583b", say=[("M69-1", 281.95, 1.1)], mute=[(281.6, 285.95)], caps=[(281.8, 285.9, [[281.9, "For a linear rule, use the change in y when x increases by one."]])], pic=lambda v: words(v, 15, 3, "• Table: the step in y → the **multiplier** of x", "• Linear rule: change in y when x goes up by 1 → **multiplier**")),
     "M70": dict(film=("7", 17, 11, "11.4"), code="8652583b", say=[("M70-1", 244.42, 1.13)], keep=[(249.3, 253.35, 249.85)], mute=[(244.3, 253.92)], caps=[(244.7, 253.5, [[244.6, "For directly proportional conversions, the graph is a straight line through the origin."], [250, "Read up and across, or across and down, using the scale carefully."]])],
                 pic=lambda v: words(v, 14, 0, "• Conversion graph: a line through **(0, 0)**", "• Directly proportional: a straight line through **(0, 0)**")),
@@ -184,6 +202,7 @@ FILMS = {
     "M84": dict(film=("8", 18, 3, "3.1"), code="11ba98f2", say=[("M84-1", 270.85, 1), ("M84-2", 273.2, 1)], mute=[(270.5, 280)], caps=[(270.6, 280.1, [[270.8, "Start with a positive number."], [273.15, "For a factor between zero and one, multiplying makes it smaller and dividing makes it larger."]])], pic=m84),
     "S02": dict(whole=(101, 108.4), film=("sc3", 3, 5, "5.2"), code="17711a8c", say=[("S02-1", 101.6, 1.24), ("S02-2", 106.1, 1.24)], keep=[(108, 112.6, 108.28)], mute=[(101.52, 112.92)], caps=[(102, 108.2, [[101.95, "Astronauts and their spacecraft fall together as they orbit Earth."], [106.05, "That's why they float."], [108.3, "So Lily's ball came back down because gravity pulled it towards the Earth!"]])], pic=s02),
     "S03": dict(film=("sc3", 3, 6, "6.2"), code="7a7d8b7d", say=[("S03-1", 51.68, 1.25), ("S03-2", 53.66, 1.25)], mute=[(51.55, 55.5)], caps=[(51.6, 55.4, [[51.65, "There is no breathable air."], [53.6, "Some craters hold ice."]])], pic=s03),
+    "S05b": dict(rows="S05", base="S05", win=(54.5, 58.1), film=("sc4", 4, 6, "6.3"), code="f7cb9817", say=[], mute=[], caps=[], pic=s05),   # no new voice: only the drawing
     "S07": dict(film=("sc5", 5, 3, "3.1"), code="8dd077da", say=[("S07-1", 64.42, 1)], mute=[(64.2, 66.4)], caps=[(63.8, 66.3, [[64.35, "Many living things need it."]])]),
     "S09": dict(film=("sc7", 7, 1, "1.1"), code="1b200ab9", say=[("S09-1", 230.95, 1), ("S09-2", 233.4, 1)], mute=[(230.6, 236.4)], caps=[(230.6, 236.3, [[230.9, "Röntgen discovered X-rays."], [233.35, "Marie Curie studied radioactivity."]])], pic=lambda v: words(v, 4, 2, "<b>Marie Curie</b>: radioactivity → X-rays, cancer treatment", "<b>Röntgen</b>: X-rays · <b>Marie Curie</b>: radioactivity")),
     "S10": dict(film=("sc7", 7, 1, "1.4"), code="1b200ab9", say=[("S10-1", 243, 1), ("S10-2", 245.7, 1)], mute=[(242.5, 250.4)], caps=[(242.4, 250.3, [[242.9, "Some cancers can be cured."], [245.65, "Different cancers need different treatments."]])], pic=lambda v: words(v, 5, 0, "No drug yet <b>completely cures</b> cancer.", "Some cancers <b>can be cured</b>, each with its own treatment.")),

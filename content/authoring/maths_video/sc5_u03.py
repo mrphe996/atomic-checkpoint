@@ -20,7 +20,7 @@ VIDEOS["3.1"] = [
        S("Your turn. Why does a gas spread out to fill its container? Pause the video and choose.", pause="v31a", do=[PAUSE("Why does a gas spread out to fill its container?")]),
        S("Its particles are far apart, and move fast in all directions!", OUT(SO), OUT(LI), ART(GA, particles("gas", w=280, h=240), 620, 150, 300), *jiggle(GA, "gas", at=0.2), B("far apart, moving fast", x=80, y=200, w=420, color=GREEN))),
     SC("idea", "Gases in air",
-       S("Air is a mix of gases. We breathe in oxygen. Every living thing needs it.", ART(GA, particles("gas", w=280, h=240), 620, 150, 300), *jiggle(GA, "gas", at=0.1), T("**oxygen**: we breathe it in", x=80, y=200, w=420, on="oxygen")),
+       S("Air is a mix of gases. We breathe in oxygen. Many living things need it.", ART(GA, particles("gas", w=280, h=240), 620, 150, 300), *jiggle(GA, "gas", at=0.1), T("**oxygen**: we breathe it in", x=80, y=200, w=420, on="oxygen")),
        S("Helium is lighter than air, so helium balloons float up!", EMO("🎈", 90, 280, 70, on="Helium"), T("**helium**: lighter than air", x=200, y=300, w=320, on="Helium"))),
     SC("ido", "Watch me",
        S("Watch me weigh a flat football. Then I pump it full of air, and weigh it again. It's heavier! Air has mass.", EMO("⚽", 640, 200, 110, on="football"), EMO("⚖️", 790, 230, 90, on="weigh"),

@@ -145,7 +145,7 @@ W formal | following polite, serious rules for a special event | 🎩
 G Talking about ages | We use nouns (a baby, a teenager) and phrases with in your early / mid / late … to describe ages. | She's a toddler. · He's in his early teens (for example, 13). · My aunt is in her late twenties (27–29). · My grandparents are middle-aged.
 g Lisa's nephew is three months old. He's a ___. | baby | toddler, teenager | 0–1 → a baby.
 g My cousin is 15. She's in her ___ teens. | mid | early, late | 14–16 → mid-teens.
-g My brother is 13. He's in his ___ teens. | early | mid, late | 13 or 14 → early teens.
+g My brother is 13. He's in his ___ teens. | early | mid, late | 13 → early teens.
 g My uncle is 28. He's in his late ___. | twenties | twenty, twelves | 20–29 → twenties.
 g My great-grandmother is 89. She's ___. | elderly | a teenager, middle-aged | 80+ → elderly.
 g My parents are 45 and 48. They're ___. | middle-aged | elderly, teenagers | 40–60 → middle-aged.
