@@ -372,13 +372,13 @@
     if (q.type === 'say' && window.Primary) return window.Primary.say(q, host, o, rec);
     if (q.type === 'repeat') return repeat(q, host, o, rec);
     // card header: which question, how hard, what kind of answer, what it is worth (question codes only for staff)
-    const lvName = o.level || DIFF[q.diff] || q.diff, lvKey = o.levelKey || ('d-' + q.diff);
+    const lvName = o.level || DIFF[q.diff] || q.diff, lvKey = o.levelKey || ('d-' + q.diff), XP = o.xp || [12, 7];   // right first time, right on the second try (a pause question: 10, 5; TestRules.xpOfState)
     const head = o.nested ? el('div', { class: 'qhead2 nested' }, el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type))
       : el('div', { class: 'qhead2' },
         el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '?'), el('span', {}, el('b', {}, o.num ? `Question ${o.num}` : 'Question'), o.of ? el('small', {}, ` of ${o.of}`) : null)),
         el('div', { class: 'qchips' }, el('span', { class: 'qpill ' + lvKey }, el('i', { 'aria-hidden': 'true', style: 'background:' + ({ 'lv-req': '#1F9D5C', 'd-M': '#1F9D5C', 'lv-prac': '#E0A800', 'd-H': '#E0A800', 'lv-adv': '#D64545', 'd-VH': '#D64545', 'lv-ext': '#1C2A3A' }[lvKey] || '#8A94A6') }), lvName), el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type),
           q.adv ? el('span', { class: 'qkind adv' }, '⭐ Advanced') : null,
-          rec.done || o.free ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, rec.tries ? '+7 XP' : '+12 XP'),
+          rec.done || o.free ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, `+${XP[rec.tries ? 1 : 0]} XP`),
           QE.showIds ? el('code', { class: 'qid' }, q.id + ' · ' + q.obj) : null));
     host.append(head, el('p', { class: 'qp' }, q.prompt.replace(/^\* Advanced\.\s*/, '')));
     // Stages 1–2: children who cannot read well yet can hear the question and the answers
@@ -485,7 +485,7 @@
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); shut(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
       add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
-      if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
+      if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = `+${XP[1]} XP`;
       checkBtn.textContent = 'Check again'; lastBad = JSON.stringify(api.get()); o.save(rec);
     };
     return rec;

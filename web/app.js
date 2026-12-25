@@ -127,7 +127,7 @@
       row('+12', 'Get a practice question right first time', '+7 on the second try, +2 for finishing it after that'),
       row('+5', 'Print a worksheet'),
       row('+100', 'Pass a Unit Test'),
-      el('p', { class: 'muted', style: 'margin:6px 0 0' }, 'Each question earns XP once. Question Bank practice counts too, unless you have already done that question.'),
+      el('p', { class: 'muted', style: 'margin:6px 0 0' }, 'Each question earns XP once. Question Bank practice counts too, unless you have already done that question. Review gives no XP: a question done again, or a new one in a lesson you have finished.'),
       el('h4', {}, 'What levels are for'),
       el('p', { style: 'margin:0' }, li.level >= FL ? `You have reached level ${FL}: the end-of-year exams are open to you.` : `Reach level ${FL} to open the end-of-year exams. Each level needs a little more XP than the one before.`),
       el('div', { class: 'xpg-ladder' }, ...ladder)),
@@ -655,7 +655,7 @@
       result.innerHTML = ''; result.append(el('div', { class: 'banner ' + (pct >= 75 ? 'info' : 'adv'), id: 'gapResult' }, el('b', {}, `${pct}% right first time. `), pct >= 75 ? 'Gap fixed – well done!' : 'Not yet – look back at the questions you missed, then try again tomorrow.'),
         el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard')); if (pct >= 75) confetti(); };
     qs.forEach((q, i) => { const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `${i + 1}/${qs.length}`)); m.append(card);
-      QE.practice(q, card, { rec: recs[i], seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first == null) r.first = !!r.ok && r.tries === 1; finish(); } }); });   // the question engine marks rec.done itself
+      QE.practice(q, card, { rec: recs[i], free: true, seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first == null) r.first = !!r.ok && r.tries === 1; finish(); } }); });   // the question engine marks rec.done itself
     m.append(result);
   }
   // ---- streak freezes and friend streaks (every signed-in learner; rules in shared/study-core.js) ----
@@ -799,7 +799,7 @@
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#strengths' }, 'See strengths and weaknesses'), el('a', { class: 'btn ghost', href: '#home' }, 'Back to the dashboard'))));
       if (pct >= 75) confetti(); };
     qs.forEach(({ q, u }, i) => { const card = el('div', { class: 'qcard revq' }); m.append(el('section', { class: 'card tgq', style: `--d:${Math.min(i, 3)}` }, el('p', { class: 'tgsrc' }, el('b', {}, `${i + 1}/${qs.length}`), ` · Unit ${(unitOf(u) || {}).n || ''}`), card));
-      QE.practice(q, card, { rec: recs[i], seed: st.id + 'tg', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first != null) return; r.first = !!r.ok && r.tries === 1;
+      QE.practice(q, card, { rec: recs[i], free: true, seed: st.id + 'tg', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first != null) return; r.first = !!r.ok && r.tries === 1;
         prog.children[i].className = r.first ? 'ok' : 'no';
         const k = `q|${u}|${q.id}`; if (!r.first || rev[k]) rev[k] = SC.grade(rev[k], r.first, T); finish(); } }); });
     m.append(result);
@@ -867,7 +867,7 @@
       if (!q || !markable(q)) { rev[k] = { b: 6, d: 0 }; saveRev(rev); return next(); }   // the question was changed or cannot be marked here: the card retires
       const u = unitOf(a) || {}, rec = { tries: 0 }, qhost = el('div', { class: 'qcard revq' });
       const sh = shell(el('span', { class: 'revsrc' }, u.n ? unitIcon(u.n) : null, u.n ? `Unit ${u.n}` : '', ' ', el('small', {}, u.t || '')), box0, qhost); host.append(sh);
-      QE.practice(q, qhost, { rec, seed: st.id + 'rev', onCheck: onCheck(sh.firstChild, q, rec), save: () => { }, onDone: () => { if (rec.graded) return; rec.graded = true; const c = save(k, !!rec.ok && rec.tries === 1);
+      QE.practice(q, qhost, { rec, free: true, seed: st.id + 'rev', onCheck: onCheck(sh.firstChild, q, rec), save: () => { }, onDone: () => { if (rec.graded) return; rec.graded = true; const c = save(k, !!rec.ok && rec.tries === 1);
         sh.firstChild.append(el('div', { class: 'revfoot' }, after(c), el('button', { type: 'button', class: 'btn primary', id: 'revNext', onclick: leave }, i >= keys.length ? 'Finish' : 'Next card'))); } });
     };
     next();
@@ -1160,13 +1160,13 @@
           !intro && x.review[0] > 1 ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => watchFrom(0, null) }, '⏮ From the start') : null)));
       const qh = el('div'); box.append(qh); qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(watchQ, 0);
       function begin() { asks = x.q; if (again && rec.done) tryAgain(); else start(); }
-      const tryAgain = () => { if (!redo[x.id] || redo[x.id].done) redo[x.id] = {}; QE.practice(x.q, qh, { rec: redo[x.id], seed: st.id, save: () => { }, onDone: () => { } }); };
+      const tryAgain = () => { if (!redo[x.id] || redo[x.id].done) redo[x.id] = {}; QE.practice(x.q, qh, { rec: redo[x.id], free: true, seed: st.id, save: () => { }, onDone: () => { } }); };
       if (again && rec.done) {
         tryAgain();
         box.append(el('button', { class: 'btn primary big', type: 'button', onclick: () => { closeQ(); v.play().catch(() => { }); } }, 'Close & keep watching ▶'));
         return;
       }
-      function start() { QE.practice(x.q, qh, { rec, free: !!rec.extra, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
+      function start() { QE.practice(x.q, qh, { rec, free: !!rec.extra, xp: [10, 5], seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
         onDone: () => {
           rec.done = true; if (rec.everWrong) st.stopsWrong[x.q.id] = true; Core.persist(); openStop = null; drawMarks(); drawSide(); bumpXp(); syncUi();
           const cont = el('button', { class: 'btn primary big shine', type: 'button', id: 'continueVideo', onclick: () => { closeQ(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } v.currentTime = x.t; v.play().catch(() => { }); } }, '▶ Keep watching');
@@ -1592,7 +1592,7 @@
         const i = s.stops.indexOf(x); const rec = Core.stopRec(vs, x.id);
         const box = el('section', { class: 'card stop lcheck' }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `CHECK QUESTION ${i + 1} OF ${s.stops.length}`), rec.done ? el('span', { class: 'chip on' }, '✓ done') : null));
         const qh = el('div'); box.append(qh); body.append(box);
-        QE.practice(x.q, qh, { rec, free: !!rec.extra, seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
+        QE.practice(x.q, qh, { rec, free: !!rec.extra, xp: [10, 5], seed: st.id, save: () => { Core.persist(); }, onCheck: onCheck(box, x.q, rec),
           onDone: () => { rec.done = true; if (rec.everWrong) st.stopsWrong[x.q.id] = true; Core.persist(); xpTick(); drawStatus(); } });
       };
     (stopFor[-1] || []).forEach(addStop);   // "before you read on" questions that come before the first part
@@ -2133,7 +2133,7 @@
       const q = findQ(id); const k = Core.remKey(a, id); const rec = st.rem[k] = st.rem[k] || { tries: 0 };
       if (!q) return;
       const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `Review ${i + 1} of ${a.remed.length} · ${q.obj}`)); m.append(card);
-      QE.practice(q, card, { rec, onCheck: onCheck(card, q, rec), seed: st.id + 'r' + a.n, save: () => Core.persist(), onDone: () => { rec.done = true; Core.persist(); if (!Core.remLeft(st, a).length) render(); } });
+      QE.practice(q, card, { rec, free: true, onCheck: onCheck(card, q, rec), seed: st.id + 'r' + a.n, save: () => Core.persist(), onDone: () => { rec.done = true; Core.persist(); if (!Core.remLeft(st, a).length) render(); } });
     });
   }
   // retired = questions replaced in a content revision, kept only so review lists made before the revision still open
@@ -3217,9 +3217,12 @@
     const rows = Core.INDEX.units.map(u => {
       const res = (st.results || {})[u.id]; const state = Core.S.states[u.id] || {}; const core = u.sections ? u.sections.reduce((a, x) => a + (x.r || 8), 0) : 32;
       const coreDone = Object.entries(state.items || {}).filter(([k, v]) => v && v.done && /r\d+$/.test(k)).length;
-      const open = Core.unitOpen(u.id); const ready = open || coreDone >= core;
+      // lessons and the unit experiment by the rule of the test itself; the index has no codes of the Core questions, so those are counted (a failed paper still to review shows on the unit's own page)
+      const left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, Object.keys(state.rem || {}).length || (u.n === Core.UNO && st.test.attempts.length)), films = left.filter(x => x.kind === 'video').length;
+      const todo = [films ? `${films} lesson${films === 1 ? '' : 's'}` : '', left.length > films ? 'the unit experiment' : ''].filter(Boolean).join(', ');
+      const open = Core.unitOpen(u.id); const ready = open || (coreDone >= core && !left.length);
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100);
-      const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions`));
+      const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${coreDone >= core ? ` · still to do: ${todo}` : ''}`));
       return el('div', { class: 'lbrow trow' + (res ? ' passed' : '') }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit Test ${u.n}`), el('br'), el('small', { class: 'muted' }, u.t)),
         el('span', { class: 'tmeta' }, el('b', {}, `${TestRules.UNIT_MINUTES} min`), el('small', { class: 'muted' }, 'pass above 70%')), el('span', {}, status),
         el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res ? 'result' : 'test')) }, res ? 'Results' : ready ? 'Start' : 'Preview', el('span', { class: 'arr' }, ' →')));
