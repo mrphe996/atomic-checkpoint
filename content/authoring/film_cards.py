@@ -31,6 +31,12 @@ def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
 def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
 def note(stage, lesson, a, b, text, line=None, y=75, said=None): NOTES.append((stage, lesson, a, b, text, line, y, said))
 def read_first(stage, which): READS.extend((stage, *w.split(":")) for w in which.split())
+def wrong(x, fb):   # what the wrong answers of a pause question say
+    for o in x["q"]["options"]:
+        if not o["ok"]: o["fb"] = fb
+def unread(x):   # a pause question without its paragraph: written again below; tools/build_books.py does not print it
+    if "look" in x and "fig" not in x["look"]: del x["look"]; wrong(x, "Not quite – work through the method again.")
+    return x
 
 
 INK = "#1F2A37"
@@ -223,7 +229,7 @@ read_first(28, "3.5-k7:2 4.5-k6:2 4.5-k7:3 4.9-k7:2 5.9-k7:4 6.2-k7:3 7.2-k7:2 7
 read_first(29, "1.1-k1:1 1.2-k1:1 1.4-k1:1 1.7-k1:0 2.2-k1:0 2.3-k1:3 2.5-k1:2 2.9-k1:0 3.2-k1:0+4 3.4-k1:3 3.6-k1:0 3.9-k1:1 4.1-k1:1 4.4-k1:2 4.6-k1:3 5.1-k1:3 5.2-k1:2 5.3-k1:0 5.4-k1:3 5.5-k1:0 6.1-k1:3 6.2-k1:2 6.3-k1:2 6.4-k1:2 6.6-k1:0"
                " 6.7-k1:1 6.9-k1:0+3 7.1-k1:0 7.2-k1:2 7.3-k1:2 7.4-k1:2 7.5-k1:4 7.6-k1:3 7.7-k1:2 7.9-k1:3 8.1-k1:2 8.2-k1:4 8.3-k1:1 8.4-k1:2 8.5-k1:3 8.6-k1:2 8.7-k1:2 8.9-k1:2 9.1-k1:1 9.2-k1:3 9.3-k1:3 9.4-k1:3 9.5-k1:3 9.6-k1:1 9.7-k1:1 9.9-k1:3")
 read_first(29, "1.2-k6:3 1.5-k7:2+4 1.9-k6:2 1.9-k7:4 2.9-k6:2 2.9-k7:4 3.2-k7:4 3.9-k6:2 3.9-k7:3 4.9-k6:4 5.5-k7:4 5.9-k6:2 5.9-k7:4 6.2-k7:4 6.6-k7:4 6.9-k6:2 6.9-k7:4 7.5-k7:4 8.2-k7:1 8.4-k7:4 8.5-k7:2 8.9-k7:4 9.5-k7:4 9.9-k7:3")
-note(29, "1.9", 98.0, 107.2, "First person: I, me, my. Second: you. Third: he, she, they.")   # question 3 asks for "first person"; this film says it only afterwards (English 7 7.9 says it before)
+note(29, "1.9", 98.0, 107.2, "First person: I, me, my.")   # question 3 asks for "first person"; this film says it only afterwards, English 7 7.9 with these words before
 
 # ---------- Science: the guide's voice tells the learner to do something that is only to watch, or never to do. Until the film has its new sentence the picture says the safe thing (said: gone when the film no longer says it; Codex, 25 Dec 2026)
 note(4, "2.3", 107.72, 113.9, "Never touch a hot bulb!", y=68, said="Touch an old bulb")
@@ -236,9 +242,6 @@ note(7, "11.3", 22.46, 27.0, "Do not touch a lamp that is on. It can be hot.", s
 
 def main():
     files, was = {}, {}
-    def wrong(x, fb):   # what the wrong answers of a pause question say
-        for o in x["q"]["options"]:
-            if not o["ok"]: o["fb"] = fb
     def load(st, sid):
         p = os.path.join(ROOT, f"web/content/stage{st}-unit{int(sid.split('.')[0]):02d}.json")
         if p not in files:
@@ -246,8 +249,7 @@ def main():
             for s in files[p][1]["sections"]:
                 for c in s.pop("cards", []): was[st, s["id"], c.get("was")] = c   # a question that was moved on an earlier run
                 s.pop("fnotes", None)
-                for x in s["stops"]:
-                    if "look" in x and "fig" not in x["look"]: del x["look"]; wrong(x, "Not quite – work through the method again.")   # a paragraph of the reading: written again below
+                for x in s["stops"]: unread(x)
         return next(s for s in files[p][1]["sections"] if s["id"] == sid)
     code = lambda st, sid: ("m" if st in (16, 17) else "k" if st < 20 else "e") + f"{st % 10}u{int(sid.split('.')[0]):02d}s{sid.split('.')[1]}"
     def pause(lv, at, tag): after = min(x[0] - at for x in lv["captions"] if x[0] > at); assert .2 < after < 1.3, (tag, at, after)   # a sentence starts soon after it
