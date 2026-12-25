@@ -390,7 +390,7 @@ STOPS = {
             K("O3", "Which sentence is correct?", "It was a three-day festival.", "It was a three-days festival.", "It was a festival three-day.", "three-day before the noun.")],
     "2.4": [K("O4", "In the opening text, how old is a girl at her quinceañera?", "15", "18", "21", "Her fifteenth birthday."),
             K("O4", "Which word means “a young child who is learning to walk”?", "toddler", "teenager", "adult", "toddler."),
-            K("O4", "In your early teens means you are …", "12–14", "16–19", "20–29", "Early teens means 12 to 14."),
+            K("O4", "In your early teens means you are …", "13 or 14", ("16–19", "That is the end of the teens. Early means the first years."), ("20–29", "These are your twenties. Which ages end in -teen?"), "Teens end in -teen: thirteen to nineteen. Early means the first of them: 13 or 14. Twelve is not a teen yet."),
             K("O4", "My uncle is 28. He's in his …", "late twenties", "early twenties", "late teens", "28 is late twenties."),
             K("O4", "My parents are 45 and 48. They're …", "middle-aged", "elderly", "teenagers", "40 to 60 is middle-aged."),
             K("O4", "My great-grandmother is 89. She's …", "elderly", "middle-aged", "a toddler", "Over 80 is elderly."),

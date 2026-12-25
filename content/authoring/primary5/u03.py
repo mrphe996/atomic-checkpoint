@@ -15,9 +15,9 @@ U = Unit(3, 'States and properties of matter', 'Chemistry: materials', 'Gases, t
 
 # =====================================================================================  3.1
 s = U.section('3.1', 'Gases', ['O1']); s.words(V['3.1']); core(s, 'O1', 'O1')
-s.stop(MC('Why does a gas spread out to fill its container?', 'Its particles are far apart and move fast in all directions', [('Its particles are packed tightly', 'That is a solid.'), ('It is heavier than a liquid', 'It is about moving particles.'), ('It is pushed by light', 'Particles move by themselves.')], o='O1'),
+s.stop(MC('Look at the particles of the gas. Why does a gas spread out to fill its container?', 'Its particles are far apart and move fast in all directions', [('Its particles are packed tightly', 'That is a solid.'), ('It is heavier than a liquid', 'It is about moving particles.'), ('It is pushed by light', 'Particles move by themselves.')], o='O1', fig={'kind': 'particles', 'boxes': [{'state': 'solid', 'label': 'solid'}, {'state': 'liquid', 'label': 'liquid'}, {'state': 'gas', 'label': 'gas'}]}),
        MC('How did the pizza smell reach your nose in the next room?', 'The gas particles spread out through the air', [('It travelled through the walls only', 'It spread through the air.'), ('Someone carried it', 'Gases spread by themselves.')], o='O1'))
-s.stop(MC('Which gas do we breathe out?', 'Carbon dioxide', [('Oxygen', 'We breathe oxygen in.'), ('Helium', 'Helium fills party balloons.')], o='O1'),
+s.stop(MC('Which gas does your body add to the air that you breathe out?', 'Carbon dioxide', [('Oxygen', 'Your body takes oxygen out of the air. Which gas does it add?'), ('Helium', 'Helium fills party balloons.')], o='O1'),
        MC('Which gas do people need to breathe in?', 'Oxygen', [('Carbon dioxide', 'We breathe that out.'), ('Helium', 'Helium is not needed for breathing.')], o='O1'))
 s.prac(
  GD('Is each one a solid, a liquid or a gas?', 'State', [('the air in a balloon', 'gas'), ('juice', 'liquid'), ('a pebble', 'solid'), ('steam', 'gas'), ('milk', 'liquid')], o='O1'),

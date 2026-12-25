@@ -65,7 +65,7 @@ NOTES[(3, "3.1")] = L(
       "Multiplying a positive number by a number between 0 and 1 makes it smaller.",
       "Dividing a positive number by a number between 0 and 1 makes it bigger."),
     stops=[
-        (0, num("m8u03s1k01", "Before you read on: 85 × 0.1 = ?", 8.5, "One tenth of 85.", "8.5.", errs=[(850, "× 0.1 makes it smaller.")])),
+        (0, num("m8u03s1k01", "Before you go on: 85 × 0.1 = ?", 8.5, "One tenth of 85.", "8.5.", errs=[(850, "× 0.1 makes it smaller.")])),
         (4, num("m8u03s1k02", "Work out 7 × 0.01.", 0.07, "", "0.07.")),
         (9, num("m8u03s1k03", "Work out 2.3 ÷ 0.1.", 23, "", "23.")),
         (14, mcq("m8u03s1k04", "Quick check: which gives the biggest answer?", [("5 ÷ 0.01", True, "500."), ("5 × 0.01", False, ""), ("5 ÷ 0.1", False, "50.")], "", "")),

@@ -67,7 +67,7 @@ NOTES[(16, "16.1")] = L(
       "For fractions, divide by the total of the group the question is about."),
     stops=[
         (0, mcq("m7u16s1k01", "Before you read on: which table layout records year AND choice?", [("rows for years, columns for choices", True, ""), ("a single list of choices", False, "")], "", "")),
-        (4, num("m7u16s1k02", "From the lunch table: how many students chose salad?", 15, "", "15.")),
+        (4, num("m7u16s1k02", "Look at the salad column. How many students chose salad altogether?", 15, "Add the two numbers in the salad column.", "6 + 9 = 15.", errs=[(6, 'That is only Year 7. Add Year 8, too.'), (9, 'That is only Year 8. Add Year 7, too.')], data={'head': ['', 'Pasta', 'Rice', 'Salad', 'Total'], 'rows': [['Year 7', '14', '10', '6', '30'], ['Year 8', '12', '13', '9', '34']]})),
         (9, num("m7u16s1k03", "Column: 7, ?, 11, total 30. Missing value?", 12, "", "12.")),
         (14, mcq("m7u16s1k04", "Quick check: the grand total should be …", [("the same whether you add the row totals or the column totals", True, ""), ("different", False, "")], "", "")),
     ],

@@ -287,7 +287,7 @@ NOTES[(5, "5.3")] = L(
                 "Think about what makes a rectangle special.", "Equal diagonals.")),
         (4, mcq("m7u05s3k02", "Lines marked with matching arrows are …", [("parallel", True, ""), ("perpendicular", False, ""), ("equal in length", False, "That is shown by ticks.")], "", "Parallel.")),
         (9, num("m7u05s3k03", "A parallelogram has an angle of 64°. What is the angle next to it?", 116, "", "116°.")),
-        (14, mcq("m7u05s3k04", "Quick check: a kite has …", [("one pair of equal opposite angles", True, ""), ("two pairs of parallel sides", False, ""), ("four right angles", False, "")], "", "")),
+        (14, mcq("m7u05s3k04", "Quick check: a kite has …", [("one pair of equal opposite angles", True, ""), ("two pairs of parallel sides", False, "Look at the sides: no side is parallel to another. A parallelogram has two pairs."), ("four right angles", False, "Look at the bottom corner: it is much smaller than a right angle.")], "Fold the kite in your mind along its middle line. Which corners meet?", "Fold the kite along its middle line: the left corner and the right corner meet, so these two angles are equal.", fig={'kind': 'shape', 'pts': [[2, 0], [4, 3], [2, 4.2], [0, 3]], 'ticks': [2, 1, 1, 2]})),
     ],
     practice={
         "req": [

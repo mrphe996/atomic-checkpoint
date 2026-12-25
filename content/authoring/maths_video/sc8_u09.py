@@ -151,7 +151,7 @@ QS["9.2"] = {
     "s8u09v2k2": mc("s8u09v2k2q", "M", O2, "A tall bottle of water has three holes, one above the other. Predict: which jet goes furthest?",
                     ("The jet from the lowest hole.", "Yes – the most water is above it."), [("The jet from the top hole.", "There is the least water above the top hole."), ("The middle jet.", "Compare the water above each hole."), ("All go the same distance.", "The pressure changes with depth.")],
                     hint="Where is there the most water above?", reason="Pressure increases with depth, so the lowest jet is pushed out hardest.", skill="Reasoning"),
-    "s8u09v2k3": fill("s8u09v2k3q", O2, "Use the graph. What is the water pressure at 15 m depth, in kN/m²?", value(150, "kN/m²", "kN/m2", "kPa"), "Every 10 m adds 100 kN/m².", "15 m → 150 kN/m².", skill="Data"),
+    "s8u09v2k3": fill("s8u09v2k3q", O2, "Use the graph. What is the water pressure at 15 m depth, in kN/m²?", value(150, "kN/m²", "kN/m2", "kPa"), "Every 10 m adds 100 kN/m².", "15 m → 150 kN/m².", skill="Data", fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 30, 'step': 5, 'label': 'Depth (m)'}, 'y': {'min': 0, 'max': 300, 'step': 50, 'label': 'Water pressure (kN/m²)'}, 'series': [{'pts': [[0, 0], [10, 100], [20, 200], [30, 300]]}]}),
     "s8u09v2k4": mt("s8u09v2k4q", "M", O2, "Match each design to the reason for it.",
                     [("a dam thicker at the bottom", "water pressure is greatest at the bottom"), ("a submarine's thick hull", "it must resist huge pressure deep down"), ("a diver coming up slowly", "the pressure on the body must change gradually")],
                     hint="Each is about deep water.", reason="Pressure increases with depth."),

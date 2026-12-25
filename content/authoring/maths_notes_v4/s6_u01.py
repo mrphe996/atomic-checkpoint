@@ -63,8 +63,8 @@ NOTES[(1, "1.1")] = L(
       "× moves digits left; ÷ moves digits right.",
       "Compare decimals from the left."),
     stops=[
-        (0, mcq("m6u01s1k01", "Before you read on: who won?", [("Leo (52.307 s)", True, ""), ("Mia (52.37 s)", False, "")], "", "")),
-        (4, num("m6u01s1k02", "In 52.307, what is the 7 worth?", 0.007, "", "")),
+        (0, mcq("m6u01s1k01", "Before you go on: who won?", [("Leo (52.307 s)", True, ""), ("Mia (52.37 s)", False, "")], "", "")),
+        (4, num("m6u01s1k02", "In 52.307, what is the 7 worth? Write it as a decimal.", 0.007, "The 7 is worth 7 thousandths. Which place after the decimal point is that?", "7 thousandths = 0.007.", errs=[(0.07, '0.07 is 7 hundredths. The 7 stands one place further to the right.')])),
         (9, num("m6u01s1k03", "0.475 × 100?", 47.5, "", "")),
         (14, num("m6u01s1k04", "Quick check: 3.2 × 1000?", 3200, "", "")),
     ],
