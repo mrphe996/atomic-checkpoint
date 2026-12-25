@@ -10,7 +10,7 @@ from _nostory import JS as NOSTORY
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MODES = [a for a in sys.argv[1:] if a in ('tap', 'side', 'key', 'drag')] or ['tap', 'side', 'key']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
 UNITS = ONLY or [f's{s}u{u:02d}' for s in range(1, 10) for u in range(1, (14 if s >= 7 else 6) + 1)]
-SIGNUP = re.search(r'^SIGNUP = "(.*)"$', open(os.path.join(ROOT, 'tests/e2e_redo.py')).read(), re.M).group(1).replace('redo@', 'xp@')
+SIGNUP = "(async()=>{ await Backend.signUp({email:'xp@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); Backend.devTester(Core.cur().id); await Core.boot(Core.C); })()"
 FAST = {'s6u01': 2, 's7u06': 1, 's8u02': 1}   # the page's clock runs 6 times as fast, except where the learner has to keep time
 INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.now.bind(performance), raf = requestAnimationFrame.bind(window), later = setTimeout.bind(window), t = () => v + (now() - r) * F;
   window.__fast = f => { v = t(); r = now(); F = f; }; performance.now = t; window.requestAnimationFrame = f => raf(() => f(t())); window.setTimeout = (f, ms, ...a) => later(f, (ms || 0) / F, ...a);
