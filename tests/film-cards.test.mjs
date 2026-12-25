@@ -1,7 +1,7 @@
 // Extra cards beside the lesson films (content/authoring/film_cards.py; Codex check of 24 Dec 2026, L08-L62, M74, M82).
 // 25 Dec 2026: the learner tries first (`do`), what a lesson is about is a pause question, what it is not about may be skipped (`was`), a line of the reading stands on the picture (`fnotes`).
 // A rebuild of a unit drops them: run  python3 content/authoring/film_cards.py  again.
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm'; import { spawnSync } from 'node:child_process';
 const R = new URL('../web/', import.meta.url).pathname, w = { console }; w.window = w; w.self = w; vm.createContext(w);
 w.document = { createElement: () => ({ style: {}, setAttribute() { }, append() { } }) };
 for (const f of ['../shared/grade-core.js', 'figures.js', 'figures2.js', 'figures3.js', 'figures4.js', 'figures5.js', 'figures6.js']) vm.runInContext(fs.readFileSync(R + f, 'utf8'), w);
@@ -160,9 +160,19 @@ test('a line on the picture can be read in its time, stands alone and is gone be
   for (const { st, s } of S) (s.fnotes || []).forEach((n, i, all) => { const at = `${st} ${s.id} "${n.t}"`; assert.ok(n.t.split(/\s+/).length <= 3.2 * (n.to - n.from), `${at}: too long for ${(n.to - n.from).toFixed(1)} s`);
     assert.ok(!all[i + 1] || all[i + 1].from >= n.to, `${at}: two lines at once`); assert.ok(!Object.values(s.lv.times).some(t => t > n.from && t < n.to), `${at}: still there while a question is asked`); }); });
 test('what those films say wrong stands nowhere else in the lesson', () => {
-  const gone = /wood (?:gets|becomes) harder|very tall house with many homes|and more importantly|Leo has ten\b|(?:is|was|almost) no gravity on the space station|written by Kim\.|keep, mention, spend time, stop|Neither of them like spicy|said she has been helped/;
+  const gone = /wood (?:gets|becomes) harder|very tall house with many homes|and more importantly|Leo has ten\b|(?:is|was|almost) no gravity on the space station|written by Kim\.|keep, mention, spend time, stop|Neither of them like spicy|said she has been helped|[Ee]arly teens[^"]{0,30}12 to 14|12–14(?:"| → early teens)/;
   for (const { st, s } of S) if (st > 20) for (const p of ['lesson', 'vocab', 'stops', 'req', 'prac', 'adv', 'more', 'reserve']) { const m = gone.exec(JSON.stringify(s[p] || '')); assert.ok(!m, `${st} ${s.id} ${p}: ${m}`); }
   assert.ok(!L(28, '9.7').stops.some(x => /special ___ me/.test(x.q.prompt) && x.q.options.some(o => o.t === 'for')), '"special for me" is English, too'); });
+test('every line, look and card of film_cards.py stands in the lesson files (after a rebuild or a merge: run it again)', () => { const r = spawnSync('python3', [R + '../content/authoring/film_cards.py', '--check'], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); });
+// two viewers of the repaired films, 25 Dec 2026 (M62, M66, M70 and the same in ten other lessons)
+test('a question that sends the learner to a table, a graph or a key brings it along, because the film is hidden while a question is open (HIDDEN-TABLE-01)', () => {
+  const NAMES = /\b(?:use|look at|read|from) the (?:\w+[ -]){0,3}?(?:tables?|graphs?|charts?|diagrams?|pictures?|keys?|column|row)\b/i, HERE = ['s7u14v2k4q', 'k7u14s2k04', 's9u09v2k2q', 's9u09v2k7q'], Q = {}; let n = 0;   // HERE: the numbers stand in the question itself
+  for (const { st, s } of S) for (const x of s.stops || []) for (const q of [x.q, x.twin]) if (q) { Q[q.id] = q; if (NAMES.test(q.prompt) && !HERE.includes(q.id)) { n++; assert.ok(q.fig || q.data || q.pic || x.look || x.clip, `${st} ${s.id} ${q.id}: "${q.prompt}"`); } }
+  assert.ok(n > 14, `${n} questions`);
+  const read = (id, v, k = 0) => { const p = Q[id].fig.series[0].pts, i = p.findIndex((a, j) => j && (a[k] - v) * (p[j - 1][k] - v) <= 0), [a, b] = [p[i - 1], p[i]]; return +(a[1 - k] + (b[1 - k] - a[1 - k]) * (v - a[k]) / (b[k] - a[k])).toFixed(6); };   // k = 1: from the upright axis
+  for (const [id, v, k, is] of [['m7u11s4k02', 18, 1, 20], ['m6u15s2k04', 6, 0, 112], ['p6u01s2v3', 4, 0, 42], ['s7u08v4k4q', 7, 1, 20], ['s8u09v2k3q', 15, 0, 150]]) { assert.equal(read(id, v, k), is, id); if (Q[id].type === 'num') assert.equal(Q[id].answer, is, id); }
+  for (const [id, row] of [['m4u04s2k02', '6'], ['m3u16s2k02', 'heads']]) assert.equal(Q[id].fig.rows.find(r => r[0] === row)[1].match(/[|/]/g).length, Q[id].answer, id);
+  assert.equal(Q.m7u16s1k02.data.rows.reduce((a, r) => a + +r[3], 0), Q.m7u16s1k02.answer); });
 test('English 1 and 2: an answer to say comes right after its question, or its question stands on the picture (E22)', () => {
   let n = 0; for (const { st, s } of S) if (st === 21 || st === 22) (s.lv?.chapters || []).forEach(([a, name], i, ch) => { if (name !== 'Say it with me') return; const c = s.lv.captions, one = c.find(x => x[0] >= a), before = c.filter(x => x[0] < a).pop(); if (!/^(?:Yes|No), /.test(one[1])) return; n++;
     assert.ok(/^(?:Is|Are|Do|Does|Did|Can|Could|Will|Would|Have|Has|Was|Were|Shall|May) .*\?$/.test(before[1]) || (s.fnotes || []).some(x => x.from <= one[0] + .1 && x.to >= one[0] + 8 && /\?$/.test(x.t)), `${st} ${s.id} at ${one[0]}: "${one[1]}" after "${before[1]}"`); }); assert.ok(n > 5, `only ${n} answers`); });

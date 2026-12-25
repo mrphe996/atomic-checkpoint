@@ -125,7 +125,7 @@ VIDEOS["7.2"] = [
 
 QS["7.2"] = {
     "s7u07v2k1": fill("s7u07v2k1q", O2, "Use the reactivity table. Which would make a ring that stays shiny for years: potassium, iron or gold?", ["gold", "/gold/i"], "Which one hardly reacts at all?", "Gold: it is unreactive, so it does not tarnish or rust.", skill="Application",
-                       mis=[(["iron"], "Iron rusts in air and water."), (["potassium"], "Potassium reacts violently, even with water.")]),
+                       mis=[(["iron"], "Iron rusts in air and water."), (["potassium"], "Potassium reacts violently, even with water.")], data={'head': ['Substance', 'How reactive?'], 'rows': [['potassium', 'very reactive'], ['iron', 'fairly reactive'], ['gold', 'very unreactive']]}),
     "s7u07v2k2": mc("s7u07v2k2q", "M", O2, "Nail A has air and water, B air but no water, C water but no air. Predict: which nails rust?",
                     ("Only A", "Yes – iron needs both oxygen and water."), [("A and B", "B has no water."), ("A and C", "C has no air."), ("All three", "B and C each lack something.")],
                     hint="Rusting needs two things.", reason="Only A has both air (oxygen) and water.", skill="Reasoning"),
@@ -278,7 +278,7 @@ QS["7.4"] = {
                     hint="Can a row slide past a bump?", reason="Different-sized atoms stop layers sliding.", skill="Reasoning"),
     "s7u07v4k3": mt("s7u07v4k3q", "M", O4, "Match each part of the book model to what it represents.", [("a stack of same-sized books", "a pure metal"), ("a few thick books in the stack", "atoms of a different element"), ("pushing the stack", "a force on the metal")],
                     hint="Books stand for atoms.", reason="The model maps books onto atoms and layers."),
-    "s7u07v4k4": fill("s7u07v4k4q", O4, "A statue must stand outside in the rain for 100 years. Use the table: which alloy is the best choice?", ["bronze", "/bronze|stainless/i"], "Look for strong and resists corrosion.", "Bronze: it is strong and resists corrosion, so it lasts outside for centuries (stainless steel would also resist rust).", skill="Application", mis=[(["steel"], "Plain steel rusts in the rain."), (["brass"], "Brass is used for taps; the table gives bronze for strong, corrosion-proof statues.")]),
+    "s7u07v4k4": fill("s7u07v4k4q", O4, "A statue must stand outside in the rain for 100 years. Use the table: which alloy is the best choice?", ["bronze", "/bronze|stainless/i"], "Look for strong and resists corrosion.", "Bronze: it is strong and resists corrosion, so it lasts outside for centuries (stainless steel would also resist rust).", skill="Application", mis=[(["steel"], "Plain steel rusts in the rain."), (["brass"], "Brass is used for taps; the table gives bronze for strong, corrosion-proof statues.")], data={'head': ['Alloy', 'Special properties'], 'rows': [['bronze', 'strong, resists corrosion'], ['sterling silver', 'harder than pure silver'], ['solder', 'low melting point'], ['stainless steel', 'strong, shiny, does not rust']]}),
     "s7u07v4k5": mc("s7u07v4k5q", "M", O4, "Which is the best material for kitchen cutlery: pure iron, stainless steel, pure gold or bronze?",
                     ("stainless steel", "Yes – strong and does not rust."), [("pure iron", "It would rust."), ("pure gold", "Too soft and costly."), ("bronze", "Bronze is fine for statues, but stainless steel is the usual choice for cutlery.")],
                     hint="Strong, and must not rust in water.", reason="Stainless steel is strong and corrosion-resistant.", skill="Reasoning"),

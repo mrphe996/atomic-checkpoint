@@ -172,7 +172,7 @@ NOTES[(15, "15.2")] = L(
         (0, mcq("m6u15s2k01", "Before you read on: sunflower growth needs …", [("a line graph", True, ""), ("a pie chart", False, "")], "", "")),
         (4, num("m6u15s2k02", "Growth from week 3 to 4 (cm)?", 22, "", "")),
         (9, mcq("m6u15s2k03", "Height and arm span → …", [("scatter graph", True, ""), ("line graph", False, "")], "", "")),
-        (14, num("m6u15s2k04", "Quick check: height at week 6?", 112, "", "")),
+        (14, num("m6u15s2k04", "Look at the line graph. How tall is the sunflower at week 6, in centimetres?", 112, "Go up from week 6 to the line. Then go across to the height.", "Up from week 6 to the line, then across: 112 cm.", errs=[(100, 'That is week 5.')], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 6, 'step': 1, 'label': 'Week'}, 'y': {'min': 0, 'max': 120, 'step': 4, 'label': 'Height (cm)'}, 'series': [{'pts': [[0, 10], [1, 22], [2, 40], [3, 60], [4, 82], [5, 100], [6, 112]]}]})),
     ],
     practice={
         "req": [

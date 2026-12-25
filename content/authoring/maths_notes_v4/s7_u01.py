@@ -205,7 +205,7 @@ NOTES[(1, "1.2")] = L(
       "Find the size first, then decide the sign.",
       "Brackets first, then multiply or divide."),
     stops=[
-        (0, num("m7u01s2k01", "Before you read on: each wrong answer is −3 points. Mia has 4 wrong answers. What is her change in score?", -12, "4 lots of −3.", "−3 × 4 = −12.",
+        (0, num("m7u01s2k01", "Before you go on: each wrong answer is −3 points. Mia has 4 wrong answers. What is her change in score?", -12, "4 lots of −3.", "−3 × 4 = −12.",
                 errs=[(12, "She LOSES points, so the change is negative.")])),
         (4, num("m7u01s2k02", "Work out 6 × (−4).", -24, "One negative.", "−24.", errs=[(24, "One negative → negative.")])),
         (9, num("m7u01s2k03", "Find the missing number: ☐ ÷ 5 = −3.", -15, "Undo ÷ 5 by × 5.", "−3 × 5 = −15.", errs=[(15, "The answer must be negative.")])),

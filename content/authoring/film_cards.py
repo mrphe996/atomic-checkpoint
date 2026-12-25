@@ -8,13 +8,12 @@ Codex, 25 Dec 2026: the learner tries first (`alone`: says it aloud or writes it
   note()  one line on the picture: a line of the reading for a pause question that needs it (E103), the key point of the lesson at the end of a film about something else (L37, L39), or the safe thing while the voice says another (said=)
 Codex, second check of 25 Dec 2026: a question about something the film never shows comes after a look (stop(look=)): a picture, a short text and model words or sentences to hear and say; letters in
 [ ] are coloured. "Look again" opens it again. chapters() gives the parts of an older film their name in this lesson.
-  show()  a look before a question that keeps its words, its answer and its id
   read_first()  English 6-9: a question about the reading, which the film does not show, comes after its paragraph ("9.5-k1:0" = lesson 9.5, question 1, rd.paras[0]; "+" = two, only where the answer needs both)
 The second of a card is the start of the pause before a sentence, measured in the sound of the film (so the film never stops inside a word); so are the ends of a clip.
-Run it again after a rebuild of these units (tests/film-cards.test.mjs says so).   python3 content/authoring/film_cards.py"""
-import datetime, json, os, re
+Run it again after a rebuild of these units (tests/film-cards.test.mjs says so).   python3 content/authoring/film_cards.py   (--check: writes nothing, says which files it would change)"""
+import datetime, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-CARDS, STOPS, SPARE, NOTES, NAMES, READS, SHOWS = [], [], [], [], {}, [], []
+CARDS, STOPS, SPARE, NOTES, NAMES, READS, LOOKS = [], [], [], [], {}, [], []
 
 
 def ask(prompt, right, *wrong, why, fig=None):
@@ -31,7 +30,7 @@ def look(text, fig, *say, done=None, first=True): return {"t": text, "fig": fig,
 def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
 def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
 def note(stage, lesson, a, b, text, line=None, y=75, said=None): NOTES.append((stage, lesson, a, b, text, line, y, said))
-def show(stage, lesson, sid, see): SHOWS.append((stage, lesson, sid, see))
+def before(stage, lesson, k, see): LOOKS.append((stage, lesson, k, see))   # a look before a question of the film's own script
 def read_first(stage, which): READS.extend((stage, *w.split(":")) for w in which.split())
 def wrong(x, fb):   # what the wrong answers of a pause question say
     for o in x["q"]["options"]:
@@ -380,53 +379,54 @@ note(29, "9.4", 359.2, 363.5, "Also right if it is still true: he is very happy.
 # ---------- what two viewers found in the repaired films of Science 3-6, Maths and English, and time lines whose "now" stands in the past (FX-B, 26 Dec 2026). The seconds of the old and the new film are the same;
 # most lines are right for both. Each line: from, to, words, y, a piece of the sentence that is said then (the line goes with a film that says it better) or the file of the film (it goes with the next film of this lesson).
 # A line that speaks of the drawing has to go by hand when its scene is drawn again: 4 6.3, 5 3.1, 14 4.2, 15 2.2, 16 1.1, 17 1.2, 17 5.3, 17 11.1, 18 3.1, 21 9.6, 24 5.5, 27 2.4 (121 s)
-CARS, KIND, MASS = "First check the cars. Then go with a grown-up.", "But: good at = skilled, good to = kind.", "The same glass of salt water weighs more."
-SPOT, TWO = "“Now” is at the red line, not at the dot.", "Not every conversion graph does this: 0 °C = 32 °F."
+CARS, KIND, MASS = "Check the cars. Go with a grown-up.", "But: good at = skilled, good to = kind.", "A glass of salt water weighs more."
+SPOT, TWO = "“Now” is at the red line, not at the dot.", "Not for every conversion: 0\u00a0°C\u00a0=\u00a032\u00a0°F."
 for st, sid, *lines in (
-    (3, "6.2", (10.9, 16, "At the same time each night, it is in a new place.", 77, "It travels across the sky"), (106.1, 111.2, "Each night it is a little further round the Earth.", 77, "Nadia watched the Moon orbiting")),   # the way across the sky in one night comes from the turning Earth
-    (4, "6.1", (80.2, 83, "No electricity flows through the rubber band.", 77, "sc4/6-1.mp4?v=7303413")),   # the dots of the current run on
+    (3, "6.2", (10.9, 16, "Each night it is in a new place.", 77, "It travels across the sky"), (106.1, 111.2, "Each night it moves a little further.", 77, "Nadia watched the Moon orbiting")),   # the way across the sky in one night comes from the turning Earth
+    (4, "6.1", (80.2, 83, "The rubber band stops the electricity.", 77, "sc4/6-1.mp4?v=7303413")),   # the dots of the current run on
     (4, "6.3", (123.2, 128.7, "Special rubber gloves and boots, not wool or leather.", 70, "Electricians wear rubber gloves")),   # the picture: knitted gloves and a leather boot
-    (5, "3.1", (80.3, 91, "Think of dry soil in this jar. Water goes in. Bubbles come up.", 70, "Pour water onto dry soil"), (99.7, 103.4, "Fizzy drink: the bubbles are carbon dioxide.", 50, "the bubbles in fizzy drinks")),   # over the wrong label "vinegar"
-    (6, "2.2", (82.7, 86.9, "Heat goes through plastic only very slowly.", 76, "The heat can't get through it")),
+    (5, "3.1", (80.3, 91, "Think of dry soil in this jar. Water goes in. Bubbles come up.", 70, "Pour water onto dry soil"), (99.7, 103.4, "This is a fizzy drink.", 50, "the bubbles in fizzy drinks")),   # over the wrong label "vinegar"
+    (6, "2.2", (82.7, 86.9, "Heat goes through plastic very slowly.", 76, "The heat can't get through it")),
     (14, "4.2", (82.4, 97.2, "New question: 50 coin flips, heads 26, tails 24. Are heads and tails equally likely?", 31, "50 coin flips: heads 26")),   # over the answer of the question before ("no")
-    (15, "2.2", (115.2, 132.3, "New question: How many lines of symmetry does an equilateral triangle have?", 30, "does an equilateral triangle have")),   # over the answer of the question before ("6")
+    (15, "2.2", (115.2, 132.3, "The 6 is for the hexagon. Now look at the triangle.", 77, "does an equilateral triangle have")),   # the answer of the question before ("6") stays on the picture
     (16, "1.1", (44.6, 49.3, "52 is 5 tens and 2 ones.", 62, "Each place is worth 10 times"), (131, 132.9, "4.05: four point zero five", 62, "4.05!"), (146.1, 159.5, "What is the 8 worth in 6.184?", 65, "Pause here if you need more time")),
     (17, "1.2", (219.7, 225.6, "Start at −7. Move 2 to the right: −5.", 58, "start at negative 7"), (256.8, 261.3, "5 × (−4) = −20", 79, None)),   # the subtitle covers the numbers
-    (17, "5.3", (56.8, 66.8, "The yellow triangle is a set square. A protractor is a half circle.", 74, "Remember how to use a protractor"), (161, 172.6, "A and B are the bottom corners. D is above A, C is above B.", 77, "draw the side A B")),
+    (17, "5.3", (56.8, 66.8, "The yellow triangle is a set square. A protractor is a half circle.", 74, "Remember how to use a protractor"), (161, 171.8, "A and B are the bottom corners. D is above A, C is above B.", 77, "draw the side A B")),
     (17, "11.1", (260.4, 265.9, "x = 1: 3 × 1 + 4 = 7. So y = 3x + 4.", 64, "When x is 1, 3 x is 3")),   # the picture: "3x · 3 + 4 = 7"
     (17, "11.4", (56.6, 61.3, TWO, 82, "It is a straight line through 0, 0"), (244.8, 249.3, TWO, 60, "a conversion graph is a straight line"), (244.6, 249.9, "Directly proportional: double the dollars, and the euros double, too.", 60, "directly proportional")),
     (18, "3.1", (250.5, 254.6, "5 ÷ 0.01 = 500 is the biggest. Then 50, then 0.05.", 55, "The biggest is 5 divided by 0.01")),   # the marks lie on the numbers
     (21, "8.2", (217.6, 230.4, CARS, 77, "Green means go"), (342.5, 359.3, CARS, 77, "We walk across the road")),
-    (21, "9.6", (113.1, 136.3, "1 bee, 2 bees, 3 bees", 77, "Bees.")),   # the picture of "bees" is one bee
+    (21, "9.6", (113.1, 135.9, "1 bee, 2 bees, 3 bees", 77, "Bees.")),   # the picture of "bees" is one bee
     (23, "4.4", (61.6, 65.1, MASS, 78, "Because salt water is heavier than fresh water"), (116.1, 119.8, MASS, 78, "Because salt water is heavier than fresh water")),
     (24, "1.2", (122.3, 126.8, "“Loves to swim” is right, too. Here we practise -ing.", 72, "We need swimming"), (138.3, 144.9, "Also right: She loves to swim. But only: She enjoys swimming.", 72, "After enjoy, love and like")),
     (24, "5.5", (35, 38, "A volcano is one kind of mountain.", 77, "Mountain: a very high hill")),
     (26, "6.1", (161.2, 165.8, KIND, 70, "Some adjectives are always followed by the same preposition"), (448.9, 453.4, KIND, 70, "Some adjectives always take the same preposition")),
     (26, "7.4", (164.7, 173.4, "Most take one, but some take two: covered in snow, covered with snow.", 72, "the same preposition every time")),
     (26, "7.5", (151.3, 157.2, "Rhyme: the same end sound (say, day). Rhythm: the beat you can clap.", 70, "rhyming words to give the poem rhythm")),
-    (27, "2.4", (121, 133.1, "Ages: baby 0–1, toddler 1–2, teenager 13–19, middle-aged about 40–60, elderly over 80", 45, "Here is a life line"),   # over the drawing: elderly before NOW, inside middle-aged
-        (136.9, 142, "Early teens: 13 or 14. Twelve is not a teen yet.", 72, "Early teens means 12 to 14"), (278.4, 280.9, "Early teens: 13 or 14, not 12.", 77, "12 to 14 is early teens")),
-    (27, "3.2", (127.8, 135.9, "Ancient Egypt ended long ago. Today is the red line NOW.", 27, "e7/3-2.mp4?v=17065507")),
+    (27, "2.4", (121, 133.1, "Ages: baby 0–1 → toddler 1–2 → teenager 13–19 → adult → middle-aged 40–60 → elderly 80+", 43, "Here is a life line"),   # over the drawing: elderly before NOW, inside middle-aged
+        (136.9, 142, "Early teens: 13 or 14. Twelve is not a teen.", 72, "Early teens means 12 to 14"), (278.4, 280.9, "Early teens: 13 or 14, not 12.", 77, "12 to 14 is early teens")),
+    (27, "3.2", (127.8, 131.5, "Ancient Egypt ended long before NOW.", 27, "e7/3-2.mp4?v=17065507"), (131.7, 135.9, "“Today” is at the red line, not at the dot.", 27, "e7/3-2.mp4?v=17065507")),
     (27, "4.2", (118.8, 131.3, "“Today” is at the red line, not at the dot.", 27, "e7/4-2.mp4?v=16793341")),
     (27, "5.2", (125.6, 130.7, SPOT, 27, "e7/5-2.mp4?v=16469572")),
-    (27, "5.6", (131.8, 142.2, "“Now” is the red line. The flight on 21 December is in the future.", 27, "e7/5-6.mp4?v=16671530")),
+    (27, "5.6", (131.8, 137.8, SPOT, 27, "e7/5-6.mp4?v=16671530"), (138, 142.2, "21 December comes after the red line.", 27, "e7/5-6.mp4?v=16671530")),
+    (27, "7.2", (98.8, 102.8, KIND, 70, "Some adjectives are always followed by the same preposition")),
     (27, "8.1", (123.1, 125.3, "“Now” is the red line.", 27, "e7/8-1.mp4?v=15756216")),
     (28, "1.4", (107.2, 114.2, SPOT, 27, "e8/1-4.mp4?v=14421247")), (28, "3.6", (103.1, 108.5, SPOT, 27, "e8/3-6.mp4?v=14688146")), (28, "7.4", (106.7, 111.5, SPOT, 27, "e8/7-4.mp4?v=15018866")), (28, "8.3", (111.1, 113.1, "“Now” is the red line.", 27, "e8/8-3.mp4?v=14565042")),
-    (29, "1.3", (111.8, 117.3, "“Now” is the red line. “Arranged” is after it, in the future.", 27, "e9/1-3.mp4?v=14864977"))):
+    (29, "1.3", (111.8, 117.3, "“Now” is the red line. “Arranged” comes after it.", 25, "e9/1-3.mp4?v=14864977"))):
     for a, b, text, y, part in lines: note(st, sid, a, b, text, y=y, said=part)
 NIGHT = scene(196, boxes=[[10, 8, 460, 150, "#1B2740"]], ovals=[[356, 83, 54, 54, "#E3E6EB"], [372, 83, 38, 50, "#5A6272"]], lines=[[158, y, 292, 83 + (y - 83) * 1.6, "#FFE08A", 3] for y in (62, 83, 104)], art=[["@torch", 96, 83, 116]], text=[["torch", 96, 182, 20], ["ball", 356, 182, 20]])   # the side towards the torch is bright
 box = lambda x, dx, y, h, *d: [[x, y, x + 150, y], [x + 150, y, x + 150 + dx, y - h], [x + 150 + dx, y - h, x + dx, y - h], [x + dx, y - h, x, y], [x, y, x + 150 + dx, y - h, "#D64545", 4], [x + 150, y, x + dx, y - h, "#3B7DD8", 4]]   # four sides (6 m = 150) and both diagonals
 BEDS = scene(226, lines=box(36, 44, 152, 76) + box(284, 0, 152, 88), text=[["6 m", 111, 174, 16], ["3.5 m", 26, 106, 16], ["6 m", 359, 174, 16], ["3.5 m", 459, 110, 16], ["diagonals: 8.3 m, 5.2 m", 128, 206, 16], ["diagonals: 6.9 m, 6.9 m", 359, 206, 16]], tags=[["A", 133, 32], ["B", 359, 32]])
-show(3, "6.2", "v62b", look("The room is dark. A ball makes no light of its own. We shine a torch on it, and now we can see one side: the ball reflects the light.", NIGHT))
-show(21, "8.2", "8.2-k2", look("Look at the three pictures. Listen, then point.", scene(190, art=[["@trafficlight", 90, 74, 124], ["@shop", 240, 74, 124], ["@sky", 390, 74, 124]], text=[["traffic light", 90, 166, 22], ["shop", 240, 166, 22], ["sky", 390, 166, 22]]), "Find the traffic light.", "Find the shop.", "Find the sky.", done="👉 I found them"))   # the story shows no traffic light before the green man
-show(17, "11.4", "11.4-k2", look("How to change $40 with the graph: start at 40 dollars, go up to the line, then across to the euros. You read €36.", {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Dollars ($)"}, "y": {"min": 0, "max": 54, "step": 2, "label": "Euros (€)"},
+before(3, "6.2", "v62b", look("The room is dark. A ball makes no light of its own. We shine a torch on it, and now we can see one side: the ball reflects the light.", NIGHT))
+before(21, "8.2", "8.2-k2", look("Look at the three pictures. Listen, then point.", scene(190, art=[["@trafficlight", 90, 74, 124], ["@shop", 240, 74, 124], ["@sky", 390, 74, 124]], text=[["traffic light", 90, 166, 22], ["shop", 240, 166, 22], ["sky", 390, 166, 22]]), "Find the traffic light.", "Find the shop.", "Find the sky.", done="👉 I found them"))   # the story shows no traffic light before the green man
+before(17, "11.4", "11.4-k2", look("How to change $40 with the graph: start at 40 dollars, go up to the line, then across to the euros. You read €36.", {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Dollars ($)"}, "y": {"min": 0, "max": 54, "step": 2, "label": "Euros (€)"},
      "series": [{"pts": [[0, 0], [60, 54]], "dots": False}, {"pts": [[40, 0], [40, 36], [0, 36]], "dash": True, "dots": False}]}))
 card(17, "5.3", 56.48, ask("The four sides of a flower bed are right: 6 m and 3.5 m. The gardener measures the diagonals: 7.2 m and 6.7 m. Is the bed a rectangle?", "No: the two diagonals are not equal.", ("Yes: all four sides are right.", "A leaning shape can have the same four sides. Look at shape A."), ("You can only tell with a protractor.", "The diagonals are enough. Compare the two numbers."),
      why="In a rectangle the two diagonals are equal. 7.2 m and 6.7 m are different, so this bed leans a little.", fig=BEDS), see=look("The coloured lines are the diagonals: they join opposite corners. Both shapes have the same sides. In shape A one diagonal is longer than the other. In shape B, the rectangle, they are equal.", BEDS))   # the film speaks of the diagonals and draws none
 
 
 def main():
-    files, was = {}, {}
+    files, was, late = {}, {}, []
     def load(st, sid):
         p = os.path.join(ROOT, f"web/content/stage{st}-unit{int(sid.split('.')[0]):02d}.json")
         if p not in files:
@@ -451,7 +451,7 @@ def main():
     for st, k, ps in READS:   # the text as the lesson has it now
         s = load(st, k.split("-")[0]); x = next(x for x in s["stops"] if x["id"] == k); x["look"] = {"t": "\n".join(s["rd"]["paras"][int(p)] for p in ps.split("+")), "do": "I have read it ▶", "first": True}
         wrong(x, "The text gives another answer. Look again.")   # "Look again" is also the name of the button
-    for st, sid, k, see in SHOWS: next(x for x in load(st, sid)["stops"] if x["id"] == k)["look"] = see
+    for st, sid, k, see in LOOKS: next(x for x in load(st, sid)["stops"] if x["id"] == k)["look"] = see
     for st, sid, a, b, text, line, y, said in NOTES:
         s = load(st, sid)
         if said and said not in s["lv"]["src"] and not any(said in c[1] and a - .3 < c[0] < b for c in s["lv"]["captions"]): continue
@@ -471,8 +471,9 @@ def main():
     for p, (raw, d) in files.items():
         sep, how = next((x, h) for h in (str, tidy) for x in ((",", ":"), (", ", ": ")) if raw.rstrip("\n") == h(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written, its small numbers too
         out = how(json.dumps(d, ensure_ascii=False, separators=sep)) + ("\n" if raw.endswith("\n") else "")
-        if out != raw: open(p, "w", encoding="utf-8").write(out)
+        if out != raw: late.append(os.path.basename(p)); "--check" in sys.argv or open(p, "w", encoding="utf-8").write(out)
     print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", len(READS), "after a paragraph of the reading,", sum(len(x.get("fnotes", [])) for _, d in files.values() for x in d["sections"]), "lines on a picture,", len(files), "unit files")
+    if late and "--check" in sys.argv: sys.exit("not up to date, run film_cards.py again: " + " ".join(late))
 
 
 if __name__ == "__main__": main()

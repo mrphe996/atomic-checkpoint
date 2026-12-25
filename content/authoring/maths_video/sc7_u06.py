@@ -412,7 +412,7 @@ QS["6.4"] = {
                     [("A colourless gas like oxygen.", "Oxygen is in a different group."), ("A liquid like mercury.", "Its neighbours in the group are solids."), ("Impossible to say anything at all.", "The group pattern lets you predict.")],
                     hint="Look at the elements above and below the gap.", reason="Germanium's properties lie between silicon's and tin's, as Mendeleev predicted.", skill="Reasoning"),
     "s7u06v4k4": fill("s7u06v4k4q", O5, "Use the Periodic Table: is sulfur (S) a metal or a non-metal?", ["non-metal", "nonmetal", "non metal", "a non-metal", "/non[\\s-]?metal/i"],
-                      "Find S: is it left or right of the zigzag line?", "Sulfur is right of the line: a non-metal.", skill="Reasoning", mis=[(["metal", "a metal"], "Find S: it is to the right of the zigzag line.")]),
+                      "Find S: is it left or right of the zigzag line?", "Sulfur is right of the line: a non-metal.", skill="Reasoning", mis=[(["metal", "a metal"], "Find S: it is to the right of the zigzag line.")], fig={'kind': 'sciPeriodic'}),
     "s7u06v4k5": mc("s7u06v4k5q", "M", O5, "A mystery element is shiny, conducts electricity well and bends without breaking. Predict: where is it in the Periodic Table?",
                     ("On the left of the zigzag line, with the metals.", "Yes – these are typical properties of a metal."),
                     [("On the right of the zigzag line.", "That side has the non-metals: dull, poor conductors, brittle."), ("In group 18.", "Group 18 elements are unreactive gases."),

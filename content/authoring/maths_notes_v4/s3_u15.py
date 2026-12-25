@@ -164,7 +164,7 @@ NOTES[(15, "15.2")] = L(
       "Check both rules."),
     stops=[
         (0, mcq("m3u15s2k01", "Before you read on: we could sort by…", [("colour and shape", True, ""), ("smell", False, "")], "", "")),
-        (4, mcq("m3u15s2k02", "Where does a blue circle go in the Venn diagram?", [("outside", True, ""), ("overlap", False, "")], "", "")),
+        (4, mcq("m3u15s2k02", "Where does a blue circle go in the Venn diagram?", [("outside", True, ""), ("overlap", False, "")], "", "It is not red and it is not a square, so it stays outside both circles.", fig={'kind': 'venn', 'sets': ['red', 'square'], 'a': ['red ●'], 'ab': ['red ■'], 'b': ['blue ■']})),
         (9, mcq("m3u15s2k03", "Venn (even / more than 10): 12 goes…", [("overlap", True, ""), ("outside", False, "")], "", "")),
         (14, mcq("m3u15s2k04", "Quick check: a red square goes…", [("the overlap", True, ""), ("red only", False, "")], "", "")),
     ],
