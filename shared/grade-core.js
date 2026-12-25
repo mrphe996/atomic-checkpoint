@@ -269,13 +269,13 @@
      (two tanks, two lamps), and each is read for its meaning: about which one, which quantity, more or less, how much, said or denied, a mere fact or the cause. Full marks only when every word is known, every
      statement true and the cause a real one; who misses the main point is wrong; of anybody else the page asks the reason (REASON-ONLY-01, REASON-CAUSE-01). */
   function statements(c, txt) {   // the answer in the marks of says.py: "A, its deeper than B" is [A] [+#d > B]
-    let t = c.fix.reduce((x, [mark, words, flags]) => x.replace(new RegExp(words, flags || 'gi'), mark), plain(txt)).toLowerCase().replace(/\b(is|are|was|were|do|does|did|has|have|could|would|should|ca|wo)nt\b/g, "$1n't");
+    let t = c.fix.reduce((x, [mark, words, flags]) => x.replace(new RegExp(words, flags || 'gi'), mark), plain(txt)).toLowerCase().replace(/\b(is|are|was|were|do|does|did|has|have|could|would|should|ca|wo)'?n'?t\b/g, "$1n't");
     t = CONTR.reduce((x, [re, w]) => x.replace(re, w), t).replace(/'s\b|['"“”]/g, '').replace(/=>|->|→/g, ' so ').replace(/=/g, ' means ').replace(/>/g, ' more than ').replace(/</g, ' less than ').replace(/[&+]/g, ' and ')
-      .replace(/([a-z\d])-(?=[a-z\d])/g, '$1 ').replace(/:/g, ' |: ').replace(/\.(?!\d)|[;!?()\n–—-]/g, ' |b ').replace(/,/g, ' |, ').replace(/ *(?:%|per ?cent)/g, '% ').replace(/\b(\d+) ?(?:w|watts?)\b/g, ' $1& ')
+      .replace(/([a-z\d])-(?=[a-z\d])/g, '$1 ').replace(/:/g, ' |: ').replace(/\.(?!\d)|[;!?()\n–—-]/g, ' |b ').replace(/,/g, ' |, ').replace(/ *(?:%|per ?cent(?![a-z]))/g, '% ').replace(/\b(\d+) ?(?:w|watts?)\b/g, ' $1& ')
       .replace(/\b(\d+(?:\.\d+)?|one|two) ?(c?)(?:m|entimet(?:re|er)s?|met(?:re|er)s?)\b(?! ?2)/g, (m, n, cm) => ` ${(NUMW[n] || +n) / (cm ? 100 : 1)}$ `).replace(/[^a-z\d.%$&|:, ]/g, ' ');
     const known = [...new Set(JSON.stringify(c.words).replace(/(\w+)s\?/g, '$1 $1s').match(/[a-z]{4,}/g))];
-    t = ` |b ${t} `.replace(/[a-z]{5,}/g, w => { if (known.includes(w)) return w; let best = 3, hit = w;   // a slip of the pen is read as the nearest known word with the same first letter
-      for (const k of known) { const d = lev(w, k); if (k[0] !== w[0] || d > (Math.min(k.length, w.length) > 7 ? 2 : 1) || otherIdea(w, k)) continue; let n = 0; while (k[n] === w[n]) n++; if (d - n / 20 < best) { best = d - n / 20; hit = k; } }
+    t = ` |b ${t} `.replace(/[a-z]{4,}/g, w => { if (known.includes(w)) return w; let best = 3, hit = w; const letters = x => [...x].sort().join('');   // a slip of the pen is read as the nearest known word with the same first letter; four letters may only change places ("tahn")
+      for (const k of known) { if (k[0] !== w[0] || Math.abs(k.length - w.length) > 2 || w.length < 5 && letters(k) !== letters(w)) continue; const d = lev(w, k); if (d > (Math.min(k.length, w.length) > 7 ? 2 : 1) || otherIdea(w, k)) continue; let n = 0; while (k[n] === w[n]) n++; if (d - n / 20 < best) { best = d - n / 20; hit = k; } }
       return hit; }).replace(/\s+/g, ' ');
     t = c.words.reduce((x, [mark, words]) => x.replace(new RegExp(` (?:${words})(?= )`, 'g'), ' ' + mark).replace(/ +/g, ' '), t);
     for (let u = ''; u !== t;) { u = t; t = t.replace(/([+-]) ([+-])/, (m, a, b) => (a === b ? '+' : '-')); }   // "much less" is less, "less shallow" is more
@@ -296,20 +296,21 @@
       const nots = (x.match(/!/g) || []).length, denied = nots === 1, bare = !/[#_\d=~*+-]/.test(x), signs = x.match(/[+-]/g), same = /=/.test(x), [, size, unit] = x.match(/([\d.]+)([%$&])/) || [], one = re => [...new Set((x.match(re) || []).map(s => s[1]))].sort().join('');
       // about whom: a name, "which" the last one named, "it" the one spoken of, who cannot be compared with itself
       if (me && !(c.pick && seen && nots && bare)) who = me; else if (!me && by === 'w') who = (before.match(/[AB]/g) || [who]).pop(); else if (!me && cmp === who) who = other(cmp);
-      const n = me || who, named = me || cmp; before = p; seen = seen || !!named; reason = reason || /[cxr]/.test(by); if (!p) return true;
+      const n = me || who, named = me || cmp; before = p; seen = seen || !!named; reason = reason || /[cxr]/.test(by); if (!p) return true; if (odd && !named) return false;   // "it" may be something in the part that was not understood
       if (x.replace(/[AB@!=~*]|[+-]?[#_].|[\d.]+[%$&]|[+-]/g, '').trim() || nots > 1 || />/.test(x) || me === cmp || names.some(m => m !== me) && bare || same && nots) return false;
       // which quantity, and how much of it: v = 1 more, -1 less, 0 the same, null only named
       let q = one(/#./g) || one(/_./g), v = same ? 0 : signs ? (signs.filter(s => s === '-').length % 2 ? -1 : 1) : null; if (unit === '&') return true; if (unit === '$' && !signs && !/#/.test(x)) q = 'd';
       const matter = /~/.test(x) || mattered && denied && v === null; mattered = matter;   // "depth matters, width does not"
+      if (matter && q === c.main) q = '';   // "… decides the pressure"
       if (!q && c.pick && !matter && !size) { if (!named && v === null) return !denied; q = c.main; if (v === null) v = 1; }   // "A", "not B", "A has more"
       else if (!q) { if (bare && !denied) return true; if (!about) return false; q = about; if (bare) v = last || 1; }   // "the LED only 10%", "an LED does not": what was spoken of before
-      if (by === 'k' && [...q].some(idea) && (n === 'A' || v !== null)) return false;   // "although it is deeper": the reason stands on the wrong side
+      if (by === 'k' && [...q].some(idea) && (n === 'A' || v !== null || size)) return false;   // "although it is deeper": the reason stands on the wrong side
       if (c.pick && q.length === 2 && q.includes(c.main)) {   // "pressure increases with depth": both go the same way, or it is not true
         q = q.replace(c.main, ''); reason = true; about = q; const up = matter || v === null ? !denied : v > 0 === !denied && !same;
         if (never(q)) { if (!matter || !denied) no.add(q); } else if (!note(up, q)) hint.add(false);
         if (me && !matter && signs && !signs.includes('-') && !denied) say(c.main, me, 1); return true;
       }
-      if (q.length > 1) return false; about = q; last = v; if (q !== c.main) reason = true;
+      if (q.length > 1 || signs && signs.includes('+') && signs.includes('-')) return false; about = q; last = v; if (q !== c.main) reason = true;
       if (matter) { if (idea(q) || !denied) note(idea(q) === !denied, q); return true; }
       if (role === 'x') { if (idea(q)) no.add(q); return true; }   // "not because it is narrower"
       if (role && never(q)) no.add(q);   // true or not, it is not the cause
@@ -323,12 +324,13 @@
       else { v = v === null ? -1 : denied ? -v : v; if (c.pick && q === c.main && !named && v && (!seen || v > 0 && (yes.has(q) || no.has(q)))) return true; ok = say(q, n, v); }
       if (named && q !== c.main && (n === 'A' ? ok : !ok || never(q))) hint.add(n === 'A'); return true;
     };
-    for (const s of statements(c, txt)) if (!read(s)) odd = true;
-    for (const k in share) { const v = share[k], h = share[k[0] + 'h']; if (v <= 0 || v >= 100 || k[1] !== 'h' && h != null && v + h !== 100) odd = true; if (k[0] === 'A') note(v > 50 === c.is[k[1]] > 0, k[1]); }   // all the energy of one lamp goes somewhere
-    if (useful('A') != null && useful('B') != null) note(useful('A') < useful('B'), 'e');   // two lamps are compared, never added up
-    if (c.pick && !yes.has(c.main) && !no.has(c.main)) hint.forEach(h => note(h, c.main));
+    const list = statements(c, txt), rest = list.map(s => s.p).join(' ').trim(), noise = !/[^a-z ]/.test(rest) && rest.split(' ').length >= (plain(txt).match(/[a-z]+/gi) || []).length;   // "zzz": not one word is known
+    for (const s of list) if (!read(s)) odd = true;
+    for (const k in share) { const v = share[k], h = share[k[0] + 'h']; if (v <= 0 || v >= 100 || k[1] !== 'h' && h != null && !near(v + h, 100)) odd = true; if (k[0] === 'A') note(v > 50 === c.is[k[1]] > 0, k[1]); }   // all the energy of one lamp goes somewhere
+    if (useful('A') != null && useful('B') != null) { if (useful('A') < useful('B')) yes.add('e'); else odd = true; }   // two lamps are compared, never added up
+    if (c.pick && !yes.has(c.main) && !no.has(c.main)) hint.forEach(h => (h || !odd) && note(h, c.main));
     const hits = c.need.map(s => [...s].some(q => yes.has(q))), main = yes.has(c.main), anti = no.has(c.main), ok = !odd && !no.size && (c.pick ? main && (!reason || hits.every(Boolean)) : hits.every(Boolean));
-    return { ok, hits, sure: main && !anti, wrong: !ok && (anti && !main || !c.pick && no.size > 0 && !hits.some(Boolean)), fb: [...no].map(q => c.fb[q]).filter((f, i, a) => f && a.indexOf(f) === i) };
+    return { ok, hits, sure: main && !anti, wrong: !ok && (noise || anti && !main || !c.pick && !odd && no.size > 0 && !hits.some(Boolean)), fb: [...no].map(q => c.fb[q]).filter((f, i, a) => f && a.indexOf(f) === i) };
   }
   function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
@@ -403,7 +405,7 @@
       }
       case 'explain': {
         const now = ms(q), txt = now ? String(r || '').replace(UNSURE, ' ') : String(r || ''), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
-        const said = q.says && saysOnly(q.says, txt), hits = said ? said.hits : q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
+        const said = q.says && saysOnly(q.says, String(r || '')), hits = said ? said.hits : q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
         const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
         if (said && !out.ok && !said.wrong) out.ask = true;
         else if (said && said.wrong && said.fb.length) out.fb.push(...said.fb);
