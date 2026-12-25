@@ -241,7 +241,7 @@ VIDEOS["14.3"] = [
        S(L3(13), OUT("q1", at=0.1), OUT("a1", at=0.1), NOTE('2. Name the four shapes of galaxies.', 200, 160, 880, color=YEL, id="q2", at=0.6), wait=3),
        S(L3(14), NOTE('Spiral, elliptical, lenticular and irregular.', 200, 290, 880, color=GREEN, id="a2", on="Answer")),
        S(L3(15), OUT("q2", at=0.1), OUT("a2", at=0.1), NOTE("3. Why does a comet's tail point away from the Sun?", 200, 160, 880, color=YEL, id="q3", at=0.6)),
-       ASK('s8u14v3k6', "", "Which way does a comet's tail always point?"),
+       ASK("s8u14v3k6", "", "Why does a comet's tail point away from the Sun? Because the Sun's ______ pushes the gas and dust away."),
        S(L3(16), NOTE("The Sun's radiation pushes the dust away.", 200, 290, 880, color=GREEN, id="a3", on="Answer")),
        S(L3(17), OUT("q3", at=0.1), OUT("a3", at=0.1), NOTE("4. What causes Earth's magnetic field?", 200, 160, 880, color=YEL, id="q4", at=0.6)),
        ASK('s8u14v3k7', "", 'Match each to its description.'),
