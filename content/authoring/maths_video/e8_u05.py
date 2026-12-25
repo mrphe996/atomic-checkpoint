@@ -225,7 +225,7 @@ PLAN = {
     meaning="We use should have or shouldn't have plus a past participle to criticise past actions or to say we regret them. Ought to have means the same as should have.",
     cues=[("Criticism judges a choice.", "They **should have acted**."),
           ("Regret means wishing you had chosen differently.", "We **shouldn't have waited**.")],
-    timeline=dict(marks=[(0.25, "the past", "#2F6FEB", "dot"), (0.75, "now", "#E8590C", "dot")], say=[
+    timeline=dict(marks=[(0.25, "the past", "#2F6FEB", "dot"), (1, "now", "#E8590C", "dot")], say=[
         ("Something happened, or didn't happen, in the past.", "They didn't act."),
         ("Now we criticise it or regret it.", "They should have acted.")]),
     form=[("Should have plus past participle.", "We **should have acted**."),

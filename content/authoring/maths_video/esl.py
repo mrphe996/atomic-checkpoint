@@ -320,7 +320,8 @@ def videos(stage, unit, skip=()):
 
 # ------------------------------------------------------------------ Lower Secondary grammar videos (Stage 7–9), hand-written per grammar point
 def timeline(marks):
-    """a past → now → future line; marks = [(position 0–1, label, colour, kind)] kind 'dot' (a finished moment) or 'span' (from a point up to now)"""
+    """a past → now → future line; marks = [(position, label, colour, kind)] 0 = long ago, 1 = the line NOW, up to 1.35 = future; kind 'dot' (one moment) or 'span' (from a point up to now)"""
+    assert all(pos >= 1 for pos, label, *_ in marks if label in ("now", "today")), ("now stands on the line NOW", marks)   # the films of ESL 7 3.2, 4.2, 5.2, 5.6, 8.1, ESL 8 1.4, 3.6, 7.4, 8.3 and ESL 9 1.3 still show it in the past
     out = ['<svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,Arial,sans-serif" font-size="22">',
            '<line x1="20" y1="90" x2="830" y2="90" stroke="#0E1B3D" stroke-width="4"/><path d="M830 78l22 12-22 12z" fill="#0E1B3D"/>',
            '<line x1="600" y1="60" x2="600" y2="120" stroke="#E0483E" stroke-width="5"/><text x="600" y="150" text-anchor="middle" fill="#E0483E" font-weight="700">NOW</text>',

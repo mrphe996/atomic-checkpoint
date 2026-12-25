@@ -186,7 +186,7 @@ PLAN = {
     meaning="The zero conditional is for things that are always true. The first conditional is for real possibilities in the future. Unless means if not.",
     cues=[("Zero conditional: if plus present, present.", "If plants **don't get** light, they **die**."),
           ("First conditional: if plus present, will plus verb.", "If it **rains**, we **won't need** to water.")],
-    timeline=dict(marks=[(0.5, "now", "#2F6FEB", "dot"), (0.8, "future result", "#D9480F", "dot")], say=[
+    timeline=dict(marks=[(1, "now", "#2F6FEB", "dot"), (1.25, "future result", "#D9480F", "dot")], say=[
         ("The condition is possible now or soon.", "If farmers use drones …"),
         ("The result is in the future.", "… they will save time.")]),
     form=[("Always true: if plus present, present.", "If you heat ice, it **melts**."),

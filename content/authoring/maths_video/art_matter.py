@@ -116,7 +116,6 @@ def tester():
     """battery, bulb and a gap (x 230–290 at the top) where each test material goes; current flows along pWire when it conducts"""
     return svgv("40 16 440 284", f'''
       <path d="{P_WIRE}" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path data-p="pWire" d="M70 250 L70 70 L430 70 L430 250 L70 250" fill="none"/>
       <g><rect x="170" y="226" width="160" height="50" rx="8" fill="#3D4A66" {SW}/><rect x="330" y="240" width="14" height="22" fill="{GREY}" {SW}/>{label(250, 260, "battery", size=19, fill="#fff")}</g>
       <g data-p="glow" data-o="50% 50%"><circle cx="430" cy="150" r="54" fill="{YEL}" opacity=".55"/></g>
       <circle cx="430" cy="150" r="30" fill="#FFF8DC" {SW}/><path d="M418 150 q6 -12 12 0 t12 0" fill="none" stroke="{INK}" stroke-width="3"/>
@@ -124,7 +123,8 @@ def tester():
       <g data-p="stick"><rect x="214" y="58" width="92" height="24" rx="10" fill="{WOOD}" {SW}/>{label(260, 40, "lolly stick", size=19)}</g>
       <g data-p="ruler"><rect x="212" y="58" width="96" height="24" rx="3" fill="#7BC6E8" {SW}/>{label(260, 40, "plastic ruler", size=19)}</g>
       <g data-p="copper"><path d="M222 70 H298" stroke="#C8742E" stroke-width="10" stroke-linecap="round"/>{label(260, 40, "copper wire", size=19)}</g>
-      <g data-p="band"><ellipse cx="260" cy="70" rx="38" ry="12" fill="none" stroke="#E0483E" stroke-width="7"/>{label(260, 40, "rubber band", size=19)}</g>''')
+      <g data-p="band"><ellipse cx="260" cy="70" rx="38" ry="12" fill="none" stroke="#E0483E" stroke-width="7"/>{label(260, 40, "rubber band", size=19)}</g>
+      <g data-p="dots"><path data-p="pWire" d="M70 250 L70 70 L430 70 L430 250 L70 250" fill="none"/></g>''')
 
 
 def test_with(art_id, item, conducts, **k):
@@ -134,6 +134,7 @@ def test_with(art_id, item, conducts, **k):
     if conducts:
         acts += [PA(art_id, "glow", [{"opacity": 0, "transform": "scale(.6)"}, {"opacity": 1, "transform": "scale(1)"}], 0.6, fill="forwards", nopoint=True, **k),
                  FLOW(art_id, "pWire", n=10, color=YEL, lap=3, rep="end", r=7, nopoint=True, **k)]
+    else: acts.append(PA(art_id, "dots", [{"opacity": 1}, {"opacity": 0}], 0.3, fill="forwards", nopoint=True, **k))   # the current of the conductor before it stops
     return acts
 
 
