@@ -3,6 +3,7 @@ Run: python3 /home/claude/web/test/rangeserver.py web &  then  python3 tests/e2e
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
 from family_help import account, permissions
+from _nostory import testkeys
 
 BASE = os.environ.get('BASE', 'http://localhost:8765/')
 SHOTS = os.environ.get('SHOTS', '/tmp/e2e_shots'); os.makedirs(SHOTS, exist_ok=True)
@@ -37,7 +38,7 @@ def newpage(b, mobile=False):
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     # lesson videos are not in the repository (git-ignored; the live site streams them through the media gate), so their 404 here is expected
     pg.on('response', lambda r: pg.errs.append(f'{r.status} {r.url}') if r.status >= 400 and not r.url.endswith('favicon.ico') and not (r.status == 404 and '/media/mv/' in r.url and '.mp4' in r.url) else None)
-    pg.add_init_script(HELPERS)
+    pg.add_init_script(HELPERS); testkeys(pg, 'stage7-unit03')
     return ctx, pg
 
 def h(pg): return pg.evaluate('location.hash')
