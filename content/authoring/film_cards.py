@@ -8,11 +8,12 @@ Codex, 25 Dec 2026: the learner tries first (`alone`: says it aloud or writes it
   note()  one line on the picture: a line of the reading for a pause question that needs it (E103), the key point of the lesson at the end of a film about something else (L37, L39), or the safe thing while the voice says another (said=)
 Codex, second check of 25 Dec 2026: a question about something the film never shows comes after a look (stop(look=)): a picture, a short text and model words or sentences to hear and say; letters in
 [ ] are coloured. "Look again" opens it again. chapters() gives the parts of an older film their name in this lesson.
+  read_first()  English 6-9: a question about the reading, which the film does not show, comes after its paragraph ("9.5-k1:0" = lesson 9.5, question 1, rd.paras[0]; "+" = two, only where the answer needs both)
 The second of a card is the start of the pause before a sentence, measured in the sound of the film (so the film never stops inside a word); so are the ends of a clip.
 Run it again after a rebuild of these units (tests/film-cards.test.mjs says so).   python3 content/authoring/film_cards.py"""
 import datetime, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-CARDS, STOPS, SPARE, NOTES, NAMES = [], [], [], [], {}
+CARDS, STOPS, SPARE, NOTES, NAMES, READS = [], [], [], [], {}, []
 
 
 def ask(prompt, right, *wrong, why, fig=None):
@@ -29,6 +30,7 @@ def look(text, fig, *say, done=None, first=True): return {"t": text, "fig": fig,
 def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
 def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
 def note(stage, lesson, a, b, text, line=None, y=75, said=None): NOTES.append((stage, lesson, a, b, text, line, y, said))
+def read_first(stage, which): READS.extend((stage, *w.split(":")) for w in which.split())
 
 
 INK = "#1F2A37"
@@ -212,6 +214,17 @@ spare(22, "7.4", "4.2-k2")   # what Mum buys first
 # ---------- English Stage 8: the film starts with the second sentence of Lan's account; the first pause question asks about the first one
 note(28, "6.7", 24.75, 51.3, "The account begins: “My name is Lan and I live in Bac Kan.”", "My name is Lan and I live in Bac Kan.")
 
+# ---------- English Stages 6-9: questions about the reading, which the film does not show (READ-FIRST-01). First the 102 first questions, then 34 near the end of a film
+read_first(26, "4.5-k1:0 5.3-k1:1 6.4-k1:1 6.5-k1:9+10")
+read_first(27, "5.9-k1:0 9.1-k1:1 9.2-k1:0 9.5-k1:0 9.7-k1:1 9.9-k1:0")
+read_first(28, "1.2-k1:0 1.5-k1:1 1.6-k1:0+1 1.7-k1:1 2.5-k1:0 2.6-k1:0 2.9-k1:1 3.2-k1:0 3.4-k1:1 3.7-k1:2 4.1-k1:3 4.2-k1:1 4.6-k1:0 4.7-k1:0 4.9-k1:1 5.1-k1:1 5.2-k1:2 5.3-k1:2+4 5.4-k1:1 5.6-k1:1 5.9-k1:0"
+               " 6.3-k1:2 6.5-k1:0 6.6-k1:1 7.1-k1:1 7.3-k1:0+2 7.4-k1:0 7.6-k1:2 8.1-k1:1 8.2-k1:1 8.3-k1:0 8.4-k1:2 8.6-k1:0 8.9-k1:0 9.2-k1:0 9.3-k1:0 9.4-k1:2 9.5-k1:1 9.6-k1:3 9.7-k1:0 9.9-k1:3")
+read_first(28, "3.5-k7:2 4.5-k6:2 4.5-k7:3 4.9-k7:2 5.9-k7:4 6.2-k7:3 7.2-k7:2 7.9-k7:4 9.7-k6:2 9.9-k7:3")
+read_first(29, "1.1-k1:1 1.2-k1:1 1.4-k1:1 1.7-k1:0 2.2-k1:0 2.3-k1:3 2.5-k1:2 2.9-k1:0 3.2-k1:0+4 3.4-k1:3 3.6-k1:0 3.9-k1:1 4.1-k1:1 4.4-k1:2 4.6-k1:3 5.1-k1:3 5.2-k1:2 5.3-k1:0 5.4-k1:3 5.5-k1:0 6.1-k1:3 6.2-k1:2 6.3-k1:2 6.4-k1:2 6.6-k1:0"
+               " 6.7-k1:1 6.9-k1:0+3 7.1-k1:0 7.2-k1:2 7.3-k1:2 7.4-k1:2 7.5-k1:4 7.6-k1:3 7.7-k1:2 7.9-k1:3 8.1-k1:2 8.2-k1:4 8.3-k1:1 8.4-k1:2 8.5-k1:3 8.6-k1:2 8.7-k1:2 8.9-k1:2 9.1-k1:1 9.2-k1:3 9.3-k1:3 9.4-k1:3 9.5-k1:3 9.6-k1:1 9.7-k1:1 9.9-k1:3")
+read_first(29, "1.2-k6:3 1.5-k7:2+4 1.9-k6:2 1.9-k7:4 2.9-k6:2 2.9-k7:4 3.2-k7:4 3.9-k6:2 3.9-k7:3 4.9-k6:4 5.5-k7:4 5.9-k6:2 5.9-k7:4 6.2-k7:4 6.6-k7:4 6.9-k6:2 6.9-k7:4 7.5-k7:4 8.2-k7:1 8.4-k7:4 8.5-k7:2 8.9-k7:4 9.5-k7:4 9.9-k7:3")
+note(29, "1.9", 98.0, 107.2, "First person: I, me, my. Second: you. Third: he, she, they.")   # question 3 asks for "first person"; this film says it only afterwards (English 7 7.9 says it before)
+
 # ---------- Science: the guide's voice tells the learner to do something that is only to watch, or never to do. Until the film has its new sentence the picture says the safe thing (said: gone when the film no longer says it; Codex, 25 Dec 2026)
 note(4, "2.3", 107.72, 113.9, "Never touch a hot bulb!", y=68, said="Touch an old bulb")
 note(4, "6.3", 58.29, 63.0, "Look at the drawing. Never cut a wire.", y=68, said="Cut a wire open")
@@ -223,6 +236,9 @@ note(7, "11.3", 22.46, 27.0, "Do not touch a lamp that is on. It can be hot.", s
 
 def main():
     files, was = {}, {}
+    def wrong(x, fb):   # what the wrong answers of a pause question say
+        for o in x["q"]["options"]:
+            if not o["ok"]: o["fb"] = fb
     def load(st, sid):
         p = os.path.join(ROOT, f"web/content/stage{st}-unit{int(sid.split('.')[0]):02d}.json")
         if p not in files:
@@ -230,6 +246,8 @@ def main():
             for s in files[p][1]["sections"]:
                 for c in s.pop("cards", []): was[st, s["id"], c.get("was")] = c   # a question that was moved on an earlier run
                 s.pop("fnotes", None)
+                for x in s["stops"]:
+                    if "look" in x and "fig" not in x["look"]: del x["look"]; wrong(x, "Not quite – work through the method again.")   # a paragraph of the reading: written again below
         return next(s for s in files[p][1]["sections"] if s["id"] == sid)
     code = lambda st, sid: ("m" if st in (16, 17) else "k" if st < 20 else "e") + f"{st % 10}u{int(sid.split('.')[0]):02d}s{sid.split('.')[1]}"
     def pause(lv, at, tag): after = min(x[0] - at for x in lv["captions"] if x[0] > at); assert .2 < after < 1.3, (tag, at, after)   # a sentence starts soon after it
@@ -243,6 +261,9 @@ def main():
         if clip: x["clip"] = film(st, clip)
         if see: x["look"] = see
         s["stops"] = sorted([y for y in s["stops"] if y["id"] != k] + [x], key=lambda y: lv["times"][y["id"]])
+    for st, k, ps in READS:   # the text as the lesson has it now
+        s = load(st, k.split("-")[0]); x = next(x for x in s["stops"] if x["id"] == k); x["look"] = {"t": "\n".join(s["rd"]["paras"][int(p)] for p in ps.split("+")), "do": "I have read it ▶", "first": True}
+        wrong(x, "The text gives another answer. Look again.")   # "Look again" is also the name of the button
     for st, sid, a, b, text, line, y, said in NOTES:
         s = load(st, sid)
         if said and not any(said in c[1] for c in s["lv"]["captions"]): continue
@@ -263,7 +284,7 @@ def main():
         sep = next(x for x in ((",", ":"), (", ", ": ")) if tidy(raw.rstrip("\n")) == tidy(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written
         out = tidy(json.dumps(d, ensure_ascii=False, separators=sep)) + ("\n" if raw.endswith("\n") else "")
         if out != raw: open(p, "w", encoding="utf-8").write(out)
-    print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", sum(len(x.get("fnotes", [])) for _, d in files.values() for x in d["sections"]), "lines on a picture,", len(files), "unit files")
+    print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", len(READS), "after a paragraph of the reading,", sum(len(x.get("fnotes", [])) for _, d in files.values() for x in d["sections"]), "lines on a picture,", len(files), "unit files")
 
 
 if __name__ == "__main__": main()
