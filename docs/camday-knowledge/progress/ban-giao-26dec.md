@@ -68,7 +68,9 @@ Bộ chấm bỏ những từ không nói gì thêm (“It is …”, “The ans
 
 240 đề Progress Check, 90 đề tiếng Anh và 7 647 câu gõ tiếng Anh: điểm không đổi.
 
-**Unit Test của Toán và Science (có đáp án riêng tư)** so ngay trên máy chủ thử của staging; máy chủ chỉ trả về số đếm, không trả đáp án (hàm tạm đã đóng lại ngay sau khi chạy). 226 Unit, 401 câu gõ và 3 469 câu số: không câu trả lời đúng nào bị mất điểm; không câu trả lời sai nào được thêm điểm; “It is A” đúng thêm 2 695 trong 3 300 lần, số nằm trong câu đọc được thêm 7 564 trong 10 407 lần; “not A” hết được điểm (15 lần). 6 570 câu dạng khác (chọn, nối, bảng, bài giải) không đi qua phần chấm vừa đổi.
+**Unit Test của Toán và Science (có đáp án riêng tư)** so ngay trên máy chủ thử của staging; máy chủ chỉ trả về số đếm và mã câu, không trả đáp án (hàm tạm đã đóng lại ngay sau khi chạy). 226 Unit, 401 câu gõ và 3 469 câu số: không câu trả lời đúng nào bị mất điểm, không câu trả lời sai nào được thêm điểm. Số nằm trong câu (“It is 45”) đọc được thêm 7 564 trong 10 407 lần; “not A” hết được điểm (15 lần).
+
+Phần chấm mới còn đọc được câu trả lời viết thành câu ngắn (“It forms rust”, “twenty thousand”, “4 times greater”), trong phim, Practice và Unit Test như nhau. Thử trên đề Unit Test với đáp án thật (332 trong 401 câu gõ; 69 câu còn lại chỉ qua lượt so đơn giản hơn ở trên): câu đúng viết thành câu được nhận 50 → 6 952 trong 6 990 lần; 64 747 câu trả lời sai: không câu nào được nhận thêm. 6 570 câu dạng khác (chọn, nối, bảng, bài giải) không đi qua phần chấm vừa đổi.
 
 ## 5. Người kiểm độc lập
 
@@ -79,8 +81,8 @@ Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching�
 | 1. Dòng còn chờ | 46 dòng của bản kiểm định, trong Chrome, máy tính và điện thoại | 2 nặng, 6 vừa, còn lại nhỏ | 45 dòng sửa: nhận cả 45; S15 đóng bằng nguồn |
 | 2. Safari | 78 thí nghiệm, bốn phim, mọi dạng câu hỏi, ba đề thi trong WebKit (nhân của Safari), khổ iPhone | 1 nặng (4 thí nghiệm kẹt), 2 vừa (vật đang cầm không sáng, toàn màn hình của iPhone cũ), vài lỗi nhỏ | Đã sửa, đã chơi lại |
 | 3. Đọc Toán | 269 câu dừng vừa đổi | 6 phải sửa, 75 nên sửa | Đã sửa hết |
-| 4. Đọc Science 7 và các stage nhỏ | 127 câu vừa đổi | 14 phải sửa, 76 nên sửa | SCI7 |
-| 5. Đọc Science 8, 9 | 223 câu vừa đổi | 10 phải sửa và một nhóm câu đúng bị từ chối, 30 nên sửa | SCI89 |
+| 4. Đọc Science 7 và các stage nhỏ | 127 câu vừa đổi | 14 phải sửa, 76 nên sửa | Đã sửa (13/14 phải sửa trong câu hỏi, mục còn lại trong bộ chấm). Tìm thêm: 51 gợi ý nói luôn đáp án |
+| 5. Đọc Science 8, 9 | 223 câu vừa đổi | 10 phải sửa và một nhóm câu đúng bị từ chối, 30 nên sửa | Đã sửa hết. Câu trả lời đúng do người đọc nghĩ ra mà bị từ chối: 569 → 100 trong 1 913; câu sai được nhận: 23 → 5 trong 1 941 |
 
 ## 6. Chưa đóng
 
