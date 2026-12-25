@@ -31,6 +31,7 @@ for name in mods:
             if more: bad.append(f"{L} {st['pause']}: the card in the film says {sorted(more)}, the question does not")
         for k, q in qs.items():
             x = lessons[sec].get(k) or lessons[sec].get(sec + "-k" + k.split("k")[-1])
+            if len(bare(q.get("accept", []))) < len(q.get("accept", [])): bad.append(f"{L} {k}: an accepted pattern starts like those of freer() in film_cards.py and would be thrown away: write it without three brackets at the start")
             if not x or words(x) != words(q): bad.append(f"{L} {k}: the lesson has {'no such question' if not x else 'other words: ' + ', '.join(a for a in {**q, **x} if a != 'id' and words(q).get(a) != words(x).get(a))}")
         kinds = [q["type"] for q in qs.values()]
         t, m = sum(k in TYPED for k in kinds), kinds.count("match")

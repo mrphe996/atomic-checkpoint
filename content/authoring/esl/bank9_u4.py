@@ -368,7 +368,7 @@ STOPS = {
             K("O9", "A narrative poem …", "tells a story", "has no words", "is always funny", "story."),
             K("O9", "'Pond' rhymes with …", "beyond", "pool", "pound", "rhyme."),
             K("O9", "The lesson at the end is the …", "moral", "rhythm", "title", "moral."),
-            K("O9", "What does the Carp do at the end?", "wriggles free", "flies away", "wins a race", "escapes."),
+            K("O9", "What does the Carp do at the end?", "wriggles free", "flies away", "wins a race", "“He wriggled free” means that he escaped."),
             K("O9", "What is the moral?", "The patient one wins.", "Fast is always best.", "Birds are clever.", "moral.")],
 }
 
