@@ -100,7 +100,7 @@ def qanswer(q):
 
 def solved(q):
     """the answer, then the reason where it says more than the answer (7. 7. → 7;  60. 60°. → 60°.)"""
-    a, r = qanswer(q).strip(), (q.get("reason") or "").strip()
+    a, r = qanswer(q).strip().rstrip(","), (q.get("reason") or "").strip()
     if not r or q.get("type") == "explain" or r.rstrip(".") in a: return a
     if SUBJ == "English": r = r[:1].upper() + r[1:]
     if q.get("type") != "num" and re.match(re.escape(a.rstrip(".")) + r"\s*([(,;:–]|=(?! \d+/)|\.(?!\d))", r, re.I): return r
