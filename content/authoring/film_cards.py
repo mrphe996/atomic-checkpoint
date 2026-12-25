@@ -14,7 +14,7 @@ The second of a card is the start of the pause before a sentence, measured in th
 Run it again after a rebuild of these units (tests/film-cards.test.mjs says so).   python3 content/authoring/film_cards.py"""
 import datetime, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-CARDS, STOPS, SPARE, NOTES, NAMES, READS, FRESH, LOOKS = [], [], [], [], {}, [], [], []
+CARDS, STOPS, SPARE, NOTES, NAMES, READS, LOOKS = [], [], [], [], {}, [], []
 
 
 def ask(prompt, right, *wrong, why, fig=None):
@@ -31,8 +31,17 @@ def look(text, fig, *say, done=None, first=True): return {"t": text, "fig": fig,
 def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
 def spare(stage, lesson, sid): SPARE.append((stage, lesson, sid))
 def note(stage, lesson, a, b, text, line=None, y=75, said=None): NOTES.append((stage, lesson, a, b, text, line, y, said))
-def read_first(stage, which): READS.extend((stage, *w.split(":")) for w in which.split())
 def before(stage, lesson, k, see): LOOKS.append((stage, lesson, k, see))   # a look before a question of the film's own script
+def read_first(stage, which): READS.extend((stage, *w.split(":")) for w in which.split())
+def wrong(x, fb):   # what the wrong answers of a pause question say
+    for o in x["q"]["options"]:
+        if not o["ok"]: o["fb"] = fb
+def unread(x):   # a pause question without its paragraph: written again below; tools/build_books.py does not print it
+    if "look" in x and "fig" not in x["look"]: del x["look"]; wrong(x, "Not quite – work through the method again.")
+    return x
+
+
+FRESH = []
 def renew(stage, which): FRESH.extend((stage, *w.split("-k")) for w in which.split())
 AROUND = r"(?:(?:(?:it|they)(?:.s|.re| is| are)|about|around|roughly|approximately|still|now)\s+)*"; NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 def freer(q):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "about 8 hours", "eight", "1,700 m", "2,5 meters", "it is still 70 kg", "in the mantle", and with the word before the gap: "chemical bonds" for "atoms form chemical ______"
@@ -43,14 +52,6 @@ def freer(q):   # RIGHT-REFUSED-01: a typed answer in the learner's own words: "
         A.append(rf"/^\s*{AROUND}{before}{n}{after}\s*\.?\s*$/i")
     if not num: gap = re.search(r"([A-Za-z]+)(?: _{3,}|…$)", q["prompt"]); A.append(rf"/^\s*{AROUND}(?:(?:in|by|from|at|as)\s+)?(?:(?:the|an?)\s+)?" + (rf"(?:{gap[1]}\s+)?" if gap else "") + "(?:" + "|".join(re.escape(a) for a in A if a[0] != "/") + r")\s*\.?\s*$/i")
     q["accept"] = A
-def wrong(x, fb):   # what the wrong answers of a pause question say
-    for o in x["q"]["options"]:
-        if not o["ok"]: o["fb"] = fb
-def unread(x):   # a pause question without its paragraph: written again below; tools/build_books.py does not print it
-    if "look" in x and "fig" not in x["look"]: del x["look"]; wrong(x, "Not quite – work through the method again.")
-    return x
-
-
 INK = "#1F2A37"
 scene = lambda h, **k: {"kind": "scene", "h": h, **k}
 row = lambda *items, caps=None, h=None: {"kind": "row", "items": list(items), **({"caps": list(caps)} if caps else {}), **({"h": h} if h else {})}
@@ -443,10 +444,10 @@ def main():
         if clip: x["clip"] = film(st, clip)
         if see: x["look"] = see
         s["stops"] = sorted([y for y in s["stops"] if y["id"] != k] + [x], key=lambda y: lv["times"][y["id"]])
-    for st, sid, k, see in LOOKS: next(x for x in load(st, sid)["stops"] if x["id"] == k)["look"] = see
     for st, k, ps in READS:   # the text as the lesson has it now
         s = load(st, k.split("-")[0]); x = next(x for x in s["stops"] if x["id"] == k); x["look"] = {"t": "\n".join(s["rd"]["paras"][int(p)] for p in ps.split("+")), "do": "I have read it ▶", "first": True}
         wrong(x, "The text gives another answer. Look again.")   # "Look again" is also the name of the button
+    for st, sid, k, see in LOOKS: next(x for x in load(st, sid)["stops"] if x["id"] == k)["look"] = see
     for st, sid, a, b, text, line, y, said in NOTES:
         s = load(st, sid)
         if said and not any(said in c[1] and a - .3 < c[0] < b for c in s["lv"]["captions"]): continue
