@@ -18,7 +18,7 @@ QS["3.1"] = {
                        "Plants and animals are made of many cells: they are {0} organisms. Bacteria and yeast are only one cell: they are {1} organisms. Organisms so small that we need a microscope to see them are called {2}.",
                        [["multicellular"], ["unicellular", "single-celled"], ["microorganisms", "microbes", "micro-organisms"]],
                        "'Multi' means many; 'uni' means one.", "Many cells → multicellular; one cell → unicellular; all unicellular organisms are microorganisms.",
-                       mis=[(["unicellular"], "Plants and animals have many cells, so they are multicellular.")]),
+                       mis=[(["unicellular"], "'Uni-' means one. How many cells do plants and animals have: one or many?")]),
     "s7u03v1k3": mt("s7u03v1k3q", "M", "O2", "Match each unicellular organism to what it does.",
                     [("yeast", "makes bread dough rise"), ("bacteria", "turn milk into yoghurt"), ("Amoeba", "moves, feeds and grows in a drop of pond water")],
                     hint="Which one is used in baking?", reason="Each of these is a whole organism made of just one cell.", skill="Application"),

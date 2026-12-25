@@ -175,7 +175,7 @@ test('small words and words of the question may stand round a typed answer, a nu
     ['In which material does light travel fastest: air, water or glass?', ['air'], ['in air'], ['air water', 'air, water']], ['Sound cannot travel through a vacuum, because a vacuum has no…', ['particles'], ['particles'], ['it has particles']], ['What is the water pressure, in kN/m²?', ['70 kN/m²', '/^\\s*70\\s*(kn\\/m²)?\\s*$/i'], ['It is 70 kN/m²'], ['70 kN']]]) {
     for (const t of yes) assert.ok(g(prompt, accept, t), `"${t}" is refused: ${prompt}`); for (const t of no) assert.ok(!g(prompt, accept, t), `"${t}" is taken: ${prompt}`); }
   assert.ok(!g('Which nutrient is it?', ['protein'], 'protein or fat', [[['fat'], '']])); const q = { id: 's1', type: 'short', prompt: 'By how much did it fall?', accept: ['9'], hint: '' };
-  assert.ok(G.grade(q, 'It fell by 9').ok); for (const [x, inTest] of [[q, true], [{ ...q, id: 'e7u01s1k01' }], [{ ...q, qn: 1 }]]) assert.ok(!G.grade(x, 'It fell by 9', inTest).ok);   // Unit Tests, English and the Check Progress papers keep what they had
+  assert.ok(G.grade(q, 'It fell by 9').ok); assert.ok(G.grade(q, 'It fell by 9', true).ok, 'a Unit Test marks like Practice'); for (const x of [{ ...q, id: 'e7u01s1k01' }, { ...q, qn: 1 }]) assert.ok(!G.grade(x, 'It fell by 9').ok);   // English and the Check Progress papers keep what they had
 });
 test('no known wrong answer becomes right inside a sentence of the question (OWN-WORDS-02)', () => {
   const bad = []; let n = 0; for (const q of typedAll) { const W = [...new Set(String(q.prompt).match(/[A-Za-z]{4,}/g) || [])].filter(w => !G.grade(q, w).ok); for (const b of (q.mis || []).flatMap(m => plainA({ accept: m[0] }))) for (const w of W) for (const t of [`${b} ${w}`, `the ${w} is ${b}`, `${w} by ${b}`]) { n++; if (!plainA(q).includes(t) && G.grade(q, t).ok) bad.push(`${q.id}: ${t}`); } }
@@ -195,4 +195,8 @@ test('the words for a known wrong number come with its unit, too: "147 bpm", "It
 test('"now living" is no slip of the pen for "not living", nor "90 change" for "no change" (NO-SLIP-01)', () => {   // two letters are forgiven in nine: a short answer with "no" or "not" is listed as an exact pattern
   const bad = []; let n = 0; for (const q of typedAll) for (const a of plainA(q).filter(a => /\bnot?\b/i.test(a))) for (const x of ['now', 'to', '10', '90']) { const t = a.replace(/\bnot?\b/i, x), rest = a.replace(/\bnot?\b ?/i, ''); n++; if (G.grade(q, t).ok && !G.grade(q, rest).ok) bad.push(`${q.id}: "${t}" passes for "${a}"`); }
   assert.ok(n > 40, `${n} tried`); assert.deepEqual(bad, []);
+});
+test('a gap question: the words for a wrong answer come only when that word stands in a wrong gap (HINT-TELLS-01)', () => {
+  const q = { id: 's7u01v2k9', type: 'cloze', prompt: 'Fill the gaps.', text: 'Plants have {0} cells, bacteria have {1}.', blanks: [['many'], ['one']], mis: [[['one'], 'WORDS']], hint: 'HINT', pts: 1 };
+  assert.deepEqual([['one', 'one'], ['few', 'one'], ['one', 'many']].map(a => G.grade(q, a).fb), [['WORDS'], ['HINT'], ['WORDS']]);
 });

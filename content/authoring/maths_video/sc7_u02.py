@@ -27,7 +27,7 @@ QS["2.1"] = {
     "s7u02v1k4": cloze("s7u02v1k4q", O, "Complete the sentences.",
                        "'The car is very fast' is a {0} observation, because it is described in words. 'The car travels 30 metres in 2 seconds' is a {1} observation, because it uses numbers.",
                        [["qualitative"], ["quantitative"]], "Quality = words; quantity = numbers.", "Words → qualitative; numbers from measuring → quantitative.",
-                       mis=[(["quantitative"], "Described in words only, so it is qualitative.")], skill="Application"),
+                       mis=[(["quantitative"], "'Quantitative' comes from 'quantity': it needs a number. Is there a number in the first sentence?")], skill="Application"),
     "s7u02v1k5": cloze("s7u02v1k5q", O, "Complete the sentences about the cubit.",
                        "A cubit was the length from the {0} to the tip of the longest finger. It was not a standard unit, because people's {1} are not all the same size.",
                        [["elbow"], ["arms", "arm", "bodies", "body"]], "Touch your shoulder with your hand. Where do you bend?", "A cubit is elbow to fingertip, and arms differ, so cubits differ from person to person."),

@@ -41,7 +41,7 @@ QS["12.2"] = {
     "s8u12v2k1": fill("s8u12v2k1q", O, "Fossil fuels formed from the remains of ______ things, buried for millions of years.", ["living", "dead living", "once-living", "dead", "once living", "formerly living", "previously living", "organic"],
                       "Coal formed from plants; oil from marine microorganisms.", "Fossil fuels formed from the remains of living things."),
     "s8u12v2k2": cloze("s8u12v2k2q", O, "Complete how a power station works.", "Heat turns water into {0}, which drives {1}, which turn {2} that produce electricity.",
-                       [["steam"], ["turbines", "turbine"], ["generators", "generator"]], "Fuel → heat → steam → …", "Heat → steam → turbines → generators → electricity."),
+                       [["steam"], ["turbines", "turbine"], ["generators", "generator"]], "What comes out of a boiling kettle? What does it turn in a power station, and what do those wheels turn?", "Heat → steam → turbines → generators → electricity."),
     "s8u12v2k3": ex("s8u12v2k3q", "M", O, "Explain why fossil fuels are called non-renewable.",
                     [("they took millions of years to form", ["million|long time|years"]), ("cannot be replaced as fast as we use them / used only once", ["replac|once|run out|used up"])],
                     "They took millions of years to form, so they cannot be replaced as fast as we use them, and they can only be used once.",
@@ -58,7 +58,7 @@ QS["12.2"] = {
                     "Building the power stations and making the panels, turbines and fuel – including mining and transporting the materials – uses energy, often from fossil fuels.",
                     hint="The figures cover the whole life of the power station.", need=2, skill="Data"),
     "s8u12v2k7": fill("s8u12v2k7q", O, "Splitting a large nucleus, like uranium, to release energy is called nuclear ______.", ["fission", "fission reaction"],
-                      "It means splitting.", "Nuclear fission: a neutron splits a uranium nucleus, releasing energy and more neutrons.", mis=[(["fusion"], "Fusion joins nuclei (as in stars). Splitting is fission.")]),
+                      "It means splitting.", "Nuclear fission: a neutron splits a uranium nucleus, releasing energy and more neutrons.", mis=[(["fusion"], "Fusion joins nuclei (as in stars). The word for splitting looks almost the same.")]),
 }
 
 # ---------------------------------------------------------------- 12.3 Renewable energy resources

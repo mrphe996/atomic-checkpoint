@@ -385,7 +385,7 @@ NOTES[(7, "7.4")] = L(
     stops=[
         (0, fr("m7u07s4k01", "Before you go on: 3/4 of a pizza shared by 3. Each gets?", 1, 4, "3 quarters ÷ 3.", "1/4.", errs=[((9, 4), "Sharing makes it smaller.")])),
         (4, fr("m7u07s4k02", "Work out 8/9 ÷ 4.", 2, 9, "", "2/9.")),
-        (9, num("m7u07s4k03", "How many 1/6s are in 2/3?", 4, "2/3 = 4/6.", "4.")),
+        (9, num("m7u07s4k03", "How many 1/6s are in 2/3?", 4, "Write 2/3 in sixths first.", "4.")),
         (14, fr("m7u07s4k04", "Quick check: 1/2 ÷ 1/4 = ?", 2, 1, "", "2.", errs=[((1, 8), "That is ×, not ÷.")])),
     ],
     practice={

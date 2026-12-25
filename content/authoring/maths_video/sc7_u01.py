@@ -58,7 +58,7 @@ QS["1.2"] = {
     "s7u01v2k3": cloze("s7u01v2k3q", O3, "Complete the sentence about 'the temperature of the water depends on how long it is heated'.",
                        "The heating time is the {0} variable, because we change it on purpose. The temperature is the {1} variable, because it changes as a result.",
                        [["independent"], ["dependent"]], "Which one do we choose? Which one do we measure?", "We change the heating time (independent) and measure the temperature (dependent).",
-                       mis=[(["dependent"], "We choose the heating time on purpose, so it is the independent variable.")]),
+                       mis=[(["dependent"], "The dependent variable is the one that changes as a result. Is that the heating time?")]),
     "s7u01v2k4": cloze("s7u01v2k4q", O3, "Complete the sentences about heating water.",
                        "The volume of water, the beaker and the burner are kept the same: they are {0} variables. When only the independent variable changes, the investigation is a {1} test.",
                        [["control", "controlled"], ["fair"]], "What do we call the variables we keep the same?", "Variables kept the same are control variables; changing only one variable makes a fair test."),

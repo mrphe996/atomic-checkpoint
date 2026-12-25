@@ -513,7 +513,7 @@ NOTES[(2, "2.5")] = L(
                 errs=[(9, "(13 + 5) ÷ 2? Take the 5 away, don't add."), (6.5, "Remove the 5 loose marbles first.")])),
         (4, num("m7u02s5k02", "Solve 5x = 45.", 9, "Divide both sides by 5.", "x = 9.", errs=[(40, "Undo × 5 by dividing.")])),
         (9, num("m7u02s5k03", "Solve 2m + 7 = 19.", 6, "Subtract 7, then divide by 2.", "2m = 12, m = 6.", errs=[(13, "Divide after subtracting 7.")])),
-        (14, num("m7u02s5k04", "Quick check: solve y/4 − 1 = 5.", 24, "Add 1, then multiply by 4.", "y/4 = 6, y = 24.", errs=[(16, "Add 1 first: 6 × 4 = 24.")])),
+        (14, num("m7u02s5k04", "Quick check: solve y/4 − 1 = 5.", 24, "Add 1, then multiply by 4.", "y/4 = 6, y = 24.", errs=[(16, "Add 1 first, do not take it away. Then multiply by 4.")])),
     ],
     practice={
         "req": [

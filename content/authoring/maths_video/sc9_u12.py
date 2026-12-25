@@ -22,7 +22,7 @@ QS["12.1"] = {
     "s9u12v1k3": fill("s9u12v1k3q", O, "An electric current is a flow of charge, carried by moving…", ["electrons", "electron"],
                       "Tiny negative particles.", "Current is a flow of charge: moving electrons."),
     "s9u12v1k4": fill("s9u12v1k4q", O, "What unit is current measured in?", ["amperes", "ampere", "amps", "amp", "A", "amperes (A)", "amps (A)"],
-                      "Its short form is A.", "Current is measured in amperes (amps) with an ammeter."),
+                      "It is measured with an ammeter. Which unit gave this instrument its name?", "Current is measured in amperes (amps) with an ammeter."),
     "s9u12v1k5": mc("s9u12v1k5q", "M", O, "In the water model, what is voltage like?",
                     ("the water pressure", "Yes – voltage is the push that drives the charge."), [("the water flowing", "That is like the current."),
                                                                                                   ("the pipe", "The pipe is like the wire."), ("a leak", "A leak is not part of the model.")],

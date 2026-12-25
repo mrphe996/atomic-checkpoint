@@ -270,7 +270,7 @@ NOTES[(4, "4.3")] = L(
       "Multiplying a positive number by a number between 0 and 1 makes it smaller.",
       "Always estimate to check where the point goes."),
     stops=[
-        (0, num("m7u04s3k01", "Before you go on: estimate the cost of 42 litres at $1.36 by working out 40 × 1.4.", 56, "4 × 14 = 56.", "56.", errs=[(5.6, "40 × 1.4 = 56, bigger than 40."), (560, "1.4 is less than 2: 40 × 1.4 < 80.")])),
+        (0, num("m7u04s3k01", "Before you go on: estimate the cost of 42 litres at $1.36 by working out 40 × 1.4.", 56, "Work out 4 × 14 instead. One number is 10 times smaller, the other 10 times bigger, so the answer is the same.", "56.", errs=[(5.6, "1.4 is more than 1, so 40 × 1.4 is bigger than 40. Where does the decimal point go?"), (560, "1.4 is less than 2: 40 × 1.4 < 80.")])),
         (4, num("m7u04s3k02", "Work out 2.7 × 3.", 8.1, "", "8.1.", errs=[(81, "Put back 1 decimal place.")])),
         (9, num("m7u04s3k03", "Work out 0.9 × 0.9.", 0.81, "", "0.81.", errs=[(8.1, "2 decimal places in total.")])),
         (14, mcq("m7u04s3k04", "Quick check: which answer is smaller than 12?", [("12 × 0.8", True, "0.8 < 1."), ("12 × 1.8", False, ""), ("12 × 8", False, "")], "", "12 × 0.8 = 9.6.")),

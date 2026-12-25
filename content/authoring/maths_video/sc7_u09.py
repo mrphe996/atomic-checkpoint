@@ -43,7 +43,7 @@ AT["9.2"] = {"s7u09v2k1": 12.3, "s7u09v2k2": 18.3, "s7u09v2k3": 38.4, "s7u09v2k4
 QS["9.2"] = {
     "s7u09v2k1": cloze("s7u09v2k1q", O, "Complete the sentence about word equations.", "The starting substances, the {0}, go on the left. The new substances, the {1}, go on the right.",
                        [["reactants", "reactant"], ["products", "product"]], "Which ones react? Which ones are produced?", "Reactants → products.",
-                       mis=[(["products"], "The substances on the left are the ones that react: the reactants.")]),
+                       mis=[(["products"], "Products are made in the reaction. What do we call the substances that we start with?")]),
     "s7u09v2k2": fill("s7u09v2k2q", O, "Complete the word equation: carbon + oxygen → ?", ["carbon dioxide", "CO2", "/^\\s*carbon\\s*\\+\\s*oxygen\\s*(?:→|[-=]*>|=|makes?|gives?)\\s*carbon\\s+dioxide\\s*\\.?\\s*$/i"],
                       "Carbon joins with oxygen.", "carbon + oxygen → carbon dioxide.", mis=[(["carbon monoxide"], "That forms when there is too little oxygen. Here each carbon atom joins two oxygen atoms.")]),
     "s7u09v2k3": mt("s7u09v2k3q", "M", O, "Hydrochloric acid + zinc → zinc chloride + hydrogen. Match each part of this word equation.",

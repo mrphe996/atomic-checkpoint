@@ -72,7 +72,7 @@ QS["5.3"] = {
     "s9u05v3k2": fill("s9u05v3k2q", O, "Metals lose electrons to form positive ions. What are positive ions called?", ["cations", "cation"],
                       "The word starts with the name of a pet.", "Positive ions are cations."),
     "s9u05v3k3": fill("s9u05v3k3q", O, "Non-metals gain electrons to form negative ions. What are negative ions called?", ["anions", "anion"],
-                      "Not cations…", "Negative ions are anions.", mis=[(["cations", "cation"], "Cations are positive. Negative ions are anions.")]),
+                      "Not cations…", "Negative ions are anions.", mis=[(["cations", "cation"], "Cations are positive: think of the t as a plus sign. What do we call the other kind of ion?")]),
     "s9u05v3k4": ex("s9u05v3k4q", "H", O, "What holds the ions together in an ionic bond?",
                     [("electrostatic attraction", ["electrostatic|attract"]), ("between oppositely charged ions", ["opposite|positive.*negative|negative.*positive"])],
                     "An ionic bond is the electrostatic attraction between oppositely charged ions, such as Na⁺ and Cl⁻.",
@@ -112,7 +112,7 @@ QS["5.4"] = {
                     [("sulfur", "115 °C"), ("sodium chloride", "801 °C"), ("silicon dioxide", "about 1713 °C"), ("magnesium oxide", "2852 °C")],
                     hint="Small molecules melt at the lowest temperature.", reason="Giant structures need far more energy to break apart.", skill="Data"),
     "s9u05v4k7": fill("s9u05v4k7q", O, "Sulfur melts at only 115 °C. What type of structure does it have? (two words)", ["simple molecular", "molecular", "/simple\\s*(molecular|molecules?|covalent)|small molecules?/i"],
-                      "It is made of small, separate molecules.", "Sulfur has a simple molecular structure: weak forces between its molecules break easily.", skill="Data",
+                      "It melts easily, so only weak forces hold its particles together. Which type of structure is not a giant one?", "Sulfur has a simple molecular structure: weak forces between its molecules break easily.", skill="Data",
                       mis=[(["giant molecular", "giant covalent", "giant ionic", "ionic lattice"], "In a giant structure strong bonds hold everything together, so it melts only when it is very hot. 115 °C is low.")]),
 }
 

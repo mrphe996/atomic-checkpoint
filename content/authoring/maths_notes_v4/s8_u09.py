@@ -72,7 +72,7 @@ NOTES[(9, "9.1")] = L(
         (0, num("m8u09s1k01", "Ben saves $1 in week 1. Each week he saves twice as much as the week before. How many dollars does he save in week 5?", 16, "Write down the amounts week by week.", "1, 2, 4, 8, 16: in week 5 he saves $16.", errs=[(31, "That is all five weeks together. How much is it in week 5 alone?"), (32, "That is week 6. Week 1 is $1.")])),
         (4, mcq("m8u09s1k02", "3, 6, 12, 24 is …", [("non-linear", True, ""), ("linear", False, "")], "", "")),
         (9, num("m8u09s1k03", "Term = 2n² . 3rd term?", 18, "", "18.")),
-        (14, num("m8u09s1k04", "Quick check: start 1, rule '× 2 + 1'. 4th term?", 15, "1, 3, 7, 15.", "15.")),
+        (14, num("m8u09s1k04", "Quick check: start 1, rule '× 2 + 1'. 4th term?", 15, "1, 3, … Multiply by 2 and add 1 again for each new term.", "15.")),
     ],
     practice={
         "req": [

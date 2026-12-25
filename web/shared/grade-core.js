@@ -566,8 +566,8 @@
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
         const said = q.says && saysOnly(q.says, txt); out.ok = said ? said.ok : typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
         const mine = ms(q) && !said, own = mine ? bare(q, txt) : txt, fits = (t, x = q) => typedOk(t, x.accept, x.strict, true) || shortEq(x, t), back = mine && (out.ok = out.ok || fits(own)) && takenBack(q, own, fits, txt); if (back) out.ok = false;
-        // not in a Unit Test: the keys of the Maths and Science tests could not be tried with it yet
-        if (mine && !inTest && !out.ok && !back) out.ok = around(q, txt, t => { const o = bare(q, t); return (fits(t) || fits(o)) && !takenBack(q, o, fits, t); });
+        // in Unit Tests, too: tried with their keys on the staging server on 26 Dec 2026, 64,747 wrong answers, none taken
+        if (mine && !out.ok && !back) out.ok = around(q, txt, t => { const o = bare(q, t); return (fits(t) || fits(o)) && !takenBack(q, o, fits, t); });
         if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && !/(?:\b(?:not?|nobody|nothing|never|without|cannot)\b|n['’]t\b).*\sor\s/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = one(txt).split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right ("nobody shouted or ran" is not)
         out.frac = out.ok ? 1 : 0;
         if (!out.ok && said) { out.ask = !said.wrong; out.sure = said.sure; out.fb.push(...(said.fb.length ? said.fb : [q.hint])); }
@@ -620,7 +620,7 @@
         const a = gapsTyped(q, r); if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
         const hits = clozeHits(q, a); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
-        if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
+        if (!out.ok) { const m = (q.mis || []).find(x => a.some((v, i) => !hits[i] && typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
       }
       case 'sim': {
         const t = r.trials || []; const objs = new Set(t.map(x => x.obj));
