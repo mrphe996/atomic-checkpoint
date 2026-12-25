@@ -14,7 +14,7 @@ W gripping | so exciting that you can't stop reading | 🤩
 W predictable | easy to guess | 🙄
 W historical fiction | a story set in the past | 🏯
 W science fiction | a story about the future or space | 🚀
-G Present perfect with ever, never, already, just, still and yet | We use the present perfect with words that mean 'up to now' (ever, never, still) and 'close to now' (already, just, yet). Already, just and never go after have/has; still goes before haven't/hasn't; yet goes at the end. | Have you ever read a book twice? · I've never read a book so quickly. · I've already started it again. · I've just finished it. · I still haven't finished it. · I haven't finished it yet.
+G Present perfect with ever, never, already, just, still and yet | We use the present perfect with words that mean 'up to now' (ever, never, still) and 'close to now' (already, just, yet). Already, just and never go after have/has; still goes before haven't/hasn't; yet usually goes at the end. | Have you ever read a book twice? · I've never read a book so quickly. · I've already started it again. · I've just finished it. · I still haven't finished it. · I haven't finished it yet.
 g Have you ___ read a book twice? | ever | never, yet | ever in questions
 g I've ___ read a book so quickly. (not at any time) | never | ever, yet | never
 g I've ___ started reading it again. (sooner than expected) | already | yet, still | already

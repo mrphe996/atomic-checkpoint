@@ -75,3 +75,75 @@ test('Science 7 9.4: where the film says "Now mix ...", "Hold a lighted splint .
     const n = (s.fnotes || []).find(x => x.from <= at + .1 && x.to > at + 3); assert.ok(n && line.test(n.t), String(said)); assert.ok(s.stops.every(x => !(s.lv.times[x.id] > n.from && s.lv.times[x.id] < n.to)), 'gone before a question'); } });
 test("Lan's home is on the picture before the question about it, and not during it (E103)", () => {
   const s = L(28, '6.7'), n = s.fnotes[0]; assert.ok(n.t.includes(s.rd.paras[0].split('.')[0])); assert.ok(n.from > 20 && n.to - n.from > 20 && n.to < s.lv.times[s.stops[0].id]); });
+// Independent check, 25 Dec 2026 (E22-E102 and the same kind elsewhere in English): a rule or a fact that is wrong or too wide, right English that is called a mistake, an answer nobody has asked for.
+// Each waits for its new sentence in the guide's voice; until then the picture says the right thing in those seconds (film_cards.py note(said=)), and the line goes by itself with the repaired film.
+const WAIT = `21 3.2 No, I can't fly.
+21 5.4 Yes, they are.
+21 6.2 Yes, I am.
+21 9.4 No, it doesn't.
+22 6.4 Yes, they do.
+22 8.3 A very tall house with many homes.
+22 8.4 No, it won't.
+23 3.2 Leo writes: They see a tent under a tree.
+23 5.3 We need Some.
+23 5.6 Leo writes: This page was written with Linh.
+24 1.1 Mai has two cousins, but Leo has ten.
+24 3.6 We need of.
+24 7.5 Leo writes: Why does the emu cut its wings?
+25 6.5 We need would.
+25 6.6 The script was written by Kim.
+26 1.6 Also it is my grandmother's name is wrong here: also does not start the sentence.
+26 2.4 We always say was born.
+26 4.4 Furthermore: also; and more importantly.
+26 4.4 Furthermore means also, and more importantly.
+26 4.4 Furthermore adds another, more important reason.
+26 6.1 Interested always goes with in.
+26 6.3 There is almost no gravity on the space station.
+26 6.3 There is no gravity on the space station.
+26 7.5 We say thank you for the reason, not thank you to.
+26 9.6 Go becomes gone.
+27 1.2 A short word with one vowel and one consonant: double the consonant.
+27 3.2 You can see the gold in the sandals, so made of.
+27 4.6 Surprisingly, wood becomes harder in salt water.
+27 4.6 And: Surprisingly, wood gets harder under water.
+27 5.1 After prepositions like at, in, on, of and for, we always use the i n g form.
+27 5.5 Double the last letter after one vowel.
+27 7.2 Interested always takes in.
+27 7.3 Not the i n g form: It's hard reading is wrong.
+27 7.3 After It's hard, we use to plus the verb.
+27 7.4 Enjoy is always followed by the i n g form.
+27 8.4 Neither of them like is a common mistake.
+27 8.4 Neither of them plus a singular verb: likes.
+27 9.1 Live moves back to lived.
+28 3.5 Five million, no s.
+28 6.1 Ha Noi isn't as hot as Ho Chi Minh City.
+28 7.3 And: She insisted on helping.
+28 7.6 After said, use the past perfect.
+28 7.6 I had been busy.
+28 8.1 He hasn't started it yet.
+28 9.7 Special for is wrong.
+28 9.7 Special to me.
+29 2.9 After the verb.
+29 2.9 We need the adverb after the verb.
+29 2.9 Put them after the verb.
+29 3.7 While we were cycling.
+29 6.3 Can moves back to could.
+29 7.4 In reported speech, has been becomes had been.
+29 8.1 It often rains.
+29 8.4 Not to plus infinitive.
+29 8.4 Stopped buying.
+29 9.4 The tense moves back.
+29 9.4 He was very happy.`.split('\n').map(x => /^(\d+) ([\d.]+) (.*)$/.exec(x)).map(([, st, id, say]) => ({ st: +st, id, say }));
+test('while the voice says something wrong the picture says the right thing (E22-E102)', () => {
+  for (const { st, id, say } of WAIT) { const s = L(st, id), at = s.lv.captions.filter(c => c[1] === say).map(c => c[0]); if (!at.length) continue;   // the film has its new sentence
+    assert.ok(at.some(t => (s.fnotes || []).some(n => n.from <= t + .1 && n.to >= t + 1.7)), `${st} ${id}: no line on the picture while the film says "${say}"`); } });
+test('a line on the picture can be read in its time, stands alone and is gone before a question', () => {
+  for (const { st, s } of S) (s.fnotes || []).forEach((n, i, all) => { const at = `${st} ${s.id} "${n.t}"`; assert.ok(n.t.split(/\s+/).length <= 3.2 * (n.to - n.from), `${at}: too long for ${(n.to - n.from).toFixed(1)} s`);
+    assert.ok(!all[i + 1] || all[i + 1].from >= n.to, `${at}: two lines at once`); assert.ok(!Object.values(s.lv.times).some(t => t > n.from && t < n.to), `${at}: still there while a question is asked`); }); });
+test('what those films say wrong stands nowhere else in the lesson', () => {
+  const gone = /wood (?:gets|becomes) harder|very tall house with many homes|and more importantly|Leo has ten\b|(?:is|was|almost) no gravity on the space station|written by Kim\.|keep, mention, spend time, stop|Neither of them like spicy|said she has been helped/;
+  for (const { st, s } of S) if (st > 20) for (const p of ['lesson', 'vocab', 'stops', 'req', 'prac', 'adv', 'more', 'reserve']) { const m = gone.exec(JSON.stringify(s[p] || '')); assert.ok(!m, `${st} ${s.id} ${p}: ${m}`); }
+  assert.ok(!L(28, '9.7').stops.some(x => /special ___ me/.test(x.q.prompt) && x.q.options.some(o => o.t === 'for')), '"special for me" is English, too'); });
+test('English 1 and 2: an answer to say comes right after its question, or its question stands on the picture (E22)', () => {
+  let n = 0; for (const { st, s } of S) if (st === 21 || st === 22) (s.lv?.chapters || []).forEach(([a, name], i, ch) => { if (name !== 'Say it with me') return; const c = s.lv.captions, one = c.find(x => x[0] >= a), before = c.filter(x => x[0] < a).pop(); if (!/^(?:Yes|No), /.test(one[1])) return; n++;
+    assert.ok(/^(?:Is|Are|Do|Does|Did|Can|Could|Will|Would|Have|Has|Was|Were|Shall|May) .*\?$/.test(before[1]) || (s.fnotes || []).some(x => x.from <= one[0] + .1 && x.to >= one[0] + 8 && /\?$/.test(x.t)), `${st} ${s.id} at ${one[0]}: "${one[1]}" after "${before[1]}"`); }); assert.ok(n > 5, `only ${n} answers`); });

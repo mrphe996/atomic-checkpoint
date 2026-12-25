@@ -218,7 +218,7 @@ W barrier | something that stops things from passing | 🚧
 W platform | a flat raised structure | 🪵
 W tourist | a person who visits a place on holiday | 📸
 W sea level | the height of the sea | 📏
-G Sentence adverbs | Sentence adverbs at the start of a sentence show what the speaker thinks about the information: good news, bad news, a surprise or something certain. They are followed by a comma. | Fortunately, there are plans to save the city. · Unfortunately, the city is sinking. · Surprisingly, wood gets harder under water. · Certainly, Venice is worth a visit.
+G Sentence adverbs | Sentence adverbs at the start of a sentence show what the speaker thinks about the information: good news, bad news, a surprise or something certain. They are followed by a comma. | Fortunately, there are plans to save the city. · Unfortunately, the city is sinking. · Surprisingly, many palaces stand on wooden platforms. · Certainly, Venice is worth a visit.
 g ___, the city is sinking a little every year. (bad news) | Unfortunately | Fortunately, Luckily | Bad news → Unfortunately.
 g ___, there are plans to build flood barriers. (good news) | Fortunately | Unfortunately, Sadly | Good news → Fortunately.
 g ___, wood becomes harder in salt water. (a surprise) | Surprisingly | Unfortunately, Certainly | A surprise → Surprisingly.

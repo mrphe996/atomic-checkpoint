@@ -9,7 +9,7 @@ W cousin | the child of your aunt or uncle | @cousin
 W grandma | your mum's or dad's mother | @grandma
 W grandpa | your mum's or dad's father | @grandpa
 W musician | a person who plays music | @violin
-G both, too and but | Use both to say two people are the same: We both have a cat. Put too at the end to add the same idea: I have a cat too. Use but to show a difference: Mai has a brother, but I don't. | We both love music. / Leo plays the piano too. / Mai has two cousins, but Leo has ten.
+G both, too and but | Use both to say two people are the same: We both have a cat. Put too at the end to add the same idea: I have a cat too. Use but to show a difference: Mai has a brother, but I don't. | We both love music. / Leo plays the piano too. / Mai has two cousins, but Leo has twelve.
 g Mai and Leo ___ have a little sister. | both | too, but | Two people are the same: both.
 g I like football, and my cousin likes football ___. | too | both, but | The same idea at the end of the sentence: too.
 g My aunt lives in the city, ___ my uncle lives on a farm. | but | both, too | A difference: but.

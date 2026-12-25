@@ -14,7 +14,7 @@ W extensive | covering a large area | 🗺️
 W range | a line of mountains | ⛰️
 W delta | flat land where a river divides before the sea | 🏞️
 W limestone | a white or grey rock | 🪨
-G Comparatives and superlatives of adjectives | Short adjectives add -er / -est (high, higher, the highest); long adjectives use more / the most (more extensive, the most active). Good, bad and far are irregular. Use far or much before a comparative for emphasis, and (not) as … as to compare equal things. | Fansipan is the highest mountain in Viet Nam. · The Mekong is much longer than the Red River. · Son Doong is the largest cave in the world. · Ha Noi isn't as hot as Ho Chi Minh City.
+G Comparatives and superlatives of adjectives | Short adjectives add -er / -est (high, higher, the highest); long adjectives use more / the most (more extensive, the most active). Good, bad and far are irregular. Use far or much before a comparative for emphasis, and (not) as … as to compare equal things. | Fansipan is the highest mountain in Viet Nam. · The Mekong is much longer than the Red River. · Son Doong is the largest cave in the world. · In winter, Ha Noi isn't as hot as Ho Chi Minh City.
 g Fansipan is the ___ mountain in Viet Nam. (high) | highest | higher, most high | the highest
 g The Mekong is much ___ than the Red River. (long) | longer | more long, longest | longer than
 g Son Doong is the ___ cave in the world. (large) | largest | larger, most large | the largest

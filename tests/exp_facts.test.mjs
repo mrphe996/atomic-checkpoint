@@ -27,6 +27,10 @@ test('the coin ray obeys refraction (n = 1.33) and clears the rim of the cup', (
   const rimX = cx - 60, rimY = cy - 100, at = (x0, y0, x1, y1) => y0 + (rimX - x0) * (y1 - y0) / (x1 - x0);
   assert.ok(at(sx, sy, ex, ey) < rimY, 'with water the ray passes above the rim'); assert.ok(at(cx + 30, cy - 6, ex, ey) > rimY, 'without water the cup is in the way');
 });
+test('the planets may be placed in any order, and the words say so (X5, 25 Dec 2026)', () => {
+  const s = SRC.s6u06; assert.doesNotMatch(s, /the Sun first|next place|places in order/i); assert.equal([...s.matchAll(/Place 1 is nearest the Sun/g)].length, 3); assert.match(s, /start with any planet/i);
+  assert.match(s, /if \(it\.kind !== p\.n\) \{ api\.slip\(`Not /); assert.doesNotMatch(s, /p (?:!==|===) want/);   // only the wrong place sends a planet back
+});
 test('the pan is dry when the salt is back', () => {
   const [, h, dh, y, dy] = SRC.s6u02.match(/'height', (\d+) - k \* (\d+)\); water\.setAttribute\('y', (\d+) \+ k \* (\d+)\)/).map(Number);
   assert.deepEqual([h - 10 * dh, y + 10 * dy], [0, h + y]);

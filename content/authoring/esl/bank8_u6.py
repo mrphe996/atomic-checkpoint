@@ -327,7 +327,7 @@ STOPS = {
             K("O1", "Long adjectives form the superlative with …", "the most", "-est", "more", "the most extensive."),
             K("O1", "Fansipan is the ___ mountain in Viet Nam.", "highest", "higher", "most high", "the highest."),
             K("O1", "The Mekong is much ___ than the Red River.", "longer", "more long", "longest", "longer."),
-            K("O1", "Ha Noi isn't as hot ___ Ho Chi Minh City.", "as", "than", "like", "as … as."),
+            K("O1", "In winter, Ha Noi isn't as hot ___ Ho Chi Minh City.", "as", "than", "like", "as … as."),
             K("O1", "Which sentence is correct?", "It's the longest river in the world.", "It's the longest river of the world.", "It's the most long river in the world.", "the longest … in the world.")],
     "6.2": [K("O2", "In the opening text, what makes the light?", "plankton", "the moon", "fish", "plankton."),
             K("O2", "Which word means “light made by living things”?", "bioluminescence", "plankton", "chemical", "bioluminescence."),

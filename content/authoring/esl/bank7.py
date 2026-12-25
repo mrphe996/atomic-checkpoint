@@ -269,7 +269,7 @@ P16 = [
     F("They ___ (do) three experiments so far.", "have done|'ve done", "", "have done (do → done).", (("have did", "did is the past simple. Use done."),), sk=PP),
     F("Felipe ___ (get) into trouble on his first day.", "got", "", "on his first day = finished → got.", (("has got", "on his first day → past simple: got."),), sk=PPS),
     F("Find the mistake. Type the whole sentence correctly: “I have joined the choir last week.”", "I joined the choir last week", "", "last week → past simple.", sk=PPS, d="H"),
-    F("Find the mistake. Type the whole sentence correctly: “She has went to the lab twice this term.”", "She has gone to the lab twice this term|She has been to the lab twice this term", "", "go → went → gone.", sk=PP, d="H"),
+    F("Find the mistake. Type the whole sentence correctly: “She has went to the lab twice this term.”", "She has been to the lab twice this term|She has gone to the lab twice this term", "", "After has we use been or gone, never went. Twice this term: she came back each time, so been.", sk=PP, d="H"),
     F("Find the mistake. Type the whole sentence correctly: “Did you ever play volleyball?” (any time up to now)", "Have you ever played volleyball", "", "ever (up to now) → Have you ever played …?", sk=PP, d="H"),
     MC("Which question asks about this term so far?", "Which subjects have you enjoyed this term?", ["Which subjects did you enjoy last term?", "Which subjects do you enjoy?"], o="O6", skill=PPS, reason="this term (not finished) → present perfect."),
     C("Complete the survey answers.", "Q: Have you done any after-school activities?\nA: Yes, I {0} (join) the chess club.\nQ: Which sports have you played?\nA: I {1} (play) basketball. Last Friday we {2} (win) our first match!",
