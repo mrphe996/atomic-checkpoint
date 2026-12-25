@@ -3,7 +3,7 @@
   - every pause question stops the video at its time; a wrong answer gets feedback and a hint, a second try is allowed,
     the right answer is accepted and "Keep watching" carries on from the same place
   - typed answers are typed, matches are made by tapping (left item, then its partner)
-  - "Watch again" goes back to the start of the related scene
+  - "Watch this part again" goes back to the start of the related scene
   - leaving the lesson and coming back keeps every answer and the place in the video
   - Practice opens with the new fill-in, match and use-it questions, and they can be answered
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_sci_video.py"""
@@ -83,10 +83,10 @@ def lesson(pg, stage, unit, sid, phone):
         at = pg.evaluate("document.querySelector('video').currentTime")
         ok(stopped and abs(at - t) < 0.1, f"{tag}: pause {i + 1} ({q['type']}) stops the video at {t:.2f} s (got {at:.2f})")
         if not stopped: continue
-        if i == 0:   # Watch again goes back to the start of the scene, then the question comes back
-            pg.click('.stop button:has-text("Watch again")'); pg.wait_for_timeout(400)
+        if i == 0:   # Watch this part again goes back to the start of the scene, then the question comes back
+            pg.click('.stop button:has-text("Watch this part again")'); pg.wait_for_timeout(400)
             back = pg.evaluate("document.querySelector('video').currentTime"); want = s['lv'].get('rev', {}).get(x['id'], 0)
-            ok(abs(back - want) < 1.0 and back < t, f"{tag}: Watch again goes back to {back:.1f} s (scene start {want:.1f} s)")
+            ok(abs(back - want) < 1.0 and back < t, f"{tag}: Watch this part again goes back to {back:.1f} s (scene start {want:.1f} s)")
             pg.evaluate(f"(()=>{{const v=document.querySelector('video'); v.currentTime={max(0, t - 1.5)}; v.play();}})()")
             pg.wait_for_function("document.querySelector('.stop') && document.querySelector('video').paused", timeout=15000)
         answer(pg, '.stop', q, False); pg.wait_for_selector('.stop .fb.bad', timeout=5000)
