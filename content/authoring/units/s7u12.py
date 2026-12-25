@@ -168,7 +168,7 @@ S4_PRAC = [
     mc("u12s4p04", "M", "O4", "More cells in series means…", "more current", [("less current", "No."), ("no change", "No."), ("more resistance", "No.")]),
     nm("u12s4p05", "H", "O4", "1 cell gives 0.25 A. Predict the current with 2 identical cells (same lamp).", 0.5, "A"),
     nm("u12s4p06", "H", "O4", "1 lamp: 0.4 A. Predict with 2 identical lamps in series (same cell).", 0.2, "A"),
-    mc("u12s4p07", "H", "O4", "Astronauts lose muscle strength in space because…", "there is no gravity to work against", [("they eat too much", "No."), ("electricity", "No."), ("cold", "No.")]),
+    mc("u12s4p07", "H", "O4", "Astronauts lose muscle strength in space because…", ("they float, so their muscles have little work to do", "Correct. Gravity still pulls them, but they fall around Earth together with the station."), [("they eat too much", "No."), ("electricity", "No."), ("cold", "No.")]),
     mc("u12s4p08", "H", "O4", "Electrical muscle stimulation uses…", "controlled electric currents to make muscles work", [("magnets", "No."), ("sound", "No."), ("light", "No.")]),
     gd("u12s4p09", "M", "O4", "Current goes up or down?", ["Change"], [("Add a cell", ["Up"]), ("Add a lamp", ["Down"]), ("Remove a lamp", ["Up"])], skill="Data"),
     mc("u12s4p10", "H", "O4", "Doctors already use electrical muscle stimulation to help…", "injured and elderly patients", [("plants grow", "No."), ("fix computers", "No."), ("make food", "No.")]),

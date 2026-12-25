@@ -153,7 +153,7 @@ READ["11.3"] = L(
           "Efficient = the biggest useful share.", "A transfers 95% usefully; B 80%, C 70%, D 85%.")),
     I("Real data: power for the same brightness",
       "Four lamps that each give about the same amount of light use very different amounts of electrical **power** (energy per second, in watts).",
-      table=[["Lamp", "Power needed (W)"], ["filament", "60"], ["halogen", "42"], ["fluorescent", "14"], ["LED", "8"]],
+      table=[["Lamp", "Power needed (W)"], ["filament", "60"], ["halogen", "42"], ["fluorescent", "14"], ["LED", "9"]],
       then=["The filament bulb needs much more power because most of its energy is wasted as heat. Switching to LEDs saves energy and money, and means less fuel is burned in power stations."]),
     Y("Wasted energy",
       num("s7u11r32", "A motor is 70% efficient. What percentage of the energy put in is wasted?", 30, "Useful + wasted = 100%.", "100 − 70 = 30% wasted.")),

@@ -91,12 +91,12 @@ R The sugar is still in the water. 100 g of water and 5 g of sugar make 105 g.
 - 95 g | Nothing was taken out of the cup. | 📉
 - 100 g | You put 5 g of sugar in. Is the sugar still there? | 🟰
 = 105 g | Correct. The sugar is still in the water. | 📈
-? Reasoning | You stir sugar into water until you cannot see it. You taste water from the top and from the bottom. Both are sweet. What does this tell you?
+? Reasoning | Grandpa stirs sugar into his lemonade until he cannot see the sugar. The lemonade at the top is sweet. The lemonade at the bottom is sweet too. What does this tell you?
 H If the sugar was in only one place, would every part taste sweet?
-R Every part tastes sweet, so there is sugar in every part. When sugar dissolves, it spreads through all the water.
-= The sugar is in all of the water. | Correct. It has spread through the water. | 🫧
+R Every part tastes sweet, so there is sugar in every part. When sugar dissolves, it spreads through all of the drink.
+= The sugar is in all of the lemonade. | Correct. It has spread through the lemonade. | 🫧
 - The sugar is only at the bottom. | The top tastes sweet too. | @arrowdown
-- The sugar has gone. | Then the water would not taste sweet. | 🚫
+- The sugar has gone. | Then the lemonade would not be sweet. | 🚫
 
 @ stage3-unit02 2.5 O5
 ? Prediction | A rock is made of sand and salt. You crush it, stir it into water and filter it. What is left on the filter paper?

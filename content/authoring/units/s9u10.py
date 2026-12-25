@@ -67,7 +67,7 @@ u.stop("showing that heat is a form of energy", "Heat flows from…", "hotter to
 
 # ---------------------------------------------------------------- 10.2
 u.sec("10.2", "O2")
-u.tb("r", "Energy for every 100 J supplied. Complete the table.", ["Lamp", "Light (J)", "Heat (J)", "Efficiency (%)"], [["Incandescent", "10", B(90), B(10)], ["LED", "75", B(25), B(75)]])
+u.tb("r", "Two example lamps from the video: energy for every 100 J supplied. Complete the table.", ["Lamp", "Light (J)", "Heat (J)", "Efficiency (%)"], [["Incandescent", "10", B(90), B(10)], ["LED", "75", B(25), B(75)]])
 u.gd("r", "Useful or wasted energy?", "Type", [("Light from a lamp", "Useful"), ("Heat from a lamp", "Wasted"), ("Sound from a car engine", "Wasted"), ("Kinetic energy of a fan's blades", "Useful")])
 u.gd("r", "Pendulum: which energy store is largest?", "Largest store", [("At the highest point", "Potential"), ("At the lowest point", "Kinetic")])
 u.ex("r", "State the law of conservation of energy and use it to explain where the 'lost' energy from a lamp goes.", [("energy cannot be created or destroyed", ["created|destroyed"]), ("only transferred between stores", ["transfer"]), ("wasted mostly as heat to surroundings", ["heat|surround|wasted"])],
@@ -86,7 +86,7 @@ mcs("p", [
     ("Efficiency = useful output ÷ … × 100%", "total input", ["wasted energy", "time", "mass"]),
     ("A device that is 100% efficient would waste…", "no energy", ["all its energy", "half its energy", "only light"]),
     ("Real devices are never 100% efficient because some energy is…", "wasted, usually as heat", ["destroyed", "created", "stored in the plug"]),
-    ("LED lamps give 75 J of light for every … J supplied.", "100", ["75", "25", "1000"]),
+    ("In the video's example, an LED lamp gives 75 J of light for every … J supplied.", "100", ["75", "25", "1000"]),
     ("The wasted energy from devices spreads into the…", "surroundings", ["battery", "plug", "wire only"]),
     ("Energy is measured in…", "joules", ["watts", "volts", "newtons"]),
     ("A car engine transfers chemical energy into kinetic energy and…", "heat and sound", ["more chemical energy", "mass", "light only"]),

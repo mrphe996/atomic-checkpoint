@@ -21,10 +21,12 @@ SPEC = {
               ("A fair test", "Wrap a timer in one material at a time and walk away until you cannot hear it. The shorter the distance, the better the insulator.")],
              ("Metal blocks sound best", "Hard metal is the best way to block sound.", "Sound travels **well** through metal. **Soft** materials absorb it better."),
              ["Sounds get quieter further away.", "Soft materials absorb vibrations.", "They are good sound insulators."]),
+    # the drawing of the film ("more water, less air, higher note") belongs to "Bottles: tap or blow"; Jay taps, so the hook has plain bottles
     "2.4": P(("Bottle music", "Jay lines up bottles with different amounts of water and taps them – ting! tong! Each sounds different. How do we change pitch?"),
              [("Strings", "A string that is **shorter**, **tighter** or **thinner** vibrates faster and makes a **higher** note. A drummer tightens a drum skin to raise its pitch."),
               ("Air in tubes", "In a recorder or trumpet, air vibrates inside a tube. A **short** column of air makes a high note; a long column makes a low note."),
-              ("Bars", "On a xylophone the **longest** bar vibrates most slowly and makes the lowest note.")],
+              ("Bars", "On a xylophone the **longest** bar vibrates most slowly and makes the lowest note."),
+              ("Bottles: tap or blow", "**Tap** a bottle: the glass and the water vibrate. More water vibrates more slowly and makes a **lower** note. **Blow** across a bottle: the air inside vibrates. More water leaves a shorter column of air, and that makes a **higher** note.")],
              ("Loosen for a higher note", "To make a higher note, loosen the guitar string.", "A looser string vibrates more slowly: a **lower** note. **Tighten** it to go higher."),
              ["Shorter, tighter or thinner makes a higher pitch.", "Longer or looser makes a lower pitch.", "Musicians tune instruments by changing tension."]),
 }

@@ -134,7 +134,7 @@ s.labs('Drying lab',
 # =====================================================================================  3.4
 s = U.section('3.4', 'Solutions', ['O5']); s.words(V['3.4']); core(s, 'O5', 'O5')
 s.stop(MC('What is a solution?', 'A liquid with something dissolved in it', [('A mixture of sand and water', 'Sand does not dissolve.'), ('A solid block', 'A solution is a liquid.'), ('The answer to a maths problem', 'In science, it is a liquid with something dissolved in it.')], o='O5'),
-       MC('Sugar is stirred into tea and disappears. Where is it?', 'Still in the tea – its particles have spread out', [('It has vanished for ever', 'Taste it: it is sweet!'), ('It turned into water', 'It is still sugar.')], o='O5'))
+       MC('Sugar is stirred into tea and disappears. Where is it?', 'Still in the tea – its particles have spread out', [('It has vanished for ever', 'The tea is sweet, so the sugar is still there.'), ('It turned into water', 'It is still sugar.')], o='O5'))
 s.stop(MC('How can you get salt back from salty water?', 'Leave it somewhere warm so the water evaporates', [('Stir it for a long time', 'Stirring helps dissolving.'), ('Put it in the freezer', 'The salt stays dissolved.'), ('Pour it through paper', 'Dissolved salt goes through.')], o='O5'),
        MC('Is dissolving a reversible change?', 'Yes – the solid can be got back by evaporation', [('No – never', 'Evaporation gets it back.'), ('Only with sand', 'Sand does not dissolve.')], o='O5'))
 s.prac(

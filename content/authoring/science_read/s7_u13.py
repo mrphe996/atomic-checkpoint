@@ -184,7 +184,7 @@ READ["13.4"] = L(
            "Liquid to gas, gas to liquid, falling, or flowing?", "Clouds forming = condensation; drying = evaporation; hail = precipitation; flowing to a stream = run-off.")),
     I("Predict, watch, explain: a water cycle in a bowl",
       "A bowl of warm salty water with an empty cup in the middle is covered with cling film. An ice cube sits on the film, just above the cup. The bowl is left in the sun.",
-      then=["Drops form under the cling film, run to the lowest point and drip into the cup. The water in the cup **does not taste salty**.",
+      then=["Drops form under the cling film, run to the lowest point and drip into the cup. The water in the cup is **not salty**.",
             "The water **evaporated** but the salt stayed behind; the vapour **condensed** on the cold film and fell as 'rain' (**precipitation**). This is also a way to get drinking water from sea water."]),
     Y("Why not salty?",
       mcq("s7u13r42", "Why is rain not salty, even though most of it comes from the sea?",

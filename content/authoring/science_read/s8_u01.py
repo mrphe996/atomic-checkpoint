@@ -137,7 +137,7 @@ READ["1.3"] = L(
       "Name one healthy habit you already have and one you would like to start."),
     I("Healthy habits",
       "Diet is only part of good health.",
-      table=[["Habit", "Why it helps"], ["enough **sleep** (about 9 hours for teenagers)", "the body grows and repairs; better memory, concentration and mood; fewer infections"],
+      table=[["Habit", "Why it helps"], ["enough **sleep** (8 to 10 hours for teenagers)", "the body grows and repairs; better memory, concentration and mood; fewer infections"],
              ["regular **exercise**", "stronger heart, lungs, muscles and bones; healthy body mass; better mood"], ["warm up and cool down", "prevents injuries"],
              ["stretching, yoga", "flexible joints and muscles"]]),
     I("Real data: resting heart rate",

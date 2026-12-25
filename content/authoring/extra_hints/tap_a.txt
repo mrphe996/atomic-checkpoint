@@ -158,7 +158,7 @@ u7s4r8 | Which tower is easier to push out of line, the even one or the uneven o
 u7s4p06 | What do atoms of different sizes do to neat layers?
 u7s4p16 | The layers no longer slide so easily. What is harder to do now?
 u9s1r2 | Look at what you have at the end. Is it still the same stuff?
-u9s1r3 | Taste the tea. Is the sugar still sugar?
+u9s1r3 | The tea is still sweet. Is the sugar still sugar?
 u9s1r6 | Which of these can be run backwards by plugging it in?
 u9s1r7 | Think of ice melting. It is still water, so what is different?
 u9s1r8 | What does the mould do with the bread?

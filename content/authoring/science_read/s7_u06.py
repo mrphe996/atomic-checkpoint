@@ -317,7 +317,7 @@ READ["6.5"] = L(
 # =====================================================================================================
 READ["6.6"] = L(
     H("Can you get the sugar back?",
-      "Stir a spoon of sugar into water and it disappears. Taste it – it is sweet, so the sugar is still there.",
+      "Stir a spoon of sugar into a cup of tea and it disappears. The tea is sweet, so the sugar is still there.",
       "Has a new substance been made? Could you get the sugar back? Think about it, then read on."),
     I("What is a mixture?",
       "A **mixture** contains two or more substances that are **not chemically combined**. Sugar water is a mixture: the sugar and water particles are mixed but not joined.",
@@ -329,7 +329,7 @@ READ["6.6"] = L(
     I("Alloys",
       "An **alloy** is a mixture of a metal with other metals, or with a small amount of a non-metal. Alloys are usually **harder and stronger** than the pure metal.",
       table=[["Alloy", "Made of", "Use"],
-             ["steel", "iron + a little carbon", "buildings, bridges, nails"], ["stainless steel", "iron + about 18% chromium + nickel", "cutlery, sinks: does not rust"],
+             ["steel", "iron + a little carbon", "buildings, bridges, nails"], ["stainless steel", "iron + chromium (at least 11%, often about 18%) + nickel", "cutlery, sinks: does not rust"],
              ["brass", "copper + zinc", "musical instruments, door handles"], ["bronze", "copper + tin", "medals, statues"]]),
     I("Elements, compounds and mixtures",
       "Compare the particles:",

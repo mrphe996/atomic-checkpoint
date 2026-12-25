@@ -40,7 +40,7 @@ FIGS = {
     "u5s1p11": LIFE(("tree", ""), ("rabbit", ""), ("grass", ""), ("mushroom", "")), "u5s1p12": LIFE(("tree", ""), ("rabbit", ""), ("grass", ""), ("mushroom", "")),
     "u5s1p14": BARS(["at the start", "later"], [200, 110], 220, 40, "Mass of leaves (g)"),
     "u5s1p15": GWEB,
-    "u5s1a2": {"kind": "linegraph", "x": {"min": 0, "max": 7, "step": 1, "label": "Time (months)"}, "y": {"min": 0, "max": 80, "step": 20, "label": "Mass lost (%)"}, "series": [{"pts": [[0, 0], [1, 20], [2, 45], [7, 70]]}]},
+    "u5s1a2": {"kind": "linegraph", "x": {"min": 0, "max": 9, "step": 1, "label": "Time (months)"}, "y": {"min": 0, "max": 80, "step": 20, "label": "Mass lost (%)"}, "series": [{"pts": [[0, 0], [1, 20], [3, 45], [6, 61], [9, 70]]}]},
     "u5s1a4": ONE("bacterium", "one bacterium"),
     # 5.2 Food chains and food webs
     "u5s2r1": CHAIN(("grass", "grass"), ("rabbit", "rabbit"), ("fox", "fox")),

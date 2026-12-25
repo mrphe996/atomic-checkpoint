@@ -98,7 +98,7 @@ AT["9.4"] = {"s7u09v4k1": 33.5, "s7u09v4k2": 45.3, "s7u09v4k3": 77.4, "s7u09v4k4
 QS["9.4"] = {
     "s7u09v4k1": mt("s7u09v4k1q", "M", O, "Match each sign of a chemical reaction to its meaning.",
                     [("colour change", "white sugar and colourless acid make black carbon"), ("precipitate", "a solid appears in a solution"), ("effervescence", "bubbles of gas are given off")],
-                    hint="Effervescence means fizzing.", reason="New substances can show up as a new colour, a solid or a gas."),
+                    hint="Effervescence means fizzing.", reason="New substances can show up as a new colour, a solid or a gas. Never mix acid and sugar yourself: the acid burns."),
     "s7u09v4k2": mc("s7u09v4k2q", "M", O, "PREDICT: green copper carbonate is heated strongly and the gas is bubbled through limewater. What signs of a reaction might you see?",
                     ("The powder changes colour and the limewater turns milky.", "Yes – a colour change and a gas are both signs of a reaction."),
                     [("Nothing – heating only melts it.", "Strong heating breaks copper carbonate down into new substances."), ("The powder gets bigger.", "Watch the colour and the limewater, not the size."),
