@@ -383,12 +383,13 @@ CARS, KIND, MASS = "Check the cars. Go with a grown-up.", "But: good at = skille
 SPOT, TWO = "“Now” is at the red line, not at the dot.", "Not for every conversion: 0\u00a0°C\u00a0=\u00a032\u00a0°F."
 for st, sid, *lines in (
     (3, "6.2", (10.9, 16, "Each night it is in a new place.", 77, "It travels across the sky"), (106.1, 111.2, "Each night it moves a little further.", 77, "Nadia watched the Moon orbiting")),   # the way across the sky in one night comes from the turning Earth
+    (4, "2.3", (84.6, 86.8, "And a little heat, too.", 60, "Light and sound!")),
     (4, "6.1", (80.2, 83, "The rubber band stops the electricity.", 77, "sc4/6-1.mp4?v=7303413")),   # the dots of the current run on
     (4, "6.3", (123.2, 128.7, "Special rubber gloves and boots, not wool or leather.", 70, "Electricians wear rubber gloves")),   # the picture: knitted gloves and a leather boot
     (5, "3.1", (80.3, 91, "Think of dry soil in this jar. Water goes in. Bubbles come up.", 70, "Pour water onto dry soil"), (99.7, 103.4, "This is a fizzy drink.", 50, "the bubbles in fizzy drinks")),   # over the wrong label "vinegar"
     (6, "2.2", (82.7, 86.9, "Heat goes through plastic very slowly.", 76, "The heat can't get through it")),
     (14, "4.2", (82.4, 97.2, "New question: 50 coin flips, heads 26, tails 24. Are heads and tails equally likely?", 31, "50 coin flips: heads 26")),   # over the answer of the question before ("no")
-    (15, "2.2", (115.2, 132.3, "The 6 is for the hexagon. Now look at the triangle.", 77, "does an equilateral triangle have")),   # the answer of the question before ("6") stays on the picture
+    (15, "2.2", (115.2, 132.3, "6 was for the hexagon. Now the triangle!", 76, "does an equilateral triangle have")),   # the answer of the question before ("6") stays on the picture
     (16, "1.1", (44.6, 49.3, "52 is 5 tens and 2 ones.", 62, "Each place is worth 10 times"), (131, 132.9, "4.05: four point zero five", 62, "4.05!"), (146.1, 159.5, "What is the 8 worth in 6.184?", 65, "Pause here if you need more time")),
     (17, "1.2", (219.7, 225.6, "Start at −7. Move 2 to the right: −5.", 58, "start at negative 7"), (256.8, 261.3, "5 × (−4) = −20", 79, None)),   # the subtitle covers the numbers
     (17, "5.3", (56.8, 66.8, "The yellow triangle is a set square. A protractor is a half circle.", 74, "Remember how to use a protractor"), (161, 171.8, "A and B are the bottom corners. D is above A, C is above B.", 77, "draw the side A B")),
@@ -412,7 +413,7 @@ for st, sid, *lines in (
     (27, "7.2", (98.8, 102.8, KIND, 70, "Some adjectives are always followed by the same preposition")),
     (27, "8.1", (123.1, 125.3, "“Now” is the red line.", 27, "e7/8-1.mp4?v=15756216")),
     (28, "1.4", (107.2, 114.2, SPOT, 27, "e8/1-4.mp4?v=14421247")), (28, "3.6", (103.1, 108.5, SPOT, 27, "e8/3-6.mp4?v=14688146")), (28, "7.4", (106.7, 111.5, SPOT, 27, "e8/7-4.mp4?v=15018866")), (28, "8.3", (111.1, 113.1, "“Now” is the red line.", 27, "e8/8-3.mp4?v=14565042")),
-    (29, "1.3", (111.8, 117.3, "“Now” is the red line. “Arranged” comes after it.", 25, "e9/1-3.mp4?v=14864977"))):
+    (29, "1.3", (111.8, 114.4, "“Arranged” comes after the red line.", 27, "e9/1-3.mp4?v=14864977"), (114.6, 117.3, "“Now” is the red line.", 27, "e9/1-3.mp4?v=14864977"))):
     for a, b, text, y, part in lines: note(st, sid, a, b, text, y=y, said=part)
 NIGHT = scene(196, boxes=[[10, 8, 460, 150, "#1B2740"]], ovals=[[356, 83, 54, 54, "#E3E6EB"], [372, 83, 38, 50, "#5A6272"]], lines=[[158, y, 292, 83 + (y - 83) * 1.6, "#FFE08A", 3] for y in (62, 83, 104)], art=[["@torch", 96, 83, 116]], text=[["torch", 96, 182, 20], ["ball", 356, 182, 20]])   # the side towards the torch is bright
 box = lambda x, dx, y, h, *d: [[x, y, x + 150, y], [x + 150, y, x + 150 + dx, y - h], [x + 150 + dx, y - h, x + dx, y - h], [x + dx, y - h, x, y], [x, y, x + 150 + dx, y - h, "#D64545", 4], [x + 150, y, x + dx, y - h, "#3B7DD8", 4]]   # four sides (6 m = 150) and both diagonals

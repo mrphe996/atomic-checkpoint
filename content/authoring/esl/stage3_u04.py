@@ -127,7 +127,7 @@ T The floating egg | experiment
 > Put an egg in the first glass. It sinks! Why does it sink? Because it weighs more than the same volume of water.
 > Now mix ten spoons of salt into the second glass. Put the other egg in.
 > Look at the result. The egg floats! Why? Because the same volume of salt water weighs more than the egg.
-q What do you need? | water, eggs and salt | sugar and milk, oil and a leaf | Two glasses of water, two eggs and a lot of salt.
+q What do you need for the floating egg? | water, eggs and salt | sugar and milk, oil and a leaf | Two glasses of water, two eggs and a lot of salt.
 q What do you do first? | predict | mix the salt, eat the egg | First, predict.
 q What happens in the first glass? | The egg sinks. | The egg floats., The glass breaks. | It sinks!
 q How much salt do you mix in? | ten spoons | two spoons, one glass | Mix ten spoons of salt.
