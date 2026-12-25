@@ -21,6 +21,8 @@ test('every question of a card has one right answer, says why a wrong one is wro
       if (q.type === 'short') { assert.ok(q.accept.length, at); continue; }
       if (q.type === 'match') { assert.ok(new Set(q.pairs.map(p => p.r)).size === q.pairs.length && q.hint, at); continue; }
       assert.ok(q.type === 'mcq' ? q.options.filter(o => o.ok).length === 1 : q.type === 'multi' && q.options.filter(o => o.ok).length === 2 && /two/.test(q.prompt), at); assert.equal(new Set(q.options.map(o => o.t)).size, q.options.length, at); q.options.forEach(o => assert.ok(o.fb || (o.ok && q.type === 'multi'), at)); } } });
+test('Maths and Science Stages 1 and 2 show CamDay drawings, never an emoji, also on the button of a card (e2e_maths_book M3)', () => {
+  for (const { st, s } of S) if ([1, 2, 11, 12].includes(st)) assert.doesNotMatch(JSON.stringify(s), /[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/u, `course ${st} lesson ${s.id}`); });
 test('a card opens in the pause before a sentence, away from the pause questions; a clip comes from the film of that lesson', () => {
   for (const { st, s } of with_) for (const c of s.cards) { if (c.t == null) { assert.equal(st, 22, 'only English Stage 2 shows a card on the Grammar page'); continue; }
     const at = `${st} ${s.id} at ${c.t}`, nx = Math.min(...s.lv.captions.map(x => x[0]).filter(x => x > c.t)) - c.t; assert.ok(nx > .2 && nx < 1.3, `${at}: the next sentence starts ${nx} s later`);
