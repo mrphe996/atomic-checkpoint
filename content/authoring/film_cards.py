@@ -281,7 +281,7 @@ for st, sid, *lines in (
     (15, "7.1", (171.8, 177.4, SAME, 76, "do the same to the top and the bottom")),
     (16, "1.1", (175.1, 185.2, "Positive number: × 10 → bigger, ÷ 10 → smaller", 77, "Divide makes a number smaller")),
     (17, "3.1", (140.8, 145.3, "Positive number: × 10, 100 or 1000 → bigger, ÷ → smaller", 79, "Multiplying makes the number bigger"), (281.9, 286.3, "Positive number: × 10, 100 or 1000 → bigger, ÷ → smaller", 76, "multiplying makes it bigger")),
-    (17, "4.3", (105.7, 110.9, TIMES, 63.5, LESS), (237.4, 244.2, TIMES, 50, LESS), (253.9, 262, TIMES, 70, "Multiplying by a number between 0 and 1 makes the answer smaller")),
+    (17, "4.3", (105.7, 110.9, TIMES, 83, LESS), (237.4, 244.2, TIMES, 50, LESS), (253.9, 262, TIMES, 70, "Multiplying by a number between 0 and 1 makes the answer smaller")),
     (17, "7.3", (245.2, 253, TIMES, 70, "Multiplying by a fraction smaller than 1"), (265.7, 270, "Positive number × proper fraction → smaller", 77, "multiplying by a proper fraction")),
     (17, "7.4", (248, 251.6, "Positive number ÷ proper fraction → bigger", 77, "Dividing by a proper fraction")),
     (18, "1.4", (130.6, 137.2, "Any number except 0: we cannot work out 0 ÷ 0.", 84, "any number divided by itself is 1"), (261.7, 267, "True for every y except 0.", 62, "anything divided by itself is 1")),
@@ -315,9 +315,9 @@ for st, sid, *lines in (
     (8, "9.2", (65.9, 79.4, "Every scuba diver must come up slowly, from any depth, to avoid decompression sickness. Submarines need strong hulls.", 29, "deeper than about 40 metres")),   # over the card of the film, which names a depth too
     (8, "13.2", (26.5, 42.4, WARM, 26, "between about 4.5 and 12 degrees"), (42.7, 60.4, WARM, 26, "between about 4.5 and 12 degrees")),   # over the card of the film with the same numbers, until it goes
     (9, "1.1", (219.1, 228.3, "Only with your teacher. Keep ethanol away from every flame.", 42, "then in ethanol")),
-    (9, "6.2", (72.5, 89.7, "Only with your teacher: these solutions can harm skin and eyes.", 74, "Drop copper into silver nitrate"), (89.9, 99.5, "Only with your teacher: copper sulfate is harmful.", 74, "Hang a clean iron nail")),
-    (9, "7.2", (108.2, 121.5, "Only in the school lab, with your teacher. Wear goggles.", 45, "warm dilute sulfuric acid")),
-    (9, "10.2", (58.7, 65.4, LAMPS, 79, "An LED lamp gives 75 joules"))):
+    (9, "6.2", (72.5, 89.7, "Only with your teacher: this can harm skin and eyes.", 74, "Drop copper into silver nitrate"), (89.9, 99.5, "Only with your teacher: copper sulfate is harmful.", 74, "Hang a clean iron nail")),
+    (9, "7.2", (108.2, 113, "Only in the school lab, with your teacher. Wear goggles.", 45, "warm dilute sulfuric acid")),
+    (9, "10.2", (58.7, 65.4, "Example numbers: real lamps give less light.", 79, "An LED lamp gives 75 joules"))):
     for a, b, text, y, old in lines: note(st, sid, a, b, text, y=y, said=old)
 # the last film of a unit in Science 7-9 ends with questions about the whole unit; its picture only says "Your turn to shine"
 for st, u in [(st, u) for st in (7, 8, 9) for u in range(1, 15)]:
