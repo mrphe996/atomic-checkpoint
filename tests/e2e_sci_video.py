@@ -89,6 +89,7 @@ def lesson(pg, stage, unit, sid, phone):
             ok(abs(back - want) < 1.0 and back < t, f"{tag}: Watch this part again goes back to {back:.1f} s (scene start {want:.1f} s)")
             pg.evaluate(f"(()=>{{const v=document.querySelector('video'); v.currentTime={max(0, t - 1.5)}; v.play();}})()")
             pg.wait_for_function("document.querySelector('.stop') && document.querySelector('video').paused", timeout=15000)
+        if x.get('look'): ok(pg.locator('#lookGo').count() == 1 and pg.locator('.stop svg').count() >= 1, f"{tag}: something to look at comes before question {i + 1}"); pg.click('#lookGo')
         answer(pg, '.stop', q, False); pg.wait_for_selector('.stop .fb.bad', timeout=5000)
         fb = pg.inner_text('.stop .fb.bad'); ok('Hint' in fb or len(fb) > 30, f"{tag}: a wrong answer to pause {i + 1} gets feedback: {fb[:70]!r}")
         if q['type'] in ('short', 'cloze'):

@@ -42,7 +42,7 @@ QS["1.1"] = {
                     hint="Think about each one's job: eyes, gums and healing, absorbing calcium, carrying oxygen.",
                     reason="A: eyes and skin; C: gums and healing; D: absorbing calcium; iron: haemoglobin that carries oxygen.", skill="Application"),
     "s8u01v1k7": fill("s8u01v1k7q", O2, "Fat gives 37 kJ per gram and carbohydrate gives 17 kJ per gram. How many more kilojoules are in 10 g of fat than in 10 g of carbohydrate?",
-                      [value(200, "kJ", "kilojoules")], "Work out 10 × 37 and 10 × 17, then subtract.", "10 × 37 = 370 kJ; 10 × 17 = 170 kJ; 370 − 170 = 200 kJ more in the fat.",
+                      [value(200, "kJ", "kilojoules", "kJ more", "kilojoules more", "more", "more kJ", "more kilojoules")], "Work out 10 × 37 and 10 × 17, then subtract.", "10 × 37 = 370 kJ; 10 × 17 = 170 kJ; 370 − 170 = 200 kJ more in the fat.",
                       mis=[([value(20)], "That is the difference for 1 g. Multiply by 10 for 10 g."), ([value(370)], "That is the energy in 10 g of fat. Now subtract the 170 kJ in 10 g of carbohydrate."),
                            ([value(170)], "That is the energy in 10 g of carbohydrate. Subtract it from the 370 kJ in 10 g of fat.")], diff="H", skill="Data"),
 }
@@ -291,8 +291,8 @@ VIDEOS["1.2"] = [
 O4 = "O4"
 AT["1.3"] = {"s8u01v3k1": 10.5, "s8u01v3k2": 34.0, "s8u01v3k3": 56.8, "s8u01v3k4": 69.9, "s8u01v3k5": 117.2, "s8u01v3k6": 131.3, "s8u01v3k7": 173.3}
 QS["1.3"] = {
-    "s8u01v3k1": fill("s8u01v3k1q", O4, "About how many hours of good-quality sleep help you feel rested and help your brain work better?", [value(8, "hours", "h", "hrs")],
-                      "Most of a night.", "About 8 hours of good-quality sleep.", skill="Knowledge"),
+    "s8u01v3k1": fill("s8u01v3k1q", O4, "About how many hours of good-quality sleep help you feel rested and help your brain work better?", [value(8, "hours", "h", "hrs", "hours a night"), value(9, "hours", "h", "hrs"), value(10, "hours", "h", "hrs"), r"/^\s*(?:about\s+)?8\s*(?:-|–|to)\s*(?:9|10)\s*(?:hours|h|hrs)?\s*\.?\s*$/i"],
+                      "Most of a night.", "About 8 hours. Teenagers need 8 to 10 hours of good-quality sleep.", skill="Knowledge"),
     "s8u01v3k2": mt("s8u01v3k2q", "M", O4, "Match each kind of exercise to its main benefit.",
                     [("running and jumping", "strengthen the heart"), ("lifting weights", "builds muscle strength"), ("stretching and yoga", "make joints and muscles flexible")],
                     hint="Always warm up and cool down too!", reason="Different exercise helps the heart, muscles and joints in different ways."),

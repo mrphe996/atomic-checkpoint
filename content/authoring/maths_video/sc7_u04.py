@@ -57,7 +57,7 @@ QS["4.2"] = {
                     "They could be called living because they have genetic material and make copies of themselves inside a host cell. They could be called non-living because they are not made of cells and do not respire.",
                     hint="Test viruses against MRS GREN.", need=2),
     "s7u04v2k5": mt("s7u04v2k5q", "M", O, "Match each virus to what it does.",
-                    [("rhinovirus", "causes most colds"), ("measles virus", "can be prevented with a vaccine"), ("tobacco mosaic virus", "makes mottled leaves on tomato and pepper plants")],
+                    [("rhinovirus", "the most common cause of colds"), ("measles virus", "can be prevented with a vaccine"), ("tobacco mosaic virus", "makes mottled leaves on tomato and pepper plants")],
                     hint="One of them attacks plants.", reason="Viruses affect people, animals and plants."),
     "s7u04v2k6": cloze("s7u04v2k6q", O, "Complete the sentence.", "Antibiotics kill {0}, but they do not work against {1}.",
                        [["bacteria", "bacterium"], ["viruses", "virus"]], "What do antibiotics attack?", "Antibiotics kill bacteria, not viruses – so they do not help with a cold.",

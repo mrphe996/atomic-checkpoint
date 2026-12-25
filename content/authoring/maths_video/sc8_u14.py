@@ -37,15 +37,15 @@ QS["14.1"] = {
 # ---------------------------------------------------------------- 14.2 Planetary systems
 AT["14.2"] = {"s8u14v2k1": 12.6, "s8u14v2k2": 31.2, "s8u14v2k3": 68.0, "s8u14v2k4": 82.4, "s8u14v2k5": 97.9, "s8u14v2k6": 112.0, "s8u14v2k7": 126.4}
 QS["14.2"] = {
-    "s8u14v2k1": fill("s8u14v2k1q", "O2", "A planetary system is a star and the objects held in orbit around it by which force?", ["gravity", "gravitational force", "gravitational"],
+    "s8u14v2k1": fill("s8u14v2k1q", "O2", "A planetary system is a star and the objects held in orbit around it by which force?", ["gravity", "gravitational force", "gravitational", "gravitational pull", "gravitational attraction", "force of gravity", "pull of gravity", "the Sun's gravity", "gravity of the Sun"],
                       "It is a force of attraction.", "Gravity holds planets, moons, comets and asteroids in orbit."),
     "s8u14v2k2": mt("s8u14v2k2q", "M", "O2", "Match each group to its members or meaning.",
-                    [("rocky planets", "Mercury, Venus, Earth and Mars"), ("gas planets", "Jupiter, Saturn, Uranus and Neptune"), ("exoplanets", "planets that orbit other stars")],
-                    hint="Exo- means outside.", reason="Eight planets orbit the Sun; thousands more orbit other stars."),
-    "s8u14v2k3": ex("s8u14v2k3q", "M", "O2", "Mercury takes less than a quarter of a year to orbit the Sun, Earth 1 year and Saturn nearly 30. What is the pattern?",
-                    [("the further from the Sun", ["further|farther|distance|away"]), ("the longer it takes to orbit", ["longer|more time|slower"])],
-                    "The further a planet is from the Sun, the longer it takes to complete one orbit.",
-                    hint="Mercury is closest; Saturn is far out.", need=2, skill="Data"),
+                    [("rocky planets", "Mercury, Venus, Earth and Mars"), ("gas planets", "Jupiter, Saturn, Uranus and Neptune"), ("planets without a moon", "Mercury and Venus")],
+                    hint="The four rocky planets are the ones nearest the Sun. Two of them have no moon.", reason="Four rocky planets orbit close to the Sun and four gas planets further out. All the planets except Mercury and Venus have moons."),
+    "s8u14v2k3": ex("s8u14v2k3q", "M", "O2", "Mercury takes less than a quarter of a year to orbit the Sun, Earth 1 year and Saturn nearly 30. What is the pattern? Then use it: Uranus is further from the Sun than Saturn. Does one orbit of Uranus take more or less than 30 years?",
+                    [("the further from the Sun", ["further|farther|distance|away"]), ("the longer it takes to orbit", ["longer|more time|slower|increases"]), ("so Uranus takes more than 30 years (it takes about 84)", ["(?:more|longer|over|greater|higher)(?:(?!less|short|fewer)[^.]){0,25}(?:30|thirty|saturn)|\\b84\\b|uranus[^.]{0,40}(?:more|longer)|(?:^|[.;,] ?|it is |takes )more\\s*(?:[.!]|$)"])],
+                    "The further a planet is from the Sun, the longer it takes to complete one orbit. So one orbit of Uranus takes more than 30 years (it takes about 84).",
+                    hint="Mercury is closest; Saturn is far out. Where is Uranus?", need=3, skill="Data"),
     "s8u14v2k4": cloze("s8u14v2k4q", "O2", "Complete how the Solar System formed.", "A spinning cloud of gas and dust formed a hot {0} at its centre, which became the {1}. Around it, dust and rock stuck together into planets.",
                        [["protostar"], ["Sun"]], "Proto- means first or early.", "Nebula → protostar → Sun; protoplanets → planets."),
     "s8u14v2k5": mc("s8u14v2k5q", "M", "O3", "Why do most asteroids orbit in a belt between Mars and Jupiter?",

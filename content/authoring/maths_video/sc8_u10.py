@@ -48,7 +48,7 @@ VIDEOS["10.1"] = [
 ]
 
 QS["10.1"] = {
-    "s8u10v1k1": mt("s8u10v1k1q", "M", O1, "Match each bright object to luminous or non-luminous.", [("a firefly glowing at night", "luminous: it makes its own light"), ("a mirror flashing in sunlight", "non-luminous: it only reflects sunlight"), ("a full Moon", "non-luminous, even though it looks bright")],
+    "s8u10v1k1": mt("s8u10v1k1q", "M", O1, "Match each bright object to luminous or non-luminous.", [("a firefly glowing at night", "luminous: a living thing that makes light (bioluminescence)"), ("a lamp that is switched on", "luminous: it turns electricity into light"), ("a full Moon", "non-luminous: it only reflects sunlight")],
                     hint="Does it make the light, or only bounce it?", reason="Looking bright is not enough: a luminous object makes its own light."),
     "s8u10v1k2": fill("s8u10v1k2q", O1, "The Moon is about 384 000 km away. Light travels about 300 000 km each second. About how many seconds does moonlight take to reach us?", ["1.3 s", "/^\\s*(about\\s*)?(1\\.3|1\\.28|1\\.28\\d*)\\s*(s|sec|secs|seconds?)?\\s*\\.?\\s*$/i"], "time = distance ÷ speed", "384 000 ÷ 300 000 ≈ 1.3 s.", skill="Application", mis=[(["1"], "Close – keep one decimal place: 384 000 ÷ 300 000 ≈ 1.3.")]),
     "s8u10v1k3": mc("s8u10v1k3q", "M", O1, "Three cards with holes are lined up between you and a candle. One card is moved sideways. Predict: can you still see the flame?",
