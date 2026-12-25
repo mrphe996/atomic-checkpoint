@@ -2117,11 +2117,11 @@
   function startDrill(title, qs, ns) { UI.drill = { title, ids: qs.map(q => q.id), ns }; go('drill'); }
   function viewDrill() {
     const m = $main(); const d = UI.drill; if (!d) return go('profile');
-    m.append(bar('Progress › ' + d.title), el('h2', {}, d.title), el('p', { class: 'muted' }, 'Extra practice – it doesn\'t change scores you already have. Getting a question right first time removes it from your “wrong answers” list.'));
+    m.append(bar('Progress › ' + d.title), el('h2', {}, d.title), el('p', { class: 'muted' }, `Extra practice – it doesn't change scores you already have. ${document.body.classList.contains('plain') ? '' : 'You get XP the first time you answer a question; doing it again is review and gives no XP. '}Getting a question right first time removes it from your “wrong answers” list.`));
     if (!d.ids.length) { m.append(el('p', {}, 'No questions here.')); return; }
     d.ids.forEach((id, i) => { const q = findQ(id); if (!q) return; const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `${i + 1}/${d.ids.length}`)); m.append(card);
-      const k = d.ns + ':' + id; st.drill = st.drill || {}; const rec = st.drill[k] = st.drill[k] || { tries: 0 };
-      QE.practice(q, card, { rec, onCheck: onCheck(card, q, rec), seed: st.id + d.ns, save: () => Core.persist(), onDone: () => { if (rec.ok && rec.tries === 1) { (st.mastered = st.mastered || {})[id] = true; } Core.persist(); } }); });
+      const { rec, free } = Core.drillRec(st, d.ns, id);
+      QE.practice(q, card, { rec, free, onCheck: onCheck(card, q, rec), seed: st.id + d.ns, save: () => Core.persist(), onDone: () => { if (rec.ok && rec.tries === 1) { (st.mastered = st.mastered || {})[id] = true; } Core.persist(); } }); });
   }
   // a pause question goes by its own record (lesson and pause), not by its code: until 24 Dec 2026 two lessons could share a code, and a mistake in one named both
   // with no record of its own, the shared mark counts only if no other lesson of the unit was the one that went wrong at a pause of that name

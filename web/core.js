@@ -208,7 +208,14 @@
   const secs = () => C.sections;
   const sec = id => C.sections.find(s => s.id === id);
   const vstate = (st, sid) => (st.video[sid] = st.video[sid] || { pos: 0, stops: {}, completed: false });
-  const stopRec = (vs, id) => (vs.stops[id] = vs.stops[id] || Object.assign({ tries: 0 }, vs.completed ? { extra: true } : null));   // a question new to a finished lesson is review: it earns no XP (JOBS-XP-01)
+  const stopRec = (vs, id) => { const r = vs.stops[id] = vs.stops[id] || { tries: 0 }; if (vs.completed && !r.done) r.extra = true; return r; };   // a question still open in a finished lesson came later: it is review and earns no XP, also when it was opened before this mark (JOBS-XP-01)
+  // a question of a drill (Redo wrong answers, Question Bank, Revise by topic). Answered before – in Practice, at its pause in the lesson or in another drill – it is review and earns no XP
+  function drillRec(st, ns, id) {
+    const D = st.drill = st.drill || {}, k = ns + ':' + id, r = D[k] = D[k] || { tries: 0 };
+    const review = !!(st.items[id] || {}).done || C.sections.some(s => s.stops.some(x => x.q.id === id)) || Object.keys(D).some(x => x !== k && x.endsWith(':' + id) && D[x].done);
+    if (review && !r.done) r.extra = true;
+    return { rec: r, free: review };
+  }
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)
@@ -468,7 +475,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    stopRec, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    stopRec, drillRec, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
