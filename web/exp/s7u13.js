@@ -51,7 +51,7 @@
       add(S('text', { x: 860, y: 500, 'text-anchor': 'middle', class: 'xp-sm2' }, 'salt meter'));
       const sag = () => st.pebble ? 300 : 254;
       const drawFilm = () => { filmLine.setAttribute('opacity', st.film ? 1 : 0); filmLine.setAttribute('d', `M${CX - 236} ${RIM - 4}L${CX} ${sag()}L${CX + 236} ${RIM - 4}`); };
-      const bowlT = K.target(null, [CX - 240, 200, 480, 280], { label: 'the bowl', accept: it => ['cup', 'film', 'pebble', 'meter'].includes(it.kind), take: async it => {
+      const bowlT = K.target(null, [CX - 240, 200, 480, 280], { label: 'the bowl', accept: it => ['cup', 'film', 'pebble', 'meter'].includes(it.kind), at: it => it.kind === 'meter' && st.cup && [['the bowl, left of the cup', [CX - 220, 300, 160, 170]], ['the cup', [CX - 38, 330, 76, 88]], ['the bowl, right of the cup', [CX + 60, 300, 160, 170]]], take: async it => {
         if (it.kind === 'meter') return testAt(it, it.y < 420 && st.cup && Math.abs(it.x - CX) < 40 ? 'cup' : 'bowl');
         if (api.is('build')) return false;
         if (it.kind === 'cup') { if (st.cup) return false; await K.tween(it, [CX, 410], 220); it.lock = true; st.cup = true; tone('clink'); api.say('The cup stands in the middle of the salty water. Now cover the bowl.'); return true; }

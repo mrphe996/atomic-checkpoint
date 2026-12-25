@@ -42,8 +42,8 @@
       const disp = S('text', { y: 6, 'text-anchor': 'middle', style: 'font:700 15px monospace;fill:#7CF29C' }, '0.00 A');
       const amm = mk('amm', 'ammeter', [116, 470], [lead(50), S('rect', { x: -34, y: -22, width: 68, height: 44, rx: 8, fill: '#1F2633', stroke: '#2F3B57', 'stroke-width': 2 }), disp, S('text', { y: -28, 'text-anchor': 'middle', class: 'xp-sm2' }, 'ammeter')]);
       const parts = [...cells, bulb, sw, wire, amm];
-      sw.tap = () => { if (!sw.slot) return api.say('Put the switch in a gap first.'); sw.closed = !sw.closed; lever.setAttribute('d', sw.closed ? 'M-20 0h40' : 'M-20 0l34 -20'); tone('clink'); update(); };
-      parts.forEach(p => { if (p.kind !== 'switch') p.tap = () => { if (p.slot) unplace(p); }; });
+      sw.tap = () => { if (!sw.slot) return false; sw.closed = !sw.closed; lever.setAttribute('d', sw.closed ? 'M-20 0h40' : 'M-20 0l34 -20'); tone('clink'); update(); };
+      parts.forEach(p => { if (p.kind !== 'switch') p.tap = () => p.slot ? unplace(p) : false; });
       function unplace(p) { const s = p.slot; s.items = s.items.filter(x => x !== p); p.slot = null; p.back(); layout(s); update(); }
       function layout(s) { s.mark.setAttribute('opacity', s.items.length ? 0 : 1); if (s.cell) s.items.forEach((c, k) => K.tween(c, [s.x - (s.items.length - 1) * 27 + k * 54, s.y], 150)); }
       const slotT = SL.map(s => K.target(null, [s.x - 90, s.y - 45, 180, 90], { label: s.name, accept: it => !!it.kind, take: async it => {

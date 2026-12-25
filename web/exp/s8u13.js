@@ -44,7 +44,7 @@
       add(S('text', { x: 180, y: 300, 'text-anchor': 'middle', class: 'xp-sm2' }, 'carbon dioxide'));
       const rows = () => J.forEach(j => nb.row(j.n, ['jar ' + j.n + (st.co2 === j ? ' (extra CO₂)' : ' (normal air)'), '20 °C', st.min >= 20 ? j.T.toFixed(1) + ' °C' : null]));
       rows();
-      const markT = MARK.map(x => K.target(null, [x - 70, 300, 140, 200], { label: 'a mark', accept: it => it.kind === 'jar' || it.kind === 'co2', take: async it => {
+      const markT = MARK.map(x => K.target(null, [x - 70, 300, 140, 200], { label: x < LX ? 'the left mark' : 'the right mark', accept: it => it.kind === 'jar' || it.kind === 'co2', take: async it => {
         if (st.lamp) return api.slip('The test has started – leave the jars where they are.'), false;
         if (it.kind === 'co2') {
           const j = J.find(j => j.on === x); if (!j) return api.slip('Put a jar on the mark first.'), false;

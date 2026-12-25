@@ -1,6 +1,6 @@
 /* Stage 6 · Unit 1 · The human body – unit experiment: put the organs in place and pump blood around the body */
 (function () {
-  const { tone, dragKit, sbutton } = CamExp.kit;
+  const { tone, dragKit, sbutton, press } = CamExp.kit;
   CamExp.add('stage6-unit01', {
     title: 'Inside the body',
     aim: 'Put four organs in the right places, then pump the heart to send blood around the body – at rest and when running.',
@@ -37,9 +37,9 @@
       ];
       ORG.forEach((o, i) => { o.it = K.item(add(S('g', {}, S('rect', { x: -44, y: -40, width: 88, height: 80, fill: '#fff', 'fill-opacity': .01 }), ...o.art)), { label: o.id, kind: 'organ', home: [110 + (i % 2) * 120, 160 + Math.floor(i / 2) * 170] }); o.it.o = o; o.lbl = add(S('text', { x: o.it.home[0], y: o.it.home[1] + 58, 'text-anchor': 'middle', class: 'xp-lbl2' }, o.id)); });
       const st = { placed: 0, beats: 0, run: false, runBeats: 0 };
-      const bodyT = K.target(null, [BX - 100, 20, 200, 500], { label: 'the body', accept: it => it.kind === 'organ', take: async it => {
-        const o = it.o, near = ORG.reduce((a, b) => Math.hypot(b.at[0] - it.x, b.at[1] - it.y) < Math.hypot(a.at[0] - it.x, a.at[1] - it.y) ? b : a);
-        if (near !== o || Math.hypot(o.at[0] - it.x, o.at[1] - it.y) > 70) return api.slip(o.id === 'brain' ? 'The brain is inside the head.' : o.id === 'heart' ? 'The heart is in the chest, between the lungs.' : o.id === 'lungs' ? 'The lungs are in the chest.' : 'The stomach is below the chest, in the tummy.'), false;
+      const bodyT = K.target(null, [BX - 100, 20, 200, 500], { label: 'the body', accept: it => it.kind === 'organ', at: () => [['the head', 20, 135], ['the chest', 155, 140], ['the tummy', 295, 100], ['the hips', 395, 125]].map(([n, y, h]) => [n, [BX - 100, y, 200, h]]), take: async it => {
+        const o = it.o;
+        if (Math.hypot(o.at[0] - it.x, o.at[1] - it.y) > 70) return api.slip(o.id === 'brain' ? 'The brain is inside the head.' : o.id === 'heart' ? 'The heart is in the chest, between the lungs.' : o.id === 'lungs' ? 'The lungs are in the chest.' : 'The stomach is below the chest, in the tummy.'), false;
         await K.tween(it, o.at, 200); it.lock = true; o.lbl.remove(); tone('clink'); st.placed++;
         if (o.id === 'heart') svg.append(it.g);
         if (st.placed === 4) api.done('organs', 'All four organs are in place. Now tap the heart to make it pump.');
@@ -52,7 +52,7 @@
         st.beats = Math.min(10, st.beats + 1); flow.setAttribute('stroke-dasharray', `${st.beats * 75} 2000`); cnt.textContent = st.beats + ' / 10 beats';
         if (st.beats === 10) api.done('pump', 'The blood went all the way round the body and back to the heart. It carries oxygen and food to every part.');
       }
-      heart.it.g.addEventListener('click', () => { if (heart.it.lock && !api.demoing) beat(); });
+      press(heart.it.g, 'heart', () => { if (heart.it.lock && !api.demoing) beat(); });
       const cnt = add(S('text', { x: 760, y: 200, 'text-anchor': 'middle', style: 'font:800 26px system-ui;fill:#E2231A' }, ''));
       const tm = add(S('text', { x: 760, y: 250, 'text-anchor': 'middle', class: 'xp-lbl2' }, ''));
       sbutton(svg, 680, 300, 160, 'Run!', () => run(), api, { h: 44 });

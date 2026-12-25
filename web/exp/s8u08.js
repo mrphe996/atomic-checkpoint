@@ -68,7 +68,7 @@
       }
       raf = requestAnimationFrame(frame);
       W.forEach(w => { w.pick = () => { w.d = null; }; });
-      const beamT = K.target(null, [PX - 6 * STEP, PY - 120, 12 * STEP, 160], { label: 'the seesaw', accept: it => it.kind === 'mass', take: async it => {
+      const beamT = K.target(null, [PX - 5.5 * STEP, PY - 120, 11 * STEP, 160], { label: 'the seesaw', accept: it => it.kind === 'mass', at: () => [1, 2, 3, 4, 5, 0, -1, -2, -3, -4, -5].map(d => [d ? `0.${Math.abs(d)} m on the ${d > 0 ? 'right' : 'left'}` : 'the pivot', [PX + (d - .5) * STEP, PY - 120, STEP, 160]]), take: async it => {
         const d = Math.round((it.x - PX) / STEP);
         if (d === 0 || Math.abs(d) > 5) return api.slip('Put the weight on one of the marks on the beam.'), false;
         if (d < 0) return api.slip('Put the weights on the right side, to balance the 20 N on the left.'), false;
