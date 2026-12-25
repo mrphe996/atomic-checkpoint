@@ -261,7 +261,7 @@ def main():
         sep = next(x for x in ((",", ":"), (", ", ": ")) if tidy(raw.rstrip("\n")) == tidy(json.dumps(json.loads(raw), ensure_ascii=False, separators=x)))   # each file keeps the way it is written
         out = tidy(json.dumps(d, ensure_ascii=False, separators=sep)) + ("\n" if raw.endswith("\n") else "")
         if out != raw: open(p, "w", encoding="utf-8").write(out)
-    print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", len(NOTES), "note,", len(files), "unit files")
+    print(len(CARDS), "cards,", sum(len(c[3]) for c in CARDS), "steps,", len(STOPS), "pause questions,", len(SPARE), "that may be skipped,", sum(len(x.get("fnotes", [])) for _, d in files.values() for x in d["sections"]), "lines on a picture,", len(files), "unit files")
 
 
 if __name__ == "__main__": main()
