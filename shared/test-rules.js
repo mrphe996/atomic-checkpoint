@@ -2,7 +2,7 @@
    - pass: score / 30 strictly above 70 % on the raw score (21/30 is not a pass)
    - weak objectives: below 70 % of the marks available for that objective
    - remediation: up to 3 Core/Practice questions per weak objective, wrong-before first
-   - unlock check: every section video watched + every Core question done */
+   - unlock check: every section video watched + every Core question done + the unit experiment (Science); the page, the start and the hand-in all ask it */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.TestRules = factory(root.GradeCore);
@@ -12,31 +12,34 @@
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
+  const hasExp = unit => /^stage[1-9]-unit/.test(String(unit || ''));   // every Science unit ends with an experiment (the list is in web/exp.js; tests/unit-gate.test.mjs compares the two)
   const isPass = (score, max = MAX) => score / max > PASS;
 
   /* ---------- XP and levels (motivation; the end-of-year exam needs FINAL_LEVEL) ---------- */
   const FINAL_LEVEL = 10;
-  function xpOfState(state) {           // one unit's saved progress → XP (extra: a question that came into a lesson after it was finished, answered for review)
+  function xpOfState(state) {           // one unit's saved progress → XP (extra: review – a question that came into a lesson after it was finished, or one answered before and done again in a drill)
     state = state || {}; let x = 0;
     for (const r of Object.values(state.items || {})) if (r && r.done) x += 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10);
     for (const v of Object.values(state.video || {})) { if (!v) continue; if (v.completed) x += 20; for (const t of Object.values(v.stops || {})) if (t && t.done && !t.extra) x += t.ok && t.tries === 1 ? 10 : 5; }
     x += (state.ws || []).length * 5;
     // Question Bank / revision drills: each question counts once, and only if not already counted above
     const items = state.items || {}, seen = {};
-    for (const [k, r] of Object.entries(state.drill || {})) { const q = k.slice(k.indexOf(':') + 1); if (!r || !r.done || (items[q] && items[q].done) || seen[q]) continue; seen[q] = 1; x += 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10); }
+    for (const [k, r] of Object.entries(state.drill || {})) { const q = k.slice(k.indexOf(':') + 1); if (!r || !r.done || r.extra || (items[q] && items[q].done) || seen[q]) continue; seen[q] = 1; x += 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10); }
     return x;
   }
   const xpTotal = (states, passes) => Object.values(states || {}).reduce((a, s) => a + xpOfState(s), 0) + (passes || 0) * 100;
   const xpForLevel = L => 50 * L * (L - 1);       // level 2 at 100 XP, level 10 at 4 500 XP
   const levelOf = xp => Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2));
 
-  function missingForTest(content, state, unit) {
+  // sat: papers of this unit handed in before – the experiments came on 12 Dec 2026, and nobody who had sat the test is sent back to one
+  function missingForTest(content, state, unit, sat) {
     if (unit && isOpen(unit)) return [];
     const out = []; state = state || {}; const video = state.video || {}, items = state.items || {};
     for (const s of content.sections) {
       if (!(video[s.id] || {}).completed) out.push({ kind: 'video', sec: s.id });   // as Core.videoDone: a finished lesson stays finished when its questions change
       s.req.forEach((q, i) => { if (!(items[q.id] || {}).done) out.push({ kind: 'core', sec: s.id, idx: i, id: q.id }); });
     }
+    if (hasExp(unit) && !sat && !(state.exp || {}).done) out.push({ kind: 'exp' });
     return out;
   }
 
