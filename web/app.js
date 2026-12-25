@@ -821,7 +821,7 @@
         el('h2', {}, `${pct}% right first time.`), el('p', {}, 'Your teacher can see your score. Well done for finishing!'), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))));
       if (pct >= 75) confetti(); };
     qs.forEach((q, i) => { const card = el('div', { class: 'qcard revq' }); m.append(el('section', { class: 'card tgq', style: `--d:${Math.min(i, 3)}` }, el('p', { class: 'tgsrc' }, el('b', {}, `${i + 1}/${qs.length}`)), card));
-      QE.practice(q, card, { rec: recs[i], seed: st.id, onCheck: onCheck(card, q, recs[i]), save: () => Core.persist(), onDone: () => { recs[i].done = true; prog.children[i].className = right(recs[i]) ? 'ok' : 'no'; Core.persist(); finish(); } }); });
+      QE.practice(q, card, { rec: recs[i], free: Core.banked(st, q.id, recs[i]), seed: st.id, onCheck: onCheck(card, q, recs[i]), save: () => Core.persist(), onDone: () => { recs[i].done = true; prog.children[i].className = right(recs[i]) ? 'ok' : 'no'; Core.persist(); finish(); } }); });
     m.append(result); finish();
   }
   async function viewReview() {
@@ -1758,7 +1758,7 @@
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
-    T = CamTap.run(inner, items, { rec: q => (st.items[q.id] = st.items[q.id] || { tries: 0 }), seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
+    T = CamTap.run(inner, items, { rec: q => { const r = st.items[q.id] = st.items[q.id] || { tries: 0 }; Core.banked(st, q.id, r); return r; }, seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
       gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '', cards: (s.cards || []).filter(c => c.t == null).map(c => () => extraCard(c, Core.vstate(st, s.id))) } : null,
       toGram: !gram && g ? () => { T.stop(); focusOff(); document.querySelector('.tp-room') && document.querySelector('.tp-room').remove(); viewTapRoom(s, true); } : null });
   }

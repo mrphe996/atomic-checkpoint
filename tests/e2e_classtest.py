@@ -33,8 +33,12 @@ with sync_playwright() as p:
     ok('Class test: Cells quiz' in pg.inner_text('#todayCard') and pg.get_attribute('#todayCard li.hw a', 'href').startswith('#ctest-'), 'C5 The student sees the class test on Today')
     pg.click('#todayCard li.hw a'); pg.wait_for_selector('.tgq .qcard', timeout=15000)
     ok(len(pg.query_selector_all('.tgq')) == 4 and 'Cells quiz' in pg.inner_text('#main'), 'C6 The class test page shows its 4 questions')
+    # a question already right in the Question Bank: the class test promises no points for it, and two wrong tries take none back (POINTS-FALL-01)
+    bank = pg.evaluate("""async () => { const st = Core.cur(), id = (await Backend.myHomework(st.id)).find(x => x.qids).qids[0], xp = () => Core.levelInfo().xp; delete st.items[id]; (st.drill = st.drill || {})['bank:' + id] = { tries: 1, done: true, ok: true, score: 1 }; Core.persist(); const x0 = xp();
+      const h = location.hash; location.hash = 'x'; await new Promise(r => setTimeout(r, 300)); document.querySelector('.tgq') && document.querySelector('.tgq').remove(); location.hash = h; while (!document.querySelector('.tgq .qcard')) await new Promise(r => setTimeout(r, 100));
+      const chips = [...document.querySelectorAll('.tgq .qcard')].map(c => c.querySelectorAll('.qxp').length); Object.assign(st.items[id], { tries: 2, done: true, ok: false, score: 0 }); Core.persist(); return [x0, xp(), chips]; }""")
+    ok(bank[0] == bank[1] and bank[2] == [0, 1, 1, 1], f'C6b Right in the Question Bank, then wrong twice in the class test: the points stay (XP {bank[0]}, then {bank[1]}; points promised on the four cards {bank[2]})')
     # answer them through the page's own records (two right first time, two wrong)
-    pg.evaluate("""(()=>{ const st = Core.cur(); const ids = [...document.querySelectorAll('.tgq')].length; return ids; })()""")
     pg.evaluate("""(async()=>{ const h = (await Backend.myHomework(Core.cur().id)).find(x => x.qids); const st = Core.cur(); h.qids.forEach((id, i) => st.items[id] = { done: true, ok: i < 2, tries: 1 }); Core.persist(); Core.flush(); })()"""); pg.wait_for_timeout(800)
     pg.evaluate("location.hash='x';location.hash='home'"); pg.wait_for_selector('#todayCard .todo', timeout=15000)
     ok('Finished' in pg.inner_text('#todayCard li.hw'), 'C7 Today shows the class test as finished')

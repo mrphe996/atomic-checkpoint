@@ -107,3 +107,7 @@ test('Practice after the Question Bank never takes points back; records of befor
   assert.deepEqual([xp(right, { ...wrong, bank: 12 }), xp(right, { ...second, bank: 12 }), xp(second, { ...wrong, bank: 7 }), xp(second, { ...right, bank: 7 })], [12, 12, 7, 12]);
   assert.deepEqual([xp(right, { tries: 1, bank: 12 }), xp(right, wrong), xp(second, right)], [12, 2, 12], 'not done yet: the bank counts; a record from before this rule is not touched');
 });
+test('every place in the app that opens a practice record keeps the points the Question Bank gave (the class test and the tap room forgot it)', () => {
+  const app = fs.readFileSync(new URL('../web/app.js', import.meta.url), 'utf8'), n = re => (app.match(re) || []).length;
+  assert.equal(n(/st\.items\[q\.id\] = st\.items\[q\.id\] \|\| \{ tries: 0 \}/g), n(/Core\.banked\(/g));
+});
