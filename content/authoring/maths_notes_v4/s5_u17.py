@@ -61,7 +61,7 @@ NOTES[(17, "17.1")] = L(
       "Same level: left to right.",
       "Brackets change the order."),
     stops=[
-        (0, mcq("m5u17s1k01", "Before you read on: who is right?", [("Raj (17)", True, ""), ("Kim (32)", False, "")], "", "")),
+        (0, mcq("m5u17s1k01", "Kim and Raj both work out 5 + 3 × 4. Who is right?", [("Raj (17)", True, ""), ("Kim (32)", False, "Kim added first: 8 × 4. Multiply before you add.")], "Which comes first, + or ×?", "3 × 4 = 12 comes first, then 5 + 12 = 17.")),
         (4, num("m5u17s1k02", "(5 + 3) × 4?", 32, "", "")),
         (9, num("m5u17s1k03", "7 + 8 ÷ 2?", 11, "", "")),
         (14, num("m5u17s1k04", "Quick check: 20 ÷ 4 × 2?", 10, "", "")),
@@ -164,7 +164,7 @@ NOTES[(17, "17.2")] = L(
       "Distributive: split, multiply each part, recombine.",
       "Not for − and ÷."),
     stops=[
-        (0, num("m5u17s2k01", "Before you read on: 25 × 7 × 4?", 700, "", "")),
+        (0, num("m5u17s2k01", "Before you go on: 25 × 7 × 4?", 700, "", "")),
         (4, num("m5u17s2k02", "8 × 19?", 152, "", "")),
         (9, num("m5u17s2k03", "37 + 48 + 63?", 148, "", "")),
         (14, num("m5u17s2k04", "Quick check: 9 × 99?", 891, "", "")),

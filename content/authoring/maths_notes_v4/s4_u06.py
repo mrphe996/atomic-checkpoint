@@ -65,7 +65,7 @@ NOTES[(6, "6.1")] = L(
       "Regular: all sides and angles equal.",
       "Tessellate: no gaps, no overlaps."),
     stops=[
-        (0, mcq("m4u06s1k01", "Before you read on: why hexagons?", [("they fit with no gaps", True, ""), ("they are round", False, "")], "", "")),
+        (0, mcq("m4u06s1k01", "Before you go on: why hexagons?", [("they fit with no gaps", True, ""), ("they are round", False, "")], "", "")),
         (4, num("m4u06s1k02", "Sides of a hexagon?", 6, "", "")),
         (9, mcq("m4u06s1k03", "Do regular pentagons tessellate?", [("no", True, ""), ("yes", False, "")], "", "")),
         (14, mcq("m4u06s1k04", "Quick check: 6 unequal sides is…", [("an irregular hexagon", True, ""), ("not a hexagon", False, "")], "", "")),
@@ -166,9 +166,9 @@ NOTES[(6, "6.2")] = L(
       "Regular polygon: lines = sides.",
       "Reflected squares are the same distance from the line."),
     stops=[
-        (0, num("m4u06s2k01", "How many lines of symmetry does a square have?", 4, "Think of folding: in which ways do the two halves fit exactly?", "From top to bottom, from side to side and along both diagonals: 4 lines.", errs=[(2, "Fold it along a diagonal, too.")])),
+        (0, num("m4u06s2k01", "How many lines of symmetry (fold lines) does a square have?", 4, "Think of folding: in which ways do the two halves fit exactly?", "From top to bottom, from side to side and along both diagonals: 4 lines.", errs=[(2, "Fold it along a diagonal, too.")])),
         (4, num("m4u06s2k02", "How many lines of symmetry does an equilateral triangle have?", 3, "Think of folding: in which ways do the two halves fit exactly?", "One line through each corner: 3 lines.", errs=[(1, "Turn the triangle. Another fold fits, too.")])),
-        (9, num("m4u06s2k03", "How many lines of symmetry does the letter A have?", 1, "Think of folding: in which ways do the two halves fit exactly?", "Only the fold straight down the middle fits: 1 line.", errs=[(3, "That is the number of strokes. How many folds fit exactly?"), (2, "Fold it across the middle: the halves do not fit.")])),
+        (9, num("m4u06s2k03", "How many lines of symmetry does the letter A have?", 1, "Think of folding: in which ways do the two halves fit exactly?", "Only the fold straight down the middle fits: 1 line.", errs=[(3, "An A has 3 lines when you write it. But how many folds fit exactly?"), (2, "Fold it across the middle: the halves do not fit.")])),
         (14, num("m4u06s2k04", "Quick check: how many lines of symmetry does a rectangle have? (Not a square.)", 2, "Think of folding: in which ways do the two halves fit exactly?", "It folds from top to bottom and from side to side: 2 lines.", errs=[(4, "Fold a sheet of paper along its diagonal: the halves do not fit. Only a square has 4.")])),
     ],
     practice={

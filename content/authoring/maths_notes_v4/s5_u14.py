@@ -67,7 +67,7 @@ NOTES[(14, "14.1")] = L(
       "Find missing sides in compound shapes.",
       "Units: cm, m."),
     stops=[
-        (0, num("m5u14s1k01", "Before you read on: fencing for 6 m by 4 m (m)?", 20, "", "")),
+        (0, num("m5u14s1k01", "Before you go on: fencing for 6 m by 4 m (m)?", 20, "", "")),
         (4, num("m5u14s1k02", "Each side of a small square is 1 cm. What is the perimeter of the L-shape, in centimetres?", 16, "Go all the way round the outside. The shape has 6 sides.", "2 + 2 + 2 + 2 + 4 + 4 = 16 cm.", errs=[(12, "That is the area. Go round the outside edge.")], fig={'kind': 'cells', 'cells': [[0, 2], [0, 3], [1, 2], [1, 3], [2, 2], [2, 3], [3, 2], [3, 3], [0, 0], [0, 1], [1, 0], [1, 1]], 'cols': 4, 'rows': 4, 'grid': True})),
         (9, num("m5u14s1k03", "Perimeter of 12 cm by 5 cm (cm)?", 34, "", "")),
         (14, num("m5u14s1k04", "Quick check: square side 9 m – perimeter?", 36, "", "")),
@@ -171,7 +171,7 @@ NOTES[(14, "14.2")] = L(
     stops=[
         (0, num("m5u14s2k01", "A bedroom floor is 5 m long and 3 m wide. Each carpet tile is 1 m by 1 m. How many tiles cover the floor?", 15, "How many tiles are in one row? How many rows are there?", "3 rows of 5 tiles: 3 × 5 = 15.", errs=[(8, "That is 5 + 3. Think of rows of tiles."), (16, "That is the way round the floor. How many tiles lie on it?")])),
         (4, num("m5u14s2k02", "Each small square is 1 cm². What is the area of the L-shape, in cm²?", 12, "Cut the shape into two rectangles.", "2 × 2 = 4 and 4 × 2 = 8: 12 cm².", errs=[(16, "That is the way round the edge, or the whole grid. Count only the coloured squares.")], fig={'kind': 'cells', 'cells': [[0, 2], [0, 3], [1, 2], [1, 3], [2, 2], [2, 3], [3, 2], [3, 3], [0, 0], [0, 1], [1, 0], [1, 1]], 'cols': 4, 'rows': 4, 'grid': True})),
-        (9, num("m5u14s2k03", "Area of 9 cm by 9 cm?", 81, "", "")),
+        (9, num("m5u14s2k03", "A square is 9 cm by 9 cm. What is its area, in cm²?", 81, "Length times width.", "9 × 9 = 81 cm².", errs=[(36, "That is 4 × 9, the perimeter."), (18, "That is 9 + 9. Multiply the length by the width.")])),
         (14, num("m5u14s2k04", "Quick check: area 42, width 6. Length?", 7, "", "")),
     ],
     practice={

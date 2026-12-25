@@ -7,3 +7,7 @@ test('no look-behind in the scripts of the site', () => {
     assert.deepEqual(L.map(([i]) => `${d}${f}:${i}`), []);
   }
 });
+test('a selector that an old Safari does not know stands in a rule of its own, or the whole rule is lost (FULL-OLD-IPHONE-01)', () => {
+  const css = fs.readFileSync(W + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), bad = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => /:fullscreen|:has\(/.test(s) && s.split(/,(?![^(]*\))/).some(x => !/:fullscreen|:has\(/.test(x)));
+  assert.deepEqual(bad, []);
+});

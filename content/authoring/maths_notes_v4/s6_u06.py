@@ -268,10 +268,10 @@ NOTES[(6, "6.3")] = L(
       "Convert to the same form to compare.",
       "Equal denominators → compare numerators."),
     stops=[
-        (0, mcq("m6u06s3k01", "Before you read on: who did best?", [("Ella (72%)", True, ""), ("Finn", False, "")], "", "")),
+        (0, mcq("m6u06s3k01", "In a spelling test Ella got 18 out of 25, Finn got 0.7 of the questions right and Gia got 68%. Who did best?", [("Ella (72%)", True, ""), ("Finn", False, "0.7 is 70%. How many out of 100 is 18 out of 25?")], "Write all three as percentages.", "18/25 = 72/100 = 72%, 0.7 = 70% and Gia has 68%. Ella did best.")),
         (4, fr("m6u06s3k02", "Simplify 18/24.", 3, 4, "", "")),
-        (9, num("m6u06s3k03", "18/25 as a percentage?", 72, "", "")),
-        (14, num("m6u06s3k04", "Quick check: 0.35 as a percentage?", 35, "", "")),
+        (9, num("m6u06s3k03", "What is 18/25 as a percentage (%)?", 72, "What do you multiply 25 by to get 100?", "Multiply both by 4: 18/25 = 72/100 = 72%.", errs=[(0.72, "That is the decimal. How many out of 100 is it?"), (18, "That is 18 out of 25. How many out of 100 is it?")])),
+        (14, num("m6u06s3k04", "Quick check: what is 0.35 as a percentage (%)?", 35, "How many hundredths are in 0.35?", "0.35 = 35/100 = 35%.", errs=[(3.5, "Multiply by 100, not by 10.")])),
     ],
     practice={
         "req": [

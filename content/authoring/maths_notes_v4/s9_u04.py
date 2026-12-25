@@ -175,7 +175,7 @@ NOTES[(4, "4.2")] = L(
       "Substitution when a letter is given directly.",
       "Check in both equations."),
     stops=[
-        (0, mcq("m9u04s2k01", "Before you read on: muffin price?", [("$3", True, ""), ("$2", False, "")], "", "")),
+        (0, mcq("m9u04s2k01", "At a café, 2 juices and 3 muffins cost $13. 2 juices and 1 muffin cost $7. How much is one muffin?", [("$3", True, ""), ("$2", False, "$2 is the price of a juice. How much more do 2 more muffins cost?")], "What is the difference between the two orders?", "The second order has 2 muffins fewer and costs 13 − 7 = 6 dollars less. So one muffin costs $3.")),
         (4, num("m9u04s2k02", "x + y = 10, x − y = 4. x?", 7, "", "")),
         (9, num("m9u04s2k03", "y = 2x − 1, 3x + y = 14. x?", 3, "", "")),
         (14, num("m9u04s2k04", "Quick check: x + y = 5, x = 1. y?", 4, "", "")),

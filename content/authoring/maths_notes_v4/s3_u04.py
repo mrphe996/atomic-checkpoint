@@ -64,7 +64,7 @@ NOTES[(4, "4.1")] = L(
       "Prism: same shape all through.",
       "Pyramid: faces meet at an apex."),
     stops=[
-        (0, NAME("m3u04s1k01", "Before you read on: a ball is a…", "sphere", ["sphere", "circle"])),
+        (0, NAME("m3u04s1k01", "Before you go on: a ball is a…", "sphere", ["sphere", "circle"])),
         (4, NAME("m3u04s1k02", "A cereal box is a…", "cuboid", ["cuboid", "cube"])),
         (9, NAME("m3u04s1k03", "An ice-cream cone is a…", "cone", ["cone", "pyramid"])),
         (14, NAME("m3u04s1k04", "Quick check: a dice is a…", "cube", ["cube", "square"])),

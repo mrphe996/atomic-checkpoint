@@ -65,7 +65,7 @@ NOTES[(2, "2.1")] = L(
       "Scalene: no equal sides.",
       "Right-angled: one 90° angle."),
     stops=[
-        (0, mcq("m5u02s1k01", "Before you read on: triangles can be sorted by …", [("sides and angles", True, ""), ("colour", False, "")], "", "")),
+        (0, mcq("m5u02s1k01", "Before you go on: triangles can be sorted by …", [("sides and angles", True, ""), ("colour", False, "")], "", "")),
         (4, num("m5u02s1k02", "Equal sides in an equilateral triangle?", 3, "", "")),
         (9, mcq("m5u02s1k03", "Can a triangle be right-angled and isosceles?", [("Yes", True, ""), ("No", False, "")], "", "")),
         (14, mcq("m5u02s1k04", "Quick check: 5 cm, 7 cm, 9 cm?", [("scalene", True, ""), ("isosceles", False, "")], "", "")),

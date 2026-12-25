@@ -70,7 +70,7 @@ NOTES[(13, "13.1")] = L(
       "P(not A) = 1 − P(A).",
       "Mutually exclusive outcomes add to 1."),
     stops=[
-        (0, mcq("m8u13s1k01", "Before you read on: more likely total?", [("7", True, "6 ways."), ("12", False, "1 way.")], "", "")),
+        (0, mcq("m8u13s1k01", "Before you go on: more likely total?", [("7", True, "6 ways."), ("12", False, "1 way.")], "", "")),
         (4, num("m8u13s1k02", "How many outcomes for two dice?", 36, "", "36.")),
         (9, fr("m8u13s1k03", "Two dice: P(total 2)?", 1, 36, "", "1/36.")),
         (14, num("m8u13s1k04", "Quick check: P(A) = 0.45. P(not A)?", 0.55, "", "0.55.")),
@@ -171,7 +171,7 @@ NOTES[(13, "13.2")] = L(
       "Expected frequency = P × trials.",
       "Large differences over many trials suggest bias."),
     stops=[
-        (0, num("m8u13s2k01", "Before you read on: expected sixes in 6000 rolls?", 1000, "", "1000.")),
+        (0, num("m8u13s2k01", "Before you go on: expected sixes in 6000 rolls?", 1000, "", "1000.")),
         (4, num("m8u13s2k02", "1012 / 6000 to 3 d.p.?", 0.169, "", "0.169.", tol=0.0005)),
         (9, mcq("m8u13s2k03", "Most reliable estimate comes from …", [("the most trials", True, ""), ("the first trial", False, "")], "", "")),
         (14, num("m8u13s2k04", "Quick check: P = 0.15; 400 trials. Expected?", 60, "", "60.")),

@@ -157,6 +157,7 @@
   }
   function confetti() { const c = el('div', { class: 'confetti', 'aria-hidden': 'true' }); const cols = ['#F3BF69', '#0149AF', '#1E8E4E', '#F08A4B', '#8E6CC9']; for (let i = 0; i < 60; i++) c.append(el('i', { style: `left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * .8}s` })); document.body.append(c); setTimeout(() => c.remove(), 3800); }
   const onCheck = (card, q, rec) => (g) => { if (g.ok) burst(card); else { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); } setTimeout(xpTick, 50);
+    setTimeout(() => { const f = card.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 80);   // on a phone the words after a check lay under the bar with Back and Next (WORDS-HIDDEN-01)
     if (!g.ok && q && rec && rec.tries >= 2) tutorNudge(q);
     if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: (rec && rec.tries) || 1 }); };
 
@@ -1101,7 +1102,7 @@
     const near = n => { if (n) { fitQ(); n.scrollIntoView({ block: 'nearest' }); } };   // what an answer brings (its words, the way on) may lie below the edge of the screen (WAY-ON-01)
     const watchQ = () => { if (qro) qro.disconnect(); if (window.ResizeObserver && qlayer.firstChild) { qro = new ResizeObserver(() => fitQ()); qro.observe(qlayer.firstChild); } fitQ(); };
     const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || wrap.classList.contains('fakefs');
-    const fsIcon = () => { fs.innerHTML = ''; fs.append(isFs() ? el('span', { style: 'font-weight:800;font-size:15px' }, '✕ Exit full screen') : svgI(I.full, 16)); fs.setAttribute('aria-label', isFs() ? 'Exit full screen' : 'Full screen'); };
+    const fsIcon = () => { wrap.classList.toggle('infs', isFs()); fs.innerHTML = ''; fs.append(isFs() ? el('span', { style: 'font-weight:800;font-size:15px' }, '✕ Exit full screen') : svgI(I.full, 16)); fs.setAttribute('aria-label', isFs() ? 'Exit full screen' : 'Full screen'); };
     const readAloud = q => { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const txt = [q.prompt].concat((q.options || []).map((o, i) => String.fromCharCode(65 + i) + '. ' + o.t)).join('. ').replace(/<[^>]+>/g, ' '); const vv = ss.getVoices().find(x => /en-GB/i.test(x.lang));
       txt.replace(/([.!?]['"’”]?)\s+/g, '$1\n').split('\n').forEach(z => { const u = new SpeechSynthesisUtterance(z); u.lang = 'en-GB'; u.rate = 0.85; if (vv) u.voice = vv; ss.speak(u); }); } catch (e) { } };   // one sentence at a time: a paragraph in one piece breaks off after about 15 seconds with the online voices of Chrome
     const hush = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } };

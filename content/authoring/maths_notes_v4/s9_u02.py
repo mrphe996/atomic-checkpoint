@@ -65,10 +65,10 @@ NOTES[(2, "2.1")] = L(
       "Indices before × ÷, before + −.",
       "One counter-example disproves a statement."),
     stops=[
-        (0, num("m9u02s1k01", "An app estimates the braking distance of a car, in metres, with v²/20 + v/3. Here v is the speed in km/h. What is its value when v = 30?", 55, "Square 30 first.", "900/20 + 30/3 = 45 + 10 = 55.", errs=[(13, "v² means 30 × 30, not 30 × 2.")])),
-        (4, num("m9u02s1k02", "(−3)² = ?", 9, "", "9.")),
-        (9, num("m9u02s1k03", "x³ at x = −2?", -8, "", "−8.")),
-        (14, num("m9u02s1k04", "Quick check: −x² at x = 4?", -16, "", "−16.")),
+        (0, num("m9u02s1k01", "An app estimates the braking distance of a car, in metres, with v²/20 + v/3. Here v is the speed in km/h. What is the braking distance when v = 30?", 55, "Square 30 first.", "900/20 + 30/3 = 45 + 10 = 55.", errs=[(13, "v² means 30 × 30, not 30 × 2.")])),
+        (4, num("m9u02s1k02", "(−3)² = ?", 9, "", "(−3) × (−3) = 9.")),
+        (9, num("m9u02s1k03", "x³ at x = −2?", -8, "", "(−2) × (−2) × (−2) = −8.")),
+        (14, num("m9u02s1k04", "Quick check: −x² at x = 4?", -16, "", "Square first: 4² = 16. Then the minus: −16.")),
     ],
     practice={
         "req": [
@@ -165,10 +165,10 @@ NOTES[(2, "2.2")] = L(
       "Simplify by collecting like terms.",
       "Test with a number."),
     stops=[
-        (0, mcq("m9u02s2k01", "Before you read on: the change is …", [("100 − (2a + 3c)", True, ""), ("100 − 2a + 3c", False, "")], "", "")),
-        (4, ex("m9u02s2k02", "Mean of a and b?", "(a + b)/2", "", "", v="ab")),
-        (9, ex("m9u02s2k03", "Perimeter of a rectangle with sides x + 4 and 2x?", "6x + 8", "", "")),
-        (14, ex("m9u02s2k04", "Quick check: 20% off price P?", "0.8P", "", "", v="p")),
+        (0, mcq("m9u02s2k01", "Adult tickets cost $a and child tickets cost $c. A family buys 2 adult tickets and 3 child tickets and pays with a $100 note. Which expression gives the change, in dollars?", [("100 − (2a + 3c)", True, ""), ("100 − 2a + 3c", False, "Here 3c is added again. The child tickets must be taken away, too.")], "What do all the tickets cost together? All of it is taken away from 100.", "The tickets cost 2a + 3c. All of this is taken away from 100, so it needs a bracket: 100 − (2a + 3c).")),
+        (4, ex("m9u02s2k02", "Mean of a and b?", "(a + b)/2", "Add them. Then divide by how many there are.", "The total is a + b, and there are 2 numbers: (a + b)/2.", v="ab")),
+        (9, ex("m9u02s2k03", "Perimeter of a rectangle with sides x + 4 and 2x?", "6x + 8", "A rectangle has two of each side.", "2(x + 4) + 2 × 2x = 2x + 8 + 4x = 6x + 8.")),
+        (14, ex("m9u02s2k04", "Quick check: 20% off price P?", "0.8P", "What percentage of the price do you still pay?", "100% − 20% = 80%, so 0.8P.", v="p")),
     ],
     practice={
         "req": [
@@ -265,7 +265,7 @@ NOTES[(2, "2.3")] = L(
       "(ab)ⁿ = aⁿbⁿ.",
       "Only like terms can be added."),
     stops=[
-        (0, mcq("m9u02s3k01", "Before you read on: (x²)³ = ?", [("x⁶", True, ""), ("x⁵", False, "")], "", "")),
+        (0, mcq("m9u02s3k01", "Before you go on: (x²)³ = ?", [("x⁶", True, ""), ("x⁵", False, "")], "", "")),
         (4, ex("m9u02s3k02", "y⁹ ÷ y⁴?", "y^5", "", "", v="y")),
         (9, ex("m9u02s3k03", "(2c³)²?", "4c^6", "", "", v="c")),
         (14, mcq("m9u02s3k04", "Quick check: 6w³ + 2w² …", [("cannot be simplified", True, ""), ("= 8w⁵", False, "")], "", "")),
@@ -469,10 +469,10 @@ NOTES[(2, "2.5")] = L(
       "Flip and multiply to divide.",
       "Cancel common factors."),
     stops=[
-        (0, ex("m9u02s5k01", "Before you read on: x/3 + x/4 = ?", "7x/12", "", "")),
+        (0, ex("m9u02s5k01", "Before you go on: x/3 + x/4 = ?", "7x/12", "Write both fractions with the denominator 12.", "4x/12 + 3x/12 = 7x/12.")),
         (4, mcq("m9u02s5k02", "2/a + 3/b = ?", [("(2b + 3a)/(ab)", True, ""), ("5/(a + b)", False, "")], "", "")),
-        (9, ex("k9u02s5k03", "Simplify 5x²/(10x).", "x/2", "Divide the top and the bottom by the same term.", "Divide the top and the bottom by 5x: x/2.")),
-        (14, ex("m9u02s5k04", "Quick check: y/2 − y/6?", "y/3", "", "", v="y")),
+        (9, ex("k9u02s5k03", "Simplify 5x²/(10x).", "x/2", "Divide the top and the bottom by the same term.", "Divide the top and the bottom by 5x: x/2.", must=["^[^/]*$|/\\(?2(?![\\d.])"], mustNot=["²|\\^"], formFb="The value is right, but the fraction is not fully simplified: divide the top and bottom by their highest common factor.")),
+        (14, ex("m9u02s5k04", "Quick check: y/2 − y/6?", "y/3", "Write y/2 with the denominator 6.", "3y/6 − y/6 = 2y/6 = y/3.", v="y")),
     ],
     practice={
         "req": [
@@ -571,10 +571,10 @@ NOTES[(2, "2.6")] = L(
       "Square ↔ square root.",
       "Check with numbers."),
     stops=[
-        (0, num("m9u02s6k01", "A cyclist's speed is v = u + at. Her final speed v is 14, her starting speed u is 2 and the time t is 4. What is her acceleration a?", 3, "Put in the numbers: 14 = 2 + 4a.", "14 − 2 = 12, and 12 ÷ 4 = 3.", errs=[(4, "Take 2 away first. Do not add it."), (1.5, "Take 2 away before you divide by 4.")])),
-        (4, ex("m9u02s6k02", "Make t the subject of v = u + at.", "(v - u)/a", "", "", v="vua", lhs="t")),
-        (9, ex("m9u02s6k03", "Make b the subject of A = ½bh.", "2A/h", "", "", v="ah", lhs="b")),
-        (14, ex("m9u02s6k04", "Quick check: make x the subject of y = x/4.", "4y", "", "", v="y", lhs="x")),
+        (0, num("m9u02s6k01", "A cyclist's speed is v = u + at. Her final speed v is 14 m/s, her starting speed u is 2 m/s and the time t is 4 s. What is her acceleration a, in m/s²?", 3, "Put in the numbers: 14 = 2 + 4a.", "14 − 2 = 12, and 12 ÷ 4 = 3.", errs=[(4, "Take 2 away first. Do not add it."), (1.5, "Take 2 away before you divide by 4.")])),
+        (4, ex("m9u02s6k02", "Make t the subject of v = u + at.", "(v - u)/a", "Undo + u first. Then undo × a.", "v − u = at, so t = (v − u)/a.", v="vua", lhs="t")),
+        (9, ex("m9u02s6k03", "Make b the subject of A = ½bh.", "2A/h", "Multiply both sides by 2 first.", "2A = bh, so b = 2A/h.", v="ah", lhs="b")),
+        (14, ex("m9u02s6k04", "Quick check: make x the subject of y = x/4.", "4y", "Which operation undoes ÷ 4?", "Multiply both sides by 4: x = 4y.", v="y", lhs="x")),
     ],
     practice={
         "req": [

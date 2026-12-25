@@ -73,7 +73,7 @@ NOTES[(8, "8.1")] = L(
       "Order 1 means no rotational symmetry.",
       "A regular n-sided polygon has n lines and order n."),
     stops=[
-        (0, num("m7u08s1k01", "Before you read on: how many lines of symmetry does a regular hexagon have?", 6, "Through opposite corners and through midpoints of opposite sides.", "6.", errs=[(3, "Count lines through opposite sides too."), (2, "")])),
+        (0, num("m7u08s1k01", "Before you go on: how many lines of symmetry does a regular hexagon have?", 6, "Through opposite corners and through midpoints of opposite sides.", "6.", errs=[(3, "Count lines through opposite sides too."), (2, "")])),
         (4, num("m7u08s1k02", "How many lines of symmetry does an equilateral triangle have?", 3, "", "3.")),
         (9, num("m7u08s1k03", "Order of rotational symmetry of a rectangle?", 2, "", "2.")),
         (14, mcq("m7u08s1k04", "Quick check: which shape has rotational symmetry but no lines of symmetry?", [("parallelogram", True, ""), ("isosceles triangle", False, ""), ("square", False, "")], "", "")),
@@ -177,9 +177,9 @@ NOTES[(8, "8.2")] = L(
       "Regular = all sides equal and all angles equal.",
       "Triangles: equilateral, isosceles, scalene, right-angled."),
     stops=[
-        (0, mcq("m7u08s2k01", "Before you read on: a spoke from the hub to the rim is most like a …", [("radius", True, ""), ("diameter", False, "It doesn't go all the way across."), ("chord", False, "")], "", "Radius.")),
+        (0, mcq("m7u08s2k01", "Before you go on: a spoke from the hub to the rim is most like a …", [("radius", True, ""), ("diameter", False, "It doesn't go all the way across."), ("chord", False, "")], "", "Radius.")),
         (4, mcq("m7u08s2k02", "The longest chord of a circle is the …", [("diameter", True, ""), ("radius", False, ""), ("tangent", False, "")], "", "")),
-        (9, short("m7u08s2k03", "Name a polygon with 7 sides.", ["heptagon", "septagon"], "", "Heptagon.")),
+        (9, short("m7u08s2k03", "Name a polygon with 7 sides.", ["heptagon", "septagon"], "", "7 sides: a heptagon.")),
         (14, mcq("m7u08s2k04", "Quick check: a regular quadrilateral is a …", [("square", True, ""), ("rhombus", False, ""), ("rectangle", False, "")], "", "")),
     ],
     practice={
@@ -280,7 +280,7 @@ NOTES[(8, "8.3")] = L(
       "Corresponding sides and angles are equal.",
       "Write congruent shapes with matching vertices in the same order."),
     stops=[
-        (0, mcq("m7u08s3k01", "Before you read on: a tile the same shape but bigger – will it fit?", [("No", True, "It must be the same size too."), ("Yes", False, "")], "", "No.")),
+        (0, mcq("m7u08s3k01", "Before you go on: a tile the same shape but bigger – will it fit?", [("No", True, "It must be the same size too."), ("Yes", False, "")], "", "No.")),
         (4, mcq("m7u08s3k02", "A shape and its mirror image are …", [("congruent", True, ""), ("not congruent", False, "Reflection keeps size and shape.")], "", "")),
         (9, num("m7u08s3k03", "Triangles KLM ≅ RST. Angle L = 72°. Angle S = ?", 72, "L ↔ S.", "72°.")),
         (14, mcq("m7u08s3k04", "Quick check: rectangles 4 × 6 and 6 × 4 are …", [("congruent", True, "One is the other turned."), ("not congruent", False, "")], "", "")),
@@ -384,7 +384,7 @@ NOTES[(8, "8.4")] = L(
       "Front, side and top views show the shape from three directions.",
       "A net folds up to make the 3D shape."),
     stops=[
-        (0, num("m7u08s4k01", "Before you read on: how many faces does a triangular prism have?", 5, "2 triangles + 3 rectangles.", "5.", errs=[(3, "Don't forget the two triangular ends.")])),
+        (0, num("m7u08s4k01", "Before you go on: how many faces does a triangular prism have?", 5, "2 triangles + 3 rectangles.", "5.", errs=[(3, "Don't forget the two triangular ends.")])),
         (4, num("m7u08s4k02", "How many vertices does a square-based pyramid have?", 5, "", "5.")),
         (9, mcq("m7u08s4k03", "The top view of a cone standing on its base is a …", [("circle (with a dot at the centre)", True, ""), ("triangle", False, "That is the front view."), ("square", False, "")], "", "")),
         (14, num("m7u08s4k04", "Quick check: a shape has 7 faces and 10 vertices. How many edges?", 15, "F + V − E = 2.", "15.")),

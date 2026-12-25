@@ -67,9 +67,9 @@ NOTES[(12, "12.1")] = L(
       "All exhaustive mutually exclusive outcomes total 1.",
       "Overlapping events: count, don't just add."),
     stops=[
-        (0, mcq("m9u12s1k01", "Before you read on: can a number 1–30 be a multiple of 7 and 11?", [("No", True, "77 is too big."), ("Yes", False, "")], "", "")),
+        (0, mcq("m9u12s1k01", "Before you go on: can a number 1–30 be a multiple of 7 and 11?", [("No", True, "77 is too big."), ("Yes", False, "")], "", "")),
         (4, fr("m9u12s1k02", "Raffle tickets are numbered 1 to 30. One ticket is drawn. You win if the number is a multiple of 7 or a multiple of 11. What is the probability of winning?", 1, 5, "List the winning numbers.", "7, 14, 21, 28, 11 and 22: 6 of 30, which is 1/5.", errs=[(4 / 30, "Those are only the multiples of 7.")])),
-        (9, num("m9u12s1k03", "The table shows the probabilities for a spinner with four colours. What is the probability of yellow?", 0.3, "What do the four probabilities add up to?", "1 − (0.3 + 0.25 + 0.15) = 0.3.", errs=[(0.7, "That is red, blue and green together. How much is missing to 1?")], data={'head': ['Colour', 'Probability'], 'rows': [['Red', '0.3'], ['Blue', '0.25'], ['Green', '0.15'], ['Yellow', '?']]})),
+        (9, num("m9u12s1k03", "The table shows the probabilities for a spinner with four colours. What is the probability of yellow? Give your answer as a decimal.", 0.3, "What do the four probabilities add up to?", "1 − (0.3 + 0.25 + 0.15) = 0.3.", errs=[(0.7, "That is red, blue and green together. What must you add to 0.7 to make 1?"), (30, "That is the percentage. Write it as a decimal.")], data={'head': ['Colour', 'Probability'], 'rows': [['Red', '0.3'], ['Blue', '0.25'], ['Green', '0.15'], ['Yellow', '?']]})),
         (14, mcq("m9u12s1k04", "Quick check: 'even' and 'odd' on a dice are …", [("mutually exclusive", True, ""), ("not mutually exclusive", False, "")], "", "")),
     ],
     practice={
@@ -169,7 +169,7 @@ NOTES[(12, "12.2")] = L(
       "Without replacement → dependent.",
       "Coins and dice have no memory."),
     stops=[
-        (0, mcq("m9u12s2k01", "Before you read on: is tails more likely now?", [("No – still 1/2", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m9u12s2k01", "Before you go on: is tails more likely now?", [("No – still 1/2", True, ""), ("Yes", False, "")], "", "")),
         (4, mcq("m9u12s2k02", "Picking with replacement makes events …", [("independent", True, ""), ("dependent", False, "")], "", "")),
         (9, fr("m9u12s2k03", "A bag has 10 balls, numbered 1 to 10. The first ball is even, and it is not put back. What is the probability that the second ball is even?", 4, 9, "How many balls are left? How many of them are even?", "4 even balls are left out of 9: 4/9.", errs=[(0.4, "Only 9 balls are left."), (5 / 9, "One of the 5 even balls has gone."), (0.5, "The first ball is not put back. Count again.")])),
         (14, mcq("m9u12s2k04", "Quick check: 'roll a 6' and 'toss a head' are …", [("independent", True, ""), ("dependent", False, "")], "", "")),
@@ -271,10 +271,10 @@ NOTES[(12, "12.3")] = L(
       "Branches from a point add to 1.",
       "At least one = 1 − P(none)."),
     stops=[
-        (0, num("m9u12s3k01", "Two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that both are green?", 0.16, "“And” with independent events: which operation do you use?", "0.4 × 0.4 = 0.16.", errs=[(0.8, "That is 0.4 + 0.4. Both together are less likely than one.")])),
-        (4, num("m9u12s3k02", "Two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that the first is green and the second is not?", 0.24, "What is the probability that a light is not green?", "0.4 × 0.6 = 0.24.", errs=[(0.16, "That is both green. The second light is not green."), (1, "That is 0.4 + 0.6. Multiply along the branches.")])),
-        (9, num("m9u12s3k03", "Two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that exactly one is green?", 0.48, "It can be the first light or the second light.", "0.4 × 0.6 + 0.6 × 0.4 = 0.48.", errs=[(0.24, "That is only one of the two ways.")])),
-        (14, num("m9u12s3k04", "Quick check: two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that at least one is green?", 0.64, "“At least one” is everything except “none”.", "1 − 0.6 × 0.6 = 0.64.", errs=[(0.48, "That is exactly one. Both green counts, too."), (0.36, "That is none. How much is missing to 1?")])),
+        (0, num("m9u12s3k01", "Two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that both are green? Give your answer as a decimal.", 0.16, "“And” with independent events: which operation do you use?", "0.4 × 0.4 = 0.16.", errs=[(0.8, "That is 0.4 + 0.4. Both together are less likely than one."), (16, "That is the percentage. Write it as a decimal.")])),
+        (4, num("m9u12s3k02", "Two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that the first is green and the second is not? Give your answer as a decimal.", 0.24, "What is the probability that a light is not green?", "0.4 × 0.6 = 0.24.", errs=[(0.16, "That is both green. The second light is not green."), (1, "That is 0.4 + 0.6. Multiply along the branches."), (24, "That is the percentage. Write it as a decimal.")])),
+        (9, num("m9u12s3k03", "Two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that exactly one is green? Give your answer as a decimal.", 0.48, "It can be the first light or the second light.", "0.4 × 0.6 + 0.6 × 0.4 = 0.48.", errs=[(0.24, "That is only one of the two ways."), (48, "That is the percentage. Write it as a decimal.")])),
+        (14, num("m9u12s3k04", "Quick check: two sets of traffic lights work independently. The probability that each one is green is 0.4. What is the probability that at least one is green? Give your answer as a decimal.", 0.64, "“At least one” is everything except “none”.", "1 − 0.6 × 0.6 = 0.64.", errs=[(0.48, "That is exactly one. Both green counts, too."), (0.36, "That is the probability of none. Take it away from 1."), (64, "That is the percentage. Write it as a decimal.")])),
     ],
     practice={
         "req": [
@@ -373,7 +373,7 @@ NOTES[(12, "12.4")] = L(
       "Expected frequency = P × trials.",
       "Don't judge bias from a few trials."),
     stops=[
-        (0, num("m9u12s4k01", "Before you read on: expected sixes in 50 rolls (1 d.p.)?", 8.3, "", "", tol=0.05)),
+        (0, num("m9u12s4k01", "Before you go on: expected sixes in 50 rolls (1 d.p.)?", 8.3, "", "", tol=0.05)),
         (4, num("m9u12s4k02", "Sami rolls a dice 500 times and gets 84 sixes. What is the relative frequency of a six, as a decimal?", 0.168, "Relative frequency = frequency ÷ number of trials.", "84 ÷ 500 = 0.168.", errs=[(16.8, "That is the percentage. Write it as a decimal.")])),
         (9, mcq("m9u12s4k03", "Best estimate of P(pin point up)?", [("relative frequency from many drops", True, ""), ("1/2", False, "")], "", "")),
         (14, num("m9u12s4k04", "Quick check: P = 0.31, 1000 trials. Expected?", 310, "", "")),

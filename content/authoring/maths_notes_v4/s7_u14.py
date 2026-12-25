@@ -66,7 +66,7 @@ NOTES[(14, "14.1")] = L(
       "100 cm = 1 m; 100 000 cm = 1 km.",
       "Check that answers are sensible."),
     stops=[
-        (0, num("m7u14s1k01", "Before you read on: 12 cm on a 1 : 25 000 map. Real distance (km)?", 3, "12 × 25 000 cm, then convert.", "3 km.")),
+        (0, num("m7u14s1k01", "Before you go on: 12 cm on a 1 : 25 000 map. Real distance (km)?", 3, "12 × 25 000 cm, then convert.", "3 km.")),
         (4, num("m7u14s1k02", "1 cm represents 4 km. 9 cm represents ? km", 36, "", "36.")),
         (9, num("m7u14s1k03", "1 : 100 plan. A wall is 3.6 cm on the plan. Real length (m)?", 3.6, "360 cm.", "3.6 m.")),
         (14, num("m7u14s1k04", "Quick check: 1 : 50 000. 2.5 km is ? cm on the map", 5, "", "5 cm.")),
@@ -169,10 +169,10 @@ NOTES[(14, "14.2")] = L(
       "Larger − smaller (subtracting a negative = adding).",
       "Distances are never negative."),
     stops=[
-        (0, num("m7u14s2k01", "Before you read on: distance from (−3, 2) to (5, 2)?", 8, "", "8.", errs=[(2, "5 − (−3) = 8.")])),
-        (4, num("m7u14s2k02", "Distance from (1, 4) to (1, −5)?", 9, "", "9.")),
-        (9, num("m7u14s2k03", "T is 6 units below (3, 2). What is T's y-coordinate?", -4, "", "−4.")),
-        (14, num("m7u14s2k04", "Quick check: distance from (−7, 0) to (−2, 0)?", 5, "", "5.")),
+        (0, num("m7u14s2k01", "Before you go on: a robot moves along the grid lines from (−3, 2) to (5, 2). How many units does it travel?", 8, "How far is it from −3 to 0? And from 0 to 5?", "3 units to 0 and 5 more: 8 units.", errs=[(2, "That is 5 − 3. The robot starts on the other side of 0.")])),
+        (4, num("m7u14s2k02", "What is the distance from (1, 4) to (1, −5), in units?", 9, "The x-coordinates are the same. Subtract the y-coordinates.", "4 − (−5) = 9 units.", errs=[(1, "That is 5 − 4. One point is above the x-axis, the other one is below it.")])),
+        (9, num("m7u14s2k03", "T is 6 units below (3, 2). What is T's y-coordinate?", -4, "", "Going down makes y smaller: 2 − 6 = −4.")),
+        (14, num("m7u14s2k04", "Quick check: what is the distance from (−7, 0) to (−2, 0), in units?", 5, "Subtract the smaller x-coordinate from the larger one.", "−2 − (−7) = 5 units.", errs=[(9, "That is 7 + 2. Both points are on the same side of 0.")])),
     ],
     practice={
         "req": [
@@ -271,7 +271,7 @@ NOTES[(14, "14.3")] = L(
       "Right/left changes x; up/down changes y.",
       "Count between matching corners."),
     stops=[
-        (0, mcq("m7u14s3k01", "Before you read on: (1, 3) moved 4 right, 2 down is …", [("(5, 1)", True, ""), ("(−3, 5)", False, ""), ("(5, 5)", False, "")], "", "")),
+        (0, mcq("m7u14s3k01", "Before you go on: (1, 3) moved 4 right, 2 down is …", [("(5, 1)", True, ""), ("(−3, 5)", False, ""), ("(5, 5)", False, "")], "", "")),
         (4, mcq("m7u14s3k02", "The image of a translation is … the object.", [("congruent to", True, ""), ("bigger than", False, "")], "", "")),
         (9, mcq("m7u14s3k03", "(0, 0) → (−3, 4) is …", [("3 left, 4 up", True, ""), ("3 right, 4 down", False, "")], "", "")),
         (14, mcq("m7u14s3k04", "Quick check: 2 right then 2 left gives …", [("no movement", True, ""), ("4 right", False, "")], "", "")),
@@ -373,7 +373,7 @@ NOTES[(14, "14.4")] = L(
       "In the x-axis: (x, y) → (x, −y); in the y-axis: (x, y) → (−x, y).",
       "Points on the mirror line don't move."),
     stops=[
-        (0, mcq("m7u14s4k01", "Before you read on: the tree top 8 m above the water appears …", [("8 m below the water line", True, ""), ("16 m below", False, ""), ("at the water line", False, "")], "", "")),
+        (0, mcq("m7u14s4k01", "Before you go on: the tree top 8 m above the water appears …", [("8 m below the water line", True, ""), ("16 m below", False, ""), ("at the water line", False, "")], "", "")),
         (4, mcq("m7u14s4k02", "Reflect (−5, 1) in the y-axis.", [("(5, 1)", True, ""), ("(−5, −1)", False, "")], "", "")),
         (9, mcq("m7u14s4k03", "Reflect (0, 3) in y = 1.", [("(0, −1)", True, ""), ("(0, 1)", False, "")], "", "")),
         (14, mcq("m7u14s4k04", "Quick check: a point on the mirror line …", [("stays where it is", True, ""), ("moves twice as far", False, "")], "", "")),
@@ -475,7 +475,7 @@ NOTES[(14, "14.5")] = L(
       "Use tracing paper; 180° is the same either way.",
       "About (0, 0): 180° sends (x, y) to (−x, −y)."),
     stops=[
-        (0, mcq("m7u14s5k01", "Before you read on: up, then a quarter turn clockwise, points …", [("right", True, ""), ("left", False, ""), ("down", False, "That is a half turn.")], "", "")),
+        (0, mcq("m7u14s5k01", "Before you go on: up, then a quarter turn clockwise, points …", [("right", True, ""), ("left", False, ""), ("down", False, "That is a half turn.")], "", "")),
         (4, mcq("m7u14s5k02", "The centre of rotation …", [("does not move", True, ""), ("moves the furthest", False, "")], "", "")),
         (9, mcq("m7u14s5k03", "Rotate (0, 3) through 180° about (0, 0).", [("(0, −3)", True, ""), ("(3, 0)", False, "")], "", "")),
         (14, mcq("m7u14s5k04", "Quick check: 90° anticlockwise is the same as …", [("270° clockwise", True, ""), ("90° clockwise", False, "")], "", "")),
@@ -577,7 +577,7 @@ NOTES[(14, "14.6")] = L(
       "Scale factor = image length ÷ object length.",
       "On a grid, multiply both the across and up moves."),
     stops=[
-        (0, num("m7u14s6k01", "Before you read on: a 4 cm wide photo printed 3 times as big. Width (cm)?", 12, "", "12.")),
+        (0, num("m7u14s6k01", "Before you go on: a 4 cm wide photo printed 3 times as big. Width (cm)?", 12, "", "12.")),
         (4, mcq("m7u14s6k02", "In an enlargement, angles …", [("stay the same", True, ""), ("are multiplied", False, "")], "", "")),
         (9, num("m7u14s6k03", "Sides 2 → 7. Scale factor?", 3.5, "", "3.5.")),
         (14, mcq("m7u14s6k04", "Quick check: 3 × 4 → 9 × 16 is …", [("not an enlargement", True, "Factors 3 and 4."), ("an enlargement", False, "")], "", "")),

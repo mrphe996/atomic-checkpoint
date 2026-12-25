@@ -68,7 +68,7 @@ NOTES[(10, "10.1")] = L(
       "Estimate before measuring.",
       "Protractor: centre on vertex, 0° on one arm."),
     stops=[
-        (0, mcq("m5u10s1k01", "Before you read on: angles are measured in…", [("degrees", True, ""), ("centimetres", False, "")], "", "")),
+        (0, mcq("m5u10s1k01", "Before you go on: angles are measured in…", [("degrees", True, ""), ("centimetres", False, "")], "", "")),
         (4, ty("m5u10s1k02", "40° is…", "acute")),
         (9, ty("m5u10s1k03", "180° is…", "straight")),
         (14, num("m5u10s1k04", "Quick check: degrees in a full turn?", 360, "", "")),

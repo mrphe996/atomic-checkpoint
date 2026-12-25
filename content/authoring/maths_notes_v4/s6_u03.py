@@ -65,7 +65,7 @@ NOTES[(3, "3.1")] = L(
       "Order the data first.",
       "Same average + smaller range = more consistent."),
     stops=[
-        (0, mcq("m6u03s1k01", "Before you read on: who is more reliable?", [("Ana", True, ""), ("Bo", False, "")], "", "")),
+        (0, mcq("m6u03s1k01", "A coach must choose one basketball player for the final. In the last five games Ana scored 8, 12, 10, 12 and 8 points. Bo scored 2, 20, 4, 18 and 6. Who is more reliable?", [("Ana", True, ""), ("Bo", False, "Bo had the best game, 20 points, but also the worst, 2 points.")], "Reliable: whose scores stay close together?", "Ana’s scores only go from 8 to 12, Bo’s go from 2 to 20. So Ana is more reliable.")),
         (4, num("m6u03s1k02", "In five games Bo scored 2, 20, 4, 18 and 6 points. What is the median?", 6, "First put the scores in order.", "In order: 2, 4, 6, 18, 20. The middle one is 6.", errs=[(4, "Put the scores in order first."), (10, "That is the mean. The median is the middle score.")])),
         (9, num("m6u03s1k03", "In five games Bo scored 2, 20, 4, 18 and 6 points. What is the range?", 18, "The range goes from the lowest score to the highest.", "20 − 2 = 18.", errs=[(4, "That is the last score minus the first. Take the highest and the lowest.")])),
         (14, num("m6u03s1k04", "Quick check: mean of 6, 8, 10?", 8, "", "")),

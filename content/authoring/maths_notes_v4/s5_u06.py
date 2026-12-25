@@ -66,7 +66,7 @@ NOTES[(6, "6.1")] = L(
       "Test by imagining the fold.",
       "Opposite faces are never touching in the net."),
     stops=[
-        (0, mcq("m5u06s1k01", "Before you read on: will any 6 squares work?", [("No", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m5u06s1k01", "Before you go on: will any 6 squares work?", [("No", True, ""), ("Yes", False, "")], "", "")),
         (4, num("m5u06s1k02", "How many different cube nets?", 11, "", "")),
         (9, mcq("m5u06s1k03", "A 2 × 3 block of squares is …", [("not a net", True, ""), ("a net", False, "")], "", "")),
         (14, num("m5u06s1k04", "Quick check: dice opposite faces add to?", 7, "", "")),
@@ -167,7 +167,7 @@ NOTES[(6, "6.2")] = L(
       "Pyramid: base + triangles to an apex.",
       "Use isometric paper to draw."),
     stops=[
-        (0, mcq("m5u06s2k01", "Before you read on: the mystery shape?", [("triangular prism", True, ""), ("square pyramid", False, "")], "", "")),
+        (0, mcq("m5u06s2k01", "A hidden 3D shape has 5 faces: 2 triangles and 3 rectangles. It has 9 edges and 6 vertices. What is it?", [("triangular prism", True, ""), ("square pyramid", False, "A square pyramid has 5 faces, too, but they are 4 triangles and 1 square.")], "A prism has the same shape at both ends. A pyramid comes to a point.", "A triangle at each end and 3 rectangles between them: a triangular prism.")),
         (4, num("m5u06s2k02", "Faces of a triangular pyramid?", 4, "", "")),
         (9, num("m5u06s2k03", "Vertices of a square-based pyramid?", 5, "", "")),
         (14, num("m5u06s2k04", "Quick check: edges of a cuboid?", 12, "", "")),

@@ -168,7 +168,7 @@ NOTES[(15, "15.2")] = L(
       "Always the perpendicular height.",
       "Rearrange to find a missing length."),
     stops=[
-        (0, mcq("m8u15s2k01", "Before you read on: a parallelogram can be rearranged into …", [("a rectangle", True, ""), ("a circle", False, "")], "", "")),
+        (0, mcq("m8u15s2k01", "Before you go on: a parallelogram can be rearranged into …", [("a rectangle", True, ""), ("a circle", False, "")], "", "")),
         (4, num("m8u15s2k02", "Parallelogram b = 7, h = 3. Area?", 21, "", "21.")),
         (9, num("m8u15s2k03", "Trapezium a = 5, b = 7, h = 2. Area?", 12, "", "12.")),
         (14, num("m8u15s2k04", "Quick check: parallelogram area 40, base 8. Height?", 5, "", "5.")),
@@ -271,9 +271,9 @@ NOTES[(15, "15.3")] = L(
       "1 litre = 1000 cm³."),
     stops=[
         (0, num("m8u15s3k01", "A tent is a triangular prism, 3 m long. Its end is a triangle 2 m wide and 1.5 m high. What is the volume of the tent, in m³?", 4.5, "First find the area of the triangle at the end.", "2 × 1.5 ÷ 2 = 1.5 m², and 1.5 × 3 = 4.5 m³.", errs=[(9, "That is a cuboid. The end is a triangle, so take half.")])),
-        (4, num("m8u15s3k02", "Cross-section 5 m², length 4 m. V?", 20, "", "20.")),
-        (9, num("m8u15s3k03", "Triangle 4 × 3 (b × h), length 10. V?", 60, "", "60.")),
-        (14, num("m8u15s3k04", "Quick check: 5000 cm³ in litres?", 5, "", "5.")),
+        (4, num("m8u15s3k02", "A prism has a cross-section of 5 m² and a length of 4 m. What is its volume, in m³?", 20, "Volume = area of the cross-section × length.", "5 × 4 = 20 m³.", errs=[(10, "Do not halve it: 5 m² is the whole cross-section already.")])),
+        (9, num("m8u15s3k03", "Triangle 4 × 3 (b × h), length 10. V?", 60, "", "The triangle is 4 × 3 ÷ 2 = 6, and 6 × 10 = 60.")),
+        (14, num("m8u15s3k04", "Quick check: 5000 cm³ in litres?", 5, "", "1 litre is 1000 cm³: 5000 ÷ 1000 = 5 litres.")),
     ],
     practice={
         "req": [
@@ -372,7 +372,7 @@ NOTES[(15, "15.4")] = L(
       "Pyramid: base + triangles (use slant heights).",
       "A net helps you not miss a face."),
     stops=[
-        (0, mcq("m8u15s4k01", "Before you read on: faces of a triangular prism?", [("2 triangles, 3 rectangles", True, ""), ("3 triangles, 2 rectangles", False, "")], "", "")),
+        (0, mcq("m8u15s4k01", "Before you go on: faces of a triangular prism?", [("2 triangles, 3 rectangles", True, ""), ("3 triangles, 2 rectangles", False, "")], "", "")),
         (4, num("m8u15s4k02", "Faces of a square-based pyramid?", 5, "", "5.")),
         (9, num("m8u15s4k03", "Square base 6, slant 5. Surface area?", 96, "", "96.")),
         (14, num("m8u15s4k04", "Quick check: faces of a tetrahedron?", 4, "", "4.")),

@@ -15,7 +15,8 @@ def sf(id, prompt, a, n, hint, reason, **kw):
 
 
 def fr(id, prompt, n, d, hint, reason, **kw):
-    return num(id, prompt + " Give your answer as a fraction in its simplest form.", n / d, hint, reason, tol=1e-6, **kw)
+    ask = " Give your answer as a fraction. Type / between the two numbers." if id[1] in "34" and "implify" not in prompt else " Give your answer as a fraction in its simplest form."   # simplest form: from Stage 5 on
+    return num(id, prompt + ask, n / d, hint, reason, tol=1e-6, **kw)
 
 
 def ex(id, prompt, ans, hint, reason, v="x", lhs=None, **kw):
@@ -27,7 +28,7 @@ NB = ["^[^()]*$"]
 
 def pt(id, prompt, x, y, hint, reason, **kw):
     """a coordinate answer such as (3, −2)"""
-    xs, ys = str(x).replace("-", "[-−]"), str(y).replace("-", "[-−]")
+    xs, ys = str(x).replace("-", r"[-−]\s*"), str(y).replace("-", r"[-−]\s*")
     rx = rf"/^\s*\(?\s*{xs}\s*[,;]\s*{ys}\s*\)?\s*$/"
     return short(id, prompt, [f"({x}, {y})", rx], hint, reason, skill="Application", **kw)
 

@@ -162,7 +162,7 @@ NOTES[(11, "11.2")] = L(
       "Same denominator: compare numerators.",
       "Draw to check."),
     stops=[
-        (0, CMP("m3u11s2k01", "Before you read on: bigger slice?", "1/3", "1/8")),
+        (0, CMP("m3u11s2k01", "Before you go on: bigger slice?", "1/3", "1/8")),
         (4, CMP("m3u11s2k02", "Bigger: 1/2 or 1/10?", "1/2", "1/10")),
         (9, CMP("m3u11s2k03", "Bigger: 3/8 or 5/8?", "5/8", "3/8")),
         (14, CMP("m3u11s2k04", "Quick check: bigger: 1/3 or 1/8?", "1/3", "1/8")),

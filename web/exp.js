@@ -148,6 +148,8 @@
   /* ---------------------------------------------------------------- drag and drop on an svg; or tap a thing, then tap its place; or keys: Enter, Tab to the place, Enter (the arrow keys move what is held) */
   function dragKit(svg, api) {
     const targets = []; let held = null, spots = [];
+    const glow = (id, ...c) => S('filter', { id, x: '-30%', y: '-30%', width: '160%', height: '160%' }, ...c.map(([d, f]) => S('feDropShadow', { dx: 0, dy: 0, stdDeviation: d, 'flood-color': f })));
+    svg.append(S('defs', {}, glow('xpGlow', [4, '#F3BF69'], [1.5, '#C48A2C']), glow('xpHalo', [.5, '#fff'], [1, '#fff'])));   // Safari draws no drop-shadow() of the style sheet on parts of a picture (XP-SAFARI-02)
     const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
     const near = (u, px = 5) => Math.max(u, px / svg.getScreenCTM().a);   // u units, but never less than px of the screen: on a phone no finger is more exact
     const takes = (t, it) => (!t.accept || t.accept(it)) && !away(t.el);   // a place on a panel that is put away takes nothing
@@ -186,17 +188,17 @@
       else return;
       e.preventDefault();
     }
-    function free() { const it = held; held = null; if (it) it.g.classList.remove('xp-hold'); if (spots.includes(document.activeElement)) it.g.focus({ preventScroll: true }); spots.forEach(a => a.remove()); spots = []; return it; }
+    function free() { const it = held; held = null; if (it) { it.g.classList.remove('xp-hold'); it.g.style.filter = ''; } if (spots.includes(document.activeElement)) it.g.focus({ preventScroll: true }); spots.forEach(a => a.remove()); spots = []; return it; }
     function rest(it) { const t = hit(it.x, it.y, it); if (t) dropOn(it, t); else it.back(); }   // let go where it is
     function letGo() { const it = free(); if (!it) return; it.place(...it.from); if (it.pick) rest(it); }   // put down where it was picked up; pick() may have taken it out of a place, so it goes back in
     function choose(it, key) {
       if (held === it) { if (it.x !== it.from[0] || it.y !== it.from[1]) return rest(free()); letGo(); return api.say(`You put it down: ${it.label}.`); }
-      letGo(); held = it; it.from = it.run ? it.run.to : [it.x, it.y]; it.g.classList.add('xp-hold');
+      letGo(); held = it; it.from = it.run ? it.run.to : [it.x, it.y]; it.g.classList.add('xp-hold'); it.g.style.filter = 'url(#xpGlow)';
       targets.forEach(t => { if (takes(t, it)) ((t.at && t.at(it)) || [[t.label, t.box]]).forEach(([label, box]) => spots.push(spot(t, label, box))); }); it.g.after(...spots);
       api.say(`You are holding: ${it.label}. ${key ? 'Press Tab to go to a place and Enter to put it there. The arrow keys move it.' : 'Now tap where it goes, or drag it there.'}`);
     }
     function spot(t, label, [x, y, width, height]) {   // a place while something is held: all of it, outlined and see-through, takes a tap, Enter or a screen reader
-      const mid = [x + width / 2, y + height / 2], a = S('rect', { class: 'xp-spot', x, y, width, height, rx: 12, tabindex: 0, role: 'button', 'aria-label': label });
+      const mid = [x + width / 2, y + height / 2], a = S('rect', { class: 'xp-spot', style: 'filter:url(#xpHalo)', x, y, width, height, rx: 12, tabindex: 0, role: 'button', 'aria-label': label });
       let down = false;
       a.addEventListener('pointerdown', () => { down = true; });
       a.addEventListener('click', async e => { if (!down && e.detail) return; const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: the end of the tap that picked the thing up

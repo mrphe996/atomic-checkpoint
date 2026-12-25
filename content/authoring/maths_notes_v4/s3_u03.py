@@ -68,7 +68,7 @@ NOTES[(3, "3.1")] = L(
         (0, num("m3u03s1k01", "An egg box has 2 rows with 6 eggs in each row. How many eggs are in the box?", 12, "Count the eggs in one row. Then count the second row, too.", "2 × 6 = 12.", errs=[(8, "That is 2 + 6. There are 6 eggs in each row.")])),
         (4, num("m3u03s1k02", "6 × 2?", 12, "", "")),
         (9, num("m3u03s1k03", "18 ÷ 2?", 9, "", "")),
-        (14, num("m3u03s1k04", "Quick check: 3 bags of 4?", 12, "", "")),
+        (14, num("m3u03s1k04", "Quick check: each bag has 4 oranges. How many oranges are in 3 bags?", 12, "3 equal groups of 4: do you add 3 and 4, or multiply?", "3 × 4 = 12 oranges.", errs=[(7, "That is 3 + 4. There are 4 oranges in each bag.")])),
     ],
     practice={
         "req": [
@@ -164,7 +164,7 @@ NOTES[(3, "3.2")] = L(
       "8× = double 4×.",
       "Halve to go back."),
     stops=[
-        (0, num("m3u03s2k01", "Before you read on: 3 × 8?", 24, "", "")),
+        (0, num("m3u03s2k01", "Before you go on: a big trailer has 8 wheels. How many wheels do 3 trailers have?", 24, "Count in eights, one step for each trailer.", "3 × 8 = 24 wheels.", errs=[(11, "That is 3 + 8. Each trailer has 8 wheels.")])),
         (4, num("m3u03s2k02", "7 × 8?", 56, "", "")),
         (9, num("m3u03s2k03", "6 × 8?", 48, "", "")),
         (14, num("m3u03s2k04", "Quick check: 7 × 4?", 28, "", "")),

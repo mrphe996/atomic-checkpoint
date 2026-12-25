@@ -64,7 +64,7 @@ NOTES[(12, "12.1")] = L(
       "Cube/cuboid: 6, 12, 8.",
       "Curved faces roll; flat faces stack."),
     stops=[
-        (0, mcq("m4u12s1k01", "Before you read on: which can roll?", [("the orange (sphere)", True, ""), ("the lunch box", False, "")], "", "")),
+        (0, mcq("m4u12s1k01", "Before you go on: which can roll?", [("the orange (sphere)", True, ""), ("the lunch box", False, "")], "", "")),
         (4, num("m4u12s1k02", "Faces on a cuboid?", 6, "", "")),
         (9, num("m4u12s1k03", "Faces on a square-based pyramid?", 5, "", "")),
         (14, num("m4u12s1k04", "Quick check: faces on a cube?", 6, "", "")),

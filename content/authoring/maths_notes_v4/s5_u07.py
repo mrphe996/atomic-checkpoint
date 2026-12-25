@@ -65,7 +65,7 @@ NOTES[(7, "7.1")] = L(
       "Improper ↔ mixed numbers.",
       "A fraction is a division."),
     stops=[
-        (0, mcq("m5u07s1k01", "Before you read on: who ate more?", [("the same", True, ""), ("Tom", False, "")], "", "")),
+        (0, mcq("m5u07s1k01", "A chocolate bar has 12 pieces. Tom eats 3 pieces. Ana eats one quarter of the bar. Who ate more?", [("the same", True, ""), ("Tom", False, "Tom ate 3 pieces. How many pieces are one quarter of 12?")], "How many pieces are one quarter of 12?", "12 ÷ 4 = 3, so Ana ate 3 pieces, too: the same.")),
         (4, num("m5u07s1k02", "6/8 = ?/4", 3, "", "")),
         (9, mcq("m5u07s1k03", "11/3 = ?", [("3⅔", True, ""), ("3⅓", False, "")], "", "")),
         (14, fr("m5u07s1k04", "Quick check: simplify 4/8.", 1, 2, "", "")),
@@ -166,10 +166,10 @@ NOTES[(7, "7.2")] = L(
       "× 100 for decimal → %; ÷ 100 for % → decimal.",
       "Simplify fractions from %."),
     stops=[
-        (0, mcq("m5u07s2k01", "Before you read on: most charge?", [("¾ charged", True, ""), ("50%", False, "")], "", "")),
-        (4, num("m5u07s2k02", "¾ as a percentage?", 75, "", "")),
+        (0, mcq("m5u07s2k01", "Before you go on: most charge?", [("¾ charged", True, ""), ("50%", False, "")], "", "")),
+        (4, num("m5u07s2k02", "What is ¾ as a percentage (%)?", 75, "How many out of 100 is three quarters?", "¾ = 75/100 = 75%.", errs=[(0.75, "That is the decimal. How many out of 100 is it?"), (34, "Cut 100 into 4 equal parts. How much are 3 of them?")])),
         (9, num("m5u07s2k03", "60% as a decimal?", 0.6, "", "")),
-        (14, num("m5u07s2k04", "Quick check: 1/10 as a %?", 10, "", "")),
+        (14, num("m5u07s2k04", "Quick check: what is 1/10 as a percentage (%)?", 10, "How many out of 100 is one tenth?", "1/10 = 10/100 = 10%.", errs=[(0.1, "That is the decimal. How many out of 100 is it?"), (1, "1% is 1 out of 100. How many out of 100 is one tenth?")])),
     ],
     practice={
         "req": [
@@ -267,7 +267,7 @@ NOTES[(7, "7.3")] = L(
       "Decimals: compare from the left.",
       "Change to one form for mixed comparisons."),
     stops=[
-        (0, mcq("m5u07s3k01", "Before you read on: more juice?", [("7/10 full", True, ""), ("⅗ full", False, "")], "", "")),
+        (0, mcq("m5u07s3k01", "Before you go on: more juice?", [("7/10 full", True, ""), ("⅗ full", False, "")], "", "")),
         (4, mcq("m5u07s3k02", "⅓ vs ¼:", [("⅓ is bigger", True, ""), ("¼ is bigger", False, "")], "", "")),
         (9, mcq("m5u07s3k03", "0.62 vs 0.6:", [("0.62 is bigger", True, ""), ("equal", False, "")], "", "")),
         (14, mcq("m5u07s3k04", "Quick check: ¾ vs 0.7:", [("¾ is bigger", True, ""), ("0.7 is bigger", False, "")], "", "")),

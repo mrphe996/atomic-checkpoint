@@ -172,7 +172,7 @@ NOTES[(7, "7.2")] = L(
       "Minutes → decimal: ÷ 60.",
       "0.5 h = 30 min, 0.25 h = 15 min, 0.1 h = 6 min."),
     stops=[
-        (0, mcq("m6u07s2k01", "Before you read on: longer?", [("2 h 25 min", True, ""), ("2.25 h", False, "")], "", "")),
+        (0, mcq("m6u07s2k01", "Before you go on: longer?", [("2 h 25 min", True, ""), ("2.25 h", False, "")], "", "")),
         (4, num("m6u07s2k02", "0.1 h in minutes?", 6, "", "")),
         (9, num("m6u07s2k03", "3 h 12 min as decimal hours?", 3.2, "", "")),
         (14, num("m6u07s2k04", "Quick check: 0.75 h in minutes?", 45, "", "")),

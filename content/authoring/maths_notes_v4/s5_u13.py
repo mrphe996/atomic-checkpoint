@@ -172,7 +172,7 @@ NOTES[(13, "13.2")] = L(
       "Ratio a : b → proportion a/(a + b).",
       "Scale by the number of groups."),
     stops=[
-        (0, mcq("m5u13s2k01", "Before you read on: fraction red?", [("2/5", True, ""), ("2/3", False, "")], "", "")),
+        (0, mcq("m5u13s2k01", "A bracelet has 2 red beads for every 3 white beads. What fraction of all the beads are red?", [("2/5", True, ""), ("2/3", False, "That compares red with white. Compare red with all the beads.")], "How many beads are in one group, red and white together?", "2 red and 3 white make 5 beads, and 2 of the 5 are red: 2/5.")),
         (4, num("m5u13s2k02", "2 in every 5 beads are red. How many red beads are there in 20 beads?", 8, "How many groups of 5 are in 20?", "20 ÷ 5 = 4 groups, and 4 × 2 = 8.", errs=[(4, "That is the number of groups. How many red beads are in each group?"), (10, "That is half. 2 in every 5 is less than half.")])),
         (9, fr("m5u13s2k03", "1 blue for every 4 green. Fraction blue?", 1, 5, "", "")),
         (14, num("m5u13s2k04", "Quick check: 2 in every 7 days, 28 days. How many?", 8, "", "")),

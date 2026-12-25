@@ -74,7 +74,7 @@ NOTES[(7, "7.1")] = L(
       "Reverse: d = C/π; r = √(A/π).",
       "Exact answers in terms of π."),
     stops=[
-        (0, mcq("m9u07s1k01", "Before you read on: more pizza?", [("one 30 cm", True, ""), ("two 20 cm", False, "")], "", "")),
+        (0, mcq("m9u07s1k01", "Before you go on: more pizza?", [("one 30 cm", True, ""), ("two 20 cm", False, "")], "", "")),
         (4, mcq("m9u07s1k02", "Area of a circle uses …", [("πr²", True, ""), ("2πr", False, "")], "", "")),
         (9, mcq("m9u07s1k03", "Radius 5: area in terms of π?", [("25π", True, ""), ("10π", False, "")], "", "")),
         (14, d1("m9u07s1k04", "Quick check: circumference of radius 3?", 6 * PI, "", "")),
@@ -175,7 +175,7 @@ NOTES[(7, "7.2")] = L(
       "Find missing lengths first.",
       "Estimate to check."),
     stops=[
-        (0, mcq("m9u07s2k01", "Before you read on: split the field into …", [("a rectangle and a circle (two semicircles)", True, ""), ("triangles only", False, "")], "", "")),
+        (0, mcq("m9u07s2k01", "Before you go on: split the field into …", [("a rectangle and a circle (two semicircles)", True, ""), ("triangles only", False, "")], "", "")),
         (4, d1("m9u07s2k02", "A sports field is a rectangle, 80 metres by 60 metres, with a semicircle on each short end. What is its area, in m²?", 4800 + 900 * PI, "The two semicircles make one circle. The short end is its diameter.", "80 × 60 + π × 30² = 4800 + 2827.4 = 7627.4 m².", errs=[(16109.7, "60 metres is the diameter of the circle, not the radius."), (6213.7, "There are two semicircles.")])),
         (9, d1("m9u07s2k03", "A square tile has sides of 20 cm. A round hole with a radius of 4 cm is cut out of it. What area of the tile is left, in cm²?", 400 - 16 * PI, "Which area do you take away from the square?", "20² − π × 4² = 400 − 50.3 = 349.7 cm².", errs=[(374.9, "2 × π × 4 is the way round the hole. Its area is π × 4²."), (450.3, "The hole is cut out. Take its area away.")])),
         (14, num("m9u07s2k04", "Quick check: 10 × 8 minus 4 × 3?", 68, "", "")),
@@ -276,7 +276,7 @@ NOTES[(7, "7.3")] = L(
       "Convert through the base unit.",
       "Check: bigger unit → smaller number."),
     stops=[
-        (0, mcq("m9u07s3k01", "Before you read on: micro- means …", [("one millionth", True, ""), ("one million", False, "")], "", "")),
+        (0, mcq("m9u07s3k01", "Before you go on: micro- means …", [("one millionth", True, ""), ("one million", False, "")], "", "")),
         (4, mcq("m9u07s3k02", "giga = ?", [("10⁹", True, ""), ("10⁶", False, "")], "", "")),
         (9, num("m9u07s3k03", "80 µm in mm?", 0.08, "", "")),
         (14, num("m9u07s3k04", "Quick check: 2 tonnes in kg?", 2000, "", "")),

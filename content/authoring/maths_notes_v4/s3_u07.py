@@ -61,7 +61,7 @@ NOTES[(7, "7.1")] = L(
       "𝍸 = 5.",
       "Count 5s, then add ones."),
     stops=[
-        (0, mcq("m3u07s1k01", "Before you read on: a quick way to count?", [("tally marks", True, ""), ("writing every word", False, "")], "", "")),
+        (0, mcq("m3u07s1k01", "Before you go on: a quick way to count?", [("tally marks", True, ""), ("writing every word", False, "")], "", "")),
         (4, num("m3u07s1k02", "Look at Ana's tally. How many sparrows did she see?", 13, "Count in fives first. Then count the single marks.", "5 + 5 + 3 = 13.", errs=[(6, "That is the row for pigeons."), (4, "That is the row for robins.")], data={'head': ['Bird', 'Tally'], 'rows': [['sparrow', '𝍸 𝍸 |||'], ['pigeon', '𝍸 |'], ['robin', '||||']]})),
         (9, num("m3u07s1k03", "𝍸 𝍸 𝍸 𝍸 ||| = ?", 23, "", "")),
         (14, num("m3u07s1k04", "Quick check: 𝍸 | = ?", 6, "", "")),
@@ -160,7 +160,7 @@ NOTES[(7, "7.2")] = L(
       "Biggest = most popular.",
       "Add for totals, subtract to compare."),
     stops=[
-        (0, mcq("m3u07s2k01", "Before you read on: a table helps us…", [("read totals quickly", True, ""), ("draw pictures", False, "")], "", "")),
+        (0, mcq("m3u07s2k01", "Before you go on: a table helps us…", [("read totals quickly", True, ""), ("draw pictures", False, "")], "", "")),
         (4, num("m3u07s2k02", "Look at the table. How many children chose mango?", 11, "Find the row for mango. Then read the number under Frequency.", "The row for mango says 11.", errs=[(10, "That is the row for banana."), (7, "That is the row for apple.")], data={'head': ['Fruit', 'Tally', 'Frequency'], 'rows': [['apple', '𝍸 ||', '7'], ['banana', '𝍸 𝍸', '10'], ['mango', '𝍸 𝍸 |', '11'], ['grapes', '||', '2']]})),
         (9, num("m3u07s2k03", "Look at the table. How many children chose apples and bananas together?", 17, "Find both rows. Then add the two numbers.", "7 + 10 = 17.", errs=[(7, "That is only apple. Add banana, too."), (10, "That is only banana. Add apple, too.")], data={'head': ['Fruit', 'Tally', 'Frequency'], 'rows': [['apple', '𝍸 ||', '7'], ['banana', '𝍸 𝍸', '10'], ['mango', '𝍸 𝍸 |', '11'], ['grapes', '||', '2']]})),
         (14, num("m3u07s2k04", "Quick check: 𝍸 𝍸 | = ?", 11, "", "")),
