@@ -46,6 +46,8 @@ with sync_playwright() as p:
     again('9.5'); c = pg.evaluate(CARD); ok(c['q'] == q['q']['prompt'] and pg.locator(LOOK).count() == 1, 'the page loaded again after a try: straight to the question, the paragraph is one press away')
     pg.click(f'.qlayer .opt[data-oi="{good}"]'); pg.click('.qlayer button:has-text("Check")'); pg.wait_for_selector('#continueVideo'); pg.click('#continueVideo'); pg.wait_for_timeout(700); r = rec('9.5', q['id'])
     ok(r['ok'] and r['done'] and r['tries'] == 2 and T - .2 < at() < T + 3 and not pg.locator('.qlayer .stop').count(), f'the right answer, and the film goes on from {at():.1f} s')
+    pg.click('.track .mk >> nth=0'); pg.wait_for_selector('.qlayer .stop'); pg.wait_for_timeout(200); c = pg.evaluate(CARD); pg.click(LOOK); pg.wait_for_timeout(100); a = pg.evaluate(CARD); pg.click(GO); pg.wait_for_timeout(150)
+    ok(c['q'] == q['q']['prompt'] and a['t'] == para and pg.evaluate(CARD)['opts'] == 3 and pg.locator('.qlayer button:has-text("Close & keep watching")').count() == 1, 'the answered question opened again from the bar: the paragraph is one press away there too')
     # words that are typed (the questions with a reading are all to choose from today: one is changed in the page)
     unit(27, '9.7'); pg.evaluate("() => { const x = Core.sec('9.7').stops[0]; x.q = { id: x.q.id, type: 'short', prompt: 'Where was the project?', accept: ['in Hai Phong'], reason: 'Hai Phong', diff: 'M', obj: x.q.obj }; }"); at_question(27, '9.7', 'k1'); pg.click(GO); pg.fill('.qlayer .shortin', 'in a school'); pg.click(LOOK); pg.wait_for_timeout(100); pg.click(GO); pg.wait_for_timeout(150)
     ok(pg.locator('.qlayer .shortin').input_value() == 'in a school', 'typed words are still there after "Look again"')
