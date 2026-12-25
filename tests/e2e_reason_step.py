@@ -1,14 +1,17 @@
 """A pause question whose reason counts: a reason the marker does not know is not marked wrong, the learner chooses it from a list (REASON-STEP-01, Codex T03 and T04, 25 Dec 2026).
-What the marker accepts is in tests/stop_answers.mjs. Start the preview first, then: python3 tests/e2e_reason_step.py"""
-import os, sys
+Who chose tank B never reads "Tank A is right"; the same wrong answer or reason checked again costs no try, also after "Watch again", a reload or in English (DOUBLE-CHECK-01); a question that is opened again
+says which reason was chosen, on the card and in the film. What the marker accepts is in tests/stop_answers.mjs. Start the preview first, then: python3 tests/e2e_reason_step.py"""
+import os, re, sys
 from playwright.sync_api import sync_playwright
-from _nostory import nostory
+from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(bool(c)); print(('PASS  ' if c else 'FAIL  ') + m, flush=True)
-SHOW = """async ([f, id]) => { const q = (await (await fetch('content/' + f + '.json')).json()).sections.flatMap(s => s.stops).find(x => x.q.id === id).q; document.querySelectorAll('#tq').forEach(x => x.remove());
-  const h = document.createElement('div'); h.id = 'tq'; document.body.prepend(h); window.R = { done: 0 }; window.R.rec = QE.practice(q, h, { rec: {}, seed: 'x', save() { }, onDone() { window.R.done++; } }); }"""
+SHOW = """async ([f, id, rec]) => { const q = f.type ? f : (await (await fetch('content/' + f + '.json')).json()).sections.flatMap(s => s.stops).find(x => x.q.id === id).q; document.querySelectorAll('#tq').forEach(x => x.remove());
+  const h = document.createElement('div'); h.id = 'tq'; document.body.prepend(h); window.R = { done: 0, q, rec: rec || {} }; QE.practice(q, h, { rec: R.rec, seed: 'x', save() { }, onDone() { window.R.done++; } }); }"""
+AGAIN = "(" + SHOW + ")([R.q, 0, JSON.parse(JSON.stringify(R.rec))])"   # the card is drawn again from what was saved, as after "Watch again" or a reload
+SIGNUP = re.search(r'^SIGNUP = "(.*)"$', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'e2e_redo.py')).read(), re.M).group(1).replace('redo@', 'reason@')
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = nostory(b.new_page(viewport=dict(width=390, height=844))); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required']); pg = fakevideo(nostory(b.new_page(viewport=dict(width=390, height=844)))); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.QE && window.Core && window.StudyCore'); pg.wait_for_timeout(500)
     typed = lambda t: (pg.fill('#tq input[type=text], #tq textarea', t), pg.click('#tq .qacts .btn.primary'), pg.wait_for_timeout(150))
     pick = lambda t: (pg.click(f'#tq .whybox >> text="{t}"'), pg.wait_for_timeout(60)); check = lambda: (pg.click('#tq .qacts .btn.primary'), pg.wait_for_timeout(150))
@@ -24,5 +27,40 @@ with sync_playwright() as p:
     pg.evaluate(SHOW, bulb); typed('The tungsten bulb loses no energy as heat. It is less efficient than the LED.'); s = state(); ok(s['step'] and s['done'] == 0, 'the lamp question: a denied reason is not accepted')
     pick('wastes most of its energy as heat.'); check(); ok('each part' in state()['t'], 'both ideas are needed'); pick('less efficient than the LED.'); check(); s = state(); ok(s['done'] == 1 and s['score'] == 1 and s['hit'] == 2 and s['open'] == 0, 'both chosen: done, both points of the mark scheme, nothing left to press')
     pg.screenshot(path='/tmp/reason.png', full_page=False)
+    pg.evaluate(AGAIN); s = state(); ok(s['hit'] == 2 and 'You chose the right reason: The tungsten bulb wastes most of its energy as heat. So the tungsten bulb is less efficient than the LED.' in s['t'], 'opened again: the card says which reasons were chosen')
+    # who is meant
+    pg.evaluate(SHOW, tank); typed('It’s A because it is deeper.'); s = state(); ok(s['done'] == 1 and s['score'] == 1 and not s['step'], 'a curly apostrophe changes nothing: full marks at once')
+    for t in ('A is wrong, I choose B', 'It isn’t A, it’s B because it is wider', 'B because the water is deeper in A'):
+        pg.evaluate(SHOW, tank); typed(t); s = state(); ok(not s['step'] and s['tries'] == 1 and 'Tank A is right' not in s['t'] and 'Width does not matter' in s['t'], f'“{t}” chose B: wrong, told why, never “Tank A is right”')
+    pg.evaluate(SHOW, tank); typed('A or B because one is deeper'); s = state(); ok(s['step'] and s['tries'] == 0 and 'Tank A is right' not in s['t'] and 'Choose the tank' in s['t'], 'no clear tank: the step asks for the tank as well, no try is used')
+    pick('tank A.'); check(); ok('each part' in state()['t'], 'the tank alone is not enough'); pick('the water in tank A is deeper.'); check(); s = state(); ok(s['done'] == 1 and s['score'] == 1, 'tank and reason chosen: full marks')
+    # the same wrong answer again
+    pg.evaluate(SHOW, tank); typed('Tank B'); check(); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'the same wrong answer checked three times: one try')
+    pg.evaluate(AGAIN); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'drawn again with the answer still in the box: still one try'); typed('Tank A'); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, 'a changed answer counts')
+    pg.evaluate(SHOW, tank); typed('A is 2 m deep. It has higher pressure because it is narrow.'); s = state(); ok(s['step'] and s['tries'] == 0 and 'Tank A is right' in s['t'], 'a true fact as a false cause: choose the reason')
+    pick('tank A is narrower.'); check(); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'the same wrong reason checked twice: one try')
+    pg.evaluate(AGAIN); s = state(); ok(s['step'] and pg.inner_text('#tq .whybox .opt.sel .ot') == 'tank A is narrower.', 'drawn again in the middle of the step: it goes on there'); check(); ok(state()['tries'] == 1, 'the same wrong reason after that: still one try')
+    pick('the water in tank A is deeper.'); check(); s = state(); rec = pg.evaluate('R.rec'); ok(s['done'] == 1 and s['score'] == 0.5, 'another reason counts: right on the second try')
+    ok(rec['firstWrong'] == rec['resp'] == 'A is 2 m deep. It has higher pressure because it is narrow.' and rec['why'] == ['The pressure at the bottom is greater because the water in tank A is deeper.'] and rec['ok'] and rec['tries'] == 2, 'the record keeps what was typed, the reason chosen, the result')
+    pg.evaluate(AGAIN); ok('You chose the right reason: The pressure at the bottom is greater because the water in tank A is deeper.' in state()['t'], 'opened again: the card says which reason was chosen')
+    num = dict(id='t1', type='num', prompt='2 + 3', answer=5, unit='×', units=['×'], tol=0, bare=True, errs=[], diff='M', obj='O1')
+    pg.evaluate(SHOW, [num, 0]); typed('4'); pg.fill('#tq input', '6'); pg.evaluate(AGAIN); check(); ok(state()['tries'] == 2, 'a number changed but not yet checked before the card was drawn again counts as a new answer')
+    pg.evaluate(SHOW, ['stage24-unit02', 'e4u02s1k01']); wrong = pg.evaluate("R.q.options.findIndex(o => !o.ok)"); tap = lambda i: pg.click(f'#tq .opt[data-oi="{i}"]')
+    tap(wrong); check(); check(); pg.evaluate(AGAIN); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'English: the same wrong option checked again costs no try'); tap(pg.evaluate("R.q.options.findIndex(o => o.ok)")); check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, 'English: another option counts')
+    # in the film
+    pg.evaluate("document.querySelector('#tq').remove()"); pg.evaluate(SIGNUP); pg.wait_for_timeout(1200)
+    film = "(async () => { if (Core.STAGE !== 8) await Core.switchStage(8); await Core.switchUnit(9); location.hash = '#x'; setTimeout(() => { location.hash = '#v-9-2'; }, 60); })()"
+    stop = "Core.cur().video['9.2'].stops.s8u09v2k1"
+    def to_question():
+        pg.evaluate(film); pg.wait_for_selector('.player video'); pg.wait_for_function("document.querySelector('.player video').readyState >= 1", timeout=20000)
+        pg.evaluate("(() => { const v = document.querySelector('.player video'), s = Core.C.sections.find(s => s.id === '9.2'); v.muted = true; v.currentTime = s.lv.times.s8u09v2k1 - 0.7; v.play().catch(() => { }); })()"); pg.wait_for_selector('.qlayer .stop input[type=text]', timeout=10000)
+    to_question(); pg.fill('.qlayer input[type=text]', 'Tank B'); pg.click('.qlayer .qacts .btn.primary'); pg.wait_for_timeout(200); pg.evaluate("Core.flush && Core.flush()"); pg.goto('about:blank'); pg.goto(BASE); pg.wait_for_function('window.QE && window.Core && Core.cur && Core.cur()'); pg.wait_for_timeout(600)
+    to_question(); ok(pg.input_value('.qlayer input[type=text]') == 'Tank B' and pg.evaluate(stop + '.tries') == 1, 'film, after a reload: the wrong answer is still in the box, one try is used'); pg.click('.qlayer .qacts .btn.primary'); pg.wait_for_timeout(200)
+    ok(pg.evaluate(stop + '.tries') == 1 and 'Change your answer first' in pg.inner_text('.qlayer'), 'film, after a reload: the same wrong answer costs no second try')
+    pg.fill('.qlayer input[type=text]', 'A because it is thin'); pg.click('.qlayer .qacts .btn.primary'); pg.click('.qlayer .whybox >> text="the water in tank A is deeper."'); pg.click('.qlayer .qacts .btn.primary'); pg.wait_for_selector('#continueVideo')
+    pg.click('#continueVideo'); pg.evaluate("document.querySelector('.player video').pause()"); pg.evaluate("document.querySelector('.mk.done').click()"); pg.wait_for_selector('.qlayer .stop'); t = pg.inner_text('.qlayer .stop'); r = pg.evaluate(stop)
+    ok('You chose the right reason: The pressure at the bottom is greater because the water in tank A is deeper.' in t and pg.input_value('.qlayer input[type=text]') == '', 'film, a finished question opened again: one line says which reason was chosen, the question starts afresh')
+    ok(r['firstWrong'] == 'Tank B' and r['resp'] == 'A because it is thin' and r['ok'] and r['tries'] == 2 and r['score'] == 0.5, 'film: the record keeps the first answer, the corrected reason, the result')
+    pg.locator('.qlayer .stop').screenshot(path='/tmp/reason-film.png')
     ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)
