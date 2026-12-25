@@ -67,7 +67,7 @@
         return true; } });
       MAT.forEach(m => { const back = m.it.back; m.it.back = () => { if (inGap === m) { inGap = null; glow.setAttribute('opacity', 0); bulbFil.setAttribute('stroke', '#8A94A6'); } return back(); }; });
       // the magnet: sweep it over the tray
-      const magnet = K.item(add(S('g', {}, S('rect', { x: -30, y: -30, width: 60, height: 64, fill: '#fff', 'fill-opacity': 0 }), S('path', { d: 'M-30 -30v34a30 30 0 0 0 60 0v-34h-18v34a12 12 0 0 1 -24 0v-34z', fill: '#E2231A', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: -30, y: -30, width: 18, height: 12, fill: '#C9D3E0' }), S('rect', { x: 12, y: -30, width: 18, height: 12, fill: '#C9D3E0' }))), { label: 'magnet', kind: 'magnet', home: [640, 110] });
+      const magnet = K.item(add(S('g', {}, S('path', { d: 'M-30 -30v34a30 30 0 0 0 60 0v-34h-18v34a12 12 0 0 1 -24 0v-34z', fill: '#E2231A', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: -30, y: -30, width: 18, height: 12, fill: '#C9D3E0' }), S('rect', { x: 12, y: -30, width: 18, height: 12, fill: '#C9D3E0' }))), { label: 'magnet', kind: 'magnet', home: [640, 110] });
       add(S('text', { x: 640, y: 160, 'text-anchor': 'middle', class: 'xp-sm2' }, 'magnet'));
       MAT.forEach(m => K.target(null, [m.it.x - 46, 390, 92, 122], { label: m.name, accept: it => it.kind === 'magnet', at: () => [[m.name, [m.it.x - 46, m.it.y - 66, 92, 122]]], take: async it => { await K.tween(it, [m.it.x, m.it.y - 40], 250); await api.wait(400); return false; } }));
       let raf = 0;

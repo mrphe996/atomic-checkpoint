@@ -51,8 +51,7 @@
         if (out.includes('cell') || out.includes('protein')) return api.slip('Blood cells and proteins went into the urine! These pores are too big. Press Start again and try another filter.');
         if (!out.length) return api.slip('Nothing got through – waste urea is stuck in the blood. These pores are too small. Press Start again and try another filter.');
         st.filtered = true; st.glucose = pass.filter(x => x[1] === 'glucose').map(x => x[0]);
-        st.glucose.forEach(g => { g.setAttribute('stroke', '#2F3B57'); press(g, 'glucose particle', e => { if (e.key && !api.demoing) reabsorb(g); }); });
-        svg.addEventListener('click', e => { const p = K.pt(e), d = g => Math.hypot(g.getAttribute('cx') - p.x, g.getAttribute('cy') - p.y), g = st.glucose.filter(g => !g.back).sort((a, b) => d(a) - d(b))[0]; if (g && !api.demoing && d(g) < K.near(12, 12)) reabsorb(g); });   // the particles are tiny on a phone: a tap takes the nearest one
+        st.glucose.forEach(g => { g.setAttribute('stroke', '#2F3B57'); press(g, 'glucose particle', () => { if (!api.demoing) reabsorb(g); }); });
         api.done('filter', 'Small particles – glucose, urea and water – are filtered out. Cells and proteins stay in the blood. But glucose is useful!');
       }
       function anim(fs, ms) { return new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); fs.forEach(g => g(k)); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); }); }

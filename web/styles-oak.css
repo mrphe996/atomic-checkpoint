@@ -2793,7 +2793,7 @@ body.exam-mode .tddock{display:none}
 .xp-note{margin:0;font-size:14px;color:var(--t-575757,#575757)}
 .xp-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--b-FFFFFF,#FFFFFF);border:1px solid var(--l-CACACA,#CACACA);border-radius:6px;padding:10px}
 .xp-ctrl b{width:100%}
-.xp-msg{min-height:28px;margin:10px 0 0;padding:8px 12px;border-radius:6px;background:var(--b-F9F9F9,#F9F9F9);font-weight:600}
+.xp-msg{min-height:28px;margin:0;padding:8px 12px;border-radius:6px;background:var(--b-F9F9F9,#F9F9F9);font-weight:600}
 .xp-msg.ok{background:var(--b-E8F9E8,#E8F9E8);color:var(--t-287C34,#287C34)}.xp-msg.warn{background:var(--b-FFF7CC,#FFF7CC);color:var(--t-222222,#222222)}
 .xp-done{margin-top:10px;padding:12px;border-radius:6px;background:var(--b-E8F9E8,#E8F9E8);color:var(--t-287C34,#287C34);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media (prefers-reduced-motion:reduce){.xp-liq,.xp-tap{transition:none}.xp-drop{animation:none}}

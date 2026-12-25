@@ -38,7 +38,7 @@
     const restart = H('button', { type: 'button', class: 'btn small', onclick: () => { if (Object.keys(now).length && !confirm('Start the experiment again from the beginning? The bench is cleared and the amounts change.')) return; setup(); } }, '↺ Start again');
     const briefBtn = H('button', { type: 'button', class: 'btn small ghost', onclick: () => intro() }, '📋 Task and guide video');
     const head = H('div', { class: 'xp-head' }, H('div', {}, H('p', { class: 'eyebrow', style: 'margin:0' }, 'Unit experiment'), H('h2', { style: 'margin:2px 0 4px' }, def.title), H('p', { class: 'muted', style: 'margin:0' }, def.aim)), H('div', { class: 'xp-tools' }, briefBtn, showMe, restart));
-    const play = H('div', { class: 'xp-play' }, list, H('div', { class: 'xp-grid' }, bench, side), msg, passBox);
+    const play = H('div', { class: 'xp-play' }, list, H('div', { class: 'xp-grid' }, bench, msg, side), passBox);   // the message right under the bench: on a phone it was up to 550 px further down, under the results
     const introBox = H('div', { class: 'xp-intro' });
     wrap.append(head, introBox, play);
 
@@ -123,6 +123,16 @@
       if (to) { await glide(from, to, 950, it); await wait(150); }
       ring.setAttribute('opacity', 0); set((to || from)[0], (to || from)[1], 1); await wait(380); h.style.opacity = 0; await wait(120);
     };
+    // a finger is wider than many things on the bench: a press beside one counts for the nearest, up to 12 px of the screen away (with a mouse: only for a gap inside the thing)
+    let by = null; const PART = '.xp-tap,.xp-spot';
+    const beside = e => {
+      if (api.demoing || e.target.closest(PART + ',.xp-target,.xp-cheer')) return null;
+      const far = g => { const r = g.getBoundingClientRect(); return r.width ? Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)) : 99; };
+      return [...bench.querySelectorAll(PART)].filter(g => far(g) <= (e.pointerType === 'mouse' ? 0 : 12)).sort((a, b) => far(a) - far(b))[0];
+    };
+    const pass = (e, Kind) => by.dispatchEvent(new Kind(e.type, { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId, detail: 1, cancelable: true }));
+    bench.addEventListener('pointerdown', e => { by = beside(e); if (by) pass(e, PointerEvent); });
+    bench.addEventListener('click', e => { if (by && !e.target.closest(PART)) pass(e, MouseEvent); by = null; });
     wrap.stop = () => { if (inst && inst.stop) try { inst.stop(); } catch (e) { } };
     wrap.demo = demo; wrap.auto = async () => { if (inst && inst.auto) await inst.auto(api); };   // auto: reaches every goal (tests only)
     if (/[?&]xpdemo=1/.test(location.search)) { wrap.classList.add('xp-filming'); setTimeout(() => demo({ keep: true }), 50); }
@@ -424,14 +434,14 @@
       askQ();
     }
     function askQ() {
-      qG.replaceChildren(); const q = spec.conclude[st.q]; textBox(qG, 700, 92, `Question ${st.q + 1} of ${spec.conclude.length}: ${q.q}`, 50, { size: 16, weight: 700 });
+      st.next = false; qG.replaceChildren(); const q = spec.conclude[st.q]; textBox(qG, 700, 92, `Question ${st.q + 1} of ${spec.conclude.length}: ${q.q}`, 50, { size: 16, weight: 700 });
       qG.cards = q.opts.map((t, i) => card(qG, 495, 170 + i * 80, 430, 68, { text: t, onTap: () => answer(i) }));
     }
     function answer(i) {
-      const q = spec.conclude[st.q]; if (!q || api.is('conclude')) return;
+      const q = spec.conclude[st.q]; if (!q || st.next || api.is('conclude')) return;
       if (i !== q.ok) { qG.cards[i].mark('bad'); return api.slip(q.why[i] || 'Look at your results again.'); }
       qG.cards[i].mark('ok'); tone('clink');
-      if (++st.q < spec.conclude.length) { api.say('Right! Next question.'); setTimeout(askQ, 900); } else api.done('conclude', spec.msgs.conclude);
+      if (++st.q < spec.conclude.length) { st.next = true; api.say('Right! Next question.'); setTimeout(askQ, 900); } else api.done('conclude', spec.msgs.conclude);   // st.next: a double tap must not answer the question that comes
     }
     const nextIt = () => items.find(it => !it.done);
     function hint(mid) {

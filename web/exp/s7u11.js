@@ -63,7 +63,7 @@
       // the ruler over the edge of a table
       const EX = 700, RY = 300;
       add(S('rect', { x: 480, y: RY + 8, width: EX - 480, height: 212, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), S('rect', { x: 600, y: RY - 22, width: 40, height: 22, rx: 4, fill: '#5B6577' }), S('text', { x: 620, y: RY - 30, 'text-anchor': 'middle', class: 'xp-sm2' }, 'hand holds it here'));
-      const rulerG = add(S('g', {}, S('rect', { x: 560, y: RY - 22, width: 370, height: 52, fill: '#fff', 'fill-opacity': 0 })));   // the ruler is thin: room for a finger
+      const rulerG = add(S('g'));
       const rul = S('rect', { x: 0, y: RY, width: 0, height: 8, fill: '#FFE9A8', stroke: '#2F3B57', 'stroke-width': 2 }); rulerG.append(rul);
       const tip = S('path', { d: '', fill: 'none', stroke: '#2F3B57', 'stroke-width': 2, opacity: .5 }); rulerG.append(tip);
       const wave = add(S('path', { d: '', fill: 'none', stroke: '#2363AE', 'stroke-width': 3 }));

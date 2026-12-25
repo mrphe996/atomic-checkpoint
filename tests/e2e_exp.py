@@ -17,14 +17,14 @@ INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.n
   window.X = { svg: () => document.querySelector('.xp-bench svg'), held: () => { const h = document.querySelector('.xp-hold'); return h && h.getAttribute('aria-label'); }, ok: () => document.querySelectorAll('.xp-missions li.ok').length, msg: () => document.querySelector('.xp-msg').textContent,
     at: p => { const s = X.svg(), q = s.createSVGPoint(); q.x = p[0]; q.y = p[1]; const r = q.matrixTransform(s.getScreenCTM()); return [r.x, r.y]; },
     part: q => { const e = document.elementFromPoint(q[0], q[1]); return e && e.closest('.xp-bench .xp-tap, .xp-bench .xp-spot, .xp-bench [role=button]'); },
-    mid: e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, spot: p => [...document.querySelectorAll('.xp-spot')].find(a => ['x', 'y'].every((k, i) => p[i] >= +a.getAttribute(k) && p[i] <= +a.getAttribute(k) + +a.getAttribute(i ? 'height' : 'width'))),
-    aim: p => { const c = X.at(p), e = X.part(c); let best = c, n = -1; if (e) for (let x = -12; x <= 12; x += 3) for (let y = -12; y <= 12; y += 3) { const k = [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4]].filter(d => X.part([c[0] + x + d[0], c[1] + y + d[1]]) === e).length - Math.hypot(x, y) / 99; if (k > n) { n = k; best = [c[0] + x, c[1] + y]; } } window.__t = e; return best; },   // the hint's point, moved to where a finger hits the thing well
+    mid: e => { const r = e.getBoundingClientRect(), b = X.svg().getBoundingClientRect(); return [r.x + r.width / 2 - b.x, r.y + r.height / 2 - b.y]; }, spot: p => [...document.querySelectorAll('.xp-spot')].find(a => ['x', 'y'].every((k, i) => p[i] >= +a.getAttribute(k) && p[i] <= +a.getAttribute(k) + +a.getAttribute(i ? 'height' : 'width'))),
+    near: q => { const far = g => { const r = g.getBoundingClientRect(); return r.width ? Math.hypot(Math.max(r.left - q[0], 0, q[0] - r.right), Math.max(r.top - q[1], 0, q[1] - r.bottom)) : 99; }; return X.part(q) || [...document.querySelectorAll('.xp-bench .xp-tap')].filter(g => far(g) < 12).sort((a, b) => far(a) - far(b))[0]; },   // what a finger gets there
     step: () => { const i = [...document.querySelectorAll('.xp-missions li')].findIndex(l => l.classList.contains('cur')); if (i < 0) return { over: true }; let h = null; try { h = __inst.hint(__def.missions[i].id); } catch (e) { return { fault: String(e) }; } if (!h) return {};
-      const a = h.from && X.aim(h.from), c = h.from && X.at(h.from), b = h.to && X.at(h.to), t = h.from && window.__t; return { goal: __def.missions[i].id, key: JSON.stringify([h.say, X.msg(), X.svg().textContent, document.querySelector('.xp-side').textContent]), say: h.say, from: h.from, to: h.to, a, b: b && [b[0] + a[0] - c[0], b[1] + a[1] - c[1]], place: b, label: t && t.getAttribute('aria-label'), role: t && t.getAttribute('role'), thing: !!t && /^translate/.test(t.getAttribute('transform') || '') }; },
+      const a = h.from && X.at(h.from), b = h.to && X.at(h.to), t = window.__t = a && X.near(a); return { goal: __def.missions[i].id, key: JSON.stringify([h.say, X.msg(), X.svg().textContent, document.querySelector('.xp-side').textContent]), say: h.say, from: h.from, to: h.to, a, b, label: t && t.getAttribute('aria-label'), role: t && t.getAttribute('role'), thing: !!t && /^translate/.test(t.getAttribute('transform') || '') }; },
     still: () => new Promise(res => { let k = '', n = 0, t = 0; const f = () => { const q = X.svg().textContent + X.msg() + X.ok() + [...document.querySelectorAll('.xp-bench .xp-tap')].map(g => g.getAttribute('transform')).join(); n = q === k ? n + 1 : 0; k = q; if (n > 5 || ++t > 130) res(); else raf(f); }; f(); }) }; })()"""
 async def play(pg, touch, mode, k):
     """plays one experiment; None = every goal reached, otherwise what went wrong"""
-    say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, again, KEY = None, 0, {}, pg.keyboard
+    say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, empty, again, KEY = None, 0, 0, {}, pg.keyboard
     await pg.evaluate("async ([s, u]) => { __fast(1); location.hash = '#home'; if (Core.STAGE !== s) await Core.switchStage(s); await Core.switchUnit(u); delete Core.cur().exp; window.__inst = null; }", [int(k[1]), int(k[3:])])
     await pg.wait_for_timeout(60); await pg.evaluate("location.hash = '#xp'"); await pg.click('.xp-intro .btn.primary'); await pg.wait_for_function('window.__inst && X.svg()')
     await pg.evaluate("document.querySelector('.xp-bench').scrollIntoView({ block: 'center', behavior: 'instant' })"); await pg.evaluate(f"__fast({FAST.get(k, 6)})")
@@ -60,7 +60,11 @@ async def play(pg, touch, mode, k):
         if s['from'] is None:   # a button beside the bench
             if mode == 'key' and not await tab_to("() => document.querySelector('.xp-side .btn.primary')"): return 'Tab never gets to the button beside the bench'
             await (KEY.press('Enter') if mode == 'key' else pg.tap('.xp-side .btn.primary')); continue
-        if not s['label']: return f'nothing to tap where the hand points: {say(s)}'
+        if not s['label']:   # still on its way, or the next panel is not there yet
+            empty += 1; await pg.wait_for_timeout(80)
+            if empty < 30: continue
+            return f'nothing to tap where the hand points: {say(s)}'
+        empty = 0
         moving = s['to'] and math.dist(s['from'], s['to']) > 3
         if mode != 'key':
             if 'every time it pulses' in s['say']: await pulse(lambda: tap(s['a'])); continue
@@ -69,14 +73,14 @@ async def play(pg, touch, mode, k):
             before = await pg.evaluate('X.mid(__t)'); await tap(s['a']); await pg.wait_for_timeout(50); after = await pg.evaluate('X.mid(__t)')
             if math.dist(before, after) > 6 and await pg.evaluate('X.held()'): return f"the {s['label']} leaves its place when it is held: {[round(v) for v in before + after]}"
             if await pg.evaluate('X.held()') != s['label']: await pg.evaluate('X.still()'); continue   # used at once (a proton), or busy
-            if not await pg.evaluate("p => X.part(p) && X.part(p).matches('.xp-spot')", s['place']): return f'no place to tap: {say(s)}'
+            if not await pg.evaluate("p => X.part(p) && X.part(p).matches('.xp-spot')", s['b']): return f'no place to tap: {say(s)}'
             names = await pg.evaluate("[...document.querySelectorAll('.xp-spot')].map(a => a.getAttribute('aria-label'))")
             if len(set(names)) < len(names) or not all(names): faults.append(f"places without a name of their own for the {s['label']}: {names}")
-            await tap(s['place']); await pg.evaluate('X.still()'); continue
+            await tap(s['b']); await pg.evaluate('X.still()'); continue
         # keys only
         if s['label'] == 'daisy' and await pg.evaluate("document.activeElement.getAttribute('aria-label')") == 'daisy': await KEY.press('Enter'); continue
         if s['label'].endswith(' moth'): await pg.wait_for_timeout(200); continue   # the goals are reached without a catch
-        if not await tab_to("p => X.part(X.at(p))", s['from']): return f"Tab never gets to the {s['label']}: {say(s)}"
+        if not await tab_to("p => X.near(X.at(p))", s['from']): return f"Tab never gets to the {s['label']}: {say(s)}"
         if 'every time it pulses' in s['say']: await pulse(lambda: KEY.press('Enter')); continue
         pos = "() => (__want.getAttribute('transform').match(/-?[\\d.]+/g) || []).slice(0, 2).map(Number)"
         if s['role'] == 'slider':
