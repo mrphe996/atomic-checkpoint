@@ -2,7 +2,7 @@
   - a new learner: the film waits at the new questions and cannot be moved past them; the older film's question opens at its own second, "Keep watching" goes on without an answer; the lesson finishes without it
   - a learner who finished with the older questions stays finished with the same points, and an old question already answered does not come back; one who was half-way answers only what is new
   - ESL 8 6.7: Lan's home stands on the picture before the question about it, without opening the reading; ESL 2 4.5: the last sentence of the film says 5.1, the picture says 4.5
-  - a line on the picture stands at its height of the film, also in full screen (Maths 7 4.3)
+  - a line on the picture stands at its height of the film, also in full screen (Maths 7 4.3); the page's own full screen (iPhone) fills the screen; "Keep watching" is in sight after an answer
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_core_stops.py   (PHONE=1 for a phone; SHOTS=folder keeps pictures)"""
 import os, sys, json, re
 from playwright.sync_api import sync_playwright
@@ -14,7 +14,7 @@ def sec(c, l): return next(s for s in json.load(open(f"{ROOT}/web/content/stage{
 DO = "(async ([s, u]) => { if (Core.STAGE !== s) await Core.switchStage(s); await Core.switchUnit(u); })"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required']); phone = os.environ.get('PHONE') == '1'
-    x = b.new_context(viewport={'width': 390, 'height': 844} if phone else {'width': 1280, 'height': 900}, is_mobile=phone, has_touch=phone); pg = fakevideo(nostory(x.new_page())); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    x = b.new_context(viewport={'width': 390, 'height': 844} if phone else {'width': 1366, 'height': 768}, is_mobile=phone, has_touch=phone); pg = fakevideo(nostory(x.new_page())); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core && window.StudyCore'); pg.evaluate(SIGNUP); pg.wait_for_timeout(1500)
     def opened(c, l, video=None):
         pg.evaluate(DO, [c, int(l.split('.')[0])]); pg.evaluate("([id, v]) => { const st = Core.cur(); if (v) st.video[id] = v; else delete st.video[id]; Core.persist(); }", [l, video])
@@ -25,6 +25,8 @@ with sync_playwright() as p:
         if pg.locator('#lookGo').count(): pg.click('#lookGo')
         if pg.locator('.qlayer .btn:has-text("Now try it")').count(): pg.click('.qlayer .btn:has-text("Now try it")')
         pg.wait_for_selector('.qlayer .opt'); i = next(k for k, o in enumerate(q['options']) if o['ok']); pg.click(f'.qlayer .opt[data-oi="{i}"]'); pg.click('.qlayer button:has-text("Check")'); pg.wait_for_selector('#continueVideo')
+        try: pg.wait_for_function("(() => { const r = document.querySelector('#continueVideo').getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top > 0; })()", timeout=2500)   # WAY-ON-01
+        except Exception: bad.append('"Keep watching" is out of sight')
     only = os.environ.get('ONLY')
     for c, l in [z for z in ((12, '4.1'), (12, '9.2'), (12, '13.1'), (22, '4.5'), (22, '6.2'), (22, '7.4'), (24, '8.4')) if not only or z[1] == only]:
         s = sec(c, l); T = s['lv']['times']; tag = f'course {c} {l}'; spare = [k for k in s['cards'] if k.get('was')]
@@ -69,7 +71,10 @@ with sync_playwright() as p:
     # every line stands at its own height of the film, also when the same words come a second time and in full screen, where the film is smaller than its box (LINE-PLACE-01)
     s = sec(17, '4.3'); opened(17, '4.3', {'completed': True, 'stops': {}}); bad = []
     for full in (False, True):
-        if full: pg.evaluate("document.querySelector('.pwrap').classList.add('fakefs')"); pg.wait_for_timeout(300)
+        if full:   # as on an iPhone, where the browser has no full screen for a page: the page makes its own, and it fills the screen (FAKE-FULL-01)
+            pg.evaluate("() => { Element.prototype.requestFullscreen = Element.prototype.webkitRequestFullscreen = undefined; }"); pg.click('.pwrap [aria-label="Full screen"]'); pg.wait_for_timeout(300)
+            r = pg.evaluate("(() => { const r = document.querySelector('.pwrap').getBoundingClientRect(), x = document.querySelector('.pwrap [aria-label=\"Exit full screen\"]').getBoundingClientRect(); return [r.left, r.top, r.right - innerWidth, r.bottom - innerHeight, x.bottom <= innerHeight && x.top > 0]; })()")
+            if any(abs(z) > 1 for z in r[:4]) or not r[4]: bad.append(('the full screen of the page does not fill the screen', r))
         for n in s['fnotes']:
             play(n['from'] + .5)
             try: pg.wait_for_function("([t, y]) => { const v = document.querySelector('.player video').getBoundingClientRect(), n = document.querySelector('.player .fnote'), r = n.getBoundingClientRect(), h = Math.min(v.height, v.width * 9 / 16); return n.textContent === t && r.height > 0 && r.height / h < .18 && Math.abs((r.top + r.height / 2 - v.top - (v.height - h) / 2) / h * 100 - y) < 1; }", arg=[n['t'], n.get('y', 65)], timeout=3500)

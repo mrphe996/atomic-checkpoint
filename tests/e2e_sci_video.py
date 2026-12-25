@@ -1,7 +1,7 @@
 """Science 7–9 new lesson videos, through the learner's screens (demo mode, local media): for each lesson in LESSONS
 (stage:unit:lesson, default the three pilot lessons) on a computer and on a phone:
   - every pause question stops the video at its time; a wrong answer gets feedback and a hint, a second try is allowed,
-    the right answer is accepted and "Keep watching" carries on from the same place
+    the right answer is accepted and "Keep watching" carries on from the same place; both are in sight on a laptop and a phone
   - typed answers are typed, matches are made by tapping (left item, then its partner)
   - "Watch this part again" goes back to the start of the related scene
   - leaving the lesson and coming back keeps every answer and the place in the video
@@ -54,6 +54,10 @@ FILL = """(sid)=>{const st=Core.cur(); for (const s of Core.C.sections){ if (s.i
   s.req.forEach(q=>st.items[q.id]={done:true,ok:true,tries:1,score:1,sim:true}); } Core.persist();}"""   # earlier lessons done, so this one is open
 
 
+def sight(pg, sel):   # what an answer brings is on the screen without a move of the page (WAY-ON-01)
+    try: pg.wait_for_function("s => { const r = [...document.querySelectorAll(s)].pop().getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.bottom > 0 && r.top >= Math.min(0, innerHeight - r.height) - 1; }", arg=sel, timeout=2500); return True
+    except Exception: return False
+
 def plain(acc): return next(a for a in acc if not (a.startswith('/') and a.rfind('/') > 0))
 
 def lesson(pg, stage, unit, sid, phone):
@@ -91,7 +95,7 @@ def lesson(pg, stage, unit, sid, phone):
             pg.wait_for_function("document.querySelector('.stop') && document.querySelector('video').paused", timeout=15000)
         if x.get('look'): ok(pg.locator('#lookGo').count() == 1 and pg.locator('.stop svg').count() >= 1, f"{tag}: something to look at comes before question {i + 1}"); pg.click('#lookGo')
         answer(pg, '.stop', q, False); pg.wait_for_selector('.stop .fb.bad', timeout=5000)
-        fb = pg.inner_text('.stop .fb.bad'); ok('Hint' in fb or len(fb) > 30, f"{tag}: a wrong answer to pause {i + 1} gets feedback: {fb[:70]!r}")
+        fb = pg.inner_text('.stop .fb.bad'); ok('Hint' in fb or len(fb) > 30, f"{tag}: a wrong answer to pause {i + 1} gets feedback: {fb[:70]!r}"); ok(sight(pg, '.stop .fb.bad'), f"{tag}: and it is in sight")
         if q['type'] in ('short', 'cloze'):
             for inp in pg.query_selector_all('.stop .shortin, .stop .gap'): inp.fill('')
         answer(pg, '.stop', q, True)
@@ -99,7 +103,7 @@ def lesson(pg, stage, unit, sid, phone):
         except Exception: good = False
         ok(good, f"{tag}: the right answer to pause {i + 1} is accepted on the second try")
         if good:
-            pg.click('#continueVideo'); pg.wait_for_timeout(700)
+            ok(sight(pg, '#continueVideo'), f"{tag}: 'Keep watching' is in sight"); pg.click('#continueVideo'); pg.wait_for_timeout(700)
             st = pg.evaluate("(()=>{const v=document.querySelector('video'); return [v.paused, v.currentTime]})()")
             ok(not st[0] and t - 0.2 <= st[1] <= t + 2, f"{tag}: Keep watching carries on from {t:.1f} s (now {st[1]:.1f} s, playing)")
             pg.evaluate("document.querySelector('video').pause()")
@@ -115,7 +119,7 @@ def lesson(pg, stage, unit, sid, phone):
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     for phone in (False, True):
-        ctx = b.new_context(**(p.devices['iPhone 13'] if phone else dict(viewport={'width': 1300, 'height': 900})))
+        ctx = b.new_context(**(p.devices['iPhone 13'] if phone else dict(viewport={'width': 1366, 'height': 768})))
         pg = fakevideo(nostory(ctx.new_page())); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         for stage, unit, sid in LESSONS:
             pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); signup(pg, int(stage))
