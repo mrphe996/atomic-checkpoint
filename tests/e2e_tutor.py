@@ -30,8 +30,10 @@ with sync_playwright() as p:
     pg.wait_for_selector('.qcard input', timeout=15000); pg.wait_for_timeout(600)
     if pg.is_visible('#tutorPanel'): pg.click('#tutorFab')   # the offer stays away while the tutor is already open
     card = [c for c in pg.query_selector_all('.qcard') if c.query_selector('input')][0]
-    for _ in range(2):
-        card.query_selector('input').fill('987654'); [x for x in card.query_selector_all('button') if x.inner_text().strip().startswith('Check')][0].click(); pg.wait_for_timeout(500)
+    def wrong(v): card.query_selector('input').fill(v); [x for x in card.query_selector_all('button') if x.inner_text().strip().startswith('Check')][0].click(); pg.wait_for_timeout(500)
+    wrong('987654'); wrong('987654')
+    ok(pg.query_selector('.tdnudge') is None and 'Change your answer first' in card.inner_text(), 'T10a The same wrong answer checked again is no second try: no offer yet')
+    wrong('987655')
     ok(pg.query_selector('.tdnudge') is not None, 'T10 Wrong twice on a practice question: Tutor offers a hint')
     if pg.query_selector('#nudgeAsk'):
         pg.click('#nudgeAsk'); pg.wait_for_timeout(300)

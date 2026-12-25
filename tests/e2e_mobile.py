@@ -14,11 +14,12 @@ CHECK = r"""
   if (innerWidth > vw + 1 || document.documentElement.scrollWidth > vw + 1) bad.push('page is ' + document.documentElement.scrollWidth + 'px wide');
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
   const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»';
-  const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true; return false; };
+  const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
   const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4'));
   for (const e of ctl) {
     const r = e.getBoundingClientRect();
     if (r.right > vw + 1 && !scroller(e)) bad.push(name(e) + ' runs off the screen');
+    const sc = scroller(e); if (sc && !sc.scrollLeft && r.left < sc.getBoundingClientRect().left - 1) bad.push(name(e) + ' starts before its scrolling box: nobody can reach it');   // the Periodic Table began at column 7 (PT-CUT-01)
     if (/^(A|BUTTON)$/.test(e.tagName) && (e.innerText || '').trim() && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible') bad.push(name(e) + ' text is cut off');
   }
   const fixed = e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; };

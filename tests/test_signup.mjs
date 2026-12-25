@@ -65,8 +65,17 @@ assert.equal((await call({ who: 'self', turned16: true, email: 'teen@x.vn', name
 assert.deepEqual([last().consent_status, last().nickname, last().certificate_name], ['not_required', 'Cam', 'Lê Minh Cam']);
 assert.ok(given(last().id).age16 && !given(last().id).parental_consent && !given(last().id).weekly_report, 'no address, no report');
 
-// an address already used says so before the form is filled in; a half-made account is taken back
-assert.equal((await verify('teen@x.vn')).taken, true);
+// every field is checked, and kept the way it was meant
+const teen = more => ({ who: 'self', turned16: true, email: 'bao@school.org', name: 'Trần  Gia Bảo', password: 'password123', birthYear: Y - 16, stage: 9, grade: 'Year 9', schoolOther: 'Home school', parentEmail: 'Mum@Family.org', agree: { terms: true, data: true, weekly_report: true }, ticket: t, ...more });
+t = (await verify('bao@school.org')).ticket;
+for (const [more, e] of [[{ email: 'bad' }, 'bad_email'], [{ password: 'short' }, 'weak_password'], [{ name: 'A' }, 'bad_name'], [{ birthYear: undefined }, 'bad_birth_year'], [{ parentEmail: 'nope' }, 'bad_parent_email'], [{ parentEmail: 'Bao@school.org' }, 'parent_email_same']]) assert.equal(await err(teen(more)), e);
+process.env.DIRECT_SIGNUP = 'off'; for (const b of [teen({}), { action: 'code', email: 'new@x.vn' }]) assert.equal((await call(b))[0], 404, 'sign-up is closed'); delete process.env.DIRECT_SIGNUP;
+assert.equal((await call(teen({ email: 'Bao@School.org' })))[0], 201);
+assert.deepEqual([last().nickname, last().certificate_name, last().grade, last().school_other, last().parent_email, last().stage], ['Bảo', 'Trần Gia Bảo', 'Year 9', 'Home school', 'mum@family.org', 9]);
+assert.deepEqual([T.users.at(-1).email, T.users.at(-1).email_confirm, T.users.at(-1).user_metadata.role, given(last().id).weekly_report], ['bao@school.org', true, 'student', true]);
+
+// an address already used says so before the form is filled in, and again at the end; a half-made account is taken back
+const used = await verify('teen@x.vn'); assert.equal(used.taken, true); assert.equal(await err(teen({ email: 'teen@x.vn', ticket: used.ticket })), 'email_taken');
 t = (await verify('half@x.vn')).ticket; broken = true; const n = T.users.length;
 await assert.rejects(call(mum('half@x.vn', 9, { ticket: t }))); broken = false; assert.equal(T.users.length, n);
 

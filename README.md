@@ -69,6 +69,7 @@ After each deploy, `GET /functions/v1/api/health` returns the answer-key checksu
 ```
 npm run test:api     # server handlers (Node)          npm run test:edge   # the same tests on the Edge build
 npm run test:sql     # schema + RLS on local Postgres  npm run test:e2e    # 61 browser checks (demo build)
+npm run test:all     # every script and page test once, two browsers at a time, one summary; what cannot run here, and why, stands in tests/run_all.sh
 ```
 
 ## Before selling

@@ -1,8 +1,8 @@
 """Lesson videos through the gate (VIDEO_GATE set): the player asks the gate for each video and plays only the signed link it returns;
-a refused video gets no public link. The gate is faked here (tests/test_media.mjs covers its rules). Server on :8765, config:
-VIDEO_BASE=https://bucket.test/ VIDEO_GATE=https://gate.test/media node tools/write-config.mjs"""
+a refused video gets no public link. The gate is faked here (tests/test_media.mjs covers its rules); the test gives the page a config with it. Server on :8765."""
 import os, sys, json
 from playwright.sync_api import sync_playwright
+from _nostory import config
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 asked = []; fetched = []
@@ -11,7 +11,7 @@ def gate(route):
     if f.startswith('sc7/5-'): return route.fulfill(status=403, content_type='application/json', body='{"error":"not_in_your_courses"}')
     route.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body=json.dumps({'url': 'https://signed.test/' + f + '?token=t'}))
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page(); errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = config(b.new_context(viewport={'width': 1280, 'height': 900}), VIDEO_BASE='https://bucket.test/', VIDEO_GATE='https://gate.test/media'); pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     ctx.route('https://gate.test/**', gate); ctx.route('https://signed.test/**', lambda r: (fetched.append(r.request.url), r.fulfill(status=200, content_type='application/pdf', body=b'%PDF-1.4'))); ctx.route('https://bucket.test/**', lambda r: r.fulfill(status=404))
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel')

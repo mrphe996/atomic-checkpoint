@@ -64,16 +64,19 @@
   const CONV = [{ 'µm': 0.001, mm: 1, cm: 10, m: 1000, km: 1e6 }, { mg: 0.001, g: 1, kg: 1000 }, { ml: 1, 'cm³': 1, l: 1000, 'm³': 1e6 }, { s: 1, min: 60, h: 3600 }];
   const UNITW = { hectare: 'ha', hectares: 'ha', mi: 'miles', mile: 'miles', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
     centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
-    millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
-  const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(); return UNITW[k] || k; };   // "cm3" = "cm^3" = "cm³", "Litres" = "l"
+    millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c', 'degrees per minute': '°c/min', 'degrees each minute': '°c/min',
+    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
+  const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(), r = k.match(/^(.+?)(?: ?\/ ?| (?:per|each|every) )(.+)$/), p = k.match(/^(square|sq\.?|cubic) (.+)$/) || k.match(/^(?=.* (squared|cubed)$)(.+) /);
+    return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k); };   // "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
   const family = (a, b) => CONV.find(f => a in f && b in f);
   // units a learner may type after a bare number: only the unit asked for, or, when none is asked for, one the question uses (MARKER-BAREUNIT-01)
-  const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c km/h m/s'.split(' '));
-  const physKey = s => { const t = String(s || '').trim().toLowerCase(), p = t.match(/^(square|sq\.?|cubic)\s+(.+)$/), r = t.match(/^(\S+) per (\S+)$/), k = p ? unitKey(p[2]) + (p[1] === 'cubic' ? '³' : '²') : r ? unitKey(r[1]) + '/' + unitKey(r[2]) : unitKey(t).replace(/^(day|week|month|year)s$/, '$1'); return PHYS.has(k) ? k : null; };
+  const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c °f °c/min km/h m/s'.split(' '));
+  const physKey = s => { const k = unitKey(s); return PHYS.has(k) ? k : null; };
   const UTOK = '((?:square |sq\\.? |cubic )?°?[a-zµ]+(?:\\/[a-z]+| per [a-z]+)?(?:\\^?[23²³])?)(?![a-z])';
   function promptUnits(p) {
+    if (/temperature|°\s?C\b/i.test(p)) p = p.replace(/\bdegrees?\b(?: Celsius)?/gi, '°C');   // "By how many degrees does its temperature rise?": 20 °C is right (MARKER-DEGREE-01)
     const take = (re, bare) => { const o = new Set(); for (const m of p.matchAll(re)) { const u = m[1], k = physKey(u); if (k && !(bare && u.length === 1) && (u.length > 1 || !'anjwv'.includes(u))) o.add(k); } return o; };   // "a" is a word; one letter is a unit only after a number or "in"
-    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi'))]);
+    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)\\s*\\?', 'gi'))]);
     const hm = [...p.matchAll(/\bhow many\s+([^?.]*)/gi)].pop();   // "How many fewer bubbles …?" counts things: no unit fits, also when the question gives a length
     const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
     return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?:^|[^a-z°])' + UTOK, 'gi'), true)]) };
@@ -165,7 +168,7 @@
     if (NEG.test(m) || NEG.test(p.pt || '')) return false;
     const c = t.slice(0, i).split(/[.!?;:]|,|\b(?:because|since|as|so|but|while|although|and)\b/i).pop();
     if (/\bI (?:do not|don['’]?t|cannot|can['’]?t) (?:think|believe)\b|\b(?:it is|it['’]?s|that is) (?:not true|not correct|wrong|false|incorrect)(?: to (?:say|think))? that\b/i.test(c)) return true;
-    if (/\b(?:do|does|did)(?: not|n['’]?t) (?:need|have to|matter)(?: to)?(?: have| be| get)?\s+(?:\w+\s+)?$/i.test(c)) return true;
+    if (/\b(?:do|does|did)(?: not|n['’]?t) (?:(?:need|have to)(?: to)?(?: have| be| get)?|matter (?:how|what|which|whether|if|that|about))\s+(?:\w+\s+)?$/i.test(c)) return true;   // "10 kg does not matter compared to its mass" takes nothing back
     return /^\W*(?:\w+er|more|less|increas\w*|decreas\w*|rises?|rising)\b/i.test(m) && !/\b(?:only|if|when|unless|other|cold\w*|cool\w*)\b/i.test(c + ' ' + t.slice(i + m.length).split(/[.!?;,]/)[0])
       && /(?:\b(?:do|does|did|will|would|is|are|was|were|has|have|had|can|could)(?: not|n['’]?t)|\bwon['’]?t|\bnever)\s+(?:\w+\s+){0,2}$/i.test(c);
   }

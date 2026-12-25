@@ -1,15 +1,16 @@
-"""payOS checkout as production has it (no card payment; the old VietQR account is still in the settings). Run after
-`ATOMIC_ENV=production PAYOS=on VIETQR_BANK=OLDBANK VIETQR_ACCOUNT=0099887766 VIETQR_NAME="OLD OWNER" node tools/write-config.mjs` with the server on :8765."""
+"""payOS checkout as production has it (no card payment; the old VietQR account is still in the settings). The test gives the page this config itself. Server on :8765."""
 import os, sys
 from playwright.sync_api import sync_playwright
 from family_help import account, permissions
+from _nostory import config
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 SIGNUP = """(async()=>{ await Backend.signUp({email:'payos@example.com',password:'password123',name:'Minh Anh',birthYear:2014,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); location.hash='home'; })()"""
 PENDING = "Backend.cardPending({ lid: Core.cur().id, stages: [%s], term: '6m', order: '%s', at: Date.now() })"   # preview: the order number is payOS's answer
 OLD = ('OLDBANK', '0099887766', 'OLD OWNER', 'img.vietqr.io')
+PROD = dict(ATOMIC_ENV='production', PAYOS='on', VIETQR_BANK=OLD[0], VIETQR_ACCOUNT=OLD[1], VIETQR_NAME=OLD[2])
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); errs = []; seen = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = config(b.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'), **PROD); errs = []; seen = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('request', lambda r: seen.append(r.url))
     clean = lambda: not any(x in pg.content() for x in OLD)
     pg.goto(BASE + '?reset=1'); pg.wait_for_timeout(700)
@@ -55,8 +56,7 @@ with sync_playwright() as p:
     ok(pg.query_selector('#payBtn') is None and 'bank transfer' in pg.inner_text('#noPay') and pg.inner_text('#vqrTotal').endswith('đ') and clean(), 'Y14 One course (#checkout): the same payOS card')
     # a new family picks its courses at sign-up and lands on payOS, also where the international card is open (staging)
     for card in ('off', 'dodo'):
-        cfg = open('web/config.js', encoding='utf8').read().replace('"cardPay": "off"', f'"cardPay": "{card}"')
-        pg.route('**/config.js', lambda r: r.fulfill(content_type='application/javascript', body=cfg))
+        config(pg, **PROD, CARD_PAY=card)
         pg.goto(BASE + f'?reset=1&card_is={card}#signup'); pg.wait_for_selector('#whoParent'); account(pg, 'Minh Tran', card + '@example.com')
         pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=6); pg.select_option('#suGrade', index=6); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2')
         pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); permissions(pg); pg.wait_for_selector('.su-plan[data-plan="17"]')

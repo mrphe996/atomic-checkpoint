@@ -1,10 +1,11 @@
-"""VietQR checkout (preview build). Run after `VIETQR_BANK=VCB VIETQR_ACCOUNT=0011223344 VIETQR_NAME="CAMDAY TEST" node tools/write-config.mjs` with the range server on :8765."""
+"""VietQR checkout (preview build; the test gives the page a config with a bank account). Server on :8765."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from _nostory import config
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1360, 'height': 1000}, reduced_motion='reduce'); errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = config(b.new_page(viewport={'width': 1360, 'height': 1000}, reduced_motion='reduce'), VIETQR_BANK='VCB', VIETQR_ACCOUNT='0011223344', VIETQR_NAME='CAMDAY TEST'); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('https://img.vietqr.io/**', lambda r: r.fulfill(status=200, content_type='image/png', body=b''))
     pg.goto(BASE + '?reset=1'); pg.wait_for_timeout(700)
