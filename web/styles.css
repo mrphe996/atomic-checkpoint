@@ -2745,7 +2745,10 @@ body.exam-mode .tddock{display:none}
 .xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px;fill:var(--muted)!important}
 .xp-tap{cursor:pointer;outline:none;transition:transform .15s}
 .xp-tap:hover,.xp-tap:focus-visible{filter:drop-shadow(0 0 6px rgba(1,73,175,.45))}
-.xp-hold{filter:drop-shadow(0 0 8px #F3BF69) drop-shadow(0 0 3px #C48A2C)!important;transform:translateY(-6px)}
+.xp-tap:focus-visible{filter:drop-shadow(0 0 2px #0149AF) drop-shadow(0 0 4px #F3BF69)}
+.xp-hold{filter:drop-shadow(0 0 8px #F3BF69) drop-shadow(0 0 3px #C48A2C)!important;translate:0 -6px}
+.xp-spot{fill:#F3BF69;fill-opacity:0;stroke:#C48A2C;stroke-width:3;stroke-dasharray:9 7;cursor:pointer;outline:none;filter:drop-shadow(0 0 2px #fff)}
+.xp-spot:hover,.xp-spot:focus{fill-opacity:.25;stroke-dasharray:none}
 .xp-liq{transition:fill 1.2s ease,height .5s ease,y .5s ease}
 .xp-drop{animation:xpdrop .4s ease-in forwards}
 @keyframes xpdrop{to{transform:translateY(60px);opacity:.2}}

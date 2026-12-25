@@ -1,6 +1,6 @@
 /* Stage 8 · Unit 3 · Ecosystems – unit experiment: a quadrat survey of daisies in the open and in the shade */
 (function () {
-  const { tone, sbutton, notebook } = CamExp.kit;
+  const { tone, dragKit, sbutton, notebook, press } = CamExp.kit;
   CamExp.add('stage8-unit03', {
     title: 'A quadrat survey',
     aim: 'Throw quadrats at random and count the daisies inside them, in the open field and under a tree, to compare how many plants grow in each place.',
@@ -26,14 +26,17 @@
       add(S('rect', { x: SH, y: 80, width: 320, height: 440, fill: '#2F5A2A', opacity: .35 }), S('rect', { x: 870, y: 40, width: 30, height: 200, fill: '#7A5230' }), S('circle', { cx: 885, cy: 60, r: 90, fill: '#3E7B2E' }), S('text', { x: 800, y: 500, 'text-anchor': 'middle', class: 'xp-lbl2', style: 'fill:#fff!important' }, 'shade under the tree'), S('text', { x: 320, y: 500, 'text-anchor': 'middle', class: 'xp-lbl2' }, 'open field'));
       const nb = notebook(api, 'Results', ['Quadrat', 'Daisies', 'Average per m²']);
       const M = 80;   // 1 m = 80 px
-      const plants = [];
-      const sow = (x0, x1, n, y0 = 100) => { for (let k = 0; k < n; k++) { const x = api.rnd(x0, x1), y = api.rnd(y0, 470); const g = add(S('g', { transform: `translate(${x} ${y})`, style: 'cursor:pointer' }, S('circle', { r: 13, fill: '#fff', 'fill-opacity': .01 }), ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => S('ellipse', { cx: Math.cos(i * Math.PI / 4) * 6, cy: Math.sin(i * Math.PI / 4) * 6, rx: 4, ry: 2.4, fill: '#fff', transform: `rotate(${i * 45} ${Math.cos(i * Math.PI / 4) * 6} ${Math.sin(i * Math.PI / 4) * 6})` })), S('circle', { r: 3.5, fill: '#F2C21C' }))); const p = { x, y, g }; g.addEventListener('click', () => { if (!api.demoing) tapPlant(p); }); plants.push(p); } };
+      const plants = [], { pt, near } = dragKit(svg, api);
+      const sow = (x0, x1, n, y0 = 100) => { for (let k = 0; k < n; k++) { const x = api.rnd(x0, x1), y = api.rnd(y0, 470); const g = add(S('g', { transform: `translate(${x} ${y})`, style: 'cursor:pointer' }, S('circle', { r: 13, fill: '#fff', 'fill-opacity': .01 }), ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => S('ellipse', { cx: Math.cos(i * Math.PI / 4) * 6, cy: Math.sin(i * Math.PI / 4) * 6, rx: 4, ry: 2.4, fill: '#fff', transform: `rotate(${i * 45} ${Math.cos(i * Math.PI / 4) * 6} ${Math.sin(i * Math.PI / 4) * 6})` })), S('circle', { r: 3.5, fill: '#F2C21C' }))); const p = { x, y, g }; press(g, 'daisy', () => { if (!api.demoing) tapPlant(p); }); g.setAttribute('tabindex', '-1'); plants.push(p); } };
       sow(10, SH - 10, Math.round((SH - 20) * 370 / (M * M) * 3.2)); sow(SH + 10, 950, Math.round(300 * 220 / (M * M) * .8), 250);
       const ring = add(S('g'));
       const quad = add(S('rect', { x: 0, y: 0, width: M, height: M, fill: 'none', stroke: '#E2231A', 'stroke-width': 4, opacity: 0, 'pointer-events': 'none' }));
+      quad.addEventListener('click', e => { const q = pt(e), d = p => Math.hypot(p.x - q.x, p.y - q.y), p = rest().sort((a, b) => d(a) - d(b))[0]; if (!api.demoing && p && d(p) < near(16, 9)) tapPlant(p); });   // inside the frame a tap counts the nearest daisy: they are small on a phone, and one may lie under another
       const qTxt = add(S('text', { x: 0, y: 0, 'text-anchor': 'middle', class: 'xp-lbl2', style: 'fill:#fff!important;paint-order:stroke;stroke:#2F3B57;stroke-width:3px', opacity: 0 }, ''));
       const st = { q: null, res: { open: [], shade: [] } };
       const inside = p => st.q && p.x >= st.q.x && p.x <= st.q.x + M && p.y >= st.q.y && p.y <= st.q.y + M;
+      const rest = () => plants.filter(p => inside(p) && p.counted !== st.q);
+      function aim() { if (st.aim) st.aim.g.setAttribute('tabindex', '-1'); st.aim = rest()[0]; if (st.aim) { st.aim.g.setAttribute('tabindex', '0'); st.aim.g.focus({ preventScroll: true }); } quad.setAttribute('pointer-events', st.aim ? 'all' : 'none'); }   // keys: Enter counts one daisy and goes to the next
       async function throwQ(where) {
         if (st.q && st.q.left) return api.slip('Finish counting this quadrat first.');
         if (where === 'shade' && st.res.open.length < 5) return api.slip('First count five quadrats in the open field.');
@@ -44,13 +47,13 @@
         tone('clink'); quad.setAttribute('opacity', 1);
         for (let k = 0; k <= 10; k++) { quad.setAttribute('x', 300 + (x - 300) * k / 10); quad.setAttribute('y', 520 - (520 - y) * k / 10 - Math.sin(k / 10 * Math.PI) * 120); await api.wait(25); }
         st.q = { x, y, where, n: 0, left: 0 }; st.q.left = plants.filter(inside).length; qTxt.setAttribute('x', x + M / 2); qTxt.setAttribute('y', y - 8); qTxt.setAttribute('opacity', 1); qTxt.textContent = '0';
-        if (!st.q.left) return record(); api.say('Tap every daisy whose centre is inside the red frame.');
+        aim(); if (!st.q.left) return record(); api.say('Tap every daisy whose centre is inside the red frame.');
       }
       function tapPlant(p) {
         if (!st.q || !st.q.left) return api.slip('Throw a quadrat first, then count the daisies inside it.');
         if (!inside(p)) return api.slip('Only count the daisies inside the red frame.');
         if (p.counted === st.q) return;
-        p.counted = st.q; st.q.n++; st.q.left--; ring.append(S('circle', { cx: p.x, cy: p.y, r: 11, fill: 'none', stroke: '#E2231A', 'stroke-width': 2.5 })); qTxt.textContent = st.q.n; tone('drip');
+        p.counted = st.q; st.q.n++; st.q.left--; ring.append(S('circle', { cx: p.x, cy: p.y, r: 11, fill: 'none', stroke: '#E2231A', 'stroke-width': 2.5 })); qTxt.textContent = st.q.n; tone('drip'); aim();
         if (!st.q.left) record();
       }
       function record() {

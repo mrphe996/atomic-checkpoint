@@ -1,6 +1,6 @@
 /* Stage 7 · Unit 11 · Energy – unit experiment: bouncing ball heights and the pitch of a twanged ruler */
 (function () {
-  const { tone, dragKit, sbutton, slider, notebook } = CamExp.kit;
+  const { tone, dragKit, sbutton, slider, notebook, press } = CamExp.kit;
   let AC = null;
   function note(f, dur = .9) {   // a plucked note at f Hz
     try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.25, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + dur); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + dur); } catch (e) { }
@@ -52,7 +52,7 @@
       const measT = K.target(null, [100, 60, 260, 450], { label: 'the metre rule', accept: it => it.kind === 'arrow', take: async it => {
         if (st.hb == null || st.busy) return api.slip('Drop the ball first, and wait for it to stop.'), false;
         const cm = (Y0 - it.y) / PX;
-        if (Math.abs(cm - st.hb) > 3) return api.slip(cm > st.hb ? 'Too high – put the arrow level with the BOTTOM of the faint ball.' : 'Too low – put the arrow level with the bottom of the faint ball.'), false;
+        if (Math.abs(cm - st.hb) > K.near(6) / PX) return api.slip(cm > st.hb ? 'Too high – put the arrow level with the BOTTOM of the faint ball.' : 'Too low – put the arrow level with the bottom of the faint ball.'), false;
         await K.tween(it, [166, Y0 - st.hb * PX], 150); tone('clink');
         st.rows[st.h] = st.hb; nb.row(st.h, ['Dropped from ' + st.h + ' cm', 'bounced ' + st.hb + ' cm', 'kept ' + Math.round(100 * st.hb / st.h) + '% of its height']);
         api.say(`Dropped from ${st.h} cm, it bounced to ${st.hb} cm. It kept about ${Math.round(100 * st.hb / st.h)}% of its energy.`);
@@ -63,7 +63,7 @@
       // the ruler over the edge of a table
       const EX = 700, RY = 300;
       add(S('rect', { x: 480, y: RY + 8, width: EX - 480, height: 212, fill: '#C9A26B', stroke: '#7A5230', 'stroke-width': 2 }), S('rect', { x: 600, y: RY - 22, width: 40, height: 22, rx: 4, fill: '#5B6577' }), S('text', { x: 620, y: RY - 30, 'text-anchor': 'middle', class: 'xp-sm2' }, 'hand holds it here'));
-      const rulerG = add(S('g', { class: 'xp-tap' }));
+      const rulerG = add(S('g', {}, S('rect', { x: 560, y: RY - 22, width: 370, height: 52, fill: '#fff', 'fill-opacity': 0 })));   // the ruler is thin: room for a finger
       const rul = S('rect', { x: 0, y: RY, width: 0, height: 8, fill: '#FFE9A8', stroke: '#2F3B57', 'stroke-width': 2 }); rulerG.append(rul);
       const tip = S('path', { d: '', fill: 'none', stroke: '#2F3B57', 'stroke-width': 2, opacity: .5 }); rulerG.append(tip);
       const wave = add(S('path', { d: '', fill: 'none', stroke: '#2363AE', 'stroke-width': 3 }));
@@ -84,7 +84,7 @@
         api.say(`${L} cm sticking out: ${f} Hz. ${L <= 12 ? 'A short ruler vibrates fast – a high pitch.' : L >= 28 ? 'A long ruler vibrates slowly – a low pitch.' : 'Try it shorter, or longer.'}`);
         if (st.high && st.low) api.done('pitch', 'Shorter ruler, faster vibrations, higher pitch. Longer ruler, slower vibrations, lower pitch.');
       }
-      rulerG.addEventListener('click', () => { if (!api.demoing) twang(); });
+      press(rulerG, 'ruler: twang it', () => { if (!api.demoing) twang(); });
       function hint(mid) {
         if (mid === 'pitch') { const want = st.high ? 32 : 10; return L === want || (st.high ? L >= 28 : L <= 12) ? { from: [EX + L * 6 - 10, RY + 4], say: 'Tap the ruler to twang it.' } : { from: lS.knobXY(), to: lS.xyOf(want), say: `Move the slider to ${want} cm, then tap the ruler.` }; }
         if (st.hb == null) return mid === 'heights' && st.rows[st.h] != null ? { from: hS.knobXY(), to: hS.xyOf(st.h === 200 ? 60 : st.h + 40), say: 'Choose a new drop height.' } : { from: [380, 558], say: 'Press Drop.' };

@@ -1,6 +1,6 @@
 /* Stage 8 · Unit 9 · Pressure and diffusion – unit experiment: pressure on clay, water jets, and diffusion */
 (function () {
-  const { tone, dragKit, notebook } = CamExp.kit;
+  const { tone, dragKit, notebook, press } = CamExp.kit;
   CamExp.add('stage8-unit09', {
     title: 'Pressure and particles',
     aim: 'See how area changes pressure on clay, how pressure in water grows with depth, and how temperature changes the speed of diffusion.',
@@ -31,7 +31,7 @@
       ];
       O.forEach(o => { o.g = add(S('g', { transform: `translate(${o.x} 430)` }, o.pin ? S('g', {}, S('path', { d: 'M0 0v-30', stroke: '#5B6577', 'stroke-width': 3 }), S('rect', { x: -14, y: -36, width: 28, height: 8, rx: 3, fill: '#E2231A' })) : S('rect', { x: -o.w / 2, y: -o.h, width: o.w, height: o.h, fill: '#8C5A2E', stroke: '#2F3B57', 'stroke-width': 2 }))); o.top = o.pin ? 36 : o.h; add(S('text', { x: o.x, y: 422 - o.top - 46, 'text-anchor': 'middle', class: 'xp-sm2' }, o.n)); });
       const weight = K.item(add(S('g', {}, S('rect', { x: -22, y: -40, width: 44, height: 40, rx: 4, fill: '#5B6577', stroke: '#2F3B57', 'stroke-width': 2 }), S('text', { y: -15, 'text-anchor': 'middle', style: 'font:700 13px system-ui;fill:#fff' }, '10 N'))), { label: '10 N weight', kind: 'weight', home: [190, 120] });
-      const clayT = K.target(null, [20, 220, 340, 230], { label: 'the objects on the clay', accept: it => it.kind === 'weight', take: async it => {
+      const clayT = K.target(null, [20, 220, 340, 230], { label: 'the objects on the clay', accept: it => it.kind === 'weight', at: () => [[20, 120], [140, 110], [250, 110]].map(([x, w], i) => [O[i].n, [x, 220, w, 230]]), take: async it => {
         const o = O.reduce((a, b) => Math.abs(b.x - it.x) < Math.abs(a.x - it.x) ? b : a);
         if (o.done) return api.slip(`You already tested the ${o.n}. Try another one.`), false;
         await K.tween(it, [o.x, 430 - o.top], 200); tone('drip');
@@ -47,8 +47,8 @@
       add(S('rect', { x: BX - 50, y: 140, width: 100, height: 300, rx: 12, fill: '#DDEFFA', stroke: '#2F3B57', 'stroke-width': 3 }), S('rect', { x: BX - 46, y: 170, width: 92, height: 266, fill: '#9CC9EC', opacity: .8 }), S('rect', { x: BX - 18, y: 120, width: 36, height: 22, fill: '#2F3B57' }), S('text', { x: BX, y: 462, 'text-anchor': 'middle', class: 'xp-sm2' }, 'tap the tape'));
       H.forEach((h, i) => {
         h.jet = add(S('path', { d: `M${BX + 50} ${h.y}q${20 + h.d * 25} 0 ${30 + h.d * 45} ${510 - h.y}`, fill: 'none', stroke: '#3B9BE0', 'stroke-width': 5, opacity: 0, 'stroke-dasharray': '10 6', class: 'xp-flow' }));
-        h.tape = add(S('rect', { x: BX + 40, y: h.y - 9, width: 34, height: 18, rx: 3, fill: '#F2D43D', stroke: '#B59A1C', class: 'xp-tap', style: 'cursor:pointer' }));
-        h.tape.addEventListener('click', () => { if (!api.demoing) open(h); });
+        h.tape = add(S('g', { style: 'cursor:pointer' }, S('rect', { x: BX + 22, y: h.y - 32, width: 80, height: 64, fill: '#fff', 'fill-opacity': 0 }), S('rect', { x: BX + 40, y: h.y - 9, width: 34, height: 18, rx: 3, fill: '#F2D43D', stroke: '#B59A1C' })));   // the see-through part is room for a finger
+        press(h.tape, `tape on hole ${h.d}`, () => { if (!api.demoing) open(h); });
       });
       function open(h) {
         if (h.open) return; h.open = true; h.tape.setAttribute('opacity', 0); h.jet.setAttribute('opacity', 1); tone('pour');

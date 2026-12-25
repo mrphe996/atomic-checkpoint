@@ -38,8 +38,8 @@
       const bottle = lvl => S => S('g', {}, S('rect', { x: -10, y: -18, width: 20, height: 34, rx: 4, fill: '#fff', stroke: '#2F3B57', 'stroke-width': 2 }), S('rect', { x: -9, y: 15 - lvl * 32, width: 18, height: lvl * 32, fill: '#5AA7E0' }), S('rect', { x: -4, y: -24, width: 8, height: 7, fill: '#2F3B57' }));
       P[1].append(S('text', { x: 480, y: 50, 'text-anchor': 'middle', class: 'xp-lbl' }, 'Tap with a spoon: more water = slower vibrations = lower pitch'));
       const B = sorter(svg, api, K, { g: P[1], mid: 'bottles', msg: 'The fullest bottle has the lowest pitch; the emptiest has the highest.', r: 30,
-        bins: ['lowest', '2', '3', 'highest'].map((l, i) => ({ id: 'b' + i, label: l === '2' || l === '3' ? '' : l + ' pitch', x: 90 + i * 200, y: 90, w: 180, h: 200, one: true })),
-        items: [{ n: 'bottle C', bin: 'b2', col: '#EEF2F8', draw: bottle(.4) }, { n: 'bottle A', bin: 'b0', col: '#EEF2F8', draw: bottle(.9) }, { n: 'bottle D', bin: 'b3', col: '#EEF2F8', draw: bottle(.15) }, { n: 'bottle B', bin: 'b1', col: '#EEF2F8', draw: bottle(.65) }],
+        bins: ['lowest', '2', '3', 'highest'].map((l, i) => ({ id: 'place ' + (i + 1), label: l === '2' || l === '3' ? '' : l + ' pitch', x: 90 + i * 200, y: 90, w: 180, h: 200, one: true })),
+        items: [{ n: 'bottle C', bin: 'place 3', col: '#EEF2F8', draw: bottle(.4) }, { n: 'bottle A', bin: 'place 1', col: '#EEF2F8', draw: bottle(.9) }, { n: 'bottle D', bin: 'place 4', col: '#EEF2F8', draw: bottle(.15) }, { n: 'bottle B', bin: 'place 2', col: '#EEF2F8', draw: bottle(.65) }],
         homes: [[210, 470], [390, 470], [570, 470], [750, 470]], why: () => 'Look at the water: the more water, the lower the pitch.',
         after: () => setTimeout(() => show(2), 1200) });
       // 3 ruler

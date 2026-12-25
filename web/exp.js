@@ -134,14 +134,16 @@
   const UI_COL = ['#C8102E', '#E2231A', '#F15A22', '#F7941D', '#FBB116', '#F4E21C', '#B5D334', '#3FAE49', '#169C7A', '#1B8FA9', '#2363AE', '#2E3F95', '#4B2F8C', '#5B2A86', '#4A1F6E'];   // pH 0–14
   const uiCol = ph => UI_COL[Math.max(0, Math.min(14, Math.round(ph)))];
 
-  /* ---------------------------------------------------------------- drag and drop on an svg; tap one thing then another also works (keys, switches) */
+  /* ---------------------------------------------------------------- drag and drop on an svg; or tap a thing, then tap its place; or keys: Enter, Tab to the place, Enter (the arrow keys move what is held) */
   function dragKit(svg, api) {
-    const targets = []; let held = null;
+    const targets = []; let held = null, spots = [];
     const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-    const hit = (x, y, it) => targets.find(t => (!t.accept || t.accept(it)) && x >= t.box[0] && x <= t.box[0] + t.box[2] && y >= t.box[1] && y <= t.box[1] + t.box[3]);
+    const near = (u, px = 5) => Math.max(u, px / svg.getScreenCTM().a);   // u units, but never less than px of the screen: on a phone no finger is more exact
+    const takes = (t, it) => (!t.accept || t.accept(it)) && (!t.el || t.el.getClientRects().length > 0);   // a place on a panel that is put away takes nothing
+    const hit = (x, y, it) => targets.find(t => takes(t, it) && x >= t.box[0] && x <= t.box[0] + t.box[2] && y >= t.box[1] && y <= t.box[1] + t.box[3]);
     const lit = t => targets.forEach(x => x.el && x.el.classList.toggle('xp-over', x === t));
-    function tween(it, to, ms, r = 0) { const a = [it.x, it.y], r0 = it.r || 0; const t0 = performance.now(); return new Promise(res => { const f = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); it.place(a[0] + (to[0] - a[0]) * e, a[1] + (to[1] - a[1]) * e, r0 + (r - r0) * e); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); }); }
-    function item(g, o) {   // o: { label, kind, home:[x,y], pick() → false to refuse, tap() }
+    function tween(it, to, ms, r = 0) { const a = [it.x, it.y], r0 = it.r || 0, run = it.run = { to }; const t0 = performance.now(); return new Promise(res => { const f = t => { if (it.run !== run) return res(); const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); it.place(a[0] + (to[0] - a[0]) * e, a[1] + (to[1] - a[1]) * e, r0 + (r - r0) * e); if (k < 1) requestAnimationFrame(f); else { it.run = null; res(); } }; requestAnimationFrame(f); }); }
+    function item(g, o) {   // o: { label, kind, home:[x,y], pick() → false to refuse, tap() → false when a tap should pick it up }
       const it = Object.assign({ g, x: o.home[0], y: o.home[1], r: 0 }, o);
       it.place = (x, y, r = 0) => { it.x = x; it.y = y; it.r = r; g.setAttribute('transform', `translate(${x} ${y}) rotate(${r})`); };
       it.place(it.x, it.y); it.back = () => tween(it, it.home, 260);
@@ -149,26 +151,53 @@
       let start = null, off = null, moved = false;
       g.addEventListener('pointerdown', e => {
         if (api.demoing || it.lock) return; if (it.pick && it.pick() === false) return;
-        e.preventDefault(); const p = pt(e); start = p; off = [p.x - it.x, p.y - it.y]; moved = false; if (g.nextSibling) svg.insertBefore(g, svg.querySelector('.xp-hand')); try { g.setPointerCapture(e.pointerId); } catch (x) { } g.classList.add('xp-lift');
+        e.preventDefault(); const p = pt(e), on = g.parentNode; start = e; off = [p.x - it.x, p.y - it.y]; moved = false; if (g.nextSibling) on.insertBefore(g, on === svg ? svg.querySelector('.xp-hand') : null); try { g.setPointerCapture(e.pointerId); } catch (x) { } g.classList.add('xp-lift');
       });
-      g.addEventListener('pointermove', e => { if (!start) return; const p = pt(e); if (!moved && Math.hypot(p.x - start.x, p.y - start.y) < 6) return; moved = true; it.place(p.x - off[0], p.y - off[1]); lit(hit(p.x, p.y, it)); });
+      g.addEventListener('pointermove', e => {
+        if (!start) return; if (!moved) { if (Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 8) return; moved = true; it.run = null; if (held === it) free(); else letGo(); }   // 8 px of the screen: a finger trembles
+        const p = pt(e); it.place(p.x - off[0], p.y - off[1]); lit(hit(p.x, p.y, it));
+      });
       g.addEventListener('pointerup', e => {
         if (!start) return; const p = pt(e); start = null; g.classList.remove('xp-lift'); lit(null);
-        if (!moved) { if (it.tap) it.tap(); else choose(it); return; }
+        if (!moved) { if (!it.tap || it.tap() === false) choose(it); return; }
         const t = hit(p.x, p.y, it); if (t) dropOn(it, t); else it.back();
       });
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (it.lock) return; if (it.tap) it.tap(); else if (!it.pick || it.pick() !== false) choose(it); } });
+      g.addEventListener('keydown', e => { if (!api.demoing && !it.lock) keys(e, () => { if (it.tap && it.tap() !== false) return; if (!it.pick || it.pick() !== false) choose(it, true); }); });
       return it;
     }
-    function choose(it) { if (held === it) { held = null; it.g.classList.remove('xp-hold'); return; } if (held) held.g.classList.remove('xp-hold'); held = it; it.g.classList.add('xp-hold'); api.say(`You are holding the ${it.label}. Now tap where it goes, or drag it there.`); }
-    function target(el, box, o) {   // o: { label, accept(item), take(item) → true when used }
+    const ARROW = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
+    function keys(e, enter) {
+      const a = held && ARROW[e.key];
+      if (a) held.place(held.x + a[0], held.y + a[1]);
+      else if (held && e.key === 'Escape') letGo();
+      else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) enter(); }
+      else return;
+      e.preventDefault();
+    }
+    function free() { const it = held; held = null; if (it) it.g.classList.remove('xp-hold'); if (spots.includes(document.activeElement)) it.g.focus({ preventScroll: true }); spots.forEach(a => a.remove()); spots = []; return it; }
+    function rest(it) { const t = hit(it.x, it.y, it); if (t) dropOn(it, t); else it.back(); }   // let go where it is
+    function letGo() { const it = free(); if (!it) return; it.place(...it.from); if (it.pick) rest(it); }   // put down where it was picked up; pick() may have taken it out of a place, so it goes back in
+    function choose(it, key) {
+      if (held === it) { if (it.x !== it.from[0] || it.y !== it.from[1]) return rest(free()); letGo(); return api.say(`You put the ${it.label} down.`); }
+      letGo(); held = it; it.from = it.run ? it.run.to : [it.x, it.y]; it.g.classList.add('xp-hold');
+      targets.forEach(t => { if (takes(t, it)) ((t.at && t.at(it)) || [[t.label, t.box]]).forEach(([label, box]) => spots.push(spot(t, label, box))); }); it.g.after(...spots);
+      api.say(`You are holding the ${it.label}. ${key ? 'Press Tab to go to a place and Enter to put it there. The arrow keys move it.' : 'Now tap where it goes, or drag it there.'}`);
+    }
+    function spot(t, label, [x, y, width, height]) {   // a place while something is held: all of it, outlined and see-through, takes a tap, Enter or a screen reader
+      const mid = [x + width / 2, y + height / 2], a = S('rect', { class: 'xp-spot', x, y, width, height, rx: 12, tabindex: 0, role: 'button', 'aria-label': label });
+      let down = false;
+      a.addEventListener('pointerdown', () => { down = true; });
+      a.addEventListener('click', async e => { if (!down && e.detail) return; const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: the end of the tap that picked the thing up
+      a.addEventListener('focus', () => { if (!down) held.place(...mid); }); a.addEventListener('keydown', e => keys(e, () => rest(free())));
+      return a;
+    }
+    function target(el, box, o) {   // el: the drawn place, or null; o: { label, accept(item), take(item) → true when used, at(item) → [[label, box], …] when it holds several places }
       const t = Object.assign({ el, box }, o); targets.push(t);
-      const onTap = () => { if (!held || api.demoing) return; const h = held; held = null; h.g.classList.remove('xp-hold'); if (!t.accept || t.accept(h)) dropOn(h, t); else api.slip(`The ${h.label} does not go there.`); };
-      if (el) { el.classList.add('xp-target'); el.addEventListener('click', onTap); }
-      t.tap = onTap; return t;
+      if (el) { el.classList.add('xp-target'); el.addEventListener('click', () => { if (!held || api.demoing) return; const it = held; if (takes(t, it)) { free(); dropOn(it, t); } else { letGo(); api.slip(`The ${it.label} does not go there.`); } }); }
+      return t;
     }
     async function dropOn(it, t) { const used = await t.take(it); if (!used) it.back(); }
-    return { item, target, tween, targets };
+    return { item, target, tween, targets, pt, near };
   }
 
   function wrapText(t, n) { return t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []); }
@@ -213,6 +242,8 @@
     if (o.level) b.set(o.level, o.fill);
     return b;
   }
+  // a drawn part that is pressed: a tap, a click, Enter or space
+  function press(g, label, f) { g.classList.add('xp-tap'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', label); g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } }); return g; }
   // a gas burner, lit and put out with a tap. → { on, set(on), g }
   function burner(svg, x, y, api, o = {}) {
     const add = n => (svg.append(n), n);
@@ -405,8 +436,8 @@
     const nextIt = () => items.find(it => !it.done);
     function hint(mid) {
       if (mid === 'plan') return st.pred == null ? { from: predC[0].mid, to: predC[0].mid, say: 'Tap the answer you think is right.' } : { from: fairC[pl.fair.ok].mid, to: fairC[pl.fair.ok].mid, say: 'Which thing must stay the same every time?' };
-      if (mid === 'test') { if (busy) { const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === busy.c.v); return { from: c.mid, to: c.mid, say: 'Tap the number where the red bar stops.' }; } const it = nextIt(); return { from: [it.x, it.y], to: [240, 315], say: `Drag the ${it.c.n} into the test area.` }; }
-      const c = qG.cards[spec.conclude[st.q].ok]; return { from: c.mid, to: c.mid, say: 'Use your results to choose.' };
+      if (mid === 'test') { if (busy) { const c = [...readQ.querySelectorAll('.xp-tap')].find(x => x.val === busy.c.v); return c && { from: c.mid, to: c.mid, say: 'Tap the number where the red bar stops.' }; } const it = nextIt(); return { from: [it.x, it.y], to: [240, 315], say: `Drag the ${it.c.n} into the test area.` }; }
+      const c = qG.cards && qG.cards[spec.conclude[st.q].ok]; return c && { from: c.mid, to: c.mid, say: 'Use your results to choose.' };
     }
     async function run(hand) {
       const guide = !!hand;
@@ -513,5 +544,5 @@
   const load = id => REG[id] ? Promise.resolve(REG[id]) : !META[id] ? Promise.resolve(null) : (loading[id] = loading[id] || new Promise((res, rej) => {
     const sc = document.createElement('script');
     sc.src = (EXP_BASE || '') + 'exp/' + META[id].file + '.js?v=' + (window.CAMDAY_BUILD || ''); sc.onload = () => res(REG[id] || null); sc.onerror = () => { delete loading[id]; rej(new Error('experiment did not load')); }; document.head.append(sc); }));
-  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter, sortLab, pic, card, textBox, investigate } };
+  window.CamExp = { get: id => REG[id] || META[id] || null, load, room, add: (id, def) => { REG[id] = def; }, kit: { coat, tone, dragKit, press, uiCol, UI_COL, wrapText, rnd, shuffle, wait, S, H, safety, beaker, burner, thermometer, sbutton, slider, notebook, graph, clockFace, sorter, sortLab, pic, card, textBox, investigate } };
 })();

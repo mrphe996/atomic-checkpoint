@@ -43,7 +43,7 @@
       const iod = dropper('#B5651D', 'iodine', [800, 170]); add(S('text', { x: 800, y: 190, 'text-anchor': 'middle', class: 'xp-sm2' }, 'iodine'));
       const ben = dropper('#3F7FD0', 'Benedict’s', [800, 370]); add(S('text', { x: 800, y: 390, 'text-anchor': 'middle', class: 'xp-sm2' }, 'Benedict’s'));
       const st = { heated: false };
-      const tileT = K.target(null, [280, 90, 440, 130], { label: 'the spotting tile', accept: it => it.kind === 'iodine' || it.kind === 'Benedict’s', take: async it => {
+      const tileT = K.target(null, [280, 90, 440, 130], { label: 'the spotting tile', accept: it => it.kind === 'iodine' || it.kind === 'Benedict’s', at: () => F.map(f => [f.n + ' on the tile', [f.x - 55, 90, 110, 130]]), take: async it => {
         if (!safe.safe()) return false;
         if (it.kind !== 'iodine') return api.slip('Benedict’s goes in the test tubes, because they need heating.'), false;
         const f = F.reduce((a, b) => Math.abs(b.x - it.x) < Math.abs(a.x - it.x) ? b : a);
@@ -52,7 +52,7 @@
         api.say(f.starch ? `Blue-black! The ${f.n} contains starch.` : `It stays orange-brown: no starch in the ${f.n}.`, f.starch ? 'ok' : '');
         if (F.every(x => x.io != null)) api.done('starch', 'Bread and potato contain starch. Now test for sugar.');
         return false; } });
-      const tubeT = K.target(null, [280, 230, 440, 200], { label: 'the test tubes', accept: it => it.kind === 'iodine' || it.kind === 'Benedict’s', take: async it => {
+      const tubeT = K.target(null, [280, 230, 440, 200], { label: 'the test tubes', accept: it => it.kind === 'iodine' || it.kind === 'Benedict’s', at: () => F.map(f => [f.n + ' tube', [f.x - 55, 230, 110, 200]]), take: async it => {
         if (!safe.safe()) return false;
         if (it.kind !== 'Benedict’s') return api.slip('Use the iodine on the spotting tile. The tubes are for Benedict’s test.'), false;
         if (st.heated) return api.slip('These tubes are done. Press Start again to repeat the test.'), false;

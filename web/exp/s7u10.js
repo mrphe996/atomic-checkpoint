@@ -58,7 +58,7 @@
       const hookT = K.target(null, [MX - 60, 300, 120, 220], { label: 'the hook of the newton meter', accept: it => it.kind === 'mass', take: async it => {
         if (st.hung && st.hung !== it) { const old = st.hung; st.hung = null; old.back(); }
         st.hung = it; meter(shown); tone('clink'); await weigh(); return true; } });
-      MASS.forEach(m => { const back = m.back; m.back = () => { if (st.hung === m) { st.hung = null; settle(0); } return back(); }; m.tap = () => { if (st.hung === m) m.back(); }; });
+      MASS.forEach(m => { const back = m.back; m.back = () => { if (st.hung === m) { st.hung = null; settle(0); } return back(); }; m.tap = () => st.hung === m && m.back(); });
       async function weigh() {
         const m = st.hung; if (!m) return settle(0);
         const N = Math.round(m.g0 / 1000 * G[st.where] * 100) / 100; await settle(N);

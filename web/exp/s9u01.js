@@ -40,7 +40,7 @@
       const st = { d: null, co2: false, busy: false, done: {} };
       const rate = () => { const I = 400 / (st.d * st.d); return Math.round(Math.min(I * 25, st.co2 ? 58 : 30)); };
       const G = graph(svg, 680, 60, 230, 200, [0, 50], [0, 60], { xl: 'distance (cm)', yl: 'bubbles per minute', sort: true });
-      const rulerT = K.target(null, [Z - 10, 360, 50 * CM + 40, 150], { label: 'the ruler', accept: it => it.kind === 'lamp', take: async it => {
+      const rulerT = K.target(null, [Z - 10, 360, 50 * CM + 40, 150], { label: 'the ruler', accept: it => it.kind === 'lamp', at: () => [10, 15, 20, 25, 30, 35, 40, 45, 50].map(d => [d + ' cm', [Z + (d - 2.5) * CM, 360, 5 * CM, 150]]), take: async it => {
         if (st.busy) return false;
         const d = Math.max(10, Math.min(50, Math.round((it.x - Z) / CM / 5) * 5)); st.d = d;
         await K.tween(it, [Z + d * CM, 420], 150); tone('clink'); beam.setAttribute('d', `M${Z + d * CM - 20} 410L${BX + 40} 330V500L${Z + d * CM - 20} 430z`);

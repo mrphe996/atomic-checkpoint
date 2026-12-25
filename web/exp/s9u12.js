@@ -67,7 +67,7 @@
         if (st.seen.series.A && st.seen.series.B) api.done('series', 'Series: 3 V + 3 V = 6 V, and the same current flows everywhere. The bulbs are dim.');
         if (st.seen.parallel.A && st.seen.parallel.B) api.done('parallel', 'Parallel: each bulb gets 6 V, and the total current is bigger. The bulbs are bright.');
       }
-      const vmT = K.target(null, [300, 60, 480, 340], { label: 'a component', accept: it => it.kind === 'vm', take: async it => {
+      const vmT = K.target(null, [300, 60, 480, 340], { label: 'a component', accept: it => it.kind === 'vm', at: () => spots().map(([id, p]) => [id === 'R' ? 'the mystery resistor' : 'bulb ' + id, [p.x - 70, p.y - 60, 140, 120]]), take: async it => {
         const p = spots().reduce((a, b) => Math.hypot(b[1].x - it.x, b[1].y - it.y) < Math.hypot(a[1].x - it.x, a[1].y - it.y) ? b : a);
         await K.tween(it, [p[1].x + 70, p[1].y + 50], 200); measure(p[0]); return true; } });
       setMode('series');

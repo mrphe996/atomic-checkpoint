@@ -1,6 +1,6 @@
 /* Stage 7 · Unit 2 · Measurement – unit experiment: measure a leaf and a stone (length, mass, volume by displacement) */
 (function () {
-  const { tone, dragKit, sbutton, notebook } = CamExp.kit;
+  const { tone, dragKit, sbutton, notebook, press } = CamExp.kit;
   CamExp.add('stage7-unit02', {
     title: 'Measuring a leaf and a stone',
     aim: 'Measure the length of a leaf with a ruler, the mass of a stone with a balance, and the volume of the stone by displacement.',
@@ -36,7 +36,7 @@
       const leaf = K.item(add(S('g', {}, S('path', { d: `M0 0h${leafW * .15}`, stroke: '#3E7B2E', 'stroke-width': 4, 'stroke-linecap': 'round' }), S('path', { d: `M${leafW * .15} 0q${leafW * .4} -34 ${leafW * .85} 0q${-leafW * .45} 34 ${-leafW * .85} 0z`, fill: '#6DBE45', stroke: '#3E7B2E', 'stroke-width': 2 }), S('path', { d: `M${leafW * .15} 0h${leafW * .8}`, stroke: '#3E7B2E', 'stroke-width': 1.5 }))), { label: 'leaf', kind: 'leaf', home: [120, 230] });
       const lenT = K.target(null, [40, 70, 450, 110], { label: 'the ruler', accept: it => it.kind === 'leaf', take: async it => {
         const dx = it.x - R0;
-        if (Math.abs(dx) > 12) { api.slip(Math.abs(it.x - 60) < 14 ? 'The end of the ruler is not zero! Line the stalk up with the 0 mark.' : 'Line the end of the stalk up exactly with 0 cm, then read the other end.'); return false; }
+        if (Math.abs(dx) > K.near(12)) { api.slip(Math.abs(it.x - 60) < 14 ? 'The end of the ruler is not zero! Line the stalk up with the 0 mark.' : 'Line the end of the stalk up exactly with 0 cm, then read the other end.'); return false; }
         await K.tween(it, [R0, 160], 200); tone('clink');
         row('len', 'Length of the leaf', L.toFixed(1) + ' cm'); api.done('len', `The leaf is ${L.toFixed(1)} cm long.`); return true; } });
       // the balance
@@ -51,7 +51,7 @@
       const stoneG = add(S('path', { d: 'M-20 -4q-4 -18 12 -22q16 -6 26 8q8 14 -6 20q-16 6 -32 -6z', fill: '#8A8F98', stroke: '#2F3B57', 'stroke-width': 2 }));
       const stone = K.item(add(S('g', {}, stoneG)), { label: 'stone', kind: 'stone', home: [600, 470] });
       const panT = K.target(pan, [330, 300, 200, 110], { label: 'the balance pan', accept: it => it.kind === 'beaker' || it.kind === 'stone', take: it => onPan(it) });
-      pan.addEventListener('click', () => { if (!api.demoing) emptyPan(); });
+      press(pan, 'balance pan: empty it', () => { if (!api.demoing) emptyPan(); });
       async function onPan(it) {
         if (st.pan.includes(it)) return false;
         if (it.kind === 'stone') {
@@ -88,7 +88,7 @@
           api.say('Splash! The water level went up. Move the arrow to the new level.'); return true;
         }
         const ml = (Y0 - it.y) / PX, want = level();
-        if (Math.abs(ml - want) > 1.2) { api.slip(ml > want ? 'Too high – put the arrow at the bottom of the curved water surface.' : 'Too low – put the arrow at the bottom of the curved water surface.'); return false; }
+        if (Math.abs(ml - want) > K.near(3.6) / PX) { api.slip(ml > want ? 'Too high – put the arrow at the bottom of the curved water surface.' : 'Too low – put the arrow at the bottom of the curved water surface.'); return false; }
         await K.tween(it, [CX + 40, Y0 - want * PX], 150); tone('clink');
         if (!st.inCyl) { st.before = want; row('v0', 'Water level before', want + ' ml'); api.say(`The water level is ${want} ml. Now drop the stone into the cylinder.`); }
         else { st.after = want; row('v1', 'Water level with the stone', want + ' ml'); row('vol', 'Volume of the stone', (want - st.before) + ' ml = ' + (want - st.before) + ' cm³'); api.done('vol', `The stone pushed the water up by ${want - st.before} ml, so its volume is ${want - st.before} cm³.`); }

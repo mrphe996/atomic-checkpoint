@@ -64,7 +64,7 @@
         await anim(600, k => { Mg.g.setAttribute('transform', `translate(${k * 50} 0)`); });
         formula(715, 268, 'Mg²⁺ O²⁻  →  MgO');
         api.done('mgo', 'Magnesium gave two electrons to oxygen: Mg²⁺ and O²⁻ ions.'); return true; } });
-      const wT = K.target(null, [OW.x - 140, OW.y - 80, 280, 160], { label: 'the oxygen atom', accept: it => it.kind === 'H', take: async it => {
+      const wT = K.target(null, [OW.x - 140, OW.y - 80, 280, 160], { label: 'the oxygen atom', accept: it => it.kind === 'H', at: () => [['the oxygen atom, left side', [OW.x - 140, OW.y - 80, 140, 160]], ['the oxygen atom, right side', [OW.x, OW.y - 80, 140, 160]]], take: async it => {
         if (it.bonded) return false;
         const side = it.x < OW.x ? -1 : 1, taken = H.find(h => h.bonded && h.side === side); if (taken) return api.slip('That side already has a hydrogen. Use the other side.'), false;
         it.side = side; await K.tween(it, [OW.x + side * 80, OW.y], 250); it.lock = true; it.bonded = true; st.h++; tone('clink');
