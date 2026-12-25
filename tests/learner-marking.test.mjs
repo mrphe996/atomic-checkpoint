@@ -127,3 +127,37 @@ test('answer lists work on an old iPad: every model answer gets its mark (OLD-IP
     if (m && G.grade(q, m).ok) { n++; let ok = false; try { ok = old.grade(q, m).ok; } catch (e) { /* the page would stop here */ } if (!ok) bad.push(q.id); } } else Object.values(q).forEach(w); } }; w(JSON.parse(FS.readFileSync(file('web/content/' + f), 'utf8')).sections); }
   assert.ok(n > 9000); assert.deepEqual(bad, []);
 });
+/* 26 Dec 2026: the learner's own words round a typed answer, in every list of Maths and Science that has its keys here (lesson, films, Practice, reserve) */
+const typedAll = [], numAll = [], plainA = q => (q.accept || []).map(String).filter(a => !(a[0] === '/' && a.lastIndexOf('/') > 0));
+for (const f of FS.readdirSync(file('web/content')).filter(f => /^stage1?\d-unit\d+\.json$/.test(f))) { const w = x => { if (Array.isArray(x)) x.forEach(w); else if (x && typeof x === 'object') { if (x.type === 'short' && x.accept && !x.says) typedAll.push(x); else if (x.type === 'num' && x.answer != null) numAll.push(x); Object.values(x).forEach(w); } }; w(JSON.parse(FS.readFileSync(file('web/content/' + f), 'utf8')).sections); }
+test('"It is A", "The answer is A", "x = 45" and "A." are A; "not A", "A and B" and "A or B" with a known wrong B are not (OWN-WORDS-01, DENIED-RIGHT-01)', () => {
+  assert.ok(typedAll.length > 1350); const bad = [], tell = (q, t, right) => { if (G.grade(q, t).ok !== right) bad.push(`${q.id}: ${JSON.stringify(t)} should be ${right ? 'right' : 'wrong'}`); };
+  for (const q of typedAll) { const S = plainA(q), wrong = (q.mis || []).flatMap(m => plainA({ accept: m[0] }));
+    for (const a of S.slice(0, 3)) { for (const t of [a, `${a}.`, `It is ${a}`, `It’s ${a}.`, `The answer is ${a}`, `My answer is ${a}.`, `= ${a}`]) tell(q, t, true); if (/^[^a-z\d]{0,3}\d/i.test(a) && !/=/.test(S.join())) tell(q, `x = ${a}`, true);
+      for (const t of [`not ${a}`, `It is not ${a}`, `It isn't ${a}`, `I don’t think it is ${a}`]) tell(q, t, false); }
+    for (const b of wrong) for (const t of [b, `It is ${b}`, `The answer is ${b}`, `${S[0]} and ${b}`, `${b} or ${S[0]}`]) tell(q, t, false); }
+  assert.deepEqual(bad.slice(0, 20), []);
+});
+test('a number in a sentence is that number; "It is not 45" and "It is 4 or 5" are asked for a number (OWN-WORDS-01)', () => {
+  assert.ok(numAll.length > 9000); const bad = [], like = (q, t, v) => { const a = G.grade(q, { v: t, u: q.unit }), b = G.grade(q, { v, u: q.unit }); if (a.frac !== b.frac || a.answered !== b.answered) bad.push(`${q.id}: ${t}`); };
+  for (const q of numAll) { const v = G.answerText({ ...q, bare: true }); for (const t of [`It is ${v}`, `The answer is ${v}.`, `= ${v}`, `x = ${v}`, `${v}.`]) like(q, t, v); if (q.unit && q.unit !== '×') like(q, `The answer is ${v} ${q.unit}`, `${v} ${q.unit}`); for (const t of [`It is not ${v}`, `It is ${v} or 99`]) if (G.grade(q, { v: t, u: q.unit }).answered) bad.push(`${q.id}: ${t}`); }
+  assert.deepEqual(bad.slice(0, 20), []); const q = { id: 'm1', type: 'num', prompt: 'Area of the garden?', answer: 45, unit: 'm²', units: ['m²', 'm', 'cm²'], tol: 0 };
+  for (const t of ['The area is 45 m²', 'Area = 45 m²', 'It’s 45 m².', 'It is forty-five']) assert.ok(G.grade(q, { v: t, u: 'm²' }).ok, t); assert.equal(G.grade(q, { v: 'The area is 45 m', u: '' }).frac, 0.5); assert.ok(!G.grade(q, { v: 'It is 54', u: 'm²' }).ok);
+});
+test('a right answer with "not", "no", "and" or "or" in it stays right (DENIED-RIGHT-01)', () => {
+  const T = { s7u06s1f2: ['They do not move around, they just vibrate', 'They can’t move freely only vibrate', 'They do not move around and vibrate'], s7u07s2f1: ['It cannot rust without oxygen and water', 'water and oxygen, not salt'], s7u07v2k5q: ['not only oxygen from the air'], s7u06v4k6q: ['steel because aluminium is not magnetic', 'not aluminium but steel'],
+    s8u01s2n07: ['There are no vegetables', 'not enough vegetables', 'there isn’t a vegetable'], s8u09s2f1: ['not just down, in every direction'], s8u09s3f3: ['The pressure decreases and the height increases', 'It does not increase it decreases', 'less, because there is not as much air above'], s8u09v5k6q: ['perfume and warm air'], s8u14v1k1q: ['not as they are now, as they were in the past'],
+    s8u14v3k6q: ['not towards the Sun but away from the Sun'], s9u01xq01c: ['So that the light intensity does not change', 'If the distance is not the same the light changes'], s9u01xq02a: ['the plant with no fan and no bag', 'the plant without a fan'], s9u01v2k1q: ['so the plant does not wilt'], k7u07s3k06: ['rusts and plastic does not'], m7u14s3n05: ['It does not go straight down: 5 right and 5 down'] };
+  const by = id => typedAll.find(q => q.id === id); for (const [id, l] of Object.entries(T)) for (const t of l) assert.ok(G.grade(by(id), t).ok, id + ' ' + t);
+  for (const [id, l] of Object.entries({ s8u01s2n07: ['It is not vegetables', 'protein and fruit'], s7u06s4f1: ['left or right'], s7u06s3f5: ['a capital or a small letter'], s8u10s1f4: ['diverging or converging'], s8u11v1k6q: ['not the poles'], s9u01xq01c: ['The light is not the same'] })) for (const t of l) assert.ok(!G.grade(by(id), t).ok, id + ' ' + t);
+  const g = (prompt, accept, t) => G.grade({ id: 's1', type: 'short', prompt, accept, hint: '' }, t).ok, more = 'Does a gas have more or less energy than a liquid?'; assert.ok(g(more, ['more'], 'It is more')); for (const t of ['The liquid is more', 'more or less']) assert.ok(!g(more, ['more'], t), t);   // words out of the question may change what is said
+  const line = 'Write the equation of the vertical line through (4, 7).'; for (const t of ['It is x = 4', 'The line is x = 4']) assert.ok(g(line, ['x = 4'], t), t); for (const t of ['y = 4', 'so y = 4', 'The line is y = 4']) assert.ok(!g(line, ['x = 4'], t), t);
+  assert.ok(g('What is the mode of 3, 5, 5, 8?', ['5'], 'The mode is 5')); for (const t of ['The mode is not 5', 'about 5', 'It is about 5']) assert.ok(!g('What is the mode of 3, 5, 5, 8?', ['5'], t), t);
+});
+test('a typed answer without a hint: numbers are checked as numbers, words as words (HINT-NUMBER-01)', () => {
+  const say = (accept, id = 'm1') => G.grade({ id, type: 'short', prompt: '', accept }, 'zz').fb[0]; for (const a of ['9:25', '1, 2, 3, 6, 9, 18', '$3.75', '2 h 25 min']) assert.match(say([a]), /check each number/, a); for (const a of ['multiply by 2', 'heptagon', 'C']) assert.match(say([a]), /key word/, a); for (const a of ["won't", 'in', 'are']) assert.match(say([a], 'e7u01s1k01'), /key word/, a);
+});
+test('English and the Check Progress papers are marked as before (OWN-WORDS-01)', () => {
+  const s = { type: 'short', prompt: 'Which cans does a magnet pull out?', accept: ['steel', '/steel/i'], mis: [[['aluminium'], '']], hint: '' }, words = { type: 'short', prompt: 'Complete.', accept: ['steel'], hint: '' };
+  for (const o of [{ id: 'mat8-a-p1-q1', qn: 1 }, { id: 'e7u01s1k01' }]) { for (const t of ['not steel', 'steel and aluminium']) assert.ok(G.grade({ ...s, ...o }, t).ok, t); assert.ok(!G.grade({ ...words, ...o }, 'It is steel').ok); assert.equal(G.grade({ type: 'num', prompt: '', answer: 45, unit: '×', tol: 0, ...o }, { v: 'It is 45', u: '×' }).answered, false); }
+});
