@@ -101,6 +101,7 @@ const WAIT = `21 3.2 No, I can't fly.
 26 6.3 There is almost no gravity on the space station.
 26 6.3 There is no gravity on the space station.
 26 7.5 We say thank you for the reason, not thank you to.
+26 9.6 Go becomes gone.
 27 1.2 A short word with one vowel and one consonant: double the consonant.
 27 3.2 You can see the gold in the sandals, so made of.
 27 4.6 Surprisingly, wood becomes harder in salt water.

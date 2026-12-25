@@ -239,23 +239,24 @@ note(24, "3.6", 131.3, 135.1, "You may also hear: made from wood.", said="We nee
 note(24, "7.5", 129.8, 139.2, "The story happened long ago.", said="Why does the emu cut its wings?")
 note(25, "6.5", 170.8, 175.8, "If it is still true, “she will go” is right, too.", said="We need would.")
 note(25, "6.6", 92.1, 94.5, "… written by Kim and Diego.", said="written by Kim.")
-note(26, "1.6", 250.7, 257.2, "People also say: Also, it is my grandmother's name.", said="also does not start the sentence")
-note(26, "2.4", 297.0, 300.7, "One person: was born. Two or more: were born.", said="We always say was born.")
-note(26, "2.4", 544.9, 548.6, "One person: was born. Two or more: were born.", said="We always say was born.")
+note(26, "1.6", 250.7, 257.2, "You may also hear: Also, it is my …", said="also does not start the sentence")
+note(26, "2.4", 297.0, 300.7, "I, he, she: was born. You, we, they: were born.", said="We always say was born.")
+note(26, "2.4", 544.9, 548.6, "I, he, she: was born. You, we, they: were born.", said="We always say was born.")
 note(26, "4.4", 97.4, 101.1, "Furthermore = also. It adds one more reason.", said="also; and more importantly")   # E79
 note(26, "4.4", 223.4, 227.1, "Furthermore = also. It adds one more reason.", said="also, and more importantly")   # E80
-note(26, "4.4", 273.7, 277.6, "One more reason. It need not be more important.", said="another, more important reason")   # E81
+note(26, "4.4", 273.7, 277.6, "One more reason: it doesn't have to be more important.", said="another, more important reason")   # E81
 note(26, "6.1", 397.8, 402.7, "Also right: I'm interested to hear more.", said="Interested always goes with in.")
 note(26, "6.3", 109.3, 113.1, "Astronauts feel no gravity, but it is there.", said="almost no gravity")
 note(26, "6.3", 162.6, 166.1, "Astronauts feel no gravity, but it is there.", said="There is no gravity")
 note(26, "7.5", 348.3, 363.6, "You are glad that it rained. Which line says so?", said="Thank you for the rain.")   # the poem thanks the sun, so both lines are English
 note(26, "7.5", 364.2, 368.1, "Thank you to + a person: Thank you to my teacher.", said="not thank you to")
-note(27, "1.2", 171.4, 179.6, "Only at the end, and not w, x or y: play → played.", said="double the consonant")
+note(26, "9.6", 428.0, 432.3, "If you are back, say: I have been to the Art Quarter.", said="Go becomes gone.")   # ESL 7 1.6 teaches it: gone = still there
+note(27, "1.2", 171.4, 179.6, "Only at the end. Not w, x, y: played.", said="double the consonant")
 note(27, "3.2", 376.1, 381.3, "You may also hear: made from gold.", said="so made of.")
 note(27, "4.6", 133.2, 136.9, "Fact check: wood does not get harder in water.", said="Surprisingly, for something")   # E87-E89
-note(27, "4.6", 185.7, 200.6, "Fact check: the wood does not get harder. There is almost no air in the mud, so it rots very slowly.", said="wood becomes harder")
+note(27, "4.6", 185.7, 200.6, "Fact check: the wood does not get harder. The mud keeps out the air, so it lasts.", said="wood becomes harder")
 note(27, "4.6", 324.4, 344.2, "Look at the words, not at the fact: wood does not get harder under water.", said="Wood gets harder")
-note(27, "5.1", 113.8, 119.0, "This is for verbs. A noun is fine, too: good at maths.", said="we always use the i n g form")
+note(27, "5.1", 113.8, 119.0, "For verbs. A noun is fine: good at maths.", said="we always use the i n g form")
 note(27, "5.5", 129.9, 133.0, "But long → the longest, new → the newest.", said="Double the last letter")
 note(27, "7.1", 331.5, 336.6, "“In a big company” is right, too.", said="An before a vowel sound")
 note(27, "7.2", 283.1, 287.2, "Also right: I'm interested to hear more.", said="Interested always takes in.")
@@ -274,7 +275,7 @@ note(28, "7.6", 294.0, 304.3, BOTH, said="Which is correct?")
 note(28, "7.6", 304.5, 309.1, "One step back: has seen → had seen, is → was.", said="After said, use the past perfect.")
 note(28, "7.6", 344.9, 348.7, "Still busy? “I have been busy” is right, too.", said="I had been busy.")
 note(28, "8.1", 306.9, 311.4, "Also right: He hasn't yet started it.", said="He hasn't started it yet.")
-note(28, "9.7", 174.0, 177.3, "You may also hear: special for me.", said="Special for is wrong."); note(28, "9.7", 304.6, 308.6, "You may also hear: special for me.", said="Special to me.")
+note(28, "9.7", 174.0, 177.3, "You may also hear: special for me.", y=78, said="Special for is wrong."); note(28, "9.7", 304.6, 308.6, "You may also hear: special for me.", y=78, said="Special to me.")
 note(29, "2.9", 112.1, 116.9, "Before the verb is right, too: The judge wisely decided.", said="After the verb.")   # E100
 note(29, "2.9", 273.0, 275.7, "The mistake: wise → wisely", said="We need the adverb after the verb.")
 note(29, "2.9", 342.3, 345.7, "After it or before it: He angrily shouted.", said="Put them after the verb.")
@@ -285,7 +286,7 @@ note(29, "6.3", 314.8, 327.4, BOTH, said="Which is correct?")
 note(29, "7.4", 304.5, 318.2, BOTH, said="Which is correct?")
 note(29, "8.1", 329.5, 334.3, "“It rains often” is right, too. More usual: it often rains.", said="It often rains.")
 note(29, "8.4", 98.7, 105.6, "Careful: “stop to buy” means something else.", y=80, said="Not to plus infinitive.")   # E102
-note(29, "8.4", 303.6, 319.9, "The student means: we don't buy bottled water any more.", said="we stopped to buy bottled water")
+note(29, "8.4", 303.6, 319.9, "The student means: no more bottled water.", said="we stopped to buy bottled water")
 note(29, "8.4", 322.3, 325.9, "Stopped to buy = made a stop in order to buy.", said="Stopped buying.")
 note(29, "9.4", 309.9, 322.3, BOTH, said="Which is correct?")
 note(29, "9.4", 359.2, 363.5, "Also right if it is still true: he is very happy.", said="He was very happy.")

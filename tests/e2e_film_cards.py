@@ -15,7 +15,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'web/content/stage*-unit*.json'))):
     st, u = map(int, re.search(r'stage(\d+)-unit(\d+)', f).groups())
     for s in json.load(open(f))['sections']:
         cap = ((s.get('lv') or {}).get('captions') or [])[:12]; m = next((x for x in (re.search(r'\blesson (\d+\.\d+)', c[1], re.I) for c in cap) if x), None)
-        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'key': (s.get('fnotes') or [{}])[-1].get('t', ''), 'last': (((s.get('lv') or {}).get('captions') or [[0, '']])[-1]), 'same': bool(m and m.group(1) == s['id'])})
+        last = ((s.get('lv') or {}).get('captions') or [[0, '']])[-1]; key = next((n['t'] for n in s.get('fnotes') or [] if n['from'] <= last[0] - 1.5 < n['to']), '')   # the line that stands just before the last sentence
+        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'key': key, 'last': last, 'same': bool(m and m.group(1) == s['id'])})
 OLD = [x for x in ALL if x['old']]; want = [x for x in ALL if x['old'] or x['cards']]
 if ONLY: want = [x for x in want if f"{x['st']}:{x['id']}" in ONLY]
 else: ok(len(OLD) == 79, f'{len(OLD)} films say the number of another lesson')
