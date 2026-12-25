@@ -284,7 +284,7 @@ for st, sid, *lines in (
     (7, "8.1", (173.6, 179.1, "Watch only. Do not try this test yourself.", 73, "hold a lighted splint")),
     (7, "8.2", (43.9, 52.6, "Never taste or touch a chemical to test it.", 71, "Alkalis taste bitter")),
     (7, "8.3", (37.9, 57, "Ask an adult to help. Do not use bleach or cleaning products.", 76, "different household liquids"), (215.1, 222.4, "The results were published in 2017.", 69, "In 2013, a team")),
-    (7, "9.4", (48.6, 57.9, "Never try this. Concentrated sulfuric acid burns skin and eyes.", 76, "sulfuric acid with white sugar"), (109.9, 113.8, "Only with your teacher: copper sulfate is harmful.", 77, "Place an iron nail"), (113.9, 122, "The drawing stays blue. In real life the solution turns pale green.", 77, "The solution turns pale green"), (160.1, 168.3, "Watch only. Do not try this test yourself.", 75, "light a wooden splint")),
+    (7, "9.4", (48.6, 57.9, "Never try this. Concentrated sulfuric acid burns skin and eyes.", 76, "sulfuric acid with white sugar"), (109.9, 113.8, "Only with your teacher: copper sulfate is harmful.", 75.5, "Place an iron nail"), (113.9, 122, "The drawing stays blue. In real life the solution turns pale green.", 75.5, "The solution turns pale green"), (160.1, 168.3, "Watch only. Do not try this test yourself.", 75, "light a wooden splint")),
     (7, "10.4", (126, 131.7, "True when air resistance is too small to matter.", 60, "hit the ground together"), (169.4, 179.1, "True when air resistance is too small to matter.", 68, "fall at the same rate, whatever their weight")),
     (7, "11.3", (48.3, 57, LAMPS, 72, "an LED gives 90 percent")),
     (7, "12.1", (169.9, 179.7, "Safe only if the plastic is not broken and your hands are dry.", 77, "touch them safely")),
@@ -311,7 +311,7 @@ for st, sid, *lines in (
     (7, "1.1", (216.7, 223.8, "What we know: a friend asked her for an instrument to measure density.", 55, "Hypatia of Alexandria invented a way")),
     (7, "1.4", (243, 250.6, "But not every cancer can be cured yet.", 50, "Some cancers can be cured"), (296.5, 310.3, "2. “Plants are happier under blue light”: is this a testable hypothesis? Why, or why not?", 28.7, "plants are happier under blue light")),   # over the card: it shows the code of its quotation marks
     (7, "2.1", (114.1, 119.8, "SI units: metre, kilogram, second, kelvin …", 74, "already given in an SI unit"),
-     (176.15, 180.1, "Convention = agreement: many countries agreed to use the same units.", 77, "The Metre Convention was signed"), (180.35, 188, "Prototype metre = a metal bar that showed exactly how long one metre is.", 77, "The international prototype metre")),
+     (176.15, 180.1, "Convention = agreement: many countries agreed to use the same units.", 75.5, "The Metre Convention was signed"), (180.35, 188, "Prototype metre = a metal bar that showed exactly how long one metre is.", 75.5, "The international prototype metre")),
     (7, "6.5", *[(48.9, 53.6, "Vinegar: water and acetic acid mixed together, not chemically combined.", 66, x) for x in ("vinegar, aspirin and baking soda are all compounds", "Vinegar is a mixture")]),
     (7, "13.1", (110.4, 118, "Plate = crust + the stiff top of the mantle: together about 100 km thick.", 55, "The plates are about 100 kilometres thick")),
     (7, "14.2", (48.1, 51.6, "Earth turns: coasts pass through both bulges.", 73, "two high tides and two low tides in a lunar day")),
