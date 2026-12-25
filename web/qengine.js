@@ -468,6 +468,7 @@
       let g = picks ? whyMark() : grade(q, api.get());
       // the same wrong answer checked again does not use up the second try (an answer that a repaired marker takes now does count)
       if (!g.ok && !g.ask && q.type !== 'say' && given() === lastBad) { if (!fb.firstChild) fb.className = 'fb warn'; if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
+      if (q.says && g.answered && rec.typed == null) rec.typed = api.get();   // the first answer in the learner's own words stays in the record, whatever is typed or chosen later
       if (g.ask) { rec.resp = api.get(); askWhy(g.sure); return; }
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
       // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI

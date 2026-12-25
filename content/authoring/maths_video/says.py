@@ -2,7 +2,7 @@
 words = [mark, words] in this order. Marks: A B the two things compared (O the other one); #d a quantity, _s one that gives way to a clearer one; + more, - less, = the same, ! not, > than, * most of it, ~ matters,
 @ the rest. | starts a statement: |c because, |x not because, |r so, |w which, |k although, |h whereas, |, and, |b anything else. A word that is not here leaves the answer open: nothing is lost, the learner
 chooses the reason (FOLLOW). is: 1 = A has more of it, -1 = B has more, 0 = the same. main = the quantity that answers the question; need = the ideas asked for (of the first one a mention is enough); never = true
-facts that are not the cause; none = quantities that neither thing is without; size = figures given in the question; fb = what to say to each mistake. No figure of a film stands here: only their sum and order count."""
+facts that are not the cause; none = quantities that neither thing is without; size = figures given in the question; pick = the name alone is an answer (which tank?); fix = [mark, words, flags] on the answer as it was typed; fb = what to say to each mistake. No figure of a film stands here: only their sum and order count."""
 
 _OTHER = r"(?:the )?other (?:light )?(?:tank|one|bulb|lamp|light)s?|the other(?= (?:\||$))"
 _BC = ["because", r"\bb[/.]c\b\.?"]
