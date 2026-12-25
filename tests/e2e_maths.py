@@ -62,6 +62,10 @@ with sync_playwright() as p:
     cc = pg.is_hidden('.cap') and pg.is_hidden('button.chip:has-text("CC")')
     lv = pg.evaluate("Core.sec('1.1').lv.src")  # video files live in the media bucket, not in git, so check the address, not playback
     ok(v and lv.split('?')[0].endswith('mv/s7/1-1.mp4') and cc, f'M19 The video lesson loads its own video in the app player ({v}); captions are in the picture, no CC button')
+    # the notes print the questions of the films, too (14 unit 10: two tables and a Venn diagram)
+    pg.evaluate("(async()=>{ await Core.switchStage(14); await Core.switchUnit(10); location.hash='v-10-1'; })()"); pg.wait_for_timeout(2500); pg.click('#readNotes'); pg.wait_for_timeout(900)
+    n = pg.evaluate("(()=>{ const Q=Core.C.sections.flatMap(s=>s.stops.map(x=>x.q)).filter(q=>q.fig||q.data), T=[...document.querySelectorAll('#reader .rdtry')]; return [Q.length, Q.filter(q=>T.some(t=>t.textContent.includes(q.prompt) && t.querySelector(q.fig?'svg':'table'))).length]; })()")
+    ok(n[0] >= 3 and n[0] == n[1], f'M20 In the notes, too, a question brings its table or picture along ({n[1]} of {n[0]})')
     ok(not errs, 'M15 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]

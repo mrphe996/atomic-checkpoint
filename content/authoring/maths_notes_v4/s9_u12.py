@@ -69,7 +69,7 @@ NOTES[(12, "12.1")] = L(
     stops=[
         (0, mcq("m9u12s1k01", "Before you read on: can a number 1–30 be a multiple of 7 and 11?", [("No", True, "77 is too big."), ("Yes", False, "")], "", "")),
         (4, fr("m9u12s1k02", "Raffle tickets are numbered 1 to 30. One ticket is drawn. You win if the number is a multiple of 7 or a multiple of 11. What is the probability of winning?", 1, 5, "List the winning numbers.", "7, 14, 21, 28, 11 and 22: 6 of 30, which is 1/5.", errs=[(4 / 30, "Those are only the multiples of 7.")])),
-        (9, num("m9u12s1k03", "The table shows the probabilities for a spinner with four colours. What is the probability of yellow?", 0.3, "What do the four probabilities add up to?", "1 − (0.3 + 0.25 + 0.15) = 0.3.", errs=[(0.7, "That is red, blue and green together. How much is missing to 1?")], data={'head': ['Colour', 'Red', 'Blue', 'Green', 'Yellow'], 'rows': [['Probability', '0.3', '0.25', '0.15', '?']]})),
+        (9, num("m9u12s1k03", "The table shows the probabilities for a spinner with four colours. What is the probability of yellow?", 0.3, "What do the four probabilities add up to?", "1 − (0.3 + 0.25 + 0.15) = 0.3.", errs=[(0.7, "That is red, blue and green together. How much is missing to 1?")], data={'head': ['Colour', 'Probability'], 'rows': [['Red', '0.3'], ['Blue', '0.25'], ['Green', '0.15'], ['Yellow', '?']]})),
         (14, mcq("m9u12s1k04", "Quick check: 'even' and 'odd' on a dice are …", [("mutually exclusive", True, ""), ("not mutually exclusive", False, "")], "", "")),
     ],
     practice={
