@@ -309,23 +309,23 @@ for st, u in [(st, u) for st in (7, 8, 9) for u in range(1, 15)]:
 # ---------- Science 7-9, the 20 repaired films (S09-S43): what two viewers found from the first second to the last (night of 25 Dec 2026). The seconds of the old and the new film are the same; the piece of the sentence says for which of them a line is
 for st, sid, *lines in (
     (7, "1.1", (216.7, 223.8, "What we know: a friend asked her for an instrument to measure density.", 55, "Hypatia of Alexandria invented a way")),
-    (7, "1.4", (243, 250.6, "But not every cancer can be cured yet.", 50, "Some cancers can be cured"), (296.5, 310.3, "2. “Plants are happier under blue light”: can we test this?", 30.5, "plants are happier under blue light")),   # over the card: it shows the code of its quotation marks
-    (7, "2.1", (114.1, 119.8, "SI units = the agreed standard units: metre, kilogram, second, kelvin, ampere.", 73, "already given in an SI unit"),
+    (7, "1.4", (243, 250.6, "But not every cancer can be cured yet.", 50, "Some cancers can be cured"), (296.5, 310.3, "2. “Plants are happier under blue light”: is this a testable hypothesis? Why, or why not?", 28.7, "plants are happier under blue light")),   # over the card: it shows the code of its quotation marks
+    (7, "2.1", (114.1, 119.8, "SI units: metre, kilogram, second, kelvin …", 74, "already given in an SI unit"),
      (176.15, 180.1, "Convention = agreement: many countries agreed to use the same units.", 77, "The Metre Convention was signed"), (180.35, 188, "Prototype metre = a metal bar that showed exactly how long one metre is.", 77, "The international prototype metre")),
     (7, "6.5", *[(48.9, 53.6, "Vinegar: water and acetic acid mixed together, not chemically combined.", 66, x) for x in ("vinegar, aspirin and baking soda are all compounds", "Vinegar is a mixture")]),
     (7, "13.1", (110.4, 118, "Plate = crust + the stiff top of the mantle: together about 100 km thick.", 55, "The plates are about 100 kilometres thick")),
-    (7, "14.2", (48.1, 52.4, "As Earth turns, a coast passes through both bulges.", 73, "two high tides and two low tides in a lunar day")),
-    (8, "1.1", (226, 230.8, "1, 2 and 3 are three sources of energy, not a fixed order.", 75, "So we need a balance of all nutrients")),
+    (7, "14.2", (48.1, 51.6, "Earth turns: coasts pass through both bulges.", 73, "two high tides and two low tides in a lunar day")),
+    (8, "1.1", (226, 230.8, "1, 2, 3 are energy sources, not a fixed order.", 75, "So we need a balance of all nutrients")),
     (8, "1.3", (234.5, 242.4, "Think about the second question: why do we need fibre?", 62, "Question 3: Is fibre a nutrient?"), (242.7, 247.7, "Some books count fibre as a nutrient. We cannot fully digest it, but we need it.", 66, "No, it isn't digested")),
-    (8, "5.3", (85.8, 92.2, "Only a model: hot water dissolves more sugar, but not three times as much.", 73, "one sugar cube might saturate the water"), (100.5, 103.3, "The graph comes in a few seconds.", 50, "Here's a graph of solubility"),
-     (103.5, 116.3, "True for most solids. Gases dissolve less in hot water.", 60, "they all rise as the water gets hotter"), (196.1, 199, "Here “pure” means: only one dye in the ink.", 62, "The ink is a pure substance")),
+    (8, "5.3", (85.8, 92.2, "Only a model: hot water dissolves more sugar than cold water, but not three times as much.", 71.6, "one sugar cube might saturate the water"), (100.5, 103.3, "The graph comes in a few seconds.", 50, "Here's a graph of solubility"),
+     (103.5, 115.4, "True for most solids. Gases dissolve less in hot water.", 60, "they all rise as the water gets hotter"), (196.1, 199, "Here “pure” means: only one dye in the ink.", 62, "The ink is a pure substance")),
     (8, "10.1", (159.6, 165.7, "Tinted = coloured. The light goes straight through, so you see clearly.", 68, "can be tinted and still give a clear view"), (165.95, 172.8, "Scatter = send in many directions. Some light gets through, but you cannot see clearly.", 68, "such as frosted glass, scatter light")),
     (9, "5.1", (24.9, 33, "Coal is mostly carbon, with other substances mixed in.", 60, "Diamond and coal are both made of carbon")),
-    (9, "13.1", (116.5, 122, "The drawing shows plates moving apart. When plates push together, the rock folds upwards.", 76, "Where plates push together"))):
+    (9, "13.1", (116.5, 122, "But this drawing shows plates moving apart.", 76, "Where plates push together"))):
     for a, b, text, y, old in lines: note(st, sid, a, b, text, y=y, said=old)
 # the dots of the current run on although the circuit is broken (two films outside those 20): these lines go when the picture is drawn again
-for a, b, old in ((55.7, 65.9, "Open the switch: the current stops"), (69, 73.7, "leave the current on too long")): note(8, "11.2", a, b, "No current flows now: the dots should stop.", y=78, said=old)
-note(9, "12.2", 59.1, 65.9, "The path is broken: the dots should stop.", y=66, said="the only path is broken")
+for a, b, old in ((55.7, 65.9, "Open the switch: the current stops"), (69, 71.7, "leave the current on too long")): note(8, "11.2", a, b, "No current flows now: the dots should stop.", y=76.5, said=old)
+note(9, "12.2", 59.1, 65.9, "The path is broken: the dots should stop.", y=69, said="the only path is broken")
 before(7, "9.4", "s7u09v4k4", look("Here are the two clear solutions. When they are mixed, a white solid appears.", {"kind": "tubes", "items": [{"label": "1", "solution": "silver nitrate"}, {"label": "2", "solution": "sodium chloride"}, {"label": "1 + 2", "solution": "after mixing", "solid": "#FFFFFF"}]}))
 before(8, "5.3", "s8u05v3k5", look("Here is the graph. Each line is one solid. Follow a line from left to right: the water gets hotter. What happens to the mass that dissolves?",
     {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 20, "label": "temperature (°C)"}, "y": {"min": 0, "max": 300, "step": 50, "label": "mass that dissolves in 100 g of water (g)"},
