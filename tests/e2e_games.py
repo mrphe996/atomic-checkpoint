@@ -20,10 +20,8 @@ with sync_playwright() as p:
     pg.click('#gStage2'); pg.wait_for_timeout(300); pg.click('#gSubj-english'); pg.wait_for_timeout(300)
     # helpers: the word being asked for (from the prompt's meaning)
     def target():
-        t = pg.inner_text('#gPrompt').strip()
-        for w in W:
-            if w['def'] and w['def'] in t: return w['w']
-        return None
+        t = pg.inner_text('#gPrompt').strip(); fit = [w for w in W if w['def'] and w['def'] in t]
+        return max(fit, key=lambda w: len(w['def']))['w'] if fit else None   # "not quick" is slow, not fast ("quick")
     # 1 racer: steer into the right lane every round
     pg.evaluate("location.hash='game-racer'"); pg.wait_for_timeout(1500)
     if SHOTS: pg.screenshot(path=SHOTS + '/racer.png')

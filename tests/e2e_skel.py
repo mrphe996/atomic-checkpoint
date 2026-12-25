@@ -47,11 +47,10 @@ with sync_playwright() as p:
 
     # a slow first load: the splash, then the shape of the page being opened, then the page
     for route, sel in [('', '.skgrid'), ('#board', '.skrow'), ('#pcx-mat9-g-p1', '.skhead'), ('#signin', '.skform'), ('#terms', '.skcard')]:
-        q = b.new_page(viewport={'width': 390, 'height': 844})
-        def slow(rt): q.wait_for_timeout(2500); rt.continue_()
-        q.route('**/content/**', slow)
-        q.goto(BASE + route, wait_until='commit'); q.wait_for_timeout(1700)
-        shown = q.evaluate("sel => !!document.querySelector('#app .bootbar') && !!document.querySelector('#app ' + sel) && !document.getElementById('splash')", sel)
+        q = b.new_page(viewport={'width': 390, 'height': 844}); q.route('**/content/**', lambda rt: None)   # the lessons do not come at all: the page must stand there without them
+        q.goto(BASE + route, wait_until='commit'); q.wait_for_selector('#splash', state='attached', timeout=20000)
+        try: q.wait_for_function("sel => !!document.querySelector('#app .bootbar') && !!document.querySelector('#app ' + sel) && !document.getElementById('splash')", arg=sel, timeout=20000); shown = True
+        except Exception: shown = False
         ok(shown, f'S5 Slow first load of {route or "#home"} shows the splash, then its own skeleton')
         q.unroute_all(behavior='ignoreErrors'); q.close()
 
