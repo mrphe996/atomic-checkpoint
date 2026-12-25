@@ -189,8 +189,9 @@ def answers(stage, d, secs):
     return "".join(out) + "</div>"
 
 
-# a flat picture (number line, bar, counters) does not bring an empty band above and below it onto the paper
-TRIM = "document.querySelectorAll('.fig svg').forEach(s=>{const v=s.viewBox.baseVal,b=s.getBBox(),h=b.height+12;if(h<v.height*.7)s.setAttribute('viewBox',[v.x,b.y-6,v.width,h]);});"
+# a flat picture (number line, bar, counters) does not bring an empty band above and below it onto the paper; getBBox does not count the width of a line
+TRIM = ("document.querySelectorAll('.fig svg').forEach(s=>{const v=s.viewBox.baseVal,b=s.getBBox(),p=Math.max(6,...[...s.querySelectorAll('[stroke-width]')].map(e=>e.getAttribute('stroke-width')/2+2)),h=b.height+2*p;"
+        "if(h<v.height*.7)s.setAttribute('viewBox',[v.x,b.y-p,v.width,h]);});")
 
 
 def page_html(body):
