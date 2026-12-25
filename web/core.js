@@ -446,6 +446,7 @@
     const ts = testState(st);
     if (ts.state === 'guest') return { label: 'Sign up free to take the Unit Test', route: 'signup' };
     if (ts.state === 'paywall') return { label: 'Unlock the Unit Test', route: 'pricing' };
+    if (ts.state === 'locked') return { label: ts.miss[0].what, route: ts.miss[0].route };   // the lessons and Core questions are done: the unit experiment
     if (ts.state === 'ready') return { label: ts.retake ? `Retake the Unit Test (Paper ${ts.form})` : `Take Unit Test ${UNO}`, route: 'test' };
     if (ts.state === 'remediate') return { label: 'Do your review questions', route: 'remedial' };
     if (ts.state === 'pending') return { label: 'See your results (awaiting marking)', route: 'result' };

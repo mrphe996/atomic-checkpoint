@@ -12,8 +12,8 @@ _VS = ["$2 > $1", r"(?:compared (?:to|with)|unlike) (?:the one in )?([AB])(?: \|
 _CAUSE = "because|cause|cos|coz|cuz|cus|bc|bcs|bcz|bcuz|bcoz|bcos|since"
 # a question back says yes: "A, isn't it?", "isn't it A?", "wouldn't it be A", "is it not A?", "A, right?"  (read as "not A" until 25 Dec 2026)
 _START = r"((?:^|[.,;:!?\n–—-]|\b(?:and|so|but|well|because|cause|cos|or|um+|er+m?|hm+|then|ok|okay|miss|sir|teacher|think|guess|maybe|perhaps)\b)\s*)"
-_NOT = r"(?:is|are|was|would|could|should|does|do|did|has|have|wo|ai)n'?t"
-_BACK = [["$1", rf"\b{_NOT} (?:it|they) (?:be )?((?:(?:the|tank|in) )*(?:A|B)\b)"], [" ", rf"\s*,?\s*\b{_NOT} (?:it|they)(?=\s*(?:$|[?.!,;]|(?:{_CAUSE}|its?|it's|as|and|but|so)\b))"], ["$1", _START + rf"(?:do(?:n'?t| not) (?:you|u) think (?:that )?|{_NOT}\s+(?=(?:it|they)\b|(?:that|this) (?:be|just|because|A|B|tank|the)\b|(?:tank )?(?:A|B)\s+(?!(?:{_CAUSE}|as|so|and|but|or)\b)\w|(?:A|B|tank|the|there)\b[^.!]*\?))"],
+_NOT = r"(?:is|are|was|would|could|should|does|do|did|has|have|wo|ca|ai)n'?t"
+_BACK = [["$1", rf"\b{_NOT} (?:it|they) (?:be )?((?:(?:the|tank|in) )*(?:A|B)\b)"], [" ", rf"\s*,?\s*\b{_NOT} (?:it|they)(?=\s*(?:$|[?.!,;]|(?:{_CAUSE}|its?|it's|as|and|but|so)\b))"], ["$1", _START + rf"(?:do(?:n'?t| not) (?:you|u) think (?:that )?|{_NOT}\s+(?=(?:it|they)\b|(?:that|this) (?:be|just|because|A|B|tank|the)\b|(?:tank )?(?:A|B)\s+(?!(?:{_CAUSE}|as|so|and|but|or)\b)\w|(?:the )?most|nearly all|almost all|a lot|lots|there (?:more|less|a|so)|old|leds?|tungsten|bulbs?|lamps?|heat|energy|pressure|water|deep(?:er)?|the (?:answer|pressure|water|right|correct|led|tungsten|filament|old|bulb|lamp|light)|(?:A|B|tank|the|there)\b[^.!]*\?))"],
          ["$1it ", _START + r"is (?:it|that|this) not (?=(?:tank |the )?(?:A|B|because)\b)"], ["", r"\s*,?\s*\b(?:innit|init|right|yeah|yes|yh|no|ok|okay|correct|huh|eh)\s*\?"]]
 
 # the words every such question shares, in this order
@@ -21,6 +21,7 @@ SAID = [
     ['', r"(?:sorry|excuse me) (?:for|about|if|my)\b[^|]*"],
     ['|z', r"(?:(?:no|oh|ah|um|wait|sorry|oops) (?:\|[,b] )?)*(?:wait|sorry|oops|whoops|hang on|hold on|scratch that|correction|my mistake|my bad|(?:what )?i (?:mean|meant|ment))"],   # "B. Sorry, I mean A": what stands before it is taken back
     ['', r"(?:at first(?: sight| glance| look)?|first i|i first)(?: (?:i|you|we|people|it|its|was|is|the|answer|thought|think|said|say|guessed|chose|choose|picked))+(?: (?:more|less|[+-]?#\w|brighter|better|worse))?(?= \|b)|(?:at first(?: sight| glance| look)?|first i (?:thought|said|chose|picked)|i first (?:thought|said|chose|picked))(?: (?:i|you|we|people|it|its|was|is|the|answer|thought|think|said|say|guessed|chose|choose|picked))* [AB](?= (?:\||$))"], ['|b', r"\|b no \|,"],   # "At first sight B. But …", "At first I thought it was brighter, but no, …"
+    ['|z', r"\|b no(?: \|,)?(?= (?:(?:it|its|is|the|answer|i|think|choose|pick|must|should|be) )+[AB] )"], ['either $1', r"([AB] (?:\|[,b] )*no(?: \|,)? [AB])(?= (?:\||$))"], ['either $1', r"why ((?:\|, )?not (?:(?:the|tank|in) )*[AB])(?= )"],   # "Its B. No, its A"; "A no B" may mean either, "why not B?" chooses nothing
     ['$1 |z $2', r"([AB](?: \|[,b])?) (?:(?:no|oh|well) )*(?:\|, )?actually (?:\|, )?((?:(?:it|its|is|the|answer) )*[AB])(?= )"],
     ['', r"(?:(?:i|im|am) )*(?:not (?:(?:really|very|so|too|completely|quite) )*sure|do not (?:really )?know)(?! (?:if|whether|that|why|which|what|how|about) )"],   # "I'm not sure, but …"
     ['$1', r"(\|[^ ]+ [AB]) \|:"],
@@ -63,7 +64,7 @@ SAID = [
 
 # ---------- Science 8 lesson 9.2: tank A (tall, water 2 m deep) or tank B (wide, 1 m deep)?  d depth is the cause; w width, v how much water and s size never are; u the water above; p pressure, t tall
 _UNIT = r"(?:(?:above|on|over|per|for|at|by|onto) )*(?:each|every|one|a|any|the same|unit|per) (?:(?:single|square|sq|little|small|same) )*(?:cm ?2?|m ?2|centimetre|centimeter|metre|meter|unit|bit|part|point|piece|spot|area)(?: (?:of|on|at) (?:the |its )?(?:area|surface|bottom|base|floor)| area)*"
-_AFTER_A = f"{_CAUSE}|is|was|has|have|had|having|will|would|must|does|did|do|can|got|gets|goes|holds|contains|needs|wins|as|so|but|and|or|not|than|with|at|in|to|by|then|for|if|when|while|whereas|which|where|therefore|although|though|even|due|being|also|always|should|might|definitely|obviously|means|more|less|the|it|its|there|i"
+_AFTER_A = f"{_CAUSE}|no|is|was|has|have|had|having|will|would|must|does|did|do|can|got|gets|goes|holds|contains|needs|wins|as|so|but|and|or|not|than|with|at|in|to|by|then|for|if|when|while|whereas|which|where|therefore|although|though|even|due|being|also|always|should|might|definitely|obviously|means|more|less|the|it|its|there|i"
 _SIZE = "bigger|larger|smaller|wider|narrower"
 TANK = {
     "fix": [*_BACK, _BC, ["$1tank A", r"([a-z,;:] )A\b(?!')", "g"], ["tank A ", r"\bA's\b"], ["tank A", r"^\s*A tank\W*$", "g"]],   # a capital A inside a sentence is the tank, not the article
