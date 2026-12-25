@@ -117,7 +117,7 @@ for p, r, w in [
     ("The solar wind is…", "charged particles from the Sun", ["moving air on Earth", "light from the Moon", "a type of comet"]),
     ("The magnetic North pole moves about…", "10 km a year", ["10 m a year", "1000 km a year", "not at all"]),
     ("The northern lights are also called…", "the aurora", ["the Milky Way", "a comet", "the solar sail"]),
-    ("Solar sails let spacecraft…", "be pushed by the solar wind", ["burn coal", "fly without any force", "pull towards Earth"]),
+    ("Solar sails let spacecraft…", "be pushed by sunlight", ["burn coal", "fly without any force", "pull towards Earth"]),
     ("Without a magnetic field, the solar wind could…", "strip away the atmosphere", ["cool the Sun", "add oceans", "create moons"]),
     ("Earth's magnetic field reaches…", "far into space", ["only to the clouds", "only the poles", "nowhere"]),
     ("A compass needle points to…", "Earth's magnetic north", ["the Sun", "the Moon", "the equator"]),
@@ -129,7 +129,7 @@ for p, r, w in [
     ("The magnetic field protects…", "living things and the atmosphere", ["only the Moon", "only satellites", "nothing"]),
 ]:
     u.mc("p", p, r, w)
-u.ms("p", "Select ALL the effects of the solar wind.", ["Auroras", "Pushing solar sails", "Could strip the atmosphere without a magnetic field"], ["Making the Moon shine", "Causing tides"])
+u.ms("p", "Select ALL the effects of the solar wind.", ["Auroras", "Could harm life without a magnetic field", "Could strip the atmosphere without a magnetic field"], ["Making the Moon shine", "Causing tides"])
 u.gd("p", "Solid or liquid?", "State", [("Inner core", "Solid"), ("Outer core", "Liquid")], extra=[])
 u.od("p", "Order the layers from the centre outwards.", ["Inner core", "Outer core", "Mantle", "Crust"])
 u.ex("a", "* Advanced. Mars has almost no magnetic field and a very thin atmosphere. Suggest a link between these facts.", [("no field to deflect solar wind", ["deflect|solar wind|no field"]), ("solar wind stripped away atmosphere", ["strip|lost|removed"])],
@@ -149,5 +149,5 @@ MINDMAP = {"id": "root", "t": "Planetary systems", "sec": None, "kids": [
     {"id": "ss", "t": "Solar System", "d": "Sun + 8 planets • Rocky and gas planets • Formed from a nebula 4.6 billion years ago", "obj": "O2", "sec": "14.2"},
     {"id": "sm", "t": "Smaller bodies", "d": "Asteroid belt • Dwarf planets • Kuiper Belt • Comets – tail away from the Sun", "obj": "O3", "sec": "14.2"},
     {"id": "mf", "t": "Magnetic field", "d": "Molten iron and nickel in outer core • Wandering magnetic pole", "obj": "O4", "sec": "14.3"},
-    {"id": "sw", "t": "Solar wind", "d": "Deflected by the field • Auroras • Solar sails", "obj": "O4", "sec": "14.3"},
+    {"id": "sw", "t": "Solar wind", "d": "Deflected by the field • Auroras • Could strip away the air", "obj": "O4", "sec": "14.3"},
 ]}

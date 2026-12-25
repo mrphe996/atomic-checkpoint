@@ -54,7 +54,7 @@ QS["9.1"] = {
     "s9u09v1k1": fill("s9u09v1k1q", O1, "Water rises from 30 cm³ to 38 cm³ when a pebble is lowered in. What is the pebble's volume, in cm³?", value(8, *CM), "Volume = the rise in level.", "38 − 30 = 8 cm³.", skill="Application",
                       mis=[(["38"], "That includes the water. Subtract the starting level.")]),
     "s9u09v1k2": fill("s9u09v1k2q", O2, "A box of sand has a mass of 1500 g and a volume of 1000 cm³. What is the density of the sand, in g/cm³?", value(1.5, *GC), "density = mass ÷ volume.", "1500 ÷ 1000 = 1.5 g/cm³.", skill="Application", mis=[(["0.67", "0.667", "2/3"], "Divide the mass by the volume, not the other way round.")]),
-    "s9u09v1k3": fill("s9u09v1k3q", O2, "A 60 g stone makes the water in a cylinder rise from 50 cm³ to 74 cm³. What is the stone's density, in g/cm³?", value(2.5, *GC), "Volume first: the rise. Then mass ÷ volume.", "V = 74 − 50 = 24 cm³; 60 ÷ 24 = 2.5 g/cm³.", skill="Application",
+    "s9u09v1k3": fill("s9u09v1k3q", O2, "A 60 g stone makes the water in a cylinder rise from 50 cm³ to 74 cm³. What is the stone's density, in g/cm³?", [value(2.5, *GC), "/^\\s*2[.,]5\\s*g\\s*per\\s*cm³\\s*\\.?\\s*$/i"], "Volume first: the rise. Then mass ÷ volume.", "V = 74 − 50 = 24 cm³; 60 ÷ 24 = 2.5 g/cm³.", skill="Application",
                       mis=[(["0.81", "0.8", "0.811"], "Use the rise (24 cm³), not the final level."), (["1.2"], "Use the rise (24 cm³), not the starting level."), (["0.4"], "Divide the mass by the volume.")]),
     "s9u09v1k4": mc("s9u09v1k4q", "M", O2, "Two blocks are the same size (10 cm³); A has a mass of 27 g, B 79 g. Predict: which is denser?",
                     ("Block B", "Yes – more mass in the same volume: 7.9 g/cm³."), [("Block A", "A has less mass in the same volume."), ("They are the same: same size.", "Same volume, different mass."), ("You need to know their shapes.", "Only mass and volume matter.")],
@@ -107,7 +107,7 @@ VIDEOS["9.2"] = [
     SC("ido", "Read the data",
        S("Here are the densities of some common materials. Here is how I read the table. Iron is 7.9 grams per cubic centimetre, nearly eight times as dense as water. Cork is only 0.24.", *DENS, T("compare with water: 1.00", x=60, y=180, w=560, on="as dense as water")),
        S("Notice ice. At 0.92, it is less dense than liquid water. That is unusual: most substances are densest as solids. It is why ice floats.", T("ice (0.92) < water (1.00) → ice floats", x=60, y=260, w=600, color=GREEN, on="why ice floats")),
-       ASK("s9u09v2k2", "Your turn. Read the table. Pause the video and type the answer.", "Use the table. How many times denser than water is lead, to the nearest whole number?")),
+       ASK("s9u09v2k2", "Your turn. Read the table. Pause the video and type the answer.", "Lead has a density of 11.3 g/cm³, water 1.00 g/cm³. How many times denser than water is lead, to the nearest whole number?")),
     SC("example", "Predict, watch, explain: heating air",
        S("When a substance is heated, its particles move faster and spread out. It expands. Now think about the air inside a hot-air balloon when the burner is lit.", EMO("🎈", 260, 260, 130), T("heat → particles spread out → expands", x=440, y=200, w=780, on="expands")),
        ASK("s9u09v2k3", "Predict. What happens to the density of the air inside the balloon? Pause the video and choose.", "Predict: the air inside a hot-air balloon is heated. What happens to its density?"),
@@ -132,7 +132,7 @@ VIDEOS["9.2"] = [
 
 QS["9.2"] = {
     "s9u09v2k1": fill("s9u09v2k1q", O3, "Liquid water has a density of 1 g/cm³, and steam is about 1600 times less dense. About what volume does 1 g of steam take up, in cm³?", value(1600, *CM), "1 g of water takes 1 cm³. Steam spreads the same mass out…", "1 cm³ × 1600 = about 1600 cm³: the same mass in 1600 times the volume.", skill="Reasoning", mis=[(["1", "0.000625", "1/1600"], "Less dense means more volume for the same mass.")]),
-    "s9u09v2k2": fill("s9u09v2k2q", O3, "Use the table (lead 11.3 g/cm³, water 1.00 g/cm³). How many times denser than water is lead, to the nearest whole number?", value(11, "times", "x", "×"), "Divide lead's density by water's.", "11.3 ÷ 1.00 ≈ 11 times.", skill="Data"),
+    "s9u09v2k2": fill("s9u09v2k2q", O3, "Lead has a density of 11.3 g/cm³, water 1.00 g/cm³. How many times denser than water is lead, to the nearest whole number?", [value(11, "times", "x", "×"), "/^\\s*[x×]\\s*11\\s*\\.?\\s*$/i"], "Divide lead's density by water's.", "11.3 ÷ 1.00 ≈ 11 times.", skill="Data", mis=[([value(11.3, "times", "x", "×")], "Right. Now round it to the nearest whole number.")]),
     "s9u09v2k3": mc("s9u09v2k3q", "M", O3, "The air inside a hot-air balloon is heated. Predict: what happens to its density?",
                     ("It decreases.", "Yes – the air expands: same mass, more volume."), [("It increases.", "Heating makes particles spread out."), ("It stays the same.", "The volume changes."), ("The air disappears.", "Mass is conserved.")],
                     hint="Same mass, bigger volume…", reason="Heated air expands, so its density falls and it rises.", skill="Reasoning"),
@@ -206,11 +206,11 @@ VIDEOS["9.3"] = [
 ]
 
 QS["9.3"] = {
-    "s9u09v3k1": fill("s9u09v3k1q", O4, "A wax candle has a mass of 18 g and a volume of 20 cm³. Will it float or sink in water (1.0 g/cm³)?", ["float", "floats", "it floats", "/^\\s*(it\\s+)?float/i"], "Find 18 ÷ 20 first, then compare with 1.0.", "18 ÷ 20 = 0.9 g/cm³, less than 1.0, so it floats.", skill="Application", mis=[(["sink", "sinks"], "18 ÷ 20 = 0.9, which is less than water's 1.0.")]),
+    "s9u09v3k1": fill("s9u09v3k1q", O4, "A wax candle has a mass of 18 g and a volume of 20 cm³. Will it float or sink in water (1.0 g/cm³)?", ["float", "floats", "it floats", "/^\\s*(it\\s+)?float/i", "/^\\s*(?:(?:the|a|this)\\s+)?(?:wax\\s+)?candle\\s+(?:will\\s+|would\\s+)?floats?\\b(?!.*\\b(?:sinks?|not)\\b)/i"], "Find 18 ÷ 20 first, then compare with 1.0.", "18 ÷ 20 = 0.9 g/cm³, less than 1.0, so it floats.", skill="Application", mis=[(["sink", "sinks"], "18 ÷ 20 = 0.9, which is less than water's 1.0.")]),
     "s9u09v3k2": mc("s9u09v3k2q", "M", O4, "An egg that sinks in tap water is put in very salty water. Predict: what happens?",
                     ("It floats.", "Yes – the salty water is denser than the egg."), [("It sinks faster.", "Salt makes the water denser, not thinner."), ("It sinks exactly the same.", "The water's density has changed."), ("It dissolves.", "The egg does not dissolve.")],
                     hint="What does salt do to the water's density?", reason="Salt water is denser than the egg, so the egg floats.", skill="Reasoning"),
-    "s9u09v3k3": fill("s9u09v3k3q", O4, "A plastic toy floats in water (1.0 g/cm³) but sinks in cooking oil (0.92 g/cm³). Which density could the toy have: 0.8, 0.95 or 1.2 g/cm³?", value(0.95, *GC), "It must be less dense than water but denser than oil.", "0.95: between 0.92 and 1.0.",
+    "s9u09v3k3": fill("s9u09v3k3q", O4, "A plastic toy floats in water (1.0 g/cm³) but sinks in cooking oil (0.92 g/cm³). Which density could the toy have: 0.8, 0.95 or 1.2 g/cm³?", [value(0.95, *GC), "/^\\s*0?[.,]95\\s*g\\s*per\\s*cm³\\s*\\.?\\s*$/i"], "It must be less dense than water but denser than oil.", "0.95: between 0.92 and 1.0.",
                       skill="Reasoning", mis=[(["0.8"], "At 0.8 it would float in the oil too."), (["1.2"], "At 1.2 it would sink in the water.")]),
     "s9u09v3k4": mt("s9u09v3k4q", "M", O4, "Match each object to where it settles in the jar of honey (1.4), water (1.0) and oil (0.92).",
                     [("a cork (0.24)", "floats on top of the oil"), ("an ice cube (0.92)", "at the top of the water, under the oil"), ("a grape (1.1)", "on top of the honey"), ("a steel nut (7.9)", "at the very bottom")],
@@ -328,7 +328,7 @@ VIDEOS["9.2"] = [
        ASK("s9u09v2k1", "", "Liquid water has a density of 1 g/cm³, and steam is about 1600 times less dense. About what volume does 1 g of steam take up, in cm³?"),
        S(L2(4, 5), OUT("s3", at=0.05), NOTE("Pumice: air holes → <b>ten times less dense</b> than granite", 140, 130, 1000, color=GREY, at=0.15, id="p1"),
          NOTE("Metals are usually denser than non-metals.", 140, 250, 1000, color=BLUE, on="Metals", id="p2")),
-       ASK("s9u09v2k2", "", "Use the table (lead 11.3 g/cm³, water 1.00 g/cm³). How many times denser than water is lead, to the nearest whole number?"),
+       ASK("s9u09v2k2", "", "Lead has a density of 11.3 g/cm³, water 1.00 g/cm³. How many times denser than water is lead, to the nearest whole number?"),
        S(L2(6, 8), NOTE("Hot air expands → less dense → <b>rises</b>", 140, 370, 1000, color=RED, on="expands", id="p3")),
        ASK("s9u09v2k3", "", "The air inside a hot-air balloon is heated. Predict: what happens to its density?"),
        ASK("s9u09v2k4", "", "Why does pumice float on water while granite sinks?"),

@@ -23,7 +23,7 @@ QS["1.1"] = {
                     "The bubbles are oxygen made by photosynthesis. The closer lamp gives the pondweed more light energy, so it photosynthesises faster and makes more oxygen.",
                     hint="What are the bubbles, and what speeds up their production?", need=2),
     "s9u01v1k4": fill("s9u01v1k4q", "O1", "Bubbles per minute: 40 at 10 cm, 26 at 20 cm, 15 at 30 cm. What is the independent variable? (The water temperature is kept the same, because it also affects the rate.)",
-                      ["the distance of the lamp", "/distance/i"], "What did the student change on purpose?",
+                      ["the distance of the lamp", "/distance/i", "/^\\s*(?:it is |it's )?(?:the )?(?:how (?:far|close|near)\\b.*\\b(?:lamp|light)\\b.*|position of the (?:lamp|light)|light intensity|intensity of the light)\\s*\\.?\\s*$/i"], "What did the student change on purpose?",
                       "The distance of the lamp is the independent variable; the number of bubbles is the dependent variable; temperature is a control variable.",
                       mis=[(["bubbles", "number of bubbles", "the number of bubbles"], "That is what was measured: the dependent variable. What was changed?"), (["temperature"], "Temperature was kept the same: a control variable.")], skill="Data"),
     "s9u01v1k5": mt("s9u01v1k5q", "M", "O2", "Match each adaptation to how it helps photosynthesis.",
@@ -42,7 +42,7 @@ QS["1.1"] = {
 AT["1.2"] = {"s9u01v2k1": 11.6, "s9u01v2k2": 24.3, "s9u01v2k3": 37.0, "s9u01v2k4": 47.5, "s9u01v2k5": 79.5, "s9u01v2k6": 108.5, "s9u01v2k7": 119.9}
 QS["1.2"] = {
     "s9u01v2k1": fill("s9u01v2k1q", "O3", "Give one use of water in a plant.", ["photosynthesis", "/photosynth|mineral|salt|temperature|transpir|germinat|firm|turgid|cool|transport|carr|support|upright|(?:mak|produc)\\w*\\s+(?:\\w+\\s+)?(?:food|glucose|sugar)/i", "/^.*(?:\\b(?:not|never|stops?|prevents?)|n['’]?t)\\b.*\\bwilt/i"],
-                      "Think about food-making, carrying, cooling and seeds.", "Water carries mineral salts, is a raw material for photosynthesis, cools the plant and helps seeds germinate."),
+                      "What does a leaf make in sunlight? What happens to a plant without water?", "Water carries mineral salts, is a raw material for photosynthesis, cools the plant and helps seeds germinate."),
     "s9u01v2k2": cloze("s9u01v2k2q", "O3", "Complete the sentences.", "When water fills the vacuole and pushes against the cell wall, the cell is {0}. Without enough water the cell becomes {1}, and the plant {2}.",
                        [["turgid", "firm"], ["flaccid", "floppy", "soft"], ["wilts", "droops", "wilt"]], "Turgid = firm.", "Full vacuoles → turgid cells → upright plant; too little water → flaccid → wilting."),
     "s9u01v2k3": mt("s9u01v2k3q", "M", "O3", "Match each to its role or effect.",
@@ -56,7 +56,7 @@ QS["1.2"] = {
                     [("the red water travelled up in the xylem vessels", ["xylem|tube|vessel"]), ("transpiration – water evaporating from the leaves – pulls more water up", ["transpir|evaporat|pull"])],
                     "The red water travelled up the stalk in the xylem vessels. Water evaporating from the leaves (transpiration) pulled more water up behind it, so the leaves got red veins.",
                     hint="Why did the red only show as a ring of dots?", need=2),
-    "s9u01v2k6": fill("s9u01v2k6q", "O4", "Xylem vessels form long hollow tubes. Are they made of living or dead cells?", ["dead", "dead cells"],
+    "s9u01v2k6": fill("s9u01v2k6q", "O4", "Xylem vessels form long hollow tubes. Are they made of living or dead cells?", ["dead", "dead cells", "dead cells without end walls", "/^\\s*(?:they are\\s+)?not\\s+(?:living|alive)(?:\\s+(?:cells|any ?more))?\\s*\\.?\\s*$/i"],
                       "They have lost their contents and end walls.", "Xylem vessels are dead cells with no contents or end walls, forming hollow tubes.", mis=[(["living", "live"], "Xylem cells have lost their contents – they are dead.")]),
     "s9u01v2k7": mt("s9u01v2k7q", "M", "O4", "Match each part to its job in moving water.",
                     [("root hairs", "give a huge surface area for absorbing water"), ("xylem", "hollow tubes carrying water and mineral salts up the plant"), ("stomata", "where water evaporates out of the leaves")],

@@ -13,14 +13,14 @@ OLD = {}
 O = "O1"
 AT["14.1"] = {"s9u14v1k1": 29.5, "s9u14v1k2": 43.6, "s9u14v1k3": 50.9, "s9u14v1k4": 56.6, "s9u14v1k5": 64.9, "s9u14v1k6": 84.3, "s9u14v1k7": 101.0, "s9u14v1k8": 128.5}
 QS["14.1"] = {
-    "s9u14v1k1": fill("s9u14v1k1q", O, "How many million years ago did a huge asteroid strike Earth?", [value(66, "million", "million years", "years")],
+    "s9u14v1k1": fill("s9u14v1k1q", O, "How many million years ago did a huge asteroid strike Earth?", [value(66, "million", "million years"), "/^\\s*(?:(?:it was|about|around)\\s+)*66(?:\\s*(?:million|m)(?:\\s*(?:years?|yrs?))?(?:\\s*ago)?|[ ,]?000[ ,]?000)?\\s*\\.?\\s*$/i"],
                       "It ended the age of the dinosaurs.", "66 million years ago."),
     "s9u14v1k2": mc("s9u14v1k2q", "M", O, "Where are most asteroids found?",
                     ("in the asteroid belt between Mars and Jupiter", "Yes."), [("between Earth and the Moon", "Most are much further out."),
                                                                                   ("inside the Sun", "Asteroids orbit the Sun."), ("beyond Neptune only", "Most are between Mars and Jupiter.")],
                     hint="Between two planets.", reason="Most asteroids are in the asteroid belt; gravity can pull some onto planets."),
     "s9u14v1k3": fill("s9u14v1k3q", O, "The asteroid struck the Gulf of Mexico. About how many kilometres wide is its crater?", [value(200, "km", "kilometres", "kilometers")],
-                      "Two hundred.", "About 200 km wide: the Chicxulub crater."),
+                      "About as far as a car drives in two hours on a motorway.", "About 200 km wide: the Chicxulub crater."),
     "s9u14v1k4": cloze("s9u14v1k4q", O, "Complete the sentence.", "Dust blocked {0}, so plants couldn't {1} and temperatures dropped.",
                        [["sunlight", "light", "the sunlight", "the sun"], ["photosynthesise", "photosynthesize", "make food"]], "Plants need light to make food.",
                        "Dust blocked sunlight, so plants couldn't photosynthesise."),
@@ -44,7 +44,7 @@ QS["14.1"] = {
 O = "O2"
 AT["14.2"] = {"s9u14v2k1": 6.9, "s9u14v2k2": 13.1, "s9u14v2k3": 19.3, "s9u14v2k4": 28.9, "s9u14v2k5": 38.3, "s9u14v2k6": 46.5, "s9u14v2k7": 56.5}
 QS["14.2"] = {
-    "s9u14v2k1": fill("s9u14v2k1q", O, "About how many billion years ago did the Moon form?", [value(4.5, "billion", "billion years", "years")],
+    "s9u14v2k1": fill("s9u14v2k1q", O, "About how many billion years ago did the Moon form?", [value(4.5, "billion", "billion years"), "4 1/2", "/^\\s*(?:(?:it was|about|around)\\s+)*4[.,]5(?:\\s*(?:billion|bn)(?:\\s*(?:years?|yrs?))?(?:\\s*ago)?)?\\s*\\.?\\s*$/i"],
                       "Soon after the Solar System formed.", "About 4.5 billion years ago."),
     "s9u14v2k2": fill("s9u14v2k2q", O, "Name the Mars-sized planet that smashed into the young Earth.", ["Theia"],
                       "It starts with T.", "Theia hit the young Earth."),
@@ -55,7 +55,7 @@ QS["14.2"] = {
                     ["Moon rocks are very similar to Earth rocks", "the Moon has an iron core", "the Moon is less dense than Earth", "the Moon's surface was once molten"],
                     [("the Moon is bigger than Earth", "The Moon is much smaller."), ("the Moon has oceans of liquid water", "It does not.")],
                     reason="Four kinds of evidence support the theory.", skill="Evidence"),
-    "s9u14v2k5": fill("s9u14v2k5q", O, "Density tells us how much ___ is packed into each cubic centimetre.", ["mass"],
+    "s9u14v2k5": fill("s9u14v2k5q", O, "Density tells us how much ___ is packed into each cubic centimetre.", ["mass", "matter"],
                       "Measured in grams.", "Density = mass in each cubic centimetre."),
     "s9u14v2k6": mt("s9u14v2k6q", "M", O, "Match each body to its mean density.",
                     [("Earth", "5.51 g/cm³"), ("the Moon", "3.34 g/cm³")],
@@ -70,8 +70,8 @@ QS["14.2"] = {
 O = "O3"
 AT["14.3"] = {"s9u14v3k1": 3.5, "s9u14v3k2": 12.1, "s9u14v3k3": 23.6, "s9u14v3k4": 43.9, "s9u14v3k5": 63.8, "s9u14v3k6": 83.0, "s9u14v3k7": 106.9, "s9u14v3k8": 128.0}
 QS["14.3"] = {
-    "s9u14v3k1": fill("s9u14v3k1q", O, "A nebula is a giant cloud of dust and gas, mostly…", ["hydrogen"],
-                      "The lightest element.", "Mostly hydrogen."),
+    "s9u14v3k1": fill("s9u14v3k1q", O, "A nebula is a giant cloud of dust and gas, mostly…", ["hydrogen", "hydrogen gas", "hydrogen and helium"],
+                      "The lightest element.", "Most of the gas is hydrogen, the element with the lightest atoms."),
     "s9u14v3k2": mt("s9u14v3k2q", "M", O, "Match each nebula to what it is.",
                     [("the Orion Nebula", "a stellar nursery where stars are born"), ("the Crab Nebula", "the remains of an exploded star")],
                     hint="One is a beginning, one an end.", reason="Some nebulae make stars; some are left when stars die."),
@@ -81,10 +81,10 @@ QS["14.3"] = {
                     ("without a telescope, as a fuzzy patch in Orion's sword", "Yes."), [("only with a space telescope", "You can see it with your eyes."),
                                                                                         ("only during the day", "Stars and nebulae are seen at night."), ("as a bright red planet", "It is a cloud, not a planet.")],
                     hint="No telescope needed.", reason="The Orion Nebula is visible to the naked eye."),
-    "s9u14v3k5": fill("s9u14v3k5q", O, "In which year did astronomers record the explosion that made the Crab Nebula?", [value(1054)],
+    "s9u14v3k5": fill("s9u14v3k5q", O, "In which year did astronomers record the explosion that made the Crab Nebula?", [value(1054), "/^\\s*(?:it was )?(?:in )?(?:the )?(?:year )?(?:ad )?1054\\s*(?:ad|ce)?\\s*\\.?\\s*$/i"],
                       "Almost a thousand years ago.", "The explosion was recorded in 1054."),
-    "s9u14v3k6": fill("s9u14v3k6q", O, "What force makes a clump of gas in a nebula collapse to form a star?", ["gravity", "gravitational force", "gravitational"],
-                      "It pulls matter together.", "Gravity."),
+    "s9u14v3k6": fill("s9u14v3k6q", O, "What force makes a clump of gas in a nebula collapse to form a star?", ["gravity", "gravitational force", "gravitational", "the force of gravity", "gravitational attraction", "gravitational pull", "its own gravity"],
+                      "It pulls matter together.", "Gravity pulls the gas and dust together until the clump collapses and gets hot enough to shine."),
     "s9u14v3k7": ex("s9u14v3k7q", "H", O, "Why did an asteroid impact cause a mass extinction?",
                     [("dust blocked sunlight", ["dust|sunlight|light"]), ("plants died / Earth cooled", ["plant|photosynth|cool|cold|temperature"])],
                     "Dust from the impact blocked sunlight, so plants could not photosynthesise and died, and Earth cooled. Animals lost their food.",

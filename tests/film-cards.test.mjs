@@ -166,7 +166,7 @@ test('what those films say wrong stands nowhere else in the lesson', () => {
 test('every line, look and card of film_cards.py stands in the lesson files (after a rebuild or a merge: run it again)', () => { const r = spawnSync('python3', [R + '../content/authoring/film_cards.py', '--check'], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); });
 // two viewers of the repaired films, 25 Dec 2026 (M62, M66, M70 and the same in ten other lessons)
 test('a question that sends the learner to a table, a graph or a key brings it along, because the film is hidden while a question is open (HIDDEN-TABLE-01)', () => {
-  const NAMES = /\b(?:use|look at|read|from) the (?:\w+[ -]){0,3}?(?:tables?|graphs?|charts?|diagrams?|pictures?|keys?|column|row)\b/i, HERE = ['s7u14v2k4q', 'k7u14s2k04', 's9u09v2k2q', 's9u09v2k7q'], Q = {}; let n = 0;   // HERE: the numbers stand in the question itself
+  const NAMES = /\b(?:use|look at|read|from) the (?:\w+[ -]){0,3}?(?:tables?|graphs?|charts?|diagrams?|pictures?|keys?|column|row)\b/i, HERE = ['s7u14v2k4q', 'k7u14s2k04', 's9u09v2k7q'], Q = {}; let n = 0;   // HERE: the numbers stand in the question itself
   for (const { st, s } of S) for (const x of s.stops || []) for (const q of [x.q, x.twin]) if (q) { Q[q.id] = q; if (NAMES.test(q.prompt) && !HERE.includes(q.id)) { n++; assert.ok(q.fig || q.data || q.pic || x.look || x.clip, `${st} ${s.id} ${q.id}: "${q.prompt}"`); } }
   assert.ok(n > 14, `${n} questions`);
   const read = (id, v, k = 0) => { const p = Q[id].fig.series[0].pts, i = p.findIndex((a, j) => j && (a[k] - v) * (p[j - 1][k] - v) <= 0), [a, b] = [p[i - 1], p[i]]; return +(a[1 - k] + (b[1 - k] - a[1 - k]) * (v - a[k]) / (b[k] - a[k])).toFixed(6); };   // k = 1: from the upright axis
@@ -246,7 +246,7 @@ test('Science 7-9: the question that opens asks what the voice has just asked (V
   assert.deepEqual([...new Set(other)].sort(), Object.keys(LEFT).sort(), 'the page asks something else: change the question or put a card before it, or write down here why it stays'); });
 // 26 Dec 2026: "Match each scientist to the discovery" wanted Rosalind Franklin's X-ray images two seconds before the voice named her
 test('Science 7-9: a question asks only what the film has said by then (ASK-BEFORE-TOLD-01)', () => {
-  const LEFT = { 'a prediction': '7 3.3 k3', 'the end of a unit, and an earlier lesson of it says so': '7 4.5 k7, 7 8.4 k7, 7 13.4 k6, 7 13.4 k7, 8 4.2 k7, 8 6.4 k7, 9 3.5 k6, 9 10.5 k5, 9 10.5 k6, 9 11.4 k6, 9 13.4 k8',
+  const LEFT = { 'a prediction': '7 3.3 k3', 'the end of a unit, and an earlier lesson of it says so': '7 4.5 k7, 7 8.4 k7, 7 13.4 k6, 7 13.4 k7, 8 4.2 k7, 8 6.4 k7, 8 14.3 k6, 9 3.5 k6, 9 10.5 k5, 9 10.5 k6, 9 11.4 k6, 9 13.4 k8',
     'only one pair is new, and it is the one left over': '7 8.2 k2, 7 14.3 k5, 8 5.1 k1, 9 3.3 k3, 9 5.3 k5, 9 6.1 k3', 'said before in other words, or the name says it': '7 3.3 k2, 7 4.5 k4, 7 6.1 k1, 7 6.6 k2, 7 9.2 k3, 7 11.3 k1, 8 9.3 k2, 8 9.5 k2, 8 12.1 k4, 9 5.4 k4' }, late = new Set();
   for (const { st, s } of S) if (st > 6 && st < 10) s.stops.forEach(({ id, q }, i) => { const t = s.lv.times[id], C = s.lv.captions, own = key([q.prompt, q.text].join(' ')), plain = a => a.find(x => x[0] !== '/') || '';
     const said = key([...C.filter(c => c[0] < t).map(c => c[1]), ...(s.fnotes || []).filter(l => l.to <= t).map(l => l.t)].join(' ')), later = key(C.filter(c => c[0] >= t).map(c => c[1]).join(' '));
@@ -261,3 +261,10 @@ test('the example that shows how to type an answer tells no part of it, in every
   for (const f of fs.readdirSync(new URL('../web/content/', import.meta.url)).filter(f => /^stage1[3-9]-unit\d+\.json$/.test(f))) go(JSON.parse(fs.readFileSync(new URL('../web/content/' + f, import.meta.url))).sections);
   assert.deepEqual(bad, []);
 });
+// an independent reader, 26 Dec 2026: "B: whole" stood on top of "A: crushed", and the question asks for line A; the same in 19 more of 1,250 graphs
+test('two lines that end close to each other do not have their names on top of each other (NAMES-OVER-01)', () => {
+  const bad = []; let n = 0, near = 0; const go = (o, id) => { if (Array.isArray(o)) return o.forEach(x => go(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; Object.values(o).forEach(x => go(x, id));
+    if (o.kind !== 'linegraph' || (o.series || []).filter(s => s.label).length < 2) return; n++; const names = o.series.filter(s => s.label).map(s => s.label);
+    const at = names.map(t => { const m = [...w.AtomicFig.get('linegraph', o).svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*text-anchor="end"[^>]*>([^<]*)</g)].filter(m => m[3] === t).pop(); assert.ok(m, `${id}: no name "${t}"`); return { t, x: +m[1], y: +m[2], w: t.length * 7 }; });
+    at.forEach((a, i) => at.slice(i + 1).forEach(b => { if (a.x - a.w < b.x && b.x - b.w < a.x) { near += Math.abs(a.y - b.y) < 40; if (Math.abs(a.y - b.y) < 13) bad.push(`${id}: ${a.t} / ${b.t}`); } })); };
+  for (const { s } of S) go(s); assert.ok(n > 50 && near > 10, `${n} graphs, ${near} with near names`); assert.deepEqual(bad, []); });

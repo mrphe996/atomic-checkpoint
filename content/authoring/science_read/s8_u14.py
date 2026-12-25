@@ -122,7 +122,7 @@ READ["14.3"] = L(
       fig=CARD("The magnetic field …", [{"icon": "globe", "t": "protects life", "d": "deflects the solar wind, which could strip away the atmosphere"},
                                         {"icon": "sun", "t": "makes auroras", "d": "particles hit atoms in the air near the poles, which give out light"},
                                         {"icon": "magnifier", "t": "guides navigation", "d": "compasses; some birds, turtles and fish sense it"}], 3),
-      then=["The solar wind can also push spacecraft fitted with huge, thin **solar sails**."]),
+      then=["Spacecraft with huge, thin **solar sails** are pushed by sunlight. The push of the solar wind is far too weak."]),
     Y("Cause of the field",
       mcq("s8u14r31", "What causes Earth's magnetic field?",
           [("Moving molten iron and nickel in the outer core.", True, "Yes."), ("A giant bar magnet buried at the North Pole.", False, "There is no buried magnet."),

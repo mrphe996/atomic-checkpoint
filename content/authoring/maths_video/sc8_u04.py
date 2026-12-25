@@ -29,7 +29,7 @@ QS["4.1"] = {
     "s8u04v1k6": mt("s8u04v1k6q", "M", "O3", "Match each element to its symbol.",
                     [("carbon", "C"), ("chlorine", "Cl"), ("helium", "He")],
                     hint="A second letter is always lower case.", reason="Each element has its own symbol: one capital letter, sometimes followed by a small one."),
-    "s8u04v1k7": fill("s8u04v1k7q", "O3", "Carbon-12 has 6 neutrons and carbon-14 has 8. What are atoms of the same element with different numbers of neutrons called?", ["isotopes", "isotope"],
+    "s8u04v1k7": fill("s8u04v1k7q", "O3", "Carbon-12 has 6 neutrons and carbon-14 has 8. What are atoms of the same element with different numbers of neutrons called?", ["isotopes", "isotope", "isotopes of carbon"],
                       "It starts with 'iso'.", "Atoms of the same element with different numbers of neutrons are isotopes."),
 }
 
@@ -37,7 +37,7 @@ QS["4.1"] = {
 O = "O4"
 AT["4.2"] = {"s8u04v2k1": 22.0, "s8u04v2k2": 52.1, "s8u04v2k3": 67.5, "s8u04v2k4": 102.0, "s8u04v2k5": 104.9, "s8u04v2k6": 131.0, "s8u04v2k7": 142.1}
 QS["4.2"] = {
-    "s8u04v2k1": fill("s8u04v2k1q", O, "Who suggested the 'plum pudding' model of the atom?", ["Thomson", "J. J. Thomson", "JJ Thomson", "J.J. Thomson", "J J Thomson"],
+    "s8u04v2k1": fill("s8u04v2k1q", O, "Who suggested the 'plum pudding' model of the atom?", ["Thomson", "J. J. Thomson", "JJ Thomson", "J.J. Thomson", "J J Thomson", "Joseph John Thomson", "Joseph Thomson"],
                       "He had discovered electrons.", "J. J. Thomson: electrons stuck in a positive 'soup'.", mis=[(["Rutherford"], "Rutherford replaced the plum pudding model. It was Thomson's.")]),
     "s8u04v2k2": mt("s8u04v2k2q", "M", O, "Match each scientist to their idea.",
                     [("John Dalton", "atoms are tiny, solid balls"), ("J. J. Thomson", "the plum pudding model"), ("Ernest Rutherford", "a tiny, dense nucleus"), ("Niels Bohr", "electrons in fixed shells"),
@@ -57,7 +57,7 @@ QS["4.2"] = {
                     hint="Empty space lets things through.", reason="Evidence from the gold foil experiment built the nuclear model."),
     "s8u04v2k6": fill("s8u04v2k6q", O, "Oxygen's atomic number is 8. How many electrons does a neutral oxygen atom have?", [value(8, "electrons")],
                       "Atomic number = number of protons = number of electrons.", "8 electrons: two in the first shell and six in the second.", mis=[([value(6)], "6 is the number in the outer shell. The total is 8.")], skill="Application"),
-    "s8u04v2k7": fill("s8u04v2k7q", O, "Which force holds the electrons in an atom? (two words)", ["electrostatic force", "electrostatic", "electrostatic attraction"],
+    "s8u04v2k7": fill("s8u04v2k7q", O, "Which force holds the electrons in an atom? (two words)", ["electrostatic force", "electrostatic", "electrostatic attraction", "electric force", "electrical force", "electromagnetic force"],
                       "Opposite charges attract.", "The electrostatic force: positive protons attract negative electrons.", mis=[(["nuclear force"], "The nuclear force holds the nucleus together. Electrons are held by the electrostatic force.")]),
 }
 

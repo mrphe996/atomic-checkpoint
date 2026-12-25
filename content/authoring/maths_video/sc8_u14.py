@@ -12,7 +12,7 @@ OLD = {}
 O = "O1"
 AT["14.1"] = {"s8u14v1k1": 28.7, "s8u14v1k2": 44.7, "s8u14v1k3": 59.9, "s8u14v1k4": 74.8, "s8u14v1k5": 91.2, "s8u14v1k6": 111.1, "s8u14v1k7": 142.5}
 QS["14.1"] = {
-    "s8u14v1k1": fill("s8u14v1k1q", O, "Starlight takes many years to reach us. So when we look at the stars, are we seeing them as they are now, or as they were in the past?", ["the past", "/past|history|long (?:time )?ago|years ago|before/i"],
+    "s8u14v1k1": fill("s8u14v1k1q", O, "Starlight takes many years to reach us. So when we look at the stars, are we seeing them as they are now, or as they were in the past?", ["the past", "/past|history|long (?:time )?ago|years ago|before/i", "/^\\s*(?:as|how) they (?:were|used to be)\\s*\\.?\\s*$/i"],
                       "The light left the star long ago.", "We see stars as they were when the light left them – that is cosmic history."),
     "s8u14v1k2": cloze("s8u14v1k2q", O, "Complete the sentence about our galaxy.", "The Milky Way is a {0} galaxy, like a giant spinning pinwheel, containing hundreds of {1} of stars.",
                        [["spiral"], ["billions"]], "It has arms.", "The Milky Way is a spiral galaxy with hundreds of billions of stars."),
@@ -37,13 +37,13 @@ QS["14.1"] = {
 # ---------------------------------------------------------------- 14.2 Planetary systems
 AT["14.2"] = {"s8u14v2k1": 12.6, "s8u14v2k2": 31.2, "s8u14v2k3": 68.0, "s8u14v2k4": 82.4, "s8u14v2k5": 97.9, "s8u14v2k6": 112.0, "s8u14v2k7": 126.4}
 QS["14.2"] = {
-    "s8u14v2k1": fill("s8u14v2k1q", "O2", "A planetary system is a star and the objects held in orbit around it by which force?", ["gravity", "gravitational force", "gravitational", "gravitational pull", "gravitational attraction", "force of gravity", "pull of gravity", "the Sun's gravity", "gravity of the Sun"],
+    "s8u14v2k1": fill("s8u14v2k1q", "O2", "A planetary system is a star and the objects held in orbit around it by which force?", ["gravity", "gravitational force", "gravitational", "gravitational pull", "gravitational attraction", "force of gravity", "pull of gravity", "the Sun's gravity", "gravity of the Sun", "the star's gravity", "gravity of the star"],
                       "It is a force of attraction.", "Gravity holds planets, moons, comets and asteroids in orbit."),
     "s8u14v2k2": mt("s8u14v2k2q", "M", "O2", "Match each group to its members or meaning.",
                     [("rocky planets", "Mercury, Venus, Earth and Mars"), ("gas planets", "Jupiter, Saturn, Uranus and Neptune"), ("planets without a moon", "Mercury and Venus")],
                     hint="The four rocky planets are the ones nearest the Sun. Two of them have no moon.", reason="Four rocky planets orbit close to the Sun and four gas planets further out. All the planets except Mercury and Venus have moons."),
     "s8u14v2k3": ex("s8u14v2k3q", "M", "O2", "Mercury takes less than a quarter of a year to orbit the Sun, Earth 1 year and Saturn nearly 30. What is the pattern? Then use it: Uranus is further from the Sun than Saturn. Does one orbit of Uranus take more or less than 30 years?",
-                    [("the further from the Sun", ["further|farther|distance|away"]), ("the longer it takes to orbit", ["longer|more time|slower|increases"]), ("so Uranus takes more than 30 years (it takes about 84)", ["(?:more|longer|over|greater|higher)(?:(?!less|short|fewer)[^.]){0,25}(?:30|thirty|saturn)|\\b84\\b|uranus[^.]{0,40}(?:more|longer)|(?:^|[.;,] ?|it is |takes )more\\s*(?:[.!]|$)"])],
+                    [("the further from the Sun", ["further|farther|distance|away"]), ("the longer it takes to orbit", ["longer|more time|slower|increases", "more (?:years|days|months)", "\\btakes? more\\b", "more slowly"]), ("so Uranus takes more than 30 years (it takes about 84)", ["(?:more|longer|over|greater|higher)(?:(?!less|short|fewer)[^.]){0,25}(?:30|thirty|saturn)|\\b84\\b|uranus[^.]{0,40}(?:more|longer)|(?:^|[.;,] ?|it is |takes )more\\s*(?:[.!]|$)"])],
                     "The further a planet is from the Sun, the longer it takes to complete one orbit. So one orbit of Uranus takes more than 30 years (it takes about 84).",
                     hint="Mercury is closest; Saturn is far out. Where is Uranus?", need=3, skill="Data"),
     "s8u14v2k4": cloze("s8u14v2k4q", "O2", "Complete how the Solar System formed.", "A spinning cloud of gas and dust formed a hot {0} at its centre, which became the {1}. Around it, dust and rock stuck together into planets.",
@@ -71,7 +71,7 @@ QS["14.3"] = {
                      ("Earth has no magnetic poles.", "Earth's field is shaped like a bar magnet's, with two poles.")],
                     hint="Compasses point to the magnetic pole.", reason="The magnetic North pole wanders.", skill="Knowledge"),
     "s8u14v3k3": fill("s8u14v3k3q", O, "The stream of charged particles from the Sun is called the solar ______.", ["wind"],
-                      "It also pushes solar sails.", "Earth's magnetic field deflects the solar wind."),
+                      "On Earth this word means moving air.", "Earth's magnetic field deflects the solar wind."),
     "s8u14v3k4": mt("s8u14v3k4q", "M", O, "Match each word to its meaning.",
                     [("solar wind", "charged particles from the Sun"), ("aurora", "light given out when the particles collide with atoms in the atmosphere"), ("Earth's magnetic field", "deflects the solar wind")],
                     hint="Auroras are the northern and southern lights.", reason="The field protects us; the solar wind makes auroras."),
@@ -79,8 +79,8 @@ QS["14.3"] = {
                     [("it deflects the solar wind / charged particles", ["deflect|solar wind|charged particle"]), ("which could strip away the atmosphere and harm life", ["atmosphere|harm|strip|damage"])],
                     "The magnetic field deflects the solar wind, the charged particles from the Sun, which could otherwise strip away our atmosphere and harm life.",
                     hint="What would the solar wind do without the field?", need=2),
-    "s8u14v3k6": fill("s8u14v3k6q", O, "Which way does a comet's tail always point?", ["away from the Sun", "/away( from)?( the)? sun/i"],
-                      "The Sun's radiation pushes the dust.", "A comet's tail always points away from the Sun.", mis=[(["towards the Sun"], "The Sun's radiation pushes the dust AWAY from the Sun.")]),
+    "s8u14v3k6": fill("s8u14v3k6q", O, "Why does a comet's tail point away from the Sun? Because the Sun's ______ pushes the gas and dust away.", ["radiation", "light", "sunlight", "rays", "solar wind", "/^\\s*(?:(?:the|its)\\s+)?(?:(?:solar|light|strong|bright)\\s+)?(?:radiation|light|sunlight|sunshine|rays|sunrays|photons|wind)(?:\\s+(?:pressure|energy|rays|waves))?(?:\\s+and\\s+(?:the\\s+)?(?:solar\\s+)?(?:radiation|light|sunlight|rays|wind))?\\s*\\.?\\s*$/i"],
+                      "Two things stream out of the Sun all the time. One of them you can see.", "The Sun's radiation (its light) pushes the dust away, and the solar wind pushes the gas. So the tail points away from the Sun.", mis=[(["gravity", "gravitational pull", "gravitational force"], "Gravity pulls, it does not push."), (["heat", "warmth"], "Heat turns the ice to gas and frees the dust. What pushes them away?")]),
     "s8u14v3k7": mt("s8u14v3k7q", "M", O, "Match each to its description.",
                     [("inner core", "solid"), ("outer core", "liquid iron and nickel that is always moving"), ("magnetic North pole", "wanders tens of kilometres a year")],
                     hint="Which part makes the magnetic field?", reason="The moving liquid outer core makes Earth's magnetic field."),
@@ -232,7 +232,7 @@ VIDEOS["14.3"] = [
        ASK("s8u14v3k3", "", "The stream of charged particles from the Sun is called the solar ______."),
        S(L3(7, 8), NOTE("Particles hit atoms: <b>auroras</b>.", R, 330, 540, color=GREEN, on="auroras", id="e4")),
        ASK("s8u14v3k4", "", "Match each word to its meaning."),
-       S(L3(9), NOTE("<b>Solar sails</b> ride the solar wind.", R, 470, 540, color=YEL, on="sails", id="e5")),
+       S(L3(9), NOTE("<b>Solar sails</b> are pushed by sunlight.", R, 470, 540, color=YEL, on="sails", id="e5")),
        ASK("s8u14v3k5", "", "Explain how Earth's magnetic field protects life.")),
     SC("summary", "Your turn to shine",
        S(L3(10), NOTE("Answer each question <b>before</b> you hear the answer.", 200, 200, 880, on="Pause", id="q0")),
