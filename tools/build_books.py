@@ -74,15 +74,16 @@ def table(t):
 
 
 def qtext(q):
+    p = md(re.sub(r" \(?Type (?:/|\^|only)[^.]*\.\)?", "", q.get("prompt", "")))   # nothing is typed on paper
     if q.get("type") == "table":
         rows = [[("☐" if isinstance(c, dict) else c) for c in r] for r in q["rows"]]
-        return md(q["prompt"]) + table({"head": q["head"], "rows": rows})
+        return p + table({"head": q["head"], "rows": rows})
     if q.get("type") in ("mcq", "multi"):
-        return md(q["prompt"]) + "<span style='display:block;margin:4px 0 0 10px;line-height:2.1'>" + "<br>".join(f"<b>{'ABCDEF'[i]}</b>  {md(o['t'])}" for i, o in enumerate(q["options"])) + "</span>"
+        return p + "<span style='display:block;margin:4px 0 0 10px;line-height:2.1'>" + "<br>".join(f"<b>{'ABCDEF'[i]}</b>  {md(o['t'])}" for i, o in enumerate(q["options"])) + "</span>"
     if q.get("type") == "grid":
-        return md(q["prompt"]) + f" ({', '.join(md(c) for c in q['cols'])})<ol>" + "".join(f"<li>{md(r['l'])}</li>" for r in q["rows"]) + "</ol>"
-    if q.get("type") == "order": return md(q["prompt"]) + "<ul>" + "".join(f"<li>{md(x)}</li>" for x in sorted(q["items"])) + "</ul>"   # the lesson keeps them in the right order
-    return md(q.get("prompt", ""))
+        return p + f" ({', '.join(md(c) for c in q['cols'])})<ol>" + "".join(f"<li>{md(r['l'])}</li>" for r in q["rows"]) + "</ol>"
+    if q.get("type") == "order": return p + "<ul>" + "".join(f"<li>{md(x)}</li>" for x in sorted(q["items"])) + "</ul>"   # the lesson keeps them in the right order
+    return p
 
 
 def qanswer(q):
