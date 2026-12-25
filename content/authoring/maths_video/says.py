@@ -5,9 +5,10 @@ chooses the reason (FOLLOW). is: 1 = A has more of it, -1 = B has more, 0 = the 
 facts that are not the cause; none = quantities that neither thing is without; with = true, but only together with the other one; tells = [q, e, words]: more of q than the other thing has, or a lot of it as the cause of the extra
 power, says e too (words: q must be named); size = figures given in the question; pick = the name alone is an answer (which tank?); fix = [mark, words, flags] on the answer as it was typed; fb = what to say to each mistake. No figure of a film stands here: only their sum and order count."""
 
-_OTHER = r"(?:the )?other (?:light )?(?:tank|one|bulb|lamp|light)s?|the other(?= (?:\||$))"
+_OTHER = r"(?:the )?other (?:light )?(?:tank|one|bulb|lamp|light)s?|the other(?= (?:is|has|was|does|only|just|\||$))"
 _BC = ["because", r"\bb[/.]c\b\.?"]
-_RUN_ON = ["$1 |, $2", r"([AB] [+-]?[#_]\w) ([AB])(?= [+-]?[#_])"]   # "even though B is wider A is deeper"
+_RUN_ON = ["$1 |, $2", r"([AB](?: (?:[!=*~@]|[+-]|[+-]?[#_]\w|[\d.]+[%$&]))+) ([AB])(?= (?:(?:[!=*~@]|[+-]) )*(?:[+-]?[#_]|\d|[!+-](?= (?:\||$))))"]   # "even though B is wider A is deeper"
+_VS = ["$2 > $1", r"(?:compared (?:to|with)|unlike) (?:the one in )?([AB])(?: \|,)? ([AB])(?= \w)"]   # "unlike the LED the bulb ..."
 _CAUSE = "because|cause|cos|coz|cuz|cus|bc|bcs|bcz|bcuz|bcoz|bcos|since"
 
 # the words every such question shares, in this order
@@ -33,7 +34,7 @@ SAID = [
     ['-', r"half(?: as)?(?: much| many)?"],
     ['$1', r"(not (?:[^| ]+ ){1,3}?)(?:as|so)(?= (?:much|many|[+-]?#. ))"],
     ['$1 =', r"(is|are|was|were|be|just|equally|about|nearly|almost) as(?= [+-][#_]\w(?! as ))"],
-    ['=', r"(?:just |exactly )?(?:(?:the )?same(?: as)?|as (?=[+-]?[#_]. as )|as (?:much|many))|equal|equals|equally|identical"],
+    ['=', r"(?:just |exactly )?(?:(?:the )?same(?: as)?|as(?= [+-][#_]. as )|as (?:much|many))|equal|equals|equally|identical"],
     ['|b', r"but|however|yet"],
     ['|k', r"although|though|despite|even if"],
     ['|h', r"while|whilst|whereas"],
@@ -52,17 +53,18 @@ SAID = [
 
 # ---------- Science 8 lesson 9.2: tank A (tall, water 2 m deep) or tank B (wide, 1 m deep)?  d depth is the cause; w width, v how much water and s size never are; u the water above; p pressure, t tall
 _UNIT = r"(?:(?:above|on|over|per|for|at|by|onto) )*(?:each|every|one|a|any|the same|unit|per) (?:(?:single|square|sq|little|small|same) )*(?:cm ?2?|m ?2|centimetre|centimeter|metre|meter|unit|bit|part|point|piece|spot|area)(?: (?:of|on|at) (?:the |its )?(?:area|surface|bottom|base|floor)| area)*"
-_AFTER_A = f"{_CAUSE}|is|was|has|have|had|having|will|would|must|does|did|do|can|got|gets|goes|holds|contains|needs|wins|as|so|but|and|or|not|than|with|at|in|to|by|then|for|if|when|while|whereas|which|where|therefore|although|though|even|due|being|also|always|should|might|definitely|obviously|means|more than|the|it|its|there"
+_AFTER_A = f"{_CAUSE}|is|was|has|have|had|having|will|would|must|does|did|do|can|got|gets|goes|holds|contains|needs|wins|as|so|but|and|or|not|than|with|at|in|to|by|then|for|if|when|while|whereas|which|where|therefore|although|though|even|due|being|also|always|should|might|definitely|obviously|means|more|less|the|it|its|there|i"
 _SIZE = "bigger|larger|smaller|wider|narrower"
 TANK = {
-    "fix": [_BC, ["$1tank A", r"([a-z,;:] )A\b(?!')", "g"], ["tank A ", r"\bA's\b"]],   # a capital A inside a sentence is the tank, not the article
+    "fix": [_BC, ["$1tank A", r"([a-z,;:] )A\b(?!')", "g"], ["tank A ", r"\bA's\b"], ["tank A", r"^\s*A tank\W*$", "g"]],   # a capital A inside a sentence is the tank, not the article
     "words": [
-        ["O", _OTHER], ["B", "(?:the )?(?:tank )*b|tankb"], ["A", rf"(?:the )?(?:tank )+a|tanka|a(?= (?:$|\||\d|(?:B|{_AFTER_A}) ))"],
-        ["$1 is $2", r"([AB]) (?:is|was) the (\w+) (?:tank|one)"], ["A |, $1", "the (deep|deeper|deepest) (?:tank|one)"], ["B", r"the (?:shallow|shallower|wide|wider)(?: (?!the )\w+)? (?:tank|one)"], ["A", r"the (?:tall|taller|narrow|narrower|thin)(?: (?!the )\w+)? (?:tank|one)"],
+        ["O", _OTHER], ["B", "(?:the )?(?:tank )*b|tankb"], ["A", rf"(?:the )?(?:tank |option |letter )+a|tanka|in a(?= (?:(?:the )?water|it) )|a(?= (?:$|\||\d|(?:B|{_AFTER_A}) ))"],
+        ["", r"(?:you|people|some|someone|many|i|we) (?:(?:might|may|would|could|first|at first|people) )*(?:think|thinks|thought|say|says|said|guess|guessed|believe) (?:(?:that|it|is|its|was) )*[AB](?= (?:\|, )?but )"], ["", r"[AB] looks? [^|]*?(?= (?:\|, )?but )"], ["|k $1", r"([AB]) looks?(?: like)?"],
+        _VS, ["$1 is $2", r"([AB]) (?:is|was) the (\w+) (?:tank|one)"], ["A |, $1", "the (deep|deeper|deepest) (?:tank|one)"], ["", r"one (?:tank|of (?:them|the tanks))(?= (?:is|has|with|contains|holds) )"], ["A |, $1", r"(?:(?:(?:the|this|that) )?tank|(?:the|this|that) one|one(?= (?:with|that|which|where|whose))) (?:(?:with|that|which|is|has|where|the|water|it|whose|more|greater|bigger|most) )+(2 ?m(?:et(?:re|er)s?)?|2\$|deep|deeper|deepest|depth)"], ["$1 A |, $2", r"(\|b) the (deepest|deeper)(?= (?:\||$))"], ["A", r"the (?:tall|taller|narrow|thin)(?: \|,)?(?: and)? (?:tall|narrow|thin) (?:tank|one)"], ["B", r"the (?:shallow|shallower|wide|wider)(?: (?!the )\w+)? (?:tank|one)"], ["A", r"the (?:tall|taller|narrow|narrower|thin)(?: (?!the )\w+)? (?:tank|one)"],
         [" either", r"\S+ or [AB]"], ["=", r"both|neither|[AB] and [AB](?= (?:\||$|are |have |both |do |will |would |= ))"],
         ["", "at (?:any|a|an|the same|one) (?:fixed |given |certain |equal )?depth|(?:at|on|to) (?:the |its )?(?:very )?(?:bottom|base)"],
         # figures: a number alone is a depth in metres
-        ["$1$", r"([\d.]+)"], ["", r"(?:goes|go|going) down(?= [\d.]+\$)"], ["$1 #d", r"(?:deep|depth)(?: (?:is|of|only|just|about|at|down))* ([\d.]+\$)"], ["$1#d", r"([\d.]+\$ )(?:deep|high|tall|down|(?:below|under) (?:the )?(?:water )?(?:surface|top))"], ["$1|, !", r"([\d.]+\$ (?:#d )?)(?:\|, )?(?:and |but )?not(?: just| only)?(?= [\d.])"],
+        ["$1$", r"([\d.]+)"], ["2$ #d", r"2\$ is (?:the )?(?:deep|deeper|deepest)(?: than 1\$)?(?= (?:\||$|so|and))"], [" either", r"1\$ is (?:the )?(?:deeper|deepest)"], ["", r"(?:goes|go|going) down(?= [\d.]+\$)"], ["$1 #d", r"(?:deep|depth)(?: (?:is|of|only|just|about|at|down))* ([\d.]+\$)"], ["$1#d", r"([\d.]+\$ )(?:deep|high|tall|down|(?:below|under) (?:the )?(?:water )?(?:surface|top))"], ["$1|, !", r"([\d.]+\$ (?:#d )?)(?:\|, )?(?:and |but )?not(?: just| only)?(?= [\d.])"],
         ["#w $1", rf"(?:base|bottom|floor)(?: area)? is (?:much |a lot |way |far )*({_SIZE})"], ["$1 #w", rf"({_SIZE}|less|more|greater) (?:base|bottom|floor)(?: area)?"],
         # how much water; the water above one unit of area is a depth
         ["+#p", "more (?:particles|molecules|collisions)(?: (?:to )?(?:collide|colliding|hit|hitting|push|pushing|bump|bumping)(?: (?:with|on|into|against|down|the|bottom|base|sides|walls))*)"],
@@ -73,11 +75,11 @@ TANK = {
         ["-#w", "narrower|narrowest|narrow|thinner|thinnest|thin|skinnier|skinny|slimmer|slim"], ["+#w", "wider|widest|wide|broader|broad"], ["#w", "how [+]#w|widths?|area|shape|diameter|size|narrowness"],
         ["+#p", "(?:pushes|pushing|push|presses|pressing|press) (?:down )?(?:on it )?(?:much |even )?(?:harder|stronger|strongly|more(?: strong(?:ly)?| hard)?)(?: down)?|(?:my |your |the )?ears? (?:will |would |can )?(?:hurt|hurts|ache|aches|pop)(?: (?:more|worse|a lot))*"], ["", "(?:pushes|pushing|push|presses|pressing|press) down(?: on (?:it|the bottom|the base))?"], ["#p", "pressures?"], ["$1", "_v ([+-]?#[pd])"],
         ["+_t", "taller|tallest|tall|higher|highest|high|longer"], ["-_t", "lower|lowest|low|shorter|short"], ["+_s", "bigger|biggest|larger|largest|big|large"], ["-_s", "smaller|smallest|small"],
-        ["$1#d", "_v ([^|#]*?[+-])_t"], ["$1#d", "([+-])_t (?:of )?(?:the )?_v"], ["$1#v", "([+-])_s (?:amounts? |quantity )?(?:of )?(?:the )?_v"],
+        ["$1 > $2 |,", r"((?:twice|two times|half|not) (?:as|so) [+-]#d) as (?:in )?([AB])(?= [a-z#])"], ["$1#d", "_v ([^|#]*?[+-])_t"], ["$1#d", "([+-])_t (?:of )?(?:the )?_v"], ["$1#v", "([+-])_s (?:amounts? |quantity )?(?:of )?(?:the )?_v"],
         ["|, ~ #d", r"(?:but )?(?:only|just) (?:the )?#d(?= (?:(?:it|is|the|of|_v|tank|water) )*(?:\||$))"], ["! ~", "makes? no difference(?: to)?|cancels out|irrelevant|unimportant|(?:has|have) nothing to do with"], ["=", "no difference"], ["~", "matters|matter|important|depends|depend|affects|affect|affected|changes|change|changing|counts|count|decides|decide|determines|determine|proportional|relies|cares"],
         ["$1 |x", r"([+-]?#[a-z]|~|\|,) (?:and |but )?not(?= (?:(?:because|on|by|of|the|its|how) )*[+-]?#[a-z] (?:(?:it|is|of|the|a|has|have|there|tanks?) )*(?:\||$))"],   # "the depth, not the width"
         *SAID, ["", "tanks?|if|bottom|base|floor|surface|top|side|body|above|below|under|inside|gives|give|giving|makes?|created?|holds?|contains|supports|carries|exerts|exert|lies|filled|full|choose|chose|pick|picked|(?:go|goes) for|right|correct|wins|sure|metres?|now|well|whole|looks?|seems?|appears|adds?|adding|dive|diving|swim|swimming|pool|sea|ocean"],
-        _RUN_ON, ["$1 |, $2", r"(\|k [^|]*?[+-]?[#_]\w) ([+-] ?#p)"]],
+        _RUN_ON, ["$1 |, $2", r"(! [AB]) ((?:! )?(?:_v )?(?:\d[\d.]*\$|(?:[+-] ?)*#[dp]))"], ["$1 |, $2", r"(! [AB]|[AB] !) ([AB])"], ["$1 |, $2", r"(> [AB]) (#p)"], ["$1 |, $2", r"(\|k [^|]*?[+-]?[#_]\w) ([+-] ?#p)"]],
     "is": {"p": 1, "d": 1, "w": -1, "t": 1, "v": -1, "s": -1, "u": 1}, "with": {"u": "d"}, "size": {"d": [2, 1]}, "pick": True, "main": "p", "need": ["d"], "none": "", "never": "wvs",
     "fb": {"p": "Width does not matter: the deeper water gives the greater pressure.", "d": "Look again: tank A has 2 m of water, tank B has 1 m.", "v": "A wide tank can hold more water and still have less pressure at the bottom."}}
 TANK_FOLLOW = {"ask": "Tank A is right. Now choose the reason.",
@@ -98,18 +100,18 @@ BULB = {
     "words": [
         ["O", _OTHER], ["B", rf"(?:(?:the|an?|this|that|these|those|modern|white|new|newer) )*(?:leds?|light emitting diodes?){_ONE}?|(?:the )?(?:modern|new|newer){_ONE}"], ["B", rf"B(?: (?:white|modern|new|energy|saving|(?:type|kind|sort)s? of))*{_ONE}"],
         ["A", rf"(?:(?:the|an?|this|that|these|those|old|older|normal|ordinary|traditional|white|hot|(?:type|kind|sort) of) )*(?:(?:tungsten|filament|incandescent)(?: (?:filament|light))?{_ONE}?|(?:light )?(?:bulbs?|lamps?)|(?:old|older) ones?)"],
-        ["> $1", "like ([AB])"], ["$1%", r"(\d+) (?:(?:j|joules?|units?) )?(?:out of|of|in|from) (?:(?:every|each|the|a) )?(?:100|hundred)(?: (?:j|joules?|units?))?(?: of (?:energy|electricity))?"],
+        _VS, ["$1 |,", "([AB]) (?:is|are) not like [AB]"], ["> $1", "like ([AB])"], ["$1%", r"(\d+) (?:(?:j|joules?|units?) )?(?:out of|of|in|from) (?:(?:every|each|the|a) )?(?:100|hundred)(?: (?:j|joules?|units?))?(?: of (?:energy|electricity))?"],
         ["", "what (?:it|they) (?:takes?|uses?|gets?)(?: in)?"], ["+#p", "(?:put|puts|putting|feed|feeds)(?: in)?(?: much| far| a lot)? more(?: (?:energy|electricity|power|current))?(?: in)?"], ["#h", "(?:that |which )?(?:(?:we|you|people) do not|nobody|no one) (?:wants?|needs?)"],
         # said in the question already, or about nobody
         ["", rf"(?:(?:to|can|must) )*(?:give|gives|giving|make|makes|making|produce|produces|get|have) (?:out |off |us )?{_SAME}|(?:for|with|at) {_SAME}|(?:from|with|for) (?:the )?same (?:amount of )?(?:energy|electricity|power)|(?:do|does|doing) the same (?:job|thing)|for (?:every|each) (?:joule|unit)(?: of (?:energy|electricity|power))?(?: put)?(?: in)?|(?:in|from) (?:this|the) (?:example|table|picture|video|film|lesson)"],
         ["#h > #l", r"(?:heat|thermal energy) (?:\|, )?(?:and )?not (?:(?:in|into|to|as) )*light"], ["#l", "lights?|usefully|useful"], ["-#t", "(?:only |just )?(?:gets |get )?(?:slightly |a bit |a little )warm|(?:only|just) (?:gets |get )?warm"],
         ["#h", "thermal (?:energy )?stores?|heats|heated|heating|heat|thermal|wastes|wasted|wasting|waste|loses|losing|lose|lost|loss|dissipates|dissipated|warms|warming|warmth|surroundings|air|room|heet|wasts?|waist(?:s|ed)?"], ["", "like(?= (?:(?:an?|the) )*#h)"], ["+#h", "wasteful"], ["+#t", "hotter|hot|warmer|warm"], ["-#t", "cooler|cool|colder|cold"],
-        ["+#e", f"(?:better|best|good|great) at {_AT}|efficient"], ["-#e", f"(?:worse|worst|bad|poor) at {_AT}|inefficient"], ["#e", "efficiency"], ["$2 |, $1 |, $2", "((?:less |more |very )?[+-]#[eht]) ([AB])"], ["+#g", "better|best|good"], ["-#g", "worse|worst|bad"],
+        ["+#e", f"(?:better|best|good|great) at {_AT}|efficient"], ["-#e", f"(?:worse|worst|bad|poor) at {_AT}|inefficient"], ["#e", "efficiency"], ["+#e", "(?:better|best|good|great) #e"], ["-#e", "(?:worse|worst|bad) #e"], ["$2 |, $1 |, $2", "(?:an?|the) ((?:less |more |very )?[+-]#[eht]) ([AB])"], ["+#g", "better|best|good"], ["-#g", "worse|worst|bad"],
         ["", r"(?:to be )?(?:just )?as bright(?: as B)?|(?:is|are|being|gets) used|(?:needs|need) to(?= (?:get|be|become|heat|go) )|(?:uses|use|used|using)(?= [^|#]*#[he][^|#]*?(?:\||$| (?:so|and|but|because|which|therefore|whereas|while) ))"],
         ["$1", r"((?:needs?|takes?|requires?) (?:(?:so|much|a lot|lots) )*more (?:energy|power|electric|electricity|watts)) to (?:make|give|produce|get|create|emit)(?: out| off)? (?:(?:the|its|any|some|enough|that|this) )*#l"], ["#p", "needs|need|needed|needing|uses|use|used|using|takes|take|requires|require|consumes"],
         ["+#b", "brighter|bright"], ["-#b", "dimmer|dim"], ["#b", "brightness"], ["@", "rest|remainder"], ["* +", "most(?: of)?|(?:majority|bulk)(?: of)?|(?:nearly|almost) all|mostly|mainly|(?:more than|over) half"], ["+", rf"(?:bigger|biggest|larger|largest|large|big|huge){_PART}"], ["-", rf"(?:smaller|smallest){_PART}"],   # a bulb that is bigger is no reason
         *SAID, ["", "supplied|energy|electrical|electric|electricity|power|input|output|share|proportion|fraction|percentage|part|portion|joules?|watts?|visible|wire|inside|glows?|glowing|itself|white|other|form|forms|total|leaving|leaves|turns|turned|turning|turn|converts|converted|converting|convert|transfers|transferred|transferring|transfer|changes|changed|changing|change|transforms|transformed|gives|given|giving|give|makes|making|made|make|produces|producing|produced|produce|releases|released|releasing|release|emits|emitted|radiates|sends|creates|creating|put|puts|current|spreads|escapes|people|everyone|buys?|bought|prefer|choose"],
-        _RUN_ON, ["$1#h", r"([+-]?)#t(?= > #l)"], ["$1#h", r"([+-]?)#t(?= [^|]*#h)"], ["$1#h", r"(#h [^|]*?[+-]?)#t"], ["$1 |, $2", r"(> [AB]) ([+-]#.)"], ["$1 |r #p", r"(#h) #p(?= (?:[+-]|\d|[AB]|\||$))"], ["$1 |,", r"(\d[\d.]*% [#_][hle])(?= \d[\d.]*%)"]],   # run on: "not efficient like the LED it gets hot", "wastes heat it needs more", "15% light 85% heat"
+        _RUN_ON, ["$1#h", r"([+-]?)#t(?= > #l)"], ["$1#h", r"([+-]?)#t(?= [^|]*#h)"], ["$1#h", r"(#h [^|]*?[+-]?)#t"], ["$1 |, $2", r"([+-] ?#[hlet](?: #[hlet])*) ([+-] ?#[hlet])"], ["$1 |, $2", r"(> [AB]) ([+-]#.)"], ["$1 |r #p", r"(#h) #p(?= (?:[+-]|\d|[AB]|\||$))"], ["$1 |,", r"(\d[\d.]*% [#_][hle])(?= \d[\d.]*%)"]],   # run on: "not efficient like the LED it gets hot", "wastes heat it needs more", "15% light 85% heat"
     "is": {"h": 1, "t": 1, "l": -1, "e": -1, "p": 1, "b": 0, "g": -1}, "main": "e", "need": ["ht", "el"], "none": "hl", "never": "", "tells": ["h", "e", "heat|heet|hot|warm|therm|cool|cold"],
     "fb": {"h": _HOT, "t": _HOT, "e": _USEFUL, "l": _USEFUL, "p": "Read the question again: for the same light the tungsten bulb takes in more power.", "b": "The two lamps give the same amount of light."}}
 BULB_FOLLOW = {"ask": "Now choose the two reasons.", "lines": [

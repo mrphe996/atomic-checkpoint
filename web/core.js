@@ -222,6 +222,7 @@
       return { rec: go, free: review || go !== r };
     });
   }
+  const banked = (st, id) => Object.entries(st.drill || {}).some(([k, r]) => k.endsWith(':' + id) && r.done && !r.extra);   // done in the Question Bank: its points are counted (TestRules.xpOfState), so Practice promises none
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)
@@ -361,10 +362,10 @@
   const nextForm = st => TestRules.nextForm(attempts(st).length);
   const remKey = (a, qid) => `rem${a.n}:${qid}`;
   const remLeft = (st, a) => (a.remed || []).filter(id => !((st.rem[remKey(a, id)] || {}).done));
-  function testState(st) {
+  function testState(st, miss = missingForTest(st)) {   // Tests & exams asks it for every unit, with what is still to do there
     if (S.guest) return { state: 'guest' };
     if (!S.sub.active || freeMode()) return { state: 'paywall', free: freeMode() };
-    const miss = missingForTest(st); if (miss.length) return { state: 'locked', miss };
+    if (miss.length) return { state: 'locked', miss };
     const la = lastAttempt(st);
     if (passed(st)) return { state: 'passed', last: la };
     if (!la) return { state: 'ready', form: 'A' };
@@ -481,7 +482,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, PREVIEW, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    stopRec, openDrill, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,

@@ -78,6 +78,15 @@ test('the part to watch again starts where it is explained, ends at the question
       if (!(a < b && b <= t)) say('order'); else if (t > first && !(a > 0)) say('from 0'); else if (b - a < 8 && !(lv.rev || {})[x.id]) say('too short'); else if (b - a > 125) say('too long'); } }
   assert.equal(n, 5254); assert.deepEqual(bad.slice(0, 12), [], `${bad.length} of ${n}`);
 });
+test('English: the part to watch again says the right answer when the film said it (independent check of 25 Dec 2026: 363 of 543 questions of Stages 1-5 did not)', () => {
+  const SMALL = /^(the|and|for|with|that|this|these|those|she|they|you|your|his|her|our|their|been|does|did|not|yes|from|than|then|because|very|can|will|would|there|here|what|which|who|when|where|why|how|has|have|had|one|two|but|about|into|out|down|all|some|more|most|are|was|were|its)$/;
+  const key = t => new Set((String(t).toLowerCase().replace(/[’']/g, '').match(/[a-z]{3,}|\d+/g) || []).filter(w => !SMALL.test(w)).map(w => w.replace(/(ing|ed|es|s|ly)$/, ''))), late = []; let n = 0;
+  for (const { f, id, lv, stops } of films) { if (!/^stage2/.test(f)) continue;
+    for (const x of stops) { if (x.look || x.clip || !x.q.options) continue; const right = x.q.options.filter(o => o.ok).map(o => o.t).join(' '), [a, b] = S.filmPart(lv, x.id), said = (from, to) => lv.captions.filter(c => c[0] >= from - 0.35 && c[0] < to).map(c => key(c[1]));
+      const ask = key(x.q.prompt), tap = /^Tap the picture/.test(x.q.prompt), need = [...key(right)].filter(w => tap || !ask.has(w)); if (!need.length) continue; n++;
+      if (said(a, b).some(s => need.some(w => s.has(w)))) continue;   // the part has a word of the answer
+      const near = said(0, a).filter(s => need.every(w => s.has(w)) && (tap || [...ask].filter(w => s.has(w)).length * 2 >= ask.size)); if (near.length) late.push(`${f} ${id} ${x.id} "${right}": shown ${a}-${b}`); } }
+  assert.ok(n > 1500, `only ${n} questions looked at`); assert.deepEqual(late, []); });
 test('a mark a person chose stands; without one the chapter after the question before; without chapters that question', () => {
   const lv = { times: { a: 40, b: 100, c: 108 }, chapters: [[7, "Today's lesson"], [20, 'New words'], [38, 'Pause question'], [44, 'What it means'], [60, 'How to make it'], [97, 'Pause question']] };
   assert.deepEqual(['a', 'b', 'c'].map(k => S.filmPart(lv, k)), [[20, 40], [44, 100], [44, 108]]);

@@ -23,7 +23,7 @@ def ask(prompt, right, *wrong, why, fig=None):
 
 
 def alone(prompt, done, fig=None, model=None): return {"do": done, "prompt": prompt, **({"fig": fig} if fig else {}), **({"model": model} if model else {})}
-def card(stage, lesson, at, *qs, clip=None, say=None): CARDS.append((stage, lesson, at, qs, clip, say))
+def card(stage, lesson, at, *qs, clip=None, say=None, see=None): CARDS.append((stage, lesson, at, qs, clip, say, see))   # see: a look() before the questions
 def stop(stage, lesson, n, at, q, clip=None, look=None): STOPS.append((stage, lesson, n, at, q, clip, look))
 def look(text, fig, *say, done=None, first=True): return {"t": text, "fig": fig, **({"say": list(say)} if say else {}), **({"do": done} if done else {}), **({"first": True} if first else {})}   # first: it opens by itself before the question
 def chapters(stage, lesson, **names): NAMES[stage, lesson] = names["to"]
@@ -92,8 +92,8 @@ card(12, "10.2", 104.01, ask("57 is close to 60. 23 is close to 20. About how ma
      ask("Kiko wrote one more. Which one is wrong?", "23 − 57 = 34", ("57 − 23 = 34", "57 take away 23 is 34. This one is right."), ("23 + 34 = 57", "23 and 34 make 57. This one is right."), why="57 is the biggest number, so both take aways start with 57."))
 card(12, "12.1", 84.6, ask("Count in fives round to the 4: 5, 10, 15, 20. The long hand shows 20 minutes. Which digital clock matches?", "04:20", ("04:04", "The long hand on 4 means 20 minutes, not 4."), ("05:20", "The short hand is just past 4, so the hour is 4."), why="The hour is 4 and the long hand shows 20 minutes: 04:20.", fig=clock(4, 20)),
      ask("Now the long hand is on 5. Which digital clock matches?", "04:25", ("04:05", "The long hand on 5 means 25 minutes, not 5."), ("04:20", "Count one more five: 20, 25."), why="5, 10, 15, 20, 25 minutes: 04:25.", fig=clock(4, 25)))
-card(12, "13.1", 42.64, ask("Read the scale. It shows grams, and each mark is 100 g more. What is the mass?", "300 g", ("3 g", "Each mark is 100 g, not 1 g."), ("200 g", "Look at the pointer again: it is on the next mark."), why="The pointer is on 300. The mass is 300 g.", fig={"kind": "meter", "max": 500, "value": 300, "unit": " ", "minor": 100, "major": 100}),
-     ask("What do we measure in degrees Celsius?", "temperature", ("mass", "We measure mass in grams and kilograms."), ("capacity", "We measure capacity in millilitres and litres."), why="Temperature is measured in degrees Celsius (°C)."))
+card(12, "13.1", 42.64, ask("Read the scale. It shows grams, and each mark is 100 g more. What is the mass?", "300 g", ("3 g", "Each mark is 100 g, not 1 g."), ("200 g", "Look at the pointer again: it is on the next mark."), why="The pointer is on 300. The mass is 300 g.", fig={"kind": "meter", "max": 500, "value": 300, "unit": "g", "minor": 100, "major": 100}))
+card(12, "13.1", 98.25, ask("What do we measure in degrees Celsius?", "temperature", ("mass", "We measure mass in grams and kilograms."), ("capacity", "We measure capacity in millilitres and litres."), why="Temperature is measured in degrees Celsius (°C)."))
 WARM = lambda v: {"kind": "thermometer", "min": 10, "max": 30, "value": v, "minor": 5, "major": 10}
 stop(12, "13.1", 3, 94.02, ask("Read the thermometer. Each mark is 5 degrees more. What is the temperature?", "25 °C", ("21 °C", "One mark is 5 degrees more, not 1."), ("20 °C", "The red line is one mark above 20."), why="One mark above 20 is 25. The temperature is 25 °C.", fig=WARM(25)),
      look=look("Look at the top of the red line. It is at 20, so the temperature is 20 °C. When it gets warmer, the line goes up. One mark up is 5 degrees more.", WARM(20)))
@@ -145,7 +145,8 @@ card(25, "4.2", 115.27, ask("Say which person a pilot is. Which sentence is righ
 card(25, "4.4", 108.66, ask("Somebody makes the cakes. We do not say who. Which sentence is right?", "The cakes are made from sticky rice.", ("The cakes make from sticky rice.", "The cakes do not make anything. Use are made."), ("The cakes is made from sticky rice.", "More than one cake: are."), why="are + past participle: are made."))
 card(25, "6.1", 116.19, {"type": "match", "prompt": "‘First, we found a clue. We also found a map, but it was wet, so we dried it.’ Match each word with its job in these sentences.", "pairs": [{"l": "first", "r": "shows the order"}, {"l": "also", "r": "adds one more thing"}, {"l": "but", "r": "shows a contrast"}, {"l": "so", "r": "shows a result"}],
      "hint": "What came at the start? What did they find too? A map helps you, a wet map does not: which word joins these two? What did they do then?", "reason": "First shows the order and also adds the map. But shows a contrast: a map is useful, a wet one is not. So shows the result: they dried it.", "fig": pics("clue", "map")},
-     ask("‘The cave was small, but it was warm.’ Nothing went wrong here. What does but show?", "a contrast", ("a problem", "Small and warm: nothing is wrong. The two ideas are different."), ("a result", "The cave is not warm because it is small. For a result, use so."), why="But joins two different ideas: small, but warm. Sometimes the second idea is a problem, sometimes it is good news."))
+     ask("‘The cave was small, but it was warm.’ Nothing went wrong here. What does but show?", "a contrast", ("a problem", "Small and warm: nothing is wrong. The two ideas are different."), ("a result", "The cave is not warm because it is small. For a result, use so."), why="But joins two different ideas: small, but warm. Sometimes the second idea is a problem, sometimes it is good news."),
+     see=look("Small words show how ideas go together. ‘I like cats. I also like dogs.’ – also adds one more thing. ‘I was tired, but I was happy.’ – but shows a contrast: the two ideas are different. ‘It was cold, so we went in.’ – so shows a result.", pics("cat", "dog")))
 card(25, "6.5", 131.69, ask("‘I am thirsty,’ said Amina. How do you report this?", "Amina said that she was thirsty.", ("Amina said that I am thirsty.", "Change I to she and am to was."), ("Amina said that she is thirsty before.", "The verb goes one step back: is → was."), why="I → she, am → was: Amina said that she was thirsty."))
 card(25, "7.1", 114.48, ask("Which sentence is a fact that you can check?", "I know that the Romans built roads.", ("I think that their roads were impressive.", "Impressive is what somebody thinks: an opinion."), ("I believe that maps make history easier.", "This is what somebody believes: an opinion."), why="You can check in a history book that the Romans built roads."),
      ask("Which words can come after ‘I think that …’?", "Roman roads were useful", ("useful Roman roads", "After that, you need a subject and a verb."), ("the roads useful", "The verb is missing: were."), why="that + subject + verb: I think that Roman roads were useful. Now say your own opinion with I think that."))
@@ -248,11 +249,12 @@ def main():
         assert not line or s["rd"]["paras"][0].startswith(line), sid; s.setdefault("fnotes", []).append({"from": a, "to": b, "t": text, "y": y})   # y: under the lines of the film, above its subtitle
     for (st, sid), names in NAMES.items():
         lv = load(st, sid)["lv"]; lv["chapters"] = [[a, names.get(b, b)] for a, b in lv["chapters"]]; assert set(names.values()) <= {b for _, b in lv["chapters"]}, (st, sid)
-    for st, sid, at, qs, clip, say in CARDS:
+    for st, sid, at, qs, clip, say, see in CARDS:
         s = load(st, sid); lv = s.get("lv"); c = {}
         if at is not None: pause(lv, at, (st, sid)); c["t"] = at
         if clip: c["clip"] = film(st, clip)
         if say: c["say"] = say
+        if see: c["look"] = see
         n = sum(len(x["qs"]) for x in s.get("cards", []) if "was" not in x)
         c["qs"] = [{"id": f"{code(st, sid)}c{n + k + 1:02d}", **q} for k, q in enumerate(qs)]
         s.setdefault("cards", []).append(c)

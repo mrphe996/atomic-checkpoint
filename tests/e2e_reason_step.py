@@ -20,6 +20,7 @@ with sync_playwright() as p:
     pg.evaluate(SHOW, tank); typed('Tank A because it is deeper'); s = state(); ok(s['done'] == 1 and s['score'] == 1 and not s['step'], 'Tank A with a right reason: full marks at once')
     pg.evaluate(SHOW, tank); typed('Tank B'); s = state(); ok(not s['step'] and s['tries'] == 1 and 'Width does not matter' in s['t'], 'Tank B is wrong and hears why')
     pg.evaluate(SHOW, tank); typed('Tank A because depth does not matter'); s = state(); ok(s['step'] and s['tries'] == 0 and s['done'] == 0, 'Tank A with a reason that is not known: choose the reason, no try is used')
+    ok(pg.evaluate("(() => { const a = document.activeElement, b = document.querySelector('#tq .whybox'); return b.contains(a) && b.innerText.startsWith(a.innerText.trim().slice(0, 12)) && a.innerText.length > 5; })()"), 'the keyboard and the screen reader are at the first words of the step')
     check(); ok('Choose a reason first' in state()['t'], 'an empty choice is asked for')
     pick('tank A holds more water.'); check(); s = state(); ok(s['tries'] == 1 and s['done'] == 0 and 'less pressure at the bottom' in s['t'], 'a wrong reason explains itself')
     pick('the water in tank A is deeper.'); check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, f"then the right one: done, half ({s['score']})")
@@ -49,6 +50,11 @@ with sync_playwright() as p:
     pg.evaluate(SHOW, [num, 0]); typed('4'); pg.fill('#tq input', '6'); pg.evaluate(AGAIN); check(); ok(state()['tries'] == 2, 'a number changed but not yet checked before the card was drawn again counts as a new answer')
     pg.evaluate(SHOW, ['stage24-unit02', 'e4u02s1k01']); wrong = pg.evaluate("R.q.options.findIndex(o => !o.ok)"); tap = lambda i: pg.click(f'#tq .opt[data-oi="{i}"]')
     tap(wrong); check(); check(); pg.evaluate(AGAIN); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'English: the same wrong option checked again costs no try'); tap(pg.evaluate("R.q.options.findIndex(o => o.ok)")); check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, 'English: another option counts')
+    # the same answer given in another order: ticks, labels, a space typed after the word (independent check, 25 Dec 2026)
+    pg.evaluate(SHOW, [dict(id='t2', type='multi', fixed=True, prompt='Which are even?', options=[dict(t='1'), dict(t='2', ok=True), dict(t='3'), dict(t='4', ok=True)], diff='M', obj='O1'), 0]); tap(0); tap(2); check(); tap(0); tap(0); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'two options ticked in another order: the same answer, no try'); [tap(i) for i in range(4)]; check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, 'other options count')
+    q = pg.evaluate("(async () => (await (await fetch('content/stage7-unit03.json')).json()).sections.flatMap(s => s.req).find(q => q.type === 'label'))()"); pg.evaluate(SHOW, [q, 0]); K = list(q['spots']); V = [q['spots'][k] for k in K]; sel = pg.locator('#tq .selgrid select')
+    [sel.nth(i).select_option(V[(i + 1) % len(K)]) for i in range(len(K))]; check(); a = state()['tries']; sel.nth(0).select_option(''); sel.nth(0).select_option(V[1 % len(K)]); check(); s = state(); ok(a == s['tries'] == 1, f'a label taken off and put back on the same place: the same answer ({len(K)} labels)')
+    pg.evaluate(SHOW, tank); typed('Tank B'); typed('Tank B '); s = state(); ok(s['tries'] == 1, 'a space after the same words: the same answer')
     # in the film
     pg.evaluate("document.querySelector('#tq').remove()"); pg.evaluate(SIGNUP); pg.wait_for_timeout(1200)
     film = "(async () => { if (Core.STAGE !== 8) await Core.switchStage(8); await Core.switchUnit(9); location.hash = '#x'; setTimeout(() => { location.hash = '#v-9-2'; }, 60); })()"

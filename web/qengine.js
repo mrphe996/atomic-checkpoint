@@ -424,12 +424,14 @@
     // the reason typed is not one the marker knows: it is not counted as a try, the learner chooses the reason instead (q.follow, REASON-STEP-01); follow.first is asked too when the main point is not clear
     let picks = null; const full = (l, o) => l.t.replace(/…$/, '') + o.t;   // "The pressure is greater because …" and "the water is deeper."
     // the answer that was just marked wrong, typed or chosen; after "Watch again" or a reload it is known from the record (DOUBLE-CHECK-01)
-    let lastBad = rec.tries === 1 && rec.firstWrong != null ? JSON.stringify(rec.firstWrong) : null; const given = () => JSON.stringify(picks ? picks.map(x => x.api.get()) : api.get());
+    // … and whatever was pressed first: options ticked, points plotted, labels placed
+    const same = v => JSON.stringify(Array.isArray(v) ? (q.type === 'multi' ? [...v].sort() : v) : v && v.pts ? [v.pts.map(String).sort(), v.f] : v && typeof v === 'object' ? Object.entries(v).sort() : typeof v === 'string' ? v.trim() : v);
+    let lastBad = rec.tries === 1 && rec.firstWrong != null ? same(rec.firstWrong) : null; const given = () => picks ? JSON.stringify(picks.map(x => x.api.get())) : same(api.get());
     function askWhy(sure, kept) {
-      const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; whyBox.append(el('b', {}, (L === F.lines ? F : F.first).ask));
+      const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; const lead = el('b', { tabindex: '-1' }, (L === F.lines ? F : F.first).ask); whyBox.append(lead);
       picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
         whyBox.append(el('p', { class: 'qp' }, l.t), box); return { l, p, api: renderBody(p, box, { seed: o.seed, resp: k < 0 ? null : k, live: true, onChange() { } }) }; });
-      fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; if (kept) return; o.save && o.save(rec); whyBox.scrollIntoView({ block: 'nearest' });
+      fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; if (kept) return; o.save && o.save(rec); lead.focus({ preventScroll: true }); whyBox.scrollIntoView({ block: 'nearest' });   // a screen reader hears what is asked now
     }
     const whyMark = () => { const m = picks.map(x => grade(x.p, x.api.get())); return m.every(x => x.answered) ? { ok: m.every(x => x.ok), answered: true, fb: m.filter(x => !x.ok).flatMap(x => x.fb), hits: m.map(x => x.ok) } : { answered: false, fb: [picks.length > 1 ? 'Choose one answer in each part.' : 'Choose a reason first.'] }; };
     const shut = () => { api.lock(); (picks || []).forEach(x => { x.api.lock(); x.api.markOpts(); }); };

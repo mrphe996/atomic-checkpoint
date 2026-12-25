@@ -253,8 +253,8 @@
   F.meter = (o) => {
     const max = o.max || 1, v = o.value || 0, unit = o.unit || 'A', cx = 240, cy = 230, R = 150, a0 = Math.PI * 0.85, a1 = Math.PI * 0.15;
     const ang = x => a0 - (a0 - a1) * x / max; let s = `<rect x="40" y="40" width="400" height="250" rx="16" fill="#fff" stroke="${C.ink}" stroke-width="3"/>`;
-    const step = o.minor || max / 20; for (let x = 0; x <= max + 1e-9; x += step) { const a = ang(x), big = Math.abs(x / (o.major || max / 5) - Math.round(x / (o.major || max / 5))) < 1e-6; s += L(cx + R * Math.cos(a), cy - R * Math.sin(a), cx + (R - (big ? 18 : 9)) * Math.cos(a), cy - (R - (big ? 18 : 9)) * Math.sin(a), { w: big ? 2.5 : 1.2 }); if (big) s += T(cx + (R - 34) * Math.cos(a), cy - (R - 34) * Math.sin(a) + 5, +x.toFixed(3), { size: 13 }); }
-    const a = ang(v); s += L(cx, cy, cx + (R - 6) * Math.cos(a), cy - (R - 6) * Math.sin(a), { w: 3, c: C.red, cap: 1 }) + `<circle cx="${cx}" cy="${cy}" r="9" fill="${C.ink}"/>` + T(cx, cy - 40, unit, { size: 26, bold: true });
+    const step = o.minor || max / 20; for (let x = 0; x <= max + 1e-9; x += step) { const a = ang(x), big = Math.abs(x / (o.major || max / 5) - Math.round(x / (o.major || max / 5))) < 1e-6; s += L(cx + R * Math.cos(a), cy - R * Math.sin(a), cx + (R - (big ? 18 : 9)) * Math.cos(a), cy - (R - (big ? 18 : 9)) * Math.sin(a), { w: big ? 2.5 : 1.2 }); if (big) s += T(cx + (R + 24) * Math.cos(a), cy - (R + 24) * Math.sin(a) + 7, +x.toFixed(3), { size: 19 }); }   // the numbers stand outside the arc and the unit under the hub: the needle never covers them
+    const a = ang(v); s += L(cx, cy, cx + (R - 6) * Math.cos(a), cy - (R - 6) * Math.sin(a), { w: 3, c: C.red, cap: 1 }) + `<circle cx="${cx}" cy="${cy}" r="9" fill="${C.ink}"/>` + T(cx, cy + 44, unit, { size: 26, bold: true });
     return { svg: W(s), a: {} };
   };
   // thermometer reading (vertical scale)
