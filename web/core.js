@@ -193,10 +193,11 @@
   const unitSeconds = n => ((S.states[unitId(n)] || {}).time) || 0;
   const totalSeconds = () => Object.entries(S.states || {}).filter(([k]) => k.startsWith(`stage${STAGE}-`)).reduce((a, [, x]) => a + ((x && x.time) || 0), 0);
   const estMinutes = n => (((INDEX && INDEX.units.find(u => u.n === n)) || {}).est) || 0;
+  let saving = null;   // the last save on its way to the server
   function flush() {
-    const st = cur(); if (!st || !dirty) return; dirty = false;
-    if (S.guest) { try { localStorage.setItem(gkey(), JSON.stringify(strip(st))); } catch (e) { } return; }
-    Backend.saveProgress(st.id, UNIT(), strip(st)).catch(() => { dirty = true; }); // attempts live on the server
+    const st = cur(); if (!st || !dirty) return saving; dirty = false;
+    if (S.guest) { try { localStorage.setItem(gkey(), JSON.stringify(strip(st))); } catch (e) { } return null; }
+    return saving = Backend.saveProgress(st.id, UNIT(), strip(st)).catch(() => { dirty = true; }); // attempts live on the server
   }
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
@@ -207,6 +208,7 @@
   const secs = () => C.sections;
   const sec = id => C.sections.find(s => s.id === id);
   const vstate = (st, sid) => (st.video[sid] = st.video[sid] || { pos: 0, stops: {}, completed: false });
+  const stopRec = (vs, id) => (vs.stops[id] = vs.stops[id] || Object.assign({ tries: 0 }, vs.completed ? { extra: true } : null));   // a question new to a finished lesson is review: it earns no XP (JOBS-XP-01)
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)
@@ -317,6 +319,7 @@
 
   /* ---------- exam room clock (the server keeps the official start time) ---------- */
   async function startClock(unit, form) {
+    await flush();   // the server looks at the saved work before it starts the clock
     const r = await Backend.startTest({ learnerId: cur().id, unit, form });
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
     return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
@@ -391,7 +394,7 @@
   function xp(st) {
     let x = 0;
     C.sections.forEach(s => {
-      const vs = vstate(st, s.id); s.stops.forEach(t => { const r = vs.stops[t.id]; if (r && r.done) x += r.ok && r.tries === 1 ? 10 : 5; });
+      const vs = vstate(st, s.id); Object.values(vs.stops).forEach(r => { if (r && r.done && !r.extra) x += r.ok && r.tries === 1 ? 10 : 5; });   // as TestRules.xpOfState: what was earned with an earlier film stays, review adds nothing
       if (vs.completed) x += 20;
       s.req.concat(s.prac, s.adv, (s.reserve || []).filter(q => q.pool !== 'more')).forEach(q => {   // a question moved to reserve keeps its XP
       const r = st.items[q.id]; if (r && r.done) x += Math.round((r.score || 0) * 10) + 2 + (q.adv && r.ok ? 10 : 0); });
@@ -419,7 +422,8 @@
 
   /* ---------- next activity ---------- */
   function nextActivity(st) {
-    for (const s of secs()) {
+    const k = S.guest ? Math.max(0, secs().findIndex(s => canOpen(s.id))) : 0;   // a guest starts with the open topic, also where lesson 1.0 comes before it
+    for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);
       if (lock) { if (lock.guest) return { label: `Sign up free to unlock topic ${s.id}`, route: 'signup' }; if (lock.paywall) return { label: 'Unlock the rest of Cambridge Stage 7', route: 'pricing' }; break; }
       if (!videoDone(st, s)) return { label: isRead(s) ? `Read the section ${s.id} lesson` : `Watch the section ${s.id} video`, route: 'v-' + s.id.replace('.', '-') };
@@ -464,7 +468,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    stopRec, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,

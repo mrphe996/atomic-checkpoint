@@ -28,6 +28,36 @@ export async function isTester(learnerId, f) {
   try { const r = await db(`testers?learner_id=eq.${learnerId}&select=learner_id`, {}, f); return Array.isArray(r) && r.length > 0; } catch (e) { return false; }
 }
 
+// Who may sit this paper now. The clock (start-test) and the answers (submit-test) ask the same question, so no clock starts for a paper that cannot be handed in (GATE-START-01).
+// sent: the same answers sent twice are answered before the rules of a new sitting.
+export async function gate(user, learner, learnerId, unit, form, pack, f, sent = () => null) {
+  const tester = await isTester(learnerId, f), no = (error, more) => ({ no: [409, { error, ...more }] });
+  // courses are bought once (no subscription): access is the learner's active enrolment
+  if (!(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f))) return { no: [402, { error: 'not_enrolled' }] };
+  // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
+  if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return no('practised');
+  const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1];
+  const same = sent(prev); if (same) return { no: same };
+  if (last && last.status === 'pending') return no('awaiting_marking');
+  if (pack.final) {
+    if (!pack.papers[form]) return no('wrong_paper');
+    if (prev.some(r => r.form === form)) return no('paper_done');
+    const xp = await learnerXp(learnerId, f);
+    if (!tester && Rules.levelOf(xp) < pack.level) return no('level_required', { level: pack.level, have: Rules.levelOf(xp) });
+    return { prev, state: {} };
+  }
+  const prog = await db(`progress?learner_id=eq.${learnerId}&unit=eq.${unit}&select=state`, {}, f), state = (prog[0] && prog[0].state) || {};
+  const missing = Rules.missingForTest(pack.content, state, unit);
+  if (missing.length && !tester) return no('locked', { missing });
+  if (prev.some(r => r.status === 'final' && r.passed)) return no('already_passed');
+  if (last && last.status === 'final' && !last.passed) {
+    const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done);
+    if (left.length && !tester) return no('review_first', { left });
+  }
+  const expected = Rules.nextForm(prev.length);
+  return form === expected ? { prev, state } : no('wrong_paper', { expected });
+}
+
 export async function handle(req, f = fetch) {
   if (req.method !== 'POST') return [405, { error: 'method' }];
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
@@ -36,38 +66,10 @@ export async function handle(req, f = fetch) {
   const leaves = Math.max(0, Math.min(99, Math.floor(Number((meta || {}).leaves) || 0))), autoSub = !!(meta && meta.auto);
   if (!answers || typeof answers !== 'object' || !clientKey || String(clientKey).length > 64) return [400, { error: 'bad_request' }];
   const learner = await ownsLearner(user.id, learnerId, f); if (!learner) return [403, { error: 'not_your_learner' }];
-  // courses are bought once (no subscription): access is the learner's active enrolment, checked below
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
-  if (!(await hasStage(learner, unit, f)) && !(await isTester(learnerId, f)) && !(await isStaff(user.id, f))) return [402, { error: 'not_enrolled' }];
-  // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
-  if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return [409, { error: 'practised' }];
-
-  const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f);
-  const same = prev.find(r => r.client_key === clientKey);
-  if (same) return [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(pack.papers[same.form]), duplicate: true }];
-
-  const last = prev[prev.length - 1];
-  if (last && last.status === 'pending') return [409, { error: 'awaiting_marking' }];
-  let state = {};
-  const tester = await isTester(learnerId, f);
-  if (pack.final) {
-    if (!pack.papers[form]) return [409, { error: 'wrong_paper' }];
-    if (prev.some(r => r.form === form)) return [409, { error: 'paper_done' }];
-    const xp = await learnerXp(learnerId, f);
-    if (!tester && Rules.levelOf(xp) < pack.level) return [409, { error: 'level_required', level: pack.level, have: Rules.levelOf(xp) }];
-  } else {
-    const prog = await db(`progress?learner_id=eq.${learnerId}&unit=eq.${unit}&select=state`, {}, f);
-    state = (prog[0] && prog[0].state) || {};
-    const missing = Rules.missingForTest(pack.content, state, unit);
-    if (missing.length && !tester) return [409, { error: 'locked', missing }];
-    if (prev.some(r => r.status === 'final' && r.passed)) return [409, { error: 'already_passed' }];
-    if (last && last.status === 'final' && !last.passed) {
-      const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done);
-      if (left.length && !tester) return [409, { error: 'review_first', left }];
-    }
-    const expected = Rules.nextForm(prev.length);
-    if (form !== expected) return [409, { error: 'wrong_paper', expected }];
-  }
+  const { no, prev, state } = await gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
+    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(pack.papers[same.form]), duplicate: true }]; });
+  if (no) return no;
 
   // exam-room timing: from the moment the paper was opened
   const limit = (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60;
