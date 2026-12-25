@@ -347,15 +347,16 @@ for st, sid, *lines in (
     (7, "13.1", (110.4, 118, "Plate = crust + the stiff top of the mantle: together about 100 km thick.", 55, "The plates are about 100 kilometres thick")),
     (7, "14.2", (48.1, 51.6, "Earth turns: coasts pass through both bulges.", 73, "two high tides and two low tides in a lunar day")),
     (8, "1.1", (226, 230.8, "1, 2, 3 are energy sources, not a fixed order.", 75, "So we need a balance of all nutrients")),
-    (8, "1.3", (234.5, 242.4, "Think about the second question: why do we need fibre?", 62, "Question 3: Is fibre a nutrient?"), (242.7, 247.7, "Some books count fibre as a nutrient. We cannot fully digest it, but we need it.", 66, "No, it isn't digested")),
-    (8, "5.3", (85.8, 92.2, "Only a model: hot water dissolves more sugar than cold water, but not three times as much.", 71.6, "one sugar cube might saturate the water"), (100.5, 103.3, "The graph comes in a few seconds.", 50, "Here's a graph of solubility"),
-     (103.5, 115.4, "True for most solids. Gases dissolve less in hot water.", 60, "they all rise as the water gets hotter"), (196.1, 199, "Here “pure” means: only one dye in the ink.", 62, "The ink is a pure substance")),
+    (8, "1.3", (234.5, 242.4, "Think about the second question: why do we need fibre?", 62, "Question 3: Is fibre a nutrient?"), (242.7, 247.7, "Some books call fibre a nutrient, too.", 66, "No, it isn't digested")),
+    (8, "5.3", (85.8, 92.2, "Only a model: the real difference is much smaller.", 71.6, "one sugar cube might saturate the water"), (100.5, 103.3, "The graph comes in a few seconds.", 50, "Here's a graph of solubility"),
+     (103.5, 115.4, "True for most solids. Gases dissolve less in hot water.", 60, "they all rise as the water gets hotter"), (196.1, 199, "“Pure” here: only one dye.", 62, "The ink is a pure substance")),
     (8, "10.1", (159.6, 165.7, "Tinted = coloured. The light goes straight through, so you see clearly.", 68, "can be tinted and still give a clear view"), (165.95, 172.8, "Scatter = send in many directions. Some light gets through, but you cannot see clearly.", 68, "such as frosted glass, scatter light")),
     (9, "5.1", (24.9, 33, "Coal is mostly carbon, with other substances mixed in.", 60, "Diamond and coal are both made of carbon")),
     (9, "13.1", (116.5, 122, "But this drawing shows plates moving apart.", 76, "Where plates push together"))):
     for a, b, text, y, old in lines: note(st, sid, a, b, text, y=y, said=old)
+note(8, "14.3", 74.5, 80.8, "In fact sunlight pushes a solar sail. The push of the solar wind is far too weak.", y=70.4, said="pushed by the solar wind")   # thousands of times weaker; the line lies over the card "Solar sails ride the solar wind."
 # the dots of the current run on although the circuit is broken (two films outside those 20): these lines go when the picture is drawn again
-for a, b, old in ((55.7, 65.9, "Open the switch: the current stops"), (69, 71.7, "leave the current on too long")): note(8, "11.2", a, b, "No current flows now: the dots should stop.", y=76.5, said=old)
+note(8, "11.2", 55.7, 65.9, "No current flows now: the dots should stop.", y=76.5, said="Open the switch: the current stops")
 note(9, "12.2", 59.1, 65.9, "The path is broken: the dots should stop.", y=69, said="the only path is broken")
 before(7, "9.4", "s7u09v4k4", look("Here are the two clear solutions. When they are mixed, a white solid appears.", {"kind": "tubes", "items": [{"label": "1", "solution": "silver nitrate"}, {"label": "2", "solution": "sodium chloride"}, {"label": "1 + 2", "solution": "after mixing", "solid": "#FFFFFF"}]}))
 before(8, "5.3", "s8u05v3k5", look("Here is the graph. Each line is one solid. Follow a line from left to right: the water gets hotter. What happens to the mass that dissolves?",
@@ -368,11 +369,13 @@ renew(7, "7.1-k4 13.1-k4 14.2-k4"); renew(8, "6.2-k2 6.2-k7 10.1-k1 14.2-k2 14.2
 # the voice asks one thing and the question that opens asked another (VOICE-ASKS-01, 26 Dec 2026): the question now asks what the voice asks; only where the voice goes on with "Pause and decide." is there room for a card. The second of the card: .21 s before that sentence, quiet in four films with the same voice
 card(9, "8.3", 37.32, ask("PREDICT: two identical tablets go into water at 20 °C. One is whole, the other is crushed into powder. Which one will stop fizzing first?", "the crushed one", ("the whole one", "The water reaches only the outside of a whole tablet. It reaches much more of the powder at once."),
     ("both at the same time", "The mass is the same, but the water reaches many more particles of the powder at once."), ("neither: they never stop", "The fizzing stops when the tablet is used up."),
-    why="The powder has a much larger surface area, so it reacts faster and is used up first. Now watch."))
+    why="The powder has a much larger surface area, so it reacts faster and is used up first."))
 renew(7, "6.6-k1 7.1-k7 7.3-k6 7.4-k5 8.2-k7"); renew(8, "2.2-k5 6.3-k7 9.2-k4"); renew(9, "2.1-k5 4.2-k7 8.2-k2 8.2-k3 8.2-k5 9.1-k5 9.2-k6 11.1-k7")
 renew(7, "5.1-k7 6.6-k5 7.2-k6 7.3-k3 7.4-k2 9.1-k5 10.3-k4")   # an independent reader (26 Dec 2026): what the voice asks (5.1), and questions that had the answer of the next one or asked the same thing twice
 # asked before it is said (ASK-BEFORE-TOLD-01): pairs that the film has said by then; once a line says it before the question
 renew(7, "3.3-k2 9.1-k2 9.2-k3 11.4-k5 13.2-k4"); renew(8, "9.4-k3"); renew(9, "3.1-k5 3.3-k6 11.1-k2")
+# an independent reader, 26 Dec 2026: another number, two things instead of one, and the voice's question why instead of which way
+renew(8, "8.1-k3 9.4-k5 14.3-k6")
 note(7, "13.3", 98.1, 101.6, "Extra carbon dioxide traps more heat: global warming.", y=77, said="It also increases the carbon dioxide in the air")
 # why two decimal places: hundredths to count (the film only counts places)
 def hundred(c, r):   # a big square of 100 small ones: c columns are blue, r rows are yellow, green where they cross

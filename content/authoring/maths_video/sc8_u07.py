@@ -29,7 +29,7 @@ QS["7.1"] = {
     "s8u07v1k6": mt("s8u07v1k6q", "M", "O1", "Match each type of exothermic reaction to an example.",
                     [("combustion", "burning fuel in oxygen"), ("neutralisation", "an acid reacting with an alkali"), ("hydration", "cement setting"), ("aerobic respiration", "releasing energy from glucose in cells")],
                     hint="Hydration means reacting with water.", reason="Many everyday reactions release heat."),
-    "s8u07v1k7": fill("s8u07v1k7q", "O2", "When water freezes, its particles lose energy and lock into place. Is freezing exothermic or endothermic?", ["exothermic"],
+    "s8u07v1k7": fill("s8u07v1k7q", "O2", "When water freezes, its particles lose energy and lock into place. Is freezing exothermic or endothermic?", ["exothermic", "exothermic change", "exothermic process", "exothermic reaction"],
                       "Is heat released or taken in?", "Freezing releases heat, so it is exothermic.", mis=[(["endothermic"], "Freezing releases heat to the surroundings: exothermic.")]),
 }
 
@@ -55,7 +55,7 @@ QS["7.2"] = {
                     hint="Physical changes can be endothermic too.", reason="In each, particles take in heat from the surroundings.", skill="Application"),
     "s8u07v2k6": fill("s8u07v2k6q", "O4", "The drink with melting ice fell from 20 °C to 8 °C. By how many degrees did it fall?", [value(12, "°C", "degrees", "degrees Celsius", "C")],
                       "Start − final.", "20 − 8 = 12 °C.", mis=[([value(28)], "Subtract, do not add.")], skill="Data"),
-    "s8u07v2k7": fill("s8u07v2k7q", "O4", "Hand sanitiser makes your hands feel cold because it ______, taking in heat from your skin.", ["evaporates", "evaporating", "evaporation"],
+    "s8u07v2k7": fill("s8u07v2k7q", "O4", "Hand sanitiser makes your hands feel cold because it ______, taking in heat from your skin.", ["evaporates", "evaporating", "evaporation", "/^\\s*(?:it\\s+)?(?:quickly\\s+)?(?:evaporates|is evaporating|vapou?ri[sz]es|turns (?:in)?to (?:a )?(?:gas|vapou?r))(?:\\s+(?:quickly|fast|easily|from (?:your|the) (?:skin|hands)))?\\s*\\.?\\s*$/i"],
                       "The liquid turns into a gas.", "It evaporates, taking in heat from your skin: endothermic."),
 }
 

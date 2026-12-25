@@ -166,7 +166,7 @@ test('what those films say wrong stands nowhere else in the lesson', () => {
 test('every line, look and card of film_cards.py stands in the lesson files (after a rebuild or a merge: run it again)', () => { const r = spawnSync('python3', [R + '../content/authoring/film_cards.py', '--check'], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); });
 // two viewers of the repaired films, 25 Dec 2026 (M62, M66, M70 and the same in ten other lessons)
 test('a question that sends the learner to a table, a graph or a key brings it along, because the film is hidden while a question is open (HIDDEN-TABLE-01)', () => {
-  const NAMES = /\b(?:use|look at|read|from) the (?:['‘“]?\w+['’”]?[ -]){0,3}?(?:tables?|graphs?|charts?|diagrams?|pictures?|keys?|curves?|column|row)\b/i, HERE = ['s9u09v2k2q', 's9u09v2k7q'], Q = {}; let n = 0;   // HERE: the numbers stand in the question itself
+  const NAMES = /\b(?:use|look at|read|from) the (?:['‘“]?\w+['’”]?[ -]){0,3}?(?:tables?|graphs?|charts?|diagrams?|pictures?|keys?|curves?|column|row)\b/i, HERE = ['s9u09v2k7q'], Q = {}; let n = 0;   // HERE: the numbers stand in the question itself
   for (const { st, s } of S) for (const x of s.stops || []) for (const q of [x.q, x.twin]) if (q) { Q[q.id] = q; const says = [q.prompt, q.hint, ...(q.mis || []).map(m => m[1]), ...(q.options || []).map(o => o.fb), ...(q.errs || []).map(e => e.fb)].find(t => NAMES.test(t || ''));   // the hint "Read the 'made from' column." and "Look at the bar chart." had nothing to look at (26 Dec 2026)
     if (says && !HERE.includes(q.id)) { n++; assert.ok(q.fig || q.data || q.pic || x.look || x.clip, `${st} ${s.id} ${q.id}: "${says}"`); } }
   assert.ok(n > 14, `${n} questions`);
@@ -257,7 +257,7 @@ test('Science 7-9: the question that opens asks what the voice has just asked (V
   assert.deepEqual([...new Set(other)].sort(), Object.keys(LEFT).sort(), 'the page asks something else: change the question or put a card before it, or write down here why it stays'); });
 // 26 Dec 2026: "Match each scientist to the discovery" wanted Rosalind Franklin's X-ray images two seconds before the voice named her
 test('Science 7-9: a question asks only what the film has said by then (ASK-BEFORE-TOLD-01)', () => {
-  const LEFT = { 'a prediction': '7 3.3 k3', 'the end of a unit, and an earlier lesson of it says so': '7 4.5 k7, 7 8.4 k7, 7 13.4 k6, 7 13.4 k7, 8 4.2 k7, 8 6.4 k7, 9 3.5 k6, 9 10.5 k5, 9 10.5 k6, 9 11.4 k6, 9 13.4 k8',
+  const LEFT = { 'a prediction': '7 3.3 k3', 'the end of a unit, and an earlier lesson of it says so': '7 4.5 k7, 7 8.4 k7, 7 13.4 k6, 7 13.4 k7, 8 4.2 k7, 8 6.4 k7, 8 14.3 k6, 9 3.5 k6, 9 10.5 k5, 9 10.5 k6, 9 11.4 k6, 9 13.4 k8',
     'only one pair is new, and it is the one left over': '7 8.2 k2, 7 14.3 k5, 8 5.1 k1, 9 3.3 k3, 9 5.3 k5, 9 6.1 k3', 'said before in other words, or the name says it': '7 3.3 k2, 7 4.5 k4, 7 6.1 k1, 7 6.6 k2, 7 11.3 k1, 8 9.3 k2, 8 9.5 k2, 8 12.1 k4, 9 5.4 k4' }, late = new Set();
   for (const { st, s } of S) if (st > 6 && st < 10) s.stops.forEach(({ id, q }, i) => { const t = s.lv.times[id], C = s.lv.captions, own = key([q.prompt, q.text].join(' ')), plain = a => a.find(x => x[0] !== '/') || '';
     const said = key([...C.filter(c => c[0] < t).map(c => c[1]), ...(s.fnotes || []).filter(l => l.to <= t).map(l => l.t)].join(' ')), later = key(C.filter(c => c[0] >= t).map(c => c[1]).join(' '));
@@ -272,3 +272,15 @@ test('the example that shows how to type an answer tells no part of it, in every
   for (const f of fs.readdirSync(new URL('../web/content/', import.meta.url)).filter(f => /^stage1[3-9]-unit\d+\.json$/.test(f))) go(JSON.parse(fs.readFileSync(new URL('../web/content/' + f, import.meta.url))).sections);
   assert.deepEqual(bad, []);
 });
+// an independent reader, 26 Dec 2026: "B: whole" stood on top of "A: crushed", and the question asks for line A; the same in 19 more of 1,250 graphs
+test('two lines that end close to each other do not have their names on top of each other (NAMES-OVER-01)', () => {
+  const bad = []; let n = 0, near = 0; const go = (o, id) => { if (Array.isArray(o)) return o.forEach(x => go(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; Object.values(o).forEach(x => go(x, id));
+    if (o.kind !== 'linegraph' || (o.series || []).filter(s => s.label).length < 2) return; n++; const names = o.series.filter(s => s.label).map(s => s.label);
+    const at = names.map(t => { const m = [...w.AtomicFig.get('linegraph', o).svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*text-anchor="end"[^>]*>([^<]*)</g)].filter(m => m[3] === t).pop(); assert.ok(m, `${id}: no name "${t}"`); return { t, x: +m[1], y: +m[2], w: t.length * 7 }; });
+    at.forEach((a, i) => at.slice(i + 1).forEach(b => { if (a.x - a.w < b.x && b.x - b.w < a.x) { near += Math.abs(a.y - b.y) < 40; if (Math.abs(a.y - b.y) < 13) bad.push(`${id}: ${a.t} / ${b.t}`); } })); };
+  for (const { s } of S) go(s); assert.ok(n > 50 && near > 10, `${n} graphs, ${near} with near names`); assert.deepEqual(bad, []); });
+test('a neighbouring number never passes for the right one in a typed film question, but where a range is meant (NEAR-NUMBER-01)', () => {   // freer() took the pattern for "2 ½" for the number 2 with a unit: "2" was right for 2.5 m
+  const RANGE = { '7 4.3 k2': 'about 2.6 times: 3 is near enough', '7 11.1 k7': 'a prediction', '7 14.4 k7': '365 days', '8 1.3 k1': '8 to 10 hours', '9 8.3 k3': 'read off a graph' }, G = w.GradeCore, takes = []; let n = 0;
+  for (const { st, s } of S) if (st > 6 && st < 10 || st > 12 && st < 20) (s.stops || []).forEach(({ q }, i) => { if (q.type !== 'short' || q.says) return; const z = String(q.accept.find(a => a[0] !== '/')).replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').match(/^[^\d-]{0,2}(-?\d+(?:\.\d+)?)(?!.*\d)/); if (!z) return; const v = +z[1]; n++;
+    if ([Math.floor(v), Math.ceil(v), v + 1, v - 1, v * 10, v / 10, v * 2, v / 2].map(t => String(+t.toFixed(6))).some(t => t !== String(v) && G.grade(q, t).ok)) takes.push(`${st} ${s.id} k${i + 1}`); });
+  assert.ok(n > 110, `${n} questions`); assert.deepEqual(takes.sort(), Object.keys(RANGE).sort(), 'another number is taken for the right one: mend the pattern, or write down here why a range is meant'); });

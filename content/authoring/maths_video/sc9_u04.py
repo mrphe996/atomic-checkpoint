@@ -42,7 +42,7 @@ QS["4.2"] = {
     "s9u04v2k1": cloze("s9u04v2k1q", "O3", "Complete the sentences.", "Rows in the Periodic Table are called {0} and columns are called {1}. Elements in the same column have the same number of {2} electrons.",
                        [["periods", "period"], ["groups", "group"], ["outer", "outer shell"]], "Group 1 is the first column.", "Same group → same number of outer electrons → similar chemical properties.",
                        mis=[(["groups"], "Rows are periods; columns are groups.")]),
-    "s9u04v2k2": fill("s9u04v2k2q", "O4", "Potassium has 19 electrons. Write its electronic structure (for example 2, 8, 1).", ["2, 8, 8, 1", STRUCT(2, 8, 8, 1)],
+    "s9u04v2k2": fill("s9u04v2k2q", "O4", "Potassium has 19 electrons. Write its electronic structure (for example 2, 8, 1).", ["2, 8, 8, 1", STRUCT(2, 8, 8, 1), "/^\\s*(?:k\\s*[:=]?\\s*)?\\(?\\s*2\\s*[-–,;:.\\/]?\\s*8\\s*[-–,;:.\\/]?\\s*8\\s*(?:[-–,;:.\\/]|,?\\s*and)?\\s*1\\s*\\)?\\s*\\.?\\s*$/i"],
                       "First shell 2, then 8, then 8, then the rest.", "2, 8, 8, 1 – one outer electron, like every Group 1 metal.", mis=[(["2, 8, 9", "2,8,9"], "The third shell is stable with 8; the 19th electron goes into a fourth shell.")], skill="Application"),
     "s9u04v2k3": mc("s9u04v2k3q", "M", "O4", "PREDICT: lithium, sodium and potassium are dropped into water. Which will react most violently?",
                     ("potassium", "Yes – the hydrogen even catches fire with a lilac flame."), [("lithium", "Lithium only fizzes gently."), ("sodium", "Sodium whizzes around, but potassium is even more violent."),

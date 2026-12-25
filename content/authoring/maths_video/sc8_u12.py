@@ -38,7 +38,7 @@ QS["12.1"] = {
 O = "O2"
 AT["12.2"] = {"s8u12v2k1": 8.8, "s8u12v2k2": 32.5, "s8u12v2k3": 44.8, "s8u12v2k4": 85.5, "s8u12v2k5": 109.6, "s8u12v2k6": 119.6, "s8u12v2k7": 141.7}
 QS["12.2"] = {
-    "s8u12v2k1": fill("s8u12v2k1q", O, "Fossil fuels formed from the remains of ______ things, buried for millions of years.", ["living", "dead living", "once-living"],
+    "s8u12v2k1": fill("s8u12v2k1q", O, "Fossil fuels formed from the remains of ______ things, buried for millions of years.", ["living", "dead living", "once-living", "dead", "once living", "formerly living", "previously living", "organic"],
                       "Coal formed from plants; oil from marine microorganisms.", "Fossil fuels formed from the remains of living things."),
     "s8u12v2k2": cloze("s8u12v2k2q", O, "Complete how a power station works.", "Heat turns water into {0}, which drives {1}, which turn {2} that produce electricity.",
                        [["steam"], ["turbines", "turbine"], ["generators", "generator"]], "Fuel → heat → steam → …", "Heat → steam → turbines → generators → electricity."),
@@ -57,7 +57,7 @@ QS["12.2"] = {
                     [("building the power station / making the panels and turbines", ["build|making|manufactur|construct|made"]), ("mining and transporting materials uses energy from fuels", ["mining|transport|material|fuel|whole life"])],
                     "Building the power stations and making the panels, turbines and fuel – including mining and transporting the materials – uses energy, often from fossil fuels.",
                     hint="The figures cover the whole life of the power station.", need=2, skill="Data"),
-    "s8u12v2k7": fill("s8u12v2k7q", O, "Splitting a large nucleus, like uranium, to release energy is called nuclear ______.", ["fission"],
+    "s8u12v2k7": fill("s8u12v2k7q", O, "Splitting a large nucleus, like uranium, to release energy is called nuclear ______.", ["fission", "fission reaction"],
                       "It means splitting.", "Nuclear fission: a neutron splits a uranium nucleus, releasing energy and more neutrons.", mis=[(["fusion"], "Fusion joins nuclei (as in stars). Splitting is fission.")]),
 }
 
@@ -67,7 +67,7 @@ AT["12.3"] = {"s8u12v3k1": 11.9, "s8u12v3k2": 37.6, "s8u12v3k3": 66.3, "s8u12v3k
 QS["12.3"] = {
     "s8u12v3k1": cloze("s8u12v3k1q", O, "Complete the sentence.", "Renewable energy resources are either in constant {0}, like the Sun and wind, or can be replaced as fast as we {1} them, like plants.",
                        [["supply"], ["use"]], "That makes them sustainable.", "Renewable = constant supply, or replaced as fast as used."),
-    "s8u12v3k2": fill("s8u12v3k2q", O, "What can store the Sun's heat in insulated tanks, like a battery, so electricity can be made after sunset?", ["molten salt", "salt"],
+    "s8u12v3k2": fill("s8u12v3k2q", O, "What can store the Sun's heat in insulated tanks, like a battery, so electricity can be made after sunset?", ["molten salt", "salt", "liquid salt", "hot salt"],
                       "It is a melted solid.", "Molten salt stores the Sun's heat for later."),
     "s8u12v3k3": mc("s8u12v3k3q", "M", O, "PREDICT: two cans of water at 20 °C stand in sunshine. One is matt black, the other shiny silver. Which water will warm up faster?",
                     ("the water in the matt black can", "Yes – matt black absorbs most of the Sun's energy."), [("the water in the shiny can", "Shiny surfaces reflect much of the energy away."),
@@ -83,7 +83,7 @@ QS["12.3"] = {
     "s8u12v3k6": mt("s8u12v3k6q", "M", O, "Match each renewable resource to how it works.",
                     [("hydropower", "water is released through turbines"), ("geothermal energy", "heat from hot rock turns water into steam"), ("biomass", "wood, crops and animal waste are burnt or made into fuels")],
                     hint="Geo = Earth; bio = life.", reason="Each resource turns turbines or provides heat without running out."),
-    "s8u12v3k7": fill("s8u12v3k7q", O, "Biomass is only renewable if it is replaced as ______ as it is used.", ["quickly", "fast"],
+    "s8u12v3k7": fill("s8u12v3k7q", O, "Biomass is only renewable if it is replaced as ______ as it is used.", ["quickly", "fast", "quick", "rapidly", "soon", "much"],
                       "Think about replanting crops.", "Biomass is renewable only if it is replaced as quickly as it is used."),
 }
 
