@@ -1063,7 +1063,7 @@
     // After 12 s it offers another try or the way back, and goes on waiting (PLAYER-SLOW-01). ask: the request on its way · live: the picture moves
     let lost = null, slow = false, live = false, ask = null, clock = 0; const has = () => v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
     const mind = () => { clearTimeout(clock); slow = false; if (!lost && (ask || (!v.paused && !live))) clock = setTimeout(() => { slow = true; syncUi(); }, 12000); };
-    const seekTo = t => { if (has()) v.currentTime = t; };
+    const seekTo = (t, step) => { if (!has()) return; if (!step) seg = null; v.currentTime = t; };   // another place ends the part that is being watched again; five seconds with an arrow key do not
     // words on the picture for a few seconds: a line of the reading that a pause question needs (s.fnotes); in the last sentence of a film made for an older lesson list, the lesson it belongs to now (FILM-END-01)
     // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the strip over the film and the words on the page carry the number and name of the lesson the learner is in
     const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean), was = said && said[1] !== s.id ? said[1] : null, bye = was && s.captions.slice(-2).find(c => c[1].includes('lesson ' + was));
@@ -1090,7 +1090,7 @@
     }
     v._off = () => { if (has()) { vs.pos = v.currentTime; Core.persist(); } lost = 'left'; clearTimeout(clock); if (ask) ask.abort(); ask = null; v.removeAttribute('src'); v.load(); };   // leaving the lesson stops the request and the download
     const src0 = s.video.src;
-    let openStop = null, lastSave = 0, seg = null, triedBlob = false, renewed = false;   // seg: the part being watched again, { to, x } – x: the question to come back to
+    let openStop = null, lastSave = 0, seg = null, triedBlob = false, renewed = false, on = false;   // seg: the part being watched again, { to, x } – x: the question to come back to. on: play was pressed; the browser itself stops a film whose link has run out
     player.append(qlayer);
     const wrap = el('div', { class: 'pwrap' }, was ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`) : null, player, ctrl);
     const lessonMain = el('section', { class: 'main' }, wrap, panel, capP);
@@ -1120,7 +1120,7 @@
       if (UI.side === 'chapters') {
         const items = s.chapters.map(c => ({ t: c[0], label: c[1], kind: 'ch' })).concat(s.stops.map((x, i) => ({ t: x.t, label: x.kind === 'say' ? `🎤 Say “${x.q.word}”` : `Pause question ${i + 1}`, kind: 'stop', x }))).sort((a, b) => a.t - b.t);
         items.forEach((c, i) => { const nextT = (items[i + 1] || { t: s.video.dur }).t; const done = c.kind === 'stop' ? Core.stopDone(st, sid, c.x) : t >= nextT - 0.2 || review(); const cur = !done && t >= c.t - 0.2;
-          sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => { seg = null; seekTo(c.t + (c.kind === 'stop' ? 0 : 0.01)); } },
+          sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => seekTo(c.t + (c.kind === 'stop' ? 0 : 0.01)) },
             el('span', { class: 'dt' }, done ? '✓' : c.kind === 'stop' ? '?' : String(s.chapters.findIndex(h => h[0] === c.t) + 1)), el('span', { style: 'flex:1' }, el('b', { style: 'font-size:15px' }, c.label), el('br'), el('small', { class: 'muted' }, fmt(c.t))))); });
       } else if (UI.side === 'transcript') {
         // the first time through, the words stop at the next pause question, or at a question that may be skipped (c.was) until it is answered or passed: the line after it is often its answer
@@ -1139,7 +1139,7 @@
       }
       const now = sideBody.querySelector('.trans'), k = sideBody.querySelectorAll(KEYS)[nth]; if (now) now.scrollTop = top; if (k) k.focus({ preventScroll: true });
     };
-    const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } else { seg = null; seekTo(x.t); } } }, String(i + 1))); }); };
+    const drawMarks = () => { track.querySelectorAll('.mk').forEach(x => x.remove()); s.stops.forEach((x, i) => { const d = Core.stopDone(st, sid, x); track.append(el('button', { class: 'mk' + (x.kind === 'say' ? ' say' : '') + (d ? ' done' : ''), type: 'button', style: `left:${x.t / s.video.dur * 100}%`, title: `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} · ${fmt(x.t)}`, 'aria-label': `${x.kind === 'say' ? 'Say the word' : 'Pause question'} ${i + 1} at ${fmt(x.t)}${d ? ' (answered)' : ''}`, onclick: e => { e.stopPropagation(); if (d || review()) { v.pause(); v.currentTime = x.t; showStop(x, true); } else seekTo(x.t); } }, String(i + 1))); }); };
     const next = () => s.stops.find(x => !Core.stopDone(st, sid, x));
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
       const wait = !v.paused && !live && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
@@ -1149,7 +1149,7 @@
       const c = s.captions.filter(x => x[0] <= t + 0.05).pop(); capT.textContent = c ? c[1] : ''; };
     const watchFrom = (t, part) => { closeQ(); openStop = null; seg = part; v.currentTime = t; v.play().catch(() => { }); }, redo = {};   // redo: what is typed in a finished question that is tried again, for this visit
     function showStop(x, again) {
-      openStop = again ? null : x; panel.innerHTML = ''; const i = s.stops.indexOf(x);
+      openStop = again ? null : x; seg = null; panel.innerHTML = ''; const i = s.stops.indexOf(x);
       if (!again) { vs.pos = x.t; Core.persist(); }
       const rec = Core.stopRec(vs, x.id);
       // what the question needs and this film does not show (x.look, or a part of another film: x.clip) stands before it and can be opened again; then nothing in the film is to be watched again
@@ -1210,8 +1210,8 @@
     const nudge = () => { const b = qlayer.querySelector('.stop'); if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } };
     const togglePlay = () => { if (openStop) { nudge(); return; } if (lost) return loadFilm(true, true); if (v.paused) v.play().catch(() => { }); else v.pause(); };
     ppBtn.onclick = togglePlay; big.onclick = togglePlay;
-    track.addEventListener('click', e => { const r = track.getBoundingClientRect(); seg = null; seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
-    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekTo(Math.min(s.video.dur, v.currentTime + 5)); if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5)); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
+    track.addEventListener('click', e => { const r = track.getBoundingClientRect(); seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekTo(Math.min(s.video.dur, v.currentTime + 5), true); if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5), true); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
     spd.onclick = () => { const S = [1, 0.75, 1.25, 1.5, 2]; /* the first press slows the lesson down */ UI.speed = S[(S.indexOf(UI.speed) + 1) % S.length]; v.playbackRate = UI.speed; spd.textContent = UI.speed + '×'; spd.classList.toggle('on', UI.speed < 1); };
     cc.onclick = () => { UI.cc = !UI.cc; capP.hidden = !UI.cc; cc.classList.toggle('on', UI.cc); cc.setAttribute('aria-pressed', String(UI.cc)); };
     // full screen covers the video, its controls and the question layer; where the browser cannot (iPhone), the page fakes it
@@ -1250,13 +1250,13 @@
       if (review()) return; const nx = next();
       if (nx && v.currentTime > nx.t + 0.05) { v.currentTime = nx.t; if (openStop !== nx) showStop(nx); }
     });
-    v.addEventListener('play', () => { live = false; mind(); if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden) closeQ(); syncUi(); });
-    v.addEventListener('pause', () => { live = false; mind(); if (has()) { vs.pos = v.currentTime; Core.persist(); } syncUi(); });   // a film that never came must not set the place back to 0
+    v.addEventListener('play', () => { on = true; live = false; mind(); if (openStop) { v.pause(); nudge(); } else if (!qlayer.hidden) closeQ(); syncUi(); });
+    v.addEventListener('pause', () => { on = false; live = false; mind(); if (has()) { vs.pos = v.currentTime; Core.persist(); } syncUi(); });   // a film that never came must not set the place back to 0
     v.addEventListener('ended', () => complete());
     v.addEventListener('click', togglePlay);
     ['playing', 'waiting'].forEach(ev => v.addEventListener(ev, () => { live = ev === 'playing'; if (live) renewed = false; mind(); syncUi(); }));
     // a link lasts four hours: when the store refuses it, a new one is asked for once
-    v.addEventListener('error', async () => { if (lost) return; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) { if (!VGATE || renewed) return noFilm('file ' + r.status); renewed = true; return loadFilm(true, !v.paused); } v.src = URL.createObjectURL(await r.blob()); } catch (e) { noFilm('no answer'); } });
+    v.addEventListener('error', async () => { if (lost) return; const again = on; if (triedBlob) return noFilm('cannot be played'); triedBlob = true; try { const r = await fetch(s.video.src); if (!r.ok) { if (!VGATE || renewed) return noFilm('file ' + r.status); renewed = true; return loadFilm(true, again); } v.src = URL.createObjectURL(await r.blob()); if (again) v.play().catch(() => { }); } catch (e) { noFilm('no answer'); } });
     loadFilm(); drawMarks(); drawSide(); syncUi();
   }
 
@@ -3211,21 +3211,23 @@
   /* ---------- Tests & exams hub: every Unit Test of the stage + Progress Check (the end-of-year papers) ---------- */
   async function viewTests() {
     const m = $main(); await Core.refreshFinal().catch(() => { });
-    const li = Core.levelInfo();
+    const li = Core.levelInfo(), papers = isGuest() ? [] : await Backend.allAttempts(st.id).catch(() => []);
     pageHero(`CAMBRIDGE ${Core.stageName(Core.STAGE).toUpperCase()} · EXAM ROOM`, 'Tests & exams', `Every Unit Test is timed (${TestRules.UNIT_MINUTES} minutes, pass above 70%). Open any unit's test whenever you are ready.`,
       [statCard(el('span', { class: 'ti big' }, '📝'), `${Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length} / ${Core.unitCount()}`, 'Unit Tests passed'), statCard(el('span', { class: 'ti big' }, '⭐'), `Level ${li.level}`, `${li.xp} XP`)]);
     const rows = Core.INDEX.units.map(u => {
       const res = (st.results || {})[u.id]; const state = Core.S.states[u.id] || {}; const core = u.sections ? u.sections.reduce((a, x) => a + (x.r || 8), 0) : 32;
       const coreDone = Object.entries(state.items || {}).filter(([k, v]) => v && v.done && /r\d+$/.test(k)).length;
-      // lessons and the unit experiment by the rule of the test itself; the index has no codes of the Core questions, so those are counted (a failed paper still to review shows on the unit's own page)
-      const left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, Object.keys(state.rem || {}).length || (u.n === Core.UNO && st.test.attempts.length)), films = left.filter(x => x.kind === 'video').length;
+      // lessons and the unit experiment by the rule of the test itself; the index has no codes of the Core questions, so those are counted
+      const sat = papers.filter(a => a.unit === u.id), left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, sat.length), films = left.filter(x => x.kind === 'video').length;
       const todo = [films ? `${films} lesson${films === 1 ? '' : 's'}` : '', left.length > films ? 'the unit experiment' : ''].filter(Boolean).join(', ');
-      const open = Core.unitOpen(u.id); const ready = open || (coreDone >= core && !left.length);
+      const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat } }), done ? [] : [u]);   // the same words as the unit's own page
+      const ready = ts.state === 'ready', waits = ts.state === 'pending', again = ts.state === 'remediate';
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100);
-      const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${coreDone >= core ? ` · still to do: ${todo}` : ''}`));
+      const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : waits ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : again ? el('span', { class: 'status cur' }, `Review first · ${ts.left.length} question${ts.left.length === 1 ? '' : 's'}`)
+        : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${done ? ' · needs the full course' : coreDone >= core ? ` · still to do: ${todo}` : ''}`));
       return el('div', { class: 'lbrow trow' + (res ? ' passed' : '') }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit Test ${u.n}`), el('br'), el('small', { class: 'muted' }, u.t)),
         el('span', { class: 'tmeta' }, el('b', {}, `${TestRules.UNIT_MINUTES} min`), el('small', { class: 'muted' }, 'pass above 70%')), el('span', {}, status),
-        el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res ? 'result' : 'test')) }, res ? 'Results' : ready ? 'Start' : 'Preview', el('span', { class: 'arr' }, ' →')));
+        el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits ? 'result' : again ? 'remedial' : 'test')) }, res || waits ? 'Results' : again ? 'Review' : ready ? 'Start' : 'Preview', el('span', { class: 'arr' }, ' →')));
     });
     const passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length, need = Core.unitCount();
     m.append(el('section', { class: 'card tsum', id: 'testsSummary' },

@@ -319,6 +319,7 @@
         if (mineP[qid]) return { ok: mineP[qid].ok, first: mineP[qid].answer, ...sol(hit.q), repeat: true };
         const ok = !hit.q.voided && !!GradeCore.grade(hit.q, answer).ok; mineP[qid] = { form, ok, answer }; save(); return { ok, ...sol(hit.q) }; },
       async attempts(lid, unit) { mine(lid); return ((D.attempts[lid] || {})[unit] || []).slice(); },
+      async allAttempts(lid) { mine(lid); return Object.entries(D.attempts[lid] || {}).flatMap(([unit, list]) => list.map(a => ({ unit, n: a.n, form: a.form, status: a.status, passed: a.passed, remed: a.remed || [] }))); },
       async submitTest({ learnerId, unit, form, answers, clientKey, meta }) { // same rules as api/submit-test.js
         const a = need(); const l = mine(learnerId);
         if ((CFG.billing || 'off') !== 'off' && !subActive(a)) throw err('subscription_required');
@@ -638,6 +639,7 @@
       async reportUnsubscribe(token) { return anonRpc('report_unsubscribe', { p_token: token }); },
       async reportView(token) { return anonRpc('report_view', { p_token: token }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
+      async allAttempts(lid) { return rest(`attempts?learner_id=eq.${lid}&select=unit,n,form,status,passed,remed&order=n.asc`); },
       async attempts(lid, unit) { const rows = await rest(`attempts?learner_id=eq.${lid}&unit=eq.${unit}&order=n.asc`);
         return rows.map(r => ({ id: r.id, n: r.n, form: r.form, ts: Date.parse(r.created_at), answers: r.answers, per: r.per, auto: Number(r.auto), pending: Object.keys(r.per).filter(k => r.per[k].teacher), status: r.status, score: r.score == null ? null : Number(r.score), pct: r.pct == null ? null : Number(r.pct), passed: r.passed, byObj: r.by_obj, weak: r.weak || [], remed: r.remed || [], duration: r.duration_s, overtime: !!r.overtime, leaves: Number(r.leaves || 0), autoSubmitted: !!r.auto_submitted })); },
       async submitTest(b) { return api('submit-test', { method: 'POST', body: b }); },

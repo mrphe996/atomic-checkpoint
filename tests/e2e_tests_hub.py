@@ -27,6 +27,19 @@ with sync_playwright() as p:
     for n in range(1, 5): pg.evaluate(f'(async()=>{{ await Core.switchUnit({n}); }})()'); pg.wait_for_timeout(500); states.append(pg.evaluate('Core.testState(Core.cur()).state'))
     ok([s == 'ready' for s in states] == [r[1] == 'Start' for r in rows[:4]], f'H5 the list says the same as the Unit Test page of each unit ({states})')
     ok(hub(26)[0] == ['Ready to take', 'Start'], 'H6 ESL has no unit experiment: ready without one')
+    # papers handed in before (independent check, 25 Dec 2026): Unit 5 waits for marking, 6 failed with its review to do, 7 failed and reviewed, 8 sat before the experiments came and never did one
+    for n, exp in ((5, 1), (6, 1), (7, 1), (8, 0)): pg.evaluate(SAVE, [8, n, 1, 1, exp])
+    pg.evaluate("""async ([lid, papers]) => { await Core.flush(); const D = JSON.parse(localStorage['atomic.v2']), A = (D.attempts = D.attempts || {})[lid] = (D.attempts || {})[lid] || {};
+      for (const [n, status, remed, done] of papers) { const u = `stage8-unit0${n}`; A[u] = [{ id: 'a' + n, n: 1, form: 'A', ts: 1, created_at: '2026-12-01T00:00:00Z', per: {}, answers: {}, auto: 0, weak: [], remed, score: status === 'final' ? 9 : null, pct: 30, status, passed: status === 'final' ? false : null }];
+        D.progress[lid][u].rem = Object.fromEntries(done.map(q => [`rem1:${q}`, { done: true }])); } localStorage['atomic.v2'] = JSON.stringify(D); }""", [lid, [[5, 'pending', [], []], [6, 'final', ['q1', 'q2'], ['q1']], [7, 'final', ['q1'], ['q1']], [8, 'final', ['q1'], ['q1']]]])
+    pg.goto('about:blank'); pg.goto(BASE + '#home'); pg.wait_for_function('window.Core && Core.C && Core.cur()'); pg.wait_for_timeout(500); rows = hub(8); print('   ', rows[4:8])
+    ok('marking' in rows[4][0] and rows[4][1] != 'Start', f'H6b a paper that waits for marking ({rows[4]})'); ok('eview' in rows[5][0] and '1' in rows[5][0] and rows[5][1] != 'Start', f'H6c a failed paper with one question still to review ({rows[5]})')
+    ok(rows[6][1] == rows[7][1] == 'Start', f'H6d reviewed, and one who sat the paper before the experiments came: ready ({rows[6]}, {rows[7]})'); states = []
+    for n in range(5, 9): pg.evaluate(f'(async()=>{{ await Core.switchUnit({n}); }})()'); pg.wait_for_timeout(400); states.append(pg.evaluate('Core.testState(Core.cur()).state'))
+    ok(states == ['pending', 'remediate', 'ready', 'ready'], f'H6e the page of each unit says the same ({states})')
+    # an account without a plan: its finished unit promises no start
+    pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800); pg.evaluate("(async()=>{ await Backend.signUp({email:'hub2@example.com',password:'password123',name:'Nora Hub',birthYear:2013,grade:'Year 8',stage:8,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); await Core.switchStage(8); })()"); pg.wait_for_timeout(2000)
+    pg.evaluate(SAVE, [8, 3, 1, 1, 1]); lid = pg.evaluate('Core.cur().id'); rows = hub(8); ok(rows[2][1] != 'Start' and 'Ready' not in rows[2][0], f'H6f no plan: the finished unit does not say Start ({rows[2]})')
     # points: what the badge promises is what the learner gets
     src = open(os.path.join(os.path.dirname(__file__), '..', 'web/app.js'), encoding='utf-8').read(); calls = re.findall(r'QE\.practice\(.*', src)
     lost = [c[:70] for c in calls if (re.search(r'save: \(\) => \{ \}', c) or "'r' + a.n" in c) and 'free: true' not in c]

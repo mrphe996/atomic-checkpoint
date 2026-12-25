@@ -361,10 +361,10 @@
   const nextForm = st => TestRules.nextForm(attempts(st).length);
   const remKey = (a, qid) => `rem${a.n}:${qid}`;
   const remLeft = (st, a) => (a.remed || []).filter(id => !((st.rem[remKey(a, id)] || {}).done));
-  function testState(st) {
+  function testState(st, miss = missingForTest(st)) {   // Tests & exams asks it for every unit, with what is still to do there
     if (S.guest) return { state: 'guest' };
     if (!S.sub.active || freeMode()) return { state: 'paywall', free: freeMode() };
-    const miss = missingForTest(st); if (miss.length) return { state: 'locked', miss };
+    if (miss.length) return { state: 'locked', miss };
     const la = lastAttempt(st);
     if (passed(st)) return { state: 'passed', last: la };
     if (!la) return { state: 'ready', form: 'A' };
