@@ -165,7 +165,7 @@ NOTES[(4, "4.2")] = L(
       "A positive number × a number between 0 and 1 gets smaller.",
       "Use known facts to adjust the decimal point."),
     stops=[
-        (0, num("m8u04s2k01", "Before you read on: estimate the carpet cost (20 × 9).", 180, "", "180.")),
+        (0, num("m8u04s2k01", "Before you go on: estimate the carpet cost (20 × 9).", 180, "", "180.")),
         (4, num("m8u04s2k02", "Work out 0.9 × 0.7.", 0.63, "", "0.63.")),
         (9, num("m8u04s2k03", "Work out 2.5 × 1.2.", 3, "", "3.")),
         (14, num("m8u04s2k04", "Quick check: 0.2 × 0.02 = ?", 0.004, "", "0.004.")),
@@ -267,7 +267,7 @@ NOTES[(4, "4.3")] = L(
       "A positive number ÷ a number between 0 and 1 gets bigger.",
       "Check by multiplying back."),
     stops=[
-        (0, num("m8u04s3k01", "Before you read on: 5.67 ÷ 0.7 = ?", 8.1, "56.7 ÷ 7.", "8.1.")),
+        (0, num("m8u04s3k01", "Before you go on: 5.67 ÷ 0.7 = ?", 8.1, "56.7 ÷ 7.", "8.1.")),
         (4, num("m8u04s3k02", "Work out 2.5 ÷ 0.5.", 5, "", "5.")),
         (9, num("m8u04s3k03", "Work out 0.36 ÷ 0.04.", 9, "", "9.")),
         (14, mcq("m8u04s3k04", "Quick check: 9 ÷ 0.3 is …", [("30", True, ""), ("3", False, ""), ("2.7", False, "")], "", "")),
@@ -367,7 +367,7 @@ NOTES[(4, "4.4")] = L(
       "0.25 = 1/4, 0.5 = 1/2, 0.2 = 1/5, 0.125 = 1/8.",
       "Use the distributive law and the order of operations."),
     stops=[
-        (0, num("m8u04s4k01", "Before you read on: 25 × $7.96 = ?", 199, "25 × 8, then adjust.", "199.")),
+        (0, num("m8u04s4k01", "Before you go on: 25 × $7.96 = ?", 199, "25 × 8, then adjust.", "199.")),
         (4, num("m8u04s4k02", "Work out 0.2 × 4.6 × 5.", 4.6, "", "4.6.")),
         (9, num("m8u04s4k03", "Work out 5.2 ÷ 0.5.", 10.4, "", "10.4.")),
         (14, num("m8u04s4k04", "Quick check: 7.3 × 99 = ?", 722.7, "730 − 7.3.", "722.7.")),

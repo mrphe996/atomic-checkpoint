@@ -65,7 +65,7 @@ NOTES[(1, "1.1")] = L(
       "Describe the rule: start and step."),
     stops=[
         (0, num("m4u01s1k01", "A frog hops along stones with the numbers 4, 7, 10, 13. What is the number of the next stone?", 16, "How much do you add each time?", "Add 3 each time: 13 + 3 = 16.", errs=[(14, "From 4 to 7 is 3, not 1. Look at the step again.")])),
-        (4, mcq("m4u01s1k02", "Does the frog land on 30?", [("no", True, ""), ("yes", False, "")], "", "")),
+        (4, mcq("m4u01s1k02", "A frog hops along stones with the numbers 4, 7, 10, 13 and so on. Does the frog land on 30?", [("no", True, ""), ("yes", False, "Add 3 each time: 25, 28. Where does the next hop go?")], "Go on: 13, 16, 19 …", "16, 19, 22, 25, 28, 31: it jumps over 30.")),
         (9, num("m4u01s1k03", "100, 90, 80, ?", 70, "", "")),
         (14, num("m4u01s1k04", "Quick check: 9, 6, 3, 0, ?", -3, "", "")),
     ],
@@ -165,7 +165,7 @@ NOTES[(1, "1.2")] = L(
       "−18 < −3.",
       "Count on a number line for changes."),
     stops=[
-        (0, mcq("m4u01s2k01", "Before you read on: coldest?", [("freezer (−18 °C)", True, ""), ("outside (−3 °C)", False, "")], "", "")),
+        (0, mcq("m4u01s2k01", "Before you go on: coldest?", [("freezer (−18 °C)", True, ""), ("outside (−3 °C)", False, "")], "", "")),
         (4, mcq("m4u01s2k02", "Is −3 < 4?", [("yes", True, ""), ("no", False, "")], "", "")),
         (9, num("m4u01s2k03", "−2 °C, 5 degrees warmer?", 3, "", "")),
         (14, num("m4u01s2k04", "Quick check: degrees from −4 °C to 6 °C?", 10, "", "")),
@@ -266,7 +266,7 @@ NOTES[(1, "1.3")] = L(
       "× 10 / × 100: digits move left.",
       "÷ 10 / ÷ 100: digits move right."),
     stops=[
-        (0, num("m4u01s3k01", "Before you read on: value of the 4 in 3472?", 400, "", "")),
+        (0, num("m4u01s3k01", "Before you go on: value of the 4 in 3472?", 400, "", "")),
         (4, num("m4u01s3k02", "347 × 10?", 3470, "", "")),
         (9, num("m4u01s3k03", "7300 ÷ 100?", 73, "", "")),
         (14, num("m4u01s3k04", "Quick check: four thousand and sixty?", 4060, "", "")),

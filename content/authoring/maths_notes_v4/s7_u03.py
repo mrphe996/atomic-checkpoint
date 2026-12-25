@@ -69,7 +69,7 @@ NOTES[(3, "3.1")] = L(
       "Fill gaps with zeros; the decimal point does not move.",
       "Check: × 10, 100 or 1000 makes a positive number bigger, ÷ makes it smaller."),
     stops=[
-        (0, num("m7u03s1k01", "Before you read on: what is the mass of 1000 screws of 2.35 g each (in grams)?", 2350, "Each digit moves 3 places left.", "2.35 × 1000 = 2350 g.",
+        (0, num("m7u03s1k01", "Before you go on: what is the mass of 1000 screws of 2.35 g each (in grams)?", 2350, "Each digit moves 3 places left.", "2.35 × 1000 = 2350 g.",
                 errs=[(235, "That is × 100.")])),
         (4, num("m7u03s1k02", "Work out 7.1 × 10³.", 7100, "", "7100.", errs=[(710, "10³ is 1000.")])),
         (9, num("m7u03s1k03", "Work out 85 ÷ 10⁴.", 0.0085, "Move 4 places right.", "0.0085.", errs=[(0.085, "That is ÷ 1000.")])),
@@ -177,10 +177,10 @@ NOTES[(3, "3.2")] = L(
       "Round in one step from the original number.",
       "Give exactly the number of decimal places asked for, keeping any final 0."),
     stops=[
-        (0, num("m7u03s2k01", "Before you read on: what is 10.386 to 2 decimal places?", 10.39, "Keep 10.38; the next digit is 6.", "10.39.", errs=[(10.38, "6 is 5 or more, so round up.")])),
-        (4, num("m7u03s2k02", "Round 12.75 to 1 d.p.", 12.8, "", "12.8.", errs=[(12.7, "5 rounds up.")])),
-        (9, num("m7u03s2k03", "Round 0.0458 to 2 d.p.", 0.05, "", "0.04 | 58 → 0.05.", errs=[(0.04, "Decider 5 → round up."), (0.046, "That is 3 d.p.")])),
-        (14, short("m7u03s2k04", "Quick check: round 6.997 to 2 d.p. (write all the digits).", ["7.00"], "The 9s roll over.", "6.99 | 7 → 7.00.")),
+        (0, num("m7u03s2k01", "Before you go on: a sprint takes 10.386 seconds. What is this time to 2 decimal places?", 10.39, "Keep 10.38; the next digit is 6.", "The next digit after 10.38 is 6, so round up: 10.39.", errs=[(10.38, "6 is 5 or more, so round up.")])),
+        (4, num("m7u03s2k02", "Round 12.75 to 1 d.p.", 12.8, "", "The next digit after 12.7 is 5, so round up: 12.8.", errs=[(12.7, "5 rounds up.")])),
+        (9, num("m7u03s2k03", "Round 0.0458 to 2 d.p.", 0.05, "", "The next digit after 0.04 is 5, so round up: 0.05.", errs=[(0.04, "Decider 5 → round up."), (0.046, "That is 3 d.p.")])),
+        (14, short("m7u03s2k04", "Quick check: round 6.997 to 2 d.p. (write all the digits).", ["7.00"], "The 9s roll over.", "Keep 6.99. The next digit is 7, so round up: 6.99 + 0.01 = 7.00.", mis=[[["7", "7.0"], "The value is right. Show 2 decimal places: write both zeros."]])),
     ],
     practice={
         "req": [

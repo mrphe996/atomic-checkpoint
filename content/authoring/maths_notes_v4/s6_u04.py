@@ -66,7 +66,7 @@ NOTES[(4, "4.1")] = L(
       "Estimate large calculations first."),
     stops=[
         (0, num("m6u04s1k01", "At 6 p.m. it is 6 °C in a mountain town. By midnight the temperature has fallen by 9 degrees. What is the temperature at midnight, in °C?", -3, "Go down 6 degrees to 0 first. How many more degrees do you go down?", "6 − 9 = −3.", errs=[(3, "It has fallen below zero."), (15, "It has fallen, so the temperature goes down.")])),
-        (4, num("m6u04s1k02", "Rise from −3 to 4?", 7, "", "")),
+        (4, num("m6u04s1k02", "The temperature rises from −3 °C to 4 °C. By how many degrees does it rise?", 7, "How far is it from −3 to 0? And from 0 to 4?", "3 steps to 0 and 4 more: 7 degrees.", errs=[(1, "That is 4 − 3. The temperature starts below zero.")])),
         (9, num("m6u04s1k03", "−4 − 3?", -7, "", "")),
         (14, num("m6u04s1k04", "Quick check: 2 − 7?", -5, "", "")),
     ],

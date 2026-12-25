@@ -163,7 +163,7 @@ NOTES[(3, "3.2")] = L(
       "Carry when adding; exchange when subtracting.",
       "Check with the inverse."),
     stops=[
-        (0, num("m4u03s2k01", "Before you read on: estimate 500 + 400.", 900, "", "")),
+        (0, num("m4u03s2k01", "Before you go on: estimate 500 + 400.", 900, "", "")),
         (4, num("m4u03s2k02", "486 + 357?", 843, "", "")),
         (9, num("m4u03s2k03", "652 − 317?", 335, "", "")),
         (14, num("m4u03s2k04", "Quick check: 500 − 163?", 337, "", "")),
@@ -262,7 +262,7 @@ NOTES[(3, "3.3")] = L(
       "Different types → odd.",
       "Check with examples; one counter-example breaks a rule."),
     stops=[
-        (0, OE("m4u03s3k01", "Before you read on: odd + odd is…", False)),
+        (0, OE("m4u03s3k01", "Before you go on: odd + odd is…", False)),
         (4, OE("m4u03s3k02", "odd + even is…", True)),
         (9, OE("m4u03s3k03", "900 − 467 is…", True)),
         (14, OE("m4u03s3k04", "Quick check: 15 + 9 is…", False)),

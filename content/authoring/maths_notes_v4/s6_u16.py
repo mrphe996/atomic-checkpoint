@@ -64,7 +64,7 @@ NOTES[(16, "16.1")] = L(
       "Distributive: a × (b + c) = a × b + a × c.",
       "Brackets, then × ÷, then + −."),
     stops=[
-        (0, num("m6u16s1k01", "Before you read on: 25 × 17 × 4?", 1700, "", "")),
+        (0, num("m6u16s1k01", "Before you go on: 25 × 17 × 4?", 1700, "", "")),
         (4, num("m6u16s1k02", "6 × 23 using the distributive law?", 138, "", "")),
         (9, num("m6u16s1k03", "7 × 38 + 7 × 62?", 700, "", "")),
         (14, num("m6u16s1k04", "Quick check: (3 + 4) × 5?", 35, "", "")),

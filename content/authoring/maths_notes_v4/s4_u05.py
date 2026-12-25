@@ -65,7 +65,7 @@ NOTES[(5, "5.1")] = L(
     stops=[
         (0, num("m4u05s1k01", "A teacher puts 24 chairs in 4 equal rows. How many chairs are in each row?", 6, "Which number times 4 makes 24?", "24 ÷ 4 = 6.", errs=[(20, "That is 24 − 4. Share the chairs between the 4 rows.")])),
         (4, num("m4u05s1k02", "How many factors does 24 have?", 8, "", "")),
-        (9, seq("m4u05s1k03", "Factors of 18?", [1, 2, 3, 6, 9, 18], "", "")),
+        (9, seq("m4u05s1k03", "Factors of 18?", [1, 2, 3, 6, 9, 18], "Find the pairs: 1 × 18, 2 × ?, 3 × ?", "1 × 18, 2 × 9 and 3 × 6: 1, 2, 3, 6, 9, 18.")),
         (14, num("m4u05s1k04", "Quick check: 56 ÷ 7?", 8, "", "")),
     ],
     practice={
@@ -163,7 +163,7 @@ NOTES[(5, "5.2")] = L(
       "Split into tens and ones, multiply both.",
       "Estimate first and check."),
     stops=[
-        (0, num("m4u05s2k01", "Before you read on: estimate 40 × 7.", 280, "", "")),
+        (0, num("m4u05s2k01", "Before you go on: estimate 40 × 7.", 280, "", "")),
         (4, num("m4u05s2k02", "36 × 7?", 252, "", "")),
         (9, num("m4u05s2k03", "43 × 5?", 215, "", "")),
         (14, num("m4u05s2k04", "Quick check: 52 × 100?", 5200, "", "")),

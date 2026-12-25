@@ -64,7 +64,7 @@ NOTES[(11, "11.1")] = L(
       "Same denominator: compare numerators.",
       "Unit fractions: bigger denominator → smaller."),
     stops=[
-        (0, mcq("m4u11s1k01", "Before you read on: who ate more?", [("the same", True, ""), ("Ana", False, "")], "", "")),
+        (0, mcq("m4u11s1k01", "Ana eats two quarters of her chocolate bar. Ben eats one half of a bar of the same size. Who ate more?", [("the same", True, ""), ("Ana", False, "Ana ate 2 pieces, but they are smaller. Two quarters are one half.")], "How many quarters make one half?", "Two quarters are one half, so they ate the same.")),
         (4, num("m4u11s1k02", "1/2 = ?/8", 4, "", "")),
         (9, mcq("m4u11s1k03", "Order 1/2, 1/8, 1/4 from smallest:", [("1/8, 1/4, 1/2", True, ""), ("1/2, 1/4, 1/8", False, "")], "", "")),
         (14, mcq("m4u11s1k04", "Quick check: 3/4 or 5/8?", [("3/4", True, ""), ("5/8", False, "")], "", "")),
@@ -164,9 +164,9 @@ NOTES[(11, "11.2")] = L(
       "50% = ½, 25% = ¼, 10% = 1/10.",
       "Whole = 100%."),
     stops=[
-        (0, mcq("m4u11s2k01", "Before you read on: better deal?", [("they are the same", True, ""), ("50% off", False, "")], "", "")),
+        (0, mcq("m4u11s2k01", "One shop says: “50% off all toys!” Another shop says: “Half price!” Which is the better deal?", [("they are the same", True, ""), ("50% off", False, "50% is one half. So how much does the other shop take off?")], "100% is the whole price. What part of the price is 50%?", "50% is one half, so both shops take half of the price off.")),
         (4, mcq("m4u11s2k02", "25% is the same as…", [("1/4", True, ""), ("1/25", False, "")], "", "")),
-        (9, num("m4u11s2k03", "30% shaded. % not shaded?", 70, "", "")),
+        (9, num("m4u11s2k03", "30% of a grid is shaded. What percentage (%) is not shaded?", 70, "The whole grid is 100%.", "100 − 30 = 70, so 70% is not shaded.", errs=[(30, "That is the part that is shaded.")])),
         (14, num("m4u11s2k04", "Quick check: 50% of 40?", 20, "", "")),
     ],
     practice={

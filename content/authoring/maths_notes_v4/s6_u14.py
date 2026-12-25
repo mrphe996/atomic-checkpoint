@@ -64,7 +64,7 @@ NOTES[(14, "14.1")] = L(
       "Same number of decimal places as the decimal.",
       "Check against the estimate."),
     stops=[
-        (0, mcq("m6u14s1k01", "Before you read on: roughly the cost for 6?", [("about $21", True, ""), ("about $2", False, "")], "", "")),
+        (0, mcq("m6u14s1k01", "A smoothie costs $3.45. Ali buys 6 smoothies. Roughly how much do they cost?", [("about $21", True, ""), ("about $2", False, "One smoothie already costs more than $3.")], "$3.45 is about $3.50. How much are 6 lots of $3.50?", "6 × 3.50 = 21, so about $21.")),
         (4, num("m6u14s1k02", "3.45 × 6?", 20.7, "", "")),
         (9, num("m6u14s1k03", "3.45 × 24?", 82.8, "", "")),
         (14, num("m6u14s1k04", "Quick check: 0.5 × 9?", 4.5, "", "")),

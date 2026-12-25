@@ -65,9 +65,9 @@ NOTES[(3, "3.1")] = L(
       "Multiplying a positive number by a number between 0 and 1 makes it smaller.",
       "Dividing a positive number by a number between 0 and 1 makes it bigger."),
     stops=[
-        (0, num("m8u03s1k01", "Before you go on: 85 × 0.1 = ?", 8.5, "One tenth of 85.", "8.5.", errs=[(850, "× 0.1 makes it smaller.")])),
-        (4, num("m8u03s1k02", "Work out 7 × 0.01.", 0.07, "", "0.07.")),
-        (9, num("m8u03s1k03", "Work out 2.3 ÷ 0.1.", 23, "", "23.")),
+        (0, num("m8u03s1k01", "Before you go on: 85 × 0.1 = ?", 8.5, "One tenth of 85.", "85 ÷ 10 = 8.5.", errs=[(850, "× 0.1 makes it smaller.")])),
+        (4, num("m8u03s1k02", "Work out 7 × 0.01.", 0.07, "", "7 ÷ 100 = 0.07.")),
+        (9, num("m8u03s1k03", "Work out 2.3 ÷ 0.1.", 23, "", "÷ 0.1 is the same as × 10: 2.3 × 10 = 23.")),
         (14, mcq("m8u03s1k04", "Quick check: which gives the biggest answer?", [("5 ÷ 0.01", True, "500."), ("5 × 0.01", False, ""), ("5 ÷ 0.1", False, "50.")], "", "")),
     ],
     practice={
@@ -168,10 +168,10 @@ NOTES[(3, "3.2")] = L(
       "Round as usual, then fill with zeros to keep the size of whole numbers.",
       "Round to 1 s.f. to estimate."),
     stops=[
-        (0, num("m8u03s2k01", "Before you read on: 384 400 to 2 important digits (2 s.f.)?", 380000, "Keep the size.", "380 000.")),
-        (4, num("m8u03s2k02", "How many s.f. does 0.0405 have?", 3, "4, 0, 5.", "3.")),
-        (9, num("m8u03s2k03", "Round 2.645 to 2 s.f.", 2.6, "", "2.6.")),
-        (14, num("m8u03s2k04", "Quick check: estimate 19.7 × 41.2 (1 s.f. each).", 800, "20 × 40.", "800.")),
+        (0, num("m8u03s2k01", "Before you go on: the Moon is about 384 400 kilometres from Earth. What is this number to 2 important digits (2 s.f.)?", 380000, "Keep the size.", "The digit after 3 and 8 is 4, so do not round up. Fill up with zeros: 380 000.", errs=[(38, "Fill the other places with zeros to keep the size."), (390000, "The next digit is 4, so do not round up.")])),
+        (4, num("m8u03s2k02", "How many s.f. does 0.0405 have?", 3, "4, 0, 5.", "The zeros before the 4 do not count. The digits 4, 0 and 5 do: 3 s.f.")),
+        (9, num("m8u03s2k03", "Round 2.645 to 2 s.f.", 2.6, "", "The next digit after 2.6 is 4, so do not round up: 2.6.")),
+        (14, num("m8u03s2k04", "Quick check: estimate 19.7 × 41.2 (1 s.f. each).", 800, "20 × 40.", "20 × 40 = 800.")),
     ],
     practice={
         "req": [

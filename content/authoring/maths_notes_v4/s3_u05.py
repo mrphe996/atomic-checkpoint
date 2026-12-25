@@ -63,7 +63,7 @@ NOTES[(5, "5.1")] = L(
       "100 cm = 1 m; 1000 m = 1 km.",
       "Same unit before comparing."),
     stops=[
-        (0, mcq("m3u05s1k01", "Before you read on: measure the road to town in…", [("km", True, ""), ("cm", False, "")], "", "")),
+        (0, mcq("m3u05s1k01", "Before you go on: measure the road to town in…", [("km", True, ""), ("cm", False, "")], "", "")),
         (4, num("m3u05s1k02", "cm in 1 m?", 100, "", "")),
         (9, num("m3u05s1k03", "600 cm in m?", 6, "", "")),
         (14, mcq("m3u05s1k04", "Quick check: longer?", [("3 m", True, ""), ("90 cm", False, "")], "", "")),
@@ -262,10 +262,10 @@ NOTES[(5, "5.3")] = L(
       "Count squares; pair halves.",
       "Rows × columns for rectangles."),
     stops=[
-        (0, mcq("m3u05s3k01", "Before you read on: bigger floor?", [("B (15 tiles)", True, ""), ("A (12 tiles)", False, "")], "", "")),
-        (4, num("m3u05s3k02", "Area of a 2 by 3 rectangle?", 6, "", "")),
-        (9, num("m3u05s3k03", "4 rows of 6?", 24, "", "")),
-        (14, num("m3u05s3k04", "Quick check: area of 3 by 2?", 6, "", "")),
+        (0, mcq("m3u05s3k01", "Before you go on: bigger floor?", [("B (15 tiles)", True, ""), ("A (12 tiles)", False, "")], "", "")),
+        (4, num("m3u05s3k02", "A rectangle is 2 squares by 3 squares. What is its area, in squares?", 6, "Area: how many squares does it cover?", "2 rows of 3 squares: 2 × 3 = 6 squares.", errs=[(10, "That is the way round the edge. Count the squares inside."), (5, "That is 2 + 3. Think of rows of squares.")])),
+        (9, num("m3u05s3k03", "What is the area of 4 rows of 6 squares?", 24, "Area: how many squares are there altogether?", "4 × 6 = 24 squares.", errs=[(10, "That is 4 + 6. There are 6 squares in each row.")])),
+        (14, num("m3u05s3k04", "Quick check: a rectangle is 3 squares by 2 squares. What is its area, in squares?", 6, "Do not go round the edge. Count the squares inside.", "3 × 2 = 6 squares.", errs=[(10, "That is the perimeter, the way round the edge. Count the squares inside.")])),
     ],
     practice={
         "req": [

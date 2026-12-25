@@ -67,7 +67,7 @@ NOTES[(4, "4.1")] = L(
       "Tallest bar = mode."),
     stops=[
         (0, num("m5u04s1k01", "A shop sold trainers in these sizes: 4, 5, 5, 6, 5, 3, 4, 5, 6, 7. The manager can order more of only one size. Which size should she choose?", 5, "Which size did most people buy?", "Size 5 was sold 4 times, more often than any other size.", errs=[(4, "Size 4 was sold only 2 times."), (7, "7 is the biggest size. Which one was sold most often?")])),
-        (4, num("m5u04s1k02", "The bar chart shows the trainers a shop sold. How many pairs of size 4 were sold?", 2, "Find size 4 under the bars. How high is its bar?", "The bar of size 4 goes up to 2.", errs=[(4, "That is the bar of size 5.")], fig={'kind': 'barchart', 'labels': ['3', '4', '5', '6', '7'], 'values': [1, 2, 4, 2, 1], 'ymax': 5, 'step': 1, 'ylabel': 'Pairs sold', 'xlabel': 'Size'})),
+        (4, num("m5u04s1k02", "The bar chart shows the trainers a shop sold. How many pairs of size 4 were sold?", 2, "Find size 4 under the bars. How high is its bar?", "The bar of size 4 goes up to 2.", errs=[(4, "4 is the size. How high is its bar?")], fig={'kind': 'barchart', 'labels': ['3', '4', '5', '6', '7'], 'values': [1, 2, 4, 2, 1], 'ymax': 5, 'step': 1, 'ylabel': 'Pairs sold', 'xlabel': 'Size'})),
         (9, mcq("m5u04s1k03", "2, 2, 3, 3, 4 has …", [("two modes", True, ""), ("no mode", False, "")], "", "")),
         (14, mcq("m5u04s1k04", "Quick check: 1, 2, 3 has …", [("no mode", True, ""), ("mode 2", False, "")], "", "")),
     ],

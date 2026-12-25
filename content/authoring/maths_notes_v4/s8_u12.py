@@ -69,10 +69,10 @@ NOTES[(12, "12.1")] = L(
       "Three-part ratios work the same way.",
       "Keep the order."),
     stops=[
-        (0, mcq("m8u12s1k01", "Before you read on: which recipe is more buttery?", [("3 : 2 (less flour per butter)", True, ""), ("0.5 kg : 250 g", False, "That is 2 : 1.")], "", "")),
-        (4, rt("m8u12s1k02", "Simplify 400 m : 1.2 km.", "1:3", "", "1 : 3.")),
-        (9, rt("m8u12s1k03", "Simplify 0.6 : 1.5.", "2:5", "", "2 : 5.")),
-        (14, num("m8u12s1k04", "Quick check: 5 : 8 as 1 : n. n = ?", 1.6, "", "1.6.")),
+        (0, mcq("m8u12s1k01", "Before you go on: which recipe is more buttery?", [("3 : 2 (less flour per butter)", True, ""), ("0.5 kg : 250 g", False, "That is 2 : 1.")], "", "")),
+        (4, rt("m8u12s1k02", "Simplify 400 m : 1.2 km.", "1:3", "Change 1.2 km into metres first.", "400 : 1200, and divide both by 400: 1 : 3.")),
+        (9, rt("m8u12s1k03", "Simplify 0.6 : 1.5.", "2:5", "Multiply both by 10 to get whole numbers.", "6 : 15, and divide both by 3: 2 : 5.")),
+        (14, num("m8u12s1k04", "Quick check: 5 : 8 as 1 : n. n = ?", 1.6, "", "Divide both by 5: 8 ÷ 5 = 1.6.")),
     ],
     practice={
         "req": [
@@ -170,7 +170,7 @@ NOTES[(12, "12.2")] = L(
       "Shares must add to the total.",
       "Profits and angles can be shared in ratios too."),
     stops=[
-        (0, num("m8u12s2k01", "Before you read on: Ana's fair share of $840 (ratio 2 : 3 : 1)?", 280, "", "280.")),
+        (0, num("m8u12s2k01", "Before you go on: Ana's fair share of $840 (ratio 2 : 3 : 1)?", 280, "", "280.")),
         (4, num("m8u12s2k02", "Share 56 in 3 : 4 : 7. Smallest?", 12, "", "12.")),
         (9, num("m8u12s2k03", "Cats : dogs = 2 : 5; 15 dogs. Cats?", 6, "", "6.")),
         (14, num("m8u12s2k04", "Quick check: angles 1 : 1 : 2 in a triangle. Largest?", 90, "", "90.")),
@@ -272,10 +272,10 @@ NOTES[(12, "12.3")] = L(
       "Compare using 1 : n or unit rates.",
       "Best buy = lowest price per unit."),
     stops=[
-        (0, mcq("m8u12s3k01", "Before you read on: same shade?", [("No – 2 : 3 ≠ 3 : 5", True, ""), ("Yes", False, "")], "", "")),
-        (4, num("m8u12s3k02", "Sand : cement = 4 : 1. Cement for 26 kg sand?", 6.5, "", "6.5.")),
+        (0, mcq("m8u12s3k01", "Ali mixes 2 litres of blue paint with 3 litres of yellow. Bea mixes 3 litres of blue with 5 litres of yellow. Will the two shades of green be the same?", [("No – 2 : 3 ≠ 3 : 5", True, ""), ("Yes", False, "Bea has 1 litre more blue but 2 litres more yellow. Compare 2/3 with 3/5.")], "How much blue is there for 1 litre of yellow in each mix?", "Ali has 2 ÷ 3, about 0.67 litres of blue for 1 litre of yellow, and Bea has 3 ÷ 5 = 0.6. The ratios are different, so the shades are different.")),
+        (4, num("m8u12s3k02", "Sand : cement = 4 : 1. Cement for 26 kg sand?", 6.5, "", "26 ÷ 4 = 6.5 kg.")),
         (9, mcq("m8u12s3k03", "Better: 300 g $2.40 or 500 g $3.90?", [("500 g ($0.78 per 100 g)", True, ""), ("300 g", False, "$0.80.")], "", "")),
-        (14, num("m8u12s3k04", "Quick check: y ∝ x; y = 12 when x = 3. y when x = 10?", 40, "", "40.")),
+        (14, num("m8u12s3k04", "Quick check: y ∝ x; y = 12 when x = 3. y when x = 10?", 40, "", "12 ÷ 3 = 4, so y = 4x, and 4 × 10 = 40.")),
     ],
     practice={
         "req": [

@@ -65,7 +65,7 @@ NOTES[(3, "3.1")] = L(
       "Move digits n places.",
       "Check the size of the answer."),
     stops=[
-        (0, mcq("m9u03s1k01", "Before you read on: × 10⁻⁹ makes a number …", [("smaller", True, ""), ("bigger", False, "")], "", "")),
+        (0, mcq("m9u03s1k01", "Before you go on: × 10⁻⁹ makes a number …", [("smaller", True, ""), ("bigger", False, "")], "", "")),
         (4, num("m9u03s1k02", "4.7 × 10⁻²?", 0.047, "", "")),
         (9, num("m9u03s1k03", "0.36 ÷ 10⁻³?", 360, "", "")),
         (14, num("m9u03s1k04", "Quick check: 82 × 10⁻¹?", 8.2, "", "")),
@@ -167,7 +167,7 @@ NOTES[(3, "3.2")] = L(
       "÷: scale both to make the divisor whole.",
       "Dividing by a number between 0 and 1 makes a positive number bigger."),
     stops=[
-        (0, num("m9u03s2k01", "Before you read on: 0.4 × 52?", 20.8, "", "")),
+        (0, num("m9u03s2k01", "Before you go on: a car has a 52-litre fuel tank. The driver fills 0.4 of the tank. How many litres is that?", 20.8, "Work out 4 × 52 first.", "4 × 52 = 208, so 0.4 × 52 = 20.8 litres.", errs=[(208, "That is 4 × 52. Now divide by 10.")])),
         (4, num("m9u03s2k02", "0.3 × 0.15?", 0.045, "", "")),
         (9, num("m9u03s2k03", "−16 ÷ 0.4?", -40, "", "")),
         (14, num("m9u03s2k04", "Quick check: 3 ÷ 0.5?", 6, "", "")),
@@ -268,7 +268,7 @@ NOTES[(3, "3.3")] = L(
       "Successive changes multiply.",
       "Round at the end."),
     stops=[
-        (0, mcq("m9u03s3k01", "Before you read on: is it 12% more?", [("No – slightly more than 12%", True, ""), ("Yes, exactly", False, "")], "", "")),
+        (0, mcq("m9u03s3k01", "Ravi puts $2000 in a savings account. It pays 4% interest each year, and the interest is added to the account. After 3 years, has the money grown by exactly 12%?", [("No – slightly more than 12%", True, ""), ("Yes, exactly", False, "3 × 4% = 12% would be right if the 4% were of $2000 every year. But the amount grows.")], "In the second year, is the 4% taken of $2000 or of more?", "Each year the 4% is taken of a bigger amount. 2000 × 1.04³ = 2249.73, but 12% more would be only 2240.")),
         (4, num("m9u03s3k02", "Multiplier for 4% each year for 3 years (3 d.p.)?", 1.125, "1.04³ = 1.124864.", "", tol=0.0005)),
         (9, num("m9u03s3k03", "Multiplier for a 15% decrease?", 0.85, "", "")),
         (14, num("m9u03s3k04", "Quick check: +10% then −10% multiplier?", 0.99, "", "")),
@@ -369,7 +369,7 @@ NOTES[(3, "3.4")] = L(
       "Upper bound itself rounds up.",
       "Check the accuracy carefully (d.p., s.f., nearest n)."),
     stops=[
-        (0, num("m9u03s4k01", "A news report says that 65 000 fans watched a match. The number is rounded to the nearest thousand. What is the smallest the real crowd could have been?", 64500, "Which number is halfway between 64 000 and 65 000?", "64 500 is the smallest number that rounds up to 65 000.", errs=[(64000, "64 000 stays 64 000 to the nearest thousand."), (64999, "Smaller numbers round up to 65 000, too.")])),
+        (0, num("m9u03s4k01", "A news report says that 65 000 fans watched a match. The number is rounded to the nearest thousand. What is the smallest number of people there can have been?", 64500, "Which number is halfway between 64 000 and 65 000?", "64 500 is the smallest number that rounds up to 65 000.", errs=[(64000, "64 000 stays 64 000 to the nearest thousand."), (64999, "Smaller numbers round up to 65 000, too.")])),
         (4, num("m9u03s4k02", "4.7 m to 1 d.p. Upper bound?", 4.75, "", "")),
         (9, mcq("m9u03s4k03", "Bounds of 320 g to the nearest 10 g?", [("315 ≤ m < 325", True, ""), ("310 ≤ m < 330", False, "")], "", "")),
         (14, num("m9u03s4k04", "Quick check: 90 to the nearest 10. Lower bound?", 85, "", "")),

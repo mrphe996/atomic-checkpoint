@@ -63,7 +63,7 @@ NOTES[(4, "4.1")] = L(
       "Count how many ways each outcome can happen.",
       "Unlikely is not impossible."),
     stops=[
-        (0, mcq("m4u04s1k01", "Before you read on: more likely?", [("a car", True, ""), ("a boat", False, "")], "", "")),
+        (0, mcq("m4u04s1k01", "There are 8 toy cars and 2 toy boats in a bag. You pull one out without looking. Which are you more likely to get?", [("a car", True, ""), ("a boat", False, "There are only 2 boats. How many cars are there?")], "Are there more cars or more boats in the bag?", "There are 8 cars and only 2 boats, so a car is more likely.")),
         (4, lk("m4u04s1k02", "Pulling a plane from the bag is…", "impossible")),
         (9, lk("m4u04s1k03", "A coin landing heads is…", "even chance")),
         (14, lk("m4u04s1k04", "Quick check: tomorrow is a day of the week. It is…", "certain")),
@@ -164,9 +164,9 @@ NOTES[(4, "4.2")] = L(
       "Bigger sections → more likely.",
       "Few tries can mislead."),
     stops=[
-        (0, mcq("m4u04s2k01", "Before you go on: how could you test it?", [("roll a dice many times and record", True, ""), ("roll once", False, "")], "", "")),
-        (4, num("m4u04s2k02", "Look at the table. How many times did 6 come up?", 8, "Four lines and a slash make one group of five. Then count on.", "5 + 3 = 8.", errs=[(6, '6 is the number on the dice. Count the tally marks in its row.'), (5, 'That is only the group of five. Count the single marks, too.')], fig={'kind': 'ctable', 'rh': 34, 'cols': ['Dice number', 'Tally'], 'rows': [['1', '||||/  ||||/'], ['2', '||||/  ||||/  |'], ['3', '||||/  ||||'], ['4', '||||/  ||||/'], ['5', '||||/  ||||/  ||'], ['6', '||||/  |||']]})),
-        (9, mcq("m4u04s2k03", "A spinner landed on red 31 times and on blue 9 times. Are red and blue equally likely?", [("no", True, ""), ("yes", False, "")], "", "Red came up much more often. So the red part of the spinner is probably bigger.")),
+        (0, mcq("m4u04s2k01", "Your friend says: “Six is the hardest number to roll.” How could you test this?", [("roll a dice many times and record", True, ""), ("roll once", False, "One roll can be just luck. Many rolls show more.")], "Can one roll show you how often each number comes up?", "Roll many times and count. Then you see if 6 comes up less often than the other numbers.")),
+        (4, num("m4u04s2k02", "Look at the table. How many times did 6 come up?", 8, "Four lines and the line that leans make five. Then count on.", "5 + 3 = 8.", errs=[(6, '6 is the number on the dice. Count the tally marks in its row.'), (5, 'That is only the group of five. Count the single marks, too.')], fig={'kind': 'ctable', 'rh': 34, 'cols': ['Dice number', 'Tally'], 'rows': [['1', '||||/  ||||/'], ['2', '||||/  ||||/  |'], ['3', '||||/  ||||'], ['4', '||||/  ||||/'], ['5', '||||/  ||||/  ||'], ['6', '||||/  |||']]})),
+        (9, mcq("m4u04s2k03", "A spinner landed on red 31 times and on blue 9 times. Are red and blue equally likely?", [("no", True, ""), ("yes", False, "Red came up 31 times and blue only 9 times. If they were equally likely, the two numbers would be closer.")], "", "Red came up much more often. So the red part of the spinner is probably bigger.")),
         (14, mcq("m4u04s2k04", "Quick check: 4 rolls, no 6. Is 6 harder to roll?", [("can't tell – do more", True, ""), ("yes", False, "")], "", "")),
     ],
     practice={

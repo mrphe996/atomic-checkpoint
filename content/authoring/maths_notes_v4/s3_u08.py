@@ -73,8 +73,8 @@ NOTES[(8, "8.1")] = L(
     stops=[
         (0, t12("m3u08s1k01", "What time does the clock show?", 9, 25, "The short hand is just past 9. Count in fives round to the long hand.", "The long hand on 5 means 25 minutes, and the short hand is past 9: it is 9:25.", mis=[[["9:05", "9.05"], "The long hand is on 5. Each number is 5 minutes, so count in fives."]], fig={'kind': 'clock', 'h': 9, 'm': 25})),
         (4, mcq("m3u08s1k02", "School at 9:25 is…", [("a.m.", True, ""), ("p.m.", False, "")], "", "")),
-        (9, t12("m3u08s1k03", "Twenty to six?", 5, 40, "", "")),
-        (14, t12("m3u08s1k04", "Quick check: minute hand on 2, hour hand past 10?", 10, 10, "", "")),
+        (9, t12("m3u08s1k03", "Write “twenty to six” as a time.", 5, 40, "It is 20 minutes before 6 o’clock.", "60 − 20 = 40, so it is 40 minutes past 5: 5:40.")),
+        (14, t12("m3u08s1k04", "Quick check: the minute hand is on 2 and the hour hand is just past 10. What time is it?", 10, 10, "The short hand shows the hour. For the long hand, count in fives.", "The short hand is just past 10, and the long hand on 2 means 10 minutes: 10:10.")),
     ],
     practice={
         "req": [

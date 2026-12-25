@@ -62,9 +62,9 @@ NOTES[(13, "13.1")] = L(
       "Jump to the hour first.",
       "60 minutes = 1 hour."),
     stops=[
-        (0, num("m3u13s1k01", "A cake goes into the oven at 3:15 and comes out at 3:50. How many minutes does it bake?", 35, "Count on in fives from 15 to 50.", "From 3:15 to 3:50 is 35 minutes.", errs=[(65, "You added 15 and 50. Count on from one time to the other.")])),
-        (4, t12("m3u13s1k02", "End: start 10:40, 30 minutes?", 11, 10, "", "")),
-        (9, t12("m3u13s1k03", "Start 11:35, 40 minutes. End?", 12, 15, "", "")),
+        (0, num("m3u13s1k01", "A cake goes into the oven at 3:15 and comes out at 3:50. How many minutes does it bake?", 35, "Count on in fives from 15 to 50.", "15 minutes to 3:30 and 20 more to 3:50: 35 minutes.", errs=[(65, "You added 15 and 50. Count on from one time to the other.")])),
+        (4, t12("m3u13s1k02", "A game starts at 10:40 and lasts 30 minutes. When does it end?", 11, 10, "Count on 20 minutes to 11:00. How many minutes are left?", "20 minutes to 11:00 and 10 more: 11:10.")),
+        (9, t12("m3u13s1k03", "A show starts at 11:35 and lasts 40 minutes. When does it end?", 12, 15, "Count on 25 minutes to 12:00. How many minutes are left?", "25 minutes to 12:00 and 15 more: 12:15.")),
         (14, num("m3u13s1k04", "Quick check: minutes from 8:45 to 9:20?", 35, "", "")),
     ],
     practice={
@@ -161,10 +161,10 @@ NOTES[(13, "13.2")] = L(
       "Count on for how long.",
       "Check start and end columns."),
     stops=[
-        (0, mcq("m3u13s2k01", "Before you read on: a timetable shows…", [("what happens and when", True, ""), ("how heavy things are", False, "")], "", "")),
+        (0, mcq("m3u13s2k01", "Before you go on: a timetable shows…", [("what happens and when", True, ""), ("how heavy things are", False, "")], "", "")),
         (4, num("m3u13s2k02", "Look at the timetable. How many minutes is the Improvers swim?", 45, "Count on from 4:30 to 5:00. Then count on to 5:15.", "30 minutes to 5:00 and 15 more: 45 minutes.", errs=[(30, "That is only the time to 5:00. Count on to the end."), (85, "One hour has 60 minutes, not 100. Count on instead.")], data={'head': ['Activity', 'Start', 'End'], 'rows': [['Beginners swim', '4:00', '4:30'], ['Improvers swim', '4:30', '5:15'], ['Diving', '5:15', '6:00'], ['Water polo', '6:00', '7:00']]})),
-        (9, mcq("m3u13s2k03", "Activity at 5:30?", [("diving", True, ""), ("water polo", False, "")], "", "")),
-        (14, mcq("m3u13s2k04", "Quick check: Improvers swim ends at…", [("5:15", True, ""), ("4:30", False, "")], "", "")),
+        (9, mcq("m3u13s2k03", "Look at the timetable. Which activity is on at 5:30?", [("diving", True, ""), ("water polo", False, "Water polo starts at 6:00. That is after 5:30.")], "Find the row that starts before 5:30 and ends after 5:30.", "Diving starts at 5:15 and ends at 6:00, so it is on at 5:30.", data={'head': ['Activity', 'Start', 'End'], 'rows': [['Beginners swim', '4:00', '4:30'], ['Improvers swim', '4:30', '5:15'], ['Diving', '5:15', '6:00'], ['Water polo', '6:00', '7:00']]})),
+        (14, mcq("m3u13s2k04", "Quick check: look at the timetable. When does Improvers swim end?", [("5:15", True, ""), ("4:30", False, "4:30 stands under Start. Look under End.")], "Find the row for Improvers swim. Then look under End.", "The row for Improvers swim says 5:15 under End.", data={'head': ['Activity', 'Start', 'End'], 'rows': [['Beginners swim', '4:00', '4:30'], ['Improvers swim', '4:30', '5:15'], ['Diving', '5:15', '6:00'], ['Water polo', '6:00', '7:00']]})),
     ],
     practice={
         "req": [

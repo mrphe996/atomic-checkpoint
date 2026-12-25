@@ -66,9 +66,9 @@ NOTES[(11, "11.1")] = L(
       "Surface area = area of the net.",
       "Compound shapes join simple shapes."),
     stops=[
-        (0, mcq("m6u11s1k01", "Before you read on: is there only one net of a cube?", [("No – there are 11", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m6u11s1k01", "Before you go on: is there only one net of a cube?", [("No – there are 11", True, ""), ("Yes", False, "")], "", "")),
         (4, num("m6u11s1k02", "Faces in a triangular prism net?", 5, "", "")),
-        (9, num("m6u11s1k03", "Cube edge 3 cm: surface area?", 54, "", "")),
+        (9, num("m6u11s1k03", "A cube has edges of 3 cm. What is its surface area, in cm²?", 54, "A cube has 6 equal faces. How big is one of them?", "One face is 3 × 3 = 9 cm², and 6 × 9 = 54 cm².", errs=[(9, "That is only one face. A cube has 6."), (27, "That is 3 × 3 × 3, the volume. Add the areas of the 6 faces.")])),
         (14, num("m6u11s1k04", "Quick check: square pyramid faces?", 5, "", "")),
     ],
     practice={
@@ -168,10 +168,10 @@ NOTES[(11, "11.2")] = L(
       "Cuboid volume = l × w × h.",
       "1 cm³ = 1 mL."),
     stops=[
-        (0, mcq("m6u11s2k01", "Before you read on: are space taken up and water inside the same?", [("No", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m6u11s2k01", "Before you go on: are space taken up and water inside the same?", [("No", True, ""), ("Yes", False, "")], "", "")),
         (4, num("m6u11s2k02", "A fish tank is 50 cm long, 40 cm wide and 30 cm high. What is its volume, in cm³?", 60000, "Volume = length × width × height.", "50 × 40 × 30 = 60 000 cm³.", errs=[(120, "That is 50 + 40 + 30. Multiply the three lengths."), (2000, "That is only the bottom of the tank. Multiply by the height, too.")])),
         (9, num("m6u11s2k03", "The water in a fish tank is 50 cm long, 40 cm wide and 22.5 cm high. That is 45 000 cm³. How many litres is it?", 45, "1 litre is 1000 cm³.", "45 000 ÷ 1000 = 45 litres.", errs=[(45000, "Those are cm³. 1000 cm³ make 1 litre."), (450, "Divide by 1000, not by 100.")])),
-        (14, num("m6u11s2k04", "Quick check: 1000 cm³ = ? L", 1, "", "")),
+        (14, num("m6u11s2k04", "Quick check: how many litres is 1000 cm³?", 1, "1 cm³ holds 1 ml.", "1000 cm³ holds 1000 ml, and that is 1 litre.", errs=[(1000, "Those are millilitres. 1000 ml make 1 litre.")])),
     ],
     practice={
         "req": [

@@ -65,7 +65,7 @@ NOTES[(12, "12.1")] = L(
       "1000 g = 1 kg.",
       "Work out the scale step first."),
     stops=[
-        (0, mcq("m3u12s1k01", "Before you read on: heaviest?", [("bag of potatoes", True, ""), ("apple", False, "")], "", "")),
+        (0, mcq("m3u12s1k01", "Before you go on: heaviest?", [("bag of potatoes", True, ""), ("apple", False, "")], "", "")),
         (4, num("m3u12s1k02", "Grams in 1 kg?", 1000, "", "")),
         (9, num("m3u12s1k03", "3000 g in kg?", 3, "", "")),
         (14, mcq("m3u12s1k04", "Quick check: heavier?", [("2 kg", True, ""), ("800 g", False, "")], "", "")),
@@ -164,7 +164,7 @@ NOTES[(12, "12.2")] = L(
       "1000 ml = 1 l.",
       "Read at the liquid level."),
     stops=[
-        (0, mcq("m3u12s2k01", "Before you read on: holds most?", [("a bath", True, ""), ("a cup", False, "")], "", "")),
+        (0, mcq("m3u12s2k01", "Before you go on: holds most?", [("a bath", True, ""), ("a cup", False, "")], "", "")),
         (4, num("m3u12s2k02", "ml in 1 l?", 1000, "", "")),
         (9, num("m3u12s2k03", "250 ml cups from 1 l?", 4, "", "")),
         (14, num("m3u12s2k04", "Quick check: water at the 300 ml mark. How much water (ml)?", 300, "", "")),
@@ -263,10 +263,10 @@ NOTES[(12, "12.3")] = L(
       "0 °C freezing, 100 °C boiling.",
       "Higher = warmer."),
     stops=[
-        (0, num("m3u12s3k01", "Before you read on: how many degrees warmer is 30 °C than 5 °C?", 25, "", "")),
+        (0, num("m3u12s3k01", "Before you go on: how many degrees warmer is 30 °C than 5 °C?", 25, "", "")),
         (4, num("m3u12s3k02", "Water freezes at ? °C", 0, "", "")),
         (9, num("m3u12s3k03", "25 °C down 8 degrees?", 17, "", "")),
-        (14, num("m3u12s3k04", "Quick check: line stops at 22. Temperature?", 22, "", "")),
+        (14, num("m3u12s3k04", "Quick check: the line of a thermometer stops at 22. What is the temperature, in °C?", 22, "Read the number at the top of the line.", "The line stops at 22, so it is 22 °C.")),
     ],
     practice={
         "req": [

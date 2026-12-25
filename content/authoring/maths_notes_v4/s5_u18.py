@@ -68,7 +68,7 @@ NOTES[(18, "18.1")] = L(
         (0, pt("m5u18s1k01", "The treasure T is 5 squares across and 3 squares up from the corner. Write its position as coordinates.", 5, 3, "Across comes first, then up. Put the two numbers in brackets with a comma between them.", "5 across and 3 up: (5, 3).", mis=[[["(3, 5)"], "Across comes first, then up."]], fig={'kind': 'coord', 'x': [0, 8], 'y': [0, 6], 'points': [{'x': 5, 'y': 3, 'l': 'T'}]})),
         (4, mcq("m5u18s1k02", "First number in (x, y) is…", [("across", True, ""), ("up", False, "")], "", "")),
         (9, mcq("m5u18s1k03", "(0, 5) is on the…", [("y-axis", True, ""), ("x-axis", False, "")], "", "")),
-        (14, pt("m5u18s1k04", "Quick check: square (2, 1), (5, 1), (5, 4). Fourth?", 2, 4, "", "")),
+        (14, pt("m5u18s1k04", "Quick check: a square has corners at (2, 1), (5, 1) and (5, 4). Where is the fourth corner? Write it like (3, 6).", 2, 4, "Draw the three corners. Which corner of the square is missing?", "It is above (2, 1) and as high as (5, 4): (2, 4).")),
     ],
     practice={
         "req": [
@@ -164,10 +164,10 @@ NOTES[(18, "18.2")] = L(
       "Right +x, left −x, up +y, down −y.",
       "Translate each vertex."),
     stops=[
-        (0, mcq("m5u18s2k01", "Before you read on: does the block change size?", [("no", True, ""), ("yes", False, "")], "", "")),
-        (4, pt("m5u18s2k02", "(1, 4) moves 3 right, 2 down?", 4, 2, "", "")),
-        (9, pt("m5u18s2k03", "(4, 1) moves 2 left, 5 up?", 2, 6, "", "")),
-        (14, pt("m5u18s2k04", "Quick check: (3, 6) moves 2 down?", 3, 4, "", "")),
+        (0, mcq("m5u18s2k01", "Before you go on: does the block change size?", [("no", True, ""), ("yes", False, "")], "", "")),
+        (4, pt("m5u18s2k02", "The point (1, 4) moves 3 right and 2 down. Where does it go?", 4, 2, "Right changes the first number, down changes the second number.", "1 + 3 = 4 and 4 − 2 = 2: (4, 2).")),
+        (9, pt("m5u18s2k03", "The point (4, 1) moves 2 left and 5 up. Where does it go?", 2, 6, "Left takes away from x. Up adds to y.", "4 − 2 = 2 and 1 + 5 = 6: (2, 6).")),
+        (14, pt("m5u18s2k04", "Quick check: the point (3, 6) moves 2 down. Where does it go?", 3, 4, "Does y get bigger or smaller when a point moves down?", "x stays 3, and 6 − 2 = 4: (3, 4).")),
     ],
     practice={
         "req": [

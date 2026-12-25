@@ -64,7 +64,7 @@ NOTES[(5, "5.1")] = L(
       "Chain facts, one step at a time, with reasons.",
       "Isosceles base angles are equal."),
     stops=[
-        (0, mcq("m9u05s1k01", "Before you read on: useful facts include …", [("parallel-line and triangle facts", True, ""), ("only Pythagoras", False, "")], "", "")),
+        (0, mcq("m9u05s1k01", "Before you go on: useful facts include …", [("parallel-line and triangle facts", True, ""), ("only Pythagoras", False, "")], "", "")),
         (4, mcq("m9u05s1k02", "Z-shaped pair:", [("alternate – equal", True, ""), ("co-interior – sum 180°", False, "")], "", "")),
         (9, num("m9u05s1k03", "Isosceles apex 40°. Base angle?", 70, "", "")),
         (14, num("m9u05s1k04", "Quick check: angles on a line 2y + 10 and 3y − 5. y?", 35, "", "")),
@@ -164,7 +164,7 @@ NOTES[(5, "5.2")] = L(
       "Missing angle = sum − known angles.",
       "Rearrange to find n."),
     stops=[
-        (0, mcq("m9u05s2k01", "Before you read on: split into …", [("triangles", True, ""), ("circles", False, "")], "", "")),
+        (0, mcq("m9u05s2k01", "Before you go on: split into …", [("triangles", True, ""), ("circles", False, "")], "", "")),
         (4, num("m9u05s2k02", "Octagon angle sum?", 1080, "", "")),
         (9, num("m9u05s2k03", "Regular octagon interior angle?", 135, "", "")),
         (14, num("m9u05s2k04", "Quick check: what is the angle sum of a decagon, a polygon with 10 sides?", 1440, "Into how many triangles can you cut it from one corner?", "(10 − 2) × 180 = 1440°.", errs=[(1800, "That is 10 × 180. From one corner you get fewer than 10 triangles.")])),
@@ -369,7 +369,7 @@ NOTES[(5, "5.4")] = L(
       "Hexagon: step the radius round a circle.",
       "Square and octagon from perpendicular diameters."),
     stops=[
-        (0, mcq("m9u05s4k01", "Before you read on: a protractor is …", [("not allowed – use compasses", True, ""), ("needed", False, "")], "", "")),
+        (0, mcq("m9u05s4k01", "Before you go on: a protractor is …", [("not allowed – use compasses", True, ""), ("needed", False, "")], "", "")),
         (4, num("m9u05s4k02", "Bisect 60° gives?", 30, "", "")),
         (9, num("m9u05s4k03", "You step the radius round a circle with your compasses. How many points do you mark?", 6, "The points are the corners of a regular polygon. Which one?", "They are the corners of a regular hexagon: 6 points.")),
         (14, num("m9u05s4k04", "Quick check: bisect 45°?", 22.5, "", "")),

@@ -65,7 +65,7 @@ NOTES[(8, "8.1")] = L(
       "Convert with 10x or 100x and subtract.",
       "Simplify the final fraction."),
     stops=[
-        (0, mcq("m9u08s1k01", "Before you read on: 10 ÷ 6 recurs because …", [("6 has a factor 3", True, ""), ("6 is even", False, "")], "", "")),
+        (0, mcq("m9u08s1k01", "Before you go on: 10 ÷ 6 recurs because …", [("6 has a factor 3", True, ""), ("6 is even", False, "")], "", "")),
         (4, mcq("m9u08s1k02", "1/40 …", [("terminates", True, ""), ("recurs", False, "")], "", "")),
         (9, fr("m9u08s1k03", "0.4545… as a fraction?", 5, 11, "", "")),
         (14, mcq("m9u08s1k04", "Quick check: 1/12 …", [("recurs", True, ""), ("terminates", False, "")], "", "")),
@@ -167,7 +167,7 @@ NOTES[(8, "8.2")] = L(
       "Estimate first.",
       "Simplify at the end."),
     stops=[
-        (0, fr("m9u08s2k01", "A cake recipe needs 1 3/4 cups of flour. You make it 2 1/2 times and use another 2/3 of a cup to dust the table. How many cups of flour do you use altogether?", 121, 24, "Multiply first: 7/4 × 5/2. Then add.", "35/8 + 2/3 = 105/24 + 16/24 = 121/24.", errs=[(35 / 8, "Add the 2/3 of a cup for the table, too.")])),
+        (0, fr("m9u08s2k01", "A cake recipe needs 1 3/4 cups of flour. You make it 2 1/2 times and use another 2/3 of a cup to dust the table. How many cups of flour do you use altogether?", 121, 24, "Multiply first: 7/4 × 5/2. Then add.", "First 1 3/4 × 2 1/2, then + 2/3: together 121/24, which is 5 1/24 cups.", errs=[(35 / 8, "Add the 2/3 of a cup for the table, too.")])),
         (4, fr("m9u08s2k02", "7/4 × 5/2?", 35, 8, "", "")),
         (9, fr("m9u08s2k03", "(2/3 + 1/6) ÷ 1/2?", 5, 3, "", "")),
         (14, fr("m9u08s2k04", "Quick check: 1 − 1/2 × 1/2?", 3, 4, "", "")),
@@ -470,7 +470,7 @@ NOTES[(8, "8.5")] = L(
       "Swap decimals for fractions.",
       "Compensate near round numbers."),
     stops=[
-        (0, num("m9u08s5k01", "Before you read on: 4.7 × 9 + 4.7?", 47, "", "")),
+        (0, num("m9u08s5k01", "Before you go on: 4.7 × 9 + 4.7?", 47, "", "")),
         (4, num("m9u08s5k02", "0.125 × 64?", 8, "", "")),
         (9, num("m9u08s5k03", "3.99 × 6?", 23.94, "", "")),
         (14, num("m9u08s5k04", "Quick check: 0.5 × 88?", 44, "", "")),

@@ -66,7 +66,7 @@ NOTES[(16, "16.1")] = L(
       "Check the grand total both ways.",
       "For fractions, divide by the total of the group the question is about."),
     stops=[
-        (0, mcq("m7u16s1k01", "Before you read on: which table layout records year AND choice?", [("rows for years, columns for choices", True, ""), ("a single list of choices", False, "")], "", "")),
+        (0, mcq("m7u16s1k01", "Before you go on: which table layout records year AND choice?", [("rows for years, columns for choices", True, ""), ("a single list of choices", False, "")], "", "")),
         (4, num("m7u16s1k02", "Look at the salad column. How many students chose salad altogether?", 15, "Add the two numbers in the salad column.", "6 + 9 = 15.", errs=[(6, 'That is only Year 7. Add Year 8, too.'), (9, 'That is only Year 8. Add Year 7, too.')], data={'head': ['', 'Pasta', 'Rice', 'Salad', 'Total'], 'rows': [['Year 7', '14', '10', '6', '30'], ['Year 8', '12', '13', '9', '34']]})),
         (9, num("m7u16s1k03", "Column: 7, ?, 11, total 30. Missing value?", 12, "", "12.")),
         (14, mcq("m7u16s1k04", "Quick check: the grand total should be …", [("the same whether you add the row totals or the column totals", True, ""), ("different", False, "")], "", "")),
@@ -169,7 +169,7 @@ NOTES[(16, "16.2")] = L(
       "Use a clear scale, labels and a key.",
       "For a stacked section: top − bottom."),
     stops=[
-        (0, mcq("m7u16s2k01", "Before you read on: which chart compares boys and girls day by day?", [("a dual bar chart", True, ""), ("a single bar chart of totals", False, "")], "", "")),
+        (0, mcq("m7u16s2k01", "Before you go on: which chart compares boys and girls day by day?", [("a dual bar chart", True, ""), ("a single bar chart of totals", False, "")], "", "")),
         (4, num("m7u16s2k02", "The dual bar chart shows hours of screen time. What is the total for boys and girls on Saturday, in hours?", 7, "Read the two bars for Saturday. Then add.", "4 + 3 = 7 hours.", errs=[(4, "That is only the boys. Add the girls, too."), (16, "Those are all four bars. Only Saturday counts.")], fig={'kind': 'barchart', 'labels': ['Sat boys', 'Sat girls', 'Sun boys', 'Sun girls'], 'values': [4, 3, 5, 4], 'ymax': 6, 'step': 1, 'ylabel': 'Hours', 'colours': ['#3B7DD8', '#E07A3F', '#3B7DD8', '#E07A3F']})),
         (9, num("m7u16s2k03", "A compound bar reaches 40; the bottom section reaches 22. Top section?", 18, "", "18.")),
         (14, mcq("m7u16s2k04", "Quick check: to show totals AND parts, use a …", [("compound bar chart", True, ""), ("dual bar chart", False, "")], "", "")),
@@ -273,9 +273,9 @@ NOTES[(16, "16.3")] = L(
       "Pie charts show proportions; check the total before comparing."),
     stops=[
         (0, num("m7u16s3k01", "A pie chart shows how students travel to school. Half of them walk. What is the angle of the slice for walking, in degrees?", 180, "How many degrees is a full circle?", "360 ÷ 2 = 180°.", errs=[(50, "50 is the percentage. How many degrees is half a circle?")])),
-        (4, num("m7u16s3k02", "Total 72; one group 18. Angle?", 90, "", "90°.")),
-        (9, num("m7u16s3k03", "Total 180; sector 60°. Frequency?", 30, "", "30.")),
-        (14, num("m7u16s3k04", "Quick check: a waffle with 27 squares shaded shows ?%", 27, "", "27.")),
+        (4, num("m7u16s3k02", "Total 72; one group 18. Angle?", 90, "", "18/72 = 1/4, and a quarter of 360° is 90°.")),
+        (9, num("m7u16s3k03", "Total 180; sector 60°. Frequency?", 30, "", "60/360 = 1/6, and 180 ÷ 6 = 30.")),
+        (14, num("m7u16s3k04", "Quick check: a waffle diagram has 27 squares shaded. What percentage (%) does it show?", 27, "How many squares does a whole waffle diagram have?", "27 of 100 squares are 27%.")),
     ],
     practice={
         "req": [
@@ -376,7 +376,7 @@ NOTES[(16, "16.4")] = L(
       "Check the scale, source and sample size.",
       "Pictures scaled in two directions exaggerate differences."),
     stops=[
-        (0, num("m7u16s4k01", "Before you read on: 1 droplet = 10 litres. Droplets for a 60 litre shower?", 6, "", "6.")),
+        (0, num("m7u16s4k01", "Before you go on: 1 droplet = 10 litres. Droplets for a 60 litre shower?", 6, "", "6.")),
         (4, num("m7u16s4k02", "1 icon = 50 people. 7 icons = ?", 350, "", "350.")),
         (9, mcq("m7u16s4k03", "A picture is drawn 3 times as tall and 3 times as wide. It looks … times as big.", [("9", True, ""), ("3", False, "")], "", "")),
         (14, mcq("m7u16s4k04", "Quick check: which makes a claim more reliable?", [("a large, fair sample", True, ""), ("bright colours", False, "")], "", "")),
@@ -476,7 +476,7 @@ NOTES[(16, "16.5")] = L(
       "Line graphs show change over time.",
       "Good charts have titles, labels, units, a key and a fair scale."),
     stops=[
-        (0, mcq("m7u16s5k01", "Before you read on: height every birthday is best shown on a …", [("line graph", True, ""), ("pie chart", False, "")], "", "")),
+        (0, mcq("m7u16s5k01", "Before you go on: height every birthday is best shown on a …", [("line graph", True, ""), ("pie chart", False, "")], "", "")),
         (4, mcq("m7u16s5k02", "To show parts of a whole, use a …", [("pie chart", True, ""), ("line graph", False, "")], "", "")),
         (9, mcq("m7u16s5k03", "Comparing two classes' scores in 3 tests: …", [("dual bar chart", True, ""), ("pie chart", False, "")], "", "")),
         (14, mcq("m7u16s5k04", "Quick check: bar chart axes should usually start at …", [("0", True, ""), ("the smallest value", False, "")], "", "")),
@@ -577,7 +577,7 @@ NOTES[(16, "16.6")] = L(
       "Compare with an average AND the range.",
       "Choose the median when there are extreme values."),
     stops=[
-        (0, num("m7u16s6k01", "Before you read on: Ana's mean points (12, 15, 11, 14, 13)?", 13, "", "65 ÷ 5 = 13.")),
+        (0, num("m7u16s6k01", "Before you go on: Ana's mean points (12, 15, 11, 14, 13)?", 13, "", "65 ÷ 5 = 13.")),
         (4, num("m7u16s6k02", "Mean of 4, 8, 6, 2?", 5, "", "5.")),
         (9, num("m7u16s6k03", "Median of 3, 9, 4, 7?", 5.5, "Order: 3, 4, 7, 9.", "5.5.")),
         (14, mcq("m7u16s6k04", "Quick check: a smaller range means …", [("more consistent", True, ""), ("higher scores", False, "")], "", "")),

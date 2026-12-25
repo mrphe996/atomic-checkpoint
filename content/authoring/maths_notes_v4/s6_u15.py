@@ -67,10 +67,10 @@ NOTES[(15, "15.1")] = L(
       "Pie chart: proportions of a whole.",
       "Title and labels always."),
     stops=[
-        (0, mcq("m6u15s1k01", "Before you read on: a good way to show it?", [("a bar chart", True, ""), ("a list of names", False, "")], "", "")),
-        (4, num("m6u15s1k02", "16 of 40 pupils voted for fish. What percentage is that?", 40, "Write 16 out of 40 as a fraction. How many out of 100 is it?", "16/40 = 4/10 = 40%.", errs=[(16, "That is the number of votes. How many out of 100 would it be?")])),
+        (0, mcq("m6u15s1k01", "Before you go on: a good way to show it?", [("a bar chart", True, ""), ("a list of names", False, "")], "", "")),
+        (4, num("m6u15s1k02", "16 of 40 pupils voted for fish. What percentage (%) is that?", 40, "Write 16 out of 40 as a fraction. How many out of 100 is it?", "16/40 = 4/10 = 40%.", errs=[(16, "That is the number of votes. How many out of 100 would it be?")])),
         (9, num("m6u15s1k03", "Rabbit got 8 of 40 votes. A waffle diagram has 100 squares. How many squares do we shade for rabbit?", 20, "One square is 1%. What percentage is 8 out of 40?", "8/40 = 20/100, so we shade 20 squares.", errs=[(8, "8 is the number of votes. How many out of 100 would it be?")])),
-        (14, num("m6u15s1k04", "Quick check: stick insect got 6 of 40 votes. What percentage is that?", 15, "10% of 40 is 4 votes. How much is 5%?", "6/40 = 15/100 = 15%.", errs=[(6, "That is the number of votes. How many out of 100 would it be?")])),
+        (14, num("m6u15s1k04", "Quick check: stick insect got 6 of 40 votes. What percentage (%) is that?", 15, "10% of 40 is 4 votes. How much is 5%?", "6/40 = 15/100 = 15%.", errs=[(6, "That is the number of votes. How many out of 100 would it be?")])),
     ],
     practice={
         "req": [
@@ -169,10 +169,10 @@ NOTES[(15, "15.2")] = L(
       "Scatter graph: pairs of data, crosses not joined.",
       "Read scales carefully."),
     stops=[
-        (0, mcq("m6u15s2k01", "Before you read on: sunflower growth needs …", [("a line graph", True, ""), ("a pie chart", False, "")], "", "")),
+        (0, mcq("m6u15s2k01", "Before you go on: sunflower growth needs …", [("a line graph", True, ""), ("a pie chart", False, "")], "", "")),
         (4, num("m6u15s2k02", "A sunflower was 45 cm tall in week 3 and 67 cm tall in week 4. How many centimetres did it grow from week 3 to week 4?", 22, "Take the first height away from the second one.", "67 − 45 = 22 cm.", errs=[(112, "You added. How much taller is it in week 4?")])),
         (9, mcq("m6u15s2k03", "Height and arm span → …", [("scatter graph", True, ""), ("line graph", False, "")], "", "")),
-        (14, num("m6u15s2k04", "Look at the line graph. How tall is the sunflower at week 6, in centimetres?", 112, "Go up from week 6 to the line. Then go across to the height.", "Up from week 6 to the line, then across: 112 cm.", errs=[(100, 'That is week 5.')], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 6, 'step': 1, 'label': 'Week'}, 'y': {'min': 0, 'max': 120, 'step': 4, 'label': 'Height (cm)'}, 'series': [{'pts': [[0, 10], [1, 22], [2, 40], [3, 60], [4, 82], [5, 100], [6, 112]]}]})),
+        (14, num("m6u15s2k04", "Look at the line graph. How tall is the sunflower at week 6, in centimetres?", 112, "Go up from week 6 to the line. Then go across to the height.", "Up from week 6 to the line, then across: 112 cm.", errs=[(90, "That is week 5.")], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 6, 'step': 1, 'label': 'Week'}, 'y': {'min': 0, 'max': 120, 'step': 4, 'label': 'Height (cm)'}, 'series': [{'pts': [[1, 10], [2, 25], [3, 45], [4, 67], [5, 90], [6, 112]]}]})),
     ],
     practice={
         "req": [
