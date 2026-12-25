@@ -33,6 +33,7 @@ with sync_playwright() as p:
     for t in ('A is wrong, I choose B', 'It isn’t A, it’s B because it is wider', 'B because the water is deeper in A'):
         pg.evaluate(SHOW, tank); typed(t); s = state(); ok(not s['step'] and s['tries'] == 1 and 'Tank A is right' not in s['t'] and 'Width does not matter' in s['t'], f'“{t}” chose B: wrong, told why, never “Tank A is right”')
     pg.evaluate(SHOW, tank); typed('A or B because one is deeper'); s = state(); ok(s['step'] and s['tries'] == 0 and 'Tank A is right' not in s['t'] and 'Choose the tank' in s['t'], 'no clear tank: the step asks for the tank as well, no try is used')
+    ok([x[-2] for x in pg.locator('#tq .whybox .opts').first.locator('.ot').all_inner_texts()] == ['A', 'B'], 'the two tanks stand in their own order, so that letter A is tank A')
     pick('tank A.'); check(); ok('each part' in state()['t'], 'the tank alone is not enough'); pick('the water in tank A is deeper.'); check(); s = state(); ok(s['done'] == 1 and s['score'] == 1, 'tank and reason chosen: full marks')
     # the same wrong answer again
     pg.evaluate(SHOW, tank); typed('Tank B'); check(); check(); s = state(); ok(s['tries'] == 1 and 'Change your answer first' in s['t'], 'the same wrong answer checked three times: one try')

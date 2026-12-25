@@ -427,7 +427,7 @@
     let lastBad = rec.tries === 1 && rec.firstWrong != null ? JSON.stringify(rec.firstWrong) : null; const given = () => JSON.stringify(picks ? picks.map(x => x.api.get()) : api.get());
     function askWhy(sure, kept) {
       const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; whyBox.append(el('b', {}, (L === F.lines ? F : F.first).ask));
-      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t, options: l.options }, box = el('div', { role: 'group', 'aria-label': l.t }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
+      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
         whyBox.append(el('p', { class: 'qp' }, l.t), box); return { l, p, api: renderBody(p, box, { seed: o.seed, resp: k < 0 ? null : k, live: true, onChange() { } }) }; });
       fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; if (kept) return; o.save && o.save(rec); whyBox.scrollIntoView({ block: 'nearest' });
     }
