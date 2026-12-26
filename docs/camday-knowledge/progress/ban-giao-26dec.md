@@ -100,7 +100,6 @@ Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching�
 | Sáu phim Science vượt 30 s hoặc 15% | Vượt mức cho phép | Thầy Nghĩa |
 | T02, câu về máu ở Science 8 2.3 | Lệnh yêu cầu giáo viên duyệt | Giáo viên môn |
 | Sách in và tập ghi chú | Đã in lại đủ 219 tập sách (4 500 trang, 862 MB) và 117 tập ghi chú Toán từ bài học hiện tại, để ở thư mục riêng trên máy làm việc | Đưa lên kho tài liệu cùng đợt phát hành (`release.py`, từ chối nếu bài học đã đổi) |
-| Hình tĩnh chụp sai lúc ở Science 3–6: 3 2.1, 3 5.2, 4 3.1, 4 3.2, 4 3.4, 5 3.2, 6 2.4 | Khung phim bị chụp khi hình chưa vẽ xong (cốc trống, đá chưa có) | Chụp lại ở giây đúng, đợt sau |
 | Khoảng 1 380 câu dừng (Science 1–6, Toán) chỉ có lời nhắc chung sau hai lần sai | Tìm thấy trong đợt này, chưa làm | Đợt sau |
 | 10 phim khác có “now” sai chỗ, 3 phim mạch điện | Đã có dòng trên hình; cần vẽ lại | Đợt vẽ sau |
 | Điện thoại thật, iPhone thật, trình đọc màn hình, học sinh thật | Chỉ có mô phỏng | Người thử |
@@ -157,3 +156,5 @@ Vượt mốc 30 s hoặc 15%, cần duyệt riêng:
 | Science 9 5.1 | 16,8 s (17,1%) | Phim chỉ dài 98 s; thẻ và câu hỏi về kim cương, than |
 
 Để nguyên, có lý do: ESL 3 4.4 đọc câu mới nhanh hơn câu bên cạnh (chỗ hẹp); Science 7 14.2 thẻ ghi “24 h 50 min”, lời nói “a day”; Science 8 2.3 cột máu vẽ 41/56 trong khi số ghi 55/44 (hình cũ, chờ giáo viên môn). ESL 4 1.2 còn một chỗ (giây 71) phim nói “After enjoy, love and like, use -ing”: trên hình có dòng “She loves to swim” cũng đúng.
+
+**Hình cạnh bài đọc (Science 3–6).** 17 hình lấy từ phim bị thiếu vật chuyển động: hộp “gas” trống, cốc và bát không có nước cam, bạn nhỏ không có quả bóng, “reactants” không có gì, “ice floats” không có đá, người hắt hơi không có giọt bắn, “Reading in bed” không có đèn. Đã vẽ thêm vào đúng 17 hình; đã xem 981 hình cùng loại, 116 hình có đường chuyển động, không còn hình nào sai nghĩa. Chín tập sách in có các hình này đã in lại.
