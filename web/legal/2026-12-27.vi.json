@@ -1,0 +1,573 @@
+{
+ "version": "2026-12-27",
+ "note": "Áp dụng từ ngày 27/12/2026.",
+ "other": "Read in English (for reference)",
+ "pages": {
+  "terms": [
+   "Điều khoản sử dụng và hợp đồng dịch vụ",
+   [
+    [
+     "1. Ai cung cấp dịch vụ",
+     "Camday (camday.academy) do **CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC** sở hữu và vận hành. Mã số doanh nghiệp, đồng thời là mã số thuế: 0110603466. Trụ sở: Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội. Đường dây nóng: 0333 373 106. Người đại diện theo pháp luật và các địa chỉ liên hệ có ở [trang Liên hệ](#contact)."
+    ],
+    [
+     "2. Dịch vụ gồm những gì",
+     "Camday là nền tảng **tự học trực tuyến** môn Khoa học, Toán và Tiếng Anh (ngôn ngữ thứ hai) cho học sinh học theo khung chương trình Cambridge Tiểu học và Trung học cơ sở, Stage 1 đến 9.",
+     [
+      "Có: video bài học, bài đọc, bài luyện tập, thí nghiệm mô phỏng, bài kiểm tra, đề ôn, phiếu in, báo cáo tiến độ và chứng nhận hoàn thành của Camday.",
+      "Gói 1 năm có thêm Tutor Camday và luyện nói với Tutor. Tutor là trợ lý AI, không phải giáo viên.",
+      "Không có: lớp học trực tiếp, giáo viên dạy kèm, hoặc dạy thêm theo chương trình của Bộ Giáo dục và Đào tạo."
+     ],
+     "Bài học, video và câu hỏi do Camday biên soạn. Camday không trực thuộc và không được Cambridge University Press & Assessment chứng nhận. Chứng nhận của Camday xác nhận học sinh đã hoàn thành khoá học trên Camday; đó không phải văn bằng, chứng chỉ của Cambridge hay của hệ thống giáo dục quốc dân."
+    ],
+    [
+     "3. Ai được mở tài khoản",
+     [
+      "**Học sinh dưới 16 tuổi:** cha, mẹ hoặc người giám hộ đăng ký bằng thông tin của chính mình, xác nhận email bằng mã 6 số, đồng ý thay con và theo dõi việc con sử dụng. Con từ 7 tuổi được hỏi ý kiến ở lần vào đầu tiên. Con chưa đồng ý thì Camday chưa lưu việc học nào.",
+      "**Từ đủ 16 tuổi:** học sinh tự đăng ký.",
+      "**Học sinh của trường hoặc trung tâm:** nhà trường tạo tài khoản sau khi có sự đồng ý của cha mẹ và chịu trách nhiệm về sự đồng ý đó."
+     ],
+     "Mỗi tài khoản dùng cho một học sinh, trên một thiết bị tại một thời điểm. Hãy giữ kín mật khẩu và báo cho Camday khi nghi có người khác dùng tài khoản."
+    ],
+    [
+     "4. Điều kiện và giới hạn của dịch vụ",
+     [
+      "Độ tuổi phù hợp: khoảng 5 đến 14 tuổi. Gói học được bán bằng đồng Việt Nam và cung cấp qua internet.",
+      "Cần có: internet, trình duyệt còn được cập nhật và loa. Micro chỉ dùng cho phần luyện nói và không bắt buộc.",
+      "Mỗi gói mở các môn đã chọn của một Stage. Học sinh chuyển sang Stage khác khi đã xong 70% phần luyện tập và bài kiểm tra của Stage đang học.",
+      "Khi cần dừng để bảo trì, Camday báo trước ít nhất 3 ngày làm việc, nêu giờ dừng và giờ mở lại, trừ khi phải xử lý sự cố khẩn cấp."
+     ]
+    ],
+    [
+     "5. Đặt gói học và hợp đồng",
+     "Trước khi trả tiền, bạn thấy bảng đơn hàng gồm môn, Stage, thời hạn, ngày bắt đầu, ngày kết thúc, giá trước thuế, thuế, tổng tiền, ưu đãi và cách thanh toán. Bạn quay lại sửa được Stage, môn và thời hạn. Đơn hàng chỉ được gửi khi bạn tự tích ô đồng ý.",
+     "Hợp đồng được giao kết khi Camday nhận đủ tiền của đơn hàng bạn đã đồng ý. Hợp đồng gồm đơn hàng, các điều khoản này, [Giá và thanh toán](#payment), [Đổi gói, dừng gói và hoàn tiền](#refund) và [Bảo vệ dữ liệu cá nhân](#privacy).",
+     "Bạn xem lại và tải hợp đồng bất cứ lúc nào ở **Cài đặt → Đơn hàng và hợp đồng**. Camday giữ thông tin hợp đồng ít nhất 3 năm kể từ ngày giao kết."
+    ],
+    [
+     "6. Thời hạn và kết thúc",
+     [
+      "Gói có thời hạn 6 tháng hoặc 1 năm kể từ lúc khoá học mở. Gói **không tự gia hạn** và Camday không tự thu thêm tiền.",
+      "Camday gửi email nhắc trước ngày hết hạn 21 ngày và 3 ngày.",
+      "Hết hạn thì khoá học đóng lại. Phần miễn phí vẫn dùng được, kết quả học được giữ để con học tiếp khi có gói mới, cho tới khi bạn xoá tài khoản.",
+      "Bạn có thể dừng gói hoặc xoá tài khoản bất cứ lúc nào. Tiền được xử lý theo [Đổi gói, dừng gói và hoàn tiền](#refund)."
+     ]
+    ],
+    [
+     "7. Quyền và nghĩa vụ của gia đình",
+     [
+      "Được dùng đủ nội dung của gói đã mua, được hỗ trợ, khiếu nại và yêu cầu phúc khảo.",
+      "Cung cấp thông tin đúng và trả đủ tiền của đơn hàng đã đồng ý.",
+      "Dùng học liệu cho việc học của học sinh có tài khoản, và được in phiếu, sách, đề cho chính học sinh đó. Không sao chép hàng loạt, đăng lại, bán học liệu hoặc chia sẻ tài khoản.",
+      "Không phá hoại hệ thống, không gửi nội dung trái pháp luật hoặc xúc phạm người khác."
+     ]
+    ],
+    [
+     "8. Quyền và nghĩa vụ của Camday",
+     [
+      "Cung cấp đúng nội dung và thời hạn đã bán, sửa lỗi được báo, giữ dịch vụ an toàn.",
+      "Không tăng giá gói đã bán. Không bớt nội dung chính của gói đang dùng; nếu buộc phải làm vậy, Camday báo trước ít nhất 15 ngày và bạn được chấm dứt, nhận lại phần tiền chưa dùng.",
+      "Không quảng cáo trong khoá học và không bán dữ liệu của học sinh."
+     ]
+    ],
+    [
+     "9. Bài làm của học sinh",
+     "Bài làm là của học sinh. Camday dùng bài làm để chấm, gợi ý và báo cáo kết quả. Muốn đăng bài làm, tên hoặc ảnh của học sinh ra ngoài, Camday phải xin một sự đồng ý riêng."
+    ],
+    [
+     "10. Chấm bài, trợ lý AI và phúc khảo",
+     "Phần lớn câu hỏi được máy chấm theo đáp án. Một số câu trả lời viết do AI chấm theo thang điểm khi gia đình cho phép dùng AI, hoặc do giáo viên của Camday chấm. Lời của trợ lý AI và điểm do AI chấm **chỉ để tham khảo** và có thể sai.",
+     "Bạn báo câu chấm sai bằng nút báo lỗi ở từng câu hoặc ở [trang Trợ giúp](#help). Giáo viên xem lại và trả lời trong 7 ngày làm việc. Nếu Camday chấm sai, điểm và báo cáo liên quan được sửa."
+    ],
+    [
+     "11. Khi có vi phạm",
+     [
+      "Bước 1: Camday gửi email nêu việc đã xảy ra, lý do và cách khắc phục.",
+      "Bước 2: nếu việc đó tiếp diễn, Camday tạm khoá phần liên quan, tối đa 7 ngày. Bạn được giải thích trong thời gian này.",
+      "Bước 3: nếu vi phạm nghiêm trọng hoặc lặp lại, Camday báo trước 7 ngày rồi chấm dứt hợp đồng và hoàn phần tiền chưa dùng. Thiệt hại (nếu có) được giải quyết theo pháp luật.",
+      "Chỉ khi phải chặn ngay một nguy hại cho người khác hoặc cho hệ thống, Camday mới khoá trước và gửi lý do trong 1 ngày làm việc. Bạn luôn có quyền khiếu nại."
+     ]
+    ],
+    [
+     "12. Khi điều khoản thay đổi",
+     "Camday gửi email ít nhất 15 ngày trước khi thay đổi có hiệu lực và nêu rõ điểm mới. Thay đổi bất lợi cho bạn không áp dụng cho đơn hàng đã giao kết. Nếu không đồng ý, bạn được chấm dứt và nhận lại phần tiền chưa dùng."
+    ],
+    [
+     "13. Trách nhiệm và bất khả kháng",
+     "Camday chịu trách nhiệm theo pháp luật về thiệt hại do lỗi của mình. Khi có sự kiện bất khả kháng như thiên tai, dịch bệnh hoặc quyết định của cơ quan nhà nước, bên bị ảnh hưởng báo cho bên kia sớm nhất có thể. Thời gian học bị mất được cộng bù; nếu gián đoạn quá 30 ngày, bạn được dừng gói và nhận lại phần chưa dùng."
+    ],
+    [
+     "14. Khiếu nại và tranh chấp",
+     "Gửi khiếu nại tới [legal@camday.academy](mailto:legal@camday.academy) hoặc gọi 0333 373 106. Camday xác nhận trong 2 ngày làm việc và trả lời trong 7 ngày làm việc. Nếu chưa hài lòng, bạn có thể đề nghị cơ quan quản lý nhà nước hoặc tổ chức xã hội về bảo vệ quyền lợi người tiêu dùng hỗ trợ, đề nghị hoà giải, hoặc khởi kiện tại toà án theo pháp luật Việt Nam."
+    ],
+    [
+     "15. Ngôn ngữ",
+     "Bản tiếng Việt là bản áp dụng. Bản tiếng Anh để tham khảo. Nếu hai bản khác nhau, bản có lợi hơn cho người tiêu dùng được áp dụng."
+    ]
+   ]
+  ],
+  "payment": [
+   "Giá, thanh toán và mở khoá học",
+   [
+    [
+     "1. Giá",
+     [
+      "Giá từng gói ở [Bảng giá](#pricing), tính bằng đồng Việt Nam, **chưa gồm thuế**. Thuế giá trị gia tăng hiện thành dòng riêng cùng tổng tiền trước khi bạn trả.",
+      "Gói 1 năm rẻ hơn hai gói 6 tháng, và mua cả ba môn có giá trọn bộ; mức giảm ghi ở Bảng giá. Ưu đãi khác, nếu có, luôn ghi điều kiện và ngày kết thúc.",
+      "Ngoài tổng tiền của đơn hàng, Camday không thu thêm khoản nào. Ngân hàng của bạn có thể thu phí chuyển khoản theo biểu phí của họ.",
+      "Giá của gói đã mua không đổi trong suốt thời hạn gói."
+     ]
+    ],
+    [
+     "2. Học thử miễn phí",
+     "Ai cũng thử được một chủ đề mà không cần tài khoản. Tài khoản miễn phí mở Unit 3 của mỗi khoá, gồm mọi video bài học và các câu luyện tập cơ bản. Hãy dùng phần này để xem Camday có hợp với con không trước khi mua."
+    ],
+    [
+     "3. Cách thanh toán",
+     "Bạn chuyển khoản bằng mã VietQR trên trang của **payOS** (dịch vụ của Casso). Tiền vào tài khoản ngân hàng của công ty. Camday không yêu cầu chuyển vào tài khoản cá nhân.",
+     "Bạn trả trước học phí của cả thời hạn đã chọn. Camday chỉ thu trước khi bạn đã đồng ý điều này ở bước đặt hàng."
+    ],
+    [
+     "4. Mở khoá học",
+     [
+      "Khoá học tự mở khi tiền về, thường trong 1–2 phút.",
+      "Quá 30 phút chưa mở: gọi 0333 373 106 hoặc viết tới [billing@camday.academy](mailto:billing@camday.academy), kèm mã đơn hàng ở **Cài đặt → Đơn hàng và hợp đồng**. Nếu gửi ảnh biên lai, hãy che số dư và các giao dịch khác.",
+      "Chậm nhất 1 ngày làm việc kể từ khi nhận tiền, khoá học phải mở. Nếu không mở được, Camday hoàn đủ tiền."
+     ]
+    ],
+    [
+     "5. Chuyển thiếu, thừa, trùng hoặc đến chậm",
+     [
+      "Thiếu: khoá học chưa mở. Bạn trả nốt phần thiếu hoặc nhận lại toàn bộ số đã chuyển.",
+      "Thừa hoặc trả hai lần: Camday hoàn phần dư. Một đơn hàng chỉ mở khoá học một lần.",
+      "Đến chậm hoặc sai nội dung: nhân viên tìm theo mã đơn, số tiền và thời gian, rồi báo bạn trong 1 ngày làm việc."
+     ]
+    ],
+    [
+     "6. Hoá đơn",
+     "Camday xuất hoá đơn điện tử cho khoản đã thu và gửi tới email của tài khoản. Nếu cần hoá đơn cho công ty, hãy viết tới [billing@camday.academy](mailto:billing@camday.academy) trước khi thanh toán, kèm tên và mã số thuế."
+    ]
+   ]
+  ],
+  "refund": [
+   "Đổi gói, dừng gói, hoàn tiền và hậu mãi",
+   [
+    [
+     "1. Đổi gói trong 7 ngày đầu",
+     [
+      "Trong 7 ngày kể từ khi khoá học mở, bạn được đổi một lần sang Stage, môn hoặc thời hạn khác.",
+      "Gói mới đắt hơn: bạn trả phần chênh. Gói mới rẻ hơn: Camday trả lại phần chênh. Bằng giá: không ai trả thêm.",
+      "Gói mới tính từ ngày bắt đầu của gói cũ. Kết quả học được giữ. Quyền dùng Tutor theo gói mới.",
+      "Camday gửi bạn số tiền chênh, ngày kết thúc mới và quyền đi kèm để bạn đồng ý trước, rồi đổi trong 1 ngày làm việc."
+     ]
+    ],
+    [
+     "2. Khi nào Camday hoàn tiền",
+     [
+      "Bạn trả hai lần cho cùng một gói hoặc trả thừa: hoàn phần dư.",
+      "Bạn đã trả tiền mà sau 1 ngày làm việc khoá học vẫn không mở được: hoàn đủ.",
+      "Bạn bị thu tiền cho môn hoặc gói mình không chọn: hoàn đủ khoản đó.",
+      "Con không đồng ý ở lần vào đầu tiên nên chưa học buổi nào: hoàn đủ.",
+      "Camday ngừng cung cấp khoá học hoặc bớt nội dung chính, hoặc bạn không đồng ý với điều khoản mới: hoàn phần chưa dùng.",
+      "Thông tin Camday đưa ra trước khi mua bị thiếu hoặc sai: trong 30 ngày kể từ ngày giao kết, bạn được chấm dứt hợp đồng và nhận lại phần chưa dùng.",
+      "Các trường hợp khác mà pháp luật cho người tiêu dùng chấm dứt hợp đồng: bạn chỉ trả cho phần đã dùng."
+     ]
+    ],
+    [
+     "3. Khi chỉ là đổi ý",
+     "Khoá học mở ngay khi trả tiền và có phần học thử miễn phí. Vì vậy Camday không hoàn tiền khi con không còn muốn học, học ít hơn dự định hoặc không còn cần khoá học. Mục này không làm mất các quyền chấm dứt theo pháp luật đã nêu ở mục 2."
+    ],
+    [
+     "4. Cách tính phần chưa dùng",
+     "**Tiền hoàn = tổng tiền đã trả × số ngày còn lại ÷ tổng số ngày của gói**, làm tròn lên hàng nghìn đồng. Số ngày còn lại tính từ ngày sau hôm Camday nhận yêu cầu.",
+     "Ví dụ: gói 6 tháng giá 1.375.000đ đã gồm thuế, dài 182 ngày. Dừng khi đã dùng 60 ngày thì còn 122 ngày: 1.375.000 × 122 ÷ 182 = 921.703đ, làm tròn thành 922.000đ. Số tạm tính cho đơn của bạn hiện ở trang hợp đồng."
+    ],
+    [
+     "5. Cách gửi yêu cầu",
+     "Mở hợp đồng ở **Cài đặt → Đơn hàng và hợp đồng** rồi bấm “Đổi gói hoặc hoàn tiền”, hoặc viết tới [billing@camday.academy](mailto:billing@camday.academy) với mã đơn hàng và lý do. Nếu gửi ảnh biên lai, hãy che số dư và các giao dịch khác.",
+     "Hãy gửi trong 30 ngày kể từ khi biết sự việc để việc kiểm tra được nhanh. Gửi muộn hơn không làm mất quyền mà pháp luật dành cho bạn."
+    ],
+    [
+     "6. Thời hạn",
+     {
+      "table": [
+       [
+        "Việc",
+        "Chậm nhất"
+       ],
+       [
+        "Camday xác nhận đã nhận yêu cầu",
+        "2 ngày làm việc"
+       ],
+       [
+        "Camday trả lời đồng ý hay không và nêu cách tính",
+        "5 ngày làm việc kể từ khi nhận đủ thông tin"
+       ],
+       [
+        "Chuyển tiền hoàn",
+        "7 ngày làm việc kể từ khi đồng ý, và không quá 30 ngày kể từ khi bạn báo chấm dứt"
+       ]
+      ]
+     },
+     "Tiền hoàn được chuyển về tài khoản đã trả. Nếu tài khoản đó đã đóng, Camday xác minh người mua rồi mới chuyển tới tài khoản khác."
+    ],
+    [
+     "7. Khi dịch vụ gián đoạn",
+     "Nếu một môn không dùng được quá 24 giờ liên tục do lỗi của Camday, hạn học của môn đó được cộng thêm thời gian đã mất, làm tròn lên trọn ngày. Thời gian tính riêng từng môn, từ lúc sự cố bắt đầu theo nhật ký hệ thống hoặc lần báo lỗi sớm nhất, tới lúc dùng lại được."
+    ],
+    [
+     "8. Hỗ trợ sau khi mua",
+     [
+      "Hỗ trợ tài khoản, bài học và thanh toán: [support@camday.academy](mailto:support@camday.academy) hoặc 0333 373 106, trả lời trong 1 ngày làm việc.",
+      "Câu hỏi sai hoặc khó hiểu: báo ngay ở câu đó. Đội ngũ giáo viên xem từng báo lỗi và trả lời trong 7 ngày làm việc nếu báo lỗi ảnh hưởng tới điểm.",
+      "Kết quả học được giữ khi hết gói và dùng tiếp khi bạn mua gói mới."
+     ]
+    ],
+    [
+     "9. Khiếu nại",
+     "Gửi tới [legal@camday.academy](mailto:legal@camday.academy). Camday xác nhận trong 2 ngày làm việc và trả lời trong 7 ngày làm việc. Bạn cũng có thể liên hệ cơ quan quản lý nhà nước về bảo vệ quyền lợi người tiêu dùng."
+    ]
+   ]
+  ],
+  "privacy": [
+   "Bảo vệ dữ liệu cá nhân",
+   [
+    [
+     "1. Ai chịu trách nhiệm",
+     "**CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC** (mã số thuế 0110603466) quyết định dữ liệu cá nhân trên Camday được dùng thế nào. Câu hỏi và yêu cầu về dữ liệu: [privacy@camday.academy](mailto:privacy@camday.academy).",
+     "Với tài khoản do trường hoặc trung tâm cấp, nhà trường quyết định việc dùng dữ liệu của học sinh và xin sự đồng ý của cha mẹ; Camday xử lý dữ liệu theo hợp đồng với nhà trường. Bản ngắn cho học sinh: [Dữ liệu của con ở Camday](#privacy-kids)."
+    ],
+    [
+     "2. Camday thu gì và để làm gì",
+     {
+      "table": [
+       [
+        "Dữ liệu",
+        "Dùng để",
+        "Có bắt buộc không"
+       ],
+       [
+        "Người lớn đăng ký: họ tên, email, mật khẩu (chỉ lưu dạng mã hoá một chiều)",
+        "Mở tài khoản, chứng minh ai đã đồng ý, làm hợp đồng, hỗ trợ",
+        "Có"
+       ],
+       [
+        "Học sinh: tên gọi, năm sinh, lớp, Stage",
+        "Chọn bài vừa sức, áp dụng đúng quy định theo tuổi",
+        "Có"
+       ],
+       [
+        "Tên trường, họ tên đầy đủ để in chứng nhận",
+        "Gợi ý Stage, in chứng nhận",
+        "Không"
+       ],
+       [
+        "Việc học: câu trả lời, điểm, tiến độ, thời gian học",
+        "Chấm bài, gợi ý, báo cáo, cấp chứng nhận",
+        "Có"
+       ],
+       [
+        "Đơn hàng: gói, số tiền, thời gian; tên người chuyển và nội dung mà ngân hàng gửi kèm",
+        "Mở khoá học, kế toán, hoàn tiền",
+        "Khi bạn mua"
+       ],
+       [
+        "Kỹ thuật: lỗi trang, loại trình duyệt, địa chỉ IP trong nhật ký máy chủ",
+        "Sửa lỗi và bảo mật",
+        "Có"
+       ]
+      ]
+     },
+     "Khách học thử không cần tài khoản: tiến độ chỉ nằm trong trình duyệt của khách, Camday không nhận."
+    ],
+    [
+     "3. Những việc chỉ làm khi bạn cho phép",
+     "Năm mục dưới đây không cần cho việc học. Không mục nào được tích sẵn, từ chối cũng không mất quyền học, và bạn tắt được bất cứ lúc nào ở **Cài đặt → Quyền dữ liệu của con**.",
+     [
+      "**Trợ lý AI đọc chữ con viết:** câu hỏi con gửi Tutor, lời luyện nói đã thành chữ và một số câu trả lời viết cần chấm được gửi tới AI Claude của Anthropic (Hoa Kỳ).",
+      "**Trợ lý AI xem ảnh bài làm:** ảnh chụp lời giải viết tay được gửi tới Anthropic để chỉ chỗ sai đầu tiên. Camday không lưu ảnh. Chỉ chụp phần lời giải, không chụp mặt hay tên.",
+      "**Micro:** khi luyện nói, trình duyệt của bạn đổi giọng nói thành chữ; nhà cung cấp trình duyệt (Google, Apple hoặc Microsoft) có thể nhận âm thanh đó. Camday không ghi và không lưu giọng nói. Không bật micro thì con gõ chữ.",
+      "**Báo cáo cho cha mẹ:** email mỗi tuần, khi con xong một unit và khi con nghỉ học vài ngày, cùng một đường dẫn riêng để cha mẹ xem báo cáo mà không cần đăng nhập. Ai có đường dẫn đều xem được, nên chỉ gửi trong gia đình. Tắt mục này thì đường dẫn hết tác dụng.",
+      "**Cho bạn học khác thấy biệt danh:** trên bảng xếp hạng và trong nhóm bạn cùng học. Cần cả cha mẹ cho phép và con tự bật. Không ai thấy họ tên, trường hay bài làm."
+     ],
+     "Trước khi gửi chữ tới Anthropic, Camday bỏ tên của học sinh, địa chỉ email và số điện thoại mà máy nhận ra. Anthropic cam kết không dùng nội dung này để huấn luyện AI và xoá trong 30 ngày, trừ nội dung bị hệ thống an toàn của họ đánh dấu vi phạm hoặc phải giữ theo luật."
+    ],
+    [
+     "4. Camday không làm gì",
+     [
+      "Không quảng cáo, không bán dữ liệu, không lập hồ sơ để quảng cáo.",
+      "Không hỏi địa chỉ nhà, số điện thoại hay ảnh chân dung của con, và không theo dõi vị trí.",
+      "Không có trang hồ sơ công khai."
+     ]
+    ],
+    [
+     "5. Trẻ em và sự đồng ý",
+     [
+      "Dưới 16 tuổi: người đại diện theo pháp luật (cha, mẹ hoặc người giám hộ) đăng ký và đồng ý. Camday gửi mã 6 số tới email để chắc rằng đúng người giữ email đó đang đồng ý.",
+      "Từ 7 đến dưới 16 tuổi: con được hỏi bằng lời dễ hiểu ở lần vào đầu tiên, và được chọn “để hỏi thêm”. Con chưa đồng ý thì chưa có việc học nào được lưu; sau 7 ngày, tài khoản chờ chưa trả tiền sẽ được xoá.",
+      "Đủ 16 tuổi: con tự quyết định về dữ liệu của mình. Camday chỉ biết năm sinh nên hỏi lại con một lần, và báo cho cả hai bên.",
+      "Mỗi lựa chọn được ghi lại: ai chọn, lúc nào, theo bản nào, đã xác nhận bằng cách nào.",
+      "Rút đồng ý với một mục tùy chọn thì mục đó dừng ngay. Rút đồng ý với dữ liệu học thì Camday không dạy tiếp được: tài khoản được xoá và tiền xử lý theo [chính sách hoàn tiền](#refund)."
+     ]
+    ],
+    [
+     "6. Ai nhận dữ liệu",
+     {
+      "table": [
+       [
+        "Bên nhận",
+        "Nhận gì, để làm gì",
+        "Nơi xử lý"
+       ],
+       [
+        "Supabase",
+        "Cơ sở dữ liệu, đăng nhập, kho video: toàn bộ dữ liệu tài khoản và việc học",
+        "Singapore"
+       ],
+       [
+        "Vercel",
+        "Máy chủ trang web: địa chỉ IP và yêu cầu tải trang",
+        "Hoa Kỳ và các điểm gần bạn"
+       ],
+       [
+        "Resend",
+        "Gửi email: địa chỉ và nội dung thư",
+        "Hoa Kỳ"
+       ],
+       [
+        "payOS (Casso) và ngân hàng",
+        "Thanh toán: mã đơn, số tiền, tên gói. Không nhận tên học sinh",
+        "Việt Nam"
+       ],
+       [
+        "Anthropic",
+        "Trợ lý AI: chữ hoặc ảnh bài làm, chỉ khi bạn cho phép",
+        "Hoa Kỳ"
+       ],
+       [
+        "Google Fonts",
+        "Phông chữ của trang: địa chỉ IP và loại trình duyệt",
+        "Hoa Kỳ và các điểm gần bạn"
+       ],
+       [
+        "Nhà cung cấp trình duyệt",
+        "Đổi giọng nói thành chữ khi bật micro; gửi thông báo nhắc học khi bạn bật",
+        "Tuỳ trình duyệt"
+       ]
+      ]
+     },
+     "Camday chỉ đưa dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu. Nếu thêm bên nhận mới, Camday cập nhật bảng này và xin đồng ý lại khi mục đích thay đổi."
+    ],
+    [
+     "7. Chuyển dữ liệu ra nước ngoài",
+     "Một số bên nhận ở trên đặt máy chủ ngoài Việt Nam. Camday lập hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới và gửi cơ quan chuyên trách của Bộ Công an theo Luật Bảo vệ dữ liệu cá nhân."
+    ],
+    [
+     "8. Dữ liệu được giữ bao lâu",
+     {
+      "table": [
+       [
+        "Loại",
+        "Thời gian giữ"
+       ],
+       [
+        "Tài khoản và việc học",
+        "Tới khi bạn xoá tài khoản. Hết gói không làm mất kết quả"
+       ],
+       [
+        "Tài khoản chờ con đồng ý, chưa trả tiền",
+        "7 ngày"
+       ],
+       [
+        "Mã xác nhận qua email",
+        "Dùng được 10 phút, xoá sau 2 ngày"
+       ],
+       [
+        "Lời nhắn với Tutor, ảnh bài làm, giọng nói",
+        "Camday không lưu"
+       ],
+       [
+        "Bản sao email đã gửi, nhật ký dùng AI (không có nội dung), lỗi trang, đơn hàng không trả tiền",
+        "90 ngày"
+       ],
+       [
+        "Hợp đồng đã trả tiền và nhật ký đồng ý",
+        "3 năm sau khi đóng tài khoản, tách riêng, chỉ để chứng minh và giải quyết khiếu nại"
+       ],
+       [
+        "Hoá đơn và chứng từ kế toán",
+        "Theo pháp luật về kế toán"
+       ],
+       [
+        "Bản sao lưu hệ thống",
+        "Tự ghi đè trong 30 ngày"
+       ]
+      ]
+     }
+    ],
+    [
+     "9. Quyền của bạn và thời hạn",
+     "Camday trả lời trong 2 ngày làm việc và hoàn tất theo bảng dưới. Nếu cần thêm thời gian, Camday báo lý do và gia hạn tối đa một lần theo luật.",
+     {
+      "table": [
+       [
+        "Bạn muốn",
+        "Cách nhanh nhất",
+        "Hoàn tất chậm nhất"
+       ],
+       [
+        "Xem hoặc lấy bản sao dữ liệu",
+        "Cài đặt → Dữ liệu của bạn → Tải xuống: có ngay",
+        "10 ngày"
+       ],
+       [
+        "Sửa dữ liệu",
+        "Cài đặt, hoặc viết cho Camday (ví dụ sửa năm sinh)",
+        "10 ngày; 15 ngày nếu bên khác cùng phải sửa"
+       ],
+       [
+        "Rút đồng ý, hạn chế hoặc phản đối việc dùng dữ liệu",
+        "Cài đặt → Quyền dữ liệu của con: dừng ngay",
+        "15 ngày; 20 ngày nếu bên khác cùng phải dừng"
+       ],
+       [
+        "Xoá dữ liệu",
+        "Cài đặt → Xoá tài khoản: xoá ngay khỏi hệ thống đang chạy",
+        "20 ngày; 30 ngày nếu bên khác cùng phải xoá"
+       ]
+      ]
+     },
+     "Bạn cũng có quyền khiếu nại, tố cáo, khởi kiện và yêu cầu bồi thường theo pháp luật. Khi nhận yêu cầu qua email, Camday hỏi thêm để chắc rằng đúng người đại diện của học sinh."
+    ],
+    [
+     "10. Khi có sự cố",
+     "Nếu dữ liệu bị lộ hoặc mất và có thể gây hại, Camday báo cơ quan chuyên trách chậm nhất 72 giờ kể từ khi phát hiện, đồng thời báo gia đình bị ảnh hưởng: chuyện gì đã xảy ra, dữ liệu nào, và nên làm gì."
+    ],
+    [
+     "11. Bảo mật",
+     "Đường truyền được mã hoá, mỗi gia đình chỉ mở được dữ liệu của mình, đáp án và khoá bí mật không gửi xuống trình duyệt, thao tác của quản trị viên được ghi lại. Không hệ thống nào an toàn tuyệt đối, nên hãy dùng mật khẩu riêng cho Camday."
+    ],
+    [
+     "12. Khi chính sách thay đổi",
+     "Camday gửi email ít nhất 15 ngày trước khi thay đổi có hiệu lực. Nếu thay đổi mục đích dùng dữ liệu, Camday xin đồng ý lại."
+    ]
+   ]
+  ],
+  "kids": [
+   "Dữ liệu của con ở Camday",
+   [
+    [
+     "🙂",
+     "Camday chỉ hỏi điều cần thiết",
+     "Tên gọi, năm sinh và lớp của con. Camday không hỏi nhà con ở đâu, số điện thoại hay ảnh mặt của con."
+    ],
+    [
+     "📝",
+     "Camday giữ bài làm để giúp con",
+     "Nhờ có câu trả lời và điểm, Camday chấm bài, gợi ý và cho con biết mình tiến bộ thế nào."
+    ],
+    [
+     "🤖",
+     "Tutor là máy, không phải người",
+     "Khi cha mẹ cho phép, con hỏi Tutor được. Máy có thể trả lời sai. Đừng kể cho máy họ tên, địa chỉ hay chuyện riêng."
+    ],
+    [
+     "📷",
+     "Ảnh bài làm",
+     "Khi cha mẹ cho phép, con chụp được lời giải để máy xem giúp. Chỉ chụp vở, không chụp mặt. Camday không giữ lại ảnh."
+    ],
+    [
+     "🎤",
+     "Micro",
+     "Khi cha mẹ cho phép, con nói được vào micro. Camday không ghi âm giọng con. Không thích nói thì con gõ chữ."
+    ],
+    [
+     "🙈",
+     "Không ai thấy con nếu con không muốn",
+     "Bạn khác chỉ thấy biệt danh của con khi cha mẹ cho phép và con tự bật."
+    ],
+    [
+     "🚫",
+     "Không quảng cáo",
+     "Camday không cho con xem quảng cáo và không bán thông tin của con."
+    ],
+    [
+     "✋",
+     "Con được nói “không”",
+     "Con chưa muốn thì cứ hỏi thêm. Con đổi ý lúc nào cũng được: nhờ cha mẹ tắt trong Cài đặt, hoặc xoá tài khoản."
+    ],
+    [
+     "💬",
+     "Con lo lắng điều gì?",
+     "Hãy kể với cha mẹ, thầy cô hoặc người lớn con tin. Con cũng có thể viết cho Camday ở trang Trợ giúp."
+    ]
+   ]
+  ],
+  "cookies": [
+   "Cookie và bộ nhớ trình duyệt",
+   [
+    [
+     "Camday dùng gì",
+     "Chỉ những thứ trang cần để chạy, lưu trong trình duyệt của bạn: phiên đăng nhập, ngôn ngữ, giao diện sáng hoặc tối, âm thanh, và tiến độ của khách học thử. Xoá dữ liệu trình duyệt là xoá hết các mục này."
+    ],
+    [
+     "Camday không dùng gì",
+     "Không cookie quảng cáo, không công cụ theo dõi của bên thứ ba. Vì vậy trang không có bảng hỏi về cookie. Nếu sau này cần thêm công cụ như vậy, Camday hỏi bạn trước và không bật cho trẻ em."
+    ],
+    [
+     "Tệp tải từ bên ngoài",
+     "Phông chữ được tải từ Google Fonts, nên Google nhận địa chỉ IP và loại trình duyệt của bạn. Trang thanh toán của payOS là trang riêng và theo chính sách của payOS."
+    ]
+   ]
+  ],
+  "contact": [
+   "Liên hệ và khiếu nại",
+   [
+    [
+     "Thời hạn xử lý",
+     {
+      "table": [
+       [
+        "Việc của bạn",
+        "Gửi tới",
+        "Xác nhận",
+        "Có kết quả"
+       ],
+       [
+        "Hỏi cách dùng, lỗi kỹ thuật",
+        "support@camday.academy, 0333 373 106",
+        "1 ngày làm việc",
+        "Báo thời gian sửa trong lần trả lời đầu"
+       ],
+       [
+        "Thanh toán, hoá đơn",
+        "billing@camday.academy",
+        "1 ngày làm việc",
+        "1 ngày làm việc nếu khoá học chưa mở"
+       ],
+       [
+        "Đổi gói, hoàn tiền",
+        "billing@camday.academy",
+        "2 ngày làm việc",
+        "5 ngày làm việc"
+       ],
+       [
+        "Khiếu nại, phúc khảo điểm",
+        "legal@camday.academy",
+        "2 ngày làm việc",
+        "7 ngày làm việc"
+       ],
+       [
+        "Dữ liệu cá nhân",
+        "privacy@camday.academy",
+        "2 ngày làm việc",
+        "10, 15 hoặc 20 ngày tuỳ loại, xem [mục 9](#privacy)"
+       ]
+      ]
+     },
+     "Khi gửi từ [trang Trợ giúp](#help), bạn nhận ngay một mã yêu cầu để theo dõi. Việc phức tạp cần thêm thời gian thì Camday báo lý do và ngày trả lời mới."
+    ]
+   ]
+  ]
+ }
+}

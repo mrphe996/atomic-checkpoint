@@ -24,11 +24,11 @@ const cfg = {
   payos, vietqr: { ...(payos ? {} : { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME') }), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')), off12: Number(e('PLAN_YEAR_OFF', '30')) },   // PLAN_YEAR_OFF: percent off two 6-month plans for the 1-year plan;   // VAT_PCT: tax added on top of the price (percent)
   // the company line in the footer (each part shown only when set): COMPANY_NAME, COMPANY_TAX_ID, COMPANY_ADDRESS; COMPANY_REP = the legal representative (contact page and contract)
   // from the business registration certificate (public company details); env vars override
-  company: { name: e('COMPANY_NAME', 'CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC (Atomic Education Training and Technology Company Limited)'), taxId: e('COMPANY_TAX_ID', '0110603466'), rep: e('COMPANY_REP'), phone: e('COMPANY_PHONE', '0333 373 106'), email: e('COMPANY_EMAIL', 'support@camday.academy'),
+  company: { name: e('COMPANY_NAME', 'CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC (Atomic Education Training and Technology Company Limited)'), taxId: e('COMPANY_TAX_ID', '0110603466'), rep: e('COMPANY_REP', 'Lưu Quang Nghĩa'), phone: e('COMPANY_PHONE', '0333 373 106'), email: e('COMPANY_EMAIL', 'support@camday.academy'),
     address: e('COMPANY_ADDRESS', 'Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam') },
   // daily study reminders (Web Push): the VAPID public key; empty = the reminder switch is hidden
   vapidPublicKey: e('VAPID_PUBLIC_KEY'),
-  supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2026-12-24',   // web/legal/<version>.<language>.json
+  supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2026-12-27',   // web/legal/<version>.<language>.json
   // accounts of learners under 16 made before the family rules: until this date a reminder, from this date closed until a parent confirms (empty = reminder only)
   familyBy: e('FAMILY_BY'),
   release: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7)

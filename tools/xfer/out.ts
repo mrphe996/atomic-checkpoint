@@ -1,8 +1,10 @@
-// One-off function `xfer-out` on STAGING: gives production's one-off function `xfer-in` the units of the sealed answer pack
-// and the Progress Check rows of one release, encrypted with the public key that `xfer-in?do=key` made: only production can read the answer.
-// After the release both functions become 410 stubs. How to use it: docs/camday-knowledge/standards/release-to-production.md
-const TO = { kty: 'RSA', n: 'wFBZXRUiLfWjxqa3Ts_klXjy7f_7x1CgDg7f1iCGidZWKzSnuMSMpXrkw8rCUhMmbIbe_cukR0Yg4IQJ6Kkhf8EihUkqXfB2SiYs4yQsFhrPL5eHf6bwdNtJ7qTiWmNlun6-cX48q0cooNkg1RzJ1mIJc42BxzpighNrx7_NTqjTxZTG_BWXnPwuqj6iazybPSu0oSHL2XgXWbxRSl3dEfHUDV5jIKJn_25yM8kZYnQoMXV5mKzOwKQmAPjy4iDJZRqJOvjc0hQDLjolB0-n_cfoSRBrZtW0my4MHOcrEt5aadZaGX46UmJ6k_Ab3ML9XxiGSS4gdaSabjTTgX1neQ', e: 'AQAB', alg: 'RSA-OAEP-256' }, UNTIL = Date.parse('2026-12-24T02:00:00Z');
-const UNIT = /^stage2[3-9]-unit\d\d$/, PAPER = 'esl*';   // what the owner approved: English Stages 3–9 and the English papers
+// One-off function `xfer-out` on STAGING: gives production's one-off function `xfer-in` the sealed answer pack, the Progress Check rows and a
+// ten-minute link to one film of the private store, each encrypted with the public key that `xfer-in?do=key` made: only production can read the answer.
+// Deployed as two lines: globalThis.XFER = { to: <public key>, until: '<time it dies>' }; and the import of this file at a commit. After the release both functions
+// become 410 stubs. How to use it: docs/camday-knowledge/standards/release-to-production.md
+// deno-lint-ignore no-explicit-any
+const X = () => (globalThis as any).XFER || {};
+const UNIT = /./, PAPER = '*';   // what the owner approved, 26 Dec 2026: everything
 const URL0 = Deno.env.get('SUPABASE_URL')!, SK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const auth = { apikey: SK, Authorization: `Bearer ${SK}` };
 const b64 = (s: string) => Uint8Array.from(atob(s.trim()), (c) => c.charCodeAt(0));
@@ -14,17 +16,22 @@ async function unitsKey() {
 }
 // answer = RSA-OAEP(AES key) 256 bytes + iv 12 bytes + AES-GCM(gzip(text))
 async function sealed(text: string) {
-  const pub = await crypto.subtle.importKey('jwk', TO, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  const pub = await crypto.subtle.importKey('jwk', X().to, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
   const raw = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
   return new Response(new Blob([await crypto.subtle.encrypt('RSA-OAEP', pub, raw), iv, await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, await zip(text))]));
 }
 Deno.serve(async (req) => {
-  if (Date.now() > UNTIL) return new Response('gone', { status: 410 });
+  if (!(Date.now() < Date.parse(X().until))) return new Response('gone', { status: 410 });
   try {
     const q = new URL(req.url).searchParams;
     if (q.get('what') === 'papers') {
-      const r = await fetch(`${URL0}/rest/v1/pc_papers?id=like.${PAPER}&select=*&order=id&limit=9&offset=${Number(q.get('from')) || 0}`, { headers: auth });
+      const r = await fetch(`${URL0}/rest/v1/pc_papers?id=like.${PAPER}&select=*&order=id&limit=20&offset=${Number(q.get('from')) || 0}`, { headers: auth });
       if (!r.ok) throw new Error('papers ' + r.status); return sealed(await r.text());
+    }
+    if (q.get('what') === 'film') {
+      const f = q.get('f') || ''; if (!/^(sc?|e)\d\/b?\d+-\d+(-\d)?\.mp4$/.test(f)) return new Response('bad name', { status: 400 });
+      const r = await fetch(`${URL0}/storage/v1/object/sign/lesson-videos/${f}`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: '{"expiresIn":600}' });
+      if (!r.ok) throw new Error('film ' + r.status); return sealed(JSON.stringify({ url: `${URL0}/storage/v1${(await r.json()).signedURL}` }));
     }
     const res = await fetch(`${URL0}/storage/v1/object/sealed/units.enc`, { headers: auth }); if (!res.ok) throw new Error('fetch ' + res.status);
     const raw = b64(await res.text()), dk = await crypto.subtle.importKey('raw', b64(await unitsKey()), 'AES-GCM', false, ['decrypt']);

@@ -1,7 +1,8 @@
 // One-off function `xfer-in` on PRODUCTION: takes what `xfer-out` on staging gives (out.ts), encrypted for this project only.
-// do=key makes the key pair (private half: sealed/xfer.jwk in the private bucket) and shows the public half for out.ts · do=papers&from=n copies nine Progress Check
-// rows, hidden (live: false) · do=check merges the units in memory and marks every paper of the pack with its own keys and the new marker ·
-// do=write&sha=<sha256 of the check> backs the pack up and writes the merged one · do=done removes the key. Then deploy a 410 stub.
+// do=key makes the key pair (private half: sealed/xfer.jwk in the private bucket) and shows the public half for out.ts · do=film&f=sc7/1-1-4.mp4 copies one film into
+// `lesson-videos` (a file that is there is never replaced) · do=papers&from=n copies twenty Progress Check rows, hidden (live: false) · do=check merges the units in memory and
+// marks every paper of the pack with its own keys and the new marker · do=write&sha=<sha256 of the check> backs the pack up and writes the merged one · do=done removes the key.
+// Deployed as two lines: globalThis.ONCE = '<random word>'; and the import of this file at a commit; every call carries that word in the header x-once. Then deploy a 410 stub.
 import '../../supabase/functions/_shared/grade-core.js';
 // deno-lint-ignore no-explicit-any
 const G = (globalThis as any).GradeCore;
@@ -30,6 +31,8 @@ const right = (q: any): unknown => { switch (q.type) {
   case 'graph': return { pts: (q.plot || q.pts).map((p: number[]) => p.slice()), f: q.follow ? q.follow.options.findIndex((o: any) => o.ok) : null };
   case 'say': case 'repeat': return { ok: true, tries: 1 }; } return null; };
 Deno.serve(async (req) => {
+  // deno-lint-ignore no-explicit-any
+  if (req.headers.get('x-once') !== (globalThis as any).ONCE) return new Response('not found', { status: 404 });
   try {
     const q = new URL(req.url).searchParams, act = q.get('do'), KEY = `${URL0}/storage/v1/object/sealed/xfer.jwk`, OAEP = { name: 'RSA-OAEP', hash: 'SHA-256' };
     if (act === 'key') {
@@ -46,10 +49,16 @@ Deno.serve(async (req) => {
       const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: x.slice(256, 268) }, k, x.slice(268));
       return JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
     };
+    if (act === 'film') {
+      const f = q.get('f') || ''; if (!/^(sc?|e)\d\/b?\d+-\d+(-\d)?\.mp4$/.test(f)) return Response.json({ error: 'bad name' }, { status: 400 });
+      const r = await fetch((await get('what=film&f=' + f)).url); if (!r.ok) throw new Error('film ' + r.status); const body = await r.arrayBuffer();
+      const up = await fetch(`${URL0}/storage/v1/object/lesson-videos/${f}`, { method: 'POST', headers: { ...auth, 'Content-Type': 'video/mp4', 'cache-control': 'max-age=86400' }, body });
+      return Response.json({ f, bytes: body.byteLength, status: up.status, error: up.ok ? '' : (await up.text()).slice(0, 200) }, { status: up.ok ? 200 : 500 });
+    }
     if (act === 'papers') {
       const rows = await get('what=papers&from=' + (Number(q.get('from')) || 0)); if (!rows.length) return Response.json({ rows: 0 });
       // deno-lint-ignore no-explicit-any
-      const r = await fetch(`${URL0}/rest/v1/pc_papers?on_conflict=id`, { method: 'POST', headers: { ...J, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.map(({ level: _l, created_at: _c, ...x }: any) => ({ ...x, live: false }))) });   // no `level` column here yet: every English paper is 'normal', its default
+      const r = await fetch(`${URL0}/rest/v1/pc_papers?on_conflict=id`, { method: 'POST', headers: { ...J, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.map(({ created_at: _c, ...x }: any) => ({ ...x, live: false }))) });
       // deno-lint-ignore no-explicit-any
       return Response.json({ rows: rows.length, ids: rows.map((x: any) => x.id).join(' '), status: r.status, error: r.ok ? '' : (await r.text()).slice(0, 300) });
     }

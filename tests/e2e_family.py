@@ -92,7 +92,7 @@ with sync_playwright() as p:
     pg.select_option('#wizStage', '8'); pg.wait_for_timeout(300); go(pg, 'plans-4'); pg.wait_for_selector('#orderAgree'); ok('Toán Stage 8' in pg.inner_text('#orderBox'), 'also the Stage, before anything is paid'); go(pg, 'plans-1'); pg.select_option('#wizStage', '7'); pg.wait_for_timeout(300); go(pg, 'plans-4'); pg.wait_for_selector('#orderAgree')
     pg.check('#orderAgree'); pg.click('#payosPay'); pg.wait_for_selector('#paidWelcome', timeout=20000); ok(learner(pg)['consent_status'] == 'pending', 'paid while the child has not been asked yet')
     pg.evaluate("document.querySelectorAll('.modal-bg').forEach(x => x.remove())"); go(pg, 'settings'); pg.wait_for_selector('#ordersCard a'); pg.click('#ordersCard a'); pg.wait_for_selector('#contract'); c = pg.inner_text('#contract'); shot(pg, 'contract')
-    for x in ('Hợp đồng cung cấp dịch vụ học trực tuyến', '0110603466', 'Trần Thị Mai', 'buy@example.com', '1.375.000đ', 'Đổi gói, dừng gói', 'Bảo vệ dữ liệu cá nhân', '2026-12-24', datetime.date.today().strftime('%-d/%-m/%Y')): ok(x.lower() in c.lower(), 'the contract has ' + x)
+    for x in ('Hợp đồng cung cấp dịch vụ học trực tuyến', '0110603466', 'Trần Thị Mai', 'buy@example.com', '1.375.000đ', 'Đổi gói, dừng gói', 'Bảo vệ dữ liệu cá nhân', pg.evaluate('ATOMIC_CONFIG.legalVersion'), 'Lưu Quang Nghĩa', datetime.date.today().strftime('%-d/%-m/%Y')): ok(x.lower() in c.lower(), 'the contract has ' + x)
     with pg.expect_download() as dl: pg.click('#contractSave')
     f = open(dl.value.path(), encoding='utf-8').read(); ok(dl.value.suggested_filename.startswith('Hop-dong-Camday-') and 'Trần Thị Mai' in f and '15. Ngôn ngữ' in f, 'and can be downloaded whole')
     pg.click('#contractAsk'); pg.fill('#askWhy', 'Chọn nhầm Stage'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#requestReceipt'); ok('Mã yêu cầu' in pg.inner_text('#requestReceipt') and pg.evaluate("Backend.reports().then(r => r[0].kind + r[0].message)").startswith('refundĐơn '), 'a request gets a number and carries the sums'); shot(pg, 'receipt', False)
@@ -103,7 +103,7 @@ with sync_playwright() as p:
     # policy pages: Vietnamese first, English one press away; every inner link leads somewhere
     pg = fresh(b)
     for r in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'cookies', 'contact'):
-        go(pg, r); pg.wait_for_selector('#legalLang'); vi = pg.inner_text('h1'); shot(pg, 'legal-' + r); pg.click('#legalLang'); pg.wait_for_timeout(350); en = pg.inner_text('h1'); ok(vi != en and 'Draft' in pg.inner_text('#legalVer'), f'#{r}: {vi} / {en}'); pg.click('#legalLang'); pg.wait_for_timeout(250)
+        go(pg, r); pg.wait_for_selector('#legalLang'); vi = pg.inner_text('h1'); shot(pg, 'legal-' + r); pg.click('#legalLang'); pg.wait_for_timeout(350); en = pg.inner_text('h1'); ok(vi != en and 'In force from' in pg.inner_text('#legalVer'), f'#{r}: {vi} / {en}'); pg.click('#legalLang'); pg.wait_for_timeout(250)
         for h in set(pg.evaluate("[...document.querySelectorAll('#main a[href^=\"#\"]')].map(a => a.getAttribute('href').slice(1))")): ok(h in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'contact', 'pricing', 'help', 'cookies'), f'link #{h}')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); b.close()
 print(f'{n - len(bad)} of {n} passed'); sys.exit(1 if bad else 0)
