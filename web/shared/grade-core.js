@@ -349,20 +349,24 @@
   /* A pause question where the reason counts (q.says, written by content/authoring/maths_video/says.py). Full marks at once only for an answer that is, word for word, made of the true sentences of that list; every other
      answer is asked which sentence is meant (q.follow) and loses nothing (sure: the thing asked for is named and not taken back, only the reason is asked). No word is skipped, counted or guessed: each reader that did so gave marks to wrong reasons (CLOSED-REASON-01). */
   function saysOnly(c, txt) {
-    let t = CONTR.reduce((x, [re, w]) => x.replace(re, w), plain(txt).toLowerCase().replace(/\b(it|that|there)'s\b/g, '$1 is')).replace(/'s\b/g, ' s').replace(/(\d)(?=[a-z])/g, '$1 ').replace(/\?/g, ' ? ').replace(/\.(?!\d)|[,;:!()\n]|(^|\s)[–—-]+(?=\s)/g, ' , ');
-    t = c.names.reduce((x, [mark, words]) => x.replace(new RegExp(` (?:${words})(?= )`, 'g'), ' ' + mark), ` ${t} `.replace(/\s+/g, ' ')).replace(/(?: ,)+(?= )/g, ' ,').replace(/^[ ,]+|[ ,]+$/g, '');
-    const said = new Set(), heat = new Set(), named = []; let who = 'A', was = '', sure = false, rest = t.replace(/^because /, ''), link = rest === t ? '' : 'because', open = !rest;
+    let t = CONTR.reduce((x, [re, w]) => x.replace(re, w), plain(txt).toLowerCase().replace(/["“”*\u200d\ufe0f]|[\u2600-\u27bf]|[\ud83c-\ud83e][\udc00-\udfff]/g, ' ').replace(/\b(it|that|there)'s\b/g, '$1 is')).replace(/'s\b/g, ' s').replace(/(\d)(?=[a-z])/g, '$1 ').replace(/\?/g, ' ? ').replace(/\.(?!\d)|[;!\n]/g, ' . ').replace(/[,:()]|(^|\s)[–—-]+(?=\s)/g, ' , ');
+    t = c.names.reduce((x, [mark, words]) => x.replace(new RegExp(` (?:${words})(?= )`, 'g'), ' ' + mark), ` ${t} `.replace(/\s+/g, ' ')).replace(/(?: ,)* \.(?: [,.])*(?= )/g, ' .').replace(/(?: ,)+(?= )/g, ' ,').replace(/^[ ,.]+|[ ,.]+$/g, '');
+    const said = new Set(), heat = new Set(), named = []; let who = 'A', was = '', sure = false, rest = t.replace(/^because /, ''), link = rest === t ? '' : 'because', open = !rest, group = new Set(), effect = '';
     while (rest && !open) {   // one sentence after the other: "it", or no name at all, is the thing spoken of last
       const [left, own, tag] = [rest, `${who} ${rest.replace(/^(?:it|they) /, '')}`].flatMap((x, i) => c.right.map(([tag, words]) => { const m = x.match(new RegExp(`^(?:${words})(?= |$)`)); return m && m[0].length > 2 * i && [x.slice(m[0].length), i ? '' : m[0], tag]; }).filter(Boolean)).sort((a, b) => a[0].length - b[0].length)[0] || [];
-      const x = (own || '').replace(/ (?:than|then|like) .*/, '').match(/[AB]/);   // "its water is deeper than in B" is about its owner
-      open = left == null || who === 'B' && own && !x || link === 'because' && (tag === c.last || tag === 'x') || link === 'so' && was === c.last && tag !== c.last && tag !== 'x'; if (open) break;   // more pressure is no reason for depth, more power none for waste
-      if (x) { who = x[0]; named.push(x[0] + tag); } sure = sure || tag === c.last && who === 'A' && !!named.length && /^(?: ,| because|$)/.test(left); [...tag].forEach(k => said.add(k)); was = tag;
+      const x = (own || '').replace(/ (?:than|then|like|of) (?:in )?B\b.*/, '').match(/[AB]/), idle = tag === 'x' || tag === 'w', last = tag === c.last;   // "its water is deeper than in B" is about its owner
+      if (/because|so/.test(link)) { effect = link === 'because' ? was || 'x' : ''; if (link === 'because') group = new Set(); }
+      // more pressure is no reason for depth, more power none for waste: not after "because", nor with others in one breath, nor before "so"; "it wastes heat because the LED is more efficient" gives no reason either
+      open = left == null || who === 'B' && own && !x || link === 'because' && (last || tag === 'x' || x && x[0] !== who && was && was !== c.last && c.need.indexOf(tag) >= c.need.indexOf(was)) || last && link === 'and' && effect && effect !== c.last || link === 'so' && !last && !idle && (was === c.last || group.has(c.last)); if (open) break;
+      if (link === 'so') group = new Set(); if (link !== 'and' && link !== 'so') effect = link === 'because' ? effect : '';
+      if (x) { who = x[0]; named.push(x[0] + tag); } [...tag].forEach(k => said.add(k)); group.add(tag); if (!idle) was = tag;
+      sure = sure || last && who === 'A' && !!named.length && /^(?: [,.]| because|$)/.test(left);
       if (who === 'A') for (const p of rest.slice(0, rest.length - left.length).match(/\d+(?=%)/g) || []) heat.add(tag === 'h' ? +p : 100 - p);   // 85% of heat and 15% of light are one figure
-      const j = left.match(/^(?: ,)?(?: (and|so|because))?(?: |$)/); link = j && j[1] || ''; rest = j ? left.slice(j[0].length) : left; if (!rest && link) open = true;
+      const j = left.match(/^( [,.])?(?: (and|so|because))?(?: |$)/); link = j[2] || ''; if (j[1] === ' .' && link !== 'so') group = new Set(); rest = left.slice(j[0].length); open = !rest && !!link || !!rest && !j[1] && !link && !(c.pick && last || /^(?:[AB]|the) /.test(rest));   // two sentences need something between them ("2 m deeper" is not "2 m" and "deeper"), or the second one names its thing
     }
     if (heat.size > 1) open = true;
     const A = named.some(x => x[0] === 'A' && x[1] !== 'x'), ok = !open && (c.pick ? A && ([...said].every(x => x === c.last || x === 'x') || said.has('d')) : c.need.every(x => said.has(x)));
-    return { ok, hits: c.need.map(x => said.has(x)), sure: sure && !/\?|\b(?:or|either|both|sorry|mean|wait|actually|if|would|could|might|not A)\b|\bB(?= ,|$)/.test(t.replace(/ (?:than|then|like|of|not) (?:in )?B\b/g, '')), wrong: !ok && new RegExp(c.no).test(t), fb: [c.fb] };
+    return { ok, hits: c.need.map(x => said.has(x)), sure: sure && !/\?|\b(?:or|either|both|sorry|mean|wait|actually|if|would|could|might|not A)\b|\bB(?= [,.]|$)/.test(t.replace(/ (?:than|then|like|of|not) (?:in )?B\b/g, '')), wrong: !ok && new RegExp(c.no).test(t), fb: [c.fb] };
   }
   function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
