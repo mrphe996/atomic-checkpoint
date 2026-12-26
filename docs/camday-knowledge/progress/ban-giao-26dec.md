@@ -57,6 +57,8 @@ Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 l�
 | Câu hỏi thiếu bảng, đồ thị, số liệu | 16 câu cần bảng hay đồ thị bị thẻ che; 199 câu Toán 3–9 chỉ có số liệu trong phim (“how many stickers?”); hai câu lấy đáp án khác với phim | Bảng, đồ thị, số liệu nằm ngay trên câu hỏi, kèm gợi ý và lời giải | HIDDEN-TABLE-01, HIDDEN-NUMBER-01, OTHER-ANSWER-01; MÃ |
 | Lời sau câu sai không khớp | “What is its main job?”, “does this cell need it?” ở hơn 1 200 câu không liên quan | Lời chung đúng nghĩa | `learner-marking.test.mjs`; MÃ |
 | Lời giới thiệu không đúng | Trang giới thiệu hứa mỗi câu sai có “a similar question”: chỉ đúng với 31 câu | Nói đúng cách làm việc: gợi ý, lần thử thứ hai, rồi lời giải từng bước (năm ngôn ngữ) | Đọc |
+| Sách in cũ, sai chữ | Lệnh in cũ đưa ghi chú cũ đè lên 181 bài Toán đã sửa; 50 đồ thị ở 31 tập không được vẽ; khoảng 1 150 đáp án in hai lần, phân số in thành 0.7142857…; 66 hình Science mất nhãn | Sách lấy đúng bài học hiện tại, dừng lại khi một hình không vẽ được. In lại đủ 219 tập | `check_books.py`; xem mắt vài trăm trang |
+| Hình cạnh bài đọc bị cắt mép | 15 hình của Science 3–9 mất phần quan trọng (Science 3 5.1 không thấy mũi tên “pull”); tranh kéo co cạnh câu “kéo bằng nhau” có hai mũi tên lệch; tên dài cạnh biểu đồ tròn bị cắt | Hiện đủ hình, hai mũi tên bằng nhau, biểu đồ rộng theo tên | BOOK-EDGES-01; xem mắt |
 | Tập ghi chú in tiếng Anh 6–9 | 134 câu hỏi về bài đọc mà tập in không có đoạn văn; vài quy tắc cũ | Đoạn văn đứng trên câu hỏi, câu chữ đúng. In lại cùng đợt phát hành | `check_books.py`; MÃ |
 
 ## 4. Bộ chấm
@@ -97,7 +99,8 @@ Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching�
 | 75 câu cần thu lại giọng, 4 205 ký tự (32 câu nên thu ngay: 1 792) | Lời nói sai hoặc quá hẹp; trên hình đã có dòng đúng | Thầy Nghĩa duyệt câu và ký tự |
 | Sáu phim Science vượt 30 s hoặc 15% | Vượt mức cho phép | Thầy Nghĩa |
 | T02, câu về máu ở Science 8 2.3 | Lệnh yêu cầu giáo viên duyệt | Giáo viên môn |
-| Sách in | 171 tập khác bài học hiện tại, phần lớn từ các đợt trước | In lại và đưa lên kho tài liệu cùng đợt phát hành |
+| Sách in và tập ghi chú | Đã in lại đủ 219 tập sách (4 500 trang, 862 MB) và 117 tập ghi chú Toán từ bài học hiện tại, để ở thư mục riêng trên máy làm việc | Đưa lên kho tài liệu cùng đợt phát hành (`release.py`, từ chối nếu bài học đã đổi) |
+| Hình tĩnh chụp sai lúc ở Science 3–6: 3 2.1, 3 5.2, 4 3.1, 4 3.2, 4 3.4, 5 3.2, 6 2.4 | Khung phim bị chụp khi hình chưa vẽ xong (cốc trống, đá chưa có) | Chụp lại ở giây đúng, đợt sau |
 | Khoảng 1 380 câu dừng (Science 1–6, Toán) chỉ có lời nhắc chung sau hai lần sai | Tìm thấy trong đợt này, chưa làm | Đợt sau |
 | 10 phim khác có “now” sai chỗ, 3 phim mạch điện | Đã có dòng trên hình; cần vẽ lại | Đợt vẽ sau |
 | Điện thoại thật, iPhone thật, trình đọc màn hình, học sinh thật | Chỉ có mô phỏng | Người thử |
@@ -118,7 +121,8 @@ Kết quả trên bản cuối của nhánh (đêm 26/12):
 
 | Phép thử | Kết quả |
 |---|---|
-| `tests/*.test.mjs` (không có `api`, cần đáp án riêng tư) | 174/174 |
+| `tests/*.test.mjs` (không có `api`, cần đáp án riêng tư) | 175/175 |
+| `check_books.py` trên bản in mới | 586 bài, 493 hình: 0 lỗi |
 | `check_sci_video`, `check_maths_video`, `stop_answers`, `marker_scan`, `film_cards --check` | 147 bài, 66 bài, 1 638 câu trả lời: 0 lỗi |
 | `e2e_exp` (chạm, nằm ngang, bàn phím) | 78/78, 13/13, 78/78 |
 | `e2e` · `e2e_ui` · `e2e_mobile` · `e2e_progress` | 74/74 · 34/34 · 142/142 · 78/78 |
