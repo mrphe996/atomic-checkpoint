@@ -68,7 +68,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('#ch-ai_text:checked'); pg.click('#ch-ai_text'); pg.wait_for_function("!Core.may('ai_text')"); ok(not pg.query_selector('.modal'), 'off at once, no code')
     pg.wait_for_selector('#ch-weekly_report:checked'); pg.click('#ch-weekly_report'); pg.wait_for_function("!Core.may('weekly_report')"); pg.wait_for_timeout(200); ok(learner(pg)['parent_email'] is None and not learner(pg)['report_weekly'], 'no reports: no address kept for them'); ok(pg.query_selector('#reportLink') is None and pg.evaluate("h => Backend.reportView(h.slice(8))", href) is None, 'and the link is dead'); p2.context.close()
     ok(pg.query_selector('#setBoard').is_disabled(), 'the child cannot show the nickname without the parent')
-    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Learner · The child says yes: đồng ý / yes' in log and 'Parent · Study reports for the parent: đồng ý / yes' in log, 'the log says who chose what'); ok('2026-12-24' in log, 'and for which version')
+    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Learner · The child says yes: đồng ý / yes' in log and 'Parent · Study reports for the parent: đồng ý / yes' in log, 'the log says who chose what'); ok(pg.evaluate('ATOMIC_CONFIG.legalVersion') in log, 'and for which version')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
 
     # 6: the parent decides alone

@@ -1,7 +1,7 @@
 """Stage 7 Unit 1 pilot as a student, desktop and phone: a plain Secondary course (no XP, levels, islands or forced order),
 strict typed grammar with targeted feedback, the Read lesson with evidence paragraphs and a resume message, original GE7 audio,
 a writing draft that survives leaving the page, and the four-section Unit Test open without finishing every lesson first."""
-import os
+import os, re
 from playwright.sync_api import sync_playwright
 from _nostory import nostory, fakevideo
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
