@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -94,7 +94,8 @@
   "25 Dec 20:30: branch codex-fix-24dec, fifth round (Codex's second order of 25 Dec): T03 and T04 read a typed reason by its meaning (118 of 118 core cases), one Unit Test rule for page, start and hand-in, Redo opens a new go, XP promised and given agree, Watch this part again leads to the place where the film tells the answer (882 questions), 54 units with a preview for visitors and 253 without, lessons L30 L37 L39 L40 L48 L54 L57 show before they ask. An independent checker looked three times. The trial site and api-trial run it; not in staging, nothing on production. Waits for the owner: film gate, film store, six films over the limit, voice, points after a worse Practice. Table: progress/ban-giao-25dec-2.md.",
   "26 Dec 07:00: branch codex-fix-24dec, sixth round (progress/ban-giao-26dec.md): the 49 repaired films play on the trial site (14 redrawn ones wait for the upload), 46 rows closed, all 78 unit experiments can be finished by tapping, keys and in Safari's engine, iPhone number keys, exam room on iPads, exam clock in sight, film questions bring their numbers and tables, hints no longer say the answer, the marker reads small words round an answer (Unit Tests too, tried with the real keys), lesson books printed again into a folder for the release. Release branch for the live page: prod-fix-26dec, waits for the owner.",
   "26 Dec 13:00: the owner approved the list of 75 sentences: 51 films have the new sentences in their own voice, with subtitles and words on the picture (4,189 characters; progress/ban-giao-26dec.md, section 9). On branch codex-fix-24dec; the films wait for the upload into the trial store, until then the trial plays the version before. Four of them change more than 30 s or 15 per cent of the picture and wait for the owner's yes. Production since 26 Dec 08:14: the phone repairs only (main af2ee6fe). Nobody has listened to the films by ear.",
-  "26 Dec afternoon: Codex's acceptance report worked off on codex-fix-24dec: typed reasons are credited only for listed true sentences (CLOSED-REASON-01), 103 typed explanations in Science 7-9 films ask for the sentence, ends of two old ESL 2 films, Moon experiment on touch. 53 films wait for the upload into the trial store; release needs the owner's approval item by item. See progress/ban-giao-26dec.md section 10."
+  "26 Dec afternoon: Codex's acceptance report worked off on codex-fix-24dec: typed reasons are credited only for listed true sentences (CLOSED-REASON-01), 103 typed explanations in Science 7-9 films ask for the sentence, ends of two old ESL 2 films, Moon experiment on touch. 53 films wait for the upload into the trial store; release needs the owner's approval item by item. See progress/ban-giao-26dec.md section 10.",
+  "27 Dec: everything on staging went to production (owner, 26 Dec 23:18): see coordination.md section 26 and standards/release-to-production.md. Stages 1-2 print papers, 280 Maths and Science papers of Stages 3-9 and 90 English papers are live there."
  ],
  "supabaseCleanup": {
   "paused": "19 Dec 2026, owner: no more deletions until the course alignment is done",

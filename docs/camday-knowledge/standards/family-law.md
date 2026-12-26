@@ -1,6 +1,6 @@
 # Family accounts, permissions, orders, policies
 
-Read before touching sign-up, Settings, payments, AI calls, letters or the policy pages. Rules of 24 Dec 2026 (draft texts, a lawyer still has to read them).
+Read before touching sign-up, Settings, payments, AI calls, letters or the policy pages. Rules of 24 Dec 2026, on production since 27 Dec 2026. The texts are in force as version 2026-12-27 by the owner's decision of 26 Dec 23:40; no lawyer has read them yet.
 
 ## The rules
 - Under 16: a parent registers with their own name and address, checked by a six-digit code. From 7 the child says yes on the first visit; until then nothing they do is saved (`consent_status = 'pending'`, left out by `owns_learner`). From 16 the learner registers and decides alone. Only the year of birth is asked, so the year someone turns 16 needs the extra question.
@@ -20,12 +20,13 @@ Read before touching sign-up, Settings, payments, AI calls, letters or the polic
 ## How long things are kept
 Codes 2 days · a profile waiting for the child 7 days · letters, AI log, page errors, unpaid orders 90 days (`tidy_family`, every night) · paid orders and the log of permissions 3 years after closing (`closed_accounts`) · everything else until the account is deleted.
 
-## Releasing it (each step only with the owner's yes)
-1. The mail key works and the mailboxes support@, billing@, legal@, privacy@ are read by someone: without mail nobody can sign up.
-2. The lawyer's text is in a new version file; `COMPANY_REP` (legal representative) is set; the draft note is gone.
-3. Migrations 20261224000200 and 20261224000300, then functions `signup`, `tutor`, `org`, `payos`, `mailer`, `api` (move the pinned commit), then the site. In this order: the old site keeps working with the new database except for sign-up.
-4. Supabase → Authentication: "Allow new users to sign up" off (our function creates the accounts).
-5. `FAMILY_BY`: the day from which an account of a child without a parent waits for one. Empty = a reminder only.
+## On production since 27 Dec 2026
+Database, functions and pages as on staging; `COMPANY_REP` is in `tools/write-config.mjs`. Accounts made before that day only see a reminder to let a parent confirm (`FAMILY_BY` is empty).
+Still open, all with the owner:
+1. A lawyer reads the texts; changes go into a new version file, and the families hear of them 15 days before.
+2. Someone reads the mailboxes support@, billing@, legal@, privacy@ (the pages promise answers within 1 to 7 working days).
+3. Supabase → Authentication: "Allow new users to sign up" off (our function creates the accounts).
+4. `FAMILY_BY`: the day from which an account of a child without a parent waits for one.
 
 ## When something goes wrong
 - Restoring an older copy: first save the ids in `closed_accounts` (or the letters "closed <id>" in privacy@), restore, run `tools/after_restore.sql`, only then open the site.

@@ -1,29 +1,40 @@
-# Releasing part of staging to production
+# Releasing staging to production
 
-First used on 24 Dec 2026 (English only). Production = branch `main` (Vercel builds it) + its own Supabase project. The owner approves every release, item by item.
+First used on 24 Dec 2026 (English only), then on 27 Dec 2026 for everything on staging. Production = branch `main` (Vercel builds it) + its own Supabase project (`camrubtiydncxqyjmkja`; staging is `condufamthngjudcdtgs`). The owner approves every release.
+A film, a table, a key or a printed book is as much a part of the release as the page: list all of them first and compare both sides.
+
+## What to compare before anything is moved
+| Part | How |
+|---|---|
+| Code | Lines of `main` that never existed in the history of staging: only those can get lost. On 27 Dec there were 23, all of HOLD-MS or present in another form |
+| Database | One query over columns, functions, rules, triggers, indexes, jobs and grants in both projects; compare the answers. New tables of production are open to `anon` by default: row level security must be on |
+| Films | Names in `web/content/stage*-unit*.json` (`media/mv/…`) minus names in the bucket `lesson-videos` |
+| Lists of the server | `tests/edge-lessons.test.mjs` (PACK-LISTS-01) |
+| Answer pack | Numbers and wording of every Unit Test question, sealed copy (through `stripKeys`) against `web/content`: only fingerprints leave the server |
+| Papers | `md5(string_agg(id \|\| body::text, ',' order by id collate "C"))` per subject and stage in both projects |
+| Books | `release.py <checkout> --dry` of the printing folder: refuses when a lesson changed after the print |
+| Settings | `/config.js` of both sites (public) |
 
 ## The tree
-1. `git worktree add <dir> -b <name> origin/main`; `git checkout origin/staging -- <paths>` for the shared code and the approved content only. Do not merge staging: a merge would mark the rest as released.
-2. Shared code meets the old content of the courses that are not released. What learners of those courses have now must stay: the commit **HOLD-MS** on `main` does that for Maths and Science
-   (old end-of-year exams, three practice sets, one question a page in Unit Tests, no print papers for Stages 1–2, English-only search pages).
-   When Maths and Science are approved, take `web/app.js`, `shared/practice-levels.js`, `web/shared/practice-levels.js` and `tools/build-seo.mjs` from staging: the hold goes away by itself.
-3. Media of the approved content comes with it; every path in the content must exist in the tree.
+- **Everything:** a merge whose tree is the tree of staging: `git commit-tree <staging>^{tree} -p origin/main -p <staging>`. HOLD-MS (24 Dec) ended this way.
+- **A part:** `git worktree add <dir> -b <name> origin/main`; `git checkout origin/staging -- <paths>` for the shared code and the approved content only, and a commit that holds back the rest. Never merge then: a merge marks the rest as released.
+- `api`: commit the code, then `EDGE_SEALED=storage EDGE_LIB=https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/<commit>/supabase/functions/_shared node tools/build-edge.mjs`, commit `supabase/functions/api/index.ts`. Every function is deployed as one line that imports its file at a commit.
 
-## Checks before the push
-- Every browser test on `main` and on the release tree, side by side; a test that is worse on the release is read, not skipped.
-- Every question of the courses that stay is drawn and marked by both versions: only wanted differences.
-- `esbuild --target=safari15` on the bundle (OLD-IPAD-01).
+## Rehearse on staging, with an account
+Push the release to `staging`, deploy `api` and `paper` there, then go the whole way on the real server with a new account (sign-up with the code, the child's yes, `start-test` before and after the work is done, `submit-test`, `start-test` again, a paid film, a Progress Check paper). The page tests use a server of their own: on 27 Dec all of them were green while the real server refused 98 lessons.
+Calls go through `net.http_post` in the database, so no login token leaves it.
 
-## The servers (keys never pass through a person or a chat)
-- `tools/xfer/in.ts` (production) and `tools/xfer/out.ts` (staging) are one-off functions. `do=key` on production makes a key pair; its public half goes into `out.ts`; staging then answers in a form only production can read.
-- `do=papers&from=0,9,…` copies Progress Check rows hidden (`live: false`); compare the checksum with staging.
-- Compare what the page gets, not only the papers: `select * from pc_list(n)` in both projects, every column (on 24 Dec the column `level` was missing on production: REL-LEVEL-01).
-- Database changes: `apply_migration` asks the owner to confirm a statement that drops something; he has two minutes. Do it while he is there, before anything else.
-- `do=check` merges the units in memory and marks all papers with their own keys and the new marker; go on only with `short: []`. `do=write&sha=…` makes a backup and writes; `do=done` removes the key. Then both functions become 410 stubs.
-- Edit `UNIT` and `PAPER` in `out.ts` to what was approved.
+## Between the two projects (keys never pass through a person or a chat)
+- `tools/xfer/in.ts` on production and `tools/xfer/out.ts` on staging are one-off functions; staging answers in a form only production can read. `do=key`, then `do=film&f=…` (five at a time), `do=papers&from=0,20,…` (hidden), `do=pack` (the whole answer pack) or `do=check` / `do=write` (some units).
+- Books: `supabase/functions/copy-in` with `again`, `_copy_jobs` and `_copy_tick()` (ten jobs of thirty files at a time), while the repository is public.
+- Afterwards all of them become 410 stubs, `do=done` removes the key, the job `copy-in-tick` stops by itself.
 
 ## The order
-papers hidden → tests → push `main` → when Vercel says READY: keys, `api`, `paper`, then `live = true`, then the health check (all papers, 0 short) and the site itself.
+Database (it only adds, the old page goes on working) → films → books → tests → in one go: answer pack, `api`, `paper`, the other functions, papers copied and set live, push `main` → health check of `api` (762 papers, 0 short) → the live files against the tree.
+`apply_migration` asks the owner to confirm a statement that drops something; he has two minutes: do it while he is there.
 
 ## The way back
-Vercel: promote the deployment before. `api` and `paper`: deploy the one-line import of the commit before. Keys: the backup `sealed/units.enc.bak-<time>`. Papers: `live = false`.
+- Page: Vercel promote. Vercel keeps only the last three production deployments (STAGING-GONE-01); later push the old commit again.
+- Functions: deploy the one-line import of the commit before. Answer pack: `sealed/units.enc.bak-<time>`. Papers: `live = false`.
+- Films keep their old names in the store; books come back with `copy-in` at the old commit.
+- The database changes only add; nothing has to be undone for the old page.
