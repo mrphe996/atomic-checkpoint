@@ -1,11 +1,12 @@
 {
  "c7u09": {
+  "read": "a6d667d85e",
   "title": "Camday Maths Stage 7 · Unit 9: Sequences and Functions",
   "pages": 34,
   "dir": "media/books/c7u09/",
   "ext": "webp",
-  "pdf": "media/books/c7u09.pdf?v=6413f9bbb9",
-  "v": "6413f9bbb9",
+  "pdf": "media/books/c7u09.pdf?v=b644127d3a",
+  "v": "b644127d3a",
   "secs": {
    "9.1": [
     2,
@@ -27,16 +28,16 @@
     33,
     34
    ]
-  },
-  "read": "a6d667d85e"
+  }
  },
  "c7u01": {
+  "read": "fcd1e76372",
   "title": "Camday Maths Stage 7 · Unit 1: Integers",
   "pages": 34,
   "dir": "media/books/c7u01/",
   "ext": "webp",
-  "pdf": "media/books/c7u01.pdf?v=eb9ec8d80d",
-  "v": "eb9ec8d80d",
+  "pdf": "media/books/c7u01.pdf?v=cd4a98caac",
+  "v": "cd4a98caac",
   "secs": {
    "1.1": [
     2,
@@ -66,17 +67,16 @@
     33,
     34
    ]
-  },
-  "read": "11f6f8df02"
+  }
  },
  "c7u02": {
-  "read": "d71f5f9055",
+  "read": "ce4571ffea",
   "title": "Camday Maths Stage 7 · Unit 2: Expressions, Formulae and Equations",
-  "pages": 35,
+  "pages": 40,
   "dir": "media/books/c7u02/",
   "ext": "webp",
-  "pdf": "media/books/c7u02.pdf?v=6546fa2c31",
-  "v": "6546fa2c31",
+  "pdf": "media/books/c7u02.pdf?v=0e26512d0b",
+  "v": "0e26512d0b",
   "secs": {
    "2.1": [
     2,
@@ -84,60 +84,61 @@
    ],
    "2.2": [
     8,
-    12
+    13
    ],
    "2.3": [
-    13,
-    17
+    14,
+    19
    ],
    "2.4": [
-    18,
-    22
+    20,
+    25
    ],
    "2.5": [
-    23,
-    27
+    26,
+    31
    ],
    "2.6": [
-    28,
-    33
+    32,
+    38
    ],
    "answers": [
-    34,
-    35
+    39,
+    40
    ]
   }
  },
  "c7u03": {
+  "read": "e753908126",
   "title": "Camday Maths Stage 7 · Unit 3: Place Value and Rounding",
   "pages": 13,
   "dir": "media/books/c7u03/",
   "ext": "webp",
-  "pdf": "media/books/c7u03.pdf?v=2d89e9981b",
-  "v": "2d89e9981b",
+  "pdf": "media/books/c7u03.pdf?v=e70292a2dc",
+  "v": "e70292a2dc",
   "secs": {
    "3.1": [
     2,
-    6
+    7
    ],
    "3.2": [
-    7,
+    8,
     12
    ],
    "answers": [
     13,
     13
    ]
-  },
-  "read": "242cca7044"
+  }
  },
  "c7u04": {
+  "read": "72ce808632",
   "title": "Camday Maths Stage 7 · Unit 4: Decimals",
   "pages": 28,
   "dir": "media/books/c7u04/",
   "ext": "webp",
-  "pdf": "media/books/c7u04.pdf?v=7d9c7b18b8",
-  "v": "7d9c7b18b8",
+  "pdf": "media/books/c7u04.pdf?v=f61d781686",
+  "v": "f61d781686",
   "secs": {
    "4.1": [
     2,
@@ -163,17 +164,16 @@
     27,
     28
    ]
-  },
-  "read": "b7beba0029"
+  }
  },
  "c7u05": {
-  "read": "5ba433a90a",
+  "read": "e718f43e84",
   "title": "Camday Maths Stage 7 · Unit 5: Angles and Constructions",
   "pages": 20,
   "dir": "media/books/c7u05/",
   "ext": "webp",
-  "pdf": "media/books/c7u05.pdf?v=2d7bb603ab",
-  "v": "2d7bb603ab",
+  "pdf": "media/books/c7u05.pdf?v=39162f8f49",
+  "v": "39162f8f49",
   "secs": {
    "5.1": [
     2,
@@ -194,12 +194,13 @@
   }
  },
  "c7u06": {
+  "read": "31790b8489",
   "title": "Camday Maths Stage 7 · Unit 6: Collecting Data",
   "pages": 14,
   "dir": "media/books/c7u06/",
   "ext": "webp",
-  "pdf": "media/books/c7u06.pdf?v=98bcf3fb87",
-  "v": "98bcf3fb87",
+  "pdf": "media/books/c7u06.pdf?v=0b63572a5e",
+  "v": "0b63572a5e",
   "secs": {
    "6.1": [
     2,
@@ -213,16 +214,16 @@
     14,
     14
    ]
-  },
-  "read": "31790b8489"
+  }
  },
  "c7u07": {
+  "read": "4f5628ed68",
   "title": "Camday Maths Stage 7 · Unit 7: Fractions",
-  "pages": 27,
+  "pages": 26,
   "dir": "media/books/c7u07/",
   "ext": "webp",
-  "pdf": "media/books/c7u07.pdf?v=6dacaed5c4",
-  "v": "6dacaed5c4",
+  "pdf": "media/books/c7u07.pdf?v=8831fe3bfe",
+  "v": "8831fe3bfe",
   "secs": {
    "7.1": [
     2,
@@ -238,26 +239,26 @@
    ],
    "7.4": [
     17,
-    21
+    20
    ],
    "7.5": [
-    22,
-    25
+    21,
+    24
    ],
    "answers": [
-    26,
-    27
+    25,
+    26
    ]
-  },
-  "read": "25a91b451d"
+  }
  },
  "c7u08": {
+  "read": "83a37c0ac4",
   "title": "Camday Maths Stage 7 · Unit 8: Shapes and Symmetry",
   "pages": 26,
   "dir": "media/books/c7u08/",
   "ext": "webp",
-  "pdf": "media/books/c7u08.pdf?v=2c636e90c1",
-  "v": "2c636e90c1",
+  "pdf": "media/books/c7u08.pdf?v=a79f8af0ec",
+  "v": "a79f8af0ec",
   "secs": {
    "8.1": [
     2,
@@ -279,8 +280,7 @@
     25,
     26
    ]
-  },
-  "read": "83a37c0ac4"
+  }
  },
  "c7u10": {
   "read": "531657efd6",
@@ -288,8 +288,8 @@
   "pages": 12,
   "dir": "media/books/c7u10/",
   "ext": "webp",
-  "pdf": "media/books/c7u10.pdf?v=ce3e02f859",
-  "v": "ce3e02f859",
+  "pdf": "media/books/c7u10.pdf?v=ad3473d324",
+  "v": "ad3473d324",
   "secs": {
    "10.1": [
     2,
@@ -306,12 +306,13 @@
   }
  },
  "c7u11": {
+  "read": "398ab958c1",
   "title": "Camday Maths Stage 7 · Unit 11: Graphs",
   "pages": 25,
   "dir": "media/books/c7u11/",
   "ext": "webp",
-  "pdf": "media/books/c7u11.pdf?v=5b8f0b6c89",
-  "v": "5b8f0b6c89",
+  "pdf": "media/books/c7u11.pdf?v=25e186555d",
+  "v": "25e186555d",
   "secs": {
    "11.1": [
     2,
@@ -333,16 +334,16 @@
     24,
     25
    ]
-  },
-  "read": "50df06bef6"
+  }
  },
  "c7u12": {
+  "read": "c5d93a3c3f",
   "title": "Camday Maths Stage 7 · Unit 12: Ratio and Proportion",
   "pages": 16,
   "dir": "media/books/c7u12/",
   "ext": "webp",
-  "pdf": "media/books/c7u12.pdf?v=1fa13db10e",
-  "v": "1fa13db10e",
+  "pdf": "media/books/c7u12.pdf?v=061b43b1cd",
+  "v": "061b43b1cd",
   "secs": {
    "12.1": [
     2,
@@ -360,8 +361,7 @@
     16,
     16
    ]
-  },
-  "read": "c5d93a3c3f"
+  }
  },
  "c7u13": {
   "read": "283b5be8d1",
@@ -369,8 +369,8 @@
   "pages": 17,
   "dir": "media/books/c7u13/",
   "ext": "webp",
-  "pdf": "media/books/c7u13.pdf?v=bc4a26ae5f",
-  "v": "bc4a26ae5f",
+  "pdf": "media/books/c7u13.pdf?v=d795433ba2",
+  "v": "d795433ba2",
   "secs": {
    "13.1": [
     2,
@@ -391,12 +391,13 @@
   }
  },
  "c7u14": {
+  "read": "a5b0db1371",
   "title": "Camday Maths Stage 7 · Unit 14: Position and Transformation",
   "pages": 32,
   "dir": "media/books/c7u14/",
   "ext": "webp",
-  "pdf": "media/books/c7u14.pdf?v=8a645e086f",
-  "v": "8a645e086f",
+  "pdf": "media/books/c7u14.pdf?v=f3f11c90ec",
+  "v": "f3f11c90ec",
   "secs": {
    "14.1": [
     2,
@@ -426,8 +427,7 @@
     31,
     32
    ]
-  },
-  "read": "a5b0db1371"
+  }
  },
  "c7u15": {
   "read": "6a4fdb2319",
@@ -435,8 +435,8 @@
   "pages": 29,
   "dir": "media/books/c7u15/",
   "ext": "webp",
-  "pdf": "media/books/c7u15.pdf?v=8c0719c25b",
-  "v": "8c0719c25b",
+  "pdf": "media/books/c7u15.pdf?v=fc17e2ec1e",
+  "v": "fc17e2ec1e",
   "secs": {
    "15.1": [
     2,
@@ -465,13 +465,13 @@
   }
  },
  "c7u16": {
-  "read": "63bbf4d751",
+  "read": "d35b8697d9",
   "title": "Camday Maths Stage 7 · Unit 16: Interpreting and Discussing Results",
   "pages": 31,
   "dir": "media/books/c7u16/",
   "ext": "webp",
-  "pdf": "media/books/c7u16.pdf?v=b96cb5a81b",
-  "v": "b96cb5a81b",
+  "pdf": "media/books/c7u16.pdf?v=89971fc135",
+  "v": "89971fc135",
   "secs": {
    "16.1": [
     2,
@@ -504,12 +504,13 @@
   }
  },
  "c8u01": {
+  "read": "6626b11756",
   "title": "Camday Maths Stage 8 · Unit 1: Integers",
   "pages": 22,
   "dir": "media/books/c8u01/",
   "ext": "webp",
-  "pdf": "media/books/c8u01.pdf?v=e6fb763015",
-  "v": "e6fb763015",
+  "pdf": "media/books/c8u01.pdf?v=f845e510cc",
+  "v": "f845e510cc",
   "secs": {
    "1.1": [
     2,
@@ -531,16 +532,16 @@
     21,
     22
    ]
-  },
-  "read": "24976fcd09"
+  }
  },
  "c8u02": {
+  "read": "66b1688afa",
   "title": "Camday Maths Stage 8 · Unit 2: Expressions, Formulae and Equations",
   "pages": 33,
   "dir": "media/books/c8u02/",
   "ext": "webp",
-  "pdf": "media/books/c8u02.pdf?v=a8f68c7588",
-  "v": "a8f68c7588",
+  "pdf": "media/books/c8u02.pdf?v=ba6e496b4f",
+  "v": "ba6e496b4f",
   "secs": {
    "2.1": [
     2,
@@ -570,16 +571,16 @@
     32,
     33
    ]
-  },
-  "read": "66b1688afa"
+  }
  },
  "c8u03": {
+  "read": "176f0b32eb",
   "title": "Camday Maths Stage 8 · Unit 3: Place Value and Rounding",
   "pages": 11,
   "dir": "media/books/c8u03/",
   "ext": "webp",
-  "pdf": "media/books/c8u03.pdf?v=de5d5d6a41",
-  "v": "de5d5d6a41",
+  "pdf": "media/books/c8u03.pdf?v=c91ae6bb49",
+  "v": "c91ae6bb49",
   "secs": {
    "3.1": [
     2,
@@ -593,16 +594,16 @@
     11,
     11
    ]
-  },
-  "read": "bfc3790dbb"
+  }
  },
  "c8u04": {
+  "read": "fbca108cde",
   "title": "Camday Maths Stage 8 · Unit 4: Decimals",
   "pages": 19,
   "dir": "media/books/c8u04/",
   "ext": "webp",
-  "pdf": "media/books/c8u04.pdf?v=59d57fd9d1",
-  "v": "59d57fd9d1",
+  "pdf": "media/books/c8u04.pdf?v=6ebefa8a8d",
+  "v": "6ebefa8a8d",
   "secs": {
    "4.1": [
     2,
@@ -624,8 +625,7 @@
     18,
     19
    ]
-  },
-  "read": "bc535fd43f"
+  }
  },
  "c8u05": {
   "read": "6c77c70b30",
@@ -633,8 +633,8 @@
   "pages": 18,
   "dir": "media/books/c8u05/",
   "ext": "webp",
-  "pdf": "media/books/c8u05.pdf?v=9e1a7a5b5e",
-  "v": "9e1a7a5b5e",
+  "pdf": "media/books/c8u05.pdf?v=e05b8bd34c",
+  "v": "e05b8bd34c",
   "secs": {
    "5.1": [
     2,
@@ -655,12 +655,13 @@
   }
  },
  "c8u06": {
+  "read": "8dcf911e8a",
   "title": "Camday Maths Stage 8 · Unit 6: Collecting Data",
   "pages": 12,
   "dir": "media/books/c8u06/",
   "ext": "webp",
-  "pdf": "media/books/c8u06.pdf?v=96201a39a6",
-  "v": "96201a39a6",
+  "pdf": "media/books/c8u06.pdf?v=4cd24faaae",
+  "v": "4cd24faaae",
   "secs": {
    "6.1": [
     2,
@@ -674,16 +675,16 @@
     12,
     12
    ]
-  },
-  "read": "8dcf911e8a"
+  }
  },
  "c8u07": {
+  "read": "be341a3ee5",
   "title": "Camday Maths Stage 8 · Unit 7: Fractions",
   "pages": 29,
   "dir": "media/books/c8u07/",
   "ext": "webp",
-  "pdf": "media/books/c8u07.pdf?v=c2effe8c9e",
-  "v": "c2effe8c9e",
+  "pdf": "media/books/c8u07.pdf?v=1a176c424c",
+  "v": "1a176c424c",
   "secs": {
    "7.1": [
     2,
@@ -713,16 +714,16 @@
     28,
     29
    ]
-  },
-  "read": "8af07084bc"
+  }
  },
  "c8u08": {
+  "read": "74e571eaa0",
   "title": "Camday Maths Stage 8 · Unit 8: Shapes and Symmetry",
   "pages": 17,
   "dir": "media/books/c8u08/",
   "ext": "webp",
-  "pdf": "media/books/c8u08.pdf?v=bb45197116",
-  "v": "bb45197116",
+  "pdf": "media/books/c8u08.pdf?v=6be8eebe22",
+  "v": "6be8eebe22",
   "secs": {
    "8.1": [
     2,
@@ -740,16 +741,16 @@
     17,
     17
    ]
-  },
-  "read": "baea91ab22"
+  }
  },
  "c8u09": {
+  "read": "9844de893f",
   "title": "Camday Maths Stage 8 · Unit 9: Sequences and Functions",
-  "pages": 20,
+  "pages": 19,
   "dir": "media/books/c8u09/",
   "ext": "webp",
-  "pdf": "media/books/c8u09.pdf?v=37f91ee3d0",
-  "v": "37f91ee3d0",
+  "pdf": "media/books/c8u09.pdf?v=5557a41ec9",
+  "v": "5557a41ec9",
   "secs": {
    "9.1": [
     2,
@@ -765,22 +766,22 @@
    ],
    "9.4": [
     14,
-    18
+    17
    ],
    "answers": [
-    19,
-    20
+    18,
+    19
    ]
-  },
-  "read": "9844de893f"
+  }
  },
  "c8u10": {
+  "read": "c2239d96d3",
   "title": "Camday Maths Stage 8 · Unit 10: Percentages",
   "pages": 10,
   "dir": "media/books/c8u10/",
   "ext": "webp",
-  "pdf": "media/books/c8u10.pdf?v=98185f057f",
-  "v": "98185f057f",
+  "pdf": "media/books/c8u10.pdf?v=19697e4c99",
+  "v": "19697e4c99",
   "secs": {
    "10.1": [
     2,
@@ -794,47 +795,47 @@
     10,
     10
    ]
-  },
-  "read": "c2239d96d3"
+  }
  },
  "c8u11": {
-  "read": "7d379208b4",
+  "read": "dd25883e72",
   "title": "Camday Maths Stage 8 · Unit 11: Graphs",
-  "pages": 22,
+  "pages": 24,
   "dir": "media/books/c8u11/",
   "ext": "webp",
-  "pdf": "media/books/c8u11.pdf?v=90732b5fe3",
-  "v": "90732b5fe3",
+  "pdf": "media/books/c8u11.pdf?v=5d1fb517a9",
+  "v": "5d1fb517a9",
   "secs": {
    "11.1": [
     2,
-    5
+    6
    ],
    "11.2": [
-    6,
-    11
+    7,
+    12
    ],
    "11.3": [
-    12,
-    16
+    13,
+    18
    ],
    "11.4": [
-    17,
-    21
+    19,
+    23
    ],
    "answers": [
-    22,
-    22
+    24,
+    24
    ]
   }
  },
  "c8u12": {
+  "read": "dbbd6d6902",
   "title": "Camday Maths Stage 8 · Unit 12: Ratio and Proportion",
   "pages": 14,
   "dir": "media/books/c8u12/",
   "ext": "webp",
-  "pdf": "media/books/c8u12.pdf?v=2de36b8f64",
-  "v": "2de36b8f64",
+  "pdf": "media/books/c8u12.pdf?v=0e11985de4",
+  "v": "0e11985de4",
   "secs": {
    "12.1": [
     2,
@@ -852,16 +853,16 @@
     14,
     14
    ]
-  },
-  "read": "dbbd6d6902"
+  }
  },
  "c8u13": {
+  "read": "8900e31c08",
   "title": "Camday Maths Stage 8 · Unit 13: Probability",
   "pages": 11,
   "dir": "media/books/c8u13/",
   "ext": "webp",
-  "pdf": "media/books/c8u13.pdf?v=bbf57b42d3",
-  "v": "bbf57b42d3",
+  "pdf": "media/books/c8u13.pdf?v=ea81e199f6",
+  "v": "ea81e199f6",
   "secs": {
    "13.1": [
     2,
@@ -875,8 +876,7 @@
     11,
     11
    ]
-  },
-  "read": "8900e31c08"
+  }
  },
  "c8u14": {
   "read": "a33563dad8",
@@ -884,8 +884,8 @@
   "pages": 31,
   "dir": "media/books/c8u14/",
   "ext": "webp",
-  "pdf": "media/books/c8u14.pdf?v=4400bec618",
-  "v": "4400bec618",
+  "pdf": "media/books/c8u14.pdf?v=b0301b7411",
+  "v": "b0301b7411",
   "secs": {
    "14.1": [
     2,
@@ -918,12 +918,13 @@
   }
  },
  "c8u15": {
+  "read": "e7c1c0c374",
   "title": "Camday Maths Stage 8 · Unit 15: Distance, Area and Volume",
-  "pages": 20,
+  "pages": 19,
   "dir": "media/books/c8u15/",
   "ext": "webp",
-  "pdf": "media/books/c8u15.pdf?v=472e8502d4",
-  "v": "472e8502d4",
+  "pdf": "media/books/c8u15.pdf?v=6919bb81c0",
+  "v": "6919bb81c0",
   "secs": {
    "15.1": [
     2,
@@ -931,30 +932,30 @@
    ],
    "15.2": [
     6,
-    10
+    9
    ],
    "15.3": [
-    11,
-    15
+    10,
+    14
    ],
    "15.4": [
-    16,
-    19
+    15,
+    18
    ],
    "answers": [
-    20,
-    20
+    19,
+    19
    ]
-  },
-  "read": "e0fb5056f1"
+  }
  },
  "c8u16": {
+  "read": "f08a940b63",
   "title": "Camday Maths Stage 8 · Unit 16: Interpreting and Discussing Results",
   "pages": 28,
   "dir": "media/books/c8u16/",
   "ext": "webp",
-  "pdf": "media/books/c8u16.pdf?v=5650acae1b",
-  "v": "5650acae1b",
+  "pdf": "media/books/c8u16.pdf?v=363dfb5535",
+  "v": "363dfb5535",
   "secs": {
    "16.1": [
     2,
@@ -984,8 +985,7 @@
     27,
     28
    ]
-  },
-  "read": "f08a940b63"
+  }
  },
  "c9u01": {
   "read": "545c6f04a6",
@@ -993,8 +993,8 @@
   "pages": 15,
   "dir": "media/books/c9u01/",
   "ext": "webp",
-  "pdf": "media/books/c9u01.pdf?v=65fc7801db",
-  "v": "65fc7801db",
+  "pdf": "media/books/c9u01.pdf?v=31ac536008",
+  "v": "31ac536008",
   "secs": {
    "1.1": [
     2,
@@ -1015,12 +1015,13 @@
   }
  },
  "c9u02": {
+  "read": "0ad0fdf533",
   "title": "Camday Maths Stage 9 · Unit 2: Expressions and Formulae",
   "pages": 27,
   "dir": "media/books/c9u02/",
   "ext": "webp",
-  "pdf": "media/books/c9u02.pdf?v=91e61a7b8e",
-  "v": "91e61a7b8e",
+  "pdf": "media/books/c9u02.pdf?v=686f45c962",
+  "v": "686f45c962",
   "secs": {
    "2.1": [
     2,
@@ -1050,16 +1051,16 @@
     26,
     27
    ]
-  },
-  "read": "0ad0fdf533"
+  }
  },
  "c9u03": {
+  "read": "016a140b86",
   "title": "Camday Maths Stage 9 · Unit 3: Decimals, Percentages and Rounding",
   "pages": 18,
   "dir": "media/books/c9u03/",
   "ext": "webp",
-  "pdf": "media/books/c9u03.pdf?v=c62533f289",
-  "v": "c62533f289",
+  "pdf": "media/books/c9u03.pdf?v=d9b7d880d4",
+  "v": "d9b7d880d4",
   "secs": {
    "3.1": [
     2,
@@ -1081,16 +1082,16 @@
     18,
     18
    ]
-  },
-  "read": "7d0c0437f2"
+  }
  },
  "c9u04": {
+  "read": "6a6de9209f",
   "title": "Camday Maths Stage 9 · Unit 4: Equations and Inequalities",
-  "pages": 15,
+  "pages": 17,
   "dir": "media/books/c9u04/",
   "ext": "webp",
-  "pdf": "media/books/c9u04.pdf?v=d52028c62d",
-  "v": "d52028c62d",
+  "pdf": "media/books/c9u04.pdf?v=230e289b05",
+  "v": "230e289b05",
   "secs": {
    "4.1": [
     2,
@@ -1098,26 +1099,26 @@
    ],
    "4.2": [
     7,
-    10
+    12
    ],
    "4.3": [
-    11,
-    14
+    13,
+    16
    ],
    "answers": [
-    15,
-    15
+    17,
+    17
    ]
-  },
-  "read": "369fb12d9c"
+  }
  },
  "c9u05": {
+  "read": "4705bdb54b",
   "title": "Camday Maths Stage 9 · Unit 5: Angles",
   "pages": 24,
   "dir": "media/books/c9u05/",
   "ext": "webp",
-  "pdf": "media/books/c9u05.pdf?v=f66494cd37",
-  "v": "f66494cd37",
+  "pdf": "media/books/c9u05.pdf?v=b9da11257f",
+  "v": "b9da11257f",
   "secs": {
    "5.1": [
     2,
@@ -1143,16 +1144,16 @@
     23,
     24
    ]
-  },
-  "read": "4705bdb54b"
+  }
  },
  "c9u06": {
+  "read": "2ccabd7900",
   "title": "Camday Maths Stage 9 · Unit 6: Statistical Investigations",
   "pages": 10,
   "dir": "media/books/c9u06/",
   "ext": "webp",
-  "pdf": "media/books/c9u06.pdf?v=c28332fa1a",
-  "v": "c28332fa1a",
+  "pdf": "media/books/c9u06.pdf?v=b8054e9d3c",
+  "v": "b8054e9d3c",
   "secs": {
    "6.1": [
     2,
@@ -1166,16 +1167,16 @@
     10,
     10
    ]
-  },
-  "read": "2ccabd7900"
+  }
  },
  "c9u07": {
+  "read": "7fe618a10b",
   "title": "Camday Maths Stage 9 · Unit 7: Shapes and Measurements",
   "pages": 14,
   "dir": "media/books/c9u07/",
   "ext": "webp",
-  "pdf": "media/books/c9u07.pdf?v=d2268007ac",
-  "v": "d2268007ac",
+  "pdf": "media/books/c9u07.pdf?v=e837e4b15f",
+  "v": "e837e4b15f",
   "secs": {
    "7.1": [
     2,
@@ -1193,16 +1194,16 @@
     14,
     14
    ]
-  },
-  "read": "7fe618a10b"
+  }
  },
  "c9u08": {
+  "read": "9cec893c29",
   "title": "Camday Maths Stage 9 · Unit 8: Fractions",
   "pages": 24,
   "dir": "media/books/c9u08/",
   "ext": "webp",
-  "pdf": "media/books/c9u08.pdf?v=31d935606a",
-  "v": "31d935606a",
+  "pdf": "media/books/c9u08.pdf?v=69893ed0e4",
+  "v": "69893ed0e4",
   "secs": {
    "8.1": [
     2,
@@ -1228,16 +1229,16 @@
     23,
     24
    ]
-  },
-  "read": "cddd7ce15c"
+  }
  },
  "c9u09": {
+  "read": "457170c757",
   "title": "Camday Maths Stage 9 · Unit 9: Sequences and Functions",
   "pages": 14,
   "dir": "media/books/c9u09/",
   "ext": "webp",
-  "pdf": "media/books/c9u09.pdf?v=c932dd6bd7",
-  "v": "c932dd6bd7",
+  "pdf": "media/books/c9u09.pdf?v=2176c89d66",
+  "v": "2176c89d66",
   "secs": {
    "9.1": [
     2,
@@ -1255,16 +1256,16 @@
     14,
     14
    ]
-  },
-  "read": "52708e7512"
+  }
  },
  "c9u10": {
+  "read": "ded6684f5c",
   "title": "Camday Maths Stage 9 · Unit 10: Graphs",
   "pages": 19,
   "dir": "media/books/c9u10/",
   "ext": "webp",
-  "pdf": "media/books/c9u10.pdf?v=dca2a05d7a",
-  "v": "dca2a05d7a",
+  "pdf": "media/books/c9u10.pdf?v=ca49b3c20c",
+  "v": "ca49b3c20c",
   "secs": {
    "10.1": [
     2,
@@ -1286,16 +1287,16 @@
     19,
     19
    ]
-  },
-  "read": "ded6684f5c"
+  }
  },
  "c9u11": {
+  "read": "f744c63511",
   "title": "Camday Maths Stage 9 · Unit 11: Ratio and proportion",
   "pages": 10,
   "dir": "media/books/c9u11/",
   "ext": "webp",
-  "pdf": "media/books/c9u11.pdf?v=d11245193b",
-  "v": "d11245193b",
+  "pdf": "media/books/c9u11.pdf?v=3202005058",
+  "v": "3202005058",
   "secs": {
    "11.1": [
     2,
@@ -1309,16 +1310,16 @@
     10,
     10
    ]
-  },
-  "read": "f744c63511"
+  }
  },
  "c9u12": {
+  "read": "09fb490633",
   "title": "Camday Maths Stage 9 · Unit 12: Probability",
   "pages": 18,
   "dir": "media/books/c9u12/",
   "ext": "webp",
-  "pdf": "media/books/c9u12.pdf?v=a5b9f045e5",
-  "v": "a5b9f045e5",
+  "pdf": "media/books/c9u12.pdf?v=c4e49d5f01",
+  "v": "c4e49d5f01",
   "secs": {
    "12.1": [
     2,
@@ -1340,17 +1341,16 @@
     18,
     18
    ]
-  },
-  "read": "09fb490633"
+  }
  },
  "c9u13": {
-  "read": "d3a74da34e",
+  "read": "57389303fe",
   "title": "Camday Maths Stage 9 · Unit 13: Position and transformation",
   "pages": 20,
   "dir": "media/books/c9u13/",
   "ext": "webp",
-  "pdf": "media/books/c9u13.pdf?v=a350cb840a",
-  "v": "a350cb840a",
+  "pdf": "media/books/c9u13.pdf?v=9e3e51bb82",
+  "v": "9e3e51bb82",
   "secs": {
    "13.1": [
     2,
@@ -1375,12 +1375,13 @@
   }
  },
  "c9u14": {
+  "read": "b8c8947d7f",
   "title": "Camday Maths Stage 9 · Unit 14: Volume, surface area and symmetry",
   "pages": 16,
   "dir": "media/books/c9u14/",
   "ext": "webp",
-  "pdf": "media/books/c9u14.pdf?v=3a745f5b8c",
-  "v": "3a745f5b8c",
+  "pdf": "media/books/c9u14.pdf?v=51e445e92e",
+  "v": "51e445e92e",
   "secs": {
    "14.1": [
     2,
@@ -1398,16 +1399,16 @@
     16,
     16
    ]
-  },
-  "read": "3952349c14"
+  }
  },
  "c9u15": {
+  "read": "06c2b4734b",
   "title": "Camday Maths Stage 9 · Unit 15: Interpreting and discussing results",
   "pages": 25,
   "dir": "media/books/c9u15/",
   "ext": "webp",
-  "pdf": "media/books/c9u15.pdf?v=89272e82cd",
-  "v": "89272e82cd",
+  "pdf": "media/books/c9u15.pdf?v=5f59d699cc",
+  "v": "5f59d699cc",
   "secs": {
    "15.1": [
     2,
@@ -1433,16 +1434,16 @@
     24,
     25
    ]
-  },
-  "read": "5908e3218c"
+  }
  },
  "c6u01": {
+  "read": "9653ae2e9a",
   "title": "Camday Maths Stage 6 · Unit 1: The Number System",
   "pages": 10,
   "dir": "media/books/c6u01/",
   "ext": "webp",
-  "pdf": "media/books/c6u01.pdf?v=9b5c1bd0dc",
-  "v": "9b5c1bd0dc",
+  "pdf": "media/books/c6u01.pdf?v=30fa7035b0",
+  "v": "30fa7035b0",
   "secs": {
    "1.1": [
     2,
@@ -1456,16 +1457,16 @@
     10,
     10
    ]
-  },
-  "read": "5a98d64f9e"
+  }
  },
  "c6u02": {
+  "read": "e27c7606c2",
   "title": "Camday Maths Stage 6 · Unit 2: Numbers and Sequences",
-  "pages": 14,
+  "pages": 15,
   "dir": "media/books/c6u02/",
   "ext": "webp",
-  "pdf": "media/books/c6u02.pdf?v=f7464b1821",
-  "v": "f7464b1821",
+  "pdf": "media/books/c6u02.pdf?v=a6481751cc",
+  "v": "a6481751cc",
   "secs": {
    "2.1": [
     2,
@@ -1473,26 +1474,26 @@
    ],
    "2.2": [
     6,
-    9
+    10
    ],
    "2.3": [
-    10,
-    13
+    11,
+    14
    ],
    "answers": [
-    14,
-    14
+    15,
+    15
    ]
-  },
-  "read": "8f7b2401d2"
+  }
  },
  "c6u03": {
+  "read": "960b84534b",
   "title": "Camday Maths Stage 6 · Unit 3: Averages",
   "pages": 7,
   "dir": "media/books/c6u03/",
   "ext": "webp",
-  "pdf": "media/books/c6u03.pdf?v=eb8356d152",
-  "v": "eb8356d152",
+  "pdf": "media/books/c6u03.pdf?v=6fddb7e6ee",
+  "v": "6fddb7e6ee",
   "secs": {
    "3.1": [
     2,
@@ -1502,16 +1503,16 @@
     7,
     7
    ]
-  },
-  "read": "15740bd08c"
+  }
  },
  "c6u04": {
+  "read": "e5348304cd",
   "title": "Camday Maths Stage 6 · Unit 4: Addition and Subtraction (1)",
   "pages": 10,
   "dir": "media/books/c6u04/",
   "ext": "webp",
-  "pdf": "media/books/c6u04.pdf?v=c1d9e9f48b",
-  "v": "c1d9e9f48b",
+  "pdf": "media/books/c6u04.pdf?v=eda22d0939",
+  "v": "eda22d0939",
   "secs": {
    "4.1": [
     2,
@@ -1525,16 +1526,16 @@
     10,
     10
    ]
-  },
-  "read": "78b0921af4"
+  }
  },
  "c6u05": {
+  "read": "dc93a4b7f5",
   "title": "Camday Maths Stage 6 · Unit 5: 2D Shapes",
-  "pages": 15,
+  "pages": 16,
   "dir": "media/books/c6u05/",
   "ext": "webp",
-  "pdf": "media/books/c6u05.pdf?v=be09a3061c",
-  "v": "be09a3061c",
+  "pdf": "media/books/c6u05.pdf?v=2bda7ae056",
+  "v": "2bda7ae056",
   "secs": {
    "5.1": [
     2,
@@ -1542,26 +1543,26 @@
    ],
    "5.2": [
     7,
-    10
+    11
    ],
    "5.3": [
-    11,
-    14
+    12,
+    15
    ],
    "answers": [
-    15,
-    15
+    16,
+    16
    ]
-  },
-  "read": "902ca30809"
+  }
  },
  "c6u06": {
+  "read": "8b6f055c9a",
   "title": "Camday Maths Stage 6 · Unit 6: Fractions and Percentages",
-  "pages": 14,
+  "pages": 15,
   "dir": "media/books/c6u06/",
   "ext": "webp",
-  "pdf": "media/books/c6u06.pdf?v=9b30374c3a",
-  "v": "9b30374c3a",
+  "pdf": "media/books/c6u06.pdf?v=4374fce058",
+  "v": "4374fce058",
   "secs": {
    "6.1": [
     2,
@@ -1573,22 +1574,22 @@
    ],
    "6.3": [
     10,
-    13
+    14
    ],
    "answers": [
-    14,
-    14
+    15,
+    15
    ]
-  },
-  "read": "99484e41fc"
+  }
  },
  "c6u07": {
+  "read": "229150021c",
   "title": "Camday Maths Stage 6 · Unit 7: Exploring Measures",
   "pages": 10,
   "dir": "media/books/c6u07/",
   "ext": "webp",
-  "pdf": "media/books/c6u07.pdf?v=4605c7326b",
-  "v": "4605c7326b",
+  "pdf": "media/books/c6u07.pdf?v=95cc5eda84",
+  "v": "95cc5eda84",
   "secs": {
    "7.1": [
     2,
@@ -1602,16 +1603,16 @@
     10,
     10
    ]
-  },
-  "read": "9816c4a852"
+  }
  },
  "c6u08": {
+  "read": "30c77f22f1",
   "title": "Camday Maths Stage 6 · Unit 8: Addition and Subtraction (2)",
   "pages": 10,
   "dir": "media/books/c6u08/",
   "ext": "webp",
-  "pdf": "media/books/c6u08.pdf?v=deccf654f5",
-  "v": "deccf654f5",
+  "pdf": "media/books/c6u08.pdf?v=48ff7ede47",
+  "v": "48ff7ede47",
   "secs": {
    "8.1": [
     2,
@@ -1625,16 +1626,16 @@
     10,
     10
    ]
-  },
-  "read": "81755059a5"
+  }
  },
  "c6u09": {
+  "read": "924ff090e9",
   "title": "Camday Maths Stage 6 · Unit 9: Probability",
   "pages": 7,
   "dir": "media/books/c6u09/",
   "ext": "webp",
-  "pdf": "media/books/c6u09.pdf?v=6d7677722f",
-  "v": "6d7677722f",
+  "pdf": "media/books/c6u09.pdf?v=7be7d05bd5",
+  "v": "7be7d05bd5",
   "secs": {
    "9.1": [
     2,
@@ -1644,16 +1645,16 @@
     7,
     7
    ]
-  },
-  "read": "5d0c823e12"
+  }
  },
  "c6u10": {
+  "read": "b2c3054cf7",
   "title": "Camday Maths Stage 6 · Unit 10: Multiplication and Division (1)",
   "pages": 15,
   "dir": "media/books/c6u10/",
   "ext": "webp",
-  "pdf": "media/books/c6u10.pdf?v=34668794f2",
-  "v": "34668794f2",
+  "pdf": "media/books/c6u10.pdf?v=06213c27ed",
+  "v": "06213c27ed",
   "secs": {
    "10.1": [
     2,
@@ -1671,16 +1672,16 @@
     15,
     15
    ]
-  },
-  "read": "74b889adb9"
+  }
  },
  "c6u11": {
+  "read": "4d2c233ebb",
   "title": "Camday Maths Stage 6 · Unit 11: 3D Shapes",
-  "pages": 11,
+  "pages": 12,
   "dir": "media/books/c6u11/",
   "ext": "webp",
-  "pdf": "media/books/c6u11.pdf?v=8c1b859284",
-  "v": "8c1b859284",
+  "pdf": "media/books/c6u11.pdf?v=f103ce7f09",
+  "v": "f103ce7f09",
   "secs": {
    "11.1": [
     2,
@@ -1688,22 +1689,22 @@
    ],
    "11.2": [
     7,
-    10
+    11
    ],
    "answers": [
-    11,
-    11
+    12,
+    12
    ]
-  },
-  "read": "2e49ea7d89"
+  }
  },
  "c6u12": {
+  "read": "1077d94b72",
   "title": "Camday Maths Stage 6 · Unit 12: Ratio and Proportion",
   "pages": 10,
   "dir": "media/books/c6u12/",
   "ext": "webp",
-  "pdf": "media/books/c6u12.pdf?v=6392945d9b",
-  "v": "6392945d9b",
+  "pdf": "media/books/c6u12.pdf?v=4471bb7b36",
+  "v": "4471bb7b36",
   "secs": {
    "12.1": [
     2,
@@ -1717,16 +1718,16 @@
     10,
     10
    ]
-  },
-  "read": "24a92bca40"
+  }
  },
  "c6u13": {
+  "read": "b8f076bd96",
   "title": "Camday Maths Stage 6 · Unit 13: Angles",
   "pages": 11,
   "dir": "media/books/c6u13/",
   "ext": "webp",
-  "pdf": "media/books/c6u13.pdf?v=1892d6395b",
-  "v": "1892d6395b",
+  "pdf": "media/books/c6u13.pdf?v=f029132f5a",
+  "v": "f029132f5a",
   "secs": {
    "13.1": [
     2,
@@ -1740,16 +1741,16 @@
     11,
     11
    ]
-  },
-  "read": "3500027709"
+  }
  },
  "c6u14": {
+  "read": "9ef088bdc5",
   "title": "Camday Maths Stage 6 · Unit 14: Multiplication and Division (2)",
   "pages": 14,
   "dir": "media/books/c6u14/",
   "ext": "webp",
-  "pdf": "media/books/c6u14.pdf?v=411d9ffec8",
-  "v": "411d9ffec8",
+  "pdf": "media/books/c6u14.pdf?v=34b185dde5",
+  "v": "34b185dde5",
   "secs": {
    "14.1": [
     2,
@@ -1767,17 +1768,16 @@
     14,
     14
    ]
-  },
-  "read": "9cb2d6e9d5"
+  }
  },
  "c6u15": {
-  "read": "8d342501e6",
+  "read": "7f06365620",
   "title": "Camday Maths Stage 6 · Unit 15: Data",
-  "pages": 11,
+  "pages": 12,
   "dir": "media/books/c6u15/",
   "ext": "webp",
-  "pdf": "media/books/c6u15.pdf?v=f4687fb814",
-  "v": "f4687fb814",
+  "pdf": "media/books/c6u15.pdf?v=4ae8fe8fea",
+  "v": "4ae8fe8fea",
   "secs": {
    "15.1": [
     2,
@@ -1785,21 +1785,22 @@
    ],
    "15.2": [
     7,
-    10
+    11
    ],
    "answers": [
-    11,
-    11
+    12,
+    12
    ]
   }
  },
  "c6u16": {
+  "read": "710dd6e11b",
   "title": "Camday Maths Stage 6 · Unit 16: The Laws of Arithmetic",
   "pages": 6,
   "dir": "media/books/c6u16/",
   "ext": "webp",
-  "pdf": "media/books/c6u16.pdf?v=54fc6f2c94",
-  "v": "54fc6f2c94",
+  "pdf": "media/books/c6u16.pdf?v=1d999f75ff",
+  "v": "1d999f75ff",
   "secs": {
    "16.1": [
     2,
@@ -1809,16 +1810,16 @@
     6,
     6
    ]
-  },
-  "read": "6a8f524847"
+  }
  },
  "c6u17": {
+  "read": "3d6ad6a39b",
   "title": "Camday Maths Stage 6 · Unit 17: Transformations",
-  "pages": 15,
+  "pages": 16,
   "dir": "media/books/c6u17/",
   "ext": "webp",
-  "pdf": "media/books/c6u17.pdf?v=ed34347ad9",
-  "v": "ed34347ad9",
+  "pdf": "media/books/c6u17.pdf?v=61d48c4d73",
+  "v": "61d48c4d73",
   "secs": {
    "17.1": [
     2,
@@ -1826,26 +1827,26 @@
    ],
    "17.2": [
     6,
-    9
+    10
    ],
    "17.3": [
-    10,
-    14
+    11,
+    15
    ],
    "answers": [
-    15,
-    15
+    16,
+    16
    ]
-  },
-  "read": "c29013d5b5"
+  }
  },
  "c5u01": {
+  "read": "92e7f82d0c",
   "title": "Camday Maths Stage 5 · Unit 1: The Number System",
   "pages": 10,
   "dir": "media/books/c5u01/",
   "ext": "webp",
-  "pdf": "media/books/c5u01.pdf?v=904eaa411e",
-  "v": "904eaa411e",
+  "pdf": "media/books/c5u01.pdf?v=616615d6a2",
+  "v": "616615d6a2",
   "secs": {
    "1.1": [
     2,
@@ -1859,16 +1860,16 @@
     10,
     10
    ]
-  },
-  "read": "c9f0fc4e06"
+  }
  },
  "c5u02": {
+  "read": "5593c226e8",
   "title": "Camday Maths Stage 5 · Unit 2: 2D Shapes",
   "pages": 11,
   "dir": "media/books/c5u02/",
   "ext": "webp",
-  "pdf": "media/books/c5u02.pdf?v=abd7a01e62",
-  "v": "abd7a01e62",
+  "pdf": "media/books/c5u02.pdf?v=92b4a5490b",
+  "v": "92b4a5490b",
   "secs": {
    "2.1": [
     2,
@@ -1882,16 +1883,16 @@
     11,
     11
    ]
-  },
-  "read": "7de1bc6cff"
+  }
  },
  "c5u03": {
+  "read": "521577a670",
   "title": "Camday Maths Stage 5 · Unit 3: Numbers and Sequences",
   "pages": 14,
   "dir": "media/books/c5u03/",
   "ext": "webp",
-  "pdf": "media/books/c5u03.pdf?v=5f2dd919cc",
-  "v": "5f2dd919cc",
+  "pdf": "media/books/c5u03.pdf?v=c7a42f161f",
+  "v": "c7a42f161f",
   "secs": {
    "3.1": [
     2,
@@ -1909,16 +1910,16 @@
     14,
     14
    ]
-  },
-  "read": "d2769df462"
+  }
  },
  "c5u04": {
+  "read": "186f7effbd",
   "title": "Camday Maths Stage 5 · Unit 4: Averages",
   "pages": 10,
   "dir": "media/books/c5u04/",
   "ext": "webp",
-  "pdf": "media/books/c5u04.pdf?v=a5f42eea05",
-  "v": "a5f42eea05",
+  "pdf": "media/books/c5u04.pdf?v=1524669c61",
+  "v": "1524669c61",
   "secs": {
    "4.1": [
     2,
@@ -1932,16 +1933,16 @@
     10,
     10
    ]
-  },
-  "read": "cd911c7884"
+  }
  },
  "c5u05": {
+  "read": "a2b30212af",
   "title": "Camday Maths Stage 5 · Unit 5: Addition and Subtraction (1)",
   "pages": 10,
   "dir": "media/books/c5u05/",
   "ext": "webp",
-  "pdf": "media/books/c5u05.pdf?v=861823b339",
-  "v": "861823b339",
+  "pdf": "media/books/c5u05.pdf?v=7dba01e341",
+  "v": "7dba01e341",
   "secs": {
    "5.1": [
     2,
@@ -1955,17 +1956,16 @@
     10,
     10
    ]
-  },
-  "read": "f0367f1ba7"
+  }
  },
  "c5u06": {
-  "read": "5b9d6d3aab",
+  "read": "f7db01a4dd",
   "title": "Camday Maths Stage 5 · Unit 6: 3D Shapes",
-  "pages": 10,
+  "pages": 11,
   "dir": "media/books/c5u06/",
   "ext": "webp",
-  "pdf": "media/books/c5u06.pdf?v=5f36a0f821",
-  "v": "5f36a0f821",
+  "pdf": "media/books/c5u06.pdf?v=797bbab1ee",
+  "v": "797bbab1ee",
   "secs": {
    "6.1": [
     2,
@@ -1973,21 +1973,22 @@
    ],
    "6.2": [
     6,
-    9
+    10
    ],
    "answers": [
-    10,
-    10
+    11,
+    11
    ]
   }
  },
  "c5u07": {
+  "read": "76f62dd481",
   "title": "Camday Maths Stage 5 · Unit 7: Fractions, Decimals and Percentages",
   "pages": 14,
   "dir": "media/books/c5u07/",
   "ext": "webp",
-  "pdf": "media/books/c5u07.pdf?v=78e43bc51d",
-  "v": "78e43bc51d",
+  "pdf": "media/books/c5u07.pdf?v=1ab7c19143",
+  "v": "1ab7c19143",
   "secs": {
    "7.1": [
     2,
@@ -2005,17 +2006,16 @@
     14,
     14
    ]
-  },
-  "read": "763bcbdc5b"
+  }
  },
  "c5u08": {
-  "read": "667e2819bc",
+  "read": "b0c01b73e3",
   "title": "Camday Maths Stage 5 · Unit 8: Probability",
   "pages": 11,
   "dir": "media/books/c5u08/",
   "ext": "webp",
-  "pdf": "media/books/c5u08.pdf?v=63865fc784",
-  "v": "63865fc784",
+  "pdf": "media/books/c5u08.pdf?v=0c3034b6c9",
+  "v": "0c3034b6c9",
   "secs": {
    "8.1": [
     2,
@@ -2032,12 +2032,13 @@
   }
  },
  "c5u09": {
+  "read": "f019d9d7c1",
   "title": "Camday Maths Stage 5 · Unit 9: Addition and Subtraction (2)",
   "pages": 10,
   "dir": "media/books/c5u09/",
   "ext": "webp",
-  "pdf": "media/books/c5u09.pdf?v=19667aa68a",
-  "v": "19667aa68a",
+  "pdf": "media/books/c5u09.pdf?v=9d1d227fc1",
+  "v": "9d1d227fc1",
   "secs": {
    "9.1": [
     2,
@@ -2051,16 +2052,16 @@
     10,
     10
    ]
-  },
-  "read": "0532e5fab3"
+  }
  },
  "c5u10": {
+  "read": "5e3bbdad8e",
   "title": "Camday Maths Stage 5 · Unit 10: Angles",
   "pages": 11,
   "dir": "media/books/c5u10/",
   "ext": "webp",
-  "pdf": "media/books/c5u10.pdf?v=ceaf357051",
-  "v": "ceaf357051",
+  "pdf": "media/books/c5u10.pdf?v=5b1bab2654",
+  "v": "5b1bab2654",
   "secs": {
    "10.1": [
     2,
@@ -2074,16 +2075,16 @@
     11,
     11
    ]
-  },
-  "read": "f25cd94cee"
+  }
  },
  "c5u11": {
+  "read": "3a359cc106",
   "title": "Camday Maths Stage 5 · Unit 11: Multiplication and Division",
   "pages": 14,
   "dir": "media/books/c5u11/",
   "ext": "webp",
-  "pdf": "media/books/c5u11.pdf?v=64bdd8ace7",
-  "v": "64bdd8ace7",
+  "pdf": "media/books/c5u11.pdf?v=00ba256298",
+  "v": "00ba256298",
   "secs": {
    "11.1": [
     2,
@@ -2101,16 +2102,16 @@
     14,
     14
    ]
-  },
-  "read": "1ef648876d"
+  }
  },
  "c5u12": {
+  "read": "e0694936cf",
   "title": "Camday Maths Stage 5 · Unit 12: Data",
   "pages": 12,
   "dir": "media/books/c5u12/",
   "ext": "webp",
-  "pdf": "media/books/c5u12.pdf?v=ebb3975553",
-  "v": "ebb3975553",
+  "pdf": "media/books/c5u12.pdf?v=1338fca7dc",
+  "v": "1338fca7dc",
   "secs": {
    "12.1": [
     2,
@@ -2124,17 +2125,16 @@
     12,
     12
    ]
-  },
-  "read": "849dd3d2b3"
+  }
  },
  "c5u13": {
-  "read": "1e2adfb28a",
+  "read": "1c18d68923",
   "title": "Camday Maths Stage 5 · Unit 13: Ratio and Proportion",
   "pages": 10,
   "dir": "media/books/c5u13/",
   "ext": "webp",
-  "pdf": "media/books/c5u13.pdf?v=f392bde5d3",
-  "v": "f392bde5d3",
+  "pdf": "media/books/c5u13.pdf?v=a0fbe48533",
+  "v": "a0fbe48533",
   "secs": {
    "13.1": [
     2,
@@ -2151,12 +2151,13 @@
   }
  },
  "c5u14": {
+  "read": "3ab3e6fd44",
   "title": "Camday Maths Stage 5 · Unit 14: Area and Perimeter",
   "pages": 10,
   "dir": "media/books/c5u14/",
   "ext": "webp",
-  "pdf": "media/books/c5u14.pdf?v=08d3646eaf",
-  "v": "08d3646eaf",
+  "pdf": "media/books/c5u14.pdf?v=6079289c2c",
+  "v": "6079289c2c",
   "secs": {
    "14.1": [
     2,
@@ -2170,16 +2171,16 @@
     10,
     10
    ]
-  },
-  "read": "a872dff524"
+  }
  },
  "c5u15": {
+  "read": "1699a93f44",
   "title": "Camday Maths Stage 5 · Unit 15: Multiplying and Dividing Fractions and Decimals",
   "pages": 10,
   "dir": "media/books/c5u15/",
   "ext": "webp",
-  "pdf": "media/books/c5u15.pdf?v=017836690f",
-  "v": "017836690f",
+  "pdf": "media/books/c5u15.pdf?v=dfe9b56215",
+  "v": "dfe9b56215",
   "secs": {
    "15.1": [
     2,
@@ -2193,16 +2194,16 @@
     10,
     10
    ]
-  },
-  "read": "5d921c1188"
+  }
  },
  "c5u16": {
+  "read": "02e44f54f9",
   "title": "Camday Maths Stage 5 · Unit 16: Time",
   "pages": 10,
   "dir": "media/books/c5u16/",
   "ext": "webp",
-  "pdf": "media/books/c5u16.pdf?v=eeadaf22ca",
-  "v": "eeadaf22ca",
+  "pdf": "media/books/c5u16.pdf?v=2c3142e095",
+  "v": "2c3142e095",
   "secs": {
    "16.1": [
     2,
@@ -2216,16 +2217,16 @@
     10,
     10
    ]
-  },
-  "read": "90b8c0eb32"
+  }
  },
  "c5u17": {
+  "read": "6de35dc7c5",
   "title": "Camday Maths Stage 5 · Unit 17: Number and the Laws of Arithmetic",
   "pages": 10,
   "dir": "media/books/c5u17/",
   "ext": "webp",
-  "pdf": "media/books/c5u17.pdf?v=5a999fb9a4",
-  "v": "5a999fb9a4",
+  "pdf": "media/books/c5u17.pdf?v=6cf51bc868",
+  "v": "6cf51bc868",
   "secs": {
    "17.1": [
     2,
@@ -2239,16 +2240,16 @@
     10,
     10
    ]
-  },
-  "read": "e0ec70c4c3"
+  }
  },
  "c5u18": {
+  "read": "8fd5a1fd6a",
   "title": "Camday Maths Stage 5 · Unit 18: Position and Direction",
   "pages": 10,
   "dir": "media/books/c5u18/",
   "ext": "webp",
-  "pdf": "media/books/c5u18.pdf?v=30f9c425b6",
-  "v": "30f9c425b6",
+  "pdf": "media/books/c5u18.pdf?v=a1a43087b2",
+  "v": "a1a43087b2",
   "secs": {
    "18.1": [
     2,
@@ -2262,16 +2263,16 @@
     10,
     10
    ]
-  },
-  "read": "4edbf31d36"
+  }
  },
  "c4u01": {
+  "read": "a92cf10ada",
   "title": "Camday Maths Stage 4 · Unit 1: Numbers and the Number System",
   "pages": 14,
   "dir": "media/books/c4u01/",
   "ext": "webp",
-  "pdf": "media/books/c4u01.pdf?v=03176e19d5",
-  "v": "03176e19d5",
+  "pdf": "media/books/c4u01.pdf?v=ae911816e1",
+  "v": "ae911816e1",
   "secs": {
    "1.1": [
     2,
@@ -2289,16 +2290,16 @@
     14,
     14
    ]
-  },
-  "read": "56c158c20d"
+  }
  },
  "c4u02": {
+  "read": "4042f43c53",
   "title": "Camday Maths Stage 4 · Unit 2: Time and Timetables",
   "pages": 10,
   "dir": "media/books/c4u02/",
   "ext": "webp",
-  "pdf": "media/books/c4u02.pdf?v=34300e7cd2",
-  "v": "34300e7cd2",
+  "pdf": "media/books/c4u02.pdf?v=e4f50e988b",
+  "v": "e4f50e988b",
   "secs": {
    "2.1": [
     2,
@@ -2312,16 +2313,16 @@
     10,
     10
    ]
-  },
-  "read": "56639ddd09"
+  }
  },
  "c4u03": {
+  "read": "b9caa7568b",
   "title": "Camday Maths Stage 4 · Unit 3: Addition and Subtraction of Whole Numbers",
   "pages": 14,
   "dir": "media/books/c4u03/",
   "ext": "webp",
-  "pdf": "media/books/c4u03.pdf?v=9a2d49249a",
-  "v": "9a2d49249a",
+  "pdf": "media/books/c4u03.pdf?v=edf56e9373",
+  "v": "edf56e9373",
   "secs": {
    "3.1": [
     2,
@@ -2339,17 +2340,16 @@
     14,
     14
    ]
-  },
-  "read": "69cc0806d1"
+  }
  },
  "c4u04": {
-  "read": "dd47dd1f9d",
+  "read": "6a5051140f",
   "title": "Camday Maths Stage 4 · Unit 4: Probability",
   "pages": 11,
   "dir": "media/books/c4u04/",
   "ext": "webp",
-  "pdf": "media/books/c4u04.pdf?v=5b6bab1175",
-  "v": "5b6bab1175",
+  "pdf": "media/books/c4u04.pdf?v=84092b8bb2",
+  "v": "84092b8bb2",
   "secs": {
    "4.1": [
     2,
@@ -2366,12 +2366,13 @@
   }
  },
  "c4u05": {
+  "read": "145527adac",
   "title": "Camday Maths Stage 4 · Unit 5: Multiplication, Multiples and Factors",
   "pages": 10,
   "dir": "media/books/c4u05/",
   "ext": "webp",
-  "pdf": "media/books/c4u05.pdf?v=317f761344",
-  "v": "317f761344",
+  "pdf": "media/books/c4u05.pdf?v=d4c6313f25",
+  "v": "d4c6313f25",
   "secs": {
    "5.1": [
     2,
@@ -2385,16 +2386,16 @@
     10,
     10
    ]
-  },
-  "read": "62f8c02776"
+  }
  },
  "c4u06": {
+  "read": "e0fb3106a3",
   "title": "Camday Maths Stage 4 · Unit 6: 2D Shapes",
   "pages": 11,
   "dir": "media/books/c4u06/",
   "ext": "webp",
-  "pdf": "media/books/c4u06.pdf?v=e9f79f0704",
-  "v": "e9f79f0704",
+  "pdf": "media/books/c4u06.pdf?v=af6b90858d",
+  "v": "af6b90858d",
   "secs": {
    "6.1": [
     2,
@@ -2408,16 +2409,16 @@
     11,
     11
    ]
-  },
-  "read": "bff2f09515"
+  }
  },
  "c4u07": {
+  "read": "918db3b306",
   "title": "Camday Maths Stage 4 · Unit 7: Fractions",
   "pages": 10,
   "dir": "media/books/c4u07/",
   "ext": "webp",
-  "pdf": "media/books/c4u07.pdf?v=0ed97dba86",
-  "v": "0ed97dba86",
+  "pdf": "media/books/c4u07.pdf?v=50c067359c",
+  "v": "50c067359c",
   "secs": {
    "7.1": [
     2,
@@ -2431,24 +2432,23 @@
     10,
     10
    ]
-  },
-  "read": "48b9401365"
+  }
  },
  "c4u08": {
-  "read": "bd864a721e",
+  "read": "15f5706d7a",
   "title": "Camday Maths Stage 4 · Unit 8: Angles",
   "pages": 16,
   "dir": "media/books/c4u08/",
   "ext": "webp",
-  "pdf": "media/books/c4u08.pdf?v=58b8c74cfd",
-  "v": "58b8c74cfd",
+  "pdf": "media/books/c4u08.pdf?v=5afe2fbf67",
+  "v": "5afe2fbf67",
   "secs": {
    "8.1": [
     2,
-    5
+    6
    ],
    "8.2": [
-    6,
+    7,
     10
    ],
    "8.3": [
@@ -2462,12 +2462,13 @@
   }
  },
  "c4u09": {
+  "read": "59a1568203",
   "title": "Camday Maths Stage 4 · Unit 9: Comparing, Rounding and Dividing",
   "pages": 10,
   "dir": "media/books/c4u09/",
   "ext": "webp",
-  "pdf": "media/books/c4u09.pdf?v=7a22fc8fba",
-  "v": "7a22fc8fba",
+  "pdf": "media/books/c4u09.pdf?v=c9923a88d5",
+  "v": "c9923a88d5",
   "secs": {
    "9.1": [
     2,
@@ -2481,17 +2482,16 @@
     10,
     10
    ]
-  },
-  "read": "c56d5adee1"
+  }
  },
  "c4u10": {
-  "read": "59fab45e9f",
+  "read": "c5c2d58187",
   "title": "Camday Maths Stage 4 · Unit 10: Collecting and Recording Data",
   "pages": 11,
   "dir": "media/books/c4u10/",
   "ext": "webp",
-  "pdf": "media/books/c4u10.pdf?v=8f22f649c8",
-  "v": "8f22f649c8",
+  "pdf": "media/books/c4u10.pdf?v=4dbd669ab1",
+  "v": "4dbd669ab1",
   "secs": {
    "10.1": [
     2,
@@ -2508,13 +2508,13 @@
   }
  },
  "c4u11": {
-  "read": "4596393ac0",
+  "read": "ce5a0df16c",
   "title": "Camday Maths Stage 4 · Unit 11: Fractions and Percentages",
   "pages": 10,
   "dir": "media/books/c4u11/",
   "ext": "webp",
-  "pdf": "media/books/c4u11.pdf?v=0008c8701e",
-  "v": "0008c8701e",
+  "pdf": "media/books/c4u11.pdf?v=71a5bc5cfc",
+  "v": "71a5bc5cfc",
   "secs": {
    "11.1": [
     2,
@@ -2531,12 +2531,13 @@
   }
  },
  "c4u12": {
+  "read": "dd91d9247a",
   "title": "Camday Maths Stage 4 · Unit 12: Investigating 3D Shapes and Nets",
   "pages": 10,
   "dir": "media/books/c4u12/",
   "ext": "webp",
-  "pdf": "media/books/c4u12.pdf?v=f23cca5985",
-  "v": "f23cca5985",
+  "pdf": "media/books/c4u12.pdf?v=2e2da887cb",
+  "v": "2e2da887cb",
   "secs": {
    "12.1": [
     2,
@@ -2550,16 +2551,16 @@
     10,
     10
    ]
-  },
-  "read": "fc5aa3e50b"
+  }
  },
  "c4u13": {
+  "read": "df2c3a6fd9",
   "title": "Camday Maths Stage 4 · Unit 13: Addition and Subtraction",
   "pages": 10,
   "dir": "media/books/c4u13/",
   "ext": "webp",
-  "pdf": "media/books/c4u13.pdf?v=faad1ed74d",
-  "v": "faad1ed74d",
+  "pdf": "media/books/c4u13.pdf?v=4bc999d342",
+  "v": "4bc999d342",
   "secs": {
    "13.1": [
     2,
@@ -2573,16 +2574,16 @@
     10,
     10
    ]
-  },
-  "read": "aefc2c1851"
+  }
  },
  "c4u14": {
+  "read": "7e0d36b572",
   "title": "Camday Maths Stage 4 · Unit 14: Area and Perimeter",
   "pages": 10,
   "dir": "media/books/c4u14/",
   "ext": "webp",
-  "pdf": "media/books/c4u14.pdf?v=2754250b80",
-  "v": "2754250b80",
+  "pdf": "media/books/c4u14.pdf?v=f8141e9e11",
+  "v": "f8141e9e11",
   "secs": {
    "14.1": [
     2,
@@ -2596,16 +2597,16 @@
     10,
     10
    ]
-  },
-  "read": "cea97bf63d"
+  }
  },
  "c4u15": {
+  "read": "510bc00c06",
   "title": "Camday Maths Stage 4 · Unit 15: Special Numbers",
   "pages": 14,
   "dir": "media/books/c4u15/",
   "ext": "webp",
-  "pdf": "media/books/c4u15.pdf?v=dce40e0933",
-  "v": "dce40e0933",
+  "pdf": "media/books/c4u15.pdf?v=0d5d70185d",
+  "v": "0d5d70185d",
   "secs": {
    "15.1": [
     2,
@@ -2623,16 +2624,16 @@
     14,
     14
    ]
-  },
-  "read": "96bf4ad5bf"
+  }
  },
  "c4u16": {
+  "read": "c24b6b3ce4",
   "title": "Camday Maths Stage 4 · Unit 16: Data Display and Interpretation",
   "pages": 10,
   "dir": "media/books/c4u16/",
   "ext": "webp",
-  "pdf": "media/books/c4u16.pdf?v=2026bc3acc",
-  "v": "2026bc3acc",
+  "pdf": "media/books/c4u16.pdf?v=ea59c96708",
+  "v": "ea59c96708",
   "secs": {
    "16.1": [
     2,
@@ -2646,16 +2647,16 @@
     10,
     10
    ]
-  },
-  "read": "c3e950d5c2"
+  }
  },
  "c4u17": {
+  "read": "026b320684",
   "title": "Camday Maths Stage 4 · Unit 17: Multiplication and Division",
   "pages": 10,
   "dir": "media/books/c4u17/",
   "ext": "webp",
-  "pdf": "media/books/c4u17.pdf?v=c4704bf370",
-  "v": "c4704bf370",
+  "pdf": "media/books/c4u17.pdf?v=d34dd350a7",
+  "v": "d34dd350a7",
   "secs": {
    "17.1": [
     2,
@@ -2669,16 +2670,16 @@
     10,
     10
    ]
-  },
-  "read": "c40d51d1ae"
+  }
  },
  "c4u18": {
+  "read": "c9c9d283a7",
   "title": "Camday Maths Stage 4 · Unit 18: Position, Direction and Movement",
   "pages": 10,
   "dir": "media/books/c4u18/",
   "ext": "webp",
-  "pdf": "media/books/c4u18.pdf?v=e4e28de884",
-  "v": "e4e28de884",
+  "pdf": "media/books/c4u18.pdf?v=682522df34",
+  "v": "682522df34",
   "secs": {
    "18.1": [
     2,
@@ -2692,16 +2693,16 @@
     10,
     10
    ]
-  },
-  "read": "125e58f283"
+  }
  },
  "c3u01": {
+  "read": "d6bb83cfb1",
   "title": "Camday Maths Stage 3 · Unit 1: Numbers to 1000",
   "pages": 14,
   "dir": "media/books/c3u01/",
   "ext": "webp",
-  "pdf": "media/books/c3u01.pdf?v=376f8625e0",
-  "v": "376f8625e0",
+  "pdf": "media/books/c3u01.pdf?v=16620a3d13",
+  "v": "16620a3d13",
   "secs": {
    "1.1": [
     2,
@@ -2719,17 +2720,16 @@
     14,
     14
    ]
-  },
-  "read": "fd4ea9898d"
+  }
  },
  "c3u02": {
-  "read": "218d4ca2d9",
+  "read": "cb9f6744b1",
   "title": "Camday Maths Stage 3 · Unit 2: Addition, Subtraction and Money",
   "pages": 14,
   "dir": "media/books/c3u02/",
   "ext": "webp",
-  "pdf": "media/books/c3u02.pdf?v=35c2792078",
-  "v": "35c2792078",
+  "pdf": "media/books/c3u02.pdf?v=a051bdc0b9",
+  "v": "a051bdc0b9",
   "secs": {
    "2.1": [
     2,
@@ -2750,13 +2750,13 @@
   }
  },
  "c3u03": {
-  "read": "c5439ae48a",
+  "read": "42cc4fe624",
   "title": "Camday Maths Stage 3 · Unit 3: Multiplication and Division",
   "pages": 14,
   "dir": "media/books/c3u03/",
   "ext": "webp",
-  "pdf": "media/books/c3u03.pdf?v=460fd70c6f",
-  "v": "460fd70c6f",
+  "pdf": "media/books/c3u03.pdf?v=2da51c07b8",
+  "v": "2da51c07b8",
   "secs": {
    "3.1": [
     2,
@@ -2777,12 +2777,13 @@
   }
  },
  "c3u04": {
+  "read": "db59109945",
   "title": "Camday Maths Stage 3 · Unit 4: 3D Shapes",
   "pages": 10,
   "dir": "media/books/c3u04/",
   "ext": "webp",
-  "pdf": "media/books/c3u04.pdf?v=32527e71b5",
-  "v": "32527e71b5",
+  "pdf": "media/books/c3u04.pdf?v=dd1f2f1f3e",
+  "v": "dd1f2f1f3e",
   "secs": {
    "4.1": [
     2,
@@ -2796,17 +2797,16 @@
     10,
     10
    ]
-  },
-  "read": "64bad3cca0"
+  }
  },
  "c3u05": {
-  "read": "51b6303edb",
+  "read": "54dde85b84",
   "title": "Camday Maths Stage 3 · Unit 5: Measurement, Area and Perimeter",
   "pages": 14,
   "dir": "media/books/c3u05/",
   "ext": "webp",
-  "pdf": "media/books/c3u05.pdf?v=87ae703618",
-  "v": "87ae703618",
+  "pdf": "media/books/c3u05.pdf?v=6b8f2d2298",
+  "v": "6b8f2d2298",
   "secs": {
    "5.1": [
     2,
@@ -2827,12 +2827,13 @@
   }
  },
  "c3u06": {
+  "read": "f75cf0afd8",
   "title": "Camday Maths Stage 3 · Unit 6: Fractions of Shapes",
   "pages": 10,
   "dir": "media/books/c3u06/",
   "ext": "webp",
-  "pdf": "media/books/c3u06.pdf?v=55dd27ef1d",
-  "v": "55dd27ef1d",
+  "pdf": "media/books/c3u06.pdf?v=27a671c093",
+  "v": "27a671c093",
   "secs": {
    "6.1": [
     2,
@@ -2846,17 +2847,16 @@
     10,
     10
    ]
-  },
-  "read": "be995634aa"
+  }
  },
  "c3u07": {
-  "read": "845b930f2f",
+  "read": "88831fc372",
   "title": "Camday Maths Stage 3 · Unit 7: Statistics: Tally Charts and Frequency Tables",
   "pages": 10,
   "dir": "media/books/c3u07/",
   "ext": "webp",
-  "pdf": "media/books/c3u07.pdf?v=856b750a4f",
-  "v": "856b750a4f",
+  "pdf": "media/books/c3u07.pdf?v=57a08d72d6",
+  "v": "57a08d72d6",
   "secs": {
    "7.1": [
     2,
@@ -2873,12 +2873,13 @@
   }
  },
  "c3u08": {
+  "read": "d5230edb49",
   "title": "Camday Maths Stage 3 · Unit 8: Time",
   "pages": 10,
   "dir": "media/books/c3u08/",
   "ext": "webp",
-  "pdf": "media/books/c3u08.pdf?v=f6b4fd5522",
-  "v": "f6b4fd5522",
+  "pdf": "media/books/c3u08.pdf?v=6e63cfc248",
+  "v": "6e63cfc248",
   "secs": {
    "8.1": [
     2,
@@ -2892,16 +2893,16 @@
     10,
     10
    ]
-  },
-  "read": "a0331bcb14"
+  }
  },
  "c3u09": {
+  "read": "ac92011e10",
   "title": "Camday Maths Stage 3 · Unit 9: More Addition and Subtraction",
   "pages": 14,
   "dir": "media/books/c3u09/",
   "ext": "webp",
-  "pdf": "media/books/c3u09.pdf?v=1125f44045",
-  "v": "1125f44045",
+  "pdf": "media/books/c3u09.pdf?v=4fd2a1fe3a",
+  "v": "4fd2a1fe3a",
   "secs": {
    "9.1": [
     2,
@@ -2919,16 +2920,16 @@
     14,
     14
    ]
-  },
-  "read": "f5557c1d4d"
+  }
  },
  "c3u10": {
+  "read": "6657123744",
   "title": "Camday Maths Stage 3 · Unit 10: More Multiplication and Division",
   "pages": 14,
   "dir": "media/books/c3u10/",
   "ext": "webp",
-  "pdf": "media/books/c3u10.pdf?v=2a7591eed9",
-  "v": "2a7591eed9",
+  "pdf": "media/books/c3u10.pdf?v=e8187a0aca",
+  "v": "e8187a0aca",
   "secs": {
    "10.1": [
     2,
@@ -2946,16 +2947,16 @@
     14,
     14
    ]
-  },
-  "read": "0709ced27d"
+  }
  },
  "c3u11": {
+  "read": "2dcfb3643a",
   "title": "Camday Maths Stage 3 · Unit 11: More Fractions",
   "pages": 14,
   "dir": "media/books/c3u11/",
   "ext": "webp",
-  "pdf": "media/books/c3u11.pdf?v=9c42be8dca",
-  "v": "9c42be8dca",
+  "pdf": "media/books/c3u11.pdf?v=14e60fe3b5",
+  "v": "14e60fe3b5",
   "secs": {
    "11.1": [
     2,
@@ -2973,16 +2974,16 @@
     14,
     14
    ]
-  },
-  "read": "8cc7f4ece8"
+  }
  },
  "c3u12": {
+  "read": "9e01451794",
   "title": "Camday Maths Stage 3 · Unit 12: Measure",
   "pages": 14,
   "dir": "media/books/c3u12/",
   "ext": "webp",
-  "pdf": "media/books/c3u12.pdf?v=8d21845a38",
-  "v": "8d21845a38",
+  "pdf": "media/books/c3u12.pdf?v=44b4140a9a",
+  "v": "44b4140a9a",
   "secs": {
    "12.1": [
     2,
@@ -3000,17 +3001,16 @@
     14,
     14
    ]
-  },
-  "read": "eb939a9973"
+  }
  },
  "c3u13": {
-  "read": "fa150ca789",
+  "read": "1a2a0f53ad",
   "title": "Camday Maths Stage 3 · Unit 13: Time (2)",
   "pages": 10,
   "dir": "media/books/c3u13/",
   "ext": "webp",
-  "pdf": "media/books/c3u13.pdf?v=30da4979ca",
-  "v": "30da4979ca",
+  "pdf": "media/books/c3u13.pdf?v=b4a94c00a5",
+  "v": "b4a94c00a5",
   "secs": {
    "13.1": [
     2,
@@ -3027,36 +3027,36 @@
   }
  },
  "c3u14": {
+  "read": "9112727f50",
   "title": "Camday Maths Stage 3 · Unit 14: Angles and Movement",
-  "pages": 10,
+  "pages": 12,
   "dir": "media/books/c3u14/",
   "ext": "webp",
-  "pdf": "media/books/c3u14.pdf?v=48c59ac75e",
-  "v": "48c59ac75e",
+  "pdf": "media/books/c3u14.pdf?v=a30c800f2f",
+  "v": "a30c800f2f",
   "secs": {
    "14.1": [
     2,
-    5
+    6
    ],
    "14.2": [
-    6,
-    9
+    7,
+    11
    ],
    "answers": [
-    10,
-    10
+    12,
+    12
    ]
-  },
-  "read": "b658ae01eb"
+  }
  },
  "c3u15": {
-  "read": "a5aa02e7d3",
+  "read": "51a91d5266",
   "title": "Camday Maths Stage 3 · Unit 15: Graphs",
   "pages": 11,
   "dir": "media/books/c3u15/",
   "ext": "webp",
-  "pdf": "media/books/c3u15.pdf?v=342221868b",
-  "v": "342221868b",
+  "pdf": "media/books/c3u15.pdf?v=c81dc9034a",
+  "v": "c81dc9034a",
   "secs": {
    "15.1": [
     2,
@@ -3073,13 +3073,13 @@
   }
  },
  "c3u16": {
-  "read": "540d0ee3d9",
+  "read": "ed65eaf6bb",
   "title": "Camday Maths Stage 3 · Unit 16: Chance",
   "pages": 10,
   "dir": "media/books/c3u16/",
   "ext": "webp",
-  "pdf": "media/books/c3u16.pdf?v=bad673b20c",
-  "v": "bad673b20c",
+  "pdf": "media/books/c3u16.pdf?v=1927ec5cab",
+  "v": "1927ec5cab",
   "secs": {
    "16.1": [
     2,
@@ -3096,12 +3096,13 @@
   }
  },
  "c3u17": {
+  "read": "9907ab8691",
   "title": "Camday Maths Stage 3 · Unit 17: Pattern and Symmetry",
   "pages": 11,
   "dir": "media/books/c3u17/",
   "ext": "webp",
-  "pdf": "media/books/c3u17.pdf?v=a566d0a3e8",
-  "v": "a566d0a3e8",
+  "pdf": "media/books/c3u17.pdf?v=b90a7da63a",
+  "v": "b90a7da63a",
   "secs": {
    "17.1": [
     2,
@@ -3115,16 +3116,16 @@
     11,
     11
    ]
-  },
-  "read": "6ec077ceb9"
+  }
  },
  "s7u01": {
+  "read": "f0720b8830",
   "title": "Camday Science Stage 7 · Unit 1: Introducing Science",
   "pages": 42,
   "dir": "media/books/s7u01/",
   "ext": "webp",
-  "pdf": "media/books/s7u01.pdf?v=f898dea548",
-  "v": "f898dea548",
+  "pdf": "media/books/s7u01.pdf?v=ce79fddcf7",
+  "v": "ce79fddcf7",
   "secs": {
    "1.1": [
     2,
@@ -3150,16 +3151,16 @@
     41,
     42
    ]
-  },
-  "read": "f0720b8830"
+  }
  },
  "s7u02": {
+  "read": "7a200f0a03",
   "title": "Camday Science Stage 7 · Unit 2: Measurements",
   "pages": 37,
   "dir": "media/books/s7u02/",
   "ext": "webp",
-  "pdf": "media/books/s7u02.pdf?v=55ba3e9466",
-  "v": "55ba3e9466",
+  "pdf": "media/books/s7u02.pdf?v=35bbe55d43",
+  "v": "35bbe55d43",
   "secs": {
    "2.1": [
     2,
@@ -3193,16 +3194,16 @@
     36,
     37
    ]
-  },
-  "read": "8b98eda2f5"
+  }
  },
  "s7u03": {
+  "read": "5d9ebbd9b5",
   "title": "Camday Science Stage 7 · Unit 3: Cells",
-  "pages": 34,
+  "pages": 33,
   "dir": "media/books/s7u03/",
   "ext": "webp",
-  "pdf": "media/books/s7u03.pdf?v=3813b0789a",
-  "v": "3813b0789a",
+  "pdf": "media/books/s7u03.pdf?v=e19bbf266b",
+  "v": "e19bbf266b",
   "secs": {
    "3.1": [
     2,
@@ -3214,30 +3215,30 @@
    ],
    "3.3": [
     18,
-    24
+    23
    ],
    "3.4": [
-    25,
-    30
+    24,
+    29
    ],
    "experiment": [
-    31,
-    32
+    30,
+    31
    ],
    "answers": [
-    33,
-    34
+    32,
+    33
    ]
-  },
-  "read": "c47578855e"
+  }
  },
  "s7u04": {
+  "read": "cc08c1df0c",
   "title": "Camday Science Stage 7 · Unit 4: Classifying Living Things",
   "pages": 29,
   "dir": "media/books/s7u04/",
   "ext": "webp",
-  "pdf": "media/books/s7u04.pdf?v=2a066b1378",
-  "v": "2a066b1378",
+  "pdf": "media/books/s7u04.pdf?v=0cfccf56df",
+  "v": "0cfccf56df",
   "secs": {
    "4.1": [
     2,
@@ -3267,16 +3268,16 @@
     28,
     29
    ]
-  },
-  "read": "d584f090c8"
+  }
  },
  "s7u05": {
+  "read": "52b99e3d03",
   "title": "Camday Science Stage 7 · Unit 5: Food Chains and Food Webs",
   "pages": 17,
   "dir": "media/books/s7u05/",
   "ext": "webp",
-  "pdf": "media/books/s7u05.pdf?v=c0c4004c07",
-  "v": "c0c4004c07",
+  "pdf": "media/books/s7u05.pdf?v=734c990ac7",
+  "v": "734c990ac7",
   "secs": {
    "5.1": [
     2,
@@ -3294,16 +3295,16 @@
     17,
     17
    ]
-  },
-  "read": "8c92f52b31"
+  }
  },
  "s7u06": {
+  "read": "fedb80bfae",
   "title": "Camday Science Stage 7 · Unit 6: Materials and Their Structure",
   "pages": 38,
   "dir": "media/books/s7u06/",
   "ext": "webp",
-  "pdf": "media/books/s7u06.pdf?v=ebf9763ec9",
-  "v": "ebf9763ec9",
+  "pdf": "media/books/s7u06.pdf?v=f269af1ac7",
+  "v": "f269af1ac7",
   "secs": {
    "6.1": [
     2,
@@ -3337,51 +3338,51 @@
     37,
     38
    ]
-  },
-  "read": "acd2f91d88"
+  }
  },
  "s7u07": {
+  "read": "436b338688",
   "title": "Camday Science Stage 7 · Unit 7: Properties of Materials",
-  "pages": 23,
+  "pages": 22,
   "dir": "media/books/s7u07/",
   "ext": "webp",
-  "pdf": "media/books/s7u07.pdf?v=dc8dd2b0a1",
-  "v": "dc8dd2b0a1",
+  "pdf": "media/books/s7u07.pdf?v=1825d994d1",
+  "v": "1825d994d1",
   "secs": {
    "7.1": [
     2,
-    8
+    7
    ],
    "7.2": [
-    9,
-    13
+    8,
+    12
    ],
    "7.3": [
-    14,
-    16
+    13,
+    15
    ],
    "7.4": [
-    17,
-    20
+    16,
+    19
    ],
    "experiment": [
-    21,
-    22
+    20,
+    21
    ],
    "answers": [
-    23,
-    23
+    22,
+    22
    ]
-  },
-  "read": "4944e13796"
+  }
  },
  "s7u08": {
+  "read": "2fa2267327",
   "title": "Camday Science Stage 7 · Unit 8: Acids and Alkalis",
-  "pages": 24,
+  "pages": 23,
   "dir": "media/books/s7u08/",
   "ext": "webp",
-  "pdf": "media/books/s7u08.pdf?v=1d9543988c",
-  "v": "1d9543988c",
+  "pdf": "media/books/s7u08.pdf?v=d0f7318f15",
+  "v": "d0f7318f15",
   "secs": {
    "8.1": [
     2,
@@ -3397,6 +3398,41 @@
    ],
    "8.4": [
     17,
+    20
+   ],
+   "experiment": [
+    21,
+    22
+   ],
+   "answers": [
+    23,
+    23
+   ]
+  }
+ },
+ "s7u09": {
+  "read": "69e03aaf44",
+  "title": "Camday Science Stage 7 · Unit 9: Chemical Reactions",
+  "pages": 24,
+  "dir": "media/books/s7u09/",
+  "ext": "webp",
+  "pdf": "media/books/s7u09.pdf?v=f57c1cd5e9",
+  "v": "f57c1cd5e9",
+  "secs": {
+   "9.1": [
+    2,
+    4
+   ],
+   "9.2": [
+    5,
+    10
+   ],
+   "9.3": [
+    11,
+    14
+   ],
+   "9.4": [
+    15,
     21
    ],
    "experiment": [
@@ -3407,51 +3443,16 @@
     24,
     24
    ]
-  },
-  "read": "50af7ba2f4"
- },
- "s7u09": {
-  "title": "Camday Science Stage 7 · Unit 9: Chemical Reactions",
-  "pages": 25,
-  "dir": "media/books/s7u09/",
-  "ext": "webp",
-  "pdf": "media/books/s7u09.pdf?v=495e08f90a",
-  "v": "495e08f90a",
-  "secs": {
-   "9.1": [
-    2,
-    4
-   ],
-   "9.2": [
-    5,
-    11
-   ],
-   "9.3": [
-    12,
-    15
-   ],
-   "9.4": [
-    16,
-    22
-   ],
-   "experiment": [
-    23,
-    24
-   ],
-   "answers": [
-    25,
-    25
-   ]
-  },
-  "read": "685ddd92ff"
+  }
  },
  "s7u10": {
+  "read": "f334abee90",
   "title": "Camday Science Stage 7 · Unit 10: Forces",
-  "pages": 29,
+  "pages": 27,
   "dir": "media/books/s7u10/",
   "ext": "webp",
-  "pdf": "media/books/s7u10.pdf?v=93135375e6",
-  "v": "93135375e6",
+  "pdf": "media/books/s7u10.pdf?v=2e136605e7",
+  "v": "2e136605e7",
   "secs": {
    "10.1": [
     2,
@@ -3459,35 +3460,34 @@
    ],
    "10.2": [
     8,
-    14
+    13
    ],
    "10.3": [
-    15,
-    20
+    14,
+    19
    ],
    "10.4": [
-    21,
-    26
+    20,
+    24
    ],
    "experiment": [
-    27,
-    28
+    25,
+    26
    ],
    "answers": [
-    29,
-    29
+    27,
+    27
    ]
-  },
-  "read": "00cb7f9b14"
+  }
  },
  "s7u11": {
-  "read": "8f81e5dd51",
+  "read": "4ceaacd103",
   "title": "Camday Science Stage 7 · Unit 11: Energy",
   "pages": 23,
   "dir": "media/books/s7u11/",
   "ext": "webp",
-  "pdf": "media/books/s7u11.pdf?v=385386a239",
-  "v": "385386a239",
+  "pdf": "media/books/s7u11.pdf?v=c34396431f",
+  "v": "c34396431f",
   "secs": {
    "11.1": [
     2,
@@ -3516,12 +3516,13 @@
   }
  },
  "s7u12": {
+  "read": "2e917a8533",
   "title": "Camday Science Stage 7 · Unit 12: Electricity",
   "pages": 25,
   "dir": "media/books/s7u12/",
   "ext": "webp",
-  "pdf": "media/books/s7u12.pdf?v=55d30ae5be",
-  "v": "55d30ae5be",
+  "pdf": "media/books/s7u12.pdf?v=816d018c6e",
+  "v": "816d018c6e",
   "secs": {
    "12.1": [
     2,
@@ -3547,16 +3548,16 @@
     25,
     25
    ]
-  },
-  "read": "2e917a8533"
+  }
  },
  "s7u13": {
+  "read": "c93fce8f05",
   "title": "Camday Science Stage 7 · Unit 13: Earth Processes",
-  "pages": 25,
+  "pages": 24,
   "dir": "media/books/s7u13/",
   "ext": "webp",
-  "pdf": "media/books/s7u13.pdf?v=fedd592a1d",
-  "v": "fedd592a1d",
+  "pdf": "media/books/s7u13.pdf?v=827524b555",
+  "v": "827524b555",
   "secs": {
    "13.1": [
     2,
@@ -3572,26 +3573,26 @@
    ],
    "13.4": [
     18,
-    22
+    21
    ],
    "experiment": [
-    23,
-    24
+    22,
+    23
    ],
    "answers": [
-    25,
-    25
+    24,
+    24
    ]
-  },
-  "read": "cdf67e4cb2"
+  }
  },
  "s7u14": {
+  "read": "3bf3aebfa5",
   "title": "Camday Science Stage 7 · Unit 14: Earth and Beyond",
   "pages": 28,
   "dir": "media/books/s7u14/",
   "ext": "webp",
-  "pdf": "media/books/s7u14.pdf?v=a6f10dd1a5",
-  "v": "a6f10dd1a5",
+  "pdf": "media/books/s7u14.pdf?v=0a04ad481e",
+  "v": "0a04ad481e",
   "secs": {
    "14.1": [
     2,
@@ -3617,37 +3618,36 @@
     28,
     28
    ]
-  },
-  "read": "c39603e010"
+  }
  },
  "s8u01": {
-  "read": "5722af7078",
+  "read": "ce824f4f03",
   "title": "Camday Science Stage 8 · Unit 1: Diet and Growth",
-  "pages": 22,
+  "pages": 20,
   "dir": "media/books/s8u01/",
   "ext": "webp",
-  "pdf": "media/books/s8u01.pdf?v=1a13864711",
-  "v": "1a13864711",
+  "pdf": "media/books/s8u01.pdf?v=26b8b51439",
+  "v": "26b8b51439",
   "secs": {
    "1.1": [
     2,
-    8
+    7
    ],
    "1.2": [
-    9,
-    14
+    8,
+    12
    ],
    "1.3": [
-    15,
-    19
+    13,
+    17
    ],
    "experiment": [
-    20,
-    21
+    18,
+    19
    ],
    "answers": [
-    22,
-    22
+    20,
+    20
    ]
   }
  },
@@ -3657,8 +3657,8 @@
   "pages": 23,
   "dir": "media/books/s8u02/",
   "ext": "webp",
-  "pdf": "media/books/s8u02.pdf?v=e688d15f40",
-  "v": "e688d15f40",
+  "pdf": "media/books/s8u02.pdf?v=441be3acc0",
+  "v": "441be3acc0",
   "secs": {
    "2.1": [
     2,
@@ -3683,12 +3683,13 @@
   }
  },
  "s8u03": {
+  "read": "705a5c921e",
   "title": "Camday Science Stage 8 · Unit 3: Ecosystems",
   "pages": 18,
   "dir": "media/books/s8u03/",
   "ext": "webp",
-  "pdf": "media/books/s8u03.pdf?v=385692bd5f",
-  "v": "385692bd5f",
+  "pdf": "media/books/s8u03.pdf?v=9e825f40c5",
+  "v": "9e825f40c5",
   "secs": {
    "3.1": [
     2,
@@ -3706,16 +3707,16 @@
     18,
     18
    ]
-  },
-  "read": "705a5c921e"
+  }
  },
  "s8u04": {
+  "read": "9b9e7e75ad",
   "title": "Camday Science Stage 8 · Unit 4: The Structure of an Atom",
-  "pages": 18,
+  "pages": 17,
   "dir": "media/books/s8u04/",
   "ext": "webp",
-  "pdf": "media/books/s8u04.pdf?v=72b33b9edf",
-  "v": "72b33b9edf",
+  "pdf": "media/books/s8u04.pdf?v=7df8d6e28f",
+  "v": "7df8d6e28f",
   "secs": {
    "4.1": [
     2,
@@ -3723,26 +3724,26 @@
    ],
    "4.2": [
     10,
-    15
+    14
    ],
    "experiment": [
-    16,
-    17
+    15,
+    16
    ],
    "answers": [
-    18,
-    18
+    17,
+    17
    ]
-  },
-  "read": "c5f70b96b9"
+  }
  },
  "s8u05": {
+  "read": "f1901e8cef",
   "title": "Camday Science Stage 8 · Unit 5: Mixtures and Solubility",
   "pages": 21,
   "dir": "media/books/s8u05/",
   "ext": "webp",
-  "pdf": "media/books/s8u05.pdf?v=48b57ef6c2",
-  "v": "48b57ef6c2",
+  "pdf": "media/books/s8u05.pdf?v=c727b64271",
+  "v": "c727b64271",
   "secs": {
    "5.1": [
     2,
@@ -3764,51 +3765,51 @@
     21,
     21
    ]
-  },
-  "read": "f1901e8cef"
+  }
  },
  "s8u06": {
+  "read": "4855e999cf",
   "title": "Camday Science Stage 8 · Unit 6: Chemical Reactivity",
-  "pages": 25,
+  "pages": 23,
   "dir": "media/books/s8u06/",
   "ext": "webp",
-  "pdf": "media/books/s8u06.pdf?v=5d234ca22c",
-  "v": "5d234ca22c",
+  "pdf": "media/books/s8u06.pdf?v=e15c77069e",
+  "v": "e15c77069e",
   "secs": {
    "6.1": [
     2,
-    6
+    4
    ],
    "6.2": [
-    7,
-    11
+    5,
+    9
    ],
    "6.3": [
-    12,
-    17
+    10,
+    15
    ],
    "6.4": [
-    18,
-    22
+    16,
+    20
    ],
    "experiment": [
-    23,
-    24
+    21,
+    22
    ],
    "answers": [
-    25,
-    25
+    23,
+    23
    ]
-  },
-  "read": "f8a8756b32"
+  }
  },
  "s8u07": {
+  "read": "40740072b0",
   "title": "Camday Science Stage 8 · Unit 7: Exothermic and Endothermic Changes",
   "pages": 14,
   "dir": "media/books/s8u07/",
   "ext": "webp",
-  "pdf": "media/books/s8u07.pdf?v=936418b01a",
-  "v": "936418b01a",
+  "pdf": "media/books/s8u07.pdf?v=24a1d298a5",
+  "v": "24a1d298a5",
   "secs": {
    "7.1": [
     2,
@@ -3826,16 +3827,16 @@
     14,
     14
    ]
-  },
-  "read": "784b7cbb97"
+  }
  },
  "s8u08": {
+  "read": "db154b3e7e",
   "title": "Camday Science Stage 8 · Unit 8: Forces and Motion",
-  "pages": 26,
+  "pages": 23,
   "dir": "media/books/s8u08/",
   "ext": "webp",
-  "pdf": "media/books/s8u08.pdf?v=aa7c89771d",
-  "v": "aa7c89771d",
+  "pdf": "media/books/s8u08.pdf?v=65804ffb12",
+  "v": "65804ffb12",
   "secs": {
    "8.1": [
     2,
@@ -3847,30 +3848,30 @@
    ],
    "8.3": [
     11,
-    17
+    15
    ],
    "8.4": [
-    18,
-    23
+    16,
+    20
    ],
    "experiment": [
-    24,
-    25
+    21,
+    22
    ],
    "answers": [
-    26,
-    26
+    23,
+    23
    ]
-  },
-  "read": "d5b19874d5"
+  }
  },
  "s8u09": {
+  "read": "1c35c24029",
   "title": "Camday Science Stage 8 · Unit 9: Pressure and Diffusion",
   "pages": 27,
   "dir": "media/books/s8u09/",
   "ext": "webp",
-  "pdf": "media/books/s8u09.pdf?v=8ed8c4767e",
-  "v": "8ed8c4767e",
+  "pdf": "media/books/s8u09.pdf?v=6754c2a31d",
+  "v": "6754c2a31d",
   "secs": {
    "9.1": [
     2,
@@ -3900,16 +3901,16 @@
     26,
     27
    ]
-  },
-  "read": "9703bbf886"
+  }
  },
  "s8u10": {
+  "read": "adc5bb4b27",
   "title": "Camday Science Stage 8 · Unit 10: Light",
-  "pages": 31,
+  "pages": 28,
   "dir": "media/books/s8u10/",
   "ext": "webp",
-  "pdf": "media/books/s8u10.pdf?v=f1f6aa4a19",
-  "v": "f1f6aa4a19",
+  "pdf": "media/books/s8u10.pdf?v=b8143e466b",
+  "v": "b8143e466b",
   "secs": {
    "10.1": [
     2,
@@ -3921,34 +3922,34 @@
    ],
    "10.3": [
     12,
-    17
+    16
    ],
    "10.4": [
-    18,
-    22
+    17,
+    20
    ],
    "10.5": [
-    23,
-    27
+    21,
+    24
    ],
    "experiment": [
-    28,
-    29
+    25,
+    26
    ],
    "answers": [
-    30,
-    31
+    27,
+    28
    ]
-  },
-  "read": "977676ff05"
+  }
  },
  "s8u11": {
+  "read": "a3668ad604",
   "title": "Camday Science Stage 8 · Unit 11: Magnetism",
   "pages": 18,
   "dir": "media/books/s8u11/",
   "ext": "webp",
-  "pdf": "media/books/s8u11.pdf?v=093d610a1b",
-  "v": "093d610a1b",
+  "pdf": "media/books/s8u11.pdf?v=77ca49a326",
+  "v": "77ca49a326",
   "secs": {
    "11.1": [
     2,
@@ -3970,16 +3971,16 @@
     18,
     18
    ]
-  },
-  "read": "a3668ad604"
+  }
  },
  "s8u12": {
+  "read": "38f94dfcc9",
   "title": "Camday Science Stage 8 · Unit 12: Renewable and Non-Renewable Energy Resources",
-  "pages": 19,
+  "pages": 18,
   "dir": "media/books/s8u12/",
   "ext": "webp",
-  "pdf": "media/books/s8u12.pdf?v=c2e6784f52",
-  "v": "c2e6784f52",
+  "pdf": "media/books/s8u12.pdf?v=d2cefb47d1",
+  "v": "d2cefb47d1",
   "secs": {
    "12.1": [
     2,
@@ -3987,30 +3988,30 @@
    ],
    "12.2": [
     6,
-    11
+    10
    ],
    "12.3": [
-    12,
-    16
+    11,
+    15
    ],
    "experiment": [
-    17,
-    18
+    16,
+    17
    ],
    "answers": [
-    19,
-    19
+    18,
+    18
    ]
-  },
-  "read": "319dfc0b80"
+  }
  },
  "s8u13": {
+  "read": "72460683f8",
   "title": "Camday Science Stage 8 · Unit 13: Weather and Climate",
   "pages": 14,
   "dir": "media/books/s8u13/",
   "ext": "webp",
-  "pdf": "media/books/s8u13.pdf?v=53341574a4",
-  "v": "53341574a4",
+  "pdf": "media/books/s8u13.pdf?v=f6acf1f071",
+  "v": "f6acf1f071",
   "secs": {
    "13.1": [
     2,
@@ -4028,16 +4029,16 @@
     14,
     14
    ]
-  },
-  "read": "a2090d2ba4"
+  }
  },
  "s8u14": {
+  "read": "bcdd2804a3",
   "title": "Camday Science Stage 8 · Unit 14: Planetary Systems",
   "pages": 20,
   "dir": "media/books/s8u14/",
   "ext": "webp",
-  "pdf": "media/books/s8u14.pdf?v=8ec3a14891",
-  "v": "8ec3a14891",
+  "pdf": "media/books/s8u14.pdf?v=d558b7a6b6",
+  "v": "d558b7a6b6",
   "secs": {
    "14.1": [
     2,
@@ -4059,43 +4060,43 @@
     20,
     20
    ]
-  },
-  "read": "eedd7e232a"
+  }
  },
  "s9u01": {
+  "read": "1cee5f60f8",
   "title": "Camday Science Stage 9 · Unit 1: Photosynthesis and Transport in Plants",
-  "pages": 14,
+  "pages": 15,
   "dir": "media/books/s9u01/",
   "ext": "webp",
-  "pdf": "media/books/s9u01.pdf?v=919c063165",
-  "v": "919c063165",
+  "pdf": "media/books/s9u01.pdf?v=d1411387f8",
+  "v": "d1411387f8",
   "secs": {
    "1.1": [
     2,
-    6
+    7
    ],
    "1.2": [
-    7,
-    11
+    8,
+    12
    ],
    "experiment": [
-    12,
-    13
+    13,
+    14
    ],
    "answers": [
-    14,
-    14
+    15,
+    15
    ]
-  },
-  "read": "43a06f46dd"
+  }
  },
  "s9u02": {
+  "read": "b1c4a6dce0",
   "title": "Camday Science Stage 9 · Unit 2: Excretion",
   "pages": 11,
   "dir": "media/books/s9u02/",
   "ext": "webp",
-  "pdf": "media/books/s9u02.pdf?v=a3e2efd8c1",
-  "v": "a3e2efd8c1",
+  "pdf": "media/books/s9u02.pdf?v=5ab7f587dc",
+  "v": "5ab7f587dc",
   "secs": {
    "2.1": [
     2,
@@ -4109,16 +4110,16 @@
     11,
     11
    ]
-  },
-  "read": "b1c4a6dce0"
+  }
  },
  "s9u03": {
+  "read": "f5a1d12717",
   "title": "Camday Science Stage 9 · Unit 3: Variation and Inheritance",
-  "pages": 27,
+  "pages": 26,
   "dir": "media/books/s9u03/",
   "ext": "webp",
-  "pdf": "media/books/s9u03.pdf?v=13e0e69f58",
-  "v": "13e0e69f58",
+  "pdf": "media/books/s9u03.pdf?v=2911ee7982",
+  "v": "2911ee7982",
   "secs": {
    "3.1": [
     2,
@@ -4126,38 +4127,38 @@
    ],
    "3.2": [
     6,
-    10
+    9
    ],
    "3.3": [
-    11,
-    14
+    10,
+    13
    ],
    "3.4": [
-    15,
-    19
+    14,
+    18
    ],
    "3.5": [
-    20,
-    23
+    19,
+    22
    ],
    "experiment": [
-    24,
-    25
+    23,
+    24
    ],
    "answers": [
-    26,
-    27
+    25,
+    26
    ]
-  },
-  "read": "f5a1d12717"
+  }
  },
  "s9u04": {
+  "read": "3cd3f6a242",
   "title": "Camday Science Stage 9 · Unit 4: The Structure of the Atom and the Periodic Table",
-  "pages": 17,
+  "pages": 16,
   "dir": "media/books/s9u04/",
   "ext": "webp",
-  "pdf": "media/books/s9u04.pdf?v=c86c5fe7a7",
-  "v": "c86c5fe7a7",
+  "pdf": "media/books/s9u04.pdf?v=2cdeb7c1fd",
+  "v": "2cdeb7c1fd",
   "secs": {
    "4.1": [
     2,
@@ -4165,26 +4166,26 @@
    ],
    "4.2": [
     8,
-    14
+    13
    ],
    "experiment": [
-    15,
-    16
+    14,
+    15
    ],
    "answers": [
-    17,
-    17
+    16,
+    16
    ]
-  },
-  "read": "3cd3f6a242"
+  }
  },
  "s9u05": {
+  "read": "12babe00c1",
   "title": "Camday Science Stage 9 · Unit 5: Chemical Bonding and Structure of Materials",
-  "pages": 20,
+  "pages": 19,
   "dir": "media/books/s9u05/",
   "ext": "webp",
-  "pdf": "media/books/s9u05.pdf?v=c291c89f4c",
-  "v": "c291c89f4c",
+  "pdf": "media/books/s9u05.pdf?v=573e626bec",
+  "v": "573e626bec",
   "secs": {
    "5.1": [
     2,
@@ -4196,30 +4197,30 @@
    ],
    "5.3": [
     9,
-    12
+    11
    ],
    "5.4": [
-    13,
-    17
+    12,
+    16
    ],
    "experiment": [
-    18,
-    19
+    17,
+    18
    ],
    "answers": [
-    20,
-    20
+    19,
+    19
    ]
-  },
-  "read": "12babe00c1"
+  }
  },
  "s9u06": {
+  "read": "2f2a819029",
   "title": "Camday Science Stage 9 · Unit 6: Displacement Reactions",
-  "pages": 14,
+  "pages": 13,
   "dir": "media/books/s9u06/",
   "ext": "webp",
-  "pdf": "media/books/s9u06.pdf?v=584d22bf5e",
-  "v": "584d22bf5e",
+  "pdf": "media/books/s9u06.pdf?v=93c1d1e999",
+  "v": "93c1d1e999",
   "secs": {
    "6.1": [
     2,
@@ -4227,26 +4228,26 @@
    ],
    "6.2": [
     6,
-    11
+    10
    ],
    "experiment": [
-    12,
-    13
+    11,
+    12
    ],
    "answers": [
-    14,
-    14
+    13,
+    13
    ]
-  },
-  "read": "2f2a819029"
+  }
  },
  "s9u07": {
+  "read": "cc04699e6f",
   "title": "Camday Science Stage 9 · Unit 7: Salts",
   "pages": 13,
   "dir": "media/books/s9u07/",
   "ext": "webp",
-  "pdf": "media/books/s9u07.pdf?v=cb3fc22452",
-  "v": "cb3fc22452",
+  "pdf": "media/books/s9u07.pdf?v=b4fb8adba4",
+  "v": "b4fb8adba4",
   "secs": {
    "7.1": [
     2,
@@ -4264,16 +4265,16 @@
     13,
     13
    ]
-  },
-  "read": "cc04699e6f"
+  }
  },
  "s9u08": {
+  "read": "dc9b2c286b",
   "title": "Camday Science Stage 9 · Unit 8: Rate of Reaction",
-  "pages": 19,
+  "pages": 20,
   "dir": "media/books/s9u08/",
   "ext": "webp",
-  "pdf": "media/books/s9u08.pdf?v=6ec59f9ad8",
-  "v": "6ec59f9ad8",
+  "pdf": "media/books/s9u08.pdf?v=e07ef7c1c0",
+  "v": "e07ef7c1c0",
   "secs": {
    "8.1": [
     2,
@@ -4281,30 +4282,30 @@
    ],
    "8.2": [
     5,
-    10
+    11
    ],
    "8.3": [
-    11,
-    16
+    12,
+    17
    ],
    "experiment": [
-    17,
-    18
+    18,
+    19
    ],
    "answers": [
-    19,
-    19
+    20,
+    20
    ]
-  },
-  "read": "f832b57192"
+  }
  },
  "s9u09": {
+  "read": "288aaf8273",
   "title": "Camday Science Stage 9 · Unit 9: Density",
-  "pages": 19,
+  "pages": 18,
   "dir": "media/books/s9u09/",
   "ext": "webp",
-  "pdf": "media/books/s9u09.pdf?v=9b2ce30802",
-  "v": "9b2ce30802",
+  "pdf": "media/books/s9u09.pdf?v=c5ebccbe30",
+  "v": "c5ebccbe30",
   "secs": {
    "9.1": [
     2,
@@ -4316,26 +4317,26 @@
    ],
    "9.3": [
     11,
-    16
+    15
    ],
    "experiment": [
-    17,
-    18
+    16,
+    17
    ],
    "answers": [
-    19,
-    19
+    18,
+    18
    ]
-  },
-  "read": "288aaf8273"
+  }
  },
  "s9u10": {
+  "read": "d191d48702",
   "title": "Camday Science Stage 9 · Unit 10: Transfer of Thermal Energy",
-  "pages": 24,
+  "pages": 23,
   "dir": "media/books/s9u10/",
   "ext": "webp",
-  "pdf": "media/books/s9u10.pdf?v=cd51300e03",
-  "v": "cd51300e03",
+  "pdf": "media/books/s9u10.pdf?v=ecbd6bff70",
+  "v": "ecbd6bff70",
   "secs": {
    "10.1": [
     2,
@@ -4347,34 +4348,34 @@
    ],
    "10.3": [
     10,
-    13
+    12
    ],
    "10.4": [
-    14,
-    17
+    13,
+    16
    ],
    "10.5": [
-    18,
-    20
+    17,
+    19
    ],
    "experiment": [
-    21,
-    22
+    20,
+    21
    ],
    "answers": [
-    23,
-    24
+    22,
+    23
    ]
-  },
-  "read": "27887693ef"
+  }
  },
  "s9u11": {
+  "read": "34722e7453",
   "title": "Camday Science Stage 9 · Unit 11: Sound",
   "pages": 18,
   "dir": "media/books/s9u11/",
   "ext": "webp",
-  "pdf": "media/books/s9u11.pdf?v=7c0b76634b",
-  "v": "7c0b76634b",
+  "pdf": "media/books/s9u11.pdf?v=54f345e5d1",
+  "v": "54f345e5d1",
   "secs": {
    "11.1": [
     2,
@@ -4396,55 +4397,55 @@
     18,
     18
    ]
-  },
-  "read": "34722e7453"
+  }
  },
  "s9u12": {
+  "read": "9af7542713",
   "title": "Camday Science Stage 9 · Unit 12: Electrical Circuits",
-  "pages": 26,
+  "pages": 25,
   "dir": "media/books/s9u12/",
   "ext": "webp",
-  "pdf": "media/books/s9u12.pdf?v=ceb7ec2aca",
-  "v": "ceb7ec2aca",
+  "pdf": "media/books/s9u12.pdf?v=fe271545a2",
+  "v": "fe271545a2",
   "secs": {
    "12.1": [
     2,
-    6
+    5
    ],
    "12.2": [
-    7,
-    11
+    6,
+    10
    ],
    "12.3": [
-    12,
-    17
+    11,
+    16
    ],
    "12.4": [
-    18,
-    19
+    17,
+    18
    ],
    "12.5": [
-    20,
-    23
+    19,
+    22
    ],
    "experiment": [
-    24,
-    25
+    23,
+    24
    ],
    "answers": [
-    26,
-    26
+    25,
+    25
    ]
-  },
-  "read": "2e8b649f95"
+  }
  },
  "s9u13": {
+  "read": "558fb6a62e",
   "title": "Camday Science Stage 9 · Unit 13: Earth and Climate Change",
   "pages": 22,
   "dir": "media/books/s9u13/",
   "ext": "webp",
-  "pdf": "media/books/s9u13.pdf?v=c3e092684d",
-  "v": "c3e092684d",
+  "pdf": "media/books/s9u13.pdf?v=f613ffd14e",
+  "v": "f613ffd14e",
   "secs": {
    "13.1": [
     2,
@@ -4470,16 +4471,16 @@
     22,
     22
    ]
-  },
-  "read": "558fb6a62e"
+  }
  },
  "s9u14": {
+  "read": "c32354ea60",
   "title": "Camday Science Stage 9 · Unit 14: Astronomy",
-  "pages": 16,
+  "pages": 15,
   "dir": "media/books/s9u14/",
   "ext": "webp",
-  "pdf": "media/books/s9u14.pdf?v=aa5618fdbc",
-  "v": "aa5618fdbc",
+  "pdf": "media/books/s9u14.pdf?v=a89b512ebb",
+  "v": "a89b512ebb",
   "secs": {
    "14.1": [
     2,
@@ -4487,507 +4488,84 @@
    ],
    "14.2": [
     6,
-    10
+    9
    ],
    "14.3": [
-    11,
-    13
+    10,
+    12
    ],
    "experiment": [
-    14,
-    15
+    13,
+    14
    ],
    "answers": [
-    16,
-    16
+    15,
+    15
    ]
-  },
-  "read": "c32354ea60"
+  }
  },
  "e7u01": {
+  "read": "a3569b775a",
   "title": "Camday English Stage 7 · Unit 1: Making connections",
-  "pages": 47,
+  "pages": 41,
   "dir": "media/books/e7u01/",
   "ext": "webp",
-  "pdf": "media/books/e7u01.pdf?v=901e5cd645",
-  "v": "901e5cd645",
+  "pdf": "media/books/e7u01.pdf?v=4dcb246996",
+  "v": "4dcb246996",
   "secs": {
    "1.1": [
-    2,
-    6
-   ],
-   "1.2": [
-    7,
-    12
-   ],
-   "1.3": [
-    13,
-    18
-   ],
-   "1.4": [
-    19,
-    23
-   ],
-   "1.5": [
-    24,
-    29
-   ],
-   "1.6": [
-    30,
-    35
-   ],
-   "1.7": [
-    36,
-    40
-   ],
-   "1.9": [
-    41,
-    45
-   ],
-   "answers": [
-    46,
-    47
-   ]
-  },
-  "read": "b1c3523cd6"
- },
- "e7u02": {
-  "title": "Camday English Stage 7 · Unit 2: Time to celebrate",
-  "pages": 44,
-  "dir": "media/books/e7u02/",
-  "ext": "webp",
-  "pdf": "media/books/e7u02.pdf?v=60b86aaa25",
-  "v": "60b86aaa25",
-  "secs": {
-   "2.1": [
-    2,
-    7
-   ],
-   "2.2": [
-    8,
-    12
-   ],
-   "2.3": [
-    13,
-    17
-   ],
-   "2.4": [
-    18,
-    22
-   ],
-   "2.5": [
-    23,
-    27
-   ],
-   "2.6": [
-    28,
-    32
-   ],
-   "2.7": [
-    33,
-    37
-   ],
-   "2.9": [
-    38,
-    42
-   ],
-   "answers": [
-    43,
-    44
-   ]
-  },
-  "read": "0ff225bc17"
- },
- "e7u03": {
-  "title": "Camday English Stage 7 · Unit 3: What we wear, what we waste",
-  "pages": 43,
-  "dir": "media/books/e7u03/",
-  "ext": "webp",
-  "pdf": "media/books/e7u03.pdf?v=8500dd3df7",
-  "v": "8500dd3df7",
-  "secs": {
-   "3.1": [
-    2,
-    6
-   ],
-   "3.2": [
-    7,
-    11
-   ],
-   "3.3": [
-    12,
-    16
-   ],
-   "3.4": [
-    17,
-    21
-   ],
-   "3.5": [
-    22,
-    26
-   ],
-   "3.6": [
-    27,
-    31
-   ],
-   "3.7": [
-    32,
-    36
-   ],
-   "3.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "0bb0beeb2a"
- },
- "e7u04": {
-  "title": "Camday English Stage 7 · Unit 4: From A to B",
-  "pages": 43,
-  "dir": "media/books/e7u04/",
-  "ext": "webp",
-  "pdf": "media/books/e7u04.pdf?v=a7a6367a54",
-  "v": "a7a6367a54",
-  "secs": {
-   "4.1": [
-    2,
-    6
-   ],
-   "4.2": [
-    7,
-    11
-   ],
-   "4.3": [
-    12,
-    16
-   ],
-   "4.4": [
-    17,
-    21
-   ],
-   "4.5": [
-    22,
-    26
-   ],
-   "4.6": [
-    27,
-    31
-   ],
-   "4.7": [
-    32,
-    36
-   ],
-   "4.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "1f0e2c4bbd"
- },
- "e7u05": {
-  "title": "Camday English Stage 7 · Unit 5: The great outdoors",
-  "pages": 43,
-  "dir": "media/books/e7u05/",
-  "ext": "webp",
-  "pdf": "media/books/e7u05.pdf?v=a4f01a0492",
-  "v": "a4f01a0492",
-  "secs": {
-   "5.1": [
-    2,
-    6
-   ],
-   "5.2": [
-    7,
-    11
-   ],
-   "5.3": [
-    12,
-    16
-   ],
-   "5.4": [
-    17,
-    21
-   ],
-   "5.5": [
-    22,
-    26
-   ],
-   "5.6": [
-    27,
-    31
-   ],
-   "5.7": [
-    32,
-    36
-   ],
-   "5.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "54c88063f9"
- },
- "e7u06": {
-  "title": "Camday English Stage 7 · Unit 6: Sports and games",
-  "pages": 43,
-  "dir": "media/books/e7u06/",
-  "ext": "webp",
-  "pdf": "media/books/e7u06.pdf?v=d669e0c4b4",
-  "v": "d669e0c4b4",
-  "secs": {
-   "6.1": [
-    2,
-    6
-   ],
-   "6.2": [
-    7,
-    11
-   ],
-   "6.3": [
-    12,
-    16
-   ],
-   "6.4": [
-    17,
-    21
-   ],
-   "6.5": [
-    22,
-    26
-   ],
-   "6.6": [
-    27,
-    31
-   ],
-   "6.7": [
-    32,
-    36
-   ],
-   "6.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "6f1ca68deb"
- },
- "e7u07": {
-  "read": "cc78ccd09f",
-  "title": "Camday English Stage 7 · Unit 7: Success",
-  "pages": 42,
-  "dir": "media/books/e7u07/",
-  "ext": "webp",
-  "pdf": "media/books/e7u07.pdf?v=973b030354",
-  "v": "973b030354",
-  "secs": {
-   "7.1": [
-    2,
-    6
-   ],
-   "7.2": [
-    7,
-    11
-   ],
-   "7.3": [
-    12,
-    16
-   ],
-   "7.4": [
-    17,
-    21
-   ],
-   "7.5": [
-    22,
-    26
-   ],
-   "7.6": [
-    27,
-    31
-   ],
-   "7.7": [
-    32,
-    36
-   ],
-   "7.9": [
-    37,
-    40
-   ],
-   "answers": [
-    41,
-    42
-   ]
-  }
- },
- "e7u08": {
-  "title": "Camday English Stage 7 · Unit 8: In the news",
-  "pages": 43,
-  "dir": "media/books/e7u08/",
-  "ext": "webp",
-  "pdf": "media/books/e7u08.pdf?v=1776ab9f43",
-  "v": "1776ab9f43",
-  "secs": {
-   "8.1": [
-    2,
-    6
-   ],
-   "8.2": [
-    7,
-    11
-   ],
-   "8.3": [
-    12,
-    16
-   ],
-   "8.4": [
-    17,
-    21
-   ],
-   "8.5": [
-    22,
-    26
-   ],
-   "8.6": [
-    27,
-    31
-   ],
-   "8.7": [
-    32,
-    36
-   ],
-   "8.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "64f48b0d92"
- },
- "e7u09": {
-  "title": "Camday English Stage 7 · Unit 9: The digital world",
-  "pages": 42,
-  "dir": "media/books/e7u09/",
-  "ext": "webp",
-  "pdf": "media/books/e7u09.pdf?v=7f7cef7160",
-  "v": "7f7cef7160",
-  "secs": {
-   "9.1": [
-    2,
-    6
-   ],
-   "9.2": [
-    7,
-    11
-   ],
-   "9.3": [
-    12,
-    15
-   ],
-   "9.4": [
-    16,
-    20
-   ],
-   "9.5": [
-    21,
-    25
-   ],
-   "9.6": [
-    26,
-    30
-   ],
-   "9.7": [
-    31,
-    35
-   ],
-   "9.9": [
-    36,
-    40
-   ],
-   "answers": [
-    41,
-    42
-   ]
-  },
-  "read": "cfd412b5ee"
- },
- "e8u01": {
-  "read": "4b7ddb7e31",
-  "title": "Camday English Stage 8 · Unit 1: Languages of the world",
-  "pages": 43,
-  "dir": "media/books/e8u01/",
-  "ext": "webp",
-  "pdf": "media/books/e8u01.pdf?v=263fce8af8",
-  "v": "263fce8af8",
-  "secs": {
-   "1.1": [
-    2,
-    6
-   ],
-   "1.2": [
-    7,
-    11
-   ],
-   "1.3": [
-    12,
-    16
-   ],
-   "1.4": [
-    17,
-    21
-   ],
-   "1.5": [
-    22,
-    26
-   ],
-   "1.6": [
-    27,
-    31
-   ],
-   "1.7": [
-    32,
-    36
-   ],
-   "1.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  }
- },
- "e8u02": {
-  "title": "Camday English Stage 8 · Unit 2: Design and architecture",
-  "pages": 40,
-  "dir": "media/books/e8u02/",
-  "ext": "webp",
-  "pdf": "media/books/e8u02.pdf?v=8fd29b54fe",
-  "v": "8fd29b54fe",
-  "secs": {
-   "2.1": [
     2,
     5
    ],
-   "2.2": [
+   "1.2": [
     6,
+    10
+   ],
+   "1.3": [
+    11,
+    15
+   ],
+   "1.4": [
+    16,
+    19
+   ],
+   "1.5": [
+    20,
+    24
+   ],
+   "1.6": [
+    25,
+    29
+   ],
+   "1.7": [
+    30,
+    34
+   ],
+   "1.9": [
+    35,
+    39
+   ],
+   "answers": [
+    40,
+    41
+   ]
+  }
+ },
+ "e7u02": {
+  "read": "27166fd587",
+  "title": "Camday English Stage 7 · Unit 2: Time to celebrate",
+  "pages": 39,
+  "dir": "media/books/e7u02/",
+  "ext": "webp",
+  "pdf": "media/books/e7u02.pdf?v=3812174be2",
+  "v": "3812174be2",
+  "secs": {
+   "2.1": [
+    2,
+    6
+   ],
+   "2.2": [
+    7,
     10
    ],
    "2.3": [
@@ -4996,10 +4574,10 @@
    ],
    "2.4": [
     16,
-    20
+    19
    ],
    "2.5": [
-    21,
+    20,
     24
    ],
    "2.6": [
@@ -5012,1235 +4590,69 @@
    ],
    "2.9": [
     34,
-    38
+    37
    ],
    "answers": [
-    39,
-    40
+    38,
+    39
    ]
-  },
-  "read": "753cee062e"
+  }
  },
- "e8u03": {
-  "title": "Camday English Stage 8 · Unit 3: Living together",
-  "pages": 43,
-  "dir": "media/books/e8u03/",
+ "e7u03": {
+  "read": "75e9a7484b",
+  "title": "Camday English Stage 7 · Unit 3: What we wear, what we waste",
+  "pages": 36,
+  "dir": "media/books/e7u03/",
   "ext": "webp",
-  "pdf": "media/books/e8u03.pdf?v=1a0bef1463",
-  "v": "1a0bef1463",
+  "pdf": "media/books/e7u03.pdf?v=39c9d74c38",
+  "v": "39c9d74c38",
   "secs": {
    "3.1": [
-    2,
-    6
-   ],
-   "3.2": [
-    7,
-    11
-   ],
-   "3.3": [
-    12,
-    16
-   ],
-   "3.4": [
-    17,
-    21
-   ],
-   "3.5": [
-    22,
-    26
-   ],
-   "3.6": [
-    27,
-    31
-   ],
-   "3.7": [
-    32,
-    36
-   ],
-   "3.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "4c976c9b90"
- },
- "e8u04": {
-  "title": "Camday English Stage 8 · Unit 4: Advertising",
-  "pages": 42,
-  "dir": "media/books/e8u04/",
-  "ext": "webp",
-  "pdf": "media/books/e8u04.pdf?v=d8533a8e5b",
-  "v": "d8533a8e5b",
-  "secs": {
-   "4.1": [
-    2,
-    6
-   ],
-   "4.2": [
-    7,
-    11
-   ],
-   "4.3": [
-    12,
-    16
-   ],
-   "4.4": [
-    17,
-    21
-   ],
-   "4.5": [
-    22,
-    26
-   ],
-   "4.6": [
-    27,
-    31
-   ],
-   "4.7": [
-    32,
-    35
-   ],
-   "4.9": [
-    36,
-    40
-   ],
-   "answers": [
-    41,
-    42
-   ]
-  },
-  "read": "57d9e40ae4"
- },
- "e8u05": {
-  "title": "Camday English Stage 8 · Unit 5: Natural resources",
-  "pages": 42,
-  "dir": "media/books/e8u05/",
-  "ext": "webp",
-  "pdf": "media/books/e8u05.pdf?v=ca16f9c5fc",
-  "v": "ca16f9c5fc",
-  "secs": {
-   "5.1": [
     2,
     5
    ],
-   "5.2": [
+   "3.2": [
     6,
     10
    ],
-   "5.3": [
+   "3.3": [
     11,
-    15
-   ],
-   "5.4": [
-    16,
-    20
-   ],
-   "5.5": [
-    21,
-    25
-   ],
-   "5.6": [
-    26,
-    30
-   ],
-   "5.7": [
-    31,
-    35
-   ],
-   "5.9": [
-    36,
-    40
-   ],
-   "answers": [
-    41,
-    42
-   ]
-  },
-  "read": "268779bbb2"
- },
- "e8u06": {
-  "title": "Camday English Stage 8 · Unit 6: Natural wonders",
-  "pages": 43,
-  "dir": "media/books/e8u06/",
-  "ext": "webp",
-  "pdf": "media/books/e8u06.pdf?v=01f0dafe8c",
-  "v": "01f0dafe8c",
-  "secs": {
-   "6.1": [
-    2,
-    6
-   ],
-   "6.2": [
-    7,
-    11
-   ],
-   "6.3": [
-    12,
-    16
-   ],
-   "6.4": [
-    17,
-    21
-   ],
-   "6.5": [
-    22,
-    26
-   ],
-   "6.6": [
-    27,
-    31
-   ],
-   "6.7": [
-    32,
-    36
-   ],
-   "6.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "d4eba6557f"
- },
- "e8u07": {
-  "title": "Camday English Stage 8 · Unit 7: Figures from the past",
-  "pages": 43,
-  "dir": "media/books/e8u07/",
-  "ext": "webp",
-  "pdf": "media/books/e8u07.pdf?v=d971b709e8",
-  "v": "d971b709e8",
-  "secs": {
-   "7.1": [
-    2,
-    6
-   ],
-   "7.2": [
-    7,
-    11
-   ],
-   "7.3": [
-    12,
-    16
-   ],
-   "7.4": [
-    17,
-    21
-   ],
-   "7.5": [
-    22,
-    26
-   ],
-   "7.6": [
-    27,
-    31
-   ],
-   "7.7": [
-    32,
-    36
-   ],
-   "7.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "fcabb6495d"
- },
- "e8u08": {
-  "read": "1bfec880a5",
-  "title": "Camday English Stage 8 · Unit 8: Storytelling",
-  "pages": 43,
-  "dir": "media/books/e8u08/",
-  "ext": "webp",
-  "pdf": "media/books/e8u08.pdf?v=bb9aefd0bf",
-  "v": "bb9aefd0bf",
-  "secs": {
-   "8.1": [
-    2,
-    6
-   ],
-   "8.2": [
-    7,
-    11
-   ],
-   "8.3": [
-    12,
-    16
-   ],
-   "8.4": [
-    17,
-    21
-   ],
-   "8.5": [
-    22,
-    26
-   ],
-   "8.6": [
-    27,
-    31
-   ],
-   "8.7": [
-    32,
-    36
-   ],
-   "8.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  }
- },
- "e8u09": {
-  "read": "29de2638b7",
-  "title": "Camday English Stage 8 · Unit 9: Music",
-  "pages": 43,
-  "dir": "media/books/e8u09/",
-  "ext": "webp",
-  "pdf": "media/books/e8u09.pdf?v=122d8664bf",
-  "v": "122d8664bf",
-  "secs": {
-   "9.1": [
-    2,
-    6
-   ],
-   "9.2": [
-    7,
-    11
-   ],
-   "9.3": [
-    12,
-    16
-   ],
-   "9.4": [
-    17,
-    21
-   ],
-   "9.5": [
-    22,
-    26
-   ],
-   "9.6": [
-    27,
-    31
-   ],
-   "9.7": [
-    32,
-    36
-   ],
-   "9.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  }
- },
- "e9u01": {
-  "read": "d40f3dce4d",
-  "title": "Camday English Stage 9 · Unit 1: Views and voices",
-  "pages": 43,
-  "dir": "media/books/e9u01/",
-  "ext": "webp",
-  "pdf": "media/books/e9u01.pdf?v=f35e11f7e1",
-  "v": "f35e11f7e1",
-  "secs": {
-   "1.1": [
-    2,
-    6
-   ],
-   "1.2": [
-    7,
-    11
-   ],
-   "1.3": [
-    12,
-    16
-   ],
-   "1.4": [
-    17,
-    21
-   ],
-   "1.5": [
-    22,
-    26
-   ],
-   "1.6": [
-    27,
-    31
-   ],
-   "1.7": [
-    32,
-    36
-   ],
-   "1.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  }
- },
- "e9u02": {
-  "title": "Camday English Stage 9 · Unit 2: Well-being",
-  "pages": 42,
-  "dir": "media/books/e9u02/",
-  "ext": "webp",
-  "pdf": "media/books/e9u02.pdf?v=00f8dee5f9",
-  "v": "00f8dee5f9",
-  "secs": {
-   "2.1": [
-    2,
-    6
-   ],
-   "2.2": [
-    7,
-    11
-   ],
-   "2.3": [
-    12,
-    15
-   ],
-   "2.4": [
-    16,
-    20
-   ],
-   "2.5": [
-    21,
-    25
-   ],
-   "2.6": [
-    26,
-    30
-   ],
-   "2.7": [
-    31,
-    35
-   ],
-   "2.9": [
-    36,
-    40
-   ],
-   "answers": [
-    41,
-    42
-   ]
-  },
-  "read": "e2df05b2ae"
- },
- "e9u03": {
-  "title": "Camday English Stage 9 · Unit 3: Tourism",
-  "pages": 43,
-  "dir": "media/books/e9u03/",
-  "ext": "webp",
-  "pdf": "media/books/e9u03.pdf?v=174d8e79ad",
-  "v": "174d8e79ad",
-  "secs": {
-   "3.1": [
-    2,
-    6
-   ],
-   "3.2": [
-    7,
-    11
-   ],
-   "3.3": [
-    12,
-    16
-   ],
-   "3.4": [
-    17,
-    21
-   ],
-   "3.5": [
-    22,
-    26
-   ],
-   "3.6": [
-    27,
-    31
-   ],
-   "3.7": [
-    32,
-    36
-   ],
-   "3.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "c2caa15c06"
- },
- "e9u04": {
-  "title": "Camday English Stage 9 · Unit 4: Science",
-  "pages": 43,
-  "dir": "media/books/e9u04/",
-  "ext": "webp",
-  "pdf": "media/books/e9u04.pdf?v=0683d7f1c4",
-  "v": "0683d7f1c4",
-  "secs": {
-   "4.1": [
-    2,
-    6
-   ],
-   "4.2": [
-    7,
-    11
-   ],
-   "4.3": [
-    12,
-    16
-   ],
-   "4.4": [
-    17,
-    21
-   ],
-   "4.5": [
-    22,
-    26
-   ],
-   "4.6": [
-    27,
-    31
-   ],
-   "4.7": [
-    32,
-    36
-   ],
-   "4.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "4459954976"
- },
- "e9u05": {
-  "title": "Camday English Stage 9 · Unit 5: Technology",
-  "pages": 43,
-  "dir": "media/books/e9u05/",
-  "ext": "webp",
-  "pdf": "media/books/e9u05.pdf?v=9c1013aa71",
-  "v": "9c1013aa71",
-  "secs": {
-   "5.1": [
-    2,
-    6
-   ],
-   "5.2": [
-    7,
-    11
-   ],
-   "5.3": [
-    12,
-    16
-   ],
-   "5.4": [
-    17,
-    21
-   ],
-   "5.5": [
-    22,
-    26
-   ],
-   "5.6": [
-    27,
-    31
-   ],
-   "5.7": [
-    32,
-    36
-   ],
-   "5.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "4b94d0e3a7"
- },
- "e9u06": {
-  "title": "Camday English Stage 9 · Unit 6: Rules and laws",
-  "pages": 43,
-  "dir": "media/books/e9u06/",
-  "ext": "webp",
-  "pdf": "media/books/e9u06.pdf?v=a62f0d5180",
-  "v": "a62f0d5180",
-  "secs": {
-   "6.1": [
-    2,
-    6
-   ],
-   "6.2": [
-    7,
-    11
-   ],
-   "6.3": [
-    12,
-    16
-   ],
-   "6.4": [
-    17,
-    21
-   ],
-   "6.5": [
-    22,
-    26
-   ],
-   "6.6": [
-    27,
-    31
-   ],
-   "6.7": [
-    32,
-    36
-   ],
-   "6.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "56ccd55bb7"
- },
- "e9u07": {
-  "read": "d1b756476c",
-  "title": "Camday English Stage 9 · Unit 7: Competition",
-  "pages": 43,
-  "dir": "media/books/e9u07/",
-  "ext": "webp",
-  "pdf": "media/books/e9u07.pdf?v=0e1a1ad19e",
-  "v": "0e1a1ad19e",
-  "secs": {
-   "7.1": [
-    2,
-    6
-   ],
-   "7.2": [
-    7,
-    11
-   ],
-   "7.3": [
-    12,
-    16
-   ],
-   "7.4": [
-    17,
-    21
-   ],
-   "7.5": [
-    22,
-    26
-   ],
-   "7.6": [
-    27,
-    31
-   ],
-   "7.7": [
-    32,
-    36
-   ],
-   "7.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  }
- },
- "e9u08": {
-  "title": "Camday English Stage 9 · Unit 8: The environment",
-  "pages": 43,
-  "dir": "media/books/e9u08/",
-  "ext": "webp",
-  "pdf": "media/books/e9u08.pdf?v=2dfc2a42eb",
-  "v": "2dfc2a42eb",
-  "secs": {
-   "8.1": [
-    2,
-    6
-   ],
-   "8.2": [
-    7,
-    11
-   ],
-   "8.3": [
-    12,
-    16
-   ],
-   "8.4": [
-    17,
-    21
-   ],
-   "8.5": [
-    22,
-    26
-   ],
-   "8.6": [
-    27,
-    31
-   ],
-   "8.7": [
-    32,
-    36
-   ],
-   "8.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  },
-  "read": "a4518bef90"
- },
- "e9u09": {
-  "read": "bee6e08bf6",
-  "title": "Camday English Stage 9 · Unit 9: Achievements and ambitions",
-  "pages": 43,
-  "dir": "media/books/e9u09/",
-  "ext": "webp",
-  "pdf": "media/books/e9u09.pdf?v=b2b2b7bade",
-  "v": "b2b2b7bade",
-  "secs": {
-   "9.1": [
-    2,
-    6
-   ],
-   "9.2": [
-    7,
-    11
-   ],
-   "9.3": [
-    12,
-    16
-   ],
-   "9.4": [
-    17,
-    21
-   ],
-   "9.5": [
-    22,
-    26
-   ],
-   "9.6": [
-    27,
-    31
-   ],
-   "9.7": [
-    32,
-    36
-   ],
-   "9.9": [
-    37,
-    41
-   ],
-   "answers": [
-    42,
-    43
-   ]
-  }
- },
- "e6u01": {
-  "title": "Camday English Stage 6 · Unit 1: My World",
-  "pages": 34,
-  "dir": "media/books/e6u01/",
-  "ext": "webp",
-  "pdf": "media/books/e6u01.pdf?v=7f51207c14",
-  "v": "7f51207c14",
-  "secs": {
-   "1.1": [
-    2,
-    6
-   ],
-   "1.2": [
-    7,
-    11
-   ],
-   "1.3": [
-    12,
-    16
-   ],
-   "1.4": [
-    17,
-    21
-   ],
-   "1.5": [
-    22,
-    27
-   ],
-   "1.6": [
-    28,
-    32
-   ],
-   "answers": [
-    33,
-    34
-   ]
-  },
-  "read": "f1cd832fb6"
- },
- "e6u02": {
-  "read": "0b400c554d",
-  "title": "Camday English Stage 6 · Unit 2: Sport",
-  "pages": 33,
-  "dir": "media/books/e6u02/",
-  "ext": "webp",
-  "pdf": "media/books/e6u02.pdf?v=93a93306f1",
-  "v": "93a93306f1",
-  "secs": {
-   "2.1": [
-    2,
-    6
-   ],
-   "2.2": [
-    7,
-    11
-   ],
-   "2.3": [
-    12,
-    16
-   ],
-   "2.4": [
-    17,
-    21
-   ],
-   "2.5": [
-    22,
-    26
-   ],
-   "2.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  }
- },
- "e6u03": {
-  "title": "Camday English Stage 6 · Unit 3: Nature",
-  "pages": 33,
-  "dir": "media/books/e6u03/",
-  "ext": "webp",
-  "pdf": "media/books/e6u03.pdf?v=a65e262c21",
-  "v": "a65e262c21",
-  "secs": {
-   "3.1": [
-    2,
-    6
-   ],
-   "3.2": [
-    7,
-    11
-   ],
-   "3.3": [
-    12,
-    16
-   ],
-   "3.4": [
-    17,
-    21
-   ],
-   "3.5": [
-    22,
-    26
-   ],
-   "3.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "750eff27d1"
- },
- "e6u04": {
-  "title": "Camday English Stage 6 · Unit 4: Technology",
-  "pages": 33,
-  "dir": "media/books/e6u04/",
-  "ext": "webp",
-  "pdf": "media/books/e6u04.pdf?v=96c93bc8c3",
-  "v": "96c93bc8c3",
-  "secs": {
-   "4.1": [
-    2,
-    6
-   ],
-   "4.2": [
-    7,
-    11
-   ],
-   "4.3": [
-    12,
-    16
-   ],
-   "4.4": [
-    17,
-    21
-   ],
-   "4.5": [
-    22,
-    26
-   ],
-   "4.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "6a241119ce"
- },
- "e6u05": {
-  "title": "Camday English Stage 6 · Unit 5: Money",
-  "pages": 33,
-  "dir": "media/books/e6u05/",
-  "ext": "webp",
-  "pdf": "media/books/e6u05.pdf?v=8af3ddf66f",
-  "v": "8af3ddf66f",
-  "secs": {
-   "5.1": [
-    2,
-    6
-   ],
-   "5.2": [
-    7,
-    11
-   ],
-   "5.3": [
-    12,
-    16
-   ],
-   "5.4": [
-    17,
-    21
-   ],
-   "5.5": [
-    22,
-    26
-   ],
-   "5.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "549095e933"
- },
- "e6u06": {
-  "title": "Camday English Stage 6 · Unit 6: Jobs",
-  "pages": 33,
-  "dir": "media/books/e6u06/",
-  "ext": "webp",
-  "pdf": "media/books/e6u06.pdf?v=eb9e1267c0",
-  "v": "eb9e1267c0",
-  "secs": {
-   "6.1": [
-    2,
-    6
-   ],
-   "6.2": [
-    7,
-    11
-   ],
-   "6.3": [
-    12,
-    16
-   ],
-   "6.4": [
-    17,
-    21
-   ],
-   "6.5": [
-    22,
-    26
-   ],
-   "6.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "d9c3191f94"
- },
- "e6u07": {
-  "title": "Camday English Stage 6 · Unit 7: Nature's Power",
-  "pages": 33,
-  "dir": "media/books/e6u07/",
-  "ext": "webp",
-  "pdf": "media/books/e6u07.pdf?v=c3ae4ebb43",
-  "v": "c3ae4ebb43",
-  "secs": {
-   "7.1": [
-    2,
-    6
-   ],
-   "7.2": [
-    7,
-    11
-   ],
-   "7.3": [
-    12,
-    16
-   ],
-   "7.4": [
-    17,
-    21
-   ],
-   "7.5": [
-    22,
-    26
-   ],
-   "7.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "44770accfa"
- },
- "e6u08": {
-  "title": "Camday English Stage 6 · Unit 8: Entertainment",
-  "pages": 33,
-  "dir": "media/books/e6u08/",
-  "ext": "webp",
-  "pdf": "media/books/e6u08.pdf?v=e359f8f6a2",
-  "v": "e359f8f6a2",
-  "secs": {
-   "8.1": [
-    2,
-    6
-   ],
-   "8.2": [
-    7,
-    11
-   ],
-   "8.3": [
-    12,
-    16
-   ],
-   "8.4": [
-    17,
-    21
-   ],
-   "8.5": [
-    22,
-    26
-   ],
-   "8.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "3a790bd761"
- },
- "e6u09": {
-  "title": "Camday English Stage 6 · Unit 9: Art and Creativity",
-  "pages": 33,
-  "dir": "media/books/e6u09/",
-  "ext": "webp",
-  "pdf": "media/books/e6u09.pdf?v=2d773019d2",
-  "v": "2d773019d2",
-  "secs": {
-   "9.1": [
-    2,
-    6
-   ],
-   "9.2": [
-    7,
-    11
-   ],
-   "9.3": [
-    12,
-    16
-   ],
-   "9.4": [
-    17,
-    21
-   ],
-   "9.5": [
-    22,
-    26
-   ],
-   "9.6": [
-    27,
-    31
-   ],
-   "answers": [
-    32,
-    33
-   ]
-  },
-  "read": "c45bb96255"
- },
- "s3u01": {
-  "read": "c36c9996e2",
-  "title": "Camday Science Stage 3 · Unit 1: Plants are living things",
-  "pages": 22,
-  "dir": "media/books/s3u01/",
-  "ext": "webp",
-  "pdf": "media/books/s3u01.pdf?v=0ef63d4fc9",
-  "v": "0ef63d4fc9",
-  "secs": {
-   "1.1": [
-    2,
-    4
-   ],
-   "1.2": [
-    5,
-    9
-   ],
-   "1.3": [
-    10,
     14
    ],
-   "1.4": [
-    15,
-    19
-   ],
-   "experiment": [
-    20,
-    21
-   ],
-   "answers": [
-    22,
-    22
-   ]
-  }
- },
- "s3u02": {
-  "read": "3d86fa9c6f",
-  "title": "Camday Science Stage 3 · Unit 2: Mixing materials",
-  "pages": 29,
-  "dir": "media/books/s3u02/",
-  "ext": "webp",
-  "pdf": "media/books/s3u02.pdf?v=a71261899b",
-  "v": "a71261899b",
-  "secs": {
-   "2.1": [
-    2,
-    6
-   ],
-   "2.2": [
-    7,
-    10
-   ],
-   "2.3": [
-    11,
-    15
-   ],
-   "2.4": [
-    16,
-    20
-   ],
-   "2.5": [
-    21,
-    25
-   ],
-   "experiment": [
-    26,
-    27
-   ],
-   "answers": [
-    28,
-    29
-   ]
-  }
- },
- "s3u03": {
-  "read": "400278aa08",
-  "title": "Camday Science Stage 3 · Unit 3: Light and shadows",
-  "pages": 22,
-  "dir": "media/books/s3u03/",
-  "ext": "webp",
-  "pdf": "media/books/s3u03.pdf?v=f55a578825",
-  "v": "f55a578825",
-  "secs": {
-   "3.1": [
-    2,
-    6
-   ],
-   "3.2": [
-    7,
-    11
-   ],
-   "3.3": [
-    12,
-    15
-   ],
    "3.4": [
-    16,
-    19
+    15,
+    18
    ],
-   "experiment": [
-    20,
-    21
+   "3.5": [
+    19,
+    22
+   ],
+   "3.6": [
+    23,
+    26
+   ],
+   "3.7": [
+    27,
+    30
+   ],
+   "3.9": [
+    31,
+    34
    ],
    "answers": [
-    22,
-    22
+    35,
+    36
    ]
   }
  },
- "s3u04": {
-  "read": "06f56d0fbf",
-  "title": "Camday Science Stage 3 · Unit 4: Staying alive",
-  "pages": 21,
-  "dir": "media/books/s3u04/",
+ "e7u04": {
+  "read": "5442fbff42",
+  "title": "Camday English Stage 7 · Unit 4: From A to B",
+  "pages": 36,
+  "dir": "media/books/e7u04/",
   "ext": "webp",
-  "pdf": "media/books/s3u04.pdf?v=9ed7439e0c",
-  "v": "9ed7439e0c",
+  "pdf": "media/books/e7u04.pdf?v=9c68f5e533",
+  "v": "9c68f5e533",
   "secs": {
    "4.1": [
     2,
@@ -6248,41 +4660,53 @@
    ],
    "4.2": [
     6,
-    9
+    10
    ],
    "4.3": [
-    10,
+    11,
     14
    ],
    "4.4": [
     15,
     18
    ],
-   "experiment": [
+   "4.5": [
     19,
-    20
+    22
+   ],
+   "4.6": [
+    23,
+    26
+   ],
+   "4.7": [
+    27,
+    30
+   ],
+   "4.9": [
+    31,
+    34
    ],
    "answers": [
-    21,
-    21
+    35,
+    36
    ]
   }
  },
- "s3u05": {
-  "read": "b4ccbd995e",
-  "title": "Camday Science Stage 3 · Unit 5: Forces and magnets",
-  "pages": 28,
-  "dir": "media/books/s3u05/",
+ "e7u05": {
+  "read": "68ac29b562",
+  "title": "Camday English Stage 7 · Unit 5: The great outdoors",
+  "pages": 37,
+  "dir": "media/books/e7u05/",
   "ext": "webp",
-  "pdf": "media/books/s3u05.pdf?v=fc72f07968",
-  "v": "fc72f07968",
+  "pdf": "media/books/e7u05.pdf?v=0fa98a221d",
+  "v": "0fa98a221d",
   "secs": {
    "5.1": [
     2,
-    6
+    5
    ],
    "5.2": [
-    7,
+    6,
     10
    ],
    "5.3": [
@@ -6291,14 +4715,1134 @@
    ],
    "5.4": [
     15,
+    18
+   ],
+   "5.5": [
+    19,
+    22
+   ],
+   "5.6": [
+    23,
+    27
+   ],
+   "5.7": [
+    28,
+    31
+   ],
+   "5.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e7u06": {
+  "read": "7b8ac97b97",
+  "title": "Camday English Stage 7 · Unit 6: Sports and games",
+  "pages": 35,
+  "dir": "media/books/e7u06/",
+  "ext": "webp",
+  "pdf": "media/books/e7u06.pdf?v=1dba8dbfe3",
+  "v": "1dba8dbfe3",
+  "secs": {
+   "6.1": [
+    2,
+    5
+   ],
+   "6.2": [
+    6,
+    9
+   ],
+   "6.3": [
+    10,
+    13
+   ],
+   "6.4": [
+    14,
+    17
+   ],
+   "6.5": [
+    18,
+    21
+   ],
+   "6.6": [
+    22,
+    25
+   ],
+   "6.7": [
+    26,
+    29
+   ],
+   "6.9": [
+    30,
+    33
+   ],
+   "answers": [
+    34,
+    35
+   ]
+  }
+ },
+ "e7u07": {
+  "read": "14dc5e4ef8",
+  "title": "Camday English Stage 7 · Unit 7: Success",
+  "pages": 35,
+  "dir": "media/books/e7u07/",
+  "ext": "webp",
+  "pdf": "media/books/e7u07.pdf?v=4a1eb76adf",
+  "v": "4a1eb76adf",
+  "secs": {
+   "7.1": [
+    2,
+    5
+   ],
+   "7.2": [
+    6,
+    9
+   ],
+   "7.3": [
+    10,
+    13
+   ],
+   "7.4": [
+    14,
+    17
+   ],
+   "7.5": [
+    18,
+    21
+   ],
+   "7.6": [
+    22,
+    25
+   ],
+   "7.7": [
+    26,
+    29
+   ],
+   "7.9": [
+    30,
+    33
+   ],
+   "answers": [
+    34,
+    35
+   ]
+  }
+ },
+ "e7u08": {
+  "read": "d975e21315",
+  "title": "Camday English Stage 7 · Unit 8: In the news",
+  "pages": 37,
+  "dir": "media/books/e7u08/",
+  "ext": "webp",
+  "pdf": "media/books/e7u08.pdf?v=5a8c148197",
+  "v": "5a8c148197",
+  "secs": {
+   "8.1": [
+    2,
+    6
+   ],
+   "8.2": [
+    7,
+    10
+   ],
+   "8.3": [
+    11,
+    14
+   ],
+   "8.4": [
+    15,
+    18
+   ],
+   "8.5": [
+    19,
+    22
+   ],
+   "8.6": [
+    23,
+    27
+   ],
+   "8.7": [
+    28,
+    31
+   ],
+   "8.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e7u09": {
+  "read": "2b591462dd",
+  "title": "Camday English Stage 7 · Unit 9: The digital world",
+  "pages": 37,
+  "dir": "media/books/e7u09/",
+  "ext": "webp",
+  "pdf": "media/books/e7u09.pdf?v=4e87f981ef",
+  "v": "4e87f981ef",
+  "secs": {
+   "9.1": [
+    2,
+    5
+   ],
+   "9.2": [
+    6,
+    9
+   ],
+   "9.3": [
+    10,
+    13
+   ],
+   "9.4": [
+    14,
+    17
+   ],
+   "9.5": [
+    18,
+    22
+   ],
+   "9.6": [
+    23,
+    26
+   ],
+   "9.7": [
+    27,
+    31
+   ],
+   "9.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e8u01": {
+  "read": "06d9a6e8e0",
+  "title": "Camday English Stage 8 · Unit 1: Languages of the world",
+  "pages": 37,
+  "dir": "media/books/e8u01/",
+  "ext": "webp",
+  "pdf": "media/books/e8u01.pdf?v=b3f4620e8b",
+  "v": "b3f4620e8b",
+  "secs": {
+   "1.1": [
+    2,
+    5
+   ],
+   "1.2": [
+    6,
+    10
+   ],
+   "1.3": [
+    11,
+    14
+   ],
+   "1.4": [
+    15,
+    19
+   ],
+   "1.5": [
+    20,
+    23
+   ],
+   "1.6": [
+    24,
+    27
+   ],
+   "1.7": [
+    28,
+    31
+   ],
+   "1.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e8u02": {
+  "read": "796a6a7ba4",
+  "title": "Camday English Stage 8 · Unit 2: Design and architecture",
+  "pages": 35,
+  "dir": "media/books/e8u02/",
+  "ext": "webp",
+  "pdf": "media/books/e8u02.pdf?v=17ed2aba69",
+  "v": "17ed2aba69",
+  "secs": {
+   "2.1": [
+    2,
+    5
+   ],
+   "2.2": [
+    6,
+    9
+   ],
+   "2.3": [
+    10,
+    13
+   ],
+   "2.4": [
+    14,
+    17
+   ],
+   "2.5": [
+    18,
+    21
+   ],
+   "2.6": [
+    22,
+    25
+   ],
+   "2.7": [
+    26,
+    29
+   ],
+   "2.9": [
+    30,
+    33
+   ],
+   "answers": [
+    34,
+    35
+   ]
+  }
+ },
+ "e8u03": {
+  "read": "b9f9d98b25",
+  "title": "Camday English Stage 8 · Unit 3: Living together",
+  "pages": 37,
+  "dir": "media/books/e8u03/",
+  "ext": "webp",
+  "pdf": "media/books/e8u03.pdf?v=54691a9fd9",
+  "v": "54691a9fd9",
+  "secs": {
+   "3.1": [
+    2,
+    5
+   ],
+   "3.2": [
+    6,
+    9
+   ],
+   "3.3": [
+    10,
+    13
+   ],
+   "3.4": [
+    14,
+    17
+   ],
+   "3.5": [
+    18,
+    21
+   ],
+   "3.6": [
+    22,
+    26
+   ],
+   "3.7": [
+    27,
+    31
+   ],
+   "3.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e8u04": {
+  "read": "d8804c93d3",
+  "title": "Camday English Stage 8 · Unit 4: Advertising",
+  "pages": 36,
+  "dir": "media/books/e8u04/",
+  "ext": "webp",
+  "pdf": "media/books/e8u04.pdf?v=363e37d625",
+  "v": "363e37d625",
+  "secs": {
+   "4.1": [
+    2,
+    5
+   ],
+   "4.2": [
+    6,
+    9
+   ],
+   "4.3": [
+    10,
+    13
+   ],
+   "4.4": [
+    14,
+    17
+   ],
+   "4.5": [
+    18,
+    21
+   ],
+   "4.6": [
+    22,
+    25
+   ],
+   "4.7": [
+    26,
+    29
+   ],
+   "4.9": [
+    30,
+    34
+   ],
+   "answers": [
+    35,
+    36
+   ]
+  }
+ },
+ "e8u05": {
+  "read": "8a24bf7c88",
+  "title": "Camday English Stage 8 · Unit 5: Natural resources",
+  "pages": 37,
+  "dir": "media/books/e8u05/",
+  "ext": "webp",
+  "pdf": "media/books/e8u05.pdf?v=9245cab991",
+  "v": "9245cab991",
+  "secs": {
+   "5.1": [
+    2,
+    5
+   ],
+   "5.2": [
+    6,
+    9
+   ],
+   "5.3": [
+    10,
+    14
+   ],
+   "5.4": [
+    15,
+    18
+   ],
+   "5.5": [
+    19,
+    22
+   ],
+   "5.6": [
+    23,
+    27
+   ],
+   "5.7": [
+    28,
+    31
+   ],
+   "5.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e8u06": {
+  "read": "a96992e338",
+  "title": "Camday English Stage 8 · Unit 6: Natural wonders",
+  "pages": 35,
+  "dir": "media/books/e8u06/",
+  "ext": "webp",
+  "pdf": "media/books/e8u06.pdf?v=1aa79a182d",
+  "v": "1aa79a182d",
+  "secs": {
+   "6.1": [
+    2,
+    5
+   ],
+   "6.2": [
+    6,
+    9
+   ],
+   "6.3": [
+    10,
+    13
+   ],
+   "6.4": [
+    14,
+    17
+   ],
+   "6.5": [
+    18,
+    21
+   ],
+   "6.6": [
+    22,
+    25
+   ],
+   "6.7": [
+    26,
+    29
+   ],
+   "6.9": [
+    30,
+    33
+   ],
+   "answers": [
+    34,
+    35
+   ]
+  }
+ },
+ "e8u07": {
+  "read": "3a78679504",
+  "title": "Camday English Stage 8 · Unit 7: Figures from the past",
+  "pages": 37,
+  "dir": "media/books/e8u07/",
+  "ext": "webp",
+  "pdf": "media/books/e8u07.pdf?v=0fc2b100b4",
+  "v": "0fc2b100b4",
+  "secs": {
+   "7.1": [
+    2,
+    6
+   ],
+   "7.2": [
+    7,
+    10
+   ],
+   "7.3": [
+    11,
+    14
+   ],
+   "7.4": [
+    15,
+    19
+   ],
+   "7.5": [
+    20,
+    23
+   ],
+   "7.6": [
+    24,
+    27
+   ],
+   "7.7": [
+    28,
+    31
+   ],
+   "7.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e8u08": {
+  "read": "6cfe414cef",
+  "title": "Camday English Stage 8 · Unit 8: Storytelling",
+  "pages": 36,
+  "dir": "media/books/e8u08/",
+  "ext": "webp",
+  "pdf": "media/books/e8u08.pdf?v=bc4d08f1af",
+  "v": "bc4d08f1af",
+  "secs": {
+   "8.1": [
+    2,
+    5
+   ],
+   "8.2": [
+    6,
+    9
+   ],
+   "8.3": [
+    10,
+    14
+   ],
+   "8.4": [
+    15,
+    18
+   ],
+   "8.5": [
+    19,
+    22
+   ],
+   "8.6": [
+    23,
+    26
+   ],
+   "8.7": [
+    27,
+    30
+   ],
+   "8.9": [
+    31,
+    34
+   ],
+   "answers": [
+    35,
+    36
+   ]
+  }
+ },
+ "e8u09": {
+  "read": "44344f17b4",
+  "title": "Camday English Stage 8 · Unit 9: Music",
+  "pages": 37,
+  "dir": "media/books/e8u09/",
+  "ext": "webp",
+  "pdf": "media/books/e8u09.pdf?v=837f9c5107",
+  "v": "837f9c5107",
+  "secs": {
+   "9.1": [
+    2,
+    5
+   ],
+   "9.2": [
+    6,
+    9
+   ],
+   "9.3": [
+    10,
+    13
+   ],
+   "9.4": [
+    14,
+    17
+   ],
+   "9.5": [
+    18,
+    22
+   ],
+   "9.6": [
+    23,
+    26
+   ],
+   "9.7": [
+    27,
+    30
+   ],
+   "9.9": [
+    31,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e9u01": {
+  "read": "ee43e145d5",
+  "title": "Camday English Stage 9 · Unit 1: Views and voices",
+  "pages": 36,
+  "dir": "media/books/e9u01/",
+  "ext": "webp",
+  "pdf": "media/books/e9u01.pdf?v=902c50c08f",
+  "v": "902c50c08f",
+  "secs": {
+   "1.1": [
+    2,
+    5
+   ],
+   "1.2": [
+    6,
+    9
+   ],
+   "1.3": [
+    10,
+    14
+   ],
+   "1.4": [
+    15,
+    18
+   ],
+   "1.5": [
+    19,
+    22
+   ],
+   "1.6": [
+    23,
+    26
+   ],
+   "1.7": [
+    27,
+    30
+   ],
+   "1.9": [
+    31,
+    34
+   ],
+   "answers": [
+    35,
+    36
+   ]
+  }
+ },
+ "e9u02": {
+  "read": "6334018ce1",
+  "title": "Camday English Stage 9 · Unit 2: Well-being",
+  "pages": 35,
+  "dir": "media/books/e9u02/",
+  "ext": "webp",
+  "pdf": "media/books/e9u02.pdf?v=05db56c5b2",
+  "v": "05db56c5b2",
+  "secs": {
+   "2.1": [
+    2,
+    5
+   ],
+   "2.2": [
+    6,
+    9
+   ],
+   "2.3": [
+    10,
+    13
+   ],
+   "2.4": [
+    14,
+    17
+   ],
+   "2.5": [
+    18,
+    21
+   ],
+   "2.6": [
+    22,
+    25
+   ],
+   "2.7": [
+    26,
+    29
+   ],
+   "2.9": [
+    30,
+    33
+   ],
+   "answers": [
+    34,
+    35
+   ]
+  }
+ },
+ "e9u03": {
+  "read": "da284973e1",
+  "title": "Camday English Stage 9 · Unit 3: Tourism",
+  "pages": 37,
+  "dir": "media/books/e9u03/",
+  "ext": "webp",
+  "pdf": "media/books/e9u03.pdf?v=a448cc11d3",
+  "v": "a448cc11d3",
+  "secs": {
+   "3.1": [
+    2,
+    5
+   ],
+   "3.2": [
+    6,
+    10
+   ],
+   "3.3": [
+    11,
+    14
+   ],
+   "3.4": [
+    15,
+    18
+   ],
+   "3.5": [
+    19,
+    22
+   ],
+   "3.6": [
+    23,
+    26
+   ],
+   "3.7": [
+    27,
+    30
+   ],
+   "3.9": [
+    31,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e9u04": {
+  "read": "3b736261ea",
+  "title": "Camday English Stage 9 · Unit 4: Science",
+  "pages": 36,
+  "dir": "media/books/e9u04/",
+  "ext": "webp",
+  "pdf": "media/books/e9u04.pdf?v=3c05edb66a",
+  "v": "3c05edb66a",
+  "secs": {
+   "4.1": [
+    2,
+    6
+   ],
+   "4.2": [
+    7,
+    10
+   ],
+   "4.3": [
+    11,
+    14
+   ],
+   "4.4": [
+    15,
+    18
+   ],
+   "4.5": [
+    19,
+    22
+   ],
+   "4.6": [
+    23,
+    26
+   ],
+   "4.7": [
+    27,
+    30
+   ],
+   "4.9": [
+    31,
+    34
+   ],
+   "answers": [
+    35,
+    36
+   ]
+  }
+ },
+ "e9u05": {
+  "read": "fda576ce93",
+  "title": "Camday English Stage 9 · Unit 5: Technology",
+  "pages": 38,
+  "dir": "media/books/e9u05/",
+  "ext": "webp",
+  "pdf": "media/books/e9u05.pdf?v=505688e8e2",
+  "v": "505688e8e2",
+  "secs": {
+   "5.1": [
+    2,
+    6
+   ],
+   "5.2": [
+    7,
+    11
+   ],
+   "5.3": [
+    12,
+    15
+   ],
+   "5.4": [
+    16,
     19
    ],
    "5.5": [
     20,
-    24
+    23
    ],
-   "experiment": [
-    25,
+   "5.6": [
+    24,
+    27
+   ],
+   "5.7": [
+    28,
+    31
+   ],
+   "5.9": [
+    32,
+    36
+   ],
+   "answers": [
+    37,
+    38
+   ]
+  }
+ },
+ "e9u06": {
+  "read": "e6d638e0af",
+  "title": "Camday English Stage 9 · Unit 6: Rules and laws",
+  "pages": 39,
+  "dir": "media/books/e9u06/",
+  "ext": "webp",
+  "pdf": "media/books/e9u06.pdf?v=2ed7cd2310",
+  "v": "2ed7cd2310",
+  "secs": {
+   "6.1": [
+    2,
+    5
+   ],
+   "6.2": [
+    6,
+    9
+   ],
+   "6.3": [
+    10,
+    14
+   ],
+   "6.4": [
+    15,
+    18
+   ],
+   "6.5": [
+    19,
+    22
+   ],
+   "6.6": [
+    23,
+    27
+   ],
+   "6.7": [
+    28,
+    32
+   ],
+   "6.9": [
+    33,
+    37
+   ],
+   "answers": [
+    38,
+    39
+   ]
+  }
+ },
+ "e9u07": {
+  "read": "84a21921f5",
+  "title": "Camday English Stage 9 · Unit 7: Competition",
+  "pages": 39,
+  "dir": "media/books/e9u07/",
+  "ext": "webp",
+  "pdf": "media/books/e9u07.pdf?v=5338244905",
+  "v": "5338244905",
+  "secs": {
+   "7.1": [
+    2,
+    6
+   ],
+   "7.2": [
+    7,
+    10
+   ],
+   "7.3": [
+    11,
+    14
+   ],
+   "7.4": [
+    15,
+    18
+   ],
+   "7.5": [
+    19,
+    22
+   ],
+   "7.6": [
+    23,
+    27
+   ],
+   "7.7": [
+    28,
+    32
+   ],
+   "7.9": [
+    33,
+    37
+   ],
+   "answers": [
+    38,
+    39
+   ]
+  }
+ },
+ "e9u08": {
+  "read": "75308b8f76",
+  "title": "Camday English Stage 9 · Unit 8: The environment",
+  "pages": 37,
+  "dir": "media/books/e9u08/",
+  "ext": "webp",
+  "pdf": "media/books/e9u08.pdf?v=7f1d1a5778",
+  "v": "7f1d1a5778",
+  "secs": {
+   "8.1": [
+    2,
+    5
+   ],
+   "8.2": [
+    6,
+    9
+   ],
+   "8.3": [
+    10,
+    14
+   ],
+   "8.4": [
+    15,
+    19
+   ],
+   "8.5": [
+    20,
+    23
+   ],
+   "8.6": [
+    24,
+    27
+   ],
+   "8.7": [
+    28,
+    31
+   ],
+   "8.9": [
+    32,
+    35
+   ],
+   "answers": [
+    36,
+    37
+   ]
+  }
+ },
+ "e9u09": {
+  "read": "cc593c034d",
+  "title": "Camday English Stage 9 · Unit 9: Achievements and ambitions",
+  "pages": 36,
+  "dir": "media/books/e9u09/",
+  "ext": "webp",
+  "pdf": "media/books/e9u09.pdf?v=86daefa81e",
+  "v": "86daefa81e",
+  "secs": {
+   "9.1": [
+    2,
+    5
+   ],
+   "9.2": [
+    6,
+    9
+   ],
+   "9.3": [
+    10,
+    13
+   ],
+   "9.4": [
+    14,
+    17
+   ],
+   "9.5": [
+    18,
+    21
+   ],
+   "9.6": [
+    22,
+    25
+   ],
+   "9.7": [
+    26,
+    30
+   ],
+   "9.9": [
+    31,
+    34
+   ],
+   "answers": [
+    35,
+    36
+   ]
+  }
+ },
+ "e6u01": {
+  "read": "cb52d5f471",
+  "title": "Camday English Stage 6 · Unit 1: My World",
+  "pages": 32,
+  "dir": "media/books/e6u01/",
+  "ext": "webp",
+  "pdf": "media/books/e6u01.pdf?v=a8af7a0f73",
+  "v": "a8af7a0f73",
+  "secs": {
+   "1.1": [
+    2,
+    6
+   ],
+   "1.2": [
+    7,
+    11
+   ],
+   "1.3": [
+    12,
+    16
+   ],
+   "1.4": [
+    17,
+    21
+   ],
+   "1.5": [
+    22,
+    26
+   ],
+   "1.6": [
+    27,
+    30
+   ],
+   "answers": [
+    31,
+    32
+   ]
+  }
+ },
+ "e6u02": {
+  "read": "57b158aa14",
+  "title": "Camday English Stage 6 · Unit 2: Sport",
+  "pages": 28,
+  "dir": "media/books/e6u02/",
+  "ext": "webp",
+  "pdf": "media/books/e6u02.pdf?v=c85cd1d55f",
+  "v": "c85cd1d55f",
+  "secs": {
+   "2.1": [
+    2,
+    5
+   ],
+   "2.2": [
+    6,
+    9
+   ],
+   "2.3": [
+    10,
+    13
+   ],
+   "2.4": [
+    14,
+    18
+   ],
+   "2.5": [
+    19,
+    22
+   ],
+   "2.6": [
+    23,
     26
    ],
    "answers": [
@@ -6307,45 +5851,501 @@
    ]
   }
  },
- "s3u06": {
-  "read": "2a72cdba39",
-  "title": "Camday Science Stage 3 · Unit 6: The Earth and the Moon",
-  "pages": 18,
-  "dir": "media/books/s3u06/",
+ "e6u03": {
+  "read": "d40d92d9c4",
+  "title": "Camday English Stage 6 · Unit 3: Nature",
+  "pages": 27,
+  "dir": "media/books/e6u03/",
   "ext": "webp",
-  "pdf": "media/books/s3u06.pdf?v=30583e046b",
-  "v": "30583e046b",
+  "pdf": "media/books/e6u03.pdf?v=429d459622",
+  "v": "429d459622",
+  "secs": {
+   "3.1": [
+    2,
+    5
+   ],
+   "3.2": [
+    6,
+    9
+   ],
+   "3.3": [
+    10,
+    13
+   ],
+   "3.4": [
+    14,
+    17
+   ],
+   "3.5": [
+    18,
+    21
+   ],
+   "3.6": [
+    22,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "e6u04": {
+  "read": "c05c46d358",
+  "title": "Camday English Stage 6 · Unit 4: Technology",
+  "pages": 28,
+  "dir": "media/books/e6u04/",
+  "ext": "webp",
+  "pdf": "media/books/e6u04.pdf?v=d2d7068a3e",
+  "v": "d2d7068a3e",
+  "secs": {
+   "4.1": [
+    2,
+    5
+   ],
+   "4.2": [
+    6,
+    10
+   ],
+   "4.3": [
+    11,
+    14
+   ],
+   "4.4": [
+    15,
+    18
+   ],
+   "4.5": [
+    19,
+    22
+   ],
+   "4.6": [
+    23,
+    26
+   ],
+   "answers": [
+    27,
+    28
+   ]
+  }
+ },
+ "e6u05": {
+  "read": "6f06b86910",
+  "title": "Camday English Stage 6 · Unit 5: Money",
+  "pages": 27,
+  "dir": "media/books/e6u05/",
+  "ext": "webp",
+  "pdf": "media/books/e6u05.pdf?v=16bb927088",
+  "v": "16bb927088",
+  "secs": {
+   "5.1": [
+    2,
+    5
+   ],
+   "5.2": [
+    6,
+    9
+   ],
+   "5.3": [
+    10,
+    13
+   ],
+   "5.4": [
+    14,
+    17
+   ],
+   "5.5": [
+    18,
+    21
+   ],
+   "5.6": [
+    22,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "e6u06": {
+  "read": "bcb76c8d31",
+  "title": "Camday English Stage 6 · Unit 6: Jobs",
+  "pages": 27,
+  "dir": "media/books/e6u06/",
+  "ext": "webp",
+  "pdf": "media/books/e6u06.pdf?v=4a57ffe34d",
+  "v": "4a57ffe34d",
   "secs": {
    "6.1": [
     2,
-    6
+    5
    ],
    "6.2": [
-    7,
-    11
+    6,
+    9
    ],
    "6.3": [
-    12,
-    15
+    10,
+    13
    ],
-   "experiment": [
-    16,
+   "6.4": [
+    14,
     17
    ],
-   "answers": [
+   "6.5": [
     18,
+    21
+   ],
+   "6.6": [
+    22,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "e6u07": {
+  "read": "287bbbee9e",
+  "title": "Camday English Stage 6 · Unit 7: Nature's Power",
+  "pages": 27,
+  "dir": "media/books/e6u07/",
+  "ext": "webp",
+  "pdf": "media/books/e6u07.pdf?v=b6fe7bb5af",
+  "v": "b6fe7bb5af",
+  "secs": {
+   "7.1": [
+    2,
+    5
+   ],
+   "7.2": [
+    6,
+    9
+   ],
+   "7.3": [
+    10,
+    13
+   ],
+   "7.4": [
+    14,
+    17
+   ],
+   "7.5": [
+    18,
+    21
+   ],
+   "7.6": [
+    22,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "e6u08": {
+  "read": "2b82e1048f",
+  "title": "Camday English Stage 6 · Unit 8: Entertainment",
+  "pages": 27,
+  "dir": "media/books/e6u08/",
+  "ext": "webp",
+  "pdf": "media/books/e6u08.pdf?v=ed23d890ab",
+  "v": "ed23d890ab",
+  "secs": {
+   "8.1": [
+    2,
+    5
+   ],
+   "8.2": [
+    6,
+    9
+   ],
+   "8.3": [
+    10,
+    13
+   ],
+   "8.4": [
+    14,
+    17
+   ],
+   "8.5": [
+    18,
+    21
+   ],
+   "8.6": [
+    22,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "e6u09": {
+  "read": "5f7c2f2aa4",
+  "title": "Camday English Stage 6 · Unit 9: Art and Creativity",
+  "pages": 27,
+  "dir": "media/books/e6u09/",
+  "ext": "webp",
+  "pdf": "media/books/e6u09.pdf?v=a6b3c5cab9",
+  "v": "a6b3c5cab9",
+  "secs": {
+   "9.1": [
+    2,
+    5
+   ],
+   "9.2": [
+    6,
+    9
+   ],
+   "9.3": [
+    10,
+    13
+   ],
+   "9.4": [
+    14,
+    17
+   ],
+   "9.5": [
+    18,
+    21
+   ],
+   "9.6": [
+    22,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "s3u01": {
+  "read": "54dcbdefa6",
+  "title": "Camday Science Stage 3 · Unit 1: Plants are living things",
+  "pages": 20,
+  "dir": "media/books/s3u01/",
+  "ext": "webp",
+  "pdf": "media/books/s3u01.pdf?v=91c9e6992a",
+  "v": "91c9e6992a",
+  "secs": {
+   "1.1": [
+    2,
+    4
+   ],
+   "1.2": [
+    5,
+    8
+   ],
+   "1.3": [
+    9,
+    13
+   ],
+   "1.4": [
+    14,
+    17
+   ],
+   "experiment": [
+    18,
+    19
+   ],
+   "answers": [
+    20,
+    20
+   ]
+  }
+ },
+ "s3u02": {
+  "read": "2f1ea52e11",
+  "title": "Camday Science Stage 3 · Unit 2: Mixing materials",
+  "pages": 26,
+  "dir": "media/books/s3u02/",
+  "ext": "webp",
+  "pdf": "media/books/s3u02.pdf?v=592f0eadb7",
+  "v": "592f0eadb7",
+  "secs": {
+   "2.1": [
+    2,
+    5
+   ],
+   "2.2": [
+    6,
+    9
+   ],
+   "2.3": [
+    10,
+    13
+   ],
+   "2.4": [
+    14,
     18
+   ],
+   "2.5": [
+    19,
+    22
+   ],
+   "experiment": [
+    23,
+    24
+   ],
+   "answers": [
+    25,
+    26
+   ]
+  }
+ },
+ "s3u03": {
+  "read": "92977fe4a7",
+  "title": "Camday Science Stage 3 · Unit 3: Light and shadows",
+  "pages": 20,
+  "dir": "media/books/s3u03/",
+  "ext": "webp",
+  "pdf": "media/books/s3u03.pdf?v=01f3d9bf39",
+  "v": "01f3d9bf39",
+  "secs": {
+   "3.1": [
+    2,
+    5
+   ],
+   "3.2": [
+    6,
+    9
+   ],
+   "3.3": [
+    10,
+    13
+   ],
+   "3.4": [
+    14,
+    17
+   ],
+   "experiment": [
+    18,
+    19
+   ],
+   "answers": [
+    20,
+    20
+   ]
+  }
+ },
+ "s3u04": {
+  "read": "d51d2b0529",
+  "title": "Camday Science Stage 3 · Unit 4: Staying alive",
+  "pages": 20,
+  "dir": "media/books/s3u04/",
+  "ext": "webp",
+  "pdf": "media/books/s3u04.pdf?v=c035d2a4e7",
+  "v": "c035d2a4e7",
+  "secs": {
+   "4.1": [
+    2,
+    5
+   ],
+   "4.2": [
+    6,
+    9
+   ],
+   "4.3": [
+    10,
+    13
+   ],
+   "4.4": [
+    14,
+    17
+   ],
+   "experiment": [
+    18,
+    19
+   ],
+   "answers": [
+    20,
+    20
+   ]
+  }
+ },
+ "s3u05": {
+  "read": "e46f6e15b4",
+  "title": "Camday Science Stage 3 · Unit 5: Forces and magnets",
+  "pages": 25,
+  "dir": "media/books/s3u05/",
+  "ext": "webp",
+  "pdf": "media/books/s3u05.pdf?v=593721e662",
+  "v": "593721e662",
+  "secs": {
+   "5.1": [
+    2,
+    5
+   ],
+   "5.2": [
+    6,
+    9
+   ],
+   "5.3": [
+    10,
+    13
+   ],
+   "5.4": [
+    14,
+    17
+   ],
+   "5.5": [
+    18,
+    21
+   ],
+   "experiment": [
+    22,
+    23
+   ],
+   "answers": [
+    24,
+    25
+   ]
+  }
+ },
+ "s3u06": {
+  "read": "7fce4d4775",
+  "title": "Camday Science Stage 3 · Unit 6: The Earth and the Moon",
+  "pages": 16,
+  "dir": "media/books/s3u06/",
+  "ext": "webp",
+  "pdf": "media/books/s3u06.pdf?v=502a2a78e7",
+  "v": "502a2a78e7",
+  "secs": {
+   "6.1": [
+    2,
+    5
+   ],
+   "6.2": [
+    6,
+    9
+   ],
+   "6.3": [
+    10,
+    13
+   ],
+   "experiment": [
+    14,
+    15
+   ],
+   "answers": [
+    16,
+    16
    ]
   }
  },
  "s4u01": {
-  "read": "c3a1aa8886",
+  "read": "1220bde483",
   "title": "Camday Science Stage 4 · Unit 1: Living things",
   "pages": 25,
   "dir": "media/books/s4u01/",
   "ext": "webp",
-  "pdf": "media/books/s4u01.pdf?v=775be58df9",
-  "v": "775be58df9",
+  "pdf": "media/books/s4u01.pdf?v=6f5079414b",
+  "v": "6f5079414b",
   "secs": {
    "1.1": [
     2,
@@ -6378,13 +6378,13 @@
   }
  },
  "s4u02": {
-  "read": "a7eda77d46",
+  "read": "7b03c93fe4",
   "title": "Camday Science Stage 4 · Unit 2: Energy",
   "pages": 23,
   "dir": "media/books/s4u02/",
   "ext": "webp",
-  "pdf": "media/books/s4u02.pdf?v=a01b7fa00e",
-  "v": "a01b7fa00e",
+  "pdf": "media/books/s4u02.pdf?v=44ee9ba677",
+  "v": "44ee9ba677",
   "secs": {
    "2.1": [
     2,
@@ -6392,10 +6392,10 @@
    ],
    "2.2": [
     6,
-    11
+    10
    ],
    "2.3": [
-    12,
+    11,
     15
    ],
    "2.4": [
@@ -6413,13 +6413,13 @@
   }
  },
  "s4u03": {
-  "read": "a17aa65f1f",
+  "read": "9135e3df7f",
   "title": "Camday Science Stage 4 · Unit 3: Materials",
-  "pages": 22,
+  "pages": 23,
   "dir": "media/books/s4u03/",
   "ext": "webp",
-  "pdf": "media/books/s4u03.pdf?v=eb371e2f9c",
-  "v": "eb371e2f9c",
+  "pdf": "media/books/s4u03.pdf?v=09159b642d",
+  "v": "09159b642d",
   "secs": {
    "3.1": [
     2,
@@ -6427,13 +6427,200 @@
    ],
    "3.2": [
     6,
-    9
+    10
    ],
    "3.3": [
+    11,
+    15
+   ],
+   "3.4": [
+    16,
+    20
+   ],
+   "experiment": [
+    21,
+    22
+   ],
+   "answers": [
+    23,
+    23
+   ]
+  }
+ },
+ "s4u04": {
+  "read": "491029a6ee",
+  "title": "Camday Science Stage 4 · Unit 4: Earth and its habitats",
+  "pages": 20,
+  "dir": "media/books/s4u04/",
+  "ext": "webp",
+  "pdf": "media/books/s4u04.pdf?v=b4917aa846",
+  "v": "b4917aa846",
+  "secs": {
+   "4.1": [
+    2,
+    5
+   ],
+   "4.2": [
+    6,
+    9
+   ],
+   "4.3": [
+    10,
+    13
+   ],
+   "4.4": [
+    14,
+    17
+   ],
+   "experiment": [
+    18,
+    19
+   ],
+   "answers": [
+    20,
+    20
+   ]
+  }
+ },
+ "s4u05": {
+  "read": "d0e8f72e0a",
+  "title": "Camday Science Stage 4 · Unit 5: Light",
+  "pages": 30,
+  "dir": "media/books/s4u05/",
+  "ext": "webp",
+  "pdf": "media/books/s4u05.pdf?v=c4925787ba",
+  "v": "c4925787ba",
+  "secs": {
+   "5.1": [
+    2,
+    5
+   ],
+   "5.2": [
+    6,
+    9
+   ],
+   "5.3": [
+    10,
+    13
+   ],
+   "5.4": [
+    14,
+    18
+   ],
+   "5.5": [
+    19,
+    22
+   ],
+   "5.6": [
+    23,
+    26
+   ],
+   "experiment": [
+    27,
+    28
+   ],
+   "answers": [
+    29,
+    30
+   ]
+  }
+ },
+ "s4u06": {
+  "read": "9bde0e23b8",
+  "title": "Camday Science Stage 4 · Unit 6: Electricity",
+  "pages": 27,
+  "dir": "media/books/s4u06/",
+  "ext": "webp",
+  "pdf": "media/books/s4u06.pdf?v=36363cb794",
+  "v": "36363cb794",
+  "secs": {
+   "6.1": [
+    2,
+    5
+   ],
+   "6.2": [
+    6,
+    9
+   ],
+   "6.3": [
     10,
     14
    ],
-   "3.4": [
+   "6.4": [
+    15,
+    18
+   ],
+   "6.5": [
+    19,
+    23
+   ],
+   "experiment": [
+    24,
+    25
+   ],
+   "answers": [
+    26,
+    27
+   ]
+  }
+ },
+ "s5u01": {
+  "read": "1821000ac3",
+  "title": "Camday Science Stage 5 · Unit 1: Life cycles of flowering plants",
+  "pages": 24,
+  "dir": "media/books/s5u01/",
+  "ext": "webp",
+  "pdf": "media/books/s5u01.pdf?v=0d20e715f7",
+  "v": "0d20e715f7",
+  "secs": {
+   "1.1": [
+    2,
+    6
+   ],
+   "1.2": [
+    7,
+    11
+   ],
+   "1.3": [
+    12,
+    16
+   ],
+   "1.4": [
+    17,
+    21
+   ],
+   "experiment": [
+    22,
+    23
+   ],
+   "answers": [
+    24,
+    24
+   ]
+  }
+ },
+ "s5u02": {
+  "read": "9e37386d77",
+  "title": "Camday Science Stage 5 · Unit 2: Sound",
+  "pages": 22,
+  "dir": "media/books/s5u02/",
+  "ext": "webp",
+  "pdf": "media/books/s5u02.pdf?v=a22bc8cd06",
+  "v": "a22bc8cd06",
+  "secs": {
+   "2.1": [
+    2,
+    5
+   ],
+   "2.2": [
+    6,
+    10
+   ],
+   "2.3": [
+    11,
+    14
+   ],
+   "2.4": [
     15,
     19
    ],
@@ -6447,64 +6634,91 @@
    ]
   }
  },
- "s4u04": {
-  "read": "792336e175",
-  "title": "Camday Science Stage 4 · Unit 4: Earth and its habitats",
-  "pages": 21,
-  "dir": "media/books/s4u04/",
+ "s5u03": {
+  "read": "eee8540093",
+  "title": "Camday Science Stage 5 · Unit 3: States and properties of matter",
+  "pages": 24,
+  "dir": "media/books/s5u03/",
   "ext": "webp",
-  "pdf": "media/books/s4u04.pdf?v=475b96622a",
-  "v": "475b96622a",
+  "pdf": "media/books/s5u03.pdf?v=055ee8d1c5",
+  "v": "055ee8d1c5",
   "secs": {
-   "4.1": [
+   "3.1": [
     2,
-    5
+    6
    ],
-   "4.2": [
-    6,
-    10
+   "3.2": [
+    7,
+    11
    ],
-   "4.3": [
-    11,
-    14
+   "3.3": [
+    12,
+    16
    ],
-   "4.4": [
-    15,
-    18
+   "3.4": [
+    17,
+    21
    ],
    "experiment": [
-    19,
-    20
+    22,
+    23
    ],
    "answers": [
-    21,
-    21
+    24,
+    24
    ]
   }
  },
- "s4u05": {
-  "read": "6353814b12",
-  "title": "Camday Science Stage 4 · Unit 5: Light",
-  "pages": 32,
-  "dir": "media/books/s4u05/",
+ "s5u04": {
+  "read": "c2a1b81be6",
+  "title": "Camday Science Stage 5 · Unit 4: The digestive system",
+  "pages": 13,
+  "dir": "media/books/s5u04/",
   "ext": "webp",
-  "pdf": "media/books/s4u05.pdf?v=3c3afdef49",
-  "v": "3c3afdef49",
+  "pdf": "media/books/s5u04.pdf?v=f1b4461db4",
+  "v": "f1b4461db4",
+  "secs": {
+   "4.1": [
+    2,
+    6
+   ],
+   "4.2": [
+    7,
+    10
+   ],
+   "experiment": [
+    11,
+    12
+   ],
+   "answers": [
+    13,
+    13
+   ]
+  }
+ },
+ "s5u05": {
+  "read": "636609370d",
+  "title": "Camday Science Stage 5 · Unit 5: Forces and magnetism",
+  "pages": 32,
+  "dir": "media/books/s5u05/",
+  "ext": "webp",
+  "pdf": "media/books/s5u05.pdf?v=c389269879",
+  "v": "c389269879",
   "secs": {
    "5.1": [
     2,
-    5
+    6
    ],
    "5.2": [
-    6,
+    7,
     10
    ],
    "5.3": [
     11,
-    15
+    16
    ],
    "5.4": [
-    16,
+    17,
     20
    ],
    "5.5": [
@@ -6525,263 +6739,49 @@
    ]
   }
  },
- "s4u06": {
-  "read": "6e00630dc3",
-  "title": "Camday Science Stage 4 · Unit 6: Electricity",
-  "pages": 29,
-  "dir": "media/books/s4u06/",
+ "s5u06": {
+  "read": "6351af08cd",
+  "title": "Camday Science Stage 5 · Unit 6: Seasons and adaptations",
+  "pages": 21,
+  "dir": "media/books/s5u06/",
   "ext": "webp",
-  "pdf": "media/books/s4u06.pdf?v=7bbc64eb3c",
-  "v": "7bbc64eb3c",
+  "pdf": "media/books/s5u06.pdf?v=c8c8d8f86c",
+  "v": "c8c8d8f86c",
   "secs": {
    "6.1": [
-    2,
-    6
-   ],
-   "6.2": [
-    7,
-    10
-   ],
-   "6.3": [
-    11,
-    15
-   ],
-   "6.4": [
-    16,
-    20
-   ],
-   "6.5": [
-    21,
-    25
-   ],
-   "experiment": [
-    26,
-    27
-   ],
-   "answers": [
-    28,
-    29
-   ]
-  }
- },
- "s5u01": {
-  "read": "072101015f",
-  "title": "Camday Science Stage 5 · Unit 1: Life cycles of flowering plants",
-  "pages": 25,
-  "dir": "media/books/s5u01/",
-  "ext": "webp",
-  "pdf": "media/books/s5u01.pdf?v=3930171f82",
-  "v": "3930171f82",
-  "secs": {
-   "1.1": [
-    2,
-    6
-   ],
-   "1.2": [
-    7,
-    11
-   ],
-   "1.3": [
-    12,
-    17
-   ],
-   "1.4": [
-    18,
-    22
-   ],
-   "experiment": [
-    23,
-    24
-   ],
-   "answers": [
-    25,
-    25
-   ]
-  }
- },
- "s5u02": {
-  "read": "4909e30d4a",
-  "title": "Camday Science Stage 5 · Unit 2: Sound",
-  "pages": 26,
-  "dir": "media/books/s5u02/",
-  "ext": "webp",
-  "pdf": "media/books/s5u02.pdf?v=924075b011",
-  "v": "924075b011",
-  "secs": {
-   "2.1": [
     2,
     5
    ],
-   "2.2": [
-    6,
-    11
-   ],
-   "2.3": [
-    12,
-    17
-   ],
-   "2.4": [
-    18,
-    23
-   ],
-   "experiment": [
-    24,
-    25
-   ],
-   "answers": [
-    26,
-    26
-   ]
-  }
- },
- "s5u03": {
-  "read": "b837b99e2f",
-  "title": "Camday Science Stage 5 · Unit 3: States and properties of matter",
-  "pages": 25,
-  "dir": "media/books/s5u03/",
-  "ext": "webp",
-  "pdf": "media/books/s5u03.pdf?v=e092c514ec",
-  "v": "e092c514ec",
-  "secs": {
-   "3.1": [
-    2,
-    6
-   ],
-   "3.2": [
-    7,
-    12
-   ],
-   "3.3": [
-    13,
-    17
-   ],
-   "3.4": [
-    18,
-    22
-   ],
-   "experiment": [
-    23,
-    24
-   ],
-   "answers": [
-    25,
-    25
-   ]
-  }
- },
- "s5u04": {
-  "read": "24e3115259",
-  "title": "Camday Science Stage 5 · Unit 4: The digestive system",
-  "pages": 14,
-  "dir": "media/books/s5u04/",
-  "ext": "webp",
-  "pdf": "media/books/s5u04.pdf?v=c3d7951b33",
-  "v": "c3d7951b33",
-  "secs": {
-   "4.1": [
-    2,
-    6
-   ],
-   "4.2": [
-    7,
-    11
-   ],
-   "experiment": [
-    12,
-    13
-   ],
-   "answers": [
-    14,
-    14
-   ]
-  }
- },
- "s5u05": {
-  "read": "3591352aba",
-  "title": "Camday Science Stage 5 · Unit 5: Forces and magnetism",
-  "pages": 34,
-  "dir": "media/books/s5u05/",
-  "ext": "webp",
-  "pdf": "media/books/s5u05.pdf?v=b7b47be38c",
-  "v": "b7b47be38c",
-  "secs": {
-   "5.1": [
-    2,
-    6
-   ],
-   "5.2": [
-    7,
-    10
-   ],
-   "5.3": [
-    11,
-    16
-   ],
-   "5.4": [
-    17,
-    21
-   ],
-   "5.5": [
-    22,
-    25
-   ],
-   "5.6": [
-    26,
-    30
-   ],
-   "experiment": [
-    31,
-    32
-   ],
-   "answers": [
-    33,
-    34
-   ]
-  }
- },
- "s5u06": {
-  "read": "9146ed4193",
-  "title": "Camday Science Stage 5 · Unit 6: Seasons and adaptations",
-  "pages": 24,
-  "dir": "media/books/s5u06/",
-  "ext": "webp",
-  "pdf": "media/books/s5u06.pdf?v=20077c1a74",
-  "v": "20077c1a74",
-  "secs": {
-   "6.1": [
-    2,
-    6
-   ],
    "6.2": [
-    7,
-    11
+    6,
+    9
    ],
    "6.3": [
-    12,
-    15
+    10,
+    13
    ],
    "6.4": [
-    16,
-    21
+    14,
+    18
    ],
    "experiment": [
-    22,
-    23
+    19,
+    20
    ],
    "answers": [
-    24,
-    24
+    21,
+    21
    ]
   }
  },
  "s6u01": {
-  "read": "d1b18be281",
+  "read": "a0417ee574",
   "title": "Camday Science Stage 6 · Unit 1: The human body",
-  "pages": 28,
+  "pages": 26,
   "dir": "media/books/s6u01/",
   "ext": "webp",
-  "pdf": "media/books/s6u01.pdf?v=5cd8f0b50a",
-  "v": "5cd8f0b50a",
+  "pdf": "media/books/s6u01.pdf?v=ce37dbe870",
+  "v": "ce37dbe870",
   "secs": {
    "1.1": [
     2,
@@ -6789,34 +6789,34 @@
    ],
    "1.2": [
     7,
-    13
+    12
    ],
    "1.3": [
-    14,
-    19
+    13,
+    17
    ],
    "1.4": [
-    20,
-    25
+    18,
+    23
    ],
    "experiment": [
-    26,
-    27
+    24,
+    25
    ],
    "answers": [
-    28,
-    28
+    26,
+    26
    ]
   }
  },
  "s6u02": {
-  "read": "659253546b",
+  "read": "a81025116c",
   "title": "Camday Science Stage 6 · Unit 2: Materials: properties and changes",
-  "pages": 27,
+  "pages": 26,
   "dir": "media/books/s6u02/",
   "ext": "webp",
-  "pdf": "media/books/s6u02.pdf?v=d7829ae530",
-  "v": "d7829ae530",
+  "pdf": "media/books/s6u02.pdf?v=1a23ca64c6",
+  "v": "1a23ca64c6",
   "secs": {
    "2.1": [
     2,
@@ -6832,41 +6832,103 @@
    ],
    "2.4": [
     19,
-    24
+    23
    ],
    "experiment": [
-    25,
-    26
+    24,
+    25
    ],
    "answers": [
-    27,
-    27
+    26,
+    26
    ]
   }
  },
  "s6u03": {
-  "read": "47b7bb1b24",
+  "read": "30e3f846c3",
   "title": "Camday Science Stage 6 · Unit 3: Rocks, the rock cycle and soil",
-  "pages": 25,
+  "pages": 21,
   "dir": "media/books/s6u03/",
   "ext": "webp",
-  "pdf": "media/books/s6u03.pdf?v=bf98abdb58",
-  "v": "bf98abdb58",
+  "pdf": "media/books/s6u03.pdf?v=a0b29c429e",
+  "v": "a0b29c429e",
   "secs": {
    "3.1": [
     2,
-    7
+    6
    ],
    "3.2": [
+    7,
+    10
+   ],
+   "3.3": [
+    11,
+    14
+   ],
+   "3.4": [
+    15,
+    18
+   ],
+   "experiment": [
+    19,
+    20
+   ],
+   "answers": [
+    21,
+    21
+   ]
+  }
+ },
+ "s6u04": {
+  "read": "054b8641ca",
+  "title": "Camday Science Stage 6 · Unit 4: Food chains and food webs",
+  "pages": 14,
+  "dir": "media/books/s6u04/",
+  "ext": "webp",
+  "pdf": "media/books/s6u04.pdf?v=3b39fa5d69",
+  "v": "3b39fa5d69",
+  "secs": {
+   "4.1": [
+    2,
+    6
+   ],
+   "4.2": [
+    7,
+    11
+   ],
+   "experiment": [
+    12,
+    13
+   ],
+   "answers": [
+    14,
+    14
+   ]
+  }
+ },
+ "s6u05": {
+  "read": "1b2f372e85",
+  "title": "Camday Science Stage 6 · Unit 5: Forces and electricity",
+  "pages": 25,
+  "dir": "media/books/s6u05/",
+  "ext": "webp",
+  "pdf": "media/books/s6u05.pdf?v=aebb004659",
+  "v": "aebb004659",
+  "secs": {
+   "5.1": [
+    2,
+    7
+   ],
+   "5.2": [
     8,
     12
    ],
-   "3.3": [
+   "5.3": [
     13,
-    17
+    16
    ],
-   "3.4": [
-    18,
+   "5.4": [
+    17,
     22
    ],
    "experiment": [
@@ -6879,96 +6941,34 @@
    ]
   }
  },
- "s6u04": {
-  "read": "afccaac640",
-  "title": "Camday Science Stage 6 · Unit 4: Food chains and food webs",
-  "pages": 15,
-  "dir": "media/books/s6u04/",
-  "ext": "webp",
-  "pdf": "media/books/s6u04.pdf?v=886dcedd79",
-  "v": "886dcedd79",
-  "secs": {
-   "4.1": [
-    2,
-    7
-   ],
-   "4.2": [
-    8,
-    12
-   ],
-   "experiment": [
-    13,
-    14
-   ],
-   "answers": [
-    15,
-    15
-   ]
-  }
- },
- "s6u05": {
-  "read": "bbef3d785d",
-  "title": "Camday Science Stage 6 · Unit 5: Forces and electricity",
-  "pages": 27,
-  "dir": "media/books/s6u05/",
-  "ext": "webp",
-  "pdf": "media/books/s6u05.pdf?v=902698f15b",
-  "v": "902698f15b",
-  "secs": {
-   "5.1": [
-    2,
-    7
-   ],
-   "5.2": [
-    8,
-    13
-   ],
-   "5.3": [
-    14,
-    18
-   ],
-   "5.4": [
-    19,
-    24
-   ],
-   "experiment": [
-    25,
-    26
-   ],
-   "answers": [
-    27,
-    27
-   ]
-  }
- },
  "s6u06": {
-  "read": "90986b8293",
+  "read": "c7af422fda",
   "title": "Camday Science Stage 6 · Unit 6: Light and the Solar System",
-  "pages": 20,
+  "pages": 18,
   "dir": "media/books/s6u06/",
   "ext": "webp",
-  "pdf": "media/books/s6u06.pdf?v=ad83e5f71a",
-  "v": "ad83e5f71a",
+  "pdf": "media/books/s6u06.pdf?v=3d4fb880c1",
+  "v": "3d4fb880c1",
   "secs": {
    "6.1": [
     2,
-    7
+    6
    ],
    "6.2": [
-    8,
-    12
+    7,
+    11
    ],
    "6.3": [
-    13,
-    17
+    12,
+    15
    ],
    "experiment": [
-    18,
-    19
+    16,
+    17
    ],
    "answers": [
-    20,
-    20
+    18,
+    18
    ]
   }
  }
