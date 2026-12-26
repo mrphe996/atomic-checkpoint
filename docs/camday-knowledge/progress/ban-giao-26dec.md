@@ -95,7 +95,7 @@ Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching�
 
 | Việc | Vì sao | Cần gì |
 |---|---|---|
-| 51 phim có giọng mới (mục 9) chưa vào kho thử | Chờ tải lên | Thầy Nghĩa tải thư mục `CamDay-phim-giong-moi-chon-het` |
+| 51 phim có giọng mới (mục 9) chưa vào kho thử | Đã tải lên và lên bản chính (26/12) | – |
 | Bốn phim của mục 9 đổi hình quá 30 s hoặc 15% | Một dòng chữ sửa đứng lâu trên hình | Thầy Nghĩa duyệt riêng |
 | Sáu phim Science vượt 30 s hoặc 15% | Vượt mức cho phép | Thầy Nghĩa |
 | T02, câu về máu ở Science 8 2.3 | Lệnh yêu cầu giáo viên duyệt | Giáo viên môn |
@@ -169,8 +169,8 @@ Làm theo thứ tự ưu tiên trong bản nghiệm thu. Chỉ trên nhánh th�
 | Cùng loại ở nơi khác | 103 câu giải thích gõ tay khác trong phim Science 7–9 chấm theo từ khoá: “khối lượng đổi, trọng lượng giữ nguyên” được đủ điểm | Có đủ từ khoá thì học sinh chọn một trong ba câu xem mình muốn nói câu nào. Không dùng AI, không mất lượt (KEY-WORDS-01) | Một người đọc độc lập soát 103 dòng: 21 dòng có lỗi, đã sửa hết. `e2e_reason_step` 50/50 |
 | ESL 2 4.5 và 6.2: lời giảng nói về thời tiết, hamster, chim, sai số bài | Phim của khoá Stage 2 cũ đứng trong bài khác chủ đề | Đoạn cuối hai phim thu và vẽ lại, đúng giọng của phim, đúng số bài. Ở 6.2 câu mời viết cũ giữ nguyên, thêm “Or write a sentence with cricket.” (OLD-LESSON-01). 413 ký tự | Đoạn đổi: 4.5 giây 145,6–161,8 (10%); 6.2 giây 61,7–66,2 và 150,1–165,6 (20 s, 12%). Mọi hình khác được chép nguyên |
 | Science 7 Unit 14: chạm Mặt Trăng là xong nguyệt thực | Cả quỹ đạo là một chỗ đặt; điểm giữa của chỗ đó là Trái Đất, tính ra góc 0, tức “trong bóng Trái Đất”. Chạm lần hai vào chính Mặt Trăng kéo nó theo đầu ngón tay | Trên Trái Đất không phải chỗ đặt; chạm lần hai là đặt xuống đúng chỗ cũ, cho cả 78 thí nghiệm; Safari không còn tự đưa vật vào giữa (XP-MIDDLE-01) | Tái hiện bốn đường đi sai, sau sửa không đường nào xong. `e2e_exp` chạm 78/78 có thêm hai câu hỏi mới, nằm ngang 13/13, bàn phím 78/78. Kiểm độc lập 890 lượt chạm quanh Mặt Trăng: không lần nào ra nhật thực hay nguyệt thực sai |
-| Bốn phim chưa đúng bản mới | 51 phim của mục 9 chưa lên kho thử nên cổng phát bản ngay trước | Không có gì để sửa trong mã. Thư mục tải lên nay có 53 phim | Chờ tải lên |
-| Tài khoản có quyền và khoá chấm Unit Test thật | Chưa có tài khoản thử đăng nhập được | – | Cần thầy Nghĩa hoặc Codex |
-| Đưa lên môi trường phát hành | Chưa được duyệt | – | Cần thầy Nghĩa duyệt từng mục |
+| Bốn phim chưa đúng bản mới | 51 phim của mục 9 chưa lên kho thử nên cổng phát bản ngay trước | Không có gì để sửa trong mã. Thầy tải xong 53 phim ngày 26/12 | Từng tệp trùng bản gốc; 58/58 phim học thử mở đúng bản mới |
+| Tài khoản có quyền và khoá chấm Unit Test thật | Chưa có tài khoản thử đăng nhập được | Lập một tài khoản mới trên bản thử, đi hết đường qua máy chủ thật | Chưa đồng ý: 403; chưa có khoá: 402; còn thiếu bài: 409; đủ bài: vào thi, nộp, có điểm và câu ôn. Phim của khoá đã có mở, khoá khác không. Thấy thêm và sửa một lỗi: máy chủ giữ danh sách câu cũ của 98 bài Science 3–6 (PACK-LISTS-01) |
+| Đưa lên môi trường phát hành | Chưa được duyệt | Thầy Nghĩa cho đưa hết lên (26/12 23:18 giờ Tokyo); bản chính đổi lúc 22:28 giờ Việt Nam | `coordination.md` mục 26 |
 
 Chưa sửa: khoảng 1 880 câu giải thích gõ tay trong Practice chỉ có rào chắn với các câu sai đã lưu. 77 phim khác còn đọc số bài cũ ở lời chào cuối; trên hình đã có dòng “This is lesson …”.
