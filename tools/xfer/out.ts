@@ -36,7 +36,8 @@ Deno.serve(async (req) => {
     const res = await fetch(`${URL0}/storage/v1/object/sealed/units.enc`, { headers: auth }); if (!res.ok) throw new Error('fetch ' + res.status);
     const raw = b64(await res.text()), dk = await crypto.subtle.importKey('raw', b64(await unitsKey()), 'AES-GCM', false, ['decrypt']);
     const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, dk, raw.slice(12));
-    const U = JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    const text = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); if (q.get('what') === 'pack') return sealed(text);
+    const U = JSON.parse(text);
     return sealed(JSON.stringify(Object.fromEntries(Object.entries(U).filter(([k]) => UNIT.test(k)))));
   } catch (e) { return Response.json({ error: String((e as Error).message || e) }, { status: 500 }); }
 });
