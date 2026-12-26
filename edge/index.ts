@@ -9,9 +9,13 @@ import { handle as aiMark } from '__LIB__/ai-mark.js';
 import { handle as challenge } from '__LIB__/challenge.js';
 import { handle as speak } from '__LIB__/speak.js';
 import { G, setUnits, getUser } from '__LIB__/supa.js';
+import LESSONS from '__LIB__/lessons.js';
 import * as KEYS from '__UNITS__';
 const { UNITS } = KEYS;
 const openSealed = (KEYS as { openSealed?: (u: string) => Promise<Uint8Array> }).openSealed;   // sealed builds only
+// the lists of lesson questions come with the code: the copy in the sealed pack was older, and lessons that had got new questions kept their learners out of the Unit Test (PACK-LISTS-01)
+// deno-lint-ignore no-explicit-any
+for (const [u, sections] of Object.entries(LESSONS)) if ((UNITS as any)[u]) (UNITS as any)[u].content = { ...(UNITS as any)[u].content, sections };
 setUnits(UNITS);
 
 const ROUTES: Record<string, (req: unknown) => Promise<[number, unknown, Record<string, string>?]>> = { 'submit-test': submitTest, 'start-test': startTest, marking, account, admin, 'ai-mark': aiMark, challenge, speak };

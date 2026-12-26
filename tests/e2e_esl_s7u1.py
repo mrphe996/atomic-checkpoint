@@ -42,7 +42,7 @@ with sync_playwright() as p:
         # --- Alice grammar video: plays with English captions; the mid-video question stops it
         reload(pg); pg.evaluate("location.hash='v-1-2'"); pg.wait_for_timeout(2000)
         vi = pg.evaluate("(() => { const v = document.querySelector('video'); const s = Core.sec('1.2'); return [v && v.currentSrc || v && v.src || '', (s.lv.captions || []).length, Math.round(s.lv.dur), s.stops.map(x => s.lv.times[x.id])]; })()")
-        ok('e7/1-2.mp4' in vi[0] and vi[1] > 50 and vi[2] >= 360 and all(vi[3]), f'V1 {name}: lesson 1.2 plays the Alice grammar video ({vi[2]} s, {vi[1]} English captions, pause questions at {vi[3]})')
+        ok(re.search(r'e7/1-2(-\d)?\.mp4', vi[0]) and vi[1] > 50 and vi[2] >= 360 and all(vi[3]), f'V1 {name}: lesson 1.2 plays the Alice grammar video ({vi[2]} s, {vi[1]} English captions, pause questions at {vi[3]})')
         pg.evaluate("(async () => { const v = document.querySelector('video'); v.muted = true; v.currentTime = Core.sec('1.2').lv.times['1.2-k1'] - 1.5; try { await v.play(); } catch (e) {} })()"); pg.wait_for_timeout(4000)
         ok(pg.query_selector('.card.stop') is not None and pg.evaluate("document.querySelector('video').paused"), f'V2 {name}: the video stops at the mid-video question')
         # --- strict typed grammar, practice open without watching a video first
