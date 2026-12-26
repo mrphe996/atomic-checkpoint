@@ -83,16 +83,16 @@ The cat has soft fur.
 The hamster sleeps in its cage.
 
 22
-00:00:56,290 --> 00:00:57,150
+00:00:56,290 --> 00:00:57,030
 Your turn.
 
 23
-00:00:57,200 --> 00:01:00,450
-Pause the video and write about a pet.
+00:00:57,080 --> 00:01:01,650
+Pause the video and write your own sentence with hamster.
 
 24
-00:01:00,500 --> 00:01:06,140
-It can be a cricket!
+00:01:01,700 --> 00:01:06,140
+Or write a sentence with cricket.
 
 25
 00:01:06,190 --> 00:01:08,110

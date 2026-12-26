@@ -172,7 +172,7 @@
       });
       g.addEventListener('pointerup', e => {
         if (!start) return; const p = pt(e); start = null; g.classList.remove('xp-lift'); lit(null);
-        if (!moved) { if (!it.tap || it.tap() === false) choose(it); return; }
+        if (!moved) { it.at = [e.clientX, e.clientY]; if (!it.tap || it.tap() === false) choose(it); return; }
         const t = hit(p.x, p.y, it); if (t) dropOn(it, t); else it.back();
       });
       g.addEventListener('pointercancel', () => { if (!start) return; start = null; g.classList.remove('xp-lift'); lit(null); if (moved) it.back(); });   // the phone takes the finger away: a pinch, a call
@@ -202,7 +202,7 @@
       let down = false;
       a.addEventListener('pointerdown', () => { down = true; });
       a.addEventListener('mousedown', e => { if (!down) e.preventDefault(); });   // Safari: the mouse events of the tap that picked the thing up come to the place that now lies over it; the focus would carry the thing away
-      a.addEventListener('click', async e => { if (!down && e.detail) return; const r = held.g.getBoundingClientRect(); if (down && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) return choose(held);   // a second tap on the thing itself, where it lies in this place: put down as it was
+      a.addEventListener('click', async e => { if (!down && e.detail) return; const r = held.g.getBoundingClientRect(), from = held.at || [-99, -99]; if (down && (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom || Math.hypot(e.clientX - from[0], e.clientY - from[1]) <= 12)) return choose(held);   // a second tap on the thing, or where it was picked up (a finger beside it counts too): put down as it was
         const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: the end of the tap that picked the thing up
       a.addEventListener('focus', () => { if (!down) held.place(...mid); }); a.addEventListener('keydown', e => keys(e, () => rest(free())));
       return a;

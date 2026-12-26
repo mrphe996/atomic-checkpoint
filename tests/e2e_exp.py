@@ -92,6 +92,12 @@ async def play(pg, touch, mode, k):
                 once.add(s['label']); low = await pg.evaluate('Math.min(12, __t.getBoundingClientRect().height * .25)'); await tap([s['a'][0] + low, s['a'][1] + low]); await until('!X.held()'); await pg.evaluate('X.still()'); now = await pg.evaluate('X.mid(__t)')
                 if await pg.evaluate('X.ok()') > was or math.dist(before, now) > 3: return f"two taps on the {s['label']} are not nothing: {[round(v) for v in before + now]} | {await pg.evaluate('X.msg()')}"
                 continue
+            if (s['label'], s['goal']) not in once:   # and both taps a finger's width under it, where the first one still picks it up (26 Dec: a lunar eclipse from two taps under the Moon)
+                once.add((s['label'], s['goal'])); await tap(s['a']); await until('!X.held()'); await pg.evaluate('X.still()'); under = await pg.evaluate("() => { const r = __t.getBoundingClientRect(), p = [r.x + r.width / 2, r.bottom + 8]; return !X.part(p) && X.near(p) === __t && p; }")
+                if under:
+                    before = await pg.evaluate('X.mid(__t)'); await tap(under); await until('X.held()', 400); await tap(under); await until('!X.held()'); await pg.evaluate('X.still()'); now = await pg.evaluate('X.mid(__t)')
+                    if await pg.evaluate('X.ok()') > was or math.dist(before, now) > 3: return f"two taps under the {s['label']} are not nothing: {[round(v) for v in before + now]} | {await pg.evaluate('X.msg()')}"
+                continue
             if k in POINT and s['goal'] not in once and await pg.evaluate("p => { const a = X.spot(p), n = q => +a.getAttribute(q); return Math.hypot(n('x') + n('width') / 2 - p[0], n('y') + n('height') / 2 - p[1]) > 40; }", s['to']):   # where in the place counts, its middle is not the answer: chosen without a finger, as a screen reader does
                 once.add(s['goal']); await pg.evaluate("p => X.spot(p).dispatchEvent(new MouseEvent('click', { bubbles: true }))", s['to']); await until('!X.held()'); await pg.evaluate('X.still()')
                 if await pg.evaluate('X.ok()') > was: return f"the middle of the place reaches a goal, the hand points elsewhere: {say(s)}"
