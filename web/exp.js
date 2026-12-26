@@ -201,7 +201,9 @@
       const mid = [x + width / 2, y + height / 2], a = S('rect', { class: 'xp-spot', style: 'filter:url(#xpHalo)', x, y, width, height, rx: 12, tabindex: 0, role: 'button', 'aria-label': label });
       let down = false;
       a.addEventListener('pointerdown', () => { down = true; });
-      a.addEventListener('click', async e => { if (!down && e.detail) return; const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: the end of the tap that picked the thing up
+      a.addEventListener('mousedown', e => { if (!down) e.preventDefault(); });   // Safari: the mouse events of the tap that picked the thing up come to the place that now lies over it; the focus would carry the thing away
+      a.addEventListener('click', async e => { if (!down && e.detail) return; const r = held.g.getBoundingClientRect(); if (down && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) return choose(held);   // a second tap on the thing itself, where it lies in this place: put down as it was
+        const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: the end of the tap that picked the thing up
       a.addEventListener('focus', () => { if (!down) held.place(...mid); }); a.addEventListener('keydown', e => keys(e, () => rest(free())));
       return a;
     }
