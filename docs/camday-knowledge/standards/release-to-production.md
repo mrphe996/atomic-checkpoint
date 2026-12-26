@@ -31,6 +31,7 @@ Calls go through `net.http_post` in the database, so no login token leaves it.
 
 ## The order
 Database (it only adds, the old page goes on working) → films → books → tests → in one go: answer pack, `api`, `paper`, the other functions, papers copied and set live, push `main` → health check of `api` (762 papers, 0 short) → the live files against the tree.
+`api/health` marks every paper in one call and needs up to 2.5 s of processor time: the first call after a deployment can fail with 546, ask again. `do=papers` answers 200 also when a group was refused: read `status` in the answer (a paper that moved to another slot blocks the group before it: run that group again).
 `apply_migration` asks the owner to confirm a statement that drops something; he has two minutes: do it while he is there.
 
 ## The way back
