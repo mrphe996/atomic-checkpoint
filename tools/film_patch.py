@@ -233,7 +233,7 @@ def old_code(c):
     """folder with the project as it was on the day the film was made"""
     root = os.path.dirname(HERE); git = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, check=True).stdout; unit = f"web/content/stage{c['film'][1]}-unit{c['film'][2]:02d}.json"; d = f"/tmp/film_code/{c['code']}-{c['film'][1]}-{c['film'][2]}"
     if not os.path.exists(d + "/.ok"):
-        os.makedirs(d, exist_ok=True); names = [x for f in ("web/", "web/content/", "web/library/") for x in git("ls-tree", "--name-only", c["code"], f).decode().split() if x.endswith((".js", ".json", "/fam"))]
+        os.makedirs(d, exist_ok=True); names = [x for f in ("web/", "web/content/", "web/library/") for x in git("ls-tree", "--name-only", c["code"], f).decode().split() if x.endswith((".js", ".json", ".svg", "/fam"))]
         subprocess.run(["tar", "-x", "-C", d], input=git("archive", c["code"], "tools/maths_video", "content/authoring", "web/vendor/katex", *names), check=True); os.symlink("../web/content", d + "/content/src")
         if c.get("data"): open(f"{d}/{unit}", "wb").write(git("show", f"{c['data']}:{unit}"))
         for f in [c["fix"]] if isinstance(c.get("fix"), tuple) else c.get("fix", []): x = open(f"{d}/{unit}").read(); open(f"{d}/{unit}", "w").write(x.replace(*f))

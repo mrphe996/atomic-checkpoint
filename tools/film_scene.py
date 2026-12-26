@@ -63,5 +63,6 @@ if old.get("caps"):   # all the seconds that show another subtitle: it stays unt
     spans += [[p - .3, q + .3] for p, q in zip(cut, cut[1:]) if live(old["caps"], p) != live(new["caps"], p)]
 if old.get("talk"): spans += [[p - .2, q + .3] for p, q in c["mute"]]
 if c.get("win"): spans = [c["win"]]
+if c.get("lesson"): new["bye"] += f'<br><span style="font-size:30px;font-weight:500">Now practice Lesson {c["lesson"]} on Camday.</span><!--'   # the closing card names the lesson the film stands in; the engine's own line goes into the open comment
 for name, x in (("O", old), ("N", new)): open(os.path.join(job["out"], name + ".html"), "w").write(B.page(x))
 json.dump(dict(spans=spans, titles=[[round(a["start"], 2), b["title"]] for a, b in zip(old["scenes"], new["scenes"]) if a["title"] != b["title"]]), open(os.path.join(job["out"], "res.json"), "w"))

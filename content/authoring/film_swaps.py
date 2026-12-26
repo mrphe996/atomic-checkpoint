@@ -166,6 +166,25 @@ def s40(v):
 def s42(v): words(v, 1, 2, "Full outer shell of 8: <b>stable</b>", "Full outer shell (helium 2, neon 8): <b>stable</b>"); step(v, 1, 2).append(ART("he", helium(), 260, 140, 200, at=2.8)); step(v, 1, 4).insert(0, dict(a="fadeout", id="he", at=.1))
 
 
+def long_i(q):   # ESL 2 lesson 4.5: the three spellings of the lesson, each with its word
+    W = lambda x, html, at: dict(a="text", html=html, x=x + 92, y=250, w=200, at=at, nopoint=True)
+    q[0]["do"] = [dict(a="text", html="**Long i**", x=100, y=176, w=880, at=1.3, nopoint=True)] + [d for x, art, html, at in ((100, "🪁", "k**i**t**e**", 1.32), (400, "🌙", "n**igh**t", 2.05), (700, "🦋", "fl**y**", 2.72)) for d in (dict(a="emoji", html=art, x=x, y=236, size=64, at=at), W(x, html, at))]
+    q[1]["do"] = [dict(a="text", html="• My kite can fly high.", x=100, y=360, w=880, color=BLUE)]
+
+
+CRICKET = lambda more="": f'''<svg viewBox="130 4 206 184" xmlns="http://www.w3.org/2000/svg"><path d="M235 118l-8 34M260 118l7 34M278 78l19-36 9 104" fill="none" stroke="#7A8794" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(140) scale(1.6667)"><ellipse fill="#000" opacity=".08" cx="60" cy="100" rx="46" ry="6"/><path stroke="#2F2F38" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M28 52q-6 -24 -20 -30M32 50q4 -22 -4 -36M50 74l-6 24M64 74l2 24M88 64l14 -26 6 56"/><g stroke="#222" stroke-width="3" stroke-linejoin="round" fill="#5DBB63"><ellipse cx="66" cy="64" rx="36" ry="14"/><path fill="#3F9A48" d="M44 58q30 -14 58 2q-28 6 -58 -2z"/><circle cx="32" cy="60" r="12"/></g><circle fill="#222" cx="28" cy="57" r="2.5"/></g>{more}</svg>'''   # the cricket of the library with its three far legs, as on the lesson's card
+
+
+def pet(q):   # ESL 2 lesson 6.2: the writing task leaves room for the pet of this lesson; the film's own task is back before its example comes
+    q, own = q[0]["do"], dict(q[0]["do"][2], at=9.3); q[2].update(html="✍️ Write a sentence about a **pet**.", at=1.7, out=7.25)
+    q += [ART("cr", CRICKET(), 100, 290, 210, at=4.1), dict(a="text", html="It can be a **cricket**!", x=400, y=360, w=580, at=4.3, out=4.65), dict(a="fadeout", id="cr", at=8.95), own]
+
+
+def insect(q):
+    q[0]["do"] = [ART("cr", CRICKET(), 100, 180, 300, at=1.3, nopoint=True), dict(a="text", html="A **cricket** is an **insect**.", x=460, y=220, w=520, at=1.45)]
+    q[1]["do"] = [dict(a="text", html="• An insect has **six** legs.", x=460, y=300, w=520, color=BLUE), ART("n", CRICKET("".join(T(i + 1, x, 184, 17, RED) for i, x in enumerate((206, 228, 249, 269, 302, 322)))), 100, 180, 300, at=.9, nopoint=True)]
+
+
 FILMS = {
     "E03": dict(film=("e1", 21, 9, "9.6"), code="33aadf4f", say=[("E03-1", 69.92, 1.2)], keep=[(73.8, 75.06, 74.36)], mute=[(69.86, 75.95)], caps=[(69.5, 75.5, [[69.87, "An adult male chicken that says cock-a-doodle-doo."], [74.45, "Rooster!"]])],
                 pic=lambda v: words(v, 2, 4, "a boy hen", "an adult male chicken")),
@@ -317,6 +336,12 @@ FILMS = {
     "sc8-14.3": dict(film=('sc8', 8, 14, '14.3'), code="3e624ba3", say=[('sci-20', 74.48, 1)], mute=[(73.9, 80.2)], caps=[(74.37, 84.54, [[74.43, 'And spacecraft can use solar sails, pushed by sunlight, to travel through space.']])],
         pic=lambda v: words(v, 0, 8, "ride the solar wind.", "are pushed by sunlight.")),
     # -- end of 26 Dec --
+    # -- 26 Dec 2026, Codex's acceptance: two films of the old Stage 2 course speak of the lesson they stand in. Narrator: MiniMax "Teen Boy" at 0.9, then four semitones up (rubberband) --
+    "e2-4.5": dict(film=('e2', 22, 4, '4.5'), code="b0799bf2", script=(5, "5.1"), lesson="4.5", say=[('e2-45-1', 146.95, 1), ('e2-45-2', 151.15, 1), ('e2-45-3', 157.0, 1)], mute=[(146.6, 154.6), (156.8, 161.0)],
+        caps=[(146.7, 154.5, [[146.9, 'Kite, night and fly have a long i sound.'], [151.1, 'For example: My kite can fly high.']]), (154.6, 161.8, [[154.81, 'Well done, shining star! Now practice lesson 4.5 on Camday.']])], pic=lambda v: long_i(v[13]["steps"])),
+    "e2-6.2": dict(film=('e2', 22, 6, '6.2'), code="b0799bf2", script=(3, "3.1"), lesson="6.2", say=[('e2-62-1', 57.3, 1), ('e2-62-2', 151.5, 1), ('e2-62-3', 155.7, 1), ('e2-62-4', 160.78, 1)], mute=[(57.2, 61.95), (151.15, 158.15), (160.65, 164.45)],
+        caps=[(57.0, 66.1, [[57.2, 'Pause the video and write about a pet.'], [60.5, 'It can be a cricket!']]), (151.2, 158.4, [[151.45, 'A cricket is an insect.'], [155.65, 'An insect has six legs.']]), (158.5, 165.6, [[158.58, 'Well done, shining star! Now practice lesson 6.2 on Camday.']])],
+        pic=lambda v: (pet(v[7]["steps"]), insect(v[13]["steps"]))),
 }
 
 

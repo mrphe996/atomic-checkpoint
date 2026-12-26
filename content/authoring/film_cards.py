@@ -230,7 +230,6 @@ stop(22, "4.5", 1, 47.31, ask("Kite has a long i sound. Which letters make this 
 stop(22, "4.5", 2, 78.78, ask("Sky and fly have a long i sound too. Which letter makes this sound in fly?", "y", ("i_e", "I and e are in kite."), ("igh", "Igh is in night."), why="fly, sky: the letter y at the end.", fig=one("fly")), look=IGH(False))
 stop(22, "4.5", 3, 144.84, ask("Here is a new word: light. Look at its letters. Which word spells the long i sound the same way as light?", "night", ("kite", "Kite has i_e. Look for i_e in light."), ("fly", "Fly has y. Look for y in light."), why="light and night both have igh. Kite has i_e and fly has y.", fig=scene(176, art=[["@lamp", 240, 74, 128]], text=[["light", 240, 160, 28]])), look=IGH(False))
 chapters(22, "4.5", to={"The weather this week": "Review: the weather this week", "New words": "Review: weather words", "More new words": "Review: more weather words", "Read along: The weather this week": "Review: read about the weather", "It is… / It isn't…": "Review: It is… / It isn't…"})
-note(22, "4.5", 145.5, 154.7, "Long i: kite (i_e), night (igh), fly (y)", y=70)
 spare(22, "4.5", "5.1-k1"); spare(22, "4.5", "5.1-k2")   # the weather
 card(22, "4.5", None, ask("Which word spells the long i sound the same way as night?", "high", ("my", "My is like fly: y."), ("like", "Like is like kite: i_e."), why="high and night both have igh.", fig=I3), ask("Which word spells the long i sound the same way as kite?", "like", ("high", "High is like night: igh."), ("my", "My is like fly: y."), why="like and kite both have i_e.", fig=I3),
      ask("Which word spells the long i sound the same way as fly?", "my", ("like", "Like is like kite: i_e."), ("high", "High is like night: igh."), why="my and fly both have y.", fig=I3), say=["Kite.", "Night.", "Fly.", "My kite can fly high."])
@@ -245,7 +244,6 @@ stop(22, "6.2", 2, 149.21, ask("Here are three new animals. Count their legs. Wh
      fig=scene(176, art=[["@rabbit", 90, 76, 128], ["@parrot", 240, 76, 128], ["@beetle", 390, 76, 128]], text=[["rabbit", 90, 160, 22], ["parrot", 240, 160, 22], ["beetle", 390, 160, 22]])),
      look=look("Count the cricket’s legs with your finger: 1, 2, 3, 4, 5, 6. Listen, then say the sentence.", COUNT, "An insect has six legs.", done="🗣 I said the sentence"))
 chapters(22, "6.2", to={"Kim's pets": "Review: Kim's pets", "New words": "Review: pet words", "More new words": "Review: more pet words", "Read along: Kim's pets": "Review: read about Kim's pets", "can / can't": "Review: can / can't"})
-note(22, "6.2", 149.9, 158.45, "A cricket is an insect. An insect has six legs.", y=70)
 spare(22, "6.2", "3.1-k1"); spare(22, "6.2", "3.1-k2")   # Kim's pets
 card(22, "6.2", None, ask("A cricket … an insect.", "is", ("are", "One cricket: say is."), ("has", "A cricket is an insect. It has six legs."), why="One cricket: it is.", fig=CRICKET), ask("Which sentence is right?", "An insect has six legs.", ("An insect have six legs.", "One insect: it has."), why="One insect: it has.", fig=CRICKET),
      say=["A cricket is an insect.", "An insect has six legs."])

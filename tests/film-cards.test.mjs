@@ -77,8 +77,10 @@ test('a card asks about nothing the film has not said yet, or shows it first (in
 test('the needle of a dial never covers a number or the unit', () => {
   for (let v = 0; v <= 500; v += 50) { const t = [...w.AtomicFig.get('meter', { kind: 'meter', max: 500, value: v, unit: 'g', minor: 100, major: 100 }).svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</g)]; assert.equal(t.length, 7);
     for (const [, x, y, n] of t) assert.ok(+y - 6 > 239 || Math.hypot(x - 240, y - 6 - 230) > 156, `${n} at ${x},${y}`); } });
-test('the parts of a film about something else are called review, and its end says the key point of this lesson (L37, L39)', () => {
-  for (const [id, say] of [['4.5', /kite \(i_e\), night \(igh\), fly \(y\)/], ['6.2', /insect.*six legs/]]) { const s = L(22, id), n = s.fnotes.at(-1), end = s.lv.captions.at(-1)[0]; assert.match(s.lv.chapters[0][1], /^Review: /); assert.match(n.t, say); assert.ok(n.from > Math.max(...s.stops.map(x => s.lv.times[x.id])) && n.to < end, id); }
+test('the parts of a film about something else are called review, and its end says the key point of this lesson and its number (L37, L39, OLD-LESSON-01)', () => {
+  const end = s => s.lv.captions.filter(c => c[0] > Math.max(0, ...(s.stops || []).map(x => s.lv.times[x.id] || 0))).map(c => c[1]).join(' ');
+  for (const [id, say, not] of [['4.5', /Kite, night and fly have a long i sound/, /weather|sunny/i], ['6.2', /An insect has six legs/, /\bbird|\bcan\b/i]]) { const s = L(22, id); assert.match(s.lv.chapters[0][1], /^Review: /); assert.match(end(s), say); assert.doesNotMatch(end(s), not, id); assert.ok(end(s).includes(`practice lesson ${id} on Camday`), id); }
+  assert.ok(S.filter(({ s }) => { const m = ((s.lv || {}).captions || []).map(c => c[1].match(/practi[sc]e lesson (\d+\.\d+)/i)).find(Boolean); return m && m[1] !== s.id; }).length <= 77, 'one more film sends the learner to another lesson');   // the 77 are listed in the progress notes; a repaired one lowers the number
 });
 test('the learner tries before the words are shown (L10, L24, L28, L46, L48, L54, L57)', () => {
   const c = (st, id) => L(st, id).cards.find(x => x.t != null && !x.was).qs;
