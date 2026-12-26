@@ -67,7 +67,7 @@ VIDEOS["4.2"] = [
        S("Your turn. How many times did 6 come up? Pause the video and answer.", pause="4.2-k2", do=[PAUSE("Look at the table. How many times did 6 come up?")]),
        S("8 times. That's close to 10.", CELL("t", 5, 2, at=0.1, color=GREEN))),
     SC("idea", "Equally likely",
-       S("On a fair dice, each number has the same chance. The results are never exactly equal, but with lots of tries, they're close.", EMO("🎲", 100, 190, 70, on="fair dice"), T("same chance → results **close**", x=220, y=210, on="same chance")),
+       S("On a fair dice, each number has the same chance. Counts can match, but they don't have to.", EMO("🎲", 100, 190, 70, on="fair dice"), T("same chance → counts **can** match, but don't have to", x=220, y=210, on="same chance")),
        S("But on this spinner, red is much bigger than blue. So red and blue are not equally likely.", PIE("s", 600, 380, [3, 1], r=110, color=RED, base="#9EC1F2", shade=[0], on="spinner"), T("red is **bigger**", x=80, y=330, color=RED, on="red is much"), T("not equally likely", x=80, y=400, on="not equally"))),
     SC("ido", "Watch me: a coin",
        S("Watch me look at a coin experiment. 20 flips: heads 11 times, tails 9 times.", EMO("🪙", 100, 190, 70, id="c", on="coin"), MOVE("c", 0, -30, rot=720, on="20 flips", dur=1), T("heads **11** · tails **9**", x=220, y=210, on="heads 11")),

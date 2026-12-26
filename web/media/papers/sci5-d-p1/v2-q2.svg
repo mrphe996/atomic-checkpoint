@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="160" viewBox="0 0 500 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="160" fill="#fff"/>
+<path d="M60 40 L60 100 Q90 140 120 100 L120 40 L100 40 L100 98 Q90 112 80 98 L80 40 Z" fill="#D9534F" stroke="#222222" stroke-width="2"/>
+<rect x="200.0" y="70.0" width="110.0" height="34.0" rx="0" fill="#C9DAF5" stroke="#222222" stroke-width="2"/>
+<rect x="370.0" y="70.0" width="26.0" height="9.0" rx="4" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="402.0" y="82.0" width="26.0" height="9.0" rx="4" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="385.0" y="98.0" width="26.0" height="9.0" rx="4" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="420.0" y="105.0" width="26.0" height="9.0" rx="4" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="372.0" y="116.0" width="26.0" height="9.0" rx="4" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="408.0" y="62.0" width="26.0" height="9.0" rx="4" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="90.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">magnet P</text>
+<text x="255.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">magnet Q</text>
+<text x="400.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">paper clips</text>
+</svg>

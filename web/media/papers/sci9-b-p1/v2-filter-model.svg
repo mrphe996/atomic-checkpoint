@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="420" fill="#fff"/>
+<rect x="227.0" y="354.5" width="146.0" height="43.5" rx="0" fill="#FFF2A8" stroke="none" stroke-width="0"/>
+<line x1="227.0" y1="354.5" x2="373.0" y2="354.5" stroke="#D8B800" stroke-width="1.5"/>
+<path d="M 217.0 262 L 225.0 270 L 225.0 390 Q 225.0 400 235.0 400 L 365.0 400 Q 375.0 400 375.0 390 L 375.0 270" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 200 90 L 400 90 L 316 210 L 316 260 L 284 260 L 284 210 Z" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<path d="M 214 96 L 386 96 L 300 222 Z" fill="#F6EBD9" stroke="#B08A5A" stroke-width="1.5"/>
+<path d="M 236 118 L 364 118 L 300 210 Z" fill="#8B6B45" stroke="none" stroke-width="0"/>
+<path d="M 262 172 L 338 172 L 300 214 Z" fill="#5E4425" stroke="none" stroke-width="0"/>
+<circle cx="300.0" cy="280.0" r="4.0" fill="#F5DA45" stroke="#D8B800" stroke-width="1"/>
+<circle cx="300.0" cy="300.0" r="4.0" fill="#F5DA45" stroke="#D8B800" stroke-width="1"/>
+<path d="M 390 40 L 450 20 L 470 60 L 420 80 Z" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<path d="M 392 44 Q 360 60 352 100" fill="none" stroke="#8B6B45" stroke-width="5"/>
+<line x1="467.0" y1="115.0" x2="380.0" y2="104.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="380.0" cy="104.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="476.0" y="120.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">coffee filter</text>
+<line x1="467.0" y1="155.0" x2="330.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="330.0" cy="150.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="476.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">muddy water with yellow colouring</text>
+<line x1="150.0" y1="214.0" x2="280.0" y2="204.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="280.0" cy="204.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="144.0" y="219.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">mud left</text>
+<text x="144.0" y="236.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">in the filter</text>
+<line x1="150.0" y1="360.0" x2="236.0" y2="370.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="236.0" cy="370.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="144.0" y="357.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">clear but</text>
+<text x="144.0" y="374.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">yellow liquid</text>
+</svg>

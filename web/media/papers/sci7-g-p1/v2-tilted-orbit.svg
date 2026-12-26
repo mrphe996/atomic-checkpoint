@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="305" viewBox="0 0 740 305" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="305" fill="#fff"/>
+<line x1="80.0" y1="170.0" x2="720.0" y2="170.0" stroke="#8A8A8A" stroke-width="1.8" stroke-dasharray="7 6"/>
+<circle cx="80.0" cy="170.0" r="58.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="80.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Sun</text>
+<path d="M 665.0 128.9 L 665.3 131.2 L 665.2 133.6 L 664.6 136.1 L 663.6 138.6 L 662.1 141.3 L 660.2 144.1 L 657.8 146.9 L 655.0 149.8 L 651.8 152.7 L 648.2 155.7 L 644.1 158.8 L 639.7 161.8 L 634.9 164.9 L 629.7 168.0 L 624.2 171.1 L 618.3 174.2 L 612.1 177.3 L 605.6 180.4 L 598.8 183.4 L 591.7 186.4 L 584.4 189.4 L 576.8 192.3 L 569.1 195.1 L 561.1 197.9 L 553.0 200.6 L 544.7 203.2 L 536.3 205.7 L 527.8 208.2 L 519.3 210.5 L 510.6 212.7 L 502.0 214.8 L 493.3 216.8 L 484.7 218.6 L 476.1 220.3 L 467.6 221.9 L 459.2 223.3 L 450.8 224.6 L 442.6 225.7 L 434.6 226.7 L 426.7 227.5 L 419.1 228.2 L 411.7 228.7 L 404.5 229.1 L 397.5 229.2 L 390.9 229.3 L 384.5 229.1 L 378.5 228.8 L 372.8 228.4 L 367.5 227.7 L 362.5 227.0 L 357.9 226.0 L 353.6 224.9 L 349.8 223.7 L 346.4 222.3 L 343.4 220.8 L 340.9 219.1 L 338.7 217.3 L 337.1 215.4 L 335.8 213.3 L 335.0 211.1 L 334.7 208.8 L 334.8 206.4 L 335.4 203.9 L 336.4 201.4 L 337.9 198.7 L 339.8 195.9 L 342.2 193.1 L 345.0 190.2 L 348.2 187.3 L 351.8 184.3 L 355.9 181.2 L 360.3 178.2 L 365.1 175.1 L 370.3 172.0 L 375.8 168.9 L 381.7 165.8 L 387.9 162.7 L 394.4 159.6 L 401.2 156.6 L 408.3 153.6 L 415.6 150.6 L 423.2 147.7 L 430.9 144.9 L 438.9 142.1 L 447.0 139.4 L 455.3 136.8 L 463.7 134.3 L 472.2 131.8 L 480.7 129.5 L 489.4 127.3 L 498.0 125.2 L 506.7 123.2 L 515.3 121.4 L 523.9 119.7 L 532.4 118.1 L 540.8 116.7 L 549.2 115.4 L 557.4 114.3 L 565.4 113.3 L 573.3 112.5 L 580.9 111.8 L 588.3 111.3 L 595.5 110.9 L 602.5 110.8 L 609.1 110.7 L 615.5 110.9 L 621.5 111.2 L 627.2 111.6 L 632.5 112.3 L 637.5 113.0 L 642.1 114.0 L 646.4 115.1 L 650.2 116.3 L 653.6 117.7 L 656.6 119.2 L 659.1 120.9 L 661.3 122.7 L 662.9 124.6 L 664.2 126.7 L 665.0 128.9" fill="none" stroke="#0149AF" stroke-width="2.2"/>
+<circle cx="500.0" cy="170.0" r="30.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="500.0" y="220.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">Earth</text>
+<circle cx="373.8" cy="170.0" r="11.0" fill="#BDBDBD" stroke="#222222" stroke-width="2"/>
+<text x="373.8" y="148.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700">X</text>
+<circle cx="626.2" cy="170.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="626.2" y="154.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700">Y</text>
+<line x1="253.0" y1="263.0" x2="369.8" y2="179.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="369.8" cy="179.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="244.0" y="268.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">the Moon on 12 August</text>
+<text x="720.0" y="290.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400" font-style="italic">not to scale</text>
+</svg>

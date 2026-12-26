@@ -1745,7 +1745,7 @@ W flower | the pretty part of a plant | @flower
 W feet | the parts at the end of your legs | @feet
 W ears | you hear with them | @ears
 W taste | find out how food is | @eat
-G What? Where? How? Do…? | Ask questions: ‘What do bees make?’ ‘Where do bees live?’ ‘Do butterflies taste with their feet?’ | Bees make honey. / Yes, they do.
+G What? Where? How? Do…? | Ask questions: ‘What do bees make?’ ‘Where do bees live?’ ‘Do butterflies taste with their feet?’ | Bees make honey. / Do butterflies taste with their feet? Yes, they do.
 g ___ do bees make? | What | Where, Who | What…?
 g ___ do bees live? | Where | What, How | Where…?
 g ___ butterflies taste with their feet? | Do | Does, Are | Do + they…?
@@ -2325,7 +2325,7 @@ k The sink is in the kitchen. | kitchen
 
 L 8.3 | Homes around the world | Read about homes in hot and cold places.
 W cave | a big hole in a rock or a hill | @cave
-W building | a very tall house with many homes | @building
+W building | a house, a shop or a school | @building
 W hot | very warm | @hot
 W cold | not warm | @cold
 W boat | it floats on the water | @boat

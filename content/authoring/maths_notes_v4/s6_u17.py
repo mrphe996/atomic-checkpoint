@@ -67,10 +67,10 @@ NOTES[(17, "17.1")] = L(
       "Translation: every point moves the same way.",
       "Shapes keep their size and direction."),
     stops=[
-        (0, mcq("m6u17s1k01", "Before you read on: (−3, 2) is …", [("3 left, 2 up", True, ""), ("3 right, 2 down", False, "")], "", "")),
+        (0, mcq("m6u17s1k01", "Before you go on: (−3, 2) is …", [("3 left, 2 up", True, ""), ("3 right, 2 down", False, "")], "", "")),
         (4, mcq("m6u17s1k02", "(4, −1) is in the …", [("bottom right quadrant", True, ""), ("top left quadrant", False, "")], "", "")),
-        (9, mcq("m6u17s1k03", "Boat to treasure:", [("7 left, 3 up", True, ""), ("7 right, 3 down", False, "")], "", "")),
-        (14, pt("m6u17s1k04", "Quick check: 4th vertex of square (1, 1), (4, 1), (4, 4)?", 1, 4, "", "")),
+        (9, mcq("m6u17s1k03", "A boat is at (4, −1) and the treasure is at (−3, 2). How do you get from the boat to the treasure?", [("7 left, 3 up", True, ""), ("7 right, 3 down", False, "That is the way back, from the treasure to the boat.")], "Go across from 4 to −3 first. Then go from −1 to 2.", "From 4 to −3 is 7 to the left, and from −1 to 2 is 3 up.")),
+        (14, pt("m6u17s1k04", "Quick check: a square has corners at (1, 1), (4, 1) and (4, 4). Where is the fourth corner?", 1, 4, "Draw the three corners. Which corner of the square is missing?", "It is above (1, 1) and as high as (4, 4): (1, 4).")),
     ],
     practice={
         "req": [
@@ -169,10 +169,10 @@ NOTES[(17, "17.2")] = L(
       "x-axis: (x, y) → (x, −y).",
       "Points on the mirror stay put."),
     stops=[
-        (0, mcq("m6u17s2k01", "Before you read on: each point's image is …", [("the same distance on the other side", True, ""), ("twice as far", False, "")], "", "")),
-        (4, pt("m6u17s2k02", "(3, 2) in the y-axis?", -3, 2, "", "")),
-        (9, pt("m6u17s2k03", "(3, 2) in the x-axis?", 3, -2, "", "")),
-        (14, pt("m6u17s2k04", "Quick check: (0, 3) in the y-axis?", 0, 3, "", "")),
+        (0, mcq("m6u17s2k01", "Before you go on: each point's image is …", [("the same distance on the other side", True, ""), ("twice as far", False, "")], "", "")),
+        (4, pt("m6u17s2k02", "The point (3, 2) is reflected in the y-axis. Where is its image?", -3, 2, "The y-axis is the mirror line. How far is the point to the right of it?", "3 to the right becomes 3 to the left, and the height stays the same: (−3, 2).", mis=[[["(3, -2)"], "That is the reflection in the x-axis."], [["(2, 3)"], "The two numbers do not change places. The point flips to the other side of the mirror line."]])),
+        (9, pt("m6u17s2k03", "The point (3, 2) is reflected in the x-axis. Where is its image?", 3, -2, "The x-axis is the mirror line. How far is the point above it?", "2 above becomes 2 below, and it does not move left or right: (3, −2).", mis=[[["(-3, 2)"], "That is the reflection in the y-axis."], [["(-3, -2)"], "Only the height changes."]])),
+        (14, pt("m6u17s2k04", "Quick check: the point (0, 3) is reflected in the y-axis. Where is its image?", 0, 3, "How far is the point from the mirror line?", "It lies on the mirror line, so it stays where it is: (0, 3).", mis=[[["(0, -3)"], "That is the reflection in the x-axis."]])),
     ],
     practice={
         "req": [
@@ -271,9 +271,9 @@ NOTES[(17, "17.3")] = L(
       "The centre doesn't move.",
       "Tracing paper helps; the shape stays the same size."),
     stops=[
-        (0, mcq("m6u17s3k01", "Before you read on: which point doesn't move?", [("the pinned corner", True, ""), ("all points move", False, "")], "", "")),
+        (0, mcq("m6u17s3k01", "Before you go on: which point doesn't move?", [("the pinned corner", True, ""), ("all points move", False, "")], "", "")),
         (4, mcq("m6u17s3k02", "A quarter turn is …", [("90°", True, ""), ("180°", False, "")], "", "")),
-        (9, pt("m6u17s3k03", "After the turn, the vertex that was (5, 0) is at?", 2, -3, "", "")),
+        (9, pt("k6u17s3k03", "The triangle has corners at (0, 0), (5, 0) and (0, 2). It makes a quarter turn anticlockwise around (0, 0). Where is the corner that was at (5, 0)?", 0, 5, "The corner swings up. It stays 5 squares away from (0, 0).", "It goes from the x-axis up to the y-axis, 5 squares from (0, 0): (0, 5).", mis=[[["(0, -5)"], "That is a quarter turn clockwise."], [["(-5, 0)"], "That is a half turn."]], fig={'kind': 'coord', 'x': [-5, 5], 'y': [-5, 5], 'polys': [{'pts': [[0, 0], [5, 0], [0, 2]]}]})),
         (14, mcq("m6u17s3k04", "Quick check: rotating makes a shape …", [("the same size", True, ""), ("bigger", False, "")], "", "")),
     ],
     practice={

@@ -32,6 +32,7 @@
   const FREE_SECTIONS = { includes: id => id === guestSec() };
   // free plan (signed-in learner who has not bought this course): Unit 3 only – every lesson video + the 8 Core questions of each section
   const FREE_UNIT = 3;
+  const PREVIEW = [1, 3];   // the units whose first topic a visitor may open. tools/media-open.mjs reads this line, so the home page and the film gate always agree (PREVIEW-RIGHT-01)
   const FREE_VIEW = new WeakMap();
   function view(pack) {
     if (!pack || !freeMode()) return pack;
@@ -112,7 +113,7 @@
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
     const pick = (wantL && S.learners.find(l => l.id === wantL)) || own;
-    if (pick) { await selectLearner(pick.id); await adoptGuest(); await ensureOwnStage(true); }
+    if (pick) { await selectLearner(pick.id); if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
     return S;
   }
 
@@ -138,17 +139,20 @@
     try { localStorage.removeItem(gkey()); } catch (e) { }
     return !!(g && empty);
   }
+  // what the family allowed (newest row first); no row = no. Visitors have nobody to ask, so nothing optional is on for them
+  const may = kind => { if (S.guest) return false; const r = (S.choices || []).find(x => x.kind === kind); return !!(r && r.given); };
+  const refreshChoices = async () => { S.choices = await Backend.choices(S.current); return S.choices; };
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
   async function selectLearner(id) {
     const l = S.learners.find(x => x.id === id); if (!l) return null;
     // the learner's records load side by side (one round trip to the server, not ten one after the other)
     const opt = (f, d) => Promise.resolve().then(f).catch(() => d);
-    const [saved, attempts, results, days, cert, states, enrol, tester] = await Promise.all([
+    const [saved, attempts, results, days, cert, states, enrol, tester, choices] = await Promise.all([
       Backend.loadProgress(id, UNIT()), Backend.attempts(id, UNIT()), Backend.unitResults(id),
       opt(() => Backend.allDays ? Backend.allDays(id) : [], []), Backend.certificate(id, STAGE),
       opt(() => (Backend.allStates ? Backend.allStates(id) : {}), {}),
       opt(async () => { if (Backend.checkAccess) await Backend.checkAccess(id).catch(() => { }); return Backend.enrolments ? Backend.enrolments(id) : []; }, []),   // a year without study closes bought courses: check first, then read them
-      opt(() => (Backend.isTester ? Backend.isTester(id) : false), false)]);
+      opt(() => (Backend.isTester ? Backend.isTester(id) : false), false), opt(() => Backend.choices(id), [])]);
     const st = Object.assign(fresh(l), saved || {});
     st.id = l.id; st.name = l.certificate_name || l.nickname; st.alias = l.nickname; st.learner = l;
     st.test = st.test || { drafts: {}, attempts: [] };
@@ -156,7 +160,7 @@
     st.results = results;
     st.days = Array.from(new Set([...(st.days || []), ...(days || [])]));   // the streak counts every unit
     st.cert = cert;
-    S.states = states || {}; S.enrolments = enrol || []; S.tester = !!tester;
+    S.states = states || {}; S.enrolments = enrol || []; S.tester = !!tester; S.choices = choices || [];
     S.multiStage = !!(Backend.isMultiStage && Backend.isMultiStage(id));   // preview only (automated tests)
     S.profiles = { [id]: st }; S.current = id; S.states[UNIT()] = strip(st); lastXp = xpNow();
     refreshView();   // free plan: hide what the learner has not bought
@@ -190,10 +194,11 @@
   const unitSeconds = n => ((S.states[unitId(n)] || {}).time) || 0;
   const totalSeconds = () => Object.entries(S.states || {}).filter(([k]) => k.startsWith(`stage${STAGE}-`)).reduce((a, [, x]) => a + ((x && x.time) || 0), 0);
   const estMinutes = n => (((INDEX && INDEX.units.find(u => u.n === n)) || {}).est) || 0;
+  let saving = null;   // the last save on its way to the server
   function flush() {
-    const st = cur(); if (!st || !dirty) return; dirty = false;
-    if (S.guest) { try { localStorage.setItem(gkey(), JSON.stringify(strip(st))); } catch (e) { } return; }
-    Backend.saveProgress(st.id, UNIT(), strip(st)).catch(() => { dirty = true; }); // attempts live on the server
+    const st = cur(); if (!st || !dirty) return saving; dirty = false;
+    if (S.guest) { try { localStorage.setItem(gkey(), JSON.stringify(strip(st))); } catch (e) { } return null; }
+    return saving = Backend.saveProgress(st.id, UNIT(), strip(st)).catch(() => { dirty = true; }); // attempts live on the server
   }
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
@@ -204,10 +209,24 @@
   const secs = () => C.sections;
   const sec = id => C.sections.find(s => s.id === id);
   const vstate = (st, sid) => (st.video[sid] = st.video[sid] || { pos: 0, stops: {}, completed: false });
+  const stopRec = (vs, id) => { const r = vs.stops[id] = vs.stops[id] || { tries: 0 }; if (vs.completed && !r.done) r.extra = true; return r; };   // a question still open in a finished lesson came later: it is review and earns no XP, also when it was opened before this mark (JOBS-XP-01)
+  // Redo wrong answers, Question Bank, Revise by topic: a finished go opens locked, so it stays as history and a new one is put after it in `again` (REDO-LOCK-01); only the first go can earn XP
+  function openDrill(st, ns, ids) {
+    const D = st.drill = st.drill || {}, last = r => (r.again || [r]).slice(-1)[0], over = r => !!(r.done || r.score != null);   // a score: right, or both tries used (the learner may leave at the explanation)
+    const all = ids.every(id => D[ns + ':' + id] && over(last(D[ns + ':' + id])));   // nothing left to do in this list: it starts again
+    return ids.map(id => {
+      const k = ns + ':' + id, r = D[k] = D[k] || { tries: 0 }; let go = last(r);
+      const review = !!(st.items[id] || {}).done || C.sections.some(s => s.stops.some(x => x.q.id === id)) || Object.keys(D).some(x => x !== k && x.endsWith(':' + id) && over(D[x]));   // answered before: in Practice, at its pause in the lesson or in another drill
+      if (review && !r.done) r.extra = true;
+      if (over(go) && (all || !(go.ok && go.tries === 1))) (r.again = r.again || []).push(go = { tries: 0 });
+      return { rec: go, free: review || go !== r };
+    });
+  }
+  const banked = (st, id, rec) => { const b = Object.entries(st.drill || {}).find(([k, r]) => k.endsWith(':' + id) && r.done && !r.extra); if (b && !rec.done) rec.bank = TestRules.pts(b[1]); return !!b; };   // done in the Question Bank: its points are counted (TestRules.xpOfState), so Practice promises none, and its record keeps them
   const stopDone = (st, sid, stop) => !!((vstate(st, sid).stops[stop.id] || {}).done);
   const stopsLeft = (st, s) => s.stops.filter(x => !stopDone(st, s.id, x));
   const isRead = s => !!(s.lesson && !s.lv);   // a reading lesson with no video (Maths without a video yet)
-  const videoDone = (st, s) => vstate(st, s.id).completed && stopsLeft(st, s).length === 0;
+  const videoDone = (st, s) => vstate(st, s.id).completed;   // set only when every pause question was answered; it stays when a lesson gets other questions later (no learner is sent back)
   const reqLeft = (st, s) => s.req.filter(q => !((st.items[q.id] || {}).done));
   const reqDone = (st, s) => s.req.length - reqLeft(st, s).length;   // ESL Stages 1-2 have 9-15 Core questions a topic, not 8
   const secDone = (st, s) => videoDone(st, s) && reqLeft(st, s).length === 0;
@@ -218,6 +237,7 @@
     if (!canOpen(s.id)) return S.guest ? { reason: `This preview opens one topic (${guestSec()}): its lesson and practice. Create an account and choose a plan to open topic ${s.id} and every other lesson.`, what: 'an account and a plan', route: 'signup', paywall: true, guest: true }
       : freeMode() ? { reason: `The free plan opens Unit ${FREE_UNIT} only. Buy Cambridge ${stageName(STAGE)} once to open every unit.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
       : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
+    if (S.guest) return null;   // the one topic of the preview: the lesson before it is closed to guests, so it cannot be asked for (1.1 after 1.0 in ESL 1 and 2)
     return seqLock(C, st, s, UNIT());
   }
   const unitOpen = unit => !!S.tester || TestRules.isOpen(unit);
@@ -234,15 +254,15 @@
     const i = s.req.indexOf(q);
     return { what: `the “${QE.TYPE_VI[q.type]}” task (${reqName(s, q)}) in section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' };
   }
+  // the shared rule (the server asks the same at the start and at the hand-in), here in words and with the way to each thing
   function missingForTest(st) {
-    const out = []; if (unitOpen(UNIT())) return out;
-    for (const s of secs()) {
-      if (!videoDone(st, s)) out.push({ what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + s.id.replace('.', '-') });
-      reqLeft(st, s).forEach(q => { const i = s.req.indexOf(q); out.push({ what: `Section ${s.id} · ${reqName(s, q)}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' }); });
-    }
-    const xp = window.CamExp && CamExp.get(UNIT());   // the unit experiment comes last: every goal reached before the Unit Test
-    if (xp && !(st.exp || {}).done) out.push({ what: `The unit experiment – ${xp.title}`, route: 'xp' });
-    return out;
+    if (S.tester) return [];
+    return TestRules.missingForTest(C, st, UNIT(), ((st.test || {}).attempts || []).length).map(m => {
+      if (m.kind === 'exp') { const xp = window.CamExp && CamExp.get(UNIT()); return { what: 'The unit experiment' + (xp ? ` – ${xp.title}` : ''), route: 'xp' }; }
+      const s = sec(m.sec), q = s.req[m.idx], r = s.id.replace('.', '-');
+      if (m.kind === 'video') return { what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + r };
+      return { what: `Section ${s.id} · ${reqName(s, q)}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + r, idx: m.idx, tab: 'req' };
+    });
   }
 
   /* ---------- one stage per learner (B2C plans) ----------
@@ -263,8 +283,8 @@
   const enrolled = stage => stageLocked(stage) ? false : S.guest ? stage === 7 : isAdminMe(S.me) ? true : myCourses().includes(stage);   // admins can open every course
   async function enrol(stage, amount) { const st = cur(); await Backend.enrol(st.id, stage, amount); await afterPurchase(); return true; }
   // one checkout for one or more courses of the same stage (Paddle when billing is on, the test checkout otherwise)
-  async function buy(stages, amount, term, via) { const st = cur();   // term: '6m' (default) or '12m'; via: 'payos' = bank transfer on payOS's page, else the card checkout
-    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term, via); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
+  async function buy(stages, amount, term, via, order) { const st = cur();   // term: '6m' (default) or '12m'; via: 'payos' = bank transfer on payOS's page, else the card checkout; order: { version, base, vat, total } the buyer agreed to
+    if (Backend.buyCourses) await Backend.buyCourses(st.id, stages, amount, term, via, order); else for (const k of stages) await Backend.enrol(st.id, k, amount, term);
     await afterPurchase(); return true; }
   async function afterPurchase() { const st = cur(); S.enrolments = await Backend.enrolments(st.id); refreshView();
     const L = await Backend.learners().catch(() => null); const l = L && L.find(x => x.id === st.id); if (l) { st.learner = l; S.learners = L; } return true; }
@@ -313,6 +333,7 @@
 
   /* ---------- exam room clock (the server keeps the official start time) ---------- */
   async function startClock(unit, form) {
+    dirty = true; await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
     const r = await Backend.startTest({ learnerId: cur().id, unit, form });
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
     return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
@@ -341,10 +362,10 @@
   const nextForm = st => TestRules.nextForm(attempts(st).length);
   const remKey = (a, qid) => `rem${a.n}:${qid}`;
   const remLeft = (st, a) => (a.remed || []).filter(id => !((st.rem[remKey(a, id)] || {}).done));
-  function testState(st) {
+  function testState(st, miss = missingForTest(st)) {   // Tests & exams asks it for every unit, with what is still to do there
     if (S.guest) return { state: 'guest' };
     if (!S.sub.active || freeMode()) return { state: 'paywall', free: freeMode() };
-    const miss = missingForTest(st); if (miss.length) return { state: 'locked', miss };
+    if (miss.length) return { state: 'locked', miss };
     const la = lastAttempt(st);
     if (passed(st)) return { state: 'passed', last: la };
     if (!la) return { state: 'ready', form: 'A' };
@@ -387,7 +408,7 @@
   function xp(st) {
     let x = 0;
     C.sections.forEach(s => {
-      const vs = vstate(st, s.id); s.stops.forEach(t => { const r = vs.stops[t.id]; if (r && r.done) x += r.ok && r.tries === 1 ? 10 : 5; });
+      const vs = vstate(st, s.id); Object.values(vs.stops).forEach(r => { if (r && r.done && !r.extra) x += r.ok && r.tries === 1 ? 10 : 5; });   // as TestRules.xpOfState: what was earned with an earlier film stays, review adds nothing
       if (vs.completed) x += 20;
       s.req.concat(s.prac, s.adv, (s.reserve || []).filter(q => q.pool !== 'more')).forEach(q => {   // a question moved to reserve keeps its XP
       const r = st.items[q.id]; if (r && r.done) x += Math.round((r.score || 0) * 10) + 2 + (q.adv && r.ok ? 10 : 0); });
@@ -415,7 +436,8 @@
 
   /* ---------- next activity ---------- */
   function nextActivity(st) {
-    for (const s of secs()) {
+    const k = S.guest ? Math.max(0, secs().findIndex(s => canOpen(s.id))) : 0;   // a guest starts with the open topic, also where lesson 1.0 comes before it
+    for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);
       if (lock) { if (lock.guest) return { label: `Sign up free to unlock topic ${s.id}`, route: 'signup' }; if (lock.paywall) return { label: 'Unlock the rest of Cambridge Stage 7', route: 'pricing' }; break; }
       if (!videoDone(st, s)) return { label: isRead(s) ? `Read the section ${s.id} lesson` : `Watch the section ${s.id} video`, route: 'v-' + s.id.replace('.', '-') };
@@ -424,6 +446,7 @@
     const ts = testState(st);
     if (ts.state === 'guest') return { label: 'Sign up free to take the Unit Test', route: 'signup' };
     if (ts.state === 'paywall') return { label: 'Unlock the Unit Test', route: 'pricing' };
+    if (ts.state === 'locked') return { label: ts.miss[0].what, route: ts.miss[0].route };   // the lessons and Core questions are done: the unit experiment
     if (ts.state === 'ready') return { label: ts.retake ? `Retake the Unit Test (Paper ${ts.form})` : `Take Unit Test ${UNO}`, route: 'test' };
     if (ts.state === 'remediate') return { label: 'Do your review questions', route: 'remedial' };
     if (ts.state === 'pending') return { label: 'See your results (awaiting marking)', route: 'result' };
@@ -457,14 +480,14 @@
   }
 
   window.Core = {
-    get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
+    get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, PREVIEW, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,
-    week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile
+    may, refreshChoices, week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile
   };
 })();

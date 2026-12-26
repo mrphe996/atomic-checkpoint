@@ -69,10 +69,10 @@ NOTES[(9, "9.1")] = L(
       "Two-step rules combine operations.",
       "Use position-to-term rules for far terms."),
     stops=[
-        (0, num("m8u09s1k01", "Before you read on: Ben doubles from $1. Week 5?", 16, "", "16.")),
+        (0, num("m8u09s1k01", "Ben saves $1 in week 1. Each week he saves twice as much as the week before. How many dollars does he save in week 5?", 16, "Write down the amounts week by week.", "1, 2, 4, 8, 16: in week 5 he saves $16.", errs=[(31, "That is all five weeks together. How much is it in week 5 alone?"), (32, "That is week 6. Week 1 is $1.")])),
         (4, mcq("m8u09s1k02", "3, 6, 12, 24 is …", [("non-linear", True, ""), ("linear", False, "")], "", "")),
         (9, num("m8u09s1k03", "Term = 2n² . 3rd term?", 18, "", "18.")),
-        (14, num("m8u09s1k04", "Quick check: start 1, rule '× 2 + 1'. 4th term?", 15, "1, 3, 7, 15.", "15.")),
+        (14, num("m8u09s1k04", "Quick check: start 1, rule '× 2 + 1'. 4th term?", 15, "1, 3, … Multiply by 2 and add 1 again for each new term.", "15.")),
     ],
     practice={
         "req": [
@@ -170,9 +170,9 @@ NOTES[(9, "9.2")] = L(
       "Check with another term.",
       "Link the rule to the pattern."),
     stops=[
-        (0, num("m8u09s2k01", "Before you read on: wood for 10 panels (4, 7, 10, …)?", 31, "", "31.")),
-        (4, ex("m8u09s2k02", "Rule for 2, 8, 14, 20.", "6n-4", "", "6n − 4.")),
-        (9, ex("m8u09s2k03", "Rule for 30, 26, 22, 18.", "34-4n", "", "34 − 4n.")),
+        (0, num("m8u09s2k01", "Before you go on: a fence with 1 panel needs 4 pieces of wood, one with 2 panels needs 7 and one with 3 panels needs 10. How many pieces do 10 panels need?", 31, "How many pieces does each new panel add?", "Each new panel adds 3 pieces. From 3 to 10 panels that is 7 × 3 = 21 more: 10 + 21 = 31 pieces.", errs=[(40, "That is 10 × 4. Only the first panel needs 4 pieces.")])),
+        (4, ex("m8u09s2k02", "Rule for 2, 8, 14, 20.", "6n-4", "How much do you add each time? Compare with that times table.", "Add 6 each time. 6, 12, 18, 24 are all 4 too big: 6n − 4.")),
+        (9, ex("m8u09s2k03", "Rule for 30, 26, 22, 18.", "34-4n", "The terms go down by 4. Which number would come before 30?", "Take away 4 each time. Before 30 comes 34: 34 − 4n.")),
         (14, mcq("m8u09s2k04", "Quick check: is 62 in 6n + 2?", [("Yes – n = 10", True, ""), ("No", False, "")], "", "")),
     ],
     practice={
@@ -271,7 +271,7 @@ NOTES[(9, "9.3")] = L(
       "Solve nth term = value to find positions (whole n → in the sequence).",
       "Use inequalities for 'first term over …'."),
     stops=[
-        (0, num("m8u09s3k01", "Before you read on: seats in row 25 (12, 15, 18, …)?", 84, "", "84.")),
+        (0, num("m8u09s3k01", "Before you go on: seats in row 25 (12, 15, 18, …)?", 84, "", "84.")),
         (4, ex("m8u09s3k02", "nth term of 2, 9, 16, 23?", "7n-5", "", "7n − 5.")),
         (9, num("m8u09s3k03", "Which term of 3n + 9 is 90?", 27, "", "27.")),
         (14, num("m8u09s3k04", "Quick check: 20th term of 100 − 3n?", 40, "", "40.")),
@@ -377,7 +377,7 @@ NOTES[(9, "9.4")] = L(
       "Inverse: reverse order, inverse operations.",
       "Check by going there and back."),
     stops=[
-        (0, mcq("m8u09s4k01", "Before you read on: euros back to dollars is …", [("÷ 0.9", True, ""), ("× 0.9", False, "")], "", "")),
+        (0, mcq("m8u09s4k01", "Before you go on: euros back to dollars is …", [("÷ 0.9", True, ""), ("× 0.9", False, "")], "", "")),
         (4, num("m8u09s4k02", "y = 2x + 3. y when x = 10?", 23, "", "23.")),
         (9, num("m8u09s4k03", "Inverse of y = 2x + 3: x when y = 23?", 10, "", "10.")),
         (14, mcq("m8u09s4k04", "Quick check: inverse of 'add 7' is …", [("subtract 7", True, ""), ("divide by 7", False, "")], "", "")),

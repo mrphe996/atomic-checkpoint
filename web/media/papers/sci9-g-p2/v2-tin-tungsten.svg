@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="330" fill="#fff"/>
+<rect x="90.0" y="60.0" width="220.0" height="220.0" rx="0" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<circle cx="122.0" cy="92.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="122.0" cy="144.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="122.0" cy="196.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="122.0" cy="248.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="174.0" cy="92.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="174.0" cy="144.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="174.0" cy="196.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="174.0" cy="248.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="226.0" cy="92.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="226.0" cy="144.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="226.0" cy="196.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="226.0" cy="248.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="278.0" cy="92.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="278.0" cy="144.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="278.0" cy="196.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="278.0" cy="248.0" r="19.0" fill="#C9CED6" stroke="#222222" stroke-width="1.2"/>
+<text x="200.0" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">tin</text>
+<rect x="420.0" y="60.0" width="220.0" height="220.0" rx="0" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<circle cx="453.0" cy="93.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="453.0" cy="131.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="453.0" cy="170.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="453.0" cy="208.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="453.0" cy="247.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="491.5" cy="93.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="491.5" cy="131.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="491.5" cy="170.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="491.5" cy="208.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="491.5" cy="247.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="530.0" cy="93.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="530.0" cy="131.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="530.0" cy="170.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="530.0" cy="208.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="530.0" cy="247.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="568.5" cy="93.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="568.5" cy="131.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="568.5" cy="170.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="568.5" cy="208.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="568.5" cy="247.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="607.0" cy="93.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="607.0" cy="131.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="607.0" cy="170.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="607.0" cy="208.5" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<circle cx="607.0" cy="247.0" r="19.0" fill="#8A93A6" stroke="#222222" stroke-width="1.2"/>
+<text x="530.0" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">tungsten</text>
+</svg>

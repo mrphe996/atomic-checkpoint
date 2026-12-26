@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="510" viewBox="0 0 760 510" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="510" fill="#fff"/>
+<text x="360.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Four of Galileo’s sketches (the same part of the sky on different nights)</text>
+<text x="120.0" y="67.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">7 January</text>
+<line x1="140.0" y1="62.0" x2="600.0" y2="62.0" stroke="#BDBDBD" stroke-width="1"/>
+<circle cx="370.0" cy="62.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 280 62 L 292 62 M 286 56 L 286 68 M 282 58 L 290 66 M 282 66 L 290 58" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 318 62 L 330 62 M 324 56 L 324 68 M 320 58 L 328 66 M 320 66 L 328 58" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 416 62 L 428 62 M 422 56 L 422 68 M 418 58 L 426 66 M 418 66 L 426 58" fill="none" stroke="#222222" stroke-width="1.6"/>
+<text x="120.0" y="103.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">8 January</text>
+<line x1="140.0" y1="98.0" x2="600.0" y2="98.0" stroke="#BDBDBD" stroke-width="1"/>
+<circle cx="370.0" cy="98.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 398 98 L 410 98 M 404 92 L 404 104 M 400 94 L 408 102 M 400 102 L 408 94" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 430 98 L 442 98 M 436 92 L 436 104 M 432 94 L 440 102 M 432 102 L 440 94" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 468 98 L 480 98 M 474 92 L 474 104 M 470 94 L 478 102 M 470 102 L 478 94" fill="none" stroke="#222222" stroke-width="1.6"/>
+<text x="120.0" y="139.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10 January</text>
+<line x1="140.0" y1="134.0" x2="600.0" y2="134.0" stroke="#BDBDBD" stroke-width="1"/>
+<circle cx="370.0" cy="134.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 268 134 L 280 134 M 274 128 L 274 140 M 270 130 L 278 138 M 270 138 L 278 130" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 324 134 L 336 134 M 330 128 L 330 140 M 326 130 L 334 138 M 326 138 L 334 130" fill="none" stroke="#222222" stroke-width="1.6"/>
+<text x="120.0" y="175.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">13 January</text>
+<line x1="140.0" y1="170.0" x2="600.0" y2="170.0" stroke="#BDBDBD" stroke-width="1"/>
+<circle cx="370.0" cy="170.0" r="11.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 326 170 L 338 170 M 332 164 L 332 176 M 328 166 L 336 174 M 328 174 L 336 166" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 394 170 L 406 170 M 400 164 L 400 176 M 396 166 L 404 174 M 396 174 L 404 166" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 422 170 L 434 170 M 428 164 L 428 176 M 424 166 L 432 174 M 424 174 L 432 166" fill="none" stroke="#222222" stroke-width="1.6"/>
+<path d="M 452 170 L 464 170 M 458 164 L 458 176 M 454 166 L 462 174 M 454 174 L 462 166" fill="none" stroke="#222222" stroke-width="1.6"/>
+<text x="628.0" y="98.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">circle = Jupiter</text>
+<text x="628.0" y="116.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">star = point</text>
+<text x="628.0" y="132.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">of light</text>
+<line x1="20.0" y1="200.0" x2="740.0" y2="200.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="190.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Earth-centred model</text>
+<circle cx="190.0" cy="370.0" r="34.0" fill="none" stroke="#8A8A8A" stroke-width="1.3" stroke-dasharray="5 5"/>
+<circle cx="190.0" cy="370.0" r="76.0" fill="none" stroke="#8A8A8A" stroke-width="1.3" stroke-dasharray="5 5"/>
+<circle cx="190.0" cy="370.0" r="118.0" fill="none" stroke="#8A8A8A" stroke-width="1.3" stroke-dasharray="5 5"/>
+<circle cx="190.0" cy="370.0" r="9.0" fill="#7FA8E0" stroke="#222222" stroke-width="1.5"/>
+<text x="190.0" y="392.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="13" font-weight="600">Earth</text>
+<circle cx="160.6" cy="353.0" r="4.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<text x="144.6" y="358.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="13" font-weight="600">Moon</text>
+<circle cx="252.3" cy="326.4" r="12.0" fill="#FBD27A" stroke="#222222" stroke-width="1.5"/>
+<text x="268.3" y="331.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="13" font-weight="600">Sun</text>
+<circle cx="83.1" cy="419.9" r="10.0" fill="#E3B78F" stroke="#222222" stroke-width="1.5"/>
+<text x="67.1" y="424.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="13" font-weight="600">Jupiter</text>
+<text x="560.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Sun-centred model</text>
+<circle cx="560.0" cy="370.0" r="62.0" fill="none" stroke="#8A8A8A" stroke-width="1.3" stroke-dasharray="5 5"/>
+<circle cx="560.0" cy="370.0" r="118.0" fill="none" stroke="#8A8A8A" stroke-width="1.3" stroke-dasharray="5 5"/>
+<circle cx="560.0" cy="370.0" r="13.0" fill="#FBD27A" stroke="#222222" stroke-width="1.5"/>
+<text x="560.0" y="396.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="13" font-weight="600">Sun</text>
+<circle cx="503.8" cy="396.2" r="7.0" fill="#7FA8E0" stroke="#222222" stroke-width="1.5"/>
+<text x="487.8" y="401.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="13" font-weight="600">Earth</text>
+<circle cx="670.9" cy="329.6" r="10.0" fill="#E3B78F" stroke="#222222" stroke-width="1.5"/>
+<text x="686.9" y="334.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="13" font-weight="600">Jupiter</text>
+<circle cx="503.8" cy="396.2" r="17.0" fill="none" stroke="#8A8A8A" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle cx="515.7" cy="408.1" r="3.5" fill="#E6E6E6" stroke="#222222" stroke-width="1.2"/>
+<text x="507.8" y="438.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="12" font-weight="400">Moon</text>
+</svg>

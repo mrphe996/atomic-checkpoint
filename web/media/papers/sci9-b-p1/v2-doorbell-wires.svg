@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="370" fill="#fff"/>
+<rect x="40.0" y="250.0" width="170.0" height="70.0" rx="6" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<rect x="65.0" y="268.0" width="60.0" height="34.0" rx="6" fill="#F3D36B" stroke="#222222" stroke-width="1.5"/>
+<rect x="125.0" y="279.0" width="6.0" height="12.0" rx="2" fill="#CFCFCF" stroke="#222222" stroke-width="1.2"/>
+<rect x="135.0" y="268.0" width="60.0" height="34.0" rx="6" fill="#F3D36B" stroke="#222222" stroke-width="1.5"/>
+<rect x="195.0" y="279.0" width="6.0" height="12.0" rx="2" fill="#CFCFCF" stroke="#222222" stroke-width="1.2"/>
+<text x="125.0" y="345.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">battery box</text>
+<circle cx="52.0" cy="236.0" r="6.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="198.0" cy="236.0" r="6.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="52.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">+</text>
+<text x="198.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">−</text>
+<rect x="70.0" y="60.0" width="110.0" height="46.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="125.0" cy="83.0" r="14.0" fill="#DDDDDD" stroke="#222222" stroke-width="2"/>
+<text x="125.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">push button</text>
+<circle cx="70.0" cy="83.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="180.0" cy="83.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="420.0" cy="190.0" r="52.0" fill="#F0F0F0" stroke="#222222" stroke-width="2"/>
+<circle cx="420.0" cy="190.0" r="20.0" fill="#D0D0D0" stroke="#222222" stroke-width="1.5"/>
+<text x="360.0" y="196.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">buzzer</text>
+<circle cx="472.0" cy="160.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<circle cx="472.0" cy="220.0" r="5.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="600.0" y1="110.0" x2="600.0" y2="145.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="600.0" y1="235.0" x2="600.0" y2="270.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="587.0" y="145.0" width="26.0" height="90.0" rx="10" fill="#E8D2A6" stroke="#222222" stroke-width="1.5"/>
+<rect x="587.0" y="158.0" width="26.0" height="6.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="587.0" y="175.0" width="26.0" height="6.0" rx="0" fill="#8B4513" stroke="none" stroke-width="0"/>
+<rect x="587.0" y="192.0" width="26.0" height="6.0" rx="0" fill="#F08A4B" stroke="none" stroke-width="0"/>
+<rect x="587.0" y="209.0" width="26.0" height="6.0" rx="0" fill="#C8A200" stroke="none" stroke-width="0"/>
+<text x="622.0" y="195.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">resistor</text>
+<path d="M 52 230 C 30 160 40 100 64 86" fill="none" stroke="#555555" stroke-width="2.5"/>
+<path d="M 186 83 C 300 70 420 120 467 157" fill="none" stroke="#555555" stroke-width="2.5"/>
+<path d="M 198 242 C 260 330 420 300 467 223" fill="none" stroke="#555555" stroke-width="2.5"/>
+<path d="M 477 157 C 520 110 560 100 600 110" fill="none" stroke="#555555" stroke-width="2.5"/>
+<path d="M 477 223 C 520 280 560 290 600 270" fill="none" stroke="#555555" stroke-width="2.5"/>
+</svg>

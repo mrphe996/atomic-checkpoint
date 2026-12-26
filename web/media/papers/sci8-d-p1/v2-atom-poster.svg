@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="365" viewBox="0 0 700 365" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="365" fill="#fff"/>
+<text x="170.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Solar System</text>
+<circle cx="170.0" cy="175.0" r="60.0" fill="none" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="5 5"/>
+<circle cx="170.0" cy="175.0" r="100.0" fill="none" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="5 5"/>
+<circle cx="170.0" cy="175.0" r="140.0" fill="none" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="5 5"/>
+<circle cx="170.0" cy="175.0" r="26.0" fill="#F08A4B" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">Sun</text>
+<circle cx="216.0" cy="136.4" r="6.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="76.0" cy="140.8" r="8.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<circle cx="301.6" cy="222.9" r="10.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.5"/>
+<text x="170.0" y="340.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">planets move around the Sun</text>
+<text x="520.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">beryllium atom</text>
+<circle cx="520.0" cy="175.0" r="62.0" fill="none" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="5 5"/>
+<circle cx="520.0" cy="175.0" r="120.0" fill="none" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="5 5"/>
+<circle cx="511.0" cy="166.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1.2"/>
+<circle cx="529.0" cy="166.0" r="8.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.2"/>
+<circle cx="520.0" cy="175.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1.2"/>
+<circle cx="508.0" cy="181.0" r="8.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.2"/>
+<circle cx="532.0" cy="181.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1.2"/>
+<circle cx="517.0" cy="189.0" r="8.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.2"/>
+<circle cx="526.0" cy="157.0" r="8.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.2"/>
+<circle cx="506.0" cy="155.0" r="8.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.2"/>
+<circle cx="534.0" cy="195.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1.2"/>
+<circle cx="466.3" cy="206.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="573.7" cy="144.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="580.0" cy="278.9" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="460.0" cy="71.1" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<line x1="584.0" y1="130.0" x2="542.0" y2="153.0" stroke="#222222" stroke-width="1"/>
+<text x="590.0" y="135.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">nucleus</text>
+<circle cx="400.0" cy="323.0" r="7.0" fill="#DD0035" stroke="#222222" stroke-width="1.2"/>
+<text x="412.0" y="328.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">proton</text>
+<circle cx="490.0" cy="323.0" r="7.0" fill="#C9CCD1" stroke="#222222" stroke-width="1.2"/>
+<text x="502.0" y="328.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">neutron</text>
+<circle cx="590.0" cy="323.0" r="7.0" fill="#0149AF" stroke="#222222" stroke-width="1.2"/>
+<text x="602.0" y="328.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">electron</text>
+<text x="520.0" y="355.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">not to scale</text>
+</svg>

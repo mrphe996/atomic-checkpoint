@@ -150,7 +150,7 @@ p has a problem or something strange | \\b(strange|suddenly|Suddenly|lost|dark|s
 M Max and Lily were walking in the park when they saw a strange blue light under a bench. 'What is that?' asked Lily. Max looked closely. It was a small glowing stone. 'Don't touch it!' shouted Lily. But it was too late. Suddenly, the park was gone, and they were standing in a dark forest.
 L 5.5 | The rain seed | Read a quest story and use could and couldn't for ability in the past.
 W seed | a small thing that a plant grows from | @seed
-W mountain | a very high hill | @volcano
+W mountain | a very high hill | @mountain
 W valley | low land between two mountains | @valley
 W bridge | it goes over a river so you can cross | @bridge
 W monkey | a clever animal that lives in trees | @monkey

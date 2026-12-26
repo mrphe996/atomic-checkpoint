@@ -67,7 +67,7 @@ NOTES[(10, "10.1")] = L(
       "Linear: constant rate. Inverse: xy = constant.",
       "Check answers make sense in context."),
     stops=[
-        (0, mcq("m9u10s1k01", "Before you read on: how many answers?", [("several", True, ""), ("exactly one", False, "")], "", "")),
+        (0, mcq("m9u10s1k01", "Before you go on: how many answers?", [("several", True, ""), ("exactly one", False, "")], "", "")),
         (4, num("m9u10s1k02", "2c + 6k = 30 with k = 2. c?", 9, "", "")),
         (9, num("m9u10s1k03", "xy = 24, x = 3. y?", 8, "", "")),
         (14, mcq("m9u10s1k04", "Quick check: xy = 24 is …", [("inverse", True, ""), ("linear", False, "")], "", "")),
@@ -170,9 +170,9 @@ NOTES[(10, "10.2")] = L(
       "Linear → straight; x² → smooth curve.",
       "Check with an extra point."),
     stops=[
-        (0, mcq("m9u10s2k01", "Before you read on: straight line?", [("No – a curve", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m9u10s2k01", "Before you go on: straight line?", [("No – a curve", True, ""), ("Yes", False, "")], "", "")),
         (4, num("m9u10s2k02", "2x + 3y = 12: y when x = 0?", 4, "", "")),
-        (9, num("m9u10s2k03", "d = 5t² at t = 1.5?", 11.25, "", "")),
+        (9, num("m9u10s2k03", "A ball falls d metres in t seconds, and d = 5t². How many metres does it fall in 1.5 seconds?", 11.25, "Square 1.5 first.", "1.5² = 2.25, and 5 × 2.25 = 11.25 metres.", errs=[(15, "1.5² means 1.5 × 1.5, not 1.5 × 2."), (56.25, "Square t, not 5t.")])),
         (14, mcq("m9u10s2k04", "Quick check: y = 3x − 1 is …", [("a straight line", True, ""), ("a curve", False, "")], "", "")),
     ],
     practice={
@@ -273,7 +273,7 @@ NOTES[(10, "10.3")] = L(
       "m = change in y ÷ change in x.",
       "Parallel ↔ equal gradients."),
     stops=[
-        (0, mcq("m9u10s3k01", "Before you read on: to read the steepness you should …", [("rearrange to y = …", True, ""), ("look at the number in front of x", False, "")], "", "")),
+        (0, mcq("m9u10s3k01", "Before you go on: to read the steepness you should …", [("rearrange to y = …", True, ""), ("look at the number in front of x", False, "")], "", "")),
         (4, num("m9u10s3k02", "Gradient of 3x + 2y = 8?", -1.5, "", "")),
         (9, num("m9u10s3k03", "Intercept of y = 2x + 1?", 1, "", "")),
         (14, mcq("m9u10s3k04", "Quick check: parallel to y = 5x?", [("y = 5x − 3", True, ""), ("y = −5x", False, "")], "", "")),
@@ -374,10 +374,10 @@ NOTES[(10, "10.4")] = L(
       "Check units (min vs h).",
       "Straight lines give equations for predictions."),
     stops=[
-        (0, mcq("m9u10s4k01", "Before you read on: flat means …", [("stopped", True, ""), ("fastest", False, "")], "", "")),
-        (4, num("m9u10s4k02", "Return speed (km/h)?", 20, "", "")),
-        (9, num("m9u10s4k03", "d = 2.4t; t = 900. d?", 2160, "", "")),
-        (14, num("m9u10s4k04", "Quick check: 30 L to 90 L in 4 min. Rate?", 15, "", "")),
+        (0, mcq("m9u10s4k01", "Before you go on: flat means …", [("stopped", True, ""), ("fastest", False, "")], "", "")),
+        (4, num("m9u10s4k02", "The graph shows Amara's bike ride. What is her speed on the way back, in km/h?", 20, "How far does she ride on the way back? How long does it take?", "10 km in 30 minutes, which is half an hour: 10 ÷ 0.5 = 20 km/h.", errs=[(30, "That is her speed on the way out."), (10, "10 km is the distance. She needs only half an hour for it.")], fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 60, 'step': 10, 'label': 'Time (minutes)'}, 'y': {'min': 0, 'max': 12, 'step': 2, 'label': 'Distance from home (km)'}, 'series': [{'pts': [[0, 0], [20, 10], [30, 10], [60, 0]]}]})),
+        (9, num("m9u10s4k03", "A runner covers d metres in t seconds, and d = 2.4t. How many metres is that in 900 seconds?", 2160, "Put 900 in the place of t.", "2.4 × 900 = 2160 metres.", errs=[(375, "That is 900 ÷ 2.4. Multiply by 2.4.")])),
+        (14, num("m9u10s4k04", "Quick check: a tank fills from 30 litres to 90 litres in 4 minutes. What is the rate, in litres per minute?", 15, "How many litres are added in the 4 minutes?", "90 − 30 = 60 litres in 4 minutes, and 60 ÷ 4 = 15 litres per minute.", errs=[(22.5, "That is 90 ÷ 4. There are 30 litres in the tank at the start.")])),
     ],
     practice={
         "req": [

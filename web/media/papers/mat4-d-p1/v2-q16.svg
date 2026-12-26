@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" viewBox="0 0 600 100" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="100" fill="#fff"/>
+<rect x="30.0" y="20.0" width="105.0" height="60.0" rx="8" fill="#DCE7F7" stroke="#222222" stroke-width="2"/><text x="82.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">260</text>
+<rect x="175.0" y="20.0" width="105.0" height="60.0" rx="8" fill="#DCE7F7" stroke="#222222" stroke-width="2"/><text x="227.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">340</text>
+<rect x="320.0" y="20.0" width="105.0" height="60.0" rx="8" fill="#DCE7F7" stroke="#222222" stroke-width="2"/><text x="372.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">420</text>
+<rect x="465.0" y="20.0" width="105.0" height="60.0" rx="8" fill="#DCE7F7" stroke="#222222" stroke-width="2"/><text x="517.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">480</text>
+</svg>

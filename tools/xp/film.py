@@ -1,9 +1,9 @@
-# Usage: python3 tools/xp/film.py stage7-unit08 s7u08  (dev server on :8765; narration l0.mp3… in /tmp/s81/xpvo/<file>/, the shared outro in /tmp/s81/xpvo/outro.mp3)
-# Writes web/media/xp/<file>-guide.mp4 and .jpg.
+# Usage: python3 tools/xp/film.py stage7-unit08 s7u08 [folder]  (dev server on :8765; narration l0.mp3|wav… in /tmp/s81/xpvo/<file>/, the shared outro in /tmp/s81/xpvo/outro.mp3)
+# Writes web/media/<folder>/<file>-guide.mp4 and .jpg. Folder xp (default) is served from the private bucket; a clip that changes goes to xpv, so the live one stays.
 """Film the experiment guide in Full HD: CDP screencast frames (timestamped) + narration placed at each line's mark."""
 import json, subprocess, os, base64, shutil, time, sys, glob
 UID, FILE = sys.argv[1], sys.argv[2]; VO = f'/tmp/s81/xpvo/{FILE}'
-CLIPS = sorted(glob.glob(VO + '/l*.mp3'), key=lambda f: int(f.split('/l')[-1][:-4])) + ['/tmp/s81/xpvo/outro.mp3']
+CLIPS = sorted(glob.glob(VO + '/l*.*'), key=lambda f: int(f.split('/l')[-1][:-4])) + ['/tmp/s81/xpvo/outro.mp3']
 from playwright.sync_api import sync_playwright
 WEB = '/home/claude/atomic-checkpoint/web'; OUT = '/tmp/s81/xpfilm2'
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/f')
@@ -41,7 +41,7 @@ filt.append(f"{''.join(mix)}amix=inputs={NL}:normalize=0,apad[aout]")
 filt.append("[0:v]fps=30,scale=1920:1080,format=yuv420p[vout]")
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', ';'.join(filt), '-map', '[vout]', '-map', '[aout]', '-t', f'{total:.2f}',
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT + '/guide.tmp.mp4'], check=True)
-MEDIA = os.path.join(os.path.dirname(WEB + '/'), 'media/xp'); os.makedirs(MEDIA, exist_ok=True)
+MEDIA = os.path.join(os.path.dirname(WEB + '/'), 'media/' + (sys.argv[3] if len(sys.argv) > 3 else 'xp')); os.makedirs(MEDIA, exist_ok=True)
 os.rename(OUT + '/guide.tmp.mp4', f'{MEDIA}/{FILE}-guide.mp4')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '22', '-i', f'{MEDIA}/{FILE}-guide.mp4', '-frames:v', '1', '-q:v', '4', '-vf', 'scale=1280:-1', f'{MEDIA}/{FILE}-guide.jpg'], check=True)
 print(len(frames), 'frames', round(total, 1), 's')

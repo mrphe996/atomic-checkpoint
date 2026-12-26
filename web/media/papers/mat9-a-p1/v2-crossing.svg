@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="300" fill="#fff"/>
+<rect x="0.0" y="0.0" width="680.0" height="300.0" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<line x1="70.0" y1="76.0" x2="70.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="115.0" y1="76.0" x2="115.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="160.0" y1="76.0" x2="160.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="205.0" y1="76.0" x2="205.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="250.0" y1="76.0" x2="250.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="295.0" y1="76.0" x2="295.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="340.0" y1="76.0" x2="340.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="385.0" y1="76.0" x2="385.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="430.0" y1="76.0" x2="430.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="475.0" y1="76.0" x2="475.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="520.0" y1="76.0" x2="520.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="565.0" y1="76.0" x2="565.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="610.0" y1="76.0" x2="610.0" y2="224.0" stroke="#8A6A4A" stroke-width="6"/>
+<line x1="187.6" y1="277.8" x2="347.4" y2="22.2" stroke="#D9D9D9" stroke-width="34"/>
+<line x1="187.6" y1="277.8" x2="347.4" y2="22.2" stroke="#222222" stroke-width="2"/>
+<line x1="30.0" y1="90.0" x2="650.0" y2="90.0" stroke="#222222" stroke-width="3"/>
+<line x1="30.0" y1="210.0" x2="650.0" y2="210.0" stroke="#222222" stroke-width="3"/>
+<path d="M 113 84 L 120 90 L 113 96" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 122 84 L 129 90 L 122 96" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 113 204 L 120 210 L 113 216" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 122 204 L 129 210 L 122 216" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="600.0" y="68.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">rail</text>
+<text x="600.0" y="242.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">rail</text>
+<text x="353.4" y="16.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="700">road</text>
+<path d="M 289.1 115.4 A 30 30 0 0 1 275.0 90.0" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="261.3" y="119.2" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="700">58°</text>
+<path d="M 204.0 210.0 A 26 26 0 0 1 243.8 188.0" fill="none" stroke="#0149AF" stroke-width="2"/>
+<text x="208.7" y="176.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">x</text>
+<path d="M 250.0 154.0 A 24 24 0 0 1 262.7 157.6" fill="none" stroke="#287C34" stroke-width="2"/>
+<text x="263.0" y="144.5" fill="#287C34" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">y</text>
+<line x1="467.0" y1="265.0" x2="565.0" y2="222.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="565.0" cy="222.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="476.0" y="270.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">sleeper</text>
+<text x="340.0" y="285.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Not drawn accurately</text>
+</svg>

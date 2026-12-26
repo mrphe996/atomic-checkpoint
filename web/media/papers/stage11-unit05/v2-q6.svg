@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="100" fill="#fff"/>
+<line x1="15.0" y1="60.0" x2="485.0" y2="60.0" stroke="#222222" stroke-width="3"/>
+<line x1="30.0" y1="50.0" x2="30.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="30.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">0</text>
+<line x1="74.0" y1="50.0" x2="74.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="74.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">1</text>
+<line x1="118.0" y1="50.0" x2="118.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="118.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">2</text>
+<line x1="162.0" y1="50.0" x2="162.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="162.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">3</text>
+<line x1="206.0" y1="50.0" x2="206.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="206.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">4</text>
+<line x1="250.0" y1="50.0" x2="250.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="250.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">5</text>
+<line x1="294.0" y1="50.0" x2="294.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="294.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">6</text>
+<line x1="338.0" y1="50.0" x2="338.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="338.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">7</text>
+<line x1="382.0" y1="50.0" x2="382.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="382.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">8</text>
+<line x1="426.0" y1="50.0" x2="426.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="426.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">9</text>
+<line x1="470.0" y1="50.0" x2="470.0" y2="70.0" stroke="#222222" stroke-width="2.5"/>
+<text x="470.0" y="95.0" fill="#222222" stroke="none" text-anchor="middle" font-size="21" font-weight="600">10</text>
+</svg>

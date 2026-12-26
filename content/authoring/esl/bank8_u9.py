@@ -359,7 +359,7 @@ STOPS = {
             K("O7", "Which word means “a special event”?", "occasion", "anthem", "mood", "occasion."),
             K("O7", "A personal account is written in the ___ person.", "first", "third", "second", "first person."),
             K("O7", "Calm music helps me ___ concentrate.", "to", "for", "with", "help + to."),
-            K("O7", "One piece that is special ___ me is a lullaby.", "to", "for", "at", "special to."),
+            K("O7", "One piece that is special ___ me is a lullaby.", "to", "with", "at", "special to."),
             K("O7", "Why is music played on important occasions, says the writer?", "it brings people together", "it is cheap", "it is loud", "brings people together."),
             K("O7", "A good personal account includes …", "personal examples and feelings", "only facts and numbers", "no paragraphs", "personal examples.")],
     "9.9": [K("O9", "In the extract, what did the writer play the concert with?", "chopsticks", "his own sticks", "his hands", "chopsticks."),

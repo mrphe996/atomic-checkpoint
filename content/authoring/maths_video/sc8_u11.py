@@ -13,8 +13,8 @@ OLD = {}
 O = "O1"
 AT["11.1"] = {"s8u11v1k1": 38.7, "s8u11v1k2": 50.2, "s8u11v1k3": 65.5, "s8u11v1k4": 78.6, "s8u11v1k5": 110.7, "s8u11v1k6": 129.3, "s8u11v1k7": 185.4}
 QS["11.1"] = {
-    "s8u11v1k1": fill("s8u11v1k1q", O, "Two North poles are brought together. Do they attract or repel?", ["repel", "they repel", "repulsion", "push apart"],
-                      "Like poles…", "Like poles repel; unlike poles attract.", mis=[(["attract"], "North and North are like poles, so they repel.")]),
+    "s8u11v1k1": fill("s8u11v1k1q", O, "Two North poles are brought together. Do they attract or repel?", ["repel", "they repel", "repulsion", "push apart", "repelled", "push away", "push each other away"],
+                      "Like poles…", "Like poles repel; unlike poles attract.", mis=[(["attract"], "Unlike poles attract. Are North and North like poles or unlike poles?")]),
     "s8u11v1k2": cloze("s8u11v1k2q", O, "Complete the list of magnetic materials.", "iron, nickel, {0} and {1}",
                        [["cobalt", "steel"], ["steel", "cobalt"]], "One is an alloy of iron.", "Iron, nickel, cobalt and steel are magnetic; copper and aluminium are not."),
     "s8u11v1k3": mt("s8u11v1k3q", "M", O, "Match each kind of magnet to its description.",
@@ -27,9 +27,9 @@ QS["11.1"] = {
                     [("only magnetic materials (iron, steel, nickel, cobalt) were attracted", ["iron|steel|nickel|cobalt|magnetic material"]), ("copper and aluminium are metals but not magnetic", ["copper|aluminium|aluminum"])],
                     "Only magnetic materials such as iron and steel were attracted. Copper and aluminium are metals, but they are not magnetic, so not all metals are magnetic.",
                     hint="Which metals stayed on the table?", need=2),
-    "s8u11v1k6": fill("s8u11v1k6q", O, "Where is the magnetic field of a bar magnet strongest?", ["at the poles", "poles", "the poles", "at the ends", "ends"],
+    "s8u11v1k6": fill("s8u11v1k6q", O, "Where is the magnetic field of a bar magnet strongest?", ["at the poles", "poles", "the poles", "at the ends", "ends", "/^\\s*(?:it is strongest\\s+|it is\\s+)?(?:at |near |close to |by |around )?(?:(?:the|its|both|two)\\s+){0,2}(?:(?:north|n)(?: pole)? and (?:the )?(?:south|s)\\s+)?(?:poles?|ends?)(?:\\s+of the magnet)?\\s*\\.?\\s*$/i"],
                       "Where are the field lines closest together?", "The field lines are closest together at the poles, so the field is strongest there.",
-                      mis=[(["in the middle", "middle", "centre"], "The field is weakest in the middle; field lines bunch together at the poles.")]),
+                      mis=[(["in the middle", "middle", "centre"], "The field is weakest in the middle, where the field lines are far apart. Where are they closest together?")]),
     "s8u11v1k7": mt("s8u11v1k7q", "M", O, "Match each to how Earth's magnetic field helps.",
                     [("a compass", "its needle points north"), ("migrating birds", "use it to navigate"), ("fast charged particles from the Sun", "the field protects us from them")],
                     hint="Earth's field is shaped like a bar magnet's.", reason="Moving molten metal in the outer core makes Earth's field."),
@@ -39,7 +39,7 @@ QS["11.1"] = {
 O = "O2"
 AT["11.2"] = {"s8u11v2k1": 13.8, "s8u11v2k2": 44.7, "s8u11v2k3": 63.5, "s8u11v2k4": 69.1, "s8u11v2k5": 79.4, "s8u11v2k6": 103.3, "s8u11v2k7": 110.7}
 QS["11.2"] = {
-    "s8u11v2k1": fill("s8u11v2k1q", O, "Which Danish scientist noticed a compass needle moving when an electric current was switched on?", ["Ørsted", "Oersted", "Orsted", "Hans Christian Ørsted", "Hans Christian Oersted"],
+    "s8u11v2k1": fill("s8u11v2k1q", O, "Which Danish scientist noticed a compass needle moving when an electric current was switched on?", ["Ørsted", "Oersted", "Orsted", "Hans Christian Ørsted", "Hans Christian Oersted", "/^\\s*(?:it was )?(?:h(?:ans)?\\.?\\s*)?(?:c(?:hristian)?\\.?\\s*)?(?:ørsted|oersted|orsted|örsted)\\s*\\.?\\s*$/i"],
                       "Hans Christian …", "Ørsted showed that electricity and magnetism interact."),
     "s8u11v2k2": mc("s8u11v2k2q", "M", O, "When the current to an electromagnet stops, what happens?",
                     ("It loses its magnetism and the paper clips drop.", "Yes – that is why it can be switched on and off."), [("It stays magnetic for ever.", "That would be a permanent magnet."),
@@ -57,7 +57,7 @@ QS["11.2"] = {
                     [("10 turns", "3 clips"), ("20 turns", "6 clips"), ("30 turns", "9 clips")],
                     hint="The points rise in an almost straight line.", reason="More turns → more paper clips, in proportion.", skill="Data"),
     "s8u11v2k7": fill("s8u11v2k7q", O, "Use the pattern (10 turns → 3 clips). How many clips would you expect with 60 turns?", [value(18, "clips", "paper clips")],
-                      "Each 10 turns picks up about 3 more clips.", "60 turns is 6 × 10 turns, so about 6 × 3 = 18 clips.", mis=[([value(12)], "Check: 30 turns → 9 clips, so 60 turns → 18.")], skill="Data"),
+                      "Each 10 turns picks up about 3 more clips.", "60 turns is 6 × 10 turns, so about 6 × 3 = 18 clips.", mis=[([value(12)], "12 clips would be right for 40 turns. Go on with the pattern to 50 and 60 turns.")], skill="Data"),
 }
 
 # ---------------------------------------------------------------- 11.3 Uses of electromagnets
@@ -69,7 +69,7 @@ QS["11.3"] = {
     "s8u11v3k2": mt("s8u11v3k2q", "M", O, "Match each industrial use to what the electromagnet does.",
                     [("a scrapyard crane", "lifts scrap iron, then drops it"), ("a recycling plant", "pulls magnetic metals out of mixed waste"), ("a power station generator", "spinning electromagnets produce electricity")],
                     hint="Which one makes electricity?", reason="Electromagnets can be switched on and off and controlled.", skill="Application"),
-    "s8u11v3k3": fill("s8u11v3k3q", O, "An MRI scanner uses a huge magnet to line up which atoms in your body?", ["hydrogen", "hydrogen atoms"],
+    "s8u11v3k3": fill("s8u11v3k3q", O, "An MRI scanner uses a huge magnet to line up which atoms in your body?", ["hydrogen", "hydrogen atoms", "H"],
                       "Your body contains lots of water, H₂O.", "MRI lines up hydrogen atoms; as they flip back they release energy that builds a picture."),
     "s8u11v3k4": mt("s8u11v3k4q", "M", O, "Match each everyday device to what its electromagnet does.",
                     [("electric doorbell", "pulls a metal striker onto the bell"), ("security door", "holds the door shut until the current is switched off"),
@@ -79,7 +79,7 @@ QS["11.3"] = {
                     ("It can be switched off to let the door open.", "Yes – a permanent magnet would hold the door shut for ever."), [("It is cheaper than any permanent magnet.", "The key reason is that it can be switched off."),
                                                                                                                        ("It works without electricity.", "An electromagnet needs a current."), ("It is always stronger.", "Strength is not the main reason; switching it off is.")],
                     hint="What happens when a card is accepted?", reason="Electromagnets can be switched on and off.", skill="Reasoning"),
-    "s8u11v3k6": fill("s8u11v3k6q", O, "Give one way to make an electromagnet stronger.", ["more turns", "/(more|extra|add).*(turn|coil|current|cell)|(bigger|larger|higher|increase).*(current)|iron core|steel core|(add|use).*(iron|steel)/i"],
+    "s8u11v3k6": fill("s8u11v3k6q", O, "Give one way to make an electromagnet stronger.", ["more turns", "/^(?:not (?:only|just) )?(?!(?:(?!\\bnot\\b|n['’]?t\\b).)*\\b(?:remov\\w*|take|taking|without|no|small\\w*|fewer|less|weak\\w*|low\\w*|decreas\\w*|reduc\\w*|clips?|filings|wire of iron|iron wire|steel wire)\\b)(?:(?!\\bnot\\b|n['’]?t\\b).)*(?:\\b(?:more|extra|add\\w*|increas\\w*|bigger|larger|higher|stronger|greater|turn\\w* up)\\b.*\\b(?:turns?|coils?|loops?|windings?|current|cells?|batter(?:y|ies)|voltage|volts?|electricity)\\b|\\bwrap\\w*\\b.*\\bmore\\b|\\b(?:iron|steel)\\s+(?:core|nail|rod|bar)\\b|\\bcore of (?:iron|steel)\\b|\\b(?:add|put|use|insert|place)\\w*\\b.*\\biron\\b)/i"],
                       "Think about the coil, the current and the core.", "More turns, more current, or an iron core."),
     "s8u11v3k7": ex("s8u11v3k7q", "M", O, "Why do scrapyards use electromagnets instead of permanent magnets?",
                     [("they can be switched off", ["switch|turn off|off"]), ("to drop the metal", ["drop|release|let go"])],

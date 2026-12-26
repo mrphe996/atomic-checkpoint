@@ -4,6 +4,7 @@ that the header fits, and that buttons and links do not sit on top of each other
 Run with the default config: `node tools/write-config.mjs`."""
 import os
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 
@@ -13,11 +14,12 @@ CHECK = r"""
   if (innerWidth > vw + 1 || document.documentElement.scrollWidth > vw + 1) bad.push('page is ' + document.documentElement.scrollWidth + 'px wide');
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
   const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»';
-  const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true; return false; };
+  const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
   const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4'));
   for (const e of ctl) {
     const r = e.getBoundingClientRect();
     if (r.right > vw + 1 && !scroller(e)) bad.push(name(e) + ' runs off the screen');
+    const sc = scroller(e); if (sc && !sc.scrollLeft && r.left < sc.getBoundingClientRect().left - 1) bad.push(name(e) + ' starts before its scrolling box: nobody can reach it');   // the Periodic Table began at column 7 (PT-CUT-01)
     if (/^(A|BUTTON)$/.test(e.tagName) && (e.innerText || '').trim() && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible') bad.push(name(e) + ' text is cut off');
   }
   const fixed = e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; };
@@ -32,9 +34,9 @@ CHECK = r"""
 """
 def signup(pg):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Mo Bile'); pg.fill('#suEmail', 'mobile@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Mo Bile', 'mobile@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.check('#suTerms')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]');
     ok(not pg.evaluate(CHECK), 'M0 The last sign-up step fits the phone screen')
     pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(500)
 def unlock(pg):
@@ -57,6 +59,8 @@ with sync_playwright() as p:
                 bad = pg.evaluate(CHECK); ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
         run('guest', GUEST)
         ok(pg.is_visible('#signUpLink') and pg.evaluate("document.querySelector('#signUpLink').getBoundingClientRect().right <= document.documentElement.clientWidth"), f'M {w}px Guest header shows Log in and Sign up in full')
+        if dark: pg.evaluate("AtomicTheme.setMode('dark')")
+        ok(pg.evaluate("getComputedStyle(document.querySelector('.menu-btn svg path')).stroke === getComputedStyle(document.querySelector('.menu-btn')).color"), f'M {w}px {"dark" if dark else "light"} The menu sign has the colour of its button text')
         pg.click('.menu-btn'); pg.wait_for_timeout(200)
         ok(pg.is_visible('.mainnav .navmode'), f'M {w}px The light/dark switch is in the phone menu')
         pg.click('.menu-btn')
@@ -82,6 +86,15 @@ with sync_playwright() as p:
         pg.tap('#k2 tr:last-child input'); pg.tap('#k2 .signs [aria-label="minus"]'); pg.keyboard.type('4')
         got = [pg.input_value('#k1 .numin'), pg.input_value('#k2 tr:last-child input'), *pg.eval_on_selector_all('#k2 input', 'l => l.map(i => i.inputMode)')]; bad = pg.evaluate(CHECK)
         ok(got == ['-1 1/2', '-4', 'text', 'decimal'] and not bad, f'M {w}px Minus, fraction bar and space can be typed beside a number keypad; a cell of a test takes words ({got} {bad})')
+        ctx.close()
+    # tablets and laptops: the header has the longest menu for a guest who opened a lesson, and other languages are longer still
+    for lang in ('en', 'vi', 'ar'):
+        ctx = b.new_context(viewport={'width': 1366, 'height': 768}); pg = ctx.new_page(); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+        pg.evaluate(f"localStorage.setItem('camday.lang', '{lang}')"); pg.goto(BASE + '#u-1'); pg.reload(); pg.wait_for_selector('#signUpLink'); pg.wait_for_timeout(900)
+        for w in (1024, 1080, 1180, 1280, 1366, 1440, 1536):
+            pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(120)
+            r = pg.evaluate("[document.querySelector('#signUpLink').getBoundingClientRect().right, document.documentElement.scrollWidth, ['.mainnav', '.menu-btn'].filter(q => document.querySelector(q).offsetWidth).length]")
+            ok(r[0] <= w and r[1] <= w and r[2] == 1, f'T {w}px {lang}: Sign up is in full and the menu or its button shows ({r})')
         ctx.close()
     ok(not errs, 'M9 No page errors' + (': ' + errs[0][:120] if errs else ''))
     b.close()

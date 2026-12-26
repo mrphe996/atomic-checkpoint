@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="345" viewBox="0 0 760 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="345" fill="#fff"/>
+<path d="M 40 200 L 150 200 Q 200 220 250 200 L 340 200 L 340 290 L 40 290 Z" fill="#F6EFD9" stroke="#222222" stroke-width="2"/>
+<path d="M 60 136.0 L 180 162.0 L 210 98.0 Q 222 84.0 236 96.0 L 226 194.0 Q 220 212.0 196 210.0 L 54 168.0 Z" fill="#F3D9C4" stroke="#222222" stroke-width="2"/>
+<text x="190.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">foam mattress</text>
+<text x="190.0" y="325.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">area of the heels touching it: 0.010 m²</text>
+<path d="M 400 200 L 510 200 Q 560 248 610 200 L 700 200 L 700 290 L 400 290 Z" fill="#EAF0F8" stroke="#222222" stroke-width="2"/>
+<path d="M 420 147.2 L 540 173.2 L 570 109.19999999999999 Q 582 95.19999999999999 596 107.19999999999999 L 586 205.2 Q 580 223.2 556 221.2 L 414 179.2 Z" fill="#F3D9C4" stroke="#222222" stroke-width="2"/>
+<text x="550.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">air-filled mattress</text>
+<text x="550.0" y="325.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">area of the heels touching it: 0.025 m²</text>
+<text x="380.0" y="30.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the two heels together press on the mattress with a force of 50 N</text>
+</svg>

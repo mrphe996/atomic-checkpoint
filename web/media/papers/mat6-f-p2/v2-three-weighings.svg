@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="200" viewBox="0 0 670 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="670" height="200" fill="#fff"/>
+<path d="M 60 56 v -14 h 28 v 14" fill="none" stroke="#0149AF" stroke-width="3"/>
+<rect x="34.0" y="56.0" width="80.0" height="74.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="74.0" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Farid</text>
+<path d="M 148 56 v -14 h 28 v 14" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<rect x="122.0" y="56.0" width="80.0" height="74.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="162.0" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ines</text>
+<rect x="24.0" y="130.0" width="188.0" height="12.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="64.0" y="142.0" width="108.0" height="40.0" rx="5" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<text x="118.0" y="169.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">31.4 kg</text>
+<path d="M 280 56 v -14 h 28 v 14" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<rect x="254.0" y="56.0" width="80.0" height="74.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="294.0" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Ines</text>
+<path d="M 368 56 v -14 h 28 v 14" fill="none" stroke="#287C34" stroke-width="3"/>
+<rect x="342.0" y="56.0" width="80.0" height="74.0" rx="8" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="382.0" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Chloe</text>
+<rect x="244.0" y="130.0" width="188.0" height="12.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="284.0" y="142.0" width="108.0" height="40.0" rx="5" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<text x="338.0" y="169.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">35.9 kg</text>
+<path d="M 500 56 v -14 h 28 v 14" fill="none" stroke="#0149AF" stroke-width="3"/>
+<rect x="474.0" y="56.0" width="80.0" height="74.0" rx="8" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="514.0" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Farid</text>
+<path d="M 588 56 v -14 h 28 v 14" fill="none" stroke="#287C34" stroke-width="3"/>
+<rect x="562.0" y="56.0" width="80.0" height="74.0" rx="8" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="602.0" y="99.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Chloe</text>
+<rect x="464.0" y="130.0" width="188.0" height="12.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="504.0" y="142.0" width="108.0" height="40.0" rx="5" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<text x="558.0" y="169.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">33.1 kg</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="340" viewBox="0 0 660 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="340" fill="#fff"/>
+<rect x="20.0" y="20.0" width="620.0" height="300.0" rx="8" fill="#EEF6EA" stroke="#287C34" stroke-width="2"/>
+<path d="M 60 270 C 160 200, 230 290, 330 220 S 500 120, 600 80" fill="none" stroke="#F08A4B" stroke-width="3" stroke-dasharray="9 6"/>
+<line x1="150.0" y1="110.0" x2="470.0" y2="250.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M 136.0 120.0 L 164.0 120.0 L 164.0 104.0 L 150.0 92.0 L 136.0 104.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="150.0" y="142.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">hut 1</text>
+<path d="M 456.0 260.0 L 484.0 260.0 L 484.0 244.0 L 470.0 232.0 L 456.0 244.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="470.0" y="282.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">hut 2</text>
+<text x="252.0" y="140.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(23.6 252.0 140.0)">6.4 cm on the map</text>
+<text x="560.0" y="64.0" fill="#F08A4B" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">path</text>
+<text x="330.0" y="304.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Scale: 1 cm on the map stands for 200 m</text>
+</svg>

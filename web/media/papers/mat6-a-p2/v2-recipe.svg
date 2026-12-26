@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="330" fill="#fff"/>
+<rect x="40.0" y="20.0" width="440.0" height="290.0" rx="16" fill="#FFFDF6" stroke="#F08A4B" stroke-width="3"/>
+<text x="260.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Guacamole</text>
+<text x="260.0" y="86.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">for 8 people</text>
+<line x1="70.0" y1="102.0" x2="450.0" y2="102.0" stroke="#F08A4B" stroke-width="2"/>
+<text x="120.0" y="137.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">3</text>
+<line x1="111.0" y1="142.0" x2="129.0" y2="142.0" stroke="#222222" stroke-width="1.6"/>
+<text x="120.0" y="158.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">4</text>
+<text x="152.0" y="148.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">cup of chopped tomato</text>
+<text x="120.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">2</text>
+<line x1="111.0" y1="190.0" x2="129.0" y2="190.0" stroke="#222222" stroke-width="1.6"/>
+<text x="120.0" y="206.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">3</text>
+<text x="152.0" y="196.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">cup of chopped onion</text>
+<text x="120.0" y="233.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">1</text>
+<line x1="111.0" y1="238.0" x2="129.0" y2="238.0" stroke="#222222" stroke-width="1.6"/>
+<text x="120.0" y="254.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">4</text>
+<text x="152.0" y="244.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">teaspoon of salt</text>
+<text x="120.0" y="292.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">4</text>
+<text x="152.0" y="292.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">avocados</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="130" viewBox="0 0 600 130" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="130" fill="#fff"/>
+<rect x="100.0" y="20.0" width="80.0" height="60.0" rx="0" fill="#9DB8E4" stroke="#222222" stroke-width="2"/><text x="140.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<rect x="180.0" y="20.0" width="80.0" height="60.0" rx="0" fill="#9DB8E4" stroke="#222222" stroke-width="2"/><text x="220.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<rect x="260.0" y="20.0" width="80.0" height="60.0" rx="0" fill="#9DB8E4" stroke="#222222" stroke-width="2"/><text x="300.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<rect x="340.0" y="20.0" width="80.0" height="60.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/><text x="380.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<rect x="420.0" y="20.0" width="80.0" height="60.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/><text x="460.0" y="57.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<text x="300.0" y="115.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">10 split into 5 equal parts</text>
+</svg>

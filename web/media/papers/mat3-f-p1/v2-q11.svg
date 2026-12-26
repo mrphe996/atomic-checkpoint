@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120" viewBox="0 0 600 120" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="120" fill="#fff"/>
+<line x1="40.0" y1="60.0" x2="560.0" y2="60.0" stroke="#222222" stroke-width="4"/>
+<circle cx="40.0" cy="60.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="230.0" cy="60.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="479.0" cy="60.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="560.0" cy="60.0" r="7.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="40.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">home</text>
+<text x="560.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">school</text>
+<text x="135.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">365 m</text>
+<text x="355.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">478 m</text>
+<text x="520.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="400">?</text>
+</svg>

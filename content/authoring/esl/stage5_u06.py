@@ -190,7 +190,7 @@ W rehearse | to practise a play before the show | @rehearse
 W character | a person or animal in a story | @character
 W costume | special clothes for a party or a show | @costume
 W applause | the sound of people clapping | @applause
-G Unit 6 language | Connectives (and, but, so, although, first, finally). The past passive. The past continuous with the past simple. Punctuation in direct speech. Reported speech with said that. | We rehearsed, but we forgot the hats. / The script was written by Kim. / We were acting when the bell rang. / She said that she was ready.
+G Unit 6 language | Connectives (and, but, so, although, first, finally). The past passive. The past continuous with the past simple. Punctuation in direct speech. Reported speech with said that. | We rehearsed, but we forgot the hats. / The script was written by Kim and Diego. / We were acting when the bell rang. / She said that she was ready.
 g We wanted to practise outside, ___ it was raining. | but | so, because | Contrast: but.
 g The script ___ written by Kim and Diego. | was | were, is | One script, past: was written.
 g We ___ rehearsing when the bell rang. | were | was, are | We + were + -ing.

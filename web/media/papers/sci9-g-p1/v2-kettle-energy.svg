@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="370" fill="#fff"/>
+<line x1="110.0" y1="330.0" x2="520.0" y2="330.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="110.0" y1="303.0" x2="520.0" y2="303.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="276.0" x2="520.0" y2="276.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="281.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<line x1="110.0" y1="249.0" x2="520.0" y2="249.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="222.0" x2="520.0" y2="222.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="227.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">200</text>
+<line x1="110.0" y1="195.0" x2="520.0" y2="195.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="168.0" x2="520.0" y2="168.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="173.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">300</text>
+<line x1="110.0" y1="141.0" x2="520.0" y2="141.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="114.0" x2="520.0" y2="114.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="119.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">400</text>
+<line x1="110.0" y1="87.0" x2="520.0" y2="87.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="60.0" x2="520.0" y2="60.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">500</text>
+<rect x="175.0" y="135.6" width="90.0" height="194.4" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="175.0" y="87.0" width="90.0" height="48.6" rx="0" fill="#FBD3BC" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="220.0" y="237.8" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">360 kJ</text>
+<text x="220.0" y="116.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">90 kJ</text>
+<text x="220.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">kettle A</text>
+<rect x="365.0" y="232.8" width="90.0" height="97.2" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="365.0" y="200.4" width="90.0" height="32.4" rx="0" fill="#FBD3BC" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="410.0" y="286.4" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">180 kJ</text>
+<text x="410.0" y="221.6" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">60 kJ</text>
+<text x="410.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">kettle B</text>
+<line x1="110.0" y1="330.0" x2="520.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="330.0" x2="110.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="58.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 195.0)">energy in kJ</text>
+<rect x="550.0" y="120.0" width="22.0" height="16.0" rx="0" fill="#FBD3BC" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="580.0" y="133.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">wasted energy</text>
+<rect x="550.0" y="150.0" width="22.0" height="16.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="580.0" y="163.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">useful energy</text>
+</svg>

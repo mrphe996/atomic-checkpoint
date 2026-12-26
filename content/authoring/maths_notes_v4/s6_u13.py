@@ -68,7 +68,7 @@ NOTES[(13, "13.1")] = L(
       "Read from 0.",
       "Line 180°, point 360°."),
     stops=[
-        (0, mcq("m6u13s1k01", "Before you read on: a 35° ramp is …", [("acute", True, ""), ("obtuse", False, "")], "", "")),
+        (0, mcq("m6u13s1k01", "Before you go on: a 35° ramp is …", [("acute", True, ""), ("obtuse", False, "")], "", "")),
         (4, mcq("m6u13s1k02", "Put the protractor's centre on the …", [("vertex", True, ""), ("end of an arm", False, "")], "", "")),
         (9, num("m6u13s1k03", "To draw 250°, draw an inside angle of?", 110, "", "")),
         (14, num("m6u13s1k04", "Quick check: around a point 120°, 95°, x. x?", 145, "", "")),
@@ -169,10 +169,10 @@ NOTES[(13, "13.2")] = L(
       "Equilateral: 60° each.",
       "Isosceles: two equal angles."),
     stops=[
-        (0, mcq("m6u13s2k01", "Before you read on: the corners make …", [("a straight line", True, ""), ("a full circle", False, "")], "", "")),
+        (0, mcq("m6u13s2k01", "Before you go on: the corners make …", [("a straight line", True, ""), ("a full circle", False, "")], "", "")),
         (4, num("m6u13s2k02", "Angles in a triangle add to?", 180, "", "")),
         (9, num("m6u13s2k03", "Missing angle 180 − 58 − 39?", 83, "", "")),
-        (14, num("m6u13s2k04", "Quick check: equilateral angle?", 60, "", "")),
+        (14, num("m6u13s2k04", "Quick check: how big is each angle of an equilateral triangle, in degrees?", 60, "The three angles are equal. What do they add up to?", "180 ÷ 3 = 60°.", errs=[(180, "That is all three angles together."), (90, "Three right angles are more than a triangle has.")])),
     ],
     practice={
         "req": [

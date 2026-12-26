@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="345" viewBox="0 0 640 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="345" fill="#fff"/>
+<ellipse cx="150.0" cy="150.0" rx="95.0" ry="115.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2.5"/>
+<path d="M 142 263 L 158 263 L 150 274 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 150 274 C 140 300 165 315 150 340" fill="none" stroke="#222222" stroke-width="1.8"/>
+<circle cx="180.0" cy="120.0" r="14.0" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="192.0" y1="110.0" x2="430.0" y2="38.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="190.0" y1="132.0" x2="410.0" y2="288.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="470.0" cy="170.0" r="140.0" fill="#FCF3F5" stroke="#222222" stroke-width="2.5"/>
+<circle cx="410.1" cy="75.7" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="413.7" cy="89.7" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="375.0" cy="141.2" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="374.3" cy="155.5" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="525.2" cy="102.3" r="8.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="531.5" cy="115.3" r="8.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="548.9" cy="234.3" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="535.9" cy="240.6" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="442.4" cy="218.4" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="434.1" cy="230.2" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="576.9" cy="163.0" r="8.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="573.3" cy="176.9" r="8.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="454.0" cy="140.0" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="458.2" cy="153.8" r="8.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<text x="470.0" y="336.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the air inside the balloon, magnified</text>
+</svg>

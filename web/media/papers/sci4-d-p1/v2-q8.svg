@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="260" fill="#fff"/>
+<rect x="30.0" y="20.0" width="250.0" height="200.0" rx="0" fill="#FCF8E8" stroke="#222222" stroke-width="2"/>
+<rect x="110.0" y="30.0" width="90.0" height="70.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<line x1="155.0" y1="30.0" x2="155.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="125.0" y="170.0" width="60.0" height="40.0" rx="0" fill="#C97B52" stroke="#222222" stroke-width="2"/>
+<line x1="137.0" y1="170.0" x2="133.0" y2="140.0" stroke="#2E7D46" stroke-width="4"/>
+<line x1="152.0" y1="170.0" x2="148.0" y2="140.0" stroke="#2E7D46" stroke-width="4"/>
+<line x1="170.0" y1="170.0" x2="166.0" y2="140.0" stroke="#2E7D46" stroke-width="4"/>
+<rect x="320.0" y="20.0" width="250.0" height="200.0" rx="0" fill="#555555" stroke="#222222" stroke-width="2"/>
+<line x1="445.0" y1="20.0" x2="445.0" y2="220.0" stroke="#222222" stroke-width="2"/>
+<rect x="415.0" y="170.0" width="60.0" height="40.0" rx="0" fill="#C97B52" stroke="#222222" stroke-width="2"/>
+<line x1="427.0" y1="170.0" x2="423.0" y2="140.0" stroke="#2E7D46" stroke-width="4"/>
+<line x1="442.0" y1="170.0" x2="438.0" y2="140.0" stroke="#2E7D46" stroke-width="4"/>
+<line x1="460.0" y1="170.0" x2="456.0" y2="140.0" stroke="#2E7D46" stroke-width="4"/>
+<text x="155.0" y="247.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">P: by a window</text>
+<text x="445.0" y="247.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">Q: in a closed cupboard</text>
+</svg>

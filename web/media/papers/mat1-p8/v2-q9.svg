@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="246" viewBox="0 0 520 246" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="246" fill="#fff"/>
+<ellipse cx="82.0" cy="30.0" rx="22.0" ry="15.0" fill="#D9DEE7" stroke="#222222" stroke-width="2.5"/>
+<rect x="100.0" y="25.0" width="190.0" height="10.0" rx="0" fill="#D9DEE7" stroke="#222222" stroke-width="2"/>
+<line x1="290.0" y1="8.0" x2="290.0" y2="240.0" stroke="#777" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="60.0" y="62.0" width="320.0" height="26.0" rx="0" fill="#C9B6EC" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="82.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<rect x="60.0" y="108.0" width="270.0" height="26.0" rx="0" fill="#C9B6EC" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+<rect x="60.0" y="154.0" width="180.0" height="26.0" rx="0" fill="#C9B6EC" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
+<rect x="60.0" y="200.0" width="390.0" height="26.0" rx="0" fill="#C9B6EC" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="220.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">N</text>
+</svg>

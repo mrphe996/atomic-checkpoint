@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="350" viewBox="0 0 740 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="350" fill="#fff"/>
+<text x="174.0" y="34.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Tally chart</text>
+<rect x="20.0" y="60.0" width="308.0" height="230.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="138.0" y1="60.0" x2="138.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<rect x="20.0" y="60.0" width="308.0" height="46.0" rx="0" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="32.0" y="89.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">insect</text>
+<text x="150.0" y="89.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">tally</text>
+<line x1="20.0" y1="106.0" x2="328.0" y2="106.0" stroke="#222222" stroke-width="1.5"/>
+<text x="32.0" y="135.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">moth</text>
+<line x1="154.0" y1="118.0" x2="154.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="161.0" y1="118.0" x2="161.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="168.0" y1="118.0" x2="168.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="175.0" y1="118.0" x2="175.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="137.0" x2="179.0" y2="121.0" stroke="#222222" stroke-width="2"/>
+<line x1="195.0" y1="118.0" x2="195.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="202.0" y1="118.0" x2="202.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="209.0" y1="118.0" x2="209.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="216.0" y1="118.0" x2="216.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="191.0" y1="137.0" x2="220.0" y2="121.0" stroke="#222222" stroke-width="2"/>
+<line x1="236.0" y1="118.0" x2="236.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="243.0" y1="118.0" x2="243.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="250.0" y1="118.0" x2="250.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="257.0" y1="118.0" x2="257.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="232.0" y1="137.0" x2="261.0" y2="121.0" stroke="#222222" stroke-width="2"/>
+<line x1="277.0" y1="118.0" x2="277.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="284.0" y1="118.0" x2="284.0" y2="140.0" stroke="#222222" stroke-width="2"/>
+<line x1="20.0" y1="152.0" x2="328.0" y2="152.0" stroke="#222222" stroke-width="1.5"/>
+<text x="32.0" y="181.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">beetle</text>
+<line x1="154.0" y1="164.0" x2="154.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="161.0" y1="164.0" x2="161.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="168.0" y1="164.0" x2="168.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="175.0" y1="164.0" x2="175.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="183.0" x2="179.0" y2="167.0" stroke="#222222" stroke-width="2"/>
+<line x1="195.0" y1="164.0" x2="195.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="202.0" y1="164.0" x2="202.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="209.0" y1="164.0" x2="209.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="216.0" y1="164.0" x2="216.0" y2="186.0" stroke="#222222" stroke-width="2"/>
+<line x1="20.0" y1="198.0" x2="328.0" y2="198.0" stroke="#222222" stroke-width="1.5"/>
+<text x="32.0" y="227.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">lacewing</text>
+<ellipse cx="216.0" cy="221.0" rx="56.0" ry="15.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1" transform="rotate(-4 216.0 221.0)"/>
+<ellipse cx="258.0" cy="225.0" rx="22.0" ry="10.0" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1" transform="rotate(12 258.0 225.0)"/>
+<line x1="20.0" y1="244.0" x2="328.0" y2="244.0" stroke="#222222" stroke-width="1.5"/>
+<text x="32.0" y="273.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">crane fly</text>
+<line x1="154.0" y1="256.0" x2="154.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<line x1="161.0" y1="256.0" x2="161.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<line x1="168.0" y1="256.0" x2="168.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<line x1="175.0" y1="256.0" x2="175.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="275.0" x2="179.0" y2="259.0" stroke="#222222" stroke-width="2"/>
+<line x1="195.0" y1="256.0" x2="195.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<line x1="202.0" y1="256.0" x2="202.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<line x1="209.0" y1="256.0" x2="209.0" y2="278.0" stroke="#222222" stroke-width="2"/>
+<text x="560.0" y="34.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Bar chart</text>
+<line x1="410.0" y1="290.0" x2="710.0" y2="290.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="295.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="410.0" y1="277.0" x2="710.0" y2="277.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="264.0" x2="710.0" y2="264.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="269.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">2</text>
+<line x1="410.0" y1="251.0" x2="710.0" y2="251.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="238.0" x2="710.0" y2="238.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="243.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">4</text>
+<line x1="410.0" y1="225.0" x2="710.0" y2="225.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="212.0" x2="710.0" y2="212.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="217.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">6</text>
+<line x1="410.0" y1="199.0" x2="710.0" y2="199.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="186.0" x2="710.0" y2="186.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="191.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">8</text>
+<line x1="410.0" y1="173.0" x2="710.0" y2="173.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="160.0" x2="710.0" y2="160.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="165.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">10</text>
+<line x1="410.0" y1="147.0" x2="710.0" y2="147.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="134.0" x2="710.0" y2="134.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="139.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">12</text>
+<line x1="410.0" y1="121.0" x2="710.0" y2="121.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="108.0" x2="710.0" y2="108.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="113.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">14</text>
+<line x1="410.0" y1="95.0" x2="710.0" y2="95.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="82.0" x2="710.0" y2="82.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="87.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">16</text>
+<line x1="410.0" y1="69.0" x2="710.0" y2="69.0" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="410.0" y1="56.0" x2="710.0" y2="56.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="402.0" y="61.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">18</text>
+<text x="447.5" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">moth</text>
+<rect x="500.5" y="173.0" width="44.0" height="117.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="522.5" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">beetle</text>
+<rect x="575.5" y="212.0" width="44.0" height="78.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="597.5" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">lacewing</text>
+<text x="672.5" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">crane fly</text>
+<line x1="410.0" y1="290.0" x2="710.0" y2="290.0" stroke="#222222" stroke-width="2"/>
+<line x1="410.0" y1="290.0" x2="410.0" y2="56.0" stroke="#222222" stroke-width="2"/>
+<text x="560.0" y="334.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">insect</text>
+<text x="370.0" y="173.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 370.0 173.0)">number caught</text>
+</svg>

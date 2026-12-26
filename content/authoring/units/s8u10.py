@@ -46,7 +46,7 @@ for p, r, w in [
     ("Light that is absorbed turns into…", "heat", ["sound", "mass", "electricity always"]),
     ("Light passing through a material is…", "transmitted", ["absorbed", "reflected", "diffused"]),
     ("Unlike sound, light can travel through…", "a vacuum", ["only air", "only water", "only solids"]),
-    ("Sunglasses are…", "translucent", ["opaque", "luminous", "transparent like clear glass"]),
+    ("Tracing paper is…", "translucent", ["opaque", "luminous", "transparent like clear glass"]),
 ]:
     u.mc("p", p, r, w)
 u.od("p", "Order the frequencies of light colours, lowest first.", ["Red", "Green", "Blue", "Violet"])

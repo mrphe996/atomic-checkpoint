@@ -69,7 +69,7 @@ NOTES[(7, "7.1")] = L(
       "Simplest form denominator with only 2s and 5s → terminating.",
       "Use short division and watch for a repeated remainder."),
     stops=[
-        (0, mcq("m8u07s1k01", "Before you read on: 10 ÷ 3 = 3.333… – the 3s …", [("go on forever", True, ""), ("stop after 9 digits", False, "The calculator just runs out of room.")], "", "")),
+        (0, mcq("m8u07s1k01", "Before you go on: 10 ÷ 3 = 3.333… – the 3s …", [("go on forever", True, ""), ("stop after 9 digits", False, "The calculator just runs out of room.")], "", "")),
         (4, mcq("m8u07s1k02", "0.272727… is written …", [("0.2̇7̇", True, ""), ("0.27̇", False, "")], "", "")),
         (9, mcq("m8u07s1k03", "Does 11/80 terminate?", [("Yes – 80 = 2⁴ × 5", True, ""), ("No", False, "")], "", "")),
         (14, num("m8u07s1k04", "Quick check: 2/9 as a decimal (3 d.p.)?", 0.222, "", "0.2̇.", tol=0.0005)),
@@ -169,7 +169,7 @@ NOTES[(7, "7.2")] = L(
       "For negatives, the bigger size is the smaller number.",
       "Choose the method that suits the numbers."),
     stops=[
-        (0, num("m8u07s2k01", "Before you read on: deepest diver? Type the decimal.", -2.75, "", "−2.75.")),
+        (0, num("m8u07s2k01", "Three divers are at −2 3/4 m, −2 5/7 m and −2.7 m. Type the depth of the deepest diver as a decimal.", -2.75, "3/4 = 0.75 and 5/7 is about 0.714.", "−2.75 is further below zero than −2.714… and −2.7.", errs=[(2.75, "The diver is below the surface, so the number is negative."), (-2.7, "That diver is closest to the surface.")])),
         (4, mcq("m8u07s2k02", "Larger: −2/9 or −1/4?", [("−2/9", True, "0.222 < 0.25."), ("−1/4", False, "")], "", "")),
         (9, mcq("m8u07s2k03", "Larger: 19/7 or 2 3/4?", [("2 3/4", True, "2.75 > 2.714."), ("19/7", False, "")], "", "")),
         (14, mcq("m8u07s2k04", "Quick check: −0.6 ☐ −2/3", [(">", True, ""), ("<", False, "")], "", "")),
@@ -270,7 +270,7 @@ NOTES[(7, "7.3")] = L(
       "Exchange one whole when the first fraction is smaller.",
       "Estimate and check by adding."),
     stops=[
-        (0, fr("m8u07s3k01", "Before you read on: 5 1/4 − 2 2/3 = ?", 31, 12, "", "2 7/12.")),
+        (0, fr("m8u07s3k01", "Before you go on: 5 1/4 − 2 2/3 = ?", 31, 12, "", "2 7/12.")),
         (4, fr("m8u07s3k02", "Work out 3 3/4 − 1 1/4.", 5, 2, "", "2 1/2.")),
         (9, fr("m8u07s3k03", "Work out 6 1/6 − 2 1/2.", 11, 3, "", "3 2/3.")),
         (14, fr("m8u07s3k04", "Quick check: 2 − 3/7 = ?", 11, 7, "", "1 4/7.")),
@@ -371,7 +371,7 @@ NOTES[(7, "7.4")] = L(
       "Estimate first.",
       "Give answers as mixed numbers in simplest form."),
     stops=[
-        (0, fr("m8u07s4k01", "Before you read on: 6 × 2 3/4 = ?", 33, 2, "", "16 1/2.")),
+        (0, fr("m8u07s4k01", "Before you go on: 6 × 2 3/4 = ?", 33, 2, "", "16 1/2.")),
         (4, fr("m8u07s4k02", "Work out 2 × 1 1/3.", 8, 3, "", "2 2/3.")),
         (9, fr("m8u07s4k03", "Work out 4 × 2 5/8.", 21, 2, "", "10 1/2.")),
         (14, num("m8u07s4k04", "Quick check: work out 7 × 3 9/10 to the nearest whole.", 27, "7 × 4 − a little.", "27.3 → 27.")),
@@ -436,7 +436,7 @@ NOTES[(7, "7.5")] = L(
       "Write the reciprocal of the fraction (turn it upside down).",
       "Multiply the integer by the reciprocal.",
       "Simplify; write as a mixed number if needed.",
-      "Check: ÷ a proper fraction gives a bigger answer."),
+      "Check: a positive integer ÷ a proper fraction gives a bigger answer."),
     W("Unit fraction",
       "Work out 7 ÷ 1/5.",
       [("7 × 5", ""), ("35", "")],
@@ -469,12 +469,12 @@ NOTES[(7, "7.5")] = L(
     K("What to remember",
       "n ÷ 1/d = n × d.",
       "Divide by a fraction = multiply by its reciprocal.",
-      "The answer is bigger than n.",
+      "When n is positive and the fraction is proper, the answer is bigger than n.",
       "Interpret remainders in context."),
     stops=[
-        (0, num("m8u07s5k01", "Before you read on: 6 ÷ 3/8 = ?", 16, "", "16.")),
-        (4, num("m8u07s5k02", "Work out 4 ÷ 1/3.", 12, "", "12.")),
-        (9, num("m8u07s5k03", "Work out 6 ÷ 2/3.", 9, "", "9.")),
+        (0, num("m8u07s5k01", "Before you go on: a party has 6 pizzas. Each guest gets 3/8 of a pizza. How many guests can be served?", 16, "How many eighths are in 6 pizzas?", "6 pizzas are 48 eighths, and 48 ÷ 3 = 16 guests.", errs=[(2.25, "That is 6 × 3/8. How many times does 3/8 fit into 6?"), (48, "Those are the eighths. Each guest gets 3 of them.")])),
+        (4, num("m8u07s5k02", "Work out 4 ÷ 1/3.", 12, "", "There are 3 thirds in 1: 4 × 3 = 12.")),
+        (9, num("m8u07s5k03", "Work out 6 ÷ 2/3.", 9, "", "6 is 18 thirds, and 18 ÷ 2 = 9.")),
         (14, mcq("m8u07s5k04", "Quick check: the reciprocal of 7/9 is …", [("9/7", True, ""), ("−7/9", False, "")], "", "")),
     ],
     practice={
@@ -572,7 +572,7 @@ NOTES[(7, "7.6")] = L(
       "Use whole minus part and re-ordering.",
       "Order of operations still applies."),
     stops=[
-        (0, num("m8u07s6k01", "Before you read on: 3/4 × 17 + 3/4 × 3 = ?", 15, "", "15.")),
+        (0, num("m8u07s6k01", "Before you go on: 3/4 × 17 + 3/4 × 3 = ?", 15, "", "15.")),
         (4, num("m8u07s6k02", "Find 9/10 of 250.", 225, "", "225.")),
         (9, fr("m8u07s6k03", "Work out 10/21 × 14/15.", 4, 9, "", "4/9.")),
         (14, fr("m8u07s6k04", "Quick check: 1/2 − 1/4 × 2 = ?", 0, 1, "", "0.")),

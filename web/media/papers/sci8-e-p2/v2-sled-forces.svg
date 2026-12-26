@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="310" fill="#fff"/>
+<rect x="20.0" y="250.0" width="720.0" height="40.0" rx="0" fill="#F2F6FA" stroke="none" stroke-width="0"/>
+<line x1="20.0" y1="250.0" x2="740.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<text x="700.0" y="276.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">snow</text>
+<path d="M 320 244 L 490 244 C 510 244 518 230 510 220" fill="none" stroke="#222222" stroke-width="3"/>
+<rect x="335.0" y="184.0" width="140.0" height="46.0" rx="4" fill="#FDE7DA" stroke="#222222" stroke-width="2"/>
+<line x1="350.0" y1="230.0" x2="350.0" y2="244.0" stroke="#222222" stroke-width="2"/>
+<line x1="460.0" y1="230.0" x2="460.0" y2="244.0" stroke="#222222" stroke-width="2"/>
+<text x="405.0" y="212.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">sled</text>
+<path d="M 475 200 L 730 200" fill="none" stroke="#8A8A8A" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="730.0" y="190.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">rope to the dog team</text>
+<line x1="480.0" y1="130.0" x2="712.0" y2="130.0" stroke="#287C34" stroke-width="4"/><path d="M 706 122 L 720 130 L 706 138 Z" fill="#287C34" stroke="#287C34" stroke-width="1"/>
+<text x="600.0" y="118.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="14" font-weight="400">pull of the dogs: 300 N</text>
+<line x1="480.0" y1="130.0" x2="480.0" y2="184.0" stroke="#287C34" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="330.0" y1="238.0" x2="266.0" y2="238.0" stroke="#DD0035" stroke-width="4"/><path d="M 272 230 L 258 238 L 272 246 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="294.0" y="276.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="14" font-weight="400">friction from the snow: 90 N</text>
+<line x1="335.0" y1="194.0" x2="319.0" y2="194.0" stroke="#0149AF" stroke-width="4"/><path d="M 325 186 L 311 194 L 325 202 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="300.0" y="188.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="400">air resistance: 30 N</text>
+<text x="380.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Forces on the sled at the start of the run</text>
+</svg>

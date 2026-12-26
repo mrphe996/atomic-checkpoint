@@ -84,7 +84,7 @@ S2_PRAC = [
     mc("u14s2p08", "H", "O2", "Why do coastal people need to know when very high tides are coming?", "To protect homes from flooding as sea levels rise", [("To go swimming", "No."), ("To plant crops", "No."), ("To see eclipses", "No.")]),
     gd("u14s2p09", "M", "O2", "Tide type", ["Tide"], [("Full Moon or new Moon (in line)", ["Spring"]), ("Half Moon (right angle)", ["Neap"])], skill="Figure"),
     mc("u14s2p10", "H", "O2", "The Moon orbits Earth because of…", "Earth's gravity", [("the Sun's light", "No."), ("tides", "No."), ("magnetism", "No.")]),
-    mc("u14s2p11", "H", "O2", "Each place passes through two bulges a day because…", "Earth rotates once every 24 hours", [("the Moon orbits twice a day", "No."), ("the Sun moves", "No."), ("there are two Moons", "No.")]),
+    mc("u14s2p11", "H", "O2", "Most places pass through two bulges a day because…", "Earth rotates once every 24 hours", [("the Moon orbits twice a day", "No."), ("the Sun moves", "No."), ("there are two Moons", "No.")]),
     mc("u14s2p12", "M", "O2", "The Moon's gravity pulls on…", "Earth, including its oceans", [("only rocks", "No."), ("only the Sun", "No."), ("nothing", "No.")]),
     nm("u14s2p13", "H", "O2", "High tides about every 12.4 h. If high tide is at 06:00, roughly when (hours after midnight) is the next? (1 d.p.)", 18.4, "hours", tol=0.1),
     mc("u14s2p14", "H", "O2", "How many spring tides happen in about 28 days?", "Two", [("One", "No."), ("Four", "No."), ("Twenty-eight", "No.")]),
@@ -157,7 +157,7 @@ S4_REQ = [
     mc("u14s4r8", "VH", "O4", "Neptune was predicted with Newton's laws before it was seen. Why is this strong evidence for the laws?", ("A correct prediction of something new tests the theory.", "Correct."), [("It was a lucky guess", "No."), ("Newton saw it", "No."), ("It proves Ptolemy right", "No.")], skill="Reasoning"),
 ]
 S4_PRAC = [
-    mc("u14s4p01", "M", "O4", "Ptolemy built his model around…", "100 CE", [("1543", "No."), ("2300 BCE", "No."), ("1846", "No.")]),
+    mc("u14s4p01", "M", "O4", "Which of these dates is closest to when Ptolemy built his model?", ("100 CE", "Correct. He wrote his great book in about 150 CE."), [("1543", "That is when Copernicus published his Sun-centred model."), ("2300 BCE", "That is over 2000 years too early."), ("1846", "That is when Neptune was discovered.")]),
     mc("u14s4p02", "M", "O4", "Ptolemy also gave us…", "longitude and latitude", [("the telescope", "No."), ("gravity laws", "No."), ("pulsars", "No.")]),
     mc("u14s4p03", "H", "O4", "In the 10th century, Al-Sijzi suggested…", "the Earth rotates", [("the Earth is flat", "No."), ("Neptune exists", "No."), ("the Universe expands", "No.")]),
     mc("u14s4p04", "H", "O4", "In 1261, al-Tusi…", "listed 16 problems with Ptolemy's model", [("discovered Uranus", "No."), ("built a telescope", "No."), ("found pulsars", "No.")]),

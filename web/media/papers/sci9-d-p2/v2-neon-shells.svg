@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="400" fill="#fff"/>
+<circle cx="180.0" cy="200.0" r="30.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="180.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">10 p</text>
+<circle cx="180.0" cy="200.0" r="62.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="180.0" cy="200.0" r="104.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="180.0" cy="200.0" r="146.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="180.0" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">neon: atomic number 10</text>
+<circle cx="540.0" cy="200.0" r="30.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="540.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">11 p</text>
+<circle cx="540.0" cy="200.0" r="62.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="540.0" cy="200.0" r="104.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="540.0" cy="200.0" r="146.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="540.0" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">sodium: atomic number 11</text>
+</svg>

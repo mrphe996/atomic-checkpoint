@@ -63,10 +63,10 @@ NOTES[(10, "10.1")] = L(
       "Absolute change vs percentage change.",
       "Use percentages to compare changes fairly."),
     stops=[
-        (0, num("m8u10s1k01", "Before you read on: $60 → $75. Percentage rise?", 25, "", "25%.", errs=[(20, "Divide by 60, not 75.")])),
-        (4, num("m8u10s1k02", "Increase 200 by 35%.", 270, "", "270.")),
-        (9, num("m8u10s1k03", "$80 → $68. Percentage decrease?", 15, "", "15%.")),
-        (14, num("m8u10s1k04", "Quick check: decrease 90 by 10%.", 81, "", "81.")),
+        (0, num("m8u10s1k01", "Before you go on: a concert ticket goes up from $60 to $75. By what percentage (%) does the price rise?", 25, "Compare the rise with the old price.", "The rise is $15, and 15 ÷ 60 = 0.25 = 25%.", errs=[(20, "Divide by 60, not 75."), (15, "That is the rise in dollars. What part of $60 is it?")])),
+        (4, num("m8u10s1k02", "Increase 200 by 35%.", 270, "", "35% of 200 is 70, and 200 + 70 = 270.")),
+        (9, num("m8u10s1k03", "A price falls from $80 to $68. By what percentage (%) does it fall?", 15, "Compare the change with the old price.", "The change is $12, and 12 ÷ 80 = 0.15 = 15%.", errs=[(12, "That is the change in dollars. What part of $80 is it?")])),
+        (14, num("m8u10s1k04", "Quick check: decrease 90 by 10%.", 81, "", "10% of 90 is 9, and 90 − 9 = 81.")),
     ],
     practice={
         "req": [
@@ -164,10 +164,10 @@ NOTES[(10, "10.2")] = L(
       "Repeated changes: multiply the multipliers.",
       "Convert a multiplier back to a percentage change."),
     stops=[
-        (0, num("m8u10s2k01", "Before you read on: $120 with 35% off = ?", 78, "× 0.65.", "78.")),
-        (4, num("m8u10s2k02", "Multiplier for a 22% decrease?", 0.78, "", "0.78.")),
-        (9, num("m8u10s2k03", "Increase 500 by 12% (× 1.12).", 560, "", "560.")),
-        (14, num("m8u10s2k04", "Quick check: × 1.1 twice is a ?% increase", 21, "", "21.")),
+        (0, num("m8u10s2k01", "Before you go on: $120 with 35% off = ?", 78, "× 0.65.", "100% − 35% = 65%, and 0.65 × 120 = 78: $78.")),
+        (4, num("m8u10s2k02", "Multiplier for a 22% decrease?", 0.78, "", "100% − 22% = 78%, and that is 0.78.")),
+        (9, num("m8u10s2k03", "Increase 500 by 12% (× 1.12).", 560, "", "500 × 1.12 = 560.")),
+        (14, num("m8u10s2k04", "Quick check: you multiply by 1.1 twice. What percentage (%) increase is that?", 21, "What is 1.1 × 1.1?", "1.1 × 1.1 = 1.21, so it is a 21% increase.", errs=[(20, "The second time, the 10% is taken of a bigger amount."), (121, "121% is the whole new amount. How much is added to 100%?")])),
     ],
     practice={
         "req": [

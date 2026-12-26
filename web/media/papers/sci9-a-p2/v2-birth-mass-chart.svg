@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="370" fill="#fff"/>
+<line x1="110.0" y1="300.0" x2="650.0" y2="300.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">2.6</text>
+<line x1="110.0" y1="275.0" x2="650.0" y2="275.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="250.0" x2="650.0" y2="250.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="255.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">2.8</text>
+<line x1="110.0" y1="225.0" x2="650.0" y2="225.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="200.0" x2="650.0" y2="200.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="205.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">3.0</text>
+<line x1="110.0" y1="175.0" x2="650.0" y2="175.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="150.0" x2="650.0" y2="150.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="155.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">3.2</text>
+<line x1="110.0" y1="125.0" x2="650.0" y2="125.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="100.0" x2="650.0" y2="100.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="105.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">3.4</text>
+<line x1="110.0" y1="75.0" x2="650.0" y2="75.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="50.0" x2="650.0" y2="50.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">3.6</text>
+<rect x="137.5" y="100.0" width="80.0" height="200.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="177.5" y="92.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">3.40</text>
+<text x="177.5" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">none</text>
+<rect x="272.5" y="145.0" width="80.0" height="155.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="312.5" y="137.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">3.22</text>
+<text x="312.5" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1 to 9</text>
+<rect x="407.5" y="180.0" width="80.0" height="120.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="447.5" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">3.08</text>
+<text x="447.5" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">10 to 19</text>
+<rect x="542.5" y="215.0" width="80.0" height="85.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="582.5" y="207.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">2.94</text>
+<text x="582.5" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">20 or more</text>
+<line x1="110.0" y1="300.0" x2="650.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="300.0" x2="110.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<path d="M 102 286 L 118 280 M 102 292 L 118 286" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="380.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cigarettes smoked each day by the mother while pregnant</text>
+<text x="40.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 40.0 175.0)">mean birth mass in kg</text>
+</svg>

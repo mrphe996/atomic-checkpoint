@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="420" fill="#fff"/>
+<rect x="290.0" y="100.0" width="170.0" height="270.0" rx="22" fill="#B9C2CA" stroke="#222222" stroke-width="2.5"/>
+<rect x="295.0" y="105.0" width="160.0" height="260.0" rx="18" fill="#FFFFFF" stroke="#8FA3B3" stroke-width="3"/>
+<rect x="306.0" y="116.0" width="138.0" height="238.0" rx="14" fill="#DCEBFA" stroke="#222222" stroke-width="2.5"/>
+<rect x="303.0" y="113.0" width="144.0" height="244.0" rx="16" fill="none" stroke="#8FA3B3" stroke-width="3"/>
+<rect x="330.0" y="70.0" width="90.0" height="52.0" rx="6" fill="#8C6A4F" stroke="#222222" stroke-width="2"/>
+<line x1="312.0" y1="150.0" x2="438.0" y2="150.0" stroke="#0149AF" stroke-width="2"/>
+<line x1="557.0" y1="45.0" x2="418.0" y2="90.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="418.0" cy="90.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="50.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">stopper</text>
+<line x1="557.0" y1="165.0" x2="458.0" y2="170.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="458.0" cy="170.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="170.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">outer steel wall</text>
+<line x1="557.0" y1="225.0" x2="452.0" y2="230.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="452.0" cy="230.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="230.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">vacuum (no air)</text>
+<line x1="557.0" y1="285.0" x2="442.0" y2="300.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="442.0" cy="300.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="290.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">inner steel wall</text>
+<line x1="203.0" y1="195.0" x2="296.0" y2="210.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="296.0" cy="210.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="194.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">shiny surface</text>
+<line x1="203.0" y1="275.0" x2="303.0" y2="290.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="303.0" cy="290.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="194.0" y="280.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">shiny surface</text>
+<text x="375.0" y="260.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">water</text>
+<text x="375.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">bottle A (cut away)</text>
+</svg>

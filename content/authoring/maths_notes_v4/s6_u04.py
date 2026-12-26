@@ -65,8 +65,8 @@ NOTES[(4, "4.1")] = L(
       "Difference = distance between numbers.",
       "Estimate large calculations first."),
     stops=[
-        (0, num("m6u04s1k01", "Before you read on: midnight temperature?", -3, "", "")),
-        (4, num("m6u04s1k02", "Rise from −3 to 4?", 7, "", "")),
+        (0, num("m6u04s1k01", "At 6 p.m. it is 6 °C in a mountain town. By midnight the temperature has fallen by 9 degrees. What is the temperature at midnight, in °C?", -3, "Go down 6 degrees to 0 first. How many more degrees do you go down?", "6 − 9 = −3.", errs=[(3, "It has fallen below zero."), (15, "It has fallen, so the temperature goes down.")])),
+        (4, num("m6u04s1k02", "The temperature rises from −3 °C to 4 °C. By how many degrees does it rise?", 7, "How far is it from −3 to 0? And from 0 to 4?", "3 steps to 0 and 4 more: 7 degrees.", errs=[(1, "That is 4 − 3. The temperature starts below zero.")])),
         (9, num("m6u04s1k03", "−4 − 3?", -7, "", "")),
         (14, num("m6u04s1k04", "Quick check: 2 − 7?", -5, "", "")),
     ],
@@ -167,7 +167,7 @@ NOTES[(4, "4.2")] = L(
       "Undo the last operation first.",
       "Check your answer."),
     stops=[
-        (0, num("m6u04s2k01", "Before you read on: marbles at the start?", 7, "", "")),
+        (0, num("m6u04s2k01", "A bag holds some marbles. Sam adds 5 marbles, and now there are 12. How many marbles were in the bag at the start?", 7, "Undo + 5.", "12 − 5 = 7.", errs=[(17, "That is 12 + 5. The 5 marbles are in the 12 already.")])),
         (4, num("m6u04s2k02", "q ÷ 4 = 6. q?", 24, "", "")),
         (9, num("m6u04s2k03", "3y − 4 = 11. y?", 5, "", "")),
         (14, num("m6u04s2k04", "Quick check: 5k = 45. k?", 9, "", "")),

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="290" viewBox="0 0 750 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="750" height="290" fill="#fff"/>
+<rect x="20.0" y="20.0" width="225.0" height="250.0" rx="10" fill="#FFFFFF" stroke="#287C34" stroke-width="3"/>
+<rect x="20.0" y="20.0" width="225.0" height="50.0" rx="10" fill="#D9EED9" stroke="#287C34" stroke-width="3"/>
+<text x="132.0" y="53.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Shop A</text>
+<text x="132.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">1-litre carton</text>
+<text x="132.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">$1.60 each</text>
+<line x1="44.0" y1="172.0" x2="221.0" y2="172.0" stroke="#287C34" stroke-width="1.5"/>
+<text x="132.0" y="206.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Buy 3 cartons,</text>
+<text x="132.0" y="232.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">pay for 2</text>
+<rect x="265.0" y="20.0" width="225.0" height="250.0" rx="10" fill="#FFFFFF" stroke="#0149AF" stroke-width="3"/>
+<rect x="265.0" y="20.0" width="225.0" height="50.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="3"/>
+<text x="377.0" y="53.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Shop B</text>
+<text x="377.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">2-litre bottle</text>
+<text x="377.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">$3.00 each</text>
+<line x1="289.0" y1="172.0" x2="466.0" y2="172.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="377.0" y="206.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">20% off</text>
+<text x="377.0" y="232.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">your total bill</text>
+<rect x="510.0" y="20.0" width="225.0" height="250.0" rx="10" fill="#FFFFFF" stroke="#F08A4B" stroke-width="3"/>
+<rect x="510.0" y="20.0" width="225.0" height="50.0" rx="10" fill="#FDE3D2" stroke="#F08A4B" stroke-width="3"/>
+<text x="622.0" y="53.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Shop C</text>
+<text x="622.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">5-litre box</text>
+<text x="622.0" y="146.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">$5.20 each</text>
+<line x1="534.0" y1="172.0" x2="711.0" y2="172.0" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="622.0" y="218.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">No offer</text>
+</svg>

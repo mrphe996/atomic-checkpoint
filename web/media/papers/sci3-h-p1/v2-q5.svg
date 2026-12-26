@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="190" viewBox="0 0 640 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="190" fill="#fff"/>
+<text x="40.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">chain X</text>
+<text x="40.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">chain Y</text>
+<rect x="90.0" y="30.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="140.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">grass</text>
+<rect x="230.0" y="30.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">rabbit</text>
+<rect x="370.0" y="30.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="420.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">fox</text>
+<rect x="90.0" y="120.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="140.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">leaf</text>
+<rect x="230.0" y="120.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">caterpillar</text>
+<rect x="370.0" y="120.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="420.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">bird</text>
+<rect x="510.0" y="120.0" width="100.0" height="40.0" rx="8" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="560.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cat</text>
+<line x1="192.0" y1="50.0" x2="228.0" y2="50.0" stroke="#222222" stroke-width="2"/><path d="M 219.9 53.9 L 228.0 50.0 L 219.9 46.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="332.0" y1="50.0" x2="368.0" y2="50.0" stroke="#222222" stroke-width="2"/><path d="M 359.9 53.9 L 368.0 50.0 L 359.9 46.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="192.0" y1="140.0" x2="228.0" y2="140.0" stroke="#222222" stroke-width="2"/><path d="M 219.9 143.9 L 228.0 140.0 L 219.9 136.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="332.0" y1="140.0" x2="368.0" y2="140.0" stroke="#222222" stroke-width="2"/><path d="M 359.9 143.9 L 368.0 140.0 L 359.9 136.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="472.0" y1="140.0" x2="508.0" y2="140.0" stroke="#222222" stroke-width="2"/><path d="M 499.9 143.9 L 508.0 140.0 L 499.9 136.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="724" height="196" viewBox="0 0 724 196" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="724" height="196" fill="#fff"/>
+<rect x="40.0" y="60.0" width="92.0" height="60.0" rx="0" fill="#C8102E" stroke="#222222" stroke-width="1.5"/>
+<text x="86.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">red</text>
+<rect x="132.0" y="60.0" width="92.0" height="60.0" rx="0" fill="#F28AB2" stroke="#222222" stroke-width="1.5"/>
+<text x="178.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">pink</text>
+<rect x="224.0" y="60.0" width="138.0" height="60.0" rx="0" fill="#7B3F98" stroke="#222222" stroke-width="1.5"/>
+<text x="293.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">purple</text>
+<rect x="362.0" y="60.0" width="46.0" height="60.0" rx="0" fill="#2F6BC4" stroke="#222222" stroke-width="1.5"/>
+<text x="385.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">blue</text>
+<rect x="408.0" y="60.0" width="138.0" height="60.0" rx="0" fill="#3AA655" stroke="#222222" stroke-width="1.5"/>
+<text x="477.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">green</text>
+<rect x="546.0" y="60.0" width="138.0" height="60.0" rx="0" fill="#F2D33A" stroke="#222222" stroke-width="1.5"/>
+<text x="615.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">yellow</text>
+<text x="63.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<text x="109.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<text x="155.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<text x="201.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<text x="247.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<text x="293.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">6</text>
+<text x="339.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">7</text>
+<text x="385.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<text x="431.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">9</text>
+<text x="477.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<text x="523.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">11</text>
+<text x="569.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">12</text>
+<text x="615.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">13</text>
+<text x="661.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">14</text>
+<text x="362.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">pH</text>
+<text x="362.0" y="182.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">colour of red cabbage indicator</text>
+</svg>

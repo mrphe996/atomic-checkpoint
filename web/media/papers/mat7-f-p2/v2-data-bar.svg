@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="160" viewBox="0 0 680 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="160" fill="#fff"/>
+<rect x="40.0" y="60.0" width="600.0" height="54.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="40.0" y="60.0" width="180.0" height="54.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="130.0" y="93.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">used: 4.5 GB</text>
+<line x1="40.0" y1="114.0" x2="40.0" y2="124.0" stroke="#222222" stroke-width="1.5"/>
+<text x="40.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">0%</text>
+<line x1="220.0" y1="114.0" x2="220.0" y2="124.0" stroke="#222222" stroke-width="1.5"/>
+<text x="220.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">30%</text>
+<line x1="640.0" y1="114.0" x2="640.0" y2="124.0" stroke="#222222" stroke-width="1.5"/>
+<text x="640.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">100%</text>
+</svg>

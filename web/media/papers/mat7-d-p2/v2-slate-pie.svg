@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="440" viewBox="0 0 600 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="440" fill="#fff"/>
+<path d="M 280 220 L 280.0 60.0 A 160 160 0 0 1 432.2 170.6 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="334.5" y="141.9" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">roof slates</text>
+<text x="334.5" y="159.9" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">72°</text>
+<path d="M 280 220 L 432.2 170.6 A 160 160 0 0 1 172.9 338.9 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="330.5" y="294.8" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">floor tiles</text>
+<text x="330.5" y="312.8" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">150°</text>
+<path d="M 280 220 L 172.9 338.9 A 160 160 0 0 1 200.0 81.4 Z" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="187.7" y="207.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">garden chippings</text>
+<text x="187.7" y="225.3" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">108°</text>
+<path d="M 280 220 L 200.0 81.4 A 160 160 0 0 1 280.0 60.0 Z" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<line x1="246.9" y1="96.4" x2="229.8" y2="28.6" stroke="#222222" stroke-width="1.2"/>
+<text x="225.8" y="26.6" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">waste</text>
+<text x="225.8" y="44.6" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30°</text>
+<circle cx="280.0" cy="220.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>

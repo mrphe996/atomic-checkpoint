@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="215" viewBox="0 0 500 215" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="215" fill="#fff"/>
+<path d="M70 150 L150 150 L140 205 L80 205 Z" fill="#F6A96B" stroke="#222222" stroke-width="2.5"/>
+<path d="M110 150 L110 75" fill="none" stroke="#3E8E4E" stroke-width="7"/>
+<path d="M110 80 Q75 45 55 75 Q80 100 110 80 Z" fill="#7CC48A" stroke="#2F7A40" stroke-width="2"/>
+<path d="M110 80 Q145 45 165 75 Q140 100 110 80 Z" fill="#7CC48A" stroke="#2F7A40" stroke-width="2"/>
+<svg x="305" y="10" width="180" height="180" viewBox="0 0 120 120"><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(246,227,192)" x="10" y="10" width="100" height="100"/><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(191,227,255)" x="24" y="22" width="72" height="72"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M60 22v72M24 58h72"/><circle fill="rgb(255,216,77)" cx="80" cy="38" r="8"/>
+      <g style="animation:artSwing 2.6s ease-in-out infinite;transform-origin:0% 0%;transform-box:fill-box"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" opacity=".85" d="M24 22h14l-6 72h-8z"/></g><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" x="18" y="94" width="84" height="8"/></svg>
+<line x1="20.0" y1="207.0" x2="480.0" y2="207.0" stroke="#777" stroke-width="2"/>
+</svg>

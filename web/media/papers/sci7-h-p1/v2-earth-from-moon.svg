@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="470" viewBox="0 0 680 470" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="470" fill="#fff"/>
+<circle cx="330.0" cy="230.0" r="200.0" fill="#DCEBFA" stroke="#222222" stroke-width="2.5"/>
+<path d="M 150 120 L 330 95 L 470 110 L 500 170 L 470 210 L 430 205 L 420 240 L 395 255 L 385 300 L 360 330 L 350 285 L 330 260 L 300 270 L 270 330 L 250 335 L 225 270 L 200 215 L 160 190 Z" fill="#E9F2DF" stroke="#6E8B4E" stroke-width="2"/>
+<ellipse cx="312.0" cy="205.0" rx="95.0" ry="62.0" fill="#9AA4AE" fill-opacity="0.45" stroke="none" stroke-width="0"/>
+<ellipse cx="312.0" cy="205.0" rx="20.0" ry="14.0" fill="#2E2E2E" stroke="none" stroke-width="0"/>
+<line x1="345.0" y1="160.0" x2="420.0" y2="160.0" stroke="#222222" stroke-width="2.5"/><path d="M 410.1 164.8 L 420.0 160.0 L 410.1 155.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="382.0" y="150.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="13" font-weight="400">moving east</text>
+<circle cx="240.0" cy="190.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="232.0" y="195.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="13" font-weight="400">Delhi</text>
+<circle cx="318.0" cy="238.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="326.0" y="243.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="13" font-weight="400">Kolkata</text>
+<circle cx="360.0" cy="268.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="368.0" y="273.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="13" font-weight="400">Bangkok</text>
+<circle cx="440.0" cy="190.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="448.0" y="195.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="13" font-weight="400">Shanghai</text>
+<text x="330.0" y="455.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">the Earth seen from the Moon (not to scale)</text>
+<text x="600.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">N</text>
+<line x1="600.0" y1="100.0" x2="600.0" y2="70.0" stroke="#222222" stroke-width="2"/><path d="M 603.9 78.1 L 600.0 70.0 L 596.1 78.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

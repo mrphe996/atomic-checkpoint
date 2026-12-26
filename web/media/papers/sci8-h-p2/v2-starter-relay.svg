@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="410" fill="#fff"/>
+<text x="380.0" y="24.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">The relay and its two circuits</text>
+<rect x="250.0" y="250.0" width="260.0" height="26.0" rx="3" fill="#EFE7DA" stroke="#222222" stroke-width="2"/>
+<text x="380.0" y="268.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">base</text>
+<rect x="290.0" y="150.0" width="34.0" height="100.0" rx="2" fill="#D9D9D9" stroke="#222222" stroke-width="2"/>
+<path d="M 282 156 C 296 151 318 151 332 160" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 165 C 296 160 318 160 332 169" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 174 C 296 169 318 169 332 178" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 183 C 296 178 318 178 332 187" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 192 C 296 187 318 187 332 196" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 201 C 296 196 318 196 332 205" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 210 C 296 205 318 205 332 214" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 219 C 296 214 318 214 332 223" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 228 C 296 223 318 223 332 232" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<path d="M 282 237 C 296 232 318 232 332 241" fill="none" stroke="#F08A4B" stroke-width="2.2"/>
+<text x="258.0" y="205.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">coil</text>
+<line x1="262.0" y1="200.0" x2="282.0" y2="200.0" stroke="#222222" stroke-width="1"/>
+<circle cx="250.0" cy="128.0" r="6.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="250.0" y1="134.0" x2="250.0" y2="250.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="250.0" y="120.0" width="190.0" height="14.0" rx="2" fill="#BFBFBF" stroke="#222222" stroke-width="2"/>
+<text x="345.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">arm (on a hinge)</text>
+<path d="M 402 60 L 402 80 L 410 85 L 394 90 L 410 95 L 394 100 L 410 105 L 394 110 L 410 115 L 402 120" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="380.0" y1="60.0" x2="424.0" y2="60.0" stroke="#222222" stroke-width="2.5"/>
+<text x="432.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">spring</text>
+<rect x="432.0" y="134.0" width="16.0" height="10.0" rx="1" fill="#E8B58A" stroke="#222222" stroke-width="1.5"/>
+<text x="426.0" y="160.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">P</text>
+<rect x="432.0" y="184.0" width="16.0" height="10.0" rx="1" fill="#E8B58A" stroke="#222222" stroke-width="1.5"/>
+<line x1="440.0" y1="194.0" x2="440.0" y2="250.0" stroke="#222222" stroke-width="3"/>
+<text x="426.0" y="196.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">Q</text>
+<text x="458.0" y="172.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">contacts</text>
+<text x="120.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">Circuit 1: thin wires</text>
+<path d="M 296 250 L 296 300 L 150 300" fill="none" stroke="#222222" stroke-width="1.5"/>
+<path d="M 120 300 L 60 300 L 60 350 L 92 350" fill="none" stroke="#222222" stroke-width="1.5"/>
+<path d="M 318 250 L 318 350 L 100 350" fill="none" stroke="#222222" stroke-width="1.5"/>
+<line x1="92.0" y1="340.0" x2="92.0" y2="360.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="345.0" x2="100.0" y2="355.0" stroke="#222222" stroke-width="3.5"/>
+<text x="96.0" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">car battery</text>
+<circle cx="120.0" cy="300.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="120.0" y1="300.0" x2="146.0" y2="286.0" stroke="#222222" stroke-width="2"/>
+<circle cx="150.0" cy="300.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="135.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">key switch</text>
+<text x="640.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">Circuit 2: thick cables</text>
+<path d="M 448 139 L 640 139 L 640 150" fill="none" stroke="#222222" stroke-width="4"/>
+<circle cx="640.0" cy="180.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="640.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">M</text>
+<text x="640.0" y="232.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">starter motor</text>
+<path d="M 640 210 L 640 215" fill="none" stroke="#222222" stroke-width="4"/>
+<path d="M 440 250 L 440 330 L 610 330" fill="none" stroke="#222222" stroke-width="4"/>
+<path d="M 640 210 L 700 210 L 700 330 L 650 330" fill="none" stroke="#222222" stroke-width="4"/>
+<line x1="610.0" y1="318.0" x2="610.0" y2="342.0" stroke="#222222" stroke-width="2"/>
+<line x1="620.0" y1="324.0" x2="620.0" y2="336.0" stroke="#222222" stroke-width="4"/>
+<line x1="620.0" y1="330.0" x2="650.0" y2="330.0" stroke="#222222" stroke-width="4"/>
+<text x="630.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">car battery</text>
+<text x="380.0" y="398.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Not to scale.</text>
+</svg>

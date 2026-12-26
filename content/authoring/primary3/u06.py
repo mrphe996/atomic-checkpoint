@@ -49,7 +49,7 @@ s.labs('Space model lab',
 s = U.section('6.2', 'The Moon', ['O2']); s.words(V['6.2']); core(s, 'O2')
 s.stop(PM('What does the Moon travel around?', ('🌍', 'The Earth'), [('🌕', 'Itself only', 'It goes round the Earth.'), ('🚀', 'A rocket', 'It goes round the Earth.')], 'O2'),
        PM('How long does the Moon take to go round the Earth?', ('📅', 'About a month'), [('⏰', 'One hour', 'About a month.'), ('🎂', 'Ten years', 'About a month.')], 'O2'))
-s.stop(PM('Does the Moon make its own light?', ('👎', 'No – it reflects sunlight'), [('👍', 'Yes – it glows like a lamp', 'Sunlight bounces off it.')], 'O2'),
+s.stop(PM('What do you think: does the Moon make its own light?', ('👎', 'No – it reflects sunlight'), [('👍', 'Yes – it glows like a lamp', 'Sunlight bounces off it.')], 'O2'),
        PM('Why does the Moon shine at night?', ('☀️', 'Sunlight bounces off it'), [('💡', 'It has lamps', 'Sunlight bounces off it.'), ('🔥', 'It is on fire', 'Sunlight bounces off it.')], 'O2'))
 s.prac(
  PM('What are the big round holes on the Moon called?', ('🕳️', 'Craters'), [('🌊', 'Oceans', 'They are craters.'), ('🏠', 'Houses', 'They are craters.')], 'O2'),

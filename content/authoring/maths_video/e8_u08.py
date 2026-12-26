@@ -101,7 +101,7 @@ PLAN = {
     meaning="We use the present perfect continuous, have or has been plus the ing form, for actions that started in the past and are still continuing, or for recent actions with results we can see now.",
     cues=[("Still continuing.", "I**'ve been reading** it all week."),
           ("A result we can see now.", "Your eyes are red. Have you **been crying**?")],
-    timeline=dict(marks=[(0.3, "started", "#2F6FEB", "dot"), (0.7, "now", "#E8590C", "dot")], say=[
+    timeline=dict(marks=[(0.3, "started", "#2F6FEB", "dot"), (1, "now", "#E8590C", "dot")], say=[
         ("The action started in the past.", "I started reading it last week …"),
         ("It is still going on now.", "… and I've been reading it every night.")]),
     form=[("I, you, we, they: have been.", "We**'ve been talking**."),

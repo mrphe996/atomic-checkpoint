@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="400" viewBox="0 0 740 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="400" fill="#fff"/>
+<rect x="60.0" y="281.0" width="110.0" height="49.0" rx="0" fill="#C9B48E" stroke="#222222" stroke-width="1"/>
+<rect x="60.0" y="232.0" width="110.0" height="49.0" rx="0" fill="#D8C7A8" stroke="#222222" stroke-width="1"/>
+<rect x="60.0" y="193.5" width="110.0" height="38.5" rx="0" fill="#C9B48E" stroke="#222222" stroke-width="1"/>
+<rect x="60.0" y="141.0" width="110.0" height="45.5" rx="0" fill="#D8C7A8" stroke="#222222" stroke-width="1"/>
+<rect x="60.0" y="92.0" width="110.0" height="49.0" rx="0" fill="#C9B48E" stroke="#222222" stroke-width="1"/>
+<rect x="60.0" y="50.0" width="110.0" height="42.0" rx="0" fill="#D8C7A8" stroke="#222222" stroke-width="1"/>
+<rect x="60.0" y="186.5" width="110.0" height="7.0" rx="0" fill="#8E8E8E" stroke="#222222" stroke-width="1.5"/>
+<text x="176.0" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">clay layer</text>
+<text x="115.0" y="356.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">rock column</text>
+<line x1="290.0" y1="330.0" x2="290.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="290.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<line x1="330.0" y1="330.0" x2="330.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="330.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<line x1="370.0" y1="330.0" x2="370.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="370.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<line x1="410.0" y1="330.0" x2="410.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="410.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">30</text>
+<line x1="450.0" y1="330.0" x2="450.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="450.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">40</text>
+<line x1="490.0" y1="330.0" x2="490.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="490.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">50</text>
+<line x1="530.0" y1="330.0" x2="530.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="530.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">60</text>
+<line x1="570.0" y1="330.0" x2="570.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="570.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">70</text>
+<line x1="610.0" y1="330.0" x2="610.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="610.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">80</text>
+<line x1="650.0" y1="330.0" x2="650.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="650.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">90</text>
+<line x1="690.0" y1="330.0" x2="690.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="690.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100</text>
+<line x1="290.0" y1="330.0" x2="690.0" y2="330.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">−40</text>
+<line x1="290.0" y1="295.0" x2="690.0" y2="295.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="300.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">−30</text>
+<line x1="290.0" y1="260.0" x2="690.0" y2="260.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="265.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">−20</text>
+<line x1="290.0" y1="225.0" x2="690.0" y2="225.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="230.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">−10</text>
+<line x1="290.0" y1="190.0" x2="690.0" y2="190.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="195.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="290.0" y1="155.0" x2="690.0" y2="155.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="160.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="290.0" y1="120.0" x2="690.0" y2="120.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="125.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="290.0" y1="85.0" x2="690.0" y2="85.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="90.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="290.0" y1="50.0" x2="690.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="282.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="290.0" y1="330.0" x2="690.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="290.0" y1="330.0" x2="290.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="490.0" y="374.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">fern spores as % of all spores and pollen</text>
+<text x="244.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 244.0 190.0)">height above the clay layer in cm</text>
+<line x1="290.0" y1="190.0" x2="690.0" y2="190.0" stroke="#8E8E8E" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M 386.0 330.0 L 394.0 295.0 L 390.0 260.0 L 398.0 225.0 L 390.0 197.0 L 686.0 186.5 L 670.0 172.5 L 610.0 155.0 L 510.0 120.0 L 450.0 85.0 L 430.0 50.0" fill="none" stroke="#287C34" stroke-width="2.5"/>
+<circle cx="386.0" cy="330.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="394.0" cy="295.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="390.0" cy="260.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="398.0" cy="225.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="390.0" cy="197.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="686.0" cy="186.5" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="670.0" cy="172.5" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="610.0" cy="155.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="510.0" cy="120.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="450.0" cy="85.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="430.0" cy="50.0" r="3.5" fill="#287C34" stroke="#287C34" stroke-width="1.5"/>
+<line x1="170.0" y1="190.0" x2="290.0" y2="190.0" stroke="#8E8E8E" stroke-width="1.2" stroke-dasharray="6 4"/>
+</svg>

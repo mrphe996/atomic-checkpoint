@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="408" viewBox="0 0 700 408" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="408" fill="#fff"/>
+<rect x="90.0" y="20.0" width="560.0" height="66.0" rx="8" fill="#F7F9FC" stroke="#222222" stroke-width="2"/>
+<circle cx="60.0" cy="53.0" r="18.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="59.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">1</text>
+<text x="110.0" y="50.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Measure 50 cm³ of dilute</text>
+<text x="110.0" y="70.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">sulfuric acid into a beaker.</text>
+<line x1="370.0" y1="88.0" x2="370.0" y2="110.0" stroke="#222222" stroke-width="2"/><path d="M 366.5 102.8 L 370.0 110.0 L 373.5 102.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="90.0" y="114.0" width="560.0" height="86.0" rx="8" fill="#F7F9FC" stroke="#222222" stroke-width="2"/>
+<circle cx="60.0" cy="157.0" r="18.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="163.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">2</text>
+<text x="110.0" y="144.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Add green nickel carbonate one spatula</text>
+<text x="110.0" y="164.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">at a time and stir. Stop when the</text>
+<text x="110.0" y="184.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">fizzing slows down.</text>
+<line x1="370.0" y1="202.0" x2="370.0" y2="224.0" stroke="#222222" stroke-width="2"/><path d="M 366.5 216.8 L 370.0 224.0 L 373.5 216.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="90.0" y="228.0" width="560.0" height="66.0" rx="8" fill="#F7F9FC" stroke="#222222" stroke-width="2"/>
+<circle cx="60.0" cy="261.0" r="18.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="267.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">3</text>
+<text x="110.0" y="258.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Filter the mixture into an</text>
+<text x="110.0" y="278.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">evaporating basin.</text>
+<line x1="370.0" y1="296.0" x2="370.0" y2="318.0" stroke="#222222" stroke-width="2"/><path d="M 366.5 310.8 L 370.0 318.0 L 373.5 310.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="90.0" y="322.0" width="560.0" height="66.0" rx="8" fill="#F7F9FC" stroke="#222222" stroke-width="2"/>
+<circle cx="60.0" cy="355.0" r="18.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="60.0" y="361.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">4</text>
+<text x="110.0" y="352.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Heat the basin until all</text>
+<text x="110.0" y="372.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">the water has gone.</text>
+</svg>

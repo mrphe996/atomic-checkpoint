@@ -2,14 +2,15 @@
 go back a stage (after confirming) or carry on; the first home page congratulates them on reaching the stage's islands."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def to_stage(pg, email, stage, w=1200):
     pg.set_viewport_size({'width': w, 'height': 900})
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#suName')
-    pg.fill('#suName', 'Linh Pham'); pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#whoParent')
+    account(pg, 'Linh Pham', email); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', index=3); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan')
+    pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms')
 def run_quiz(pg, k):
     pg.click(f'[data-pl="{k}"]'); pg.wait_for_selector('#plNext', timeout=20000)
     n = int(pg.inner_text('.plbox h1').split(' of ')[1])
@@ -32,9 +33,9 @@ with sync_playwright() as p:
     pg.click('#plMore'); pg.wait_for_selector('#plSkip'); ok(len(pg.query_selector_all('[data-pl].on')) == 2, 'P4c Two quizzes done, both kept')
     pg.click('[data-pl="14"]'); pg.wait_for_selector('#plScore'); ok(pg.inner_text('#plScore').startswith('Mathematics'), 'P4d Tapping a done quiz shows its result again')
     pg.click('#plRedo'); pg.wait_for_selector('#plYes'); ok('Are you sure' in pg.inner_text('.plbox'), 'P5 Going back asks to confirm')
-    pg.click('#plYes'); pg.wait_for_selector('.su-plan')
+    pg.click('#plYes'); permissions(pg)
     ok(pg.query_selector('.su-plan[data-plan="4"]') is not None and pg.query_selector('.su-plan[data-plan="5"]') is None, 'P6 Yes: the plan step is now Stage 4')
-    pg.click('.su-plan[data-plan="14"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_selector('#arrivedBanner')
+    pg.click('.su-plan[data-plan="14"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_selector('#arrivedBanner')
     ok('Stage 4 islands' in pg.inner_text('#arrivedBanner'), 'P7 First home page: congratulations on reaching the Stage 4 islands')
     pg.wait_for_timeout(800); saved = pg.evaluate("(async()=>{const st=Core.cur(); const all=await Backend.loadAll ? null : null; const raw=Object.keys(localStorage).map(k=>localStorage.getItem(k)).find(v=>v&&v.includes('\"placement\"'));return raw?JSON.stringify(Object.values(JSON.parse(raw).progress||{}).map(p=>p.placement).filter(Boolean)[0]||null):null})()")
     ok(saved and '"quiz_stage":4' in saved and '"14"' in saved and '"chose_stage":4' in saved, 'P17 The quiz results are kept with the new account (for staff in Admin)')
@@ -44,17 +45,17 @@ with sync_playwright() as p:
     run_quiz(pg, 22); pg.screenshot(path='/tmp/pl_mobile.png', full_page=True)
     over = pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1")
     ok(not over, 'P9 Phone (360 px): ESL Stage 2 result chart fits the screen')
-    pg.click('#plRedo'); pg.click('#plNo'); pg.wait_for_selector('.su-plan')
+    pg.click('#plRedo'); pg.click('#plNo'); permissions(pg)
     ok(pg.query_selector('.su-plan[data-plan="23"]') is not None, 'P10 No: keeps Stage 3')
     to_stage(pg, 'pl3@example.com', 1)
-    ok(pg.query_selector('#plSkip') is None and pg.query_selector('.su-plan') is not None, 'P11 Stage 1: no quiz, straight to the plan')
-    to_stage(pg, 'pl4@example.com', 6); pg.click('#plSkip'); pg.wait_for_selector('.su-plan')
+    ok(pg.query_selector('#plSkip') is None and pg.query_selector('#suTerms') is not None, 'P11 Stage 1: no quiz, straight to the permissions')
+    to_stage(pg, 'pl4@example.com', 6); pg.click('#plSkip'); permissions(pg)
     ok(pg.query_selector('.su-plan[data-plan="6"]') is not None, 'P12 Skip keeps the chosen stage')
     to_stage(pg, 'pl5@example.com', 5); pg.click('[data-pl="4"]'); pg.wait_for_selector('.plbox #plNext', timeout=20000)
     ok(pg.query_selector('.plbox #plClose') is not None, 'P14 The quiz opens in its own box with a close (X) button')
     pg.click('#plClose'); pg.wait_for_timeout(200)
     ok(pg.query_selector('.plbox') is None and pg.query_selector('#plSkip') is not None, 'P15 X closes the box at once and goes back to the subject list')
-    run_quiz(pg, 4); pg.click('#plGo'); pg.wait_for_selector('.su-plan')
+    run_quiz(pg, 4); pg.click('#plGo'); permissions(pg)
     ok(pg.query_selector('.plbox') is None and pg.query_selector('.su-plan[data-plan="5"]') is not None, 'P16 From the result in the box, the button goes straight to the plan and payment step')
     ok(not errs, 'P13 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

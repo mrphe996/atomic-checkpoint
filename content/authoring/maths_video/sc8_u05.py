@@ -20,9 +20,9 @@ QS["5.1"] = {
                     [("soil", "You can see the different parts of soil: heterogeneous."), ("oil and water", "Oil and water stay in separate layers: heterogeneous.")],
                     reason="Homogeneous: evenly spread, one state, parts cannot be seen.", skill="Application"),
     "s8u05v1k3": cloze("s8u05v1k3q", "O1", "Complete the sentence about salt water.", "The salt, which dissolves, is the {0}. The water, which does the dissolving, is the {1}.",
-                       [["solute"], ["solvent"]], "Solute = what dissolves.", "Solute dissolves in the solvent to make a solution.",
-                       mis=[(["solvent"], "The salt is the substance that dissolves: the solute.")]),
-    "s8u05v1k4": fill("s8u05v1k4q", "O2", "A 50 g coin contains 40 g of copper. What is its percentage purity of copper?", [value(80, "%", "percent", "per cent")],
+                       [["solute"], ["solvent"]], "Think of sugar in water. What did the video call the sugar, and what did it call the water?", "Solute dissolves in the solvent to make a solution.",
+                       mis=[(["solvent"], "The solvent does the dissolving. What do we call the substance that dissolves in it?")]),
+    "s8u05v1k4": fill("s8u05v1k4q", "O2", "A 50 g coin contains 40 g of copper. What is its percentage purity of copper?", ["80%", value(80, "%", "percent", "per cent")],
                       "mass of pure substance ÷ total mass × 100", "40 ÷ 50 × 100 = 80%.", mis=[([value(125)], "Divide the copper by the TOTAL mass: 40 ÷ 50."), ([value(0.8)], "Now multiply by 100.")], skill="Application"),
     "s8u05v1k5": ex("s8u05v1k5q", "M", "O2", "Give two reasons why purity matters.",
                     [("medicines need exactly the right amount of active ingredient", ["medicine|drug|dose|active"]), ("dental implants use very pure metals to avoid allergic reactions", ["implant|allerg|metal|teeth|dental|safe"])],
@@ -32,7 +32,7 @@ QS["5.1"] = {
                     [("24 carat gold", "99.9% gold"), ("18 carat gold", "75% gold")],
                     hint="More carats = purer gold.", reason="Jewellers describe the purity of gold in carats.", skill="Data"),
     "s8u05v1k7": fill("s8u05v1k7q", "O2", "An 18 carat gold ring (75% gold) has a mass of 8 g. What mass of gold does it contain, in g?", [value(6, "g", "grams")],
-                      "Find 75% of 8 g.", "0.75 × 8 = 6 g of gold.", mis=[([value(2)], "That is the mass of the other metals. 75% of 8 g is 6 g.")], skill="Data"),
+                      "Find 75% of 8 g.", "0.75 × 8 = 6 g of gold.", mis=[([value(2)], "That is the mass of the other metals. How much of the 8 g is left for the gold?")], skill="Data"),
 }
 
 # ---------------------------------------------------------------- 5.2 Separating mixtures
@@ -40,8 +40,8 @@ O = "O3"
 AT["5.2"] = {"s8u05v2k1": 24.8, "s8u05v2k2": 47.1, "s8u05v2k3": 50.0, "s8u05v2k4": 64.2, "s8u05v2k5": 97.2, "s8u05v2k6": 124.5, "s8u05v2k7": 128.4}
 QS["5.2"] = {
     "s8u05v2k1": cloze("s8u05v2k1q", O, "Complete the sentence about filtration.", "The liquid that passes through the filter paper is the {0}. The solid that stays behind is the {1}.",
-                       [["filtrate"], ["residue"]], "Filtr-ate passes through the filter.", "Filtrate passes through; residue stays on the paper.",
-                       mis=[(["residue"], "The residue is the solid left behind. The liquid is the filtrate.")]),
+                       [["filtrate"], ["residue"]], "One of the two names sounds like 'filter'. Does it mean the liquid or the solid?", "Filtrate passes through; residue stays on the paper.",
+                       mis=[(["residue"], "The residue is the solid left behind. The name of the liquid sounds like 'filter'.")]),
     "s8u05v2k2": fill("s8u05v2k2q", O, "In distillation, what is the liquid collected after it cools and condenses called?", ["distillate"],
                       "It is named after the method.", "The condensed liquid is the distillate."),
     "s8u05v2k3": mt("s8u05v2k3q", "M", O, "Match each job to the best separation method.",
@@ -70,18 +70,19 @@ QS["5.3"] = {
     "s8u05v3k1": mc("s8u05v3k1q", "M", O, "More sugar is dissolved in the same volume of lemonade. What happens to the concentration?",
                     ("It increases.", "Yes – more solute particles in the same volume."), [("It decreases.", "More solute in the same volume means a higher concentration."), ("It stays the same.", "The amount of solute changed."),
                                                                                     ("The sugar stops being a solute.", "It is still the solute.")],
-                    hint="Concentration = how much solute in a given amount.", reason="More solute, same volume → higher concentration.", skill="Reasoning"),
-    "s8u05v3k2": fill("s8u05v3k2q", O, "12 g of salt is dissolved to make 200 cm³ of solution. What is the concentration, in g/cm³?", [value(0.06, "g/cm³", "g/cm3", "g per cm³")],
+                    hint="Concentration = mass of solute in each cm³ of solution.", reason="More solute, same volume → higher concentration.", skill="Reasoning"),
+    "s8u05v3k2": fill("s8u05v3k2q", O, "12 g of salt is dissolved to make 200 cm³ of solution. What is the concentration, in g/cm³?", [value(0.06, "g/cm³", "g/cm3", "g per cm³", "g per cm3", "grams per cubic centimetre", "g per cubic centimetre")],
                       "mass of solute ÷ volume of solution", "12 ÷ 200 = 0.06 g/cm³.", mis=[([value(2400)], "Divide, do not multiply."), ([value(16.67), value(16.7)], "Divide the mass by the volume: 12 ÷ 200.")], skill="Application"),
     "s8u05v3k3": mt("s8u05v3k3q", "M", O, "Match each word to its meaning.",
                     [("saturated", "no more solute will dissolve"), ("unsaturated", "more solute can still dissolve"), ("supersaturated", "holds more than it normally can, so crystals form")],
                     hint="Super = more than.", reason="Keep adding sugar and eventually the solution is saturated."),
     "s8u05v3k4": ex("s8u05v3k4q", "M", O, "Explain why it is easier to dissolve sugar in hot tea than in cold tea.",
-                    [("solubility increases with temperature", ["solubility|soluble|temperature"]), ("so more sugar can dissolve when it is hotter", ["more|hot|warm"])],
+                    [("solubility increases with temperature", ["^(?![\\s\\S]*\\b(?:more|better|easier|higher|increas\\w*)\\b(?:(?!\\bthan\\b)[^.]){0,40}\\b(?:cold|cool|low)\\w*)[\\s\\S]*?(?:solubility|soluble|temperature)[^.]{0,45}\\b(?:increas\\w*|higher|rises?|goes up|greater|more|bigger|better)\\b|^(?![\\s\\S]*\\b(?:more|better|easier|higher|increas\\w*)\\b(?:(?!\\bthan\\b)[^.]){0,40}\\b(?:cold|cool|low)\\w*)[\\s\\S]*?\\b(?:more|higher|greater|bigger|better|increas\\w*)\\b[^.]{0,20}\\b(?:solubility|soluble|temperature)\\b"]),
+                     ("so more sugar can dissolve in hot tea", ["^(?![\\s\\S]*\\b(?:more|better|easier|higher|increas\\w*)\\b(?:(?!\\bthan\\b)[^.]){0,40}\\b(?:cold|cool|low)\\w*)[\\s\\S]*?(?:\\bmore\\b[^.]{0,25}\\b(?:dissolv\\w*|soluble)\\b|\\bdissolv\\w*\\b[^.]{0,15}\\b(?:more|better|faster|easier|easily)\\b|\\b(?:hot|warm)\\w*\\b[^.]{0,25}\\b(?:hold|dissolve)s?\\b[^.]{0,15}\\bmore\\b|\\b(?:solubility|soluble)\\b[^.]{0,30}\\b(?:higher|greater|more|increases?)\\b[^.]{0,20}\\b(?:hot|warm))"])],
                     "For most solids, solubility increases with temperature, so more sugar can dissolve in hot tea.",
-                    hint="At 40 °C three sugar cubes dissolve; at 10 °C only one.", need=2),
-    "s8u05v3k5": cloze("s8u05v3k5q", O, "Complete the sentences.", "For most solids, solubility {0} as the temperature rises. In a fair test, keep everything the same except the {1}.",
-                       [["increases", "rises", "goes up"], ["temperature"]], "Look at the solubility curves.", "Solubility rises with temperature; only the temperature should change."),
+                    hint="Can hot water hold more dissolved sugar than cold water, or less?", need=2),
+    "s8u05v3k5": cloze("s8u05v3k5q", O, "Complete the sentences.", "For most solids, solubility {0} as the temperature rises. To test this fairly, keep everything the same except the {1}.",
+                       [["increases", "rises", "goes up", "gets higher", "gets bigger", "gets greater", "is higher", "is greater", "grows", "also rises", "also increases", "becomes higher"], ["temperature", "temperature of the water", "water temperature", "heat of the water", "independent variable"]], "Look at the curves on the graph.", "Most solids dissolve better in hotter water. In a fair test only one thing changes: here the temperature."),
     "s8u05v3k6": fill("s8u05v3k6q", O, "In 100 g of water, 110 g of potassium nitrate dissolves at 60 °C but only 32 g at 20 °C. A saturated solution at 60 °C is cooled to 20 °C. What mass of crystals forms, in g?", [value(78, "g", "grams")],
                       "How much can no longer stay dissolved?", "110 − 32 = 78 g of crystals.", mis=[([value(142)], "Subtract, do not add."), ([value(32)], "32 g stays dissolved; the rest forms crystals.")], skill="Data"),
     "s8u05v3k7": mt("s8u05v3k7q", "M", O, "Match each mixture to its type.",
@@ -231,7 +232,7 @@ VIDEOS["5.2"] = [
 
 OLD_53 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
           'Solutions are everywhere: lemonade, rubbing alcohol and the saline used in hospitals.',
-          'Concentration tells us how much solute is dissolved in a given amount of solvent.',
+          'Here, concentration is the mass of solute per unit volume of solution.',
           'More solute particles in the same volume means a higher concentration.',
           'Add more sugar to lemonade, and it gets sweeter!',
           'To calculate concentration, divide the mass of the solute by the volume of the solution.',
@@ -266,7 +267,7 @@ L3 = lambda a, b=None: " ".join(OLD_53[a:(b or a) + 1])
 OLD["5.3"] = ("s8u05_5.3.mp3", "s8u05_5.3.srt")
 VIDEOS["5.3"] = [
     SC("idea", "Concentration",
-       S(L3(1, 2), ART("cn", concentration(), 40, 150, 620), HIDE("cn", "high"), NOTE("<b>Concentration</b>: how much solute in a given amount of solvent.", R, 160, 540, on="Concentration", id="k1")),
+       S(L3(1, 2), ART("cn", concentration(), 40, 150, 620), HIDE("cn", "high"), NOTE("<b>Concentration</b>: mass of solute per unit volume of solution.", R, 160, 540, on="concentration", id="k1")),
        S(L3(3, 4), SHOW("cn", "high", on="More"), NOTE("More solute, same volume: <b>higher</b>.", R, 360, 540, color=ORANGE, on="higher", id="k2")),
        ASK("s8u05v3k1", "", "More sugar is dissolved in the same volume of lemonade. What happens to the concentration?"),
        S(L3(5, 6), OUT("cn", at=0.1), OUT("k1", at=0.1), OUT("k2", at=0.1), NOTE("concentration = mass of solute ÷ volume of solution", 140, 170, 1000, color=GREEN, at=0.5),

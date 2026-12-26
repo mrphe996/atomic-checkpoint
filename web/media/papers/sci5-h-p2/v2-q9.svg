@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="200" fill="#fff"/>
+<line x1="0.0" y1="190.0" x2="600.0" y2="190.0" stroke="#777777" stroke-width="1.5"/>
+<line x1="368.0" y1="162.0" x2="410.0" y2="157.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="362.0" y1="143.0" x2="399.0" y2="129.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="350.0" y1="126.0" x2="380.0" y2="105.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="333.0" y1="113.0" x2="354.0" y2="87.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="314.0" y1="106.0" x2="323.0" y2="77.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="293.0" y1="105.0" x2="290.0" y2="75.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="273.0" y1="110.0" x2="258.0" y2="82.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="255.0" y1="120.0" x2="229.0" y2="97.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="241.0" y1="135.0" x2="207.0" y2="119.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="233.0" y1="154.0" x2="192.0" y2="145.0" stroke="#5A3D22" stroke-width="4"/>
+<line x1="230.0" y1="175.0" x2="188.0" y2="175.0" stroke="#5A3D22" stroke-width="4"/>
+<ellipse cx="300.0" cy="162.0" rx="85.0" ry="28.0" fill="#8A6440" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="215.0" cy="170.0" rx="35.0" ry="18.0" fill="#D9B98C" stroke="#222222" stroke-width="1.5"/>
+<circle cx="205.0" cy="165.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="182.0" cy="172.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>

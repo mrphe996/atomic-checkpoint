@@ -178,7 +178,9 @@ class Pick:
 
     def write(self):
         d = os.path.join(ROOT, 'web/library/vfig', f'sc{self.st}'); os.makedirs(d, exist_ok=True)
+        FIX = json.load(open(os.path.join(ROOT, 'content/authoring/vfig_fixes.json')))   # what a still needs after it is taken from the film: an edge that shows everything, a scene that fits the words
         for h, s in self.files.items():
+            for a, b in FIX.get(f'sc{self.st}/{h}', []): assert a in s, (h, a); s = s.replace(a, b)
             with open(os.path.join(d, h + '.svg'), 'w') as f: f.write(s)
 
 

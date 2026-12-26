@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="380" viewBox="0 0 660 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="380" fill="#fff"/>
+<line x1="100.0" y1="300.0" x2="620.0" y2="300.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="283.8" x2="620.0" y2="283.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="267.5" x2="620.0" y2="267.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="251.2" x2="620.0" y2="251.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="235.0" x2="620.0" y2="235.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="218.8" x2="620.0" y2="218.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="202.5" x2="620.0" y2="202.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="186.2" x2="620.0" y2="186.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="170.0" x2="620.0" y2="170.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="153.8" x2="620.0" y2="153.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="137.5" x2="620.0" y2="137.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="121.2" x2="620.0" y2="121.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="105.0" x2="620.0" y2="105.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="88.8" x2="620.0" y2="88.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="72.5" x2="620.0" y2="72.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="100.0" y1="56.2" x2="620.0" y2="56.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="100.0" y1="40.0" x2="620.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="92.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="92.0" y="272.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">2</text>
+<text x="92.0" y="240.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">4</text>
+<text x="92.0" y="207.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">6</text>
+<text x="92.0" y="175.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">8</text>
+<text x="92.0" y="142.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<text x="92.0" y="110.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">12</text>
+<text x="92.0" y="77.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">14</text>
+<text x="92.0" y="45.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">16</text>
+<rect x="120.8" y="72.5" width="62.4" height="227.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="152.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">A</text>
+<rect x="224.8" y="218.8" width="62.4" height="81.2" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="256.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">B</text>
+<rect x="328.8" y="121.2" width="62.4" height="178.8" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="360.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">C</text>
+<rect x="432.8" y="202.5" width="62.4" height="97.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="464.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">D</text>
+<rect x="536.8" y="267.5" width="62.4" height="32.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="568.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">E</text>
+<line x1="100.0" y1="300.0" x2="620.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="300.0" x2="100.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<text x="360.0" y="349.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">option</text>
+<text x="56.6" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 56.6 170.0)">carbon dioxide saved each year in tonnes</text>
+</svg>

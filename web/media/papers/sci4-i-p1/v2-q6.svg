@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="280" fill="#fff"/>
+<path d="M 60.0 210.0 L 260.0 60.0 L 340.0 60.0 L 540.0 210.0 Z" fill="#C9B08A" stroke="#222222" stroke-width="2"/>
+<rect x="60.0" y="210.0" width="480.0" height="60.0" rx="0" fill="#A98F6C" stroke="#222222" stroke-width="2"/>
+<ellipse cx="300.0" cy="240.0" rx="110.0" ry="24.0" fill="#F59E5B" stroke="#222222" stroke-width="1.5"/>
+<rect x="290.0" y="60.0" width="20.0" height="165.0" rx="0" fill="#F59E5B" stroke="#F59E5B" stroke-width="2"/>
+<path d="M310 60 L345 66 L470 165 L455 175 L325 80 Z" fill="#F59E5B" stroke="#222222" stroke-width="2"/>
+<line x1="93.0" y1="260.0" x2="215.0" y2="242.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="215.0" cy="242.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="84.0" y="265.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="400">K</text>
+<line x1="517.0" y1="85.0" x2="420.0" y2="128.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="420.0" cy="128.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="526.0" y="90.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="400">L</text>
+</svg>

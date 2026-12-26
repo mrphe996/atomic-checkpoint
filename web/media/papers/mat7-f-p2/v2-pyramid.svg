@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="330" viewBox="0 0 440 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="330" fill="#fff"/>
+<line x1="220.0" y1="298.0" x2="105.9" y2="264.8" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="220.0" y1="298.0" x2="230.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<line x1="105.9" y1="264.8" x2="149.5" y2="211.2" stroke="#0149AF" stroke-width="2.5" stroke-dasharray="6 5"/>
+<line x1="105.9" y1="264.8" x2="230.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<line x1="149.5" y1="211.2" x2="290.5" y2="211.2" stroke="#0149AF" stroke-width="2.5" stroke-dasharray="6 5"/>
+<line x1="149.5" y1="211.2" x2="230.0" y2="40.0" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="290.5" y1="211.2" x2="334.1" y2="264.8" stroke="#0149AF" stroke-width="2.5" stroke-dasharray="6 5"/>
+<line x1="290.5" y1="211.2" x2="230.0" y2="40.0" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="334.1" y1="264.8" x2="220.0" y2="298.0" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="334.1" y1="264.8" x2="230.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<circle cx="230.0" cy="40.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>

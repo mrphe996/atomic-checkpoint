@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="300" fill="#fff"/>
+<path d="M 60 80 L 60 240 Q 60 262 82 262 L 198 262 Q 220 262 220 240 L 220 80" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<rect x="52.0" y="66.0" width="176.0" height="16.0" rx="4" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<text x="140.0" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">jar A</text>
+<text x="140.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<path d="M 420 80 L 420 240 Q 420 262 442 262 L 558 262 Q 580 262 580 240 L 580 80" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<rect x="412.0" y="66.0" width="176.0" height="16.0" rx="4" fill="#E6E6E6" stroke="#222222" stroke-width="2"/>
+<text x="500.0" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">jar B</text>
+<text x="500.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<circle cx="81.3" cy="248.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="99.6" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="120.6" cy="248.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="137.3" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="158.1" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="176.5" cy="248.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="194.2" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="82.0" cy="229.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="99.1" cy="229.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="119.7" cy="229.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="137.3" cy="229.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="156.4" cy="229.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="176.7" cy="229.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="197.3" cy="229.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="80.5" cy="210.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="99.9" cy="210.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="120.5" cy="210.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="140.8" cy="210.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="158.3" cy="210.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="176.6" cy="210.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="197.9" cy="210.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="80.2" cy="191.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="102.4" cy="191.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="119.2" cy="191.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="137.6" cy="191.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="156.5" cy="191.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="450.0" cy="248.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="469.0" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="488.0" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="507.0" cy="248.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="526.0" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="545.0" cy="248.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="450.0" cy="229.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="469.0" cy="229.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="488.0" cy="229.0" r="8.0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<line x1="240.0" y1="150.0" x2="405.0" y2="150.0" stroke="#222222" stroke-width="2.5"/><path d="M 395.1 154.8 L 405.0 150.0 L 395.1 145.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="282.0" cy="130.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="306.0" cy="130.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="330.0" cy="130.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<circle cx="354.0" cy="130.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<text x="322.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">4 red marbles</text>
+<text x="140.0" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">before: P(red) = 2/5</text>
+<text x="140.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">after: P(red) = 1/3</text>
+<text x="320.0" y="290.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">The numbers of marbles in the picture are not the real numbers.</text>
+</svg>

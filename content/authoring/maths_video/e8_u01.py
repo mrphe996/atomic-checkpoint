@@ -144,7 +144,7 @@ PLAN = {
     meaning="We use the present continuous for actions happening now and for how we feel now. Opinion verbs like think, know and understand are usually not continuous.",
     cues=[("Now: am, is or are plus -ing.", "I'm **laughing** a lot."),
           ("Feelings now: I'm feeling tired.", "She's **feeling** sad today.")],
-    timeline=dict(marks=[(0.5, "now", "#2F6FEB", "dot")], say=[
+    timeline=dict(marks=[(1, "now", "#2F6FEB", "dot")], say=[
         ("The action is in progress at the moment of speaking.", "I'm sitting in the café now."),
         ("It started before now and hasn't finished.", "in progress")]),
     form=[("Am, is or are plus -ing.", "I'**m sitting** · she'**s feeling**"),

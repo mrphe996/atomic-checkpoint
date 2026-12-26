@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="360" fill="#fff"/>
+<rect x="30.0" y="30.0" width="620.0" height="300.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="46.0" y="56.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">all 72 runners</text>
+<circle cx="260" cy="215" r="105" fill="#DCE6F7" fill-opacity="0.6" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="420" cy="215" r="105" fill="#FDE3D2" fill-opacity="0.6" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="230.0" y="80.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="600">belong to a</text>
+<text x="230.0" y="98.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="14" font-weight="600">running club</text>
+<text x="450.0" y="80.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="14" font-weight="600">ran the race</text>
+<text x="450.0" y="98.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="14" font-weight="600">last year</text>
+<text x="340.0" y="223.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">12</text>
+</svg>

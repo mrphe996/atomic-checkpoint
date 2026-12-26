@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="240" viewBox="0 0 520 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="240" fill="#fff"/>
+<rect x="0.0" y="70.0" width="520.0" height="170.0" rx="0" fill="#DCEBFA" stroke="#DCEBFA" stroke-width="2"/>
+<line x1="0.0" y1="70.0" x2="520.0" y2="70.0" stroke="#0149AF" stroke-width="3"/>
+<path d="M110 160 Q170 100 310 125 Q380 140 420 150 L465 120 L460 160 L475 195 L420 170 Q330 215 200 205 Q120 200 110 160 Z" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<circle cx="160.0" cy="155.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="470.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">air</text>
+<text x="470.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">sea</text>
+</svg>

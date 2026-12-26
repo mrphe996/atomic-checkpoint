@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.fill('#adOrgName', 'ABC School'); pg.fill('#adOrgSlug', 'abc'); pg.fill('#adOrgMail', 'hoa@abc.edu.vn'); pg.fill('#adOrgSeats', '50'); pg.click('#adOrgCreate'); pg.wait_for_selector('#adOrgPw'); mpw = pg.inner_text('#adOrgPw')
     signin(pg, 'hoa@abc.edu.vn', mpw); pg.wait_for_selector('#orgClassName')
     pg.fill('#orgClassName', '7A'); pg.select_option('#orgClassStage', '7'); pg.click('#orgClassSave'); pg.wait_for_selector('.orgclass')
-    pg.click('.orgclass'); pg.wait_for_selector('#orgAddNames'); pg.fill('#orgAddNames', 'Nguyễn Minh An\nTrần Thu Hà'); pg.click('#orgAddBtn'); pg.wait_for_selector('#orgMade')
+    pg.click('.orgclass'); pg.wait_for_selector('#orgAddNames'); pg.fill('#orgAddNames', 'Nguyễn Minh An\nTrần Thu Hà'); pg.check('#orgConsent'); pg.click('#orgAddBtn'); pg.wait_for_selector('#orgMade')
     login = pg.inner_text('#orgMade tr:nth-child(2) td:nth-child(2)'); spw = pg.inner_text('#orgMade tr:nth-child(2) td:nth-child(3)')
     pg.click('#orgMade button.ghost'); pg.wait_for_selector('#hwForm')
     ok(pg.query_selector('#orgGaps') is not None and 'Nothing yet' in pg.inner_text('#orgGaps'), 'H1 The class page has Homework and Where the class needs help')

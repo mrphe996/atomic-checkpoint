@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="360" fill="#fff"/>
+<path d="M 140 80 L 140 290 L 280 290 L 280 80" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 142 110 L 142 288 L 278 288 L 278 110 Z" fill="#E6F0FA" stroke="none" stroke-width="0"/>
+<line x1="142.0" y1="110.0" x2="278.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 184 288 L 188 278 L 198 276 L 202 288 Z" fill="#555" stroke="#222222" stroke-width="1.2"/>
+<rect x="246.0" y="70.0" width="10.0" height="190.0" rx="5" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="251.0" cy="266.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<text x="210.0" y="318.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">beaker P</text>
+<text x="210.0" y="338.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="14" font-weight="400">still pond water at 10 °C</text>
+<path d="M 430 80 L 430 290 L 570 290 L 570 80" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 432 110 L 432 288 L 568 288 L 568 110 Z" fill="#E6F0FA" stroke="none" stroke-width="0"/>
+<line x1="432.0" y1="110.0" x2="568.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 474 288 L 478 278 L 488 276 L 492 288 Z" fill="#555" stroke="#222222" stroke-width="1.2"/>
+<rect x="536.0" y="70.0" width="10.0" height="190.0" rx="5" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="541.0" cy="266.0" r="8.0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<text x="500.0" y="318.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">beaker Q</text>
+<text x="500.0" y="338.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="14" font-weight="400">still pond water at 30 °C</text>
+<line x1="110.0" y1="252.0" x2="186.0" y2="280.0" stroke="#222222" stroke-width="1"/>
+<text x="20.0" y="250.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">purple crystal</text>
+<line x1="246.0" y1="200.0" x2="300.0" y2="170.0" stroke="#222222" stroke-width="1"/>
+<text x="304.0" y="166.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">thermometer</text>
+</svg>

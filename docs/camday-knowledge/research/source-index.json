@@ -1,0 +1,21 @@
+{
+ "_note": "Research cache: read these before researching anything. Private files (git-ignored, backed up by content/private/pc2/backup.sh) hold keys and plans.",
+ "objectives": {
+  "maths": "content/private/pc2/plan/objectives-mat{6,7,8,9}.json (Stage 6: Cambridge Primary 0096, codes like 6Nf.07; Stages 7-9: 0862 framework; paraphrased, codes like 8Ni.01)",
+  "science": "content/private/pc2/plan/objectives-sci{6,7,8,9}.md (Stage 6: Cambridge Primary 0097, codes in objectives-sci6.json; Stages 7-9: 0893; paraphrased; each ends with a 'Not this stage' line)"
+ },
+ "questionFamilies": "content/private/pc2/plan/{mat,sci}{6,7,8,9}-library.json: families with id, strand, thinking skill, offStage flags (stage:9 = never plan for Stage 8). Stage 6 sources: {mat,sci}6-families.txt (two contexts per family, 'from' = v1 item ids kept and improved, offStage v1 types kept but never planned; Maths also a calculator flag). Stage 9 (19 Dec): \"usedUp\" (where the idea was spent in Stages 7/8) + \"newAngle\" (the angle a writer must take); \"idea\" groups families that test the same device, so Paper 1 and Paper 2 of a set never share one",
+ "blueprints": "content/private/pc2/plan/{mat,sci}{6,7,8,9}-blueprint.json: 20 papers per subject-stage, each question's family, marks, level, context, avoidContexts. Stage 6: built by {mat,sci}6-build.py, checked by {mat,sci}6-check.py (Maths 21/17 questions 60 min, Science 14/13 questions 45 min). Stage 9 (19 Dec): every question has a context (Maths too), usedUp families carry \"angle\"; checked by {mat,sci}9-check.py (cross-stage context clash, P1/P2 idea rule, family max 2 papers, IGCSE words)",
+ "contextRegistry": "content/private/pc2/reviews/claims.txt (contexts in use, all stages; Stage 8 science lines first). Add a line BEFORE using a new context; tools/pc_lint.mjs also flags shared settings across stages.",
+ "pictures": "web/library/qfigs (all paper pictures by course, python3 tools/build_qfigs.py <course>); drawing helpers in content/private/pc2/figs/*.py; on-page graphs in web/app.js pcGrid and web/qengine.js",
+ "guides": "content/private/pc2/{AUTHORING,PLANNER,REVIEW,FIX}.md",
+ "cambridgeSamples": "frame and format only (never content): see claude/pc-paper-spec.md in the claude.ai project",
+ "contextClashRule": "mat6-check.py context_clashes(): a context clashes when it shares two distinctive words with any context in other blueprints (contexts, avoidContexts, questions), libraries, *-contexts.txt, meta/*.json or reviews/claims.txt, or appears in papers/*; sci6-check.py, mat9-check.py and sci9-check.py import it. Re-run the check before writing: the pool grows as other stages are written.",
+ "stageLimits": "docs/camday-knowledge/standards/stage-limits.json: sci.6 (Stage 7+ words for Stage 6 science), sci.7/8 (later-stage words), sci.9 and mat.9 (IGCSE words beyond the 0893/0862 Stage 9 frameworks, 19 Dec); used by tools/pc_lint.mjs (STAGE warnings) and {sci6,mat9,sci9}-check.py (library names, notes and newAngle)",
+ "frameworkSources": {
+  "0096 Primary Maths": "https://josefs-international.squarespace.com/s/Cambridge-Primary-Mathematics-Curriculum-Framework-0096_tcm142-592530.pdf",
+  "0097 Primary Science": "https://sktjosef.com/s/Science-Curriculum-Framework-0097_tcm142-592534.pdf",
+  "IGCSE (later-stage words for Stage 9)": "Cambridge IGCSE Combined Science 0653 (2025-2027) and Mathematics 0580 topic lists: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-science-combined-0653/ ; words checked against objectives-sci9.md and objectives-mat9.json (anything named there is allowed), syllabus PDFs not re-read line by line"
+ },
+ "stage7and8UsedIdeas": "reviews/mat7-set-audit.md and sci7-set-audit.md (devices used 3+ times, P1/P2 clashes) plus meta/{mat,sci}{7,8}-*.json solutionStrategy: source of the Stage 9 usedUp marks (55 Maths, 27 Science families)"
+}

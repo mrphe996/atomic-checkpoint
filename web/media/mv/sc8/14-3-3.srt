@@ -1,0 +1,103 @@
+1
+00:00:00,600 --> 00:00:01,650
+Welcome to Camday.
+
+2
+00:00:01,700 --> 00:00:02,620
+Stage 8 Science.
+
+3
+00:00:02,670 --> 00:00:05,070
+Lesson 14.3: The Earth's magnetic field.
+
+4
+00:00:05,120 --> 00:00:11,590
+In this lesson, you will learn to describe how Earth's magnetic field is produced and how it protects life.
+
+5
+00:00:11,640 --> 00:00:20,640
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,280 --> 00:00:26,860
+Earth has a solid inner core and a liquid outer core of molten iron and nickel.
+
+7
+00:00:26,910 --> 00:00:32,300
+This molten metal is always moving, creating electric currents that produce a magnetic field.
+
+8
+00:00:32,350 --> 00:00:40,980
+So Earth's core acts like a giant magnet, with a field reaching far into space.
+
+9
+00:00:41,030 --> 00:00:50,030
+The magnetic North pole isn't at the geographic pole, and it wanders by tens of kilometres a year.
+
+10
+00:00:50,680 --> 00:00:59,680
+The field deflects the solar wind, charged particles from the Sun that could strip away our atmosphere and harm life.
+
+11
+00:01:01,430 --> 00:01:10,430
+The solar wind also creates beautiful auroras, the northern and southern lights, when its particles collide with atoms in the atmosphere and give out light.
+
+12
+00:01:14,430 --> 00:01:23,430
+And spacecraft can use solar sails, pushed by sunlight, to travel through space.
+
+13
+00:01:24,640 --> 00:01:26,270
+Now it is your turn to shine!
+
+14
+00:01:26,320 --> 00:01:30,930
+Pause the video after each question and try to answer it first.
+
+15
+00:01:30,980 --> 00:01:32,850
+Question 1: What is the Milky Way?
+
+16
+00:01:32,900 --> 00:01:37,980
+Pause the video now.
+
+17
+00:01:38,030 --> 00:01:42,650
+Answer: A spiral galaxy of billions of stars, including the Sun.
+
+18
+00:01:42,700 --> 00:01:45,470
+Question 2: Name the four shapes of galaxies.
+
+19
+00:01:45,520 --> 00:01:50,720
+Pause the video now.
+
+20
+00:01:50,770 --> 00:01:54,930
+Answer: Spiral, elliptical, lenticular and irregular.
+
+21
+00:01:54,980 --> 00:01:58,540
+Question 3: Why does a comet's tail point away from the Sun?
+
+22
+00:01:58,590 --> 00:02:03,800
+Pause the video now.
+
+23
+00:02:03,850 --> 00:02:07,300
+Answer: The Sun's radiation pushes the dust away.
+
+24
+00:02:07,350 --> 00:02:10,210
+Question 4: What causes Earth's magnetic field?
+
+25
+00:02:10,260 --> 00:02:15,500
+Pause the video now.
+
+26
+00:02:15,550 --> 00:02:24,720
+Answer: Moving molten iron and nickel in the outer core.

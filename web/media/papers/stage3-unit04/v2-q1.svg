@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="325" viewBox="0 0 500 325" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="325" fill="#fff"/>
+<circle cx="250.0" cy="55.0" r="45.0" fill="#FBE3CC" stroke="#222222" stroke-width="2.5"/>
+<path d="M180 115 Q250 95 320 115 L310 320 L190 320 Z" fill="#FBE3CC" stroke="#222222" stroke-width="2.5"/>
+<path d="M230 40 Q215 22 240 22 Q250 10 265 22 Q290 22 278 45 Q285 62 262 60 Q250 72 238 60 Q215 62 230 40 Z" fill="#F4B6C2" stroke="#222222" stroke-width="2"/>
+<path d="M240 130 Q198 135 198 215 Q215 225 240 205 Z M260 130 Q302 135 302 215 Q285 225 260 205 Z" fill="#9DC3F2" stroke="#222222" stroke-width="2"/>
+<path d="M250 215 C222 195 232 170 250 185 C268 170 278 195 250 215 Z" fill="#E06666" stroke="#222222" stroke-width="2"/>
+<path d="M262 240 Q305 235 298 270 Q285 300 225 290 Q215 272 238 275 Q268 278 262 240 Z" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<line x1="270.0" y1="40.0" x2="390.0" y2="40.0" stroke="#222222" stroke-width="1.8"/>
+<text x="408.0" y="48.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">K</text>
+<line x1="210.0" y1="155.0" x2="110.0" y2="155.0" stroke="#222222" stroke-width="1.8"/>
+<text x="92.0" y="163.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">L</text>
+<line x1="258.0" y1="198.0" x2="390.0" y2="185.0" stroke="#222222" stroke-width="1.8"/>
+<text x="408.0" y="193.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">M</text>
+<line x1="285.0" y1="272.0" x2="390.0" y2="280.0" stroke="#222222" stroke-width="1.8"/>
+<text x="408.0" y="288.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">N</text>
+</svg>

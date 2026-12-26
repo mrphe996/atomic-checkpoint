@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="300" fill="#fff"/>
+<rect x="20.0" y="16.0" width="520.0" height="268.0" rx="12" fill="#FFFDF7" stroke="#222222" stroke-width="2"/>
+<text x="280.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">dollars → euros</text>
+<text x="150.0" y="86.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="600">dollars</text>
+<text x="410.0" y="86.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="600">euros</text>
+<ellipse cx="150.0" cy="180.0" rx="70.0" ry="80.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<ellipse cx="410.0" cy="180.0" rx="70.0" ry="80.0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<text x="150.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">20</text>
+<text x="410.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">10</text>
+<line x1="182.0" y1="132.0" x2="380.0" y2="132.0" stroke="#222222" stroke-width="2"/><path d="M 371.0 136.3 L 380.0 132.0 L 371.0 127.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="150.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">50</text>
+<text x="410.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">28</text>
+<line x1="182.0" y1="180.0" x2="380.0" y2="180.0" stroke="#222222" stroke-width="2"/><path d="M 371.0 184.3 L 380.0 180.0 L 371.0 175.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="150.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">100</text>
+<text x="410.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">58</text>
+<line x1="182.0" y1="228.0" x2="380.0" y2="228.0" stroke="#222222" stroke-width="2"/><path d="M 371.0 232.3 L 380.0 228.0 L 371.0 223.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

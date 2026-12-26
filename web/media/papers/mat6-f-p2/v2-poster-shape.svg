@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="300" fill="#fff"/>
+<path d="M 160.0 230.0 L 400.0 230.0 L 280.0 70.0 L 160.0 70.0 Z" fill="#D9EED9" stroke="none" stroke-width="0"/>
+<line x1="120.0" y1="30.0" x2="120.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="160.0" y1="30.0" x2="160.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="200.0" y1="30.0" x2="200.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="240.0" y1="30.0" x2="240.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="280.0" y1="30.0" x2="280.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="320.0" y1="30.0" x2="320.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="360.0" y1="30.0" x2="360.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="400.0" y1="30.0" x2="400.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="440.0" y1="30.0" x2="440.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="480.0" y1="30.0" x2="480.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="30.0" x2="480.0" y2="30.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="70.0" x2="480.0" y2="70.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="110.0" x2="480.0" y2="110.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="150.0" x2="480.0" y2="150.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="190.0" x2="480.0" y2="190.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="230.0" x2="480.0" y2="230.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="120.0" y1="270.0" x2="480.0" y2="270.0" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M 160.0 230.0 L 400.0 230.0 L 280.0 70.0 L 160.0 70.0 Z" fill="none" stroke="#287C34" stroke-width="3"/>
+<text x="220.0" y="138.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="24" font-weight="700">S</text>
+</svg>

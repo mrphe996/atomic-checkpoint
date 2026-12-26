@@ -45,17 +45,17 @@ QS["6.2"] = {
                     "Potassium has more shells, so its outer electron is further from the nucleus and easier to lose. Reactivity depends on how easily a metal loses its outer electrons.",
                     hint="Where is the outer electron?", need=2),
     "s9u06v2k3": cloze("s9u06v2k3q", "O3", "Complete the word equation.", "copper + silver nitrate → copper {0} + {1}",
-                       [["nitrate"], ["silver"]], "Copper is more reactive, so it pushes out the silver.", "copper + silver nitrate → copper nitrate + silver (blue solution, silver crystals)."),
+                       [["nitrate"], ["silver"]], "A + BC → AC + B: here copper is A. What are B and C?", "copper + silver nitrate → copper nitrate + silver (blue solution, silver crystals)."),
     "s9u06v2k4": mt("s9u06v2k4q", "M", "O3", "Match each experiment to what happens.",
                     [("iron nail in copper sulfate", "brown copper coats the nail; the solution turns green"), ("copper in silver nitrate", "the solution turns blue and silver crystals appear"), ("silver in copper nitrate", "nothing happens")],
                     hint="Only a more reactive metal can displace.", reason="A more reactive metal displaces a less reactive one from its compound.", skill="Application"),
     "s9u06v2k5": mt("s9u06v2k5q", "M", "O3", "Use the reactivity series. Match each mixture to the result.",
                     [("zinc + calcium chloride", "no reaction"), ("magnesium + copper sulfate", "magnesium sulfate + copper"), ("aluminium + iron oxide", "aluminium oxide + molten iron")],
                     hint="Is the free element higher than the one in the compound?", reason="The aluminium–iron oxide reaction is used in thermite welding.", skill="Application"),
-    "s9u06v2k6": fill("s9u06v2k6q", "O3", "Waste from mines contains copper compounds. Scrap iron is added. Which metal is displaced, so it can be collected and reused?", ["copper"],
-                      "Iron is more reactive than…", "Iron displaces copper from its compounds.", mis=[(["iron"], "Iron does the displacing; copper is pushed out.")]),
-    "s9u06v2k7": fill("s9u06v2k7q", "O3", "Will copper displace iron from iron sulfate solution? Answer yes or no.", ["no"],
-                      "Is copper above or below iron in the series?", "No – copper is less reactive than iron, so it cannot displace it.", mis=[(["yes"], "Copper is BELOW iron, so it cannot displace it.")]),
+    "s9u06v2k6": fill("s9u06v2k6q", "O3", "Waste from mines contains copper compounds. Scrap iron is added. Which metal is displaced, so it can be collected and reused?", ["copper", "Cu"],
+                      "Iron is more reactive than…", "Iron displaces copper from its compounds.", mis=[(["iron"], "Iron does the displacing. Which metal was in the compounds before?")]),
+    "s9u06v2k7": fill("s9u06v2k7q", "O3", "Will copper displace iron from iron sulfate solution? Answer yes or no.", ["no", "/^\\s*(?:no\\b(?!\\s+(?:idea|clue|doubt|problem)\\b)|nope\\b|it (?:will not|won'?t|cannot|can'?t))(?!.*\\byes\\b)/i"],
+                      "Is copper above or below iron in the series?", "No – copper is less reactive than iron, so it cannot displace it.", mis=[(["yes"], "Only a more reactive metal can displace another. Is copper above or below iron in the series?")]),
 }
 
 

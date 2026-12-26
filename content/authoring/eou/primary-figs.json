@@ -1,0 +1,341 @@
+{
+"pvchart": {
+"kind": "pvchart",
+"cols": [
+"O",
+".",
+"t"
+],
+"rows": [
+[
+"",
+".",
+"6"
+]
+],
+"labels": [
+"0.6"
+]
+},
+"bars": {
+"kind": "bars",
+"rows": [
+{
+"label": "1 m",
+"segs": [
+{
+"t": "1 m",
+"w": 1
+}
+],
+"total": "? cm"
+}
+]
+},
+"ctable": {
+"kind": "ctable",
+"cols": [
+"Tally marks"
+],
+"rows": [
+[
+"||"
+]
+]
+},
+"numline": {
+"kind": "numline",
+"min": -4,
+"max": 4,
+"step": 1,
+"marks": [
+-2,
+2
+]
+},
+"cells": {
+"kind": "cells",
+"cells": [
+[
+0,
+0
+]
+],
+"cols": 6,
+"rows": 1,
+"grid": true,
+"mirror": {
+"x": 3
+}
+},
+"solid3": {
+"kind": "solid3",
+"shape": "sphere"
+},
+"row": {
+"kind": "row",
+"items": [
+{
+"kind": "clock",
+"h": 9,
+"m": 35
+},
+{
+"kind": "clock",
+"h": 10,
+"m": 30
+}
+]
+},
+"solid": {
+"kind": "solid",
+"solid": "cuboid",
+"labels": {
+"a": "",
+"b": "",
+"c": ""
+}
+},
+"shape": {
+"kind": "shape",
+"pts": [
+[
+0,
+0
+],
+[
+6,
+0
+],
+[
+3,
+5
+]
+]
+},
+"fracgrid": {
+"kind": "fracgrid",
+"c": 3,
+"r": 5,
+"a": 2
+},
+"barchart": {
+"kind": "barchart",
+"labels": [
+"A"
+],
+"values": [
+7
+],
+"ymax": 10,
+"step": 2
+},
+"clock": {
+"kind": "clock",
+"h": 3,
+"m": 5
+},
+"areamodel": {
+"kind": "areamodel",
+"side": [
+"3"
+],
+"top": [
+"20"
+],
+"cells": [
+[
+"?"
+]
+]
+},
+"thermometer": {
+"kind": "thermometer",
+"min": 0,
+"max": 40,
+"value": 3,
+"major": 10,
+"minor": 2
+},
+"coord": {
+"kind": "coord",
+"x": [
+0,
+6
+],
+"y": [
+0,
+6
+],
+"points": [
+{
+"x": 4,
+"y": 1
+}
+]
+},
+"venn": {
+"kind": "venn",
+"sets": [
+"red",
+"square"
+]
+},
+"dice": {
+"kind": "dice",
+"faces": [
+1,
+2,
+3,
+4,
+5,
+6
+]
+},
+"bag": {
+"kind": "bag",
+"counts": {
+"red": 6
+}
+},
+"spinner": {
+"kind": "spinner",
+"labels": [
+"blue",
+""
+]
+},
+"pie": {
+"kind": "pie",
+"labels": [
+"¼",
+""
+],
+"values": [
+1,
+3
+]
+},
+"anglept": {
+"kind": "anglept",
+"angles": [
+45
+]
+},
+"machine": {
+"kind": "machine",
+"inp": "8",
+"ops": [
+"+ 3"
+],
+"out": "?"
+},
+"waffle": {
+"kind": "waffle",
+"n": 1
+},
+"sciCards": {
+"kind": "sciCards",
+"cards": [
+{
+"icon": "",
+"t": "2"
+},
+{
+"icon": "",
+"t": "3"
+}
+]
+},
+"dotplot": {
+"kind": "dotplot",
+"labels": [
+"1",
+"2",
+"3"
+],
+"counts": [
+2,
+5,
+3
+]
+},
+"linegraph": {
+"kind": "linegraph",
+"x": {
+"min": 0,
+"max": 9,
+"step": 1,
+"label": "Hours of daylight"
+},
+"y": {
+"min": 0,
+"max": 16,
+"step": 1,
+"label": "Growth (mm)"
+},
+"series": [
+{
+"line": false,
+"pts": [
+[
+4,
+6
+],
+[
+6,
+9
+],
+[
+6,
+13
+],
+[
+8,
+15
+]
+]
+}
+]
+},
+"circle": {
+"kind": "circle",
+"r": "3"
+},
+"dnl": {
+"kind": "dnl",
+"max": 2.3,
+"top": [
+[
+0,
+"0"
+],
+[
+2,
+"4"
+],
+[
+1,
+"?"
+]
+],
+"bot": [
+[
+0,
+"0"
+],
+[
+2,
+"2"
+],
+[
+1,
+"1"
+]
+],
+"names": [
+"amount",
+""
+]
+}
+}

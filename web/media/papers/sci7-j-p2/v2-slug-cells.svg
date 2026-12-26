@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="425" viewBox="0 0 720 425" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="425" fill="#fff"/>
+<rect x="40.0" y="50.0" width="260.0" height="300.0" rx="14" fill="#D6EFC4" stroke="#2E7D32" stroke-width="7"/>
+<rect x="50.0" y="60.0" width="240.0" height="280.0" rx="10" fill="#F3FAEC" stroke="#222222" stroke-width="1.5"/>
+<rect x="95.0" y="120.0" width="150.0" height="160.0" rx="30" fill="#E3F2FD" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="240.0" cy="95.0" r="20.0" fill="#E1D5F0" stroke="#5E35B1" stroke-width="1.5"/>
+<ellipse cx="70.0" cy="80.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-3.809635719214512 70.0 80.0)"/>
+<ellipse cx="70.0" cy="160.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(4.78179088643968 70.0 160.0)"/>
+<ellipse cx="70.0" cy="250.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(33.93684672189835 70.0 250.0)"/>
+<ellipse cx="70.0" cy="320.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-2.7479943920181356 70.0 320.0)"/>
+<ellipse cx="270.0" cy="140.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(0.6273018449816874 270.0 140.0)"/>
+<ellipse cx="270.0" cy="230.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(6.990786307991755 270.0 230.0)"/>
+<ellipse cx="270.0" cy="310.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-25.22717249160987 270.0 310.0)"/>
+<ellipse cx="130.0" cy="325.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(0.9526911233444366 130.0 325.0)"/>
+<ellipse cx="200.0" cy="330.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(10.390617617344155 200.0 330.0)"/>
+<ellipse cx="140.0" cy="75.0" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(23.43814980159621 140.0 75.0)"/>
+<ellipse cx="100.0" cy="300.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(20 100.0 300.0)"/>
+<ellipse cx="240.0" cy="290.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(20 240.0 290.0)"/>
+<ellipse cx="170.0" cy="72.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(20 170.0 72.0)"/>
+<path d="M 440 200 Q 435 60 560 60 Q 690 60 685 200 Q 680 350 560 348 Q 440 350 440 200 Z" fill="#FFF5F7" stroke="#222222" stroke-width="1.5"/>
+<circle cx="560.0" cy="270.0" r="22.0" fill="#E1D5F0" stroke="#5E35B1" stroke-width="1.5"/>
+<ellipse cx="601.3" cy="216.3" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-49.11953550097927 601.3 216.3)"/>
+<ellipse cx="587.3" cy="123.6" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-54.97435963561848 587.3 123.6)"/>
+<ellipse cx="652.1" cy="179.9" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(18.47070402406085 652.1 179.9)"/>
+<ellipse cx="529.9" cy="164.7" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-58.19991156604741 529.9 164.7)"/>
+<ellipse cx="526.7" cy="184.3" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-37.175008464248506 526.7 184.3)"/>
+<ellipse cx="561.6" cy="220.3" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-4.327864653205857 561.6 220.3)"/>
+<ellipse cx="481.1" cy="219.5" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(2.2948937716892033 481.1 219.5)"/>
+<ellipse cx="520.2" cy="144.3" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(19.493943826844173 520.2 144.3)"/>
+<ellipse cx="513.7" cy="202.2" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(59.71874405557013 513.7 202.2)"/>
+<ellipse cx="644.6" cy="187.6" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(24.937154579753937 644.6 187.6)"/>
+<ellipse cx="542.1" cy="229.2" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-25.315206322295744 542.1 229.2)"/>
+<ellipse cx="632.2" cy="222.4" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-11.952023409781077 632.2 222.4)"/>
+<ellipse cx="591.3" cy="146.9" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(54.96508599837762 591.3 146.9)"/>
+<ellipse cx="577.2" cy="166.6" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(-34.83391023244666 577.2 166.6)"/>
+<ellipse cx="611.1" cy="159.1" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(57.64307294091506 611.1 159.1)"/>
+<ellipse cx="532.2" cy="209.9" rx="13.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3" transform="rotate(15.534589468082899 532.2 209.9)"/>
+<ellipse cx="500.0" cy="120.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(-20 500.0 120.0)"/>
+<ellipse cx="630.0" cy="140.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(-20 630.0 140.0)"/>
+<ellipse cx="610.0" cy="250.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(-20 610.0 250.0)"/>
+<ellipse cx="500.0" cy="260.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(-20 500.0 260.0)"/>
+<ellipse cx="560.0" cy="95.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(-20 560.0 95.0)"/>
+<ellipse cx="650.0" cy="200.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2" transform="rotate(-20 650.0 200.0)"/>
+<text x="170.0" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">cell from the alga</text>
+<text x="560.0" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">cell from the slug's gut</text>
+<line x1="27.0" y1="375.0" x2="44.0" y2="340.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="44.0" cy="340.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="36.0" y="380.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">cell wall</text>
+<line x1="147.0" y1="375.0" x2="160.0" y2="340.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="160.0" cy="340.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="156.0" y="380.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">cell membrane</text>
+<text x="170.0" y="205.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">large vacuole</text>
+<text x="300.0" y="410.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="700">key:</text>
+<ellipse cx="350.0" cy="406.0" rx="11.0" ry="6.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.3"/>
+<text x="366.0" y="410.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">chloroplast</text>
+<ellipse cx="468.0" cy="406.0" rx="7.0" ry="4.0" fill="#FBE3D2" stroke="#F08A4B" stroke-width="1.2"/>
+<text x="480.0" y="410.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">mitochondrion</text>
+<circle cx="590.0" cy="406.0" r="9.0" fill="#E1D5F0" stroke="#5E35B1" stroke-width="1.2"/>
+<text x="604.0" y="410.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">nucleus</text>
+<line x1="693.0" y1="325.0" x2="662.0" y2="290.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="662.0" cy="290.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="684.0" y="330.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">cell membrane</text>
+</svg>

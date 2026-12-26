@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="380" viewBox="0 0 620 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="380" fill="#fff"/>
+<rect x="150.0" y="50.0" width="330.0" height="220.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<line x1="150.0" y1="292.0" x2="480.0" y2="292.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="150.0" y1="284.0" x2="150.0" y2="300.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="480.0" y1="284.0" x2="480.0" y2="300.0" stroke="#222222" stroke-width="1.5"/>
+<text x="315.0" y="316.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">1.2 m</text>
+<line x1="502.0" y1="50.0" x2="502.0" y2="270.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="494.0" y1="50.0" x2="510.0" y2="50.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="494.0" y1="270.0" x2="510.0" y2="270.0" stroke="#222222" stroke-width="1.5"/>
+<text x="516.0" y="166.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="600">0.8 m</text>
+<text x="355.0" y="166.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="16" font-weight="400">roof panel</text>
+<rect x="168.0" y="68.0" width="26.0" height="26.0" rx="0" fill="#C98A4B" stroke="#222222" stroke-width="1.2"/>
+<rect x="202.0" y="68.0" width="26.0" height="26.0" rx="0" fill="#8A5A2B" stroke="#222222" stroke-width="1.2"/>
+<rect x="236.0" y="68.0" width="26.0" height="26.0" rx="0" fill="#5B3A1E" stroke="#222222" stroke-width="1.2"/>
+<line x1="168.0" y1="106.0" x2="194.0" y2="106.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="168.0" y1="101.0" x2="168.0" y2="111.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="194.0" y1="101.0" x2="194.0" y2="111.0" stroke="#222222" stroke-width="1.2"/>
+<text x="168.0" y="130.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="600">test patch: 40 mm by 40 mm</text>
+<text x="315.0" y="346.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400" font-style="italic">Not drawn to scale</text>
+</svg>

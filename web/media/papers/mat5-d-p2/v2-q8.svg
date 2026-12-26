@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="125" viewBox="0 0 560 125" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="125" fill="#fff"/>
+<text x="130.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cans</text>
+<text x="455.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">bottles</text>
+<rect x="20.0" y="40.0" width="55.0" height="70.0" rx="0" fill="#DCE8FA" stroke="#222222" stroke-width="2"/>
+<text x="47.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">36</text>
+<rect x="82.0" y="40.0" width="55.0" height="70.0" rx="0" fill="#DCE8FA" stroke="#222222" stroke-width="2"/>
+<text x="109.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">36</text>
+<rect x="144.0" y="40.0" width="55.0" height="70.0" rx="0" fill="#DCE8FA" stroke="#222222" stroke-width="2"/>
+<text x="171.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">36</text>
+<rect x="206.0" y="40.0" width="55.0" height="70.0" rx="0" fill="#DCE8FA" stroke="#222222" stroke-width="2"/>
+<text x="233.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">36</text>
+<rect x="360.0" y="40.0" width="58.0" height="70.0" rx="18" fill="#FDF0D5" stroke="#222222" stroke-width="2"/>
+<text x="389.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">125</text>
+<rect x="426.0" y="40.0" width="58.0" height="70.0" rx="18" fill="#FDF0D5" stroke="#222222" stroke-width="2"/>
+<text x="455.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">125</text>
+<rect x="492.0" y="40.0" width="58.0" height="70.0" rx="18" fill="#FDF0D5" stroke="#222222" stroke-width="2"/>
+<text x="521.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">125</text>
+</svg>

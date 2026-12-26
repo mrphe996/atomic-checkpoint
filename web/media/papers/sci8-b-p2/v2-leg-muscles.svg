@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="420" fill="#fff"/>
+<line x1="120.0" y1="120.0" x2="360.0" y2="190.0" stroke="#CFC6B4" stroke-width="16"/>
+<line x1="120.0" y1="120.0" x2="360.0" y2="190.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="360.0" y1="190.0" x2="300.0" y2="370.0" stroke="#CFC6B4" stroke-width="14"/>
+<line x1="360.0" y1="190.0" x2="300.0" y2="370.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="360.0" cy="190.0" r="12.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="120.0" cy="120.0" r="12.0" fill="#CFC6B4" stroke="#222222" stroke-width="1.5"/>
+<path d="M 300 370 L 370 376 L 372 390 L 294 388 Z" fill="#F4F4F4" stroke="#222222" stroke-width="1.8"/>
+<ellipse cx="242.5" cy="128.6" rx="95" ry="17" transform="rotate(16.3 242.5 128.6)" fill="#F6C9CF" stroke="#222222" stroke-width="1.8"/>
+<ellipse cx="227.9" cy="178.6" rx="95" ry="17" transform="rotate(16.3 227.9 178.6)" fill="#F6C9CF" stroke="#222222" stroke-width="1.8"/>
+<path d="M 330.8 154.4 Q 382 168 362.4 218.8" fill="none" stroke="#222222" stroke-width="2.2"/>
+<path d="M 316.2 204.3 Q 354 216 338.4 222.8" fill="none" stroke="#222222" stroke-width="2.2"/>
+<circle cx="470.0" cy="352.0" r="26.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 330 330 A 120 120 0 0 0 392 250" fill="none" stroke="#0149AF" stroke-width="2.2" stroke-dasharray="6 4"/>
+<path d="M 384 252 L 393 249 L 394 259" fill="none" stroke="#0149AF" stroke-width="2.2"/>
+<text x="404.0" y="236.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="13" font-weight="400">the lower leg</text>
+<text x="404.0" y="252.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="13" font-weight="400">swings forwards</text>
+<line x1="222.5" y1="112.6" x2="200.0" y2="52.0" stroke="#222222" stroke-width="1"/>
+<text x="204.0" y="48.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">muscle P (front of the thigh)</text>
+<line x1="197.9" y1="192.6" x2="190.0" y2="262.0" stroke="#222222" stroke-width="1"/>
+<text x="186.0" y="278.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">muscle Q (back of the thigh)</text>
+<line x1="134.0" y1="128.0" x2="80.0" y2="196.0" stroke="#222222" stroke-width="1"/>
+<text x="76.0" y="212.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">thigh bone</text>
+<line x1="372.0" y1="190.0" x2="440.0" y2="170.0" stroke="#222222" stroke-width="1"/>
+<text x="444.0" y="168.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">knee joint</text>
+<line x1="338.0" y1="280.0" x2="250.0" y2="340.0" stroke="#222222" stroke-width="1"/>
+<text x="246.0" y="356.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">shin bone</text>
+<text x="470.0" y="400.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">ball</text>
+</svg>

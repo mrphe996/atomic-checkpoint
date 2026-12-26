@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="230" fill="#fff"/>
+<circle cx="60.0" cy="45.0" r="28.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<circle cx="150.0" cy="100.0" r="38.0" fill="none" stroke="#222222" stroke-width="4"/>
+<circle cx="290.0" cy="100.0" r="38.0" fill="none" stroke="#222222" stroke-width="4"/>
+<line x1="150.0" y1="100.0" x2="210.0" y2="100.0" stroke="#222222" stroke-width="4"/>
+<line x1="210.0" y1="100.0" x2="180.0" y2="50.0" stroke="#222222" stroke-width="4"/>
+<line x1="180.0" y1="50.0" x2="265.0" y2="50.0" stroke="#222222" stroke-width="4"/>
+<line x1="210.0" y1="100.0" x2="265.0" y2="50.0" stroke="#222222" stroke-width="4"/>
+<line x1="290.0" y1="100.0" x2="265.0" y2="40.0" stroke="#222222" stroke-width="4"/>
+<line x1="20.0" y1="139.0" x2="500.0" y2="139.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M189 158.5 L249 158.5 M249 158.5 L269 183.5 M269 183.5 L354 183.5 M249 158.5 L354 183.5 M329 158.5 L364 188.5" fill="none" stroke="#8A8A8A" stroke-width="5"/>
+<path d="M227 158 L220 155 L212 152 L203 149 L194 146 L184 144 L175 142 L166 141 L158 140 L151 140 L145 140 L140 141 L137 142 L135 144 L135 146 L137 149 L140 152 L145 155 L151 158 L158 162 L166 165 L175 168 L184 171 L194 173 L203 175 L212 176 L220 177 L227 178 L233 177 L238 176 L241 175 L243 173 L243 171 L241 168 L238 165 L233 162 L227 158" fill="none" stroke="#8A8A8A" stroke-width="5"/>
+<path d="M367 158 L360 155 L352 152 L343 149 L334 146 L324 144 L315 142 L306 141 L298 140 L291 140 L285 140 L280 141 L277 142 L275 144 L275 146 L277 149 L280 152 L285 155 L291 158 L298 162 L306 165 L315 168 L324 171 L334 173 L343 175 L352 176 L360 177 L367 178 L373 177 L378 176 L381 175 L383 173 L383 171 L381 168 L378 165 L373 162 L367 158" fill="none" stroke="#8A8A8A" stroke-width="5"/>
+</svg>

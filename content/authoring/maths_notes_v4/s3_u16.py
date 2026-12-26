@@ -60,7 +60,7 @@ NOTES[(16, "16.1")] = L(
       "might happen = possible.",
       "will not happen = impossible."),
     stops=[
-        (0, CH("m3u16s1k01", "Before you read on: the sun rises tomorrow…", "will happen")),
+        (0, CH("m3u16s1k01", "Before you go on: the sun rises tomorrow…", "will happen")),
         (4, CH("m3u16s1k02", "A dinosaur walks past school…", "will not happen")),
         (9, CH("m3u16s1k03", "A coin lands heads…", "might happen")),
         (14, CH("m3u16s1k04", "Quick check: 9 red, 1 blue – picking red…", "might happen")),
@@ -159,8 +159,8 @@ NOTES[(16, "16.2")] = L(
       "Results vary.",
       "More tries → closer to what we expect."),
     stops=[
-        (0, mcq("m3u16s2k01", "Before you read on: is Ben sure to get 5 heads?", [("no", True, ""), ("yes", False, "")], "", "")),
-        (4, num("m3u16s2k02", "Heads in the table?", 6, "", "")),
+        (0, mcq("m3u16s2k01", "Before you go on: is Ben sure to get 5 heads?", [("no", True, ""), ("yes", False, "")], "", "")),
+        (4, num("m3u16s2k02", "Look at the table. How many heads did Ben get?", 6, "Four lines and the line that leans make five. Then count on.", "5 + 1 = 6.", errs=[(5, 'That is only the group of five. Count the single mark, too.'), (4, 'That is the row for tails.')], fig={'kind': 'ctable', 'rh': 44, 'cols': ['Result', 'Tally'], 'rows': [['heads', '||||/  |'], ['tails', '||||']]})),
         (9, mcq("m3u16s2k03", "Red 15, blue 5 – which part is probably bigger?", [("red", True, ""), ("blue", False, "")], "", "")),
         (14, mcq("m3u16s2k04", "Quick check: 7 heads in 10 flips is…", [("normal", True, ""), ("impossible", False, "")], "", "")),
     ],

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="230" fill="#fff"/>
+<rect x="27.0" y="138.0" width="146.5" height="64.0" rx="12" fill="#F3F7EF" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="100.2" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">seagrass</text>
+<rect x="269.5" y="138.0" width="146.5" height="64.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="342.7" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">dugong</text>
+<line x1="175.5" y1="170.0" x2="267.5" y2="170.0" stroke="#222222" stroke-width="2.5"/><path d="M 256.7 175.2 L 267.5 170.0 L 256.7 164.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="512.0" y="138.0" width="146.5" height="64.0" rx="12" fill="#F4F4F4" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="585.2" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">tiger shark</text>
+<line x1="418.0" y1="170.0" x2="510.0" y2="170.0" stroke="#222222" stroke-width="2.5"/><path d="M 499.2 175.2 L 510.0 170.0 L 499.2 164.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="388.0" y1="52.0" x2="400.0" y2="52.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="384.2" y1="66.0" x2="394.6" y2="72.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="374.0" y1="76.2" x2="380.0" y2="86.6" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="360.0" y1="80.0" x2="360.0" y2="92.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="346.0" y1="76.2" x2="340.0" y2="86.6" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="335.8" y1="66.0" x2="325.4" y2="72.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="332.0" y1="52.0" x2="320.0" y2="52.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="335.8" y1="38.0" x2="325.4" y2="32.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="346.0" y1="27.8" x2="340.0" y2="17.4" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="360.0" y1="24.0" x2="360.0" y2="12.0" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="374.0" y1="27.8" x2="380.0" y2="17.4" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="384.2" y1="38.0" x2="394.6" y2="32.0" stroke="#F08A4B" stroke-width="2.5"/>
+<circle cx="360.0" cy="52.0" r="22.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="414.0" y="58.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="600">Sun</text>
+</svg>

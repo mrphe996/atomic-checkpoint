@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="300" viewBox="0 0 740 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="300" fill="#fff"/>
+<text x="110.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">key</text>
+<circle cx="70.0" cy="80.0" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="90.0" y="85.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">helium atom</text>
+<circle cx="70.0" cy="120.0" r="9.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<text x="90.0" y="125.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">nitrogen atom</text>
+<circle cx="70.0" cy="160.0" r="9.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<text x="90.0" y="165.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">oxygen atom</text>
+<text x="500.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Lena's diagram (not finished)</text>
+<rect x="300.0" y="50.0" width="400.0" height="230.0" rx="0" fill="#F7FAFE" stroke="#222222" stroke-width="2"/>
+<circle cx="344.7" cy="98.4" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="355.3" cy="101.6" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="458.0" cy="84.9" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="462.0" cy="95.1" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="604.1" cy="106.3" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="595.9" cy="113.7" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="386.6" cy="215.7" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="393.4" cy="224.3" r="6.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<circle cx="512.1" cy="168.4" r="9.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="527.9" cy="171.6" r="9.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="652.6" cy="222.3" r="9.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="647.4" cy="237.7" r="9.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+<circle cx="436.9" cy="155.8" r="9.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="423.1" cy="164.2" r="9.0" fill="#F2A5B5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="560.0" cy="245.0" r="9.0" fill="#9DB8E4" stroke="#222222" stroke-width="1.2"/>
+</svg>

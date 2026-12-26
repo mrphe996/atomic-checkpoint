@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="230" fill="#fff"/>
+<rect x="60.0" y="120.0" width="480.0" height="18.0" rx="0" fill="#C9A36B" stroke="#222222" stroke-width="2"/>
+<line x1="80.0" y1="138.0" x2="80.0" y2="220.0" stroke="#222222" stroke-width="8"/>
+<line x1="520.0" y1="138.0" x2="520.0" y2="220.0" stroke="#222222" stroke-width="8"/>
+<circle cx="100.0" cy="100.0" r="18.0" fill="#FFFFFF" stroke="#222222" stroke-width="3"/>
+<line x1="100.0" y1="100.0" x2="100.0" y2="90.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="100.0" y1="100.0" x2="108.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<text x="100.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">watch</text>
+<circle cx="500.0" cy="90.0" r="30.0" fill="#F2C9A0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="500.0" cy="108.0" rx="7.0" ry="11.0" fill="#E0A882" stroke="#222222" stroke-width="1.5"/>
+<text x="500.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Tariq</text>
+</svg>

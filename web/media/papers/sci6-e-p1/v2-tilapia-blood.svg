@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="366" viewBox="0 0 740 366" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="366" fill="#fff"/>
+<path d="M 60 190 Q 120 80 330 70 Q 520 70 610 170 L 700 112 L 688 190 L 700 268 L 610 210 Q 520 310 330 310 Q 120 300 60 190 Z" fill="#F4F8FB" stroke="#222222" stroke-width="2.5"/>
+<path d="M 250 80 Q 340 28 480 84" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="112.0" cy="168.0" r="7.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="112.0" cy="168.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="64.0" y1="196.0" x2="86.0" y2="200.0" stroke="#222222" stroke-width="2"/>
+<line x1="215.0" y1="228.0" x2="200.0" y2="174.0" stroke="#8A8A8A" stroke-width="6"/>
+<path d="M 240 140 Q 335 105 430 170" fill="none" stroke="#8A8A8A" stroke-width="6"/>
+<path d="M 430 212 Q 350 270 265 252" fill="none" stroke="#8A8A8A" stroke-width="6"/>
+<line x1="211.5" y1="215.4" x2="203.0" y2="184.8" stroke="#222222" stroke-width="2.5"/><path d="M 211.6 194.6 L 203.0 184.8 L 200.7 197.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="318.0" y1="127.3" x2="352.0" y2="132.7" stroke="#222222" stroke-width="2.5"/><path d="M 339.6 136.4 L 352.0 132.7 L 341.3 125.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="365.3" y1="247.0" x2="332.2" y2="255.0" stroke="#222222" stroke-width="2.5"/><path d="M 342.2 246.8 L 332.2 255.0 L 344.9 257.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="150.0" y="118.0" width="90.0" height="56.0" rx="10" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="195.0" y="152.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">gills</text>
+<rect x="185.0" y="228.0" width="80.0" height="46.0" rx="10" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="225.0" y="257.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">heart</text>
+<rect x="430.0" y="150.0" width="160.0" height="80.0" rx="10" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="510.0" y="196.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">rest of the body</text>
+<text x="182.0" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">X</text>
+<text x="335.0" y="106.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Y</text>
+<text x="352.0" y="288.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Z</text>
+<text x="370.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">The arrows show the direction of the blood.</text>
+</svg>

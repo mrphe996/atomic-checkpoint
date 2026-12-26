@@ -65,7 +65,7 @@ NOTES[(5, "5.1")] = L(
       "Trapezium: exactly 1 pair of parallel sides.",
       "Kite: 2 pairs of equal neighbouring sides."),
     stops=[
-        (0, mcq("m6u05s1k01", "Before you read on: shapes differ in …", [("sides, angles and diagonals", True, ""), ("only colour", False, "")], "", "")),
+        (0, mcq("m6u05s1k01", "Before you go on: shapes differ in …", [("sides, angles and diagonals", True, ""), ("only colour", False, "")], "", "")),
         (4, mcq("m6u05s1k02", "Rectangle diagonals are …", [("equal", True, ""), ("always at 90°", False, "")], "", "")),
         (9, mcq("m6u05s1k03", "Every square is a rectangle?", [("True", True, ""), ("False", False, "")], "", "")),
         (14, num("m6u05s1k04", "Quick check: kite 110°, 110°, 90°, x. x?", 50, "", "")),
@@ -167,8 +167,8 @@ NOTES[(5, "5.2")] = L(
       "Compasses are set to the radius.",
       "All points on a circle are the same distance from the centre."),
     stops=[
-        (0, mcq("m6u05s2k01", "Before you read on: why a perfect circle?", [("every point is 9.15 m from the peg", True, ""), ("the rope is straight", False, "")], "", "")),
-        (4, num("m6u05s2k02", "Pitch circle diameter (m)?", 18.3, "", "")),
+        (0, mcq("m6u05s2k01", "Before you go on: why a perfect circle?", [("every point is 9.15 m from the peg", True, ""), ("the rope is straight", False, "")], "", "")),
+        (4, num("m6u05s2k02", "The centre circle of a football pitch has a radius of 9.15 m. What is its diameter, in metres?", 18.3, "The diameter goes right across, through the centre.", "2 × 9.15 = 18.3 m.", errs=[(4.575, "That is half of the radius. The diameter is longer than the radius.")])),
         (9, mcq("m6u05s2k03", "Compasses are set to the …", [("radius", True, ""), ("diameter", False, "")], "", "")),
         (14, num("m6u05s2k04", "Quick check: d = 24 cm. r?", 12, "", "")),
     ],
@@ -268,10 +268,10 @@ NOTES[(5, "5.3")] = L(
       "Order 1 = no rotational symmetry.",
       "Smallest turn = 360° ÷ order."),
     stops=[
-        (0, num("m6u05s3k01", "Before you read on: times it looks the same?", 4, "", "")),
-        (4, num("m6u05s3k02", "Equilateral triangle order?", 3, "", "")),
+        (0, num("m6u05s3k01", "A paper windmill has 4 identical blades. How many times does it look exactly the same in one full turn?", 4, "How far does it turn until the next blade is at the top?", "It looks the same after every quarter turn: 4 times.", errs=[(1, "It also looks the same when the next blade is at the top.")])),
+        (4, num("m6u05s3k02", "What is the order of rotational symmetry of an equilateral triangle?", 3, "Turn it once all the way round. How many times does it fit on itself?", "It fits after every third of a turn: order 3.", errs=[(1, "It fits more than once in a full turn.")])),
         (9, mcq("m6u05s3k03", "Order 1 means …", [("no rotational symmetry", True, ""), ("one line of symmetry", False, "")], "", "")),
-        (14, num("m6u05s3k04", "Quick check: regular hexagon order?", 6, "", "")),
+        (14, num("m6u05s3k04", "Quick check: what is the order of rotational symmetry of a regular hexagon?", 6, "Turn it once all the way round. How many times does it fit on itself?", "All its sides and angles are equal, so it fits 6 times.", errs=[(1, "It fits more than once in a full turn.")])),
     ],
     practice={
         "req": [

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="336" viewBox="0 0 700 336" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="336" fill="#fff"/>
+<text x="180.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<rect x="40.0" y="44.0" width="280.0" height="236.0" rx="0" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<path d="M 70 279 Q 90 236 150 244 Q 210 228 254 246 Q 290 250 296 279 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="1.8"/>
+<line x1="100.5" y1="95.1" x2="112.7" y2="99.5" stroke="#222222" stroke-width="1.8"/><path d="M 105.7 100.2 L 112.7 99.5 L 107.8 94.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="92.0" cy="92.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="159.5" y1="76.9" x2="147.3" y2="72.5" stroke="#222222" stroke-width="1.8"/><path d="M 154.3 71.8 L 147.3 72.5 L 152.2 77.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="168.0" cy="80.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="259.8" y1="91.1" x2="268.1" y2="81.1" stroke="#222222" stroke-width="1.8"/><path d="M 266.4 87.9 L 268.1 81.1 L 261.8 84.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="254.0" cy="98.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="103.1" y1="153.8" x2="93.1" y2="162.1" stroke="#222222" stroke-width="1.8"/><path d="M 96.0 155.8 L 93.1 162.1 L 99.9 160.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="110.0" cy="148.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="194.5" y1="147.8" x2="201.0" y2="159.1" stroke="#222222" stroke-width="1.8"/><path d="M 195.2 155.1 L 201.0 159.1 L 200.5 152.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="190.0" cy="140.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="268.9" y1="147.5" x2="264.5" y2="135.3" stroke="#222222" stroke-width="1.8"/><path d="M 269.5 140.2 L 264.5 135.3 L 263.8 142.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="272.0" cy="156.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="87.8" y1="189.5" x2="99.1" y2="183.0" stroke="#222222" stroke-width="1.8"/><path d="M 95.1 188.8 L 99.1 183.0 L 92.1 183.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="80.0" cy="194.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="150.4" y1="204.9" x2="148.2" y2="217.7" stroke="#222222" stroke-width="1.8"/><path d="M 146.3 210.9 L 148.2 217.7 L 152.3 212.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="152.0" cy="196.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="227.1" y1="203.6" x2="214.3" y2="205.8" stroke="#222222" stroke-width="1.8"/><path d="M 220.0 201.7 L 214.3 205.8 L 221.1 207.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="236.0" cy="202.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="520.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<rect x="380.0" y="44.0" width="280.0" height="236.0" rx="0" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<path d="M 410 279 Q 430 236 490 244 Q 550 228 594 246 Q 630 250 636 279 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="1.8"/>
+<line x1="440.5" y1="95.1" x2="472.4" y2="106.7" stroke="#222222" stroke-width="1.8"/><path d="M 465.4 107.4 L 472.4 106.7 L 467.5 101.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="432.0" cy="92.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="499.5" y1="76.9" x2="467.6" y2="65.3" stroke="#222222" stroke-width="1.8"/><path d="M 474.6 64.6 L 467.6 65.3 L 472.5 70.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="508.0" cy="80.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="599.8" y1="91.1" x2="621.6" y2="65.1" stroke="#222222" stroke-width="1.8"/><path d="M 619.9 71.8 L 621.6 65.1 L 615.3 67.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="594.0" cy="98.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="443.1" y1="153.8" x2="417.1" y2="175.6" stroke="#222222" stroke-width="1.8"/><path d="M 419.9 169.3 L 417.1 175.6 L 423.8 173.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="450.0" cy="148.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="534.5" y1="147.8" x2="551.5" y2="177.2" stroke="#222222" stroke-width="1.8"/><path d="M 545.7 173.3 L 551.5 177.2 L 551.0 170.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="530.0" cy="140.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="608.9" y1="147.5" x2="597.3" y2="115.6" stroke="#222222" stroke-width="1.8"/><path d="M 602.3 120.5 L 597.3 115.6 L 596.6 122.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="612.0" cy="156.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="427.8" y1="189.5" x2="457.2" y2="172.5" stroke="#222222" stroke-width="1.8"/><path d="M 453.3 178.3 L 457.2 172.5 L 450.3 173.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="420.0" cy="194.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="490.4" y1="204.9" x2="484.5" y2="238.3" stroke="#222222" stroke-width="1.8"/><path d="M 482.6 231.6 L 484.5 238.3 L 488.6 232.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="492.0" cy="196.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="567.1" y1="203.6" x2="533.7" y2="209.5" stroke="#222222" stroke-width="1.8"/><path d="M 539.3 205.4 L 533.7 209.5 L 540.4 211.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="576.0" cy="202.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="250.0" cy="312.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="266.0" y="317.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">water particle</text>
+<rect x="404.0" y="304.0" width="30.0" height="16.0" rx="4" fill="#FBD9E1" stroke="#DD0035" stroke-width="1.5"/>
+<text x="442.0" y="317.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">piece of petal</text>
+</svg>

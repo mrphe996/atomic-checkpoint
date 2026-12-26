@@ -23,7 +23,8 @@
       a0 = a1;
     });
     if (o.title) s += T(240, 306, o.title, { size: 13, fill: GREY });
-    return { svg: W(o.shade ? `<g transform="translate(70 0)">${s}</g>` : s + key), a: {} };
+    const wide = o.shade ? 480 : Math.ceil(Math.max(480, ...lb.map(t => 346 + 6.7 * String(t).length)));   // long names beside the circle were cut
+    return { svg: W(o.shade ? `<g transform="translate(70 0)">${s}</g>` : s + key).replace('0 0 480 320', `0 0 ${wide} 320`), a: {} };
   };
   // 10 × 10 grid with n squares shaded (percentages)
   F.waffle = (o) => {
@@ -261,13 +262,14 @@
     if (o.side) s += T(x0 - 14, y0 + B * rh / 2, o.side, { size: 15, bold: true, fill: '#B4471F', anchor: 'end' });
     return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 260"'), a: {} };
   };
-  // Several figures side by side: o.items [{ kind, ... }] (each drawn by its own kind and scaled into its slot), o.caps [captions]
+  // Several figures side by side: o.items [{ kind, ... }] (each drawn by its own kind and scaled into its slot), o.caps [captions],
+  // o.h height (320 when not given); an item's own vb ('x y w h') shows only that part of its drawing, so a small drawing fills its slot
   F.row = (o) => {
-    const it = o.items || [], n = it.length || 1, w = 480 / n; let s = '';
-    it.forEach((f, i) => { const g = F[f.kind] ? F[f.kind](f) : { svg: '' }, vb = (g.svg.match(/viewBox="([^"]+)"/) || [, '0 0 480 320'])[1], inner = g.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/font-size="([\d.]+)"/g, (m, v) => `font-size="${(v * Math.min(n, 2.2)).toFixed(1)}"`).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${(v * Math.min(n, 2) * 0.8).toFixed(2)}"`);   // text and lines stay readable when the item is shrunk
-      s += `<svg x="${i * w}" y="0" width="${w}" height="${o.caps ? 290 : 320}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
-      if (o.caps && o.caps[i]) s += T(i * w + w / 2, 306, o.caps[i], { size: 15, bold: true }); });
-    return { svg: W(s), a: {} };
+    const it = o.items || [], n = it.length || 1, w = 480 / n, H = o.h || 320; let s = '';
+    it.forEach((f, i) => { const g = F[f.kind] ? F[f.kind](f) : { svg: '' }, vb = f.vb || (g.svg.match(/viewBox="([^"]+)"/) || [, '0 0 480 320'])[1], k = f.vb ? 480 / f.vb.split(' ')[2] : 1, inner = g.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/font-size="([\d.]+)"/g, (m, v) => `font-size="${(v * Math.max(1, Math.min(n, 2.2) / k)).toFixed(1)}"`).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${(v * Math.max(.8, Math.min(n, 2) * 0.8 / k)).toFixed(2)}"`);   // text and lines stay readable when the item is shrunk
+      s += `<svg x="${i * w}" y="0" width="${w}" height="${o.caps ? H - 30 : H}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+      if (o.caps && o.caps[i]) s += T(i * w + w / 2, H - 14, o.caps[i], { size: 15, bold: true }); });
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${H}"`), a: {} };
   };
   // 3D solids in oblique view: o.shape 'prism' | 'pyramid' | 'cone' | 'sphere' | 'cylinder', o.n sides of the base; back edges dashed
   F.solid3 = (o) => {

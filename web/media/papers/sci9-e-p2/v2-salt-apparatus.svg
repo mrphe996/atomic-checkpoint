@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="350" fill="#fff"/>
+<path d="M 158 150 L 158 195 L 105 294 Q 102 300 110 300 L 250 300 Q 258 300 255 294 L 202 195 L 202 150" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<path d="M 110 70 L 250 70 L 186 140 L 186 190 L 174 190 L 174 140 Z" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<path d="M 122 74 L 238 74 L 180 132 Z" fill="#FFFFFF" stroke="#777777" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="180.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">A</text>
+<path d="M 410 130 Q 500 184 590 130" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<line x1="408.0" y1="130.0" x2="592.0" y2="130.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="395.0" y="170.0" width="210.0" height="7.0" rx="0" fill="#C9CDD2" stroke="#222222" stroke-width="1.5"/>
+<line x1="410.0" y1="171.0" x2="416.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="425.0" y1="171.0" x2="431.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="440.0" y1="171.0" x2="446.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="455.0" y1="171.0" x2="461.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="470.0" y1="171.0" x2="476.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="485.0" y1="171.0" x2="491.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="500.0" y1="171.0" x2="506.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="515.0" y1="171.0" x2="521.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="530.0" y1="171.0" x2="536.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="545.0" y1="171.0" x2="551.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="560.0" y1="171.0" x2="566.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="575.0" y1="171.0" x2="581.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="590.0" y1="171.0" x2="596.0" y2="176.0" stroke="#777777" stroke-width="1"/>
+<line x1="420.0" y1="177.0" x2="390.0" y2="300.0" stroke="#222222" stroke-width="3"/>
+<line x1="580.0" y1="177.0" x2="610.0" y2="300.0" stroke="#222222" stroke-width="3"/>
+<line x1="500.0" y1="177.0" x2="500.0" y2="280.0" stroke="#222222" stroke-width="3"/>
+<line x1="60.0" y1="300.0" x2="680.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<text x="500.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">B</text>
+</svg>

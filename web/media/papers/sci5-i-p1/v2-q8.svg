@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="260" fill="#fff"/>
+<rect x="120.0" y="60.0" width="100.0" height="160.0" rx="10" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="123.0" y="110.0" width="94.0" height="107.0" rx="0" fill="#C98B5A" stroke="none" stroke-width="2"/>
+<rect x="156.0" y="38.0" width="28.0" height="22.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<path d="M153,44 h34 v10 h-34 z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<path d="M187,46 q30,4 26,34 q-14,6 -20,-22" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">P: 500 ml of cola</text>
+<rect x="387.0" y="110.0" width="66.0" height="110.0" rx="10" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="390.0" y="160.0" width="60.0" height="57.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="2"/>
+<rect x="406.0" y="88.0" width="28.0" height="22.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<path d="M403,94 h34 v10 h-34 z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<path d="M437,96 q30,4 26,34 q-14,6 -20,-22" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="420.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">Q: 200 ml of lemonade</text>
+</svg>

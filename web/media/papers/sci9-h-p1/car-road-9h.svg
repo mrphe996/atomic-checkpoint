@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect y="110" width="380" height="50" fill="#555"/><path d="M0 135 H380" stroke="#fff" stroke-width="3" stroke-dasharray="20 14"/><path d="M120 110 v-24 l20 -22 h80 l24 22 h24 v24z" fill="#DD0035" stroke="#222" stroke-width="2"/><circle cx="150" cy="112" r="14" fill="#222"/><circle cx="240" cy="112" r="14" fill="#222"/><path d="M148 86 l14 -16 h22 v16z M192 86 v-16 h24 l16 16z" fill="#E3F5FA"/></svg>

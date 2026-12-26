@@ -67,7 +67,7 @@ NOTES[(5, "5.1")] = L(
       "Co-interior angles (C) add to 180°.",
       "Equal corresponding/alternate angles prove lines are parallel; always give reasons."),
     stops=[
-        (0, num("m8u05s1k01", "Before you read on: the road makes 58° with the first rail. The corresponding angle at the second rail?", 58, "", "58°.")),
+        (0, num("m8u05s1k01", "Before you go on: the road makes 58° with the first rail. The corresponding angle at the second rail?", 58, "", "58°.")),
         (4, mcq("m8u05s1k02", "A Z shape shows …", [("alternate angles", True, ""), ("corresponding angles", False, "")], "", "")),
         (9, num("m8u05s1k03", "Alternate angles 2x + 10 and 70. x = ?", 30, "", "30.")),
         (14, num("m8u05s1k04", "Quick check: co-interior to 95°?", 85, "", "85°.")),
@@ -169,7 +169,7 @@ NOTES[(5, "5.2")] = L(
       "Exterior + adjacent interior = 180°.",
       "Prove it using the angle sum and a straight line."),
     stops=[
-        (0, num("m8u05s2k01", "Before you read on: outside angle for interior 35° and 75°?", 110, "", "110°.")),
+        (0, num("m8u05s2k01", "Before you go on: outside angle for interior 35° and 75°?", 110, "", "110°.")),
         (4, num("m8u05s2k02", "Opposite interior angles 20° and 90°. Exterior?", 110, "", "110°.")),
         (9, num("m8u05s2k03", "Exterior 150°, opposite interior 72°. Other?", 78, "", "78°.")),
         (14, num("m8u05s2k04", "Quick check: equilateral triangle exterior angle?", 120, "", "120°.")),
@@ -271,7 +271,7 @@ NOTES[(5, "5.3")] = L(
       "Angle bisector: arc from the vertex, then equal arcs.",
       "Keep arcs; check by measuring."),
     stops=[
-        (0, mcq("m8u05s3k01", "Before you read on: points equally far from two villages form …", [("a straight line between them, at right angles to the line joining them", True, ""), ("a circle", False, "")], "", "")),
+        (0, mcq("m8u05s3k01", "Before you go on: points equally far from two villages form …", [("a straight line between them, at right angles to the line joining them", True, ""), ("a circle", False, "")], "", "")),
         (4, mcq("m8u05s3k02", "Three sides given: …", [("SSS", True, ""), ("ASA", False, "")], "", "")),
         (9, mcq("m8u05s3k03", "Equally far from two lines that meet: …", [("angle bisector", True, ""), ("perpendicular bisector", False, "")], "", "")),
         (14, num("m8u05s3k04", "Quick check: the perpendicular bisector of a 10 cm line crosses it how far from each end (cm)?", 5, "", "5.")),

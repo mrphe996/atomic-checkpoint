@@ -1,0 +1,443 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,490
+Stage 7 Maths.
+
+3
+00:00:02,540 --> 00:00:03,880
+Lesson 11.1: Functions.
+
+4
+00:00:03,930 --> 00:00:11,940
+In this lesson, you will learn to understand a function as a rule linking an input and an output, written in words or as an equation.
+
+5
+00:00:11,990 --> 00:00:20,990
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
+
+6
+00:00:21,280 --> 00:00:26,850
+A taxi company charges 3 dollars for every kilometre, plus a starting fee of 2 dollars.
+
+7
+00:00:26,900 --> 00:00:29,150
+What does a ride of 5 kilometres cost?
+
+8
+00:00:29,200 --> 00:00:32,500
+Pause the video and work it out.
+
+9
+00:00:32,550 --> 00:00:35,640
+5 kilometres at 3 dollars each is 15 dollars.
+
+10
+00:00:35,690 --> 00:00:38,020
+Add the starting fee of 2 dollars.
+
+11
+00:00:38,070 --> 00:00:40,390
+The ride costs 17 dollars.
+
+12
+00:00:40,440 --> 00:00:45,700
+The same rule works for any distance: multiply the distance by 3, then add 2.
+
+13
+00:00:45,750 --> 00:00:50,400
+Remember: a function machine takes an input, uses a rule, and gives an output.
+
+14
+00:00:50,450 --> 00:00:52,450
+This machine has 2 steps.
+
+15
+00:00:52,500 --> 00:00:53,240
+Put in 4.
+
+16
+00:00:53,290 --> 00:00:56,480
+4 times 3 is 12, and 12 plus 2 is 14.
+
+17
+00:00:56,530 --> 00:00:58,530
+The output is 14.
+
+18
+00:00:58,580 --> 00:01:02,340
+A function links each input to exactly 1 output, using a rule.
+
+19
+00:01:02,390 --> 00:01:06,760
+We can write the taxi rule in words: multiply by 3, then add 2.
+
+20
+00:01:06,810 --> 00:01:08,910
+We can also write it as an equation.
+
+21
+00:01:08,960 --> 00:01:10,100
+y equals 3 x plus 2.
+
+22
+00:01:10,150 --> 00:01:12,130
+Here x is the input, the distance.
+
+23
+00:01:12,180 --> 00:01:14,470
+And y is the output, the cost.
+
+24
+00:01:14,520 --> 00:01:15,130
+Your turn.
+
+25
+00:01:15,180 --> 00:01:16,460
+y equals 3 x plus 2.
+
+26
+00:01:16,510 --> 00:01:17,780
+Find y when x is 10.
+
+27
+00:01:17,830 --> 00:01:20,960
+Pause the video and try it.
+
+28
+00:01:21,010 --> 00:01:22,620
+Replace x with 10.
+
+29
+00:01:22,670 --> 00:01:26,110
+3 times 10 is 30, and 30 plus 2 is 32.
+
+30
+00:01:26,160 --> 00:01:27,670
+So y is 32.
+
+31
+00:01:27,720 --> 00:01:30,980
+A table shows many inputs and outputs together.
+
+32
+00:01:31,030 --> 00:01:32,390
+When x is 0, y is 2.
+
+33
+00:01:32,440 --> 00:01:33,800
+When x is 1, y is 5.
+
+34
+00:01:33,850 --> 00:01:35,620
+Then 8, 11 and 14.
+
+35
+00:01:35,670 --> 00:01:38,170
+Each time x goes up by 1, y goes up by 3.
+
+36
+00:01:38,220 --> 00:01:41,160
+That 3 is the number that multiplies x.
+
+37
+00:01:41,210 --> 00:01:42,640
+And when x is 0, y is 2.
+
+38
+00:01:42,690 --> 00:01:44,910
+That is the number added on.
+
+39
+00:01:44,960 --> 00:01:48,250
+Sometimes you know the output, and you want the input.
+
+40
+00:01:48,300 --> 00:01:50,050
+A taxi ride costs 26 dollars.
+
+41
+00:01:50,100 --> 00:01:51,530
+How far was it?
+
+42
+00:01:51,580 --> 00:01:55,560
+Work backwards, with inverse operations, in reverse order.
+
+43
+00:01:55,610 --> 00:01:58,890
+First undo the plus 2: 26 minus 2 is 24.
+
+44
+00:01:58,940 --> 00:02:02,060
+Then undo the times 3: 24 divided by 3 is 8.
+
+45
+00:02:02,110 --> 00:02:04,490
+The ride was 8 kilometres.
+
+46
+00:02:04,540 --> 00:02:05,120
+Your turn.
+
+47
+00:02:05,170 --> 00:02:06,450
+y equals 2 x minus 7.
+
+48
+00:02:06,500 --> 00:02:08,610
+Which value of x gives y equals 9?
+
+49
+00:02:08,660 --> 00:02:11,720
+Pause the video and try it.
+
+50
+00:02:11,770 --> 00:02:14,690
+First undo the minus 7: 9 plus 7 is 16.
+
+51
+00:02:14,740 --> 00:02:18,050
+Then undo the times 2: 16 divided by 2 is 8.
+
+52
+00:02:18,100 --> 00:02:19,360
+So x is 8.
+
+53
+00:02:19,410 --> 00:02:20,480
+Here is the method.
+
+54
+00:02:20,530 --> 00:02:23,970
+Step 1: read the rule, in words or as an equation.
+
+55
+00:02:24,020 --> 00:02:29,560
+Step 2: to find an output, substitute the input, and follow the order of operations.
+
+56
+00:02:29,610 --> 00:02:34,170
+Step 3: to find an input, use inverse operations, in reverse order.
+
+57
+00:02:34,220 --> 00:02:38,200
+Step 4: check by putting your answer back into the rule.
+
+58
+00:02:38,250 --> 00:02:41,420
+The rule is: divide the input by 4, then subtract 1.
+
+59
+00:02:41,470 --> 00:02:43,450
+Write it as an equation.
+
+60
+00:02:43,500 --> 00:02:45,580
+Divide x by 4: that is x over 4.
+
+61
+00:02:45,630 --> 00:02:47,190
+Then subtract 1.
+
+62
+00:02:47,240 --> 00:02:50,640
+So the equation is y equals x over 4, minus 1.
+
+63
+00:02:50,690 --> 00:02:55,210
+Complete a table for y equals 5 x minus 4, for x from 0 to 3.
+
+64
+00:02:55,260 --> 00:02:57,970
+When x is 0: 0 minus 4 is negative 4.
+
+65
+00:02:58,020 --> 00:03:00,610
+When x is 1: 5 minus 4 is 1.
+
+66
+00:03:00,660 --> 00:03:01,950
+When x is 2, y is 6.
+
+67
+00:03:02,000 --> 00:03:03,350
+When x is 3, y is 11.
+
+68
+00:03:03,400 --> 00:03:06,110
+The outputs go up by 5 each time.
+
+69
+00:03:06,160 --> 00:03:07,300
+Here is a table.
+
+70
+00:03:07,350 --> 00:03:08,500
+x is 1, 2, 3, 4.
+
+71
+00:03:08,550 --> 00:03:10,070
+And y is 1, 5, 9, 13.
+
+72
+00:03:10,120 --> 00:03:11,960
+Find the equation.
+
+73
+00:03:12,010 --> 00:03:13,120
+y goes up in fours.
+
+74
+00:03:13,170 --> 00:03:15,370
+So the rule starts with 4 x.
+
+75
+00:03:15,420 --> 00:03:17,050
+Test it with x equals 1.
+
+76
+00:03:17,100 --> 00:03:18,940
+4 times 1 is 4, but y is 1.
+
+77
+00:03:18,990 --> 00:03:21,030
+So we must subtract 3.
+
+78
+00:03:21,080 --> 00:03:23,570
+The equation is y equals 4 x minus 3.
+
+79
+00:03:23,620 --> 00:03:26,180
+Check with x equals 2: 8 minus 3 is 5.
+
+80
+00:03:26,230 --> 00:03:27,280
+Correct.
+
+81
+00:03:27,330 --> 00:03:28,610
+y equals 4 x plus 6.
+
+82
+00:03:28,660 --> 00:03:29,940
+Find x when y is 30.
+
+83
+00:03:29,990 --> 00:03:31,460
+Here is Maya's working.
+
+84
+00:03:31,510 --> 00:03:33,860
+Which line goes wrong first?
+
+85
+00:03:33,910 --> 00:03:34,850
+Line 1 is wrong.
+
+86
+00:03:34,900 --> 00:03:37,360
+You must undo the steps in reverse order.
+
+87
+00:03:37,410 --> 00:03:40,550
+The plus 6 was done last, so undo it first.
+
+88
+00:03:40,600 --> 00:03:42,050
+30 minus 6 is 24.
+
+89
+00:03:42,100 --> 00:03:44,340
+Then 24 divided by 4 is 6.
+
+90
+00:03:44,390 --> 00:03:45,760
+So x is 6.
+
+91
+00:03:45,810 --> 00:03:47,860
+Here is a function for travellers.
+
+92
+00:03:47,910 --> 00:03:53,950
+To change degrees Celsius into degrees Fahrenheit, a quick rule is: double it, and add 30.
+
+93
+00:03:54,000 --> 00:04:00,780
+So 20 degrees Celsius is about 2 times 20 plus 30, which is 70 degrees Fahrenheit.
+
+94
+00:04:00,830 --> 00:04:04,210
+The exact function is: multiply by 1.8, and add 32.
+
+95
+00:04:04,260 --> 00:04:05,150
+That gives 68.
+
+96
+00:04:05,200 --> 00:04:09,330
+The quick rule is close enough for packing a suitcase.
+
+97
+00:04:09,380 --> 00:04:10,590
+One last question.
+
+98
+00:04:10,640 --> 00:04:11,500
+x is 1, 2, 3.
+
+99
+00:04:11,550 --> 00:04:12,820
+And y is 7, 10, 13.
+
+100
+00:04:12,870 --> 00:04:14,290
+What is the equation?
+
+101
+00:04:14,340 --> 00:04:17,920
+Pause the video and work it out.
+
+102
+00:04:17,970 --> 00:04:20,470
+y goes up in threes, so start with 3 x.
+
+103
+00:04:20,520 --> 00:04:22,690
+When x is 1, 3 x is 3, but y is 7.
+
+104
+00:04:22,740 --> 00:04:23,280
+So add 4.
+
+105
+00:04:23,330 --> 00:04:26,170
+The equation is y equals 3 x plus 4.
+
+106
+00:04:26,220 --> 00:04:31,460
+To remember: a function turns each input into exactly 1 output, using a rule.
+
+107
+00:04:31,510 --> 00:04:36,210
+Write the rule in words, or as an equation, like y equals 3 x plus 2.
+
+108
+00:04:36,260 --> 00:04:38,010
+Find outputs by substituting.
+
+109
+00:04:38,060 --> 00:04:41,850
+Find inputs with inverse operations, in reverse order.
+
+110
+00:04:41,900 --> 00:04:45,950
+For a linear rule, use the change in y when x increases by one.
+
+111
+00:04:46,000 --> 00:04:52,160
+Great work! Now practice lesson 11.1 on Camday.

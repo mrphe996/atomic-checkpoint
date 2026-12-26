@@ -64,20 +64,31 @@
   const CONV = [{ 'µm': 0.001, mm: 1, cm: 10, m: 1000, km: 1e6 }, { mg: 0.001, g: 1, kg: 1000 }, { ml: 1, 'cm³': 1, l: 1000, 'm³': 1e6 }, { s: 1, min: 60, h: 3600 }];
   const UNITW = { hectare: 'ha', hectares: 'ha', mi: 'miles', mile: 'miles', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
     centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
-    millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
-  const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(); return UNITW[k] || k; };   // "cm3" = "cm^3" = "cm³", "Litres" = "l"
+    millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c', 'degrees per minute': '°c/min', 'degrees each minute': '°c/min',
+    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
+  const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(), r = k.match(/^(.+?)(?: ?\/ ?| (?:per|each|every) )(.+)$/), p = k.match(/^(square|sq\.?|cubic) (.+)$/) || k.match(/^(?=.* (squared|cubed)$)(.+) /);
+    return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k); };   // "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
   const family = (a, b) => CONV.find(f => a in f && b in f);
   // units a learner may type after a bare number: only the unit asked for, or, when none is asked for, one the question uses (MARKER-BAREUNIT-01)
-  const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c km/h m/s'.split(' '));
-  const physKey = s => { const t = String(s || '').trim().toLowerCase(), p = t.match(/^(square|sq\.?|cubic)\s+(.+)$/), r = t.match(/^(\S+) per (\S+)$/), k = p ? unitKey(p[2]) + (p[1] === 'cubic' ? '³' : '²') : r ? unitKey(r[1]) + '/' + unitKey(r[2]) : unitKey(t).replace(/^(day|week|month|year)s$/, '$1'); return PHYS.has(k) ? k : null; };
+  const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c °f °c/min km/h m/s'.split(' '));
+  const physKey = s => { const k = unitKey(s); return PHYS.has(k) ? k : null; };
   const UTOK = '((?:square |sq\\.? |cubic )?°?[a-zµ]+(?:\\/[a-z]+| per [a-z]+)?(?:\\^?[23²³])?)(?![a-z])';
   function promptUnits(p) {
+    if (/temperature|°\s?C\b/i.test(p)) p = p.replace(/\bdegrees?\b(?: Celsius)?/gi, '°C');   // "By how many degrees does its temperature rise?": 20 °C is right (MARKER-DEGREE-01)
     const take = (re, bare) => { const o = new Set(); for (const m of p.matchAll(re)) { const u = m[1], k = physKey(u); if (k && !(bare && u.length === 1) && (u.length > 1 || !'anjwv'.includes(u))) o.add(k); } return o; };   // "a" is a word; one letter is a unit only after a number or "in"
-    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi'))]);
+    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)\\s*\\?', 'gi'))]);
     const hm = [...p.matchAll(/\bhow many\s+([^?.]*)/gi)].pop();   // "How many fewer bubbles …?" counts things: no unit fits, also when the question gives a length
     const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
     return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?:^|[^a-z°])' + UTOK, 'gi'), true)]) };
   }
+  /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
+  const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
+  const degC = s => String(s).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/(\d)\s*o\s*C(?![a-z])/i, '$1 °C').replace(/(\d)\s*(?:°|deg(?:ree)?s?\.?)?\s*(?:c|celsius|celcius|centigrade)(?![a-z])/i, '$1 °C');
+  /* a rate typed another way: "km per year" = "km/year", "grams per hour" = "g/h", "20 degrees a minute" where the question asks how many degrees each minute (MARKER-RATE-01) */
+  const rateKey = (s, C) => { const m = String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').match(/^(.+?)(?:\s*\/\s*| (?:per|an?|each|every) )(.+)$/); if (!m) return null; const a = unitKey(m[1]), b = unitKey(m[2]).replace(/([a-z]{2}[^s])s$/, '$1'); return (C && a === '°' ? '°c' : a) + '/' + b; };
+  const ratesAsked = q => { const p = String(q.prompt || ''), C = aboutC(q), o = new Set(); if (q.unit !== '×') o.add(rateKey(q.unit, C));
+    for (const m of p.matchAll(/(?:\(|\bin )((?:°\s?)?[$a-zµ]+[²³]?(?:\/| per )[a-z]+[²³]?(?: [a-z]+)?)(?=[)?.,\s])/gi)) o.add(rateKey(m[1], C));
+    for (const m of p.matchAll(/\bhow many (?:more |fewer )?(°\s?C|[a-z]+)\b[^?.]*?\b(per|an?|each|every) ([a-z]+)/gi)) o.add(rateKey(`${m[1]} per ${m[3]}`, C)); o.delete(null); return o; };
   // decimal places / significant figures a typed number shows ("3.50" → 2 dp, 3 sf)
   const dpOf = s => { const m = String(s).match(/\.(\d+)/); return m ? m[1].length : 0; };
   const sfOf = s => { const d = String(s).replace(/^[^\d]*/, '').replace(/[^\d.]/g, ''); const t = d.includes('.') ? d.replace('.', '').replace(/^0+/, '') : d.replace(/^0+/, '').replace(/0+$/, ''); return t.length; };
@@ -144,8 +155,10 @@
     const W = keyWords(q);
     return String(txt).replace(/[a-z]{4,}/gi, w => { const t = w.toLowerCase(); return W.includes(t) || other(q, t) ? w : W.find(k => lev(t, k) <= (k.length > 8 ? 2 : 1) && !otherIdea(t, k)) || w; });
   }
+  // "his or her own ship", "two or three roofs": one answer, not two (MARKER-OR-02)
+  const one = t => String(t).replace(/\b(s?he|him|his|hers?) or (?:s?he|him|his|hers?)\b/gi, '$1').replace(/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine) or (?:\d+|two|three|four|five|six|seven|eight|nine|ten)\b/gi, 'a few');
   function within(q, txt) {
-    const t = ' ' + normText(txt) + ' '; if (!eng(q) || t.split(' ').length > 14 || /[,;&/]| (?:or|and|not) |n't /.test(t + txt)) return false;
+    txt = one(txt); const t = ' ' + normText(txt) + ' '; if (!eng(q) || t.split(' ').length > 14 || /[,;&/]| (?:or|and|not) |n't /.test(t + txt)) return false;
     return (q.accept || []).some(a => a[0] !== '/' && normText(a).length > 2 && t.includes(' ' + normText(a) + ' '));
   }
   /* explain / para rubrics: q.syn lists words that mean the same ([["subtract", "take away", "minus"], ...]); a rubric keyword
@@ -159,12 +172,14 @@
      A point (or the word itself) that is about something NOT happening is left alone, and so is a contrast ("ice does not melt faster when it is cold"). */
   const UNSURE = /\b(?:but |and )?I(?: am|['’]?m)(?: still)? not (?:very |really |quite |completely )?sure\b[^.!?;,]*|\b(?:but |and )?I (?:do not|don['’]?t|did not|didn['’]?t) (?:know|understand)\b(?! that)[^.!?;,]*|\bI (?:think I )?need (?:more |some )?(?:time|help)\b[^.!?;]*|\bI (?:would like|['’]d like|want|need) to check (?:the|my) answers?\b[^.!?;]*/gi;
   const NEG = /\b(?:not|no|never|without|cannot|nor|neither|none)\b|n['’]?t\b/i;
+  // "faster", "water": the word in the answer must end there, "discovered" is no comparing word (MARKER-DENY-ER-01); "never pour water into acid" is advice, not a denial
+  const MORE = /^\W*(?:\w+er|more|less|increas\w*|decreas\w*|rises?|rising)\b/i, ADVICE = /^\s*(?:so |and |but )?never\s+(?:\w+\s+){1,2}$/i;
   function denied(t, i, m, p) {
     if (NEG.test(m) || NEG.test(p.pt || '')) return false;
     const c = t.slice(0, i).split(/[.!?;:]|,|\b(?:because|since|as|so|but|while|although|and)\b/i).pop();
     if (/\bI (?:do not|don['’]?t|cannot|can['’]?t) (?:think|believe)\b|\b(?:it is|it['’]?s|that is) (?:not true|not correct|wrong|false|incorrect)(?: to (?:say|think))? that\b/i.test(c)) return true;
-    if (/\b(?:do|does|did)(?: not|n['’]?t) (?:need|have to|matter)(?: to)?(?: have| be| get)?\s+(?:\w+\s+)?$/i.test(c)) return true;
-    return /^\W*(?:\w+er|more|less|increas\w*|decreas\w*|rises?|rising)\b/i.test(m) && !/\b(?:only|if|when|unless|other|cold\w*|cool\w*)\b/i.test(c + ' ' + t.slice(i + m.length).split(/[.!?;,]/)[0])
+    if (/\b(?:do|does|did)(?: not|n['’]?t) (?:(?:need|have to)(?: to)?(?: have| be| get)?|matter (?:how|what|which|whether|if|that|about))\s+(?:\w+\s+)?$/i.test(c)) return true;   // "10 kg does not matter compared to its mass" takes nothing back
+    return MORE.test(m) && MORE.test(t.slice(i)) && !ADVICE.test(c) && !/\b(?:only|if|when|unless|other|cold\w*|cool\w*)\b/i.test(c + ' ' + t.slice(i + m.length).split(/[.!?;,]/)[0])
       && /(?:\b(?:do|does|did|will|would|is|are|was|were|has|have|had|can|could)(?: not|n['’]?t)|\bwon['’]?t|\bnever)\s+(?:\w+\s+){0,2}$/i.test(c);
   }
   const kwSaid = (q, k, txts, p) => kwRes(q, k).some(s => { const r0 = toRe(s, 'i'), re = new RegExp(r0.source, r0.flags.includes('g') ? r0.flags : r0.flags + 'g');
@@ -204,8 +219,18 @@
   const expand = s => CONTR.reduce((t, [re, w]) => t.replace(re, w), normText(s).replace(new RegExp(`(\\w)'d (?=(?:(?:never|already|just|always|ever|only) )?(?:${HADP})\\b)`, 'g'), '$1 had ')).replace(/\b(he|she|it|that|there|who|what|where)'s (been|got|gone|just|never|already|finished|found|done|made|seen|had|lived|written|visited|[a-z]+ed)\b/g, '$1 has $2').replace(/\b(he|she|it|that|there|who|what|where)'s\b/g, '$1 is').replace(/\s+/g, ' ').trim();
   // "n.?t" in a pattern means the end of don't, isnt, can't ...; on its own it also met magnet, plant and want ("the plant grows" read as "n't grow")
   let NT = "(?:(?<=\\b(?:do|doe|does|doese|dos|dose|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need))n.?t|n['’]t)";
-  try { new RegExp(NT); } catch (e) { NT = "n.?t"; }   // Safari before 16.4 has no look-behind (OLD-IPAD-01): never write one as /…/, the whole file would not load there
-  const toRe = (src, flags) => new RegExp(src.replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
+  try { new RegExp(NT); } catch (e) { NT = "(?:\\b(?:do|does|did|is|are|was|were|wo|ca|could|would|should|has|have|had|must|need)n.?t|n['’]t)"; }   // Safari before 16.4 has no look-behind (OLD-IPAD-01): never write one as /…/, the whole file would not load there
+  // the question files hold look-behinds too (Science 7 alone has over 3,000): on those iPads every such answer list failed. There, "after x" reads x itself and "not after x" is left out, so a mark can be kinder there, never missing (OLD-IPAD-02)
+  const LB = (() => { try { return !!new RegExp('(?<' + '!a)b'); } catch (e) { return false; } })();
+  const plainRe = src => { let out = '', set = false; const open = [];   // open: one entry a bracket, 'n' for "(?!": in there leaving it out would refuse more, so that choice never fits
+    for (let i = 0; i < src.length; i++) { const c = src[i]; if (c === '\\') { out += c + (src[++i] || ''); continue; } if (set) { set = c !== ']'; out += c; continue; } if (c === '[') { set = true; out += c; continue; }
+      if (c === ')') { open.pop(); out += c; continue; } if (c !== '(') { out += c; continue; }
+      const k = src.slice(i, i + 4); if (k === '(?<' + '=') { out += '(?:'; open.push(''); i += 3; continue; }
+      if (k !== '(?<' + '!') { open.push(src.startsWith('(?!', i) ? 'n' : ''); out += c; continue; }
+      let d = 0, b = false; for (; i < src.length; i++) { const x = src[i]; if (x === '\\') i++; else if (b) b = x !== ']'; else if (x === '[') b = true; else if (x === '(') d++; else if (x === ')' && !--d) break; }
+      if (open.filter(x => x).length % 2) out += '(?!)'; }
+    return out; };
+  const toRe = (src, flags) => new RegExp((LB ? src : plainRe(src)).replace(/(^|[(|!=:])n(?:\.\??|\[['’]+\]\??|['’]\??)t/g, (m, b) => b + NT), flags);
   // a pattern sees what was typed, then (if that fails) the same text with the typed minus as "-" and a final full stop dropped
   // and, for an answer typed with its working ("1 − 0.15 = 0.85"), what comes after the last "="
   const reOk = (re, raw) => { const c = String(raw).replace(/[−–]/g, '-').trim().replace(/[.!]+$/, '').trim(); const lead = c.replace(/\s*[,;:(-]?\s*\b(because|since|as|so)\b[\s\S]*$/i, '').trim();   // "Day 8 because 67 > 60": the answer comes before its reason
@@ -217,10 +242,12 @@
   const PRE = [['', 'un'], ['', 'in'], ['', 'im'], ['', 'ir'], ['', 'il'], ['', 'dis'], ['', 'non'], ['in', 'de'], ['a', 'de'], ['in', 'ex'], ['im', 'ex'], ['endo', 'exo'], ['inter', 'intra'], ['hyper', 'hypo'], ['macro', 'micro'], ['maxi', 'mini'], ['over', 'under']];
   const ALIKE = ['conduct convect', 'reflect refract deflect', 'qualitativ quantitativ', 'digest egest ingest', 'composition decomposition', 'chlorid chlorin chlorat', 'bromid bromin', 'iodid iodin', 'fluorid fluorin', 'hydroxid hydrid', 'sulfat sulfid sulfit', 'sulphat sulphid sulphit', 'nitrat nitrid nitrit', 'ammonia ammonium',
     'electrod electron', 'photon proton', 'filtrat titrat', 'fraction friction', 'expan explo', 'methan ethan', 'million billion', 'north south', 'east west', 'push pull', 'male female', 'weight height', 'spore pore', 'lower slower', 'respir perspir', 'millimet millilit', 'meios mitos', 'cation anion', 'numerator denominator', 'solution pollution', 'radiation variation'].map(g => g.split(' '));
+  // since 26 Dec 2026, for Maths and Science only (slipOk): the English papers (mend) keep the lists they were reviewed with
+  const PRE2 = [...PRE, ['re', 'de'], ['af', 'de'], ['', 'de']], ALIKE2 = [...ALIKE, ...['respir perspir inspir expir aspir', 'chromatogram chromatograph', 'constructi instructi obstructi destructi', 'exotherm isotherm', 'salt sand', 'astronom astrolog', 'qualit quantit', 'oxid monoxid dioxid trioxid'].map(g => g.split(' '))];
   const stemIn = (g, w) => g.reduce((b, x, i) => (w.startsWith(x) && (b < 0 || x.length > g[b].length) ? i : b), -1);
-  const otherIdea = (a, b) => (WORDS.includes(a) && WORDS.includes(b)) || PRE.some(([p, q]) => [[a, b], [b, a]].some(([x, y]) => x.startsWith(p) && y.startsWith(q) && x.length - p.length > 3 && x.slice(p.length) === y.slice(q.length)))
-    || ALIKE.some(g => { const i = stemIn(g, a), j = stemIn(g, b); return i >= 0 && j >= 0 && i !== j; });
-  function slipOk(t, w) { const T = t.split(' '), W = w.split(' '); return T.length !== W.length || W.every((y, i) => T[i] === y || !otherIdea(T[i], y)); }
+  const otherIdea = (a, b, pre = PRE, alike = ALIKE) => (WORDS.includes(a) && WORDS.includes(b)) || pre.some(([p, q]) => [[a, b], [b, a]].some(([x, y]) => x.startsWith(p) && y.startsWith(q) && x.length - p.length > 3 && x.slice(p.length) === y.slice(q.length)))
+    || alike.some(g => { const i = stemIn(g, a), j = stemIn(g, b); return i >= 0 && j >= 0 && i !== j; });
+  function slipOk(t, w) { const T = t.split(' '), W = w.split(' '); return T.length !== W.length || W.every((y, i) => T[i] === y || !NOT1.test(y) && !NOT1.test(T[i]) && !otherIdea(T[i], y, PRE2, ALIKE2)); }   // "now living" is no slip for "not living" (NO-SLIP-01)
   // normText drops × ÷ ±, so "2^4 ÷ 3" used to equal "2^4 × 3": with ops (Practice and Unit Tests) the signs typed must be the signs of the answer.
   // A × left out, or written x * ·, is still fine (MARKER-OPS-01)
   const timesX = s => String(s).replace(/([\d)²³⁰¹⁴-⁹])\s*[x*·⋅∙]\s*(?=[\d(])/gi, '$1 × ');
@@ -233,6 +260,62 @@
     return (accept || []).some(a => { a = String(a);
       if (a.length > 2 && a[0] === '/' && a.lastIndexOf('/') > 0) { const k = a.lastIndexOf('/'); try { return reEnd(toRe(a.slice(1, k), a.slice(k + 1) || 'i'), String(raw)); } catch (e) { return false; } }
       const w = normText(a); if (t === w) return !ops || sameOps(raw, a); if (/\d/.test(w)) return false; const tol = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0; return tol > 0 && lev(t, w) <= tol && (!ops || slipOk(t, w)); });
+  }
+  /* The words round a typed answer, in Practice, films and Unit Tests of Maths and Science (OWN-WORDS-01, DENIED-RIGHT-01, 26 Dec 2026). English, where the form of the words is what is learnt, and the Check Progress papers never come here.
+     bare: "It's 3 : 2.", "The answer is 3 : 2", "= 45", "x = 45", "The mode is 5" → the answer alone. Words out of the question may go only before a number or an equation: "The liquid is more" says something else than "more".
+     takenBack: "not steel", "I don't think it is steel", "steel and aluminium", "left or right" → true, or the wrong part. Only a short answer is taken back: "If the distance is not the same, the light changes" explains.
+     A denial stays right where the answer needs it ("does not change", "no fan"), where the question asks what is missing ("no vegetables") and where it denies nothing ("not only oxygen", "It cannot rust without water"). */
+  const NOT = "\\b(?:not|never|no|without|cannot|neither|nor|(?:is|are|was|were|do|does|did|wo|ca|has|have|had|could|would|should|must)n'?t)\\b", NOT1 = new RegExp(NOT, 'i'), NOTS = new RegExp(NOT, 'gi'), WORD = '(?:[^\\s,;:.!?]|[.,:](?=\\d))+';
+  // how far a denial reaches: to a comma, "but", "because", "it" …; after "do not", "cannot" also only to "and" ("They do not move around and vibrate", but "not fruit and vegetables")
+  const TILL = more => `(?: as\\b(?: (?!(?:and|but|because|since|so|it|only|just)\\b)${WORD}){0,6}| (?!but\\b)${WORD}(?: (?!(?:${more}but|because|since|as|so|it|they|instead|only|just)\\b)${WORD}){0,5})?`;
+  const CUT = new RegExp(`\\bI (?:do not|don'?t|cannot|can'?t) (?:think|believe)\\b[^.!?;,]*|\\bno\\b(?: (?!(?:it|they|the|an?|because|but|so)\\b)${WORD})?|\\b(?:(?:do|does|did|can|could|will|would|should) not|cannot|(?:do|does|did|ca|could|wo|would|should)n'?t)\\b${TILL('and|')}|${NOT}${TILL('')}`, 'gi');
+  const MISSING = /\b(?:missing|misses|lacks?|lacking|absent|left out)\b[^.?!]*\?/i, ISNOT = /^(?:(?:definitely |certainly )?not (?!enough|any|much|many)|(?:it|that|this|they|(?:(?:the|my) )?answer)(?: is| are| was| were|'s|'re)? ?(?:not|never|n'?t)\b|i (?:do not|don'?t|cannot|can'?t) (?:think|believe)\b)/i, AFFIRMS = new RegExp(`\\bnot (?:only|just)\\b|\\b(?:if|unless|otherwise|when(?:ever)?)\\b.*${NOT}|${NOT}(?: [\\w'-]+){0,4} without\\b`, 'i');
+  const EMPTY = /\b(?:it|they|this|that|these|those|there|he|she|we|you|i|my|the|an?|is|are|was|were|be|do|does|did|has|have|had|ca|can|will|would|could|should|think|believe|definitely|certainly|really|so|then|of|in|on|at|to|for|as)\b/gi;
+  const LEAD = /^(?:(?:(?:i think(?: that)?|because|so),? )?(?:(?:it|they|this|that|these|those|there|he|she|(?:(?:the|my|our) )?(?:(?:right|correct|final) )?answers?) (?:is|are|was|were|will(?: be)?)|(?:it|that|there)'?s|they'?re|(?:it|that|there|he|she|they)'(?:s|re|ll(?: be)?))(?: called| equal to)?:? |(?:(?:it|this|that) is )?because of |i think(?: that)? |(?:(?:the|my|our) )?answers?:? |= ?|(?:it|they) )/i, FILL = 'the a an my our your his her its their of in for to on and so then this that final total new'.split(' ');
+  function bare(q, txt) {
+    let t = String(txt).replace(/[‘’`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[\s.!]+$/, '').replace(/\b(is|are|was|were|do|does|did|has|have|had|could|would|should|must)n'?t\b/gi, '$1 not'); const l = LEAD.exec(t); if (l && l[0].length < t.length) t = t.slice(l[0].length);
+    const m = t.match(/^([a-z][a-z' -]*?) ?(?:(?:is|are|was|were|equals)(?: equal to)? |= ?)((?:at )?[^a-z\d]{0,3}\d.*|[a-z] ?[=<>≤≥] ?\S.*)$/i), P = String(q.prompt || '').toLowerCase().match(/[a-z]+/g) || [];
+    if (m && !(/(?:^|[ '-])[a-z]$/i.test(m[1]) && (q.accept || []).some(a => /(?:^|[^a-z])[a-z]\s*=/i.test(a))) && m[1].toLowerCase().split(/[ '-]+/).every(w => w.length < 2 || FILL.includes(w) || P.includes(w) && !NOT1.test(w))) t = m[2];   // "y = 4" is not the line x = 4
+    return t.replace(/^at (?=[^a-z\d]?\d)/i, '');
+  }
+  function takenBack(q, t, fits, txt) {
+    const A = (q.accept || []).map(String), open = Object.assign({}, q, { accept: A.filter(a => a[0] === '/' || !NOT1.test(a)) }); if (A.some(a => normText(a) === normText(t))) return false;   // word for word
+    const cut = t.replace(CUT, ' '), denies = cut !== t && !AFFIRMS.test(t) && (!MISSING.test(q.prompt) || ISNOT.test(txt.trim().replace(/[‘’`´]/g, "'"))) && (cut.replace(EMPTY, ' ').match(/[a-z\d]+/gi) || []).length < 4;
+    if (denies && fits(t.replace(NOTS, '¤'), open) && !fits(cut, open)) return true;
+    const has = (s, x) => new RegExp(`\\b${esc(x)}\\b`, 'i').test(s), P = t.replace(/([a-z]{3}) ?\/ ?(?=[a-z]{3})/gi, '$1 or ').split(/ *(?:[,;] |&|\b(?:and|or)\b) */i).filter(x => /^no$/i.test(x) || !NOT1.test(x)).map(x => bare(q, x).replace(/^(?:an?|the) /i, '')).filter(Boolean);
+    const rival = x => new RegExp(`\\b${esc(x)}\\b(?:,[^.?!;:]*)? or\\b|\\bor (?:an? |the )?${esc(x)}\\b`, 'i').test(q.prompt) && !String(q.prompt).split(/[,:;?!()]|\bor\b/i).some(s => has(s, x) && fits(s));   // a choice of the question, but not a piece of the right one ("perfume in warm air")
+    return P.length > 1 && P.some(x => fits(x)) && P.find(x => !fits(x) && ((q.mis || []).some(m => typedOk(x, m[0], true)) || rival(x))) || false;
+  }
+  /* A sentence round the answer (OWN-WORDS-02, 26 Dec 2026): "It fell by 9 beats per minute", "infrared waves", "The extra is stored as fat", "20 thousand hertz". Off go small words, before the answer also words of the
+     sentence that asks (for a number: of the whole question), behind it only words that stand there word for word ("times greater", "kind of waves"). The old rules judge what is left. Never off go: a denial, "and", "or", "than",
+     what changes an amount, a unit by itself ("66 years ago" is not "66 million years ago"), a word of a known mistake. A question that holds the answer ("Talc is 1, quartz is 7: which can scratch the other?") gives no words
+     to the front: "Talc can scratch quartz" is wrong. A name right before a word makes another one: "north west" is not "west". */
+  const SMALL = new Set('it its they them their this that these those there he she her him his we us you i my our your the a an is are was were be been being will would should could can may must has have had do does did get gets got go goes went become becomes became make makes made form forms formed turn turns turned look looks by to in into on at for from as of with through called named because each other'.split(' '));
+  const TURNS = new Set('and or nor but than not no more less fewer most least half quarter third twice double triple times minus negative plus left over under above below between nearly almost about around only both either neither except'.split(' '));
+  const PASTS = { rose: 'rise', fell: 'fall', took: 'take', lost: 'lose', gave: 'give' }, stem = w => (PASTS[w] || w).replace(/(?:ies|es|s|ed|d|ing|e|y)$/, '');
+  const NWORD = `(?:${WORDS.slice().reverse().join('|')}|(?:thir|for|fif|six|seven|eigh|nine)ty|hundred)`, NUMRUN = new RegExp(`\\b${NWORD}(?:[ -](?:and )?${NWORD})*\\b`, 'gi');
+  const inDigits = t => t.replace(NUMRUN, m => { const n = wordNum(m); return n < 0 ? m : n; }).replace(/(^| )(\d+) thousand(?: (?:and )?(\d{1,3})\b)?/gi, (m, x, a, b) => x + (a * 1000 + +(b || 0)));   // "forty-six" → 46, "three thousand five hundred" → 3500
+  function around(q, txt, right) {
+    const S = (q.accept || []).map(String).filter(a => a[0] !== '/'), num = /^[^a-z\d]{0,2}\d/i.test(S[0] || ''), flat = s => String(s).toLowerCase().replace(/[‘’`´]/g, "'").replace(/\s+/g, ' ').trim();
+    let t = flat(txt).replace(/[\s.!]+$/, ''); if (NOT1.test(t)) return false; if (num) { const d = inDigits(t); if (d !== t && right(d)) return true; t = d; }
+    const W = t.split(' '); if (W.length < 2 || W.length > 16 || !num && (S[0] || '').length < 2) return false;   // a letter on a picture: "A B" is not B
+    const P = flat(q.prompt), gap = P.match(/([^.?!]*?)\s*(?:_{2,}|…$)([^.?!]*)/), one = P.replace(/([.?!]) /g, '$1\n').split('\n').filter(s => /\?/.test(s)).pop() || P;
+    const words = s => ' ' + String(s || '').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/[,;:()](?!\d)/g, ' ¤ ').replace(/\d[\d.,]*\s*[^\s\d]+|[^\s]*[\/²³][^\s]*/g, '¤').replace(/[^a-z¤' -]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ', ask = words(gap ? gap[0] : one), before = gap && words(gap[1]), after = gap && words(gap[2]);
+    const own = S.map(a => ` ${flat(a)} `).join(''), no = (q.mis || []).flatMap(m => m[0]).filter(a => a[0] !== '/').map(a => flat(a).match(/[a-z]+/g) || []).flatMap(a => a.every(w => SMALL.has(w)) ? a : a.filter(w => !SMALL.has(w))).filter(w => !own.includes(` ${w} `));
+    if (W.some(w => no.includes(w.replace(/[^a-z]/g, '')))) return false;
+    const known = new Set(((num ? words(P) : ask).match(/[a-z]+/g) || []).filter(w => w.length > 1).map(stem)), held = !num && (/ (?:or|than) /.test(ask.replace(/^.*? (?=(?:how|what|which|who|where|when|why) )/, '')) || S.some(a => words(P).includes(` ${flat(a)} `)));
+    const asked = z => new RegExp(`\\b(?:which|what|who|one|of|name the|call an?)(?: [a-z-]+)? ${esc(z)} `).test(ask);   // the kind of thing that is wanted: "which gas", "what kind of waves"
+    const deny = NOT1.test(gap ? gap[1] : one);   // "a vacuum has no ______": "it has particles" says the opposite
+    const lead = L => !L.some(w => TURNS.has(w) || deny && !gap && /^(?:ha[sd]|have|do|does|did|will|would|should|could|can|may|must|gets?|got|makes?|made)$/.test(w)) && (gap ? before.endsWith(` ${L.join(' ')} `) || !deny && L.every(w => SMALL.has(w)) : L.every(w => SMALL.has(w) || !held && known.has(stem(w))) && (num || SMALL.has(L[L.length - 1]) || asked(L[L.length - 1])));
+    const tail = (Z, last) => { if (/^(?:and|or)$/.test(last) || Z.some(w => /^(?:and|or|nor|but|than|no)$/.test(w))) return false; if (gap) return after.startsWith(` ${Z.join(' ')} `); let a = 0, b = Z.length; while (a < b && SMALL.has(Z[a])) a++; while (b > a && SMALL.has(Z[b - 1])) b--;
+      const z = Z.slice(a, b).join(' '), next = !!z && new RegExp(` (?:${esc(last)}|many|much) ${esc(z)} `).test(ask); if (num && Z.some(physKey)) return next; return !z || next || ask.includes(` ${z} `) && (num || a > 0 || b - a > 1 || asked(z)); };
+    for (let i = 0; i < W.length; i++) if (!i || !SMALL.has(W[i]) && lead(W.slice(0, i))) for (let j = W.length; j > i; j--) if ((i || j < W.length) && (j === W.length || !SMALL.has(W[j - 1]) && !/[,;:]$/.test(W[j - 1]) && tail(W.slice(j), W[j - 1])) && right(W.slice(i, j).join(' '))) return true;
+    return false;
+  }
+  // a number in a sentence: "It is 45", "The area is 45 cm²", "= 45", "0.75." → what stands behind the words; "It is not 45" and "It is 4 or 5" stay as they are
+  function numSaid(v) {
+    const t = String(v).replace(/[‘’`´]/g, "'").trim().replace(/\s*[.!]+$/, ''), m = t.match(/^([^\d=]*?)(?:\b(?:is|are|was|were|equals?|costs?|weighs?|makes?|gives?|takes?|needs?|its|thats|theres|i think(?: that)?)\b|'(?:s|re)\b|[=:])\s*(.+)$/i);
+    return m && !NOT1.test(t) && !/\b(?:or|but|between)\b/i.test(m[2]) ? m[2] : t;
   }
   /* the words typed in the gaps, in the order of the gaps. The page keeps each one under the number of its gap, and Progress Check papers number
      their gaps from {1}: index 0 stays empty, and all 175 gap questions of these papers were marked 0 (MARKER-GAP-01, 23 Dec 2026). */
@@ -262,6 +345,29 @@
   const whereTo = q => q.ev ? `Read paragraph ${q.ev} again: the answer is there.` : q.listen || q.audio ? 'Listen again. Wait for the words about this question.' : q.ctx ? 'Look back at the text: the answer is there.' : '';
   // Practice, video questions and Unit Tests of Maths and Science. Check Progress papers (qn) and English (ids "e7u…") keep the marking they were reviewed with.
   const ms = q => q.qn == null && !/^e\d+u/.test(String(q.id || ''));
+  const plain = s => String(s).replace(/[’‘`´ʼ′]/g, "'").normalize('NFKC');
+  /* A pause question where the reason counts (q.says, written by content/authoring/maths_video/says.py). Full marks at once only for an answer that is, word for word, made of the true sentences of that list; every other
+     answer is asked which sentence is meant (q.follow) and loses nothing (sure: the thing asked for is named and not taken back, only the reason is asked). No word is skipped, counted or guessed: each reader that did so gave marks to wrong reasons (CLOSED-REASON-01). */
+  function saysOnly(c, txt) {
+    let t = CONTR.reduce((x, [re, w]) => x.replace(re, w), plain(txt).toLowerCase().replace(/["“”*_]/g, ' ').replace(/\b(it|that|there)'s\b/g, '$1 is')).replace(/'s\b/g, ' s').replace(/(\d)(?=[a-z])/g, '$1 ').replace(/\?/g, ' ? ').replace(/\.(?!\d)|[;!\n]/g, ' . ').replace(/[,:()]|(^|\s)[–—-]+(?=\s)/g, ' , ');
+    t = c.names.reduce((x, [mark, words]) => x.replace(new RegExp(` (?:${words})(?= )`, 'g'), ' ' + mark), ` ${t} `.replace(/\s+/g, ' ')).replace(/(?: ,)* \.(?: [,.])*(?= )/g, ' .').replace(/(?: ,)+(?= )/g, ' ,').replace(/^[ ,.]+|[ ,.]+$/g, '');
+    const said = new Set(), heat = new Set(), named = []; let who = 'A', was = '', before = '', sure = false, rest = t.replace(/^because /, ''), link = rest === t ? '' : 'because', open = !rest, group = new Set(), effect = '';
+    while (rest && !open) {   // one sentence after the other: "it", or no name at all, is the thing spoken of last; after "although B is wider" or "not B" it may be either
+      const [left, own, tag] = [rest, `${who} ${rest.replace(/^(?:it|they) /, '')}`].flatMap((x, i) => c.right.map(([tag, words]) => { const m = x.match(new RegExp(`^(?:${words})(?= |$)`)); return m && m[0].length > 2 * i && [x.slice(m[0].length), i ? '' : m[0], tag]; }).filter(Boolean)).sort((a, b) => a[0].length - b[0].length)[0] || [];
+      const x = (own || '').replace(/ (?:than|then|like|of) (?:in )?B\b.*/, '').match(/[AB]/), idle = tag === 'x' || tag === 'w', last = tag === c.last;   // "its water is deeper than in B" is about its owner
+      if (/because|so/.test(link)) { effect = link === 'because' ? was || 'x' : ''; if (link === 'because') group = new Set(); }
+      // more pressure is no reason for depth, more power none for waste: not after "because", nor with others in one breath, nor before "so", and what is beside the point (x, w) has no consequence and is none; "it wastes heat because the LED is more efficient" gives no reason either
+      open = left == null || who !== 'A' && own && !x || link === 'because' && (last || tag === 'x' || x && x[0] !== who && was && was !== c.last && c.need.indexOf(tag) >= c.need.indexOf(was)) || last && link === 'and' && effect && effect !== c.last || link === 'so' && (idle || /[xw]/.test(before) || !last && (was === c.last || group.has(c.last))); if (open) break;
+      if (link === 'so') group = new Set(); if (link !== 'and' && link !== 'so') effect = link === 'because' ? effect : '';
+      before = tag; if (x) { who = idle && x[0] === 'B' ? '' : x[0]; named.push(x[0] + tag); } [...tag].forEach(k => said.add(k)); group.add(tag); if (!idle) was = tag;
+      sure = sure || last && who === 'A' && !!named.length && /^(?: [,.]| because|$)/.test(left);
+      if (who === 'A') for (const p of rest.slice(0, rest.length - left.length).match(/\d+(?=%)/g) || []) heat.add(tag === 'h' ? +p : 100 - p);   // 85% of heat and 15% of light are one figure
+      const j = left.match(/^( [,.])?(?: (and|so|because))?(?: |$)/); link = j[2] || ''; if (j[1] === ' .' && link !== 'so') group = new Set(); rest = left.slice(j[0].length); open = !rest && !!link || !!rest && !j[1] && !link && !(x && (/^(?:[AB]|the) /.test(rest) || last && /^it /.test(rest)));   // two sentences need something between them ("2 m deeper" is not "2 m" and "deeper"), or both name their thing
+    }
+    if (heat.size > 1) open = true;
+    const A = named.some(x => x[0] === 'A' && x[1] !== 'x'), ok = !open && (c.pick ? A && ([...said].every(x => x === c.last || x === 'x') || said.has('d')) : c.need.every(x => said.has(x)));
+    return { ok, hits: c.need.map(x => said.has(x)), sure: sure && !/\?|\b(?:or|either|both|sorry|mean|wait|actually|if|would|could|might|no|but|wrong|false|not A)\b|\bB(?= (?:has|because|is (?:right|correct|greater|bigger|higher|the)|[,.])|$)/.test(t.replace(/ (?:than|then|like|of|not) (?:in )?B\b/g, '')), wrong: !ok && new RegExp(c.no).test(t), fb: [c.fb] };
+  }
   function grade(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
     if (r == null) { out.fb.push('You haven\'t answered yet.'); return out; }
@@ -279,9 +385,12 @@
       }
       case 'num': case 'scale': {
         const old = q.qn != null, calc = !old && /\d\s*[×x*·÷:+]\s*\d/i.test(String(r.v == null ? '' : r.v));
-        let v = parseNum(r.v, old), u = r.u || q.unit, raw = String(r.v == null ? '' : r.v).trim(), typedU = false;
+        if (ms(q) && typeof r.v === 'string' && /\d\s*\.\s*$/.test(r.v)) r = { ...r, v: r.v.replace(/\s*\.\s*$/, '') };   // "49000." has two significant figures, as 49000 has
+        const inC = !old && aboutC(q), typed = inC ? degC(r.v == null ? '' : r.v) : r.v;
+        let v = parseNum(typed, old), u = r.u || q.unit, raw = String(typed == null ? '' : typed).trim(), typedU = false;
         if (v == null && !(calc && /\d\s*x\s*\d/i.test(raw))) { const m = raw.match(/^(.*?\d)\s*([a-zµ°%Ω$][a-zµ°%Ω²³\/^\d ]*)$/i); if (m && parseNum(m[1], old) != null) { v = parseNum(m[1], old); u = m[2]; raw = m[1]; typedU = true; } }   // "22 pupils", "12.5 cm": the unit typed in the box
-        if (v == null) { out.fb.push(calc ? 'Work it out and type one number, not a calculation.' : 'Please enter a number.'); out.answered = false; break; }
+        if (v == null) { const said = ms(q) ? numSaid(raw) : raw, g = said !== raw && said.trim() ? grade(q, { ...r, v: said }, inTest) : null; if (g && g.answered) return g;   // OWN-WORDS-01: only what could not be read at all is read again without its words
+          out.fb.push(calc ? 'Work it out and type one number, not a calculation.' : 'Please enter a number.'); out.answered = false; break; }
         if (!old && /^\D?\d+,\d+$/.test(raw)) { if (/,\d{3}$/.test(raw) && !Number.isInteger(q.answer) && near(v / 1000, q.answer, Math.min(q.tol || 0, 0.0005))) v /= 1000; if (!Number.isInteger(v)) raw = raw.replace(',', '.'); }   // "1,331" for 1.331: a decimal comma
         // a unit list is shown and nothing is chosen or typed: Practice asks for it, a test gives the number its half (MARKER-NOUNIT-01)
         const noUnit = ms(q) && r.u === '' && !typedU && q.unit !== '×' && (q.units || []).length > 1 && !q.units.includes('');
@@ -289,9 +398,11 @@
         const uk = unitKey(u), qk = unitKey(q.unit), fam = uk !== qk && family(uk, qk);
         let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c'));   // "8.8 degrees" for °C
         // a bare-number answer ("×"): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
+        if (!old && q.unit === '×' && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
         const pk = q.qn == null && q.unit === '×' && u && u !== '×' ? physKey(u) : null;
-        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)); }
-        else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
+        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)) || (pk === '°c' && inC && !/°\s*F\b/.test(q.prompt)); }
+        else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (inC && w === '°') || (w === '¢' && /\bcents?\b/.test(pr)) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
+        if (!unitOk && !old && u && u !== '×') { const k = rateKey(u, inC); unitOk = !!k && ratesAsked(q).has(k); }
         // another unit of the same quantity is converted (µm/mm/cm always; others unless the question asks for its unit or a conversion)
         const conv = !unitOk && ((LEN[u] && LEN[q.unit]) || (fam && !/\bconvert|\bchange\b/i.test(q.prompt) && !new RegExp('\\bin\\s+' + esc(String(q.unit)) + '(?![a-z])', 'i').test(q.prompt)));
         if (conv) vInQ = LEN[u] && LEN[q.unit] ? v * LEN[u] / LEN[q.unit] : v * fam[uk] / fam[qk];
@@ -327,19 +438,22 @@
       case 'order': {
         let good = 0; q.items.forEach((it, i) => { if (r[i] === it) good++; });
         out.frac = good / q.items.length; out.ok = good === q.items.length;
-        if (!out.ok) out.fb.push(`${good}/${q.items.length} in the right place. Start with the SMALLEST item / the FIRST step, then ask: what is made from it next?`); break;
+        if (!out.ok) out.fb.push(`${good}/${q.items.length} in the right place. What must come first? Start there, then look for the next one.`); break;
       }
       case 'match': {
-        let good = 0; q.pairs.forEach(p => { if (r[p.l] === p.r) good++; else if (r[p.l]) out.fb.push(`“${p.l}” is not matched correctly. What is its main job?`); });
+        let good = 0; q.pairs.forEach(p => { if (r[p.l] === p.r) good++; else if (r[p.l]) out.fb.push(`“${p.l}” is not matched correctly.`); });
         out.frac = good / q.pairs.length; out.ok = good === q.pairs.length; out.detail = `${good}/${q.pairs.length} pairs correct`; break;
       }
       case 'explain': {
         const now = ms(q), txt = now ? String(r || '').replace(UNSURE, ' ') : String(r || ''), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
-        const hits = q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
-        const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = n >= q.need;
-        if (!q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
+        const said = q.says && saysOnly(q.says, String(r || '')), hits = said ? said.hits : q.rubric.map(p => listed(p) || (p.kw || []).some(k => now ? kwSaid(q, k, [txt, txt2], p) : kwHit(q, k, [txt, txt2])));   // txt2: typed minus as -, a sentence's full stop after a number dropped
+        const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
+        if (said && !out.ok && !said.wrong) out.ask = true;
+        else if (said && said.wrong && said.fb.length) out.fb.push(...said.fb);
+        else if (!said && !q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
+        if (!said && out.ok && q.follow) { out.ok = false; out.ask = true; }   // a pause question of a film: the key words are there; what is said with them, the learner chooses (KEY-WORDS-01)
         break;
       }
       case 'para': {
@@ -372,7 +486,7 @@
           else { tot++; if ((r[ri] || [])[0] === row.a[0]) good++; else if ((r[ri] || [])[0]) out.fb.push(`Row “${row.l}” is not right. Which feature decides the column it belongs in?`); }
         });
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
-        if (!out.ok && tick) out.fb.push(`${good}/${tot} cells correct. For each part, ask: does this cell need it, and what for?`); break;
+        if (!out.ok && tick) out.fb.push(`${good}/${tot} cells correct. Look at one row at a time and decide about each box.`); break;
       }
       case 'table': {
         let good = 0, tot = 0;
@@ -394,10 +508,14 @@
       case 'say': case 'repeat': { out.ok = !!(r && r.ok); out.frac = out.ok ? 1 : 0; out.answered = !!(r && r.tries); break; }
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
-        out.ok = typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
-        if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = txt.split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right
+        const said = q.says && saysOnly(q.says, txt); out.ok = said ? said.ok : typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
+        const mine = ms(q) && !said, own = mine ? bare(q, txt) : txt, fits = (t, x = q) => typedOk(t, x.accept, x.strict, true) || shortEq(x, t), back = mine && (out.ok = out.ok || fits(own)) && takenBack(q, own, fits, txt); if (back) out.ok = false;
+        // in Unit Tests, too: tried with their keys on the staging server on 26 Dec 2026, 64,747 wrong answers, none taken
+        if (mine && !out.ok && !back) out.ok = around(q, txt, t => { const o = bare(q, t); return (fits(t) || fits(o)) && !takenBack(q, o, fits, t); });
+        if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && !/(?:\b(?:not?|nobody|nothing|never|without|cannot)\b|n['’]t\b).*\sor\s/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = one(txt).split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right ("nobody shouted or ran" is not)
         out.frac = out.ok ? 1 : 0;
-        if (!out.ok) { const m = (q.mis || []).find(x => typedOk(txt, x[0], true)); out.fb.push(m ? m[1] : q.hint || 'Not quite. Check the key word from the topic and its spelling.'); } break;
+        if (!out.ok && said) { out.ask = !said.wrong; out.sure = said.sure; out.fb.push(said.wrong ? said.fb[0] : q.hint); }
+        else if (!out.ok) { const key = plainOf(q.accept), n = mine && /\d/.test(key) && !NOT1.test(own) && inDigits(own).match(/[-−]?\d(?:[\d.,]*\d)?/g) || [], m = (q.mis || []).find(x => [txt, own, back, n.length === 1 && n[0]].some(t => typeof t === 'string' && typedOk(t, x[0], true))); out.fb.push(m ? m[1] : q.hint || (/\d/.test(key) && !/[a-z]{4}/i.test(key) ? 'Not quite. Read the question again and check each number.' : 'Not quite. Check the key word from the topic and its spelling.')); } break;   // "9:25", "1, 2, 3, 6" have no key word; "in", "won't" and the label C have no number
       }
       case 'expr': {
         let txt = exprClean(r, q.lhs, q.vars); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
@@ -411,6 +529,7 @@
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
+        if (q.qn == null && r && q.unit === '°C' && r.v != null) r = Object.assign({}, r, { v: degC(r.v) });
         const cur = x => String(x == null ? '' : x).replace(/(^|=)(\s*)[-−–]\s?[$£€¥₹]\s?(?=\d)/g, q.qn == null ? '$1$2-' : '$&').replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
         const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
         // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)
@@ -445,7 +564,7 @@
         const a = gapsTyped(q, r); if (!a.some(x => String(x || '').trim())) { out.answered = false; out.fb.push('Type a word in each gap.'); break; }
         const hits = clozeHits(q, a); const good = hits.filter(Boolean).length;
         out.hits = hits; out.frac = good / q.blanks.length; out.ok = good === q.blanks.length; out.detail = `${good}/${q.blanks.length} gaps correct`;
-        if (!out.ok) { const m = (q.mis || []).find(x => a.some(v => typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
+        if (!out.ok) { const m = (q.mis || []).find(x => a.some((v, i) => !hits[i] && typedOk(v, x[0], true))); out.fb.push(m ? m[1] : q.hint || 'Read the whole sentence again. Which word makes it true?'); } break;
       }
       case 'sim': {
         const t = r.trials || []; const objs = new Set(t.map(x => x.obj));
@@ -464,7 +583,7 @@
      short forms have their apostrophe. One slip is let through; a short line (greeting, name, title) and a goodbye at the end need no full stop, words after "…!" do not need a capital. */
   const BYE = /^(?:from|love|yours|best|kind|warm|bye|goodbye|see you|your|regards|thanks|thank you|cheers|hugs|take care)\b/i;
   function neat(txt) {
-    let n = 0, bad = 0; const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english)s?\b|\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g, () => { bad++; return 'X'; });   // X: a small "i" at the start is one slip, not two
+    let n = 0, bad = 0; const t = String(txt || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|french|spanish|german|chinese|japanese|korean|vietnamese)s?\b|\bi\b(?!\.)|\b(?:im|ive|dont|doesnt|didnt|cant|couldnt|wasnt|werent|isnt|arent|wont|wouldnt|shouldnt|havent|hasnt|hadnt|thats)\b/g, () => { bad++; return 'X'; });   // X: a small "i" at the start is one slip, not two
     t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(l => { const S = l.replace(/([.!?]+["')]*)\s+/g, '$1\u0001').split('\u0001').filter(Boolean);
       S.forEach((x, i) => { n++; if (!/^["'(]*[A-Z0-9]/.test(x) && !(i && /["']$/.test(S[i - 1]))) bad++;
         if (!/[.!?]["')]*$/.test(x) && !(x.split(/\s+/).length < 7 && (S.length === 1 || i === S.length - 1 && BYE.test(x)))) bad++; }); });   // "Thanks, Leo" at the end needs no full stop either
@@ -477,7 +596,7 @@
   const BASE = 'have|go|like|love|want|need|live|play|say|think|make|take|come|get|eat|see|know|look|work|help|walk|run|ask|use|buy|give|find|feel|start|open|teach|speak|talk|call|sleep|write|sit|stand|drink|cook|clean|sing|dance|learn|study|carry|bring|leave|keep|show|tell|stay|wear|drive|win|lose|finish|enjoy|hate|become|believe|laugh|smile|cry|swim|jump|fly|visit|travel|watch|wait|try|hope|remember|forget|arrive|begin|break|fall|mean|seem|happen|change|listen|follow|spend|send|pay|meet|hold|catch|throw|draw|paint|push|pull|grow';
   const SLIP = [`\\b(?:we|you|they) was\\b`, `${CL}(?:he|she|it|everybody|everyone|nobody|no one) (?:${BASE})\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:${BASE})\\b`, `(?:\\w+ ){3}(?!(?:${ONE}|${MANY}|i|me)\\b)\\w+ and (?:my|the|his|her|our) (?:${ONE}) (?:${BASE})\\b`, `${CL}(?:(?:the|my|our|their|his|her|many|some|most|all|other|these|those|${NUM}) (?:\\w+ )?)?(?:${MANY}) (?:is|was|has)\\b`,
     `(?:^|[.!?,;:\\n]\\s*|\\b(?!of\\b)\\w+ )(?:i|we|you|they) has\\b`, `${CL1}(?:he|she|it) are\\b`, `${CL}(?:(?:the|my|our|their|his|her|many|some|most|all|other|these|those|${NUM}) (?:\\w+ )?)?(?:${MANY}) (?:goes|likes|loves|wants|needs|lives|plays|says|thinks|makes|takes|comes|gets|eats|sees|knows|looks|works|helps|walks|runs)\\b`,
-    `\\b(?:every|each) (?!day|time|week|year|month|morning|evening|night|summer|weekend|other|one\\b)\\w+ (?:${BASE})\\b`, `(?:^|[.!?,;:\\n]\\s*|\\b(?!(?:year|class|grade|stage|unit|room|number|team)\\b)\\w+ )(?:${NUM}|many|several|twenty|thirty|forty|fifty|a hundred|\\d\\d?) (?:student|teacher|friend|book|animal|boy|girl|car|dog|cat|tree|flower|house|game|photo|thing|place|pupil|question|idea|bird|apple|(?:day|week|month|year|hour|minute) ago)\\b(?!-)`, `${CL}(?:i|we|you|they) (?:goes|likes|wants|does|is|says|thinks|needs|loves|plays|lives|makes|takes|comes|gets|eats|sees|knows|looks|works|helps|walks|runs|uses|buys|feels|finds)\\b`, `${CL}(?:i|we|they|he|she) (?:seen|gone|done|eaten|taken|given|written|drunk|broken|forgotten)\\b`, `\\b(?:he|she|it) (?:don'?t|do not|haven'?t|have not)\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:don'?t|do not|haven'?t|have not)\\b`,
+    `\\b(?:every|each) (?!day|time|week|year|month|morning|evening|night|summer|weekend|other|one\\b)\\w+ (?:${BASE})\\b`, `(?:^|[.!?,;:\\n]\\s*|\\b(?!(?:year|class|grade|stage|unit|room|number|team)\\b)\\w+ )(?:${NUM}|many|several|twenty|thirty|forty|fifty|a hundred|\\d\\d?) (?:student|teacher|friend|book|animal|boy|girl|car|dog|cat|tree|flower|house|game|photo|thing|place|pupil|question|idea|bird|apple|floor|room|window|chair|page|lesson|player|picture|song|shop|bag|ticket|word|rule|reason|problem|mistake|(?:day|week|month|year|hour|minute) ago)\\b(?!-)`, `${CL}(?:i|we|you|they) (?:goes|likes|wants|does|is|says|thinks|needs|loves|plays|lives|makes|takes|comes|gets|eats|sees|knows|looks|works|helps|walks|runs|uses|buys|feels|finds)\\b`, `${CL}(?:i|we|they|he|she) (?:seen|gone|done|eaten|taken|given|written|drunk|broken|forgotten)\\b`, `\\b(?:he|she|it) (?:don'?t|do not|haven'?t|have not)\\b`, `${CL1}(?:my|the|his|her|our|a) (?:\\w+ )?(?:${ONE}) (?:don'?t|do not|haven'?t|have not)\\b`,
     `${CL}(?:the|my|our|their|his|her|these|those|many|some|all|${NUM}) (?:\\w+ )?(?!(?:${MANY}|\\w*(?:ss|us|is|as|ics|news|lens|maths|series|species|always|sometimes|perhaps|besides|states|netherlands))\\b)\\w{3,}s (?:is|was|has)\\b`, `\\bdoes(?:n'?t| not) (?:has|goes|likes|loves|wants|needs|knows|plays|says|makes|takes|comes|gets|eats|sees|looks|works|lives)\\b`, `\\bthere (?:is|was) (?:many|several|${NUM})\\b`, `\\bthere (?:is|was) (?:also |only )?(?:some|a lot of|lots of) (?:\\w+ )?(?!\\w*(?:ss|us|is|ics|news|maths)\\b)\\w{3,}s\\b`,
     `\\b(?:i|it|he|she|we|they) very (?!\\w+ly\\b|much\\b|often\\b|soon\\b)\\w+`, `${CL}(?:i|we|he|she|they) (?:happy|sad|hungry|afraid|angry|nervous|proud|tired)\\b`, `\\b(?:lets?|makes?|made) (?:me|us|him|her) to\\b`,
     `\\b(?:yesterday|last (?:night|week|month|year|summer|winter|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)),? (?:i|we|he|she|they|it|my \\w+|our \\w+) (?:go|am|is|are|play|eat|see|buy|make|take|come|get|visit|watch|meet|find|give|help|swim|cook)\\b`,
@@ -487,7 +606,9 @@
     `\\bmore (?:better|worse|bigger|smaller|easier|faster|taller|nicer|happier|cheaper|older|younger|longer|colder|hotter)\\b`, `\\bmost (?:best|worst|biggest|smallest|easiest|fastest|tallest|nicest|happiest|cheapest|oldest|youngest|longest|coldest|hottest|funniest)\\b`,
     `\\b(?:goed|buyed|taked|eated|runned|finded|bringed|catched|teached|thinked|comed|maked|writed|drinked|swimmed|falled|feeled|gived|getted|sayed|sended|builded|spended|leaved|keeped|hurted|putted|cutted|breaked|losed|telled)\\b`,
     `\\ba (?:apple|orange|egg|umbrella|elephant|hour|old|ice|animal|island|idea|interesting|exciting|amazing|unusual|open|easy|email|uncle|aunt|eleven|eight|elephant|insect|octopus|airport|engineer|artist|actor)\\b`, `\\ban (?:[bcdgjkpqtvwz][a-z]{2,})\\b`,
-    `\\b(?:gave|give|gives|sent|told|showed) to (?:me|us|him|her|them) (?:a|an|the|some|my|his|her)\\b`, `\\b(?:said|say|says|explain|explained) (?:me|us|him|them)\\b`, `\\bi am agree\\b`, `\\b(?:go|went|come|came|goes) to home\\b`, `\\blisten(?:ed|ing)? (?:music|the radio|songs?)\\b`].map(x => new RegExp(x, /^\\ban /.test(x) ? 'g' : 'gi'));   // "an" in small letters only: An is a name
+    `\\b(?:gave|give|gives|sent|told|showed) to (?:me|us|him|her|them) (?:a|an|the|some|my|his|her)\\b`, `\\b(?:said|say|says|explain|explained) (?:me|us|him|them)\\b`, `\\bi am agree\\b`, `\\b(?:go|went|come|came|goes) to home\\b`, `\\blisten(?:ed|ing)? (?:music|the radio|songs?)\\b`,
+    `\\b(?:go|goes|went|going|walk|walks|walked) (?:school|park|beach|zoo|cinema|library|museum|supermarket|market|hospital)\\b`, `\\b(?:am|is|are|was|were|been) (?:broke|wrote|took|gave|ate|drank|saw|did|went|came|knew|fell|spoke|chose|drove|forgot|stole|wore)\\b`,
+    `${CL1}a (?!few\\b|lot\\b)\\w+ (?:have|go|want|say|think|make|take|come|get|eat|see|know|ask|give|find|feel|teach|speak|write|sit|bring|leave|keep|tell|wear|lose|enjoy|become|believe|remember|forget|arrive|begin)\\b`].map(x => new RegExp(x, /^\\ban /.test(x) ? 'g' : 'gi'));   // "an" in small letters only: An is a name
   const slips = t => { const x = String(t || '').replace(/[‘’]/g, "'"); return SLIP.reduce((n, re) => n + (x.match(re) || []).length, 0); };
   /* words and sentences in a typed paragraph (a sentence = 3+ words ending in . ! ? or the end of the text) */
   function paraStats(txt) {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="380" fill="#fff"/>
+<rect x="40.0" y="40.0" width="600.0" height="300.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="265.0" cy="195.0" r="125.0" fill="none" stroke="#0149AF" stroke-width="3"/>
+<circle cx="415.0" cy="195.0" r="125.0" fill="none" stroke="#F08A4B" stroke-width="3"/>
+<text x="205.0" y="58.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="600">multiples of 4</text>
+<text x="475.0" y="58.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="16" font-weight="600">multiples of 6</text>
+<text x="195.0" y="203.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">P</text>
+<text x="340.0" y="203.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">Q</text>
+<text x="485.0" y="203.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">R</text>
+<text x="85.0" y="315.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">S</text>
+</svg>

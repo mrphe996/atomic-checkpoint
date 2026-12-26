@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="190" viewBox="0 0 720 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="190" fill="#fff"/>
+<line x1="35.0" y1="130.0" x2="665.0" y2="130.0" stroke="#222222" stroke-width="2"/>
+<line x1="60.0" y1="120.0" x2="60.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="118.0" y1="120.0" x2="118.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="176.0" y1="120.0" x2="176.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="234.0" y1="120.0" x2="234.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="292.0" y1="120.0" x2="292.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="350.0" y1="120.0" x2="350.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="408.0" y1="120.0" x2="408.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="466.0" y1="120.0" x2="466.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="524.0" y1="120.0" x2="524.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="582.0" y1="120.0" x2="582.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="640.0" y1="120.0" x2="640.0" y2="140.0" stroke="#222222" stroke-width="1.5"/>
+<text x="176.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">8.62</text>
+<text x="466.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">8.72</text>
+<line x1="350.0" y1="68.0" x2="350.0" y2="116.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 346.1 107.9 L 350.0 116.0 L 353.9 107.9 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="350.0" y="60.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<line x1="611.0" y1="68.0" x2="611.0" y2="116.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 607.1 107.9 L 611.0 116.0 L 614.9 107.9 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="611.0" y="60.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="18" font-weight="700">Q</text>
+<text x="670.0" y="166.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">mm</text>
+</svg>

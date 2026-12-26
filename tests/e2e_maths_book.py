@@ -50,6 +50,11 @@ for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '
         pg.wait_for_timeout(2500); pg.screenshot(path=f'/tmp/s{K}_map.png')
         ok(pg.evaluate("!!document.body.innerText.match(/Unit " + SECS[-1].split('-')[0] + " expedition/)"), 'A6b the map shows the unit expedition (the chest of the unit) ahead of the guide')
         pg.evaluate("[...document.querySelectorAll('button')].filter(b => b.textContent.trim() === 'Skip').forEach(b => b.click())"); pg.wait_for_timeout(600)
+        # Core and Practice done: the room goes on with the lesson's thinking questions (without the word "Advanced"); Science answers carry their words under the picture
+        pg.evaluate("(async()=>{ await Core.switchUnit(1); const us = Core.cur(), s = Core.C.sections[0]; s.req.concat(s.prac).forEach(q => { us.items[q.id] = { tries: 1, done: true, ok: true, score: 1 }; }); s.adv.forEach(q => delete us.items[q.id]); location.hash='ex-1-1'; })()"); pg.wait_for_timeout(2500)
+        pg.click('.tp-play'); pg.wait_for_timeout(700)
+        ok(pg.evaluate("document.querySelector('.tp-words').textContent.trim() === Core.C.sections[0].adv[0].tap.show.replace(/^\\* Advanced\\.\\s*/, '').trim() && !/Advanced/.test(document.querySelector('.tp-words').textContent)"), 'A9 after Core and Practice the tap room opens the Advanced questions of the lesson')
+        if K < 10: ok(pg.evaluate("[...document.querySelectorAll('.tp-q .opt svg')].length === document.querySelectorAll('.tp-q .opt .optw').length"), 'A10 every picture answer in Science has its words under it')
         pg.evaluate("(async()=>{ await Core.switchUnit(6); location.hash='test'; })()"); pg.wait_for_timeout(2500)
         pg.evaluate("(b => b && b.click())([...document.querySelectorAll('button, a.btn')].find(b => /start/i.test(b.textContent) && b.offsetParent))"); pg.wait_for_timeout(1800)
         ok(pg.query_selector('.tp-test .opt') is not None, 'A7 the Unit Test shows tap cards')

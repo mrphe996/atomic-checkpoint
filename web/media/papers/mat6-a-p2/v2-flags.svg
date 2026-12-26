@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="825" height="200" viewBox="0 0 825 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="825" height="200" fill="#fff"/>
+<rect x="30.0" y="40.0" width="110.0" height="110.0" rx="0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<rect x="74.0" y="60.0" width="22.0" height="70.0" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<rect x="50.0" y="84.0" width="70.0" height="22.0" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="85.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Switzerland</text>
+<rect x="190.0" y="40.0" width="165.0" height="110.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="272.5" cy="95.0" r="33.0" fill="#DD0035" stroke="#DD0035" stroke-width="0"/>
+<text x="272.5" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Japan</text>
+<rect x="405.0" y="40.0" width="55.0" height="110.0" rx="0" fill="#0149AF" stroke="#0149AF" stroke-width="0"/>
+<rect x="515.0" y="40.0" width="55.0" height="110.0" rx="0" fill="#DD0035" stroke="#DD0035" stroke-width="0"/>
+<rect x="405.0" y="40.0" width="165.0" height="110.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="487.5" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">France</text>
+<text x="432.5" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">blue</text>
+<text x="487.5" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">white</text>
+<text x="542.5" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">red</text>
+<rect x="620.0" y="40.0" width="175.0" height="110.0" rx="0" fill="#DD0035" stroke="#DD0035" stroke-width="0"/>
+<path d="M 620.0 40.0 L 682.0 40.0 L 795.0 150.0 L 733.0 150.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<path d="M 631.0 40.0 L 671.0 40.0 L 784.0 150.0 L 744.0 150.0 Z" fill="#222222" stroke="#222222" stroke-width="0"/>
+<rect x="620.0" y="40.0" width="175.0" height="110.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="707.5" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Trinidad and Tobago</text>
+</svg>

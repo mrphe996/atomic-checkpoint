@@ -1,5 +1,5 @@
-"""Put the Dec 2026 question pictures into Science (and ESL) units.
-Usage: python3 tools/publish_science_figs.py 7 3 [4 …]      (stage, then unit numbers; ESL: stage 27 …)
+"""Put the Dec 2026 question pictures into Science units (ESL: tools/esl_pics.py).
+Usage: python3 tools/publish_science_figs.py 7 3 [4 …]      (stage, then unit numbers)
 Pictures are written in content/authoring/science_figs/s{stage}_u{NN}.py:
   FIGS = {question id: fig}   and/or   rule(q) -> fig | None   (q is the full question, answers included)
 Each picture goes into every copy of the unit: web/content (Practice + public papers), server/private (sealed keys),

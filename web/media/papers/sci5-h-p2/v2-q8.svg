@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="270" fill="#fff"/>
+<rect x="160.0" y="80.0" width="80.0" height="150.0" rx="14" fill="#FFF4A8" stroke="#222222" stroke-width="2"/>
+<rect x="184.0" y="50.0" width="32.0" height="30.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<circle cx="180.0" cy="200.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="210.0" cy="170.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="195.0" cy="130.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="222.0" cy="210.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="176.0" cy="110.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="218.0" cy="105.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">closed bottle</text>
+<rect x="360.0" y="80.0" width="80.0" height="150.0" rx="14" fill="#FFF4A8" stroke="#222222" stroke-width="2"/>
+<rect x="384.0" y="50.0" width="32.0" height="30.0" rx="0" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<circle cx="380.0" cy="200.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="410.0" cy="170.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="395.0" cy="130.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="422.0" cy="210.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="376.0" cy="110.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="418.0" cy="105.0" r="5.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="400.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">open bottle</text>
+<rect x="182.0" y="36.0" width="36.0" height="14.0" rx="0" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<rect x="470.0" y="215.0" width="36.0" height="14.0" rx="0" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="488.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">cap</text>
+</svg>

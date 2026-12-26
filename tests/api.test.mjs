@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import './_standin_keys.mjs';   // no private keys on this machine: made-up ones
 const require = createRequire(import.meta.url);
 process.env.SUPABASE_URL = 'https://fake.supabase.co'; process.env.SUPABASE_ANON_KEY = 'anon'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'service';
 process.env.CRON_SECRET = 'cron'; process.env.BILLING = 'on';
@@ -16,7 +17,6 @@ const challenge = await import(base + 'challenge.js');
 const start = await import(base + 'start-test.js');
 const marking = await import(base + 'marking.js');
 const account = await import(base + 'account.js');
-const signup = await import(base + 'signup.js');
 const weekly = await import('../api/weekly-report.js');
 const { hmac } = await import('../api/_lib/supa.js');
 const content = JSON.parse(fs.readFileSync(new URL('../web/content/stage7-unit03.json', import.meta.url)));
@@ -27,7 +27,7 @@ const PARENT = '00000000-0000-0000-0000-00000000000a', OTHER = '00000000-0000-00
 const KID = '10000000-0000-0000-0000-000000000001';
 function fakeSupabase() {
   const T = { profiles: [{ id: PARENT, role: 'parent', weekly_report: true, display_name: 'Ana' }, { id: OTHER, role: 'parent' }, { id: MARKER, role: 'marker' }],
-    learners: [{ id: KID, parent_id: PARENT, nickname: 'Neutron', stage: 7 }], progress: [], attempts: [], subscriptions: [], consents: [], reports: [], notifications: [], unit_results: [], certificates: [], events: [], deleted: [], test_starts: [], enrolments: [{ learner_id: KID, stage: 7, status: 'active' }] };
+    learners: [{ id: KID, parent_id: PARENT, nickname: 'Neutron', stage: 7 }], progress: [], attempts: [], subscriptions: [], consents: [], reports: [], notifications: [], unit_results: [], certificates: [], events: [], deleted: [], test_starts: [], ai_marks: [], paper_attempts: [], bank_txns: [], challenge_practice: [], weekly_snapshots: [], email_outbox: [], push_subs: [], enrolments: [{ learner_id: KID, stage: 7, status: 'active' }] };
   const tokens = { tA: PARENT, tB: OTHER, tM: MARKER };
   const split = s => { const out = []; let d = 0, cur = ''; for (const ch of s) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
   const cond = (row, c) => { const g = /^(and|or)\((.*)\)$/.exec(c); if (g) return g[1] === 'and' ? split(g[2]).every(x => cond(row, x)) : split(g[2]).some(x => cond(row, x));
@@ -46,6 +46,7 @@ function fakeSupabase() {
     if (u.pathname === '/auth/v1/user') { const id = tokens[(opt.headers.Authorization || '').slice(7)]; return id ? json(200, { id, email: id.slice(-1) + '@test' }) : json(401, {}); }
     if (u.pathname.startsWith('/auth/v1/admin/users/')) { const id = u.pathname.split('/').pop(); if (m === 'DELETE') { T.deleted.push(id); return json(200, {}); } return json(200, { id, email: 'parent@test' }); }
     const t = u.pathname.replace('/rest/v1/', '');
+    if (t === 'rpc/may') return json(200, true);   // the family said yes; tests/test_tutor.mjs and tests/test_signup.mjs cover a no
     if (t === 'rpc/has_subscription') return json(200, T.subscriptions.some(s => s.parent_id === JSON.parse(opt.body).p_parent && ['active', 'trialing'].includes(s.status)));
     const rows = T[t]; if (!rows) return json(404, {});
     if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
@@ -133,7 +134,7 @@ test('public content never contains test answer keys', () => {
 test('account: export and delete need the parent, delete needs the exact confirmation', async () => {
   const { T, f } = fakeSupabase();
   const [s, b] = await account.handle(req('GET', 'tA'), f);
-  assert.equal(s, 200); assert.equal(b.learners.length, 1); assert.ok('attempts' in b && 'progress' in b);
+  assert.equal(s, 200); assert.equal(b.learners.length, 1); for (const t of ['attempts', 'progress', 'consents', 'paper_attempts', 'email_outbox', 'ai_marks']) assert.ok(t in b, t);
   assert.equal((await account.handle(req('POST', 'tA', { confirm: 'yes' }), f))[0], 400);
   assert.equal((await account.handle(req('POST', 'tA', { confirm: 'DELETE MY ACCOUNT' }), f))[0], 200);
   assert.deepEqual(T.deleted, [PARENT]);
@@ -144,27 +145,6 @@ test('weekly report: cron secret required; only opted-in parents; dry run withou
   assert.equal((await weekly.handle(req('GET', 'nope'), f))[0], 401);
   const [s, b] = await weekly.handle({ method: 'GET', headers: { authorization: 'Bearer cron' } }, f);
   assert.equal(s, 200); assert.equal(b.dryRun, true); assert.equal(b.preview.length, 1); assert.match(b.preview[0].text, /Neutron/);
-});
-
-test('signup: a student creates a confirmed account with school, grade and an optional parent email', async () => {
-  const { T, f: fake } = fakeSupabase(); const seen = [];
-  const f = async (url, init) => { if (String(url).endsWith('/auth/v1/admin/users')) { const b = JSON.parse(init.body); seen.push(b); const dup = b.email === 'taken@school.org';
-    return new Response(JSON.stringify(dup ? { msg: 'A user with this email address has already been registered' } : { id: 'stud-' + seen.length }), { status: dup ? 422 : 200 }); } return fake(url, init); };
-  const y = new Date().getFullYear(); const ok = { name: 'Bao  Tran', email: 'Bao@School.org', password: 'password123', birthYear: y - 12, grade: 'Year 7', country: 'VN', schoolId: 5, parentEmail: 'Mum@Family.org' };
-  const call = (b) => signup.handle({ method: 'POST', headers: {}, body: b }, f);
-  assert.equal((await call({ ...ok, email: 'bad' }))[1].error, 'bad_email');
-  assert.equal((await call({ ...ok, password: 'short' }))[1].error, 'weak_password');
-  assert.equal((await call({ ...ok, name: 'A' }))[1].error, 'bad_name');
-  assert.equal((await call({ ...ok, birthYear: undefined }))[1].error, 'bad_birth_year');
-  assert.equal((await call({ ...ok, parentEmail: 'nope' }))[1].error, 'bad_parent_email');
-  const [s1] = await call(ok); assert.equal(s1, 201);
-  assert.equal(seen.at(-1).email_confirm, true); assert.equal(seen.at(-1).user_metadata.role, 'student'); assert.equal(seen.at(-1).email, 'bao@school.org');
-  const l = T.learners.find(x => x.user_id === 'stud-' + seen.length);
-  assert.deepEqual([l.nickname, l.certificate_name, l.school_id, l.grade, l.parent_email, l.consent_status], ['Bao', 'Bao Tran', 5, 'Year 7', 'mum@family.org', 'not_required']);
-  const [s2] = await call({ ...ok, email: 'solo@school.org', parentEmail: '', schoolId: null, schoolOther: 'Home school' }); assert.equal(s2, 201);
-  const l2 = T.learners.find(x => x.user_id === 'stud-' + seen.length); assert.equal(l2.parent_email, null); assert.equal(l2.school_other, 'Home school');
-  assert.equal((await call({ ...ok, email: 'taken@school.org' }))[1].error, 'email_taken');
-  process.env.DIRECT_SIGNUP = 'off'; try { assert.equal((await call(ok))[0], 404); } finally { delete process.env.DIRECT_SIGNUP; }
 });
 
 test('submit-test: a student can submit for themself only after parental consent', async () => {
@@ -287,7 +267,7 @@ test('admin: only admins; key overrides and withdrawn questions change the marki
 test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords as fallback, unsure test marks go to a teacher', async () => {
   const aiMark = await import(base + 'ai-mark.js');
   const s8 = JSON.parse(fs.readFileSync(new URL('../web/content/stage8-unit07.json', import.meta.url)));
-  const q = s8.sections[0].adv.find(x => x.type === 'para');
+  const q = s8.sections[0].ext.find(x => x.type === 'para');
   const { T, f: db } = fakeSupabase(); T.ai_marks = []; T.testers = [{ learner_id: KID }]; T.subscriptions.push({ parent_id: PARENT, status: 'active', provider_subscription_id: 'sub_1' }); T.enrolments.push({ learner_id: KID, stage: 8, method: 'free', status: 'active' });
   let calls = [], reply = { points: q.rubric.map(() => true), feedback: 'Well explained.', confidence: 0.95 };
   const f = async (url, opt) => { if (String(url).startsWith('https://api.anthropic.com/')) { calls.push(JSON.parse(opt.body)); return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: JSON.stringify(reply) }] }) }; } return db(url, opt); };
@@ -352,7 +332,7 @@ test('challenge: practice marks one question with its solution, keeps the first 
 });
 
 test('every Maths stage (course keys 13–19) and the challenge papers are known to the server', async () => {
-  const { f } = fakeSupabase();
+  const { T, f } = fakeSupabase(); T.testers = [{ learner_id: KID }];   // a tester: no order, level or course stands in the way
   for (const u of ['stage13-final', 'stage14-unit01', 'stage15-final', 'stage16-unit02', 'stage17-final', 'stage18-unit03', 'stage19-final', 'ch-olympiad']) {
     const [s, r] = await start.handle(req('POST', 'tA', { learnerId: KID, unit: u, form: u.includes('unit') ? 'A' : u.startsWith('ch-') ? '01' : '01' }), f);
     assert.equal(s, 200, u + ' ' + JSON.stringify(r));

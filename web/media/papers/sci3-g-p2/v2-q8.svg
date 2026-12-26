@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="270" fill="#fff"/>
+<path d="M60 220 Q60 60 220 60 Q380 60 380 220" fill="#EEF7FF" stroke="#222222" stroke-width="2"/>
+<line x1="30.0" y1="220.0" x2="570.0" y2="220.0" stroke="#222222" stroke-width="3"/>
+<ellipse cx="130.0" cy="205.0" rx="28.0" ry="12.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="138.0" cy="210.0" r="6.0" fill="#FBD9E1" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="215.0" cy="205.0" rx="28.0" ry="12.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="223.0" cy="210.0" r="6.0" fill="#FBD9E1" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="300.0" cy="205.0" rx="28.0" ry="12.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="308.0" cy="210.0" r="6.0" fill="#FBD9E1" stroke="#222222" stroke-width="1.5"/>
+<rect x="212.0" y="85.0" width="16.0" height="80.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="215.0" y="117.0" width="10.0" height="45.0" rx="0" fill="#FBD9E1" stroke="#FBD9E1" stroke-width="2"/>
+<circle cx="220.0" cy="170.0" r="13.0" fill="#FBD9E1" stroke="#222222" stroke-width="1.5"/>
+<text x="265.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">18 °C</text>
+<rect x="462.0" y="85.0" width="16.0" height="80.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="465.0" y="150.0" width="10.0" height="12.0" rx="0" fill="#FBD9E1" stroke="#FBD9E1" stroke-width="2"/>
+<circle cx="470.0" cy="170.0" r="13.0" fill="#FBD9E1" stroke="#222222" stroke-width="1.5"/>
+<text x="520.0" y="125.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">4 °C</text>
+<text x="220.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">inside the tunnel</text>
+<text x="470.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">outside</text>
+</svg>

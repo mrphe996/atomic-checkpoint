@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="240" viewBox="0 0 540 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="540" height="240" fill="#fff"/>
+<rect x="40.0" y="80.0" width="130.0" height="70.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="105.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">shape S</text>
+<rect x="250.0" y="40.0" width="44.0" height="44.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="294.0" y="40.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="338.0" y="40.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="382.0" y="40.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="426.0" y="40.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="470.0" y="40.0" width="44.0" height="44.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="250.0" y="84.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="294.0" y="84.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="338.0" y="84.0" width="44.0" height="44.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="382.0" y="84.0" width="44.0" height="44.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="426.0" y="84.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="470.0" y="84.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="250.0" y="128.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="294.0" y="128.0" width="44.0" height="44.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="338.0" y="128.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="382.0" y="128.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="426.0" y="128.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="470.0" y="128.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="250.0" y="172.0" width="44.0" height="44.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<rect x="294.0" y="172.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="338.0" y="172.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="382.0" y="172.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="426.0" y="172.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="470.0" y="172.0" width="44.0" height="44.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="272.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="316.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<text x="360.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">C</text>
+<text x="404.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">D</text>
+<text x="448.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">E</text>
+<text x="492.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">F</text>
+<text x="236.0" y="67.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">1</text>
+<text x="236.0" y="111.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">2</text>
+<text x="236.0" y="155.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">3</text>
+<text x="236.0" y="199.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">4</text>
+<line x1="382.0" y1="8.0" x2="382.0" y2="228.0" stroke="#DD0035" stroke-width="3" stroke-dasharray="8 6"/>
+</svg>

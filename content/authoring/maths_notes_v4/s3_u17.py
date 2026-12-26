@@ -64,10 +64,10 @@ NOTES[(17, "17.1")] = L(
       "Line of symmetry: halves match.",
       "Square 4, rectangle 2."),
     stops=[
-        (0, mcq("m3u17s1k01", "Before you read on: the wings match because…", [("the fold is a line of symmetry", True, ""), ("the paper is red", False, "")], "", "")),
+        (0, mcq("m3u17s1k01", "Before you go on: the wings match because…", [("the fold is a line of symmetry", True, ""), ("the paper is red", False, "")], "", "")),
         (4, num("m3u17s1k02", "Sides on a hexagon?", 6, "", "")),
-        (9, num("m3u17s1k03", "Lines in the letter A?", 1, "", "")),
-        (14, num("m3u17s1k04", "Quick check: lines in a rectangle?", 2, "", "")),
+        (9, num("m3u17s1k03", "How many lines of symmetry does the letter A have?", 1, "Think of folding: in which ways do the two halves fit exactly?", "Only the fold straight down the middle fits: 1 line.", errs=[(3, "An A has 3 lines when you write it. But how many folds fit exactly?"), (2, "Fold it across the middle: the halves do not fit.")])),
+        (14, num("m3u17s1k04", "Quick check: how many lines of symmetry does a rectangle have? (Not a square.)", 2, "Think of folding: in which ways do the two halves fit exactly?", "It folds from top to bottom and from side to side: 2 lines.", errs=[(4, "Fold a sheet of paper along its diagonal: the halves do not fit. Only a square has 4.")])),
     ],
     practice={
         "req": [
@@ -164,9 +164,9 @@ NOTES[(17, "17.2")] = L(
       "Use multiples to find later items.",
       "Symmetrical: matches on both sides."),
     stops=[
-        (0, mcq("m3u17s2k01", "Before you read on: the 10th bead?", [("red", True, ""), ("blue", False, "")], "", "")),
-        (4, num("m3u17s2k02", "How long is the repeating unit?", 3, "", "")),
-        (9, mcq("m3u17s2k03", "The 12th bead?", [("blue", True, ""), ("red", False, "")], "", "")),
+        (0, mcq("m3u17s2k01", "Mia makes a necklace: red, blue, blue, again and again. You can see the first 9 beads. What colour is the 10th bead?", [("red", True, ""), ("blue", False, "Bead 9 ends a group. Which colour starts the next group?")], "After red, blue, blue the pattern starts again.", "3 times red, blue, blue is 9 beads. Bead 10 starts again: red.", fig={'kind': 'cells', 'cells': [[0, 0, '#F4A6A6', 'R'], [1, 0, '#9EC1F2', 'B'], [2, 0, '#9EC1F2', 'B'], [3, 0, '#F4A6A6', 'R'], [4, 0, '#9EC1F2', 'B'], [5, 0, '#9EC1F2', 'B'], [6, 0, '#F4A6A6', 'R'], [7, 0, '#9EC1F2', 'B'], [8, 0, '#9EC1F2', 'B']], 'cols': 9, 'rows': 1})),
+        (4, num("m3u17s2k02", "The beads go red, blue, blue, red, blue, blue, red, blue, blue. How many beads are in the repeating unit?", 3, "Where does the pattern start again?", "Red, blue, blue. Then it starts again: 3 beads.", errs=[(2, "There are two colours. How many beads come before the pattern starts again?"), (9, "Those are all the beads. How many come before the pattern starts again?")], fig={'kind': 'cells', 'cells': [[0, 0, '#F4A6A6', 'R'], [1, 0, '#9EC1F2', 'B'], [2, 0, '#9EC1F2', 'B'], [3, 0, '#F4A6A6', 'R'], [4, 0, '#9EC1F2', 'B'], [5, 0, '#9EC1F2', 'B'], [6, 0, '#F4A6A6', 'R'], [7, 0, '#9EC1F2', 'B'], [8, 0, '#9EC1F2', 'B']], 'cols': 9, 'rows': 1})),
+        (9, mcq("m3u17s2k03", "The beads go red, blue, blue, again and again. You can see the first 9 beads. What colour is the 12th bead?", [("blue", True, ""), ("red", False, "Red starts each group: beads 1, 4, 7 and 10.")], "Go on after bead 9: bead 10, bead 11, bead 12.", "4 times red, blue, blue is 12 beads. Bead 12 ends a group: blue.", fig={'kind': 'cells', 'cells': [[0, 0, '#F4A6A6', 'R'], [1, 0, '#9EC1F2', 'B'], [2, 0, '#9EC1F2', 'B'], [3, 0, '#F4A6A6', 'R'], [4, 0, '#9EC1F2', 'B'], [5, 0, '#9EC1F2', 'B'], [6, 0, '#F4A6A6', 'R'], [7, 0, '#9EC1F2', 'B'], [8, 0, '#9EC1F2', 'B']], 'cols': 9, 'rows': 1})),
         (14, mcq("m3u17s2k04", "Quick check: unit of ● ● ■ ● ● ■?", [("● ● ■", True, ""), ("● ■", False, "")], "", "")),
     ],
     practice={

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="215" viewBox="0 0 600 215" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="215" fill="#fff"/>
+<rect x="40.0" y="10.0" width="130.0" height="65.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="170.0" y="10.0" width="390.0" height="65.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="105.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">robin</text>
+<line x1="200.0" y1="21.0" x2="200.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="213.0" y1="21.0" x2="213.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="226.0" y1="21.0" x2="226.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="239.0" y1="21.0" x2="239.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="194.0" y1="55.0" x2="248.0" y2="29.0" stroke="#222222" stroke-width="3"/>
+<line x1="280.0" y1="21.0" x2="280.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="293.0" y1="21.0" x2="293.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="306.0" y1="21.0" x2="306.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="319.0" y1="21.0" x2="319.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="274.0" y1="55.0" x2="328.0" y2="29.0" stroke="#222222" stroke-width="3"/>
+<line x1="360.0" y1="21.0" x2="360.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="373.0" y1="21.0" x2="373.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<line x1="386.0" y1="21.0" x2="386.0" y2="63.0" stroke="#222222" stroke-width="3"/>
+<rect x="40.0" y="75.0" width="130.0" height="65.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="170.0" y="75.0" width="390.0" height="65.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="105.0" y="115.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">crow</text>
+<line x1="200.0" y1="86.0" x2="200.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<line x1="213.0" y1="86.0" x2="213.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<line x1="226.0" y1="86.0" x2="226.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<line x1="239.0" y1="86.0" x2="239.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<line x1="194.0" y1="120.0" x2="248.0" y2="94.0" stroke="#222222" stroke-width="3"/>
+<line x1="280.0" y1="86.0" x2="280.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<line x1="293.0" y1="86.0" x2="293.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<line x1="306.0" y1="86.0" x2="306.0" y2="128.0" stroke="#222222" stroke-width="3"/>
+<rect x="40.0" y="140.0" width="130.0" height="65.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="170.0" y="140.0" width="390.0" height="65.0" rx="0" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="105.0" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">dove</text>
+<line x1="200.0" y1="151.0" x2="200.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="213.0" y1="151.0" x2="213.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="226.0" y1="151.0" x2="226.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="239.0" y1="151.0" x2="239.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="194.0" y1="185.0" x2="248.0" y2="159.0" stroke="#222222" stroke-width="3"/>
+<line x1="280.0" y1="151.0" x2="280.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+</svg>

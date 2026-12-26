@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="350" fill="#fff"/>
+<circle cx="170.0" cy="170.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="222.0" cy="200.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="170.0" cy="230.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="118.0" cy="200.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="118.0" cy="140.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="170.0" cy="110.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="222.0" cy="140.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="170.0" cy="170.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="222.0" cy="200.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="170.0" cy="230.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="118.0" cy="200.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="118.0" cy="140.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="170.0" cy="110.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="222.0" cy="140.0" r="24.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="530.0" cy="230.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="478.0" cy="140.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="582.0" cy="140.0" r="28.5" fill="none" stroke="#DD0035" stroke-width="4"/>
+<circle cx="530.0" cy="170.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<circle cx="582.0" cy="200.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<circle cx="530.0" cy="230.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<circle cx="478.0" cy="200.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<circle cx="478.0" cy="140.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<circle cx="530.0" cy="110.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<circle cx="582.0" cy="140.0" r="21.0" fill="#fff" stroke="#8A8A8A" stroke-width="7"/>
+<text x="170.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">healthy lung</text>
+<text x="530.0" y="290.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">stone cutter's lung</text>
+<circle cx="120.0" cy="325.0" r="10.0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="136.0" y="330.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">air sac, thin wall</text>
+<circle cx="300.0" cy="325.0" r="9.0" fill="#fff" stroke="#8A8A8A" stroke-width="5"/>
+<text x="316.0" y="330.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">thick scarred wall</text>
+<line x1="470.0" y1="325.0" x2="500.0" y2="325.0" stroke="#DD0035" stroke-width="4"/>
+<text x="508.0" y="330.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">capillary with blood</text>
+<text x="360.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Air sacs (alveoli) and capillaries, drawn to the same scale</text>
+</svg>

@@ -137,7 +137,7 @@ W decompose | slowly break down naturally | 🍂
 W biodegradable | can break down naturally | 🍃
 W bamboo | a tall plant with hard, hollow stems | 🎋
 W container | a box or pot for keeping things in | 🫙
-G Verbs followed by the -ing form | Some verbs are followed by the -ing form, not the to-infinitive: avoid, consider, discuss, feel like, give up, imagine, keep, mention, spend time, stop, suggest. | Avoid buying single-use plastic. · Have you considered trying a shampoo bar? · We gave up using plastic bags. · My brother suggested making our own juice.
+G Verbs followed by the -ing form | Some verbs are followed by the -ing form, not the to-infinitive: avoid, consider, discuss, feel like, give up, imagine, keep, mention, spend time, suggest. Stop is special: stop buying = not buy any more; stop to buy = make a stop in order to buy something. | Avoid buying single-use plastic. · Have you considered trying a shampoo bar? · We gave up using plastic bags. · My brother suggested making our own juice.
 g Avoid ___ single-use plastic. (buy) | buying | to buy, buy | avoid + -ing
 g Have you considered ___ a bamboo toothbrush? (try) | trying | to try, try | consider + -ing
 g We gave up ___ plastic bags. (use) | using | to use, use | give up + -ing

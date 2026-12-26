@@ -1,0 +1,338 @@
+@ stage3-unit01 1.1 O1
+? Prediction | Dan draws three things on Monday. He draws them again a week later. Which change shows a living thing?
+H Many things can move or get wet. What can only a living thing do by itself?
+R Living things grow. New leaves show that the plant is growing. A thing that is not alive can be moved or get wet too.
+- It is in a new place. | Wind or a hand can move a thing that is not alive. | 💨
+= It has two new leaves. | Correct. Growing new leaves shows that it is alive. | 🌱
+- It is wet. | Rain can make a rock wet too. | 🌧️
+? Reasoning | Ella finds a dry, brown seed. It does not move. How can she find out if it is alive?
+H Think about what a living seed can do when it gets what it needs.
+R A living seed can start to grow when it gets water and warmth. Its colour and its sound do not tell us.
+- Shake it and listen | A stone makes a sound too. Think about what a seed can do. | 🔊
+- Look at its colour | Living things can be brown or green. Colour does not tell us. | 🎨
+= Plant it, water it and wait | Correct. If it grows, it is alive. | 💧
+
+@ stage3-unit01 1.2 O2
+? Prediction | A goat eats all the flowers on a plant. It does not touch the other parts. What will this plant not make now?
+H What does each part of a plant do? Which job is done by the flowers?
+R Flowers make the seeds. With no flowers, the plant cannot make seeds. It still has its leaves and roots.
+= Seeds | Correct. Flowers make seeds. | 🌰
+- Food | Leaves make the food, and the leaves are still there. | 🍃
+- Roots | The roots are still in the soil. | 🥕
+? Reasoning | Put your finger on the soil. Follow the water up to a leaf. Which way does the water go?
+H Which part is in the soil? Which part holds up the leaves?
+R Roots take in water from the soil. The stem carries the water up to the leaves.
+- leaf, then stem, then roots | That is the way down. Start in the soil. | @arrowdown
+= roots, then stem, then leaf | Correct. Water goes in at the roots and up the stem. | ⬆️
+- flower, then leaf, then roots | The flower is not in the soil. Which part is? | 🌸
+
+@ stage3-unit01 1.3 O3
+? Data | Three plants get the same water. Look at the table. A new plant gets 6 hours of light each day. How tall could it be?
+D Light each day;Height | 2 hours;4 cm | 5 hours;10 cm | 8 hours;16 cm
+H Is 6 hours more than 5 hours? Is it less than 8 hours?
+R 6 hours is between 5 hours and 8 hours. So the height should be between 10 cm and 16 cm. 12 cm fits the pattern.
+- 3 cm | That is shorter than the plant with 2 hours of light. | 🤏
+= 12 cm | Correct. 12 cm is between 10 cm and 16 cm. | 🌱
+- 25 cm | That is taller than the plant with 8 hours of light. | 🌳
+? Prediction | A seedling grows in a dark box. The only hole is in the top. Light comes in there. Which way will the seedling grow?
+H Where does the light come from?
+R Plants grow towards the light. The light comes from the top, so the seedling grows up to the hole.
+- To the left | There is no light on the left side of the box. | ⬅️
+- To the right | There is no light on the right side of the box. | ➡️
+= Straight up | Correct. It grows towards the light. | ⬆️
+
+@ stage3-unit01 1.4 O4
+? Data | Mia has three plants of the same kind. Look at the table. What does it show?
+D Water each day;New leaves | none;0 | a little;6 | a lot;2
+H Which plant grew the most new leaves? Was it the one with the most water?
+R The plant with a little water grew the most leaves. A lot of water was not better. Too much water can hurt a plant.
+- More water is always better. | The plant with a lot of water has only 2 new leaves. | 🌊
+= Too much water is not good. | Correct. A little water gave more leaves than a lot. | 💧
+- Plants do not need water. | The plant with no water has no new leaves. | 🌵
+? Reasoning | Plant A is in a warm room and gets water. Plant B is in a cold room and gets no water. Plant B dies. Tom says, “The cold did it.” Why can we not be sure?
+H How many things are different for the two plants?
+R Two things are different: warmth and water. Plant B may have died because it had no water. Tom should change only one thing.
+= Plant B also had no water. | Correct. We do not know if it was the cold or no water. | 🏜️
+- Plant A is bigger. | We do not know that. Look at what each plant gets. | 🌳
+- All plants like the cold. | Most plants grow best when it is warm. | ❄️
+
+@ stage3-unit02 2.1 O1
+? Prediction | A round bowl has a round bead and some water in it. You tip them into a square box. What is square now?
+H Which one takes the shape of its box? Which one keeps its own shape?
+R Water is a liquid. It takes the shape of the box. The bead is a solid, so it keeps its own shape.
+- The bead | The bead is a solid. A solid keeps its shape. | ⚪
+= The water | Correct. A liquid takes the shape of its box. | 💧
+- The bead and the water | Only one of them can change its shape. Think about the solid. | 🟰
+? Reasoning | Paper is stuck inside the bottom of a glass. You push the glass straight down into water, top side down. The paper stays dry. Why?
+H The glass looks empty. Is there really nothing in it?
+R The glass is full of air. Air is a gas and it takes up space. The air keeps the water away from the paper.
+- The glass drinks the water. | Glass does not take in water. | 🥛
+- Paper never gets wet. | Paper gets wet very easily. Something keeps the water away. | 📄
+= Air in the glass keeps the water out. | Correct. Air takes up space. | 🌬️
+
+@ stage3-unit02 2.2 O2
+? Prediction | Peas stay in a sieve. Flour falls through. Leo makes every hole wider than a pea. What stays in the sieve now?
+H Can a pea go through a hole that is wider than the pea?
+R The holes are wider than the peas, so the peas fall through. Flour is smaller, so it falls through too. Nothing stays.
+= Nothing | Correct. The peas and the flour both fall through. | ⭕
+- Only the peas | The holes are wider than the peas now. | 🫛
+- Only the flour | Flour is smaller than a pea. It falls through too. | 🌾
+? Reasoning | Red beads and blue beads are mixed. All the beads are the same size. Why can a sieve not separate them?
+H A sieve looks at only one thing. What is it?
+R A sieve separates things by size. All the beads are the same size, so they all stay or they all fall through.
+- They are not heavy. | A sieve does not work by weight. | 🪶
+- They are round. | Peas are round too, and a sieve can separate peas from rice. | ⚪
+= They are the same size. | Correct. A sieve needs different sizes. | 🟰
+
+@ stage3-unit02 2.3 O3
+? Prediction | A cup of water weighs 100 g. You stir in 5 g of sugar. The sugar dissolves and you cannot see it. What do the cup of water and sugar weigh now?
+H You cannot see the sugar. Has it gone away, or is it still in the water?
+R The sugar is still in the water. 100 g of water and 5 g of sugar make 105 g.
+- 95 g | Nothing was taken out of the cup. | 📉
+- 100 g | You put 5 g of sugar in. Is the sugar still there? | 🟰
+= 105 g | Correct. The sugar is still in the water. | 📈
+? Reasoning | Grandpa stirs sugar into his lemonade until he cannot see the sugar. The lemonade at the top is sweet. The lemonade at the bottom is sweet too. What does this tell you?
+H If the sugar was in only one place, would every part taste sweet?
+R Every part tastes sweet, so there is sugar in every part. When sugar dissolves, it spreads through all of the drink.
+= The sugar is in all of the lemonade. | Correct. It has spread through the lemonade. | 🫧
+- The sugar is only at the bottom. | The top tastes sweet too. | @arrowdown
+- The sugar has gone. | Then the lemonade would not be sweet. | 🚫
+
+@ stage3-unit02 2.5 O5
+? Prediction | A rock is made of sand and salt. You crush it, stir it into water and filter it. What is left on the filter paper?
+H Which one dissolves in water? Which one does not?
+R Salt dissolves, so it goes through the paper with the water. Sand does not dissolve, so it stays on the paper.
+- The salt | Salt dissolves. It goes through with the water. | 🧂
+= The sand | Correct. Sand does not dissolve, so it stays on the paper. | 🏖️
+- Nothing | One of them does not dissolve. | ⭕
+? Reasoning | Iron bits and sand are mixed. A magnet pulls out the iron bits. The sand stays. Why?
+H Think about what a magnet can pull.
+R A magnet pulls iron. Sand has no iron in it, so the magnet cannot pull it.
+- The sand is too small. | A magnet can pull very small bits of iron. | 🤏
+- The sand is too heavy. | One grain of sand is very light. | 🪨
+= A magnet does not pull sand. | Correct. Sand is not magnetic. | 🧲
+
+@ stage3-unit03 3.1 O1
+? Prediction | A torch is on the left of a box. The shadow is on the right. You move the torch to the right of the box. Where is the shadow now?
+H The box blocks the light. Which side gets no light now?
+R The shadow is always on the side away from the light. The torch is on the right, so the shadow is on the left.
+= On the left | Correct. It is on the side away from the torch. | ⬅️
+- On the right | The torch lights that side now. | ➡️
+- There is no shadow | The box still blocks the light. | 🚫
+? Reasoning | A shadow on the wall is a dark circle. It has a bright hole in the middle. What made it?
+H Where can the light go through? Where is it blocked?
+R Light goes through the hole in the ring and makes the bright part. The ring blocks the light around it.
+- A coin | A coin has no hole. Its shadow is dark in the middle. | 🪙
+= A ring | Correct. Light goes through the hole. | 💍
+- A ball | A ball has no hole. Its shadow is dark in the middle. | ⚽
+
+@ stage3-unit03 3.2 O2
+? Data | Ana measures the shadow of a stick in the morning. Look at the table. How long could the shadow be at 12 o’clock?
+D Time;Shadow | 9 o’clock;60 cm | 10 o’clock;45 cm | 11 o’clock;35 cm
+H What happens to the shadow each hour? The Sun is highest at midday.
+R The shadow gets shorter every hour until midday. At 12 o’clock it should be shorter than 35 cm.
+- 50 cm | The shadow is already shorter than that at 10 o’clock. | 🔙
+- 70 cm | The shadow gets shorter in the morning, not longer. | 📈
+= 30 cm | Correct. It is a little shorter than 35 cm. | 📉
+? Prediction | A lamp makes a shadow of a toy on the wall. The lamp and the wall stay still. You move the toy from the lamp to the wall. What happens to the shadow?
+H When is a shadow biggest: near the lamp or far from the lamp?
+R The shadow is big when the toy is near the lamp. The toy moves away from the lamp, so the shadow gets smaller.
+- It gets bigger. | That happens when the toy goes near the lamp. | 🐘
+= It gets smaller. | Correct. The toy is further from the lamp. | 🐭
+- It stays the same. | Move your hand away from a torch. Does the shadow change? | 🟰
+
+@ stage3-unit03 3.3 O3
+? Prediction | You look at a toy through a clear sheet. Then you put thick card between the sheet and the toy. What do you see now?
+H Can light from the toy go through thick card?
+R Light goes through the clear sheet, but not through the card. You see the card, and the card hides the toy.
+- The toy | The card is in front of the toy now. | 🧸
+- The toy and the card | Light from the toy cannot go through the card. | 🟰
+= The card | Correct. The card is opaque, so it hides the toy. | 📄
+? Reasoning | You can see a spoon through a glass of clean water. You stir in a lot of soil. Now you cannot see the spoon. Why?
+H What do the bits of soil do to the light?
+R The bits of soil in the water block the light. The muddy water is not transparent any more.
+= The soil blocks the light. | Correct. Muddy water is not transparent. | 🟤
+- The spoon dissolved. | A metal spoon does not dissolve in water. | 🫧
+- The glass got thicker. | The glass did not change. What did you put in? | 🥛
+
+@ stage3-unit03 3.4 O4
+? Prediction | A little light comes through one sheet of tissue paper. You put ten sheets together. How much light comes through now?
+H Each sheet stops some of the light.
+R Every sheet blocks some light. Ten sheets block more than one sheet, so less light comes through.
+- More light | Each sheet stops some light. It does not make light. | 🔆
+= Less light | Correct. Ten sheets block more light than one. | 🔅
+- The same light | Each new sheet stops a little more light. | 🟰
+? Reasoning | A shop wants a window that lets in light. But nobody must see in. Clear glass is the wrong choice. Why?
+H Clear glass does one of the two jobs. Which job can it not do?
+R Clear glass is transparent. It lets in light, but people can see in too. A translucent window does both jobs.
+- It keeps the light out. | Clear glass lets the light in. | 🌑
+- It is too cold. | The shop does not ask about cold. Read the two jobs again. | 🧊
+= People can see in. | Correct. Clear glass is transparent. | 👀
+
+@ stage3-unit04 4.1 O1
+? Prediction | Sam runs a race. His heart beats very fast. Then he sits down and rests for ten minutes. What does his heart do?
+H Do his muscles need as much blood when he rests?
+R When Sam rests, his muscles need less blood. So his heart beats more slowly again.
+= It beats more slowly. | Correct. His muscles need less blood now. | 🐢
+- It beats faster. | That happens when he runs. | 🏃
+- It stops. | Your heart beats all the time, even when you sleep. | 🛑
+? Reasoning | When you run, you breathe faster too. Why?
+H What do your lungs take in? What do your muscles need when they work hard?
+R Your muscles work hard when you run. They need more oxygen from the air. So your lungs take in more air.
+- To make you cold | You get warm when you run. Think about your lungs. | ❄️
+= To take in more air | Correct. Your body needs more oxygen. | 🫁
+- To help you think | Your brain does the thinking. What do your lungs do? | 💭
+
+@ stage3-unit04 4.2 O2
+? Reasoning | A bat can fly. It has fur. It feeds its babies milk. Which group is it in?
+H Many animals can fly. Look at the other two clues.
+R Fur and milk tell us that a bat is a mammal. Flying does not make it a bird. Birds have feathers.
+- Birds | A bird has feathers. A bat has fur. | 🐦
+- Insects | An insect does not have fur and milk. | 🦋
+= Mammals | Correct. Mammals have fur and feed their babies milk. | 🐄
+? Prediction | A tadpole has a tail. Now it has two back legs too. What will it get next?
+H Think of a grown-up frog. How many legs does it have?
+R The tadpole gets front legs next. Then its tail gets smaller and it is a little frog.
+= Front legs | Correct. Soon it will look like a little frog. | 🐸
+- Feathers | Frogs do not have feathers. | 🪶
+- A shell | Frogs do not have a shell. | 🐚
+
+@ stage3-unit04 4.3 O3
+? Prediction | grass → rabbit → fox. Many new foxes come to live in the field. What happens to the rabbits at first?
+H What do foxes eat?
+R Foxes eat rabbits. More foxes eat more rabbits, so there are fewer rabbits.
+- There are more rabbits. | Foxes eat rabbits. Do more foxes help them? | 📈
+= There are fewer rabbits. | Correct. More foxes eat more rabbits. | 📉
+- There are no plants. | Fewer rabbits eat less grass, not more. | 🌾
+? Reasoning | A mouse eats seeds. An owl eats the mouse. The owl never eats seeds. How does energy from the seeds get to the owl?
+H Follow the food one step at a time.
+R The seeds give energy to the mouse. The owl eats the mouse and gets energy from it. Energy goes along the food chain.
+- The owl sits in the Sun. | Only plants use sunlight to make food. | ☀️
+- The seeds fall on the owl. | Food gives energy when it is eaten. | 🌰
+= The mouse gives it to the owl. | Correct. The owl gets it when it eats the mouse. | 🐭
+
+@ stage3-unit04 4.4 O4
+? Reasoning | Two rows of footprints are in old rock. Row A is big and deep. Row B is small and not deep. What do the footprints tell us?
+H What size of foot makes a big print? What makes a print deep?
+R A big, heavy animal makes big, deep prints. Footprints do not show colour or sound.
+= Animal A was bigger. | Correct. Big, deep prints come from a big, heavy animal. | 🐘
+- Animal A was brown. | A footprint does not show colour. | 🟫
+- Animal A was loud. | A footprint does not tell us about sound. | 🔊
+? Prediction | A shell is in mud. The mud slowly turns to rock. Then water takes the shell away. What is in the rock now?
+H Think of a shell that you press into play dough. What do you see when you take it out?
+R The shell has gone, but the rock keeps its shape. A shape like this in rock is a fossil too.
+- Nothing | The mud was pressed round the shell. What does that leave? | ⭕
+- A living shell | The animal died a very long time ago. | 🐌
+= The shape of the shell | Correct. The rock keeps the shape. | 🐚
+
+@ stage3-unit05 5.1 O1
+? Prediction | A toy car rolls to the right. You give it a small push to the left. What does the car do first?
+H Your push goes against the way the car moves.
+R The push goes the other way, so it slows the car down. A big push can make it stop or go back.
+- It goes faster. | A push from behind makes it go faster. This push comes from the front. | 🚀
+= It slows down. | Correct. The push goes against the car. | 🐢
+- It turns into a big car. | A push can change how it moves, not make it bigger. | 🚙
+? Reasoning | Lan pushes a heavy box. It does not move. Ben helps her and pushes the same way. Now the box moves. Why?
+H Did the box change? What changed?
+R Two pushes the same way make a bigger force. The bigger force moves the box.
+- The box is lighter now. | The box did not change. | 🪶
+- Ben pushes the other way. | Read again. They both push the same way. | ⬅️
+= Two pushes make a bigger force. | Correct. Together they push harder. | 💪
+
+@ stage3-unit05 5.2 O2
+? Prediction | You roll a ball along a table. It goes off the edge. Where does it go?
+H The ball is still moving along. What pulls it when the table is not under it?
+R The ball still moves along, but gravity pulls it down. So it goes along and down to the floor.
+= Along and down | Correct. Gravity pulls it down as it moves. | @falledge
+- Straight along, in the air | The table does not hold it up now. What pulls it? | ➡️
+- Up | Gravity does not pull things up. | ⬆️
+? Reasoning | A nut is on a tree. Then its stalk breaks and it falls. Why did it not fall before?
+H Was gravity pulling the nut before? What was holding it?
+R Gravity pulls the nut all the time. The stalk held it up. When the stalk broke, nothing held the nut up.
+- There was no gravity before. | Gravity pulls all the time. | 🚫
+= The stalk held it up. | Correct. Gravity pulled it all the time. | ✊
+- The nut was asleep. | A nut does not sleep. What was it joined to? | 😴
+
+@ stage3-unit05 5.3 O3
+? Prediction | An old slide is rough. Dad rubs it until it is smooth. How do you go down now?
+H Does a smooth slide have more friction or less friction?
+R A smooth slide has less friction. Friction slows you down, so with less friction you go faster.
+- Slower | A rough slide slows you down. This one is smooth now. | 🐢
+- You stop in the middle | There is less friction to stop you. | 🛑
+= Faster | Correct. There is less friction now. | 🚀
+? Reasoning | Your hands are wet and soapy. You cannot open a jar. You dry your hands and it opens. Why do dry hands help?
+H Your hands have to hold the lid and turn it. When do they slip?
+R Soap and water make the lid slippery, so there is little friction. Dry hands have more friction, so they grip the lid.
+= They grip better. | Correct. Dry hands have more friction. | ✊
+- They are colder. | Cold is not the reason. Think about slipping. | 🥶
+- They make the jar lighter. | The jar is the same. Think about how you hold it. | 🪶
+
+@ stage3-unit05 5.4 O4
+? Prediction | Two bar magnets push apart. You turn both magnets round. What do they do now?
+H The two ends that met were the same. Which ends meet after you turn both?
+R At first, two poles that are the same face each other. You turn both, so again two poles that are the same face each other. They still push apart.
+- They pull together. | That happens when you turn only one magnet. | 🤝
+= They still push apart. | Correct. Again, two poles that are the same meet. | @pushapart
+- They do nothing. | Both ends are still strong poles. | 🟰
+? Reasoning | A compass needle points north. Kim puts a strong magnet next to it. Now the needle points to the magnet. Why?
+H The needle is a small magnet. What is very near it now?
+R The needle is a small magnet that can turn. The Earth pulls it north. The strong magnet is very near, so it pulls the needle more.
+- North has moved. | North is still in the same place. | 🧭
+- The needle is made of wood. | A magnet does not pull wood. | 🪵
+= The near magnet pulls it more. | Correct. The needle is a small magnet too. | 🧲
+
+@ stage3-unit05 5.5 O5
+? Prediction | A steel spoon is painted blue. You hold a magnet near it. What happens?
+H What is under the paint?
+R The paint is thin and there is steel under it. Steel is magnetic, so the magnet pulls the spoon.
+= The spoon sticks to it. | Correct. There is steel under the paint. | 🧲
+- The spoon does not move. | The paint is thin. What is the spoon made of? | 🙅
+- The spoon loses its paint. | A magnet does not pull paint. | 🎨
+? Reasoning | Zed says, “Every metal sticks to a magnet.” Which test shows that he is wrong?
+H You need something that is metal and does not stick.
+R Foil is made of aluminium. Aluminium is a metal, but it does not stick. So not every metal sticks.
+- An iron nail sticks. | This is a metal that sticks. It fits what Zed says. | 🔩
+= Aluminium foil does not stick. | Correct. Foil is metal, but it is not magnetic. | ✨
+- A wooden stick does not stick. | Wood is not a metal. Zed talks about metals. | 🪵
+
+@ stage3-unit06 6.1 O1
+? Prediction | You turn a ball and a flat plate in your hands. Which one looks round from every side?
+H Look at a plate from the side, at its edge.
+R A ball looks round from every side because it is a sphere. The Earth, the Sun and the Moon are spheres too. A plate looks thin from the side.
+- The plate | From the side, a plate looks like a thin line. | 🍽️
+- Both of them | Turn the plate and look at its edge. | 🟰
+= The ball | Correct. A sphere looks round from every side. | ⚽
+? Reasoning | A ship sails far away. First you cannot see its bottom. Later you cannot see its top. What does this tell us about the Earth?
+H If the sea was flat like a table, which part would you stop seeing first?
+R The sea curves down because the Earth is a sphere. The curve hides the bottom of the ship first.
+= It is curved like a ball. | Correct. The curve hides the bottom first. | 🌍
+- It is flat like a table. | On a flat sea, the bottom would not go first. | 🟦
+- It is very small. | The Earth is very big. Think about its shape. | 🤏
+
+@ stage3-unit06 6.2 O2
+? Reasoning | A small crater is on top of a big crater. Which crater was made first?
+H You put a small sticker on a big sticker. Which one was there first?
+R The small crater cuts into the big one. So the big one was already there.
+- The small one | It is on top. Could it be there before the big one? | 🤏
+= The big one | Correct. It was there before the small one. | 🐘
+- Both at the same time | One is on top of the other. | 🟰
+? Prediction | A rocket needs three days to fly to the Moon. The Moon keeps moving round the Earth. Where should the rocket fly to?
+H Where will the Moon be after three days?
+R The Moon moves for three days while the rocket flies. So the rocket must fly to the place where the Moon will be.
+- To where the Moon is now | The Moon will not be there after three days. | 📌
+- To the Sun | The Sun is much further away and very hot. | ☀️
+= To where the Moon will be | Correct. The Moon moves while the rocket flies. | 🌕
+
+@ stage3-unit06 6.3 O3
+? Reasoning | On Friday you see half of the Moon. Where is the other half?
+H Which part of the Moon do you see: the lit part or the dark part?
+R The Moon is always a whole sphere. We cannot see the other half well because it is dark.
+= It is there, but it is dark. | Correct. The Moon is still a whole ball. | 🌓
+- It is broken. | The Moon does not lose any parts. | 💥
+- A cloud eats it. | Clouds do not make the phases. | ☁️
+? Prediction | You draw the Moon. One week ago it was a full moon. Tonight you see about half. What will you see a few days from now?
+H Is the bright part getting bigger or smaller?
+R After a full moon, the bright part gets smaller each night. After half comes a thin crescent.
+- A full moon | The bright part is getting smaller. | 🌕
+- The same half | The Moon’s phase changes a little each night. | 🌗
+= A thin crescent | Correct. The bright part gets smaller. | 🌘

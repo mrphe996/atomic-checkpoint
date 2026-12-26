@@ -57,7 +57,7 @@ READ["8.1"] = L(
         [Ex("Name the acid found in: (a) vinegar (b) lemons (c) your stomach (d) car batteries.", ans="(a) ethanoic acid (b) citric acid (c) hydrochloric acid (d) sulfuric acid"),
          Ex("Give three safety rules for working with acids.", ans="for example: wear goggles; add acid to water, not water to acid; rinse spills with water and tell the teacher; never taste"),
          Ex("Describe the tests for: (a) carbon dioxide (b) hydrogen.", ans="(a) bubble through limewater – it turns milky (b) lighted splint – squeaky pop"),
-         Ex("Complete: hydrochloric acid + magnesium → magnesium chloride + ____", ans="hydrogen"),
+         Ex("Magnesium fizzes in hydrochloric acid. Which gas is made?", ans="hydrogen"),
          Ex("Explain why old limestone buildings in industrial cities are often worn away.", ans="Acid rain reacts with the calcium carbonate in limestone and slowly dissolves it.", think=True)],
         ["give examples of acids", "handle acids safely", "describe the properties of acids", "test for carbon dioxide and hydrogen"],
         look=["the two gas tests", "the safety rules"],

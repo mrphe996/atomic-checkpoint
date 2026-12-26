@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="150" viewBox="0 0 600 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="150" fill="#fff"/>
+<rect x="10.0" y="10.0" width="100.0" height="100.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="130.0" y="10.0" width="100.0" height="100.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="250.0" y="10.0" width="100.0" height="100.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="370.0" y="10.0" width="100.0" height="100.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="490.0" y="10.0" width="100.0" height="100.0" rx="8" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="40.0" cy="75.0" r="12.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<circle cx="75.0" cy="55.0" r="18.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="70.0" cy="88.0" rx="16.0" ry="6.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<path d="M135 55 q15 -12 30 0 t30 0" fill="none" stroke="#0149AF" stroke-width="3"/>
+<path d="M135 80 q15 -12 30 0 t30 0" fill="none" stroke="#0149AF" stroke-width="3"/>
+<rect x="295.0" y="75.0" width="10.0" height="28.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="300.0" cy="55.0" r="28.0" fill="#D9EED9" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="420.0" cy="90.0" rx="42.0" ry="9.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<circle cx="400.0" cy="75.0" r="3.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="420.0" cy="60.0" r="3.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="445.0" cy="78.0" r="3.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="415.0" cy="82.0" r="3.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<circle cx="435.0" cy="70.0" r="3.0" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="520.0" cy="55.0" rx="26.0" ry="16.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<ellipse cx="545.0" cy="58.0" rx="22.0" ry="14.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="515.0" y1="78.0" x2="510.0" y2="95.0" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="535.0" y1="78.0" x2="530.0" y2="95.0" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="555.0" y1="78.0" x2="550.0" y2="95.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="60.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">K: craters</text>
+<text x="180.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">L: rivers</text>
+<text x="300.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">M: trees</text>
+<text x="420.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">N: dust</text>
+<text x="540.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">P: rain</text>
+</svg>

@@ -1,4 +1,4 @@
-// Test-phase sign-up (DIRECT_SIGNUP=on, the default). Generated with tools/build-edge.mjs from api/signup.js.
+// Sign-up and the family's permissions (rules in signup.js). Generated with tools/build-edge.mjs from api/signup.js.
 import { handle } from '__LIB__/signup.js';
 const H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 Deno.serve(async (req: Request) => {
@@ -6,7 +6,7 @@ Deno.serve(async (req: Request) => {
   let body: unknown = {};
   if (req.method === 'POST') { try { body = await req.json(); } catch { body = {}; } }
   try {
-    const [status, out] = await handle({ method: req.method, headers: {}, body });
+    const [status, out] = await handle({ method: req.method, headers: { authorization: req.headers.get('authorization') || '' }, body });
     return new Response(JSON.stringify(out), { status, headers: { ...H, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
   } catch (e) { console.error(e); return new Response(JSON.stringify({ error: 'server' }), { status: 500, headers: H }); }
 });

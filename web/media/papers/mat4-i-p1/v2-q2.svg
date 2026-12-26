@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="210" viewBox="0 0 480 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="210" fill="#fff"/>
+<rect x="40.0" y="20.0" width="100.0" height="170.0" rx="4" fill="#F3E3C8" stroke="#222222" stroke-width="2"/><text x="90.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">35</text><circle cx="122.0" cy="115.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<rect x="190.0" y="20.0" width="100.0" height="170.0" rx="4" fill="#F3E3C8" stroke="#222222" stroke-width="2"/><text x="240.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">48</text><circle cx="272.0" cy="115.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<rect x="340.0" y="20.0" width="100.0" height="170.0" rx="4" fill="#F3E3C8" stroke="#222222" stroke-width="2"/><text x="390.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">27</text><circle cx="422.0" cy="115.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>

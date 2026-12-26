@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="140" viewBox="0 0 520 140" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="140" fill="#fff"/>
+<rect x="10.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="35.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">1</text>
+<rect x="60.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="85.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">2</text>
+<rect x="110.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="135.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">3</text>
+<rect x="160.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="185.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">4</text>
+<rect x="210.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="235.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">5</text>
+<rect x="260.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="285.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">6</text>
+<rect x="310.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="335.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">7</text>
+<rect x="360.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="385.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">8</text>
+<rect x="410.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="435.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">9</text>
+<rect x="460.0" y="80.0" width="50.0" height="46.0" rx="0" fill="#EEF4FC" stroke="#222222" stroke-width="2"/>
+<text x="485.0" y="110.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="600">10</text>
+<svg x="154" y="17" width="62" height="62" viewBox="0 0 120 120"><g class="tk"><rect x="0" y="100" width="120" height="20" fill="rgb(201,216,160)"/><g transform="translate(60 100) scale(1.1)"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(124,195,107)" d="M-40 -6q10 -2 20 -14q10 -10 26 -8q12 2 16 -14q2 -14 12 -16q12 0 10 10q-2 8 -10 8q-4 16 -6 30q-4 10 -12 10v10h-8v-8h-14v8h-8v-10q-10 -2 -16 -6z"/><circle cx="26" cy="-46" r="1.8" fill="#222"/></g></g></svg>
+<line x1="230.0" y1="45.0" x2="300.0" y2="45.0" stroke="#222222" stroke-width="3"/><path d="M 291.9 48.9 L 300.0 45.0 L 291.9 41.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

@@ -63,7 +63,7 @@ PLAN = {
     meaning="We use the past simple to talk about life long ago. We use made of when we can still see the material, and made from when the material has changed.",
     cues=[("Irregular past forms are common here: wear, wore. Make, made. Can, could.", "wear → wore · make → made · can → could"),
           ("Ask about materials with: What was it made of?", "What was it made of? · What were they made of?")],
-    timeline=dict(marks=[(0.15, "Ancient Egypt", "#2F6FEB", "span"), (0.9, "today", "#1F9D61", "dot")], say=[
+    timeline=dict(marks=[(0.15, "Ancient Egypt", "#2F6FEB", "span"), (1, "today", "#1F9D61", "dot")], say=[
         ("Ancient Egypt was thousands of years ago. That time is finished, so we use the past simple.", "Ancient Egypt: finished time → past simple"),
         ("Today we use the present simple: clothes are made of cotton.", "today → present simple")]),
     form=[("Was for one thing, were for more than one. The wig was. The clothes were.", "one → **was** · more than one → **were**"),

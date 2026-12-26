@@ -70,7 +70,7 @@ READ["9.2"] = L(
       num("s8u09r21", "Use the graph. What is the water pressure at 15 m depth, in kN/m²?", 150, "Every 10 m adds 100 kN/m².", "15 m → 150 kN/m².")),
     I("Living and working under pressure",
       "Divers, submarines and deep-sea animals all deal with high pressure.",
-      fig=CARD("Under pressure", [{"t": "Scuba divers", "d": "rise slowly from deep dives to avoid decompression sickness"}, {"t": "Submarines", "d": "thick steel hulls withstand the pressure"},
+      fig=CARD("Under pressure", [{"t": "Scuba divers", "d": "always come up slowly, from any depth, to avoid decompression sickness"}, {"t": "Submarines", "d": "thick steel hulls withstand the pressure"},
                                   {"t": "Dams", "d": "thicker at the bottom where pressure is greatest"}, {"t": "Deep-sea fish", "d": "bodies adapted to huge pressure"}], 4)),
     Y("Why thicker?",
       mcq("s8u09r22", "Why is a dam wall thicker at the bottom than at the top?",

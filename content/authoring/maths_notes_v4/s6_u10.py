@@ -63,7 +63,7 @@ NOTES[(10, "10.1")] = L(
       "Remember place value (× 40 = × 4 × 10).",
       "Compare the answer with the estimate."),
     stops=[
-        (0, mcq("m6u10s1k01", "Before you read on: roughly how many seats?", [("about 60 000", True, ""), ("about 6000", False, "")], "", "")),
+        (0, mcq("m6u10s1k01", "A new stadium has 12 stands, and each stand has 4950 seats. Roughly how many seats are there?", [("about 60 000", True, ""), ("about 6000", False, "One stand alone has almost 5000 seats, and there are 12 stands.")], "Round 4950 to the nearest thousand. Then multiply by 12.", "12 × 5000 = 60 000.")),
         (4, num("m6u10s1k02", "1265 × 8?", 10120, "", "")),
         (9, num("m6u10s1k03", "356 × 27?", 9612, "", "")),
         (14, num("m6u10s1k04", "Quick check: 25 × 40?", 1000, "", "")),
@@ -164,10 +164,10 @@ NOTES[(10, "10.2")] = L(
       "Remainders: round up, round down, or as a fraction.",
       "Check by multiplying back."),
     stops=[
-        (0, num("m6u10s2k01", "Before you read on: coaches needed?", 25, "", "")),
+        (0, num("m6u10s2k01", "1176 people are going on a school trip. Each coach holds 48 people. How many coaches do they need?", 25, "20 coaches hold 960 people. How many people are left then?", "1176 ÷ 48 = 24.5, so 24 coaches are not enough: 25.", errs=[(24, "24 coaches hold 1152 people. What about the others?"), (24.5, "Nobody can order half a coach.")])),
         (4, num("m6u10s2k02", "945 ÷ 7?", 135, "", "")),
         (9, num("m6u10s2k03", "936 ÷ 24?", 39, "", "")),
-        (14, num("m6u10s2k04", "Quick check: $15 tickets with $200?", 13, "", "")),
+        (14, num("m6u10s2k04", "Quick check: tickets cost $15 each. How many tickets can you buy with $200?", 13, "10 tickets cost $150. How many more can you buy with the rest?", "14 × 15 = 210 is too much, and 13 × 15 = 195: 13 tickets.", errs=[(14, "14 tickets cost $210. You have only $200."), (13.3, "You cannot buy a part of a ticket.")])),
     ],
     practice={
         "req": [
@@ -265,7 +265,7 @@ NOTES[(10, "10.3")] = L(
       "÷6: even and ÷3.",
       "Every number divisible by 9 is divisible by 3."),
     stops=[
-        (0, mcq("m6u10s3k01", "Before you read on: 3 bags?", [("Yes", True, ""), ("No", False, "")], "", "")),
+        (0, mcq("m6u10s3k01", "A shop wants to put 5172 sweets into 3 bags, with the same number in each and none left over. Can they do it?", [("Yes", True, ""), ("No", False, "5172 ÷ 3 = 1724, and nothing is left over.")], "Add up the digits of 5172. Does 3 divide the sum?", "5 + 1 + 7 + 2 = 15, and 3 divides 15. So 3 divides 5172, too.")),
         (4, num("m6u10s3k02", "Digit sum of 5172?", 15, "", "")),
         (9, mcq("m6u10s3k03", "Is 5172 divisible by 6?", [("Yes", True, "Even and sum 15."), ("No", False, "")], "", "")),
         (14, mcq("m6u10s3k04", "Quick check: 2468 divisible by 3?", [("No – sum 20", True, ""), ("Yes", False, "")], "", "")),

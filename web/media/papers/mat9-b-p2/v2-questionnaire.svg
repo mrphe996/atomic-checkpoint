@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="300" fill="#fff"/>
+<rect x="20.0" y="16.0" width="640.0" height="268.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">Cafeteria questionnaire</text>
+<text x="44.0" y="96.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">1.  Are the cafeteria’s prices and portion sizes fair?</text>
+<rect x="74.0" y="112.0" width="20.0" height="20.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="104.0" y="128.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Yes</text>
+<rect x="204.0" y="112.0" width="20.0" height="20.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="234.0" y="128.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">No</text>
+<text x="44.0" y="190.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">2.  How often do you buy lunch in the cafeteria?</text>
+<rect x="74.0" y="206.0" width="20.0" height="20.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="104.0" y="222.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Often</text>
+<rect x="224.0" y="206.0" width="20.0" height="20.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="254.0" y="222.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Sometimes</text>
+<rect x="374.0" y="206.0" width="20.0" height="20.0" rx="0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="404.0" y="222.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Rarely</text>
+</svg>

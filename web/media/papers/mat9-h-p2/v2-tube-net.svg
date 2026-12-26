@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="380" fill="#fff"/>
+<rect x="120.0" y="120.0" width="420.0" height="140.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="240.0" cy="72.0" r="48.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="240.0" cy="308.0" r="48.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="240.0" y1="72.0" x2="288.0" y2="72.0" stroke="#222222" stroke-width="1.8"/>
+<circle cx="240.0" cy="72.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="264.0" y="64.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="600">4 cm</text>
+<line x1="102.0" y1="120.0" x2="102.0" y2="260.0" stroke="#222222" stroke-width="1.2"/>
+<text x="94.0" y="195.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="600">30 cm</text>
+<text x="532.0" y="284.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

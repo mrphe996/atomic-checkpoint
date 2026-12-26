@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="275" viewBox="0 0 720 275" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="275" fill="#fff"/>
+<rect x="50.0" y="96.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="78.0" y="133.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">3</text>
+<rect x="106.0" y="96.0" width="56.0" height="56.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="134.0" y="133.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="24" font-weight="700">P</text>
+<rect x="162.0" y="96.0" width="56.0" height="56.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="190.0" y="133.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="24" font-weight="700">Q</text>
+<rect x="218.0" y="96.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="246.0" y="133.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">2</text>
+<rect x="106.0" y="40.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="134.0" y="77.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">1</text>
+<rect x="218.0" y="152.0" width="56.0" height="56.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="246.0" y="189.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="24" font-weight="700">R</text>
+<text x="162.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Net 1</text>
+<rect x="400.0" y="68.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="428.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">1</text>
+<rect x="456.0" y="68.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="484.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">3</text>
+<rect x="512.0" y="68.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="540.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">6</text>
+<rect x="512.0" y="124.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="540.0" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">2</text>
+<rect x="568.0" y="124.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="596.0" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">5</text>
+<rect x="624.0" y="124.0" width="56.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="652.0" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="540.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">Net 2</text>
+</svg>

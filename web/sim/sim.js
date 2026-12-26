@@ -22,6 +22,10 @@
   const seg = (label, opts, val, on) => { const b = h('div', { class: 'seg', role: 'group', 'aria-label': label });
     opts.forEach(([v, t]) => b.append(h('button', { 'aria-pressed': String(v === val), onclick: e => { b.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); e.currentTarget.setAttribute('aria-pressed', 'true'); on(v); } }, t))); return b; };
 
+  // a typed answer box; .val() reads it as a number (commas allowed as the decimal mark), NaN when empty
+  function num(label, w = 90) { const i = h('input', { type: 'text', inputmode: 'decimal', class: 'ans', 'aria-label': label, style: `width:${w}px`, autocomplete: 'off' });
+    i.val = () => { const v = i.value.trim().replace(',', '.'); return v === '' ? NaN : Number(v); }; return i; }
+
   // SVG point in user units from a pointer event
   function pt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
   // make el draggable inside svg: move(x, y) gets user-unit coords; keyboard arrows call key(dx, dy)
@@ -86,7 +90,7 @@
     m.append(h('div', { class: 'simhead' }, embed ? '' : h('a', { href: '#/', class: 'back' }, '← Tất cả'), h('h1', {}, s.title.vi, h('small', {}, ' · ' + s.title.en)), tbtn), tabs, box,
       embed ? '' : h('details', { class: 'about' }, h('summary', {}, 'Dùng cho bài nào · hướng dẫn giáo viên'), h('p', {}, h('b', {}, 'Stage: '), s.stages), h('p', {}, h('b', {}, 'Unit: '), (s.units || []).join(' · ')),
         s.goals ? h('ul', {}, s.goals.map(g => h('li', {}, g))) : '', h('p', {}, h('b', {}, 'Nhúng vào bài: '), h('code', {}, `<iframe src="/sim/#/${id}?embed=1" width="100%" height="640"></iframe>`))));
-    sc.build(box, { teacher, h, S, C, slider, seg, drag, pt, clamp, gcd, rnd, pick, challenge: (mk, r) => challenge(box, { teacher }, mk, r) });
+    sc.build(box, { teacher, h, S, C, slider, seg, num, drag, pt, clamp, gcd, rnd, pick, challenge: (mk, r) => challenge(box, { teacher }, mk, r) });
     document.title = s.title.vi + ' · Mô phỏng CamDay';
   }
 

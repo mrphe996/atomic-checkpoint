@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="400" fill="#fff"/>
+<text x="370.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">The 8 kg ball on four planets</text>
+<line x1="110.0" y1="330.0" x2="630.0" y2="330.0" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="317.3" x2="630.0" y2="317.3" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="304.5" x2="630.0" y2="304.5" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="291.8" x2="630.0" y2="291.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="279.1" x2="630.0" y2="279.1" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="266.4" x2="630.0" y2="266.4" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="253.6" x2="630.0" y2="253.6" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="240.9" x2="630.0" y2="240.9" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="228.2" x2="630.0" y2="228.2" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="215.5" x2="630.0" y2="215.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="202.7" x2="630.0" y2="202.7" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="190.0" x2="630.0" y2="190.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="177.3" x2="630.0" y2="177.3" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="164.5" x2="630.0" y2="164.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="151.8" x2="630.0" y2="151.8" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="139.1" x2="630.0" y2="139.1" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="126.4" x2="630.0" y2="126.4" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="113.6" x2="630.0" y2="113.6" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="100.9" x2="630.0" y2="100.9" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="88.2" x2="630.0" y2="88.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="75.5" x2="630.0" y2="75.5" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="110.0" y1="62.7" x2="630.0" y2="62.7" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="110.0" y1="50.0" x2="630.0" y2="50.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="102.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="102.0" y="309.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<text x="102.0" y="284.1" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<text x="102.0" y="258.6" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<text x="102.0" y="233.2" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">80</text>
+<text x="102.0" y="207.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<text x="102.0" y="182.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">120</text>
+<text x="102.0" y="156.8" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">140</text>
+<text x="102.0" y="131.4" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">160</text>
+<text x="102.0" y="105.9" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">180</text>
+<text x="102.0" y="80.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">200</text>
+<text x="102.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">220</text>
+<rect x="140.0" y="291.8" width="70.0" height="38.2" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="175.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Mars</text>
+<rect x="270.0" y="240.9" width="70.0" height="89.1" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="305.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Venus</text>
+<rect x="400.0" y="228.2" width="70.0" height="101.8" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="435.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Earth</text>
+<rect x="530.0" y="75.5" width="70.0" height="254.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="565.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Jupiter</text>
+<line x1="110.0" y1="330.0" x2="630.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="330.0" x2="110.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="379.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">planet</text>
+<text x="58.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 190.0)">reading on the force meter in N</text>
+</svg>

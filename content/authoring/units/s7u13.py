@@ -21,7 +21,7 @@ SECTIONS = [
 
 S1_REQ = [
     od("u13s1r1", "M", "O1", "Order the Earth's layers from the outside in.", ["Crust", "Mantle", "Outer core", "Inner core"]),
-    gd("u13s1r2", "M", "O1", "Solid or liquid?", ["State"], [("Crust", ["Solid"]), ("Upper mantle (magma)", ["Semi-molten"]), ("Outer core", ["Liquid"]), ("Inner core", ["Solid"])], skill="Figure"),
+    gd("u13s1r2", "M", "O1", "Solid or liquid?", ["State"], [("Crust", ["Solid"]), ("Upper mantle", ["Mostly solid, with small melted areas"]), ("Outer core", ["Liquid"]), ("Inner core", ["Solid"])], skill="Figure"),
     mc("u13s1r3", "M", "O1", "The core is made mainly of…", ("iron and nickel", "Correct."), [("rock and sand", "No."), ("water", "No."), ("gold and silver", "No.")]),
     ex("u13s1r4", "H", "O1", "The inner core is the hottest layer. Explain why it is solid.",
        [("enormous pressure", ["pressure"])],
@@ -50,7 +50,7 @@ S1_PRAC = [
     mc("u13s1p15", "M", "O1", "Volcanoes are openings where…", "heat escapes from inside the Earth", [("water enters the core", "No."), ("wind is made", "No."), ("plates are glued", "No.")]),
     mc("u13s1p16", "H", "O1", "Oceanic crust forms…", "the ocean floor", [("mountains only", "No."), ("the continents", "No."), ("the core", "No.")]),
     mc("u13s1p17", "H", "O1", "The idea that the crust is made of moving plates is called…", "plate tectonics", [("the water cycle", "No."), ("the particle model", "No."), ("the Big Bang", "No.")]),
-    od("u13s1p18", "M", "O1", "Order the convection that moves plates.", ["Core heats magma", "Hot magma rises", "Magma spreads under the plates", "Magma cools and sinks"]),
+    od("u13s1p18", "M", "O1", "Order the convection that moves plates.", ["The core heats the mantle rock", "Hot rock rises slowly", "The rock spreads under the plates", "The rock cools and sinks"]),
 ]
 S1_ADV = [
     adv(ex("u13s1a1", "VH", "O1", "Use the jigsaw idea to explain one piece of evidence that continents were once joined.",

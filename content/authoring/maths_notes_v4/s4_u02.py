@@ -63,10 +63,10 @@ NOTES[(2, "2.1")] = L(
       "p.m. → add 12 for 24-hour time.",
       "60 s = 1 min; 60 min = 1 h; 24 h = 1 day; 7 days = 1 week."),
     stops=[
-        (0, mcq("m4u02s1k01", "Before you read on: same time in the evening?", [("yes", True, ""), ("no", False, "")], "", "")),
-        (4, tm("m4u02s1k02", "11:45 p.m. in 24-hour time?", "23:45", "", "")),
+        (0, mcq("m4u02s1k01", "It is evening. The oven clock says 18:30 and the clock on the wall says 6:30. Do they show the same time?", [("yes", True, ""), ("no", False, "On the oven clock 13 is 1 o’clock and 14 is 2 o’clock in the afternoon. What is 18?")], "For times after midday the oven clock goes on counting: 13, 14, 15 …", "6 + 12 = 18, so 6:30 in the evening is 18:30.")),
+        (4, tm("m4u02s1k02", "11:45 p.m. in 24-hour time?", "23:45", "For p.m. times, what do you add to the hour?", "11 + 12 = 23, so it is 23:45.", mis=[[["2345"], "The time is right. Write it like 09:30."]])),
         (9, num("m4u02s1k03", "Minutes in 3 hours?", 180, "", "")),
-        (14, tm("m4u02s1k04", "Quick check: 8:20 a.m. in 24-hour time?", "08:20", "", "")),
+        (14, tm("m4u02s1k04", "Quick check: 8:20 a.m. in 24-hour time?", "08:20", "Is 8:20 a.m. in the morning or in the evening?", "Only p.m. hours get 12 added, so it is 08:20.", mis=[[["0820", "820", "8:20 am", "8:20 a.m."], "The time is right. Write it like 09:30."]])),
     ],
     practice={
         "req": [
@@ -162,9 +162,9 @@ NOTES[(2, "2.2")] = L(
       "Count on to the next hour, then the rest.",
       "60 minutes = 1 hour."),
     stops=[
-        (0, num("m4u02s2k01", "Before you read on: minutes from 08:40 to 09:35?", 55, "", "")),
-        (4, tm("m4u02s2k02", "Bus C at the zoo?", "14:20", "", "")),
-        (9, hm("m4u02s2k03", "09:50 to 12:15?", 2, 25, "", "")),
+        (0, num("m4u02s2k01", "Before you go on: minutes from 08:40 to 09:35?", 55, "", "")),
+        (4, tm("m4u02s2k02", "Look at the timetable. When does Bus C get to the zoo?", "14:20", "Find the column for Bus C. Then go down to the row for the zoo.", "Bus C is at the zoo at 14:20.", mis=[[["11:05"], "That is Bus B."], [["13:50"], "That is the park. Go down one more row."], [["1420", "2:20 pm", "2:20 p.m."], "The time is right. Write it like 09:30."]], data={'head': ['Stop', 'Bus A', 'Bus B', 'Bus C'], 'rows': [['School', '08:40', '10:10', '13:25'], ['Park', '09:05', '10:35', '13:50'], ['Zoo', '09:35', '11:05', '14:20']]})),
+        (9, hm("m4u02s2k03", "How long is it from 09:50 to 12:15?", 2, 25, "Count on to 10:00, then to 12:00, then to 12:15.", "10 minutes, 2 hours and 15 minutes: 2 h 25 min.", mis=[[["145 minutes", "145 min", "2:25", "2h25"], "That is right. Now write it in hours and minutes, like 1 h 40 min."]])),
         (14, num("m4u02s2k04", "Quick check: days from 5 May to 19 May?", 14, "", "")),
     ],
     practice={

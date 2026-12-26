@@ -98,7 +98,7 @@ DROP = [{"opacity": 0, "transform": "translateY(-160px)"}, {"opacity": 1, "trans
 
 # ---------------------------------------------------------------- 2. the nutrient plate: five parts, then water and fibre beside it
 def plate():
-    """parts s1–s5 (carbohydrates, proteins, fats and oils, vitamins, minerals), w (water), f (fibre), tag (the 'not nutrients' tag)"""
+    """parts s1–s5 (carbohydrates, proteins, fats and oils, vitamins, minerals), w (water), f (fibre), tag (the 'we need both' tag)"""
     import math
     cx, cy, r = 250, 230, 180
     out = f'<circle cx="{cx}" cy="{cy}" r="{r + 18}" fill="#fff" {SW}/><circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="{PALE}"/>'
@@ -112,7 +112,7 @@ def plate():
                 f'{food(*SPOT[i][0], 0.85)}{label(*SPOT[i][1], name, size=18)}</g>')
     out += (f'<g data-p="w">{glass(520, 150, 1.25)}{label(520, 232, "water", size=22)}</g>'
             f'<g data-p="f">{broccoli(520, 300, 1.15)}{label(520, 364, "fibre", size=22)}</g>'
-            f'<g data-p="tag"><rect x="450" y="384" width="140" height="36" rx="18" fill="{INK}"/>{label(520, 409, "not nutrients", size=18, fill="#fff")}</g>')
+            f'<g data-p="tag"><rect x="450" y="384" width="140" height="36" rx="18" fill="{INK}"/>{label(520, 409, "we need both", size=18, fill="#fff")}</g>')
     return svg(600, 430, out)
 
 
@@ -325,7 +325,7 @@ def calcium():
 # ---------------------------------------------------------------- 14. the order the body uses its stores (carbohydrate → fat → protein)
 def fuel_order():
     """parts c1 c2 c3 (the three stores, SHOW in turn), a1 a2 (arrows, DRAW), bal (the 'balance' tag)"""
-    items = [("1", "carbohydrate", "#E7B46A", "glycogen (liver)"), ("2", "fat", "#F7D046", "the main store"), ("3", "protein", "#F7B2AC", "last: muscle")]
+    items = [("1", "carbohydrate", "#E7B46A", "glycogen (liver)"), ("2", "fat", "#F7D046", "the main store"), ("3", "protein", "#F7B2AC", "also gives energy")]
     out = ""
     for i, (n, name, col, sub) in enumerate(items):
         x = 20 + i * 210
@@ -710,7 +710,7 @@ def blood_groups():
     for i, (x, t) in enumerate(((80, "A"), (230, "B"), (380, "AB"), (530, "O−")), 1):
         out += f'<g data-p="d{i}">{drop(x, t, "#C8102E" if t != "O−" else "#8B0A1E")}</g>'
     out += (f'<path data-p="arrows" d="M500 250C420 320 160 320 80 250M500 250C440 300 290 300 230 250M500 250C470 280 410 280 380 250" fill="none" stroke="{INK}" stroke-width="4" stroke-dasharray="10 7"/>'
-            f'<g data-p="tag"><rect x="120" y="300" width="400" height="44" rx="22" fill="#8B0A1E"/>{label(320, 329, "O negative: the universal donor", size=21, fill="#fff")}</g>')
+            f'<g data-p="tag"><rect x="100" y="300" width="440" height="44" rx="22" fill="#8B0A1E"/>{label(320, 329, "O negative: universal donor of red cells", size=21, fill="#fff")}</g>')
     return svg(640, 360, out)
 
 

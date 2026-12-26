@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="320" viewBox="0 0 740 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="320" fill="#fff"/>
+<rect x="20.0" y="250.0" width="220.0" height="14.0" rx="0" fill="#D7C4A3" stroke="#222222" stroke-width="1.5"/>
+<rect x="520.0" y="150.0" width="200.0" height="12.0" rx="0" fill="#D7C4A3" stroke="#222222" stroke-width="1.5"/>
+<line x1="75.0" y1="212.0" x2="75.0" y2="248.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="85.0" y1="221.0" x2="85.0" y2="239.0" stroke="#222222" stroke-width="5"/>
+<circle cx="152.0" cy="230.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="152.0" y1="230.0" x2="184.0" y2="214.0" stroke="#222222" stroke-width="2"/>
+<circle cx="188.0" cy="230.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="620.0" cy="130.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="609.0" y1="119.0" x2="631.0" y2="141.0" stroke="#222222" stroke-width="2"/>
+<line x1="609.0" y1="141.0" x2="631.0" y2="119.0" stroke="#222222" stroke-width="2"/>
+<path d="M 85 230 L 152 230" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 188 230 L 250 230 L 250 80 L 620 80 L 620 115" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 75 230 L 40 230 L 40 300 L 718 300 L 718 130 L 635 130" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="250.0" y1="60.0" x2="620.0" y2="60.0" stroke="#8A8A8A" stroke-width="1.2"/>
+<line x1="250.0" y1="54.0" x2="250.0" y2="66.0" stroke="#8A8A8A" stroke-width="1.2"/>
+<line x1="620.0" y1="54.0" x2="620.0" y2="66.0" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="435.0" y="52.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">2 m of wire from the switch to the lamp</text>
+<line x1="400.0" y1="80.0" x2="400.0" y2="150.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="400.0" cy="200.0" r="50.0" fill="#FFF3E0" stroke="#222222" stroke-width="2"/>
+<rect x="352.0" y="186.0" width="96.0" height="28.0" rx="0" fill="#F5C9A0" stroke="#B87333" stroke-width="1.5"/>
+<circle cx="358.0" cy="207.3" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="364.3" cy="207.2" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="370.6" cy="192.9" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="376.9" cy="193.4" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="383.2" cy="205.4" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="389.5" cy="203.8" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="395.8" cy="202.7" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="402.1" cy="196.9" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="408.4" cy="201.7" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="414.7" cy="201.7" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="421.0" cy="201.3" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="427.3" cy="194.5" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="433.6" cy="198.9" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="439.9" cy="198.3" r="2.6" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="460.0" y="200.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">copper wire, magnified:</text>
+<text x="460.0" y="218.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">electrons in the metal</text>
+<text x="460.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">each moves about 0.1 mm every second</text>
+<text x="130.0" y="280.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">desk</text>
+<text x="620.0" y="175.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">shelf</text>
+<text x="80.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">cell</text>
+<text x="170.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">switch</text>
+<text x="645.0" y="112.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">lamp</text>
+</svg>

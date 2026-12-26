@@ -69,10 +69,10 @@ NOTES[(13, "13.1")] = L(
       "North line at each point; clockwise; three figures.",
       "Measure carefully – small errors grow."),
     stops=[
-        (0, mcq("m9u13s1k01", "Before you read on: a scale drawing lets you …", [("measure distances and bearings you can't measure directly", True, ""), ("avoid using a protractor", False, "")], "", "")),
+        (0, mcq("m9u13s1k01", "Before you go on: a scale drawing lets you …", [("measure distances and bearings you can't measure directly", True, ""), ("avoid using a protractor", False, "")], "", "")),
         (4, num("m9u13s1k02", "1 : 200 000. 12 km = ? cm on the map", 6, "", "")),
         (9, num("m9u13s1k03", "BY = 4 cm at 1 : 200 000. Real km?", 8, "", "")),
-        (14, num("m9u13s1k04", "Quick check: 1 : 50. 3 cm = ? m", 1.5, "", "")),
+        (14, num("m9u13s1k04", "Quick check: a plan has a scale of 1 : 50. A line on the plan is 3 cm long. How many metres is that in real life?", 1.5, "Multiply by 50. Then change centimetres into metres.", "3 × 50 = 150 cm = 1.5 m.", errs=[(150, "Those are centimetres. 100 cm make 1 m.")])),
     ],
     practice={
         "req": [
@@ -172,10 +172,10 @@ NOTES[(13, "13.2")] = L(
       "Ratio m : n → m/(m + n).",
       "Midpoint is the ½ case."),
     stops=[
-        (0, pt("m9u13s2k01", "Before you read on: one third of the way?", 5, 4, "", "")),
-        (4, pt("m9u13s2k02", "Two thirds of the way?", 9, 6, "", "")),
+        (0, pt("m9u13s2k01", "A straight road runs from town A at (1, 2) to town B at (13, 8). Which point is one third of the way from A to B?", 5, 4, "How far across and how far up does the road go?", "It goes 12 across and 6 up. A third is 4 across and 2 up: from (1, 2) to (5, 4).", mis=[[["(4, 2)"], "That is how far you go. Start at A, at (1, 2)."], [["(9, 6)"], "That is one third of the way from B."]])),
+        (4, pt("m9u13s2k02", "A straight road runs from town A at (1, 2) to town B at (13, 8). Which point is two thirds of the way from A to B?", 9, 6, "How far across and how far up does the road go?", "It goes 12 across and 6 up. Two thirds are 8 across and 4 up: from (1, 2) to (9, 6).", mis=[[["(8, 4)"], "That is how far you go. Start at A, at (1, 2)."], [["(5, 4)"], "That is only one third of the way."]])),
         (9, mcq("m9u13s2k03", "Ratio 1 : 3 from A means …", [("¼ of the way", True, ""), ("⅓ of the way", False, "")], "", "")),
-        (14, pt("m9u13s2k04", "Quick check: ¾ of the way from (0, 0) to (4, 8)?", 3, 6, "", "")),
+        (14, pt("m9u13s2k04", "Quick check: ¾ of the way from (0, 0) to (4, 8)?", 3, 6, "Find 3/4 of 4 and 3/4 of 8.", "3/4 of 4 is 3 and 3/4 of 8 is 6: (3, 6).")),
     ],
     practice={
         "req": [
@@ -275,8 +275,8 @@ NOTES[(13, "13.3")] = L(
       "Order can matter.",
       "Images stay congruent."),
     stops=[
-        (0, mcq("m9u13s3k01", "Before you read on: does the tile change size?", [("No – it stays congruent", True, ""), ("Yes", False, "")], "", "")),
-        (4, pt("m9u13s3k02", "A's vertex (3, 1) after both moves (C)?", 3, -1, "", "")),
+        (0, mcq("m9u13s3k01", "Before you go on: does the tile change size?", [("No – it stays congruent", True, ""), ("Yes", False, "")], "", "")),
+        (4, pt("m9u13s3k02", "Triangle A has a corner at (3, 1). A is reflected in the y-axis to make B. Then B is rotated 180° about the origin to make C. Where is this corner in C?", 3, -1, "Do one move at a time. Where is the corner in B?", "In B it is at (−3, 1). A rotation of 180° changes both signs: (3, −1).", mis=[[["(-3, 1)"], "That is the corner in B. Now rotate it by 180°."], [["(-3, -1)"], "That is only the rotation. Reflect in the y-axis first."]])),
         (9, mcq("m9u13s3k03", "Two reflections in parallel lines = …", [("a translation", True, ""), ("a rotation of 90°", False, "")], "", "")),
         (14, mcq("m9u13s3k04", "Quick check: images are always …", [("congruent", True, ""), ("bigger", False, "")], "", "")),
     ],
@@ -377,10 +377,10 @@ NOTES[(13, "13.4")] = L(
       "k = image length ÷ object length.",
       "Ray lines meet at the centre."),
     stops=[
-        (0, mcq("m9u13s4k01", "Before you read on: area becomes …", [("9 times bigger", True, ""), ("3 times bigger", False, "")], "", "")),
-        (4, num("m9u13s4k02", "Poster area (cm²)?", 1350, "", "")),
-        (9, pt("m9u13s4k03", "Enlarge (4, 2) by 3, centre (1, 1).", 10, 4, "", "")),
-        (14, num("m9u13s4k04", "Quick check: areas 12 and 108. k?", 3, "", "")),
+        (0, mcq("m9u13s4k01", "A photo is 10 cm by 15 cm. It is enlarged by scale factor 3 to make a poster. How does the area change?", [("9 times bigger", True, ""), ("3 times bigger", False, "The poster is 3 times as long, but it is 3 times as wide, too.")], "Both the length and the width are multiplied by 3.", "3 × 3 = 9: the area goes from 150 cm² to 1350 cm².")),
+        (4, num("m9u13s4k02", "A photo is 10 cm by 15 cm. It is enlarged by scale factor 3 to make a poster. What is the area of the poster, in cm²?", 1350, "How long and how wide is the poster?", "30 × 45 = 1350 cm².", errs=[(450, "That is 150 × 3. Both the length and the width are 3 times as long."), (150, "That is the area of the photo.")])),
+        (9, pt("m9u13s4k03", "Enlarge (4, 2) by scale factor 3, centre (1, 1).", 10, 4, "How far across and up is the point from the centre? Multiply these steps by 3.", "From (1, 1) it is 3 across and 1 up. Times 3: 9 across and 3 up, to (10, 4).")),
+        (14, num("m9u13s4k04", "Quick check: two similar shapes have areas of 12 cm² and 108 cm². What is the scale factor from the small shape to the large one?", 3, "How many times as large is the area? That is k².", "108 ÷ 12 = 9 = k², so k = 3.", errs=[(9, "That is for the area. The scale factor is for the lengths.")])),
     ],
     practice={
         "req": [

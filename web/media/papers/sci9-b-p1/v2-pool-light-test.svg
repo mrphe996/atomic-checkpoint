@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="330" fill="#fff"/>
+<text x="170.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">with the pool light</text>
+<line x1="40.0" y1="90.0" x2="40.0" y2="173.0" stroke="#222222" stroke-width="2"/>
+<rect x="6.0" y="173.0" width="68.0" height="44.0" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="40.0" y="201.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">12 V</text>
+<line x1="40.0" y1="217.0" x2="40.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="40.0" y1="300.0" x2="300.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="40.0" y1="90.0" x2="153.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<circle cx="170.0" cy="90.0" r="17.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="96.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">A</text>
+<line x1="187.0" y1="90.0" x2="300.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">ammeter reads 0.90 A</text>
+<line x1="300.0" y1="90.0" x2="300.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<line x1="300.0" y1="240.0" x2="300.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<rect x="242.0" y="150.0" width="116.0" height="90.0" rx="12" fill="#B7C3CC" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="189.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">sealed case</text>
+<text x="300.0" y="209.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">(pool light)</text>
+<text x="582.5" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">with the spare lamp only</text>
+<line x1="450.0" y1="90.0" x2="450.0" y2="173.0" stroke="#222222" stroke-width="2"/>
+<rect x="416.0" y="173.0" width="68.0" height="44.0" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="450.0" y="201.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">12 V</text>
+<line x1="450.0" y1="217.0" x2="450.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="450.0" y1="300.0" x2="715.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="450.0" y1="90.0" x2="565.5" y2="90.0" stroke="#222222" stroke-width="2"/>
+<circle cx="582.5" cy="90.0" r="17.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="582.5" y="96.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">A</text>
+<line x1="599.5" y1="90.0" x2="715.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<text x="582.5" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">ammeter reads 0.30 A</text>
+<line x1="715.0" y1="90.0" x2="715.0" y2="180.0" stroke="#222222" stroke-width="2"/>
+<line x1="715.0" y1="210.0" x2="715.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<circle cx="715.0" cy="195.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="704.0" y1="184.0" x2="726.0" y2="206.0" stroke="#222222" stroke-width="2"/>
+<line x1="704.0" y1="206.0" x2="726.0" y2="184.0" stroke="#222222" stroke-width="2"/>
+<text x="689.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">spare lamp</text>
+</svg>

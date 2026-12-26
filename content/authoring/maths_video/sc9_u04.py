@@ -30,7 +30,7 @@ QS["4.1"] = {
                     [("Atoms only show up in the dark.", "The problem is size, not darkness."), ("Light destroys atoms.", "Light does not destroy atoms."), ("Atoms are always moving too fast.", "The problem is that they are too tiny.")],
                     hint="How tiny is an atom?", reason="A transmission electron microscope can even show individual atoms.", skill="Reasoning"),
     "s9u04v1k6": cloze("s9u04v1k6q", "O2", "Nitrogen has 7 electrons. Complete its electronic structure.", "{0}, {1}",
-                       [["2"], ["5"]], "The first shell holds up to 2.", "Nitrogen: 2 in the first shell, 5 in the second → 2, 5.", skill="Application"),
+                       [["2"], ["5"]], "How many electrons fill the first shell? How many of the 7 are left for the second?", "Nitrogen: 2 in the first shell, 5 in the second → 2, 5.", skill="Application"),
     "s9u04v1k7": mt("s9u04v1k7q", "M", "O2", "Match each element to its electronic structure.",
                     [("carbon (6 electrons)", "2, 4"), ("oxygen (8 electrons)", "2, 6"), ("magnesium (12 electrons)", "2, 8, 2"), ("phosphorus (15 electrons)", "2, 8, 5")],
                     hint="Fill the shells: 2, then 8, then 8.", reason="The last number is the number of outer electrons.", skill="Application"),
@@ -40,9 +40,9 @@ QS["4.1"] = {
 AT["4.2"] = {"s9u04v2k1": 13.5, "s9u04v2k2": 27.6, "s9u04v2k3": 39.5, "s9u04v2k4": 74.3, "s9u04v2k5": 84.0, "s9u04v2k6": 102.7, "s9u04v2k7": 132.5}
 QS["4.2"] = {
     "s9u04v2k1": cloze("s9u04v2k1q", "O3", "Complete the sentences.", "Rows in the Periodic Table are called {0} and columns are called {1}. Elements in the same column have the same number of {2} electrons.",
-                       [["periods", "period"], ["groups", "group"], ["outer", "outer shell"]], "Group 1 is the first column.", "Same group → same number of outer electrons → similar chemical properties.",
-                       mis=[(["groups"], "Rows are periods; columns are groups.")]),
-    "s9u04v2k2": fill("s9u04v2k2q", "O4", "Potassium has 19 electrons. Write its electronic structure (for example 2, 8, 1).", ["2, 8, 8, 1", STRUCT(2, 8, 8, 1)],
+                       [["periods", "period"], ["groups", "group"], ["outer", "outer shell"]], "Lithium (2, 1) and sodium (2, 8, 1) stand in one column. What is a column called, and in which shell is the single electron?", "Same group → same number of outer electrons → similar chemical properties.",
+                       mis=[(["groups"], "Groups go down the table. What are the rows called that go across it?")]),
+    "s9u04v2k2": fill("s9u04v2k2q", "O4", "Potassium has 19 electrons. Write its electronic structure (for example 2, 8, 1).", ["2, 8, 8, 1", STRUCT(2, 8, 8, 1), "/^\\s*(?:k\\s*[:=]?\\s*)?\\(?\\s*2\\s*[-–,;:.\\/]?\\s*8\\s*[-–,;:.\\/]?\\s*8\\s*(?:[-–,;:.\\/]|,?\\s*and)?\\s*1\\s*\\)?\\s*\\.?\\s*$/i"],
                       "First shell 2, then 8, then 8, then the rest.", "2, 8, 8, 1 – one outer electron, like every Group 1 metal.", mis=[(["2, 8, 9", "2,8,9"], "The third shell is stable with 8; the 19th electron goes into a fourth shell.")], skill="Application"),
     "s9u04v2k3": mc("s9u04v2k3q", "M", "O4", "PREDICT: lithium, sodium and potassium are dropped into water. Which will react most violently?",
                     ("potassium", "Yes – the hydrogen even catches fire with a lilac flame."), [("lithium", "Lithium only fizzes gently."), ("sodium", "Sodium whizzes around, but potassium is even more violent."),
@@ -53,13 +53,13 @@ QS["4.2"] = {
                     "Both have one outer electron, which they lose when they react. Potassium atoms are bigger, so the outer electron is further from the nucleus and held less strongly. It is lost more easily, so potassium reacts more violently.",
                     hint="Where is the outer electron in a bigger atom?", need=2),
     "s9u04v2k5": cloze("s9u04v2k5q", "O4", "Complete the word equation.", "sodium + water → sodium {0} + {1}",
-                       [["hydroxide"], ["hydrogen"]], "A metal hydroxide and a gas.", "sodium + water → sodium hydroxide + hydrogen; the hydroxide is alkaline."),
+                       [["hydroxide"], ["hydrogen"]], "The solution turns Universal Indicator purple, and the gas burns with a squeaky pop. What are they?", "sodium + water → sodium hydroxide + hydrogen; the hydroxide is alkaline."),
     "s9u04v2k6": mt("s9u04v2k6q", "M", "O4", "Match each alkali metal to how it reacts with water.",
                     [("lithium", "floats and fizzes gently"), ("sodium", "whizzes around and melts into a ball"), ("potassium", "the hydrogen catches fire with a lilac flame")],
                     hint="More violent down the group.", reason="Reactivity increases down Group 1."),
-    "s9u04v2k7": mt("s9u04v2k7q", "M", "O4", "Match each alkali metal to its melting point.",
-                    [("lithium", "181 °C"), ("sodium", "98 °C"), ("potassium", "64 °C"), ("caesium", "28.5 °C")],
-                    hint="Melting points decrease down the group.", reason="Melting point falls down Group 1, so francium would be predicted to melt below 28.5 °C.", skill="Data"),
+    "s9u04v2k7": mt("s9u04v2k7q", "M", "O4", "What is the trend in melting point down Group 1, and what would you predict for francium? Match each alkali metal to its melting point.",
+                    [("lithium", "181 °C"), ("sodium", "98 °C"), ("potassium", "64 °C"), ("caesium", "28.5 °C"), ("francium, the element below caesium", "below 28.5 °C (a prediction)")],
+                    hint="Down the group the melting points get lower and lower.", reason="The melting point falls down Group 1, so francium, below caesium, should melt below 28.5 °C.", skill="Data"),
 }
 
 

@@ -65,7 +65,7 @@ NOTES[(8, "8.1")] = L(
       "Regroup across the decimal point when needed.",
       "Estimate to check."),
     stops=[
-        (0, num("m6u08s1k01", "Before you read on: how much further did Kim jump (m)?", 0.115, "", "")),
+        (0, num("m6u08s1k01", "In a long jump contest Zara jumps 3.465 m and Kim jumps 3.58 m. How many metres further does Kim jump?", 0.115, "Write 3.58 as 3.580 and line up the decimal points.", "3.580 − 3.465 = 0.115 m.", errs=[(0.125, "0 − 5 does not work. Change 1 of the 8 hundredths into 10 thousandths first.")])),
         (4, num("m6u08s1k02", "6.35 + 2.8?", 9.15, "", "")),
         (9, num("m6u08s1k03", "5 − 1.37?", 3.63, "", "")),
         (14, num("m6u08s1k04", "Quick check: 0.6 + 0.45?", 1.05, "", "")),
@@ -167,8 +167,8 @@ NOTES[(8, "8.2")] = L(
       "Mixed numbers: wholes and fractions separately.",
       "Simplify the answer."),
     stops=[
-        (0, fr("m6u08s2k01", "Before you read on: fraction used?", 7, 12, "", "")),
-        (4, fr("m6u08s2k02", "Left in the tin?", 5, 12, "", "")),
+        (0, fr("m6u08s2k01", "A painter uses 1/3 of a tin of paint on Monday and 1/4 of a tin on Tuesday. What fraction of a tin has she used?", 7, 12, "Write both fractions in twelfths.", "4/12 + 3/12 = 7/12.", errs=[(2 / 7, "Do not add the tops and the bottoms. Write both fractions in twelfths first.")])),
+        (4, fr("m6u08s2k02", "A painter has used 7/12 of a tin of paint. What fraction of the tin is left?", 5, 12, "A full tin is 12/12.", "12/12 − 7/12 = 5/12.", errs=[(7 / 12, "That is the part she has used.")])),
         (9, fr("m6u08s2k03", "2½ + 1⅓ as an improper fraction?", 23, 6, "3⅚.", "")),
         (14, fr("m6u08s2k04", "Quick check: ½ + ¼?", 3, 4, "", "")),
     ],

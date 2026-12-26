@@ -7,7 +7,7 @@ const L = '11111111-2222-3333-4444-555555555555', unit = 'stage8-unit07';
 const pack = JSON.parse(fs.readFileSync(new URL(`../web/content/${unit}.json`, import.meta.url)));
 const all = pack.sections.flatMap(s => s.req.concat(s.prac));
 const ex = all.find(q => q.type === 'explain'), num = all.find(q => q.type === 'num') || all.find(q => q.type !== 'explain');
-const mk = ({ term = '12m', used = 0, reply } = {}) => {
+const mk = ({ term = '12m', used = 0, reply, yes = ['ai_text', 'ai_photo'] } = {}) => {
   const calls = { model: [], marks: [], site: [] };
   const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
   const f = async (url, o = {}) => {
@@ -15,6 +15,8 @@ const mk = ({ term = '12m', used = 0, reply } = {}) => {
     if (url.startsWith('https://api.anthropic.com')) { calls.model.push(JSON.parse(o.body)); return ok({ content: [{ type: 'text', text: reply }] }); }
     if (url.includes('/content/')) { calls.site.push(url); return ok(pack); }
     const p = url.split('/rest/v1/')[1];
+    if (p === 'rpc/may') return ok(yes.includes(JSON.parse(o.body).p_kind));
+    if (p.startsWith('learners?or=')) return ok([{ id: L, nickname: 'Minh' }]);
     if (p.startsWith('learners?')) return ok(p.includes(`id=eq.${L}`) && p.includes('u1') ? [{ id: L }] : []);
     if (p.startsWith('enrolments?')) return ok([{ stage: 8, term, expires_at: null }]);
     if (p.startsWith('testers?')) return ok([]);

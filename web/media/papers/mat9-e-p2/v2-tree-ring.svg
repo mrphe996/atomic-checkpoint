@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="420" fill="#fff"/>
+<circle cx="250.0" cy="210.0" r="178.5" fill="#E2C9A6" stroke="#8C6A2E" stroke-width="2.5"/>
+<ellipse cx="340.9" cy="228.4" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1"/>
+<ellipse cx="347.9" cy="269.9" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(37 347.9 269.9)"/>
+<ellipse cx="335.2" cy="317.0" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(74 335.2 317.0)"/>
+<ellipse cx="279.5" cy="297.9" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(111 279.5 297.9)"/>
+<ellipse cx="247.1" cy="324.7" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(148 247.1 324.7)"/>
+<ellipse cx="200.0" cy="337.3" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(185 200.0 337.3)"/>
+<ellipse cx="188.6" cy="279.5" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(222 188.6 279.5)"/>
+<ellipse cx="149.2" cy="264.8" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(259 149.2 264.8)"/>
+<ellipse cx="114.8" cy="230.3" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(296 114.8 230.3)"/>
+<ellipse cx="159.1" cy="191.6" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(333 159.1 191.6)"/>
+<ellipse cx="152.1" cy="150.1" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(370 152.1 150.1)"/>
+<ellipse cx="164.8" cy="103.0" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(407 164.8 103.0)"/>
+<ellipse cx="220.5" cy="122.1" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(444 220.5 122.1)"/>
+<ellipse cx="252.9" cy="95.3" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(481 252.9 95.3)"/>
+<ellipse cx="300.0" cy="82.7" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(518 300.0 82.7)"/>
+<ellipse cx="311.4" cy="140.5" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(555 311.4 140.5)"/>
+<ellipse cx="350.8" cy="155.2" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(592 350.8 155.2)"/>
+<ellipse cx="385.2" cy="189.7" rx="9.0" ry="4.0" fill="#B08A5A" stroke="none" stroke-width="1" transform="rotate(629 385.2 189.7)"/>
+<circle cx="250.0" cy="210.0" r="51.0" fill="#8B6B47" stroke="#222222" stroke-width="2.5"/>
+<circle cx="250.0" cy="210.0" r="30.6" fill="none" stroke="#6E5236" stroke-width="1.5"/>
+<circle cx="250.0" cy="210.0" r="15.3" fill="none" stroke="#6E5236" stroke-width="1.5"/>
+<line x1="199.0" y1="210.0" x2="301.0" y2="210.0" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="199.0" y1="204.0" x2="199.0" y2="216.0" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="301.0" y1="204.0" x2="301.0" y2="216.0" stroke="#FFFFFF" stroke-width="2"/>
+<text x="250.0" y="200.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">1.2 m</text>
+<line x1="301.0" y1="250.0" x2="428.5" y2="250.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="301.0" y1="244.0" x2="301.0" y2="256.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="428.5" y1="244.0" x2="428.5" y2="256.0" stroke="#222222" stroke-width="1.5"/>
+<text x="364.8" y="274.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">1.5 m</text>
+<line x1="389.2" y1="102.9" x2="455.0" y2="90.0" stroke="#222222" stroke-width="1.2"/>
+<text x="460.0" y="86.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">bark chippings</text>
+<line x1="275.5" y1="166.7" x2="455.0" y2="140.0" stroke="#222222" stroke-width="1.2"/>
+<text x="460.0" y="145.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">tree trunk</text>
+<text x="588.0" y="410.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Seen from above. Not drawn to scale</text>
+</svg>

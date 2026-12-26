@@ -8,7 +8,8 @@ NL = lambda mn, mx, **k: dict({"kind": "numline", "min": mn, "max": mx}, **k)
 
 
 def rem(id, prompt, q, r, hint, reason, **kw):
-    return short(id, prompt + " Write it like 7 r 2.", [f"{q} r {r}", rf"/^\s*{q}\s*r(em(ainder)?)?\s*{r}\s*$/i"], hint, reason, skill="Application", **kw)
+    like = next(f"{a} r {b}" for a, b in ((7, 2), (7, 1), (8, 3), (8, 1)) if a != q and b != r)   # an example that gives no part of the answer away
+    return short(id, prompt + f" Write it like {like}.", [f"{q} r {r}", rf"/^\s*{q}\s*r(em(ainder)?)?\s*{r}\s*$/i"], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================
@@ -69,7 +70,7 @@ NOTES[(9, "9.1")] = L(
       "< less than, > greater than.",
       "Round: 5 or more up, 4 or less down."),
     stops=[
-        (0, mcq("m4u09s1k01", "Before you read on: taller?", [("3487 m", True, ""), ("3478 m", False, "")], "", "")),
+        (0, mcq("m4u09s1k01", "Before you go on: taller?", [("3487 m", True, ""), ("3478 m", False, "")], "", "")),
         (4, num("m4u09s1k02", "3478 to the nearest 10?", 3480, "", "")),
         (9, num("m4u09s1k03", "7499 to the nearest 1000?", 7000, "", "")),
         (14, num("m4u09s1k04", "Quick check: 2650 to the nearest 100?", 2700, "", "")),
@@ -168,10 +169,10 @@ NOTES[(9, "9.2")] = L(
       "Remainder < divisor.",
       "Check by multiplying and adding the remainder."),
     stops=[
-        (0, num("m4u09s2k01", "Before you read on: full teams?", 11, "", "")),
-        (4, num("m4u09s2k02", "Children left over?", 3, "", "")),
+        (0, num("m4u09s2k01", "58 children want to play football. Each team needs 5 players. How many full teams can they make?", 11, "10 teams need 50 children. How many children are left then?", "11 teams need 55 children, and 12 teams need 60: 11 full teams.", errs=[(12, "12 teams need 60 children."), (10, "8 children are left then. They can make one more team.")])),
+        (4, num("m4u09s2k02", "58 children make as many teams of 5 as they can. How many children are left over?", 3, "11 teams need 55 children.", "58 − 55 = 3.", errs=[(8, "After 10 teams 8 children are left. They can make one more team.")])),
         (9, num("m4u09s2k03", "72 ÷ 6?", 12, "", "")),
-        (14, rem("m4u09s2k04", "Quick check: 38 ÷ 4?", 9, 2, "", "")),
+        (14, rem("m4u09s2k04", "Quick check: 38 ÷ 4?", 9, 2, "Which number in the 4 times table comes just before 38?", "9 × 4 = 36, and 2 more makes 38: 9 r 2.")),
     ],
     practice={
         "req": [

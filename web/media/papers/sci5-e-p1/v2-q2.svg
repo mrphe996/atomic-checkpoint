@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="210" viewBox="0 0 700 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="210" fill="#fff"/>
+<line x1="20.0" y1="100.0" x2="190.0" y2="100.0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="186.0" y="93.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="14" font-weight="400">soil</text>
+<ellipse cx="100.0" cy="110.0" rx="16.0" ry="11.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M100 100 C 96 80 104 62 100 40" fill="none" stroke="#287C34" stroke-width="4"/>
+<ellipse cx="86.0" cy="40.0" rx="15.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="2" transform="rotate(-20 86.0 40.0)"/>
+<ellipse cx="114.0" cy="40.0" rx="15.0" ry="7.0" fill="#D9EED9" stroke="#287C34" stroke-width="2" transform="rotate(20 114.0 40.0)"/>
+<path d="M100 121 C 96 140 106 155 100 180" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M100 142 L 85 158 M101 155 L 116 170" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="147.0" y1="57.0" x2="103.0" y2="68.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="103.0" cy="68.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="156.0" y="62.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">K</text>
+<line x1="147.0" y1="117.0" x2="116.0" y2="111.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="116.0" cy="111.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="156.0" y="122.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">L</text>
+<line x1="147.0" y1="161.0" x2="103.0" y2="168.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="103.0" cy="168.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="156.0" y="166.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">M</text>
+<line x1="215.0" y1="20.0" x2="215.0" y2="195.0" stroke="#E6E6E6" stroke-width="2"/>
+<text x="100.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Picture 1</text>
+<text x="455.0" y="205.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Picture 2</text>
+<rect x="240.0" y="66.0" width="100.0" height="40.0" rx="6" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="265.0" cy="86.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="290.0" cy="82.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="315.0" cy="88.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="290.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">P</text>
+<text x="290.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">wet, warm</text>
+<text x="290.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">on a window sill</text>
+<rect x="355.0" y="66.0" width="100.0" height="40.0" rx="6" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="380.0" cy="86.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="405.0" cy="82.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="430.0" cy="88.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="405.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">Q</text>
+<text x="405.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">dry, warm</text>
+<text x="405.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">on a window sill</text>
+<rect x="470.0" y="66.0" width="100.0" height="40.0" rx="6" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="495.0" cy="86.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="520.0" cy="82.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="545.0" cy="88.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="520.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">R</text>
+<text x="520.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">wet</text>
+<text x="520.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in a freezer</text>
+<rect x="585.0" y="66.0" width="100.0" height="40.0" rx="6" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="610.0" cy="86.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="635.0" cy="82.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="660.0" cy="88.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="635.0" y="56.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">S</text>
+<text x="635.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">wet, warm</text>
+<text x="635.0" y="148.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">in a dark box</text>
+</svg>

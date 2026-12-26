@@ -8,9 +8,9 @@ P = lambda pts, l=None, c=None: dict({"pts": pts}, **({"l": l} if l else {}), **
 BR = lambda a, b, deg, **k: dict({"kind": "bearing", "from": a, "to": b, "bearing": deg}, **k)
 
 
-def pt(id, prompt, x, y, hint, reason, **kw):
+def pt(id, prompt, x, y, hint, reason, also=(), **kw):
     s = f"({x}, {y})"
-    return short(id, prompt, [s, s.replace(" ", ""), f"{x},{y}", f"{x}, {y}"], hint, reason, **kw)
+    return short(id, prompt, [s, s.replace(" ", ""), f"{x},{y}", f"{x}, {y}", *also], hint, reason, **kw)
 
 
 def bg(id, prompt, deg, hint, reason, **kw):
@@ -78,10 +78,10 @@ NOTES[(14, "14.1")] = L(
       "Back bearing = bearing ± 180°.",
       "Use a protractor and a scale for drawings."),
     stops=[
-        (0, mcq("m8u14s1k01", "Before you read on: a bearing of 070° points roughly …", [("east-north-east", True, ""), ("south-west", False, "")], "", "")),
-        (4, bg("m8u14s1k02", "Bearing of due west?", 270, "", "270.")),
-        (9, bg("m8u14s1k03", "Bearing 070°. Back bearing?", 250, "", "250.")),
-        (14, bg("m8u14s1k04", "Quick check: south-west as a bearing?", 225, "", "225.")),
+        (0, mcq("m8u14s1k01", "Before you go on: a bearing of 070° points roughly …", [("east-north-east", True, ""), ("south-west", False, "")], "", "")),
+        (4, bg("m8u14s1k02", "Bearing of due west?", 270, "Start at north and turn clockwise: east, south, west.", "Three quarter turns from north: 3 × 90 = 270.")),
+        (9, bg("m8u14s1k03", "The bearing on the way out is 070°. What is the back bearing?", 250, "The way back differs by half a turn.", "70 + 180 = 250.")),
+        (14, bg("m8u14s1k04", "Quick check: south-west as a bearing?", 225, "South is 180° and west is 270°.", "Halfway between 180 and 270: 225.")),
     ],
     practice={
         "req": [
@@ -181,10 +181,10 @@ NOTES[(14, "14.2")] = L(
       "Missing end: repeat the step from end to midpoint.",
       "Diagonals of parallelograms meet at their midpoints."),
     stops=[
-        (0, pt("m8u14s2k01", "Before you read on: meeting point?", 6, 5, "", "(6, 5).")),
-        (4, pt("m8u14s2k02", "Midpoint of (0, 0) and (8, 6)?", 4, 3, "", "(4, 3).")),
-        (9, pt("m8u14s2k03", "M(2, 2), A(0, 0). B?", 4, 4, "", "(4, 4).")),
-        (14, pt("m8u14s2k04", "Quick check: midpoint of (−4, 0) and (4, 0)?", 0, 0, "", "(0, 0).")),
+        (0, pt("m8u14s2k01", "Two friends live at (2, 7) and (10, 3). They want to meet exactly halfway between their homes. What are the coordinates of the meeting point?", 6, 5, "What is halfway between 2 and 10? And between 7 and 3?", "(2 + 10) ÷ 2 = 6 and (7 + 3) ÷ 2 = 5: (6, 5).", mis=[[["(5, 6)"], "Across comes first, then up."], [["(12, 10)"], "Those are the two sums. Halfway is half of each."]])),
+        (4, pt("m8u14s2k02", "Midpoint of (0, 0) and (8, 6)?", 4, 3, "What is halfway between 0 and 8? And between 0 and 6?", "(0 + 8) ÷ 2 = 4 and (0 + 6) ÷ 2 = 3: (4, 3).")),
+        (9, pt("m8u14s2k03", "M (2, 2) is the midpoint of the line segment AB. A is at (0, 0). Where is B?", 4, 4, "Go from A to M. Then take the same step again.", "From A to M is 2 across and 2 up. The same step from M goes to (4, 4).", mis=[[["(1, 1)"], "That is halfway between A and M. B is on the other side of M."]])),
+        (14, pt("m8u14s2k04", "Quick check: midpoint of (−4, 0) and (4, 0)?", 0, 0, "What is halfway between −4 and 4?", "−4 + 4 = 0 and 0 + 0 = 0: (0, 0).", also=["origin", "the origin"])),
     ],
     practice={
         "req": [
@@ -283,9 +283,9 @@ NOTES[(14, "14.3")] = L(
       "Describe by counting from a vertex to its image.",
       "Reverse: change both signs."),
     stops=[
-        (0, mcq("m8u14s3k01", "Before you read on: the sofa move?", [("(5 over −2)", True, ""), ("(−2 over 5)", False, "")], "", "")),
+        (0, mcq("m8u14s3k01", "In a room planning app, a sofa is dragged 5 squares right and 2 squares down. The app records the move as two numbers, one above the other. How is that move written?", [("(5 over −2)", True, ""), ("(−2 over 5)", False, "The move across goes on top. The move up or down goes underneath.")], "Think of coordinates: the move across comes first.", "The top number is the move across: 5. The bottom number is the move up or down, and down is negative: −2.")),
         (4, mcq("m8u14s3k02", "A translated image is …", [("congruent", True, ""), ("larger", False, "")], "", "")),
-        (9, pt("m8u14s3k03", "(0, 0) by (−3 over −4)?", -3, -4, "", "")),
+        (9, pt("m8u14s3k03", "The point (0, 0) is translated by the vector (−3 over −4). Where is its image?", -3, -4, "The top number is for across, the bottom number for up or down.", "3 left and 4 down from (0, 0): (−3, −4).", mis=[[["(3, 4)"], "Both numbers are negative: left and down."], [["(-4, -3)"], "The top number is for across."]])),
         (14, mcq("m8u14s3k04", "Quick check: reverse of (2 over −5)?", [("(−2 over 5)", True, ""), ("(5 over −2)", False, "")], "", "")),
     ],
     practice={
@@ -385,10 +385,10 @@ NOTES[(14, "14.4")] = L(
       "Find a mirror line from midpoints of object–image pairs.",
       "Reflections flip a shape but keep it congruent."),
     stops=[
-        (0, mcq("m8u14s4k01", "Before you read on: the reflected peak is …", [("3 units below the water", True, ""), ("6 units below", False, "")], "", "")),
-        (4, pt("m8u14s4k02", "Reflect (5, 3) in x = 2.", -1, 3, "", "")),
-        (9, pt("m8u14s4k03", "Reflect (4, 1) in y = x.", 1, 4, "", "")),
-        (14, pt("m8u14s4k04", "Quick check: reflect (0, 4) in y = 1.", 0, -2, "", "")),
+        (0, mcq("m8u14s4k01", "A mountain is reflected in a still lake. Its peak is 3 units above the water. Where is the reflection of the peak?", [("3 units below the water", True, ""), ("6 units below", False, "6 units is the distance from the peak to its reflection. How far is the reflection from the water?")], "The water line is the mirror line.", "A reflection is the same distance from the mirror line, on the other side: 3 units below the water.")),
+        (4, pt("m8u14s4k02", "Reflect (5, 3) in x = 2.", -1, 3, "How far is the point from the line x = 2? Go the same distance on the other side.", "It is 3 to the right of the line, so its image is 3 to the left: (−1, 3).")),
+        (9, pt("m8u14s4k03", "Reflect (4, 1) in y = x.", 1, 4, "In this line (3, 1) becomes (1, 3).", "The coordinates change places: (1, 4).")),
+        (14, pt("m8u14s4k04", "Quick check: reflect (0, 4) in y = 1.", 0, -2, "How far above the line y = 1 is the point?", "It is 3 above the line, so its image is 3 below: (0, −2).")),
     ],
     practice={
         "req": [
@@ -487,10 +487,10 @@ NOTES[(14, "14.5")] = L(
       "Origin rules: 90° cw (y, −x); 90° acw (−y, x); 180° (−x, −y).",
       "For other centres, work relative to the centre."),
     stops=[
-        (0, mcq("m8u14s5k01", "Before you read on: three facts are …", [("angle, direction, centre", True, ""), ("length, width, height", False, "")], "", "")),
+        (0, mcq("m8u14s5k01", "Before you go on: three facts are …", [("angle, direction, centre", True, ""), ("length, width, height", False, "")], "", "")),
         (4, mcq("m8u14s5k02", "The only fixed point in a rotation is …", [("the centre", True, ""), ("the top vertex", False, "")], "", "")),
-        (9, pt("m8u14s5k03", "Rotate (2, 5) 90° clockwise about (0, 0).", 5, -2, "", "")),
-        (14, pt("m8u14s5k04", "Quick check: (4, 1) through 180° about (0, 0)?", -4, -1, "", "")),
+        (9, pt("m8u14s5k03", "Rotate (2, 5) 90° clockwise about (0, 0).", 5, -2, "Use the rule: (x, y) goes to (y, −x).", "y is 5 and −x is −2: (5, −2).")),
+        (14, pt("m8u14s5k04", "Quick check: rotate (4, 1) through 180° about (0, 0).", -4, -1, "After half a turn the point is just as far away, on the opposite side of (0, 0).", "A half turn changes both signs: (−4, −1).")),
     ],
     practice={
         "req": [
@@ -589,10 +589,10 @@ NOTES[(14, "14.6")] = L(
       "Scale factor = image length ÷ object length.",
       "Lines through corresponding vertices meet at the centre."),
     stops=[
-        (0, mcq("m8u14s6k01", "Before you read on: same shape?", [("Yes – only the size changes", True, ""), ("No", False, "")], "", "")),
+        (0, mcq("m8u14s6k01", "Before you go on: same shape?", [("Yes – only the size changes", True, ""), ("No", False, "")], "", "")),
         (4, mcq("m8u14s6k02", "In an enlargement, angles …", [("stay the same", True, ""), ("are multiplied", False, "")], "", "")),
-        (9, pt("m8u14s6k03", "Enlarge (4, 3) by 2, centre (2, 1).", 6, 5, "", "")),
-        (14, num("m8u14s6k04", "Quick check: side 3 cm, scale factor 5. Image side?", 15, "", "15.")),
+        (9, pt("m8u14s6k03", "Enlarge (4, 3) by scale factor 2, centre (2, 1).", 6, 5, "How far across and up is the point from the centre? Double these steps.", "From (2, 1) it is 2 across and 2 up. Doubled: 4 across and 4 up, to (6, 5).")),
+        (14, num("m8u14s6k04", "Quick check: side 3 cm, scale factor 5. Image side?", 15, "", "3 × 5 = 15 cm.")),
     ],
     practice={
         "req": [

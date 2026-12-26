@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="370" viewBox="0 0 700 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="370" fill="#fff"/>
+<path d="M 80.0 203.4 L 80.0 269.0 A 30.0 30.0 0 0 0 140.0 269.0 L 140.0 203.4 Z" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="80.0" y1="203.4" x2="140.0" y2="203.4" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 79.0 70 L 79.0 269.0 A 31.0 31.0 0 0 0 141.0 269.0 L 141.0 70" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="96.0" y1="150.0" x2="122.0" y2="280.0" stroke="#6F7782" stroke-width="5"/>
+<line x1="87.2" y1="151.8" x2="104.8" y2="148.2" stroke="#6F7782" stroke-width="5"/>
+<line x1="159.0" y1="115.0" x2="124.0" y2="116.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="124.0" cy="116.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="168.0" y="120.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">air</text>
+<line x1="159.0" y1="257.0" x2="130.0" y2="258.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="130.0" cy="258.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="168.0" y="262.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">water</text>
+<path d="M 299.0 70 L 299.0 269.0 A 31.0 31.0 0 0 0 361.0 269.0 L 361.0 70" fill="none" stroke="#222222" stroke-width="2.5"/>
+<circle cx="319.5" cy="280.9" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="324.8" cy="279.5" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="335.0" cy="292.4" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="310.5" cy="273.9" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="320.4" cy="288.4" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="349.8" cy="282.7" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="343.5" cy="282.6" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="335.6" cy="290.4" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="335.4" cy="273.2" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="330.9" cy="276.2" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="336.9" cy="292.5" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="340.3" cy="279.8" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="322.1" cy="293.3" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="344.6" cy="282.7" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="338.8" cy="272.9" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="338.6" cy="271.9" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="325.8" cy="274.8" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="327.8" cy="271.5" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="345.2" cy="291.7" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="315.4" cy="288.8" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="348.6" cy="283.5" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="335.1" cy="286.8" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="330.3" cy="284.7" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="324.0" cy="280.0" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="333.4" cy="272.3" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<circle cx="337.3" cy="271.7" r="3.2" fill="#fff" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="316.0" y1="130.0" x2="340.0" y2="258.0" stroke="#6F7782" stroke-width="5"/>
+<line x1="307.2" y1="131.7" x2="324.8" y2="128.3" stroke="#6F7782" stroke-width="5"/>
+<path d="M 294.0 56 L 366.0 56 L 358.0 86 L 302.0 86 Z" fill="#B9B1A6" stroke="#222222" stroke-width="2"/>
+<line x1="379.0" y1="145.0" x2="346.0" y2="146.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="346.0" cy="146.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="388.0" y="150.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">air</text>
+<line x1="379.0" y1="281.0" x2="348.0" y2="282.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="348.0" cy="282.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="388.0" y="286.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">drying powder</text>
+<path d="M 549.0 70 L 549.0 269.0 A 31.0 31.0 0 0 0 611.0 269.0 L 611.0 70" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="110.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">tube X</text>
+<text x="330.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">tube Y</text>
+<text x="580.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">tube Z</text>
+</svg>

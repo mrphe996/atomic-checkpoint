@@ -2,6 +2,7 @@
 """Science Stage 7 · Unit 11 Energy – questions for the old lesson videos in the new frame (tools/maths_video/reframe.py).
 AT[sec] = {stop id: pause time in the OLD video, seconds} (reframe.py moves it by the new intro); QS[sec] = the question at each stop."""
 from maths_video.sci import *
+from maths_video.says import BULB, BULB_FOLLOW
 
 VIDEOS, QS, PRAC, AT = {}, {}, {}, {}
 from maths_video.lib_sc7 import *   # the Stage 7 drawing library
@@ -22,8 +23,8 @@ QS["11.1"] = {
     "s7u11v1k3": cloze("s7u11v1k3q", O, "Complete the sentences.", "Energy is measured in {0}. 1 kilojoule = {1} joules, so a 1000 kJ chocolate bar stores {2} joules.",
                        [["joules", "joule", "J"], ["1000", "1 000", "1,000"], ["1000000", "1 000 000", "1,000,000", "a million", "one million"]],
                        "Kilo means a thousand.", "1 kJ = 1000 J, so 1000 kJ = 1 000 000 J.", skill="Application"),
-    "s7u11v1k4": fill("s7u11v1k4q", O, "Nuclear energy is stored in which part of an atom?", ["nucleus", "the nucleus", "centre", "center"],
-                      "It is the centre of the atom.", "Nuclear energy is stored in the nucleus, the centre of an atom."),
+    "s7u11v1k4": fill("s7u11v1k4q", O, "Nuclear energy is stored in which part of an atom?", ["nucleus", "the nucleus", "centre", "center", "middle", "the centre of the atom", "the center of the atom", "the middle of the atom"],
+                      "A cell has a part with the same name.", "Nuclear energy is stored in the nucleus, the centre of an atom."),
     "s7u11v1k5": mt("s7u11v1k5q", "M", O, "Match each example to its energy store.",
                     [("the stretched springs of a trampoline", "elastic potential"), ("a hot geyser", "thermal"), ("the fuel in a nuclear power station", "nuclear")],
                     hint="Stretched or squashed → elastic.", reason="Elastic potential, thermal and nuclear are three more energy stores.", skill="Application"),
@@ -32,7 +33,7 @@ QS["11.1"] = {
                     "A ball dropped from higher up starts with more gravitational potential energy, so more energy is transferred to make it bounce higher.",
                     hint="Which energy store depends on height?", need=2),
     "s7u11v1k7": fill("s7u11v1k7q", O, "The ball bounces to about 70% of its drop height. Predict the bounce height, in cm, for a drop of 250 cm.",
-                      ["175", "/^\\s*(about\\s+)?(17[0-9]|180)\\s*(cm|centimetres)?\\s*\\.?\\s*$/i"],
+                      [value(175, "cm", "centimetres"), "/^\\s*(?:about\\s+|around\\s+|approximately\\s+)?(?:17[0-9]|180)\\s*(?:cm|centimetres)?\\s*\\.?\\s*$/i"],
                       "Find 70% of 250 cm.", "70% of 250 = 0.7 × 250 = 175 cm.", mis=[(["250"], "The bounce is always lower than the drop: about 70% of it."), (["75"], "That is 30%. Find 70%: 0.7 × 250.")], skill="Data"),
 }
 
@@ -43,8 +44,8 @@ QS["11.2"] = {
     "s7u11v2k1": cloze("s7u11v2k1q", O, "Complete the key idea.", "Energy cannot be {0} or {1}. It can only be {2} from one store to another.",
                        [["created", "destroyed", "made"], ["destroyed", "created", "made"], ["transferred", "moved"]], "This is the law of conservation of energy.",
                        "Energy is never created or destroyed – only transferred between stores."),
-    "s7u11v2k2": fill("s7u11v2k2q", O, "When you lift a box, energy moves from the chemical store in your muscles to which store of the box? (two words)", ["gravitational potential", "gravitational potential energy", "gravitational", "GPE"],
-                      "The box is now higher up.", "Chemical store (muscles) → gravitational potential store (box).", mis=[(["kinetic"], "Once it is on the shelf the box is still; its height gives it gravitational potential energy.")]),
+    "s7u11v2k2": fill("s7u11v2k2q", O, "When you lift a box, energy moves from the chemical store in your muscles to which store of the box? (two words)", ["gravitational potential", "gravitational potential energy", "gravitational", "GPE", "gravitational potential store", "gravitational potential energy store", "gravitational store", "gravitational energy"],
+                      "The box is now higher up.", "Chemical store (muscles) → gravitational potential store (box).", mis=[(["kinetic"], "It moves only while you lift it. Which store is fuller because the box is higher up?")]),
     "s7u11v2k3": mc("s7u11v2k3q", "M", O, "PREDICT: a ball is dropped from 1 m onto a hard floor. How high will it bounce?",
                     ("lower than 1 m", "Yes – some energy is transferred to the surroundings."), [("exactly 1 m", "Some energy is transferred to the surroundings when it hits the floor."),
                                                                                          ("higher than 1 m", "The ball cannot gain extra energy from nowhere."), ("it will not bounce at all", "It does bounce, but not as high.")],
@@ -66,18 +67,19 @@ QS["11.2"] = {
 
 # ---------------------------------------------------------------- 11.3 Efficiency
 O = "O3"
+# 11.3 k7: the reasons it takes are in says.py (REASON-ONLY-01)
 AT["11.3"] = {"s7u11v3k1": 7.2, "s7u11v3k2": 18.5, "s7u11v3k3": 28.0, "s7u11v3k4": 34.1, "s7u11v3k5": 43.4, "s7u11v3k6": 60.5, "s7u11v3k7": 67.1}
 QS["11.3"] = {
     "s7u11v3k1": mt("s7u11v3k1q", "M", O, "Match each device to the energy it is designed to give usefully.",
                     [("a lamp", "light"), ("a fan", "kinetic energy of the blades"), ("a loudspeaker", "sound"), ("a kettle", "heating the water")],
                     hint="What is each device for?", reason="Anything else, like the warmth of a lamp, is wasted energy.", skill="Application"),
-    "s7u11v3k2": fill("s7u11v3k2q", O, "An old tungsten bulb turns 15% of its energy into light. What percentage becomes heat?", [value(85, "%", "percent", "per cent")],
-                      "All the energy has to go somewhere: 100% in total.", "100% − 15% = 85% heat.", mis=[([value(15)], "15% is the light. The rest is heat: 100 − 15.")], skill="Application"),
+    "s7u11v3k2": fill("s7u11v3k2q", O, "In this example, a tungsten bulb turns 8% of its electrical energy into visible light. What percentage does not become visible light?", [value(92, "%", "percent", "per cent")],
+                      "All the energy has to go somewhere: 100% in total.", "100% − 8% = 92% does not become visible light.", mis=[([value(8)], "8% is the visible light. The rest is 100 − 8.")], skill="Application"),
     "s7u11v3k3": mt("s7u11v3k3q", "M", O, "Match each lamp to the percentage of its energy that becomes light.",
-                    [("tungsten bulb", "15%"), ("fluorescent lamp", "80%"), ("LED", "90%")],
-                    hint="The LED is the most efficient.", reason="The more energy that becomes light, the more efficient the lamp.", skill="Data"),
+                    [("tungsten bulb", "8%"), ("fluorescent lamp", "21%"), ("LED", "31%")],
+                    hint="The LED is the most efficient.", reason="In these examples, 8%, 21% and 31% become visible light. Actual lamps vary.", skill="Data"),
     "s7u11v3k4": cloze("s7u11v3k4q", O, "Complete the sentence.", "Most energy transfers waste some energy to the surroundings, usually as {0} or {1}.",
-                       [["heat", "sound", "thermal"], ["sound", "heat", "thermal"]], "What can you feel near a lamp, and hear near a fan?", "Wasted energy is usually heat or sound."),
+                       [["heat", "sound", "thermal"], ["sound", "heat", "thermal"]], "A lamp warms the air around it. What do you hear from a fan?", "Wasted energy is usually heat or sound."),
     "s7u11v3k5": cloze("s7u11v3k5q", O, "Complete the sentences.", "Wasted energy spreads out, or {0}, and becomes less useful. {1} tells us how much of the energy we put in is transferred usefully.",
                        [["dissipates", "dissipate"], ["efficiency", "Efficiency"]], "Starts with d…; starts with e…", "Energy dissipates; efficiency = how much is transferred usefully."),
     "s7u11v3k6": mc("s7u11v3k6q", "M", O, "Each lamp gives about the same light. Which would cost the least to run?",
@@ -85,9 +87,9 @@ QS["11.3"] = {
                                                                                                        ("they all cost the same", "They give the same light, but use very different power.")],
                     hint="Less power → less electricity to pay for.", reason="The most efficient lamp uses the least power for the same light.", skill="Data"),
     "s7u11v3k7": ex("s7u11v3k7q", "H", O, "Why does the tungsten bulb need so much more power than the LED for the same amount of light?",
-                    [("it wastes most of its energy as heat", ["heat|thermal|wast"]), ("it is less efficient: only 15% becomes light", ["efficien|15|less light|small"])],
-                    "The tungsten bulb wastes about 85% of its energy as heat; only 15% becomes light, so it needs much more power to give the same light. It is far less efficient than the LED.",
-                    hint="Where does most of the tungsten bulb's energy go?", need=2),
+                    [("it wastes most of its energy as heat", []), ("it is less efficient than the LED: only a small share of its energy becomes light", [])],
+                    "The tungsten bulb wastes most of its energy as heat; only 8% becomes visible light in this example, so it needs much more power to give the same light. It is far less efficient than the LED.",
+                    hint="Where does most of the tungsten bulb's energy go?", need=2) | {"reason": "The tungsten bulb wastes most of its energy as heat, so it must take in much more energy to give the same light. The LED turns a bigger share of its energy into light: it is more efficient.", "wrong": ["The tungsten bulb is more efficient than the LED because it gives out heat."], "says": BULB, "follow": BULB_FOLLOW},
 }
 
 # ---------------------------------------------------------------- 11.4 Sound
@@ -104,17 +106,16 @@ QS["11.4"] = {
                     hint="What carries the vibrations from the bell to your ear?", need=2),
     "s7u11v4k3": cloze("s7u11v4k3q", O, "Complete the sentences.", "Sound is made when objects {0}. Sound travels fastest in {1}, where the particles are closest together.",
                        [["vibrate", "vibrates"], ["solids", "solid"]], "Think about a violin string.", "Sound comes from vibrations, and it is fastest in solids."),
-    "s7u11v4k4": fill("s7u11v4k4q", O, "Sound travels at about 340 m/s in air, and about four times faster in water. About how fast does it travel in water, in m/s?", [value(1360, "m/s", "metres per second")],
-                      "Multiply by 4.", "340 × 4 = 1360 m/s.", mis=[([value(85)], "Faster means multiply, not divide.")], skill="Data"),
+    "s7u11v4k4": fill("s7u11v4k4q", O, "Sound travels at about 340 m/s in air, and about four times faster in water. About how fast does it travel in water, in m/s?", [value(x, "m/s", "metres per second") for x in (1360, 1400, 1480, 1500)],
+                      "Multiply by 4.", "340 × 4 = 1360 m/s. The measured value, on the chart in the film, is 1480 m/s: a little more than four times.", mis=[([value(85)], "Faster means multiply, not divide.")], skill="Data"),
     "s7u11v4k5": mt("s7u11v4k5q", "M", O, "Match each use of sound to who uses it.",
-                    [("echolocation to find prey", "bats and dolphins"), ("sonar to map the seabed", "ships"), ("ultrasound pictures of the inside of the body", "doctors"),
-                     ("soft walls that absorb sound", "concert halls")],
-                    hint="Which uses sound too high for us to hear?", reason="Echoes can be timed to find distances – or absorbed when they are not wanted.", skill="Application"),
+                    [("echolocation to find prey", "bats and dolphins"), ("sonar to map the seabed", "ships"), ("ultrasound pictures of the inside of the body", "doctors")],
+                    hint="Which uses sound too high for us to hear?", reason="All three use echoes. The time an echo takes tells how far away something is.", skill="Application"),
     "s7u11v4k6": mt("s7u11v4k6q", "M", O, "Match each renewable resource to the energy it uses.",
                     [("solar panels", "the energy of sunlight"), ("wind turbines", "the kinetic energy of the wind"), ("hydropower", "the gravitational potential energy of water behind a dam")],
                     hint="Sun, wind, water.", reason="Renewable resources never run out, unlike fossil fuels."),
     "s7u11v4k7": fill("s7u11v4k7q", O, "A tungsten lamp uses 100 J. It turns 15% into light. How much energy is wasted as heat, in J?", [value(85, "J", "joules")],
-                      "100 J − the 15 J of light.", "100 − 15 = 85 J wasted as heat.", mis=[([value(15)], "15 J is the useful light. The rest is wasted.")], skill="Application"),
+                      "100 J − the 15 J of light.", "100 − 15 = 85 J wasted as heat.", mis=[([value(15)], "15 J is the useful light. The rest is wasted."), ([value(92)], "The lamp in lesson 11.3 turned 8% into light. This one turns 15% into light.")], skill="Application"),
 }
 
 
@@ -243,7 +244,7 @@ VIDEOS["11.2"] = [
 ]
 
 OLD_113 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
-          "Hold your hand near a lamp, and you'll feel it's warm.",
+          "Look at the heat shown around the lamp.",
           'The lamp transfers energy as light, which is useful, and as heat, which is wasted.',
           'Different lamps waste different amounts.',
           'An old tungsten bulb turns only 15 percent of its energy into light, and 85 percent into heat.',
@@ -259,6 +260,7 @@ OLD_113 = [None] * 1 + [   # the old recording, line by line (index = the line n
 ]
 
 L3 = lambda a, b=None: " ".join(OLD_113[a:(b or a) + 1])
+# published film: some of these sentences were replaced on 24 Dec 2026 (figures of the Read page); after a new render run tools/film_patch.py S20 again
 OLD["11.3"] = ("s7u11_113.mp3", "s7u11_113.srt")
 VIDEOS["11.3"] = [
     SC("hook", "A warm lamp",
@@ -267,7 +269,7 @@ VIDEOS["11.3"] = [
        S(L3(3), NOTE("Different lamps waste <b>different amounts</b>.", 140, 270, 1000, color=GREY, on="Different", id="a2"))),
     SC("idea", "Comparing lamps",
        S(L3(4), ART("le", lamp_eff(), 40, 110, 640), *[HIDE("le", p) for p in ("l2", "l3", "v2", "v3")]),
-       ASK("s7u11v3k2", "", "An old tungsten bulb turns 15% of its energy into light. What percentage becomes heat?"),
+       ASK("s7u11v3k2", "", "What percentage does not become visible light?"),
        S(L3(5), SHOW("le", "l2", on="fluorescent"), SHOW("le", "v2", on="80"), SHOW("le", "l3", on="LED"), SHOW("le", "v3", on="90")),
        S(L3(6), NOTE("LED: <b>most efficient</b>", 720, 170, 440, color=GREEN, on="efficient")),
        ASK("s7u11v3k3", "", "Match each lamp to the percentage of its energy that becomes light.")),

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="400" fill="#fff"/>
+<line x1="120.0" y1="340.0" x2="120.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="120.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<line x1="235.0" y1="340.0" x2="235.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="235.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<line x1="350.0" y1="340.0" x2="350.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="350.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<line x1="465.0" y1="340.0" x2="465.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="465.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">12</text>
+<line x1="580.0" y1="340.0" x2="580.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="580.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">16</text>
+<line x1="120.0" y1="340.0" x2="580.0" y2="340.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="345.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="120.0" y1="314.5" x2="580.0" y2="314.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="319.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="120.0" y1="289.1" x2="580.0" y2="289.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="294.1" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="120.0" y1="263.6" x2="580.0" y2="263.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="268.6" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<line x1="120.0" y1="238.2" x2="580.0" y2="238.2" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="243.2" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">80</text>
+<line x1="120.0" y1="212.7" x2="580.0" y2="212.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="217.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<line x1="120.0" y1="187.3" x2="580.0" y2="187.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="192.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">120</text>
+<line x1="120.0" y1="161.8" x2="580.0" y2="161.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="166.8" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">140</text>
+<line x1="120.0" y1="136.4" x2="580.0" y2="136.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="141.4" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">160</text>
+<line x1="120.0" y1="110.9" x2="580.0" y2="110.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="115.9" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">180</text>
+<line x1="120.0" y1="85.5" x2="580.0" y2="85.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="90.5" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">200</text>
+<line x1="120.0" y1="60.0" x2="580.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="112.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">220</text>
+<line x1="120.0" y1="340.0" x2="580.0" y2="340.0" stroke="#222222" stroke-width="2"/>
+<line x1="120.0" y1="340.0" x2="120.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="384.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">size of one tip ($)</text>
+<text x="58.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 200.0)">total money from the tips ($)</text>
+<text x="350.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Money from tips in each group</text>
+<line x1="120.0" y1="314.5" x2="580.0" y2="314.5" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="289.1" x2="580.0" y2="289.1" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="263.6" x2="580.0" y2="263.6" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="238.2" x2="580.0" y2="238.2" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="212.7" x2="580.0" y2="212.7" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="187.3" x2="580.0" y2="187.3" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="161.8" x2="580.0" y2="161.8" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="136.4" x2="580.0" y2="136.4" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="110.9" x2="580.0" y2="110.9" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="85.5" x2="580.0" y2="85.5" stroke="#C4C4C4" stroke-width="1"/>
+<line x1="120.0" y1="60.0" x2="580.0" y2="60.0" stroke="#C4C4C4" stroke-width="1"/>
+<rect x="122.0" y="263.6" width="111.0" height="76.4" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+<rect x="237.0" y="110.9" width="111.0" height="229.1" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+<rect x="352.0" y="85.5" width="111.0" height="254.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+<rect x="467.0" y="250.9" width="111.0" height="89.1" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="370" viewBox="0 0 700 370" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="370" fill="#fff"/>
+<path d="M 158 90 L 158 108 L 140 140 L 140 320 L 220 320 L 220 140 L 202 108 L 202 90 Z" fill="#EEF4FB" stroke="#0149AF" stroke-width="2.5"/>
+<rect x="154.0" y="74.0" width="52.0" height="18.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 508 90 L 508 108 L 490 140 L 490 160 L 504 185 L 488 210 L 506 240 L 488 270 L 500 295 L 490 320 L 570 320 L 560 296 L 572 268 L 554 242 L 572 214 L 556 188 L 570 160 L 570 140 L 552 108 L 552 90 Z" fill="#EEF4FB" stroke="#0149AF" stroke-width="2.5"/>
+<rect x="504.0" y="74.0" width="52.0" height="18.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="180.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">plane flying high up</text>
+<text x="180.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">cap screwed on tightly</text>
+<text x="530.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">after the plane lands</text>
+<text x="530.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">cap still on tightly</text>
+<line x1="20.0" y1="350.0" x2="680.0" y2="350.0" stroke="#222222" stroke-width="1.5"/>
+</svg>

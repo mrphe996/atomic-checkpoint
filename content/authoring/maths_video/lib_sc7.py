@@ -1005,15 +1005,16 @@ def rocket_flow():
     return svg(770, 230, out)
 
 
-def lamp_eff():
+def lamp_eff(vals=(15, 80, 90), legend=("light", "heat")):
     """parts l1–l3 (tungsten, fluorescent, LED: light vs heat stacked bars: GROWX), v1–v3"""
     out = ""
-    for i, (n, p) in enumerate((("tungsten", 15), ("fluorescent", 80), ("LED", 90))):
+    for i, (n, p) in enumerate(zip(("tungsten", "fluorescent", "LED"), vals)):
         y = 40 + i * 90
         out += (f'{label(150, y + 36, n, size=20, anchor="end")}<g data-p="l{i + 1}" data-o="0% 50%"><rect x="165" y="{y + 8}" width="{p * 4.4}" height="44" fill="{YEL}" {SW3}/>'
                 f'<rect x="{165 + p * 4.4}" y="{y + 8}" width="{(100 - p) * 4.4}" height="44" fill="#F5A3A3" {SW3}/></g>'
-                f'<g data-p="v{i + 1}">{label(175, y + 38, f"{p}%", size=19, anchor="start")}</g>')
-    out += f'{label(165, 22, "light", size=18, anchor="start")}<rect x="225" y="8" width="18" height="18" fill="{YEL}" {SW3}/>{label(270, 22, "heat", size=18, anchor="start")}<rect x="320" y="8" width="18" height="18" fill="#F5A3A3" {SW3}/>'
+                f'<g data-p="v{i + 1}">{label(175 if p > 9 else 169, y + 38, f"{p}%", size=19 if p > 9 else 17, anchor="start")}</g>')
+    x = 165
+    for t, fill in zip(legend, (YEL, "#F5A3A3")): out += f'{label(x, 22, t, size=18, anchor="start")}<rect x="{x + 10 * len(t) + 10}" y="8" width="18" height="18" fill="{fill}" {SW3}/>'; x += 10 * len(t) + 55
     return svg(640, 320, out)
 
 

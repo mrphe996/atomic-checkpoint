@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="270" fill="#fff"/>
+<ellipse cx="300.0" cy="135.0" rx="165.0" ry="115.0" fill="#F4F4F4" stroke="#222222" stroke-width="4"/>
+<ellipse cx="300.0" cy="135.0" rx="152.0" ry="102.0" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<circle cx="300.0" cy="135.0" r="45.0" fill="#F08A4B" stroke="#222222" stroke-width="1.5"/>
+<line x1="507.0" y1="55.0" x2="437.0" y2="72.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="437.0" cy="72.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="516.0" y="60.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">shell</text>
+<line x1="507.0" y1="130.0" x2="405.0" y2="135.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="405.0" cy="135.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="516.0" y="135.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">white</text>
+<line x1="93.0" y1="210.0" x2="278.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="278.0" cy="150.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="84.0" y="215.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">yolk</text>
+</svg>

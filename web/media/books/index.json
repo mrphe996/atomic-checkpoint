@@ -3481,12 +3481,13 @@
   "read": "00cb7f9b14"
  },
  "s7u11": {
+  "read": "8f81e5dd51",
   "title": "Camday Science Stage 7 · Unit 11: Energy",
   "pages": 23,
   "dir": "media/books/s7u11/",
   "ext": "webp",
-  "pdf": "media/books/s7u11.pdf?v=463c0e06de",
-  "v": "463c0e06de",
+  "pdf": "media/books/s7u11.pdf?v=385386a239",
+  "v": "385386a239",
   "secs": {
    "11.1": [
     2,
@@ -3512,8 +3513,7 @@
     23,
     23
    ]
-  },
-  "read": "2ee29e323c"
+  }
  },
  "s7u12": {
   "title": "Camday Science Stage 7 · Unit 12: Electricity",
@@ -3621,43 +3621,44 @@
   "read": "c39603e010"
  },
  "s8u01": {
+  "read": "5722af7078",
   "title": "Camday Science Stage 8 · Unit 1: Diet and Growth",
-  "pages": 21,
+  "pages": 22,
   "dir": "media/books/s8u01/",
   "ext": "webp",
-  "pdf": "media/books/s8u01.pdf?v=590c55e409",
-  "v": "590c55e409",
+  "pdf": "media/books/s8u01.pdf?v=1a13864711",
+  "v": "1a13864711",
   "secs": {
    "1.1": [
     2,
-    7
+    8
    ],
    "1.2": [
-    8,
-    13
+    9,
+    14
    ],
    "1.3": [
-    14,
-    18
+    15,
+    19
    ],
    "experiment": [
-    19,
-    20
+    20,
+    21
    ],
    "answers": [
-    21,
-    21
+    22,
+    22
    ]
-  },
-  "read": "b813994d9f"
+  }
  },
  "s8u02": {
+  "read": "a585deef40",
   "title": "Camday Science Stage 8 · Unit 2: Human Body Systems",
   "pages": 23,
   "dir": "media/books/s8u02/",
   "ext": "webp",
-  "pdf": "media/books/s8u02.pdf?v=c4c91ef2c1",
-  "v": "c4c91ef2c1",
+  "pdf": "media/books/s8u02.pdf?v=e688d15f40",
+  "v": "e688d15f40",
   "secs": {
    "2.1": [
     2,
@@ -3679,8 +3680,7 @@
     23,
     23
    ]
-  },
-  "read": "8b608e650a"
+  }
  },
  "s8u03": {
   "title": "Camday Science Stage 8 · Unit 3: Ecosystems",

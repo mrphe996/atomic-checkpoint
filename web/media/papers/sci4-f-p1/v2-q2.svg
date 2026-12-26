@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="230" fill="#fff"/>
+<line x1="20.0" y1="200.0" x2="580.0" y2="200.0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="130.0" cy="110.0" rx="80.0" ry="35.0" fill="#E7B38C" stroke="#222222" stroke-width="1.5"/>
+<circle cx="215.0" cy="75.0" r="28.0" fill="#E7B38C" stroke="#222222" stroke-width="1.5"/>
+<rect x="70.0" y="135.0" width="26.0" height="65.0" rx="0" fill="#E7B38C" stroke="#222222" stroke-width="2"/>
+<rect x="165.0" y="135.0" width="26.0" height="65.0" rx="0" fill="#E7B38C" stroke="#222222" stroke-width="2"/>
+<ellipse cx="420.0" cy="110.0" rx="80.0" ry="35.0" fill="#E7B38C" stroke="#222222" stroke-width="1.5"/>
+<circle cx="505.0" cy="75.0" r="28.0" fill="#E7B38C" stroke="#222222" stroke-width="1.5"/>
+<rect x="360.0" y="135.0" width="26.0" height="65.0" rx="0" fill="#E7B38C" stroke="#222222" stroke-width="2"/>
+<rect x="455.0" y="135.0" width="26.0" height="65.0" rx="0" fill="#E7B38C" stroke="#222222" stroke-width="2"/>
+<line x1="370.0" y1="110.0" x2="470.0" y2="110.0" stroke="#222222" stroke-width="3" stroke-dasharray="6 4"/>
+<line x1="470.0" y1="110.0" x2="505.0" y2="75.0" stroke="#222222" stroke-width="3" stroke-dasharray="6 4"/>
+<line x1="373.0" y1="110.0" x2="373.0" y2="198.0" stroke="#222222" stroke-width="3" stroke-dasharray="6 4"/>
+<line x1="468.0" y1="110.0" x2="468.0" y2="198.0" stroke="#222222" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="150.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">clay only</text>
+<text x="440.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">clay with sticks inside</text>
+</svg>

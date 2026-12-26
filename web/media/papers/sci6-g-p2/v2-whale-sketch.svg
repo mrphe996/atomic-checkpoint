@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="500" fill="#fff"/>
+<rect x="10.0" y="10.0" width="700.0" height="480.0" rx="10" fill="#FFFEF6" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="360.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Mia’s sketch: how blood goes round a whale</text>
+<rect x="180.0" y="64.0" width="240.0" height="56.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">LUNGS</text>
+<rect x="180.0" y="222.0" width="240.0" height="56.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="256.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">HEART</text>
+<rect x="180.0" y="384.0" width="240.0" height="56.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="418.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">MUSCLES OF THE TAIL</text>
+<line x1="240.0" y1="222.0" x2="240.0" y2="124.0" stroke="#222222" stroke-width="4"/><path d="M 245.7 135.7 L 240.0 124.0 L 234.3 135.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="224.0" y="176.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="600" font-style="italic">1: artery</text>
+<line x1="360.0" y1="120.0" x2="360.0" y2="218.0" stroke="#222222" stroke-width="4"/><path d="M 354.3 206.3 L 360.0 218.0 L 365.7 206.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="376.0" y="176.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600" font-style="italic">2: artery</text>
+<line x1="240.0" y1="278.0" x2="240.0" y2="380.0" stroke="#222222" stroke-width="4"/><path d="M 234.3 368.3 L 240.0 380.0 L 245.7 368.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="224.0" y="336.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="600" font-style="italic">3: artery</text>
+<line x1="360.0" y1="278.0" x2="360.0" y2="380.0" stroke="#222222" stroke-width="4"/><path d="M 354.3 368.3 L 360.0 380.0 L 365.7 368.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="376.0" y="336.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600" font-style="italic">4: vein</text>
+<text x="448.0" y="84.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">Here the blood gives</text>
+<text x="448.0" y="103.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">its oxygen to the air.</text>
+<text x="448.0" y="404.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">Here the blood gives</text>
+<text x="448.0" y="423.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">oxygen to the muscles.</text>
+<text x="360.0" y="472.0" fill="#6B6B6B" stroke="none" text-anchor="middle" font-size="13" font-weight="400">The arrows show which way Mia thinks the blood moves.</text>
+</svg>

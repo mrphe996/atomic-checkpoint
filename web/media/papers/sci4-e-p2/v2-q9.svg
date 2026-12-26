@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="240" fill="#fff"/>
+<rect x="0.0" y="100.0" width="600.0" height="140.0" rx="0" fill="#D9C3A0" stroke="#222222" stroke-width="2"/>
+<line x1="0.0" y1="100.0" x2="600.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M 260.0 100.0 L 300.0 20.0 L 340.0 100.0 Z" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="275.0" y1="70.0" x2="325.0" y2="70.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="300.0" y1="20.0" x2="300.0" y2="215.0" stroke="#222222" stroke-width="4"/>
+<path d="M 292.0 215.0 L 308.0 215.0 L 300.0 232.0 Z" fill="#222222" stroke="#222222" stroke-width="2"/>
+<text x="420.0" y="45.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">drill tower</text>
+<text x="360.0" y="190.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">drill</text>
+<line x1="240.0" y1="130.0" x2="240.0" y2="215.0" stroke="#222222" stroke-width="2"/><path d="M 236.1 206.9 L 240.0 215.0 L 243.9 206.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="225.0" y="175.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">going down</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="400" fill="#fff"/>
+<line x1="40.0" y1="150.0" x2="570.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<line x1="380.0" y1="372.0" x2="380.0" y2="22.0" stroke="#222222" stroke-width="2"/>
+<path d="M 562 145 L 570 150 L 562 155" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 375 30 L 380 22 L 385 30" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="566.0" y="174.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400" font-style="italic">x</text>
+<text x="394.0" y="34.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="400" font-style="italic">y</text>
+<text x="372.0" y="170.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">O</text>
+<path d="M 186.2 338.3 L 190.0 324.0 L 193.8 310.5 L 197.6 297.8 L 201.4 285.9 L 205.2 274.8 L 209.0 264.4 L 212.8 254.7 L 216.6 245.7 L 220.4 237.5 L 224.2 229.8 L 228.0 222.8 L 231.8 216.5 L 235.6 210.7 L 239.4 205.5 L 243.2 200.8 L 247.0 196.6 L 250.8 193.0 L 254.6 189.8 L 258.4 187.1 L 262.2 184.8 L 266.0 182.9 L 269.8 181.5 L 273.6 180.4 L 277.4 179.6 L 281.2 179.1 L 285.0 179.0 L 288.8 179.1 L 292.6 179.5 L 296.4 180.2 L 300.2 181.0 L 304.0 182.0 L 307.8 183.2 L 311.6 184.5 L 315.4 186.0 L 319.2 187.6 L 323.0 189.2 L 326.8 190.9 L 330.6 192.6 L 334.4 194.4 L 338.2 196.1 L 342.0 197.8 L 345.8 199.4 L 349.6 201.0 L 353.4 202.5 L 357.2 203.8 L 361.0 205.0 L 364.8 206.0 L 368.6 206.8 L 372.4 207.5 L 376.2 207.9 L 380.0 208.0 L 383.8 207.9 L 387.6 207.4 L 391.4 206.6 L 395.2 205.5 L 399.0 204.1 L 402.8 202.2 L 406.6 199.9 L 410.4 197.2 L 414.2 194.0 L 418.0 190.4 L 421.8 186.2 L 425.6 181.5 L 429.4 176.3 L 433.2 170.5 L 437.0 164.2 L 440.8 157.2 L 444.6 149.5 L 448.4 141.3 L 452.2 132.3 L 456.0 122.6 L 459.8 112.2 L 463.6 101.1 L 467.4 89.2 L 471.2 76.5 L 475.0 63.0 L 478.8 48.7" fill="none" stroke="#0149AF" stroke-width="3"/>
+<circle cx="285.0" cy="179.0" r="5.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<text x="285.0" y="165.0" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="700">A</text>
+<text x="470.0" y="300.0" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">y = 8x³ + 6x² − 1</text>
+<text x="588.0" y="390.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Sketch: not to scale</text>
+</svg>

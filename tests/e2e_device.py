@@ -24,6 +24,15 @@ with sync_playwright() as p:
     a.evaluate(SIGNIN); a.wait_for_timeout(1500); bp.bring_to_front(); bp.evaluate("dispatchEvent(new Event('focus'))")
     bp.wait_for_selector('#deviceKick', timeout=8000)
     ok(a.evaluate("!!Core.S.me") and bp.evaluate("location.hash") == '#signin', 'D6 Logging in again on A signs B out (the newest log-in wins)')
+    # signed out in the middle of a room: neither the practice room nor the exam room holds the learner back from the log-in page (KICK-ROOM-01)
+    a.evaluate('Backend.devTester(Core.cur().id)')   # every room is open to a tester
+    for n, room, start, seen in [('D9', 'ex-1-1', None, '.froom .qcard'), ('D10', 'chx-junior-01', '#startTest', 'body.exam-mode')]:
+        a.evaluate(SIGNIN); a.wait_for_timeout(1500); a.evaluate(f"location.hash='{room}'"); a.wait_for_selector(start or seen, timeout=15000); start and a.click(start); a.wait_for_selector(seen, timeout=9000); a.evaluate('Core.flush()'); a.wait_for_timeout(1200)   # the preview keeps one store: a save of A after the log-in on B would take the place back
+        bp.evaluate(SIGNIN); bp.wait_for_timeout(800); a.bring_to_front(); a.evaluate("dispatchEvent(new Event('focus'))")
+        try: a.wait_for_selector('#deviceKick', timeout=6000)
+        except Exception: pass
+        ok(a.query_selector('#deviceKick') is not None and a.evaluate('location.hash') == '#signin' and a.query_selector('.froom, .leavewarn, .modal, body.exam-mode, body.focus-mode') is None, f'{n} Signed out in the middle of #{room}: the log-in page says why, nothing of the room is left ({a.evaluate("location.hash")})')
+    a.evaluate(SIGNIN); a.wait_for_timeout(1500)
     # Admin › Learners shows the last device
     a.evaluate("Backend.demo.setRole('admin'); Core.S.me.profile.role = 'admin'; location.hash='admin'"); a.wait_for_timeout(1200)
     tab = a.query_selector('[data-tab="learners"]') or a.query_selector('button:has-text("Learners")')

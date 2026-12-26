@@ -69,7 +69,7 @@ NOTES[(6, "6.1")] = L(
       "Plan: question → data → collect → present → conclude.",
       "Use tallies and frequency tables; group continuous data with no gaps or overlaps."),
     stops=[
-        (0, mcq("m7u06s1k01", "Before you read on: which data would best test the bus prediction?", [("For each day: the weather and whether the bus was late", True, "You need both for every day."), ("The time the bus is due", False, "That doesn't change."), ("The colour of the bus", False, "")],
+        (0, mcq("m7u06s1k01", "Before you go on: which data would best test the bus prediction?", [("For each day: the weather and whether the bus was late", True, "You need both for every day."), ("The time the bus is due", False, "That doesn't change."), ("The colour of the bus", False, "")],
                 "You need to link weather and lateness.", "Weather and lateness for each day.")),
         (4, grid("m7u06s1k02", "Sort the data.", ["categorical", "discrete", "continuous"], [("eye colour", "categorical"), ("number of pets", "discrete"), ("height", "continuous"), ("goals scored", "discrete")], "Words / counted / measured.", "")),
         (9, mcq("m7u06s1k03", "A time of 15 minutes goes in which group?", [("15 ≤ t < 20", True, ""), ("10 ≤ t < 15", False, "< 15 does not include 15.")], "", "15 ≤ t < 20.")),
@@ -176,7 +176,7 @@ NOTES[(6, "6.2")] = L(
       "Random sampling gives everyone an equal chance.",
       "Larger samples are usually more reliable but take longer."),
     stops=[
-        (0, mcq("m7u06s2k01", "Before you read on: why does the cook stir the soup before tasting?", [("So the spoonful is like the whole pot", True, "Then the sample represents the population."), ("To cool it down", False, ""), ("To make more soup", False, "")], "", "")),
+        (0, mcq("m7u06s2k01", "Before you go on: why does the cook stir the soup before tasting?", [("So the spoonful is like the whole pot", True, "Then the sample represents the population."), ("To cool it down", False, ""), ("To make more soup", False, "")], "", "")),
         (4, mcq("m7u06s2k02", "Testing every light bulb a factory makes until it fails would be …", [("impossible – nothing would be left to sell", True, ""), ("the best plan", False, "")], "", "")),
         (9, mcq("m7u06s2k03", "Which sample is least biased for 'favourite sport of Year 8'?", [("20 Year 8 students picked randomly from the register", True, ""), ("the Year 8 football team", False, ""), ("Year 8 students in the gym", False, "")], "", "")),
         (14, num("m7u06s2k04", "Quick check: 250 boys and 250 girls; sample of 50 with the same mix. How many girls?", 25, "", "25.")),

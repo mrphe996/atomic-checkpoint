@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="325" viewBox="0 0 500 325" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="325" fill="#fff"/>
+<rect x="100.0" y="232.0" width="320.0" height="88.0" rx="0" fill="#E9D3B4" stroke="#8B6A4A" stroke-width="1.5"/>
+<path d="M260 236 L260 70" fill="none" stroke="#3E8E4E" stroke-width="9"/>
+<path d="M260 236 L260 305 M260 245 Q225 262 205 300 M260 248 Q300 265 318 298 M260 270 Q240 280 235 310 M260 268 Q282 285 287 312" fill="none" stroke="#8B5A2B" stroke-width="4"/>
+<path d="M260 175 Q205 120 150 160 Q205 205 260 175 Z" fill="#7CC48A" stroke="#2F7A40" stroke-width="2.5"/>
+<path d="M260 140 Q315 92 368 126 Q315 172 260 140 Z" fill="#7CC48A" stroke="#2F7A40" stroke-width="2.5"/>
+<circle cx="260.0" cy="29.0" r="22.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="285.0" cy="47.0" r="22.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="275.0" cy="77.0" r="22.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="245.0" cy="77.0" r="22.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="235.0" cy="47.0" r="22.0" fill="#F19A9A" stroke="#222222" stroke-width="2"/>
+<circle cx="260.0" cy="55.0" r="16.0" fill="#FFE08A" stroke="#222222" stroke-width="2"/>
+<line x1="282.0" y1="38.0" x2="430.0" y2="38.0" stroke="#222222" stroke-width="1.8"/>
+<text x="450.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">P</text>
+<line x1="172.0" y1="162.0" x2="70.0" y2="162.0" stroke="#222222" stroke-width="1.8"/>
+<text x="48.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">Q</text>
+<line x1="266.0" y1="205.0" x2="430.0" y2="205.0" stroke="#222222" stroke-width="1.8"/>
+<text x="450.0" y="213.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">R</text>
+<line x1="212.0" y1="290.0" x2="70.0" y2="290.0" stroke="#222222" stroke-width="1.8"/>
+<text x="48.0" y="298.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">S</text>
+</svg>

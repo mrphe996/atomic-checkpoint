@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="290" viewBox="0 0 680 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="290" fill="#fff"/>
+<rect x="20.0" y="14.0" width="640.0" height="262.0" rx="6" fill="#FFFDF7" stroke="#8A8A8A" stroke-width="2"/>
+<text x="340.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">NORTHGATE PRINTING PRESS</text>
+<text x="340.0" y="74.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="15" font-weight="400">Invoice</text>
+<line x1="40.0" y1="90.0" x2="640.0" y2="90.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="40.0" y1="132.0" x2="640.0" y2="132.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="40.0" y1="190.0" x2="640.0" y2="190.0" stroke="#BDBDBD" stroke-width="1.2"/>
+<line x1="40.0" y1="248.0" x2="640.0" y2="248.0" stroke="#222222" stroke-width="1.5"/>
+<text x="64.0" y="117.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">line</text>
+<text x="170.0" y="117.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">item</text>
+<text x="300.0" y="117.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">number of packs</text>
+<text x="445.0" y="117.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">price of one pack</text>
+<text x="585.0" y="117.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">total</text>
+<text x="64.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">1</text>
+<text x="170.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">leaflets</text>
+<text x="291.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">6</text>
+<text x="308.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">3</text>
+<text x="428.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">$</text>
+<text x="445.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">4</text>
+<ellipse cx="462.0" cy="160.0" rx="9.5" ry="12.5" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(-18 462.0 160.0)"/>
+<ellipse cx="465.0" cy="165.0" rx="7.0" ry="6.0" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(25 465.0 165.0)"/>
+<text x="542.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">$</text>
+<text x="559.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">2</text>
+<text x="572.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">,</text>
+<text x="585.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">8</text>
+<ellipse cx="602.5" cy="160.0" rx="9.5" ry="12.5" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(-18 602.5 160.0)"/>
+<ellipse cx="605.5" cy="165.0" rx="7.0" ry="6.0" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(25 605.5 165.0)"/>
+<text x="619.5" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">5</text>
+<text x="64.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<text x="170.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">posters</text>
+<ellipse cx="291.5" cy="218.0" rx="9.5" ry="12.5" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(-18 291.5 218.0)"/>
+<ellipse cx="294.5" cy="223.0" rx="7.0" ry="6.0" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(25 294.5 223.0)"/>
+<text x="308.5" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">8</text>
+<text x="428.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">$</text>
+<text x="445.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">2</text>
+<text x="462.0" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">6</text>
+<text x="542.5" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">$</text>
+<text x="559.5" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<text x="572.5" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">,</text>
+<text x="585.5" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">7</text>
+<ellipse cx="602.5" cy="218.0" rx="9.5" ry="12.5" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(-18 602.5 218.0)"/>
+<ellipse cx="605.5" cy="223.0" rx="7.0" ry="6.0" fill="#6F6F6F" stroke="#6F6F6F" stroke-width="1" transform="rotate(25 605.5 223.0)"/>
+<text x="619.5" y="226.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="400">8</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="380" viewBox="0 0 420 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="380" fill="#fff"/>
+<path d="M 350.0 190.0 L 275.0 60.1 L 125.0 60.1 L 50.0 190.0 L 125.0 319.9 L 275.0 319.9 Z" fill="#FBE0CF" stroke="#F08A4B" stroke-width="3"/>
+<line x1="200.0" y1="190.0" x2="350.0" y2="190.0" stroke="#F08A4B" stroke-width="1.8"/>
+<line x1="200.0" y1="190.0" x2="275.0" y2="60.1" stroke="#F08A4B" stroke-width="1.8"/>
+<line x1="200.0" y1="190.0" x2="125.0" y2="60.1" stroke="#F08A4B" stroke-width="1.8"/>
+<line x1="200.0" y1="190.0" x2="50.0" y2="190.0" stroke="#F08A4B" stroke-width="1.8"/>
+<line x1="200.0" y1="190.0" x2="125.0" y2="319.9" stroke="#F08A4B" stroke-width="1.8"/>
+<line x1="200.0" y1="190.0" x2="275.0" y2="319.9" stroke="#F08A4B" stroke-width="1.8"/>
+<circle cx="200.0" cy="190.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="240.0" fill="#8A8A8A" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">centre</text>
+<line x1="200.0" y1="226.0" x2="200.0" y2="198.0" stroke="#8A8A8A" stroke-width="1"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="330" fill="#fff"/>
+<path d="M 95 70 L 95 260 A 75 18 0 0 0 245 260 L 245 70" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<ellipse cx="170.0" cy="70.0" rx="75.0" ry="18.0" fill="#F4F7FB" stroke="#222222" stroke-width="2"/>
+<line x1="95.0" y1="70.0" x2="245.0" y2="70.0" stroke="#DD0035" stroke-width="2"/>
+<text x="170.0" y="44.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="15" font-weight="700">7.5 cm</text>
+<line x1="73.0" y1="70.0" x2="73.0" y2="260.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="67.0" y1="70.0" x2="79.0" y2="70.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="67.0" y1="260.0" x2="79.0" y2="260.0" stroke="#222222" stroke-width="1.4"/>
+<text x="65.0" y="170.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="600">11 cm</text>
+<rect x="300.0" y="110.0" width="280.0" height="120.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="558.0" y="110.0" width="22.0" height="120.0" rx="0" fill="#BFE0BF" stroke="none" stroke-width="0"/>
+<line x1="300.0" y1="252.0" x2="580.0" y2="252.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="300.0" y1="246.0" x2="300.0" y2="258.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="580.0" y1="246.0" x2="580.0" y2="258.0" stroke="#222222" stroke-width="1.4"/>
+<text x="440.0" y="276.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">distance round the tin + 1 cm</text>
+<line x1="598.0" y1="110.0" x2="598.0" y2="230.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="592.0" y1="110.0" x2="604.0" y2="110.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="592.0" y1="230.0" x2="604.0" y2="230.0" stroke="#222222" stroke-width="1.4"/>
+<text x="606.0" y="175.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">11 cm</text>
+<text x="440.0" y="175.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="14" font-weight="600">label (opened out)</text>
+<text x="646.0" y="318.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

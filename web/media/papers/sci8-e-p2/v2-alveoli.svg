@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="372" viewBox="0 0 760 372" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="372" fill="#fff"/>
+<text x="200.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">A: healthy alveolus</text>
+<path d="M 110 50 L 110 160 C 110 240 290 240 290 160 L 290 50" fill="#F2F8FD" stroke="#222222" stroke-width="2.5"/>
+<text x="200.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air</text>
+<path d="M 40 196 C 130 236 270 236 360 196" fill="none" stroke="#DD0035" stroke-width="2"/>
+<path d="M 40 236 C 130 276 270 276 360 236" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="200.0" y="336.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="13" font-weight="400">blood flow in the capillary</text>
+<path d="M 60 350 L 340 350 M 330 343 L 342 350 L 330 357" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="560.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">B: alveolus with pneumonia</text>
+<path d="M 470 50 L 470 160 C 470 240 650 240 650 160 L 650 50" fill="#F2F8FD" stroke="#222222" stroke-width="2.5"/>
+<path d="M 474 150 C 474 190 480 205 505 214 C 540 222 580 222 615 214 C 640 205 646 190 646 150 C 600 160 520 160 474 150 Z" fill="#D7E5C9" stroke="#287C34" stroke-width="1.5"/>
+<line x1="600.0" y1="180.0" x2="680.0" y2="120.0" stroke="#222222" stroke-width="1"/>
+<text x="684.0" y="118.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">liquid</text>
+<text x="560.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air</text>
+<path d="M 400 196 C 490 236 630 236 720 196" fill="none" stroke="#DD0035" stroke-width="2"/>
+<path d="M 400 236 C 490 276 630 276 720 236" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="560.0" y="336.0" fill="#DD0035" stroke="none" text-anchor="middle" font-size="13" font-weight="400">blood flow in the capillary</text>
+<path d="M 420 350 L 700 350 M 690 343 L 702 350 L 690 357" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="200.0" y="124.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="13" font-weight="400">oxygen level: 100</text>
+<text x="44.0" y="280.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="13" font-weight="400">blood arriving</text>
+<text x="44.0" y="298.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="13" font-weight="400">oxygen level: 40</text>
+<text x="356.0" y="280.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="13" font-weight="400">blood leaving</text>
+<text x="356.0" y="298.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="13" font-weight="400">oxygen level: 95</text>
+</svg>

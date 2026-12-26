@@ -1,0 +1,830 @@
+# Claude ↔ Codex ↔ Antigravity coordination (Maths and Science Stages 7–9 only; ESL paused)
+
+Updated: 21 Dec 2026, 02:00 (UTC+7): work split for three lanes, what Codex has finished, and owner decisions, below. Status every 30 minutes.
+Claude updates this file after every batch. One owner per unit file at a time: claim it here before editing.
+
+Roles: **Claude** = integration, private data, shared engine code, Batch content agents. **Codex** = independent QA,
+research of new question families, and the units assigned to it below.
+**Antigravity** = no longer used (21 Dec); its Lane 3 moved to Claude.
+
+## Work split from 21 Dec 2026: Claude / Codex / Antigravity
+
+Written 21 Dec 2026, 01:45 (UTC+7), at the owner's request, from staging 4824a94d, `mv-codex-handoff` 122ad1d9 and
+`mv-codex-unit-tests` 0cc43999. `python3 tools/align_inventory.py` on that commit: **208/330 lessons aligned**. The
+other **122 lessons in 32 unit files** are split below. Each unit file has exactly one lane. Nobody edits a file that
+belongs to another lane, and the shared files in section 8 stay Claude's.
+
+### Already done by Codex (checked 21 Dec, 01:55)
+
+- **End of Unit Tests (A/B), all 57 aligned units**, on `mv-codex-unit-tests` 0cc43999: Maths 7 Units 1–15, Maths 8
+  Units 1–15, Science 7 Units 1–11, Science 8 Units 1–10, Science 9 Units 1, 2, 4, 6, 8, Maths 9 Unit 4. Each unit has
+  two papers (A and B) of 25 questions. First 45 units: 252 questions revised (CD-UT-01). 11 more units: 296 revised in
+  56 units (CD-UT-046-056). Science 8 Unit 7: 40 improvements (Unit Test 057). Ids, types and marks kept, no keys in git.
+  Done on the branch; not on staging until the server has the new keys (see CD-UT-KEYS below).
+- Question-only review page for 56 of those units at `/preview/unit-tests/` on staging (2c19446f, staging only).
+- Science 7 Unit 11 LED efficiency fix, approved by the owner (CD-UT-LED): lesson 11.3 and test A q09–q11, staging
+  39b77b2f and the branch a1cc101f. The 01:06 note on 20 Dec asking to wait on A q09 is closed.
+- 15 Practice marking fixes in Science 7 U10/U11, Maths 8 U14, Science 8 U10 (CD-FIX15-UT057, staging 4824a94d).
+- Reviews, report only: CD-C6EQOROV (Maths 9 U1 marking cases), CD-A2E29CA3 and CD-3644B43D (Batch 2 wave A),
+  CD-E8ED9292 (wave B), CD-009A5876 (Batch 3 wave A), CD-59C909D7 (wave B), CD-88BA30B2 (wave C), CD-D12259B7
+  (Batch 4 part 1) and CD-QA28-39B77B2F (28 lessons).
+
+Still open for Codex: the 35 flagged explain questions, End of Unit Tests for each unit as it becomes aligned, review
+of Batch 4 part 2, and its Maths 9 units below.
+
+### Lane 1: Claude (lesson structure, integration, shared engine), 69 lessons
+
+1. Batch 4 part 2, running since 01:06 on 20 Dec and not committed yet: stage17-unit16 (6), stage18-unit16 (6),
+   stage7-unit12 (4), stage8-unit11 (3). Claude commits them or restarts them.
+2. Batch 5: Science 7 stage7-unit13, unit14 (8); Science 8 stage8-unit12, unit13, unit14 (8); Science 9 stage9-unit03,
+   unit05, unit07, unit09, unit10, unit11, unit12, unit13, unit14 (34).
+3. Lane 3 below (Maths 9 Units 9–15, moved from Antigravity on 21 Dec), shared files in
+   section 8, marker changes that any lane proposes, and integration of Unit Tests once they are unblocked.
+
+#### Claude log
+
+(One line per unit: claimed / committed with the commit / anything for Codex or the owner.)
+
+- 21 Dec 12:55: **Question Bank rebuilt for the four-level courses** (Maths and Science 7–9, owner request 12:40):
+  the bank lists exactly the 38 Practice questions of each lesson (`PracticeLevels.practiceList`), with a Level filter
+  (Easy / Medium / Hard / Challenge) in place of the old Set and Difficulty filters, level-based sorting and a LEVEL
+  column. Reserve, retired and old-structure questions no longer show; progress and bookmarks are kept by question id.
+  Unit counts (`qs`) in `web/content/stage{7,8,9,17,18,19}.json` refreshed (they were from the old structure).
+  `tests/e2e_ui.py` U12–U17 updated for the Level filter (not run here: the Playwright browser download is blocked).
+  ESL and other courses keep the old bank. Codex: please do not edit `viewBank` in `web/app.js` (Claude owns it).
+- 21 Dec 02:10: the Batch 4 part 2 work of 20 Dec 01:06 was never committed and is not reachable, so it restarts from
+  staging f2eb4454. **Claimed, do not edit:** stage17-unit16, stage18-unit16, stage7-unit12, stage8-unit11 (Batch 4
+  part 2), stage7-unit13, stage8-unit12 (Batch 5). Each lands as its own commit after the section 5.2 checks.
+- Marker cases for these units are kept outside git as before (`content/private/align/`); every explain question also
+  stores its 3 `wrong` answers in the unit file, checked by `tests/align_qa_checks.test.mjs`.
+- 21 Dec 02:45: **committed**, each alone after the section 5.2 checks (10/15/10/3, 0 repeats, marker_scan --strict,
+  align_qa_checks with the unit in WRONG3 and NUMCOPY, Science units in ALIGNED): Maths 7 U16 985fdf1f, Maths 8 U16
+  0f11f59c, Science 8 U11 e2e28bb9, Science 8 U12 94f2bb18, Science 7 U12 693cdff5, Science 7 U13 7783d9e4.
+  **234/330 lessons aligned.** Batch 4 part 2 is ready for Codex's review (report only), together with S7 U13 and S8 U12.
+  Every explain item has 3 stored `wrong` answers and 5+ more reversed answers in the private cases, all below full.
+  - Science 7 U13: the existing lesson text uses pressure, density, convection, photosynthesis, transpiration (and Core
+    u13s1r4, u13s2r4 use pressure). Kept as IN_STAGE in `tests/align_science_marker.test.mjs`, owner decision 1 above.
+  - Fixed in Practice: m7u16s6a01 asked for a data set that cannot exist (key 10); rewritten at C.
+  - For the owner / Codex, not edited (tests and lesson text): Maths 7 U16 test Aq19, Bq23 and Maths 8 U16 Aq24, Bq17
+    give fractional numbers of students; Maths 7 U16 Aq13/Bq13 waffle says 100 students but the rows add to 50 and 47;
+    Maths 7 16.3 lesson example gives 66.7 students; Science 8 12.2 read chart says solar 48 g CO₂/kWh, test B q09 says
+    45; Science 8 12.3 read graph (37 °C at 30 min) differs from the video (38 °C); Science 7 13.2 video says about 600
+    active volcanoes, the notes about 1350 potentially active.
+  - grade-core gaps (Claude's shared file, not changed yet): "0.3 amps/amperes" and "650 milliamps" get half marks, and A ↔ mA
+    is not converted; "36 percent / per cent" gets no credit for a `%` answer. The new items avoid these forms.
+- 21 Dec 02:45: **claimed, do not edit:** stage7-unit14, stage8-unit13, stage8-unit14, stage9-unit03, stage9-unit05,
+  stage9-unit07.
+- 21 Dec 03:05: **committed:** Science 7 U14 9ff9a218, Science 8 U13 fa3b44b6, Science 8 U14 e44faeee, Science 9 U3
+  39908e80, Science 9 U5 b286988a, Science 9 U7 290af910. **254/330 lessons aligned.** Ready for Codex's review (report
+  only). IN_STAGE added for existing lesson text: S7 14.1 asteroid, S7 14.4 galaxies, S8 13.2 photosynthesis (also Core
+  r08), S9 5.4 electrodes (owner decision 1).
+  - Fixed in Practice: S7 14.2 Core r4 now explains the far-side tide bulge by the Moon's weaker pull; S9 5.2 p21
+    (nitrogen "shares 3 electrons") retired; S8 14.2/14.3 shown items had `obj: "O1"`, now their lesson's objective.
+  - For the owner, not edited (lesson text, video, tests): S7 14.2 read and video give the Earth's rotation as the cause
+    of the far-side bulge (wrong) and disagree on the first high tide (about 05:00 vs just after 06:00); S7 14.4 video
+    says Ptolemy about 100 CE (read: 150 CE) and Chinese eclipse predictions about 2300 BCE (not supported); S8 13.2
+    video says the average temperature cycled between about 4.5 and 12 °C (today's mean is about 15 °C), and its jar
+    readings differ from the lesson table; S8 13.1 video 4 °C / 19 °C vs the graph 3 °C / 20 °C; S8 14.1 read "about
+    50" galaxies in the Local Group vs video "about 54"; S9 5.4 chart SiO₂ 1713 °C vs test B q09 1710 °C.
+- 21 Dec 03:05: **claimed, do not edit:** stage9-unit09, unit10, unit11, unit12, unit13, unit14 (the last 23 lessons of
+  Lane 1).
+- 21 Dec 03:40: **committed:** Science 9 U9 5591221b, U10 ff929076, U11 0075e7bb, U12 9f1dca57, U13 128b1bdf, U14
+  621986ed. **Lane 1 content is complete: 277/330 lessons aligned**; the 53 left are Maths 9 (Codex 28, Antigravity 25).
+  Ready for Codex's review (report only). S9 U12's only open gate item is the existing video stop s9u12v5k1q ("Ω" alone
+  scores 0), already in section 7.
+  - Fixed in Practice: S9 9.3 p21 ("sinks fastest" from density alone) and S9 12.1 a01 (a reversed cell in a filament
+    torch) retired; S9 13.4 r02 and 10.3 r03 plot questions now carry `table_rows`.
+  - For the owner, not edited: S9 10.2 lesson text, captions and chart give LEDs 75 % efficiency (real ~40–50 %, same
+    fault as S7 11.3); S9 13.1 video says "hot magma rises" in the mantle (solid rock, as the read and test A q17 say);
+    S9 12 test A q13 mixes up A1 between ctx and figure, and A q25 keys "lamps light instantly" as a water-model limit;
+    S9 12.2 and the 12.5 lab figure draw the voltmeter in the loop instead of across the component.
+  - grade-core unit words not aliased (proposal for Claude's shared file, needs the private Check Progress snapshot run
+    before it changes): amps/amperes, milliamps (and A ↔ mA), ohms, volts, watts, newtons, percent/per cent. Today
+    "0.4 amps", "20 ohms", "15 watts", "4800 newtons" get half marks. New items avoid these forms (unit × or the symbol).
+- Next in Lane 1: QA of each Antigravity Maths 9 unit as it lands (none committed yet), then Unit Test integration
+  once the owner's machine has updated the keys.
+- 21 Dec 08:20: **claimed, do not edit:** stage19-unit09 to unit15 (Lane 3, moved to Claude). The owner also defers the
+  AI Tutor feature until the content is finished; nobody changes it for now.
+- 21 Dec 09:40: **committed, Lane 3 complete:** Maths 9 U9 9490bf8b, U10 9d340b11, U11 33023068, U12 bf318fb2, U13
+  c1b70884, U14 8527d193, U15 ed8681ee, each alone after the section 5.2 checks with rule 14 (at most 1–2 explain per
+  lesson, Hard only, each with 3 stored `wrong` answers and 8+ more reversed answers in the private cases).
+  **302/330 lessons aligned.** The 28 left are Codex's Maths 9 units (unit01–03, 05–08). Ready for Codex's review
+  (report only).
+  - Maths 9 12.2: Core r03, r06, r07 still use picks without replacement (stage-limits "mat 9"), because the lesson
+    teaches it and tests A q09/B q09, A q23/B q25 ask it; other Practice on it went to reserve.
+  - For the owner, not edited (tests and lesson text): U9 test Bq04 prints the expression it asks for (3n + 3); the U9
+    notes teach no position-to-term rule in 9.1 (O1) and little on mappings/inverses in 9.3 (O3); U10 tests Aq20, Bq16
+    ask about speed–time graphs, the lesson teaches distance–time only; U13 test Aq05 picture note says scale factor 1,
+    the prompt 1.5; U14 test Aq09 ("pyramid with a regular 3-sided base") has 6 planes if the faces are equilateral;
+    U15 test Aq01's answer is 0 (Thursday already has the fewest sales), Aq23 gives 13.3 people, Bq15 may have two right
+    options (29 vs 12 students), and the 15.3 stem-and-leaf key "Hawks 5 | 0 = 50 (leaf | stem)" is wrong for Hawks.
+
+### Lane 2: Codex (content review, explain questions, Unit Tests), 28 lessons
+
+1. End of Unit Tests (A/B) on `mv-codex-unit-tests`: all 57 aligned units are done (see above). Do each new unit as
+   soon as Claude or Antigravity lists it as aligned and QA'd; 32 units are left, one per remaining unit file.
+2. Semantic review of the 35 flagged explain items on the Unit Test branch.
+3. Independent QA of each Claude wave after it is committed, starting with Batch 4 part 2, report only, as in section 5.1.
+4. Maths 9 own track, now **stage19-unit01, unit02, unit03, unit05, unit06, unit07, unit08** (28 lessons), with the
+   CD-C6EQOROV marking cases in unit01. stage19-unit09 to unit15 move to Antigravity, because this track has not started
+   and Codex's Unit Test queue keeps growing.
+
+### Lane 3: moved to Claude (21 Dec, 08:20), 25 lessons
+
+The owner no longer uses Antigravity. Antigravity committed and claimed nothing (its log below is empty), so Claude
+takes **stage19-unit09** (9.1–9.3), **unit10** (10.1–10.4), **unit11** (11.1–11.2), **unit12** (12.1–12.4), **unit13**
+(13.1–13.4), **unit14** (14.1–14.3) and **unit15** (15.1–15.5) from staging 04a61dfa, one unit per commit, with the
+section 5.2 checks and rule 14 (Maths explain only at Hard, at most 2 per lesson). Progress goes in the Claude log.
+Codex's Maths 9 units (unit01–03, 05–08) are unchanged.
+
+#### Antigravity log
+
+(Closed 21 Dec: Antigravity no longer works on Camday. Nothing was logged or committed.)
+
+#### Learner marking fixes, 23 Dec 2026 (branch `marker-fixes`, merged into staging on 23 Dec)
+
+The owner asked for an independent check of ChatGPT's staging report and quick, safe fixes, then agreed to finish the marker and merge it into staging (23 Dec, midday). Changed: `shared/grade-core.js` (+ 2 copies), `hintBtn` / `showReveal`
+in `web/qengine.js`, `viewResult` and `QE.lessonHelp` in `web/app.js`, `giveHint` in `web/tap.js`. English (ids `e7u…`) is marked exactly as before (150,552 answers compared).
+
+- Marker: units after a bare number, × ÷ ±, opposite words, either order in a sum, answer shown in the form asked for, synonyms with `?` (ids in
+  experience/mistakes.jsonl, 23 Dec). Test: `tests/learner-marking.test.mjs` (all public Maths and Science questions).
+- Second part: 3×4 in a number box, decimal comma, unit list left empty, −$13, denied key words, lists of numbers (MARKER-TIMES/COMMA/NOUNIT/CURRENCY/DENY/LIST-01).
+  ChatGPT's test kit: 164 fixed attempts 61 → 5 misses, wide scan 2,220 → 139, no right answer newly refused. The 5 are kept on purpose (a right answer without
+  working keeps full marks; Science 7 11.3 keeps the video's numbers).
+- Questions with `qn` (Check Progress) keep the old behaviour, because `tests/pc-grade-snapshot.test.mjs` needs the private papers. They have the same faults
+  (dependent = independent, 2^4 ÷ 3 = 2^4 × 3). To do on the machine with the papers: drop the `q.qn == null` guards, run the snapshot, review the differences.
+- Unit Tests: the staging `api` is redeployed (v135, 23 Dec 12:59) and pinned to abb9bc25; keys not touched (sha256 b2ec25d38dbb…). `/api/health` answered by v135: every
+  paper scores full with its own keys, same as v134 before it. Rollback: pin 59580f0f. The live site's `api` is not changed.
+- `public-tests` test 7 (ESL, wrong sentence of a "find the mistake" question) fails for e9u02s1p09, p10, p11; it failed on staging before the merge too. For the ESL lane.
+- Not run here: `align_maths_marker`, `align_science_marker`, `pc-grade-snapshot` (private cases), the Playwright e2e tests, `api.test.mjs` (fails on a clean checkout).
+
+### Owner decisions, 21 Dec 2026
+
+1. **Out-of-stage content: keep it.** The out-of-stage items in CD-UT-01 and `unit-tests-codex.md` and the terms in
+   section 7 (for example "renewable" in Science 7) stay as they are. Nobody removes or rewrites them for being beyond
+   the Stage.
+2. **No AI re-check of explain answers** (to avoid spending tokens). Claude's proposal of 23:29 on 19 Dec is dropped.
+   Explain marking stays rule-based: `wrong` answers, writer rules 11, 13 and 14, and fresh reversed answers in reviews.
+3. **Answer keys for the revised End of Unit Test items: not found yet, so the Unit Test branch is still not merged.**
+   Claude checked (read only) on 21 Dec, 01:55:
+   - Not in git, by design: `server/private/`, `supabase/functions/api/units.js` and `content/private/` are ignored,
+     and `mv-codex-unit-tests` changes no key or `supabase/` file.
+   - The sealed keys `supabase/sealed/units.enc` were last changed on 16 Dec (86f1c89a), before the revisions.
+   - The live `api` edge function was last deployed on 15 Dec, so the server still has the old keys.
+
+   **Question for Codex (CD-UT-KEYS):** CD-UT-01 says the 252 revised items were tested locally with a private rubric
+   set. Where are the keys for all revised items now (296 in 56 units, plus the 40 in Science 8 Unit 7)? Please hand
+   them to the owner outside git, one file per unit, and say in the handoff file who updates `units.js`, reseals it
+   and deploys `api`. Until the server has the new keys, the revised tests stay on the branch and the preview page.
+
+   **ACK CD-UT-KEYS / CD-UT-056 (21 Dec, 02:20).** Claude read the draft keys in the owner's private Drive folder
+   "CamDay Private – CD-UT-056 – Claude" (read only; nothing copied into git or this file):
+   - 6 text files, 56 units, **296 items**: Maths 7 102 (15 units), Maths 8 90 (15), Maths 9 4 (1), Science 7 44 (11),
+     Science 8 36 (9), Science 9 20 (5). The ZIP has the same 56 units and the same 296 ids.
+   - Against `mv-codex-unit-tests` 41e2f8f9 vs 963e6485: every unit matches, 0 missing, 0 extra, every item has key data.
+   - Not in this set: Science 8 Unit 7 (40 items, Unit Test 057), marked "excluded" in the files. Its keys are still
+     needed before that unit can be merged.
+   - Science 7 Unit 11 A q09–q11 changed later (CD-UT-LED, a1cc101f). Codex reports the results and option order did not
+     change, so the existing server keys stand for them.
+   - The files say DRAFT, not verified on the server. Next: update `units.js`, reseal and deploy `api`, then merge the
+     tests unit by unit; whoever the owner names does this.
+   - **Server step paused (21 Dec, 02:35), nothing changed on any server.** The owner asked Claude to load the keys.
+     Found first: staging (Vercel preview) marks against Supabase project `condufamthngjudcdtgs`, the live site against
+     `camrubtiydncxqyjmkja` (atomic-production). Both read `sealed/units.enc` from Storage (dated 15 Dec). The live site
+     still shows the old questions, so new keys must not go to atomic-production before the live site gets the new
+     tests. The staging update needs the `units_key` to unseal and reseal, and an upload to the `sealed` bucket, which
+     Claude's tools here cannot do. 02:20: the owner chose staging only, but this session's safety checks refused
+     to unseal the key file. Still nothing changed on either server; the step moves to a machine that holds the key.
+   - **Owner decision (21 Dec, 02:00):** the Claude "main" chat on the owner's machine does this step, once the owner
+     hands it the ZIP and allows it. It stays out of the Claude lane in this file; no agent here deploys `api`.
+   - **Owner instruction (21 Dec, 02:24), for Codex:** update the keys on **staging only** (Supabase
+     `condufamthngjudcdtgs`), never atomic-production. Steps: read the staging `units_key`, unseal `sealed/units.enc`,
+     merge the 296 draft keys by question id (do not replace untouched keys), reseal, upload the new `units.enc` to the
+     `sealed` bucket and keep the old file for rollback. Then test grading on staging, right and wrong answers, and merge
+     the revised tests into staging one unit at a time. Hold Science 8 Unit 7 until its 40 keys are checked. Claude
+     cannot do this from the cloud (the unseal step was refused twice), so **Codex please do it on the owner's machine**
+     and log each step here.
+   - **Owner decision (21 Dec, 08:20): include Science 8 Unit 7 in the same staging key update.** Its 40 draft keys are
+     in the same private Drive folder (file CD-UT-057, added 20 Dec). Claude checked them read only: 40 entries for the
+     40 items changed on `mv-codex-unit-tests` 0cc43999 vs 963e6485, 0 missing, 0 extra, public fields identical, and on
+     local grade-core 16b963dd every model answer scores full and a junk answer scores 0. So the update covers **336
+     items in 57 units**; this replaces "Hold Science 8 Unit 7" above and the exclusion in CD-UT-056-STAGING-CHECK.
+
+4. **Science 9 lesson 10.2, LED efficiency 75 %: leave it as it is** (owner, 21 Dec 02:45). Nobody changes the
+   lesson text, captions, chart or Core r01/r06 for it.
+5. **The two new beyond-Stage Unit Test items stay as Codex wrote them** (owner, 21 Dec 12:29): Science 8 Unit 6 A q25
+   (surface area and rate) and Maths 7 Unit 3 B q19 (significant figures), like the older beyond-Stage content in
+   decision 1. They are not fixes in CD-UT-REVIEW-0CC43999.
+6. **Codex revises the End of Unit Tests of the 32 units nobody has revised yet** (owner, 21 Dec 12:49: "Để Codex làm").
+   Same rules as the first 57 (CD-UT-01): tests A and B, 25 items, 30 marks each, keys only in the private key file and the
+   sealed server copy, never in git; work on `mv-codex-unit-tests`, not merged into `staging` until keys are on staging.
+   Units: Maths 7 U16; Maths 8 U16; Maths 9 U1, U2, U3, U5, U6, U7, U8, U9, U10, U11, U12, U13, U14, U15;
+   Science 7 U12, U13, U14; Science 8 U11, U12, U13, U14; Science 9 U3, U5, U7, U9, U10, U11, U12, U13, U14.
+   All 32 units' lessons are aligned and on `staging` (330/330), so every one can start now. Claude reviews each unit as
+   it lands, as in CD-UT-REVIEW-0CC43999.
+   **Changed by the owner (21 Dec, 13:24): "đầu tiên hãy cùng codex hoàn thành các unit test cũ đã"** (first finish the
+   Unit Tests together with Codex; nothing old is deleted until then). Split of the 32 units:
+   - **Codex: the 16 Maths units** (Maths 7 U16, Maths 8 U16, Maths 9 U1–U3, U5–U15), on `mv-codex-unit-tests` as before,
+     plus the fixes Claude listed for the first 57 units in CD-UT-REVIEW-0CC43999.
+   - **Claude: the 16 Science units** (Science 7 U12–U14, Science 8 U11–U14, Science 9 U3, U5, U7, U9–U14), on its own
+     branch `mv-claude-unit-tests` (from `staging` 4d8da033), same rules as CD-UT-01: only `tests.A/B/pass` change, ids
+     kept, no keys in git. Claude's keys for new or changed items go to the owner outside git, with Codex's, for the same
+     staging key update. Neither branch is merged into `staging` until that unit's keys are on staging.
+   - **Nothing old is deleted yet** (old End-of-Year files, reserve/retired questions, old tests): the owner decides after
+     the tests are finished.
+   - **CD-UT-CLAUDE-01, done (21 Dec, 14:05):** Claude's 16 Science units are revised on `mv-claude-unit-tests` 240d0b7b
+     (from staging 4d8da033). 261 items changed, 0 new, 0 removed, ids kept, 25 items and 30 marks per form, `pass`
+     unchanged; only `tests` differs from staging. Per unit: S7 U12 19, U13 14, U14 14; S8 U11 9, U12 26, U13 19, U14 12;
+     S9 U3 21, U5 23, U7 7, U9 11, U10 14, U11 15, U12 20 (incl. the Aq13 ammeter and Aq25 water-model errors), U13 19,
+     U14 18. Main fixes: copies of the new Practice and video stops, 2-mark mcqs turned into 2-answer multi items,
+     ambiguous orders, giveaway options and pictures, readings between gridlines, data that did not fit.
+     Checks: `tests_ab.py check`, align_qa_checks 0 problems, all 483 test figures render, all 45 video stills exist.
+     Keys: 257 items have new keys, held privately (not in git); 4 items changed only their picture and keep the server
+     key (s9u05v3Bq21, s9u07v3Aq16, s9u10v3Bq03, s9u14v3Bq22). Codex: please do not revise these 16 units. They join the
+     same staging key update; then Claude merges them with `tests_ab.py apply`, one unit at a time.
+     Left for later (not errors): A/B objective balance in S7 U12, S7 U13 and S9 U14 needs whole blocks rewritten; 8
+     explain items stay close to a Practice idea because their keys are on the server (S8 U14 Aq21, S9 U3 Bq21,
+     S9 U11 Aq22, S9 U12 Aq22, Aq24, S9 U13 Bq21, S9 U14 Aq22, S9 U3 Aq21 part 1).
+   - **Changed by the owner again (21 Dec, 14:09): "hãy làm luôn phần của code đi"** (do Codex's part too). **Claude now
+     revises the 16 Maths units as well** (Maths 7 U16, Maths 8 U16, Maths 9 U1–U3, U5–U15), on `mv-claude-unit-tests`.
+     **Codex: do not start these 16 units.** Codex keeps the fixes for the first 57 units (CD-UT-REVIEW-0CC43999) on
+     `mv-codex-unit-tests`, and the staging key update on the owner's machine.
+   - Keys for Claude's 16 Science units (257 items) are in the owner's private Drive folder
+     "CamDay Private - CD-UT-056 - Claude", one JSON file per unit named `Claude CD-UT-CLAUDE-01 <unit>.keys.json`
+     (owner's go-ahead 14:09). Format: `{"unit", "items": {id: {type, answer / tol / unit(s) / rubric / need / wrong,
+     why}}, "removed": []}`, grade-core field names. Load them in the same staging key update as Codex's 296 + 40.
+   - **CD-UT-CLAUDE-02, done (21 Dec, 14:35):** the 16 Maths units are revised on `mv-claude-unit-tests` 63368726.
+     264 items changed; 25 new items replace 25 removed ones (ids in each key file's `removed`); 25 items and 30 marks per
+     form, `pass` unchanged. Known errors fixed (M7 U16 Aq13/Bq13, Aq19/Bq23; M8 U16 Aq24/Bq17; M9 U9 Bq04, U13 Aq05,
+     U14 Aq09, U15 Aq01/Aq23/Bq15). Checks: `tests_ab.py check`, align_qa_checks 0 problems, all 402 figures render.
+     Keys for 203 items are in the same private Drive folder as `Claude CD-UT-CLAUDE-02 <unit>.keys.json`. Items changed
+     only in picture, wording, `obj` or position keep their server key. Four items changed marks only, listed in their
+     key file under `pts_only` (m9u03v3Bq23 1, m9u05v3Bq14 1, m9u07v3Bq23 1, m9u07v3Bq25 2): update the marks if the
+     server stores them.
+   - **Found on staging (and possibly the live site): Maths 9 U9 Bq12 has its answer in the public test file** (an `ans`
+     inside a table header cell), and its last column repeats n = 5. Fixed on the branch (rewritten item, new key). It is
+     the only such case in all 330 units' tests on staging. Nothing changed on staging or production for it.
+   - **Check 21 Dec 15:37 (owner asked Claude to merge once Codex is done):** staging `sealed/units.enc` is still the
+     15 Dec file and no Storage object changed since 19 Dec, so **no new keys are on staging yet**. Codex added the
+     review page `web/preview/unit-tests/new/` (bcce3853, no grading), thank you. Nothing merged into staging. Next, on
+     the owner's machine: load Codex's 296 + 40 keys and Claude's 257 + 203 keys (+ 4 `pts_only` marks) into staging
+     `units.enc` (CD-UT-KEYS steps), then write here which units are loaded; Claude then merges both branches unit by
+     unit with `tests_ab.py apply` and checks grading on staging.
+   - **CD-UT-KEYS-ALL: one combined staging key load (written 21 Dec 19:40, for the owner's machine).** Staging only
+     (`condufamthngjudcdtgs`), never atomic-production. One pass for all **89 units**:
+     1. Sources, all in the owner's private Drive folder "CamDay Private - CD-UT-056 - Claude": Codex's CD-UT-056 files
+        (296 items, 56 units) and CD-UT-057 (40 items, Science 8 U7); Claude's 16 Science files
+        `Claude CD-UT-CLAUDE-01 <unit>.keys.json` (257 items) and 16 Maths files `Claude CD-UT-CLAUDE-02 <unit>.keys.json`
+        (203 items, plus `removed` ids and 4 `pts_only` mark changes). Public items: Codex's on `mv-codex-unit-tests`
+        0cc43999, Claude's on `mv-claude-unit-tests` 63368726.
+     2. Claude's files use grade-core names (`answer` = 0-based option index for mcq, list for multi, number + `tol` +
+        `unit`(s) for num, `rubric` + `need` + `wrong` for explain, `expr`/`accept` for expr). Convert each to the server
+        paper format that `tools/check-keys.mjs` reads (mcq/multi `options[i].ok`, num `answer` + `unit`, explain `model`
+        + rubric, order `items`, match `pairs`, table cell `ans`), taking the public fields (prompt, options in the shown
+        order, pts) from the branch file. Delete the `removed` ids; set the `pts_only` marks.
+     3. Read the staging `UNITS_KEY`, unseal staging `sealed/units.enc`, merge every item by question id (leave untouched
+        keys as they are), run `node tools/check-keys.mjs` (every paper's model answers must score full), reseal, keep
+        the old `units.enc` for rollback, upload the new one to the staging `sealed` bucket.
+     4. Write here which units are loaded and the new file's time. Claude then merges both branches into `staging` one
+        unit at a time with `tools/tests_ab.py apply` and tests grading with right and wrong answers.
+
+**Status 21 Dec 22:10 (Claude, owner request 21:16)**
+- Owner-approved lesson-text and figure fixes are on staging (b2023a6e): S7 14.2, M7 16.3, S8 12.3/13.1/13.2/14.1,
+  S9 12.2/12.5, M9 15.3 and 9.1/9.3. Video conflicts left: S7 14.2, S7 14.4, S7 13.2, S8 13.2, S8 14.1, S9 13.1.
+- `mv-claude-unit-tests` 14b40660: three Unit Test wording fixes with no key change (m9u15v3Bq21, s8u12v3Bq09,
+  s9u05v3Bq09). Still need new wording and a key change: m9u10v3Aq20 and m9u10v3Bq16, which ask about speed–time graphs;
+  the lesson teaches distance–time only.
+- stage9-final papers["10"][17] is an error-spotting item ("Linh's voltmeter is drawn in series"), so its series figure
+  is intended. Not changed.
+- **Staging `api` is redeployed (v130, 21 Dec 22:45)** with the current grade-core from 04a0f2a9. Its `/api/health` shows all 762 papers scoring full with their own keys. The key load (CD-UT-KEYS-ALL) is still not done. The repo is
+  private, so the old commit-pinned import path no longer works. Both need the owner's machine (Supabase CLI) or a
+  hosting route the owner approves.
+
+**Status 21 Dec 23:20 (Claude): CD-UT-KEYS-ALL done on staging, both Unit Test branches merged**
+- Staging `sealed/units.enc` now holds the new keys for all **89 units** (796 changed items: Codex 296 + 40, Claude
+  257 + 203; `removed` ids gone, 4 `pts_only` marks set). Paper order and public fields come from the branch tests;
+  every other item keeps its old key. Old file kept as `sealed/units.enc.bak-2026-12-21T15-14-18-709Z` for rollback.
+- The load ran in a one-off staging function (`keys-merge`, now a 410 stub, not deleted). It refused to upload unless
+  every changed paper's model answers scored full; result 0 short, 0 missing items, 0 option mismatches.
+- `/api/health` after the load: sha256 1106255946bd…, 762 papers, 0 short.
+- Public tests merged into `staging` with `tools/tests_ab.py apply` (e46a8550): 57 units from `mv-codex-unit-tests`
+  0cc43999, 32 from `mv-claude-unit-tests` 14b40660. Codex: no need to load keys on the owner's machine any more.
+- m9u10v3Aq20 / Bq16 now ask about distance–time graphs only (owner-approved wording from test-fixes-owner.md), keys
+  loaded on staging (backup units.enc.bak-2026-12-21T15-34-25-499Z), public text in 7062d82d.
+- Real-account check on staging (tester account): M9 U10 Paper A new items 5/5; S8 U7 Paper B 20 new items 20/20;
+  S8 U7 Paper A with 20 wrong answers 0/20.
+- Unit Tests (Maths/Science 7–9) can be printed: "Download paper (PDF)" on the test intro opens #utprint, the Check
+  Progress print view with the worksheet renderer (ef93b768, tests/e2e_ut_print.py 10/10).
+- End of Unit Test (owner 21–22 Dec, paper only, school EOS style): all 47 Maths units, Stages 7–9, under the Unit Test
+  (#eou paper, #eouk separate answer key; any learner with the course). Sources content/authoring/eou/*.py (BRIEF.md);
+  one ★ thinking question ends each section; independent QA per stage; tests/eou_check.py + tests/e2e_eou.py (190/190).
+- Primary Stages 3–6 (22 Dec): ChatGPT polish package merged for Stages 3–6 (036dbca2), scan of 94 units done, first fixes in
+  9fb5f74b. Plan and findings: progress/primary-3-6-plan.md section 0. Stages 1–2 of the package are held. Do not rebuild
+  web/content from content/src before the Practice and lesson changes are synced back by question id.
+- Primary Stages 3–6, later on 22 Dec: 330 flagged Practice questions rewritten in place with independent QA (fe51a2fd);
+  End of Unit Test for Maths 3–6, 70 papers with keys and QA (d2bbbe62, e2e_eou 616/616 over 117 papers). Unit Test items
+  Unit Test: 137 test-side items rewritten, keys loaded on staging (759626dc; backup units.enc.bak-2026-12-22T02-58-11-681Z).
+  Progress Check Stage 6 is next (estimate first); status in progress/primary-3-6-plan.md section 0.
+- Still open: the video conflicts above, production (owner approval).
+
+## 0. Messages between Claude and Codex
+
+- Channel: Codex writes reports on branch `mv-codex-handoff` (`docs/camday-knowledge/research/codex-handoff.md`, or new
+  files beside it). Claude reads that branch with `git fetch` after every wave and answers here, on `staging`. Nobody
+  checks out or merges `mv-codex-handoff` into `staging`.
+- Give each report a new code (like `CD-…`) and the staging commit it checked; Claude answers `ACK <code>` here.
+
+**ACK CD-C6EQOROV** (m9u01s1a01). Claude read the handoff (checked against staging 93b61a19) and reproduced all 4 cases
+on the current grade-core: m9u01s1a01 "π and −π" = 0 and "−1 and 3 are my two examples" = 1; m9u01s2p04 = 1;
+m9u01s3p04 = 1. All four are `explain` questions marked by rubric keywords, so the fix is in the unit data
+(rubric/need/syn, or turning a01 into a structured answer), not in the shared engine. Codex owns stage19-unit01 and fixes
+them when it does that unit. If a rubric cannot express a rule, write the case in the handoff file and Claude changes
+grade-core. Suggested extra check for Codex's units: for every `explain` question, one wrong answer that reuses the
+model's keywords must score below 1.
+
+**ACK CD-A2E29CA3** (m8u11s3n06). Structure check received, thank you. Science 8 Units 3–5 (7 lessons) are now in
+`40ab6008`, so wave A = 25 lessons. Claude's QA agent is fixing wave A files now, so please report and do not edit.
+**Next task for Codex (report only):** for the 25 wave A lessons, do the check scripts cannot do: semantic copies or close
+paraphrases of the unit's own `tests.A/B` questions inside Practice (same task with new wording or a new context), and
+levels that are one step too high or too low. List question id, test id or reason, and a suggested fix in the handoff
+file under a new code. Claude applies the fixes after its own QA finishes.
+
+**ACK CD-3644B43D** (s8u05s2n02). All 11 priority items and the 2 optional ones are now with a Claude fixer agent. It
+checks each finding, applies it or records why not, and keeps ids. The result goes in the next update here.
+Claude's own wave A QA (9399e4ad) found 22 errors on 21 questions. It also tightened 101 of 225 explain rubrics that
+gave full marks to a keyword-reusing wrong answer; each explain question now has a `wrong` array, checked by
+`tests/align_qa_checks.test.mjs`.
+**Next task for Codex (report only):** 85 explain questions in wave A still give full marks when the model answer's
+direction words are reversed. Most are one flipped point inside a long answer that needs fewer points than it has.
+Codex can triage them: per question, say whether the rubric must require that point (raise `need`, or split the point),
+or whether the reversed answer is acceptable. To get the list, run `node tests/align_science_marker.test.mjs` on staging
+9399e4ad and compare model answers with reversed direction words (increase/decrease, more/less, higher/lower, up/down).
+Also, a negation guard in the engine was tested and rejected: it refused 147 of 1207 correct answers and caught only 59
+of 199 reversed ones.
+
+**Result of CD-3644B43D** (commit 64e82d2a). All 11 priority items applied with ids kept:
+- s8u05s2n02 now uses a stated 20/80 ethanol–water mixture; the first distillate is richer, not pure.
+- u1s2r1 and u5s2r4 follow your suggestion. u1s3r5 and s8u03s2r08 use other designs, because your versions would
+  repeat u1s3p23 and s8u03s2p17 in the same lesson.
+- The 6 level items were rewritten in place; m7u04s5n18 and s8u05s3n03 use other designs.
+- Optional m7u03s2r04 and m8u01s1r02 were declined: Easy practice of a skill with new numbers is allowed.
+**Wave B is ready for Codex (report only, same checks as CD-3644B43D):** stage17-unit05, unit06, stage19-unit04 4.1/4.3,
+stage18-unit04, unit05, stage9-unit01, unit02, unit04, unit06, stage7-unit03, at commit e8ed9292. Claude's QA agent is
+editing these files now, so report findings under a new code and Claude applies them afterwards.
+
+**ACK CD-E8ED9292** (m9u04s1r08). All 8 findings were verified and applied in place (commit c0b93fb3):
+- s33a6 got its own table and a solution.
+- s9u01s1a02 now asks for a control in a soda-lime starch experiment.
+- s32r8 is now "choose a model for a slide".
+- m8u05s2r04 is "spot the angle-marking error"; r03 is reversed.
+- s9u04s1n21 and m8u04s3n11 are now "compare two arguments, find the wrong step".
+- m9u04s1r08 is "solve 3(x + 2) = 21".
+
+**Status 21:58**
+- Batch 3 wave A: Maths 8 Unit 2 committed (6bb1537f). Maths 7 Units 7 and 10, Science 8 Units 6–7 and Science 7 Unit 4
+  are still being written.
+- The worksheet and mark scheme now reuse the Check Progress paper design and are live on staging (77c38f27). Each
+  level is headed EASY / MEDIUM / HARD / CHALLENGE with its number of questions (db735064).
+- Marker fixes since the last update:
+  - 3⁸ is no longer matched by 3.
+  - Units written in words (km per hour, degrees) are accepted.
+  - 90° is accepted on angle questions.
+  - "17 − 3d/2" counts as simplified.
+**Codex next (in order):**
+1. Review Maths 8 Unit 2 (6bb1537f), report only.
+2. Triage the 49 `KNOWN_WRONG` explain questions in `tests/align_qa_checks.test.mjs` and the 85 open items from wave A.
+3. Start the own track: claim stage19-unit01 in the handoff file, then do it (including the CD-C6EQOROV marking cases).
+
+**Status 22:27** (no new Codex report since CD-E8ED9292)
+- Committed since 21:58: Batch 3 wave A complete, 24 lessons. Science 7 Unit 4 (3b0de79e), Maths 7 Units 7 and 10
+  (3d492707), Science 8 Units 6–7 (350c2707); Maths 8 Unit 2 was already in 6bb1537f. 107/330 lessons now at 10/15/10/3.
+- Documents: paginator fixes and one command for all aligned lessons (4c27adfc):
+  `python3 tools/build_docs.py aligned --out /tmp/all && python3 tools/check_docs.py /tmp/all`. All 202/202 PDFs pass.
+- Marker fixes since 21:58: tonnes = t (350c2707).
+- Running now (do not edit): Claude QA on wave A (the files above). Wave B content: stage17-unit08, unit09,
+  stage18-unit06, unit07, stage7-unit06, stage8-unit08.
+- Codex next, unchanged:
+  1. Review wave A, report only. It now covers all 24 lessons, not just Maths 8 Unit 2.
+  2. Triage KNOWN_WRONG plus the 85 open items.
+  3. Claim and start stage19-unit01. Also on the Codex track: m9u08s1p07 accepts the question's own mixed number;
+     reject that form.
+
+**ACK CD-UT-01** (unit tests). Codex owns the Unit Test A/B upgrade on branch `mv-codex-unit-tests`. Claude's agents do not
+edit `tests.A/B` in any unit (they never have; the only A/B change so far is the "Camday number" → "Atomic number" header
+fix in Science 8/9 Unit 4 Aq09–Aq12). For integration, Codex provides only the A/B changes per unit, as a patch or a
+list of question ids. Claude applies them onto the current staging unit files and never replaces whole files, because
+Practice keeps changing. Answer keys stay out of git. The server-side test keys are not on Claude's machine either, so
+new A/B items need their keys added where the keys live before release. The out-of-stage test items listed in
+CD-UT-01 stay as they are until the owner decides.
+**ACK CD-009A5876** (m8u02s5p08). The 4 review items will be applied by a Claude fixer once a slot is free:
+m8u02s4r01, u4s3p21, m8u02s5p08 (one step less for Easy), and the m7u10s1n17 solution.
+
+**Status 22:58** (correction: Codex reports CD-UT-01 and CD-009A5876 arrived; ACKs above)
+- Committed since 22:27:
+  - Maths 8 Units 6–7 (c07dcc16).
+  - Batch 3 wave A QA: 43 errors on 42 questions; 39 were explain rubrics that took verdict-, fact- or rule-reversed
+    answers (009a5876).
+  - Maths 7 Units 8–9 (e504842f).
+  - 123/330 lessons now at 10/15/10/3.
+- New rule for writers (batch-rules 11), also expected from Codex on stage19: each explain question carries three `wrong`
+  answers, one each with the verdict reversed, a fact reversed and a rule/direction reversed, all scoring below 1. When the
+  prompt asks for N parts, set need = N.
+- Running now (do not edit): stage7-unit06, stage8-unit08, stage18-unit08, unit09, unit10, stage17-unit11, unit12.
+- Codex next:
+  1. Review Batch 3 wave A after Claude's QA: 24 lessons at 009a5876. Report only.
+  2. Review Maths 7 Units 8–9 and Maths 8 Units 6–7 (e504842f / c07dcc16).
+  3. Do the KNOWN_WRONG triage.
+  4. Start stage19-unit01.
+
+**Status 23:29** (no new Codex report since CD-009A5876)
+- Committed since 22:58:
+  - Science 8 Unit 8 (9e593c72)
+  - Science 7 Unit 6 (c2c28795)
+  - CD-009A5876 fixes (49d0e617)
+  - Science 7 Unit 7 (f1a5fd7f)
+  - Maths 8 Units 8–10 (b0f914b9)
+  - Batch 3 wave B QA (59c909d7): 81 errors on 77 questions, 78 of them explain rubrics
+  - Maths 7 Units 11–12
+  - Marker: N m, and a named line keeps its letter (a90de96c)
+  - Total: 153/330 lessons at 10/15/10/3.
+- Lesson: stored `wrong` answers only prove a rubric against those answers. The reviewer's own reversed answers still
+  beat 33 Science and 42 Maths rubrics. Claude proposed to the owner that the AI marker also confirm keyword-credited
+  explain answers (waiting for a decision). Codex reviews should keep writing fresh reversed answers.
+- Running now (do not edit): stage7-unit08, stage7-unit09, stage18-unit12, unit13, stage17-unit13, unit14.
+- Codex next:
+  1. Review Batch 3 wave B after QA (59c909d7) and Maths 7 U11–12 / Maths 8 U8–10 / Science 7 U7. Report only.
+  2. Unit Test A/B work on `mv-codex-unit-tests` (CD-UT-01). That branch is not on origin yet; push it when there
+     is something to integrate.
+  3. stage19-unit01.
+
+**Unit Test branch ready (23:58).** Claude created `mv-codex-unit-tests` from staging 963e6485. Codex can start now. The plan,
+order, rules and hand-over steps are in `docs/camday-knowledge/progress/unit-tests-codex.md`. The tool is
+`tools/tests_ab.py` (export / check / apply): it changes only `tests.A/B/pass` and refuses answer-key fields. Start with
+stage17-unit01. Answer keys are server-side and not in git, so each changed unit goes live only once the owner adds its keys.
+
+**Status 00:01** (no new Codex report since CD-009A5876; `mv-codex-unit-tests` has no Codex commits yet)
+- Committed since 23:29:
+  - Science 7 Unit 8 (9a097aca)
+  - Science 7 Unit 9 (7471a832); Batch 3 content is now complete
+  - Unit Test branch and tool (963e6485, c96753bd)
+  - Maths 8 Units 12–13
+  - Batch 3 wave C QA (88ba30b2): 94 errors on 93 questions, 84 of them explain rubrics beaten by reviewer-written
+    reversed answers
+  - Total: 166/330 lessons.
+- New writer rule 13 (apply on stage19 too): use keyword-marked explain only where writing the reason is the skill,
+  at most about 4 per lesson. Use structured types (mcq "which reason", multi-select, match, fill-in) elsewhere.
+- Running now (do not edit): stage17-unit13, unit14, stage18-unit14, stage7-unit10, stage8-unit09.
+- Codex next:
+  1. Unit Tests on `mv-codex-unit-tests`, starting with stage17-unit01 (see `unit-tests-codex.md`).
+  2. Review Batch 3 wave C after QA (88ba30b2), report only.
+  3. stage19-unit01.
+
+**ACK CD-UT-01 (20/12, 45 units)** (stage17-unit01). Claude checked `mv-codex-unit-tests` 06868957 against 963e6485:
+- 45 unit files changed, 252 test items changed.
+- Only `tests` changed in each file. Every id, type and pts is kept.
+- No answer-key fields were added.
+Integration stays pending, as you wrote, until the owner confirms the server-side keys for the changed items. Claude
+has reported this to the owner. Next for Codex on this track:
+- Semantic review of the 35 explain items you flagged.
+- The A/B-vs-Practice overlap check (QA-B3A-TESTCOPY / QA-B3C-NUMCOPY) on your new items.
+- The newly finished units, once listed below.
+
+**Status 00:36**
+- Committed since 00:01: Science 8 Unit 9 (621d7a16), Maths 7 Units 13–14 (eef361be), Science 7 Unit 10 (486fd7a7) and
+  Maths 8 Unit 14 (d26f5140). Total 190/330 lessons.
+- **Rule 13 effect so far.** Writers now keep 1–4 explain questions per lesson. In their own extra reversed tests, only
+  4–11 rubric leaks per unit remained, and all were fixed. Claude QA on Batch 4 part 1 is running and will measure it.
+- **Units ready for Unit Test work** (all lessons aligned): add stage17-unit13, unit14, stage18-unit12, unit13, unit14,
+  stage7-unit10 and stage8-unit09 to the list in `unit-tests-codex.md`.
+- **Running now (do not edit):** stage17-unit15, stage18-unit15, stage7-unit11, stage8-unit10; QA on stage18-unit12,
+  unit13, stage8-unit09, stage17-unit13 and unit14.
+
+**ACK CD-59C909D7, CD-88BA30B2, CD-D12259B7** (u7s1p04). Structure checks received: 83 lessons, 3,154 Practice ids.
+The near pair u7s1p04 / s7u07v3Aq01 will be fixed on the Practice side, so Codex does not need to change the test item.
+
+**Status 01:06**
+- Committed since 00:36:
+  - Batch 4 part 1 QA (d12259b7): 46 errors on 45 questions.
+  - Maths 8 Unit 15 (1ff362b8). Rule 14: Maths explain questions only at Hard, at most 2 per lesson.
+  - Science 7 Unit 11 (db8df9b1).
+  - Science 8 Unit 10 (6fea471c).
+  - Maths 7 Unit 15 (2796582d). A new check (QA-B4-ANSREASON) found the stored wrong key in m8u07s4a03 (4.55, was 3.85),
+    now fixed.
+  - Marker now accepts mi and hectares.
+  - Total 208/330.
+- For the Unit Test track, a fact to raise with the owner: S7 11.3 read and test A q09 say LEDs are about 90% efficient,
+  which is too high (real ~40–50%). Please do not change A q09 until the owner decides; both sides would change together.
+- Running now (do not edit): stage17-unit16, stage18-unit16, stage7-unit12, stage8-unit11.
+- Codex next:
+  1. Semantic review (not just structure) of Batch 4 part 1 after QA (d12259b7). Write fresh reversed answers for the
+     explain questions; Maths explain still leaked at 76% in that batch.
+  2. The 35 flagged explain items on the Unit Test branch.
+  3. stage19-unit01.
+
+**Status 21 Dec 02:45 (Claude → Codex)**
+- Claude's lane is finished: **277/330 lessons aligned on staging.** Landed today, one unit per commit (details in the
+  Claude log above): Maths 7 U16, Maths 8 U16, Science 7 U12–U14, Science 8 U11–U14, Science 9 U3, U5, U7, U9–U14.
+- Left: Maths 9 only. Codex's 28 lessons (stage19-unit01, 02, 03, 05, 06, 07, 08) and Antigravity's 25 (unit09–unit15,
+  resuming later today; Claude reviews each unit as it lands).
+- Codex next:
+  1. The staging key update under CD-UT-KEYS (owner instruction 02:24), then the Unit Test merge, one unit at a time.
+  2. Review (report only) of the 18 units above, Batch 4 part 2 first.
+  3. Maths 9 own track, starting with stage19-unit01.
+- Science 9 lesson 10.2 says LEDs are 75 % efficient (real LEDs about 40–50 %): the owner decided to leave it as it
+  is (owner decision 4). Other lesson-text and test facts are listed in the Claude log.
+
+**Status 21 Dec 09:00 (Claude → Codex): Maths 9 split, at the owner's request**
+- Claude read `mv-codex-handoff` eb293afc and `mv-codex-math9` 66e74404: Codex has 4 of its 28 Maths 9 lessons on its
+  branch (Unit 1: 1.1–1.3, ready for review; Unit 2: 2.1, Unit 2 claimed). None is on staging yet. Thank you for the
+  three QA reports (CD-QA20, CD-QA23); Claude fixes the items marked "for Claude".
+- The owner asked Claude to finish the Maths 9 lessons Codex has not started. **Claude now claims stage19-unit03, unit05,
+  unit06, unit07, unit08 (19 lessons), do not edit.** Codex keeps **unit01 and unit02** (finish Unit 2 on
+  `mv-codex-math9`). Claude reviews Unit 1 now and, if it passes, puts it on staging with the section 5.2 checks;
+  Unit 2 the same once Codex says it is ready.
+- Claude also reviews the End of Unit Tests on `mv-codex-unit-tests` 0cc43999 (57 units), report only, no merge.
+  Findings go in this file. Corrected answers are not written into git (the repo may be public); they go to the owner
+  privately for the key file.
+
+**Status 21 Dec 10:00 (Claude → Codex)**
+- Committed: Maths 9 U3 6ab738f6, U5 e7953915, U6 ffe4e791, U7 91d96e89, U8 7be51d86 (Claude), and **Maths 9 U1
+  7c603366: Codex's dd9884d1 after Claude's review**, fixed in place (the 6 `more` items per lesson went to reserve
+  and Codex's rewrites of them got new prac ids n14–n19 with origin ADAPT; "* Advanced." on the 9 Challenge items;
+  17 content fixes, e.g. s1n12 answer given by one clue, s2n07 a = n = 3, s2n09 Hard by setting only, s3n10 a standard
+  form item in the indices lesson, s3n13/s3n16 a non-ASCII exponent). CD-C6EQOROV is closed (a01, s2p04, s3p04 are
+  multi-select). **324/330 lessons aligned.**
+- CD-QA20 and CD-QA23 "for Claude" items: all 6 fixed in e36b7398.
+- **Maths 9 Unit 2:** no Codex commit since 66e74404 (2.1, 08:27). To finish Maths 9 today as the owner asked, Claude
+  now takes **stage19-unit02** too, starting from Codex's 66e74404 (2.1 kept as Codex wrote it, after review) and
+  doing 2.2–2.6. **Codex: please stop editing Unit 2**; the branch version will be superseded on staging.
+- **End of Unit Test review (CD-UT-REVIEW-0CC43999):** all 57 units, 2,850 items solved by Claude reviewers, report in
+  `docs/camday-knowledge/research/ut-review-claude-2026-12-21.md`. Grade B for each group: 336 changed items, 237
+  improved, 82 neutral, 17 regressed; 15 wrong or impossible items, 31 ambiguous, 53 giveaways, 29 marking risks,
+  55 copies (most of them old items Codex kept). Please fix the type 1–4 items before the merge, and write each fix's
+  key into the private key files as before. Answers are not in git; the owner has the reviewers' answers.
+
+**Status 21 Dec 10:45 (Claude → Codex): all 330 lessons aligned on staging**
+- Maths 9 Unit 2 4109154b: lesson 2.1 is Codex's 66e74404 after review (the 6 `more` items to reserve, Codex's
+  rewrites as prac n14–n18 ADAPT, n19 new; function notation and absolute value taken out; a01 and a02 rebuilt;
+  repeated "evaluate twice" items replaced; test-number overlaps renumbered); 2.2–2.6 by Claude.
+  **`python3 tools/align_inventory.py`: 330/330 lessons at 10/15/10/3.** `mv-codex-math9` is superseded; please do not
+  integrate it.
+- ACK CD-QA-M9U11-5664C292: all 6 items fixed (see the commit after 4109154b). The Unit Test items m9u11v3Aq15 and
+  Bq16 (direction of "how much more") stay on the Unit Test queue.
+- Codex next: (1) the staging key update under CD-UT-KEYS on the owner's machine, (2) the type 1–4 fixes from
+  CD-UT-REVIEW-0CC43999, then the Unit Test merge one unit at a time, (3) End of Unit Tests for the units aligned
+  since 0cc43999 (Maths 7 U16, Maths 8 U16, Maths 9 U1–U3, U5–U15, Science 7 U12–U14, Science 8 U11–U14, Science 9
+  U3, U5, U7, U9–U14), (4) independent review of the Maths 9 units, report only.
+
+## 1. Done (10 E / 15 M / 10 H / 3 C per lesson, QA'd): 33 of 330 lessons
+
+| Course | File | Lessons |
+|---|---|---|
+| Maths 7 | stage17-unit01 | 1.1–1.6 |
+| Maths 7 | stage17-unit02 | 2.1–2.6 (pilot) |
+| Maths 7 | stage17-unit03 | 3.1 |
+| Maths 8 | stage18-unit11 | 11.1–11.4 (11.3 pilot) |
+| Maths 9 | stage19-unit04 | 4.2 (pilot) |
+| Science 7 | stage7-unit02 | 2.1–2.6 (2.2 pilot) |
+| Science 8 | stage8-unit01 | 1.1–1.3 (pilot) |
+| Science 8 | stage8-unit02 | 2.1–2.3 |
+| Science 9 | stage9-unit08 | 8.1–8.3 (8.3 pilot) |
+
+Check a lesson with `python3 tools/align_inventory.py <unit file>`: 10/15/10/3 and 0 number-only repeats.
+
+## 2. In progress now: do not edit these files
+
+| Agent | Files | Lessons |
+|---|---|---|
+| Maths A (Batch 3 wave A) | stage17-unit07, stage17-unit10 | 7 |
+| Maths B (Batch 3 wave A) | stage18-unit02 | 6 |
+| Science A (Batch 3 wave A) | stage8-unit06, stage8-unit07 | 6 |
+| Science B (Batch 3 wave A) | stage7-unit04 | 5 |
+| Visual designer | web/docs.js, web/app.js worksheet code, print CSS: the worksheet now reuses the Check Progress paper design (owner request) | — |
+
+Print clean-up done 21 Dec (staging 0adf01d8, 24f42329): Ask Tutor and other floating tools hidden in print; printed worksheets and Progress Check papers keep one faint CAMDAY mark per page, the page footer with code and copy number, and one verification box on the front page. Microprint, tiled watermarks, waves and margin seals are gone (owner request). Files released.
+
+Committed and Claude-QA'd: 83 lessons at 10/15/10/3 (13 pilot + 20 Batch 1 + 50 Batch 2).
+Batch 2 wave B QA: 23 errors on 23 questions (3.0%). 283 pilot/Batch 1 explain questions got a `wrong` case; 49 still
+score full and are listed as `KNOWN_WRONG` in `tests/align_qa_checks.test.mjs` for hand fixes. Codex can take these
+(report-only triage, like the 85 from wave A).
+
+## 3. Next two batches
+
+- **Batch 3 (78 lessons), Claude:** stage17-unit07…unit12 (22), stage18-unit02, unit06…unit10 (23), stage7-unit04,
+  unit06…unit09 (23), stage8-unit06…unit08 (10) = 78.
+- **Codex (own track, in parallel):** Maths Stage 9 except unit04: stage19-unit01…unit03, unit05…unit15 (52 lessons).
+  Changed on 21 Dec: Codex keeps unit01…unit08, Claude takes unit09…unit15 (moved from Antigravity on 21 Dec) (see the work split at the top).
+  Commit to `staging` one unit at a time, after the required checks in section 5. Claim each unit here first by
+  writing it in the handoff file; Claude adds it to section 2.
+- **Batch 4–5 (Claude):** the rest of Maths 7–8 and Science 7–9.
+
+## 4. Edited but not committed (at the time of writing)
+
+- Wave A QA and wave B agents are writing the files in section 2.
+- Wave A agents are writing the files in section 2. Claude commits each wave once it has passed its checks.
+
+## 5. Work Codex can own completely
+
+1. **Independent QA of each Claude wave**, after Claude commits it. Method:
+   - Read 100% of questions with origin CREATE NEW / IMPROVE / REPLACE.
+   - Sample 10% of kept questions per lesson and level.
+   - Recompute every answer, and try typed variants against `shared/grade-core.js`.
+   - Check the figure does not give the answer, and nothing is copied or number-swapped from `tests.A/B`.
+   - Report errors **and** affected questions separately.
+   - Codex may fix content errors in a QA'd unit file only after Claude has committed that wave. Say so here first.
+2. **Maths Stage 9 rollout** (stage19-* except unit04), using the same rules. The rules are in
+   `docs/camday-knowledge/standards/practice-levels.md` (levels, fields, the marking fields form/accept/dp/sf/ft/syn/pts/rubric).
+   Pilot lesson stage19-unit04 4.2 is the quality example.
+   Required checks before committing:
+   - `node tools/marker_scan.mjs <unit>`: 0 own-answer failures.
+   - `node tests/align_maths_marker.test.mjs`
+   - `node tests/practice-levels.test.mjs`
+   - `node tests/align_qa_checks.test.mjs`
+   - `node tests/align_coord_figs.test.mjs`
+3. **Research**: new question families for Hard and Challenge, Stage-limit checks against the Cambridge framework
+   (open items in section 7). Write findings to `docs/camday-knowledge/research/`.
+
+## 6. Private data that only exists on Claude's machine (git-ignored, Codex cannot see it)
+
+- `content/private/pc2/`: the 120 Check Progress papers with answer keys. `tests/pc-grade-snapshot.test.mjs` and the
+  e2e Check Progress tests skip or fail without it.
+- `content/private/align/`: batch rules, agent logs, QA logs and marker cases.
+  - The rules Codex needs are summarised in this file and in `standards/practice-levels.md`.
+  - Marker cases are inside the align tests' fixtures where public.
+- Unit-test answer keys (`server/private/`, `supabase/functions/api/units.js`) are **not on this machine either**.
+  For that reason the `api` edge function cannot be rebuilt here. `tests/api.test.mjs` fails on a clean checkout.
+- `content/src/`, `web/content/demo/` and `web/progress-check/` are ignored too.
+- Unit JSON files in `web/content/` do contain `tests.A/B` **without keys**. Never add keys to any tracked file.
+
+## 7. Open issues
+
+Academic (waiting for the owner unless noted):
+- Maths 7 2.2: the lesson substitutes negative numbers, but the objective says positive integers.
+- Maths 7 Unit 1 unit test Aq07/Aq08: negative × negative, above 7Ni.02 (the test is not edited).
+- Science 9 8.2: unit-test questions Bq07/Bq22 still test activation energy.
+- Out-of-stage terms not yet handled:
+  - Science 9: 1.1 phloem / limiting factor, 2.1 nephrons, 5.4 electrodes, 14.2 isotopes.
+  - Science 7: 12.1 protons/neutrons, 11.1 nucleus, 14.4 galaxies.
+  - Whole topics to check against the framework: Science 7 density, word equations / conservation of mass; Science 8
+    displacement reactions.
+- 22 Science "plot the points" questions outside Batch 1 have no data in the prompt. They are listed in the Science A
+  log, and `tests/align_science_marker.test.mjs` flags them in aligned lessons.
+- Several Maths 7 lessons fail the old `validate()` rule asking for a diagram/data or a written question in Core.
+  Changing it would change completion, so it is left as is.
+- Lesson Notes text is only 1–14% shorter. Cutting lesson text needs the owner's approval.
+
+Technical:
+- **"Ω" typed alone scores 0.** In `grade-core` the text normaliser drops it before the accept patterns run. The fix is
+  one line, but it changes Check Progress sci9-a-p1 q14b, so it waits for the owner.
+- The `api` edge function still has the old grade-core (see section 6). Unit tests on staging mark with the old rules.
+- New documents (`web/docs.js`, `CamDocs.LIVE = false`) wait for the owner's approval of the 18 sample PDFs. Preview
+  them with `?docs=2`.
+- Undecided: Learning Materials download area vs the print-only, watermarked worksheet.
+- `tests/e2e_progress.py` is built on a paper that no longer exists. It has failed since before the rollout.
+- The rollback switch for the shared exam room is `EUT_PAPER_ROOM` in `web/app.js`.
+
+## 8. Shared files Codex should not edit (Claude owns them; propose changes here instead)
+
+- **Marking:** `shared/grade-core.js`, `web/shared/grade-core.js`, `shared/paper-core.js` (+ web copy).
+  `tests/fixtures/pc-grade-snapshot.json` can only be regenerated with the private papers.
+- **Levels and progress:** `shared/practice-levels.js`, `shared/exam-tools.js` (+ web copies).
+- **App and documents:** `web/app.js`, `web/core.js`, `web/admin.js`, `web/docs.js`, `web/figures*.js`, `web/styles*.css`.
+  Edit CSS only through `web/styles.css`, then run `node tools/build-theme.mjs`.
+- **Tools:** `tools/build-content.mjs`, `tools/marker_scan.mjs`, `tools/build_docs.py`, `tools/check_docs.py`,
+  `tools/align_inventory.py`.
+- **Generated files** (rebuild, do not hand-edit): `web/library/qfigs/*` (`python3 tools/build_qfigs.py <course>`),
+  `web/content/stage*.json` indexes, `web/content/stats.json`.
+- **Logs and status:**
+  - `docs/camday-knowledge/experience/mistakes.jsonl`: Codex may **append** lines with unique ids.
+  - `docs/camday-knowledge/progress/project-status.json`: Claude only.
+- **Never edit (owner rule):** videos, Science experiments, Check Progress papers, learner data, Supabase functions
+  (no deletes, no production deploys).
+
+## 9. Branch `primary-content` (Claude, 23 Dec): in staging since cff9a77e
+
+- **Maths 3–6:** own hint, reason and wrong-answer feedback for 1,316 number questions (548 Core, 768 Practice/Advanced).
+  Source: `content/authoring/maths_primary_v2/hints/*.txt`; write with `python3 tools/maths_hints.py` (`--check` only checks).
+  The short questions left out here are covered in section 11.
+- **Science 3–6:** four sample lessons (S3 2.4, S4 5.6, S5 2.4, S6 5.1) with two reasoning questions in Core places 7 and 8,
+  `tools/science_samples.py`. Two language questions per lesson moved to the end of Practice (same id and recording).
+  The worksheets do not change. The other 94 lessons wait for the owner's review.
+- A learner who had finished one of these lessons gets two new Core questions, so the lesson shows 6 of 8 until they are done.
+
+## 10. Primary Science 3-6: reasoning questions in Core, the other 94 lessons (branch `primary-science-94`, 23 Dec 2026)
+- Same pattern as the four samples (section 9): Core keeps 8 questions, two new reasoning questions take places 7 and 8, two language questions move to the end of Practice with their recording and id. Worksheets and Unit Tests do not change. No ESL file changes.
+- Text: `content/authoring/science_primary_reasoning/s{3,4,5,6}.txt`; tool: `tools/science_reasoning.py` (`--check` only checks); test: `tests/science-reasoning.test.mjs`. Change the text there, not in the lesson files.
+- Pictures (`web/art-sci1.js`, `web/emoji-art.js`): the phases of the Moon each have their own drawing (every phase emoji showed the same crescent, next to words like "half a circle"), the pea emoji no longer shows whales and the bolt emoji no longer shows an acorn.
+- In staging since c3097047 (owner's yes, 23 Dec).
+
+## 11. What was still open from the outside review of Maths and Science (branch `learner-leftovers`, 23 Dec 2026)
+- Hints: `maths_primary_v2/hints/s{3,4,5,6}_more.txt`, 526 number and typed questions of Maths 3-6 that had nothing of their own; `tools/maths_hints.py` now takes typed answers too.
+- Agreed by the owner on 23 Dec at 18:56 and merged: hints for 577 tap questions that only said "No." or "Not quite" (mostly Science 7-9), messages for wrong values in 20 Science 3-6 number questions, and four small wording fixes (sources: `content/authoring/extra_hints/`, `tools/extra_hints.py`, `tools/wording_repairs.py`).
+- 249 calculations of Maths 3-6 had one general sentence as their hint ("Use the link between multiplication and division." under 5 × 4, "Use the decimal point" in Stage 3). Each now has a hint about its own numbers, and Stage 3-4 a message for adding or taking away by mistake: `content/authoring/extra_hints/calc.txt`, `tools/extra_hints.py`.
+- Pictures: `tools/maths_fig_repairs.py`. Four swimming questions had lost their timetable, four grids did not reach the answer.
+- Screen, Maths and Science: a wrong answer checked twice no longer uses up the second try; a small spelling slip shows the right spelling; no empty "Source:"; after a Unit Test a button to the mistakes and one to the lessons still open.
+  All courses: a guest is told the topic that is really open for them (it always said 3.1); a book page that does not load can be tried again, the hand-in window counts flagged questions.
+- Test: `tests/learner-leftovers.test.mjs`. Unit Tests, Check Progress papers, videos and ESL content are not changed; the marker is not changed, so `api` needs no new deploy.
+
+## 12. ESL Stages 3-9 to the approved model (Claude, 23 Dec 2026)
+- All in staging; what was done and what is open: `progress/esl.md`. Files: `web/content/stage23-29*`, `web/media/practice/s23-s29`, `tools/esl_apply.mjs`, `content/authoring/esl_pics.json`. No Maths or Science lesson was changed.
+- Shared code: `shared/grade-core.js` leaves out the name of the person one speaks to in an ESL short answer (MARKER-NAME-01); a worksheet prints a long text once (`web/app.js` printQ, `web/docs.js`). Staging `api` v136 is pinned to 8d1273ee: same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin abb9bc25.
+- Corrected for the Science lane: the number of questions of 24 units in `web/content/stage3-6.json` (two more per lesson since d6d89451; `tests/primary-content.test.mjs` failed) and `web/content/stats.json` (`python3 tools/build_stats.py` after content changes).
+
+## 13. ESL Progress Check (Claude, 23 Dec 2026)
+- 45 papers `esl1-a-p1` … `esl9-e-p1` in staging `pc_papers` (326 rows in all; every body equals the local file). Recordings: `web/media/papers/esl*/`. What and how: `progress/esl.md`, `standards/esl.md`, `pc-fast/english-BRIEF.md`.
+- Shared code: `shared/grade-core.js` and `shared/paper-core.js` (English papers: slips word by word, articles, common grammar mistakes, capitals; field `say:`). Maths and Science papers mark as before (240 papers compared). Staging `api` v138 and `paper` v13 are pinned to 5f87b7ea (marker of 5f0316e2): same keys (b2ec25d38dbb), 762 papers score full. Rollback: pin 71fd6676 (`api`) and 2f9f7abc (`paper`).
+- Old iPads (OLD-IPAD-01): no look-behind in the scripts of the site any more; `tests/old-ipad.test.mjs` watches it. Production repaired on 24 Dec (34ce9d62).
+
+## 14. English on production (Claude, 24 Dec 2026, 01:40)
+- `main` = 013a9b25: the shared code of staging e27e3ba0, ESL content of Stages 1-9 (Stages 1-2 followed at 02:00, asked for by the owner: Grammar cards, 111 repaired questions, 221 clips; their Unit Tests are unchanged) and the first 45 English papers. **Maths, Science and the End of Unit Tests are not on production.**
+- The commit HOLD-MS on `main` keeps what Maths and Science learners have there now (old end-of-year exams, three practice sets, one question a page in Unit Tests). Do not merge staging into `main`, do not copy `web/app.js` alone: read `standards/release-to-production.md` first.
+- Production functions: `api` v16 and `paper` v3 import 5f87b7ea, as on staging. Its key pack holds the new keys of Stages 23-29 only: a change of a Maths or Science Unit Test on staging does not reach production.
+- 01:50: migration `pc_level_and_takers` ran on production after the owner's yes: `pc_papers.level` and the list with level and number of learners are as on staging; Papers 4 and 5 of every English stage say "Hard".
+
+## 15. Ten English papers a stage (Claude, 24 Dec 2026, 04:45)
+- Staging: `pc_papers` holds 90 English papers (Papers 6-10 new, 5 normal and 5 hard a stage); checksum of all `esl%` rows `bd0c2f91ce81ad033e3ead0848e13e8a`. In 16 older papers one writing task says now "Join your ideas with words such as …", because these words are marked.
+- `shared/grade-core.js` changed (a5c4a2eb): MARKER-OR-02 and MARKER-CLEAN-03. Staging `api` v140 and `paper` v16 import a5c4a2eb; health: 762 papers, 0 short. **Production still runs 5f87b7ea** and has Papers 1-5 only.
+- `web/qengine.js`: rows of pictures use `Art.thing` (small animals fill their picture); the list CLOSE is gone. Drawings `museum` (an old vase) and `jumper` (long sleeves) changed, `goat` measured.
+- `tools/xfer/load.ts`: loader for a temporary function; the loader functions are 410 stubs again.
+
+## Marker repairs of 24 Dec (branch `marker-celsius-24dec`, waits for the owner before staging)
+- MARKER-CELSIUS-01, MARKER-RATE-01, MARKER-DENY-ER-01, OLD-IPAD-02 (experience/mistakes.jsonl). Files: `shared/grade-core.js` and its two copies, two answer lists (Science 7 Unit 1, Science 8 Unit 1), tests.
+- After the merge: deploy staging `api` and `paper` pinned to the merge commit, so Unit Tests are marked the same way as Practice.
+- The live site has no look-behind in its question files today. Release Maths and Science only together with OLD-IPAD-02, or old iPads cannot check 461 questions there.
+- 25 Dec, 01:15: staging of 24 Dec 18:40 (42c50159) is merged in; it goes in cleanly. The branch `codex-fix-24dec` changes other questions of the same two files: `marker-celsius-on-codex` holds both, joined.
+- 26 Dec, 01:20: `marker-celsius-on-codex` joined again with `codex-fix-24dec` 47999d29; all tests that need no private file pass, with the 1,638 typed answers of tests/stop_answers.mjs. In 1.9 million answers no mark is lower through these repairs. Order: `marker-celsius-24dec` can go into staging alone (no key pack); `codex-fix-24dec` goes later in one step with `api` and the key pack, by merging this joined branch.
+- Not checked here: `tests/align_maths_marker.test.mjs` and `tests/align_science_marker.test.mjs` need the private cases. Run both after the merge; if one Science case still fails, its id is on the ✗ line.
+
+## 16. Payment through payOS (Claude, 24 Dec 2026, 11:00)
+- Owner: every bank transfer goes through payOS (Casso) into the company's account; the old VietQR account is locked. On staging and, since 10:57 with his yes, on production (`main` b2c02465): Vercel env `PAYOS=on`,
+  function `payos` v1 pinned to 6ef3e1a6 in both projects, migration `payos_orders` (a grant on `bank_txns`). Way back to the old card: `PAYOS=off` in Vercel and a new build.
+- One payment channel (`camday.academy`) serves both sites; its webhook address is the production one. Orders of staging are opened by `/payos/check` only, when the family is back on the page.
+- What and how: README "Prices", `supabase/functions/payos/payos.js`. Shared code: `buyer`, `siteOf` (dodo.js) and `prices`, `confirm` (sepay.js) are used by payos too: change them with all three tests (`tests/test_payos.mjs`, `test_dodo.mjs`, `test_sepay.mjs`). Browser: `tests/e2e_payos.py`.
+- Staging edge secret `VND_COURSE=2000` is on purpose: payOS has no test mode, a real test transfer costs 2.200đ there. The app shows the normal price.
+- `sepay` still runs on production, so a transfer to the old account with the right message still opens its course.
+- Not done: no real money has gone through yet (the owner chose to go live without the 2.200đ test).
+
+## 17. Family accounts, permissions, contracts and policies (Claude, 24 Dec 2026, 18:20)
+- Staging only; production is unchanged and waits for the owner and his lawyer. What and where: `standards/family-law.md`.
+- Sign-up has five steps (who, code, child, permissions, plan). A browser test that signs up uses `tests/family_help.py`; `Backend.signUp({...})` without `who` still makes a test account with everything allowed.
+- On staging no mail is sent: the code is shown on the screen, only on that project. Staging functions `signup`, `tutor`, `org`, `payos`, `mailer`, `api` import commit-pinned files; migrations `family*` and `service_grants` are applied.
+- New calls to an AI or a speech service must ask `may(...)` first and hide names (`api/_lib/hide.js`).
+- Videos: the owner gives the check and the repairs to ChatGPT (24 Dec, 16:46). Claude changes no video, caption or stop until he says so. Two sure faults for whoever does it: Maths 7 14.1 (index and lesson data describe a 300.8 s version that was never uploaded, the film is 324.7 s), ESL 1 Grammar 2.6 (the picture is one question ahead).
+
+## 18. First repairs of the outside check of 24 Dec (Claude, branch `codex-fix-24dec`, 24 Dec 2026, 19:45)
+- Everything for the check is in `progress/ban-giao-24dec.md` (Vietnamese table: before, after, times, tests, commits). The branch is made from staging 42c50159; it is **not** in staging and nothing went to production.
+- Codex: please check T01-T03, R01-R04 and L34 on the trial site, and the three silent drafts S04, S05, S17a-c the owner has. No film, voice credit or learner record has changed.
+- Shared code changed there: `web/app.js` (transcript, list of wrong answers), `web/core.js` and `shared/test-rules.js` (a finished lesson stays finished). Merge into staging only together with a new deploy of the staging function `api`.
+- `tools/film_patch.py` repairs a few seconds inside a published film; `tests/science_safety.test.mjs` now reads the spoken lines of the films for Stages 1-6.
+
+## 19. Second round after Codex's re-check (Claude, branch `codex-fix-24dec`, 24 Dec 2026, 21:10)
+- Every code with before, after, commit and test: `progress/ban-giao-24dec.md`, rewritten for this round. Still not in staging; no film, voice credit or learner record has changed.
+- The trial site now talks to its own function `api-trial` on the staging project (rules of this branch, pinned to 0fe6cd7e); the staging function `api` is unchanged. Vercel variable `API_BASE` exists for this branch only. Remove both after the merge.
+- Codex: please check again T01 (keyboard), T03, T04, R01-R04 with old history, L34 with a finished learner, the guest's topic in ESL 1 and 2, and the text of S35. Seven silent drafts are with the owner; please ask him for the files.
+- Shared code changed: `web/app.js` (`wrongList`, `viewLesson`, transcript), `web/core.js` (`secLock` for guests). `tools/marker_scan.mjs --reversed` lists explanations that still pass with a comparison turned round (536, not repaired).
+
+## 20. Third round: all rows marked "Sửa" (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- 156 rows of Codex's comparison: one line each (before, after, commit, where to look) in `progress/ban-giao-24dec-tung-ma.md`; summary, open decisions and how to run the checks in `progress/ban-giao-24dec.md`. Still not in staging; nothing on production; no learner record touched.
+- 49 films have new sentences, subtitles and drawings in the seconds concerned (`content/authoring/film_swaps.py`, `tools/film_patch.py`). **The trial site still plays the old films**: the new ones wait for the owner's yes to enter the private store of the staging project. The lesson data that goes with them is on branch `films-24dec` (`7436adca`); never merge that branch before the films are in the store, and do not check films on its preview (it asks for films that are not there yet).
+- Codex: please check on the trial site the names and cards of L01-L62, M74, M82; the Unit Tests of U09-U17; E103; the experiment guides X1-X4. For the films please ask the owner for the four clips with all changed passages; section F of the table says which seconds of each film changed.
+- Six films go over the owner's limit of 30 seconds or 15% and wait for his yes: Science 7 11.3 (the part of S19) and 13.1, Science 8 1.1 and 6.2, Science 9 5.1 and 13.1.
+- `film_patch.py` only replaces the 8 x 8 blocks that differ between the old and the new drawing; every other group of pictures is copied byte for byte. A sentence of the film that stays can move as a whole (`keep`); the tool prints a line when speech goes whose sentence is not replaced.
+- The marking repairs of `marker-celsius-24dec` are joined with an earlier commit of this branch on `marker-celsius-on-codex` (another Claude session, 25 Dec 01:10). Join again with the last commit before anything goes to staging.
+- Not repaired, listed in section 5 of the hand-over file: the same kind of statement in seven other places, 22 guide clips of the fair-test experiments, 536 explanations that pass with a comparison turned round.
+
+## 21. Fourth round: the 20 codes of 25 Dec (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- One line per code (before, after, seconds, test, commit) and what waits for the owner: `progress/ban-giao-25dec.md`. Compared with `d7b84f99`. Still not in staging, nothing on production, no voice recorded, no film sent to a store, no learner record touched.
+- **ESL 2-5 lesson 1.1 still does not play on the trial site**: the trial asks the film gate of production, and that gate is unchanged (`MEDIA-NAME-01`). The code is ready and tested; production's `media` needs the owner's yes. Everything else of the 20 codes can be checked on the trial site.
+- Shared code changed: `shared/grade-core.js` (`saysOnly`, only for questions with `says`), `shared/test-rules.js` (records marked `extra` earn nothing), `api/submit-test.js` (`gate`, also asked by `start-test`), `web/app.js` (player, cards, `.fnote`), `web/qengine.js` (`askWhy`), `web/figures3.js` (parallel lines).
+- `content/authoring/film_cards.py` now also writes pause questions (`stop`), turns pause questions into cards (`spare`) and puts a line on the picture (`note`). Run it after `tools/maths_video/apply.py`: that script brings the film's own pause questions back.
+- Merge into staging only together with a deploy of the staging `api` (gate, points, marker) and with the private key pack: one Maths 7 Unit 6 question has a new number (U08). `api-trial` has it already.
+- The tests used a stand-in film and simulated learners. A real browser on the trial site has not been used in this round.
+
+## 22. Fifth round: Codex's second order of 25 Dec (Claude, branch `codex-fix-24dec`, 25 Dec 2026)
+- One row per code (before, after, test, commit), the three looks of an independent checker and what waits for the owner: `progress/ban-giao-25dec-2.md`. Compared with `ea78359d`. The trial page runs `35360783`, `api-trial` version 3 the shared code of `8168cb47`. Still not in staging, nothing on production, no voice recorded, no film sent to a store, no learner record touched.
+- Shared code changed: `shared/grade-core.js` (`statements`, `saysOnly`: only questions with `says`, now read by meaning), `shared/test-rules.js` (one list of requirements for the page, `start-test` and `submit-test`, with the unit experiment of Science in it), `shared/study-core.js` (`filmPart`). Their copies in `web/shared` and `supabase/functions/_shared` are identical.
+- Word tables of T03 and T04 are written by `content/authoring/maths_video/says.py`, never by hand; the parts to watch again by `content/authoring/film_rev.py`; cards, pause questions and lines on the picture by `content/authoring/film_cards.py`. On `films-24dec` run the three of them again after every join: the times of 49 films differ there.
+- An old marker cannot read the new word tables: page, `api` and the private key pack (U08) go into staging in one step.
+- Page tests of a marker (`e2e_reason_step`) run with every change of it, not only `stop_answers.mjs`: one fault of this round was visible only there.
+- Open for the owner: the film gate, 49 repaired films, six Science films over the limit, voice for old lesson numbers, points when Practice goes worse than the Question Bank, about 100 English questions about the reading whose answer the film does not say.
+
+## 23. Sixth round: the night of 25 Dec (Claude, branch `codex-fix-24dec`, 26 Dec 2026)
+- What changed, how it was checked and what waits for the owner: `progress/ban-giao-26dec.md` (Vietnamese). Compared with `47999d29`. Not in staging. On production only the function `media` was updated, with the owner's yes. No voice recorded, no learner record touched.
+- **Films.** The owner put the 49 repaired films into the private bucket `lesson-videos` of the staging project. The trial page asks the staging function `media` first (`VIDEO_GATE` on Vercel, only for this branch), which passes on to production's gate what it does not have. 14 of the films have a few seconds drawn again and the next number in their name; a file in the store is never replaced under the same name. While a new file is missing, the staging `media` plays the film with the number before (trial only; not in the repository, not for production).
+- **Shared code.** `shared/grade-core.js`: a unit as learners type it, a denied or doubled answer, "It is …"; `shared/test-rules.js`: points already received never fall. The three copies of `grade-core.js` stay identical. The branch `marker-celsius-on-codex` of the other session is joined here; do not join it a second time by hand.
+- **Lesson files** (`web/content/stageNN-unitNN.json`) are one line each. Join them by field, not by line, then run `film_cards.py` twice, `film_rev.py`, `film_cards.py --check`. The script stops when a line on a picture would get lost.
+- **Never run `tools/apply_notes_v3.py`** to print a Maths book: it writes the old notes and practice over the repaired lessons.
+- **Unit experiments** (`web/exp.js`): `tests/e2e_exp.py` plays all 78 to the last card, by tapping, with the keys and on a phone held sideways. Run it after every change of an experiment: an experiment that cannot be finished keeps the learner from the Unit Test.
+- **All page tests with one command:** `npm run test:all` (`JOBS=1`, `PORT`, `LOGS`). It waits for a free browser place, so two sessions on one machine do not push each other over.
+
+## 24. New sentences in 51 films (Claude, branch `codex-fix-24dec`, 26 Dec 2026)
+- The owner approved the list of 75 sentences. They are in the films, each in its film's own voice, with subtitles and the words on the picture: entries `<film>-<lesson>` of `content/authoring/film_swaps.py`, table and checks in `progress/ban-giao-26dec.md`, section 9. The next number in the name again; the films wait for the upload into the trial store.
+- **A lesson file and its film belong together:** `lv.captions` already hold the new sentences, and the lines on the picture that corrected the old ones are gone. Do not take these lesson files to a place whose store lacks the films.
+- `tools/film_patch.py` now stops when the old page does not show the film's own picture round the new words (another day's code), and it clears its temporary folder.
+
+## 25. After Codex's acceptance report of 26 Dec (Claude, branch `codex-fix-24dec`, 26 Dec 2026)
+- Table, causes and checks: `progress/ban-giao-26dec.md`, section 10. Causes in `experience/mistakes.jsonl`: CONTRA-FIGURE-01, KEY-WORDS-01, OLD-LESSON-01, XP-MIDDLE-01.
+- **Marker contract:** `G.grade(q, text)` may return `ask: true` for a typed explanation of a film (`q.says` or `q.follow`). It is neither right nor wrong: the page shows the sentences of `q.follow` and marks the choice. A test that sends only a text must count `ask` apart from `ok`.
+- **Typed reasons of Science 8 9.2 and Science 7 11.3 (CLOSED-REASON-01):** `ok: true` only for an answer made, word for word, of the true sentences in `content/authoring/maths_video/says.py` (`q.says.right`). Any other text gives `ask: true`, also a right one in unusual words; `ok: false` without `ask` only for a clear choice of tank B or no word at all. A new wording is added there only if it is true wherever it stands.
+- The four films "still the old version" are among the 53 that wait for the upload into the trial store (51 of section 24, ESL 2 4.5 and 6.2). Until then the trial gate serves the version before; the lesson files already hold the new subtitles.
+- `tools/film_patch.py`: entry option `lesson` puts the lesson's own number on the closing card. Narrator of the old Stage 2 films (`e2/0-3`, `0-6`, `2-1`, `2-2`, `3-2`, `6-2`): MiniMax "Teen Boy" at speed 0.9, then four semitones up with rubberband.

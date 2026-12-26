@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="380" fill="#fff"/>
+<rect x="240.0" y="170.0" width="460.0" height="190.0" rx="0" fill="#E3EEFA" stroke="none" stroke-width="0"/>
+<line x1="240.0" y1="170.0" x2="700.0" y2="170.0" stroke="#0149AF" stroke-width="2"/>
+<path d="M 0 150 L 200 150 L 250 360 L 0 360 Z" fill="#D9D4CC" stroke="#222222" stroke-width="2"/>
+<line x1="240.0" y1="360.0" x2="700.0" y2="360.0" stroke="#222222" stroke-width="2"/>
+<circle cx="130.0" cy="52.0" r="16.0" fill="#E6E9ED" stroke="#222222" stroke-width="2"/>
+<line x1="130.0" y1="68.0" x2="130.0" y2="112.0" stroke="#222222" stroke-width="3"/>
+<line x1="130.0" y1="112.0" x2="116.0" y2="150.0" stroke="#222222" stroke-width="3"/>
+<line x1="130.0" y1="112.0" x2="144.0" y2="150.0" stroke="#222222" stroke-width="3"/>
+<line x1="130.0" y1="80.0" x2="158.0" y2="96.0" stroke="#222222" stroke-width="3"/>
+<line x1="100.0" y1="66.0" x2="190.0" y2="104.0" stroke="#222222" stroke-width="2.5"/>
+<circle cx="138.0" cy="48.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="214.0" y1="31.0" x2="140.0" y2="46.0" stroke="#222222" stroke-width="1"/>
+<text x="220.0" y="36.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">fisher's eye</text>
+<line x1="209.0" y1="125.0" x2="170.0" y2="95.6" stroke="#222222" stroke-width="1"/>
+<text x="215.0" y="130.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">spear</text>
+<path d="M 470 300 q 40 -24 80 0 q -40 24 -80 0 Z" fill="#F08A4B" stroke="#222222" stroke-width="2"/>
+<path d="M 550 300 l 22 -14 l 0 28 Z" fill="#F08A4B" stroke="#222222" stroke-width="2"/>
+<circle cx="484.0" cy="297.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="510.0" y="336.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fish</text>
+<text x="660.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">air</text>
+<text x="660.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">water</text>
+<text x="80.0" y="250.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">rock</text>
+</svg>

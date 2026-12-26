@@ -2129,13 +2129,13 @@ T The traffic light game | story
 > We are at the road. Look at the traffic light!
 > The light is red. Red means stop. We stop.
 > The light is yellow. Yellow means wait. We wait.
-> The light is green. Green means go. We walk across the road.
-> Well done! You are safe.
-q What do you look at? | the traffic light | the sky, the shop | Look at the traffic light!
+> The green man is on. We check the cars have stopped. We cross with a grown-up.
+> Well done! You checked with a grown-up.
+q You are at the road. What do you look at? | the traffic light | the sky, the shop | Look at the traffic light!
 q What does red mean? | stop | go, run | Red means stop.
 q What does yellow mean? | wait | go, jump | Yellow means wait.
 q What does green mean? | go | stop, sleep | Green means go.
-q What do they do when it is green? | walk across the road | stop, go home | We walk across the road.
+q Who do they cross with? | a grown-up | a dog, a car | We cross with a grown-up.
 t Red means go. | F | Red means stop.
 t Yellow means wait. | T | Yellow means wait.
 t Green means go. | T | Green means go.
@@ -2591,7 +2591,7 @@ k The snail is slow. | snail
 
 L 9.6 | The Song of the Toad | Read and act out a folktale from Vietnam.
 W toad | an animal like a frog with dry, bumpy skin | @toad
-W rooster | a boy hen that says cock-a-doodle-doo | @rooster
+W rooster | an adult male chicken that says cock-a-doodle-doo | @rooster
 W tiger | a big orange cat with black stripes | @tiger
 W bees | small insects that buzz | @bee
 W emperor | a very important king | @emperor

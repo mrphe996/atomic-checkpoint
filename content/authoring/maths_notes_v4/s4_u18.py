@@ -66,10 +66,10 @@ NOTES[(18, "18.1")] = L(
       "N up, E right, S down, W left.",
       "Translation: slide, no turning."),
     stops=[
-        (0, mcq("m4u18s1k01", "Before you read on: café to playground goes…", [("east and south", True, ""), ("west and north", False, "")], "", "")),
+        (0, mcq("m4u18s1k01", "On a park map, north is at the top. The café is at (2, 5) and the playground is at (6, 1). Which way do you walk from the café to the playground?", [("east and south", True, ""), ("west and north", False, "That is the way back, from the playground to the café.")], "From 2 to 6 across: is that right or left?", "From 2 to 6 is right: east. From 5 to 1 is down: south.")),
         (4, DIR("m4u18s1k02", "Right on a map (north at the top) is…", "east")),
-        (9, pt("m4u18s1k03", "(3, 2) moves 2 east and 3 north?", 5, 5, "", "")),
-        (14, pt("m4u18s1k04", "Quick check: 2 across, 5 up?", 2, 5, "", "")),
+        (9, pt("m4u18s1k03", "The point (3, 2) moves 2 east and 3 north. Where does it land? Write it like (4, 1).", 5, 5, "East is across: the first number. North is up: the second number.", "3 + 2 = 5 and 2 + 3 = 5: (5, 5).")),
+        (14, pt("m4u18s1k04", "Quick check: which point is 2 across and 5 up? Write it like (4, 1).", 2, 5, "Across comes first, then up.", "2 across and 5 up: (2, 5).")),
     ],
     practice={
         "req": [
@@ -166,7 +166,7 @@ NOTES[(18, "18.2")] = L(
       "Reflect corner by corner.",
       "The image is flipped."),
     stops=[
-        (0, mcq("m4u18s2k01", "Before you read on: the reflection is…", [("the same distance behind", True, ""), ("twice as far", False, "")], "", "")),
+        (0, mcq("m4u18s2k01", "Before you go on: the reflection is…", [("the same distance behind", True, ""), ("twice as far", False, "")], "", "")),
         (4, mcq("m4u18s2k02", "Is the reflected shape the same size?", [("yes", True, ""), ("no", False, "")], "", "")),
         (9, mcq("m4u18s2k03", "A corner on the mirror line…", [("stays on the line", True, ""), ("moves 1 square", False, "")], "", "")),
         (14, mcq("m4u18s2k04", "Quick check: an arrow pointing right reflected in a vertical line points…", [("left", True, ""), ("right", False, "")], "", "")),

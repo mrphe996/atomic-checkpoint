@@ -27,8 +27,8 @@ NOTES[(1, "1.1")] = L(
     M("How do I work with place value?",
       "Write the number in a place-value grid.",
       "Read each digit's value from its column.",
-      "× 10 / × 100: digits move left 1 / 2 places.",
-      "÷ 10 / ÷ 100: digits move right 1 / 2 places."),
+      "× 10: the digits move 1 place to the left. × 100: 2 places.",
+      "÷ 10: the digits move 1 place to the right. ÷ 100: 2 places."),
     W("Decompose",
       "Write 26.54 as a sum.",
       [("20 + 6 + 0.5 + 0.04", "")],
@@ -64,7 +64,7 @@ NOTES[(1, "1.1")] = L(
       "× moves digits left; ÷ moves digits right.",
       "Zeros hold empty places."),
     stops=[
-        (0, num("m5u01s1k01", "Before you read on: 47.38 × 10?", 473.8, "", "")),
+        (0, num("m5u01s1k01", "Before you go on: Ravi’s time in a bike race is 47.38 seconds. How many seconds is 10 times this time?", 473.8, "Every digit is worth 10 times as much.", "47.38 × 10 = 473.8 seconds.", errs=[(47.38, "A zero at the end changes nothing: 47.380 is the same number.")])),
         (4, num("m5u01s1k02", "Value of 8 in 47.38?", 0.08, "", "")),
         (9, num("m5u01s1k03", "650 ÷ 100?", 6.5, "", "")),
         (14, num("m5u01s1k04", "Quick check: 2.5 × 10?", 25, "", "")),
@@ -165,9 +165,9 @@ NOTES[(1, "1.2")] = L(
       "Halfway rounds up.",
       "Rounding helps estimate."),
     stops=[
-        (0, num("m5u01s2k01", "Before you read on: 1.8 m to the nearest metre?", 2, "", "")),
-        (4, num("m5u01s2k02", "Round 1.4.", 1, "", "")),
-        (9, num("m5u01s2k03", "Round 2.5.", 3, "", "")),
+        (0, num("m5u01s2k01", "Before you go on: 1.8 m to the nearest metre?", 2, "", "")),
+        (4, num("m5u01s2k02", "Round 1.4 to the nearest whole number.", 1, "Which two whole numbers is 1.4 between? Which of them is closer?", "4 tenths are less than half, so 1.4 rounds down to 1.", errs=[(2, "The tenths digit is 4. Is that 5 or more?")])),
+        (9, num("m5u01s2k03", "Round 2.5 to the nearest whole number.", 3, "2.5 is exactly halfway. Which way do we round then?", "Exactly halfway rounds up: 3.", errs=[(2, "Exactly halfway rounds up.")])),
         (14, num("m5u01s2k04", "Quick check: estimate 6.8 + 3.1.", 10, "", "")),
     ],
     practice={

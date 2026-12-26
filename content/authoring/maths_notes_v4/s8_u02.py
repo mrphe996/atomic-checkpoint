@@ -70,7 +70,7 @@ NOTES[(2, "2.1")] = L(
       "Terms, coefficients, constants; linear = no power above 1.",
       "Equivalent expressions are equal for every value."),
     stops=[
-        (0, ex("m8u02s1k01", "Before you read on: one month's bill, $15 plus $2 per GB over (g GB).", "15+2g", "", "15 + 2g.", v="g")),
+        (0, ex("m8u02s1k01", "Before you go on: one month's bill, $15 plus $2 per GB over (g GB).", "15+2g", "", "15 + 2g.", v="g")),
         (4, ex("m8u02s1k02", "Write: 'add 3 to n, then multiply by 7'.", "7(n+3)", "", "7(n + 3).", v="n")),
         (9, num("m8u02s1k03", "In 4y² − 9y + 2, what is the coefficient of y?", -9, "Include the sign.", "−9.")),
         (14, mcq("m8u02s1k04", "Quick check: is 5 − 2x linear?", [("Yes", True, ""), ("No", False, "")], "", "")),
@@ -173,10 +173,10 @@ NOTES[(2, "2.2")] = L(
       "Change the subject by undoing operations in reverse order.",
       "Check with numbers."),
     stops=[
-        (0, num("m8u02s2k01", "Before you read on: d = 5t². Find d when t = 3.", 45, "Square first.", "45.", errs=[(225, "Square t, not 5t.")])),
+        (0, num("m8u02s2k01", "Before you go on: a dropped ball falls d metres in t seconds, and d = 5t². How many metres does it fall in 3 seconds?", 45, "Square first.", "3² = 9, and 5 × 9 = 45 metres.", errs=[(225, "Square t, not 5t.")])),
         (4, num("m8u02s2k02", "y = x² − 2x. Find y when x = −1.", 3, "", "1 + 2 = 3.")),
         (9, mcq("m8u02s2k03", "Make a the subject of b = a − 9.", [("a = b + 9", True, ""), ("a = b − 9", False, "")], "", "")),
-        (14, num("m8u02s2k04", "Quick check: d = 5t². How long to fall 20 m (s)?", 2, "", "2.")),
+        (14, num("m8u02s2k04", "Quick check: d = 5t². How long to fall 20 m (s)?", 2, "", "20 = 5t², so t² = 4 and t = 2 seconds.")),
     ],
     practice={
         "req": [
@@ -275,7 +275,7 @@ NOTES[(2, "2.3")] = L(
       "A minus in front changes every sign inside.",
       "Collect like terms; check with a number."),
     stops=[
-        (0, ex("m8u02s3k01", "Before you read on: area of the first garden, x(x + 5), without brackets.", "x^2+5x", "", "x² + 5x.", must=NB)),
+        (0, ex("m8u02s3k01", "Before you go on: area of the first garden, x(x + 5), without brackets.", "x^2+5x", "", "x² + 5x.", must=NB)),
         (4, ex("m8u02s3k02", "Expand −2(a + 6).", "-2a-12", "", "−2a − 12.", v="a", must=NB)),
         (9, ex("m8u02s3k03", "Expand and simplify 2(x + 4) + 3(x − 1).", "5x+5", "", "5x + 5.", must=NB)),
         (14, ex("m8u02s3k04", "Quick check: expand y(3 − y).", "3y-y^2", "", "3y − y².", v="y", must=NB)),
@@ -378,7 +378,7 @@ NOTES[(2, "2.4")] = L(
       "Divide each term by the HCF to fill the bracket.",
       "Check by expanding; check nothing else is common."),
     stops=[
-        (0, ex("m8u02s4k01", "Before you read on: write 6y + 15 with a bracket.", "3(2y+5)", "Common factor of 6 and 15.", "3(2y + 5).", v="y", must=["\\("])),
+        (0, ex("m8u02s4k01", "Before you go on: write 6y + 15 with a bracket.", "3(2y+5)", "Common factor of 6 and 15.", "3(2y + 5).", v="y", must=["\\("])),
         (4, ex("m8u02s4k02", "Factorise x² + 4x.", "x(x+4)", "", "x(x + 4).", must=["\\("])),
         (9, ex("m8u02s4k03", "Factorise 9a − 9.", "9(a-1)", "", "9(a − 1).", v="a", must=["\\("])),
         (14, ex("m8u02s4k04", "Quick check: factorise 12pq + 8p fully.", "4p(3q+2)", "", "4p(3q + 2).", v="pq", must=["\\("])),
@@ -479,10 +479,10 @@ NOTES[(2, "2.5")] = L(
       "Do the same to both sides at every step.",
       "Check the answer in the original equation."),
     stops=[
-        (0, num("m8u02s5k01", "Before you read on: 20 + 3g = 8 + 5g. Find g.", 6, "Subtract 3g, then 8.", "6.")),
-        (4, num("m8u02s5k02", "Solve 9x = 4x + 35.", 7, "", "7.")),
-        (9, num("m8u02s5k03", "Solve 2(x + 6) = 30.", 9, "", "9.")),
-        (14, num("m8u02s5k04", "Quick check: solve x + 13 = 4x + 1.", 4, "", "4.")),
+        (0, num("m8u02s5k01", "Before you go on: for g gigabytes, two phone plans cost the same when 20 + 3g = 8 + 5g. Find g.", 6, "Subtract 3g, then 8.", "Take away 3g: 20 = 8 + 2g. So 2g = 12 and g = 6.")),
+        (4, num("m8u02s5k02", "Solve 9x = 4x + 35.", 7, "", "Take away 4x: 5x = 35, so x = 7.")),
+        (9, num("m8u02s5k03", "Solve 2(x + 6) = 30.", 9, "", "Divide by 2: x + 6 = 15, so x = 9.")),
+        (14, num("m8u02s5k04", "Quick check: solve x + 13 = 4x + 1.", 4, "", "Take away x and 1: 12 = 3x, so x = 4.")),
     ],
     practice={
         "req": [
@@ -584,7 +584,7 @@ NOTES[(2, "2.6")] = L(
       "Solve like an equation (with positive multipliers).",
       "List integers carefully at each boundary."),
     stops=[
-        (0, mcq("m8u02s6k01", "Before you read on: 'maximum 8 people' means …", [("p ≤ 8 – exactly 8 is allowed", True, ""), ("p < 8 – 8 is not allowed", False, "")], "", "")),
+        (0, mcq("m8u02s6k01", "Before you go on: 'maximum 8 people' means …", [("p ≤ 8 – exactly 8 is allowed", True, ""), ("p < 8 – 8 is not allowed", False, "")], "", "")),
         (4, mcq("m8u02s6k02", "x ≥ 3 is shown with …", [("a closed circle at 3", True, ""), ("an open circle at 3", False, "")], "", "")),
         (9, num("m8u02s6k03", "Largest integer with x < 4.5?", 4, "", "4.")),
         (14, mcq("m8u02s6k04", "Quick check: solve 2x − 1 ≥ 9.", [("x ≥ 5", True, ""), ("x ≥ 4", False, "")], "", "")),

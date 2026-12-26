@@ -72,7 +72,7 @@ VIDEOS["5.2"] = [
        S("Sam said: a balloon floats up, so gravity does not pull it. Can you spot the mistake?", EMO("🎈", 660, 200, 110, id="bn"), T("no gravity on a balloon?", x=80, y=200, w=440, id="bad", at=0.3), wait=3),
        S("Gravity pulls everything! The gas inside the balloon is lighter than air, so air pushes it up.", CROSS("bad", on="pulls everything"), T("air pushes it up", x=80, y=290, w=440, on="air pushes"))),
     SC("life", "In real life",
-       S("Without gravity, astronauts in space float about, and drinks float out of cups!", EMO("🧑‍🚀", 90, 190, 80, id="fl", on="astronauts"), MOVE("fl", 20, -20, on="float", dur=1.5), EMO("🥤", 210, 190, 70, on="drinks"))),
+       S("Astronauts and their spacecraft fall together as they orbit Earth. That's why they float.", EMO("🧑‍🚀", 90, 190, 80, id="fl", on="Astronauts"), MOVE("fl", 20, -20, on="float", dur=1.5))),
     SC("story", "Back to Lily",
        S("So Lily's ball came back down because gravity pulled it towards the Earth!", ART(TU, throw_up(), 520, 150, 460), ball_fly(TU, at=0.1), GLOW(TU, "g", on="gravity", pt=True))),
     SC("summary", "Remember",

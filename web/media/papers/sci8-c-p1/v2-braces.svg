@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="340" fill="#fff"/>
+<path d="M 174 110 L 182 96 L 198 96 L 206 110 L 198 124 L 182 124 Z" fill="#C9CCD1" stroke="#222222" stroke-width="2"/>
+<rect x="190.0" y="104.0" width="150.0" height="12.0" rx="4" fill="#9AA0A8" stroke="#222222" stroke-width="2"/>
+<line x1="334.0" y1="40.0" x2="334.0" y2="98.0" stroke="#0149AF" stroke-width="3"/><path d="M 330.1 88.8 L 334.0 98.0 L 337.9 88.8" fill="none" stroke="#0149AF" stroke-width="3"/>
+<text x="328.0" y="34.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="14" font-weight="400">push</text>
+<line x1="190.0" y1="144.0" x2="334.0" y2="144.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="190.0" y1="136.0" x2="190.0" y2="152.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="334.0" y1="136.0" x2="334.0" y2="152.0" stroke="#222222" stroke-width="1.2"/>
+<text x="262.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">25 cm</text>
+<text x="164.0" y="115.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">short brace</text>
+<path d="M 174 260 L 182 246 L 198 246 L 206 260 L 198 274 L 182 274 Z" fill="#C9CCD1" stroke="#222222" stroke-width="2"/>
+<rect x="190.0" y="254.0" width="360.0" height="12.0" rx="4" fill="#9AA0A8" stroke="#222222" stroke-width="2"/>
+<line x1="544.0" y1="190.0" x2="544.0" y2="248.0" stroke="#0149AF" stroke-width="3"/><path d="M 540.1 238.8 L 544.0 248.0 L 547.9 238.8" fill="none" stroke="#0149AF" stroke-width="3"/>
+<text x="538.0" y="184.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="14" font-weight="400">push</text>
+<line x1="190.0" y1="294.0" x2="544.0" y2="294.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="190.0" y1="286.0" x2="190.0" y2="302.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="544.0" y1="286.0" x2="544.0" y2="302.0" stroke="#222222" stroke-width="1.2"/>
+<text x="367.0" y="316.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">60 cm</text>
+<text x="164.0" y="265.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="600">long brace</text>
+<line x1="172.0" y1="236.0" x2="120.0" y2="200.0" stroke="#222222" stroke-width="1"/>
+<text x="116.0" y="196.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">wheel nut</text>
+</svg>

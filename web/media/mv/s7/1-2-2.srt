@@ -1,0 +1,451 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,500
+Stage 7 Maths.
+
+3
+00:00:02,550 --> 00:00:05,290
+Lesson 1.2: Multiplying and dividing integers.
+
+4
+00:00:05,340 --> 00:00:12,160
+In this lesson, you will learn to multiply and divide integers, including negative integers by positive integers.
+
+5
+00:00:12,210 --> 00:00:21,210
+We will start with a puzzle, learn the method step by step, try some questions together, and finish with the key points to remember.
+
+6
+00:00:21,540 --> 00:00:23,550
+Imagine a quiz with a harsh rule.
+
+7
+00:00:23,600 --> 00:00:25,930
+Every wrong answer loses you 3 points.
+
+8
+00:00:25,980 --> 00:00:28,230
+We write that as negative 3.
+
+9
+00:00:28,280 --> 00:00:30,640
+Mia gets 4 answers wrong.
+
+10
+00:00:30,690 --> 00:00:32,200
+How does her score change?
+
+11
+00:00:32,250 --> 00:00:35,510
+Pause the video and work it out.
+
+12
+00:00:35,560 --> 00:00:37,090
+Let's see it on a number line.
+
+13
+00:00:37,140 --> 00:00:38,640
+Mia starts at zero.
+
+14
+00:00:38,690 --> 00:00:41,260
+Each wrong answer is a jump of 3 to the left.
+
+15
+00:00:41,310 --> 00:00:43,440
+One, two, three, four jumps.
+
+16
+00:00:43,490 --> 00:00:45,310
+She lands on negative 12.
+
+17
+00:00:45,360 --> 00:00:49,220
+Negative 3, added 4 times, makes negative 12.
+
+18
+00:00:49,270 --> 00:00:52,830
+Adding the same number again and again is multiplying.
+
+19
+00:00:52,880 --> 00:00:55,860
+So 4 times negative 3 is negative 12.
+
+20
+00:00:55,910 --> 00:00:58,920
+Remember: 4 times 3 means 4 lots of 3.
+
+21
+00:00:58,970 --> 00:01:01,810
+3 plus 3 plus 3 plus 3 is 12.
+
+22
+00:01:01,860 --> 00:01:05,440
+The answer to a multiplication is called the product.
+
+23
+00:01:05,490 --> 00:01:07,860
+Division undoes multiplication.
+
+24
+00:01:07,910 --> 00:01:11,610
+4 times 3 is 12, so 12 divided by 3 is 4.
+
+25
+00:01:11,660 --> 00:01:14,060
+Look at these three calculations.
+
+26
+00:01:14,110 --> 00:01:15,800
+3 times 4 is 12.
+
+27
+00:01:15,850 --> 00:01:21,150
+Negative 3 times 4 is 4 lots of negative 3, which is negative 12.
+
+28
+00:01:21,200 --> 00:01:24,580
+And 3 times negative 4 is 3 lots of negative 4.
+
+29
+00:01:24,630 --> 00:01:26,950
+That is also negative 12.
+
+30
+00:01:27,000 --> 00:01:27,950
+Here is the rule.
+
+31
+00:01:28,000 --> 00:01:31,250
+Positive times negative gives a negative product.
+
+32
+00:01:31,300 --> 00:01:33,100
+A zero factor gives zero.
+
+33
+00:01:33,150 --> 00:01:36,420
+So find the size first, then put a minus sign in front.
+
+34
+00:01:36,470 --> 00:01:39,140
+Division is the inverse of multiplication.
+
+35
+00:01:39,190 --> 00:01:42,420
+We know negative 3 times 4 is negative 12.
+
+36
+00:01:42,470 --> 00:01:46,460
+So negative 12 divided by 4 must be negative 3.
+
+37
+00:01:46,510 --> 00:01:47,550
+Think of a debt.
+
+38
+00:01:47,600 --> 00:01:50,070
+A group of 5 friends owes 20 dollars.
+
+39
+00:01:50,120 --> 00:01:52,590
+We write that as negative 20.
+
+40
+00:01:52,640 --> 00:01:54,080
+They share it equally.
+
+41
+00:01:54,130 --> 00:01:56,990
+That splits negative 20 into 5 equal jumps.
+
+42
+00:01:57,040 --> 00:01:59,160
+Each jump is negative 4.
+
+43
+00:01:59,210 --> 00:02:01,810
+Negative 20 divided by 5 is negative 4.
+
+44
+00:02:01,860 --> 00:02:04,810
+Each friend has a debt of 4 dollars.
+
+45
+00:02:04,860 --> 00:02:05,440
+Your turn.
+
+46
+00:02:05,490 --> 00:02:07,200
+Work out 6 times negative 4.
+
+47
+00:02:07,250 --> 00:02:10,290
+Pause the video and try it.
+
+48
+00:02:10,340 --> 00:02:12,230
+Size first: 6 times 4 is 24.
+
+49
+00:02:12,280 --> 00:02:16,990
+One of the numbers is negative, so the answer is negative 24.
+
+50
+00:02:17,040 --> 00:02:18,130
+Here is the method.
+
+51
+00:02:18,180 --> 00:02:22,320
+Step 1: ignore the signs and work out the size of the answer.
+
+52
+00:02:22,370 --> 00:02:24,500
+Step 2: count the negative numbers.
+
+53
+00:02:24,550 --> 00:02:28,220
+For non-zero numbers, opposite signs give a negative answer.
+
+54
+00:02:28,270 --> 00:02:30,140
+Step 3: check with the inverse.
+
+55
+00:02:30,190 --> 00:02:33,490
+Multiply your answer back, or divide it back.
+
+56
+00:02:33,540 --> 00:02:36,090
+Work out 8 times negative 5.
+
+57
+00:02:36,140 --> 00:02:37,010
+Size first.
+
+58
+00:02:37,060 --> 00:02:38,900
+8 times 5 is 40.
+
+59
+00:02:38,950 --> 00:02:42,910
+One number is negative, so the answer is negative 40.
+
+60
+00:02:42,960 --> 00:02:47,350
+Check with the inverse: negative 40 divided by 8 is negative 5.
+
+61
+00:02:47,400 --> 00:02:48,460
+Correct.
+
+62
+00:02:48,510 --> 00:02:50,350
+The order does not matter.
+
+63
+00:02:50,400 --> 00:02:55,700
+Negative 9 times 3: 9 times 3 is 27, one negative, so negative 27.
+
+64
+00:02:55,750 --> 00:02:57,380
+Find the missing number.
+
+65
+00:02:57,430 --> 00:03:00,510
+6 times something equals negative 24.
+
+66
+00:03:00,560 --> 00:03:02,540
+To undo times 6, divide by 6.
+
+67
+00:03:02,590 --> 00:03:06,360
+The missing number is negative 24 divided by 6.
+
+68
+00:03:06,410 --> 00:03:07,780
+24 divided by 6 is 4.
+
+69
+00:03:07,830 --> 00:03:10,810
+A negative divided by a positive is negative.
+
+70
+00:03:10,860 --> 00:03:13,790
+So the missing number is negative 4.
+
+71
+00:03:13,840 --> 00:03:16,730
+Check: 6 times negative 4 is negative 24.
+
+72
+00:03:16,780 --> 00:03:17,930
+It works.
+
+73
+00:03:17,980 --> 00:03:18,570
+Your turn.
+
+74
+00:03:18,620 --> 00:03:21,230
+Something divided by 5 equals negative 3.
+
+75
+00:03:21,280 --> 00:03:22,780
+Find the missing number.
+
+76
+00:03:22,830 --> 00:03:25,610
+Pause and work it out.
+
+77
+00:03:25,660 --> 00:03:28,310
+Undo divide by 5 by multiplying by 5.
+
+78
+00:03:28,360 --> 00:03:30,800
+Negative 3 times 5 is negative 15.
+
+79
+00:03:30,850 --> 00:03:34,720
+Check: negative 15 divided by 5 is negative 3.
+
+80
+00:03:34,770 --> 00:03:38,270
+Work out 4 times, bracket, negative 7 plus 2.
+
+81
+00:03:38,320 --> 00:03:39,610
+Brackets come first.
+
+82
+00:03:39,660 --> 00:03:43,850
+Negative 7 plus 2: start at negative 7 and move 2 to the right.
+
+83
+00:03:43,900 --> 00:03:45,670
+That is negative 5.
+
+84
+00:03:45,720 --> 00:03:46,640
+Now multiply.
+
+85
+00:03:46,690 --> 00:03:49,720
+4 times negative 5 is negative 20.
+
+86
+00:03:49,770 --> 00:03:55,660
+You can check another way: 4 times negative 7 is negative 28, and 4 times 2 is 8.
+
+87
+00:03:55,710 --> 00:03:58,160
+Negative 28 plus 8 is negative 20.
+
+88
+00:03:58,210 --> 00:03:59,880
+Both ways agree.
+
+89
+00:03:59,930 --> 00:04:03,340
+Ravi worked out 5 times, bracket, negative 3 minus 1.
+
+90
+00:04:03,390 --> 00:04:05,720
+Which line goes wrong first?
+
+91
+00:04:05,770 --> 00:04:06,810
+Line 1 is wrong.
+
+92
+00:04:06,860 --> 00:04:11,530
+Negative 3 minus 1 means start at negative 3 and move 1 further left.
+
+93
+00:04:11,580 --> 00:04:14,470
+That is negative 4, not negative 2.
+
+94
+00:04:14,520 --> 00:04:21,620
+The correct working: negative 3 minus 1 is negative 4, and 5 times negative 4 is negative 20.
+
+95
+00:04:21,670 --> 00:04:23,970
+Negative numbers describe depths too.
+
+96
+00:04:24,020 --> 00:04:30,100
+The shore of the Dead Sea is the lowest land on Earth, about 430 metres below sea level.
+
+97
+00:04:30,150 --> 00:04:36,360
+If you walked down to it in 10 equal stages, each stage would take you down 43 metres.
+
+98
+00:04:36,410 --> 00:04:39,970
+Negative 430 divided by 10 is negative 43.
+
+99
+00:04:40,020 --> 00:04:44,010
+A diver going down 5 metres every minute uses the same idea.
+
+100
+00:04:44,060 --> 00:04:47,440
+After 8 minutes, 8 times negative 5 is negative 40.
+
+101
+00:04:47,490 --> 00:04:50,750
+The diver is 40 metres below the surface.
+
+102
+00:04:50,800 --> 00:04:51,950
+One last question.
+
+103
+00:04:52,000 --> 00:04:54,220
+Work out negative 48 divided by 8.
+
+104
+00:04:54,270 --> 00:04:57,420
+Pause the video and answer.
+
+105
+00:04:57,470 --> 00:04:59,640
+Size first: 48 divided by 8 is 6.
+
+106
+00:04:59,690 --> 00:05:02,670
+A negative divided by a positive is negative.
+
+107
+00:05:02,720 --> 00:05:05,100
+So the answer is negative 6.
+
+108
+00:05:05,150 --> 00:05:08,770
+Check: negative 6 times 8 is negative 48.
+
+109
+00:05:08,820 --> 00:05:13,580
+To remember: a positive times a negative, in either order, is negative.
+
+110
+00:05:13,630 --> 00:05:16,820
+A negative divided by a positive is negative.
+
+111
+00:05:16,870 --> 00:05:19,850
+Find the size first, then decide the sign.
+
+112
+00:05:19,900 --> 00:05:23,140
+Do brackets first, and check with the inverse.
+
+113
+00:05:23,190 --> 00:05:29,200
+Great work! Now practice lesson 1.2 on Camday.

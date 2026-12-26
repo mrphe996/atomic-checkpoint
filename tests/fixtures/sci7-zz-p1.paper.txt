@@ -1,0 +1,68 @@
+# test paper for the exam room (tests/e2e_progress.py); not a real paper, the test draws its picture itself
+paper: sci7-zz-p1
+subject: Science
+set: A
+stage: 7
+number: 1
+minutes: 45
+=== 1
+img: plant.svg | a plant with three parts marked
+The drawing shows a plant. Three parts are marked.
+--- a [3] explain
+Write what each marked part does.
+point: the roots take in water = water
+point: the stem holds the plant up = holds?|support
+point: the leaves make food = food|sugar
+--- b [1] short
+Name the part that insects visit.
+accept: flower | flowers | petals
+=== 2
+--- a [1] short
+Ant, bee, beetle, spider. Which one is not an insect?
+accept: spider
+--- b [2] explain
+Give two ways in which it is different from the others.
+point: it has eight legs = eight|8
+point: it never has wings = wings?
+=== 3
+Mia pushes a book along a table. It slows down and stops.
+--- a [1] short
+Name the force that slows the book.
+accept: friction
+--- b [1] short
+Name the force that pulls the book down.
+accept: gravity
+=== 4
+Mia measures a cup of tea as it cools.
+| Time in minutes | Temperature in °C |
+| 0 | 80 |
+| 5 | 60 |
+| 10 | 48 |
+| 15 | 40 |
+--- a [1] short
+How much does it cool in the first 5 minutes?
+accept: 20 | 20 °C
+--- b [2] explain
+Describe how fast it cools.
+point: it cools quickly at first = quick|fast
+point: then it cools more slowly = slow
+=== 5
+Omar stirs salt into warm water. The mixture looks clear.
+--- a [2] explain
+What happens to the salt? How can Omar get it back?
+point: it dissolves = dissolv
+point: he lets the water evaporate = evaporat|boil
+--- b [1] short
+Which is the solvent?
+accept: water
+=== 6
+Lena adds lemon juice to a weak alkali until the indicator is green.
+--- a [1] short
+What does green indicator tell her?
+accept: neutral | it is neutral
+--- b [4] explain
+Name what happens and say how she knows when to stop.
+point: it is called neutralisation = neutrali[sz]ation
+point: the acid is cancelled = cancel|used up
+point: she adds a little at a time = little|drop
+point: she stops when the indicator is green = green

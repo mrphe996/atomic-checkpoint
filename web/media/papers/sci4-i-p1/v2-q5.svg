@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="200" fill="#fff"/>
+<line x1="70.0" y1="150.0" x2="230.0" y2="110.0" stroke="#8a5a2b" stroke-width="9"/>
+<line x1="95.0" y1="150.0" x2="205.0" y2="135.0" stroke="#8a5a2b" stroke-width="9"/>
+<line x1="120.0" y1="150.0" x2="180.0" y2="160.0" stroke="#8a5a2b" stroke-width="9"/>
+<text x="150.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">dry sticks</text>
+<line x1="420.0" y1="135.0" x2="500.0" y2="135.0" stroke="#8A8A8A" stroke-width="8"/>
+<line x1="420.0" y1="122.0" x2="420.0" y2="148.0" stroke="#8A8A8A" stroke-width="8"/>
+<path d="M385 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M407 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M429 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M451 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M473 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M495 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M517 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<path d="M539 160 q 4 -22 14 -34" fill="none" stroke="#287C34" stroke-width="3"/>
+<text x="460.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">iron nail in grass</text>
+</svg>

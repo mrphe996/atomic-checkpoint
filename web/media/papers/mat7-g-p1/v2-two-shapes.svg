@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="340" viewBox="0 0 740 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="340" fill="#fff"/>
+<rect x="80.0" y="110.0" width="250.0" height="120.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="205.0" y="176.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="24" font-weight="700">A</text>
+<text x="205.0" y="256.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600" font-style="italic">2x + 3</text>
+<text x="70.0" y="176.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="600" font-style="italic">x − 1</text>
+<path d="M 400.0 260.0 L 690.0 260.0 L 480.0 60.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="530.0" y="200.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="24" font-weight="700">B</text>
+<text x="545.0" y="286.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600" font-style="italic">3x − 1</text>
+<text x="426.0" y="150.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="600" font-style="italic">x + 3</text>
+<text x="606.0" y="150.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="600" font-style="italic">2(x + 1)</text>
+<text x="370.0" y="320.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Not drawn to scale. Lengths in cm.</text>
+</svg>

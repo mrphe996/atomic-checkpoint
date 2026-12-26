@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="340" fill="#fff"/>
+<text x="380.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Energy transferred by the hairdryer each second</text>
+<rect x="30.0" y="60.0" width="190.0" height="165.0" rx="0" fill="#F3D3D9" stroke="#222222" stroke-width="1.5"/>
+<text x="125.0" y="136.5" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">electrical energy</text>
+<text x="125.0" y="156.5" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1500 J</text>
+<rect x="220.0" y="60.0" width="300.0" height="138.6" rx="0" fill="#F6C9CF" stroke="#222222" stroke-width="1.2"/>
+<text x="530.0" y="125.3" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">thermal energy</text>
+<text x="530.0" y="143.3" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">of the air: 1260 J</text>
+<path d="M 220 198.6 L 280 198.6 Q 311.4 198.6 311.4 230.0 L 311.4 295.0 L 296 295.0 L 296 230.0 Q 296 214.0 280 214.0 L 220 214.0 Z" fill="#E9EEF7" stroke="#222222" stroke-width="1.2"/>
+<text x="303.7" y="315.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">kinetic energy of</text>
+<text x="303.7" y="332.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">the moving air: 140 J</text>
+<path d="M 220 214.0 L 440 214.0 Q 462.6 214.0 462.6 236.6 L 462.6 295.0 L 456 295.0 L 456 236.6 Q 456 220.6 440 220.6 L 220 220.6 Z" fill="#E9EEF7" stroke="#222222" stroke-width="1.2"/>
+<text x="459.3" y="315.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">thermal energy of the</text>
+<text x="459.3" y="332.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">casing and motor: 60 J</text>
+<path d="M 220 220.6 L 600 220.6 Q 620.4 220.6 620.4 241.0 L 620.4 295.0 L 616 295.0 L 616 241.0 Q 616 225.0 600 225.0 L 220 225.0 Z" fill="#E9EEF7" stroke="#222222" stroke-width="1.2"/>
+<text x="618.2" y="315.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">sound:</text>
+<text x="618.2" y="332.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">? J</text>
+</svg>

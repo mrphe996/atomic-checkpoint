@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="780" height="400" fill="#fff"/>
+<line x1="140.0" y1="330.0" x2="140.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="140.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<line x1="140.0" y1="330.0" x2="710.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="132.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">1 Sep</text>
+<line x1="140.0" y1="276.0" x2="710.0" y2="276.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="132.0" y="281.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">8 Sep</text>
+<line x1="140.0" y1="222.0" x2="710.0" y2="222.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="132.0" y="227.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">15 Sep</text>
+<line x1="140.0" y1="168.0" x2="710.0" y2="168.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="132.0" y="173.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">22 Sep</text>
+<line x1="140.0" y1="114.0" x2="710.0" y2="114.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="132.0" y="119.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">29 Sep</text>
+<line x1="140.0" y1="60.0" x2="710.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="132.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">6 Oct</text>
+<line x1="140.0" y1="330.0" x2="710.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="330.0" x2="140.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="425.0" y="374.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">year</text>
+<text x="88.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 88.0 195.0)"></text>
+<text x="50.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 50.0 195.0)">average picking date</text>
+<line x1="182.5" y1="330.0" x2="182.5" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="182.5" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1400</text>
+<line x1="267.6" y1="330.0" x2="267.6" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="267.6" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1500</text>
+<line x1="352.7" y1="330.0" x2="352.7" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="352.7" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1600</text>
+<line x1="437.8" y1="330.0" x2="437.8" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="437.8" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1700</text>
+<line x1="522.8" y1="330.0" x2="522.8" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="522.8" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1800</text>
+<line x1="607.9" y1="330.0" x2="607.9" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="607.9" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1900</text>
+<line x1="693.0" y1="330.0" x2="693.0" y2="60.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="693.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2000</text>
+<path d="M 161.3 121.7 L 186.8 137.1 L 212.3 144.9 L 237.8 152.6 L 263.4 168.0 L 288.9 175.7 L 314.4 152.6 L 339.9 129.4 L 365.4 121.7 L 391.0 121.7 L 416.5 106.3 L 442.0 114.0 L 467.5 121.7 L 493.1 121.7 L 518.6 114.0 L 544.1 106.3 L 569.6 121.7 L 595.1 129.4 L 620.7 129.4 L 646.2 137.1 L 671.7 144.9 L 697.2 245.1" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="161.3" cy="121.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="186.8" cy="137.1" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="212.3" cy="144.9" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="237.8" cy="152.6" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="263.4" cy="168.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="288.9" cy="175.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="314.4" cy="152.6" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="339.9" cy="129.4" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="365.4" cy="121.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="391.0" cy="121.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="416.5" cy="106.3" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="442.0" cy="114.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="467.5" cy="121.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="493.1" cy="121.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="518.6" cy="114.0" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="544.1" cy="106.3" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="569.6" cy="121.7" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="595.1" cy="129.4" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="620.7" cy="129.4" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="646.2" cy="137.1" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="671.7" cy="144.9" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<circle cx="697.2" cy="245.1" r="4.0" fill="#DD0035" stroke="#DD0035" stroke-width="1.5"/>
+<text x="410.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">Average date when the grapes were picked in Burgundy (each point is 30 years)</text>
+<text x="722.0" y="72.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">later</text>
+<text x="722.0" y="326.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">earlier</text>
+<path d="M 735 84 L 735 306 M 729 96 L 735 84 L 741 96 M 729 294 L 735 306 L 741 294" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+</svg>

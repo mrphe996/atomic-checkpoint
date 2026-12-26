@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="390" viewBox="0 0 560 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="390" fill="#fff"/>
+<line x1="100.0" y1="330.0" x2="100.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="150.0" y1="330.0" x2="150.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="200.0" y1="330.0" x2="200.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="250.0" y1="330.0" x2="250.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="300.0" y1="330.0" x2="300.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="350.0" y1="330.0" x2="350.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="400.0" y1="330.0" x2="400.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="450.0" y1="330.0" x2="450.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="500.0" y1="330.0" x2="500.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="330.0" x2="500.0" y2="330.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="310.0" x2="500.0" y2="310.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="290.0" x2="500.0" y2="290.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="270.0" x2="500.0" y2="270.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="250.0" x2="500.0" y2="250.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="230.0" x2="500.0" y2="230.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="210.0" x2="500.0" y2="210.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="190.0" x2="500.0" y2="190.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="170.0" x2="500.0" y2="170.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="150.0" x2="500.0" y2="150.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="130.0" x2="500.0" y2="130.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="110.0" x2="500.0" y2="110.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="90.0" x2="500.0" y2="90.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="70.0" x2="500.0" y2="70.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="50.0" x2="500.0" y2="50.0" stroke="#C4C4C4" stroke-width="0.8"/>
+<line x1="100.0" y1="330.0" x2="100.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="100.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">0</text>
+<line x1="150.0" y1="330.0" x2="150.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="150.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">1</text>
+<line x1="200.0" y1="330.0" x2="200.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="200.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">2</text>
+<line x1="250.0" y1="330.0" x2="250.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="250.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">3</text>
+<line x1="300.0" y1="330.0" x2="300.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="300.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">4</text>
+<line x1="350.0" y1="330.0" x2="350.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="350.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">5</text>
+<line x1="400.0" y1="330.0" x2="400.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="400.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">6</text>
+<line x1="450.0" y1="330.0" x2="450.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="450.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">7</text>
+<line x1="500.0" y1="330.0" x2="500.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="500.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">8</text>
+<line x1="100.0" y1="330.0" x2="500.0" y2="330.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="100.0" y1="290.0" x2="500.0" y2="290.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="295.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">100</text>
+<line x1="100.0" y1="250.0" x2="500.0" y2="250.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="255.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">200</text>
+<line x1="100.0" y1="210.0" x2="500.0" y2="210.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="215.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">300</text>
+<line x1="100.0" y1="170.0" x2="500.0" y2="170.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="175.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">400</text>
+<line x1="100.0" y1="130.0" x2="500.0" y2="130.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="135.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">500</text>
+<line x1="100.0" y1="90.0" x2="500.0" y2="90.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="95.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">600</text>
+<line x1="100.0" y1="50.0" x2="500.0" y2="50.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="92.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">700</text>
+<line x1="100.0" y1="330.0" x2="500.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="330.0" x2="100.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="376.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">time (minutes)</text>
+<text x="42.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 42.0 190.0)">water in bucket B (ml)</text>
+<line x1="100.0" y1="290.0" x2="500.0" y2="130.0" stroke="#0149AF" stroke-width="2.5"/>
+</svg>

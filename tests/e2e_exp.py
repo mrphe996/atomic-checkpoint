@@ -10,7 +10,8 @@ from _nostory import JS as NOSTORY
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MODES = [a for a in sys.argv[1:] if a in ('tap', 'side', 'key', 'drag')] or ['tap', 'side', 'key']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
 UNITS = ONLY or [f's{s}u{u:02d}' for s in range(1, 10) for u in range(1, (14 if s >= 7 else 6) + 1)]
-SIGNUP = "(async()=>{ await Backend.signUp({email:'xp@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); Backend.devTester(Core.cur().id); await Core.boot(Core.C); })()"
+SIGNUP = re.search(r'^SIGNUP = "(.*)"$', open(os.path.join(ROOT, 'tests/e2e_redo.py')).read(), re.M).group(1).replace('redo@', 'xp@')
+POINT = {'s7u02', 's7u06', 's7u11', 's7u14', 's8u04', 's8u05', 's8u14'}   # one wide place, and the point inside it counts
 FAST = {'s6u01': 2, 's7u06': 1, 's8u02': 1}   # the page's clock runs 6 times as fast, except where the learner has to keep time
 INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.now.bind(performance), raf = requestAnimationFrame.bind(window), later = setTimeout.bind(window), t = () => v + (now() - r) * F;
   window.__fast = f => { v = t(); r = now(); F = f; }; performance.now = t; window.requestAnimationFrame = f => raf(() => f(t())); window.setTimeout = (f, ms, ...a) => later(f, (ms || 0) / F, ...a);
@@ -25,7 +26,7 @@ INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.n
     still: () => new Promise(res => { let k = '', n = 0, t = 0; const f = () => { if (!X.svg()) return res(); const q = X.msg() + X.ok() + [...document.querySelectorAll('.xp-bench .xp-tap')].map(g => g.getAttribute('transform')).join(); n = q === k ? n + 1 : 0; k = q; if (n > 5 || ++t > 130) res(); else raf(f); }; f(); }) }; })()"""
 async def play(pg, touch, mode, k):
     """plays one experiment; None = every goal reached, otherwise what went wrong"""
-    say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, empty, jumps, again, KEY = None, 0, 0, 0, {}, pg.keyboard
+    say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, empty, jumps, again, once, KEY = None, 0, 0, 0, {}, set(), pg.keyboard
     await pg.evaluate("async ([s, u]) => { __fast(1); location.hash = '#home'; if (Core.STAGE !== s) await Core.switchStage(s); await Core.switchUnit(u); delete Core.cur().exp; window.__inst = null; }", [int(k[1]), int(k[3:])])
     await pg.wait_for_timeout(60); await pg.evaluate("location.hash = '#xp'"); await pg.click('.xp-intro .btn.primary'); await pg.wait_for_function('window.__inst && X.svg()')
     await pg.evaluate("document.querySelector('.xp-bench').scrollIntoView({ block: 'center', behavior: 'instant' })"); await pg.evaluate(f"__fast({FAST.get(k, 6)})")
@@ -86,6 +87,21 @@ async def play(pg, touch, mode, k):
             if not await pg.evaluate("p => X.part(p) && X.part(p).matches('.xp-spot')", s['b']): return f'no place to tap: {say(s)}'
             names = await pg.evaluate("[...document.querySelectorAll('.xp-spot')].map(a => a.getAttribute('aria-label'))")
             if len(set(names)) < len(names) or not all(names): faults.append(f"places without a name of their own for the {s['label']}: {names}")
+            was = await pg.evaluate('X.ok()')
+            if s['label'] not in once:   # a second tap on the thing itself: it is put down where it was, and nothing is reached (XP-MIDDLE-01, 26 Dec 2026)
+                once.add(s['label']); low = await pg.evaluate('Math.min(12, __t.getBoundingClientRect().height * .25)'); await tap([s['a'][0] + low, s['a'][1] + low]); await until('!X.held()'); await pg.evaluate('X.still()'); now = await pg.evaluate('X.mid(__t)')
+                if await pg.evaluate('X.ok()') > was or math.dist(before, now) > 3: return f"two taps on the {s['label']} are not nothing: {[round(v) for v in before + now]} | {await pg.evaluate('X.msg()')}"
+                continue
+            if (s['label'], s['goal']) not in once:   # and both taps a finger's width under it, where the first one still picks it up (26 Dec: a lunar eclipse from two taps under the Moon)
+                once.add((s['label'], s['goal'])); await tap(s['a']); await until('!X.held()'); await pg.evaluate('X.still()'); under = await pg.evaluate("() => { const r = __t.getBoundingClientRect(), p = [r.x + r.width / 2, r.bottom + 8]; return !X.part(p) && X.near(p) === __t && p; }")
+                if under:
+                    before = await pg.evaluate('X.mid(__t)'); await tap(under); await until('X.held()', 400); await tap(under); await until('!X.held()'); await pg.evaluate('X.still()'); now = await pg.evaluate('X.mid(__t)')
+                    if await pg.evaluate('X.ok()') > was or math.dist(before, now) > 3: return f"two taps under the {s['label']} are not nothing: {[round(v) for v in before + now]} | {await pg.evaluate('X.msg()')}"
+                continue
+            if k in POINT and s['goal'] not in once and await pg.evaluate("p => { const a = X.spot(p), n = q => +a.getAttribute(q); return Math.hypot(n('x') + n('width') / 2 - p[0], n('y') + n('height') / 2 - p[1]) > 40; }", s['to']):   # where in the place counts, its middle is not the answer: chosen without a finger, as a screen reader does
+                once.add(s['goal']); await pg.evaluate("p => X.spot(p).dispatchEvent(new MouseEvent('click', { bubbles: true }))", s['to']); await until('!X.held()'); await pg.evaluate('X.still()')
+                if await pg.evaluate('X.ok()') > was: return f"the middle of the place reaches a goal, the hand points elsewhere: {say(s)}"
+                continue
             await tap(s['b']); await until('!X.held()'); await pg.evaluate('X.still()'); continue
         # keys only
         if s['label'] == 'daisy' and await pg.evaluate("document.activeElement.getAttribute('aria-label')") == 'daisy': await KEY.press('Enter'); continue

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="340" fill="#fff"/>
+<line x1="20.0" y1="300.0" x2="700.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<rect x="186.0" y="150.0" width="28.0" height="150.0" rx="0" fill="#BBBBBB" stroke="#222222" stroke-width="2"/>
+<rect x="110.0" y="142.0" width="540.0" height="16.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="220.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="280.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="340.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="400.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="460.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="520.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<rect x="580.0" y="143.0" width="30.0" height="14.0" rx="0" fill="#DD0035" stroke="none" stroke-width="0"/>
+<circle cx="200.0" cy="150.0" r="8.0" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<text x="222.0" y="190.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pivot</text>
+<rect x="106.0" y="158.0" width="44.0" height="46.0" rx="2" fill="#9A9A9A" stroke="#222222" stroke-width="2"/>
+<line x1="128.0" y1="204.0" x2="128.0" y2="248.0" stroke="#222222" stroke-width="2.5"/>
+<polygon points="128.0,260.0 134.0,248.0 122.0,248.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="124.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">counterweight:</text>
+<text x="124.0" y="298.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">500 N</text>
+<circle cx="425.0" cy="150.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="425.0" y1="158.0" x2="425.0" y2="228.0" stroke="#222222" stroke-width="2.5"/>
+<polygon points="425.0,240.0 431.0,228.0 419.0,228.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="435.0" y="222.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">weight of the boom: 180 N</text>
+<text x="644.0" y="132.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">boom</text>
+<line x1="128.0" y1="138.0" x2="128.0" y2="48.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="200.0" y1="138.0" x2="200.0" y2="48.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="425.0" y1="138.0" x2="425.0" y2="48.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="128.0" y1="56.0" x2="200.0" y2="56.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="128.0" y1="50.0" x2="128.0" y2="62.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="200.0" y1="50.0" x2="200.0" y2="62.0" stroke="#222222" stroke-width="1.3"/>
+<text x="164.0" y="49.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0.8 m</text>
+<line x1="200.0" y1="56.0" x2="425.0" y2="56.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="200.0" y1="50.0" x2="200.0" y2="62.0" stroke="#222222" stroke-width="1.3"/>
+<line x1="425.0" y1="50.0" x2="425.0" y2="62.0" stroke="#222222" stroke-width="1.3"/>
+<text x="312.5" y="49.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2.5 m</text>
+</svg>

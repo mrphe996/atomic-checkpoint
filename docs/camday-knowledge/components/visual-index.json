@@ -1,0 +1,875 @@
+{
+ "_note": "Reusable drawing components (functions in content/private/pc2/figs/camday_draw.py). Rendered paper pictures are registered separately by tools/build_qfigs.py in web/library/qfigs. Gallery and checks: python3 tests/camday_draw_test.py. Palette: ink #222222, accents #287C34 #DD0035 #F08A4B #0149AF, font Lexend.",
+ "module": "content/private/pc2/figs/camday_draw.py",
+ "test": "tests/camday_draw_test.py",
+ "components": [
+  {
+   "assetId": "SCI-LS-THERMOMETER-001",
+   "name": "Thermometer with scale and reading",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "measuring instrument",
+   "function": "thermometer",
+   "parameters": [
+    "x",
+    "top",
+    "bot",
+    "reading",
+    "lo",
+    "hi",
+    "step",
+    "label_step",
+    "unit"
+   ],
+   "tags": [
+    "temperature",
+    "°C",
+    "scale",
+    "reading",
+    "liquid-in-glass"
+   ],
+   "extractedFrom": "sci8-c-p1, sci8-d-p2, sci9-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-MEASCYL-001",
+   "name": "Measuring cylinder with meniscus",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "measuring instrument",
+   "function": "measuring_cylinder",
+   "parameters": [
+    "x",
+    "top",
+    "bot",
+    "volume",
+    "lo",
+    "hi",
+    "step",
+    "label_step",
+    "w",
+    "unit"
+   ],
+   "tags": [
+    "volume",
+    "cm³",
+    "meniscus",
+    "scale",
+    "reading"
+   ],
+   "extractedFrom": "sci9-a-p1, sci7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-FORCEMETER-001",
+   "name": "Newtonmeter (forcemeter) with pointer",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "measuring instrument",
+   "function": "forcemeter",
+   "parameters": [
+    "cx",
+    "top",
+    "reading",
+    "vmax",
+    "major",
+    "minor",
+    "length",
+    "load"
+   ],
+   "tags": [
+    "force",
+    "newton",
+    "N",
+    "spring balance",
+    "weight",
+    "reading"
+   ],
+   "extractedFrom": "sci7-a-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-DIALMETER-001",
+   "name": "Analogue ammeter / voltmeter dial",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "measuring instrument",
+   "function": "dial_meter",
+   "parameters": [
+    "ox",
+    "oy",
+    "letter",
+    "vmax",
+    "value",
+    "title",
+    "w",
+    "h"
+   ],
+   "tags": [
+    "current",
+    "voltage",
+    "ammeter",
+    "voltmeter",
+    "dial",
+    "needle",
+    "reading"
+   ],
+   "extractedFrom": "sci9-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-BALANCE-001",
+   "name": "Digital top-pan balance",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "measuring instrument",
+   "function": "balance",
+   "parameters": [
+    "x",
+    "base",
+    "reading"
+   ],
+   "tags": [
+    "mass",
+    "g",
+    "balance",
+    "scales",
+    "reading"
+   ],
+   "extractedFrom": "sci9-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-RULER-001",
+   "name": "Ruler (cm with optional mm)",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "measuring instrument",
+   "function": "ruler",
+   "parameters": [
+    "x",
+    "y",
+    "cm",
+    "px_cm",
+    "mm",
+    "label_every",
+    "unit"
+   ],
+   "tags": [
+    "length",
+    "cm",
+    "mm",
+    "ruler",
+    "scale"
+   ],
+   "extractedFrom": "sci8-e-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-BEAKER-001",
+   "name": "Beaker with liquid",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "apparatus",
+   "function": "beaker",
+   "parameters": [
+    "cx",
+    "base",
+    "w",
+    "h",
+    "fill",
+    "liquid",
+    "surface"
+   ],
+   "tags": [
+    "beaker",
+    "glassware",
+    "liquid",
+    "solution"
+   ],
+   "extractedFrom": "sci8-e-p2, sci8-c-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-TESTTUBE-001",
+   "name": "Test tube with optional liquid",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "apparatus",
+   "function": "test_tube",
+   "parameters": [
+    "x",
+    "top",
+    "bot",
+    "w",
+    "fill",
+    "liquid",
+    "surface"
+   ],
+   "tags": [
+    "test tube",
+    "glassware",
+    "liquid"
+   ],
+   "extractedFrom": "sci7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-LS-BUNSEN-001",
+   "name": "Bunsen burner with blue or yellow flame",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "apparatus",
+   "function": "bunsen",
+   "parameters": [
+    "bx",
+    "base",
+    "flame (blue|yellow|None)",
+    "gas"
+   ],
+   "tags": [
+    "Bunsen",
+    "flame",
+    "heating",
+    "air hole"
+   ],
+   "extractedFrom": "sci8-h-p1, sci8-d-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-CELL-001",
+   "name": "Cell symbol",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "cell",
+   "parameters": [
+    "x",
+    "y"
+   ],
+   "tags": [
+    "circuit",
+    "cell",
+    "symbol"
+   ],
+   "extractedFrom": "sci7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-BATTERY-001",
+   "name": "Battery symbol (n cells)",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "battery",
+   "parameters": [
+    "x",
+    "y",
+    "n"
+   ],
+   "tags": [
+    "circuit",
+    "battery",
+    "cells",
+    "symbol"
+   ],
+   "extractedFrom": "sci7-a-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-LAMP-001",
+   "name": "Lamp symbol",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "lamp",
+   "parameters": [
+    "x",
+    "y"
+   ],
+   "tags": [
+    "circuit",
+    "lamp",
+    "bulb",
+    "symbol"
+   ],
+   "extractedFrom": "sci7-a-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-SWITCH-001",
+   "name": "Switch symbol, open or closed",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "switch",
+   "parameters": [
+    "x",
+    "y",
+    "closed"
+   ],
+   "tags": [
+    "circuit",
+    "switch",
+    "open",
+    "closed",
+    "symbol"
+   ],
+   "extractedFrom": "sci7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-AMMETER-001",
+   "name": "Ammeter symbol",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "ammeter",
+   "parameters": [
+    "x",
+    "y"
+   ],
+   "tags": [
+    "circuit",
+    "ammeter",
+    "current",
+    "symbol"
+   ],
+   "extractedFrom": "sci7-a-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-VOLTMETER-001",
+   "name": "Voltmeter symbol",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "voltmeter",
+   "parameters": [
+    "x",
+    "y"
+   ],
+   "tags": [
+    "circuit",
+    "voltmeter",
+    "voltage",
+    "symbol"
+   ],
+   "extractedFrom": "sci7-a-p2 (ammeter style)",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-RESISTOR-001",
+   "name": "Resistor symbol",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "resistor",
+   "parameters": [
+    "x",
+    "y"
+   ],
+   "tags": [
+    "circuit",
+    "resistor",
+    "resistance",
+    "symbol"
+   ],
+   "extractedFrom": "new (standard symbol, house line weight)",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-WIRE-001",
+   "name": "Wire",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit symbol",
+   "function": "wire",
+   "parameters": [
+    "x1",
+    "y1",
+    "x2",
+    "y2"
+   ],
+   "tags": [
+    "circuit",
+    "wire",
+    "connecting lead"
+   ],
+   "extractedFrom": "sci7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-SERIESCIRCUIT-001",
+   "name": "Series circuit layout",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit layout",
+   "function": "series_circuit",
+   "parameters": [
+    "x0",
+    "y0",
+    "x1",
+    "y1",
+    "top [names or (name, label)]",
+    "bottom"
+   ],
+   "tags": [
+    "circuit",
+    "series",
+    "loop",
+    "layout"
+   ],
+   "extractedFrom": "sci7-a-p2 ammeters",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-VOLTACROSS-001",
+   "name": "Voltmeter connected across a part",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "circuit layout",
+   "function": "voltmeter_across",
+   "parameters": [
+    "x1",
+    "x2",
+    "y",
+    "drop"
+   ],
+   "tags": [
+    "circuit",
+    "voltmeter",
+    "parallel",
+    "across",
+    "voltage"
+   ],
+   "extractedFrom": "new helper built from the voltmeter and wire symbols",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-PH-FORCEARROW-001",
+   "name": "Force arrow with label",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "forces",
+   "function": "force_arrow",
+   "parameters": [
+    "x",
+    "y",
+    "direction (up|down|left|right|degrees)",
+    "length",
+    "label",
+    "c",
+    "sw"
+   ],
+   "tags": [
+    "force",
+    "arrow",
+    "weight",
+    "friction",
+    "push",
+    "pull",
+    "balanced"
+   ],
+   "extractedFrom": "sci8-g-p2 arrow",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-CH-PARTICLEBOX-001",
+   "name": "Particle box (solid, liquid, gas, own arrangement)",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "particle model",
+   "function": "particle_box",
+   "parameters": [
+    "x",
+    "y",
+    "w",
+    "h",
+    "state",
+    "n",
+    "r",
+    "colour (or list)",
+    "seed",
+    "points",
+    "fill"
+   ],
+   "tags": [
+    "particles",
+    "solid",
+    "liquid",
+    "gas",
+    "mixture",
+    "diffusion",
+    "concentration"
+   ],
+   "extractedFrom": "sci8-g-p2 dye_boxes, sci8-i-p2 brine_boxes",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-BI-FOODCHAIN-001",
+   "name": "Food chain boxes and arrows",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "ecology",
+   "function": "food_chain",
+   "parameters": [
+    "x0",
+    "y",
+    "names",
+    "box_w",
+    "gap",
+    "box_h"
+   ],
+   "tags": [
+    "food chain",
+    "producer",
+    "consumer",
+    "energy",
+    "arrows"
+   ],
+   "extractedFrom": "sci7-a-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "SCI-BI-FOODWEB-001",
+   "name": "Food web boxes and arrows",
+   "subject": "Science",
+   "stageGroup": "7–9",
+   "category": "ecology",
+   "function": "food_web",
+   "parameters": [
+    "nodes {name: (cx, cy)}",
+    "links [(eaten, eater)]",
+    "box_w",
+    "box_h",
+    "producers"
+   ],
+   "tags": [
+    "food web",
+    "producer",
+    "consumer",
+    "energy",
+    "arrows"
+   ],
+   "extractedFrom": "sci7-a-p2 (generalised)",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "MAT-NU-NUMBERLINE-001",
+   "name": "Number line with points and inequality ray",
+   "subject": "Maths",
+   "stageGroup": "7–9",
+   "category": "number",
+   "function": "number_line",
+   "parameters": [
+    "x0",
+    "y",
+    "lo",
+    "hi",
+    "unit",
+    "step",
+    "label_every",
+    "points",
+    "ray",
+    "fmt"
+   ],
+   "tags": [
+    "number line",
+    "negative numbers",
+    "inequality",
+    "decimals"
+   ],
+   "extractedFrom": "mat8-h-p2, mat8-i-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "MAT-GR-COORDGRID-001",
+   "name": "Coordinate grid (four or one quadrant)",
+   "subject": "Maths",
+   "stageGroup": "7–9",
+   "category": "graphs",
+   "function": "coordinate_grid",
+   "parameters": [
+    "x0",
+    "y0",
+    "s",
+    "xmin",
+    "xmax",
+    "ymin",
+    "ymax",
+    "label_every",
+    "xname",
+    "yname -> (body",
+    "P)"
+   ],
+   "tags": [
+    "coordinates",
+    "grid",
+    "quadrants",
+    "axes",
+    "plot"
+   ],
+   "extractedFrom": "mat7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "MAT-GR-AXES-001",
+   "name": "Graph axes (data to pixels)",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "graphs",
+   "function": "Axes",
+   "parameters": [
+    "b",
+    "x0",
+    "y0",
+    "w",
+    "h",
+    "xr",
+    "yr",
+    "xstep",
+    "ystep",
+    "xlab",
+    "ylab",
+    "minor",
+    "xfmt",
+    "yfmt",
+    "ylab_dx"
+   ],
+   "tags": [
+    "axes",
+    "graph",
+    "grid",
+    "scale"
+   ],
+   "extractedFrom": "sci8-e-p2, sci8-b-p2, sci8-c-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "MAT-GR-LINEGRAPH-001",
+   "name": "Line graph (one or more data series)",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "graphs",
+   "function": "line_graph",
+   "parameters": [
+    "x0",
+    "y0",
+    "w",
+    "h",
+    "xr",
+    "yr",
+    "xstep",
+    "ystep",
+    "xlab",
+    "ylab",
+    "series [(pts, colour[, label])]",
+    "minor",
+    "marker"
+   ],
+   "tags": [
+    "line graph",
+    "data",
+    "series",
+    "time",
+    "plot"
+   ],
+   "extractedFrom": "sci7-a-p2 temp_graph, sci8-e-p2",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "MAT-ST-BARCHART-001",
+   "name": "Bar chart",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "statistics",
+   "function": "bar_chart",
+   "parameters": [
+    "x0",
+    "y0",
+    "w",
+    "h",
+    "bars [(label, value)]",
+    "ymax",
+    "ystep",
+    "xlab",
+    "ylab",
+    "minor",
+    "fill",
+    "stroke",
+    "bar_w"
+   ],
+   "tags": [
+    "bar chart",
+    "data",
+    "frequency",
+    "categories"
+   ],
+   "extractedFrom": "sci7-a-p1 mito_chart",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "GEN-LB-TEXT-001",
+   "name": "Text label with optional halo",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "labels",
+   "function": "T",
+   "parameters": [
+    "x",
+    "y",
+    "s",
+    "a",
+    "size",
+    "w",
+    "fill",
+    "rot",
+    "halo",
+    "italic"
+   ],
+   "tags": [
+    "label",
+    "text",
+    "halo",
+    "Lexend"
+   ],
+   "extractedFrom": "all scripts; halo from mat8-d-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "GEN-LB-LEADER-001",
+   "name": "Leader-line label",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "labels",
+   "function": "leader",
+   "parameters": [
+    "tx",
+    "ty",
+    "px",
+    "py",
+    "label",
+    "a",
+    "size"
+   ],
+   "tags": [
+    "label",
+    "leader line",
+    "parts"
+   ],
+   "extractedFrom": "sci9-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "GEN-LB-ARROW-001",
+   "name": "Arrow",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "labels",
+   "function": "arrow",
+   "parameters": [
+    "x1",
+    "y1",
+    "x2",
+    "y2",
+    "c",
+    "sw",
+    "head"
+   ],
+   "tags": [
+    "arrow",
+    "direction"
+   ],
+   "extractedFrom": "sci7-a-p1",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "assetId": "GEN-SV-SVG-001",
+   "name": "SVG writer (palette header, v2- file name)",
+   "subject": "Both",
+   "stageGroup": "7–9",
+   "category": "writer",
+   "function": "svg",
+   "parameters": [
+    "name",
+    "w",
+    "h",
+    "body",
+    "out_dir"
+   ],
+   "tags": [
+    "svg",
+    "writer",
+    "Lexend",
+    "header"
+   ],
+   "extractedFrom": "all scripts",
+   "module": "content/private/pc2/figs/camday_draw.py",
+   "status": "draft",
+   "version": 1
+  }
+ ]
+}

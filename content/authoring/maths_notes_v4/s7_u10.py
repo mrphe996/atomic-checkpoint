@@ -68,10 +68,10 @@ NOTES[(10, "10.1")] = L(
       "Fraction → decimal: divide the numerator by the denominator.",
       "To compare, put everything in the same form."),
     stops=[
-        (0, mcq("m7u10s1k01", "Before you read on: who has the most charge: 0.35, 3/8 or 36%?", [("3/8 (Leo)", True, "37.5%."), ("36% (Sam)", False, ""), ("0.35 (Mia)", False, "")], "Make them all percentages.", "3/8.")),
-        (4, num("m7u10s1k02", "Write 3/5 as a percentage.", 60, "", "60%.")),
+        (0, mcq("m7u10s1k01", "Before you go on: who has the most charge: 0.35, 3/8 or 36%?", [("3/8 (Leo)", True, "37.5%."), ("36% (Sam)", False, ""), ("0.35 (Mia)", False, "")], "Make them all percentages.", "3/8.")),
+        (4, num("m7u10s1k02", "Write 3/5 as a percentage (%).", 60, "What do you multiply 5 by to get 100?", "3/5 = 60/100 = 60%.", errs=[(0.6, "That is the decimal. How many out of 100 is it?")])),
         (9, fr("m7u10s1k03", "Write 15% as a fraction.", 3, 20, "", "3/20.")),
-        (14, num("m7u10s1k04", "Quick check: write 1/8 as a percentage.", 12.5, "", "12.5%.")),
+        (14, num("m7u10s1k04", "Quick check: write 1/8 as a percentage (%).", 12.5, "Write it as a decimal first: 1 ÷ 8.", "1 ÷ 8 = 0.125, and 0.125 × 100 = 12.5: 12.5%.", errs=[(0.125, "That is the decimal. Multiply it by 100.")])),
     ],
     practice={
         "req": [
@@ -170,7 +170,7 @@ NOTES[(10, "10.2")] = L(
       "Build percentages from 100%, 10%, 1%.",
       "Check the size of your answer."),
     stops=[
-        (0, num("m7u10s2k01", "Before you read on: 150% of 8000 people = ?", 12000, "", "12 000.", errs=[(4000, "That is 50%. 150% is more than the whole.")])),
+        (0, num("m7u10s2k01", "Before you go on: 150% of 8000 people = ?", 12000, "", "12 000.", errs=[(4000, "That is 50%. 150% is more than the whole.")])),
         (4, num("m7u10s2k02", "Write 175% as a decimal.", 1.75, "", "1.75.")),
         (9, num("m7u10s2k03", "Find 0.1% of 3000.", 3, "", "3.")),
         (14, num("m7u10s2k04", "Quick check: 200% of 7.5?", 15, "", "15.")),

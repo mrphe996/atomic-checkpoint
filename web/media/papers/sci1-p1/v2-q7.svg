@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="172" viewBox="0 0 550 172" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="550" height="172" fill="#fff"/>
+<rect x="8.0" y="6.0" width="126.0" height="160.0" rx="10" fill="#fff" stroke="#B9C7DA" stroke-width="1.5"/>
+<svg x="25" y="10" width="92" height="92" viewBox="0 0 120 120"><g class="tk"><rect x="0" y="100" width="120" height="20" fill="rgb(124,195,107)"/><g transform="translate(40 100) scale(1.05)"><path stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-4 -24l-10 16 4 8M4 -24l9 12 8 4"/>
+      <g transform=""><rect stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" x="-11" y="-50" width="22" height="28" rx="6"/><path stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-11 -46l-18 2M11 -46l18 2"/>
+      <circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(242,201,160)" cx="0" cy="-64" r="13"/><path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="rgb(59,42,30)" d="M-13 -66a13 13 0 0 1 26 0q-13 -7 -26 0z"/>
+      <path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M-7 -66q2 -2 4 0M3 -66q2 -2 4 0M-5 -60q5 5 10 0"/></g></g><g style="animation:tSlide 0.8s ease-in-out infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fff" cx="84" cy="80" r="9"/><path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#222" d="M81 77l3 -2 3 2 -1 4h-4z"/></g><path stroke="rgb(154,165,184)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M62 92l10 -6"/></g></svg>
+<text x="71.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<text x="71.0" y="153.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">kick a ball</text>
+<rect x="143.0" y="6.0" width="126.0" height="160.0" rx="10" fill="#fff" stroke="#B9C7DA" stroke-width="1.5"/>
+<svg x="171" y="11" width="90" height="90" viewBox="24.6667 16.6667 70.6667 70.6667"><g transform="scale(0.4615) translate(-0.0 -0.0)"><g transform="translate(55.0 36.0) scale(1.5)"><g><rect stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" x="22" y="4" width="56" height="94" rx="3"/><rect stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="rgb(172,54,58)" x="30" y="14" width="40" height="30"/><rect stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="rgb(172,54,58)" x="30" y="52" width="40" height="36"/><circle fill="rgb(255,216,77)" stroke="#222" stroke-width="2" cx="68" cy="56" r="4"/></g></g></g></svg>
+<svg x="150" y="46" width="40" height="40" viewBox="0 0 120 120"><g style="animation:artClapL 0.6s ease-in-out 0s infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(217,160,110)" d="M22 104V62q0-6 5-6t5 6V40q0-6 5-6t5 6v-6q0-6 5-6t5 6v28q4-8 8-6t0 10l-8 20v14z"/></g><g style="animation:artClapR 0.6s ease-in-out 0s infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(217,160,110)" d="M70 104V62q0-6 5-6t5 6V40q0-6 5-6t5 6v-6q0-6 5-6t5 6v28q4-8 8-6t0 10l-8 20v14z"/></g>
+      <path stroke="rgb(255,216,77)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M54 20v-12" style="animation:artShine 0.6s ease-in-out 0s infinite;transform-origin:50% 50%"/><path stroke="rgb(255,216,77)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M66 20v-12" style="animation:artShine 0.6s ease-in-out 0.3s infinite;transform-origin:50% 50%"/></svg>
+<text x="206.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+<text x="206.0" y="153.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">shut a door</text>
+<rect x="278.0" y="6.0" width="126.0" height="160.0" rx="10" fill="#fff" stroke="#B9C7DA" stroke-width="1.5"/>
+<rect x="301.0" y="26.0" width="80.0" height="80.0" rx="0" fill="#E3BC86" stroke="#222222" stroke-width="2.5"/>
+<rect x="309.0" y="76.0" width="64.0" height="22.0" rx="0" fill="#F3D7A8" stroke="#222222" stroke-width="2"/>
+<circle cx="341.0" cy="87.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<path d="M 307.0 38.0 L 375.0 38.0 L 387.0 52.0 L 295.0 52.0 Z" fill="#6B4423" stroke="#222222" stroke-width="2"/>
+<rect x="295.0" y="52.0" width="92.0" height="20.0" rx="0" fill="#F3D7A8" stroke="#222222" stroke-width="2.5"/>
+<circle cx="341.0" cy="62.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="341.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
+<text x="341.0" y="153.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">open a drawer</text>
+<rect x="413.0" y="6.0" width="126.0" height="160.0" rx="10" fill="#fff" stroke="#B9C7DA" stroke-width="1.5"/>
+<rect x="474.0" y="26.0" width="44.0" height="70.0" rx="8" fill="#DCE6F2" stroke="#222222" stroke-width="2.5"/>
+<circle cx="496.0" cy="60.0" r="11.0" fill="#F19A9A" stroke="#222222" stroke-width="2.5"/>
+<rect x="432.0" y="52.0" width="50.0" height="16.0" rx="8" fill="#E8B98D" stroke="#222222" stroke-width="2"/>
+<rect x="432.0" y="66.0" width="26.0" height="22.0" rx="8" fill="#E8B98D" stroke="#222222" stroke-width="2"/>
+<text x="476.0" y="128.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">N</text>
+<text x="476.0" y="153.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">press a bell</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="372" viewBox="0 0 740 372" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="372" fill="#fff"/>
+<rect x="150.0" y="30.0" width="440.0" height="250.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">white wall (seen from the front)</text>
+<circle cx="310.0" cy="155.0" r="95.0" fill="none" stroke="#DD0035" stroke-width="3"/>
+<circle cx="430.0" cy="155.0" r="95.0" fill="none" stroke="#287C34" stroke-width="3"/>
+<text x="262.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">P</text>
+<text x="370.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">Q</text>
+<text x="478.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">R</text>
+<rect x="32.0" y="300.0" width="56.0" height="34.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="42.0" y="292.0" width="36.0" height="8.0" rx="0" fill="#DD0035" stroke="#222222" stroke-width="1.5"/>
+<text x="60.0" y="356.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">red lamp</text>
+<rect x="652.0" y="300.0" width="56.0" height="34.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<rect x="662.0" y="292.0" width="36.0" height="8.0" rx="0" fill="#287C34" stroke="#222222" stroke-width="1.5"/>
+<text x="680.0" y="356.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">green lamp</text>
+<path d="M 60 290 L 235 225" fill="none" stroke="#DD0035" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M 680 290 L 505 225" fill="none" stroke="#287C34" stroke-width="1.5" stroke-dasharray="6 5"/>
+</svg>

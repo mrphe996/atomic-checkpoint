@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 480 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="420" fill="#fff"/>
+<path d="M 240 210 L 240.0 50.0 A 160 160 0 0 1 353.1 323.1 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="328.7" y="169.3" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="15" font-weight="700">dal bhat</text>
+<text x="328.7" y="189.3" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">135°</text>
+<path d="M 240 210 L 353.1 323.1 A 160 160 0 0 1 126.9 323.1 Z" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="240.0" y="302.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="700">momo</text>
+<text x="240.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">90°</text>
+<path d="M 240 210 L 126.9 323.1 A 160 160 0 0 1 101.4 130.0 Z" fill="#D9EED9" stroke="#222222" stroke-width="2"/>
+<text x="144.8" y="218.5" fill="#287C34" stroke="none" text-anchor="middle" font-size="15" font-weight="700">noodle soup</text>
+<text x="144.8" y="238.5" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">75°</text>
+<path d="M 240 210 L 101.4 130.0 A 160 160 0 0 1 240.0 50.0 Z" fill="#F6D6E0" stroke="#222222" stroke-width="2"/>
+<text x="192.0" y="122.9" fill="#DD0035" stroke="none" text-anchor="middle" font-size="15" font-weight="700">porridge</text>
+<text x="192.0" y="142.9" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">60°</text>
+</svg>

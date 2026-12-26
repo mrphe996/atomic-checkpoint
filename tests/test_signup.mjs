@@ -1,0 +1,100 @@
+// node tests/test_signup.mjs — sign-up, the four age groups, codes and permissions with a fake database (EDGE=1: the deployed build)
+import assert from 'node:assert/strict';
+Object.assign(process.env, { SUPABASE_URL: 'https://condufamthngjudcdtgs.supabase.co', SUPABASE_ANON_KEY: 'a', SUPABASE_SERVICE_ROLE_KEY: 'service' });
+if (process.env.EDGE) { globalThis.self = globalThis; globalThis.Deno = { env: { get: k => process.env[k] } }; }
+const { handle } = await import(process.env.EDGE ? '../supabase/functions/_shared/signup.js' : '../api/signup.js');
+
+const T = { users: [], learners: [], consents: [], email_outbox: [], codes: {} }, res = (s, b) => ({ ok: s < 400, status: s, json: async () => b, text: async () => (b == null ? '' : JSON.stringify(b)) });
+let broken = false;
+const f = async (url, o = {}) => {
+  const u = new URL(url), p = u.pathname, m = o.method || 'GET', body = o.body ? JSON.parse(o.body) : null, q = k => (u.searchParams.get(k) || '').replace(/^eq\./, '');
+  if (p === '/auth/v1/user') { const x = T.users.find(v => 'Bearer ' + v.id === o.headers.Authorization); return x ? res(200, x) : res(401, {}); }
+  if (p === '/auth/v1/admin/users') { if (T.users.some(x => x.email === body.email)) return res(422, { msg: 'already registered' }); const x = { id: `00000000-0000-4000-8000-${String(T.users.length + 1).padStart(12, '0')}`, ...body }; T.users.push(x); return res(200, x); }
+  if (p.startsWith('/auth/v1/admin/users/')) { T.users = T.users.filter(x => !p.endsWith(x.id)); return res(200, {}); }
+  if (p === '/rest/v1/rpc/code_new') { if (T.codes[body.p_email] && T.codes[body.p_email].fresh) return res(200, 'wait'); T.codes[body.p_email] = { h: body.p_hash, fresh: true }; return res(200, 'ok'); }
+  if (p === '/rest/v1/rpc/code_check') { const c = T.codes[body.p_email], ok = !!c && c.h === body.p_hash; if (ok) c.h = null; return res(200, ok); }
+  if (p === '/rest/v1/rpc/email_used') return res(200, T.users.some(x => x.email === body.p_email));
+  const t = p.replace('/rest/v1/', '');
+  if (m === 'POST') { if (broken && t === 'consents') return res(500, 'x'); const rows = [].concat(body).map((r, i) => ({ id: t === 'learners' ? `10000000-0000-4000-8000-${String(T[t].length + 1 + i).padStart(12, '0')}` : T[t].length + 1 + i, ...r })); T[t].push(...rows); return res(201, rows); }
+  let rows = T[t].filter(r => (!u.searchParams.has('id') || r.id === q('id')) && (!u.searchParams.has('learner_id') || r.learner_id === q('learner_id')) && (!u.searchParams.has('kind') || r.kind === q('kind')) && (!u.searchParams.has('or') || u.searchParams.get('or').includes(r.user_id)));
+  if (m === 'PATCH') { rows.forEach(r => Object.assign(r, body)); return res(204, null); }
+  return res(200, t === 'consents' ? rows.slice().reverse().slice(0, 1) : rows);
+};
+const call = (body, token) => handle({ method: 'POST', headers: token ? { authorization: 'Bearer ' + token } : {}, body }, f);
+const err = async (body, token) => { const [s, b] = await call(body, token); assert.ok(s >= 400, JSON.stringify([s, b])); return b.error; };
+const verify = async email => { const [, c] = await call({ action: 'code', email }); assert.match(c.echo, /^\d{6}$/); const [s, b] = await call({ action: 'check', email, code: c.echo }); assert.equal(s, 200); T.codes[email].fresh = false; return b; };
+const Y = new Date(Date.now() + 7 * 36e5).getUTCFullYear(), AGREE = { terms: true, data: true, parent: true };
+const mum = (email, years, more) => ({ who: 'parent', email, name: 'Trần  Thị Mai', password: 'password123', child: 'An', birthYear: Y - years, stage: 3, grade: 'Year 3', version: 'v1', agree: AGREE, ...more });
+const last = () => T.learners.at(-1), given = lid => Object.fromEntries(T.consents.filter(c => c.learner_id === lid).map(c => [c.kind, c.given]));
+
+// the letter carries the code, nothing else is stored; a wrong or used code gives no ticket
+assert.equal(await err({ action: 'code', email: 'bad' }), 'bad_email');
+const [, c1] = await call({ action: 'code', email: 'Mum@x.vn' });
+assert.ok(T.email_outbox.at(-1).to_email === 'mum@x.vn' && T.email_outbox.at(-1).body.includes(c1.echo) && !JSON.stringify(T.codes).includes(c1.echo));
+assert.equal(await err({ action: 'code', email: 'mum@x.vn' }), 'code_wait');
+assert.equal(await err({ action: 'check', email: 'mum@x.vn', code: c1.echo === '000000' ? '000001' : '000000' }), 'bad_code');
+const [, ok] = await call({ action: 'check', email: 'mum@x.vn', code: c1.echo }); assert.equal(ok.taken, false);
+assert.equal(await err({ action: 'check', email: 'mum@x.vn', code: c1.echo }), 'bad_code');
+
+// nothing under 16 without a parent, an agreement and a checked address
+assert.equal(await err({ ...mum('mum@x.vn', 10), who: undefined, ticket: ok.ticket }), 'who');
+assert.equal(await err({ ...mum('mum@x.vn', 15), who: 'self', ticket: ok.ticket }), 'parent_first');
+assert.equal(await err({ ...mum('mum@x.vn', 16), who: 'self', ticket: ok.ticket }), 'parent_first', 'the year of 16 needs a yes to "already 16"');
+assert.equal(await err({ ...mum('mum@x.vn', 17), ticket: ok.ticket }), 'self_first');
+assert.equal(await err({ ...mum('mum@x.vn', 16), turned16: true, ticket: ok.ticket }), 'self_first');
+for (const k of ['terms', 'data', 'parent']) assert.equal(await err(mum('mum@x.vn', 10, { ticket: ok.ticket, agree: { ...AGREE, [k]: undefined } })), 'agree_first');
+assert.equal(await err(mum('mum@x.vn', 10)), 'code_first');
+assert.equal(await err(mum('dad@x.vn', 10, { ticket: ok.ticket })), 'code_first', 'the ticket belongs to one address');
+assert.equal(await err(mum('mum@x.vn', 10, { ticket: '9999999999999.' + ok.ticket.split('.')[1] })), 'code_first', 'and to one time');
+assert.equal((await handle({ method: 'POST', headers: {}, body: mum('mum@x.vn', 10, { ticket: ok.ticket }) }, f, Date.now() + 73e5))[1].error, 'code_first', 'two hours');
+assert.equal(T.users.length + T.learners.length + T.consents.length, 0, 'no refusal left anything behind');
+
+// 6: the parent decides; 7 and 15: waits for the child; just 16: on their own
+let t = ok.ticket;
+for (const [years, status] of [[6, 'approved'], [7, 'pending'], [15, 'pending'], [16, 'pending']]) {
+  const email = `p${years}@x.vn`; t = (await verify(email)).ticket;
+  assert.equal((await call(mum(email, years, { ticket: t, agree: { ...AGREE, ai_text: true, voice: 'yes' } })))[0], 201);
+  const l = last(), u = T.users.at(-1);
+  assert.deepEqual([l.user_id, l.nickname, l.certificate_name, l.consent_status, l.parent_email], [u.id, 'An', null, status, null], String(years));
+  assert.deepEqual([u.email, u.email_confirm, u.user_metadata.display_name], [email, true, 'Trần Thị Mai'], 'the account carries the adult\'s own details');
+  assert.deepEqual(given(l.id), { terms: true, privacy: true, parental_consent: true, ai_text: true, ai_photo: false, voice: false, weekly_report: false, leaderboard: false }, 'only a real tick counts');
+  const row = T.consents.at(-1); assert.deepEqual([row.actor, row.who, row.method, row.version], ['parent', `Trần Thị Mai <${email}>`, 'code', 'v1']);
+}
+t = (await verify('teen@x.vn')).ticket;
+assert.equal((await call({ who: 'self', turned16: true, email: 'teen@x.vn', name: 'Lê Minh Cam', password: 'password123', birthYear: Y - 16, stage: 9, agree: { terms: true, data: true, weekly_report: true }, ticket: t }))[0], 201);
+assert.deepEqual([last().consent_status, last().nickname, last().certificate_name], ['not_required', 'Cam', 'Lê Minh Cam']);
+assert.ok(given(last().id).age16 && !given(last().id).parental_consent && !given(last().id).weekly_report, 'no address, no report');
+
+// every field is checked, and kept the way it was meant
+const teen = more => ({ who: 'self', turned16: true, email: 'bao@school.org', name: 'Trần  Gia Bảo', password: 'password123', birthYear: Y - 16, stage: 9, grade: 'Year 9', schoolOther: 'Home school', parentEmail: 'Mum@Family.org', agree: { terms: true, data: true, weekly_report: true }, ticket: t, ...more });
+t = (await verify('bao@school.org')).ticket;
+for (const [more, e] of [[{ email: 'bad' }, 'bad_email'], [{ password: 'short' }, 'weak_password'], [{ name: 'A' }, 'bad_name'], [{ birthYear: undefined }, 'bad_birth_year'], [{ parentEmail: 'nope' }, 'bad_parent_email'], [{ parentEmail: 'Bao@school.org' }, 'parent_email_same']]) assert.equal(await err(teen(more)), e);
+process.env.DIRECT_SIGNUP = 'off'; for (const b of [teen({}), { action: 'code', email: 'new@x.vn' }]) assert.equal((await call(b))[0], 404, 'sign-up is closed'); delete process.env.DIRECT_SIGNUP;
+assert.equal((await call(teen({ email: 'Bao@School.org' })))[0], 201);
+assert.deepEqual([last().nickname, last().certificate_name, last().grade, last().school_other, last().parent_email, last().stage], ['Bảo', 'Trần Gia Bảo', 'Year 9', 'Home school', 'mum@family.org', 9]);
+assert.deepEqual([T.users.at(-1).email, T.users.at(-1).email_confirm, T.users.at(-1).user_metadata.role, given(last().id).weekly_report], ['bao@school.org', true, 'student', true]);
+
+// an address already used says so before the form is filled in, and again at the end; a half-made account is taken back
+const used = await verify('teen@x.vn'); assert.equal(used.taken, true); assert.equal(await err(teen({ email: 'teen@x.vn', ticket: used.ticket })), 'email_taken');
+t = (await verify('half@x.vn')).ticket; broken = true; const n = T.users.length;
+await assert.rejects(call(mum('half@x.vn', 9, { ticket: t }))); broken = false; assert.equal(T.users.length, n);
+
+// switching something on later: a code to the parent's address, not to whoever holds the tablet
+const kid = T.learners.find(l => l.birth_year === Y - 7), tok = kid.user_id;
+assert.equal(await err({ action: 'choose', learner: kid.id, kind: 'voice' }), 'sign_in');
+assert.equal(await err({ action: 'choose', learner: kid.id, kind: 'voice' }, T.users.at(-1).id), 'not_your_learner');
+assert.equal(await err({ action: 'choose', learner: kid.id, kind: 'terms' }, tok), 'bad_request');
+const [, s1] = await call({ action: 'choose', learner: kid.id, kind: 'voice', email: 'kid@evil.vn' }, tok); assert.equal(s1.to, 'p***@x.vn'); assert.equal(T.email_outbox.at(-1).to_email, 'p7@x.vn');
+assert.equal(await err({ action: 'choose', learner: kid.id, kind: 'voice', code: s1.echo === '000000' ? '000001' : '000000' }, tok), 'bad_code'); assert.equal(given(kid.id).voice, false);
+assert.equal((await call({ action: 'choose', learner: kid.id, kind: 'voice', code: s1.echo, version: 'v2' }, tok))[0], 200); assert.equal(given(kid.id).voice, true);
+
+// an account a child made earlier: the parent takes it over, the child is asked next
+T.users.push({ id: '00000000-0000-4000-8000-0000000000aa', email: 'child@x.vn' }); T.learners.push({ id: '10000000-0000-4000-8000-0000000000aa', user_id: '00000000-0000-4000-8000-0000000000aa', birth_year: Y - 12, consent_status: 'not_required' });
+const old = T.learners.at(-1), ot = old.user_id, conf = { action: 'confirm', learner: old.id, email: 'dad@x.vn', name: 'Bố Bo', agree: AGREE, version: 'v1' };
+assert.equal(await err({ action: 'choose', learner: old.id, kind: 'voice' }, ot), 'confirm_first');
+assert.equal(await err(conf, ot), 'code_first');
+t = (await verify('dad@x.vn')).ticket; assert.equal(await err({ ...conf, ticket: t, agree: {} }, ot), 'agree_first');
+assert.deepEqual((await call({ ...conf, ticket: t }, ot))[1], { status: 'pending' }); assert.equal(old.consent_status, 'pending');
+assert.equal(await err({ ...conf, ticket: t }, ot), 'nothing_to_confirm');
+process.env.SUPABASE_URL = 'https://camrubtiydncxqyjmkja.supabase.co'; assert.deepEqual((await call({ action: 'code', email: 'z@x.vn' }))[1], { sent: true }, 'on production the code is only in the letter');
+console.log('signup: all checks passed');

@@ -66,7 +66,7 @@ NOTES[(15, "15.1")] = L(
       "Negatives: further from zero → smaller.",
       "Positives: compare from the left."),
     stops=[
-        (0, mcq("m4u15s1k01", "Before you read on: who won?", [("Dev (−5)", True, ""), ("Bea (+2)", False, "")], "", "")),
+        (0, mcq("m4u15s1k01", "In golf, the lowest score wins. Ali has −3, Bea has +2, Cal has 0 and Dev has −5. Who won?", [("Dev (−5)", True, ""), ("Bea (+2)", False, "+2 is the highest score. In golf the lowest score wins.")], "Which score is furthest to the left on a number line?", "−5 is the lowest number, so Dev won.")),
         (4, SIGN("m4u15s1k02", "−5 ☐ −3", "<")),
         (9, SIGN("m4u15s1k03", "6702 ☐ 6720", "<")),
         (14, SIGN("m4u15s1k04", "Quick check: −7 ☐ −2", "<")),
@@ -168,7 +168,7 @@ NOTES[(15, "15.2")] = L(
       "Multiples: times-table numbers.",
       "Common multiples: in both lists."),
     stops=[
-        (0, num("m4u15s2k01", "Before you read on: the next patio?", 16, "", "")),
+        (0, num("m4u15s2k01", "A builder makes square patios. The first has 1 tile, the next has 4 tiles and the next has 9 tiles. How many tiles will the next patio have?", 16, "1 × 1, 2 × 2, 3 × 3 …", "4 × 4 = 16.", errs=[(14, "The step grows: + 3, + 5, …")])),
         (4, num("m4u15s2k02", "8 × 8?", 64, "", "")),
         (9, num("m4u15s2k03", "First common multiple of 3 and 5?", 15, "", "")),
         (14, num("m4u15s2k04", "Quick check: the square of 7?", 49, "", "")),
@@ -267,7 +267,7 @@ NOTES[(15, "15.3")] = L(
       "25, 50, 100: last two digits.",
       "A number can pass many tests."),
     stops=[
-        (0, DV("m4u15s3k01", "Before you read on: will 475 coins fill rolls of 25 exactly?", True)),
+        (0, DV("m4u15s3k01", "Before you go on: will 475 coins fill rolls of 25 exactly?", True)),
         (4, DV("m4u15s3k02", "Is 600 divisible by 100?", True)),
         (9, DV("m4u15s3k03", "Is 2050 divisible by 100?", False)),
         (14, DV("m4u15s3k04", "Quick check: is 135 divisible by 25?", False)),

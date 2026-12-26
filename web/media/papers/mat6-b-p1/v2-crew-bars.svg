@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="275" viewBox="0 0 640 275" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="275" fill="#fff"/>
+<text x="136.0" y="80.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">Kestrel</text>
+<rect x="150.0" y="50.0" width="90.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="240.0" y="50.0" width="90.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="330.0" y="50.0" width="90.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="420.0" y="50.0" width="90.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="510.0" y="50.0" width="90.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="38.0" x2="600.0" y2="38.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="150.0" y1="32.0" x2="150.0" y2="44.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="600.0" y1="32.0" x2="600.0" y2="44.0" stroke="#222222" stroke-width="1.5"/>
+<text x="375.0" y="30.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">all the money: $450</text>
+<text x="136.0" y="190.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">Heron</text>
+<rect x="150.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="200.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="250.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="300.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="350.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="400.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="450.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="500.0" y="160.0" width="50.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="150.0" y1="148.0" x2="550.0" y2="148.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="150.0" y1="142.0" x2="150.0" y2="154.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="550.0" y1="142.0" x2="550.0" y2="154.0" stroke="#222222" stroke-width="1.5"/>
+<text x="350.0" y="140.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">all the money: $400</text>
+<rect x="150.0" y="240.0" width="26.0" height="18.0" rx="0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<text x="184.0" y="254.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">money spent on oars</text>
+</svg>

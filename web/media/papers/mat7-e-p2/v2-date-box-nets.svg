@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="230" fill="#fff"/>
+<rect x="74.0" y="120.0" width="34.0" height="34.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<path d="M 74.0 120.0 L 108.0 120.0 L 91.0 90.4 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 74.0 120.0 L 74.0 154.0 L 44.4 137.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 108.0 120.0 L 108.0 154.0 L 137.6 137.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="91.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">A</text>
+<rect x="170.0" y="112.0" width="30.0" height="52.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="200.0" y="112.0" width="30.0" height="52.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="230.0" y="112.0" width="30.0" height="52.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<path d="M 200.0 112.0 L 230.0 112.0 L 215.0 85.9 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 200.0 164.0 L 230.0 164.0 L 215.0 190.1 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="215.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">B</text>
+<path d="M 300.0 186.0 L 350.0 186.0 L 325.0 142.7 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 350.0 186.0 L 400.0 186.0 L 375.0 142.7 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 325.0 142.7 L 375.0 142.7 L 350.0 99.4 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 325.0 142.7 L 375.0 142.7 L 350.0 186.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="350.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">C</text>
+<rect x="440.0" y="104.0" width="34.0" height="44.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="474.0" y="104.0" width="22.0" height="44.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="496.0" y="104.0" width="34.0" height="44.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="530.0" y="104.0" width="22.0" height="44.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="474.0" y="70.0" width="22.0" height="34.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<rect x="474.0" y="148.0" width="22.0" height="34.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="496.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">D</text>
+<rect x="610.0" y="112.0" width="34.0" height="34.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<path d="M 610.0 112.0 L 644.0 112.0 L 627.0 79.7 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 610.0 146.0 L 644.0 146.0 L 627.0 178.3 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 610.0 112.0 L 610.0 146.0 L 577.7 129.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 644.0 112.0 L 644.0 146.0 L 676.3 129.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<text x="627.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">E</text>
+</svg>

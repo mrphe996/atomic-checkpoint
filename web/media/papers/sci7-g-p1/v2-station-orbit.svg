@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="470" viewBox="0 0 620 470" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="470" fill="#fff"/>
+<circle cx="260.0" cy="250.0" r="170.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<path d="M 170 190 Q 230 130 300 180 Q 270 260 190 270 Z" fill="#D9EED9" stroke="#287C34" stroke-width="1.5"/>
+<path d="M 300 290 Q 370 270 380 340 Q 320 370 290 340 Z" fill="#D9EED9" stroke="#287C34" stroke-width="1.5"/>
+<circle cx="260.0" cy="250.0" r="180.7" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="244.0" y="64.3" width="32.0" height="10.0" rx="2" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<rect x="230.0" y="60.3" width="12.0" height="18.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.2"/>
+<rect x="278.0" y="60.3" width="12.0" height="18.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.2"/>
+<line x1="300.0" y1="69.3" x2="375.0" y2="69.3" stroke="#DD0035" stroke-width="2.5"/><path d="M 365.1 74.1 L 375.0 69.3 L 365.1 64.5 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="380.0" y="63.3" fill="#DD0035" stroke="none" text-anchor="start" font-size="13" font-weight="400">direction of travel</text>
+<text x="220.0" y="47.3" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">space station</text>
+<text x="200.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">Earth</text>
+<text x="404.5" y="385.5" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">path of the station</text>
+</svg>

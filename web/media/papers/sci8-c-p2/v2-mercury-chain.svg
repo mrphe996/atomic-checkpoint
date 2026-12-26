@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="280" viewBox="0 0 700 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="280" fill="#fff"/>
+<ellipse cx="80" cy="130" rx="26" ry="14" fill="#E3F1E5" stroke="#287C34" stroke-width="2"/>
+<circle cx="80.0" cy="130.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<text x="80.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">one plankton</text>
+<line x1="120.0" y1="130.0" x2="175.0" y2="130.0" stroke="#222222" stroke-width="2.5"/><path d="M 166.0 134.3 L 175.0 130.0 L 166.0 125.7" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="147.0" y="116.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">eaten by</text>
+<path d="M 190 130 C 223.0 100, 272.5 106.0, 300 130 C 272.5 154.0, 223.0 160, 190 130 Z" fill="#E8EEF6" stroke="#222222" stroke-width="2"/>
+<path d="M 300 130 L 319.8 112.0 L 319.8 148.0 Z" fill="#E8EEF6" stroke="#222222" stroke-width="2"/>
+<circle cx="205.4" cy="125.5" r="3.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="225.0" cy="125.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="240.0" cy="135.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="255.0" cy="122.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="268.0" cy="134.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="282.0" cy="126.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="236.0" cy="118.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="252.0" cy="140.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="270.0" cy="118.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<text x="250.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">one sardine</text>
+<line x1="330.0" y1="130.0" x2="385.0" y2="130.0" stroke="#222222" stroke-width="2.5"/><path d="M 376.0 134.3 L 385.0 130.0 L 376.0 125.7" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="357.0" y="116.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="12" font-weight="400">eaten by</text>
+<path d="M 400 130 C 469.0 68, 572.5 80.4, 630 130 C 572.5 179.6, 469.0 192, 400 130 Z" fill="#E8EEF6" stroke="#222222" stroke-width="2"/>
+<path d="M 630 130 L 671.4 92.80000000000001 L 671.4 167.2 Z" fill="#E8EEF6" stroke="#222222" stroke-width="2"/>
+<circle cx="432.2" cy="120.7" r="3.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<circle cx="450.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="458.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="450.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="458.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="450.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="468.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="476.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="468.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="476.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="468.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="486.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="494.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="486.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="494.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="486.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="504.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="512.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="504.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="512.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="504.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="522.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="530.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="522.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="530.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="522.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="540.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="548.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="540.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="548.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="540.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="558.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="566.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="558.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="566.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="558.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="576.0" cy="100.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="584.0" cy="114.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="576.0" cy="128.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="584.0" cy="142.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<circle cx="576.0" cy="156.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<text x="520.0" y="220.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">one tuna</text>
+<circle cx="250.0" cy="252.0" r="3.0" fill="#DD0035" stroke="#DD0035" stroke-width="0.5"/>
+<text x="262.0" y="257.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">= one unit of mercury</text>
+</svg>

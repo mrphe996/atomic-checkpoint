@@ -45,21 +45,24 @@ VIDEOS["7.1"] = [
 ]
 
 QS["7.1"] = {
-    "s7u07v1k1": fill("s7u07v1k1q", O1, "Iron melts at 1538 °C. Is its melting point a physical or a chemical property?", ["physical", "/^\\s*(a\\s+)?physical/i"], "Is melted iron a new substance?", "Physical: melted iron is still iron, so no new substance forms.", skill="Reasoning",
-                       mis=[(["chemical"], "Melting does not make a new substance.")]),
-    "s7u07v1k2": fill("s7u07v1k2q", O1, "A mineral scratches window glass (about 5.5) but not a steel knife (about 6.5). What is its Mohs number?", value(6, "Mohs"), "Between 5.5 and 6.5.", "It must be about 6.", skill="Reasoning"),
+    "s7u07v1k1": fill("s7u07v1k1q", O1, "Iron melts at 1538 °C. Is its melting point a physical or a chemical property?", ["physical", "physical property", "a physical property", "/^\\s*(a\\s+)?physical/i"], "Is melted iron a new substance?", "Physical: melted iron is still iron, so no new substance forms.", skill="Reasoning",
+                       mis=[(["chemical", "chemical property", "a chemical property"], "Melting does not make a new substance.")]),
+    "s7u07v1k2": fill("s7u07v1k2q", O1, "A mineral scratches window glass (about 5.5) but not a steel knife (about 6.5). Which whole number on the Mohs scale fits?", ["6", value(6, "Mohs")[1]], "Between 5.5 and 6.5.", "It is harder than 5.5 and softer than 6.5. The only whole number between them is 6.", skill="Reasoning"),
     "s7u07v1k3": mc("s7u07v1k3q", "M", O1, "A copper coin (Mohs about 3) and window glass (about 5.5) are rubbed together. Predict: which gets scratched?",
                     ("The coin.", "Yes – the harder glass scratches the softer coin."), [("The glass.", "The softer coin cannot scratch harder glass."), ("Both.", "Only the softer one is scratched."), ("Neither.", "The harder one scratches the softer one.")],
                     hint="Harder scratches softer.", reason="Glass (5.5) is harder than copper (3).", skill="Reasoning"),
-    "s7u07v1k4": mt("s7u07v1k4q", "M", O1, "Match each use to the property that makes the material right for it.", [("copper pulled into electrical wires", "ductile, and conducts electricity"), ("a plastic pan handle", "an insulator: heat does not pass through"), ("gold beaten into very thin leaf", "malleable"), ("a glass that shatters when dropped", "brittle")],
-                    hint="Pulled, blocks heat, hammered, shatters.", reason="Materials are chosen for their physical properties.", skill="Application"),
+    "s7u07v1k4": mt("s7u07v1k4q", "M", O1, "Match each use to the property that makes the material right for it.", [("copper pulled into electrical wires", "ductile"), ("aluminium rolled into thin foil", "malleable"), ("a cable that goes round corners", "flexible"), ("a pan that stays solid on a hot cooker", "a high melting point")],
+                    hint="Pulled, rolled, bent, heated.", reason="Ductile: can be stretched into wires. Malleable: can be hammered or rolled into a new shape. Flexible: bends without breaking. A high melting point: stays solid when it is hot.", skill="Application"),
     "s7u07v1k5": mc("s7u07v1k5q", "M", O1, "Which material is best for the inside of an electric cable: copper, glass, rubber or wood?",
                     ("Copper", "Yes – it conducts and is ductile."), [("Glass", "Glass is an insulator and brittle."), ("Rubber", "Rubber is an insulator: it is used for the coat."), ("Wood", "Wood does not conduct and cannot be drawn into wires.")],
                     hint="It must conduct and bend into wires.", reason="Copper is a good conductor and ductile.", skill="Reasoning"),
-    "s7u07v1k6": fill("s7u07v1k6q", O1, "A diamond can scratch steel, but it can shatter when hit hard with a hammer. Is diamond hard, strong, or both?", ["hard", "/^\\s*(it\\s+is\\s+)?(very\\s+)?hard\\b(?!.*(both|and\\s+strong))/i"], "Scratching tests one property; breaking tests another.", "Hard, but not strong: it resists scratching, but it can shatter.", skill="Reasoning",
-                       mis=[(["both", "strong"], "Shattering shows it is not strong. Scratching steel shows it is hard.")]),
-    "s7u07v1k7": mt("s7u07v1k7q", "M", O1, "Match each object to the property it needs most.", [("a saucepan base", "conducts heat well"), ("a bridge cable", "strong"), ("a drill tip", "very hard"), ("a pan handle", "insulator")],
-                    hint="What does each object do?", reason="Function decides the property."),
+    "s7u07v1k6": fill("s7u07v1k6q", O1, "A diamond can scratch steel, but it can shatter when hit hard with a hammer. Is diamond hard, strong, or both?", ["hard", "/^(?!.*\\bboth\\b)(?!.*(?:\\b(?:and|also|too)\\b|[+&,])\\s*(?:also\\s+|it\\s+is\\s+|very\\s+)*strong\\b)(?!\\s*(?:it\\s+is\\s+)?strong\\b).*\\bhard\\b/i"], "Scratching tests one property; breaking tests another.", "Hard, but not strong: it resists scratching, but it can shatter.", skill="Reasoning",
+                       mis=[(["both", "strong"], "Look at the two tests one by one. It scratches steel, but it shatters. Which of the two words fits?")]),
+    "s7u07v1k7": mt("s7u07v1k7q", "M", O1, "Will a solid block of aluminium float or sink in water? Decide, then match.",
+                    [("a solid block of aluminium is dropped into water", "it sinks: it is denser than water"), ("a block of wood is dropped into water", "it floats: it is less dense than water"),
+                     ("the base of a saucepan", "it must conduct heat well"), ("a bridge cable", "it must be strong"), ("a drill tip", "it must be very hard")],
+                    hint="Compare the densities with water: 1 g/cm³. Then ask what each object does.",
+                    reason="Aluminium has a density of 2.7 g/cm³, more than water (1 g/cm³), so a solid block sinks. What an object does decides the property it needs.", skill="Application"),
 }
 
 PRAC["7.1"] = [
@@ -125,7 +128,7 @@ VIDEOS["7.2"] = [
 
 QS["7.2"] = {
     "s7u07v2k1": fill("s7u07v2k1q", O2, "Use the reactivity table. Which would make a ring that stays shiny for years: potassium, iron or gold?", ["gold", "/gold/i"], "Which one hardly reacts at all?", "Gold: it is unreactive, so it does not tarnish or rust.", skill="Application",
-                       mis=[(["iron"], "Iron rusts in air and water."), (["potassium"], "Potassium reacts violently, even with water.")]),
+                       mis=[(["iron"], "Iron rusts in air and water."), (["potassium"], "Potassium reacts violently, even with water.")], data={'head': ['Substance', 'How reactive?'], 'rows': [['potassium', 'very reactive'], ['iron', 'fairly reactive'], ['gold', 'very unreactive']]}),
     "s7u07v2k2": mc("s7u07v2k2q", "M", O2, "Nail A has air and water, B air but no water, C water but no air. Predict: which nails rust?",
                     ("Only A", "Yes – iron needs both oxygen and water."), [("A and B", "B has no water."), ("A and C", "C has no air."), ("All three", "B and C each lack something.")],
                     hint="Rusting needs two things.", reason="Only A has both air (oxygen) and water.", skill="Reasoning"),
@@ -134,8 +137,12 @@ QS["7.2"] = {
     "s7u07v2k4": mc("s7u07v2k4q", "M", O2, "Why do paint and oil stop iron from rusting?",
                     ("They keep air and water away from the iron.", "Yes – a barrier."), [("They make the iron stronger.", "Strength is not the point."), ("They turn the iron into gold.", "They do not change the metal."), ("They heat the iron.", "They are barriers.")],
                     hint="What does iron need to rust?", reason="A barrier stops oxygen and water reaching the iron.", skill="Reasoning"),
-    "s7u07v2k5": fill("s7u07v2k5q", O2, "An iron nail has a mass of 2.0 g. After rusting it has a mass of 2.3 g. Where did the extra mass come from?", ["oxygen from the air", "/oxygen|air|water/i"], "Rust is iron oxide. What joined the iron?", "From the air: oxygen (with water) joined the iron to make rust, iron oxide, so the mass went up.", skill="Reasoning"),
-    "s7u07v2k6": fill("s7u07v2k6q", O2, "Why is argon, and not air, put inside some light bulbs?", ["it is unreactive", "/unreactive|inert|not reactive|does\\s*n[o']t react|won't react|no reaction|stops?.*(react|burn)/i"], "What would the oxygen in air do to the hot wire?", "Argon is unreactive, so the hot wire does not react with it (with air, the oxygen would make it burn out).", skill="Reasoning"),
+    "s7u07v2k5": fill("s7u07v2k5q", O2, "An iron nail has a mass of 2.0 g. After rusting it has a mass of 2.3 g. Where did the extra mass come from?", ["oxygen from the air", "oxygen", "/oxygen|oxigen|\\bair\\b|atmosphere/i"], "Rust is iron oxide. What joined the iron?", "From the air: oxygen (with water) joined the iron to make rust, iron oxide, so the mass went up.", skill="Reasoning"),
+    "s7u07v2k6": fill("s7u07v2k6q", O2, "In air, the hot wire of a light bulb would react with oxygen and burn out. So some bulbs are filled with argon, because argon is ______.",
+                      ["unreactive", "inert", "an unreactive gas", "an inert gas", "a noble gas",
+                       "/^\\s*(?:(?:because\\s+)?(?:it|argon)\\s+is\\s+)?(?:very\\s+|so\\s+)?(?:unreactive|inert|stable|not\\s+(?:very\\s+)?reactive|non[\\s-]*reactive)\\b/i", "/^\\s*(?:because\\s+)?(?:(?:it|argon)\\s+)?(?:does\\s*n[o'’]?t|won['’]?t|will\\s+not|can\\s*not|can['’]?t)\\s+(?:react|burn)/i"],
+                      "The film said the opposite of reactive.", "Argon is unreactive (inert): the hot wire does not react with it. In air, oxygen would make the wire burn out.", skill="Reasoning",
+                      mis=[(["reactive", "very reactive"], "A reactive gas would join with the hot wire, as oxygen does.")]),
     "s7u07v2k7": mt("s7u07v2k7q", "M", O2, "Match each nail from the rusting experiment to what happened.", [("A: air and water", "rusted"), ("B: air, no water", "did not rust: no water"), ("C: water, no air", "did not rust: no oxygen")],
                     hint="Rusting needs both.", reason="Only A had both oxygen and water."),
 }
@@ -202,15 +209,17 @@ QS["7.3"] = {
     "s7u07v3k2": mc("s7u07v3k2q", "M", O3, "A dull, yellow solid is put in a circuit with a bulb. Predict: will the bulb light?",
                     ("No: it is probably a non-metal insulator.", "Yes – sulfur does not conduct."), [("Yes: all solids conduct.", "Many solids are insulators."), ("Yes, brightly.", "Dull solids are usually non-metals."), ("It melts at once.", "It stays solid.")],
                     hint="Dull → metal or non-metal?", reason="Dull, non-conducting → non-metal (sulfur).", skill="Reasoning"),
-    "s7u07v3k3": fill("s7u07v3k3q", O3, "You need a rod made of a non-metal to carry electricity in a circuit. Which should you use: graphite or sulfur?", ["graphite", "/graphite/i"], "Which non-metal is the exception?", "Graphite: it is a form of carbon that conducts electricity, unlike most non-metals.", skill="Application",
-                       mis=[(["sulfur", "sulphur"], "Sulfur, like most non-metals, does not conduct electricity.")]),
-    "s7u07v3k4": fill("s7u07v3k4q", O3, "An element is dull, brittle and does not conduct electricity. Is it a metal or a non-metal?", ["non-metal", "nonmetal", "non metal", "a non-metal", "/non[\\s-]?metal/i"], "Check each property.", "All three are non-metal properties.",
+    "s7u07v3k3": fill("s7u07v3k3q", O3, "Diamond is very hard and graphite is soft. Which element are both of them made of?", ["carbon", "C", "/^\\s*(?:they\\s+are\\s+|both\\s+are\\s+)?(?:both\\s+)?(?:made\\s+of\\s+)?(?:pure\\s+|the\\s+element\\s+)?carbon(?:\\s+atoms?)?(?:,?\\s*\\(?C\\)?)?\\s*\\.?\\s*$/i"],
+                       "It is a non-metal. Its atoms can be joined in different ways.", "Both are pure carbon. Their atoms are joined in different ways, so their properties are very different.",
+                       mis=[(["graphite", "diamond"], "That is one of the two. Which atoms is it made of?")]),
+    "s7u07v3k4": fill("s7u07v3k4q", O3, "An element is dull, brittle and does not conduct electricity. Is it a metal or a non-metal?", ["non-metal", "nonmetal", "non metal", "a non-metal", "not a metal", "/non[\\s-]?metal/i"], "Check each property.", "All three are non-metal properties.",
                       skill="Reasoning", mis=[(["metal", "a metal"], "Metals are shiny, bend and conduct.")]),
     "s7u07v3k5": mc("s7u07v3k5q", "M", O3, "A thick pencil line on paper is connected in a circuit with a buzzer. Predict: does it sound?",
                     ("Yes: pencil lead is graphite, which conducts.", "Yes."), [("No: carbon is a non-metal, so it cannot conduct.", "Graphite is the exception."), ("No: paper blocks it.", "The current flows through the graphite line."), ("Only if the pencil is metal.", "Pencil lead is graphite.")],
                     hint="What is pencil lead made of?", reason="Graphite conducts electricity.", skill="Reasoning"),
-    "s7u07v3k6": fill("s7u07v3k6q", O3, "An element is a liquid at room temperature and conducts electricity well. Which element could it be?", ["mercury", "/mercury|hg/i"], "Which liquid element is a metal?", "Mercury: a metal that is liquid at room temperature.", skill="Reasoning",
-                       mis=[(["bromine"], "Bromine is a liquid, but it is a non-metal and does not conduct well.")]),
+    "s7u07v3k6": fill("s7u07v3k6q", O3, "Why are window frames often made of plastic or aluminium instead of iron? In wet air, iron ______.", ["rusts", "rust", "will rust", "corrodes", "/^(?!.*\\b(?:stops?|prevents?|resists?|proof|free|from|away|rarely|hardly)\\b)(?:(?!\\b(?:not|never|no|cannot)\\b|n[\'’]t\\b).)*?\\b(?:rust(?:s|y|ed|ing)?|corrod\\w*|oxidi[sz]\\w*|reacts?\\s+with\\s+(?:the\\s+)?(?:oxygen|air))\\b/i"],
+                       "What happens to an iron nail that stays outside in the rain?", "Iron rusts when air and water reach it. Plastic and aluminium do not rust, so the frame lasts for years.", skill="Application",
+                       mis=[(["melts", "softens"], "Iron melts only at about 1538 °C. Think of the rain."), (["breaks", "bends", "is weak"], "Iron is strong. Think of what air and rain do to it over the years.")]),
     "s7u07v3k7": mt("s7u07v3k7q", "M", O3, "Match each job to the exception that makes it possible.", [("the liquid in an old thermometer", "mercury: a liquid metal"), ("pencil lead used to complete a circuit", "graphite: a non-metal that conducts"), ("the tip of a glass-cutting tool", "diamond: an extremely hard non-metal")], hint="Liquid, conducts, hard.", reason="Each job uses an exception to the usual metal and non-metal properties.", skill="Application"),
 }
 
@@ -273,18 +282,21 @@ VIDEOS["7.4"] = [
 
 QS["7.4"] = {
     "s7u07v4k1": cloze("s7u07v4k1q", O4, "Complete the sentence.", "In a pure metal the atoms are the same {0}, so the layers can {1} over each other.", [["size"], ["slide", "slip", "move"]], "Look at the neat rows.", "Same size → layers slide."),
-    "s7u07v4k2": mc("s7u07v4k2q", "M", O4, "An alloy's layers contain atoms of a different size. Predict: when pushed hard, what do the layers do?",
-                    ("They hardly move: the different atoms jam them.", "Yes – so the alloy is harder."), [("They slide even more easily.", "Uneven rows resist sliding."), ("They slide the same as before.", "The rows are no longer smooth."), ("The atoms join into a compound.", "Nothing joins in an alloy.")],
-                    hint="Can a row slide past a bump?", reason="Different-sized atoms stop layers sliding.", skill="Reasoning"),
+    "s7u07v4k2": mc("s7u07v4k2q", "M", O4, "Predict: which is easier to bend, a ring of pure gold or a ring of gold mixed with copper?",
+                    ("The ring of pure gold: its layers slide easily.", "Yes – in the other ring, atoms of different sizes are in the way."),
+                    [("The ring of gold and copper: it has two kinds of atoms.", "Two sizes of atoms make the layers uneven. They slide less easily."), ("Both bend just as easily.", "Only one of the two rings has even layers."), ("Neither of them can bend.", "Pure metals are malleable.")],
+                    hint="In which ring are all the atoms the same size?", reason="In pure gold all atoms have the same size, so the layers slide and the ring bends easily.", skill="Reasoning"),
     "s7u07v4k3": mt("s7u07v4k3q", "M", O4, "Match each part of the book model to what it represents.", [("a stack of same-sized books", "a pure metal"), ("a few thick books in the stack", "atoms of a different element"), ("pushing the stack", "a force on the metal")],
                     hint="Books stand for atoms.", reason="The model maps books onto atoms and layers."),
-    "s7u07v4k4": fill("s7u07v4k4q", O4, "A statue must stand outside in the rain for 100 years. Use the table: which alloy is the best choice?", ["bronze", "/bronze|stainless/i"], "Look for strong and resists corrosion.", "Bronze: it is strong and resists corrosion, so it lasts outside for centuries (stainless steel would also resist rust).", skill="Application", mis=[(["steel"], "Plain steel rusts in the rain."), (["brass"], "Brass is used for taps; the table gives bronze for strong, corrosion-proof statues.")]),
-    "s7u07v4k5": mc("s7u07v4k5q", "M", O4, "Which is the best material for kitchen cutlery: pure iron, stainless steel, pure gold or bronze?",
-                    ("stainless steel", "Yes – strong and does not rust."), [("pure iron", "It would rust."), ("pure gold", "Too soft and costly."), ("bronze", "Bronze is fine for statues, but stainless steel is the usual choice for cutlery.")],
-                    hint="Strong, and must not rust in water.", reason="Stainless steel is strong and corrosion-resistant.", skill="Reasoning"),
+    "s7u07v4k4": fill("s7u07v4k4q", O4, "A statue must stand outside in the rain for 100 years. Use the table: which alloy is the best choice?", ["bronze", "/bronze|stainless/i"], "Which property matters most after 100 years of rain?", "Bronze: it is strong and resists corrosion, so it lasts outside for centuries (stainless steel would also resist rust).", skill="Application", mis=[(["/^\\s*(?:(?:plain|normal)\\s+)?steel\\s*$/i"], "Plain steel rusts in the rain."), (["brass"], "Brass is not in the table. Look for an alloy that is strong and that rain does not harm."), (["solder", "sterling silver", "silver"], "Read its row again: what does the table say about rain or rust?"), (["iron"], "Iron rusts in the rain.")], data={'head': ['Alloy', 'Special properties'], 'rows': [['bronze', 'strong, resists corrosion'], ['sterling silver', 'harder than pure silver'], ['solder', 'low melting point'], ['stainless steel', 'strong, shiny, does not rust']]}),
+    "s7u07v4k5": mc("s7u07v4k5q", "M", O4, "Use the particle model: why is an alloy stronger than the pure metal?",
+                    ("Its atoms have different sizes, so the layers cannot slide easily.", "Yes – and in every pair of the chart the alloy is the stronger one."),
+                    [("Its atoms have joined and made a new compound.", "No new substance is made. Look at how the atoms lie in the layers."), ("Its layers are smoother, so they slide more easily.", "Layers that slide easily make a metal soft."),
+                     ("Each atom gets harder when metals are mixed.", "The atoms stay the same. Only the way they are arranged changes.")],
+                    hint="What happens to the neat layers when some atoms are bigger or smaller?", reason="In a pure metal the layers are regular and slide over each other. Atoms of another size make the layers uneven, so a greater force is needed to move them.", skill="Reasoning"),
     "s7u07v4k6": fill("s7u07v4k6q", O4, "18 carat gold and 22 carat gold contain different amounts of gold. What does this show an alloy is: a mixture or a compound?", ["mixture", "a mixture", "/mixture/i"], "Can the amounts in a compound vary?", "A mixture: the amounts can vary, and the metals are not chemically joined.", skill="Reasoning",
                        mis=[(["compound", "a compound"], "A compound always has the same fixed amounts of each element.")]),
-    "s7u07v4k7": mt("s7u07v4k7q", "M", O4, "Match each alloy to a good use.", [("bronze", "statues"), ("brass", "taps"), ("steel", "building frames"), ("stainless steel", "cutlery")], hint="Use the table.", reason="Uses follow properties."),
+    "s7u07v4k7": mt("s7u07v4k7q", "M", O4, "Match each alloy to a good use.", [("bronze", "statues"), ("brass", "taps"), ("steel", "building frames"), ("stainless steel", "cutlery")], hint="Knives and forks are washed every day. Which alloy does not rust?", reason="Uses follow properties."),
 }
 
 PRAC["7.4"] = [
@@ -363,7 +375,7 @@ OLD_71 = [None] * 4 + [   # the old recording, line by line (index = the line nu
           'Two blocks, each one cubic centimetre: one silver and one wood. Which is heavier?',
           'The silver block has a mass of 10.5 grams, but the wood only 0.9 grams.',
           'Density measures how much matter is packed into a space.',
-          'Silver has more atoms in each cubic centimetre, so it is denser than wood.',
+          'For the same volume, silver has more mass than wood, so it is denser.',
           'Very dense materials, like most metals, sink in water, while less dense materials, like wood, float.',
           "So why don't steel ships sink?",
           'Think about all the air inside the hull, which makes the ship as a whole less dense than water.',
@@ -422,7 +434,7 @@ VIDEOS["7.1"] = [
        S(L1(61), *[SHOW("d6", f"{p}{i}", on="Aluminium") for p in "bv" for i in (4, 5, 6)]),
        S(L1(62)),
        S(L1(63), NOTE('Aluminium: float or sink?', R, 170, 540, color=YEL, on='Pause')),
-       ASK("s7u07v1k7", "", 'Match each object to the property it needs most.')),
+       ASK("s7u07v1k7", "", "Will a solid block of aluminium float or sink in water? Match each object to its property.")),
 ]
 
 OLD_72 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
@@ -475,7 +487,7 @@ VIDEOS["7.2"] = [
        S(L2(21, 23), NOTE('pH: 0 acidic · 7 neutral · 14 alkaline', 140, 230, 1000, color=BLUE, on='pH', id='z2')),
        S(L2(24, 25), NOTE('Corrosive: destroys materials and skin', 140, 340, 1000, color=RED, on='Corrosive', id='z3')),
        S(L2(26, 27), NOTE('Toxic: lead, arsenic, mercury', 140, 450, 1000, color=GREY, on='Toxicity', id='z4')),
-       ASK("s7u07v2k3", "", 'Match each substance to its hazard and how to handle it safely.'), ASK("s7u07v2k4", "", 'Why do paint and oil stop iron from rusting?'), ASK("s7u07v2k5", "", 'An iron nail has a mass of 2.0 g. After rusting it has a mass of 2.3 g. Where did the extra mass come from?'), ASK("s7u07v2k6", "", 'Why is argon, and not air, put inside some light bulbs?'), ASK("s7u07v2k7", "", 'Match each nail from the rusting experiment to what happened.')),
+       ASK("s7u07v2k3", "", 'Match each substance to its hazard and how to handle it safely.'), ASK("s7u07v2k4", "", 'Why do paint and oil stop iron from rusting?'), ASK("s7u07v2k5", "", 'An iron nail has a mass of 2.0 g. After rusting it has a mass of 2.3 g. Where did the extra mass come from?'), ASK("s7u07v2k6", "", 'Some light bulbs are filled with argon, because argon is ______.'), ASK("s7u07v2k7", "", 'Match each nail from the rusting experiment to what happened.')),
 ]
 
 OLD_73 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
@@ -515,14 +527,14 @@ VIDEOS["7.3"] = [
        S(L3(7, 8), NOTE('Diamond (carbon): shiny, very hard, high melting point', 140, 120, 1000, color=BLUE, id='x1')),
        S(L3(9, 11), NOTE('Graphite (carbon): <b>conducts</b> electricity', 140, 240, 1000, color=GREY, on='Graphite', id='x2')),
        S(L3(12, 13), NOTE('Atoms joined differently → different properties', 140, 360, 1000, color=GREEN, on='joined', id='x3')),
-       ASK("s7u07v3k3", "", 'You need a rod made of a non-metal to carry electricity in a circuit. Which should you use: graphite or sulfur?'), ASK("s7u07v3k4", "", 'An element is dull, brittle and does not conduct electricity. Is it a metal or a non-metal?'), ASK("s7u07v3k5", "", 'A thick pencil line on paper is connected in a circuit with a buzzer. Predict: does it sound?')),
+       ASK("s7u07v3k3", "", 'Diamond is very hard and graphite is soft. Which element are both of them made of?'), ASK("s7u07v3k4", "", 'An element is dull, brittle and does not conduct electricity. Is it a metal or a non-metal?'), ASK("s7u07v3k5", "", 'A thick pencil line on paper is connected in a circuit with a buzzer. Predict: does it sound?')),
     SC("life", "Matching uses to properties",
        S(L3(14, 16), NOTE('Saucepan: steel base, plastic handle', 140, 120, 1000, color=RED, id='u1')),
        S(L3(17, 18), NOTE('Cable: copper inside, PVC outside', 140, 230, 1000, color=ORANGE, on='cable', id='u2')),
        S(L3(19), NOTE('Pencil: graphite layers slide off', 140, 340, 1000, color=GREY, on='pencil', id='u3')),
        S(L3(20), NOTE('Drill tips: <b>diamond</b>', 140, 450, 1000, color=BLUE, on='drill', id='u4')),
        S(L3(21, 22)),
-       ASK("s7u07v3k6", "", 'An element is a liquid at room temperature and conducts electricity well. Which element could it be?'), ASK("s7u07v3k7", "", 'Match each job to the exception that makes it possible.')),
+       ASK("s7u07v3k6", "", "Why are window frames often made of plastic or aluminium instead of iron?"), ASK("s7u07v3k7", "", 'Match each job to the exception that makes it possible.')),
 ]
 
 OLD_74 = [None] * 1 + [   # the old recording, line by line (index = the line number in the full .srt)
@@ -565,7 +577,7 @@ VIDEOS["7.4"] = [
     SC("idea", "Why alloys are stronger",
        S(L4(1, 3), ART("ar", alloy_rows(), 140, 120, 700), HIDE("ar", "alloy"), PA("ar", "slide", SLIDE_X, 1.2, on="slide")),
        S(L4(4, 6), SHOW("ar", "alloy", on="alloy"), NOTE("Different sizes: the layers <b>can't slide</b>", 140, 400, 1000, color=BLUE, on="can't slide", id='a1')),
-       ASK("s7u07v4k1", "", 'Complete the sentence.'), ASK("s7u07v4k2", "", "An alloy's layers contain atoms of a different size. Predict: when pushed hard, what do the layers do?"),
+       ASK("s7u07v4k1", "", 'Complete the sentence.'), ASK("s7u07v4k2", "", "Predict: which is easier to bend, a ring of pure gold or a ring of gold mixed with copper?"),
        S(L4(7))),
     SC("life", "Alloys we use",
        S(L4(8, 10), NOTE('Bronze: copper + tin · the Bronze Age', 140, 120, 1000, color=ORANGE, id='l1')),
@@ -578,7 +590,7 @@ VIDEOS["7.4"] = [
        S(L4(19), SHOW("as", "p1", on="Pure aluminium"), SHOW("as", "a1", on="five")),
        S(L4(20), SHOW("as", "p2", on="copper"), SHOW("as", "a2", on="Bronze"), SHOW("as", "p3", on="iron"), SHOW("as", "a3", on="steel")),
        S(L4(21, 22), NOTE('Why is the alloy <b>stronger</b>?', R, 170, 540, color=YEL, on='Pause')),
-       ASK("s7u07v4k5", "", 'Which is the best material for kitchen cutlery: pure iron, stainless steel, pure gold or bronze?'), ASK("s7u07v4k6", "", '18 carat gold and 22 carat gold contain different amounts of gold. What does this show an alloy is: a mixture or a compound?'), ASK("s7u07v4k7", "", 'Match each alloy to a good use.')),
+       ASK("s7u07v4k5", "", "Use the particle model: why is an alloy stronger than the pure metal?"), ASK("s7u07v4k6", "", '18 carat gold and 22 carat gold contain different amounts of gold. What does this show an alloy is: a mixture or a compound?'), ASK("s7u07v4k7", "", 'Match each alloy to a good use.')),
     SC("summary", "Your turn to shine",
        S(L4(23), NOTE("Answer each question <b>before</b> you hear the answer.", 200, 200, 880, on="Pause", id="q0")),
        S(L4(24), OUT("q0", at=0.1), NOTE('1. A drill bit scratches a mirror: which property?', 200, 160, 880, color=YEL, id="q1", at=0.4), wait=3),

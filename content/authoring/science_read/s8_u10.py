@@ -128,7 +128,7 @@ READ["10.3"] = L(
       "Slows down (into glass or water) → bends **towards** the normal; speeds up (into air) → **away** from the normal.",
       "Refraction makes pools look shallow and pencils look bent; lenses use it to form images."),
     book=BK(
-        [("refraction", "the bending of light when it passes from one material into another"), ("optical density", "how much a material slows down light"), ("lens", "curved glass or plastic that refracts light")],
+        [("refraction", "the bending of light when it passes from one material into another"), ("optical density (beyond Stage 8)", "how much a material slows down light"), ("lens", "curved glass or plastic that refracts light")],
         [], [],
         [Ex("Explain why light bends when it enters a glass block at an angle.", ans="It slows down in glass; one side of the beam slows first, so it changes direction (towards the normal)."),
          Ex("Draw a ray passing through a glass block, showing the normals.", ans="Bends towards the normal entering, away from the normal leaving; comes out parallel to the incoming ray."),

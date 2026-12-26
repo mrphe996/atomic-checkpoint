@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="390" viewBox="0 0 700 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="390" fill="#fff"/>
+<line x1="120.0" y1="110.0" x2="620.0" y2="110.0" stroke="#222222" stroke-width="5"/>
+<text x="370.0" y="30.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">top rod: the position of its string is not shown</text>
+<line x1="120.0" y1="72.0" x2="620.0" y2="72.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="120.0" y1="65.0" x2="120.0" y2="79.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="620.0" y1="65.0" x2="620.0" y2="79.0" stroke="#222222" stroke-width="1.5"/>
+<text x="370.0" y="64.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">50 cm</text>
+<line x1="620.0" y1="110.0" x2="620.0" y2="230.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="620.0" cy="255.0" r="24.0" fill="#FCE3B0" stroke="#F08A4B" stroke-width="2"/>
+<ellipse cx="620" cy="255" rx="42" ry="9" fill="none" stroke="#F08A4B" stroke-width="2.5" transform="rotate(-15 620 255)"/>
+<text x="620.0" y="305.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Saturn</text>
+<text x="620.0" y="324.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">1.5 N</text>
+<line x1="120.0" y1="110.0" x2="120.0" y2="220.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="30.0" y1="220.0" x2="255.0" y2="220.0" stroke="#222222" stroke-width="4"/>
+<line x1="30.0" y1="240.0" x2="120.0" y2="240.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="30.0" y1="234.0" x2="30.0" y2="246.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="120.0" y1="234.0" x2="120.0" y2="246.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="120.0" y1="240.0" x2="255.0" y2="240.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="255.0" y1="234.0" x2="255.0" y2="246.0" stroke="#222222" stroke-width="1.2"/>
+<text x="71.0" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">12 cm</text>
+<text x="187.5" y="258.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">18 cm</text>
+<line x1="30.0" y1="220.0" x2="30.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<circle cx="30.0" cy="310.0" r="20.0" fill="#EDEDED" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Moon</text>
+<text x="30.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">X</text>
+<line x1="255.0" y1="220.0" x2="255.0" y2="290.0" stroke="#222222" stroke-width="1.5"/>
+<polygon points="255.0,292.0 259.7,305.5 274.0,305.8 262.6,314.5 266.8,328.2 255.0,320.0 243.2,328.2 247.4,314.5 236.0,305.8 250.3,305.5" fill="#DCE8F8" stroke="#0149AF" stroke-width="2"/>
+<text x="255.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">star</text>
+<text x="255.0" y="369.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">0.4 N</text>
+<text x="30.0" y="210.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">lower rod</text>
+<text x="320.0" y="132.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">top rod</text>
+</svg>

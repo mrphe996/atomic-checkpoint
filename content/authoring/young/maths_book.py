@@ -156,7 +156,7 @@ def stage1():
         CK(p_("Look at the Venn diagram. Which circle is the bee in?", "Has wings", ["Lives in water"], fig={"kind": "venn", "sets": ["Has wings", "Lives in water"], "a": ["bird", "bee"], "b": ["fish", "frog"], "ab": []})),
         ("idea", "Count the set", ["Count the names inside one circle to find **how many** are in that set."], None),
         ("mistake", "Read the label", ["Always read the **label** of the circle first. It tells you what the set is."]),
-        CK(n_("How many are in the circle “Lives in water”?", 2, [1, 4], fig={"kind": "venn", "sets": ["Has wings", "Lives in water"], "a": ["bird", "bee"], "b": ["fish", "frog"], "ab": []}))],
+        CK(p_("The duck goes away. How many are in the circle “Lives in water”?", "2", [("1", "Look again. There is more than one name in this circle."), ("4", "That is both circles. Count only the circle “Lives in water”.")], fig={"kind": "venn", "sets": ["Has wings", "Lives in water"], "a": ["bird", "bee"], "b": ["fish", "frog"], "ab": []}))],
         [("Venn diagram", "circles that show sets", "@circle"), ("inside", "in the circle", "@in"), ("label", "the name of a set", "@book"), ("circle", "a round shape", "@circle")],
         [q_venn(), q_venn(), q_property(), q_set()],
         [q_venn(), q_set(), q_carroll()])

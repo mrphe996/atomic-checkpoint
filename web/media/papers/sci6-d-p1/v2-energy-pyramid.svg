@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="312" viewBox="0 0 680 312" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="312" fill="#fff"/>
+<text x="340.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Energy that reaches each level in one day (units)</text>
+<rect x="270.0" y="56.0" width="140.0" height="74.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="88.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">lions</text>
+<text x="340.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">? units</text>
+<rect x="180.0" y="136.0" width="320.0" height="74.0" rx="6" fill="#F4F4F4" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">antelopes</text>
+<text x="340.0" y="192.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">? units</text>
+<rect x="60.0" y="216.0" width="560.0" height="74.0" rx="6" fill="#F3F7EF" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="248.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">grass</text>
+<text x="340.0" y="272.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">300 000 units</text>
+</svg>

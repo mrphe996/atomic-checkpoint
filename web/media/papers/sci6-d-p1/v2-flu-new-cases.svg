@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="372" viewBox="0 0 680 372" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="372" fill="#fff"/>
+<text x="360.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Flu in the boarding house</text>
+<line x1="100.0" y1="300.0" x2="640.0" y2="300.0" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="100.0" y1="276.0" x2="640.0" y2="276.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="252.0" x2="640.0" y2="252.0" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="100.0" y1="228.0" x2="640.0" y2="228.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="204.0" x2="640.0" y2="204.0" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="100.0" y1="180.0" x2="640.0" y2="180.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="156.0" x2="640.0" y2="156.0" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="100.0" y1="132.0" x2="640.0" y2="132.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="108.0" x2="640.0" y2="108.0" stroke="#9A9A9A" stroke-width="1"/>
+<line x1="100.0" y1="84.0" x2="640.0" y2="84.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="60.0" x2="640.0" y2="60.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="92.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="92.0" y="257.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">2</text>
+<text x="92.0" y="209.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">4</text>
+<text x="92.0" y="161.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">6</text>
+<text x="92.0" y="113.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">8</text>
+<text x="92.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<rect x="113.5" y="276.0" width="40.5" height="24.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="133.8" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1</text>
+<rect x="181.0" y="252.0" width="40.5" height="48.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="201.2" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2</text>
+<rect x="248.5" y="180.0" width="40.5" height="120.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="268.8" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">3</text>
+<rect x="316.0" y="84.0" width="40.5" height="216.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="336.2" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">4</text>
+<rect x="383.5" y="108.0" width="40.5" height="192.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="403.8" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<rect x="451.0" y="204.0" width="40.5" height="96.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="471.2" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">6</text>
+<rect x="518.5" y="252.0" width="40.5" height="48.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="538.8" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">7</text>
+<rect x="586.0" y="300.0" width="40.5" height="0.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="606.2" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<line x1="100.0" y1="300.0" x2="640.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="300.0" x2="100.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="370.0" y="349.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">day</text>
+<text x="56.6" y="180.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 56.6 180.0)">number of pupils who became ill</text>
+</svg>

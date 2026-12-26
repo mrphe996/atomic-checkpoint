@@ -65,7 +65,7 @@ NOTES[(8, "8.1")] = L(
       "Convert with 10x or 100x and subtract.",
       "Simplify the final fraction."),
     stops=[
-        (0, mcq("m9u08s1k01", "Before you read on: 10 ÷ 6 recurs because …", [("6 has a factor 3", True, ""), ("6 is even", False, "")], "", "")),
+        (0, mcq("m9u08s1k01", "Before you go on: 10 ÷ 6 recurs because …", [("6 has a factor 3", True, ""), ("6 is even", False, "")], "", "")),
         (4, mcq("m9u08s1k02", "1/40 …", [("terminates", True, ""), ("recurs", False, "")], "", "")),
         (9, fr("m9u08s1k03", "0.4545… as a fraction?", 5, 11, "", "")),
         (14, mcq("m9u08s1k04", "Quick check: 1/12 …", [("recurs", True, ""), ("terminates", False, "")], "", "")),
@@ -167,7 +167,7 @@ NOTES[(8, "8.2")] = L(
       "Estimate first.",
       "Simplify at the end."),
     stops=[
-        (0, fr("m9u08s2k01", "Before you read on: total flour (cups)?", 121, 24, "", "")),
+        (0, fr("m9u08s2k01", "A cake recipe needs 1 3/4 cups of flour. You make it 2 1/2 times and use another 2/3 of a cup to dust the table. How many cups of flour do you use altogether?", 121, 24, "Multiply first: 7/4 × 5/2. Then add.", "First 1 3/4 × 2 1/2, then + 2/3: together 121/24, which is 5 1/24 cups.", errs=[(35 / 8, "Add the 2/3 of a cup for the table, too.")])),
         (4, fr("m9u08s2k02", "7/4 × 5/2?", 35, 8, "", "")),
         (9, fr("m9u08s2k03", "(2/3 + 1/6) ÷ 1/2?", 5, 3, "", "")),
         (14, fr("m9u08s2k04", "Quick check: 1 − 1/2 × 1/2?", 3, 4, "", "")),
@@ -269,7 +269,7 @@ NOTES[(8, "8.3")] = L(
       "Multiply tops and bottoms.",
       "Only cancel in multiplication."),
     stops=[
-        (0, fr("m9u08s3k01", "Before you read on: reseeded fraction of an acre?", 1, 4, "", "")),
+        (0, fr("m9u08s3k01", "A garden is 15/16 of an acre. 8/9 of it is lawn, and 3/10 of the lawn is reseeded. What fraction of an acre is reseeded?", 1, 4, "“Of” means multiply. Cancel before you multiply.", "15/16 × 8/9 × 3/10 = 1/4.", errs=[(5 / 6, "That is the whole lawn. Only 3/10 of it is reseeded.")])),
         (4, fr("m9u08s3k02", "18 × 5/12?", 15, 2, "", "")),
         (9, fr("m9u08s3k03", "2⅔ × 1⅛?", 3, 1, "", "")),
         (14, fr("m9u08s3k04", "Quick check: 6/7 × 7/12?", 1, 2, "", "")),
@@ -328,7 +328,7 @@ NOTES[(8, "8.4")] = L(
       "Cancel only after changing ÷ to ×."),
     I("Why it works",
       "Dividing by ⅝ asks 'how many ⅝s fit?'. Dividing by any number b is the same as multiplying by 1/b, and 1 ÷ ⅝ = 8/5.",
-      "Check: 12 × ⅝ = 60/8 = 7½ ✓. Dividing by a fraction less than 1 gives a bigger answer."),
+      "Check: 12 × ⅝ = 60/8 = 7½ ✓. Dividing a positive number by a fraction between 0 and 1 makes it bigger."),
     Y("Divide",
       fr("m9u08s4t02", "Work out 3/4 ÷ 3/8.", 2, 1, "3/4 × 8/3.", "2.")),
     M("How do I divide fractions?",
@@ -371,7 +371,7 @@ NOTES[(8, "8.4")] = L(
       "Improper fractions first.",
       "Check by multiplying."),
     stops=[
-        (0, num("m9u08s4k01", "Before you read on: number of bows?", 12, "", "")),
+        (0, num("m9u08s4k01", "A craft shop has 7 1/2 metres of ribbon. Each bow needs 5/8 of a metre. How many bows can be made?", 12, "Divide 7 1/2 by 5/8.", "15/2 × 8/5 = 12.", errs=[(4.6875, "That is 7 1/2 × 5/8. How many times does 5/8 fit into 7 1/2?")])),
         (4, mcq("m9u08s4k02", "To divide by 5/8, multiply by …", [("8/5", True, ""), ("5/8", False, "")], "", "")),
         (9, fr("m9u08s4k03", "4/5 ÷ 6?", 2, 15, "", "")),
         (14, num("m9u08s4k04", "Quick check: 9 ÷ 3/4?", 12, "", "")),
@@ -470,7 +470,7 @@ NOTES[(8, "8.5")] = L(
       "Swap decimals for fractions.",
       "Compensate near round numbers."),
     stops=[
-        (0, num("m9u08s5k01", "Before you read on: 4.7 × 9 + 4.7?", 47, "", "")),
+        (0, num("m9u08s5k01", "Before you go on: 4.7 × 9 + 4.7?", 47, "", "")),
         (4, num("m9u08s5k02", "0.125 × 64?", 8, "", "")),
         (9, num("m9u08s5k03", "3.99 × 6?", 23.94, "", "")),
         (14, num("m9u08s5k04", "Quick check: 0.5 × 88?", 44, "", "")),

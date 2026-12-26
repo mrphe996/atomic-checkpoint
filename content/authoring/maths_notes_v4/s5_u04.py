@@ -66,8 +66,8 @@ NOTES[(4, "4.1")] = L(
       "Works for words and numbers.",
       "Tallest bar = mode."),
     stops=[
-        (0, num("m5u04s1k01", "Before you read on: size to order?", 5, "", "")),
-        (4, num("m5u04s1k02", "How many pairs of size 4?", 2, "", "")),
+        (0, num("m5u04s1k01", "A shop sold trainers in these sizes: 4, 5, 5, 6, 5, 3, 4, 5, 6, 7. The manager can order more of only one size. Which size should she choose?", 5, "Which size did most people buy?", "Size 5 was sold 4 times, more often than any other size.", errs=[(4, "Size 4 was sold only 2 times."), (7, "7 is the biggest size. Which one was sold most often?")])),
+        (4, num("m5u04s1k02", "The bar chart shows the trainers a shop sold. How many pairs of size 4 were sold?", 2, "Find size 4 under the bars. How high is its bar?", "The bar of size 4 goes up to 2.", errs=[(4, "4 is the size. How high is its bar?")], fig={'kind': 'barchart', 'labels': ['3', '4', '5', '6', '7'], 'values': [1, 2, 4, 2, 1], 'ymax': 5, 'step': 1, 'ylabel': 'Pairs sold', 'xlabel': 'Size'})),
         (9, mcq("m5u04s1k03", "2, 2, 3, 3, 4 has …", [("two modes", True, ""), ("no mode", False, "")], "", "")),
         (14, mcq("m5u04s1k04", "Quick check: 1, 2, 3 has …", [("no mode", True, ""), ("mode 2", False, "")], "", "")),
     ],
@@ -167,7 +167,7 @@ NOTES[(4, "4.2")] = L(
       "Even number of values → halfway between the middle two.",
       "Not changed much by one extreme value."),
     stops=[
-        (0, num("m5u04s2k01", "Before you read on: middle time?", 18, "", "")),
+        (0, num("m5u04s2k01", "Seven children run 100 metres. Their times in seconds are 18, 15, 21, 16, 19, 17 and 25. Which time is in the middle?", 18, "First put the times in order, the smallest first.", "15, 16, 17, 18, 19, 21, 25: the middle one is 18.", errs=[(16, "Put the times in order first.")])),
         (4, num("m5u04s2k02", "How many values are on each side of the median of 7 values?", 3, "", "")),
         (9, num("m5u04s2k03", "Median of 3, 5, 8, 10?", 6.5, "", "")),
         (14, num("m5u04s2k04", "Quick check: median of 1, 2, 3?", 2, "", "")),

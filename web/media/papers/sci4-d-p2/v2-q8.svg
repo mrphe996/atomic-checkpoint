@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="300" fill="#fff"/>
+<path d="M 0 0 L 600 0 L 600 40 Q 450 70 300 45 Q 150 80 0 40 Z" fill="#555555" stroke="#222222" stroke-width="2"/>
+<line x1="0.0" y1="265.0" x2="600.0" y2="265.0" stroke="#222222" stroke-width="2"/>
+<circle cx="110.0" cy="110.0" r="24.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="88.0" y="135.0" width="44.0" height="75.0" rx="8" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+<line x1="98.0" y1="210.0" x2="92.0" y2="265.0" stroke="#222222" stroke-width="4"/>
+<line x1="122.0" y1="210.0" x2="128.0" y2="265.0" stroke="#222222" stroke-width="4"/>
+<rect x="520.0" y="150.0" width="60.0" height="14.0" rx="0" fill="#555555" stroke="#222222" stroke-width="1.5"/>
+<path d="M 528.0 130.0 L 562.0 120.0 L 568.0 140.0 L 536.0 150.0 Z" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<rect x="290.0" y="130.0" width="20.0" height="135.0" rx="0" fill="#C97B52" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="118.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">book</text>
+<path d="M 440 265 L 440 240 L 465 240 Q 500 250 500 265 Z" fill="#8A8A8A" stroke="#222222" stroke-width="2"/>
+<text x="470.0" y="288.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">shoe</text>
+<text x="60.0" y="90.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">Ama</text>
+<text x="550.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">torch</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="190" viewBox="0 0 740 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="190" fill="#fff"/>
+<line x1="70.0" y1="130.0" x2="670.0" y2="130.0" stroke="#222222" stroke-width="3"/>
+<line x1="70.0" y1="118.0" x2="70.0" y2="142.0" stroke="#222222" stroke-width="2"/>
+<line x1="130.0" y1="123.0" x2="130.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="190.0" y1="123.0" x2="190.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="250.0" y1="123.0" x2="250.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="310.0" y1="123.0" x2="310.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="370.0" y1="118.0" x2="370.0" y2="142.0" stroke="#222222" stroke-width="2"/>
+<line x1="430.0" y1="123.0" x2="430.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="490.0" y1="123.0" x2="490.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="550.0" y1="123.0" x2="550.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="610.0" y1="123.0" x2="610.0" y2="137.0" stroke="#222222" stroke-width="2"/>
+<line x1="670.0" y1="118.0" x2="670.0" y2="142.0" stroke="#222222" stroke-width="2"/>
+<text x="70.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">impossible</text>
+<text x="370.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">even chance</text>
+<text x="670.0" y="166.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">certain</text>
+<line x1="610.0" y1="68.0" x2="610.0" y2="114.0" stroke="#DD0035" stroke-width="3"/><path d="M 605.2 104.1 L 610.0 114.0 L 614.8 104.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="610.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">A</text>
+<line x1="250.0" y1="68.0" x2="250.0" y2="114.0" stroke="#DD0035" stroke-width="3"/><path d="M 245.2 104.1 L 250.0 114.0 L 254.8 104.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="250.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">B</text>
+<line x1="130.0" y1="68.0" x2="130.0" y2="114.0" stroke="#DD0035" stroke-width="3"/><path d="M 125.2 104.1 L 130.0 114.0 L 134.8 104.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="130.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">C</text>
+<line x1="370.0" y1="68.0" x2="370.0" y2="114.0" stroke="#DD0035" stroke-width="3"/><path d="M 365.2 104.1 L 370.0 114.0 L 374.8 104.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="370.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">D</text>
+<line x1="490.0" y1="68.0" x2="490.0" y2="114.0" stroke="#DD0035" stroke-width="3"/><path d="M 485.2 104.1 L 490.0 114.0 L 494.8 104.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="490.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">E</text>
+</svg>

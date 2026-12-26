@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="345" viewBox="0 0 740 345" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="345" fill="#fff"/>
+<path d="M 90 170 L 100 270 Q 102 284 116 284 L 444 284 Q 458 284 460 270 L 470 170" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 92 190 L 100 270 Q 102 282 116 282 L 444 282 Q 458 282 460 270 L 468 190 Z" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="92.0" y1="190.0" x2="468.0" y2="190.0" stroke="#0149AF" stroke-width="2"/>
+<path d="M 165 270 L 165 150 C 165 120 191 120 191 98 L 219 98 C 219 120 245 120 245 150 L 245 270 Z" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="167.0" y="170.0" width="76.0" height="98.0" rx="0" fill="#F3EAD3" stroke="none" stroke-width="0"/>
+<line x1="167.0" y1="170.0" x2="243.0" y2="170.0" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 188 98 L 188 86 C 188 74 222 74 222 86 L 222 98 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="205.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">A</text>
+<path d="M 315 270 L 315 150 C 315 120 341 120 341 98 L 369 98 C 369 120 395 120 395 150 L 395 270 Z" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="317.0" y="170.0" width="76.0" height="98.0" rx="0" fill="#F3EAD3" stroke="none" stroke-width="0"/>
+<line x1="317.0" y1="170.0" x2="393.0" y2="170.0" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 338 98 L 338 86 C 338 74 372 74 372 86 L 372 98 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="355.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">B</text>
+<text x="205.0" y="310.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">A: dried yeast added</text>
+<text x="355.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">B: baking powder added</text>
+<line x1="557.0" y1="145.0" x2="395.0" y2="210.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="395.0" cy="210.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="150.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">warm sugar water</text>
+<line x1="557.0" y1="231.0" x2="466.0" y2="236.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="466.0" cy="236.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">bowl of warm water</text>
+<line x1="557.0" y1="65.0" x2="372.0" y2="92.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="372.0" cy="92.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="566.0" y="70.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">balloon</text>
+</svg>

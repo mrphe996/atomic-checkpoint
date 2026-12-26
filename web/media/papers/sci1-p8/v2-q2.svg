@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="140" viewBox="0 0 520 140" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="140" fill="#fff"/>
+<line x1="15.0" y1="105.0" x2="505.0" y2="105.0" stroke="#222222" stroke-width="3"/>
+<svg x="37" y="43" width="66" height="66" viewBox="0 0 120 120"><ellipse fill="#000" opacity=".15" cx="60" cy="108" rx="22" ry="5" style="animation:artShadow 1.2s cubic-bezier(.4,0,.6,1) 0s infinite;transform-origin:50% 50%"/>
+      <g style="animation:artBall 1.2s cubic-bezier(.4,0,.6,1) 0s infinite;transform-origin:50% 100%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" cx="60" cy="82" r="24"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(255,216,77)" d="M36 82a24 24 0 0 0 48 0z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60 58v48"/></g></svg>
+<line x1="112.0" y1="76.0" x2="145.0" y2="76.0" stroke="#1F5FBF" stroke-width="4"/><path d="M 136.9 79.9 L 145.0 76.0 L 136.9 72.1 Z" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1"/>
+<rect x="210.0" y="60.0" width="60.0" height="45.0" rx="0" fill="#E3BC86" stroke="#222222" stroke-width="2.5"/>
+<line x1="280.0" y1="82.0" x2="315.0" y2="82.0" stroke="#1F5FBF" stroke-width="4"/><path d="M 306.9 85.9 L 315.0 82.0 L 306.9 78.1 Z" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1"/>
+<svg x="365" y="34" width="90" height="90" viewBox="0 0 120 120"><g style="animation:artDrive 2.4s ease-in-out 0s infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(62,123,214)" d="M14 82V66l12-4 12-18h40l14 18 14 4v16z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(191,232,255)" d="M44 48h14v14H34zM64 48h12l10 14H64z"/>
+      <g style="animation:artSpin 0.8s linear 0s infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#333" cx="36" cy="84" r="11"/><circle fill="#ccc" cx="36" cy="84" r="4"/><path stroke="#ccc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M36 75v18"/></g><g style="animation:artSpin 0.8s linear 0s infinite;transform-origin:50% 50%"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#333" cx="86" cy="84" r="11"/><circle fill="#ccc" cx="86" cy="84" r="4"/><path stroke="#ccc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M86 75v18"/></g></g>
+      <path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M6 98h108"/></svg>
+<line x1="462.0" y1="79.0" x2="500.0" y2="79.0" stroke="#1F5FBF" stroke-width="4"/><path d="M 491.9 82.9 L 500.0 79.0 L 491.9 75.1 Z" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1"/>
+<text x="70.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">K</text>
+<text x="240.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">L</text>
+<text x="410.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">M</text>
+</svg>

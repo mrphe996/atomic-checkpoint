@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="280" viewBox="0 0 620 280" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="280" fill="#fff"/>
+<rect x="120.0" y="30.0" width="70.0" height="92.0" rx="8" fill="#FFFFFF" stroke="#0149AF" stroke-width="3"/>
+<text x="155.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="44" font-weight="700">3</text>
+<rect x="220.0" y="30.0" width="70.0" height="92.0" rx="8" fill="#FFFFFF" stroke="#0149AF" stroke-width="3"/>
+<text x="255.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="44" font-weight="700">4</text>
+<rect x="320.0" y="30.0" width="70.0" height="92.0" rx="8" fill="#FFFFFF" stroke="#0149AF" stroke-width="3"/>
+<text x="355.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="44" font-weight="700">6</text>
+<rect x="420.0" y="30.0" width="70.0" height="92.0" rx="8" fill="#FFFFFF" stroke="#0149AF" stroke-width="3"/>
+<text x="455.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="44" font-weight="700">8</text>
+<rect x="170.0" y="180.0" width="52.0" height="68.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="232.0" y="180.0" width="52.0" height="68.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="294.0" y="180.0" width="52.0" height="68.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="378.0" y="227.0" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">×</text>
+<rect x="410.0" y="180.0" width="52.0" height="68.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

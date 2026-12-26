@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="340" viewBox="0 0 660 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="340" fill="#fff"/>
+<rect x="20.0" y="20.0" width="620.0" height="300.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="250.0" cy="170.0" r="120.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="410.0" cy="170.0" r="120.0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<circle cx="250.0" cy="170.0" r="120.0" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<text x="190.0" y="40.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">divisible by 4</text>
+<text x="470.0" y="40.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="16" font-weight="700">divisible by 8</text>
+<text x="185.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">W</text>
+<text x="330.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">X</text>
+<text x="475.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">Y</text>
+<text x="590.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="700">Z</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="330" fill="#fff"/>
+<rect x="20.0" y="20.0" width="220.0" height="145.0" rx="8" fill="#FAFAFA" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="140.0" cy="86.0" rx="21.0" ry="14.0" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<path d="M 123.2 83.2 Q 124.6 98.6 141.4 99.3 Q 133.0 88.8 128.8 77.6 Z" fill="#F08A4B" stroke="none" stroke-width="0"/>
+<circle cx="119.0" cy="74.8" r="9.1" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<circle cx="116.2" cy="72.7" r="1.4" fill="#222222" stroke="#222222" stroke-width="0.5"/>
+<path d="M 109.9 73.4 L 102.2 75.5 L 109.9 77.6 Z" fill="#555555" stroke="#222222" stroke-width="1"/>
+<path d="M 158.2 83.2 L 175.0 84.6 L 158.2 90.2 Z" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<line x1="137.2" y1="99.3" x2="135.8" y2="107.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="144.2" y1="99.3" x2="142.8" y2="107.0" stroke="#222222" stroke-width="1.5"/>
+<text x="34.0" y="44.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">A</text>
+<text x="130.0" y="152.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">robin</text>
+<rect x="255.0" y="20.0" width="220.0" height="145.0" rx="8" fill="#FAFAFA" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="375.0" cy="86.0" rx="34.5" ry="23.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="340.5" cy="67.6" r="14.9" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="335.9" cy="64.2" r="2.3" fill="#FFFFFF" stroke="#222222" stroke-width="0.5"/>
+<path d="M 325.6 65.3 L 312.9 68.8 L 325.6 72.2 Z" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<path d="M 404.9 81.4 L 432.5 83.7 L 404.9 92.9 Z" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<line x1="370.4" y1="107.8" x2="368.1" y2="120.5" stroke="#222222" stroke-width="1.5"/>
+<line x1="381.9" y1="107.8" x2="379.6" y2="120.5" stroke="#222222" stroke-width="1.5"/>
+<text x="269.0" y="44.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">B</text>
+<text x="365.0" y="152.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">male blackbird</text>
+<rect x="490.0" y="20.0" width="220.0" height="145.0" rx="8" fill="#FAFAFA" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="610.0" cy="86.0" rx="31.5" ry="21.0" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<path d="M 584.8 81.8 Q 586.9 104.9 612.1 106.0 Q 599.5 90.2 593.2 73.4 Z" fill="#F4E9CF" stroke="none" stroke-width="0"/>
+<circle cx="591.1" cy="88.1" r="1.9" fill="#4A3A2A" stroke="none" stroke-width="0"/>
+<circle cx="597.4" cy="95.5" r="1.9" fill="#4A3A2A" stroke="none" stroke-width="0"/>
+<circle cx="589.0" cy="96.5" r="1.9" fill="#4A3A2A" stroke="none" stroke-width="0"/>
+<circle cx="601.6" cy="100.7" r="1.9" fill="#4A3A2A" stroke="none" stroke-width="0"/>
+<circle cx="595.3" cy="82.8" r="1.9" fill="#4A3A2A" stroke="none" stroke-width="0"/>
+<circle cx="578.5" cy="69.2" r="13.7" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<circle cx="574.3" cy="66.0" r="2.1" fill="#222222" stroke="#222222" stroke-width="0.5"/>
+<path d="M 564.9 67.1 L 553.3 70.2 L 564.9 73.4 Z" fill="#555555" stroke="#222222" stroke-width="1"/>
+<path d="M 637.3 81.8 L 662.5 83.9 L 637.3 92.3 Z" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<line x1="605.8" y1="106.0" x2="603.7" y2="117.5" stroke="#222222" stroke-width="1.5"/>
+<line x1="616.3" y1="106.0" x2="614.2" y2="117.5" stroke="#222222" stroke-width="1.5"/>
+<text x="504.0" y="44.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">C</text>
+<text x="600.0" y="152.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">song thrush</text>
+<rect x="20.0" y="180.0" width="220.0" height="145.0" rx="8" fill="#FAFAFA" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="140.0" cy="246.0" rx="24.0" ry="16.0" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<line x1="140.0" y1="236.4" x2="144.8" y2="242.8" stroke="#4A3A2A" stroke-width="1.4"/>
+<line x1="146.4" y1="236.4" x2="151.2" y2="242.8" stroke="#4A3A2A" stroke-width="1.4"/>
+<line x1="152.8" y1="236.4" x2="157.6" y2="242.8" stroke="#4A3A2A" stroke-width="1.4"/>
+<circle cx="116.0" cy="233.2" r="10.4" fill="#9A9A9A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 106.4 231.6 Q 116.0 218.8 125.6 231.6 Z" fill="#9A9A9A" stroke="#222222" stroke-width="1"/>
+<circle cx="112.8" cy="230.8" r="1.6" fill="#222222" stroke="#222222" stroke-width="0.5"/>
+<path d="M 105.6 231.6 L 96.8 234.0 L 105.6 236.4 Z" fill="#555555" stroke="#222222" stroke-width="1"/>
+<path d="M 160.8 242.8 L 180.0 244.4 L 160.8 250.8 Z" fill="#9C7B55" stroke="#222222" stroke-width="1.5"/>
+<line x1="136.8" y1="261.2" x2="135.2" y2="270.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="144.8" y1="261.2" x2="143.2" y2="270.0" stroke="#222222" stroke-width="1.5"/>
+<text x="34.0" y="204.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">D</text>
+<text x="130.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">house sparrow</text>
+<rect x="255.0" y="180.0" width="220.0" height="145.0" rx="8" fill="#FAFAFA" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="375.0" cy="246.0" rx="18.0" ry="12.0" fill="#8DBF7A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 360.6 243.6 Q 361.8 256.8 376.2 257.4 Q 369.0 248.4 365.4 238.8 Z" fill="#F2D33A" stroke="none" stroke-width="0"/>
+<circle cx="357.0" cy="236.4" r="7.8" fill="#0149AF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 349.8 235.2 Q 357.0 225.6 364.2 235.2 Z" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<circle cx="354.6" cy="234.6" r="1.2" fill="#222222" stroke="#222222" stroke-width="0.5"/>
+<path d="M 349.2 235.2 L 342.6 237.0 L 349.2 238.8 Z" fill="#555555" stroke="#222222" stroke-width="1"/>
+<path d="M 390.6 243.6 L 405.0 244.8 L 390.6 249.6 Z" fill="#8DBF7A" stroke="#222222" stroke-width="1.5"/>
+<line x1="372.6" y1="257.4" x2="371.4" y2="264.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="378.6" y1="257.4" x2="377.4" y2="264.0" stroke="#222222" stroke-width="1.5"/>
+<text x="269.0" y="204.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">E</text>
+<text x="365.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">blue tit</text>
+<rect x="490.0" y="180.0" width="220.0" height="145.0" rx="8" fill="#FAFAFA" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="610.0" cy="246.0" rx="34.5" ry="23.0" fill="#5E4630" stroke="#222222" stroke-width="1.5"/>
+<circle cx="575.5" cy="227.6" r="14.9" fill="#5E4630" stroke="#222222" stroke-width="1.5"/>
+<circle cx="570.9" cy="224.2" r="2.3" fill="#222222" stroke="#222222" stroke-width="0.5"/>
+<path d="M 560.5 225.3 L 547.9 228.8 L 560.5 232.2 Z" fill="#555555" stroke="#222222" stroke-width="1"/>
+<path d="M 639.9 241.4 L 667.5 243.7 L 639.9 252.9 Z" fill="#5E4630" stroke="#222222" stroke-width="1.5"/>
+<line x1="605.4" y1="267.9" x2="603.1" y2="280.5" stroke="#222222" stroke-width="1.5"/>
+<line x1="616.9" y1="267.9" x2="614.6" y2="280.5" stroke="#222222" stroke-width="1.5"/>
+<text x="504.0" y="204.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">F</text>
+<text x="600.0" y="312.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">female blackbird</text>
+</svg>

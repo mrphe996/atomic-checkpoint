@@ -64,7 +64,7 @@ NOTES[(6, "6.1")] = L(
       "Questions must be clear and not leading.",
       "Response boxes: complete, no overlaps; pilot first."),
     stops=[
-        (0, mcq("m8u06s1k01", "Before you read on: which data would help answer the canteen question?", [("portions eaten AND year group for each student", True, ""), ("only the canteen menu", False, "")], "", "")),
+        (0, mcq("m8u06s1k01", "Before you go on: which data would help answer the canteen question?", [("portions eaten AND year group for each student", True, ""), ("only the canteen menu", False, "")], "", "")),
         (4, mcq("m8u06s1k02", "Data you collect yourself is …", [("primary", True, ""), ("secondary", False, "")], "", "")),
         (9, mcq("m8u06s1k03", "Which is a problem with 'Do you eat a lot of fruit?'", [("'a lot' is vague", True, ""), ("it is too short", False, "")], "", "")),
         (14, mcq("m8u06s1k04", "Quick check: testing a questionnaire first is a …", [("pilot", True, ""), ("sample", False, "")], "", "")),
@@ -164,7 +164,7 @@ NOTES[(6, "6.2")] = L(
       "Biased samples leave groups out.",
       "Bigger samples are more reliable but cost more."),
     stops=[
-        (0, mcq("m8u06s2k01", "Before you read on: asking all 1200 in one week is …", [("possible but slow – a sample is more practical", True, ""), ("the only correct method", False, "")], "", "")),
+        (0, mcq("m8u06s2k01", "Before you go on: asking all 1200 in one week is …", [("possible but slow – a sample is more practical", True, ""), ("the only correct method", False, "")], "", "")),
         (4, mcq("m8u06s2k02", "Asking your friends is …", [("convenience sampling", True, ""), ("random sampling", False, "")], "", "")),
         (9, num("m8u06s2k03", "Stratified sample of 30 from 200 boys and 100 girls: boys?", 20, "", "20.")),
         (14, mcq("m8u06s2k04", "Quick check: a sample of 8 is …", [("likely to be unreliable", True, ""), ("very reliable", False, "")], "", "")),

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="145" viewBox="0 0 480 145" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="480" height="145" fill="#fff"/>
+<line x1="40.0" y1="80.0" x2="440.0" y2="80.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="40.0" y1="80.0" x2="40.0" y2="56.0" stroke="#222222" stroke-width="1.5"/>
+<text x="40.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">23</text>
+<line x1="60.0" y1="80.0" x2="60.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="80.0" y1="80.0" x2="80.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="100.0" y1="80.0" x2="100.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="120.0" y1="80.0" x2="120.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="140.0" y1="80.0" x2="140.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="160.0" y1="80.0" x2="160.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="180.0" y1="80.0" x2="180.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="200.0" y1="80.0" x2="200.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="220.0" y1="80.0" x2="220.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="240.0" y1="80.0" x2="240.0" y2="56.0" stroke="#222222" stroke-width="1.5"/>
+<text x="240.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">24</text>
+<line x1="260.0" y1="80.0" x2="260.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="280.0" y1="80.0" x2="280.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="300.0" y1="80.0" x2="300.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="320.0" y1="80.0" x2="320.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="340.0" y1="80.0" x2="340.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="360.0" y1="80.0" x2="360.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="380.0" y1="80.0" x2="380.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="400.0" y1="80.0" x2="400.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="420.0" y1="80.0" x2="420.0" y2="68.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="440.0" y1="80.0" x2="440.0" y2="56.0" stroke="#222222" stroke-width="1.5"/>
+<text x="440.0" y="105.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">25</text>
+<line x1="380.0" y1="15.0" x2="380.0" y2="66.0" stroke="#DD0035" stroke-width="3"/><path d="M 376.1 57.9 L 380.0 66.0 L 383.9 57.9 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="240.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">metres</text>
+</svg>

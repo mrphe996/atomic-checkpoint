@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="272" viewBox="0 0 760 272" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="272" fill="#fff"/>
+<path d="M 30 120 C 60 90 90 150 120 120 C 140 100 160 110 170 122 C 160 132 140 130 122 134 C 92 164 58 106 34 132 Z" fill="#D9EED9" stroke="#287C34" stroke-width="2"/>
+<circle cx="158.0" cy="118.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 250 70 C 268 56 290 62 290 80 C 290 90 284 96 282 100 C 300 112 302 140 290 158 C 282 170 282 184 292 192 C 302 200 300 214 288 216 C 276 218 270 206 278 200 C 284 196 282 190 276 186 C 262 176 260 160 266 146 C 272 132 268 116 262 108 C 256 100 252 92 252 86 L 214 88 L 214 78 L 250 76 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<circle cx="268.0" cy="74.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="445.0" y1="120.0" x2="457.0" y2="120.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="443.4" y1="129.6" x2="454.9" y2="132.7" stroke="#222222" stroke-width="1.8"/>
+<line x1="438.7" y1="138.4" x2="448.7" y2="144.3" stroke="#222222" stroke-width="1.8"/>
+<line x1="431.2" y1="145.7" x2="439.1" y2="154.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="421.6" y1="150.9" x2="426.6" y2="160.9" stroke="#222222" stroke-width="1.8"/>
+<line x1="410.7" y1="153.7" x2="412.4" y2="164.5" stroke="#222222" stroke-width="1.8"/>
+<line x1="399.3" y1="153.7" x2="397.6" y2="164.5" stroke="#222222" stroke-width="1.8"/>
+<line x1="388.4" y1="150.9" x2="383.4" y2="160.9" stroke="#222222" stroke-width="1.8"/>
+<line x1="378.8" y1="145.7" x2="370.9" y2="154.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="371.3" y1="138.4" x2="361.3" y2="144.3" stroke="#222222" stroke-width="1.8"/>
+<line x1="366.6" y1="129.6" x2="355.1" y2="132.7" stroke="#222222" stroke-width="1.8"/>
+<line x1="365.0" y1="120.0" x2="353.0" y2="120.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="366.6" y1="110.4" x2="355.1" y2="107.3" stroke="#222222" stroke-width="1.8"/>
+<line x1="371.3" y1="101.6" x2="361.3" y2="95.7" stroke="#222222" stroke-width="1.8"/>
+<line x1="378.8" y1="94.3" x2="370.9" y2="86.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="388.4" y1="89.1" x2="383.4" y2="79.1" stroke="#222222" stroke-width="1.8"/>
+<line x1="399.3" y1="86.3" x2="397.6" y2="75.5" stroke="#222222" stroke-width="1.8"/>
+<line x1="410.7" y1="86.3" x2="412.4" y2="75.5" stroke="#222222" stroke-width="1.8"/>
+<line x1="421.6" y1="89.1" x2="426.6" y2="79.1" stroke="#222222" stroke-width="1.8"/>
+<line x1="431.2" y1="94.3" x2="439.1" y2="86.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="438.7" y1="101.6" x2="448.7" y2="95.7" stroke="#222222" stroke-width="1.8"/>
+<line x1="443.4" y1="110.4" x2="454.9" y2="107.3" stroke="#222222" stroke-width="1.8"/>
+<ellipse cx="405.0" cy="120.0" rx="42.0" ry="36.0" fill="#EFE6D2" stroke="#222222" stroke-width="2"/>
+<path d="M 365 120 L 343 106 L 343 134 Z" fill="#EFE6D2" stroke="#222222" stroke-width="2"/>
+<circle cx="427.0" cy="110.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 508 122 L 488 106 L 488 138 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2"/>
+<ellipse cx="560.0" cy="122.0" rx="52.0" ry="26.0" fill="#F6B98F" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 524 98 C 532 114 532 130 524 146 L 536 146 C 544 130 544 114 536 98 Z" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M 554 98 C 562 114 562 130 554 146 L 566 146 C 574 130 574 114 566 98 Z" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M 582 98 C 590 114 590 130 582 146 L 594 146 C 602 130 602 114 594 98 Z" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<circle cx="600.0" cy="116.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 656 120 L 634 100 L 634 140 Z" fill="#DDDDDD" stroke="#222222" stroke-width="2"/>
+<ellipse cx="700.0" cy="120.0" rx="46.0" ry="34.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="2"/>
+<circle cx="730.0" cy="110.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="100.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">moray eel</text>
+<text x="258.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">seahorse</text>
+<text x="400.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">pufferfish</text>
+<text x="555.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">clownfish</text>
+<text x="690.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">blue tang</text>
+<text x="20.0" y="262.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400" font-style="italic">not to scale</text>
+</svg>

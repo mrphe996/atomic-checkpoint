@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="180" fill="#fff"/>
+<rect x="10.0" y="30.0" width="172.0" height="130.0" rx="8" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="20.0" y="54.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">1  Pour 25 cm³ of</text>
+<text x="20.0" y="73.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">dilute sulfuric acid</text>
+<text x="20.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">into a beaker.</text>
+<line x1="185.0" y1="95.0" x2="197.0" y2="95.0" stroke="#222222" stroke-width="2"/><path d="M 188.9 98.9 L 197.0 95.0 L 188.9 91.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="200.0" y="30.0" width="172.0" height="130.0" rx="8" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="210.0" y="54.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">2  Add magnesium</text>
+<text x="210.0" y="73.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">powder a little at a</text>
+<text x="210.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">time, stirring, until no</text>
+<text x="210.0" y="111.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">more bubbles form and</text>
+<text x="210.0" y="130.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">some grey powder is left.</text>
+<line x1="375.0" y1="95.0" x2="387.0" y2="95.0" stroke="#222222" stroke-width="2"/><path d="M 378.9 98.9 L 387.0 95.0 L 378.9 91.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="390.0" y="30.0" width="172.0" height="130.0" rx="8" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="400.0" y="54.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">3  Pour everything from</text>
+<text x="400.0" y="73.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">the beaker into an</text>
+<text x="400.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">evaporating basin.</text>
+<line x1="565.0" y1="95.0" x2="577.0" y2="95.0" stroke="#222222" stroke-width="2"/><path d="M 568.9 98.9 L 577.0 95.0 L 568.9 91.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="580.0" y="30.0" width="172.0" height="130.0" rx="8" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<text x="590.0" y="54.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">4  Heat the basin until</text>
+<text x="590.0" y="73.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">crystals start to form,</text>
+<text x="590.0" y="92.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">then leave it to cool.</text>
+</svg>

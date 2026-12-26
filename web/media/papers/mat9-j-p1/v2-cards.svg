@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="220" fill="#fff"/>
+<rect x="150.0" y="24.0" width="64.0" height="84.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<text x="182.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="38" font-weight="700">2</text>
+<rect x="240.0" y="24.0" width="64.0" height="84.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<text x="272.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="38" font-weight="700">3</text>
+<rect x="330.0" y="24.0" width="64.0" height="84.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<text x="362.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="38" font-weight="700">5</text>
+<rect x="420.0" y="24.0" width="64.0" height="84.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<text x="452.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="38" font-weight="700">6</text>
+<rect x="510.0" y="24.0" width="64.0" height="84.0" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<text x="542.0" y="80.0" fill="#222222" stroke="none" text-anchor="middle" font-size="38" font-weight="700">8</text>
+<text x="110.0" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="28" font-weight="400">(</text>
+<rect x="134.8" y="146.0" width="44.0" height="50.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="188.8" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="28" font-weight="400">× 10</text>
+<rect x="252.7" y="122.0" width="30.0" height="36.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="294.7" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="28" font-weight="400">)  ×  (</text>
+<rect x="386.7" y="146.0" width="44.0" height="50.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="440.7" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="28" font-weight="400">× 10</text>
+<rect x="504.6" y="122.0" width="30.0" height="36.0" rx="0" fill="#FFFFFF" stroke="#0149AF" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="546.6" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="28" font-weight="400">)</text>
+</svg>

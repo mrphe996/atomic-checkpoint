@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="440" fill="#fff"/>
+<path d="M 110.0 70.0 L 590.0 70.0 L 590.0 390.0 L 110.0 390.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<path d="M 110.0 70.0 L 590.0 230.0 L 350.0 390.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<line x1="582.0" y1="150.0" x2="598.0" y2="150.0" stroke="#222222" stroke-width="2"/>
+<line x1="582.0" y1="310.0" x2="598.0" y2="310.0" stroke="#222222" stroke-width="2"/>
+<line x1="227.0" y1="382.0" x2="227.0" y2="398.0" stroke="#222222" stroke-width="2"/>
+<line x1="233.0" y1="382.0" x2="233.0" y2="398.0" stroke="#222222" stroke-width="2"/>
+<line x1="467.0" y1="382.0" x2="467.0" y2="398.0" stroke="#222222" stroke-width="2"/>
+<line x1="473.0" y1="382.0" x2="473.0" y2="398.0" stroke="#222222" stroke-width="2"/>
+<text x="100.0" y="62.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">A</text>
+<text x="600.0" y="62.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="700">B</text>
+<text x="600.0" y="410.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="700">C</text>
+<text x="100.0" y="410.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">D</text>
+<text x="602.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="18" font-weight="700">M</text>
+<text x="350.0" y="416.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">N</text>
+<text x="350.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">120 cm</text>
+<text x="70.0" y="236.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600" transform="rotate(-90 70.0 236.0)">80 cm</text>
+</svg>

@@ -2,17 +2,18 @@
 Mathematics Stage 9 is locked by the test itself (config.js is patched with lockedStages = [19])."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def signup(pg):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Uma Interface'); pg.fill('#suEmail', 'ui@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Uma Interface', 'ui@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('.su-plan[data-plan="17"]')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('.su-plan[data-plan="17"]')
     ok(pg.inner_text('#suTotal').strip() == 'US$95' and pg.query_selector_all('#suBasket .su-chip').__len__() == 2, 'U27 Two subjects (Science + Mathematics, no ESL) cost US$95')
     pg.click('.su-plan[data-plan="27"]'); ok(pg.inner_text('#suTotal').strip() == 'US$119', 'U28 Ticking all three subjects gives the whole-stage price')
     pg.click('#suBasket .su-chip[data-k="27"] .su-x'); ok(pg.inner_text('#suTotal').strip() == 'US$95', 'U30 Removing a subject from the plan updates the price')
-    pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
+    pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
     ok(pg.evaluate("Core.enrolled(7) && Core.enrolled(17) && !Core.enrolled(27)"), 'U29 Sign-up enrols in exactly the ticked subjects')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1300, 'height': 900}); errs = []
@@ -51,20 +52,21 @@ with sync_playwright() as p:
     ok(pg.evaluate("location.hash") == '#bank' and pg.query_selector('#bankFilters') is not None, 'U11 Switching course keeps you on the Question Bank')
     # Question Bank filters
     n0 = int(pg.inner_text('#bankCount').split()[0])
-    pg.select_option('#bf-diff', 'H'); pg.wait_for_timeout(250); n1 = int(pg.inner_text('#bankCount').split()[0])
-    lab = pg.evaluate("[...document.querySelectorAll('#bf-diff option')].find(o=>o.value==='H').textContent")
-    ok(0 < n1 < n0 and f'({n1})' in lab, f'U12 Difficulty filter narrows the list and shows its count ({n0} → {n1}, “{lab}”)')
-    pg.click('.qbtabs[data-k="tier"] .chip[data-v="req"]'); pg.wait_for_timeout(250); n2 = int(pg.inner_text('#bankCount').split()[0])
-    ok(n2 <= n1 and len(pg.query_selector_all('.qbpill')) == 2, 'U13 Filters combine and each shows as a removable pill')
-    pg.click('.qbpill:has-text("Difficulty") button'); pg.wait_for_timeout(250)
-    ok(len(pg.query_selector_all('.qbpill')) == 1 and pg.eval_on_selector('#bf-diff', 'e=>e.value') == 'all', 'U14 Removing a pill clears that filter')
+    # four-level course: the bank is exactly the 38 Practice questions of each lesson, filtered by Level (no old sets or difficulty)
+    ok(n0 == 38 * pg.evaluate("Core.C.sections.length") and pg.query_selector('#bf-diff') is None, f'U12a The bank lists only the 38 Practice questions of each lesson ({n0})')
+    pg.click('.qbtabs[data-k="tier"] .chip[data-v="H"]'); pg.wait_for_timeout(250); lab = pg.inner_text('#bankCount'); n1 = int(lab.split()[0])
+    ok(n1 == 10 * pg.evaluate("Core.C.sections.length") and f'of {n0}' in lab and pg.get_attribute('.qbtabs[data-k="tier"] .chip[data-v="H"]', 'aria-pressed') == 'true', f'U12 Level filter narrows the list and shows its count ({n0} → {n1}, {lab!r})')
+    pg.click('.qbtabs[data-k="sec"] .chip >> nth=1'); pg.wait_for_timeout(250); n2 = int(pg.inner_text('#bankCount').split()[0])
+    ok(n2 == 10 and len(pg.query_selector_all('.qbpill')) == 2, 'U13 Filters combine and each shows as a removable pill')
+    pg.click('.qbpill:has-text("Level") button'); pg.wait_for_timeout(250)
+    ok(len(pg.query_selector_all('.qbpill')) == 1 and pg.get_attribute('.qbtabs[data-k="tier"] .chip[data-v="all"]', 'aria-pressed') == 'true', 'U14 Removing a pill clears that filter')
     pg.fill('#bankSearch', 'zzzz-no-such-words'); pg.wait_for_timeout(500)
     ok(pg.inner_text('#bankCount').startswith('0') and pg.query_selector('.qbempty') is not None, 'U15 Live search with no match explains what to do')
     pg.click('#bankClear'); pg.wait_for_timeout(300)
     ok(int(pg.inner_text('#bankCount').split()[0]) == n0 and pg.eval_on_selector('#bankSearch', 'e=>e.value') == '', 'U16 Clear all restores every question')
     pg.select_option('#bankSort', 'hard'); pg.wait_for_timeout(250)
-    first = pg.eval_on_selector('#bankTable .lbrow[data-q]', 'e=>e.dataset.q'); fd = pg.evaluate(f"(()=>{{const q=Core.C.sections.flatMap(s=>s.req.concat(s.prac,s.adv)).find(x=>x.id==='{first}');return q.diff}})()")
-    ok(fd == 'VH' or not pg.evaluate("Core.C.sections.flatMap(s=>s.req.concat(s.prac,s.adv)).some(q=>q.diff==='VH')"), 'U17 Sorting hardest first puts a very hard question at the top')
+    first = pg.eval_on_selector('#bankTable .lbrow[data-q]', 'e=>e.dataset.q'); fd = pg.evaluate(f"Core.C.sections.flatMap(s=>PracticeLevels.practiceList(s)).find(x=>x.q.id==='{first}').lvl")
+    ok(fd == 'C', 'U17 Sorting hardest first puts a Challenge question at the top')
     rows = len(pg.query_selector_all('#bankTable .lbrow[data-q]'))
     if pg.query_selector('#bankMore'): pg.click('#bankMore'); pg.wait_for_timeout(300)
     ok(rows <= 40 and len(pg.query_selector_all('#bankTable .lbrow[data-q]')) > rows or n0 <= 40, 'U18 Long lists load 40 at a time with Show more')
@@ -78,7 +80,7 @@ with sync_playwright() as p:
     # Stage 7 practice opens in the full-screen practice room: leaving with Core questions left asks first, then lets the learner go
     pg.evaluate("(()=>{const st=Core.cur(); const s=Core.C.sections[0]; const vs=Core.vstate(st,s.id); vs.completed=true; s.stops.forEach(x=>vs.stops[x.id]={done:true,tries:1}); Core.persist();})()")
     pg.evaluate("location.hash='ex-1-1'"); pg.wait_for_timeout(900)
-    room = pg.query_selector('.froom') is not None and pg.query_selector('#lv-req') is not None and pg.query_selector('#reportQ') is not None
+    room = pg.query_selector('.froom') is not None and pg.query_selector('#lv-E') is not None and pg.query_selector('#reportQ') is not None
     pg.evaluate("location.hash='home'"); pg.wait_for_timeout(500)
     asked = pg.query_selector('#leaveAnyway') is not None and 'Not finished yet' in pg.inner_text('.modal')
     pg.click('#leaveAnyway'); pg.wait_for_timeout(500)
@@ -92,5 +94,10 @@ with sync_playwright() as p:
     ok(one <= 3 and len(shown) == 4 and shown[0] == '#stage-8' and shown[-1] == '#courses' and pg.query_selector('.tshowall') is not None and pg.query_selector('.tnext') is None,
        'U24 The sidebar course menu shows only the learner\'s own courses (3 + "Show all"), no suggestion before finishing')
     pg.evaluate("Core.S.enrolments=[]")
+    shut = lambda b, m: (pg.click(b), pg.wait_for_timeout(100), pg.is_visible(m), pg.mouse.click(700, 890), pg.wait_for_timeout(100), not pg.is_visible(m))[2::3] == (True, True)
+    ok(all([shut('#whoBtn', '#userMenu'), shut('#whoBtn', '#userMenu'), shut('#stagesBtn', '#stagesMenu')]), 'U30 A press beside the account menu or the stages menu closes it, every time (IOS-MENU-01)')
+    pg.set_viewport_size({'width': 390, 'height': 800}); pg.locator('.tocbtn:visible').first.click(); up = pg.is_visible('.toc'); pg.click('.toc .tocbtn'); ok(up and not pg.is_visible('.toc'), 'U31 On a phone the list of the course has a button that closes it')
+    line = pg.evaluate("""()=>{ const d=document.createElement('div'); document.body.append(d); QE.renderBody({id:'o',type:'order',prompt:'Order',items:['a','b','c','d'],pts:1}, d, {seed:3,resp:['b','a','d','c'],onChange(){}});
+      const L=()=>[...d.querySelectorAll('.order li')]; L()[2].querySelector('.mv').click(); const k=L().findIndex(x=>x.contains(document.activeElement)); d.remove(); return k; }"""); ok(line == 1, 'U32 "Put in order" by keys: the keys stay on the line that moved')
     ok(not errs, 'U22 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

@@ -19,7 +19,7 @@ PLAN = {
     meaning="We use the present perfect for recent events when we don't say exactly when. Just means a very short time ago.",
     cues=[("Just goes between have and the past participle.", "I've **just** finished."),
           ("If we say when, like yesterday, we use the past simple.", "I **finished** it **yesterday**.")],
-    timeline=dict(marks=[(0.6, "just now", "#D9480F", "dot"), (0.85, "now", "#2F6FEB", "dot")], say=[
+    timeline=dict(marks=[(0.8, "just now", "#D9480F", "dot"), (1, "now", "#2F6FEB", "dot")], say=[
         ("The action happened a very short time ago.", "just → a moment ago"),
         ("The result is important now.", "The report is ready now.")]),
     form=[("Have or has plus the past participle.", "I **have finished** · she **has finished**"),

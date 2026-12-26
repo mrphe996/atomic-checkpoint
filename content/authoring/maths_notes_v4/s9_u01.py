@@ -65,7 +65,7 @@ NOTES[(1, "1.1")] = L(
       "Estimate roots between known squares or cubes.",
       "Recurring decimals are rational."),
     stops=[
-        (0, mcq("m9u01s1k01", "Before you read on: is √20 a fraction?", [("No – it is irrational", True, ""), ("Yes", False, "")], "", "")),
+        (0, mcq("m9u01s1k01", "Before you go on: is √20 a fraction?", [("No – it is irrational", True, ""), ("Yes", False, "")], "", "")),
         (4, mcq("m9u01s1k02", "π is …", [("irrational", True, ""), ("rational", False, "")], "", "")),
         (9, mcq("m9u01s1k03", "√70 is closest to …", [("8.4", True, ""), ("8.9", False, "")], "", "")),
         (14, mcq("m9u01s1k04", "Quick check: 0.333… is …", [("rational (1/3)", True, ""), ("irrational", False, "")], "", "")),
@@ -167,7 +167,7 @@ NOTES[(1, "1.2")] = L(
       "Compare powers first, then a.",
       "Check by converting back."),
     stops=[
-        (0, mcq("m9u01s2k01", "Before you read on: 300 000 000 = ?", [("3 × 10⁸", True, ""), ("3 × 10⁹", False, "")], "", "")),
+        (0, mcq("m9u01s2k01", "Before you go on: 300 000 000 = ?", [("3 × 10⁸", True, ""), ("3 × 10⁹", False, "")], "", "")),
         (4, num("m9u01s2k02", "8 × 10⁻⁶ as an ordinary number?", 0.000008, "", "0.000 008.")),
         (9, mcq("m9u01s2k03", "Which is in standard form?", [("1.2 × 10⁵", True, ""), ("12 × 10⁴", False, "")], "", "")),
         (14, mcq("m9u01s2k04", "Quick check: bigger?", [("2 × 10⁵", True, ""), ("9 × 10⁴", False, "")], "", "")),
@@ -269,7 +269,7 @@ NOTES[(1, "1.3")] = L(
       "Laws need the same base.",
       "Negative index ≠ negative number."),
     stops=[
-        (0, num("m9u01s3k01", "Before you read on: 2⁰ = ?", 1, "", "1.")),
+        (0, num("m9u01s3k01", "Before you go on: 2⁰ = ?", 1, "", "1.")),
         (4, num("m9u01s3k02", "2⁻¹ as a decimal?", 0.5, "", "0.5.")),
         (9, num("m9u01s3k03", "3⁴ × 3⁻² = 3^? Index?", 2, "", "2.")),
         (14, num("m9u01s3k04", "Quick check: 7⁰ = ?", 1, "", "1.")),

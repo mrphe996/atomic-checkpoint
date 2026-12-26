@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="390" fill="#fff"/>
+<path d="M 60.0 174.0 L 320.0 174.0 L 436.5 99.1 L 176.5 99.1 Z" fill="#F6F9FE" stroke="#0149AF" stroke-width="2"/>
+<path d="M 320.0 330.0 L 436.5 255.1 L 436.5 99.1 L 320.0 174.0 Z" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<path d="M 60.0 330.0 L 320.0 330.0 L 320.0 174.0 L 60.0 174.0 Z" fill="#EEF3FB" stroke="#0149AF" stroke-width="2.5"/>
+<text x="190.0" y="356.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">50 cm</text>
+<text x="392.2" y="306.6" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">32 cm</text>
+<text x="48.0" y="257.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="600">30 cm</text>
+<text x="190.0" y="60.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="600">cargo box</text>
+<path d="M 520.0 265.0 L 598.0 265.0 L 634.4 241.6 L 556.4 241.6 Z" fill="#FDEEE3" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 598.0 330.0 L 634.4 306.6 L 634.4 241.6 L 598.0 265.0 Z" fill="#F9CBAE" stroke="#F08A4B" stroke-width="2"/>
+<path d="M 520.0 330.0 L 598.0 330.0 L 598.0 265.0 L 520.0 265.0 Z" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="559.0" y="356.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">12 cm</text>
+<text x="626.2" y="330.3" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">8 cm</text>
+<text x="512.0" y="302.5" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="600">10 cm</text>
+<line x1="539.5" y1="317.0" x2="539.5" y2="278.0" stroke="#222222" stroke-width="2"/><path d="M 542.5 284.3 L 539.5 278.0 L 536.5 284.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="578.5" y1="317.0" x2="578.5" y2="278.0" stroke="#222222" stroke-width="2"/><path d="M 581.5 284.3 L 578.5 278.0 L 575.5 284.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="559.0" y="231.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="700">THIS WAY UP</text>
+<text x="559.0" y="205.0" fill="#F08A4B" stroke="none" text-anchor="middle" font-size="16" font-weight="600">parcel</text>
+</svg>

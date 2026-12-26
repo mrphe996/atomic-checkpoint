@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="350" fill="#fff"/>
+<rect x="60.0" y="20.0" width="380.0" height="310.0" rx="8" fill="#FFFDF7" stroke="#222222" stroke-width="1.5"/>
+<text x="250.0" y="60.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Beef and bean stew</text>
+<text x="100.0" y="98.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="600">Serves</text>
+<ellipse cx="196.0" cy="92.0" rx="44.0" ry="17.0" fill="#B9906A" stroke="none" stroke-width="0" transform="rotate(-8 196.0 92.0)"/>
+<ellipse cx="214.0" cy="98.0" rx="22.0" ry="10.0" fill="#A27A55" stroke="none" stroke-width="0" transform="rotate(12 214.0 98.0)"/>
+<circle cx="108.0" cy="135.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="122.0" y="140.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">900 g beef</text>
+<circle cx="108.0" cy="165.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="122.0" y="170.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">600 g carrots</text>
+<circle cx="108.0" cy="195.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="122.0" y="200.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">2 tins of beans</text>
+<circle cx="108.0" cy="225.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="122.0" y="230.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">1.2 litres of stock</text>
+<circle cx="108.0" cy="255.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="122.0" y="260.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">2 teaspoons of paprika</text>
+<line x1="90.0" y1="292.0" x2="410.0" y2="292.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="250.0" y="324.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" font-style="italic">Each serving contains 150 g of beef.</text>
+</svg>

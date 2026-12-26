@@ -22,7 +22,7 @@ VIDEOS["10.1"] = [
        S("Light travels in straight lines. That is why objects cast shadows: they block light's straight path. And light is fast: about 300,000 kilometres every second. That is nearly a million times faster than sound.",
          T("light travels in **straight lines** → shadows", x=60, y=160, w=1160, on="straight lines"), T("speed ≈ **300 000 km/s** – about a million × faster than sound", x=60, y=230, w=1160, color=GREEN, on="300,000")),
        S("Light from the Sun takes about 8 minutes to reach us. The Moon is much closer: about 384,000 kilometres away.", EMO("☀️", 300, 380, 90, on="Sun"), T("Sun: 8 min", x=400, y=380, w=300, on="8 minutes"), EMO("🌙", 760, 380, 90, on="Moon"), T("Moon: 384 000 km", x=860, y=380, w=340, on="384,000")),
-       ASK("s8u10v1k2", "Your turn. About how many seconds does moonlight take to reach us? Pause the video and type the answer.", "The Moon is about 384,000 km away. Light travels about 300,000 km each second. About how many seconds does moonlight take to reach us?")),
+       ASK("s8u10v1k2", "Your turn. About how many seconds does moonlight take to reach us? Pause the video and type the answer.", "The Moon is about 384 000 km away. Light travels about 300 000 km each second. About how many seconds does moonlight take to reach us? Give one decimal place.")),
     SC("example", "Predict: the candle and three cards",
        S("A candle is lit at one end of a table. Three cards, each with a small hole, stand in a line in front of it, so you can see the flame through all three holes. Now one card is moved a little to the side.", ART("cd", cards(), 140, 200, 1000, at=0.2), HIDE("cd", "ray"), T("three holes in a line → you see the flame", x=140, y=520, w=1000, on="all three holes"), PA("cd", "c1", [{"transform": "translateY(0px)"}, {"transform": "translateY(-60px)"}], 1.0, fill="forwards", on="moved a little")),
        ASK("s8u10v1k3", "Predict. Can you still see the flame? Pause the video and choose.", "Predict: three cards with holes are lined up between you and a candle. One card is moved sideways. Can you still see the flame?"),
@@ -48,9 +48,9 @@ VIDEOS["10.1"] = [
 ]
 
 QS["10.1"] = {
-    "s8u10v1k1": mt("s8u10v1k1q", "M", O1, "Match each bright object to luminous or non-luminous.", [("a firefly glowing at night", "luminous: it makes its own light"), ("a mirror flashing in sunlight", "non-luminous: it only reflects sunlight"), ("a full Moon", "non-luminous, even though it looks bright")],
+    "s8u10v1k1": mt("s8u10v1k1q", "M", O1, "Match each bright object to luminous or non-luminous.", [("a firefly glowing at night", "luminous: a living thing that makes light (bioluminescence)"), ("a lamp that is switched on", "luminous: it turns electricity into light"), ("a full Moon", "non-luminous: it only reflects sunlight")],
                     hint="Does it make the light, or only bounce it?", reason="Looking bright is not enough: a luminous object makes its own light."),
-    "s8u10v1k2": fill("s8u10v1k2q", O1, "The Moon is about 384 000 km away. Light travels about 300 000 km each second. About how many seconds does moonlight take to reach us?", ["1.3 s", "/^\\s*(about\\s*)?(1\\.3|1\\.28|1\\.28\\d*)\\s*(s|sec|secs|seconds?)?\\s*\\.?\\s*$/i"], "time = distance ÷ speed", "384 000 ÷ 300 000 ≈ 1.3 s.", skill="Application", mis=[(["1"], "Close – keep one decimal place: 384 000 ÷ 300 000 ≈ 1.3.")]),
+    "s8u10v1k2": fill("s8u10v1k2q", O1, "The Moon is about 384 000 km away. Light travels about 300 000 km each second. About how many seconds does moonlight take to reach us? Give one decimal place.", ["1.3 s", "/^\\s*(about\\s*)?(1\\.3|1\\.28|1\\.28\\d*)\\s*(s|sec|secs|seconds?)?\\s*\\.?\\s*$/i", "/^\\s*(?:about\\s*)?1[.,](?:3|28\\d*)\\s*(?:s|sec|secs|seconds?)?\\s*\\.?\\s*$/i"], "time = distance ÷ speed", "384 000 ÷ 300 000 ≈ 1.3 s.", skill="Application", mis=[(["1"], "Close – keep one decimal place. Work out 384 000 ÷ 300 000 again.")]),
     "s8u10v1k3": mc("s8u10v1k3q", "M", O1, "Three cards with holes are lined up between you and a candle. One card is moved sideways. Predict: can you still see the flame?",
                     ("No: light travels in straight lines.", "Yes – the holes are no longer in a line."), [("Yes: light bends round the card.", "Light does not bend round corners like this."), ("Yes, but dimmer.", "No light reaches you at all."), ("Only if the room is dark.", "The card blocks the straight path.")],
                     hint="How does light travel?", reason="Light needs a straight path through all three holes.", skill="Reasoning"),
@@ -124,7 +124,7 @@ VIDEOS["10.2"] = [
 ]
 
 QS["10.2"] = {
-    "s8u10v2k1": fill("s8u10v2k1q", O2, "The angle between the incident ray and the reflected ray is 80°. What is the angle of incidence, in degrees?", value(40, *DEG), "The normal splits the 80° into two equal angles.", "80 ÷ 2 = 40°.", skill="Reasoning", mis=[(["80"], "80° is both angles together; the law says they are equal.")]),
+    "s8u10v2k1": fill("s8u10v2k1q", O2, "The angle between the incident ray and the reflected ray is 80°. What is the angle of incidence, in degrees?", ["40°", value(40, *DEG)], "The normal splits the 80° into two equal angles.", "80 ÷ 2 = 40°.", skill="Reasoning", mis=[(["80"], "80° is both angles together; the law says they are equal.")]),
     "s8u10v2k2": mc("s8u10v2k2q", "M", O2, "A ray hits a mirror at 50° to the normal. Predict: what is the angle of reflection?",
                     ("50°", "Yes – the angle of reflection equals the angle of incidence."), [("40°", "That is the angle to the mirror, not the normal."), ("90°", "The ray does not go straight back up."), ("100°", "Both angles are measured from the normal.")],
                     hint="Law of reflection.", reason="Angle of reflection = angle of incidence = 50°.", skill="Reasoning"),
@@ -134,7 +134,7 @@ QS["10.2"] = {
     "s8u10v2k5": mc("s8u10v2k5q", "M", O2, "A student's results: 20° → 21°, 40° → 40°, 60° → 59°. Do they support the law of reflection?",
                     ("Yes: equal within 1°, which is small random error.", "Yes."), [("No: two pairs are not exactly equal.", "Small random errors are expected in measurements."), ("No: she should measure from the mirror.", "Angles are measured from the normal."), ("You cannot tell from three results.", "Three close results do support it, though more would help.")],
                     hint="How big are the differences?", reason="Differences of 1° are within measurement error.", skill="Evaluation"),
-    "s8u10v2k6": fill("s8u10v2k6q", O2, "A ray makes an angle of 70° with the mirror surface. What is the angle of incidence, in degrees?", value(20, *DEG), "Measure from the normal: 90 − 70.", "90 − 70 = 20°.", skill="Reasoning",
+    "s8u10v2k6": fill("s8u10v2k6q", O2, "A ray makes an angle of 70° with the mirror surface. What is the angle of incidence, in degrees?", ["20°", value(20, *DEG)], "Measure from the normal: 90 − 70.", "90 − 70 = 20°.", skill="Reasoning",
                       mis=[(["70"], "That is measured from the mirror, not the normal.")]),
     "s8u10v2k7": mt("s8u10v2k7q", "M", O2, "Match each observation to the property of a mirror image it shows.", [("a backwards word reads correctly in a mirror", "laterally inverted"), ("you cannot catch your mirror image on a sheet of paper", "virtual"), ("step 1 m closer to the mirror and your image comes 1 m closer", "same distance behind the mirror")], hint="Swap, screen, distance.", reason="Each observation is evidence for one property."),
 }
@@ -191,7 +191,7 @@ VIDEOS["10.3"] = [
     SC("mistake", "Common mistake: does light always bend?",
        S("A student says light always bends when it enters glass. Not quite. If the ray hits the block straight on, along the normal, it slows down but does not change direction. Light bends only when it enters at an angle.",
          T("along the normal: slows, **no bend**", x=60, y=180, w=1160, on="straight on"), T("at an angle: slows **and** bends", x=60, y=240, w=1160, color=GREEN, on="at an angle")),
-       ASK("s8u10v3k6", "Your turn. Use the rule. Pause the video and type the answer.", "A ray of light hits a glass block along the normal (at 0°). By how many degrees does it change direction?")),
+       ASK("s8u10v3k6", "Your turn. Use the rule. Pause the video and type the answer.", "A ray of light hits a glass block straight on, along the normal. By how many degrees does it change direction?")),
     SC("summary", "Back to the broken pencil",
        S("Go back to the start. Explain to yourself why the pencil looks broken. Then listen.", EMO("✏️", 600, 200, 100), wait=4),
        S("Light from the part of the pencil under water bends away from the normal as it leaves the water. Your brain traces the rays back in straight lines, so that part looks shifted. The pencil is straight; the light bends.", T("the light bends, not the pencil", x=60, y=330, w=1160, color=GREEN, on="the light bends")),
@@ -200,7 +200,7 @@ VIDEOS["10.3"] = [
 ]
 
 QS["10.3"] = {
-    "s8u10v3k1": fill("s8u10v3k1q", O3, "A ray passes at an angle from water into glass. Does it change direction? (yes or no)", ["yes", "/^\\s*yes\\b/i"], "Is the speed the same in water and glass?", "Yes: light is slower in glass than in water, so it changes speed and bends.", skill="Reasoning", mis=[(["no"], "Both are transparent, but light travels at different speeds in them.")]),
+    "s8u10v3k1": fill("s8u10v3k1q", O3, "A ray passes at an angle from water into glass. Does it change direction? (yes or no)", ["yes", "/^\\s*yes\\b/i", "/^\\s*(?:yeah|yep|it (?:does|bends|slows|refracts|is refracted|changes direction))\\b(?!.*\\bnot\\b)/i"], "Is the speed the same in water and glass?", "Yes: light is slower in glass than in water, so it changes speed and bends.", skill="Reasoning", mis=[(["no"], "Both are transparent, but light travels at different speeds in them.")]),
     "s8u10v3k2": mc("s8u10v3k2q", "M", O3, "Light passes from air into glass at an angle. Predict: which way does it bend?",
                     ("towards the normal", "Yes – it slows down."), [("away from the normal", "That happens when light speeds up."), ("it does not bend", "At an angle, it does bend."), ("it reflects straight back", "Most of the light goes into the glass.")],
                     hint="Glass is optically denser: light slows.", reason="Slowing down → bends towards the normal.", skill="Reasoning"),
@@ -209,8 +209,8 @@ QS["10.3"] = {
     "s8u10v3k4": mc("s8u10v3k4q", "M", O3, "A coin is just hidden behind the rim of an empty cup. Water is poured in. Predict: what do you see?",
                     ("The coin comes back into view.", "Yes – refraction bends the light over the rim."), [("The coin stays hidden.", "Light leaving the water changes direction."), ("The coin looks lower.", "It looks higher."), ("The coin disappears completely.", "Water is transparent.")],
                     hint="Light from the coin leaves the water at an angle.", reason="Leaving water, light bends away from the normal and reaches your eye.", skill="Reasoning"),
-    "s8u10v3k5": fill("s8u10v3k5q", O3, "A spear fisher sees a fish in a pond. Should she aim above, at, or below where the fish appears to be?", ["below", "/^\\s*(aim\\s*)?below\\b/i"], "Does the fish look higher or lower than it really is?", "Below: refraction makes the fish look higher than it really is.", skill="Reasoning", mis=[(["above"], "Things under water look higher than they are, not lower."), (["at"], "The fish is not where it appears: refraction shifts the image.")]),
-    "s8u10v3k6": fill("s8u10v3k6q", O3, "A ray of light hits a glass block along the normal (at 0°). By how many degrees does it change direction?", value(0, *DEG), "Along the normal it does not bend.", "0°: it slows but does not change direction.", skill="Reasoning"),
+    "s8u10v3k5": fill("s8u10v3k5q", O3, "A spear fisher sees a fish in a pond. Should she aim above, at, or below where the fish appears to be?", ["below", "/^\\s*(aim\\s*)?below\\b/i", "/^\\s*(?:(?:she should\\s+)?aim\\s+)?(?:a (?:bit|little)\\s+)?(?:below|lower|under(?:neath)?|beneath|deeper)\\b(?!.*\\b(?:and|or)\\b)/i"], "Does the fish look higher or lower than it really is?", "Below: refraction makes the fish look higher than it really is.", skill="Reasoning", mis=[(["above"], "The fish looks nearer to the surface than it really is. So where is the real fish?"), (["at"], "The fish is not where it appears: refraction shifts the image.")]),
+    "s8u10v3k6": fill("s8u10v3k6q", O3, "A ray of light hits a glass block straight on, along the normal. By how many degrees does it change direction?", ["0°", value(0, *DEG), "/^\\s*(?:none|no change(?: (?:in|of) direction)?|it (?:does not|doesn['’]?t) (?:change|bend)(?: direction)?|(?:it goes )?straight (?:on|through))\\s*\\.?\\s*$/i"], "Glass bends a ray towards the normal. This ray already lies on the normal: how much closer can it get?", "0°: it slows but does not change direction.", skill="Reasoning"),
     "s8u10v3k7": mt("s8u10v3k7q", "M", O3, "Match each refraction effect to its explanation.", [("a pencil looks broken in water", "light bends as it leaves the water"), ("a pool looks shallow", "the bottom appears higher"), ("a lens forms an image", "it bends light to a focus")],
                     hint="All are refraction.", reason="Each is light bending at a boundary."),
 }
@@ -275,14 +275,14 @@ QS["10.4"] = {
     "s8u10v4k1": mc("s8u10v4k1q", "M", O4, "A narrow beam of white light passes through a glass prism. Predict: what comes out?",
                     ("A band of colours: a spectrum.", "Yes – white light is a mixture of colours."), [("White light, a little dimmer.", "The prism separates the colours."), ("Only red light.", "All the colours appear."), ("No light at all.", "Glass is transparent.")],
                     hint="Is white light one colour?", reason="Dispersion splits white light into its colours.", skill="Reasoning"),
-    "s8u10v4k2": fill("s8u10v4k2q", O4, "Blue light travels more slowly in glass than red light. Which colour is refracted more by a prism?", ["blue", "blue light"], "Slower in glass → bends more.", "Blue: it slows down more, so it is refracted more.", mis=[(["red", "red light"], "Red is faster in glass, so it bends less.")]),
+    "s8u10v4k2": fill("s8u10v4k2q", O4, "Blue light travels more slowly in glass than red light. Which colour is refracted more by a prism?", ["blue", "blue light", "the blue one"], "Slower in glass → bends more.", "Blue: it slows down more, so it is refracted more.", mis=[(["red", "red light"], "Red is faster in glass, so it bends less.")]),
     "s8u10v4k3": mt("s8u10v4k3q", "M", O4, "Match each step of light inside a raindrop to what happens.", [("entering the drop", "refracted"), ("at the back of the drop", "reflected"), ("leaving the drop", "refracted again; colours spread")],
                     hint="Refract, reflect, refract.", reason="This sequence makes a rainbow."),
     "s8u10v4k4": mc("s8u10v4k4q", "M", O4, "The Sun is low in the west and rain is falling in the east. Which way should you look for a rainbow?",
                     ("east, towards the rain", "Yes – Sun behind you, rain in front."), [("west, towards the Sun", "The Sun must be behind you."), ("straight up", "Look towards the rain."), ("you cannot see a rainbow", "These are perfect conditions.")],
                     hint="Sun behind, rain in front.", reason="Rainbows appear opposite the Sun.", skill="Reasoning"),
     "s8u10v4k5": cloze("s8u10v4k5q", O4, "Complete the sentence.", "A second, upside-down prism turns the spectrum back into {0} light. So the colours were already {1} the white light: the prism only {2} them.", [["white"], ["in", "inside", "part of"], ["separates", "separated", "splits", "spreads", "disperses"]], "What does the second prism make?", "White again – the colours were in the white light, and the prism only separates them."),
-    "s8u10v4k6": fill("s8u10v4k6q", O4, "Only red light shines into a prism. What colour comes out?", ["red", "red only", "only red", "red light"], "Can a prism add colours that are not there?", "Only red: a prism separates colours that are already in the light; it cannot add new ones.", mis=[(["spectrum", "rainbow", "all", "all colours", "all colors"], "A prism cannot add colours – only red went in.")]),
+    "s8u10v4k6": fill("s8u10v4k6q", O4, "Only red light shines into a prism. What colour comes out?", ["red", "red only", "only red", "red light", "/^\\s*(?:only|just)\\s+(?:the\\s+)?red(?:\\s+light)?(?:\\s+comes?\\s+out)?\\s*\\.?\\s*$/i"], "Can a prism add colours that are not there?", "Only red: a prism separates colours that are already in the light; it cannot add new ones.", mis=[(["spectrum", "rainbow", "all", "all colours", "all colors"], "A prism cannot add colours, only separate them. Which colours went in here?")]),
     "s8u10v4k7": mt("s8u10v4k7q", "M", O4, "Match each word about light to its meaning.", [("white light contains all the colours", "a second prism turns the spectrum back into white"), ("violet is refracted more than red", "violet ends up furthest from the beam's first direction"), ("a prism does not add colour", "red light in gives only red light out")], hint="Which observation would prove each idea?", reason="A good conclusion is backed by an observation."),
 }
 
@@ -345,13 +345,13 @@ VIDEOS["10.5"] = [
 ]
 
 QS["10.5"] = {
-    "s8u10v5k1": cloze("s8u10v5k1q", O5, "A cloth absorbs every colour of white light except green. Complete the sentence.", "The cloth looks {0}, because only {1} light is {2} into your eyes.", [["green"], ["green"], ["reflected", "bounced"]], "What is left over to bounce off?", "Green: only green light is reflected into your eyes."),
+    "s8u10v5k1": cloze("s8u10v5k1q", O5, "A cloth absorbs every colour of white light except green. Complete the sentence.", "The cloth looks {0}, because only {1} light is {2} into your eyes.", [["green"], ["green"], ["reflected", "bounced"]], "The cloth keeps all the other colours. Which one is left, and what does the cloth do with it?", "Green: only green light is reflected into your eyes."),
     "s8u10v5k2": mc("s8u10v5k2q", "M", O5, "A white card, a red apple and a green leaf are lit only by red light. Predict: what colour does the leaf look?",
                     ("black", "Yes – it absorbs red and has no green to reflect."), [("green", "There is no green light arriving."), ("red", "A green leaf absorbs red."), ("white", "Only a white object reflects all colours.")],
                     hint="What colour does the leaf reflect? Is that colour arriving?", reason="No green light → nothing to reflect → black.", skill="Reasoning"),
     "s8u10v5k3": mt("s8u10v5k3q", "M", O5, "On a screen, match each set of lit pixels to the colour you see.", [("red and green on, blue off", "yellow"), ("red and blue on, green off", "magenta"), ("all three on", "white"), ("all three off", "black")],
                     hint="Add the lights that are on.", reason="Screens mix red, green and blue light additively."),
-    "s8u10v5k4": fill("s8u10v5k4q", O5, "White light passes through a blue filter and falls on a red apple. What colour does the apple look?", ["black", "dark", "black/dark"], "Which colour reaches the apple? Can it reflect that colour?", "Black: only blue light arrives, and the red apple absorbs blue.", skill="Reasoning", mis=[(["red"], "No red light gets through the blue filter."), (["blue"], "A red apple absorbs blue light.")]),
+    "s8u10v5k4": fill("s8u10v5k4q", O5, "White light passes through a blue filter and falls on a red apple. What colour does the apple look?", ["black", "dark", "black/dark", "/^\\s*(?:almost|nearly|very)\\s+(?:black|dark)\\s*\\.?\\s*$/i"], "Which colour reaches the apple? Can it reflect that colour?", "Black: only blue light arrives, and the red apple absorbs blue.", skill="Reasoning", mis=[(["purple", "magenta", "violet"], "The apple does not mix the colours. Can it reflect blue light?"), (["red"], "No red light gets through the blue filter."), (["blue"], "A red apple absorbs blue light.")]),
     "s8u10v5k5": mc("s8u10v5k5q", "M", O5, "Under orange street lamps, why does a blue car look almost black?",
                     ("There is almost no blue light for it to reflect.", "Yes."), [("The lamp paints it black.", "Light does not paint."), ("Blue cars absorb blue light.", "A blue car reflects blue."), ("It is too far away.", "The colour of the light is the reason.")],
                     hint="What colour does the car reflect? Is it arriving?", reason="No blue arriving → little light reflected → looks black.", skill="Reasoning"),
@@ -411,8 +411,8 @@ OLD_101 = [None] * 4 + [   # the old recording, line by line (index = the line n
           "That's why we see lightning before we hear thunder.",
           'Distances to stars are measured in light years: a light year is about 9.5 trillion kilometres.',
           'Materials affect light differently.',
-          'Transparent materials, like clear glass, let almost all light through, so we can see clearly.',
-          "Translucent materials, like frosted glass and sunglasses, let some light through, but we can't see clearly.",
+          'Transparent materials can be tinted and still give a clear view.',
+          'Translucent materials, such as frosted glass, scatter light.',
           'Opaque materials, like wood and metal, let no light through.',
           'When light hits a material, it can be absorbed, turning into heat; reflected, bouncing off; or transmitted,',
           'passing through.',
@@ -432,7 +432,7 @@ VIDEOS["10.1"] = [
        S(L1(11, 13), NOTE("Luminous: gives out light · Sun, lamps, fireflies, flames", 140, 130, 1000, color=ORANGE, id="l1")),
        S(L1(14, 15), NOTE("Non-luminous: we see <b>reflected</b> light.", 140, 250, 1000, color=BLUE, on="non-luminous", id="l2")),
        ASK("s8u10v1k1", "", "Match each bright object to luminous or non-luminous."),
-       ASK("s8u10v1k2", "", "The Moon is about 384 000 km away. Light travels about 300 000 km each second. About how many seconds does moonlight take to reach us?")),
+       ASK("s8u10v1k2", "", "The Moon is about 384 000 km away. Light travels about 300 000 km each second. About how many seconds does moonlight take to reach us? Give one decimal place.")),
     SC("idea", "Beams and rays",
        S(L1(16), ART("bm", beams3(), 40, 130, 800), HIDE("bm", "b2"), HIDE("bm", "b3")),
        S(L1(17), SHOW("bm", "b2", on="diverging"), SHOW("bm", "b3", on="converging")),
@@ -561,7 +561,7 @@ VIDEOS["10.3"] = [
     SC("life", "Refraction around us",
        S(L3(17, 19), NOTE("Pencils look bent · fish look <b>closer</b> to the surface", 140, 130, 1000, color=BLUE, id="u1")),
        ASK("s8u10v3k5", "", "A spear fisher sees a fish in a pond. Should she aim above, at, or below where the fish appears to be?"),
-       ASK("s8u10v3k6", "", "A ray of light hits a glass block along the normal (at 0°). By how many degrees does it change direction?"),
+       ASK("s8u10v3k6", "", "A ray of light hits a glass block straight on, along the normal. By how many degrees does it change direction?"),
        S(L3(20, 22), NOTE("Camera lenses bend light into a <b>sharp image</b>.", 140, 250, 1000, color=GREEN, on="camera", id="u2")),
        S(L3(23), NOTE("Stars <b>twinkle</b>: changing air refracts their light.", 140, 370, 1000, color=GREY, on="twinkle", id="u3")),
        ASK("s8u10v3k7", "", "Match each refraction effect to its explanation.")),

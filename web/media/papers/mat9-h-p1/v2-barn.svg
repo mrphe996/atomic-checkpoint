@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="380" fill="#fff"/>
+<rect x="10.0" y="10.0" width="620.0" height="360.0" rx="0" fill="#F3F7EF" stroke="none" stroke-width="0"/>
+<line x1="40.0" y1="330.0" x2="600.0" y2="120.0" stroke="#7FB2E5" stroke-width="12"/>
+<line x1="40.0" y1="330.0" x2="600.0" y2="120.0" stroke="#0149AF" stroke-width="2"/>
+<text x="560.0" y="162.0" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">ditch</text>
+<path d="M 204.0 132.0 L 204.0 104.0 L 230.0 84.0 L 256.0 104.0 L 256.0 132.0 Z" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<circle cx="230.0" cy="140.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="242.0" y="158.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">B</text>
+<text x="230.0" y="74.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">barn</text>
+</svg>

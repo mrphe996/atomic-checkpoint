@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="560" fill="#fff"/>
+<rect x="110.0" y="70.0" width="264.7" height="180.0" rx="0" fill="#EEF5EF" stroke="none" stroke-width="0"/>
+<rect x="110.0" y="330.0" width="264.7" height="160.0" rx="0" fill="#EEF5EF" stroke="none" stroke-width="0"/>
+<text x="242.4" y="92.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Viking farms in Greenland</text>
+<text x="242.4" y="352.0" fill="#287C34" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Viking farms in Greenland</text>
+<line x1="110.0" y1="250.0" x2="110.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="110.0" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<line x1="710.0" y1="250.0" x2="710.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="710.0" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<line x1="110.0" y1="250.0" x2="710.0" y2="250.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="255.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">−0.6</text>
+<line x1="110.0" y1="220.0" x2="710.0" y2="220.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="225.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">−0.3</text>
+<line x1="110.0" y1="190.0" x2="710.0" y2="190.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="195.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0.0</text>
+<line x1="110.0" y1="160.0" x2="710.0" y2="160.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="165.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.3</text>
+<line x1="110.0" y1="130.0" x2="710.0" y2="130.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="135.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.6</text>
+<line x1="110.0" y1="100.0" x2="710.0" y2="100.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="105.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+0.9</text>
+<line x1="110.0" y1="70.0" x2="710.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="75.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">+1.2</text>
+<line x1="110.0" y1="250.0" x2="710.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="250.0" x2="110.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="410.0" y="294.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400"></text>
+<text x="58.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 160.0)">temperature change in °C</text>
+<line x1="110.0" y1="250.0" x2="110.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="110.0" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1000</text>
+<line x1="227.6" y1="250.0" x2="227.6" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="227.6" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1200</text>
+<line x1="345.3" y1="250.0" x2="345.3" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="345.3" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1400</text>
+<line x1="462.9" y1="250.0" x2="462.9" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="462.9" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1600</text>
+<line x1="580.6" y1="250.0" x2="580.6" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="580.6" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1800</text>
+<line x1="710.0" y1="250.0" x2="710.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="710.0" y="270.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2020</text>
+<line x1="110.0" y1="190.0" x2="710.0" y2="190.0" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="410.0" y="30.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">Average temperature in the northern half of the Earth (compared with 1961 to 1990)</text>
+<path d="M 110.0 195.0 L 114.5 194.5 L 120.6 193.8 L 127.8 192.8 L 135.7 191.9 L 144.2 191.0 L 152.7 190.3 L 161.1 189.9 L 168.8 190.0 L 176.2 190.5 L 183.5 191.4 L 190.9 192.7 L 198.2 194.1 L 205.6 195.6 L 212.9 197.1 L 220.3 198.6 L 227.6 200.0 L 235.0 201.2 L 242.4 202.5 L 249.7 203.8 L 257.1 205.0 L 264.4 206.2 L 271.8 207.5 L 279.1 208.8 L 286.5 210.0 L 293.8 211.3 L 301.2 212.6 L 308.5 214.0 L 315.9 215.3 L 323.2 216.6 L 330.6 217.9 L 337.9 219.0 L 345.3 220.0 L 352.6 220.8 L 360.0 221.5 L 367.4 222.0 L 374.7 222.5 L 382.1 223.0 L 389.4 223.5 L 396.8 224.2 L 404.1 225.0 L 411.5 226.1 L 418.8 227.5 L 426.2 229.0 L 433.5 230.6 L 440.9 232.1 L 448.2 233.4 L 455.6 234.4 L 462.9 235.0 L 470.3 235.1 L 477.6 234.7 L 485.0 234.0 L 492.4 233.1 L 499.7 232.2 L 507.1 231.2 L 514.4 230.5 L 521.8 230.0 L 529.3 229.8 L 537.2 229.8 L 545.1 229.9 L 553.0 230.0 L 560.7 230.1 L 568.0 230.2 L 574.6 230.2 L 580.6 230.0 L 585.7 229.6 L 590.0 229.1 L 593.8 228.5 L 597.1 227.8 L 600.3 227.1 L 603.3 226.4 L 606.5 225.7 L 610.0 225.0 L 613.7 224.5 L 617.4 224.2 L 621.0 224.0 L 624.7 223.8 L 628.4 223.3 L 632.1 222.7 L 635.7 221.6 L 639.4 220.0 L 643.2 217.8 L 647.0 214.9 L 651.0 211.7 L 654.9 208.1 L 658.7 204.5 L 662.3 201.0 L 665.7 197.8 L 668.8 195.0 L 671.6 192.8 L 674.2 191.0 L 676.6 189.5 L 678.8 188.1 L 680.8 186.7 L 682.7 184.9 L 684.6 182.8 L 686.5 180.0 L 688.2 176.7 L 689.8 173.1 L 691.3 169.2 L 692.7 165.0 L 694.1 160.5 L 695.4 155.6 L 696.8 150.5 L 698.2 145.0 L 699.8 138.7 L 701.5 131.4 L 703.2 123.4 L 704.9 115.3 L 706.4 107.5 L 707.9 100.4 L 709.1 94.4 L 710.0 90.0" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<line x1="110.0" y1="490.0" x2="110.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="110.0" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<line x1="710.0" y1="490.0" x2="710.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="710.0" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400"></text>
+<line x1="110.0" y1="490.0" x2="710.0" y2="490.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="495.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">250</text>
+<line x1="110.0" y1="450.0" x2="710.0" y2="450.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="455.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">300</text>
+<line x1="110.0" y1="410.0" x2="710.0" y2="410.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="415.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">350</text>
+<line x1="110.0" y1="370.0" x2="710.0" y2="370.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="375.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">400</text>
+<line x1="110.0" y1="330.0" x2="710.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">450</text>
+<line x1="110.0" y1="490.0" x2="710.0" y2="490.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="490.0" x2="110.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<text x="410.0" y="534.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">year</text>
+<text x="58.0" y="410.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 410.0)">CO₂ in ppm</text>
+<line x1="110.0" y1="490.0" x2="110.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="110.0" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1000</text>
+<line x1="227.6" y1="490.0" x2="227.6" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="227.6" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1200</text>
+<line x1="345.3" y1="490.0" x2="345.3" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="345.3" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1400</text>
+<line x1="462.9" y1="490.0" x2="462.9" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="462.9" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1600</text>
+<line x1="580.6" y1="490.0" x2="580.6" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="580.6" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">1800</text>
+<line x1="710.0" y1="490.0" x2="710.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="710.0" y="510.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">2020</text>
+<text x="410.0" y="318.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">Carbon dioxide in the air (parts per million, ppm)</text>
+<path d="M 110.0 466.0 L 119.1 465.9 L 131.1 465.7 L 145.5 465.4 L 161.5 465.1 L 178.4 464.9 L 195.5 464.7 L 212.1 464.5 L 227.6 464.4 L 242.4 464.4 L 257.1 464.4 L 271.8 464.4 L 286.5 464.5 L 301.2 464.6 L 315.9 464.8 L 330.6 465.0 L 345.3 465.2 L 360.2 465.5 L 375.4 465.9 L 390.7 466.4 L 406.0 466.9 L 421.0 467.4 L 435.6 467.8 L 449.6 468.2 L 462.9 468.4 L 475.8 468.5 L 488.4 468.6 L 500.8 468.5 L 512.6 468.4 L 523.7 468.3 L 533.9 468.1 L 543.2 467.9 L 551.2 467.6 L 557.7 467.2 L 562.7 466.8 L 566.5 466.2 L 569.6 465.6 L 572.1 465.1 L 574.6 464.5 L 577.3 464.0 L 580.6 463.6 L 584.3 463.3 L 587.9 463.2 L 591.6 463.1 L 595.3 463.1 L 599.0 463.0 L 602.6 462.9 L 606.3 462.5 L 610.0 462.0 L 613.7 461.3 L 617.4 460.4 L 621.0 459.4 L 624.7 458.2 L 628.4 457.1 L 632.1 455.8 L 635.7 454.5 L 639.4 453.2 L 643.2 451.8 L 647.2 450.4 L 651.2 448.9 L 655.2 447.4 L 659.1 445.8 L 662.7 444.2 L 666.0 442.7 L 668.8 441.2 L 671.1 439.8 L 673.0 438.6 L 674.5 437.5 L 675.8 436.3 L 677.0 435.0 L 678.1 433.6 L 679.2 432.0 L 680.6 430.0 L 682.1 427.7 L 683.5 425.2 L 685.0 422.4 L 686.5 419.4 L 687.9 416.4 L 689.4 413.2 L 690.9 410.0 L 692.4 406.8 L 693.9 403.5 L 695.4 399.9 L 697.0 396.3 L 698.6 392.6 L 700.1 388.9 L 701.6 385.3 L 702.9 381.9 L 704.1 378.8 L 705.2 375.8 L 706.1 372.9 L 707.0 370.1 L 707.8 367.4 L 708.5 365.0 L 709.1 362.8 L 709.6 361.0 L 710.0 359.6" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+</svg>

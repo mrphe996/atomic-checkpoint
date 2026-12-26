@@ -30,6 +30,19 @@
     const need = () => { const a = acct(); if (!a) throw err('sign_in'); return a; };
     const ownerOf = lid => Object.values(D.accounts).find(a => a.learners.some(l => l.id === lid));
     const mine = lid => { const a = need(); const l = a.learners.find(x => x.id === lid); if (!l) throw err('not_your_learner'); return l; };
+    // the course of this paper is bought, or a tester or an admin is looking at it (hasStage, isTester and isStaff of api/submit-test.js)
+    const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && stage !== (l.stage || 7) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage) && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
+    async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
+      const content = await loadPublic(unit);
+      const state = ((D.progress[learnerId] || {})[unit]) || {};
+      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit, list.length); if (missing.length && !tester) throw err('locked', { missing });
+      const last = list[list.length - 1];
+      if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
+      if (last && last.status === 'pending') throw err('awaiting_marking');
+      if (last && !last.passed) { const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done); if (left.length && !tester) throw err('review_first', { left }); }
+      if (form !== TestRules.nextForm(list.length)) throw err('wrong_paper');
+      return { content, state };
+    }
     const note = (a, learner, kind, title, body) => a.notifications.unshift({ id: uuid(), kind, title, body: body || '', learner_id: learner, created_at: new Date().toISOString(), read_at: null });
     const subActive = a => !!(a.subscription && ['trialing', 'active', 'past_due'].includes(a.subscription.status) && (!a.subscription.current_period_end || Date.parse(a.subscription.current_period_end) > Date.now()));
     const keyedDemo = (unit, k) => { const ov = {}; Object.entries(((D.admin || {}).overrides) || {}).forEach(([id, o]) => { if (o.unit === unit) ov[id] = { hidden: o.hidden, patch: o.key_patch }; }); return Object.keys(ov).length ? GradeCore.applyOverrides(k, ov, { voidHidden: true }) : k; };
@@ -103,7 +116,7 @@
         if (!c.id) { const id = (O().classes.reduce((n, x) => Math.max(n, x.id), 0)) + 1; O().classes.push({ id, org_id: o.id, name: nm, stage: st, teacher_id: c.teacherId || null }); save(); return id; }
         const x = O().classes.find(k => k.id === Number(c.id) && k.org_id === o.id); if (!x) throw err('forbidden'); Object.assign(x, { name: nm, stage: st, teacher_id: c.teacherId || null }); orgLearners(o.id).filter(l => l.class_id === x.id).forEach(orgEnrol); save(); return x.id; },
       async move(lid, cid) { const { m, o } = myMem(); const l = orgLearners(o.id).find(x => x.id === lid); if (m.role !== 'manager' || !l || !O().classes.some(c => c.id === Number(cid) && c.org_id === o.id)) throw err('forbidden'); l.class_id = Number(cid); orgEnrol(l); save(); },
-      async addStudents(cid, names) { const { m, o } = myMem(); if (m.role !== 'manager') throw err('manager_only'); if (!orgActive(o)) throw err('licence_ended');
+      async addStudents(cid, names, consent, ai) { const { a, m, o } = myMem(); if (m.role !== 'manager') throw err('manager_only'); if (!orgActive(o)) throw err('licence_ended'); if (consent !== true) throw err('consent_first');
         const c = O().classes.find(x => x.id === Number(cid) && x.org_id === o.id); if (!c) throw err('bad_class');
         names = (names || []).map(x => String(x || '').trim().replace(/\s+/g, ' ')).filter(x => x.length >= 2); if (!names.length || names.length > 100 || names.some(x => x.length > 80 || !uname(x))) throw err('bad_names');
         const ex = orgLearners(o.id); if (ex.length + names.length > o.seats) throw err('seats_full', { free: Math.max(0, o.seats - ex.length) });
@@ -111,7 +124,7 @@
         for (const name of names) { const base = uname(name); let lg = base, n = 2; while (taken.has(lg)) lg = base + n++; taken.add(lg);
           const { acc, pw } = await newAccount(`${lg}@${o.slug}.${STUDENTS}`, name, 'student', 'VN');
           const l = { id: uuid(), user_id: acc.id, parent_id: null, nickname: name.split(' ').pop().slice(0, 24).padEnd(2, '.'), certificate_name: name, birth_year: null, grade: null, country: 'VN', consent_status: 'not_required', stage: c.stage, leaderboard_opt_in: false, created_at: new Date().toISOString(), org_id: o.id, class_id: c.id, login: lg };
-          acc.learners.push(l); (D.active = D.active || {})[l.id] = new Date().toISOString(); orgEnrol(l); out.push({ name, login: `${lg}@${o.slug}`, password: pw }); }
+          acc.learners.push(l); ['terms', 'privacy', 'parental_consent', 'ai_text', 'ai_photo', 'voice'].forEach((k, i) => choose(acc, l, k, i < 3 || ai === true, 'school', `${o.name} <${a.email}>`, 'school')); (D.active = D.active || {})[l.id] = new Date().toISOString(); orgEnrol(l); out.push({ name, login: `${lg}@${o.slug}`, password: pw }); }
         save(); return { students: out }; },
       async addTeacher(email) { const { m, o } = myMem(); if (m.role !== 'manager') throw err('manager_only'); email = String(email || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email) || email.endsWith(STUDENTS)) throw err('bad_email');
         const { acc, pw } = await newAccount(email, email.split('@')[0], 'parent', 'VN'); O().members[acc.id] = { org_id: o.id, role: 'teacher' }; save(); return { email, password: pw }; },
@@ -139,11 +152,37 @@
       async orgRequests() { guard(); return O().reqs.slice(); },
       async orgRequestDone(id) { guard(); const r = O().reqs.find(x => x.id === id); if (r) r.status = 'done'; save(); }
     });
+    // the family's permissions in the preview
+    const OPTIONAL = ['ai_text', 'ai_photo', 'voice', 'weekly_report', 'leaderboard'], yearsOf = by => new Date().getFullYear() - by;
+    const demoMay = (a, lid, kind) => { const r = a.consents.slice().reverse().find(c => c.learner_id === lid && c.kind === kind); return !!(r && r.given); };
+    const needsParent = (a, l) => !l.org_id && l.consent_status === 'not_required' && (!l.birth_year || yearsOf(l.birth_year) <= 16) && !demoMay(a, l.id, 'age16');
+    function choose(a, l, kind, given, actor, who, method) { a.consents.push({ kind, learner_id: l.id, given: !!given, actor, who, method, version: LEGAL, at: new Date().toISOString() });
+      if (kind === 'weekly_report') { l.report_weekly = !!given; l.parent_email = given ? l.parent_email || (/<(.*)>/.exec((a.consents.find(c => c.learner_id === l.id && c.kind === 'parental_consent') || {}).who) || [])[1] || null : null; }
+      if (kind === 'leaderboard') { l.leaderboard_opt_in = !!given && actor === 'learner'; if (!given) D.friends = (D.friends || []).filter(p => !p.includes(l.id)); }
+      if (kind === 'child_board') l.leaderboard_opt_in = !!given; }
     return { cardPending, accessToken: async () => null,
       mode: 'demo', label: 'Preview – data stays in this browser',
       org: ORG,
       async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email, name: a.name || '' }, profile: a.profile } : null; },
       async audioUrl(f) { return `media/esl/cup/${f}.mp3`; },   // licensed audio: local copy in preview mode (git-ignored)
+      // the family rules of api/signup.js and 20261224000200_family.sql, kept in this browser; the code is always 123456 (no letters are sent here)
+      async signupCode(email) { if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(email || '').trim())) throw err('bad_email'); return { sent: true, echo: '123456' }; },
+      async signupCheck(email, code) { if (String(code) !== '123456') throw err('bad_code'); return { ticket: 'demo', taken: !!D.accounts[String(email).trim().toLowerCase()] }; },
+      async choices(lid) { const l = mine(lid); return need().consents.filter(c => c.learner_id === l.id).slice().reverse(); },
+      async setChoice(lid, kind, given, email) { const a = need(), l = mine(lid), self = l.consent_status === 'not_required' && !needsParent(a, l);
+        if (given && (kind === 'child_board' ? !demoMay(a, lid, 'leaderboard') : !self)) throw err('parent_first');
+        if (given && kind === 'weekly_report') { if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email || '')) throw err('bad_parent_email'); l.parent_email = email.toLowerCase(); }
+        choose(a, l, kind, given, self || kind === 'child_board' ? 'learner' : 'account', a.email, 'settings'); save(); },
+      async askChoice(lid, kind, code) { const a = need(), l = mine(lid), g = a.consents.slice().reverse().find(c => c.learner_id === lid && c.kind === 'parental_consent'); if (!g) throw err('confirm_first');
+        if (!code) return { sent: true, to: ((/<(.*)>/.exec(g.who) || [])[1] || '').replace(/^(.).*(@.*)$/, '$1***$2'), echo: '123456' };
+        if (String(code) !== '123456') throw err('bad_code'); choose(a, l, kind, true, 'parent', g.who, 'code'); save(); return { on: kind }; },
+      async familyConfirm(f) { const a = need(), l = mine(f.learner); if (f.ticket !== 'demo') throw err('code_first'); if (!f.agree || !f.agree.terms || !f.agree.data || !f.agree.parent) throw err('agree_first');
+        ['terms', 'privacy', 'parental_consent'].forEach(k => choose(a, l, k, true, 'parent', `${f.name} <${f.email}>`, 'code')); OPTIONAL.forEach(k => choose(a, l, k, f.agree[k] === true, 'parent', `${f.name} <${f.email}>`, 'code'));
+        l.consent_status = yearsOf(l.birth_year) < 7 ? 'approved' : 'pending'; save(); return { status: l.consent_status }; },
+      async childSays(lid, yes) { const a = need(), l = mine(lid); if (l.consent_status !== 'pending') throw err('bad_request'); choose(a, l, 'child_yes', yes, 'learner', l.nickname, 'screen'); if (yes) l.consent_status = 'approved'; save(); return yes; },
+      async turned16(lid, on) { const a = need(), l = mine(lid); if (yearsOf(l.birth_year) < 16) throw err('bad_request'); l.consent_status = 'not_required';
+        ['age16', 'terms', 'privacy'].concat(OPTIONAL).forEach((k, i) => choose(a, l, k, i < 3 || on.includes(k), 'learner', `${l.nickname} <${a.email}>`, 'screen')); save(); },
+      async orders(lid) { mine(lid); return ((D.orders || {})[lid] || []).slice().reverse(); },
       async signUp(form) { // same checks as api/signup.js
         const email = String(form.email || '').trim().toLowerCase(), name = String(form.name || '').trim().replace(/\s+/g, ' ');
         const EM = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/, y = new Date().getFullYear(), by = Number(form.birthYear);
@@ -153,12 +192,17 @@
         if (!(by >= 2005 && by <= y - 5)) throw err('bad_birth_year');
         const pe = String(form.parentEmail || '').trim().toLowerCase(); if (pe && !EM.test(pe)) throw err('bad_parent_email'); if (pe && pe === email) throw err('parent_email_same');
         if (D.accounts[email]) throw err('email_taken');
-        const id = uuid(), now = new Date().toISOString();
+        const id = uuid(), now = new Date().toISOString(), parent = form.who === 'parent', G = form.agree || {}, who = `${name} <${email}>`;
+        if (form.who) { const u16 = yearsOf(by) < 16 || (yearsOf(by) === 16 && !form.turned16);
+          if (!parent && u16) throw err('parent_first'); if (parent && !u16) throw err('self_first'); if (!G.terms || !G.data || (parent && !G.parent)) throw err('agree_first'); if (form.ticket !== 'demo') throw err('code_first'); }
         D.accounts[email] = { id, email, pw: await sha(form.password), profile: { id, role: 'student', display_name: name, country: form.country || 'XX', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now },
           consents: [{ kind: 'terms', version: LEGAL, given: true, at: now }, { kind: 'privacy', version: LEGAL, given: true, at: now }],
-          learners: [{ id: uuid(), user_id: id, parent_id: null, nickname: name.split(' ')[0].slice(0, 24), certificate_name: name, birth_year: by, grade: form.grade || null, country: form.country || 'XX',
-            school_id: form.schoolId || null, school_other: form.schoolId ? null : (form.schoolOther || null), parent_email: pe || null, consent_status: 'not_required', stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(form.stage)) ? Number(form.stage) : 7, leaderboard_opt_in: false, created_at: now }],
+          learners: [{ id: uuid(), user_id: id, parent_id: null, nickname: (parent ? form.child : name.split(' ')[form.who ? name.split(' ').length - 1 : 0]).slice(0, 24), certificate_name: parent ? null : name, birth_year: by, grade: form.grade || null, country: form.country || 'XX',
+            school_id: form.schoolId || null, school_other: form.schoolId ? null : (form.schoolOther || null), parent_email: pe || null, consent_status: !parent ? 'not_required' : yearsOf(by) < 7 ? 'approved' : 'pending', stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(form.stage)) ? Number(form.stage) : 7, leaderboard_opt_in: false, created_at: now }],
           subscription: null, notifications: [], reports: [] };
+        { const a = D.accounts[email], l = a.learners[0], by1 = parent ? 'parent' : 'learner';
+          if (form.who) { a.consents = []; ['terms', 'privacy', parent ? 'parental_consent' : 'age16'].forEach(k => choose(a, l, k, true, by1, who, 'code')); OPTIONAL.forEach(k => choose(a, l, k, G[k] === true && (k !== 'weekly_report' || parent || !!pe), by1, who, 'code')); }
+          else { choose(a, l, 'age16', true, 'learner', who, 'code'); OPTIONAL.filter(k => k !== 'weekly_report').forEach(k => choose(a, l, k, true, 'parent', who, 'code')); } }   // no `who`: an account of the automated tests, for a family that allowed everything
         if (form.tester) { D.admin = D.admin || { overrides: {}, units: {}, ann: [], audit: [], settings: { mock_payments: 'on' } }; (D.admin.testers = D.admin.testers || {})[D.accounts[email].learners[0].id] = true; }   // preview only (automated tests)
         D.session = email; save(); await this.claimDevice(); return this.me();
       },
@@ -171,17 +215,10 @@
       async resetPassword(email) { return { sent: true, demo: true, email }; },
       async verifyPassword(password) { const a = need(); return a.pw === await sha(password); },
       async updateProfile(patch) { const a = need(); const allowed = ['display_name', 'country', 'weekly_report', 'marketing_opt_in', 'product_analytics'];
-        for (const k of allowed) if (k in patch) { a.profile[k] = patch[k]; if (['marketing_opt_in', 'product_analytics'].includes(k)) a.consents.push({ kind: k === 'marketing_opt_in' ? 'marketing' : 'product_analytics', version: LEGAL, given: !!patch[k], at: new Date().toISOString() }); }
+        for (const k of allowed) if (k in patch) a.profile[k] = patch[k];
         save(); return a.profile; },
       async learners() { return need().learners.slice(); },
-      async addLearner({ nickname, birthYear, certificateName, consent }) {
-        const a = need(); if (!consent) throw err('parental_consent');
-        nickname = String(nickname || '').trim(); if (nickname.length < 2 || nickname.length > 24) throw err('bad_nickname');
-        const l = { id: uuid(), parent_id: a.id, nickname, certificate_name: certificateName || null, birth_year: birthYear || null, stage: 7, leaderboard_opt_in: false, created_at: new Date().toISOString() };
-        a.learners.push(l); a.consents.push({ kind: 'parental_consent', learner_id: l.id, version: LEGAL, given: true, at: new Date().toISOString() }); save(); return l;
-      },
-      async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'birth_year', 'leaderboard_opt_in', 'parent_email', 'school_id', 'school_other', 'grade', 'report_weekly', 'avatar', 'cover']) if (k in patch) l[k] = patch[k];
-        if ('leaderboard_opt_in' in patch) need().consents.push({ kind: 'leaderboard', learner_id: id, version: LEGAL, given: !!patch.leaderboard_opt_in, at: new Date().toISOString() });
+      async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'school_id', 'school_other', 'grade', 'avatar', 'cover']) if (k in patch) l[k] = patch[k];   // the rest is a choice of the family: setChoice
         save(); return l; },
       async removeLearner(id) { const a = need(); mine(id); a.learners = a.learners.filter(l => l.id !== id); delete D.progress[id]; delete D.attempts[id]; delete D.results[id]; delete D.certs[id]; D.events = D.events.filter(e => e.learner_id !== id); save(); },
       async loadProgress(lid, unit) { mine(lid); return ((D.progress[lid] || {})[unit]) || null; },
@@ -193,8 +230,8 @@
       async myHomework(lid) { const l = mine(lid); if (!l.class_id) return []; return ((D.org || {}).homework || []).filter(h => h.class_id === l.class_id && h.due >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10))
         .map(h => ({ ...h, passed: !!(D.results[lid] || {})[`stage${h.course}-unit${String(h.unit).padStart(2, '0')}`] })); },
       // friend streaks (preview: every learner in this browser; the live rules are in supabase/migrations/20261215000800_study_friends.sql)
-      async friendCode(lid) { const l = mine(lid); if (!l.friend_code) { l.friend_code = Math.random().toString(36).slice(2, 8).toUpperCase(); save(); } return l.friend_code; },
-      async friendAdd(lid, code) { mine(lid); const all = Object.values(D.accounts).flatMap(a => a.learners || []), f = all.find(x => x.friend_code === String(code).trim().toUpperCase()), F = D.friends = D.friends || [];
+      async friendCode(lid) { const l = mine(lid); if (!demoMay(need(), lid, 'leaderboard')) throw err('parent_first'); if (!l.friend_code) { l.friend_code = Math.random().toString(36).slice(2, 8).toUpperCase(); save(); } return l.friend_code; },
+      async friendAdd(lid, code) { mine(lid); if (!demoMay(need(), lid, 'leaderboard')) return 'parent_first'; const all = Object.values(D.accounts).flatMap(a => a.learners || []), f = all.find(x => x.friend_code === String(code).trim().toUpperCase()), F = D.friends = D.friends || [];
         if (!f) return 'not_found'; if (f.id === lid) return 'self'; if (F.some(p => p.includes(lid) && p.includes(f.id))) return 'already'; if (F.filter(p => p.includes(lid)).length >= 5) return 'full';
         F.push([lid, f.id]); save(); return 'ok'; },
       async friendRemove(lid, fid) { mine(lid); D.friends = (D.friends || []).filter(p => !(p.includes(lid) && p.includes(fid))); save(); },
@@ -210,7 +247,9 @@
         let n = 0; ((D.enrol || {})[lid] || []).forEach(e => { if (e.status === 'active' && e.method !== 'admin') { e.status = 'expired'; e.expired_at = new Date().toISOString(); n++; } });
         if (n) { note(need(), lid, 'billing', 'Your courses have expired', 'You did not study for a year, so your courses were closed. Buy a course again to continue.'); save(); } return n; },
       devIdle(lid, days) { (D.active = D.active || {})[lid] = new Date(Date.now() - days * 864e5).toISOString(); save(); },   // preview only: pretend the learner last studied `days` ago
-      async buyCourses(lid, stages, amount, term, via = CFG.cardPay) { if (!['dodo', 'payos'].includes(via)) { for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok'; }
+      async buyCourses(lid, stages, amount, term, via = CFG.cardPay, order) { if (!['dodo', 'payos'].includes(via)) { for (const k of stages) await this.enrol(lid, k, amount, term); return 'ok'; }
+        if (via === 'payos') { if (!order || !order.version) throw err('agree_first'); const a = need(), at = new Date().toISOString(), end = new Date(); end.setMonth(end.getMonth() + (term === '12m' ? 12 : 6));
+          ((D.orders = D.orders || {})[lid] = D.orders[lid] || []).push({ ord: String(Date.now()), at, stages, term: term === '12m' ? '12m' : '6m', amount: order.total, detail: { buyer: { name: a.profile.display_name, email: a.email }, base: order.base, vat: order.vat, version: order.version, agreed_at: at }, paid_at: at, ends: end.toISOString() }); save(); }
         cardPending({ lid, stages, term: term === '12m' ? '12m' : '6m', order: via === 'payos' ? 'PAID' : undefined, at: Date.now() }); for (const k of stages) await this.enrol(lid, k, amount, term);
         location.assign(location.pathname + '?card=back'); return new Promise(() => { }); },   // preview stand-in for the payment page and webhook of Dodo or payOS
       async payCheck(order) { return order; },   // preview: the order number is payOS's answer
@@ -230,7 +269,8 @@
         if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null, term: T, expires_at: end(T) });
         else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end(T) });
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
-      async startTest({ learnerId, unit, form }) { mine(learnerId); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`; 
+      async startTest({ learnerId, unit, form }) { courseOpen(mine(learnerId), unit); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`;
+        if (/-unit\d+$/.test(unit)) await unitGate(learnerId, unit, form, ((D.attempts[learnerId] || {})[unit]) || []);   // the end-of-year papers are checked when they are handed in (shortcut of the demo)
         const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES;
         if (!D.starts[k] || Date.parse(D.starts[k]) + minutes * 60000 + TestRules.GRACE_S * 1000 < Date.now()) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
         return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(D.starts[k]) < 10000 }; },
@@ -265,6 +305,10 @@
         save(); },
       async bestScores(lid) { mine(lid); const out = {}; for (const [u, list] of Object.entries(D.attempts[lid] || {})) for (const a of list) if (a.status === 'final' && a.pct != null) out[u] = Math.max(out[u] || 0, Number(a.pct)); return out; },
       async reportUnsubscribe() { return true; },
+      async reportView(token) {   // preview: the link carries the learner's id; the sums of public.weekly_report_data in short
+        const a = Object.values(D.accounts).find(x => (x.learners || []).some(l => l.id === token)), l = a && a.learners.find(x => x.id === token); if (!l || !l.report_weekly) return null;
+        const S = Object.values(D.progress[l.id] || {}), n = f => S.reduce((t, s) => t + f(s || {}), 0);
+        return { lang: 'vi', name: l.nickname, first: true, mins: Math.round(n(s => s.time || 0) / 60), mins_prev: null, lessons: n(s => Object.values(s.video || {}).filter(v => v.completed).length), questions: n(s => Object.values(s.items || {}).filter(i => i.done).length), tests: [], current: null, courses: [], unsub: token, site: location.origin }; },
       // Maths Challenge practice (same rules as api/challenge.js): first answer kept, full solution returned
       async challenge({ action, learnerId, unit, form, qid, answer }) { need(); mine(learnerId); if (!/^ch-[a-z]+$/.test(String(unit))) throw err('unknown_unit');
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json()); const byId = {}; for (const [k, p] of Object.entries(keys.papers)) for (const q of p) byId[q.id] = { q, form: k };
@@ -275,10 +319,11 @@
         if (mineP[qid]) return { ok: mineP[qid].ok, first: mineP[qid].answer, ...sol(hit.q), repeat: true };
         const ok = !hit.q.voided && !!GradeCore.grade(hit.q, answer).ok; mineP[qid] = { form, ok, answer }; save(); return { ok, ...sol(hit.q) }; },
       async attempts(lid, unit) { mine(lid); return ((D.attempts[lid] || {})[unit] || []).slice(); },
+      async allAttempts(lid) { mine(lid); return Object.entries(D.attempts[lid] || {}).flatMap(([unit, list]) => list.map(a => ({ unit, n: a.n, form: a.form, status: a.status, passed: a.passed, remed: a.remed || [] }))); },
       async submitTest({ learnerId, unit, form, answers, clientKey, meta }) { // same rules as api/submit-test.js
         const a = need(); const l = mine(learnerId);
         if ((CFG.billing || 'off') !== 'off' && !subActive(a)) throw err('subscription_required');
-        const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && stage !== (l.stage || 7) && !(((D.enrol || {})[learnerId]) || []).some(e => e.stage === stage)) throw err('not_enrolled');
+        courseOpen(l, unit);
         const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []);
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json());
         const same = list.find(x => x.clientKey === clientKey);
@@ -296,14 +341,7 @@
           list.push(at); if (at.status === 'final' && at.passed && !/^ch-/.test(unit)) note(a, learnerId, 'test_passed', `You passed the end-of-year exam (paper ${form})!`, `Score ${at.pct.toFixed(1)}%`); save();
           return { attempt: at, solutions: TestRules.solutions(paper) };
         }
-        const content = await loadPublic(unit);
-        const state = ((D.progress[learnerId] || {})[unit]) || {};
-        const missing = TestRules.missingForTest(content, state, unit); if (missing.length) throw err('locked', { missing });
-        const last = list[list.length - 1];
-        if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
-        if (last && last.status === 'pending') throw err('awaiting_marking');
-        if (last && !last.passed) { const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done); if (left.length) throw err('review_first', { left }); }
-        if (form !== TestRules.nextForm(list.length)) throw err('wrong_paper');
+        const { content, state } = await unitGate(learnerId, unit, form, list);
         const paper = keys.papers[form];
         const at = TestRules.finalize(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, content, state);
         at.duration = duration; at.overtime = duration != null && duration > TestRules.UNIT_MINUTES * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
@@ -511,12 +549,17 @@
       const t = await r.text(); if (!r.ok) throw err('db', { status: r.status, detail: t.slice(0, 200) }); return t ? JSON.parse(t) : null;
     }
     const rpc = (fn, args) => rest(`rpc/${fn}`, { method: 'POST', body: args || {} });
+    const anonRpc = async (fn, args) => { const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) }); if (!r.ok) throw err('db', { status: r.status }); return r.json(); };
     const AUD = {};
     async function api(path, { method = 'GET', body } = {}) {
       const r = await fetch(`${CFG.apiBase || '/api'}/${path}`, { method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body == null ? undefined : JSON.stringify(body) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;
     }
     const uid = () => S && S.user && S.user.id;
+    async function family(body, signedIn) {
+      const r = await fetch(CFG.signupUrl || `${CFG.apiBase || '/api'}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(signedIn ? { Authorization: `Bearer ${await token()}` } : {}) }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'signup_failed'); return j;
+    }
     async function orgFn(action, b) {   // supabase/functions/org: logins for schools
       const r = await fetch(`${URL_}/functions/v1/org`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...b }) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'server', j); return j;   // 207: some logins made, j.error names the stop
@@ -533,7 +576,7 @@
         deleteHomework: id => rpc('org_delete_homework', { p_id: Number(id) }),
         saveClass: c => rpc('org_save_class', { p_id: c.id || null, p_name: c.name, p_stage: Number(c.stage), p_teacher: c.teacherId || null }),
         move: (lid, cid) => rpc('org_move_student', { p_learner: lid, p_class: Number(cid) }),
-        addStudents: (cid, names) => orgFn('add_students', { class_id: Number(cid), names }),
+        addStudents: (cid, names, consent, ai) => orgFn('add_students', { class_id: Number(cid), names, consent, ai, version: LEGAL }),
         addTeacher: email => orgFn('add_teacher', { email }),
         resetPassword: lid => orgFn('reset_password', { learner_id: lid }),
         remove: lid => orgFn('remove_student', { learner_id: lid }),
@@ -541,9 +584,18 @@
           body: JSON.stringify({ p_org: f.org, p_kind: f.kind, p_name: f.name, p_email: f.email, p_phone: f.phone || null, p_seats: Number(f.seats) || null, p_message: f.message || null }) }); if (!r.ok) throw err('bad_request'); }
       },
       async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { return null; } },
+      // sign-up and the family's permissions (api/signup.js); reading them and switching one off go straight to the database
+      signupCode: email => family({ action: 'code', email }),
+      signupCheck: (email, code) => family({ action: 'check', email, code }),
+      familyConfirm: f => family({ action: 'confirm', version: LEGAL, ...f }, true),
+      askChoice: (lid, kind, code) => family({ action: 'choose', learner: lid, kind, code, version: LEGAL }, true),
+      async choices(lid) { return rest(`consents?learner_id=eq.${lid}&order=id.desc&select=id,kind,given,actor,who,method,version,at`); },
+      async setChoice(lid, kind, given, email) { try { await rpc('set_choice', { p_learner: lid, p_kind: kind, p_given: given, p_version: LEGAL, p_email: email || null }); } catch (e) { throw err((/parent_first|bad_parent_email/.exec(e.detail || '') || ['db'])[0], { detail: e.detail }); } },
+      async childSays(lid, yes) { return rpc('child_says', { p_learner: lid, p_yes: yes, p_version: LEGAL }); },
+      async turned16(lid, on) { await rpc('turned_16', { p_learner: lid, p_on: on, p_version: LEGAL }); },
+      async orders(lid) { return rpc('my_orders', { p_learner: lid }); },
       async signUp(form) { // the sign-up function creates the confirmed login + the student's profile, then we sign in
-        const r = await fetch(CFG.signupUrl || `${CFG.apiBase || '/api'}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
-        const j = await r.json().catch(() => ({})); if (!r.ok) throw err(j.error || 'signup_failed');
+        await family({ version: LEGAL, ...form });
         keep(sessionFrom(await auth('token?grant_type=password', { email: form.email, password: form.password })));
         await this.claimDevice(); return this.me();
       },
@@ -556,14 +608,9 @@
       async resetPassword(email) { await auth('recover', { email }); return { sent: true }; },
       async verifyPassword(password) { try { await auth('token?grant_type=password', { email: S.user.email, password }); return true; } catch (e) { return false; } },
       async updateProfile(patch) { const r = await rest(`profiles?id=eq.${uid()}`, { method: 'PATCH', prefer: 'return=representation', body: patch });
-        for (const [k, kind] of [['marketing_opt_in', 'marketing'], ['product_analytics', 'product_analytics']]) if (k in patch) await rest('consents', { method: 'POST', body: { parent_id: uid(), kind, version: LEGAL, given: !!patch[k] } });
         return r[0]; },
       async learners() { return rest(`learners?or=(user_id.eq.${uid()},parent_id.eq.${uid()})&order=created_at.asc`); },
-      async addLearner({ nickname, birthYear, certificateName, consent }) { if (!consent) throw err('parental_consent');
-        const l = (await rest('learners', { method: 'POST', prefer: 'return=representation', body: { parent_id: uid(), nickname, birth_year: birthYear || null, certificate_name: certificateName || null } }))[0];
-        await rest('consents', { method: 'POST', body: { parent_id: uid(), learner_id: l.id, kind: 'parental_consent', version: LEGAL } }); return l; },
-      async updateLearner(id, patch) { const r = await rest(`learners?id=eq.${id}`, { method: 'PATCH', prefer: 'return=representation', body: patch });
-        if ('leaderboard_opt_in' in patch) await rest('consents', { method: 'POST', body: { parent_id: uid(), learner_id: id, kind: 'leaderboard', version: LEGAL, given: !!patch.leaderboard_opt_in } }); return r[0]; },
+      async updateLearner(id, patch) { const r = await rest(`learners?id=eq.${id}`, { method: 'PATCH', prefer: 'return=representation', body: patch }); return r[0]; },
       async removeLearner(id) { await rest(`learners?id=eq.${id}`, { method: 'DELETE' }); },
       async loadProgress(lid, unit) { const r = await rest(`progress?learner_id=eq.${lid}&unit=eq.${unit}&select=state`); return r[0] ? r[0].state : null; },
       async allDays(lid) { const r = await rest(`progress?learner_id=eq.${lid}&select=days:state->days`); return [].concat(...r.map(x => x.days || [])); },
@@ -571,10 +618,10 @@
       async enrolments(lid) { return rest(`enrolments?learner_id=eq.${lid}&select=*`); },
       async checkAccess(lid) { return rpc('check_access', { p_learner: lid }); },
       // one-time purchase. Bank transfer through payOS, or CARD_PAY=dodo for a card: their page takes the payment and their webhook opens the courses. Otherwise (test server): the test checkout, no money taken.
-      async buyCourses(lid, stages, amount, term, via = CFG.cardPay) {
+      async buyCourses(lid, stages, amount, term, via = CFG.cardPay, order) {
         if (via === 'dodo' || via === 'payos') {   // the app watches for the courses on the way back (?card=back)
           const r = await fetch(`${URL_}/functions/v1/${via}/checkout`, { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, apikey: ANON, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ learner: lid, stages, term: term === '12m' ? '12m' : '6m' }) }).catch(() => null);
+            body: JSON.stringify({ learner: lid, stages, term: term === '12m' ? '12m' : '6m', agree: order && order.version, total: order && order.total }) }).catch(() => null);
           const j = r ? await r.json().catch(() => ({})) : {};
           if (!r || !r.ok || !j.url) throw err(j.error || 'payments_unavailable');
           cardPending({ lid, stages, term: term === '12m' ? '12m' : '6m', order: j.order, at: Date.now() }); location.assign(j.url); return new Promise(() => { });   // the page leaves for the checkout
@@ -588,10 +635,11 @@
       async enrol(lid, stage, amount, term) { try { return await rpc('enrol_stage', { p_learner: lid, p_stage: stage, p_amount: amount || null, p_term: term === '12m' ? '12m' : '6m' }); } catch (e) { throw err(/not open/.test(e.detail || '') ? 'payments_closed' : /stage locked/.test(e.detail || '') ? 'stage_locked' : 'enrol_failed', { detail: e.detail }); } },
       async startTest(b) { return api('start-test', { method: 'POST', body: b }); },
       async bestScores(lid) { const out = {}; for (const a of await rest(`attempts?learner_id=eq.${lid}&status=eq.final&select=unit,pct`)) if (a.pct != null) out[a.unit] = Math.max(out[a.unit] || 0, Number(a.pct)); return out; },
-      async reportUnsubscribe(token) {   // the e-mail link works without signing in
-        const r = await fetch(`${URL_}/rest/v1/rpc/report_unsubscribe`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) });
-        if (!r.ok) throw err('db', { status: r.status }); return r.json(); },
+      // the links of the letters work without signing in
+      async reportUnsubscribe(token) { return anonRpc('report_unsubscribe', { p_token: token }); },
+      async reportView(token) { return anonRpc('report_view', { p_token: token }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
+      async allAttempts(lid) { return rest(`attempts?learner_id=eq.${lid}&select=unit,n,form,status,passed,remed&order=n.asc`); },
       async attempts(lid, unit) { const rows = await rest(`attempts?learner_id=eq.${lid}&unit=eq.${unit}&order=n.asc`);
         return rows.map(r => ({ id: r.id, n: r.n, form: r.form, ts: Date.parse(r.created_at), answers: r.answers, per: r.per, auto: Number(r.auto), pending: Object.keys(r.per).filter(k => r.per[k].teacher), status: r.status, score: r.score == null ? null : Number(r.score), pct: r.pct == null ? null : Number(r.pct), passed: r.passed, byObj: r.by_obj, weak: r.weak || [], remed: r.remed || [], duration: r.duration_s, overtime: !!r.overtime, leaves: Number(r.leaves || 0), autoSubmitted: !!r.auto_submitted })); },
       async submitTest(b) { return api('submit-test', { method: 'POST', body: b }); },

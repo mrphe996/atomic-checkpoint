@@ -2,6 +2,7 @@
 Headless Chrome cannot be listened to, so each check reads Sfx.log: what was asked for and what became of it (played/off/dropped/busy/repeat)."""
 import os, json
 from playwright.sync_api import sync_playwright
+from _nostory import testkeys
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
 SFX = os.path.join(os.path.dirname(__file__), '..', 'web', 'media', 'sfx')
@@ -11,7 +12,7 @@ LOGJS = "Sfx.log.map(x => x.k + ':' + x.out)"
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
-    pg = b.new_page(viewport={'width': 1024, 'height': 760}); errs = []
+    pg = testkeys(b.new_page(viewport={'width': 1024, 'height': 760}), 'stage8-unit01'); errs = []
     pg.add_init_script(INIT); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800)
 

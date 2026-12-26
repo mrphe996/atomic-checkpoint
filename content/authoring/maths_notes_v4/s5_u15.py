@@ -63,7 +63,7 @@ NOTES[(15, "15.1")] = L(
       "Simplify and use mixed numbers.",
       "Same as repeated addition."),
     stops=[
-        (0, mcq("m5u15s1k01", "Before you read on: 5 × ¾ litre?", [("3¾ litres", True, ""), ("15/20 litre", False, "")], "", "")),
+        (0, mcq("m5u15s1k01", "Before you go on: 5 × ¾ litre?", [("3¾ litres", True, ""), ("15/20 litre", False, "")], "", "")),
         (4, fr("m5u15s1k02", "4 × 1/3? (improper fraction is fine)", 4, 3, "", "")),
         (9, fr("m5u15s1k03", "4 × 2/5?", 8, 5, "", "")),
         (14, num("m5u15s1k04", "Quick check: 9 × 2/3?", 6, "", "")),
@@ -163,7 +163,7 @@ NOTES[(15, "15.2")] = L(
       "Split method: whole part and decimal part.",
       "Check against the estimate."),
     stops=[
-        (0, num("m5u15s2k01", "Before you read on: wood for 6 boards of 1.4 m?", 8.4, "", "")),
+        (0, num("m5u15s2k01", "Before you go on: wood for 6 boards of 1.4 m?", 8.4, "", "")),
         (4, num("m5u15s2k02", "8.4 ÷ 4?", 2.1, "", "")),
         (9, num("m5u15s2k03", "3.7 × 5?", 18.5, "", "")),
         (14, num("m5u15s2k04", "Quick check: 7.2 ÷ 6?", 1.2, "", "")),

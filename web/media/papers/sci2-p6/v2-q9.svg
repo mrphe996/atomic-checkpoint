@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="150" fill="#fff"/>
+<ellipse cx="41.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="69.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="55.0" cy="80.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="45.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="65.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="55.0" cy="88.0" rx="5.0" ry="3.0" fill="#F19A9A" stroke="#222222" stroke-width="1.5"/>
+<line x1="55.0" y1="91.0" x2="55.0" y2="99.0" stroke="#222222" stroke-width="1.5"/>
+<text x="55.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">mother</text>
+<ellipse cx="129.5" cy="58.5" rx="6.8" ry="19.5" fill="#333" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="150.5" cy="58.5" rx="6.8" ry="19.5" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="140.0" cy="90.0" r="22.5" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="132.5" cy="85.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="147.5" cy="85.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="140.0" cy="96.0" rx="3.8" ry="2.2" fill="#F19A9A" stroke="#222222" stroke-width="1.5"/>
+<line x1="140.0" y1="98.2" x2="140.0" y2="104.2" stroke="#222222" stroke-width="1.5"/>
+<text x="140.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">baby</text>
+<line x1="200.0" y1="10.0" x2="200.0" y2="145.0" stroke="#999" stroke-width="1.5"/>
+<ellipse cx="261.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="289.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="275.0" cy="80.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="265.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="285.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="275.0" cy="88.0" rx="5.0" ry="3.0" fill="#F19A9A" stroke="#222222" stroke-width="1.5"/>
+<line x1="275.0" y1="91.0" x2="275.0" y2="99.0" stroke="#222222" stroke-width="1.5"/>
+<text x="275.0" y="142.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">K</text>
+<ellipse cx="361.0" cy="38.0" rx="9.0" ry="26.0" fill="#333" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="389.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="375.0" cy="80.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="365.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="385.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="375.0" cy="88.0" rx="5.0" ry="3.0" fill="#F19A9A" stroke="#222222" stroke-width="1.5"/>
+<line x1="375.0" y1="91.0" x2="375.0" y2="99.0" stroke="#222222" stroke-width="1.5"/>
+<text x="375.0" y="142.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">L</text>
+<ellipse cx="456.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<ellipse cx="484.0" cy="38.0" rx="9.0" ry="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="470.0" cy="80.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<circle cx="460.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="480.0" cy="74.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="470.0" cy="88.0" rx="5.0" ry="3.0" fill="#F19A9A" stroke="#222222" stroke-width="1.5"/>
+<line x1="470.0" y1="91.0" x2="470.0" y2="99.0" stroke="#222222" stroke-width="1.5"/>
+<text x="470.0" y="142.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">M</text>
+</svg>

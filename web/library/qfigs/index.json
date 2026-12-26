@@ -4,190 +4,190 @@
    "course": 1,
    "subject": "Science",
    "stage": 1,
-   "count": 0,
-   "uses": 0
+   "count": 303,
+   "uses": 304
   },
   {
    "course": 2,
    "subject": "Science",
    "stage": 2,
-   "count": 0,
-   "uses": 0
+   "count": 325,
+   "uses": 325
   },
   {
    "course": 3,
    "subject": "Science",
    "stage": 3,
-   "count": 69,
-   "uses": 608
+   "count": 219,
+   "uses": 750
   },
   {
    "course": 4,
    "subject": "Science",
    "stage": 4,
-   "count": 82,
-   "uses": 675
+   "count": 229,
+   "uses": 814
   },
   {
    "course": 5,
    "subject": "Science",
    "stage": 5,
-   "count": 193,
-   "uses": 765
+   "count": 380,
+   "uses": 941
   },
   {
    "course": 6,
    "subject": "Science",
    "stage": 6,
-   "count": 202,
-   "uses": 757
+   "count": 366,
+   "uses": 915
   },
   {
    "course": 7,
    "subject": "Science",
    "stage": 7,
-   "count": 1032,
-   "uses": 2070
+   "count": 1257,
+   "uses": 2307
   },
   {
    "course": 8,
    "subject": "Science",
    "stage": 8,
-   "count": 850,
-   "uses": 1839
+   "count": 1069,
+   "uses": 1985
   },
   {
    "course": 9,
    "subject": "Science",
    "stage": 9,
-   "count": 617,
-   "uses": 1692
+   "count": 888,
+   "uses": 1878
   },
   {
    "course": 11,
    "subject": "Maths",
    "stage": 1,
-   "count": 707,
-   "uses": 1041
+   "count": 1180,
+   "uses": 1442
   },
   {
    "course": 12,
    "subject": "Maths",
    "stage": 2,
-   "count": 510,
-   "uses": 721
+   "count": 1041,
+   "uses": 1254
   },
   {
    "course": 13,
    "subject": "Maths",
    "stage": 3,
-   "count": 789,
-   "uses": 954
+   "count": 1002,
+   "uses": 1183
   },
   {
    "course": 14,
    "subject": "Maths",
    "stage": 4,
-   "count": 868,
-   "uses": 969
+   "count": 1061,
+   "uses": 1163
   },
   {
    "course": 15,
    "subject": "Maths",
    "stage": 5,
-   "count": 872,
-   "uses": 984
+   "count": 1121,
+   "uses": 1226
   },
   {
    "course": 16,
    "subject": "Maths",
    "stage": 6,
-   "count": 860,
-   "uses": 913
+   "count": 1080,
+   "uses": 1125
   },
   {
    "course": 17,
    "subject": "Maths",
    "stage": 7,
-   "count": 1502,
-   "uses": 1652
+   "count": 1830,
+   "uses": 1896
   },
   {
    "course": 18,
    "subject": "Maths",
    "stage": 8,
-   "count": 1445,
-   "uses": 1543
+   "count": 1639,
+   "uses": 1665
   },
   {
    "course": 19,
    "subject": "Maths",
    "stage": 9,
-   "count": 1249,
-   "uses": 1360
+   "count": 1501,
+   "uses": 1512
   },
   {
    "course": 21,
    "subject": "ESL",
    "stage": 1,
-   "count": 0,
-   "uses": 0
+   "count": 31,
+   "uses": 31
   },
   {
    "course": 22,
    "subject": "ESL",
    "stage": 2,
-   "count": 0,
-   "uses": 0
+   "count": 36,
+   "uses": 37
   },
   {
    "course": 23,
    "subject": "ESL",
    "stage": 3,
-   "count": 63,
-   "uses": 858
+   "count": 278,
+   "uses": 1162
   },
   {
    "course": 24,
    "subject": "ESL",
    "stage": 4,
-   "count": 69,
-   "uses": 840
+   "count": 292,
+   "uses": 1281
   },
   {
    "course": 25,
    "subject": "ESL",
    "stage": 5,
-   "count": 76,
-   "uses": 857
+   "count": 316,
+   "uses": 1203
   },
   {
    "course": 26,
    "subject": "ESL",
    "stage": 6,
-   "count": 82,
-   "uses": 976
+   "count": 301,
+   "uses": 1136
   },
   {
    "course": 27,
    "subject": "ESL",
    "stage": 7,
-   "count": 80,
-   "uses": 1189
+   "count": 278,
+   "uses": 1222
   },
   {
    "course": 28,
    "subject": "ESL",
    "stage": 8,
-   "count": 80,
-   "uses": 1082
+   "count": 289,
+   "uses": 1163
   },
   {
    "course": 29,
    "subject": "ESL",
    "stage": 9,
-   "count": 70,
-   "uses": 987
+   "count": 282,
+   "uses": 1179
   }
  ]
 }

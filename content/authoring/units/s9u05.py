@@ -45,7 +45,7 @@ mcs("p", [
     ("Neon's outer shell holds…", "8 electrons", ["1 electron", "7 electrons", "no electrons"]),
     ("Unstable atoms tend to…", "react", ["stay unreacted", "lose protons", "become noble gases"]),
     ("How atoms are joined affects how materials…", "behave", ["are named", "are counted", "smell only"]),
-    ("Diamond and coal are both made of…", "carbon", ["silicon", "oxygen", "sodium"]),
+    ("Diamond and graphite are both made of…", "carbon", ["silicon", "oxygen", "sodium"]),
     ("Helium is stable with … electrons in its only shell.", "2", ["8", "1", "18"]),
     ("Atoms with nearly full outer shells usually…", "gain electrons", ["lose all electrons", "never react", "share protons"]),
     ("Atoms with one or two outer electrons usually…", "lose them", ["gain six", "never react", "share neutrons"]),

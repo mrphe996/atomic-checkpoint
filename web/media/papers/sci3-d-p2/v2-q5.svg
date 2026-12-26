@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="220" fill="#fff"/>
+<rect x="60.0" y="40.0" width="400.0" height="150.0" rx="0" fill="#DCEBFA" stroke="#222222" stroke-width="3"/>
+<rect x="60.0" y="40.0" width="200.0" height="150.0" rx="0" fill="#222222" stroke="#222222" stroke-width="2"/>
+<text x="160.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">card</text>
+<text x="360.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">glass</text>
+<ellipse cx="360.0" cy="110.0" rx="34.0" ry="18.0" fill="#FDE3D2" stroke="#222222" stroke-width="1.5"/>
+<path d="M 392.0 110.0 L 420.0 92.0 L 420.0 128.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<circle cx="346.0" cy="105.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+</svg>

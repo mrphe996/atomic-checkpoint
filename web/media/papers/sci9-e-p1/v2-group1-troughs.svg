@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="270" fill="#fff"/>
+<rect x="27.0" y="110.0" width="206.0" height="48.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="27.0" y1="110.0" x2="233.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="116.0" y="103.0" width="28.0" height="12.0" rx="2" fill="#C9C9C9" stroke="#222222" stroke-width="1.5"/>
+<circle cx="108.0" cy="122.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="122.0" cy="128.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="136.0" cy="122.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="150.0" cy="128.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<path d="M 25 88 L 25 160 L 235 160 L 235 88" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="130.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">lithium</text>
+<text x="130.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">floats</text>
+<text x="130.0" y="229.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fizzes steadily</text>
+<text x="130.0" y="248.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">moves slowly</text>
+<rect x="277.0" y="110.0" width="206.0" height="48.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="277.0" y1="110.0" x2="483.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="380.0" cy="107.0" r="9.0" fill="#DADADA" stroke="#222222" stroke-width="1.5"/>
+<circle cx="350.0" cy="120.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="360.0" cy="125.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="370.0" cy="130.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="380.0" cy="120.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="390.0" cy="125.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="400.0" cy="130.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<circle cx="410.0" cy="120.0" r="3.0" fill="none" stroke="#0149AF" stroke-width="1.2"/>
+<line x1="396.0" y1="96.0" x2="428.0" y2="90.0" stroke="#222222" stroke-width="1.5"/><path d="M 422.4 94.2 L 428.0 90.0 L 421.2 88.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 275 88 L 275 160 L 485 160 L 485 88" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="380.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">sodium</text>
+<text x="380.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">floats</text>
+<text x="380.0" y="229.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">melts into a shiny ball</text>
+<text x="380.0" y="248.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fizzes fast, whizzes about</text>
+<rect x="527.0" y="110.0" width="206.0" height="48.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="527.0" y1="110.0" x2="733.0" y2="110.0" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="630.0" cy="107.0" r="9.0" fill="#DADADA" stroke="#222222" stroke-width="1.5"/>
+<path d="M 620 102 Q 614 76 630 58 Q 646 76 640 102 Z" fill="#C9A0E8" stroke="#8A5AB5" stroke-width="1.5"/>
+<line x1="646.0" y1="96.0" x2="682.0" y2="86.0" stroke="#222222" stroke-width="1.5"/><path d="M 676.7 90.6 L 682.0 86.0 L 675.1 84.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 525 88 L 525 160 L 735 160 L 735 88" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="630.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">potassium</text>
+<text x="630.0" y="210.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">floats</text>
+<text x="630.0" y="229.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">melts, burns with a</text>
+<text x="630.0" y="248.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">lilac flame, crackles</text>
+</svg>

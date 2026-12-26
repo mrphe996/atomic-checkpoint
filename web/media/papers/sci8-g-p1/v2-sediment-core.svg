@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="530" viewBox="0 0 720 530" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="530" fill="#fff"/>
+<line x1="680.0" y1="210.0" x2="680.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="622.0" y1="210.0" x2="622.0" y2="30.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="564.0" y1="210.0" x2="564.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="506.0" y1="210.0" x2="506.0" y2="30.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="448.0" y1="210.0" x2="448.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="390.0" y1="210.0" x2="390.0" y2="30.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="332.0" y1="210.0" x2="332.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="274.0" y1="210.0" x2="274.0" y2="30.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="216.0" y1="210.0" x2="216.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="158.0" y1="210.0" x2="158.0" y2="30.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="100.0" y1="210.0" x2="100.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="100.0" y1="210.0" x2="680.0" y2="210.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="215.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="100.0" y1="174.0" x2="680.0" y2="174.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="179.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="100.0" y1="138.0" x2="680.0" y2="138.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="143.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="100.0" y1="102.0" x2="680.0" y2="102.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="107.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<line x1="100.0" y1="66.0" x2="680.0" y2="66.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="71.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">80</text>
+<line x1="100.0" y1="30.0" x2="680.0" y2="30.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="35.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">100</text>
+<line x1="100.0" y1="210.0" x2="680.0" y2="210.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="210.0" x2="100.0" y2="30.0" stroke="#222222" stroke-width="2"/>
+<text x="680.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<text x="564.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">50</text>
+<text x="448.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100</text>
+<text x="332.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">150</text>
+<text x="216.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">200</text>
+<text x="100.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">250</text>
+<text x="30" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" transform="rotate(-90 30 120.0)">cold-water shells</text>
+<text x="48" y="120.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" transform="rotate(-90 48 120.0)">in % of all shells</text>
+<polyline points="100.0,84.0 111.6,129.0 123.2,165.0 146.4,174.0 181.2,147.0 216.0,129.0 239.2,111.0 274.0,102.0 308.8,84.0 332.0,69.6 355.2,62.4 371.4,120.0 390.0,188.4 413.2,165.0 448.0,147.0 482.8,138.0 517.6,111.0 540.8,102.0 575.6,98.4 610.4,84.0 633.6,66.0 645.2,111.0 656.8,183.0 668.4,190.2 680.0,192.0" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="680.0" y1="470.0" x2="680.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="622.0" y1="470.0" x2="622.0" y2="290.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="564.0" y1="470.0" x2="564.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="506.0" y1="470.0" x2="506.0" y2="290.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="448.0" y1="470.0" x2="448.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="390.0" y1="470.0" x2="390.0" y2="290.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="332.0" y1="470.0" x2="332.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="274.0" y1="470.0" x2="274.0" y2="290.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="216.0" y1="470.0" x2="216.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="158.0" y1="470.0" x2="158.0" y2="290.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="100.0" y1="470.0" x2="100.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="100.0" y1="470.0" x2="680.0" y2="470.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="475.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="100.0" y1="425.0" x2="680.0" y2="425.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="430.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="100.0" y1="380.0" x2="680.0" y2="380.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="385.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="100.0" y1="335.0" x2="680.0" y2="335.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="340.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="100.0" y1="290.0" x2="680.0" y2="290.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<text x="92.0" y="295.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="100.0" y1="470.0" x2="680.0" y2="470.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="470.0" x2="100.0" y2="290.0" stroke="#222222" stroke-width="2"/>
+<text x="680.0" y="490.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<text x="564.0" y="490.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">50</text>
+<text x="448.0" y="490.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">100</text>
+<text x="332.0" y="490.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">150</text>
+<text x="216.0" y="490.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">200</text>
+<text x="100.0" y="490.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">250</text>
+<text x="30" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" transform="rotate(-90 30 380.0)">desert dust in g</text>
+<text x="48" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" transform="rotate(-90 48 380.0)">per kg of mud</text>
+<polyline points="100.0,357.5 111.6,416.0 123.2,443.0 146.4,447.5 181.2,443.0 216.0,438.5 239.2,429.5 274.0,416.0 308.8,380.0 332.0,335.0 355.2,308.0 371.4,380.0 390.0,447.5 413.2,447.5 448.0,443.0 482.8,438.5 517.6,416.0 540.8,402.5 575.6,398.0 610.4,362.0 633.6,317.0 645.2,371.0 656.8,443.0 668.4,452.0 680.0,452.0" fill="none" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="390.0" y="516.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">thousands of years ago</text>
+</svg>

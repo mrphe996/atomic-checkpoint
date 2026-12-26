@@ -33,7 +33,7 @@ STOPS = {
     "4.4": [K("O4", "Which invention does Hassan think is the most important?", "the printing press", "the internet", "the wheel", "In my opinion, the most important invention is the printing press."),
             K("O4", "Which word means “a reason that supports an opinion”?", "argument", "conclusion", "essay", "each paragraph gives an argument."),
             K("O4", "A persuasive essay starts with …", "your opinion", "your conclusion", "a question for the teacher", "In my opinion, …"),
-            K("O4", "Which word adds another reason?", "Furthermore", "To conclude", "However", "Furthermore = also, and more importantly."),
+            K("O4", "Which word adds another reason?", "Furthermore", "To conclude", "However", "Furthermore = also. It adds one more reason."),
             K("O4", "___, it made books cheaper. (the first reason)", "Firstly", "Finally", "However", "Firstly starts the first reason."),
             K("O4", "___, I strongly believe it changed the world.", "To conclude", "Firstly", "For example", "To conclude starts the end."),
             K("O4", "Which sentence is correct?", "In my opinion, the wheel changed everything.", "On my opinion, the wheel changed everything.", "In my opinion, the wheel change everything.", "In my opinion + past simple.")],

@@ -103,7 +103,7 @@ u.stop("blue, red and yellow", "Each dye moves up the paper at…", "a different
 u.sec("5.3", "O4")
 u.nm("r", "5 g of sugar is dissolved to make 100 cm³ of solution. What is the concentration in g/cm³?", 0.05, "g/cm³", tol=0.001)
 u.gd("r", "Saturated, unsaturated or supersaturated?", "Solution", [("More solute can still dissolve", "Unsaturated"), ("No more solute will dissolve", "Saturated"), ("Holds more than it normally can, unstable", "Supersaturated")])
-u.tb("r", "Sugar cubes that dissolve in a cup of water. Complete the pattern (it rises by 1 cube for every 15 °C).", ["Temperature (°C)", "Cubes dissolved"], [["10", "1"], ["25", B(2)], ["40", B(3)]])
+u.tb("r", "Level spoons of potassium nitrate that dissolve in a small beaker of water. Complete the pattern (it rises by 1 spoon for every 15 °C).", ["Temperature (°C)", "Spoons dissolved"], [["10", "1"], ["25", B(2)], ["40", B(3)]])
 u.ex("r", "Explain why it is easier to dissolve sugar in hot tea than in iced tea.", [("solubility increases with temperature", ["solubility|temperature|hotter"]), ("more sugar dissolves in hot water", ["more|faster"])],
      "Solubility of most solids increases with temperature, so more sugar can dissolve in hot tea, and it dissolves faster.")
 u.mc("r", "Concentration tells you…", "how much solute is dissolved in a given volume", [("the temperature of a solution", "No."), ("the colour", "No."), ("the boiling point", "No.")])
@@ -135,7 +135,7 @@ u.gr("a", "* Advanced. Solubility of a salt (g per 100 g water) at different tem
 u.mc("a", "From the graph, what happens to solubility between 20 °C and 40 °C?", "It roughly doubles.", ["It halves.", "It stays the same.", "It falls to zero."], skill="Data")
 u.nm("a", "A saturated solution at 40 °C holds 64 g in 100 g water. At 20 °C it holds 32 g. How much solid crystallises when it cools to 20 °C?", 32, "g")
 u.ex("a", "* Advanced. Explain, using particles, why a solution becomes more concentrated when more solute is added to the same volume.", [("more solute particles", ["more (solute )?particles"]), ("same volume / space", ["same volume|same space|same amount of solvent"]), ("particles closer together / higher concentration", ["closer|more per|higher concentration"])],
-     "Adding solute puts more solute particles into the same volume of solvent, so there are more particles per cm³ and the concentration is higher.")
+     "Adding solute puts more solute particles into the same volume of solution, so there are more particles per cm³ and the concentration is higher.")
 u.stop("it gets sweeter", "More solute in the same volume means a…", "higher concentration", ["lower concentration", "pure solvent", "saturated solid"])
 u.stop("so it's unstable, and crystals form", "A solution in which no more solute will dissolve is…", "saturated", ["unsaturated", "dilute", "pure"])
 u.stop("to make it a fair test", "For most solids, solubility…", "increases with temperature", ["decreases with temperature", "is not affected", "depends on the beaker"])

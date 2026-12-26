@@ -69,7 +69,7 @@ NOTES[(5, "5.1")] = L(
       "Angles on a straight line and in a triangle add up to 180°.",
       "Add the known angles, subtract from the total, then check."),
     stops=[
-        (0, num("m7u05s1k01", "Before you read on: pizza slices of 95°, 120° and 80°. What angle is the last slice?", 65, "A full turn is 360°.", "360 − 295 = 65°.", errs=[(-115, "Use 360° (a full turn)."), (295, "That is the total of the three slices.")])),
+        (0, num("m7u05s1k01", "Before you go on: pizza slices of 95°, 120° and 80°. What angle is the last slice?", 65, "A full turn is 360°.", "360 − 295 = 65°.", errs=[(-115, "Use 360° (a full turn)."), (295, "That is the total of the three slices.")])),
         (4, num("m7u05s1k02", "Angles around a point: 200° and 95° and y. Find y.", 65, "", "65°.")),
         (9, num("m7u05s1k03", "A quadrilateral has three right angles. What is the fourth angle?", 90, "", "360 − 270 = 90°.")),
         (14, num("m7u05s1k04", "Quick check: 6 equal angles meet at a point. Each is?", 60, "", "60°.", errs=[(30, "360 ÷ 6, not 180 ÷ 6.")])),
@@ -178,7 +178,7 @@ NOTES[(5, "5.2")] = L(
       "Perpendicular lines meet at 90°.",
       "With parallel lines, corresponding (F) and alternate (Z) angles are equal."),
     stops=[
-        (0, num("m7u05s2k01", "Before you read on: scissors make 40°. What is the angle next to it?", 140, "The two angles side by side make a straight line.", "140°.", errs=[(320, "Use the straight line: 180°.")])),
+        (0, num("m7u05s2k01", "Before you go on: scissors make 40°. What is the angle next to it?", 140, "The two angles side by side make a straight line.", "140°.", errs=[(320, "Use the straight line: 180°.")])),
         (4, num("m7u05s2k02", "Two lines cross. One angle is 101°. What is the angle next to it?", 79, "", "79°.")),
         (9, mcq("m7u05s2k03", "Two vertically opposite angles are 2y and 80°. y = ?", [("40", True, ""), ("50", False, "2y = 80."), ("80", False, "")], "", "40.")),
         (14, num("m7u05s2k04", "Quick check: alternate angle to 57° between parallel lines?", 57, "", "57°.", errs=[(123, "Alternate angles are equal.")])),
@@ -283,11 +283,11 @@ NOTES[(5, "5.3")] = L(
       "To draw a quadrilateral: sketch, draw one side, then measure angles and lengths.",
       "Check opposite sides and angles; label everything."),
     stops=[
-        (0, mcq("m7u05s3k01", "Before you read on: which property guarantees the gardener's rectangle has right-angled corners?", [("The two diagonals are equal", True, "A parallelogram with equal diagonals is a rectangle."), ("All sides are equal", False, "A rhombus has equal sides but not always right angles."), ("Opposite sides are equal", False, "That is true for any parallelogram.")],
+        (0, mcq("m7u05s3k01", "Both pairs of opposite sides are equal. Which extra check proves the flower bed is rectangular?", [("The two diagonals are equal", True, "A parallelogram with equal diagonals is a rectangle."), ("All sides are equal", False, "A rhombus has equal sides but not always right angles."), ("Opposite sides are equal", False, "That is true for any parallelogram.")],
                 "Think about what makes a rectangle special.", "Equal diagonals.")),
         (4, mcq("m7u05s3k02", "Lines marked with matching arrows are …", [("parallel", True, ""), ("perpendicular", False, ""), ("equal in length", False, "That is shown by ticks.")], "", "Parallel.")),
-        (9, num("m7u05s3k03", "A parallelogram has an angle of 64°. What is the angle next to it?", 116, "", "116°.")),
-        (14, mcq("m7u05s3k04", "Quick check: a kite has …", [("one pair of equal opposite angles", True, ""), ("two pairs of parallel sides", False, ""), ("four right angles", False, "")], "", "")),
+        (9, num("m7u05s3k03", "A parallelogram has an angle of 64°. What is the angle next to it?", 116, "", "Two angles next to each other in a parallelogram make 180°: 180 − 64 = 116°.")),
+        (14, mcq("m7u05s3k04", "Quick check: a kite has …", [("one pair of equal opposite angles", True, ""), ("two pairs of parallel sides", False, "Look at the sides: no side is parallel to another. A parallelogram has two pairs."), ("four right angles", False, "Look at the bottom corner: it is smaller than a right angle.")], "Fold the kite in your mind along its middle line. Which corners meet?", "Fold the kite along its middle line: the left corner and the right corner meet, so these two angles are equal.", fig={'kind': 'shape', 'pts': [[2, 0], [4, 3], [2, 4.2], [0, 3]], 'ticks': [2, 1, 1, 2]})),
     ],
     practice={
         "req": [

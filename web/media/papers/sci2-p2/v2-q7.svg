@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="180" fill="#fff"/>
+<path d="M30 130 Q130 -40 230 130 Z" fill="#A9D39A" stroke="#222222" stroke-width="2.5"/>
+<rect x="168.5" y="88.0" width="7.0" height="22.5" rx="0" fill="#B07A4B" stroke="#222222" stroke-width="2"/>
+<circle cx="172.0" cy="83.0" r="16.0" fill="#7BBF6A" stroke="#222222" stroke-width="2.5"/>
+<path d="M290 130 L380 30 L410 62 L410 100 L450 100 L490 130 Z" fill="#A9D39A" stroke="#222222" stroke-width="2.5"/>
+<text x="130.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">before digging</text>
+<text x="390.0" y="164.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">after digging</text>
+</svg>

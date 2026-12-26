@@ -64,7 +64,7 @@ NOTES[(8, "8.1")] = L(
       "Compare with a right angle.",
       "Arm length doesn't change the angle."),
     stops=[
-        (0, mcq("m4u08s1k01", "Before you read on: what shows how open a door is?", [("the angle (turn)", True, ""), ("the door's height", False, "")], "", "")),
+        (0, mcq("m4u08s1k01", "Before you go on: what shows how open a door is?", [("the angle (turn)", True, ""), ("the door's height", False, "")], "", "")),
         (4, mcq("m4u08s1k02", "Do longer arms make a bigger angle?", [("no", True, ""), ("yes", False, "")], "", "")),
         (9, CMP("m4u08s1k03", "Clock hands at 5 o'clock:", "bigger than a right angle")),
         (14, CMP("m4u08s1k04", "Quick check: clock hands at 3 o'clock:", "a right angle")),
@@ -164,7 +164,7 @@ NOTES[(8, "8.2")] = L(
       "Right = 90°.",
       "Obtuse between 90° and 180°."),
     stops=[
-        (0, mcq("m4u08s2k01", "Before you read on: the ramp's small angle is…", [("acute", True, ""), ("obtuse", False, "")], "", "")),
+        (0, mcq("m4u08s2k01", "Before you go on: the ramp's small angle is…", [("acute", True, ""), ("obtuse", False, "")], "", "")),
         (4, ty("m4u08s2k02", "60° is…", "acute")),
         (9, ty("m4u08s2k03", "150° is…", "obtuse")),
         (14, ty("m4u08s2k04", "Quick check: 100° is…", "obtuse")),
@@ -266,9 +266,9 @@ NOTES[(8, "8.3")] = L(
       "Decide acute/obtuse first.",
       "Clock hours are 30° apart."),
     stops=[
-        (0, num("m4u08s3k01", "Before you read on: half a right angle?", 45, "", "")),
-        (4, num("m4u08s3k02", "A right angle and a half?", 135, "", "")),
-        (9, num("m4u08s3k03", "Clock hands at 1 o'clock?", 30, "", "")),
+        (0, num("m4u08s3k01", "How many degrees is half a right angle?", 45, "How many degrees is a right angle?", "90 ÷ 2 = 45°.", errs=[(90, "That is the whole right angle.")])),
+        (4, num("m4u08s3k02", "How many degrees is a right angle and a half?", 135, "How many degrees is a right angle? And half of it?", "90 + 45 = 135°.", errs=[(45, "That is only the half."), (180, "Those are two right angles.")])),
+        (9, num("m4u08s3k03", "It is 1 o'clock. How big is the smaller angle between the clock hands, in degrees?", 30, "A full turn is 360°. There are 12 equal steps round the clock.", "360 ÷ 12 = 30°.", errs=[(60, "The hands are only one step apart, not two.")], fig={'kind': 'clock', 'h': 1, 'm': 0})),
         (14, EST("m4u08s3k04", "Quick check: a little more than a right angle:", "about 100°", "about 45°")),
     ],
     practice={

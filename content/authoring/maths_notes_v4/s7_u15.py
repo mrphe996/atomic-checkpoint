@@ -68,7 +68,7 @@ NOTES[(15, "15.1")] = L(
       "Bigger → smaller unit: multiply; smaller → bigger: divide.",
       "Make units the same before multiplying lengths."),
     stops=[
-        (0, num("m7u15s1k01", "Before you read on: 180 000 cm² = ? m²", 18, "1 m² = 10 000 cm².", "18.", errs=[(1800, "1 m² is 10 000 cm², not 100.")])),
+        (0, num("m7u15s1k01", "Before you go on: 180 000 cm² = ? m²", 18, "1 m² = 10 000 cm².", "18.", errs=[(1800, "1 m² is 10 000 cm², not 100.")])),
         (4, num("m7u15s1k02", "Change 2 m² to cm².", 20000, "", "20 000.")),
         (9, num("m7u15s1k03", "Change 850 mm² to cm².", 8.5, "", "8.5.")),
         (14, num("m7u15s1k04", "Quick check: 50 cm × 50 cm in m²?", 0.25, "", "0.25.")),
@@ -171,7 +171,7 @@ NOTES[(15, "15.2")] = L(
       "100 ha = 1 km².",
       "Work out the area in m² first."),
     stops=[
-        (0, num("m7u15s2k01", "Before you read on: a 100 m × 70 m pitch is how many m²?", 7000, "", "7000.")),
+        (0, num("m7u15s2k01", "Before you go on: a 100 m × 70 m pitch is how many m²?", 7000, "", "7000.")),
         (4, num("m7u15s2k02", "Change 3 ha to m².", 30000, "", "30 000.")),
         (9, num("m7u15s2k03", "A field 200 m × 250 m in hectares?", 5, "", "5.")),
         (14, num("m7u15s2k04", "Quick check: how many hectares in 1 km²?", 100, "", "100.")),
@@ -275,10 +275,10 @@ NOTES[(15, "15.3")] = L(
       "Any side can be the base with its matching height.",
       "Rearrange to find a missing base or height."),
     stops=[
-        (0, num("m7u15s3k01", "Before you read on: a triangular sail with base 4 m and height 6 m. Area (m²)?", 12, "Half of the 4 × 6 rectangle.", "12.", errs=[(24, "That's the rectangle; the triangle is half.")])),
-        (4, num("m7u15s3k02", "Base 9 cm, height 4 cm. Area?", 18, "", "18.")),
-        (9, num("m7u15s3k03", "Area 40 cm², base 16 cm. Height?", 5, "", "5.")),
-        (14, num("m7u15s3k04", "Quick check: right-angled triangle with legs 6 and 7. Area?", 21, "", "21.")),
+        (0, num("m7u15s3k01", "Before you go on: a triangular sail with base 4 m and height 6 m. Area (m²)?", 12, "Half of the 4 × 6 rectangle.", "4 × 6 ÷ 2 = 12 m².", errs=[(24, "That's the rectangle; the triangle is half.")])),
+        (4, num("m7u15s3k02", "A triangle has a base of 9 cm and a height of 4 cm. What is its area, in cm²?", 18, "The triangle is half of a rectangle.", "9 × 4 ÷ 2 = 18 cm².", errs=[(36, "That is the whole rectangle. The triangle is half of it.")])),
+        (9, num("m7u15s3k03", "Area 40 cm², base 16 cm. Height?", 5, "", "Half of 16 is 8, and 40 ÷ 8 = 5 cm.")),
+        (14, num("m7u15s3k04", "Quick check: a right-angled triangle has shorter sides of 6 and 7 units. What is its area, in square units?", 21, "The two shorter sides are the base and the height.", "6 × 7 ÷ 2 = 21 square units.", errs=[(42, "That is the whole rectangle. The triangle is half of it.")])),
     ],
     practice={
         "req": [
@@ -378,10 +378,10 @@ NOTES[(15, "15.4")] = L(
       "Use the same units; answers in cm³ or m³.",
       "1 cm³ = 1 ml; 1000 cm³ = 1 litre."),
     stops=[
-        (0, num("m7u15s4k01", "Before you read on: how many 1 cm cubes fit in a 30 × 20 × 10 cm box?", 6000, "Layers × cubes per layer.", "6000.", errs=[(60, "Multiply the three lengths.")])),
-        (4, num("m7u15s4k02", "Volume of a cube of side 5 cm?", 125, "", "125.")),
-        (9, num("m7u15s4k03", "4500 cm³ = ? litres", 4.5, "", "4.5.")),
-        (14, num("m7u15s4k04", "Quick check: 2 cm × 3 cm × 10 cm = ? cm³", 60, "", "60.")),
+        (0, num("m7u15s4k01", "Before you go on: how many 1 cm cubes fit in a 30 × 20 × 10 cm box?", 6000, "Layers × cubes per layer.", "30 × 20 × 10 = 6000 cubes.", errs=[(60, "Multiply the three lengths.")])),
+        (4, num("m7u15s4k02", "A cube has sides of 5 cm. What is its volume, in cm³?", 125, "Length × width × height. In a cube all three are the same.", "5 × 5 × 5 = 125 cm³.", errs=[(25, "That is the area of one face. Multiply by the height, too."), (15, "That is 5 + 5 + 5. Multiply the three lengths.")])),
+        (9, num("m7u15s4k03", "4500 cm³ = ? litres", 4.5, "", "1 litre is 1000 cm³: 4500 ÷ 1000 = 4.5 litres.")),
+        (14, num("m7u15s4k04", "Quick check: 2 cm × 3 cm × 10 cm = ? cm³", 60, "", "2 × 3 × 10 = 60 cm³.")),
     ],
     practice={
         "req": [
@@ -481,10 +481,10 @@ NOTES[(15, "15.5")] = L(
       "Cube: 6 × side².",
       "Units are square units (cm², m²)."),
     stops=[
-        (0, num("m7u15s5k01", "Before you read on: paper to cover a 20 × 15 × 10 cm box (cm²)?", 1300, "Three pairs of faces.", "1300.", errs=[(3000, "That is the volume in cm³.")])),
-        (4, num("m7u15s5k02", "Surface area of a 2 cm cube?", 24, "", "24.")),
-        (9, num("m7u15s5k03", "Cuboid 3 × 3 × 1. Surface area?", 30, "2(9 + 3 + 3).", "30.")),
-        (14, num("m7u15s5k04", "Quick check: cube with surface area 150 cm². Side (cm)?", 5, "", "5.")),
+        (0, num("m7u15s5k01", "Before you go on: paper to cover a 20 × 15 × 10 cm box (cm²)?", 1300, "Three pairs of faces.", "The faces are 300, 200 and 150. That is 650, and 2 × 650 = 1300 cm².", errs=[(3000, "That is the volume in cm³.")])),
+        (4, num("m7u15s5k02", "A cube has sides of 2 cm. What is its surface area, in cm²?", 24, "How big is one face? How many faces are there?", "One face is 2 × 2 = 4 cm², and 6 × 4 = 24 cm².", errs=[(8, "That is 2 × 2 × 2, the volume. Add the areas of the 6 faces."), (4, "That is only one face.")])),
+        (9, num("m7u15s5k03", "A cuboid is 3 by 3 by 1 units. What is its surface area, in square units?", 30, "Find the areas of the three different faces. Each face comes twice.", "The faces are 9, 3 and 3. That is 15, and 2 × 15 = 30 square units.", errs=[(15, "Each face comes twice."), (9, "That is 3 × 3 × 1, the volume. Add the areas of the faces.")])),
+        (14, num("m7u15s5k04", "Quick check: cube with surface area 150 cm². Side (cm)?", 5, "", "One face is 150 ÷ 6 = 25 cm², and 5 × 5 = 25: 5 cm.")),
     ],
     practice={
         "req": [

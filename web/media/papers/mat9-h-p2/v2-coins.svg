@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="380" viewBox="0 0 460 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="460" height="380" fill="#fff"/>
+<path d="M 110 309 L 110 320 A 120 30 0 0 0 350 320 L 350 309" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 298 L 110 309 A 120 30 0 0 0 350 309 L 350 298" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 287 L 110 298 A 120 30 0 0 0 350 298 L 350 287" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 276 L 110 287 A 120 30 0 0 0 350 287 L 350 276" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 265 L 110 276 A 120 30 0 0 0 350 276 L 350 265" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 254 L 110 265 A 120 30 0 0 0 350 265 L 350 254" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 243 L 110 254 A 120 30 0 0 0 350 254 L 350 243" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 232 L 110 243 A 120 30 0 0 0 350 243 L 350 232" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 221 L 110 232 A 120 30 0 0 0 350 232 L 350 221" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 210 L 110 221 A 120 30 0 0 0 350 221 L 350 210" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 199 L 110 210 A 120 30 0 0 0 350 210 L 350 199" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 188 L 110 199 A 120 30 0 0 0 350 199 L 350 188" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 177 L 110 188 A 120 30 0 0 0 350 188 L 350 177" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 166 L 110 177 A 120 30 0 0 0 350 177 L 350 166" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 155 L 110 166 A 120 30 0 0 0 350 166 L 350 155" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 144 L 110 155 A 120 30 0 0 0 350 155 L 350 144" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 133 L 110 144 A 120 30 0 0 0 350 144 L 350 133" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 122 L 110 133 A 120 30 0 0 0 350 133 L 350 122" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 111 L 110 122 A 120 30 0 0 0 350 122 L 350 111" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<path d="M 110 100 L 110 111 A 120 30 0 0 0 350 111 L 350 100" fill="#F4E3B5" stroke="#A07A1E" stroke-width="1.5"/>
+<ellipse cx="230.0" cy="100.0" rx="120.0" ry="30.0" fill="#FBEFC9" stroke="#A07A1E" stroke-width="2"/>
+<line x1="110.0" y1="100.0" x2="350.0" y2="100.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="230.0" y="90.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">2.4 cm</text>
+<text x="364.0" y="210.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">20 coins</text>
+</svg>

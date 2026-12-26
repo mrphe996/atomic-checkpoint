@@ -1,6 +1,7 @@
 // node tests/test_media.mjs — who gets a signed lesson-video link (supabase/functions/media/media.js)
 import assert from 'node:assert';
-import { parse, openToAll, issuer, handle } from '../supabase/functions/media/media.js';
+import fs from 'node:fs';
+import { parse, openToAll, freePlan, issuer, handle } from '../supabase/functions/media/media.js';
 
 const PROD = 'https://camrubtiydncxqyjmkja.supabase.co', STG = 'https://condufamthngjudcdtgs.supabase.co';
 const env = k => ({ SUPABASE_URL: PROD, SUPABASE_ANON_KEY: 'anon', SUPABASE_SERVICE_ROLE_KEY: 'svc' })[k] || '';
@@ -15,12 +16,26 @@ const fake = ({ user = true, access = false, sign = 200 } = {}) => async (url, o
   return res(404, {});
 };
 
-assert.deepStrictEqual(parse('sc7/3-1-2.mp4'), { stage: 7, unit: 3, sec: 1 });
-assert.deepStrictEqual(parse('s7/5-2.mp4'), { stage: 17, unit: 5, sec: 2 });
-assert.deepStrictEqual(parse('e1g/2-0.mp4'), { stage: 21, unit: 2, sec: 0 });
+assert.deepStrictEqual(parse('sc7/3-1-2.mp4'), { stage: 7, film: 'sc7/3-1' });
+assert.deepStrictEqual(parse('s7/5-2.mp4'), { stage: 17, film: 's7/5-2' });
+assert.deepStrictEqual(parse('e1g/2-0.mp4'), { stage: 21, film: 'e1g/2-0' });
+assert.deepStrictEqual(parse('e3/b1-1.mp4'), { stage: 23, film: 'e3/b1-1' });
 for (const bad of ['../secret.mp4', 'sc7/3-1.mp4/../x', 'x7/1-1.mp4', 'sc7/1-1.pdf', 'sc10/1-1.mp4', '']) assert.strictEqual(parse(bad), null, bad);
 assert.ok(openToAll(parse('sc7/1-1.mp4')) && openToAll(parse('s9/3-1-3.mp4')) && !openToAll(parse('sc7/3-2.mp4')) && !openToAll(parse('sc7/5-1.mp4')));
 assert.ok(issuer(jwt(PROD + '/auth/v1'), env) && issuer(jwt(STG + '/auth/v1'), env).url === STG && !issuer(jwt('https://evil.supabase.co/auth/v1'), env) && !issuer('junk', env));
+
+// every film of every lesson has a name the gate understands, and opens for exactly the learners its lesson is open to (MEDIA-NAME-01: 196 films were refused to everyone)
+{ const W = new URL('../web/content/', import.meta.url), open = new Set(), free = new Set(), all = []; let courses = 0;
+  for (const f of fs.readdirSync(W)) { const m = /^stage(\d+)-unit(\d+)\.json$/.exec(f); if (!m) continue;
+    JSON.parse(fs.readFileSync(new URL(f, W))).sections.forEach((s, i) => { for (const [, k] of JSON.stringify(s).matchAll(/media\/mv\/([\w-]+\/[\w.-]+?\.mp4)/g)) { const v = parse(k); assert.ok(v && v.stage === Number(m[1]), `the gate does not understand ${k}`); all.push([k, v]);
+      if (/^[13]\.1$/.test(s.id) || (m[2] === '01' && !i && !k.includes('g/'))) open.add(v.film); if (m[2] === '03') free.add(v.film); if (s.id === '1.1' && k === s.lv.src.split('?')[0].replace('media/mv/', '')) { courses++; assert.ok(openToAll(v), `a guest cannot watch ${k}`); } } }); }
+  assert.strictEqual(courses, 27); for (const [k, v] of all) { assert.strictEqual(openToAll(v), open.has(v.film), 'guest ' + k); assert.strictEqual(freePlan(v), free.has(v.film), 'free account ' + k); } }
+// the home page offers a preview exactly where the gate gives the film: 54 of 307 units (Codex, 25 Dec 2026: a Preview button stood on every unit, PREVIEW-RIGHT-01)
+{ const W = new URL('../web/content/', import.meta.url), P = JSON.parse(/ PREVIEW = (\[[\d, ]+\]);/.exec(fs.readFileSync(new URL('../web/core.js', import.meta.url), 'utf8'))[1]); let n = 0, open = 0;
+  for (const f of fs.readdirSync(W).filter(f => /^stage\d+\.json$/.test(f))) for (const u of JSON.parse(fs.readFileSync(new URL(f, W))).units.filter(u => u.ready)) {
+    const s = JSON.parse(fs.readFileSync(new URL(u.id + '.json', W))).sections.find(s => s.id === u.n + '.1'), v = s && s.lv && parse(s.lv.src.split('?')[0].replace('media/mv/', '')); n++; open += !!(v && openToAll(v));
+    assert.strictEqual(!!(v && openToAll(v)), P.includes(u.n), `${u.id}: the page and the gate differ`); }
+  assert.deepStrictEqual([n, open], [307, 54]); }
 
 // visitors: the preview topics only
 assert.strictEqual((await handle(null, { f: 'sc7/1-1-2.mp4?v=9' }, env, fake()))[0], 200);
@@ -55,4 +70,14 @@ assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'books
 assert.ok(calls.find(c => c.url.includes('/object/sign/')).url.endsWith('/sign/lesson-docs/books/c7u03/p0002.webp'));
 assert.deepStrictEqual(await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'read/m7u05.pdf' }, env, fake()), [403, { error: 'not_in_your_courses' }]);
 assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 'read/m7u05.pdf' }, env, fake({ access: true })))[0], 200);
+// on staging: a file of its own store first (a film being tried out), everything else from production's gate, asked with the learner's own token
+const envS = k => ({ SUPABASE_URL: STG, SUPABASE_ANON_KEY: 'anon', SUPABASE_SERVICE_ROLE_KEY: 'svc' })[k] || '', staged = has => async (url, o) => {
+  if (url === PROD + '/functions/v1/media') { calls.push({ url, o }); return { ok: true, status: 200, json: async () => ({ url: PROD + '/signed' }) }; }
+  return fake({ access: true, sign: has ? 200 : 404 })(url, o); };
+const ask = has => handle('Bearer ' + jwt(STG + '/auth/v1'), { f: 'sc7/9-4-3.mp4?v=1' }, envS, staged(has));
+assert.deepStrictEqual(await ask(true), [200, { url: STG + '/storage/v1/object/sign/lesson-videos/x.mp4?token=t' }]);
+calls = []; assert.deepStrictEqual(await ask(false), [200, { url: PROD + '/signed' }]);
+const nx = calls.find(c => c.url === PROD + '/functions/v1/media'); assert.ok(JSON.parse(nx.o.body).f === 'sc7/9-4-3.mp4' && nx.o.headers.Authorization.startsWith('Bearer x.'));
+calls = []; assert.strictEqual((await handle(null, { f: 'sc7/9-4-3.mp4' }, envS, staged(false)))[0], 401); assert.ok(!calls.length, 'a visitor is refused before anything is asked');
+assert.strictEqual((await handle('Bearer ' + jwt(PROD + '/auth/v1'), { f: 's7/5-2.mp4' }, env, fake({ access: true, sign: 404 })))[0], 404);   // production itself asks nobody else
 console.log('media ok');

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="360" viewBox="0 0 740 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="360" fill="#fff"/>
+<line x1="20.0" y1="320.0" x2="720.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<path d="M 150 320 L 175 120 L 375 120 L 400 320 Z" fill="#D9A877" stroke="#222222" stroke-width="2"/>
+<path d="M 190 310 L 208 132 L 342 132 L 360 310 Z" fill="#FFF8EE" stroke="#222222" stroke-width="1.5"/>
+<circle cx="205.0" cy="300.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="207.0" cy="298.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="221.0" cy="294.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="223.0" cy="292.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="237.0" cy="300.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="239.0" cy="298.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="253.0" cy="294.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="255.0" cy="292.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="269.0" cy="300.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="271.0" cy="298.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="285.0" cy="294.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="287.0" cy="292.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="301.0" cy="300.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="303.0" cy="298.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="317.0" cy="294.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="319.0" cy="292.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="333.0" cy="300.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="335.0" cy="298.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="349.0" cy="294.0" r="9.0" fill="#3A3A3A" stroke="#222222" stroke-width="1"/>
+<circle cx="351.0" cy="292.0" r="3.5" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<ellipse cx="338.0" cy="205.0" rx="9.0" ry="32.0" fill="#F3DDB0" stroke="#222222" stroke-width="1.5" transform="rotate(6 338.0 205.0)"/>
+<path d="M 240 112 q 8 -14 0 -28 q -8 -14 0 -28 q 8 -14 0 -28" fill="none" stroke="#DD0035" stroke-width="2"/>
+<line x1="240.0" y1="34.0" x2="240.0" y2="22.0" stroke="#DD0035" stroke-width="2"/><path d="M 243.5 29.2 L 240.0 22.0 L 236.5 29.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 275 112 q 8 -14 0 -28 q -8 -14 0 -28 q 8 -14 0 -28" fill="none" stroke="#DD0035" stroke-width="2"/>
+<line x1="275.0" y1="34.0" x2="275.0" y2="22.0" stroke="#DD0035" stroke-width="2"/><path d="M 278.5 29.2 L 275.0 22.0 L 271.5 29.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 310 112 q 8 -14 0 -28 q -8 -14 0 -28 q 8 -14 0 -28" fill="none" stroke="#DD0035" stroke-width="2"/>
+<line x1="310.0" y1="34.0" x2="310.0" y2="22.0" stroke="#DD0035" stroke-width="2"/><path d="M 313.5 29.2 L 310.0 22.0 L 306.5 29.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="560.0" cy="128.0" r="20.0" fill="#E8C39E" stroke="#222222" stroke-width="2"/>
+<path d="M 532 160 L 588 160 L 596 262 L 524 262 Z" fill="#9DB8E4" stroke="#222222" stroke-width="2"/>
+<line x1="546.0" y1="262.0" x2="544.0" y2="318.0" stroke="#222222" stroke-width="5"/>
+<line x1="574.0" y1="262.0" x2="576.0" y2="318.0" stroke="#222222" stroke-width="5"/>
+<line x1="532.0" y1="170.0" x2="490.0" y2="215.0" stroke="#222222" stroke-width="5"/>
+<line x1="87.0" y1="195.0" x2="165.0" y2="220.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="165.0" cy="220.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="78.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">clay wall</text>
+<line x1="87.0" y1="263.0" x2="210.0" y2="296.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="210.0" cy="296.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="78.0" y="268.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">charcoal</text>
+<line x1="427.0" y1="155.0" x2="344.0" y2="196.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="344.0" cy="196.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="436.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">flatbread</text>
+<text x="560.0" y="345.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">cook</text>
+<text x="275.0" y="345.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">tandoor (cut away)</text>
+</svg>

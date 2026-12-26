@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="400" fill="#fff"/>
+<line x1="88.2" y1="263.8" x2="621.2" y2="80.3" stroke="#222222" stroke-width="3"/>
+<line x1="88.2" y1="166.2" x2="588.1" y2="338.3" stroke="#222222" stroke-width="3"/>
+<line x1="517.2" y1="116.1" x2="531.4" y2="318.8" stroke="#222222" stroke-width="3"/>
+<circle cx="230.0" cy="215.0" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="517.2" cy="116.1" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="531.4" cy="318.8" r="4.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 186.5 200.0 A 46 46 0 0 0 186.5 230.0" fill="none" stroke="#DD0035" stroke-width="2.2"/>
+<text x="166.0" y="221.0" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="17" font-weight="700">38°</text>
+<path d="M 519.6 150.0 A 34 34 0 0 0 549.4 105.0" fill="none" stroke="#DD0035" stroke-width="2.2"/>
+<text x="571.6" y="154.1" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="17" font-weight="700">115°</text>
+<path d="M 529.2 286.9 A 32 32 0 0 0 501.1 308.4" fill="none" stroke="#0149AF" stroke-width="2.2"/>
+<text x="499.7" y="284.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="700" font-style="italic">x</text>
+<text x="236.0" y="199.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="18" font-weight="700">E</text>
+<text x="511.2" y="102.1" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="18" font-weight="700">F</text>
+<text x="535.4" y="344.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="18" font-weight="700">G</text>
+<text x="700.0" y="385.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400" font-style="italic">Not drawn to scale</text>
+</svg>

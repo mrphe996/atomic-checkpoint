@@ -8,7 +8,7 @@
   const SUBJ = { sci: 'Science', maths: 'Mathematics', eng: 'English' };
   const TERM = { '6m': '6 months', '12m': '1 year' };
   const ERRS = { seats_full: 'There are not enough free seats for all these names. Remove some names or ask Camday for more seats.', licence_ended: 'The licence has ended. Contact Camday to renew it.',
-    bad_names: 'Write one full name per line (2 to 80 letters), at most 100 names at a time.', manager_only: 'Only the school manager can do this.', not_in_org: 'This account is not part of a school.',
+    bad_names: 'Write one full name per line (2 to 80 letters), at most 100 names at a time.', manager_only: 'Only the school manager can do this.', consent_first: 'Confirm that the school has the parents’ written agreement first.', not_in_org: 'This account is not part of a school.',
     email_taken: 'This e-mail already has a Camday account. Use another e-mail.', slug_taken: 'This login code is already used by another school.', bad_class: 'Give the class a name and a stage from 1 to 9.',
     bad_teacher: 'Choose a teacher of your school.', seats_below_used: 'Seats cannot be fewer than the students who already have a login.', forbidden: 'You cannot open this class.', bad_request: 'Please check the form.', bad_email: 'Please write a valid e-mail.' };
   Object.assign(ERRS, { bad_course: 'Choose a subject of this class’s stage.', bad_due: 'Choose a due date from today to 4 months ahead.', too_many: 'This class already has 20 open homework tasks.',
@@ -75,13 +75,15 @@
         el('td', {}, el('span', { class: 'orgbar', style: `--p:${pct(s)}%` }), ` ${pct(s)}%`), el('td', {}, String(s.tests_passed)), el('td', {}, s.last_active_at ? day(s.last_active_at) : 'Not yet'), actions(s))), 'orgStudents')
         : el('p', { class: 'muted' }, 'No students in this class yet.'));
       if (manager) {
-        const free = org.seats - org.used, ta = el('textarea', { id: 'orgAddNames', rows: 6, placeholder: 'Nguyễn Minh An\nTrần Thu Hà\n…', 'aria-label': 'Student names, one per line' }), e = errEl();
+        const free = org.seats - org.used, ta = el('textarea', { id: 'orgAddNames', rows: 6, placeholder: 'Nguyễn Minh An\nTrần Thu Hà\n…', 'aria-label': 'Student names, one per line' }), e = errEl(), yes = el('input', { type: 'checkbox', id: 'orgConsent' }), ai = el('input', { type: 'checkbox', id: 'orgConsentAi' });
         out.push(el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add students'),
           el('p', { class: 'muted' }, 'One full name per line, family name first. Camday makes a login and a password for each student. ', el('b', {}, `${free} free seat${free === 1 ? '' : 's'}`), '.'),
-          ta, e, el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'orgAddBtn', disabled: org.status !== 'active' || null, onclick: async ev => {
+          ta, el('label', { class: 'check' }, yes, el('span', {}, 'The school has the parents’ written agreement for these students to use Camday, and answers for it.')), el('label', { class: 'check' }, ai, el('span', {}, 'That agreement also covers the AI tutor, photos of working and the microphone.')),
+          e, el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'orgAddBtn', disabled: org.status !== 'active' || null, onclick: async ev => {
             const names = ta.value.split('\n').map(x => x.trim()).filter(Boolean); if (!names.length) { fail(e, { code: 'bad_names' }); return; }
+            if (!yes.checked) { fail(e, { code: 'consent_first' }); return; }
             ev.currentTarget.disabled = true; e.hidden = true;
-            try { const r = await Backend.org.addStudents(c.id, names); S.made = r.students; S.madeFor = c.id; if (r.error) toast(`Stopped at ${r.at}: ${msg({ code: r.error })}`); render(); }
+            try { const r = await Backend.org.addStudents(c.id, names, true, ai.checked); S.made = r.students; S.madeFor = c.id; if (r.error) toast(`Stopped at ${r.at}: ${msg({ code: r.error })}`); render(); }
             catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Create logins'))));
       }
       return out;

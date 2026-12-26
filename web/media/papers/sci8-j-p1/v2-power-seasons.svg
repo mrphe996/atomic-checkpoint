@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="430" fill="#fff"/>
+<line x1="90.0" y1="340.0" x2="690.0" y2="340.0" stroke="#B8B8B8" stroke-width="1"/>
+<text x="82.0" y="344.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">0</text>
+<line x1="90.0" y1="325.5" x2="690.0" y2="325.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="311.0" x2="690.0" y2="311.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="296.5" x2="690.0" y2="296.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="282.0" x2="690.0" y2="282.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="267.5" x2="690.0" y2="267.5" stroke="#B8B8B8" stroke-width="1"/>
+<text x="82.0" y="271.5" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">10</text>
+<line x1="90.0" y1="253.0" x2="690.0" y2="253.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="238.5" x2="690.0" y2="238.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="224.0" x2="690.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="209.5" x2="690.0" y2="209.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="195.0" x2="690.0" y2="195.0" stroke="#B8B8B8" stroke-width="1"/>
+<text x="82.0" y="199.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">20</text>
+<line x1="90.0" y1="180.5" x2="690.0" y2="180.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="166.0" x2="690.0" y2="166.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="151.5" x2="690.0" y2="151.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="137.0" x2="690.0" y2="137.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="122.5" x2="690.0" y2="122.5" stroke="#B8B8B8" stroke-width="1"/>
+<text x="82.0" y="126.5" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">30</text>
+<line x1="90.0" y1="108.0" x2="690.0" y2="108.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="93.5" x2="690.0" y2="93.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="79.0" x2="690.0" y2="79.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="64.5" x2="690.0" y2="64.5" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="90.0" y1="50.0" x2="690.0" y2="50.0" stroke="#B8B8B8" stroke-width="1"/>
+<text x="82.0" y="54.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">40</text>
+<rect x="114.0" y="151.5" width="30.0" height="188.5" rx="0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<rect x="148.0" y="253.0" width="30.0" height="87.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<rect x="182.0" y="122.5" width="30.0" height="217.5" rx="0" fill="#287C34" stroke="#222222" stroke-width="1"/>
+<text x="165.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Nov to Jan</text>
+<text x="165.0" y="377.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">(cyclone season)</text>
+<rect x="264.0" y="166.0" width="30.0" height="174.0" rx="0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<rect x="298.0" y="224.0" width="30.0" height="116.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<rect x="332.0" y="137.0" width="30.0" height="203.0" rx="0" fill="#287C34" stroke="#222222" stroke-width="1"/>
+<text x="315.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Feb to Apr</text>
+<rect x="414.0" y="195.0" width="30.0" height="145.0" rx="0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<rect x="448.0" y="122.5" width="30.0" height="217.5" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<rect x="482.0" y="238.5" width="30.0" height="101.5" rx="0" fill="#287C34" stroke="#222222" stroke-width="1"/>
+<text x="465.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">May to Jul</text>
+<text x="465.0" y="377.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">(trade winds)</text>
+<rect x="564.0" y="151.5" width="30.0" height="188.5" rx="0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<rect x="598.0" y="137.0" width="30.0" height="203.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<rect x="632.0" y="224.0" width="30.0" height="116.0" rx="0" fill="#287C34" stroke="#222222" stroke-width="1"/>
+<text x="615.0" y="360.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Aug to Oct</text>
+<line x1="90.0" y1="340.0" x2="690.0" y2="340.0" stroke="#222222" stroke-width="2"/>
+<line x1="90.0" y1="340.0" x2="90.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="30.0" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 30.0 195.0)">average electricity in kWh per day</text>
+<rect x="140.0" y="18.0" width="18.0" height="14.0" rx="0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<text x="166.0" y="30.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">solar panels</text>
+<rect x="315.0" y="18.0" width="18.0" height="14.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1"/>
+<text x="341.0" y="30.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">wind turbine</text>
+<rect x="490.0" y="18.0" width="18.0" height="14.0" rx="0" fill="#287C34" stroke="#222222" stroke-width="1"/>
+<text x="516.0" y="30.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">wave generator</text>
+<text x="390.0" y="410.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">season</text>
+</svg>

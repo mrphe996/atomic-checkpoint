@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="270" fill="#fff"/>
+<rect x="10.0" y="10.0" width="220.0" height="250.0" rx="10" fill="#F4F4F4" stroke="#E6E6E6" stroke-width="1.5"/>
+<text x="120.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">test 1</text>
+<rect x="250.0" y="10.0" width="220.0" height="250.0" rx="10" fill="#F4F4F4" stroke="#E6E6E6" stroke-width="1.5"/>
+<text x="360.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">test 2</text>
+<rect x="490.0" y="10.0" width="220.0" height="250.0" rx="10" fill="#F4F4F4" stroke="#E6E6E6" stroke-width="1.5"/>
+<text x="600.0" y="36.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">test 3</text>
+<path d="M 83.0 120 L 83.0 218.0 A 17.0 17.0 0 0 0 117.0 218.0 L 117.0 120" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="170.0" y1="70.0" x2="112.0" y2="112.0" stroke="#B07A3A" stroke-width="6"/>
+<path d="M 112 112 C 98 104 100 88 108 80 C 110 92 120 92 118 102 C 122 96 124 90 122 84 C 132 96 126 112 112 112 Z" fill="#F08A4B" stroke="#DD0035" stroke-width="1.5"/>
+<text x="178.0" y="66.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">lit splint</text>
+<text x="100.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">test tube of gas</text>
+<path d="M 323.0 90 L 323.0 218.0 A 17.0 17.0 0 0 0 357.0 218.0 L 357.0 90" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="395.0" y1="76.0" x2="346.0" y2="168.0" stroke="#B07A3A" stroke-width="6"/>
+<circle cx="346.0" cy="168.0" r="5.0" fill="#DD0035" stroke="#F08A4B" stroke-width="2"/>
+<text x="395.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">glowing splint</text>
+<text x="340.0" y="252.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">test tube of gas</text>
+<path d="M 540.0 110 L 540.0 220.0 A 15.0 15.0 0 0 0 570.0 220.0 L 570.0 110" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 541 175 L 541 220 A 14 14 0 0 0 569 220 L 569 175 Z" fill="#EAF2FB" stroke="none" stroke-width="0"/>
+<path d="M 540.0 110 L 540.0 220.0 A 15.0 15.0 0 0 0 570.0 220.0 L 570.0 110" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 515 60 L 515 82 L 557 82 L 557 214" fill="none" stroke="#222222" stroke-width="3"/>
+<circle cx="552.0" cy="200.0" r="3.5" fill="none" stroke="#0149AF" stroke-width="1.3"/>
+<circle cx="560.0" cy="188.0" r="3.5" fill="none" stroke="#0149AF" stroke-width="1.3"/>
+<circle cx="553.0" cy="178.0" r="3.5" fill="none" stroke="#0149AF" stroke-width="1.3"/>
+<line x1="541.0" y1="175.0" x2="569.0" y2="175.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="515.0" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">gas in</text>
+<line x1="574.0" y1="200.0" x2="616.0" y2="200.0" stroke="#8A8A8A" stroke-width="1"/>
+<text x="620.0" y="205.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">limewater</text>
+</svg>

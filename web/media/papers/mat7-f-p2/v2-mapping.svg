@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="330" fill="#fff"/>
+<ellipse cx="150.0" cy="170.0" rx="70.0" ry="140.0" fill="#F5F8FD" stroke="#0149AF" stroke-width="2"/>
+<ellipse cx="450.0" cy="170.0" rx="70.0" ry="140.0" fill="#FFF6EF" stroke="#F08A4B" stroke-width="2"/>
+<text x="150.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">input</text>
+<text x="450.0" y="22.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">output</text>
+<text x="150.0" y="81.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">3</text>
+<text x="150.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">7</text>
+<text x="150.0" y="209.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">10</text>
+<text x="150.0" y="273.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">12</text>
+<text x="450.0" y="81.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">28</text>
+<text x="450.0" y="145.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">7</text>
+<text x="450.0" y="209.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">34</text>
+<text x="450.0" y="273.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">19</text>
+<line x1="172.0" y1="75.0" x2="424.0" y2="139.0" stroke="#222222" stroke-width="1.8"/><path d="M 415.2 140.8 L 424.0 139.0 L 417.1 133.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="172.0" y1="139.0" x2="424.0" y2="267.0" stroke="#222222" stroke-width="1.8"/><path d="M 415.0 266.8 L 424.0 267.0 L 418.5 259.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="172.0" y1="203.0" x2="424.0" y2="75.0" stroke="#222222" stroke-width="1.8"/><path d="M 418.5 82.2 L 424.0 75.0 L 415.0 75.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="172.0" y1="267.0" x2="424.0" y2="203.0" stroke="#222222" stroke-width="1.8"/><path d="M 417.1 208.8 L 424.0 203.0 L 415.2 201.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

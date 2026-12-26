@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="360" fill="#fff"/>
+<rect x="10.0" y="10.0" width="620.0" height="340.0" rx="8" fill="#FFFDF5" stroke="#8A8A8A" stroke-width="2"/>
+<text x="320.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">Two lamps in series</text>
+<line x1="225.0" y1="72.0" x2="225.0" y2="108.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="235.0" y1="81.0" x2="235.0" y2="99.0" stroke="#222222" stroke-width="5"/>
+<line x1="265.0" y1="72.0" x2="265.0" y2="108.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="275.0" y1="81.0" x2="275.0" y2="99.0" stroke="#222222" stroke-width="5"/>
+<line x1="235.0" y1="90.0" x2="265.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="90.0" x2="225.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<line x1="275.0" y1="90.0" x2="372.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<circle cx="372.0" cy="90.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="372.0" y1="90.0" x2="404.0" y2="74.0" stroke="#222222" stroke-width="2"/>
+<circle cx="408.0" cy="90.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="408.0" y1="90.0" x2="500.0" y2="90.0" stroke="#222222" stroke-width="2"/>
+<line x1="500.0" y1="90.0" x2="500.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="90.0" x2="140.0" y2="153.0" stroke="#222222" stroke-width="2"/>
+<circle cx="140.0" cy="170.0" r="17.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="140.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">A</text>
+<line x1="140.0" y1="187.0" x2="140.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="250.0" x2="225.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<circle cx="240.0" cy="250.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="229.0" y1="239.0" x2="251.0" y2="261.0" stroke="#222222" stroke-width="2"/>
+<line x1="229.0" y1="261.0" x2="251.0" y2="239.0" stroke="#222222" stroke-width="2"/>
+<line x1="255.0" y1="250.0" x2="385.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<circle cx="400.0" cy="250.0" r="15.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="389.0" y1="239.0" x2="411.0" y2="261.0" stroke="#222222" stroke-width="2"/>
+<line x1="389.0" y1="261.0" x2="411.0" y2="239.0" stroke="#222222" stroke-width="2"/>
+<line x1="415.0" y1="250.0" x2="500.0" y2="250.0" stroke="#222222" stroke-width="2"/>
+<text x="240.0" y="224.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">lamp 1</text>
+<text x="400.0" y="224.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">lamp 2</text>
+<circle cx="360.0" cy="250.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="440.0" cy="250.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 360 250 L 360 300 L 440 300 L 440 250" fill="none" stroke="#222222" stroke-width="2"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="410" fill="#fff"/>
+<rect x="90.0" y="40.0" width="560.0" height="330.0" rx="0" fill="#FCFCFC" stroke="#222222" stroke-width="2"/>
+<line x1="98.0" y1="80.0" x2="642.0" y2="80.0" stroke="#0149AF" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="100.0" y1="320.0" x2="640.0" y2="320.0" stroke="#8A8A8A" stroke-width="1.5"/>
+<text x="660.0" y="85.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">solvent front</text>
+<text x="660.0" y="325.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">start line</text>
+<circle cx="170.0" cy="320.0" r="2.5" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<ellipse cx="170.0" cy="236.0" rx="11.0" ry="8.0" fill="#E8B400" stroke="#222222" stroke-width="1"/>
+<ellipse cx="170.0" cy="152.0" rx="11.0" ry="8.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<text x="170.0" y="394.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">real saffron</text>
+<circle cx="303.0" cy="320.0" r="2.5" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<ellipse cx="303.0" cy="188.0" rx="11.0" ry="8.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<text x="303.0" y="394.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">dye P</text>
+<circle cx="436.0" cy="320.0" r="2.5" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<ellipse cx="436.0" cy="123.2" rx="11.0" ry="8.0" fill="#E8B400" stroke="#222222" stroke-width="1"/>
+<text x="436.0" y="394.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">dye Q</text>
+<circle cx="569.0" cy="320.0" r="2.5" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<ellipse cx="569.0" cy="272.0" rx="11.0" ry="8.0" fill="#C07A00" stroke="#222222" stroke-width="1"/>
+<ellipse cx="569.0" cy="236.0" rx="11.0" ry="8.0" fill="#E8B400" stroke="#222222" stroke-width="1"/>
+<ellipse cx="569.0" cy="152.0" rx="11.0" ry="8.0" fill="#F08A4B" stroke="#222222" stroke-width="1"/>
+<ellipse cx="569.0" cy="123.2" rx="11.0" ry="8.0" fill="#E8B400" stroke="#222222" stroke-width="1"/>
+<text x="569.0" y="394.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">market sample</text>
+<text x="660.0" y="180.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">chromatography</text>
+<text x="660.0" y="198.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">paper</text>
+</svg>

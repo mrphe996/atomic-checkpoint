@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="490" viewBox="0 0 740 490" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="490" fill="#fff"/>
+<rect x="10.0" y="10.0" width="720.0" height="470.0" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="10.0" y="10.0" width="720.0" height="36.0" rx="10" fill="#EDEFF3" stroke="#222222" stroke-width="2"/>
+<rect x="10.0" y="36.0" width="720.0" height="10.0" rx="0" fill="#EDEFF3" stroke="none" stroke-width="0"/>
+<circle cx="32.0" cy="28.0" r="6.0" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<circle cx="52.0" cy="28.0" r="6.0" fill="#F08A4B" stroke="#F08A4B" stroke-width="1"/>
+<circle cx="72.0" cy="28.0" r="6.0" fill="#287C34" stroke="#287C34" stroke-width="1"/>
+<rect x="110.0" y="18.0" width="420.0" height="20.0" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1"/>
+<text x="120.0" y="33.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="12" font-weight="400">science-facts.example/atoms/oxygen</text>
+<text x="40.0" y="84.0" fill="#222222" stroke="none" text-anchor="start" font-size="24" font-weight="700">The oxygen atom</text>
+<rect x="470.0" y="100.0" width="230.0" height="80.0" rx="6" fill="#FFF6D6" stroke="#222222" stroke-width="1.5"/>
+<text x="585.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">atomic number: 8</text>
+<text x="585.0" y="160.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">mass number: 16</text>
+<circle cx="230.0" cy="240.0" r="120.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="230.0" cy="240.0" r="70.0" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+<circle cx="230.0" cy="240.0" r="30.0" fill="#FBD9E1" stroke="#DD0035" stroke-width="2"/>
+<text x="230.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">nucleus</text>
+<circle cx="230.0" cy="310.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="230.0" cy="170.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="333.9" cy="300.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="230.0" cy="360.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="126.1" cy="300.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="126.1" cy="180.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="230.0" cy="120.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="333.9" cy="180.0" r="7.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<line x1="397.0" y1="225.0" x2="258.0" y2="232.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="258.0" cy="232.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="406.0" y="230.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">8 protons and 16 neutrons</text>
+<line x1="397.0" y1="295.0" x2="333.9" y2="300.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="333.9" cy="300.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="406.0" y="300.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">electron</text>
+<text x="40.0" y="405.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Oxygen is in Group 2 of the Periodic Table, because its atoms have two shells of electrons.</text>
+<text x="40.0" y="440.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">Electrons make up most of an atom's mass, because they fill most of its space.</text>
+</svg>

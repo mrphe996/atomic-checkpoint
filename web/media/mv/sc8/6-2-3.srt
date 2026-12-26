@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:01,640
+Welcome to Camday.
+
+2
+00:00:01,690 --> 00:00:02,600
+Stage 8 Science.
+
+3
+00:00:02,650 --> 00:00:04,360
+Lesson 6.2: Metals and water.
+
+4
+00:00:04,410 --> 00:00:12,270
+In this lesson, you will learn to describe how metals react with water to form hydroxides and hydrogen, and spot anomalous results.
+
+5
+00:00:12,320 --> 00:00:21,320
+We will start with something you can see happen, use a model to explain it, test the idea in a new situation, and finish with the key points to remember.
+
+6
+00:00:22,870 --> 00:00:31,450
+Many metals react with water to form a metal hydroxide and hydrogen gas.
+
+7
+00:00:31,500 --> 00:00:39,410
+Potassium reacts even more violently than sodium: it whizzes around on the water's surface, and the heat can make the hydrogen burn.
+
+8
+00:00:39,460 --> 00:00:40,980
+Calcium is less reactive.
+
+9
+00:00:41,030 --> 00:00:50,030
+It reacts steadily with water, forming hydrogen bubbles and a milky white precipitate of calcium hydroxide.
+
+10
+00:00:51,770 --> 00:01:00,180
+Test the solutions with Universal Indicator, and you'll find they're alkaline.
+
+11
+00:01:00,230 --> 00:01:02,950
+Magnesium reacts only slowly with cold water.
+
+12
+00:01:03,000 --> 00:01:06,300
+Liquid water and steam can give different products.
+
+13
+00:01:06,350 --> 00:01:09,000
+With steam, magnesium forms an oxide.
+
+14
+00:01:09,050 --> 00:01:14,870
+A result outside a pattern is called an anomaly.
+
+15
+00:01:14,920 --> 00:01:17,800
+Heated zinc and iron also react with steam.
+
+16
+00:01:17,850 --> 00:01:25,410
+Copper, silver and gold do not under these conditions.
+
+17
+00:01:25,460 --> 00:01:33,450
+A small piece of calcium is dropped into cold water, and the hydrogen it gives off is collected and measured every minute.
+
+18
+00:01:33,500 --> 00:01:42,500
+The volume rises quickly at first, then levels off at about 80 cubic centimetres when the calcium is used up.
+
+19
+00:01:44,170 --> 00:01:52,670
+When the same mass of magnesium ribbon is used instead, only a few bubbles form: less than 1 cubic centimetre in five minutes.
+
+20
+00:01:52,720 --> 00:02:08,390
+Pause and decide: which metal is more reactive with water, and what evidence from the data supports your answer?

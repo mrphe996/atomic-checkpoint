@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="380" fill="#fff"/>
+<circle cx="300.0" cy="190.0" r="126.0" fill="none" stroke="#222222" stroke-width="2.5"/>
+<circle cx="300.0" cy="190.0" r="84.0" fill="none" stroke="#0149AF" stroke-width="2"/>
+<circle cx="300.0" cy="106.0" r="42.0" fill="none" stroke="#287C34" stroke-width="2"/>
+<circle cx="300.0" cy="106.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="314.0" y="98.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">N</text>
+<circle cx="384.0" cy="190.0" r="42.0" fill="none" stroke="#287C34" stroke-width="2"/>
+<circle cx="384.0" cy="190.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="398.0" y="182.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">E</text>
+<circle cx="300.0" cy="274.0" r="42.0" fill="none" stroke="#287C34" stroke-width="2"/>
+<circle cx="300.0" cy="274.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="314.0" y="292.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">S</text>
+<circle cx="216.0" cy="190.0" r="42.0" fill="none" stroke="#287C34" stroke-width="2"/>
+<circle cx="216.0" cy="190.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="202.0" y="182.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">W</text>
+<circle cx="300.0" cy="190.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="312.0" y="182.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">O</text>
+</svg>

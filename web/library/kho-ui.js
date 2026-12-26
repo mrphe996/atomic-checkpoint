@@ -71,7 +71,7 @@ window.KhoUI = (function () {
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Loại hình rời' }, ...[['r-person', 'Người'], ['r-animal', 'Con vật'], ['r-object', 'Đồ vật'], ['b-place', 'Bối cảnh']].map(([id, t]) => h('button', { 'aria-pressed': String(id === f.id), onclick: () => { ast.fam = id; ast.q = ''; ast.page = 0; assets(H); } }, t))),
       h('div', { class: 'filters' }, h('input', { type: 'search', value: ast.q, placeholder: 'Tả hình cần tìm…', 'aria-label': 'Tả hình cần tìm', oninput: e => { ast.q = e.target.value; ast.page = 0; parse(); clearTimeout(ast.t); ast.t = setTimeout(draw, 200); } }),
         h('label', {}, 'Ngôn ngữ mô tả', h('select', { onchange: e => { ast.lang = e.target.value; draw(); } }, h('option', { value: 'vi' }, 'Tiếng Việt'), h('option', { value: 'en' }, 'English')))),
-      h('div', { class: 'filters', id: 'facets' }), h('div', { id: 'ag' }), h('h2', {}, 'Hình vẽ tay'), h('div', { class: 'agrid', id: 'arts' }));
+      h('div', { class: 'filters', id: 'facets' }), h('div', { id: 'ag' }), h('h2', {}, 'Hình vẽ tay'), h('div', { class: 'filters' }, h('input', { type: 'search', id: 'artq', placeholder: 'Tìm hình vẽ tay bằng từ tiếng Anh: lighthouse, football, friend…', 'aria-label': 'Tìm hình vẽ tay', oninput: () => drawArts() })), h('p', { class: 'muted', id: 'artn' }), h('div', { class: 'agrid', id: 'arts' }));
     // a description fixes the parts it names; a part named twice (e.g. two colours) keeps both
     function parse() { if (!f.dims) return; const q = ' ' + fold(ast.q) + ' '; ast.sel = {};
       f.dims.forEach(d => d.values.forEach(v => { const words = [v.en, v.vi].filter(Boolean).flatMap(w => [w, ...w.split(' ').filter(x => x.length > 3 && !['hair', 'with'].includes(x))]);
@@ -96,7 +96,11 @@ window.KhoUI = (function () {
         const i = f.index(p), c = h('a', { class: 'kcard', href: `#/v/${encodeURIComponent(CamKho.vid(f, p))}` }); c.innerHTML = CamKho.svg(f.id, p, 'teacher');
         c.append(h('div', { class: 'meta' }, h('span', {}, f.describe(p, ast.lang)), h('code', {}, CamKho.vid(f, p)), dup.has(i) ? h('i', { class: 'badge st-fix' }, 'trùng, không tính') : bad.has(i) ? h('i', { class: 'badge st-fix' }, 'lỗi') : '')); grid.append(c); }
       G.append(h('div', { class: 'ctrl' }, h('button', { disabled: P === 0, onclick: () => { ast.page = P - 1; draw(); } }, 'Trang trước'), h('span', {}, `Trang ${P + 1} / ${pages.toLocaleString('vi-VN')}`), h('button', { disabled: P >= pages - 1, onclick: () => { ast.page = P + 1; draw(); } }, 'Trang sau'))); }
-    const A = $('#arts'); Art.names().forEach(n => { const c = h('figure', {}, h('div', { class: 'pic' }), h('figcaption', {}, h('code', {}, n))); c.firstChild.innerHTML = Art.svg(n, 120); A.append(c); });
+    // hand drawings: found by name or by any English word they are used for (catalog.json, written by tools/build-library.mjs)
+    const KEY = Object.fromEntries((await (await fetch('catalog.json')).json()).assets.map(x => [x.name, x.keywords.join(' ')]));
+    function drawArts() { const q = fold($('#artq').value).trim(), L = Art.names().filter(n => !q || n.includes(q.replace(/ /g, '')) || (' ' + (KEY[n] || '')).includes(' ' + q)), A = $('#arts'); A.innerHTML = ''; $('#artn').textContent = `${L.length.toLocaleString('vi-VN')} hình`;
+      L.forEach(n => { const c = h('figure', {}, h('div', { class: 'pic' }), h('figcaption', {}, h('code', {}, n))); c.firstChild.innerHTML = Art.svg(n, 120); A.append(c); }); }
+    drawArts();
     parse(); draw();
   }
 
@@ -196,7 +200,7 @@ window.KhoUI = (function () {
     const P = D.pictures, kinds = [...new Set(P.map(p => p.kind))].sort(), units = [...new Set(P.map(p => p.unit))].sort((a, b) => a - b);
     const draw = () => { const q = fold(qst.q), L = P.filter(p => (!qst.unit || p.unit === +qst.unit) && (!qst.kind || p.kind === qst.kind) && (!q || fold(p.description + ' ' + p.topic + ' ' + p.id + ' ' + p.usedBy.map(u => u.q).join(' ')).includes(q)));
       const pages = Math.max(1, Math.ceil(L.length / 48)); qst.page = Math.min(qst.page, pages - 1); grid.innerHTML = '';
-      L.slice(qst.page * 48, qst.page * 48 + 48).forEach(p => { let svg = ''; try { svg = AtomicFig.get(p.kind, p.fig).svg; } catch (e) { svg = '<p>Không vẽ được</p>'; }
+      L.slice(qst.page * 48, qst.page * 48 + 48).forEach(p => { let svg = ''; try { svg = p.kind === 'file' ? `<img src="${p.fig.src}" alt="${p.description}" loading="lazy">` : AtomicFig.get(p.kind, p.fig).svg; } catch (e) { svg = '<p>Không vẽ được</p>'; }
         const card = h('div', { class: 'card qf' }), pic = h('div', { class: 'qfpic' }); pic.innerHTML = svg;
         card.append(pic, h('b', {}, p.id), h('small', { class: 'muted' }, ` v${p.version} · ${p.kind} · Unit ${p.unit} · ${p.topic}`), h('p', {}, p.description),
           h('details', {}, h('summary', {}, `Dùng ở ${p.usedBy.length} câu`), h('ul', {}, ...p.usedBy.map(u => h('li', {}, h('code', {}, u.q), ' · ', u.where)))),
@@ -205,7 +209,7 @@ window.KhoUI = (function () {
       info.textContent = `${L.length.toLocaleString('vi-VN')} hình · trang ${qst.page + 1}/${pages}`; prev.disabled = qst.page === 0; next.disabled = qst.page >= pages - 1; };
     const sel = (label, val, opts, on) => h('label', {}, label + ' ', h('select', { onchange: e => { on(e.target.value); qst.page = 0; draw(); } }, ...opts.map(([v, t]) => h('option', { value: v, selected: String(v) === String(val) }, t))));
     const grid = h('div', { class: 'grid qfgrid' }), info = h('span', { class: 'muted' }), prev = h('button', { class: 'btn small', onclick: () => { qst.page--; draw(); } }, '← Trước'), next = h('button', { class: 'btn small', onclick: () => { qst.page++; draw(); } }, 'Sau →');
-    M.append(h('h1', {}, 'Hình câu hỏi'), h('p', { class: 'muted' }, 'Mọi hình dùng trong Practice và Unit Test, lưu theo từng stage. Mỗi hình có mã, phiên bản và danh sách câu hỏi dùng nó; cùng một hình chỉ lưu một lần.'),
+    M.append(h('h1', {}, 'Hình câu hỏi'), h('p', { class: 'muted' }, 'Mọi hình dùng trong Practice, Unit Test và Progress Check, lưu theo từng stage. Mỗi hình có mã, phiên bản và danh sách câu hỏi dùng nó; cùng một hình chỉ lưu một lần.'),
       h('div', { class: 'stats' }, ...IX.stages.filter(s => s.count).map(s => h('a', { class: 'stat' + (String(s.course) === qst.course ? ' on' : ''), href: '#/hinh/' + s.course }, h('b', {}, s.count.toLocaleString('vi-VN')), h('span', {}, `${s.subject} Stage ${s.stage}`)))),
       h('div', { class: 'filters' }, sel('Stage', qst.course, IX.stages.map(s => [s.course, `${s.subject} Stage ${s.stage} (${s.count})`]), v => { location.hash = '#/hinh/' + v; }),
         sel('Unit', qst.unit, [['', 'Tất cả']].concat(units.map(u => [u, 'Unit ' + u])), v => { qst.unit = v; }), sel('Loại hình', qst.kind, [['', 'Tất cả']].concat(kinds.map(k => [k, k])), v => { qst.kind = v; }),

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="420" fill="#fff"/>
+<rect x="180.0" y="200.0" width="40.0" height="120.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 180.0 200 L 200 200 L 155.0 80.0 L 135.0 88.0 Z" fill="#DCE6F5" stroke="#0149AF" stroke-width="2"/>
+<path d="M 220.0 200 L 200 200 L 245.0 80.0 L 265.0 88.0 Z" fill="#DCE6F5" stroke="#0149AF" stroke-width="2"/>
+<rect x="193.0" y="290.0" width="14.0" height="40.0" rx="6.0" fill="none" stroke="#8A8A8A" stroke-width="2.5"/>
+<line x1="128.0" y1="212.0" x2="75.0" y2="90.0" stroke="#222222" stroke-width="1.5"/><path d="M 81.1 95.2 L 75.0 90.0 L 74.7 98.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<line x1="75.0" y1="90.0" x2="128.0" y2="212.0" stroke="#222222" stroke-width="1.5"/><path d="M 121.9 206.8 L 128.0 212.0 L 128.3 204.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="62.0" y="170.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-66 62.0 170.0)">wing length</text>
+<text x="232.0" y="300.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">body</text>
+<text x="222.0" y="345.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">paper clip</text>
+<line x1="220.0" y1="340.0" x2="208.0" y2="330.0" stroke="#222222" stroke-width="1"/>
+<line x1="400.0" y1="380.0" x2="700.0" y2="380.0" stroke="#222222" stroke-width="3"/>
+<text x="650.0" y="400.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">floor</text>
+<line x1="470.0" y1="60.0" x2="640.0" y2="60.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="645.0" y="52.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="14" font-weight="400">drop from here</text>
+<rect x="555.0" y="92.0" width="10.0" height="30.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 555.0 92 L 560 92 L 548.75 62.0 L 543.75 64.0 Z" fill="#DCE6F5" stroke="#0149AF" stroke-width="2"/>
+<path d="M 565.0 92 L 560 92 L 571.25 62.0 L 576.25 64.0 Z" fill="#DCE6F5" stroke="#0149AF" stroke-width="2"/>
+<rect x="558.2" y="114.5" width="3.5" height="10.0" rx="1.5" fill="none" stroke="#8A8A8A" stroke-width="2.5"/>
+<line x1="560.0" y1="130.0" x2="560.0" y2="370.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="3 6"/>
+<line x1="470.0" y1="220.0" x2="470.0" y2="62.0" stroke="#222222" stroke-width="1.5"/><path d="M 473.5 69.2 L 470.0 62.0 L 466.5 69.2" fill="none" stroke="#222222" stroke-width="1.5"/>
+<line x1="470.0" y1="220.0" x2="470.0" y2="378.0" stroke="#222222" stroke-width="1.5"/><path d="M 466.5 370.8 L 470.0 378.0 L 473.5 370.8" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="458.0" y="226.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">2.0 m</text>
+</svg>

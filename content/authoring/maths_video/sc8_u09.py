@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Science Stage 8 · Unit 9 Pressure and diffusion – lesson videos (Camday's own script, spoken by Alice). Helpers: sci.py."""
 from maths_video.sci import *
+from maths_video.says import TANK, TANK_FOLLOW
 from maths_video.art_matter import particles, jiggle
 
 VIDEOS, QS, PRAC = {}, {}, {}
@@ -56,9 +57,9 @@ VIDEOS["9.1"] = [
 ]
 
 QS["9.1"] = {
-    "s8u09v1k1": fill("s8u09v1k1q", O1, "A 600 N crate stands on a 2 m² base, then is turned onto a 0.5 m² end. How many times greater is the pressure on its end?", value(4, "times", "x", "×"), "Work out both pressures, or compare the areas.", "600 ÷ 2 = 300 N/m²; 600 ÷ 0.5 = 1200 N/m². 1200 ÷ 300 = 4 times.", skill="Reasoning",
+    "s8u09v1k1": fill("s8u09v1k1q", O1, "A 600 N crate stands on a 2 m² base, then is turned onto a 0.5 m² end. How many times greater is the pressure on its end?", [value(4, "times", "x", "×"), "/^\\s*[x×]\\s*4\\s*\\.?\\s*$/i"], "Work out both pressures, or compare the areas.", "The force is the same and the area is 4 times smaller (2 ÷ 0.5 = 4), so the pressure is 4 times greater.", skill="Reasoning",
                        mis=[([value(0.25)], "The smaller area gives the bigger pressure.")]),
-    "s8u09v1k2": fill("s8u09v1k2q", O1, "A box weighing 600 N rests on an area of 2 m². What pressure does it exert, in N/m²?", value(300, *NM), "pressure = force ÷ area.", "600 ÷ 2 = 300 N/m².",
+    "s8u09v1k2": fill("s8u09v1k2q", O1, "A box weighing 600 N rests on an area of 2 m². What pressure does it exert, in N/m²?", [value(300, *NM), "/^\\s*300\\s*(?:N|newtons?)\\s*(?:\\/|per)\\s*(?:m(?:²|2|\\^2)|square met(?:re|er))\\s*\\.?\\s*$/i"], "pressure = force ÷ area.", "600 ÷ 2 = 300 N/m².",
                       skill="Application", mis=[(["1200"], "Divide the force by the area – don't multiply.")]),
     "s8u09v1k3": mc("s8u09v1k3q", "M", O1, "Two 600 N blocks stand on soft sand, one on a small area and one on a large area. Predict: which sinks further?",
                     ("The block on the small area.", "Yes – the same force on a smaller area gives more pressure."),
@@ -141,27 +142,30 @@ VIDEOS["9.2"] = [
        ASK("s8u09v2k7", "Your turn. Match each observation to its explanation. Pause the video and match them.", "Match each observation to its explanation.")),
 ]
 
+# 9.2 k1: the letter alone, or with a reason about the depth; a wrong reason ("because it is wider") is not enough (tests/stop_answers.mjs)
+TANK_A = ["A", "tank A", "the tank A", "tank A has the greater pressure", "tank A has the greater pressure at the bottom", "tank A has greater pressure", "tank A has greater pressure at the bottom", "tank A has the greater water pressure", "tank A has the greater water pressure at the bottom", "tank A has greater water pressure", "tank A has greater water pressure at the bottom", "tank A has a greater pressure", "tank A has a greater pressure at the bottom", "tank A has the higher pressure", "tank A has the higher pressure at the bottom", "tank A has higher pressure", "tank A has higher pressure at the bottom", "tank A has more pressure", "tank A has more pressure at the bottom", "tank A has the most pressure", "tank A has the most pressure at the bottom", "A has the greater pressure", "A has the greater water pressure"]
+TANK_WHY = (["/^\\s*(?:the\\s+)?(?:tank\\s+)?a\\b[\\s\\S]*\\b(?:because|since|as|so)\\b/i"], "Tank A is right, but look at your reason again: the water in it is deeper. How wide a tank is does not matter.")
 QS["9.2"] = {
-    "s8u09v2k1": fill("s8u09v2k1q", O2, "Tank A is tall and narrow, with water 2 m deep. Tank B is very wide, with water 1 m deep. Which tank has the greater water pressure at the bottom: A or B?", ["A", "tank A", "/^\\s*(tank\\s*)?a\\b/i"], "Does liquid pressure depend on the depth or the width?", "Tank A: pressure depends on depth, not on how wide the tank is.", skill="Reasoning",
-                       mis=[(["B", "tank B"], "Width does not matter: the deeper water gives the greater pressure.")]),
+    "s8u09v2k1": fill("s8u09v2k1q", O2, "Tank A is tall and narrow, with water 2 m deep. Tank B is very wide, with water 1 m deep. Which tank has the greater water pressure at the bottom: A or B?", TANK_A, "Does liquid pressure depend on the depth or the width?", "Tank A: pressure depends on depth, not on how wide the tank is.", skill="Reasoning",
+                       mis=[(["B", "tank B"], "Width does not matter: the deeper water gives the greater pressure."), TANK_WHY], strict=True) | {"says": TANK, "follow": TANK_FOLLOW},   # strict and the whole answer: "Tank B" and "A or B" used to pass (LETTER-LABEL-01)
     "s8u09v2k2": mc("s8u09v2k2q", "M", O2, "A tall bottle of water has three holes, one above the other. Predict: which jet goes furthest?",
                     ("The jet from the lowest hole.", "Yes – the most water is above it."), [("The jet from the top hole.", "There is the least water above the top hole."), ("The middle jet.", "Compare the water above each hole."), ("All go the same distance.", "The pressure changes with depth.")],
                     hint="Where is there the most water above?", reason="Pressure increases with depth, so the lowest jet is pushed out hardest.", skill="Reasoning"),
-    "s8u09v2k3": fill("s8u09v2k3q", O2, "Use the graph. What is the water pressure at 15 m depth, in kN/m²?", value(150, "kN/m²", "kN/m2", "kPa"), "Every 10 m adds 100 kN/m².", "15 m → 150 kN/m².", skill="Data"),
-    "s8u09v2k4": mt("s8u09v2k4q", "M", O2, "Match each design to the reason for it.",
-                    [("a dam thicker at the bottom", "water pressure is greatest at the bottom"), ("a submarine's thick hull", "it must resist huge pressure deep down"), ("a diver coming up slowly", "the pressure on the body must change gradually")],
-                    hint="Each is about deep water.", reason="Pressure increases with depth."),
+    "s8u09v2k3": fill("s8u09v2k3q", O2, "Use the graph. What is the water pressure at 15 m depth, in kN/m²?", [value(150, "kN/m²", "kN/m2", "kPa"), "/^\\s*(?:about\\s+)?150\\s*(?:kilonewtons? per square met(?:re|er)|kN\\s*(?:\\/|per)\\s*m(?:²|2|\\^2))\\s*\\.?\\s*$/i"], "Every 10 m adds 100 kN/m².", "10 m add 100 kN/m² and 5 m more add 50: 150 kN/m².", skill="Data", fig={'kind': 'linegraph', 'x': {'min': 0, 'max': 30, 'step': 5, 'label': 'Depth (m)'}, 'y': {'min': 0, 'max': 300, 'step': 50, 'label': 'Water pressure (kN/m²)'}, 'series': [{'pts': [[0, 0], [10, 100], [20, 200], [30, 300]]}]}),
+    "s8u09v2k4": mt("s8u09v2k4q", "M", O2, "What is the water pressure at 25 m, and what happens to it if the diver goes twice as deep? Match each depth to the pressure that the water adds.",
+                    [("5 m", "50 kN/m²"), ("25 m", "250 kN/m²"), ("50 m: twice as deep as 25 m", "500 kN/m²: twice the pressure"), ("at the surface", "0 kN/m²")],
+                    hint="Every 10 m deeper adds 100 kN/m².", reason="25 m is 2.5 × 10 m, so the water adds 2.5 × 100 = 250 kN/m². Twice as deep means twice the pressure: the graph is a straight line through zero.", skill="Data"),
     "s8u09v2k5": mc("s8u09v2k5q", "M", O2, "Predict: where in a full fish tank would a crack be most dangerous?",
                     ("Near the bottom.", "Yes – the pressure is greatest there."), [("Near the top.", "There is little water above the top."), ("In the middle.", "Lower down, the pressure is even greater."), ("Anywhere: the pressure is the same everywhere.", "Pressure increases with depth.")],
                     hint="Pressure increases with…?", reason="The most water is above the bottom, so the pressure there is greatest.", skill="Reasoning"),
-    "s8u09v2k6": fill("s8u09v2k6q", O2, "Water pressure rises by about 10 kN/m² for every metre of depth. What is the water pressure at 7 m, in kN/m²?", value(70, "kN/m²", "kN/m2", "kPa"), "7 × 10.", "7 m × 10 kN/m² per m = 70 kN/m².", skill="Application"),
+    "s8u09v2k6": fill("s8u09v2k6q", O2, "Water pressure rises by about 10 kN/m² for every metre of depth. What is the water pressure at 7 m, in kN/m²?", [value(70, "kN/m²", "kN/m2", "kPa"), "/^\\s*(?:about\\s+)?70\\s*(?:kilonewtons? per square met(?:re|er)|kN\\s*(?:\\/|per)\\s*m(?:²|2|\\^2))\\s*\\.?\\s*$/i"], "7 × 10.", "7 m × 10 kN/m² per m = 70 kN/m².", skill="Application"),
     "s8u09v2k7": mt("s8u09v2k7q", "M", O2, "Match each observation to its explanation.",
                     [("a ball held under water is pushed up", "liquid pressure acts in all directions"), ("ears hurt more in deep water", "more water above means more pressure"), ("water spurts furthest from the lowest hole", "pressure is greatest at the bottom")],
                     hint="Two are about depth; one is about direction.", reason="Direction and depth explain all three."),
 }
 
 PRAC["9.2"] = [
-    fill("s8u09s2f1", O2, "In which directions does pressure in a liquid act?", ["all directions", "all", "every direction", "/all|every/i"], "Think of a diver's ears and a ball pushed up.", "In all directions."),
+    fill("s8u09s2f1", O2, "In which directions does pressure in a liquid act?", ["all directions", "all", "every direction", "/\\ball\\b|\\bevery/i"], "Think of a diver's ears and a ball pushed up.", "In all directions."),
     cloze("s8u09s2f2", O2, "Complete the sentence.", "The deeper you go in water, the {0} the pressure.", [["greater", "higher", "bigger", "more"]], "More water above…", "Pressure increases with depth."),
     fill("s8u09s2f3", O2, "Water pressure rises by about 10 kN/m² per metre. What is it at 25 m, in kN/m²?", value(250, "kN/m²", "kN/m2", "kPa"), "25 × 10.", "250 kN/m².", skill="Application"),
     fill("s8u09s2f4", O2, "At what depth is the water pressure 300 kN/m², if it rises by 100 kN/m² every 10 m?", value(30, "m", "metres"), "Read across the graph from 300.", "30 m.", skill="Data"),
@@ -222,8 +226,8 @@ VIDEOS["9.3"] = [
 ]
 
 QS["9.3"] = {
-    "s8u09v3k1": fill("s8u09v3k1q", O3, "Twice as many air particles are pumped into the same ball, at the same temperature. What happens to the number of hits on the inside walls each second: doubles, halves or stays the same?", ["doubles", "/doubl|twice|2\\s*(x|×|times)/i"], "Same speed, twice as many particles…", "It doubles: twice as many particles make twice as many hits, so the pressure doubles.", skill="Reasoning",
-                       mis=[(["stays the same"], "Each particle still hits the walls, and now there are twice as many.")]),
+    "s8u09v3k1": fill("s8u09v3k1q", O3, "Twice as many air particles are pumped into the same ball, at the same temperature. What happens to the number of hits on the inside walls each second: doubles, halves or stays the same?", ["doubles", "/doubl|twice|2\\s*(x|×|times)/i"], "Each particle is as fast as before. What else has changed in the ball?", "It doubles: twice as many particles make twice as many hits, so the pressure doubles.", skill="Reasoning",
+                       mis=[(["stays the same"], "That is true for the speed of each particle. But what happens when there are more particles to hit the walls?")]),
     "s8u09v3k2": mt("s8u09v3k2q", "M", O3, "Match each change to its effect on gas pressure.",
                     [("a sealed can is heated", "pressure increases: particles hit harder"), ("a balloon is put in a freezer", "pressure decreases: particles slow down"), ("more air is pumped into a tyre", "pressure increases: more particles")],
                     hint="More hits or fewer?", reason="Heating and adding gas raise the pressure; cooling lowers it."),
@@ -236,8 +240,8 @@ QS["9.3"] = {
                     ("It is crushed inwards.", "Yes – the higher air pressure outside pushes harder."),
                     [("It swells up.", "The pressure outside increases, not inside."), ("Nothing at all.", "The outside pressure changes."), ("It bursts open.", "The push from outside is stronger, not inside.")],
                     hint="Where is atmospheric pressure higher?", reason="Inside is still at low mountain pressure; the higher valley pressure crushes it.", skill="Reasoning"),
-    "s8u09v3k5": fill("s8u09v3k5q", O3, "A football is pumped up hard on a hot afternoon. That night it feels softer, but no air leaked out. Did the number of air particles inside change? (yes or no)", ["no", "/^\\s*no\\b/i"], "Nothing got in or out. What changed instead?", "No: the same particles move more slowly in the cold, so they hit the walls less often and less hard.", skill="Reasoning",
-                       mis=[(["yes"], "No air leaked out, so the number of particles is the same. They just move more slowly.")]),
+    "s8u09v3k5": fill("s8u09v3k5q", O3, "A football is pumped up hard on a hot afternoon. That night it feels softer, but no air leaked out. Did the number of air particles inside change? (yes or no)", ["no", "/^\\s*(?:no\\b(?!\\s+(?:idea|clue|doubt|problem)\\b)|nope\\b|it (?:did not|didn'?t|stay(?:s|ed) the same))(?!.*\\byes\\b)/i", "the same", "stayed the same"], "Nothing got in or out. What changed instead?", "No: the same particles move more slowly in the cold, so they hit the walls less often and less hard.", skill="Reasoning",
+                       mis=[(["yes"], "The ball is softer because the particles move more slowly in the cold. Could any of them get out?")]),
     "s8u09v3k6": mt("s8u09v3k6q", "M", O3, "Match each situation to what happens to the gas pressure.",
                     [("a bike pump squashes air", "increases"), ("a car tyre cools at night", "decreases"), ("going up a mountain", "atmospheric pressure decreases"), ("pumping up a ball", "increases: more particles")],
                     hint="Squash, cool, climb, add.", reason="Each change alters how often particles hit the walls."),
@@ -292,7 +296,7 @@ VIDEOS["9.4"] = [
        S("Very high pressure can change substances. Deep underground, carbon is squeezed by the huge weight of rock above, and heated. Its atoms are forced into a very tight, strong pattern: diamond.",
          EMO("💎", 220, 260, 120, on="diamond"), T("deep underground: huge pressure + heat → carbon becomes **diamond**", x=380, y=240, w=840, on="diamond")),
        S("Diamond and the graphite in a pencil are both pure carbon. Only the arrangement of the atoms is different.", EMO("✏️", 220, 420, 100, on="pencil"), T("graphite (pencil) and diamond: both carbon, different arrangement", x=380, y=420, w=840, on="both pure carbon")),
-       ASK("s8u09v4k5", "Your turn. A factory turns cheap graphite into diamond. What must its machine do to the graphite? Pause the video and type the answer.", "A factory turns cheap graphite into small diamonds. What must its machine do to the graphite?")),
+       ASK("s8u09v4k5", "Your turn. A factory turns cheap graphite into diamond. What must its machine do to the graphite? Pause the video and type the answer.", "A factory turns cheap graphite into small diamonds. What two things must its machine do to the graphite?")),
     SC("mistake", "Common mistake: can you squash a liquid?",
        S("Some students think a liquid can be squashed a lot, because it flows. Flowing and squashing are different. Liquid particles slide past each other, which is why it flows. But they are still touching, so a liquid hardly compresses.",
          T("flows ✓ (particles slide)", x=60, y=180, w=1160, color=GREEN, on="slide past"), T("squashes ✗ (particles touching)", x=60, y=240, w=1160, color=RED, on="still touching")),
@@ -305,18 +309,18 @@ VIDEOS["9.4"] = [
 ]
 
 QS["9.4"] = {
-    "s8u09v4k1": fill("s8u09v4k1q", O4, "A gas is squashed from 100 cm³ to 25 cm³. Its mass stays the same. By how many times does its density increase?", value(4, "times", "x", "×"), "density = mass ÷ volume: the volume is now a quarter.", "100 ÷ 25 = 4: the same mass in a quarter of the volume is 4 times as dense.", skill="Reasoning",
+    "s8u09v4k1": fill("s8u09v4k1q", O4, "A gas is squashed from 100 cm³ to 25 cm³. Its mass stays the same. By how many times does its density increase?", [value(4, "times", "x", "×"), "/^\\s*[x×]\\s*4\\s*\\.?\\s*$/i", "/^\\s*(?:it is |it's )?(?:4|four) times (?:denser|as dense|more|bigger|greater)\\s*\\.?\\s*$/i"], "density = mass ÷ volume: the volume is now a quarter.", "100 ÷ 25 = 4: the same mass in a quarter of the volume is 4 times as dense.", skill="Reasoning",
                        mis=[([value(0.25)], "A smaller volume for the same mass means a greater density.")]),
     "s8u09v4k2": mc("s8u09v4k2q", "M", O4, "Two sealed syringes, one of air and one of water, are pushed equally hard. Predict: which plunger moves further?",
                     ("The air syringe's plunger.", "Yes – a gas has spaces to squash into."), [("The water syringe's plunger.", "Water particles are already touching."), ("Both the same.", "Gases and liquids respond differently."), ("Neither moves.", "The air does squash.")],
                     hint="Which state can be compressed?", reason="Gas particles are far apart; liquid particles are touching.", skill="Reasoning"),
     "s8u09v4k3": mt("s8u09v4k3q", "M", O4, "Match each observation to its explanation.",
-                    [("bridges have expansion gaps", "metal expands when it is heated"), ("pipes burst in a hard frost", "water expands when it freezes"), ("a gas can be squashed", "its particles have spaces between them")],
-                    hint="Two are about expansion.", reason="Expansion on heating; expansion on freezing; spaces in a gas."),
+                    [("a solid keeps its shape", "its particles are held together and only vibrate"), ("a liquid flows, but cannot be squashed", "its particles slide past each other, but stay close together"), ("a gas can be squashed", "its particles have spaces between them")],
+                    hint="How close are the particles, and how do they move?", reason="How close the particles are and how they move explains how solids, liquids and gases behave."),
     "s8u09v4k4": mc("s8u09v4k4q", "M", O4, "A full, sealed glass bottle of water is left in the freezer overnight. Predict: what happens?",
                     ("It cracks, because the water expands as it freezes.", "Yes – ice takes up more room than the water did."), [("It is fine: ice takes up less room.", "Water is unusual: it expands when it freezes."), ("The water stays liquid.", "A freezer freezes water."), ("The bottle shrinks.", "The ice pushes outwards.")],
                     hint="Does water expand or contract when it freezes?", reason="Water expands on freezing, pushing on the glass until it cracks.", skill="Reasoning"),
-    "s8u09v4k5": fill("s8u09v4k5q", O4, "A factory turns cheap graphite into small diamonds. What must its machine do to the graphite?", ["squeeze it very hard and heat it", "/(press|squeez|squash|crush|compress|high\\s*pressure)/i"], "Think about the conditions deep underground.", "Squeeze it with a huge pressure, and heat it, to force the carbon atoms into the tight diamond pattern.", skill="Application"),
+    "s8u09v4k5": fill("s8u09v4k5q", O4, "A factory turns cheap graphite into small diamonds. What two things must its machine do to the graphite?", ["squeeze it very hard and heat it", "/^(?!.*\\b(?:cool|cold|freez\\w*|low|lower|less|without|no|powder|pieces)\\b)(?!.*(?:\\bnot\\b(?! (?:only|just)\\b)|n['’]?t\\b))(?=.*(?:press|squeez|squash|crush))(?=.*(?:\\bheat|\\bhot|\\bwarm|temperature)).*/i"], "Think about the conditions deep underground.", "Squeeze it with a huge pressure, and heat it, to force the carbon atoms into the tight diamond pattern.", skill="Application", mis=[(["/^(?!.*(?:\\bheat|\\bhot|\\bwarm|temperature|\\bcool|\\bcold|\\bfreez)).*(?:press|squeez|squash|crush)/i"], "That is one of two things. Is it cold or hot deep underground?"), (["/^(?!.*(?:press|squeez|squash|crush|\\bcool|\\bcold|\\bfreez)).*(?:\\bheat|\\bhot\\b|\\bwarm|temperature)/i"], "That is one of two things. What does the weight of the rocks do?")]),
     "s8u09v4k6": cloze("s8u09v4k6q", O4, "Car brakes push a liquid along thin pipes. If air gets into the pipes, the brakes work badly. Complete the sentence.", "The air in the pipes can be {0}, so pushing the pedal squashes the air instead of pushing the liquid along. The liquid cannot be squashed, because its particles are already {1}.", [["compressed", "squashed", "squeezed"], ["touching", "close together", "close"]],
                        "Which state has spaces between its particles?", "Air is compressed; the liquid, with touching particles, passes the push along."),
     "s8u09v4k7": mt("s8u09v4k7q", "M", O4, "Match each squeeze to what happens.",
@@ -401,7 +405,7 @@ QS["9.5"] = {
                     ("Nearer the hydrogen chloride end.", "Yes – the lighter ammonia travels further."), [("Nearer the ammonia end.", "Which particles move faster?"), ("Exactly in the middle.", "The particles have different masses."), ("No ring forms.", "The gases meet and react.")],
                     hint="Lighter particles move faster.", reason="Ammonia diffuses faster, so the gases meet nearer the HCl end.", skill="Reasoning"),
     "s8u09v5k5": fill("s8u09v5k5q", O5, "In the lungs, oxygen diffuses from the air sacs into the blood. Where is the oxygen concentration higher?", ["air sacs", "in the air sacs", "the air sacs", "alveoli", "/air\\s*sac|alveol/i"],
-                      "Diffusion goes from high to low.", "Higher in the air sacs, so oxygen moves into the blood.", skill="Reasoning", mis=[(["blood", "the blood", "in the blood"], "Oxygen moves into the blood, so the blood has less.")]),
+                      "Diffusion goes from high to low.", "Higher in the air sacs, so oxygen moves into the blood.", skill="Reasoning", mis=[(["in the lungs", "the lungs", "lungs"], "Air sacs and blood are both in the lungs. Which of the two has more oxygen?"), (["blood", "the blood", "in the blood"], "Oxygen moves into the blood, so the blood has less.")]),
     "s8u09v5k6": fill("s8u09v5k6q", O5, "Which spreads faster by diffusion: perfume in warm air, or food colouring in cold water?", ["perfume", "perfume in warm air", "/perfume/i"], "Think about two things: the state and the temperature.", "Perfume in warm air: gas particles move freely, and warmer particles move faster.", skill="Reasoning",
                        mis=[(["food colouring", "colouring", "food coloring"], "Cold water and a liquid both make diffusion slower.")]),
     "s8u09v5k7": mt("s8u09v5k7q", "M", O5, "Match each statement about diffusion to the best judgement of it.",
@@ -534,7 +538,7 @@ VIDEOS["9.2"] = [
        S(L2(12), DRAW("dg", "ln", 2.0, on="straight"), NOTE("Every 10 m adds <b>100 kN/m²</b>.", R, 170, 540, color=BLUE, on="every 10", id="g1")),
        ASK("s8u09v2k3", "", "Use the graph. What is the water pressure at 15 m depth, in kN/m²?"),
        S(L2(13, 14), NOTE("At 25 m? Twice as deep?", R, 300, 540, color=YEL, on="Pause", id="g2")),
-       ASK("s8u09v2k4", "", "Match each design to the reason for it."),
+       ASK("s8u09v2k4", "", "What is the water pressure at 25 m, and at twice that depth? Match each depth to the pressure."),
        ASK("s8u09v2k5", "", "Predict: where in a full fish tank would a crack be most dangerous?"),
        ASK("s8u09v2k6", "", "Water pressure rises by about 10 kN/m² for every metre of depth. What is the water pressure at 7 m, in kN/m²?"),
        ASK("s8u09v2k7", "", "Match each observation to its explanation.")),
@@ -630,7 +634,7 @@ VIDEOS["9.4"] = [
        S(L4(9, 11), NOTE("In the mantle: huge pressure and heat make <b>diamond</b>.", 140, 120, 1000, color=BLUE, id="d1")),
        S(L4(12), NOTE("99% of lab diamonds: high pressure, high temperature", 140, 240, 1000, color=GREEN, on="99", id="d2")),
        S(L4(13, 14), NOTE("Also grown at normal pressure, at <b>1025 °C</b>", 140, 360, 1000, color=ORANGE, on="1025", id="d3")),
-       ASK("s8u09v4k5", "", "A factory turns cheap graphite into small diamonds. What must its machine do to the graphite?"),
+       ASK("s8u09v4k5", "", "A factory turns cheap graphite into small diamonds. What two things must its machine do to the graphite?"),
        ASK("s8u09v4k6", "", "Car brakes push a liquid along thin pipes. If air gets into the pipes, the brakes work badly. Complete the sentence."),
        ASK("s8u09v4k7", "", "Match each squeeze to what happens.")),
 ]

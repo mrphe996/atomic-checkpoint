@@ -63,7 +63,7 @@ S1_ADV = [
     adv(ex("u5s1a1", "VH", "O2", "A student wants to test whether leaves decompose faster in warm or cold conditions using net bags. Describe a fair test.",
            [("change only temperature", ["temperature|warm|cold"]), ("keep leaf type / mass / bag the same", ["same|control|type of leaves|mass"]), ("measure mass after the same time", ["mass|weigh", "time|weeks|months"])],
            "Put the same mass of the same type of leaves into identical bags. Leave some in a warm place and some in a cold place for the same time, keeping moisture the same. Measure the mass left to compare.", need=2)),
-    adv(mc("u5s1a2", "VH", "O2", "Mass loss was 20% after 1 month but only 25% more over the next 6 months (45% → 70%). Why does decomposition slow down?", ("The easy-to-digest parts go first; tougher parts take longer.", "Correct – a reasonable explanation."),
+    adv(mc("u5s1a2", "VH", "O2", "The leaves lost 45% of their mass in the first 3 months, but only 25% more in the next 6 months (45% → 70%). Why does decomposition slow down?", ("The easy-to-digest parts go first; tougher parts take longer.", "Correct – a reasonable explanation."),
            [("Decomposers stop respiring.", "They still respire."), ("The leaves become heavier.", "Mass keeps falling."), ("Time stops.", "No.")], skill="Reasoning")),
     adv(mc("u5s1a3", "VH", "O1", "Why are some microorganisms grown on purpose by people?", ("For useful products such as bread, yoghurt and medicines.", "Correct."),
            [("To cause disease.", "No."), ("To make soil infertile.", "No."), ("Because they are plants.", "Most are not.")])),

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="Lexend, Arial, sans-serif" font-size="14" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="400" fill="#fff"/>
+<rect x="184.0" y="60.0" width="156.0" height="270.0" fill="#FFF3D6"/>
+<text x="275.0" y="298.5" fill="#222222" stroke="none" text-anchor="middle" font-size="13">treadmill at</text>
+<text x="275.0" y="315.5" fill="#222222" stroke="none" text-anchor="middle" font-size="13">gallop speed</text>
+<line x1="80.0" y1="330.0" x2="600.0" y2="330.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="307.5" x2="600.0" y2="307.5" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="80.0" y1="285.0" x2="600.0" y2="285.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="262.5" x2="600.0" y2="262.5" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="80.0" y1="240.0" x2="600.0" y2="240.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="217.5" x2="600.0" y2="217.5" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="80.0" y1="195.0" x2="600.0" y2="195.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="172.5" x2="600.0" y2="172.5" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="80.0" y1="150.0" x2="600.0" y2="150.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="127.5" x2="600.0" y2="127.5" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="80.0" y1="105.0" x2="600.0" y2="105.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="82.5" x2="600.0" y2="82.5" stroke="#E6E6E6" stroke-width="0.8"/>
+<line x1="80.0" y1="60.0" x2="600.0" y2="60.0" stroke="#C8C8C8" stroke-width="0.8"/>
+<line x1="80.0" y1="330.0" x2="80.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="80.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">0</text>
+<line x1="132.0" y1="330.0" x2="132.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="132.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">2</text>
+<line x1="184.0" y1="330.0" x2="184.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="184.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">4</text>
+<line x1="236.0" y1="330.0" x2="236.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="236.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">6</text>
+<line x1="288.0" y1="330.0" x2="288.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="288.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">8</text>
+<line x1="340.0" y1="330.0" x2="340.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="340.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">10</text>
+<line x1="392.0" y1="330.0" x2="392.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="392.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">12</text>
+<line x1="444.0" y1="330.0" x2="444.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="444.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">14</text>
+<line x1="496.0" y1="330.0" x2="496.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="496.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">16</text>
+<line x1="548.0" y1="330.0" x2="548.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="548.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">18</text>
+<line x1="600.0" y1="330.0" x2="600.0" y2="60.0" stroke="#E6E6E6" stroke-width="0.8"/>
+<text x="600.0" y="350.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">20</text>
+<text x="72.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">0</text>
+<text x="72.0" y="290.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">20</text>
+<text x="72.0" y="245.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">40</text>
+<text x="72.0" y="200.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">60</text>
+<text x="72.0" y="155.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">80</text>
+<text x="72.0" y="110.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">100</text>
+<text x="72.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14">120</text>
+<line x1="80.0" y1="330.0" x2="600.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="80.0" y1="330.0" x2="80.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="340.0" y="376.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14">time (minutes)</text>
+<text x="24" y="195.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" transform="rotate(-90 24 195.0)">breathing rate (breaths per minute)</text>
+<polyline points="80.0,307.5 132.0,307.5 184.0,307.5 236.0,195.0 288.0,105.0 340.0,60.0 392.0,150.0 444.0,217.5 496.0,262.5 548.0,285.0 600.0,307.5" fill="none" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="80.0" cy="307.5" r="4" fill="#0149AF"/>
+<circle cx="132.0" cy="307.5" r="4" fill="#0149AF"/>
+<circle cx="184.0" cy="307.5" r="4" fill="#0149AF"/>
+<circle cx="236.0" cy="195.0" r="4" fill="#0149AF"/>
+<circle cx="288.0" cy="105.0" r="4" fill="#0149AF"/>
+<circle cx="340.0" cy="60.0" r="4" fill="#0149AF"/>
+<circle cx="392.0" cy="150.0" r="4" fill="#0149AF"/>
+<circle cx="444.0" cy="217.5" r="4" fill="#0149AF"/>
+<circle cx="496.0" cy="262.5" r="4" fill="#0149AF"/>
+<circle cx="548.0" cy="285.0" r="4" fill="#0149AF"/>
+<circle cx="600.0" cy="307.5" r="4" fill="#0149AF"/>
+<line x1="160.0" y1="30.0" x2="194.0" y2="30.0" stroke="#0149AF" stroke-width="3"/>
+<text x="202.0" y="35.0" fill="#222222" stroke="none" text-anchor="start" font-size="14">week 1</text>
+<polyline points="80.0,307.5 132.0,307.5 184.0,307.5 236.0,217.5 288.0,150.0 340.0,127.5 392.0,240.0 444.0,307.5 496.0,307.5 548.0,307.5 600.0,307.5" fill="none" stroke="#F08A4B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<rect x="76.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="128.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="180.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="232.0" y="213.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="284.0" y="146.0" width="8" height="8" fill="#F08A4B"/>
+<rect x="336.0" y="123.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="388.0" y="236.0" width="8" height="8" fill="#F08A4B"/>
+<rect x="440.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="492.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="544.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<rect x="596.0" y="303.5" width="8" height="8" fill="#F08A4B"/>
+<line x1="330.0" y1="30.0" x2="364.0" y2="30.0" stroke="#F08A4B" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="372.0" y="35.0" fill="#222222" stroke="none" text-anchor="start" font-size="14">week 9</text>
+</svg>

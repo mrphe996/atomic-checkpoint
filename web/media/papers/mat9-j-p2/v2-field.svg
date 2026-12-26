@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="560" viewBox="0 0 680 560" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="560" fill="#fff"/>
+<path d="M 124.0 460.0 L 254.0 200.0 L 514.0 460.0 Z" fill="#DCEFD9" stroke="none" stroke-width="0"/>
+<line x1="35.6" y1="460.0" x2="586.8" y2="460.0" stroke="#222222" stroke-width="2"/><path d="M 578.7 463.9 L 586.8 460.0 L 578.7 456.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="150.0" y1="501.6" x2="150.0" y2="54.4" stroke="#222222" stroke-width="2"/><path d="M 153.9 62.5 L 150.0 54.4 L 146.1 62.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="600.8" y="465.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">x</text>
+<text x="150.0" y="42.4" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">y</text>
+<line x1="77.2" y1="553.6" x2="300.8" y2="106.4" stroke="#DD0035" stroke-width="3"/>
+<line x1="165.6" y1="111.6" x2="555.6" y2="501.6" stroke="#0149AF" stroke-width="3"/>
+<text x="310.8" y="120.8" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="700">y = 2x + 1</text>
+<text x="403.2" y="335.2" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="700">y = 7 − x</text>
+<text x="285.2" y="387.2" fill="#287C34" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">field</text>
+<text x="456.8" y="484.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">stream</text>
+</svg>

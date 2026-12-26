@@ -9,7 +9,8 @@ def money(id, prompt, d, c, hint, reason, **kw):
     """an amount like $3.45"""
     s = f"${d}.{c:02d}"
     rx = rf"/^\s*\$?\s*{d}\s*[.,]\s*{c:02d}\s*$/"
-    return short(id, prompt + " Write it like $2.50.", [s, rx], hint, reason, skill="Application", **kw)
+    like = "$4.75" if s == "$2.50" else "$2.50"   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================
@@ -70,7 +71,7 @@ NOTES[(2, "2.1")] = L(
       "Partition and add each place.",
       "10 ones = 1 ten."),
     stops=[
-        (0, num("m3u02s1k01", "Before you read on: altogether?", 374, "", "")),
+        (0, num("m3u02s1k01", "146 people came to the school fair on Saturday and 228 people came on Sunday. How many people came altogether?", 374, "Add the ones first: 6 + 8. Do you make a new ten?", "6 + 8 = 14, 40 + 20 + 10 = 70 and 100 + 200 = 300: 374 people.", errs=[(364, "6 + 8 = 14. Do not forget the new ten.")])),
         (4, num("m3u02s1k02", "57 + 36?", 93, "", "")),
         (9, num("m3u02s1k03", "235 + 152?", 387, "", "")),
         (14, num("m3u02s1k04", "Quick check: 29 + 46?", 75, "", "")),
@@ -169,7 +170,7 @@ NOTES[(2, "2.2")] = L(
       "Near a ten: round and adjust.",
       "Check with addition."),
     stops=[
-        (0, num("m3u02s2k01", "Before you read on: books left?", 223, "", "")),
+        (0, num("m3u02s2k01", "A library has 365 books. 142 books are borrowed. How many books are left?", 223, "Take away the ones, the tens and the hundreds.", "5 − 2 = 3, 60 − 40 = 20 and 300 − 100 = 200: 223 books.", errs=[(507, "You added. Are there more books on the shelves now, or fewer?")])),
         (4, num("m3u02s2k02", "223 + 142?", 365, "", "")),
         (9, num("m3u02s2k03", "61 − 47?", 14, "", "")),
         (14, num("m3u02s2k04", "Quick check: 52 − 18?", 34, "", "")),
@@ -268,10 +269,10 @@ NOTES[(2, "2.3")] = L(
       "100 cents = $1.",
       "Change: count on from cost to amount paid."),
     stops=[
-        (0, money("m3u02s3k01", "Before you read on: how much does Leo spend?", 3, 75, "", "")),
-        (4, money("m3u02s3k02", "His change from $5?", 1, 25, "", "")),
-        (9, money("m3u02s3k03", "$3.40 + $1.80?", 5, 20, "", "")),
-        (14, money("m3u02s3k04", "Quick check: change from $10 for $6.70?", 3, 30, "", "")),
+        (0, money("m3u02s3k01", "A sandwich costs $2.50 and a juice costs $1.25. How much does Leo spend?", 3, 75, "Add the dollars. Then add the cents.", "$2 + $1 = $3, and 50 + 25 = 75 cents: $3.75.", mis=[[["3 dollars 75", "3 dollars 75 cents", "3 dollars and 75 cents", "375 cents"], "That is right. Now write it like $2.50."]])),
+        (4, money("m3u02s3k02", "Leo spends $3.75. He pays with a $5 note. How much change does he get?", 1, 25, "Count on from $3.75 to $4. Then count on to $5.", "25 cents to $4 and $1 more: $1.25.", mis=[[["$2.25", "2.25"], "From $4 to $5 is only $1. Count on again."], [["1 dollar 25", "1 dollar 25 cents", "1 dollar and 25 cents", "125 cents"], "That is right. Now write it like $2.50."]])),
+        (9, money("m3u02s3k03", "$3.40 + $1.80?", 5, 20, "Add the dollars. Then add the cents. 100 cents make 1 dollar.", "$3 + $1 = $4, and 40 + 80 = 120 cents, which is $1.20: $5.20.", mis=[[["5 dollars 20", "5 dollars 20 cents", "5 dollars and 20 cents", "520 cents", "$5.2"], "That is right. Now write it like $2.50."]])),
+        (14, money("m3u02s3k04", "Quick check: something costs $6.70. You pay with $10. How much change do you get?", 3, 30, "Count on from $6.70 to $7. Then count on to $10.", "30 cents to $7 and $3 more: $3.30.", mis=[[["3 dollars 30", "3 dollars 30 cents", "3 dollars and 30 cents", "330 cents", "$3.3"], "That is right. Now write it like $2.50."]])),
     ],
     practice={
         "req": [

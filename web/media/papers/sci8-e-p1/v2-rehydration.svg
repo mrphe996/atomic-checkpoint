@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="340" fill="#fff"/>
+<rect x="65.0" y="150.0" width="130.0" height="120.0" rx="0" fill="#EEF4FB" stroke="none" stroke-width="0"/>
+<path d="M 65.0 120 L 65.0 270 L 195.0 270 L 195.0 120" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="65.0" y1="150.0" x2="195.0" y2="150.0" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="100.1" cy="214.6" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="115.2" cy="220.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="144.3" cy="164.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="74.5" cy="245.1" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="102.6" cy="182.4" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="186.5" cy="206.9" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="168.4" cy="207.5" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="145.4" cy="248.3" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="130.0" y="298.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">drink P</text>
+<text x="130.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">100 cm³</text>
+<rect x="275.0" y="80.0" width="170.0" height="190.0" rx="0" fill="#EEF4FB" stroke="none" stroke-width="0"/>
+<path d="M 275.0 50 L 275.0 270 L 445.0 270 L 445.0 50" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="275.0" y1="80.0" x2="445.0" y2="80.0" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="332.9" cy="114.2" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="383.2" cy="100.6" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="365.5" cy="151.6" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="291.9" cy="176.3" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="293.8" cy="103.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="348.4" cy="231.9" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="302.1" cy="126.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="379.6" cy="252.9" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="433.3" cy="96.1" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="415.2" cy="138.4" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="330.5" cy="230.0" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="310.8" cy="189.2" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="360.0" y="298.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">drink Q</text>
+<text x="360.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">200 cm³</text>
+<rect x="535.0" y="190.0" width="110.0" height="80.0" rx="0" fill="#EEF4FB" stroke="none" stroke-width="0"/>
+<path d="M 535.0 160 L 535.0 270 L 645.0 270 L 645.0 160" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="535.0" y1="190.0" x2="645.0" y2="190.0" stroke="#0149AF" stroke-width="1.5"/>
+<circle cx="585.5" cy="233.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="629.9" cy="227.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="560.4" cy="230.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="602.2" cy="248.8" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="551.8" cy="217.4" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="590.0" y="298.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">drink R</text>
+<text x="590.0" y="320.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">50 cm³</text>
+<circle cx="250.0" cy="24.0" r="5.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="262.0" y="29.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">= a large number of sugar particles</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="316" viewBox="0 0 400 316" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="316" fill="#fff"/>
+<rect x="70.0" y="200.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="70.0" y="164.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="70.0" y="128.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="70.0" y="92.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="70.0" y="56.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="70.0" y="20.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<svg x="79" y="238" width="52" height="52" viewBox="0 0 120 120"><g style="animation:artBounce 1.8s ease-in-out 0s infinite;transform-origin:50% 100%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" d="M60 40c-10-8-38-8-38 24 0 26 18 42 38 32 20 10 38-6 38-32 0-32-28-32-38-24z"/>
+      <path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M60 40c0-8 2-14 6-18"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(46,173,107)" d="M66 26c8-8 18-6 20-2-6 6-14 6-20 2z"/><path fill="#fff" opacity=".7" style="animation:artShine 1.8s ease-in-out 0s infinite;transform-origin:50% 50%" d="M36 56c2-8 8-12 14-12-6 4-10 8-12 14z"/></g></svg>
+<text x="105.0" y="306.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">apple</text>
+<rect x="180.0" y="200.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="164.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="128.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="92.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="56.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="180.0" y="20.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<svg x="189" y="238" width="52" height="52" viewBox="0 0 120 120"><g style="animation:artWobble 1.6s ease-in-out 0s infinite;transform-origin:50% 80%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(255,216,77)" d="M18 38c6 40 52 62 90 34-8 18-40 36-66 24C20 86 10 60 18 38z"/><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(138,90,59)" d="M14 34l6-4 4 8-6 2z"/><path stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M30 60c12 18 34 26 56 20"/></g></svg>
+<text x="215.0" y="306.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">banana</text>
+<rect x="290.0" y="200.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="290.0" y="164.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="290.0" y="128.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="290.0" y="92.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="290.0" y="56.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="290.0" y="20.0" width="70.0" height="36.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<svg x="299" y="238" width="52" height="52" viewBox="0 0 120 120"><g class="tk"><ellipse fill="#000" opacity=".08" cx="60" cy="104" rx="30" ry="6"/><g style="animation:artBounce 1.6s ease-in-out infinite;transform-origin:50% 50%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(229,72,77)" d="M60 100q-34 -30 -32 -52q4 -14 32 -12q28 -2 32 12q2 22 -32 52z"/>
+    <ellipse fill="rgb(255,224,122)" cx="44" cy="52" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="60" cy="50" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="76" cy="52" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="50" cy="66" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="70" cy="66" rx="2" ry="3"/><ellipse fill="rgb(255,224,122)" cx="60" cy="80" rx="2" ry="3"/>
+    <path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(46,173,107)" d="M38 40l14 -2 -4 -10 12 6 12 -6 -4 10 14 2 -22 6z"/><path stroke="rgb(46,173,107)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M60 34v-14"/></g></g></svg>
+<text x="325.0" y="306.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">strawberry</text>
+<line x1="40.0" y1="236.0" x2="380.0" y2="236.0" stroke="#222222" stroke-width="3"/>
+</svg>

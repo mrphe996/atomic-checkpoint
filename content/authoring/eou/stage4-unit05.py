@@ -1,0 +1,30 @@
+import sys; sys.path.insert(0, 'tools')
+from pc_print import *
+E_ = UnitTest('stage4-unit05')
+def sun(x, y, r=26): return [C(x, y, r, YEL, sw=2.5), [L(x + (r + 7) * math.cos(a * math.pi / 4), y + (r + 7) * math.sin(a * math.pi / 4), x + (r + 18) * math.cos(a * math.pi / 4), y + (r + 18) * math.sin(a * math.pi / 4), '#E0A100', sw=4) for a in range(8)]]
+def eye(x, y): return [path(f'M{x - 34} {y} Q{x} {y - 30} {x + 34} {y} Q{x} {y + 30} {x - 34} {y} Z', '#fff', sw=3), C(x, y, 12, '#6B4A2F'), C(x, y, 5, INK)]
+E_.section('How we see things')
+E_.q('Omar reads a book under a lamp.', part(2, 'Draw two arrows to show how light lets Omar see the book.', 'one arrow from the lamp to the book, one arrow from the book to the eye', '1 mark for each arrow. The arrow head must point the way the light goes.', none=True),
+     pic=draw(480, 250, art('lamp', 80, 70, 120), art('book', 240, 195, 100), eye(400, 80), T(80, 160, 'lamp', size=21), T(240, 246, 'book', size=21), T(400, 135, 'Omar’s eye', size=21)), alt='A lamp on the left, a book in the middle below and an eye on the right.')
+E_.q('Mia’s room is dark at night. Her clock has numbers that glow.', part(1, 'Why can she see the glowing numbers?', 'They give out their own light (they are a light source).', lines=1), part(1, 'Why can she not see her teddy?', 'The teddy makes no light and no light bounces off it into her eyes.', 'The answer must say there is no light to bounce off it, or that it makes no light and the room is dark.', lines=1), hard=True)
+E_.section('Light travels in straight lines')
+E_.q('A torch shines at a tall box.', part(2, 'Which two letters are places the torch light can reach?', 'P and R', '1 mark for each. Take away 1 mark if Q is also written.'),
+     pic=draw(480, 220, art('torch', 60, 130, 100), R(240, 100, 45, 110, '#C49A6C', sw=3), L(10, 210, 470, 210, '#777', sw=3),
+              [[C(x, y, 7, INK), T(x, y - 16, t, size=26, w=700)] for x, y, t in ((180, 130, 'P'), (375, 140, 'Q'), (375, 40, 'R'))]), alt='A torch, then a tall box. P is between the torch and the box. Q is low behind the box. R is high behind the box.')
+E_.q('Noor shines a torch through three cards. The torch is 10 cm high. No light gets past them all.', part(1, 'Which card must Noor change?', 'Q'), part(1, 'What must she do to its hole?', 'Make it 10 cm high, in a straight line with the other holes and the torch.', 'Accept: move the hole down 4 cm.', lines=1), table=(['Card', 'P', 'Q', 'R'], [['Height of the hole', '10 cm', '14 cm', '10 cm']]), hard=True)
+E_.section('Light reflects off surfaces')
+E_.q('', part(2, 'Put a ring round the three things that reflect light well.', 'a mirror; a metal spoon; new kitchen foil', '2 marks for all three and no other. 1 mark for two of them.', ring=['a mirror', 'a wool sock', 'a metal spoon', 'a brick', 'new kitchen foil', 'a cardboard box']))
+E_.q('Huy sees a clear picture of a tree in a still pond. Then he drops in a stone.', part(1, 'What happens to the picture of the tree?', 'It breaks up (goes wobbly or unclear).'), part(1, 'Why does this happen?', 'The water is not flat and smooth now, so light reflects in many directions.', 'Accept: the surface is rough, bumpy or has waves.', lines=1), hard=True)
+E_.section('Light in the solar system')
+E_.q('Tom shows how we see the Moon. His torch shines on a ball.', part(1, 'Shade the part of the ball that gets no light.', 'the half of the ball facing away from the torch (the right side)', 'About half is enough.', none=True), part(1, 'The ball is the Moon. What is the torch?', 'Sun', 'Accept “the Sun”.'),
+     pic=draw(480, 180, art('torch', 90, 80, 110), C(360, 80, 62, '#fff', sw=3), T(90, 150, 'torch', size=21), T(360, 170, 'ball', size=21)), alt='A torch on the left shines towards a white ball on the right.')
+E_.q('Lan sees a very bright dot in the evening sky. It is the planet Venus.', part(1, 'Lan says, “It shines, so it is a star.” Is Lan right?', 'No. It is a planet.'), part(1, 'Where does the light from Venus come from?', 'from the Sun (Venus reflects sunlight)', lines=1), hard=True)
+E_.section('Day and night')
+globe = draw(480, 220, sun(70, 110, 40), C(330, 110, 95, '#9DC3F2', sw=3), path('M330 15 A95 95 0 0 1 330 205 Z', '#34415C', sw=2), C(268, 100, 8, RED2), T(268, 80, 'K', size=28, w=700), C(392, 100, 8, YEL), T(392, 80, 'L', size=28, w=700, fill='#fff'), T(70, 195, 'Sun', size=22))
+E_.q('The picture shows the Sun and the Earth. K and L are two towns.', part(1, 'Which town has night?', 'L'), part(1, 'What does the Earth do so that this town gets day?', 'It spins (turns round).', '“The Sun moves” is wrong.'), pic=globe, alt='The Sun on the left shines on the Earth. K is on the half facing the Sun. L is on the other, dark half.')
+E_.q('Zara phones her uncle at midday. He lives far away and says it is night.', part(2, 'Zara thinks his clock is wrong. Explain why he can be right.', 'Her side of the Earth faces the Sun, and his side faces away from the Sun.', '1 mark for: they live on different sides of the Earth. 1 mark for: one side faces the Sun and the other faces away.', lines=2), hard=True)
+E_.section('Investigating shadows')
+E_.q('The Sun shines on a post in the ground.', part(1, 'Draw the shadow of the post on the picture.', 'a dark shape or line on the ground on the right of the post, away from the Sun', 'Any sensible length. It must start at the bottom of the post.', none=True), part(1, 'Finish the sentence. A shadow forms when the post ▭ the light.', 'blocks', 'Also accept: stops.', none=True),
+     pic=draw(480, 135, sun(60, 46, 20), L(10, 120, 470, 120, '#777', sw=3), R(195, 40, 20, 80, '#C49A6C', sw=3)), alt='The Sun on the left and an upright post on flat ground.')
+E_.q('Sam shines a torch at three sheets. He looks for a shadow on the wall behind.', part(1, 'Which sheet could be clear glass?', 'R'), part(2, 'Which sheet is best for a sunshade? Say why.', 'P. It blocks the most light (it makes the darkest shadow).', '1 mark for P, 1 mark for the reason.', lines=1), table=(['Sheet', 'Shadow on the wall'], [['P', 'very dark'], ['Q', 'pale'], ['R', 'almost none']]), hard=True)
+E_.save()

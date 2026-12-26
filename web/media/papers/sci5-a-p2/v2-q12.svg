@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="150" viewBox="0 0 600 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="150" fill="#fff"/>
+<rect x="180.0" y="50.0" width="220.0" height="50.0" rx="0" fill="#F5F8FD" stroke="#222222" stroke-width="2"/>
+<rect x="400.0" y="68.0" width="40.0" height="14.0" rx="0" fill="#7A7A7A" stroke="#222222" stroke-width="2"/>
+<rect x="120.0" y="68.0" width="110.0" height="14.0" rx="0" fill="#C9D1DA" stroke="#222222" stroke-width="2"/>
+<rect x="225.0" y="52.0" width="12.0" height="46.0" rx="0" fill="#555555" stroke="#222222" stroke-width="2"/>
+<rect x="108.0" y="45.0" width="14.0" height="60.0" rx="0" fill="#C9D1DA" stroke="#222222" stroke-width="2"/>
+<line x1="40.0" y1="75.0" x2="100.0" y2="75.0" stroke="#222222" stroke-width="4"/><path d="M 91.9 78.9 L 100.0 75.0 L 91.9 71.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="65.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">push</text>
+<text x="315.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">closed end on the right</text>
+</svg>

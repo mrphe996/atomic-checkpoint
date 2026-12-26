@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="350" viewBox="0 0 740 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="350" fill="#fff"/>
+<line x1="180.0" y1="170.0" x2="267.0" y2="237.3" stroke="#7A7A7A" stroke-width="9"/>
+<line x1="180.0" y1="170.0" x2="93.0" y2="237.3" stroke="#7A7A7A" stroke-width="9"/>
+<path d="M 219.5 200.6 A 50 50 0 0 1 140.5 200.6" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="180.0" cy="170.0" r="38.0" fill="#FBD9E1" stroke="#222222" stroke-width="2"/>
+<text x="180.0" y="177.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">O</text>
+<circle cx="267.0" cy="237.3" r="22.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="267.0" y="243.3" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">H</text>
+<circle cx="93.0" cy="237.3" r="22.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="93.0" y="243.3" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">H</text>
+<text x="180.0" y="250.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">104.5°</text>
+<text x="180.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">app model</text>
+<circle cx="540.0" cy="170.0" r="58.0" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="462.0" cy="170.0" r="36.0" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="618.0" cy="170.0" r="36.0" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="491.0" y1="156.0" x2="501.0" y2="166.0" stroke="#222222" stroke-width="2"/>
+<line x1="491.0" y1="166.0" x2="501.0" y2="156.0" stroke="#222222" stroke-width="2"/>
+<circle cx="496.0" cy="179.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="579.0" y1="156.0" x2="589.0" y2="166.0" stroke="#222222" stroke-width="2"/>
+<line x1="579.0" y1="166.0" x2="589.0" y2="156.0" stroke="#222222" stroke-width="2"/>
+<circle cx="584.0" cy="179.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="525.0" y1="121.0" x2="535.0" y2="131.0" stroke="#222222" stroke-width="2"/>
+<line x1="525.0" y1="131.0" x2="535.0" y2="121.0" stroke="#222222" stroke-width="2"/>
+<line x1="525.0" y1="209.0" x2="535.0" y2="219.0" stroke="#222222" stroke-width="2"/>
+<line x1="525.0" y1="219.0" x2="535.0" y2="209.0" stroke="#222222" stroke-width="2"/>
+<line x1="545.0" y1="121.0" x2="555.0" y2="131.0" stroke="#222222" stroke-width="2"/>
+<line x1="545.0" y1="131.0" x2="555.0" y2="121.0" stroke="#222222" stroke-width="2"/>
+<line x1="545.0" y1="209.0" x2="555.0" y2="219.0" stroke="#222222" stroke-width="2"/>
+<line x1="545.0" y1="219.0" x2="555.0" y2="209.0" stroke="#222222" stroke-width="2"/>
+<text x="540.0" y="177.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">O</text>
+<text x="448.0" y="177.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">H</text>
+<text x="632.0" y="177.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">H</text>
+<text x="540.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">dot-and-cross diagram</text>
+<text x="540.0" y="268.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">× oxygen electron   • hydrogen electron</text>
+</svg>

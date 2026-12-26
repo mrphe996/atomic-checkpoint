@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="180" fill="#fff"/>
+<rect x="25.0" y="6.0" width="220.0" height="56.0" rx="20" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="135.0" y="29.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">Land covers most</text>
+<text x="135.0" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">of Earth.</text>
+<rect x="275.0" y="6.0" width="220.0" height="56.0" rx="20" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="385.0" y="29.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">Water covers most</text>
+<text x="385.0" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">of Earth.</text>
+<circle cx="135.0" cy="110.0" r="32.0" fill="#E8B98D" stroke="#222222" stroke-width="2.5"/>
+<path d="M103 108 Q105 68 135 76 Q165 68 167 108 Q135 84 103 108" fill="#222" stroke="#222222" stroke-width="2"/>
+<circle cx="124.0" cy="108.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="146.0" cy="108.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<path d="M125 124 Q135 132 145 124" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="385.0" cy="110.0" r="32.0" fill="#E8B98D" stroke="#222222" stroke-width="2.5"/>
+<path d="M353 108 Q355 68 385 76 Q415 68 417 108 Q385 84 353 108" fill="#3B2A20" stroke="#222222" stroke-width="2"/>
+<circle cx="374.0" cy="108.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="396.0" cy="108.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<path d="M375 124 Q385 132 395 124" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="135.0" y="169.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">Ravi</text>
+<text x="385.0" y="168.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">Lan</text>
+</svg>

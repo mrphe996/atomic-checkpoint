@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="360" fill="#fff"/>
+<path d="M 80.0 50 L 80.0 146.0 L 235.0 146.0 L 235.0 306.0 L 405.0 306.0 L 405.0 146.0 L 560.0 146.0 L 560.0 50" fill="#EEF5FC" stroke="#0149AF" stroke-width="3"/>
+<line x1="40.0" y1="50.0" x2="80.0" y2="50.0" stroke="#8A7A55" stroke-width="4"/>
+<line x1="560.0" y1="50.0" x2="600.0" y2="50.0" stroke="#8A7A55" stroke-width="4"/>
+<line x1="580.0" y1="50.0" x2="580.0" y2="146.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="574.0" y1="50.0" x2="586.0" y2="50.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="574.0" y1="146.0" x2="586.0" y2="146.0" stroke="#222222" stroke-width="1.4"/>
+<text x="592.0" y="103.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">30 cm</text>
+<line x1="425.0" y1="146.0" x2="425.0" y2="306.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="419.0" y1="146.0" x2="431.0" y2="146.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="419.0" y1="306.0" x2="431.0" y2="306.0" stroke="#222222" stroke-width="1.4"/>
+<text x="437.0" y="231.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">50 cm</text>
+<text x="320.0" y="94.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">shallow part</text>
+<text x="320.0" y="114.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">cross-section 6 m²</text>
+<text x="320.0" y="222.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">deep part</text>
+<text x="320.0" y="242.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">cross-section 2 m²</text>
+<text x="626.0" y="348.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

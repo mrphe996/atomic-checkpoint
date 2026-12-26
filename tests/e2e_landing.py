@@ -32,5 +32,19 @@ with sync_playwright() as p:
     else: ok(True, 'L15 (no "Read the notes" button in this preview topic)')
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash='stage-9'"); pg.wait_for_timeout(3500)
     ok('#stage-9' in pg.url and pg.query_selector('#guestWall') is None and 'Unit 1' in pg.inner_text('#main'), 'L10 A visitor opens a course page from the Stages menu without an account')
+    # the invitation to try stands only where a visitor may watch; every other unit shows its lessons and what opens them (PREVIEW-RIGHT-01, Codex 25 Dec 2026)
+    pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel'); seen = {'units': 0, 'try': 0}; bad = []
+    for sub in (0, 10, 20):
+        for n in range(1, 10):
+            pg.evaluate("([a, b]) => { document.querySelector(`#lpSel [data-sub='${a}']`).click(); }", [sub, n]); pg.wait_for_timeout(60); pg.evaluate("n => document.querySelector(`#lpSel [data-n='${n}']`).click()", n)
+            want = pg.evaluate("async g => (await (await fetch(`content/stage${g}.json`)).json()).units.filter(u => u.ready).map(u => [u.n, (u.sections || []).length])", sub + n)
+            pg.wait_for_function("([h, k]) => document.querySelector('#lpUnits h2').textContent.endsWith(h) && document.querySelectorAll('#lpUnits .lp-unit').length === k", arg=[f"{ {0: 'Science', 10: 'Mathematics', 20: 'English'}[sub]} Stage {n}", len(want)], timeout=15000)
+            r = pg.evaluate("[...document.querySelectorAll('#lpUnits .lp-unit')].map(e => ({ n: +e.querySelector(\".lp-ut small\").textContent.slice(5), go: e.tagName === 'BUTTON' && /Preview/.test(e.textContent), list: e.tagName === 'DETAILS' && !/Preview/.test(e.textContent) && /open with an account and a plan/.test(e.textContent) && !!e.querySelector('a[href=\"#signup\"]') ? e.querySelectorAll('li').length : 0 }))")
+            seen['units'] += len(r); seen['try'] += sum(x['go'] for x in r)
+            for x, (u, k) in zip(r, want):
+                if x['n'] != u or x['go'] != (u in (1, 3)) or (u not in (1, 3) and (x['list'] != k or not k)): bad.append((sub + n, x, k))
+    ok(seen == {'units': 307, 'try': 54} and not bad, f'L16 307 units: a preview at the 54 a visitor may watch, the lessons and the way in at the other 253 {seen} {bad[:3]}')
+    pg.click('#lpUnits .lp-more summary'); ok(pg.locator('#lpUnits .lp-more[open] li').first.is_visible(), 'L17 The list of lessons opens in the card')
+    pg.locator('#lpUnits .lp-unit', has_text='UNIT 3').first.click(); pg.wait_for_function("location.hash === '#v-3-1'", timeout=20000); pg.wait_for_selector('.player'); ok(pg.query_selector('.lockcard') is None, 'L18 Preview 3.1 opens lesson 3.1')
     ok(not errs, 'L11 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

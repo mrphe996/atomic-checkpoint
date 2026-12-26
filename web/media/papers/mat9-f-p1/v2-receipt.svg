@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="470" viewBox="0 0 460 470" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="460" height="470" fill="#fff"/>
+<rect x="80.0" y="20.0" width="300.0" height="430.0" rx="4" fill="#FFFDF7" stroke="#222222" stroke-width="1.5"/>
+<text x="230.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="700">MARKET DELI</text>
+<text x="230.0" y="82.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Till 3    14/06    10:42</text>
+<line x1="100.0" y1="102.0" x2="360.0" y2="102.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="100.0" y="132.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">Feta cheese</text>
+<text x="112.0" y="153.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">0.35 kg @ $24.00/kg</text>
+<text x="360.0" y="153.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">$8.40</text>
+<text x="100.0" y="185.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">Green olives</text>
+<text x="112.0" y="206.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">0.25 kg @ $</text>
+<ellipse cx="232.0" cy="201.0" rx="34.0" ry="12.0" fill="#9AA3B5" stroke="none" stroke-width="0" transform="rotate(8 232.0 201.0)"/>
+<text x="268.0" y="206.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">/kg</text>
+<ellipse cx="338.0" cy="201.0" rx="28.0" ry="12.0" fill="#9AA3B5" stroke="none" stroke-width="0" transform="rotate(-6 338.0 201.0)"/>
+<text x="100.0" y="238.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="600">Flatbread</text>
+<text x="112.0" y="259.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">2 @ $1.85 each</text>
+<text x="360.0" y="259.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">$3.70</text>
+<line x1="100.0" y1="283.0" x2="360.0" y2="283.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="100.0" y="309.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="700">TOTAL</text>
+<text x="360.0" y="309.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="700">$18.90</text>
+<text x="100.0" y="335.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">CASH</text>
+<text x="360.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">$20.00</text>
+<text x="100.0" y="361.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">CHANGE</text>
+<text x="360.0" y="361.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">$1.10</text>
+<line x1="100.0" y1="393.0" x2="360.0" y2="393.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="230.0" y="419.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Items: 4    Loyalty points: 19</text>
+<text x="230.0" y="441.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" font-style="italic">Thank you!</text>
+</svg>

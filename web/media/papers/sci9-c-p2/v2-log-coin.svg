@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="340" fill="#fff"/>
+<rect x="0.0" y="0.0" width="720.0" height="70.0" rx="0" fill="#F4F8FC" stroke="none" stroke-width="0"/>
+<rect x="0.0" y="90.0" width="720.0" height="220.0" rx="0" fill="#CFE3F5" stroke="none" stroke-width="0"/>
+<line x1="0.0" y1="90.0" x2="720.0" y2="90.0" stroke="#0149AF" stroke-width="2"/>
+<path d="M 0 310 Q 180 296 360 312 Q 540 326 720 306 L 720 340 L 0 340 Z" fill="#CDB48A" stroke="#222222" stroke-width="1.5"/>
+<rect x="120.0" y="77.0" width="380.0" height="64.0" rx="30" fill="#9C6B3C" stroke="#222222" stroke-width="2"/>
+<ellipse cx="488.0" cy="109.0" rx="14.0" ry="30.0" fill="#D2A679" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="488.0" cy="109.0" rx="7.0" ry="14.0" fill="none" stroke="#9C6B3C" stroke-width="1.2"/>
+<rect x="118" y="90" width="386" height="53" fill="#CFE3F5" fill-opacity="0.55" stroke="none"/>
+<line x1="0.0" y1="90.0" x2="720.0" y2="90.0" stroke="#0149AF" stroke-width="2"/>
+<ellipse cx="560.0" cy="306.0" rx="12.0" ry="4.0" fill="#C9A13B" stroke="#222222" stroke-width="1.5"/>
+<line x1="597.0" y1="35.0" x2="470.0" y2="80.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="470.0" cy="80.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="606.0" y="40.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">log: mass 36 kg</text>
+<line x1="607.0" y1="245.0" x2="562.0" y2="302.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="562.0" cy="302.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="616.0" y="250.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">coin: mass 7.0 g</text>
+<text x="40.0" y="120.0" fill="#0149AF" stroke="none" text-anchor="start" font-size="14" font-weight="400" font-style="italic">river</text>
+</svg>

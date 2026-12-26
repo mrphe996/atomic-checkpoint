@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="160" viewBox="0 0 560 160" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="160" fill="#fff"/>
+<line x1="47.0" y1="40.0" x2="89.0" y2="40.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="47.0" y1="96.0" x2="89.0" y2="96.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="40.0" y1="47.0" x2="40.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="96.0" y1="47.0" x2="96.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<text x="68.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Pattern 1</text>
+<line x1="167.0" y1="40.0" x2="209.0" y2="40.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="167.0" y1="96.0" x2="209.0" y2="96.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="223.0" y1="40.0" x2="265.0" y2="40.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="223.0" y1="96.0" x2="265.0" y2="96.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="160.0" y1="47.0" x2="160.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="216.0" y1="47.0" x2="216.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="272.0" y1="47.0" x2="272.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<text x="216.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Pattern 2</text>
+<line x1="343.0" y1="40.0" x2="385.0" y2="40.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="343.0" y1="96.0" x2="385.0" y2="96.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="399.0" y1="40.0" x2="441.0" y2="40.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="399.0" y1="96.0" x2="441.0" y2="96.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="455.0" y1="40.0" x2="497.0" y2="40.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="455.0" y1="96.0" x2="497.0" y2="96.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="336.0" y1="47.0" x2="336.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="392.0" y1="47.0" x2="392.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="448.0" y1="47.0" x2="448.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<line x1="504.0" y1="47.0" x2="504.0" y2="89.0" stroke="#F08A4B" stroke-width="6"/>
+<text x="420.0" y="132.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Pattern 3</text>
+</svg>

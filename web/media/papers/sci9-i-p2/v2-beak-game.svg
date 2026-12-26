@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="390" fill="#fff"/>
+<line x1="100.0" y1="320.0" x2="660.0" y2="320.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="92.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="100.0" y1="307.0" x2="660.0" y2="307.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="294.0" x2="660.0" y2="294.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="281.0" x2="660.0" y2="281.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="268.0" x2="660.0" y2="268.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="255.0" x2="660.0" y2="255.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="92.0" y="260.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="100.0" y1="242.0" x2="660.0" y2="242.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="229.0" x2="660.0" y2="229.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="216.0" x2="660.0" y2="216.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="203.0" x2="660.0" y2="203.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="190.0" x2="660.0" y2="190.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="92.0" y="195.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="100.0" y1="177.0" x2="660.0" y2="177.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="164.0" x2="660.0" y2="164.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="151.0" x2="660.0" y2="151.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="138.0" x2="660.0" y2="138.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="125.0" x2="660.0" y2="125.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="92.0" y="130.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="100.0" y1="112.0" x2="660.0" y2="112.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="99.0" x2="660.0" y2="99.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="86.0" x2="660.0" y2="86.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="73.0" x2="660.0" y2="73.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="100.0" y1="60.0" x2="660.0" y2="60.0" stroke="#9A9A9A" stroke-width="1"/>
+<text x="92.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<rect x="135.3" y="99.0" width="54.0" height="221.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="197.3" y="281.0" width="54.0" height="39.0" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="193.3" y="344.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">tweezers</text>
+<rect x="322.0" y="177.0" width="54.0" height="143.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="384.0" y="203.0" width="54.0" height="117.0" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="380.0" y="344.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">clothes peg</text>
+<rect x="508.7" y="261.5" width="54.0" height="58.5" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="570.7" y="144.5" width="54.0" height="175.5" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="566.7" y="344.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">spoon</text>
+<line x1="100.0" y1="320.0" x2="660.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="100.0" y1="320.0" x2="100.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="380.0" y="370.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">kind of beak</text>
+<text x="54.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 54.0 190.0)">mean number of seeds in 30 s</text>
+<rect x="410.0" y="22.0" width="22.0" height="16.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="440.0" y="36.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">small seeds</text>
+<rect x="540.0" y="22.0" width="22.0" height="16.0" rx="0" fill="#F8C9A8" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="570.0" y="36.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">large seeds</text>
+</svg>

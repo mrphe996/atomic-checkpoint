@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="305" viewBox="0 0 620 305" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="305" fill="#fff"/>
+<path d="M 170 150 L 210.2 53.0 A 105 105 0 0 1 267.0 109.8 Z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="219.0" y="106.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="700">red</text>
+<path d="M 170 150 L 267.0 109.8 A 105 105 0 0 1 267.0 190.2 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 170 150 L 267.0 190.2 A 105 105 0 0 1 210.2 247.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 170 150 L 210.2 247.0 A 105 105 0 0 1 129.8 247.0 Z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="170.0" y="224.3" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="700">red</text>
+<path d="M 170 150 L 129.8 247.0 A 105 105 0 0 1 73.0 190.2 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 170 150 L 73.0 190.2 A 105 105 0 0 1 73.0 109.8 Z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="100.7" y="155.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="700">red</text>
+<path d="M 170 150 L 73.0 109.8 A 105 105 0 0 1 129.8 53.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 170 150 L 129.8 53.0 A 105 105 0 0 1 210.2 53.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="170.0" cy="150.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 159.0 23.0 L 181.0 23.0 L 170.0 43.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="170.0" y="289.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Spinner A</text>
+<path d="M 450 150 L 511.7 65.1 A 105 105 0 0 1 549.9 182.4 Z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="515.9" y="133.6" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="700">red</text>
+<path d="M 450 150 L 549.9 182.4 A 105 105 0 0 1 450.0 255.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 450 150 L 450.0 255.0 A 105 105 0 0 1 350.1 182.4 Z" fill="#DD0035" stroke="#222222" stroke-width="2"/>
+<text x="409.3" y="211.1" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="700">red</text>
+<path d="M 450 150 L 350.1 182.4 A 105 105 0 0 1 388.3 65.1 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<path d="M 450 150 L 388.3 65.1 A 105 105 0 0 1 511.7 65.1 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<circle cx="450.0" cy="150.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 439.0 23.0 L 461.0 23.0 L 450.0 43.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="450.0" y="289.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">Spinner B</text>
+</svg>

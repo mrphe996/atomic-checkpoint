@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="400" viewBox="0 0 620 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="400" fill="#fff"/>
+<line x1="110.0" y1="320.0" x2="590.0" y2="320.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="309.2" x2="590.0" y2="309.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="298.4" x2="590.0" y2="298.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="287.6" x2="590.0" y2="287.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="276.8" x2="590.0" y2="276.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="266.0" x2="590.0" y2="266.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="255.2" x2="590.0" y2="255.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="244.4" x2="590.0" y2="244.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="233.6" x2="590.0" y2="233.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="222.8" x2="590.0" y2="222.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="212.0" x2="590.0" y2="212.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="201.2" x2="590.0" y2="201.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="190.4" x2="590.0" y2="190.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="179.6" x2="590.0" y2="179.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="168.8" x2="590.0" y2="168.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="158.0" x2="590.0" y2="158.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="147.2" x2="590.0" y2="147.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="136.4" x2="590.0" y2="136.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="125.6" x2="590.0" y2="125.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="114.8" x2="590.0" y2="114.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="104.0" x2="590.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="93.2" x2="590.0" y2="93.2" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="82.4" x2="590.0" y2="82.4" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="71.6" x2="590.0" y2="71.6" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="60.8" x2="590.0" y2="60.8" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="50.0" x2="590.0" y2="50.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="325.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="102.0" y="271.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">500</text>
+<text x="102.0" y="217.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">1000</text>
+<text x="102.0" y="163.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">1500</text>
+<text x="102.0" y="109.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">2000</text>
+<text x="102.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">2500</text>
+<rect x="135.0" y="60.8" width="70.0" height="259.2" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="170.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">hummingbird</text>
+<text x="170.0" y="359.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">flight muscle</text>
+<rect x="255.0" y="255.2" width="70.0" height="64.8" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="290.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">chicken</text>
+<text x="290.0" y="359.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">breast muscle</text>
+<rect x="375.0" y="303.8" width="70.0" height="16.2" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="410.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">human</text>
+<text x="410.0" y="359.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">skin</text>
+<rect x="495.0" y="314.6" width="70.0" height="5.4" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="530.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">human</text>
+<text x="530.0" y="359.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fat</text>
+<line x1="110.0" y1="320.0" x2="590.0" y2="320.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="320.0" x2="110.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="386.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">type of cell</text>
+<text x="40.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 40.0 185.0)">mean number of mitochondria</text>
+<text x="60.0" y="185.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 60.0 185.0)">in the same-sized piece of cell</text>
+</svg>

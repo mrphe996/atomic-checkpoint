@@ -238,7 +238,7 @@ S5_PRAC = [
     mc("u6s5p07", "M", "O6", "In a word equation, products are written…", "on the right of the arrow", [("on the left", "Reactants."), ("above the arrow", "Conditions."), ("nowhere", "No.")]),
     nm("u6s5p08", "H", "O6", "12 g of magnesium reacts with 8 g of oxygen. Mass of magnesium oxide?", 20, "g"),
     nm("u6s5p09", "H", "O6", "Iron (56 g) + sulfur makes 88 g of iron sulfide. Mass of sulfur?", 32, "g"),
-    ms("u6s5p10", "M", "O6", "Select ALL compounds.", ["Vinegar (acetic acid)", "Aspirin", "Baking soda"], [("Neon", "Element."), ("Sulfur", "Element.")]),
+    ms("u6s5p10", "M", "O6", "Select ALL compounds.", ["Acetic acid (the acid in vinegar)", "Aspirin", "Baking soda"], [("Neon", "Element."), ("Sulfur", "Element.")]),
     mc("u6s5p11", "H", "O6", "Reactions that form compounds often need…", "heat, light or electricity", [("magnets", "No."), ("darkness", "No."), ("nothing", "Often energy is needed.")]),
     mc("u6s5p12", "H", "O6", "How many hydrogen atoms in NH₃?", "3", [("1", "No."), ("4", "Total."), ("0", "No.")]),
     mc("u6s5p13", "M", "O6", "Table salt's chemical name is…", "sodium chloride", [("sodium", "Element."), ("chlorine", "Element."), ("calcium carbonate", "No.")]),

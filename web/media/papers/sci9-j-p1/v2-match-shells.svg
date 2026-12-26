@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="350" fill="#fff"/>
+<circle cx="170.0" cy="180.0" r="22.0" fill="#FBE3D3" stroke="#F08A4B" stroke-width="2"/>
+<text x="170.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">11</text>
+<text x="170.0" y="193.0" fill="#222222" stroke="none" text-anchor="middle" font-size="10" font-weight="400">protons</text>
+<circle cx="170.0" cy="180.0" r="46.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<circle cx="170.0" cy="134.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="170.0" cy="226.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="170.0" cy="180.0" r="76.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<circle cx="170.0" cy="104.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="223.7" cy="126.3" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="246.0" cy="180.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="223.7" cy="233.7" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="170.0" cy="256.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="116.3" cy="233.7" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="94.0" cy="180.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="116.3" cy="126.3" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="170.0" cy="180.0" r="106.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<circle cx="170.0" cy="74.0" r="5.5" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="170.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">sodium atom</text>
+<circle cx="470.0" cy="180.0" r="22.0" fill="#FBE3D3" stroke="#F08A4B" stroke-width="2"/>
+<text x="470.0" y="178.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="700">15</text>
+<text x="470.0" y="193.0" fill="#222222" stroke="none" text-anchor="middle" font-size="10" font-weight="400">protons</text>
+<circle cx="470.0" cy="180.0" r="46.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<circle cx="470.0" cy="180.0" r="76.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<circle cx="470.0" cy="180.0" r="106.0" fill="none" stroke="#222222" stroke-width="1.6"/>
+<text x="470.0" y="330.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">phosphorus atom</text>
+<rect x="640.0" y="140.0" width="90.0" height="120.0" rx="4" fill="#F7E7B5" stroke="#222222" stroke-width="2"/>
+<rect x="640.0" y="140.0" width="14.0" height="120.0" rx="0" fill="#7A3B2E" stroke="#222222" stroke-width="1.5"/>
+<text x="685.0" y="280.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">striking strip</text>
+<line x1="655.0" y1="270.0" x2="648.0" y2="255.0" stroke="#222222" stroke-width="1.2"/>
+</svg>

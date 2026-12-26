@@ -17,8 +17,8 @@ QS["2.1"] = {
     "s8u02v1k1": mt("s8u02v1k1q", "M", O, "Match each part of the skeleton to its job.",
                     [("the skull", "protects the brain"), ("the ribs", "protect the heart and lungs"), ("the whole skeleton", "gives the body support and shape, and allows movement")],
                     hint="Which organs are inside the skull and the rib cage?", reason="The skeleton supports, shapes, moves and protects the body."),
-    "s8u02v1k2": fill("s8u02v1k2q", O, "Joints in the skull and the pelvis do not move at all. What are they called?", ["fixed joints", "fixed", "fixed joint"],
-                      "They are 'fixed' in place.", "Joints that do not move are fixed joints.", mis=[(["hinge", "hinge joints"], "Hinge joints move back and forth. Skull joints do not move: they are fixed.")]),
+    "s8u02v1k2": fill("s8u02v1k2q", O, "Joints in the skull and the pelvis do not move at all. What are they called?", ["fixed joints", "fixed", "fixed joint", "immovable joints", "immoveable joints", "immovable", "immoveable"],
+                      "They cannot move. Which word also means 'held in one place'?", "Joints that do not move are fixed joints.", mis=[(["hinge", "hinge joints"], "Hinge joints move back and forth. Which word means 'held in one place'?")]),
     "s8u02v1k3": mt("s8u02v1k3q", "M", O, "Match each kind of joint to an example.",
                     [("ball-and-socket joint", "shoulder and hip"), ("hinge joint", "elbow and knee"), ("fixed joint", "skull")],
                     hint="Which joint can move in a full circle?", reason="Ball-and-socket: many directions; hinge: one direction; fixed: none.", skill="Application"),
@@ -31,10 +31,10 @@ QS["2.1"] = {
                     "A muscle can only pull, by contracting; it cannot push. So muscles work in pairs that pull in opposite directions: the biceps bends the arm and the triceps straightens it.",
                     hint="What can a muscle NOT do?", need=2),
     "s8u02v1k6": fill("s8u02v1k6q", O, "Skeletal muscles are attached to bones by tough cords. What are they called?", ["tendons", "tendon"],
-                      "They start with t.", "Tendons attach muscles to bones.", mis=[(["ligaments", "ligament"], "Ligaments join bone to bone. Tendons join muscle to bone.")]),
+                      "They start with t.", "Tendons attach muscles to bones.", mis=[(["ligaments", "ligament"], "Ligaments join bone to bone. Which part joins a muscle to a bone, like the one behind your ankle?")]),
     "s8u02v1k7": cloze("s8u02v1k7q", O, "Complete the sentence.", "To bend your arm, the {0} contracts and pulls the lower arm up, while the {1} relaxes.",
-                       [["biceps"], ["triceps"]], "The biceps is on the front of the upper arm.", "Bend: biceps contracts, triceps relaxes. Straighten: the opposite.",
-                       mis=[(["triceps"], "The triceps straightens the arm. To bend it, the biceps contracts.")]),
+                       [["biceps"], ["triceps"]], "Bend your arm and feel the muscle at the front of your upper arm: it gets hard. What is it called, and the one at the back?", "Bend: biceps contracts, triceps relaxes. Straighten: the opposite.",
+                       mis=[(["triceps"], "The triceps straightens the arm. Which muscle, at the front of the upper arm, bends it?")]),
 }
 
 # ---------------------------------------------------------------- 2.2 The respiratory system
@@ -53,8 +53,11 @@ QS["2.2"] = {
                     [("limewater turns milky with carbon dioxide", ["carbon dioxide|co2"]), ("breathed-out air has much more CO2, made by cells in respiration", ["more|respiration|cells|100|hundred|4"])],
                     "Limewater turns milky with carbon dioxide. Breathed-out air has about 4% carbon dioxide, a hundred times more than room air, because our cells make carbon dioxide in respiration.",
                     hint="Where does the extra carbon dioxide come from?", need=2),
-    "s8u02v2k5": fill("s8u02v2k5q", "O3", "Air breathed in has 21% oxygen; air breathed out has 16%. What percentage of the air is oxygen taken in by the body?", [value(5, "%", "percent", "per cent")],
-                      "Subtract the two percentages.", "21% − 16% = 5% of the air is oxygen taken into the blood.", mis=[([value(37)], "Subtract, do not add.")], skill="Data"),
+    "s8u02v2k5": cloze("s8u02v2k5q", "O3", "Where did the missing oxygen go, and where did the extra carbon dioxide come from? Complete the sentences.",
+                       "Air breathed in has 21% oxygen; air breathed out has 16%. So the body takes in {0}% of the air as oxygen. Our {1} use this oxygen in {2}, and that makes the extra carbon dioxide.",
+                       [["5", value(5, "%", "percent", "per cent"), "/^\\s*(?:(?:about|around|roughly)\\s+)?(?:5|five)\\s*(?:%|percent|per\\s*cent)?\\s*\\.?\\s*$/i"], ["cells", "body cells", "living cells", "cells in the body", "cells in our body"], ["respiration", "aerobic respiration", "cell respiration", "cellular respiration"]],
+                       "Subtract the two percentages. Then think back to the limewater: where in the body is carbon dioxide made?", "21% − 16% = 5%. The blood carries this oxygen to the cells. Respiration in the cells uses it and makes carbon dioxide.",
+                       mis=[([value(37)], "Subtract, do not add."), (["lungs"], "The lungs only pass the oxygen on to the blood. Where is it used?"), (["breathing"], "Breathing moves air in and out. The reaction that uses oxygen to release energy has another name.")], skill="Data"),
     "s8u02v2k6": cloze("s8u02v2k6q", "O3", "Complete the sentences about gas exchange.",
                        "Gases move by {0}, from an area of high concentration to an area of {1} concentration. The walls of the alveoli and capillaries are only one {2} thick, so gases pass through quickly.",
                        [["diffusion"], ["low", "lower"], ["cell"]], "Particles spread out from where there are many to where there are few.", "Diffusion: high → low concentration, through very thin walls."),
@@ -68,17 +71,17 @@ QS["2.2"] = {
 O = "O4"
 AT["2.3"] = {"s8u02v3k1": 19.8, "s8u02v3k2": 34.2, "s8u02v3k3": 61.3, "s8u02v3k4": 76.3, "s8u02v3k5": 94.8, "s8u02v3k6": 118.8, "s8u02v3k7": 145.6}
 QS["2.3"] = {
-    "s8u02v3k1": fill("s8u02v3k1q", O, "The heart is a double pump. The right side pumps deoxygenated blood to which organs?", ["lungs", "the lungs", "lung"],
-                      "Where does blood pick up oxygen?", "Right side → lungs; left side → the rest of the body.", mis=[(["body", "the body"], "The LEFT side pumps to the body. The right side pumps to the lungs.")]),
+    "s8u02v3k1": fill("s8u02v3k1q", O, "The heart is a double pump. The right side pumps deoxygenated blood to which organs?", ["lungs", "the lungs", "lung", "both lungs"],
+                      "Where does blood pick up oxygen?", "Right side → lungs; left side → the rest of the body.", mis=[(["body", "the body"], "The LEFT side pumps to the body. The right side pumps blood with little oxygen: where can it get more?")]),
     "s8u02v3k2": mt("s8u02v3k2q", "M", O, "Match each blood vessel to its job.",
                     [("arteries", "carry blood away from the heart"), ("veins", "carry blood back to the heart"), ("capillaries", "connect them and deliver oxygen and nutrients to cells")],
                     hint="Arteries – Away.", reason="Arteries away, veins back, capillaries in between."),
-    "s8u02v3k3": mc("s8u02v3k3q", "M", O, "Which part of the blood transports glucose and carbon dioxide, and which part carries oxygen?",
+    "s8u02v3k3": mc("s8u02v3k3q", "M", O, "Two clues: glucose and carbon dioxide travel dissolved in a liquid. Oxygen travels joined to haemoglobin, which is red. Which part of the blood transports glucose and carbon dioxide, and which part carries oxygen?",
                     ("plasma; red blood cells", "Yes – dissolved substances travel in plasma; haemoglobin in red cells carries oxygen."),
                     [("red blood cells; plasma", "That is the wrong way round."), ("platelets; white blood cells", "Platelets clot blood; white cells defend the body."),
                      ("white blood cells; platelets", "Neither of these carries oxygen.")],
-                    hint="Which part is red because of haemoglobin?", reason="Plasma carries dissolved substances; red blood cells carry oxygen.", skill="Data"),
-    "s8u02v3k4": fill("s8u02v3k4q", O, "An adult has about 5 litres of blood, and about 55% of it is plasma. About how many litres of plasma is that?", [value(2.75, "litres", "L", "l", "liters")],
+                    hint="Which part of the blood is a liquid? Which part is red?", reason="Plasma carries dissolved substances; red blood cells carry oxygen.", skill="Data"),
+    "s8u02v3k4": fill("s8u02v3k4q", O, "An adult has about 5 litres of blood, and about 55% of it is plasma. How many litres of plasma is that?", [value(2.75, "litres", "L", "l", "liters"), "/^\\s*(?:about\\s+)?2[.,]8\\s*(?:lit(?:re|er)s?|l)?\\s*\\.?\\s*$/i", "/^\\s*(?:2\\s*(?:¾|3\\/4)|two and three[ -]quarters)\\s*(?:lit(?:re|er)s?|l)?\\s*\\.?\\s*$/i"],
                       "Find 55% of 5 litres.", "0.55 × 5 = 2.75 litres.", mis=[([value(275)], "Use 55% as 0.55, not 55."), ([value(2.25)], "That is the other 45%.")], skill="Application"),
     "s8u02v3k5": ex("s8u02v3k5q", "H", O, "How do the structure and shape of a red blood cell help it carry oxygen?",
                     [("no nucleus – more room for haemoglobin", ["nucleus|room|space|haemoglobin|hemoglobin"]), ("biconcave disc – large surface area to take in and release oxygen quickly", ["surface area|biconcave|disc|shape"])],
@@ -88,9 +91,10 @@ QS["2.3"] = {
                     [("red blood cells", "carry oxygen using haemoglobin"), ("white blood cells", "defend the body against pathogens"), ("platelets", "help blood clot and form scabs"),
                      ("plasma", "transports dissolved glucose, nutrients and carbon dioxide")],
                     hint="Which part helps a cut stop bleeding?", reason="Each part of the blood has its own job."),
-    "s8u02v3k7": fill("s8u02v3k7q", O, "Which blood group is the universal donor?", ["O negative", "O-", "O−", "O neg", "type O negative", "O negative blood"],
-                      "It can be given safely to anyone.", "O negative blood can be given to anyone, so it is in high demand for emergencies.",
-                      mis=[(["AB positive", "AB+"], "AB positive people are universal RECIPIENTS. The universal donor is O negative.")]),
+    # strict: "A negative" is one letter from "O negative" and used to pass as a slip (LETTER-LABEL-01)
+    "s8u02v3k7": fill("s8u02v3k7q", O, "Which blood group do doctors use in an emergency, before they know the patient's group? Type the letter and the sign.", ["O negative", "O-", "O−", "O neg", "type O negative", "O negative blood", "/^\\s*(?:it is |it's )?(?:the )?(?:blood )?(?:group |type )?(?:o(?: blood)?[\\s-]*(?:rh(?:esus)?[\\s-]*)?\\(?(?:negative|negativ|neg|minus|[-−–])\\)?|negative o)(?:\\s*blood)?\\s*\\.?\\s*$/i"],
+                      "Its red cells carry none of the markers: no A, no B, no plus.", "O negative red cells may be used in emergencies. Compatibility checks still matter.",
+                      mis=[(["AB positive", "AB+"], "People with AB positive can receive every group. Which group can be given to everybody?")], strict=True),
 }
 
 
@@ -272,7 +276,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
           'It has three parts: the heart, the blood vessels and the blood.',
           'The heart is a double pump: the right side pumps deoxygenated blood to the lungs,',
           'and the left side pumps oxygenated blood to the rest of the body.',
-          'Arteries carry oxygenated blood away from the heart. Veins carry deoxygenated blood back to the heart.',
+          'Arteries carry blood away from the heart. Veins bring it back.',
           'Tiny capillaries connect them,',
           'delivering oxygen and nutrients to cells and taking away waste like carbon dioxide.',
           'When blood is spun in a centrifuge, it separates into layers.',
@@ -293,7 +297,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
           'Others make antibodies that disable microorganisms.',
           'Platelets are bits of cells that help blood clot and form scabs over cuts, keeping pathogens out.',
           'And plasma transports blood cells, plus dissolved glucose, nutrients and carbon dioxide.',
-          'Donating blood saves lives. We have different blood types, based partly on the antibodies in our blood.',
+          'Donating blood saves lives. ABO groups depend on markers on red blood cells.',
           'The main blood groups are A, B, AB and O, each either positive or negative.',
           'People with O negative blood are universal donors: their blood can be given safely to anyone,',
           "so it's in high demand for emergencies.",
@@ -310,6 +314,7 @@ OLD_23 = [None] * 1 + [   # the old recording, line by line (index = the line nu
 ]
 
 L3 = lambda a, b=None: " ".join(OLD_23[a:(b or a) + 1])
+# published film: some of these sentences were replaced on 24 Dec 2026 (red cells, ABO and Rh); after a new render run tools/film_patch.py S35 again
 OLD["2.3"] = ("s8u02_2.3.mp3", "s8u02_2.3.srt")
 VIDEOS["2.3"] = [
     SC("idea", "The circulatory system",
@@ -326,7 +331,7 @@ VIDEOS["2.3"] = [
        S(L3(13, 14), NOTE("Which part transports <b>glucose</b>? Which carries <b>oxygen</b>?", 760, 330, 480, color=INK, on="Pause", id="q")),
        ASK("s8u02v3k3", "", "Which part of the blood transports glucose and carbon dioxide, and which part carries oxygen?"),
        S(L3(15, 17), OUT("q", at=0.1), NOTE("An adult has about <b>5 litres</b> of blood.", 760, 330, 480, on="five litres")),
-       ASK("s8u02v3k4", "", "About 55% of 5 litres of blood is plasma. About how many litres of plasma is that?")),
+       ASK("s8u02v3k4", "", "About 55% of 5 litres of blood is plasma. How many litres of plasma is that?")),
     SC("idea", "Blood cells and plasma",
        S(L3(18, 19), ART("bc", blood_cells(), 40, 150, 630), *[HIDE("bc", p) for p in ("wbc", "germ", "plt", "clot")], GLOW("bc", "rbc", on="Red"),
          NOTE("<b>Haemoglobin</b> picks up oxygen in the lungs.", R, 150, 540, color=RED, on="haemoglobin", id="c1")),
@@ -340,7 +345,7 @@ VIDEOS["2.3"] = [
     SC("life", "Donating blood",
        S(L3(27, 28), ART("bg", blood_groups(), 40, 150, 620), HIDE("bg", "arrows"), HIDE("bg", "tag"), NOTE("Groups <b>A, B, AB and O</b>, positive or negative.", R, 170, 540, on="groups")),
        S(L3(29, 30), SHOW("bg", "arrows", on="universal", dur=0.1), DRAW("bg", "arrows", 1.6, on="universal"), SHOW("bg", "tag", on="anyone")),
-       ASK("s8u02v3k7", "", "Which blood group is the universal donor?"),
+       ASK("s8u02v3k7", "", "Which blood group do doctors use in an emergency, before they know the patient's group? Type the letter and the sign."),
        S(L3(31), NOTE("<b>AB positive</b>: the universal recipient.", R, 330, 540, color=RED, on="recipients"))),
     SC("summary", "Your turn to shine",
        S(L3(32), NOTE("Answer each question <b>before</b> you hear the answer.", 200, 200, 880, on="Pause", id="q0")),

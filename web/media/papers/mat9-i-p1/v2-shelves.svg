@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="380" viewBox="0 0 620 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="380" fill="#fff"/>
+<rect x="44.0" y="30.0" width="26.0" height="330.0" rx="0" fill="#F4F4F4" stroke="none" stroke-width="0"/>
+<line x1="44.0" y1="58.0" x2="70.0" y2="40.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="86.0" x2="70.0" y2="68.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="114.0" x2="70.0" y2="96.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="142.0" x2="70.0" y2="124.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="170.0" x2="70.0" y2="152.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="198.0" x2="70.0" y2="180.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="226.0" x2="70.0" y2="208.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="254.0" x2="70.0" y2="236.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="282.0" x2="70.0" y2="264.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="310.0" x2="70.0" y2="292.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="338.0" x2="70.0" y2="320.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="44.0" y1="366.0" x2="70.0" y2="348.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="360.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="70.0" y="113.0" width="510.0" height="7.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 493 106 L 500 111 L 493 116" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M 502 106 L 509 111 L 502 116" fill="none" stroke="#222222" stroke-width="1.8"/>
+<rect x="70.0" y="273.0" width="510.0" height="7.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<path d="M 493 266 L 500 271 L 493 276" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M 502 266 L 509 271 L 502 276" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="233.7" y1="333.9" x2="364.3" y2="66.1" stroke="#0149AF" stroke-width="5"/>
+<path d="M 372.0 120.0 A 34 34 0 0 1 323.1 150.6" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="374.8" y="175.2" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="700">116°</text>
+<path d="M 274.9 249.4 A 34 34 0 0 1 294.0 280.0" fill="none" stroke="#DD0035" stroke-width="2"/>
+<text x="308.1" y="258.4" fill="#DD0035" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="18" font-weight="700" font-style="italic">x</text>
+<text x="580.0" y="104.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">shelf</text>
+<text x="580.0" y="264.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">shelf</text>
+<text x="372.3" y="70.1" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">bracket</text>
+<text x="606.0" y="368.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not to scale</text>
+</svg>

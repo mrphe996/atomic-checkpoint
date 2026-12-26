@@ -88,7 +88,7 @@
         if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) typeMode(e.error === 'audio-capture' ? 'No microphone was found.' : 'The microphone is switched off for this site.');
         else if (e.error === 'no-speech') { fb.className = 'fb warn'; fb.textContent = 'I didn\'t hear anything. Tap the microphone and say the word clearly.'; }
         else if (e.error === 'network') typeMode('Speech checking needs the internet.'); };
-      r.onend = () => { busy = false; if (!rec.done) { mic.classList.remove('on'); mic.querySelector('.ml').textContent = 'Tap, then say the word'; } if (!got && !rec.done && fb.textContent === '') { fb.className = 'fb warn'; fb.textContent = 'I didn\'t catch that. Tap the microphone and try again.'; } };
+      r.onend = () => { busy = false; if (!mic.isConnected) return; if (!rec.done) { mic.classList.remove('on'); mic.querySelector('.ml').textContent = 'Tap, then say the word'; } if (!got && !rec.done && fb.textContent === '') { fb.className = 'fb warn'; fb.textContent = 'I didn\'t catch that. Tap the microphone and try again.'; } };
       try { r.start(); } catch (e) { busy = false; typeMode('Speech checking could not start.'); }
     };
     return rec;

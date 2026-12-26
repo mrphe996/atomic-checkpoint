@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="380" fill="#fff"/>
+<path d="M 90.0 300.0 L 315.0 300.0 L 315.0 228.0 L 240.0 228.0 L 240.0 156.0 L 165.0 156.0 L 165.0 84.0 L 90.0 84.0 Z" fill="#D9EED9" stroke="#287C34" stroke-width="3"/>
+<text x="202.5" y="328.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">3<tspan font-style="italic">a</tspan></text>
+<text x="76.0" y="198.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="400">2<tspan font-style="italic">b</tspan></text>
+<text x="127.5" y="72.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400"><tspan font-style="italic">a</tspan></text>
+<path d="M 104.0 300 L 104.0 286 L 90.0 286" fill="none" stroke="#222222" stroke-width="1.5"/>
+<path d="M 301.0 300 L 301.0 286 L 315.0 286" fill="none" stroke="#222222" stroke-width="1.5"/>
+<path d="M 104.0 84.0 L 104.0 98.0 L 90.0 98.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="232.5" y="358.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">All corners are right angles. Not to scale.</text>
+</svg>

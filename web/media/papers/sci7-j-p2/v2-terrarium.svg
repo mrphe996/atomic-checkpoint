@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="360" fill="#fff"/>
+<rect x="20.0" y="20.0" width="70.0" height="300.0" rx="0" fill="#E9F2FB" stroke="#222222" stroke-width="2"/>
+<line x1="55.0" y1="20.0" x2="55.0" y2="320.0" stroke="#222222" stroke-width="1.5"/>
+<text x="55.0" y="342.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">window</text>
+<rect x="20.0" y="300.0" width="480.0" height="16.0" rx="0" fill="#D8C3A5" stroke="#222222" stroke-width="2"/>
+<rect x="165.0" y="140.0" width="190.0" height="150.0" rx="0" fill="#F8FBFF" stroke="none" stroke-width="0"/>
+<rect x="168.0" y="240.0" width="184.0" height="50.0" rx="0" fill="#9C7B55" stroke="none" stroke-width="0"/>
+<path d="M 200 240 q 8 -24 18 0 q 6 -18 16 0" fill="#8DBF7A" stroke="#287C34" stroke-width="1.5"/>
+<path d="M 290 240 C 280 200 264 180 250 172" fill="none" stroke="#287C34" stroke-width="2.5"/>
+<ellipse cx="280.0" cy="236.0" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(-30 280.0 236.0)"/>
+<ellipse cx="300.0" cy="236.0" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(30 300.0 236.0)"/>
+<ellipse cx="272.0" cy="223.2" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(-30 272.0 223.2)"/>
+<ellipse cx="292.0" cy="223.2" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(30 292.0 223.2)"/>
+<ellipse cx="264.0" cy="210.4" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(-30 264.0 210.4)"/>
+<ellipse cx="284.0" cy="210.4" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(30 284.0 210.4)"/>
+<ellipse cx="256.0" cy="197.6" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(-30 256.0 197.6)"/>
+<ellipse cx="276.0" cy="197.6" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(30 276.0 197.6)"/>
+<ellipse cx="248.0" cy="184.8" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(-30 248.0 184.8)"/>
+<ellipse cx="268.0" cy="184.8" rx="10.0" ry="4.0" fill="#D9EED9" stroke="#287C34" stroke-width="1.2" transform="rotate(30 268.0 184.8)"/>
+<path d="M 165 140 L 165 290 Q 165 300 175 300 L 345 300 Q 355 300 355 290 L 355 140" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="160.0" y="122.0" width="200.0" height="18.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="2"/>
+<ellipse cx="178.5" cy="181.4" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="173.9" cy="222.8" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="172.1" cy="192.2" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="184.6" cy="156.8" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="179.8" cy="201.8" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="172.6" cy="181.8" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="181.8" cy="188.0" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="182.2" cy="163.2" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="175.3" cy="159.3" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="179.1" cy="227.6" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="180.3" cy="215.0" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="177.4" cy="212.7" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="173.4" cy="174.5" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="181.4" cy="211.0" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="177.9" cy="157.4" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<ellipse cx="175.7" cy="167.6" rx="2.6" ry="3.6" fill="#DCEBFA" stroke="#0149AF" stroke-width="1"/>
+<text x="260.0" y="100.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">sealed glass jar</text>
+</svg>

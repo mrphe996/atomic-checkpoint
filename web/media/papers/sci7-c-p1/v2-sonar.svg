@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="340" fill="#fff"/>
+<rect x="0.0" y="120.0" width="760.0" height="220.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<path d="M 0 120 Q 20 112 40 120 T 80 120 Q 100 112 120 120 T 160 120 Q 180 112 200 120 T 240 120 Q 260 112 280 120 T 320 120 Q 340 112 360 120 T 400 120 Q 420 112 440 120 T 480 120 Q 500 112 520 120 T 560 120 Q 580 112 600 120 T 640 120 Q 660 112 680 120 T 720 120 Q 740 112 760 120 T 800 120" fill="none" stroke="#0149AF" stroke-width="2"/>
+<path d="M 140 100 L 280 100 L 260 126 L 160 126 Z" fill="#F08A4B" stroke="#222222" stroke-width="2"/>
+<rect x="185.0" y="70.0" width="50.0" height="30.0" rx="3" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="240.0" y1="100.0" x2="240.0" y2="40.0" stroke="#222222" stroke-width="2"/>
+<path d="M 186 160 Q 210 174 234 160" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 176 194 Q 210 208 244 194" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 166 228 Q 210 242 254 228" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M 156 262 Q 210 276 264 262" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="140.0" y1="150.0" x2="140.0" y2="290.0" stroke="#222222" stroke-width="2"/><path d="M 135.7 281.0 L 140.0 290.0 L 144.3 281.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="130.0" y="230.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">pulse down</text>
+<line x1="280.0" y1="290.0" x2="280.0" y2="150.0" stroke="#8A8A8A" stroke-width="2"/><path d="M 284.3 159.0 L 280.0 150.0 L 275.7 159.0 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<text x="290.0" y="230.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">echo back</text>
+<line x1="210.0" y1="92.0" x2="210.0" y2="128.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="118.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<line x1="360.0" y1="92.0" x2="360.0" y2="128.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="360.0" y="84.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<line x1="510.0" y1="92.0" x2="510.0" y2="128.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="510.0" y="84.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">R</text>
+<line x1="660.0" y1="92.0" x2="660.0" y2="128.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="660.0" y="84.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">S</text>
+<line x1="300.0" y1="40.0" x2="650.0" y2="40.0" stroke="#8A8A8A" stroke-width="2"/><path d="M 641.0 44.3 L 650.0 40.0 L 641.0 35.7 Z" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="1"/>
+<text x="475.0" y="30.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">the boat moves from P to S</text>
+<text x="740.0" y="325.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">fish and sea floor not shown</text>
+</svg>

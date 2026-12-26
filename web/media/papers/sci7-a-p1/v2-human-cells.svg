@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="270" viewBox="0 0 680 270" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="270" fill="#fff"/>
+<circle cx="110.0" cy="120.0" r="52.0" fill="#F7D3D9" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="110.0" cy="120.0" r="24.0" fill="#FBE7EA" stroke="#F09AA8" stroke-width="1.5"/>
+<path d="M 70 218 C 70 200 100 204 110 210 C 120 204 150 200 150 218 C 150 236 120 232 110 226 C 100 232 70 236 70 218 Z" fill="#F7D3D9" stroke="#DD0035" stroke-width="2"/>
+<text x="110.0" y="254.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">side view</text>
+<text x="110.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">W</text>
+<circle cx="300.0" cy="140.0" r="26.0" fill="#E3ECF8" stroke="#0149AF" stroke-width="2.5"/>
+<circle cx="300.0" cy="140.0" r="9.0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<line x1="291.1" y1="115.6" x2="280.2" y2="85.5" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="280.2" y1="85.5" x2="281.0" y2="69.5" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="280.2" y1="85.5" x2="269.3" y2="73.8" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="277.5" y1="127.0" x2="249.8" y2="111.0" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="249.8" y1="111.0" x2="240.1" y2="98.2" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="249.8" y1="111.0" x2="233.9" y2="109.0" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="274.4" y1="144.5" x2="242.9" y2="150.1" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="242.9" y1="150.1" x2="227.3" y2="146.5" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="242.9" y1="150.1" x2="229.5" y2="158.8" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="283.3" y1="159.9" x2="262.7" y2="184.4" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="262.7" y1="184.4" x2="248.5" y2="191.7" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="262.7" y1="184.4" x2="258.0" y2="199.7" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="308.9" y1="115.6" x2="319.8" y2="85.5" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="319.8" y1="85.5" x2="330.7" y2="73.8" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="319.8" y1="85.5" x2="319.0" y2="69.5" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="295.5" y1="165.6" x2="289.9" y2="197.1" stroke="#0149AF" stroke-width="2.5"/>
+<line x1="289.9" y1="197.1" x2="281.2" y2="210.5" stroke="#0149AF" stroke-width="1.8"/>
+<line x1="289.9" y1="197.1" x2="293.5" y2="212.7" stroke="#0149AF" stroke-width="1.8"/>
+<path d="M 326 140 C 380 140 420 150 470 150" fill="none" stroke="#0149AF" stroke-width="3"/>
+<line x1="470.0" y1="150.0" x2="490.0" y2="136.0" stroke="#0149AF" stroke-width="2"/>
+<line x1="470.0" y1="150.0" x2="490.0" y2="150.0" stroke="#0149AF" stroke-width="2"/>
+<line x1="470.0" y1="150.0" x2="490.0" y2="164.0" stroke="#0149AF" stroke-width="2"/>
+<text x="300.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">X</text>
+<rect x="540.0" y="100.0" width="80.0" height="130.0" rx="8" fill="#E6F2E8" stroke="#287C34" stroke-width="2.5"/>
+<ellipse cx="580.0" cy="185.0" rx="14.0" ry="18.0" fill="#A9D2B0" stroke="#287C34" stroke-width="1.5"/>
+<path d="M 546.0 100 C 543.0 90 549.0 84 546.0 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 553.5 100 C 550.5 90 556.5 84 553.5 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 561.0 100 C 558.0 90 564.0 84 561.0 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 568.5 100 C 565.5 90 571.5 84 568.5 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 576.0 100 C 573.0 90 579.0 84 576.0 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 583.5 100 C 580.5 90 586.5 84 583.5 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 591.0 100 C 588.0 90 594.0 84 591.0 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 598.5 100 C 595.5 90 601.5 84 598.5 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 606.0 100 C 603.0 90 609.0 84 606.0 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<path d="M 613.5 100 C 610.5 90 616.5 84 613.5 74" fill="none" stroke="#287C34" stroke-width="1.6"/>
+<text x="580.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Y</text>
+</svg>

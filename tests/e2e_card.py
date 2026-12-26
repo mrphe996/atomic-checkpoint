@@ -1,12 +1,13 @@
-"""International card through Dodo Payments (preview build with CARD_PAY=dodo): the plans wizard sends the card choice to the
+"""International card through Dodo Payments (the test gives the page a config with CARD_PAY=dodo): the plans wizard sends the card choice to the
 checkout, the trip back (?card=back) waits for the courses and greets; a cancelled payment says nothing was charged. Server on :8765."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from _nostory import config
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 SIGNUP = """(async()=>{ await Backend.signUp({email:'card@example.com',password:'password123',name:'Anna Lee',birthYear:2014,grade:'Year 7',stage:7,country:'GB',schoolOther:'Camday'}); await Core.boot(Core.C); location.hash='home'; })()"""
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1200, 'height': 900}); errs = []
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = config(b.new_page(viewport={'width': 1200, 'height': 900}), CARD_PAY='dodo'); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
     ok(pg.evaluate("ATOMIC_CONFIG.cardPay") == 'dodo', 'C0 Preview built with CARD_PAY=dodo')

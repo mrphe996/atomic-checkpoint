@@ -2,6 +2,7 @@
 Run with the default config: `node tools/write-config.mjs`."""
 import os, sys
 from playwright.sync_api import sync_playwright
+from family_help import account, permissions
 from _nostory import nostory, fakevideo
 # lesson videos live in the media bucket, not in git: on a local server a missing lesson video file is not a site fault
 def vhead(pg): return pg.evaluate("(()=>{ const s = Core.C.sections[0], u = (s.lv || s.video).src || ''; return fetch(u, {method:'HEAD'}).then(r => r.status === 404 && %s && /^media[/]mv[/].+[.]mp4/.test(u) ? 200 : r.status); })()" % ('true' if 'localhost' in os.environ.get('BASE', 'http://localhost') else 'false'))
@@ -20,15 +21,15 @@ with sync_playwright() as p:
     pg.add_init_script(FAKE_SR)
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    pg.fill('#suName', 'Pia Primary'); pg.fill('#suEmail', 'pia@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    account(pg, 'Pia Primary', 'pia@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,.su-plan'); pg.click('#plSkip') if pg.query_selector('#plSkip') else None; pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.check('#suTerms'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg, 'voice')); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
     ok(pg.query_selector('#stageSwitch .sw[data-stage="6"]') is not None, 'P1 The course switcher offers Primary Science Stage 6')
     pg.evaluate("Backend.devMultiStage(Core.cur().id); Core.S.multiStage = true")   # one stage per learner: this test studies several stages as a tester
     pg.evaluate("location.hash='checkout-6'"); pg.wait_for_timeout(600); pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===6", timeout=10000); pg.wait_for_timeout(600)
     ok(pg.evaluate("Core.IS_PRIMARY && Core.unitCount()===6 && Core.INDEX.units.every(u => u.ready)"), 'P2 Stage 6 has 6 units, all open')
-    s = pg.evaluate("Core.C.sections.map(s => ({id: s.id, req: s.req.length, say: s.req.filter(q => q.type==='say').length, aud: s.req.filter(q => q.audio && q.type!=='say').length, lab: !!s.lab, vocab: (s.vocab||[]).length, stops: s.stops.length, src: ((s.lv || s.video).src || '')}))")
-    ok(len(s) == 4 and all(x['req'] == 8 and x['say'] == 4 and x['aud'] == 4 and not x['lab'] and x['vocab'] >= 7 and x['stops'] >= 2 for x in s), 'P3 Every topic: video with pause questions, 4 listening + 4 say-the-word Core, word bank, no lesson lab')
+    s = pg.evaluate("Core.C.sections.map(s => ({id: s.id, req: s.req.length, say: s.req.filter(q => q.type==='say').length, aud: s.req.filter(q => q.audio && q.type!=='say').length, think: s.req.filter(q => !q.audio && q.type!=='say').length, lab: !!s.lab, vocab: (s.vocab||[]).length, stops: s.stops.length, src: ((s.lv || s.video).src || '')}))")
+    ok(len(s) == 4 and all(x['req'] == 8 and x['say'] == 3 and x['aud'] == 3 and x['think'] == 2 and not x['lab'] and x['vocab'] >= 7 and x['stops'] >= 2 for x in s), 'P3 Every topic: video with pause questions, 3 listening + 3 say-the-word + 2 reasoning Core, word bank, no lesson lab')
     lv = pg.evaluate("(Core.C.sections[0].lv || Core.C.sections[0].video).src || ''").split('?')[0]
     if os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'web', lv)):   # the files live in the media bucket, not in git
         st = pg.evaluate(f"fetch('{lv}', {{method:'HEAD'}}).then(r => r.status)"); ok(st == 200, 'P4 The animated lesson video is served')
@@ -62,36 +63,42 @@ with sync_playwright() as p:
     pg.click('#lv-req'); pg.wait_for_timeout(300); pg.click('.froom .fq >> nth=0'); pg.wait_for_timeout(300)
     ok(pg.evaluate("document.getElementById('nextQ').disabled"), 'P65 “Next” waits until the question is answered')
     ok(pg.evaluate("Core.secLock(Core.cur(), Core.C.sections[1]) !== null"), 'P9 Lesson 1.2 is locked before the word checks are done')
-    # answer the 4 listening questions
-    for i in range(4):
+    def core(i):   # answer Core question i rightly and go on
         q = pg.evaluate(f"Core.C.sections[0].req[{i}]")
         if q['type'] == 'mcq':
             right = [o['t'] for o in q['options'] if o['ok']][0]; pg.click(f'.qcard .opt span:text-is("{right}")')
+        elif q['type'] == 'explain': pg.fill('.qcard textarea', q['model'])
         else: pg.fill('.qcard input[type=text]', q['accept'][0])
         pg.click('.qcard .btn.primary'); pg.wait_for_timeout(300); pg.click('#nextQ'); pg.wait_for_timeout(500)
-    ok(pg.evaluate("[0,1,2,3].every(i => (Core.cur().items[Core.C.sections[0].req[i].id]||{}).ok)"), 'P10 The four listening questions can be answered and are marked')
+    for i in range(3): core(i)
+    ok(pg.evaluate("[0,1,2].every(i => (Core.cur().items[Core.C.sections[0].req[i].id]||{}).ok)"), 'P10 The three listening questions can be answered and are marked')
     # say-the-word: right word first time
-    w = pg.evaluate("Core.C.sections[0].req[4].word"); pg.evaluate(f"window.__heard = 'my {w}'")
+    w = pg.evaluate("Core.C.sections[0].req[3].word"); pg.evaluate(f"window.__heard = 'my {w}'")
     ok(pg.query_selector('.micbtn') is not None and pg.inner_text('.sayword') == w, f'P11 Say-the-word shows the word “{w}” and a microphone button')
+    # the family said no to the microphone (the default): the learner types, and nothing asks for the microphone again (MIC-OFF-01)
+    pg.evaluate("Core.may0 = Core.may; Core.may = () => false"); pg.click('.micbtn'); pg.wait_for_timeout(400)
+    ok(pg.query_selector('.micbtn') is None and pg.query_selector('.qcard input[type=text]') is not None and pg.inner_text('.qcard .fb') == '', f"P11a Microphone switched off by the family: the learner types the word ({pg.inner_text('.qcard .fb')!r})")
+    pg.evaluate("Core.may = Core.may0"); pg.click('.froom .fq >> nth=0'); pg.wait_for_timeout(300); pg.click('.froom .fq >> nth=3'); pg.wait_for_timeout(300)
     pg.click('.micbtn'); pg.wait_for_timeout(400)
-    ok(pg.evaluate("(Core.cur().items[Core.C.sections[0].req[4].id]||{}).ok === true") and 'Perfect' in pg.inner_text('.qcard .fb'), 'P12 Saying the word correctly passes it')
+    ok(pg.evaluate("(Core.cur().items[Core.C.sections[0].req[3].id]||{}).ok === true") and 'Perfect' in pg.inner_text('.qcard .fb'), 'P12 Saying the word correctly passes it')
     # wrong three times: the teacher reads it slowly, and the learner keeps trying until it is right
     pg.click('#nextQ'); pg.wait_for_timeout(500); pg.evaluate("window.__heard = 'banana'")
     for _ in range(3): pg.click('.micbtn'); pg.wait_for_timeout(400)
-    r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[5].id]")
+    r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[4].id]")
     ok(not r.get('done') and r.get('assisted') and r['tries'] == 3 and 'Listen' in pg.inner_text('.qcard .fb') and pg.query_selector('.micbtn:not([disabled])') is not None, 'P13 After 3 tries the word is read slowly and the learner must say it again')
-    pg.evaluate("window.__heard = Core.C.sections[0].req[5].word"); pg.click('.micbtn'); pg.wait_for_timeout(400)
-    r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[5].id]")
+    pg.evaluate("window.__heard = Core.C.sections[0].req[4].word"); pg.click('.micbtn'); pg.wait_for_timeout(400)
+    r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[4].id]")
     ok(r['done'] and r['ok'] and r['score'] == 0.25, 'P13b Saying it right at last passes it (a quarter mark)')
     # no speech recognition: listen and type instead
     pg.evaluate("delete window.webkitSpeechRecognition; delete window.SpeechRecognition"); pg.click('#nextQ'); pg.wait_for_timeout(500)
-    w7 = pg.evaluate("Core.C.sections[0].req[6].word")
+    w6 = pg.evaluate("Core.C.sections[0].req[5].word")
     ok(pg.query_selector('.micbtn') is None and pg.query_selector('.qcard input[type=text]') is not None, 'P14 Without speech recognition, the learner listens and types the word')
-    pg.fill('.qcard input[type=text]', w7); pg.click('.qcard .numrow .btn'); pg.wait_for_timeout(300)
-    ok(pg.evaluate("(Core.cur().items[Core.C.sections[0].req[6].id]||{}).ok === true"), 'P15 Typing the word correctly passes it')
-    pg.click('#nextQ'); pg.wait_for_timeout(500); w8 = pg.evaluate("Core.C.sections[0].req[7].word"); pg.fill('.qcard input[type=text]', w8); pg.click('.qcard .numrow .btn'); pg.wait_for_timeout(400)
-    pg.click('#nextQ'); pg.wait_for_timeout(600)
-    ok(pg.evaluate("Core.secLock(Core.cur(), Core.C.sections[1]) === null"), 'P16 Finishing the word checks unlocks lesson 1.2')
+    pg.fill('.qcard input[type=text]', w6); pg.click('.qcard .numrow .btn'); pg.wait_for_timeout(300)
+    ok(pg.evaluate("(Core.cur().items[Core.C.sections[0].req[5].id]||{}).ok === true"), 'P15 Typing the word correctly passes it')
+    pg.click('#nextQ'); pg.wait_for_timeout(500); core(6)
+    ok(pg.evaluate("Core.secLock(Core.cur(), Core.C.sections[1]) !== null"), 'P16a With one reasoning question left lesson 1.2 stays locked')
+    core(7); pg.wait_for_timeout(100)
+    ok(pg.evaluate("[6,7].every(i => (Core.cur().items[Core.C.sections[0].req[i].id]||{}).ok) && Core.secLock(Core.cur(), Core.C.sections[1]) === null"), 'P16 Finishing the word checks and the two reasoning questions unlocks lesson 1.2')
     ok(pg.query_selector('.froom .fdone') is not None and pg.query_selector('#go-prac') is not None and pg.query_selector('#finishRoom') is not None, 'P63 Finishing the Easy (Core) questions shows: try Medium, experiment or exit')
     ok(pg.evaluate("Primary.heardOk('fertilisation', ['fertilization']) && Primary.heardOk('breathing rate', ['my breathing rate']) && !Primary.heardOk('heart', ['hat'])"), 'P17 Speech matching accepts US spelling and extra words, rejects a different word')
     # lesson labs are retired: the unit experiment replaces them
@@ -118,7 +125,7 @@ with sync_playwright() as p:
     for u in range(1, 7):
         pg.evaluate(f"location.hash='u-{u}'"); pg.wait_for_timeout(700)
         s5 = pg.evaluate("Core.C.sections.map(s => ({id: s.id, req: s.req.length, say: s.req.filter(q => q.type==='say').length, lab: !!s.lab, vocab: (s.vocab||[]).length, stops: s.stops.length, says: s.stops.filter(x => x.kind==='say').length, prac: s.prac.length, src: ((s.lv || s.video).src || '')}))")
-        tot += len(s5); bad += [x['id'] for x in s5 if not (x['req'] == 8 and x['say'] == 4 and x['vocab'] >= 5 and x['stops'] >= 2 and x['says'] == 0 and x['prac'] >= 24 and '/sc5/' in x['src'])]
+        tot += len(s5); bad += [x['id'] for x in s5 if not (x['req'] == 8 and x['say'] == 3 and x['vocab'] >= 5 and x['stops'] >= 2 and x['says'] == 0 and x['prac'] >= 24 and '/sc5/' in x['src'])]
     ok(tot == 24 and not bad, f'P34 All 24 Stage 5 topics have a video with pause questions (no speaking stops), 8 Core checks, a word bank and 24+ practice questions (problems: {bad})')
     st = vhead(pg)
     wa = pg.evaluate("Promise.all(['media/s5/w/pollination.mp3','media/s5/w/d-camouflage.mp3','media/s5/w/e-upthrust.mp3'].map(u => fetch(u, {method:'HEAD'}).then(r => r.status)))")

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="390" fill="#fff"/>
+<line x1="110.0" y1="300.0" x2="590.0" y2="300.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="275.0" x2="590.0" y2="275.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="250.0" x2="590.0" y2="250.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="225.0" x2="590.0" y2="225.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="200.0" x2="590.0" y2="200.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="175.0" x2="590.0" y2="175.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="150.0" x2="590.0" y2="150.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="125.0" x2="590.0" y2="125.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="100.0" x2="590.0" y2="100.0" stroke="#E6E6E6" stroke-width="1"/>
+<line x1="110.0" y1="75.0" x2="590.0" y2="75.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="110.0" y1="50.0" x2="590.0" y2="50.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="102.0" y="305.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<text x="102.0" y="255.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<text x="102.0" y="205.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<text x="102.0" y="155.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<text x="102.0" y="105.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<text x="102.0" y="55.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<rect x="135.0" y="175.0" width="70.0" height="125.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="170.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">$10 to</text>
+<text x="170.0" y="339.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">under $14</text>
+<rect x="255.0" y="100.0" width="70.0" height="200.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="290.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">$14 to</text>
+<text x="290.0" y="339.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">under $18</text>
+<rect x="375.0" y="200.0" width="70.0" height="100.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="410.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">$18 to</text>
+<text x="410.0" y="339.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">under $22</text>
+<rect x="495.0" y="225.0" width="70.0" height="75.0" rx="0" fill="#9DB8E4" stroke="#0149AF" stroke-width="1.5"/>
+<text x="530.0" y="322.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">$22 to</text>
+<text x="530.0" y="339.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">under $26</text>
+<line x1="110.0" y1="300.0" x2="590.0" y2="300.0" stroke="#222222" stroke-width="2"/>
+<line x1="110.0" y1="300.0" x2="110.0" y2="50.0" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="366.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">hourly wage</text>
+<text x="66.6" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 66.6 175.0)">percentage of workers (%)</text>
+</svg>

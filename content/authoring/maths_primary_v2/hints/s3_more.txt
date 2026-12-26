@@ -1,0 +1,135 @@
+# Stage 3 short extra questions and typed answers (money, times, lists)
+m3u01s1m03 | Which column changes when you add ten? | 120 has 2 tens. One more ten makes 3 tens: 130. | 220: That is 100 more. ;; 121: That is 1 more.
+m3u01s1m04 | How many hundreds, tens and ones do you hear? | One hundred, no tens and one: 101. | 1001: Use only three digits. ;; 110: The one goes in the ones place.
+m3u01s2r07 | Compare the hundreds first. Which number has no hundreds? | 65 has no hundreds, so it is smallest. 506 has 5 hundreds, 650 has 6: 65, 506, 650.
+m3u01s2p01 | Compare the hundreds first, then the tens. | Two numbers have 8 hundreds: 838 is more than 833. Two have 3 hundreds: 388 is more than 383. So 838, 833, 388, 383.
+m3u01s2m06 | Count on one from 899. | 899, then 900, then 901. The answer is 900. | 890: Count on from 899. ;; 898: That is smaller than 899.
+m3u01s3m01 | Is 12 closer to 10 or to 20? | 12 is 2 away from 10 and 8 away from 20. So it rounds to 10. | 20: 20 is 8 away. The other ten is closer.
+m3u01s3m02 | Is 18 closer to 10 or to 20? | 18 is 8 away from 10 and 2 away from 20. So it rounds to 20. | 10: 10 is 8 away. The other ten is closer.
+m3u01s3m03 | 25 is exactly halfway. Which way do we round? | 25 is halfway between 20 and 30. Halfway rounds up, so the answer is 30. | 20: At halfway we round up.
+m3u01s3m04 | Which hundred is closer to 120? | 120 is 20 away from 100 and 80 away from 200. So it rounds to 100. | 200: 200 is 80 away. The other hundred is closer. ;; 120: Round it to a whole hundred.
+m3u01s3m05 | Which hundred is closer to 180? | 180 is 80 away from 100 and 20 away from 200. So it rounds to 200. | 100: 100 is 80 away. The other hundred is closer. ;; 180: Round it to a whole hundred.
+m3u01s3m06 | Which two tens is 99 between? | 99 is between 90 and 100. It is only 1 away from 100. | 90: 90 is 9 away. The next ten is closer.
+m3u02s3r02 | How many groups of 100 cents are there? | 300 cents make $3. There are 50 cents more: $3.50.
+m3u02s3r03 | Add the dollars, then add the cents. | $1 + $2 = $3. 20c + 30c = 50c. The total is $3.50.
+m3u02s3r04 | How many whole dollars are there? How many cents? | 4 dollars and 75 cents is $4.75.
+m3u02s3r05 | Count up from $1.40 to $2. | From $1.40 to $1.50 is 10c. From $1.50 to $2 is 50c. The change is $0.60.
+m3u02s3r06 | Take the dollars away. Do the cents change? | $5 − $2 = $3. The 50 cents stay: $3.50.
+m3u02s3r08 | How many cents are there altogether? | 50c + 50c = 100c, and 100c is one dollar: $1.00.
+m3u02s3p01 | Add the dollars, then the cents. Can the cents make a new dollar? | $2 + $1 = $3. 75c + 50c = 125c, which is $1.25. $3 + $1.25 = $4.25.
+m3u02s3p02 | Count up from $7.25 to the next dollar, then to $10. | From $7.25 to $8 is 75c. From $8 to $10 is $2. The change is $2.75.
+m3u02s3p03 | How many cents do 3 pencils cost? | 3 × 40c = 120c. 100c is a dollar, so it is $1.20.
+m3u02s3p06 | She has $5 already. Which part is missing? | $8.60 − $5 = $3.60.
+m3u02s3a01 | You know the total and one part. Count up from $2.90. | From $2.90 to $3 is 10c. From $3 to $6.40 is $3.40. Together that is $3.50.
+m3u02s3m01 | Think of ten 10c coins. | One dollar is 100 cents. | 10: That is one 10c coin. ;; 50: That is half a dollar.
+m3u02s3m02 | How many groups of 100 cents are there? | 100c is $1, so 200c is $2.00.
+m3u02s3m03 | Add the dollars. Then put the cents back. | $1 + $1 = $2, and 50 cents more is $2.50.
+m3u02s3m04 | How many cents from 60 to 100? | 100c − 60c = 40c. Write it as $0.40.
+m3u02s3m05 | $1 is 100 cents. Count in 50s. | 50c + 50c = 100c, so 2 coins make $1. | 50: That is what one coin is worth. How many coins? ;; 1: One coin is only half a dollar.
+m3u02s3m06 | Add the cents first. | 25c + 25c = 50c. The 3 dollars stay: $3.50.
+m3u03s1m05 | Count in twos, five times. | 2, 4, 6, 8, 10. So 5 × 2 = 10. | 7: You added. Make 5 groups of 2. ;; 8: That is only 4 groups.
+m3u03s2p06 | Start at 4. Add 4 each time. | 1 × 4, 2 × 4, 3 × 4, 4 × 4, 5 × 4: 4, 8, 12, 16, 20.
+m3u03s3p06 | Start at 6. Add 6 each time. | 1 × 6, 2 × 6, 3 × 6, 4 × 6, 5 × 6: 6, 12, 18, 24, 30.
+m3u04s2m01 | Think of a dice. How many sides have dots? | Top, bottom, front, back, left and right: 6 faces. | 12: Those are the edges. ;; 8: Those are the vertices. ;; 3: You can see three. Count the hidden ones too.
+m3u04s2m02 | A vertex is a corner. Count the top corners, then the bottom ones. | 4 corners at the top and 4 at the bottom: 8 vertices. | 6: Those are the faces. ;; 12: Those are the edges. ;; 4: Count the bottom corners too.
+m3u04s2m03 | A vertex is a corner. Can you feel a corner on a ball? | A sphere is round all over. It has 0 vertices. | 1: A ball has no corner at all.
+m3u04s2m04 | Think of a tin of beans. Which parts are flat? | The top and the bottom are flat circles: 2 flat faces. The side is curved. | 3: The side is curved, not flat. ;; 1: Look at the other end too.
+m3u04s2m06 | Which shape does the pyramid stand on? What shape are the sides? | The base is a square. The other 4 faces are triangles. So there is 1 square face. | 4: Those four are triangles. ;; 5: That is all the faces. Count only the squares.
+m3u05s1m01 | Think of a metre stick. How many small centimetre marks does it have? | 1 metre is 100 centimetres. | 10: That is only the length of your hand. ;; 1000: That is how many metres make a kilometre.
+m3u05s1m02 | 100 cm make 1 m. How many hundreds are in 300? | 300 ÷ 100 = 3 m. | 30: Divide by 100, not by 10. ;; 300: Change the centimetres to metres.
+m3u05s1m05 | How many centimetres are in the 1 m part? | 1 m is 100 cm. 100 + 50 = 150 cm. | 51: The 1 is a metre, not a centimetre. ;; 105: Add all 50 centimetres.
+m3u05s1m06 | How many metres make a kilometre? | 1000 m is the same as 1 km. | 1000: Change the metres to kilometres. ;; 10: 10 km is much longer.
+m3u05s2m01 | A square has four equal sides. | 2 + 2 + 2 + 2 = 8 cm. | 4: That is only two sides. ;; 6: That is only three sides.
+m3u05s2m02 | Go all the way round. Each side has a partner. | 3 + 1 + 3 + 1 = 8. | 4: That is only half way round. ;; 3: That is the area. Add the sides.
+m3u05s2m03 | Add all the sides. | 1 + 1 + 1 = 3. | 1: That is one side. ;; 2: That is two sides.
+m3u05s2m04 | Go all the way round. Each side has a partner. | 4 + 2 + 4 + 2 = 12. | 6: That is only half way round. ;; 8: That is the area. Add the sides.
+m3u05s2m05 | A square has four equal sides. | 5 + 5 + 5 + 5 = 20. | 25: That is the area. Add the sides. ;; 10: That is only two sides.
+m3u05s2m06 | Go all the way round. Each side has a partner. | 10 + 5 + 10 + 5 = 30. | 15: That is only half way round. ;; 50: That is the area. Add the sides.
+m3u05s3m01 | Imagine rows of squares. How many rows? How many in each row? | 2 rows of 2 squares: 2 × 2 = 4. | 8: That is the distance around. Count the squares inside. ;; 2: That is only one row.
+m3u05s3m02 | Imagine the squares inside. How many are in the row? | 1 row of 5 squares: 1 × 5 = 5. | 6: You added. Multiply the sides. ;; 12: That is the distance around.
+m3u05s3m03 | Imagine rows of squares. How many rows? How many in each row? | 3 rows of 4 squares: 3 × 4 = 12. | 7: You added. Multiply the sides. ;; 14: That is the distance around.
+m3u05s3m04 | How many halves make one whole square? | 2 halves make 1 square. 4 halves make 2 squares. | 4: Those are halves. Put them in pairs. ;; 8: The area gets smaller, not bigger.
+m3u05s3m05 | Imagine rows of squares. How many rows? How many in each row? | 10 × 2 = 20 squares. | 12: You added. Multiply the sides. ;; 24: That is the distance around.
+m3u06s1m01 | How many parts are shaded? How many equal parts are there? | 1 part out of 2 is shaded: 1/2. | 2: Write a fraction, one number over the other.
+m3u06s1m02 | How many parts are shaded? How many equal parts are there? | 3 parts out of 4 are shaded: 3/4. | 0.25: That is the part that is not shaded. ;; 3: Write a fraction. Put all the parts below.
+m3u06s1m03 | How many parts are shaded? How many equal parts are there? | 1 part out of 3 is shaded: 1/3. | 0.5: Put all the parts below, not only the white ones. ;; 3: Write a fraction, one number over the other.
+m3u06s1m04 | Cut a whole into thirds. How many equal parts do you get? | 1/3 + 1/3 + 1/3 is a whole, so 3 thirds. | 1: One third is only a part. ;; 4: Four parts are quarters.
+m3u06s1m06 | Is any part left white? | 5 out of 5 is the whole shape, and 5/5 = 1. | 5: All the parts together make one shape. ;; 0.2: That is just one part.
+m3u06s2m01 | Look at the two bars. How many quarters cover the shaded half? | 2 quarters cover one half: 1/2 = 2/4. | 1: One quarter is only half of the shaded part. ;; 3: Three quarters is more than a half.
+m3u06s2m02 | 2/2 is the whole bar. How many quarters fill the whole bar? | A whole has 4 quarters: 2/2 = 4/4. | 2: Two quarters are only half the bar.
+m3u06s2m04 | Look at the two bars. How many tenths cover the shaded half? | Half of 10 is 5, so 1/2 = 5/10. | 2: Two tenths is a small part of the bar. ;; 1: Multiply the top as well as the bottom.
+m3u06s2m06 | 1 × what = 2? Multiply the bottom by the same number. | 1 × 2 = 2 on top, so do the same below: 5 × 2 = 10. | 5: Double the bottom too. ;; 6: Multiply, do not add.
+m3u07s1m06 | Find the robin row. Count the marks. | The robin row has 4 single marks, so 4 robins. | 5: Five marks would have a line across. ;; 13: That is the sparrow row. ;; 6: That is the pigeon row.
+m3u07s2m01 | Frequency means how many. Find the apple row. | The apple row shows 5 marks and 2 more: 7. | 10: That is the banana row. ;; 11: That is the mango row. ;; 2: That is the grapes row.
+m3u07s2m02 | Find the mango row. Read the last column. | The mango row shows 5 + 5 + 1 = 11. | 10: That is the banana row. ;; 7: That is the apple row.
+m3u07s2m04 | Find both rows. Then add. | Grapes 2 and apples 7: 2 + 7 = 9. | 5: You took away. Together means add. ;; 7: That is only the apples. ;; 13: Read the fruit names again.
+m3u08s1r04 | How many minutes is a quarter of an hour? | A quarter of an hour is 15 minutes. Quarter past 4 is 4:15.
+m3u08s1r05 | How many minutes is half an hour? | Half an hour is 30 minutes. Half past 8 is 8:30.
+m3u08s1r06 | Write two digits for the minutes. | Five minutes past 1 is 1:05. The zero keeps the place.
+m3u08s1p01 | "Quarter to" is before the hour. Which hour comes before 3? | 15 minutes before 3:00 is 2:45.
+m3u08s1p02 | "To 7" means it is still 6 o'clock and some minutes. | 60 − 25 = 35, so it is 35 minutes past 6: 6:35.
+m3u08s1p05 | Each number is 5 minutes. Has 12 o'clock come yet? | 10 × 5 = 50 minutes. The hour is still 11: 11:50.
+m3u08s1p08 | How many minutes from 6:50 to 7:00? | 10 minutes take you to 7:00. 5 more minutes make 7:05.
+m3u08s1a01 | How many minutes from 5:40 to 6:00? | 20 minutes take you to 6:00. 45 − 20 = 25 minutes more: 6:25.
+m3u08s1m01 | How many minutes is half an hour? | Half an hour is 30 minutes. Half past 2 is 2:30.
+m3u08s1m02 | How many minutes is a quarter of an hour? | A quarter of an hour is 15 minutes. Quarter past 9 is 9:15.
+m3u08s1m03 | Each number on the clock is 5 minutes. | 2 × 5 = 10 minutes past. | 2: Count in fives from 12. ;; 3: That is where the hour hand points.
+m3u08s1m04 | The minute hand starts a new hour here. | At 12 a new hour starts, so it is 0 minutes past. | 12: Count the minutes, not the number on the clock. ;; 60: That is a full hour. The next hour starts here.
+m3u08s1m06 | The minute hand passes 12 numbers. Each is 5 minutes. | 12 × 5 = 60 minutes. | 100: An hour is not a hundred minutes. ;; 30: That is half an hour. ;; 24: That is the hours in a day.
+m3u08s2m01 | Say the days, from Monday to Sunday. | Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday: 7 days. | 5: Count Saturday and Sunday too. ;; 12: That is the months in a year.
+m3u08s2m02 | The minute hand passes 12 numbers. Each is 5 minutes. | 12 × 5 = 60 minutes. | 100: An hour is not a hundred minutes. ;; 30: That is half an hour. ;; 24: That is the hours in a day.
+m3u08s2m05 | Use your knuckles, or look at a calendar. | March is a long month. It has 31 days. | 30: April has 30. March has one more. ;; 28: That is February.
+m3u08s2m06 | One week is 7 days. How many sevens are in 14? | 14 ÷ 7 = 2 weeks. | 7: That is the days in one week. ;; 98: You multiplied. Put the days into groups of 7.
+m3u09s3m01 | Count on from 3 until you reach 10. | 3 + 7 = 10. | 13: You added. 10 is the total. ;; 6: 3 + 6 is only 9.
+m3u09s3m02 | Which number of tens goes with 3 tens to make 10 tens? | 3 tens + 7 tens = 10 tens, so 30 + 70 = 100. | 130: You added. 100 is the total. ;; 60: 30 + 60 is only 90.
+m3u09s3m03 | Which number of hundreds goes with 3 hundreds to make 10 hundreds? | 3 hundreds + 7 hundreds = 10 hundreds, so 300 + 700 = 1000. | 1300: You added. 1000 is the total. ;; 70: You need hundreds, not tens.
+m3u09s3m04 | Which number of tens goes with 6 tens to make 10 tens? | 6 tens + 4 tens = 10 tens, so 60 + 40 = 100. | 160: You added. 100 is the total. ;; 50: 60 + 50 is 110.
+m3u09s3m05 | What is half of 1000? | 500 + 500 = 1000. | 1500: You added. 1000 is the total. ;; 50: You need hundreds, not tens.
+m3u10s2m05 | How much bigger is each number than the one before? | Add 2 each time: 6 + 2 = 8. | 7: That is only 1 more. ;; 10: You missed one number.
+m3u11s1m01 | Share 6 into 2 equal parts. | 6 ÷ 2 = 3. | 12: You doubled it. Half is smaller. ;; 4: 4 and 4 make 8.
+m3u11s1m02 | Share 14 into 2 equal parts. | 14 ÷ 2 = 7. | 28: You doubled it. Half is smaller. ;; 12: You took 2 away. Share into 2 parts.
+m3u11s1m03 | Share 8 into 4 equal parts. Take one part. | 8 ÷ 4 = 2. | 4: That is a half. ;; 32: You multiplied. A quarter is smaller.
+m3u11s1m04 | Share 6 into 3 equal parts. Take one part. | 6 ÷ 3 = 2. | 3: That is a half. ;; 18: You multiplied. A third is smaller.
+m3u11s1m05 | Share 10 into 5 equal parts. Take one part. | 10 ÷ 5 = 2. | 5: That is a half. ;; 50: You multiplied. A fifth is smaller.
+m3u11s1m06 | Share 4 into 4 equal parts. Take three of them. | 4 ÷ 4 = 1 in each part. 3 parts are 3. | 1: That is one quarter. Take three. ;; 12: That is 3 × 4. Share first.
+m3u11s3m02 | You have 2 thirds. Take 1 third away. | 2 thirds − 1 third = 1 third: 1/3. | 1: You still have thirds. Write a fraction.
+m3u11s3m03 | Count the fifths. Does the bottom number change? | 1 fifth + 1 fifth = 2 fifths: 2/5. | 0.2: That is 2/10. Keep the bottom number the same.
+m3u11s3m04 | How many thirds make a whole? | 3/3 is a whole, so it is equal to 1. | 3: Three parts make one thing.
+m3u11s3m06 | Count the eighths. Does the bottom number change? | 1 eighth + 2 eighths = 3 eighths: 3/8. | 0.1875: That is 3/16. Keep the bottom number the same.
+m3u12s1m01 | "Kilo" means a thousand. | 1 kg = 1000 g. | 100: 100 g is about one apple. A kilogram is ten times as much. ;; 10: A gram is very light. You need many more.
+m3u12s1m02 | 1000 g make 1 kg. How many thousands are there? | 2000 ÷ 1000 = 2 kg. | 20: Divide by 1000, not by 100. ;; 2000: Change the grams to kilograms.
+m3u12s1m05 | 1 hundred and 1 more hundred. | 100 + 100 = 200 g. | 100: That is only one of them. ;; 1000: 1 hundred and 1 hundred is far less than that.
+m3u12s2m01 | "Milli" means one thousandth. How many of them fill 1 litre? | 1 l = 1000 ml. | 100: That is a small cup. A litre is ten times as much. ;; 10: That is two teaspoons.
+m3u12s2m02 | 1000 ml make 1 l. How many thousands are there? | 2000 ÷ 1000 = 2 l. | 20: Divide by 1000, not by 100. ;; 2000: Change the millilitres to litres.
+m3u12s2m05 | 5 hundreds and 5 hundreds. How many hundreds? | 5 hundreds + 5 hundreds = 10 hundreds, which is 1000 ml. | 100: Count the hundreds again. ;; 500: That is only one of them.
+m3u12s3m01 | Find the mark between the minus numbers and the plus numbers. | Water freezes at 0 °C. | 100: That is where water boils. ;; 10: That is a cool day, but water is still liquid.
+m3u12s3m02 | Rises means it goes up. | 10 + 10 = 20 °C. | 0: That is 10 degrees down. Rises means up. ;; 10: Go up 10 more.
+m3u12s3m03 | Count up from 15 to 20. | 20 − 15 = 5 degrees. | 35: You added. Find how far it is from 15 to 20. ;; 20: That is where it ends.
+m3u12s3m06 | Falls means it goes down. | 25 − 5 = 20 °C. | 30: That is 5 degrees up. Falls means down. ;; 5: That is how far it falls.
+m3u13s1r05 | Add the minutes. The hour stays the same. | 10 + 15 = 25 minutes, so it ends at 5:25.
+m3u13s1r06 | Only the hour changes. | One hour after 8:30 is 9:30.
+m3u13s1r08 | Go back in time. | 30 minutes before 4:30 is 4:00.
+m3u13s1p03 | How many minutes from 3:45 to 4:00? | 15 minutes take you to 4:00. 45 − 15 = 30 more: 4:30.
+m3u13s1p05 | Go back 20 minutes first. Where are you? | 20 minutes back is 11:00. 30 more minutes back is 10:30.
+m3u13s1a02 | Go to the next whole hour first. What time comes after 12:59? | 10 minutes take you to 12:00. 1 hour more is 1:00. 15 minutes more is 1:15.
+m3u13s1m01 | How many minutes is half an hour? | From 1:00 to 1:30 is half an hour, 30 minutes. | 130: Do not join the hour and the minutes. ;; 60: That is a whole hour.
+m3u13s1m02 | The hour is the same. Look at the minutes. | From 0 to 15 minutes is 15 minutes. | 315: Do not join the hour and the minutes. ;; 30: That is half an hour.
+m3u13s1m03 | Add the minutes. The hour stays the same. | 20 minutes after 6:00 is 6:20.
+m3u13s1m04 | Count the jumps: 2 to 3, 3 to 4 … | 5 − 2 = 3 hours. | 7: You added. Count from 2 to 5. ;; 4: Count the jumps, not the numbers.
+m3u13s1m05 | What time is it when 30 more minutes fill the hour? | 9:30 and 30 minutes makes a full hour: 10:00.
+m3u13s1m06 | The minute hand passes 12 numbers. Each is 5 minutes. | 12 × 5 = 60 minutes. | 100: An hour is not a hundred minutes. ;; 30: That is half an hour.
+m3u13s2m03 | Count the rows. Do not count the top row with the headings. | Beginners swim, Improvers swim, Diving and Water polo: 4 activities. | 5: The top row is the headings. ;; 3: Look at the last row too.
+m3u13s2m06 | How many minutes is half an hour? | From 4:00 to 4:30 is half an hour, 30 minutes. | 430: Do not join the hour and the minutes. ;; 60: That is a whole hour.
+m3u14s1m02 | Turn to face the other way. How many quarter turns did you make? | A quarter turn is 1 right angle. A half turn is 2 right angles. | 1: That is a quarter turn. ;; 4: That is a whole turn.
+m3u14s1m06 | Turn a quarter at a time until you face the front again. | Right, back, left, front: 4 quarter turns. | 2: That is a half turn. ;; 1: One quarter turn does not bring you back.
+m3u15s1m01 | One star is worth 2. Count every star. | 2 + 2 = 4. | 2: That is just one star. ;; 22: Add the stars. Do not write them side by side.
+m3u15s1m02 | One star is worth 5. Count every star. | 5 + 5 = 10. | 5: That is just one star. ;; 7: Each star is worth 5, not 1.
+m3u15s1m03 | Find the cat bar. Go across from its top. | The top of the cat bar is level with 8, so 8 votes. | 10: That is the dog bar. ;; 4: That is the fish bar. ;; 6: That is the rabbit bar.
+m3u15s1m05 | Look at the key. | The key says one star is worth 10. | 1: It is one star, but each star is worth more. ;; 20: That would be two stars.
+m3u16s2m03 | Every flip is a head or a tail. | 3 + 7 = 10 flips. | 4: You took away. Add the heads and the tails. ;; 7: Those are only the tails.
+m3u16s2m04 | Heads and tails have the same chance. What is half of 2? | Half of 2 is 1, so about 1 head. | 2: That would be heads every time. ;; 0: Heads can come up as often as tails.
+m3u17s1m01 | Go round the shape. Count each straight side once. | A square has 4 sides. | 3: That is a triangle. ;; 5: Mark where you started. You counted one twice.
+m3u17s1m02 | "Tri" tells you how many. | A triangle has 3 corners. | 4: That is a square. ;; 2: Count the top corner and both bottom corners.
+m3u17s1m04 | Try to fold the letter in your mind. Do the two halves ever match? | However you fold L, the halves do not match. It has 0 lines of symmetry. | 1: Fold it across. The long part does not land on the short part. ;; 2: Those are the strokes of the letter, not fold lines.
+m3u17s1m06 | Go round the shape. Count each straight side once. | A pentagon has 5 sides. | 6: That is a hexagon. ;; 4: Mark where you started. You missed one.
+m3u17s2m04 | Which letters repeat again and again? | X Y repeats, so the unit has 2 letters. | 4: That is the unit twice. ;; 1: X on its own does not make the pattern.

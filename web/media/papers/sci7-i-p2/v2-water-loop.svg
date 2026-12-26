@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="310" viewBox="0 0 700 310" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="310" fill="#fff"/>
+<path d="M 110 80 L 560 80 L 560 260 L 380 260 M 260 260 L 110 260 L 110 80" fill="none" stroke="#222222" stroke-width="20"/>
+<path d="M 110 80 L 560 80 L 560 260 L 380 260 M 260 260 L 110 260 L 110 80" fill="none" stroke="#BFD5F2" stroke-width="14"/>
+<rect x="260.0" y="255.0" width="120.0" height="10.0" rx="0" fill="#BFD5F2" stroke="#222222" stroke-width="2"/>
+<line x1="260.0" y1="250.0" x2="260.0" y2="255.0" stroke="#222222" stroke-width="2"/>
+<line x1="260.0" y1="265.0" x2="260.0" y2="270.0" stroke="#222222" stroke-width="2"/>
+<line x1="380.0" y1="250.0" x2="380.0" y2="255.0" stroke="#222222" stroke-width="2"/>
+<line x1="380.0" y1="265.0" x2="380.0" y2="270.0" stroke="#222222" stroke-width="2"/>
+<circle cx="110.0" cy="170.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<line x1="110.0" y1="188.0" x2="110.0" y2="152.0" stroke="#0149AF" stroke-width="3"/><path d="M 114.8 161.9 L 110.0 152.0 L 105.2 161.9 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<circle cx="300.0" cy="80.0" r="26.0" fill="#fff" stroke="#222222" stroke-width="2.5"/>
+<line x1="300.0" y1="80.0" x2="314.0" y2="68.0" stroke="#DD0035" stroke-width="2.5"/>
+<circle cx="300.0" cy="80.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 544 158 L 576 182 L 576 158 L 544 182 Z" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="560.0" y1="170.0" x2="594.0" y2="170.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="594.0" y1="160.0" x2="594.0" y2="180.0" stroke="#222222" stroke-width="3"/>
+<line x1="170.0" y1="54.0" x2="230.0" y2="54.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 221.0 58.3 L 230.0 54.0 L 221.0 49.7 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<line x1="590.0" y1="110.0" x2="590.0" y2="140.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 585.7 131.0 L 590.0 140.0 L 594.3 131.0 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<line x1="470.0" y1="288.0" x2="410.0" y2="288.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 419.0 283.7 L 410.0 288.0 L 419.0 292.3 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<line x1="78.0" y1="230.0" x2="78.0" y2="200.0" stroke="#0149AF" stroke-width="2.5"/><path d="M 82.3 209.0 L 78.0 200.0 L 73.7 209.0 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="66.0" y="174.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">pump</text>
+<text x="300.0" y="44.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">flow meter</text>
+<text x="612.0" y="175.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">valve</text>
+<text x="320.0" y="294.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">narrow pipe</text>
+</svg>

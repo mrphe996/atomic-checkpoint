@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="178" viewBox="0 0 680 178" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="178" fill="#fff"/>
+<rect x="40.0" y="62.0" width="200.0" height="70.0" rx="0" fill="#FDE3D2" stroke="none" stroke-width="0"/>
+<rect x="40.0" y="62.0" width="600.0" height="70.0" rx="0" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="240.0" y1="62.0" x2="240.0" y2="132.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="106.7" y1="62.0" x2="106.7" y2="132.0" stroke="#F08A4B" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="440.0" y1="62.0" x2="440.0" y2="132.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="173.3" y1="62.0" x2="173.3" y2="132.0" stroke="#F08A4B" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="40.0" y1="40.0" x2="640.0" y2="40.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="40.0" y1="32.0" x2="40.0" y2="48.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="640.0" y1="32.0" x2="640.0" y2="48.0" stroke="#222222" stroke-width="1.5"/>
+<text x="340.0" y="26.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">the whole cake</text>
+<text x="140.0" y="158.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">the third that is left</text>
+</svg>

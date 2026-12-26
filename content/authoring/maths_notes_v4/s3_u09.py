@@ -61,7 +61,7 @@ NOTES[(9, "9.1")] = L(
       "10 ones → 1 ten; 10 tens → 1 hundred.",
       "Reorder to make 10s and 100s."),
     stops=[
-        (0, num("m3u09s1k01", "Before you read on: exact total?", 425, "", "")),
+        (0, num("m3u09s1k01", "258 adults and 167 children buy tickets for a football match. How many people is that altogether?", 425, "Add the ones, then the tens, then the hundreds.", "8 + 7 = 15, 50 + 60 + 10 = 120 and 200 + 100 + 100 = 400: 425 people.", errs=[(415, "8 + 7 = 15. Do not forget the new ten."), (325, "5 tens and 6 tens make more than 100. Do not forget the new hundred.")])),
         (4, num("m3u09s1k02", "36 + 58 + 64?", 158, "", "")),
         (9, num("m3u09s1k03", "281 + 154?", 435, "", "")),
         (14, num("m3u09s1k04", "Quick check: 468 + 275?", 743, "", "")),
@@ -160,7 +160,7 @@ NOTES[(9, "9.2")] = L(
       "Top minus bottom.",
       "Check by adding."),
     stops=[
-        (0, num("m3u09s2k01", "Before you read on: how much more?", 254, "", "")),
+        (0, num("m3u09s2k01", "A bike costs $432. Mia has saved $178. How many more dollars does she need?", 254, "Count on from 178 to 432, or take 178 away from 432.", "432 − 178 = 254, so she needs $254.", errs=[(610, "You added. Mia has $178 already."), (346, "2 − 8 does not work. Change 1 ten into 10 ones first.")])),
         (4, num("m3u09s2k02", "254 + 178?", 432, "", "")),
         (9, num("m3u09s2k03", "629 − 354?", 275, "", "")),
         (14, num("m3u09s2k04", "Quick check: 432 − 178?", 254, "", "")),
@@ -259,8 +259,8 @@ NOTES[(9, "9.3")] = L(
       "70 + 30 = 100; 700 + 300 = 1000.",
       "Use complements to subtract quickly."),
     stops=[
-        (0, num("m3u09s3k01", "Before you read on: sweets to fill the jar?", 30, "", "")),
-        (4, num("m3u09s3k02", "Beads to fill the jar?", 400, "", "")),
+        (0, num("m3u09s3k01", "A jar holds 100 sweets. There are 70 sweets in it now. How many more sweets do we need to fill the jar?", 30, "Which number goes with 7 to make 10? Now think in tens.", "70 + 30 = 100.", errs=[(70, "That is how many are in the jar now.")])),
+        (4, num("m3u09s3k02", "A jar holds 1000 beads. There are 600 beads in it now. How many more beads do we need to fill the jar?", 400, "Which number goes with 6 to make 10? Now think in hundreds.", "600 + 400 = 1000.", errs=[(600, "That is how many are in the jar now."), (40, "60 + 40 = 100. What goes with 600 to make 1000?")])),
         (9, num("m3u09s3k03", "300 + ? = 1000", 700, "", "")),
         (14, num("m3u09s3k04", "Quick check: 700 + ? = 1000", 300, "", "")),
     ],

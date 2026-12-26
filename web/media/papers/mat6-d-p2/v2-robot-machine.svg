@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="240" viewBox="0 0 650 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="650" height="240" fill="#fff"/>
+<rect x="130.0" y="100.0" width="380.0" height="100.0" rx="14" fill="#F4F4F4" stroke="#222222" stroke-width="2.5"/>
+<rect x="170.0" y="118.0" width="120.0" height="64.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="230.0" y="159.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">× 3</text>
+<rect x="350.0" y="118.0" width="120.0" height="64.0" rx="10" fill="#DCE6F7" stroke="#0149AF" stroke-width="2.5"/>
+<text x="410.0" y="159.0" fill="#222222" stroke="none" text-anchor="middle" font-size="24" font-weight="700">− 8</text>
+<line x1="296.0" y1="150.0" x2="344.0" y2="150.0" stroke="#222222" stroke-width="2.5"/><path d="M 335.9 153.9 L 344.0 150.0 L 335.9 146.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="66.0" y1="150.0" x2="164.0" y2="150.0" stroke="#222222" stroke-width="2.5"/><path d="M 155.9 153.9 L 164.0 150.0 L 155.9 146.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="476.0" y1="150.0" x2="574.0" y2="150.0" stroke="#222222" stroke-width="2.5"/><path d="M 565.9 153.9 L 574.0 150.0 L 565.9 146.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="40.0" y="156.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">IN</text>
+<text x="606.0" y="156.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">OUT</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="260" fill="#fff"/>
+<line x1="30.0" y1="235.0" x2="570.0" y2="235.0" stroke="#222222" stroke-width="3"/>
+<path d="M 430.0 30.0 L 480.0 75.0 L 445.0 135.0 L 400.0 80.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M440 90 Q330 190 150 170" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="130.0" cy="150.0" r="14.0" fill="#F4F4F4" stroke="#222222" stroke-width="1.5"/>
+<line x1="130.0" y1="164.0" x2="130.0" y2="205.0" stroke="#222222" stroke-width="4"/>
+<line x1="130.0" y1="205.0" x2="118.0" y2="235.0" stroke="#222222" stroke-width="4"/>
+<line x1="130.0" y1="205.0" x2="142.0" y2="235.0" stroke="#222222" stroke-width="4"/>
+<line x1="130.0" y1="175.0" x2="150.0" y2="170.0" stroke="#222222" stroke-width="4"/>
+<line x1="480.0" y1="190.0" x2="560.0" y2="190.0" stroke="#0149AF" stroke-width="2"/><path d="M 551.9 193.9 L 560.0 190.0 L 551.9 186.1 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="520.0" y="215.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">wind</text>
+</svg>

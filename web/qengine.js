@@ -155,8 +155,9 @@
         if (!resp) { const fit = a => a.filter((x, k) => x === q.items[k]).length; let s = shuffle(q.items, seed); for (let t = 1; t < 40 && fit(s) > Math.floor(q.items.length / 3); t++) s = shuffle(q.items, seed + '#' + t); if (fit(s) > Math.floor(q.items.length / 3)) s = q.items.slice(1).concat(q.items[0]); resp = s; }   // start well away from the right order
         const ol = el('ol', { class: 'order' });
         const draw = () => { ol.innerHTML = ''; resp.forEach((it, i) => ol.append(el('li', {}, el('span', {}, it),
-          el('span', { class: 'mvs' }, el('button', { class: 'mv', type: 'button', 'aria-label': 'Up', disabled: i === 0, onclick: () => { [resp[i - 1], resp[i]] = [resp[i], resp[i - 1]]; draw(); changed(); } }, '▲'),
-            el('button', { class: 'mv', type: 'button', 'aria-label': 'Down', disabled: i === resp.length - 1, onclick: () => { [resp[i + 1], resp[i]] = [resp[i], resp[i + 1]]; draw(); changed(); } }, '▼'))))); };
+          el('span', { class: 'mvs' }, el('button', { class: 'mv', type: 'button', 'aria-label': 'Up', disabled: i === 0, onclick: () => { [resp[i - 1], resp[i]] = [resp[i], resp[i - 1]]; draw(); at(i - 1, 0); changed(); } }, '▲'),
+            el('button', { class: 'mv', type: 'button', 'aria-label': 'Down', disabled: i === resp.length - 1, onclick: () => { [resp[i + 1], resp[i]] = [resp[i], resp[i + 1]]; draw(); at(i + 1, 1); changed(); } }, '▼'))))); };
+        const at = (i, k) => { const b = ol.children[i].querySelectorAll('.mv'); (b[k].disabled ? b[1 - k] : b[k]).focus({ preventScroll: true }); };   // the keys stay on the line that moved
         draw(); W.append(ol); break;
       }
       case 'match': {
@@ -324,13 +325,10 @@
     if (parts.length < 2 || parts.length > 8) return el('p', { class: 'reason' }, t);
     return el('ol', { class: 'steps' }, ...parts.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
   }
-  // drawings that fill only a small part of their frame are shown closer in a row of pictures to choose from
-  const CLOSE = { bee: '31 22 56 56', bird: '31 44 56 56', frog: '31 46 56 56', cup: '25 22 64 64', cake: '21 18 72 72', cat: '25 28 74 74', dog: '25 28 74 74', flower: '17 14 78 78', door: '15 12 80 80' };
-  const closer = (e, pic) => { const z = CLOSE[String(e).slice(1)], g = z && pic.querySelector('svg'); if (g) g.setAttribute('viewBox', z); return pic; };
   // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
   function picStrip(P) {
     if (!P || !P.length) return null;
-    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, closer(p.e, Object.assign(artPic(p.e), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') })), el('figcaption', {}, p.t))));
+    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e, true), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
   }
   // a listening panel (practice, tests, listen-and-repeat): the headphones, what the recording is about, the pictures it talks about, a big play button,
   // a slow button and a sound wave that moves while it plays; after a first try the words can be shown as a conversation
@@ -383,13 +381,13 @@
     if (q.type === 'say' && window.Primary) return window.Primary.say(q, host, o, rec);
     if (q.type === 'repeat') return repeat(q, host, o, rec);
     // card header: which question, how hard, what kind of answer, what it is worth (question codes only for staff)
-    const lvName = o.level || DIFF[q.diff] || q.diff, lvKey = o.levelKey || ('d-' + q.diff);
+    const lvName = o.level || DIFF[q.diff] || q.diff, lvKey = o.levelKey || ('d-' + q.diff), XP = o.xp || [12, 7];   // right first time, right on the second try (a pause question: 10, 5; TestRules.xpOfState)
     const head = o.nested ? el('div', { class: 'qhead2 nested' }, el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type))
       : el('div', { class: 'qhead2' },
         el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '?'), el('span', {}, el('b', {}, o.num ? `Question ${o.num}` : 'Question'), o.of ? el('small', {}, ` of ${o.of}`) : null)),
         el('div', { class: 'qchips' }, el('span', { class: 'qpill ' + lvKey }, el('i', { 'aria-hidden': 'true', style: 'background:' + ({ 'lv-req': '#1F9D5C', 'd-M': '#1F9D5C', 'lv-prac': '#E0A800', 'd-H': '#E0A800', 'lv-adv': '#D64545', 'd-VH': '#D64545', 'lv-ext': '#1C2A3A' }[lvKey] || '#8A94A6') }), lvName), el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type),
           q.adv ? el('span', { class: 'qkind adv' }, '⭐ Advanced') : null,
-          rec.done ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, rec.tries ? '+7 XP' : '+12 XP'),
+          rec.done || o.free ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, `+${XP[rec.tries ? 1 : 0]} XP`),
           QE.showIds ? el('code', { class: 'qid' }, q.id + ' · ' + q.obj) : null));
     host.append(head, el('p', { class: 'qp' }, q.prompt.replace(/^\* Advanced\.\s*/, '')));
     // Stages 1–2: children who cannot read well yet can hear the question and the answers
@@ -431,9 +429,23 @@
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
     if (camBtn) actions.append(camBtn);
-    host.append(hintBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
-    let lastBad = null;   // the answer that was just marked wrong
-    const finish = (msg) => { api.lock(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
+    const whyBox = el('div', { class: 'twin whybox', hidden: true }); host.append(hintBox, whyBox, actions, fb); if (camBtn) host.append(...camBtn.extra);
+    // the reason typed is not one the marker knows: it is not counted as a try, the learner chooses the reason instead (q.follow, REASON-STEP-01); follow.first is asked too when the main point is not clear
+    let picks = null; const full = (l, o) => l.t.replace(/…$/, '') + o.t;   // "The pressure is greater because …" and "the water is deeper."
+    // the answer that was just marked wrong, typed or chosen; after "Watch again" or a reload it is known from the record (DOUBLE-CHECK-01)
+    // … and whatever was pressed first: options ticked, points plotted, labels placed
+    const same = v => JSON.stringify(Array.isArray(v) ? (q.type === 'multi' ? [...v].sort() : v) : v && v.pts ? [v.pts.map(String).sort(), v.f] : v && typeof v === 'object' ? Object.entries(v).sort() : typeof v === 'string' ? v.trim() : v);
+    let lastBad = rec.tries === 1 && rec.firstWrong != null ? same(rec.firstWrong) : null; const given = () => picks ? JSON.stringify(picks.map(x => x.api.get())) : same(api.get());
+    function askWhy(sure, kept) {
+      const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; const lead = el('b', { tabindex: '-1' }, (L === F.lines ? F : F.first).ask); whyBox.append(lead);
+      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t || F.ask, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t || F.ask }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
+        whyBox.append(...(l.t ? [el('p', { class: 'qp' }, l.t)] : []), box); return { l, p, api: renderBody(p, box, { seed: o.seed, resp: k < 0 ? null : k, live: true, onChange() { } }) }; });
+      fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; if (kept) return; o.save && o.save(rec); lead.focus({ preventScroll: true }); whyBox.scrollIntoView({ block: 'nearest' });   // a screen reader hears what is asked now
+    }
+    const points = right => q.says ? right : (q.rubric || []).map(() => right.every(Boolean));   // one sentence stands for all the points of a typed explanation
+    const whyMark = () => { const m = picks.map(x => grade(x.p, x.api.get())); return m.every(x => x.answered) ? { ok: m.every(x => x.ok), answered: true, fb: m.filter(x => !x.ok).flatMap(x => x.fb), hits: points(m.map(x => x.ok)) } : { answered: false, fb: [picks.length > 1 ? 'Choose one answer in each part.' : 'Choose a reason first.'] }; };
+    const shut = () => { api.lock(); (picks || []).forEach(x => { x.api.lock(); x.api.markOpts(); }); };
+    const finish = (msg) => { shut(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
     // Maths and Science: a small spelling slip is still right, and the learner sees how the word is written (SPELL-SHOW-01)
     const spelt = () => { if (/^e\d+u/.test(String(q.id || '')) || q.strict || !/^(short|cloze)$/.test(q.type)) return [];
       return (q.type === 'cloze' ? q.blanks.map((b, i) => [(rec.resp || [])[i], b]) : [[rec.resp, q.accept]]).map(([v, list]) => { v = String(v || '').trim();
@@ -447,11 +459,11 @@
         (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
     }
-    if (rec.done) { const g = grade(q, rec.resp); if (rec.ok) showSolved(g); else showReveal(g, true); api.lock(); checkBtn.remove(); return; }
+    if (rec.done) { const g = grade(q, rec.resp), w = chose(rec); if (w) fb.before(w); if (w && q.follow) g.hits = points(q.follow.lines.map((l, i) => l.options.some(o => o.ok && full(l, o) === rec.why[i]))); if (rec.ok) showSolved(g); else showReveal(g, true); api.lock(); checkBtn.remove(); return; }
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
       if (!quiet && g && g.fb && g.fb.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...g.fb.slice(0, 3).map(t => el('p', {}, t))));
-      add(fbHead('guide', 'Let\'s reason it through step by step', 'Read each step, then try the similar question'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
+      add(fbHead('guide', 'Let\'s reason it through step by step', q.twin ? 'Read each step, then try the similar question' : 'Read each step, then go on'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
         el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), answerText(q)), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
       if (quiet) return;
@@ -465,30 +477,33 @@
       }
     }
     checkBtn.onclick = async () => {
-      // the same wrong answer checked again (a double press) does not use up the second try (DOUBLE-CHECK-01)
-      if (lastBad !== null && q.type !== 'say' && !/^e\d+u/.test(String(q.id || '')) && JSON.stringify(api.get()) === lastBad) { if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
-      let g = grade(q, api.get());
+      let g = picks ? whyMark() : grade(q, api.get());
+      // the same wrong answer checked again does not use up the second try (an answer that a repaired marker takes now does count)
+      if (!g.ok && !g.ask && q.type !== 'say' && given() === lastBad) { if (!fb.firstChild) fb.className = 'fb warn'; if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
+      if ((q.says || q.type === 'explain' && q.follow) && g.answered && rec.typed == null) rec.typed = api.get();   // the first answer in the learner's own words stays in the record, whatever is typed or chosen later
+      if (g.ask) { rec.resp = api.get(); askWhy(g.sure); return; }
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
       // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI
-      const aiWorth = q.type === 'para' ? g.answered !== false && !g.short : q.type === 'explain' && !g.ok && String(api.get() || '').trim().split(/\s+/).length >= 6;
+      const aiWorth = picks || q.says ? false : q.type === 'para' ? g.answered !== false && !g.short : q.type === 'explain' && !g.ok && String(api.get() || '').trim().split(/\s+/).length >= 6;
       if (aiWorth && QE.aiMark) {
         checkBtn.disabled = true; const t0 = checkBtn.textContent; checkBtn.textContent = 'Marking…';
         try { const r = await QE.aiMark(q, api.get()); if (r && Array.isArray(r.hits)) g = Object.assign({}, g, r, { answered: true }); } catch (e) { /* keyword mark stands */ }
         checkBtn.disabled = false; checkBtn.textContent = t0;
       }
       if (!g.answered) { fb.className = 'fb warn'; fb.textContent = g.fb[0] || 'Please answer first.'; return; }
-      rec.tries++; rec.resp = api.get();
+      rec.tries++; rec.resp = api.get(); if (picks) rec.why = picks.map(x => full(x.l, x.l.options[x.api.get()]));
       o.onCheck && o.onCheck(g, rec);
       const fx = k => window.Sfx && Sfx.play(k);
       if (g.ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0; fx(rec.wrong ? 'sua-dung' : 'dung'); showSolved(g); finish(); return; }
       if (g.trap && g.trap.fig) { const fx = host.querySelector('.qbody > .fig'); if (fx) fx.innerHTML = Fig.get(g.trap.fig.kind, g.trap.fig).svg; }   // show the angle (or part) the learner actually found
-      rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = api.get(); fx('sai');
-      if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); api.lock(); showReveal(g); o.save(rec); return; }
+      rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = JSON.parse(JSON.stringify(api.get())); fx('sai');
+      if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); shut(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
       add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
-      if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = '+7 XP';
-      checkBtn.textContent = 'Check again'; lastBad = JSON.stringify(api.get()); o.save(rec);
+      if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = `+${XP[1]} XP`;
+      checkBtn.textContent = 'Check again'; lastBad = given(); o.save(rec);
     };
+    if (rec.why && q.follow) { askWhy(grade(q, rec.resp).sure, rec.why); if (rec.tries === 1) lastBad = given(); }   // left in the middle of the reason step: it goes on there
     return rec;
   }
   /* Listen and repeat (q.segs): for each part hear the model, read the words, record yourself and play it back (optional: no microphone
@@ -543,6 +558,8 @@
     if (rec.done) list.querySelectorAll('.btn.primary').forEach(b => b.remove());
     return rec;
   }
+  // which reason the learner chose in the reason step, for a question that is opened again (app.js, the film, uses it too)
+  const chose = rec => rec.why ? el('p', { class: 'chose' }, rec.ok ? 'You chose the right reason: ' : 'The reason you chose was not right: ', el('b', {}, rec.why.join(' '))) : null;
   function rubricView(q, g) {
     return el('div', { class: 'rubric' }, el('b', {}, 'Mark scheme (1 mark per point):'),
       el('ul', {}, ...q.rubric.map((p, i) => el('li', { class: g.hits && g.hits[i] ? 'hit' : '' }, (g.hits && g.hits[i] ? '✓ ' : '○ ') + p.pt))),
@@ -551,7 +568,7 @@
 
   // read text aloud (British English voice, a little slower for young children)
   // a picture card: '@name' is a Camday drawing (art1.js), anything else an emoji
-  function artPic(e) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = Art.svg(e.slice(1), 120); return sp; }
+  function artPic(e, thing) { const sp = el('span', { class: 'pe', 'aria-hidden': 'true' }); if (/^@/.test(e) && window.Art && Art.has(e.slice(1))) { sp.classList.add('drawn'); sp.innerHTML = (thing && Art.thing || Art.svg)(e.slice(1), 120); return sp; }
     // an emoji picture (one or a few emoji): the library drawings instead, as large as a drawn picture
     const CE = window.CamEmoji, m = CE && String(e).match(CE.RE), names = m && m.map(CE.name);
     if (names && names.every(n => n && Art.has(n)) && !String(e).replace(CE.RE, '').trim()) { sp.classList.add('drawn'); if (names.length > 1) sp.classList.add('n' + Math.min(names.length, 3)); sp.innerHTML = names.map(n => Art.svg(n, names.length > 1 ? 80 : 120)).join(''); return sp; }
@@ -559,7 +576,7 @@
   // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave)
   function speak(t) { return new Promise(res => { try { const ss = window.speechSynthesis; if (!ss) return res('spoken-end'); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onend = u.onerror = () => res('spoken-end'); ss.speak(u); } catch (e) { res('spoken-end'); } }); }
   // the "Check my working" button: take or choose a photo, shrink it, send it, show the teacher-style reply under the question
-  const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', busy: 'The photo could not be read right now. Please try again.' };
+  const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', consent: 'Photos are switched off. A parent can allow them in Settings.', busy: 'The photo could not be read right now. Please try again.' };
   function shrink(file) { return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file);
     im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.8)); };
@@ -577,5 +594,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

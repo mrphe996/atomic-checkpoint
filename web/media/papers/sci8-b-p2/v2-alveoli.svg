@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="390" viewBox="0 0 680 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="390" fill="#fff"/>
+<path d="M 161 40 L 161 118 M 179 40 L 179 118" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="186.0" y="56.0" fill="#8A8A8A" stroke="none" text-anchor="start" font-size="13" font-weight="400">air in and out</text>
+<circle cx="110.0" cy="150.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="150.0" cy="135.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="190.0" cy="135.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="230.0" cy="150.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="95.0" cy="190.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="132.0" cy="178.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="170.0" cy="175.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="208.0" cy="178.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="245.0" cy="190.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="110.0" cy="230.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="150.0" cy="218.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="190.0" cy="218.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="230.0" cy="230.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="132.0" cy="260.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="170.0" cy="255.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="208.0" cy="260.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="170.0" cy="292.0" r="20.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<text x="170.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">healthy lung tissue</text>
+<path d="M 491 40 L 491 133 M 509 40 L 509 133" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="455.0" cy="185.0" r="55.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="545.0" cy="185.0" r="55.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<circle cx="500.0" cy="265.0" r="48.0" fill="#FDECEF" stroke="#DD0035" stroke-width="1.6"/>
+<text x="500.0" y="340.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">damaged lung tissue</text>
+<line x1="335.0" y1="40.0" x2="335.0" y2="330.0" stroke="#E6E6E6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="335.0" y="370.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">Both drawings show the same volume of lung tissue, at the same magnification.</text>
+</svg>

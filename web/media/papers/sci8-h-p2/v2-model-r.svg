@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="340" fill="#fff"/>
+<rect x="20.0" y="20.0" width="360.0" height="300.0" rx="10" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="46.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">model R: a helium atom</text>
+<circle cx="200.0" cy="180.0" r="100.0" fill="none" stroke="#8A8A8A" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="200.0" cy="180.0" r="14.0" fill="#FBE3E8" stroke="#222222" stroke-width="1.2"/>
+<circle cx="195.0" cy="180.0" r="5.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<text x="195.0" y="183.5" fill="#fff" stroke="none" text-anchor="middle" font-size="9" font-weight="700">+</text>
+<circle cx="205.0" cy="180.0" r="5.0" fill="#DD0035" stroke="#222222" stroke-width="1"/>
+<text x="205.0" y="183.5" fill="#fff" stroke="none" text-anchor="middle" font-size="9" font-weight="700">+</text>
+<circle cx="106.0" cy="145.8" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.2"/>
+<text x="106.0" y="150.3" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">−</text>
+<circle cx="294.0" cy="214.2" r="9.0" fill="#DDE7F7" stroke="#222222" stroke-width="1.2"/>
+<text x="294.0" y="218.7" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="600">−</text>
+<line x1="246.0" y1="115.0" x2="206.0" y2="168.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="206.0" cy="168.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="250.0" y="120.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">nucleus</text>
+<text x="110.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">+ = proton</text>
+<text x="210.0" y="300.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">− = electron</text>
+<text x="318.0" y="300.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">not to scale</text>
+</svg>

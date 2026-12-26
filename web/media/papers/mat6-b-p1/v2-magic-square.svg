@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="284" viewBox="0 0 600 284" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="284" fill="#fff"/>
+<rect x="174.0" y="16.0" width="84.0" height="84.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="216.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="600">0.6</text>
+<rect x="258.0" y="16.0" width="84.0" height="84.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="66.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="22" font-weight="400" font-style="italic">A</text>
+<rect x="342.0" y="16.0" width="84.0" height="84.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="384.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="600">0.3</text>
+<rect x="174.0" y="100.0" width="84.0" height="84.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="216.0" y="150.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="22" font-weight="400" font-style="italic">B</text>
+<rect x="258.0" y="100.0" width="84.0" height="84.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="150.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="600">0.75</text>
+<rect x="342.0" y="100.0" width="84.0" height="84.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="384.0" y="150.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="22" font-weight="400" font-style="italic">C</text>
+<rect x="174.0" y="184.0" width="84.0" height="84.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="216.0" y="234.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="22" font-weight="400" font-style="italic">D</text>
+<rect x="258.0" y="184.0" width="84.0" height="84.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="234.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="22" font-weight="400" font-style="italic">E</text>
+<rect x="342.0" y="184.0" width="84.0" height="84.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="384.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="600">0.9</text>
+<rect x="174.0" y="16.0" width="252.0" height="252.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+</svg>

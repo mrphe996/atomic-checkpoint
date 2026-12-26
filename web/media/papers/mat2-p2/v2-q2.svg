@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="212" viewBox="0 0 520 212" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="212" fill="#fff"/>
+<rect x="10.0" y="10.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="10.0" width="240.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="380.0" y="10.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="10.0" y="58.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="58.0" width="240.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="380.0" y="58.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="10.0" y="106.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="106.0" width="240.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="380.0" y="106.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="10.0" y="154.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="154.0" width="240.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<rect x="380.0" y="154.0" width="130.0" height="48.0" rx="0" fill="#fff" stroke="#222222" stroke-width="1.5"/>
+<text x="75.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">toy</text>
+<text x="260.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">tally</text>
+<text x="445.0" y="40.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">number</text>
+<text x="75.0" y="88.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">car</text>
+<text x="75.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">ball</text>
+<text x="75.0" y="184.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">doll</text>
+<line x1="160.0" y1="67.0" x2="160.0" y2="97.0" stroke="#222222" stroke-width="3"/>
+<line x1="172.0" y1="67.0" x2="172.0" y2="97.0" stroke="#222222" stroke-width="3"/>
+<line x1="184.0" y1="67.0" x2="184.0" y2="97.0" stroke="#222222" stroke-width="3"/>
+<line x1="196.0" y1="67.0" x2="196.0" y2="97.0" stroke="#222222" stroke-width="3"/>
+<line x1="153.0" y1="91.0" x2="203.0" y2="73.0" stroke="#222222" stroke-width="3"/>
+<line x1="230.0" y1="67.0" x2="230.0" y2="97.0" stroke="#222222" stroke-width="3"/>
+<line x1="242.0" y1="67.0" x2="242.0" y2="97.0" stroke="#222222" stroke-width="3"/>
+<line x1="160.0" y1="163.0" x2="160.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="172.0" y1="163.0" x2="172.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="184.0" y1="163.0" x2="184.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<line x1="196.0" y1="163.0" x2="196.0" y2="193.0" stroke="#222222" stroke-width="3"/>
+<rect x="425.0" y="62.0" width="40.0" height="40.0" rx="0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<text x="445.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">8</text>
+<text x="445.0" y="184.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="400">4</text>
+</svg>

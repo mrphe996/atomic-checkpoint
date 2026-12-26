@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="200" viewBox="0 0 520 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="200" fill="#fff"/>
+<rect x="0.0" y="0.0" width="520.0" height="200.0" rx="0" fill="#222222" stroke="#222222" stroke-width="2"/>
+<circle cx="110.0" cy="90.0" r="60.0" fill="#DCE6F7" stroke="#222222" stroke-width="1.5"/>
+<circle cx="330.0" cy="120.0" r="22.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<path d="M 430.0 60.0 L 490.0 80.0 L 430.0 100.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="110.0" y="182.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="16" font-weight="400">Earth</text>
+<text x="330.0" y="182.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="16" font-weight="400">Moon</text>
+<text x="455.0" y="130.0" fill="#FFFFFF" stroke="none" text-anchor="middle" font-size="15" font-weight="400">spacecraft</text>
+</svg>

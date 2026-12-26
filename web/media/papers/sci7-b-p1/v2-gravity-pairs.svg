@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="320" fill="#fff"/>
+<text x="230.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">pair 1</text>
+<text x="610.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="700">pair 2</text>
+<line x1="470.0" y1="40.0" x2="470.0" y2="300.0" stroke="#E6E6E6" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="130.0" cy="140.0" r="72.0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="130.0" y="146.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="600">Earth</text>
+<circle cx="380.0" cy="140.0" r="20.0" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<text x="380.0" y="190.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Moon</text>
+<line x1="206.0" y1="140.0" x2="356.0" y2="140.0" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="130.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">mass of the Earth:</text>
+<text x="130.0" y="263.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">6 000 000 000 000 000 000 000 000 kg</text>
+<text x="355.0" y="245.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">mass of the Moon:</text>
+<text x="355.0" y="263.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">73 000 000 000 000 000 000 000 kg</text>
+<path d="M 490 230 Q 610 170 740 230 L 740 236 L 490 236 Z" fill="#E6E6E6" stroke="#222222" stroke-width="1.5"/>
+<text x="560.0" y="225.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">Moon</text>
+<circle cx="640.0" cy="144.0" r="9.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="630.0" y="154.0" width="20.0" height="26.0" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<line x1="635.0" y1="180.0" x2="633.0" y2="196.0" stroke="#222222" stroke-width="2.5"/>
+<line x1="645.0" y1="180.0" x2="647.0" y2="196.0" stroke="#222222" stroke-width="2.5"/>
+<text x="658.0" y="156.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">astronaut</text>
+<text x="605.0" y="263.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">Moon: 73 000 000 000 000 000 000 000 kg</text>
+<text x="605.0" y="281.0" fill="#222222" stroke="none" text-anchor="middle" font-size="12" font-weight="400">astronaut and suit: 150 kg</text>
+<text x="750.0" y="312.0" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="12" font-weight="400">not to scale</text>
+</svg>

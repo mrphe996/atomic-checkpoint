@@ -64,7 +64,7 @@ NOTES[(2, "2.1")] = L(
       "Position-to-term: from n to the term.",
       "The step is the multiplier."),
     stops=[
-        (0, num("m6u02s1k01", "Before you read on: posts for 20 sections?", 21, "", "")),
+        (0, num("m6u02s1k01", "A straight fence has a post at both ends of every section: 1 section needs 2 posts, 2 sections need 3 posts and 3 sections need 4 posts. How many posts do 20 sections need?", 21, "Compare the number of posts with the number of sections.", "There is always one post more than sections: 20 + 1 = 21.", errs=[(20, "The last section needs a post at its end, too."), (40, "Two sections share the post between them.")])),
         (4, mcq("m6u02s1k02", "0, ¾, 1½, … next?", [("2¼", True, ""), ("2", False, "")], "", "")),
         (9, num("m6u02s1k03", "50th term of 5, 8, 11, 14?", 152, "", "")),
         (14, num("m6u02s1k04", "Quick check: rule 'position × 5'. 7th term?", 35, "", "")),
@@ -167,7 +167,7 @@ NOTES[(2, "2.2")] = L(
       "Squares: 1, 4, 9, 16, 25, …",
       "Cubes: 1, 8, 27, 64, 125, …"),
     stops=[
-        (0, num("m6u02s2k01", "Before you read on: tiles on the patio?", 81, "", "")),
+        (0, num("m6u02s2k01", "A square patio has 9 tiles along each side. How many tiles are on the patio?", 81, "How many rows are there? How many tiles are in each row?", "9 × 9 = 81.", errs=[(18, "That is 9 × 2. There are 9 rows with 9 tiles in each."), (36, "That is 4 × 9, the four sides. Count the tiles inside, too.")])),
         (4, num("m6u02s2k02", "Seventh square number?", 49, "", "")),
         (9, num("m6u02s2k03", "4³?", 64, "", "")),
         (14, num("m6u02s2k04", "Quick check: 10²?", 100, "", "")),
@@ -269,7 +269,7 @@ NOTES[(2, "2.3")] = L(
       "Lowest common multiple for 'next together'.",
       "Highest common factor for 'equal groups'."),
     stops=[
-        (0, mcq("m6u02s3k01", "Before you read on: next together at …", [("9:24", True, ""), ("9:48", False, "")], "", "")),
+        (0, mcq("m6u02s3k01", "A bus leaves every 6 minutes and a train leaves every 8 minutes. They both leave at 9:00. When do they next leave together?", [("9:24", True, ""), ("9:48", False, "They leave together at 9:48, too, but there is an earlier time.")], "Write down the multiples of 6 and of 8. Which number is the first in both lists?", "6, 12, 18, 24 and 8, 16, 24: they leave together after 24 minutes, at 9:24.")),
         (4, num("m6u02s3k02", "Lowest common multiple of 6 and 8?", 24, "", "")),
         (9, num("m6u02s3k03", "Highest common factor of 24 and 36?", 12, "", "")),
         (14, num("m6u02s3k04", "Quick check: lowest common multiple of 3 and 5?", 15, "", "")),

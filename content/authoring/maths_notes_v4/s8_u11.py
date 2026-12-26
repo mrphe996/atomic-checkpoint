@@ -70,7 +70,7 @@ NOTES[(11, "11.1")] = L(
       "Substitute for outputs; solve for inputs.",
       "The same rule can be words, machine, table, graph or equation."),
     stops=[
-        (0, num("m8u11s1k01", "Before you read on: 3-hour hall hire ($)?", 135, "", "135.")),
+        (0, num("m8u11s1k01", "A hall costs a booking fee of $15 plus $40 for each hour. How many dollars does a 3-hour party cost?", 135, "Find the cost of the 3 hours. How often do you pay the fee?", "3 × 40 + 15 = 135: $135.", errs=[(165, "You pay the booking fee only once."), (120, "Add the booking fee, too.")])),
         (4, num("m8u11s1k02", "C = 40h + 15. Cost for 5 hours?", 215, "", "215.")),
         (9, ex("m8u11s1k03", "$10 fee plus $3 per km. y = … (x km)", "3x+10", "", "y = 3x + 10.")),
         (14, mcq("m8u11s1k04", "Quick check: x → x² is a function?", [("Yes – one output each", True, ""), ("No", False, "")], "", "")),
@@ -173,7 +173,7 @@ NOTES[(11, "11.2")] = L(
       "x = a vertical, y = b horizontal.",
       "Intersections solve 'when are they equal?'"),
     stops=[
-        (0, mcq("m8u11s2k01", "Before you read on: the crossing point of two cost lines means …", [("the plans cost the same there", True, ""), ("both are free", False, "")], "", "")),
+        (0, mcq("m8u11s2k01", "Before you go on: the crossing point of two cost lines means …", [("the plans cost the same there", True, ""), ("both are free", False, "")], "", "")),
         (4, num("m8u11s2k02", "y = 2x + 1. y when x = −1?", -1, "", "−1.")),
         (9, mcq("m8u11s2k03", "y = −3 is …", [("horizontal", True, ""), ("vertical", False, "")], "", "")),
         (14, mcq("m8u11s2k04", "Quick check: where do y = x and y = 4 cross?", [("(4, 4)", True, ""), ("(0, 4)", False, "")], "", "")),
@@ -275,7 +275,7 @@ NOTES[(11, "11.3")] = L(
       "Parallel lines have the same gradient.",
       "Rearrange to y = … to read m and c."),
     stops=[
-        (0, mcq("m8u11s3k01", "Before you read on: steeper line?", [("y = 3x − 4", True, ""), ("y = 2x + 1", False, "")], "", "")),
+        (0, mcq("m8u11s3k01", "Before you go on: steeper line?", [("y = 3x − 4", True, ""), ("y = 2x + 1", False, "")], "", "")),
         (4, num("m8u11s3k02", "Intercept of y = 5x − 2?", -2, "", "−2.")),
         (9, num("m8u11s3k03", "Gradient through (0, 1) and (2, 7)?", 3, "", "3.")),
         (14, mcq("m8u11s3k04", "Quick check: parallel to y = −2x + 1?", [("y = −2x − 5", True, ""), ("y = 2x + 1", False, "")], "", "")),
@@ -377,10 +377,10 @@ NOTES[(11, "11.4")] = L(
       "Average speed = total distance ÷ total time.",
       "Describe each section in context."),
     stops=[
-        (0, mcq("m8u11s4k01", "Before you read on: fastest part of the trip?", [("going out (80 km/h)", True, ""), ("coming home (60 km/h)", False, "")], "", "")),
-        (4, num("m8u11s4k02", "Speed home (120 km in 2 h)?", 60, "", "60.")),
+        (0, mcq("m8u11s4k01", "Before you go on: fastest part of the trip?", [("going out (80 km/h)", True, ""), ("coming home (60 km/h)", False, "")], "", "")),
+        (4, num("m8u11s4k02", "A family drives 120 km home in 2 hours. What is their speed, in km/h?", 60, "Speed is distance divided by time.", "120 ÷ 2 = 60 km/h.", errs=[(240, "That is 120 × 2. Divide the distance by the time.")])),
         (9, mcq("m8u11s4k03", "A curve getting steeper means the rate is …", [("increasing", True, ""), ("constant", False, "")], "", "")),
-        (14, num("m8u11s4k04", "Quick check: 9 km in 45 min = ? km/h", 12, "", "12.")),
+        (14, num("m8u11s4k04", "Quick check: 9 km in 45 min = ? km/h", 12, "", "9 km in 45 min is 3 km in 15 min, and 4 × 3 = 12 km in an hour.")),
     ],
     practice={
         "req": [

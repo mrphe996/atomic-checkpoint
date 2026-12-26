@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="215" viewBox="0 0 600 215" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="215" fill="#fff"/>
+<rect x="40.0" y="40.0" width="120.0" height="130.0" rx="8" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="42.0" y="145.0" width="116.0" height="23.0" rx="0" fill="#CFE3F5" stroke="#CFE3F5" stroke-width="2"/>
+<ellipse cx="55.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="65.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="75.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="85.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="95.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="105.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="115.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="125.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="135.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="145.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<text x="100.0" y="198.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">jar K</text>
+<rect x="240.0" y="40.0" width="120.0" height="130.0" rx="8" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="242.0" y="70.0" width="116.0" height="98.0" rx="0" fill="#DCEBFA" stroke="#DCEBFA" stroke-width="2"/>
+<ellipse cx="255.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="265.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="275.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="285.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="295.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="305.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="315.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="325.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="335.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="345.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<text x="300.0" y="198.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">jar L</text>
+<rect x="440.0" y="40.0" width="120.0" height="130.0" rx="8" fill="#F8FBFF" stroke="#222222" stroke-width="2"/>
+<rect x="442.0" y="145.0" width="116.0" height="23.0" rx="0" fill="#CFE3F5" stroke="#CFE3F5" stroke-width="2"/>
+<ellipse cx="455.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="465.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="475.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="485.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="495.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="505.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="515.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="525.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="535.0" cy="162.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="545.0" cy="157.0" rx="6.0" ry="4.0" fill="#EDE3B0" stroke="#222222" stroke-width="1.5"/>
+<text x="500.0" y="198.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">jar M</text>
+<text x="100.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">warm room</text>
+<text x="300.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">warm room</text>
+<text x="500.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">fridge</text>
+</svg>

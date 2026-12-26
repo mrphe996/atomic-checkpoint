@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="560" fill="#fff"/>
+<rect x="130.0" y="60.0" width="100.0" height="420.0" rx="18" fill="#F8FBFF" stroke="#222222" stroke-width="2.5"/>
+<rect x="124.0" y="50.0" width="112.0" height="14.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="124.0" y="476.0" width="112.0" height="14.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<circle cx="160.0" cy="90.0" r="11.0" fill="#F2C94C" stroke="#222222" stroke-width="1.5"/>
+<path d="M 200 135 Q 186 105 200 75 Q 214 105 200 135 Z" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="200.0" y1="143.0" x2="200.0" y2="77.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="200.0" y1="84.0" x2="191.0" y2="78.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="84.0" x2="209.0" y2="78.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="91.0" x2="191.0" y2="85.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="91.0" x2="209.0" y2="85.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="98.0" x2="191.0" y2="92.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="98.0" x2="209.0" y2="92.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="105.0" x2="191.0" y2="99.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="105.0" x2="209.0" y2="99.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="112.0" x2="191.0" y2="106.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="112.0" x2="209.0" y2="106.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="119.0" x2="191.0" y2="113.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="119.0" x2="209.0" y2="113.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="126.0" x2="191.0" y2="120.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="200.0" y1="126.0" x2="209.0" y2="120.0" stroke="#8A8A8A" stroke-width="1"/>
+<text x="180.0" y="520.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">tube 1</text>
+<text x="180.0" y="540.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">full of air</text>
+<rect x="430.0" y="60.0" width="100.0" height="420.0" rx="18" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+<rect x="424.0" y="50.0" width="112.0" height="14.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="424.0" y="476.0" width="112.0" height="14.0" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<circle cx="460.0" cy="90.0" r="11.0" fill="#F2C94C" stroke="#222222" stroke-width="1.5"/>
+<path d="M 500 135 Q 486 105 500 75 Q 514 105 500 135 Z" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.5"/>
+<line x1="500.0" y1="143.0" x2="500.0" y2="77.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="500.0" y1="84.0" x2="491.0" y2="78.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="84.0" x2="509.0" y2="78.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="91.0" x2="491.0" y2="85.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="91.0" x2="509.0" y2="85.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="98.0" x2="491.0" y2="92.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="98.0" x2="509.0" y2="92.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="105.0" x2="491.0" y2="99.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="105.0" x2="509.0" y2="99.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="112.0" x2="491.0" y2="106.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="112.0" x2="509.0" y2="106.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="119.0" x2="491.0" y2="113.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="119.0" x2="509.0" y2="113.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="126.0" x2="491.0" y2="120.0" stroke="#8A8A8A" stroke-width="1"/>
+<line x1="500.0" y1="126.0" x2="509.0" y2="120.0" stroke="#8A8A8A" stroke-width="1"/>
+<text x="480.0" y="520.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">tube 2</text>
+<text x="480.0" y="540.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air pumped out</text>
+<rect x="530.0" y="260.0" width="60.0" height="12.0" rx="2" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<rect x="588.0" y="250.0" width="20.0" height="32.0" rx="3" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="640.0" y="246.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">closed</text>
+<text x="640.0" y="262.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">valve</text>
+<text x="130.0" y="90.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">coin</text>
+<line x1="134.0" y1="86.0" x2="156.0" y2="88.0" stroke="#222222" stroke-width="1"/>
+<text x="240.0" y="70.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">feather</text>
+</svg>

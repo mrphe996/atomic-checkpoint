@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="220" viewBox="0 0 500 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="500" height="220" fill="#fff"/>
+<svg x="20" y="55" width="110" height="110" viewBox="0 0 120 120"><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" cx="38" cy="26" r="10"/><circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" cx="82" cy="26" r="10"/><ellipse stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" cx="60" cy="86" rx="28" ry="26"/>
+      <circle stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" cx="60" cy="44" r="24"/><ellipse fill="rgb(246,223,166)" cx="60" cy="52" rx="10" ry="8"/><circle fill="#222" cx="60" cy="48" r="3"/><circle fill="#222" cx="51" cy="40" r="2.5"/><circle fill="#222" cx="69" cy="40" r="2.5"/>
+      <g style="animation:artWave 1.4s ease-in-out 0s infinite;transform-origin:0% 100%"><path stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" d="M87 78A8 14 30 1 1 101 54A8 14 30 1 1 87 78z"/></g><ellipse stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="rgb(201,139,43)" cx="28" cy="80" rx="8" ry="14"/><ellipse fill="rgb(246,223,166)" cx="60" cy="90" rx="14" ry="12"/></svg>
+<rect x="190.0" y="99.0" width="40.0" height="32.0" rx="4" fill="#9DC3F2" stroke="#222222" stroke-width="2.5"/>
+<path d="M 230.0 99.0 L 250.0 87.0 L 250.0 143.0 L 230.0 131.0 Z" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<text x="210.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">torch</text>
+<rect x="440.0" y="15.0" width="16.0" height="170.0" rx="0" fill="#E8E2D6" stroke="#222222" stroke-width="2"/>
+<text x="448.0" y="209.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="400">wall</text>
+</svg>

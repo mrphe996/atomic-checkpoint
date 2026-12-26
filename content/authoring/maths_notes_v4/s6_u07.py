@@ -9,7 +9,8 @@ SH = lambda pts, **k: dict({"kind": "shape", "pts": pts}, **k)
 def hm(id, prompt, h, m, hint, reason, **kw):
     s = f"{h} h {m} min"
     rx = rf"/^\s*{h}\s*(h|hours?|hrs?)\s*(and\s*)?{m}\s*(min|mins|minutes?|m)\s*$/i"
-    return short(id, prompt + " Write it like 2 h 15 min.", [s, rx], hint, reason, skill="Application", **kw)
+    like = next(f"{a} h {b} min" for a, b in ((2, 15), (1, 40), (3, 20)) if a != h and b != m)   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================
@@ -71,10 +72,10 @@ NOTES[(7, "7.1")] = L(
       "Height is at right angles to the base.",
       "Square units."),
     stops=[
-        (0, num("m6u07s1k01", "Before you read on: sail area (m²)?", 12, "", "")),
+        (0, num("m6u07s1k01", "A boat's sail is a right-angled triangle. It is 4 metres along the bottom and 6 metres high. What is its area, in m²?", 12, "The triangle is half of a rectangle.", "4 × 6 ÷ 2 = 12 m².", errs=[(24, "That is the whole rectangle. The sail is half of it.")])),
         (4, mcq("m6u07s1k02", "A triangle is … of its rectangle", [("half", True, ""), ("a quarter", False, "")], "", "")),
         (9, num("m6u07s1k03", "Base 8, height 5. Area?", 20, "", "")),
-        (14, num("m6u07s1k04", "Quick check: base 2, height 7?", 7, "", "")),
+        (14, num("m6u07s1k04", "Quick check: a triangle has a base of 2 cm and a height of 7 cm. What is its area, in cm²?", 7, "The triangle is half of a rectangle.", "2 × 7 ÷ 2 = 7 cm².", errs=[(14, "That is the whole rectangle. The triangle is half of it.")])),
     ],
     practice={
         "req": [
@@ -172,7 +173,7 @@ NOTES[(7, "7.2")] = L(
       "Minutes → decimal: ÷ 60.",
       "0.5 h = 30 min, 0.25 h = 15 min, 0.1 h = 6 min."),
     stops=[
-        (0, mcq("m6u07s2k01", "Before you read on: longer?", [("2 h 25 min", True, ""), ("2.25 h", False, "")], "", "")),
+        (0, mcq("m6u07s2k01", "Before you go on: longer?", [("2 h 25 min", True, ""), ("2.25 h", False, "")], "", "")),
         (4, num("m6u07s2k02", "0.1 h in minutes?", 6, "", "")),
         (9, num("m6u07s2k03", "3 h 12 min as decimal hours?", 3.2, "", "")),
         (14, num("m6u07s2k04", "Quick check: 0.75 h in minutes?", 45, "", "")),

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="374" viewBox="0 0 680 374" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="374" fill="#fff"/>
+<rect x="70.0" y="40.0" width="192.0" height="268.8" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="2"/>
+<text x="166.0" y="174.4" fill="#0149AF" stroke="none" text-anchor="middle" font-size="16" font-weight="700">original</text>
+<text x="166.0" y="334.8" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">60 cm</text>
+<text x="58.0" y="174.4" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 58.0 174.4)">84 cm</text>
+<rect x="420.0" y="104.0" width="128.0" height="204.8" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="484.0" y="206.4" fill="#B3541B" stroke="none" text-anchor="middle" font-size="15" font-weight="700">Jo's poster</text>
+<text x="484.0" y="334.8" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">40 cm</text>
+<text x="562.0" y="206.4" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(90 562.0 206.4)">64 cm</text>
+<text x="666.0" y="362.8" fill="#8A8A8A" stroke="none" text-anchor="end" font-size="13" font-weight="400">Not drawn to scale</text>
+</svg>

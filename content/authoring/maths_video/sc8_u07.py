@@ -29,8 +29,8 @@ QS["7.1"] = {
     "s8u07v1k6": mt("s8u07v1k6q", "M", "O1", "Match each type of exothermic reaction to an example.",
                     [("combustion", "burning fuel in oxygen"), ("neutralisation", "an acid reacting with an alkali"), ("hydration", "cement setting"), ("aerobic respiration", "releasing energy from glucose in cells")],
                     hint="Hydration means reacting with water.", reason="Many everyday reactions release heat."),
-    "s8u07v1k7": fill("s8u07v1k7q", "O2", "When water freezes, its particles lose energy and lock into place. Is freezing exothermic or endothermic?", ["exothermic"],
-                      "Is heat released or taken in?", "Freezing releases heat, so it is exothermic.", mis=[(["endothermic"], "Freezing releases heat to the surroundings: exothermic.")]),
+    "s8u07v1k7": fill("s8u07v1k7q", "O2", "When water freezes, its particles lose energy and lock into place. Is freezing exothermic or endothermic?", ["exothermic", "exothermic change", "exothermic process", "exothermic reaction"],
+                      "Is heat released or taken in?", "Freezing releases heat, so it is exothermic.", mis=[(["endothermic"], "Endothermic changes take heat in. When water freezes, does heat go into the water or out of it?")]),
 }
 
 # ---------------------------------------------------------------- 7.2 Endothermic changes
@@ -45,7 +45,7 @@ QS["7.2"] = {
                     "The reaction takes in heat from its surroundings, including the water and your hand, so the temperature falls. A change that takes in heat is endothermic.",
                     hint="Where did the heat come from?", need=2),
     "s8u07v2k3": cloze("s8u07v2k3q", "O3", "Complete the sentences.", "'Endo' means {0}. In an endothermic reaction the temperature {1}, and the products end up with {2} energy than the reactants.",
-                       [["in"], ["falls", "goes down", "drops", "decreases"], ["more"]], "Endothermic: heat goes in.", "Heat in → temperature down; the products store more energy."),
+                       [["in"], ["falls", "goes down", "drops", "decreases"], ["more"]], "'Endo' is the opposite of 'exo' (exit). The reaction takes heat from the water: what does the thermometer show?", "Heat in → temperature down; the products store more energy."),
     "s8u07v2k4": mt("s8u07v2k4q", "M", "O3", "Match each endothermic reaction to what happens.",
                     [("thermal decomposition", "green copper carbonate breaks down into black copper oxide"), ("photosynthesis", "light energy is stored as chemical energy in glucose"),
                      ("baking bread", "the dough absorbs heat from the oven")],
@@ -55,8 +55,8 @@ QS["7.2"] = {
                     hint="Physical changes can be endothermic too.", reason="In each, particles take in heat from the surroundings.", skill="Application"),
     "s8u07v2k6": fill("s8u07v2k6q", "O4", "The drink with melting ice fell from 20 °C to 8 °C. By how many degrees did it fall?", [value(12, "°C", "degrees", "degrees Celsius", "C")],
                       "Start − final.", "20 − 8 = 12 °C.", mis=[([value(28)], "Subtract, do not add.")], skill="Data"),
-    "s8u07v2k7": fill("s8u07v2k7q", "O4", "Hand sanitiser makes your hands feel cold because it ______, taking in heat from your skin.", ["evaporates", "evaporating", "evaporation"],
-                      "The liquid turns into a gas.", "It evaporates, taking in heat from your skin: endothermic."),
+    "s8u07v2k7": fill("s8u07v2k7q", "O4", "Hand sanitiser makes your hands feel cold because it ______, taking in heat from your skin.", ["evaporates", "evaporating", "evaporation", "/^\\s*(?:it\\s+)?(?:quickly\\s+)?(?:evaporates|is evaporating|vapou?ri[sz]es|turns (?:in)?to (?:a )?(?:gas|vapou?r))(?:\\s+(?:quickly|fast|easily|from (?:your|the) (?:skin|hands)))?\\s*\\.?\\s*$/i"],
+                      "After a few seconds your hands are dry. What happened to the liquid?", "It evaporates, taking in heat from your skin: endothermic."),
 }
 
 

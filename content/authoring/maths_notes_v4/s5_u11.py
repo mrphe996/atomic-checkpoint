@@ -63,7 +63,7 @@ NOTES[(11, "11.1")] = L(
       "Add all the parts.",
       "Check against the estimate."),
     stops=[
-        (0, num("m5u11s1k01", "Before you read on: estimate 30 × 50.", 1500, "", "")),
+        (0, num("m5u11s1k01", "Before you go on: estimate 30 × 50.", 1500, "", "")),
         (4, num("m5u11s1k02", "300 × 6?", 1800, "", "")),
         (9, num("m5u11s1k03", "23 × 15?", 345, "", "")),
         (14, num("m5u11s1k04", "Quick check: 34 × 47?", 1598, "", "")),
@@ -162,8 +162,8 @@ NOTES[(11, "11.2")] = L(
       "Divide in chunks or by short division.",
       "Remainder: round down, round up or keep it – the context decides."),
     stops=[
-        (0, num("m5u11s2k01", "Before you read on: estimate 150 ÷ 6.", 25, "", "")),
-        (4, num("m5u11s2k02", "Boxes for all 152 eggs?", 26, "", "")),
+        (0, num("m5u11s2k01", "Before you go on: estimate 150 ÷ 6.", 25, "", "")),
+        (4, num("m5u11s2k02", "A farm collects 152 eggs. Each box holds 6 eggs. How many boxes are needed for all the eggs?", 26, "What happens to the eggs that do not fill a whole box?", "152 ÷ 6 = 25, remainder 2. The 2 eggs need a box, too: 26 boxes.", errs=[(25, "Those are the full boxes. Where do the other 2 eggs go?")])),
         (9, num("m5u11s2k03", "378 ÷ 3?", 126, "", "")),
         (14, num("m5u11s2k04", "Quick check: 130 children, 8 per minibus. Minibuses?", 17, "", "")),
     ],
@@ -262,7 +262,7 @@ NOTES[(11, "11.3")] = L(
       "4, 25, 50, 100 → last two digits.",
       "Tests save dividing."),
     stops=[
-        (0, DV("m5u11s3k01", "Before you read on: can 350 be shared into 25s?", True)),
+        (0, DV("m5u11s3k01", "Before you go on: can 350 be shared into 25s?", True)),
         (4, DV("m5u11s3k02", "Is 538 divisible by 2?", True)),
         (9, DV("m5u11s3k03", "Is 1318 divisible by 4?", False)),
         (14, DV("m5u11s3k04", "Quick check: is 640 divisible by 100?", False)),

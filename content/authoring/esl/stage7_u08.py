@@ -135,7 +135,7 @@ W video call | a call where you can see each other on a screen | 🎥
 W identical | exactly the same | 👯
 W in common | shared by two or more people | 🔗
 W coincidence | when two things happen by chance in a surprising way | 🎲
-G Both, either, neither, each other | both = the two together (Both girls love maths). both of + us / you / them. neither of = not one and not the other (+ singular verb). either of = one or the other (in questions and negatives). each other = A to B and B to A. | Both of them love science. · Neither of them likes getting up early. · Has either of them been on TV? · They sent each other messages.
+G Both, either, neither, each other | both = the two together (Both girls love maths). both of + us / you / them. neither of = not one and not the other (+ singular verb; in informal English also a plural verb). either of = one or the other (in questions and negatives). each other = A to B and B to A. | Both of them love science. · Neither of them likes getting up early. · Has either of them been on TV? · They sent each other messages.
 g ___ girls love science. (the two together) | Both | Either, Neither | both = the two together
 g ___ of them likes getting up early. (not one, not the other) | Neither | Both, Either | neither = not one and not the other
 g Has ___ of them been on TV? (one or the other) | either | both, neither | either in questions

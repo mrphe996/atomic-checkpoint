@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="330" fill="#fff"/>
+<circle cx="200.0" cy="165.0" r="130.0" fill="#F3E9C6" stroke="#8C6A2E" stroke-width="12"/>
+<circle cx="200.0" cy="165.0" r="21.0" fill="none" stroke="#C9A86A" stroke-width="2.5"/>
+<circle cx="200.0" cy="165.0" r="41.9" fill="none" stroke="#C9A86A" stroke-width="2.5"/>
+<circle cx="200.0" cy="165.0" r="62.9" fill="none" stroke="#C9A86A" stroke-width="2.5"/>
+<circle cx="200.0" cy="165.0" r="83.9" fill="none" stroke="#C9A86A" stroke-width="2.5"/>
+<circle cx="200.0" cy="165.0" r="104.8" fill="none" stroke="#C9A86A" stroke-width="2.5"/>
+<line x1="293.6" y1="71.4" x2="370.0" y2="70.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="293.6" cy="71.4" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="372.0" y="64.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">braid, 3.3 m long</text>
+</svg>

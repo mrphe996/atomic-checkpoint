@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="360" fill="#fff"/>
+<text x="380.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">museum model of the Earth, cut in half (not to scale)</text>
+<path d="M 50 330 A 250 250 0 0 1 550 330 Z" fill="#C9A87C" stroke="#222222" stroke-width="2"/>
+<path d="M 68 330 A 232 232 0 0 1 532 330 Z" fill="#F3B58A" stroke="#222222" stroke-width="1.5"/>
+<path d="M 195 330 A 105 105 0 0 1 405 330 Z" fill="#F6D36B" stroke="#222222" stroke-width="1.5"/>
+<line x1="30.0" y1="330.0" x2="570.0" y2="330.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M 391.7 229.1 L 449.9 188.4 Q 487.2 198.9 484.3 237.6 L 426.2 278.3" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<line x1="461.1" y1="253.9" x2="426.2" y2="278.3" stroke="#DD0035" stroke-width="2.5"/><path d="M 431.5 268.7 L 426.2 278.3 L 437.0 276.5 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 270.0 197.0 L 270.0 126.0 Q 300.0 101.5 330.0 126.0 L 330.0 197.0" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<line x1="330.0" y1="154.4" x2="330.0" y2="197.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 325.2 187.1 L 330.0 197.0 L 334.8 187.1 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<path d="M 173.8 278.3 L 115.7 237.6 Q 112.8 198.9 150.1 188.4 L 208.3 229.1" fill="none" stroke="#DD0035" stroke-width="2.5"/>
+<line x1="173.4" y1="204.7" x2="208.3" y2="229.1" stroke="#DD0035" stroke-width="2.5"/><path d="M 197.4 227.4 L 208.3 229.1 L 202.9 219.5 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="300.0" y1="78.0" x2="300.0" y2="100.0" stroke="#FFFFFF" stroke-width="5"/>
+<line x1="296.0" y1="78.0" x2="296.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="304.0" y1="78.0" x2="304.0" y2="100.0" stroke="#222222" stroke-width="1.5"/>
+<text x="240.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">plate</text>
+<text x="360.0" y="66.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">plate</text>
+<line x1="632.0" y1="224.0" x2="530.9" y2="246.5" stroke="#222222" stroke-width="1.2"/>
+<circle cx="530.9" cy="246.5" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="640.0" y="230.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">W</text>
+<line x1="632.0" y1="284.0" x2="475.0" y2="270.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="475.0" cy="270.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="640.0" y="290.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">X</text>
+<line x1="632.0" y1="324.0" x2="340.0" y2="290.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="340.0" cy="290.0" r="2.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="640.0" y="330.0" fill="#222222" stroke="none" text-anchor="start" font-size="20" font-weight="700">Y</text>
+</svg>

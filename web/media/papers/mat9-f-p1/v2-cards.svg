@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="210" viewBox="0 0 640 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="640" height="210" fill="#fff"/>
+<rect x="170.0" y="22.0" width="56.0" height="72.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="198.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">2</text>
+<rect x="250.0" y="22.0" width="56.0" height="72.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="278.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">3</text>
+<rect x="330.0" y="22.0" width="56.0" height="72.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="358.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">5</text>
+<rect x="410.0" y="22.0" width="56.0" height="72.0" rx="8" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<text x="438.0" y="70.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="700">7</text>
+<rect x="92.0" y="130.0" width="40.0" height="44.0" rx="5" fill="#FFFFFF" stroke="#0149AF" stroke-width="2.5"/>
+<text x="140.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="26" font-weight="400">(x +</text>
+<rect x="202.0" y="130.0" width="40.0" height="44.0" rx="5" fill="#FFFFFF" stroke="#0149AF" stroke-width="2.5"/>
+<text x="250.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="26" font-weight="400">)  =</text>
+<rect x="310.0" y="130.0" width="40.0" height="44.0" rx="5" fill="#FFFFFF" stroke="#0149AF" stroke-width="2.5"/>
+<text x="356.0" y="160.0" fill="#222222" stroke="none" text-anchor="start" font-size="26" font-weight="400">x  −</text>
+<rect x="412.0" y="130.0" width="40.0" height="44.0" rx="5" fill="#FFFFFF" stroke="#0149AF" stroke-width="2.5"/>
+</svg>

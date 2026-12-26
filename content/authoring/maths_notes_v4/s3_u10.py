@@ -61,7 +61,7 @@ NOTES[(10, "10.1")] = L(
       "Division undoes multiplication.",
       "Use doubles and near facts."),
     stops=[
-        (0, mcq("m3u10s1k01", "Before you read on: is Ana right?", [("yes", True, ""), ("no", False, "")], "", "")),
+        (0, mcq("m3u10s1k01", "Ana says: “7 × 5 is 35. So 35 ÷ 5 must be 7!” Is Ana right?", [("yes", True, ""), ("no", False, "Count in fives: 5, 10, 15, 20, 25, 30, 35. How many fives is that?")], "How many groups of 5 are in 35?", "7 groups of 5 make 35. So 35 shared into groups of 5 makes 7 groups: 35 ÷ 5 = 7.")),
         (4, num("m3u10s1k02", "36 ÷ 4?", 9, "", "")),
         (9, num("m3u10s1k03", "9 × 9?", 81, "", "")),
         (14, num("m3u10s1k04", "Quick check: 24 ÷ 6?", 4, "", "")),
@@ -160,7 +160,7 @@ NOTES[(10, "10.2")] = L(
       "Multiples of 5 end in 0 or 5; of 10 end in 0.",
       "Look at the last digit."),
     stops=[
-        (0, mcq("m3u10s2k01", "Before you read on: numbers that can always be paired are…", [("even", True, ""), ("odd", False, "")], "", "")),
+        (0, mcq("m3u10s2k01", "Before you go on: numbers that can always be paired are…", [("even", True, ""), ("odd", False, "")], "", "")),
         (4, OE("m3u10s2k02", "347 is…", True)),
         (9, mcq("m3u10s2k03", "Is 235 a multiple of 5?", [("yes", True, ""), ("no", False, "")], "", "")),
         (14, OE("m3u10s2k04", "Quick check: 41 is…", True)),
@@ -259,7 +259,7 @@ NOTES[(10, "10.3")] = L(
       "Split tens and ones; multiply both.",
       "Estimate to check."),
     stops=[
-        (0, num("m3u10s3k01", "Before you read on: stickers altogether?", 92, "", "")),
+        (0, num("m3u10s3k01", "A sticker book has 4 pages with 23 stickers on each page. How many stickers are there altogether?", 92, "Split 23 into 20 and 3. Multiply both by 4.", "4 × 20 = 80 and 4 × 3 = 12: 92 stickers.", errs=[(27, "That is 23 + 4. There are 23 stickers on each page."), (82, "4 × 3 = 12. Do not forget the new ten.")])),
         (4, num("m3u10s3k02", "23 × 10?", 230, "", "")),
         (9, num("m3u10s3k03", "18 × 5?", 90, "", "")),
         (14, num("m3u10s3k04", "Quick check: 23 × 4?", 92, "", "")),

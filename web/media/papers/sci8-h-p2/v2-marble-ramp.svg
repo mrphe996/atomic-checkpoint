@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="290" viewBox="0 0 740 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="740" height="290" fill="#fff"/>
+<polygon points="40.0,230.0 200.0,230.0 40.0,110.0" fill="#E9D3B0" stroke="#222222" stroke-width="2"/>
+<circle cx="62.0" cy="112.0" r="11.0" fill="#9EC3EC" stroke="#222222" stroke-width="2"/>
+<line x1="48.0" y1="128.0" x2="74.0" y2="104.0" stroke="#DD0035" stroke-width="2"/>
+<text x="30.0" y="98.0" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">release mark</text>
+<rect x="200.0" y="230.0" width="520.0" height="16.0" rx="0" fill="#DCDCDC" stroke="#222222" stroke-width="1.5"/>
+<text x="460.0" y="272.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">floor being tested</text>
+<line x1="200.0" y1="222.0" x2="200.0" y2="218.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="216.0" y1="222.0" x2="216.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="232.0" y1="222.0" x2="232.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="248.0" y1="222.0" x2="248.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="264.0" y1="222.0" x2="264.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="280.0" y1="222.0" x2="280.0" y2="224.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="296.0" y1="222.0" x2="296.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="312.0" y1="222.0" x2="312.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="328.0" y1="222.0" x2="328.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="344.0" y1="222.0" x2="344.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="360.0" y1="222.0" x2="360.0" y2="218.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="376.0" y1="222.0" x2="376.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="392.0" y1="222.0" x2="392.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="408.0" y1="222.0" x2="408.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="424.0" y1="222.0" x2="424.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="440.0" y1="222.0" x2="440.0" y2="224.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="456.0" y1="222.0" x2="456.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="472.0" y1="222.0" x2="472.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="488.0" y1="222.0" x2="488.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="504.0" y1="222.0" x2="504.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="520.0" y1="222.0" x2="520.0" y2="218.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="536.0" y1="222.0" x2="536.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="552.0" y1="222.0" x2="552.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="568.0" y1="222.0" x2="568.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="584.0" y1="222.0" x2="584.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="600.0" y1="222.0" x2="600.0" y2="224.0" stroke="#222222" stroke-width="1.5"/>
+<line x1="616.0" y1="222.0" x2="616.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="632.0" y1="222.0" x2="632.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="648.0" y1="222.0" x2="648.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="664.0" y1="222.0" x2="664.0" y2="227.0" stroke="#222222" stroke-width="1.2"/>
+<line x1="680.0" y1="222.0" x2="680.0" y2="218.0" stroke="#222222" stroke-width="1.5"/>
+<text x="200.0" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">0 m</text>
+<text x="360.0" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">1 m</text>
+<text x="520.0" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">2 m</text>
+<text x="680.0" y="208.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">3 m</text>
+<circle cx="620.0" cy="90.0" r="30.0" fill="#fff" stroke="#222222" stroke-width="2"/>
+<rect x="613.0" y="52.0" width="14.0" height="8.0" rx="2" fill="#BDBDBD" stroke="#222222" stroke-width="1.5"/>
+<line x1="620.0" y1="90.0" x2="620.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<line x1="620.0" y1="90.0" x2="634.0" y2="98.0" stroke="#222222" stroke-width="2"/>
+<text x="620.0" y="140.0" fill="#222222" stroke="none" text-anchor="middle" font-size="13" font-weight="400">stopwatch</text>
+</svg>

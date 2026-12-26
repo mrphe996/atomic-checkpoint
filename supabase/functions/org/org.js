@@ -24,7 +24,7 @@ export async function handle(auth, body, env, f = fetch) {
   const me = await u.json();
   const H = { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' };
   const db = async (p, o = {}) => { const r = await f(`${url}/rest/v1/${p}`, { method: o.method || 'GET', headers: { ...H, Prefer: o.prefer || 'return=representation' }, body: o.body ? JSON.stringify(o.body) : undefined });
-    if (!r.ok) throw new Error(`db ${r.status}`); return r.status === 204 ? null : r.json(); };
+    if (!r.ok) throw new Error(`db ${r.status}`); return r.status === 204 || o.prefer === 'return=minimal' ? null : r.json(); };   // minimal: 201 with an empty body
   const authApi = (p, method, b) => f(`${url}/auth/v1/admin/users${p}`, { method, headers: H, body: b ? JSON.stringify(b) : undefined });
   const newLogin = async (email, meta) => { const pw = password(); const r = await authApi('', 'POST', { email, password: pw, email_confirm: true, user_metadata: meta });
     const j = await r.json().catch(() => ({})); if (!r.ok) return { error: r.status === 422 || /already/i.test(JSON.stringify(j)) ? 'email_taken' : 'login_failed' }; return { id: j.id, password: pw }; };
@@ -68,6 +68,7 @@ export async function handle(auth, body, env, f = fetch) {
     if (!active) return [409, { error: 'licence_ended' }];
     const cls = (await db(`org_classes?id=eq.${Number(b.class_id)}&org_id=eq.${org.id}&select=*`))[0]; if (!cls) return [400, { error: 'bad_class' }];
     const names = (Array.isArray(b.names) ? b.names : []).map(x => String(x || '').trim().replace(/\s+/g, ' ')).filter(x => x.length >= 2);
+    if (b.consent !== true) return [400, { error: 'consent_first' }];   // the school has the parents' written yes: it answers for that
     if (!names.length || names.length > 100 || names.some(x => x.length > 80 || !username(x))) return [400, { error: 'bad_names' }];
     const existing = await db(`learners?org_id=eq.${org.id}&select=login`);
     if (existing.length + names.length > org.seats) return [409, { error: 'seats_full', free: Math.max(0, org.seats - existing.length) }];
@@ -79,6 +80,8 @@ export async function handle(auth, body, env, f = fetch) {
       await db('learners', { method: 'POST', prefer: 'return=minimal', body: { user_id: l.id, nickname: name.split(' ').pop().slice(0, 24).padEnd(2, '.'), certificate_name: name,
         stage: cls.stage, consent_status: 'not_required', country: org.country, org_id: org.id, class_id: cls.id, login } });
       const lr = (await db(`learners?user_id=eq.${l.id}&select=id`))[0];
+      if (lr) await db('consents', { method: 'POST', prefer: 'return=minimal', body: [['terms', true], ['privacy', true], ['parental_consent', true], ['ai_text', b.ai === true], ['ai_photo', b.ai === true], ['voice', b.ai === true]]
+        .map(([kind, given]) => ({ parent_id: l.id, learner_id: lr.id, kind, given, actor: 'school', who: `${org.name} <${me.email}>`.slice(0, 300), method: 'school', version: String(b.version || '').slice(0, 40) || 'school' })) });
       if (lr) await db('rpc/org_enrol', { method: 'POST', prefer: 'return=minimal', body: { p_learner: lr.id } });
       out.push({ name, login: `${login}@${org.slug}`, password: l.password });
     }

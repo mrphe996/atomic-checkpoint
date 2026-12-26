@@ -45,7 +45,8 @@
       const viewSun = add(S('circle', { cx: VX, cy: VY, r: VR, fill: '#FFD84D', opacity: 0 }));
       const viewMoon = add(S('g'));
       const viewTxt = add(S('text', { x: VX, y: VY + 88, 'text-anchor': 'middle', class: 'xp-sm2', style: 'fill:#fff!important;font-weight:700' }, ''));
-      const ang = () => { let a = Math.atan2(moon.y - CY, moon.x - CX) * 180 / Math.PI; return a; };   // 0 = far side (away from Sun), ±180 = between Sun and Earth
+      const inside = () => Math.hypot(moon.x - CX, moon.y - CY) < OR / 2; let seen = -90;
+      const ang = () => inside() ? seen : seen = Math.atan2(moon.y - CY, moon.x - CX) * 180 / Math.PI;   // 0 = far side (away from Sun), ±180 = between Sun and Earth; over Earth there is no side, and the middle counted as 0: a lunar eclipse (XP-MIDDLE-01)
       function phaseDisc(f, col) {   // lit fraction f (0 new – 1 full), lit on the right when waxing
         const r = VR * .8, k = Math.abs(1 - 2 * f), big = f > .5;
         return [S('circle', { cx: VX, cy: VY, r, fill: '#2A2F45' }), f > .02 ? S('path', { d: `M${VX} ${VY - r}A${r} ${r} 0 0 1 ${VX} ${VY + r}A${r * k} ${r} 0 0 ${big ? 1 : 0} ${VX} ${VY - r}z`, fill: col }) : S('g')];
@@ -64,6 +65,7 @@
       function frame() { const k = view(); if (k !== last) last = k; raf = requestAnimationFrame(frame); }
       raf = requestAnimationFrame(frame);
       const orbitT = K.target(null, [CX - OR - 60, CY - OR - 60, 2 * OR + 120, 2 * OR + 120], { label: 'the Moon’s orbit', accept: it => it.kind === 'moon', take: async it => {
+        if (inside()) return api.slip('The Moon goes on its orbit – the dashed circle – not on Earth.'), false;
         const a = ang() * Math.PI / 180; it.place(CX + Math.cos(a) * OR, CY + Math.sin(a) * OR); it.home = [it.x, it.y]; tone('clink');
         const k = view();
         if (k === 'full') api.done('full', 'The Moon is on the far side of Earth, so we see its whole sunlit face.');

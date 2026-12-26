@@ -66,10 +66,10 @@ NOTES[(12, "12.1")] = L(
       "Use the same units in every part.",
       "In a : b, the first part is a/(a + b) of the total."),
     stops=[
-        (0, short("m7u12s1k01", "Before you read on: simplify 6 tins yellow : 4 tins blue.", ["3:2", "3 : 2"], "Divide both by 2.", "3 : 2.")),
-        (4, short("m7u12s1k02", "Simplify 14 : 35.", ["2:5", "2 : 5"], "", "2 : 5.")),
-        (9, short("m7u12s1k03", "Simplify 6 : 9 : 12.", ["2:3:4", "2 : 3 : 4"], "", "2 : 3 : 4.")),
-        (14, short("m7u12s1k04", "Quick check: simplify 80 cm : 1.2 m.", ["2:3", "2 : 3"], "1.2 m = 120 cm.", "2 : 3.")),
+        (0, short("m7u12s1k01", "Before you go on: a decorator mixes 6 tins of yellow paint with 4 tins of blue paint. What is the simplest ratio of yellow to blue? Write it like 5 : 1.", ["3:2", "3 : 2"], "Divide both by 2.", "Divide both by 2: 3 : 2.")),
+        (4, short("m7u12s1k02", "Simplify 14 : 35.", ["2:5", "2 : 5"], "What is the highest common factor of 14 and 35?", "Divide both by 7: 2 : 5.")),
+        (9, short("m7u12s1k03", "Simplify 6 : 9 : 12.", ["2:3:4", "2 : 3 : 4"], "What is the highest common factor of 6, 9 and 12?", "Divide every part by 3: 2 : 3 : 4.")),
+        (14, short("m7u12s1k04", "Quick check: simplify 80 cm : 1.2 m.", ["2:3", "2 : 3"], "1.2 m = 120 cm.", "80 : 120, and divide both by 40: 2 : 3.")),
     ],
     practice={
         "req": [
@@ -168,7 +168,7 @@ NOTES[(12, "12.2")] = L(
       "If you know the difference, use the difference in parts.",
       "Check the shares add up to the total."),
     stops=[
-        (0, num("m7u12s2k01", "Before you read on: $400 shared 3 : 2. How much does Amira (3 parts) get ($)?", 240, "5 parts → 1 part = 80.", "240.", errs=[(133.33, "Divide by 5 parts, not 3.")])),
+        (0, num("m7u12s2k01", "Before you go on: $400 shared 3 : 2. How much does Amira (3 parts) get ($)?", 240, "5 parts → 1 part = 80.", "240.", errs=[(133.33, "Divide by 5 parts, not 3.")])),
         (4, num("m7u12s2k02", "Share 30 in the ratio 1 : 4. Smaller share?", 6, "", "6.")),
         (9, num("m7u12s2k03", "Red : blue = 2 : 5. There are 14 red. How many blue?", 35, "1 part = 7.", "35.")),
         (14, num("m7u12s2k04", "Quick check: share 100 in 3 : 7. Larger share?", 70, "", "70.")),
@@ -271,7 +271,7 @@ NOTES[(12, "12.3")] = L(
       "To compare value, find the price for the same amount.",
       "Fixed charges mean the quantities are NOT in direct proportion."),
     stops=[
-        (0, num("m7u12s3k01", "Before you read on: flour for 10 people (4 people need 200 g)?", 500, "Find 1 person first.", "50 × 10 = 500 g.", errs=[(206, "Multiply, don't add.")])),
+        (0, num("m7u12s3k01", "Before you go on: flour for 10 people (4 people need 200 g)?", 500, "Find 1 person first.", "50 × 10 = 500 g.", errs=[(206, "Multiply, don't add.")])),
         (4, num("m7u12s3k02", "3 kg of rice costs $4.50. Cost of 7 kg ($)?", 10.5, "", "1.50 × 7 = 10.50.")),
         (9, num("m7u12s3k03", "A car uses 6 litres of fuel for 80 km. How many litres for 200 km?", 15, "", "15.")),
         (14, mcq("m7u12s3k04", "Quick check: better value?", [("500 g for $2", True, "$0.40 per 100 g."), ("300 g for $1.50", False, "$0.50 per 100 g.")], "", "")),

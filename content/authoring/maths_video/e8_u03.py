@@ -224,7 +224,7 @@ PLAN = {
     meaning="We use the present continuous passive for things that are happening or changing now, or that are planned for the near future.",
     cues=[("Is or are, plus being, plus past participle.", "is **being added**"),
           ("It can also talk about future plans.", "A new course **is being introduced** next term.")],
-    timeline=dict(marks=[(0.5, "now", "#2F6FEB", "dot")], say=[
+    timeline=dict(marks=[(1, "now", "#2F6FEB", "dot")], say=[
         ("The change is in progress now.", "Lessons are being added this term."),
         ("It started before now and hasn't finished.", "in progress")]),
     form=[("Is being plus past participle.", "A club **is being started**."),

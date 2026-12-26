@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="390" viewBox="0 0 680 390" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="390" fill="#fff"/>
+<line x1="40.0" y1="372.0" x2="640.0" y2="372.0" stroke="#222222" stroke-width="2.5"/>
+<rect x="290.0" y="130.0" width="100.0" height="34.0" rx="12" fill="#D6D6D6" stroke="#222222" stroke-width="2.5"/>
+<line x1="290.0" y1="142.0" x2="210.0" y2="130.0" stroke="#222222" stroke-width="5"/>
+<line x1="390.0" y1="142.0" x2="470.0" y2="130.0" stroke="#222222" stroke-width="5"/>
+<rect x="203.0" y="114.0" width="14.0" height="18.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<ellipse cx="210.0" cy="110.0" rx="48.0" ry="6.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="463.0" y="114.0" width="14.0" height="18.0" rx="2" fill="#222222" stroke="#222222" stroke-width="1"/>
+<ellipse cx="470.0" cy="110.0" rx="48.0" ry="6.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="282.0" y="176.0" width="36.0" height="28.0" rx="4" fill="#C9CED4" stroke="#222222" stroke-width="2"/>
+<circle cx="300.0" cy="190.0" r="8.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="300.0" y1="164.0" x2="300.0" y2="176.0" stroke="#222222" stroke-width="2"/>
+<line x1="366.0" y1="164.0" x2="366.0" y2="196.0" stroke="#222222" stroke-width="2"/>
+<path d="M 346 196 L 386 196 L 398 256 L 334 256 Z" fill="#F6EBD9" stroke="#222222" stroke-width="2"/>
+<text x="366.0" y="234.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="600">seed</text>
+<line x1="340.0" y1="130.0" x2="340.0" y2="34.0" stroke="#287C34" stroke-width="4"/><path d="M 346.1 46.6 L 340.0 34.0 L 333.9 46.6 Z" fill="#287C34" stroke="#287C34" stroke-width="1"/>
+<line x1="427.0" y1="41.0" x2="342.0" y2="60.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="342.0" cy="60.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="436.0" y="46.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">push of the motors: 80 N</text>
+<line x1="223.0" y1="227.0" x2="286.0" y2="200.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="286.0" cy="200.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="214.0" y="232.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">camera, 1 kg</text>
+<line x1="457.0" y1="175.0" x2="388.0" y2="156.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="388.0" cy="156.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="466.0" y="180.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">drone, 6 kg</text>
+<text x="120.0" y="362.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">ground</text>
+</svg>

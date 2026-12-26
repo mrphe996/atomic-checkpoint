@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="420" viewBox="0 0 620 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="620" height="420" fill="#fff"/>
+<rect x="0.0" y="0.0" width="620.0" height="420.0" rx="0" fill="#EAF2FB" stroke="none" stroke-width="0"/>
+<rect x="0.0" y="340.0" width="620.0" height="80.0" rx="0" fill="#E9DFC8" stroke="none" stroke-width="0"/>
+<text x="560.0" y="405.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">shore</text>
+<text x="560.0" y="36.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">lake</text>
+<path d="M 160.0 50.0 L 460.0 50.0 L 460.0 120.0 L 340.0 120.0 L 340.0 340.0 L 280.0 340.0 L 280.0 120.0 L 160.0 120.0 Z" fill="#F0D9B5" stroke="#222222" stroke-width="2.5"/>
+<text x="310.0" y="38.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">(x + 4)</text>
+<text x="472.0" y="91.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">3</text>
+<text x="352.0" y="236.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="700">(3x + 1)</text>
+<text x="310.0" y="328.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="700">2</text>
+<text x="310.0" y="412.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="13" font-weight="400">All lengths in metres. Not drawn accurately.</text>
+</svg>

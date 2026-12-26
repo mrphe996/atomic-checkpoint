@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="296" viewBox="0 0 600 296" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="296" fill="#fff"/>
+<rect x="140.0" y="20.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 204.0 20.0 L 204.0 84.0 L 140.0 84.0 Z" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="204.0" y="20.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="268.0" y="20.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="332.0" y="20.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="396.0" y="20.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 396.0 20.0 L 460.0 84.0 L 396.0 84.0 Z" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="84.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="204.0" y="84.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="268.0" y="84.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="332.0" y="84.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="396.0" y="84.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="148.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="204.0" y="148.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="268.0" y="148.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="332.0" y="148.0" width="64.0" height="64.0" rx="0" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="396.0" y="148.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="212.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 140.0 212.0 L 204.0 212.0 L 204.0 276.0 Z" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="204.0" y="212.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="268.0" y="212.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="332.0" y="212.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<rect x="396.0" y="212.0" width="64.0" height="64.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<path d="M 396.0 212.0 L 460.0 212.0 L 396.0 276.0 Z" fill="#5B8FD9" stroke="#222222" stroke-width="1.5"/>
+<rect x="140.0" y="20.0" width="320.0" height="256.0" rx="0" fill="none" stroke="#222222" stroke-width="3"/>
+</svg>

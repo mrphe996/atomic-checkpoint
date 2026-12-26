@@ -10,7 +10,8 @@ def t12(id, prompt, h, m, hint, reason, **kw):
     """a 12-hour digital time like 3:25"""
     s = f"{h}:{m:02d}"
     rx = rf"/^\s*0?{h}\s*[:.]\s*{m:02d}\s*(a\.?m\.?|p\.?m\.?)?\s*$/i"
-    return short(id, prompt + " Write it like 4:05.", [s, rx], hint, reason, skill="Application", **kw)
+    like = next(t for t in ("4:05", "8:25", "2:50") if not set(t.split(":")) & {str(h), f"{m:02d}"})   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rx], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================
@@ -71,10 +72,10 @@ NOTES[(8, "8.1")] = L(
       "Hour hand shows the hour it has passed.",
       "a.m. morning; p.m. afternoon/evening."),
     stops=[
-        (0, t12("m3u08s1k01", "Before you read on: the time?", 9, 25, "", "")),
+        (0, t12("m3u08s1k01", "What time does the clock show?", 9, 25, "The short hand is just past 9. Count in fives round to the long hand.", "The long hand on 5 means 25 minutes, and the short hand is past 9: it is 9:25.", mis=[[["9:05", "9.05"], "The long hand is on 5. Each number is 5 minutes, so count in fives."]], fig={'kind': 'clock', 'h': 9, 'm': 25})),
         (4, mcq("m3u08s1k02", "School at 9:25 is…", [("a.m.", True, ""), ("p.m.", False, "")], "", "")),
-        (9, t12("m3u08s1k03", "Twenty to six?", 5, 40, "", "")),
-        (14, t12("m3u08s1k04", "Quick check: minute hand on 2, hour hand past 10?", 10, 10, "", "")),
+        (9, t12("m3u08s1k03", "Write “twenty to six” as a time.", 5, 40, "It is 20 minutes before 6 o’clock.", "60 − 20 = 40, so it is 40 minutes past 5: 5:40.")),
+        (14, t12("m3u08s1k04", "Quick check: the minute hand is on 2 and the hour hand is just past 10. What time is it?", 10, 10, "The short hand shows the hour. For the long hand, count in fives.", "The short hand is just past 10, and the long hand on 2 means 10 minutes: 10:10.")),
     ],
     practice={
         "req": [
@@ -169,7 +170,7 @@ NOTES[(8, "8.2")] = L(
       "12 months = 1 year.",
       "Months have 28–31 days."),
     stops=[
-        (0, num("m3u08s2k01", "Before you read on: days until Leo's birthday?", 14, "", "")),
+        (0, num("m3u08s2k01", "Today is 3 May. Leo's birthday is on 17 May. How many days is it until Leo's birthday?", 14, "Count on from 3 to 17.", "17 − 3 = 14 days.", errs=[(15, "Do not count today. The first day is 4 May.")])),
         (4, num("m3u08s2k02", "Hours in a day?", 24, "", "")),
         (9, num("m3u08s2k03", "28 days in weeks?", 4, "", "")),
         (14, num("m3u08s2k04", "Quick check: days in January?", 31, "", "")),

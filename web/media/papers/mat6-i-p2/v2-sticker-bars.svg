@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="290" viewBox="0 0 700 290" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="700" height="290" fill="#fff"/>
+<text x="128.0" y="143.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">Emil</text>
+<rect x="150.0" y="110.0" width="60.0" height="54.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="210.0" y="110.0" width="60.0" height="54.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<rect x="270.0" y="110.0" width="60.0" height="54.0" rx="0" fill="#D9EED9" stroke="#287C34" stroke-width="2.5"/>
+<text x="128.0" y="233.0" fill="#222222" stroke="none" text-anchor="end" font-size="18" font-weight="700">Rosa</text>
+<rect x="150.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="210.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="270.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="330.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="390.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="450.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="510.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<rect x="570.0" y="200.0" width="60.0" height="54.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="2.5"/>
+<path d="M 333 178 L 333 162 L 627 162 L 627 178" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="480.0" y="152.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="600">40 more stickers</text>
+<line x1="330.0" y1="96.0" x2="330.0" y2="268.0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 5"/>
+</svg>

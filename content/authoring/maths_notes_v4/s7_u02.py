@@ -74,7 +74,7 @@ NOTES[(2, "2.1")] = L(
       "'4 less than n' is n − 4; brackets show what is done first.",
       "Equivalent expressions are equal for every value of the letter."),
     stops=[
-        (0, mcq("m7u02s1k01", "Before you read on: 3 boxes of n pencils and 2 loose pencils. Which shows the total?", [("3n + 2", True, "3 lots of n, plus 2."), ("5n", False, "The 2 loose pencils are not boxes."),
+        (0, mcq("m7u02s1k01", "Before you go on: 3 boxes of n pencils and 2 loose pencils. Which shows the total?", [("3n + 2", True, "3 lots of n, plus 2."), ("5n", False, "The 2 loose pencils are not boxes."),
                                                                                                           ("3 + n + 2", False, "There are 3 BOXES of n."), ("32n", False, "")], "3 boxes → 3 × n.", "3n + 2.")),
         (4, mcq("m7u02s1k02", "Which means 'double y, then add 9'?", [("2y + 9", True, ""), ("2(y + 9)", False, "That adds 9 first."), ("y² + 9", False, "Double means × 2.")], "Double first.", "2y + 9.")),
         (10, expr("m7u02s1k03", "Write an expression for 'p shared equally between 4, then add 1'.", "p/4+1", "Divide first, then add.", "p/4 + 1.", vars="p", lhs=None)),
@@ -185,7 +185,7 @@ NOTES[(2, "2.2")] = L(
       "2m² squares only m; (2m)² squares 2m.",
       "To derive a formula, write the rule in words first, then in letters."),
     stops=[
-        (0, num("m7u02s2k01", "Before you read on: $12 a month plus $0.10 per text. Bill for 50 texts (dollars)?", 17, "50 × 0.10, then add 12.", "5 + 12 = 17.", errs=[(62, "Each text is $0.10, not $1."), (5, "Add the $12 monthly charge.")])),
+        (0, num("m7u02s2k01", "Before you go on: $12 a month plus $0.10 per text. Bill for 50 texts (dollars)?", 17, "50 × 0.10, then add 12.", "5 + 12 = 17.", errs=[(62, "Each text is $0.10, not $1."), (5, "Add the $12 monthly charge.")])),
         (4, num("m7u02s2k02", "Find 2a + 7 when a = 9.", 25, "", "18 + 7 = 25.", errs=[(36, "2 × 9 + 7, not 2 × (9 + 7) + …")])),
         (9, num("m7u02s2k03", "Find xy − 5 when x = 3 and y = 7.", 16, "xy means x × y.", "21 − 5 = 16.", errs=[(32, "xy is x × y, not '37'.")])),
         (15, num("m7u02s2k04", "Quick check: use v = u + 10t to find v when u = 4 and t = 3.", 34, "Multiply first.", "4 + 30 = 34.", errs=[(42, "10t is 10 × 3 = 30; add u after.")])),
@@ -294,7 +294,7 @@ NOTES[(2, "2.3")] = L(
       "Unlike terms (x and y, x and x²) stay separate.",
       "Check by substituting numbers."),
     stops=[
-        (0, expr("m7u02s3k01", "Before you read on: 3 red (x cm) + 2 blue (y cm) + 1 red brick. Write the total length simply.", "4x+2y", "Count the red bricks.", "3x + 2y + x = 4x + 2y.", vars="xy", lhs=None)),
+        (0, expr("m7u02s3k01", "Before you go on: 3 red (x cm) + 2 blue (y cm) + 1 red brick. Write the total length simply.", "4x+2y", "Count the red bricks.", "3x + 2y + x = 4x + 2y.", vars="xy", lhs=None)),
         (4, expr("m7u02s3k02", "Simplify 7y − 2y + y.", "6y", "", "6y.", vars="y", lhs=None)),
         (10, expr("m7u02s3k03", "Simplify 2a + 5 + 3a − 1.", "5a+4", "", "5a + 4.", vars="a", lhs=None)),
         (15, expr("m7u02s3k04", "Quick check: simplify 6x + 2y − 4x − 5y.", "2x-3y", "", "2x − 3y.", vars="xy", lhs=None)),
@@ -402,7 +402,7 @@ NOTES[(2, "2.4")] = L(
       "a(a + 4) = a² + 4a.",
       "Expand each bracket, then collect like terms; check with a number."),
     stops=[
-        (0, expr("m7u02s4k01", "Before you read on: 4 packs, each with n pens and 3 pencils. Write the total without brackets.", "4n+12", "4 lots of n and 4 lots of 3.", "4n + 12.", vars="n", lhs=None)),
+        (0, expr("m7u02s4k01", "Before you go on: 4 packs, each with n pens and 3 pencils. Write the total without brackets.", "4n+12", "4 lots of n and 4 lots of 3.", "4n + 12.", vars="n", lhs=None)),
         (4, expr("m7u02s4k02", "Expand 2(x + 9).", "2x+18", "", "2x + 18.", vars="x", lhs=None, must=["^[^()]*$"])),
         (9, expr("m7u02s4k03", "Expand 8(3 − p).", "24-8p", "", "24 − 8p.", vars="p", lhs=None, must=["^[^()]*$"])),
         (14, expr("m7u02s4k04", "Quick check: expand and simplify 3(y + 2) + y.", "4y+6", "", "3y + 6 + y = 4y + 6.", vars="y", lhs=None, must=["^[^()]*$"])),
@@ -509,11 +509,11 @@ NOTES[(2, "2.5")] = L(
       "Write each step on a new line, e.g. 3x + 5 − 5 = 20 − 5.",
       "Construct an equation from words by choosing a letter for the unknown."),
     stops=[
-        (0, num("m7u02s5k01", "Before you read on: 2 bags of x marbles and 5 marbles balance 13 marbles. How many in each bag?", 4, "Take the 5 off both sides first.", "13 − 5 = 8, 8 ÷ 2 = 4.",
+        (0, num("m7u02s5k01", "Before you go on: 2 bags of x marbles and 5 marbles balance 13 marbles. How many in each bag?", 4, "Take the 5 off both sides first.", "13 − 5 = 8, 8 ÷ 2 = 4.",
                 errs=[(9, "(13 + 5) ÷ 2? Take the 5 away, don't add."), (6.5, "Remove the 5 loose marbles first.")])),
         (4, num("m7u02s5k02", "Solve 5x = 45.", 9, "Divide both sides by 5.", "x = 9.", errs=[(40, "Undo × 5 by dividing.")])),
         (9, num("m7u02s5k03", "Solve 2m + 7 = 19.", 6, "Subtract 7, then divide by 2.", "2m = 12, m = 6.", errs=[(13, "Divide after subtracting 7.")])),
-        (14, num("m7u02s5k04", "Quick check: solve y/4 − 1 = 5.", 24, "Add 1, then multiply by 4.", "y/4 = 6, y = 24.", errs=[(16, "Add 1 first: 6 × 4 = 24.")])),
+        (14, num("m7u02s5k04", "Quick check: solve y/4 − 1 = 5.", 24, "Add 1, then multiply by 4.", "y/4 = 6, y = 24.", errs=[(16, "Add 1 first, do not take it away. Then multiply by 4.")])),
     ],
     practice={
         "req": [
@@ -621,7 +621,7 @@ NOTES[(2, "2.6")] = L(
       "a < x < b means x is between a and b.",
       "List integers carefully: the boundary values are left out."),
     stops=[
-        (0, mcq("m7u02s6k01", "Before you read on: you must be taller than 120 cm. Can someone who is exactly 120 cm go on?", [("No", True, "Exactly 120 is not taller than 120."), ("Yes", False, "'Taller than' leaves out 120 itself.")],
+        (0, mcq("m7u02s6k01", "Before you go on: you must be taller than 120 cm. Can someone who is exactly 120 cm go on?", [("No", True, "Exactly 120 is not taller than 120."), ("Yes", False, "'Taller than' leaves out 120 itself.")],
                 "Is 120 taller than 120?", "No.")),
         (4, mcq("m7u02s6k02", "Which number satisfies x < −2?", [("−5", True, ""), ("−2", False, "−2 is not less than −2."), ("0", False, ""), ("−1", False, "−1 > −2.")], "", "−5.")),
         (9, num("m7u02s6k03", "How many integers satisfy −2 < x < 3?", 4, "List them.", "−1, 0, 1, 2.", errs=[(6, "−2 and 3 are not included."), (5, "List: −1, 0, 1, 2.")])),

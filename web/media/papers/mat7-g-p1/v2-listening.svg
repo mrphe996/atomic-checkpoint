@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="660" height="400" fill="#fff"/>
+<line x1="90.0" y1="330.0" x2="610.0" y2="330.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="335.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">0</text>
+<line x1="90.0" y1="308.3" x2="610.0" y2="308.3" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="286.7" x2="610.0" y2="286.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="291.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">10</text>
+<line x1="90.0" y1="265.0" x2="610.0" y2="265.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="243.3" x2="610.0" y2="243.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="248.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">20</text>
+<line x1="90.0" y1="221.7" x2="610.0" y2="221.7" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="200.0" x2="610.0" y2="200.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="205.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">30</text>
+<line x1="90.0" y1="178.3" x2="610.0" y2="178.3" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="156.7" x2="610.0" y2="156.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="161.7" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">40</text>
+<line x1="90.0" y1="135.0" x2="610.0" y2="135.0" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="113.3" x2="610.0" y2="113.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="118.3" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">50</text>
+<line x1="90.0" y1="91.7" x2="610.0" y2="91.7" stroke="#F1F1F1" stroke-width="1"/>
+<line x1="90.0" y1="70.0" x2="610.0" y2="70.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="82.0" y="75.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">60</text>
+<rect x="106.0" y="135.0" width="34.0" height="195.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="144.0" y="156.7" width="34.0" height="173.3" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="142.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Mon</text>
+<rect x="210.0" y="200.0" width="34.0" height="130.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="248.0" y="91.7" width="34.0" height="238.3" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="246.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Tue</text>
+<rect x="314.0" y="113.3" width="34.0" height="216.7" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="352.0" y="135.0" width="34.0" height="195.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="350.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Wed</text>
+<rect x="418.0" y="243.3" width="34.0" height="86.7" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="456.0" y="113.3" width="34.0" height="216.7" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="454.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Thu</text>
+<rect x="522.0" y="156.7" width="34.0" height="173.3" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<rect x="560.0" y="178.3" width="34.0" height="151.7" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="558.0" y="352.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400">Fri</text>
+<line x1="90.0" y1="330.0" x2="610.0" y2="330.0" stroke="#222222" stroke-width="2"/>
+<line x1="90.0" y1="330.0" x2="90.0" y2="70.0" stroke="#222222" stroke-width="2"/>
+<text x="350.0" y="380.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">day</text>
+<text x="44.0" y="200.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400" transform="rotate(-90 44.0 200.0)">minutes listened</text>
+<rect x="210.0" y="24.0" width="20.0" height="16.0" rx="0" fill="#DCE6F7" stroke="#0149AF" stroke-width="1.5"/>
+<text x="238.0" y="37.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">Sina</text>
+<rect x="350.0" y="24.0" width="20.0" height="16.0" rx="0" fill="#FDE3D2" stroke="#F08A4B" stroke-width="1.5"/>
+<text x="378.0" y="37.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">Leilani</text>
+</svg>

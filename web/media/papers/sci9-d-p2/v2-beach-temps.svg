@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="420" fill="#fff"/>
+<rect x="30.0" y="30.0" width="660.0" height="170.0" rx="6" fill="#F5F8FD" stroke="#222222" stroke-width="1.5"/>
+<text x="50.0" y="58.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">14:00</text>
+<rect x="31.0" y="150.0" width="330.0" height="49.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<path d="M 360 199 L 360 150 Q 400 138 460 134 L 689 134 L 689 199 Z" fill="#EAD9BF" stroke="#222222" stroke-width="1.5"/>
+<line x1="31.0" y1="150.0" x2="360.0" y2="150.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="195.0" y="182.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">sea 24 °C</text>
+<text x="575.0" y="175.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">land 32 °C</text>
+<circle cx="620.0" cy="75.0" r="18.0" fill="#FFF3C8" stroke="#F08A4B" stroke-width="2"/>
+<rect x="30.0" y="230.0" width="660.0" height="170.0" rx="6" fill="#E6E9F0" stroke="#222222" stroke-width="1.5"/>
+<text x="50.0" y="258.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="700">03:00</text>
+<rect x="31.0" y="350.0" width="330.0" height="49.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<path d="M 360 399 L 360 350 Q 400 338 460 334 L 689 334 L 689 399 Z" fill="#EAD9BF" stroke="#222222" stroke-width="1.5"/>
+<line x1="31.0" y1="350.0" x2="360.0" y2="350.0" stroke="#0149AF" stroke-width="1.5"/>
+<text x="195.0" y="382.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">sea 23 °C</text>
+<text x="575.0" y="375.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">land 18 °C</text>
+<path d="M 620 257 A 18 18 0 1 0 638 293 A 14 14 0 1 1 620 257 Z" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.5"/>
+</svg>

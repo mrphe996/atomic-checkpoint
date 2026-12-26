@@ -9,7 +9,8 @@ INEQ = lambda **k: dict({"kind": "ineq", "min": -5, "max": 5}, **k)
 
 def xy(id, prompt, x, y, hint, reason, **kw):
     s = f"x = {x}, y = {y}"
-    return short(id, prompt + " Write it like x = 2, y = 3.", [s, rf"/^\s*x\s*=\s*{x}\s*[,;and ]+\s*y\s*=\s*{y}\s*$/".replace("-", "[-−]")], hint, reason, skill="Application", **kw)
+    like = next(f"x = {a}, y = {b}" for a, b in ((2, 3), (5, 1), (7, 4), (10, 12)) if not {str(a), str(b)} & {str(x).strip("-−"), str(y).strip("-−")})   # an example that gives no part of the answer away (EXAMPLE-ANSWER-01)
+    return short(id, prompt + f" Write it like {like}.", [s, rf"/^\s*x\s*=\s*{x}\s*[,;and ]+\s*y\s*=\s*{y}\s*$/".replace("-", "[-−]")], hint, reason, skill="Application", **kw)
 
 
 # =====================================================================================================
@@ -72,7 +73,7 @@ NOTES[(4, "4.1")] = L(
       "Do the same to both sides.",
       "Check in the original problem."),
     stops=[
-        (0, num("m9u04s1k01", "Before you read on: minutes for equal cost?", 80, "", "")),
+        (0, num("m9u04s1k01", "Plan A costs $20 a month plus $0.10 a minute. Plan B costs $8 a month plus $0.25 a minute. For how many minutes do the two plans cost the same?", 80, "Let m be the minutes: 20 + 0.1m = 8 + 0.25m.", "12 = 0.15m, so m = 80.")),
         (4, num("m9u04s1k02", "Solve 3(2x − 1) = 2(x + 7).", 4.25, "", "")),
         (9, num("m9u04s1k03", "Solve x/2 + x/5 = 14.", 20, "", "")),
         (14, num("m9u04s1k04", "Quick check: solve 2x + 9 = 5x.", 3, "", "")),
@@ -175,7 +176,7 @@ NOTES[(4, "4.2")] = L(
       "Substitution when a letter is given directly.",
       "Check in both equations."),
     stops=[
-        (0, mcq("m9u04s2k01", "Before you read on: muffin price?", [("$3", True, ""), ("$2", False, "")], "", "")),
+        (0, mcq("m9u04s2k01", "At a café, 2 juices and 3 muffins cost $13. 2 juices and 1 muffin cost $7. How much is one muffin?", [("$3", True, ""), ("$2", False, "$2 is the price of a juice. How much more do 2 more muffins cost?")], "What is the difference between the two orders?", "The second order has 2 muffins fewer and costs 13 − 7 = 6 dollars less. So one muffin costs $3.")),
         (4, num("m9u04s2k02", "x + y = 10, x − y = 4. x?", 7, "", "")),
         (9, num("m9u04s2k03", "y = 2x − 1, 3x + y = 14. x?", 3, "", "")),
         (14, num("m9u04s2k04", "Quick check: x + y = 5, x = 1. y?", 4, "", "")),
@@ -277,7 +278,7 @@ NOTES[(4, "4.3")] = L(
       "Open circle < >, closed ≤ ≥.",
       "Check with a value."),
     stops=[
-        (0, num("m9u04s3k01", "Before you read on: maximum boxes?", 22, "", "")),
+        (0, num("m9u04s3k01", "A lift can carry at most 630 kg. A worker weighs 80 kg, and each box weighs 25 kg. What is the largest number of boxes she can take with her?", 22, "80 + 25b must not be more than 630.", "25b ≤ 550, so b ≤ 22.", errs=[(25, "That is 630 ÷ 25. The worker is in the lift, too.")])),
         (4, mcq("m9u04s3k02", "x ≤ 3 on a number line uses …", [("a closed circle", True, ""), ("an open circle", False, "")], "", "")),
         (9, mcq("m9u04s3k03", "−3x < 12 gives …", [("x > −4", True, ""), ("x < −4", False, "")], "", "")),
         (14, num("m9u04s3k04", "Quick check: largest integer with 2x < 9?", 4, "", "")),

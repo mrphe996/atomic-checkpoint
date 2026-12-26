@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="760" height="430" fill="#fff"/>
+<line x1="102.0" y1="400.0" x2="110.0" y2="400.0" stroke="#222222" stroke-width="1.2"/>
+<text x="98.0" y="405.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">1000 m</text>
+<line x1="106.0" y1="386.4" x2="110.0" y2="386.4" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="372.8" x2="110.0" y2="372.8" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="359.2" x2="110.0" y2="359.2" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="345.6" x2="110.0" y2="345.6" stroke="#222222" stroke-width="1.2"/>
+<line x1="102.0" y1="332.0" x2="110.0" y2="332.0" stroke="#222222" stroke-width="1.2"/>
+<text x="98.0" y="337.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">1500 m</text>
+<line x1="106.0" y1="318.4" x2="110.0" y2="318.4" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="304.8" x2="110.0" y2="304.8" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="291.2" x2="110.0" y2="291.2" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="277.6" x2="110.0" y2="277.6" stroke="#222222" stroke-width="1.2"/>
+<line x1="102.0" y1="264.0" x2="110.0" y2="264.0" stroke="#222222" stroke-width="1.2"/>
+<text x="98.0" y="269.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">2000 m</text>
+<line x1="106.0" y1="250.4" x2="110.0" y2="250.4" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="236.8" x2="110.0" y2="236.8" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="223.2" x2="110.0" y2="223.2" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="209.6" x2="110.0" y2="209.6" stroke="#222222" stroke-width="1.2"/>
+<line x1="102.0" y1="196.0" x2="110.0" y2="196.0" stroke="#222222" stroke-width="1.2"/>
+<text x="98.0" y="201.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">2500 m</text>
+<line x1="106.0" y1="182.4" x2="110.0" y2="182.4" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="168.8" x2="110.0" y2="168.8" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="155.2" x2="110.0" y2="155.2" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="141.6" x2="110.0" y2="141.6" stroke="#222222" stroke-width="1.2"/>
+<line x1="102.0" y1="128.0" x2="110.0" y2="128.0" stroke="#222222" stroke-width="1.2"/>
+<text x="98.0" y="133.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">3000 m</text>
+<line x1="106.0" y1="114.4" x2="110.0" y2="114.4" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="100.8" x2="110.0" y2="100.8" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="87.2" x2="110.0" y2="87.2" stroke="#222222" stroke-width="1.2"/>
+<line x1="106.0" y1="73.6" x2="110.0" y2="73.6" stroke="#222222" stroke-width="1.2"/>
+<line x1="102.0" y1="60.0" x2="110.0" y2="60.0" stroke="#222222" stroke-width="1.2"/>
+<text x="98.0" y="65.0" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">3500 m</text>
+<line x1="110.0" y1="400.0" x2="110.0" y2="60.0" stroke="#222222" stroke-width="2"/>
+<text x="36.0" y="230.0" fill="#222222" stroke="none" text-anchor="middle" font-size="14" font-weight="400" transform="rotate(-90 36.0 230.0)">height above sea level</text>
+<path d="M 120.0 400.0 L 230.0 359.2 L 330.0 318.4 L 430.0 250.4 L 510.0 168.8 L 560.0 107.6 L 590.0 73.6 L 630.0 107.6 L 710.0 196.0 L 750.0 264.0 L 750.0 400.0 Z" fill="#D7E8C9" stroke="#222222" stroke-width="2"/>
+<path d="M 510.0 168.8 L 560.0 107.6 L 590.0 73.6 L 630.0 107.6 L 680.0 168.8 Z" fill="#9C9488" stroke="#222222" stroke-width="1.5"/>
+<path d="M 400.0 254.8 L 392.0 272.8 L 408.0 272.8 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 430.0 227.6 L 422.0 245.6 L 438.0 245.6 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 460.0 200.4 L 452.0 218.4 L 468.0 218.4 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 490.0 173.2 L 482.0 191.2 L 498.0 191.2 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 710.0 186.8 L 702.0 204.8 L 718.0 204.8 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 720.0 227.6 L 712.0 245.6 L 728.0 245.6 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 440.0 249.4 L 432.0 267.4 L 448.0 267.4 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<path d="M 470.0 220.8 L 462.0 238.8 L 478.0 238.8 Z" fill="#2F6B33" stroke="#2F6B33" stroke-width="1"/>
+<line x1="280.0" y1="340.8" x2="280.0" y2="332.8" stroke="#6B4A2E" stroke-width="2"/>
+<circle cx="280.0" cy="326.8" r="7.0" fill="#E35B5B" stroke="#2F6B33" stroke-width="1.5"/>
+<line x1="305.0" y1="331.3" x2="305.0" y2="323.3" stroke="#6B4A2E" stroke-width="2"/>
+<circle cx="305.0" cy="317.3" r="7.0" fill="#E35B5B" stroke="#2F6B33" stroke-width="1.5"/>
+<line x1="330.0" y1="323.1" x2="330.0" y2="315.1" stroke="#6B4A2E" stroke-width="2"/>
+<circle cx="330.0" cy="309.1" r="7.0" fill="#E35B5B" stroke="#2F6B33" stroke-width="1.5"/>
+<line x1="260.0" y1="347.6" x2="260.0" y2="339.6" stroke="#6B4A2E" stroke-width="2"/>
+<circle cx="260.0" cy="333.6" r="7.0" fill="#E35B5B" stroke="#2F6B33" stroke-width="1.5"/>
+<rect x="208.0" y="348.6" width="14.0" height="12.0" rx="0" fill="#F3F1EA" stroke="#222222" stroke-width="1.2"/>
+<rect x="228.0" y="343.1" width="14.0" height="12.0" rx="0" fill="#F3F1EA" stroke="#222222" stroke-width="1.2"/>
+<text x="230.0" y="294.8" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">villages and</text>
+<text x="230.0" y="311.8" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">apple orchards</text>
+<text x="520.0" y="257.2" fill="#222222" stroke="none" text-anchor="start" font-size="13" font-weight="400">forest</text>
+<text x="440.0" y="87.2" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">steep bare rock,</text>
+<text x="440.0" y="104.2" fill="#222222" stroke="none" text-anchor="end" font-size="13" font-weight="400">thin soil</text>
+<line x1="446.0" y1="83.2" x2="565.0" y2="134.8" stroke="#222222" stroke-width="1"/>
+</svg>

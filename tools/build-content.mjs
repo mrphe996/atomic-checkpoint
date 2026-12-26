@@ -12,11 +12,12 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
-const G = require('../shared/grade-core.js');
+const G = require('../shared/grade-core.js'), PL = require('../shared/practice-levels.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'content/src');
 // the figure library, loaded the way the browser loads it, so every fig:{kind} in the content is checked
-const FIGLIB = (() => { const win = {}; try { for (const f of ['web/figures.js', 'web/figures2.js', 'web/figures3.js', 'web/figures4.js', 'web/figures5.js', 'web/figures6.js']) { const p = path.join(ROOT, f); if (fs.existsSync(p)) new Function('window', fs.readFileSync(p, 'utf8'))(win); } } catch (e) { console.error('figure library:', e.message); } return win.AtomicFig; })();
+const FIGLIB = (() => { const win = { GradeCore: G };   // figures2.js linegraph reads window.GradeCore.tickEvery
+  try { for (const f of ['web/figures.js', 'web/figures2.js', 'web/figures3.js', 'web/figures4.js', 'web/figures5.js', 'web/figures6.js']) { const p = path.join(ROOT, f); if (fs.existsSync(p)) new Function('window', fs.readFileSync(p, 'utf8'))(win); } } catch (e) { console.error('figure library:', e.message); } return win.AtomicFig; })();
 const ANCHORS = { // label anchors each figure provides (keep in sync with web/figures.js)
   microscope: ['eyepiece', 'objective', 'stage', 'clips', 'diaphragm', 'light', 'coarse', 'fine', 'arm', 'base'],
   plantcell: ['wall', 'membrane', 'cytoplasm', 'nucleus', 'vacuole', 'chloroplast', 'mito'],
@@ -30,13 +31,14 @@ const WRITTEN = q => q.type === 'explain' || q.type === 'para';
 
 export function validate(c) {
   const errs = [], warn = [];
+  const primaryMaths = c.unit && c.unit.stage >= 13 && c.unit.stage <= 16 && c.unit.subject === 'maths';
   const ids = new Set();
   const objs = c.objectives || {};
   const checkQ = (q, where) => {
     const at = `${where} ${q.id}`;
     if (!q.id) errs.push(`${where}: question without id`);
     if (ids.has(q.id)) errs.push(`${at}: duplicate id`); ids.add(q.id);
-    if (!TYPES.includes(q.type)) errs.push(`${at}: unknown type ${q.type}`);
+    if (!TYPES.includes(q.type) && !(primaryMaths && q.type === 'steps')) errs.push(`${at}: unknown type ${q.type}`);
     if (!objs[q.obj]) errs.push(`${at}: objective ${q.obj} not defined`);
     if (!['M', 'H', 'VH'].includes(q.diff)) errs.push(`${at}: difficulty must be M, H or VH (medium to very hard)`);
     if (!q.prompt || q.prompt.length < 8) errs.push(`${at}: prompt missing`);
@@ -67,6 +69,12 @@ export function validate(c) {
       case 'short': if (!Array.isArray(q.accept) || !q.accept.length || !G.answerText(q)) errs.push(`${at}: short answer needs accepted answers (the first plain one is the model)`); break;
       case 'say': if (!q.word || !q.audio) errs.push(`${at}: say needs the word and its audio`); break;
       case 'repeat': if (!Array.isArray(q.segs) || !q.segs.length || q.segs.some(g => !g.audio || !g.text || !g.ask || !(g.accept || []).length)) errs.push(`${at}: listen-and-repeat needs parts with audio, words, a question and answers`); break;
+      case 'steps':
+        if (!primaryMaths) break;
+        if (!Number.isFinite(q.answer) || !Array.isArray(q.model) || !q.model.length ||
+            !Array.isArray(q.methods) || !q.methods.length || q.methods.some(m => !Array.isArray(m) || !m.length || !m.every(Number.isFinite)))
+          errs.push(`${at}: steps needs a numeric answer, worked solution and method values`);
+        break;
       case 'expr': if (!q.expr || !G.exprFn(q.expr)) errs.push(`${at}: expr needs a valid model expression`); break;
       case 'cloze': { const n = (String(q.text || '').match(/\{\d+\}/g) || []).length; if (!n || !Array.isArray(q.blanks) || q.blanks.length !== n || q.blanks.some(b => !b.length)) errs.push(`${at}: cloze needs one accepted-answer list per {n} gap`); break; }
     }
@@ -126,12 +134,18 @@ export function validate(c) {
       const pic = q => ['grid', 'match', 'order'].includes(q.type) || q.fig || q.pic || (q.options || []).some(o => o.e);
       if (s.req.filter(pic).length < 2) errs.push(`section ${s.id}: Core needs 2+ picture questions`);
       if (!s.vocab || s.vocab.length < 3) errs.push(`section ${s.id}: needs a word bank (3+ words) for the word games`);
+    } else if (primaryMaths) {
+      // Primary Maths prints the eight Core questions followed by the first six Practice tasks.
+      // Keep the written explanation on that sheet without moving it into the completion gate.
+      if (s.req.filter(q => q.fig || q.data).length < 2) errs.push(`section ${s.id}: Primary Maths Core needs two diagrams or data sets`);
+      if (!s.req.concat(s.prac.slice(0, 6)).some(WRITTEN)) errs.push(`section ${s.id}: Primary Maths worksheet needs a written explanation`);
+      s.req.forEach(q => { if (!q.twin && q.type !== 'sim') warn.push(`section ${s.id} ${q.id}: Core question without a similar (twin) question`); });
     } else {
       if (fig < 2) errs.push(`section ${s.id}: Core needs 2+ diagram/data questions (has ${fig})`);
       if (!s.req.some(WRITTEN)) errs.push(`section ${s.id}: Core needs a written-reasoning question`);
       s.req.forEach(q => { if (!q.twin && q.type !== 'sim') warn.push(`section ${s.id} ${q.id}: Core question without a similar (twin) question`); });
     }
-    s.adv.forEach(q => { if (!/^\* Advanced\./.test(q.prompt)) errs.push(`section ${s.id} ${q.id}: advanced prompt must start "* Advanced."`); });
+    s.adv.forEach(q => { if ((!q.lvl || q.lvl === 'C') && !/^\* Advanced\./.test(q.prompt)) errs.push(`section ${s.id} ${q.id}: advanced prompt must start "* Advanced."`); });
     [...s.req, ...s.prac, ...s.adv, ...(s.more || []), ...(s.retired || []), ...(s.rd ? [s.rd.first, ...s.rd.close, ...s.rd.lang, s.rd.write] : [])].forEach(q => checkQ(q, `section ${s.id}`));
     ext.forEach(q => { checkQ({ ...q, tier: 'ext' }, `section ${s.id} extreme`); if (q.diff !== 'VH') errs.push(`section ${s.id} ${q.id}: Extreme questions are Very hard (VH)`); });
     if (ext.length && c.unit && !c.unit.young && c.unit.stage >= 5 && !ext.some(q => q.type === 'para')) errs.push(`section ${s.id}: Extreme needs a paragraph question from Stage 5`);
@@ -227,7 +241,7 @@ export function build(file, { check = false } = {}) {
   }
   if (!check) { // the browser uses the same marking/test rules as the server
     const out = path.join(ROOT, 'web/shared'); fs.mkdirSync(out, { recursive: true });
-    for (const f of ['grade-core.js', 'test-rules.js', 'report-core.js', 'study-core.js', 'paper-core.js']) fs.copyFileSync(path.join(ROOT, 'shared', f), path.join(out, f));
+    for (const f of ['grade-core.js', 'test-rules.js', 'report-core.js', 'study-core.js', 'paper-core.js', 'practice-levels.js', 'exam-tools.js']) fs.copyFileSync(path.join(ROOT, 'shared', f), path.join(out, f));
   }
   return { name, errs, warn };
 }
@@ -294,7 +308,9 @@ export function writeIndex() {
     const units = list.map(([t, strand], i) => { const id = `stage${stage}-unit${String(i + 1).padStart(2, '0')}`; const f = path.join(ROOT, 'web/content', id + '.json');
       if (!fs.existsSync(f)) return { n: i + 1, id, t, strand, ready: false };
       const c = JSON.parse(fs.readFileSync(f, 'utf8'));
-      return { n: i + 1, id, t, strand, ready: true, est: c.est || null, sections: c.sections.map(x => ({ id: x.id, t: x.title, r: x.req.length !== 8 ? x.req.length : undefined })), qs: c.sections.reduce((a, x) => a + x.req.length + x.prac.length + x.adv.length + (x.ext || []).length, 0) }; });
+      // Match core.js: the primary question bank hides More practice in stages 1–5.
+      const hideMore = +stage < 20 && stage % 10 >= 1 && stage % 10 <= 5;
+      return { n: i + 1, id, t, strand, ready: true, est: c.est || null, sections: c.sections.map(x => ({ id: x.id, t: x.title, r: x.req.length !== 8 ? x.req.length : undefined })), qs: c.sections.reduce((a, x) => a + PL.practiceList(hideMore ? { ...x, more: [] } : x).length, 0) }; });
     const fin = path.join(ROOT, 'web/content', `stage${stage}-final.json`);
     const final = fs.existsSync(fin) ? (({ minutes, max, pass, level, papers }) => ({ id: `stage${stage}-final`, minutes, max, pass, level, papers: Object.keys(papers).length }))(JSON.parse(fs.readFileSync(fin, 'utf8'))) : null;
     const cpf = path.join(ROOT, 'web/content', `stage${stage}-cp.json`);

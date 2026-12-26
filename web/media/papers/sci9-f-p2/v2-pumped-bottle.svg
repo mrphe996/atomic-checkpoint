@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="720" height="450" fill="#fff"/>
+<rect x="110.0" y="320.0" width="170.0" height="80.0" rx="8" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<rect x="135.0" y="340.0" width="120.0" height="40.0" rx="4" fill="#20302A" stroke="#222222" stroke-width="1.5"/>
+<text x="195.0" y="368.0" fill="#9BF0A8" stroke="none" text-anchor="middle" font-size="22" font-weight="600">85.20 g</text>
+<rect x="130.0" y="305.0" width="130.0" height="10.0" rx="3" fill="#CFCFCF" stroke="#222222" stroke-width="1.5"/>
+<line x1="195.0" y1="315.0" x2="195.0" y2="320.0" stroke="#222222" stroke-width="3"/>
+<path d="M 153 305 L 153 155 Q 153 120 181 105 L 181 83 L 209 83 L 209 105 Q 237 120 237 155 L 237 305 Z" fill="#EEF5FB" stroke="#222222" stroke-width="2"/>
+<rect x="178.0" y="67.0" width="34.0" height="18.0" rx="3" fill="#2F7D5B" stroke="#222222" stroke-width="2"/>
+<rect x="190.0" y="47.0" width="10.0" height="20.0" rx="2" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="195.0" y="432.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">before pumping</text>
+<rect x="440.0" y="320.0" width="170.0" height="80.0" rx="8" fill="#EFEFEF" stroke="#222222" stroke-width="2"/>
+<rect x="465.0" y="340.0" width="120.0" height="40.0" rx="4" fill="#20302A" stroke="#222222" stroke-width="1.5"/>
+<text x="525.0" y="368.0" fill="#9BF0A8" stroke="none" text-anchor="middle" font-size="22" font-weight="600">88.80 g</text>
+<rect x="460.0" y="305.0" width="130.0" height="10.0" rx="3" fill="#CFCFCF" stroke="#222222" stroke-width="1.5"/>
+<line x1="525.0" y1="315.0" x2="525.0" y2="320.0" stroke="#222222" stroke-width="3"/>
+<path d="M 483 305 L 483 155 Q 483 120 511 105 L 511 83 L 539 83 L 539 105 Q 567 120 567 155 L 567 305 Z" fill="#EEF5FB" stroke="#222222" stroke-width="2"/>
+<rect x="508.0" y="67.0" width="34.0" height="18.0" rx="3" fill="#2F7D5B" stroke="#222222" stroke-width="2"/>
+<rect x="520.0" y="47.0" width="10.0" height="20.0" rx="2" fill="#8A8A8A" stroke="#222222" stroke-width="1.5"/>
+<text x="525.0" y="432.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="600">after pumping</text>
+<line x1="257.0" y1="47.0" x2="206.0" y2="56.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="206.0" cy="56.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="266.0" y="52.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">tyre valve in the cap</text>
+</svg>

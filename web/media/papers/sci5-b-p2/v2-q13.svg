@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="180" viewBox="0 0 600 180" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="180" fill="#fff"/>
+<ellipse cx="300.0" cy="90.0" rx="60.0" ry="36.0" fill="#B8894F" stroke="#222222" stroke-width="1.5"/>
+<line x1="360.0" y1="90.0" x2="382.0" y2="90.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M382,90 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="356.4" y1="102.3" x2="377.1" y2="109.2" stroke="#222222" stroke-width="2.5"/>
+<path d="M377,109 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="346.0" y1="113.1" x2="362.8" y2="126.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M363,126 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="330.0" y1="121.2" x2="341.0" y2="138.5" stroke="#222222" stroke-width="2.5"/>
+<path d="M341,138 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="310.4" y1="125.5" x2="314.2" y2="145.1" stroke="#222222" stroke-width="2.5"/>
+<path d="M314,145 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="289.6" y1="125.5" x2="285.8" y2="145.1" stroke="#222222" stroke-width="2.5"/>
+<path d="M286,145 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="270.0" y1="121.2" x2="259.0" y2="138.5" stroke="#222222" stroke-width="2.5"/>
+<path d="M259,138 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="254.0" y1="113.1" x2="237.2" y2="126.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M237,126 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="243.6" y1="102.3" x2="222.9" y2="109.2" stroke="#222222" stroke-width="2.5"/>
+<path d="M223,109 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="240.0" y1="90.0" x2="218.0" y2="90.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M218,90 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="243.6" y1="77.7" x2="222.9" y2="70.8" stroke="#222222" stroke-width="2.5"/>
+<path d="M223,71 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="254.0" y1="66.9" x2="237.2" y2="54.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M237,54 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="270.0" y1="58.8" x2="259.0" y2="41.5" stroke="#222222" stroke-width="2.5"/>
+<path d="M259,42 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="289.6" y1="54.5" x2="285.8" y2="34.9" stroke="#222222" stroke-width="2.5"/>
+<path d="M286,35 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="310.4" y1="54.5" x2="314.2" y2="34.9" stroke="#222222" stroke-width="2.5"/>
+<path d="M314,35 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="330.0" y1="58.8" x2="341.0" y2="41.5" stroke="#222222" stroke-width="2.5"/>
+<path d="M341,42 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="346.0" y1="66.9" x2="362.8" y2="54.0" stroke="#222222" stroke-width="2.5"/>
+<path d="M363,54 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="356.4" y1="77.7" x2="377.1" y2="70.8" stroke="#222222" stroke-width="2.5"/>
+<path d="M377,71 q7,-1 5,7" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="300.0" y="172.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">one seed, made bigger</text>
+</svg>

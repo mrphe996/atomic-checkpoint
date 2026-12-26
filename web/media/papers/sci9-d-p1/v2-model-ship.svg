@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="350" viewBox="0 0 680 350" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="680" height="350" fill="#fff"/>
+<rect x="62.0" y="130.0" width="556.0" height="188.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="0"/>
+<line x1="62.0" y1="130.0" x2="618.0" y2="130.0" stroke="#0149AF" stroke-width="1.5"/>
+<path d="M 150.0 88.0 L 380.0 88.0 L 360.0 158.0 L 170.0 158.0 Z" fill="#C9CED6" stroke="#222222" stroke-width="2.5"/>
+<path d="M 158.0 90.0 L 372.0 90.0 L 354.0 150.0 L 176.0 150.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="265.0" y="128.0" fill="#8A8A8A" stroke="none" text-anchor="middle" font-size="14" font-weight="400">air</text>
+<ellipse cx="500.0" cy="302.0" rx="30.0" ry="16.0" fill="#B9B2A6" stroke="#222222" stroke-width="2"/>
+<rect x="60.0" y="60.0" width="560.0" height="260.0" rx="0" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="417.0" y1="69.0" x2="372.0" y2="96.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="372.0" cy="96.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="426.0" y="74.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">model ship (steel sheet)</text>
+<line x1="467.0" y1="245.0" x2="500.0" y2="288.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="500.0" cy="288.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="476.0" y="250.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">pebble</text>
+<text x="606.0" y="156.0" fill="#0149AF" stroke="none" text-anchor="end" font-size="14" font-weight="400">water</text>
+</svg>

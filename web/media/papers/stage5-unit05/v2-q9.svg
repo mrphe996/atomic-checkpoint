@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="145" viewBox="0 0 600 145" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="600" height="145" fill="#fff"/>
+<rect x="70.0" y="40.0" width="60.0" height="55.0" rx="0" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<line x1="70.0" y1="68.0" x2="20.0" y2="68.0" stroke="#DD0035" stroke-width="4"/><path d="M 30.8 62.8 L 20.0 68.0 L 30.8 73.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="130.0" y1="68.0" x2="180.0" y2="68.0" stroke="#DD0035" stroke-width="4"/><path d="M 169.2 73.2 L 180.0 68.0 L 169.2 62.8 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="42.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">4 N</text>
+<text x="158.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">9 N</text>
+<text x="100.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">K</text>
+<rect x="270.0" y="40.0" width="60.0" height="55.0" rx="0" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<line x1="270.0" y1="68.0" x2="220.0" y2="68.0" stroke="#DD0035" stroke-width="4"/><path d="M 230.8 62.8 L 220.0 68.0 L 230.8 73.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="330.0" y1="68.0" x2="380.0" y2="68.0" stroke="#DD0035" stroke-width="4"/><path d="M 369.2 73.2 L 380.0 68.0 L 369.2 62.8 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="242.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">7 N</text>
+<text x="358.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">7 N</text>
+<text x="300.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">L</text>
+<rect x="470.0" y="40.0" width="60.0" height="55.0" rx="0" fill="#FFE08A" stroke="#222222" stroke-width="2.5"/>
+<line x1="470.0" y1="68.0" x2="420.0" y2="68.0" stroke="#DD0035" stroke-width="4"/><path d="M 430.8 62.8 L 420.0 68.0 L 430.8 73.2 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="530.0" y1="68.0" x2="580.0" y2="68.0" stroke="#DD0035" stroke-width="4"/><path d="M 569.2 73.2 L 580.0 68.0 L 569.2 62.8 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="442.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">8 N</text>
+<text x="558.0" y="55.0" fill="#222222" stroke="none" text-anchor="middle" font-size="19" font-weight="700">3 N</text>
+<text x="500.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="22" font-weight="700">M</text>
+</svg>

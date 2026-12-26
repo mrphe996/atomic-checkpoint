@@ -9,7 +9,7 @@ N[(1, "1.1")]["book"] = BK(
     keys=[("place value", "what a digit is worth because of its place"), ("thousandths", "the third place after the decimal point")],
     intro=[], examples=[],
     exercise=[
-        Ex("Write the value of the red digit.", ("3.586 (the 8)", "0.08"), ("12.307 (the 7)", "0.007")),
+        Ex("Write the value of the digit in brackets.", ("3.586 (the 8)", "0.08"), ("12.307 (the 7)", "0.007")),
         Ex("Work out.", ("6.04 × 100", "604"), ("38 ÷ 1000", "0.038"), ("0.9 × 1000", "900")),
         Ex("Decompose 9.452 in two different ways.", ans="9 + 0.4 + 0.05 + 0.002; 9 + 0.45 + 0.002"),
     ],
