@@ -3,7 +3,7 @@ words = [mark, words] in this order. Marks: A B the two things compared (O the o
 @ the rest. | starts a statement: |c because, |x not because, |r so, |w which, |k although, |h whereas, |z sorry, I mean, |, and, |b anything else. A word that is not here leaves the answer open: nothing is lost, the learner
 chooses the reason (FOLLOW). is: 1 = A has more of it, -1 = B has more, 0 = the same. main = the quantity that answers the question; need = the ideas asked for (of the first one a mention is enough); never = true
 facts that are not the cause; none = quantities that neither thing is without; with = true, but only together with the other one; tells = [q, e, words]: more of q than the other thing has, or a lot of it as the cause of the extra
-power, says e too (words: q must be named); size = figures given in the question; pick = the name alone is an answer (which tank?); fix = [mark, words, flags] on the answer as it was typed; fb = what to say to each mistake. No figure of a film stands here: only their sum and order count."""
+power, says e too (words: q must be named); size = figures given in the question or by the voice just before it (p in watts); pick = the name alone is an answer (which tank?); fix = [mark, words, flags] on the answer as it was typed; fb = what to say to each mistake. Percentages of a film do not stand here: only their sum and order count."""
 
 _OTHER = r"(?:the )?other (?:light )?(?:tank|one|bulb|lamp|light)s?|the other(?= (?:is|has|was|does|only|just|\||$))"
 _BC = ["because", r"\bb[/.]c\b\.?"]
@@ -39,7 +39,7 @@ SAID = [
     ['$1 |r', r"so ([^|]*?) that(?= (?:it|they|the|most|more|less|only|a lot|[AB]) )"],
     ['|r', r"so(?: that)?(?! (?:much|many|little|few) )"],
     ['', r"at (?:all|least|most)|as well(?: as)?"],
-    ['$1 > $2', r"((?:twice|double|half|two times|2 times) [^|]*?) of (?:(?:the|that|in|one) )*([AB])"],
+    ['$1 > $2', r"((?:twice|double|half|two times|2 times)(?: [^|]*?)?) of (?:(?:the|that|in|one) )*([AB])"],
     ['+', r"(?:twice|double|doubles|doubled|doubling|two times|2 times|2 ?x|x ?2)(?: as)?(?: much| many)?"],
     ['-', r"half(?: as)?(?: much| many)?"],
     ['$1', r"(not (?:[^| ]+ ){1,3}?)(?:as|so)(?= (?:much|many|[+-]?#. ))"],
@@ -80,6 +80,7 @@ TANK = {
         ["#w $1", rf"(?:base|bottom|floor)(?: area)? is (?:much |a lot |way |far )*({_SIZE})"], ["$1 #w", rf"({_SIZE}|less|more|greater) (?:base|bottom|floor)(?: area)?"],
         # how much water; the water above one unit of area is a depth
         ["+#p", "more (?:particles|molecules|collisions)(?: (?:to )?(?:collide|colliding|hit|hitting|push|pushing|bump|bumping)(?: (?:with|on|into|against|down|the|bottom|base|sides|walls))*)"],
+        [" either", r"(?:is|are|lies|stays|floats) (?:at|near|on) (?:the )?(?:top|surface)|weighs? nothing"],   # said of the water: not so
         ["#v", "volume|weight|mass|weighs"], ["+#v", "heavier"], ["_v", "(?:water|liquid)(?: particles| molecules)?"], ["#v", "how much _v"], ["#v", "#v (?:of )?(?:the )?_v"], ["$1 #v", "(more|less|fewer|extra|lots of|lot of|loads of|much) (?:of )?(?:the )?_v"], ["#o", _UNIT], ["#d $1", "[#_]v ([^|#]*)#o"], ["#d $1", "#o ([^|#]*)[#_]v"], ["", "#o"],
         ["#u", "#v (?:(?:that|which|is|in it|there) )*(?:(?:pushing|pressing|pushes|presses|push|press|weighing) down|above|on top|over)(?: (?:on|of|it|the|its|whole|bottom|base|floor|pushing|pressing|down)(?= |$))*"],
         ["#d", "the deep(?= (?:is|of|in) )"], ["+#d", "(?:goes|go|going|reaches|reach) (?:down )?twice as far(?: down)?"], ["#d", "how far (?:down |below |under )+(?:(?:you|it|we|the|surface|water|is|are) ?)*(?= )"], ["+#d", "deeper|deepest|deep|(?:further|farther|lower) (?:down|under|below|from|beneath)(?: (?:the )?(?:_v )?(?:surface|top))?|(?:goes|go|going|get|gets) (?:down )?(?:deeper|further|farther)(?: down)?|you (?:go|dive|swim|get) down"],
@@ -126,7 +127,7 @@ BULB = {
         ["+#b", "brighter|bright"], ["-#b", "dimmer|dim"], ["#b", "brightness"], ["@", "rest|remainder"], ["* +", "most(?: of)?|(?:majority|bulk)(?: of)?|(?:nearly|almost) all|mostly|mainly|(?:more than|over) half"], ["+", rf"more (?:big|large)|(?:bigger|biggest|larger|largest|large|big|huge){_PART}"], ["+#h", "#h steals?(?: (?:the|its|some|most|of|energy|electricity|power))*"], ["", r"both(?: (?:of|them))*(?= (?:\||but |$))"], ["-", rf"(?:smaller|smallest){_PART}"],   # a bulb that is bigger is no reason
         *SAID, ["", "supplied|energy|electrical|electric|electricity|power|input|output|share|proportion|fraction|percentage|part|portion|joules?|watts?|visible|wire|inside|glows?|glowing|itself|white|other|form|forms|total|leaving|leaves|turns|turned|turning|turn|converts|converted|converting|convert|transfers|transferred|transferring|transfer|changes|changed|changing|change|transforms|transformed|gives|given|giving|give|makes|making|made|make|produces|producing|produced|produce|releases|released|releasing|release|emits|emitted|radiates|sends|creates|creating|put|puts|current|spreads|escapes|people|everyone|buys?|bought|prefer|choose"],
         _RUN_ON, ["$1#h", r"([+-]?)#t(?= > #l)"], ["$1#h", r"([+-]?)#t(?= [^|]*#h)"], ["$1#h", r"(#h [^|]*?[+-]?)#t"], ["$1 |, $2", r"([+-] ?#[hlet](?: #[hlet])*) ([+-] ?#[hlet])"], ["$1 |, $2", r"(> [AB]) ([+-]#.)"], ["$1 |r #p", r"(#h) #p(?= (?:[+-]|\d|[AB]|\||$))"], ["$1 |,", r"(\d[\d.]*% [#_][hle])(?= \d[\d.]*%)"]],   # run on: "not efficient like the LED it gets hot", "wastes heat it needs more", "15% light 85% heat"
-    "is": {"h": 1, "t": 1, "l": -1, "e": -1, "p": 1, "b": 0, "g": -1}, "main": "e", "need": ["ht", "el"], "none": "hl", "never": "", "tells": ["h", "e", "heat|heet|hot|warm|therm|cool|cold"],
+    "is": {"h": 1, "t": 1, "l": -1, "e": -1, "p": 1, "b": 0, "g": -1}, "main": "e", "need": ["ht", "el"], "none": "hl", "never": "", "size": {"p": [60, 9]}, "tells": ["h", "e", "heat|heet|hot|warm|therm|cool|cold"],
     "fb": {"h": _HOT, "t": _HOT, "e": _USEFUL, "l": _USEFUL, "p": "Read the question again: for the same light the tungsten bulb takes in more power.", "b": "The two lamps give the same amount of light."}}
 BULB_FOLLOW = {"ask": "Now choose the two reasons.", "lines": [
     {"t": "The tungsten bulb …", "options": [{"t": "wastes most of its energy as heat.", "ok": True}, {"t": "wastes hardly any energy as heat.", "fb": "Think of an old bulb that has been on for a while: it is very hot."}, {"t": "wastes less energy than the LED.", "fb": "Compare the powers: 60 W and about 9 W give the same light. Where does the extra energy go?"}]},

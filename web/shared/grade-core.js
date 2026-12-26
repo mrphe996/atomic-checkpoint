@@ -351,7 +351,8 @@
      statement true and the cause a real one; who misses the main point is wrong; of anybody else the page asks the reason (REASON-ONLY-01, REASON-CAUSE-01). */
   function statements(c, txt) {   // the answer in the marks of says.py: "A, its deeper than B" is [A] [+#d > B]
     let t = c.fix.reduce((x, [mark, words, flags]) => x.replace(new RegExp(words, flags || 'gi'), mark), plain(txt)).toLowerCase().replace(/\b(is|are|was|were|do|does|did|has|have|could|would|should|ca|wo)'?n'?t\b/g, "$1n't");
-    t = CONTR.reduce((x, [re, w]) => x.replace(re, w), t).replace(/'s\b|['"“”]/g, '').replace(/=>|->|→/g, ' so ').replace(/=/g, ' means ').replace(/>/g, ' more than ').replace(/</g, ' less than ').replace(/[&+]/g, ' and ')
+    t = CONTR.reduce((x, [re, w]) => x.replace(re, w), t).replace(/(\d) ?[−–-] ?(?=\d)|(^|\s)[−–-](?=\d)|− ?(?=\d)/g, '$1 minus ').replace(/'s\b|['"“”]/g, '')   // "-2 m", "2-3 m": no figure of the question, and no word that is known; "A - 2 m deep" keeps its dash
+     .replace(/=>|->|→/g, ' so ').replace(/=/g, ' means ').replace(/>/g, ' more than ').replace(/</g, ' less than ').replace(/[&+]/g, ' and ')
       .replace(/([a-z\d])-(?=[a-z\d])/g, '$1 ').replace(/:/g, ' |: ').replace(/\.(?!\d)|[;!?()\n–—-]/g, ' |b ').replace(/,/g, ' |, ').replace(/ *(?:%|per ?cent(?![a-z]))/g, '% ').replace(/\b(\d+) ?(?:w|watts?)\b/g, ' $1& ')
       .replace(/\b(\d+(?:\.\d+)?|one|two) ?(c?)(?:m|entimet(?:re|er)s?|met(?:re|er)s?)\b(?! ?2)/g, (m, n, cm) => ` ${(NUMW[n] || +n) / (cm ? 100 : 1)}$ `).replace(/[^a-z\d.%$&|:, ]/g, ' ');
     const known = [...new Set(JSON.stringify(c.words).replace(/(\w+)s\?/g, '$1 $1s').match(/[a-z]{4,}/g))];
@@ -359,6 +360,7 @@
       for (const k of known) { if (k[0] !== w[0] || Math.abs(k.length - w.length) > 2 || w.length < 5 && letters(k) !== letters(w)) continue; const d = lev(w, k); if (d > (Math.min(k.length, w.length) > 7 ? 2 : 1) || otherIdea(w, k)) continue; let n = 0; while (k[n] === w[n]) n++; if (d - n / 20 < best) { best = d - n / 20; hit = k; } }
       return hit; }); const guess = t !== typed; t = t.replace(/\s+/g, ' ');
     t = c.words.reduce((x, [mark, words]) => x.replace(new RegExp(` (?:${words})(?= )`, 'g'), ' ' + mark).replace(/ +/g, ' '), t);
+    if (c.size && c.size.p) t = t.replace(/ (\d+)& ([AB])(?= )/g, (m, w, x) => (near(+w, c.size.p[+(x === 'B')], 1) ? ' ' : ' minus ') + x);   // "the 9 W LED" is the LED, "the 90 W LED" is none of the two
     for (let u = ''; u !== t;) { u = t; t = t.replace(/([+-]) ([+-])/, (m, a, b) => (a === b ? '+' : '-')); }   // "much less" is less, "less shallow" is more
     const list = t.replace(/ \|[,bwkh](?= \|)/g, '').replace(/ (\|[cxr])(?: \|[,b])+(?= )/g, ' $1').split(' |').slice(1).map(s => ({ by: s[0], p: s.slice(1).trim() }));
     const z = list.map(s => s.by).lastIndexOf('z'), named = l => l.some(s => /[AB]/.test(s.p)); list.both = /\bor\b/i.test(plain(txt)) || / either /.test(t); list.doubt = list.both || z >= 0 || /\?|^\W*(?:is|are|was|do|does|did|wo|would|could|should|has|have|ca|ai)n'?t\b/i.test(plain(txt)); if (z > 0 && named(list.slice(0, z)) && named(list.slice(z))) list.splice(0, z);   // "B. Sorry, I mean A": the last word counts. doubt: who asks back or takes a word back is asked, never marked wrong
@@ -383,7 +385,7 @@
       if (far && me) return false; const n = me || who, named = far ? '' : me || cmp; before = p; seen = seen || !!named; reason = reason || /[cx]/.test(by); if (!p) return true; if (odd && !named) return false;   // "it" may be something in the part that was not understood
       if (x.replace(/[AB@!=~*]|[+-]?[#_].|[\d.]+[%$&]|[+-]/g, '').trim() || nots > 1 || />/.test(x) || me === cmp || names.some(m => m !== me) && (bare || !c.pick) || same && nots) return false;
       // which quantity, and how much of it: v = 1 more, -1 less, 0 the same, null only named
-      let q = one(/#./g) || one(/_./g), v = same ? 0 : signs ? (signs.filter(s => s === '-').length % 2 ? -1 : 1) : null; if (unit === '&') { watt[n + (q || 'p')] = +size; return true; } if (unit === '$' && !/#/.test(x) && (!signs || /\d/.test(than))) q = 'd';
+      let q = one(/#./g) || one(/_./g), v = same ? 0 : signs ? (signs.filter(s => s === '-').length % 2 ? -1 : 1) : null; if (unit === '&') { const k = n + (q || 'p'); if (denied || watt[k] != null && watt[k] !== +size) return false; watt[k] = +size; return true; } if (unit === '$' && !/#/.test(x) && (!signs || /\d/.test(than))) q = 'd';
       const matter = /~/.test(x) || mattered && denied && v === null; mattered = matter;   // "depth matters, width does not"
       if (matter && q === c.main) q = '';   // "… decides the pressure"
       if (!q && c.pick && !matter && !size) { if (!named && v === null) return !denied; q = c.main; if (v === null) v = 1; }   // "A", "not B", "A has more"
@@ -391,7 +393,7 @@
       if (by === 'k' && [...q].some(idea) && (n === 'A' || v !== null || size)) return false;   // "although it is deeper": the reason stands on the wrong side
       if (q.length > 1 && names.some(m => m !== me)) return false;   // two things and two quantities in one breath: who has which?
       if (c.pick && q.length === 2 && q.includes(c.main)) {   // "pressure increases with depth": both go the same way, or it is not true
-        q = q.replace(c.main, ''); reason = true; about = q; const up = matter || v === null ? !denied : v > 0 === !denied && !same;
+        q = q.replace(c.main, ''); if (size && !((c.size || {})[q] || []).includes(+size)) return false; reason = true; about = q; const up = matter || v === null ? !denied : v > 0 === !denied && !same;
         if (never(q)) { if (!matter || !denied) no.add(q); } else if (!note(up, q)) hint.add(false);
         if (me && !matter && signs && !signs.includes('-') && !denied) say(c.main, me, 1); return true;
       }
@@ -416,7 +418,12 @@
     };
     const list = statements(c, txt), rest = list.map(s => s.p).join(' ').trim(), noise = !/[^a-z ]/.test(rest) && rest.split(' ').length >= (plain(txt).match(/[a-z]+/gi) || []).length;   // "zzz": not one word is known
     for (const s of list) if (!read(s)) odd = true;
-    for (const n of 'AB') { const h = watt[n + 'h'], l = watt[n + 'l']; if (h && l) { share[n + 'h'] = 100 * h / (h + l); share[n + 'l'] = 100 * l / (h + l); } } if (watt.Ap <= watt.Bp) odd = true;   // "51 W is heat and 9 W is light"
+    for (const n of 'AB') {   // powers: the one the question gives, no more going out than in, and heat and light together all of it (CONTRA-FIGURE-01)
+      const given = ((c.size || {}).p || [])[+(n === 'B')], used = watt[n + 'p'], p = used != null ? used : given, h = watt[n + 'h'], l = watt[n + 'l'], pc = share[n + 'h'];
+      if (given && used != null && !near(used, given, 1) || p && ([h, l].some(v => v != null && !(v > 0 && v < p)) || h && l && !near(h + l, p, p * .02) || h && pc != null && !near(100 * h / p, pc, 2))) odd = true;
+      if (h && l) { share[n + 'h'] = 100 * h / (h + l); share[n + 'l'] = 100 * l / (h + l); }   // "51 W is heat and 9 W is light"
+    }
+    if (watt.Ap <= watt.Bp) odd = true;
     for (const k in share) { const v = share[k], h = share[k[0] + 'h']; if (v <= 0 || v >= 100 || k[1] !== 'h' && h != null && !near(v + h, 100)) odd = true; if (k[0] === 'A') note(v > 50 === c.is[k[1]] > 0, k[1]); }   // all the energy of one lamp goes somewhere
     if (useful('A') != null && useful('B') != null) { if (useful('A') < useful('B')) yes.add('e'); else odd = true; } else if (useful('B') < 50 && useful('B') != null) odd = true;   // two lamps are compared, never added up
     if (yes.has('p') && (big.has('c') || big.has('r'))) yes.add(T[1]);
