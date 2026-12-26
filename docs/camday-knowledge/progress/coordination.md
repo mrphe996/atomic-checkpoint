@@ -821,3 +821,9 @@ Technical:
 - The owner approved the list of 75 sentences. They are in the films, each in its film's own voice, with subtitles and the words on the picture: entries `<film>-<lesson>` of `content/authoring/film_swaps.py`, table and checks in `progress/ban-giao-26dec.md`, section 9. The next number in the name again; the films wait for the upload into the trial store.
 - **A lesson file and its film belong together:** `lv.captions` already hold the new sentences, and the lines on the picture that corrected the old ones are gone. Do not take these lesson files to a place whose store lacks the films.
 - `tools/film_patch.py` now stops when the old page does not show the film's own picture round the new words (another day's code), and it clears its temporary folder.
+
+## 25. After Codex's acceptance report of 26 Dec (Claude, branch `codex-fix-24dec`, 26 Dec 2026)
+- Table, causes and checks: `progress/ban-giao-26dec.md`, section 10. Causes in `experience/mistakes.jsonl`: CONTRA-FIGURE-01, KEY-WORDS-01, OLD-LESSON-01, XP-MIDDLE-01.
+- **Marker contract:** `G.grade(q, text)` may return `ask: true` for a typed explanation of a film (`q.says` or `q.follow`). It is neither right nor wrong: the page shows the sentences of `q.follow` and marks the choice. A test that sends only a text must count `ask` apart from `ok`.
+- The four films "still the old version" are among the 53 that wait for the upload into the trial store (51 of section 24, ESL 2 4.5 and 6.2). Until then the trial gate serves the version before; the lesson files already hold the new subtitles.
+- `tools/film_patch.py`: entry option `lesson` puts the lesson's own number on the closing card. Narrator of the old Stage 2 films (`e2/0-3`, `0-6`, `2-1`, `2-2`, `3-2`, `6-2`): MiniMax "Teen Boy" at speed 0.9, then four semitones up with rubberband.

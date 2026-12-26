@@ -158,3 +158,19 @@ Vượt mốc 30 s hoặc 15%, cần duyệt riêng:
 Để nguyên, có lý do: ESL 3 4.4 đọc câu mới nhanh hơn câu bên cạnh (chỗ hẹp); Science 7 14.2 thẻ ghi “24 h 50 min”, lời nói “a day”; Science 8 2.3 cột máu vẽ 41/56 trong khi số ghi 55/44 (hình cũ, chờ giáo viên môn). ESL 4 1.2 còn một chỗ (giây 71) phim nói “After enjoy, love and like, use -ing”: trên hình có dòng “She loves to swim” cũng đúng.
 
 **Hình cạnh bài đọc (Science 3–6).** 17 hình lấy từ phim bị thiếu vật chuyển động: hộp “gas” trống, cốc và bát không có nước cam, bạn nhỏ không có quả bóng, “reactants” không có gì, “ice floats” không có đá, người hắt hơi không có giọt bắn, “Reading in bed” không có đèn. Đã vẽ thêm vào đúng 17 hình; đã xem 981 hình cùng loại, 116 hình có đường chuyển động, không còn hình nào sai nghĩa. Chín tập sách in có các hình này đã in lại.
+
+## 10. Sau bản nghiệm thu 26/12 của Codex (chiều 26/12)
+
+Làm theo thứ tự ưu tiên trong bản nghiệm thu. Chỉ trên nhánh thử. Bản chính, dữ liệu người học và các phim gốc giữ nguyên.
+
+| Việc trong bản nghiệm thu | Nguyên nhân | Đã làm | Kiểm |
+|---|---|---|---|
+| Science 8 9.2 và Science 7 11.3: 9/32 lý do tự mâu thuẫn vẫn được điểm | Bộ chấm đọc từng con số một: bỏ mất dấu trừ, không đối chiếu công suất vào với nhiệt và ánh sáng ra | Dấu trừ hay khoảng số là chữ lạ; số phải là số của câu hỏi; nhiệt và ánh sáng cộng lại phải bằng công suất. Không khớp thì hỏi thêm lý do, không cho điểm, không mất lượt (CONTRA-FIGURE-01) | 219 câu mâu thuẫn tự viết: trước 35 câu được điểm, nay 0. 26 câu đúng có số: trước 22, nay cả 26 được điểm ngay |
+| Cùng loại ở nơi khác | 103 câu giải thích gõ tay khác trong phim Science 7–9 chấm theo từ khoá: “khối lượng đổi, trọng lượng giữ nguyên” được đủ điểm | Có đủ từ khoá thì học sinh chọn một trong ba câu xem mình muốn nói câu nào. Không dùng AI, không mất lượt (KEY-WORDS-01) | Một người đọc độc lập soát 103 dòng: 21 dòng có lỗi, đã sửa hết. `e2e_reason_step` 50/50 |
+| ESL 2 4.5 và 6.2: lời giảng nói về thời tiết, hamster, chim, sai số bài | Phim của khoá Stage 2 cũ đứng trong bài khác chủ đề | Đoạn cuối hai phim và lời mời viết của 6.2 thu và vẽ lại, đúng giọng của phim, đúng số bài (OLD-LESSON-01). 309 ký tự | Đoạn đổi: 4.5 giây 145,6–161,8 (10%); 6.2 giây 56,3–66,3 và 150,1–165,6 (25,5 s, 15,4%). Mọi hình khác được chép nguyên |
+| Science 7 Unit 14: chạm Mặt Trăng là xong nguyệt thực | Cả quỹ đạo là một chỗ đặt; điểm giữa của chỗ đó là Trái Đất, tính ra góc 0, tức “trong bóng Trái Đất”. Chạm lần hai vào chính Mặt Trăng kéo nó theo đầu ngón tay | Trên Trái Đất không phải chỗ đặt; chạm lần hai là đặt xuống đúng chỗ cũ, cho cả 78 thí nghiệm; Safari không còn tự đưa vật vào giữa (XP-MIDDLE-01) | Tái hiện bốn đường đi sai, sau sửa không đường nào xong. `e2e_exp` chạm 78/78 có thêm hai câu hỏi mới, nằm ngang 13/13, bàn phím 78/78 |
+| Bốn phim chưa đúng bản mới | 51 phim của mục 9 chưa lên kho thử nên cổng phát bản ngay trước | Không có gì để sửa trong mã. Thư mục tải lên nay có 53 phim | Chờ tải lên |
+| Tài khoản có quyền và khoá chấm Unit Test thật | Chưa có tài khoản thử đăng nhập được | – | Cần thầy Nghĩa hoặc Codex |
+| Đưa lên môi trường phát hành | Chưa được duyệt | – | Cần thầy Nghĩa duyệt từng mục |
+
+Chưa sửa: khoảng 1 880 câu giải thích gõ tay trong Practice chỉ có rào chắn với các câu sai đã lưu. 77 phim khác còn đọc số bài cũ ở lời chào cuối; trên hình đã có dòng “This is lesson …”.
