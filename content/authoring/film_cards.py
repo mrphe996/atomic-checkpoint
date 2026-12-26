@@ -286,7 +286,6 @@ note(7, "11.3", 22.46, 27.0, "Do not touch a lamp that is on. It can be hot.", s
 # each line: from, to, words, y, and a piece of the old sentence: the line goes by itself when the film says it better
 TIMES, OVER = "Positive number × number between 0 and 1 → smaller", "Positive number ÷ number between 0 and 1 → bigger"; SAME, TASTE = "Multiply or divide both by the same number. Never add.", "Never taste things in a science lesson."
 LESS, LAMPS = "Multiplying by a number less than 1 makes the answer smaller", "Example numbers: real lamps turn less of the energy into light."
-WARM = "Better numbers: about 15 °C on average in warm periods like today, about 5 °C colder in cold periods."
 for st, sid, *lines in (
     (11, "7.2", (86.9, 95, "The duck goes away.", 77, "How many are in the circle Lives in water")),   # the question after it is about the picture without the duck (its own words: young/maths_book.py)
     (13, "6.2", (191.7, 202, SAME, 80, "do the same to the top and the bottom"), (235.1, 241, SAME, 76, "do the same to the top and the bottom")),
@@ -326,7 +325,7 @@ for st, sid, *lines in (
     (8, "2.3", (95, 107, "Usually about 44% is red blood cells: 55 + 44 + 1 = 100.", 71, "41 percent is red blood cells")),
     (8, "7.2", (91, 98.4, "Sherbet is a sweet. Never taste things in a science lesson.", 72, "Add water, and they react"), (109.2, 117.5, "Only in the school lab, with your teacher.", 72, "heat green copper carbonate")),
     (8, "9.2", (65.9, 79.4, "Every scuba diver must come up slowly, from any depth, to avoid decompression sickness. Submarines need strong hulls.", 29, "deeper than about 40 metres")),   # over the card of the film, which names a depth too
-    (8, "13.2", (26.5, 42.4, WARM, 26, "between about 4.5 and 12 degrees"), (42.7, 60.4, WARM, 26, "between about 4.5 and 12 degrees")),   # over the card of the film with the same numbers, until it goes
+    (8, "13.2", (35.2, 41.9, "Today is a warm time inside the fifth ice age.", 62, "Cold periods are called ice ages")),
     (9, "1.1", (219.1, 228.3, "Only with your teacher. Keep ethanol away from every flame.", 42, "then in ethanol")),
     (9, "6.2", (72.5, 89.7, "Only with your teacher: this can harm skin and eyes.", 74, "Drop copper into silver nitrate"), (89.9, 99.5, "Only with your teacher: copper sulfate is harmful.", 74, "Hang a clean iron nail")),
     (9, "7.2", (108.2, 113, "Only in the school lab, with your teacher. Wear goggles.", 45, "warm dilute sulfuric acid")),
@@ -418,9 +417,7 @@ note(26, "7.5", 364.2, 368.1, "B is right English, too: here you thank the rain.
 note(26, "9.6", 428.0, 432.3, "If you are back, say: I have been to the Art Quarter.", said="Go becomes gone.")   # ESL 7 1.6 teaches it: gone = still there
 note(27, "1.2", 171.4, 179.6, "The word must end like this: stop, plan. Not play.", said="double the consonant")
 note(27, "3.2", 376.1, 381.3, "You may also hear: made from gold.", said="so made of.")
-note(27, "4.6", 133.2, 136.9, "Fact check: wood does not get harder in water.", said="Surprisingly, for something")   # E87-E89
 note(27, "4.6", 185.7, 200.6, "Fact check: the wood does not get harder. The mud keeps out the air, so it lasts.", said="wood becomes harder")
-note(27, "4.6", 293.7, 296.0, "Wood does not get harder.", y=80, said="Pause the video and answer.")   # the card of the film still shows the old sentence of 4.6-k6: take this line out with the new film
 note(27, "4.6", 324.4, 344.2, "Look at the words, not at the fact: wood does not get harder under water.", said="Wood gets harder")
 note(27, "5.1", 113.8, 119.0, "For verbs. A noun is fine: good at maths.", said="we always use the i n g form")
 note(27, "5.5", 129.9, 133.0, "But long → the longest, new → the newest.", said="Double the last letter")
@@ -434,7 +431,6 @@ NEITHER = "“Neither of them like” is informal. In writing: likes."
 note(27, "8.4", 217.1, 221.1, NEITHER, said="Neither of them like is a common mistake"); note(27, "8.4", 325.8, 331.4, NEITHER, said="Neither of them plus a singular verb")
 note(27, "9.1", 343.8, 348.2, "Also right if it is still true: I live in Hue.", said="Live moves back to lived.")
 note(28, "3.5", 325.5, 333.9, "Finland really has about 5.6 million people.", said="Five million, no s.")
-note(28, "6.1", 183.7, 187.3, "True in winter, but not always in summer.", said="Ha Noi isn't as hot")
 note(28, "7.3", 276.1, 293.4, "The writer means: she wanted to help.", said="She insisted on help.")   # insist on help = ask firmly for help
 BOTH = "Both can be right. Which one moves the tense back?"   # she said she is training: right while it is still true (ESL 6 6.3 says so at 280.8 s)
 note(28, "7.6", 294.0, 304.3, BOTH, said="Which is correct?")
@@ -472,7 +468,7 @@ for st, sid, *lines in (
     (6, "2.2", (82.7, 86.9, "Heat goes through plastic very slowly.", 76, "The heat can't get through it")),
     (14, "4.2", (82.4, 97.2, "New question: 50 coin flips, heads 26, tails 24. Are heads and tails equally likely?", 31, "50 coin flips: heads 26")),   # over the answer of the question before ("no")
     (15, "2.2", (115.2, 132.3, "6 was for the hexagon. Now the triangle!", 76, "does an equilateral triangle have")),   # the answer of the question before ("6") stays on the picture
-    (16, "1.1", (44.6, 49.3, "52 is 5 tens and 2 ones.", 62, "Each place is worth 10 times"), (131, 132.9, "4.05: four point zero five", 62, "4.05!"), (146.1, 159.5, "What is the 8 worth in 6.184?", 65, "Pause here if you need more time")),
+    (16, "1.1", (44.6, 49.3, "52 is 5 tens and 2 ones.", 62, "Each place is worth 10 times"), (146.1, 159.5, "What is the 8 worth in 6.184?", 65, "Pause here if you need more time")),
     (17, "1.2", (219.7, 225.6, "Start at −7. Move 2 to the right: −5.", 58, "start at negative 7"), (256.8, 261.3, "5 × (−4) = −20", 79, None)),   # the subtitle covers the numbers
     (17, "5.3", (56.8, 66.8, "The yellow triangle is a set square. A protractor is a half circle.", 74, "Remember how to use a protractor"), (161, 171.8, "A and B are the bottom corners. D is above A, C is above B.", 77, "draw the side A B")),
     (17, "11.1", (260.4, 265.9, "x = 1: 3 × 1 + 4 = 7. So y = 3x + 4.", 64, "When x is 1, 3 x is 3")),   # the picture: "3x · 3 + 4 = 7"
@@ -481,7 +477,7 @@ for st, sid, *lines in (
     (21, "8.2", (217.6, 230.4, CARS, 77, "Green means go"), (342.5, 359.3, CARS, 77, "We walk across the road")),
     (21, "9.6", (113.1, 135.9, "1 bee, 2 bees, 3 bees", 77, "Bees.")),   # the picture of "bees" is one bee
     (23, "4.4", (61.6, 65.1, MASS, 78, "Because salt water is heavier than fresh water"), (116.1, 119.8, MASS, 78, "Because salt water is heavier than fresh water")),
-    (24, "1.2", (122.3, 126.8, "“Loves to swim” is right, too. Here we practise -ing.", 72, "We need swimming"), (138.3, 144.9, "Also right: She loves to swim. But only: She enjoys swimming.", 72, "After enjoy, love and like")),
+    (24, "1.2", (122.3, 126.8, "“Loves to swim” is right, too. Here we practise -ing.", 72, "We need swimming"), (71.0, 77.2, "Also right: She loves to swim. But only: She enjoys swimming.", 72, "After enjoy, love and like")),
     (24, "5.5", (35, 38, "A volcano is one kind of mountain.", 77, "Mountain: a very high hill")),
     (26, "6.1", (161.2, 165.8, KIND, 70, "Some adjectives are always followed by the same preposition"), (448.9, 453.4, KIND, 70, "Some adjectives always take the same preposition")),
     (26, "7.4", (164.7, 173.4, "Most take one, but some take two: covered in snow, covered with snow.", 72, "the same preposition every time")),

@@ -42,10 +42,11 @@ old = run(real[0], dur, start, open(job["old"], "rb").read())[0]; steps = [q for
 off = {q["pause"]: round(q["start"] + q["dur"] + .35 - job["times"][q["pause"]], 2) for q in steps if q.get("pause")}; assert max(map(abs, off.values())) < .06, ("the pause cards do not come where the film has them", off)   # S43: a strip of the last card lay on the mantle 0.9 s too early
 
 spec = importlib.util.spec_from_file_location("film_swaps", job["swaps"]); F = importlib.util.module_from_spec(spec); spec.loader.exec_module(F)
-scenes = copy.deepcopy(real[0]); c = F.FILMS[job["name"]]
+scenes = copy.deepcopy(real[0]); c = F.FILMS[job["name"]]; swap = lambda q, e: sorted([x for x in q if not any(a <= x[0] < b for a, b, _ in e["caps"])] + [x for _, _, z in e["caps"] for x in z])
+if c.get("after"): past = F.FILMS[c["after"]]; past["pic"](scenes); q = swap(old["caps"], past); old = run(scenes, dur, start, open(job["old"], "rb").read())[0]; old["caps"] = q   # the film shows these changes already
 if c.get("pic"): c["pic"](scenes)
 new = run(scenes, dur, start, open(job["old"], "rb").read())[0]; pcm = open(job["new"], "rb").read()
-if old.get("caps"): new["caps"] = sorted([x for x in old["caps"] if not any(a <= x[0] < b for a, b, _ in c["caps"])] + [x for _, _, q in c["caps"] for x in q])
+if old.get("caps"): new["caps"] = swap(old["caps"], c)
 if old.get("talk"):   # the mouth of the guide follows the new voice in the changed seconds
     talk = []
     for t, lv in old["talk"]:

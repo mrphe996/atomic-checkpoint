@@ -185,7 +185,7 @@ def sound(film, c, name, clips):
 
 def final(film, name, out, clips):
     """whole film: the groups of pictures without a change are copied as they are"""
-    import tempfile
+    import shutil, tempfile
     d = tempfile.mkdtemp(prefix="film_patch"); p = lambda x: os.path.join(d, x); FPS = rate(film); c = PATCHES.get(name); swap = None if c else swaps()[name]
     count = lambda f: int(probe(f, "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets").strip().strip(",")); total = count(film)
     if swap:   # the recordings at the speed of the order
@@ -218,6 +218,7 @@ def final(film, name, out, clips):
     ff("-f", "concat", "-safe", "0", "-i", p("l.txt"), *voice[0], "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", *voice[1], "-movflags", "+faststart", out)
     times = lambda f: sorted(round(float(x.strip(",")) * FPS) for x in probe(f, "-select_streams", "v", "-show_entries", "packet=pts_time").split()); assert times(out) == list(range(total)), "a picture is missing or stands at another time than in the film"
     print(f"{name}: all other pictures copied; {total} pictures, {os.path.getsize(out)} bytes → {out}")
+    shutil.rmtree(d)
 
 
 # ---- other words in a film: content/authoring/film_swaps.py ----
@@ -235,7 +236,7 @@ def old_code(c):
         os.makedirs(d, exist_ok=True); names = [x for f in ("web/", "web/content/", "web/library/") for x in git("ls-tree", "--name-only", c["code"], f).decode().split() if x.endswith((".js", ".json", "/fam"))]
         subprocess.run(["tar", "-x", "-C", d], input=git("archive", c["code"], "tools/maths_video", "content/authoring", "web/vendor/katex", *names), check=True); os.symlink("../web/content", d + "/content/src")
         if c.get("data"): open(f"{d}/{unit}", "wb").write(git("show", f"{c['data']}:{unit}"))
-        if c.get("fix"): x = open(f"{d}/{unit}").read(); open(f"{d}/{unit}", "w").write(x.replace(*c["fix"]))
+        for f in [c["fix"]] if isinstance(c.get("fix"), tuple) else c.get("fix", []): x = open(f"{d}/{unit}").read(); open(f"{d}/{unit}", "w").write(x.replace(*f))
         open(d + "/.ok", "w").close()
     return d
 
@@ -289,7 +290,7 @@ def swapped(film, name, c, FPS, total, d):
     from concurrent.futures import ProcessPoolExecutor
     tag, course, unit, sec = c["film"]; root = os.path.dirname(HERE); lv = next(s for s in json.loads(subprocess.run(["git", "-C", root, "show", f"{BEFORE}:web/content/stage{course}-unit{unit:02d}.json"], capture_output=True, check=True).stdout)["sections"] if s["id"] == sec)["lv"]
     old = pcm(film); [print(f"{name}: {x}") for x in tails(old, lv["captions"], c)]; open(d + "/old.pcm", "wb").write(old.astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], times=lv["times"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
-    subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); spans = json.load(open(d + "/res.json"))["spans"]; new, off = {}, []
+    subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); spans = json.load(open(d + "/res.json"))["spans"]; new, off, odd = {}, [], []
     with ProcessPoolExecutor(2) as pool:
         def both(numbers): a, b = [pool.submit(shots, f"{d}/{x}.html", FPS, numbers) for x in "ON"]; return a.result(), b.result()
         look = sorted({i for a, b in spans for i in range(max(0, round(a * FPS)), min(total, round(b * FPS)), 5)}); o, n = both(look); hit = {i for i, x, y in zip(look, o, n) if x != y}
@@ -301,8 +302,8 @@ def swapped(film, name, c, FPS, total, d):
         if c.get("own"): x0, y0, x1, y1 = (v // 8 for v in c["own"]); m[y0:y1, x0:x1] = False
         if any(p0 <= i / FPS < p1 for p0, p1 in c.get("whole", [])): m[11:133, :185 if course % 10 <= 6 else 240] = True
         new[i] = m, y
-        if len(new) % 20 == 1: e = (planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064]; off.append(np.abs(e - np.median(e)).mean())   # a film repaired by `passage` went through RGB: one level darker as a whole
-    assert np.median(off) < 1, ("the old pictures are not the film's", off)
+        if len(new) % 20 == 1: e = (planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064]; e = np.abs(e - np.median(e)); off.append(e.mean()); e[660:, 1530:] = 0; q = np.pad(m, 5); odd.append((e > 45)[np.repeat(np.repeat(np.any([np.roll(q, (a, b), (0, 1)) for a in range(-5, 6) for b in range(-5, 6)], 0)[5:-5, 5:-5], 8, 0), 8, 1)[88:1064]].sum())   # a film repaired by `passage` went through RGB: one level darker as a whole; in the corner the guide moves by itself; odd = points of the film round the new blocks that the old page does not show
+    assert np.median(off) < 1 and sum(x > 1000 for x in odd) <= max(2, len(odd) / 5), ("the old pictures are not the film's: another day's code?", off, odd)   # OLD-PAGE-01
     return new
 
 

@@ -11,7 +11,7 @@ Mốc “trước” là `47999d29`. Làm theo lệnh 25/12 22:37 (tăng số ng
 |---|---|---|---|
 | 49 phim đã sửa | Chưa lên kho nào | Thầy Nghĩa tải lên kho riêng của dự án staging qua máy của mình (đồng ý 25/12 23:00). 49/49 tệp đúng chỗ. Cổng phim thử tìm trong kho này trước, không có mới hỏi cổng bản chính | THẬT: phim học thử mở, phim trả phí trả lời “cần đăng nhập”, tên lạ báo không có |
 | 14 phim vẽ lại vài giây hình | Mảnh của khung khác nằm chồng lên hình, dòng điện chạy khi mạch hở, “now” nằm trong quá khứ | Vẽ lại đúng những giây đó, giữ lời, phụ đề, độ dài. Tên tăng một số (`…-4.mp4`) vì tệp trong kho không ghi đè | So từng khung: ngoài đoạn mã hoá lại, mọi khung và mọi gói tiếng giống hệt |
-| Cổng thử khi 14 tệp chưa tới | – | Phát bản đầu của chính phim đó, tự đổi khi tệp mới tới (chỉ ở hàm `media` của staging) | THẬT |
+| Cổng thử khi tệp mới chưa tới | – | Phát bản ngay trước của chính phim đó, tự đổi khi tệp mới tới (chỉ ở hàm `media` của staging). 14 phim vẽ lại đã vào kho sáng 26/12 | THẬT |
 | Clip X6 “Build an atom” | Chữ cuối 1,87 s | 2,87 s (thầy đồng ý) | MÃ |
 
 Hai người xem lại 49 phim từng khung kèm nhận dạng lời nói: 13 lỗi phải sửa, 98 nên sửa, 126 nhỏ. Lỗi phải sửa và nên sửa đều đã đóng ngoài phim (dòng trên hình, một cái nhìn trước câu hỏi, câu hỏi), hoặc vẽ lại, hoặc nằm ở danh sách thu giọng. **Vẫn chưa ai nghe trọn 49 phim ở tốc độ thường, nên không ghi điểm trên 100.**
@@ -95,8 +95,8 @@ Không tham gia sửa. Lượt này tìm 2 lỗi nặng (nút “Keep watching�
 
 | Việc | Vì sao | Cần gì |
 |---|---|---|
-| 14 phim vẽ lại chưa vào kho | Chờ tải lên | Thầy Nghĩa tải thư mục `CamDay-phim-ve-lai` |
-| 75 câu cần thu lại giọng, 4 205 ký tự (32 câu nên thu ngay: 1 792) | Lời nói sai hoặc quá hẹp; trên hình đã có dòng đúng | Thầy Nghĩa duyệt câu và ký tự |
+| 51 phim có giọng mới (mục 9) chưa vào kho thử | Chờ tải lên | Thầy Nghĩa tải thư mục `CamDay-phim-giong-moi-chon-het` |
+| Bốn phim của mục 9 đổi hình quá 30 s hoặc 15% | Một dòng chữ sửa đứng lâu trên hình | Thầy Nghĩa duyệt riêng |
 | Sáu phim Science vượt 30 s hoặc 15% | Vượt mức cho phép | Thầy Nghĩa |
 | T02, câu về máu ở Science 8 2.3 | Lệnh yêu cầu giáo viên duyệt | Giáo viên môn |
 | Sách in và tập ghi chú | Đã in lại đủ 219 tập sách (4 500 trang, 862 MB) và 117 tập ghi chú Toán từ bài học hiện tại, để ở thư mục riêng trên máy làm việc | Đưa lên kho tài liệu cùng đợt phát hành (`release.py`, từ chối nếu bài học đã đổi) |
@@ -132,3 +132,28 @@ Kết quả trên bản cuối của nhánh (đêm 26/12):
 | Tệp trên trang thử | app, bộ chấm, thí nghiệm, kiểu chữ và bốn tệp bài học: giống hệt nhánh |
 
 Chưa chạy: `api.test.mjs` và mọi thứ cần điện thoại thật, tiếng thật, học sinh thật.
+
+## 9. Thu lại giọng, trưa 26/12
+
+Thầy Nghĩa duyệt danh sách 75 câu lúc 10:06 (giờ Tokyo). Mọi câu thu đúng chữ trong danh sách, bằng đúng giọng của từng phim, đặt vào chỗ câu cũ. Phụ đề và chữ trên hình đổi theo. Độ dài phim không đổi. **Chưa ai nghe bằng tai: chỉ có máy nhận dạng lời nói, đo âm lượng, đo khoảng nghỉ và xem hình.**
+
+| Việc | Kết quả |
+|---|---|
+| Phim | 51 phim, 75 câu ở 79 chỗ: ESL 27, Science 20, Toán 4 |
+| Ký tự đã dùng | 4 189 trong 4 205 được duyệt (75 câu và ba câu ngắn thu lại, trong đó một câu do lấy nhầm chữ của bản nháp) |
+| Phần hình đổi | 641 s trong 15 292 s (4,2%). Mọi hình khác được chép nguyên |
+| Lần kiểm 1 | Hai người kiểm độc lập, đủ 51 phim: 27 phim không lỗi. Lỗi nặng nhất: bảy phim mất một chữ của câu bên cạnh (chữ “B.” của đáp án, “Stop”, “Use”), một phim vẽ bằng bộ dựng của ngày khác |
+| Lần kiểm 2 | 19 phim làm lại, người kiểm thứ ba: 13 không lỗi, 5 phim làm lại lần nữa (hai chữ dính âm đầu của câu cũ, một chữ “A” quá ngắn, hai phụ đề). Phim còn lại đo được 0,24 s nghỉ, để nguyên |
+| Dòng trên hình | 73 dòng vá tạm tự gỡ hoặc được gỡ vì phim đã nói đúng; 2 dòng mới |
+| Phép thử | Phim nào có “bộ dựng của ngày khác” thì công cụ dừng (OLD-PAGE-01) |
+
+Vượt mốc 30 s hoặc 15%, cần duyệt riêng:
+
+| Phim | Hình đổi | Vì sao |
+|---|---|---|
+| ESL 7 4.6 | 50,6 s (11,8%) | Ví dụ “wood becomes harder” đứng ở bốn cảnh |
+| ESL 6 6.1 | 42,4 s (9,1%) | Bốn câu quy tắc, mỗi câu một dòng đứng hết cảnh |
+| Science 8 13.2 | 33,8 s (11,5%) | Thẻ “4.5 và 12 °C” đứng suốt cảnh đầu |
+| Science 9 5.1 | 16,8 s (17,1%) | Phim chỉ dài 98 s; thẻ và câu hỏi về kim cương, than |
+
+Để nguyên, có lý do: ESL 3 4.4 đọc câu mới nhanh hơn câu bên cạnh (chỗ hẹp); Science 7 14.2 thẻ ghi “24 h 50 min”, lời nói “a day”; Science 8 2.3 cột máu vẽ 41/56 trong khi số ghi 55/44 (hình cũ, chờ giáo viên môn). ESL 4 1.2 còn một chỗ (giây 71) phim nói “After enjoy, love and like, use -ing”: trên hình có dòng “She loves to swim” cũng đúng.

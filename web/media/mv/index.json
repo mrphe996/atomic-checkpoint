@@ -16001,9 +16001,9 @@
    "burned": true
   },
   "11.4": {
-   "src": "media/mv/s7/11-4-2.mp4?v=11812224",
+   "src": "media/mv/s7/11-4-3.mp4?v=11812448",
    "poster": "media/mv/s7/11-4_poster.jpg",
-   "srt": "media/mv/s7/11-4-2.srt",
+   "srt": "media/mv/s7/11-4-3.srt",
    "dur": 269.32,
    "captions": [
     [
@@ -16067,8 +16067,8 @@
      "A conversion graph changes one unit into another."
     ],
     [
-     56.67,
-     "It is a straight line through 0, 0, because 0 dollars is 0 euros."
+     56.37,
+     "For money it is a straight line through 0, 0, because 0 dollars is 0 euros."
     ],
     [
      61.44,
@@ -62590,9 +62590,9 @@
  },
  "3": {
   "6.2": {
-   "src": "media/mv/s3/6-2.mp4",
+   "src": "media/mv/s3/6-2-2.mp4?v=11170302",
    "poster": "media/mv/s3/6-2_poster.jpg",
-   "srt": "media/mv/s3/6-2.srt",
+   "srt": "media/mv/s3/6-2-2.srt",
    "dur": 251.52,
    "captions": [
     [
@@ -62904,8 +62904,8 @@
      "One quarter is smaller than one half!"
     ],
     [
-     198.36,
-     "Remember: do the same to the top and the bottom."
+     198.0,
+     "Remember: multiply the top and the bottom by the same number."
     ],
     [
      202.11,
@@ -62960,8 +62960,8 @@
      "One half is the same as two quarters, three sixths, four eighths and five tenths."
     ],
     [
-     235.09,
-     "To find one, do the same to the top and the bottom."
+     234.7,
+     "To find one, multiply the top and the bottom by the same number."
     ],
     [
      238.86,
@@ -93660,9 +93660,9 @@
    "burned": true
   },
   "4.2": {
-   "src": "media/mv/s4/4-2-2.mp4?v=8460919",
+   "src": "media/mv/s4/4-2-3.mp4?v=8329260",
    "poster": "media/mv/s4/4-2_poster.jpg",
-   "srt": "media/mv/s4/4-2-2.srt",
+   "srt": "media/mv/s4/4-2-3.srt",
    "dur": 150.72,
    "captions": [
     [
@@ -93739,7 +93739,7 @@
     ],
     [
      33.77,
-     "So the numbers are equally likely."
+     "That fits a fair dice."
     ],
     [
      35.34,
@@ -93794,8 +93794,8 @@
      "11 and 9 are both close to 10."
     ],
     [
-     58.47,
-     "So heads and tails are equally likely."
+     58.87,
+     "That fits a fair coin."
     ],
     [
      60.89,
@@ -93846,8 +93846,8 @@
      "Red came up much more often."
     ],
     [
-     80.22,
-     "The red part must be bigger."
+     80.29,
+     "The red part is probably bigger."
     ],
     [
      81.93,
@@ -118526,9 +118526,9 @@
  },
  "6": {
   "1.1": {
-   "src": "media/mv/s6/1-1-2.mp4?v=9764680",
+   "src": "media/mv/s6/1-1-3.mp4?v=9736964",
    "poster": "media/mv/s6/1-1_poster.jpg",
-   "srt": "media/mv/s6/1-1-2.srt",
+   "srt": "media/mv/s6/1-1-3.srt",
    "dur": 239.0,
    "captions": [
     [
@@ -118628,7 +118628,7 @@
      "In 52.307, what is the 7 worth?"
     ],
     [
-     69.91,
+     70.9,
      "Pause the video and answer."
     ],
     [
@@ -118636,7 +118636,7 @@
      "0.007!"
     ],
     [
-     74.74,
+     75.8,
      "7 thousandths."
     ],
     [
@@ -145108,9 +145108,9 @@
    "burned": true
   },
   "2.3": {
-   "src": "media/mv/sc3/2-3.mp4?v=7654303",
+   "src": "media/mv/sc3/2-3-2.mp4?v=7665412",
    "poster": "media/mv/sc3/2-3_poster.jpg",
-   "srt": "media/mv/sc3/2-3.srt",
+   "srt": "media/mv/sc3/2-3-2.srt",
    "dur": 129.56,
    "captions": [
     [
@@ -145286,8 +145286,8 @@
      "The sugar is still there!"
     ],
     [
-     96.63,
-     "Taste it."
+     96.55,
+     "It is not gone."
     ],
     [
      97.22,
@@ -145680,9 +145680,9 @@
    "burned": true
   },
   "2.5": {
-   "src": "media/mv/sc3/2-5.mp4?v=7226385",
+   "src": "media/mv/sc3/2-5-2.mp4?v=7213038",
    "poster": "media/mv/sc3/2-5_poster.jpg",
-   "srt": "media/mv/sc3/2-5.srt",
+   "srt": "media/mv/sc3/2-5-2.srt",
    "dur": 129.84,
    "captions": [
     [
@@ -145874,8 +145874,8 @@
      "Salt does not stick to magnets!"
     ],
     [
-     102.92,
-     "Only iron does."
+     102.77,
+     "Iron does."
     ],
     [
      103.94,
@@ -150352,9 +150352,9 @@
    "burned": true
   },
   "6.2": {
-   "src": "media/mv/sc3/6-2-3.mp4?v=7327259",
+   "src": "media/mv/sc3/6-2-4.mp4?v=7358374",
    "poster": "media/mv/sc3/6-2_poster.jpg",
-   "srt": "media/mv/sc3/6-2-2.srt",
+   "srt": "media/mv/sc3/6-2-4.srt",
    "dur": 126.28,
    "captions": [
     [
@@ -150378,8 +150378,8 @@
      "Every night for a month, Nadia looks at the Moon from her window."
     ],
     [
-     10.93,
-     "It travels across the sky!"
+     10.57,
+     "Each night it is in a new place!"
     ],
     [
      13.2,
@@ -150534,8 +150534,8 @@
      "Astronauts wore space suits on the Moon, so they could breathe."
     ],
     [
-     106.14,
-     "So Nadia watched the Moon orbiting the Earth."
+     105.85,
+     "So Nadia watched the Moon move a little every night."
     ],
     [
      109.22,
@@ -154166,9 +154166,9 @@
    "burned": true
   },
   "3.4": {
-   "src": "media/mv/sc5/3-4.mp4?v=7170261",
+   "src": "media/mv/sc5/3-4-2.mp4?v=7198663",
    "poster": "media/mv/sc5/3-4_poster.jpg",
-   "srt": "media/mv/sc5/3-4.srt",
+   "srt": "media/mv/sc5/3-4-2.srt",
    "dur": 153.96,
    "captions": [
     [
@@ -154348,8 +154348,8 @@
      "It is still there."
     ],
     [
-     119.91,
-     "You can taste it, and get it back by evaporating the water!"
+     119.8,
+     "The tea is sweet, and you can get the sugar back by evaporating the water!"
     ],
     [
      124.22,
@@ -160788,9 +160788,9 @@
    "burned": true
   },
   "2.2": {
-   "src": "media/mv/sc6/2-2-2.mp4?v=11724944",
+   "src": "media/mv/sc6/2-2-3.mp4?v=11749800",
    "poster": "media/mv/sc6/2-2_poster.jpg",
-   "srt": "media/mv/sc6/2-2-2.srt",
+   "srt": "media/mv/sc6/2-2-3.srt",
    "dur": 211.56,
    "captions": [
     [
@@ -160906,8 +160906,8 @@
      "Plastic is a thermal insulator."
     ],
     [
-     82.72,
-     "The heat can't get through it, so the handle stays cool!"
+     82.83,
+     "Heat goes through it very slowly, so the handle stays cool!"
     ],
     [
      87.24,
@@ -175952,9 +175952,9 @@
    "burned": true
   },
   "1.6": {
-   "src": "media/mv/e6/1-6.mp4?v=23484486",
+   "src": "media/mv/e6/1-6-2.mp4?v=23501638",
    "poster": "media/mv/e6/1-6_poster.jpg",
-   "srt": "media/mv/e6/1-6.srt",
+   "srt": "media/mv/e6/1-6-2.srt",
    "dur": 510.48,
    "captions": [
     [
@@ -176267,7 +176267,7 @@
     ],
     [
      250.85,
-     "Also it is my grandmother's name is wrong here: also does not start the sentence."
+     "In writing, put also after is, not at the start of the sentence."
     ],
     [
      257.61,
@@ -179000,9 +179000,9 @@
    "burned": true
   },
   "2.4": {
-   "src": "media/mv/e6/2-4.mp4?v=25268644",
+   "src": "media/mv/e6/2-4-2.mp4?v=25343746",
    "poster": "media/mv/e6/2-4_poster.jpg",
-   "srt": "media/mv/e6/2-4.srt",
+   "srt": "media/mv/e6/2-4-2.srt",
    "dur": 555.28,
    "captions": [
     [
@@ -179354,8 +179354,8 @@
      "He was born in Nairobi in 2003."
     ],
     [
-     297.12,
-     "We always say was born."
+     297.1,
+     "He or she was born. They were born."
     ],
     [
      300.0,
@@ -179638,8 +179638,8 @@
      "Use the present perfect for a life up to now, with no finished time."
     ],
     [
-     545.01,
-     "We always say was born."
+     544.45,
+     "He or she was born. They were born."
     ],
     [
      546.78,
@@ -188180,9 +188180,9 @@
    "burned": true
   },
   "4.4": {
-   "src": "media/mv/e6/4-4.mp4?v=25370268",
+   "src": "media/mv/e6/4-4-2.mp4?v=25354741",
    "poster": "media/mv/e6/4-4_poster.jpg",
-   "srt": "media/mv/e6/4-4.srt",
+   "srt": "media/mv/e6/4-4-2.srt",
    "dur": 535.64,
    "captions": [
     [
@@ -188286,8 +188286,8 @@
      "Communicate: to share information with other people."
     ],
     [
-     97.45,
-     "Furthermore: also; and more importantly."
+     96.9,
+     "Furthermore: also; as well as that."
     ],
     [
      101.21,
@@ -188430,8 +188430,8 @@
      "The answer is: Furthermore."
     ],
     [
-     223.45,
-     "Furthermore means also, and more importantly."
+     223.9,
+     "Furthermore means also, as well as that."
     ],
     [
      227.46,
@@ -188490,8 +188490,8 @@
      "Furthermore, it helped farmers carry food."
     ],
     [
-     273.8,
-     "Furthermore adds another, more important reason."
+     273.89,
+     "Furthermore adds one more reason."
     ],
     [
      278.02,
@@ -195037,9 +195037,9 @@
    "burned": true
   },
   "6.1": {
-   "src": "media/mv/e6/6-1-2.mp4?v=21693303",
+   "src": "media/mv/e6/6-1-3.mp4?v=21495370",
    "poster": "media/mv/e6/6-1_poster.jpg",
-   "srt": "media/mv/e6/6-1-2.srt",
+   "srt": "media/mv/e6/6-1-3.srt",
    "dur": 467.92,
    "captions": [
     [
@@ -195075,8 +195075,8 @@
      "When we talk about jobs, we often say what we are good at and interested in."
     ],
     [
-     28.04,
-     "These phrases always use the same small word."
+     28.05,
+     "Each phrase has its own small word."
     ],
     [
      31.76,
@@ -195227,8 +195227,8 @@
      "Experience comes from doing."
     ],
     [
-     161.28,
-     "Some adjectives are always followed by the same preposition."
+     161.25,
+     "Many adjectives go with one preposition."
     ],
     [
      165.93,
@@ -195552,7 +195552,7 @@
     ],
     [
      397.93,
-     "Interested always goes with in."
+     "Before a noun, use interested in."
     ],
     [
      400.94,
@@ -195611,8 +195611,8 @@
      "You can now say what you are good at."
     ],
     [
-     449.01,
-     "Some adjectives always take the same preposition."
+     449.02,
+     "Learn each adjective with its preposition."
     ],
     [
      453.59,
@@ -196519,9 +196519,9 @@
    "burned": true
   },
   "6.3": {
-   "src": "media/mv/e6/6-3.mp4?v=23562355",
+   "src": "media/mv/e6/6-3-2.mp4?v=23562854",
    "poster": "media/mv/e6/6-3_poster.jpg",
-   "srt": "media/mv/e6/6-3.srt",
+   "srt": "media/mv/e6/6-3-2.srt",
    "dur": 501.68,
    "captions": [
     [
@@ -196645,8 +196645,8 @@
      "Her first spacewalk lasted seven hours."
     ],
     [
-     109.36,
-     "There is almost no gravity on the space station."
+     109.3,
+     "Astronauts feel no gravity on the space station."
     ],
     [
      113.3,
@@ -196705,8 +196705,8 @@
      "The answer is: gravity."
     ],
     [
-     162.73,
-     "There is no gravity on the space station."
+     163.22,
+     "Astronauts feel no gravity on the space station."
     ],
     [
      166.49,
@@ -201766,9 +201766,9 @@
    "burned": true
   },
   "7.4": {
-   "src": "media/mv/e6/7-4-2.mp4?v=22880722",
+   "src": "media/mv/e6/7-4-3.mp4?v=22804724",
    "poster": "media/mv/e6/7-4_poster.jpg",
-   "srt": "media/mv/e6/7-4-2.srt",
+   "srt": "media/mv/e6/7-4-3.srt",
    "dur": 489.6,
    "captions": [
     [
@@ -201956,8 +201956,8 @@
      "The old houses are preserved."
     ],
     [
-     164.78,
-     "When we describe places, many adjectives are followed by the same preposition every time."
+     164.7,
+     "When we describe places, most adjectives go with one preposition, and some go with two."
     ],
     [
      171.56,
@@ -202499,9 +202499,9 @@
    "burned": true
   },
   "7.5": {
-   "src": "media/mv/e6/7-5-2.mp4?v=21930563",
+   "src": "media/mv/e6/7-5-3.mp4?v=21870858",
    "poster": "media/mv/e6/7-5_poster.jpg",
-   "srt": "media/mv/e6/7-5-2.srt",
+   "srt": "media/mv/e6/7-5-3.srt",
    "dur": 485.56,
    "captions": [
     [
@@ -202693,8 +202693,8 @@
      "In a thank-you poem, we talk to the thing we are thanking."
     ],
     [
-     151.37,
-     "We give a reason with for, and we use rhyming words to give the poem rhythm."
+     151.26,
+     "We give a reason with for, and we use rhyming words and a steady beat."
     ],
     [
      157.39,
@@ -202989,8 +202989,8 @@
      "Line A."
     ],
     [
-     364.25,
-     "We say thank you for the reason, not thank you to."
+     364.71,
+     "After thank you for, we say the reason."
     ],
     [
      368.51,
@@ -216130,9 +216130,9 @@
    "from": "old Stage 4 lesson 2.2: A trip to the volcano"
   },
   "1.1": {
-   "src": "media/mv/e4/b1-1.mp4?v=8864915",
+   "src": "media/mv/e4/b1-1-2.mp4?v=8828374",
    "poster": "media/mv/e4/b1-1_poster.jpg",
-   "srt": "media/mv/e4/b1-1.srt",
+   "srt": "media/mv/e4/b1-1-2.srt",
    "dur": 173.28,
    "captions": [
     [
@@ -216236,8 +216236,8 @@
      "Leo plays the piano too."
     ],
     [
-     94.09,
-     "Mai has two cousins, but Leo has ten."
+     94.21,
+     "Mai has two cousins, but Leo has twelve."
     ],
     [
      98.0,
@@ -216378,9 +216378,9 @@
    "burned": true
   },
   "1.2": {
-   "src": "media/mv/e4/b1-2-3.mp4?v=7780991",
+   "src": "media/mv/e4/b1-2-4.mp4?v=7753859",
    "poster": "media/mv/e4/b1-2_poster.jpg",
-   "srt": "media/mv/e4/b1-2-2.srt",
+   "srt": "media/mv/e4/b1-2-4.srt",
    "dur": 155.72,
    "captions": [
     [
@@ -216548,8 +216548,8 @@
      "Let's remember."
     ],
     [
-     138.36,
-     "After enjoy, love and like, use verb plus -ing: She enjoys swimming."
+     138.23,
+     "After enjoy, use verb plus -ing. After love and like, -ing or to are both right."
     ],
     [
      145.05,
@@ -233564,9 +233564,9 @@
    "burned": true
   },
   "4.4": {
-   "src": "media/mv/e3/b4-4-2.mp4?v=6966470",
+   "src": "media/mv/e3/b4-4-3.mp4?v=7000290",
    "poster": "media/mv/e3/b4-4_poster.jpg",
-   "srt": "media/mv/e3/b4-4-2.srt",
+   "srt": "media/mv/e3/b4-4-3.srt",
    "dur": 125.96,
    "captions": [
     [
@@ -233670,8 +233670,8 @@
      "For example: Why does the egg float?"
     ],
     [
-     61.7,
-     "Because salt water is heavier than fresh water."
+     61.9,
+     "Because a glass of salt water weighs more than a glass of fresh water."
     ],
     [
      65.48,
@@ -233758,8 +233758,8 @@
      "For example: Why does the egg float?"
     ],
     [
-     116.16,
-     "Because salt water is heavier than fresh water."
+     116.1,
+     "Because a glass of salt water weighs more than a glass of fresh water."
     ],
     [
      119.95,
@@ -234344,9 +234344,9 @@
    "burned": true
   },
   "5.3": {
-   "src": "media/mv/e3/b5-3.mp4?v=7347450",
+   "src": "media/mv/e3/b5-3-2.mp4?v=7329021",
    "poster": "media/mv/e3/b5-3_poster.jpg",
-   "srt": "media/mv/e3/b5-3.srt",
+   "srt": "media/mv/e3/b5-3-2.srt",
    "dur": 140.08,
    "captions": [
     [
@@ -234511,11 +234511,11 @@
     ],
     [
      113.62,
-     "We need Some."
+     "We need of."
     ],
     [
-     114.47,
-     "Some straws are made of paper, but not all."
+     114.9,
+     "A lot of straws are made of paper, but not all."
     ],
     [
      117.83,
@@ -252186,9 +252186,9 @@
    "burned": true
   },
   "6.6": {
-   "src": "media/mv/e5/b6-6.mp4?v=8226249",
+   "src": "media/mv/e5/b6-6-2.mp4?v=8249343",
    "poster": "media/mv/e5/b6-6_poster.jpg",
-   "srt": "media/mv/e5/b6-6.srt",
+   "srt": "media/mv/e5/b6-6-2.srt",
    "dur": 167.4,
    "captions": [
     [
@@ -252296,8 +252296,8 @@
      "For example: We rehearsed, but we forgot the hats."
     ],
     [
-     92.21,
-     "The script was written by Kim."
+     92.0,
+     "The script was written by Kim and Diego."
     ],
     [
      94.57,
@@ -256368,9 +256368,9 @@
  },
  "e7": {
   "1.2": {
-   "src": "media/mv/e7/1-2.mp4?v=20432296",
+   "src": "media/mv/e7/1-2-2.mp4?v=20467350",
    "poster": "media/mv/e7/1-2_poster.jpg",
-   "srt": "media/mv/e7/1-2.srt",
+   "srt": "media/mv/e7/1-2-2.srt",
    "dur": 537.44,
    "captions": [
     [
@@ -256579,7 +256579,7 @@
     ],
     [
      171.51,
-     "A short word with one vowel and one consonant: double the consonant."
+     "One vowel, then one consonant at the end: double the consonant."
     ],
     [
      176.26,
@@ -277037,9 +277037,9 @@
    "burned": true
   },
   "4.6": {
-   "src": "media/mv/e7/4-6.mp4?v=16504943",
+   "src": "media/mv/e7/4-6-2.mp4?v=16545854",
    "poster": "media/mv/e7/4-6_poster.jpg",
-   "srt": "media/mv/e7/4-6.srt",
+   "srt": "media/mv/e7/4-6-2.srt",
    "dur": 429.6,
    "captions": [
     [
@@ -277271,20 +277271,20 @@
      "Example 3."
     ],
     [
-     185.79,
-     "Blank, wood becomes harder in salt water."
+     186.05,
+     "Blank, the palaces stand on wooden platforms."
     ],
     [
-     188.73,
+     189.05,
      "Use: a surprise."
     ],
     [
-     189.87,
+     190.19,
      "Think first."
     ],
     [
-     195.28,
-     "Surprisingly, wood becomes harder in salt water."
+     194.9,
+     "Surprisingly, the palaces stand on wooden platforms."
     ],
     [
      198.67,
@@ -277463,12 +277463,12 @@
      "Look at these two sentences."
     ],
     [
-     324.54,
-     "Wood gets harder under water."
+     324.45,
+     "The palaces stand on wooden platforms."
     ],
     [
-     326.53,
-     "And: Surprisingly, wood gets harder under water."
+     326.8,
+     "And: Surprisingly, the palaces stand on wooden platforms."
     ],
     [
      330.36,
@@ -279056,9 +279056,9 @@
    "burned": true
   },
   "5.1": {
-   "src": "media/mv/e7/5-1.mp4?v=15261027",
+   "src": "media/mv/e7/5-1-2.mp4?v=15295276",
    "poster": "media/mv/e7/5-1_poster.jpg",
-   "srt": "media/mv/e7/5-1.srt",
+   "srt": "media/mv/e7/5-1-2.srt",
    "dur": 414.96,
    "captions": [
     [
@@ -279187,7 +279187,7 @@
     ],
     [
      113.94,
-     "After prepositions like at, in, on, of and for, we always use the i n g form."
+     "After prepositions like at, in, on, of and for, a verb takes the ‑ing form."
     ],
     [
      119.22,
@@ -281828,9 +281828,9 @@
    "burned": true
   },
   "5.5": {
-   "src": "media/mv/e7/5-5.mp4?v=15632089",
+   "src": "media/mv/e7/5-5-2.mp4?v=15649571",
    "poster": "media/mv/e7/5-5_poster.jpg",
-   "srt": "media/mv/e7/5-5.srt",
+   "srt": "media/mv/e7/5-5-2.srt",
    "dur": 412.24,
    "captions": [
     [
@@ -281990,8 +281990,8 @@
      "Big, the biggest."
     ],
     [
-     129.97,
-     "Double the last letter after one vowel."
+     130.05,
+     "One vowel, one consonant: double it."
     ],
     [
      133.14,
@@ -290741,9 +290741,9 @@
    "burned": true
   },
   "7.2": {
-   "src": "media/mv/e7/7-2.mp4?v=14273114",
+   "src": "media/mv/e7/7-2-2.mp4?v=14200110",
    "poster": "media/mv/e7/7-2_poster.jpg",
-   "srt": "media/mv/e7/7-2.srt",
+   "srt": "media/mv/e7/7-2-2.srt",
    "dur": 385.84,
    "captions": [
     [
@@ -290867,8 +290867,8 @@
      "Prototype."
     ],
     [
-     98.89,
-     "Some adjectives are always followed by the same preposition."
+     98.9,
+     "Many adjectives go with one preposition."
     ],
     [
      103.0,
@@ -291139,8 +291139,8 @@
      "A."
     ],
     [
-     283.18,
-     "Interested always takes in."
+     283.45,
+     "Before a noun, interested takes in."
     ],
     [
      285.67,
@@ -291390,9 +291390,9 @@
    "burned": true
   },
   "7.3": {
-   "src": "media/mv/e7/7-3.mp4?v=14389248",
+   "src": "media/mv/e7/7-3-2.mp4?v=14409442",
    "poster": "media/mv/e7/7-3_poster.jpg",
-   "srt": "media/mv/e7/7-3.srt",
+   "srt": "media/mv/e7/7-3-2.srt",
    "dur": 387.52,
    "captions": [
     [
@@ -291544,8 +291544,8 @@
      "It's plus adjective plus to: It's hard to read."
     ],
     [
-     125.78,
-     "Not the i n g form: It's hard reading is wrong."
+     125.79,
+     "Today we practise hard to, not hard reading."
     ],
     [
      129.39,
@@ -291772,8 +291772,8 @@
      "And: It's hard reading the menu."
     ],
     [
-     270.66,
-     "Which is correct?"
+     270.3,
+     "Which one uses to?"
     ],
     [
      271.84,
@@ -291781,11 +291781,7 @@
     ],
     [
      281.09,
-     "A."
-    ],
-    [
-     281.22,
-     "After It's hard, we use to plus the verb."
+     "A uses hard, then to plus the verb."
     ],
     [
      284.39,
@@ -292039,9 +292035,9 @@
    "burned": true
   },
   "7.4": {
-   "src": "media/mv/e7/7-4.mp4?v=14624347",
+   "src": "media/mv/e7/7-4-2.mp4?v=14647328",
    "poster": "media/mv/e7/7-4_poster.jpg",
-   "srt": "media/mv/e7/7-4.srt",
+   "srt": "media/mv/e7/7-4-2.srt",
    "dur": 391.28,
    "captions": [
     [
@@ -292469,8 +292465,8 @@
      "B."
     ],
     [
-     283.04,
-     "Enjoy is always followed by the i n g form."
+     283.4,
+     "After enjoy, a verb takes the -ing form."
     ],
     [
      286.47,
@@ -297619,9 +297615,9 @@
    "burned": true
   },
   "8.4": {
-   "src": "media/mv/e7/8-4.mp4?v=14327545",
+   "src": "media/mv/e7/8-4-2.mp4?v=14330345",
    "poster": "media/mv/e7/8-4_poster.jpg",
-   "srt": "media/mv/e7/8-4.srt",
+   "srt": "media/mv/e7/8-4-2.srt",
    "dur": 389.68,
    "captions": [
     [
@@ -297926,7 +297922,7 @@
     ],
     [
      217.19,
-     "Neither of them like is a common mistake."
+     "In writing, say likes, not like."
     ],
     [
      220.55,
@@ -321637,9 +321633,9 @@
    "burned": true
   },
   "7.6": {
-   "src": "media/mv/e8/7-6.mp4?v=15234285",
+   "src": "media/mv/e8/7-6-2.mp4?v=15265336",
    "poster": "media/mv/e8/7-6_poster.jpg",
-   "srt": "media/mv/e8/7-6.srt",
+   "srt": "media/mv/e8/7-6-2.srt",
    "dur": 403.0,
    "captions": [
     [
@@ -322043,8 +322039,8 @@
      "B."
     ],
     [
-     304.62,
-     "After said, use the past perfect."
+     304.93,
+     "Has seen moves back to had seen."
     ],
     [
      307.37,
@@ -334953,9 +334949,9 @@
    "burned": true
   },
   "6.1": {
-   "src": "media/mv/e8/6-1.mp4?v=14492559",
+   "src": "media/mv/e8/6-1-2.mp4?v=14521247",
    "poster": "media/mv/e8/6-1_poster.jpg",
-   "srt": "media/mv/e8/6-1.srt",
+   "srt": "media/mv/e8/6-1-2.srt",
    "dur": 384.84,
    "captions": [
     [
@@ -335223,8 +335219,8 @@
      "Think first."
     ],
     [
-     183.79,
-     "Ha Noi isn't as hot as Ho Chi Minh City."
+     183.2,
+     "In winter, Ha Noi isn't as hot as Ho Chi Minh City."
     ],
     [
      186.62,
@@ -341639,9 +341635,9 @@
    "burned": true
   },
   "7.3": {
-   "src": "media/mv/e8/7-3.mp4?v=13792911",
+   "src": "media/mv/e8/7-3-2.mp4?v=13811302",
    "poster": "media/mv/e8/7-3_poster.jpg",
-   "srt": "media/mv/e8/7-3.srt",
+   "srt": "media/mv/e8/7-3-2.srt",
    "dur": 369.24,
    "captions": [
     [
@@ -342045,12 +342041,12 @@
      "Look at these two sentences."
     ],
     [
-     276.19,
-     "She insisted on help."
+     276.25,
+     "She insisted on help us."
     ],
     [
-     277.62,
-     "And: She insisted on helping."
+     277.95,
+     "And: She insisted on helping us."
     ],
     [
      280.15,
@@ -352856,9 +352852,9 @@
    "burned": true
   },
   "9.7": {
-   "src": "media/mv/e8/9-7.mp4?v=13535967",
+   "src": "media/mv/e8/9-7-2.mp4?v=13565845",
    "poster": "media/mv/e8/9-7_poster.jpg",
-   "srt": "media/mv/e8/9-7.srt",
+   "srt": "media/mv/e8/9-7-2.srt",
    "dur": 364.16,
    "captions": [
     [
@@ -353122,8 +353118,8 @@
      "Special to."
     ],
     [
-     174.16,
-     "Special for is wrong."
+     173.7,
+     "Here we use to, not for."
     ],
     [
      175.58,
@@ -364992,9 +364988,9 @@
    "burned": true
   },
   "2.9": {
-   "src": "media/mv/e9/2-9.mp4?v=12738500",
+   "src": "media/mv/e9/2-9-2.mp4?v=12779307",
    "poster": "media/mv/e9/2-9_poster.jpg",
-   "srt": "media/mv/e9/2-9.srt",
+   "srt": "media/mv/e9/2-9-2.srt",
    "dur": 351.08,
    "captions": [
     [
@@ -365158,8 +365154,8 @@
      "Le to ly."
     ],
     [
-     112.19,
-     "After the verb."
+     112.11,
+     "Before or after the verb."
     ],
     [
      114.35,
@@ -365454,8 +365450,8 @@
      "B."
     ],
     [
-     273.14,
-     "We need the adverb after the verb."
+     273.57,
+     "The adverb is wisely, not wise."
     ],
     [
      276.03,
@@ -365534,8 +365530,8 @@
      "Y to ily, le to ly."
     ],
     [
-     342.41,
-     "Put them after the verb."
+     342.0,
+     "Before or after the verb."
     ],
     [
      344.05,
@@ -403229,9 +403225,9 @@
    "oldvoice": true
   },
   "9.2": {
-   "src": "media/mv/sc8/9-2-2.mp4?v=6647351",
+   "src": "media/mv/sc8/9-2-3.mp4?v=6638537",
    "poster": "media/mv/sc8/9-2-2_poster.jpg",
-   "srt": "media/mv/sc8/9-2-2.srt",
+   "srt": "media/mv/sc8/9-2-3.srt",
    "dur": 128.52,
    "captions": [
     [
@@ -403283,8 +403279,8 @@
      "That's why your ears pop."
     ],
     [
-     65.9,
-     "Scuba divers who go deeper than about 40 metres must rise slowly, stopping on the way up, to avoid decompression sickness."
+     65.87,
+     "Scuba divers must rise slowly from any depth, often stopping on the way up, to avoid decompression sickness."
     ],
     [
      73.35,
@@ -403841,9 +403837,9 @@
    "oldvoice": true
   },
   "10.1": {
-   "src": "media/mv/sc8/10-1-3.mp4?v=9233604",
+   "src": "media/mv/sc8/10-1-4.mp4?v=9330901",
    "poster": "media/mv/sc8/10-1-2_poster.jpg",
-   "srt": "media/mv/sc8/10-1-3.srt",
+   "srt": "media/mv/sc8/10-1-4.srt",
    "dur": 212.08,
    "captions": [
     [
@@ -403979,12 +403975,12 @@
      "Materials affect light differently."
     ],
     [
-     159.55,
-     "Transparent materials can be tinted and still give a clear view."
+     159.35,
+     "Transparent materials let light straight through, so we see clearly, even if they are tinted."
     ],
     [
      165.9,
-     "Translucent materials, such as frosted glass, scatter light."
+     "Translucent materials, like frosted glass, let some light through but scatter it, so we can't see clearly."
     ],
     [
      172.99,
@@ -404688,9 +404684,9 @@
    "oldvoice": true
   },
   "1.1": {
-   "src": "media/mv/sc8/1-1-3.mp4?v=17903989",
+   "src": "media/mv/sc8/1-1-4.mp4?v=17920507",
    "poster": "media/mv/sc8/1-1-2_poster.jpg",
-   "srt": "media/mv/sc8/1-1-3.srt",
+   "srt": "media/mv/sc8/1-1-4.srt",
    "dur": 347.28,
    "captions": [
     [
@@ -404866,8 +404862,8 @@
      "Fats and oils help us absorb some vitamins, build parts of cells, protect our organs and keep us warm."
     ],
     [
-     202.28,
-     "Plant fats, like nuts and olive oil, are healthier than animal fats."
+     202.26,
+     "Nuts and olive oil have mostly unsaturated fats, which are healthier."
     ],
     [
      207.13,
@@ -405194,9 +405190,9 @@
    "oldvoice": true
   },
   "1.3": {
-   "src": "media/mv/sc8/1-3-3.mp4?v=11907820",
+   "src": "media/mv/sc8/1-3-4.mp4?v=11939777",
    "poster": "media/mv/sc8/1-3-2_poster.jpg",
-   "srt": "media/mv/sc8/1-3-3.srt",
+   "srt": "media/mv/sc8/1-3-4.srt",
    "dur": 268.48,
    "captions": [
     [
@@ -405364,8 +405360,8 @@
      "Answer: To absorb calcium for strong bones and teeth."
     ],
     [
-     234.36,
-     "Question 3: Is fibre a nutrient?"
+     233.95,
+     "Question 3: Is fibre important?"
     ],
     [
      236.31,
@@ -405376,8 +405372,8 @@
      "Pause the video now."
     ],
     [
-     242.62,
-     "Answer: No, it isn't digested, but it keeps the digestive system healthy."
+     242.35,
+     "Answer: Yes. It isn't fully digested, but it keeps the digestive system healthy."
     ],
     [
      247.85,
@@ -405931,9 +405927,9 @@
    "oldvoice": true
   },
   "2.3": {
-   "src": "media/mv/sc8/2-3-4.mp4?v=12987160",
+   "src": "media/mv/sc8/2-3-5.mp4?v=12961187",
    "poster": "media/mv/sc8/2-3-2_poster.jpg",
-   "srt": "media/mv/sc8/2-3-3.srt",
+   "srt": "media/mv/sc8/2-3-5.srt",
    "dur": 253.72,
    "captions": [
     [
@@ -406009,8 +406005,8 @@
      "An adult has about five litres of blood."
     ],
     [
-     95.03,
-     "Spin it fast in a centrifuge, and it separates into layers: about 55 percent is pale yellow plasma, 41 percent is red blood cells, and a thin layer of white blood cells and platelets."
+     94.9,
+     "Spin it fast in a centrifuge, and it separates into layers: about 55 percent is pale yellow plasma, 44 percent is red blood cells, and about 1 percent is white blood cells and platelets."
     ],
     [
      111.06,
@@ -407692,9 +407688,9 @@
    "oldvoice": true
   },
   "5.3": {
-   "src": "media/mv/sc8/5-3-3.mp4?v=9073632",
+   "src": "media/mv/sc8/5-3-4.mp4?v=9083944",
    "poster": "media/mv/sc8/5-3-2_poster.jpg",
-   "srt": "media/mv/sc8/5-3-3.srt",
+   "srt": "media/mv/sc8/5-3-4.srt",
    "dur": 217.48,
    "captions": [
     [
@@ -407766,8 +407762,8 @@
      "For most solids, it increases with temperature."
     ],
     [
-     85.68,
-     "At 10 degrees Celsius, one sugar cube might saturate the water, but at 40 degrees, three cubes can dissolve."
+     85.5,
+     "At 40 degrees Celsius, about a quarter more sugar can dissolve in the same water than at 10 degrees."
     ],
     [
      92.34,
@@ -407778,8 +407774,8 @@
      "Here's a graph of solubility against temperature."
     ],
     [
-     103.4,
-     "Different substances have different solubilities, but they all rise as the water gets hotter."
+     103.32,
+     "Different solids have different solubilities, and for most of them it rises as the water gets hotter."
     ],
     [
      109.0,
@@ -407854,8 +407850,8 @@
      "Pause the video now."
     ],
     [
-     196.04,
-     "Answer: The ink is a pure substance."
+     196.01,
+     "Answer: The ink has only one dye in it."
     ],
     [
      199.09,
@@ -410207,9 +410203,9 @@
    "oldvoice": true
   },
   "13.2": {
-   "src": "media/mv/sc8/13-2-2.mp4?v=11417886",
+   "src": "media/mv/sc8/13-2-3.mp4?v=11410150",
    "poster": "media/mv/sc8/13-2-2_poster.jpg",
-   "srt": "media/mv/sc8/13-2-2.srt",
+   "srt": "media/mv/sc8/13-2-3.srt",
    "dur": 294.2,
    "captions": [
     [
@@ -410237,8 +410233,8 @@
      "Earth's climate has never stayed the same."
     ],
     [
-     26.48,
-     "Over the last 500 thousand years, the average temperature has cycled between about 4.5 and 12 degrees Celsius."
+     26.45,
+     "Over the last 500 thousand years, warm periods like today have come and gone, with cold periods about 5 degrees colder."
     ],
     [
      34.87,
@@ -411059,9 +411055,9 @@
    "oldvoice": true
   },
   "14.3": {
-   "src": "media/mv/sc8/14-3-2.mp4?v=6404827",
+   "src": "media/mv/sc8/14-3-3.mp4?v=6418492",
    "poster": "media/mv/sc8/14-3-2_poster.jpg",
-   "srt": "media/mv/sc8/14-3-2.srt",
+   "srt": "media/mv/sc8/14-3-3.srt",
    "dur": 144.72,
    "captions": [
     [
@@ -411109,8 +411105,8 @@
      "The solar wind also creates beautiful auroras, the northern and southern lights, when its particles collide with atoms in the atmosphere and give out light."
     ],
     [
-     74.47,
-     "And spacecraft can use solar sails, pushed by the solar wind, to travel through space."
+     74.43,
+     "And spacecraft can use solar sails, pushed by sunlight, to travel through space."
     ],
     [
      84.64,
@@ -414220,9 +414216,9 @@
    "oldvoice": true
   },
   "5.1": {
-   "src": "media/mv/sc9/5-1-3.mp4?v=4945527",
+   "src": "media/mv/sc9/5-1-4.mp4?v=5020921",
    "poster": "media/mv/sc9/5-1-2_poster.jpg",
-   "srt": "media/mv/sc9/5-1-3.srt",
+   "srt": "media/mv/sc9/5-1-4.srt",
    "dur": 98.32,
    "captions": [
     [
@@ -414250,8 +414246,8 @@
      "Welcome to Unit 5: Chemical Bonding and Structure of Materials."
     ],
     [
-     24.77,
-     "Diamond and coal are both made of carbon, yet one sparkles and the other is dull and crumbly."
+     25.2,
+     "Diamond is carbon and coal is mostly carbon, yet one sparkles and the other is dull and crumbly."
     ],
     [
      31.86,
@@ -420490,9 +420486,9 @@
    "oldvoice": true
   },
   "1.1": {
-   "src": "media/mv/sc7/1-1-3.mp4?v=11248711",
+   "src": "media/mv/sc7/1-1-4.mp4?v=11266921",
    "poster": "media/mv/sc7/1-1-2_poster.jpg",
-   "srt": "media/mv/sc7/1-1-3.srt",
+   "srt": "media/mv/sc7/1-1-4.srt",
    "dur": 271.56,
    "captions": [
     [
@@ -420680,8 +420676,8 @@
      "Science has been happening all around the world for thousands of years."
     ],
     [
-     216.53,
-     "Hypatia of Alexandria invented a way to measure the density of liquids, including blood and urine."
+     217.09,
+     "A friend asked Hypatia of Alexandria to have an instrument made that measures the density of liquids."
     ],
     [
      223.98,
@@ -426397,9 +426393,9 @@
    "oldvoice": true
   },
   "8.1": {
-   "src": "media/mv/sc7/8-1-2.mp4?v=10013560",
+   "src": "media/mv/sc7/8-1-3.mp4?v=10045982",
    "poster": "media/mv/sc7/8-1-2_poster.jpg",
-   "srt": "media/mv/sc7/8-1-2.srt",
+   "srt": "media/mv/sc7/8-1-3.srt",
    "dur": 236.72,
    "captions": [
     [
@@ -426567,8 +426563,8 @@
      "Acids react with some metals, like magnesium, to produce hydrogen gas."
     ],
     [
-     173.6,
-     "To test for hydrogen, hold a lighted splint near it: you'll hear a squeaky pop!"
+     173.9,
+     "Your teacher can test for hydrogen with a lighted splint: it gives a squeaky pop!"
     ],
     [
      179.19,
@@ -428722,9 +428718,9 @@
    "oldvoice": true
   },
   "10.4": {
-   "src": "media/mv/sc7/10-4-3.mp4?v=10761688",
+   "src": "media/mv/sc7/10-4-4.mp4?v=10778047",
    "poster": "media/mv/sc7/10-4-2_poster.jpg",
-   "srt": "media/mv/sc7/10-4-3.srt",
+   "srt": "media/mv/sc7/10-4-4.srt",
    "dur": 267.76,
    "captions": [
     [
@@ -428848,8 +428844,8 @@
      "The feather's shape and large surface area mean the air pushes against it much more, slowing it down."
     ],
     [
-     126.02,
-     "Galileo found that objects of the same shape and size but different weights hit the ground together."
+     125.15,
+     "Galileo found that heavy and light objects of the same shape and size hit the ground almost together."
     ],
     [
      131.77,
@@ -430294,9 +430290,9 @@
    "oldvoice": true
   },
   "12.4": {
-   "src": "media/mv/sc7/12-4-2.mp4?v=8195388",
+   "src": "media/mv/sc7/12-4-3.mp4?v=8217331",
    "poster": "media/mv/sc7/12-4-2_poster.jpg",
-   "srt": "media/mv/sc7/12-4-2.srt",
+   "srt": "media/mv/sc7/12-4-3.srt",
    "dur": 197.84,
    "captions": [
     [
@@ -430380,8 +430376,8 @@
      "Huge solar cells absorb energy from sunlight to power them all."
     ],
     [
-     102.9,
-     "Without gravity, astronauts' muscles lose strength, so they must exercise for hours every day."
+     102.5,
+     "Astronauts float, so their muscles lose strength, and they must exercise for hours every day."
     ],
     [
      108.65,
@@ -430493,9 +430489,9 @@
    "oldvoice": true
   },
   "13.1": {
-   "src": "media/mv/sc7/13-1-4.mp4?v=7484201",
+   "src": "media/mv/sc7/13-1-5.mp4?v=7456250",
    "poster": "media/mv/sc7/13-1-2_poster.jpg",
-   "srt": "media/mv/sc7/13-1-3.srt",
+   "srt": "media/mv/sc7/13-1-5.srt",
    "dur": 170.44,
    "captions": [
     [
@@ -430583,8 +430579,8 @@
      "This is the model of plate tectonics."
     ],
     [
-     97.03,
-     "Plates are made of two kinds of crust."
+     96.8,
+     "Plates carry two kinds of crust on top."
     ],
     [
      99.29,
@@ -431576,9 +431572,9 @@
    "oldvoice": true
   },
   "14.2": {
-   "src": "media/mv/sc7/14-2-4.mp4?v=6825893",
+   "src": "media/mv/sc7/14-2-5.mp4?v=6804357",
    "poster": "media/mv/sc7/14-2-2_poster.jpg",
-   "srt": "media/mv/sc7/14-2-3.srt",
+   "srt": "media/mv/sc7/14-2-5.srt",
    "dur": 152.72,
    "captions": [
     [
@@ -431626,8 +431622,8 @@
      "This difference helps form the second bulge."
     ],
     [
-     47.95,
-     "Many coasts have two high tides and two low tides in a lunar day, about 24 hours and 50 minutes."
+     47.85,
+     "As Earth turns, many coasts pass through both bulges, so they get two high tides and two low tides a day."
     ],
     [
      54.9,
@@ -441255,9 +441251,9 @@
    "burned": true
   },
   "8.2": {
-   "src": "media/mv/e1/8-2-2.mp4?v=21027969",
+   "src": "media/mv/e1/8-2-3.mp4?v=21111786",
    "poster": "media/mv/e1/8-2_poster.jpg",
-   "srt": "media/mv/e1/8-2-2.srt",
+   "srt": "media/mv/e1/8-2-3.srt",
    "dur": 457.6,
    "captions": [
     [
@@ -441657,24 +441653,24 @@
      "Red means stop."
     ],
     [
-     217.67,
-     "Green means go."
+     217.4,
+     "Green means look, then go."
     ],
     [
      220.29,
      "Your turn."
     ],
     [
-     221.72,
-     "Green means go."
+     221.81,
+     "Green means look, then go."
     ],
     [
      227.22,
      "Yes!"
     ],
     [
-     227.79,
-     "Green means go."
+     228.15,
+     "Green means look, then go."
     ],
     [
      230.9,
@@ -510335,9 +510331,9 @@
    "burned": true
   },
   "8.3": {
-   "src": "media/mv/e2/8-3.mp4?v=19590719",
+   "src": "media/mv/e2/8-3-2.mp4?v=19583905",
    "poster": "media/mv/e2/8-3_poster.jpg",
-   "srt": "media/mv/e2/8-3.srt",
+   "srt": "media/mv/e2/8-3-2.srt",
    "dur": 379.27,
    "captions": [
     [
@@ -510457,8 +510453,8 @@
      "Great!"
     ],
     [
-     50.66,
-     "A very tall house with many homes."
+     50.9,
+     "A house, a shop or a school."
     ],
     [
      53.31,

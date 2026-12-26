@@ -816,3 +816,8 @@ Technical:
 - **Never run `tools/apply_notes_v3.py`** to print a Maths book: it writes the old notes and practice over the repaired lessons.
 - **Unit experiments** (`web/exp.js`): `tests/e2e_exp.py` plays all 78 to the last card, by tapping, with the keys and on a phone held sideways. Run it after every change of an experiment: an experiment that cannot be finished keeps the learner from the Unit Test.
 - **All page tests with one command:** `npm run test:all` (`JOBS=1`, `PORT`, `LOGS`). It waits for a free browser place, so two sessions on one machine do not push each other over.
+
+## 24. New sentences in 51 films (Claude, branch `codex-fix-24dec`, 26 Dec 2026)
+- The owner approved the list of 75 sentences. They are in the films, each in its film's own voice, with subtitles and the words on the picture: entries `<film>-<lesson>` of `content/authoring/film_swaps.py`, table and checks in `progress/ban-giao-26dec.md`, section 9. The next number in the name again; the films wait for the upload into the trial store.
+- **A lesson file and its film belong together:** `lv.captions` already hold the new sentences, and the lines on the picture that corrected the old ones are gone. Do not take these lesson files to a place whose store lacks the films.
+- `tools/film_patch.py` now stops when the old page does not show the film's own picture round the new words (another day's code), and it clears its temporary folder.
