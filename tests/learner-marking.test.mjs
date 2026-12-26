@@ -44,9 +44,10 @@ test('the products of a reaction in either order (MARKER-CLOZE-ORDER-01)', () =>
   assert.ok(!g('s7u09v3k1q', ['water', 'dioxide']).ok);   // "carbon {0} + {1}": carbon water is not a term
   assert.ok(!g('s7u11v2k1q', ['created', 'created', 'transferred']).ok); assert.ok(g('s7u11v2k1q', ['destroyed', 'created', 'transferred']).ok);
 });
+const passes = (q, t) => { const m = g(q, t); return m.ok || !!m.ask && !!q.follow; };   // a typed explanation in a film: the key words are there, the learner chooses the sentence (KEY-WORDS-01)
 test('the answer shown to a learner is full marks when typed (SHOWN-FORM-01)', () => {
   assert.equal(G.answerText(byId('m3u06s1r03')), '1/4'); assert.equal(G.answerText(byId('m9u01s2k02')), '0.000008'); assert.equal(G.numShow(1.2e-7), '1.2 × 10^-7');
-  const bad = all.filter(q => (q.type === 'num' && !g(q, { v: G.answerText(q), u: q.unit }).ok) || (['short', 'expr', 'explain'].includes(q.type) && !g(q, G.answerText(q)).ok)).map(q => q.id + ' ' + G.answerText(q)); assert.deepEqual(bad, []);
+  const bad = all.filter(q => (q.type === 'num' && !g(q, { v: G.answerText(q), u: q.unit }).ok) || (['short', 'expr', 'explain'].includes(q.type) && !passes(q, G.answerText(q)))).map(q => q.id + ' ' + G.answerText(q)); assert.deepEqual(bad, []);
 });
 test('a sentence that says nothing never scores full in an explain question (RUBRIC-LOOSE-01, MARKER-SYN-OPT-01)', () => {
   const junk = ['I do not know the answer to this question yet.', 'I do not know why this happens because I was not listening.', 'I think it is because of the thing in the picture.', 'I am not sure how to do this one so I will leave it.', 'It is what it is and I like maths and science lessons a lot.', 'This question is very hard for me because I forgot the lesson.'];

@@ -517,6 +517,7 @@
         else if (!said && !q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
+        if (!said && out.ok && q.follow) { out.ok = false; out.ask = true; }   // a pause question of a film: the key words are there; what is said with them, the learner chooses (KEY-WORDS-01)
         break;
       }
       case 'para': {

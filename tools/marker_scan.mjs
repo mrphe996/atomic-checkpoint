@@ -74,7 +74,7 @@ for (const f of files) {
     const qs = POOLS.flatMap(p => s[p] || []).concat((s.stops || []).map(x => x.q).filter(Boolean));
     for (const q of qs) { n++;
       const m = model(q); let g; try { g = m === undefined ? null : G.grade(q, m); } catch (e) { g = { ok: false, err: e.message }; }
-      if (g && !g.ok) hits.selfFail.push({ unit: f, id: q.id, type: q.type, model: m, fb: (g.fb || []).join(' ').slice(0, 120) });
+      if (g && !g.ok && !(g.ask && q.follow)) hits.selfFail.push({ unit: f, id: q.id, type: q.type, model: m, fb: (g.fb || []).join(' ').slice(0, 120) });
       for (const [k, a] of alts(q)) { const r = G.grade(q, a); if (!r.ok) hits.altRejected.push({ unit: f, id: q.id, type: q.type, kind: k, answer: a, prompt: q.prompt.slice(0, 90) }); }
       const c = copied(q); if (c && G.grade(q, c).ok) hits.formLeak.push({ unit: f, id: q.id, copied: c, prompt: q.prompt.slice(0, 90) });
     } } }

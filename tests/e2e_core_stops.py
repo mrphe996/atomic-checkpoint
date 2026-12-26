@@ -67,7 +67,7 @@ with sync_playwright() as p:
     ok(not a and t == s['fnotes'][0]['t'] and 'where does Lan live' in q and not note.is_visible() and not pg.locator('.rdover, #book').count(), f'ESL 8 6.7: {t!r} before the question, gone when it is asked, the reading was not opened')
     s = sec(22, '4.5'); opened(22, '4.5', {'completed': True, 'stops': {}}); play(s['lv']['captions'][-1][0] - 2); pg.wait_for_timeout(500); a = note.inner_text() if note.is_visible() else ''; play(s['lv']['captions'][-1][0] + .5); pg.wait_for_timeout(500); t = note.inner_text() if note.is_visible() else ''
     if SHOTS: pg.locator('.pwrap').screenshot(path=f"{SHOTS}/end{'-phone' if phone else ''}.png")
-    ok(a == s['fnotes'][-1]['t'] and t == 'This is lesson 4.5. Next: Practice 4.5.', f'the key point of the lesson at the end ({a!r}); then the film says "{s["lv"]["captions"][-1][1]}", the picture says {t!r}')
+    ok(a == t == '' and s['lv']['captions'][-1][1].endswith('practice lesson 4.5 on Camday.'), f'the repaired film says the key point and the number itself ("{s["lv"]["captions"][-1][1]}"): no line lies over it ({a!r}, {t!r})')   # films that still name another lesson: e2e_film_cards.py
     # every line stands at its own height of the film, also when the same words come a second time and in full screen, where the film is smaller than its box (LINE-PLACE-01)
     s = sec(17, '4.3'); opened(17, '4.3', {'completed': True, 'stops': {}}); bad = []
     for full in (False, True):

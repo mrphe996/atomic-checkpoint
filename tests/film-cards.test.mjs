@@ -82,6 +82,13 @@ test('the parts of a film about something else are called review, and its end sa
   for (const [id, say, not] of [['4.5', /Kite, night and fly have a long i sound/, /weather|sunny/i], ['6.2', /An insect has six legs/, /\bbird|\bcan\b/i]]) { const s = L(22, id); assert.match(s.lv.chapters[0][1], /^Review: /); assert.match(end(s), say); assert.doesNotMatch(end(s), not, id); assert.ok(end(s).includes(`practice lesson ${id} on Camday`), id); }
   assert.ok(S.filter(({ s }) => { const m = ((s.lv || {}).captions || []).map(c => c[1].match(/practi[sc]e lesson (\d+\.\d+)/i)).find(Boolean); return m && m[1] !== s.id; }).length <= 77, 'one more film sends the learner to another lesson');   // the 77 are listed in the progress notes; a repaired one lowers the number
 });
+test('a typed explanation in a film: the key words alone credit nothing, the learner chooses the sentence (KEY-WORDS-01)', () => {
+  const Q = S.flatMap(({ s }) => (s.stops || []).map(x => x.q)).filter(q => q.type === 'explain'), G = w.GradeCore; assert.equal(Q.length, 105);
+  for (const q of Q.filter(q => q.id !== 's7u01v3k3q' && !q.says)) {   // the first asks for an opinion
+    const o = q.follow.lines[0].options, m = G.grade(q, q.model); assert.ok(q.follow.lines.length === 1 && o.length === 3 && o.filter(x => x.ok).length === 1 && new Set(o.map(x => x.t)).size === 3, q.id); assert.ok(o.every(x => x.ok || x.fb && !o.some(y => y.ok && x.fb.includes(y.t))), `${q.id}: a wrong sentence explains itself and does not give the right one away`);
+    assert.ok(!m.ok && m.ask && m.frac === 1, q.id); assert.ok(o.every(x => x.t.length <= 100 && (x.fb || '').length <= 90), `${q.id}: too long`); }
+  for (const [id, t] of [['s7u10v3k7q', 'Her mass changes from 70 kg to 26 kg. Her weight stays the same.'], ['s9u05v1k4q', 'Group 18 atoms have no full outer shell, so they react a lot.'], ['s8u02v2k4q', 'Limewater turns milky with carbon dioxide. Breathed-out air has less of it than room air.']]) assert.ok(!G.grade(Q.find(q => q.id === id), t).ok, t);
+});
 test('the learner tries before the words are shown (L10, L24, L28, L46, L48, L54, L57)', () => {
   const c = (st, id) => L(st, id).cards.find(x => x.t != null && !x.was).qs;
   assert.ok(c(11, '9.2')[0].flash <= 4, 'the dots show for a moment'); assert.ok(!c(11, '9.2')[1].flash, 'and stay for counting');

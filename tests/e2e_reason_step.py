@@ -29,6 +29,14 @@ with sync_playwright() as p:
     pick('wastes most of its energy as heat.'); check(); ok('each part' in state()['t'], 'both ideas are needed'); pick('less efficient than the LED.'); check(); s = state(); ok(s['done'] == 1 and s['score'] == 1 and s['hit'] == 2 and s['open'] == 0, 'both chosen: done, both points of the mark scheme, nothing left to press')
     pg.screenshot(path='/tmp/reason.png', full_page=False)
     pg.evaluate(AGAIN); s = state(); ok(s['hit'] == 2 and 'You chose the right reason: The tungsten bulb wastes most of its energy as heat. So the tungsten bulb is less efficient than the LED.' in s['t'], 'opened again: the card says which reasons were chosen')
+    # a typed explanation with all the key words: the sentence is chosen, whatever was written with them (KEY-WORDS-01)
+    crater, no, yes = ['stage9-unit14', 's9u14v1k8q'], 'It hits more slowly, so it has less kinetic energy and makes a wider crater.', 'It hits faster, so it has more kinetic energy and makes a wider crater.'
+    pg.evaluate(SHOW, crater); typed('A marble dropped from higher hits slower, so it carries less kinetic energy and makes a wider crater.'); s = state(); ok(s['step'] and s['tries'] == 0 and s['done'] == 0 and 'has the key words' in s['t'], 'the key words say the opposite: choose the sentence, no try is used')
+    pg.screenshot(path='/tmp/keywords.png', full_page=False)
+    pick(no); check(); s = state(); ok(s['tries'] == 1 and s['done'] == 0 and 'falls for longer' in s['t'], 'the wrong sentence explains itself'); pick(yes); check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5 and s['hit'] == 3, f"then the right one: done, half, all points of the mark scheme ({s['hit']})")
+    pg.evaluate(AGAIN); s = state(); ok(s['hit'] == 3 and 'You chose the right reason: ' + yes in s['t'], 'opened again: the card says which sentence was chosen')
+    pg.evaluate(SHOW, crater); typed(pg.evaluate('R.q.model')); pick(yes); check(); s = state(); ok(s['done'] == 1 and s['score'] == 1 and not s['wrong'], 'the model answer and the right sentence: full marks on the first try')
+    pg.evaluate(SHOW, crater); typed('Because it comes from higher up and lands harder on it.'); s = state(); ok(not s['step'] and s['tries'] == 1, 'no key words: marked as before')
     # who is meant
     pg.evaluate(SHOW, tank); typed('It’s A because it is deeper.'); s = state(); ok(s['done'] == 1 and s['score'] == 1 and not s['step'], 'a curly apostrophe changes nothing: full marks at once')
     for t in ('A is wrong, I choose B', 'It isn’t A, it’s B because it is wider', 'B because the water is deeper in A'):

@@ -88,7 +88,7 @@ with sync_playwright() as p:
             pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); v.completed = true; Core.persist(); }", s['id'])
             lesson(s, 'vw'); g = pg.locator('.card.done .btn.gold'); g.wait_for(timeout=15000)
             say = lambda t: pg.evaluate("t => { const v = document.querySelector('.player video'), n = document.querySelector('.player .fnote'); return new Promise(r => { v.addEventListener('timeupdate', () => setTimeout(() => r(n.hidden ? '' : n.textContent), 0), { once: true }); v.currentTime = t; }); }", t)
-            a, z = say(s['last'][0] - 1.5), say(s['last'][0] + 1.3); ok(a == s['key'] and z == f"This is lesson {s['id']}. Next: Practice {s['id']}.", f"{tag[0]} {s['id']}: while the film says {s['last'][1][-32:]!r}, the picture says {z!r}")
+            a, z = say(s['last'][0] - 1.5), say(s['last'][0] + 1.3); ok(a == s['key'] and z == ('' if f"lesson {s['id']} " in s['last'][1] else f"This is lesson {s['id']}. Next: Practice {s['id']}."), f"{tag[0]} {s['id']}: while the film says {s['last'][1][-32:]!r}, the picture says {z!r}")
             name = g.inner_text(); g.click(); pg.wait_for_timeout(200); h = pg.evaluate('location.hash')
             ok(name.startswith(f"Practice {s['id']}") and h == f"#ex-{s['id'].replace('.', '-')}", f"{tag[0]} {s['id']}: {name.split(chr(10))[0]!r} opens {h}")
             if pg.locator('.tp-tools .tp-x').count(): pg.click('.tp-tools .tp-x'); pg.wait_for_timeout(100)

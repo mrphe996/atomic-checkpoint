@@ -438,11 +438,12 @@
     let lastBad = rec.tries === 1 && rec.firstWrong != null ? same(rec.firstWrong) : null; const given = () => picks ? JSON.stringify(picks.map(x => x.api.get())) : same(api.get());
     function askWhy(sure, kept) {
       const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; const lead = el('b', { tabindex: '-1' }, (L === F.lines ? F : F.first).ask); whyBox.append(lead);
-      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
-        whyBox.append(el('p', { class: 'qp' }, l.t), box); return { l, p, api: renderBody(p, box, { seed: o.seed, resp: k < 0 ? null : k, live: true, onChange() { } }) }; });
+      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t || F.ask, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t || F.ask }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
+        whyBox.append(...(l.t ? [el('p', { class: 'qp' }, l.t)] : []), box); return { l, p, api: renderBody(p, box, { seed: o.seed, resp: k < 0 ? null : k, live: true, onChange() { } }) }; });
       fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; if (kept) return; o.save && o.save(rec); lead.focus({ preventScroll: true }); whyBox.scrollIntoView({ block: 'nearest' });   // a screen reader hears what is asked now
     }
-    const whyMark = () => { const m = picks.map(x => grade(x.p, x.api.get())); return m.every(x => x.answered) ? { ok: m.every(x => x.ok), answered: true, fb: m.filter(x => !x.ok).flatMap(x => x.fb), hits: m.map(x => x.ok) } : { answered: false, fb: [picks.length > 1 ? 'Choose one answer in each part.' : 'Choose a reason first.'] }; };
+    const points = right => q.says ? right : (q.rubric || []).map(() => right.every(Boolean));   // one sentence stands for all the points of a typed explanation
+    const whyMark = () => { const m = picks.map(x => grade(x.p, x.api.get())); return m.every(x => x.answered) ? { ok: m.every(x => x.ok), answered: true, fb: m.filter(x => !x.ok).flatMap(x => x.fb), hits: points(m.map(x => x.ok)) } : { answered: false, fb: [picks.length > 1 ? 'Choose one answer in each part.' : 'Choose a reason first.'] }; };
     const shut = () => { api.lock(); (picks || []).forEach(x => { x.api.lock(); x.api.markOpts(); }); };
     const finish = (msg) => { shut(); checkBtn.remove(); o.save(rec); o.onDone && o.onDone(rec, msg); };
     // Maths and Science: a small spelling slip is still right, and the learner sees how the word is written (SPELL-SHOW-01)
@@ -458,7 +459,7 @@
         (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
     }
-    if (rec.done) { const g = grade(q, rec.resp), w = chose(rec); if (w) fb.before(w); if (w && q.follow) g.hits = q.follow.lines.map((l, i) => l.options.some(o => o.ok && full(l, o) === rec.why[i])); if (rec.ok) showSolved(g); else showReveal(g, true); api.lock(); checkBtn.remove(); return; }
+    if (rec.done) { const g = grade(q, rec.resp), w = chose(rec); if (w) fb.before(w); if (w && q.follow) g.hits = points(q.follow.lines.map((l, i) => l.options.some(o => o.ok && full(l, o) === rec.why[i]))); if (rec.ok) showSolved(g); else showReveal(g, true); api.lock(); checkBtn.remove(); return; }
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
       if (!quiet && g && g.fb && g.fb.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...g.fb.slice(0, 3).map(t => el('p', {}, t))));
@@ -479,7 +480,7 @@
       let g = picks ? whyMark() : grade(q, api.get());
       // the same wrong answer checked again does not use up the second try (an answer that a repaired marker takes now does count)
       if (!g.ok && !g.ask && q.type !== 'say' && given() === lastBad) { if (!fb.firstChild) fb.className = 'fb warn'; if (!fb.querySelector('.same')) add(el('p', { class: 'same' }, el('b', {}, 'Change your answer first, then press Check again.'))); return; }
-      if (q.says && g.answered && rec.typed == null) rec.typed = api.get();   // the first answer in the learner's own words stays in the record, whatever is typed or chosen later
+      if ((q.says || q.type === 'explain' && q.follow) && g.answered && rec.typed == null) rec.typed = api.get();   // the first answer in the learner's own words stays in the record, whatever is typed or chosen later
       if (g.ask) { rec.resp = api.get(); askWhy(g.sure); return; }
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
       // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI

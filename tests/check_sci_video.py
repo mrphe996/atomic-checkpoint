@@ -15,6 +15,7 @@ mods = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.pat
 idx = json.load(open(os.path.join(ROOT, "web", "media", "mv", "index.json")))
 TYPED = ("short", "cloze")
 from film_cards import bare
+import film_why
 words = lambda q: {k: bare(v) if k == "accept" else v for k, v in json.loads(json.dumps(q)).items() if k != "id"}
 numbers = lambda o: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"<[^>]+>|(?<=\d),(?=\d{3})", "", json.dumps(o, ensure_ascii=False))))
 bad, allq, n = [], [], 0
@@ -32,6 +33,7 @@ for name in mods:
         for k, q in qs.items():
             x = lessons[sec].get(k) or lessons[sec].get(sec + "-k" + k.split("k")[-1])
             if len(bare(q.get("accept", []))) < len(q.get("accept", [])): bad.append(f"{L} {k}: an accepted pattern starts like those of freer() in film_cards.py and would be thrown away: write it without three brackets at the start")
+            if x and x["id"] in film_why.WHY: q = {**q, "follow": film_why.follow(x["id"])}   # the three sentences of a typed explanation are kept in content/authoring/film_why.py
             if not x or words(x) != words(q): bad.append(f"{L} {k}: the lesson has {'no such question' if not x else 'other words: ' + ', '.join(a for a in {**q, **x} if a != 'id' and words(q).get(a) != words(x).get(a))}")
         kinds = [q["type"] for q in qs.values()]
         t, m = sum(k in TYPED for k in kinds), kinds.count("match")
