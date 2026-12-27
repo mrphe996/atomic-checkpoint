@@ -66,7 +66,7 @@ for ids, f in [   # Unit Tests A and B
     ("s7u09v3Aq06", CARD("flame", "Methane burning")), ("s7u09v3Aq07", PPT), ("s7u09v3Aq08", GLOW),
     ("s7u09v3Aq15 s7u09v3Aq16", TUBES(("A", None, False), ("B", None, False), ("C", None, False), ("D", None, False))), ("s7u09v3Aq17", SPLINT), ("s7u09v3Aq18", SPLINT),
     ("s7u09v3Aq19 s7u09v3Aq20", CARD("bike", "A steel bike chain")), ("s7u09v3Aq21", CARD("candle", "A burning candle")),
-    ("s7u09v3Aq22", CARD("flame", "Wood burning to ash")), ("s7u09v3Aq23", CARD("statue", "A limestone statue in the rain")),
+    ("s7u09v3Aq22", CARD("flame", "Wood burning to ash")), ("s7u09v3Aq23", CARD("statue", "A limestone statue in a city")),
     ("s7u09v3Aq24", CARD("ship", "Zinc blocks on a ship's hull")), ("s7u09v3Aq25", CARDS(("wheat", "making fertiliser"), ("car", "a car rusting"))),
     ("s7u09v3Bq03 s7u09v3Bq04", FES), ("s7u09v3Bq06", CARD("flame", "A fuel burning")), ("s7u09v3Bq07", LIME),
     ("s7u09v3Bq15 s7u09v3Bq16", TUBES(("mixed", "#F2E44A", False))), ("s7u09v3Bq17 s7u09v3Bq18 s7u09v3Bq19", CARDS(("nail", "iron"), ("nail", "steel"), ("spoon", "stainless steel"))),

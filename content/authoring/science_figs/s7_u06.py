@@ -9,8 +9,19 @@ def PART(*boxes):
     return {"kind": "particles", "boxes": [dict({"state": st}, **({"label": lb} if lb else {})) for st, lb in boxes]}
 
 
+# one colour for one element, the same before and after a reaction: a (and b, c) of a sciMatter box by its name
+_H, _O, _C, _N, _MG, _NA, _CL, _HE, _NE = "#B0BEC5", "#D64545", "#4A4A4A", "#3A7BD5", "#8FA3AD", "#8A5CD1", "#4CAF50", "#F3BF69", "#E07B39"
+_ELEMENTS = [("hydrogen", dict(a=_H)), ("water", dict(a=_H, b=_O)), ("carbon dioxide", dict(a=_O, b=_C)), ("carbon", dict(a=_C)), ("CO", dict(a=_O, b=_C)), ("N₂", dict(a=_N)), ("sodium chloride", dict(a=_CL, b=_NA)),
+             ("sodium", dict(a=_NA)), ("chlorine", dict(a=_CL)), ("magnesium oxide", dict(a=_O, b=_MG)), ("magnesium", dict(a=_MG)), ("oxygen", dict(a=_O)), ("helium + neon", dict(a=_HE, c=_NE)), ("helium", dict(a=_HE)), ("neon", dict(a=_NE))]
+
+
+def colour(box):
+    if not {"a", "b", "c"} & set(box): box.update(next((c for name, c in _ELEMENTS if str(box.get("t", "")).startswith(name)), {}))
+    return box
+
+
 def MATTER(*boxes, title=None):
-    o = {"kind": "sciMatter", "boxes": [{"t": t, "kind": k} for k, t in boxes]}
+    o = {"kind": "sciMatter", "boxes": [colour({"t": t, "kind": k}) for k, t in boxes]}
     if title: o["title"] = title
     return o
 

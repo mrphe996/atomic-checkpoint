@@ -18,7 +18,7 @@
    "course": 3,
    "subject": "Science",
    "stage": 3,
-   "count": 219,
+   "count": 222,
    "uses": 750
   },
   {
@@ -32,14 +32,14 @@
    "course": 5,
    "subject": "Science",
    "stage": 5,
-   "count": 380,
+   "count": 381,
    "uses": 941
   },
   {
    "course": 6,
    "subject": "Science",
    "stage": 6,
-   "count": 366,
+   "count": 367,
    "uses": 915
   },
   {
@@ -60,7 +60,7 @@
    "course": 9,
    "subject": "Science",
    "stage": 9,
-   "count": 888,
+   "count": 891,
    "uses": 1878
   },
   {
@@ -81,49 +81,49 @@
    "course": 13,
    "subject": "Maths",
    "stage": 3,
-   "count": 1002,
+   "count": 1021,
    "uses": 1183
   },
   {
    "course": 14,
    "subject": "Maths",
    "stage": 4,
-   "count": 1061,
+   "count": 1078,
    "uses": 1163
   },
   {
    "course": 15,
    "subject": "Maths",
    "stage": 5,
-   "count": 1121,
+   "count": 1125,
    "uses": 1226
   },
   {
    "course": 16,
    "subject": "Maths",
    "stage": 6,
-   "count": 1080,
+   "count": 1088,
    "uses": 1125
   },
   {
    "course": 17,
    "subject": "Maths",
    "stage": 7,
-   "count": 1830,
+   "count": 1835,
    "uses": 1896
   },
   {
    "course": 18,
    "subject": "Maths",
    "stage": 8,
-   "count": 1639,
+   "count": 1643,
    "uses": 1665
   },
   {
    "course": 19,
    "subject": "Maths",
    "stage": 9,
-   "count": 1501,
+   "count": 1506,
    "uses": 1512
   },
   {

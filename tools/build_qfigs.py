@@ -62,13 +62,12 @@ def build(course):
     # Progress Check papers: their pictures are SVG files in web/media/papers/<paper>/ (only the picture, caption and question id are read)
     # End of Unit Tests of Maths 1-2 and Science 1-6 (tools/pc_print.py UnitTest): their drawings are files too, in web/media/papers/<unit>/
     eou = [{"id": u["id"], "subject": subj, "stage": stage, "number": u["n"], "t": u.get("t", ""), "pcp": 1, "eou": 1} for u in json.load(open(ix, encoding="utf-8"))["units"] if os.path.exists(C(f"web/content/eou/{u['id']}.json"))]
-    pcl = C("web/content/pc-papers.json")
+    pcl, away = C("web/content/pc-papers.json"), set()
     prn = C("web/content/pcp/index.json")   # the print-only papers of Stages 1–2
     for pp in (json.load(open(pcl, encoding="utf-8")) if os.path.exists(pcl) else []) + ([dict(x, stage=x["course"] % 10, pcp=1) for x in json.load(open(prn, encoding="utf-8"))] if os.path.exists(prn) else []) + eou:
         if {"Mathematics": "Maths"}.get(pp.get("subject"), pp.get("subject")) != subj or pp.get("stage") != stage: continue   # papers say Maths or Mathematics
         pf = C(f"web/content/{'eou' if pp.get('eou') else 'pcp' if pp.get('pcp') else 'demo/papers'}/{pp['id']}.json")
-        if not os.path.exists(pf): pf = C(f"content/private/pc2/v1/{pp['id']}.json")   # the live (older) version when this workspace has not imported it
-        if not os.path.exists(pf): print(f"  skip {pp['id']}: no paper file here (library links for it are not rebuilt)"); continue
+        if not os.path.exists(pf): away.add(pp["id"]); continue   # this workspace has no copy of the paper: its pictures stay in the library as they are (never the older version in content/private/pc2/v1)
         d = json.load(open(pf, encoding="utf-8")); items = d["items"] if not pp.get("pcp") else [dict(q, id=f"{pp['id']}-q{q['n']}", cap=q.get("alt")) for s in d["sections"] for q in s["qs"]]
         for q in items:
             if not q.get("img"): continue
@@ -82,6 +81,10 @@ def build(course):
                                  "description": ("file: " + (q.get("cap") or q["img"]))[:160], "version": old.get(pid, {}).get("version", 1), "fig": {"kind": "file", "src": "/" + src}, "usedBy": [],
                                  "status": "approved" if stage in APPROVED else "draft", "tags": tags(q.get("cap") or "")}
             p["usedBy"].append({"q": q["id"], "where": ("End of Unit Test " if pp.get("eou") else "Progress Check ") + pp["id"]})
+    for pid, p in old.items():
+        kept = [x for x in p["usedBy"] if x["where"].split()[-1] in away]
+        if kept: pics.setdefault(pid, dict(p, usedBy=[]))["usedBy"] += kept
+    if away: print(f"  {len(away)} papers without a file here: their pictures are kept as they are")
     # a drawing that no question uses any more stays for later (files change in place, icon cards and single CamDay drawings are in catalog.json)
     for pid, p in old.items():
         if pid not in pics and p["kind"] not in ("file", "sciCards") and p["fig"].get("src") != "sf": pics[pid] = dict(p, usedBy=[], status="unused")

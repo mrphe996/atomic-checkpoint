@@ -480,8 +480,9 @@
     bx.forEach((b, i) => { const x0 = 4 + gap * i + (gap - bw) / 2, y0 = 60, h = 180, ca = b.a || BLUE, cb = b.b || RED, cc = b.c || GOLD;
       s += `<rect x="${x0}" y="${y0}" width="${bw}" height="${h}" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
       const spots = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) spots.push([x0 + bw * (0.27 + c * 0.46) + (rn(i * 9 + r * 2 + c) - 0.5) * 14, y0 + 34 + r * 56 + (rn(i * 5 + r + c * 7) - 0.5) * 12]);
-      spots.forEach(([x, y], k) => {
-        if (b.kind === 'atoms') s += at(x, y, ca);
+      spots.slice(0, b.n || 6).forEach(([x, y], k) => {   // b.n: so many particles; kind 'list': b.spots says what each one is, 'aa' = a molecule of two a atoms, 'c' = one c atom
+        if (b.kind === 'list') [...b.spots[k]].forEach((e, i, l) => { s += at(x + (i - (l.length - 1) / 2) * 16, y, { a: ca, b: cb, c: cc }[e]); });
+        else if (b.kind === 'atoms') s += at(x, y, ca);
         else if (b.kind === 'mol') s += at(x - 8, y, ca) + at(x + 8, y, ca);
         else if (b.kind === 'compound') s += at(x - 9, y, cb) + at(x + 7, y - 7, ca, 7) + at(x + 7, y + 7, ca, 7);
         else if (b.kind === 'compound1') s += at(x - 8, y, cb) + at(x + 8, y, ca);

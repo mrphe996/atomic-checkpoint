@@ -680,7 +680,7 @@ def pic3(p):
     m = _re.match(r"^(?:Is )?(\d+) divisible by (\d+)\?$", p) or _re.match(r"^Remainder of (\d+) ÷ (\d+)\?$", p)
     if m and int(m[2]) <= 12: return BARS([{"label": f"groups of {m[2]}", "segs": [S(m[2], 1)] * 3 + [S("…", 1, 3), S("left?", 1, 1)], "total": m[1]}])
     m = _re.match(r"^(\d+)/(\d+) = \?/(\d+)$", p)
-    if m and int(m[2]) <= 12 and int(m[3]) <= 24: return BARS(frac_rows(int(m[1]), int(m[2]), f"{m[1]}/{m[2]}") + [{"label": f"?/{m[3]}", "segs": [S("", 1 / int(m[3]))] * int(m[3])}])
+    if m and int(m[2]) <= 12 and int(m[3]) <= 24: return BARS(frac_rows(int(m[1]), int(m[2]), f"{m[1]}/{m[2]}") + [{"label": f"?/{m[3]}", "segs": [dict(S("", 1 / int(m[3])), fill="#fff")] * int(m[3])}])   # the parts to find are not shaded
     m = _re.match(r"^" + N + r" \+ " + N + r" \+ " + N + r"(?: \+ " + N + r")?\?$", p)
     if m:
         parts = [x for x in m.groups() if x]
@@ -754,7 +754,9 @@ def pic3(p):
     m = _re.match(r"^(?:☐|□) ([+−]) (\d+) = (\d+)$", p) or _re.match(r"^(\d+) ([+−]) (?:☐|□) = (\d+)$", p)
     if m:
         g = m.groups()
-        return BARS([{"label": "", "segs": [S("☐", 3), S(g[1], 3, 1)], "total": g[2]}]) if p[0] in "☐□" and g[0] == "+" else BARS([{"label": "", "segs": [S(g[0] if g[0] not in "+−" else g[1], 3, 1), S("☐", 3)], "total": g[2] if "+" in p else "?"}])
+        if g[0] == "−": return BARS([{"label": "", "segs": [S(g[1], 3, 1), S(g[2], 3, 1)], "total": "☐"}])   # ☐ − 8 = 12: 8 and 12 make ☐
+        if g[1] == "−": return BARS([{"label": "", "segs": [S("☐", 3), S(g[2], 3, 1)], "total": g[0]}])       # 50 − ☐ = 21: ☐ and 21 make 50
+        return BARS([{"label": "", "segs": [S("☐", 3), S(g[1], 3, 1)] if g[0] == "+" else [S(g[0], 3, 1), S("☐", 3)], "total": g[2]}])
     m = _re.match(r"^(Faces|Edges|Vertices) (?:of|on) an? (cube|cuboid|triangular prism|square-based pyramid|pyramid|cylinder|cone)\?", p)
     if m:
         sh = m[2]

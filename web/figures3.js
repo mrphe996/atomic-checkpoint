@@ -16,13 +16,14 @@
     const ox = box[0] + ((box[2] - box[0]) - (x1 - x0) * sc) / 2, oy = box[3] - ((box[3] - box[1]) - (y1 - y0) * sc) / 2;
     return p => [ox + (p[0] - x0) * sc, oy - (p[1] - y0) * sc];
   }
-  const angleArc = (P, A, B, r, lab, right, col) => { // arc at P between rays to A and B
+  const angleArc = (P, A, B, r, lab, right, col, near) => {   // near: the angle names drawn before in the same shape; a name that would touch one goes lower
+    // arc at P between rays to A and B
     const a1 = Math.atan2(A[1] - P[1], A[0] - P[0]), a2 = Math.atan2(B[1] - P[1], B[0] - P[0]);
     let d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
     if (right) { const u = [Math.cos(a1), Math.sin(a1)], v = [Math.cos(a2), Math.sin(a2)], k = 14;
       return `<path d="M${P[0] + u[0] * k} ${P[1] + u[1] * k} L${P[0] + (u[0] + v[0]) * k} ${P[1] + (u[1] + v[1]) * k} L${P[0] + v[0] * k} ${P[1] + v[1] * k}" fill="none" stroke="${INK}" stroke-width="1.5"/>`; }
     const s = [P[0] + r * Math.cos(a1), P[1] + r * Math.sin(a1)], e = [P[0] + r * Math.cos(a1 + d), P[1] + r * Math.sin(a1 + d)], mid = a1 + d / 2;
-    return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${col || BLUE}" stroke-width="${col ? 3.2 : 1.8}"/>` + (lab ? (() => { const hw = String(lab).length * 4.1, dd = r + 9 + hw * Math.abs(Math.cos(mid)) + 8 * Math.abs(Math.sin(mid)); return T(P[0] + dd * Math.cos(mid), P[1] + dd * Math.sin(mid), lab, { size: 14, fill: col || BLUE, bold: true }); })() : '');
+    return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${col || BLUE}" stroke-width="${col ? 3.2 : 1.8}"/>` + (lab ? (() => { const hw = String(lab).length * 4.1, dd = r + 9 + hw * Math.abs(Math.cos(mid)) + 8 * Math.abs(Math.sin(mid)), x = P[0] + dd * Math.cos(mid); let y = P[1] + dd * Math.sin(mid); while (near && near.some(q => Math.abs(q[0] - x) < hw + q[2] && Math.abs(q[1] - y) < 15)) y += 8; if (near) near.push([x, y, hw]); return T(x, y, lab, { size: 14, fill: col || BLUE, bold: true }); })() : '');
   };
 
   // polygon from points (y up); o.v vertex labels, o.s side labels (side i joins point i and i+1), o.ang angle labels, o.right [i…] right angles, o.fill
@@ -37,7 +38,7 @@
     let s = `<polygon points="${P.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${o.fill || FILL}" stroke="${INK}" stroke-width="2.4"/>`;
     (o.s || []).forEach((lab, i) => { if (!lab) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl; if (inside([mx + nx * 6, my + ny * 6])) { nx = -nx; ny = -ny; } const hw = String(lab).length * 4.4, off = 10 + hw * Math.abs(nx) + 9 * Math.abs(ny); s += T(Math.min(476 - hw, Math.max(4 + hw, mx + nx * off)), Math.min(312, Math.max(10, my + ny * off)), lab, { size: 15, bold: true }); });
     if (ex) { const D = map(ex.d); s += L(P[ex.j][0], P[ex.j][1], D[0], D[1], { w: 2.4 }); s += angleArc(P[ex.j], D, P[ex.k], 30, o.ext.ang || ''); if (o.ext.v) { const dx = D[0] - P[ex.j][0], dy = D[1] - P[ex.j][1], dl = Math.hypot(dx, dy) || 1; s += T(D[0] + dx / dl * 16, D[1] + dy / dl * 16, o.ext.v, { bold: true, italic: true, size: 16 }); } }
-    (o.ang || []).forEach((lab, i) => { if (!lab && !(o.right || []).includes(i) && o.hl !== i) return; s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, lab, (o.right || []).includes(i), o.hl === i ? RED : null); });
+    const near = []; (o.ang || []).forEach((lab, i) => { if (!lab && !(o.right || []).includes(i) && o.hl !== i) return; s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, lab, (o.right || []).includes(i), o.hl === i ? RED : null, near); });
     (o.right || []).forEach(i => { if (!(o.ang || [])[i]) s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, '', true); });
     (o.v || []).forEach((lab, i) => { if (!lab) return; const dx = P[i][0] - cx, dy = P[i][1] - cy, d = Math.hypot(dx, dy) || 1; s += T(P[i][0] + dx / d * 18, P[i][1] + dy / d * 18, lab, { bold: true, italic: true, size: 16 }); });
     (o.ticks || []).forEach((k, i) => { if (!k) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2; for (let j = 0; j < k; j++) { const off = (j - (k - 1) / 2) * 6, ux = Math.cos(ang - Math.PI / 2) * off, uy = Math.sin(ang - Math.PI / 2) * off; s += L(mx + ux - Math.cos(ang) * 7, my + uy - Math.sin(ang) * 7, mx + ux + Math.cos(ang) * 7, my + uy + Math.sin(ang) * 7, { w: 1.6 }); } });
@@ -81,21 +82,31 @@
     const X0 = o.x || [-5, 5], Y0 = o.y || [-5, 5], X = [Math.min(X0[0], 0), Math.max(X0[1], 0)], Y = [Math.min(Y0[0], 0), Math.max(Y0[1], 0)], b = [50, 20, 450, 300];
     const sx = v => b[0] + (v - X[0]) / (X[1] - X[0]) * (b[2] - b[0]), sy = v => b[3] - (v - Y[0]) / (Y[1] - Y[0]) * (b[3] - b[1]);
     const stepX = o.sx || Math.max(1, Math.ceil((X[1] - X[0]) / 16)), stepY = o.sy || Math.max(1, Math.ceil((Y[1] - Y[0]) / 12));
-    let s = '';
+    let s = ''; const taken = [], free = b0 => !taken.some(q => b0[0] < q[2] && q[0] < b0[2] && b0[1] < q[3] && q[1] < b0[3]), take = b0 => { taken.push(b0); return ''; };   // boxes of the words already drawn: [left, top, right, bottom]
+    for (let v = Math.ceil(X[0] / stepX) * stepX; v <= X[1]; v += stepX) if (v !== 0 || Y[0] >= 0) { const h = String(v).length * 3.4, yy = Math.min(b[3], Math.max(b[1], sy(Y[0] > 0 ? Y[0] : 0))) + 13; take([sx(v) - h, yy - 6, sx(v) + h, yy + 6]); }
+    for (let v = Math.ceil(Y[0] / stepY) * stepY; v <= Y[1]; v += stepY) if (v !== 0 || X[0] >= 0) { const xx = Math.min(b[2], Math.max(b[0], sx(X[0] > 0 ? X[0] : 0))) - 10; take([xx - String(v).length * 6.8, sy(v) - 6, xx, sy(v) + 6]); }
+    (o.points || []).forEach(p => take([sx(p.x) - 5, sy(p.y) - 5, sx(p.x) + 5, sy(p.y) + 5]));
     for (let v = Math.ceil(X[0] / stepX) * stepX; v <= X[1]; v += stepX) s += L(sx(v), b[1], sx(v), b[3], { w: 0.7, c: '#D6E0EE' }) + (v !== 0 || Y[0] >= 0 ? T(sx(v), Math.min(b[3], Math.max(b[1], sy(Y[0] > 0 ? Y[0] : 0))) + 13, v, { size: 11, fill: GREY }) : '');
     for (let v = Math.ceil(Y[0] / stepY) * stepY; v <= Y[1]; v += stepY) s += L(b[0], sy(v), b[2], sy(v), { w: 0.7, c: '#D6E0EE' }) + (v !== 0 || X[0] >= 0 ? T(Math.min(b[2], Math.max(b[0], sx(X[0] > 0 ? X[0] : 0))) - 10, sy(v), v, { size: 11, fill: GREY, anchor: 'end' }) : '');
     const ax = Math.min(Math.max(0, X[0]), X[1]), ay = Math.min(Math.max(0, Y[0]), Y[1]);
     s += L(b[0], sy(ay), b[2], sy(ay), { w: 1.8 }) + L(sx(ax), b[1], sx(ax), b[3], { w: 1.8 }) + T(b[2] + 10, sy(ay), o.xl || 'x', { italic: true, anchor: 'start' }) + T(sx(ax), b[1] - 10, o.yl || 'y', { italic: true });
-    const cols = [BLUE, RED, '#1E8E4E', '#7A4BD1'];
-    (o.polys || []).forEach((p, i) => { const c = p.c || cols[i % 4]; s += `<polygon points="${p.pts.map(q => sx(q[0]).toFixed(1) + ',' + sy(q[1]).toFixed(1)).join(' ')}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.2"/>`; if (p.l) { const q = p.pts[0]; s += T(sx(q[0]) - 10, sy(q[1]) - 10, p.l, { bold: true, fill: c }); } });
+    const cols = [BLUE, RED, '#1E8E4E', '#7A4BD1'], polyAt = [];
+    (o.polys || []).forEach((p, i) => { const c = p.c || cols[i % 4]; s += `<polygon points="${p.pts.map(q => sx(q[0]).toFixed(1) + ',' + sy(q[1]).toFixed(1)).join(' ')}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.2"/>`; if (p.l) { const q = p.pts[0], w = String(p.l).length * 5, mid = [0, 1].map(k => p.pts.reduce((a, e) => a + e[k], 0) / p.pts.length);
+        let at = [sx(q[0]) - 10, sy(q[1]) - 10]; if (polyAt.some(e => Math.abs(e[0] - at[0]) < 2 * w && Math.abs(e[1] - at[1]) < 15)) at = [sx(mid[0]), sy(mid[1])];   // two shapes that share their first corner: the letter goes inside
+        polyAt.push(at); take([at[0] - w, at[1] - 8, at[0] + w, at[1] + 8]); s += T(at[0], at[1], p.l, { bold: true, fill: c }); } });
     const used = [];
     (o.lines || []).forEach((ln, i) => { const c = ln.col || cols[i % 4]; let a, z;
       if (ln.x != null) { a = [ln.x, Y[0]]; z = [ln.x, Y[1]]; } else if (ln.y != null) { a = [X[0], ln.y]; z = [X[1], ln.y]; }
       else { const f = x => ln.m * x + ln.c; const xs = [X[0], X[1]]; a = [xs[0], f(xs[0])]; z = [xs[1], f(xs[1])];
         const clip = (p, q) => { if (p[1] > Y[1]) return [(Y[1] - ln.c) / ln.m, Y[1]]; if (p[1] < Y[0]) return [(Y[0] - ln.c) / ln.m, Y[0]]; return p; }; a = clip(a, z); z = clip(z, a); }
-      s += L(sx(a[0]), sy(a[1]), sx(z[0]), sy(z[1]), { c, w: 2.6, dash: ln.dash ? '7 5' : '' }); if (ln.label) { let lx = Math.max(b[0] + 70, sx(z[0]) - 8), ly = sy(z[1]) + (z[1] >= Y[1] - 0.01 ? 14 : -12); ly = Math.min(b[3] - 8, Math.max(b[1] + 8, ly)); while (used.some(u => Math.abs(u[1] - ly) < 17 && Math.abs(u[0] - lx) < 120)) ly += 18; used.push([lx, ly]); s += `<rect x="${(lx - ln.label.length * 7.6 - 3).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${(ln.label.length * 7.6 + 6).toFixed(1)}" height="20" rx="4" fill="#fff" fill-opacity=".85"/>` + T(lx, ly, ln.label, { bold: true, fill: c, anchor: 'end', size: 14 }); } });
+      s += L(sx(a[0]), sy(a[1]), sx(z[0]), sy(z[1]), { c, w: 2.6, dash: ln.dash ? '7 5' : '' }); if (ln.label) { let lx = Math.max(b[0] + 70, sx(z[0]) - 8), ly = sy(z[1]) + (z[1] >= Y[1] - 0.01 ? 14 : -12); ly = Math.min(b[3] - 8, Math.max(b[1] + 8, ly)); while (used.some(u => Math.abs(u[1] - ly) < 17 && Math.abs(u[0] - lx) < 120)) ly += 18;
+        const lw = ln.label.length * 7.6, lb = d => [lx - lw + d, ly - 8, lx + d, ly + 8], side = ln.x != null && !free(lb(0)) ? lw + 16 : 0; lx += side; if (!side) { const y0 = ly; ly = [0, -9, 9, -18, 18, -27, 27].map(d => y0 + d).find(v => (ly = v) > b[1] && v < b[3] && free(lb(0))) || y0; }   // a name of the y-axis goes to its other side, away from the numbers
+        used.push([lx, ly]); take(lb(0)); s += `<rect x="${(lx - ln.label.length * 7.6 - 3).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${(ln.label.length * 7.6 + 6).toFixed(1)}" height="20" rx="4" fill="#fff" fill-opacity=".85"/>` + T(lx, ly, ln.label, { bold: true, fill: c, anchor: 'end', size: 14 }); } });
     (o.segs || []).forEach(g => { s += L(sx(g[0]), sy(g[1]), sx(g[2]), sy(g[3]), { c: INK, w: 2.4 }); });
-    (o.points || []).forEach(p => { s += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4.5" fill="${p.c || RED}"/>` + (p.l ? `<rect x="${(sx(p.x) + 7).toFixed(1)}" y="${(sy(p.y) - 22).toFixed(1)}" width="${(String(p.l).length * 8 + 6).toFixed(1)}" height="20" rx="4" fill="#fff" fill-opacity=".85"/>` + T(sx(p.x) + 10, sy(p.y) - 12, p.l, { bold: true, anchor: 'start', size: 14 }) : ''); });
+    // the name of a point: above right; when words stand there, above left, below right or below left
+    (o.points || []).forEach(p => { s += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4.5" fill="${p.c || RED}"/>`; if (!p.l) return; const w = String(p.l).length * 8 + 6, X1 = sx(p.x), Y1 = sy(p.y);
+      const [dx, dy] = [[7, -22], [-7 - w, -22], [7, 4], [-7 - w, 4]].find(([a, c]) => X1 + a > 2 && X1 + a + w < 478 && free([X1 + a, Y1 + c + 2, X1 + a + w - 6, Y1 + c + 18])) || [7, -22];
+      take([X1 + dx, Y1 + dy, X1 + dx + w, Y1 + dy + 20]); s += `<rect x="${(X1 + dx).toFixed(1)}" y="${(Y1 + dy).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#fff" fill-opacity=".85"/>` + T(X1 + dx + (dx < 0 ? w - 3 : 3), Y1 + dy + 10, p.l, { bold: true, anchor: dx < 0 ? 'end' : 'start', size: 14 }); });
     return { svg: W(s), a: {} };
   };
   // number line with an inequality: o.min,o.max; o.from {v, closed}, o.to {v, closed} (omit for an arrow to infinity)
@@ -103,17 +114,26 @@
     const mn = o.min != null ? o.min : -5, mx = o.max != null ? o.max : 5, x0 = 50, x1 = 430, y = 170, sx = v => x0 + (v - mn) / (mx - mn) * (x1 - x0), id = 'nl' + (++uid);
     // o.bare: only the ticks given in o.ticks are numbered; o.step: number every step (long lines); o.hops: [{ from, by, n, label }] jumps drawn as arcs from a start dot – no dot where they end,
     // so the picture shows the move but the learner still works out where it lands
-    const st = o.step || 1, minorT = (mx - mn) / st <= 40;
-    let s = arrow(id) + L(x0 - 20, y, x1 + 20, y, { w: 2 }); for (let v = mn; v <= mx; v++) { const lab = !o.bare && (v % st === 0 || (st === 1 && true)); if (lab || minorT && (mx - mn) <= 60) s += L(sx(v), y - (lab ? 7 : 4), sx(v), y + (lab ? 7 : 4), { w: lab ? 1.5 : 1 }) + (lab ? T(sx(v), y + 24, v < 0 ? '−' + (-v) : v, { size: 13 }) : ''); }
+    const st = o.step || 1, minorT = (mx - mn) / st <= 40, num = v => (v < 0 ? '−' + (-v) : String(v)), kf = o.words || 1, half = t => (String(t).length * 7 * kf + 2) / 2;
+    // words never run into each other: a long line numbers every 2nd, 5th, 10th … step, and a label that would touch a neighbour goes one row lower (the marked value last).
+    // ticks that rename a whole number (1 → 100) replace the numbers of the line. o.words: how much larger F.row draws them
+    const bare = o.bare || (o.ticks || []).some(([v, lb]) => lb !== '' && Number.isInteger(v) && v >= mn && v <= mx && ![num(v), String(v)].includes(String(lb)));
+    const wide = 2 * Math.max(half(num(mn)), half(num(mx))), ev = st * ([1, 2, 5, 10, 20, 50].find(k => k * st / (mx - mn) * (x1 - x0) >= wide) || 100), rows = [];
+    const put = (x, t) => { const h = half(t); let k = 0; while ((rows[k] = rows[k] || []).some(([a, b]) => x - h < b && x + h > a)) k++; rows[k].push([x - h, x + h]);
+      return (k ? L(x, y + 8, x, y + 24 + k * 20 * kf - 10 * kf, { w: 1, c: GREY }) : '') + T(x, y + 24 + k * 20 * kf, t, { size: 13 }); };
+    let s = arrow(id) + L(x0 - 20, y, x1 + 20, y, { w: 2 }); for (let v = mn; v <= mx; v++) { const lab = !bare && v % ev === 0; if (lab || !bare && v % st === 0 || minorT && (mx - mn) <= 60) s += L(sx(v), y - (lab ? 7 : 4), sx(v), y + (lab ? 7 : 4), { w: lab ? 1.5 : 1 }) + (lab ? put(sx(v), num(v)) : ''); }
+    const hopAt = [];
     (o.hops || []).forEach((h, k) => { let p0 = h.from; const n = h.n || 1, hid = id + 'h' + k, x00 = sx(p0), x11 = sx(p0 + h.by * n); s += `<defs><marker id="${hid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${BLUE}"/></marker></defs>` + `<circle cx="${sx(p0)}" cy="${y}" r="6" fill="${BLUE}"/>`;
       for (let i = 0; i < n; i++) { const p1 = p0 + h.by, xa = sx(p0), xb = sx(p1), hgt = Math.min(70, 18 + Math.abs(xb - xa) * 0.35);
         s += `<path d="M${xa.toFixed(1)} ${y - 8} Q${((xa + xb) / 2).toFixed(1)} ${(y - 8 - hgt * 2).toFixed(1)} ${xb.toFixed(1)} ${y - 8}" fill="none" stroke="${BLUE}" stroke-width="2.6" marker-end="url(#${hid})"/>`;
-        if (h.label && n === 1) s += T((xa + xb) / 2, y - 16 - hgt, h.label, { size: 15, bold: true, fill: BLUE }); p0 = p1; }
+        if (h.label && n === 1) { const xm = (xa + xb) / 2; let ym = y - 16 - hgt; while (hopAt.some(q => Math.abs(q[0] - xm) < 9 * h.label.length && Math.abs(q[1] - ym) < 16)) ym -= 17; hopAt.push([xm, ym]); s += T(xm, ym, h.label, { size: 15, bold: true, fill: BLUE }); } p0 = p1; }
       if (h.label && n > 1) s += T((x00 + x11) / 2, y - 92, h.label, { size: 15, bold: true, fill: BLUE }); });
     // o.minor: equal divisions between whole numbers (10 = tenths); o.ticks: [[value, label]] extra labelled ticks; o.mark: value to point at
     const mi = o.minor || (mx - mn <= 2 && !o.ticks ? 10 : 0);
     if (mi > 1) for (let v = mn; v < mx; v++) for (let k = 1; k < mi; k++) s += L(sx(v + k / mi), y - 4, sx(v + k / mi), y + 4, { w: 1 });
-    (o.ticks || []).forEach(([v, lb]) => { s += L(sx(v), y - 7, sx(v), y + 7, { w: 1.5 }) + T(sx(v), y + 24, lb, { size: 13 }); });
+    const mk = new Set(o.marks || []), given = (o.ticks || []).filter(([v, lb]) => bare || !(v % ev === 0 && [num(v), String(v)].includes(String(lb))));
+    given.filter(([v]) => !mk.has(v)).concat(given.filter(([v]) => mk.has(v))).forEach(([v, lb]) => { s += L(sx(v), y - 7, sx(v), y + 7, { w: 1.5 }) + (lb === '' ? '' : put(sx(v), lb)); });
+    (o.hops || []).forEach(h => { if (!bare && h.from % ev && h.from % st === 0 && h.from >= mn && h.from <= mx) s += put(sx(h.from), num(h.from)); });
     (o.marks || []).forEach(v => { s += `<circle cx="${sx(v)}" cy="${y}" r="7" fill="${BLUE}"/>`; });
     if (o.mark != null) { const xm = sx(o.mark), idm = id + 'm'; s += arrow(idm, BLUE) + L(xm, y - 70, xm, y - 10, { c: BLUE, w: 3, m: idm }); }
     const a = o.from, b = o.to, yy = y - 34;

@@ -198,15 +198,27 @@
   };
   /* Dec 2026 – algebra pictures. Bar model: o.rows [{ segs: [{ t, w, fill }], total }] – each row is a bar of labelled parts
      (lengths w, same scale on every row) with an optional brace and total underneath. */
+  // the words of a part, as large as its box allows (16 at most): on one line, on two lines, or turned when the box is narrow; '' when even that would be too small to read
+  const inBox = (cx, cy, t, w, h) => { const wide = v => Math.max(1, v.length) * 0.6, one = Math.min(16, (w - 4) / wide(t)), Z = v => ({ size: +v.toFixed(1), bold: true });
+    if (one >= 11) return T(cx, cy, t, Z(one));
+    const cut = [...t.matchAll(/ /g)].map(m => m.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2))[0], up = Math.min(14, (h - 4) / wide(t), w * 0.8);
+    const two = cut > 0 ? Math.min(14, (w - 4) / Math.max(wide(t.slice(0, cut)), wide(t.slice(cut + 1)))) : 0;
+    if (Math.max(one, two, up) < 9.9) return '';
+    if (two >= up && two > one) return T(cx, cy - two * 0.6, t.slice(0, cut), Z(two)) + T(cx, cy + two * 0.6, t.slice(cut + 1), Z(two));
+    return up > one ? `<g transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})">${T(cx, cy, t, Z(up))}</g>` : T(cx, cy, t, Z(one)); };
   F.bars = (o) => {
     const R = o.rows || [], max = Math.max(1, ...R.map(r => (r.segs || []).reduce((a, g) => a + (g.w || 1), 0))), x0 = 40, wid = 400, h = 46, gap = R.length > 2 ? 30 : 46;
     const top = Math.max(16, (300 - R.length * (h + gap)) / 2); const PAL = ['#DCE8FB', '#FDE2C8', '#DDF3E4', '#F3E3FA', '#FFF2C2'];
     let s = '', y = top; const byT = {};   // parts with the same label share a colour unless c is given
-    R.forEach((r, ri) => { let x = x0; if (r.label) s += T(x0, y - 10, r.label, { size: 13, bold: true, anchor: 'start' });
-      (r.segs || []).forEach((g, gi) => { const w = (g.w || 1) / max * wid; s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" fill="${g.fill || PAL[(g.c != null ? g.c : (byT[g.t] = byT[g.t] != null ? byT[g.t] : Object.keys(byT).length)) % PAL.length]}" stroke="${INK}" stroke-width="2"/>` + T(x + w / 2, y + h / 2, g.t, { size: 16, bold: true }); x += w; });
+    R.forEach((r, ri) => { let x = x0; const out = [];
+      (r.segs || []).forEach((g, gi) => { const w = (g.w || 1) / max * wid; s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" fill="${g.fill || PAL[(g.c != null ? g.c : (byT[g.t] = byT[g.t] != null ? byT[g.t] : Object.keys(byT).length)) % PAL.length]}" stroke="${INK}" stroke-width="2"/>` ; const word = String(g.t == null ? '' : g.t), into = word && inBox(x + w / 2, y + h / 2, word, w, h); s += into; if (word && !into) out.push([x + w / 2, word]); x += w; });
+      if (r.label) s += T(x0, y - (out.length ? 34 : 10), r.label, { size: 13, bold: true, anchor: 'start' });
+      // a part too narrow for its words: they stand above the bar, joined to it by a line, side by side
+      let at = 0; out.forEach(p => { const hw = p[1].length * 4.4 + 3; at = Math.max(p[0], at ? at + hw : 0); p.push(at, hw); at += hw; }); for (let k = out.length - 1, lim = 474; k >= 0; k--) { const p = out[k]; p[2] = Math.min(p[2], lim - p[3]); lim = p[2] - p[3]; }
+      out.forEach(p => { s += `<path d="M${p[0].toFixed(1)} ${y + 4}V${y - 3}L${p[2].toFixed(1)} ${y - 8}" fill="none" stroke="${INK}" stroke-width="1.4"/>` + T(p[2], y - 17, p[1], { size: 15, bold: true }); });
       if (r.total != null) { const yb = y + h + 6; s += `<path d="M${x0} ${yb} q0 8 8 8 L${(x0 + x) / 2 - 6} ${yb + 8} q6 0 6 8 q0 -8 6 -8 L${x - 8} ${yb + 8} q8 0 8 -8" fill="none" stroke="${INK}" stroke-width="1.6"/>` + T((x0 + x) / 2, yb + 26, r.total, { size: 15, bold: true }); }
       y += h + gap + (r.total != null ? 18 : 0); });
-    if (o.note) { s += T(240, y - gap + 14, o.note, { size: 13, fill: GREY }); y += 20; }   // a short given fact under the bars
+    if (o.note) { const dn = R.length && R[R.length - 1].total != null ? 22 : 0; s += T(240, y - gap + 14 + dn, o.note, { size: 13, fill: GREY }); y += 20 + dn; }   // a short given fact under the bars (and under the total)
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${Math.max(120, Math.ceil(y + 4))}"`), a: {} };
   };
   // Area model for expanding brackets: o.top [labels across], o.side [labels down], o.cells [[text]] ('' = empty for the learner), o.tw / o.sw relative sizes
@@ -266,7 +278,8 @@
   // o.h height (320 when not given); an item's own vb ('x y w h') shows only that part of its drawing, so a small drawing fills its slot
   F.row = (o) => {
     const it = o.items || [], n = it.length || 1, w = 480 / n, H = o.h || 320; let s = '';
-    it.forEach((f, i) => { const g = F[f.kind] ? F[f.kind](f) : { svg: '' }, vb = f.vb || (g.svg.match(/viewBox="([^"]+)"/) || [, '0 0 480 320'])[1], k = f.vb ? 480 / f.vb.split(' ')[2] : 1, inner = g.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/font-size="([\d.]+)"/g, (m, v) => `font-size="${(v * Math.max(1, Math.min(n, 2.2) / k)).toFixed(1)}"`).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${(v * Math.max(.8, Math.min(n, 2) * 0.8 / k)).toFixed(2)}"`);   // text and lines stay readable when the item is shrunk
+    it.forEach((f, i) => { const g = F[f.kind] ? F[f.kind](Object.assign(n > 1 ? { big: true, words: Math.min(n, 2.2) } : {}, f)) : { svg: '' },   // big, words: the words are drawn larger in a row, so the parts leave room for them
+        vb = f.vb || (g.svg.match(/viewBox="([^"]+)"/) || [, '0 0 480 320'])[1], k = f.vb ? 480 / f.vb.split(' ')[2] : 1, inner = g.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/font-size="([\d.]+)"/g, (m, v) => `font-size="${(v * Math.max(1, Math.min(n, 2.2) / k)).toFixed(1)}"`).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${(v * Math.max(.8, Math.min(n, 2) * 0.8 / k)).toFixed(2)}"`);   // text and lines stay readable when the item is shrunk
       s += `<svg x="${i * w}" y="0" width="${w}" height="${o.caps ? H - 30 : H}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
       if (o.caps && o.caps[i]) s += T(i * w + w / 2, H - 14, o.caps[i], { size: 15, bold: true }); });
     return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${H}"`), a: {} };
@@ -292,9 +305,10 @@
   F.dnl = (o) => {
     const mx = o.max || 100, x0 = 70, x1 = 450, sx = v => x0 + v / mx * (x1 - x0), yt = 80, yb = 150; let s = '';
     [[yt, o.top || []], [yb, o.bot || []]].forEach(([y, ls], k) => { s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${INK}" stroke-width="2.4"/>`;
-      ls.forEach(([v, t]) => { s += `<line x1="${sx(v)}" y1="${y - 9}" x2="${sx(v)}" y2="${y + 9}" stroke="${INK}" stroke-width="2"/>` + T(sx(v), k ? y + 26 : y - 22, t, { size: 15, bold: true, fill: t === '?' ? '#D62F4B' : INK }); }); });
+      let end = -99, far = false; ls.forEach(([v, t]) => { const hw = String(t).length * 4.6; far = sx(v) - hw < end + 5 && !far; if (!far) end = sx(v) + hw;
+        s += `<line x1="${sx(v)}" y1="${y - 9 - (!k && far ? 20 : 0)}" x2="${sx(v)}" y2="${y + 9 + (k && far ? 20 : 0)}" stroke="${INK}" stroke-width="2"/>` + T(sx(v), (k ? y + 26 : y - 22) + (far ? (k ? 20 : -20) : 0), t, { size: 15, bold: true, fill: t === '?' ? '#D62F4B' : INK }); }); });
     (o.names || []).forEach((n, k) => { s += T(x0 - 14, k ? yb : yt, n, { size: 13, anchor: 'end', fill: '#6B7A90' }); });
-    return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 200"'), a: {} };
+    return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 212"'), a: {} };
   };
   // A bag of counters: o.counts { colour name: number } (colour names red, blue, green, yellow, white, black, purple, orange); o.hide true shows '?' counters
   F.bag = (o) => {
