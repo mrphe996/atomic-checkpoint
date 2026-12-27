@@ -450,6 +450,10 @@ note(29, "8.4", 303.6, 319.9, "The student means: no more bottled water.", said=
 note(29, "8.4", 322.3, 325.9, "Stopped to buy = made a stop in order to buy.", said="Stopped buying.")
 note(29, "9.4", 309.9, 322.3, BOTH, said="Which is correct?")
 note(29, "9.4", 359.2, 363.5, "Also right if it is still true: he is very happy.", said="He was very happy.")
+# the "correct sentence" of these films is not good English (review of 27 Dec 2026): the better one stands over it while the film says the other
+note(27, "4.3", 335.4, 340.8, "Better: How long does it take to get to school?", y=21.5, said="How long does it take to school?")
+note(27, "4.4", 349.8, 356.4, "Better: Moscow is bigger than St Petersburg, and it's not as calm.", y=21.5, said="it's not as calm as it.")
+note(29, "4.3", 326.3, 334.2, "Better: … for two years, and I've enjoyed it the whole time.", y=21.5, said="enjoying it since then")
 
 
 # ---------- what two viewers found in the repaired films of Science 3-6, Maths and English, and time lines whose "now" stands in the past (FX-B, 26 Dec 2026). The seconds of the old and the new film are the same;
