@@ -59,9 +59,9 @@ with sync_playwright() as p:
 
     # F
     wide = []
-    for st, u in ((17, 1), (19, 2), (13, 1)):
-        learner(pg, st, u); go(pg, 'eou', '#pcSheet'); pg.wait_for_timeout(700); w = pg.evaluate("Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('#pcSheet *')].filter(e => !e.closest('svg')).map(e => e.getBoundingClientRect().right))"); wide += [(st, u, round(w))] if w > 392 else []
-    ok(not wide, f'F1 End of Unit papers of Maths 3, 7 and 9 fit a phone {wide}')
+    for st, u in ((17, 1), (18, 13), (19, 2), (13, 1)):
+        learner(pg, st, u); go(pg, 'eou', '#pcSheet'); pg.wait_for_timeout(700); w = pg.evaluate("Math.max(...[...document.querySelectorAll('#pcSheet *')].filter(e => !e.closest('svg, .pclead')).map(e => e.getBoundingClientRect().right)) - document.querySelector('.pcprint').getBoundingClientRect().right"); wide += [(st, u, round(w))] if w > 0 else []
+    ok(not wide, f'F1 End of Unit papers of Maths 3, 7, 8 and 9 stay inside the sheet on a phone {wide}')
     learner(pg, 14, 1); pg.evaluate(DONE); go(pg, 'v-1-1', 'button[aria-label="Playback speed"]'); pg.wait_for_function("document.querySelector('.player video').readyState >= 1", timeout=20000); pg.wait_for_timeout(200); a = [pg.inner_text('button[aria-label="Playback speed"]'), pg.evaluate("document.querySelector('.player video').playbackRate")]
     learner(pg, 13, 1); pg.evaluate(DONE); go(pg, 'v-1-1', 'button[aria-label="Playback speed"]'); ok(a == ['0.8×', 0.8] and pg.inner_text('button[aria-label="Playback speed"]') == '1×', f'F2 a film of Maths 4 starts at {a}, a film of Maths 3 at 1×')
     ok(not errs, f'no page errors {errs[:3]}'); b.close()

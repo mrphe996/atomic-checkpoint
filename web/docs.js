@@ -97,7 +97,8 @@ window.CamDocs = (function () {
   /* ---------- tiny DOM helpers ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // spaced operators bind to their neighbours, so '5(y − 2)' or '60 × 40' never breaks at a line end
-  const md = t => esc(t).replace(/ ([−+=×÷<>≤≥≠≈]|&lt;|&gt;) (?=\S)/g, '\u00a0$1\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const md = t => esc(t).replace(/([A-Za-z]{4})? ([−+=×÷<>≤≥≠≈]|&lt;|&gt;) (?=\S)(?=([A-Za-z]{4})?)/g, (m, a, op, b) => a && b ? m : `${a || ''}\u00a0${op}\u00a0`)   // a sum stays on one line; a formula in words may wrap
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   // inline colours follow the theme, as in the app's el() (web/qengine.js), so the shared paper front is identical wherever it is drawn
   const TH = window.AtomicTheme && window.AtomicTheme.name === 'oak' ? window.AtomicTheme.mapText : null;
   function h(tag, a, ...kids) {
