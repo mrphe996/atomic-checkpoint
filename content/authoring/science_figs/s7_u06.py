@@ -20,10 +20,20 @@ def colour(box):
     return box
 
 
+# as many atoms of each element before a reaction as after it (n particles in a box, else six): three molecules of the gas give six particles of the product, three iron and three sulfur atoms give three of iron sulfide
+def balance(fig):
+    b = fig.get("boxes") or [{}]; made = str(b[-1].get("t", ""))
+    if (len(b) == 3 and made.startswith(("water", "copper oxide", "magnesium oxide", "sodium chloride"))) or (len(b) == 2 and made.startswith("iron sulfide")): b[1]["n"] = 3
+    return fig
+
+
 def MATTER(*boxes, title=None):
     o = {"kind": "sciMatter", "boxes": [colour({"t": t, "kind": k}) for k, t in boxes]}
     if title: o["title"] = title
-    return o
+    return balance(o)
+
+
+def OZONE(name): return {"kind": "sciMatter", "boxes": [colour({"t": "oxygen, O₂", "kind": "mol"}), {"t": name, "kind": "list", "a": _O, "n": 4, "spots": ["aaa"] * 4}]}   # three oxygen atoms joined, never single atoms
 
 
 def PT(*mark, plain=True):
@@ -52,7 +62,7 @@ GLASS = {"kind": "sciGlass"}
 AM = MATTER(("atoms", "A"), ("mol", "B"))
 ELEM = MATTER(("atoms", "element (atoms)"), ("mol", "element (molecules)"), ("compound", "compound"))
 CMP = MATTER(("mol", "hydrogen (H₂)"), ("mol", "oxygen (O₂)"), ("compound", "water (H₂O)"))
-FES = {"kind": "sciMatter", "boxes": [{"t": "iron and sulfur mixed", "kind": "mixel", "a": "#8A97A8", "c": "#F3D34A"}, {"t": "iron sulfide", "kind": "compound1", "a": "#F3D34A", "b": "#8A97A8"}]}
+FES = balance({"kind": "sciMatter", "boxes": [{"t": "iron and sulfur mixed", "kind": "mixel", "a": "#8A97A8", "c": "#F3D34A"}, {"t": "iron sulfide", "kind": "compound1", "a": "#F3D34A", "b": "#8A97A8"}]})
 ALLOY = {"kind": "sciAlloy"}
 SEALED = {"kind": "flaskbalance", "bung": True, "reading": "?"}
 OPEN = {"kind": "flaskbalance", "cotton": False, "reading": "?"}
@@ -83,7 +93,7 @@ for ids, f in [
     # 6.3 Elements, atoms and molecules
     ("u6s3r1 u6s3r6 s7u06s3m1 u6s3p24 u6s3p07 s7u06s3a3 u6s3a2", ELEM),
     ("u6s3r8", CMP), ("s7u06s3f1", AM),
-    ("v2_s7u06_6_3_03", MATTER(("mol", "oxygen gas, O₂"))), ("s7u06s3a1 u6s3a1", MATTER(("mol", "oxygen, O₂"), ("atoms", "?"))),
+    ("v2_s7u06_6_3_03", MATTER(("mol", "oxygen gas, O₂"))), ("s7u06s3a1", OZONE("?")), ("u6s3a1", OZONE("ozone, O₃")),
     ("u6s3p09", ALLOY), ("u6s3r3 u6s3p18 s7u06s3m2", PT(plain=False)),
     ("u6s3a4", {"kind": "animalcell"}), ("u6s3p08", MATTER(("mol", "N₂"))),
     # 6.4 The Periodic Table

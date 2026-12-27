@@ -394,7 +394,7 @@ window.CamDocs = (function () {
   const readable = a => { if (!isPattern(a)) return typeof a === 'number' ? fmt(a) : String(a);
     const t = String(a).replace(/^\/\^?|\$?\/[a-z]*$/g, '').replace(/\\s[*?]/g, '').replace(/\\s\+?/g, ' ').replace(/(\\.|[^\\])\?/g, '').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim();
     return /[()[\]|{}*?^$\\]/.test(t) || !t ? '' : fmt(t); };
-  const tableAnswer = q => GradeCore.tableText(q.rows, c => c && typeof c === 'object' ? [].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working' : null);
+  const tableAnswer = q => GradeCore.tableText(q, c => c && typeof c === 'object' ? [].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working' : null);
   const answerOf = (q, maths) => { const a = (q.type === 'table' ? tableAnswer(q) : window.GradeCore ? GradeCore.answerText(q) : '').replace(/\.: /g, ': '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
   function mistakesOf(q) {
     const out = (q.errs || []).filter(e => e.fb).map(e => `${typeof e.v === 'number' ? fmt(window.GradeCore ? GradeCore.numShow(e.v) : e.v) : q.type === 'expr' ? fmt(e.v) : e.v} – ${e.fb}`);   // numShow: a recurring err (17/12) prints as a fraction, not 1.4166666666666667
@@ -411,7 +411,7 @@ window.CamDocs = (function () {
     const work = [].concat(q.model || []).filter(Boolean), why = sentences(q.reason).filter(s => !/^common (mistake|error)/i.test(s));
     const steps = work.length > 1 ? work : work.length ? sentences(work[0]) : why;
     const alt = (q.accept || []).slice(1).filter(a => !isPattern(a));
-    const ms = o.full ? markRows(q, mk, o.maths) : null, mist = o.full ? mistakesOf(q) : [], long = String(ans).length > 60;
+    const ms = o.full ? markRows(q, mk, o.maths) : null, mist = o.full ? mistakesOf(q) : [], long = /^(steps|explain|para)$/.test(q.type) && String(ans).length > 60;   // only there the answer is the working itself; a long option, list or table is always printed
     const norm = x => String(x).toLowerCase().replace(/^step \d+\s*[.:]?/, '').replace(/[^a-z0-9]/g, ''), inRows = x => ms && ms.rows.some(r => norm(r[0]).includes(norm(x)) || norm(x).includes(norm(r[0])));
     // Science working (not explain) prints as numbered steps, never as one paragraph, and not when the marking points already say it
     let sciSteps = !o.maths && q.type !== 'explain' ? why.filter(x => !/^\d+ marks?\b|^1 point:/i.test(x)) : [];

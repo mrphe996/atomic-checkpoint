@@ -2,12 +2,12 @@
 """Question pictures that said something else than the question (review of 27 Dec 2026).
 Bars: "50 − ☐ = 21" was drawn as 50 and ☐ making "?"; a fraction to find (?/8) was drawn with every part shaded.
 Shapes: the drawn angles did not fit the numbers printed in them; each shape is now built from its own angles.
-Atoms: one element had two colours in the same picture; a reading box drew molecules as single atoms.
+Atoms: one element had two colours in the same picture; a reading box drew molecules as single atoms; a reaction had more atoms before than after; ozone, O₃, was drawn as single atoms.
 python3 tools/fig_repairs_1227.py [--check]"""
 import json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'content/authoring'))
-from science_figs.s7_u06 import colour
+from science_figs.s7_u06 import OZONE, balance, colour
 
 # question → the angles of its shape in degrees, in the order of its corners (the printed ones, and the ones that follow from them)
 KITE = {'m6u05s1p07': [[0, 0], [1.732, -3], [3.464, 0], [1.732, 1]]}   # 90°, 60°, 90°, 120°, and the sides in two equal pairs
@@ -54,6 +54,7 @@ def repair(q):
         for r in g['rows']:
             if re.fullmatch(r'\?/\d+', str(r.get('label', ''))):
                 for s in r['segs']: s['fill'] = '#fff'
+    if q.get('id') in ('u6s3a1', 's7u06s3a1'): g['boxes'] = OZONE('ozone, O₃' if q['id'] == 'u6s3a1' else '?')['boxes']
     if q.get('id') in KITE: g['pts'] = KITE[q['id']]
     if q.get('id') in ANGLES:
         for s in g.get('items', [g]): s['pts'] = polygon(ANGLES[q['id']], s['pts'])
@@ -66,7 +67,8 @@ def walk(o):
         if o.get('kind') == 'sciMatter':
             for b in o.get('boxes', []): colour(b); b.update(BOXES.get(b.get('t'), {}))
             if o.get('boxes') and o['boxes'][0].get('t') == 'carbon + oxygen': o['boxes'][1]['n'] = 3
-            if len(o.get('boxes', [])) == 2 and [b['t'] for b in o['boxes']] == ['oxygen, O₂', '?']: o['boxes'][1]['a'] = o['boxes'][0]['a']
+            balance(o)
+            if o.get('boxes') and o['boxes'][-1].get('t') == 'iron sulfide FeS': o['boxes'][1]['b'] = o['boxes'][0]['c']
         for v in o.values(): walk(v)
 
 

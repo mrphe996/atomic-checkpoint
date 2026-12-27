@@ -2,12 +2,12 @@
 """Science Stage 7 Unit 9 Chemical Reactions – question pictures (Dec 2026): particle diagrams of reactants and products,
 balances for conservation of mass, tubes for colour changes and precipitates, gas tests. Results are never drawn when asked."""
 from science_figs.s7_u01 import CARD, CARDS
-from science_figs.s7_u06 import MATTER, FES, SEALED, OPEN
+from science_figs.s7_u06 import MATTER, FES, SEALED, OPEN, balance
 from science_figs.s7_u08 import LIME, SPLINT, BUR
 
 TUBES = lambda *items: {"kind": "tubes", "items": [dict({"label": t}, **({"colour": c} if c else {}), **({"gas": True} if g else {})) for t, c, g in items]}
 CO2R = {"kind": "sciMatter", "title": "carbon + oxygen → carbon dioxide", "boxes": [{"t": "carbon", "kind": "atoms", "a": "#4A4A4A"}, {"t": "oxygen", "kind": "mol", "a": "#D64545"}, {"t": "carbon dioxide", "kind": "compound", "a": "#D64545", "b": "#4A4A4A"}]}
-MGO = {"kind": "sciMatter", "boxes": [{"t": "magnesium", "kind": "atoms", "a": "#B0BEC5"}, {"t": "oxygen", "kind": "mol", "a": "#D64545"}, {"t": "magnesium oxide", "kind": "compound1", "a": "#D64545", "b": "#B0BEC5"}]}
+MGO = balance({"kind": "sciMatter", "boxes": [{"t": "magnesium", "kind": "atoms", "a": "#B0BEC5"}, {"t": "oxygen", "kind": "mol", "a": "#D64545"}, {"t": "magnesium oxide", "kind": "compound1", "a": "#D64545", "b": "#B0BEC5"}]})
 CHANGES = CARDS(("flame", "burning wood"), ("ice", "ice melting"), ("", "baking a cake"), ("paper", "tearing paper"))
 GLOW = {"kind": "sciGasTest", "test": "glowing"}
 RUST = {"kind": "sciRust", "after": False}

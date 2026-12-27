@@ -34,3 +34,28 @@ test('every type of question has a name: a page that lists what is left to do pr
   const seen = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'web/content'))) if (/^stage\d+-unit\d+\.json$/.test(f)) JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8'), (k, v) => { if (v && v.prompt && v.type) seen.add(v.type); return v; });
   assert.deepEqual([...seen].filter(k => !G.TYPE_VI[k]), []);
 });
+test('a table answer in one line keeps the column and the row of every entry (TABLE-PLACE-01)', () => {
+  const t = (head, ...rows) => G.answerText({ type: 'table', head, rows: rows.map(r => r.map(c => Array.isArray(c) ? { ans: c[0] } : c)) }).replace(/\u00a0/g, ' ');
+  assert.equal(t(['Food', 'Mass (g)'], ['carrot', [3]], ['bread', [8]]), 'Mass (g): carrot → 3;\nbread → 8');                                              // one column to fill
+  assert.equal(t(['t (min)', 'V (litres)'], ['0', [20]], [[3.5], '6']), 'Row 1: V (litres) → 20;\nRow 2: t (min) → 3.5');                               // blanks on both sides
+  assert.equal(t(['', 'Walk', 'Bus', 'Total'], ['Boys', '12', '6', [18]], ['Total', [31], '9', [40]]), 'Boys: Total → 18;\nTotal: Walk → 31, Total → 40'); // several blanks in a row
+  assert.equal(t(['a', 'b', 'c'], ['×10', '×4', [40]], ['×10', '×10', [100]]), 'c: Row 1 → 40;\nRow 2 → 100');                                          // a name that stands twice names nothing
+  assert.equal(t(['s (km)', 't (h)', 'v (km/h)'], ['60', '2', [30]], ['90', '3', [30]]), 'v (km/h): Row 1 → 30;\nRow 2 → 30');                          // a number beside other numbers is no name
+  assert.equal(t(['°C', 'g'], ['20', '36'], ['40', [38]]), 'g: 40 → 38');
+  assert.equal(t(['1st', '2nd', '3rd'], [[11], [17], '23']), '1st → 11, 2nd → 17');                                                                     // one row needs no name
+  // every table of the courses: an entry and a printed cell that change places never read the same
+  const same = [], walk = q => { if (Array.isArray(q)) return q.forEach(walk); if (!q || typeof q !== 'object') return; Object.values(q).forEach(walk); if (q.type !== 'table' || !Array.isArray(q.rows)) return;
+    const say = rows => G.tableText({ ...q, rows }, c => c && typeof c === 'object' ? '#' : null), now = say(q.rows);
+    q.rows.forEach((r, i) => r.forEach((c, j) => c && typeof c === 'object' && r.forEach((d, k) => { if (d == null || d === '' || typeof d === 'object') return; const o = r.slice(); o[j] = d; o[k] = c; if (say(q.rows.map((x, n) => n === i ? o : x)) === now) same.push(`${q.id} row ${i + 1}`); }))); };
+  let n = 0; for (const d of ['', 'eou', 'pcp']) { const D = path.join(ROOT, 'web/content', d); for (const f of fs.readdirSync(D).filter(f => f.endsWith('.json'))) { walk(JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'))); n++; } }
+  assert.ok(n > 300); assert.deepEqual(same, []);
+});
+test('a picture of a reaction holds as many atoms of each element before as after (ATOM-COUNT-01)', () => {
+  const count = b => { const c = {}, add = (x, n = 1) => { c[x] = (c[x] || 0) + n; }; for (let k = 0; k < (b.n || 6); k++) { if (b.kind === 'list') [...b.spots[k]].forEach(e => add(b[e])); else if (b.kind === 'atoms') add(b.a); else if (b.kind === 'mol') add(b.a, 2); else if (b.kind === 'mixel') add(k % 2 ? b.a : b.c); else { add(b.b); add(b.a, b.kind === 'compound' ? 2 : 1); } } return c; };
+  const off = []; let n = 0; const walk = (o, id) => { if (Array.isArray(o)) return o.forEach(x => walk(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; Object.values(o).forEach(x => walk(x, id)); if (o.kind !== 'sciMatter' || !o.boxes) return;
+    const made = o.boxes[o.boxes.length - 1], from = o.boxes.slice(0, -1); if (!/^compound1?$/.test(made.kind) || !made.a || !made.b || !from.length || from.some(b => !/^(atoms|mol|mixel|list)$/.test(b.kind))) return;   // elements, then their compound
+    const before = {}; from.map(count).forEach(c => Object.entries(c).forEach(([k, v]) => { before[k] = (before[k] || 0) + v; })); n++; try { assert.deepEqual(before, count(made)); } catch (e) { off.push(`${id}: ${from.map(b => b.t).join(' + ')} → ${made.t}`); } };
+  for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), f);
+  assert.ok(n > 30, n); assert.deepEqual(off, []);
+  assert.ok(['u6s3a1'].every(id => byId(id).fig.boxes[1].spots.every(s => s === 'aaa')));   // ozone, O₃: three atoms joined
+});
