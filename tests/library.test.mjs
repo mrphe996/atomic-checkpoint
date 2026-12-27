@@ -17,3 +17,10 @@ test('every CamDay drawing is in the catalogue (node tools/build-library.mjs) an
   const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g); for (const a of site) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
   assert.deepEqual(J('web/library/catalog.json').assets.map(a => a.name).sort(), [...vm.runInContext('Art.names()', g)].sort());
 });
+
+test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve was a cobweb, a skull a brain)', async () => {
+  const g = vm.createContext({ console, Response }); g.window = g; vm.runInContext('globalThis.window = globalThis', g); for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="(art[\w-]*)\.js"/g)) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
+  g.fetch = async f => new Response(fs.readFileSync('web/' + f, 'utf8')); vm.runInContext(fs.readFileSync('web/vocab-art.js', 'utf8'), g);
+  const lost = Object.values(g.CamVocabArt.SCI).filter(n => !g.Art.has(n)); assert.deepEqual(lost, []);
+  const d = await (await g.fetch('content/stage4-unit01.json')).json(), w = d.sections.flatMap(s => s.vocab || []); for (const k of ['skull', 'ribs', 'skeleton']) assert.equal(w.find(x => x.w === k).emoji, '@' + k);
+});

@@ -385,7 +385,7 @@
     const head = o.nested ? el('div', { class: 'qhead2 nested' }, el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type))
       : el('div', { class: 'qhead2' },
         el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '?'), el('span', {}, el('b', {}, o.num ? `Question ${o.num}` : 'Question'), o.of ? el('small', {}, ` of ${o.of}`) : null)),
-        el('div', { class: 'qchips' }, el('span', { class: 'qpill ' + lvKey }, el('i', { 'aria-hidden': 'true', style: 'background:' + ({ 'lv-req': '#1F9D5C', 'lv-prac': '#E0A800', 'd-M': '#E0A800', 'lv-adv': '#D64545', 'd-H': '#D64545', 'lv-ext': '#1C2A3A', 'd-VH': '#1C2A3A' }[lvKey] || '#8A94A6') }), lvName), el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type),
+        el('div', { class: 'qchips' }, el('span', { class: 'qpill ' + lvKey }, el('i', { 'aria-hidden': 'true', style: 'background:' + ({ 'lv-req': '#1F9D5C', 'lv-prac': '#D9B500', 'd-M': '#D9B500', 'lv-adv': '#D64545', 'd-H': '#D64545', 'lv-ext': '#1C2A3A', 'd-VH': '#1C2A3A' }[lvKey] || '#8A94A6') }), lvName), el('span', { class: 'qkind' }, KIND[q.type] || q.tag || TYPE_VI[q.type] || q.type),
           q.adv ? el('span', { class: 'qkind adv' }, '⭐ Advanced') : null,
           rec.done || o.free ? null : el('span', { class: 'qxp', title: 'XP for a right answer: full XP first time, less after a second try' }, `+${XP[rec.tries ? 1 : 0]} XP`),
           QE.showIds ? el('code', { class: 'qid' }, q.id + ' · ' + q.obj) : null));

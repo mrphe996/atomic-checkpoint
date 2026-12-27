@@ -22,11 +22,15 @@ test('the answer is inside the picture it is read from', () => {
   const off = all.filter(q => q.st < 17 && q.type === 'short' && q.fig && q.fig.kind === 'coord').filter(q => { const m = G.answerText(q).replace(/−/g, '-').match(/\((-?[\d.]+), ?(-?[\d.]+)\)/); return m && (+m[1] < q.fig.x[0] || +m[1] > q.fig.x[1] || +m[2] < q.fig.y[0] || +m[2] > q.fig.y[1]); }); assert.deepEqual(off.map(q => q.id), []);
 });
 test('the hint files match the content', () => {
-  for (const [t, ...a] of [['maths_hints.py', '--check'], ['maths_fig_repairs.py', '--check'], ['fig_repairs_1227.py', '--check'], ['extra_hints.py', '--check'], ['wording_repairs.py', '--check']]) { const r = spawnSync('python3', [path.join(ROOT, 'tools', t), ...a], { encoding: 'utf8' }); assert.equal(r.status, 0, t + '\n' + r.stdout + r.stderr); }
+  for (const [t, ...a] of [['maths_hints.py', '--check'], ['maths_fig_repairs.py', '--check'], ['fig_repairs_1227.py', '--check'], ['film_cover.py', '--check'], ['extra_hints.py', '--check'], ['wording_repairs.py', '--check']]) { const r = spawnSync('python3', [path.join(ROOT, 'tools', t), ...a], { encoding: 'utf8' }); assert.equal(r.status, 0, t + '\n' + r.stdout + r.stderr); }
 });
 test('screen faults on the list stay fixed', () => {
   const qe = fs.readFileSync(path.join(ROOT, 'web/qengine.js'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8');
   assert.match(qe, /if \(q\.src && q\.src\.url\)/);              // "Source:" with nothing after it
   assert.match(qe, /DOUBLE-CHECK-01/); assert.match(qe, /SPELL-SHOW-01/); assert.match(app, /PAGE-RETRY-01/); assert.match(app, /REVIEW-FIRST-01/); assert.match(app, /flagged question/);
   assert.doesNotMatch(app, /(TOPIC|topic) 3\.1 (IS OPEN|is open)/);   // a guest is told the topic that is open for them
+});
+test('every type of question has a name: a page that lists what is left to do printed "undefined" (27 Dec 2026)', () => {
+  const seen = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'web/content'))) if (/^stage\d+-unit\d+\.json$/.test(f)) JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8'), (k, v) => { if (v && v.prompt && v.type) seen.add(v.type); return v; });
+  assert.deepEqual([...seen].filter(k => !G.TYPE_VI[k]), []);
 });

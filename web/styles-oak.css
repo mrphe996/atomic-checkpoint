@@ -1849,7 +1849,7 @@ a.stm-it:hover{background:var(--b-F2F2F2,#F2F2F2)}
 .qchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .qpill,.qkind,.qxp{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font:700 13px Lexend,sans-serif;white-space:nowrap}
 .qpill{background:var(--b-F2F2F2,#F2F2F2);color:var(--t-222222,#222222)}.qpill i{width:9px;height:9px;border-radius:50%;background:var(--b-989898,#989898)}
-.qpill.lv-req i{background:#1F9D5C}.qpill.lv-prac i,.qpill.d-M i{background:var(--b-222222,#222222)}.qpill.lv-adv i,.qpill.d-H i{background:#D64545}.qpill.lv-ext i,.qpill.d-VH i{background:var(--b-222222,#222222)}
+.qpill.lv-req i{background:#1F9D5C}.qpill.lv-prac i,.qpill.d-M i{background:#D9B500}.qpill.lv-adv i,.qpill.d-H i{background:#D64545}.qpill.lv-ext i,.qpill.d-VH i{background:var(--b-222222,#222222)}
 .qkind{background:var(--b-FFFFFF,#FFFFFF);color:var(--t-575757,#575757);border:1px solid var(--l-E4E4E4,#E4E4E4)}.qkind.adv{background:var(--b-FFF7CC,#FFF7CC);border-color:var(--l-FFE555,#FFE555);color:var(--t-222222,#222222)}
 .qxp{background:var(--b-FFF7CC,#FFF7CC);color:var(--t-222222,#222222)}
 .qid{font-size:12px;color:var(--t-575757,#575757);background:var(--b-FFFFFF,#FFFFFF);border-radius:6px;padding:4px 8px}
