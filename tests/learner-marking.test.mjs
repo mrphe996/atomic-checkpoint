@@ -210,3 +210,12 @@ test('standard form: the power of ten has no significant figures, and the form t
   assert.equal(G.answerText({ type: 'num', prompt: 'Square it. Give your answer in standard form, correct to 3 significant figures.', answer: 4.489e13, unit: '×' }), '4.49 × 10^13');
   assert.equal(G.exprFn('sqrt(x + 4)')({ x: 5 }), 3);   // typed without the √ key
 });
+test('a question typed back unchanged is not its simplified answer (OWN-EXPRESSION-01)', () => {
+  const f = (prompt, expr, v) => G.grade({ type: 'expr', prompt, expr, show: expr, vars: 'abmnx' }, v).frac;
+  for (const [v, w] of [['32x^7', 1], ['32x⁷', 1], ['32 × x^7', 1], ['(32x^7)', 1], ['4x⁵ × 8x²', 0], ['4x^5*8x^2', 0], ['32x^5*x^2', 0]]) assert.equal(f('Simplify 4x⁵ × 8x².', '32x^7', v), w, v);
+  assert.deepEqual(['8x^2', '√(64x^4)', 'sqrt(64x^4)'].map(v => f('Simplify √(64x⁴).', '8x^2', v)), [1, 0, 0]); assert.deepEqual(['3x + 5', '5 + 3x', '2x + 5 + x'].map(v => f('Simplify 2x + 5 + x.', '3x+5', v)), [1, 1, 0]);
+  const bad = []; let n = 0; const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return; Object.values(o).forEach(walk); if (o.type !== 'expr' || !o.expr) return;
+    for (const m of String(o.prompt).matchAll(/(?:simplify|expand|factorise)(?: and simplify)?(?: fully)?:?\s+(.+?)(?:\.(?:\s|$)|$)/gi)) { if (/[a-z]{4,}/i.test(m[1])) continue; n++; if (G.grade(o, m[1]).ok) bad.push(o.id + ' ' + m[1]); } };
+  for (const x of fs.readdirSync(path.join(ROOT, 'web/content')).filter(x => /^stage1\d-unit\d+\.json$/.test(x))) walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', x), 'utf8')));
+  assert.ok(n > 100, n); assert.deepEqual(bad, []);
+});

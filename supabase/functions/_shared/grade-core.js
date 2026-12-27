@@ -119,11 +119,13 @@
   const fullyOk = c => [...c.matchAll(/\(([^()]*)\)/g)].every(([, b]) => { const ts = b.replace(/^\+/, '').replace(/([^*/^(+\-])[+-]/g, '$1\u0001').split('\u0001').filter(Boolean); if (ts.length < 2) return true;
     let g = 0, L = null; for (const t of ts) { const m = t.replace(/^[+-]/, '').match(/^(\d+)?(.*)$/); g = gcd(g, m[1] ? +m[1] : 1); const ls = new Set(m[2].replace(/[^a-z]/g, '')); L = L ? new Set([...L].filter(x => ls.has(x))) : ls; }
     return g === 1 && L.size === 0; });
+  // one term with every letter once and one number: 15n^3, not 5n^4*3n^-1 (a question typed back unchanged is not simplified, OWN-EXPRESSION-01)
+  const oneTerm = c => { const e = c.replace(/^\((.*)\)$/, '$1').replace(/\^\(?[-+]?\d+\)?|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, ''), L = e.match(/[a-z]/g) || []; return !/[()√/÷]|.[-+]/.test(e) && new Set(L).size === L.length && (e.match(/\d+(?:\.\d+)?/g) || []).length < 2; };
   function formOk(q, compact) {
     const model = String(q.show || q.expr).toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '');
     return exprForms(q).every(f => f === 'expanded' ? !/[()]/.test(compact)
       : f === 'factorised' ? /\(/.test(compact) && termsOf(compact) === 1 && fullyOk(compact)
-      : f === 'simplified' ? /[()]/.test(model) || ((!/[()]/.test(compact) || termsOf(compact) === 1) && (!/[/÷]\s*[(a-z]/.test(compact) || /\//.test(model)) && signsOf(compact) <= signsOf(model)) : true);   // 2(a + b) is simplified, a + b + a + b is not
+      : f === 'simplified' ? (q.qn != null || !oneTerm(model) || oneTerm(compact)) && (/[()]/.test(model) || ((!/[()]/.test(compact) || termsOf(compact) === 1) && (!/[/÷]\s*[(a-z]/.test(compact) || /\//.test(model)) && signsOf(compact) <= signsOf(model))) : true);   // 2(a + b) is simplified, a + b + a + b is not
   }
   /* answers with several unknowns ("x = 3, y = 5"): any order, or a point "(3, 5)" for x and y */
   function pairsOf(s) { const t = String(s == null ? '' : s).replace(/[−–]/g, '-').trim(), m = [...t.matchAll(/([a-z])\s*=\s*(-?[\d.]+(?:\s*\/\s*\d+)?)/gi)];
@@ -525,7 +527,7 @@
         const same = exprSame(txt, q.expr, q.vars); const compact = txt.toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '');
         const fOk = (q.must || []).every(re => new RegExp(re, 'i').test(compact)) && !(q.mustNot || []).some(re => new RegExp(re, 'i').test(compact)) && formOk(q, compact);
         out.ok = same && fOk; out.frac = out.ok ? 1 : 0; if (same && !fOk) out.formErr = true;
-        if (same && !fOk) out.fb.push(q.formFb || ({ expanded: 'Your answer has the right value, but the question asks you to expand: write it without brackets.', factorised: 'Your answer has the right value, but the question asks you to factorise: write it as a number or letter times a bracket.', simplified: 'Your answer has the right value, but it is not simplified: collect the like terms into as few terms as possible.' })[exprForms(q).find(f => !formOk({ ...q, form: f }, compact))] || 'Your answer has the right value but is not in the form asked for. Read the question again.');
+        if (same && !fOk) out.fb.push(q.formFb || ({ expanded: 'Your answer has the right value, but the question asks you to expand: write it without brackets.', factorised: 'Your answer has the right value, but the question asks you to factorise: write it as a number or letter times a bracket.', simplified: oneTerm(String(q.show || q.expr).replace(/\s+/g, '')) ? 'Your answer has the right value, but it is not simplified yet: write one number and every letter only once.' : 'Your answer has the right value, but it is not simplified: collect the like terms into as few terms as possible.' })[exprForms(q).find(f => !formOk({ ...q, form: f }, compact))] || 'Your answer has the right value but is not in the form asked for. Read the question again.');
         else if (!same) out.fb.push(q.hint || 'Not quite. Check each step: signs, brackets and like terms.');
         break;
       }
