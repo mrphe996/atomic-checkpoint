@@ -1,11 +1,15 @@
 // Facts the unit experiments must keep (faults found on 24 Dec 2026, docs/camday-knowledge/experience/mistakes.jsonl EXP-FACTS-01).  node --test tests/exp_facts.test.mjs
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 const WEB = new URL('../web/', import.meta.url), dir = new URL('exp/', WEB);
 const SRC = Object.fromEntries(fs.readdirSync(dir).filter(f => /^s\du\d\d\.js$/.test(f)).map(f => [f.slice(0, 5), fs.readFileSync(new URL(f, dir), 'utf8')]));
 
 test('every experiment has its guide clip and poster in the site or in the private list', () => {
   const priv = fs.readFileSync(new URL('../tools/private-files.txt', import.meta.url), 'utf8');
   for (const [k, s] of Object.entries(SRC)) for (const [, p] of s.matchAll(/(?:video|poster): '([^']+)'/g)) assert.ok(fs.existsSync(new URL(p, WEB)) || priv.includes('web/' + p), `${k}: ${p}`);
+});
+test('the private list names every page of the printed books and notes, and nothing else (BOOK-LIST-01)', () => {
+  const root = new URL('../', import.meta.url), of = l => l.split('\n').filter(f => /^web\/media\/(books|read)\/.+\.(pdf|webp)$/.test(f)).sort();
+  assert.deepEqual(of(execFileSync('git', ['ls-files', 'web/media/books', 'web/media/read'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 24 })), of(fs.readFileSync(new URL('tools/private-files.txt', root), 'utf8')));
 });
 test('a moment is force × distance, never mass × distance', () => {
   for (const [k, s] of Object.entries(SRC)) assert.doesNotMatch(s, /mass (?:times|×) (?:the )?distance|kg × \$\{?/i, k);

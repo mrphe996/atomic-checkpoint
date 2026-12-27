@@ -3845,6 +3845,7 @@ web/media/books/s3u03/p0017.webp
 web/media/books/s3u03/p0018.webp
 web/media/books/s3u03/p0019.webp
 web/media/books/s3u03/p0020.webp
+web/media/books/s3u03/p0021.webp
 web/media/books/s3u04.pdf
 web/media/books/s3u04/p0001.webp
 web/media/books/s3u04/p0002.webp
