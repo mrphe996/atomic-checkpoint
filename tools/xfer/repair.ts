@@ -52,12 +52,12 @@ Deno.serve(async (req) => {
     for (const [u, id] of NOFIG) { const q = all(U[u].papers).find((x) => x.id === id), n = q?.fig ? 1 : 0; if (n) delete q.fig; (found[id] = found[id] || []).push(q ? n : -1); changed += n; }
     for (const u in NEW) for (const id in NEW[u]) for (const P of Object.values(U[u].papers) as any[]) { const i = Array.isArray(P) ? P.findIndex((x) => x.id === id) : -1; if (i >= 0) { const n = JSON.stringify(P[i]) === JSON.stringify(NEW[u][id]) ? 0 : 1; P[i] = NEW[u][id]; found[id] = [n]; changed += n; } }
     const G = (globalThis as any).GradeCore, flat = (o: any): string => JSON.stringify(o, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
-    const differ: string[] = [], pub = (q: any) => JSON.stringify([q.prompt, q.ctx || '', (q.options || []).map((o: any) => o.t)]);
+    const differ: string[] = [], apart: Record<string, string[]> = {}, pub = (q: any) => JSON.stringify([q.prompt, q.ctx || '', (q.options || []).map((o: any) => o.t)]);
     for (const u of new Set([...WORDS.map((w) => w[0]), ...NOFIG.map((w) => w[0]), ...Object.keys(NEW)])) { const c = await (await fetch(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${(globalThis as any).COMMIT}/web/content/${u}.json`)).json();
-      for (const q of all(c.tests)) { const p = all(U[u].papers).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || NEW[u]?.[q.id] && flat(G.stripKeys(p)) !== flat(q)) differ.push(q.id); } }
+      for (const q of all(c.tests)) { const p = all(U[u].papers).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || NEW[u]?.[q.id] && flat(G.stripKeys(p)) !== flat(q)) { differ.push(q.id); if (p) apart[q.id] = [pub(p), pub(q)]; } } }
     const say = (o: any): string[] => typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.entries(o).filter(([f]) => !/^(ok|a|answer|id|obj|skill|type|diff|sec|fig)$/.test(f)).flatMap(([, v]) => say(v)) : [];
     const read = Object.fromEntries(READ.map((id) => [id, say(Object.values(U).flatMap((x: any) => all(x.papers || {})).find((x) => x.id === id))]));
-    const out = { units: Object.keys(U).length, found, changed, differ, ...(new URL(req.url).searchParams.get('do') === 'look' ? { read } : {}) };
+    const out = { units: Object.keys(U).length, found, changed, differ, ...(new URL(req.url).searchParams.get('do') === 'look' ? { read, apart } : {}) };
     if (new URL(req.url).searchParams.get('do') !== 'write' || !changed) return Response.json(out);
     const bak = `units.enc.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`, T = { ...auth, 'Content-Type': 'text/plain' };
     const b = await fetch(S + bak, { method: 'POST', headers: T, body: old }); if (!b.ok) throw new Error('backup ' + b.status);
