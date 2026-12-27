@@ -1,5 +1,6 @@
 """Films that say an older lesson number, and the extra cards beside them (Codex check of 24 Dec 2026: L01-L62, M74, M82):
-  - every film whose words name another lesson shows "Current lesson n.m · title" on its frame, and during its last sentence ("Now practice lesson …") the right number on the picture; films that name their own lesson show nothing; Practice opens the lesson the learner is in
+  - every film whose words name another lesson shows "Current lesson n.m · title" on its frame and in its picture, begins after its greeting and stops before its last sentence ("Now practice lesson …"), which say the other number (tools/film_cover.py);
+    where its topic is another one too, the words of the lesson come first; films that name their own lesson show nothing; Practice opens the lesson the learner is in
   - each card opens at its second; a wrong answer says why, the right one brings the next question, "Keep watching" goes on; it can be skipped
   - a card gives no points and finishes nothing: pauses, points and Practice stay as they were
   - English Stage 2: the card stands on the Grammar page before the game, and its sentences have a recording
@@ -15,11 +16,12 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'web/content/stage*-unit*.json'))):
     st, u = map(int, re.search(r'stage(\d+)-unit(\d+)', f).groups())
     for s in json.load(open(f))['sections']:
         cap = ((s.get('lv') or {}).get('captions') or [])[:12]; m = next((x for x in (re.search(r'\blesson (\d+\.\d+)', c[1], re.I) for c in cap) if x), None)
-        last = ((s.get('lv') or {}).get('captions') or [[0, '']])[-1]; key = next((n['t'] for n in s.get('fnotes') or [] if n['from'] <= last[0] - 1.5 < n['to']), '')   # the line that stands just before the last sentence
-        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'key': key, 'last': last, 'same': bool(m and m.group(1) == s['id'])})
+        ALL.append({'st': st, 'u': u, 'id': s['id'], 'title': s['title'], 'old': (s.get('lv') or {}).get('cover'), 'other': bool(m and m.group(1) != s['id']), 'cards': s.get('cards') or [], 'vocab': len(s.get('vocab') or []), 'same': bool(m and m.group(1) == s['id'])})
 OLD = [x for x in ALL if x['old']]; want = [x for x in ALL if x['old'] or x['cards']]
 if ONLY: want = [x for x in want if f"{x['st']}:{x['id']}" in ONLY]
-else: ok(len(OLD) == 79, f'{len(OLD)} films say the number of another lesson')
+else: ok(len(OLD) == 81 and not [x for x in ALL if x['other'] and not x['old'] or x['same'] and x['old']], f'{len(OLD)} films name another lesson, and all of them are covered')   # 79 say its number, two only its name
+# the strip lies on the top right of the picture, inside the film's frame, as high as the strip in the film (0.073 or 0.106 of the picture)
+COVER = "(() => { const v = document.querySelector('.player video'), h = document.querySelector('.player .filmhead'), a = v.getBoundingClientRect(), b = h.getBoundingClientRect(), H = v.clientWidth * 9 / 16; return { t: h.textContent, at: v.currentTime, over: Math.abs(b.right - a.right + v.clientLeft) < 9 && b.top >= a.top - 1 && b.top - a.top < 9 && b.height / H > .065 && b.height / H < .11 && b.left - a.left < .42 * a.width }; })()"
 STATE = "(id) => { const st = Core.cur(), v = Core.vstate(st, id); return JSON.stringify([Core.xp(st), Object.values(v.stops || {}).filter(r => r.done).length, !!v.completed, Object.keys(st.items || {}).length, Core.reqDone(st, Core.sec(id))]); }"
 def pick(pg, box, q, right):
     if q['type'] == 'short': pg.fill(f'{box} .shortin', q['accept'][0] if right else 'zzz')
@@ -63,8 +65,12 @@ with sync_playwright() as p:
         tag = (f"course {s['st']}", s['id']); film = [c for c in s['cards'] if c.get('t') is not None]; page = [c for c in s['cards'] if c.get('t') is None]
         if s['old'] or film:
             lesson(s, 'vw'); pg.wait_for_selector('video'); lab = pg.locator('.pwrap .curles')
-            t = lab.inner_text() if lab.count() else ''; ok(t == (f"Current lesson {s['id']} · {s['title']}" if s['old'] else ''), f"{tag[0]} {s['id']}: label {t!r}")
+            t = lab.inner_text().split('\n') if lab.count() else []; of = (s['old'] or {}).get('of'); ok(t[:1] == ([f"Current lesson {s['id']} · {s['title']}"] if s['old'] else []) and len(t) == bool(s['old']) + bool(of) and (not of or of in t[1]), f"{tag[0]} {s['id']}: label {t}")
             pg.wait_for_function("document.querySelector('.player video').readyState >= 1", timeout=20000)
+            if s['old']:
+                pg.wait_for_timeout(300); g = pg.evaluate(COVER); ok(g['t'] == f"Lesson {s['id']} · {s['title']}" and g['at'] >= s['old']['from'] - .06 and g['over'], f"{tag[0]} {s['id']}: the picture says {g['t']!r}, the film begins at {g['at']:.1f} s")
+            if of:
+                w = pg.locator('#wordsFirst .wtile').count(); ok(w == s['vocab'] > 0, f"{tag[0]} {s['id']}: {w} words before the film about “{of}”"); pg.click('#cardGo'); pg.wait_for_timeout(150); ok(not pg.locator('#wordsFirst').count() and not pg.evaluate("document.querySelector('.player video').paused"), f"{tag[0]} {s['id']}: then the film plays"); pg.evaluate("document.querySelector('.player video').pause()")
             ch = pg.locator('.side .card b').first.inner_text(); ok(not ch.strip().isdigit(), f"{tag[0]} {s['id']}: the first chapter is called {ch!r}")   # 204 Maths films without chapters showed a number (their planned length)
         # the pauses are answered before the film is played, so only the cards stop it; the points are compared after that
         if film: pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); Core.persist(); }", s['id'])
@@ -77,7 +83,7 @@ with sync_playwright() as p:
             if c.get('look'): t = pg.locator('.qlayer .exstep .qp').first.inner_text(); ok(t == c['look']['t'] and pg.locator('.qlayer .exstep svg').count() >= 1 and pg.locator('.qlayer .opt, .qlayer .mrow').count() == 0, f"{tag[0]} {s['id']}: the short explanation comes first, without the question"); SHOTS and pg.locator('.qlayer .excard').screenshot(path=f"{SHOTS}/{c['qs'][0]['id']}-look.png"); pg.click('#lookGo'); ok(pg.evaluate("!!document.activeElement.closest('.exstep')"), f"{tag[0]} {s['id']}: then the question, and the keyboard is there")
             questions(pg, c, '.qlayer', tag); same = pg.evaluate(STATE, s['id']) == before
             pg.click('#cardGo'); pg.wait_for_timeout(500); at2, paused = pg.evaluate("(() => { const v = document.querySelector('.player video'); return [v.currentTime, v.paused]; })()")
-            ok(same and not paused and c['t'] - .2 < at2 < c['t'] + 2 and not pg.locator('.qlayer .excard').count(), f"{tag[0]} {s['id']}: no points, nothing finished, and the film goes on from {at2:.1f} s")
+            ok(same and (not paused or s['old'] and at2 >= s['old']['to'] - .1) and c['t'] - .2 < at2 < c['t'] + 2 and not pg.locator('.qlayer .excard').count(), f"{tag[0]} {s['id']}: no points, nothing finished, and the film goes on from {at2:.1f} s")
             pg.evaluate("document.querySelector('.player video').pause()")
         for c in page:
             lesson(s, 'gr'); pg.wait_for_selector('.gvid .excard'); before = pg.evaluate(STATE, s['id'])
@@ -87,8 +93,8 @@ with sync_playwright() as p:
         if s['old']:   # finished: the way on is the Practice of this lesson
             pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); v.completed = true; Core.persist(); }", s['id'])
             lesson(s, 'vw'); g = pg.locator('.card.done .btn.gold'); g.wait_for(timeout=15000)
-            say = lambda t: pg.evaluate("t => { const v = document.querySelector('.player video'), n = document.querySelector('.player .fnote'); return new Promise(r => { v.addEventListener('timeupdate', () => setTimeout(() => r(n.hidden ? '' : n.textContent), 0), { once: true }); v.currentTime = t; }); }", t)
-            a, z = say(s['last'][0] - 1.5), say(s['last'][0] + 1.3); ok(a == s['key'] and z == ('' if f"lesson {s['id']} " in s['last'][1] else f"This is lesson {s['id']}. Next: Practice {s['id']}."), f"{tag[0]} {s['id']}: while the film says {s['last'][1][-32:]!r}, the picture says {z!r}")
+            pg.evaluate("t => { const v = document.querySelector('.player video'); v.muted = true; v.currentTime = t; v.play(); }", s['old']['to'] - .8); pg.wait_for_timeout(400); pg.wait_for_function("document.querySelector('.player video').paused", timeout=8000); at = pg.evaluate("document.querySelector('.player video').currentTime")
+            ok(s['old']['to'] - .9 < at <= s['old']['to'], f"{tag[0]} {s['id']}: the film stops at {at:.1f} s, before the sentence with the other number")
             name = g.inner_text(); g.click(); pg.wait_for_timeout(200); h = pg.evaluate('location.hash')
             ok(name.startswith(f"Practice {s['id']}") and h == f"#ex-{s['id'].replace('.', '-')}", f"{tag[0]} {s['id']}: {name.split(chr(10))[0]!r} opens {h}")
             if pg.locator('.tp-tools .tp-x').count(): pg.click('.tp-tools .tp-x'); pg.wait_for_timeout(100)
@@ -97,7 +103,7 @@ with sync_playwright() as p:
         s = next(x for x in ALL if x['same']); lesson(s, 'vw'); pg.wait_for_selector('video'); ok(not pg.locator('.curles').count(), f"course {s['st']} {s['id']} names its own lesson: no label")
         # at the end of the film the page moves on by itself, also to this lesson
         s = next(x for x in OLD if (x['st'], x['id']) == (11, '8.1')); lesson(s, 'u-8'); pg.evaluate("() => { const st = Core.cur(); st.video = {}; st.items = {}; Core.persist(); }"); lesson(s, 'vw'); pg.wait_for_function("document.querySelector('.player video').readyState >= 1")
-        pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); const f = document.querySelector('.player video'); f.muted = true; f.currentTime = Core.sec(id).lv.dur - 1.5; f.play(); }", s['id'])
+        pg.evaluate("(id) => { const st = Core.cur(), v = Core.vstate(st, id); Core.sec(id).stops.forEach(x => v.stops[x.id] = { done: true, ok: true, tries: 1 }); const f = document.querySelector('.player video'); f.muted = true; f.currentTime = Core.sec(id).lv.cover.to - 1.5; f.play(); }", s['id'])
         pg.wait_for_function("location.hash === '#ex-8-1'", timeout=20000); ok(True, 'at the end of the film Practice 8.1 opens by itself')
     ok(not miss, f'every sentence of the cards has its recording {miss[:4]}'); ok(not errs, 'no page errors ' + str(errs[:2])); b.close()
 print(f'{sum(LOG)}/{len(LOG)} passed'); sys.exit(0 if all(LOG) else 1)

@@ -1405,6 +1405,11 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:var(--b-
 .track.off{opacity:.5;pointer-events:none}
 .fnote{position:absolute;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:96%;box-sizing:border-box;padding:.4em .9em;border-radius:6px;background:var(--b-FFF7CC,#FFF7CC);color:var(--t-222222,#222222);font-weight:700;line-height:1.3;text-align:center;pointer-events:none;z-index:2}   /* a line on the picture; app.js placeNote gives it its size and its height */
 .fnote[hidden]{display:none}
+.filmbox{position:relative}.filmhead{position:absolute;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding:0 1.6em;box-sizing:border-box;background:rgb(255,255,255);color:rgb(34,34,34);font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;pointer-events:none}   /* the name of this lesson over the name in the picture of a film that was made for another one */
+.filmhead.old{background:rgb(1,73,175);color:rgb(255,255,255);padding:0 2.3em}
+.curles small{display:block;font-size:14px;margin-top:2px}
+.wtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wtile{display:grid;justify-items:center;gap:2px;padding:8px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:inherit;cursor:pointer;text-align:center}.wtile .we{font-size:34px;line-height:1.2}.wtile b{font-size:17px}.wtile small{font-size:13px;line-height:1.3;color:var(--t-575757,#575757)}
+@media (max-width:560px){.wtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wtile small{display:none}}
 .fig.hid{visibility:hidden}
 .looks{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 12px;max-width:480px}
 .looks.words{display:grid;grid-template-columns:repeat(3,1fr)}   /* a word under each of the three pictures */

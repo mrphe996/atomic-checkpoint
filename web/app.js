@@ -5,7 +5,7 @@
   let C, st;
   // The leaderboard is switched off (the user asked to remove it). Set to true to bring back the page, nav link, dashboard card and settings switch.
   const LEADERBOARD = false;
-  const UI = { tab: {}, idx: {}, seek: null, drill: null, staffTab: 'marking', side: 'chapters', testIdx: 0, flags: {}, testOn: false, cc: true, speed: 1 };
+  const UI = { tab: {}, idx: {}, seek: null, drill: null, staffTab: 'marking', side: 'chapters', testIdx: 0, flags: {}, testOn: false, cc: true, speed: null };
   const $main = () => document.getElementById('main');
   const R = s => s.replace('.', '-');
   const secFromRoute = r => r.split('-').slice(1).join('.');
@@ -923,6 +923,19 @@
     if (!name || !qs.length) return null;
     return { name, rule: mb ? mb.p[0] : '', ex: mb ? mb.p.slice(1).map(x => x.replace(/^Example:\s*/, '')) : [], from: i >= 0 ? ch[i][0] : null, to: i >= 0 ? (j >= 0 ? ch[j][0] : s.lv.dur) : null, qs };
   }
+  // 81 films were made for an older lesson list and name another lesson (s.lv.cover, written by tools/film_cover.py; the film itself is not changed): the name of this lesson stands over
+  // the one in the picture. whole: the whole film plays here, so its greeting and its last sentence, which say the other number, are left out. box: the element round the film (FILM-END-01)
+  function coverFilm(v, box, s, whole) {
+    const c = s.lv && s.lv.cover; if (!c) return;
+    const head = el('div', { class: 'filmhead' + (c.old ? ' old' : ''), 'aria-hidden': 'true' }, el('span', {}, `Lesson ${s.id} · ${s.title}`)); box.classList.add('filmbox'); box.append(head);
+    const place = () => { const r = v.getBoundingClientRect(), b = box.getBoundingClientRect(), W = v.clientWidth, H = v.clientHeight, w = Math.min(W, H * 16 / 9), h = w * 9 / 16;   // the picture is smaller than its box in full screen, and by the frame
+      Object.assign(head.style, { left: r.left + v.clientLeft - b.left - box.clientLeft + (W - w) / 2 + w * 0.4 + 'px', top: r.top + v.clientTop - b.top - box.clientTop + (H - h) / 2 + 'px', width: w * 0.6 + 'px', height: h * (c.old ? 0.105 : 0.072) + 'px', fontSize: h * 0.0255 + 'px' }); };
+    if (window.ResizeObserver) new ResizeObserver(place).observe(v); ['loadedmetadata', 'play'].forEach(e => v.addEventListener(e, place)); place();
+    if (!whole) return;
+    const start = () => { if (v.currentTime < c.from - 0.05) v.currentTime = c.from; };
+    v.addEventListener('loadedmetadata', start); v.addEventListener('seeking', start);
+    v.addEventListener('play', () => { if (v.currentTime >= c.to - 0.1) v.currentTime = c.from; }); v.addEventListener('timeupdate', () => { if (!v.paused && v.currentTime >= c.to) { v.pause(); v.currentTime = c.to - 0.05; } });   // back, for its last line has begun to show
+  }
   // the grammar part of the lesson video, played on the page from its start to its end; the place is remembered per lesson
   function gramVideo(s, g) {
     const V = g.v || s.lv; st.grpos = st.grpos || {};
@@ -934,7 +947,8 @@
       if (t >= g.to) { v.pause(); v.currentTime = g.from; st.grpos[s.id] = g.from; Core.persist(); return; }
       if (Math.abs(t - last) > 3) { last = t; st.grpos[s.id] = t; Core.persist(); }
       const c = (V.captions || []).filter(x => x[0] <= t + 0.05).pop(); cap.textContent = V.burned || !c || c[0] < g.from ? '' : c[1]; });
-    return el('div', { class: 'grvid' }, v, gone, cap, g.kid ? null : el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
+    const box = el('div', {}, v); if (V === s.lv) coverFilm(v, box, s);
+    return el('div', { class: 'grvid' }, box, gone, cap, g.kid ? null : el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
   }
   function gramPanel(s, g, open) {
     return el('details', { class: 'card rdbox grbox', id: 'grPanel', open: open ? '' : null }, el('summary', {}, el('b', {}, `Grammar · ${g.name}`)),
@@ -1038,6 +1052,9 @@
     if (s.lesson && !s.lv) return viewLesson(sid);   // a Maths lesson with a video opens on the video, the lesson to read under it (like Science)
     // a Maths lesson's video: the same check questions, asked as pause questions at the video's own times
     if (s.lv) s = Object.assign({}, s, { lesson: null, read: s.read || s.lesson, video: Object.assign({}, s.lv, { src: lvSrc(s.lv) }), captions: s.lv.captions, chapters: s.lv.chapters || [[0, s.title]], stops: s.stops.map(x => Object.assign({}, x, { t: s.lv.times[x.id], review: StudyCore.filmPart(s.lv, x.id) })) });   // Science lessons with a new video use it too
+    const cut = s.lv && s.lv.cover;   // a film that names another lesson: without its greeting and last sentence. cut.of: its topic is another one too, so the words of this lesson come before it
+    if (cut) s = Object.assign({}, s, { captions: s.captions.filter(c => c[0] >= cut.from - 0.05 && c[0] < cut.to), chapters: s.chapters.filter((c, i, l) => c[0] < cut.to && !(l[i + 1] && l[i + 1][0] < cut.from + 1)).map(c => [Math.max(c[0], cut.from), c[1]]),
+      video: Object.assign({}, s.video, { dur: cut.to }), stops: s.stops.map(x => Object.assign({}, x, { review: [Math.max(x.review[0], cut.from), x.review[1]] })), cards: (cut.of ? [{ t: cut.from, words: true }] : []).concat(s.cards || []) });
     const lock = Core.secLock(st, s);
     subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO }, `← Unit ${Core.UNO}: ${C.unit.title}`), el('span', { class: 'sep' }), el('span', { class: 'ttl' }, `Lesson ${s.id} · ${s.title}`));
     if (lock) { m.append(bar(`Section ${s.id} · Video`), lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
@@ -1048,7 +1065,7 @@
     const vs = Core.vstate(st, sid); const review = () => Core.videoDone(st, s);
     const v = el('video', { playsinline: true, preload: 'auto', poster: s.video.poster || null, 'aria-label': `Lesson ${s.id} video` }); activeVideo = v;
     v.addEventListener('play', () => { if (!v._started) { v._started = true; Backend.track('video_start', { learner: st.id, unit: Core.UNIT, sec: sid }); } });
-    const player = el('div', { class: 'player' }, v);
+    const player = el('div', { class: 'player' }, v); coverFilm(v, player, s, true);
     // the pause question is answered on the video itself (also in full screen), so young learners never have to leave the picture
     const qlayer = el('div', { class: 'qlayer', hidden: true, role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Pause question' });
     const big = el('button', { class: 'bigplay', type: 'button', 'aria-label': 'Play lesson' }, svgI(I.play, 34, '#1C2A3A', 0)); fillTi(big, '#1C2A3A'); player.append(big);
@@ -1056,7 +1073,8 @@
     const ppBtn = el('button', { class: 'btn primary small pp', type: 'button', 'aria-label': 'Play' }, svgI(I.play, 16, '#fff', 0)); fillTi(ppBtn, '#fff');
     const fill = el('div', { class: 'fill' }); const track = el('div', { class: 'track', role: 'slider', tabindex: '0', 'aria-label': 'Video position', 'aria-valuemin': 0, 'aria-valuemax': Math.round(s.video.dur) }, fill);
     const time = el('span', { class: 'time' }, `0:00 / ${fmt(s.video.dur)}`);
-    const spd = el('button', { class: 'chip', type: 'button', 'aria-label': 'Playback speed' }, UI.speed + '×');
+    const pace = () => UI.speed || (Core.STAGE === 14 ? 0.8 : 1);   // Maths 4: its films speak 174 words a minute (Maths 3: 123, Maths 5: 104), so they start slower; the button still changes it
+    const spd = el('button', { class: 'chip', type: 'button', 'aria-label': 'Playback speed' }, pace() + '×');
     const cc = el('button', { class: 'chip' + (UI.cc ? ' on' : ''), type: 'button', 'aria-pressed': String(UI.cc) }, 'CC');
     if (s.video.burned) cc.hidden = true;   // primary maths videos show their subtitles in the picture
     const fs = el('button', { class: 'chip', type: 'button', 'aria-label': 'Full screen' }, svgI(I.full, 16));
@@ -1067,11 +1085,8 @@
     let lost = null, slow = false, live = false, ask = null, clock = 0, put = false; const has = () => put && v.duration > 0, vnote = el('div', { class: 'vnote', role: 'status', hidden: true }); player.append(vnote);
     const mind = () => { clearTimeout(clock); slow = false; if (!lost && (ask || (!v.paused && !live))) clock = setTimeout(() => { slow = true; syncUi(); }, 12000); };
     const seekTo = (t, step) => { if (!has()) return; if (!step) seg = null; v.currentTime = t; };   // another place ends the part that is being watched again; five seconds with an arrow key do not
-    // words on the picture for a few seconds: a line of the reading that a pause question needs (s.fnotes); in the last sentence of a film made for an older lesson list, the lesson it belongs to now (FILM-END-01)
-    // 79 films were made for an older lesson list and say its numbers ("Lesson 7.1"): the strip over the film and the words on the page carry the number and name of the lesson the learner is in
-    const said = (s.captions || []).slice(0, 12).map(c => /\blesson (\d+\.\d+)/i.exec(c[1])).find(Boolean), was = said && said[1] !== s.id ? said[1] : null, bye = was && s.captions.slice(-2).find(c => c[1].includes('lesson ' + was));
-    if (was) s = Object.assign({}, s, { captions: s.captions.map(c => [c[0], c[1].replace(new RegExp(`\\blesson ${was.replace('.', '\\.')}(: .*)?`, 'i'), (m, name) => (name ? `Lesson ${s.id}: ${s.title}` : `lesson ${s.id}`))]) });
-    const fnotes = (s.fnotes || []).concat(bye ? [{ from: bye[0], to: Infinity, t: `This is lesson ${s.id}. Next: Practice ${s.id}.` }] : []), fnote = el('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
+    // words on the picture for a few seconds: a line of the reading that a pause question needs
+    const fnotes = s.fnotes || [], fnote = el('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
     const vfile = () => String(s.lv ? s.lv.src : s.video.src).split('?')[0].replace('media/mv/', '');
     // what the learner reads: only a missing answer is about the internet; a visitor cannot be asked to log in for a lesson that is open to visitors
     const faultOf = why => why === 'no answer' ? ['The film did not load.', 'Check the internet, then try again.'] : why === 'gate 401' && !isGuest() ? ['Please log in again.', 'Your login has ended. Your place in the lesson is saved.', 'Log in', async () => { if (await deviceCheck()) toLogin(); }]
@@ -1095,7 +1110,7 @@
     const src0 = s.video.src;
     let openStop = null, lastSave = 0, seg = null, triedBlob = false, renewed = false, on = false;   // seg: the part being watched again, { to, x } – x: the question to come back to. on: play was pressed; the browser itself stops a film whose link has run out
     player.append(qlayer);
-    const wrap = el('div', { class: 'pwrap' }, was ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`) : null, player, ctrl);
+    const wrap = el('div', { class: 'pwrap' }, cut ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`, cut.of ? el('small', {}, cut.gram ? `This film is about “${cut.of}”. Its grammar belongs to this lesson too: ${cut.gram}. The new words of lesson ${s.id} are on the card before the film; its reading is under the film.` : `This film is about “${cut.of}”: more English for Stage ${Core.STAGE % 10}. The new words of lesson ${s.id} are on the card before the film; its reading and grammar are under the film.`) : null) : null, player, ctrl);
     const lessonMain = el('section', { class: 'main' }, wrap, panel, capP);
     // on a normal page the player grows so the whole question fits without scrolling inside the video
     let qro = null; const fitQ = () => { const b = qlayer.firstChild; player.style.minHeight = ''; if (!b || isFs()) return; const need = b.scrollHeight + 46; if (need > player.clientHeight) player.style.minHeight = need + 'px'; };
@@ -1186,11 +1201,13 @@
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
     }
     function showCard(c) {
-      seen.add(cardOn = c); v.pause(); v.currentTime = c.t; const box = extraCard(c, vs, near);
-      box.append(el('div', { class: 'controw' }, el('button', { class: 'btn primary big', type: 'button', id: 'cardGo', onclick: () => { closeQ(); v.play().catch(() => { }); } }, '▶ Keep watching')));
-      qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(() => { watchQ(); if (qro) qro.observe(box.querySelector('.exstep')); }, 0);   // the player grows with each step
+      seen.add(cardOn = c); v.pause(); v.currentTime = c.t; const box = c.words ? wordsCard(s) : extraCard(c, vs, near);
+      box.append(el('div', { class: 'controw' }, el('button', { class: 'btn primary big', type: 'button', id: 'cardGo', onclick: () => { closeQ(); v.play().catch(() => { }); } }, c.words ? '▶ Now watch the film' : '▶ Keep watching')));
+      qlayer.innerHTML = ''; qlayer.append(box); qlayer.hidden = false; player.classList.add('qopen'); setTimeout(() => { watchQ(); const step = box.querySelector('.exstep'); if (qro && step) qro.observe(step); }, 0);   // the player grows with each step
       if (!isFs()) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
     }
+    const due = c => c.t != null && !seen.has(c) && !(vs.stops[c.was] || {}).done;   // c.was: once a pause question of this lesson
+    const cardAt = t => { const c = qlayer.hidden && (s.cards || []).find(c => due(c) && t >= c.t - 0.04 && t < c.t + 1); if (c) showCard(c); };
     function complete(opened) {   // opened: the page was opened on a finished video (no countdown then)
       if (!opened && next()) return; if (!vs.completed) { vs.completed = true; Core.persist(); bumpXp(); Backend.track('video_complete', { learner: st.id, unit: Core.UNIT, sec: sid }); }
       panel.innerHTML = ''; panel.append(el('section', { class: 'card done' }, el('h3', {}, `✓ Lesson ${s.id} complete`),
@@ -1221,7 +1238,7 @@
     ppBtn.onclick = togglePlay; big.onclick = togglePlay;
     track.addEventListener('click', e => { const r = track.getBoundingClientRect(); seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * s.video.dur); });
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seekTo(Math.min(s.video.dur, v.currentTime + 5), true); if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5), true); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); } });
-    spd.onclick = () => { const S = [1, 0.75, 1.25, 1.5, 2]; /* the first press slows the lesson down */ UI.speed = S[(S.indexOf(UI.speed) + 1) % S.length]; v.playbackRate = UI.speed; spd.textContent = UI.speed + '×'; spd.classList.toggle('on', UI.speed < 1); };
+    spd.onclick = () => { const S = [1, 0.75, 1.25, 1.5, 2]; /* the first press slows the lesson down */ UI.speed = S[(S.indexOf(pace()) + 1) % S.length]; v.playbackRate = UI.speed; spd.textContent = UI.speed + '×'; spd.classList.toggle('on', UI.speed < 1); };
     cc.onclick = () => { UI.cc = !UI.cc; capP.hidden = !UI.cc; cc.classList.toggle('on', UI.cc); cc.setAttribute('aria-pressed', String(UI.cc)); };
     // full screen covers the video, its controls and the question layer; where the browser cannot (iPhone), the page fakes it
     fs.onclick = () => {
@@ -1237,12 +1254,12 @@
       seek0.gram ? el('button', { class: 'btn small primary', type: 'button', id: 'practiceGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } }, 'Practice this grammar', el('span', { class: 'arr' }, ' →')) : null), panel);
     v.addEventListener('emptied', () => { put = false; });   // put: the film stands at the learner's place. One that has just come stands at 0, and leaving the lesson then set the place back to 0 (PLACE-LOST-01)
     v.addEventListener('loadedmetadata', () => {
-      put = true; v.playbackRate = UI.speed; let t0 = vs.pos || 0;
+      put = true; v.playbackRate = pace(); let t0 = Math.max(vs.pos || 0, cut ? cut.from : 0);
       if (seek0) { t0 = seek0.from; seg = { to: seek0.to }; }
       const nx = next();
       if (!review() && nx && t0 >= nx.t - 0.3) { v.currentTime = nx.t; showStop(nx); } else v.currentTime = Math.min(t0, s.video.dur - 0.5);
       if (review()) complete(true);
-      syncUi();
+      cardAt(v.currentTime); syncUi();   // the words before a film can be read while its first picture still loads
     });
     let lastSide = 0;
     v.addEventListener('timeupdate', () => {
@@ -1250,10 +1267,10 @@
       const t = v.currentTime;
       if (seg && t >= seg.to - 0.04) { const x = seg.x; seg = null; v.pause(); if (x) { v.currentTime = x.t; return showStop(x, review() || Core.stopDone(st, sid, x)); } }   // the part watched again is over: back to its question
       if (!review()) { const nx = next(); if (nx && t >= nx.t - 0.04 && openStop !== nx) { v.pause(); v.currentTime = nx.t; showStop(nx); } }
-      const card = qlayer.hidden && (s.cards || []).find(c => c.t != null && !seen.has(c) && t >= c.t - 0.04 && t < c.t + 1 && !(vs.stops[c.was] || {}).done); if (card) showCard(card);   // c.was: once a pause question of this lesson
+      cardAt(t);
       if (Date.now() - lastSave > 2000) { vs.pos = t; lastSave = Date.now(); Core.persist(); }
       if (Date.now() - lastSide > 1500 && UI.side !== 'notes' && UI.side !== 'words') { lastSide = Date.now(); drawSide(); }
-      if (!next() && t >= s.video.dur - 0.6 && !vs.completed) complete();
+      if (!next() && t >= s.video.dur - 0.6 && !vs.completed && qlayer.hidden && !(s.cards || []).some(c => due(c) && c.t > t)) complete();   // a card in the last second comes first: the way to Practice opens by itself
       syncUi();
     });
     v.addEventListener('seeking', () => {
@@ -1415,6 +1432,9 @@
     return el('section', { class: 'card stop excard' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, c.clip ? 'WATCH AND TRY · NO POINTS' : 'TRY IT · NO POINTS'),
       c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { for (const t of c.say) await CamTap.say(t); } }, '🔊 Listen') : null), step);
   }
+  // the words of the lesson before a film that was made for another one: a tap says the word
+  const wordsCard = s => el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : ''), id: 'wordsFirst' }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `LESSON ${s.id} · NEW WORDS`)), el('p', { class: 'qp' }, 'Learn these words first. Tap a word to hear it.'),
+    el('div', { class: 'wtiles' }, ...(s.vocab || []).map(w => el('button', { type: 'button', class: 'wtile', onclick: () => Words.say(w) }, el('span', { class: 'we', 'aria-hidden': 'true' }, w.emoji || '🔤'), el('b', {}, w.w), el('small', {}, w.def)))));
   // a look before a question: a picture, a short text, and model words or sentences to hear and say; the letters in [ ] are coloured (LOOK-FIRST-01)
   // or, without a picture, one or two paragraphs of the lesson's reading (READ-FIRST-01)
   function lookFirst(c, host, then) {
@@ -4174,7 +4194,8 @@
       if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [el('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, `📖 Lesson ${s.id} with check questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: null, poster: (s.lv || {}).poster || null }), load = () => { if (s.lv) setVideo(vid, s.lv); }, gone = pageRetry(vid, load, 'film'); load();
-      detail.append(el('div', { class: 'cmvid' }, vid, gone), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
+      const vbox = el('div', {}, vid); coverFilm(vid, vbox, s, true);
+      detail.append(el('div', { class: 'cmvid' }, vbox, gone), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       if (!st) return;
       if (lock) { detail.append(el('p', { class: 'muted' }, '🔒 Questions for this topic open after: ' + lock.reason)); return; }
       const pool = s.req.concat(s.prac).filter(q => !(st.items[q.id] || {}).done); const qs = (pool.length ? pool : s.req).slice(0, 3);
@@ -4387,7 +4408,7 @@
           el('span', { class: 'lp-dot' + (cur ? ' cur' : '') }, lock ? '🔒' : String(i + 1)), el('span', {}, el('b', {}, t), el('br'), el('small', {}, dsc)))); });
         if (D2.step === 'watch') {
           const w = el('div', { class: 'lp-watch' });
-          if (V.src) w.append(el('div', { class: 'lp-screen' }, el('video', { src: V.src, poster: V.poster || null, controls: true, playsinline: true, preload: 'metadata', class: 'lp-video', 'aria-label': `Lesson video: ${s.title}` })));
+          if (V.src) { const v = el('video', { src: V.src, poster: V.poster || null, controls: true, playsinline: true, preload: 'metadata', class: 'lp-video', 'aria-label': `Lesson video: ${s.title}` }), box = el('div', { class: 'lp-screen' }, v); coverFilm(v, box, s, true); w.append(box); }
           else if (s.lesson) w.append(el('div', { class: 'lp-lesson' }, ...s.lesson.filter(b => ['hook', 'idea', 'recall', 'method'].includes(b.k)).slice(0, 3).map(b => el('div', { class: 'lp-lb' }, el('b', {}, b.t), ...(b.p || []).slice(0, 3).map(t => el('p', { html: lpMd(t) }))))));
           else w.append(el('p', {}, s.title), s.lv ? el('p', { class: 'muted' }, 'The film did not load here. Open the lesson to try again.') : '');
           w.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This is the first topic of the course.'),
