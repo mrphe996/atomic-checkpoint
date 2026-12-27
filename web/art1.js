@@ -237,8 +237,8 @@
   // shortcut: one observer for every screen instead of changing each place that prints v.emoji; upgrade if it ever shows in a profile
   if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
     const fix = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const hits = [];
-      for (let n = w.nextNode(); n; n = w.nextNode()) if (/@[a-z]+/.test(n.nodeValue) && n.parentNode && !n.parentNode.closest('textarea,input,script,style,.capbar')) hits.push(n);
-      for (const n of hits) { const parts = n.nodeValue.split(/(@[a-z]+)/); if (!parts.some(x => x[0] === '@' && ART[x.slice(1)])) continue;
+      for (let n = w.nextNode(); n; n = w.nextNode()) if (/(^|[^\w.])@[a-z]+/.test(n.nodeValue) && n.parentNode && !n.parentNode.closest('textarea,input,script,style,.capbar')) hits.push(n);
+      for (const n of hits) { const parts = n.nodeValue.split(/((?:^|[^\w.])@[a-z]+)/).reduce((l, x) => { const m = /^([^@]?)(@[a-z]+)$/.exec(x); return m ? l.concat(m[1], m[2]) : l.concat(x); }, []);   // not the @ of an e-mail address if (!parts.some(x => x[0] === '@' && ART[x.slice(1)])) continue;
         const f = document.createDocumentFragment();
         for (const x of parts) { if (x[0] === '@' && ART[x.slice(1)]) { const sp = document.createElement('span'); sp.className = 'artinl'; sp.innerHTML = svg(x.slice(1), 96, x.slice(1)).replace(/width="96" height="96"/, 'width="1.6em" height="1.6em"'); f.append(sp); } else if (x) f.append(x); }
         n.parentNode.replaceChild(f, n); } };

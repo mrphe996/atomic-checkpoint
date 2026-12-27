@@ -28,7 +28,7 @@ s.prac(
  MT('Match each word to what it means.', [('push', 'move something away'), ('pull', 'move something towards you'), ('force', 'a push or a pull')], o='O1'),
  TK('Tick what forces can do.', ['Can', 'Cannot'], [('start something moving', ['✓', '✗']), ('change its shape', ['✓', '✗']), ('make it invisible', ['✗', '✓'])], o='O1'),
  PM('A football hits a wall and bounces back. What changed?', ('↪️', 'Its direction'), [('🎨', 'Its colour', 'Its direction changed.'), ('📏', 'Its size', 'Its direction changed.')], 'O1'),
- YN('Is a bigger pull shown by a bigger number on a forcemeter?', True, 'O1', pic='⚖️', why='Yes. The spring stretches more.'),
+ YN('Is a bigger pull shown by a bigger number on a forcemeter?', True, 'O1', pic='@forcemeter', why='Yes. The spring stretches more.'),
  OD('Order from the smallest pull to the biggest.', ['lifting a feather', 'lifting a book', 'lifting a full school bag'], o='O1'),
  PM('How do you make a swing go higher?', ('🫸', 'Push it harder'), [('🪢', 'Pull it backwards and let go softly', 'A harder push makes it go higher.'), ('😴', 'Wait', 'Push harder.')], 'O1', d='H'),
  YN('Does a fridge door need a pull to open?', True, 'O1', pic='🧊', why='Yes. You pull it towards you.'),
@@ -54,7 +54,7 @@ s.stop(PM('What force pulls things down to the ground?', ('🌍', 'Gravity'), [(
 s.stop(PM('What happens to a ball when you let go of it?', ('⬇️', 'It falls down'), [('⬆️', 'It floats up', 'Gravity pulls it down.'), ('⏸️', 'It stays in the air', 'Gravity pulls it down.')], 'O2'),
        PM('You jump up. What brings you back down?', ('🌍', 'Gravity'), [('🧲', 'A magnet', 'Gravity pulls you.'), ('🌬️', 'The air', 'Gravity pulls you.')], 'O2'))
 s.prac(
- YN('Does gravity pull things down?', True, 'O2', pic='⬇️', why='Yes. Towards the Earth.'),
+ YN('Does gravity pull things down?', True, 'O2', pic='@gravity', why='Yes. Towards the Earth.'),
  GD('Is gravity at work?', 'Gravity?', [('🌧️ rain falling', 'yes'), ('🍂 leaves falling', 'yes'), ('🛝 sliding down a slide', 'yes')], o='O2'),
  PM('Where is gravity weaker than on the Earth?', ('🌙', 'On the Moon'), [('🏠', 'In your house', 'Gravity is the same at home.'), ('🏫', 'At school', 'Gravity is the same at school.')], 'O2'),
  PM('Why can astronauts jump very high on the Moon?', ('🌙', 'The Moon\'s gravity is weaker'), [('👟', 'They have springy shoes', 'Gravity is weaker.'), ('🌬️', 'It is very windy', 'Gravity is weaker.')], 'O2'),

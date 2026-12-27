@@ -55,7 +55,7 @@ s.stop(PM('What is the best way to separate sand and pebbles?', ('🕸️', 'Use
        PM('In a sieve, what stays in?', ('🪨', 'The big bits'), [('🏖️', 'The tiny bits', 'Tiny bits fall through the holes.')], 'O2'))
 s.prac(
  PM('You spill beads and paper clips. How can you separate them by hand?', ('🖐️', 'Pick out the paper clips'), [('🥤', 'Pour water on them', 'Just pick them out.'), ('🌀', 'Stir them', 'Stirring mixes them.')], 'O2'),
- YN('Can a sieve separate rice from dried beans?', True, 'O2', pic='🕸️', why='Yes. The small rice falls through, the beans stay.'),
+ YN('Can a sieve separate rice from dried beans?', True, 'O2', pic='@sieve', why='Yes. The small rice falls through, the beans stay.'),
  PM('A colander is a kind of sieve. What do we use it for?', ('🍝', 'Draining water from pasta'), [('🥛', 'Drinking milk', 'It has holes!'), ('✂️', 'Cutting paper', 'It drains pasta.')], 'O2'),
  GD('Falls through the sieve or stays in?', 'Where', [('🏖️ sand', 'falls through'), ('🪨 pebbles', 'stays in'), ('🧂 salt grains', 'falls through'), ('🐚 shells', 'stays in')], o='O2'),
  MT('Match each word to what it means.', [('mix', 'put together'), ('separate', 'take apart'), ('sieve', 'a tool with holes')], o='O2'),

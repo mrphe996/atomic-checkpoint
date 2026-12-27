@@ -46,7 +46,7 @@
         el('div', { class: 'btnrow adtabs', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'chip' + (A.tab === k ? ' on' : ''), type: 'button', role: 'tab', id: 'adTab-' + k, 'aria-selected': String(A.tab === k), onclick: () => { A.tab = k; render(); } }, t))));
       const box = el('div', { class: 'adbody', id: 'adBody' }); m.append(box);
       box.append(el('p', { class: 'muted' }, 'Loading…'));
-      try { const f = { overview, learners, users, content, exams, reports, schools: () => window.CamdaySchool.adminTab(B()), news, settings, errors, sounds, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids)); }
+      try { const f = { overview, learners, users, content, exams, reports, schools: () => window.CamdaySchool.adminTab(B()), news, settings, errors, sounds, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids).filter(x => x != null)); }
       catch (e) { console.error(e); box.innerHTML = ''; box.append(el('div', { class: 'banner adv', role: 'alert' }, errText(e))); }
     }
 

@@ -250,11 +250,12 @@ window.Games = (function () {
     const T = A.T(), CW = 360, CH = 520, lanes = 3, lw = 240 / lanes, roadX = 60;
     const cv = h('canvas', { width: CW * 2, height: CH * 2, 'aria-label': 'Road with three lanes' }); const c = cv.getContext('2d'); c.scale(2, 2);
     A.arena.append(cv);
-    const ctrl = h('div', { class: 'gctrl' }, h('button', { type: 'button', id: 'gLeft', 'aria-label': 'Left', onpointerdown: e => { e.preventDefault(); move(-1); } }, '◀'), h('button', { type: 'button', id: 'gRight', 'aria-label': 'Right', onpointerdown: e => { e.preventDefault(); move(1); } }, '▶'));
+    const ctrl = h('div', { class: 'gctrl' }, h('button', { type: 'button', id: 'gLeft', 'aria-label': 'Left', onpointerdown: e => { e.preventDefault(); move(-1); } }, '←'), h('button', { type: 'button', id: 'gRight', 'aria-label': 'Right', onpointerdown: e => { e.preventDefault(); move(1); } }, '→'));
     A.arena.after(ctrl);
     // the whole road and both buttons stay on screen, even on a small phone
-    const fit = () => { const wrap = document.getElementById('gameWrap'); if (!wrap) return; const top = cv.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
-      const room = window.innerHeight - top - 120, wmax = A.arena.clientWidth - 12; const w = Math.max(200, Math.min(wmax, room * CW / CH)); cv.style.width = w + 'px'; };
+    const fit = () => { const wrap = document.getElementById('gameWrap'); if (!wrap) return; const top = cv.getBoundingClientRect().top - wrap.getBoundingClientRect().top, head = (document.querySelector('header.top') || { offsetHeight: 0 }).offsetHeight;
+      wrap.style.scrollMarginTop = head + 6 + 'px';   // the site bar stays at the top: the row Music · Read · Stop was behind it
+      const room = window.innerHeight - head - top - 126, wmax = A.arena.clientWidth - 12; const w = Math.max(200, Math.min(wmax, room * CW / CH)); cv.style.width = w + 'px'; };
     fit(); window.addEventListener('resize', fit);
     setTimeout(() => { const wrap = document.getElementById('gameWrap'); if (wrap && wrap.getBoundingClientRect().bottom > window.innerHeight) { wrap.scrollIntoView({ block: 'start' }); setTimeout(fit, 60); } }, 120);
     let lane = 1, carX = roadX + lw * 1.5, offset = 0, rowY = -60, R = null, n = 0, raf = 0, last = 0, judged = false, stars = [], parts = [];

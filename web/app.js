@@ -129,7 +129,7 @@
       row('+100', 'Pass a Unit Test'),
       el('p', { class: 'muted', style: 'margin:6px 0 0' }, 'Each question earns XP once. Question Bank practice counts too, unless you have already done that question. Review gives no XP: a question done again, or a new one in a lesson you have finished.'),
       el('h4', {}, 'What levels are for'),
-      el('p', { style: 'margin:0' }, li.level >= FL ? `You have reached level ${FL}: the end-of-year exams are open to you.` : `Reach level ${FL} to open the end-of-year exams. Each level needs a little more XP than the one before.`),
+      el('p', { style: 'margin:0' }, 'Levels show how much you have practised. Each one needs a little more XP than the one before. They lock nothing: Progress Check papers are open from the first day.'),
       el('div', { class: 'xpg-ladder' }, ...ladder)),
       [{ t: 'See my progress', on: () => { go('profile'); } }, { t: 'Got it', cls: 'primary' }]);
   }
@@ -141,7 +141,7 @@
     const d = e.detail; xpAcc += d.gain; clearTimeout(xpT);
     xpT = setTimeout(() => { if (xpAcc > 0) { const t = el('div', { class: 'xptoast', role: 'status' }, `+${xpAcc} XP`); document.body.append(t); setTimeout(() => t.remove(), 1600); } xpAcc = 0;
       const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; } }, 500);
-    if (d.levelUp) setTimeout(() => { confetti(); const t = el('div', { class: 'lvtoast', role: 'status' }, el('b', {}, `⭐ Level ${d.level}!`), el('span', {}, d.level >= TestRules.FINAL_LEVEL ? 'The end-of-year exams are open to you.' : `End-of-year exams open at level ${TestRules.FINAL_LEVEL}.`)); document.body.append(t); setTimeout(() => t.remove(), 4200); }, 600);
+    if (d.levelUp) setTimeout(() => { confetti(); const t = el('div', { class: 'lvtoast', role: 'status' }, el('b', {}, `⭐ Level ${d.level}!`), el('span', {}, 'Keep going!')); document.body.append(t); setTimeout(() => t.remove(), 4200); }, 600);
   });
   function initialChip(size) { const a = myAvatar(); if (a) return el('span', { class: 'ini avimg', style: `width:${size}px;height:${size}px`, html: a }); return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
@@ -217,7 +217,7 @@
       if (me.profile.role === 'admin') nav.push(navLink('admin', 'Admin', area === 'admin'));
     } else {
       right.append(modeBtn(), el('a', { class: 'btn small ghost', href: '#signin', id: 'signInLink' }, 'Log in'), el('a', { class: 'btn small gold', href: '#signup', id: 'signUpLink' }, 'Sign up free'));
-      nav = [navLink('home', 'Home', area === 'home'), navLink('pricing', Core.BILLING_OFF ? 'Free test' : 'Pricing', area === 'pricing'), navLink('help', 'Help', area === 'help'), navLink('verify', 'Verify a certificate', area === 'verify')];
+      nav = [navLink('home', 'Home', area === 'home'), navLink('pricing', Core.BILLING_OFF && !BANK() ? 'Free test' : 'Prices', area === 'pricing'), navLink('help', 'Help', area === 'help'), navLink('verify', 'Verify a certificate', area === 'verify')];
     }
     if (st || !me) nav.splice(1, 0, stagesMenu());
     if (!st && !me || st && isGuest()) nav.push(el('a', { class: 'navlogin', href: '#signin' }, 'Log in'));
@@ -456,13 +456,15 @@
   }
   function lockScreen(title, reason, items) {
     return el('section', { class: 'card lockcard' }, el('h2', {}, el('span', { class: 'lockicon' }, '🔒'), ' ' + title), el('p', {}, reason),
-      el('ul', { class: 'misslist' }, ...items.map(m => el('li', {}, el('span', {}, 'You still need to do ', el('b', {}, m.what)), el('button', { class: 'btn small primary', type: 'button', onclick: () => goNext(m) }, 'Go there', el('span', { class: 'arr' }, ' →'))))));
+      el('ul', { class: 'misslist' }, ...items.map(m => { const buy = ['plans', 'signup'].includes(m.route);   // a plan is not a task to do
+        return el('li', {}, el('span', {}, buy ? 'You need ' : 'You still need to do ', el('b', {}, m.what)), el('button', { class: 'btn small primary', type: 'button', onclick: () => goNext(m) }, !buy ? 'Go there' : m.route === 'plans' ? 'See the plans' : 'Sign up free', el('span', { class: 'arr' }, ' →'))); })));
   }
   function subbar(cls, ...kids) { const s = document.getElementById('sub'); s.className = 'subbar ' + (cls || ''); s.append(el('div', { class: 'subbar-in' }, ...kids)); }
   const secPct = s => { const n = s.req.length || 1; return ((Core.videoDone(st, s) ? 1 : 0) * 0.3 + (n - Math.min(n, Core.reqLeft(st, s).length)) / n * 0.7) * 100; };   // Core has 8–15 questions by stage
   const unitPct = () => { const p = C.sections.reduce((a, s) => a + secPct(s), 0) / C.sections.length; return Math.round(Core.passed(st) ? 100 : p * 0.9); };
   // Practice counts on every screen: PracticeLevels.progress (required = Core, the completion and unlock rule; the rest optional)
   const lp = s => PracticeLevels.progress(s, st.items), FOUR = () => PracticeLevels.applies(Core.STAGE), REQW = () => FOUR() ? 'required' : 'Core';
+  const objT = o => ((C.objectives || {})[o] || {}).t || o;   // an objective in words: O1 … are codes for authors
   const objSecure = o => { const qs = C.sections.flatMap(s => s.req).filter(q => q.obj === o); return qs.length && qs.every(q => (st.items[q.id] || {}).ok); };
 
   /* ---------- home (dashboard) ---------- */
@@ -531,7 +533,7 @@
     if (isGuest()) m.append(el('div', { class: 'banner info', id: 'guestBanner' }, el('b', {}, 'You are learning as a guest. '), `Your progress is kept on this device only and topic ${Core.guestSec()} is open. Sign up free to save it and unlock every topic.`, el('a', { class: 'btn small gold', href: '#signup' }, 'Sign up free')));
     else if (Core.freeMode()) m.append(el('div', { class: 'banner info', id: 'freeBanner' }, el('b', {}, Core.expiredCourses().length ? 'Your course has expired. ' : 'Free plan: '),
       Core.expiredCourses().length ? 'You did not study for a year, so the course closed. Buy it again to carry on – your free Unit 3 lessons stay open.'
-        : `every lesson video of Unit ${Core.FREE_UNIT} and its ${FOUR() ? 'required questions' : 'Core questions (8 per section)'} are open. Buy Cambridge ${Core.stageName(Core.STAGE)} once to open every unit, all practice and the Unit Tests.`,
+        : `every lesson video of Unit ${Core.FREE_UNIT} and its ${FOUR() ? 'required questions' : 'Core questions (8 per section)'} are open. A plan for Cambridge ${Core.stageName(Core.STAGE)} (6 months or 1 year) opens every unit, all practice and the Unit Tests.`,
       el('a', { class: 'btn small gold', href: '#plans' }, 'See plans')));
     if (Backend.mode === 'demo' && !isGuest()) m.append(el('div', { class: 'banner adv' }, el('b', {}, 'Trying the preview? '), 'Use the tester tools on the Progress page to unlock sections instantly.', el('a', { class: 'btn small', href: '#profile' }, 'Open tester tools')));
     const left = el('div', { class: 'dmain' }), aside = el('aside', { class: 'daside' });
@@ -620,8 +622,8 @@
           : el('span', {}, `Week ${x.week}: `, ...x.units.flatMap((u, i) => [i ? ', ' : '', el('a', { href: '#u-' + u.n }, `Unit ${u.n}`)]))))),
           pl.weeks.length > 4 ? el('small', { class: 'muted' }, `…and ${pl.weeks.length - 4} more week${pl.weeks.length - 4 === 1 ? '' : 's'}`) : ''); };   // '' and not null: the browser's own append writes null as a word (HINT-NULL-01)
       pick.onchange = () => { (Core.S.states = Core.S.states || {}).plan = { exam: pick.value }; Backend.saveProgress(st.id, 'plan', { exam: pick.value }).catch(() => { }); drawPlan(pick.value); };
-      body.append(el('div', { class: 'xest' }, el('b', { id: 'examScale', style: 'font-size:30px' }, `${e.scale}`), el('span', { class: 'muted' }, ' / 6.0')),
-        el('small', { class: 'muted' }, `Range ${e.low}–${e.high} · from ${e.tested} of ${e.total} Unit Tests. An estimate, not an official Cambridge score.`),
+      body.append(...(e.tested ? [el('div', { class: 'xest' }, el('b', { id: 'examScale', style: 'font-size:30px' }, `${e.scale}`), el('span', { class: 'muted' }, ' / 6.0')),
+        el('small', { class: 'muted' }, `Range ${e.low}–${e.high} · from ${e.tested} of ${e.total} Unit Tests. An estimate, not an official Cambridge score.`)] : [el('p', { class: 'muted', id: 'examNone', style: 'margin:6px 0' }, 'Your estimate appears after your first Unit Test.')]),
         el('div', { style: 'display:flex;gap:8px;align-items:center;margin:10px 0 4px' }, el('b', {}, 'Exam:'), pick), planBox);
       drawPlan(key);
     }).catch(() => { body.innerHTML = ''; body.append(el('p', { class: 'muted' }, 'The estimate could not load.')); });
@@ -1643,7 +1645,7 @@
     // the scripted partner: asks about the topic, then asks for the lesson's words one by one
     const left = () => words.filter(w => !T.used[w]);
     const script = last => {
-      if (!T.hist.length) return { reply: `Hello! Let us talk about ${s.title.toLowerCase()}. Tell me one thing about it.` };
+      if (!T.hist.length) return { reply: `Hello! Today we talk about this: ${s.title}${/[.!?]$/.test(s.title) ? '' : '.'} Tell me one thing about it.` };
       const short = last.trim().split(/\s+/).length < (lv <= 3 ? 2 : 4), w = left()[0];
       const praise = short ? 'Good start. Try a longer answer next time.' : ['Well done.', 'Good answer.', 'Nice sentence.', 'Great.'][T.n % 4];
       const ask = T.n === SPEAK_TURNS - 1 ? 'Last one: what is the best thing you learned in this lesson?' : w ? `Can you say a sentence with the word “${w}”?` : T.n % 2 ? `Tell me more about ${s.title.toLowerCase()}.` : 'Now ask me a question about it.';
@@ -1976,7 +1978,7 @@
       else solBody.append(el('b', { class: 'lex' }, `Video clip: ${sg[3]}`), el('p', { class: 'muted' }, `Lesson ${segS.id} · ${fullT(segS, sg[1])}–${fullT(segS, sg[2])} in the full video`), el('button', { class: 'btn primary small', type: 'button', onclick: () => go('v-' + R(segS.id), { seek: { sec: segS.id, from: sg[1], to: sg[2] } }) }, svgI(I.play, 16, '#fff', 2.6), 'Watch this clip'));
     };
     const aside = el('aside', { class: 'aside' }, solTabs, solBody,
-      el('div', { class: 'card', style: 'padding:18px 20px' }, el('b', { class: 'lex' }, 'Learning objective'), el('p', { style: 'margin:4px 0 0;font-size:15px' }, `${q.obj}: ${C.objectives[q.obj].t}`)),
+      el('div', { class: 'card', style: 'padding:18px 20px' }, el('b', { class: 'lex' }, 'Learning objective'), el('p', { style: 'margin:4px 0 0;font-size:15px' }, C.objectives[q.obj].t)),
       el('div', { class: 'goal' }, el('span', { class: 'gi' }, svgI(I.bulb, 16, '#1C2A3A', 2)), el('span', {}, tab === 'req' ? 'Right first time: 1 mark · second try: ½ mark. Two wrong tries: the answer is explained step by step' + (q.twin ? ', and a similar question comes.' : '.') : tab === 'adv' ? '* Advanced – optional. Written by Camday from the real source named on each question.' : tab === 'ext' ? 'Extreme – optional and very hard: new situations, several steps and written paragraphs. Each one you finish earns a badge.' : 'Practice – optional for unlocking, but it makes you stronger before the Unit Test.')));
     m.append(...[bar(`Unit ${Core.UNO} › ${s.id} › ${tabName} › question ${idx + 1}`), tocBtn(), doneBanner, tab === 'req' && window.Primary ? Primary.wordBank(s) : null, tabs, chips, el('div', { class: 'exgrid' }, el('div', { class: 'q' }, card), aside)].filter(Boolean));
     if (s.lab) tabs.append(el('a', { class: 'chip', href: '#lab-' + R(sid), id: 'labLink' }, '🧪 Experiment'));
@@ -2139,12 +2141,12 @@
     a.remed.forEach(id => { if (!findQ(id)) { const k = Core.remKey(a, id); st.rem[k] = Object.assign(st.rem[k] || { tries: 0 }, { done: true, gone: true }); } });   // a question no longer in the course never blocks the retake
     st.last = { route: 'remedial' }; Core.persist(); const ts = Core.testState(st);
     const left = Core.remLeft(st, a);
-    m.append(el('section', { class: 'card' }, el('h2', {}, `Review after attempt ${a.n}: ${a.remed.length - left.length}/${a.remed.length} done`), el('p', {}, 'Chosen from your weaker objectives: ' + a.weak.join(', ') + '. Finish them all to unlock the equivalent paper.'),
+    m.append(el('section', { class: 'card' }, el('h2', {}, `Review after attempt ${a.n}: ${a.remed.length - left.length}/${a.remed.length} done`), el('p', {}, 'Chosen from your weaker objectives: ' + a.weak.map(objT).join(', ') + '. Finish them all to unlock the equivalent paper.'),
       ts.state === 'ready' ? el('a', { class: 'btn primary', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${ts.form}) →`) : null));
     a.remed.forEach((id, i) => {
       const q = findQ(id); const k = Core.remKey(a, id); const rec = st.rem[k] = st.rem[k] || { tries: 0 };
       if (!q) return;
-      const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `Review ${i + 1} of ${a.remed.length} · ${q.obj}`)); m.append(card);
+      const card = el('section', { class: 'card qcard' }, el('p', { class: 'muted' }, `Review ${i + 1} of ${a.remed.length} · ${objT(q.obj)}`)); m.append(card);
       QE.practice(q, card, { rec, free: true, onCheck: onCheck(card, q, rec), seed: st.id + 'r' + a.n, save: () => Core.persist(), onDone: () => { rec.done = true; Core.persist(); if (!Core.remLeft(st, a).length) render(); } });
     });
   }
@@ -2233,8 +2235,8 @@
   }
   // the End of Year line in words: paper score and complete set kept apart
   const eoyText = E => Core.IS_ESL ? (E.paper ? `End of Year (Progress Check): your best paper is ${E.paper.pct}%. You have sat ${E.sat} paper${E.sat > 1 ? 's' : ''}.` : 'End of Year: sit a Progress Check paper when you are ready. Your best one is shown on your certificate.')
-    : E.set ? `End of Year (Check Progress): best complete set ${E.set.pct}% (${E.set.tier}). ${E.complete} complete set${E.complete > 1 ? 's' : ''} and ${E.sat} paper${E.sat > 1 ? 's' : ''} sat; best single paper ${E.paper.pct}% (${E.paper.tier}).`
-    : E.paper ? `End of Year (Check Progress): best single paper ${E.paper.pct}% (${E.paper.tier}). Sit Paper 1 and Paper 2 of one set for a complete-set result.` : 'End of Year: sit Check Progress papers when you are ready. They are shown on your certificate; you do not need all 20 papers.';
+    : E.set ? `End of Year (Progress Check): best complete set ${E.set.pct}% (${E.set.tier}). ${E.complete} complete set${E.complete > 1 ? 's' : ''} and ${E.sat} paper${E.sat > 1 ? 's' : ''} sat; best single paper ${E.paper.pct}% (${E.paper.tier}).`
+    : E.paper ? `End of Year (Progress Check): best single paper ${E.paper.pct}% (${E.paper.tier}). Sit Paper 1 and Paper 2 of one set for a complete-set result.` : 'End of Year: sit Progress Check papers when you are ready. They are shown on your certificate; you do not need all 20 papers.';
   async function viewCert() {
     const m = $main(); m.append(bar(`Cambridge ${Core.stageName(Core.STAGE)} certificate`));
     await Core.refreshFinal().catch(() => { });
@@ -2259,6 +2261,7 @@
 
   /* ---------- Lower Secondary → Stage → Unit (every level of the breadcrumb is a page) ---------- */
   const PRICE = (window.ATOMIC_CONFIG || {}).stagePrice || 'US$49';
+  const cardPrice = () => planPrice(1, '6m') + (BANK() ? ' + VAT' : '');   // one subject, 6 months: the same figure as on the Prices page and in the order
   // no card checkout and real families (production): there is no test checkout (the server refuses it); families pay by bank transfer
   const CARD = (window.ATOMIC_CONFIG || {}).cardPay === 'dodo';   // international card through Dodo Payments (hosted checkout, every plan)
   const NOPAY = !CARD && (window.ATOMIC_CONFIG || {}).env === 'production';
@@ -2290,7 +2293,7 @@
     const btn = state === 'soon' ? el('a', { class: 'btn small', href: '#stage-' + c.stage }, 'See details')
       : state === 'locked' ? el('a', { class: 'btn small', href: '#stage-' + c.stage }, 'See the stage')
       : state === 'mine' || state === 'open' ? el('a', { class: 'btn small primary', href: '#stage-' + c.stage }, now ? 'Continue' : 'Open')
-        : el('a', { class: 'btn small gold', href: '#checkout-' + c.stage }, `Enrol for ${PRICE}`);
+        : el('a', { class: 'btn small gold', href: '#checkout-' + c.stage }, `Enrol for ${cardPrice()}`);
     const who = stageChar(S0.id, c.stage, n);
     return el('article', { class: 'ccard ' + state + (now ? ' now' : ''), id: 'stageCard' + c.stage, style: `--sc:${S0.color}` },
       el('span', { class: 'cclv' }, el('b', { 'aria-hidden': 'true' }, String(n)), who ? el('span', { class: 'ccchar', html: who.svg }) : null),
@@ -2383,7 +2386,7 @@
         el('span', {}, el('small', { class: 'muted' }, 'Estimated'), el('br'), el('b', {}, estH(u.est || 0))), el('span', {}, el('small', { class: 'muted' }, res ? 'Completed in' : 'Studied'), el('br'), el('b', {}, hrs(sec))),
         el('span', {}, res ? el('span', { class: 'status done' }, `✓ ${res.pct.toFixed(0)}%`) : sec ? el('span', { class: 'status cur' }, 'In progress') : el('span', { class: 'status todo' }, 'Not started'))); });
     m.append(el('section', { class: 'card lbtable', id: 'stageUnits' }, el('div', { class: 'lbrow h srow2' }, el('span', {}, ''), el('span', {}, 'UNIT'), el('span', {}, 'ESTIMATED'), el('span', {}, 'YOUR TIME'), el('span', {}, 'STATUS')), ...rows,
-      el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course (with 2 end-of-year papers)'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {}))));
+      el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {}))));
     pcList().then(L => { if (L.length && $main() === m) m.append(progressCard(L)); });
   }
   /* ---------- Science Explorers: the island game map (experiment, Science Stage 4) ----------
@@ -2652,10 +2655,10 @@
     const lv = Core.learnerStage(), same = Core.levelOf(g) === lv || !Core.myCourses().length;
     if (isGuest()) return guestWall('Create a free account first');
     if (same) return el('section', { class: 'card lockcard', id: 'addCourse' }, el('h2', {}, `➕ Add ${Core.subjectOf(g)} to your Stage ${Core.levelOf(g)}`),
-      el('p', {}, `You study Stage ${lv}. You can add ${Core.subjectOf(g)} Stage ${Core.levelOf(g)} to your plan at any time.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Add · ${PRICE}`, el('span', { class: 'arr' }, ' →')));
+      el('p', {}, `You study Stage ${lv}. You can add ${Core.subjectOf(g)} Stage ${Core.levelOf(g)} to your plan at any time.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Add · ${cardPrice()}`, el('span', { class: 'arr' }, ' →')));
     const p = await Core.levelProgress(lv);
     if (p.ready) return el('section', { class: 'card done', id: 'moveOn' }, el('h2', {}, `🎉 You can move on to Cambridge ${Core.stageName(g)}`),
-      el('p', {}, `You have done ${p.practice}% of the practice and passed ${p.tests}% of the Unit Tests of Stage ${lv}.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Enrol · ${PRICE}`, el('span', { class: 'arr' }, ' →')));
+      el('p', {}, `You have done ${p.practice}% of the practice and passed ${p.tests}% of the Unit Tests of Stage ${lv}.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Enrol · ${cardPrice()}`, el('span', { class: 'arr' }, ' →')));
     const bar = (label, v) => el('div', { class: 'mvbar' }, el('span', {}, label), el('span', { class: 'pbar' }, el('i', { style: `width:${Math.min(100, v)}%` })), el('b', {}, `${v}% / ${Core.MOVE_ON}%`));
     return el('section', { class: 'card lockcard', id: 'stageLocked' }, el('h2', {}, `🔒 Cambridge ${Core.stageName(g)} is locked`),
       el('p', {}, `You are studying Stage ${lv}. You must finish ${Core.MOVE_ON}% of the practice and ${Core.MOVE_ON}% of the Unit Tests of Stage ${lv} before you can open a new stage.`),
@@ -2900,7 +2903,7 @@
       four ? null : { k: 'diff', label: 'Difficulty', opts: [['all', 'Any difficulty'], ['M', 'Medium'], ['H', 'Hard'], ['VH', 'Very hard']], test: (q, v) => q.diff === v },
       { k: 'type', label: 'Question type', opts: [['all', 'Any type'], ['mcq', 'Multiple choice'], ['calc', 'Calculations'], ['fig', 'Diagrams & data'], ['explain', 'Written'], ['other', 'Other (match, order…)']], test: (q, v) => TYPE[v](q) },
       { k: 'status', label: 'My progress', opts: [['all', 'Everything'], ['todo', 'Not done yet'], ['done', 'Done'], ['wrong', 'Got wrong before'], ['first', 'Right first try'], ['mark', '★ Bookmarked']], test: (q, v) => STATUS[v](q) },
-      { k: 'obj', label: 'Learning objective', opts: [['all', 'All objectives']].concat(objs.map(o => [o, o])), test: (q, v) => q.obj === v }].filter(Boolean);
+      { k: 'obj', label: 'Learning objective', opts: [['all', 'All objectives']].concat(objs.map(o => [o, objT(o)])), test: (q, v) => q.obj === v }].filter(Boolean);
     const text = q => (q.id + ' ' + q.prompt + ' ' + (q.ctx || '') + ' ' + ((q.options || []).map(o => o.t).join(' '))).toLowerCase();
     const TXT = {}; ALL.forEach(q => { TXT[q.id] = text(q); });
     const okExcept = (q, skip) => DIMS.every(d => d.k === skip || F[d.k] === 'all' || d.test(q, F[d.k])) && (!F.q || TXT[q.id].includes(F.q.toLowerCase()));
@@ -3182,7 +3185,7 @@
   async function viewEou(key) {
     const m = $main(), ts = Core.testState(st), where = `Unit ${Core.UNO} › End of Unit Test`;
     if (ts.state === 'guest') { m.append(bar(where), guestWall('Sign up free to see the End of Unit Test')); return; }
-    if (ts.state === 'paywall') { m.append(bar(where), lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. You buy it once.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
+    if (ts.state === 'paywall') { m.append(bar(where), lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
     let P, K; try { P = JSON.parse((await (await fetch(`content/eou/${Core.UNIT}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${Core.UNIT}/`)); if (key) K = await (await fetch(`content/eou/${Core.UNIT}.key.json`)).json(); } catch (e) { return go('test'); }
     await viewPcPrint(null, !!key, { ...P, id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: 'EOU', kind: 'eou', key: K && K.answers, calculator: !!P.calculator,
       line: `Unit ${Core.UNO} · ${C.unit.title}`, max: CamDocs.eouMax(P), items: [] });
@@ -3197,7 +3200,7 @@
     const where = `Unit ${Core.UNO} › Unit Test`;
     const totalCore = C.sections.reduce((a, s) => a + s.req.length, 0);
     if (ts.state === 'guest') { m.append(bar(where), guestWall('Sign up free to take the Unit Test')); return; }
-    if (ts.state === 'paywall') { m.append(bar(where), lockScreen(`Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'Unit Tests, marking and the certificate are part of the full course. You buy it once.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
+    if (ts.state === 'paywall') { m.append(bar(where), lockScreen(`Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'Unit Tests, marking and the certificate are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
     if (ts.state === 'locked') { m.append(bar(where), lockScreen(`Unit Test ${Core.UNO} is locked`, `The Unit Test opens when you have ${C.sections[0] && C.sections[0].lesson ? 'read every lesson' : 'watched every video'} and finished all ${totalCore} ${REQW()} questions in this unit.`, ts.miss)); return; }
     if (ts.state === 'pending') { m.append(bar(where), el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, `Attempt ${ts.last.n} (Paper ${ts.last.form}) has a written answer for an Camday marker to mark. We will notify you when it is done.`), el('a', { class: 'btn primary small', href: '#result' }, 'Results & history'), utPrintLink())); return; }
     if (ts.state === 'remediate') { const pl = utPrintLink(); m.append(bar(where), lockScreen('You can\'t retake yet', 'Finish the review questions set for your weaker objectives before you take the equivalent paper.', [{ what: `${ts.left.length} review questions`, route: 'remedial' }]), pl ? el('div', { class: 'btnrow' }, pl) : ''); return; }
@@ -3260,9 +3263,9 @@
       el('a', { class: 'btn gold', href: '#challenge', id: 'openChallenge' }, 'Open Maths Challenge', el('span', { class: 'arr' }, ' →')));
   }
   // End of Year = Check Progress: where this stage and subject have Check Progress papers, the old end-of-year and Checkpoint pages point to them; their papers and results stay
-  const eoyBanner = () => el('section', { class: 'card banner ok', id: 'eoyPc' }, el('b', {}, '🏁 End of Year is now Check Progress. '),
-    `Sit the ${Core.subjectOf(Core.STAGE)} Stage ${Core.levelOf(Core.STAGE)} Check Progress papers for your end-of-year test. Your earlier papers and results stay here.`,
-    el('a', { class: 'btn primary small', href: '#pc-' + Core.STAGE, id: 'eoyGo' }, 'Open Check Progress', el('span', { class: 'arr' }, ' →')));
+  const eoyBanner = () => el('section', { class: 'card banner ok', id: 'eoyPc' }, el('b', {}, '🏁 End of Year is now Progress Check. '),
+    `Sit the ${Core.subjectOf(Core.STAGE)} Stage ${Core.levelOf(Core.STAGE)} Progress Check papers for your end-of-year test. Your earlier papers and results stay here.`,
+    el('a', { class: 'btn primary small', href: '#pc-' + Core.STAGE, id: 'eoyGo' }, 'Open Progress Check', el('span', { class: 'arr' }, ' →')));
   /* ---------- Checkpoint exam room: Camday papers in the format of Cambridge Lower Secondary Checkpoint ---------- */
   const CP_STRAND = { BIO: 'Biology', CHE: 'Chemistry', PHY: 'Physics', ESS: 'Earth and space', TWS: 'Thinking and working scientifically' };
   const cpTitle = (P, k) => { const mt = (P.meta || {})[k] || {}; return { subj: Core.IS_MATHS ? 'Mathematics' : 'Science', code: mt.format || (Core.IS_MATHS ? '0862' : '0893'), paper: mt.paper || 1, set: mt.set || k[0] }; };
@@ -3325,7 +3328,7 @@
   }
 
   /* ---------- Progress Check: end-of-year papers read from the Atomic Paper Format (public.pc_papers), laid out like a Cambridge paper ---------- */
-  const PC_AREA = Object.assign({ GEN: 'General', LIS: 'Listening', REA: 'Reading', USE: 'Use of English', WRI: 'Writing' }, CP_STRAND);
+  const PC_AREA = Object.assign({ GEN: 'General', LIS: 'Listening', REA: 'Reading', USE: 'Use of English', WRI: 'Writing', NUM: 'Number', ALG: 'Algebra', GEO: 'Geometry and measure', STA: 'Statistics and probability' }, CP_STRAND);
   const pcEng = p => /^English/.test(p.subject);   // one paper with every skill, five a stage (owner 23 Dec 2026): Set A is Paper 1, Set B Paper 2…
   const pcName = p => { const s = String(p.set_code || p.set || 'A'); return pcEng(p) ? `Paper ${s.charCodeAt(0) - 64}` : `Set ${s} · Paper ${p.number}`; };
   const pcMaths = P => /^Math/.test(P.subject) ? '1' : null;   // typeset the maths of a Maths paper (web/mathtype.js)
@@ -3353,6 +3356,7 @@
     box.textContent = ''; const me = B.me, n = B.n || 0, fx = v => +Number(v).toFixed(1);
     const stat = (v, l, cls) => el('div', { class: 'pcbstat' + (cls ? ' ' + cls : '') }, el('b', {}, v), el('small', {}, l));
     const beat = me && n > 1 && me.ranked ? Math.round(me.below / (n - 1) * 100) : me && !me.ranked && n ? Math.round(me.below / n * 100) : null;
+    if (n < 5) { box.append(el('h2', {}, 'How you compare'), el('p', { class: 'muted' }, 'This opens once five learners have sat this paper.')); return; }   // an average of one learner and "#1 of 1" compare with nobody
     box.append(el('h2', {}, 'How you compare'),
       el('div', { class: 'pcbstats' }, stat(me ? `${fx(me.score)}/${P.max}` : '–', 'your best', 'you'), stat(B.avg != null ? `${fx(B.avg)}/${P.max}` : '–', n ? `average of ${n} learner${n > 1 ? 's' : ''}` : 'average: no one yet'),
         stat(me ? `#${me.rank}` : '–', n ? `rank out of ${me && !me.ranked ? n + 1 : n}` : 'rank'), stat(beat != null ? `${beat}%` : '–', 'of learners scored lower')),
@@ -3637,7 +3641,7 @@
       case 'num': return r && r.v != null && String(r.v).trim() ? `${r.v}${(u => u && u !== '×' ? ' ' + u : '')(r.u || q.unit)}` : '—';
       case 'match': return Object.entries(r || {}).map(([l, x]) => `${l} → ${x}`).join('; ') || '—';
       case 'order': return (r || []).join(' → ') || '—';
-      case 'table': return (q.rows || []).map((row, i) => row.map((c, j) => c && c.blank ? `[${((r || {})[i] || {})[j] || '…'}]` : c).join(' | ')).join(' ; ');
+      case 'table': return GradeCore.tableText(q.rows || [], (c, i, j) => c && c.blank ? ((r || {})[i] || {})[j] || '…' : null);
       case 'graph': return (r.pts || []).map(p => `(${p[0]}, ${p[1]})`).join(' ') || '—';
       case 'steps': return [].concat(r.w || []).filter(x => String(x).trim()).concat(r.v != null && String(r.v).trim() ? ['Answer: ' + r.v] : []).join('  →  ') || '—';
       case 'grid': return (q.rows || []).map((row, i) => `${row.l}: ${[].concat((r || [])[i] || []).filter(Boolean).join(' ') || '…'}`).join('; ');   // Unit Test grids (Check Progress has none)
@@ -4033,14 +4037,13 @@
     if (r && r.firstWrong != null && (q.type === 'short' || q.type === 'cloze') && q.strict && !q.listen) out = { q, said: r.firstWrong }; }))); return out; };
   function viewResult() {
     const m = $main(); m.append(bar(`Unit ${Core.UNO} › Results & history`));
-    if (Core.IS_ESL) { const sk = skillCard(); if (sk) m.append(sk); }
+    const sk = Core.IS_ESL ? skillCard() : null;
     const before = JSON.stringify(Core.attempts(st).map(a => a.status));
     Core.refreshAttempts(st).then(() => { if (JSON.stringify(Core.attempts(st).map(a => a.status)) !== before && location.hash === '#result') render(); }).catch(() => { });
     const at = Core.attempts(st);
-    if (!at.length) { m.append(el('section', { class: 'card' }, el('h2', {}, 'No tests taken yet'), el('a', { class: 'btn primary small', href: '#test' }, 'Go to the Unit Test'))); return; }
+    if (!at.length) { m.append(el('section', { class: 'card' }, el('h2', {}, 'No tests taken yet'), el('a', { class: 'btn primary small', href: '#test' }, 'Go to the Unit Test'))); if (sk) m.append(sk); return; }
     const a = at[at.length - 1]; { const pl = utPrintLink(); if (pl) m.append(el('div', { class: 'btnrow noprint' }, pl)); }   // the paper just sat, to redo on paper
     if (a.leaves) m.append(el('div', { class: 'banner info' }, leavesNote(a)));
-    if (Core.IS_ESL) { const gr = grammarResult(a); if (gr) m.append(gr); }
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for an Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.'), secScores(a)));
     else if (a.passed) m.append(el('section', { class: 'card done' }, el('div', { class: 'resultbig' }, ring(a.pct, true), el('div', {}, el('span', { class: 'eyebrow' }, 'PASSED'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, `Unit ${Core.UNO} ${Core.C.sections.every(s => Core.secDone(st, s)) ? 'complete in' : 'Unit Test passed after'} ${hrs(Core.unitSeconds(Core.UNO))} of study. Your ranking score for this unit = your first-pass %: ` + ((st.results || {})[Core.UNIT] ? st.results[Core.UNIT].pct.toFixed(1) : a.pct.toFixed(1)) + '%.' + (a.duration != null ? ` Time in the exam room: ${Math.floor(a.duration / 60)} min.` : '')))),
       el('div', { class: 'btnrow' }, LEADERBOARD ? el('a', { class: 'btn primary small', href: '#board' }, '🏆 Leaderboard') : null, el('a', { class: 'btn small', href: '#cert' }, '🎓 Certificate'))));
@@ -4056,11 +4059,12 @@
       const left = Core.remLeft(st, a);
       m.append(el('section', { class: 'card bad' }, el('div', { class: 'resultbig' }, ring(a.pct, false), el('div', {}, el('span', { class: 'eyebrow', style: 'color:#B42318' }, 'NOT PASSED · YOU NEED ABOVE 70%'), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`), secScores(a), el('p', { style: 'margin:4px 0' }, 'Here is where you went wrong and what to do next:'))),
         el('div', { class: 'weak' }, ...a.weak.map(o => { const sg = C.segments[o]; const s = Core.sec(sg[0]); const b = a.byObj[o];
-          return el('div', { class: 'wk' }, el('b', {}, `${o} – ${C.objectives[o].t}`), el('div', { class: 'pbar red' }, el('i', { style: `width:${Math.max(2, b.got / b.max * 100)}%` })), el('small', { class: 'muted' }, `${+b.got.toFixed(2)}/${b.max} marks`),
+          return el('div', { class: 'wk' }, el('b', {}, objT(o)), el('div', { class: 'pbar red' }, el('i', { style: `width:${Math.max(2, b.got / b.max * 100)}%` })), el('small', { class: 'muted' }, `${+b.got.toFixed(2)}/${b.max} marks`),
             el('button', { class: 'btn small', type: 'button', style: 'align-self:flex-start', onclick: () => go('v-' + R(s.id), { seek: { sec: s.id, from: sg[1], to: sg[2] } }) }, svgI(I.play, 14, '#0149AF', 2.6), `Rewatch lesson ${s.id}: ${sg[3]} (${fullT(s, sg[1])}–${fullT(s, sg[2])})`)); })),
         el('p', {}, el('b', {}, `Review questions set: ${a.remed.length - left.length} of ${a.remed.length} done.`)),
         el('div', { class: 'btnrow' }, left.length ? el('a', { class: 'btn primary shine', href: '#remedial', id: 'goRemedial' }, 'Do the review questions', el('span', { class: 'arr' }, '→')) : el('a', { class: 'btn gold shine', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`, el('span', { class: 'arr' }, '→')))));
     }
+    m.append(...[Core.IS_ESL ? grammarResult(a) : null, sk].filter(Boolean));   // ESL: the mark comes first, then grammar and skills
     m.append(el('section', { class: 'card' }, el('h2', {}, 'Attempt history'), el('p', { class: 'muted', style: 'margin-top:-6px' }, 'Every attempt is kept.'), el('div', { class: 'tablewrap notex' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow)))));
     at.slice().reverse().forEach(x => {
       const qs = C.tests[x.form], no = utGroup(qs).map(q => q.qn + (q.part ? `(${q.part})` : '')); const det = el('details', { class: 'card', 'data-attempt': String(x.n) }, el('summary', {}, `Solutions – attempt ${x.n} (Paper ${x.form})`));
@@ -4069,7 +4073,7 @@
       // every question as it was in the exam room (picture, table, text), with the learner's answer in it; drawn when the card is opened
       const draw = () => { if (det.dataset.on) return; det.dataset.on = '1';
         qs.map((q, i) => ({ q, i, w: lost(q) ? 0 : 1 })).sort((a, b) => a.w - b.w || a.i - b.i).forEach(({ q, i }) => { const p = x.per[q.id] || {}, sol = (st.solutions || {})[q.id] || {}, said = x.answers ? x.answers[q.id] : undefined;
-          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${no[i]} (${q.obj})`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
+          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${no[i]}`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
           const body = el('div'), qq = q.type === 'mcq' && sol.answer ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q; card.append(body);
           try { const api = QE.renderBody(qq, body, { seed: 'rev' + x.n, resp: said }); api.lock(); if (api.markOpts && q.type === 'mcq' && sol.answer) api.markOpts(); } catch (e) { body.textContent = ''; }   // a question that cannot be drawn still shows its answers
           card.append(...[x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', el('b', {}, pcSaid(q, said))) : null, el('p', {}, el('b', {}, 'Answer: '), sol.answer || 'shown on the device that submitted this attempt'),

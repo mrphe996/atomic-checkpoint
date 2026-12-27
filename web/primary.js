@@ -42,7 +42,7 @@
   /* ---------------- “Say the word” ---------------- */
   A.say = function (q, host, o, rec) {
     rec.heard = rec.heard || []; const MAX = 3;
-    const head = el('div', { class: 'qhead' }, o.nested ? null : el('code', {}, q.id), el('span', { class: 'tag t-say' }, '🎤 Say the word'), el('span', { class: 'tag d-' + q.diff }, window.QE.DIFF[q.diff] || q.diff), el('span', { class: 'tag' }, q.obj));
+    const head = el('div', { class: 'qhead' }, el('span', { class: 'tag t-say' }, '🎤 Say the word'), el('span', { class: 'tag d-' + q.diff }, window.QE.DIFF[q.diff] || q.diff), !o.nested && window.QE.showIds ? el('code', {}, q.id + ' · ' + q.obj) : null);   // codes only when the author's view asks for them, as in qengine.js
     host.append(head, el('p', { class: 'qp' }, q.prompt));
     const card = el('div', { class: 'saycard' }, el('span', { class: 'sayemo', 'aria-hidden': 'true' }, q.emoji || '🔤'), el('b', { class: 'sayword' }, q.word), q.meaning ? el('span', { class: 'muted' }, q.meaning) : null);
     const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => play(q.audio, 1) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(q.audio, 0.75) }, '🐢 Slowly'));

@@ -8,7 +8,7 @@
   const SCOPE_COUNT = { 4: 12, 10: 5, 40: 1.25 };
   function rng(seedStr) { let h = 2166136261; for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
   function shuffle(arr, seed) { const r = rng(seed), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  const TYPE_VI = { steps: 'Show your working', mcq: 'Diagnostic multiple choice', multi: 'Select all that apply', num: 'Calculation', scale: 'Instrument reading', label: 'Label the diagram', order: 'Put in order', match: 'Matching', explain: 'Explain (mark scheme)', grid: 'Classification table', table: 'Data table', graph: 'Plot & read a graph', sim: 'Virtual experiment', short: 'Short answer (typed)', expr: 'Algebra (typed)', cloze: 'Complete the sentences (typed)', say: 'Say the word', para: 'Paragraph answer' };
+  const TYPE_VI = { steps: 'Show your working', mcq: 'Diagnostic multiple choice', multi: 'Select all that apply', num: 'Calculation', scale: 'Instrument reading', label: 'Label the diagram', order: 'Put in order', match: 'Matching', explain: 'Explain (mark scheme)', grid: 'Classification table', table: 'Data table', graph: 'Plot & read a graph', sim: 'Virtual experiment', short: 'Short answer (typed)', expr: 'Algebra (typed)', cloze: 'Complete the sentences (typed)', say: 'Say the word', repeat: 'Listen and say it', para: 'Paragraph answer' };
   const DIFF = { M: 'Medium', H: 'Hard', VH: 'Very hard' };
   const near = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1, Math.abs(b)));
   // numbers: plain, decimal comma, fractions (3/4, -1 2/3), standard form (3.2 × 10^5, 3.2e5, 3.2×10⁵), and "x = 4" answers
@@ -646,7 +646,7 @@
       case 'explain': case 'para': return q.model;
       case 'grid': return q.rows.map(r => `${r.l}: ${r.a.join(' / ')}`).join('; ');
       case 'table': if (q.model && q.rows.some(r => r.some(c => c && typeof c === 'object' && String(c.ans)[0] === '/'))) return q.model;   // a pattern is not for people to read
-        return q.rows.map(r => r.map(c => c && typeof c === 'object' ? `[${numShow(c.ans)}]` : c).join(' | ')).join(' ; ');
+        return tableText(q.rows, c => c && typeof c === 'object' ? numShow(c.ans) : null);
       case 'graph': return 'Points: ' + (q.plot || q.pts).map(p => `(${p[0]}, ${p[1]})`).join(' ') + (q.follow ? ' — ' + q.follow.options.find(o => o.ok).t : '');
       case 'short': return plainOf(q.accept);
       case 'say': return q.word;
@@ -674,6 +674,9 @@
     }
     return { per, auto: Math.round(auto * 100) / 100, pending };
   }
+  /* A filled table in one line for people: "carrot: 3; y: 12, 20". fill(cell, row, column) gives the entry of a blank, or null for a printed cell; the first printed cell names the row. */
+  const tableText = (rows, fill) => rows.map((r, i) => { const at = r.map((c, j) => fill(c, i, j)), got = at.filter(x => x != null).join(', '), name = r.find((c, j) => at[j] == null && c != null && c !== '' && typeof c !== 'object');
+    return got && name != null ? `${name}: ${got}` : got; }).filter(Boolean).join('; ');
   /* A copy of a question safe to show before submission: no keys, no feedback, no model answers. */
   function stripKeys(q) {
     const s = { id: q.id, type: q.type, prompt: q.prompt, diff: q.diff, obj: q.obj, skill: q.skill };
@@ -719,5 +722,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { tickEvery, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { tickEvery, tableText, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });

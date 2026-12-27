@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-27",
  "layers": [
   "bg",
   "char",
@@ -29683,6 +29683,968 @@
    ],
    "animated": true,
    "use": "Art.svg('twochanges', size)"
+  },
+  {
+   "id": "art/flowerstem",
+   "kind": "asset",
+   "set": "art",
+   "name": "flowerstem",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('flowerstem', size)"
+  },
+  {
+   "id": "art/wilt",
+   "kind": "asset",
+   "set": "art",
+   "name": "wilt",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wilt', size)"
+  },
+  {
+   "id": "art/sprig",
+   "kind": "asset",
+   "set": "art",
+   "name": "sprig",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sprig', size)"
+  },
+  {
+   "id": "art/potplant",
+   "kind": "asset",
+   "set": "art",
+   "name": "potplant",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('potplant', size)"
+  },
+  {
+   "id": "art/spores",
+   "kind": "asset",
+   "set": "art",
+   "name": "spores",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('spores', size)"
+  },
+  {
+   "id": "art/pollen",
+   "kind": "asset",
+   "set": "art",
+   "name": "pollen",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pollen', size)"
+  },
+  {
+   "id": "art/virus",
+   "kind": "asset",
+   "set": "art",
+   "name": "virus",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('virus', size)"
+  },
+  {
+   "id": "art/partstamen",
+   "kind": "asset",
+   "set": "art",
+   "name": "partstamen",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('partstamen', size)"
+  },
+  {
+   "id": "art/partcarpel",
+   "kind": "asset",
+   "set": "art",
+   "name": "partcarpel",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('partcarpel', size)"
+  },
+  {
+   "id": "art/partstigma",
+   "kind": "asset",
+   "set": "art",
+   "name": "partstigma",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('partstigma', size)"
+  },
+  {
+   "id": "art/partovary",
+   "kind": "asset",
+   "set": "art",
+   "name": "partovary",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('partovary', size)"
+  },
+  {
+   "id": "art/ribs",
+   "kind": "asset",
+   "set": "art",
+   "name": "ribs",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ribs', size)"
+  },
+  {
+   "id": "art/skeleton",
+   "kind": "asset",
+   "set": "art",
+   "name": "skeleton",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('skeleton', size)"
+  },
+  {
+   "id": "art/gutoesophagus",
+   "kind": "asset",
+   "set": "art",
+   "name": "gutoesophagus",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gutoesophagus', size)"
+  },
+  {
+   "id": "art/gutstomach",
+   "kind": "asset",
+   "set": "art",
+   "name": "gutstomach",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gutstomach', size)"
+  },
+  {
+   "id": "art/gutsmall",
+   "kind": "asset",
+   "set": "art",
+   "name": "gutsmall",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gutsmall', size)"
+  },
+  {
+   "id": "art/gutlarge",
+   "kind": "asset",
+   "set": "art",
+   "name": "gutlarge",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gutlarge', size)"
+  },
+  {
+   "id": "art/bodyorgans",
+   "kind": "asset",
+   "set": "art",
+   "name": "bodyorgans",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bodyorgans', size)"
+  },
+  {
+   "id": "art/partwindpipe",
+   "kind": "asset",
+   "set": "art",
+   "name": "partwindpipe",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('partwindpipe', size)"
+  },
+  {
+   "id": "art/partdiaphragm",
+   "kind": "asset",
+   "set": "art",
+   "name": "partdiaphragm",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('partdiaphragm', size)"
+  },
+  {
+   "id": "art/respiratory",
+   "kind": "asset",
+   "set": "art",
+   "name": "respiratory",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('respiratory', size)"
+  },
+  {
+   "id": "art/artery",
+   "kind": "asset",
+   "set": "art",
+   "name": "artery",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('artery', size)"
+  },
+  {
+   "id": "art/vein",
+   "kind": "asset",
+   "set": "art",
+   "name": "vein",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('vein', size)"
+  },
+  {
+   "id": "art/bloodvessels",
+   "kind": "asset",
+   "set": "art",
+   "name": "bloodvessels",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bloodvessels', size)"
+  },
+  {
+   "id": "art/sperm",
+   "kind": "asset",
+   "set": "art",
+   "name": "sperm",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sperm', size)"
+  },
+  {
+   "id": "art/sieve",
+   "kind": "asset",
+   "set": "art",
+   "name": "sieve",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sieve', size)"
+  },
+  {
+   "id": "art/funnel",
+   "kind": "asset",
+   "set": "art",
+   "name": "funnel",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('funnel', size)"
+  },
+  {
+   "id": "art/muddy",
+   "kind": "asset",
+   "set": "art",
+   "name": "muddy",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('muddy', size)"
+  },
+  {
+   "id": "art/particles",
+   "kind": "asset",
+   "set": "art",
+   "name": "particles",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('particles', size)"
+  },
+  {
+   "id": "art/rustynail",
+   "kind": "asset",
+   "set": "art",
+   "name": "rustynail",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('rustynail', size)"
+  },
+  {
+   "id": "art/earthcrust",
+   "kind": "asset",
+   "set": "art",
+   "name": "earthcrust",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earthcrust', size)"
+  },
+  {
+   "id": "art/earthmantle",
+   "kind": "asset",
+   "set": "art",
+   "name": "earthmantle",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earthmantle', size)"
+  },
+  {
+   "id": "art/earthcore",
+   "kind": "asset",
+   "set": "art",
+   "name": "earthcore",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earthcore', size)"
+  },
+  {
+   "id": "art/groundcrack",
+   "kind": "asset",
+   "set": "art",
+   "name": "groundcrack",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('groundcrack', size)"
+  },
+  {
+   "id": "art/erosion",
+   "kind": "asset",
+   "set": "art",
+   "name": "erosion",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('erosion', size)"
+  },
+  {
+   "id": "art/earthaxis",
+   "kind": "asset",
+   "set": "art",
+   "name": "earthaxis",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earthaxis', size)"
+  },
+  {
+   "id": "art/earthspin",
+   "kind": "asset",
+   "set": "art",
+   "name": "earthspin",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earthspin', size)"
+  },
+  {
+   "id": "art/forcemeter",
+   "kind": "asset",
+   "set": "art",
+   "name": "forcemeter",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('forcemeter', size)"
+  },
+  {
+   "id": "art/forcesbalanced",
+   "kind": "asset",
+   "set": "art",
+   "name": "forcesbalanced",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('forcesbalanced', size)"
+  },
+  {
+   "id": "art/forcesunbalanced",
+   "kind": "asset",
+   "set": "art",
+   "name": "forcesunbalanced",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('forcesunbalanced', size)"
+  },
+  {
+   "id": "art/magnetsattract",
+   "kind": "asset",
+   "set": "art",
+   "name": "magnetsattract",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('magnetsattract', size)"
+  },
+  {
+   "id": "art/magnetsrepel",
+   "kind": "asset",
+   "set": "art",
+   "name": "magnetsrepel",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('magnetsrepel', size)"
+  },
+  {
+   "id": "art/magneticfield",
+   "kind": "asset",
+   "set": "art",
+   "name": "magneticfield",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('magneticfield', size)"
+  },
+  {
+   "id": "art/refraction",
+   "kind": "asset",
+   "set": "art",
+   "name": "refraction",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('refraction', size)"
+  },
+  {
+   "id": "art/circuit",
+   "kind": "asset",
+   "set": "art",
+   "name": "circuit",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('circuit', size)"
+  },
+  {
+   "id": "art/circuitgap",
+   "kind": "asset",
+   "set": "art",
+   "name": "circuitgap",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('circuitgap', size)"
+  },
+  {
+   "id": "art/circuitseries",
+   "kind": "asset",
+   "set": "art",
+   "name": "circuitseries",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('circuitseries', size)"
+  },
+  {
+   "id": "art/circuitparallel",
+   "kind": "asset",
+   "set": "art",
+   "name": "circuitparallel",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('circuitparallel', size)"
+  },
+  {
+   "id": "art/energytransfer",
+   "kind": "asset",
+   "set": "art",
+   "name": "energytransfer",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('energytransfer', size)"
+  },
+  {
+   "id": "art/foodweb",
+   "kind": "asset",
+   "set": "art",
+   "name": "foodweb",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('foodweb', size)"
+  },
+  {
+   "id": "art/cyclearrows",
+   "kind": "asset",
+   "set": "art",
+   "name": "cyclearrows",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cyclearrows', size)"
+  },
+  {
+   "id": "art/stopwatch",
+   "kind": "asset",
+   "set": "art",
+   "name": "stopwatch",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stopwatch', size)"
+  },
+  {
+   "id": "art/gradcap",
+   "kind": "asset",
+   "set": "art",
+   "name": "gradcap",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gradcap', size)"
+  },
+  {
+   "id": "art/magnifier",
+   "kind": "asset",
+   "set": "art",
+   "name": "magnifier",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('magnifier', size)"
+  },
+  {
+   "id": "art/hotdrink",
+   "kind": "asset",
+   "set": "art",
+   "name": "hotdrink",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hotdrink', size)"
+  },
+  {
+   "id": "art/strawcup",
+   "kind": "asset",
+   "set": "art",
+   "name": "strawcup",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('strawcup', size)"
+  },
+  {
+   "id": "art/cogwheel",
+   "kind": "asset",
+   "set": "art",
+   "name": "cogwheel",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cogwheel', size)"
+  },
+  {
+   "id": "art/trireddown",
+   "kind": "asset",
+   "set": "art",
+   "name": "trireddown",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('trireddown', size)"
+  },
+  {
+   "id": "art/cricketbat",
+   "kind": "asset",
+   "set": "art",
+   "name": "cricketbat",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('cricketbat', size)"
+  },
+  {
+   "id": "art/football",
+   "kind": "asset",
+   "set": "art",
+   "name": "football",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('football', size)"
+  },
+  {
+   "id": "art/heartgreen",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartgreen",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartgreen', size)"
+  },
+  {
+   "id": "art/heartblue",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartblue",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartblue', size)"
+  },
+  {
+   "id": "art/heartyellow",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartyellow",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartyellow', size)"
+  },
+  {
+   "id": "art/heartorange",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartorange",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartorange', size)"
+  },
+  {
+   "id": "art/heartpurple",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartpurple",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartpurple', size)"
+  },
+  {
+   "id": "art/heartpink",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartpink",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartpink', size)"
+  },
+  {
+   "id": "art/heartgrey",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartgrey",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartgrey', size)"
+  },
+  {
+   "id": "art/heartblack",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartblack",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartblack', size)"
+  },
+  {
+   "id": "art/diamondblue",
+   "kind": "asset",
+   "set": "art",
+   "name": "diamondblue",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('diamondblue', size)"
+  },
+  {
+   "id": "art/diamondorange",
+   "kind": "asset",
+   "set": "art",
+   "name": "diamondorange",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('diamondorange', size)"
+  },
+  {
+   "id": "art/pickaxe",
+   "kind": "asset",
+   "set": "art",
+   "name": "pickaxe",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pickaxe', size)"
+  },
+  {
+   "id": "art/housefly",
+   "kind": "asset",
+   "set": "art",
+   "name": "housefly",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('housefly', size)"
+  },
+  {
+   "id": "art/computermouse",
+   "kind": "asset",
+   "set": "art",
+   "name": "computermouse",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('computermouse', size)"
+  },
+  {
+   "id": "art/panbalance",
+   "kind": "asset",
+   "set": "art",
+   "name": "panbalance",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('panbalance', size)"
   },
   {
    "id": "art/arrowleft",

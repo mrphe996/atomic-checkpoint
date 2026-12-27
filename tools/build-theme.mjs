@@ -151,7 +151,7 @@ html.theme-oak #splash .sp-in{color:#222}
 // resolve the :root colour variables to literals, so each use can take the right light / dark role
 let all = css + extra;
 const root = {}; for (const m of all.matchAll(/:root\{([^}]*)\}/g)) for (const d of m[1].split(';')) { const k = d.indexOf(':'); if (k > 0) root[d.slice(0, k).trim()] = d.slice(k + 1).trim(); }
-for (let i = 0; i < 4; i++) all = all.replace(/var\((--[a-z0-9]+)\)/g, (m, n) => (root[n] != null ? root[n] : m));
+for (let i = 0; i < 4; i++) all = all.replace(/var\((--[a-z0-9]+)(?:,\s*#[0-9a-fA-F]{3,6})?\)/g, (m, n) => (root[n] != null ? root[n] : m));   // also var(--muted,#556377): the fallback is never used, and those words stayed dark grey in dark mode
 all = all.replace(/#([0-9a-fA-F])([0-9a-fA-F])([0-9a-fA-F])\b(?![0-9a-fA-F])/g, (m, r, g, b) => ('#' + r + r + g + g + b + b).toUpperCase());   // #222 → #222222 so short colours are themed too
 all = T.declText(all);
 const dark = `
@@ -166,6 +166,7 @@ html.dark .fig *{color:#222}
 html.dark img.thumb,html.dark video{filter:brightness(.92)}
 html.dark .card,html.dark .modal{box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.35)}
 html.dark ::placeholder{color:#8F959E}
+html.dark .chft b{color:#ECEBE7}
 html.dark input[type=checkbox],html.dark input[type=radio]{accent-color:#9CC2FF}
 html.dark .drow b{color:#9CC2FF!important}
 html.dark .qbbar{background:rgba(31,35,41,.95)}

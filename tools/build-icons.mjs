@@ -27,7 +27,7 @@ export const GLYPHS = {
   '📧': 'mail', '📐': 'ruler-2', '🔬': 'microscope', '◎': 'topology-star-3', '☀️': 'sun', '🌙': 'moon', '👉': 'hand-finger-right',
   '💪': 'barbell', '○': 'circle', '◯': 'circle', '☐': 'square', '▣': 'square-dot', '📊': 'chart-bar', '📈': 'chart-line',
   '🎲': 'dice', '👤': 'user', '💓': 'heartbeat', '🐢': 'snail',
-  '🟢': ['circle*', '#287C34'], '🟡': ['circle*', '#E0A800'], '🔴': ['circle*', '#DD0035'], '⚫': ['circle*', '#222222'],
+  // 🟢 🟡 🔴 ⚫ are left to web/emoji-art.js: as the icon 'circle' all four became the same red ring
 };
 
 // Unit (topic) icons by stage. Stages 16–19 = Maths (stage + 10).

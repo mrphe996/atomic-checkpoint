@@ -64,6 +64,7 @@ test('the browser never writes the word null on a page (HINT-NULL-01)', () => { 
     while ((m = re.exec(t))) { let d = 0, str = null, top = ''; for (let i = re.lastIndex; i < t.length; i++) { const c = t[i]; if (str) { if (c === '\\') i++; else if (c === str) str = null; continue; } if ('\'"`'.includes(c)) { str = c; continue; } if ('([{'.includes(c)) d++; else if (')]}'.includes(c)) { if (!d) break; d--; } else if (!d) top += c; }
       if (/: ?null\b/.test(top) && !/\.\.\./.test(top)) bad.push(f + ':' + t.slice(0, m.index).split('\n').length); } }
   assert.deepEqual(bad, []);
+  assert.match(fs.readFileSync(path.join(ROOT, 'web/admin.js'), 'utf8'), /box\.append\(\.\.\.\[\]\.concat\(kids\)\.filter\(/, 'the tabs of the admin page are lists with optional parts');
 });
 
 test('a calculation in a number box is not read as a number, a decimal comma is (MARKER-TIMES-01, MARKER-COMMA-01)', () => {

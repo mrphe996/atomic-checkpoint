@@ -55,6 +55,7 @@ window.CamDocs = (function () {
 .cd-inl{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin:1mm 0;font-size:11.5pt}.cd-inl>div{display:flex;align-items:baseline;gap:1.5mm;white-space:nowrap}.cd-inl em{flex:1;min-width:18mm;border-bottom:.6pt dotted #222}
 .pcprint.young .pcprompt,.pcprint.young .cd-order,.pcprint.young .cd-match{font-size:15pt;line-height:1.55}.pcprint.young .pcfig img{width:108mm;max-width:100%}.pcprint.young .cd-ansl{font-size:13pt}.pcprint.young .pcq .pctotal{display:none}.pcprint.ms.young .pcfoot{margin-top:2mm;padding-top:1mm}.pcprint.ms.young .pcfverify{margin:2mm 0 1mm;padding:1mm 4mm}.pcprint.ms.young .pcfbox ul{margin-bottom:0}.pcprint.ms.young .pcfront{padding-bottom:2mm;margin-bottom:2mm}.pcprint.ms.young .pcfoot b,.pcprint.ms.young .pcfoot b+span{display:none}.pcprint.s1 .cd-ansl{font-size:15pt}.cd-wbox.long{width:46mm}.pcprint.young .pcqn,.pcprint.young .pcpl{font-size:14pt;padding-top:.6mm}.pcprint.young .pclines i{height:12mm}
 .cd-wbox{display:inline-block;width:15mm;height:11mm;border:1pt solid #222;border-radius:1.5mm;vertical-align:middle;margin:0 1mm}.cd-order{display:flex;flex-wrap:wrap;gap:4mm 7mm;margin:3mm 0}.cd-order span{display:inline-flex;align-items:center;gap:2mm}
+.cd-pairs{border-collapse:collapse;margin:1mm 0;font-size:11.5pt}.cd-pairs td{padding:1.4mm 0;vertical-align:middle}.cd-pairs td:first-child{text-align:right}.cd-pairs td:nth-child(2){width:26mm}
 .cd-match{display:flex;justify-content:space-between;width:140mm;max-width:100%;margin:2mm 0}.cd-match p{display:flex;align-items:center;gap:4mm;height:21mm;margin:0}.cd-match>div:first-child p{justify-content:flex-end}.cd-match i{width:2.6mm;height:2.6mm;border-radius:50%;background:#222;flex:none}.cd-thing{height:20mm;width:20mm}.pcprint.young .cd-ring{gap:5mm 12mm;margin:3mm 0;font-size:16pt;align-items:center}.pcprint.young .pcmstab td,.pcprint.young .pcmstab th,.pcprint.young .pctable td,.pcprint.young .pctable th{font-size:14pt;height:11mm}.pcprint.s1 .pcprompt,.pcprint.s1 .cd-order,.pcprint.s1 .cd-match{font-size:18pt}.pcprint.ms.young .pcmstab td{font-size:10pt;height:auto}
 .cd-star{display:block;font-size:10pt;line-height:1;margin-top:1mm}
 .cd-ring{display:flex;flex-wrap:wrap;gap:3mm 9mm;margin:1mm 0 2mm;font-size:11.5pt}
@@ -85,6 +86,9 @@ window.CamDocs = (function () {
 .cd-self{list-style:none;padding:0;margin:1mm 0}.cd-self li{display:flex;gap:2.5mm;margin:0 0 1.2mm;align-items:baseline}
 .cd-cmd{width:100%}.cd-cmd td:first-child{font-weight:600;width:24%}
 .cd-page .katex{font-size:1.1em}.cd-page td,.cd-page p,.cd-page li{overflow-wrap:anywhere}.cd-page .katex{overflow-wrap:normal}   /* long words may break; maths never: KaTeX's min-content .base would break between every glyph (DOCS-MATH-01) */.cd-page .pcmstab .katex{font-size:1.2em}   /* the mark-scheme table is 14 px: its scripts (°, powers) stay at 8 pt or more */.cd-page .katex .root .sizing{font-size:.75em!important}   /* the ∛ index: KaTeX's 0.5 em would print at 5.8 pt (DOCS-CUBEROOT-01) */
+/* an End of Unit or Unit Test paper looked at on a phone: one column, shorter answer lines, statements that wrap (the A4 paper itself is drawn by the print rules) */
+@media screen and (max-width:700px){.pcprint .cd-ansl{white-space:normal}.pcprint .cd-ansl em{min-width:20mm}.pcprint .cd-inl{grid-template-columns:1fr}.pcprint .cd-inl>div{white-space:normal}.pcprint .cd-opts.two{grid-template-columns:1fr}
+  .pcprint .pcfill td,.pcprint .pcfill th{white-space:normal;min-width:0;padding:5px}.pcprint .cd-ring{gap:3mm 6mm}.pcprint .cd-match{gap:3mm}.pcprint .cd-match p{gap:2mm}.pcprint .cd-pairs td:nth-child(2){width:10mm}}
 @media print{.cd-doc{display:block;gap:0}.cd-page.cd-page{box-shadow:none;margin:0;break-after:page}.cd-page.cd-page:last-child{break-after:auto}
   .cd-page,.cd-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
@@ -148,10 +152,11 @@ window.CamDocs = (function () {
         out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, h('th', {}, ''), cols.map(c => rich(c, 'th'))), q.rows.map(r => h('tr', {}, rich(r.l, 'th'), cols.map(() => h('td')))))); break; }
       case 'table': out.push(h('table', { class: 'pcmstab pcfill cd-ws' }, h('tr', {}, q.head.map(c => rich(c, 'th'))), q.rows.map(r => h('tr', {}, r.map(c => c && typeof c === 'object' ? h('td') : rich(c, 'td')))))); break;
       case 'order': out.push(rich('Number the boxes 1–' + q.items.length + '.', 'p', { class: 'cd-small' }), h('ul', { class: 'cd-opts' }, shuffle(q.items, 'p' + q.id).map(t => h('li', {}, h('span', { class: 'cd-box' }), rich(t))))); break;
-      case 'match': { const rs = shuffle(q.pairs.map(p => p.r), 'p' + q.id);
-        out.push(h('table', { class: 'cd-match' }, q.pairs.map((p, i) => h('tr', {}, rich(p.l + '   •', 'td'), h('td', { style: 'width:14mm;border:0' }), rich('•   ' + 'ABCDEFGH'[i] + '  ' + rs[i], 'td'))))); break; }
-      case 'label': { const keys = Object.keys(q.spots || {});
-        out.push(rich('Labels: ' + shuffle(Object.values(q.spots), 'p' + q.id).join(' · '), 'p', { class: 'cd-small' }), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm' }, keys.map((k, i) => h('div', {}, `${i + 1}. `, h('span', { class: 'cd-ansl', style: 'display:inline' }, h('em', { style: 'min-width:50mm' })))))); break; }
+      // a Unit Test paper reaches the browser without its keys: lefts / rights and anchors / labels stand for pairs and spots (GradeCore.stripKeys)
+      case 'match': { const ls = q.pairs ? q.pairs.map(p => p.l) : q.lefts, rs = q.pairs ? shuffle(q.pairs.map(p => p.r), 'p' + q.id) : q.rights;
+        out.push(h('table', { class: 'cd-pairs' }, ls.map((l, i) => h('tr', {}, rich(l + '   •', 'td'), h('td'), rich('•   ' + 'ABCDEFGH'[i] + '  ' + rs[i], 'td'))))); break; }
+      case 'label': { const keys = q.anchors || Object.keys(q.spots || {});
+        out.push(rich('Labels: ' + (q.labels || shuffle(Object.values(q.spots || {}), 'p' + q.id)).join(' · '), 'p', { class: 'cd-small' }), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm' }, keys.map((k, i) => h('div', {}, `${i + 1}. `, h('span', { class: 'cd-ansl', style: 'display:inline' }, h('em', { style: 'min-width:50mm' })))))); break; }
       case 'scale': out.push(ansLine('Reading', 'unit')); break;
       case 'graph': if (q.table_rows) out.push(h('table', { class: 'pctable' }, h('tr', {}, rich(q.x.label, 'th'), rich(q.y.label, 'th')), q.table_rows.map(r => h('tr', {}, rich(r[0], 'td'), rich(r[1], 'td')))));
         out.push(h('div', { class: 'cd-graph', 'data-grid': '1', html: q.x && q.y && q.x.step && q.y.step ? axes(q.x, q.y) : grid(22, 14) }));
@@ -388,7 +393,7 @@ window.CamDocs = (function () {
   const readable = a => { if (!isPattern(a)) return typeof a === 'number' ? fmt(a) : String(a);
     const t = String(a).replace(/^\/\^?|\$?\/[a-z]*$/g, '').replace(/\\s[*?]/g, '').replace(/\\s\+?/g, ' ').replace(/(\\.|[^\\])\?/g, '').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim();
     return /[()[\]|{}*?^$\\]/.test(t) || !t ? '' : fmt(t); };
-  const tableAnswer = q => q.rows.map(r => r.map(c => c && typeof c === 'object' ? `[${[].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working'}]` : c).join(' | ')).join(' ; ');
+  const tableAnswer = q => GradeCore.tableText(q.rows, c => c && typeof c === 'object' ? [].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working' : null);
   const answerOf = (q, maths) => { const a = (q.type === 'table' ? tableAnswer(q) : window.GradeCore ? GradeCore.answerText(q) : '').replace(/\.: /g, ': '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
   function mistakesOf(q) {
     const out = (q.errs || []).filter(e => e.fb).map(e => `${typeof e.v === 'number' ? fmt(window.GradeCore ? GradeCore.numShow(e.v) : e.v) : q.type === 'expr' ? fmt(e.v) : e.v} – ${e.fb}`);   // numShow: a recurring err (17/12) prints as a fraction, not 1.4166666666666667
