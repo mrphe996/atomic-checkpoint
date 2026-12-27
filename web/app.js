@@ -4194,8 +4194,7 @@
       if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [el('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, `📖 Lesson ${s.id} with check questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: null, poster: (s.lv || {}).poster || null }), load = () => { if (s.lv) setVideo(vid, s.lv); }, gone = pageRetry(vid, load, 'film'); load();
-      const vbox = el('div', {}, vid); coverFilm(vid, vbox, s, true);
-      detail.append(el('div', { class: 'cmvid' }, vbox, gone), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
+      detail.append(el('div', { class: 'cmvid' }, vid, gone), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       if (!st) return;
       if (lock) { detail.append(el('p', { class: 'muted' }, '🔒 Questions for this topic open after: ' + lock.reason)); return; }
       const pool = s.req.concat(s.prac).filter(q => !(st.items[q.id] || {}).done); const qs = (pool.length ? pool : s.req).slice(0, 3);
@@ -4392,7 +4391,7 @@
     const card = el('div', { class: 'card lp-demo', id: 'courseDemo' }, el('p', { class: 'muted', style: 'padding:28px', role: 'status' }, 'Loading the lesson…')); host.append(card);
     (async () => {
       const idx = await (await fetch(`content/stage${g}.json`)).json(), u = idx.units.find(x => x.ready); if (!u) throw new Error('none');
-      const d = await (await fetch(`content/${u.id}.json`)).json(), s = d.sections.find(x => x.id === u.n + '.1') || d.sections[0], V = s.lv ? { src: await videoUrl(s.lv), poster: s.lv.poster } : {};
+      const d = await (await fetch(`content/${u.id}.json`)).json(), s = [d.sections.find(x => x.id === u.n + '.1'), ...d.sections].find(x => x && !((x.lv || {}).cover || {}).of), V = s.lv ? { src: await videoUrl(s.lv), poster: s.lv.poster } : {};
       const qs = (s.req || []).concat(s.prac || []).filter(q => !['say', 'explain', 'para', 'steps'].includes(q.type) && !q.teacher && !JSON.stringify(q).includes('"audio"')).slice(0, 3);
       sub.textContent = `A real lesson from Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}, Unit ${u.n}: ${u.t}. Watch it and try the practice questions.`;
       const panel2 = el('div', { class: 'lp-panel' }), nav2 = el('nav', { class: 'lp-steps', 'aria-label': 'Preview steps' });
@@ -4408,7 +4407,7 @@
           el('span', { class: 'lp-dot' + (cur ? ' cur' : '') }, lock ? '🔒' : String(i + 1)), el('span', {}, el('b', {}, t), el('br'), el('small', {}, dsc)))); });
         if (D2.step === 'watch') {
           const w = el('div', { class: 'lp-watch' });
-          if (V.src) { const v = el('video', { src: V.src, poster: V.poster || null, controls: true, playsinline: true, preload: 'metadata', class: 'lp-video', 'aria-label': `Lesson video: ${s.title}` }), box = el('div', { class: 'lp-screen' }, v); coverFilm(v, box, s, true); w.append(box); }
+          if (V.src) w.append(el('div', { class: 'lp-screen' }, el('video', { src: V.src, poster: V.poster || null, controls: true, playsinline: true, preload: 'metadata', class: 'lp-video', 'aria-label': `Lesson video: ${s.title}` })));
           else if (s.lesson) w.append(el('div', { class: 'lp-lesson' }, ...s.lesson.filter(b => ['hook', 'idea', 'recall', 'method'].includes(b.k)).slice(0, 3).map(b => el('div', { class: 'lp-lb' }, el('b', {}, b.t), ...(b.p || []).slice(0, 3).map(t => el('p', { html: lpMd(t) }))))));
           else w.append(el('p', {}, s.title), s.lv ? el('p', { class: 'muted' }, 'The film did not load here. Open the lesson to try again.') : '');
           w.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This is the first topic of the course.'),
