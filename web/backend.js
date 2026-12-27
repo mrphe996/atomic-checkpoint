@@ -59,8 +59,8 @@
     }
     const roadmapAll = () => { if (!D.roadmap) { D.roadmap = [['One stage per learner, with subject plans', 'Choose your stage when you sign up, then one subject or the whole stage. The next stage opens when 70% of your practice and Unit Tests are done.', 'released', 'November 2026', 'Account'],
           ['Primary Mathematics: deeper lessons', 'Every Stage 3–6 lesson now explains why each method works, with a worked example, a method box and reasoning questions.', 'released', 'November 2026', 'Mathematics'],
-          ['Online payment', 'Pay for a subject or a whole stage by card and other local methods.', 'building', 'December 2026', 'Account'],
-          ['Weekly report for parents', 'A short email each week: time spent, lessons finished and Unit Test results.', 'planned', 'January 2027', 'Parents']].map(([title, body, status, target, tag], i) => ({ id: i + 1, title, body, status, target, tag, sort: (i + 1) * 10, published: true })); }
+          ['Online payment', 'Pay for a subject or a whole stage by bank transfer with a QR code.', 'released', 'December 2026', 'Account'],
+          ['Weekly report for parents', 'A short email each week: time spent, lessons finished and Unit Test results.', 'released', 'December 2026', 'Parents']].map(([title, body, status, target, tag], i) => ({ id: i + 1, title, body, status, target, tag, sort: (i + 1) * 10, published: true })); }
       return D.roadmap.slice().sort((a, b) => a.sort - b.sort); };
 
     // ---- schools (same rules as supabase/functions/org/org.js and the org_* RPCs)

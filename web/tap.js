@@ -15,7 +15,7 @@
     a.play().catch(fin);
   });
   // silent rooms and their Unit Tests: the device reads the question when asked, then the answers that are words
-  const readAloud = q => QE.speak([String((q.tap || {}).show || q.prompt).replace(/@[a-z0-9]+/g, ' ')].concat((q.options || []).filter(x => !x.e).map(x => x.t)).join('. '));
+  const voiceQ = q => QE.speak([String((q.tap || {}).show || q.prompt).replace(/@[a-z0-9]+/g, ' ')].concat((q.options || []).filter(x => !x.e).map(x => x.t)).join('. '));
   const pic = (e, size = 150) => (Art.thing || Art.svg)(String(e || '').replace(/^@/, ''), size);
   // the scene of a recording (who is talking, where): library pictures on a little stage above the answers; never the answer itself
   const scene = t => t.scene && t.scene.length ? `<div class="tp-scene" aria-hidden="true"><span class="tp-ear">${pic("headphones", 48)}</span><div class="tp-cast">${t.scene.map(n => pic(n, 110)).join('')}</div></div>` : '';
@@ -118,7 +118,7 @@
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
-      room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) readAloud(q); else prompt(); };
+      room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(); };
       const tv = room().querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
       const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
       mine = null; prompt(first);
@@ -294,7 +294,7 @@
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
     letters(box);
     if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); queueMicrotask(() => fit(fb)); }   // measured once the page holds the card
-    const speak = async () => { if (silent()) return readAloud(q); await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
+    const speak = async () => { if (silent()) return voiceQ(q); await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
     box.querySelector('.spk').onclick = speak;
     const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => { box.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); pick(+b.dataset.i); });
