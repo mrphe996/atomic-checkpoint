@@ -60,3 +60,7 @@ The rows stand in `content/authoring/practice_why.py` (Practice) and `film_why.p
 ## Options of a multiple-choice question
 The right answer must not stand out: it is the longest option in about one question of three or four (`length` = characters). Take reasons nobody asked for out of
 the right one, or give the wrong ones the reason a learner with that mistake would give. A change of an option keeps its feedback true.
+
+Every wrong option has a sentence of its own that says what is wrong with it (5 to 16 words, true by itself, no verdict in front, no dash), and it does not give the
+right option away, because the learner has one more try. Write these sentences before the second reader comes: saying why an option is wrong shows faults of a question that
+solving it does not show. The two practices for gaps take a question out of the reserve only when it has an explanation.

@@ -3202,8 +3202,8 @@
   "pages": 33,
   "dir": "media/books/s7u03/",
   "ext": "webp",
-  "pdf": "media/books/s7u03.pdf?v=4b9fe5e489",
-  "v": "4b9fe5e489",
+  "pdf": "media/books/s7u03.pdf?v=392f8e4bb0",
+  "v": "392f8e4bb0",
   "secs": {
    "3.1": [
     2,
@@ -3303,8 +3303,8 @@
   "pages": 38,
   "dir": "media/books/s7u06/",
   "ext": "webp",
-  "pdf": "media/books/s7u06.pdf?v=ca1fe9db7c",
-  "v": "ca1fe9db7c",
+  "pdf": "media/books/s7u06.pdf?v=6f09bfb899",
+  "v": "6f09bfb899",
   "secs": {
    "6.1": [
     2,
@@ -3381,8 +3381,8 @@
   "pages": 23,
   "dir": "media/books/s7u08/",
   "ext": "webp",
-  "pdf": "media/books/s7u08.pdf?v=7c451d894d",
-  "v": "7c451d894d",
+  "pdf": "media/books/s7u08.pdf?v=516756c0c5",
+  "v": "516756c0c5",
   "secs": {
    "8.1": [
     2,
@@ -3416,8 +3416,8 @@
   "pages": 24,
   "dir": "media/books/s7u09/",
   "ext": "webp",
-  "pdf": "media/books/s7u09.pdf?v=d4e955252e",
-  "v": "d4e955252e",
+  "pdf": "media/books/s7u09.pdf?v=72154ed89d",
+  "v": "72154ed89d",
   "secs": {
    "9.1": [
     2,
@@ -3710,13 +3710,13 @@
   }
  },
  "s8u04": {
-  "read": "9b9e7e75ad",
+  "read": "7934b195ee",
   "title": "Camday Science Stage 8 · Unit 4: The Structure of an Atom",
   "pages": 17,
   "dir": "media/books/s8u04/",
   "ext": "webp",
-  "pdf": "media/books/s8u04.pdf?v=2647747512",
-  "v": "2647747512",
+  "pdf": "media/books/s8u04.pdf?v=a267352a5e",
+  "v": "a267352a5e",
   "secs": {
    "4.1": [
     2,
@@ -3835,8 +3835,8 @@
   "pages": 23,
   "dir": "media/books/s8u08/",
   "ext": "webp",
-  "pdf": "media/books/s8u08.pdf?v=5790197139",
-  "v": "5790197139",
+  "pdf": "media/books/s8u08.pdf?v=d939f92c68",
+  "v": "d939f92c68",
   "secs": {
    "8.1": [
     2,
@@ -3948,8 +3948,8 @@
   "pages": 17,
   "dir": "media/books/s8u11/",
   "ext": "webp",
-  "pdf": "media/books/s8u11.pdf?v=1896486afb",
-  "v": "1896486afb",
+  "pdf": "media/books/s8u11.pdf?v=12fff68df8",
+  "v": "12fff68df8",
   "secs": {
    "11.1": [
     2,
@@ -4037,8 +4037,8 @@
   "pages": 20,
   "dir": "media/books/s8u14/",
   "ext": "webp",
-  "pdf": "media/books/s8u14.pdf?v=cf430c49c7",
-  "v": "cf430c49c7",
+  "pdf": "media/books/s8u14.pdf?v=e6cbbc1d87",
+  "v": "e6cbbc1d87",
   "secs": {
    "14.1": [
     2,
@@ -4095,8 +4095,8 @@
   "pages": 11,
   "dir": "media/books/s9u02/",
   "ext": "webp",
-  "pdf": "media/books/s9u02.pdf?v=eff09507b2",
-  "v": "eff09507b2",
+  "pdf": "media/books/s9u02.pdf?v=d3309c8d84",
+  "v": "d3309c8d84",
   "secs": {
    "2.1": [
     2,
@@ -4157,8 +4157,8 @@
   "pages": 16,
   "dir": "media/books/s9u04/",
   "ext": "webp",
-  "pdf": "media/books/s9u04.pdf?v=2e26657a3a",
-  "v": "2e26657a3a",
+  "pdf": "media/books/s9u04.pdf?v=a5d3bac025",
+  "v": "a5d3bac025",
   "secs": {
    "4.1": [
     2,
@@ -4304,8 +4304,8 @@
   "pages": 18,
   "dir": "media/books/s9u09/",
   "ext": "webp",
-  "pdf": "media/books/s9u09.pdf?v=5d74bd5f7b",
-  "v": "5d74bd5f7b",
+  "pdf": "media/books/s9u09.pdf?v=817ac85c6f",
+  "v": "817ac85c6f",
   "secs": {
    "9.1": [
     2,
@@ -4405,8 +4405,8 @@
   "pages": 25,
   "dir": "media/books/s9u12/",
   "ext": "webp",
-  "pdf": "media/books/s9u12.pdf?v=816a1a5441",
-  "v": "816a1a5441",
+  "pdf": "media/books/s9u12.pdf?v=9437ef1831",
+  "v": "9437ef1831",
   "secs": {
    "12.1": [
     2,
@@ -4444,8 +4444,8 @@
   "pages": 22,
   "dir": "media/books/s9u13/",
   "ext": "webp",
-  "pdf": "media/books/s9u13.pdf?v=f76c155d4f",
-  "v": "f76c155d4f",
+  "pdf": "media/books/s9u13.pdf?v=b138264082",
+  "v": "b138264082",
   "secs": {
    "13.1": [
     2,
@@ -6165,8 +6165,8 @@
   "pages": 28,
   "dir": "media/books/s3u02/",
   "ext": "webp",
-  "pdf": "media/books/s3u02.pdf?v=b97592a830",
-  "v": "b97592a830",
+  "pdf": "media/books/s3u02.pdf?v=c881d53038",
+  "v": "c881d53038",
   "secs": {
    "2.1": [
     2,
@@ -6239,8 +6239,8 @@
   "pages": 21,
   "dir": "media/books/s3u04/",
   "ext": "webp",
-  "pdf": "media/books/s3u04.pdf?v=cec8469544",
-  "v": "cec8469544",
+  "pdf": "media/books/s3u04.pdf?v=4c8a792330",
+  "v": "4c8a792330",
   "secs": {
    "4.1": [
     2,
@@ -6274,8 +6274,8 @@
   "pages": 27,
   "dir": "media/books/s3u05/",
   "ext": "webp",
-  "pdf": "media/books/s3u05.pdf?v=345bb1a662",
-  "v": "345bb1a662",
+  "pdf": "media/books/s3u05.pdf?v=6b9aeebca7",
+  "v": "6b9aeebca7",
   "secs": {
    "5.1": [
     2,
@@ -6453,8 +6453,8 @@
   "pages": 20,
   "dir": "media/books/s4u04/",
   "ext": "webp",
-  "pdf": "media/books/s4u04.pdf?v=dd536804e7",
-  "v": "dd536804e7",
+  "pdf": "media/books/s4u04.pdf?v=a7f283adb8",
+  "v": "a7f283adb8",
   "secs": {
    "4.1": [
     2,
@@ -6531,8 +6531,8 @@
   "pages": 28,
   "dir": "media/books/s4u06/",
   "ext": "webp",
-  "pdf": "media/books/s4u06.pdf?v=819b5a2195",
-  "v": "819b5a2195",
+  "pdf": "media/books/s4u06.pdf?v=eccd8e971f",
+  "v": "eccd8e971f",
   "secs": {
    "6.1": [
     2,
@@ -6570,8 +6570,8 @@
   "pages": 24,
   "dir": "media/books/s5u01/",
   "ext": "webp",
-  "pdf": "media/books/s5u01.pdf?v=263b5fa20c",
-  "v": "263b5fa20c",
+  "pdf": "media/books/s5u01.pdf?v=9790cfc1cb",
+  "v": "9790cfc1cb",
   "secs": {
    "1.1": [
     2,
@@ -6675,8 +6675,8 @@
   "pages": 13,
   "dir": "media/books/s5u04/",
   "ext": "webp",
-  "pdf": "media/books/s5u04.pdf?v=aa53575a0b",
-  "v": "aa53575a0b",
+  "pdf": "media/books/s5u04.pdf?v=36e14b42fc",
+  "v": "36e14b42fc",
   "secs": {
    "4.1": [
     2,
@@ -6702,8 +6702,8 @@
   "pages": 35,
   "dir": "media/books/s5u05/",
   "ext": "webp",
-  "pdf": "media/books/s5u05.pdf?v=ff9f8eb28b",
-  "v": "ff9f8eb28b",
+  "pdf": "media/books/s5u05.pdf?v=8aa871e2ce",
+  "v": "8aa871e2ce",
   "secs": {
    "5.1": [
     2,
@@ -6780,8 +6780,8 @@
   "pages": 27,
   "dir": "media/books/s6u01/",
   "ext": "webp",
-  "pdf": "media/books/s6u01.pdf?v=d4eda26d5f",
-  "v": "d4eda26d5f",
+  "pdf": "media/books/s6u01.pdf?v=f19360d267",
+  "v": "f19360d267",
   "secs": {
    "1.1": [
     2,
@@ -6850,8 +6850,8 @@
   "pages": 22,
   "dir": "media/books/s6u03/",
   "ext": "webp",
-  "pdf": "media/books/s6u03.pdf?v=6ab2f5fca1",
-  "v": "6ab2f5fca1",
+  "pdf": "media/books/s6u03.pdf?v=4b3154b131",
+  "v": "4b3154b131",
   "secs": {
    "3.1": [
     2,
@@ -6885,8 +6885,8 @@
   "pages": 14,
   "dir": "media/books/s6u04/",
   "ext": "webp",
-  "pdf": "media/books/s6u04.pdf?v=c8fa7a1197",
-  "v": "c8fa7a1197",
+  "pdf": "media/books/s6u04.pdf?v=79ddcdafc0",
+  "v": "79ddcdafc0",
   "secs": {
    "4.1": [
     2,
@@ -6912,8 +6912,8 @@
   "pages": 27,
   "dir": "media/books/s6u05/",
   "ext": "webp",
-  "pdf": "media/books/s6u05.pdf?v=218609a67f",
-  "v": "218609a67f",
+  "pdf": "media/books/s6u05.pdf?v=5c56301a56",
+  "v": "5c56301a56",
   "secs": {
    "5.1": [
     2,
@@ -6947,8 +6947,8 @@
   "pages": 18,
   "dir": "media/books/s6u06/",
   "ext": "webp",
-  "pdf": "media/books/s6u06.pdf?v=a6c89dc999",
-  "v": "a6c89dc999",
+  "pdf": "media/books/s6u06.pdf?v=ef9c8f9329",
+  "v": "ef9c8f9329",
   "secs": {
    "6.1": [
     2,
