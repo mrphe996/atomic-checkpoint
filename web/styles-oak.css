@@ -3627,6 +3627,7 @@ html.dark img.thumb,html.dark video{filter:brightness(.92)}
 html.dark .card,html.dark .modal{box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.35)}
 html.dark ::placeholder{color:#8F959E}
 html.dark .chft b{color:#ECEBE7}
+html.dark .btn.gold:not(:disabled),html.dark .pcfab,html.dark .toast,html.dark .xptoast,html.dark .gchip,html.dark .avatar,html.dark .lvx-badge,html.dark .bigplay,html.dark .lp-play,html.dark .lstn-play,html.dark .lstep.now button,html.dark .wizbar li.on span,html.dark .opentag,html.dark .su-tag,html.dark .lp-picktag,html.dark .pctag,html.dark .pccgo.buy{--b-FFE555:#FFE555;--t-222222:#222222;--t-000000:#000000;color:#222222}   /* the yellow of Camday stays yellow */
 html.dark input[type=checkbox],html.dark input[type=radio]{accent-color:#9CC2FF}
 html.dark .drow b{color:#9CC2FF!important}
 html.dark .qbbar{background:rgba(31,35,41,.95)}
