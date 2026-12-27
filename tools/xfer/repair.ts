@@ -1,6 +1,6 @@
 // One-off function `pack-repair` (27 Dec 2026, third use): public words of Unit Test questions that changed in web/content also change in the sealed pack, so a solution shows the words of the question.
 // WORDS = [unit, question, old words, new words]; only these words are replaced, never a key. do=look says how often each was found and which questions of the units still differ from web/content at COMMIT; do=write backs the pack up and writes it.
-// Deployed as the import of this file at a commit and globalThis.ONCE = '<random word>'; every call carries the word in the header x-once and goes through net.http_post in the database. Then a 410 stub.
+// Deployed as three imports: set.ts (globalThis.ONCE = '<random word>', COMMIT, NEW), _shared/grade-core.js at the commit (the server cannot load a module that is not in the deployed text) and this file at the commit; every call carries the word in the header x-once and goes through net.http_post in the database. Then a 410 stub.
 // deno-lint-ignore-file no-explicit-any
 const WORDS: [string, string, string, string][] = [
   ["stage5-unit02", "p5u02v3Aq13", "Ruby tapped bottles filled with different amounts of water.", "Ruby blew across the top of bottles filled with different amounts of water."],
@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
     }
     for (const [u, id] of NOFIG) { const q = all(U[u].papers).find((x) => x.id === id), n = q?.fig ? 1 : 0; if (n) delete q.fig; (found[id] = found[id] || []).push(q ? n : -1); changed += n; }
     for (const u in NEW) for (const id in NEW[u]) for (const P of Object.values(U[u].papers) as any[]) { const i = Array.isArray(P) ? P.findIndex((x) => x.id === id) : -1; if (i >= 0) { const n = JSON.stringify(P[i]) === JSON.stringify(NEW[u][id]) ? 0 : 1; P[i] = NEW[u][id]; found[id] = [n]; changed += n; } }
-    await import(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${(globalThis as any).COMMIT}/supabase/functions/_shared/grade-core.js`); const G = (globalThis as any).GradeCore, flat = (o: any): string => JSON.stringify(o, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
+    const G = (globalThis as any).GradeCore, flat = (o: any): string => JSON.stringify(o, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
     const differ: string[] = [], pub = (q: any) => JSON.stringify([q.prompt, q.ctx || '', (q.options || []).map((o: any) => o.t)]);
     for (const u of new Set([...WORDS.map((w) => w[0]), ...NOFIG.map((w) => w[0]), ...Object.keys(NEW)])) { const c = await (await fetch(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${(globalThis as any).COMMIT}/web/content/${u}.json`)).json();
       for (const q of all(c.tests)) { const p = all(U[u].papers).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || NEW[u]?.[q.id] && flat(G.stripKeys(p)) !== flat(q)) differ.push(q.id); } }
