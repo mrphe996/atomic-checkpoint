@@ -61,13 +61,13 @@ with sync_playwright() as p:
     # 4 balloon: pop the right one
     pg.evaluate("location.hash='game-balloon'"); pg.wait_for_timeout(1300)
     if SHOTS: pg.screenshot(path=SHOTS + '/balloon.png')
-    wt = target(); wid = byw[wt]['id'] if wt in byw else None
+    t = target(); wid = pg.evaluate("ids => [...document.querySelectorAll('.gbal')].map(b => b.dataset.w).find(x => ids.includes(x))", [w['id'] for w in W if w['w'] == t])   # the same word can stand in two stages
     s0 = int(re.search(r'\d+', pg.inner_text('#gScore')).group())
     if wid: pg.dispatch_event(f'.gbal[data-w="{wid}"]', 'pointerdown')
     pg.wait_for_timeout(400)
     ok(int(re.search(r'\d+', pg.inner_text('#gScore')).group()) > s0, 'G10 Balloon Pop: popping the right balloon scores')
     # wrong pop costs a heart
-    pg.wait_for_timeout(800); wt = target(); wid = byw[wt]['id'] if wt in byw else None
+    pg.wait_for_timeout(800); t = target(); wid = pg.evaluate("ids => [...document.querySelectorAll('.gbal')].map(b => b.dataset.w).find(x => ids.includes(x))", [w['id'] for w in W if w['w'] == t])
     other = pg.evaluate(f"([...document.querySelectorAll('.gbal')].find(b => b.dataset.w !== '{wid}') || {{}}).dataset.w")
     if other: pg.dispatch_event(f'.gbal[data-w="{other}"]', 'pointerdown')
     pg.wait_for_timeout(300)

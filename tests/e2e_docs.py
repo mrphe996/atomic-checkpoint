@@ -22,6 +22,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("[...document.querySelectorAll('#wsPages .cd-lvl')].map(x => x.dataset.level).join('')") == 'EMHC', 'D6 Sections A-D: Easy, Medium, Hard, Challenge')
     pg.click('#showMs'); pg.wait_for_timeout(300); pg.click('.modal .btn.primary'); pg.wait_for_timeout(2500)
     ok(pg.evaluate("[...document.querySelectorAll('#wsAns [data-qid]')].map(x => x.dataset.qid)") == ids, 'D7 Worked solutions & mark scheme follow the same list')
+    ok(pg.evaluate("[...document.querySelectorAll('#wsAns .cd-body')].filter(b => b.scrollHeight > b.clientHeight + 1).length") == 0, 'D7b No page of the mark scheme is overfull')
     n, gone = pg.evaluate("""(async () => { let n = 0; const gone = []; for (const st of [7, 8, 9, 17, 18, 19]) for (let u = 1; u < 20; u++) { const r = await fetch(`content/stage${st}-unit${String(u).padStart(2, '0')}.json`); if (!r.ok) continue;
       for (const s of (await r.json()).sections) for (const k of ['req', 'prac', 'adv', 'ext']) for (const q of s[k] || []) { if (/^(steps|explain|para)$/.test(q.type) || GradeCore.answerText(q).length <= 60) continue; n++;
         const a = CamDocs.solution(q, 1, 'E', { full: true, maths: st > 10 }).querySelector('.cd-ansv'); if (!a || !a.textContent.trim()) gone.push(q.id); } } return [n, gone]; })()""")

@@ -41,8 +41,12 @@ test('a table answer in one line keeps the column and the row of every entry (TA
   assert.equal(t(['', 'Walk', 'Bus', 'Total'], ['Boys', '12', '6', [18]], ['Total', [31], '9', [40]]), 'Boys: Total → 18;\nTotal: Walk → 31, Total → 40'); // several blanks in a row
   assert.equal(t(['a', 'b', 'c'], ['×10', '×4', [40]], ['×10', '×10', [100]]), 'c: Row 1 → 40;\nRow 2 → 100');                                          // a name that stands twice names nothing
   assert.equal(t(['s (km)', 't (h)', 'v (km/h)'], ['60', '2', [30]], ['90', '3', [30]]), 'v (km/h): Row 1 → 30;\nRow 2 → 30');                          // a number beside other numbers is no name
-  assert.equal(t(['°C', 'g'], ['20', '36'], ['40', [38]]), 'g: 40 → 38');
+  assert.equal(t(['Input', 'Output'], ['4', '9'], ['5', [11]]), 'Output: Input = 5 → 11'); assert.equal(t(['Output', '4', '9'], ['Input', [1], [3]]), 'Input: Output = 4 → 1, Output = 9 → 3');   // which number is the input is said
+  assert.equal(t(['m (kg)', 'f', 'fx'], ['0 ≤ m < 4', '5', [10]], ['Total', '', [10]]), 'fx: 0 ≤ m < 4 → 10;\nTotal → 10'); assert.equal(t(['×', '5'], [[-6], '−30']), 'first column → −6');
   assert.equal(t(['1st', '2nd', '3rd'], [[11], [17], '23']), '1st → 11, 2nd → 17');                                                                     // one row needs no name
+  assert.equal(G.answerText({ type: 'table', head: ['line', 'term'], rows: [['3x + ? = 7x', { ans: '/^\\+?\\s*4\\s*x$/' }], ['mass', { ans: 20, show: '20 N' }]] }).replace(/\u00a0/g, ' '), 'term: 3x + ? = 7x → 4x;\nmass → 20 N');   // never a pattern; an entry with its unit
+  assert.equal(G.answerText({ type: 'grid', mode: 'tick', cols: ['Mammal', 'Can fly'], rows: [{ l: 'bat', a: ['✓', '✓'] }, { l: 'fish', a: ['✗', '✗'] }] }), 'bat: Mammal, Can fly;\nfish: none');
+  assert.equal(G.answerText({ type: 'match', pairs: [{ l: '2 cm → 10 cm', r: '5' }, { l: 'a', r: 'b' }] }), '2 cm → 10 cm: 5;\na: b');
   // every table of the courses: an entry and a printed cell that change places never read the same
   const same = [], walk = q => { if (Array.isArray(q)) return q.forEach(walk); if (!q || typeof q !== 'object') return; Object.values(q).forEach(walk); if (q.type !== 'table' || !Array.isArray(q.rows)) return;
     const say = rows => G.tableText({ ...q, rows }, c => c && typeof c === 'object' ? '#' : null), now = say(q.rows);
@@ -58,4 +62,9 @@ test('a picture of a reaction holds as many atoms of each element before as afte
   for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), f);
   assert.ok(n > 30, n); assert.deepEqual(off, []);
   assert.ok(['u6s3a1'].every(id => byId(id).fig.boxes[1].spots.every(s => s === 'aaa')));   // ozone, O₃: three atoms joined
+});
+test('every choice that a grid wants is one of its columns (GRID-KEY-01)', () => {
+  const off = []; let n = 0; for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) { const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return; Object.values(o).forEach(walk);
+    if (o.type !== 'grid' || !o.cols || !(o.rows || []).some(r => Array.isArray(r.a)) || G.isTick(o)) return; n++; if (o.rows.some(r => !r.a.length || r.a.some(a => !o.cols.includes(a)))) off.push(o.id); }; walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8'))); }
+  assert.ok(n > 1000, n); assert.deepEqual(off, []);
 });

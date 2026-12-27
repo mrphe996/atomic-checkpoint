@@ -29,7 +29,7 @@ window.CamDocs = (function () {
 .cd-page.pcprint .pcq{break-inside:avoid}.cd-page.pcprint .pclead{display:flex;flex-direction:column;gap:6px}
 .cd-page.pcprint .cd-lvl{border-bottom:2px solid #000;margin:10px 0 0}.cd-page.pcprint .cd-lvl b{font:700 22px Arial,sans-serif;letter-spacing:.04em}.cd-page.pcprint .cd-lvl b:before{background:#FFE555;border-color:#000}.cd-page.pcprint .cd-lvl span{font:700 15px Arial,sans-serif;color:#222}
 .cd-page .pcmstab+.pcmstab{margin-top:-1px}.cd-page .cd-msq .cd-mrow td{font-weight:400;border-top-style:dotted}.cd-page .cd-msq .cd-mrow td:nth-child(3){font-weight:700}.cd-page .cd-msq p{margin:0 0 3px}.cd-page .cd-msq .cd-steps{margin:2px 0}
-.cd-page .pcmstab td:nth-child(2){white-space:normal}.cd-page .cd-ansv{font-weight:700}
+.cd-page .pcmstab td:nth-child(2){white-space:normal}.cd-page .cd-ansv{font-weight:700;white-space:pre-line}
 .cd-body{position:absolute;left:16mm;right:16mm;top:15mm;bottom:19mm;z-index:1}
 .cd-foot{position:absolute;left:16mm;right:16mm;bottom:9mm;z-index:1;border-top:.6pt solid #222;padding-top:1.4mm;font-size:8.5pt;line-height:1.3;color:#3a3a3a;display:flex;justify-content:space-between;gap:6mm}
 .cd-foot b{color:#222;font-weight:600}.cd-foot .cd-pg{white-space:nowrap;font-weight:600;color:#222}.cd-foot .cd-note{display:block;font-size:8pt;color:#555}
@@ -391,11 +391,9 @@ window.CamDocs = (function () {
   const fmt = t => String(t).replace(/-/g, '−').replace(/\s*([+=<>≤≥])\s*/g, ' $1 ').replace(/([^\s(=,^])\s*−\s*/g, '$1 − ').replace(/\s+/g, ' ').trim();
   // (a grid row label ending in '.' gave '.:')
   // a cell answer that is only a marker pattern ("/^\\+?\\s*4\\s*x$/") is shown as its literal ("4x"); GradeCore.answerText prints the pattern itself (DOCS-ACCEPT-02)
-  const readable = a => { if (!isPattern(a)) return typeof a === 'number' ? fmt(a) : String(a);
-    const t = String(a).replace(/^\/\^?|\$?\/[a-z]*$/g, '').replace(/\\s[*?]/g, '').replace(/\\s\+?/g, ' ').replace(/(\\.|[^\\])\?/g, '').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim();
-    return /[()[\]|{}*?^$\\]/.test(t) || !t ? '' : fmt(t); };
-  const tableAnswer = q => GradeCore.tableText(q, c => c && typeof c === 'object' ? [].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working' : null);
-  const answerOf = (q, maths) => { const a = (q.type === 'table' ? tableAnswer(q) : window.GradeCore ? GradeCore.answerText(q) : '').replace(/\.: /g, ': '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
+  const readable = a => !isPattern(a) ? (typeof a === 'number' ? fmt(a) : String(a)) : fmt(GradeCore.literal(a));
+  const tableAnswer = q => GradeCore.tableText(q, c => c && typeof c === 'object' ? c.show || [].concat(c.ans).map(readable).filter(Boolean)[0] || 'see working' : null);
+  const answerOf = (q, maths) => { const a = (q.type === 'table' ? tableAnswer(q) : window.GradeCore ? GradeCore.answerText(q) : '').replace(/([a-z]{3})\.: /g, '$1: '); return q.type === 'expr' || q.type === 'num' || (maths && q.type === 'short') ? fmt(a) : a; };
   function mistakesOf(q) {
     const out = (q.errs || []).filter(e => e.fb).map(e => `${typeof e.v === 'number' ? fmt(window.GradeCore ? GradeCore.numShow(e.v) : e.v) : q.type === 'expr' ? fmt(e.v) : e.v} – ${e.fb}`);   // numShow: a recurring err (17/12) prints as a fraction, not 1.4166666666666667
     (q.options || []).filter(x => !x.ok && x.fb).slice(0, 2).forEach(x => out.push(`${x.t} – ${x.fb}`));

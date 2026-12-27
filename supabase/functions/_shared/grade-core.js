@@ -642,11 +642,11 @@
       case 'num': case 'scale': return numText(q) + (q.bare || q.unit === '×' ? '' : ' ' + q.unit);
       case 'label': return Object.values(q.spots).map((v, i) => `${i + 1} = ${v}`).join('; ');
       case 'order': return q.items.join(' → ');
-      case 'match': return q.pairs.map(p => `${p.l} → ${p.r}`).join('; ');
+      case 'match': { const to = q.pairs.some(p => /→/.test(p.l + p.r)) ? ': ' : ' → '; return q.pairs.map(p => p.l + to + p.r).join(';\n'); }
       case 'explain': case 'para': return q.model;
-      case 'grid': return q.rows.map(r => `${r.l}: ${r.a.join(' / ')}`).join('; ');
+      case 'grid': { const tick = isTick(q); return q.rows.map(r => `${r.l}: ${tick ? q.cols.filter((c, i) => r.a[i] === '✓').join(', ') || 'none' : r.a.join(' / ')}`).join(';\n'); }
       case 'table': if (q.model && q.rows.some(r => r.some(c => c && typeof c === 'object' && String(c.ans)[0] === '/'))) return q.model;   // a pattern is not for people to read
-        return tableText(q, c => c && typeof c === 'object' ? numShow(c.ans) : null);
+        return tableText(q, c => c && typeof c === 'object' ? c.show || (String(c.ans)[0] === '/' ? literal(c.ans) || '…' : numShow(c.ans)) : null);   // show: the entry as it is written, with the unit or the form of its column
       case 'graph': return 'Points: ' + (q.plot || q.pts).map(p => `(${p[0]}, ${p[1]})`).join(' ') + (q.follow ? ' — ' + q.follow.options.find(o => o.ok).t : '');
       case 'short': return plainOf(q.accept);
       case 'say': return q.word;
@@ -674,15 +674,22 @@
     }
     return { per, auto: Math.round(auto * 100) / 100, pending };
   }
-  /* A filled table in one line for people; every entry keeps its column and its row: "Mass (g): carrot → 3; bread → 8", "cube: Faces → 6, Edges → 12", "Row 2: Input → 4", and for a table of one row "x → 3, y → 5"; one line of text for each row (a box with white-space:pre-line shows them, everything else runs them on).
-     fill(cell, row, column) gives the entry of a blank, or null for a printed cell. The first cell names a row when no other row has the same one; a number does so only when nothing else is printed beside it. */
+  /* A filled table for people, a line of text for each row (a box with white-space:pre-line shows the lines, everything else runs them on); every entry keeps its column and its row:
+     "Mass (g): carrot → 3; bread → 8", "cube: Faces → 6, Edges → 12", "Row 2: Input → 4", and for a table of one row "x → 3, y → 5".
+     fill(cell, row, column) gives the entry of a blank, or null for a printed cell. The first cell names its row when no other row begins with the same one;
+     mere quantities do so only when nothing else is printed beside them and the first column has no blank, and then with its heading: "Output: Input = 4 → 15"; so does a heading that is a quantity: "Matchsticks: Pattern = 2 → 5". */
+  const BARE = /^(?!\d+(?:st|nd|rd|th)$)[^A-Za-z\d\s(]?\s?\d[\d\s.,/:]*[^\s\d()]{0,8}$/;   // 4, −2, ×10, 7 cm, 1 : 3; not 2nd, 0 ≤ t < 5, 1960 to 1970
   const tableText = (q, fill) => {
-    const rows = q.rows || [], head = q.head || [], at = rows.map((r, i) => r.map((c, j) => fill(c, i, j))), said = rows.map(r => r.map(c => c == null || typeof c === 'object' ? '' : String(c).trim()));
-    const cols = new Set(at.flatMap(r => r.map((x, j) => x == null ? -1 : j))); cols.delete(-1); const many = rows.length > 1, to = '\u00a0→\u00a0', col = j => head[j] ? head[j] + to : '';
-    const names = said.map(r => r[0] && said.filter(x => x[0] === r[0]).length === 1 && (!/^[^A-Za-z]*\d/.test(r[0]) || (many && r.filter(Boolean).length === 1)) ? r[0] : ''), named = names.every((n, i) => n || at[i].every(x => x == null));
-    const one = cols.size === 1 && (named || many), lines = at.map((r, i) => { const n = named ? names[i] : many ? `Row ${i + 1}` : '', got = r.map((x, j) => x == null ? null : one ? n + to + x : col(j) + x).filter(Boolean).join(', '); return got && n && !one ? `${n}: ${got}` : got; });
-    return (one && head[[...cols][0]] ? head[[...cols][0]] + ': ' : '') + lines.filter(Boolean).join(';\n');
+    const rows = q.rows || [], head = q.head || [], many = rows.length > 1, what = /[A-Za-z°]/.test(head[0] || ''), to = '\u00a0→\u00a0', said = rows.map(r => r.map(c => c == null || typeof c === 'object' ? '' : String(c).trim())), at = rows.map((r, i) => r.map((c, j) => fill(c, i, j)));
+    const cols = [...new Set(at.flatMap(r => r.flatMap((x, j) => x == null ? [] : [j])))];
+    const count = many && what && !cols.includes(0) && said.every((r, i) => at[i].every(x => x == null) || !BARE.test(r[0]) || r.filter(Boolean).length === 1);   // numbers may name the rows
+    const name = (r, i) => { const n = r[0], bare = BARE.test(n);
+      return !n || said.filter(x => x[0] === n).length > 1 || (bare && !count) ? (many ? `Row ${i + 1}` : '') : bare ? `${head[0]} = ${n}` : n; };
+    const title = j => (!j && !what ? 'first column' : j && what && BARE.test(head[j]) ? `${head[0]} = ${head[j]}` : head[j]) || '', one = cols.length === 1 && (many || !!name(said[0] || [], 0));
+    return (one && title(cols[0]) ? title(cols[0]) + ': ' : '') + at.map((r, i) => { const n = name(said[i], i), got = r.map((x, j) => x == null ? null : one ? n + to + x : (title(j) ? title(j) + to : '') + x).filter(Boolean).join(', '); return got && n && !one ? `${n}: ${got}` : got; }).filter(Boolean).join(';\n');
   };
+  /* An answer that is only a pattern ("/^\\+?\\s*4\\s*x$/"), written as a person writes it ("4x"); '' when that cannot be done */
+  const literal = a => { const t = String(a).replace(/^\/\^?|\$?\/[a-z]*$/g, '').replace(/\\s[*?]/g, '').replace(/\\s\+?/g, ' ').replace(/(\\.|[^\\])\?/g, '').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim(); return /[()[\]|{}*?^$\\]/.test(t) ? '' : t; };
   /* A copy of a question safe to show before submission: no keys, no feedback, no model answers. */
   function stripKeys(q) {
     const s = { id: q.id, type: q.type, prompt: q.prompt, diff: q.diff, obj: q.obj, skill: q.skill };
@@ -728,5 +735,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { tickEvery, tableText, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });
