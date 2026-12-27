@@ -10,7 +10,7 @@ MATTER = {"kind": "sciMatter", "boxes": [{"t": "P", "kind": "atoms", "a": "#B0BE
 CHROM = {"kind": "chromatogram", "samples": [[0.3, 0.55, 0.8], [0.3], [0.55], [0.8]], "labels": ["ink", "A", "B", "C"]}
 CRIME = {"kind": "chromatogram", "samples": [[0.35, 0.7], [0.5], [0.35, 0.7], [0.2, 0.6]], "labels": ["crime ink", "pen 1", "pen 2", "pen 3"]}
 SWEET = {"kind": "chromatogram", "samples": [[0.25, 0.6], [0.25], [0.4], [0.6]], "labels": ["X", "A", "B", "C"]}  # spots at 2.5, 4.0, 6.0 cm of 10 cm
-E_NUM = {"kind": "chromatogram", "samples": [[0.4], [0.65], [0.9], [0.0, 0.4, 0.9]], "labels": ["E102", "E110", "E133", "sweet X"]}
+E_NUM = {"kind": "chromatogram", "samples": [[0.4], [0.65], [0.9], [0.0, 0.4, 0.9]], "labels": ["E102", "E110", "E133", "sweet X"], "front": 1}   # the solvent moved 10.0 cm, further than every spot
 KNO3 = {"kind": "linegraph", "x": {"min": 0, "max": 100, "step": 20, "label": "Temperature (°C)"}, "y": {"min": 0, "max": 250, "step": 50, "label": "Solubility (g per 100 g water)"},
         "series": [{"pts": [[0, 13], [20, 32], [40, 64], [60, 110], [80, 169], [100, 246]], "label": "potassium nitrate"}]}
 TEA = CARDS(("thermo", "hot tea"), ("ice", "iced tea"))

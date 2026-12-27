@@ -12,13 +12,14 @@ const find = (u, id) => { for (const s of unit(u).sections) for (const p of POOL
 // a "simplest form" / "as a fraction" answer is typed as the fraction (as tools/marker_scan.mjs does), not as its decimal
 const frac = v => { for (let d = 2; d <= 10000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return n + '/' + d; } return String(v); };
 const numModel = q => /fraction|simplest/.test(G.numForm(q)) && !Number.isInteger(q.answer) ? frac(q.answer) : String(q.answer);
+const right = (q, a) => { const r = G.grade(q, a); return !!(r.ok || (r.ask && q.follow)); };   // every key word is there: the learner then finishes the sentences (follow)
 let bad = 0;
 for (const [u, id, ans, want] of cases) { const q = find(u, id); if (!q) { bad++; console.log('missing', u, id); continue; }
-  const r = G.grade(q, ans); if (!!r.ok !== want) { bad++; console.log(`✗ ${id} want ${want} got ${r.ok} :: ${JSON.stringify(ans).slice(0, 120)}`); } }
+  if (right(q, ans) !== want) { bad++; console.log(`✗ ${id} want ${want} got ${!want} :: ${JSON.stringify(ans).slice(0, 120)}`); } }
 for (const u of Object.keys(units)) for (const s of units[u].sections) for (const p of POOLS) for (const q of s[p] || []) {
   if (['CREATE_NEW', 'IMPROVE'].includes(q.origin)) {
     const model = q.type === 'explain' ? q.model : q.type === 'short' ? G.answerText(q) : q.type === 'num' ? { v: numModel(q), u: q.unit } : q.type === 'expr' ? q.show : q.type === 'mcq' ? q.options.findIndex(o => o.ok) : undefined;
-    if (model !== undefined && !G.grade(q, model).ok) { bad++; console.log('✗ model answer fails', u, q.id); } }
+    if (model !== undefined && !right(q, model)) { bad++; console.log('✗ model answer fails', u, q.id); } }
   const m = q.type === 'short' && String((q.accept || [])[0]).match(/^\s*x\s*=\s*(\S+?)\s*,\s*y\s*=\s*(\S+)\s*$/);   // MARKING-026
   if (m && !G.grade(q, `y = ${m[2]}, x = ${m[1]}`).ok) { bad++; console.log('✗ pair answer refuses the y-first order', u, q.id); } }
 // Stage 7 limit (ALIGN-A1-01): a letter outside a bracket and factorising are Stage 8 (8Ae.04): never in the 38 Practice questions of stage17

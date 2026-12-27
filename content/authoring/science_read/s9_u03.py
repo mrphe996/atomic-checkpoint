@@ -30,7 +30,7 @@ READ["3.1"] = L(
       table=[["Year", "Scientist(s)", "Discovery"], ["1869", "Friedrich Miescher", "found a new substance in cell nuclei ('nuclein')"],
              ["1880s–1920s", "Albrecht Kossel, Phoebus Levene", "identified DNA's chemical building blocks"], ["1944", "Avery, MacLeod and McCarty", "showed that DNA – not protein – carries hereditary information"],
              ["1952", "Rosalind Franklin", "took X-ray images of DNA (such as 'Photo 51')"], ["1953", "James Watson and Francis Crick", "built the double-helix model, using Franklin's data"],
-             ["2003", "Human Genome Project", "mapped all human genes, helping find genes behind disorders such as cystic fibrosis"]],
+             ["2003", "Human Genome Project", "completed its map of nearly all human genes, which helps scientists study disorders such as cystic fibrosis"]],
       then=["Watson and Crick's model depended on Franklin's images – an example of scientists building on each other's work (and of a contribution that was not fully recognised at the time)."]),
     K("Key points",
       "The nucleus contains **chromosomes**, made of **DNA** and protein; humans have 23 pairs.",

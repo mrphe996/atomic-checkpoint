@@ -4,7 +4,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), G = createRequire(import.meta.url)(path.join(ROOT, 'shared/grade-core.js'));
 const all = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'web/content'))) { const m = f.match(/^stage(\d+)-unit\d+\.json$/); if (!m || +m[1] > 19) continue;
-  for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).sections) { for (const k of ['req', 'prac', 'adv', 'more', 'ext']) all.push(...(s[k] || []).flatMap(q => q.twin ? [q, q.twin] : [q])); all.push(...(s.stops || []).map(x => x.q).filter(Boolean)); } }
+  for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).sections) { for (const k of ['req', 'prac', 'adv', 'more', 'ext', 'reserve']) all.push(...(s[k] || []).flatMap(q => q.twin ? [q, q.twin] : [q])); all.push(...(s.stops || []).map(x => x.q).filter(Boolean)); } }
 const byId = id => all.find(q => q.id === id), g = (q, r) => G.grade(typeof q === 'string' ? byId(q) : q, r), num = (q, v) => g(q, { v, u: '×' }).frac;
 
 test('a number with the wrong unit is not full marks (MARKER-BAREUNIT-01)', () => {
@@ -201,4 +201,12 @@ test('"now living" is no slip of the pen for "not living", nor "90 change" for "
 test('a gap question: the words for a wrong answer come only when that word stands in a wrong gap (HINT-TELLS-01)', () => {
   const q = { id: 's7u01v2k9', type: 'cloze', prompt: 'Fill the gaps.', text: 'Plants have {0} cells, bacteria have {1}.', blanks: [['many'], ['one']], mis: [[['one'], 'WORDS']], hint: 'HINT', pts: 1 };
   assert.deepEqual([['one', 'one'], ['few', 'one'], ['one', 'many']].map(a => G.grade(q, a).fb), [['WORDS'], ['HINT'], ['WORDS']]);
+});
+test('standard form: the power of ten has no significant figures, and the form that is asked for is the form that is marked (POWER-FORM-01)', () => {
+  const n = (prompt, answer, v, o = {}) => G.grade({ type: 'num', prompt, answer, unit: '×', ...o }, { v, u: o.unit || '×' }).frac, sf = 'Work it out. Give your answer correct to 3 significant figures.', ord = 'Write 2.5 × 10⁴ as an ordinary number.', std = 'How far does it travel? Give your answer in standard form.';
+  for (const [v, f] of [['3.45 × 10^-4', 1], ['3.45×10⁻⁴', 1], ['3.45e-4', 1], ['0.000345', 1], ['3.450 × 10^-4', 0.5]]) assert.equal(n(sf, 0.000345, v), f, v);
+  for (const [v, f] of [['25000', 1], ['25 000', 1], ['25,000', 1], ['2.5 × 10^4', 0.5], ['2.5e4', 0.5], ['2500', 0]]) assert.equal(n(ord, 25000, v), f, v);
+  for (const [v, f] of [['2.16 × 10^9', 1], ['2.16x10⁹', 1], ['2160000000', 0.5], ['21.6 × 10^8', 0.5], ['2.16 × 10^8', 0]]) assert.equal(n(std, 2.16e9, v, { unit: 'km' }), f, v);
+  assert.equal(G.answerText({ type: 'num', prompt: 'Square it. Give your answer in standard form, correct to 3 significant figures.', answer: 4.489e13, unit: '×' }), '4.49 × 10^13');
+  assert.equal(G.exprFn('sqrt(x + 4)')({ x: 5 }), 3);   // typed without the √ key
 });

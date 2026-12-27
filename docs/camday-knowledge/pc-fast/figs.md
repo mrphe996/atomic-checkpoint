@@ -45,7 +45,7 @@
 - {"kind": "sciChute", "open": true, "up": {"t": "air resistance", "n": 2}, "down": {"t": "weight", "n": 4}}
 - {"kind": "ramp"}
 - {"kind": "seesaw", "len": 4, "left": [{"w": 600, "d": 1}], "right": []}
-- {"kind": "particles", "boxes": [{"state": "solid", "label": "ice"}, {"state": "liquid", "label": "water"}]}
+- {"kind": "particles", "n": 15, "boxes": [{"state": "solid", "label": "ice"}, {"state": "liquid", "label": "water"}]}   (n: one sample that changes its state has the same number of particles in every box)
 - {"kind": "filtration", "letters": true}
 - {"kind": "evaporation", "letters": true}
 - {"kind": "flaskbalance", "reading": "51.5 g", "cotton": false, "fill": "#F7FBFF"}

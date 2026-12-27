@@ -11,7 +11,7 @@ MGO = balance({"kind": "sciMatter", "boxes": [{"t": "magnesium", "kind": "atoms"
 CHANGES = CARDS(("flame", "burning wood"), ("ice", "ice melting"), ("", "baking a cake"), ("paper", "tearing paper"))
 GLOW = {"kind": "sciGasTest", "test": "glowing"}
 RUST = {"kind": "sciRust", "after": False}
-CU = TUBES(("iron nail in copper sulfate", "#3B8EDB", False))
+CU = {"kind": "tubes", "items": [{"label": "iron nail", "colour": "#3B8EDB", "metal": "in copper sulfate", "metalColour": "#7D8590"}]}   # a tube prints `metal` under the label
 PPT = TUBES(("solution 1", None, False), ("solution 2", None, False), ("mixed", "#F2F2EE", False))
 
 FIGS = {}

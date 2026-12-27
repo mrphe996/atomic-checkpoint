@@ -138,8 +138,8 @@
 },
 "7:6.6:2": {
 "fig": {
-"kind": "vfig",
-"f": "sc7/44e8e188ccc4"
+"kind": "sciMatter",
+"boxes": [{"t": "element", "kind": "atoms"}, {"t": "compound", "kind": "compound"}, {"t": "mixture", "kind": "mixture"}]
 }
 },
 "7:6.6:3": {
@@ -1347,8 +1347,10 @@
 },
 "9:12.3:2": {
 "fig": {
-"kind": "vfig",
-"f": "sc9/67cc5167004d"
+"kind": "circuit",
+"type": "parallel",
+"main": ["cell"],
+"branches": [["lamp"], ["lamp"], ["lamp"]]
 }
 },
 "9:13.1:1": {

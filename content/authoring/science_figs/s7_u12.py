@@ -16,6 +16,7 @@ TWO = CIRC(["cell"], ["lamp", "lamp"], ["closed"])
 TWOCELL = CIRC(["cell", "cell"], ["lamp"], ["closed"])
 AMM = CIRC(["cell", A("A1")], ["lamp"], [A("A2"), "closed"])
 AMM3 = CIRC(["cell", A("A1")], ["lamp", A("A2")], ["lamp", A("A3")])
+AMM4 = CIRC(["cell", A("A4")], [A("A3")], ["lamp", A("A2"), "lamp"], [A("A1")])
 BELL = CIRC(["cell"], ["buzzer"], ["switch"])
 MATS = CARDS(("plug", "copper wire"), ("", "plastic ruler"), ("pencil", "pencil lead"), ("", "rubber band"))
 SYMS = {"kind": "symbols", "parts": ["cell", "battery", "lamp", "switch", "buzzer", "ammeter"]}
@@ -39,10 +40,10 @@ for ids, f in [
     # 12.3 Measuring current
     ("u12s3r3 v2_s7u12_12_3_03 u12s3p11", ONE), ("u12s3r5 u12s3r8 u12s3p07 u12s3p18 u12s3a2", AMM), ("u12s3r6 u12s3r7 u12s3p13 u12s3p08", ONE),
     ("u12s3p05", {"kind": "meter", "max": 1, "minor": 0.05, "major": 0.2, "unit": "A", "value": 0.35}),
-    ("u12s3p15", ONE), ("u12s3p23", AMM3), ("u12s3a1", AMM), ("u12s3a3", {"kind": "meter", "max": 3, "minor": 0.1, "major": 1, "unit": "A", "value": 2}),
+    ("u12s3p15", ONE), ("u12s3p23", AMM4), ("u12s3a1", AMM), ("u12s3a3", {"kind": "meter", "max": 3, "minor": 0.1, "major": 1, "unit": "A", "value": 2}),
     ("u12s3p10", CARD("bulb", "A lamp")), ("u12s3a4", ONE),
     # 12.4 Changing the current
-    ("u12s4r1 v2_s7u12_12_4_04 u12s4p05 u12s4r6", TWOCELL), ("u12s4r2 u12s4r5 u12s4p06 u12s4p22", TWO),
+    ("u12s4r1 v2_s7u12_12_4_04 u12s4p05 u12s4r6", TWOCELL), ("u12s4r2 u12s4r5 u12s4p06", TWO), ("u12s4p22", CIRC(["cell", "cell"], ["lamp", "lamp"], ["closed"])),
     ("u12s4r8 u12s4p15 u12s4a5", CARD("satellite", "The International Space Station")), ("u12s4p03", TWO), ("u12s4p11", CARD("battery", "A dim torch")),
     ("u12s4p12", TWO), ("u12s4p13", CARDS(("battery", "1 cell, 3 lamps"), ("battery", "3 cells, 1 lamp"), ("battery", "2 cells, 2 lamps"))), ("u12s4p16", ONE),
     ("u12s4p17", CIRC(["cell", "cell", "cell"], ["lamp"], ["closed"])),

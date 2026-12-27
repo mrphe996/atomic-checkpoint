@@ -17,7 +17,7 @@ for ids, f in [
     # 5.1 Chemical bonding
     ("s9u05s1r04 s9u05v1k4q s9u05s1a02 s9u05v1k3q s9u05v3Aq25", NE), ("s9u05s1r07", NA), ("s9u05s1a01", MG), ("s9u05s1r08 s9u05v1k1q s9u05s1p11", CARBON),
     ("s9u05s1p15 s9u05s1p22", CARD("bulb", "Argon inside a light bulb")),
-    ("s9u05s1r05 s9u05s1r06 s9u05s1p02 s9u05s1p03 v2_s9u05_5_1_01 s9u05s1p09 s9u05s1p13 s9u05s1p14 s9u05s1p10", NA),
+    ("s9u05s1r05 s9u05s1r06 s9u05s1p03 v2_s9u05_5_1_01 s9u05s1p09 s9u05s1p14 s9u05s1p10", NA), ("s9u05s1p02", NE), ("s9u05s1p13", CL),   # a full outer shell, a nearly full one
     # 5.2 Covalent bonding
     ("s9u05v2k2q s9u05s2p03", H2O), ("s9u05s2r04 s9u05v3Aq24", CARD("cup", "Water, H₂O")), ("s9u05s2a03", NE),
     # 5.3 Ionic bonding

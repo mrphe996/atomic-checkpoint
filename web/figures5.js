@@ -208,10 +208,13 @@
     return up > one ? `<g transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})">${T(cx, cy, t, Z(up))}</g>` : T(cx, cy, t, Z(one)); };
   F.bars = (o) => {
     const R = o.rows || [], max = Math.max(1, ...R.map(r => (r.segs || []).reduce((a, g) => a + (g.w || 1), 0))), x0 = 40, wid = 400, h = 46, gap = R.length > 2 ? 30 : 46;
-    const top = Math.max(16, (300 - R.length * (h + gap)) / 2); const PAL = ['#DCE8FB', '#FDE2C8', '#DDF3E4', '#F3E3FA', '#FFF2C2'];
+    const top = Math.max(24, (300 - R.length * (h + gap)) / 2); const PAL = ['#DCE8FB', '#FDE2C8', '#DDF3E4', '#F3E3FA', '#FFF2C2'];
     let s = '', y = top; const byT = {};   // parts with the same label share a colour unless c is given
+    // a row such as x³ = x, x, x is a product: × stands between its parts, or it reads as a sum (POWER-BAR-01)
+    const power = r => { const S = r.segs || [], l = String(r.label || '').replace(/\s/g, ''); return S.length > 1 && S.every(g => g.t === S[0].t) && /[⁰¹²³⁴⁵⁶⁷⁸⁹]\)?$/.test(l) && !/\+/.test(l.replace(/\([^)]*\)/g, '')); };
     R.forEach((r, ri) => { let x = x0; const out = [];
       (r.segs || []).forEach((g, gi) => { const w = (g.w || 1) / max * wid; s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" fill="${g.fill || PAL[(g.c != null ? g.c : (byT[g.t] = byT[g.t] != null ? byT[g.t] : Object.keys(byT).length)) % PAL.length]}" stroke="${INK}" stroke-width="2"/>` ; const word = String(g.t == null ? '' : g.t), into = word && inBox(x + w / 2, y + h / 2, word, w, h); s += into; if (word && !into) out.push([x + w / 2, word]); x += w; });
+      if (power(r)) { const w = (x - x0) / r.segs.length, k = Math.min(10, w * 0.2); for (let j = 1; j < r.segs.length; j++) s += `<circle cx="${(x0 + j * w).toFixed(1)}" cy="${y + h / 2}" r="${k.toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="1.4"/>` + T(x0 + j * w, y + h / 2, '×', { size: +(k * 1.7).toFixed(1), bold: true }); }
       if (r.label) s += T(x0, y - (out.length ? 34 : 10), r.label, { size: 13, bold: true, anchor: 'start' });
       // a part too narrow for its words: they stand above the bar, joined to it by a line, side by side
       let at = 0; out.forEach(p => { const hw = p[1].length * 4.4 + 3; at = Math.max(p[0], at ? at + hw : 0); p.push(at, hw); at += hw; }); for (let k = out.length - 1, lim = 474; k >= 0; k--) { const p = out[k]; p[2] = Math.min(p[2], lim - p[3]); lim = p[2] - p[3]; }
@@ -247,8 +250,8 @@
     const cols = o.cols || ['Th', 'H', 'T', 'O', '.', 't', 'h', 'th'], rows = o.rows || [], lab = o.labels || [], lw = lab.length ? 70 : 0;
     const cw = (440 - lw) / cols.filter(c => c !== '.').length, x0 = 20 + lw, rh = 44, y0 = 40; let s = '', x = x0; const xs = [];
     cols.forEach(c => { if (c === '.') { xs.push(x); return; } xs.push(x + cw / 2); s += `<rect x="${x}" y="${y0 - 30}" width="${cw}" height="30" fill="#E8EEF7" stroke="${INK}" stroke-width="1.5"/>` + T(x + cw / 2, y0 - 15, c, { size: 14, bold: true }); x += cw; });
-    rows.forEach((r, i) => { const y = y0 + i * rh; let xx = x0; cols.forEach((c, j) => { if (c === '.') { if (r.some((d, k) => k > j && d !== '' && d != null)) s += `<circle cx="${xx}" cy="${y + rh / 2 + 8}" r="4" fill="${INK}"/>`; return; }
-        s += `<rect x="${xx}" y="${y}" width="${cw}" height="${rh}" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`; if (r[j] !== '' && r[j] != null) s += T(xx + cw / 2, y + rh / 2, r[j], { size: 20, bold: true, fill: r[j] === '?' ? '#D62F4B' : INK }); xx += cw; });
+    rows.forEach((r, i) => { const y = y0 + i * rh; let xx = x0, dot = ''; cols.forEach((c, j) => { if (c === '.') { if (r.some((d, k) => k > j && d !== '' && d != null)) dot = `<circle cx="${xx}" cy="${y + rh / 2 + 8}" r="4" fill="${INK}"/>`; return; }
+        s += `<rect x="${xx}" y="${y}" width="${cw}" height="${rh}" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`; if (r[j] !== '' && r[j] != null) s += T(xx + cw / 2, y + rh / 2, r[j], { size: 20, bold: true, fill: r[j] === '?' ? '#D62F4B' : INK }); xx += cw; }); s += dot;   // last, or the next cell covers half of the point
       if (lab[i]) s += T(20 + lw - 8, y + rh / 2, lab[i], { size: 13, bold: true, anchor: 'end' }); });
     const yEnd = y0 + rows.length * rh;
     if (o.move && o.move.dir === 'none') s += T(240, yEnd + 22, o.move.text, { size: 15, bold: true, fill: '#3B7DD8' });

@@ -34,7 +34,8 @@ for ids, f in [
     ("s2r06 s2p03 v3Bq04 v3Aq25 v2k1q", GOLD),
     ("s2r03 v2__6_2_02 v3Aq19 v3Aq20 s2p08", NAIL), ("s2p14 s2p07 s2r04 v3Bq07", AG),
     ("v2__6_2_03", TUBES(("copper", "zinc sulfate"))), ("v2k7q", TUBES(("copper", "iron sulfate"))),
-    ("r21 s2r02", TUBES(("magnesium", "copper sulfate"), ("zinc", "calcium chloride"), ("iron", "silver nitrate"), ("copper", "iron sulfate"))),
+    ("s2r02", TUBES(("copper", "silver nitrate"), ("silver", "copper nitrate"), ("magnesium", "copper sulfate"), ("zinc", "calcium chloride"))),   # the four rows of the question
+    ("r21", TUBES(("magnesium", "copper sulfate"), ("zinc", "calcium chloride"), ("iron", "silver nitrate"), ("copper", "iron sulfate"))),
     ("v2k4q s2p17", TUBES(("iron", "copper sulfate"), ("copper", "silver nitrate"), ("silver", "copper nitrate"))),
     ("v3Aq08", TUBES(("copper", "zinc sulfate"), ("zinc", "copper sulfate"), ("magnesium", "iron sulfate"), ("iron", "copper sulfate"))),
     ("v3Bq08", TUBES(("copper", "zinc chloride"), ("magnesium", "zinc chloride"), ("iron", "zinc chloride"), ("silver", "zinc chloride"))),

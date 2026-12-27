@@ -98,7 +98,7 @@ READ["5.2"] = L(
            "Do you want the solid, the liquid, or to see the dissolved parts?", "Keep the salt → evaporation; remove insoluble sand → filtration; keep the water → distillation; dyes → chromatography.")),
     I("Predict, watch, explain: what is in black ink?",
       "A dot of black ink is put on a pencil line on a paper strip; the bottom stands in water. As the water soaks up the paper, the ink separates into yellow, red and blue spots at different heights.",
-      fig={"kind": "chromatogram", "samples": [[0.25, 0.5, 0.8], [0.5]], "labels": ["black ink", "red ink"]},
+      fig={"kind": "chromatogram", "samples": [[[0.25, "rgb(47,128,237)"], [0.5, "#E14E4E"], [0.8, "#F2C94C"]], [[0.5, "#E14E4E"]]], "labels": ["black ink", "red ink"]},   # blue as rgb(): the site turns a blue #hex in a reading into grey
       then=["Black ink is a **mixture** of dyes. Each dye dissolves but travels up the paper at a different speed, so they separate. A **pure** substance gives only **one spot** (like the red ink here)."]),
     I("Paper chromatography: method",
       "How to make a **chromatogram**:",

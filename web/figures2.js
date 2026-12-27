@@ -97,7 +97,7 @@
   /* ---------------- chemistry ---------------- */
   // conical flask (with or without cotton wool / bung) on an electronic balance
   F.flaskbalance = (o) => {
-    const top = o.bung ? `<rect x="226" y="72" width="28" height="16" rx="3" fill="#7A4A2A"/>` : o.cotton !== false ? `<path d="M226 80 q14 -16 28 0 q-4 10 -14 10 q-10 0 -14 -10z" fill="#fff" stroke="#bbb"/>` : '';
+    const top = o.bung ? `<rect x="226" y="84" width="28" height="16" rx="3" fill="#7A4A2A"/>` : o.cotton !== false ? `<path d="M226 80 q14 -16 28 0 q-4 10 -14 10 q-10 0 -14 -10z" fill="#fff" stroke="#bbb"/>` : '';
     return { svg: W(`${bench(296)}<rect x="130" y="250" width="220" height="44" rx="6" fill="${C.ink}"/><rect x="150" y="244" width="180" height="8" rx="2" fill="${C.grey}"/><rect x="190" y="262" width="100" height="24" rx="3" fill="#C8F7C5"/>${T(240, 280, o.reading || '0.00 g', { size: 16, bold: true, fill: C.ink })}
       ${flask(240, 244, 1.5, o.fill || C.sol)}${top}${o.solid ? `<path d="M206 236 q34 -10 68 0 v6 h-68z" fill="${o.solid}"/>` : ''}${o.label ? lab(270, 210, o.label, 360, 160) : ''}${o.cotton !== false && !o.bung ? lab(254, 80, 'cotton wool', 330, 60) : ''}`), a: {} };
   };
@@ -212,6 +212,7 @@
   // circuit diagrams with standard symbols. o.type 'series' (o.parts along the loop) or 'parallel' (o.branches: [[parts]..], o.main: [parts])
   const SYM = {
     cell: (x, y) => `${L(x - 30, y, x - 4, y)}${L(x - 4, y - 16, x - 4, y + 16, { w: 3 })}${L(x + 4, y - 8, x + 4, y + 8, { w: 5 })}${L(x + 4, y, x + 30, y)}`,
+    reversed: (x, y) => `${L(x - 30, y, x - 4, y)}${L(x - 4, y - 8, x - 4, y + 8, { w: 5 })}${L(x + 4, y - 16, x + 4, y + 16, { w: 3 })}${L(x + 4, y, x + 30, y)}`,   // a cell put in the wrong way round
     battery: (x, y) => `${L(x - 30, y, x - 14, y)}${L(x - 14, y - 16, x - 14, y + 16, { w: 3 })}${L(x - 6, y - 8, x - 6, y + 8, { w: 5 })}${L(x - 6, y, x + 6, y, { dash: '3 3' })}${L(x + 6, y - 16, x + 6, y + 16, { w: 3 })}${L(x + 14, y - 8, x + 14, y + 8, { w: 5 })}${L(x + 14, y, x + 30, y)}`,
     lamp: (x, y) => `${L(x - 30, y, x - 14, y)}<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${C.ink}" stroke-width="2"/>${L(x - 10, y - 10, x + 10, y + 10)}${L(x - 10, y + 10, x + 10, y - 10)}${L(x + 14, y, x + 30, y)}`,
     switch: (x, y) => `${L(x - 30, y, x - 14, y)}<circle cx="${x - 14}" cy="${y}" r="3" fill="${C.ink}"/><circle cx="${x + 14}" cy="${y}" r="3" fill="${C.ink}"/>${L(x - 14, y, x + 12, y - 14)}${L(x + 14, y, x + 30, y)}`,
@@ -266,12 +267,12 @@
     const minor = o.minor || 1, major = o.major || 10; for (let t = mn; t <= mx + 1e-9; t += minor) { const y = y0 - (t - mn) * sc; const big = Math.abs(t / major - Math.round(t / major)) < 1e-6; s += L(x + 12, y, x + 12 + (big ? 20 : 10), y, { w: big ? 2 : 1 }); if (big) s += T(x + 40, y + 5, t, { size: 13, anchor: 'start' }); }
     return { svg: W(s + T(x + 80, 20, '°C', { size: 16, bold: true })), a: {} };
   };
-  // newton meter (spring balance) hanging an object
+  // newton meter (spring balance) hanging an object; value null: the reading is not given, so no pointer
   F.newtonmeter = (o) => {
     const max = o.max || 10, v = o.value || 0, y0 = 50, y1 = 240, sc = (y1 - y0) / max;
     let s = `<rect x="200" y="20" width="80" height="250" rx="10" fill="#fff" stroke="${C.ink}" stroke-width="3"/><path d="M240 6 v14" stroke="${C.ink}" stroke-width="3"/>`;
     for (let t = 0; t <= max + 1e-9; t += (o.minor || max / 20)) { const y = y0 + t * sc, big = Math.abs(t / (o.major || max / 5) - Math.round(t / (o.major || max / 5))) < 1e-6; s += L(250, y, 250 + (big ? 22 : 12), y, { w: big ? 2 : 1 }); if (big) s += T(232, y + 5, +t.toFixed(2), { size: 12, anchor: 'end' }); }
-    const py = y0 + v * sc; s += `<path d="M240 ${y0 - 20} v${py - y0 + 10}" stroke="${C.grey}" stroke-width="3" stroke-dasharray="3 2"/><rect x="226" y="${py - 4}" width="40" height="8" fill="${C.red}"/>` + L(240, py, 240, 300, { w: 2 }) + `<rect x="212" y="292" width="56" height="26" rx="4" fill="${C.blue}"/>` + T(305, 40, 'N', { size: 16, bold: true });
+    const none = o.value == null, py = none ? 270 : y0 + v * sc; s += (none ? '' : `<path d="M240 ${y0 - 20} v${py - y0 + 10}" stroke="${C.grey}" stroke-width="3" stroke-dasharray="3 2"/><rect x="226" y="${py - 4}" width="40" height="8" fill="${C.red}"/>`) + L(240, py, 240, 300, { w: 2 }) + `<rect x="212" y="292" width="56" height="26" rx="4" fill="${C.blue}"/>` + T(305, 40, 'N', { size: 16, bold: true });
     return { svg: W(s), a: {} };
   };
   // plane mirror with incident ray and normal
@@ -429,17 +430,20 @@
     N.forEach((n) => { s += `<rect x="${n.x - bw / 2}" y="${n.y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${n.c || '#EAF3FF'}" stroke="${C.ink}" stroke-width="1.6"/>` + T(n.x, n.y + 4.5, n.t, { size: 12, bold: true }); });
     return { svg: W(s, o.vb), a: {} };   // o.vb: a shorter viewBox for one-row machines
   };
-  // particle diagrams in boxes; boxes: [{state: solid|liquid|gas|mixture, label}]
+  // the places of n particles in a box of w × h, d = how wide one is: a solid is a block in rows; a gas fills the box, far apart; in a liquid each one lies in the lowest free place over a wavy floor, so that they touch but stand in no rows
+  AF.dots = (st, n, w, h, d, i) => {
+    const at = [], m = d / 2 + 1, r = k => ((Math.sin(k * 12.9898 + i * 7.1) * 43758.5453) % 1 + 1) % 1, put = (x, y, D) => { if (at.length < n && at.every(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 >= D * D)) at.push([x, y]); };
+    if (st === 'solid') for (let k = 0; k < n; k++) at.push([w / 2 + (k % 5 - 2) * d, h - m - Math.floor(k / 5) * d]);
+    else if (st === 'gas') for (let k = 0, D = Math.sqrt(w * h / n); at.length < n; k++, D *= 0.999) put(m + 4 + r(k) * (w - 2 * m - 8), m + 4 + r(k + 500) * (h - 2 * m - 8), D);
+    else for (let y = h - m; y > m && at.length < n; y--) for (let x = m; x <= w - m; x++) if (y <= h - m - d * 0.35 * (1 + Math.sin(x * 2 / d + i * 2))) put(x, y, d);
+    return at;
+  };
+  // particle diagrams in boxes; boxes: [{state: solid|liquid|gas|mixture (a liquid with something dissolved in it), label, size: 0.8 = a smaller box}]; n: one sample that changes, so many particles in every box
   F.particles = (o) => {
-    const bx = o.boxes || [{ state: 'solid' }, { state: 'liquid' }, { state: 'gas' }], n = bx.length, gap = 460 / n, bw = Math.min(130, gap - 20);
-    let s = ''; bx.forEach((b, i) => { const x = 10 + gap * i + (gap - bw) / 2, y = 50, h = 200; s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`;
-      const P = (cx, cy, c) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="${c || C.blue}" stroke="${C.ink}" stroke-width="1"/>`;
-      const st = b.state || 'solid', r = (k) => ((Math.sin(k * 12.9898 + i * 7.1) * 43758.5453) % 1 + 1) % 1;
-      if (st === 'solid') for (let a = 0; a < 5; a++) for (let c = 0; c < 6; c++) s += P(x + 18 + a * ((bw - 36) / 4), y + h - 18 - c * 17);
-      else if (st === 'liquid') { for (let k = 0; k < 22; k++) s += P(x + 14 + r(k) * (bw - 28), y + h - 14 - (k % 6) * 15 - r(k + 50) * 6); }
-      else if (st === 'gas') { for (let k = 0; k < 7; k++) s += P(x + 16 + r(k) * (bw - 32), y + 16 + r(k + 9) * (h - 32)); }
-      else { for (let k = 0; k < 14; k++) s += P(x + 16 + r(k) * (bw - 32), y + 16 + r(k + 9) * (h - 32), k % 2 ? C.red : C.blue); }
-      s += T(x + bw / 2, y + h + 26, b.label || String.fromCharCode(65 + i), { bold: true, size: 14 }); });
+    const bx = o.boxes || [{ state: 'solid' }, { state: 'liquid' }, { state: 'gas' }], gap = 460 / bx.length;
+    let s = ''; bx.forEach((b, i) => { const st = b.state || 'solid', w = Math.min(130, gap - 20) * (b.size || 1), h = 200 * (b.size || 1), x = 10 + gap * i + (gap - w) / 2, y = 250 - h; s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`;
+      AF.dots(st, o.n || { solid: 30, gas: 7 }[st] || 22, w, h, 17, i).sort((p, q) => p[0] - q[0]).forEach(([a, c], k) => { s += `<circle cx="${(x + a).toFixed(1)}" cy="${(y + c).toFixed(1)}" r="8" fill="${st === 'mixture' && k % 5 === 1 ? C.red : C.blue}" stroke="${C.ink}" stroke-width="1"/>`; });   // from left to right, so that the red ones stand apart
+      s += T(x + w / 2, 276, b.label || String.fromCharCode(65 + i), { bold: true, size: 14 }); });
     return { svg: W(s), a: {} };
   };
   // bar magnets with field lines or a second magnet; o.pair: 'attract' | 'repel' | undefined; o.compass: true

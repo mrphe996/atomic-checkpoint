@@ -162,7 +162,7 @@
  },
  "review27Dec": {
   "status": "ON STAGING, waits for the owner before production",
-  "done": "groups 1-3 of the review (interface, pictures and questions, films of another lesson)",
+  "done": "groups 1-3 of the review (interface, pictures and questions, films of another lesson); all open findings of Codex except the suggestions (evening of 27 Dec)",
   "open": "group 4 (messages for wrong answers, length of the right option), group 5 (own pages for Stages 1-2)",
   "log": "progress/coordination.md section 27"
  }

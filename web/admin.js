@@ -286,7 +286,7 @@
         switch (q.type) {
           case 'mcq': if ((q.options || []).filter(o => o.ok).length !== 1) return 'Tick exactly one correct option.'; ans = q.options.findIndex(o => o.ok); break;
           case 'multi': if (!(q.options || []).some(o => o.ok)) return 'Tick at least one correct option.'; ans = q.options.map((o, i) => (o.ok ? i : -1)).filter(i => i >= 0); break;
-          case 'num': case 'scale': if (q.answer == null || !isFinite(q.answer)) return 'Enter the correct answer as a number.'; ans = { v: String(q.answer), u: q.unit }; break;
+          case 'num': case 'scale': if (q.answer == null || !isFinite(q.answer)) return 'Enter the correct answer as a number.'; ans = { v: GradeCore.answerText({ ...q, bare: true }), u: q.unit }; break;   // in the form the question asks for (3/4, 2.16 × 10^9)
           case 'expr': if (!q.expr) return 'Enter the model answer.'; ans = q.expr; break;
           case 'short': if (!(q.accept || []).length) return 'Add at least one accepted answer.'; return null;
           default: return null;

@@ -25,7 +25,7 @@ FIGS = {}
 for ids, f in [
     # 10.1 Forces around us
     ("u10s1r1 u10s1p11", CARDS(("hands", "pushing a door"), ("magnifier", "a magnet pulling a pin"), ("track", "a ball rolling to a stop"), ("planet", "an apple falling"))),
-    ("u10s1r7 u10s1p09", NM(4)), ("u10s1a2", NM(4.5)), ("u10s1p14", NM(None)),
+    ("u10s1r7 u10s1p09", NM(4)), ("u10s1a2", NM(4.5)), ("u10s1p14", NM(None, 50)),
     ("u10s1a3", FD("box", ("right", "push 40 N", 4), ("left", "friction 10 N", 1))),
     ("u10s1r8", FD("knot in the rope", ("left", "50 N", 3), ("right", "50 N", 3))),
     ("u10s1p02", FD("box", ("down", "weight", 3), ("up", "?", 3), ground=True)), ("u10s1p03", FD("rope", ("left", "pull", 3), ("right", "pull", 3))),

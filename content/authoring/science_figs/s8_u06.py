@@ -5,7 +5,7 @@ ladder only where the question says to use it, and everyday objects (coins, ring
 from science_figs.s7_u01 import CARD, CARDS
 
 def TUBES(liquid, *metals):
-    return {"kind": "tubes", "items": [{"label": m, "metal": "metal " + m, "solution": liquid} if len(m) == 1 else {"label": "", "metal": m, "solution": liquid} for m in metals]}
+    return {"kind": "tubes", "items": [{"label": m, "metal": "metal " + m, "solution": liquid} if len(m) == 1 else dict({"label": "", "metal": m, "solution": liquid}, **({"metalColour": "#C46A3A"} if m == "copper" else {})) for m in metals]}   # copper is not grey
 ACID4 = TUBES("dilute acid", "magnesium", "zinc", "iron", "copper")
 WATER3 = TUBES("water", "calcium", "magnesium", "copper")
 SERIES = {"kind": "sciSeries", "metals": ["potassium", "sodium", "calcium", "magnesium", "aluminium", "zinc", "iron", "lead", "copper", "silver", "gold"]}

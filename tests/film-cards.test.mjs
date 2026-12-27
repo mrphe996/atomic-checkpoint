@@ -300,3 +300,9 @@ test('stills from the films keep their repairs, and long names beside a pie char
   const R = new URL('../', import.meta.url); for (const [k, L] of Object.entries(JSON.parse(fs.readFileSync(new URL('content/authoring/vfig_fixes.json', R))))) { const s = fs.readFileSync(new URL(`web/library/vfig/${k}.svg`, R), 'utf8'); for (const [, b] of L) assert.ok(s.includes(b), `${k}: ${b}`); }
   const wide = t => +/viewBox="0 0 (\d+) 320"/.exec(w.AtomicFig.get('pie', { labels: ['a', t], values: [1, 2] }).svg)[1]; assert.equal(wide('did not'), 480); assert.ok(wide('hospitals, offices and data centres 12%') > 595);
 });
+test('Maths drawings: the parts of a power are multiplied, the label of a tall picture is inside, the decimal point is whole (POWER-BAR-01)', () => {
+  const svg = f => w.window.AtomicFig.get(f.kind, f).svg, bar = (label, ...t) => svg({ kind: 'bars', rows: [{ label, segs: t.map(t => ({ t })) }] }), times = s => (s.match(/>×</g) || []).length;
+  assert.deepEqual([bar('x³', 'x', 'x', 'x'), bar('(a²)⁵', ...Array(5).fill('a²')), bar('−9² = −(9²)', '9', '9'), bar('7e³ + 2e³', ...Array(9).fill('e³')), bar('3 packs', '5', '5', '5')].map(times), [2, 4, 1, 0, 0]);   // the last two are sums
+  const ys = [...svg({ kind: 'bars', rows: Array.from({ length: 5 }, (_, i) => ({ label: 'row ' + i, segs: [{ t: '1' }] })) }).matchAll(/<text[^>]* y="([\d.]+)"/g)].map(m => +m[1]); assert.ok(Math.min(...ys) >= 12, String(Math.min(...ys)));
+  const pv = svg({ kind: 'pvchart', cols: ['O', '.', 't'], rows: [['0', '.', '6']] }); assert.ok(pv.lastIndexOf('<circle') > pv.lastIndexOf('<rect'));   // drawn after the cell that covered half of it
+});

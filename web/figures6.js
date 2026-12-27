@@ -458,12 +458,8 @@
   /* ---------------- Stage 7 Unit 6 Materials and their structure ---------------- */
   // states of matter and the changes between them: solid, liquid, gas boxes with labelled arrows
   F.sciStates = (o = {}) => {
-    const P = (cx, cy, st) => { let s = `<rect x="${cx - 52}" y="${cy - 44}" width="104" height="88" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>`, k = 0;
-      const dot = (x, y, c) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${c || BLUE}" stroke="${INK}" stroke-width="0.8"/>`, r = q => ((Math.sin(q * 12.9898) * 43758.5453) % 1 + 1) % 1;
-      if (st === 'solid') for (let a = 0; a < 6; a++) for (let b = 0; b < 5; b++) s += `<g class="sa a-swing" style="--o:${cx - 40 + a * 16}px ${cy - 32 + b * 16}px">${dot(cx - 40 + a * 16, cy - 32 + b * 16)}</g>`;
-      else if (st === 'liquid') for (k = 0; k < 18; k++) s += dot(cx - 42 + r(k) * 84, cy + 36 - (k % 4) * 13 - r(k + 40) * 4);
-      else for (k = 0; k < 6; k++) s += `<g class="sa a-rise" style="--dx:${(r(k + 3) - 0.5) * 20}px;--dy:${(r(k + 7) - 0.5) * 20}px;--t:${2 + k * 0.3}s">${dot(cx - 40 + r(k) * 80, cy - 34 + r(k + 9) * 68)}</g>`;
-      return s + T(cx, cy + 64, st, { size: 14, bold: true }); };
+    // one sample: the same 15 particles in every box, and none fades out on the screen
+    const P = (cx, cy, st) => `<rect x="${cx - 52}" y="${cy - 44}" width="104" height="88" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>` + AF.dots(st, 15, 104, 88, 12, 1).map(([x, y]) => `<circle cx="${(cx - 52 + x).toFixed(1)}" cy="${(cy - 44 + y).toFixed(1)}" r="5.5" fill="${BLUE}" stroke="${INK}" stroke-width="0.8"/>`).join('') + T(cx, cy + 64, st, { size: 14, bold: true });
     let s = P(80, 210, 'solid') + P(400, 210, 'liquid') + P(240, 72, 'gas');
     const A = (x1, y1, x2, y2, t, tx, ty, c) => arrow(x1, y1, x2, y2, c) + T(tx, ty, t, { size: 12, bold: true, fill: c });
     s += A(140, 196, 338, 196, 'melting', 240, 186, RED) + A(338, 228, 140, 228, 'freezing', 240, 246, BLUE);
@@ -675,13 +671,13 @@
     s += T(110, 116, 'shallow', { size: 11, anchor: 'end' }) + T(110, 236, 'deep', { size: 11, anchor: 'end' }) + T(240, 300, 'deepest hole: most water above, highest pressure', { size: 11.5, fill: GREY });
     return { svg: W(s), a: {} };
   };
-  // diffusion of a dye drop in cold and hot water; o.stage 0..1
+  // diffusion of a dye drop: still in the middle of the cold water (o.stage 0..1), almost even in the hot water
   F.sciDiffuse = (o = {}) => {
     const st = o.stage == null ? 0.6 : o.stage, rn = q => ((Math.sin(q * 91.7) * 43758.5453) % 1 + 1) % 1;
-    const beaker = (cx, label, spread, col) => { let s = `<path d="M${cx - 70} 80 V260 Q${cx - 70} 272 ${cx - 58} 272 H${cx + 58} Q${cx + 70} 272 ${cx + 70} 260 V80" fill="${col}" stroke="${INK}" stroke-width="2.2"/>`;
-      for (let k = 0; k < 46; k++) { const a = rn(k) * Math.PI * 2, r = Math.sqrt(rn(k + 77)) * spread; s += `<circle cx="${(cx + Math.cos(a) * r * 1.1).toFixed(1)}" cy="${(180 + Math.sin(a) * r * 0.9).toFixed(1)}" r="3.4" fill="#8E24AA"/>`; }
-      return s + T(cx, 296, label, { size: 13, bold: true }); };
-    return { svg: W(T(240, 30, 'A drop of dye after a few minutes', { size: 15, bold: true }) + beaker(130, 'cold water', 18 + st * 28, '#E3F2FD') + beaker(350, 'hot water', 22 + st * 58, '#FDECEA')), a: {} };
+    const beaker = (cx, label, col, dots) => `<path d="M${cx - 70} 80 V260 Q${cx - 70} 272 ${cx - 58} 272 H${cx + 58} Q${cx + 70} 272 ${cx + 70} 260 V80" fill="${col}" stroke="${INK}" stroke-width="2.2"/>`
+      + dots.map(([x, y]) => `<circle cx="${(cx + x).toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#8E24AA"/>`).join('') + T(cx, 296, label, { size: 13, bold: true });
+    const drop = Array.from({ length: 46 }, (_, k) => { const a = rn(k) * Math.PI * 2, r = Math.sqrt(rn(k + 77)) * (18 + st * 28); return [Math.cos(a) * r * 1.1, 180 + Math.sin(a) * r * 0.9]; });
+    return { svg: W(T(240, 30, 'A drop of dye after a few minutes', { size: 15, bold: true }) + beaker(130, 'cold water', '#E3F2FD', drop) + beaker(350, 'hot water', '#FDECEA', AF.dots('gas', 46, 140, 192, 7, 1).map(([x, y]) => [x - 70, y + 80]))), a: {} };
   };
 
   /* ---------------- Stage 8 Unit 10 Light ---------------- */

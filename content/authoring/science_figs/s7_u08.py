@@ -75,7 +75,7 @@ for ids, f in [   # Unit Tests A and B
     ("s7u08v3Bq01", CARD("bottle", "Vinegar")), ("s7u08v3Bq02", {"kind": "sciGasTest", "test": "splint", "pop": True}),
     ("s7u08v3Bq04", {"kind": "sciLitmus", "strips": [{"from": "red", "to": "blue"}, {"from": "blue"}], "liquid": "the liquid"}),
     ("s7u08v3Bq06", PH((1, "pH 1"))), ("s7u08v3Bq08", CARD("bug", "A bee sting")),
-    ("s7u08v3Bq15 s7u08v3Bq16 s7u08v3Bq17", BUR), ("s7u08v3Bq18", LIME), ("s7u08v3Bq19", SPLINT), ("s7u08v3Bq20", LIME),
+    ("s7u08v3Bq15 s7u08v3Bq16 s7u08v3Bq17", dict(BUR, reading="acid", flask="tablet in water")), ("s7u08v3Bq18", LIME), ("s7u08v3Bq19", SPLINT), ("s7u08v3Bq20", LIME),
     ("s7u08v3Bq21 s7u08v3Bq22", PH((5, "the field"), (6, ""), (7, ""))), ("s7u08v3Bq23", PH()), ("s7u08v3Bq24", HZ("corrosive")),
     ("s7u08v3Bq25", CARD("flask", "Magnesium ribbon in dilute acid")),
 ]:

@@ -64,7 +64,7 @@ for ids, f in [
     ("s8u09s1p01 s8u09s1p02 s8u09s1p03 s8u09s1f1 s8u09s1r06 s8u09v1k7q", W0), ("s8u09s1a2", LOAD("brick", 30)), ("s8u09s1r02", CARD("bus", "A truck on soft ground")),
     ("s8u09s2r02 s8u09s2p01 s8u09s2p02 s8u09s2f2 s8u09s2f5 s8u09s2m1 s8u09s2p03", SEA(max=40, step=10)), ("s8u09v2k6q s8u09s2p22", SEA((7, "7 m"), max=10, step=2)),
     ("v2_s8u09_9_3_03", CARD("thermo", "A sealed balloon warmed")), ("s8u09s3a04", CARD("map", "A weather map")),
-    ("s8u09s4p13 s8u09s4m2 s8u09s4p16 s8u09v4k7q", SLG), ("v2_s8u09_9_4_04 s8u09v4k3q", LG), ("s8u09s4a04 s8u09s4r03", CARD("ruler", "A metal rod")),
+    ("s8u09s4p13 s8u09v4k7q", SLG), ("s8u09s4m2 s8u09s4p16", dict(SLG, n=15)), ("v2_s8u09_9_4_04 s8u09v4k3q", LG), ("s8u09s4a04 s8u09s4r03", CARD("ruler", "A metal rod")),
     ("s8u09v5k6q", CARDS(("hands", "perfume in warm air"), ("beaker", "colouring in cold water"))), ("s8u09s5a2", CARD("beaker", "Dye in a jar of jelly")),
     ("s8u09s3r02 s8u09s3p01 s8u09s3p03 s8u09s3p13 s8u09s3f2 s8u09s3f5", {"kind": "particles", "boxes": [{"state": "gas", "label": "a gas in a sealed box"}]}),
     ("s8u09s5r02 s8u09s5r05 s8u09s5r06 s8u09s5f1 s8u09s5p06 s8u09s5p14", CARD("beaker", "A drop of colour in water")),

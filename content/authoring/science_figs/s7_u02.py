@@ -88,7 +88,7 @@ FIGS = {
     "u2s4a1": CARD("", "A cork floats on water"),
     "u2s4a4": BOX("1 m", "1 m", "1 m"),
     # 2.5 Mass
-    "u2s5r4": TARE(12.8), "u2s5r6": TARE(12.8), "u2s5p21": TARE(12.8),
+    "u2s5r4": TARE(12.8), "u2s5r6": TARE(12.8), "u2s5p21": dict(TARE(12.8), beaker=64.5),
     "u2s5r8": CARD("scales", "Nothing on the balance", "the display shows 2.0 g"),
             "u2s5p11": {"kind": "row", "items": [{"kind": "flaskbalance", "reading": "50 g", "cotton": False, "fill": "#F7FBFF"}, {"kind": "flaskbalance", "reading": "175 g", "cotton": False, "fill": "#9BC5F2"}], "caps": ["empty", "with water"]},
     "u2s5p14": {"kind": "flaskbalance", "reading": "175 g", "cotton": False, "fill": "#9BC5F2"},

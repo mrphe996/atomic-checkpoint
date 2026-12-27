@@ -7,14 +7,15 @@ const G = createRequire(import.meta.url)(path.join(ROOT, 'shared/grade-core.js')
 const cases = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/private/align/marker-cases-science.json'), 'utf8'));
 const units = {}; const unit = u => units[u] ||= JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', u + '.json'), 'utf8'));
 const find = (u, id) => { for (const s of unit(u).sections) for (const p of ['req', 'prac', 'adv', 'more', 'ext', 'reserve']) for (const q of s[p] || []) if (q.id === id) return q; };
+const right = (q, a) => { const r = G.grade(q, a); return !!(r.ok || (r.ask && q.follow)); };   // every key word is there: the learner then finishes the sentences (follow)
 let bad = 0;
 for (const [u, id, ans, want] of cases) { const q = find(u, id); if (!q) { bad++; console.log('missing', u, id); continue; }
-  const r = G.grade(q, ans); if (!!r.ok !== want) { bad++; console.log(`✗ ${id} want ${want} got ${r.ok} :: ${JSON.stringify(ans).slice(0, 120)}`); } }
+  if (right(q, ans) !== want) { bad++; console.log(`✗ ${id} want ${want} got ${!want} :: ${JSON.stringify(ans).slice(0, 120)}`); } }
 // every new or rewritten question passes with its own model answer
 for (const u of Object.keys(units)) for (const s of units[u].sections) for (const p of ['req', 'prac', 'adv', 'more']) for (const q of s[p] || []) {
   if (!['CREATE_NEW', 'IMPROVE'].includes(q.origin)) continue;
   const model = q.type === 'explain' ? q.model : q.type === 'short' ? G.answerText(q) : q.type === 'num' ? { v: String(q.answer), u: q.unit } : undefined;
-  if (model !== undefined && !G.grade(q, model).ok) { bad++; console.log('✗ model answer fails', u, q.id); } }
+  if (model !== undefined && !right(q, model)) { bad++; console.log('✗ model answer fails', u, q.id); } }
 // beyond-stage terms (docs/camday-knowledge/standards/stage-limits.json) only in a k:"ext" read block, Challenge (adv) or reserve,
 // never in Core (req) or the lesson's other read blocks; keywords and model answers may still accept them as alternatives
 const LIM = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/camday-knowledge/standards/stage-limits.json'), 'utf8')).sci;

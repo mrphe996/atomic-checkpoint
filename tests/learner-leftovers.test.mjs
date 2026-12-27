@@ -63,8 +63,30 @@ test('a picture of a reaction holds as many atoms of each element before as afte
   assert.ok(n > 30, n); assert.deepEqual(off, []);
   assert.ok(['u6s3a1'].every(id => byId(id).fig.boxes[1].spots.every(s => s === 'aaa')));   // ozone, O₃: three atoms joined
 });
+test('one sample keeps its number of particles, and those of a liquid touch but never lie on each other (PARTICLE-COUNT-01)', () => {
+  const w = { GradeCore: G }, off = []; let n = 0; for (const f of ['', 2, 3, 4, 5, 6]) new Function('window', fs.readFileSync(path.join(ROOT, `web/figures${f}.js`), 'utf8'))(w);
+  const nums = (s, re) => [...s.matchAll(re)].map(m => m.slice(1).map(Number)), one = /^(u6s1p16|u6s1a2|s7u06s1a2|s7u06v3Aq21|s7u06v3Bq20|s8u09s4m2|s8u09s4p16)$/;   // … and all of Science 7 lesson 6.2, changes of state
+  for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) { const walk = (o, id, sec) => { if (Array.isArray(o)) return o.forEach(x => walk(x, id, sec)); if (!o || typeof o !== 'object') return; id = o.id || id; if (/^\d+\.\d+$/.test(o.id)) sec = o.id; Object.values(o).forEach(x => walk(x, id, sec)); if (!/^(particles|sciStates)$/.test(o.kind)) return;
+    const s = w.AtomicFig.get(o.kind, o).svg, dots = nums(s, /<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g), states = o.boxes ? o.boxes.map(b => b.state) : ['solid', 'liquid', 'gas']; n++;
+    const B = nums(s, /<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g).map(([x, y, W, H]) => dots.filter(([a, b, r]) => a - r > x && a + r < x + W && b - r > y && b + r < y + H)), N = B.map(b => b.length);
+    if (B.flat().length !== dots.length) off.push(`${id}: a particle outside its box`);
+    B.forEach((b, i) => { if (/liquid|mixture/.test(states[i]) && b.some(([x, y, r], j) => { const near = Math.min(...b.filter((_, k) => k !== j).map(q => Math.hypot(q[0] - x, q[1] - y))); return near < 2 * r || near > 2 * r + 2; })) off.push(`${id}: particles of the liquid on each other, or apart`); });
+    if ((one.test(id) || f === 'stage7-unit06.json' && sec === '6.2') && new Set(N).size > 1) off.push(`${id}: one sample with ${N} particles`); }; walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), f); }
+  assert.ok(n > 80, n); assert.deepEqual(off, []);
+});
 test('every choice that a grid wants is one of its columns (GRID-KEY-01)', () => {
   const off = []; let n = 0; for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) { const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return; Object.values(o).forEach(walk);
     if (o.type !== 'grid' || !o.cols || !(o.rows || []).some(r => Array.isArray(r.a)) || G.isTick(o)) return; n++; if (o.rows.some(r => !r.a.length || r.a.some(a => !o.cols.includes(a)))) off.push(o.id); }; walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8'))); }
   assert.ok(n > 1000, n); assert.deepEqual(off, []);
+});
+test('no picture of a Unit Test prints the step that is being tested, and its lists to choose from are in alphabetical order (TEST-METHOD-01)', () => {
+  const off = [], order = []; let n = 0; for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) for (const P of Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).tests || {})) for (const q of Array.isArray(P) ? P : []) { n++;
+    if (/digits move \d|digit moves \d|places? (left|right)\b|^Compare |^Line up |each step down|same total each time/.test([q.fig && q.fig.move && q.fig.move.text, q.fig && q.fig.note].filter(x => typeof x === 'string').join('\n'))) off.push(q.id);
+    for (const l of [q.type === 'order' && q.items, q.type === 'match' && q.rights, q.type === 'label' && q.labels]) if (l && l.join() !== l.slice().sort().join()) order.push(q.id); }
+  assert.ok(n > 14000, n); assert.deepEqual(off, []); assert.deepEqual(order, []);
+});
+test('Maths 7-9: a product under a fraction bar has brackets, 6x/(5y), or it is drawn as (6x/5)·y (DENOMINATOR-BRACKETS-01)', () => {
+  const off = [], walk = (o, id, k) => { if (typeof o === 'string') { if (/[\w²³⁴⁵)]\/\d+[a-rt-z]\b/.test(o)) off.push(`${id} ${k}: ${o.slice(0, 80)}`); return; } if (!o || typeof o !== 'object') return; for (const [n, v] of Object.entries(o)) if (!/^(accept|must|kw|rubric|expr|wrong|fig|id|src|f|audio|img)$/.test(n)) walk(v, o.id || id, n); };
+  let n = 0; for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage1[789]-unit\d+\.json$/.test(f))) { n++; walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), f, ''); }
+  assert.ok(n > 40, n); assert.deepEqual(off, []);
 });

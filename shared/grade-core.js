@@ -31,7 +31,7 @@
   /* algebra: a small, safe expression evaluator used to mark typed expressions by value.
      Supports numbers, single-letter variables, + − × ÷ * / ^ ² ³, brackets, implicit multiplication (2x, 3(x+1), (a+b)(a−b)) and √. */
   function exprFn(src) {
-    let s = String(src == null ? '' : src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷\s*(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)/g, '/($1)').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
+    let s = String(src == null ? '' : src).toLowerCase().replace(/sqrt/g, '√').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷\s*(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)/g, '/($1)').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
     if (!s || /[^0-9a-z.+\-*/^()√]/.test(s)) return null;
     const tk = []; for (let i = 0; i < s.length;) { const c = s[i];
       if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; tk.push({ n: Number(s.slice(i, j)) }); i = j; }
@@ -91,7 +91,8 @@
     for (const m of p.matchAll(/\bhow many (?:more |fewer )?(°\s?C|[a-z]+)\b[^?.]*?\b(per|an?|each|every) ([a-z]+)/gi)) o.add(rateKey(`${m[1]} per ${m[3]}`, C)); o.delete(null); return o; };
   // decimal places / significant figures a typed number shows ("3.50" → 2 dp, 3 sf)
   const dpOf = s => { const m = String(s).match(/\.(\d+)/); return m ? m[1].length : 0; };
-  const sfOf = s => { const d = String(s).replace(/^[^\d]*/, '').replace(/[^\d.]/g, ''); const t = d.includes('.') ? d.replace('.', '').replace(/^0+/, '') : d.replace(/^0+/, '').replace(/0+$/, ''); return t.length; };
+  const TEN = /\s*(?:[×x*·]|\\times)\s*10\s*(?:\^|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]).*$|e\s*[-+−]?\d+\s*$/i;   // the power of ten of a number in standard form: its digits are no significant figures
+  const sfOf = s => { const d = String(s).replace(TEN, '').replace(/^[^\d]*/, '').replace(/[^\d.]/g, ''); const t = d.includes('.') ? d.replace('.', '').replace(/^0+/, '') : d.replace(/^0+/, '').replace(/0+$/, ''); return t.length; };
   const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5 };
   // the accuracy a number question asks for: q.dp / q.sf, else the prompt ("to 2 decimal places", "3 s.f.", "nearest whole number")
   function accuracy(q) {
@@ -103,8 +104,8 @@
     m = find(SF); if (m) return { sf: NUMW[m[1].toLowerCase()] || Number(m[1]) };
     if (/\b(?:give|round|write|correct|answer)\b[^.?]*nearest (whole number|integer)/i.test(p)) return { dp: 0 }; return {};
   }
-  // the form a number answer must be typed in: q.form, else the prompt ("as a fraction in its simplest form", "as a decimal")
-  const numForm = q => q.form || (/\bfraction or (?:a )?decimal|decimal or (?:a )?fraction|\bor (?:as )?an? decimal\b/i.test(q.prompt) ? '' : /simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
+  // the form a number answer must be typed in: q.form, else the prompt ("as a fraction in its simplest form", "as a decimal", "as an ordinary number", "Give your answer in standard form")
+  const numForm = q => q.form || (/\bordinary number\b/i.test(q.prompt) ? 'ordinary' : /\bgive (?:your|the) answer in standard form\b/i.test(q.prompt) ? 'standard' : /\bfraction or (?:a )?decimal|decimal or (?:a )?fraction|\bor (?:as )?an? decimal\b/i.test(q.prompt) ? '' : /simplest form|lowest terms/i.test(q.prompt) ? 'simplest' : /\b(?:as|give|in) an? decimal\b|\(decimal\b/i.test(q.prompt) ? 'decimal' : /\bas an? (?:\w+ )?fraction\b(?! of)/i.test(q.prompt) ? 'fraction' : '');
   /* algebra form: top-level terms of a typed expression ("3x + 6" → 2, "3(x + 2)" → 1) */
   const signsOf = s => (s.match(/[a-z0-9).²³][+-]/gi) || []).length;   // + and − between terms, at any depth
   const termsOf = s => { let d = 0, n = 1, prev = ''; for (const c of s) { if (c === '(') d++; else if (c === ')') d--; else if ((c === '+' || c === '-') && d === 0 && prev && !/[*/^(+\-]/.test(prev)) n++; prev = c; } return n; };
@@ -411,9 +412,9 @@
         if (hit(vInQ) || (rnd != null && !conv && hit(rnd))) {
           const over = !conv && (acc.dp != null ? dpOf(raw) > acc.dp || /\//.test(raw) : acc.sf != null && sfOf(raw) > acc.sf);
           const f = numForm(q), fm = raw.match(/(\d+)\s*\/\s*(\d+)\s*$/);
-          const formBad = f === 'decimal' ? /\//.test(raw) : (f === 'fraction' || f === 'simplest') && !Number.isInteger(vInQ) ? !fm || (f === 'simplest' && gcd(+fm[1], +fm[2]) !== 1) : false;
+          const formBad = f === 'ordinary' ? TEN.test(raw) : f === 'standard' ? !/^\s*[-−]?\s*[1-9](?:[.,]\d+)?\s*(?:[×x*·]|\\times)\s*10\s*[\^⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/i.test(raw) : f === 'decimal' ? /\//.test(raw) : (f === 'fraction' || f === 'simplest') && !Number.isInteger(vInQ) ? !fm || (f === 'simplest' && gcd(+fm[1], +fm[2]) !== 1) : false;
           if (over || !hit(vInQ)) { out.frac = 0.5; out.accErr = true; out.fb.push(`Your working value is right, but round it to ${acc.dp != null ? acc.dp + ' decimal place' + (acc.dp === 1 ? '' : 's') : acc.sf + ' significant figure' + (acc.sf === 1 ? '' : 's')}${acc.dp === 0 ? ' (a whole number)' : ''}.`); }
-          else if (formBad) { out.frac = 0.5; out.formErr = true; out.fb.push(q.formFb || (f === 'decimal' ? 'The value is right. Write it as a decimal, as the question asks.' : f === 'simplest' ? 'The value is right. Give the fraction in its simplest form: divide the top and bottom by their highest common factor.' : 'The value is right. Write it as a fraction, as the question asks.')); }
+          else if (formBad) { out.frac = 0.5; out.formErr = true; out.fb.push(q.formFb || (f === 'ordinary' ? 'The value is right. Write it out as an ordinary number, without a power of ten.' : f === 'standard' ? 'The value is right. Write it in standard form: a number from 1 up to 10, times a power of ten.' : f === 'decimal' ? 'The value is right. Write it as a decimal, as the question asks.' : f === 'simplest' ? 'The value is right. Give the fraction in its simplest form: divide the top and bottom by their highest common factor.' : 'The value is right. Write it as a fraction, as the question asks.')); }
           else if (unitOk || conv) { out.ok = true; out.frac = 1; if (conv) out.fb.push(`Correct (unit converted: ${v} ${u} = ${numShow(vInQ)} ${q.unit}).`); }
           else { out.frac = 0.5; out.unitErr = true; out.fb.push(noUnit ? 'The value is right. Choose its unit as well.' : q.unitFb || `The value is right but the unit is not. What unit is this quantity measured in?`); }
           break;
@@ -632,8 +633,9 @@
   function numText(q) {
     const f = q.qn == null && q.type === 'num' ? numForm(q) : '', v = q.answer;
     if ((f === 'fraction' || f === 'simplest') && typeof v === 'number' && !Number.isInteger(v)) { const a = Math.abs(v);
-      for (let d = 2; d <= 1000; d++) { const n = Math.round(a * d); if (Math.abs(n / d - a) <= Math.min(q.tol || 1e-9, 1e-5)) { const w = Math.floor(n / d); return (v < 0 ? '−' : '') + (w && /mixed/i.test(q.prompt) ? w + ' ' + (n - w * d) : n) + '/' + d; } } }
-    const p = q.qn == null && typeof v === 'number' ? accuracy(q).dp : null; return p > 4 ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(p) : numShow(v);
+      for (let d = 2; d <= 10000; d++) { const n = Math.round(a * d); if (Math.abs(n / d - a) <= Math.min(q.tol || 1e-9, 1e-5)) { const w = Math.floor(n / d); return (v < 0 ? '−' : '') + (w && /mixed/i.test(q.prompt) ? w + ' ' + (n - w * d) : n) + '/' + d; } } }
+    if (f === 'standard' && v) { const sf = accuracy(q).sf, [c, e] = v.toExponential(sf ? sf - 1 : undefined).split('e'); return c.replace('-', '−') + ' × 10^' + +e; }
+    const p = q.qn == null && typeof v === 'number' ? accuracy(q).dp : null; return p > 4 || p != null && +v.toFixed(p) !== v ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(p) : numShow(v);   // 0.571 for "3 d.p.", not 4/7
   }
   function answerText(q) {
     switch (q.type) {
@@ -699,9 +701,9 @@
     switch (q.type) {
       case 'mcq': case 'multi': s.options = q.options.map(o => (o.e ? { t: o.t, e: o.e } : { t: o.t })); break;   // a picture card keeps its picture
       case 'num': case 'scale': s.unit = q.unit; s.units = q.units; if (q.bare) s.bare = true; break;
-      case 'label': s.anchors = Object.keys(q.spots); s.labels = shuffle(Object.values(q.spots), 'k' + q.id); break;
-      case 'order': { let it = shuffle(q.items, 'k' + q.id); if (it.join() === q.items.join()) it = it.slice().reverse(); s.items = it; break; }
-      case 'match': s.lefts = q.pairs.map(p => p.l); s.rights = shuffle(q.pairs.map(p => p.r), 'k' + q.id); break;
+      case 'label': s.anchors = Object.keys(q.spots); s.labels = Object.values(q.spots).sort(); break;   // lists to choose from: in alphabetical order
+      case 'order': s.items = q.items.slice().sort(); break;
+      case 'match': s.lefts = q.pairs.map(p => p.l); s.rights = q.pairs.map(p => p.r).sort(); break;
       case 'grid': s.cols = q.cols; s.mode = isTick(q) ? 'tick' : 'classify'; s.rows = q.rows.map(r => ({ l: r.l })); break;
       case 'table': s.head = q.head; s.rows = q.rows.map(r => r.map(c => c && typeof c === 'object' ? { blank: true } : c)); break;
       case 'explain': break;

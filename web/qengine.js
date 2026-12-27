@@ -39,11 +39,13 @@
   const parseNum = s => { if (s == null) return null; const t = String(s).replace(/[×x,\s]/gi, m => m === ',' ? '.' : '').trim(); if (t === '') return null; const v = Number(t); return isFinite(v) ? v : null; };
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
   // The number keypad of an iPhone has no minus, no fraction bar and no space (1 1/2). Three keys beside every number box, always all three, so they tell nothing about the answer (PHONE-MINUS-01).
-  function signs(host) {
-    if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return host;
+  // A question that asks for standard form has a key for the power of ten too, on a computer as well (POWER-FORM-01).
+  function signs(host, std) {
+    const keys = window.matchMedia && matchMedia('(pointer: coarse)').matches ? [['−', '-', 'minus'], ['/', '/', 'fraction bar'], ['space', ' ', 'space']] : []; if (std) keys.push(['×10ⁿ', ' × 10^', 'times ten to the power']);
+    if (!keys.length) return host;
     let at = null; host.addEventListener('focusin', e => { if (e.target.matches('input')) at = e.target; });
     const put = c => { const i = at || host.querySelector('input'); if (i.disabled) return; i.focus(); i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.dispatchEvent(new Event('input')); };
-    host.append(el('span', { class: 'signs' }, ...[['−', '-', 'minus'], ['/', '/', 'fraction bar'], ['space', ' ', 'space']].map(([t, c, l]) => el('button', { class: 'mkey', type: 'button', 'aria-label': l, onmousedown: e => e.preventDefault(), onclick: () => put(c) }, t))));
+    host.append(el('span', { class: 'signs' }, ...keys.map(([t, c, l]) => el('button', { class: 'mkey', type: 'button', 'aria-label': l, onmousedown: e => e.preventDefault(), onclick: () => put(c) }, t))));
     return host;
   }
 
@@ -114,7 +116,7 @@
         const npv = el('span', { class: 'mathprev numprev', 'aria-live': 'polite' });
         const nshow = () => { const v = String(inp.value || '').trim(); const t = window.AtomicMath && /[\/^√]/.test(v) ? AtomicMath.tex(v.replace(/^(\d+) (\d+)\/(\d+)$/, '$1 $2/$3')) : null; if (t) AtomicMath.render(t, npv); else npv.textContent = ''; };
         inp.oninput = () => { resp.v = inp.value; changed(); nshow(); };
-        const row = signs(el('div', { class: 'numrow' }, inp));
+        const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
         if (q.unit !== '×') {
           const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...shuffle(q.units, seed + 'u').map(u => el('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
