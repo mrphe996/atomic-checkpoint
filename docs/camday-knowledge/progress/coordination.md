@@ -846,3 +846,4 @@ Technical:
 - **Words of Science 3-6** find their drawing in the table `SCI` of `web/vocab-art.js`, not by the name of the emoji.
 - **Answer pack:** one option of one Unit Test question of Maths 4 changed on staging with `tools/xfer/repair.ts` (one-off function `pack-repair`, now a 410 stub). Production needs the same call before the page goes out, and the migration `20261227000100_roadmap_refresh.sql`.
 - **Books:** the lesson books and notes whose pictures or readings changed were printed again; production's store gets them with `copy-in`.
+- **State on 27 Dec, afternoon:** `staging` shows the bundle and the style sheet of b55ac44b (compared file by file), the functions `api` and `paper` of staging run the shared code of 1492f7a0 and answer (762 papers, none short). To check papers on a phone: `tests/e2e_fixes_1227.py` F1.
