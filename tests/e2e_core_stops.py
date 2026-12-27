@@ -47,7 +47,7 @@ with sync_playwright() as p:
                 if (k.get('look') or {}).get('first') and (not pg.locator('#lookGo').count() or pg.locator('.qlayer .opt').count()): bad.append('the look does not come first')
                 answer(k['q']); SHOTS and pg.locator('.qlayer .stop').screenshot(path=f"{SHOTS}/{c}-{l}-{kind}{n}-done{'-phone' if phone else ''}.png"); pg.click('#continueVideo')
             pg.wait_for_timeout(120)
-        play(s['lv']['dur'] - 1.2); pg.wait_for_function("id => Core.vstate(Core.cur(), id).completed", arg=l, timeout=9000)
+        play((s['lv'].get('cover') or {}).get('to', s['lv']['dur']) - 1.2); pg.wait_for_function("id => Core.vstate(Core.cur(), id).completed", arg=l, timeout=9000)
         st = pg.evaluate("id => { const v = Core.vstate(Core.cur(), id); return [Object.keys(v.stops).sort(), Object.values(v.stops).every(r => r.done && !r.extra), Object.values(v.tries || {}).filter(r => r.done).length]; }", l)
         ok(not bad and st == [sorted(k['id'] for k in s['stops']), True, 0], f"{tag}: new learner, {len(s['stops'])} questions to answer, {len(spare)} skipped, finished {bad or ''}"); pg.evaluate("location.hash='#home'"); pg.wait_for_timeout(1200)   # the countdown to Practice looks once a second whether the learner has left
         # finished with the questions of the older film

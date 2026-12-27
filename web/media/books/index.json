@@ -114,8 +114,8 @@
   "pages": 13,
   "dir": "media/books/c7u03/",
   "ext": "webp",
-  "pdf": "media/books/c7u03.pdf?v=e70292a2dc",
-  "v": "e70292a2dc",
+  "pdf": "media/books/c7u03.pdf?v=ed60d95ad2",
+  "v": "ed60d95ad2",
   "secs": {
    "3.1": [
     2,
@@ -288,8 +288,8 @@
   "pages": 12,
   "dir": "media/books/c7u10/",
   "ext": "webp",
-  "pdf": "media/books/c7u10.pdf?v=ad3473d324",
-  "v": "ad3473d324",
+  "pdf": "media/books/c7u10.pdf?v=2af99c4e72",
+  "v": "2af99c4e72",
   "secs": {
    "10.1": [
     2,
@@ -311,8 +311,8 @@
   "pages": 25,
   "dir": "media/books/c7u11/",
   "ext": "webp",
-  "pdf": "media/books/c7u11.pdf?v=25e186555d",
-  "v": "25e186555d",
+  "pdf": "media/books/c7u11.pdf?v=4e5846467c",
+  "v": "4e5846467c",
   "secs": {
    "11.1": [
     2,
@@ -369,8 +369,8 @@
   "pages": 17,
   "dir": "media/books/c7u13/",
   "ext": "webp",
-  "pdf": "media/books/c7u13.pdf?v=d795433ba2",
-  "v": "d795433ba2",
+  "pdf": "media/books/c7u13.pdf?v=573652abf3",
+  "v": "573652abf3",
   "secs": {
    "13.1": [
     2,
@@ -396,8 +396,8 @@
   "pages": 32,
   "dir": "media/books/c7u14/",
   "ext": "webp",
-  "pdf": "media/books/c7u14.pdf?v=f3f11c90ec",
-  "v": "f3f11c90ec",
+  "pdf": "media/books/c7u14.pdf?v=c7729de4c7",
+  "v": "c7729de4c7",
   "secs": {
    "14.1": [
     2,
@@ -884,8 +884,8 @@
   "pages": 31,
   "dir": "media/books/c8u14/",
   "ext": "webp",
-  "pdf": "media/books/c8u14.pdf?v=b0301b7411",
-  "v": "b0301b7411",
+  "pdf": "media/books/c8u14.pdf?v=6540fa330e",
+  "v": "6540fa330e",
   "secs": {
    "14.1": [
     2,
@@ -1264,8 +1264,8 @@
   "pages": 19,
   "dir": "media/books/c9u10/",
   "ext": "webp",
-  "pdf": "media/books/c9u10.pdf?v=ca49b3c20c",
-  "v": "ca49b3c20c",
+  "pdf": "media/books/c9u10.pdf?v=933c3655eb",
+  "v": "933c3655eb",
   "secs": {
    "10.1": [
     2,
@@ -1349,8 +1349,8 @@
   "pages": 20,
   "dir": "media/books/c9u13/",
   "ext": "webp",
-  "pdf": "media/books/c9u13.pdf?v=9e3e51bb82",
-  "v": "9e3e51bb82",
+  "pdf": "media/books/c9u13.pdf?v=18941b1c7a",
+  "v": "18941b1c7a",
   "secs": {
    "13.1": [
     2,
@@ -1818,8 +1818,8 @@
   "pages": 16,
   "dir": "media/books/c6u17/",
   "ext": "webp",
-  "pdf": "media/books/c6u17.pdf?v=61d48c4d73",
-  "v": "61d48c4d73",
+  "pdf": "media/books/c6u17.pdf?v=9e06b8483c",
+  "v": "9e06b8483c",
   "secs": {
    "17.1": [
     2,
@@ -2271,8 +2271,8 @@
   "pages": 14,
   "dir": "media/books/c4u01/",
   "ext": "webp",
-  "pdf": "media/books/c4u01.pdf?v=ae911816e1",
-  "v": "ae911816e1",
+  "pdf": "media/books/c4u01.pdf?v=b32b1b49d8",
+  "v": "b32b1b49d8",
   "secs": {
    "1.1": [
     2,
@@ -2348,8 +2348,8 @@
   "pages": 11,
   "dir": "media/books/c4u04/",
   "ext": "webp",
-  "pdf": "media/books/c4u04.pdf?v=84092b8bb2",
-  "v": "84092b8bb2",
+  "pdf": "media/books/c4u04.pdf?v=914f45658e",
+  "v": "914f45658e",
   "secs": {
    "4.1": [
     2,
@@ -3197,13 +3197,13 @@
   }
  },
  "s7u03": {
-  "read": "5d9ebbd9b5",
+  "read": "f674890915",
   "title": "Camday Science Stage 7 · Unit 3: Cells",
   "pages": 33,
   "dir": "media/books/s7u03/",
   "ext": "webp",
-  "pdf": "media/books/s7u03.pdf?v=e19bbf266b",
-  "v": "e19bbf266b",
+  "pdf": "media/books/s7u03.pdf?v=2429708061",
+  "v": "2429708061",
   "secs": {
    "3.1": [
     2,
@@ -3232,13 +3232,13 @@
   }
  },
  "s7u04": {
-  "read": "cc08c1df0c",
+  "read": "ef783d1079",
   "title": "Camday Science Stage 7 · Unit 4: Classifying Living Things",
   "pages": 29,
   "dir": "media/books/s7u04/",
   "ext": "webp",
-  "pdf": "media/books/s7u04.pdf?v=0cfccf56df",
-  "v": "0cfccf56df",
+  "pdf": "media/books/s7u04.pdf?v=75ab0ab6b0",
+  "v": "75ab0ab6b0",
   "secs": {
    "4.1": [
     2,
@@ -3271,13 +3271,13 @@
   }
  },
  "s7u05": {
-  "read": "52b99e3d03",
+  "read": "3ff5d7d050",
   "title": "Camday Science Stage 7 · Unit 5: Food Chains and Food Webs",
   "pages": 17,
   "dir": "media/books/s7u05/",
   "ext": "webp",
-  "pdf": "media/books/s7u05.pdf?v=734c990ac7",
-  "v": "734c990ac7",
+  "pdf": "media/books/s7u05.pdf?v=9d5c39a1e7",
+  "v": "9d5c39a1e7",
   "secs": {
    "5.1": [
     2,
@@ -3298,13 +3298,13 @@
   }
  },
  "s7u06": {
-  "read": "fedb80bfae",
+  "read": "a302dfd6d9",
   "title": "Camday Science Stage 7 · Unit 6: Materials and Their Structure",
   "pages": 38,
   "dir": "media/books/s7u06/",
   "ext": "webp",
-  "pdf": "media/books/s7u06.pdf?v=f269af1ac7",
-  "v": "f269af1ac7",
+  "pdf": "media/books/s7u06.pdf?v=7e982f46cd",
+  "v": "7e982f46cd",
   "secs": {
    "6.1": [
     2,
@@ -3341,13 +3341,13 @@
   }
  },
  "s7u07": {
-  "read": "436b338688",
+  "read": "bda96ae342",
   "title": "Camday Science Stage 7 · Unit 7: Properties of Materials",
   "pages": 22,
   "dir": "media/books/s7u07/",
   "ext": "webp",
-  "pdf": "media/books/s7u07.pdf?v=1825d994d1",
-  "v": "1825d994d1",
+  "pdf": "media/books/s7u07.pdf?v=e61b18d102",
+  "v": "e61b18d102",
   "secs": {
    "7.1": [
     2,
@@ -3376,13 +3376,13 @@
   }
  },
  "s7u08": {
-  "read": "2fa2267327",
+  "read": "056465778c",
   "title": "Camday Science Stage 7 · Unit 8: Acids and Alkalis",
   "pages": 23,
   "dir": "media/books/s7u08/",
   "ext": "webp",
-  "pdf": "media/books/s7u08.pdf?v=d0f7318f15",
-  "v": "d0f7318f15",
+  "pdf": "media/books/s7u08.pdf?v=101518232d",
+  "v": "101518232d",
   "secs": {
    "8.1": [
     2,
@@ -3411,13 +3411,13 @@
   }
  },
  "s7u09": {
-  "read": "69e03aaf44",
+  "read": "8c68125783",
   "title": "Camday Science Stage 7 · Unit 9: Chemical Reactions",
   "pages": 24,
   "dir": "media/books/s7u09/",
   "ext": "webp",
-  "pdf": "media/books/s7u09.pdf?v=f57c1cd5e9",
-  "v": "f57c1cd5e9",
+  "pdf": "media/books/s7u09.pdf?v=3dd1130c02",
+  "v": "3dd1130c02",
   "secs": {
    "9.1": [
     2,
@@ -3481,13 +3481,13 @@
   }
  },
  "s7u11": {
-  "read": "4ceaacd103",
+  "read": "20c9f65c28",
   "title": "Camday Science Stage 7 · Unit 11: Energy",
   "pages": 23,
   "dir": "media/books/s7u11/",
   "ext": "webp",
-  "pdf": "media/books/s7u11.pdf?v=c34396431f",
-  "v": "c34396431f",
+  "pdf": "media/books/s7u11.pdf?v=2ad0010af6",
+  "v": "2ad0010af6",
   "secs": {
    "11.1": [
     2,
@@ -3591,8 +3591,8 @@
   "pages": 28,
   "dir": "media/books/s7u14/",
   "ext": "webp",
-  "pdf": "media/books/s7u14.pdf?v=0a04ad481e",
-  "v": "0a04ad481e",
+  "pdf": "media/books/s7u14.pdf?v=b24c66b9b2",
+  "v": "b24c66b9b2",
   "secs": {
    "14.1": [
     2,
@@ -4090,13 +4090,13 @@
   }
  },
  "s9u02": {
-  "read": "b1c4a6dce0",
+  "read": "ca12eb3123",
   "title": "Camday Science Stage 9 · Unit 2: Excretion",
   "pages": 11,
   "dir": "media/books/s9u02/",
   "ext": "webp",
-  "pdf": "media/books/s9u02.pdf?v=5ab7f587dc",
-  "v": "5ab7f587dc",
+  "pdf": "media/books/s9u02.pdf?v=33437f8762",
+  "v": "33437f8762",
   "secs": {
    "2.1": [
     2,
@@ -4214,13 +4214,13 @@
   }
  },
  "s9u06": {
-  "read": "2f2a819029",
+  "read": "308e915c83",
   "title": "Camday Science Stage 9 · Unit 6: Displacement Reactions",
   "pages": 13,
   "dir": "media/books/s9u06/",
   "ext": "webp",
-  "pdf": "media/books/s9u06.pdf?v=93c1d1e999",
-  "v": "93c1d1e999",
+  "pdf": "media/books/s9u06.pdf?v=04f4e50f58",
+  "v": "04f4e50f58",
   "secs": {
    "6.1": [
     2,
@@ -4268,13 +4268,13 @@
   }
  },
  "s9u08": {
-  "read": "dc9b2c286b",
+  "read": "03b48f5fdf",
   "title": "Camday Science Stage 9 · Unit 8: Rate of Reaction",
   "pages": 20,
   "dir": "media/books/s9u08/",
   "ext": "webp",
-  "pdf": "media/books/s9u08.pdf?v=e07ef7c1c0",
-  "v": "e07ef7c1c0",
+  "pdf": "media/books/s9u08.pdf?v=0d73bac7bb",
+  "v": "0d73bac7bb",
   "secs": {
    "8.1": [
     2,

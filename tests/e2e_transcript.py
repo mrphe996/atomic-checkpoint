@@ -1,6 +1,6 @@
 """The Transcript tab of a lesson film never shows words after a pause question that is still open (they often start with its answer).
 Every film of every course, in the real page: first visit, then after each pause question, then with the film finished (all words).
-A line that stands on the picture (fnotes) is in the words too; no line says the number of an older lesson list; the words after a question that may be skipped are in e2e_rewatch.py.
+A line that stands on the picture (fnotes) is in the words too; no line says the number of an older lesson list (the greeting and the last sentence of such a film are not played, so their words are not shown either: lv.cover); the words after a question that may be skipped are in e2e_rewatch.py.
   python3 tests/e2e_transcript.py            all 27 courses (about 4 minutes)
   STAGES=27,8 python3 tests/e2e_transcript.py
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &"""
@@ -17,7 +17,7 @@ UNIT = r"""async ([stage, unit]) => {
   const C = await (await fetch(`content/stage${stage}-unit${String(unit).padStart(2, '0')}.json`)).json(); if (Core.STAGE !== stage) await Core.switchStage(stage); await Core.switchUnit(unit);
   const secs = s => { const [m, x] = s.split(':'); return m * 60 + +x; };
   for (const s of C.sections) {
-    const own = (s.fnotes || []).map(n => [n.from]); const V = s.lv ? { caps: (s.lv.captions || []).concat(own), t: x => s.lv.times[x.id] } : { caps: s.captions || [], t: x => x.t }; if (!V.caps.length) continue;
+    const own = (s.fnotes || []).map(n => [n.from]), cv = (s.lv || {}).cover, V = s.lv ? { caps: (s.lv.captions || []).filter(c => !cv || c[0] > cv.from - .05 && c[0] < cv.to).concat(own), t: x => s.lv.times[x.id] } : { caps: s.captions || [], t: x => x.t }; if (!V.caps.length) continue;
     const st = Core.cur(), vs = Core.vstate(st, s.id); vs.stops = {}; vs.completed = false; vs.pos = 0; out.films++; (s.cards || []).forEach(c => { if (c.was) vs.stops[c.was] = { done: true, ok: true, tries: 1 }; });
     location.hash = '#x'; location.hash = '#' + (s.lv && s.lesson ? 'vw-' : 'v-') + s.id.replace('.', '-');
     let tab = null; for (let i = 0; i < 200 && !tab; i++) { await wait(10); const h = document.querySelector('#sub .ttl'); if (h && h.textContent.includes('Lesson ' + s.id + ' ')) tab = [...document.querySelectorAll('.side .tabs button')].find(b => /Transcript/.test(b.textContent)); }
