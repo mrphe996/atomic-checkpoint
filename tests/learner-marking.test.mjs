@@ -47,6 +47,8 @@ test('the products of a reaction in either order (MARKER-CLOZE-ORDER-01)', () =>
 const passes = (q, t) => { const m = g(q, t); return m.ok || !!m.ask && !!q.follow; };   // a typed explanation in a film: the key words are there, the learner chooses the sentence (KEY-WORDS-01)
 test('the answer shown to a learner is full marks when typed (SHOWN-FORM-01)', () => {
   assert.equal(G.answerText(byId('m3u06s1r03')), '1/4'); assert.equal(G.answerText(byId('m9u01s2k02')), '0.000008'); assert.equal(G.numShow(1.2e-7), '1.2 × 10^-7');
+  const dec = (prompt, answer, tol) => { const q = { type: 'num', prompt, answer, tol, unit: '×' }, t = G.answerText(q); assert.equal(G.grade(q, { v: t, u: '×' }).frac, 1, t); return t; };
+  assert.deepEqual([dec('Write your answer as a decimal.', 11 / 60, 0.005), dec('Write your answer as a decimal.', 299 / 600, 0.001), dec('Give it as a decimal (3 d.p.).', 4 / 7, 0.0005), dec('Write 3/8 as a decimal.', 0.375, 0)], ['0.18', '0.498', '0.571', '0.375']);
   const bad = all.filter(q => (q.type === 'num' && !g(q, { v: G.answerText(q), u: q.unit }).ok) || (['short', 'expr', 'explain'].includes(q.type) && !passes(q, G.answerText(q)))).map(q => q.id + ' ' + G.answerText(q)); assert.deepEqual(bad, []);
 });
 test('a sentence that says nothing never scores full in an explain question (RUBRIC-LOOSE-01, MARKER-SYN-OPT-01)', () => {

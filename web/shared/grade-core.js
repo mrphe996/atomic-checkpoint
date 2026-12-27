@@ -637,7 +637,9 @@
     if ((f === 'fraction' || f === 'simplest') && typeof v === 'number' && !Number.isInteger(v)) { const a = Math.abs(v);
       for (let d = 2; d <= 10000; d++) { const n = Math.round(a * d); if (Math.abs(n / d - a) <= Math.min(q.tol || 1e-9, 1e-5)) { const w = Math.floor(n / d); return (v < 0 ? '−' : '') + (w && /mixed/i.test(q.prompt) ? w + ' ' + (n - w * d) : n) + '/' + d; } } }
     if (f === 'standard' && v) { const sf = accuracy(q).sf, [c, e] = v.toExponential(sf ? sf - 1 : undefined).split('e'); return c.replace('-', '−') + ' × 10^' + +e; }
-    const p = q.qn == null && typeof v === 'number' ? accuracy(q).dp : null; return p > 4 || p != null && +v.toFixed(p) !== v ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(p) : numShow(v);   // 0.571 for "3 d.p.", not 4/7
+    let p = q.qn == null && typeof v === 'number' ? accuracy(q).dp : null;
+    if (f === 'decimal' && p == null && /\//.test(numShow(v))) for (p = 1; p < 4 && Math.abs(+v.toFixed(p) - v) > (q.tol || 0);) p++;   // a decimal that does not end: as many places as the marker needs
+    return p > 4 || p != null && +v.toFixed(p) !== v ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(p) : numShow(v);   // 0.571 for "3 d.p.", not 4/7
   }
   function answerText(q) {
     switch (q.type) {
