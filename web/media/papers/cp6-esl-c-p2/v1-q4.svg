@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="97" viewBox="0 0 545 97" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="97" fill="#fff"/>
+<rect x="12.0" y="10.0" width="161.0" height="56.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="92.5" y="87.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">A</text>
+<text x="92.5" y="53.1" fill="#222222" stroke="none" text-anchor="middle" font-size="42" font-weight="400">21 cm</text>
+<rect x="192.0" y="10.0" width="161.0" height="56.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="272.5" y="87.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">B</text>
+<text x="272.5" y="53.1" fill="#222222" stroke="none" text-anchor="middle" font-size="42" font-weight="400">12 cm</text>
+<rect x="372.0" y="10.0" width="161.0" height="56.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="452.5" y="87.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">C</text>
+<text x="452.5" y="53.1" fill="#222222" stroke="none" text-anchor="middle" font-size="42" font-weight="400">24 cm</text>
+</svg>

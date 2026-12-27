@@ -22,9 +22,9 @@
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.PaperCore = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
-  const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr', 'para'];   // all answers written or placed: no choices, no drop-downs
+  const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr', 'para', 'mcq'];   // all answers written or placed: no choices, no drop-downs; only the English papers of Checkpoint (ids cp…) have choices, like the real test
   const SPEC = { table: ['head', 'rows'], graph: ['x', 'y', 'plot'], order: ['items'], steps: ['answer'], expr: ['expr'] };   // fields each spec must have
-  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'words'];
+  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'words', 'opt'];
   const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note', 'cast'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
@@ -39,7 +39,7 @@
       if ((m = line.match(/^section:\s*(.+)$/))) { sec = m[1]; p = last = null; return; }
       if ((m = line.match(/^===\s*(\d+)\s*$/))) { q = { n: Number(m[1]), sec, lead: [], img: null, parts: [] }; qs.push(q); p = null; last = q.lead; return; }
       if ((m = line.match(/^---\s*([a-z])\s*\[(\d+)\]\s*([a-z]+)(?:\s+([A-Z]{2,4}))?\s*$/))) {
-        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3])) err(n, `type "${m[3]}": use ${TYPES.join(', ')} (answers are written, no choices)`);
+        if (!q) err(n, 'a part before any question'); if (!TYPES.includes(m[3]) || m[3] === 'mcq' && !/^cp\d-/.test(head.paper)) err(n, `type "${m[3]}": use ${TYPES.join(', ')} (answers are written, no choices)`);
         p = { part: m[1], pts: Number(m[2]), type: m[3], obj: m[4] || '', prompt: [], f: {} }; q.parts.push(p); last = p.prompt; return;
       }
       if (!q) { if ((m = line.match(/^([a-z]+):\s*(.*)$/)) && HEAD_KEYS.includes(m[1])) { head[m[1]] = m[2]; last = null; return; } err(n, 'expected a paper field'); }
@@ -79,6 +79,7 @@
         if (!one('model') && o.accept.every(a => a[0] === '/' && a.lastIndexOf('/') > 0)) bad('a short answer given only as /patterns/ needs model: (the mark scheme shows it)'); break;
       case 'cloze': o.text = (one('text') || bad('needs text: with {1}, {2}…')).replace(/\\n/g, '\n'); o.blanks = (f.gap || []).map(alts);
         if ((o.text.match(/\{\d+\}/g) || []).length !== o.blanks.length) bad('every {n} gap needs a gap: line'); break;
+      case 'mcq': o.options = (f.opt || []).map(t => t.startsWith('* ') ? { t: t.slice(2), ok: true } : { t }); o.fixed = true; if (o.options.length < 3 || o.options.filter(x => x.ok).length !== 1) bad('opt: three or more lines, the right one starts with "* "'); break;
       case 'explain': o.rubric = points();
         if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
         if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
@@ -97,7 +98,7 @@
 
   /* what the learner gets before handing in: the paper without keys */
   const publicPaper = P => ({ id: P.id, subject: P.subject, set: P.set || 'A', level: P.level || 'normal', stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, note: P.note, max: P.max,
-    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines', 'pics', 'say']))) });
+    items: P.items.map(q => Object.assign(G.stripKeys(q), pick(q, ['qn', 'part', 'lead', 'img', 'cap', 'text', 'lines', 'pics', 'say']))).map((o, i) => { if (o.type === 'order' && String(o.items) === String(P.items[i].items)) o.items.reverse(); return o; }) });   // the lines of an ordering question are handed out in another order than the answer (ORDER-PRINT-01)
   function pick(o, ks) { const r = {}; ks.forEach(k => { if (o[k] != null) r[k] = o[k]; }); if (o.type === 'cloze') r.n = o.blanks.length; return r; }
 
   /* marks, by question, and the mark scheme to show afterwards */
@@ -107,7 +108,7 @@
     const score = Math.round(Object.values(r.per).reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100;
     const byQ = {}; P.items.forEach(q => { const b = (byQ[q.qn] = byQ[q.qn] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
-    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' || q.type === 'para' ? q.rubric.map(p => p.pt).join(' / ') : q.type === 'steps' ? G.numShow(q.answer) + (q.unit ? ' ' + q.unit : '') : G.answerText(q), model: q.model || '', reason: q.reason || '' }]));
+    const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' || q.type === 'para' ? q.rubric.map(p => p.pt).join(' / ') : q.type === 'steps' ? q.show || (q.unit === '$' ? '$' + (q.answer % 1 ? q.answer.toFixed(2) : q.answer) : G.numShow(q.answer) + (q.unit ? ' ' + q.unit : '')) : G.answerText(q), model: q.model || '', reason: q.reason || '', ...(q.solsvg ? { svg: q.solsvg } : {}) }]));   // svg: the answer as a drawing (Checkpoint)
     P.items.forEach(q => { const s = scheme[q.id], h = q.type === 'cloze' || q.type === 'para' ? G.grade(q, (answers || {})[q.id], true).hits || [] : null;   // which gaps and which points of the writing were right; the words of the recording
       if (q.type === 'para' && G.grade(q, (answers || {})[q.id], true).off) s.off = true;   // about something else: no marks, and the page says why
       if (h) s.hits = q.type === 'para' ? q.rubric.map((p, i) => [p.pt, !!h[i]]) : q.blanks.map((_, i) => !!h[i]); if (q.listen) s.lines = q.listen.lines; });

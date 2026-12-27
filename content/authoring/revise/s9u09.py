@@ -33,7 +33,7 @@ NEW_STOPS = {
 
 DROP = {"9.1": ["s9u09s1p01", "s9u09s1p13", "s9u09s1p14"], "9.2": ["s9u09s2p04", "s9u09s2p05"], "9.3": ["s9u09s3p01", "s9u09s3p02", "s9u09s3p08"]}
 
-CYL = {"kind": "barchart", "labels": ["water only", "water + stone"], "values": [40, 58], "ymax": 70, "step": 10, "ylabel": "Reading on measuring cylinder (cm³)"}
+CYL = {"kind": "barchart", "labels": ["water only", "water + stone"], "values": [40, 58], "ymax": 60, "step": 4, "ylabel": "Reading on measuring cylinder (cm³)"}
 NEW_PRAC = {
  "9.1": [
   nm("s9u09s1p21", "M", "O1", "Use the chart. What is the volume of the stone?", 18, "cm³", tol=0, units=["cm³", "cm3"], fig=CYL, skill="Data"),

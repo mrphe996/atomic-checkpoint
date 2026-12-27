@@ -56,7 +56,7 @@ NEW_PRAC = {
   nm("s8u14s2p21", "M", "O2", "Use the chart. About how many times wider is Jupiter than Earth (to the nearest whole number)?", 11, "", tol=0.5, units=[""], fig=SIZE, skill="Data"),
   gd("s8u14s2p22", "H", "O3", "Use the chart. Rocky planet or gas planet?", ["Type"],
      [("Mercury", ["Rocky"]), ("Earth", ["Rocky"]), ("Jupiter", ["Gas"]), ("Neptune", ["Gas"])], extra=["Dwarf planet"], fig=SIZE),
-  mc("s8u14s2p23", "H", "O2", "Planets shine with a steady light but stars twinkle because…", "planets reflect sunlight and are much closer, so they look like tiny discs, not points", [("planets are hotter than stars", "Stars are much hotter."), ("planets make their own light", "They are non-luminous."), ("stars are closer than planets", "Stars are much further away.")]),
+  mc("s8u14s2p23", "H", "O2", "Planets shine with a steady light but stars twinkle because…", "planets are much closer and look like tiny discs", [("planets are much hotter than stars and burn steadily", "Stars are much hotter."), ("planets make their own light and stars reflect it", "They are non-luminous."), ("stars are closer to us than planets", "Stars are much further away.")]),
  ],
  "14.3": [
   ex("s8u14s3p21", "H", "O4", "Explain why auroras are seen mostly near the North and South Poles.",

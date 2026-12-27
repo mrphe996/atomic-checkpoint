@@ -40,13 +40,13 @@ mcs("p", [
     ("A mass extinction is when…", "many species die out in a short time", ["one animal dies", "a population grows", "a new species forms"]),
     ("Dust in the atmosphere made temperatures…", "drop", ["rise sharply", "stay the same", "reach boiling point"]),
     ("Plants could not photosynthesise because…", "sunlight was blocked", ["there was too much water", "oxygen ran out", "the soil froze instantly"]),
-    ("Today's birds evolved from…", "small dinosaurs", ["fish", "mammals", "insects"]),
+    ("Today's birds evolved from…", "small dinosaurs", ["fast flying fish", "mammals like bats", "big flying insects"]),
     ("Gravity can pull asteroids onto…", "planets and moons", ["the Sun only", "nothing", "stars only"]),
     ("Scientists dream of mining asteroids for…", "materials", ["water vapour only", "oxygen gas", "sunlight"]),
     ("When herbivores lost their food, carnivores…", "also starved", ["thrived", "became plants", "were unaffected"]),
     ("Craters on the Moon are mostly caused by…", "impacts from asteroids and meteoroids", ["volcanoes only", "water", "wind"]),
     ("Asteroids are … than planets.", "smaller", ["bigger", "hotter", "brighter"]),
-    ("Space agencies track asteroids to…", "spot any that may hit Earth", ["find aliens", "measure tides", "count stars"]),
+    ("Space agencies track asteroids to…", "spot any that may hit Earth", ["find out if aliens live on them", "measure how they cause the tides", "count how many stars there are"]),
     ("An idea becomes accepted when it is supported by…", "evidence", ["opinion", "a single guess", "a vote"]),
 ])
 u.mt("p", "Match the term to its meaning.", [("Asteroid", "rocky object orbiting the Sun"), ("Asteroid belt", "region between Mars and Jupiter"), ("Mass extinction", "many species die out together")])
@@ -56,7 +56,7 @@ u.ex("a", "Suggest why some small animals survived the impact while large dinosa
      "Small animals needed less food, could shelter in burrows or water, and could survive on seeds, insects or dead matter, while large dinosaurs needed huge amounts of plants or prey.")
 u.nm("a", "The impact was 66 million years ago. The first humans appeared about 300 000 years ago. How many times longer ago was the impact?", 220, "times")
 u.mc("a", "Why do scientists study craters on the Moon to learn about asteroid impacts on Earth?", "The Moon has no weather or plates to erase its craters", ["The Moon has more asteroids", "Earth has no craters", "The Moon is made of asteroids"], skill="Reasoning")
-u.mc("a", "Which observation would best support the idea that an impact caused an extinction?", "A layer of asteroid material at the same rock layer where fossils disappear", ["A new species of bird today", "A volcano erupting now", "Rain in the Gulf of Mexico"], skill="Evidence")
+u.mc("a", "Which observation would best support the idea that an impact caused an extinction?", "A layer of asteroid material in the rock just where fossils disappear", ["A new species of bird today that lives in the place where dinosaurs once lived", "A volcano erupting now in a place where many dinosaur fossils have been found", "Heavy rain in the Gulf of Mexico, where the asteroid hit the Earth long ago"], skill="Evidence")
 u.stop("mining asteroids for materials one day", "When did a huge asteroid strike Earth?", "66 million years ago", ["66 years ago", "6 billion years ago", "6000 years ago"])
 u.stop("gravity can pull some onto planets and moons", "Most asteroids are found…", "between Mars and Jupiter", ["beyond Neptune", "inside the Sun", "on Earth"])
 u.stop("so plants couldn't photosynthesise and temperatures dropped", "Dust from the impact…", "blocked sunlight", ["added heat", "made rain", "made oxygen"])
@@ -81,7 +81,7 @@ mcs("p", [
     ("The Moon has a small…", "iron core", ["water core", "gas core", "gold core"]),
     ("The young Earth was struck soon after the … formed.", "Solar System", ["Milky Way", "Universe", "dinosaurs"]),
     ("The Moon is … dense than Earth.", "less", ["more", "equally", "infinitely more"]),
-    ("A scientific theory is a well-tested…", "explanation supported by evidence", ["guess", "opinion", "story"]),
+    ("A scientific theory is a well-tested…", "explanation with evidence", ["guess about what might happen", "opinion of a famous scientist", "story about how things began"]),
     ("Theia's impact blasted rock and dust into…", "space", ["the Sun", "the oceans", "Earth's core"]),
     ("The Moon cooled from a…", "hot, molten state", ["frozen state", "gas cloud only", "liquid water"]),
     ("Which is NOT evidence for the collision theory?", "The Moon reflects sunlight", ["Similar rocks", "Iron core", "Once-molten surface"]),
@@ -135,7 +135,7 @@ u.ex("a", "Explain why we say we are 'made of star stuff'.", [("heavier elements
      "Heavier elements such as carbon and iron are made inside stars. When stars explode, these are scattered into nebulae, and our Solar System, Earth and our bodies formed from that material.")
 u.nm("a", "A star will live 10 billion years. It is 4.6 billion years old. How many billion years does it have left?", 5.4, "billion years")
 u.mc("a", "Why do astronomers often use infrared telescopes to study stellar nurseries?", "Infrared passes through the dust that hides young stars", ["Infrared is visible light", "Dust blocks infrared", "Stars give out no visible light"], skill="Reasoning")
-u.mc("a", "A nebula is mostly hydrogen. Why does this matter for star formation?", "Hydrogen is the fuel that reacts in a star's core", ["Hydrogen blocks gravity", "Hydrogen is heavy", "Hydrogen cools the star"], skill="Reasoning")
+u.mc("a", "A nebula is mostly hydrogen. Why does this matter for star formation?", "Hydrogen is the fuel that reacts in a star's core", ["Hydrogen blocks gravity, so the cloud can stay large", "Hydrogen is heavy and makes the gravity stronger", "Hydrogen cools the star and stops it getting too hot"], skill="Reasoning")
 u.stop("the remains of exploded stars", "A nebula is a giant cloud of…", "dust and gas", ["water", "rock", "ice only"])
 u.stop("Stars can live for billions of years!", "A clump in a nebula collapses because of…", "gravity", ["magnetism", "wind", "friction"])
 

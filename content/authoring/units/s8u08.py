@@ -27,11 +27,11 @@ u.gd("r", "About how fast does each move?", "Typical speed", [("Walking person",
 u.ex("r", "Explain why electronic timing gates give a more accurate speed than a stopwatch.", [("stopwatch depends on human reaction time", ["reaction"]), ("gates start and stop automatically / beam", ["beam|automatic|infrared|electronic"]), ("more precise times", ["precise|accurate|thousandth"])],
      "A stopwatch depends on human reaction time, which adds error. Timing gates start and stop automatically when a card breaks an infrared beam, giving very precise times.")
 u.nm("r", "An athlete covers 5 m, 6 m and 7 m in the first three seconds. What is her average speed?", 6, "m/s", d="H")
-u.mc("r", "Why did the Mars Climate Orbiter crash in 1999?", "Two teams used different units for thrust", [("It ran out of fuel", "No."), ("It hit an asteroid", "No."), ("It was too slow", "No.")], d="H")
+u.mc("r", "Why did the Mars Climate Orbiter crash in 1999?", "Two teams used different units for thrust", [("It ran out of fuel before it got to Mars", "No."), ("It hit an asteroid on its way to Mars", "No."), ("It was too slow to stay in orbit round Mars", "No.")], d="H")
 u.mc("r", "A two-point speed camera measures…", "the average speed between two points", [("the top speed only", "No."), ("the mass of the car", "No."), ("the driver's reaction time", "No.")], d="VH")
 for p, r, w in [
     ("Speed is the distance travelled in each…", "unit of time", ["unit of mass", "kilogram", "metre squared"]),
-    ("The SI unit of speed is…", "metres per second", ["kilograms", "newtons", "metres"]),
+    ("The SI unit of speed is…", "metres per second", ["kilometres per hour", "newtons per metre", "seconds per metre"]),
     ("Which formula gives speed?", "distance ÷ time", ["time ÷ distance", "distance × time", "mass × time"]),
     ("Distance =", "speed × time", ["speed ÷ time", "time ÷ speed", "speed + time"]),
     ("Which formula gives time taken?", "distance ÷ speed", ["speed × distance", "speed ÷ distance", "distance + speed"]),
@@ -111,18 +111,18 @@ u.ex("r", "Explain why a skydiver reaches a steady terminal speed.", [("air resi
 u.mc("r", "Balanced forces on a moving object…", "keep it moving at the same speed and direction", [("always stop it", "No."), ("make it speed up", "That needs unbalanced forces."), ("make it turn", "No.")])
 u.mc("r", "Forces are drawn as arrows because they have…", "size and direction", [("only size", "No."), ("only colour", "No."), ("mass and volume", "No.")])
 u.mc("r", "Which three effects can unbalanced forces have?", "Speed up, slow down or change direction", [("Only speed up", "No."), ("Change mass", "No."), ("Change colour", "No.")], d="H")
-u.mc("r", "Why do streamlined shapes help vehicles save fuel?", "They reduce air resistance, so less engine force is needed", [("They make vehicles heavier", "No."), ("They increase friction", "No."), ("They add drag", "No.")], d="VH")
+u.mc("r", "Why do streamlined shapes help vehicles save fuel?", "They reduce air resistance, so less force is needed", [("They make vehicles heavier, so they keep rolling for longer", "No."), ("They increase friction, so the tyres grip better", "No."), ("They add drag, so the air pushes the car forwards", "No.")], d="VH")
 for p, r, w in [
     ("In a tug of war with 5 N each way, the resultant force is…", "0 N", ["10 N", "5 N", "25 N"]),
     ("When the resultant force is zero, the forces are…", "balanced", ["unbalanced", "turning", "missing"]),
-    ("A lorry at constant speed: engine force is balanced by…", "friction and air resistance", ["gravity only", "magnetism", "nothing"]),
+    ("A lorry at constant speed: engine force is balanced by…", "friction and air resistance", ["gravity pulling the lorry down", "magnetism in the engine", "nothing while it is moving"]),
     ("Terminal speed is when air resistance equals…", "weight", ["mass", "friction on the ground", "zero"]),
     ("Unbalanced forces cause…", "a change in motion", ["no change", "balanced motion", "zero resultant"]),
-    ("A bat hitting a ball changes the ball's…", "direction and speed", ["mass", "colour", "material"]),
+    ("A bat hitting a ball changes the ball's…", "direction and speed", ["weight and thickness", "colour and pattern", "material and hardness"]),
     ("Friction slowing a sliding book is an…", "unbalanced force", ["balanced force", "moment", "speed"]),
     ("Air resistance grows with…", "speed and surface area", ["mass only", "colour", "temperature only"]),
     ("Forces are measured in…", "newtons", ["metres", "joules", "seconds"]),
-    ("Resultant force means…", "the overall force when all forces are combined", ["the biggest force", "the smallest force", "the weight only"]),
+    ("Resultant force means…", "all the forces combined", ["the biggest force on the object", "the smallest force on the object", "the weight of the object alone"]),
     ("30 N left and 10 N right gives…", "20 N left", ["40 N right", "20 N right", "0 N"]),
     ("A car accelerating has a resultant force…", "forwards", ["backwards", "of zero", "upwards"]),
     ("Lower speeds help vehicles use less fuel because…", "air resistance is smaller", ["engines are bigger", "mass is less", "friction is zero"]),
@@ -137,7 +137,7 @@ u.nm("a", "A box has 60 N and 45 N pushing right and 70 N and 20 N pushing left.
 u.ex("a", "* Advanced. A skydiver opens a parachute. Explain what happens to the forces and her speed.", [("air resistance increases suddenly", ["air resistance.*(increase|bigger)|more air resistance"]), ("unbalanced – resultant upwards – slows down", ["unbalanced|slow|decelerat"]), ("new lower terminal speed when balanced again", ["lower terminal|balanced again|new terminal|steady"])],
      "The large parachute suddenly increases air resistance, so it is bigger than her weight. The forces are unbalanced and she slows down until they balance again at a new, lower terminal speed.")
 u.mc("a", "A spacecraft in deep space with its engine off keeps moving at a steady speed. Why?", "There are no unbalanced forces to change its motion.", ["Its engine pushes it.", "Gravity pushes it forward.", "Space has strong friction."], skill="Reasoning")
-u.mc("a", "Why do cyclists crouch low when racing?", "To reduce their surface area and air resistance", ["To increase air resistance", "To change their mass", "To balance friction"], skill="Reasoning")
+u.mc("a", "Why do cyclists crouch low when racing?", "To reduce their surface area and air resistance", ["To increase air resistance so that it pushes them on", "To lose some mass so that they go faster", "To balance the friction between tyres and road"], skill="Reasoning")
 u.stop("and the rope doesn't move", "When opposite forces are equal, they are…", "balanced", ["unbalanced", "turning", "zero mass"])
 u.stop("called the terminal speed", "At terminal speed, air resistance equals…", "the weight", ["zero", "the mass", "friction"])
 u.stop("and the box moves left", "Push right 12 N and left 5 N. The resultant is…", "7 N right", ["17 N right", "7 N left", "0 N"])
@@ -152,7 +152,7 @@ u.ex("r", "Explain why a door is easier to open if you push near the handle, far
 u.mc("r", "The pivot point of a lever is called the…", "fulcrum", [("load", "No."), ("effort", "No."), ("moment", "No.")])
 u.mc("r", "The unit of moment is…", "newton metres (Nm)", [("newtons", "That is force."), ("metres", "No."), ("joules", "No.")])
 u.mc("r", "Why does a long spanner make a tight nut easier to loosen?", "The bigger distance gives a bigger moment for the same force", [("It is heavier", "No."), ("It reduces friction", "No."), ("It makes the nut smaller", "No.")], d="H")
-u.mc("r", "Galileo found that a lever's balance depends on…", "both the weights and their distances from the pivot", [("only the weights", "No."), ("only the distances", "No."), ("the colour of the lever", "No.")], d="VH")
+u.mc("r", "Galileo found that a lever's balance depends on…", "the weights and their distances from the pivot", [("the weights, whatever their distances from the pivot", "No."), ("the distances from the pivot, whatever the weights are", "No."), ("the material and the colour of the lever", "No.")], d="VH")
 for p, r, w in [
     ("The turning effect of a force is a…", "moment", ["speed", "pressure", "mass"]),
     ("Moment =", "force × distance from the pivot", ["force ÷ distance", "mass × speed", "distance ÷ time"]),

@@ -35,4 +35,12 @@ export const POINTS = {
   suggest: ["\\b(?:should|could|we can|we need|let['’]?s|how about|what about|why don['’]?t|suggest\\w*|propose|my idea|an idea|a good idea|it would be (?:\\w+ )?(?:good|better|great|nice|helpful|useful)|i(?:['’]?d| would) like (?:to|you|the)|please (?:build|make|open|put|give|think|help|change|buy|add))\\b"],
   advice: [`\\b(?:should|shouldn['’]?t|ought to|must|mustn['’]?t|have to|need to|try(?: to)?|make sure|remember|if i were you|you(?:['’]d| had) better|why don['’]?t you|never|always|it['’]?s a good idea|it is a good idea|be careful)\\b`, `\\b${NEG} \\w+`],
 };
-export const expand = (src, where = '') => src.replace(/<<(\w+)>>/g, (m, n) => { if (!POINTS[n]) throw new Error(`${where}${m}: there is no such point (${Object.keys(POINTS).join(', ')})`); return POINTS[n].join(' | '); });
+// the writing papers of Checkpoint (15 and 20 marks) look at the form more closely
+Object.assign(POINTS, {
+  paras2: ['\\S[^\\n]*\\n+\\s*\\S'], paras3: ['\\S[^\\n]*\\n+\\s*\\S[^\\n]*\\n+\\s*\\S'],   // two, three paragraphs
+  vary: ["^(?![\\s\\S]*(?:^|[.!?\\n]\\s*)[\"“'‘]?(\\w+)\\b[^.!?\\n]*[.!?]+[\"”'’]?\\s+[\"“'‘]?\\1\\b[^.!?\\n]*[.!?]+[\"”'’]?\\s+[\"“'‘]?\\1\\b)[\\s\\S]*[.!?][\\s\\S]*[.!?]"],   // never three sentences in a row that begin with the same word
+  complex1: ['\\b(?:because|when|while|if|unless|although|though|who|which|where|until|before|after|so that|as soon as|since)\\b\\s+\\w+\\s+\\w+'], complex2: ['(?:\\b(?:because|when|while|if|unless|although|though|who|which|where|until|before|after|so that|as soon as|since|that)\\b\\s+\\w+\\s+\\w+[\\s\\S]*?){2}'],
+  time: ['(?:\\b(?:first|then|next|after|before|later|when|while|until|suddenly|at last|finally|in the end|soon|now|at first|once|the next (?:day|morning)|that (?:day|night|evening|morning)|as soon as|by the time)\\b[\\s\\S]*?){2}'],
+});
+export const expand = (src, where = '') => src.replace(/<<(\w+)>>/g, (m, n) => { const max = n.match(/^max(\d+)$/); if (max) return `^\\s*(?:\\S+\\s+){0,${max[1] - 1}}\\S+\\s*$`;   // <<max55>>: not more than 55 words
+  if (!POINTS[n]) throw new Error(`${where}${m}: there is no such point (${Object.keys(POINTS).join(', ')})`); return POINTS[n].join(' | '); });

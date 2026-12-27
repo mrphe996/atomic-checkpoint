@@ -21,7 +21,7 @@ u = Unit(8, 1)
 u.sec("1.1", "O1")
 u.gd("r", "Which nutrient is each food rich in?", "Nutrient", [("Rice", "Carbohydrate"), ("Eggs", "Protein"), ("Olive oil", "Fats and oils"), ("Oranges", "Vitamins")])
 u.mc("r", "Which nutrient is needed for the growth and repair of cells?", "Protein", [("Carbohydrate", "Carbohydrates mainly give energy."), ("Fibre", "Fibre is not a nutrient."), ("Water", "Water is essential but not used to build cells.")])
-u.mc("r", "Why are fats and oils the body's main energy store?", "They hold more than double the energy of the same mass of carbohydrate.", [("They are digested fastest.", "Sugars are absorbed fastest."), ("They contain fibre.", "No."), ("They are made of protein.", "No.")], o="O2", d="H")
+u.mc("r", "Why are fats and oils the body's main energy store?", "They hold over twice the energy of carbohydrate per gram.", [("They are digested much faster than any other kind of nutrient.", "Sugars are absorbed fastest."), ("They contain a lot of fibre, which gives us energy.", "No."), ("They are made of protein, which is stored in our large muscles.", "No.")], o="O2", d="H")
 u.mt("r", "Match each vitamin or mineral to its job.", [("Vitamin A", "healthy eyes and skin"), ("Vitamin C", "healthy gums and healing cuts"), ("Vitamin D", "absorbing calcium"), ("Iron", "making haemoglobin")])
 u.tb("r", "Fats give about 37 kJ per gram and carbohydrates about 17 kJ per gram. Complete the table.", ["Food", "Mass (g)", "Energy (kJ)"], [["Fat", "10", B(370)], ["Carbohydrate", "10", B(170)]], o="O2")
 u.ex("r", "Fibre is not a nutrient. Explain why we still need it in our diet.", [("not digested", ["not digest|can.t digest|cannot digest"]), ("keeps the digestive system healthy / moves waste", ["move|waste|constipation|bulk|digestive"]), ("helps you feel full / slows sugar absorption", ["full|slow"])],
@@ -38,7 +38,7 @@ for p, r, w in [
     ("Fats and oils help to…", "keep us warm and protect organs", ["make haemoglobin", "heal cuts", "absorb iron"]),
     ("A small store of carbohydrate in the liver is called…", "glycogen", ["glucose", "starch", "haemoglobin"]),
     ("A lack of vitamin A can make it hard to…", "see in dim light", ["digest food", "grow hair", "taste food"]),
-    ("Which fruit is a good source of vitamin C?", "Strawberries", ["Bread", "Rice", "Milk"]),
+    ("Which food is a good source of vitamin C?", "Strawberries", ["Bread", "Rice", "Milk"]),
     ("Our skin can make vitamin D when exposed to…", "sunlight", ["cold air", "water", "darkness"]),
     ("Calcium is needed for strong…", "bones and teeth", ["eyesight", "gums", "hair"]),
     ("Haemoglobin carries…", "oxygen in red blood cells", ["fat in the liver", "fibre in the gut", "calcium in bones"]),
@@ -81,7 +81,7 @@ for p, r, w in [
     ("Obesity is caused by taking in…", "much more energy than you use over a long time", ["too little water", "too much fibre", "too much sleep"]),
     ("Growing children need plenty of calcium and…", "protein", ["alcohol", "salt", "sugar"]),
     ("If energy in equals energy out, body mass…", "stays about the same", ["goes up quickly", "goes down quickly", "doubles"]),
-    ("Which meal is closest to the healthy plate?", "Vegetables, brown rice and fish", ["Chips and cola", "Cake and ice cream", "Only bread"]),
+    ("Which meal is closest to the healthy plate?", "Vegetables, brown rice and fish", ["Chips, a cheeseburger and a large cola", "Cake, ice cream and a glass of milk", "White bread, butter and jam"]),
     ("Kwashiorkor is a type of…", "malnutrition", ["infection", "allergy", "injury"]),
     ("Starchy foods should fill about…", "a quarter of the plate", ["all of the plate", "none of the plate", "three quarters of the plate"]),
 ]:
@@ -93,7 +93,7 @@ u.od("p", "Order the plate shares from biggest to smallest.", ["Fruit and vegeta
 u.ex("a", "* Advanced. A marathon runner and an office worker are the same age and size. Explain why their energy needs differ and what could happen if the runner ate like the office worker.", [("runner uses more energy", ["more energy|uses more|active"]), ("energy in would be less than energy out", ["less|short|not enough"]), ("lose mass / tired / use stores", ["lose|tired|weak|store"])],
      "The runner uses far more energy in activity. Eating like the office worker would give less energy in than out, so the runner would use body stores, lose mass and feel tired.")
 u.nm("a", "A food label says 400 kcal. 1 kcal = 4.2 kJ. How many kJ is this?", 1680, "kJ")
-u.mc("a", "Why can someone be both overweight and malnourished?", "They take in too much energy but too little of some nutrients, such as vitamins.", ["It is impossible.", "Being overweight means all nutrients are present.", "Malnutrition only means too little food."], skill="Reasoning")
+u.mc("a", "Why can someone be both overweight and malnourished?", "They take in too much energy but too few vitamins.", ["It is impossible: heavy people have plenty of nutrients.", "Being overweight means all the nutrients are present.", "Malnutrition only means eating too little food."], skill="Reasoning")
 u.gd("a", "Which nutrient is most likely missing?", "Missing", [("Bleeding gums and slow healing", "Vitamin C"), ("Weak bones", "Vitamin D"), ("Tired and pale", "Iron")])
 u.stop("the extra is stored as fat", "Taking in more energy than you use leads to…", "the extra being stored as fat", ["more muscle automatically", "losing mass", "nothing at all"])
 u.stop("a quarter should be protein", "What fraction of a healthy plate should be fruit and vegetables?", "Half", ["A quarter", "None", "All of it"])
@@ -104,11 +104,11 @@ u.gd("r", "Healthy or unhealthy habit?", "Habit", [("Sleeping about 8 hours", "H
 u.mt("r", "Match each substance in tobacco smoke to its effect.", [("Nicotine", "is addictive and raises heart rate"), ("Carbon monoxide", "reduces the oxygen the blood can carry"), ("Tar", "coats the lungs and can cause cancer")])
 u.ex("r", "Explain why a pregnant woman should not drink alcohol or smoke.", [("alcohol can damage the baby's brain", ["brain|damage"]), ("slows the baby's growth", ["growth|grow|small"]), ("smoking reduces oxygen to the baby", ["oxygen|carbon monoxide"])],
      "Alcohol can damage the baby's brain and slow its growth, and smoking means carbon monoxide reduces the oxygen reaching the baby, so it may grow less well.")
-u.mc("r", "Why should you warm up before exercise?", "To prepare muscles and joints and reduce injury", ["To burn more sugar", "To feel tired", "To stop sweating"])
+u.mc("r", "Why should you warm up before exercise?", "To prepare muscles and joints and reduce injury", ["To burn more sugar before the real exercise starts", "To become tired and avoid starting too fast", "To cool the body and sweat less afterwards"])
 u.tb("r", "Sleep survey: hours slept and test score. Complete the difference from the student who slept 9 hours.", ["Hours slept", "Test score (%)", "Lower than 9-hour student by"], [["9", "82", "0"], ["7", "74", B(8)], ["5", "61", B(21)]])
-u.mc("r", "Why do cattle farms affect the climate?", "Cattle release methane and carbon dioxide, which are greenhouse gases", ["Cattle absorb carbon dioxide", "Cattle make oxygen", "Grass makes the air colder"], d="H")
-u.mc("r", "Which is a benefit of plant-based burgers for the environment?", "They need less land and release fewer greenhouse gases", ["They contain more fat", "They need more cattle", "They are always cheaper"], d="H")
-u.mc("r", "Second-hand smoke can harm…", "people nearby, including children", ["only the smoker", "nobody", "only plants"], d="VH")
+u.mc("r", "Why do cattle farms affect the climate?", "Cattle release greenhouse gases such as methane", ["Cattle absorb greenhouse gases such as carbon dioxide", "Cattle make oxygen while they eat grass", "The grass on the farms makes the air much colder"], d="H")
+u.mc("r", "Which is a benefit of plant-based burgers for the environment?", "They need less land than beef burgers", ["They contain more fat than beef burgers", "They need more cattle than beef burgers", "They are always cheaper than beef burgers"], d="H")
+u.mc("r", "Second-hand smoke can harm…", "people nearby, including children", ["the smoker, but nobody else nearby", "nobody, as the smoke soon disappears", "plants, but not people"], d="VH")
 for p, r, w in [
     ("Regular exercise makes which organs stronger?", "Heart and lungs", ["Stomach and liver", "Skin and hair", "Teeth only"]),
     ("Lifting weights mainly builds…", "muscle strength", ["flexibility", "eyesight", "fat"]),
@@ -129,12 +129,12 @@ for p, r, w in [
 u.ms("p", "Select ALL the healthy habits.", ["Getting enough sleep", "Exercising regularly", "Drinking water"], ["Smoking", "Vaping"])
 u.gd("p", "Which type of exercise mainly helps each?", "Main benefit", [("Running", "Heart and lungs"), ("Lifting weights", "Muscle strength"), ("Yoga", "Flexibility")])
 u.od("p", "Order a safe exercise session.", ["Warm up", "Start slowly", "Exercise harder", "Cool down"])
-u.mc("p", "Pea protein is useful in plant-based burgers because it…", "contains all the essential building blocks of proteins", ["has no nutrients", "is mostly sugar", "is made of fat"], d="H")
+u.mc("p", "Pea protein is useful in plant-based burgers because it…", "has all the building blocks the body needs", ["has no nutrients that make you gain mass", "is mostly sugar, which gives energy very quickly", "is made of fat, which makes a burger taste rich"], d="H")
 u.ex("a", "* Advanced. Evaluate the claim 'Everyone should stop eating meat to save the planet.' Give one argument for and one against.", [("for: less methane / land / deforestation", ["methane|land|forest|greenhouse"]), ("against: need enough nutrients / protein, iron / choice / livelihoods", ["nutrient|protein|iron|farmer|choice|culture"])],
      "For: cattle release methane and need land, which causes deforestation. Against: people must still get enough protein and iron from other foods, and some communities depend on farming.")
-u.mc("a", "Why does carbon monoxide make a smoker short of breath during exercise?", "It takes the place of oxygen in red blood cells, so less oxygen reaches the muscles.", ["It makes the lungs bigger.", "It adds extra oxygen.", "It speeds up digestion."], skill="Reasoning")
+u.mc("a", "Why does carbon monoxide make a smoker short of breath during exercise?", "It takes the place of oxygen in red blood cells.", ["It makes the lungs bigger and harder to fill with air.", "It adds extra oxygen to the blood in the muscles.", "It speeds up digestion, so less blood reaches the legs."], skill="Reasoning")
 u.gr("a", "* Advanced. Data: minutes of exercise per day and resting heart rate. Plot the points.", {"label": "Exercise (min/day)", "min": 0, "max": 60, "step": 15}, {"label": "Resting heart rate (beats/min)", "min": 50, "max": 90, "step": 10}, [[0, 82], [15, 76], [30, 70], [45, 65], [60, 60]])
-u.mc("a", "What does the graph of exercise and resting heart rate suggest?", "More regular exercise is linked to a lower resting heart rate.", ["Exercise raises resting heart rate.", "There is no pattern.", "Heart rate does not change."], skill="Data")
+u.mc("a", "What does the graph of exercise and resting heart rate suggest?", "More regular exercise is linked to a lower resting heart rate.", ["More regular exercise is linked to a higher resting heart rate.", "There is no pattern between exercise and resting heart rate.", "Resting heart rate stays the same, however much you exercise."], skill="Data")
 u.stop("cool down afterwards", "Which activity mainly builds muscle strength?", "Lifting weights", ["Yoga", "Sleeping", "Stretching"])
 u.stop("increases the risk of lung cancer", "Which substance in tobacco smoke is addictive?", "Nicotine", ["Tar", "Oxygen", "Water"])
 u.stop("which can lead to deforestation", "Why does demand for meat affect forests?", "More land is cleared for grazing and animal feed.", ["Cattle eat trees.", "Meat contains wood.", "Forests need cattle."])

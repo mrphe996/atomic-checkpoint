@@ -15,6 +15,7 @@ Long-term memory for building Camday content across sessions. Read only what the
 | ../../content/authoring/eou/ (BRIEF.md, BRIEF-units.md, QA-units.md) | End of Unit Tests: BRIEF.md for Maths 3–9 (figures drawn by the page), BRIEF-units.md for Maths 1–2 and Science 1–6 (kit tools/pc_print.py `UnitTest`, one script per unit), QA-units.md for the blind QA; `pages.py <unit>` prints a paper and its key to /tmp/eou; then `tools/eou_flag.py`, `tests/eou_check.py`, `tests/e2e_eou.py` |
 | tools/young_apply.py (docstring) | rewriting one-tap questions of Stages 1–2: one JSON line per question, `--check` first; it refuses copies, two right answers and words above the stage, writes the Unit Test keys to the private folder; then `python3 tests/e2e_tap_fit.py <course>` (phone) |
 | standards/family-law.md | touching sign-up, permissions, AI calls, payments, letters or the policy pages; also: releasing, restoring a backup, an incident |
+| standards/checkpoint.md | anything of the Checkpoint page and its 70 papers (Stage 6 and Stage 9): frame, ids, tools, how a paper is changed |
 | standards/esl.md | writing or checking anything of ESL (what a question must do, stages, tests, marking, tools); state of the work: progress/esl.md |
 | progress/stage-1-6-tests.md | Practice, Unit Tests and End of Unit Tests of Stages 1–6: what exists, where, what is not done |
 | progress/project-status.json | to know where work stands; `npm run report:progress` prints counts |

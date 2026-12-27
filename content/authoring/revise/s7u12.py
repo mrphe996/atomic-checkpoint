@@ -34,13 +34,12 @@ NEW_STOPS = {
 
 DROP = {"12.1": ["u12s1p01", "u12s1p11", "u12s1p18"], "12.2": ["u12s2p01", "u12s2p06", "u12s2p16"], "12.3": ["u12s3p01", "u12s3p03", "u12s3p16"], "12.4": ["u12s4p01", "u12s4p02", "u12s4p04"]}
 
-CELLS = {"kind": "linegraph", "x": {"min": 0, "max": 4, "step": 1, "label": "Number of cells"}, "y": {"min": 0, "max": 1.0, "step": 0.2, "label": "Current (A)"},
-         "series": [{"pts": [[0, 0], [1, 0.22], [2, 0.44], [3, 0.66], [4, 0.88]], "label": "one lamp"}]}
+CELLS = {"kind": "linegraph", "x": {"min": 0, "max": 4, "step": 1, "label": "Number of cells"}, "y": {"min": 0, "max": 1, "step": 0.05, "label": "Current (A)"}, "series": [{"pts": [[0, 0], [1, 0.22], [2, 0.44], [3, 0.66], [4, 0.88]], "label": "one lamp"}]}
 WIRE = {"kind": "barchart", "labels": ["copper", "aluminium", "steel", "graphite", "plastic"], "values": [0.48, 0.46, 0.40, 0.12, 0], "ymax": 0.6, "step": 0.1, "ylabel": "Current (A)", "xlabel": "Material in the gap"}
 NEW_PRAC = {
  "12.1": [
   mc("u12s1p21", "M", "O1", "Use the bar chart. Which material is the worst conductor that still lets current flow?", "Graphite", [("Plastic", "Plastic lets no current flow."), ("Steel", "Steel gives 0.40 A."), ("Copper", "Copper is the best conductor here.")], fig=WIRE, skill="Data"),
-  mc("u12s1p22", "H", "O1", "Use the bar chart. Why is copper used for wires in houses?", "It gives the biggest current, so it is the best conductor", [("It gives zero current", "That is plastic."), ("It is the cheapest metal", "The chart does not show cost."), ("It is a non-metal", "Copper is a metal.")], fig=WIRE, skill="Data"),
+  mc("u12s1p22", "H", "O1", "Use the bar chart. Why is copper used for wires in houses?", "It conducts best, as it gives the biggest current", [("It gives zero current, so nobody can get an electric shock", "That is plastic."), ("It is the cheapest of the five materials on the chart", "The chart does not show cost."), ("It is a non-metal, so it is a safe material for houses", "Copper is a metal.")], fig=WIRE, skill="Data"),
   ex("u12s1p23", "H", "O1", "Explain why electricians wear rubber gloves and rubber-soled shoes.",
      [("rubber is an insulator", ["insulat"]), ("stops current flowing through the body to the ground / prevents shock", ["shock|body|ground|flow"])],
      "Rubber is an electrical insulator, so it stops current flowing through the electrician's body to the ground, which prevents an electric shock."),
@@ -59,7 +58,7 @@ NEW_PRAC = {
  ],
  "12.4": [
   nm("u12s4p21", "M", "O4", "Use the graph. Predict the current with 5 cells.", 1.1, "A", tol=0.03, units=["A"], fig=CELLS, skill="Data"),
-  mc("u12s4p22", "H", "O4", "A circuit with 2 cells and 1 lamp gives 0.44 A. A second lamp is added in series. What happens?", "The current falls and both lamps are dimmer", [("The current doubles", "More lamps add resistance."), ("Nothing changes", "Resistance has increased."), ("Only the new lamp lights", "In series, both carry the same current.")]),
+  mc("u12s4p22", "H", "O4", "A circuit with 2 cells and 1 lamp gives 0.44 A. A second lamp is added in series. What happens?", "The current falls and both lamps are dimmer", [("The current doubles, as there are two lamps now", "More lamps add resistance."), ("Nothing changes, as the cells are the same", "Resistance has increased."), ("The new lamp lights, and the first one goes out", "In series, both carry the same current.")]),
   gd("u12s4p23", "H", "O4", "Does the current go up or down?", ["Change"],
      [("Add a cell in series", ["Up"]), ("Add a lamp in series", ["Down"]), ("Remove a lamp from a two-lamp series circuit", ["Up"]), ("Remove a cell from a three-cell battery", ["Down"])], extra=[]),
  ],

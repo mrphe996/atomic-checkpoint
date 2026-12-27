@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="135" viewBox="0 0 456 135" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="456" height="135" fill="#fff"/>
+<g transform="translate(-42.0 9.6)">
+<line x1="54.0" y1="115.2" x2="54.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="78.0" y1="115.2" x2="78.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="102.0" y1="115.2" x2="102.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="126.0" y1="115.2" x2="126.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="150.0" y1="115.2" x2="150.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="174.0" y1="115.2" x2="174.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="198.0" y1="115.2" x2="198.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="222.0" y1="115.2" x2="222.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="246.0" y1="115.2" x2="246.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="270.0" y1="115.2" x2="270.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="294.0" y1="115.2" x2="294.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="318.0" y1="115.2" x2="318.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="342.0" y1="115.2" x2="342.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="366.0" y1="115.2" x2="366.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="390.0" y1="115.2" x2="390.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="414.0" y1="115.2" x2="414.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="438.0" y1="115.2" x2="438.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="462.0" y1="115.2" x2="462.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="486.0" y1="115.2" x2="486.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="54.0" y1="115.2" x2="486.0" y2="115.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="54.0" y1="91.2" x2="486.0" y2="91.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="54.0" y1="67.2" x2="486.0" y2="67.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="54.0" y1="43.2" x2="486.0" y2="43.2" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="54.0" y1="19.2" x2="486.0" y2="19.2" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="198.0" y="43.2" width="72.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="234.0" y="70.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Heater</text>
+<text x="398.4" y="69.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="400">Water</text>
+<text x="234.0" y="14.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Support</text>
+<text x="139.2" y="69.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="14" font-weight="400">Room</text>
+</g>
+</svg>

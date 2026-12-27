@@ -20,3 +20,14 @@ for ids, f in [
     ("s9u02v3Aq15 s9u02v3Aq16 s9u02v3Aq17", CARD("beaker", "Samples of artificial urine")),
 ]:
     for i in ids.split(): FIGS[i] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u02s1r08", {"kind": "sciCards", "cards": [{"icon": "bed", "t": "A patient in hospital"}]}),
+    ("s9u02v3Aq18 s9u02v3Aq19", {"kind": "sciCards", "cards": [{"icon": "hands", "t": "Dissecting a sheep kidney"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("v2_s9u02_2_1_01", {"kind": "excretory", "letters": False}),
+]:
+    for i in ids.split(): FIGS[i] = f

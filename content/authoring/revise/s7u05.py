@@ -33,9 +33,8 @@ NEW_STOPS = {
 }
 
 DROP = {"5.1": ["u5s1p01", "u5s1p16", "u5s1p05"], "5.2": ["u5s2p02", "u5s2p04", "u5s2p06"]}
-LEAVES = {"kind": "linegraph", "x": {"min": 0, "max": 9, "step": 1, "label": "Time (months)"}, "y": {"min": 0, "max": 80, "step": 20, "label": "Mass lost (%)"},
-          "series": [{"pts": [[0, 0], [1, 20], [3, 45], [6, 61], [9, 70]]}]}
-MOULD = {"kind": "barchart", "labels": ["4 °C", "15 °C", "25 °C", "35 °C"], "values": [5, 30, 70, 85], "ymax": 100, "step": 20, "ylabel": "Bread covered by mould after 5 days (%)", "xlabel": "Temperature"}
+LEAVES = {"kind": "linegraph", "x": {"min": 0, "max": 9, "step": 1, "label": "Time (months)"}, "y": {"min": 0, "max": 80, "step": 10, "label": "Mass lost (%)"}, "series": [{"pts": [[0, 0], [1, 20], [3, 45], [6, 61], [9, 70]]}]}
+MOULD = {"kind": "barchart", "labels": ["4 °C", "15 °C", "25 °C", "35 °C"], "values": [5, 30, 70, 85], "ymax": 100, "step": 10, "ylabel": "Bread covered by mould after 5 days (%)", "xlabel": "Temperature"}
 WEB = {"caption": "What eats what in a pond", "head": ["Organism", "Eats"], "rows": [["water plants", "– (producer)"], ["water snail", "water plants"], ["mayfly larva", "water plants"], ["small fish", "water snail, mayfly larva"], ["kingfisher", "small fish"], ["frog", "mayfly larva"]]}
 NEW_PRAC = {
  "5.1": [

@@ -9,6 +9,7 @@ const keyOf = q => {
   if (q.type === 'order') return q.items.slice();
   if (q.type === 'steps') return { w: [].concat(...(q.methods || [[]])[0].map(String)), v: String(q.answer) };   // the first method's values, then the answer
   if (q.type === 'expr') return q.expr;
+  if (q.type === 'mcq') return q.options.findIndex(o => o.ok);
   if (q.type === 'cloze') return q.blanks.map(b => (Array.isArray(b) ? b : [b]).find(x => !/^\//.test(String(x))) || '');
   if (q.type === 'short') { const plain = (q.accept || []).find(x => !/^\/.*\/[a-z]*$/.test(String(x))); return plain != null ? plain : String(q.model || '').split(/Answer: /).pop(); }
   return q.model || '';

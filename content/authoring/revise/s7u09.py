@@ -56,7 +56,7 @@ NEW_PRAC = {
   gd("u9s1p21", "M", "O1", "Physical or chemical change? Use the evidence.", ["Type"],
      [("Wax melts, then sets again", ["Physical"]), ("A match burns and leaves black ash", ["Chemical"]), ("Salt dissolves, and is left behind when the water evaporates", ["Physical"]), ("Milk goes sour and smells different", ["Chemical"])], extra=[]),
   mc("u9s1p22", "H", "O1", "Use the bar chart. Which mixture shows NO evidence of a chemical change from temperature?", "Sugar + water", [("Acid + magnesium", "It rose from 20 °C to 29 °C."), ("Baking soda + vinegar", "It got colder, which is also evidence."), ("Acid + alkali", "It rose from 20 °C to 26 °C.")], fig=TEMP, skill="Data"),
-  mc("u9s1p23", "H", "O1", "Use the bar chart. A student says 'only reactions that get hot are chemical'. Which result shows she is wrong?", "Baking soda + vinegar got colder but is a reaction", [("Acid + magnesium got hotter", "That agrees with her."), ("Sugar + water did not change", "Dissolving is not a reaction."), ("Acid + alkali got hotter", "That agrees with her.")], fig=TEMP, skill="Data"),
+  mc("u9s1p23", "H", "O1", "Use the bar chart. A student says 'only reactions that get hot are chemical'. Which result shows she is wrong?", "Baking soda + vinegar got colder", [("Acid + magnesium got hotter", "That agrees with her."), ("Sugar + water kept the same temperature", "Dissolving is not a reaction."), ("Acid + alkali got hotter", "That agrees with her.")], fig=TEMP, skill="Data"),
  ],
  "9.2": [
   nm("u9s2p21", "H", "O2", "Magnesium is heated in a crucible. Use the graph. What mass of oxygen joined the magnesium altogether?", 0.6, "g", tol=0.02, units=["g"], fig=MG, skill="Data"),

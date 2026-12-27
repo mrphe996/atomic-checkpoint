@@ -55,7 +55,7 @@ u.od("p", "Order the models of the atom in time.", ["Plum pudding model", "Ruthe
 u.ex("a", "Chlorine has atomic number 17 and mass number 35. Give its numbers of protons, neutrons and electrons, and its electronic structure.", [("17 protons and 17 electrons", ["17"]), ("18 neutrons", ["18"]), ("2, 8, 7", ["2,? ?8,? ?7"])],
      "Chlorine has 17 protons and 17 electrons, 35 − 17 = 18 neutrons, and electronic structure 2, 8, 7.", o="O2")
 u.nm("a", "Calcium has atomic number 20 and mass number 40. How many electrons are in its outer shell? (Structure 2, 8, 8, …)", 2, "electrons", o="O2")
-u.mc("a", "Why did Rutherford conclude the nucleus is positive?", "Positive alpha particles were repelled and bounced back from it", ["Alpha particles were attracted", "Gold is a metal", "Electrons are positive"], skill="Reasoning")
+u.mc("a", "Why did Rutherford conclude the nucleus is positive?", "It repelled positive alpha particles, which bounced back", ["It attracted positive alpha particles, which stuck to the gold", "Gold is a metal, and a metal has a positive nucleus", "Its electrons are positive, so they make the nucleus positive"], skill="Reasoning")
 u.mc("a", "Two atoms both have 6 protons but 6 and 8 neutrons. They are…", "atoms of the same element, carbon, with different mass numbers", ["different elements", "ions", "molecules"], skill="Reasoning")
 u.stop("Atoms must have a tiny, dense nucleus", "Rutherford's experiment showed that atoms have…", "a tiny, dense nucleus", ["no nucleus", "a plum pudding", "no empty space"])
 u.stop("so it's electrically neutral", "The nucleus contains…", "protons and neutrons", ["electrons", "protons and electrons", "only neutrons"])
@@ -83,10 +83,10 @@ mcs("p", [
     ("Potassium reacting with water gives a … flame.", "lilac", ["green", "blue-black", "yellow-green"], "O4"),
     ("Which is the least reactive alkali metal of these?", "Lithium", ["Sodium", "Potassium", "They are all equal"], "O4"),
     ("Elements in the same group have similar…", "chemical properties", ["mass numbers", "colours always", "numbers of neutrons"]),
-    ("Elements in the same group have the same number of…", "outer-shell electrons", ["neutrons", "shells", "protons"]),
+    ("Elements in the same group have the same number of…", "outer-shell electrons", ["neutrons in the nucleus", "electron shells", "protons in the nucleus"]),
     ("Lithium, sodium and potassium are in…", "Group 1", ["Group 2", "Group 7", "Period 1"]),
     ("Elements in the same period have the same number of…", "occupied electron shells", ["outer electrons", "protons", "neutrons"]),
-    ("The number of the period an element is in tells you…", "how many shells its atoms have", ["its group", "its mass", "its charge"]),
+    ("The number of the period an element is in tells you…", "how many shells its atoms have", ["how many outer electrons it has", "how heavy its atoms are", "how much charge its atoms carry"]),
     ("Alkali metals are stored under oil because…", "they react with air and water", ["they are heavy", "they are gases", "they melt in water only"], "O4"),
     ("Boiling points going down Group 1…", "decrease", ["increase", "stay the same", "double"], "O4"),
 ])
@@ -95,7 +95,7 @@ u.mt("p", "Match the term to its meaning.", [("Group", "column of elements"), ("
 u.od("p", "Order the alkali metals from least to most reactive.", ["Lithium", "Sodium", "Potassium"], o="O4")
 u.ex("a", "Rubidium is below potassium in Group 1. Predict how it reacts with water and its melting point, and explain.", [("reacts more violently / explosively", ["more|violent|explos|faster"]), ("lower melting point", ["lower|less"]), ("trend continues down group", ["trend|down the group|further down"])],
      "Rubidium reacts even more violently than potassium, and its melting point is lower, because reactivity increases and melting points decrease going down Group 1.", o="O4")
-u.mc("a", "Why does reactivity increase down Group 1?", "The outer electron is further from the nucleus, so it is lost more easily", ["Atoms get smaller", "There are more outer electrons", "The nucleus gets weaker charge"], o="O4", skill="Reasoning")
+u.mc("a", "Why does reactivity increase down Group 1?", "The outer electron is further away, so it is lost more easily", ["The atoms get smaller, so they move and react faster", "There are more outer electrons, so there are more of them to lose", "The charge of the nucleus gets weaker, so it holds its electrons less well"], o="O4", skill="Reasoning")
 u.mc("a", "An element has structure 2, 8, 2. Which group and period is it in?", "Group 2, Period 3", ["Group 3, Period 2", "Group 8, Period 2", "Group 2, Period 2"], skill="Application")
 u.mc("a", "Universal indicator is added after sodium reacts with water. What colour does it turn?", "Purple or blue, because sodium hydroxide is alkaline", ["Red, because it is acidic", "Green, because it is neutral", "Colourless"], o="O4", skill="Reasoning")
 u.stop("so they have similar chemical properties", "Columns in the Periodic Table are called…", "groups", ["periods", "shells", "rows"])

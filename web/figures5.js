@@ -143,7 +143,7 @@
   // boxes [x, y, w, h, fill, line?], ovals [cx, cy, rx, ry, fill], lines [x1, y1, x2, y2, colour?, width?], art ['@name', cx, cy, size, 'flip'?], arrows [x1, y1, x2, y2, colour?],
   // text [words, x, y, size?], tags [letter, x, y, x2?, y2?] = a letter in a ring, with a line to the thing it means
   F.scene = (o) => {
-    const h = o.h || 280, ink = '#222', cap = ' stroke-linecap="round" stroke-linejoin="round"'; let s = '';
+    const h = o.h || 280, ink = '#222', cap = ' stroke-linecap="round" stroke-linejoin="round"'; let s = `<rect width="480" height="${h}" rx="8" fill="#fff"/>`;   // its own ground: the dark words stand on a dark reading page too
     (o.boxes || []).forEach(([x, y, w, k, f, l]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${k}" rx="4" fill="${f || '#fff'}"${l ? ` stroke="${l}" stroke-width="3"` : ''}/>`; });
     (o.ovals || []).forEach(([x, y, rx, ry, f]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f || '#777'}"/>`; });
     (o.lines || []).forEach(([x, y, u, v, c, w]) => { s += `<path d="M${x} ${y}L${u} ${v}" fill="none" stroke="${c || ink}" stroke-width="${w || 4}"${cap}/>`; });

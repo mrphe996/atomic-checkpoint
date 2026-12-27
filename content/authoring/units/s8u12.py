@@ -33,10 +33,10 @@ for p, r, w in [
     ("A nuclear fuel is…", "uranium", ["coal", "wood", "wind"]),
     ("Biofuels come from…", "living things", ["rocks", "the Sun directly", "magnets"]),
     ("Data centres need energy to run…", "computers", ["tractors", "wind farms", "ovens"]),
-    ("Farming uses energy for…", "machinery and pumping water", ["nothing", "only sunlight", "only rain"]),
+    ("Farming uses energy for…", "machines and water pumps", ["nothing: sun and rain are enough", "storing photos and messages", "heating homes in the city"]),
     ("Photovoltaic cells turn light into…", "electricity", ["heat only", "sound", "fuel"]),
     ("Solar panels are…", "clean and renewable", ["polluting fossil fuels", "nuclear", "non-renewable"]),
-    ("Electricity can be stored in…", "cells (batteries)", ["wires", "switches", "magnets"]),
+    ("Electricity can be stored in…", "cells or batteries", ["wires made of copper", "switches in the wall", "very strong magnets"]),
     ("Energy for cooking at home is an example of energy for…", "homes", ["industry", "transport", "farming"]),
     ("A reliable energy supply is important for the…", "economy", ["weather", "Moon", "tides"]),
     ("Burning wood releases energy as…", "heat and light", ["sound only", "magnetism", "nothing"]),
@@ -50,7 +50,7 @@ u.mt("p", "Match the resource to its type.", [("Coal", "fossil fuel"), ("Uranium
 u.od("p", "Order how a solar panel makes current.", ["Light (photons) hits the panel", "Photons knock electrons out of atoms", "Electrons flow", "An electric current is produced"])
 u.ex("a", "* Advanced. Explain why energy demand has grown over the last 50 years.", [("more people / population", ["people|population"]), ("more technology / devices / data centres", ["technolog|device|computer|data"]), ("more transport / industry", ["transport|industr|car|factor"])],
      "There are more people, and each person uses more technology such as phones, computers and data centres, as well as more transport and industry, so demand for energy keeps rising.")
-u.mc("a", "Why is electricity the most common form of energy we use?", "It is easy to transfer along wires and convert into many other forms.", ["It is free.", "It never runs out.", "It cannot be stored."], skill="Reasoning")
+u.mc("a", "Why is electricity the most common form of energy we use?", "It is easy to move and to change into other forms.", ["It is free, because the wires bring it straight to our homes.", "It will not run out, because power stations keep making it.", "It cannot be stored, so all of it has to be used at once."], skill="Reasoning")
 u.mc("a", "Which is an advantage of storing energy in cells?", "Energy can be used later and moved around.", ["Cells never run out.", "Cells are a fossil fuel.", "Cells make energy from nothing."], skill="Reasoning")
 u.gd("a", "Which uses energy most directly in each case?", "Main use", [("Fridge", "Keeping food cold"), ("Street lights", "Lighting"), ("Electric train", "Transport")])
 u.stop("It's clean and renewable", "Photovoltaic cells turn light into…", "electricity", ["heat only", "sound", "fuel"])
@@ -67,7 +67,7 @@ u.ex("r", "Explain how nuclear fission releases energy in a chain reaction.", [(
 u.tb("r", "Approximate share of electricity from each source in a country. Complete the table.", ["Source", "Share (%)"], [["Coal", "40"], ["Gas", "25"], ["Nuclear", "10"], ["Renewables", B(25)]])
 u.mc("r", "Crude oil and natural gas formed mostly from…", "marine microorganisms", ["dinosaurs only", "volcanic rock", "sand"], d="H")
 u.mc("r", "Why is nuclear fuel also non-renewable?", "Uranium is mined and limited", [("It forms quickly", "No."), ("It comes from wind", "No."), ("It can be reused forever", "No.")], d="H")
-u.mc("r", "Why is fracking controversial even though it produces gas?", "It can cause tremors, uses lots of water and shale gas is still a fossil fuel", [("It makes renewable energy", "No."), ("It removes carbon dioxide", "No."), ("It cools the Earth", "No.")], d="VH")
+u.mc("r", "Why is fracking controversial even though it produces gas?", "It can cause tremors, uses a lot of water and gives a fossil fuel", [("It gives renewable energy, which costs far more than a fossil fuel", "No."), ("It takes out of the air the carbon dioxide that plants need", "No."), ("It cools the Earth, so crops would not grow so well", "No.")], d="VH")
 for p, r, w in [
     ("Fossil fuels formed from…", "the remains of living things", ["rocks only", "sea water", "sunlight directly"]),
     ("Coal formed from…", "layers of decayed plant matter", ["marine microorganisms", "volcanoes", "ice"]),
@@ -80,7 +80,7 @@ for p, r, w in [
     ("Fracking pumps water, sand and chemicals into…", "shale rock", ["the ocean", "the atmosphere", "rivers"]),
     ("Splitting a large nucleus is called…", "nuclear fission", ["combustion", "fusion only", "photosynthesis"]),
     ("A nuclear power plant boils water using heat from…", "fission", ["burning coal", "the Sun", "wind"]),
-    ("Radioactive waste must be stored safely for…", "a very long time", ["one day", "one week", "no time"]),
+    ("Radioactive waste must be stored safely for…", "a very long time", ["one or two days", "a few weeks", "ten or twenty years"]),
     ("The Chernobyl accident happened in…", "1986", ["1906", "2006", "1966"]),
     ("Hot cooling water from power plants can harm…", "aquatic life", ["the Moon", "rocks only", "the Sun"]),
     ("Scientists map extreme weather events using…", "keys and classification", ["mirrors", "magnets", "thermometers only"]),
@@ -92,8 +92,8 @@ u.gd("p", "Fossil fuel or nuclear fuel?", "Type", [("Coal", "Fossil fuel"), ("Ur
 u.ex("a", "* Advanced. Compare the environmental impacts of a coal power station and a nuclear power station.", [("coal releases CO2 / global warming", ["carbon dioxide|co2|global warming|greenhouse"]), ("coal releases SO2 / acid rain", ["sulfur|acid rain|nitrogen"]), ("nuclear: little CO2 but radioactive waste / accidents", ["radioactive|waste|accident|chernobyl"])],
      "A coal station releases carbon dioxide, causing global warming, and sulfur dioxide, causing acid rain. A nuclear station releases very little carbon dioxide but produces radioactive waste that must be stored for a very long time, and accidents can contaminate land.")
 u.nm("a", "A power station produces 500 MW of electricity from 1250 MW of fuel energy. What percentage is converted to electricity?", 40, "%")
-u.mc("a", "Why do both coal and nuclear power stations need large amounts of water?", "To make steam to drive turbines and to cool the steam back down.", ["To burn the fuel.", "To store uranium.", "To make electricity directly."], skill="Reasoning")
-u.mc("a", "Why does a chain reaction need to be controlled in a nuclear reactor?", "Otherwise it could release energy too quickly and become dangerous.", ["It would stop at once.", "It would make coal.", "It would cool the reactor."], skill="Reasoning")
+u.mc("a", "Why do both coal and nuclear power stations need large amounts of water?", "To make steam for the turbines and then cool it.", ["To help the fuel to burn and to wash the ash away.", "To keep the uranium safe until it is needed as a fuel.", "To make electricity directly, as a hydroelectric station does."], skill="Reasoning")
+u.mc("a", "Why does a chain reaction need to be controlled in a nuclear reactor?", "It would release energy too quickly and become dangerous.", ["It would stop at once, and the station would make no electricity.", "It would turn the uranium into coal, which makes carbon dioxide.", "It would cool the reactor so much that no steam could be made."], skill="Reasoning")
 u.stop("over millions of years", "Fossil fuels formed from…", "the remains of living things", ["volcanic lava", "sea salt", "sunlight"])
 u.stop("They can only be used once", "Fossil fuels are non-renewable because…", "they took millions of years to form", ["they are cheap", "they are found everywhere", "they come from wind"])
 u.stop("And shale gas is still a fossil fuel", "Burning fossil fuels releases…", "carbon dioxide", ["uranium", "oxygen", "helium"])
@@ -103,12 +103,12 @@ u.stop("This is nuclear fission", "Splitting a uranium nucleus to release energy
 u.sec("12.3", "O3")
 u.gd("r", "Renewable or non-renewable?", "Type", [("Solar", "Renewable"), ("Coal", "Non-renewable"), ("Geothermal", "Renewable"), ("Uranium", "Non-renewable")])
 u.gd("r", "Match each drawback to the energy resource.", "Resource", [("Stops at night", "Solar"), ("Blades can kill birds", "Wind"), ("Dams flood habitats", "Hydropower"), ("Only renewable if replanted", "Biomass")])
-u.mc("r", "Renewable energy resources are…", "in constant supply or replaced as fast as we use them", [("used only once", "That is non-renewable."), ("always cheap", "No."), ("found only underground", "No.")])
+u.mc("r", "Renewable energy resources are…", "in constant supply or replaced as fast as we use them", [("used once and then gone for millions of years", "That is non-renewable."), ("cheaper than other resources, as nobody has to buy machines", "No."), ("mostly found underground, so we have to dig for them", "No.")])
 u.ex("r", "Evaluate wind energy: give one advantage and two disadvantages.", [("advantage: clean / no pollution / renewable", ["clean|no pollut|renewable|free"]), ("disadvantage: wind not constant", ["not constant|varies|no wind|unreliable"]), ("disadvantage: expensive / noisy / kills birds", ["expensive|noisy|noise|bird"])],
      "Wind energy is clean and renewable. But the wind is not constant, turbines are expensive and noisy, and spinning blades can kill birds.")
 u.tb("r", "A solar farm generates electricity during the day. Complete the table.", ["Time", "Output (MW)"], [["06:00", "5"], ["12:00", "40"], ["18:00", "8"], ["00:00 (midnight)", B(0)]])
-u.mc("r", "Why is Iceland able to use geothermal energy easily?", "Magma is close to the surface", [("It is very sunny", "No."), ("It has no rocks", "No."), ("It is windless", "No.")], d="H")
-u.mc("r", "How can molten salt help solar power?", "It stores the Sun's heat so electricity can be made after sunset", [("It makes panels lighter", "No."), ("It cools the Sun", "No."), ("It produces uranium", "No.")], d="H")
+u.mc("r", "Why is Iceland able to use geothermal energy easily?", "Magma is close to the surface", [("The sun heats the ground all year", "No."), ("There are no rocks above the heat", "No."), ("There is no wind to cool the ground", "No.")], d="H")
+u.mc("r", "How can molten salt help solar power?", "It stores heat, so electricity can be made after sunset", [("It makes the panels lighter, so they are easy to lift", "No."), ("It cools the mirrors, so they reflect more of the sunlight", "No."), ("It produces uranium, which gives out heat at night", "No.")], d="H")
 u.mc("r", "Why is burning biomass described as carbon neutral only if crops are replanted?", "New plants take back in the carbon dioxide released by burning", [("Burning releases no carbon dioxide", "It does."), ("Biomass is a fossil fuel", "No."), ("Replanting adds uranium", "No.")], d="VH")
 for p, r, w in [
     ("Solar thermal plants use mirrors to…", "focus the Sun's heat", ["make wind", "split atoms", "cool water"]),
@@ -133,7 +133,7 @@ u.mt("p", "Match the energy resource to how it works.", [("Solar PV", "light kno
 u.od("p", "Order the steps in a hydroelectric power station.", ["Water is held behind a dam", "Water is released", "Water turns turbines", "Generators produce electricity"])
 u.ex("a", "* Advanced. A remote island has strong winds, sunny days and no rivers. Recommend an energy mix and justify it.", [("wind turbines – strong winds", ["wind"]), ("solar panels – sunny days", ["solar|sun"]), ("storage / batteries for when no wind or sun", ["store|batter|backup|molten salt"]), ("no hydropower – no rivers", ["no river|hydro"])],
      "Use wind turbines for the strong winds and solar panels for sunny days, with batteries to store energy for calm nights. Hydropower is not possible because there are no rivers.", need=3)
-u.mc("a", "Why is it useful to combine different renewable resources?", "When one is not available, another may be, giving a steadier supply.", ["They all stop at the same time.", "It uses more fossil fuels.", "It makes energy free forever."], skill="Reasoning")
+u.mc("a", "Why is it useful to combine different renewable resources?", "When one is not available, another may be, so the supply is steadier.", ["They all stop at the same time, so it is easier to plan repairs.", "They let us burn more fossil fuels, so the supply does not stop.", "They make energy free for everyone, so nobody has to pay for electricity."], skill="Reasoning")
 u.mc("a", "A company advertises 'eco' bottles made of 5% plant material and 95% oil-based plastic. This may be…", "greenwashing", ["fully sustainable", "a fossil fuel", "geothermal"], skill="Reasoning")
 u.gr("a", "* Advanced. Wind farm output against wind speed. Plot the points.", {"label": "Wind speed (m/s)", "min": 0, "max": 20, "step": 5}, {"label": "Output (MW)", "min": 0, "max": 60, "step": 10}, [[0, 0], [5, 10], [10, 35], [15, 55], [20, 55]])
 u.stop("That makes them sustainable", "Renewable energy resources are…", "in constant supply or quickly replaced", ["used only once", "always underground", "fossil fuels"])

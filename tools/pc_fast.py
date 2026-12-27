@@ -37,7 +37,7 @@ def alt(a):   # one alternative -> regex source
     else:
         r = r'\s+'.join(re.sub(r'(?<=\d)/(?=\d)', r'\\s*/\\s*', re.escape(w)).replace(r'\*', r'\w*').replace("'", ".?") for w in a.split())
         r = (r'\b' if re.match(r'\w', a) else '') + r + (r'\b' if re.search(r'\w$', a) else '')
-    return rf"(?:\bnot|n.?t|\bnever|\bno(?!\s*[,.;])|\bnone|\bcannot|\bwithout|\bstop\w*)\b[^.]{{0,30}}{r}" if neg else r
+    return rf"(?:\bnot|n.?t|\bnever|\bno(?!\s*[,.;]|\s+(?:because|as|since|he|she|it|its|they|the|this|that|these|those|both|i|we|you)\b)|\bnone|\bcannot|\bwithout|\bstop\w*)\b[^.]{{0,30}}{r}" if neg else r
 
 
 def alts(s): return '(?:' + '|'.join(alt(a.replace('\\/', '/')) for a in re.split(r'(?<!\\)/', str(s))) + ')'   # '/' separates; a fraction is written 14\/5
@@ -55,12 +55,12 @@ def guard(verdict, of, no):
 
 class A:   # a gap in a table: A(46), A('habitat', 'home'), A(0.5, tol=0.01), A(rx='^(?=.*x)')
     def __init__(self, v=None, *also, tol=None, rx=None, no=''):
-        v = re.sub(r'(?<=\d)/(?=\d)', r'\\/', v) if isinstance(v, str) and '\\/' not in v else v   # 5/12 is one answer, not two
+        one = lambda x: re.sub(r'(?<=\d)/(?=\d)', r'\\/', x) if isinstance(x, str) and '\\/' not in x else x; v, also = one(v), [one(x) for x in also]   # 5/12 is one answer, not two
         if rx: self.v = {'ans': f'/{rx}/i'}
-        elif isinstance(v, (int, float)) and also: self.v = {'ans': rf'/^\W*(?:{re.escape(f"{v:g}")}(?:\.0+)?|{alts("/".join(map(str, also)))[3:-1]})(?:\s*[a-z°%²³]+)?\W*$/i'}
+        elif isinstance(v, (int, float)) and also: self.v = {'ans': rf'/^\W*(?:{re.escape(f"{v:g}")}(?:\.0+)?|{alts("/".join(map(str, also)))[3:-1]})(?:\s*[a-z°%²³]+)?\W*$/i', 'show': f'{v:g}'}   # show: what the mark scheme writes
         elif isinstance(v, (int, float)): self.v = {'ans': v, **({'tol': tol} if tol else {})}
         elif not also and not no and re.fullmatch(r'[\w ]+', str(v)): self.v = {'ans': str(v)}
-        else: self.v = {'ans': '/^' + guard('', '', no) + r'\W*(?:(?:the|a|an|it is)\s+)?' + alts('/'.join([str(v), *map(str, also)])) + r'\W*$/i'}
+        else: self.v = {'ans': '/^' + guard('', '', no) + r'\W*(?:(?:the|a|an|it is)\s+)?' + alts('/'.join([str(v), *map(str, also)])) + r'\W*$/i', 'show': re.sub(r'[~*]', '', re.split(r'(?<!\\)/', str(v))[0]).replace('\\/', '/')}
 
 
 class Question:
@@ -101,7 +101,8 @@ class Question:
     def oneof(s, m, prompt, valid, unit='', L=2, why='', slip='', ok=(), bad=()):
         """'write ONE number that fits': valid = every number that fits; an answer with a second number earns nothing"""
         v = [f'{x:g}' if isinstance(x, float) else str(x) for x in valid]
-        rx = r'/^(?![\s\S]*\bor\b)[^\d=]*(?<![\d.])(?:' + '|'.join(re.escape(x).replace('/', r'\/') + (r'0*' if '.' in x else '') for x in v) + r')(?!\d|[.,]\d|\s*\/)[^\d]*$/i'
+        w = r'\b' if all(x.isalpha() for x in v) else ''   # letters: "E", not the e of "the"
+        rx = r'/^(?![\s\S]*\bor\b)[^\d=]*(?<![\d.])' + w + '(?:' + '|'.join(re.escape(x).replace('/', r'\/') + (r'0*' if '.' in x else '') for x in v) + ')' + w + r'(?!\d|[.,]\d|\s*\/)[^\d]*$/i'
         return s.add(m, 'short', prompt, [('accept', rx)], L, why or 'Any one of: ' + ', '.join(v[:12]) + ('.' if len(v) < 13 else ' ...'), slip, f'{v[0]} {unit}'.strip(), (v[0], f'{v[-1]} {unit}'.strip(), *ok), (), (f'{v[0]} or {v[-1]}' if len(v) > 1 else '0', *bad))
 
     def time(s, m, prompt, t, half='', L=1, why='', slip='', ok=(), bad=()):
@@ -120,13 +121,18 @@ class Question:
         ax = lambda a: dict(zip(('min', 'max', 'step', 'label'), a))
         return s.add(m, 'graph', prompt, [('spec', J({'x': ax(x), 'y': ax(y), 'plot': [list(p) for p in pts]}))], L, why or 'All points in the right place.', slip, 'Points at ' + ', '.join(f'({a:g}, {b:g})' for a, b in pts))
 
-    def work(s, m, prompt, v, unit='', via=(), traps=None, L=3, why='', slip='', tol=0.001):
-        """show working: via = lists of values that a learner's lines give; traps = {wrong value: hint}"""
-        sp = {'answer': v, **({'unit': unit} if unit else {}), 'tol': tol, 'methods': [list(x) for x in via] or [[]], 'traps': [{'v': a, 'fb': b} for a, b in (traps or {}).items()]}
+    def work(s, m, prompt, v, unit='', via=(), traps=None, L=3, why='', slip='', tol=0.001, show=''):
+        """show working: via = lists of values that a learner's lines give; traps = {wrong value: hint}; show = the answer as the mark scheme writes it ('1 3/4 m')"""
+        sp = {'answer': v, **({'unit': unit} if unit else {}), **({'show': show} if show else {}), 'tol': tol, 'methods': [list(x) for x in via] or [[]], 'traps': [{'v': a, 'fb': b} for a, b in (traps or {}).items()]}
         return s.add(m, 'steps', prompt, [('spec', J(sp))], L, f'{m} marks for the answer with working; {m - 1} for right working with a wrong answer. {why}', slip, why, ({'w': [], 'v': f'{v:g}'},), (), ({'w': [], 'v': f'{v + 1:g}'},))
 
     def gaps(s, m, prompt, text, *answers, L=1, why='', slip=''):   # text with {1} {2}; each answer 'word/other'
-        return s.add(m, 'cloze', prompt, [('text', text)] + [('gap', ' | '.join(a.split('/'))) for a in answers], L, why or 'All gaps right.', slip, ', '.join(a.split('/')[0] for a in answers))
+        """an answer: 'word/other word' (a fraction is written 1\\/2), or a list whose first entry is plain: ['1/2', 'a half', r'/^one half$/i']"""
+        A_ = [a if isinstance(a, (list, tuple)) else [a] if re.fullmatch(r'/.*/[a-z]*', a) else [x.replace('\\/', '/') for x in re.split(r'(?<!\\)/', a)] for a in answers]
+        for a in A_:
+            if a[0].startswith('/') and len(a[0]) > 1: s.P.fail(s.n, f'gaps: {a[0][:40]}: put a plain answer first: ["1/2", "/pattern/i"]')
+            if a not in answers and len(a) == 2 and all(re.fullmatch(r'\d+', x) for x in a): s.P.fail(s.n, f'gaps: {a}: is this the fraction {a[0]}/{a[1]}? Write ["{a[0]}/{a[1]}"]; for two right numbers write a list')
+        return s.add(m, 'cloze', prompt, [('text', text)] + [('gap', ' | '.join(a)) for a in A_], L, why or 'All gaps right.', slip, ', '.join(a[0] for a in A_))
 
     def say(s, m, prompt, pts, need=None, verdict='', of='', no='', L=3, model='', why='', slip='', ok=(), half=(), bad=()):
         """an explanation: pts = [(what it says, group, group ...)]; need = points for full marks"""

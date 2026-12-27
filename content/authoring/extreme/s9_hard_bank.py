@@ -29,8 +29,8 @@ add(1, '1.2',
   num('s9u01s2h01', 'O4', 'A potted plant has its soil covered with plastic so that water can leave only through the leaves. Its mass is 912 g on day 1 and 840 g on day 9. Calculate the mean loss of mass per day.', 9, 'g per day', ['g per day', 'g'],
       'Loss = 912 − 840 = 72 g over 8 days (day 1 to day 9). Mean = 72 ÷ 8 = 9 g per day.'),
   mcq('s9u01s2h02', 'O3', 'Three varieties of wheat are grown in the same dry field. A farmer in a region with little rain wants the best variety. Use the data to choose.',
-      'Variety B: it gives nearly the same yield as A while using much less water.',
-      [('Variety A: it takes up the most water.', 'In a dry region, needing more water is a disadvantage.'), ('Variety C: it uses the least water.', 'Its yield is much lower.'), ('It makes no difference.', 'The varieties differ in both water use and yield.')],
+      'Variety B: it uses far less water than A, but yields nearly as much.',
+      [('Variety A: it takes up the most water, so it grows best in a dry field.', 'In a dry region, needing more water is a disadvantage.'), ('Variety C: it uses the least water, so it gives the most grain in a dry year.', 'Its yield is much lower.'), ('Any of them: the field is the same, so the yield will be too.', 'The varieties differ in both water use and yield.')],
       data=[['Variety', 'Water taken up per plant in a season (dm³)', 'Grain yield (tonnes per hectare)'], ['A', '52', '4.1'], ['B', '36', '3.9'], ['C', '30', '2.2']], skill='Data'))
 
 # ---------------- Unit 2 Excretion ----------------
@@ -39,16 +39,16 @@ add(2, '2.1', num('s9u02s1h01', 'O2', 'The concentration of urea is 0.4 g/dm³ i
 
 # ---------------- Unit 3 Variation and Inheritance ----------------
 add(3, '3.1', mcq('s9u03s1h01', 'O1', 'Before a cell divides to make two new cells, all of its DNA is copied. Why is this important?',
-    'Each new cell needs a complete set of genes, with all the instructions to work properly.',
-    [('So that the new cells are twice as big.', 'Copying DNA does not control cell size.'), ('So that each new cell has half the genes.', 'Body cells need the full set; only gametes have half.'), ('Because DNA is used up as energy during division.', 'DNA is information, not an energy source.')]))
+    'So that each new cell has a complete set of genes.',
+    [('So that each new cell is twice as big as the old cell.', 'Copying DNA does not control cell size.'), ('So that each new cell has half of the genes of the old cell.', 'Body cells need the full set; only gametes have half.'), ('So that there is enough DNA to give the cells energy for dividing.', 'DNA is information, not an energy source.')]))
 add(3, '3.2',
   mcq('s9u03s2h01', 'O3', 'Scientists recorded the mean birth mass of babies and how much the mothers smoked while pregnant. Which statement is the best conclusion?',
-      'The more the mother smoked, the lower the mean birth mass; the large sample makes this pattern reliable, but other factors could also be involved.',
-      [('Smoking has no effect on birth mass.', 'The mean falls by 250 g.'), ('Every baby of a smoker is lighter than every baby of a non-smoker.', 'These are means; individual babies vary.'), ('The data prove that smoking is the only cause of low birth mass.', 'A correlation alone does not rule out other causes.')],
+      'The more the mothers smoked, the lower the mean birth mass was.',
+      [('Smoking has no effect, as the means are nearly the same.', 'The mean falls by 250 g.'), ('Every baby of a mother who smoked is lighter than every other baby.', 'These are means; individual babies vary.'), ('The data prove that smoking is the only cause of a low birth mass.', 'A correlation alone does not rule out other causes.')],
       data=[['Cigarettes smoked per day', 'Number of mothers', 'Mean birth mass in g'], ['none', '41 200', '3200'], ['1 to 10', '6 800', '3080'], ['more than 10', '2 100', '2950']], skill='Data'),
   mcq('s9u03s2h02', 'O2', 'Which pair of adaptations is correctly explained?',
-      'A sperm cell has a tail and many mitochondria to swim to the egg; an egg cell has a large food store for the first cell divisions.',
-      [('A sperm cell has a food store; an egg cell has a tail.', 'These are the wrong way round.'), ('Both cells carry a full set of chromosomes.', 'Each carries half a set.'), ('An egg cell is small so that it can swim quickly.', 'Egg cells are large and cannot swim.')]))
+      'A sperm cell has a tail so that it can swim; an egg cell has a food store for dividing.',
+      [('A sperm cell has a food store for dividing; an egg cell has a tail so that it can swim.', 'These are the wrong way round.'), ('A sperm cell has a full set of chromosomes; an egg cell has a full set too.', 'Each carries half a set.'), ('A sperm cell is large so that it can hold food; an egg cell is small so that it can swim.', 'Egg cells are large and cannot swim.')]))
 add(3, '3.3', graph('s9u03s3h01', 'O4', 'A student opens 20 pea pods and counts the peas in each. Plot the number of pods for each number of peas.', ax('Number of peas in the pod', 3, 7, 1), ax('Number of pods', 0, 8, 2),
     [[3, 2], [4, 4], [5, 8], [6, 4], [7, 2]],
     'What does the shape of the results show?', 'Most pods have a middle number of peas, and few have very low or very high numbers.',
@@ -65,15 +65,15 @@ add(3, '3.4', para9('s9u03s4h01', 'O5', 'Arctic hares have thick white fur. Thei
 
 # ---------------- Unit 4 The Periodic Table ----------------
 add(4, '4.1', mcq('s9u04s1h01', 'O1', 'Moving from left to right along a period, and on to the start of the next period, how do the atomic number and the mass number change?',
-    'The atomic number rises by exactly 1 each time; the mass number generally rises, but not by the same amount each time.',
-    [('Both rise by exactly 1 each time.', 'Mass numbers increase by different amounts because the number of neutrons varies.'), ('The atomic number goes back to 1 at the start of each period.', 'It keeps increasing.'), ('The mass number stays the same along a period.', 'It generally increases.')]))
+    'The atomic number rises by 1 each time, and the mass number rises unevenly.',
+    [('The atomic number rises by 1 each time, and the mass number also rises by 1 each time.', 'Mass numbers increase by different amounts because the number of neutrons varies.'), ('The atomic number rises along a period, but goes back to 1 at the start of the next one.', 'It keeps increasing.'), ('The atomic number rises by 1 each time, but the mass number stays the same along a period.', 'It generally increases.')]))
 add(4, '4.2',
   mcq('s9u04s2h01', 'O4', 'Use the data for Group 1. Rubidium is the next element below potassium. Predict its melting point.', 'about 39 °C',
       [('about 180 °C', 'Melting points fall going down the group.'), ('about 98 °C', 'That is the value for sodium.'), ('about −60 °C', 'The fall from sodium to potassium is 35 °C, so a fall of over 120 °C is too big.')],
       data=[['Element', 'Atomic number', 'Melting point in °C'], ['lithium', '3', '180'], ['sodium', '11', '98'], ['potassium', '19', '63']], skill='Data'),
   mcq('s9u04s2h02', 'O3', 'Going down Group 7, the boiling points are: fluorine −188 °C, chlorine −34 °C, bromine 59 °C. Iodine is next. What state is iodine at 20 °C, and why?',
-      'Solid: boiling and melting points rise down the group, so iodine melts well above 20 °C.',
-      [('Gas: all Group 7 elements are gases.', 'Bromine is a liquid at 20 °C.'), ('Liquid: it must be the same as bromine.', 'The trend continues upwards.'), ('It cannot be predicted from a trend.', 'Trends in groups are used to make predictions.')]))
+      'Solid: its melting point is also higher, well above 20 °C.',
+      [('Gas: the Group 7 elements are all gases at 20 °C, like chlorine.', 'Bromine is a liquid at 20 °C.'), ('Liquid: it comes after bromine, so it is in the same state at 20 °C.', 'The trend continues upwards.'), ('Nobody can say: a trend tells us nothing about the next element.', 'Trends in groups are used to make predictions.')]))
 
 # ---------------- Unit 5 Chemical Bonding ----------------
 add(5, '5.3',
@@ -125,8 +125,8 @@ add(8, '8.2',
       'First: 30 ÷ 30 = 1.0 cm³/s. Second: 20 ÷ 30 = 0.67 cm³/s. 1.0 ÷ 0.67 = 1.5 times (or 30 ÷ 20).', tol=0.01))
 add(8, '8.3',
   mcq('s9u08s3h01', 'O4', 'The same mass of zinc is used as lumps and then as powder with the same acid. How do the results compare, and why?',
-      'The powder reacts faster because its larger surface area gives more frequent collisions, but the final volume of gas is the same.',
-      [('The powder gives more gas in total.', 'The mass of zinc is the same, so the total gas is the same.'), ('The lumps react faster because they are heavier.', 'The mass is the same; lumps have less surface exposed.'), ('The powder reacts faster because its particles have more energy.', 'Energy depends on temperature, not on the size of the pieces.')]),
+      'The powder reacts faster because its surface area is larger; the total gas is the same.',
+      [('The powder gives more gas in total because more of its particles are able to meet the acid.', 'The mass of zinc is the same, so the total gas is the same.'), ('The lumps react faster because they are heavier than the powder; the total gas is the same.', 'The mass is the same; lumps have less surface exposed.'), ('The powder reacts faster because its particles have more energy; the total gas is the same.', 'Energy depends on temperature, not on the size of the pieces.')]),
   para9('s9u08s3h02', 'O4', 'You have 20 g of marble chips and 50 cm³ of dilute hydrochloric acid. Plan how to collect 100 cm³ of carbon dioxide in the shortest possible time. Use collision theory to explain each decision.',
         [('Crush the marble to a powder to increase the surface area', 'surface area|powder|crush'),
          ('Warm the acid so particles move faster', 'warm|heat|temperature'),
@@ -157,7 +157,7 @@ add(10, '10.4',
       [('Wood conducts thermal energy away from your hand.', 'Wood is a poor conductor.'), ('Steel is an insulator that keeps the heat in.', 'Metals are good conductors.'), ('The handle is cooled by convection inside the wood.', 'Convection happens in liquids and gases.')]))
 add(10, '10.5', mcq('s9u10s5h01', 'O5', 'Equal volumes of alcohol hand gel and water, both at room temperature, are put on your two hands. The gel feels colder. Why?',
     'The alcohol evaporates faster, so it takes thermal energy from your skin more quickly.',
-    [('The gel was stored at a lower temperature.', 'Both were at room temperature.'), ('Alcohol is a better conductor than water.', 'The cooling comes from evaporation.'), ('Water evaporates faster than alcohol.', 'Alcohol evaporates faster.')]))
+    [('The gel was stored at a lower temperature, so it takes more heat from your hand.', 'Both were at room temperature.'), ('Alcohol is a better conductor than water, so it conducts thermal energy from your skin more quickly.', 'The cooling comes from evaporation.'), ('Water evaporates faster than alcohol, so your other hand is warmed by its vapour.', 'Alcohol evaporates faster.')]))
 
 # ---------------- Unit 11 Sound ----------------
 add(11, '11.2',

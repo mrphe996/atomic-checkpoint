@@ -38,3 +38,12 @@ for ids, f in [
     ("s3p01", CARD("", "A stone in a pond")), ("s3p02", CARD("", "A piece of wood in a pond")),
 ]:
     for i in ids.split(): FIGS["s9u09" + i if not i.startswith("v2__") else "v2_s9u09_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u09s3a1 s9u09v3Bq22", {"kind": "scene", "h": 230, "boxes": [[60, 16, 360, 162, "#BFE0FA"], [220, 60, 40, 30, "#6B7A90"]], "ovals": [[240, 110, 96, 30, "#6B7A90"], [200, 108, 7, 7, "#FFFFFF"], [240, 108, 7, 7, "#FFFFFF"], [280, 108, 7, 7, "#FFFFFF"]], "lines": [[240, 60, 240, 38, "#6B7A90", 5], [240, 38, 256, 38, "#6B7A90", 5], [338, 96, 338, 124, "#6B7A90", 5]], "text": [["a submarine", 240, 206, 18]]}),
+    ("s9u09s3p15 s9u09v3Aq20", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "water"}, {"icon": "oil", "t": "cooking oil"}]}),
+    ("s9u09v3Bq04", {"kind": "vfig", "f": "sc6/48438a4251c3"}),
+    ("s9u09s1p06", {"kind": "sciCards", "cards": [{"icon": "factory", "t": "Materials in a factory"}]}),
+    ("s9u09s2r07 s9u09s2p13 s9u09s2p14 s9u09s2p22 s9u09v3Bq21", {"kind": "scene", "h": 230, "boxes": [[220, 162, 40, 24, "#A1887F", "#222"]], "ovals": [[240, 72, 64, 62, "#F08A4B"], [240, 72, 38, 62, "#F6B26B"], [240, 72, 13, 62, "#F08A4B"], [240, 150, 6, 9, "#E5484D"]], "lines": [[198, 120, 222, 162, "#222", 3], [282, 120, 258, 162, "#222", 3]], "text": [["a hot-air balloon", 240, 216, 18]]}),
+]:
+    for i in ids.split(): FIGS[i] = f

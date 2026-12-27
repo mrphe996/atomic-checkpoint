@@ -21,5 +21,6 @@ test('shape: Core keeps 8, one right answer, feedback everywhere, pictures in St
 test('numbers: the answer passes, each slip fails with its own feedback', () => each((x, l) => { if (x.type !== 'num') return;
   assert.equal(G.grade(x, { v: String(x.answer), u: x.bare ? '' : x.unit }).ok, true, x.id); if (!x.bare) assert.equal(G.grade(x, { v: String(x.answer), u: x.units.find(u => u !== x.unit) }).ok, false, x.id);
   for (const e of x.errs) { const g = G.grade(x, { v: String(e.v), u: x.bare ? '' : x.unit }); assert.equal(g.ok, false, x.id + ' ' + e.v); assert.ok(JSON.stringify(g).includes(e.fb.slice(0, 30)), x.id + ' feedback ' + e.v); } }));
+const passes = (x, a) => { const m = G.grade(x, a); return m.ok || !!m.ask && !!x.follow; };   // the key words are there: the learner chooses the sentence (REVERSED-1227)
 test('explanations: right samples and the model pass, wrong ones do not', () => { const bad = []; each((x, l, s, src) => { if (x.type !== 'explain') return; assert.ok(src.ok.length >= 3 && src.no.length >= 3, x.id);
-  for (const a of [x.model, ...src.ok]) if (G.grade(x, a).ok !== true) bad.push(`${x.id} should pass: ${a}`); for (const a of src.no) if (G.grade(x, a).ok === true) bad.push(`${x.id} should fail: ${a}`); }); assert.deepEqual(bad, []); });
+  for (const a of [x.model, ...src.ok]) if (!passes(x, a)) bad.push(`${x.id} should pass: ${a}`); for (const a of src.no) if (passes(x, a)) bad.push(`${x.id} should fail: ${a}`); }); assert.deepEqual(bad, []); });

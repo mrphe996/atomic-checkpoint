@@ -7,10 +7,10 @@
   let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   let now = null;
-  const hush = () => { if (now) { now.pause(); now.onended = null; now = null; } if (window.Primary) Primary.stop(); };
+  const hush = () => { if (now) { const f = now.onpause; now.onpause = now.onended = null; now.pause(); now = null; if (f) f(); } if (window.Primary) Primary.stop(); };
   const say = t => silent() ? Promise.resolve() : new Promise(res => {
     hush(); let done = false; const fin = () => { if (!done) { done = true; res(); } };
-    const a = now = new Audio(clips() + slug(t) + '.mp3'); a.onended = a.onerror = fin; a.addEventListener('pause', fin);
+    const a = now = Primary.voice(clips() + slug(t) + '.mp3'); a.onended = a.onerror = a.onpause = fin;
     setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
     a.play().catch(fin);
   });
@@ -120,7 +120,7 @@
       }
       room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(); };
       const tv = room().querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
-      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
+      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); Primary.play(q.audio); };
       mine = null; prompt(first);
     }
     let mine = null, recr = null;
@@ -294,9 +294,13 @@
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
     letters(box);
     if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); queueMicrotask(() => fit(fb)); }   // measured once the page holds the card
-    const speak = async () => { if (silent()) return voiceQ(q); await say(TEST_SAY[t.part] || TEST_SAY.hear); if (t.part === 'hear' && t.say) await say(t.say); if (t.part === 'listen' && t.say) { await say(t.say); if (q.audio) Primary.play(q.audio); } };
+    let turn = 0;   // a guide who is cut short (the next question, the book button, a second tap) says nothing more
+    const speak = async () => { if (silent()) return voiceQ(q); const my = ++turn, on = () => my === turn && box.isConnected;
+      if (on()) await say(TEST_SAY[t.part] || TEST_SAY.hear);
+      if (on() && t.say && /^(hear|listen)$/.test(t.part)) await say(t.say);
+      if (on() && t.say && t.part === 'listen' && q.audio) Primary.play(q.audio); };
     box.querySelector('.spk').onclick = speak;
-    const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { hush(); Primary.play(q.audio); };
+    const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); Primary.play(q.audio); };
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => { box.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); pick(+b.dataset.i); });
     if (!silent()) setTimeout(speak, 300);
     return box;

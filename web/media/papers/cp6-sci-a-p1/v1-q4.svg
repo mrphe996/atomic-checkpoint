@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="168" viewBox="0 0 514 168" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="514" height="168" fill="#fff"/>
+<g transform="translate(-93.9 4.0)">
+<rect x="105.9" y="105.0" width="352.5" height="49.5" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="105.9" y="55.5" width="352.5" height="49.5" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="105.9" y="6.0" width="352.5" height="49.5" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<path d="M 260.4 154.5 L 284.4 6.0 L 371.4 6.0 L 347.4 154.5 Z" fill="#B9C0CA" stroke="#222222" stroke-width="1.8"/>
+<path d="M 272.4 154.5 L 296.4 6.0 L 359.4 6.0 L 335.4 154.5 Z" fill="#F4C9AE" stroke="#222222" stroke-width="1.8"/>
+<line x1="479.4" y1="18.0" x2="362.4" y2="18.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="362.4" y1="18.0" x2="371.9" y2="13.4" stroke="#222222" stroke-width="1.4"/>
+<line x1="362.4" y1="18.0" x2="371.9" y2="22.6" stroke="#222222" stroke-width="1.4"/>
+<text x="543.0" y="22.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">narrow band U</text>
+<text x="179.4" y="37.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">upper bed</text>
+<text x="396.9" y="37.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<text x="179.4" y="86.7" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">middle bed</text>
+<text x="396.9" y="87.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<text x="536.0" y="85.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">P = sandstone</text>
+<text x="179.4" y="136.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">lower bed</text>
+<text x="396.9" y="136.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<text x="315.9" y="87.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">T</text>
+</g>
+</svg>

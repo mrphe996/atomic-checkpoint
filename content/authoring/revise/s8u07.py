@@ -35,8 +35,7 @@ NEW_STOPS = {
 
 DROP = {"7.1": ["s8u07s1p01", "s8u07s1p02", "s8u07s1p11"], "7.2": ["s8u07s2p01", "s8u07s2p10", "s8u07s2p11"]}
 
-NEUT = {"kind": "linegraph", "x": {"min": 0, "max": 25, "step": 5, "label": "Volume of alkali added (cm³)"}, "y": {"min": 18, "max": 30, "step": 2, "label": "Temperature (°C)"},
-        "series": [{"pts": [[0, 20], [5, 22.5], [10, 25], [15, 27.5], [20, 28], [25, 27]], "label": "acid + alkali"}]}
+NEUT = {"kind": "linegraph", "x": {"min": 0, "max": 25, "step": 5, "label": "Volume of alkali added (cm³)"}, "y": {"min": 18, "max": 30, "step": 2, "label": "Temperature (°C)"}, "series": [{"pts": [[0, 20], [5, 22.5], [10, 25], [15, 27.5], [20, 28], [25, 27]]}]}
 PACK = {"kind": "linegraph", "x": {"min": 0, "max": 10, "step": 2, "label": "Time (min)"}, "y": {"min": 0, "max": 25, "step": 5, "label": "Temperature (°C)"},
         "series": [{"pts": [[0, 20], [1, 8], [2, 5], [4, 6], [6, 9], [8, 12], [10, 15]], "label": "cold pack"}]}
 NEW_PRAC = {
@@ -45,7 +44,7 @@ NEW_PRAC = {
   ex("s8u07s1p22", "H", "O2", "Use the graph. Explain why the temperature rises and then starts to fall after 20 cm³.",
      [("neutralisation is exothermic: heat released while acid and alkali react", ["exothermic|releas|react"]), ("after 20 cm³ the acid is used up / reaction stops, and cooler alkali (or heat loss) lowers the temperature", ["used up|neutralised|stops|no more|cool|heat (lost|loss)"])],
      "Neutralisation is exothermic, so heat is released as the acid reacts with the alkali. After about 20 cm³ all the acid has reacted, so no more heat is released, and the extra cool alkali (and heat loss to the air) makes the temperature fall.", fig=NEUT),
-  mc("s8u07s1p23", "H", "O2", "Why is a polystyrene cup used for this experiment rather than a glass beaker?", "Polystyrene is a good insulator, so less heat is lost", [("Polystyrene reacts with the acid", "It does not react."), ("Glass is too heavy", "Mass is not the issue."), ("Polystyrene conducts heat well", "It is an insulator.")]),
+  mc("s8u07s1p23", "H", "O2", "Why is a polystyrene cup used for this experiment rather than a glass beaker?", "Polystyrene is a good insulator", [("Polystyrene reacts with the acid to make heat", "It does not react."), ("Glass is too heavy to lift when it is full", "Mass is not the issue."), ("Polystyrene conducts heat better than glass", "It is an insulator.")]),
  ],
  "7.2": [
   nm("s8u07s2p21", "M", "O4", "A cold pack is squeezed at 0 min. Use the graph. What is its lowest temperature?", 5, "°C", tol=0.3, units=["°C"], fig=PACK, skill="Data"),

@@ -36,7 +36,7 @@ NEW_PRAC = {
  "5.1": [
   gd("s9u05s1p21", "M", "O1", "Will each atom lose, gain or share electrons to bond?", ["Behaviour"],
      [("Sodium with chlorine", ["Sodium loses one"]), ("Chlorine with sodium", ["Chlorine gains one"]), ("Hydrogen with hydrogen", ["They share"])], extra=["Nothing happens"]),
-  mc("s9u05s1p22", "H", "O1", "Argon is used inside some light bulbs because…", "its full outer shell makes it unreactive, so the hot filament does not burn", [("it glows by itself", "It is unreactive."), ("it is a good conductor", "It is a gas."), ("it reacts with the filament", "It does not react.")]),
+  mc("s9u05s1p22", "H", "O1", "Argon is used inside some light bulbs because…", "it is unreactive, so the hot filament does not burn", [("it glows by itself, so the bulb needs less electricity", "It is unreactive."), ("it is a good conductor, so more current flows", "It is a gas."), ("it reacts with the filament, so the filament glows brightly", "It does not react.")]),
  ],
  "5.2": [
   nm("s9u05s2p21", "M", "O2", "Ammonia, NH₃: how many electrons does nitrogen share in total in the molecule?", 3, "electrons", tol=0, units=["electrons", ""]),

@@ -21,7 +21,7 @@
   const thermo = (x, top, len) => `<rect x="${x - 4}" y="${top}" width="8" height="${len}" rx="4" fill="#fff" stroke="${C.glass}" stroke-width="1.5"/><circle cx="${x}" cy="${top + len + 3}" r="7" fill="${C.red}"/><rect x="${x - 1.5}" y="${top + len * 0.45}" width="3" height="${len * 0.55}" fill="${C.red}"/>`;
   const bench = y => `<rect x="10" y="${y}" width="460" height="10" rx="3" fill="${C.wood}" opacity=".55"/>`;
   const bubbles = (x, y, n, sp) => Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 2 ? 4 : -3)}" cy="${y - i * (sp || 12)}" r="${2.5 + (i % 3) * 0.8}" fill="#fff" stroke="${C.blue}" stroke-width="1"/>`).join('');
-  const lamp = (x, y) => `<path d="M${x} ${y} l-26 -18 h-10 v36 h10 z" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/><rect x="${x - 70}" y="${y - 6}" width="34" height="12" fill="${C.grey}"/><rect x="${x - 76}" y="${y - 6}" width="8" height="${110}" fill="${C.grey}"/><rect x="${x - 96}" y="${y + 100}" width="48" height="10" fill="${C.ink}"/>` + [[-1, -1], [0, -1.4], [1, -1]].map(([a, b]) => L(x + 6, y + a * 10, x + 26, y + a * 20 + b, { c: C.gold, w: 3, cap: 1 })).join('');
+  const lamp = (x, y) => `<path d="M${x} ${y - 20} l-28 12 h-8 v16 h8 l28 12 z" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/><rect x="${x - 70}" y="${y - 6}" width="34" height="12" fill="${C.grey}"/><rect x="${x - 76}" y="${y - 6}" width="8" height="${110}" fill="${C.grey}"/><rect x="${x - 96}" y="${y + 100}" width="48" height="10" fill="${C.ink}"/>` + [[-1, -1], [0, -1.4], [1, -1]].map(([a, b]) => L(x + 6, y + a * 10, x + 26, y + a * 20 + b, { c: C.gold, w: 3, cap: 1 })).join('');
   const F = AF.F;
 
   /* ---------------- biology ---------------- */
@@ -36,7 +36,7 @@
       <path d="M296 240 l-12 -6 M314 230 l12 -8 M322 248 l12 -4 M304 222 l-12 -2" stroke="${C.green}" stroke-width="5" stroke-linecap="round"/>
       ${bubbles(308, 200, 6, 13)}
       ${syr ? `<path d="M308 120 v-30 h52" fill="none" stroke="${C.glass}" stroke-width="3"/><rect x="360" y="78" width="96" height="24" fill="#fff" stroke="${C.glass}" stroke-width="2.5"/><rect x="${360 + (o.vol || 30) / 50 * 90}" y="74" width="6" height="32" fill="${C.grey}"/>${L(366 + (o.vol || 30) / 50 * 90, 90, 470, 90, { w: 3, c: C.grey })}${T(408, 70, 'gas syringe', { size: 12 })}`
-        : `<path d="M300 40 v120 a8 8 0 0 0 16 0 v-120" fill="none" stroke="${C.glass}" stroke-width="2.5"/><rect x="302" y="44" width="12" height="${o.gas || 34}" fill="#fff"/><rect x="302" y="${44 + (o.gas || 34)}" width="12" height="${116 - (o.gas || 34)}" fill="${C.water}"/>${T(330, 52, 'gas', { anchor: 'start', size: 12 })}`}
+        : `<rect x="301" y="42" width="14" height="${o.gas || 34}" fill="#fff"/><rect x="301" y="${42 + (o.gas || 34)}" width="14" height="${122 - (o.gas || 34)}" fill="${C.water}"/><rect x="304" y="96" width="8" height="68" fill="none" stroke="${C.glass}" stroke-width="2"/><path d="M300 164 V48 a8 8 0 0 1 16 0 V164" fill="none" stroke="${C.glass}" stroke-width="2.5"/>${T(330, 52, 'gas', { anchor: 'start', size: 12 })}`}
       ${lab(332, 240, 'pondweed', 404, 222)}${lab(248, 160, 'water', 196, 130, 'end')}${lab(346, 222, 'funnel', 404, 196)}`;
     return { svg: W(arrowDef('a' + (++uid)) + s), a: { lamp: [60, 196], weed: [310, 240], gas: [308, 60] } };
   };
@@ -48,7 +48,7 @@
     let fill = `<path d="${path}" fill="${mode === 'variegated' ? pale : green}" stroke="${C.dgreen}" stroke-width="3"/>`;
     if (mode === 'variegated') fill += `<path d="M240 70 C 300 90, 330 150, 240 250 C 160 160, 190 90, 240 70 Z" fill="${green}"/>`;
     if (mode === 'covered') fill += `<clipPath id="lc${++uid}"><path d="${path}"/></clipPath><rect x="240" y="30" width="200" height="270" fill="${iod ? pale : '#1C1C1C'}" clip-path="url(#lc${uid})" opacity="${iod ? 1 : 0.92}"/>`;
-    const labels = mode === 'covered' ? (iod ? lab(170, 150, 'part A (was uncovered)', 30, 60) + lab(310, 170, 'part B (was covered)', 360, 300, 'start') : lab(310, 170, 'black paper', 370, 290)) : lab(250, 150, iod ? 'part A' : 'green part', 380, 60) + lab(190, 220, iod ? 'part B' : 'white part', 60, 290);
+    const labels = mode === 'covered' ? (iod ? lab(170, 150, 'part A (was uncovered)', 30, 60) + lab(310, 170, 'part B (was covered)', 360, 300, 'start') : lab(310, 170, o.cover || 'black paper', 370, 290)) : lab(250, 150, iod ? 'part A' : 'green part', 380, 60) + lab(190, 220, iod ? 'part B' : 'white part', 60, 290);
     return { svg: W(fill + L(240, 290, 240, 315, { w: 4, c: C.dgreen }) + L(240, 60, 240, 285, { w: 2, c: C.dgreen }) + labels), a: {} };
   };
   // two bell-jar set-ups: plant with a carbon-dioxide absorber vs. water
@@ -71,18 +71,18 @@
     return { svg: W(`${k(170)}<g transform="translate(480 0) scale(-1 1)">${k(170)}</g>
       <path d="M184 150 C 200 200, 220 210, 226 236 M296 150 C 280 200, 260 210, 254 236" stroke="#E0B54A" stroke-width="5" fill="none"/>
       <path d="M210 236 q30 -14 60 0 q16 30 -10 46 h-40 q-26 -16 -10 -46z" fill="#F6E3A1" stroke="#B08A2A" stroke-width="2"/><path d="M240 282 v30" stroke="#E0B54A" stroke-width="5"/>
-      <path d="M240 20 v280" stroke="${C.red}" stroke-width="7" opacity=".85"/><path d="M226 20 v280" stroke="#3A5BD9" stroke-width="7" opacity=".85"/>
-      <path d="M240 120 h-60" stroke="${C.red}" stroke-width="4"/><path d="M226 134 h-48" stroke="#3A5BD9" stroke-width="4"/>
+      <path d="M240 20 v194" stroke="${C.red}" stroke-width="7" opacity=".85"/><path d="M226 20 v194" stroke="#3A5BD9" stroke-width="7" opacity=".85"/>
+      <path d="M240 120 h-60 M240 120 h62" stroke="${C.red}" stroke-width="4"/><path d="M226 134 h-48 M226 134 h76" stroke="#3A5BD9" stroke-width="4"/>
       ${L2 ? letter(120, 130, 'A') + letter(200, 200, 'B') + letter(290, 262, 'C') + letter(262, 306, 'D') + letter(208, 112, 'E') : ''}`), a: { kidney: [120, 130], ureter: [200, 200], bladder: [290, 262], urethra: [262, 306], artery: [208, 112] } };
   };
   // a simple carbon cycle with lettered arrows
-  F.carboncycle = () => {
-    const id = 'cc' + (++uid);
+  F.carboncycle = (o = {}) => {
+    const id = 'cc' + (++uid), tag = (x, y, l) => o.letters === false ? '' : letter(x, y, l);
     const box = (x, y, w, s) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="10" fill="#fff" stroke="${C.blue}" stroke-width="2.5"/>` + T(x + w / 2, y + 25, s, { bold: true, size: 13 });
     const ar = (x1, y1, x2, y2) => L(x1, y1, x2, y2, { w: 2.5, m: id, c: C.blue });
     return { svg: W(arrowDef(id, C.blue) + box(150, 14, 180, 'carbon dioxide in air') + box(20, 140, 110, 'plants') + box(185, 140, 110, 'animals') + box(350, 140, 110, 'fossil fuels') + box(170, 266, 140, 'dead matter')
-      + ar(170, 56, 90, 136) + letter(112, 90, 'A') + ar(110, 140, 190, 58) + letter(166, 104, 'B') + ar(132, 160, 182, 160) + letter(157, 182, 'C')
-      + ar(250, 138, 250, 58) + letter(266, 100, 'D') + ar(400, 138, 300, 56) + letter(372, 94, 'E') + ar(80, 182, 184, 276) + ar(240, 182, 240, 262) + ar(234, 284, 412, 182) + letter(330, 240, 'F')), a: {} };
+      + ar(170, 56, 90, 136) + tag(112, 90, 'A') + ar(110, 140, 190, 58) + tag(166, 104, 'B') + ar(132, 160, 182, 160) + tag(157, 182, 'C')
+      + ar(250, 138, 250, 58) + tag(266, 100, 'D') + ar(400, 138, 300, 56) + tag(372, 94, 'E') + ar(80, 182, 176, 263) + ar(240, 182, 240, 262) + ar(306, 264, 404, 184) + tag(374, 238, 'F')), a: {} };
   };
   // Punnett-style grid of sex chromosomes
   F.punnett = (o) => {
@@ -106,8 +106,8 @@
     const max = o.max || 100, v = Math.max(0, Math.min(max, o.vol || 0)), x0 = 250, len = 190, px = x0 + v / max * len;
     let ticks = ''; for (let i = 0; i <= max; i += max / 10) { const x = x0 + i / max * len; ticks += L(x, 108, x, i % (max / 5) === 0 ? 96 : 101, { w: 1 }); if (i % (max / 5) === 0) ticks += T(x, 90, i, { size: 10 }); }
     return { svg: W(`${bench(290)}${flask(120, 290, 1.3, o.fill || C.sol)}<rect x="106" y="148" width="28" height="18" rx="3" fill="#7A4A2A"/><path d="M120 148 v-38 h130" fill="none" stroke="${C.glass}" stroke-width="3"/>
-      <rect x="${x0}" y="96" width="${len}" height="28" fill="#fff" stroke="${C.glass}" stroke-width="2.5"/>${ticks}<rect x="${px}" y="92" width="6" height="36" fill="${C.grey}"/>${L(px + 6, 110, px + 60 > 470 ? 470 : px + 60, 110, { w: 4, c: C.grey })}
-      ${T(x0 + len / 2, 150, 'gas syringe (cm³)', { size: 12 })}${o.label ? lab(132, 262, o.label, 200, 220) : ''}${o.clamp !== false ? `<rect x="452" y="124" width="10" height="166" fill="${C.grey}"/><rect x="420" y="104" width="40" height="8" fill="${C.grey}"/>` : ''}`), a: {} };
+      <path d="M${x0 + len} 96 h${-len} v28 h${len}" fill="#fff" stroke="${C.glass}" stroke-width="2.5"/>${ticks}<rect x="${px}" y="98" width="6" height="24" fill="${C.grey}"/>${L(px + 6, 110, Math.min(468, px + 206), 110, { w: 4, c: C.grey })}<rect x="${Math.min(468, px + 206)}" y="98" width="5" height="24" rx="2" fill="${C.grey}"/>
+      ${T(x0 + len / 2, 150, 'gas syringe (cm³)', { size: 12 })}${o.label ? lab(132, 262, o.label, 200, 220) : ''}${o.clamp !== false ? `<rect x="418" y="126" width="10" height="164" fill="${C.grey}"/><path d="M409 112 v14 h28 v-14" fill="none" stroke="${C.grey}" stroke-width="5"/>` : ''}`), a: {} };
   };
   // gas collected over water in an upturned measuring cylinder
   F.overwater = (o) => {
@@ -142,18 +142,18 @@
         : lab(220, 116, o.residue || 'residue', 120, 70, 'end') + lab(196, 104, 'filter paper', 100, 110, 'end') + lab(200, 270, o.filtrate || 'filtrate', 110, 250, 'end') + lab(170, 96, 'filter funnel', 110, 160, 'end')}`), a: {} };
   };
   // evaporating dish heated by a Bunsen burner
-  F.evaporation = (o) => ({ svg: W(`${bench(296)}${tripod(240, 170, 296)}${bunsen(240, 296)}<path d="M180 166 q60 30 120 0" fill="#fff" stroke="${C.glass}" stroke-width="3"/><path d="M188 168 q52 24 104 0z" fill="${o.fill || C.sol}"/>
-    ${o.steam !== false ? '<path d="M220 150 c-8 -12 8 -18 0 -30 M240 146 c-8 -12 8 -18 0 -30 M260 150 c-8 -12 8 -18 0 -30" stroke="#9BB" stroke-width="2" fill="none"/>' : ''}${o.crystals ? '<path d="M210 172 l6 -6 6 6z M236 176 l6 -7 6 7z M262 172 l6 -6 6 6z" fill="#3D7FD0"/>' : ''}
-    ${o.letters ? letter(150, 160, 'A') + letter(150, 210, 'B') + letter(300, 250, 'C') + L(160, 160, 186, 166, { w: 1 }) + L(160, 210, 190, 172, { w: 1 }) + L(290, 250, 252, 250, { w: 1 }) : lab(296, 164, 'evaporating dish', 350, 130) + lab(200, 174, 'gauze', 120, 196, 'end') + lab(252, 250, 'Bunsen burner', 330, 250)}`), a: {} });
+  F.evaporation = (o) => ({ svg: W(`${bench(296)}${tripod(240, 170, 296)}${bunsen(240, 296)}<path d="M180 149 q60 30 120 0" fill="#fff" stroke="${C.glass}" stroke-width="3"/><path d="M188 151 q52 24 104 0z" fill="${o.fill || C.sol}"/>
+    ${o.steam !== false ? '<path d="M220 133 c-8 -12 8 -18 0 -30 M240 129 c-8 -12 8 -18 0 -30 M260 133 c-8 -12 8 -18 0 -30" stroke="#9BB" stroke-width="2" fill="none"/>' : ''}${o.crystals ? '<path d="M210 157 l6 -6 6 6z M236 161 l6 -7 6 7z M262 157 l6 -6 6 6z" fill="#3D7FD0"/>' : ''}
+    ${o.letters ? letter(150, 143, 'A') + letter(150, 196, 'B') + letter(300, 250, 'C') + L(160, 145, 182, 150, { w: 1 }) + L(160, 192, 192, 169, { w: 1 }) + L(290, 250, 252, 250, { w: 1 }) : lab(296, 151, 'evaporating dish', 350, 120) + lab(193, 169, 'gauze', 120, 196, 'end') + lab(252, 250, 'Bunsen burner', 330, 250)}`), a: {} });
   // simple distillation
   F.distillation = (o) => {
     const Lt = o.letters;
     return { svg: W(`${bench(296)}${tripod(110, 200, 296)}${bunsen(110, 296)}<circle cx="110" cy="160" r="40" fill="${C.sol}" stroke="${C.glass}" stroke-width="3"/><rect x="100" y="70" width="20" height="56" fill="none" stroke="${C.glass}" stroke-width="3"/>
       ${thermo(110, 36, 60)}<path d="M120 96 L330 176" stroke="${C.glass}" stroke-width="8"/><path d="M160 96 l190 72 v20 l-190 -72z" fill="#E6F3FF" stroke="${C.glass}" stroke-width="2" opacity=".9"/>
-      <path d="M180 108 v-26 M318 160 v34" stroke="${C.blue}" stroke-width="4"/>${T(180, 76, 'water out', { size: 11 })}${T(330, 210, 'water in', { size: 11 })}
+      <path d="M180 108 v-26 M318 160 v34" stroke="${C.blue}" stroke-width="4"/>${T(180, 76, 'water out', { size: 11 })}${T(322, 210, 'water in', { size: 11, anchor: 'end' })}
       <path d="M330 176 l30 12" stroke="${C.glass}" stroke-width="5"/>${beaker(350, 200, 70, 90, C.water, 0.3)}${bubbles(110, 172, 3, 10)}
       ${Lt ? letter(56, 70, 'A') + L(66, 70, 104, 70, { w: 1 }) + letter(40, 160, 'B') + L(50, 160, 70, 160, { w: 1 }) + letter(250, 100, 'C') + L(250, 112, 250, 128, { w: 1 }) + letter(440, 260, 'D') + L(430, 260, 412, 262, { w: 1 })
-        : lab(104, 60, 'thermometer', 30, 30, 'start') + lab(78, 172, o.mixture || 'salty water', 20, 230, 'start') + lab(250, 130, 'condenser', 250, 70) + lab(400, 266, o.distillate || 'pure water', 430, 186, 'end')}`), a: {} };
+        : lab(104, 60, 'thermometer', 84, 34, 'end') + lab(146, 172, o.mixture || 'salty water', 196, 236) + lab(250, 130, 'condenser', 250, 70) + lab(400, 266, o.distillate || 'pure water', 430, 186, 'end')}`), a: {} };
   };
   // paper chromatography: samples (columns of spot heights 0..1), baseline and solvent front
   F.chromatogram = (o) => {
@@ -298,10 +298,10 @@
   // white light dispersed by a prism
   F.prism = (o) => {
     const cols = ['#E52521', '#F47C2C', '#F2E44A', '#4CB848', '#2B6CB0', '#4B3A8F', '#8E44AD'];
-    let s = `<path d="M240 50 L340 250 H140 Z" fill="#E7F3FF" stroke="${C.ink}" stroke-width="2"/>` + L(30, 200, 196, 156, { w: 4, c: '#999' }) + T(70, 222, 'white light', { size: 12 });
-    cols.forEach((c, k) => { s += L(196, 156, 290, 160 + k * 3, { c, w: 2.5 }) + L(290, 160 + k * 3, 450, 120 + k * 18, { c, w: 3 }); });
-    if (o.letters !== false) s += letter(462, 120, 'A') + letter(462, 228, 'B');
-    if (o.screen) s += `<rect x="452" y="100" width="8" height="150" fill="${C.grey}"/>`;
+    let s = `<path d="M240 50 L340 250 H140 Z" fill="#E7F3FF" stroke="${C.ink}" stroke-width="2"/>` + L(30, 200, 187, 156, { w: 4, c: '#999' }) + T(70, 222, 'white light', { size: 12 });
+    cols.forEach((c, k) => { const y = 156 + k * 1.5, x = 240 + (y - 50) / 2; s += L(187, 156, x, y, { c, w: 2.5 }) + L(x, y, 450, 190 + k * 12, { c, w: 3 }); });   // every colour bends towards the base, red least
+    if (o.letters !== false) s += letter(462, 190, 'A') + letter(462, 262, 'B');
+    if (o.screen) s += `<rect x="452" y="170" width="8" height="120" fill="${C.grey}"/>`;
     return { svg: W(s), a: {} };
   };
   // oscilloscope traces (waveforms) on a grid; o.traces: [{amp (squares), cycles (in the screen), label}]
@@ -325,25 +325,26 @@
   // cuboid with dimensions (and optional mass on a balance)
   F.cuboid = (o) => {
     const l = o.l || 5, w = o.w || 3, h = o.h || 2, u = o.unit || 'cm';
-    const s = `<path d="M130 170 h180 v100 h-180z" fill="${o.colour || '#B8C4D6'}" stroke="${C.ink}" stroke-width="2"/><path d="M130 170 l60 -60 h180 l-60 60z" fill="#D5DEEA" stroke="${C.ink}" stroke-width="2"/><path d="M310 170 l60 -60 v100 l-60 60z" fill="#9FAEC4" stroke="${C.ink}" stroke-width="2"/>`
-      + L(130, 292, 310, 292, { w: 1.2 }) + T(220, 310, `${l} ${u}`, { bold: true }) + L(330, 288, 390, 228, { w: 1.2 }) + T(392, 270, `${w} ${u}`, { bold: true, anchor: 'start' }) + L(112, 170, 112, 270, { w: 1.2 }) + T(100, 224, `${h} ${u}`, { bold: true, anchor: 'end' })
+    const [x, y, bw, d] = l === w && w === h ? [165, 150, 120, 50] : [130, 170, 180, 60], X = x + bw;   // three equal edges: a cube
+    const s = `<path d="M${x} ${y} H${X} V270 H${x}z" fill="${o.colour || '#B8C4D6'}" stroke="${C.ink}" stroke-width="2"/><path d="M${x} ${y} l${d} ${-d} h${bw} l${-d} ${d}z" fill="#D5DEEA" stroke="${C.ink}" stroke-width="2"/><path d="M${X} ${y} l${d} ${-d} V${270 - d} L${X} 270z" fill="#9FAEC4" stroke="${C.ink}" stroke-width="2"/>`
+      + L(x, 292, X, 292, { w: 1.2 }) + T((x + X) / 2, 310, `${l} ${u}`, { bold: true }) + L(X + 20, 288, X + 20 + d, 288 - d, { w: 1.2 }) + T(X + 22 + d, 270, `${w} ${u}`, { bold: true, anchor: 'start' }) + L(x - 18, y, x - 18, 270, { w: 1.2 }) + T(x - 30, (y + 270) / 2 + 4, `${h} ${u}`, { bold: true, anchor: 'end' })
       + (o.mass ? T(240, 40, `mass = ${o.mass}`, { size: 15, bold: true, fill: C.blue }) : '');
     return { svg: W(s), a: {} };
   };
   // measuring cylinder before/after an object is lowered in (displacement)
   F.displacement = (o) => {
     const mx = o.max || 100, b = o.before, a = o.after;
-    const cyl = (x, v, obj) => { let s = `<rect x="${x}" y="40" width="60" height="230" fill="none" stroke="${C.glass}" stroke-width="2.5"/><rect x="${x - 14}" y="270" width="88" height="10" rx="3" fill="${C.glass}"/>`; const y = v2y(v); s += `<rect x="${x + 1.5}" y="${y}" width="57" height="${270 - y}" fill="${C.water}"/>`; for (let t = 0; t <= mx; t += mx / 10) { const yy = v2y(t); s += L(x, yy, x + (t % (mx / 5) === 0 ? 18 : 10), yy, { w: 1 }); if (t % (mx / 5) === 0) s += T(x - 6, yy + 4, t, { size: 11, anchor: 'end' }); } if (obj) s += `<path d="M${x + 30} 10 v${230 - 20}" stroke="#555" stroke-width="1.5"/><path d="M${x + 16} 230 l10 -16 h12 l10 12 l-6 14 h-20z" fill="${o.objColour || '#8C7B6B'}"/>`; return s; };
+    const cyl = (x, v, obj) => { let s = `<rect x="${x}" y="40" width="60" height="230" fill="none" stroke="${C.glass}" stroke-width="2.5"/><rect x="${x - 14}" y="270" width="88" height="10" rx="3" fill="${C.glass}"/>`; const y = v2y(v); s += `<rect x="${x + 1.5}" y="${y}" width="57" height="${270 - y}" fill="${C.water}"/>`; for (let t = 0; t <= mx; t += mx / 10) { const yy = v2y(t); s += L(x, yy, x + (t % (mx / 5) === 0 ? 18 : 10), yy, { w: 1 }); if (t % (mx / 5) === 0) s += T(x - 6, yy + (t ? 4 : -3), t, { size: 11, anchor: 'end' }); } if (obj) s += `<path d="M${x + 30} 10 v${230 - 20}" stroke="#555" stroke-width="1.5"/><path d="M${x + 16} 230 l10 -16 h12 l10 12 l-6 14 h-20z" fill="${o.objColour || '#8C7B6B'}"/>`; return s; };
     const v2y = v => 270 - v / mx * 220;
     return { svg: W(cyl(120, b, false) + cyl(300, a, true) + T(150, 304, 'before', { size: 12 }) + T(330, 304, 'after', { size: 12 }) + T(240, 20, 'cm³', { size: 12 })), a: {} };
   };
   // metal rods heated at one end with pins held on by wax
   F.rods = (o) => {
     const m = o.metals || ['copper', 'iron', 'aluminium'], fallen = o.fallen || m.map(() => 0);
-    let s = `<rect x="40" y="40" width="12" height="240" fill="${C.grey}"/>` + bench(282) + bunsen(400, 282);
+    let s = `<rect x="40" y="40" width="12" height="240" fill="${C.grey}"/>` + bench(282);
     m.forEach((name, i) => { const y = 90 + i * 60; s += `<rect x="52" y="${y - 5}" width="370" height="10" rx="4" fill="${['#C46A2B', '#8A8F98', '#C9CED6', '#B8860B'][i % 4]}"/>` + T(140, y - 12, name, { size: 12, anchor: 'start' });
       for (let p = 0; p < 5; p++) { const x = 380 - p * 60; const down = p < fallen[i]; s += down ? `<path d="M${x} ${y + 38} l14 10" stroke="${C.ink}" stroke-width="2.5"/>` : `<circle cx="${x}" cy="${y + 8}" r="4" fill="#F6E3A1"/>${L(x, y + 10, x, y + 30, { w: 2.5 })}`; } });
-    s += T(400, 300, 'heat', { size: 12 }); return { svg: W(s), a: {} };
+    s += `<rect x="414" y="66" width="34" height="${m.length * 60 - 12}" rx="6" fill="${C.red}" stroke="${C.ink}" stroke-width="2"/>` + T(431, m.length * 60 + 72, 'hot block', { size: 12, bold: true }); return { svg: W(s), a: {} };
   };
   // cans or cups with thermometers (insulation / colour of surface)
   F.cans = (o) => {
@@ -362,20 +363,20 @@
   // cross-section of plates: crust over mantle with convection currents
   F.plates = (o) => {
     const id = 'p' + (++uid), div = (o.boundary || 'divergent') === 'divergent';
-    let s = arrowDef(id, C.red) + `<rect x="20" y="70" width="440" height="40" fill="#A47148"/><rect x="20" y="110" width="440" height="190" fill="#F4A259" opacity=".55"/>` + T(60, 96, 'crust', { size: 12, fill: '#fff', anchor: 'start' }) + T(60, 290, 'mantle', { size: 12, anchor: 'start' });
+    let s = arrowDef(id, C.red) + arrowDef(id + 'k') + `<rect x="20" y="110" width="440" height="190" fill="#F4A259" opacity=".55"/><path d="M20 70 H${div ? 230 : 240} V110 H20Z M460 70 H${div ? 250 : 240} V110 H460Z" fill="#A47148" stroke="${C.ink}" stroke-width="1.6"/>` + T(60, 96, 'crust', { size: 12, fill: '#fff', anchor: 'start' }) + T(60, 290, 'mantle', { size: 12, anchor: 'start' });
     const loop = (sx) => { const k = div ? 1 : -1; const P = (x, y) => [240 + sx * x, y];
       const seg = (a, b) => { const [x1, y1] = P(...a), [x2, y2] = P(...b); return k > 0 ? L(x1, y1, x2, y2, { c: C.red, w: 3, m: id }) : L(x2, y2, x1, y1, { c: C.red, w: 3, m: id }); };
       return seg([12, 270], [12, 140]) + seg([30, 126], [150, 130]) + seg([180, 150], [184, 250]) + seg([160, 276], [40, 284]); };
     s += loop(-1) + loop(1);
-    s += div ? `<path d="M232 70 l8 -16 8 16" fill="#E14E4E"/>${L(150, 50, 90, 50, { w: 3, m: id })}${L(330, 50, 390, 50, { w: 3, m: id })}${T(240, 30, o.top || 'plates move apart', { size: 12 })}` : `${L(90, 50, 200, 50, { w: 3, m: id })}${L(390, 50, 280, 50, { w: 3, m: id })}${T(240, 30, o.top || 'plates push together', { size: 12 })}`;
+    s += div ? `<path d="M231 110 V74 L240 58 L249 74 V110Z" fill="#E14E4E"/>${L(150, 50, 90, 50, { w: 3, m: id + 'k' })}${L(330, 50, 390, 50, { w: 3, m: id + 'k' })}${T(240, 30, o.top || 'plates move apart', { size: 12 })}` : `${L(90, 50, 200, 50, { w: 3, m: id + 'k' })}${L(390, 50, 280, 50, { w: 3, m: id + 'k' })}${T(240, 30, o.top || 'plates push together', { size: 12 })}`;
     if (o.letters) s += letter(440, 90, 'A') + letter(440, 200, 'B') + letter(300, 160, 'C');
     return { svg: W(s), a: {} };
   };
   // electromagnet: coil of wire round an iron nail, cells, paper clips picked up
   F.electromagnet = (o) => {
     const turns = o.turns || 10, clips = o.clips || 4; let coil = ''; for (let k = 0; k < turns; k++) { const x = 150 + k * (180 / turns); coil += `<ellipse cx="${x}" cy="150" rx="7" ry="22" fill="none" stroke="#C46A2B" stroke-width="3"/>`; }
-    let s = `<rect x="130" y="140" width="230" height="20" rx="4" fill="#8A8F98"/><path d="M360 140 l20 10 -20 10z" fill="#8A8F98"/>${coil}` + `<path d="M150 128 v-70 h60 M330 128 v-70 h-60" fill="none" stroke="${C.ink}" stroke-width="2"/>` + SYM[o.cells > 1 ? 'battery' : 'cell'](240, 58);
-    for (let k = 0; k < clips; k++) s += `<rect x="${372 + (k % 2) * 8}" y="${172 + k * 22}" width="14" height="24" rx="6" fill="none" stroke="${C.grey}" stroke-width="2.5"/>`;
+    let s = `<rect x="130" y="140" width="230" height="20" rx="4" fill="#8A8F98"/><path d="M360 140 l20 10 -20 10z" fill="#8A8F98"/>${coil}` + `<path d="M150 128 v-70 h60 M${150 + (turns - 1) * 180 / turns} 128 v-70 H270" fill="none" stroke="${C.ink}" stroke-width="2"/>` + SYM[o.cells > 1 ? 'battery' : 'cell'](240, 58);
+    for (let k = 0; k < clips; k++) s += `<rect x="${372 + (k % 2) * 8}" y="${156 + k * 22}" width="14" height="24" rx="6" fill="none" stroke="${C.grey}" stroke-width="2.5"/>`;
     s += T(240, 230, `${turns} turns · ${o.cells || 1} cell${o.cells > 1 ? 's' : ''}`, { size: 13, bold: true }) + lab(200, 160, 'iron nail', 120, 210, 'end');
     return { svg: W(s), a: {} };
   };
@@ -393,20 +394,21 @@
     const cols = [C.blue, C.red, C.dgreen, C.orange];
     // a name stands over the end of its line; where two would lie on top of each other the lower line has its name under its end, clear of the line itself (NAMES-OVER-01)
     const ends = (o.series || []).map(sr => { if (!sr.label) return null; const P = sr.pts.map(p => [sx(p[0]), sy(p[1])]), [x, y] = P[P.length - 1], x0 = x - 6 - String(sr.label).length * 7.5, i = P.findIndex(p => p[0] > x0), a = P[Math.max(0, i - 1)], b = P[i];
-      return { x0, x: x - 6, y, low: Math.max(a[1] + (b[1] - a[1]) * Math.max(0, x0 - a[0]) / (b[0] - a[0] || 1), ...P.slice(i).map(p => p[1])) }; });
-    const under = (n, k) => ends.some((e, j) => e && j !== k && Math.abs(e.y - n.y) < 14 && e.x0 < n.x && n.x0 < e.x && (n.y > e.y || n.y === e.y && k > j));
+      const Q = [a[1] + (b[1] - a[1]) * Math.max(0, x0 - a[0]) / (b[0] - a[0] || 1), ...P.slice(i).map(p => p[1])]; return { x0, x: x - 6, y, low: Math.max(...Q), top: Math.min(...Q) }; });
+    const under = (n, k) => ends.some((e, j) => e && j !== k && e.x0 < n.x && n.x0 < e.x && (Math.abs(e.y - n.y) < 14 && (n.y > e.y || n.y === e.y && k > j) || n.y > e.y && e.top < n.top - 8 && e.low > n.top - 22 && n.low + 20 < py0));   // or where a higher line runs through the name
     (o.series || []).forEach((sr, k) => { const c = sr.c || cols[k % 4]; if (sr.line !== false) s += `<path d="${sr.pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5" ${sr.dash ? 'stroke-dasharray="7 5"' : ''}/>`;
       if (sr.dots !== false) sr.pts.forEach(p => { s += `<path d="M${sx(p[0]) - 5} ${sy(p[1]) - 5} l10 10 M${sx(p[0]) + 5} ${sy(p[1]) - 5} l-10 10" stroke="${c}" stroke-width="2"/>`; });
       if (sr.names) sr.pts.forEach((p, i) => { if (sr.names[i]) s += T(sx(p[0]) - 10, sy(p[1]) - 10, sr.names[i], { size: 14, bold: true }); }); // point letters (A, B …)
-      const n = ends[k]; if (n) s += T(n.x, under(n, k) ? n.low + 18 : n.y - 10, sr.label, { size: 13, bold: true, fill: c, anchor: 'end' }); });
+      const n = ends[k]; if (n) s += T(n.x, under(n, k) ? n.low + 18 : n.top - 10, sr.label, { size: 13, bold: true, fill: c, anchor: 'end' }); });
     return { svg: W(s), a: {} };
   };
-  // bar chart
+  // bar chart; show: the value over each bar, for values nobody can read on the lines
   F.barchart = (o) => {
     const lb = o.labels || [], v = o.values || [], ymax = o.ymax || Math.max(...v, 1), step = o.step || ymax / 5, px0 = 70, px1 = 450, py0 = 260, py1 = 20, bw = (px1 - px0) / Math.max(1, lb.length);
     const y0 = o.ymin || 0, sy = x => py0 - (x - y0) / (ymax - y0) * (py0 - py1); let s = '';   // o.ymin: an axis that does not start at 0 (misleading-graph questions)
-    for (let y = y0; y <= ymax + 1e-9; y += step) s += L(px0, sy(y), px1, sy(y), { w: 0.6, c: '#D6E0EE' }) + T(px0 - 8, sy(y) + 4, +y.toFixed(2), { size: 11, anchor: 'end' });
-    const ng = o.gap === false, f0 = ng ? 0 : 0.18, fw = ng ? 1 : 0.64; lb.forEach((l, i) => { const x = px0 + bw * i + bw * f0; s += `<rect x="${x}" y="${sy(v[i])}" width="${bw * fw}" height="${py0 - sy(v[i])}" fill="${(o.colours || [])[i] || C.blue}"${ng ? ' stroke="#fff" stroke-width="1.5"' : ''}/>` + T(x + bw * fw / 2, py0 + 18, l, { size: 11 }); });
+    const kb = window.GradeCore.tickEvery((py0 - py1) * step / (ymax - y0), [], 10, true);   // close lines: not every one has its number
+    for (let j = 0, y = y0; y <= ymax + 1e-9; j++, y += step) s += L(px0, sy(y), px1, sy(y), { w: 0.6, c: '#D6E0EE' }) + (j % kb ? '' : T(px0 - 8, sy(y) + 4, +y.toFixed(2), { size: 11, anchor: 'end' }));
+    const ng = o.gap === false, f0 = ng ? 0 : 0.18, fw = ng ? 1 : 0.64; lb.forEach((l, i) => { const x = px0 + bw * i + bw * f0; s += `<rect x="${x}" y="${sy(v[i])}" width="${bw * fw}" height="${py0 - sy(v[i])}" fill="${(o.colours || [])[i] || C.blue}"${ng ? ' stroke="#fff" stroke-width="1.5"' : ''}/>` + T(x + bw * fw / 2, py0 + 18, l, { size: 11 }) + (o.show ? T(x + bw * fw / 2, sy(v[i]) - 5, v[i], { size: 11, bold: true }) : ''); });
     s += L(px0, py0, px1, py0) + L(px0, py0, px0, py1) + T(16, (py0 + py1) / 2, o.ylabel || '', { size: 12, bold: true, rot: -90 }) + T((px0 + px1) / 2, 312, o.xlabel || '', { size: 12, bold: true });
     return { svg: W(s), a: {} };
   };
@@ -426,7 +428,7 @@
     let s = arrowDef(id, C.ink);
     E.forEach(([a, b, lb]) => { const A = N[a], Bn = N[b]; if (!A || !Bn) return; const dx = Bn.x - A.x, dy = Bn.y - A.y, d = Math.hypot(dx, dy) || 1;
       const kx = Math.abs(dx) * bh > Math.abs(dy) * bw ? (bw / 2) / Math.abs(dx) * d : (bh / 2) / Math.abs(dy || 1) * d; const k = Math.min(kx, d / 2 - 4) + 4;
-      s += L(A.x + dx / d * k, A.y + dy / d * k, Bn.x - dx / d * k, Bn.y - dy / d * k, { w: 2, m: id }) + (lb ? T((A.x + Bn.x) / 2 + 6, (A.y + Bn.y) / 2 - 6, lb, { size: 11, fill: C.blue, anchor: 'start' }) : ''); });
+      s += L(A.x + dx / d * k, A.y + dy / d * k, Bn.x - dx / d * k, Bn.y - dy / d * k, { w: 2, m: id }) + (lb ? T((A.x + Bn.x) / 2 + (dx * dy < 0 ? -6 : 6), (A.y + Bn.y) / 2 - 6, lb, { size: 11, fill: C.blue, anchor: dx * dy < 0 ? 'end' : 'start' }) : ''); });
     N.forEach((n) => { s += `<rect x="${n.x - bw / 2}" y="${n.y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${n.c || '#EAF3FF'}" stroke="${C.ink}" stroke-width="1.6"/>` + T(n.x, n.y + 4.5, n.t, { size: 12, bold: true }); });
     return { svg: W(s, o.vb), a: {} };   // o.vb: a shorter viewBox for one-row machines
   };
@@ -485,7 +487,7 @@
     it.forEach((t, i) => { const cx = 10 + gap * i + gap / 2, r = 8 + (t.balloon || 0) * 34;
       s += `<path d="M${cx - 10} 170 v30 L${cx - 44} 286 h88 L${cx + 10} 200 v-30" fill="none" stroke="${C.glass}" stroke-width="3"/><path d="M${cx - 36} 262 L${cx - 44} 286 h88 L${cx + 36} 262z" fill="${t.colour || '#F2E1C2'}"/>`;
       s += `<ellipse cx="${cx}" cy="${168 - r}" rx="${r * 0.85}" ry="${r}" fill="${['#E14E4E', '#F2C94C', '#27AE60', '#9B51E0', '#2F80ED'][i % 5]}" opacity=".85"/><rect x="${cx - 11}" y="160" width="22" height="12" fill="${C.ink}" opacity=".5"/>`;
-      s += T(cx, 308, t.label || String.fromCharCode(65 + i), { bold: true, size: 13 }) + (t.note ? T(cx, 30, t.note, { size: 11, fill: C.blue }) : ''); });
+      s += T(cx, 314, t.label || String.fromCharCode(65 + i), { bold: true, size: 13 }) + (t.note ? T(cx, 30, t.note, { size: 11, fill: C.blue }) : ''); });
     return { svg: W(s), a: {} };
   };
 })();

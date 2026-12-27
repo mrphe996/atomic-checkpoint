@@ -111,3 +111,9 @@ test('every place in the app that opens a practice record keeps the points the Q
   const app = fs.readFileSync(new URL('../web/app.js', import.meta.url), 'utf8'), n = re => (app.match(re) || []).length;
   assert.equal(n(/st\.items\[q\.id\] = st\.items\[q\.id\] \|\| \{ tries: 0 \}/g), n(/Core\.banked\(/g));
 });
+// another Stage opens with 70 % of the practice and of the Unit Tests: counted, the way the server counts (MOVE-ON-01, checker's report of 27 Dec 2026: 16 of 23 showed 70 % and was refused at the checkout)
+test('moving on to another Stage: the count decides, not the rounded percentage, and the page says how much is left', () => {
+  for (let t = 1; t <= 1300; t++) for (const d of [0, Math.floor(t * 0.7) - 1, Math.floor(t * 0.7), Math.floor(t * 0.7) + 1, t]) { if (d < 0 || d > t) continue; const m = T.moveOn(d, t), want = d * 10 >= t * 7;
+    assert.equal(m.ok, want, `${d} of ${t}`); assert.equal(m.left === 0, want); if (!want) { assert.ok(m.pct < 70, `${d} of ${t} shows ${m.pct}`); assert.ok(T.moveOn(d + m.left, t).ok && !T.moveOn(d + m.left - 1, t).ok); } }
+  assert.deepEqual([T.moveOn(16, 23), T.moveOn(17, 23), T.moveOn(404, 578), T.moveOn(405, 578), T.moveOn(420, 600), T.moveOn(0, 0)], [{ ok: false, left: 1, pct: 69 }, { ok: true, left: 0, pct: 73 }, { ok: false, left: 1, pct: 69 }, { ok: true, left: 0, pct: 70 }, { ok: true, left: 0, pct: 70 }, { ok: false, left: 0, pct: 0 }]);
+});

@@ -74,3 +74,32 @@ for ids, f in [   # Unit Tests A and B
     ("s7u09v3Bq23", CO2R), ("s7u09v3Bq24", CARD("can", "A tin-coated steel can with a scratch")), ("s7u09v3Bq25", CARD("egg", "Frying an egg")),
 ]:
     for i in ids.split(): FIGS[i] = f
+FIGS["u9s1p09"] = CARDS(("pan", "butter melting"), ("fireworks", "fireworks exploding"), ("beaker", "salt dissolving"), ("milk", "milk going sour"))
+FIGS["u9s1p13"] = CARD("person", "The human body")
+FIGS["u9s1p21"] = CARDS(("candle", "wax melts and sets"), ("match", "a match burns"), ("beaker", "salt dissolves"), ("milk", "milk goes sour"))
+FIGS["u9s1a1"] = CARDS(("beaker", "dissolving sugar"), ("flame", "burning sugar"))
+FIGS["u9s1a2"] = {"kind": "scene", "h": 190, "art": [["@egg", 120, 78, 92], ["@chocolate", 360, 78, 92]], "text": [["a hard-boiled egg", 120, 154, 17], ["melted chocolate setting", 360, 154, 17]]}
+FIGS["u9s1p05"] = {"kind": "scene", "h": 190, "art": [["@bread", 60, 78, 92], ["@fire", 180, 78, 92], ["@glacier", 300, 78, 92], ["@rustynail", 420, 78, 92]], "text": [["toast browning", 60, 154, 15], ["wood burning", 180, 154, 15], ["iceberg melting", 300, 154, 15], ["iron rusting", 420, 154, 15]]}
+FIGS["u9s1p06"] = CARDS(("carrot", "chopping carrots"), ("pan", "boiling water"), ("ice", "freezing juice"), ("cake", "baking a cake"))
+FIGS["u9s1p07"] = CARD("wheat", "Fertiliser feeds crops")
+FIGS["u9s1p12"] = {"kind": "scene", "h": 230, "art": [["@bread", 240, 98, 160]], "text": [["Toast with a brown crust", 240, 206, 18]]}
+FIGS["u9s1p14"] = CARD("beaker", "Salt dissolving in water")
+FIGS["u9s3r5"] = {"kind": "scene", "h": 230, "boxes": [[104, 28, 104, 128, "#EFEDE7", "#222222"], [272, 28, 104, 128, "#8D939E", "#222222"], [60, 152, 360, 10, "#7DB36A"]], "lines": [[128, 62, 150, 62, "#D5D2C9", 4], [160, 62, 182, 62, "#D9D6CE", 4], [126, 84, 166, 84, "#D9D6CE", 4], [134, 106, 178, 106, "#D5D2C9", 4], [296, 92, 352, 92, "#222222", 4], [296, 112, 352, 112, "#222222", 4]], "text": [["1850", 324, 66, 22], ["marble", 156, 182, 16], ["letters worn away", 156, 200, 14], ["granite", 324, 182, 16], ["letters still sharp", 324, 200, 14]]}
+FIGS["u9s3r8"] = {"kind": "scene", "h": 230, "boxes": [[50, 164, 380, 12, "#A58B6A"]], "lines": [[110, 166, 110, 52, "#7A5A40", 8], [110, 120, 80, 92, "#7A5A40", 5], [110, 104, 138, 78, "#7A5A40", 5], [110, 84, 90, 58, "#7A5A40", 4], [110, 72, 128, 46, "#7A5A40", 4], [200, 166, 200, 52, "#7A5A40", 8], [200, 120, 170, 92, "#7A5A40", 5], [200, 104, 228, 78, "#7A5A40", 5], [200, 84, 180, 58, "#7A5A40", 4], [200, 72, 218, 46, "#7A5A40", 4], [290, 166, 290, 52, "#7A5A40", 8], [290, 120, 260, 92, "#7A5A40", 5], [290, 104, 318, 78, "#7A5A40", 5], [290, 84, 270, 58, "#7A5A40", 4], [290, 72, 308, 46, "#7A5A40", 4], [380, 166, 380, 52, "#7A5A40", 8], [380, 120, 350, 92, "#7A5A40", 5], [380, 104, 408, 78, "#7A5A40", 5], [380, 84, 360, 58, "#7A5A40", 4], [380, 72, 398, 46, "#7A5A40", 4]], "text": [["An acid-damaged forest", 240, 206, 18]]}
+FIGS["v2_s7u09_9_3_03"] = CARDS(("flame", "burning fuel to cook"), ("bridge", "iron rusting on a bridge"), ("cake", "baking a cake"))
+FIGS["u9s4r7"] = {"kind": "tubes", "items": [{"label": "magnesium", "colour": "#F4F8FC", "solution": "in dilute acid", "gas": True}, {"label": "vinegar", "colour": "#F4F8FC", "solution": "on baking soda", "gas": True}, {"label": "hydrogen peroxide", "colour": "#F4F8FC", "solution": "breaking down", "gas": True}]}
+FIGS["s7u09s4h01"] = {"kind": "tubes", "items": [{"label": "A", "colour": "#F4F8FC"}, {"label": "B", "colour": "#F4F8FC"}, {"label": "C", "colour": "#F4F8FC"}, {"label": "D", "colour": "#F4F8FC"}]}
+FIGS["u9s4a1"] = {"kind": "tubes", "items": [{"label": "gas 1", "colour": "#F4F8FC"}, {"label": "gas 2", "colour": "#F4F8FC"}, {"label": "gas 3", "colour": "#F4F8FC"}]}
+FIGS["u9s4p23"] = {"kind": "scene", "h": 200, "boxes": [[58, 28, 44, 112, "#FFFFFF", "#222222"], [61, 74, 38, 63, "#E6F2FA"]], "lines": [[240, 140, 240, 72, "#B98B4E", 9], [400, 140, 400, 72, "#B98B4E", 9], [400, 74, 400, 70, "#E5484D", 13], [400, 72, 400, 71, "#FFB74D", 6]], "ovals": [[240, 50, 14, 24, "#F08A4B"], [240, 56, 7, 13, "#F7D35A"]], "text": [["limewater", 80, 170, 17], ["lighted splint", 240, 170, 17], ["glowing splint", 400, 170, 17]]}
+FIGS["s7u09v3Aq01"] = {"kind": "scene", "h": 190, "art": [["@bread", 60, 78, 92], ["@butter", 180, 78, 92], ["@sugar", 300, 78, 92], ["@paper", 420, 78, 92]], "text": [["toasting bread", 60, 154, 15], ["melting butter", 180, 154, 15], ["sugar in tea", 300, 154, 15], ["cutting paper", 420, 154, 15]]}
+FIGS["s7u09v3Bq01"] = {"kind": "scene", "h": 190, "art": [["@fire", 60, 78, 92], ["@cooking", 180, 78, 92], ["@rustynail", 300, 78, 92], ["@pot", 420, 78, 92]], "text": [["wood burning", 60, 154, 15], ["egg frying", 180, 154, 15], ["iron rusting", 300, 154, 15], ["water boiling", 420, 154, 15]]}
+FIGS["s7u09v3Bq17"] = CARDS(("nail", "iron"), ("nail", "steel"), ("nail", "stainless steel"))
+FIGS["s7u09v3Bq18"] = CARDS(("nail", "iron"), ("nail", "steel"), ("nail", "stainless steel"))
+FIGS["s7u09v3Bq19"] = CARDS(("nail", "iron"), ("nail", "steel"), ("nail", "stainless steel"))
+FIGS["u9s3p17"] = CARD("wheat", "A farmer's field")
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("s7u09v3Aq17", {"kind": "scene", "h": 226, "boxes": [[209, 84, 62, 86, "#DCEBFA"], [218, 166, 44, 12, "#DCEBFA"]], "ovals": [[228, 168, 8, 6, "#7D8797"], [242, 170, 8, 6, "#7D8797"], [254, 166, 7, 6, "#7D8797"], [226, 146, 5, 5, "#5B86D6"], [226, 146, 3.6, 3.6, "#FFFFFF"], [240, 132, 5, 5, "#5B86D6"], [240, 132, 3.6, 3.6, "#FFFFFF"], [254, 148, 5, 5, "#5B86D6"], [254, 148, 3.6, 3.6, "#FFFFFF"], [232, 112, 5, 5, "#5B86D6"], [232, 112, 3.6, 3.6, "#FFFFFF"], [248, 104, 5, 5, "#5B86D6"], [248, 104, 3.6, 3.6, "#FFFFFF"], [238, 152, 5, 5, "#5B86D6"], [238, 152, 3.6, 3.6, "#FFFFFF"]], "lines": [[207, 24, 207, 164, "#0B2545", 3], [273, 24, 273, 164, "#0B2545", 3], [207, 164, 218, 179, "#0B2545", 3], [218, 179, 262, 179, "#0B2545", 3], [262, 179, 273, 164, "#0B2545", 3]], "text": [["zinc in an acid", 240, 208, 18]]}),
+    ("s7u09v3Bq20", {"kind": "sciCards", "cards": [{"icon": "nail", "t": "at the start"}, {"icon": "rustynail", "t": "after a month outside"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

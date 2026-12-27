@@ -37,7 +37,7 @@ DROP = {"11.1": ["s9u11s1p03", "s9u11s1p05", "s9u11s1p04"], "11.2": ["s9u11s2p03
 WAVES = {"kind": "barchart", "labels": ["sound A", "sound B", "sound C"], "values": [2, 5, 3], "ymax": 6, "step": 1, "ylabel": "Amplitude on oscilloscope (squares)"}
 NEW_PRAC = {
  "11.1": [
-  nm("s9u11s1p21", "H", "O1", "Use the chart. Sound travels 1715 m through air. How long does it take?", 5, "s", tol=0, units=["s"], fig=SPD, skill="Data"),
+  nm("s9u11s1p21", "H", "O1", "Use the chart. Sound travels 1715 m through air. How long does it take?", 5, "s", tol=0, units=["s"], fig={"kind": "barchart", "labels": ["air: 343", "water: 1480", "steel: 5960"], "values": [343, 1480, 5960], "ymax": 6500, "step": 1000, "ylabel": "Speed of sound (m/s)"}, skill="Data"),
   ex("s9u11s1p22", "H", "O1", "Describe how a loudspeaker produces a sound wave in the air.",
      [("the cone vibrates back and forth", ["vibrat|back and forth|oscillat"]), ("moving forward squashes air particles (compression); moving back spreads them (rarefaction)", ["compression|rarefaction|squash|spread"]), ("these pass on from particle to particle to the ear", ["pass|particle to particle|ear|travel"])],
      "The speaker cone vibrates back and forth. Moving forward, it squashes air particles together (a compression); moving back, it spreads them apart (a rarefaction). These compressions and rarefactions pass from particle to particle until they reach the ear.", need=3),

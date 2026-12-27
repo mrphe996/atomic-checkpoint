@@ -64,7 +64,7 @@ READ["11.2"] = L(
              ["**wavelength**", "the distance from one crest to the next"], ["**frequency**", "the number of waves per second, in **hertz (Hz)**"]],
       then=["To draw a waveform: draw a middle (equilibrium) line, mark the amplitude above and below it, mark the length of one cycle, then draw a smooth curve through the crests and troughs."]),
     I("Loudness and pitch",
-      "Compare these waveforms of the same note:",
+      "Compare these waveforms:",
       fig={"kind": "waves", "traces": [{"amp": 1, "cycles": 2, "label": "A"}, {"amp": 2.5, "cycles": 2, "label": "B"}, {"amp": 1, "cycles": 5, "label": "C"}]},
       then=["**Bigger amplitude → louder** sound (B is louder than A). Loudness is measured in **decibels (dB)**.",
             "**Higher frequency → higher pitch** (C is higher than A). Humans hear about **20 Hz to 20 000 Hz**."]),

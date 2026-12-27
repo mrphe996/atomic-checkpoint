@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="331" height="242" viewBox="0 0 331 242" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="331" height="242" fill="#fff"/>
+<g transform="translate(-109.5 12.8)">
+<line x1="121.5" y1="36.0" x2="226.5" y2="36.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="226.5" y1="55.5" x2="226.5" y2="16.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="238.5" y1="45.0" x2="238.5" y2="27.0" stroke="#222222" stroke-width="3.5"/>
+<line x1="238.5" y1="36.0" x2="346.5" y2="36.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="346.5" y1="36.0" x2="346.5" y2="55.5" stroke="#222222" stroke-width="1.4"/>
+<circle cx="346.5" cy="55.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="346.5" y1="55.5" x2="294.0" y2="93.0" stroke="#222222" stroke-width="1.4"/>
+<circle cx="294.0" cy="93.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="399.0" cy="93.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="271.5" y="96.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">L</text>
+<text x="423.0" y="96.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">R</text>
+<line x1="294.0" y1="93.0" x2="294.0" y2="195.0" stroke="#222222" stroke-width="1.4"/>
+<circle cx="294.0" cy="148.5" r="15.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="283.5" y1="159.0" x2="304.5" y2="138.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="283.5" y1="138.0" x2="304.5" y2="159.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="121.5" y1="36.0" x2="121.5" y2="195.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="121.5" y1="195.0" x2="294.0" y2="195.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="399.0" y1="123.0" x2="399.0" y2="174.0" stroke="#222222" stroke-width="1.4"/>
+<circle cx="399.0" cy="148.5" r="15.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="388.5" y1="159.0" x2="409.5" y2="138.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="388.5" y1="138.0" x2="409.5" y2="159.0" stroke="#222222" stroke-width="1.4"/>
+<circle cx="399.0" cy="123.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="399.0" cy="174.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="294.0" cy="195.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="414.0" y="127.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">1</text>
+<text x="414.0" y="178.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">2</text>
+<text x="294.0" y="214.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">3</text>
+<text x="361.5" y="54.0" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">4</text>
+<text x="373.5" y="77.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">slider</text>
+<text x="232.5" y="11.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">cell</text>
+</g>
+</svg>

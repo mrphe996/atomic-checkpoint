@@ -31,7 +31,7 @@ DROP = {"5.1": ["s8u05s1p03", "s8u05s1p04", "s8u05s1p10"], "5.2": ["s8u05s2p03",
 SALT = {"kind": "linegraph", "x": {"min": 0, "max": 100, "step": 20, "label": "Temperature (°C)"}, "y": {"min": 0, "max": 50, "step": 10, "label": "Solubility (g per 100 g of water)"},
         "series": [{"pts": [[0, 35.7], [20, 36.0], [40, 36.6], [60, 37.3], [80, 38.4], [100, 39.8]], "label": "sodium chloride"}]}
 CHR = {"kind": "barchart", "labels": ["ink A", "ink B", "ink C", "ink X (unknown)"], "values": [1, 2, 3, 2], "ymax": 3, "step": 1, "ylabel": "Number of spots", "xlabel": "Ink"}
-PURE = {"kind": "barchart", "labels": ["sample 1", "sample 2", "sample 3"], "values": [96, 88, 99], "ymax": 100, "step": 20, "ylabel": "Purity of aspirin (%)", "xlabel": "Sample"}
+PURE = {"kind": "barchart", "labels": ["sample 1: 96", "sample 2: 88", "sample 3: 99"], "values": [96, 88, 99], "ymax": 100, "step": 20, "ylabel": "Purity of aspirin (%)", "xlabel": "Sample"}
 NEW_PRAC = {
  "5.1": [
   mc("s8u05s1p21", "M", "O2", "Use the bar chart. Which aspirin sample is purest?", "Sample 3", [("Sample 1", "96% is less than 99%."), ("Sample 2", "This is the least pure."), ("They are all the same", "The bars differ.")], fig=PURE, skill="Data"),
@@ -41,7 +41,7 @@ NEW_PRAC = {
  ],
  "5.2": [
   mc("s8u05s2p21", "M", "O3", "Use the bar chart of chromatography results. Which ink is a pure dye?", "Ink A", [("Ink B", "It gave two spots."), ("Ink C", "It gave three spots."), ("Ink X", "It gave two spots.")], fig=CHR, skill="Data"),
-  mc("s8u05s2p22", "H", "O3", "Ink X gives two spots at the same heights as ink B. What can you conclude?", "Ink X is probably the same ink as ink B", [("Ink X is pure", "It gives two spots."), ("Ink X is ink C", "C gives three spots."), ("Nothing at all", "Matching spots are evidence.")], fig=CHR, skill="Data"),
+  mc("s8u05s2p22", "H", "O3", "Ink X gives two spots at the same heights as ink B. What can you conclude?", "Ink X is probably the same ink as ink B", [("Ink X is probably one pure dye like ink B", "It gives two spots."), ("Ink X is probably the same ink as ink C", "C gives three spots."), ("Nothing: the heights do not matter", "Matching spots are evidence.")], fig=CHR, skill="Data"),
   od("s8u05s2p23", "H", "O3", "Order the steps to get pure, dry salt from rock salt (salt mixed with sand).", ["Crush the rock salt", "Stir it in warm water to dissolve the salt", "Filter to remove the sand", "Evaporate the water from the filtrate"]),
  ],
  "5.3": [

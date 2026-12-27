@@ -30,23 +30,23 @@ NEW_STOPS = {
 
 DROP = {"10.1": ["s9u10s1p02", "s9u10s1p09"], "10.2": ["s9u10s2p01", "s9u10s2p05"], "10.3": ["s9u10s3p01", "s9u10s3p03"], "10.4": ["s9u10s4p01", "s9u10s4p03"], "10.5": ["s9u10s5p01", "s9u10s5p02"]}
 
-LAMP = {"kind": "barchart", "labels": ["incandescent: light", "incandescent: heat", "LED: light", "LED: heat"], "values": [10, 90, 75, 25], "ymax": 100, "step": 20, "ylabel": "Energy per 100 J supplied (J)"}
+LAMP = {"kind": "barchart", "labels": ["filament: light", "filament: heat", "LED: light", "LED: heat"], "values": [10, 90, 75, 25], "ymax": 100, "step": 10, "ylabel": "Energy per 100 J supplied (J)"}
 NEW_PRAC = {
  "10.1": [
-  mc("s9u10s1p21", "H", "O1", "A swimming pool at 25 °C and a cup of tea at 80 °C. Which statement is correct?", "The pool has more thermal energy, but the tea has a higher temperature", [("The tea has more thermal energy", "The pool has far more particles."), ("They have the same thermal energy", "No."), ("The pool has a higher temperature", "25 °C is lower.")]),
+  mc("s9u10s1p21", "H", "O1", "A swimming pool at 25 °C and a cup of tea at 80 °C. Which statement is correct?", "The pool has more thermal energy, but the tea is hotter", [("The tea has more thermal energy, because it is hotter", "The pool has far more particles."), ("They have the same thermal energy, but the tea is hotter", "No."), ("The pool is hotter, because it holds much more water", "25 °C is lower.")]),
   nm("s9u10s1p22", "M", "O1", "Hot water at 70 °C and cold water at 10 °C are mixed in equal amounts. Assuming no heat is lost, what is the final temperature?", 40, "°C", tol=0, units=["°C"]),
  ],
  "10.2": [
   nm("s9u10s2p21", "M", "O2", "Use the chart. What is the efficiency of the LED lamp?", 75, "%", tol=0, units=["%"], fig=LAMP, skill="Data"),
   ex("s9u10s2p22", "H", "O2", "Use the chart. Explain why switching to LED lamps saves money.",
      [("LED transfers more of the energy as light (75 % v 10 %)", ["75|more light|efficien"]), ("so less electrical energy is needed for the same light / less wasted as heat", ["less (energy|electricity|power)|wasted|heat|lower bill"])],
-     "LED lamps transfer 75 % of the energy as light compared with only 10 % for incandescent lamps. So they need much less electrical energy for the same amount of light, wasting less as heat, and the electricity bill is lower.", fig=LAMP, skill="Data"),
+     "LED lamps transfer 75 % of the energy as light compared with only 10 % for filament lamps. So they need much less electrical energy for the same amount of light, wasting less as heat, and the electricity bill is lower.", fig=LAMP, skill="Data"),
  ],
  "10.3": [
   ex("s9u10s3p21", "H", "O3", "Explain why a heat sink on a computer chip has many thin metal fins.",
      [("fins give a large surface area", ["surface area"]), ("so heat dissipates into the air quickly, stopping the chip overheating", ["dissipat|transfer|air|overheat|cool"])],
      "The thin fins give the heat sink a large surface area, so heat dissipates from the metal into the surrounding air quickly and the chip does not overheat."),
-  nm("s9u10s3p22", "M", "O3", "Use the cooling graph. What was the temperature of the tea after 20 minutes?", 39, "°C", tol=0, units=["°C"], fig=TEA, skill="Data"),
+  nm("s9u10s3p22", "M", "O3", "Use the cooling graph. What was the temperature of the tea after 20 minutes?", 39, "°C", tol=0, units=["°C"], fig={"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 10, "label": "Time (min)"}, "y": {"min": 20, "max": 80, "step": 2, "label": "Temperature (°C)"}, "series": [{"pts": [[0, 80], [5, 64], [10, 53], [15, 45], [20, 39], [30, 32], [40, 27]], "label": "tea"}]}, skill="Data"),
  ],
  "10.4": [
   gd("s9u10s4p21", "M", "O4", "Which way is heat mainly transferred?", ["Transfer"],

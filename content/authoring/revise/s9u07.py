@@ -31,8 +31,7 @@ NEW_STOPS = {
 
 DROP = {"7.1": ["s9u07s1p09", "s9u07s1p13", "s9u07s1p08"], "7.2": ["s9u07s2p03", "s9u07s2p04", "s9u07s2p09"]}
 
-GAS = {"kind": "linegraph", "x": {"min": 0, "max": 5, "step": 1, "label": "Time (min)"}, "y": {"min": 0, "max": 60, "step": 10, "label": "Volume of gas (cm³)"},
-       "series": [{"pts": [[0, 0], [1, 22], [2, 38], [3, 48], [4, 52], [5, 52]], "label": "marble chips + acid"}]}
+GAS = {"kind": "linegraph", "x": {"min": 0, "max": 5, "step": 1, "label": "Time (min)"}, "y": {"min": 0, "max": 60, "step": 2, "label": "Volume of gas (cm³)"}, "series": [{"pts": [[0, 0], [1, 22], [2, 38], [3, 48], [4, 52], [5, 52]], "label": "marble chips + acid"}]}
 NEW_PRAC = {
  "7.1": [
   gd("s9u07s1p21", "H", "O2", "Name the salt made.", ["Salt"],

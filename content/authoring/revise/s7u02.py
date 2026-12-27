@@ -61,9 +61,8 @@ DROP = {
  "2.5": ["u2s5p02", "u2s5p03", "u2s5p17"],
  "2.6": ["u2s6p01", "u2s6p03", "u2s6p08", "u2s6p14"],
 }
-CLIPS = {"kind": "barchart", "labels": ["Ana", "Ben", "Chi", "Dan"], "values": [3.1, 3.0, 3.1, 4.6], "ymax": 5, "step": 1, "ylabel": "Length of clip (cm)", "xlabel": "Student"}
-REACT = {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 10, "label": "Distance ruler falls (cm)"}, "y": {"min": 0, "max": 0.3, "step": 0.05, "label": "Reaction time (s)"},
-         "series": [{"pts": [[5, 0.10], [10, 0.14], [15, 0.17], [20, 0.20], [25, 0.23], [30, 0.25], [35, 0.27]]}]}
+CLIPS = {"kind": "barchart", "labels": ["Ana: 3.1 cm", "Ben: 3.0 cm", "Chi: 3.1 cm", "Dan: 4.6 cm"], "values": [3.1, 3, 3.1, 4.6], "ymax": 5, "step": 1, "ylabel": "Length of clip (cm)", "xlabel": "Student"}
+REACT = {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 5, "label": "Distance ruler falls (cm)"}, "y": {"min": 0, "max": 0.3, "step": 0.02, "label": "Reaction time (s)"}, "series": [{"pts": [[5, 0.1], [10, 0.14], [15, 0.17], [20, 0.2], [25, 0.23], [30, 0.25], [35, 0.27]]}]}
 NEW_PRAC = {
  "2.1": [
   gd("u2s1p21", "M", "O1", "Is each observation qualitative or quantitative?", ["Type"],
@@ -84,15 +83,15 @@ NEW_PRAC = {
   nm("u2s3p21", "M", "O4", "A leaf drawn on 1 cm squared paper covers 26 whole squares and 9 squares that are more than half covered. Estimate the area of the leaf.", 35, "cm²", units=["cm²", "cm2"],
      errs=[(26, "Also count the squares that are more than half covered."), (39.5, "Count each more-than-half square as 1, not as a half plus a whole.")]),
   nm("u2s3p22", "H", "O4", "An L-shaped room is made of two rectangles: 6 m × 4 m and 3 m × 2 m. What is the total floor area?", 30, "m²", units=["m²", "m2"], hint="Find each rectangle's area and add them."),
-  mc("u2s3p23", "H", "O4", "Why do smaller squares give a more accurate estimate of the area of a leaf?", "Fewer squares are only partly covered at the edge, so less guessing is needed",
-     [("Small squares are easier to count", "Counting is not what makes it more accurate."), ("The leaf is smaller on small squares", "The leaf stays the same."), ("Each square is worth more", "Each small square is worth less.")]),
+  mc("u2s3p23", "H", "O4", "Why do smaller squares give a more accurate estimate of the area of a leaf?", "Each square cut by the edge is smaller, so guesses matter less",
+     [("Small squares are easier to count, so you make fewer mistakes", "Counting is not what makes it more accurate."), ("The leaf looks smaller on small squares, so there is less to measure", "The leaf stays the same."), ("Each small square is worth more, so the total is closer to the real area", "Each small square is worth less.")]),
   nm("u2s3p24", "H", "O4", "A pupil draws round her hand on 1 cm squared paper. She counts 64 whole squares and 22 squares more than half covered. Estimate the area of her hand.", 86, "cm²", units=["cm²", "cm2"]),
   tb("u2s3p25", "H", "O4", "Complete the table for these rectangles.", ["Base", "Height", "Area"], [["8 cm", "5 cm", {"ans": 40}], ["2.5 m", "4 m", {"ans": 10}], ["12 cm", {"ans": 6}, "72 cm²"]], hint="Area = base × height; height = area ÷ base."),
  ],
  "2.4": [
   scale("u2s4p21", "Read the volume of liquid in the measuring cylinder.", {"kind": "cylinder", "min": 0, "max": 100, "major": 20, "minor": 2, "value": 68, "unit": "cm³"},
         68, "cm³", "M", "O5", tol=0.5, units=["cm³", "cm3", "ml", "mL"], hint="Each small mark is 2 cm³. Read the bottom of the meniscus."),
-  nm("u2s4p22", "H", "O5", "Use the diagram. What is the volume of the stone?", 26, "cm³", units=["cm³", "cm3", "ml", "mL"], fig={"kind": "displacement", "before": 46, "after": 72, "max": 100},
+  nm("u2s4p22", "H", "O5", "Use the diagram. What is the volume of the stone?", 26, "cm³", units=["cm³", "cm3", "ml", "mL"], fig={"kind": "row", "items": [{"kind": "cylinder", "min": 0, "max": 100, "major": 20, "minor": 2, "value": 46, "unit": "cm³", "vb": "130 0 220 320"}, {"kind": "cylinder", "min": 0, "max": 100, "major": 20, "minor": 2, "value": 72, "unit": "cm³", "vb": "130 0 220 320"}], "caps": ["before", "after: with the stone"]},
      errs=[(72, "That is the reading WITH the stone. Subtract the starting volume."), (118, "Subtract, do not add.")], skill="Data"),
   od("u2s4p23", "H", "O5", "Put the steps for finding the volume of a stone in order.", ["Pour water into a measuring cylinder", "Read the starting volume at eye level", "Lower the stone in gently on a string", "Read the new volume", "Subtract the starting volume from the new volume"]),
  ],

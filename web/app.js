@@ -57,7 +57,7 @@
     const close = () => bg.remove();
     const box = el('div', { class: 'modal' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: close }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
       el('div', { class: 'btnrow end' }, ...buttons.map(b => el('button', { class: 'btn small ' + (b.cls || ''), type: 'button', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; let keep; try { keep = b.on && await b.on(); } finally { btn.disabled = false; } if (keep !== true) close(); } }, b.t))));
-    bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus();
+    bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus({ preventScroll: true });   // a long window opens at its start, not at its last button
     bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); bg.addEventListener('click', e => { if (e.target === bg) close(); });
     return close;
   }
@@ -140,12 +140,12 @@
   window.addEventListener('atomic:xp', e => {
     const d = e.detail; xpAcc += d.gain; clearTimeout(xpT);
     xpT = setTimeout(() => { if (xpAcc > 0) { const t = el('div', { class: 'xptoast', role: 'status' }, `+${xpAcc} XP`); document.body.append(t); setTimeout(() => t.remove(), 1600); } xpAcc = 0;
-      const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; } }, 500);
+      const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; fitTop(); } }, 500);   // "9%" becomes "16%": the line may be too long now
     if (d.levelUp) setTimeout(() => { confetti(); const t = el('div', { class: 'lvtoast', role: 'status' }, el('b', {}, `⭐ Level ${d.level}!`), el('span', {}, 'Keep going!')); document.body.append(t); setTimeout(() => t.remove(), 4200); }, 600);
   });
   function initialChip(size) { const a = myAvatar(); if (a) return el('span', { class: 'ini avimg', style: `width:${size}px;height:${size}px`, html: a }); return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
-  function startGuest(n) { n = typeof n === 'number' ? n : 3; Core.setGuestSec(n + '.1'); if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go(`v-${n}-1`); }
+  function startGuest(n) { const id = typeof n === 'string' ? n : (typeof n === 'number' ? n : 3) + '.1'; Core.setGuestSec(id); if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go('v-' + id.replace('.', '-')); }   // a unit: its first topic; or the lesson itself ('1.0')
   function guestWall(title) {
     return el('section', { class: 'card lockcard', id: 'guestWall' }, el('h2', {}, '✨ ' + title), el('p', {}, 'This preview opens one lesson and its practice. Create an account and choose a plan to open every lesson, the Unit Tests and the exam papers.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn gold', href: '#signup' }, 'Sign up free'), el('a', { class: 'btn ghost', href: '#signin' }, 'I already have an account')));
@@ -207,7 +207,7 @@
         const av = el('button', { class: 'namechip', type: 'button', id: 'whoBtn', 'aria-label': 'Account menu', 'aria-haspopup': 'true', onclick: ev => { ev.stopPropagation(); menu.hidden = !menu.hidden; } }, initialChip(34), el('span', {}, st.alias));
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
       }
-      nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), navLink('pc-' + Core.STAGE, 'Progress Check', /^pc(-\d+)?$|^pc(x|r|d|ms)-/.test(r)), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
+      nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), navLink('pc-' + Core.STAGE, 'Progress Check', /^pc(-\d+)?$|^pc(x|r|d|ms)-(?!cp\d)/.test(r)), navLink('checkpoint', 'Checkpoint', /^checkpoint(-\d+)?$|^pc(x|r|d|ms)-cp\d/.test(r)), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
       if (Core.IS_PRIMARY) { nav.splice(2, 0, navLink('words', '📒 My words', area === 'words')); nav[3].textContent = 'Questions'; nav[4].textContent = 'Tests'; }
     } else if (me) {
       right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('welcome'); } }, 'Sign out'));
@@ -360,7 +360,7 @@
         el('button', { type: 'button', class: 'btn small', id: 'changeUnit', onclick: () => { umenu.hidden = !umenu.hidden; } }, 'Change unit ▾')),
       umenu, el('div', { class: 'unitmeta' }, el('a', { href: '#u-' + u.n }, 'Unit overview'), el('small', { class: 'muted' }, `≈ ${estH(u.est || 0)} · you ${hrs(Core.unitSeconds(u.n))}`)));
     if (C) ubox.append(unitSecNav(u.n, C, Core.S.states[Core.unitId(u.n)], route));
-    wrap.append(ubox, el('div', { class: 'card tocfoot' }, el('a', { href: '#tests' }, '📝 Tests & exams'), el('a', { href: '#pc-' + Core.STAGE }, '🏁 End-of-year exams'), el('a', { href: '#checkpoint' }, '🏛 Checkpoint exam room'), el('a', { href: '#bank' }, '🗂 Question Bank'), el('a', { href: '#words' }, '📒 My word book'), el('a', { href: '#cert' }, '🎓 Certificate')));
+    wrap.append(ubox, el('div', { class: 'card tocfoot' }, el('a', { href: '#tests' }, '📝 Tests & exams'), el('a', { href: '#pc-' + Core.STAGE }, '🏁 End-of-year exams'), [6, 9].includes(Core.levelOf(Core.STAGE)) ? el('a', { href: '#checkpoint-' + Core.STAGE }, '🏛 Checkpoint') : null, el('a', { href: '#bank' }, '🗂 Question Bank'), el('a', { href: '#words' }, '📒 My word book'), el('a', { href: '#cert' }, '🎓 Certificate')));
     return wrap;
   }
   function refreshToc() { const t = document.querySelector('.toc'); if (t && st && t.childElementCount) { t.innerHTML = ''; t.append(toc()); } }
@@ -1305,7 +1305,7 @@
   // a block's label; extension blocks (k "ext", beyond the stage: owner brief §2) are optional and never count for completion (only check questions do)
   const lbLabel = b => b.k === 'ext' ? `${/^\s*preparing for igcse/i.test(b.t || '') ? 'Preparing for IGCSE' : LB_KIND.ext} · optional` : LB_KIND[b.k || 'idea'] || 'Key idea';
   const rich = t => String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part);
-  const figEl = f => { const g = f && window.AtomicFig && window.AtomicFig.get ? window.AtomicFig.get(f.kind, f) : null; return g ? el('div', { class: 'qfig', html: g.svg }) : null; };
+  const figEl = f => { const g = f && window.AtomicFig && window.AtomicFig.get ? window.AtomicFig.get(f.kind, f) : null; return !g ? null : f.kind === 'scene' ? Object.assign(el('div', { class: 'qfig' }), { innerHTML: g.svg }) : el('div', { class: 'qfig', html: g.svg }); };   // html takes the colours of the theme; in a scene the colour is the meaning (blue water, a brown stick) (SCENE-COLOUR-01)
   // the "Spot the mistake" question: which line is the first wrong one?
   const errQ = (b, id) => ({ id, type: 'mcq', fixed: true, prompt: 'Which line is the first one that is wrong?', hint: b.hint || 'Check each line in turn. Does it follow from the line before it?',
     options: b.lines.map((_, i) => ({ t: 'Line ' + (i + 1), ok: i === b.bad, fb: i < b.bad ? `Line ${i + 1} is correct. Read on.` : i > b.bad ? 'This line is wrong, but the mistake starts earlier.' : '' })), reason: b.why });
@@ -2115,16 +2115,16 @@
     ft.replaceWith(foot(true)); return out;
   }
   async function viewWorksheet(sid) {
-    const s = Core.sec(sid); if (!s) return go('home');
+    const s = Core.sec(sid), m = $main(); if (!s) return go('home');   // m before the wait: a sheet that is ready after the learner has left must not land on the next page (LATE-PAPER-01)
     await Promise.all(wsQs(s).map(x => x.q.fig).filter(f => f && f.kind === 'vfig').map(f => AtomicFig.F.vfig.load(f.f)));   // video stills load first, so pages are measured with them in
     if (newDocs()) await CamDocs.ready();   // and the print fonts
-    const m = $main();
+    if (!m.isConnected) return;
     const lock = Core.secLock(st, s); if (lock && lock.paywall) { m.append(bar(`Unit ${Core.UNO} › ${s.id} › Worksheet`), lockScreen(`Worksheet ${s.id} is locked`, lock.reason, [lock])); return; }
     const msg = el('span', { class: 'muted' }); const holder = el('div'); const ansBox = el('div', { class: 'ansbox' });
     const L = wsLearner(); const doc = `S${Core.STAGE}-U${Core.UNO}-W${s.id}`;
     UI.wsLv = UI.wsLv || {}; const lvl = UI.wsLv[sid] || '', four = PracticeLevels.applies(Core.STAGE);   // Full worksheet, or one level (Science and Maths 7–9)
     const draw = serial => { holder.innerHTML = ''; worksheetPages(s, Paper.copyInfo(doc + lvl, L, serial), holder, lvl); };
-    const doPrint = () => {
+    const doPrint = () => { document.body.classList.remove('print-ans');
       st.prints = (st.prints || 0) + 1; if (!st.ws.includes(sid)) st.ws.push(sid); Core.persist();
       draw(st.prints); Backend.track('worksheet_print', { learner: st.id, unit: Core.UNIT, sec: sid, copy: st.prints });
       setTimeout(() => { try { window.print(); } catch (e) { msg.textContent = 'This browser blocked printing.'; } }, 80);
@@ -2142,14 +2142,13 @@
       ansBox.innerHTML = ''; st.wsAns = st.wsAns || []; if (!st.wsAns.includes(sid)) st.wsAns.push(sid); Core.persist();
       Backend.track('worksheet_answers', { learner: st.id, unit: Core.UNIT, sec: sid });
       ansBox.append(el('section', { class: 'card noprint wsbar', id: 'ansBar' }, el('div', {}, el('p', { class: 'eyebrow', style: 'margin:0' }, 'Answers · self-marking'), el('h2', { style: 'margin:2px 0 4px' }, `${full ? 'Worked solutions & mark scheme' : 'Answer key'} – Worksheet ${s.id}${lvl ? ' · ' + PracticeLevels.NAME[lvl] : ''}`), el('p', { class: 'muted', style: 'margin:0' }, 'Mark your printed worksheet with a different coloured pen, then read the reasons for anything you got wrong.')),
-        el('div', { class: 'btnrow' }, el('button', { class: 'btn', type: 'button', id: 'printAns', onclick: () => { document.body.classList.add('print-ans'); setTimeout(() => { try { window.print(); } catch (e) { } }, 60); } }, '🖨 Print / save as PDF'), el('button', { class: 'btn ghost', type: 'button', onclick: () => { ansBox.innerHTML = ''; } }, 'Hide answers'))));
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn', type: 'button', id: 'printAns', onclick: () => { const c = document.body.classList; c.add('print-ans'); setTimeout(() => { try { window.print(); } catch (e) { } addEventListener('pointerdown', () => c.remove('print-ans'), { once: true, capture: true }); }, 60); } }, '🖨 Print / save as PDF'), el('button', { class: 'btn ghost', type: 'button', onclick: () => { ansBox.innerHTML = ''; } }, 'Hide answers'))));
       Paper.guard(ansBox, () => { }); wsAnswers(s, Paper.copyInfo(doc + lvl + (full ? '-M' : '-A'), L, st.prints || 0), ansBox, lvl, full);
       ansBox.querySelector('#ansBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const ask = full => () => modal('Get the answers?', el('p', {}, 'Answers are for checking your own work. Finish the worksheet first – looking at the answers before you try will not help you learn.'),
       [{ t: 'Not yet', cls: 'ghost' }, { t: 'I have finished – show the answers', cls: 'primary', on: () => showAns(full) }]);
     m.querySelector('#showAns').onclick = ask(!four); if (four) m.querySelector('#showMs').onclick = ask(true);   // other courses: one answers page, with its reasons
-    window.addEventListener('afterprint', () => document.body.classList.remove('print-ans'), { once: false });
     draw(st.prints || 0); Paper.guard(holder, doPrint);
   }
 
@@ -2320,7 +2319,7 @@
       el('div', { class: 'ccbody' },
         el('h3', {}, `Stage ${n}`, el('span', { class: 'ccage' }, ageOf(n))),
         who ? el('span', { class: 'ccguide' }, 'Your guide: ', el('b', {}, who.name)) : null,
-        el('p', { class: 'ccabout' }, now ? `${Core.unitCount()} units, about ${estH(Core.INDEX.est || 0)} of learning, Unit Tests, the Checkpoint exam room, end-of-year exams and a certificate.` : c.about || ''),
+        el('p', { class: 'ccabout' }, now ? `${Core.unitCount()} units, about ${estH(Core.INDEX.est || 0)} of learning, Unit Tests, Progress Check papers${[6, 9].includes(Core.levelOf(Core.STAGE)) ? ', Checkpoint papers' : ''} and a certificate.` : c.about || ''),
         el('div', { class: 'ccfoot' }, tag ? el('span', { class: 'cctag' }, tag) : null, btn)));
   }
   async function viewCourses(subject) {
@@ -2374,7 +2373,7 @@
     const box = el('section', { class: 'card', style: 'display:flex;flex-direction:column;gap:14px' }, el('div', { class: 'cphead' }, subjTag(S0), el('span', { class: 'status todo' }, 'Coming soon')),
       el('p', { style: 'margin:0' }, `This course is being written by the Camday teaching team. It will work like Cambridge ${Core.stageLabel()}: short lesson videos with pause questions, practice for every topic, print-only worksheets, timed Unit Tests in the exam room and a certificate.`));
     if (c.strands) box.append(el('div', {}, el('b', {}, 'Curriculum strands'), el('div', { class: 'chips' }, ...c.strands.map(x => el('span', { class: 'chip' }, x)))));
-    if (c.exams) box.append(el('div', {}, el('b', {}, 'Checkpoint exam room (practice papers in this format)'), el('ul', { style: 'margin:6px 0 0' }, ...c.exams.map(e => el('li', {}, el('b', {}, `${S0.name} ${e.code}`), ` · ${e.name} · ${e.minutes} minutes · ${e.marks} marks · ${e.note}`)))));
+    if (c.exams) box.append(el('div', {}, el('b', {}, 'Checkpoint: the test at the end of Stage 9'), el('ul', { style: 'margin:6px 0 0' }, ...c.exams.map(e => el('li', {}, el('b', {}, `${S0.name} ${e.code}`), ` · ${e.name} · ${e.minutes} minutes · ${e.marks} marks · ${e.note}`)))));
     const msg = el('span', { class: 'muted' });
     box.append(el('div', { class: 'btnrow' }, st && !isGuest() ? el('button', { class: 'btn gold', type: 'button', id: 'notifyMe', onclick: () => { Backend.track('course_interest', { learner: st.id, course: c.id }); QE.setTxt(msg, '✓ Thank you – we will tell you when it opens.'); } }, '🔔 Tell me when it opens') : null, el('a', { class: 'btn', href: '#courses-' + S0.id }, 'All ' + S0.name + ' courses'), msg));
     m.append(box);
@@ -2487,6 +2486,8 @@
     const chips = el('nav', { class: 'isle-chips', 'aria-label': 'Unit groups' }, ...units.map(u => el('button', { type: 'button', class: 'chip' + (here && here.unit === u.n ? ' on' : ''), 'aria-label': `Unit ${u.n}: ${u.title}. Hear about it`, onclick: () => { centre('#clu-' + u.n); report(u); } }, el('span', { class: 'cu-n' }, String(u.n)), el('span', { class: 'cu-t' }, u.title))),
       el('button', { type: 'button', class: 'chip', onclick: () => centre('#treasure') }, el('span', { class: 'cu-n' }, '★'), el('span', { class: 'cu-t' }, 'Treasure')));
     m.append(head, guide, chips, sea);
+    const fitNames = () => sea.querySelectorAll('.isle-peek .isle-name').forEach(t => { t.removeAttribute('textLength'); if (t.getComputedTextLength() > 148) { t.setAttribute('textLength', 148); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });   // a long name stays clear of the (i) beside it (ISLE-NAME-01)
+    fitNames(); if (document.fonts) document.fonts.ready.then(fitNames);
     const onKey = (g, fn) => { g.addEventListener('click', fn); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
     sea.querySelectorAll('.isle-pic').forEach(g => onKey(g, () => sail(all.find(l => l.id === g.dataset.sid))));
     sea.querySelectorAll('.isle-peek').forEach(g => onKey(g, () => peek(all.find(l => l.id === g.dataset.peek))));
@@ -2683,6 +2684,7 @@
     return el('section', { class: 'card lockcard', id: 'stageLocked' }, el('h2', {}, `🔒 Cambridge ${Core.stageName(g)} is locked`),
       el('p', {}, `You are studying Stage ${lv}. You must finish ${Core.MOVE_ON}% of the practice and ${Core.MOVE_ON}% of the Unit Tests of Stage ${lv} before you can open a new stage.`),
       bar('Practice done', p.practice), bar('Unit Tests passed', p.tests),
+      el('p', { id: 'moveOnLeft' }, el('b', {}, 'Still to do: '), [p.left.practice ? `${p.left.practice} practice question${p.left.practice === 1 ? '' : 's'}` : '', p.left.tests ? `${p.left.tests} Unit Test${p.left.tests === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ') + '.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#stage-' + Core.STAGE }, `Back to my Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
   }
   // choose (or complete) a plan for the learner's stage: one subject, or every subject of the stage
@@ -2853,7 +2855,7 @@
       el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Plan', t === '12m' ? '1 year · with Camday Bot AI help' : '6 months'), fact('calendar', 'Valid until', end.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'short', year: 'numeric' }))),
       el('p', { class: 'wbsub' }, 'How to start'),
       el('ol', { class: 'wbsteps' }, step(1, 'play', 'Watch the first video lesson', 'The video stops now and then to ask you a question.'), step(2, 'pencil', 'Practise topic by topic', 'Hints when you are stuck, * Challenge questions when you are ready.'),
-        step(3, 'check', 'Take the Unit Test', 'Score 70% and you are ready for the next unit.')),
+        step(3, 'check', 'Take the Unit Test', 'Score above 70% and you are ready for the next unit.')),
       el('p', { class: 'wbmail' }, artIcon('envelope', 20), 'A confirmation e-mail has been sent to you.')),
       [{ t: 'Later', cls: 'ghost' }, { t: 'Go to the course →', cls: 'primary', on: () => { go('stage-' + keys[0]); } }]);
     const box = document.querySelector('#paidWelcome'); if (box) { const m = box.closest('.modal'); m.classList.add('welcomebox'); m.insertBefore(box.querySelector('.wbhero'), m.querySelector('h3')); }
@@ -3208,7 +3210,7 @@
     if (ts.state === 'paywall') { m.append(bar(where), lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
     let P, K; try { P = JSON.parse((await (await fetch(`content/eou/${Core.UNIT}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${Core.UNIT}/`)); if (key) K = await (await fetch(`content/eou/${Core.UNIT}.key.json`)).json(); } catch (e) { return go('test'); }
     await viewPcPrint(null, !!key, { ...P, id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: 'EOU', kind: 'eou', key: K && K.answers, calculator: !!P.calculator,
-      line: `Unit ${Core.UNO} · ${C.unit.title}`, max: CamDocs.eouMax(P), items: [] });
+      line: `Unit ${Core.UNO} · ${C.unit.title}`, max: CamDocs.eouMax(P), items: [] }, m);
   }
   async function viewTestPrint() {   // public items only, no keys
     const form = utPrintForm(); if (!form) return go('test');
@@ -3272,7 +3274,7 @@
       el('div', {}, el('span', { class: 'hl' }, 'How Unit Tests work'), el('h2', {}, `Finish the ${REQW()} questions, then sit the test`)),
       el('ol', { class: 'tsteps' }, el('li', {}, el('b', {}, 'Get ready'), el('span', {}, FOUR() ? 'Finish every lesson and its required questions (the other Practice questions are optional).' : 'Finish every lesson and Core question of the unit.')), el('li', {}, el('b', {}, 'Sit the test'), el('span', {}, `${TestRules.UNIT_MINUTES} minutes in the exam room. The clock keeps running.`)), el('li', {}, el('b', {}, 'Pass above 70%'), el('span', {}, `Pass all ${need} tests for your ${Core.stageLabel()} certificate – you have ${passedN}.`)))));
     m.append(el('section', { class: 'card lbtable', id: 'testsTable' }, el('div', { class: 'lbrow h trow' }, el('span', {}, ''), el('span', {}, 'UNIT TEST'), el('span', {}, 'TIME'), el('span', {}, 'READINESS'), el('span', {}, '')), ...rows));
-    const P = await Core.loadCp(); if (P) { await Core.refreshCp().catch(() => { }); m.append(checkpointCard(P)); }
+    if ([6, 9].includes(Core.levelOf(Core.STAGE))) m.append(checkpointCard());
     const PCs = await pcList(); if (PCs.length) m.append(progressCard(PCs));
     if (Core.IS_MATHS) m.append(challengeCard());
   }
@@ -3282,80 +3284,26 @@
       el('p', {}, 'Competition-style papers – Primary, Junior and Intermediate Challenge, Kangaroo and Olympiad rounds. Sit one against the clock for an award, or practice question by question with full solutions.'),
       el('a', { class: 'btn gold', href: '#challenge', id: 'openChallenge' }, 'Open Maths Challenge', el('span', { class: 'arr' }, ' →')));
   }
-  // End of Year = Check Progress: where this stage and subject have Check Progress papers, the old end-of-year and Checkpoint pages point to them; their papers and results stay
-  const eoyBanner = () => el('section', { class: 'card banner ok', id: 'eoyPc' }, el('b', {}, '🏁 End of Year is now Progress Check. '),
-    `Sit the ${Core.subjectOf(Core.STAGE)} Stage ${Core.levelOf(Core.STAGE)} Progress Check papers for your end-of-year test. Your earlier papers and results stay here.`,
-    el('a', { class: 'btn primary small', href: '#pc-' + Core.STAGE, id: 'eoyGo' }, 'Open Progress Check', el('span', { class: 'arr' }, ' →')));
-  /* ---------- Checkpoint exam room: Camday papers in the format of Cambridge Lower Secondary Checkpoint ---------- */
-  const CP_STRAND = { BIO: 'Biology', CHE: 'Chemistry', PHY: 'Physics', ESS: 'Earth and space', TWS: 'Thinking and working scientifically' };
-  const cpTitle = (P, k) => { const mt = (P.meta || {})[k] || {}; return { subj: Core.IS_MATHS ? 'Mathematics' : 'Science', code: mt.format || (Core.IS_MATHS ? '0862' : '0893'), paper: mt.paper || 1, set: mt.set || k[0] }; };
-  function checkpointCard(P) {
-    const done = (Core.S.cpAttempts || []).filter(a => a.status === 'final').length;
-    return el('section', { class: 'card finalcard cpcard', id: 'cpCard' }, el('span', { class: 'eyebrow' }, 'CAMBRIDGE LOWER SECONDARY CHECKPOINT · PRACTICE'), el('h2', { style: 'margin:2px 0' }, '🏛 Checkpoint exam room'),
-      el('p', {}, `${Core.IS_MATHS ? 'Mathematics papers in the format of 0862/01 and 0862/02' : 'Science papers in the format of 0893/01 and 0893/02'} – ${P.minutes} minutes and ${P.max} marks each, under full exam conditions. ${Object.keys(P.papers).length} papers so far${done ? ` · you have taken ${done}` : ''}.`),
-      el('a', { class: 'btn gold', href: '#checkpoint' }, 'Enter the Checkpoint exam room', el('span', { class: 'arr' }, ' →')));
-  }
-  async function viewCheckpoint() {
-    const m = $main(); const P = await Core.loadCp(); await Core.refreshCp().catch(() => { });
-    pageHero('CAMBRIDGE LOWER SECONDARY CHECKPOINT', 'Checkpoint exam room', 'Practice the real exam: the same paper format, timing and marks as the Cambridge Lower Secondary Checkpoint tests, under exam conditions – full screen, a countdown clock and no leaving the room.');
-    if (!P) { m.append(el('section', { class: 'card' }, el('p', {}, 'Checkpoint papers are in the Stage 7 exam room (Stage 7 content) and the Stage 9 exam room (full Stages 7–9 papers). Switch stage in Your courses to open them.'))); return; }
-    if (isGuest()) { m.append(guestWall('Sign up free to use the Checkpoint exam room')); return; }
-    if ((await pcList(Core.STAGE)).length) m.append(eoyBanner());
-    const isM = Core.IS_MATHS, subj = isM ? 'Mathematics' : 'Science';
-    m.append(el('div', { class: 'banner info' }, el('b', {}, 'About these papers: '), P.unit.note + (isM ? ' They cover Stages 7–9 Mathematics, with most marks on Stage 9, like the real Checkpoint test.' : Core.STAGE === 9 ? ' These papers cover Cambridge Stages 7, 8 and 9, like the real Checkpoint test taken at the end of Stage 9.' : ` They cover Cambridge ${Core.stageName(Core.STAGE)} content. Full papers covering Stages 7–9 are in the Stage 9 exam room.`)));
-    const sets = {}; Object.keys(P.papers).forEach(k => { const t = cpTitle(P, k); (sets[t.set] = sets[t.set] || []).push(k); });
-    const head = (m_) => el('div', { class: 'cphead' }, el('span', { class: 'cpsubjtag ' + (m_ ? 'math' : 'sci') }, m_ ? 'MATHEMATICS' : 'SCIENCE'), el('div', {}, el('h2', { style: 'margin:0' }, m_ ? 'Mathematics · syllabus 0862' : 'Science · syllabus 0893'), el('p', { class: 'muted', style: 'margin:0' }, m_ ? 'Paper 1 (0862/01 format, no calculator) and Paper 2 (0862/02 format, calculator allowed) · 60 minutes · 50 marks each' : `Paper 1 (0893/01 format) and Paper 2 (0893/02 format) · ${isM ? 45 : P.minutes} minutes · 50 marks each`)));
-    const mine = el('section', { class: 'card cpsubj' }, head(isM));
-    Object.entries(sets).forEach(([set, ks]) => {
-      mine.append(el('div', { class: 'cpset' }, el('b', { class: 'lex' }, 'Set ' + set), ...ks.map(k => { const t = cpTitle(P, k); const a = (Core.S.cpAttempts || []).find(x => x.form === k); const d = fdLoad('cp' + k); const mt = (P.meta || {})[k] || {};
-        return el('div', { class: 'cprow' }, el('span', { class: 'cpcode' }, t.code), el('span', {}, el('b', {}, `${subj} · Paper ${t.paper}`), el('br'), el('small', { class: 'muted' }, `Camday paper · Set ${set}${isM ? (mt.calculator ? ' · calculator allowed' : ' · no calculator') : ''}${mt.level === 'harder' ? (isM ? ' · harder' : ' · harder, investigation-based') : ''} · ${P.minutes} min · ${P.max} marks`)),
-          a ? el('span', { class: 'status ' + (a.status === 'pending' ? 'cur' : 'done') }, a.status === 'pending' ? '⏳ Awaiting marking' : `${+a.score.toFixed(1)}/${P.max} · ${a.pct.toFixed(0)}%`) : d && d.deadline ? el('span', { class: 'status cur' }, 'In progress') : el('span', { class: 'status todo' }, 'Not taken'),
-          a ? el('a', { class: 'btn small', href: '#cpr-' + k }, 'Results') : el('a', { class: 'btn small primary', href: '#cpx-' + k, id: 'cpOpen-' + k }, d && d.deadline ? 'Continue' : 'Enter', el('span', { class: 'arr' }, ' →'))); })));
-    });
-    const other = el('section', { class: 'card cpsubj soon' }, head(!isM),
-      el('div', { class: 'cpset' }, !isM && Core.stageLocked(19) ? el('span', { class: 'status todo' }, '🔒 Mathematics Stage 9 – coming soon') : el('a', { class: 'btn small', href: isM ? '#stage-9' : '#stage-19' }, isM ? 'Open the Science Stage 9 course for these papers →' : 'Open the Mathematics Stage 9 course for these papers →')));
-    m.append(mine, other);
-  }
-  async function viewCpExam(k) {
-    const m = $main(); const P = await Core.loadCp(); await Core.refreshCp().catch(() => { });
-    if (!P || !P.papers[k]) return go('checkpoint');
-    if (isGuest()) { m.append(guestWall('Sign up free to use the Checkpoint exam room')); return; }
-    if ((Core.S.cpAttempts || []).some(a => a.form === k)) return go('cpr-' + k);
-    const t = cpTitle(P, k); const dk = 'cp' + k;
-    const draft = fdLoad(dk) || { answers: {}, ts: Date.now() }; const save = () => fdSave(dk, draft); const qs = P.papers[k];
-    const title = `${t.subj} · Paper ${t.paper} (${t.code} format) · Set ${t.set}`;
-    if (!UI.testOn || UI.examKey !== 'C' + k) {
-      UI.testOn = false;
-      m.append(examIntro({ title, n: qs.length, max: P.max, minutes: P.minutes, passTxt: 'Score', resume: draft.deadline > Date.now(),
-        extra: [`An Camday practice paper in the format of the Cambridge Lower Secondary Checkpoint ${t.subj} test.${Core.IS_MATHS ? (((P.meta || {})[k] || {}).calculator ? ' A calculator is allowed.' : ' Do not use a calculator.') : ''} One attempt per paper.`, 'Every answer, chosen or typed, is marked automatically; your results show your marks for each part of science.'],
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(`stage${Core.STAGE}-cp`, k); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'C' + k; UI.testIdx = 0; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
-      return;
-    }
-    examRoom({ title, badge: 'CHECKPOINT · ' + Core.subjectOf(Core.STAGE).toUpperCase() + ' ' + t.code, qs, max: P.max, draft, save, seed: st.id + 'C' + k, deadline: draft.deadline,
-      onSubmit: async (answers, key, meta) => { await Core.submitCp(k, answers, key, meta); try { localStorage.removeItem(fdKey(dk)); } catch (e) { } UI.examKey = null; go('cpr-' + k); } });
-  }
-  async function viewCpResult(k) {
-    const m = $main(); const P = await Core.loadCp(); await Core.refreshCp().catch(() => { });
-    const a = (Core.S.cpAttempts || []).find(x => x.form === k); if (!a) return go('cpx-' + k); const t = cpTitle(P, k);
-    m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: '#checkpoint' }, 'Checkpoint exam room'), ` › ${t.subj} ${t.code} · Set ${t.set}`));
-    if (a.status === 'pending') { m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'A written answer is waiting for an Camday marker. You will get a notification.'), leavesNote(a))); return; }
-    m.append(el('section', { class: 'card' }, el('div', { class: 'resultbig' }, ring(a.pct, a.pct >= 50), el('div', {}, el('span', { class: 'eyebrow' }, `SCIENCE · PAPER ${t.paper} (${t.code} FORMAT) · SET ${t.set}`), el('h2', { style: 'margin:0' }, `${+a.score.toFixed(2)}/${P.max} (${a.pct.toFixed(1)}%)`),
-      el('p', { style: 'margin:4px 0' }, a.duration != null ? `Time taken: ${Math.floor(a.duration / 60)} min ${a.duration % 60} s of ${P.minutes} min${a.overtime ? ' (after the time limit)' : ''}` : ''), leavesNote(a)))));
-    const byS = Object.entries(a.byObj || {});
-    m.append(el('section', { class: 'card' }, el('h2', {}, 'Marks by area of science'), el('div', { class: 'weak' }, ...byS.map(([o, b]) => { const pct = b.max ? b.got / b.max * 100 : 0;
-      return el('div', { class: 'wk' }, el('b', {}, CP_STRAND[o] || o), el('div', { class: 'pbar' + (pct < 50 ? ' red' : '') }, el('i', { style: `width:${Math.max(2, pct)}%` })), el('small', { class: 'muted' }, `${+b.got.toFixed(2)}/${b.max} marks`)); })),
-      el('a', { class: 'btn small primary', href: '#checkpoint' }, 'Back to the Checkpoint exam room')));
-  }
+  /* ---------- Checkpoint (owner, 28 Dec 2026): ten sets in the format of the Cambridge Primary (Stage 6) and Lower Secondary (Stage 9) Checkpoint, three subjects on one page. The papers are rows of
+     pc_papers like those of Progress Check (exam room, marking, results, print), but with ids cp6-… and cp9-… and the shelf numbers 16 and 19 in the column stage, so that no list of Progress Check shows them ---------- */
+  const isCp = id => /^cp\d-/.test(id), pcKind = P => isCp(P.id) ? 'Checkpoint' : 'Progress Check', pcHome = P => (isCp(P.id) ? '#checkpoint-' : '#pc-') + pcKey(P);
+  const CP_NAME = { 6: 'Cambridge Primary Checkpoint', 9: 'Cambridge Lower Secondary Checkpoint' };
+  const checkpointCard = () => { const lv = Core.levelOf(Core.STAGE);
+    return el('section', { class: 'card finalcard', id: 'cpCard' }, el('span', { class: 'eyebrow' }, `${CP_NAME[lv].toUpperCase()} · PRACTICE`), el('h2', { style: 'margin:2px 0' }, '🏛 Checkpoint papers'),
+      el('p', {}, `Five sets for ${Core.subjectOf(Core.STAGE)} Stage ${lv} in the format of the Checkpoint test. Marked the moment you hand in.`),
+      el('a', { class: 'btn gold', href: '#checkpoint-' + Core.STAGE }, 'Open Checkpoint', el('span', { class: 'arr' }, ' →'))); };
 
   /* ---------- Progress Check: end-of-year papers read from the Atomic Paper Format (public.pc_papers), laid out like a Cambridge paper ---------- */
-  const PC_AREA = Object.assign({ GEN: 'General', LIS: 'Listening', REA: 'Reading', USE: 'Use of English', WRI: 'Writing', NUM: 'Number', ALG: 'Algebra', GEO: 'Geometry and measure', STA: 'Statistics and probability' }, CP_STRAND);
+  const PC_AREA = { GEN: 'General', LIS: 'Listening', REA: 'Reading', USE: 'Use of English', WRI: 'Writing', NUM: 'Number', ALG: 'Algebra', GEO: 'Geometry and measure', STA: 'Statistics and probability', BIO: 'Biology', CHE: 'Chemistry', PHY: 'Physics', ESS: 'Earth and space', TWS: 'Thinking and working scientifically' };
   const pcEng = p => /^English/.test(p.subject);   // one paper with every skill, five a stage (owner 23 Dec 2026): Set A is Paper 1, Set B Paper 2…
-  const pcName = p => { const s = String(p.set_code || p.set || 'A'); return pcEng(p) ? `Paper ${s.charCodeAt(0) - 64}` : `Set ${s} · Paper ${p.number}`; };
+  const pcName = p => { const s = String(p.set_code || p.set || 'A'); return pcEng(p) && !isCp(p.id) ? `Paper ${s.charCodeAt(0) - 64}` : `Set ${s} · Paper ${p.number}`; };
+  const cpWhat = p => pcEng(p) ? ['', 'Reading and Usage', 'Listening', 'Writing'][p.number] : /^Math/.test(p.subject) ? (p.number === 1 ? 'No calculator' : 'Calculator') : '';   // what a Checkpoint paper is
+  const pcHeard = P => isCp(P.id) && cpWhat(P) === 'Listening' ? P.items : P.items.filter(q => P.items.some(x => x.listen && x.qn === q.qn));   // the questions with a recording: never on paper; in a Checkpoint paper one recording serves several questions
   const pcMaths = P => /^Math/.test(P.subject) ? '1' : null;   // typeset the maths of a Maths paper (web/mathtype.js)
   const pcKey = p => Core.levelOf(p.stage) + ({ Mathematics: 10, Maths: 10, 'English as a Second Language': 20 }[p.subject] || 0);   // papers store the level; course keys are 1–9 Science, 11–19 Maths, 21–29 ESL
   const pcToPrint = g => Core.levelOf(g) <= 2 && /^(Science|Mathematics)$/.test(Core.subjectOf(g));   // English has a listening part, so its papers are done here at every stage
-  async function pcList(g) { g = g || Core.STAGE; if (pcToPrint(g)) return pcpList(g); try { return ((await Backend.paper('list', { stage: Core.levelOf(g) })).papers || []).filter(p => pcKey(p) === g); } catch (e) { return []; } }
-  async function pcMine() { if (!st || isGuest()) return []; try { return (await Backend.paper('mine', { learnerId: st.id })).attempts || []; } catch (e) { return []; } }
+  async function pcList(g, cp) { g = g || Core.STAGE; if (pcToPrint(g)) return pcpList(g); try { return ((await Backend.paper('list', { stage: Core.levelOf(g) + (cp ? 10 : 0) })).papers || []).filter(p => pcKey(p) === g); } catch (e) { return []; } }
+  async function pcMine(cp) { if (!st || isGuest()) return []; try { return ((await Backend.paper('mine', { learnerId: st.id })).attempts || []).filter(a => isCp(a.paper) === !!cp); } catch (e) { return []; } }
   function progressCard(list) {
     return el('section', { class: 'card finalcard', id: 'pcCard' }, el('span', { class: 'eyebrow' }, 'END OF YEAR · PROGRESS CHECK'), el('h2', { style: 'margin:2px 0' }, 'Progress Check papers'),
       el('p', {}, list[0].course ? `${list.length} papers with pictures to print and do with a pencil, each with an answer key for the adult.` : `Full papers laid out like the Cambridge end-of-year test: numbered questions, parts (a), (b), (c) and the marks for each part. ${list.length} paper${list.length > 1 ? 's' : ''} for this stage. Marked the moment you hand in.`),
@@ -3402,27 +3350,29 @@
       guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to print') : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + p.course }, svgI('lock', 16), 'Unlock with the course') : el('a', { class: 'pccgo', href: '#pcd-' + p.id }, svgI('download', 16, '#fff'), 'Print the paper'),
       guest || !open ? null : el('div', { class: 'pccmore' }, el('a', { class: 'pccdl ms', href: '#pcms-' + p.id }, svgI('download', 16), 'Answer key'))); };
   async function viewPcPaper(id, key) {
-    let P, K; try { P = JSON.parse((await (await fetch(`content/pcp/${id}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${id}/`)); if (key) K = await (await fetch(`content/pcp/${id}.key.json`)).json(); } catch (e) { return go('pc'); }
+    const m = $main(); let P, K; try { P = JSON.parse((await (await fetch(`content/pcp/${id}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${id}/`)); if (key) K = await (await fetch(`content/pcp/${id}.key.json`)).json(); } catch (e) { return go('pc'); }
     if (isGuest() || !pcpOpen(P)) return go('pc-' + P.course);
-    await viewPcPrint(null, !!key, { ...P, stage: P.course, kind: 'pcp', key: K && K.answers, line: `Paper ${P.number}`, items: [] });
+    await viewPcPrint(null, !!key, { ...P, stage: P.course, kind: 'pcp', key: K && K.answers, line: `Paper ${P.number}`, items: [] }, m);
   }
   const pcBand = pct => pct >= 80 ? 'Excellent' : pct >= 60 ? 'Good work' : pct >= 40 ? 'Getting there' : 'Keep practising';
-  async function viewPc(stage) {
-    const S = stage || Core.STAGE, guest = isGuest(), tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main();
-    const [list, mine] = await Promise.all([pcList(S), guest ? [] : pcMine()]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
-    pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, pcToPrint(S) ? 'Papers to print and do with a pencil. An adult checks them with the answer key.' : 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
+  async function viewPc(stage, cp) {   // cp: the Checkpoint page
+    if (cp && ![6, 9].includes(Core.levelOf(stage || Core.STAGE))) stage = Core.STAGE - Core.levelOf(Core.STAGE) + (Core.levelOf(Core.STAGE) < 7 ? 6 : 9);   // the next Checkpoint of the learner's course
+    const S = stage || Core.STAGE, base = cp ? '#checkpoint-' : '#pc-', guest = isGuest(), tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main();
+    const [list, mine] = await Promise.all([pcList(S, cp), guest ? [] : pcMine(cp)]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
+    if (cp) pageHero(CP_NAME[Core.levelOf(S)].toUpperCase(), `Checkpoint · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, `Practice papers in the format of the Checkpoint test at the end of Stage ${Core.levelOf(S)}, a little harder than the test. Every part is marked when you hand in; then you see the answers step by step.`);
+    else pageHero(`CAMBRIDGE ${Core.stageName(S).toUpperCase()} · END OF YEAR`, `Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, pcToPrint(S) ? 'Papers to print and do with a pencil. An adult checks them with the answer key.' : 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
     // subject filter: only the stage being studied (the level of this course), one tab per subject the learner has at that stage
-    const lv = Core.levelOf(S), subs = Core.subjectKeys(lv).filter(g => g === S || !guest && !Core.stageLocked(g) && (Core.enrolled(g) || Core.S.tester)), short = g => ({ Science: 'Science', Mathematics: 'Mathematics' }[Core.subjectOf(g)] || 'English');
+    const lv = Core.levelOf(S), subs = Core.subjectKeys(lv).filter(g => cp || g === S || !guest && !Core.stageLocked(g) && (Core.enrolled(g) || Core.S.tester)), short = g => ({ Science: 'Science', Mathematics: 'Mathematics' }[Core.subjectOf(g)] || 'English');
     // stage picker: only the stages the learner studies (most learners have one); switching keeps the subject when they have it there
     const mineK = guest ? [S] : [S, ...Core.myCourses().filter(g => !Core.stageLocked(g))], lvs = [...new Set(mineK.map(g => Core.levelOf(g)))].sort((a, b) => a - b);
     const toLv = L => { const ks = mineK.filter(g => Core.levelOf(g) === L); return ks.find(g => Core.subjectOf(g) === Core.subjectOf(S)) || ks.sort((a, b) => a - b)[0]; };
-    const stagePick = lvs.length > 1 ? el('label', { class: 'pcflabel pcfsel' }, el('span', { class: 'sr' }, 'Stage'), el('select', { 'aria-label': 'Stage', onchange: ev => go('pc-' + toLv(Number(ev.target.value))) }, ...lvs.map(L => el('option', { value: String(L), selected: L === lv ? '' : null }, `Stage ${L}`)))) : el('span', { class: 'pcflabel' }, `Stage ${lv}`);
+    const stagePick = cp ? el('nav', { class: 'pctabs', 'aria-label': 'Stage' }, ...[6, 9].map(L => el('a', { href: base + (S - lv + L), class: L === lv ? 'on' : '', 'aria-current': L === lv ? 'page' : null }, `Stage ${L}`))) : lvs.length > 1 ? el('label', { class: 'pcflabel pcfsel' }, el('span', { class: 'sr' }, 'Stage'), el('select', { 'aria-label': 'Stage', onchange: ev => go('pc-' + toLv(Number(ev.target.value))) }, ...lvs.map(L => el('option', { value: String(L), selected: L === lv ? '' : null }, `Stage ${L}`)))) : el('span', { class: 'pcflabel' }, `Stage ${lv}`);
     m.append(el('div', { class: 'pcfilter' }, stagePick, el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
-      ...subs.map(g => el('a', { href: '#pc-' + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
+      ...subs.map(g => el('a', { href: base + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
     const pcp = pcToPrint(S) ? list : [];
-    if (guest) m.append(guestWall('Sign up free to ' + (pcp.length ? 'print' : 'sit') + ' a Progress Check paper'));
+    if (guest) m.append(guestWall('Sign up free to ' + (pcp.length ? 'print' : 'sit') + ` a ${cp ? 'Checkpoint' : 'Progress Check'} paper`));
     if (pcp.length) { m.append(el('div', { class: 'pcgrid', id: 'pcList' }, ...pcp.map(p => pcpCard(p, guest)))); return; }
-    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `Progress Check papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
+    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `${cp ? 'Checkpoint' : 'Progress Check'} papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
       return; }
     const fdate = t => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
     // Sets A and B are free; the other sets come with the course (the paper function checks the same rule)
@@ -3432,17 +3382,17 @@
       const stat = (l, v, sub) => el('div', { class: 'pccstat' }, el('small', {}, l), el('b', {}, v), sub ? el('span', {}, sub) : null);
       return el('article', { class: 'pcc' + (going ? ' going' : '') + (open ? '' : ' locked'), 'data-level': hard ? 'hard' : 'normal' },
         el('div', { class: 'pcchead' }, el('span', { class: 'pccno', 'aria-label': `Paper number ${i + 1}` }, String(i + 1).padStart(2, '0')),
-          el('div', {}, el('h3', {}, pcName(p)), el('small', {}, `${p.subject} · Stage ${Core.levelOf(p.stage)}`)),
+          el('div', {}, el('h3', {}, pcName(p)), el('small', {}, cp && cpWhat(p) || `${p.subject} · Stage ${Core.levelOf(p.stage)}`)),
           el('span', { class: 'pccprice ' + (free ? 'free' : 'paid'), title: free ? 'Free for every learner' : 'Included when you buy this course' }, free ? 'Free' : 'Paid')),
-        el('div', { class: 'pcctags' }, el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
+        el('div', { class: 'pcctags' }, cp ? null : el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
         el('div', { class: 'pccstats' }, stat('Learners took', p.takers != null ? String(p.takers) : '–'),
           guest ? stat('Your last score', '–', 'Free account needed') : going ? stat('Your last score', 'In progress', 'The clock is running') : last ? stat('Your last score', `${+Number(last.score).toFixed(1)}/${p.max}`, `${fdate(last.at)} · best ${Math.round(best)}%`) : stat('Your last score', 'Not taken')),
         guest ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start')
           : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + S }, svgI('lock', 16), 'Unlock with the course')
           : el('a', { class: 'pccgo', href: '#pcx-' + p.id, 'data-pc': p.id }, svgI('player-play', 16, '#fff'), going ? 'Continue' : last ? 'Sit again' : 'Start test'),
         guest || !open ? null : el('div', { class: 'pccmore' },
-          el('a', { class: 'pccdl pdf', href: '#pcd-' + p.id, 'data-dl': 'paper', title: 'Download the question paper (PDF)' }, svgI('download', 16), 'Paper PDF'),
-          last ? el('a', { class: 'pccdl ms', href: '#pcms-' + p.id, 'data-dl': 'ms', title: 'Download the mark scheme (PDF)' }, svgI('download', 16), 'Mark scheme')
+          cp && cpWhat(p) === 'Listening' ? null : el('a', { class: 'pccdl pdf', href: '#pcd-' + p.id, 'data-dl': 'paper', title: 'Download the question paper (PDF)' }, svgI('download', 16), 'Paper PDF'),
+          cp && cpWhat(p) === 'Listening' ? null : last ? el('a', { class: 'pccdl ms', href: '#pcms-' + p.id, 'data-dl': 'ms', title: 'Download the mark scheme (PDF)' }, svgI('download', 16), 'Mark scheme')
             : el('span', { class: 'pccdl off', title: 'The mark scheme opens after you have sat this paper once' }, svgI('lock', 16), 'Mark scheme'),
           last ? el('a', { class: 'pccdl res', href: '#pcr-' + p.id }, svgI('chart-bar', 16), 'Results') : null)); };
     // filter: all, Normal (Sets A–E) or Hard (Sets F–J); papers in set order, Paper 1 before Paper 2
@@ -3450,7 +3400,7 @@
     const tabs = el('div', { class: 'pctabs', role: 'tablist', 'aria-label': 'Paper level' }, ...[['all', 'All papers'], ['normal', 'Normal'], ['hard', 'Hard']].map(([k, t], i) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(i === 0), class: i === 0 ? 'on' : '', onclick: ev => {
       tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === ev.currentTarget); b.setAttribute('aria-selected', String(b === ev.currentTarget)); });
       grid.querySelectorAll('.pcc').forEach(c => { c.hidden = k !== 'all' && c.dataset.level !== k; }); } }, t, el('small', {}, String(k === 'all' ? list.length : list.filter(p => (p.level === 'hard' ? 'hard' : 'normal') === k).length)))));
-    m.append(el('div', { class: 'pctoolbar' }, tabs, el('small', { class: 'muted' }, `${list.length} papers · ${[...new Set(list.map(p => p.minutes))].join(' or ')} minutes each · written answers`)), grid);
+    m.append(el('div', { class: 'pctoolbar' }, cp ? null : tabs, el('small', { class: 'muted' }, cp ? `${new Set(list.map(p => p.set_code)).size} sets · ${list.length} papers · Sets A and B are free` : `${list.length} papers · ${[...new Set(list.map(p => p.minutes))].join(' or ')} minutes each · written answers`)), grid);
     if (mine.length) m.append(el('section', { class: 'card pchistcard', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 10px' }, 'History'), pcHistory(mine, list)));
   }
 
@@ -3464,9 +3414,10 @@
   }
   const pcImg = (P, q) => q.img ? el('figure', { class: 'pcfig' }, el('img', { src: `media/papers/${P.id}/${q.img}`, alt: q.cap || 'diagram', loading: 'lazy' })) : null;   // the caption is only alt text: it often holds the data the question asks the learner to read
   const pcGroups = items => { const g = []; items.forEach(q => { const l = g[g.length - 1]; if (l && l.qn === q.qn) l.parts.push(q); else g.push({ qn: q.qn, parts: [q] }); }); return g; };
+  const pcSol = s => s.svg ? el('figure', { class: 'pcfig pcsol' }, el('img', { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.svg), alt: 'The answer as a drawing' })) : null;   // comes with the marks, never before
   const pcAudio = (P, L) => /[:/]/.test(L.audio) ? L.audio : `media/papers/${P.id}/${L.audio}`;
   function pcSheet(P, partBody, deck) {   // the paper: cover line, then each question with its parts and marks; deck(first part): what stands for its recording
-    const sheet = el('article', { class: 'pcsheet' + (pcEng(P) ? ' eng' : ''), id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, P.tag || 'PROGRESS CHECK'), el('b', {}, P.subject), el('span', {}, P.line || `Stage ${Core.stageNo(P.stage)} · ${pcName(P)}`)), el('div', { class: 'pccover-r' }, P.tag ? null : pcLevel(P.level), el('span', { class: 'pcchip' }, svgI('clock', 16), `${P.minutes} minutes`), el('span', { class: 'pcchip' }, svgI('star', 16), `${P.max} marks`))));
+    const sheet = el('article', { class: 'pcsheet' + (pcEng(P) ? ' eng' : '') + (isCp(P.id) ? ' cp' : ''), id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, P.tag || pcKind(P).toUpperCase()), el('b', {}, P.subject), el('span', {}, P.line || [`Stage ${Core.stageNo(P.stage)}`, pcName(P), isCp(P.id) && cpWhat(P)].filter(Boolean).join(' · '))), el('div', { class: 'pccover-r' }, P.tag || isCp(P.id) ? null : pcLevel(P.level), el('span', { class: 'pcchip' }, svgI('clock', 16), `${P.minutes} minutes`), el('span', { class: 'pcchip' }, svgI('star', 16), `${P.max} marks`))));
     let sec = ''; pcGroups(P.items).forEach(g => { const first = g.parts[0]; if (first.sec && first.sec !== sec) sheet.append(el('h3', { class: 'pcsecname' }, 'Section ' + (sec = first.sec)));
       const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.say ? el('button', { type: 'button', class: 'btn small ghost pcsay noprint', title: first.say.t, onclick: () => Primary.play(pcAudio(P, first.say)) }, '🔊 Read it to me') : null, first.lead ? pcLead(first.lead) : null, first.share ? QE.contextBox(first.share) : null, first.pics ? QE.picStrip(first.pics) : null, pcImg(P, first), first.listen && deck ? deck(first) : null));
       g.parts.forEach((q, k) => { const solo = g.parts.length === 1;
@@ -3529,10 +3480,10 @@
     S.open = true; draw(); return box;
   }
   async function viewPcExam(id) {
-    const m = $main(); if (isGuest()) { m.append(guestWall('Sign up free to sit a Progress Check paper')); return; }
-    let P; try { P = (await Backend.paper('get', { id, learnerId: st.id })).paper; } catch (x) { m.append(el('section', { class: 'card' }, el('h2', {}, 'This paper is not open for you'), el('p', {}, x && x.code === 'not_enrolled' ? 'Progress Check papers are part of the course for this stage.' : errText(x)), el('a', { class: 'btn small', href: '#pc' }, '← Progress Check'))); return; }
+    const m = $main(); if (isGuest()) { m.append(guestWall(`Sign up free to sit a ${pcKind({ id })} paper`)); return; }
+    let P; try { P = (await Backend.paper('get', { id, learnerId: st.id })).paper; } catch (x) { m.append(el('section', { class: 'card' }, el('h2', {}, 'This paper is not open for you'), el('p', {}, x && x.code === 'not_enrolled' ? 'This paper is part of the course for this stage.' : errText(x)), el('a', { class: 'btn small', href: isCp(id) ? '#checkpoint' : '#pc' }, isCp(id) ? '← Checkpoint' : '← Progress Check'))); return; }
     const dk = 'pc' + id, draft = fdLoad(dk) || { answers: {}, ts: Date.now() }, save = () => fdSave(dk, draft);
-    const title = `${P.title} · Progress Check`, nQ = pcGroups(P.items).length;
+    const title = isCp(id) ? P.title : `${P.title} · Progress Check`, nQ = pcGroups(P.items).length;
     if (!UI.testOn || UI.examKey !== 'P' + id) {
       UI.testOn = false;
       m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, secs: paperSecs(P.items), passTxt: '50%', resume: draft.deadline > Date.now(),
@@ -3542,10 +3493,10 @@
           catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
-    paperRoom({ key: id, P, title, badge: 'PROGRESS CHECK', draft, save, seed: st.id + 'P' + id,
+    paperRoom({ key: id, P, title, badge: pcKind(P).toUpperCase(), draft, save, seed: st.id + 'P' + id,
       submit: async (answers, clientKey, meta) => { await Backend.paper('submit', { id, learnerId: st.id, answers, clientKey, meta }); try { localStorage.removeItem(fdKey(dk)); } catch (e) { } },
       done: () => go('pcr-' + id),
-      quit: async () => { try { await Backend.paper('quit', { id, learnerId: st.id }); } catch (e) { } try { localStorage.removeItem(fdKey(dk)); } catch (e) { } go('pc-' + pcKey(P)); } });   // back to this paper's stage, not the learner's current one
+      quit: async () => { try { await Backend.paper('quit', { id, learnerId: st.id }); } catch (e) { } try { localStorage.removeItem(fdKey(dk)); } catch (e) { } go(pcHome(P).slice(1)); } });   // back to this paper's stage, not the learner's current one
   }
   // The exam room shared by Check Progress and the End of Unit Test (content/private/align/eut-design.md): the whole paper on one page,
   // question numbers and [marks], Save for later (flag for review), the Questions drawer, Notes, Words, Bigger text, Periodic Table / Calculator,
@@ -3649,7 +3600,7 @@
     const px = v => L + (v - X.min) / X.step * c, py = v => T + (Y.max - v) / Y.step * c; let g = '';
     for (let i = 0; i <= nx; i++) { const v = +(X.min + i * X.step).toFixed(3), x = px(v); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${py(Y.min)}" stroke="${i === 0 || v === 0 ? '#222222' : '#CACACA'}"/>` + (i % kx ? '' : `<text x="${x}" y="${py(Y.min) + 16}" text-anchor="middle" font-size="11">${v}</text>`); }
     for (let j = 0; j <= ny; j++) { const v = yv(j), y = py(v); g += `<line x1="${L}" y1="${y}" x2="${px(X.max)}" y2="${y}" stroke="${j === 0 || v === 0 ? '#222222' : '#CACACA'}"/>` + (j % ky ? '' : `<text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11">${v}</text>`); }
-    const box = el('div', { class: 'pcgrid' }); box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Grid to plot on">${g}<text x="${px(X.max)}" y="${py(Y.min) + 34}" text-anchor="end" font-size="12">${X.label || 'x'}</text><text x="${L}" y="${T - 10}" font-size="12">${Y.label || 'y'}</text></svg>`; return box;
+    const box = el('div', { class: 'pcgrid' }); box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="Grid to plot on">${g}<text x="${px(X.max)}" y="${py(Y.min) + 34}" text-anchor="end" font-size="12">${X.label || 'x'}</text><text x="${L}" y="${T - 10}" font-size="12">${Y.label || 'y'}</text></svg>`; return box;
   }
   // what the learner wrote, as text, for the mark scheme page
   function pcSaid(q, r) {
@@ -3670,15 +3621,17 @@
   }
   // Download: the question paper (anyone who may sit it) or the mark scheme (only after one hand-in: the keys come from the
   // server's `result`, never sooner). Printed through the browser's "Save as PDF", with a copy line on every page.
-  async function viewPcPrint(id, ms, P0) {   // P0: a paper already in hand (the Unit Test), printed the same way
-    const m = $main(); let P = P0, R, ut = !!P0; if (ut) id = P0.id + '-' + P0.number;
+  async function viewPcPrint(id, ms, P0, m = $main()) {   // P0: a paper already in hand (the Unit Test), printed the same way
+    let P = P0, R, ut = !!P0; if (ut) id = P0.id + '-' + P0.number;
     const pcp = ut && P0.kind === 'pcp', eou = ut && (P0.kind === 'eou' || pcp), eouName = pcp ? 'Progress Check' : 'End of Unit Test', young = pcp || ut && P0.young;   // both: a paper in sections with a separate answer key (CamDocs.eouSheet); young: large print for Stages 1–2
     try { if (ut) { } else if (ms) { R = await Backend.paper('result', { id, learnerId: st.id }); P = R.paper; } else P = (await Backend.paper('get', { id, learnerId: st.id })).paper; }
     catch (x) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, ms ? 'The mark scheme is not open yet' : 'This paper is not open for you'),
-      el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'Progress Check papers are part of your course plan.'),
-      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: '#pc' }, 'All papers')))); return; }
+      el('p', {}, ms ? 'The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme.' : 'This paper is part of your course plan.'),
+      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: isCp(id) ? '#checkpoint' : '#pc' }, 'All papers')))); return; }
     // Listening is sat on the platform only, never on paper (owner 23 Dec 2026): the printed paper and mark scheme leave its questions out
-    const heard = ut ? [] : P.items.filter(q => P.items.some(x => x.listen && x.qn === q.qn)), hmk = heard.reduce((t, q) => t + q.pts, 0);
+    const heard = ut ? [] : pcHeard(P), hmk = heard.reduce((t, q) => t + q.pts, 0);
+    if (hmk && hmk === P.max) { m.append(el('section', { class: 'card', id: 'pcPrintNo' }, el('h2', {}, 'This is a listening paper'), el('p', {}, 'Do it here on Camday with the sound on. It has no printed copy.'),
+      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit the paper'), el('a', { class: 'btn small', href: pcHome(P) }, 'All papers')))); return; }
     if (heard.length) P = { ...P, max: P.max - hmk, items: P.items.filter(q => !heard.includes(q)) };
     // anti-copy (same as the worksheets): the verification box on the front page, the code and copy line in every page footer, a faint brand mark
     const L = wsLearner(), ck = `atomic.pcdl.${st.id}.${id}${ms ? '.ms' : ''}`; let serial = 1; try { serial = Number(localStorage.getItem(ck) || 0) + 1; localStorage.setItem(ck, String(serial)); } catch (e) { }
@@ -3696,26 +3649,28 @@
       if (q.type === 'cloze') { let i = 0; host.append(el('p', { class: 'pcclozep' }, ...String(q.text).split(/(\{\d+\})/).map(t => /^\{\d+\}$/.test(t) ? el('span', { class: 'pcgap' }, '') : t))); i++; }
       else if (q.type === 'table') host.append(el('table', { class: 'pcmstab pcfill' }, el('thead', {}, el('tr', {}, ...q.head.map(h => el('th', {}, h)))), el('tbody', {}, ...q.rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c && c.blank ? '' : String(c))))))));
       else if (q.type === 'graph') host.append(pcGrid(q));
-      else if (q.type === 'order') host.append(el('p', {}, q.items.join(',   ')), el('div', { class: 'pclines' }, el('i')));
+      else if (q.type === 'mcq') host.append(el('ul', { class: 'pcopts' }, ...q.options.map((o, i) => el('li', {}, el('b', {}, 'ABCDEFGH'[i]), ' ', o.t === 'ABCDEFGH'[i] ? null : o.t))));   // Checkpoint English
+      else if (q.type === 'order') host.append(q.items.some(t => t.length > 24) ? el('ul', { class: 'pcopts' }, ...q.items.map(t => el('li', {}, t))) : el('p', {}, q.items.join(',   ')), el('div', { class: 'pclines' }, el('i')));   // sentences: one line each
       else host.append(el('div', { class: 'pclines' }, ...Array.from({ length: q.type === 'para' ? Math.max(6, Math.ceil((q.minWords || 40) / 7) + 2) : q.type === 'explain' || q.type === 'steps' ? Math.max(2, q.pts + 1) : 1 }, () => el('i'))));
     });
     else { const res = R.result; body = el('article', { class: 'pcsheet pcms', id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag sci' }, 'MARK SCHEME'), el('b', {}, P.subject),
         el('span', {}, `Stage ${Core.stageNo(P.stage)} · ${pcName(P)}`)), el('div', { class: 'pccover-r' }, pcLevel(P.level), el('span', { class: 'pcchip' }, `${P.max} marks`))),
       el('table', { class: 'pcmstab' }, el('thead', {}, el('tr', {}, el('th', {}, 'Question'), el('th', {}, 'Answer'), el('th', {}, 'Marks'), el('th', {}, 'Guidance'))),
         el('tbody', {}, ...P.items.map(q => { const s = res.scheme[q.id] || {};   // a pattern-only answer shows its model answer
-          return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', { class: 'pcwrote' }, q.type === 'para' ? s.model : s.answer || s.model || ''), el('td', {}, String(q.pts)), el('td', {}, q.type === 'para' ? ['One mark for each point: ' + (s.hits || []).map(h => h[0]).join('; ') + '.', s.reason || ''].filter(Boolean).join(' ') : [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); }))),
+          return el('tr', {}, el('td', {}, `${q.qn}${q.part ? '(' + q.part + ')' : ''}`), el('td', { class: 'pcwrote' }, q.type === 'para' ? s.model : s.answer || s.model || '', pcSol(s)), el('td', {}, String(q.pts)), el('td', {}, q.type === 'para' ? ['One mark for each point: ' + (s.hits || []).map(h => h[0]).join('; ') + '.', s.reason || ''].filter(Boolean).join(' ') : [s.answer && s.model && s.model !== s.answer ? s.model : '', s.reason || ''].filter(Boolean).join(' · '))); }))),
  ); }
+    if (!m.isConnected) return;   // the learner has left meanwhile
     body.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     // printed like an exam paper: a front page with name lines, instructions and information, then [Total: n] after each question
-    const tag = eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line} · ${eouName}` : ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${pcName(P)} (${P.level === 'hard' ? 'Hard' : 'Normal'})`, doc = eou ? 'Camday ' + eouName : ut ? 'Camday Unit Test' : 'Camday Progress Check';
+    const tag = eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line} · ${eouName}` : ut ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line}` : `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${pcName(P)}${isCp(P.id) ? '' : P.level === 'hard' ? ' (Hard)' : ' (Normal)'}`, doc = eou ? 'Camday ' + eouName : ut ? 'Camday Unit Test' : 'Camday ' + pcKind(P);
     if (!ms && !ut) pcGroups(P.items).forEach(g => { const qe = body.querySelector('#pcq' + g.qn); if (qe) qe.querySelector('.pcqbody').append(el('p', { class: 'pctotal' }, `[Total: ${g.parts.reduce((t, q) => t + q.pts, 0)}]`)); });
     // the front page and the document foot come from CamDocs (web/docs.js): one builder for Check Progress papers and the lesson worksheets
-    const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : 'PROGRESS CHECK', code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · ${pcName(P)} · ${P.level === 'hard' ? 'Hard' : 'Normal'}${ms ? ' · Mark scheme' : ''}`,
+    const front = CamDocs.paperFront({ kind: ms ? (eou ? 'ANSWER KEY' : 'MARK SCHEME') : eou ? eouName.toUpperCase() : ut ? 'UNIT TEST' : pcKind(P).toUpperCase(), code: info.code, title: P.subject, sub: eou ? `Stage ${Core.stageNo(P.stage)} · ${P.line}${pcp ? (P.level === 'hard' ? ' · Hard' : ' · Normal') : ' · End of Unit Test'}${ms ? ' · Answer key' : ''}` : ut ? `Stage ${Core.stageNo(P.stage)} · ${P.line}` : `Stage ${Core.stageNo(P.stage)} · ${pcName(P)}${isCp(P.id) ? (cpWhat(P) ? ' · ' + cpWhat(P) : '') : P.level === 'hard' ? ' · Hard' : ' · Normal'}${ms ? ' · Mark scheme' : ''}`,
       time: ms ? `Maximum mark: ${P.max}` : `${hmk ? Math.round(P.minutes * P.max / (P.max + hmk)) : P.minutes} minutes`, names: !ms, copy,
       box: ms ? [['HOW TO USE THIS MARK SCHEME', ['Award one mark for each marking point, up to the marks shown for the part.', 'Accept answers that mean the same as the answer given, and small spelling mistakes.', 'Answers separated by / are different ways to earn the same mark.']]]
         : young ? [['FOR THE LEARNER', ['Answer all the questions.', 'Write or draw your answers on this paper.', 'You need a pencil, a rubber and coloured pencils.', ...(pcp ? [] : ['A star ★ means: think a little more.'])]], ['FOR THE ADULT', ['You may read the questions aloud. Please do not explain the answers.', `The total mark is ${P.max}. The marks are in brackets [ ]. The answer key is a separate file.`]]]
         : !ut && pcEng(P) ? [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', 'You may not use a dictionary.', 'Check your spelling, capital letters and full stops at the end.']], ['INFORMATION', [...(hmk ? [`The Listening section (${hmk} marks) is not on this paper. Do it on camday.academy: open this paper in the exam room.`] : []), `The total mark for the sections on this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]]
-        : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', eou ? 'Questions are grouped by skill (A, B, C…). The last question in each part, marked ★, is a harder thinking question. Show all your working.' : 'Show your working for any calculation.', ut && !P.calculator ? 'You may use a ruler. Do not use a calculator.' : 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
+        : [['INSTRUCTIONS', ['Answer all the questions.', 'Write your answers in the spaces on the paper.', eou ? 'Questions are grouped by skill (A, B, C…). The last question in each part, marked ★, is a harder thinking question. Show all your working.' : 'Show your working for any calculation.', (ut ? !P.calculator : /^Math/.test(P.subject) && P.number === 1) ? 'You may use a ruler. Do not use a calculator.' : 'You may use a calculator and a ruler.']], ['INFORMATION', [`The total mark for this paper is ${P.max}.`, 'The number of marks for each question or part question is shown in brackets [ ].']]] });
     const foot = CamDocs.paperFoot({ line: `${doc} · ${tag}${ms ? ' · Mark scheme' : ''}`, codeLine: `Code ${info.code} · ${copy}`, code: info.code });
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
@@ -3727,17 +3682,18 @@
     pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`${doc} · ${eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line.split(' · ')[0]}` : tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
     document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
-    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: ut && !pcp ? '#test' : '#pc-' + (pcp ? P.course : pcKey(P)) }, ut && !pcp ? '← Unit Test' : '← All papers'), eou ? el('a', { class: 'btn small', id: 'eouSwap', href: pcp ? (ms ? '#pcd-' : '#pcms-') + P.id : ms ? '#eou' : '#eouk' }, ms ? 'The paper' : 'Answer key') : null,
-      el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { document.body.classList.add('pc-print'); setTimeout(() => { try { window.print(); } catch (e) { } document.body.classList.remove('pc-print'); }, 80); } }, svgI('download', 16), ms ? (eou ? 'Download answer key (PDF)' : 'Download mark scheme (PDF)') : 'Download paper (PDF)'),
+    m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: ut && !pcp ? '#test' : pcp ? '#pc-' + P.course : pcHome(P) }, ut && !pcp ? '← Unit Test' : '← All papers'), eou ? el('a', { class: 'btn small', id: 'eouSwap', href: pcp ? (ms ? '#pcd-' : '#pcms-') + P.id : ms ? '#eou' : '#eouk' }, ms ? 'The paper' : 'Answer key') : null,
+      el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { try { window.print(); } catch (e) { } } }, svgI('download', 16), ms ? (eou ? 'Download answer key (PDF)' : 'Download mark scheme (PDF)') : 'Download paper (PDF)'),
       el('small', { class: 'muted' }, 'Choose "Save as PDF" in the print window.')),
       body);
+    document.body.classList.add('pc-print');   // until the next page: on an iPhone print() comes back before the sheets are drawn, and its own Print button knows no class (PRINT-IOS-01)
     if (eou && !ms) CamDocs.fitFigs(body);   // picture labels print at 9 pt or more, as on the worksheets (young learners read these papers)
   }
   async function viewPcResult(id, n) {
     document.querySelectorAll('.pcpick').forEach(x => x.remove()); const tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main(); let R; try { R = await Backend.paper('result', { id, learnerId: st.id, n: n || undefined }); } catch (x) { return go('pcx-' + id); }
     if (tok !== UI.pcTok || $main() !== m) return;
     const P = R.paper, res = R.result, a = R.attempt;
-    m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: '#pc-' + pcKey(P) }, 'Progress Check'), ` › ${P.title}`));
+    m.append(el('nav', { class: 'crumb2' }, el('a', { href: '#tests' }, 'Tests & exams'), ' › ', el('a', { href: pcHome(P) }, pcKind(P)), ` › ${isCp(P.id) ? P.title.replace(/^Checkpoint /, '') : P.title}`));
     const byQ = pcGroups(P.items).map(g => ({ qn: g.qn, first: g.parts[0], got: g.parts.reduce((t, q) => t + ((res.per[q.id] || {}).pts || 0), 0), max: g.parts.reduce((t, q) => t + q.pts, 0) }));
     const stat = (icon, v, l) => el('div', { class: 'pcstat' }, svgI(icon, 18), el('b', {}, v), el('small', {}, l));
     m.append(el('section', { class: 'pcresult', id: 'pcResult' },
@@ -3748,7 +3704,7 @@
       el('h3', {}, 'Marks by question'), el('div', { class: 'pcqstrip' }, ...byQ.map(x => el('a', { href: '#pcr-' + id, class: 'pcqchip ' + (x.got >= x.max ? 'ok' : x.got > 0 ? 'part' : 'no'), onclick: ev => { ev.preventDefault(); const t = document.getElementById('pcq' + x.qn); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, el('b', {}, `Q${x.qn}`), el('small', {}, `${+x.got.toFixed(1)}/${x.max}`)))),
       el('h3', {}, 'Marks by area'), el('div', { class: 'pcareas' }, ...Object.entries(res.byObj).map(([o, b]) => { const pct = b.max ? b.got / b.max * 100 : 0;
         return el('div', { class: 'pcarea' + (pct < 50 ? ' low' : '') }, el('div', { class: 'pcarea-h' }, el('b', {}, PC_AREA[o] || o), el('small', {}, `${+b.got.toFixed(2)}/${b.max}`)), el('div', { class: 'pcbar' }, el('i', { style: `width:${Math.max(3, pct)}%` }))); })),
-      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit this paper again'), el('a', { class: 'btn small', href: '#pcd-' + id }, 'Download paper'), el('a', { class: 'btn small', href: '#pcms-' + id }, 'Download MS'), el('a', { class: 'btn small', href: '#pc-' + pcKey(P) }, 'All papers'))));
+      el('div', { class: 'btnrow' }, el('a', { class: 'btn small primary', href: '#pcx-' + id }, 'Sit this paper again'), ...(pcHeard(P).length === P.items.length ? [] : [el('a', { class: 'btn small', href: '#pcd-' + id }, 'Download paper'), el('a', { class: 'btn small', href: '#pcms-' + id }, 'Download MS')]), el('a', { class: 'btn small', href: pcHome(P) }, 'All papers'))));
     const boardBox = el('section', { class: 'pcboard', id: 'pcBoard', 'aria-live': 'polite' }, el('h2', {}, 'How you compare'), Loading.skeleton('lines')); m.append(boardBox);
     Backend.paper('board', { id, learnerId: st.id }).then(x => pcBoard(boardBox, x.board, P, st)).catch(() => boardBox.remove());
     const mine = (await pcMine()).filter(x => x.paper === id); if (mine.length > 1) m.append(el('section', { class: 'card', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 8px' }, `Your attempts at this paper (showing attempt ${a.n})`), pcHistory(mine, [P])));
@@ -3764,7 +3720,7 @@
         N.qs[q.id] ? el('span', { class: 'pcsave on' }, '★ Saved for later') : '',
         q.type === 'para' && s.hits ? el('div', { class: 'pcms' }, el('small', {}, s.off ? 'This writing is not about the task, so it gets no marks. Read the task again: what must you write about?' : 'One mark for each point'), el('ul', { class: 'pcpoints' }, ...s.hits.map(([t, h]) => el('li', { class: h ? 'ok' : 'no' }, `${h ? '✓' : '✗'} ${t}`))),
           el('small', {}, 'A model answer'), el('p', { class: 'pcwrote' }, s.model), s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)
-        : el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); },
+        : el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), pcSol(s), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); },
       q => QE.listenDeck({ key: pcAudio(P, q.listen), title: q.listen.title, noSlow: true, lines: (res.scheme[q.id] || {}).lines, canShow: () => true, play: () => Primary.play(pcAudio(P, q.listen)), set: 'Listen again and read the words.' })));
   }
 
@@ -4240,7 +4196,7 @@
       const keys = Core.myCourses().length ? Core.myCourses() : [Core.STAGE];
       const prog = await Promise.all(keys.map(k => Core.courseProgress(k).then(p => [k, p]).catch(() => [k, { lessons: 0, tests: 0, passed: 0, units: 0 }])));
       prog.forEach(([k, p]) => { const W = window.Islands && Islands.world(k), won = p.units > 0 && p.passed >= p.units, pct = Math.round((p.lessons + p.tests) / 2);
-        row.append(frame('badgeCourse' + k, W ? Islands.journeyBadge(W, won) : AtomicIcons.html('palm', { size: 48 }), W ? W.title.replace(/^\w+ Explorers: /, '') : Core.stageLabel(k), `${Core.stageLabel(k)} · ${pct}%`, pct, won)); });
+        row.append(frame('badgeCourse' + k, W ? Islands.journeyBadge(W, won) : Art.svg('palm', 48), W ? W.title.replace(/^\w+ Explorers: /, '') : Core.stageLabel(k), `${Core.stageLabel(k)} · ${pct}%`, pct, won)); });
       const best = bestStreak(st.days);
       [7, 30, 100].forEach(n => row.append(frame('badgeStreak' + n, AtomicIcons.html('flame', { filled: best >= n, size: 48, color: '#E8590C' }), `${n}-day streak`, best >= n ? `Best streak: ${best} days` : `${n - best} days to go`, Math.min(100, Math.round(best / n * 100)), best >= n)));
       const li = Core.levelInfo();
@@ -4411,7 +4367,7 @@
           else if (s.lesson) w.append(el('div', { class: 'lp-lesson' }, ...s.lesson.filter(b => ['hook', 'idea', 'recall', 'method'].includes(b.k)).slice(0, 3).map(b => el('div', { class: 'lp-lb' }, el('b', {}, b.t), ...(b.p || []).slice(0, 3).map(t => el('p', { html: lpMd(t) }))))));
           else w.append(el('p', {}, s.title), s.lv ? el('p', { class: 'muted' }, 'The film did not load here. Open the lesson to try again.') : '');
           w.append(el('div', { class: 'btnrow between', style: 'margin:0' }, el('span', { class: 'muted' }, 'This is the first topic of the course.'),
-            el('button', { type: 'button', class: 'btn gold', id: 'cdOpen', onclick: () => openPreview(g, u.n) }, 'Open this lesson ', el('span', { class: 'arr' }, '→'))));
+            el('button', { type: 'button', class: 'btn gold', id: 'cdOpen', onclick: () => openPreview(g, s.id) }, 'Open this lesson ', el('span', { class: 'arr' }, '→'))));
           panel2.append(w);
         } else if (D2.step === 'practice') {
           const box = el('div', { class: 'lp-prac' }); panel2.append(box);
@@ -4420,7 +4376,7 @@
             QE.renderBody(q, host2, { seed: 'lp' + i, resp: D2.ans[q.id], onChange: r => { D2.ans[q.id] = r; } });
             const chk = () => { let ok = false; try { ok = D2.ans[q.id] != null && !!QE.grade(q, D2.ans[q.id]).ok; } catch (x) { } D2.chk[q.id] = ok; fb.innerHTML = ''; fb.append(el('div', { class: 'lp-fbbox ' + (ok ? 'ok' : 'bad') }, ok ? 'Correct! ' : 'Not quite. ', q.reason && ok ? q.reason : ok ? '' : 'Look again and try once more.')); };
             box.append(el('div', { class: 'card lp-q lp-qopen' }, el('b', { class: 'lp-qp' }, `${i + 1}. ${q.prompt}`), host2, el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn small primary', onclick: chk }, 'Check')), fb)); });
-          box.append(el('button', { type: 'button', class: 'btn gold', style: 'align-self:flex-end', onclick: () => openPreview(g, u.n) }, 'Practise more in the lesson ', el('span', { class: 'arr' }, '→')));
+          box.append(el('button', { type: 'button', class: 'btn gold', style: 'align-self:flex-end', onclick: () => openPreview(g, s.id) }, 'Practise more in the lesson ', el('span', { class: 'arr' }, '→')));
         } else if (D2.step === 'xp') {
           const cur = xps[0], f = x => `media/xp/${x.m.file}-guide`;
           panel2.append(el('div', { class: 'lp-watch', id: 'cdXp' },
@@ -4441,7 +4397,7 @@
     const tile = (n, t, e) => { const b = el('b', { 'data-to': n }, '0'); grid.append(el('div', { class: 'lp-stat' }, el('span', { class: 'lp-sic', 'aria-hidden': 'true' }, (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', 26)) || e), b, el('span', {}, t))); };
     fetch('content/stats.json').then(r => r.json()).then(S => {
       const T = S.total; tile(T.lessons, 'video and picture lessons', '🎬'); tile(T.questions, 'practice questions with feedback', '✏'); tile(T.tests, 'Unit Tests', '📝');
-      tile(T.final_primary, 'Primary end-of-stage test papers', '📚'); tile(T.cp_secondary + T.final_secondary, 'Lower Secondary Checkpoint and end-of-stage papers', '🏆');
+      tile(T.pc, 'Progress Check papers', '📚'); tile(T.cp, 'Checkpoint papers for Stage 6 and Stage 9', '🏆');
       const c = S.courses[g]; if (c) line.textContent = `Cambridge ${lpSubj(g)} Stage ${g % 10 || 10}: ${c.units} units · ${c.lessons} lessons · ${c.questions.toLocaleString('en-GB')} practice questions · ${c.tests} Unit Tests`;
       grid.querySelectorAll('[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('en-GB'); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
     }).catch(() => sec.remove());
@@ -5013,7 +4969,7 @@
   const PAPERS_ON = false;   // past papers paused (10 Dec 2026): tab and #pp-/#ppm- pages hidden; code, tables and files kept
   const PP = PAPERS_ON && window.AtomicPapers ? window.AtomicPapers({ modal, toast, errText: e => errText(e), $main, render: () => render(), go }) : null;
   const ACCOUNT = { staff: viewStaff, teacher: viewStaff, admin: () => viewAdmin && viewAdmin(), school: () => School && School.view() };
-  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, utprint: viewTestPrint, eou: () => viewEou(false), eouk: () => viewEou(true), tests: viewTests, final: viewFinal, checkpoint: viewCheckpoint, level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans, family: () => Family.confirmPage(), sixteen: () => Family.sixteenPage() };
+  const LEARNER = { strengths: viewStrengths, target: viewTarget, review: viewReview, words: viewWords, home: viewHome, unit: viewUnit, test: viewTest, utprint: viewTestPrint, eou: () => viewEou(false), eouk: () => viewEou(true), tests: viewTests, final: viewFinal, checkpoint: () => viewPc(0, true), level: viewLevel, result: viewResult, remedial: viewRemedial, map: viewMap, xp: viewExperiment, profile: viewProfile, topic: viewTopic, bank: viewBank, drill: viewDrill, board: viewBoard, cert: viewCert, settings: viewSettings, plans: viewPlans, family: () => Family.confirmPage(), sixteen: () => Family.sixteenPage() };
   const GUEST_WALL = { board: 'Sign up free to join the leaderboard', cert: 'Sign up free to earn a certificate', result: 'Sign up free to take the Unit Test', remedial: 'Sign up free to take the Unit Test', settings: 'Sign up free to get your own account' };
   let renderSeq = 0;
   // pages of the learner: closed until the child (or, for an old account, a parent) has said yes. What a parent needs stays open
@@ -5042,6 +4998,7 @@
     }
     remindUnfinished(r);
     if (r === 'unit3') { location.replace('#u-3'); return; }
+    if (/^cp[xr]-/.test(r)) { location.replace('#checkpoint'); return; }   // links into the Checkpoint exam room of before 28 Dec 2026
     { const pm = r.match(/^plans(?:-([1-4]))?$/); if (pm) { UI.wizStep = Number(pm[1] || 1); r = 'plans'; } }   // the plans page in steps
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
@@ -5050,12 +5007,12 @@
     if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));
     document.body.classList.toggle('tiny', !!(C && C.unit && C.unit.tiny));   // Stages 1–2: picture lessons, questions read aloud   // Stages 3–4: bigger, simpler question cards
-    if (r !== 'test' && !/^(fx|cpx|chx|pcx)-/.test(r)) UI.testOn = false;
-    document.body.classList.remove('menu-open', 'toc-open');
+    if (r !== 'test' && !/^(fx|chx|pcx)-/.test(r)) UI.testOn = false;
+    document.body.classList.remove('menu-open', 'toc-open', 'pc-print', 'ct-print', 'print-ans');
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
-    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(cpx|cpr)-[A-Z]{1,2}\d$/.test(r) || /^(pcx|pcr|pcd|pcms)-[a-z0-9-]{3,40}(~\d+)?$/.test(r) || /^pc(-\d+)?$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r) || /^contract-\d+$/.test(r);
-    const freeTopic = /^(v|ex|ws|lab)-\d+-1$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r) || /^pc(-\d+)?$/.test(r);   // course pages and the Progress Check list are open to visitors (as a guest)
+    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(pcx|pcr|pcd|pcms)-[a-z0-9-]{3,40}(~\d+)?$/.test(r) || /^(pc(-\d+)?|checkpoint-\d+)$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r) || /^contract-\d+$/.test(r);
+    const freeTopic = /^(v|ex|ws|lab)-(\d+-1|1-0)$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r) || /^(pc|checkpoint)(-\d+)?$/.test(r);   // course pages and the lists of Progress Check and Checkpoint are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
     if (r === 'board' && !LEADERBOARD) { location.replace('#home'); return; }   // old parent-area links
     if (!me && !st && (ACCOUNT[r] || needsLearner)) { if (freeTopic) { Core.startGuest(); st = Core.cur(); } else { location.replace('#signin'); return; } }  // a link into topic 3.1 starts a guest session
@@ -5072,7 +5029,7 @@
     let skel = null; const skT = setTimeout(() => { if (seq !== renderSeq || m.children.length) return; skel = Loading.skeleton(Loading.kindFor(r)); m.append(skel); }, 140);
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
-      const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const cpm = r.match(/^(cpx|cpr)-([A-Z]{1,2}\d)$/); const pcm = r.match(/^(pcx|pcr|pcd|pcms)-([a-z0-9-]{3,40})(?:~(\d+))?$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
+      const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const pcm = r.match(/^(pcx|pcr|pcd|pcms)-([a-z0-9-]{3,40})(?:~(\d+))?$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
       if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('Create an account and choose a plan to open this'));   // a guest preview is the lesson and its practice only
       else if (me && st && needsLearnerPage(r) && Family.gateFor()) Family.gate();
       else if (st && !isGuest() && /^contract-\d+$/.test(r)) await Family.contractPage(r.slice(9));
@@ -5084,9 +5041,9 @@
       else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
-      else if (cpm && st) { if (cpm[1] === 'cpx') await viewCpExam(cpm[2]); else await viewCpResult(cpm[2]); }
       else if (pcm && st) { if (pcm[1] === 'pcx') await viewPcExam(pcm[2]); else if (PCP_ID.test(pcm[2])) await viewPcPaper(pcm[2], pcm[1] === 'pcms'); else if (pcm[1] === 'pcd' || pcm[1] === 'pcms') await viewPcPrint(pcm[2], pcm[1] === 'pcms'); else await viewPcResult(pcm[2], Number(pcm[3]) || 0); }
       else if (/^pc(-\d+)?$/.test(r) && st) await viewPc(Number(r.slice(3)) || 0);
+      else if (/^checkpoint-\d+$/.test(r) && st) await viewPc(Number(r.slice(11)), true);
       else if (/^game-[a-z]+$/.test(r)) await viewGame(r.slice(5));
       else if (chm) { if (chm[1] === 'chl') await viewChList(chm[2]); else if (!st) go('signin'); else if (chm[1] === 'chx') await viewChExam(chm[2], chm[3]); else if (chm[1] === 'chp') await viewChPractice(chm[2], chm[3]); else await viewChResult(chm[2], chm[3]); }
       else if (pm && st) { if (isGuest() && pm[1] !== 'stage') m.append(guestWall('Sign up free to continue')); else if (pm[1] === 'stage') await viewStage(+pm[2]); else if (pm[1] === 'checkout') await viewCheckout(+pm[2]); else if (pm[1] === 'fx') await viewFinalExam(pm[2]); else await viewFinalResult(pm[2]); }
@@ -5095,7 +5052,7 @@
     } catch (e) { console.error(e); if (seq === renderSeq) m.append(el('div', { class: 'banner adv', role: 'alert' }, 'Something went wrong loading this page. ', el('button', { class: 'btn small', type: 'button', onclick: () => render() }, 'Try again'))); }
     clearTimeout(skT); mo.disconnect(); if (skel) { skel.remove(); skel = null; }
     if (seq !== renderSeq) return;
-    if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'checkpoint', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon,#childGate,#sixteen,#familyConfirm')) m.prepend(stageSwitcher());
+    if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon,#childGate,#sixteen,#familyConfirm')) m.prepend(stageSwitcher());
     if (st && !isGuest() && ['home', 'profile', 'settings'].includes(r)) { const fb = Family.banner(); if (fb) m.prepend(fb); }
     document.title = pageTitle(location.hash.slice(1) || r);
     if (st && Family.gateFor()) { const d = document.getElementById('tutorDock'); if (d) d.remove(); } else tutorDock(location.hash.slice(1) || r);
@@ -5111,6 +5068,7 @@
     if (g && Core.STAGES.includes(+g)) return `Camday – Cambridge ${Core.stageLabel(+g)}`;
     if (/^courses-/.test(r)) return PAGE_TITLES.courses;
     const pcs = (r.match(/^pc(?:-(\d+))?$/) || [])[0] ? Number(r.slice(3)) || Core.STAGE : 0; if (pcs) return `End-of-year Progress Check, Cambridge ${Core.subjectOf(pcs)} Stage ${Core.levelOf(pcs)} – Camday`;
+    const cps = r.match(/^checkpoint(?:-(\d+))?$/); if (cps) return cps[1] ? `Checkpoint papers, Cambridge ${Core.subjectOf(+cps[1])} Stage ${Core.levelOf(+cps[1])} – Camday` : 'Checkpoint papers, Stage 6 and Stage 9 – Camday';
     return `Camday – Cambridge ${Core.stageLabel()}`;
   }
   // Tutor Camday: a hint-first helper for the course being studied (server: supabase/functions/tutor). Enrolled learners only,
@@ -5119,7 +5077,7 @@
     const me = Core.S.me, role = me && me.profile && me.profile.role;
     const ok = me && st && !isGuest() && Backend.tutor && !Guard.on && !document.body.classList.contains('exam-mode')
       && ((Core.enrolled(Core.STAGE) && Core.hasTutor()) || Core.S.tester || role === 'admin')   // Tutor Camday: 1-year plan
-      && !/^(test|tests|result|remedial|final|welcome|signin|signup|admin|staff|plans)$|^(fx|fres|cpx|cpr|chx|checkout)-/.test(r);
+      && !/^(test|tests|result|remedial|final|welcome|signin|signup|admin|staff|plans)$|^(fx|fres|chx|checkout)-/.test(r);
     let dock = document.getElementById('tutorDock');
     if (!ok) { if (dock) dock.remove(); return; }
     const sid = /^(v|vw|ex|sp|gr|lab|ws)-\d+-\d+$/.test(r) ? secFromRoute(r) : null, s = sid && Core.sec(sid);

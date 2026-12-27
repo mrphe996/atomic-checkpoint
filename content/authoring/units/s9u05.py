@@ -30,9 +30,9 @@ u.tb("r", "How many electrons does each atom need to gain to fill its outer shel
 u.gd("r", "Which kind of bond forms?", "Bond", [("Atoms share outer electrons", "Covalent"), ("Atoms lose or gain electrons", "Ionic")], extra=["Metallic"])
 u.ex("r", "Explain why Group 18 elements such as neon hardly react.", [("full outer shell", ["full|complete"]), ("stable – no need to gain, lose or share", ["stable|no need|don't need"])],
      "Group 18 atoms already have a full outer shell, a stable arrangement, so they do not need to lose, gain or share electrons.")
-u.mc("r", "Electron shells are also called…", "energy levels", ["nuclei", "groups", "periods"])
-u.mc("r", "Which part of an atom matters most in bonding?", "The outer shell of electrons", ["The neutrons", "The nucleus", "The inner shell"])
-u.mc("r", "Why does sodium react?", "Its outer shell has one electron, so it is not stable", ["It has a full outer shell", "It has no electrons", "It has 8 outer electrons"], d="H")
+u.mc("r", "Electron shells are also called…", "energy levels", ["positive nuclei", "element groups", "element periods"])
+u.mc("r", "Which part of an atom matters most in bonding?", "The outer shell of electrons", ["The neutrons in the nucleus", "The nucleus in the centre", "The inner shells of electrons"])
+u.mc("r", "Why does sodium react?", "Its outer shell has one electron, so it is not stable", ["Its outer shell is full, so it can give electrons away", "It has no electrons at all, so it is not stable", "It has 8 outer electrons, so it has some to spare"], d="H")
 u.mc("r", "Diamond and coal are both carbon but have very different properties. This is because…", "their atoms are bonded and arranged differently", ["one contains no carbon", "they have different nuclei", "coal has no electrons"], d="VH")
 mcs("p", [
     ("Group 18 elements are called…", "noble gases", ["alkali metals", "halogens", "metals"]),
@@ -71,8 +71,8 @@ u.ex("r", "Explain how a water molecule forms using covalent bonds.", [("oxygen 
      "Oxygen has 6 outer electrons and needs 2 more. It shares one pair of electrons with each of two hydrogen atoms, so all three atoms get full outer shells.")
 u.mc("r", "A covalent bond is…", "a shared pair of electrons", ["a lost electron", "a pair of protons", "attraction between ions"])
 u.mc("r", "Covalent bonds form between…", "non-metal atoms", ["metal atoms only", "a metal and a non-metal", "noble gas atoms"])
-u.mc("r", "Why can carbon form four covalent bonds?", "It has four outer electrons to share", ["It has four protons", "It has four shells", "It is a metal"], d="H")
-u.mc("r", "Hydrogen chloride has one covalent bond. Why only one?", "Hydrogen and chlorine each need just one more electron", ["Chlorine has one electron", "Hydrogen has seven electrons", "It is ionic"], d="VH")
+u.mc("r", "Why can carbon form four covalent bonds?", "It has four outer electrons to share", ["It has four protons in its nucleus", "It has four shells of electrons", "It is a metal that gives four electrons"], d="H")
+u.mc("r", "Hydrogen chloride has one covalent bond. Why only one?", "Hydrogen and chlorine each need just one more electron", ["Chlorine has only one electron in its outer shell to share", "Hydrogen has seven electrons, so it needs one more", "It is ionic, so just one electron is transferred"], d="VH")
 mcs("p", [
     ("A group of atoms joined by covalent bonds is a…", "molecule", ["ion", "lattice of ions", "nucleus"]),
     ("In a hydrogen molecule, the two atoms share…", "one pair of electrons", ["two protons", "four electrons", "no electrons"]),
@@ -111,7 +111,7 @@ u.ex("r", "Explain how sodium chloride forms from sodium and chlorine atoms.", [
 u.mc("r", "An ion is…", "an atom that has lost or gained electrons", ["an atom that has lost protons", "a neutral molecule", "a nucleus"])
 u.mc("r", "Metals form … ions.", "positive", ["negative", "neutral", "no"])
 u.mc("r", "An ionic bond is…", "the electrostatic attraction between oppositely charged ions", ["a shared pair of electrons", "attraction between two neutrons", "a magnetic force"], d="H")
-u.mc("r", "Why does magnesium chloride have the formula MgCl₂?", "Magnesium loses two electrons, so it needs two chloride ions", ["Magnesium gains two electrons", "Chlorine loses two electrons", "Magnesium has two protons"], d="VH")
+u.mc("r", "Why does magnesium chloride have the formula MgCl₂?", "Magnesium loses two electrons, so it needs two chloride ions", ["Magnesium gains two electrons, so it needs two chlorine atoms", "Each chlorine atom loses two electrons to a magnesium atom", "Magnesium has two protons, so it can attract two chloride ions"], d="VH")
 mcs("p", [
     ("A positive ion is called a…", "cation", ["anion", "molecule", "neutron"]),
     ("A negative ion is called an…", "anion", ["cation", "atom", "isotope"]),
@@ -127,14 +127,14 @@ mcs("p", [
     ("A magnesium ion has a charge of…", "2+", ["1+", "2−", "1−"]),
     ("An oxide ion, O²⁻, has gained … electrons.", "2", ["1", "6", "8"]),
     ("After forming ions, sodium and chlorine both have…", "full outer shells", ["no electrons", "one outer electron", "seven outer electrons"]),
-    ("The force holding ions together is…", "electrostatic attraction", ["friction", "gravity", "magnetism"]),
+    ("The force holding ions together is…", "electrostatic attraction", ["a shared pair of electrons", "gravity pulling them close", "magnetic attraction of poles"]),
 ])
 u.mt("p", "Match the ion to its charge.", [("Potassium ion", "1+"), ("Calcium ion", "2+"), ("Bromide ion", "1−")])
 u.ms("p", "Select ALL the ionic compounds.", ["Sodium chloride", "Magnesium chloride", "Magnesium oxide"], ["Water", "Methane"])
 u.od("p", "Order the steps in forming magnesium oxide.", ["Magnesium atom loses 2 electrons", "Oxygen atom gains 2 electrons", "Mg²⁺ and O²⁻ ions form", "Opposite charges attract"])
 u.ex("a", "Calcium (2, 8, 8, 2) reacts with fluorine (2, 7). Predict the formula of calcium fluoride and explain it.", [("calcium loses 2 → Ca²⁺", ["ca2|2\\+|loses 2|loses two"]), ("each fluorine gains 1 → F⁻", ["f-|f⁻|gains 1|gains one"]), ("CaF₂", ["caf2|caf₂"])],
      "Calcium loses two electrons to form Ca²⁺. Each fluorine gains one to form F⁻, so two fluoride ions are needed: CaF₂.")
-u.mc("a", "Why does sodium form Na⁺ and not Na⁷⁻?", "Losing one electron is much easier than gaining seven", ["Sodium is a non-metal", "Sodium has seven protons", "Na⁷⁻ is a noble gas"], skill="Reasoning")
+u.mc("a", "Why does sodium form Na⁺ and not Na⁷⁻?", "Losing one electron is much easier than gaining seven", ["Sodium is a non-metal and non-metals form positive ions", "Sodium has seven protons, so it cannot hold seven more electrons", "Na⁷⁻ would be a noble gas that does not react with anything"], skill="Reasoning")
 u.mc("a", "Aluminium (2, 8, 3) forms an ion with charge…", "3+", ["3−", "5−", "1+"], skill="Application")
 u.mc("a", "How many electrons does a sodium ion, Na⁺, have?", "10", ["11", "12", "1"], skill="Application")
 u.stop("chlorine gains one", "Metals form positive ions called…", "cations", ["anions", "molecules", "neutrons"])
@@ -148,7 +148,7 @@ u.gd("r", "Does it conduct electricity?", "Conducts?", [("Graphite", "Yes"), ("D
 u.ex("r", "Explain why graphite is soft and conducts electricity but diamond is hard and does not.", [("diamond: each carbon 4 strong bonds – rigid", ["4|four|rigid|strong"]), ("graphite: 3 bonds, layers slide", ["3|three|layer|slide"]), ("graphite conducts – free electrons", ["electron|conduct|free"])],
      "In diamond, each carbon forms four strong bonds in a rigid network, so it is very hard. In graphite, each carbon bonds to three others in layers that slide, so it is soft, and spare electrons let it conduct.")
 u.mc("r", "Simple molecular substances have…", "low melting and boiling points", ["very high melting points", "giant lattices", "always conduct electricity"])
-u.mc("r", "Ionic compounds have high melting points because…", "strong electrostatic forces hold the ions together", ["their molecules are small", "they share electrons weakly", "they contain no ions"], d="H")
+u.mc("r", "Ionic compounds have high melting points because…", "strong electrostatic forces hold the ions together", ["their molecules are small and tightly packed", "their atoms share electrons and are hard to pull apart", "they contain no ions that could move and break away"], d="H")
 u.mc("r", "Why does salt conduct electricity only when melted or dissolved?", "Only then can the ions move", ["Only then does it have electrons", "Solid salt has no ions", "Water is a metal"], d="H")
 u.mc("r", "A substance melts at 2000 °C and does not conduct when solid or molten. It is most likely…", "giant covalent", ["simple molecular", "ionic", "a metal"], d="VH")
 mcs("p", [
@@ -158,7 +158,7 @@ mcs("p", [
     ("In diamond, each carbon bonds to…", "four other carbons", ["three other carbons", "one other carbon", "no other carbons"]),
     ("In graphite, each carbon bonds to…", "three other carbons", ["four", "one", "six"]),
     ("Sodium chloride forms a giant ionic…", "lattice", ["molecule", "gas", "helix"]),
-    ("Simple molecular substances do not conduct electricity because…", "they have no charged particles that can move", ["they are too hot", "they are metals", "they have free ions"]),
+    ("Simple molecular substances do not conduct electricity because…", "they have no free charged particles", ["they are too hot for a current to flow", "they are made of metal atoms", "they have free ions that block the current"]),
     ("Oxygen, O₂, has a … structure.", "simple molecular", ["giant ionic", "giant covalent", "metallic"]),
     ("Diamond is used in cutting tools because it is…", "very hard", ["soft", "a conductor", "low melting"]),
     ("Graphite is used for electrodes because it…", "conducts electricity", ["is very hard", "is transparent", "dissolves in water"]),
@@ -173,9 +173,9 @@ u.ms("p", "Select ALL the properties of diamond.", ["Very hard", "Very high melt
 u.od("p", "Order from lowest to highest boiling point.", ["Oxygen", "Water", "Sodium chloride"])
 u.ex("a", "Substance X melts at 801 °C, does not conduct when solid, but conducts when molten. Identify its structure and explain.", [("giant ionic", ["ionic"]), ("high melting point – strong forces", ["high|strong"]), ("ions move only when molten", ["ion.*move|move"])],
      "X is giant ionic. Its high melting point shows strong electrostatic forces, and it conducts only when molten because the ions are then free to move.")
-u.mc("a", "Why do simple molecular substances have low boiling points even though their covalent bonds are strong?", "Only the weak forces between molecules must be overcome", ["Their covalent bonds break easily", "They have no bonds", "They are ionic"], skill="Reasoning")
+u.mc("a", "Why do simple molecular substances have low boiling points even though their covalent bonds are strong?", "Only the weak forces between molecules must be overcome", ["Their covalent bonds break easily when they are heated", "There are no bonds inside or between the molecules", "They are ionic, and the forces between their ions are weak"], skill="Reasoning")
 u.mc("a", "Graphene is a single layer of graphite. Which property would you expect?", "It conducts electricity", ["It is a gas", "It is ionic", "It melts at room temperature"], skill="Reasoning")
-u.mc("a", "Why can't diamond conduct electricity?", "All its outer electrons are used in bonds, so none are free", ["It has free ions", "It is a liquid", "It has free electrons"], skill="Reasoning")
+u.mc("a", "Why can't diamond conduct electricity?", "It uses all its outer electrons in bonds, so none are free", ["It has free ions, but they cannot carry a charge", "It is made of small molecules, so no charge can move", "It has free electrons, but they move too slowly to carry charge"], skill="Reasoning")
 u.stop("Bromine boils at just 59 degrees Celsius", "Simple molecular substances have … boiling points.", "low", ["very high", "no", "infinite"])
 u.stop("so it's soft and conducts electricity", "Why is diamond so hard?", "Each carbon bonds strongly to four others", ["It has layers that slide", "It is ionic", "It is a gas"])
 u.stop("because then the ions can move", "Sodium chloride conducts electricity when…", "melted or dissolved", ["solid", "cold", "never"])

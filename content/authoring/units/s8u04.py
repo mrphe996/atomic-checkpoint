@@ -65,8 +65,8 @@ u.gd("r", "Which scientist made each discovery?", "Scientist", [("Discovered ele
 u.gd("r", "Gold foil results: what did each observation show?", "Shows", [("Most alpha particles passed straight through", "Atom is mostly empty space"), ("A few bounced straight back", "Tiny dense nucleus"), ("Some were deflected", "Nucleus is positive")])
 u.ex("r", "Explain why the gold foil results did not support the plum pudding model.", [("plum pudding predicted all particles pass straight through", ["straight through|all pass|expected"]), ("some bounced back / deflected", ["bounce|deflect"]), ("needs a tiny dense positive nucleus", ["nucleus|dense|concentrat"])],
      "The plum pudding model predicted that all alpha particles would pass straight through. Some were deflected and a few bounced back, which needs a tiny, dense, positive nucleus.")
-u.mc("r", "Why do scientists use models of the atom?", "Atoms are far too small to see, so models help explain how they behave", [("Models are the real atom", "No."), ("Atoms are big", "No."), ("To make atoms bigger", "No.")])
-u.mc("r", "In the plum pudding model, electrons were…", "stuck in a positive 'soup'", [("in shells", "Bohr."), ("in a nucleus", "No."), ("a cloud", "Schrödinger.")], d="H")
+u.mc("r", "Why do scientists use models of the atom?", "Atoms are too small to see, so models help us", [("Models are the real atom, seen through a microscope", "No."), ("Atoms are too big to be studied in a laboratory", "No."), ("Models make real atoms bigger, so we can see them", "No.")])
+u.mc("r", "In the plum pudding model, electrons were…", "stuck in a positive 'soup'", [("moving in shells round a nucleus", "Bohr."), ("held together in a small nucleus", "No."), ("a fuzzy cloud round a nucleus", "Schrödinger.")], d="H")
 u.mc("r", "Bohr improved Rutherford's model by suggesting that electrons…", "move in fixed shells", [("are inside the nucleus", "No."), ("are positive", "No."), ("do not exist", "No.")], d="H")
 u.mc("r", "What does the history of the atomic model show about science?", "Models change when new evidence contradicts them.", [("Models never change.", "No."), ("The first idea is always right.", "No."), ("Evidence is not needed.", "No.")], d="VH")
 for p, r, w in [
@@ -92,7 +92,7 @@ u.ms("p", "Select ALL the observations from the gold foil experiment.", ["Most p
 u.od("p", "Order these discoveries by date.", ["Electron (Thomson, 1904 model)", "Nucleus (1911)", "Electron shells (1913)", "Neutron (1932)"], d="H")
 u.ex("a", "* Advanced. Explain why it is useful that scientific models can be changed.", [("new evidence / experiments", ["new evidence|experiment|results"]), ("model improved to explain observations", ["improve|better|explain|accurate"])],
      "New experiments can give evidence the old model cannot explain, so changing the model lets scientists build a more accurate explanation of how atoms behave.")
-u.mc("a", "If atoms were solid balls, what would Rutherford have seen?", "Alpha particles bouncing back or stopping much more often", ["Exactly the same results", "Particles passing through more easily", "The foil disappearing"], skill="Reasoning")
+u.mc("a", "If atoms were solid balls, what would Rutherford have seen?", "Many more particles stopping or bouncing back", ["Exactly the same results with the same gold foil", "Particles passing through the foil much more easily", "The foil disappearing under the stream of particles"], skill="Reasoning")
 u.nm("a", "How many years passed between Dalton's model (1803) and Chadwick's discovery (1932)?", 129, "years")
 u.mc("a", "Why did a few alpha particles bounce straight back?", "They hit or came very close to the tiny positive nucleus and were repelled.", ["They hit electrons.", "They were attracted by the nucleus.", "The foil was too thick."], skill="Reasoning")
 u.stop("negative electrons stuck in a positive 'soup'", "Who suggested the plum pudding model?", "Thomson", ["Dalton", "Rutherford", "Chadwick"])

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="103" viewBox="0 0 545 103" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="103" fill="#fff"/>
+<g transform="translate(2.4 6.4)">
+<rect x="9.6" y="3.6" width="160.8" height="62.4" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="90.0" y="81.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">A</text>
+<rect x="26.4" y="7.2" width="127.2" height="55.2" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="45.6" cy="22.8" r="7.2" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 59.4 45.6 A 13.8 13.8 0 0 0 31.8 45.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="134.4" cy="22.8" r="7.2" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 148.2 45.6 A 13.8 13.8 0 0 0 120.6 45.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="90.0" y="58.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">1972</text>
+<rect x="74.4" y="10.8" width="31.2" height="8.4" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="189.6" y="3.6" width="160.8" height="62.4" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="270.0" y="81.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">B</text>
+<rect x="206.4" y="7.2" width="127.2" height="55.2" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="225.6" cy="22.8" r="7.2" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 239.4 45.6 A 13.8 13.8 0 0 0 211.8 45.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="314.4" cy="22.8" r="7.2" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 328.2 45.6 A 13.8 13.8 0 0 0 300.6 45.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<rect x="254.4" y="50.4" width="31.2" height="8.4" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="369.6" y="3.6" width="160.8" height="62.4" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="450.0" y="81.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">C</text>
+<rect x="386.4" y="7.2" width="127.2" height="55.2" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="405.6" cy="22.8" r="7.2" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 419.4 45.6 A 13.8 13.8 0 0 0 391.8 45.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="494.4" cy="22.8" r="7.2" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 508.2 45.6 A 13.8 13.8 0 0 0 480.6 45.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="450.0" y="58.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">1972</text>
+<rect x="390.0" y="49.2" width="31.2" height="8.4" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="478.8" y="49.2" width="31.2" height="8.4" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+</g>
+</svg>

@@ -92,7 +92,7 @@
   }
 
   /* ---------- 2. maths inside text ---------- */
-  const SKIP = 'input,textarea,select,svg,script,style,.katex,.mt,.notex,.mathprev,.mxin,.mkpad,.mqf,.chip,.tag,code';
+  const SKIP = 'input,textarea,select,svg,script,style,.katex,.mt,.notex,.pcgot,.mathprev,.mxin,.mkpad,.mqf,.chip,.tag,code';
   const FORCE = '[data-maths]';   // a Maths paper shown on any course (Progress Check) is typeset too
   const OK = '.qp,.qctx,.qbody,.opt,.fb,.reason,.hint,.rubric,.match,.order,.grid,.tablewrap,.lblock,.lcheck,.lans,.solx,.mrow,.qdata,table';
   const TOK = /(\d{1,3}(?: \d{3})+(?!\d)|\d+(?:\.\d+)?\u0307?\d*\u0307?)|([A-Za-z]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)|([ \u00a0]+)|([+−\-×÷=<>≤≥≠±()√∛π°\/^])|([\s\S])/g;
@@ -206,8 +206,8 @@
     while (V.length < 3) V.push(null);
     const keys = [
       ['7', '7'], ['8', '8'], ['9', '9'], ['/', '/'], ['(', '('], [')', ')'], ['^2', '^2'], ['⌫', 'BS'],
-      ['4', '4'], ['5', '5'], ['6', '6'], ['*', '*'], ['()/()', '()/()', 4], ['√()', '√()', 1], ['^()', '^()', 1], ['←', 'L'],
-      ['1', '1'], ['2', '2'], ['3', '3'], ['-', '-'], V[0], V[1], V[2], ['→', 'R'],
+      ['4', '4'], ['5', '5'], ['6', '6'], ['*', '*'], ['()/()', '()/()', 4], ['√()', '√()', 1], ['^()', '^()', 1], ['←', 'LEFT'],
+      ['1', '1'], ['2', '2'], ['3', '3'], ['-', '-'], V[0], V[1], V[2], ['→', 'RIGHT'],
       ['0', '0'], ['.', '.'], ['=', '='], ['+', '+'], null, null, null, ['Clear', 'CLR']];
     const pad = document.createElement('div'); pad.className = 'mkpad'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'Maths keypad');
     keys.forEach(k => {
@@ -219,8 +219,8 @@
       b.onmousedown = e => e.preventDefault();
       b.onclick = () => {
         const a = inp.selectionStart != null ? inp.selectionStart : inp.value.length;
-        if (ins === 'L') { inp.focus(); inp.setSelectionRange(Math.max(0, a - 1), Math.max(0, a - 1)); return; }
-        if (ins === 'R') { inp.focus(); inp.setSelectionRange(a + 1, a + 1); return; }
+        if (ins === 'LEFT') { inp.focus(); inp.setSelectionRange(Math.max(0, a - 1), Math.max(0, a - 1)); return; }
+        if (ins === 'RIGHT') { inp.focus(); inp.setSelectionRange(a + 1, a + 1); return; }
         if (ins === 'BS') { const b2 = inp.selectionEnd; if (b2 > a) { inp.value = inp.value.slice(0, a) + inp.value.slice(b2); } else if (a > 0) { inp.value = inp.value.slice(0, a - 1) + inp.value.slice(a); inp.focus(); inp.setSelectionRange(a - 1, a - 1); } fire(); return; }
         if (ins === 'CLR') { inp.value = ''; inp.focus(); fire(); return; }
         put(ins, back);
@@ -323,7 +323,7 @@
       const t = (o.lhs ? o.lhs + ' = ' : '') + rtex(root, true);
       if (K()) { try { K().render('\\displaystyle ' + t, view, { throwOnError: false, strict: 'ignore', output: 'html', trust: c => c.command === '\\htmlData' || c.command === '\\htmlClass' }); } catch (e) { view.textContent = toPlain(root); } }
       else view.textContent = toPlain(root);
-      fld.classList.toggle('empty', !root.length);
+      fld.classList.toggle('empty', !root.length && !o.lhs);   // "y =" stands where "Type your answer" would
       const v = toPlain(root); if (v !== hidden.value) { hidden.value = v; o.onInput && o.onInput(v); }
       sr.textContent = v ? 'Answer: ' + v.replace(/\*/g, ' times ').replace(/\//g, ' over ').replace(/\^/g, ' to the power ').replace(/√/g, ' root ') : '';
     }
@@ -378,7 +378,7 @@
       pr.splice(k, 1, ...keep); cur = { r: pr, i: k + before };
     }
     function key(cmd) {
-      if (cmd === 'L') left(); else if (cmd === 'R') right(); else if (cmd === 'U') vert(false); else if (cmd === 'D') vert(true);
+      if (cmd === 'LEFT') left(); else if (cmd === 'RIGHT') right(); else if (cmd === 'UP') vert(false); else if (cmd === 'DOWN') vert(true);   // whole words: L, R, U and D are letters of formulas (KEY-LETTER-01)
       else if (cmd === 'BS') back();
       else if (cmd === 'CLR') { root.length = 0; cur = { r: root, i: 0 }; }
       else if (cmd === 'FRAC') { const f = { t: 'frac', a: [], b: [] }; cur.r.splice(cur.i, 0, f); cur = { r: f.a, i: 0 }; }
@@ -388,7 +388,7 @@
       index(); draw();
     }
     ta.addEventListener('keydown', e => {
-      const m = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'D', Backspace: 'BS', Home: 'HOME', End: 'END' }[e.key];
+      const m = { ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', ArrowUp: 'UP', ArrowDown: 'DOWN', Backspace: 'BS', Home: 'HOME', End: 'END' }[e.key];
       if (m) { e.preventDefault(); key(m); return; }
       if (e.key === 'Tab' && parents.get(cur.r)) { e.preventDefault(); right(); index(); draw(); }
     });
@@ -413,9 +413,9 @@
     const V = (vars.length ? vars : ['x']).slice(0, 3).map(v => [v, v]); while (V.length < 3) V.push(null);
     const keys = [
       ['7', '7'], ['8', '8'], ['9', '9'], ['÷', '÷'], ['(', '('], [')', ')'], ['^2', 'SQ'], ['⌫', 'BS'],
-      ['4', '4'], ['5', '5'], ['6', '6'], ['×', '×'], ['()/()', 'FRAC'], ['√()', '√'], ['^()', '^'], ['←', 'L'],
-      ['1', '1'], ['2', '2'], ['3', '3'], ['-', '-'], V[0], V[1], V[2], ['→', 'R'],
-      ['0', '0'], ['.', '.'], ['=', '='], ['+', '+'], ['π', 'π'], ['↑', 'U'], ['↓', 'D'], ['Clear', 'CLR']];
+      ['4', '4'], ['5', '5'], ['6', '6'], ['×', '×'], ['()/()', 'FRAC'], ['√()', '√'], ['^()', '^'], ['←', 'LEFT'],
+      ['1', '1'], ['2', '2'], ['3', '3'], ['-', '-'], V[0], V[1], V[2], ['→', 'RIGHT'],
+      ['0', '0'], ['.', '.'], ['=', '='], ['+', '+'], ['π', 'π'], ['↑', 'UP'], ['↓', 'DOWN'], ['Clear', 'CLR']];
     const keyTex = { '^2': 'x^{2}', '^()': 'x^{\\square}', '()/()': '\\frac{\\square}{\\square}', '√()': '\\sqrt{\\square}', '×': '\\times', '÷': '\\div', 'π': '\\pi' };
     const pad = document.createElement('div'); pad.className = 'mkpad'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'Maths keypad');
     keys.forEach(k => {

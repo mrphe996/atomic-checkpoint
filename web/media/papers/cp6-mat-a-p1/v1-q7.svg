@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="311" viewBox="0 0 472 311" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="472" height="311" fill="#fff"/>
+<g transform="translate(-127.6 7.6)">
+<path d="M 159.9 207.6 L 305.4 81.6 L 485.4 207.6 L 351.9 269.1 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<path d="M 330.0 98.8 A 30.0 30.0 0 0 0 328.0 61.9" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="305.4" y1="81.6" x2="378.1" y2="18.6" stroke="#222222" stroke-width="1.68"/>
+<text x="390.2" y="17.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">E</text>
+<text x="294.9" y="71.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">C</text>
+<text x="360.9" y="84.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">82°</text>
+<text x="542.4" y="87.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+<text x="144.9" y="212.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="435.9" y="207.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">?</text>
+<text x="500.4" y="212.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<text x="347.4" y="249.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">136°</text>
+<text x="351.9" y="288.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">D</text>
+</g>
+</svg>

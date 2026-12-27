@@ -147,7 +147,9 @@
 
   /* ---------------------------------------------------------------- drag and drop on an svg; or tap a thing, then tap its place; or keys: Enter, Tab to the place, Enter (the arrow keys move what is held) */
   function dragKit(svg, api) {
-    const targets = []; let held = null, spots = [];
+    const targets = []; let held = null, spots = [], mine = false;
+    // the click that ends a tap on a thing is the thing's own: a place may lie under the finger by then, and an older Chromium (143) sends the click there without a count, as a screen reader does (XP-CLICK-01)
+    svg.addEventListener('pointerdown', () => { mine = false; }, true); svg.addEventListener('click', e => { if (mine) e.stopPropagation(); mine = false; }, true);
     const glow = (id, ...c) => S('filter', { id, x: '-30%', y: '-30%', width: '160%', height: '160%' }, ...c.map(([d, f]) => S('feDropShadow', { dx: 0, dy: 0, stdDeviation: d, 'flood-color': f })));
     svg.append(S('defs', {}, glow('xpGlow', [4, '#F3BF69'], [1.5, '#C48A2C']), glow('xpHalo', [.5, '#fff'], [1, '#fff']), glow('xpFocus', [1.5, '#0149AF'], [1.5, '#0149AF'], [1, '#F3BF69'], [3, '#F3BF69'])), S('style', {}, '.xp-tap:focus-visible{filter:url(#xpFocus)}'));   // Safari draws no drop-shadow() of the style sheet on parts of a picture (XP-SAFARI-02)
     const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
@@ -172,7 +174,7 @@
       });
       g.addEventListener('pointerup', e => {
         if (!start) return; const p = pt(e); start = null; g.classList.remove('xp-lift'); lit(null);
-        if (!moved) { it.at = [e.clientX, e.clientY]; if (!it.tap || it.tap() === false) choose(it); return; }
+        if (!moved) { mine = true; it.at = [e.clientX, e.clientY]; if (!it.tap || it.tap() === false) choose(it); return; }
         const t = hit(p.x, p.y, it); if (t) dropOn(it, t); else it.back();
       });
       g.addEventListener('pointercancel', () => { if (!start) return; start = null; g.classList.remove('xp-lift'); lit(null); if (moved) it.back(); });   // the phone takes the finger away: a pinch, a call
@@ -202,8 +204,8 @@
       let down = false;
       a.addEventListener('pointerdown', () => { down = true; });
       a.addEventListener('mousedown', e => { if (!down) e.preventDefault(); });   // Safari: the mouse events of the tap that picked the thing up come to the place that now lies over it; the focus would carry the thing away
-      a.addEventListener('click', async e => { if (!down && e.detail) return; const r = held.g.getBoundingClientRect(), from = held.at || [-99, -99]; if (down && (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom || Math.hypot(e.clientX - from[0], e.clientY - from[1]) <= 12)) return choose(held);   // a second tap on the thing, or where it was picked up (a finger beside it counts too): put down as it was
-        const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: the end of the tap that picked the thing up
+      a.addEventListener('click', async e => { const r = held.g.getBoundingClientRect(), from = held.at || [-99, -99]; if (down && (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom || Math.hypot(e.clientX - from[0], e.clientY - from[1]) <= 12)) return choose(held);   // a second tap on the thing, or where it was picked up (a finger beside it counts too): put down as it was
+        const p = down && pt(e), it = free(); await tween(it, p ? [p.x, p.y] : mid, 150); dropOn(it, t); });   // not down: a screen reader
       a.addEventListener('focus', () => { if (!down) held.place(...mid); }); a.addEventListener('keydown', e => keys(e, () => rest(free())));
       return a;
     }

@@ -50,12 +50,9 @@ DROP = {
  "1.3": ["u1s3p14", "u1s3p11", "u1s3p09"],              # three more 'symbol → meaning' recalls (p02, p03 remain)
  "1.4": ["u1s4p01", "u1s4p18", "u1s4p16"],              # ICT acronym, Dubai share trivia, food technology (p11 asks the same idea)
 }
-SURVEY = {"kind": "barchart", "labels": ["Physics", "Chemistry", "Biology", "Astronomy", "Weather"], "values": [32, 24, 46, 58, 20], "ymax": 60, "step": 10,
-          "ylabel": "Number of pupils", "xlabel": "Favourite area of science"}
-HEAT = {"kind": "linegraph", "x": {"min": 0, "max": 10, "step": 2, "label": "Heating time (min)"}, "y": {"min": 20, "max": 100, "step": 20, "label": "Temperature of water (°C)"},
-        "series": [{"pts": [[0, 22], [2, 38], [4, 53], [6, 68], [8, 82], [10, 95]]}]}
-CO2 = {"kind": "linegraph", "x": {"min": 1960, "max": 2020, "step": 10, "label": "Year"}, "y": {"min": 300, "max": 420, "step": 20, "label": "CO2 in air (parts per million)"},
-       "series": [{"pts": [[1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414]]}]}
+SURVEY = {"kind": "barchart", "labels": ["Physics", "Chemistry", "Biology", "Astronomy", "Weather"], "values": [32, 24, 46, 58, 20], "ymax": 60, "step": 4, "ylabel": "Number of pupils", "xlabel": "Favourite area of science"}
+HEAT = {"kind": "linegraph", "x": {"min": 0, "max": 10, "step": 2, "label": "Heating time (min)"}, "y": {"min": 20, "max": 100, "step": 5, "label": "Temperature of water (°C)"}, "series": [{"pts": [[0, 22], [2, 38], [4, 53], [6, 68], [8, 82], [10, 95]]}]}
+CO2 = {"kind": "linegraph", "x": {"min": 1950, "max": 2020, "step": 10, "label": "Year"}, "y": {"min": 300, "max": 420, "step": 20, "label": "CO₂ in air (parts per million)"}, "series": [{"pts": [[1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414]], "names": ["317", "326", "339", "354", "370", "390", "414"]}]}
 NEW_PRAC = {
  "1.1": [
   mc("u1s1p21", "M", "O1", "The bar chart shows the favourite area of science of 180 pupils. Which area was chosen by the most pupils?", "Astronomy",

@@ -39,9 +39,9 @@ mcs("p", [
     ("Mass is measured with a…", "balance", ["ruler", "measuring cylinder", "thermometer"], "O1"),
     ("Volume of a cuboid =", "length × width × height", ["length + width + height", "mass ÷ density", "length × width"], "O1"),
     ("Measurements that are consistent when repeated are…", "precise", ["accurate", "anomalous", "biased"], "O1"),
-    ("Industries use density to…", "identify substances and check purity", ["measure temperature", "find speed", "count atoms"]),
+    ("Industries use density to…", "identify substances and check purity", ["measure the temperature inside machines", "find the speed of their machines", "count the atoms in a substance"]),
     ("A high density means a lot of mass in…", "a small volume", ["a large volume", "no volume", "a gas"]),
-    ("Icebergs are made of…", "fresh water ice", ["salt", "rock", "glass"]),
+    ("Icebergs are made of…", "fresh water ice", ["frozen salt water", "snow-covered rock", "clear glass"]),
     ("Most of an iceberg is…", "below the surface", ["above the surface", "in the air", "on land"]),
     ("1 cm³ of water has a mass of about…", "1 g", ["10 g", "0.1 g", "100 g"]),
     ("If the water rises from 30 cm³ to 45 cm³, the object's volume is…", "15 cm³", ["75 cm³", "45 cm³", "30 cm³"], "O1"),
@@ -57,8 +57,8 @@ u.nm("a", "Gold has a density of 19.3 g/cm³. What is the mass of a 2 cm³ gold 
 u.nm("a", "Aluminium has a density of 2.7 g/cm³. What volume does 54 g of aluminium have?", 20, "cm³")
 u.ex("a", "A 'gold' ring has a mass of 24 g and a volume of 2 cm³. Gold's density is 19.3 g/cm³. Is it pure gold? Explain.", [("density = 24 ÷ 2 = 12 g/cm³", ["12"]), ("lower than 19.3 – not pure gold", ["not|lower|less"])],
      "Its density is 24 ÷ 2 = 12 g/cm³, which is much lower than 19.3 g/cm³, so it is not pure gold.")
-u.mc("a", "Why does the displacement method work for irregular objects?", "The object pushes aside a volume of water equal to its own volume", ["The object absorbs the water", "Water has no volume", "It measures mass"], o="O1", skill="Reasoning")
-u.stop("Why do they float?", "Icebergs are made of…", "fresh water ice", ["salt", "rock", "glass"])
+u.mc("a", "Why does the displacement method work for irregular objects?", "The object pushes aside a volume of water equal to its own volume", ["The object absorbs a volume of water equal to its own volume", "The water has no volume of its own, so the scale shows only the object", "The rise of the water measures the mass of the object"], o="O1", skill="Reasoning")
+u.stop("Why do they float?", "Icebergs are made of…", "fresh water ice", ["frozen salt water", "snow-covered rock", "clear glass"])
 u.stop("the key's volume is 10 cubic centimetres", "The displacement method finds the … of an irregular object.", "volume", ["mass", "density", "temperature"], o="O1")
 u.stop("more mass is packed into the same volume", "Stone is heavier than feathers in the same box because it has a higher…", "density", ["volume", "temperature", "speed"])
 u.stop("has a density of 11.3 grams per cubic centimetre", "Density equals…", "mass ÷ volume", ["volume ÷ mass", "mass × volume", "mass + volume"])
@@ -72,7 +72,7 @@ u.ex("r", "Use the particle model to explain why gases have a much lower density
      "In a gas the particles are far apart, but in a solid they are tightly packed. So a gas has much less mass in the same volume, giving it a lower density.")
 u.mc("r", "Why is pumice much less dense than granite?", "It is full of air holes", ["It is made of metal", "It is hotter", "It has heavier atoms"])
 u.mc("r", "When air is heated, it…", "expands and becomes less dense", ["contracts and becomes denser", "gets heavier", "stops moving"])
-u.mc("r", "How does a hot-air balloon rise?", "The hot air inside is less dense than the cooler air outside", ["Hot air is heavier", "The basket pushes it up", "The burner adds helium"], d="H")
+u.mc("r", "How does a hot-air balloon rise?", "The hot air inside is less dense than the cooler air outside", ["The hot air inside is heavier than the cooler air outside", "The basket pushes the balloon up when the burner is lit", "The burner adds helium, which is less dense than the air outside"], d="H")
 u.mc("r", "Metals are generally … than non-metals.", "denser", ["less dense", "lighter for the same volume", "more gaseous"], d="VH")
 mcs("p", [
     ("Liquid particles can…", "move past each other", ["only vibrate in place", "move far apart freely", "not move"]),
@@ -86,7 +86,7 @@ mcs("p", [
     ("Which is usually the least dense?", "A gas", ["A solid", "A liquid", "A metal"]),
     ("Which has the highest density?", "Lead", ["Air", "Water", "Cork"]),
     ("Expanding means taking up…", "more space", ["less space", "no space", "less mass"]),
-    ("Pumice forms from…", "lava with gas bubbles", ["sand", "seashells", "ice"]),
+    ("Pumice forms from…", "lava with gas bubbles", ["sand pressed into rock", "crushed seashells", "old ice and snow"]),
     ("A balloon of hot air has … mass than the same volume of cold air.", "less", ["more", "the same", "double the"]),
     ("Particles in a hot gas move…", "faster and spread out", ["slower", "closer together", "not at all"]),
     ("In a room, warm air collects…", "near the ceiling", ["near the floor", "in the middle only", "outside"]),
@@ -97,7 +97,7 @@ u.od("p", "Order from most to least dense.", ["Iron", "Water", "Cooking oil", "A
 u.ex("a", "Explain how a convection-driven sea breeze forms on a sunny afternoon.", [("land heats faster than sea", ["land.*(heat|warm)|faster"]), ("warm air over land rises – less dense", ["rise|less dense"]), ("cooler denser air from sea moves in", ["cool|sea|moves in|replace"])],
      "The land heats up faster than the sea. Air above the land warms, expands, becomes less dense and rises. Cooler, denser air from over the sea moves in to replace it.")
 u.nm("a", "1 m³ of air at 20 °C has a mass of 1.2 kg. What is its density in kg/m³?", 1.2, "kg/m³")
-u.mc("a", "Why are aircraft parts often made of aluminium rather than steel?", "Aluminium is less dense, so parts are lighter for the same size", ["Aluminium is denser", "Steel floats", "Aluminium is a gas"], skill="Application")
+u.mc("a", "Why are aircraft parts often made of aluminium rather than steel?", "Aluminium is less dense, so parts of the same size are lighter", ["Aluminium is denser, so parts of the same size are much stronger", "Steel has the same density, but it costs more than aluminium", "Aluminium has air inside it, so parts made of it float in the air"], skill="Application")
 u.mc("a", "A metal rod is heated and expands. Its mass stays the same. Its density…", "decreases", ["increases", "stays the same", "becomes zero"], skill="Reasoning")
 u.stop("so gases have the lowest density", "Which is usually the densest?", "A solid", ["A gas", "A liquid", "Air"])
 u.stop("Metals are generally denser than non-metals", "Pumice is less dense than granite because it has…", "air holes", ["more metal", "heavier atoms", "no particles"])

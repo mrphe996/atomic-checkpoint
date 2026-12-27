@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="156" viewBox="0 0 448 156" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="448" height="156" fill="#fff"/>
+<g transform="translate(-24.6 10.1)">
+<rect x="69.1" y="23.5" width="391.2" height="12.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="69.1" y="12.7" width="39.6" height="33.6" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="69.1" y="91.9" width="391.2" height="12.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="69.1" y="81.1" width="39.6" height="33.6" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="180.7" cy="29.5" r="5.4" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="264.7" cy="29.5" r="5.4" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="348.7" cy="29.5" r="5.4" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="180.7" cy="97.9" r="5.4" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="264.7" cy="97.9" r="5.4" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="348.7" cy="97.9" r="5.4" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="180.7" y="13.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">P</text>
+<text x="264.7" y="13.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Q</text>
+<text x="348.7" y="13.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">R</text>
+<text x="41.5" y="33.1" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">J</text>
+<text x="180.7" y="82.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">P</text>
+<text x="264.7" y="82.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Q</text>
+<text x="348.7" y="82.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">R</text>
+<text x="41.5" y="101.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">K</text>
+<text x="88.3" y="131.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">heated end</text>
+<text x="312.7" y="130.1" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Dots show identical drops of wax.</text>
+</g>
+</svg>

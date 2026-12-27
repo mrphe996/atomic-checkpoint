@@ -43,7 +43,7 @@ BUS = {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Tim
        "series": [{"pts": [[0, 0], [20, 10], [30, 10], [50, 25], [60, 25]], "label": "bus"}]}
 TWO = {"kind": "linegraph", "x": {"min": 0, "max": 20, "step": 5, "label": "Time (s)"}, "y": {"min": 0, "max": 100, "step": 20, "label": "Distance (m)"},
        "series": [{"pts": [[0, 0], [20, 100]], "label": "runner A"}, {"pts": [[0, 0], [20, 60]], "label": "runner B"}]}
-SPEEDS = {"kind": "barchart", "labels": ["walking", "cycling", "car in town", "cheetah"], "values": [1.5, 5, 13, 30], "ymax": 35, "step": 5, "ylabel": "Typical speed (m/s)"}
+SPEEDS = {"kind": "barchart", "labels": ["walking: 1.5", "cycling: 5", "car in town: 13", "cheetah: 30"], "values": [1.5, 5, 13, 30], "ymax": 35, "step": 5, "ylabel": "Typical speed (m/s)"}
 NEW_PRAC = {
  "8.1": [
   nm("s8u08s1p21", "M", "O1", "Use the bar chart. How many times faster than walking is the car in town (to the nearest whole number)?", 9, "", tol=0.5, units=[""], fig=SPEEDS, skill="Data"),

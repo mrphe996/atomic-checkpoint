@@ -34,7 +34,7 @@ NEW_STOPS = {
 
 DROP = {"12.1": ["s8u12s1p07", "s8u12s1p01"], "12.2": ["s8u12s2p01", "s8u12s2p06", "s8u12s2p10"], "12.3": ["s8u12s3p02", "s8u12s3p04"]}
 
-MIX = {"kind": "barchart", "labels": ["coal", "gas", "nuclear", "hydro", "wind", "solar"], "values": [36, 23, 9, 14, 8, 6], "ymax": 40, "step": 10, "ylabel": "Approximate share of world electricity, 2023 (%)"}
+MIX = {"kind": "barchart", "labels": ["coal", "gas", "nuclear", "hydro", "wind", "solar"], "values": [36, 23, 9, 14, 8, 6], "ymax": 36, "step": 2, "ylabel": "Approximate share of world electricity, 2023 (%)"}
 DAY = {"kind": "linegraph", "x": {"min": 0, "max": 24, "step": 4, "label": "Time of day (h)"}, "y": {"min": 0, "max": 5, "step": 1, "label": "Power from a home solar panel (kW)"},
        "series": [{"pts": [[0, 0], [6, 0], [8, 1], [10, 3], [12, 4], [14, 3.6], [16, 2], [18, 0.5], [20, 0], [24, 0]], "label": "sunny day"}]}
 NEW_PRAC = {
@@ -47,7 +47,7 @@ NEW_PRAC = {
  ],
  "12.2": [
   nm("s8u12s2p21", "M", "O2", "Use the chart. What percentage of the world's electricity comes from fossil fuels (coal + gas)?", 59, "%", tol=0, units=["%"], fig=MIX, skill="Data"),
-  mc("s8u12s2p22", "H", "O2", "Use the CO₂ chart. A town switches its electricity from coal to gas. What happens to the CO₂ released per kWh?", "It falls by about 330 g, but gas still releases a lot", [("It falls to almost zero", "Gas is still a fossil fuel."), ("It goes up", "Gas releases less than coal."), ("It stays the same", "The values are different.")], fig=CO2, skill="Data"),
+  mc("s8u12s2p22", "H", "O2", "Use the CO₂ chart. A town switches its electricity from coal to gas. What happens to the CO₂ released per kWh?", "It falls by about 330 g", [("It falls to almost nothing", "Gas is still a fossil fuel."), ("It goes up by about 330 g", "Gas releases less than coal."), ("It stays the same", "The values are different.")], fig=CO2, skill="Data"),
   ex("s8u12s2p23", "H", "O2", "Give ONE advantage and ONE disadvantage of nuclear power.",
      [("advantage: very little CO₂ / lots of energy from small fuel / reliable", ["little (co2|carbon)|low carbon|no co2|lots of energy|reliable|constant"]), ("disadvantage: radioactive waste / accident risk / mining damage", ["radioactive|waste|accident|chernobyl|mining|expensive"])],
      "Advantage: it releases very little carbon dioxide and gives a reliable supply. Disadvantage: it produces radioactive waste that must be stored safely for a very long time."),

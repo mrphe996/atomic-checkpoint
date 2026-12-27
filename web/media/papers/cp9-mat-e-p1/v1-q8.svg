@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="220" viewBox="0 0 242 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="242" height="220" fill="#fff"/>
+<g transform="translate(-216.8 5.5)">
+<path d="M 316.5 27.0 L 252.0 193.5 L 423.0 193.5 Z" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="252.0" y1="193.5" x2="331.2" y2="141.6" stroke="#222222" stroke-width="1.8199999999999998"/>
+<line x1="423.0" y1="193.5" x2="331.2" y2="141.6" stroke="#222222" stroke-width="1.8199999999999998"/>
+<text x="316.5" y="19.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="234.0" y="199.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<text x="441.0" y="199.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">C</text>
+<text x="331.5" y="132.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">I</text>
+</g>
+</svg>

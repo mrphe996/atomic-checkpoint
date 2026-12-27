@@ -42,9 +42,8 @@ DROP = {"10.1": ["u10s1p01", "u10s1p04", "u10s1p16"], "10.2": ["u10s2p02", "u10s
 
 SPRING = {"kind": "linegraph", "x": {"min": 0, "max": 6, "step": 1, "label": "Force (N)"}, "y": {"min": 0, "max": 12, "step": 2, "label": "Extension (cm)"},
           "series": [{"pts": [[0, 0], [1, 2], [2, 4], [3, 6], [4, 8], [5, 10]], "label": "spring"}]}
-WGT = {"kind": "barchart", "labels": ["Moon", "Mars", "Venus", "Earth", "Jupiter"], "values": [1.6, 3.7, 8.9, 9.8, 23.1], "ymax": 25, "step": 5, "ylabel": "Weight of 1 kg (N)", "xlabel": "World"}
-CONE = {"kind": "linegraph", "x": {"min": 0, "max": 500, "step": 100, "label": "Area of parachute (cm²)"}, "y": {"min": 0, "max": 4, "step": 1, "label": "Time to fall 2 m (s)"},
-        "series": [{"pts": [[0, 0.7], [100, 1.3], [200, 1.9], [300, 2.4], [400, 2.8], [500, 3.2]], "label": "toy parachute"}]}
+WGT = {"kind": "barchart", "labels": ["Moon: 1.6", "Mars: 3.7", "Venus: 8.9", "Earth: 9.8", "Jupiter: 23.1"], "values": [1.6, 3.7, 8.9, 9.8, 23.1], "ymax": 25, "step": 5, "ylabel": "Weight of 1 kg (N)", "xlabel": "World"}
+CONE = {"kind": "linegraph", "x": {"min": 0, "max": 500, "step": 100, "label": "Area of parachute (cm²)"}, "y": {"min": 0, "max": 4, "step": 0.2, "label": "Time to fall 2 m (s)"}, "series": [{"pts": [[0, 0.7], [100, 1.3], [200, 1.9], [300, 2.4], [400, 2.8], [500, 3.2]], "label": "toy parachute"}]}
 NEW_PRAC = {
  "10.1": [
   nm("u10s1p21", "M", "O1", "A force meter's spring is tested. Use the graph. What is the extension when the force is 3 N?", 6, "cm", tol=0.2, units=["cm"], fig=SPRING, skill="Data"),

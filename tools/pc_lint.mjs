@@ -1,11 +1,11 @@
-// node tools/pc_lint.mjs <prefix> [--all-stages]   e.g. sci7, mat7, sci9
+// node tools/pc_lint.mjs <prefix> [--all-stages]   e.g. sci7, mat7, sci9; Checkpoint papers: cp6-mat, cp9-sci
 // Cheap checks that cost an agent many tokens in Stage 8 (see docs/camday-knowledge/experience/mistakes.jsonl):
 //   STAGE    words from a later stage in a lead, prompt or model (stage-limits.json) – a warning for QA to judge
 //   PATTERN  marking regexes that break on decimals ("[^.]{" stops at 1.5) or block "X is right that…, but…"
 //   NUMFORM  a number answer that scores 0 when typed as a sentence or after its working – a right answer marked wrong
 //   CONTEXT  two questions in different papers sharing rare content words (same setting) – compared across all stages
 // Prints one line per finding; exit code 1 only for PATTERN problems (a right model answer fails its own pattern).
-import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { expand } from './pc_points.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), require = createRequire(import.meta.url);
 const PC = require(path.join(ROOT, 'shared/paper-core.js')), DIR = path.join(ROOT, 'content/private/pc2/papers');
 const LIMITS = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/camday-knowledge/standards/stage-limits.json'), 'utf8'));
@@ -63,7 +63,7 @@ export function contextPairs(papers, minShared = 3) {   // papers: [{id, qs: [{q
     const shared = [...Q[i].w].filter(w => Q[j].w.has(w)); if (shared.length >= minShared) out.push({ a: `${Q[i].id} Q${Q[i].qn}`, b: `${Q[j].id} Q${Q[j].qn}`, shared }); }
   return out.sort((x, y) => y.shared.length - x.shared.length);
 }
-function load(f) { const P = PC.parse(fs.readFileSync(f, 'utf8')), qs = new Map();
+function load(f) { const src = fs.readFileSync(f, 'utf8'), P = PC.parse(/^paper: cp/.test(src) ? expand(src) : src), qs = new Map();
   P.items.forEach(it => { const q = qs.get(it.qn) || { qn: it.qn, text: '', model: '', pats: [] }; q.text += ' ' + (it.lead || '') + ' ' + (it.prompt || '') + ' ' + (it.cap || ''); q.model += ' ' + (it.model || '') + ' ' + (it.reason || '');
     const re = [].concat((it.accept || []).filter(a => typeof a === 'string' && a.startsWith('/')), (it.rubric || []).flatMap(r => r.kw || []), (it.blanks || []).flat().filter(a => typeof a === 'string' && a.startsWith('/')));
     re.forEach(a => q.pats.push([it.id, a, it.model || '', it.type === 'explain']));
@@ -73,8 +73,8 @@ function load(f) { const P = PC.parse(fs.readFileSync(f, 'utf8')), qs = new Map(
 
 if (process.argv[1] && process.argv[1].endsWith('pc_lint.mjs')) {
   const pre = process.argv[2]; if (!pre) { console.log('usage: node tools/pc_lint.mjs <prefix e.g. sci7>'); process.exit(2); }
-  const subj = pre.slice(0, 3), all = fs.readdirSync(DIR).filter(f => f.endsWith('.paper.txt')).map(f => { try { return load(path.join(DIR, f)); } catch (e) { console.log(`SKIP    ${f}: does not parse yet (${String(e.message).slice(0, 60)})`); return null; } }).filter(Boolean);   // another writer may be mid-edit
-  const mine = all.filter(p => p.id.startsWith(pre)), pool = all.filter(p => p.id.startsWith(subj));   // contexts are compared across stages of one subject
+  const cp = pre.startsWith('cp'), dir = cp ? path.join(ROOT, 'content/private/cp/txt') : DIR, sub3 = id => id.slice(cp ? 4 : 0, cp ? 7 : 3), subj = sub3(pre), all = fs.readdirSync(dir).filter(f => f.endsWith('.paper.txt')).map(f => { try { return load(path.join(dir, f)); } catch (e) { console.log(`SKIP    ${f}: does not parse yet (${String(e.message).slice(0, 60)})`); return null; } }).filter(Boolean);   // another writer may be mid-edit
+  const mine = all.filter(p => p.id.startsWith(pre)), pool = all.filter(p => sub3(p.id) === subj);   // contexts are compared across stages of one subject
   let bugs = 0;
   for (const p of mine) {
     const lim = (LIMITS[subj] || {})[String(p.stage % 10)] || [];

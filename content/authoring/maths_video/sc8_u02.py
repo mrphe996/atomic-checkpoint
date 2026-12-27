@@ -94,7 +94,8 @@ QS["2.3"] = {
     # strict: "A negative" is one letter from "O negative" and used to pass as a slip (LETTER-LABEL-01)
     "s8u02v3k7": fill("s8u02v3k7q", O, "Which blood group do doctors use in an emergency, before they know the patient's group? Type the letter and the sign.", ["O negative", "O-", "O−", "O neg", "type O negative", "O negative blood", "/^\\s*(?:it is |it's )?(?:the )?(?:blood )?(?:group |type )?(?:o(?: blood)?[\\s-]*(?:rh(?:esus)?[\\s-]*)?\\(?(?:negative|negativ|neg|minus|[-−–])\\)?|negative o)(?:\\s*blood)?\\s*\\.?\\s*$/i"],
                       "Its red cells carry none of the markers: no A, no B, no plus.", "O negative red cells may be used in emergencies. Compatibility checks still matter.",
-                      mis=[(["AB positive", "AB+"], "People with AB positive can receive every group. Which group can be given to everybody?")], strict=True),
+                      mis=[(["AB positive", "AB+"], "People with AB positive can receive every group. Which group can be given to everybody?")], strict=True,
+                      one=[[r"\+|\b(?:plus|pos(?:itive)?)\b", r"[-−–](?![a-z])|\b(?:minus|neg(?:ativ|ative)?)\b"], [r"\b[o0]\b", r"\bab\b", r"\bb\b", r"\ba\b(?=\s*(?:[-+−–(,&/=]|$|rh|pos|neg|plus|minus|(?:or|and|is|are|to|becomes?|turns?|means)\b))"]]),   # one sign and one letter: "O positive is O negative" names two groups, and the learner is asked which one is meant (TWO-ANSWERS-01)
 }
 
 

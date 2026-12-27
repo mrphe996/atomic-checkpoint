@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="200" viewBox="0 0 560 200" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="200" fill="#fff"/>
+<rect x="40.0" y="30.0" width="130.0" height="130.0" rx="0" fill="#AEB8C6" stroke="#222222" stroke-width="2"/>
+<rect x="64.0" y="54.0" width="82.0" height="82.0" rx="0" fill="#F6FAFF" stroke="#222222" stroke-width="1.6"/>
+<text x="105.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">air</text>
+<line x1="170.0" y1="60.0" x2="200.0" y2="60.0" stroke="#222222" stroke-width="1.2"/>
+<text x="206.0" y="58.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">metal cube (cut open)</text>
+<text x="206.0" y="82.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">mass 180 g</text>
+<text x="206.0" y="104.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">volume outside 80 cm³</text>
+<rect x="404.0" y="46.0" width="65.0" height="65.0" rx="0" fill="#AEB8C6" stroke="#222222" stroke-width="2"/>
+<text x="436.0" y="135.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">solid piece</text>
+<text x="436.0" y="157.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">mass 30 g</text>
+<text x="436.0" y="179.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">volume 10 cm³</text>
+</svg>

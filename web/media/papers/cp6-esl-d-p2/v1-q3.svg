@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="133" viewBox="0 0 545 133" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="133" fill="#fff"/>
+<rect x="12.0" y="10.0" width="161.0" height="92.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="92.5" y="123.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">A</text>
+<text x="92.5" y="49.5" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">SUN</text>
+<text x="92.5" y="88.4" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">4B</text>
+<rect x="192.0" y="10.0" width="161.0" height="92.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="272.5" y="123.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">B</text>
+<text x="272.5" y="49.5" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">MOON</text>
+<text x="272.5" y="88.4" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">4D</text>
+<rect x="372.0" y="10.0" width="161.0" height="92.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="452.5" y="123.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">C</text>
+<text x="452.5" y="49.5" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">MOON</text>
+<text x="452.5" y="88.4" fill="#222222" stroke="none" text-anchor="middle" font-size="36" font-weight="400">4B</text>
+</svg>

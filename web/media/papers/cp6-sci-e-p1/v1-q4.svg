@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="214" viewBox="0 0 430 214" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="430" height="214" fill="#fff"/>
+<path d="M 14.0 42.0 L 416.0 190.0 L 14.0 190.0 Z" fill="#F3EBDD" stroke="#222222" stroke-width="2"/>
+<circle cx="196.0" cy="73.0" r="32.0" fill="#D8B48A" stroke="#222222" stroke-width="2"/>
+<circle cx="196.0" cy="73.0" r="5.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="196.0" y1="73.0" x2="294.0" y2="109.0" stroke="#DD0035" stroke-width="3"/><path d="M 282.1 110.2 L 294.0 109.0 L 285.7 100.4 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<line x1="196.0" y1="73.0" x2="98.0" y2="37.0" stroke="#0149AF" stroke-width="3"/><path d="M 109.9 35.8 L 98.0 37.0 L 106.3 45.6 Z" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<text x="304.0" y="104.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="15" font-weight="600">14 N downhill</text>
+<text x="92.0" y="24.0" fill="#0149AF" stroke="none" text-anchor="middle" font-size="15" font-weight="600">force uphill</text>
+</svg>

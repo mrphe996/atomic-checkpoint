@@ -30,6 +30,14 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='games'"); pg.wait_for_timeout(800)
     # 2 memory: solve by matching data-w ids
     pg.click('#gOpen-memory'); pg.wait_for_timeout(1200)
+    face = "sel => [...document.querySelectorAll('.gmc')].filter(c => { const r = c.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t.closest(sel); }).length"
+    ok(pg.evaluate(face, '.fa') == len(pg.query_selector_all('.gmc')) > 0, 'G6b Memory Match: every card lies face down at the start')
+    pg.set_viewport_size({'width': 390, 'height': 844}); cut = 0
+    for _ in range(3):
+        pg.evaluate("location.hash='games'"); pg.wait_for_timeout(400); pg.evaluate("location.hash='game-memory'"); pg.wait_for_selector('.gmc'); pg.wait_for_timeout(900)
+        cut += pg.evaluate("[...document.querySelectorAll('.gmc .fb')].filter(f => f.scrollHeight > f.clientHeight + 1 || f.scrollWidth > f.clientWidth + 1).length")
+    ok(cut == 0, f'G6c Memory Match on a phone: every word and meaning fits its card ({cut} do not) (GAME-WORDS-01)')
+    pg.set_viewport_size({'width': 1280, 'height': 1000}); pg.evaluate("location.hash='games'"); pg.wait_for_timeout(500); pg.click('#gOpen-memory'); pg.wait_for_timeout(1200)
     cards = pg.query_selector_all('.gmc'); ids = {}
     for c in cards: ids.setdefault(c.get_attribute('data-w'), []).append(c.get_attribute('id'))
     for k, pair in ids.items():

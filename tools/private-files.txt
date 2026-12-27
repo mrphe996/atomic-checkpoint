@@ -3824,6 +3824,8 @@ web/media/books/s3u02/p0023.webp
 web/media/books/s3u02/p0024.webp
 web/media/books/s3u02/p0025.webp
 web/media/books/s3u02/p0026.webp
+web/media/books/s3u02/p0027.webp
+web/media/books/s3u02/p0028.webp
 web/media/books/s3u03.pdf
 web/media/books/s3u03/p0001.webp
 web/media/books/s3u03/p0002.webp
@@ -3867,6 +3869,7 @@ web/media/books/s3u04/p0017.webp
 web/media/books/s3u04/p0018.webp
 web/media/books/s3u04/p0019.webp
 web/media/books/s3u04/p0020.webp
+web/media/books/s3u04/p0021.webp
 web/media/books/s3u05.pdf
 web/media/books/s3u05/p0001.webp
 web/media/books/s3u05/p0002.webp
@@ -3893,6 +3896,8 @@ web/media/books/s3u05/p0022.webp
 web/media/books/s3u05/p0023.webp
 web/media/books/s3u05/p0024.webp
 web/media/books/s3u05/p0025.webp
+web/media/books/s3u05/p0026.webp
+web/media/books/s3u05/p0027.webp
 web/media/books/s3u06.pdf
 web/media/books/s3u06/p0001.webp
 web/media/books/s3u06/p0002.webp
@@ -3910,6 +3915,7 @@ web/media/books/s3u06/p0013.webp
 web/media/books/s3u06/p0014.webp
 web/media/books/s3u06/p0015.webp
 web/media/books/s3u06/p0016.webp
+web/media/books/s3u06/p0017.webp
 web/media/books/s4u01.pdf
 web/media/books/s4u01/p0001.webp
 web/media/books/s4u01/p0002.webp
@@ -4064,6 +4070,7 @@ web/media/books/s4u06/p0024.webp
 web/media/books/s4u06/p0025.webp
 web/media/books/s4u06/p0026.webp
 web/media/books/s4u06/p0027.webp
+web/media/books/s4u06/p0028.webp
 web/media/books/s5u01.pdf
 web/media/books/s5u01/p0001.webp
 web/media/books/s5u01/p0002.webp
@@ -4112,6 +4119,7 @@ web/media/books/s5u02/p0019.webp
 web/media/books/s5u02/p0020.webp
 web/media/books/s5u02/p0021.webp
 web/media/books/s5u02/p0022.webp
+web/media/books/s5u02/p0023.webp
 web/media/books/s5u03.pdf
 web/media/books/s5u03/p0001.webp
 web/media/books/s5u03/p0002.webp
@@ -4184,6 +4192,9 @@ web/media/books/s5u05/p0029.webp
 web/media/books/s5u05/p0030.webp
 web/media/books/s5u05/p0031.webp
 web/media/books/s5u05/p0032.webp
+web/media/books/s5u05/p0033.webp
+web/media/books/s5u05/p0034.webp
+web/media/books/s5u05/p0035.webp
 web/media/books/s5u06.pdf
 web/media/books/s5u06/p0001.webp
 web/media/books/s5u06/p0002.webp
@@ -4206,6 +4217,8 @@ web/media/books/s5u06/p0018.webp
 web/media/books/s5u06/p0019.webp
 web/media/books/s5u06/p0020.webp
 web/media/books/s5u06/p0021.webp
+web/media/books/s5u06/p0022.webp
+web/media/books/s5u06/p0023.webp
 web/media/books/s6u01.pdf
 web/media/books/s6u01/p0001.webp
 web/media/books/s6u01/p0002.webp
@@ -4233,6 +4246,7 @@ web/media/books/s6u01/p0023.webp
 web/media/books/s6u01/p0024.webp
 web/media/books/s6u01/p0025.webp
 web/media/books/s6u01/p0026.webp
+web/media/books/s6u01/p0027.webp
 web/media/books/s6u02.pdf
 web/media/books/s6u02/p0001.webp
 web/media/books/s6u02/p0002.webp
@@ -4282,6 +4296,7 @@ web/media/books/s6u03/p0018.webp
 web/media/books/s6u03/p0019.webp
 web/media/books/s6u03/p0020.webp
 web/media/books/s6u03/p0021.webp
+web/media/books/s6u03/p0022.webp
 web/media/books/s6u04.pdf
 web/media/books/s6u04/p0001.webp
 web/media/books/s6u04/p0002.webp
@@ -4323,6 +4338,8 @@ web/media/books/s6u05/p0022.webp
 web/media/books/s6u05/p0023.webp
 web/media/books/s6u05/p0024.webp
 web/media/books/s6u05/p0025.webp
+web/media/books/s6u05/p0026.webp
+web/media/books/s6u05/p0027.webp
 web/media/books/s6u06.pdf
 web/media/books/s6u06/p0001.webp
 web/media/books/s6u06/p0002.webp
@@ -4990,7 +5007,6 @@ web/media/books/s8u11/p0014.webp
 web/media/books/s8u11/p0015.webp
 web/media/books/s8u11/p0016.webp
 web/media/books/s8u11/p0017.webp
-web/media/books/s8u11/p0018.webp
 web/media/books/s8u12.pdf
 web/media/books/s8u12/p0001.webp
 web/media/books/s8u12/p0002.webp

@@ -40,10 +40,9 @@ NEW_STOPS = {
 
 DROP = {"2.1": ["s8u02s1p01", "s8u02s1p04", "s8u02s1p11"], "2.2": ["s8u02s2p01", "s8u02s2p06", "s8u02s2p12"], "2.3": ["s8u02s3p05", "s8u02s3p09", "s8u02s3p14"]}
 
-LUNG = {"kind": "barchart", "labels": ["sitting", "walking", "jogging", "sprinting"], "values": [12, 20, 35, 50], "ymax": 60, "step": 10, "ylabel": "Breaths per minute", "xlabel": "Activity"}
-PULSE = {"kind": "linegraph", "x": {"min": 0, "max": 12, "step": 2, "label": "Time (min)"}, "y": {"min": 60, "max": 160, "step": 20, "label": "Pulse (beats per minute)"},
-         "series": [{"pts": [[0, 70], [2, 70], [4, 135], [6, 150], [8, 105], [10, 80], [12, 72]], "label": "pulse"}]}
-GRIP = {"kind": "barchart", "labels": ["8 years", "10 years", "12 years", "14 years"], "values": [12, 16, 22, 30], "ymax": 35, "step": 5, "ylabel": "Mean grip strength (kg)", "xlabel": "Age"}
+LUNG = {"kind": "barchart", "labels": ["sitting", "walking", "jogging", "sprinting"], "values": [12, 20, 35, 50], "ymax": 52, "step": 4, "ylabel": "Breaths per minute", "xlabel": "Activity"}
+PULSE = {"kind": "linegraph", "x": {"min": 0, "max": 12, "step": 2, "label": "Time (min)"}, "y": {"min": 60, "max": 160, "step": 20, "label": "Pulse (beats per minute)"}, "series": [{"pts": [[0, 70], [2, 70], [4, 135], [6, 150], [8, 105], [10, 80], [12, 72]]}]}
+GRIP = {"kind": "barchart", "labels": ["8 years", "10 years", "12 years", "14 years"], "values": [12, 16, 22, 30], "ymax": 32, "step": 2, "ylabel": "Mean grip strength (kg)", "xlabel": "Age"}
 NEW_PRAC = {
  "2.1": [
   mc("s8u02s1p21", "M", "O1", "Use the bar chart of a class survey. How does grip strength change with age?", "It increases as children get older", [("It decreases", "The bars get taller."), ("It stays the same", "The bars are different."), ("It only changes after 14", "It rises from 8 years.")], fig=GRIP, skill="Data"),

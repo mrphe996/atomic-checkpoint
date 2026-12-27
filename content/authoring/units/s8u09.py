@@ -46,7 +46,7 @@ for p, r, w in [
     ("Camels' wide feet help them on sand because they…", "reduce pressure", ["increase pressure", "make them lighter", "dig holes"]),
     ("A drawing pin's broad head…", "spreads the force on your thumb", ["concentrates the force", "makes the pin sharp", "removes the force"]),
     ("Which exerts the most pressure on the floor?", "A high-heeled shoe", ["A flat trainer", "A snowshoe", "A wide boot"]),
-    ("Tractors have wide tyres so that they…", "don't sink into soft ground", ["go faster", "use more fuel", "are heavier"]),
+    ("Tractors have wide tyres so that they…", "don't sink into soft ground", ["go faster than cars on a road", "press harder on the soft ground", "are heavier on the soft ground"]),
 ]:
     u.mc("p", p, r, w)
 u.nm("p", "A 50 N force acts on 0.01 m². What is the pressure?", 5000, "N/m²")
@@ -68,23 +68,23 @@ u.mc("r", "Pressure in a liquid…", "increases with depth", [("decreases with d
 u.tb("r", "Water pressure rises by about 10 000 N/m² for every metre of depth. Complete the table.", ["Depth (m)", "Extra pressure (N/m²)"], [["1", "10 000"], ["5", B(50000)], ["40", B(400000)]])
 u.ex("r", "Explain, using particles, why water pressure is greater at the bottom of a pool.", [("more water above pressing down", ["more (water|liquid) above|weight above"]), ("particles collide with walls / each other", ["collid|hit"]), ("so pressure increases with depth", ["deeper|depth"])],
      "At the bottom there is more water above pressing down. The particles are pushed together and collide with the walls more, so pressure increases with depth.")
-u.mc("r", "In a liquid, particles are…", "close together but can slide past each other", [("far apart", "That is a gas."), ("fixed in place", "That is a solid."), ("not moving", "No.")])
+u.mc("r", "In a liquid, particles are…", "close together but can slide past each other", [("far apart and able to move in every direction", "That is a gas."), ("close together but held in one place by strong forces", "That is a solid."), ("close together and not moving at all", "No.")])
 u.mc("r", "Why do divers' ears pop as they go deeper?", "The water pressure on them increases", [("The water gets colder", "Not the cause."), ("They lose mass", "No."), ("Light is dimmer", "No.")], d="H")
 u.mc("r", "Why must submarines be built from very strong materials?", "To withstand the huge water pressure at depth", [("To float better", "No."), ("To be heavier", "No."), ("To keep warm", "No.")], d="H")
 u.mc("r", "Why are dams built much thicker at the bottom than at the top?", "Water pressure is greatest at the bottom", [("Water is lighter at the bottom", "No."), ("To look stronger", "No."), ("Pressure is greatest at the top", "No.")], d="VH")
 for p, r, w in [
-    ("Pressure in liquids is caused by…", "particles colliding with each other and the walls", ["light", "air only", "heat only"]),
-    ("The deeper you go, the more liquid is…", "above you, pressing down", ["below you", "evaporating", "freezing"]),
+    ("Pressure in liquids is caused by…", "moving particles colliding", ["particles sticking to the walls", "air trapped inside the liquid", "heat rising from the bottom"]),
+    ("The deeper you go, the more liquid is…", "above you, pressing down", ["below you, pushing you up", "evaporating all around you", "freezing into ice"]),
     ("For every metre you dive, pressure rises by about…", "10 000 N/m²", ["10 N/m²", "1 N/m²", "1 000 000 N/m²"]),
     ("Scuba divers must always rise…", ("slowly, stopping on the way up", "Correct. Coming up slowly matters from every depth."), [("as fast as possible", "Rising too fast can cause decompression sickness."), ("without stopping", "Stops on the way up let dissolved gas leave the blood slowly."), ("upside down", "That does not help. What matters is how fast they rise.")]),
     ("Rising too fast from a dive can cause…", "decompression sickness", ["sunburn", "hunger", "frostbite only"]),
     ("Water spurts furthest from the lowest hole because…", "the pressure there is greatest", ["the hole is biggest", "the water is warmer", "air pushes it"]),
     ("Liquids can flow because their particles…", "slide past each other", ["are fixed", "are far apart", "do not move"]),
-    ("Can liquids be squashed easily?", "No – their particles are close together", ["Yes, very easily", "Only when cold", "Only in bottles"]),
+    ("Can liquids be squashed easily?", "No – their particles are close together", ["Yes – their particles are far apart", "Yes, if cold – the particles get smaller", "No – liquid particles cannot move"]),
     ("Pressure at 2 m depth compared with 1 m is…", "greater", ["smaller", "the same", "zero"]),
     ("The pressure on a fish at 100 m is…", "much greater than at the surface", ["less than at the surface", "the same as the surface", "zero"]),
     ("Water pressure acts…", "in all directions", ["only downwards", "only upwards", "only sideways"]),
-    ("A water tower is built high so that…", "water pressure in the pipes is high", ["water is cooler", "birds can drink", "it uses less water"]),
+    ("A water tower is built high so that…", "the water pressure is greater", ["the water stays cooler in summer", "the tank can collect more rain", "the houses below use less water"]),
     ("Deep-sea creatures are adapted to…", "very high pressure", ["very low pressure", "no water", "bright light"]),
     ("Extra pressure at 3 m depth is about…", "30 000 N/m²", ["3 N/m²", "300 N/m²", "3 000 000 N/m²"]),
     ("Liquid pressure depends on…", "depth", ["the shape of the container only", "colour", "the time of day"]),
@@ -96,7 +96,7 @@ u.mt("p", "Match the depth to the extra water pressure.", [("1 m", "10 000 N/m²
 u.nm("a", "A diver is at 25 m. About how much extra pressure does the water exert compared with the surface?", 250000, "N/m²")
 u.ex("a", "* Advanced. Explain why water pressure acts on a diver from all directions, not just from above.", [("particles move randomly in all directions", ["all directions|random|every direction"]), ("collide with every surface", ["collid|hit"]), ("so push on sides and below too", ["side|below|every"])],
      "Water particles move randomly in all directions and collide with every surface they touch, so they push on the diver from the sides and below as well as from above.")
-u.mc("a", "Why do deep-sea fish often die when brought quickly to the surface?", "Their bodies are adapted to high pressure, and the sudden drop harms them.", ["The water is too cold.", "They get sunburnt.", "Pressure increases at the surface."], skill="Reasoning")
+u.mc("a", "Why do deep-sea fish often die when brought quickly to the surface?", "Their bodies are adapted to high pressure, so a sudden drop harms them.", ["The water at the surface is too cold for them, so their blood freezes.", "The sunlight at the surface is too strong for them, so it burns their skin.", "The pressure is higher at the surface, so their bodies are squashed."], skill="Reasoning")
 u.mc("a", "A tall and a wide container are filled to the same depth. How do the pressures at the bottom compare?", "They are the same, because pressure depends on depth.", ["The wide one is higher.", "The tall one is lower.", "It depends on colour."], skill="Reasoning")
 u.stop("because the pressure there is greatest", "Water spurts furthest from the bottom hole because…", "pressure increases with depth", ["the hole is bigger", "water is warmer there", "air pushes it"])
 u.stop("That's why your ears pop", "For every metre of depth, water pressure rises by about…", "10 000 N/m²", ["10 N/m²", "100 N/m²", "1 N/m²"])
@@ -110,21 +110,21 @@ u.ex("r", "Explain why a beach ball from the fridge feels soft but gets harder w
      "When the air warms, its particles gain energy and move faster, so they hit the inside of the ball more often and harder. The pressure increases and the ball feels harder.")
 u.mc("r", "Why does atmospheric pressure fall as you climb a mountain?", "There is less air above, and the air is less dense", [("The air gets warmer", "No."), ("Gravity gets stronger", "No."), ("There is more air above", "Reversed.")], d="H")
 u.mc("r", "Gas always moves from…", "high pressure to low pressure", [("low pressure to high pressure", "Reversed."), ("cold to hot only", "No."), ("up to down only", "No.")])
-u.mc("r", "Why does air flow into your lungs when your chest expands?", "The pressure in the lungs drops below the air pressure outside", [("Lungs suck air with muscles", "Not exactly."), ("Air pressure inside rises", "No."), ("Air is pulled by gravity", "No.")], d="H")
+u.mc("r", "Why does air flow into your lungs when your chest expands?", "The pressure in the lungs drops below the pressure outside", [("The lungs have their own muscles, which suck the air in", "Not exactly."), ("The air pressure in the lungs rises above the pressure outside", "No."), ("Gravity pulls the air down through your nose and mouth", "No.")], d="H")
 u.mc("r", "Squeezing a gas into a smaller volume raises its pressure because…", "particles hit the walls more often", [("particles get bigger", "No."), ("particles slow down", "No."), ("there are fewer particles", "No.")], d="VH")
 for p, r, w in [
     ("Gas particles are always…", "moving fast and colliding", ["still", "in fixed positions", "touching in rows"]),
-    ("An inflated balloon holds its shape because…", "more particles push on the inside than outside", ["the rubber is stiff", "air is solid", "gravity pulls it"]),
-    ("More gas particles in the same space means…", "more collisions and more pressure", ["less pressure", "no change", "lower temperature"]),
+    ("An inflated balloon holds its shape because…", "more particles push on the inside than outside", ["the stretched rubber becomes too stiff to change", "the air inside turns into a solid", "gravity pulls equally on all sides of it"]),
+    ("More gas particles in the same space means…", "more collisions and pressure", ["fewer collisions and less pressure", "no more collisions than before", "lower temperature and pressure"]),
     ("Heating a gas makes its particles…", "move faster", ["move slower", "stop", "get smaller"]),
-    ("Sitting on an exercise ball…", "squeezes the gas and raises the pressure", ["lowers the pressure", "heats the gas a lot", "removes particles"]),
+    ("Sitting on an exercise ball…", "raises the pressure of the gas", ["lowers the pressure inside the ball", "makes the gas much hotter", "removes particles from the ball"]),
     ("Air pressing on us all the time is…", "atmospheric pressure", ["liquid pressure", "water pressure", "solid pressure"]),
-    ("Near Earth's surface the air is denser because…", "gravity pulls particles closer together", ["it is colder", "there is less air", "the Sun heats it"]),
+    ("Near Earth's surface the air is denser because…", "gravity pulls its particles closer", ["it is much colder than the air higher up", "there is less air above it", "the Sun's heat makes its particles bigger"]),
     ("At sea level there is…", "more air above, pressing down", ["less air above", "no air", "only water vapour"]),
     ("Wind is caused by air moving from…", "high pressure to low pressure", ["low to high pressure", "cold to hot only", "night to day"]),
     ("Atmospheric pressure at the top of a mountain is…", "lower", ["higher", "the same", "zero"]),
     ("A sealed can heated in a fire may explode because…", "the gas pressure inside rises", ["the gas cools", "particles stop", "metal melts first"]),
-    ("Gas pressure is measured in…", "N/m² (or kPa)", ["kg", "metres", "seconds"]),
+    ("Gas pressure is measured in…", "N/m² (or kPa)", ["kilograms (or g)", "cm³ (or litres)", "N (or kN)"]),
     ("Fewer gas particles in a balloon means…", "lower pressure", ["higher pressure", "same pressure", "a bigger balloon"]),
     ("Pumping more air into a tyre…", "increases the pressure", ["decreases the pressure", "cools the tyre", "removes air"]),
     ("When you breathe in, lung pressure is…", "lower than outside", ["higher than outside", "the same as outside", "zero"]),
@@ -152,17 +152,17 @@ u.ex("r", "Explain why a substance expands when it is heated.", [("particles gai
 u.mc("r", "Natural diamonds form deep in the mantle because of…", "enormous pressure and high temperature", [("low pressure and cold", "No."), ("water and light", "No."), ("fast cooling in air", "No.")])
 u.mc("r", "When enough heat is added, particles break away from each other and the substance…", "changes state", ["shrinks", "becomes a new element", "loses mass"], d="H")
 u.mc("r", "About what percentage of synthetic diamonds are made using high pressure and high temperature?", "About 99%", ["About 1%", "About 50%", "None"], d="H")
-u.mc("r", "Why can expanding or changing state be dangerous in a sealed container?", "It can greatly increase the pressure inside", [("It lowers the pressure", "No."), ("It removes particles", "No."), ("It cools the container", "No.")], d="VH")
+u.mc("r", "Why can expanding or changing state be dangerous in a sealed container?", "It can make the pressure inside much higher", [("It can make the pressure inside much lower", "No."), ("It can take particles out of the container", "No."), ("It can make the container much too cold to hold", "No.")], d="VH")
 for p, r, w in [
     ("In a solid, particles are held by…", "strong forces", ["no forces", "weak forces only", "magnetism"]),
     ("In a solid, particles…", "vibrate in place", ["move freely", "are far apart", "flow"]),
     ("Liquids flow because forces between particles are…", "weaker", ["stronger", "zero", "magnetic"]),
     ("In a gas, particles move…", "fast in all directions", ["slowly in rows", "only upwards", "not at all"]),
-    ("Melting happens when particles…", "gain enough energy to break from fixed positions", ["lose energy", "stop moving", "join tightly"]),
-    ("Boiling happens when particles…", "gain enough energy to escape as a gas", ["lose energy", "vibrate in place", "become solid"]),
+    ("Melting happens when particles…", "gain enough energy to leave their places", ["lose energy and lock into fixed positions", "stop moving and cool down", "join tightly together in a regular pattern"]),
+    ("Boiling happens when particles…", "gain enough energy to escape as a gas", ["lose energy and pack closer together", "vibrate in place without moving around", "join together to become a solid"]),
     ("Diamonds are made of…", "carbon atoms", ["oxygen atoms", "water", "iron"]),
     ("Diamonds form in the Earth's…", "mantle", ["atmosphere", "oceans", "crust surface"]),
-    ("Lab diamonds have been grown at normal pressure using…", "a liquid metal alloy at high temperature", ["ice", "sea water", "sunlight only"]),
+    ("Lab diamonds have been grown at normal pressure using…", "a hot liquid metal alloy", ["carbon frozen in solid ice", "coal dust in boiling sea water", "coal dust in strong sunlight"]),
     ("Lab-grown diamonds have many…", "industrial uses", ["food uses", "medical vitamins", "fuel uses"]),
     ("Expansion means taking up…", "more space", ["less space", "less mass", "no space"]),
     ("Which state is hardest to compress?", "Solid", ["Gas", "Air", "Steam"]),
@@ -204,7 +204,7 @@ for p, r, w in [
     ("Diffusion is slow in liquids because particles are…", "close together", ["far apart", "very light", "very hot"]),
     ("A drop of ink in still water…", "slowly spreads out", ["stays as a drop", "sinks and stops", "turns into gas"]),
     ("Oxygen moves from the lungs into the blood by…", "diffusion", ["filtration", "evaporation", "freezing"]),
-    ("Diffusion in solids is…", "extremely slow or does not happen", ["very fast", "the fastest", "the same as gases"]),
+    ("Diffusion in solids is…", "extremely slow or does not happen", ["very quick when particles are close", "faster than in liquids and in gases", "just as fast as in gases"]),
     ("The smell of cooking spreads through a house by…", "diffusion", ["condensation", "melting", "freezing"]),
     ("Which diffuses fastest?", "A light gas at high temperature", ["A heavy gas at low temperature", "A solid", "A cold liquid"]),
     ("Bigger spaces between particles mean…", "faster diffusion", ["slower diffusion", "no diffusion", "freezing"]),
@@ -217,7 +217,7 @@ u.od("p", "Order from fastest to slowest diffusion.", ["Hot gas", "Cold gas", "L
 u.mt("p", "Match the factor to its effect on diffusion.", [("Higher temperature", "faster"), ("Heavier particles", "slower"), ("Bigger spaces", "faster")])
 u.ex("a", "* Advanced. Plan an investigation to see how temperature affects how fast food colouring spreads in water.", [("change temperature of water", ["temperature"]), ("same volume / same drop / still water", ["same (volume|amount|drop|size)"]), ("time until evenly coloured", ["time|until"])],
      "Use beakers of water at different temperatures with the same volume. Add one drop of the same food colouring without stirring and time how long until the colour is evenly spread.")
-u.mc("a", "Why do we smell a gas leak before we can see any change?", "Gas particles diffuse quickly through the air and reach our nose.", ["Gas is solid.", "Light carries smells.", "Diffusion only happens in liquids."], skill="Reasoning")
+u.mc("a", "Why do we smell a gas leak before we can see any change?", "Gas particles diffuse quickly through the air and reach our nose.", ["Gas particles stay still, but the smell moves through the air by itself.", "Light carries the smell of the gas through the air to our nose.", "The gas turns into a liquid first, as gases cannot diffuse."], skill="Reasoning")
 u.gr("a", "* Advanced. Time for colour to spread at different temperatures. Plot the points.", {"label": "Temperature (°C)", "min": 0, "max": 80, "step": 20}, {"label": "Time (min)", "min": 0, "max": 20, "step": 5}, [[20, 16], [40, 10], [60, 6], [80, 4]])
 u.mc("a", "What pattern does the colour-spreading graph show?", "The higher the temperature, the shorter the time.", ["Temperature has no effect.", "Higher temperature takes longer.", "The time doubles every 20 °C."], skill="Data")
 u.stop("because particles are always moving", "Diffusion is particles spreading from…", "high to low concentration", ["low to high concentration", "cold to hot", "liquid to solid"])

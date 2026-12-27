@@ -1,5 +1,48 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 5 Unit 1 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(5, 1)
+"""Science Stage 5 Unit 1 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p5u01s1r06", {"kind": "sciCards", "cards": [{"icon": "fern", "t": "non-flowering plant"}]}),
+    ("p5u01s1r07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@spores", 240, 88, 132]], "text": [["spores", 240, 176, 18]]}),
+    ("p5u01s1r08 p5u01s2p06 p5u01s2p07 p5u01s2p13 p5u01s2p19 p5u01s3p01 p5u01s3p02 p5u01s3p03 v2_s5u01_1_3_03 p5u01s3p05 p5u01s3p07 p5u01s3p08 p5u01s3p11 p5u01s3p13 p5u01s3a03 p5u01s3a04 p5u01s3h01 p5u01s4p01 p5u01s4p02 p5u01s4p05 p5u01s4p06 p5u01s4p13 p5u01s4p14 p5u01s4p19 p5u01s4a01 p5u01s4a03 p5u01v3Aq06 p5u01v3Aq07 p5u01v3Aq08 p5u01v3Aq09 p5u01v3Aq10 p5u01v3Aq12 p5u01v3Aq15 p5u01v3Aq16 p5u01v3Aq17 p5u01v3Aq18 p5u01v3Aq23 p5u01v3Bq06 p5u01v3Bq15 p5u01v3Bq17 p5u01v3Bq18 p5u01v3Bq19 p5u01v3Bq20 p5u01v3Bq24", {"kind": "sciCards", "cards": [{"icon": "seeds", "t": "seeds"}]}),
+    ("p5u01s1p02 p5u01s1p09 p5u01v3Aq01", {"kind": "sciCards", "cards": [{"icon": "fern", "t": "a fern"}]}),
+    ("p5u01s1p03", {"kind": "sciCards", "cards": [{"icon": "grass", "t": "grass"}]}),
+    ("v2_s5u01_1_1_01 p5u01s1p08 p5u01s1p11 v2_s5u01_1_2_02 p5u01s2h01 p5u01s4p03 p5u01s4p04 p5u01v3Aq25 p5u01v3Bq01", {"kind": "sciCards", "cards": [{"icon": "plant", "t": "a plant"}]}),
+    ("p5u01s1p04 p5u01s1p05 p5u01s1p06 p5u01s1p10 p5u01s1p12 p5u01s1p13 p5u01s1a03 p5u01s2p02 p5u01s2p03 p5u01s2p08 p5u01s2p10 p5u01s2p11 p5u01s2p18 p5u01s2a01 p5u01v3Aq02 p5u01v3Aq03 p5u01v3Aq04 p5u01v3Aq05 p5u01v3Aq19 p5u01v3Aq20 p5u01v3Bq02 p5u01v3Bq05 p5u01v3Bq21", {"kind": "sciCards", "cards": [{"icon": "flower", "t": "a flower"}]}),
+    ("p5u01s1p07", {"kind": "sciCards", "cards": [{"icon": "conifer", "t": "a pine tree"}]}),
+    ("p5u01s1p14 p5u01s4p07", {"kind": "sciCards", "cards": [{"icon": "leaf", "t": "a leaf"}]}),
+    ("p5u01s1p26", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@petal", 240, 88, 132]], "text": [["petals", 240, 176, 18]]}),
+    ("p5u01s1p27", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@partstamen", 240, 88, 132]], "text": [["stamen", 240, 176, 18]]}),
+    ("p5u01s1p28", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@partcarpel", 240, 88, 132]], "text": [["carpel", 240, 176, 18]]}),
+    ("p5u01s1r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@flower", 240, 88, 132]], "text": [["flowering plant", 240, 176, 18]]}),
+    ("p5u01s2r06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@pollen", 240, 88, 132]], "text": [["pollen", 240, 176, 18]]}),
+    ("p5u01s2r07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@pollen", 140, 84, 116], ["@partovary", 340, 84, 116]], "arrows": [[214, 84, 262, 84]], "text": [["fertilisation", 240, 174, 18]]}),
+    ("p5u01s2r08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@apple", 240, 88, 132]], "text": [["fruit", 240, 176, 18]]}),
+    ("p5u01s2p01 p5u01s2p14", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bee", 122, 88, 124], ["@flower", 358, 88, 124]], "text": [["a bee", 122, 176, 17], ["a flower", 358, 176, 17]]}),
+    ("p5u01s2p04 p5u01s2p09", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@flower", 240, 88, 132]], "text": [["a flower", 240, 176, 18]]}),
+    ("p5u01s2p05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@tomato", 240, 88, 132]], "text": [["a tomato", 240, 176, 18]]}),
+    ("p5u01s2p12 p5u01s2a04", {"kind": "sciCards", "cards": [{"icon": "apple", "t": "fruit"}]}),
+    ("p5u01s2p27", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@partstigma", 240, 88, 132]], "text": [["stigma", 240, 176, 18]]}),
+    ("p5u01s2p28", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@partovary", 240, 88, 132]], "text": [["ovary", 240, 176, 18]]}),
+    ("p5u01s2p29", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@nectar", 240, 88, 132]], "text": [["nectar", 240, 176, 18]]}),
+    ("p5u01s2r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bee", 140, 84, 116], ["@flower", 340, 84, 116]], "arrows": [[214, 84, 262, 84]], "text": [["pollination", 240, 174, 18]]}),
+    ("p5u01s2a03 p5u01v3Bq25", {"kind": "sciCards", "cards": [{"icon": "tree", "t": "a tree"}]}),
+    ("p5u01s3r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@tree", 140, 84, 116], ["@seedling", 340, 84, 116]], "arrows": [[214, 84, 262, 84]], "text": [["seed dispersal", 240, 174, 18]]}),
+    ("p5u01s3r07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bird", 140, 84, 116], ["@cherry", 340, 84, 116]], "text": [["animal dispersal", 240, 174, 18]]}),
+    ("p5u01s3p06 v2_s5u01_1_4_04", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "water"}]}),
+    ("p5u01s3p09 p5u01s3p10 p5u01v3Aq11", {"kind": "sciCards", "cards": [{"icon": "paper", "t": "paper"}]}),
+    ("p5u01s3p19", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@stopwatch", 240, 88, 132]], "text": [["time to land", 240, 176, 18]]}),
+    ("p5u01s3p26", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "lines": [[240, 84, 292, 84, "#5B3A1E", 3], [240, 84, 285.2, 110.0, "#5B3A1E", 3], [240, 84, 266.0, 129.2, "#5B3A1E", 3], [240, 84, 240, 136, "#5B3A1E", 3], [240, 84, 214.0, 129.2, "#5B3A1E", 3], [240, 84, 194.8, 110.0, "#5B3A1E", 3], [240, 84, 188, 84, "#5B3A1E", 3], [240, 84, 194.8, 58.0, "#5B3A1E", 3], [240, 84, 214.0, 38.8, "#5B3A1E", 3], [240, 84, 240, 32, "#5B3A1E", 3], [240, 84, 266.0, 38.8, "#5B3A1E", 3], [240, 84, 285.2, 58.0, "#5B3A1E", 3], [292, 84, 292.0, 75.0, "#5B3A1E", 3], [285.2, 110.0, 289.7, 102.2, "#5B3A1E", 3], [266.0, 129.2, 273.8, 124.7, "#5B3A1E", 3], [240, 136, 249.0, 136.0, "#5B3A1E", 3], [214.0, 129.2, 221.8, 133.7, "#5B3A1E", 3], [194.8, 110.0, 199.3, 117.8, "#5B3A1E", 3], [188, 84, 188.0, 93.0, "#5B3A1E", 3], [194.8, 58.0, 190.3, 65.8, "#5B3A1E", 3], [214.0, 38.8, 206.2, 43.3, "#5B3A1E", 3], [240, 32, 231.0, 32.0, "#5B3A1E", 3], [266.0, 38.8, 258.2, 34.3, "#5B3A1E", 3], [285.2, 58.0, 280.7, 50.2, "#5B3A1E", 3]], "ovals": [[240, 84, 30, 30, "#8B5A2B"]], "text": [["burr", 240, 174, 18]]}),
+    ("p5u01s3p27", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@tree", 140, 84, 116], ["@seedling", 340, 84, 116]], "text": [["parent plant", 240, 174, 18]]}),
+    ("p5u01s3r06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@windy", 140, 84, 116], ["@seeds", 340, 84, 116]], "text": [["wind dispersal", 240, 174, 18]]}),
+    ("p5u01s4r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@seed", 240, 88, 132]], "text": [["germination", 240, 176, 18]]}),
+    ("p5u01s4r07", {"kind": "sciCards", "cards": [{"icon": "plant", "t": "shoot"}]}),
+    ("p5u01s4r08", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "water"}, {"icon": "thermo", "t": "warmth"}, {"icon": "bulb", "t": "light"}], "title": "conditions"}),
+    ("p5u01s4r06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@root", 240, 88, 132]], "text": [["root", 240, 176, 18]]}),
+    ("p5u01v3Bq04", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@grass", 240, 88, 132]], "text": [["grass", 240, 176, 18]]}),
+    ("p5u01v3Bq07", {"kind": "sciCards", "cards": [{"icon": "bird", "t": "a bird"}]}),
+    ("p5u01v3Bq13 p5u01v3Bq14", {"kind": "sciCards", "cards": [{"icon": "insect", "t": "insects"}]}),
+    ("p5u01v3Bq23", {"kind": "sciCards", "cards": [{"icon": "river", "t": "water"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

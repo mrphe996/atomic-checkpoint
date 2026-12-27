@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="108" viewBox="0 0 422 108" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="422" height="108" fill="#fff"/>
+<g transform="translate(-52.8 3.6)">
+<rect x="64.8" y="27.6" width="211.2" height="67.2" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<rect x="357.6" y="27.6" width="105.6" height="67.2" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="170.4" y="20.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">40 ml</text>
+<text x="410.4" y="20.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">20 ml</text>
+<circle cx="84.0" cy="81.6" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="108.0" cy="66.0" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="132.0" cy="50.4" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="156.0" cy="75.6" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="180.0" cy="60.0" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="204.0" cy="44.4" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="228.0" cy="69.6" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="252.0" cy="54.0" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+</g>
+</svg>

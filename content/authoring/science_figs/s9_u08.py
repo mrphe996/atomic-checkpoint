@@ -42,3 +42,21 @@ for ids, f in [
     ("v3Bq19 v3Bq20", CARDS(("", "magnesium ribbon"), ("", "magnesium powder"))), ("s3p14 s3m2", CARD("beaker", "Testing how temperature affects rate")),
 ]:
     for i in ids.split(): FIGS["s9u08" + i if not i.startswith("v2__") else "v2_s9u08_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u08s1a1 s9u08s1p04 s9u08s1p06", {"kind": "sciCards", "cards": [{"icon": "rustynail", "t": "A rusty iron nail"}]}),
+    ("s9u08s1p21", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "Vinegar and baking soda in an open beaker"}]}),
+    ("s9u08s1a01", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "Two solutions on a balance"}]}),
+    ("s9u08s1a03", {"kind": "sciCards", "cards": [{"icon": "flask", "t": "Chalk and acid in a flask with a balloon on top"}]}),
+    ("s9u08s1f3 s9u08v3Aq01", {"kind": "flaskbalance", "bung": True, "reading": "?"}),
+    ("s9u08v3Bq04", {"kind": "flaskbalance", "cotton": False, "reading": "?"}),
+    ("s9u08s2p10", {"kind": "sciCards", "cards": [{"icon": "tablet", "t": "Medicine tablets"}]}),
+    ("s9u08s3a03", {"kind": "sciCards", "cards": [{"icon": "", "t": "a 1 cm cube"}, {"icon": "", "t": "the same cube cut into 1 mm cubes"}]}),
+    ("s9u08v3Bq24", {"kind": "sciCards", "cards": [{"icon": "", "t": "large limestone pieces"}, {"icon": "", "t": "powdered limestone"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("s9u08s2a01", {"kind": "linegraph", "x": {"min": 0, "max": 20, "step": 10, "label": "time (s)"}, "y": {"min": 0, "max": 50, "step": 10, "label": "volume of gas (cm³)"}, "series": [{"pts": [[0, 0], [10, 25], [20, 40]], "names": ["", "25", "40"]}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

@@ -41,3 +41,8 @@ for ids, f in [("s9u05v1k1q", CARDS(("ring", "diamond"), ("", "coal"))), ("s9u05
     for i in ids.split(): FIGS[i] = f
 FIGS["s9u05s2p12"] = PAIR(CL, CL)
 FIGS["s9u05s2r08"] = PAIR(A(1, 0, [1], "hydrogen"), CL)
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u05s4r06", {"kind": "vfig", "f": "sc9/7cc7051c35c4"}),
+]:
+    for i in ids.split(): FIGS[i] = f

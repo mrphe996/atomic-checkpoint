@@ -58,7 +58,7 @@ DROP = {"6.1": ["u6s1p09", "u6s1p17", "u6s1p03"], "6.2": ["u6s2p04", "u6s2p16"],
 STATES = {"kind": "particles", "boxes": [{"state": "gas", "label": "A"}, {"state": "solid", "label": "B"}, {"state": "liquid", "label": "C"}]}
 COOL = {"kind": "linegraph", "x": {"min": 0, "max": 14, "step": 2, "label": "Time (min)"}, "y": {"min": 20, "max": 90, "step": 10, "label": "Temperature (°C)"},
         "series": [{"pts": [[0, 85], [2, 74], [4, 69], [6, 69], [8, 69], [10, 60], [12, 48], [14, 40]]}]}
-MP = {"kind": "barchart", "labels": ["iron", "copper", "aluminium", "sulfur", "phosphorus"], "values": [1538, 1085, 660, 115, 44], "ymax": 1600, "step": 400, "ylabel": "Melting point (°C)", "xlabel": "Element"}
+MP = {"kind": "barchart", "labels": ["iron: 1538", "copper: 1085", "aluminium: 660", "sulfur: 115", "phosphorus: 44"], "values": [1538, 1085, 660, 115, 44], "ymax": 1600, "step": 400, "ylabel": "Melting point (°C)", "xlabel": "Element"}
 NEW_PRAC = {
  "6.1": [
   gd("u6s1p21", "M", "O1", "Look at the particle diagrams. Which state is shown in each box?", ["State"], [("Box A", ["Gas"]), ("Box B", ["Solid"]), ("Box C", ["Liquid"])], extra=[], fig=STATES),
@@ -76,8 +76,8 @@ NEW_PRAC = {
  "6.3": [
   gd("u6s3p21", "M", "O4", "Element or not an element?", ["Element", "Not an element"], [("Gold", ["✓", "✗"]), ("Water", ["✗", "✓"]), ("Oxygen", ["✓", "✗"]), ("Salt", ["✗", "✓"])]),
   nm("u6s3p22", "H", "O4", "How many atoms are in one molecule of phosphorus, P₄?", 4, "atoms", units=["atoms", ""]),
-  mc("u6s3p24", "H", "O4", "Neon (Ne) and helium (He) exist as single atoms, but oxygen exists as O₂. What is the difference?", "Oxygen atoms join in pairs to make molecules; neon and helium atoms stay single",
-     [("Neon and helium are compounds", "They are elements."), ("Oxygen is a mixture", "O₂ is an element – both atoms are oxygen."), ("There is no difference", "One is made of molecules, the others of single atoms.")]),
+  mc("u6s3p24", "H", "O4", "Neon (Ne) and helium (He) exist as single atoms, but oxygen exists as O₂. What is the difference?", "Oxygen atoms join in pairs, but neon and helium atoms do not",
+     [("Neon and helium are compounds, but oxygen is an element", "They are elements."), ("Oxygen is a mixture of two gases, but neon and helium are elements", "O₂ is an element – both atoms are oxygen."), ("There is no difference, as all three are made of atoms", "One is made of molecules, the others of single atoms.")]),
   mt("u6s3p23", "M", "O4", "Match each everyday use to the element.", [("Electrical wires", "copper"), ("Drink cans", "aluminium"), ("Floating party balloons", "helium"), ("Breathing support in hospital", "oxygen")]),
  ],
  "6.4": [
@@ -95,8 +95,8 @@ NEW_PRAC = {
  "6.6": [
   nm("u6s6p21", "H", "O7", "Evaporating 200 cm³ of sea water leaves 7 g of salt. How much salt would 1000 cm³ leave?", 35, "g"),
   gd("u6s6p22", "M", "O7", "Element, compound or mixture?", ["Type"], [("Iron", ["Element"]), ("Carbon dioxide", ["Compound"]), ("Air", ["Mixture"]), ("Stainless steel", ["Mixture"]), ("Water", ["Compound"])], extra=[]),
-  mc("u6s6p23", "H", "O7", "Pure water boils at exactly 100 °C. A sample boils over a range from 101 to 104 °C. What does this tell you?", "It is a mixture (it contains dissolved substances)",
-     [("It is pure water", "Pure substances boil at one fixed temperature."), ("It is an element", "Water is a compound."), ("The thermometer is broken", "A range is what a mixture shows.")]),
+  mc("u6s6p23", "H", "O7", "Pure water boils at exactly 100 °C. A sample boils over a range from 101 to 104 °C. What does this tell you?", "It is a mixture with substances dissolved in it",
+     [("It is pure water that was heated for an hour", "Pure substances boil at one fixed temperature."), ("It is an element that boils at several temperatures", "Water is a compound."), ("The thermometer is broken, as it should show 100 °C", "A range is what a mixture shows.")]),
  ],
 }
 NEW_ADV = {

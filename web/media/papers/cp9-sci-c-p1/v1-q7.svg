@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="131" viewBox="0 0 460 131" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="460" height="131" fill="#fff"/>
+<g transform="translate(-148.5 -12.5)">
+<circle cx="184.5" cy="109.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="184.5" y="117.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">+</text>
+<circle cx="244.5" cy="109.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="244.5" y="117.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">−</text>
+<circle cx="304.5" cy="109.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="304.5" y="117.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">+</text>
+<circle cx="364.5" cy="109.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="364.5" y="117.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">−</text>
+<circle cx="424.5" cy="109.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="424.5" y="117.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">+</text>
+<circle cx="484.5" cy="109.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="484.5" y="117.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">−</text>
+<circle cx="184.5" cy="46.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="184.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">−</text>
+<circle cx="244.5" cy="46.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="244.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">+</text>
+<circle cx="304.5" cy="46.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="304.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">−</text>
+<circle cx="364.5" cy="46.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="364.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">X</text>
+<circle cx="424.5" cy="46.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="424.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">−</text>
+<circle cx="484.5" cy="46.5" r="24.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="484.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">+</text>
+<line x1="528.0" y1="46.5" x2="597.0" y2="46.5" stroke="#222222" stroke-width="1.4"/><path d="M 588.0 50.8 L 597.0 46.5 L 588.0 42.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</g>
+</svg>

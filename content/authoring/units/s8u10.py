@@ -24,7 +24,7 @@ u = Unit(8, 10)
 u.sec("10.1", "O1")
 u.gd("r", "Luminous or non-luminous?", "Type", [("The Sun", "Luminous"), ("The Moon", "Non-luminous"), ("A firefly", "Luminous"), ("A book", "Non-luminous")])
 u.gd("r", "Transparent, translucent or opaque?", "Material", [("Clear glass", "Transparent"), ("Frosted glass", "Translucent"), ("Wood", "Opaque"), ("Metal", "Opaque")])
-u.mc("r", "We see a non-luminous object because…", "it reflects light from a source into our eyes", [("it makes its own light", "That is luminous."), ("our eyes send out light", "No."), ("it absorbs all light", "Then it would look black.")])
+u.mc("r", "We see a non-luminous object because…", "it reflects light from a source into our eyes", [("it makes its own light, which goes into our eyes", "That is luminous."), ("our eyes send out light, which hits the object", "No."), ("it absorbs all the light that falls on it", "Then it would look black.")])
 u.ex("r", "Explain how a shadow forms.", [("light travels in straight lines", ["straight"]), ("opaque object blocks the light", ["block|opaque|stop"]), ("dark area behind where no light reaches", ["behind|no light|dark"])],
      "Light travels in straight lines, so an opaque object blocks it. Behind the object is an area that no light can reach – the shadow.")
 u.nm("r", "Light travels about 300 000 000 m/s. Light from the Moon takes 1.28 s to reach us. About how far away is the Moon in km?", 384000, "km", tol=1000, d="H")
@@ -32,7 +32,7 @@ u.mc("r", "Why do we see lightning before we hear thunder?", "Light travels much
 u.mc("r", "A magnifying glass makes a converging beam. Where the rays meet is the…", "focus", ["normal", "shadow", "spectrum"], d="H")
 u.mc("r", "Why are solar panels dark in colour?", "Dark colours absorb light well", [("Dark colours reflect light", "No."), ("To look nice", "No."), ("Dark panels are lighter", "No.")], d="VH")
 for p, r, w in [
-    ("Light is part of the…", "electromagnetic spectrum", ["sound spectrum", "food chain", "periodic table"]),
+    ("Light is part of the…", "electromagnetic spectrum", ["spectrum of all sound waves", "family of magnetic materials", "periodic table of elements"]),
     ("The colour of light depends on its…", "frequency", ["mass", "temperature only", "loudness"]),
     ("Which colour has the lowest frequency?", "Red", ["Violet", "Blue", "Green"]),
     ("Mixing all colours of light gives…", "white light", ["black", "brown", "no light"]),
@@ -55,8 +55,8 @@ u.ms("p", "Select ALL the luminous objects.", ["A candle flame", "An LED", "Ligh
 u.ex("a", "* Advanced. Describe an experiment using three cards with holes to show that light travels in straight lines.", [("line up holes and look at candle – see it", ["line|row|see"]), ("move one card out of line – candle disappears", ["move|out of line|disappear"]), ("light cannot bend round the card", ["straight|block"])],
      "Line up the holes in three cards and look through them at a candle – you can see it. Move one card out of line and the candle disappears, because light travels in straight lines and is blocked.")
 u.nm("a", "A star is 4 light years away. How many km is that (1 light year ≈ 9.5 trillion km)? Give your answer in trillions of km.", 38, "trillion km")
-u.mc("a", "Why can a magnifying glass start a fire?", "It converges the Sun's rays to a focus, concentrating energy in one spot.", ["It makes its own heat.", "It reflects all the light away.", "It produces a parallel beam."], skill="Reasoning")
-u.mc("a", "Why can't you read a book in a completely dark room?", "No light reaches the book to be reflected into your eyes.", ["Books are luminous.", "Eyes need sound.", "Dark rooms have no air."], skill="Reasoning")
+u.mc("a", "Why can a magnifying glass start a fire?", "It converges the Sun's rays to a focus on one small spot.", ["It makes its own heat when the Sun shines on the glass.", "It reflects the Sun's light, so the glass gets very hot.", "It turns the Sun's rays into a parallel beam that is much hotter."], skill="Reasoning")
+u.mc("a", "Why can't you read a book in a completely dark room?", "No light reaches the book to be reflected into your eyes.", ["Books are luminous, but their light is too weak to read by.", "Your eyes send out light, and the dark room absorbs all of it.", "There is no air in a dark room to carry the light."], skill="Reasoning")
 u.stop("Mix all the colours together, and you get white light", "Which colour of light has the highest frequency?", "Violet", ["Red", "Orange", "Yellow"])
 u.stop("That's why you can't read in the dark", "The Moon is…", "non-luminous", ["luminous", "a light source", "a star"])
 u.stop("hot enough to start a fire", "A torch makes a…", "diverging beam", ["parallel beam", "converging beam", "single ray"])
@@ -87,7 +87,7 @@ for p, r, w in [
     ("If you stand 2 m in front of a mirror, your image is…", "2 m behind the mirror", ["4 m behind", "1 m behind", "on the mirror surface"]),
     ("Incident ray, reflected ray and normal are…", "in the same plane", ["at random angles", "always parallel", "the same line"]),
     ("A ray along the normal is reflected…", "straight back", ["at 90°", "sideways", "not at all"]),
-    ("Ambulances have 'AMBULANCE' written backwards so that…", "drivers read it correctly in their mirrors", ["it looks unusual", "it is cheaper", "it reflects light"]),
+    ("Ambulances have 'AMBULANCE' written backwards so that…", "drivers can read it in their mirrors", ["it looks unusual and everyone sees it", "drivers behind it can read it", "it reflects more light from other cars"]),
     ("We see paper from any angle because of…", "diffuse reflection", ["specular reflection", "refraction", "dispersion"]),
 ]:
     u.mc("p", p, r, w)
@@ -106,14 +106,14 @@ u.stop("your image raises its left", "An image in a plane mirror is…", "virtua
 # ---------------------------------------------------------------- 10.3
 u.sec("10.3", "O3")
 u.gd("r", "Towards or away from the normal?", "Bends", [("Light going from air into glass", "Towards the normal"), ("Light going from water into air", "Away from the normal"), ("Light going from air into water", "Towards the normal")])
-u.mc("r", "Refraction happens because…", "light travels at different speeds in different materials", [("light bounces off surfaces", "That is reflection."), ("light is absorbed", "No."), ("light splits into colours only", "That is dispersion.")])
+u.mc("r", "Refraction happens because…", "light changes speed as it enters a new material", [("light bounces off the surface between two materials", "That is reflection."), ("light is absorbed as it goes into a new material", "No."), ("light splits into its colours as it enters a new material", "That is dispersion.")])
 u.tb("r", "Optical density order: 1 = least dense (fastest light). Complete the table.", ["Material", "Rank"], [["Air", "1"], ["Water", B(2)], ["Glass", B(3)]])
 u.ex("r", "Explain why a pencil in a glass of water looks bent.", [("light from the pencil refracts at the water surface", ["refract|bend"]), ("speeds up / bends away from normal into air", ["speed|away"]), ("brain assumes straight lines – appears in a different place", ["straight|brain|appears"])],
      "Light from the underwater part of the pencil speeds up and bends away from the normal as it leaves the water. Our brain assumes light travels in straight lines, so that part appears in a different place.")
 u.mc("r", "A ray hitting a glass block along the normal…", "does not bend", [("bends towards the normal", "Only at an angle."), ("is reflected back", "No."), ("splits into colours", "No.")])
 u.mc("r", "Why does a fish look closer to the surface than it really is?", "Light from the fish bends away from the normal as it leaves the water", [("Water magnifies everything", "No."), ("Fish swim upwards", "No."), ("Light speeds up in water", "It slows in water.")], d="H")
-u.mc("r", "In the go-kart analogy, the kart turns because…", "the wheel reaching the grass first slows down", [("both wheels speed up", "No."), ("grass is slippery", "No."), ("the kart stops", "No.")], d="H")
-u.mc("r", "Why do stars twinkle?", "Their light is refracted again and again by the changing air", [("Stars switch on and off", "No."), ("Space has clouds", "No."), ("Our eyes blink", "No.")], d="VH")
+u.mc("r", "In the go-kart analogy, the kart turns because…", "the wheel reaching the grass first slows down", [("both wheels speed up when they reach the grass", "No."), ("the grass is slippery, so the wheels slide sideways", "No."), ("the whole kart stops when it meets the grass", "No.")], d="H")
+u.mc("r", "Why do stars twinkle?", "The moving air keeps refracting their light", [("The stars switch on and off many times a second", "No."), ("Clouds in space keep passing in front of the stars", "No."), ("Our eyes blink very often when we look at the sky", "No.")], d="VH")
 for p, r, w in [
     ("Refraction means light…", "bends as it passes into another material", ["bounces back", "is absorbed", "stops"]),
     ("Light is fastest in…", "air", ["water", "glass", "diamond"]),
@@ -121,12 +121,12 @@ for p, r, w in [
     ("Glass has a higher…", "optical density than water", ["temperature than air", "speed of light", "colour"]),
     ("When light slows down it bends…", "towards the normal", ["away from the normal", "not at all", "back"]),
     ("When light speeds up it bends…", "away from the normal", ["towards the normal", "not at all", "upwards"]),
-    ("A ray entering a glass block bends…", "once on the way in and again on the way out", ["only once", "never", "three times"]),
-    ("A camera lens is made of…", "curved glass or plastic", ["a flat mirror", "metal", "paper"]),
+    ("A ray entering a glass block bends…", "on the way in and on the way out", ["just once, when it enters the block", "nowhere, as the glass is clear", "three times inside the glass"]),
+    ("A camera lens is made of…", "curved glass or plastic", ["a flat mirror behind glass", "curved and polished metal", "thin black paper"]),
     ("A camera lens bends light so that rays meet on the…", "sensor", ["shutter", "battery", "screen outside"]),
     ("Refraction makes swimming pools look…", "shallower than they are", ["deeper than they are", "the same depth", "empty"]),
     ("Light going from air to water…", "slows down", ["speeds up", "stops", "turns into sound"]),
-    ("Which shows refraction?", "A straw looking bent in a drink", ["A mirror image", "A shadow", "An echo"]),
+    ("Which shows refraction?", "A straw looking bent in a drink", ["A face looking back from a mirror", "A shadow of a tree on the grass", "An echo of a voice in a cave"]),
     ("Spearing a fish is hard because of…", "refraction", ["reflection", "absorption", "diffusion"]),
     ("Lenses in glasses work by…", "refraction", ["reflection", "absorption", "diffusion"]),
     ("A boundary is where…", "two materials meet", ["light starts", "the normal ends", "colours mix"]),
@@ -154,20 +154,20 @@ u.ex("r", "Explain why a prism splits white light into colours.", [("white light
 u.tb("r", "Number of times sunlight is refracted or reflected in a raindrop to make a rainbow.", ["Process", "Number of times"], [["Refracted", B(2)], ["Reflected", B(1)]])
 u.mc("r", "White light is…", "a mixture of all colours", [("one colour", "No."), ("only red and blue", "No."), ("colourless and empty", "No.")])
 u.mc("r", "In a raindrop, sunlight is refracted on entering, reflected off the back and…", "refracted again as it leaves", [("absorbed", "No."), ("reflected again only", "No."), ("not refracted", "No.")], d="H")
-u.mc("r", "To see a rainbow, where must the Sun be?", "Behind you, shining on the rain in front of you", [("In front of you", "No."), ("Below the horizon", "No."), ("Directly overhead always", "No.")], d="VH")
+u.mc("r", "To see a rainbow, where must the Sun be?", "Behind you, with the rain in front of you", [("In front of you, behind the falling rain", "No."), ("Below the horizon, just after sunset", "No."), ("Directly overhead, with the rain all around you", "No.")], d="VH")
 for p, r, w in [
-    ("A spectrum is…", "the band of colours from white light", ["a mirror image", "a shadow", "a sound"]),
+    ("A spectrum is…", "a band of colours", ["an image in a mirror", "a shadow on a screen", "a beam of white sunlight"]),
     ("Which colour bends least in a prism?", "Red", ["Violet", "Blue", "Green"]),
     ("Which colour bends most in a prism?", "Violet", ["Red", "Orange", "Yellow"]),
-    ("A prism is made of…", "glass or clear plastic", ["metal", "wood", "paper"]),
+    ("A prism is made of…", "glass or clear plastic", ["shiny metal or a mirror", "painted wood or cardboard", "thin white paper"]),
     ("Rainbows form in…", "raindrops", ["clouds of dust", "mirrors", "the Sun"]),
     ("Light entering a prism…", "slows down and bends", ["speeds up", "stops", "turns to heat"]),
     ("Each colour travels in glass at…", "a slightly different speed", ["exactly the same speed", "no speed", "the speed of sound"]),
     ("How many main colours are there in the spectrum?", "Seven", ["Three", "Two", "Twelve"]),
-    ("A rainbow shows that sunlight is…", "made of many colours", ["one colour", "only white", "only red"]),
+    ("A rainbow shows that sunlight is…", "made of many colours", ["made of one colour", "white without any colours", "made of red light"]),
     ("Dispersion is caused by…", "refraction", ["reflection only", "absorption", "diffusion"]),
     ("Who first showed white light is a mix of colours using prisms?", "Isaac Newton", ["Charles Darwin", "Marie Curie", "Galileo"]),
-    ("Putting a spectrum back through a second prism makes…", "white light again", ["black", "only red", "nothing"]),
+    ("Putting a spectrum back through a second prism makes…", "white light again", ["a black shadow", "bright red light", "nothing you can see"]),
     ("Blue light bends…", "more than red light", ["less than red light", "the same as red", "not at all"]),
     ("Soap bubbles shimmer with colours because…", "white light is split into colours", ["they are luminous", "they absorb all light", "they are opaque"]),
     ("The colour in the middle of the spectrum is…", "green", ["red", "violet", "black"]),
@@ -202,12 +202,12 @@ for p, r, w in [
     ("Adding coloured lights together is…", "additive colour mixing", ["subtractive mixing", "dispersion", "refraction"]),
     ("Red and green light make…", "yellow", ["brown", "white", "black"]),
     ("Red, green and blue light together make…", "white", ["black", "brown", "grey"]),
-    ("Screens make colours using tiny…", "pixels of red, green and blue light", ["mirrors", "prisms", "black dots only"]),
+    ("Screens make colours using tiny…", "red, green and blue pixels", ["mirrors that reflect room light", "prisms that split white light", "dots of red, yellow and blue ink"]),
     ("Filters work by…", "absorbing (subtracting) colours", ["adding colours", "reflecting all light", "making light"]),
     ("Subtractive primary colours are…", "cyan, magenta and yellow", ["red, green and blue", "red, orange and violet", "black and white"]),
     ("A red object under green light looks…", "black", ["red", "green", "yellow"]),
     ("A red filter lets through…", "red light", ["green light", "blue light", "all light"]),
-    ("Light shining through a red then a green filter gives…", "no light (black)", ["yellow", "white", "red"]),
+    ("Light shining through a red then a green filter gives…", "no light at all", ["bright yellow light", "white light", "red light"]),
     ("Blue and green light make…", "cyan", ["magenta", "yellow", "white"]),
     ("Red and blue light make…", "magenta", ["cyan", "yellow", "white"]),
     ("Stage lights use filters to…", "make coloured light", ["make white light", "make sound", "cool the stage"]),

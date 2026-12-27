@@ -29,6 +29,8 @@ const YES = {
   speech: ['“Where are you?” she asked.', '"Help me!" he shouted.', 'He told me to wait.'],
   suggest: ['We should plant more trees.', "Why don't we open a club?", 'I suggest a new bike path.', 'It would be good to have a bench.', 'I would like the town to build a pool.'],
   advice: ['You should wear a coat.', "Don't touch the plants.", 'Try to speak slowly.', 'If I were you, I would call her.', 'Make sure that you have a map.', 'Never swim alone.'],
+  paras2: ['We left early.\n\nThe bus was full.', 'Hi Tom,\nThanks!'], paras3: ['One.\nTwo.\nThree.'], vary: ['I like tea. It is hot. I drink it.', 'I went home. Mum was there. I ate. I slept. Then he came.'],
+  complex1: ['I left because it was late.', 'The man who lives here is kind.'], complex2: ['I left because it was late, and when mum came in I was asleep.'], time: ['First we ran. Then we sat down.', 'When it stopped, we finally went out.'],
 };
 const NO = {   // a sentence without the thing: a point that everything earns marks nothing
   when: ['My dog is brown and it likes water.', 'We can go by bus.'], where: ['I like pizza with cheese.', 'She is very kind to me.', 'Give it to Mum.', 'It starts in March.', 'I like it in summer.', 'I want to help.', 'We go to bed late.', 'She came to help us.'], meet: ['I like football.', 'I want to meet your sister.'], plan: ['My name is Tom and I am ten.'], bring: ['See you on Friday at the park.'],
@@ -36,6 +38,7 @@ const NO = {   // a sentence without the thing: a point that everything earns ma
   recommend: ['I went to the museum with my aunt.'], feel: ['We walked to the station and took a train.'], past: ['I like my school. We play and eat and sing.'], past3: ['I am in the park. We play here.'], future: ['Yesterday we played chess.', 'It was amazing.'],
   links2: ['I like it. It is big.'], links3: ['I was tired, but I went on.'], links4: ['First we ate and then we slept.'], describe: ['We went by bus.'], describe3: ['It has a red door.'], hello: ['I am writing to you.'], bye: ['The bus is late.'], formal: ['Hi Tom, see you. Bye'],
   both: ['It is a good idea and it is cheap.'], end: ['Dogs are animals.'], example: ['Reading helps people.'], speech: ['We walked home in the rain.'], suggest: ['Our park is dirty.'], advice: ['The weather was nice.'],
+  paras2: ['We left early. The bus was full.'], paras3: ['One.\nTwo.'], vary: ['I went home. I ate. I slept. Then he came.', 'One sentence only.'], complex1: ['I left. It was late.'], complex2: ['I left because it was late.'], time: ['We ran and sat down.'],
 };
 test('every ready-made point finds what pupils write', () => { const bad = []; for (const [n, L] of Object.entries(YES)) L.forEach(t => { if (!hit(n, t)) bad.push(`${n}: "${t}" is not found`); }); assert.deepEqual(bad, []); });
 test('no ready-made point is earned by any sentence', () => { const bad = []; for (const [n, L] of Object.entries(NO)) L.forEach(t => { if (hit(n, t)) bad.push(`${n}: "${t}" earns the point`); }); assert.deepEqual(bad, []); });

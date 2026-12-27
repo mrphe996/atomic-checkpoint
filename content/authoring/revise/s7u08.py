@@ -43,16 +43,14 @@ NEW_STOPS = {
 
 DROP = {"8.1": ["u8s1p01", "u8s1p03", "u8s1p11"], "8.2": ["u8s2p01", "u8s2p03", "u8s2p04"], "8.3": ["u8s3p01", "u8s3p03", "u8s3p05"], "8.4": ["u8s4p01", "u8s4p02", "u8s4p04"]}
 
-GAS = {"kind": "linegraph", "x": {"min": 0, "max": 5, "step": 1, "label": "Time (min)"}, "y": {"min": 0, "max": 60, "step": 10, "label": "Volume of gas (cm³)"},
-       "series": [{"pts": [[0, 0], [1, 22], [2, 38], [3, 48], [4, 52], [5, 52]], "label": "marble chips + acid"}]}
-CLEAN = {"kind": "barchart", "labels": ["window spray", "bleach", "oven cleaner", "washing-up liquid"], "values": [10, 12.5, 13.5, 8], "ymax": 14, "step": 2, "ylabel": "pH", "xlabel": "Cleaner"}
+GAS = {"kind": "linegraph", "x": {"min": 0, "max": 5, "step": 1, "label": "Time (min)"}, "y": {"min": 0, "max": 60, "step": 2, "label": "Volume of gas (cm³)"}, "series": [{"pts": [[0, 0], [1, 22], [2, 38], [3, 48], [4, 52], [5, 52]], "label": "marble chips + acid"}]}
+CLEAN = {"kind": "barchart", "labels": ["window spray", "bleach", "oven cleaner", "washing-up liquid"], "values": [10, 12.5, 13.5, 8], "ymax": 14, "step": 1, "ylabel": "pH", "xlabel": "Cleaner"}
 SOIL = {"kind": "barchart", "labels": ["field A", "field B", "field C", "field D"], "values": [4.5, 6.5, 7.5, 5.5], "ymax": 8, "step": 1, "ylabel": "Soil pH", "xlabel": "Field"}
-NEUT = {"kind": "linegraph", "x": {"min": 0, "max": 30, "step": 5, "label": "Volume of alkali added (cm³)"}, "y": {"min": 0, "max": 14, "step": 2, "label": "pH"},
-        "series": [{"pts": [[0, 1], [5, 1.2], [10, 1.5], [15, 2.2], [20, 3.5], [24, 7], [26, 10.5], [30, 12]], "label": "pH"}]}
+NEUT = {"kind": "linegraph", "x": {"min": 0, "max": 30, "step": 2, "label": "Volume of alkali added (cm³)"}, "y": {"min": 0, "max": 14, "step": 1, "label": "pH"}, "series": [{"pts": [[0, 1], [5, 1.2], [10, 1.5], [15, 2.2], [20, 3.5], [24, 7], [26, 10.5], [30, 12]], "label": "pH"}]}
 NEW_PRAC = {
  "8.1": [
   nm("u8s1p21", "M", "O1", "Marble chips react with acid. Use the graph. What volume of gas had been made after 2 minutes?", 38, "cm³", tol=1, units=["cm³", "cm3"], fig=GAS, skill="Data"),
-  mc("u8s1p22", "H", "O1", "Use the graph. Why does the line become flat after 4 minutes?", "The reaction has stopped because the acid or the marble has been used up", [("The gas has turned into liquid", "The gas is still there."), ("The reaction is getting faster", "A flat line means no more gas is made."), ("The limewater has run out", "Limewater is not part of this reaction.")], fig=GAS, skill="Data"),
+  mc("u8s1p22", "H", "O1", "Use the graph. Why does the line become flat after 4 minutes?", "The acid or the marble has been used up", [("The gas has cooled and turned into a liquid", "The gas is still there."), ("The reaction is now going at its fastest speed", "A flat line means no more gas is made."), ("The limewater that makes the gas has run out", "Limewater is not part of this reaction.")], fig=GAS, skill="Data"),
   od("u8s1p23", "H", "O1", "Put the steps in order to test the gas from acid + marble chips.", ["Add marble chips to dilute acid in a test tube", "Fit a delivery tube into the test tube", "Bubble the gas through limewater", "Observe whether the limewater turns milky"]),
  ],
  "8.2": [
@@ -81,7 +79,7 @@ NEW_ADV = {
      [("carbon dioxide dissolves in rain → weak (carbonic) acid", ["carbon dioxide|carbonic|co2"]), ("sulfur dioxide / nitrogen oxides from burning fuels", ["sulfur|sulphur|nitrogen|so2|no2|nox"]), ("these form sulfuric / nitric acid in the air", ["sulfuric|sulphuric|nitric|form acid|make acid"])],
      "Normal rain is slightly acidic because carbon dioxide from the air dissolves in it, making weak carbonic acid. Burning fossil fuels releases sulfur dioxide and nitrogen oxides, which react with water in the air to make sulfuric and nitric acids, so acid rain has a lower pH.", need=2, src=src("SRC-EPAACID")))],
  "8.2": [adv(mc("u8s2a5", "VH", "O2", "Red cabbage indicator turns blue-green in a window cleaner and greenish-yellow in an oven cleaner. What can you conclude?", "Both are alkaline, and the oven cleaner is the stronger alkali",
-     [("Both are acidic", "Green and yellow colours show alkalis."), ("The window cleaner is the stronger alkali", "Greenish-yellow shows a higher pH."), ("Both are neutral", "Neutral stays purple.")], src=src("SRC-ACSCAB")))],
+     [("Both are acidic, and the oven cleaner is the stronger acid of the two", "Green and yellow colours show alkalis."), ("Both are alkaline, and the window cleaner is the stronger alkali", "Greenish-yellow shows a higher pH."), ("Both are neutral, as neither of them has turned red", "Neutral stays purple.")], src=src("SRC-ACSCAB")))],
  "8.3": [adv(mc("u8s3a5", "VH", "O3", "Red cabbage indicator is red at about pH 2, purple at pH 4, violet at pH 6, blue at pH 8, blue-green at pH 10 and greenish-yellow at pH 12. A liquid turns it blue. What is its approximate pH and type?", "About 8 – weakly alkaline",
      [("About 2 – strongly acidic", "Red shows pH 2."), ("About 12 – strongly alkaline", "Greenish-yellow shows pH 12."), ("Exactly 7 – neutral", "Blue is above 7.")], skill="Data", src=src("SRC-SACAB")))],
 }

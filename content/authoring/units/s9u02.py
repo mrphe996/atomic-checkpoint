@@ -26,13 +26,13 @@ u.tb("r", "The approximate make-up of urine. Complete the table.", ["Substance",
 u.od("r", "Order the path of urine.", ["Kidney", "Ureter", "Bladder", "Urethra"], o="O3")
 u.ex("r", "Explain why urine is darker yellow when a person is dehydrated.", [("body conserves / saves water", ["conserv|save|keep"]), ("less water in urine", ["less water|less urine|concentrat"]), ("same waste in less water – darker", ["darker|concentrat|same waste"])],
      "When dehydrated, the body conserves water, so the kidneys make less urine. The waste is dissolved in less water, so the urine is more concentrated and darker.", o="O2")
-u.mc("r", "Excretion is…", "removing waste products made by the body's chemical reactions", [("removing undigested food", "That is egestion."), ("taking in food", "No."), ("breathing in oxygen", "No.")])
+u.mc("r", "Excretion is…", "removing waste made by chemical reactions", [("removing undigested food from the body as faeces", "That is egestion."), ("taking in food and breaking it down into small pieces", "No."), ("breathing in oxygen and using it to release energy", "No.")])
 u.mc("r", "Urea is made when the body breaks down…", "proteins", ["fats", "starch", "water"], o="O2")
 u.mc("r", "Blood enters the kidney through the…", "renal artery", ["renal vein", "ureter", "urethra"], o="O4", d="H")
 u.mc("r", "Why might a patient whose kidneys have failed need dialysis?", "A machine must remove urea and excess water from their blood", ["To add urea to the blood", "To pump blood round the body", "To digest proteins"], o="O4", d="VH")
 mcs("p", [
     ("'To excrete' means to…", "get rid of", ["take in", "digest", "store"]),
-    ("Metabolism is…", "all the chemical reactions in the body", ["breathing only", "eating food", "growing hair"]),
+    ("Metabolism is…", "all the chemical reactions in the body", ["breathing air in and out of the lungs", "eating food and breaking it down in the gut", "growing longer hair and stronger nails"]),
     ("Excretion stops … from building up.", "toxic substances", ["oxygen", "vitamins", "useful nutrients"]),
     ("The body is about … water.", "60%", ["10%", "95%", "30%"]),
     ("We can survive only about … without water.", "three days", ["three weeks", "three months", "three hours"]),

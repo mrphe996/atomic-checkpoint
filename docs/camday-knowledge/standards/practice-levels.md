@@ -47,3 +47,16 @@ The marker accepts equivalent answers by itself; data only states what the quest
 - Marks: `pts` (the worksheet and tests total it). Mark-scheme lines go in `reason` as "M1 …", "A1 …".
 - Check: `node tools/marker_scan.mjs --strict` (model answer passes its own marker, typed alternatives pass, Expand/Simplify refuse
   the expression copied from the question), `node tests/grade-core-equiv.test.mjs`, `node tests/pc-grade-snapshot.test.mjs`.
+
+## The sentences behind a typed explanation (28 Dec 2026)
+Every typed explanation of Science 5–9 ends with three sentences: the learner writes, then chooses the one that says what is meant (`follow`).
+The rows stand in `content/authoring/practice_why.py` (Practice) and `film_why.py` (films); `python3 content/authoring/film_why.py` puts them in, `--check` compares.
+- One right sentence (true without "it depends", answers all parts, the numbers of the question), one that turns it round, one with a mistake learners of
+  this age really make; each wrong one with a hint that fits it, never the answer. 8–20 words, the same form and length; the right one is the longest in a third.
+- **Safety:** no sentence, hint, model answer or explanation may tell a child to do what is dangerous (heat, chemicals, electricity, heights, the Sun, water),
+  also not as a thought experiment, or call it safe. Say what somebody else does, or what is already there.
+- A second person reads every row against its question before it goes in: of 1,001 rows, 134 were repaired that way, and about 45 questions with them.
+
+## Options of a multiple-choice question
+The right answer must not stand out: it is the longest option in about one question of three or four (`length` = characters). Take reasons nobody asked for out of
+the right one, or give the wrong ones the reason a learner with that mistake would give. A change of an option keeps its feedback true.

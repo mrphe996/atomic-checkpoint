@@ -31,13 +31,13 @@ u.mc("r", "Iron ore such as haematite contains…", "iron oxide", ["pure iron", 
 u.mc("r", "Why can sodium only be extracted by electrolysis?", "It is so reactive that carbon cannot take the oxygen away from it.", [("It is not found in rocks.", "No."), ("It melts too easily.", "Not the reason."), ("Electrolysis is cheaper.", "It is more expensive.")], d="VH")
 for p, r, w in [
     ("Metal + oxygen →", "metal oxide", ["metal salt", "metal hydroxide", "hydrogen"]),
-    ("Magnesium burns with a…", "dazzling white flame", ["blue flame", "green flame", "no flame"]),
-    ("Iron reacts with oxygen…", "slowly, forming rust over time", ["violently", "never", "only in oil"]),
+    ("Magnesium burns with a…", "dazzling white flame", ["quiet, pale blue flame", "bright apple-green flame", "red glow but no flame"]),
+    ("Iron reacts with oxygen…", "slowly, forming rust over time", ["violently, with a bright white flame", "not at all, so it stays shiny", "fast, so it is kept under oil"]),
     ("Copper heated in air slowly forms…", "black copper oxide", ["white magnesium oxide", "rust", "gold"]),
     ("Which metal does NOT react with oxygen even when heated?", "Gold", ["Iron", "Magnesium", "Calcium"]),
     ("Which metal reacts most violently with oxygen?", "Potassium", ["Copper", "Zinc", "Silver"]),
     ("Rocks containing metal compounds are called…", "ores", ["alloys", "salts", "oxides only"]),
-    ("In a blast furnace iron ore reacts with…", "carbon monoxide", ["oxygen", "water", "gold"]),
+    ("In a blast furnace iron ore reacts with…", "carbon monoxide", ["oxygen in the air", "hot water vapour", "carbon dioxide gas"]),
     ("Carbon dioxide from blast furnaces is a…", "greenhouse gas", ["metal", "catalyst", "salt"]),
     ("Electrolysis uses…", "an electric current", ["a magnet", "sunlight only", "water only"]),
     ("Electrolysis of molten iron oxide makes iron and…", "oxygen", ["hydrogen", "carbon", "salt"]),
@@ -53,7 +53,7 @@ u.ms("p", "Select ALL the metals that do not react with oxygen even when heated.
 u.ex("a", "* Advanced. A company wants to make 'green steel'. Explain why using electrolysis powered by solar energy would reduce its climate impact.", [("blast furnace releases carbon dioxide", ["carbon dioxide|greenhouse"]), ("electrolysis does not need carbon / no CO2 from the reaction", ["no carbon|without carbon|split|electricity"]), ("solar is renewable – no CO2 from electricity", ["solar|renewable"])],
      "A blast furnace releases lots of carbon dioxide. Electrolysis splits iron oxide using electricity instead of carbon, and if the electricity comes from solar power, little carbon dioxide is released.")
 u.mc("a", "Why does rust form on an iron gate but not on a gold ring?", "Iron reacts slowly with oxygen and water; gold is unreactive.", ["Gold is magnetic.", "Iron is unreactive.", "Gold reacts faster."], skill="Reasoning")
-u.mc("a", "A metal burns brightly in air but does not react as violently as sodium. Where is it in the reactivity series?", "Below sodium but above zinc, like magnesium", ["Above potassium", "Below gold", "Below copper"], skill="Reasoning")
+u.mc("a", "A metal burns brightly in air but does not react as violently as sodium. Where is it in the reactivity series?", "Below sodium but above zinc, like magnesium", ["Above potassium, at the top of the series", "Below gold, at the very bottom of the series", "Below copper but above silver and gold"], skill="Reasoning")
 u.mc("a", "Why does electrolysis cost more than a blast furnace?", "It needs a lot of electricity to keep the iron oxide molten and split it.", ["It uses gold.", "It needs no energy.", "It is very fast."])
 u.stop("they're stored in oil, to keep air away from them", "Metal + oxygen gives…", "a metal oxide", ["a metal salt", "hydrogen", "water"])
 u.stop("perfect for jewellery and coins", "Which metal does not react with oxygen even when heated?", "Gold", ["Iron", "Copper", "Magnesium"])
@@ -68,10 +68,10 @@ u.ex("r", "Magnesium heated in steam formed magnesium oxide, not magnesium hydro
      "Most metals react with water to form a hydroxide, so magnesium forming an oxide with steam is unexpected and does not fit the pattern – an anomaly.")
 u.mc("r", "Calcium in water forms a milky white precipitate of…", "calcium hydroxide", ["calcium chloride", "calcium oxide", "calcium carbonate"])
 u.mc("r", "Universal Indicator shows that metal hydroxide solutions are…", "alkaline", ["acidic", "neutral", "pure"], d="H")
-u.mc("r", "Why can the hydrogen burn when potassium reacts with water?", "The reaction gives out so much heat that the hydrogen ignites", [("Potassium is cold", "No."), ("Water burns", "No."), ("Oxygen is made", "Hydrogen is made.")], d="H")
+u.mc("r", "Why can the hydrogen burn when potassium reacts with water?", "The reaction gives out enough heat to ignite the hydrogen", [("Potassium is cold, so the hydrogen catches fire on it", "No."), ("Water itself starts to burn in the flame of a reactive metal", "No."), ("Oxygen is made in the reaction, and this helps the metal to burn", "Hydrogen is made.")], d="H")
 u.mc("r", "Which metal is the least reactive with water?", "Gold", ["Calcium", "Sodium", "Magnesium"], d="VH")
 for p, r, w in [
-    ("Potassium on water…", "whizzes around the surface", ["sinks quietly", "does nothing", "turns blue"]),
+    ("Potassium on water…", "whizzes around the surface", ["sinks quietly to the bottom", "floats and does nothing at all", "turns into a blue solid"]),
     ("Potassium reacts with water more violently than…", "sodium", ["nothing", "caesium", "rubidium"]),
     ("Magnesium reacts with cold water…", "only slowly", ["violently", "explosively", "not at all ever"]),
     ("Magnesium with steam forms…", "magnesium oxide", ["magnesium hydroxide", "magnesium chloride", "gold"]),
@@ -81,7 +81,7 @@ for p, r, w in [
     ("Silver with water…", "does not react", ["burns", "fizzes", "dissolves"]),
     ("The gas given off when metals react with water is…", "hydrogen", ["oxygen", "carbon dioxide", "chlorine"]),
     ("Sodium + water →", "sodium hydroxide + hydrogen", ["sodium oxide + oxygen", "sodium chloride", "sodium + water"]),
-    ("A metal hydroxide solution turns Universal Indicator…", "blue or purple", ["red", "orange", "yellow"]),
+    ("A metal hydroxide solution turns Universal Indicator…", "blue or purple", ["red or orange", "orange or yellow", "yellow or green"]),
     ("Calcium reacts with water…", "steadily with bubbles", ["violently with flames", "not at all", "only when frozen"]),
     ("Which reacts fastest with water?", "Potassium", ["Calcium", "Iron", "Copper"]),
     ("The more reactive a metal, the…", "faster it reacts with water", ["slower it reacts", "heavier it is", "shinier it is"]),
@@ -93,9 +93,9 @@ u.ms("p", "Select ALL the metals that do not react with water or steam.", ["Copp
 u.gd("p", "Cold water, hot water/steam only, or no reaction?", "Reacts with", [("Calcium", "Cold water"), ("Zinc", "Hot water or steam only"), ("Gold", "No reaction")])
 u.ex("a", "* Advanced. Explain how you could show safely that the gas produced when calcium reacts with water is hydrogen.", [("collect gas in a test tube", ["collect|test tube"]), ("lighted splint – squeaky pop", ["squeaky|pop|splint"])],
      "Collect the gas in an upside-down test tube and hold a lighted splint at the mouth. A squeaky pop shows the gas is hydrogen.")
-u.mc("a", "Lithium reacts with water steadily but less violently than sodium. Where does it fit?", "Below sodium and above calcium", ["Above potassium", "Below copper", "Below gold"], skill="Reasoning")
+u.mc("a", "Lithium reacts with water steadily but less violently than sodium. Where does it fit?", "Below sodium and above calcium", ["Above potassium, at the very top", "Below copper and above silver", "Below gold, right at the bottom"], skill="Reasoning")
 u.mc("a", "Why are reactions of potassium with water only shown by teachers behind a safety screen?", "The reaction is violent, hot and the hydrogen can ignite.", ["Potassium is poisonous only.", "Water is dangerous.", "It produces gold."], skill="Reasoning")
-u.mc("a", "A student records copper fizzing in water. What is the most likely explanation?", "The copper was not pure or the result was recorded wrongly – it is anomalous.", ["Copper is very reactive.", "Copper always fizzes.", "Water was acidic copper."], skill="Reasoning")
+u.mc("a", "A student records copper fizzing in water. What is the most likely explanation?", "The copper was not pure, or the result was recorded wrongly.", ["Copper is very reactive, so it fizzes like sodium in water.", "The student recorded it correctly: copper always fizzes a little.", "The water was acidic, and copper fizzes in acids."], skill="Reasoning")
 u.stop("the heat can make the hydrogen burn", "Metals react with water to form a metal hydroxide and…", "hydrogen", ["oxygen", "carbon dioxide", "salt"])
 u.stop("called an anomaly", "An unexpected result is called…", "an anomaly", ["a prediction", "a hypothesis", "a constant"])
 
@@ -108,7 +108,7 @@ u.ex("r", "Explain why aluminium drinks cans have a plastic lining inside.", [("
      "Fizzy drinks are acidic, and the acid would react with the aluminium. The plastic lining keeps the drink away from the metal.")
 u.mc("r", "Zinc + hydrochloric acid →", "zinc chloride + hydrogen", ["zinc sulfate + hydrogen", "zinc oxide + water", "zinc + chlorine"])
 u.mc("r", "A substance that does not react with other substances is…", "inert", ["reactive", "an acid", "a catalyst"], d="H")
-u.mc("r", "Why must impurities be removed from medicines?", "They are unwanted products that could be harmful", ["They add flavour", "They make medicines stronger", "They are always water"], d="H")
+u.mc("r", "Why must impurities be removed from medicines?", "They are unwanted products that could be harmful", ["They add flavour, so people take too much medicine", "They make medicines stronger than the label says they are", "They are always water and can be boiled off"], d="H")
 u.mc("r", "Why are sodium and potassium never added to acid in a school lab?", "They react far too violently.", [("They don't react with acids.", "They react violently."), ("They are too expensive.", "Not the reason."), ("They make no gas.", "No.")], d="VH")
 for p, r, w in [
     ("Magnesium in dilute hydrochloric acid…", "fizzes vigorously", ["does nothing", "turns gold", "freezes"]),
@@ -135,7 +135,7 @@ u.ex("a", "* Advanced. Plan a fair test to compare how reactive magnesium, zinc 
      "Use the same volume and concentration of acid and the same mass and size of each metal. Measure the volume of hydrogen made in one minute (or count bubbles) for each metal.")
 u.mc("a", "A reaction makes the salt you want plus an unwanted product. What is the unwanted product?", "An impurity that must be removed", ["A catalyst", "An inert metal", "The solvent"])
 u.mc("a", "Why does the mass of a beaker of acid and magnesium fall during the reaction?", "Hydrogen gas escapes into the air.", ["Magnesium disappears.", "Acid evaporates instantly.", "Mass is destroyed."], skill="Reasoning")
-u.mc("a", "Why is platinum used for electrical contacts in medical implants?", "It is very unreactive, so it does not corrode in the body.", ["It is very reactive.", "It is cheap.", "It dissolves in acid."], skill="Reasoning")
+u.mc("a", "Why is platinum used for electrical contacts in medical implants?", "It is very unreactive, so it does not corrode in the body.", ["It is very reactive, so it joins quickly to the body.", "It is cheap, so a broken contact can be changed at a low cost.", "It dissolves in acid, so the body can take it in slowly."], skill="Reasoning")
 u.stop("nitric acid makes nitrates", "Metal + dilute acid gives a metal salt and…", "hydrogen", ["oxygen", "water only", "carbon dioxide"])
 u.stop("so aluminium cans need a plastic lining inside", "Which metal does not react with dilute hydrochloric acid?", "Copper", ["Magnesium", "Zinc", "Iron"])
 u.stop("must be removed, for example from medicines and food", "A substance that does not react with other substances is…", "inert", ["reactive", "acidic", "a salt"])
@@ -147,10 +147,10 @@ u.gd("r", "Use the reactivity series. Will each metal react with dilute acid?", 
 u.tb("r", "Position in the reactivity series (1 = most reactive). Complete the table.", ["Metal", "Position"], [["Potassium", "1"], ["Calcium", B(3)], ["Zinc", B(5)], ["Gold", B(9)]])
 u.ex("r", "Explain how galvanising protects steel from rusting.", [("coating of zinc", ["zinc"]), ("zinc forms protective oxide layer", ["oxide|layer|coat"]), ("keeps air and water away from iron", ["air|water|oxygen"])],
      "Steel is coated with zinc, which forms a protective oxide layer that keeps air and water away from the iron, so it does not rust.")
-u.mc("r", "A catalyst is a substance that…", "speeds up a reaction without being changed itself", [("is used up in a reaction", "No."), ("slows reactions", "No."), ("is always a gas", "No.")])
+u.mc("r", "A catalyst is a substance that…", "speeds up a reaction but is not used up", [("is used up in a reaction to make it faster", "No."), ("slows down a reaction so that it is safer", "No."), ("is always a gas that a reaction gives off", "No.")])
 u.mc("r", "Which metals are used in catalytic converters?", "Platinum, palladium and rhodium", ["Iron, copper and zinc", "Sodium and potassium", "Gold and silver only"], d="H")
-u.mc("r", "A metal that reacts strongly with oxygen will also react…", "strongly with water and dilute acids", [("weakly with water", "No."), ("not at all with acids", "No."), ("only with gold", "No.")], d="H")
-u.mc("r", "Why might using rare metals in catalytic converters raise concerns?", "They are rare, costly and mined in only a few places.", [("They are too common.", "No."), ("They are not metals.", "No."), ("They react with petrol.", "No.")], d="VH")
+u.mc("r", "A metal that reacts strongly with oxygen will also react…", "strongly with water and acids", [("weakly with water and with acids", "No."), ("not at all with water or acids", "No."), ("only with other metals, like gold", "No.")], d="H")
+u.mc("r", "Why might using rare metals in catalytic converters raise concerns?", "They are costly and mined in only a few places.", [("They are too common to be worth much.", "No."), ("They are not real metals and break easily in a hot car.", "No."), ("They react with the petrol, so the car could catch fire.", "No.")], d="VH")
 for p, r, w in [
     ("The reactivity series lists metals from…", "most reactive to least reactive", ["heaviest to lightest", "oldest to newest", "cheapest to dearest"]),
     ("The most reactive metal in this series is…", "potassium", ["gold", "iron", "zinc"]),
@@ -159,8 +159,8 @@ for p, r, w in [
     ("Which is more reactive, zinc or iron?", "Zinc", ["Iron", "They are equal", "Neither"]),
     ("The reactivity series helps us…", "predict how a metal will react", ["measure mass", "find boiling points", "draw food chains"]),
     ("Galvanised steel is coated with…", "zinc", ["gold", "copper", "sodium"]),
-    ("Catalytic converters reduce…", "harmful exhaust gases", ["engine size", "fuel price", "tyre wear"]),
-    ("Platinum is a…", "catalyst in catalytic converters", ["fuel", "plastic", "acid"]),
+    ("Catalytic converters reduce…", "harmful exhaust gases", ["the size of the engine", "the amount of fuel used", "wear on the tyres"]),
+    ("Platinum is a…", "catalyst used in car exhausts", ["fuel burnt in car engines", "plastic used in car bumpers", "strong acid used in car batteries"]),
     ("Calcium is placed…", "between sodium and magnesium", ["above potassium", "below gold", "between copper and silver"]),
     ("Silver is placed…", "between copper and gold", ["above sodium", "between zinc and iron", "at the top"]),
     ("Which metal could be stored safely in air?", "Copper", ["Potassium", "Sodium", "Calcium"]),
@@ -174,7 +174,7 @@ u.gd("p", "More or less reactive than zinc?", "Compared with zinc", [("Magnesium
 u.mt("p", "Match the use to the property.", [("Gold jewellery", "very unreactive"), ("Zinc coating on steel", "reacts to form a protective layer"), ("Platinum in converters", "acts as a catalyst")])
 u.ex("a", "* Advanced. A new metal X reacts slowly with cold water and fizzes steadily with dilute acid. Use the reactivity series to place X and justify your answer.", [("reacts with water – fairly reactive", ["water"]), ("not violent – below calcium / sodium", ["below (calcium|sodium)|not violent"]), ("above zinc / iron – similar to magnesium", ["magnesium|above (zinc|iron)"])],
      "X reacts with water and acid but not violently, so it is below calcium and sodium. It reacts with cold water, so it is above zinc and iron – similar to magnesium.")
-u.mc("a", "Why does zinc protect steel even when the zinc coating is scratched?", "Zinc is more reactive than iron, so it reacts first and protects the iron.", ["Zinc is less reactive.", "Scratches heal.", "Iron becomes gold."], skill="Reasoning")
+u.mc("a", "Why does zinc protect steel even when the zinc coating is scratched?", "Zinc is more reactive than iron, so it reacts first.", ["Zinc is less reactive than iron, so it never corrodes.", "Scratches heal, as the zinc grows back over the steel.", "The iron becomes as unreactive as gold under the zinc."], skill="Reasoning")
 u.mc("a", "Which pair would react most violently?", "Potassium and water", ["Copper and water", "Gold and acid", "Silver and oxygen"])
 u.mc("a", "Why do we not use potassium to make coins?", "It reacts violently with air and water.", ["It is too heavy.", "It is inert.", "It is too shiny."], skill="Reasoning")
 u.stop("helps us predict how a metal will react", "Which metal is at the top of the reactivity series?", "Potassium", ["Gold", "Iron", "Zinc"])

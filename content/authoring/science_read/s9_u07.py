@@ -16,7 +16,7 @@ READ["7.1"] = L(
     I("Salts around us",
       "Table salt (sodium chloride) is just one **salt**.",
       fig=CARD("Useful salts", [{"icon": "wheat", "t": "Ammonium nitrate", "d": "fertiliser"}, {"icon": "pill", "t": "Calcium sulfate", "d": "plaster casts"},
-                                {"icon": "cup", "t": "Sodium hydrogencarbonate", "d": "baking soda"}, {"icon": "flame", "t": "Copper and strontium salts", "d": "colours in fireworks"}], 4),
+                                {"icon": "cup", "t": "Sodium hydrogencarbonate", "d": "baking soda"}, {"icon": "fireworks", "t": "Copper and strontium salts", "d": "colours in fireworks"}], 2),
       then=["A salt is an **ionic compound**. Every acid contains **hydrogen ions (H⁺)**; a salt forms when those hydrogen ions are **replaced by metal ions or ammonium ions**."]),
     I("Acid + base → salt + water",
       "**Bases** are metal oxides and metal hydroxides. Bases that dissolve in water are **alkalis** (e.g. sodium hydroxide); others, like copper oxide, are insoluble but still react with acids.",

@@ -1,5 +1,40 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 4 Unit 6 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(4, 6)
+"""Science Stage 4 Unit 6 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p4u06s1p01 p4u06s1p03 v2_s4u06_6_1_01 p4u06s1p04 p4u06s1p05 p4u06s1p07 p4u06s1p08 p4u06s1p12 p4u06s1p19 p4u06s1a03 p4u06s2p01 p4u06s2p05 p4u06s2p07 p4u06s2p19 p4u06s2a03 p4u06s3p01 p4u06s3p06 p4u06s3p07 p4u06s3p11 p4u06v3Aq02 p4u06v3Aq03 p4u06v3Bq01 p4u06v3Bq02", {"kind": "sciCards", "cards": [{"icon": "plug", "t": "electricity"}]}),
+    ("p4u06s1p10 p4u06s2a01 p4u06s4p01 p4u06v3Aq15 p4u06v3Aq16 p4u06v3Aq17 p4u06v3Bq05 p4u06v3Bq23", {"kind": "sciCards", "cards": [{"icon": "bulb", "t": "a bulb"}]}),
+    ("p4u06s1p11 p4u06s1h01 p4u06v3Aq09 p4u06v3Aq10 p4u06v3Aq11 p4u06v3Aq12", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@circuitgap", 240, 88, 132]], "text": [["a gap in the circuit", 240, 176, 18]]}),
+    ("p4u06s1a01 p4u06s5a02 p4u06v3Aq24", {"kind": "sciCards", "cards": [{"icon": "battery", "t": "a battery"}]}),
+    ("p4u06s1a02", {"kind": "sciCards", "cards": [{"icon": "pencil", "t": "a pencil"}]}),
+    ("p4u06s2p02 p4u06s2p12 v2_s4u06_6_3_03 p4u06s3p10 p4u06v3Bq22", {"kind": "sciCards", "cards": [{"icon": "plug", "t": "mains electricity"}]}),
+    ("v2_s4u06_6_2_02 p4u06s3a01 p4u06s4p02 p4u06s4p06 p4u06s4p07 p4u06s4p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@switchoff", 240, 88, 132]], "text": [["a switch", 240, 176, 18]]}),
+    ("p4u06s2p04", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "an experiment"}]}),
+    ("p4u06s2p09", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@lamp", 240, 88, 132]], "text": [["a lamp", 240, 176, 18]]}),
+    ("p4u06s2p10 p4u06s2a02", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "water"}]}),
+    ("p4u06s2p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bathroom", 240, 88, 132]], "text": [["a bathroom", 240, 176, 18]]}),
+    ("p4u06s2h01 p4u06v3Aq04", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@plug", 240, 88, 132]], "text": [["a plug", 240, 176, 18]]}),
+    ("p4u06s3p03", {"kind": "sciCards", "cards": [{"icon": "pan", "t": "a pan"}]}),
+    ("p4u06s3a03 p4u06s5p08 p4u06v3Bq18 p4u06v3Bq19", {"kind": "sciCards", "cards": [{"icon": "bulb", "t": "light"}]}),
+    ("v2_s4u06_6_4_04 p4u06s5p11 p4u06v3Aq06 p4u06v3Bq21", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@circuit", 240, 88, 132]], "text": [["a circuit", 240, 176, 18]]}),
+    ("p4u06s4p04 p4u06v3Aq25", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@torch", 240, 88, 132]], "text": [["a torch", 240, 176, 18]]}),
+    ("p4u06s4p08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@paperclip", 240, 88, 132]], "text": [["a paper clip", 240, 176, 18]]}),
+    ("p4u06s4a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@switchoff", 122, 88, 124], ["@switchoff", 358, 88, 124]], "text": [["switch 1", 122, 176, 17], ["switch 2", 358, 176, 17]]}),
+    ("p4u06s4a02", {"kind": "sciCards", "cards": [{"icon": "bulb", "t": "a fridge light"}]}),
+    ("p4u06s5p01 p4u06s5p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@circuitseries", 240, 88, 132]], "text": [["two bulbs in one loop", 240, 176, 18]]}),
+    ("p4u06s5p02 p4u06s5p05 p4u06s5p19 p4u06s5p20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@battery", 122, 88, 124], ["@bulb", 358, 88, 124]], "text": [["a battery", 122, 176, 17], ["a bulb", 358, 176, 17]]}),
+    ("p4u06s5p07 p4u06s5p12 p4u06s5a03 p4u06v3Bq07", {"kind": "sciCards", "cards": [{"icon": "music", "t": "sound"}]}),
+    ("p4u06s5a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 110, 184, "#F4F7FB", "#C9D4E3"], [126, 8, 110, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 110, 184, "#F4F7FB", "#C9D4E3"], [362, 8, 110, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@battery", 63, 88, 92], ["@battery", 181, 88, 92], ["@bulb", 299, 88, 92], ["@bulb", 417, 88, 92]], "text": [["a battery", 63, 176, 13], ["a battery", 181, 176, 13], ["a bulb", 299, 176, 13], ["a bulb", 417, 176, 13]]}),
+    ("p4u06s5h01", {"kind": "sciCards", "cards": [{"icon": "bulb", "t": "a lamp"}]}),
+    ("p4u06v3Aq01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bulboff", 240, 88, 132]], "text": [["the bulb stays dark", 240, 176, 18]]}),
+    ("p4u06v3Aq07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"], [165.3, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"], [322.7, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@battery", 82.7, 88, 112], ["@battery", 240, 88, 112], ["@bulb", 397.3, 88, 112]], "text": [["a battery", 82.7, 176, 15], ["a battery", 240, 176, 15], ["a bulb", 397.3, 176, 15]]}),
+    ("p4u06v3Aq08 p4u06v3Aq18 p4u06v3Aq19 p4u06v3Aq20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"], [165.3, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"], [322.7, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@battery", 82.7, 88, 112], ["@bulb", 240, 88, 112], ["@bulb", 397.3, 88, 112]], "text": [["a battery", 82.7, 176, 15], ["a bulb", 240, 176, 15], ["a bulb", 397.3, 176, 15]]}),
+    ("p4u06v3Aq21", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@robot", 240, 88, 132]], "text": [["Pip the robot", 240, 176, 18]]}),
+    ("p4u06v3Aq22", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@wire", 240, 88, 132]], "text": [["an electric wire", 240, 176, 18]]}),
+    ("p4u06v3Bq03", {"kind": "sciCards", "cards": [{"icon": "pylon", "t": "power lines"}]}),
+    ("p4u06v3Bq09 p4u06v3Bq10 p4u06v3Bq11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@battery", 122, 88, 124], ["@bulb", 358, 88, 124]], "text": [["batteries", 122, 176, 17], ["bulbs", 358, 176, 17]]}),
+    ("p4u06v3Bq15 p4u06v3Bq16 p4u06v3Bq17", {"kind": "scene", "h": 200, "boxes": [[8, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"], [165.3, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"], [322.7, 8, 149.3, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@battery", 82.7, 88, 112], ["@bulb", 240, 88, 112], ["@paperclip", 397.3, 88, 112]], "text": [["a battery", 82.7, 176, 15], ["a bulb", 240, 176, 15], ["a paper clip", 397.3, 176, 15]]}),
+    ("p4u06v3Bq25", {"kind": "sciCards", "cards": [{"icon": "house", "t": "a house"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

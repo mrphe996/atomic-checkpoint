@@ -34,7 +34,7 @@ PAGE_JS = r"""(maths) => {
   while ((n = walk.nextNode())) { const t = n.nodeValue, p = n.parentElement; if (!t.trim() || !p || p.closest('.katex,script,style,svg') || !vis(p)) continue;
     const w = where(p), bit = s => JSON.stringify(s.trim().slice(0, 60));
     if (/\\(frac|sqrt|left|right|times|div|text|mathrm)\b|\$[^$]*[\\^_{][^$]*\$/.test(t)) out.push(`MATH ${w} raw TeX in the text: ${bit(t)}`);
-    if (maths && !p.closest('.pcms-model,[data-notex],.notex') && /[√∛⁰¹²³⁴⁵⁶⁷⁸⁹]|\d\s*\/\s*\d/.test(t)) out.push(`MATH ${w} maths left as plain text: ${bit(t)}`);
+    if (maths && !p.closest('.pcms-model,[data-notex],.notex') && /[√∛⁰¹²³⁴⁵⁶⁷⁸⁹]|\d\s*\/\s*\d/.test(t.replace(/√\((?=\[|\s*$)/g, ''))) out.push(`MATH ${w} maths left as plain text: ${bit(t)}`);
     if (/\ufffd|Ã.|â€|Â[^\w]/.test(t)) out.push(`TEXT ${w} broken characters: ${bit(t)}`);
     if (/\b(undefined|NaN)\b|\[object Object\]|\bnull\b/.test(t)) out.push(`TEXT ${w} program value shown: ${bit(t)}`);
     if (/\{\d+\}|\*\*/.test(t)) out.push(`TEXT ${w} unfilled marker: ${bit(t)}`); }
@@ -110,7 +110,7 @@ def run(ids):
         pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core')
         pg.evaluate(SIGNUP); pg.wait_for_timeout(1500)
         P = {i: json.load(open(os.path.join(DEMO, i + '.json'))) for i in ids}
-        for c in sorted({(10 if P[i]['subject'] in ('Mathematics', 'Maths') else 0) + P[i]['stage'] % 10 for i in ids}): pg.evaluate(f"Core.enrol({c}, '0')")
+        for c in sorted({{'Mathematics': 10, 'Maths': 10, 'English as a Second Language': 20}.get(P[i]['subject'], 0) + P[i]['stage'] % 10 for i in ids}): pg.evaluate(f"Core.enrol({c}, '0')")
         pg.wait_for_timeout(800)
         checked = False
         for pid in ids:
@@ -135,7 +135,7 @@ def run(ids):
                 if not f.endswith('.svg'): continue
                 r = pg.goto(f'{BASE}media/papers/{pid}/{f}')
                 bad += [f'{f}: IMG does not load ({r.status if r else "no answer"})'] if not r or not r.ok else [f'{f}: {x}' for x in pg.evaluate(SVG_JS)]
-            pg.goto(BASE); pg.wait_for_function('window.Core')
+            pg.goto(BASE); pg.wait_for_function('window.Core && Core.cur()')   # the learner is there again
             print(f"{'FAIL' if bad else 'ok  '} {pid}" + ''.join('\n       ' + x for x in bad), flush=True)
             if bad: fails[pid] = bad
         b.close()

@@ -23,8 +23,8 @@ u.tb("r", "Temperature before and after mixing. Complete the change.", ["Reactio
 u.mc("r", "In an exothermic reaction the temperature of the surroundings…", "goes up", [("goes down", "That is endothermic."), ("stays the same", "No."), ("becomes zero", "No.")])
 u.ex("r", "Explain why a setting plaster cast feels warm.", [("plaster reacts with water", ["react|water|gypsum"]), ("exothermic", ["exothermic"]), ("releases heat to the surroundings / skin", ["release|give.*heat|heat"])],
      "Plaster of Paris reacts with water to form gypsum. This reaction is exothermic, so it releases heat to the surroundings and the cast feels warm.")
-u.mc("r", "Why is freezing water an exothermic process?", "Particles lose energy as they lock into place, releasing heat", [("Particles gain energy", "That is melting."), ("New substances are made", "No – it is a physical change."), ("It takes in heat", "No.")], o="O2")
-u.mc("r", "How does an instant heat pack work?", "A substance dissolves exothermically and releases heat", [("It takes in heat from the skin", "That is a cold pack."), ("It burns fuel", "No."), ("It contains ice", "No.")], o="O2", d="H")
+u.mc("r", "Why is freezing water an exothermic process?", "Particles lose energy as they lock into place", [("Particles gain energy as they break away from each other", "That is melting."), ("New substances are made, and this releases heat", "No – it is a physical change."), ("The water takes in heat from the air as it turns into ice", "No.")], o="O2")
+u.mc("r", "How does an instant heat pack work?", "A substance in it dissolves and releases heat", [("A substance in it takes in heat from your skin", "That is a cold pack."), ("A small amount of fuel burns in it and releases heat", "No."), ("Ice in it melts and gives heat to your skin", "No.")], o="O2", d="H")
 u.mc("r", "In an exothermic reaction the products have…", "less energy than the reactants", [("more energy than the reactants", "That is endothermic."), ("no energy", "No."), ("the same energy", "No.")], d="H")
 u.mc("r", "Why might a biogas digester help families without clean fuel?", "Bacteria turn waste into biogas, a cleaner fuel that burns exothermically for cooking", [("It makes electricity from ice", "No."), ("It cools food", "No."), ("It turns biogas into manure", "Reversed.")], d="VH")
 for p, r, w, o in [
@@ -51,7 +51,7 @@ u.mt("p", "Match the use to the exothermic change.", [("Instant heat pack", "dis
 u.ex("a", "* Advanced. Explain, in terms of particles, why water releases heat as it freezes.", [("particles lose energy", ["lose energy|less energy"]), ("slow down / lock into fixed positions", ["slow|fixed|lock"]), ("energy transferred to surroundings as heat", ["surroundings|release|give"])],
      "As water freezes its particles lose energy, slow down and lock into fixed positions. The energy they lose is transferred to the surroundings as heat.", o="O2")
 u.nm("a", "A reaction starts at 18.5 °C and reaches 31.0 °C. What is the temperature rise?", 12.5, "°C", tol=0.05)
-u.mc("a", "Why is a thermometer reading more useful than touching a beaker to decide if a reaction is exothermic?", "It measures the change accurately instead of guessing.", ["Touch is always more accurate.", "Thermometers measure mass.", "There is no difference."], skill="Reasoning")
+u.mc("a", "Why is a thermometer reading more useful than touching a beaker to decide if a reaction is exothermic?", "It measures how much the temperature changes.", ["Touch is more accurate, but a thermometer is quicker to use.", "A thermometer measures the mass that is lost in the reaction.", "It is no better: a hand feels the temperature just as exactly."], skill="Reasoning")
 u.mc("a", "Why do the products of combustion have less energy than the fuel and oxygen?", "Energy was transferred to the surroundings as heat and light.", ["Energy was destroyed.", "Products always weigh less.", "Oxygen absorbs all the energy."], skill="Reasoning")
 u.stop("so the temperature goes up", "In an exothermic reaction, the temperature…", "goes up", ["goes down", "stays the same", "falls to zero"])
 u.stop("to make a salt and water", "Neutralisation is an acid reacting with…", "an alkali", ["a metal only", "oxygen", "ice"])
@@ -61,18 +61,18 @@ u.stop("heating up to about 54 degrees Celsius", "Freezing water is…", "an exo
 u.sec("7.2", "O3")
 u.gd("r", "Exothermic or endothermic?", "Type", [("Photosynthesis", "Endothermic"), ("Combustion", "Exothermic"), ("Thermal decomposition", "Endothermic"), ("Ice melting", "Endothermic")])
 u.tb("r", "Temperature change when dissolving. Complete the table.", ["Substance", "Start (°C)", "End (°C)", "Change (°C)"], [["Ammonium chloride", "20", "12", B(-8)], ["Calcium chloride", "20", "31", B(11)]], o="O4")
-u.mc("r", "In an endothermic reaction the mixture feels…", "cold, because it takes in heat", [("warm", "That is exothermic."), ("the same", "No."), ("sticky", "No.")])
+u.mc("r", "In an endothermic reaction the mixture feels…", "cold, because it takes in heat", [("warm, because it takes in heat", "That is exothermic."), ("the same, because no heat moves", "No."), ("hot, because reactions make heat", "No.")])
 u.ex("r", "Explain why hand sanitiser makes your hands feel cold.", [("it evaporates", ["evaporat"]), ("evaporation takes in heat", ["take.*heat|absorb|endothermic"]), ("heat from your skin", ["skin|hand"])],
      "The sanitiser evaporates, and evaporation is endothermic – the liquid takes in heat from your skin to escape as a gas, so your hands feel cold.", o="O4")
 u.mc("r", "Heating green copper carbonate gives black copper oxide and…", "carbon dioxide", ["oxygen", "water only", "copper"])
 u.mc("r", "Photosynthesis is endothermic because plants…", "take in light energy and store it in glucose", [("give out heat", "No."), ("burn sugar", "No."), ("release oxygen as heat", "No.")], d="H")
-u.mc("r", "In an endothermic reaction the products have…", "more energy than the reactants", [("less energy", "That is exothermic."), ("no energy", "No."), ("the same energy", "No.")], d="H")
+u.mc("r", "In an endothermic reaction the products have…", "more energy than the reactants", [("less energy than the reactants", "That is exothermic."), ("no energy, unlike the reactants", "No."), ("the same energy as the reactants", "No.")], d="H")
 u.mc("r", "Why is baking bread endothermic?", "The dough absorbs heat from the oven to drive the reactions", [("Bread gives out heat", "No."), ("It freezes", "No."), ("The oven absorbs heat from bread", "Reversed.")], d="VH")
 for p, r, w, o in [
     ("'Endo' means…", "in", ["out", "hot", "fast"], "O3"),
     ("Sherbet with water feels…", "cold and fizzy", ["hot", "sticky", "salty only"], "O3"),
     ("Sherbet contains citric acid and…", "baking soda", ["salt", "sugar only", "iron"], "O3"),
-    ("Thermal decomposition means…", "breaking down a substance using heat", ["burning in oxygen", "freezing", "dissolving"], "O3"),
+    ("Thermal decomposition means…", "breaking down by heating", ["burning in a lot of oxygen", "freezing from liquid to solid", "dissolving in very hot water"], "O3"),
     ("Photosynthesis stores energy as chemical energy in…", "glucose", ["oxygen", "water", "carbon dioxide"], "O3"),
     ("When ice melts its particles…", "take in heat and vibrate faster", ["lose heat", "stop moving", "become new substances"], "O4"),
     ("Evaporation is…", "endothermic", ["exothermic", "a combustion reaction", "freezing"], "O4"),
@@ -80,9 +80,9 @@ for p, r, w, o in [
     ("The Sun evaporates seawater in salt ponds by…", "providing heat", ["removing heat", "adding salt", "freezing it"], "O4"),
     ("A temperature fall shows a change is…", "endothermic", ["exothermic", "neutral", "pure"], "O4"),
     ("Melting is a…", "physical change", ["chemical reaction", "combustion", "neutralisation"], "O4"),
-    ("Which is endothermic?", "Dissolving ammonium chloride", ["Burning wood", "Respiration", "Freezing water"], "O4"),
+    ("Which is endothermic?", "Dissolving ammonium chloride", ["Burning magnesium in air", "Respiration in body cells", "Freezing water to make ice cubes"], "O4"),
     ("To measure a temperature change accurately, use…", "a thermometer", ["your hand", "a ruler", "a balance"], "O4"),
-    ("When a liquid evaporates its particles…", "gain enough energy to escape as a gas", ["lose energy", "lock into place", "become solid"], "O4"),
+    ("When a liquid evaporates its particles…", "gain enough energy to escape", ["lose energy and move more slowly", "lock into fixed places", "turn solid and stick together"], "O4"),
     ("Cold packs are used for…", "sports injuries", ["cooking", "lighting", "heating rooms"], "O4"),
 ]:
     u.mc("p", p, r, w, o=o)
@@ -92,7 +92,7 @@ u.mt("p", "Match the change to its opposite.", [("Melting (endothermic)", "freez
 u.ex("a", "* Advanced. Design an investigation to find out whether dissolving a new salt is exothermic or endothermic.", [("measure start temperature of water", ["start|initial|before"]), ("add salt, stir, measure end temperature", ["after|end|final|stir"]), ("rise = exothermic, fall = endothermic", ["rise|fall|up|down"])],
      "Measure the starting temperature of some water, add the salt, stir and measure the lowest or highest temperature. A rise means exothermic; a fall means endothermic.", o="O4")
 u.nm("a", "A cold pack starts at 22 °C and falls by 15 °C. What is its final temperature?", 7, "°C", o="O4")
-u.mc("a", "Why are melting and freezing opposite in energy terms?", "Melting takes in heat; freezing releases the same amount of heat.", ["Both release heat.", "Both take in heat.", "Neither involves energy."], o="O4", skill="Reasoning")
+u.mc("a", "Why are melting and freezing opposite in energy terms?", "Melting takes in heat, and freezing releases the same amount of it.", ["Both release heat, but melting releases more of it than freezing.", "Both take in heat, but freezing takes in much less of it than melting.", "Neither involves energy: it is the temperature that changes."], o="O4", skill="Reasoning")
 u.gr("a", "* Advanced. Temperature of a mixture during an endothermic reaction. Plot the points.", {"label": "Time (s)", "min": 0, "max": 120, "step": 30}, {"label": "Temperature (°C)", "min": 0, "max": 25, "step": 5}, [[0, 21], [30, 15], [60, 11], [90, 9], [120, 9]])
 u.stop("The products end up with more energy than the reactants", "In an endothermic reaction the temperature…", "falls", ["rises", "stays the same", "doubles"])
 u.stop("into black copper oxide and carbon dioxide", "Thermal decomposition is…", "endothermic", ["exothermic", "combustion", "freezing"])

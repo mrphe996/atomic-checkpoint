@@ -1,5 +1,45 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 5 Unit 2 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(5, 2)
+"""Science Stage 5 Unit 2 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p5u02s1r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@drummer", 240, 88, 132]], "text": [["vibration", 240, 176, 18]]}),
+    ("p5u02s1r07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bell", 240, 88, 132]], "text": [["sound source", 240, 176, 18]]}),
+    ("p5u02s1r08", {"kind": "sciCards", "cards": [{"icon": "smoke", "t": "air"}, {"icon": "jug", "t": "water"}, {"icon": "nail", "t": "metal"}], "title": "medium"}),
+    ("p5u02s1p01 p5u02s1p02 p5u02s1p13 p5u02s1p14 p5u02s1p18 p5u02s1p25 p5u02s1a03 p5u02s1a04 p5u02s2p02 p5u02s2p03 p5u02s2p04 p5u02s2p05 p5u02s2p06 p5u02s2p08 p5u02s2p09 p5u02s2p10 p5u02s2p11 p5u02s2p12 p5u02s2p13 p5u02s2p14 p5u02s2p18 p5u02s2p19 p5u02s2a03 p5u02s3p01 v2_s5u02_2_3_03 p5u02s3p04 p5u02s3p08 p5u02s3p09 p5u02s3p10 p5u02s3p14 p5u02s3p18 p5u02s3p19 p5u02s3a03 p5u02s3a04 p5u02s4p01 p5u02s4p02 p5u02s4p03 v2_s5u02_2_4_04 p5u02s4p04 p5u02s4p05 p5u02s4p06 p5u02s4p07 p5u02s4p08 p5u02s4p09 p5u02s4p10 p5u02s4p11 p5u02s4p13 p5u02s4p14 p5u02s4a01 p5u02s4a03 p5u02s4a04 p5u02s4h01 p5u02v3Aq04 p5u02v3Aq05 p5u02v3Aq06 p5u02v3Aq07 p5u02v3Aq21 p5u02v3Bq03 p5u02v3Bq04 p5u02v3Bq06 p5u02v3Bq08 p5u02v3Bq22", {"kind": "sciCards", "cards": [{"icon": "music", "t": "sound"}]}),
+    ("p5u02s1p04 p5u02s1p06 p5u02s3p06 p5u02s3h01 p5u02v3Aq24", {"kind": "sciCards", "cards": [{"icon": "ear", "t": "an ear"}]}),
+    ("p5u02s1p07", {"kind": "sciCards", "cards": [{"icon": "planet", "t": "space"}]}),
+    ("p5u02s1p08 p5u02v3Aq03", {"kind": "sciCards", "cards": [{"icon": "whale", "t": "a whale"}]}),
+    ("p5u02s1p10 p5u02v3Aq19 p5u02v3Aq20", {"kind": "sciCards", "cards": [{"icon": "cup", "t": "a cup"}]}),
+    ("p5u02s1p26", {"kind": "sciCards", "cards": [{"icon": "ear", "t": "ear"}]}),
+    ("p5u02s1r06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@drummer", 240, 88, 132]], "text": [["vibrate", 240, 176, 18]]}),
+    ("p5u02s1h02 p5u02v3Bq15 p5u02v3Bq16 p5u02v3Bq17 p5u02v3Bq18", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@clock", 240, 88, 132]], "text": [["a ticking clock", 240, 176, 18]]}),
+    ("p5u02s2r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@quiet", 140, 84, 116], ["@loud", 340, 84, 116]], "text": [["volume", 240, 174, 18]]}),
+    ("p5u02s2r07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@loud", 240, 88, 132]], "text": [["loud", 240, 176, 18]]}),
+    ("p5u02s2r08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@whistle", 240, 88, 132]], "text": [["high", 240, 176, 18]]}),
+    ("p5u02s2p01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@drum", 122, 88, 124], ["@guitar", 358, 88, 124]], "text": [["a drum", 122, 176, 17], ["a guitar", 358, 176, 17]]}),
+    ("v2_s5u02_2_2_02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@drum", 240, 88, 132]], "text": [["a big drum", 240, 176, 18]]}),
+    ("p5u02s2p07", {"kind": "sciCards", "cards": [{"icon": "bat", "t": "a bat"}]}),
+    ("p5u02s2p26", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@quiet", 240, 88, 132]], "text": [["quiet", 240, 176, 18]]}),
+    ("p5u02s2p27", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@drum", 240, 88, 132]], "text": [["low", 240, 176, 18]]}),
+    ("p5u02s2r06 p5u02s4r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@frequency", 240, 88, 132]], "text": [["pitch", 240, 176, 18]]}),
+    ("p5u02s2a04", {"kind": "sciCards", "cards": [{"icon": "dog", "t": "a dog"}]}),
+    ("p5u02s3r05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@pillow", 240, 88, 132]], "text": [["muffle", 240, 176, 18]]}),
+    ("p5u02s3r08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@loud", 140, 84, 116], ["@pillow", 340, 84, 116]], "arrows": [[214, 84, 262, 84]], "text": [["sound insulator", 240, 174, 18]]}),
+    ("p5u02s3p02 p5u02s3p13", {"kind": "sciCards", "cards": [{"icon": "ear", "t": "hearing a sound"}]}),
+    ("p5u02s3p03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@microphone", 240, 88, 132]], "text": [["recording", 240, 176, 18]]}),
+    ("p5u02s3p05", {"kind": "sciCards", "cards": [{"icon": "megaphone", "t": "a megaphone"}]}),
+    ("p5u02s3p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@stopwatch", 240, 88, 132]], "text": [["the timer", 240, 176, 18]]}),
+    ("p5u02s3p26", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@headphones", 240, 88, 132]], "text": [["ear defenders", 240, 176, 18]]}),
+    ("p5u02s3p27", {"kind": "sciCards", "cards": [{"icon": "megaphone", "t": "megaphone"}]}),
+    ("p5u02s3a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@window", 240, 88, 132]], "text": [["a curtain at a window", 240, 176, 18]]}),
+    ("p5u02s4p12 p5u02s4p18", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@guitar", 240, 88, 132]], "text": [["a guitar", 240, 176, 18]]}),
+    ("p5u02s4p25", {"kind": "sciCards", "cards": [{"icon": "music", "t": "note"}]}),
+    ("p5u02s4r08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@guitar", 240, 88, 132]], "text": [["instrument", 240, 176, 18]]}),
+    ("p5u02v3Aq01", {"kind": "sciCards", "cards": [{"icon": "rice", "t": "rice"}]}),
+    ("p5u02v3Aq13 p5u02v3Aq14", {"kind": "sciCards", "cards": [{"icon": "bottle", "t": "a bottle"}]}),
+    ("p5u02v3Aq15 p5u02v3Aq16 p5u02v3Aq17 p5u02v3Aq18", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"], [70, 100, 200, 14, "#C99A5B", "#222"], [86, 114, 12, 46, "#C99A5B", "#222"], [242, 114, 12, 46, "#C99A5B", "#222"], [190, 88, 190, 12, "#F3BF69", "#222"]], "arrows": [[366, 58, 366, 82]], "text": [["a ruler over the edge of a desk", 240, 176, 16]]}),
+    ("p5u02v3Aq25", {"kind": "sciCards", "cards": [{"icon": "music", "t": "a note"}]}),
+    ("p5u02v3Bq02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bell", 240, 88, 132]], "text": [["a bell", 240, 176, 18]]}),
+]:
+    for i in ids.split(): FIGS[i] = f

@@ -19,8 +19,9 @@ _THERE = r"(?: (?:in (?:A|it)|there))?"
 _BOTTOM = r"(?: (?:at|on) (?:the|its) (?:bottom|base))?"
 TANK = {
     "names": [*_SPELT, ["pressure", "presure|preasure|presssure"], ["deeper", "deper|deaper|deepr|deepper"], ["2 m", "(?:2|two) ?(?:m|met(?:re|er)s?)"], ["1 m", "(?:1|one) ?(?:m|met(?:re|er)s?)"],
-        ["B", r"(?:the )?tank b(?: s)?|b(?: s)?|the other (?:one|tank)|(?:the )?(?:shallow|shallower|wide|wider) (?:tank|one)"],
-        ["A", r"(?:the )?tank a(?: s)?|option a|(?:the )?(?:deep|deeper|deepest|tall|taller|narrow|narrower|thin|thinner|skinny) (?:tank|one)|a s|a(?= (?:$|[,.?]|(?:has|is|does|definitely|for sure|i|of course|obviously|will|would|because|as|since|so|and|or|gets|goes|even|although|though|it|its|the|there)(?: |$)))"], *_LINKS],
+        ["$1OTHER", r"((?:than|then|like|as) (?:that |the water |in )*)the other(?: one| tank)?"],   # "the other tank" is B in a comparison and after A; after B, or with no name before it, nobody can tell: it stays as it is and the learner is asked (OTHER-TANK-01)
+        ["B", r"(?:the )?tank b(?: s)?|b(?: s)?|(?:the )?(?:shallow|shallower|wide|wider) (?:tank|one)"],
+        ["A", r"(?:the )?tank a(?: s)?|option a|(?:the )?(?:deep|deeper|deepest|tall|taller|narrow|narrower|thin|thinner|skinny) (?:tank|one)|a s|a(?= (?:$|[,.?]|(?:has|is|does|definitely|for sure|i|of course|obviously|will|would|because|as|since|so|and|or|gets|goes|even|although|though|it|its|the|there)(?: |$)))"], ["$1B", r"(A (?:(?!B |the other).)*)the other (?:one|tank)"], ["B", "OTHER"], *_LINKS],
     "right": [
         ["p", r"(?:(?:i (?:think|guess|say|choose|pick|go for|would (?:say|choose|pick))|(?:the|my) answer (?:s|is)|answer) )?(?:that )?(?:(?:it (?:is|must be|has to be|will be|would be)) )?(?:in )?A(?: (?:is (?:right|correct|the answer|the one)|does|definitely|for sure|i think|of course|obviously))?"],
         ["p", rf"A (?:has|gets|will have|would have) (?:{_BIG}|(?:double|twice) the) (?:(?:water|bottom) )?pressure{_BOTTOM}{_THAN}(?: of B)?"],
@@ -53,13 +54,13 @@ TANK_FOLLOW = {"ask": "Tank A is right. Now choose the reason.",
 # ---------- Science 7 lesson 11.3: why does the tungsten bulb (A) need more power than the LED (B) for the same light?  h it wastes most of its energy as heat, e it is less efficient, n it needs more power, x true and beside the point
 _VERY = r"(?:(?:much|far|way|a lot|very|so|really|quite) )*"
 _EN = r"(?:(?:the|its|their|A) )?(?:(?:electrical|electric|input) )?(?:energy|power|electricity|input)(?: (?:in|of|from) A)?"
-_LOT = r"(?:most|nearly all|almost all|a lot|lots|loads|much|so much|too much|85%|90%|92%)"
+_LOT = r"(?:most|nearly all|almost all|a lot|lots|loads|much|so much|too much|92%)"   # figures: only those of the film, 8% light in the tungsten bulb, the rest 92% (31% in the LED, less than half)
 _MORE = r"(?:more|a lot of|lots of|loads of|so much|too much|much more|a lot more)"
 _ALL = rf"(?:{_LOT} of {_EN}|(?:most|{_MORE}) (?:electrical )?(?:energy|electricity))"
 _HEAT = r"(?:heat(?: energy)?|thermal energy)"
 _NOLIGHT = r"(?: ?,? ?(?:and )?not (?:(?:in)?to |as )?light| instead of (?:(?:in)?to )?light)?"
 _AIR = r"(?: to the (?:surroundings|air|room))?"
-_LESS = r"(?:(?:only|just) )?(?:(?:about )?(?:8|10|15)%|less|a little|a small (?:part|share|fraction|amount))"
+_LESS = r"(?:(?:only|just) )?(?:(?:about )?8%|less|a little|a small (?:part|share|fraction|amount))"
 _LIGHT = r"(?:(?:visible|useful) )?light(?: in this example)?"
 _THANB = r"(?: (?:than|then) B(?: does| do| is| are)?)?"
 _REST = rf"(?: [,.])?(?: and)? the rest (?:is(?: (?:wasted|lost) as)?|becomes|goes to|turns into|as|(?:in)?to) {_HEAT}"
@@ -71,11 +72,11 @@ BULB = {
         ["h", rf"A wastes? (?:{_MORE} )?energy (?:by )?heating(?: up| the (?:air|room|surroundings))?{_THANB}"], ["h", rf"A (?:wastes?|loses?|gives? (?:out|off)|makes?|produces?|releases?) (?:{_MORE} )?{_HEAT}(?:{_THANB}| than light){_AIR}"], ["h", rf"A (?:turns?|converts?|changes?|transfers?) {_ALL} (?:in)?to {_HEAT}{_NOLIGHT}"],
         ["h", rf"{_ALL} (?:is|gets) (?:wasted|lost|given out|given off|turned|converted|changed|transferred) (?:as|(?:in)?to) {_HEAT}{_NOLIGHT}{_AIR}"], ["h", rf"{_ALL} (?:becomes|turns into|goes to|goes into) {_HEAT}{_NOLIGHT}"], ["h", rf"A heats? up more{_THANB}"], ["h", rf"A (?:gets?|is) {_VERY}hot ,? ?(?:and|so)(?: it| they)? (?:wastes?|loses?) (?:{_MORE} )?energy"],
         ["h", rf"B (?:wastes?|loses?|makes?|gives? (?:out|off)) {_VERY}less (?:energy as heat|heat)(?: than A(?: does| do)?)?|B (?:wastes?|loses?) {_VERY}less energy than A(?: does| do)? as heat"], ["h", r"B does not (?:waste|lose) (?:(?:as|so) )?much (?:energy as heat|heat)(?: like A(?: does| do)?)?"],
-        ["e", rf"(?:A (?:is|are) )?{_VERY}less (?:energy )?efficient{_THANB}"], ["e", rf"A (?:is|are) not (?:(?:as|so|very|that|really) )*efficient(?: (?:enough|like B(?: is| are)?))?"], ["e", rf"(?:A (?:is|are) )?{_VERY}inefficient"], ["e", r"A (?:is|are) (?:only|just) (?:8|10|15)% efficient"],
+        ["e", rf"(?:A (?:is|are) )?{_VERY}less (?:energy )?efficient{_THANB}"], ["e", rf"A (?:is|are) not (?:(?:as|so|very|that|really) )*efficient(?: (?:enough|like B(?: is| are)?))?"], ["e", rf"(?:A (?:is|are) )?{_VERY}inefficient"], ["e", r"A (?:is|are) (?:only|just) 8% efficient"],
         ["e", rf"(?:the |its |their |A )?efficiency (?:of A )?is {_VERY}(?:low|lower|poor)(?: than (?:the efficiency of )?B)?"], ["e", rf"A has (?:a |an )?{_VERY}(?:low|lower|poor) efficiency{_THANB}"], ["e", rf"B (?:is|are) {_VERY}more (?:energy )?efficient(?: than A(?: is| are)?)?"],
         ["e", rf"A (?:turns?|converts?|changes?|transfers?) {_LESS} (?:of {_EN} )?(?:in)?to {_LIGHT}{_THANB}"], ["e", rf"{_LESS} (?:of {_EN} )?(?:is (?:turned|converted|changed|transferred) (?:in)?to|becomes|turns into|goes (?:in)?to) {_LIGHT}"], ["e", rf"{_LESS} (?:in)?to {_LIGHT}"],
         ["he", rf"A (?:turns?|converts?|changes?|transfers?) {_LESS} (?:of {_EN} )?(?:in)?to {_LIGHT}(?:{_REST}| and wastes? the rest as {_HEAT})"], ["he", rf"{_LESS} (?:of {_EN} )?(?:is (?:turned|converted|changed|transferred) (?:in)?to|becomes|turns into|goes (?:in)?to) {_LIGHT}{_REST}"],
-        ["e", rf"B (?:turns?|converts?|changes?|transfers?) (?:{_VERY}more|most) of {_EN} (?:in)?to {_LIGHT}(?: than A(?: does)?)?"], ["x", r"A (?:is|are) not more efficient(?: than B)?|B (?:is|are) better(?: than A)?|A (?:is|are) worse(?: than B)?"],
+        ["e", rf"B (?:turns?|converts?|changes?|transfers?) {_VERY}more of {_EN} (?:in)?to {_LIGHT}(?: than A(?: does)?)?"], ["x", r"A (?:is|are) not more efficient(?: than B)?|B (?:is|are) better(?: than A)?|A (?:is|are) worse(?: than B)?"],
         ["n", rf"A (?:needs?|uses?|takes?|requires?) (?:{_VERY}more (?:power|energy|electricity)|(?:about )?60 w){_THANB}(?: (?:for|to (?:give|make|produce)) the same (?:amount of )?(?:light|brightness))?"], ["n", rf"B (?:only )?(?:needs?|uses?|takes?) (?:(?:only|just|about) )*(?:{_VERY}less (?:power|energy|electricity)|9 w)(?: than A)?(?: for the same (?:amount of )?light)?"]],
     "need": ["h", "e"], "last": "n", "no": r"^(?!.*(?:\b(?:[AB]|the|it|is|not|know|because|less|more)\b|eff|\d|heat|hot|warm|therm|cool|cold|energ|effici|light|bright|power|watt|electric|wast|lose|lost))", "fb": "Think of the two lamps after an hour: the old bulb is very hot, the LED is only warm."}
 BULB_FOLLOW = {"ask": "Now choose the two reasons.", "lines": [

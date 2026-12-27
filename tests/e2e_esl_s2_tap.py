@@ -36,6 +36,8 @@ with sync_playwright() as p:
     pg.evaluate("""(()=>{ const st=Core.cur(); localStorage.setItem('camday.isleStory.22.'+st.id,'1'); const hk='camday.isleHop.22.'+st.id, H=JSON.parse(localStorage.getItem(hk)); H.l['1.2']=0; localStorage.setItem(hk, JSON.stringify(H)); const s=Core.sec('1.2'); Core.vstate(st,'1.2').completed=true; s.stops=[]; s.req.forEach(q=>{ st.items[q.id]={done:true,ok:true,tries:1,score:1}; }); Core.persist(); location.hash='u-1'; })()""")
     pg.wait_for_timeout(1500); h = pg.evaluate('location.hash'); pg.wait_for_timeout(3500)
     ok(h == '#stage-22' and pg.query_selector('.hopper') is not None and pg.query_selector('#isle-1-2 .starpop') is not None, f'T7 A finished lesson opens the map by itself: Wally hops to it and pins its stars ({h})')
+    ok(pg.evaluate("document.querySelectorAll('.isle-map text').length > 100 && !document.querySelector('.isle-map text > :not(tspan)')"), 'T7b the signs beside the islands are drawn: nothing but words stands in a text of the map (ISLE-SIGN-01)')
+    ok(pg.evaluate("[...document.querySelectorAll('.isle-peek .isle-name')].every(t => { const b = t.getBBox(); return b.x > -94 && b.x + b.width < 69; })"), 'T7c the name of every island stays clear of its (i) button (ISLE-NAME-01)')
     ok(not errs, f'T4 No page errors {errs[:2]}')
     b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed")
