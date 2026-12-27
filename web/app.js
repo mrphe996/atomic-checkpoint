@@ -1595,7 +1595,7 @@
     const mins = Math.max(5, Math.round(s.video.dur / 60)), nIdeas = s.lesson.length;
     const lprog = el('div', { class: 'lprog', id: 'lessonProg' });
     const drawProg = () => { const left = Core.stopsLeft(st, s).length, got = s.stops.length - left, fin = Core.videoDone(st, s); lprog.innerHTML = '';
-      const step = (n, label, state) => el('span', { class: 'lstep ' + state }, el('i', {}, state === 'done' ? '✓' : String(n)), label);
+      const step = (n, label, state) => el('span', { class: 'lpstep ' + state }, el('i', {}, state === 'done' ? '✓' : String(n)), label);
       lprog.append(el('div', { class: 'lsteprow' }, step(1, 'Read the lesson', fin || got ? 'done' : 'cur'), step(2, fin && left ? `${left} new check question${left > 1 ? 's' : ''}` : `Check questions ${got}/${s.stops.length}`, !left ? 'done' : got && !fin ? 'cur' : ''), s.pdf && s.pdf.length ? step(3, 'Read the PDF', vs.pdf ? 'done' : !left ? 'cur' : '') : null, step(s.pdf && s.pdf.length ? 4 : 3, `Practice ${s.id}`, fin ? 'cur' : '')),
         el('div', { class: 'pbar' + (fin || !left ? ' ok' : '') }, el('i', { style: `width:${s.stops.length && !fin ? Math.round(got / s.stops.length * 100) : 100}%` }))); };
     const head = el('section', { class: 'card lessonhead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `${Core.stageLabel()} · Unit ${Core.UNO} · Lesson ${s.id}`), el('h1', { style: 'margin:4px 0 10px' }, s.title),
