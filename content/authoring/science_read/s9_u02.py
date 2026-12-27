@@ -35,7 +35,7 @@ READ["2.1"] = L(
       num("s9u02r11", "Use the chart. What is the total water lost in a day, in litres?", 2.5, "Add all four bars.", "1.5 + 0.5 + 0.4 + 0.1 = 2.5 litres.")),
     I("The human excretory system",
       "The urinary part of the excretory system:",
-      fig=LB("excretory", (161, 132, "kidney", "l"), (196, 186, "ureter", "l"), (240, 256, "bladder", "r"), (240, 306, "urethra", "r"), (240, 40, "artery (to kidney)", "r"), (226, 40, "vein (from kidney)", "l"), bo={"letters": False}, s=0.75),
+      fig=LB("excretory", (161, 132, "kidney", "l"), (196, 186, "ureter", "l"), (240, 256, "bladder", "r"), (240, 306, "urethra", "r"), (240, 40, "artery (to kidney)", "r"), (226, 40, "vein (from kidney)", "l"), bo={"letters": False}, s=0.7),
       table=[["Part", "Job"], ["**kidneys** (two, in the lower back)", "filter the blood and make urine"], ["**ureters**", "carry urine from each kidney to the bladder"],
              ["**bladder**", "stores urine"], ["**urethra**", "carries urine out of the body"]]),
     I("How do the kidneys work?",

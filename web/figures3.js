@@ -82,6 +82,7 @@
     const X0 = o.x || [-5, 5], Y0 = o.y || [-5, 5], X = [Math.min(X0[0], 0), Math.max(X0[1], 0)], Y = [Math.min(Y0[0], 0), Math.max(Y0[1], 0)], b = [50, 20, 450, 300];
     const sx = v => b[0] + (v - X[0]) / (X[1] - X[0]) * (b[2] - b[0]), sy = v => b[3] - (v - Y[0]) / (Y[1] - Y[0]) * (b[3] - b[1]);
     const stepX = o.sx || Math.max(1, Math.ceil((X[1] - X[0]) / 16)), stepY = o.sy || Math.max(1, Math.ceil((Y[1] - Y[0]) / 12));
+    const long = t => String(t || '').length > 3;   // "time (h)": under the numbers of the axis, not past the edge of the picture
     let s = ''; const taken = [], free = b0 => !taken.some(q => b0[0] < q[2] && q[0] < b0[2] && b0[1] < q[3] && q[1] < b0[3]), take = b0 => { taken.push(b0); return ''; };   // boxes of the words already drawn: [left, top, right, bottom]
     for (let v = Math.ceil(X[0] / stepX) * stepX; v <= X[1]; v += stepX) if (v !== 0 || Y[0] >= 0) { const h = String(v).length * 3.4, yy = Math.min(b[3], Math.max(b[1], sy(Y[0] > 0 ? Y[0] : 0))) + 13; take([sx(v) - h, yy - 6, sx(v) + h, yy + 6]); }
     for (let v = Math.ceil(Y[0] / stepY) * stepY; v <= Y[1]; v += stepY) if (v !== 0 || X[0] >= 0) { const xx = Math.min(b[2], Math.max(b[0], sx(X[0] > 0 ? X[0] : 0))) - 10; take([xx - String(v).length * 6.8, sy(v) - 6, xx, sy(v) + 6]); }
@@ -89,7 +90,7 @@
     for (let v = Math.ceil(X[0] / stepX) * stepX; v <= X[1]; v += stepX) s += L(sx(v), b[1], sx(v), b[3], { w: 0.7, c: '#D6E0EE' }) + (v !== 0 || Y[0] >= 0 ? T(sx(v), Math.min(b[3], Math.max(b[1], sy(Y[0] > 0 ? Y[0] : 0))) + 13, v, { size: 11, fill: GREY }) : '');
     for (let v = Math.ceil(Y[0] / stepY) * stepY; v <= Y[1]; v += stepY) s += L(b[0], sy(v), b[2], sy(v), { w: 0.7, c: '#D6E0EE' }) + (v !== 0 || X[0] >= 0 ? T(Math.min(b[2], Math.max(b[0], sx(X[0] > 0 ? X[0] : 0))) - 10, sy(v), v, { size: 11, fill: GREY, anchor: 'end' }) : '');
     const ax = Math.min(Math.max(0, X[0]), X[1]), ay = Math.min(Math.max(0, Y[0]), Y[1]);
-    s += L(b[0], sy(ay), b[2], sy(ay), { w: 1.8 }) + L(sx(ax), b[1], sx(ax), b[3], { w: 1.8 }) + T(b[2] + 10, sy(ay), o.xl || 'x', { italic: true, anchor: 'start' }) + T(sx(ax), b[1] - 10, o.yl || 'y', { italic: true });
+    s += L(b[0], sy(ay), b[2], sy(ay), { w: 1.8 }) + L(sx(ax), b[1], sx(ax), b[3], { w: 1.8 }) + (long(o.xl) ? T(b[2], 332, o.xl, { italic: true, anchor: 'end' }) : T(b[2] + 10, sy(ay), o.xl || 'x', { italic: true, anchor: 'start' })) + (long(o.yl) ? T(sx(ax) - 6, b[1] - 10, o.yl, { italic: true, anchor: 'start' }) : T(sx(ax), b[1] - 10, o.yl || 'y', { italic: true }));
     const cols = [BLUE, RED, '#1E8E4E', '#7A4BD1'], polyAt = [];
     (o.polys || []).forEach((p, i) => { const c = p.c || cols[i % 4]; s += `<polygon points="${p.pts.map(q => sx(q[0]).toFixed(1) + ',' + sy(q[1]).toFixed(1)).join(' ')}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.2"/>`; if (p.l) { const q = p.pts[0], w = String(p.l).length * 5, mid = [0, 1].map(k => p.pts.reduce((a, e) => a + e[k], 0) / p.pts.length);
         let at = [sx(q[0]) - 10, sy(q[1]) - 10]; if (polyAt.some(e => Math.abs(e[0] - at[0]) < 2 * w && Math.abs(e[1] - at[1]) < 15)) at = [sx(mid[0]), sy(mid[1])];   // two shapes that share their first corner: the letter goes inside
@@ -107,7 +108,7 @@
     (o.points || []).forEach(p => { s += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4.5" fill="${p.c || RED}"/>`; if (!p.l) return; const w = String(p.l).length * 8 + 6, X1 = sx(p.x), Y1 = sy(p.y);
       const [dx, dy] = [[7, -22], [-7 - w, -22], [7, 4], [-7 - w, 4]].find(([a, c]) => X1 + a > 2 && X1 + a + w < 478 && free([X1 + a, Y1 + c + 2, X1 + a + w - 6, Y1 + c + 18])) || [7, -22];
       take([X1 + dx, Y1 + dy, X1 + dx + w, Y1 + dy + 20]); s += `<rect x="${(X1 + dx).toFixed(1)}" y="${(Y1 + dy).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="4" fill="#fff" fill-opacity=".85"/>` + T(X1 + dx + (dx < 0 ? w - 3 : 3), Y1 + dy + 10, p.l, { bold: true, anchor: dx < 0 ? 'end' : 'start', size: 14 }); });
-    return { svg: W(s), a: {} };
+    return { svg: long(o.xl) ? W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 344"') : W(s), a: {} };
   };
   // number line with an inequality: o.min,o.max; o.from {v, closed}, o.to {v, closed} (omit for an arrow to infinity)
   F.numline = (o) => {

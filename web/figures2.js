@@ -203,7 +203,8 @@
   F.phchart = (o) => {
     const cols = ['#E52521', '#EE4B2B', '#F47C2C', '#F8A531', '#FBCB3A', '#F2E44A', '#A9D243', '#4CB848', '#2EA67A', '#2394B5', '#2B6CB0', '#3C4FA3', '#4B3A8F', '#5B2D82', '#4A1F6E'];
     let s = cols.map((c, i) => `<rect x="${15 + i * 30}" y="120" width="30" height="60" fill="${c}"/>` + T(30 + i * 30, 200, i, { size: 12 })).join('') + (o.plain ? '' : T(60, 100, 'strong acid', { size: 12 }) + T(240, 100, 'neutral', { size: 12 }) + T(420, 100, 'strong alkali', { size: 12 }));
-    (o.marks || []).forEach(m => { const x = 30 + m.ph * 30; s += L(x, 270, x, 212, { w: 2.5, m: 'ph' + uid }) + T(x, 290, m.label, { bold: true }); });
+    let end = -99, low = false; (o.marks || []).forEach(m => { const x = 30 + m.ph * 30, hw = String(m.label).length * 4.1; low = x - hw < end + 6 && !low; if (!low) end = x + hw;   // a word that would touch its neighbour goes one row lower
+      s += L(x, 270 + (low ? 16 : 0), x, 212, { w: 2.5, m: 'ph' + uid }) + T(x, low ? 306 : 290, m.label, { bold: true }); });
     return { svg: W(arrowDef('ph' + (uid)) + s), a: {} };
   };
 
@@ -355,7 +356,7 @@
   F.heating = (o) => ({ svg: W(`${bench(296)}${tripod(240, 196, 296)}${bunsen(240, 296)}${beaker(185, 100, 110, 92, o.fill || C.water, 0.7)}${o.thermometer !== false ? thermo(250, 40, 130) : ''}${o.stir ? L(222, 60, 236, 186, { w: 3, c: C.grey }) : ''}${o.label ? lab(200, 160, o.label, 110, 130, 'end') : ''}`), a: {} });
   // ball dropped into a tray of sand (crater model)
   F.crater = (o) => ({ svg: W(`${bench(290)}<rect x="120" y="230" width="240" height="60" fill="${C.sand}" stroke="${C.ink}" stroke-width="2"/><path d="M${240 - (o.d || 40)} 230 q${o.d || 40} ${(o.d || 40) * 0.5} ${(o.d || 40) * 2} 0" fill="#C9B37A"/><circle cx="240" cy="70" r="16" fill="${o.colour || '#8A8F98'}"/>
-    ${L(80, 70, 80, 230, { w: 1.5 })}${L(72, 70, 88, 70, { w: 1.5 })}${L(72, 230, 88, 230, { w: 1.5 })}${T(70, 150, o.h ? `drop height ${o.h}` : 'drop height', { size: 12, anchor: 'end' })}<rect x="370" y="40" width="14" height="250" fill="#F6E3A1" stroke="${C.ink}"/>${Array.from({ length: 13 }, (_, i) => L(370, 50 + i * 18, 378, 50 + i * 18, { w: 1 })).join('')}
+    ${L(80, 70, 80, 230, { w: 1.5 })}${L(72, 70, 88, 70, { w: 1.5 })}${L(72, 230, 88, 230, { w: 1.5 })}${T(62, 150, o.h ? `drop height ${o.h}` : 'drop height', { size: 12, rot: -90 })}<rect x="370" y="40" width="14" height="250" fill="#F6E3A1" stroke="${C.ink}"/>${Array.from({ length: 13 }, (_, i) => L(370, 50 + i * 18, 378, 50 + i * 18, { w: 1 })).join('')}
     ${lab(260, 238, 'crater', 420, 220)}${lab(160, 270, 'sand', 60, 290, 'end')}`), a: {} });
   // cross-section of plates: crust over mantle with convection currents
   F.plates = (o) => {

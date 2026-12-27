@@ -608,14 +608,14 @@
     s += `<path d="M${mx} ${sy - mr} L${X} ${sy - R0 + (X - 40) * k2} L${X} ${sy + R0 - (X - 40) * k2} L${mx} ${sy + mr}Z" fill="#90A4AE" opacity=".35"/>`;   // penumbra: partial shadow
     s += tip < X ? `<path d="M${mx} ${sy - mr} L${tip} ${sy} L${mx} ${sy + mr}Z" fill="#37474F" opacity=".8"/>` : `<path d="M${mx} ${sy - mr} L${X} ${sy - R0 + (X - 40) * k1} L${X} ${sy + R0 - (X - 40) * k1} L${mx} ${sy + mr}Z" fill="#37474F" opacity=".8"/>`;   // umbra
     s += `<circle cx="${mx}" cy="${sy}" r="${mr}" fill="${solar ? '#B0BEC5' : '#3A7BD5'}" stroke="${INK}"/>` + T(mx, sy - mr - 10, solar ? 'Moon' : 'Earth', { size: 13, bold: true });
-    s += `<circle cx="${ex}" cy="${sy}" r="${er}" fill="${solar ? '#3A7BD5' : '#B5541C'}" stroke="${INK}"/>` + T(ex, sy - er - 10, solar ? 'Earth' : 'Moon (looks red)', { size: 13, bold: true });
-    s += T(ex - 20, sy + (solar ? 70 : 60), 'umbra: total', { size: 11.5, fill: INK, anchor: 'end' }) + T(ex - 20, sy + (solar ? 88 : 78), 'penumbra: partial', { size: 11.5, fill: GREY, anchor: 'end' });
+    s += `<circle cx="${ex}" cy="${sy}" r="${er}" fill="${solar ? '#3A7BD5' : '#B5541C'}" stroke="${INK}"/>` + T(ex, sy - er - 10, solar ? 'Earth' : 'red Moon', { size: 13, bold: true });
+    s += T(ex - 20, sy + (solar ? 70 : 60), 'umbra: total', { size: 11.5, fill: INK, anchor: 'end' }) + T(ex - 20, sy + (solar ? 92 : 82), 'penumbra: partial', { size: 11.5, fill: GREY, anchor: 'end' });
     return { svg: W(s + T(240, 308, 'not to scale', { size: 11, fill: GREY })), a: {} };
   };
   // tides: the Earth with two water bulges and the Moon; o.sun: 'line' (spring tides) or 'right' (neap tides)
   F.sciTides = (o = {}) => {
     const cx = 220, cy = 165, sun = o.sun;
-    let s = T(240, 26, sun === 'line' ? 'Spring tides: Sun and Moon in line' : sun === 'right' ? 'Neap tides: Sun and Moon at right angles' : 'The Moon pulls the oceans into two bulges', { size: 14, bold: true });
+    let s = T(240, 26, sun === 'line' ? 'Spring tides: Sun and Moon in line' : sun === 'right' ? 'Neap tides: Sun at a right angle' : 'The Moon pulls the oceans into two bulges', { size: 14, bold: true });
     s += `<ellipse cx="${cx}" cy="${cy}" rx="${sun === 'right' ? 78 : 92}" ry="${sun === 'right' ? 70 : 62}" fill="#90CAF9" opacity=".85"/><circle cx="${cx}" cy="${cy}" r="56" fill="#66BB6A" stroke="${DGREEN}"/>` + T(cx, cy + 4, 'Earth', { size: 13, bold: true, fill: '#fff' });
     s += `<circle cx="420" cy="${cy}" r="18" fill="#B0BEC5" stroke="${INK}"/>` + T(420, cy + 36, 'Moon', { size: 12, bold: true }) + arrow(392, cy, 320, cy, BLUE) + T(356, cy - 10, 'gravity', { size: 11, fill: BLUE });
     if (sun === 'line') s += ICON.sun(40, cy) + T(40, cy + 44, 'Sun', { size: 12, bold: true });
