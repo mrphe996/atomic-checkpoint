@@ -195,7 +195,7 @@ def final(film, name, out, clips):
         for i in sorted(new):
             if runs and i - runs[-1][1] < 10 * FPS: runs[-1][1] = i + 1
             else: runs.append([i, i + 1])
-        parts = [(a, b, lambda k0, n: mixed(film, FPS, k0, n, new), "yuv420p") for a, b in runs]
+        parts = [(a, b, lambda k0, n: mixed(film, FPS, k0, n, new, swap["film"][1] % 10 <= 6), "yuv420p") for a, b in runs]
     else:
         wav, talk = sound(film, c, name, clips); open(p("s.pcm"), "wb").write(wav)
         parts = [(round(c["win"][0] * FPS), round(c.get("tail", c["win"][1]) * FPS), lambda k0, n: (f.tobytes() for f in passage(film, c, FPS, k0, n, talk=talk)), "rgb24")]
@@ -222,7 +222,7 @@ def final(film, name, out, clips):
 
 
 # ---- other words in a film: content/authoring/film_swaps.py ----
-SWAPS = os.path.join(HERE, "..", "content", "authoring", "film_swaps.py"); BEFORE = "b9990256"   # the lessons as they were before the first of these films
+SWAPS = os.path.abspath(os.environ.get("FILM_SWAPS") or os.path.join(HERE, "..", "content", "authoring", "film_swaps.py")); BEFORE = "b9990256"   # the lessons as they were before the first of these films
 
 
 def swaps():
@@ -269,10 +269,16 @@ def differ(o, n):
     """blocks of 8 x 8 points where the pictures differ, with two more around them; the head line and the progress bar never count"""
     m = np.zeros((H // 8, W // 8), bool)
     for a, b, k in zip(planes(o), planes(n), (8, 4, 4)): m |= (a != b).reshape(H // 8, k, W // 8, k).any((1, 3))
-    m[:11] = m[133:] = False
+    m[:11] = m[132:] = False   # 132: the photograph smears the tip of the progress bar one row up; the whole subtitle line jumped with it (Science 2 lesson 6.3, 42 times)
     if not m.any(): return None
     for _ in range(2): p = np.pad(m, 1); m = p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
     m[:11] = m[133:] = False; return m
+
+
+def one(m, t, moves, guide):
+    """while a pause card opens or closes, all between the head line and the subtitle comes from the new page: the card of the film is some hundredths of a second further on, and its edge broke where blocks of both met (Science 8 lesson 4.1, 304 s); the guide's corner stays the film's"""
+    if any(a <= t < b for a, b in moves): m = m.copy(); m[11:110] = True; m[97:, 185:] &= not guide
+    return m
 
 
 def tails(old, caps, c):
@@ -290,7 +296,7 @@ def swapped(film, name, c, FPS, total, d):
     from concurrent.futures import ProcessPoolExecutor
     tag, course, unit, sec = c["film"]; root = os.path.dirname(HERE); lv = next(s for s in json.loads(subprocess.run(["git", "-C", root, "show", f"{BEFORE}:web/content/stage{course}-unit{unit:02d}.json"], capture_output=True, check=True).stdout)["sections"] if s["id"] == sec)["lv"]
     old = pcm(film); [print(f"{name}: {x}") for x in tails(old, lv["captions"], c)]; open(d + "/old.pcm", "wb").write(old.astype(np.int16).tobytes()); json.dump(dict(stage=course + (100, -10, 180)[course // 10], **dict(zip(("unit", "sec"), c.get("script", (unit, sec)))), caps=lv["captions"], times=lv["times"], dur=lv["dur"], old=d + "/old.pcm", new=d + "/s.pcm", swaps=os.path.abspath(SWAPS), name=name, out=d), open(d + "/job.json", "w"))
-    subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); spans = json.load(open(d + "/res.json"))["spans"]; new, off, odd = {}, [], []
+    subprocess.run([sys.executable, os.path.join(HERE, "film_scene.py"), old_code(c), d + "/job.json"], check=True); res = json.load(open(d + "/res.json")); spans = res["spans"]; new, off, odd = {}, [], []
     with ProcessPoolExecutor(2) as pool:
         def both(numbers): a, b = [pool.submit(shots, f"{d}/{x}.html", FPS, numbers) for x in "ON"]; return a.result(), b.result()
         look = sorted({i for a, b in spans for i in range(max(0, round(a * FPS)), min(total, round(b * FPS)), 5)}); o, n = both(look); hit = {i for i, x, y in zip(look, o, n) if x != y}
@@ -301,19 +307,37 @@ def swapped(film, name, c, FPS, total, d):
         if m[110:131].any(): m[110:131, 4:184 if course % 10 <= 6 else 236] = True   # the subtitle band changes as a whole: it comes and goes within three pictures, and pieces of it from both would show
         if c.get("own"): x0, y0, x1, y1 = (v // 8 for v in c["own"]); m[y0:y1, x0:x1] = False
         if any(p0 <= i / FPS < p1 for p0, p1 in c.get("whole", [])): m[11:133, :185 if course % 10 <= 6 else 240] = True
-        new[i] = m, y
+        new[i] = one(m, i / FPS, res["moves"], course % 10 <= 6), y
         if len(new) % 20 == 1: e = (planes(next(frames(film, i / FPS, 1, "yuv420p")))[0].astype(int) - planes(p)[0])[88:1064]; e = np.abs(e - np.median(e)); off.append(e.mean()); e[660:, 1530:] = 0; q = np.pad(m, 5); odd.append((e > 45)[np.repeat(np.repeat(np.any([np.roll(q, (a, b), (0, 1)) for a in range(-5, 6) for b in range(-5, 6)], 0)[5:-5, 5:-5], 8, 0), 8, 1)[88:1064]].sum())   # a film repaired by `passage` went through RGB: one level darker as a whole; in the corner the guide moves by itself; odd = points of the film round the new blocks that the old page does not show
     assert np.median(off) < 1 and sum(x > 1000 for x in odd) <= max(2, len(odd) / 5), ("the old pictures are not the film's: another day's code?", off, odd)   # OLD-PAGE-01
     return new
 
 
-def mixed(film, FPS, k0, n, new):
-    """pictures k0 … k0+n-1 of the film; where the words change, the blocks that differ come from the new picture"""
+def near(m, n):
+    """the blocks of m and those up to n beside them"""
+    for x in (0, 1): m = np.any([np.roll(np.pad(m, n), a, x) for a in range(-n, n + 1)], 0)[n:-n, n:-n]
+    return m
+
+
+def whole(f, y, m):
+    """the blocks m, and what stands within 200 points of them, step by step, in the film's picture f otherwise than in the new picture y: the film's pointing hand is up to 150 points further on its way than that of the old page, so a piece of it, or a second hand, stayed beside the new one. Only solid patches count (all letters differ a little), never the guide's corner"""
+    q = np.zeros_like(m); no = q.copy(); no[:11] = no[133:] = no[97:, 185:] = True; new = m
+    for a, b, k in zip(planes(f), planes(y), (8, 4, 4)):
+        e = a.astype(np.int16) - b; e = np.abs(e - np.median(e)) > 45
+        for x in (0, 1): e = np.all([np.roll(e, i, x) for i in range(k // 2)], 0)
+        q |= e.reshape(H // 8, k, W // 8, k).any((1, 3))
+    while (more := q & near(new, 25) & ~new & ~no).any(): new = new | more
+    return m | near(new & ~m, 2) & ~no
+
+
+def mixed(film, FPS, k0, n, new, hand=False):
+    """pictures k0 … k0+n-1 of the film; where the words change, the blocks that differ come from the new picture (hand: Stages 1-6, a hand points at things)"""
     import tempfile
     mine = [i for i in range(k0, k0 + n) if i in new]; pics = yuv([new[i][1] for i in mine], tempfile.gettempdir())
     for i, f in enumerate(frames(film, k0 / FPS, n, "yuv420p"), k0):
         if i in new:
-            for a, b, k in zip(planes(f), planes(next(pics)), (8, 4, 4)): m = np.repeat(np.repeat(new[i][0], k, 0), k, 1); a[m] = b[m]
+            y = next(pics); w = whole(f, y, new[i][0]) if hand else new[i][0]
+            for a, b, k in zip(planes(f), planes(y), (8, 4, 4)): m = np.repeat(np.repeat(w, k, 0), k, 1); a[m] = b[m]
         yield f.tobytes()
 
 

@@ -8,7 +8,7 @@ SIGNIN = """(async()=>{ await Backend.signIn({email:'one@example.com',password:'
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1200, 'height': 900}); errs = []
     a = ctx.new_page(); a.on('pageerror', lambda e: errs.append(str(e)))
-    a.goto(BASE + '?reset=1'); a.wait_for_selector('#heroStart'); a.evaluate(SIGNUP); a.wait_for_timeout(1500)
+    a.goto(BASE + '?reset=1'); a.wait_for_selector('#lpSel'); a.evaluate(SIGNUP); a.wait_for_timeout(1500)
     ok(a.evaluate("!!Core.S.me") and a.evaluate("Backend.deviceOk()"), 'D1 Device A signed in')
     a.evaluate("dispatchEvent(new Event('focus'))"); a.wait_for_timeout(500)
     ok(a.query_selector('#deviceKick') is None, 'D2 Alone on one device: nothing happens')

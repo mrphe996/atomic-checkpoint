@@ -14,7 +14,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core && window.StudyCore')
     pg.evaluate(SIGNUP); pg.wait_for_timeout(2000)
     go(pg, 'home', '#todayCard'); ok('full course' in pg.inner_text('#todayCard'), 'S1 Free account: Today card offers the plans')
-    go(pg, 'review', '.lockcard, .guestwall, h1, h2'); ok(pg.query_selector('#revHost') is None, 'S2 Free account: review cards are closed')
+    go(pg, 'review', '.lockcard, .guestwall, h1, h2'); ok(pg.query_selector('#revHost') is None and pg.query_selector('#guestWall a[href="#plans"]') is not None and pg.query_selector('#guestWall a[href="#signup"]') is None, 'S2 Free account: review cards are closed, with the way to the plans and no second sign-up')
     pg.evaluate("Core.enrol(7, '0')"); pg.wait_for_timeout(1200)
     pg.evaluate("Words.toggle({ w: 'cell', def: 'the smallest unit of life' }, '1.1')")
     go(pg, 'review', '#revShow'); ok('Card 1 of 1' in pg.inner_text('#revCount'), 'S3 A saved word is a review card')

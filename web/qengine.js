@@ -53,11 +53,22 @@
   const GC = window.GradeCore; const grade = GC.grade, typedOk = GC.typedOk, answerText = GC.answerText, isTick = GC.isTick;
 
   /* ---------------- renderers ---------------- */
+  // a table wider than the screen fades at its edge and says that it can be moved (TABLE-WIDE-01)
+  function wide(t) {
+    const w = el('div', { class: 'tablewrap' }, t), more = () => w.classList.toggle('more', w.scrollLeft + w.clientWidth < w.scrollWidth - 8);
+    requestAnimationFrame(() => { more(); if (w.classList.contains('more')) { w.before(el('p', { class: 'muted tabmove' }, 'Slide the table to see all of it.')); w.addEventListener('scroll', more); } }); return w;
+  }
+  // a box to type in grows with its words, as far as its line goes; a box for a sentence grows down (BOX-GROW-01)
+  function grows(i) {
+    const fit = () => { if (i.tagName === 'TEXTAREA') { i.style.height = 'auto'; i.style.height = i.scrollHeight + i.offsetHeight - i.clientHeight + 'px'; } else if (i.scrollWidth > i.clientWidth) i.style.width = i.scrollWidth + 14 + 'px'; };
+    i.addEventListener('input', fit); requestAnimationFrame(fit); return i;
+  }
+  const longest = lists => Math.max(0, ...lists.flat().map(String).filter(a => a[0] !== '/').map(a => a.length));   // letters in the longest accepted answer; "/…/" is a pattern
   function dataTable(d) {
     const t = el('table', { class: 'grid data' }); if (d.caption) t.append(el('caption', {}, d.caption));
     const rich = c => String(c).split(/(\*\*[^*]+\*\*)/).map(p => /^\*\*.*\*\*$/.test(p) ? el('b', {}, p.slice(2, -2)) : p);   // **bold** in cells, as in lesson text
     t.append(el('tr', {}, ...d.head.map(h => el('th', {}, ...rich(h))))); d.rows.forEach(r => t.append(el('tr', {}, ...r.map(c => el('td', {}, ...rich(c))))));
-    return el('div', { class: 'tablewrap' }, t);
+    return wide(t);
   }
   function figureBox(name, opts, extra) {
     const f = Fig.get(name, opts); const box = el('div', { class: 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
@@ -87,13 +98,13 @@
         const order = q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), seed); const multi = q.type === 'multi';
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
-        const pics = q.options.every(o => o.e);
+        const pics = q.options.every(o => o.e), own = ctx.live && q.options.every(o => /^[A-Z]$/.test(o.t));   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
           const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },
             artPic(q.options[oi].e), el('span', { class: 'pt' }, q.options[oi].t))
             : el('button', { class: 'opt', type: 'button', 'aria-pressed': 'false', 'data-oi': oi },
-            el('span', { class: 'key' }, String.fromCharCode(65 + k)), q.options[oi].t === String.fromCharCode(65 + k) ? null : el('span', { class: 'ot' }, q.options[oi].t));   // "A" for a picture called A is said once
+            el('span', { class: 'key' }, own ? q.options[oi].t : String.fromCharCode(65 + k)), own || q.options[oi].t === String.fromCharCode(65 + k) ? null : el('span', { class: 'ot' }, q.options[oi].t));   // "A" for a picture called A is said once
           const sync = () => { const on = multi ? resp.includes(oi) : resp === oi; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); };
           b.onclick = () => { if (multi) { resp = resp.includes(oi) ? resp.filter(x => x !== oi) : resp.concat(oi); } else resp = oi; list.querySelectorAll('.opt').forEach(x => x._sync()); changed(); };
           b._sync = sync; sync(); list.append(b);
@@ -117,10 +128,11 @@
         const nshow = () => { const v = String(inp.value || '').trim(); const t = window.AtomicMath && /[\/^√]/.test(v) ? AtomicMath.tex(v.replace(/^(\d+) (\d+)\/(\d+)$/, '$1 $2/$3')) : null; if (t) AtomicMath.render(t, npv); else npv.textContent = ''; };
         inp.oninput = () => { resp.v = inp.value; changed(); nshow(); };
         const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
-        if (q.unit !== '×') {
-          const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...shuffle(q.units, seed + 'u').map(u => el('option', { value: u }, u)));
+        const units = q.unit === '×' ? [] : shuffle(q.units, seed + 'u').filter(Boolean);   // units: [""] is a pure number: no menu with an empty line (UNIT-EMPTY-01)
+        if (units.length) {
+          const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...units.map(u => el('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
-        } else if (!q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));
+        } else if (q.unit === '×' && !q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));
         W.append(row, npv); nshow(); break;
       }
       case 'label': {
@@ -131,7 +143,7 @@
         const pool = el('div', { class: 'chips', role: 'listbox', 'aria-label': 'Labels' });
         const selects = {};
         const redraw = () => {
-          svg.querySelectorAll('.spot').forEach(g => { const k = g.dataset.k; g.querySelector('text.lab').textContent = resp[k] ? resp[k] : ''; g.classList.toggle('filled', !!resp[k]); });
+          svg.querySelectorAll('.spot').forEach(g => { const k = g.dataset.k; const t = g.querySelector('text.lab'), half = String(resp[k] || '').length * 4 + 6; t.textContent = resp[k] || ''; t.setAttribute('x', Math.max(half, Math.min((svg.viewBox.baseVal.width || 480) - half, f.a[k][0]))); g.classList.toggle('filled', !!resp[k]); });   // a long label stays inside the picture (LABEL-EDGE-01)
           pool.querySelectorAll('.chip').forEach(c => { c.classList.toggle('used', Object.values(resp).includes(c.dataset.l)); c.classList.toggle('picked', picked === c.dataset.l); });
           keys.forEach(k => selects[k].value = resp[k] || '');
         };
@@ -176,9 +188,11 @@
         W.append(tb, el('p', { class: 'muted mhint' }, 'Tap an item on the left, then tap its match – or choose from the list.'), chips); break;
       }
       case 'short': {
-        const inp = el('input', { type: 'text', class: 'shortin' + (/\b((whole|full|one|second) (sentence|question)|type the (sentence|question))\b/i.test(q.prompt) ? ' line' : ''), 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer', value: resp || '' });
+        const line = /\b((whole|full|one|second) (sentence|question)|type the (sentence|question))\b/i.test(q.prompt), tall = ctx.live && (line || longest([q.accept || []]) > 30);   // tall: Practice, a sentence that does not fit on one line of a phone
+        const inp = el(tall ? 'textarea' : 'input', { type: tall ? null : 'text', rows: tall ? 1 : null, class: 'shortin' + (line || tall ? ' line' : ''), 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'Type your answer' }); inp.value = resp || '';
+        if (tall) { grows(inp); inp.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); }); }
         if (q.width) inp.style.maxWidth = q.width + 'ch';
-        inp.oninput = () => { resp = inp.value; changed(); }; W.append(el('div', { class: 'shortrow' }, inp)); break;
+        inp.oninput = () => { resp = tall ? inp.value.replace(/\s*\n\s*/g, ' ') : inp.value; changed(); }; W.append(el('div', { class: 'shortrow' }, inp)); break;
       }
       case 'steps': {   // show your working: one step per line (maths box when available), then the answer and an optional reason
         resp = resp || { w: [''], v: '' }; if (!Array.isArray(resp.w) || !resp.w.length) resp.w = [''];
@@ -218,9 +232,10 @@
       }
       case 'cloze': {
         resp = Array.isArray(resp) ? resp : []; const p = el('p', { class: 'cloze' }); const n = q.blanks ? q.blanks.length : q.n;
+        const most = ctx.live && q.blanks ? longest(q.blanks) : 0;   // Practice: every gap as wide as the longest answer, so the width tells nothing about one of them
         String(q.text).split(/(\{\d+\})/).forEach(part => { const m = part.match(/^\{(\d+)\}$/);
           if (!m) { if (part) p.append(part); return; }
-          const i = +m[1]; const inp = el('input', { type: 'text', class: 'gap', 'aria-label': 'Gap ' + (i + 1), autocomplete: 'off', spellcheck: 'false', value: resp[i] || '' });
+          const i = +m[1]; const inp = grows(el('input', { type: 'text', class: 'gap', style: most > 9 ? `width:${(most * .62 + 1.6).toFixed(1)}em` : null, 'aria-label': 'Gap ' + (i + 1), autocomplete: 'off', spellcheck: 'false', value: resp[i] || '' }));
           inp.oninput = () => { resp[i] = inp.value; for (let k = 0; k < n; k++) if (resp[k] == null) resp[k] = ''; changed(); }; p.append(inp); });
         W.append(p); break;
       }
@@ -229,7 +244,7 @@
         ta.oninput = () => { resp = ta.value; changed(); }; W.append(ta); break;
       }
       case 'para': {
-        const [sMin, sMax] = q.sentences || [1], wMin = q.minWords || 0, how = !q.sentences || /sentence/i.test(q.prompt) ? '' : sMin + (sMax && sMax !== sMin ? '–' + sMax : '');   // a task that says how many sentences needs no second number
+        const ask = q.minWords && /(\d+)(?: ?(?:–|-|to) ?\d+)? words/.exec(q.prompt), [sMin, sMax] = q.sentences || [1], wMin = Math.max(q.minWords || 0, ask ? +ask[1] : 0), how = !q.sentences || /sentence/i.test(q.prompt) ? '' : sMin + (sMax && sMax !== sMin ? '–' + sMax : '');   // a task that says how many sentences needs no second number. wMin: the words the task asks for; the marker is content with fewer (WORDS-ASKED-01)
         const ta = el('textarea', { rows: wMin > 60 ? 14 : 8, class: 'para', 'aria-label': 'Your answer', placeholder: `Write in English${how ? `: ${how} full sentence${(sMax || sMin) > 1 ? 's' : ''}` : ''}${wMin ? `${how ? ',' : ':'} at least ${wMin} words` : ''}.` });
         ta.value = typeof resp === 'string' ? resp : '';
         const cnt = el('p', { class: 'pcount muted', 'aria-live': 'polite' });
@@ -243,20 +258,23 @@
       }
       case 'grid': {
         const tick = isTick(q); resp = resp || q.rows.map(() => tick ? q.cols.map(() => '') : ['']);
+        // Practice, a table that asks for ticks and not for crosses: a box left empty is not ticked. "Tick the solids" (solid | not solid): a row left empty is the second one (TICK-ONLY-01)
+        const only = ctx.live && tick && !/\bcross|✗/i.test(q.prompt), two = only && /\btick\b/i.test(q.prompt) && q.cols.length === 2 && q.rows.every(r => r.a.filter(a => a === '✓').length === 1);
+        if (only) api.get = () => (resp.some(r => r.includes('✓')) ? resp.map(r => (two && !r.includes('✓') ? ['✗', '✓'] : r.map(v => v || '✗'))) : null);
         const t = el('table', { class: 'grid' }); t.append(el('tr', {}, el('th', {}, ''), ...(tick ? q.cols : ['Choose']).map(c => el('th', {}, c))));
         q.rows.forEach((row, ri) => {
           const tr = el('tr', {}, el('th', { scope: 'row' }, row.l));
-          if (tick) q.cols.forEach((c, ci) => { const b = el('button', { class: 'cell', type: 'button', 'aria-label': `${row.l} – ${c}` }, resp[ri][ci] || '·'); b.onclick = () => { const v = resp[ri][ci]; resp[ri][ci] = v === '' ? '✓' : v === '✓' ? '✗' : ''; b.textContent = resp[ri][ci] || '·'; changed(); }; tr.append(el('td', {}, b)); });
+          if (tick) q.cols.forEach((c, ci) => { const b = el('button', { class: 'cell', type: 'button', 'aria-label': `${row.l} – ${c}` }, resp[ri][ci] || '·'); b.onclick = () => { const v = resp[ri][ci]; resp[ri][ci] = v === '✓' ? (only ? '' : '✗') : v === '' || only ? '✓' : ''; b.textContent = resp[ri][ci] || '·'; changed(); }; tr.append(el('td', {}, b)); });
           else { const s = el('select', { 'aria-label': row.l }, el('option', { value: '' }, '—'), ...q.cols.map(c => el('option', { value: c }, c))); s.value = resp[ri][0] || ''; s.onchange = () => { resp[ri] = [s.value]; changed(); }; tr.append(el('td', {}, s)); }
           t.append(tr);
         });
-        if (tick) W.append(el('p', { class: 'muted' }, 'Tap a cell to change it: · → ✓ (present) → ✗ (absent).'));
-        W.append(el('div', { class: 'tablewrap' }, t)); break;
+        if (tick) W.append(el('p', { class: 'muted' }, only ? 'Tap a box to tick it. Tap it again to take the tick away.' : 'Tap a cell to change it: · → ✓ (present) → ✗ (absent).'));
+        W.append(wide(t)); break;
       }
       case 'table': {
         resp = resp || {}; const t = el('table', { class: 'grid' }); t.append(el('tr', {}, ...q.head.map(h => el('th', {}, h))));
-        q.rows.forEach((row, ri) => t.append(el('tr', {}, ...row.map((c, ci) => { if (c && typeof c === 'object') { const i = el('input', { type: 'text', inputmode: typeof c.ans === 'number' ? 'decimal' : 'text', class: 'cellin', 'aria-label': `${q.head[ci]} row ${ri + 1}`, value: (resp[ri] || {})[ci] || '' }); i.oninput = () => { (resp[ri] = resp[ri] || {})[ci] = i.value; changed(); }; return el('td', {}, i); } return el('td', {}, c); }))));
-        W.append(signs(el('div', { class: 'tablewrap' }, t))); break;
+        q.rows.forEach((row, ri) => t.append(el('tr', {}, ...row.map((c, ci) => { if (c && typeof c === 'object') { const i = el('input', { type: 'text', inputmode: typeof c.ans === 'number' ? 'decimal' : 'text', class: 'cellin', 'aria-label': `${q.head[ci]} row ${ri + 1}`, value: (resp[ri] || {})[ci] || '' }); if (ctx.live) grows(i); i.oninput = () => { (resp[ri] = resp[ri] || {})[ci] = i.value; changed(); }; return el('td', {}, i); } return el('td', {}, c); }))));
+        W.append(signs(wide(t))); break;
       }
       case 'graph': {
         resp = resp || { pts: [], f: null };
@@ -320,12 +338,24 @@
   /* Practice controller: tries, hints, guided reasoning and a twin after two wrong tries. */
   const KIND = { mcq: '☝️ Choose one', multi: '☑️ Choose all that are right', num: '🔢 Work it out', scale: '📏 Read the scale', label: '🏷️ Label the diagram', order: '↕️ Put in order', match: '🔗 Match up',
     explain: '✍️ Explain', grid: '🗂️ Sort into the table', table: '📊 Complete the table', graph: '📈 Plot the graph', sim: '🔬 Experiment', short: '⌨️ Type the answer', cloze: '🧩 Fill the gaps', expr: '🧮 Type the expression', say: '🎤 Say it', para: '📝 Write a paragraph' };
+  // an explanation in sentences, without the notes of its marker: "(M1)", "Any 3 points.", "1 mark each." (MARK-NOTE-01). It is not cut after "e.g." and "No.", nor inside a quotation or a bracket (STEP-CUT-01)
+  const NOTE = /^(?:Any \d points?(?:, one of them[a-z ]*| with reasons)?|(?:Mark scheme: )?1 mark (?:each|per|for each)\b[a-z ]*(?:, (?:any \d|\d needed from \d))?|Mark: 1 for each point)\.$/;
+  const goesOn = p => /\b(?:e\.g|i\.e)\.$|^\W*(?:\w|\d+|yes|no)\.$/i.test(p) || [['“', '”'], ['(', ')']].some(([a, b]) => p.split(a).length > p.split(b).length) || p.split('"').length % 2 === 0 || /(?:^|[\s(])['‘][^'’]*$/.test(p);
+  const sentences = t => String(t || '').trim().replace(/\s*\((?:[MAB]\d|\d marks?)\)/g, '').replace(/([.!?])\s+(?=[A-Z0-9(“"'])/g, '$1\u0001').split('\u0001').filter(x => x && !NOTE.test(x)).map(x => x.replace(/^[MAB]1: *(.)/, (m, a) => a.toUpperCase()))
+    .reduce((l, x) => { const p = l.length - 1; if (p >= 0 && goesOn(l[p])) l[p] += ' ' + x; else l.push(x); return l; }, []);
+  // the steps as the page numbers them: where the author wrote "Step 1:", each of those is one step without a second number, and what stands before the first is no step (STEP-TWICE-01)
+  const CAP = /^(?!(?:cos|sin|tan)\b)(?:[a-z]{3,}(?=\W|$)|(?:a[ns]?|so|i[nfst]|at|no|to|on|by|we|he|o[fr]|be|do|go|up)(?=[,:.]| [a-zA-Z0-9‘“"(]))/;   // a word gets a capital, a letter that stands for a number does not
+  function numbered(text) {
+    const l = sentences(text), at = p => /^Step \d+[:,.] /.test(p), lead = [], own = []; if (!l.some(at)) return [lead, l];
+    l.forEach(p => (at(p) ? own.push(p.replace(/^Step \d+[:,.] /, '')) : own.length ? own.push((own.pop() + ' ' + p).trim()) : lead.push(p)));
+    return [lead, own.map(p => p.replace(CAP, w => w[0].toUpperCase() + w.slice(1)))];
+  }
   // a worked solution shown as numbered steps when it has more than one sentence
   function steps(text) {
-    const t = String(text || '').trim(); if (!t) return null;
-    const parts = t.replace(/([.!?])\s+(?=[A-Z0-9(“"'])/g, '$1\u0001').split('\u0001').map(x => x.trim()).filter(Boolean);
-    if (parts.length < 2 || parts.length > 8) return el('p', { class: 'reason' }, t);
-    return el('ol', { class: 'steps' }, ...parts.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
+    const parts = sentences(text), [lead, own] = numbered(text); if (!parts.length) return null;
+    if (own.length < 2 || own.length > 8) return el('p', { class: 'reason' }, parts.join(' '));
+    const list = el('ol', { class: 'steps' }, ...own.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
+    return lead.length ? el('div', {}, el('p', { class: 'reason' }, lead.join(' ')), list) : list;
   }
   // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
   function picStrip(P) {
@@ -343,8 +373,9 @@
     const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
     const stopAll = () => { if (window.Primary) Primary.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };
     let heard = 0;   // a recording that never starts (no network, not signed in) must not leave the panel 'playing'
-    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true); const n = heard;
-      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end') on(false); }); if (o.key) setTimeout(() => { if (heard === n) on(false); }, 6000); };
+    const sorry = el('div', { role: 'status' });   // … and the panel says why
+    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true); sorry.replaceChildren(); const n = heard;
+      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end' || r === false) on(false); if (r === false) sorry.append(window.Primary.missed(o.key)); }); if (o.key) setTimeout(() => { if (heard === n) on(false); }, 6000); };
     const pb = el('button', { type: 'button', class: 'lstn-play listen', onclick: () => go(1) }, ...btnL('play', o.label || 'Listen'));
     const slow = o.noSlow ? null : el('button', { type: 'button', class: 'lstn-slow', onclick: () => go(o.slowRate || 0.75) }, ...btnL('tortoise', 'Slowly'));
     const wave = el('div', { class: 'lstn-wave', 'aria-hidden': 'true' }, ...Array.from({ length: 18 }, (_, i) => el('i', { style: `animation-delay:${(i * 0.07).toFixed(2)}s;height:${[30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 90, 55, 30, 65, 85, 45][i]}%` })));
@@ -358,7 +389,7 @@
     root.append(head);
     if (o.pics && o.pics.length) root.append(el('p', { class: 'lstn-cap' }, 'In the recording'), picStrip(o.pics));
     const deckRow = el('div', { class: 'lstn-deck audiobar', role: 'group', 'aria-label': 'Listen' }, pb, slow, wave, time);
-    root.append(deckRow);
+    root.append(deckRow, sorry);
     if (o.extra) deckRow.append(...[].concat(o.extra).filter(Boolean));
     if (o.note) root.append(el('p', { class: 'lstn-note' }, o.note));
     const words = el('div', { class: 'lstn-words listenwords', hidden: true }); root.words = words;
@@ -373,9 +404,11 @@
     return root;
   }
   function fbHead(kind, title, sub) { return el('div', { class: 'fbh' }, el('span', { class: 'fbi ' + kind, 'aria-hidden': 'true' }, { ok: '✓', bad: '✗', guide: '💡', warn: '!' }[kind] || '•'), el('div', {}, el('b', {}, title), sub ? el('small', {}, sub) : null)); }
+  // the placeholder of a wrong choice that has no explanation of its own (NO-METHOD-01); in a choice of several it still says which one is wrong
+  const VAGUE = /Not quite – (?:work through the method again|look again at the key idea)\./, which = t => t.replace(new RegExp(`^(✗ “.*”) – ${VAGUE.source}`), '$1 is not right.');
   function practice(q, host, o) {
     if (window.Sfx && !o.nested) Sfx.cancel();   // a new question: a sound still waiting from the last one is dropped
-    // o: {rec, save(rec), seed, onDone(rec), mode:'stop'|'ex'}
+    // o: {rec, save(rec), seed, onDone(rec), film: a pause question, its part of the film can be watched again}
     const rec = o.rec || {}; rec.tries = rec.tries || 0;
     const mine = (q.listen && q.listen.audio) || q.audio;   // a new question card silences another question's recording
     if (!o.nested && window.Primary && (!mine || Primary.current() !== mine)) Primary.stop();
@@ -464,7 +497,8 @@
     if (rec.done) { const g = grade(q, rec.resp), w = chose(rec); if (w) fb.before(w); if (w && q.follow) g.hits = points(q.follow.lines.map((l, i) => l.options.some(o => o.ok && full(l, o) === rec.why[i]))); if (rec.ok) showSolved(g); else showReveal(g, true); api.lock(); checkBtn.remove(); return; }
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
-      if (!quiet && g && g.fb && g.fb.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...g.fb.slice(0, 3).map(t => el('p', {}, t))));
+      const said = quiet || !g ? [] : (g.fb || []).map(which).filter(t => !VAGUE.test(t));
+      if (said.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...said.slice(0, 3).map(t => el('p', {}, t))));
       add(fbHead('guide', 'Let\'s reason it through step by step', q.twin ? 'Read each step, then try the similar question' : 'Read each step, then go on'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
         el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), answerText(q)), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
@@ -493,6 +527,7 @@
         checkBtn.disabled = false; checkBtn.textContent = t0;
       }
       if (!g.answered) { fb.className = 'fb warn'; fb.textContent = g.fb[0] || 'Please answer first.'; return; }
+      if (q.hint) g.fb = g.fb.filter(t => t !== q.hint);   // the marker says the hint when it knows no reason of its own: the hint stands below, once (HINT-TWICE-01)
       rec.tries++; rec.resp = api.get(); if (picks) rec.why = picks.map(x => full(x.l, x.l.options[x.api.get()]));
       o.onCheck && o.onCheck(g, rec);
       const fx = k => window.Sfx && Sfx.play(k);
@@ -501,7 +536,7 @@
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = JSON.parse(JSON.stringify(api.get())); fx('sai');
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); shut(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
-      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(t => el('p', {}, t)), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
+      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(which).map(t => el('p', {}, !VAGUE.test(t) || q.hint || LH ? t : o.film ? 'Watch this part again, then choose another answer.' : 'Read the question again, then choose another answer.')), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = `+${XP[1]} XP`;
       checkBtn.textContent = 'Check again'; lastBad = given(); o.save(rec);
     };
@@ -512,7 +547,7 @@
      needed), then show you understood by typing a short answer. Speaking (rec.spoke) and understanding (rec.comp) are kept apart. */
   function repeat(q, host, o, rec) {
     const S = q.segs; rec.spoke = rec.spoke || []; rec.comp = rec.comp || []; rec.ans = rec.ans || []; rec.seg = rec.seg || 0;
-    const play = (src, txt, rate) => { if (src && window.Primary) return window.Primary.play(src, rate); return speak(txt); };
+    const play = (src, txt, rate) => { if (src && window.Primary) return window.Primary.play(src, rate, txt); return speak(txt); };
     const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     host.append(el('div', { class: 'qhead2' }, el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '🎧'), el('span', {}, el('b', {}, 'Listen and repeat'), el('small', {}, ` · ${S.length} parts`))),
       el('div', { class: 'qchips' }, el('span', { class: 'qkind' }, '🎧 Listen · 🎤 Repeat'))), el('p', { class: 'qp' }, q.prompt));
@@ -541,7 +576,7 @@
       if (canRec) recArea.append(recBtn, mine); else micMsg.textContent = 'No microphone on this device – say the words aloud, then tap “I said it aloud”.';
       recArea.append(said, micMsg);
       // understanding: a short typed answer, two tries, then the answer is shown
-      const inp = el('input', { type: 'text', class: 'tin', 'aria-label': g.ask, autocomplete: 'off', spellcheck: 'false', value: rec.ans[i] || '' });
+      const inp = grows(el('input', { type: 'text', class: 'tin', 'aria-label': g.ask, autocomplete: 'off', spellcheck: 'false', value: rec.ans[i] || '' }));
       const next = el('button', { type: 'button', class: 'btn primary', hidden: rec.comp[i] == null, onclick: () => { box.classList.replace('on', 'done'); next.remove(); if (i + 1 < S.length) { rec.seg = i + 1; o.save && o.save(rec); part(i + 1); } else done(); } }, i + 1 < S.length ? 'Next part →' : 'Finish');
       const chk = el('button', { type: 'button', class: 'btn', onclick: () => {
         if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
@@ -596,5 +631,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

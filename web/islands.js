@@ -474,43 +474,43 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
   function geometry(units, narrow, intro) {
     const W = narrow ? 460 : 900, X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170;
     let y = 40, k = 0; const isl = [], exp = [], clusters = [];
-    units.forEach(u => { const y0 = y, lines = intro(u).length; y += 142 + lines * 22;
+    units.forEach(u => { const y0 = y, lines = intro(u).length; y += 222 + lines * 22;   // the first island with its flag stands clear of the card above it (MAP-COVER-01)
       u.lessons.forEach(l => { isl.push({ ...l, unit: u.n, x: X[k % X.length], y }); y += STEP; k++; });
       exp.push({ unit: u.n, x: W / 2, y: y + 40 }); y += 180; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
     return { W, isl, exp, clusters, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
   }
   // units: [{n, title, blurb, lessons:[{id, title, idx, stars, mission, done, here, q, obj}], testDone}]; treasure: {claimed}
-  function map(world, units, narrow, treasure = {}) {
+  function map(world, units, narrow, treasure = {}, tr = t => t) {   // tr: the words of the page in the language of the visitor; names of units and lessons stay English
     const chars = narrow ? 34 : 62, intro = u => wrap(talkOf(world, u), chars);
     const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world); Music.use(world.level || world.key);
-    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(T, W, H)}`;
+    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(T, W, H)}`, cards = '';
     G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
-      s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>
-      <g id="clu-${c.n}" class="clu" data-unit="${c.n}" tabindex="0" role="button" aria-label="Hear ${esc(T.guide)} introduce Unit ${c.n} ${esc(u.title)}" transform="translate(40 ${c.y0 + 18})"><rect width="${bw}" height="${bh}" rx="18" fill="#FFFFFF" ${I2}/><text class="isle-sub" x="${bw - 18}" y="${bh - 14}" text-anchor="end">🔊 Tap to listen</text>
+      s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>`;
+      cards += `<g id="clu-${c.n}" class="clu" data-unit="${c.n}" tabindex="0" role="button" aria-label="Hear ${esc(T.guide)} introduce Unit ${c.n} ${esc(u.title)}" transform="translate(40 ${c.y0 + 18})"><rect width="${bw}" height="${bh}" rx="18" fill="#FFFFFF" ${I2}/><text class="isle-sub" x="${bw - 18}" y="${bh - 14}" text-anchor="end">🔊 ${esc(tr('Tap to listen'))}</text>
         <text class="isle-clu" x="${narrow ? 18 : 120}" y="32">Unit ${c.n} · ${esc(u.title)}</text><text class="isle-sub" x="${bw - 18}" y="32" text-anchor="end">★ ${got}/${u.lessons.length * 3}</text>
         ${lines.map((t, k) => `<text class="isle-talk" x="${narrow ? 18 : 120}" y="${58 + k * 22}">${k === 0 ? '“' : ''}${esc(t)}${k === lines.length - 1 ? '”' : ''}</text>`).join('')}
         ${narrow ? '' : `<g transform="translate(58 ${bh / 2 + 6})"><g class="is-bob">${guide(T, 1)}</g></g>`}</g>`; });
     const pts = []; G.isl.forEach(p => { pts.push([p.x, p.y + 34]); const last = G.isl.filter(q => q.unit === p.unit).slice(-1)[0] === p; if (last) { const e = G.exp.find(x => x.unit === p.unit); pts.push([e.x, e.y + 30]); } });
     pts.push([G.tr.x, G.tr.y]);
     let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`; }
-    s += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+    s += `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>${cards}`;   // the cards lie on the path, so it runs through no text
     G.isl.forEach(p => { const f = info(world, p), [bs, art] = f.art;
       s += `<g class="isle${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" transform="translate(${p.x} ${p.y})">
         <g class="isle-pic" data-sid="${p.id}" tabindex="0" role="button" aria-label="Start lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars"><title>${esc(p.id + ' ' + p.title + ' – ' + f.q)}</title>
         <g class="isle-body">${base(T, bs)}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
-        ${p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">Mission</text></g>` : ''}
+        ${p.free || p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">${esc(tr(p.free || 'Mission'))}</text></g>` : ''}
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}</g>
         <g class="isle-peek" data-peek="${p.id}" tabindex="0" role="button" aria-label="Peek inside lesson ${p.id}: summary and words"><rect x="-96" y="76" width="192" height="30" rx="8" fill="#FFFFFF" ${I2}/>
-          <text x="-8" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
+          <text x="-8" y="96" text-anchor="middle" class="isle-name"${(p.id + f.label).length > 17 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ''}>${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
         ${p.here ? `<g class="herechar" transform="translate(0 -40)"><g class="is-bob">${guide(T, 1.25)}</g></g>` : ''}</g>`; });
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}
-        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}Unit ${e.unit} expedition · Unit Test</text>
+        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}${esc(tr(`Unit ${e.unit} expedition · Unit Test`))}</text>
 </g>`; });
     const got = units.filter(u => u.testDone).length;
     s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'found' : 'pass every Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed, T)}
-      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${treasure.claimed ? 'Treasure found!' : profOf(world)[1] + '\'s Treasure'}</text>
-      <text x="0" y="116" text-anchor="middle" class="isle-sub">${got} of ${units.length} expeditions done</text></g>`;
+      <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${esc(tr(treasure.claimed ? 'Treasure found!' : profOf(world)[1] + '\'s Treasure'))}</text>
+      <text x="0" y="116" text-anchor="middle" class="isle-sub">${esc(tr(`${got} of ${units.length} expeditions done`))}</text></g>`;
     return s + '</svg>';
   }
   /* ---------- the stage badge: one per subject and stage, won with every Unit Test of the journey ---------- */

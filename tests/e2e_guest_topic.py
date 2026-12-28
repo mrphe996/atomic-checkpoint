@@ -1,4 +1,5 @@
-"""The topic a guest is invited to try really opens, in every course, and nothing else does.
+"""What a visitor is invited to try really opens, in every course, and nothing else does: lessons 1.1 and 3.1, side by side, each with its practice (GUEST-TWO-01).
+And what stands around these lessons: the visitor's menu, the language, the titles of the browser tab, the first Tab, the paid papers.
 Codex, 24 Dec 2026: in ESL 2 the page offers lesson 1.1, which asked for lesson 1.0 first, and 1.0 is closed to guests (GUEST-FIRST-01).
 A learner with an account still has to finish the lesson before it.   Start the preview first, then: python3 tests/e2e_guest_topic.py"""
 import os, sys
@@ -27,6 +28,31 @@ with sync_playwright() as p:
           out.home = await go(await at('#home', '#resumeBtn')); const m = await at('#stage-' + g, '#isleContinue, #stageUnits'); out.map = m && m.id === 'isleContinue' ? await go(m) : want; return out; }""", g)
         if len({r['want'], r['next'], r['home'], r['map']}) > 1: way.append(r)
     ok(not way, f'home, map and Next lead to the open topic in all {len(STAGES)} courses {way[:3]}')
+    # both open lessons, whichever was opened first, each with its practice at once; the next lesson of the unit asks for an account
+    two = pg.evaluate("""async list => { const bad = []; for (const g of list) for (const first of [1, 3]) { await Core.switchStage(g); for (const n of [first, 4 - first]) { Core.setGuestSec(first + '.1'); await Core.switchUnit(n); Core.startGuest();
+      const st = Core.cur(), a = Core.sec(n + '.1'), b = Core.sec(n + '.2'); if (Core.secLock(st, a) || !Core.practiceOpen(st, a)) bad.push(`course ${g}: ${n}.1 is closed after ${first}.1`); if (b && !(Core.secLock(st, b) || {}).paywall) bad.push(`course ${g}: ${n}.2 is open`); } } return bad; }""", STAGES)
+    ok(not two, f'1.1 and 3.1 are open side by side with their practice in all {len(STAGES)} courses {two[:3]}')
+    HREFS = "els => els.map(e => e.getAttribute('href'))"; menu = lambda: pg.eval_on_selector_all('header .mainnav a', HREFS); VISIT = {'#checkpoint', '#pricing', '#schools', '#help'}
+    pg.set_viewport_size({'width': 1280, 'height': 800}); pg.goto(BASE + '?reset=1#stage-4'); pg.wait_for_selector('#freeNow')
+    ok(pg.eval_on_selector_all('#freeNow a', HREFS) == ['#v-1-1', '#v-3-1'], 'the course page of a visitor names both lessons first')
+    for r in ('ex-1-1', 'ex-3-1'): pg.evaluate('r => { location.hash = r; }', r); pg.wait_for_selector('.fcard .qp', timeout=15000); ok(pg.query_selector('.lockcard') is None, f'#{r}: the practice opens at once, without the film')
+    pg.goto(BASE + '?reset=1#pricing'); pg.wait_for_selector('#plan12'); before = menu(); pg.evaluate("location.hash = 'v-3-1'"); pg.wait_for_selector('.player'); after = menu()
+    ok(VISIT <= set(before) and VISIT | {'#welcome', '#home'} <= set(after) and not {'#tests', '#bank'} & set(after), f"the menu stays the visitor's after a free lesson and leads back to it {after}")
+    ok(pg.get_attribute('footer a:has-text("Tutor Camday")', 'href') == '#pricing', 'the footer leads a visitor from Tutor Camday to the prices, not to the log-in')
+    wrong = []
+    for r, t in (('schools', 'Camday – For schools'), ('help', 'Camday – Help'), ('checkpoint-6', 'Checkpoint papers, Cambridge Science Stage 6 – Camday'), ('pricing', 'Camday – Prices'), ('stage-7', 'Camday – Cambridge Stage 7 Science')):   # #pricing shows the plans and their prices also in the test phase, when its link says "Free test"
+        pg.evaluate('r => { location.hash = r; }', r); pg.wait_for_timeout(700)
+        if pg.title() != t: wrong.append([r, pg.title()])
+    ok(not wrong, f'the title of the browser tab names the page {wrong}')
+    for r in ('checkpoint-9', 'pc-9', 'pc-2'):
+        pg.evaluate('r => { location.hash = r; }', r); pg.wait_for_selector('#pcList .pcc'); said = pg.eval_on_selector_all('#pcList .pcc.locked', "els => els.filter(e => /account needed|Sign up/.test(e.textContent) || e.querySelector('a.pccgo').getAttribute('href') !== '#pricing').length")
+        ok(said == 0 and pg.locator('#pcList .pcc.locked').count() > 0, f'#{r}: a paid paper says that it needs a plan and leads to the prices, never "Free account needed"')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#homeTabs'); pg.wait_for_timeout(600); pg.keyboard.press('Tab')
+    ok(pg.evaluate("!!document.activeElement.closest('header, .skip') && !!(document.activeElement.compareDocumentPosition(document.querySelector('header .mainnav')) & 4)"), 'on a fresh home page the first Tab starts at the top of the page (TAB-SKIP-01)')
+    size = pg.evaluate("(() => { const r = document.querySelector('.topright .langpill select').getBoundingClientRect(); return [r.width, r.height]; })()"); ok(min(size) >= 44 and pg.locator('#langPick').count() == 1, f'the language stands in the header, {size}, and once more in the footer')
+    pg.set_viewport_size({'width': 390, 'height': 800}); pg.click('.menu-btn'); ok(pg.locator('.navlang select').is_visible() and not pg.locator('.topright .langpill').is_visible(), 'on a phone the language stands in the menu')
+    pg.select_option('.navlang select', 'ar'); pg.wait_for_function("document.documentElement.lang === 'ar'", timeout=15000); pg.evaluate("location.hash = 'help'"); pg.wait_for_selector('a[href^="tel:"]')
+    ok(all(pg.eval_on_selector_all('a[href^="tel:"], a[href^="mailto:"]', "els => els.map(e => getComputedStyle(e).direction === 'ltr' && getComputedStyle(e).unicodeBidi === 'isolate')")), 'in Arabic phone numbers and addresses keep their order (TEL-ORDER-01)'); pg.evaluate("localStorage.removeItem('camday.lang')"); pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core && Core.C')
     pg.evaluate("(async()=>{ await Backend.signUp({email:'order@example.com',password:'password123',name:'Ana',birthYear:2008,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); await Core.switchStage(22); await Core.switchUnit(1); })()"); pg.wait_for_timeout(1200)
     r = pg.evaluate("[Core.S.guest, ...['1.0', '1.1'].map(i => (Core.seqLock(Core.C, Core.cur(), Core.sec(i), Core.UNIT) || {}).reason || null), !!Core.secLock(Core.cur(), Core.sec('1.1'))]")
     ok(r == [False, None, 'Finish section 1.0 first.', True], f'with an account the order and the plan stay: 1.1 waits for 1.0 {r}')

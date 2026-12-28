@@ -659,7 +659,7 @@
         return r.ok ? await r.json() : { via: 'none', reason: r.status === 401 ? 'sign_in' : 'server' }; } catch (e) { return { via: 'none', reason: 'server' }; } },
       // licensed audio: only for signed-in users, fetched with the login token and played from memory (never a public URL)
       async audioUrl(f) { AUD[f] = AUD[f] || (async () => { const r = await fetch(`${CFG.apiBase || '/api'}/audio?f=${encodeURIComponent(f)}`, { headers: { Authorization: `Bearer ${await token()}` } });
-        if (!r.ok) { delete AUD[f]; throw new Error('audio ' + r.status); } return URL.createObjectURL(await r.blob()); })(); return AUD[f]; },
+        if (!r.ok) throw new Error('audio ' + r.status); return URL.createObjectURL(await r.blob()); })().catch(e => { delete AUD[f]; throw e; }); return AUD[f]; },   // a failure is not kept: the next press asks again
       async challenge(b) { return api('challenge', { method: 'POST', body: b }); },
       async markingQueue() { return (await api('marking')).queue; },
       async markAttempt(attemptId, grades) { return (await api('marking', { method: 'POST', body: { attemptId, grades } })).attempt; },

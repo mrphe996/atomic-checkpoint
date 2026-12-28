@@ -21,7 +21,7 @@
     hug: () => kid(44, 114, 1.15, { face: 'calm', arms: 'hug', top: C.green }) + kid(76, 114, 1.15, { face: 'calm', arms: 'hug', top: C.orange, long: true }) + heart(60, 20, 1.1),
     pat: () => kid(36, 114, 1.15, { face: 'happy', arms: 'point', top: C.blue, old: true }) + kid(86, 114, .85, { face: 'happy', top: C.yellow }) + `<path ${K('#9AA5B8', 2)} d="M74 22l4 -6M86 18v-6M98 22l-4 -6"/>`,
     gesture: () => kid(44, 114, 1.2, { face: 'happy', arms: 'wave', top: C.purple }) + `<path ${K('#9AA5B8', 3)} fill="none" d="M72 26q10 -10 20 0M76 40q8 -6 14 0"/>` + `<path ${O} fill="${C.skin}" d="M94 76v-16q0 -4 4 -4t4 4v10l2 -14q0 -4 4 -4t4 4v24q0 12 -12 12h-6z"/>`,
-    nod: () => kid(56, 114, 1.25, { face: 'happy', top: C.green }) + `<path ${K(C.red, 3)} fill="none" d="M92 22q8 10 0 20"/>` + arrow(92, 40, 88, 46, C.red, 2) + `<path ${K(C.red, 3)} fill="none" d="M96 46q8 -10 0 -18"/>` + tick(20, 30, 8),
+    nod: () => kid(56, 114, 1.25, { face: 'happy', top: C.green }) + arrow(90, 18, 90, 42, C.red, 3) + arrow(103, 42, 103, 18, C.red, 3) + tick(20, 30, 8),
     gift: () => gift(60, 68, 2),
     celebrate: () => kid(36, 114, .95, { face: 'happy', arms: 'up', top: C.red }) + kid(86, 114, .95, { face: 'happy', arms: 'up', top: C.blue, long: true }) + firework(60, 30, 18) + `<path ${o} fill="${C.yellow}" d="M14 24l4 10 -8 0zM102 22l6 8 -8 2z"/>`,
     centenary: () => `<rect ${O} fill="#E8B46A" x="20" y="56" width="80" height="50" rx="4"/><path ${O} fill="${C.pink}" d="M20 64q10 10 20 0t20 0t20 0t20 0v-8h-80z"/>` + T(60, 94, '100', 24, C.red) + [40, 60, 80].map(x => `<rect ${o} fill="${C.blue}" x="${x - 3}" y="34" width="6" height="22"/><path fill="${C.orange}" d="M${x} 22q5 6 0 12q-5 -6 0 -12z"/>`).join(''),

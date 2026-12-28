@@ -537,10 +537,10 @@ W cap | a small hat with a peak at the front | @cap
 W apple | a round fruit, red or green | @apple
 W bag | you carry things in it | @bag
 G a as in cat | Many short words have the short a sound in the middle: c-a-t. | cat, hat, map, cap
-g The cat has a ___. | hat | hut, hit | h-a-t: hat
+g The cat has a ___. | hat | het, hit | h-a-t: hat
 g The ___ has a map. | cat | cot, cut | c-a-t: cat
-g I have a red ___. | cap | cup, cop | c-a-p: cap
-g Look at the ___! | map | mop, mup | m-a-p: map
+g I have a red ___. | cap | cep, cop | c-a-p: cap
+g Look at the ___! | map | mep, mup | m-a-p: map
 g An ___ is a fruit. | apple | eple, opple | a-p-p-l-e
 g My ___ is blue. | bag | bug, big | b-a-g: bag
 g ___ rhymes with cat. | hat | hot, hit | cat, hat
@@ -681,7 +681,7 @@ W run | move fast on your feet | @run
 W swim | move in water with your arms and legs | @swim
 W fly | move through the air like a bird | @fly
 G Can you…? | Ask ‘Can you…?’ Answer ‘Yes, I can.’ or ‘No, I can't.’ | Can you swim? Yes, I can. / Can you fly? No, I can't.
-g ___ you swim? | Can | Do, Are | Can you…?
+g ___ you swim? | Can | Is, Are | Can you…?
 g Can you fly? No, I ___. | can't | can, don't | No, I can't.
 g Can you run? Yes, I ___. | can | can't, do | Yes, I can.
 g I can ___ very high. | jump | jumps, jumping | I can jump…
@@ -778,7 +778,7 @@ g Where ___ the duck? | is | are, am | Where is…?
 g The duck is ___ the table. | on | in to, of | on the table
 g The ball is ___ the box. | under | down, below of | under the box
 g The cat is next ___ the box. | to | at, on | next to
-g ___ is the ball? | Where | What, Who | Where is…?
+g ___ is the ball? | Where | Can, Who | Where is…?
 g The duck is under ___ table. | the | a the, an | under the table
 g The box is ___ to the chair. | next | near, side | next to
 T Where is the duck? | dialogue
@@ -821,10 +821,10 @@ W truck | a big car that carries heavy things | @truck
 W rug | a small soft carpet on the floor | @rug
 G u as in sun | Many short words have the short u sound in the middle: s-u-n. | cup, bug, sun, nut, rug
 g I drink from a ___. | cup | cap, cop | c-u-p: cup
-g A ___ is on the rug. | bug | bag, big | b-u-g: bug
-g The ___ is hot. | sun | son, sin | s-u-n: sun
+g A ___ is on the rug. | bug | beg, big | b-u-g: bug
+g The ___ is hot. | sun | san, sin | s-u-n: sun
 g The duck is in the ___. | mud | mad, mid | m-u-d: mud
-g A ___ is big and red. | truck | track, trick | t-r-u-ck: truck
+g A ___ is big and red. | truck | trock, trick | t-r-u-ck: truck
 g I sit on the ___. | rug | rag, rig | r-u-g: rug
 g ___ rhymes with bug. | rug | rag, rig | bug, rug
 T Run, little duck! | story
@@ -868,7 +868,7 @@ W lion | a big wild cat; it is brave and wise | @lion
 W nut | a hard seed from a tree | @nut
 W pond | a small lake | @pond
 G It's… / Don't be scared! | Talk about feelings: ‘It's very scary!’ ‘Don't be scared!’ | It's not scary. / Don't be scared, Rabbit!
-g It's very ___! | scary | scare, scared | It's very scary!
+g It's very ___! | scary | scare, scares | It's very scary!
 g Don't ___ scared! | be | is, are | Don't be scared!
 g The nut ___ into the pond. | falls | fall, falling | The nut falls…
 g ___, run, run! | Run | Runs, Running | Run, run, run!
@@ -1016,7 +1016,7 @@ G How many…? I can see… | Ask ‘How many triangles can you see?’ Answer �
 g How ___ squares can you see? | many | much, more | How many…?
 g I can see 4 ___. | triangles | triangle, a triangle | More than one: triangles.
 g I'm cutting red ___. | squares | square, a squares | red squares
-g She likes red ___ white. | and | or, with | red and white
+g She likes red ___ white. | and | is, at | red and white
 g I can see ___ circle. | a | an, two | a circle
 g He's cutting ___ triangles. | green | greens, a green | green triangles
 g How many ___ can you see? | stars | star, a star | How many stars?
@@ -1107,7 +1107,7 @@ W bed | you sleep in it | @bed
 W tent | a little house made of cloth | @tent
 W jet | a very fast plane | @jet
 G e as in hen | Many short words have the short e sound in the middle: h-e-n. | egg, pen, hen, bed, tent, ten
-g The ___ has a pen. | hen | hat, hit | h-e-n: hen
+g The ___ has a pen. | hen | han, hit | h-e-n: hen
 g Meg has an ___. | egg | agg, ogg | e-g-g: egg
 g I write with a ___. | pen | pan, pin | p-e-n: pen
 g I sleep in my ___. | bed | bad, bid | b-e-d: bed
@@ -1399,8 +1399,8 @@ W kick | hit a ball with your foot | @kick
 G i as in pig | Many short words have the short i sound in the middle: p-i-g. | pig, big, fish, ship, kick
 g A ___ pig! | big | bag, bug | b-i-g: big
 g The ___ can swim. | fish | fash, fush | f-i-sh: fish
-g The fish is fixing a ___. | ship | shop, shap | sh-i-p: ship
-g The ___ is yellow. | chick | check, chuck | ch-i-ck: chick
+g The fish is fixing a ___. | ship | shep, shap | sh-i-p: ship
+g The ___ is yellow. | chick | chack, chuck | ch-i-ck: chick
 g I can ___ the ball. | kick | keck, kack | k-i-ck: kick
 g The ___ is pink. | pig | peg, pag | p-i-g: pig
 g ___ rhymes with big. | pig | peg, pug | big, pig
@@ -1496,7 +1496,7 @@ g I can see with my ___. | eyes | ears, feet | You see with your eyes.
 g I can hear with my ___. | ears | nose, hands | You hear with your ears.
 g I can smell with my ___. | nose | eyes, feet | You smell with your nose.
 g I can taste with my ___. | mouth | ears, hands | You taste with your mouth.
-g I can touch with my ___. | hands | nose, ears | You touch with your hands.
+g I can touch with my ___. | hands | eyes, ears | You touch with your hands.
 g I can ___ the music. | hear | see, taste | You hear music.
 g I can ___ the flower. It smells nice! | smell | hear, taste | You smell a flower.
 T In the park | poem
@@ -1591,10 +1591,10 @@ W long | not short, like a rope | @ropes
 W teddy | a soft toy bear | @teddy
 W bag | you carry things in it | @bag
 G It feels… | Say how something feels: ‘It feels soft.’ ‘It feels hard and round.’ | It feels soft. / Is it a ball? Yes, it is.
-g The pillow feels ___. | soft | hard, long | A pillow is soft.
-g The rock feels ___. | hard | soft, round | A rock is hard.
-g The ball is ___. | round | long, flat | A ball is round.
-g The rope is ___. | long | round, short | A rope is long.
+g The pillow feels ___. | soft | yellow, long | A pillow is soft.
+g The rock feels ___. | hard | soft, red | A rock is hard.
+g The ball is ___. | round | long, rounds | A ball is round.
+g The rope is ___. | long | a long, longs | A rope is long.
 g It ___ soft. | feels | feel, feeling | It feels soft.
 g Is it a ball? Yes, it ___. | is | am, are | Yes, it is.
 g Is it a rock? No, it ___. | isn't | aren't, not | No, it isn't.
@@ -1684,8 +1684,8 @@ W rock | a big hard stone | @rock
 W pot | you cook soup in it | @pot
 G o as in frog | Many short words have the short o sound in the middle: f-r-o-g. | box, fox, log, rock, pot, hot
 g The ___ is green. | frog | frag, frug | f-r-o-g: frog
-g The frog is on a ___. | log | leg, lag | l-o-g: log
-g The ___ is on a rock. | fox | fix, fax | f-o-x: fox
+g The frog is on a ___. | log | lig, lag | l-o-g: log
+g The ___ is on a rock. | fox | fix, fex | f-o-x: fox
 g The soup is in the ___. | pot | pet, pit | p-o-t: pot
 g The pot is ___! | hot | hat, hit | h-o-t: hot
 g Put it in the ___. | box | bix, bax | b-o-x: box
@@ -1783,7 +1783,7 @@ W fly | move through the air | @fly
 W bus | a big car for lots of people | @bus
 G We can… | Say what we can do: ‘We can climb.’ ‘We can slide down.’ | We can climb up the wall. / We can drive a little car.
 g We can ___ up the wall. | climb | slide, float | You climb up.
-g We can ___ down the slide. | slide | climb, drive | You slide down.
+g We can ___ down the slide. | slide | slides, drive | You slide down.
 g We can ___ on the water. | float | drive, climb | Boats float on water.
 g We can ___ a little car. | drive | float, fly | You drive a car.
 g Birds can ___. | fly | drive, slide | Birds fly in the sky.
@@ -1972,9 +1972,9 @@ W sheep | a farm animal with soft white wool | @sheep
 W jeep | a strong car that can go on rough roads | @jeep
 G ee as in tree | The letters e and e together say the long e sound: tr-ee. | tree, bee, sheep, jeep, teeth, wheel
 g A ___ makes honey. | bee | bed, bi | b-ee: bee
-g The ___ is under the tree. | sheep | ship, shep | sh-ee-p: sheep
+g The ___ is under the tree. | sheep | sheap, shep | sh-ee-p: sheep
 g I brush my ___. | teeth | teath, tooth | t-ee-th: teeth
-g The bee is in the ___. | tree | tray, try | tr-ee: tree
+g The bee is in the ___. | tree | trea, try | tr-ee: tree
 g The ___ goes beep beep. | jeep | jep, jip | j-ee-p: jeep
 g A bike has two ___. | wheels | whells, wels | wh-ee-l: wheel
 g ___ rhymes with sheep. | jeep | jump, jam | sheep, jeep
@@ -2068,11 +2068,11 @@ W bus stop | you wait for the bus there | @busstop
 W bus | a big car for lots of people | @bus
 W car | it has four wheels and you drive it | @car
 G I can see… / I can hear… | Say what you see and hear: ‘I can see a shop.’ ‘I can hear a car.’ | I can see a red bus. / I can hear the traffic.
-g I can ___ a shop. | see | hear, smell | You see with your eyes.
-g I can ___ the cars. Beep, beep! | hear | see, taste | You hear a sound.
+g I can ___ a shop. | see | hear, sees | You see with your eyes.
+g I can ___ the cars. Beep, beep! | hear | hears, taste | You hear a sound.
 g We buy bread in a ___. | shop | road, bus stop | You buy things in a shop.
 g Cars drive on the ___. | road | shop, bus stop | Cars go on roads.
-g We wait at the ___. | bus stop | traffic light, shop | You wait for a bus at the bus stop.
+g We wait at the ___. | bus stop | cars, bread | You wait for a bus at the bus stop.
 g There ___ lots of shops. | are | is, am | There are lots of…
 g There ___ a bus stop. | is | are, am | There is a…
 T My street | poem
@@ -2261,9 +2261,9 @@ W happy | feeling good | @happy
 W sky | it is above us; it is blue on a sunny day | @sky
 W carry | hold something and take it with you | @carry
 G y at the end | A y at the end of a word can sound like long i (my, fly, sky) or long e (baby, happy, carry). | my, fly, sky / baby, happy, carry
-g The ___ is blue today. | sky | ski, skay | sk-y: sky
+g The ___ is blue today. | sky | skie, skay | sk-y: sky
 g A ___ is very small. | baby | babby, bebe | ba-by: baby
-g Look! I can ___! | fly | flee, flay | fl-y: fly
+g Look! I can ___! | fly | flie, flay | fl-y: fly
 g I'm not sad. I'm ___! | happy | hapy, happi | hap-py: happy
 g I ___ when I am sad. | cry | cri, cray | cr-y: cry
 g I can ___ my teddy bears. | carry | cary, carri | car-ry: carry
@@ -2311,9 +2311,9 @@ W umbrella | it keeps you dry in the rain | @umbrella
 W hat | you wear it on your head | @hat
 W building | a house, a shop or a school | @building
 G People in…, people on… | Say where people are: ‘people on the bus’, ‘people in the city’. | People on the bus. / People in the rain.
-g People ___ the bus. | on | at, under | on the bus
+g People ___ the bus. | on | to, under | on the bus
 g People ___ the city. | in | on, at | in the city
-g People with ___ in the rain. | umbrellas | hats, buses | Umbrellas keep you dry.
+g People with ___ in the rain. | umbrellas | umbrella, buses | Umbrellas keep you dry.
 g People ride in a yellow ___. | taxi | tree, cake | A yellow taxi.
 g People live in tall ___. | buildings | buses, hats | tall buildings
 g People ___ fast and slow. | walk | walks, walking | People walk…
@@ -2364,7 +2364,7 @@ g Look at the sun! It's ___. | sunny | rainy, cloudy | The sun is out.
 g Take your umbrella. It's ___. | rainy | sunny, hot | Rain falls.
 g The kite can fly. It's ___. | windy | rainy, cold | The wind blows.
 g I can't see the sun. It's ___. | cloudy | sunny, hot | Lots of clouds.
-g It's snowy and ___. | cold | hot, sunny | Snow is cold.
+g It's snowy and ___. | cold | hot, colds | Snow is cold.
 g It ___ hot and sunny. | is | are, am | It is…
 g What's the weather ___? | like | likes, look | What's the weather like?
 T What's the weather like? | dialogue
@@ -2410,8 +2410,8 @@ W morning | the start of the day | @morning
 W night | when it is dark and you sleep | @night
 W wake up | stop sleeping and open your eyes | @wakeup
 G In the morning, I… | Say what you do: ‘In the morning, I wake up.’ ‘At night, I go to sleep.’ | In the morning, I wake up. / At night, I go to sleep.
-g In the ___, I wake up. | morning | night, moon | You wake up in the morning.
-g At ___, I go to sleep. | night | morning, lunch | You sleep at night.
+g In the ___, I wake up. | morning | seven, moon | You wake up in the morning.
+g At ___, I go to sleep. | night | morning, moon | You sleep at night.
 g Don't forget your ___! It's rainy. | boots | sunglasses, kite | Boots for rain.
 g Put on your ___. | raincoat | rainy, rains | a raincoat
 g I ___ up at seven o'clock. | wake | wakes, waking | I wake up.
@@ -2598,8 +2598,8 @@ W emperor | a very important king | @emperor
 W rain | water that falls from the clouds | @rainy
 G We need… | Say what you need: ‘We need water.’ ‘We need rain.’ | We need water. / Please send us rain.
 g We ___ water. | need | needs, needing | We need water.
-g The river is ___. | dry | wet, rainy | No water: dry.
-g Please send us ___. | rain | sun, wind | Send us rain.
+g The river is ___. | dry | dries, rainy | No water: dry.
+g Please send us ___. | rain | rainy, raining | Send us rain.
 g The ___ says cock-a-doodle-doo. | rooster | tiger, toad | Roosters crow.
 g The ___ says roar! | tiger | rooster, bees | Tigers roar.
 g The bees ___, buzz, buzz. | buzz | roar, quack | Bees buzz.

@@ -40,7 +40,7 @@ with sync_playwright() as p:
     for a in ['I have a book in my bag', 'The map is on the wall', 'The calendar shows the date', 'A big clock is in class', 'I read on a tablet and I see a train', 'I learned words around us']:
         pg.fill('#spInput', a); pg.click('#spSend'); pg.wait_for_timeout(600)
     pg.wait_for_selector('#spSummary')
-    ok('CAMDAY TUTOR' in first.upper() and pg.eval_on_selector_all('.spw.on', 'e=>e.length') >= 5 and pg.evaluate("(Core.cur().speak['1.1']||{}).best") == 3, 'E13 The tutor starts the talk, used words are ticked and the result is saved')
+    ok('PRACTICE PARTNER' in first.upper() and pg.eval_on_selector_all('.spw.on', 'e=>e.length') >= 5 and pg.evaluate("(Core.cur().speak['1.1']||{}).best") == 3, 'E13 The practice partner starts the talk, used words are ticked and the result is saved')
     ok(not errs, 'E11 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]

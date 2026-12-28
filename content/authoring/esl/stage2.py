@@ -165,7 +165,7 @@ k The children read. | read
 k It's three o'clock. | clock
 
 L 1.3 | Inside a book | Talk about the title, the author and the pages of a book.
-W title | the name of a book or a story | @title
+W title | the name of a book or a story | @booktitle
 W author | the person who writes a book | @author
 W page | one side of the paper in a book | @book
 W crayon | you colour pictures with it | @crayon
@@ -173,7 +173,7 @@ W paint | colour a picture with a brush | @paint
 W uniform | the same clothes all the children wear at school | @uniform
 G What is the title? Who is the author? | Ask about a book: ‘What is the title?’ ‘Who is the author?’ | The title is ‘My School’. / The author is Ana Lee.
 g What is the ___ of the book? | title | author, page | The title is the name of the book.
-g ___ is the author? | Who | What, Where | Who is the author?
+g ___ is the author? | Who | Are, When | Who is the author?
 g The ___ writes the book. | author | title, page | The author writes it.
 g Turn to ___ six. | page | title, author | Turn to page six.
 g The children ___ uniforms. | wear | wears, wearing | They wear uniforms.
@@ -221,7 +221,7 @@ g This is ___ backpack. | Lucy's | Lucy, Lucys | Lucy's = it belongs to Lucy.
 g Is this your phone? Yes, it's ___. | mine | my, me | It's mine.
 g Is this ___ key? | your | yours, you | your key
 g Is it ___? No, it's Jack's. | yours | your, you | Is it yours?
-g ___ backpack? The red one. | Which | Who, What | Which backpack?
+g ___ backpack? The red one. | Which | Who, Where | Which backpack?
 g She ___ a yellow jumper. | has | have, haves | She has…
 g He has two ___. | keys | key, keyes | two keys
 T The mixed-up backpacks | dialogue
@@ -367,7 +367,7 @@ W grandpa | your mum's or dad's father | @grandpa
 G What is he doing? He's helping… | Ask and answer about people: ‘What is the nurse doing?’ ‘She's helping a man.’ | The nurse is helping a boy. / The police officer is talking to a girl.
 g The nurse is ___ a boy. | helping | help, helps | is helping
 g What ___ the police officer doing? | is | are, am | What is … doing?
-g ___ is the nurse helping? | Who | What, Where | Who is she helping?
+g ___ is the nurse helping? | Who | Do, Are | Who is she helping?
 g The bus driver ___ driving the bus. | is | are, be | He is driving.
 g The window cleaner is ___ the windows. | cleaning | clean, cleans | is cleaning
 g There are a lot of ___ in my street. | neighbours | neighbour, neighbour's | a lot of neighbours
@@ -459,7 +459,7 @@ k What is your job? | firefighter
 
 L 2.3 | Where do you live? | Talk about where we live: a city, a country, a continent.
 W city | a very big town with lots of buildings | @building
-W apartment | a home in a tall building | @building
+W apartment | a home in a tall building | @apartmentblock
 W map | a picture of the world or a place | @map
 W lift | it takes you up and down in a tall building | @lift
 W letter | words you write and send to a friend | @envelope
@@ -514,9 +514,9 @@ W under | below something | @under
 G Where is…? It's next to… | Say where things are: ‘Where is the gift shop?’ ‘It's next to the bookshop.’ | It's between the bookshop and the sweet shop. / Look behind the door.
 g Where ___ the gift shop? | is | are, am | Where is…?
 g It's next ___ the bookshop. | to | at, of | next to
-g It's ___ the bookshop and the sweet shop. | between | next, opposite | between A and B
-g The ball is ___ the box. | in | on, of | in the box
-g Look ___ the door. | behind | between, opposite | behind the door
+g It's ___ the bookshop and the sweet shop. | between | next, of | between A and B
+g The ball is ___ the box. | in | to, of | in the box
+g Look ___ the door. | behind | between, next | behind the door
 g The cat is ___ front of the chair. | in | on, at | in front of
 g Go straight ___. | ahead | head, a head | Go straight ahead.
 T The treasure hunt | text
@@ -558,7 +558,7 @@ k Look behind the door. | behind
 L 2.5 | Vowels followed by r | Read and write words with er, ar, ir, or and ur.
 W singer | a person who sings | @sing
 W teacher | a person who helps children learn | @teacher
-W actor | a person who acts in a play or a film | @act
+W actor | a person who acts in a play or a film | @performance
 W painter | a person who paints | @paint
 W baker | a person who makes bread | @bakery
 W sailor | a person who sails a boat | @sailboat
@@ -607,7 +607,7 @@ k I'm an actor. | act
 k What do you want to be? | teacher
 
 L 2.6 | A lot of kids | Read and talk about kids all over the world.
-W kid | a child | @friend
+W kid | a child | @boy
 W building | a house, a shop or a school | @building
 W street | a road in a town with houses | @road
 W country | a land with its own people, like Kenya or Mexico | @globe
@@ -716,11 +716,11 @@ W apple | a round red or green fruit | @apple
 W carrot | a long orange vegetable | @carrot
 W milk | a white drink from cows | @milk
 G and / but | Join ideas: ‘I like running and dancing.’ ‘I like apples, but I don't like carrots.’ | I like milk and apples. / I can run, but I can't swim.
-g I like apples ___ carrots. | and | but, or | apples and carrots
-g I like milk, ___ I don't like soup. | but | and, so | like … but don't like
+g I like apples ___ carrots. | and | but, so | apples and carrots
+g I like milk, ___ I don't like soup. | but | or, so | like … but don't like
 g I ___ running. | like | likes, liking | I like running.
 g She ___ dancing. | likes | like, liking | She likes…
-g I can run, ___ I can't swim. | but | and, or | can … but can't
+g I can run, ___ I can't swim. | but | so, or | can … but can't
 g Apples ___ good for you. | are | is, am | Apples are good for you.
 g I ride my bike ___ the park. | in | on, of | in the park
 T My healthy day | text
@@ -761,7 +761,7 @@ W fly | move in the sky with wings | @fly
 W swim | move in the water | @swim
 W penguin | a black and white bird that swims | @penguin
 W hummingbird | a very small bird that flies fast | @hummingbird
-W kiwi | a small brown bird that can't fly | @kiwi
+W kiwi | a small brown bird that can't fly | @kiwibird
 G can / can't, all / most / some | Say what birds can do: ‘Penguins can swim. They can't fly.’ ‘Most birds can fly.’ | All birds have wings. / Some birds can't fly.
 g Penguins ___ swim. | can | cans, canned | can + verb
 g Penguins ___ fly. | can't | can, not | can't fly
@@ -916,7 +916,7 @@ G Let's… / I'm faster than you! | Talk in a play: ‘Let's have a race!’ ‘
 g ___ have a race! | Let's | Lets, Let | Let's + verb
 g I'm ___ than you! | faster | fast, fastest | faster than
 g Bear ___ big and strong. | is | are, am | Bear is…
-g Turtle is slow, ___ he is clever. | but | and, or | slow but clever
+g Turtle is slow, ___ he is clever. | but | so, or | slow but clever
 g Who ___ the race? | wins | win, winning | Who wins?
 g The animals ___ cheering. | are | is, am | They are…
 g Turtle swims ___ the pond. | across | under, between | across the pond
@@ -967,7 +967,7 @@ g This backpack is ___. It's my backpack. | mine | my, me | mine
 g The ball is ___ the box. | behind | between, sad | behind
 g He is ___ the tree. | climbing | climb, climbs | is climbing
 g Penguins ___ fly. | can't | can, cans | can't fly
-g I like apples ___ carrots. | and | but, or | and
+g I like apples ___ carrots. | and | but, so | and
 T The treasure hunt game | text
 > Let's play! Take a card and move your marker.
 > Card 1: What day is it today? Say the day.
@@ -1007,7 +1007,7 @@ W morning | the start of the day | @morning
 W night | when it is dark and we sleep | @night
 W tree | a tall plant with a trunk and leaves | @tree
 G long / short, high / low | Compare: ‘In the morning, my shadow is long. At midday, it is short.’ | The sun is high. / My shadow is long.
-g In the morning, my shadow is ___. | long | longer, longs | long shadow
+g In the morning, my shadow is ___. | long | longly, longs | long shadow
 g At midday, my shadow is ___. | short | shorts, shortly | short shadow
 g At midday, the sun is ___ in the sky. | high | low, tall | high in the sky
 g In the evening, the sun is ___. | low | high, short | low in the sky
@@ -1059,10 +1059,10 @@ W hands | you have two of them | @hands
 W wall | the side of a room | @wall
 G Turn on… Turn off… | Give instructions: ‘Turn on the torch.’ ‘Turn off the lamp.’ | Hold your hands in front of the light. / Look at the wall.
 g ___ on the torch. | Turn | Turns, Turning | Turn on…
-g Turn ___ the lamp. It's bedtime. | off | of, out | Turn off…
+g Turn ___ the lamp. It's bedtime. | off | of, is | Turn off…
 g Hold your hands ___ front of the light. | in | on, at | in front of
-g Look ___ the wall. | at | to, on | Look at…
-g It is ___. I can't see. | dark | bright, light | dark = no light
+g Look ___ the wall. | at | is, of | Look at…
+g It is ___. I can't see. | dark | darks, light | dark = no light
 g The sun is very ___. | bright | dark, night | bright = lots of light
 g A shadow is ___ the wall. | on | in, at | on the wall
 T Shadow animals | text
@@ -1104,7 +1104,7 @@ W day | when it is light outside | @sunny
 W rocket | it takes people into space | @rocket
 G The Earth goes around… | Talk about space: ‘The Earth goes around the Sun.’ ‘The Moon goes around the Earth.’ | We see the Moon at night. / The Sun is a star.
 g The Earth ___ around the Sun. | goes | go, going | The Earth goes…
-g The Moon goes around the ___. | Earth | Sun, star | The Moon goes around the Earth.
+g The Moon goes around the ___. | Earth | Moon, star | The Moon goes around the Earth.
 g We see the Moon ___ night. | at | in, on | at night
 g The Sun is a ___. | star | planet, moon | The Sun is a star.
 g We live ___ planet Earth. | on | in, at | on Earth
@@ -1152,10 +1152,10 @@ W climb | go up | @climb
 W walk | move on your feet | @walk
 G Past: -ed | Add -ed to talk about the past: travel → travelled, wave → waved, climb → climbed. | Yesterday, I climbed a tree. / I waved goodbye.
 g Yesterday, I ___ a tree. | climbed | climb, climbs | climb → climbed
-g I ___ goodbye to my friends. | waved | wave, waving | wave → waved
-g We ___ to the Moon. | travelled | travel, travels | travel → travelled
-g She ___ on the Moon. | walked | walk, walks | walk → walked
-g He ___ out of the rocket. | jumped | jump, jumps | jump → jumped
+g I ___ goodbye to my friends. | waved | waves, waving | wave → waved
+g We ___ to the Moon. | travelled | travelling, travels | travel → travelled
+g She ___ on the Moon. | walked | walk, walking | walk → walked
+g He ___ out of the rocket. | jumped | jump, jumping | jump → jumped
 g I ___ the stars. | watched | watch, watches | watch → watched
 g Paco ___ tired last night. | was | were, is | was (past of is)
 T My trip to space | poem
@@ -1251,10 +1251,10 @@ W rock | a hard piece of stone | @rock
 W float | stay up in the air | @float
 W star | a small bright light in the night sky | @star
 G First, then, next, at the end | Tell a story in order: ‘First, we got into the rocket. Then we flew to the Moon.’ | Next, we jumped on the Moon. / At the end, we went home.
-g ___, we got into the rocket. | First | Last, End | First…
+g ___, we got into the rocket. | First | One, End | First…
 g ___ we flew to the Moon. | Then | Than, Them | Then…
-g We ___ rocks on the Moon. | collected | collect, collects | past -ed
-g We ___ in the rocket. | floated | float, floats | past -ed
+g We ___ rocks on the Moon. | collected | collecting, collects | past -ed
+g We ___ in the rocket. | floated | floating, floats | past -ed
 g At the ___, we went home. | end | first, then | At the end…
 g The Moon is ___ and grey. | rocky | rock, rocks | rocky = with lots of rocks
 g We ___ at the Earth. | looked | look, looks | past -ed
@@ -1401,8 +1401,8 @@ W short | not long or not tall | @short
 G How long is…? It's … long. | Ask and answer: ‘How long is the table?’ ‘It's six hands long.’ | The door is tall. / The pencil is short.
 g How ___ is the table? | long | many, much | How long…?
 g It's six hands ___. | long | longs, length | … long
-g The pencil is ___. | short | tall, long | not long = short
-g My dad is ___. | tall | short, small | tall
+g The pencil is ___. | short | a short, shorts | not long = short
+g My dad is ___. | tall | talls, a tall | tall
 g Long ago, people measured ___ their hands. | with | on, at | with their hands
 g I use a ___ to measure. | ruler | rule, rular | ruler
 g The room is ten steps ___. | long | longer, longs | ten steps long
@@ -1445,9 +1445,9 @@ W monkey | an animal that climbs trees | @monkey
 W antelope | a fast animal with horns | @antelope
 G went, saw, ate | Some verbs change in the past: go → went, see → saw, eat → ate. | Yesterday, I went to the zoo. / I saw a lion.
 g Yesterday, I ___ to the zoo. | went | go, goed | go → went
-g I ___ a big lion. | saw | see, seed | see → saw
+g I ___ a big lion. | saw | sees, seed | see → saw
 g The monkey ___ a banana. | ate | eat, eated | eat → ate
-g We ___ the elephants. | saw | see, sees | see → saw
+g We ___ the elephants. | saw | seeing, sees | see → saw
 g Did you go to the zoo? Yes, I ___. | did | do, went | Yes, I did.
 g The cheetah ___ very fast. | ran | run, runned | run → ran
 g We ___ lunch at the zoo. | had | have, haved | have → had
@@ -1548,7 +1548,7 @@ W clever | good at thinking | @clever
 W brave | not scared | @brave
 G count in twos | Count in twos: two, four, six, eight, ten. | Who can count to ten? / Antelope is clever.
 g Two, four, ___, eight, ten. | six | five, seven | count in twos
-g ___ can count to ten? | Who | What, Where | Who can…?
+g ___ can count to ten? | Who | When, Where | Who can…?
 g Elephant ___ very strong. | is | are, am | Elephant is…
 g Antelope counted ___ twos. | in | on, at | count in twos
 g Monkey counted too ___. | slowly | slow, slowed | slowly
@@ -1596,11 +1596,11 @@ W ant | a very small insect that lives with lots of others | @ant
 W worm | a long thin animal that lives in the soil | @worm
 W spider | a small animal with eight legs | @spider
 G on, under, above, between | Say where bugs are: ‘The bee is on the flower.’ ‘The worm is under the leaf.’ | The butterfly is above the flower. / There's a bug on me!
-g The bee is ___ the flower. | on | in, at | on the flower
-g The worm is ___ the leaf. | under | on, above | under = below
-g The butterfly is ___ the flower. | above | under, in | above = over
-g The ant is ___ two leaves. | between | next, opposite | between A and B
-g There's a bug ___ me! | on | in, at | on me
+g The bee is ___ the flower. | on | of, between | on the flower
+g The worm is ___ the leaf. | under | of, between | under = below
+g The butterfly is ___ the flower. | above | of, between | above = over
+g The ant is ___ two leaves. | between | next, of | between A and B
+g There's a bug ___ me! | on | of, at | on me
 g A spider has ___ legs. | eight | six, four | 8 legs
 g ___ is the cricket? It's in the grass. | Where | What, Who | Where is…?
 T Bugs in my garden | text
@@ -1694,7 +1694,7 @@ W ant | a very small insect that lives with lots of others | @ant
 W spider | a small animal with eight legs | @spider
 W web | a net a spider makes | @web
 W eight | the number 8 | @eight
-W strong | can carry heavy things | @heavy
+W strong | can carry heavy things | @strong
 W nest | a home for birds or ants | @nest
 G Ants… Spiders… | Compare: ‘Ants have six legs. Spiders have eight legs.’ ‘Ants are insects. Spiders are not insects.’ | Spiders make webs. / Ants are very strong.
 g Ants ___ six legs. | have | has, having | They have…
@@ -1747,7 +1747,7 @@ W ears | you hear with them | @ears
 W taste | find out how food is | @eat
 G What? Where? How? Do…? | Ask questions: ‘What do bees make?’ ‘Where do bees live?’ ‘Do butterflies taste with their feet?’ | Bees make honey. / Do butterflies taste with their feet? Yes, they do.
 g ___ do bees make? | What | Where, Who | What…?
-g ___ do bees live? | Where | What, How | Where…?
+g ___ do bees live? | Where | What, Who | Where…?
 g ___ butterflies taste with their feet? | Do | Does, Are | Do + they…?
 g Yes, they ___. | do | does, are | Yes, they do.
 g Bees ___ honey. | make | makes, making | They make…
@@ -1791,7 +1791,7 @@ W feet | the parts at the end of your legs | @feet
 W knees | the middle of your legs, where they bend | @knees
 W tea | a hot drink | @cup
 G ee and ea | These letters can both say ‘e’: bee, tree, feet, leaf, tea, eat. | A bee is in the tree. / I eat a leaf? No!
-g A bee is in the ___. | tree | tea, three | ee
+g A bee is in the ___. | tree | trea, three | ee
 g I drink ___. | tea | tree, tee | ea
 g I have two ___. | feet | fet, feat | ee
 g A green ___ fell from the tree. | leaf | leef, lef | ea
@@ -1844,7 +1844,7 @@ W dog | an animal that barks | @dog
 G Who is stronger? | Ask and answer in a story: ‘Who is the strongest?’ ‘The wind is stronger than the leaf.’ | The cat is stronger than the mouse. / Little Ant is brave.
 g The wind is ___ than the leaf. | stronger | strong, strongest | stronger than
 g The cat ___ the mouse. | chases | chase, chasing | The cat chases…
-g Who is the ___? | strongest | stronger, strong | the strongest
+g Who is the ___? | strongest | strongly, strong | the strongest
 g It was a ___ autumn day. | chilly | chill, chills | chilly = a bit cold
 g The dog ___ the cat. | scares | scare, scaring | The dog scares…
 g Little Ant ___ brave. | was | were, is | was (past)
@@ -1893,7 +1893,7 @@ G Review: Units 4–6 | Use what you learned: ‘Yesterday I walked to school.�
 g Yesterday, I ___ to school. | walked | walk, walks | past -ed
 g Last year, I ___ a lion at the zoo. | saw | see, seed | see → saw
 g Where ___ you last night? | were | was, are | were (past)
-g I ___ at home. | was | were, am | was (past)
+g I ___ at home. | was | were, is | was (past)
 g A spider has ___ legs. | eight | six, two | 8 legs
 g Bees ___ honey. | make | makes, making | They make…
 g A circle is ___. | round | square, long | round
@@ -1940,7 +1940,7 @@ g He is ___ trees with his friends. | planting | plant, plants | is planting
 g She is picking ___ rubbish. | up | on, at | pick up
 g We are ___ the plants. | watering | water, waters | are watering
 g Put the paper in the ___ bin. | recycling | recycle, recycles | the recycling bin
-g She is helping ___ aunt. | her | his, she | her aunt
+g She is helping ___ aunt. | her | hers, she | her aunt
 g He is working with ___ uncle. | his | her, he | his uncle
 g ___ care for our planet! | Let's | Lets, Let | Let's…
 T Earth Day | text
@@ -1981,7 +1981,7 @@ k Let's care for our planet! | planet
 
 L 7.2 | Plants | Name the parts of a plant.
 W seed | a small thing that grows into a plant | @seed
-W roots | the parts of a plant under the ground | @plant
+W roots | the parts of a plant under the ground | @root
 W leaf | a flat green part of a plant | @leaf
 W flower | the pretty part of a plant | @flower
 W tree | a very big plant | @tree
@@ -2020,7 +2020,7 @@ e sun | sun
 B ge2/track80 | A poem: Mother Earth, the roots, the stem, the leaf and the flower. | globe, sun
 b Listen. Tap a part of a plant you hear. | flower | cake, cow | Yes! A flower.
 r seed | seed | flower, leaf
-r roots | plant | sun, tree
+r roots | roots | sun, seed
 r Plants need water and sun. | sun | seed, tree
 k Plants need water and sun. | sun
 k A seed grows into a plant. | seed
@@ -2126,7 +2126,7 @@ k Look at that watermelon! | watermelon
 L 7.5 | Long o sounds | Read words with o_e, oa, ow and o.
 W boat | it takes you across the water | @boat
 W bowl | a round dish for soup | @bowl
-W crow | a big black bird | @crow
+W crow | a big black bird | @crowbird
 W snow | soft white ice that falls in winter | @snow
 W toes | the small parts at the end of your feet | @toes
 W rope | a long thick string | @rope
@@ -2180,11 +2180,11 @@ W seed | a small thing that grows into a plant | @seed
 W plant | put a seed or tree in the ground | @plant
 W water | plants need it to grow | @water
 W country | a land with its own people, like Kenya | @globe
-W women | more than one woman | @friend
+W women | more than one woman | @women
 G Little things can make a big difference. | Talk about helping: ‘She planted trees.’ ‘Little things can make a big difference.’ | She helped her country. / We can plant trees too.
-g Wangari ___ in Kenya. | lived | live, lives | past -ed
-g She ___ a lot of trees. | planted | plant, plants | past -ed
-g She ___ women to plant trees. | helped | help, helps | past -ed
+g Wangari ___ in Kenya. | lived | live, living | past -ed
+g She ___ a lot of trees. | planted | plant, planting | past -ed
+g She ___ women to plant trees. | helped | help, helping | past -ed
 g Little things can ___ a big difference. | make | makes, made | can + verb
 g We ___ plant trees too! | can | cans, are | We can…
 g People called them ___ Trees. | Mama | Mamas, Mum | Mama Trees
@@ -2278,7 +2278,7 @@ L 8.2 | Inside a home | Name rooms and talk about jobs at home.
 W kitchen | the room where you cook | @kitchen
 W bathroom | the room where you wash | @bathroom
 W bedroom | the room where you sleep | @bedroom
-W sink | you wash your hands or dishes in it | @sink
+W sink | you wash your hands or dishes in it | @kitchensink
 W table | you eat at it | @table
 W bed | you sleep in it | @bed
 G I help at home. I … | Talk about jobs: ‘I make my bed.’ ‘I set the table.’ ‘I tidy my room.’ | Where is the sink? It's in the kitchen. / I wash my hands.
@@ -2379,8 +2379,8 @@ W bridge | it goes over a river or a road | @bridge
 W ball | a round toy | @ball
 W playground | a place outside where children play | @playground
 G Will it…? Yes, it will. / No, it won't. | Guess what will happen: ‘Will the ball slide?’ ‘Yes, it will.’ ‘Will the box roll?’ ‘No, it won't.’ | I will go on the swings. / It won't roll.
-g ___ the ball roll? | Will | Is, Does | Will + it…?
-g Yes, it ___. | will | won't, is | Yes, it will.
+g ___ the ball roll? | Will | Is, Are | Will + it…?
+g Yes, it ___. | will | won't, be | Yes, it will.
 g No, it ___. | won't | will, don't | No, it won't.
 g I ___ go on the swings. | will | won't to, am | I will…
 g The box ___ roll. It's a square. | won't | will, isn't | won't = will not
@@ -2425,7 +2425,7 @@ W moon | it shines in the sky at night | @moon
 W book | you read it | @book
 W boot | a big shoe | @boots
 W feet | the parts at the end of your legs | @feet
-W cook | make food | @kitchen
+W cook | make food | @chef
 G oo, ue, ew | These letters can say ‘oo’: zoo, moon, blue, new. Sometimes oo is short: book, look, foot. | Look at the moon! / I have new blue boots.
 g Look at the ___! | moon | mune, moun | oo
 g My boots are ___. | blue | bloo, blew | ue
@@ -2481,7 +2481,7 @@ G They build… with… | Say how animals build: ‘Beavers build homes with bra
 g Rabbits ___ holes under the ground. | dig | digs, digging | They dig…
 g Beavers build homes ___ branches. | with | on, at | with branches
 g Bees ___ hives. | make | makes, making | They make…
-g Birds build nests ___ trees. | in | on, under | in trees
+g Birds build nests ___ trees. | in | on, at | in trees
 g A beaver's home is in a ___. | pond | hive, nest | in a pond
 g Termite towers are made of ___. | mud | wood, paper | mud towers
 g The queen ___ in the middle. | lives | live, living | She lives…
@@ -2529,7 +2529,7 @@ W traffic light | red means stop and green means go | @trafficlight
 G I do too. / I don't. | Agree or not: ‘I like trains.’ ‘I do too!’ ‘I don't like noisy streets.’ ‘I don't either.’ | Wait for the green light. / I like helicopters.
 g I like trains. ___ too! | I do | I am, I like | I do too.
 g I like taxis. ___. | I don't | I not, I doesn't | I don't.
-g Wait ___ the green light. | for | to, at | wait for
+g Wait ___ the green light. | for | to, of | wait for
 g Red ___ stop. | means | mean, meaning | Red means…
 g Green means ___. | go | stop, wait | green = go
 g We went on a ___ ride. | helicopter | helicopters, helicoptor | a helicopter ride
@@ -2632,7 +2632,7 @@ G Go straight ahead. Turn left. | Give directions: ‘Go straight ahead. Turn ri
 g Go ___ ahead. | straight | strait, straightly | straight ahead
 g Turn ___ at the bridge. | right | write, rite | turn right
 g Take the ___ left. | first | one, firstly | the first left
-g ___ is the museum? | Where | What, Who | Where is…?
+g ___ is the museum? | Where | Are, Who | Where is…?
 g The cafe is ___ the river. | next to | next, near of | next to
 g Walk ___ the bridge. | across | under, between | across the bridge
 g Can I have a ___, please? | sandwich | sandwichs, sandwiches | a sandwich
@@ -2733,7 +2733,7 @@ g The opposite of day is ___. | night | morning, sun | day / night
 g The opposite of stop is ___. | go | wait, come | stop / go
 g The opposite of happy is ___. | sad | angry, big | happy / sad
 g The turtle walks ___. | slowly | slow, slowed | slow → slowly
-g The cheetah runs ___. | quickly | quick, quicker | quick → quickly
+g The cheetah runs ___. | quickly | quick, quicks | quick → quickly
 g Please talk ___ in the library. | quietly | quiet, quieter | quiet → quietly
 g The opposite of big is ___. | small | tall, long | big / small
 T The opposites song | poem

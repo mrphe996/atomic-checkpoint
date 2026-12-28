@@ -26,10 +26,11 @@
   let UNO = 3;                       // the unit on screen
   let C = null, INDEX = null;        // C = that unit's content; INDEX = list of the stage's units
   const CACHE = {};
-  // guests preview ONE topic – the one chosen on the home page (default 3.1); everything else shows in the menu but is locked
+  // a visitor opens the first lesson of Unit 1 and of Unit 3 of every course, side by side: the film and its practice (PREVIEW below); everything else shows in the menu but is locked.
+  // guestSec: the one of the two chosen last, where the course page and the next step start. It used to be the only open one, so 1.1 closed 3.1 (GUEST-TWO-01)
   const guestSec = () => { try { return localStorage.getItem('atomic.guest.sec') || '3.1'; } catch (e) { return '3.1'; } };
   const setGuestSec = id => { try { localStorage.setItem('atomic.guest.sec', id); } catch (e) { } };
-  const FREE_SECTIONS = { includes: id => id === guestSec() };
+  const FREE_SECTIONS = { includes: id => PREVIEW.some(u => id === u + '.1') };
   // free plan (signed-in learner who has not bought this course): Unit 3 only – every lesson video + the 8 Core questions of each section
   const FREE_UNIT = 3;
   const PREVIEW = [1, 3];   // the units whose first topic a visitor may open. tools/media-open.mjs reads this line, so the home page and the film gate always agree (PREVIEW-RIGHT-01)
@@ -234,13 +235,14 @@
   const reqName = (s, q) => { const P = window.PracticeLevels; if (!P || !P.applies(STAGE)) return `Core question ${s.req.indexOf(q) + 1}`; const l = P.levelOf(q, 'req'); return `required question · ${P.NAME[l]} Q${P.byLevel(s)[l].indexOf(q) + 1}`; };
   const secIndex = sid => C.sections.findIndex(s => s.id === sid);
   function secLock(st, s) {
-    if (!canOpen(s.id)) return S.guest ? { reason: `This preview opens one topic (${guestSec()}): its lesson and practice. Create an account and choose a plan to open topic ${s.id} and every other lesson.`, what: 'an account and a plan', route: 'signup', paywall: true, guest: true }
+    if (!canOpen(s.id)) return S.guest ? { reason: `Without an account lessons ${PREVIEW.map(u => u + '.1').join(' and ')} are open. A free account opens every lesson of Unit ${FREE_UNIT}, a plan opens every unit.`, what: parseInt(s.id) === FREE_UNIT ? 'a free account' : 'an account and a plan', route: 'signup', paywall: true, guest: true }
       : freeMode() ? { reason: `The free plan opens Unit ${FREE_UNIT} only. A plan for Cambridge ${stageName(STAGE)} opens every unit.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
       : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
-    if (S.guest) return null;   // the one topic of the preview: the lesson before it is closed to guests, so it cannot be asked for (1.1 after 1.0 in ESL 1 and 2)
+    if (S.guest) return null;   // the lesson before an open one is closed to guests, so it cannot be asked for (1.1 after 1.0 in ESL 1 and 2)
     return seqLock(C, st, s, UNIT());
   }
   const unitOpen = unit => !!S.tester || TestRules.isOpen(unit);
+  const practiceOpen = (st, s) => S.guest || freeMode() && FREE_SECTIONS.includes(s.id) || videoDone(st, s) || unitOpen(UNIT());   // Practice comes after the film; a visitor may start with it, and signing up closes nothing that was open (SIGNUP-CLOSES-01)
   // the sequential rule for any unit's content/state (used by the sidebar for units not on screen)
   function seqLock(content, st, s, unit) {
     if (unitOpen(unit)) return null;
@@ -278,6 +280,8 @@
   const orgStudent = () => { const st = cur(); return !!(st && st.learner && st.learner.org_id); };   // a school's student: no prices, no checkout
   const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => (e.status || 'active') === 'active' && e.term === '12m' && (!e.expires_at || Date.parse(e.expires_at) > Date.now()));
   const expiredCourses = () => (S.enrolments || []).filter(e => e.status === 'expired').map(e => e.stage);
+  // Unit 3 of a subject the learner has not bought is free to try, in the learner's own stage (the terms, "Try it free"); a school's student has the subjects of the school only
+  const mayTry = g => !!(S.current && !S.guest && !orgStudent()) && STAGES.includes(g) && !stageLocked(g) && levelOf(g) === learnerStage();
   // free plan: a signed-in learner studying a course they have not bought (staff and testers see everything)
   function freeMode() { return !!(S.current && !S.guest && !isAdminMe(S.me) && !S.tester && !myCourses().includes(STAGE)); }
   const enrolled = stage => stageLocked(stage) ? false : S.guest ? stage === 7 : isAdminMe(S.me) ? true : myCourses().includes(stage);   // admins can open every course
@@ -432,12 +436,12 @@
     const k = S.guest ? Math.max(0, secs().findIndex(s => canOpen(s.id))) : 0;   // a guest starts with the open topic, also where lesson 1.0 comes before it
     for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);
-      if (lock) { if (lock.guest) return { label: `Sign up free to unlock topic ${s.id}`, route: 'signup' }; if (lock.paywall) return { label: 'Unlock the rest of Cambridge Stage 7', route: 'pricing' }; break; }
+      if (lock) { if (lock.guest) return { label: parseInt(s.id) === FREE_UNIT ? `Sign up free to open topic ${s.id}` : 'Sign up to go on learning', route: 'signup' }; if (lock.paywall) return { label: `Unlock the rest of Cambridge ${stageLabel()}`, route: 'pricing' }; break; }
       if (!videoDone(st, s)) return { label: isRead(s) ? `Read the section ${s.id} lesson` : `Watch the section ${s.id} video`, route: 'v-' + s.id.replace('.', '-') };
       const q = reqLeft(st, s)[0]; if (q) return { label: `${window.PracticeLevels && PracticeLevels.applies(STAGE) ? 'Required questions' : 'Core practice'} for section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), tab: 'req', idx: s.req.indexOf(q) };
     }
     const ts = testState(st);
-    if (ts.state === 'guest') return { label: 'Sign up free to take the Unit Test', route: 'signup' };
+    if (ts.state === 'guest') return { label: 'Sign up and choose a plan for the Unit Test', route: 'signup' };
     if (ts.state === 'paywall') return { label: 'Unlock the Unit Test', route: 'pricing' };
     if (ts.state === 'locked') return { label: ts.miss[0].what, route: ts.miss[0].route };   // the lessons and Core questions are done: the unit experiment
     if (ts.state === 'ready') return { label: ts.retake ? `Retake the Unit Test (Paper ${ts.form})` : `Take Unit Test ${UNO}`, route: 'test' };
@@ -476,9 +480,9 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, PREVIEW, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
+    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
-    sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
+    sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, practiceOpen, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,
     may, refreshChoices, week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile

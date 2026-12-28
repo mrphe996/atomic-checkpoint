@@ -156,6 +156,7 @@ window.Games = (function () {
 .ghub .gplayer{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ghub .glv{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#FFD25A,#FFB800);display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 30px Outfit,Figtree,system-ui,sans-serif;color:#5A3D00;box-shadow:0 5px 0 #C48A2C}
 .ghub .glv small{font-size:11px;letter-spacing:.08em}.ghub .gpx{flex:1;min-width:220px}
 @media (max-width:520px){.gw{padding:12px;border-radius:20px}.gw .gtop h2{font-size:19px}.gw .gbtn{padding:8px 11px;font-size:13px}.gbal{width:96px}.gbal span{width:92px;height:110px;font-size:14px}.gslot{width:32px;height:44px;font-size:22px}.gtile{width:44px;height:50px}.gmem{grid-template-columns:repeat(3,1fr)!important}.gmc .fb b{font-size:20px}.gmole{left:0;right:0}}
+@media (max-width:520px) and (max-height:700px){.gw .gprompt{font-size:17px;min-height:48px}.gw .gprompt .ge{font-size:28px}.gw .gctrl{margin-top:8px}.gw .gctrl button{height:52px}.gholes{gap:8px;padding:10px;min-height:0}.ghole{height:96px}}@media (max-width:380px){.gw .gtop h2{font-size:15px}}
 .gconf{position:fixed;inset:0;pointer-events:none;z-index:99}.gconf i{position:absolute;top:-10px;width:10px;height:14px;animation:gcf 1.6s linear forwards}@keyframes gcf{to{transform:translateY(105vh) rotate(720deg)}}`;
   function styles() { if (!document.getElementById('gamesCss')) document.head.append(h('style', { id: 'gamesCss' }, CSS)); }
   // a word stays whole: its letters get smaller until it fits the card, the mole or the balloon (GAME-WORDS-01)
@@ -163,12 +164,12 @@ window.Games = (function () {
   function confetti() { const c = h('div', { class: 'gconf' }); const cols = ['#FFD25A', '#E2463A', '#2FA8F5', '#1F9D5C', '#7A4BD1']; for (let i = 0; i < 70; i++) c.append(h('i', { style: `left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * 0.6}s` })); document.body.append(c); setTimeout(() => c.remove(), 2600); }
 
   /* ---------- running game bookkeeping ---------- */
-  let RUN = null;   // { stop() }
-  function stop() { if (RUN) { try { RUN.stop(); } catch (e) { } RUN = null; } musicOn(false); try { window.speechSynthesis && speechSynthesis.cancel(); if (curAudio) curAudio.pause(); } catch (e) { } }
+  let RUN = null, turn = 0;   // { stop() }; the number of the visit: a page that was left while the words were on the way draws and says nothing (GAME-LATE-01)
+  function stop() { turn++; if (RUN) { try { RUN.stop(); } catch (e) { } RUN = null; } musicOn(false); try { window.speechSynthesis && speechSynthesis.cancel(); if (curAudio) curAudio.pause(); } catch (e) { } }
 
   /* ---------- hub ---------- */
   async function hub(host, ctx) {
-    styles(); stop(); await words(); const S = ctx.load(); const lv = levelOf(S.xp || 0);
+    styles(); stop(); const my = turn; await words(); if (my !== turn) return; const S = ctx.load(); const lv = levelOf(S.xp || 0);
     const wrap = h('div', { class: 'ghub', id: 'gamesHub' });
     const sel = () => { wrap.innerHTML = ''; draw(); };
     function draw() {
@@ -189,7 +190,7 @@ window.Games = (function () {
 
   /* ---------- one game ---------- */
   async function play(host, ctx, id) {
-    styles(); stop(); await words();
+    styles(); stop(); const my = turn; await words(); if (my !== turn) return;
     const G = GAMES.find(g => g.id === id); if (!G) { ctx.go('games'); return; }
     const S = ctx.load(); const L = levelOf(S.xp || 0).level;
     const P = ctx.pool && ctx.pool.length >= 3 ? lessonPool(ctx.pool, S) : pool(S);
@@ -245,6 +246,9 @@ window.Games = (function () {
     const api = { S, P, L, T, st, short: !!ctx.short, arena, showPrompt, good, bad, finish, progress, hud, float, sfx, say };
     RUN = ({ racer, balloon, memory, spell, whack })[id](api) || { stop() { } };
     const prevStop = RUN.stop; RUN.stop = () => { prevStop(); st.done = true; };
+    // the game stands under the bar of the site, so that the child sees what to look for and the arrows. A frame later: the router puts a new page at its top first (GAME-VIEW-01)
+    requestAnimationFrame(() => { const head = (document.querySelector('header.top') || { offsetHeight: 0 }).offsetHeight, box = W.getBoundingClientRect(); W.style.scrollMarginTop = head + 6 + 'px';
+      if (box.top < head || box.bottom > window.innerHeight) W.scrollIntoView({ block: 'start' }); });
   }
 
   /* ===== 1. Word Racer: steer into the lane with the right word ===== */
@@ -256,10 +260,9 @@ window.Games = (function () {
     A.arena.after(ctrl);
     // the whole road and both buttons stay on screen, even on a small phone
     const fit = () => { const wrap = document.getElementById('gameWrap'); if (!wrap) return; const top = cv.getBoundingClientRect().top - wrap.getBoundingClientRect().top, head = (document.querySelector('header.top') || { offsetHeight: 0 }).offsetHeight;
-      wrap.style.scrollMarginTop = head + 6 + 'px';   // the site bar stays at the top: the row Music · Read · Stop was behind it
-      const room = window.innerHeight - head - top - 126, wmax = A.arena.clientWidth - 12; const w = Math.max(200, Math.min(wmax, room * CW / CH)); cv.style.width = w + 'px'; };
+      const room = window.innerHeight - head - top - ctrl.offsetHeight - 38, wmax = A.arena.clientWidth - 12; const w = Math.max(200, Math.min(wmax, room * CW / CH)); cv.style.width = w + 'px'; };
     fit(); window.addEventListener('resize', fit);
-    setTimeout(() => { const wrap = document.getElementById('gameWrap'); if (wrap && wrap.getBoundingClientRect().bottom > window.innerHeight) { wrap.scrollIntoView({ block: 'start' }); setTimeout(fit, 60); } }, 120);
+    setTimeout(fit, 180);   // again when the first question stands above the road
     let lane = 1, carX = roadX + lw * 1.5, offset = 0, rowY = -60, R = null, n = 0, raf = 0, last = 0, judged = false, stars = [], parts = [];
     const total = T.rounds, speed = () => (110 + 26 * A.L) * Math.min(3.2, T.speed) / 2 + 40;
     function move(d) { lane = Math.max(0, Math.min(lanes - 1, lane + d)); A.sfx('tap'); }
@@ -422,7 +425,7 @@ window.Games = (function () {
   }
 
   async function picker(host, ctx) {
-    styles(); stop(); await words(); const S = ctx.load(); const lv = levelOf(S.xp || 0);
+    styles(); stop(); const my = turn; await words(); if (my !== turn) return; const S = ctx.load(); const lv = levelOf(S.xp || 0);
     const box = h('div', { class: 'ghub', id: 'gamesPick' },
       h('section', { class: 'card' }, h('div', { class: 'gplayer' }, h('div', { class: 'glv' }, h('small', {}, 'LEVEL'), String(lv.level)),
         h('div', { class: 'gpx' }, h('b', { style: 'font-family:Outfit,Figtree,system-ui,sans-serif;font-size:20px' }, ctx.title || 'Word games'),

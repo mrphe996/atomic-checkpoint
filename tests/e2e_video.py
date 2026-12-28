@@ -31,7 +31,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 1300, 'height': 900}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); signup(pg)
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); signup(pg)
     for stage, unit in UNITS:
         if pg.evaluate("Core.STAGE") != stage:
             pg.evaluate(f"location.hash='checkout-{stage}'"); pg.wait_for_timeout(600); pg.click('#payBtn'); pg.wait_for_function(f"Core.STAGE==={stage}", timeout=8000)

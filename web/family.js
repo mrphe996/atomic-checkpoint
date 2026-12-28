@@ -12,16 +12,19 @@
       'The AI assistant looks at photos of working', 'A photo of handwritten working goes to Anthropic (USA) to point out a mistake. Camday does not keep it. Photograph the book, not a face.'],
     ['voice', 'Dùng micro để luyện nói', 'Trình duyệt đổi giọng nói thành chữ, nên Google, Apple hoặc Microsoft có thể nhận âm thanh. Camday không ghi âm. Không bật thì con gõ chữ.',
       'Microphone for speaking practice', 'The browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday records nothing. Without it the child types.'],
-    ['weekly_report', 'Gửi báo cáo học tập cho cha mẹ', 'Email mỗi tuần, khi con xong một unit và khi con nghỉ học vài ngày.',
-      'Study reports for the parent', 'An email every week, when the child finishes a unit and when the child has not studied for some days.'],
+    ['weekly_report', 'Gửi báo cáo học tập cho cha mẹ', 'Khi có gói học: email mỗi tuần, khi con xong một unit và khi con nghỉ học vài ngày.',
+      'Study reports for the parent', 'With a plan: an email every week, when the child finishes a unit and when the child has not studied for some days.'],
     ['leaderboard', 'Cho bạn học khác thấy biệt danh của con', 'Trên bảng xếp hạng và trong nhóm bạn cùng học. Con còn phải tự bật. Không ai thấy họ tên, trường hay bài làm.',
       'Other learners may see the nickname', 'On leaderboards and among study friends. The child also has to switch it on. Nobody sees the full name, the school or the work.']];
   const WHO = { parent: ['Cha mẹ', 'Parent'], learner: ['Học sinh', 'Learner'], school: ['Nhà trường', 'School'], account: ['Trong Cài đặt', 'In Settings'] };
   const KIND = { terms: ['Điều khoản', 'Terms'], privacy: ['Dữ liệu học của con', 'Learning data'], parental_consent: ['Cha mẹ đứng tên và đồng ý', 'Parent registers and agrees'], child_yes: ['Con đồng ý', 'The child says yes'], child_board: ['Con tự hiện biệt danh', 'The child shows the nickname'], age16: ['Đã đủ 16 tuổi', '16 or over'],
     ...Object.fromEntries(PURPOSES.map(p => [p[0], [p[1], p[3]]])) };
 
-  // the microphone: every recorder and speech reader of the app goes through these two. Off for visitors and until the family says yes
-  const micOk = () => !!(window.Core && Core.may && Core.may('voice')); let micTold = 0;
+  // the microphone: every recorder and speech reader of the app goes through these two. For an account the family decides (Settings), and nothing else opens it.
+  // A visitor without an account says yes on the speaking card (web/say.js), until the page is closed or loaded again: the yes is written down nowhere, and an account clears it
+  let said = false, micTold = 0;
+  const micOk = () => { if (!window.Core) return false; if (Core.S.me) { said = false; return Core.may('voice'); } return said; };
+  window.CamMic = { ok: micOk, yes: () => { said = true; } };
   const micNote = () => { if (Date.now() - micTold > 20000 && window.AtomicApp && AtomicApp.family) { micTold = Date.now(); AtomicApp.family.micOff(); } };
   try { const md = navigator.mediaDevices, gum = md && md.getUserMedia && md.getUserMedia.bind(md);
     if (gum) md.getUserMedia = c => { if (!c || !c.audio || micOk()) return gum(c); micNote(); return Promise.reject(Object.assign(new Error('switched off by the family'), { name: 'NotAllowedError' })); }; } catch (e) { }
@@ -180,7 +183,7 @@
       m.append(d ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(window.ReportCore.weeklyEmail({ ...d, live: true }).html, 'text/html').body.innerHTML })
         : nt('section', { class: 'card narrow' }, el('h1', {}, ...bi('Đường dẫn này không còn dùng được', 'This link no longer works')), el('p', {}, ...bi('Báo cáo đã tắt hoặc đường dẫn đã đổi. Cha mẹ lấy đường dẫn mới ở Cài đặt → Quyền dữ liệu của con.', 'The reports are off or the link has changed. A parent finds the new link in Settings → Your child’s data choices.'))));
     }
-    const micOff = () => toast(Core.S.guest ? t2('Micro mở khi có tài khoản và cha mẹ cho phép.', 'The microphone opens with an account and a parent’s permission.') : t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));
+    const micOff = () => toast(Core.S.guest ? t2('Micro đang tắt. Ở trang chủ, chọn “Luyện nói” rồi “Dùng micro” để đồng ý trước.', 'The microphone is off. On the home page choose “Speak”, then “Use the microphone”, and say yes first.') : t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));
 
     /* ---------- orders and contracts ---------- */
     const DAY = 864e5, day0 = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }, TERMS = { '6m': ['6 tháng', '6 months'], '12m': ['1 năm, có Tutor Camday', '1 year, with Tutor Camday'] };

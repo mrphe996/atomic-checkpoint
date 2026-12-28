@@ -15,7 +15,7 @@ PLANT = LB("plantcell", (118, 106, "nucleus", "l"), (68, 190, "cell wall", "l"),
 # =====================================================================================================
 READ["3.1"] = L(
     H("Smaller than you can see",
-      "A full stop on this page is about 0.4 mm across. About six of your skin cells could sit side by side inside it.",
+      "A full stop on this page is about 0.4 mm across. About 13 of your skin cells could sit side by side inside it.",
       "If every living thing is made of things this small, how did anybody ever find out? Write your idea, then read on."),
     I("How big is a cell?",
       "Most cells are between **0.01 mm and 0.1 mm** across – too small to see with the naked eye. The smallest thing most people can see is about 0.1 mm.",

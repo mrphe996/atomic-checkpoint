@@ -54,7 +54,7 @@ def parse(src):
         elif tag == "e": cur["tap"].append({"part": "spell", "show": f[0], "a": f[1] if len(f) > 1 else f[0]})   # Stage 2: tap the letters to spell the word
         elif tag == "x": pass   # a weak example for the author's own check; not shown
         elif tag == "W": cur["W"].append((f[0], f[1], f[2] if len(f) > 2 else "📘"))
-        elif tag == "G": cur["G"] = {"name": f[0], "rule": f[1], "ex": [e.strip() for e in f[2].split(" / ")]}
+        elif tag == "G": cur["G"] = {"name": f[0], "rule": f[1], "ex": [e.strip() for e in f[2].split(" · " if " · " in f[2] else " / ")]}   # with " · " between the examples, a slash stands inside one
         elif tag == "g": cur["g"].append((f[0], f[1], [w.strip() for w in f[2].split(",")], f[3] if len(f) > 3 else ""))
         elif tag == "T": cur["T"] = {"title": f[0], "kind": f[1] if len(f) > 1 else "story"}
         elif tag == ">": cur["text"].append(rest.strip())

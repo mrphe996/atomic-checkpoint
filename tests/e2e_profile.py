@@ -11,7 +11,7 @@ def profile(pg):
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 1200, 'height': 900}); errs = []
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); pg.evaluate(SIGNUP); pg.wait_for_timeout(1500)
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); pg.evaluate(SIGNUP); pg.wait_for_timeout(1500)
     # not bought yet: everything shown locked
     profile(pg)
     ok(pg.query_selector('#profileLock') is not None and pg.query_selector('#pickCover') is None, 'P1 No course: the header says "Enrol to unlock" and the cover cannot be changed')

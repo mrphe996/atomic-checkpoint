@@ -46,7 +46,7 @@
     "🍳":"cooking","🥩":"meat","🍗":"chicken","🍖":"chicken","🍔":"burger","🍟":"chips","🍕":"pizza","🥪":"sandwich","🌭":"burger","🍝":"noodles","🍜":"noodles",
     "🍲":"soup","🥣":"bowl","🥗":"salad","🍚":"rice","🍙":"rice","🍱":"lunch","🍢":"skewer","🍤":"shrimp","🦐":"shrimp","🍣":"rice","🥟":"dumpling","🍦":"icecream",
     "🍨":"icecream","🍧":"icecream","🍰":"cake","🎂":"cake","🧁":"cake","🥧":"pie","🍮":"dessert","🍭":"sweets","🍬":"sweets","🍫":"chocolate","🍿":"popcorn",
-    "🍩":"cookie","🍪":"cookie","🥛":"milk","🍼":"bottle","☕":"hotdrink","🫖":"teapot","🍵":"hotdrink","🧃":"drink","🥤":"strawcup","🧋":"drink","🍹":"drink","🍶":"cup","🫗":"jug",
+    "🍩":"cookie","🍪":"cookie","🥛":"milk","🍼":"bottle","☕":"hotdrink","🫖":"teapot","🍵":"hotdrink","🧃":"juice","🥤":"strawcup","🧋":"strawcup","🍹":"juice","🍶":"cup","🫗":"pour",
     "🥫":"can","🍯":"honey","🍽":"plate","🍴":"cutlery","🥄":"spoon","🥢":"chopsticks","🍾":"bottle","🐶":"dog","🐕":"dog","🦮":"dog","🐩":"dog","🐱":"cat","🐈":"cat",
     "😾":"cat","🐭":"mouse","🐁":"mouse","🐹":"hamster","🐰":"rabbit","🐇":"rabbit","🦊":"fox","🐻":"bear","🐻‍❄":"polarbear","🐼":"panda","🐨":"koala","🐯":"tiger",
     "🐅":"tiger","🦁":"lion","🐮":"cow","🐄":"cow","🐂":"cow","🐃":"cow","🐷":"pig","🐖":"pig","🐸":"frog","🐵":"monkey","🐒":"monkey","🙈":"monkey","🙊":"monkey",
@@ -102,7 +102,7 @@
     "♟":"chessrook","⬆":"arrowup","⬇":"download","➡":"symarrow","⬅":"arrowleft","🔽":"arrowdown","🔼":"arrowup","⏫":"arrowup","🇨🇴":"flagcolombia",
     "🇮🇳":"flagindia","🇪🇸":"flagspain","🇦🇺":"flagaustralia","🇳🇿":"flagnewzealand","🇲🇦":"flagmorocco","🇨🇺":"flagcuba","🇨🇳":"flagchina","🇲🇾":"flagmalaysia",
     "🇲🇽":"flagmexico","🇨🇦":"flagcanada","🇹🇭":"flagthailand","🇵🇬":"flagpng","🛒":"trolley","🎚":"level","🛝":"slide","♨":"hotsprings","💥":"crash","👯":"dance",
-    "🪥":"toothbrush","🎣":"fish","🙃":"happy","⛱":"umbrella","🛢":"drum","🛞":"wheel",
+    "🪥":"toothbrush","🎣":"fish","🙃":"happy","⛱":"umbrella","🛢":"oil","🛞":"wheel",
   };
   const T = {
     "abc":"letters","alert-triangle":"warning","angle":"angle","apple":"apple","arrow-down":"arrowdown","arrow-left":"arrowleft","arrow-right":"symarrow",

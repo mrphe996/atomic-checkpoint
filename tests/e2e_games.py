@@ -120,6 +120,28 @@ with sync_playwright() as p:
     # Stage 6: no word games in the course
     pg.evaluate("Core.switchStage(6)"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(2000)
     ok(pg.query_selector('a[href^="#gm-"]') is None, 'G24 Stage 6 has no word games')
+    # on a phone the list of games is long: the game that is tapped starts with its question on the screen, in a lesson and on the home page, and the arrows of the car game too (GAME-VIEW-01)
+    SEEN = """g => { const h = document.querySelector('header.top').getBoundingClientRect().bottom; return ['#gPrompt', ...(g === 'racer' ? ['#gLeft', '#gRight'] : g === 'whack' ? ['.ghole:last-child'] : [])].filter(x => { const r = document.querySelector(x).getBoundingClientRect(); return r.top < h - 1 || r.bottom > innerHeight + 1; }).map(x => [g, x, innerWidth, innerHeight, Math.round(document.querySelector(x).getBoundingClientRect().bottom)]); }"""
+    lost, home, road = [], [], []
+    for w, hh in ((390, 664), (360, 640), (1366, 700)):
+        ph = b.new_page(viewport={'width': w, 'height': hh}, reduced_motion='reduce'); ph.on('pageerror', lambda e: errs.append(str(e))); ph.goto(BASE + '?reset=1#welcome'); ph.wait_for_selector('#lpSel [data-n="1"]'); ph.wait_for_selector('#homeGame .tp-q')
+        for g in ('racer', 'balloon', 'memory', 'spell', 'whack'): ph.locator(f'.hm-games [data-game="{g}"]').scroll_into_view_if_needed(); ph.click(f'.hm-games [data-game="{g}"]'); ph.wait_for_selector('#gameWrap #gPrompt > *'); ph.wait_for_timeout(400); home += ph.evaluate(SEEN, g)
+        ph.close()
+    for w, hh in ((390, 664), (390, 844), (768, 954), (1366, 700), (1280, 800)):
+        ph = b.new_page(viewport={'width': w, 'height': hh}, reduced_motion='reduce'); ph.goto(BASE + '#game-racer'); ph.wait_for_selector('#gameWrap #gPrompt > *'); ph.wait_for_timeout(500); road += ph.evaluate(SEEN, 'racer'); ph.close()
+    # a game that was left while its words were still on the way neither starts nor speaks (GAME-LATE-01); the picture room: the answer that the hint takes away turns pale (HINT-PALE-01), and the speaker speaks at every question (SPEAKER-MUTE-01)
+    ph = b.new_page(viewport={'width': 390, 'height': 664}); ph.add_init_script("window.__said = 0; const F = window.fetch; window.fetch = (u, o) => String(u.url || u).includes('game-words') ? new Promise(r => setTimeout(() => r(F(u, o)), 1500)) : F(u, o); const S = window.speechSynthesis; if (S) S.speak = () => { window.__said++; }; HTMLMediaElement.prototype.play = function () { window.__said++; setTimeout(() => this.dispatchEvent(new Event('ended')), 20); return Promise.resolve(); };")
+    ph.goto(BASE + '?reset=1#game-racer'); ph.wait_for_timeout(700); ph.evaluate("location.hash = 'pricing'"); ph.wait_for_timeout(600); n0 = ph.evaluate('__said'); ph.wait_for_timeout(2500); late = [ph.evaluate('__said') - n0, ph.evaluate("!!document.querySelector('#gameWrap')")]
+    ph.evaluate("location.hash = 'welcome'"); ph.wait_for_selector('#homeGame .tp-q'); ph.wait_for_timeout(900); ph.click('#homeGame .tp-q ~ * .tp-hint, #homeGame .tp-hint'); ph.wait_for_timeout(700); pale = ph.evaluate("[...document.querySelectorAll('#homeGame .opt')].map(x => +getComputedStyle(x).opacity)")
+    ph.click('#lpSel [data-n="1"]'); ph.click('#lpSel [data-sub="20"]'); ph.wait_for_selector('#homeGame .gtrain'); mute = []
+    for i in range(6): ph.locator('#homeGame .qn').nth(i).click(); ph.wait_for_timeout(500); n0 = ph.evaluate('__said'); ph.click('#homeGame .spk:not(.tv)'); ph.wait_for_timeout(300); mute += [] if ph.evaluate('__said') > n0 else [i + 1]
+    ph.close(); pg.set_viewport_size({'width': 390, 'height': 800}); pg.evaluate("Core.switchStage(5)"); pg.wait_for_timeout(1500)
+    for g in ('racer', 'balloon', 'memory', 'spell', 'whack'):
+        pg.evaluate("location.hash='u-1'"); pg.wait_for_selector('#unitTestCard'); pg.evaluate("location.hash='gm-1-1'"); pg.wait_for_selector(f'#gPick-{g}'); pg.locator(f'#gPick-{g}').scroll_into_view_if_needed(); pg.click(f'#gPick-{g}'); pg.wait_for_selector('#gPrompt > *'); pg.wait_for_timeout(300)
+        lost += pg.evaluate("g => { const r = document.querySelector('#gPrompt').getBoundingClientRect(), h = document.querySelector('header.top').getBoundingClientRect().bottom; return r.top >= h - 1 && r.bottom <= innerHeight ? [] : [[g, Math.round(r.top), Math.round(h)]]; }", g)
+    ok(not lost, f'G25 Phone: a game of a lesson starts with its question on the screen {lost}'); ok(not home, f'G26 A game that is started on the home page stands in the window {home}')
+    ok(not road, f'G27 Word Racer on its own page: the question and both arrows are on the screen {road}'); ok(late == [0, False], f'G28 A game that was left while its words were loading does not start or speak {late}')
+    ok(min(pale) < .5 and sorted(pale)[1] == 1, f'G29 The answer that the hint takes away is pale {pale}'); ok(not mute, f'G30 The speaker of the word train speaks at every question {mute}')
     pg.evaluate("location.hash='games'"); pg.wait_for_timeout(500)
     ok(not errs, 'G18 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()

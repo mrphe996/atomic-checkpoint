@@ -18,29 +18,29 @@
    "course": 3,
    "subject": "Science",
    "stage": 3,
-   "count": 318,
-   "uses": 665
+   "count": 319,
+   "uses": 666
   },
   {
    "course": 4,
    "subject": "Science",
    "stage": 4,
-   "count": 300,
-   "uses": 709
+   "count": 301,
+   "uses": 708
   },
   {
    "course": 5,
    "subject": "Science",
    "stage": 5,
-   "count": 496,
-   "uses": 945
+   "count": 497,
+   "uses": 943
   },
   {
    "course": 6,
    "subject": "Science",
    "stage": 6,
-   "count": 488,
-   "uses": 927
+   "count": 490,
+   "uses": 928
   },
   {
    "course": 7,
@@ -67,63 +67,63 @@
    "course": 11,
    "subject": "Maths",
    "stage": 1,
-   "count": 1180,
-   "uses": 1442
+   "count": 1184,
+   "uses": 1443
   },
   {
    "course": 12,
    "subject": "Maths",
    "stage": 2,
-   "count": 1041,
-   "uses": 1254
+   "count": 1050,
+   "uses": 1255
   },
   {
    "course": 13,
    "subject": "Maths",
    "stage": 3,
-   "count": 1027,
-   "uses": 1183
+   "count": 1055,
+   "uses": 1184
   },
   {
    "course": 14,
    "subject": "Maths",
    "stage": 4,
-   "count": 1084,
-   "uses": 1163
+   "count": 1120,
+   "uses": 1164
   },
   {
    "course": 15,
    "subject": "Maths",
    "stage": 5,
-   "count": 1129,
+   "count": 1136,
    "uses": 1226
   },
   {
    "course": 16,
    "subject": "Maths",
    "stage": 6,
-   "count": 1129,
-   "uses": 1162
+   "count": 1145,
+   "uses": 1163
   },
   {
    "course": 17,
    "subject": "Maths",
    "stage": 7,
-   "count": 1860,
+   "count": 1866,
    "uses": 1896
   },
   {
    "course": 18,
    "subject": "Maths",
    "stage": 8,
-   "count": 1658,
+   "count": 1663,
    "uses": 1665
   },
   {
    "course": 19,
    "subject": "Maths",
    "stage": 9,
-   "count": 1555,
+   "count": 1556,
    "uses": 1546
   },
   {
@@ -144,50 +144,50 @@
    "course": 23,
    "subject": "ESL",
    "stage": 3,
-   "count": 278,
-   "uses": 1162
+   "count": 280,
+   "uses": 1163
   },
   {
    "course": 24,
    "subject": "ESL",
    "stage": 4,
-   "count": 292,
-   "uses": 1281
+   "count": 293,
+   "uses": 1282
   },
   {
    "course": 25,
    "subject": "ESL",
    "stage": 5,
-   "count": 316,
-   "uses": 1203
+   "count": 317,
+   "uses": 1204
   },
   {
    "course": 26,
    "subject": "ESL",
    "stage": 6,
-   "count": 326,
-   "uses": 1161
+   "count": 329,
+   "uses": 1162
   },
   {
    "course": 27,
    "subject": "ESL",
    "stage": 7,
-   "count": 278,
-   "uses": 1222
+   "count": 280,
+   "uses": 1223
   },
   {
    "course": 28,
    "subject": "ESL",
    "stage": 8,
-   "count": 289,
-   "uses": 1163
+   "count": 293,
+   "uses": 1166
   },
   {
    "course": 29,
    "subject": "ESL",
    "stage": 9,
-   "count": 307,
-   "uses": 1204
+   "count": 309,
+   "uses": 1206
   }
  ]
 }

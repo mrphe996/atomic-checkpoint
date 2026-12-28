@@ -122,7 +122,7 @@ with sync_playwright() as p:
         ctx = b.new_context(**(p.devices['iPhone 13'] if phone else dict(viewport={'width': 1366, 'height': 768})))
         pg = fakevideo(nostory(ctx.new_page())); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         for stage, unit, sid in LESSONS:
-            pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart'); signup(pg, int(stage))
+            pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); signup(pg, int(stage))
             lesson(pg, int(stage), int(unit), sid, phone)
         ok(not errs, f"{'phone' if phone else 'computer'}: no page errors {errs[:2]}")
         ctx.close()

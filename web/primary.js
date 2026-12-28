@@ -17,11 +17,14 @@
       a.onplay = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
       a.onended = () => { if (playing === a) playing = null; tell(key, 'end', a); }; return a.play().then(() => true, () => { tell(key, 'end'); return false; }); } catch (e) { return Promise.resolve(false); }   // true: the recording has started
   }
-  function play(src, rate = 1) {
+  // resolves true: the recording has started; false: it did not, and the caller shows why (A.missed); null: the learner has moved on. words: the voice of the device reads them instead (NO-SOUND-01)
+  function play(src, rate = 1, words) {
     const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
-    if (/^cup:/.test(src)) return window.Backend.audioUrl(src.slice(4)).then(u => t === want ? start(u, rate, src) : false).catch(() => false);   // licensed audio: not started if the learner moved on while it loaded
-    return start(src, rate, src);
+    const on = /^cup:/.test(src) ? window.Backend.audioUrl(src.slice(4)).then(u => t === want && start(u, rate, src), () => false) : start(src, rate, src);   // licensed audio: not started if the learner moved on while it loaded
+    return on.then(ok => ok || (t !== want ? null : words ? window.QE.speak(words) : false));
   }
+  // why nothing is heard: the licensed recordings open with an account
+  A.missed = src => el('p', { class: 'nosound' }, ...(/^cup:/.test(src) && !(window.Core && Core.S.me) ? ['This recording plays with a free account. ', el('a', { href: '#signup' }, 'Sign up free')] : ['The recording did not start. Check the internet, then try again.']));
   A.play = play; A.stop = stop;
   A.current = () => (playing && !playing.paused ? playing.key : null);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
@@ -40,6 +43,17 @@
   }
   A.heardOk = heardOk;
   const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+  // one listening turn with the browser's speech recogniser: up to five readings of what was said. hearStop() ends it early and keeps what was said, hearStop('abort') drops it
+  let ear = null;
+  A.hear = ms => new Promise(res => {
+    const r = ear = new (SR())(); let alts = [], done = false; const fin = x => { if (!done) { done = true; clearTimeout(tm); res(x || { alts }); } };
+    r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+    r.onresult = e => { const R0 = [...e.results]; alts = [0, 1, 2, 3, 4].map(k => R0.map(x => (x[k] || x[0]).transcript).join(' ')).filter(Boolean); };
+    r.onerror = e => fin({ alts, err: e.error }); r.onend = () => fin({ alts });
+    const tm = setTimeout(() => { try { r.stop(); } catch (e) { } }, ms);
+    try { r.start(); } catch (e) { fin({ alts: [], err: 'start' }); }
+  });
+  A.hearStop = how => { try { ear[how || 'stop'](); } catch (e) { } };
 
   /* ---------------- “Say the word” ---------------- */
   A.say = function (q, host, o, rec) {
@@ -47,7 +61,7 @@
     const head = el('div', { class: 'qhead' }, el('span', { class: 'tag t-say' }, '🎤 Say the word'), el('span', { class: 'tag d-' + q.diff }, window.QE.DIFF[q.diff] || q.diff), !o.nested && window.QE.showIds ? el('code', {}, q.id + ' · ' + q.obj) : null);   // codes only when the author's view asks for them, as in qengine.js
     host.append(head, el('p', { class: 'qp' }, q.prompt));
     const card = el('div', { class: 'saycard' }, el('span', { class: 'sayemo', 'aria-hidden': 'true' }, q.emoji || '🔤'), el('b', { class: 'sayword' }, q.word), q.meaning ? el('span', { class: 'muted' }, q.meaning) : null);
-    const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => play(q.audio, 1) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(q.audio, 0.75) }, '🐢 Slowly'));
+    const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => play(q.audio, 1, q.word) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(q.audio, 0.75, q.word) }, '🐢 Slowly'));
     const mic = el('button', { type: 'button', class: 'micbtn', 'aria-label': 'Tap and say the word' }, el('span', { class: 'mi', 'aria-hidden': 'true' }, '🎤'), el('span', { class: 'ml' }, 'Tap, then say the word'));
     const tries = el('div', { class: 'saytries', 'aria-hidden': 'true' });
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const typed = el('div');
@@ -63,8 +77,8 @@
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; drawTries();
       // the word must be said right before moving on: after three tries the teacher says it slowly and the learner keeps trying
       if (rec.tries >= MAX) { rec.assisted = true; fb.className = 'fb guide';
-        fb.append(el('b', {}, heard ? `I heard “${heard}”. Let's listen together.` : 'Let\'s listen together.'), el('p', {}, `Listen slowly to “${q.word}”, then tap the microphone and say it again.`)); play(q.audio, 0.75); o.save(rec); return; }
-      fb.className = 'fb bad'; fb.append(el('b', {}, heard ? `I heard “${heard}”.` : 'Not quite.'), el('p', {}, `Listen again, then say “${q.word}”.`)); play(q.audio, 0.85); o.save(rec);
+        fb.append(el('b', {}, heard ? `I heard “${heard}”. Let's listen together.` : 'Let\'s listen together.'), el('p', {}, `Listen slowly to “${q.word}”, then tap the microphone and say it again.`)); play(q.audio, 0.75, q.word); o.save(rec); return; }
+      fb.className = 'fb bad'; fb.append(el('b', {}, heard ? `I heard “${heard}”.` : 'Not quite.'), el('p', {}, `Listen again, then say “${q.word}”.`)); play(q.audio, 0.85, q.word); o.save(rec);
     }
     // no microphone or no speech recognition in this browser: listen and type the word instead
     function typeMode(why) {
@@ -100,7 +114,7 @@
   A.wordBank = function (s) {
     if (!s.vocab || !s.vocab.length) return null;
     return el('section', { class: 'card wordbank', id: 'wordBank' }, el('div', { class: 'wbhead' }, el('b', { class: 'lex' }, `📚 Words for ${s.id}`), el('span', { class: 'muted' }, 'Tap a card to hear the word. Tap ☆ Save to keep a word in My word book.')),
-      el('div', { class: 'wbgrid' }, ...s.vocab.map(v => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => play(v.audio, 0.9) },
+      el('div', { class: 'wbgrid' }, ...s.vocab.map(v => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => play(v.audio, 0.9, v.w) },
         el('span', { class: 'we', 'aria-hidden': 'true' }, v.emoji || '🔤'), el('b', {}, v.w), el('small', {}, v.def), el('span', { class: 'wp', 'aria-hidden': 'true' }, '🔊')), window.Words ? window.Words.star(v, s.id) : null))));
   };
 

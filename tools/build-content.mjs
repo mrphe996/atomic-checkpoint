@@ -167,7 +167,7 @@ export function validate(c) {
 
 // estimated study time (minutes): videos + pause questions, 30 questions per section, a worksheet, the Unit Test
 export function estimate(c) {
-  const video = c.sections.reduce((a, x) => a + (x.video.dur || 0), 0) / 60;
+  const video = c.sections.reduce((a, x) => a + ((x.lv || x.video).dur || 0), 0) / 60;   // x.video is an older film where a lesson has x.lv
   const pauses = c.sections.reduce((a, x) => a + x.stops.length, 0) * 1;
   const practice = c.sections.reduce((a, x) => a + (x.req.length + x.prac.length + x.adv.length) * 1.5, 0);
   const sheets = c.sections.length * 10;

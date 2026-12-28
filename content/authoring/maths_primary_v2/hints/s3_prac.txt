@@ -25,7 +25,7 @@ m3u02s2a03 | Put 199 and 1 together first. What do they make? | 199 + 1 = 200. 5
 m3u02s3p07 | How many cents are in $1? | $1 is 100c. 100 ÷ 20 = 5 coins. | 20: That is what one coin is worth. How many coins? ;; 4: 4 × 20c is only 80c. ;; 50: $1 is 100c. Count in 20s.
 m3u02s3a03 | How many 25c stickers can you get for $1? | 4 stickers cost $1. For $3 you get 3 × 4 = 12. | 4: That is for $1. ;; 75: That is 3 × 25. How many 25c are in $3? ;; 7: You added. Each dollar buys 4 stickers.
 m3u03s1p01 | How many tens are in 30? | 30 ÷ 10 = 3 packs. | 300: You multiplied. Share 30 pencils into packs. ;; 20: You took away. Put them into groups of 10. ;; 40: You added. Put them into groups of 10.
-m3u03s1p02 | It is 6 groups of 8. | 6 × 8 = 48 legs. | 14: You added. Each spider has 8 legs. ;; 40: That is 5 spiders. Add one more group of 8. ;; 56: That is 7 spiders.
+m3u03s1p02 | 6 spiders with 8 legs each: that is 6 groups of 8. Count in eights. | 6 groups of 8 is 6 × 8. Count in eights, six times: 8, 16, 24, 32, 40, 48. The spiders have 48 legs altogether. | 14: You added. Each spider has 8 legs. ;; 40: That is 5 spiders. Add one more group of 8. ;; 56: That is 7 spiders.
 m3u03s1p06 | Share the 24 dots equally between 4 rows. | 24 ÷ 4 = 6 dots in each row. | 20: You took away. Share the dots between the rows. ;; 96: You multiplied. 24 is already all the dots. ;; 28: You added. Share the dots between the rows.
 m3u03s1p07 | It is 9 groups of 2. | 9 × 2 = 18 wheels. | 11: You added. Each bike has 2 wheels. ;; 9: That is the number of bikes. ;; 16: That is 8 bikes.
 m3u03s1p08 | How many threes are in 21? | 21 ÷ 3 = 7. Check: 7 × 3 = 21. | 18: You took away 3. Count in threes. ;; 63: You multiplied. 21 is already the total. ;; 6: 6 × 3 is only 18.

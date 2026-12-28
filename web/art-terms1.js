@@ -29,7 +29,7 @@
   };
   const ARMS = { down: 'M-11 -46l-6 20M11 -46l6 20', up: 'M-11 -46l-9 -20M11 -46l9 -20', out: 'M-11 -46l-18 2M11 -46l18 2', wave: 'M-11 -46l-6 20M11 -46l10 -18', point: 'M-11 -46l-6 20M11 -46l22 -2',
     hug: 'M-11 -44l18 6M11 -44l-18 6', hips: 'M-11 -46l-8 9 7 8M11 -46l8 9 -7 8', front: 'M-11 -46l-2 14 12 2M11 -46l2 14 -12 2', carry: 'M-11 -46l-8 12 10 4M11 -46l8 12 -10 4', face: 'M-11 -46l-3 -12M11 -46l3 -12', mouth: 'M-11 -46l-6 20M11 -46l-2 -14' };
-  const LEGS = { stand: 'M-6 -24l-1 24M6 -24l1 24', run: 'M-4 -24l-10 16 4 8M4 -24l9 12 8 4', tiptoe: 'M-5 -24l-7 12 6 12M5 -24l5 12 4 12', sit: 'M-6 -24h14v24M6 -24h12v24', kneel: 'M-6 -24l-2 14 14 0M6 -24l2 24', bow: 'M-6 -24l-1 24M6 -24l1 24', jump: 'M-6 -24l-6 14M6 -24l6 14' };
+  const LEGS = { stand: 'M-6 -24l-1 24M6 -24l1 24', run: 'M-4 -24l-10 16 4 8M4 -24l9 12 8 4', tiptoe: 'M-5 -24l-7 12 6 12M5 -24l5 12 4 12', sit: 'M-6 -24h14v24M6 -24h12v24', kneel: 'M-6 -24l-2 14 14 0M6 -24l2 24', bow: 'M-6 -24l-1 24M6 -24l1 24', jump: 'M-6 -24l-6 14M6 -24l6 14', hop: 'M-3 -24v21M4 -24l10 9 -8 9' };   // hop: on one foot, the other leg bent
   // a child (or adult with big/old) standing on (x, y); s = scale
   function kid(x, y, s = 1, p = {}) {
     const top = p.top || C.blue, hair = p.old ? '#C8CCD4' : (p.hair || '#3B2A1E'), bowT = p.legs === 'bow' ? ' rotate(28 0 -24)' : '';

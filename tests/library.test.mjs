@@ -16,6 +16,7 @@ test('every CamDay drawing is in the catalogue (node tools/build-library.mjs) an
   assert.deepEqual(files('web/library/index.html').sort(), [...site].sort());
   const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g); for (const a of site) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
   assert.deepEqual(J('web/library/catalog.json').assets.map(a => a.name).sort(), [...vm.runInContext('Art.names()', g)].sort());
+  assert.match(fs.readFileSync('web/art1.js', 'utf8'), /\.art :has\(>animateTransform\)\{transform-box:view-box\}/);   // a part that turns about a point of the drawing: without it the arm of grandpa came off when he waved (ARM-OFF-01)
 });
 
 test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve was a cobweb, a skull a brain)', async () => {
@@ -23,4 +24,9 @@ test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve
   g.fetch = async f => new Response(fs.readFileSync('web/' + f, 'utf8')); vm.runInContext(fs.readFileSync('web/vocab-art.js', 'utf8'), g);
   const lost = Object.values(g.CamVocabArt.SCI).filter(n => !g.Art.has(n)); assert.deepEqual(lost, []);
   const d = await (await g.fetch('content/stage4-unit01.json')).json(), w = d.sections.flatMap(s => s.vocab || []); for (const k of ['skull', 'ribs', 'skeleton']) assert.equal(w.find(x => x.w === k).emoji, '@' + k);
+  // WORD-PICTURE-02 (28 Dec 2026): "pour" and "juice" were a child who drinks, "vinegar" a lemon, "card" a log, "only oil" a drum; the games and the home page read their words from other files, and had them still
+  const sci = o => { if (Array.isArray(o)) return o.flatMap(sci); if (!o || typeof o !== 'object') return []; return [...(typeof o.w === 'string' && o.emoji ? [[o.w, o.emoji]] : []), ...Object.values(o).flatMap(sci)]; }, fetched = async f => (await g.fetch('content/' + f)).json();
+  const words = [...sci((await fetched('game-words.json')).words.filter(x => x.subj === 'science' && x.stage > 2)), ...sci(Object.entries(await fetched('home-try.json')).filter(([k]) => k > 2 && k < 7).map(([, v]) => v))];
+  for (const [k, e] of words) { const n = g.CamVocabArt.SCI[g.CamVocabArt.key(k)]; if (n) assert.equal(e, '@' + n, k); }
+  assert.ok(['pour', 'vinegar', 'juice', 'oil', 'card'].every(k => ['cardboard', k].includes(g.CamVocabArt.SCI[k])) && words.length > 100, String(words.length));
 });
