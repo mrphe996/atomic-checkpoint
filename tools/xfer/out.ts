@@ -25,7 +25,8 @@ Deno.serve(async (req) => {
   try {
     const q = new URL(req.url).searchParams;
     if (q.get('what') === 'papers') {
-      const r = await fetch(`${URL0}/rest/v1/pc_papers?id=like.${PAPER}&select=*&order=id&limit=20&offset=${Number(q.get('from')) || 0}`, { headers: auth });
+      const only = (q.get('only') || PAPER).replace(/[^a-z0-9*,-]/g, '');   // cp* or a list: the papers of the last release stay as they are
+      const r = await fetch(`${URL0}/rest/v1/pc_papers?id=${only.includes('*') ? 'like.' + only : `in.(${only})`}&select=*&order=id&limit=20&offset=${Number(q.get('from')) || 0}`, { headers: auth });
       if (!r.ok) throw new Error('papers ' + r.status); return sealed(await r.text());
     }
     if (q.get('what') === 'film') {
