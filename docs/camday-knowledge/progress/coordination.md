@@ -874,3 +874,11 @@ Technical:
 - **Films:** pictures inside some films of Science 2–9 are being drawn again; voice, words, seconds and length stay. The films over 30 seconds or 15 % wait for the owner's yes. Until they are uploaded the lessons show the films of before.
 - **Public address:** `/checkpoint/` (build-seo.mjs), like `/progress-check/`.
 - **What must go out together:** the page, the functions `api` and `paper` (they carry the shared marker and the lists of lesson questions), the rows `cp6-…`/`cp9-…` of `pc_papers`, and the answer pack.
+
+## 29. Release of 28 December, 08:02 (+07) (Claude; the owner wrote "Đưa lên bản chính" at 07:54)
+- **Production is bd6efbeb** (its tree is staging's e1c16bfe), Vercel dpl_HnxnwWvDjDLFubPEzYb4NwZwbgY4. Functions `api` v20 and `paper` v7 import ac55425f. No change of the database was needed.
+- **Moved in this order:** 70 Checkpoint papers (hidden) and the book pages; then within three minutes the answer pack, the two functions, 19 Progress Check papers, everything live, the page.
+- **Checked on production:** 441 papers equal staging's row by row (440 live); `api` 762 papers, 0 short; 958 book files equal to the repository; front page, `/checkpoint/`, style sheet, all 70 parts of the bundle, two content files and one recording equal to the release; books, experiments and the question preview are not on the public site; learners, enrolments and progress unchanged.
+- **Checked on staging before:** 14,148 Unit Test questions of the sealed pack against the page: the same questions, options, units, tables and lists. Pictures and marks in front of a question ("Q27 (2 marks).") differ in 3,900; the learner sees the page's.
+- **Way back:** Vercel promote dpl_6AVvHdDcNqZWP3Eq6D5jkMsVbFMW (dd8e3bd5), both functions at dd8e3bd5, pack `units.enc.bak-2026-12-28T00-58-16-163Z`, papers `cp%` live = false. The old rows of the 19 papers are kept outside the repository.
+- **Films:** the owner approved the redrawn films at 07:47 (61 on the page he saw). They are not in any store yet: the last version is being put together, then he uploads them from his Mac, then new names in the lessons (staging first).

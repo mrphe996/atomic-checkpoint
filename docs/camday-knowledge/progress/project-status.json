@@ -167,10 +167,10 @@
   "log": "progress/coordination.md section 27"
  },
  "checkpoint": {
-  "status": "ON STAGING since 28 Dec 2026 06:42 (+07), rights, sitting, paying and refund tried there; the owner accepts, then production",
+  "status": "ON PRODUCTION since 28 Dec 2026 08:02 (+07), main bd6efbeb, by the owner's yes of 07:54",
   "papers": 70,
   "sets": "A-E for Stage 6 and Stage 9, Mathematics, Science, English",
   "standard": "standards/checkpoint.md",
-  "log": "progress/coordination.md section 28"
+  "log": "progress/coordination.md sections 28 and 29"
  }
 }

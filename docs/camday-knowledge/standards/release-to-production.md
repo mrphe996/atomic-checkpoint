@@ -1,6 +1,6 @@
 # Releasing staging to production
 
-First used on 24 Dec 2026 (English only), then on 27 Dec 2026 for everything on staging. Production = branch `main` (Vercel builds it) + its own Supabase project (`camrubtiydncxqyjmkja`; staging is `condufamthngjudcdtgs`). The owner approves every release.
+First used on 24 Dec 2026 (English only), then on 27 Dec 2026 for everything on staging. On 28 Dec the whole way took ten minutes, because everything below had been compared and written down before the owner's yes. Production = branch `main` (Vercel builds it) + its own Supabase project (`camrubtiydncxqyjmkja`; staging is `condufamthngjudcdtgs`). The owner approves every release.
 A film, a table, a key or a printed book is as much a part of the release as the page: list all of them first and compare both sides.
 
 ## What to compare before anything is moved
@@ -26,7 +26,8 @@ Calls go through `net.http_post` in the database, so no login token leaves it.
 
 ## Between the two projects (keys never pass through a person or a chat)
 - `tools/xfer/in.ts` on production and `tools/xfer/out.ts` on staging are one-off functions; staging answers in a form only production can read. `do=key`, then `do=film&f=…` (five at a time), `do=papers&from=0,20,…` (hidden), `do=pack` (the whole answer pack) or `do=check` / `do=write` (some units).
-- Books: `supabase/functions/copy-in` with `again`, `_copy_jobs` and `_copy_tick()` (ten jobs of thirty files at a time), while the repository is public.
+- Papers: `do=papers&only=cp*` or `&only=<id>,<id>` takes just these; without `only` every copied paper is hidden for a while. Which rows differ: `id` and `md5` of the row without `created_at`, `updated_at`, `live` in both projects.
+- Books: `supabase/functions/copy-in` with `again`, `_copy_jobs` and `_copy_tick()` (ten jobs of thirty files at a time), while the repository is public. `python3 tools/xfer/books.py <old> <new>` prints the jobs for the changed pages only; put the new commit into `_copy_tick()`, then `cron.schedule('copy-in-tick', '20 seconds', …)`. Afterwards compare `metadata->>'eTag'` of `storage.objects` with the md5 of the files.
 - Afterwards all of them become 410 stubs, `do=done` removes the key, the job `copy-in-tick` stops by itself.
 
 ## The order
