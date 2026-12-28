@@ -352,9 +352,6 @@ for st, sid, *lines in (
     (9, "13.1", (116.5, 122, "But this drawing shows plates moving apart.", 76, "Where plates push together"))):
     for a, b, text, y, old in lines: note(st, sid, a, b, text, y=y, said=old)
 note(8, "14.3", 74.5, 80.8, "In fact sunlight pushes a solar sail. The push of the solar wind is far too weak.", y=70.4, said="pushed by the solar wind")   # thousands of times weaker; the line lies over the card "Solar sails ride the solar wind."
-# the dots of the current run on although the circuit is broken (two films outside those 20): these lines go when the picture is drawn again
-note(8, "11.2", 55.7, 65.9, "No current flows now: the dots should stop.", y=76.5, said="Open the switch: the current stops")
-note(9, "12.2", 59.1, 65.9, "The path is broken: the dots should stop.", y=69, said="the only path is broken")
 before(7, "9.4", "s7u09v4k4", look("Here are the two clear solutions. When they are mixed, a white solid appears.", {"kind": "tubes", "items": [{"label": "1", "solution": "silver nitrate"}, {"label": "2", "solution": "sodium chloride"}, {"label": "1 + 2", "solution": "after mixing", "solid": "#FFFFFF"}]}))
 before(8, "5.3", "s8u05v3k5", look("Here is the graph. Each line is one solid. Follow a line from left to right: the water gets hotter. What happens to the mass that dissolves?",
     {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 20, "label": "temperature (°C)"}, "y": {"min": 0, "max": 300, "step": 50, "label": "mass that dissolves in 100 g of water (g)"},
@@ -464,7 +461,6 @@ SPOT, TWO = "“Now” is at the red line, not at the dot.", "Not for every conv
 for st, sid, *lines in (
     (3, "6.2", (10.9, 16, "Each night it is in a new place.", 77, "It travels across the sky"), (106.1, 111.2, "Each night it moves a little further.", 77, "Nadia watched the Moon orbiting")),   # the way across the sky in one night comes from the turning Earth
     (4, "2.3", (84.6, 86.8, "And a little heat, too.", 60, "Light and sound!")),
-    (4, "6.1", (80.2, 83, "The rubber band stops the electricity.", 77, "sc4/6-1.mp4?v=7303413")),   # the dots of the current run on
     (4, "6.3", (123.2, 128.7, "Special rubber gloves and boots, not wool or leather.", 70, "Electricians wear rubber gloves")),   # the picture: knitted gloves and a leather boot
     (5, "3.1", (80.3, 91, "Think of dry soil in this jar. Water goes in. Bubbles come up.", 70, "Pour water onto dry soil"), (99.7, 103.4, "This is a fizzy drink.", 50, "the bubbles in fizzy drinks")),   # over the wrong label "vinegar"
     (6, "2.2", (82.7, 86.9, "Heat goes through plastic very slowly.", 76, "The heat can't get through it")),
