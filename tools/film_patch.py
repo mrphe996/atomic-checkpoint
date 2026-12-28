@@ -222,7 +222,7 @@ def final(film, name, out, clips):
 
 
 # ---- other words in a film: content/authoring/film_swaps.py ----
-SWAPS = os.path.join(HERE, "..", "content", "authoring", "film_swaps.py"); BEFORE = "b9990256"   # the lessons as they were before the first of these films
+SWAPS = os.path.abspath(os.environ.get("FILM_SWAPS") or os.path.join(HERE, "..", "content", "authoring", "film_swaps.py")); BEFORE = "b9990256"   # the lessons as they were before the first of these films
 
 
 def swaps():
