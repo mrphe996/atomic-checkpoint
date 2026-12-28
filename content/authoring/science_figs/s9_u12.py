@@ -36,3 +36,10 @@ for ids, f in [
     ("s5p09 v2__12_5_05", CARDS(("", "a thin, long wire"), ("", "a thick, short wire"))), ("s5p13", CARD("", "Copper wires")), ("s5a03", CARD("bulb", "A lamp heating up")),
 ]:
     for i in ids.split(): FIGS["s9u12" + i if not i.startswith("v2__") else "v2_s9u12_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("v2_s9u12_12_5_05", {"kind": "scene", "h": 150, "lines": [[70, 66, 170, 66, "#C46A2B", 8], [225, 66, 445, 66, "#C46A2B", 8]], "text": [["a short wire", 120, 120, 18], ["a longer wire", 335, 120, 18]]}),
+    ("s9u12s5p14", {"kind": "circuit", "type": "series", "top": ["cell"], "bottom": ["variable", "lamp"]}),
+    ("s9u12s5p11", {"kind": "sciCards", "cards": [{"icon": "", "t": "A kettle and a toaster"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

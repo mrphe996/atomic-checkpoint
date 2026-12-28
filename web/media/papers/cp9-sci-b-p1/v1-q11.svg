@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="487" height="127" viewBox="0 0 487 127" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="487" height="127" fill="#fff"/>
+<g transform="translate(-25.2 0.4)">
+<rect x="37.2" y="50.4" width="93.6" height="26.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="84.0" y="67.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">zinc</text>
+<rect x="217.2" y="9.6" width="93.6" height="26.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="264.0" y="26.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">iron</text>
+<rect x="217.2" y="90.0" width="93.6" height="26.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="264.0" y="106.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">tin</text>
+<rect x="406.8" y="50.4" width="93.6" height="26.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="453.6" y="67.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">copper</text>
+<line x1="132.0" y1="52.7" x2="216.0" y2="33.7" stroke="#222222" stroke-width="1.4"/><path d="M 208.2 39.9 L 216.0 33.7 L 206.3 31.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="132.0" y1="74.2" x2="216.0" y2="92.6" stroke="#222222" stroke-width="1.4"/><path d="M 206.3 95.0 L 216.0 92.6 L 208.1 86.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="312.0" y1="33.1" x2="405.6" y2="53.3" stroke="#222222" stroke-width="1.4"/><path d="M 395.9 55.6 L 405.6 53.3 L 397.7 47.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="312.0" y1="93.2" x2="405.6" y2="73.6" stroke="#222222" stroke-width="1.4"/><path d="M 397.7 79.7 L 405.6 73.6 L 395.9 71.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</g>
+</svg>

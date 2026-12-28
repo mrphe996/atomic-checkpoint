@@ -504,7 +504,7 @@ input[type=email]{border:1.5px solid #C9D6E6;border-radius:14px;padding:10px 14p
 .planpts .planart{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--band,#F6F7FB);border-radius:9px;margin-top:-3px}.planpts .planart svg{width:24px;height:24px}
 .planpts .planart.dot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ink,#222)}.plan .btn{align-self:stretch;justify-content:center}
 details.faq{border-top:1px solid var(--line2);padding:10px 0}details.faq summary{font-weight:700;cursor:pointer}details.faq p{margin:6px 0 0}
-.legal{max-width:820px;margin:0 auto}.legal h2{font-size:20px;margin:18px 0 4px}
+.legal{width:100%;max-width:820px;margin:0 auto}.legal h2{font-size:20px;margin:18px 0 4px}
 .objline.btnrow{margin:8px 0 0}
 @media (max-width:700px){
   .topright{gap:6px}.topright a.btn.ghost[href="#parent"]{display:none}
@@ -628,7 +628,7 @@ div.steps{display:flex;gap:8px;margin-bottom:6px}
 @media (max-width:820px){
   .lp-hero-in{padding:40px 18px 36px;gap:30px}.lp-hero h1{font-size:40px}.lp-hero p{font-size:17px}
   .lp-head h2{font-size:30px}.lp-steps{max-width:none;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #DCE7F5;padding:12px}
-  .lp-step{min-width:150px;padding:10px}.lp-step small{display:none}.lp-panel{padding:18px}
+  .lp-step{min-width:max-content;padding:10px}.lp-step small{display:none}.lp-panel{padding:18px}
   .lp-kpis,.lp-hgrid{grid-template-columns:1fr}.lp-barrow{grid-template-columns:1fr 1fr 44px}.lp-hows h2{font-size:30px}
   .lp-hero-txt,.lp-levels,.lp-panel{flex-basis:100%}
 }
@@ -781,7 +781,7 @@ a.lbrow.srow2:hover{background:#F3F7FD}
 @keyframes drawin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 .lvtoast{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:91;background:var(--navy);color:#fff;border-radius:20px;padding:14px 22px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 0 #05162B;animation:xpup 4.2s ease-out forwards;pointer-events:none}
 .lvtoast b{font-family:Outfit,sans-serif;font-size:24px;color:var(--gold)}
-.xptoast{pointer-events:none}
+.toast,.xptoast{pointer-events:none}   /* a short message never takes the tap meant for the button under it */
 @media (max-width:640px){.pill.lvl .lvbar{display:none}.pill.lvl{padding:0 10px}.topright{gap:6px}.namechip>span:last-child{display:none}.dstats{flex-wrap:wrap}.lbrow.trow,.lbrow.srow2{grid-template-columns:40px 1fr;row-gap:4px}.lbrow.trow>span:nth-child(3),.lbrow.srow2>span:nth-child(3),.lbrow.srow2>span:nth-child(4){display:none}.stagecard{flex-wrap:wrap}}
 
 /* =====================================================================
@@ -954,7 +954,7 @@ input[type=text],input[type=password],input[type=number],input[type=email],selec
 .pcv-meta{font-size:9.5pt;color:#3E4558;margin:2mm 0 6mm}
 .pcv-ttl{display:flex;justify-content:space-between;align-items:flex-end;font:800 13pt Outfit,sans-serif;color:#0E1B3D;margin-bottom:2.5mm}
 .pgrid{width:100%;border-collapse:collapse;font-size:10.5pt}
-.pgrid td{border:1pt solid #0E1B3D;padding:3mm 4mm;vertical-align:middle}
+.pgrid td{border:1pt solid #0E1B3D;padding:3mm;vertical-align:middle}
 .pgrid td.k{font-weight:800;width:38mm;color:#0E1B3D}
 .pgrid .pre{font:600 13pt Outfit,sans-serif;color:#0E1B3D}
 .pboxes{display:inline-flex;gap:1.4mm}.pboxes i{width:6.2mm;height:7.5mm;border:1pt solid #6E86B8;display:inline-grid;place-items:center;font:700 10pt Outfit,sans-serif;font-style:normal;color:#0E1B3D}
@@ -971,7 +971,8 @@ input[type=text],input[type=password],input[type=number],input[type=email],selec
 .prun{display:flex;justify-content:space-between;font-size:8.5pt;color:#3E4558;border-bottom:.8pt solid #0E1B3D;padding-bottom:1.5mm;margin-bottom:4mm}
 .prun b{color:#0E1B3D}
 .pend{text-align:center;font:800 10pt Outfit,sans-serif;color:#0E1B3D;margin:4mm 0}
-@media print{.a4.paper4{border:0;box-shadow:none;height:297mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* a hair lower than the page: Safari counts a page in whole pixels, and an empty page came after every sheet (A4-BLANK-01) */
+@media print{.a4.paper4{border:0;box-shadow:none;height:296.8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{.xptoast,.lvtoast,.toast,.tocbtn{display:none!important}.ws .a4.paper4:last-child{break-after:auto;page-break-after:auto}.wrap{padding:0!important}.content{gap:0!important}#wsPages{margin:0}}
 .ansbox{display:flex;flex-direction:column;gap:18px}
 @media print{#wsAns{display:none!important}body.print-ans #wsPages{display:none!important}body.print-ans #wsAns{display:block!important}}
@@ -1066,7 +1067,7 @@ body.exam-mode #sub{position:sticky;top:0;z-index:40}
 .csteps li span{font-size:14.5px;color:#3A4B63;line-height:1.5}
 .cstep-art{width:110px;margin-bottom:6px}.cstep-art svg{width:100%;height:auto;display:block}
 /* course pictures: shared colours and slow loops */
-.ca-s{fill:var(--sc)}.ca-t{fill:color-mix(in srgb,var(--sc) 22%,#fff)}.ca-g{fill:#FFE555}.ca-w{fill:#fff}
+.ca-s{fill:var(--sc)}.ca-t{fill:#fff;fill:color-mix(in srgb,var(--sc) 22%,#fff)}.ca-g{fill:#FFE555}.ca-w{fill:#fff}
 .ca-i{stroke:#222;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .ca-grid{stroke:#D6DEE8;stroke-width:1;fill:none}
 .ca-s-line{fill:none;stroke:var(--sc);stroke-width:5;stroke-linecap:round}
@@ -1560,7 +1561,7 @@ body.focus-mode .toc,body.focus-mode .tocbtn,body.focus-mode .mainnav,body.focus
 .fchoices{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
 .froom .labroom{display:flex;flex-direction:column;gap:12px}
 @media (max-width:640px){.ftitle b{font-size:17px}.fgrown span:last-child{font-size:11px}.ffoot .btn.big{min-width:0;flex:1;padding:0 14px}}
-body.focus-mode .toast{z-index:950;top:auto!important;bottom:96px;left:50%;right:auto;transform:translateX(-50%);font-size:18px}
+body.focus-mode .toast{z-index:950;top:auto!important;bottom:96px;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:18px}   /* no translateX: the animation of a toast moves it, so it stood in the right half */
 
 .fhead{flex-wrap:wrap}
 .fwbtn.glow{animation:fglow 1.4s ease-in-out infinite}
@@ -1703,7 +1704,8 @@ select{max-width:100%}
 .field,.form>*,.authwrap>*,.card.narrow{min-width:0;max-width:100%}
 @media (max-width:640px){.top .btn,.topright .btn{white-space:nowrap}}
 @media (max-width:980px){.layout{align-items:stretch}.layout>.content{width:100%}}
-@media screen and (max-width:840px){.a4{zoom:var(--a4z,1)}}
+/* the sheet is drawn smaller, not zoomed: Safari keeps zoomed letters at 9 px, so the first page was cut and a worksheet printed from an iPhone had more pages (A4-ZOOM-01) */
+@media screen and (max-width:840px){.a4{flex:none;transform:scale(var(--a4z,1));transform-origin:50% 0;margin:0 calc(105mm*(var(--a4z,1) - 1)) calc(297mm*(var(--a4z,1) - 1))}}
 @media (max-width:400px){.top.guest .brand img{height:28px}.top.guest .topright{gap:4px}.top.guest .topright .btn.small{padding:0 9px;font-size:13px}}
 /* leaderboard rows: the learner cell is not the profile-picker card that shares the class name */
 .lbrow .who{flex-direction:row;width:auto;padding:0;border:0;background:none;border-radius:0;cursor:default;text-align:left}
@@ -1777,7 +1779,7 @@ a.stm-it:hover{background:var(--band)}
 .numprev{min-height:0}.numprev:empty{display:none}.numprev .katex{font-size:1.35em}
 .mkpad{display:grid;grid-template-columns:repeat(8,minmax(44px,1fr));gap:6px;padding:10px;border-radius:14px;background:#EEF2F8;border:1px solid #DCE3EE}
 .mkpad[hidden]{display:none}
-.mkey{min-height:44px;border-radius:9px;border:1px solid #C9D6EA;background:#fff;cursor:pointer;font:600 17px/1 Figtree,sans-serif;color:var(--ink);display:grid;place-items:center;padding:4px}
+.mkey{min-height:44px;border-radius:9px;border:1px solid #C9D6EA;background:#fff;cursor:pointer;font:600 17px/1 Figtree,sans-serif;color:var(--ink);display:grid;place-items:center;padding:4px;overflow-wrap:normal}
 .mkey:hover{background:#EAF1FC}.mkey:active{transform:translateY(1px)}
 .mkey.num{background:#fff}.mkey.op{background:#F7F9FD}.mkey.var{background:#FFF8E6;font-style:italic;font-family:KaTeX_Math,serif}
 .mkey.nav{background:#E6EBF3;font-size:14px}
@@ -1787,7 +1789,7 @@ a.stm-it:hover{background:var(--band)}
 .mathprev:not(.on){display:none}
 .mkgap{min-height:44px}
 .mathprev .mpv .katex{font-size:1.3em}
-@media (max-width:600px){.mkpad{grid-template-columns:repeat(8,1fr);gap:4px;padding:6px}.pcsheet .mkpad{grid-template-columns:repeat(4,1fr)}.mkey{min-height:40px;font-size:15px}}   /* the column of a paper is narrow: eight keys in a line were 18 px wide */
+@media (max-width:600px){.mkpad{grid-template-columns:repeat(8,1fr);gap:4px;padding:6px}.pcsheet .mkpad{grid-template-columns:repeat(4,1fr)}.mkey{min-height:40px;font-size:15px}.mkey[aria-label=clear]{font-size:12px;padding:4px 2px}.stepl .mkpad{margin-left:-26px}}   /* the column of a paper is narrow: eight keys in a line were 18 px wide */
 
 /* compact course switcher: only the stage being studied until "All stages" is opened */
 .stsw.compact .swlevel:not(.cur),.stsw.compact .sg:not(.cur){display:none}
@@ -1802,6 +1804,7 @@ a.stm-it:hover{background:var(--band)}
 @media (max-width:1500px) and (min-width:901px){.mainnav a,.mainnav .stm-btn{padding:8px 10px;font-size:14px}.mainnav{flex-wrap:nowrap;white-space:nowrap}}
 /* pre-reading card on phones */
 @media (max-width:600px){.readfirst{flex-direction:column;align-items:flex-start}.readfirst .rfico{display:none}}
+@media (min-width:601px) and (max-width:900px){.readfirst>#readLocked{flex:1}}   /* on an iPad the lock and the words about the book share the line */
 @media (max-width:900px){.stsw.bystage .sw,.stsw .swx{flex:1 1 100%}.stsw .sgrow{flex-direction:column}.sw .swp,.sw .swtag{display:inline-flex}.stsw.compact .swx{display:none}}
 @media (max-width:900px){.stsw .sgrow{flex-wrap:nowrap}.stsw.bystage .sw,.stsw .swx{flex:none;width:100%}.stsw .swlrow>.sg{min-width:0}}
 /* WYSIWYG maths field (mathtype.js field()) */
@@ -2207,7 +2210,6 @@ a.stm-pill:hover{box-shadow:inset 0 0 0 2px #222;background-color:inherit}
 .isle .isle-body{transition:transform .25s}
 .isle:hover .isle-body,.isle:focus-visible .isle-body{transform:translateY(-6px)}
 .isle:focus-visible rect{stroke:#0149AF;stroke-width:4}
-.isle.locked .isle-body{filter:grayscale(.6)}
 .isle-name{font:700 15px Outfit,Lexend,sans-serif;fill:#222}
 .isle-clu{font:700 18px Outfit,Lexend,sans-serif;fill:#222}
 .isle-tag{font:700 12px Lexend,sans-serif;fill:#FFE555}
@@ -2307,7 +2309,7 @@ body:has(.isle-sea){overflow-x:hidden}
 
 .isle-talk{font:500 15px Lexend,sans-serif;fill:#1E6B2A}.isle-i{font:800 14px Outfit,sans-serif;fill:#222}
 .isle-pic,.isle-peek{cursor:pointer;outline:none}.isle-pic:hover .isle-body,.isle-pic:focus-visible .isle-body{transform:translateY(-6px)}
-.isle-peek:hover rect,.isle-peek:focus-visible rect{fill:#FFF7CC}.isle-pic:focus-visible .isle-body{filter:drop-shadow(0 0 4px #0149AF)}
+.isle-peek:hover rect,.isle-peek:focus-visible rect{fill:#FFF7CC}.isle-pic:focus-visible~.isle-peek rect{stroke:#0149AF;stroke-width:5}
 .pkhead{display:flex;gap:12px;align-items:center}.pkpic{flex:none;background:var(--isle-bg,#8ED8EC);border-radius:12px;padding:4px}
 .pkh{margin:4px 0 6px;font-size:16px}.pklist{margin:0;padding-left:20px;display:grid;gap:4px}
 .pkwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -2516,13 +2518,16 @@ body:has(.isle-sea){overflow-x:hidden}
 .trbar{display:block;height:8px;border-radius:9px;background:#E6EBF2;overflow:hidden;margin:6px 0 2px}.trbar i{display:block;height:100%;background:#2EAD6B;border-radius:9px}
 .trnext{color:#5B6B80;line-height:1.35}.trok{color:#1E6B2A;font-weight:700}
 
-/* phones: tidier practice header, smaller video markers, the course host above its words, a shorter listening panel */
-@media (max-width:640px){
-  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 auto;justify-content:center}
-  .track .mk{width:14px;height:14px;margin-left:-7px;top:-2px;border-width:2px}
+/* phones and an iPad held upright: the course host above its words (beside them they lay over the face) */
+@media (max-width:900px){
   .chost-bub{position:relative;left:auto;top:auto;max-width:none;margin-top:6px;order:2}
   .chost-bub::after{bottom:auto;top:-11px;transform:rotate(225deg)}
   .chost{display:flex;flex-direction:column}.chost-who{position:absolute;inset:0 18% 30%}
+}
+/* phones: tidier practice header, smaller video markers, a shorter listening panel */
+@media (max-width:640px){
+  .fhead .fwbtn,.fhead .fexit{margin-left:0;flex:1 1 auto;justify-content:center}
+  .track .mk{width:14px;height:14px;margin-left:-7px;top:-2px;border-width:2px}
   .lstn-steps{display:none}.lstn-top{align-items:flex-start}.lstn-meta p{margin-bottom:0}
 }
 @media (max-width:380px){.track .mk{width:10px;height:10px;margin-left:-5px;top:0}}
@@ -2539,8 +2544,8 @@ body:has(.isle-sea){overflow-x:hidden}
 .pl-lowp{color:#B4471F}
 /* show your working (steps questions) */
 .stepsbox{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border:1.5px solid #D5DEEA;border-radius:12px;background:#FAFCFF}
-.stepl{margin:0;padding-left:26px}.stepl li+li{margin-top:8px}   /* no grid: Safari draws no numbers on the lines of a grid */
-.stepl li::marker{color:#6B7A90;font-weight:700}
+.stepl{margin:0;padding-left:26px;list-style:none;counter-reset:line}.stepl li{position:relative;counter-increment:line}.stepl li+li{margin-top:8px}
+.stepl li::before{content:counter(line) ".";position:absolute;right:calc(100% + 7px);top:16px;white-space:nowrap;color:#6B7A90;font-weight:700}   /* not the number of the list itself: Safari puts that into the box to type in and cuts it off */
 .stepadd{justify-self:start}
 .stepr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .stepr select{max-width:100%}
@@ -2692,12 +2697,12 @@ body:has(.isle-sea){overflow-x:hidden}
 .isle-chips .cu-t{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
 /* every pop-up box: a close X in the corner, and the box scrolls instead of running off the screen */
-.modal{position:relative;max-height:calc(100vh - 32px);overflow:auto}
+.modal{position:relative;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}   /* dvh: what an iPhone shows beside its address bar; older ones keep the line before (IOS-BAR-01) */
 .modal h3{padding-right:40px}
 button.mclose{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1.5px solid #D5DAE1;background:#fff;color:#222;font:700 16px/1 Lexend,sans-serif;cursor:pointer;display:grid;place-items:center}
 button.mclose:hover{border-color:#222}button.mclose:focus-visible{outline:3px solid #0149AF;outline-offset:2px}
 .modal>.mclose{position:sticky;float:right;top:0;margin:-12px -12px 0 0}
-.rpbox,.storybox{position:relative}.storybox{max-height:calc(100vh - 32px);overflow:auto}
+.rpbox,.storybox{position:relative}.storybox{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
 
 /* ---------- phones: header logo, home picker, demo steps, unit cards ---------- */
 .brand picture{display:block}
@@ -2710,7 +2715,7 @@ button.mclose:hover{border-color:#222}button.mclose:focus-visible{outline:3px so
   .lp-body{min-height:0}
   .lp-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding:10px}
   .lp-step{min-width:0;flex-direction:column;gap:4px;padding:8px 4px;text-align:center;font-size:12px}
-  .lp-step br{display:none}.lp-step .lp-dot{width:28px;height:28px;font-size:13px}
+  .lp-step br{display:none}.lp-step b{font-size:12px}.lp-step .lp-dot{width:28px;height:28px;font-size:13px}
   .lp-panel{padding:14px}
   #lpUnits .lp-ugrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #lpUnits .lp-unit{padding:12px;gap:6px}
@@ -2793,7 +2798,7 @@ body.exam-mode .tddock{display:none}
 body:has(.xp-bench) .top{position:static}
 .xp-play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:12px;overflow-anchor:none}   /* no anchor: the page scrolled by itself, away under the finger, whenever the message beside the bench got longer */
 .xp-grid{display:contents}
-.xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:min(100vh - 16px,(100vw - 240px)/1.6)}   /* 170 px are left for the message */
+.xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:min(100vh - 16px,(100vw - 240px)/1.6);height:min(100dvh - 16px,(100vw - 240px)/1.6)}   /* 170 px are left for the message */
 .xp-msg{grid-area:1/2}.xp-missions{grid-area:2/2;margin:0}.xp-side,.xp-pass{grid-column:1/-1}
 }
 .xp-lbl{font-size:16px;font-weight:700}.xp-lbl2{font-size:13px;font-weight:700}.xp-sm{font-size:14px;font-weight:700}.xp-sm2{font-size:12px}
@@ -3172,7 +3177,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 /* Progress Check exam tools */
 .pcdrawer{position:fixed;right:24px;top:140px;max-height:calc(100vh - 236px);width:min(760px,calc(100vw - 48px));overflow:auto;z-index:60;background:#fff;border:2px solid #222;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .pcdrawer[hidden]{display:none}
-.pcdhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pcdhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;position:sticky;top:0;z-index:3;background:#fff}   /* Close stays in sight below in a long drawer */
 .pcsave{display:inline-block;margin-top:8px;padding:4px 10px;border:1.5px solid #CACACA;border-radius:99px;background:#fff;font:600 13px Lexend,sans-serif;color:#555;cursor:pointer}
 .pcsave.on{background:#FFF7CC;border-color:#E0A800;color:#222}
 .pcpick{position:absolute;z-index:70}
@@ -3189,7 +3194,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ptel.mini{display:inline-block;width:14px;height:14px;min-height:14px;padding:0;cursor:default}
 .f-alkali{background:#FFD9D9}.f-alkaline{background:#FFE7C2}.f-transition{background:#FFF4B8}.f-lanthanoid{background:#F7DDF6}.f-actinoid{background:#E7D9FB}
 .f-metal{background:#E2E5EA}.f-metalloid{background:#D6F1EA}.f-nonmetal{background:#DFF5D6}.f-halogen{background:#BFE8F7}.f-noble{background:#E9E3FA}
-.ptbar{margin:0 0 6px}.pcdrawer .ptinfo{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 -14px #fff}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
+.ptbar{margin:0 0 14px}.pcdrawer .ptinfo{position:sticky;top:48px;z-index:2;background:#fff;box-shadow:0 -14px #fff}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
 .ptbig{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid #222;border-radius:8px;font-size:22px}
 .ptkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#444;margin:8px 0 0}.ptkey span{display:inline-flex;align-items:center;gap:5px}
 .pcdrawer.pcdpt{width:min(1040px,calc(100vw - 48px))}
@@ -3282,6 +3287,9 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pctable th,.pctable td{border:0;border-right:1px solid #E4E4E4;border-bottom:1px solid #E4E4E4}.pctable th{background:#FFE555}
 .eng .pctable td+td{text-align:left}.lpic.tap{cursor:pointer}.lpic.tap:active{transform:scale(.96)}.pcsay{margin:0 0 8px;justify-self:start;width:auto}.pctable tr:last-child td{border-bottom:0}.pctable th:last-child,.pctable td:last-child{border-right:0}
 .pcfig img{border:1.5px solid #E4E4E4;border-radius:14px;padding:10px;background:#fff}
+/* Checkpoint papers: drawings up to 560 px wide keep their size; the options of a choice in print; the answer as a drawing */
+.pcsheet.cp .pcfig img{max-width:min(100%,582px)}.pcsol img{max-width:min(100%,440px)}
+.pcopts{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}.pcopts b{display:inline-grid;place-items:center;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;margin-right:6px;font-size:13px}
 .pcpart{padding:12px 14px;margin-top:6px;border-radius:14px;transition:background .2s}
 .pcpart:focus-within{background:#F7FBFF;box-shadow:inset 0 0 0 1.5px #E3F5FA}
 .pcpl{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:#E3F5FA;font:700 14px Lexend,sans-serif}
@@ -3378,6 +3386,8 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
   body.pc-print .pcprint.eng .pcq{break-inside:auto;display:block;position:relative;padding-left:34px}body.pc-print .pcprint.eng .pcq>.pcqn{position:absolute;left:0;top:18px}body.pc-print .pcprint.eng .pcpart{break-inside:avoid}body.pc-print .pcprint.eng .pctotal{break-before:avoid}body.pc-print .pcprint.eng .pclead,body.pc-print .pcprint.eng .pclead p{break-after:avoid}   /* a reading text with its questions is longer than a page */
   body.pc-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Safari keeps nothing together inside a flex or grid box: pictures and lines were cut in half at the end of a sheet. Only Safari knows hanging-punctuation, Chrome keeps its own layout (PRINT-SAFARI-01) */
+@supports (hanging-punctuation:first){@media print{body.pc-print .pcsheet,body.pc-print .pcq,body.pc-print .pcqbody{display:block}body.pc-print .pcq{position:relative;padding-left:40px}body.pc-print .pcq>.pcqn{position:absolute;left:0;top:18px}body.pc-print .pcqbody>*+*{margin-top:12px}body.pc-print .pcpart{break-inside:avoid}}}
 .pcpfoot{flex-wrap:wrap}.pcdls{display:flex;gap:6px;width:100%;order:3;margin-top:2px}
 .pcdlb{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1.5px solid #222;border-radius:99px;font:600 12px Lexend,sans-serif;color:#222;text-decoration:none;background:#fff}
 .pcdlb:hover{background:#FFF7CC}.pcdlb.off{border-color:#CACACA;color:#888}
@@ -3475,7 +3485,11 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .childgate .gatelist{display:flex;flex-direction:column;gap:8px;padding-inline-start:22px}.childgate .lex{font-size:20px}
 .choicelog{font-size:13.5px;max-height:320px;overflow:auto}
 .legaltab{border-collapse:collapse;width:100%;font-size:14.5px}.legaltab th,.legaltab td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.legaltab th{font-weight:600}
-@media(max-width:640px){.legaltab{font-size:13px}.legaltab th,.legaltab td{padding:6px 7px;overflow-wrap:anywhere}.btn:has(>.bien){flex-direction:column;gap:0}.btn .bien{margin:0}}
+@media(max-width:640px){.legaltab{font-size:13px}.legaltab th,.legaltab td{padding:6px 7px;overflow-wrap:break-word}}
+@media(max-width:900px){.btn:has(>.bien){flex-direction:column;gap:0}.btn .bien{margin:0}}
+.tp-room .gstart .tp-play svg{width:min(26vw,108px);height:min(26vw,108px)}   /* the drawing was wider than this smaller start button (tap.css) and hung out of it */
+/* an iPhone enlarges the whole page when a box with letters under 16 px is tapped (IOS-BOX-01) */
+@media (max-width:640px),(max-height:480px){input,select,textarea,.qbsearch input,.qbsel select,.wtext textarea,.tsearch input,.langpill select,.pcfsel select,.lp-pf select,.ctl input,.orgform input,.orgform input[type],.orgform select,#orgAddNames,#orgReqMsg{font-size:max(16px,1em)}}
 .ordertab th{width:38%}.orderbox{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}.orderbox h3{margin:0}
 .orderlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}.orderlist li{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 .contract h1.part{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}

@@ -14,6 +14,7 @@ HERE = os.path.dirname(__file__)
 ROOT = os.path.join(HERE, '..', 'web', 'content')
 SRC = os.path.join(HERE, '..', 'content', 'authoring', 'science_primary_reasoning')
 THINK = '💡 Think'
+sys.path.insert(0, os.path.join(HERE, '..', 'content', 'authoring')); from film_why import PRACTICE, follow   # the three sentences after a typed explanation
 
 def num(x):
     f = float(x); return int(f) if f == int(f) else f
@@ -75,6 +76,8 @@ def main():
             s = next(x for x in d['sections'] if x['id'] == L['sid']); pre = re.match(r'(p\du\d+s\d+)r', s['req'][0]['id']).group(1)
             assert len(L['new']) == 2, L; assert L['obj'] in s['objs'], (L['file'], L['sid'], s['objs'])
             new = [{'id': f'{pre}r{9 + i:02d}', **{k: v for k, v in q.items() if k != '_t'}} for i, q in enumerate(L['new'])]; ids = {q['id'] for q in new}
+            for q in new:
+                if q['id'] in PRACTICE: q['follow'] = follow(q['id'])
             if not ids & {q['id'] for q in s['req']}:
                 out = choose(s); moved = [q for q in s['req'] if q['id'] in out]
                 s['req'] = [q for q in s['req'] if q['id'] not in out] + new; s['prac'] += moved

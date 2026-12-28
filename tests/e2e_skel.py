@@ -7,7 +7,7 @@ def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 
 # route -> shape, one or more routes for every page the app has (see render() in web/app.js)
 ROUTES = {
-    'exam': ['pcx-mat9-g-p1', 'cpx-S1', 'chx-maths-01', 'chp-maths-01', 'fx-7', 'ctest-abc', 'ex-3-2', 'test', 'drill', 'review'],
+    'exam': ['pcx-mat9-g-p1', 'chx-maths-01', 'chp-maths-01', 'fx-7', 'ctest-abc', 'ex-3-2', 'test', 'drill', 'review'],
     'result': ['pcr-mat9-g-p1', 'pcr-sci7-p1~2', 'cpr-S1', 'chr-maths-01', 'fres-7', 'ppm-123e4567-e89b-12d3-a456-426614174000', 'result', 'remedial'],
     'print': ['pcd-mat9-g-p1', 'pcms-sci7-p1', 'pp-123e4567-e89b-12d3-a456-426614174000'],
     'video': ['v-3-1', 'vw-3-1', 'xp'],

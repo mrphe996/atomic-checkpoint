@@ -78,9 +78,9 @@
   // admin changes (edited or withdrawn questions) are applied to the built content as it loads
   function applyRows(pack, rows) { try { if (!rows || !rows.length) return pack; const ov = {}; rows.forEach(r => { ov[r.question_id] = { hidden: r.hidden, patch: r.patch }; }); return GradeCore.applyOverrides(pack, ov); } catch (e) { return pack; } }
   async function withOv(unit, pack) { try { return applyRows(pack, await Backend.contentOverrides(unit)); } catch (e) { return pack; } }
-  async function dropCache() { for (const k of Object.keys(CACHE)) delete CACHE[k]; FINAL = null; CP = null; if (UNO) { try { await loadUnit(UNO); } catch (e) { } } }
+  async function dropCache() { for (const k of Object.keys(CACHE)) delete CACHE[k]; FINAL = null; if (UNO) { try { await loadUnit(UNO); } catch (e) { } } }
   const cached = n => CACHE[n] || null;
-  let FINAL = null, CP = null;
+  let FINAL = null;
   async function loadFinal() { if (!FINAL) { const r = await fetch(`content/stage${STAGE}-final.json`); FINAL = r.ok ? await withOv(`stage${STAGE}-final`, await r.json()) : null; } return FINAL; }
   const unitReady = n => !!((INDEX && INDEX.units.find(u => u.n === n)) || {}).ready;
   // open another unit: every unit is open at any time (no need to finish the one before)
@@ -95,7 +95,7 @@
   }
   async function switchStage(g) {
     if (!STAGES.includes(g)) throw new Error('stage'); if (stageLocked(g)) throw new Error('locked'); if (g === STAGE && INDEX && C) return C;
-    flush(); STAGE = g; INDEX = null; C = null; FINAL = null; CP = null; for (const k of Object.keys(CACHE)) delete CACHE[k];
+    flush(); STAGE = g; INDEX = null; C = null; FINAL = null; for (const k of Object.keys(CACHE)) delete CACHE[k];
     try { localStorage.setItem('atomic.stage', String(g)); sessionStorage.removeItem('atomic.unit'); } catch (e) { }
     await loadIndex(); await loadUnit((INDEX.units.find(u => u.ready) || { n: 1 }).n);
     if (S.guest) startGuest(); else if (S.current) await selectLearner(S.current);
@@ -269,7 +269,7 @@
      A learner studies ONE stage level (learners.stage = 1–9) and opens only the courses they bought for it:
      Science (key N), Mathematics (10 + N), ESL (20 + N), one by one or as the whole-stage bundle.
      Another level opens only after MOVE_ON % of the practice and Unit Tests of the current level are done (the server checks the tests). */
-  const MOVE_ON = 70;
+  const MOVE_ON = TestRules.MOVE_ON;
   const levelOf = g => g % 10;
   const subjectKeys = lv => [lv, 10 + lv, 20 + lv].filter(k => STAGES.includes(k));
   const learnerStage = () => { const st = cur(); return (st && st.learner && st.learner.stage) || 7; };
@@ -311,11 +311,11 @@
     return { stars: (lessons ? 1 : 0) + (r ? 1 : 0) + (r && r.pct >= 80 ? 1 : 0), lessons: !!lessons, test: r ? r.pct : null, done: (u.sections || []).filter(s => (sv[s.id] || {}).completed).map(s => s.id) };
   }
   async function levelProgress(lv) {
-    lv = lv || learnerStage(); const keys = myCourses().filter(k => levelOf(k) === lv); if (!keys.length) return { lessons: 0, practice: 0, tests: 0, ready: false, keys };
+    lv = lv || learnerStage(); const keys = myCourses().filter(k => levelOf(k) === lv); if (!keys.length) return { lessons: 0, practice: 0, tests: 0, ready: false, left: { practice: 0, tests: 0 }, keys };
     let secs = 0, done = 0, units = 0, passed = 0, qs = 0, qd = 0;
     for (const k of keys) { const p = await courseProgress(k); secs += p.secs; done += p.done; units += p.units; passed += p.passed; qs += p.qs; qd += p.qd; }
-    const lessons = secs ? Math.round(done / secs * 100) : 0, practice = qs ? Math.min(100, Math.round(qd / qs * 100)) : 0, tests = units ? Math.round(passed / units * 100) : 0;
-    return { lessons, practice, tests, ready: practice >= MOVE_ON && tests >= MOVE_ON, keys };
+    const p = TestRules.moveOn(qd, qs), t = TestRules.moveOn(passed, units);
+    return { lessons: secs ? Math.round(done / secs * 100) : 0, practice: p.pct, tests: t.pct, ready: p.ok && t.ok, left: { practice: p.left, tests: t.left }, keys };
   }
   // may the learner buy course g? the same level: always; another level: only when the current level is MOVE_ON % done
   async function canBuy(g) { if (S.guest || orgStudent()) return false; if (S.tester || S.multiStage || isAdminMe(S.me)) return true; if (stageLocked(g)) return false; if (!myCourses().length) return true; if (levelOf(g) === learnerStage()) return true; return (await levelProgress()).ready; }
@@ -340,13 +340,6 @@
   }
 
   /* ---------- end-of-year exam ---------- */
-  // Checkpoint-format practice papers (Camday papers in the format of Cambridge 0893/01 and 0893/02)
-  async function loadCp() { if (INDEX && !INDEX.cp) return null; if (!CP) { const r = await fetch(`content/stage${STAGE}-cp.json`); CP = r.ok ? await withOv(`stage${STAGE}-cp`, await r.json()) : null; } return CP; }
-  async function refreshCp() { const st = cur(); if (!st || S.guest) { S.cpAttempts = []; return []; } S.cpAttempts = await Backend.attempts(st.id, `stage${STAGE}-cp`); return S.cpAttempts; }
-  async function submitCp(form, answers, clientKey, meta) {
-    const st = cur(); const r = await Backend.submitTest({ learnerId: st.id, unit: `stage${STAGE}-cp`, form, answers, clientKey, meta });
-    await refreshCp(); st.solutions = Object.assign(st.solutions || {}, r.solutions); return r;
-  }
   async function refreshFinal() { const st = cur(); if (!st || S.guest) { S.finalAttempts = []; return []; } S.finalAttempts = await Backend.attempts(st.id, `stage${STAGE}-final`); return S.finalAttempts; }
   const finalPassed = () => (S.finalAttempts || []).some(a => a.status === 'final' && a.passed);
   async function submitFinal(form, answers, clientKey, meta) {
@@ -483,7 +476,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, PREVIEW, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, loadCp, refreshCp, dropCache, withOv, submitCp, activity,
+    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, FREE_UNIT, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,

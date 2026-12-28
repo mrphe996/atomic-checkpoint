@@ -39,8 +39,8 @@ DROP = {"14.1": ["s9u14s1p06", "s9u14s1p07"], "14.2": ["s9u14s2p05", "s9u14s2p08
 
 REPLACE = {
  "s9u14s1r07": {"id": "s9u14s1r07", "type": "mcq", "prompt": "In 2021, scientists reported evidence from rock drilled out of the Chicxulub crater. What did they find?", "diff": "H", "obj": "O1", "skill": "Knowledge",
-                "options": [{"t": "A living dinosaur", "ok": False, "fb": _wrong}, {"t": "The asteroid itself, still whole", "ok": False, "fb": _wrong},
-                            {"t": "Asteroid dust, rich in the metal iridium, inside the crater", "ok": True, "fb": "Correct – the iridium-rich dust matches the layer found all over the world."}, {"t": "Fossils of modern birds", "ok": False, "fb": _wrong}], "hint": "", "reason": ""},
+                "options": [{"t": "Dinosaur bones that were burned by the impact", "ok": False, "fb": _wrong}, {"t": "The asteroid itself, still whole, under the floor of the crater", "ok": False, "fb": _wrong},
+                            {"t": "Asteroid dust, rich in the metal iridium, inside the crater", "ok": True, "fb": "Correct – the iridium-rich dust matches the layer found all over the world."}, {"t": "Fossils of modern birds that lived near the crater", "ok": False, "fb": _wrong}], "hint": "", "reason": ""},
 }
 
 NEW_PRAC = {
@@ -49,14 +49,14 @@ NEW_PRAC = {
   ex("s9u14s1p22", "H", "O1", "Use the graph. Describe the pattern and explain it.",
      [("the higher the drop, the wider the crater", ["higher.{0,40}(wider|bigger|larger)|(wider|bigger|larger).{0,40}higher|increases"]), ("a higher drop means a faster impact with more kinetic energy", ["faster|kinetic|energy"])],
      "The higher the drop, the wider the crater. A marble dropped from higher is moving faster when it hits, so it has more kinetic energy to push the flour aside.", fig=CRATER, skill="Data"),
-  mc("s9u14s1p23", "H", "O1", "Why is the marble-and-flour test only a model of an asteroid impact?", "A real asteroid is far bigger and faster, and its impact releases heat and dust into the air",
-     [("Marbles are not round", "They are round – think about speed and size."), ("Flour is heavier than rock", "Not true."), ("Asteroids never hit Earth", "They do.")], skill="Evaluation"),
+  mc("s9u14s1p23", "H", "O1", "Why is the marble-and-flour test only a model of an asteroid impact?", "A real asteroid is far bigger and faster, and it releases heat and dust",
+     [("Marbles are not round, so they cannot make a round crater", "They are round – think about speed and size."), ("Flour is heavier than rock, and the craters in it are smaller than real ones", "Not true."), ("Asteroids do not hit Earth, so there is no real impact to compare it with", "They do.")], skill="Evaluation"),
  ],
  "14.2": [
-  nm("s9u14s2p21", "H", "O2", "Use the NASA chart. How many times denser is Earth than the Moon? Give your answer to one decimal place.", 1.6, "", tol=0.05, fig=DENS, skill="Data"),
+  nm("s9u14s2p21", "H", "O2", "Use the NASA chart. How many times denser is Earth than the Moon? Give your answer to one decimal place.", 1.6, "", tol=0.05, fig={"kind": "barchart", "labels": ["Earth: 5.51", "Moon: 3.34"], "values": [5.51, 3.34], "ymax": 6, "step": 1, "ylabel": "Mean density (g/cm³)"}, skill="Data"),
   ex("s9u14s2p22", "H", "O2", "Iron has a density of about 7.9 g/cm³ and rock about 3 g/cm³. Use these values and the chart to explain why scientists think the Moon has only a small iron core.",
      [("the Moon's density (3.34) is close to that of rock", ["close to.{0,20}rock|rock|3\\.34|similar"]), ("so it cannot contain much dense iron; Earth (5.51) has a large iron core", ["iron|5\\.51|not much|little|small"])],
-     "The Moon's density of 3.34 g/cm³ is close to the density of rock, so it cannot contain much iron, which is far denser. Earth's density of 5.51 g/cm³ is much higher because it has a large iron core.", fig=DENS, skill="Data"),
+     "The Moon's density of 3.34 g/cm³ is close to the density of rock, so it cannot contain much iron, which is far denser. Earth's density of 5.51 g/cm³ is much higher because it has a large iron core.", fig={"kind": "barchart", "labels": ["Earth: 5.51", "Moon: 3.34"], "values": [5.51, 3.34], "ymax": 6, "step": 1, "ylabel": "Mean density (g/cm³)"}, skill="Data"),
  ],
  "14.3": [
   gd("s9u14s3p21", "M", "O3", "Stellar nursery or the remains of an exploded star?", ["Type"],

@@ -83,7 +83,7 @@ READ["8.2"] = L(
     I("Real life: alkalis at home",
       "Four alkaline products and what they do:",
       fig=CARD("Alkalis at home", [{"t": "Toothpaste", "d": "mildly alkaline: neutralises acid made by mouth bacteria"}, {"t": "Soap", "d": "alkaline: helps lift grease off skin"},
-                                   {"t": "Oven cleaner", "d": "sodium hydroxide: breaks down burnt grease – corrosive, wear gloves", "ok": False},
+                                   {"t": "Oven cleaner", "d": "sodium hydroxide: breaks down burnt grease – corrosive, wear gloves"},
                                    {"t": "Antacid tablets", "d": "neutralise extra stomach acid"}], 4)),
     Y("Litmus test",
       mcq("s7u08r21", "Red litmus paper is dipped into a floor cleaner containing ammonia. What happens?",

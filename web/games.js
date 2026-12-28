@@ -66,7 +66,7 @@ window.Games = (function () {
   function say(text, file) {
     if (!Snd.voice) return;
     try { if (curAudio) { curAudio.pause(); curAudio = null; } window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { }
-    if (file) { curAudio = new Audio(file); curAudio.play().catch(() => speak(text)); return; }
+    if (file) { curAudio = Primary.voice(file); curAudio.play().catch(() => speak(text)); return; }
     speak(text);
   }
   function speak(text) { try { const ss = window.speechSynthesis; if (!ss) return; const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.85; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; ss.speak(u); } catch (e) { } }
@@ -126,7 +126,7 @@ window.Games = (function () {
 .gw .shake{animation:gsh .35s}@keyframes gsh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .gsky{height:min(460px,calc(100vh - 330px));min-height:320px;background:linear-gradient(#8FD3FF,#D9F1FF)}
 .gbal{position:absolute;width:118px;height:140px;cursor:pointer;display:flex;align-items:flex-start;justify-content:center;border:0;background:none;padding:0}
-.gbal span{display:flex;align-items:center;justify-content:center;width:112px;height:126px;border-radius:50% 50% 46% 46%;color:#fff;font:800 16px Outfit,Figtree,system-ui,sans-serif;text-align:center;padding:10px;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);word-break:break-word;line-height:1.1}
+.gbal span{display:flex;align-items:center;justify-content:center;width:112px;height:126px;border-radius:50% 50% 46% 46%;color:#fff;font:800 16px Outfit,Figtree,system-ui,sans-serif;text-align:center;padding:10px;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);line-height:1.1}
 .gbal:after{content:'';position:absolute;left:58px;top:124px;width:2px;height:30px;background:#7A8699}
 .gbal.popped span{animation:gpop .25s forwards}@keyframes gpop{to{transform:scale(1.6);opacity:0}}
 .gmem{display:grid;gap:10px;padding:10px;background:#E9F6EE}
@@ -134,7 +134,7 @@ window.Games = (function () {
 .gmc .in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}.gmc.open .in,.gmc.done .in{transform:rotateY(180deg)}
 .gmc .fa,.gmc .fb{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:6px;text-align:center}
 .gmc .fa{background:linear-gradient(135deg,#1F9D5C,#16794A);color:#fff;font-size:30px;box-shadow:0 4px 0 #0F5C38}
-.gmc .fb{background:#fff;color:#0E2A52;transform:rotateY(180deg);font-weight:800;font-size:15px;line-height:1.15;box-shadow:0 4px 0 #B7C6DA;flex-direction:column;gap:2px}
+.gmc .fb{background:#fff;color:#0E2A52;transform:rotateY(180deg);font-weight:800;font-size:15px;line-height:1.15;box-shadow:0 4px 0 #B7C6DA;flex-direction:column;gap:2px;margin:0;animation:none}
 .gmc .fb b{font-size:28px}.gmc .fb small{font-weight:600;font-size:12px}.gmc.done .fb{background:#DDF5E6;box-shadow:0 4px 0 #7BC79A}
 .gsp{padding:18px;background:#EEF4FD;min-height:330px;display:flex;flex-direction:column;gap:18px;align-items:center}
 .gslots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.gslot{width:40px;height:50px;border-radius:10px;background:#fff;border:3px solid #9DB8D9;display:flex;align-items:center;justify-content:center;font:900 26px Outfit,Figtree,system-ui,sans-serif;color:#0E2A52;text-transform:lowercase}
@@ -144,7 +144,7 @@ window.Games = (function () {
 .gholes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:linear-gradient(#7CCB6B,#4FAE52);min-height:400px}
 .ghole{position:relative;height:118px;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 80%,#3A2716 0 45%,transparent 46%);overflow:hidden;border:0;padding:0;cursor:pointer}
 .gmole{position:absolute;left:8%;right:8%;bottom:-100%;height:92%;border-radius:46% 46% 12% 12%;background:#9C6B43;transition:bottom .18s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;color:#fff;font:800 14px Outfit,Figtree,system-ui,sans-serif;text-align:center}
-.gmole:before{content:'• •';display:block;font-size:20px;line-height:1;margin-bottom:2px}.gmole b{font-family:Outfit,sans-serif;background:#fff;color:#0E2A52;border-radius:8px;padding:2px 6px;font-size:14px;line-height:1.15;max-width:96%;word-break:break-word}
+.gmole:before{content:'• •';display:block;font-size:20px;line-height:1;margin-bottom:2px}.gmole b{font-family:Outfit,sans-serif;background:#fff;color:#0E2A52;border-radius:8px;padding:2px 6px;font-size:14px;line-height:1.15;max-width:96%}
 .ghole.up .gmole{bottom:0}.ghole.hit .gmole{background:#4BB46B}.ghole.bad .gmole{background:#C93A3A}
 .gres{text-align:center;padding:24px 18px}.gres h3{font-size:30px;margin:6px 0;color:#0E2A52}.gres .big{font-size:56px}
 .gxp{height:16px;border-radius:9px;background:#E3EAF5;overflow:hidden;margin:6px 0}.gxp i{display:block;height:100%;background:linear-gradient(90deg,#FFB800,#FFD25A);transition:width 1.2s ease}
@@ -152,12 +152,14 @@ window.Games = (function () {
 .ghub .gsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.ghub .chip{border:2px solid #D3E0F4;background:#fff;border-radius:999px;padding:6px 14px;font:700 15px Figtree;cursor:pointer;color:#1C2A3A}.ghub .chip.on{background:#0149AF;border-color:#0149AF;color:#fff}
 .ghub .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
 .ghub .gg{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;text-decoration:none;color:#fff;background:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
-.ghub .gg:hover{transform:translateY(-3px)}.ghub .gg .gi{font-size:44px;line-height:1}.ghub .gg b{font:800 22px Outfit,Figtree,system-ui,sans-serif}.ghub .gg span{font-size:14px;opacity:.95}.ghub .gg small{font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.ghub .gg:hover{transform:translateY(-3px)}.ghub .gg .gi{font-size:44px;line-height:1}.ghub .gg b{font:800 22px Outfit,Figtree,system-ui,sans-serif}.ghub .gg>span{font-size:14px;opacity:.95}.ghub .gg small{font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;align-self:flex-start}
 .ghub .gplayer{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ghub .glv{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#FFD25A,#FFB800);display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 30px Outfit,Figtree,system-ui,sans-serif;color:#5A3D00;box-shadow:0 5px 0 #C48A2C}
 .ghub .glv small{font-size:11px;letter-spacing:.08em}.ghub .gpx{flex:1;min-width:220px}
-@media (max-width:520px){.gw{padding:12px;border-radius:20px}.gw .gtop h2{font-size:19px}.gw .gbtn{padding:8px 11px;font-size:13px}.gbal{width:96px}.gbal span{width:92px;height:110px;font-size:14px}.gslot{width:32px;height:44px;font-size:22px}.gtile{width:44px;height:50px}}
+@media (max-width:520px){.gw{padding:12px;border-radius:20px}.gw .gtop h2{font-size:19px}.gw .gbtn{padding:8px 11px;font-size:13px}.gbal{width:96px}.gbal span{width:92px;height:110px;font-size:14px}.gslot{width:32px;height:44px;font-size:22px}.gtile{width:44px;height:50px}.gmem{grid-template-columns:repeat(3,1fr)!important}.gmc .fb b{font-size:20px}.gmole{left:0;right:0}}
 .gconf{position:fixed;inset:0;pointer-events:none;z-index:99}.gconf i{position:absolute;top:-10px;width:10px;height:14px;animation:gcf 1.6s linear forwards}@keyframes gcf{to{transform:translateY(105vh) rotate(720deg)}}`;
   function styles() { if (!document.getElementById('gamesCss')) document.head.append(h('style', { id: 'gamesCss' }, CSS)); }
+  // a word stays whole: its letters get smaller until it fits the card, the mole or the balloon (GAME-WORDS-01)
+  const fitText = (t, s, box = t) => { t.style.fontSize = s + 'px'; while (s > 9 && (box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight)) t.style.fontSize = --s + 'px'; };
   function confetti() { const c = h('div', { class: 'gconf' }); const cols = ['#FFD25A', '#E2463A', '#2FA8F5', '#1F9D5C', '#7A4BD1']; for (let i = 0; i < 70; i++) c.append(h('i', { style: `left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * 0.6}s` })); document.body.append(c); setTimeout(() => c.remove(), 2600); }
 
   /* ---------- running game bookkeeping ---------- */
@@ -319,7 +321,7 @@ window.Games = (function () {
       const W = sky.clientWidth || 560, k = R.opts.length, slot = (W - 20) / k;
       R.opts.forEach((w, i) => { const b = h('button', { type: 'button', class: 'gbal', 'aria-label': w.w, 'data-w': w.id }, h('span', { style: `background:${COL[(i + n) % COL.length]}` }, w.w));
         const o = { el: b, w, x: 10 + slot * i + (slot - 118) / 2 + (Math.random() - 0.5) * 10, y: 330 + Math.random() * 110, v: (38 + 9 * A.L) * (0.8 + Math.random() * 0.4), ph: Math.random() * 6, gone: false };
-        b.addEventListener('pointerdown', e => { e.preventDefault(); hit(o); }); sky.append(b); bs.push(o); });
+        b.addEventListener('pointerdown', e => { e.preventDefault(); hit(o); }); sky.append(b); bs.push(o); fitText(b.firstChild, 16); });
     }
     function hit(o) {
       if (over || o.gone) return; A.sfx('pop'); o.gone = true; o.el.classList.add('popped');
@@ -348,8 +350,9 @@ window.Games = (function () {
     const prompt = () => { const p = document.getElementById('gPrompt'); if (p) { p.innerHTML = ''; p.append(h('span', {}, `Match each word with its meaning · ⏱ ${left}s`)); } };
     prompt(); A.progress(0, pairs);
     cards.forEach((cd, i) => { const b = h('button', { type: 'button', class: 'gmc', id: 'gCard' + i, 'aria-label': 'Card ' + (i + 1), 'data-w': cd.w.id, 'data-side': cd.side },
-      h('div', { class: 'in' }, h('div', { class: 'fa' }, '★'), h('div', { class: 'fb' }, cd.side === 'word' ? h('b', { style: 'font-size:18px' }, cd.w.w) : [showPic ? h('b', {}, cd.w.emoji) : null, h('small', {}, cd.w.def)])));
+      h('div', { class: 'in' }, h('div', { class: 'fa' }, '★'), h('div', { class: 'fb' }, cd.side === 'word' ? h('b', {}, cd.w.w) : [showPic ? h('b', {}, cd.w.emoji) : null, h('small', {}, cd.w.def)])));
       b.addEventListener('click', () => flip(b, cd)); grid.append(b); });
+    requestAnimationFrame(() => grid.querySelectorAll('.fb').forEach(f => fitText(f.lastChild, f.lastChild.tagName === 'B' ? 18 : 12, f)));   // when the drawings stand in the place of the emoji
     function flip(b, cd) {
       if (lock || A.st.done || b.classList.contains('open') || b.classList.contains('done')) return;
       A.sfx('flip'); b.classList.add('open'); if (cd.side === 'word') A.say(cd.w.w, cd.w.audio); open.push({ b, cd });
@@ -374,7 +377,7 @@ window.Games = (function () {
       if (T.reveal === 'first') filled[0] = letters[0]; else if (T.reveal) letters.forEach((ch, i) => { if (filled[i] == null && i % 2 === 0) filled[i] = ch; });
       pos = filled.indexOf(null);
       const mode = A.L >= 8 && Math.random() < 0.4 ? 'hear' : A.L <= 3 ? 'pic' : 'def';
-      A.showPrompt({ t: w, mode: mode === 'hear' ? 'hear' : mode }); if (mode !== 'hear') { const p = document.getElementById('gPrompt'); p.append(h('button', { type: 'button', class: 'hear', style: 'font-size:14px;padding:6px 10px', onclick: () => { const v = Snd.voice; Snd.voice = true; A.say(w.w, w.audio); Snd.voice = v; } }, '🔊')); }
+      A.showPrompt({ t: w, mode: mode === 'hear' ? 'hear' : mode }); if (mode !== 'hear') { const p = document.getElementById('gPrompt'); p.append(h('button', { type: 'button', class: 'hear', 'aria-label': 'Listen', style: 'font-size:14px;padding:6px 10px', onclick: () => { const v = Snd.voice; Snd.voice = true; A.say(w.w, w.audio); Snd.voice = v; } }, '🔊')); }
       const need = letters.filter((ch, i) => filled[i] == null);
       const extra = []; while (extra.length < T.extra) extra.push(ABC[rnd(26)]);
       const tiles = shuffle(need.concat(extra));
@@ -399,15 +402,16 @@ window.Games = (function () {
     const T = A.T(); const holes = []; const field = h('div', { class: 'gholes' }); A.arena.append(field);
     for (let i = 0; i < 9; i++) { const b = h('button', { type: 'button', class: 'ghole', 'aria-label': 'Hole ' + (i + 1) }, h('div', { class: 'gmole' }, h('b', {}, ''))); b.addEventListener('pointerdown', e => { e.preventDefault(); hit(i); }); field.append(b); holes.push({ el: b, w: null }); }
     const total = T.rounds; let n = 0, R = null, timers = [], over = false;
+    const name = o => { const b = o.el.querySelector('b'); b.textContent = o.w.w; fitText(b, 14); };
     const clear = () => { timers.forEach(clearTimeout); timers = []; holes.forEach(o => { o.el.classList.remove('up', 'hit', 'bad'); o.w = null; }); };
     function next() {
       if (A.st.done) return; clear(); if (n >= total) { A.finish(); return; }
       R = round(A.S, A.P, A.T(), new Set(A.st.seen.slice(-6).map(w => w.id))); A.showPrompt(R); A.progress(n, total); n++; over = false;
       const spots = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, Math.min(R.opts.length, 6)); const up = T.upTime * 1000;
       R.opts.slice(0, spots.length).forEach((w, k) => { const o = holes[spots[k]]; const at = 450 + k * Math.max(220, 520 - A.L * 18) + Math.random() * 200;
-        timers.push(setTimeout(() => { if (over) return; o.w = w; o.el.querySelector('b').textContent = w.w; o.el.classList.add('up'); }, at));
+        timers.push(setTimeout(() => { if (over) return; o.w = w; name(o); o.el.classList.add('up'); }, at));
         timers.push(setTimeout(() => { if (o.w === w) { o.el.classList.remove('up'); o.w = null; if (!over && w.id === R.t.id) { over = true; A.bad(R.t); timers.push(setTimeout(next, 700)); } } }, at + up + (w.id === R.t.id ? 500 : 0))); });
-      if (!R.opts.slice(0, spots.length).includes(R.t)) { const o = holes[spots[0]]; timers.push(setTimeout(() => { o.w = R.t; o.el.querySelector('b').textContent = R.t.w; o.el.classList.add('up'); }, 400)); }
+      if (!R.opts.slice(0, spots.length).includes(R.t)) { const o = holes[spots[0]]; timers.push(setTimeout(() => { o.w = R.t; name(o); o.el.classList.add('up'); }, 400)); }
     }
     function hit(i) {
       const o = holes[i]; if (over || !o.w || A.st.done) return; A.sfx('whack');

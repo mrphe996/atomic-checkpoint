@@ -34,9 +34,7 @@ NEW_STOPS = {
 
 DROP = {"8.1": ["s9u08s1p03", "s9u08s1p11"], "8.2": ["s9u08s2p05", "s9u08s2p06", "s9u08s2p07"], "8.3": ["s9u08s3p03", "s9u08s3p07", "s9u08s3p05"]}
 
-CONC = {"kind": "linegraph", "x": {"min": 0, "max": 120, "step": 20, "label": "Time (s)"}, "y": {"min": 0, "max": 50, "step": 10, "label": "Volume of hydrogen (cm³)"},
-        "series": [{"pts": [[0, 0], [20, 22], [40, 36], [60, 44], [80, 47], [100, 48], [120, 48]], "label": "concentrated acid"},
-                   {"pts": [[0, 0], [20, 10], [40, 19], [60, 27], [80, 34], [100, 40], [120, 44]], "label": "dilute acid"}]}
+CONC = {"kind": "linegraph", "x": {"min": 0, "max": 120, "step": 20, "label": "Time (s)"}, "y": {"min": 0, "max": 50, "step": 2, "label": "Volume of hydrogen (cm³)"}, "series": [{"pts": [[0, 0], [20, 22], [40, 36], [60, 44], [80, 47], [100, 48], [120, 48]], "c": "#0149AF"}, {"pts": [[0, 0], [20, 10], [40, 19], [60, 27], [80, 34], [100, 40], [120, 44]], "c": "#D64545"}, {"pts": [[118, 48]], "line": False, "dots": False, "label": "concentrated acid", "c": "#0149AF"}, {"pts": [[120, 29]], "line": False, "dots": False, "label": "dilute acid", "c": "#D64545"}]}
 NEW_PRAC = {
  "8.1": [
   ex("s9u08s1p21", "H", "O1", "Vinegar and baking soda react in an open beaker on a balance. The mass goes down. Explain why mass is still conserved.",
@@ -46,8 +44,8 @@ NEW_PRAC = {
      [("Ice melting", ["Physical"]), ("Wood burning", ["Chemical"]), ("Iron rusting", ["Chemical"]), ("Sugar dissolving", ["Physical"])], extra=[]),
  ],
  "8.2": [
-  nm("s9u08s2p21", "M", "O2", "Use the graph. What was the final volume of gas?", 58, "cm³", tol=0, units=["cm³", "cm3"], fig=SYR, skill="Data"),
-  mc("s9u08s2p22", "H", "O2", "Use the graph. When was the reaction fastest?", "In the first 30 seconds, where the curve is steepest", [("Between 150 and 180 s", "The curve is flat there."), ("At 90 s", "It is already slowing."), ("The rate is the same throughout", "The curve gets less steep.")], fig=SYR, skill="Data"),
+  nm("s9u08s2p21", "M", "O2", "Use the graph. What was the final volume of gas?", 58, "cm³", tol=0, units=["cm³", "cm3"], fig={"kind": "linegraph", "x": {"min": 0, "max": 180, "step": 30, "label": "Time (s)"}, "y": {"min": 0, "max": 60, "step": 2, "label": "Volume of gas (cm³)"}, "series": [{"pts": [[0, 0], [30, 24], [60, 40], [90, 50], [120, 56], [150, 58], [180, 58]], "label": "marble + acid"}]}, skill="Data"),
+  mc("s9u08s2p22", "H", "O2", "Use the graph. When was the reaction fastest?", "In the first 30 seconds", [("Between 150 and 180 seconds", "The curve is flat there."), ("Between 60 and 120 seconds", "It is already slowing."), ("The rate is the same throughout", "The curve gets less steep.")], fig={"kind": "linegraph", "x": {"min": 0, "max": 180, "step": 30, "label": "Time (s)"}, "y": {"min": 0, "max": 60, "step": 2, "label": "Volume of gas (cm³)"}, "series": [{"pts": [[0, 0], [30, 24], [60, 40], [90, 50], [120, 56], [150, 58], [180, 58]], "label": "marble + acid"}]}, skill="Data"),
  ],
  "8.3": [
   ex("s9u08s3p21", "H", "O4", "Use the graph. Compare the two reactions and explain the difference.",

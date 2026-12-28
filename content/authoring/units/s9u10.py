@@ -32,7 +32,7 @@ u.gd("r", "A bathtub and a cup of water are both at 20 °C. Which has more…", 
 u.tb("r", "Equal masses of water are mixed and no energy is lost. Complete the final temperature.", ["Hot water (°C)", "Cold water (°C)", "Final temperature (°C)"], [["80", "20", B(50)], ["60", "40", B(50)]])
 u.ex("r", "Explain the difference between heat and temperature.", [("heat = thermal energy transferred from hot to cold", ["heat.*(energy|transfer|flow)"]), ("temperature = how hot / average kinetic energy", ["temperature.*(average|how hot|kinetic)"]), ("units joules vs °C", ["joule|°c|celsius"])],
      "Heat is thermal energy transferred from a hotter to a cooler object, measured in joules. Temperature is how hot something is, the average kinetic energy of its particles, measured in °C.")
-u.mc("r", "Thermal energy is…", "the total kinetic and potential energy of all the particles", ["the temperature of one particle", "light energy", "the mass of an object"])
+u.mc("r", "Thermal energy is…", "the total kinetic and potential energy of all the particles", ["the temperature of one particle inside an object", "the light energy that a hot object gives out to the air around it", "the total mass of all the particles in an object"])
 u.mc("r", "Heat flows…", "from hotter to cooler objects", ["from cooler to hotter objects", "only upwards", "only in metals"])
 u.mc("r", "Count Rumford's cannon-drilling observation showed that…", "heat is a form of energy", ["heat is a substance", "cannons are cold", "metal creates matter"], d="H")
 u.mc("r", "When a kettle heats water, the temperature rises because…", "the particles move faster", ["the particles get bigger", "particles are added", "the water loses energy"], d="VH")
@@ -72,10 +72,10 @@ u.gd("r", "Useful or wasted energy?", "Type", [("Light from a lamp", "Useful"), 
 u.gd("r", "Pendulum: which energy store is largest?", "Largest store", [("At the highest point", "Potential"), ("At the lowest point", "Kinetic")])
 u.ex("r", "State the law of conservation of energy and use it to explain where the 'lost' energy from a lamp goes.", [("energy cannot be created or destroyed", ["created|destroyed"]), ("only transferred between stores", ["transfer"]), ("wasted mostly as heat to surroundings", ["heat|surround|wasted"])],
      "Energy cannot be created or destroyed, only transferred between stores, so the total stays the same. The 'lost' energy from a lamp is transferred to the surroundings, mostly as heat.")
-u.mc("r", "Efficiency measures…", "how much of the input energy becomes useful output", ["how bright a lamp is", "how much energy is created", "the total energy supplied"])
+u.mc("r", "Efficiency measures…", "how much of the input energy becomes useful output", ["how brightly a lamp shines for each hour of use", "how much extra energy a device creates from its input", "how much energy in total is supplied to a device"])
 u.mc("r", "Which lamp is more efficient?", "LED", ["Incandescent", "They are equal", "Neither"])
 u.mc("r", "A motor is supplied with 200 J and gives 150 J of useful kinetic energy. How much is wasted?", "50 J", ["350 J", "150 J", "0 J"], d="H")
-u.mc("r", "Why do efficient devices help the environment?", "They waste less energy, so less fuel is burned to generate electricity", ["They create energy", "They destroy wasted energy", "They need no energy"], d="VH")
+u.mc("r", "Why do efficient devices help the environment?", "They waste less energy, so less fuel is burned for electricity", ["They create their own energy, so power stations can make less of it", "They destroy wasted energy, so it cannot heat up the air around us", "They need no energy at all, so no electricity has to be generated"], d="VH")
 mcs("p", [
     ("Energy can be … from one store to another.", "transferred", ["created", "destroyed", "lost from the Universe"]),
     ("A swinging pendulum swaps … and kinetic energy.", "potential", ["sound", "nuclear", "light"]),
@@ -99,7 +99,7 @@ u.nm("p", "A kettle uses 2000 J and transfers 1800 J to the water. What is its e
 u.ex("a", "An electric motor is 60% efficient. It is supplied with 500 J. Calculate the useful and wasted energy and suggest where the waste goes.", [("useful = 300 J", ["300"]), ("wasted = 200 J", ["200"]), ("heat / sound from friction", ["heat|sound|friction"])],
      "Useful energy = 60% of 500 J = 300 J, so 200 J is wasted, mostly as heat and sound caused by friction in the motor.")
 u.nm("a", "A lamp is 25% efficient and gives 50 J of light. How much energy was supplied?", 200, "J")
-u.mc("a", "Why does a bouncing ball bounce lower each time?", "Some energy is transferred to heat and sound at each bounce", ["Energy is destroyed", "Gravity gets stronger", "The ball gains mass"], skill="Reasoning")
+u.mc("a", "Why does a bouncing ball bounce lower each time?", "Some energy is transferred to heat and sound at each bounce", ["Some energy is destroyed when the ball hits the ground", "Gravity gets stronger each time the ball comes back to the ground", "The ball gains mass from the ground at each bounce"], skill="Reasoning")
 u.mc("a", "A claim says a machine gives out 120 J for every 100 J put in. Why must it be wrong?", "Energy cannot be created", ["Machines always lose mass", "120 J is too small", "It is allowed if the machine is new"], skill="Reasoning")
 u.stop("so the total stays the same", "Energy can be…", "transferred but not created or destroyed", ["created", "destroyed", "used up completely"])
 u.stop("only 25 of heat", "Which lamp wastes more energy as heat?", "Incandescent", ["LED", "They are equal", "Neither"])
@@ -112,10 +112,10 @@ u.tb("r", "A pie cools in a room at 20 °C. Complete the temperature drop.", ["T
 u.gr("r", "Cooling of the pie. Plot the points.", {"label": "Time (min)", "min": 0, "max": 40, "step": 10}, {"label": "Temperature (°C)", "min": 0, "max": 100, "step": 20}, [[0, 90], [10, 65], [20, 48], [30, 37], [40, 30]])
 u.ex("r", "Explain how an ice pack helps an injury.", [("ice pack is cooler than skin", ["cool|cold|lower temperature"]), ("heat flows from skin to ice pack", ["heat.*(flow|transfer)|absorb"]), ("skin cools / reduces swelling", ["cool|swelling|pain"])],
      "The ice pack is colder than the skin, so heat flows from the injured skin into the ice pack. This cools the area, reducing swelling and pain.")
-u.mc("r", "Heat dissipation is…", "thermal energy spreading from a hotter region to a cooler one", ["heat being created", "cold flowing into objects", "energy being destroyed"])
+u.mc("r", "Heat dissipation is…", "thermal energy spreading from hotter to cooler regions", ["thermal energy being created when two objects touch each other", "cold flowing from a cooler region into the hotter objects", "thermal energy being destroyed as a hot object cools down"])
 u.mc("r", "A vacuum flask keeps drinks hot because it…", "slows the flow of heat", ["creates heat", "stops time", "makes the drink denser"])
 u.mc("r", "Why does the pie cool quickly at first and then more slowly?", "The temperature difference with the room gets smaller", ["The pie gets more thermal energy", "The room gets colder", "Heat flows into the pie"], d="H")
-u.mc("r", "Why do elephants' huge, thin ears help them keep cool?", "Their large surface area lets heat dissipate from the blood quickly", ["They store water", "They block the Sun's heat completely", "They make sound to cool the air"], d="VH")
+u.mc("r", "Why do elephants' huge, thin ears help them keep cool?", "They have a large surface area, so heat dissipates from the blood", ["They store cold water, which cools the blood as it flows past them", "They block the Sun's heat completely, so none of it reaches the body", "They make their own cold, which flows from the ears into the blood"], d="VH")
 mcs("p", [
     ("A freshly baked pie cools because heat flows into the…", "cooler air", ["oven", "pie dish only", "hotter air"]),
     ("An open system exchanges…", "energy and matter", ["only energy", "nothing", "only matter"]),
@@ -139,8 +139,8 @@ u.ms("p", "Select ALL the ways to slow heat loss from a drink.", ["Put a lid on 
 u.ex("a", "Explain how the design of a vacuum flask reduces heat transfer.", [("vacuum stops conduction and convection", ["vacuum.*(conduct|convect)|no particles"]), ("silvered walls reflect radiation", ["silver|shiny|reflect|radiation"]), ("stopper reduces convection / evaporation", ["stopper|lid|cap"])],
      "The vacuum between the walls has no particles, so it stops conduction and convection. The silvered surfaces reflect radiation, and the stopper stops warm air and vapour escaping.")
 u.mc("a", "Using the cooling graph, about what temperature would the pie reach after a very long time?", "20 °C, room temperature", ["0 °C", "90 °C", "−20 °C"], skill="Data")
-u.mc("a", "Why does a large, thin copper fin cool a computer chip better than a small cube of copper?", "It has a larger surface area for heat to dissipate", ["It has more mass", "It is a different metal", "It traps more heat"], skill="Reasoning")
-u.mc("a", "Arctic foxes have small ears compared with desert foxes. Why?", "Small ears reduce surface area, so less heat is lost", ["Small ears dissipate more heat", "Cold air shrinks ears", "Ears produce heat"], skill="Reasoning")
+u.mc("a", "Why does a large, thin copper fin cool a computer chip better than a small cube of copper?", "It has a larger surface area for heat to dissipate", ["It has more mass, so it can take in more heat", "It is a different metal that conducts heat better", "It traps more heat inside it, so the chip gets less of it"], skill="Reasoning")
+u.mc("a", "Arctic foxes have small ears compared with desert foxes. Why?", "Small ears reduce surface area, so less heat is lost", ["Small ears dissipate more heat, so the fox stays cooler", "Cold air shrinks the ears of each fox while it is growing", "Small ears produce more heat, so the fox stays warmer"], skill="Reasoning")
 u.stop("absorbs heat from the skin", "A pie cools because heat flows into the…", "cooler air", ["hotter oven", "pie itself", "nothing"])
 u.stop("keeping drinks hot or cold for longer", "A closed system exchanges…", "only energy", ["energy and matter", "only matter", "nothing"])
 u.stop("so they don't overheat", "Elephants' large ears help them…", "lose heat quickly", ["keep warm", "store food", "hear underwater"])
@@ -154,7 +154,7 @@ u.ex("r", "Explain how a convection current warms a whole room from one heater."
      "Air next to the heater warms, expands and becomes less dense, so it rises. Cooler, denser air sinks to take its place and is heated in turn, setting up a convection current round the room.")
 u.mc("r", "Conduction happens mainly in…", "solids", ["gases", "a vacuum", "light"])
 u.mc("r", "Radiation transfers heat by…", "infrared waves", ["moving particles", "direct contact", "sound waves"])
-u.mc("r", "Why can't convection happen in a solid?", "The particles cannot move from place to place", ["Solids have no particles", "Solids are always cold", "Solids are too light"], d="H")
+u.mc("r", "Why can't convection happen in a solid?", "Solid particles cannot move from place to place", ["Solids have no particles that could carry the heat", "Solids are too cold for their particles to move around", "Solids are too light to form a current"], d="H")
 u.mc("r", "How does conduction pass heat along a spoon?", "Particles at the hot end vibrate faster and pass the vibrations on", ["Hot particles flow to the other end", "Infrared waves only", "Air rises along it"], d="VH")
 mcs("p", [
     ("Convection happens in…", "liquids and gases", ["solids only", "a vacuum", "metals"]),
@@ -200,7 +200,7 @@ mcs("p", [
     ("Evaporation causes the remaining liquid to…", "cool down", ["heat up", "freeze instantly", "become denser always"]),
     ("Evaporation is faster in…", "dry air", ["damp air", "still, cold air", "a sealed jar"]),
     ("A puddle dries faster when it is…", "spread out over a large area", ["deep and narrow", "covered", "in the shade at night"]),
-    ("Dogs pant to…", "cool down by evaporation", ["warm up", "smell better", "drink water"]),
+    ("Dogs pant to…", "cool down by evaporation", ["warm up on a very cold day", "smell things from far away", "take in water from the air"]),
     ("Clay water pots keep water cool because water…", "evaporates through the clay", ["freezes in the clay", "is heated by the Sun", "stops moving"]),
     ("After swimming, you feel cold because water…", "evaporates from your skin", ["is heavier", "conducts heat in", "makes you wet only"]),
     ("Evaporation happens at the … of a liquid.", "surface", ["bottom", "centre", "container walls only"]),
@@ -209,7 +209,7 @@ mcs("p", [
     ("Humid air already contains a lot of…", "water vapour", ["oxygen", "smoke", "dust only"]),
     ("Sweat evaporates more slowly on a … day.", "humid", ["dry", "windy", "hot and dry"]),
     ("Fanning yourself helps you cool because it…", "speeds up evaporation of sweat", ["makes air hotter", "adds water", "stops sweating"]),
-    ("Perfume smells spread because it…", "evaporates quickly", ["freezes", "sinks", "conducts"]),
+    ("Perfume smells spread because it…", "evaporates quickly", ["freezes on the skin", "sinks to the ground", "conducts heat quickly"]),
     ("Evaporation needs energy, which it takes from…", "the liquid and its surroundings", ["nowhere", "the Moon", "the container only"]),
     ("A wet cloth around a bottle keeps the drink…", "cooler", ["hotter", "the same", "frozen solid"]),
 ])
@@ -220,7 +220,7 @@ u.ex("a", "Plan an investigation into how surface area affects the rate of evapo
      "Put the same volume of water into containers with different surface areas. Keep them in the same place so temperature, wind and humidity are the same. Measure the mass or volume left after a set time.")
 u.nm("a", "A dish of water had a mass of 120 g. After 4 hours it was 96 g. What was the average rate of evaporation?", 6, "g/h")
 u.mc("a", "Why is sweating less effective at cooling you in a humid rainforest?", "Humid air slows evaporation of sweat", ["Rainforests are cold", "Sweat cannot form there", "Humid air speeds up evaporation"], skill="Reasoning")
-u.mc("a", "Why does a liquid left in a sealed jar stop losing volume after a while?", "The air in the jar becomes saturated with vapour", ["Evaporation only happens in wind", "The liquid freezes", "Particles stop moving"], skill="Reasoning")
+u.mc("a", "Why does a liquid left in a sealed jar stop losing volume after a while?", "The air in the jar becomes saturated with vapour", ["Evaporation happens only when wind blows over the liquid", "The liquid becomes so cold that it freezes in the jar", "The particles lose all their energy and stop moving"], skill="Reasoning")
 u.stop("This is cooling by evaporation", "When the fastest particles evaporate, the liquid left behind…", "cools down", ["heats up", "boils", "freezes instantly"])
 u.stop("and with a larger surface area", "Which makes evaporation faster?", "Wind", ["Damp air", "Cold temperature", "Small surface area"])
 

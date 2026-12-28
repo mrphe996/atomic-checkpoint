@@ -46,5 +46,8 @@ with sync_playwright() as p:
     ok(seen == {'units': 307, 'try': 54} and not bad, f'L16 307 units: a preview at the 54 a visitor may watch, the lessons and the way in at the other 253 {seen} {bad[:3]}')
     pg.click('#lpUnits .lp-more summary'); ok(pg.locator('#lpUnits .lp-more[open] li').first.is_visible(), 'L17 The list of lessons opens in the card')
     pg.locator('#lpUnits .lp-unit', has_text='UNIT 3').first.click(); pg.wait_for_function("location.hash === '#v-3-1'", timeout=20000); pg.wait_for_selector('.player'); ok(pg.query_selector('.lockcard') is None, 'L18 Preview 3.1 opens lesson 3.1')
+    # the card of ESL 2 shows lesson 1.0, because the film of 1.1 names another lesson: its button opens 1.0, too (Codex, 27 Dec 2026: it opened 1.1)
+    pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel'); pg.click('#lpSel [data-sub="20"]'); pg.wait_for_timeout(300); pg.click('#lpSel [data-n="2"]'); pg.wait_for_selector('#courseDemo .lp-bar >> text=1.0 Welcome!', timeout=15000)
+    pg.click('#cdOpen'); pg.wait_for_selector('.player', timeout=20000); ok(pg.evaluate("location.hash") == '#v-1-0' and 'Welcome!' in pg.inner_text('#main') and pg.query_selector('.lockcard') is None, 'L19 "Open this lesson" opens the lesson that the card names, without an account')
     ok(not errs, 'L11 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

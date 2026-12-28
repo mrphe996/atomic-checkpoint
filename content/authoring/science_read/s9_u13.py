@@ -14,7 +14,7 @@ READ["13.1"] = L(
       "How could rock from the sea floor end up on top of the world's highest mountains?"),
     I("Predict, watch, explain: a convection current in water",
       "A purple crystal sits at the bottom of a beaker of water, at one side. That side is heated gently.",
-      fig={"kind": "sciConvection"},
+      fig={"kind": "vfig", "f": "sc9/6e380c8dfce7"},
       then=["A purple stream rises above the flame, moves across the top, sinks down the far side and flows back along the bottom – a loop.",
             "Heated water expands, becomes less dense and rises; at the top it cools, becomes denser and sinks: a **convection current**."]),
     I("Moving tectonic plates",

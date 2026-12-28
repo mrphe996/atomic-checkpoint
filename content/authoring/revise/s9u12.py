@@ -44,7 +44,7 @@ NEW_PRAC = {
  ],
  "12.3": [
   nm("s9u12s3p21", "M", "O3", "Use the chart. Check: what is A2 + A3?", 0.9, "A", tol=0, units=["A"], fig=AMM, skill="Data"),
-  mc("s9u12s3p22", "H", "O3", "Use the chart. Why does A1 read 0.9 A?", "The main current splits between the branches, so it equals their sum", [("Current is used up in the lamps", "Current is not used up."), ("A1 is faulty", "The readings agree."), ("Parallel circuits double the current", "It is the sum of the branches.")], fig=AMM, skill="Data"),
+  mc("s9u12s3p22", "H", "O3", "Use the chart. Why does A1 read 0.9 A?", "It is the sum of the branch currents", [("Some of the current is used up in the lamps", "Current is not used up."), ("A1 is faulty and reads too high", "The readings agree."), ("Parallel circuits double the current of a cell", "It is the sum of the branches.")], fig=AMM, skill="Data"),
  ],
  "12.4": [
   mc("s9u12s4p22", "H", "O4", "A torch needs 6 V but you only have 1.5 V cells. How many cells are needed, and how are they connected?", "Four cells in series", [("Four cells in parallel", "Parallel keeps 1.5 V."), ("Two cells in series", "That gives 3 V."), ("Six cells in parallel", "That still gives 1.5 V.")]),

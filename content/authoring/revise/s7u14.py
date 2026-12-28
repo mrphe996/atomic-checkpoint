@@ -35,7 +35,7 @@ NEW_STOPS = {
 
 DROP = {"14.1": ["u14s1p02", "u14s1p06", "u14s1p11"], "14.2": ["u14s2p01", "u14s2p12", "u14s2p18"], "14.3": ["u14s3p02", "u14s3p11", "u14s3p18"], "14.4": ["u14s4p02", "u14s4p05", "u14s4p08"]}
 
-DAYS = {"kind": "barchart", "labels": ["Mercury", "Venus", "Earth", "Mars"], "values": [1408, 5832, 24, 25], "ymax": 6000, "step": 1000, "ylabel": "Length of one day (hours)", "xlabel": "Planet"}
+DAYS = {"kind": "barchart", "labels": ["Mercury: 1408", "Venus: 5832", "Earth: 24", "Mars: 25"], "values": [1408, 5832, 24, 25], "ymax": 6000, "step": 1000, "ylabel": "Length of one day (hours)", "xlabel": "Planet"}
 TIDES = {"kind": "linegraph", "x": {"min": 0, "max": 28, "step": 7, "label": "Day of the lunar month"}, "y": {"min": 0, "max": 6, "step": 1, "label": "Tidal range (m)"},
          "series": [{"pts": [[0, 5.2], [3.5, 4.0], [7, 2.6], [10.5, 3.9], [14, 5.1], [17.5, 4.0], [21, 2.7], [24.5, 3.9], [28, 5.2]], "label": "harbour"}]}
 NEW_PRAC = {
@@ -48,7 +48,7 @@ NEW_PRAC = {
  "14.2": [
   mc("u14s2p21", "M", "O2", "Use the graph. On which days are spring tides (the largest tidal range)?", "Days 0, 14 and 28", [("Days 7 and 21", "Those have the smallest range."), ("Days 3.5 and 10.5", "These are in between."), ("Every day", "The range changes.")], fig=TIDES, skill="Data"),
   nm("u14s2p22", "H", "O2", "Use the graph. How many days are there between a spring tide and the next neap tide?", 7, "days", tol=0, units=["days", ""], fig=TIDES, skill="Data"),
-  mc("u14s2p23", "H", "O2", "Use the graph. Where are the Sun and Moon on day 7?", "At right angles to each other, so their pulls partly cancel", [("In a straight line", "That gives spring tides."), ("Both behind the Earth", "Day 7 is a neap tide."), ("The Moon has disappeared", "The Moon is always there.")], fig=TIDES, skill="Data"),
+  mc("u14s2p23", "H", "O2", "Use the graph. Where are the Sun and Moon on day 7?", "At right angles, so their pulls partly cancel", [("In a straight line, so their pulls add together", "That gives spring tides."), ("Both behind the Earth, so their pulls do not reach us", "Day 7 is a neap tide."), ("The Moon has disappeared, so just the Sun is pulling", "The Moon is always there.")], fig=TIDES, skill="Data"),
  ],
  "14.3": [
   gd("u14s3p21", "M", "O3", "Solar or lunar eclipse?", ["Eclipse"],

@@ -43,3 +43,17 @@ for ids, f in [
     ("v3Bq15 v3Bq16 v3Bq17 v3Bq18", CARD("goggles", "Zinc carbonate added to sulfuric acid")),
 ]:
     for i in ids.split(): FIGS["s9u07" + i if not i.startswith("v2__") else "v2_s9u07_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u07v3Bq04", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "A base dissolving in water"}]}),
+    ("s9u07s2p02", {"kind": "sciCards", "cards": [{"icon": "bottle", "t": "A seashell in vinegar"}]}),
+    ("s9u07v3Aq05", {"kind": "sciCards", "cards": [{"icon": "tablet", "t": "Indigestion tablets"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("s9u07s1p02 v2_s9u07_7_2_04 s9u07s2p11 s9u07s2a03 s9u07v3Aq17", {"kind": "evaporation"}),
+    ("s9u07s2r08", {"kind": "filtration", "residue": "excess solid", "filtrate": "blue filtrate"}),
+    ("s9u07v3Bq08", {"kind": "filtration", "residue": "solid", "filtrate": "liquid"}),
+]:
+    for i in ids.split(): FIGS[i] = f

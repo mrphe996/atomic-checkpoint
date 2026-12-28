@@ -56,7 +56,7 @@ NEW_PRAC = {
   ex("s8u10s3p22", "H", "O3", "Use the graph. Explain why the angle in glass is always smaller than the angle in air.",
      [("light slows down when it enters glass", ["slow|optically denser|denser"]), ("so it bends towards the normal", ["towards the normal|toward the normal"])],
      "Light slows down when it enters the glass, so it bends towards the normal. This makes the angle of refraction smaller than the angle of incidence.", fig=REFR, skill="Data"),
-  mc("s8u10s3p23", "M", "O3", "Use the graph. What happens to a ray at 0° (along the normal)?", "It passes straight through without bending", [("It bends by 41°", "That is at 80°."), ("It is reflected back", "Not at this boundary."), ("It splits into colours", "Not along the normal.")], fig=REFR),
+  mc("s8u10s3p23", "M", "O3", "Use the graph. What happens to a ray at 0° (along the normal)?", "It passes straight through", [("It bends to an angle of 41°", "That is at 80°."), ("It is all reflected back into the air", "Not at this boundary."), ("It splits into colours", "Not along the normal.")], fig=REFR),
  ],
  "10.4": [
   od("s8u10s4p21", "M", "O4", "Put the colours of the spectrum in order, from least bent to most bent.", ["red", "orange", "yellow", "green", "blue", "violet"]),
@@ -64,7 +64,7 @@ NEW_PRAC = {
  "10.5": [
   gd("s8u10s5p21", "H", "O5", "What colour does each object look under green light?", ["Colour"],
      [("White paper", ["Green"]), ("Green apple", ["Green"]), ("Red tomato", ["Black"]), ("Black bag", ["Black"])], extra=["Red", "White"]),
-  mc("s8u10s5p22", "H", "O5", "A shop lights its meat counter with red-tinted lamps. Why?", "Red meat reflects red light, so it looks brighter and fresher", [("Red light keeps meat cold", "Light colour does not cool meat."), ("Red light kills bacteria", "No."), ("Meat absorbs red light", "It reflects red.")]),
+  mc("s8u10s5p22", "H", "O5", "A shop lights its meat counter with red-tinted lamps. Why?", "Red meat reflects red light and looks fresher", [("Red light keeps the meat cold and fresh", "Light colour does not cool meat."), ("Red light kills the bacteria on the meat", "No."), ("Red meat absorbs the red light and looks fresher", "It reflects red.")]),
  ],
 }
 NEW_ADV = {

@@ -35,7 +35,7 @@ DROP = {"1.1": ["s8u01s1p01", "s8u01s1p12", "s8u01s1p15"], "1.2": ["s8u01s2p01",
 LABEL = {"kind": "barchart", "labels": ["cereal A", "cereal B", "cereal C"], "values": [35, 8, 18], "ymax": 40, "step": 5, "ylabel": "Sugar (g per 100 g)", "xlabel": "Breakfast cereal"}
 GROW = {"kind": "linegraph", "x": {"min": 0, "max": 18, "step": 3, "label": "Age (years)"}, "y": {"min": 0, "max": 180, "step": 30, "label": "Height (cm)"},
         "series": [{"pts": [[0, 50], [3, 95], [6, 115], [9, 133], [12, 150], [15, 168], [18, 175]], "label": "one person"}]}
-SLEEP = {"kind": "barchart", "labels": ["5 h", "6 h", "7 h", "8 h", "9 h"], "values": [52, 60, 68, 75, 76], "ymax": 80, "step": 10, "ylabel": "Mean memory test score (%)", "xlabel": "Hours of sleep the night before"}
+SLEEP = {"kind": "barchart", "labels": ["5 h: 52", "6 h: 60", "7 h: 68", "8 h: 75", "9 h: 76"], "values": [52, 60, 68, 75, 76], "ymax": 80, "step": 10, "ylabel": "Mean memory test score (%)", "xlabel": "Hours of sleep the night before"}
 NEW_PRAC = {
  "1.1": [
   gd("s8u01s1p21", "M", "O1", "Which food test gives each result?", ["Nutrient"],

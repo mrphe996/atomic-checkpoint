@@ -163,7 +163,7 @@
     ...Object.fromEntries([['red', '#E5484D'], ['blue', '#3E7BD6'], ['yellow', '#FFD84D'], ['green', '#2EAD6B'], ['pink', '#F49AC1']].map(([n, c]) => [n, () =>
       `<path ${o} fill="none" d="M60 74q-6 14 2 22t-4 18"/><g ${A('artFloat', 2)}><path ${O} fill="${c}" d="M60 8c20 0 30 16 30 32 0 20-16 34-30 34S30 60 30 40C30 24 40 8 60 8z"/><path ${O} fill="${c}" d="M56 74h8l-4 6z"/>
        <path fill="#fff" opacity=".6" d="M42 30c2-8 8-12 14-12-6 4-10 8-12 14z"/></g><g ${A('artGrowBig', 2)}><path ${O} fill="${c}" d="M78 96c4-8 14-8 18-2 6-2 12 4 8 10 4 6-4 12-10 8-6 6-16 2-14-6-6-2-6-10-2-10z"/></g>`])),
-    hat: () => `<g ${A('artTip', 2.2, '30% 100%')}><path ${O} fill="#E5484D" d="M30 70c0-36 60-36 60 0z"/><path ${O} fill="#FFD84D" d="M30 64h60v8H30z"/><path ${O} fill="#E5484D" d="M14 76h92q0 8-46 8T14 76z"/></g><circle ${O} fill="#fff" cx="60" cy="30" r="6"/>`,
+    hat: () => `<g ${A('artTip', 2.2, '30% 100%')}><path ${O} fill="#E5484D" d="M30 70c0-36 60-36 60 0z"/><path ${O} fill="#FFD84D" d="M30 64h60v8H30z"/><path ${O} fill="#E5484D" d="M14 76h92q0 8-46 8T14 76z"/></g>`,
     shoes: () => `<g ${A('artStepA', 1.2, '50% 100%')}><path ${O} fill="#E5484D" d="M10 92V70h18q4 12 24 14v8z"/><path ${K('#fff', 2)} fill="none" d="M20 74l6 4M22 70l6 4"/></g>
       <g ${A('artStepA', 1.2, '50% 100%', .6)}><path ${O} fill="#E5484D" d="M62 106V84h18q4 12 24 14v8z"/><path ${K('#fff', 2)} fill="none" d="M72 88l6 4M74 84l6 4"/></g>`,
     dress: () => `<g ${A('artWobble', 1.8, '50% 0%')}><path ${O} fill="#B26BD9" d="M44 16l6 10h20l6-10 8 6-8 24 22 60H22l22-60-8-24z"/><path ${K('#F49AC1', 4)} fill="none" d="M34 88h52"/><circle fill="#fff" cx="60" cy="40" r="3"/></g>`,
@@ -176,7 +176,7 @@
     cow: () => `<path ${O} fill="#fff" d="M22 50h62v34H22z"/><path fill="#222" d="M34 54c8 0 10 10 2 14-6 2-10-6-2-14zM62 66c6 0 8 8 2 10-6 0-8-8-2-10z"/><path ${O} fill="none" d="M28 84v20M42 84v20M66 84v20M80 84v20"/>
       <g ${A('artWobble', 1.2, '0% 0%')}><path ${O} fill="none" d="M22 54q-14 6-10 26"/></g><g ${A('artNod', 1.6, '0% 100%')}><path ${O} fill="#fff" d="M84 40h20q10 0 10 14v10q0 10-12 10H86z"/>
       <ellipse ${O} fill="#F49AC1" cx="102" cy="68" rx="12" ry="8"/><circle fill="#222" cx="96" cy="50" r="2.5"/><path ${O} fill="#F6DFA6" d="M86 40l-6-10M104 40l4-10"/></g>`,
-    hen: () => `<path ${K('#F28C28', 3)} fill="none" d="M52 92v16M66 92v16"/><path ${O} fill="#fff" d="M30 70c0-24 40-30 50-6 4 14-8 30-26 30-14 0-24-10-24-24z"/><path ${O} fill="#E5E5E5" d="M28 62c-10-6-12-16-8-22 6 6 10 14 8 22z"/>
+    hen: () => `<path ${K('#F28C28', 3)} fill="none" d="M52 92v16M66 92v16"/><path ${O} fill="#fff" d="M30 70c0-24 40-30 50-6 4 14-8 30-26 30-14 0-24-10-24-24z"/><path ${O} fill="#E5E5E5" d="M40 70q12-12 28-2q-2 16-18 15q-9-2-10-13z"/><path ${O} fill="#E5E5E5" d="M28 62c-10-6-12-16-8-22 6 6 10 14 8 22z"/>
       <g ${A('artPeck', 1.4, '20% 100%')}><circle ${O} fill="#fff" cx="82" cy="46" r="14"/><path ${O} fill="#E5484D" d="M76 34q4-10 8-2 4-8 8 2z"/><path ${O} fill="#F2A541" d="M96 44l10 4-10 4z"/><circle fill="#222" cx="86" cy="44" r="2.5"/><path fill="#E5484D" d="M94 54q2 8-4 8z"/></g>`,
     duck: () => `<path ${K('#3E7BD6', 3)} fill="none" d="M8 100q12-8 24 0t24 0 24 0 24 0" ${A('artWave2', 2)}/><g ${A('artFloat', 1.8)}>${duck(60, 80, 1.3)}</g>`,
     sheep: () => `<g ${A('artHop', 1.4)}><path ${O} fill="none" d="M40 86v18M52 88v16M70 88v16M82 86v18"/>${[[40, 60], [56, 52], [72, 56], [84, 66], [70, 76], [52, 78], [38, 72]].map(([x, y]) => `<circle ${O} fill="#fff" cx="${x}" cy="${y}" r="14"/>`).join('')}

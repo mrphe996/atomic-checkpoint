@@ -15,6 +15,9 @@
   const hasExp = unit => /^stage[1-9]-unit/.test(String(unit || ''));   // every Science unit ends with an experiment (the list is in web/exp.js; tests/unit-gate.test.mjs compares the two)
   const isPass = (score, max = MAX) => score / max > PASS;
 
+  // another Stage opens with 70 % of the practice and of the Unit Tests (api: have >= ceil(need * 0.7)): counted, never compared as a rounded percentage; pct is only for the page (MOVE-ON-01)
+  const MOVE_ON = 70, moveOn = (done, total) => ({ ok: total > 0 && done * 100 >= total * MOVE_ON, left: Math.max(0, Math.ceil(total * MOVE_ON / 100) - done), pct: total ? Math.min(100, Math.floor(done * 100 / total)) : 0 });
+
   /* ---------- XP and levels (motivation; the end-of-year exam needs FINAL_LEVEL) ---------- */
   const FINAL_LEVEL = 10;
   const pts = r => 2 + Math.round((r.score == null ? (r.ok ? 1 : 0) : r.score) * 10);   // the points of one finished question
@@ -97,5 +100,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FINAL_LEVEL, isPass, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="215" viewBox="0 0 400 215" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="215" fill="#fff"/>
+<path d="M 200.0 190.0 L 140.0 86.0 L 310.0 36.0 L 370.0 140.0 Z" fill="#9DB8E4" stroke="#222222" stroke-width="1.8"/>
+<path d="M 80.0 190.0 L 200.0 190.0 L 140.0 86.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="80.0" y1="190.0" x2="250.0" y2="140.0" stroke="#222222" stroke-width="1.2" stroke-dasharray="6 5"/>
+<line x1="250.0" y1="140.0" x2="310.0" y2="36.0" stroke="#222222" stroke-width="1.2" stroke-dasharray="6 5"/>
+<line x1="250.0" y1="140.0" x2="370.0" y2="140.0" stroke="#222222" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="212.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">blue</text>
+</svg>

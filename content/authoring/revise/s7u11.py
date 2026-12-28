@@ -45,8 +45,7 @@ DROP = {"11.1": ["u11s1p01", "u11s1p02", "u11s1p05"], "11.2": ["u11s2p01", "u11s
 
 FOOD = {"kind": "barchart", "labels": ["apple", "banana", "bread slice", "chocolate bar"], "values": [220, 400, 330, 1050], "ymax": 1200, "step": 200, "ylabel": "Energy (kJ)", "xlabel": "Food (one portion)"}
 KETT = {"kind": "barchart", "labels": ["kettle A", "kettle B", "kettle C"], "values": [85, 70, 92], "ymax": 100, "step": 20, "ylabel": "Efficiency (%)", "xlabel": "Kettle"}
-ECHO = {"kind": "linegraph", "x": {"min": 0, "max": 400, "step": 100, "label": "Distance to wall (m)"}, "y": {"min": 0, "max": 2.5, "step": 0.5, "label": "Time for echo (s)"},
-        "series": [{"pts": [[0, 0], [100, 0.6], [200, 1.2], [300, 1.75], [400, 2.35]], "label": "echo time"}]}
+ECHO = {"kind": "linegraph", "x": {"min": 0, "max": 400, "step": 100, "label": "Distance to wall (m)"}, "y": {"min": 0, "max": 2.5, "step": 0.1, "label": "Time for echo (s)"}, "series": [{"pts": [[0, 0], [100, 0.6], [200, 1.2], [300, 1.75], [400, 2.35]], "label": "echo time"}]}
 NEW_PRAC = {
  "11.1": [
   mc("u11s1p21", "M", "O1", "Use the bar chart. Which food stores the most chemical energy per portion?", "Chocolate bar", [("Banana", "The banana stores 400 kJ."), ("Bread slice", "The bread stores 330 kJ."), ("Apple", "The apple stores the least.")], fig=FOOD, skill="Data"),
@@ -56,7 +55,7 @@ NEW_PRAC = {
  ],
  "11.2": [
   od("u11s2p21", "H", "O2", "A ball is dropped and bounces. Put the main energy stores in order, starting from when it is held.", ["gravitational potential", "kinetic (falling)", "elastic potential (squashed)", "kinetic (rising)"]),
-  mc("u11s2p22", "H", "O2", "A swing goes a little less high on each swing. Which is the best explanation?", "Energy is transferred to the surroundings by air resistance and friction", [("Energy is destroyed", "Energy cannot be destroyed."), ("Gravity gets weaker", "Gravity stays the same."), ("The swing's mass increases", "Its mass does not change.")]),
+  mc("u11s2p22", "H", "O2", "A swing goes a little less high on each swing. Which is the best explanation?", "Air resistance and friction transfer energy to the surroundings", [("Air resistance destroys some energy during each swing", "Energy cannot be destroyed."), ("Gravity gets a little weaker during each swing back and forwards", "Gravity stays the same."), ("The swing's mass increases with speed, so lifting it becomes harder", "Its mass does not change.")]),
   gd("u11s2p23", "M", "O2", "How is energy mainly transferred?", ["Transfer"],
      [("A phone charging", ["Electrically"]), ("Sunlight warming a leaf", ["By light (waves)"]), ("A hot pan warming a handle", ["By heating"]), ("Pushing a trolley", ["Mechanically"])], extra=[]),
  ],

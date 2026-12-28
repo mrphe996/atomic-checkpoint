@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="103" viewBox="0 0 545 103" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="103" fill="#fff"/>
+<g transform="translate(2.4 6.4)">
+<rect x="9.6" y="3.6" width="160.8" height="62.4" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="90.0" y="81.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">A</text>
+<line x1="54.0" y1="61.2" x2="54.0" y2="12.0" stroke="#222222" stroke-width="1.8199999999999998"/>
+<rect x="54.0" y="12.0" width="70.8" height="36.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<rect x="78.0" y="12.0" width="22.8" height="36.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1.7"/>
+<rect x="189.6" y="3.6" width="160.8" height="62.4" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="270.0" y="81.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">B</text>
+<line x1="234.0" y1="61.2" x2="234.0" y2="12.0" stroke="#222222" stroke-width="1.8199999999999998"/>
+<rect x="234.0" y="12.0" width="70.8" height="36.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<rect x="234.0" y="12.0" width="22.8" height="36.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1.7"/>
+<circle cx="270.0" cy="30.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="282.0" y="12.0" width="22.8" height="36.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="1.7"/>
+<rect x="369.6" y="3.6" width="160.8" height="62.4" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="450.0" y="81.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">C</text>
+<line x1="414.0" y1="61.2" x2="414.0" y2="12.0" stroke="#222222" stroke-width="1.8199999999999998"/>
+<rect x="414.0" y="12.0" width="70.8" height="36.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="450.0" cy="30.0" r="6.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+</g>
+</svg>

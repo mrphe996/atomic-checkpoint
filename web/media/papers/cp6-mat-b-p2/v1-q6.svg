@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="453" height="272" viewBox="0 0 453 272" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="453" height="272" fill="#fff"/>
+<g transform="translate(-78.0 10.0)">
+<path d="M 90.0 225.0 L 468.0 225.0 L 468.0 0.0 L 90.0 0.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<path d="M 90.0 225.0 L 468.0 0.0 L 90.0 0.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<line x1="90.0" y1="225.0" x2="468.0" y2="0.0" stroke="#8A491E" stroke-width="3.36"/>
+<rect x="327.0" y="150.0" width="72.0" height="54.0" rx="0" fill="#9FC4EE" stroke="#0149AF" stroke-width="1.7"/>
+<text x="363.0" y="182.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">pond</text>
+<text x="279.0" y="247.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">42 m</text>
+<text x="501.0" y="118.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">25 m</text>
+<text x="255.0" y="93.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">path</text>
+</g>
+</svg>

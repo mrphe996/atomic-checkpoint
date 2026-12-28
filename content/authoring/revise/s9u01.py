@@ -40,8 +40,7 @@ NEW_STOPS = {
 DROP = {"1.1": ["s9u01s1p02", "s9u01s1p05", "s9u01s1p06"], "1.2": ["s9u01s2p09", "s9u01s2p11", "s9u01s2p01"]}
 
 TEMP = {"kind": "barchart", "labels": ["10 °C", "20 °C", "30 °C", "40 °C", "50 °C"], "values": [8, 18, 30, 22, 3], "ymax": 35, "step": 5, "ylabel": "Bubbles per minute"}
-MASS = {"kind": "linegraph", "x": {"min": 0, "max": 6, "step": 1, "label": "Time (hours)"}, "y": {"min": 240, "max": 252, "step": 2, "label": "Mass of potted plant (g)"},
-        "series": [{"pts": [[0, 250], [1, 249], [2, 248], [3, 247], [4, 246], [5, 245], [6, 244]], "label": "in sunlight"}]}
+MASS = {"kind": "linegraph", "x": {"min": 0, "max": 6, "step": 1, "label": "Time (hours)"}, "y": {"min": 240, "max": 252, "step": 2, "label": "Mass of potted plant (g)"}, "series": [{"pts": [[0, 250], [1, 249], [2, 248], [3, 247], [4, 246], [5, 245], [6, 244]]}, {"pts": [[6, 249.5]], "line": False, "dots": False, "label": "in sunlight", "c": "#0149AF"}]}
 NEW_PRAC = {
  "1.1": [
   nm("s9u01s1p21", "M", "O2", "Use the chart. At which temperature was photosynthesis fastest?", 30, "°C", tol=0, units=["°C"], fig=TEMP, skill="Data"),

@@ -44,8 +44,8 @@ NEW_STOPS = {
 }
 
 DROP = {"7.1": ["u7s1p03", "u7s1p09", "u7s1p15"], "7.2": ["u7s2p05", "u7s2p16", "u7s2p12"], "7.3": ["u7s3p01", "u7s3p08", "u7s3p13"], "7.4": ["u7s4p02", "u7s4p11", "u7s4p15"]}
-HEATS = {"kind": "barchart", "labels": ["copper", "steel", "glass", "wood", "plastic"], "values": [24, 61, 180, 300, 300], "ymax": 320, "step": 80, "ylabel": "Time for butter to fall (s)", "xlabel": "Rod material (300 = had not fallen after 5 min)"}
-RUST = {"kind": "barchart", "labels": ["dry air", "tap water", "salt water"], "values": [0, 12, 31], "ymax": 40, "step": 10, "ylabel": "Mass of rust after 2 weeks (mg)", "xlabel": "Condition"}
+HEATS = {"kind": "barchart", "labels": ["copper", "steel", "glass", "wood", "plastic"], "values": [24, 61, 180, 300, 300], "ymax": 320, "step": 20, "ylabel": "Time for butter to fall (s)", "xlabel": "Rod material (300 = had not fallen after 5 min)"}
+RUST = {"kind": "barchart", "labels": ["dry air", "tap water", "salt water"], "values": [0, 12, 31], "ymax": 32, "step": 2, "ylabel": "Mass of rust after 2 weeks (mg)", "xlabel": "Condition"}
 NEW_PRAC = {
  "7.1": [
   mc("u7s1p21", "M", "O1", "Use the bar chart. Which material is the best thermal conductor?", "Copper", [("Steel", "Steel took longer than copper."), ("Glass", "Glass took much longer."), ("Wood", "Butter on wood had not fallen.")], fig=HEATS, skill="Data"),
@@ -63,7 +63,7 @@ NEW_PRAC = {
   gd("u7s3p21", "H", "O3", "Use the data to decide: metal or non-metal?", ["Metal", "Non-metal"],
      [("Shiny, melts at 1455 °C, conducts electricity", ["✓", "✗"]), ("Dull, brittle, melts at 44 °C", ["✗", "✓"]), ("Colourless gas, does not conduct", ["✗", "✓"]), ("Malleable, dense, conducts heat", ["✓", "✗"])]),
   mt("u7s3p22", "H", "O3", "Match each use to the property that makes the material suitable.", [("Copper wires", "conducts electricity"), ("Diamond drill tip", "very hard"), ("Graphite pencil", "layers slide off easily"), ("Aluminium foil", "malleable")]),
-  mc("u7s3p23", "H", "O3", "Graphite and diamond are both pure carbon. Why are their properties so different?", "Their carbon atoms are joined together in different ways", [("Diamond contains metal", "Both are pure carbon."), ("Graphite is a mixture", "It is pure carbon."), ("They have different-sized atoms", "All the atoms are carbon atoms.")]),
+  mc("u7s3p23", "H", "O3", "Graphite and diamond are both pure carbon. Why are their properties so different?", "Their atoms are joined in different ways", [("Diamond contains a little metal that makes it hard", "Both are pure carbon."), ("Graphite is a mixture of carbon and soft lead", "It is pure carbon."), ("The atoms in diamond are bigger than in graphite", "All the atoms are carbon atoms.")]),
  ],
  "7.4": [
   mc("u7s4p21", "M", "O4", "Use the bar chart in the video data: how many times stronger is the aluminium alloy (470 MPa) than pure aluminium (90 MPa), roughly?", "About 5 times", [("About 2 times", "470 ÷ 90 is about 5."), ("About 10 times", "470 ÷ 90 is about 5."), ("The same", "The alloy is much stronger.")], skill="Data"),

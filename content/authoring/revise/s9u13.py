@@ -47,7 +47,7 @@ NEW_PRAC = {
   od("s9u13s3p22", "H", "O3", "Order the path of a carbon atom from the air to a decomposer.", ["carbon dioxide in the air", "glucose in a leaf (photosynthesis)", "body of a rabbit (feeding)", "rabbit dies; decomposers feed", "carbon dioxide released (respiration)"]),
  ],
  "13.4": [
-  nm("s9u13s4p21", "M", "O4", "Use the NASA graph. What was the value in 2020?", 1.01, "°C", tol=0.02, units=["°C"], fig=GT, skill="Data"),
+  nm("s9u13s4p21", "M", "O4", "Use the NASA graph. What was the value in 2020?", 1.01, "°C", tol=0.02, units=["°C"], fig={"kind": "linegraph", "x": {"min": 1880, "max": 2030, "step": 10, "label": "Year"}, "y": {"min": -0.4, "max": 1.6, "step": 0.1, "label": "Difference from 1951–1980 average (°C)"}, "series": [{"pts": [[1880, -0.17], [1900, -0.08], [1920, -0.27], [1940, 0.12], [1960, -0.03], [1980, 0.26], [2000, 0.39], [2020, 1.01], [2024, 1.28]], "label": "NASA GISTEMP"}]}, skill="Data"),
   ex("s9u13s4p22", "H", "O4", "Give TWO reasons why sea level rises as the climate warms.",
      [("warmer sea water expands", ["expand"]), ("ice sheets and glaciers on land melt, adding water", ["melt|ice|glacier"])],
      "Warmer sea water expands, taking up more volume, and ice sheets and glaciers on land melt, adding extra water to the oceans."),

@@ -7,9 +7,9 @@ test('every experiment has its guide clip and poster in the site or in the priva
   const priv = fs.readFileSync(new URL('../tools/private-files.txt', import.meta.url), 'utf8');
   for (const [k, s] of Object.entries(SRC)) for (const [, p] of s.matchAll(/(?:video|poster): '([^']+)'/g)) assert.ok(fs.existsSync(new URL(p, WEB)) || priv.includes('web/' + p), `${k}: ${p}`);
 });
-test('the private list names every page of the printed books and notes, and nothing else (BOOK-LIST-01)', () => {
-  const root = new URL('../', import.meta.url), of = l => l.split('\n').filter(f => /^web\/media\/(books|read)\/.+\.(pdf|webp)$/.test(f)).sort();
-  assert.deepEqual(of(execFileSync('git', ['ls-files', 'web/media/books', 'web/media/read'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 24 })), of(fs.readFileSync(new URL('tools/private-files.txt', root), 'utf8')));
+test('the private list names every page of the printed books and notes and every file of the experiments, and nothing else (BOOK-LIST-01)', () => {
+  const root = new URL('../', import.meta.url), of = l => l.split('\n').filter(f => /^web\/media\/(books|read|xp)\/.+\.(pdf|webp|jpg|mp4)$/.test(f)).sort();
+  assert.deepEqual(of(execFileSync('git', ['ls-files', 'web/media/books', 'web/media/read', 'web/media/xp'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 24 })), of(fs.readFileSync(new URL('tools/private-files.txt', root), 'utf8')));
 });
 test('a moment is force × distance, never mass × distance', () => {
   for (const [k, s] of Object.entries(SRC)) assert.doesNotMatch(s, /mass (?:times|×) (?:the )?distance|kg × \$\{?/i, k);

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="340" fill="#fff"/>
+<path d="M 106 62 L 106 92 Q 20 108 20 160 L 20 272" fill="none" stroke="#222222" stroke-width="2.5"/>
+<path d="M 154 62 L 154 92 Q 240 108 240 160 L 240 272" fill="none" stroke="#222222" stroke-width="2.5"/>
+<rect x="103.0" y="52.0" width="54.0" height="24.0" rx="3" fill="#D9D9D9" stroke="#222222" stroke-width="2"/>
+<path d="M 124 18 L 124 126 L 80 146 M 136 18 L 136 126 L 180 146 M 130 138 L 90 156 M 130 138 L 170 156" fill="none" stroke="#222222" stroke-width="2"/>
+<ellipse cx="80.0" cy="190.0" rx="32.0" ry="40.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<ellipse cx="180.0" cy="190.0" rx="32.0" ry="40.0" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<path d="M 20 272 Q 130 322 240 272" fill="none" stroke="#0149AF" stroke-width="5"/>
+<circle cx="130.0" cy="300.0" r="6.0" fill="#0149AF" stroke="#0149AF" stroke-width="1"/>
+<line x1="130.0" y1="306.0" x2="130.0" y2="334.0" stroke="#DD0035" stroke-width="2.5"/><path d="M 126.1 325.9 L 130.0 334.0 L 133.9 325.9 Z" fill="#DD0035" stroke="#DD0035" stroke-width="1"/>
+<text x="142.0" y="332.0" fill="#DD0035" stroke="none" text-anchor="start" font-size="15" font-weight="400">pull</text>
+<line x1="179.0" y1="29.0" x2="137.0" y2="30.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="137.0" cy="30.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="188.0" y="34.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">tube</text>
+<line x1="269.0" y1="145.0" x2="238.0" y2="150.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="238.0" cy="150.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="278.0" y="150.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">bottle</text>
+<line x1="269.0" y1="195.0" x2="206.0" y2="196.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="206.0" cy="196.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="278.0" y="200.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">balloon</text>
+<line x1="269.0" y1="263.0" x2="220.0" y2="282.0" stroke="#222222" stroke-width="1.2"/>
+<circle cx="220.0" cy="282.0" r="2.0" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="278.0" y="268.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">rubber sheet</text>
+</svg>

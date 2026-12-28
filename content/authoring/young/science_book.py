@@ -95,21 +95,21 @@ def stage1():
         [("A tree is a living thing.", True, "A tree is a plant. Plants are alive: they grow."), ("A toy car is alive because it moves.", False, "A car moves, but it does not grow or need food. It has never been alive."),
          ("Living things grow.", True, "All living things grow."), ("A rock needs food and water.", False, "A rock is not alive. It does not need food or water.")])
     L(b, "1.2", "Parts of a plant", "Name the parts of a plant: roots, stem, leaves and flowers.", [
-        ("idea", "The parts above the soil", ["A plant has parts. The **stem** holds the plant up. The **leaves** are green and flat. The **flower** is often bright."], ROWF("leaf", "flower", "plant")),
+        ("idea", "The parts above the soil", ["A plant has parts. The **stem** holds the plant up. The **leaves** are green and flat. The **flower** is often bright."], ROWF("flowerstem", "leaf", "flower")),
         CK(p_("Which part of the plant is this?", "a leaf", ["a flower", "a root"], pic="@leaf")),
         ("idea", "The part under the soil", ["The **roots** grow down into the soil. We cannot see them. They hold the plant in the soil and take in **water**."], ROWF("root", "soil")),
         ("tip", "Seeds", ["A new plant grows from a **seed**. First a root grows down. Then a stem grows up."]),
         CK(p_("Which part of a plant grows under the soil?", "the roots", ["the flower", "the leaves"], pics=A("the roots:root", "the flower:flower", "the leaves:leaf")))],
-        [("root", "the part that grows under the soil", "@root"), ("stem", "the part that holds the plant up", "@plant"), ("leaf", "a flat green part of a plant", "@leaf"), ("flower", "the bright part of a plant", "@flower")],
+        [("root", "the part that grows under the soil", "@root"), ("stem", "the part that holds the plant up", "@flowerstem"), ("leaf", "a flat green part of a plant", "@leaf"), ("flower", "the bright part of a plant", "@flower")],
         [("a leaf", "leaf", "a part of a plant"), ("a flower", "flower", "a part of a plant"), ("a root", "root", "a part of a plant"), ("a seed", "seed", "a part of a plant"),
          ("a wheel", "car", "not a part of a plant"), ("a wing", "bird", "not a part of a plant"), ("a tail", "dog", "not a part of a plant"), ("a fin", "fish", "not a part of a plant")],
         [("a part of a plant", "Which one is a part of a PLANT?"), ("not a part of a plant", "Which one is NOT a part of a plant?")],
         [("The roots grow under the soil.", True, "Roots grow down into the soil."), ("The leaves grow under the soil.", False, "Leaves grow above the soil, on the stem."),
          ("The stem holds the plant up.", True, "The stem holds up the leaves and flowers."), ("Roots take in water.", True, "Roots take in water from the soil.")])
     L(b, "1.3", "Plants and light", "Find out that plants need light to grow well.", [
-        ("idea", "Plants need light", ["Plants need **light** to grow well. In the light, a plant is **green** and strong."], ROWF("sun", "plant")),
+        ("idea", "Plants need light", ["Plants need **light** to grow well. In the light, a plant is **green** and strong."], ROWF("sun", "potplant")),
         CK(p_("What does a plant need to grow well?", "light", ["a toy", "a shoe"], pics=A("light:sun", "a toy:teddy", "a shoe:shoes"))),
-        ("idea", "In the dark", ["In the dark, a plant grows **thin** and **yellow**. It is not healthy. Plants get their light from the **Sun**."], ROWF("night", "plant")),
+        ("idea", "In the dark", ["In the dark, a plant grows **thin** and **yellow**. It is not healthy. Plants get their light from the **Sun**."], {"kind": "scene", "h": 150, "boxes": [[20, 4, 190, 142, "rgb(37,50,90)"], [270, 4, 190, 142, "rgb(208,235,255)"], [91.4, 121.2, 47.1, 24.8, "rgb(201,138,43)"], [326.4, 121.2, 47.1, 24.8, "rgb(201,138,43)"]], "ovals": [[92.7, 43.1, 13.6, 6.8, "rgb(227,194,60)"], [137.3, 43.1, 13.6, 6.8, "rgb(227,194,60)"], [92.7, 66.6, 13.6, 6.8, "rgb(227,194,60)"], [137.3, 66.6, 13.6, 6.8, "rgb(227,194,60)"], [115.0, 30.7, 6.2, 9.9, "rgb(227,194,60)"], [327.7, 61.7, 13.6, 6.8, "rgb(47,158,68)"], [372.3, 61.7, 13.6, 6.8, "rgb(47,158,68)"], [327.7, 85.2, 13.6, 6.8, "rgb(47,158,68)"], [372.3, 85.2, 13.6, 6.8, "rgb(47,158,68)"], [350.0, 49.3, 6.2, 9.9, "rgb(47,158,68)"]], "lines": [[115.0, 121.2, 115.0, 34.4, "rgb(227,194,60)", 3.1], [115.0, 51.8, 102.6, 46.8, "rgb(227,194,60)", 3.1], [115.0, 51.8, 127.4, 46.8, "rgb(227,194,60)", 3.1], [115.0, 75.3, 102.6, 70.4, "rgb(227,194,60)", 3.1], [115.0, 75.3, 127.4, 70.4, "rgb(227,194,60)", 3.1], [350.0, 121.2, 350.0, 53.0, "rgb(47,158,68)", 5.0], [350.0, 70.4, 337.6, 65.4, "rgb(47,158,68)", 3.1], [350.0, 70.4, 362.4, 65.4, "rgb(47,158,68)", 3.1], [350.0, 93.9, 337.6, 89.0, "rgb(47,158,68)", 3.1], [350.0, 93.9, 362.4, 89.0, "rgb(47,158,68)", 3.1]], "art": [["@sun", 432, 32, 48]]}),
         ("tip", "A fair test", ["To find out, put one plant in the light and one in the dark. Say what you think will happen. That is a **prediction**."]),
         CK(p_("A plant is kept in a dark box. What will happen?", "It will go thin and yellow", ["It will grow big and green", "Nothing will change"]))],
         [("light", "it lets us see; plants need it", "@sun"), ("dark", "with no light", "@night"), ("healthy", "growing well", "@plant"), ("prediction", "what you think will happen", "@symask")],
@@ -121,7 +121,7 @@ def stage1():
     L(b, "1.4", "Plants need water", "Find out that plants need water, and record what we see in a table.", [
         ("idea", "Plants need water", ["Plants need **water** to live. The **roots** take in water from the soil. The water goes up the stem to the leaves."], ROWF("water", "plant")),
         CK(p_("Which part of the plant takes in water?", "the roots", ["the flower", "the leaves"], pics=A("the roots:root", "the flower:flower", "the leaves:leaf"))),
-        ("idea", "No water", ["With no water, a plant goes **dry**. Its leaves hang down. Then the plant **dies**."], ROWF("sun", "leaf")),
+        ("idea", "No water", ["With no water, a plant goes **dry**. Its leaves hang down. Then the plant **dies**."], ROWF("sun", "wilt")),
         ("tip", "A table", ["Look at your plant every day. Write what you see in a **table**: day 1, day 2, day 3."]),
         CK(p_("A plant gets no water for many days. What will happen?", "It will dry up and die", ["It will grow faster", "It will make more flowers"]))],
         [("water", "plants and animals need it to live", "@water"), ("dry", "with no water", "@desert"), ("table", "rows to write what we see", "@table"), ("observe", "look carefully", "@glasses")],
@@ -158,7 +158,7 @@ def stage1():
         [("Thunder is a loud sound.", True, "Thunder is very loud."), ("A whisper is louder than a drum.", False, "A whisper is quiet. A drum is loud."),
          ("Very loud sounds can hurt our ears.", True, "We cover our ears or move away."), ("A falling leaf makes a loud sound.", False, "A falling leaf is very quiet.")], ask="Is the sound loud or quiet?")
     L(b, "2.3", "Sound moves", "Find out how a sound changes as we move away from it.", [
-        ("idea", "Near and far", ["Sound **moves** from the source to our ears. When we are **near** the source, the sound is **louder**."], ROWF("drum", "ears")),
+        ("idea", "Near and far", ["Sound **moves** from the source to our ears. When we are **near** the source, the sound is **louder**."], {"kind": "scene", "h": 110, "art": [["@drum", 105, 56, 100], ["@ears", 380, 54, 96, "flip"]], "arrows": [[180, 56, 300, 56]]}),
         CK(p_("You stand next to a ringing bell. How does it sound?", "loud", ["quiet"])),
         ("idea", "Further away", ["When we move **far** away, the sound gets **quieter**. Very far away, we cannot hear it at all."], ROWF("bell", "mountain")),
         ("tip", "Stay safe", ["In an investigation, do not put anything in your ears, and do not shout into someone's ear."]),
@@ -226,7 +226,7 @@ def stage1():
     # ------------------------------------------------------------------ 4 The Earth
     b = BUnit(4, "The Earth", "Earth and space", "Planet Earth and the Sun, heat and light from the Sun, water, rocks and soil.", 1, "science")
     L(b, "4.1", "Planet Earth", "Find out about planet Earth and the Sun.", [
-        ("idea", "Our planet", ["We live on **planet Earth**. From space, the Earth looks like a big **ball**. It is blue, green and white."], ROWF("globe", "planet")),
+        ("idea", "Our planet", ["We live on **planet Earth**. From space, the Earth looks like a big **ball**. It is blue, green and white."], {"kind": "scene", "h": 150, "boxes": [[240, 0, 240, 150, "rgb(37,50,90)"]], "ovals": [[360, 75, 62, 62, "rgb(77,171,247)"], [338.3, 65.7, 23.6, 18.6, "rgb(47,158,68)"], [378.6, 96.7, 21.1, 15.5, "rgb(47,158,68)"], [377.4, 47.1, 18.6, 8.7, "rgb(255,255,255)"], [341.4, 106.0, 16.1, 7.4, "rgb(255,255,255)"]], "art": [["@globe", 120, 75, 130]]}),
         CK(p_("What shape is planet Earth?", "like a ball", ["like a box", "flat like a plate"], pic="@globe")),
         ("idea", "Land, water and air", ["The blue parts are **water**: the sea. The other parts are **land**. Earth is the only planet we know with **living things**."], ROWF("sea", "mountain", "tree")),
         ("tip", "The Sun", ["The **Sun** is far away in space. It gives the Earth light and heat."]),
@@ -245,7 +245,7 @@ def stage1():
         CK(p_("What two things does the Sun give us?", "heat and light", ["rain and wind", "rocks and soil"]))],
         [("Sun", "the star that gives us heat and light", "@sun"), ("star", "a ball of hot gas in space", "@star"), ("heat", "it makes things warm", "@hot"), ("daytime", "when it is light", "@sunny")],
         [("drying wet clothes", "tshirt", "helped by the Sun"), ("growing plants", "plant", "helped by the Sun"), ("warming the sea", "sea", "helped by the Sun"), ("seeing in the day", "eyes", "helped by the Sun"),
-         ("a torch in a cave", "torch", "not helped by the Sun"), ("a lamp at night", "lamp", "not helped by the Sun"), ("a fridge", "icecube", "not helped by the Sun")],
+         ("a torch in a cave", "torch", "not helped by the Sun"), ("a lamp at night", "lamp", "not helped by the Sun"), ("a fridge", "appliance", "not helped by the Sun")],
         [("helped by the Sun", "Which one does the SUN help with?"), ("not helped by the Sun", "Which one does NOT need the Sun?")],
         [("The Sun is a star.", True, "It is the star nearest to us."), ("The Sun gives us heat and light.", True, "It makes the day light and warm."),
          ("It is safe to look straight at the Sun.", False, "It can hurt your eyes."), ("The Sun is small.", False, "It is very big. It looks small because it is far away.")], ask="Does the Sun help with it?")
@@ -358,13 +358,13 @@ def stage1():
         ("tip", "Try it", ["Push a toy car gently. Then push it hard. Which push makes it go further?"]),
         CK(p_("Which push makes a ball go faster?", "a big push", ["a small push"], pic="@ball"))],
         [("start", "begin to move", "@run"), ("stop", "end the moving", "@catch"), ("faster", "more quickly", "@plane"), ("gentle", "with a small force", "@gentle")],
-        [("a hard kick", "kick", "a big force"), ("a strong push", "strong", "a big force"), ("a big throw", "throw", "a big force"),
-         ("a gentle tap", "gentle", "a small force"), ("a soft blow of air", "windy", "a small force"), ("a little pat", "pat", "a small force")],
+        [("a hard kick", "kick", "a big force"), ("a strong push", "push", "a big force"), ("a big throw", "throw", "a big force"),
+         ("a gentle tap", "pointhand", "a small force"), ("a soft blow of air", "breath", "a small force"), ("a little pat", "pat", "a small force")],
         [("a big force", "Which one is a BIG force?"), ("a small force", "Which one is a SMALL force?")],
         [("A push can make a thing start to move.", True, "Forces start things moving."), ("A bigger push makes a thing go slower.", False, "A bigger push makes it go faster."),
          ("A force can stop a moving thing.", True, "Catching a ball stops it."), ("A toy car starts to move by itself.", False, "It needs a push or a pull.")], ask="Is it a big force or a small force?")
     L(b, "6.4", "Floating and sinking", "Find out which things float and which things sink.", [
-        ("idea", "Float", ["Some things **float**: they stay on top of the water. A ball, a duck and a boat float."], ROWF("ball", "duck", "boat")),
+        ("idea", "Float", ["Some things **float**: they stay on top of the water. A ball, a duck and a boat float."], ROWF("ball", "toyduck", "boat")),
         CK(p_("Which one floats on water?", "a ball", ["a key", "a rock"], pics=A("a ball:ball", "a key:key", "a rock:rock"))),
         ("idea", "Sink", ["Some things **sink**: they go down to the bottom. A rock, a coin and a key sink."], ROWF("rock", "coin", "key")),
         ("tip", "Predict, then test", ["Say **float** or **sink** first. Then put the thing in water. Was your prediction right?"]),
@@ -432,7 +432,7 @@ def stage2():
         [("A camel lives in a desert.", True, "It can go a long time with little water."), ("A penguin lives in a hot desert.", False, "A penguin lives where it is cold."),
          ("Animals live where they can find food and water.", True, "A habitat gives them what they need."), ("We should hurt the animals we find.", False, "Be gentle and put them back.")], ask="Is its habitat hot or cold?")
     L(b, "1.4", "Rocks and the environment", "Describe and compare rocks, and know how digging up rocks changes the environment.", [
-        ("idea", "Using rocks", ["People use **rocks** to build houses, walls and roads. Rocks are **dug up** from the ground."], ROWF("rock", "brick", "bridge")),
+        ("idea", "Using rocks", ["People use **rocks** to build houses, walls and roads. Rocks are **dug up** from the ground."], ROWF("rock", "house", "stonewall", "road")),
         CK(p_("What do people build with rocks?", "walls and houses", ["clouds", "rivers"])),
         ("idea", "Digging changes the land", ["When people dig up rocks, they change the **environment**. Trees are cut down. Animals **lose their habitat**."], ROWF("tree", "nest")),
         ("tip", "Sorting rocks with water", ["Shake soil in a jar of water and leave it. The big, heavy bits of rock fall to the bottom first."]),
@@ -495,7 +495,7 @@ def stage2():
         [("A bigger push makes a thing go faster.", True, "More force, more speed."), ("Long grass makes a rolling ball go faster.", False, "Grass slows the ball down."),
          ("A force can slow a thing down.", True, "A push against the movement slows it."), ("Speed is how fast a thing moves.", True, "Fast things have a lot of speed.")], ask="Does it speed a thing up or slow it down?")
     L(b, "2.4", "Changing direction", "Find out how forces make things change direction.", [
-        ("idea", "A new direction", ["A force can make a moving thing change **direction**: go a different way. Hit a ball with a bat and it flies the other way."], ROWF("racket", "ball")),
+        ("idea", "A new direction", ["A force can make a moving thing change **direction**: go a different way. Hit a ball with a bat and it flies the other way."], ROWF("hit", "ball")),
         CK(p_("A ball rolls to you. You kick it back. What has changed?", "its direction", ["its colour", "its material"], pic="@kick")),
         ("idea", "Push from the side", ["A push from the **side** makes a thing turn. The **wind** can push a kite to the left or to the right."], ROWF("kite", "windy")),
         ("tip", "Predict", ["Where will the ball go? **Predict** first, then test. Say if your prediction was correct."]),
@@ -573,7 +573,7 @@ def stage2():
     # ------------------------------------------------------------------ 4 Humans and animals grow
     b = BUnit(4, "Humans and animals grow", "Biology", "Comparing animals, how humans and animals change as they grow, inherited characteristics, keeping healthy, and teeth.", 2, "science")
     L(b, "4.1", "Comparing animals", "Find out how animals look similar and different.", [
-        ("idea", "Similar and different", ["Animals can be **similar**. A bird and a duck both have **wings** and **feathers**. Animals can be **different**. A fish has **fins**. A dog has **legs** and **fur**."], ROWF("bird", "duck", "fish")),
+        ("idea", "Similar and different", ["Animals can be **similar**. A bird and a duck both have **wings** and **feathers**. Animals can be **different**. A fish has **fins**. A dog has **legs** and **fur**."], ROWF("bird", "duck", "fish", "dog")),
         CK(p_("Which two animals both have wings?", "a bird and a duck", ["a fish and a dog", "a cat and a frog"])),
         ("idea", "Count and compare", ["We can compare animals by counting **legs**: a bird has 2, a dog has 4, an ant has 6, a spider has 8. We can show the numbers in a **block graph**."], ROWF("bird", "dog", "ant", "spider")),
         ("tip", "Tally first", ["Count with a **tally chart**. Then draw the block graph."]),
@@ -585,7 +585,7 @@ def stage2():
         [("A bird and a duck both have wings.", True, "They are similar in that way."), ("A fish has legs and fur.", False, "A fish has fins and scales."),
          ("A spider has 8 legs.", True, "Count them: eight."), ("All animals look the same.", False, "Animals are similar in some ways and different in others.")], ask="How many legs does it have?")
     L(b, "4.2", "Growing", "Know how humans and other animals change as they grow.", [
-        ("idea", "Humans grow", ["Humans **grow** and **change**. A **baby** becomes a **toddler**, then a **child**, then a **teenager**, then an **adult**."], ROWF("baby", "toddler", "teenager", "adult")),
+        ("idea", "Humans grow", ["Humans **grow** and **change**. A **baby** becomes a **toddler**, then a **child**, then a **teenager**, then an **adult**."], ROWF("baby", "toddler", "boy", "teenager", "adult")),
         CK(p_("What does a baby grow into first?", "a toddler", ["an adult", "an old person"], pics=A("a toddler:toddler", "an adult:adult", "an old person:elderly"))),
         ("idea", "Animals grow", ["Animals grow too. A **kitten** grows into a cat. A **chick** grows into a hen. A **tadpole** changes a lot: it grows into a frog."], ROWF("kitten", "cat", "tadpole", "frog")),
         ("tip", "Measure", ["We get **taller** as we grow. Measure your height and show the class results in a block graph."]),
@@ -621,7 +621,7 @@ def stage2():
         [("Exercise helps us stay healthy.", True, "Moving keeps the body strong."), ("Germs can make us ill.", True, "That is why we wash our hands."),
          ("Sweets are the best food for every meal.", False, "We need a mix of healthy foods."), ("We never need sleep.", False, "Sleep helps the body rest and grow.")], ask="Is it good or bad for your health?")
     L(b, "4.5", "Teeth", "Know the types of teeth and how to look after them.", [
-        ("idea", "Types of teeth", ["We have different **teeth**. The flat front teeth **cut** food. The pointed teeth **tear** food. The big back teeth **chew** food."], ROWF("tooth", "teeth")),
+        ("idea", "Types of teeth", ["We have different **teeth**. The flat front teeth **cut** food. The pointed teeth **tear** food. The big back teeth **chew** food."], {"kind": "scene", "h": 225, "boxes": [[10, 60, 460, 60, "#F08A8A"], [20, 112, 66, 58, "#FFFFFF", "#555555"], [92, 112, 66, 58, "#FFFFFF", "#555555"], [164, 100, 34, 30, "#FFFFFF"], [204, 100, 34, 70, "#FFFFFF", "#555555"], [242, 100, 34, 70, "#FFFFFF", "#555555"], [282, 100, 34, 30, "#FFFFFF"], [322, 112, 66, 58, "#FFFFFF", "#555555"], [394, 112, 66, 58, "#FFFFFF", "#555555"]], "lines": [[36.5, 113, 36.5, 104, "#FFFFFF", 18], [69.5, 113, 69.5, 104, "#FFFFFF", 18], [108.5, 113, 108.5, 104, "#FFFFFF", 18], [141.5, 113, 141.5, 104, "#FFFFFF", 18], [167, 128, 181.0, 182, "#FFFFFF", 6], [170, 128, 181.0, 182, "#FFFFFF", 6], [173, 128, 181.0, 182, "#FFFFFF", 6], [176, 128, 181.0, 182, "#FFFFFF", 6], [179, 128, 181.0, 182, "#FFFFFF", 6], [182, 128, 181.0, 182, "#FFFFFF", 6], [185, 128, 181.0, 182, "#FFFFFF", 6], [188, 128, 181.0, 182, "#FFFFFF", 6], [191, 128, 181.0, 182, "#FFFFFF", 6], [194, 128, 181.0, 182, "#FFFFFF", 6], [164, 101, 164, 128, "#555555", 3], [198, 101, 198, 128, "#555555", 3], [164, 128, 181.0, 184, "#555555", 3], [198, 128, 181.0, 184, "#555555", 3], [285, 128, 299.0, 182, "#FFFFFF", 6], [288, 128, 299.0, 182, "#FFFFFF", 6], [291, 128, 299.0, 182, "#FFFFFF", 6], [294, 128, 299.0, 182, "#FFFFFF", 6], [297, 128, 299.0, 182, "#FFFFFF", 6], [300, 128, 299.0, 182, "#FFFFFF", 6], [303, 128, 299.0, 182, "#FFFFFF", 6], [306, 128, 299.0, 182, "#FFFFFF", 6], [309, 128, 299.0, 182, "#FFFFFF", 6], [312, 128, 299.0, 182, "#FFFFFF", 6], [282, 101, 282, 128, "#555555", 3], [316, 101, 316, 128, "#555555", 3], [282, 128, 299.0, 184, "#555555", 3], [316, 128, 299.0, 184, "#555555", 3], [338.5, 113, 338.5, 104, "#FFFFFF", 18], [371.5, 113, 371.5, 104, "#FFFFFF", 18], [410.5, 113, 410.5, 104, "#FFFFFF", 18], [443.5, 113, 443.5, 104, "#FFFFFF", 18]], "text": [["chew", 89, 204, 19], ["tear", 181, 204, 19], ["cut", 240, 204, 19], ["tear", 299, 204, 19], ["chew", 391, 204, 19]]}),
         CK(p_("What do the big back teeth do?", "chew food", ["cut food", "smell food"], pic="@teeth")),
         ("idea", "Look after your teeth", ["**Brush** your teeth two times a day. Do not eat too many **sugary** foods. Sugar helps to make holes in teeth."], ROWF("toothbrush", "sweets")),
         ("tip", "Two sets", ["Children have **milk teeth**. They fall out, and **adult teeth** grow."]),

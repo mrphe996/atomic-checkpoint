@@ -59,7 +59,7 @@ S34_PRAC = [
  mcq("s34p10", "The skeletal system protects vital organs. Which organs does the skull protect?", [O("Brain (and eyes)", True, "Correct."), O("Heart and lungs", False, "The rib cage protects these."), O("Stomach", False, "No."), O("Kidneys", False, "No.")], "M", "O9"),
  grid("s34p11", "Which system does each organ belong to?", ["Digestive", "Circulatory", "Excretory", "Respiratory"], [("Stomach", ["Digestive"]), ("Kidney", ["Excretory"]), ("Heart", ["Circulatory"]), ("Lungs", ["Respiratory"]), ("Bladder", ["Excretory"]), ("Intestines", ["Digestive"])], "M", "O9"),
  mcq("s34p12", "Why must organ systems work together?", [O("So the whole organism functions efficiently", True, "Correct."), O("So cells can stop working", False, "No."), O("Because each system can do every job", False, "Each has its own job."), O("They do not need to", False, "They depend on each other.")], "M", "O9"),
- mcq("s34p13", "A muscle cell, muscle tissue and the heart are all involved in pumping blood. Which statement is correct?", [O("The heart is an organ made of muscle tissue and other tissues", True, "Correct."), O("The heart is a single giant muscle cell", False, "No."), O("Muscle tissue is an organ", False, "It's a tissue."), O("The heart is an organ system", False, "It's part of the circulatory system.")], "H", "O9"),
+ mcq("s34p13", "A muscle cell, muscle tissue and the heart are all involved in pumping blood. Which statement is correct?", [O("The heart is an organ made of more than one tissue", True, "Correct."), O("The heart is a single giant muscle cell that pumps blood", False, "No."), O("Muscle tissue is an organ, and the heart is made of it", False, "It's a tissue."), O("The heart is an organ system made of cells", False, "It's part of the circulatory system.")], "H", "O9"),
  multi("s34p14", "Select ALL the organs.", [O("Eye", True, ""), O("Stomach", True, ""), O("Leaf", True, ""), O("Xylem", False, "Tissue."), O("Neurone", False, "Cell.")], "H", "O9"),
  mcq("s34p15", "In a tall tree, water reaches the top leaves. Which tissue makes this possible?", [O("Xylem", True, "Correct."), O("Phloem", False, "Phloem carries food."), O("Epidermal", False, "Protection."), O("Palisade", False, "Photosynthesis.")], "M", "O9"),
  mcq("s34p16", "Sunflower seeds are made in the ovary of the flower. Which level is the ovary?", [O("Organ", True, "Correct – the book uses ovaries as an example of an organ."), O("Cell", False, "It has many cells."), O("Organism", False, "No."), O("Organ system", False, "It's part of the reproductive system.")], "H", "O9"),
@@ -80,10 +80,10 @@ S34_ADV = [
    O("It must have all systems", False, "Parasites often lose systems they don't need."),
  ], "VH", "O9", "Reasoning", src="SRC7"),
  mcq("s34a2", "* Advanced. Evidence: Taro corms (underground stems) have yellow cells packed with starch. Plants make glucose in photosynthesis. Why is the glucose NOT made in the corm cells themselves?", [
-   O("The corm is underground with no light, so its cells cannot photosynthesise; glucose is made in leaves and carried by phloem", True, "Correct – links tissues and organs."),
-   O("Starch cells are dead", False, "No evidence of that."),
-   O("Corms make glucose from soil", False, "Plants make glucose by photosynthesis."),
-   O("Xylem carries starch down", False, "Phloem carries food; xylem carries water."),
+   O("The corm is in the dark, so leaves make glucose and phloem carries it", True, "Correct – links tissues and organs."),
+   O("The yellow cells are full of starch, so they are dead and make nothing", False, "No evidence of that."),
+   O("The corm takes its glucose from the soil, so it does not have to make any", False, "Plants make glucose by photosynthesis."),
+   O("Xylem carries the starch down from the leaves, so the corm needs no light", False, "Phloem carries food; xylem carries water."),
  ], "VH", "O9", "Reasoning"),
  explain("s34a3", "* Advanced. A model shows the body as a city: cells = bricks, tissues = walls, organs = buildings, organ systems = neighbourhoods. Give one strength and one limitation of this model.", [
    ("Strength: shows small parts combining into bigger levels / hierarchy.", [r"small|bigger|level|build|combine|hierarch|order"]),
@@ -91,9 +91,9 @@ S34_ADV = [
  ], "Strength: it shows clearly how small units combine into bigger levels. Limitation: bricks are identical and not alive, but cells are living, specialised for different jobs and depend on each other.",
    "VH", "O9", need=2, skill="Evaluation"),
  mcq("s34a4", "* Advanced. Design flaw: To find which organ system is most important, a student lists systems by SIZE and says 'the biggest is the most important'. What is wrong?", [
-   O("Size does not measure importance – all systems depend on each other, so the question needs a different test", True, "Correct."),
-   O("He should list them by colour", False, "Colour is no better."),
-   O("He forgot the skeletal system is the biggest", False, "Misses the point."),
-   O("Nothing is wrong", False, "Size ≠ importance."),
+   O("Size does not measure importance: the systems all need each other", True, "Correct."),
+   O("He should list the systems by colour, which is much easier to compare", False, "Colour is no better."),
+   O("He forgot that the skeletal system is the biggest of them all", False, "Misses the point."),
+   O("Nothing is wrong: size shows how much work a system does", False, "Size ≠ importance."),
  ], "VH", "O9", "Enquiry"),
 ]

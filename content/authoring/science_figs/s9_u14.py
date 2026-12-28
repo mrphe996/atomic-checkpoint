@@ -26,3 +26,12 @@ for ids, f in [
     ("v3Bq15 v3Bq16 v3Bq17", CARD("", "Iron filings pulled together by a magnet")),
 ]:
     for i in ids.split(): FIGS["s9u14" + i if not i.startswith("v2__") else "v2_s9u14_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u14s1p10", {"kind": "scene", "h": 230, "boxes": [[90, 14, 300, 162, "#0B1630"]], "ovals": [[120, 40, 2, 2, "#FFF6C8"], [160, 140, 2, 2, "#FFF6C8"], [200, 30, 2, 2, "#FFF6C8"], [300, 34, 2, 2, "#FFF6C8"], [350, 60, 2, 2, "#FFF6C8"], [366, 130, 2, 2, "#FFF6C8"], [320, 160, 2, 2, "#FFF6C8"], [110, 100, 2, 2, "#FFF6C8"]], "art": [["@rock", 240, 92, 120]], "text": [["mining an asteroid", 240, 206, 18]]}),
+    ("s9u14s1p14", {"kind": "scene", "h": 230, "boxes": [[90, 14, 300, 162, "#0B1630"]], "ovals": [[120, 40, 2, 2, "#FFF6C8"], [160, 140, 2, 2, "#FFF6C8"], [200, 30, 2, 2, "#FFF6C8"], [300, 34, 2, 2, "#FFF6C8"], [350, 60, 2, 2, "#FFF6C8"], [366, 130, 2, 2, "#FFF6C8"], [320, 160, 2, 2, "#FFF6C8"], [110, 100, 2, 2, "#FFF6C8"]], "art": [["@rock", 240, 92, 120]], "text": [["an asteroid", 240, 206, 18]]}),
+    ("s9u14v3Bq24", {"kind": "scene", "h": 230, "boxes": [[90, 14, 300, 162, "#0B1630"]], "ovals": [[120, 40, 2, 2, "#FFF6C8"], [160, 140, 2, 2, "#FFF6C8"], [200, 30, 2, 2, "#FFF6C8"], [300, 34, 2, 2, "#FFF6C8"], [350, 60, 2, 2, "#FFF6C8"], [366, 130, 2, 2, "#FFF6C8"], [320, 160, 2, 2, "#FFF6C8"], [110, 100, 2, 2, "#FFF6C8"]], "art": [["@rock", 240, 92, 120]], "text": [["a near-Earth asteroid", 240, 206, 18]]}),
+    ("s9u14s2p14 s9u14s2p04 s9u14s2p13 s9u14s2p09 s9u14s2p10 s9u14s2p11 s9u14s2a03 s9u14s2h01 s9u14v3Aq24", {"kind": "scene", "h": 230, "boxes": [[60, 14, 360, 162, "#0B1630"]], "ovals": [[90, 40, 2, 2, "#FFF6C8"], [130, 150, 2, 2, "#FFF6C8"], [380, 140, 2, 2, "#FFF6C8"], [400, 40, 2, 2, "#FFF6C8"], [190, 96, 64, 64, "#C97B3D"], [286, 72, 34, 34, "#9AA3AE"]], "text": [["the young Earth", 185, 206, 18], ["another planet", 345, 206, 18]]}),
+    ("s9u14s2a02", {"kind": "sciCards", "cards": [{"icon": "globe", "t": "the Earth"}, {"icon": "", "t": "the Moon"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

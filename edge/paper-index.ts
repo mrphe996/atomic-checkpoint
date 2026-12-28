@@ -64,6 +64,7 @@ Deno.serve(async (req) => {
     }
     if (b.action === 'submit') {
       const key = String(b.clientKey || ''); if (!key || key.length > 64 || !b.answers || typeof b.answers !== 'object') return out(400, { error: 'bad_request' });
+      if (Object.keys(b.answers).length > 200 || Object.values(b.answers).some((v) => JSON.stringify(v ?? '').length > 12000)) return out(400, { error: 'too_long' });   // no learner writes 2,000 words into one box; the patterns of the marker must not meet a book
       const prev = await db(`attempts?learner_id=eq.${L.id}&unit=eq.${unit}&select=*&order=n.asc`);
       const same = prev.find((r: any) => r.client_key === key);
       const r = PC.mark(P, same ? same.answers : b.answers);

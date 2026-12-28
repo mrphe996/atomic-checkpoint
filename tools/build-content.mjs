@@ -81,7 +81,8 @@ export function validate(c) {
     if (q.fig && typeof q.fig === 'object' && FIGLIB) { const f = FIGLIB.F[q.fig.kind]; if (!f) errs.push(`${at}: unknown figure kind ${q.fig.kind}`); else { try { if (!FIGLIB.get(q.fig.kind, q.fig).svg) errs.push(`${at}: figure ${q.fig.kind} drew nothing`); } catch (e) { errs.push(`${at}: figure ${q.fig.kind} failed: ${e.message}`); } } }
     if (q.data && !(Array.isArray(q.data.head) && Array.isArray(q.data.rows) && q.data.rows.every(r => r.length === q.data.head.length))) errs.push(`${at}: data table rows must match its headings`);
     if (q.twin) checkQ(q.twin, at + ' twin');
-    if (q.follow) checkQ(q.follow, at + ' follow-up');
+    if (q.follow && q.follow.lines) q.follow.lines.forEach(l => { if (l.options.filter(o => o.ok).length !== 1 || l.options.some(o => !o.t || !o.ok && !o.fb)) errs.push(`${at}: the reason step needs one right sentence and words for the others`); });
+    else if (q.follow) checkQ(q.follow, at + ' follow-up');
   };
   for (const s of c.sections) {
     const ext = s.ext || [];

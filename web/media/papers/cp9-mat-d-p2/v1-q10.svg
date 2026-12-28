@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="282" viewBox="0 0 430 282" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="430" height="282" fill="#fff"/>
+<rect x="70.0" y="14.0" width="264.0" height="84.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="0"/>
+<rect x="70.0" y="98.0" width="264.0" height="144.0" rx="0" fill="#DCE6F7" stroke="#222222" stroke-width="0"/>
+<rect x="70.0" y="14.0" width="264.0" height="228.0" rx="0" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="70.0" y1="98.0" x2="334.0" y2="98.0" stroke="#222222" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="202.0" y="62.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">strip for the two ends</text>
+<text x="202.0" y="176.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">curved face</text>
+<line x1="54.0" y1="128.0" x2="54.0" y2="16.0" stroke="#222222" stroke-width="1.4"/><path d="M 57.0 22.3 L 54.0 16.0 L 51.0 22.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="54.0" y1="128.0" x2="54.0" y2="240.0" stroke="#222222" stroke-width="1.4"/><path d="M 51.0 233.7 L 54.0 240.0 L 57.0 233.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="44.0" y="133.0" fill="#222222" stroke="none" text-anchor="end" font-size="15" font-weight="400">19 cm</text>
+<line x1="350.0" y1="170.0" x2="350.0" y2="100.0" stroke="#222222" stroke-width="1.4"/><path d="M 353.0 106.3 L 350.0 100.0 L 347.0 106.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="350.0" y1="170.0" x2="350.0" y2="240.0" stroke="#222222" stroke-width="1.4"/><path d="M 347.0 233.7 L 350.0 240.0 L 353.0 233.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="360.0" y="175.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">12 cm</text>
+<text x="202.0" y="268.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">circumference of the cylinder</text>
+</svg>

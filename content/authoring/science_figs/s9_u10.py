@@ -47,3 +47,19 @@ for ids, f in [
     ("s5a04", CARD("bottle", "A liquid in a sealed jar")),
 ]:
     for i in ids.split(): FIGS["s9u10" + i if not i.startswith("v2__") else "v2_s9u10_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u10s1r02", {"kind": "sciCards", "cards": [{"icon": "", "t": "a lake at 15 °C"}, {"icon": "", "t": "a kettle of water at 95 °C"}]}),
+    ("v2_s9u10_10_1_01", {"kind": "scene", "h": 230, "art": [["@bath", 130, 98, 160], ["@hotdrink", 360, 112, 110]], "text": [["a bath at 60 °C", 130, 206, 18], ["a cup of tea at 60 °C", 360, 206, 18]]}),
+    ("s9u10s1a02", {"kind": "sciCards", "cards": [{"icon": "", "t": "1 kg of water at 50 °C"}, {"icon": "", "t": "2 kg of water at 50 °C"}]}),
+    ("s9u10s2n10", {"kind": "sciCards", "cards": [{"icon": "phone", "t": "A phone running out of charge"}]}),
+    ("s9u10s3p14", {"kind": "scene", "h": 230, "art": [["@lid", 240, 98, 160]], "text": [["a pan with a lid", 240, 206, 18]]}),
+    ("v2_s9u10_10_4_04", {"kind": "scene", "h": 230, "ovals": [[350, 52, 18, 25, "#B9824F"]], "lines": [[350, 74, 350, 162, "#B9824F", 10]], "art": [["@spoon", 130, 98, 150]], "text": [["a metal spoon", 130, 206, 18], ["a wooden spoon", 350, 206, 18]]}),
+    ("s9u10s4h02", {"kind": "sciCards", "cards": [{"icon": "pan", "t": "A steel pot with a wooden handle"}]}),
+    ("s9u10s5a01 s9u10v3Bq15 s9u10v3Bq16 s9u10v3Bq17 s9u10v3Bq18", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "Dishes of water with different surface areas"}]}),
+    ("s9u10s5a02", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "A dish of water"}]}),
+    ("s9u10s5p03 s9u10v3Bq08", {"kind": "sciCards", "cards": [{"icon": "cloudrain", "t": "A puddle after rain"}]}),
+    ("s9u10v3Bq03", {"kind": "scene", "h": 230, "art": [["@hotdrink", 130, 124, 84], ["@hotdrink", 345, 98, 150]], "text": [["a small cup of tea", 130, 206, 18], ["a large cup of tea", 345, 206, 18]]}),
+    ("s9u10s1p05 s9u10s1p12 v2_s9u10_10_2_02", {"kind": "scene", "h": 230, "art": [["@hotdrink", 240, 98, 160]], "text": [["a hot drink left in a room", 240, 206, 18]]}),
+]:
+    for i in ids.split(): FIGS[i] = f

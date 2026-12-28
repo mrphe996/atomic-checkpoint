@@ -1,5 +1,49 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 3 Unit 2 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(3, 2)
+"""Science Stage 3 Unit 2 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p3u02s1p01 p3u02s1a02 p3u02s1a03 p3u02v3Bq01", {"kind": "sciCards", "cards": [{"icon": "smoke", "t": "gases"}]}),
+    ("p3u02s1p02 p3u02s3a02 p3u02s4p04", {"kind": "sciCards", "cards": [{"icon": "cup", "t": "a cup"}]}),
+    ("p3u02s1p05", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "ice"}]}),
+    ("p3u02s1p06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@balloon", 240, 88, 132]], "text": [["air in a balloon", 240, 176, 18]]}),
+    ("p3u02s1p07", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "a liquid"}]}),
+    ("p3u02s1p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@ball", 240, 88, 132]], "text": [["a beach ball", 240, 176, 18]]}),
+    ("p3u02s1p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sand", 240, 88, 132]], "text": [["sand", 240, 176, 18]]}),
+    ("p3u02s1p19", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "a solid"}, {"icon": "jug", "t": "a liquid"}]}),
+    ("p3u02s1a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@smell", 240, 88, 132]], "text": [["a smell", 240, 176, 18]]}),
+    ("p3u02s1h01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@honey", 240, 88, 132]], "text": [["honey", 240, 176, 18]]}),
+    ("p3u02s2p01 p3u02s2p03 v2_s3u02_2_2_02 p3u02s2p04 p3u02s2p06 p3u02s2p08 p3u02s2p09 p3u02s2p11 p3u02s2p19 p3u02s2a03 p3u02s2h01 p3u02s4p06 p3u02s4p07 p3u02s4p09 p3u02s4p11 p3u02s4p19 p3u02s4p20 p3u02s4a01 p3u02s4a02 p3u02s4a03 p3u02s4h01 p3u02s5p03 p3u02s5p11 p3u02v3Aq22 p3u02v3Bq04 p3u02v3Bq08 p3u02v3Bq24", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "separating mixtures"}]}),
+    ("p3u02s2p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sand", 122, 88, 124], ["@shell", 358, 88, 124]], "text": [["sand", 122, 176, 17], ["a shell", 358, 176, 17]]}),
+    ("p3u02s2a01", {"kind": "sciCards", "cards": [{"icon": "rice", "t": "rice"}]}),
+    ("p3u02s2a02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@river", 240, 88, 132]], "text": [["a river", 240, 176, 18]]}),
+    ("p3u02s3p01 p3u02s3p02 p3u02s3p05 p3u02s3p08 p3u02s3p10 p3u02s3p19 p3u02s3p20 p3u02s3a03 p3u02v3Aq09 p3u02v3Aq10 p3u02v3Aq12 p3u02v3Aq23 p3u02v3Bq23", {"kind": "sciCards", "cards": [{"icon": "cup", "t": "dissolving"}]}),
+    ("v2_s3u02_2_3_03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sugar", 122, 88, 124], ["@water", 358, 88, 124]], "text": [["sugar", 122, 176, 17], ["warm water", 358, 176, 17]]}),
+    ("p3u02s3p04 p3u02s5a02 p3u02s5a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sea", 240, 88, 132]], "text": [["the sea", 240, 176, 18]]}),
+    ("p3u02s3a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sea", 240, 88, 132]], "text": [["sea water", 240, 176, 18]]}),
+    ("p3u02s4p02 p3u02s4p03 p3u02v3Aq07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@muddy", 240, 88, 132]], "text": [["muddy water", 240, 176, 18]]}),
+    ("v2_s3u02_2_4_04", {"kind": "sciCards", "cards": [{"icon": "paper", "t": "paper"}]}),
+    ("p3u02s4p10", {"kind": "sciCards", "cards": [{"icon": "fish", "t": "a fish"}]}),
+    ("p3u02s5p01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@nail", 240, 88, 132]], "text": [["iron", 240, 176, 18]]}),
+    ("v2_s3u02_2_5_05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rock", 240, 88, 132]], "text": [["rock salt", 240, 176, 18]]}),
+    ("p3u02s5p04", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@nail", 240, 88, 132]], "text": [["metal", 240, 176, 18]]}),
+    ("p3u02s5p07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@salt", 240, 88, 132]], "text": [["salt", 240, 176, 18]]}),
+    ("p3u02s5p08 p3u02s5p19", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@magnet", 240, 88, 132]], "text": [["a magnet", 240, 176, 18]]}),
+    ("p3u02s5p09", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "water"}]}),
+    ("p3u02s5p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sand", 240, 88, 132]], "text": [["a sand pit", 240, 176, 18]]}),
+    ("p3u02s5a01 p3u02v3Bq18 p3u02v3Bq19 p3u02v3Bq20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@mix", 240, 88, 132]], "text": [["a mixture", 240, 176, 18]]}),
+    ("p3u02v3Aq01", {"kind": "sciCards", "cards": [{"icon": "milk", "t": "milk"}]}),
+    ("p3u02v3Aq03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@balloon", 240, 88, 132]], "text": [["a balloon", 240, 176, 18]]}),
+    ("p3u02v3Aq05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@hotdrink", 240, 88, 132]], "text": [["sugar in tea", 240, 176, 18]]}),
+    ("p3u02v3Aq06", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "a jug"}]}),
+    ("p3u02v3Aq08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@nail", 122, 88, 124], ["@salt", 358, 88, 124]], "text": [["iron", 122, 176, 17], ["salt", 358, 176, 17]]}),
+    ("p3u02v3Aq15 p3u02v3Aq16 p3u02v3Aq17", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rice", 122, 88, 124], ["@peas", 358, 88, 124]], "text": [["rice", 122, 176, 17], ["peas", 358, 176, 17]]}),
+    ("p3u02v3Aq18 p3u02v3Aq19 p3u02v3Aq20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@muddy", 240, 88, 132]], "text": [["sandy water", 240, 176, 18]]}),
+    ("p3u02v3Aq24", {"kind": "sciCards", "cards": [{"icon": "sun", "t": "the Sun"}]}),
+    ("p3u02v3Bq03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bowl", 240, 88, 132]], "text": [["a bowl", 240, 176, 18]]}),
+    ("p3u02v3Bq05", {"kind": "sciCards", "cards": [{"icon": "beaker", "t": "salt in water"}]}),
+    ("p3u02v3Bq07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@magnet", 122, 88, 124], ["@sand", 358, 88, 124]], "text": [["a magnet", 122, 176, 17], ["sand", 358, 176, 17]]}),
+    ("p3u02v3Bq09 p3u02v3Bq10 p3u02v3Bq11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@salt", 122, 88, 124], ["@water", 358, 88, 124]], "text": [["salt", 122, 176, 17], ["water", 358, 176, 17]]}),
+    ("p3u02v3Bq15 p3u02v3Bq16 p3u02v3Bq17", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@spoon", 122, 88, 124], ["@water", 358, 88, 124]], "text": [["one spoon", 122, 176, 17], ["water", 358, 176, 17]]}),
+]:
+    for i in ids.split(): FIGS[i] = f

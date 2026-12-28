@@ -42,8 +42,7 @@ NEW_STOPS = {
 DROP = {"13.1": ["s8u13s1p01", "s8u13s1p06", "s8u13s1p11"], "13.2": ["s8u13s2p01", "s8u13s2p09", "s8u13s2p12"]}
 
 RAIN = {"kind": "barchart", "labels": ["Jan", "Mar", "May", "Jul", "Sep", "Nov"], "values": [20, 60, 250, 320, 280, 40], "ymax": 350, "step": 50, "ylabel": "Rainfall (mm)"}
-ALT = {"kind": "linegraph", "x": {"min": 0, "max": 3000, "step": 500, "label": "Height above sea level (m)"}, "y": {"min": 0, "max": 30, "step": 5, "label": "Average temperature (°C)"},
-       "series": [{"pts": [[0, 27], [1000, 20.5], [2000, 14], [3000, 7.5]], "label": "mountain"}]}
+ALT = {"kind": "linegraph", "x": {"min": 0, "max": 3000, "step": 500, "label": "Height above sea level (m)"}, "y": {"min": 0, "max": 30, "step": 1, "label": "Average temperature (°C)"}, "series": [{"pts": [[0, 27], [1000, 20.5], [2000, 14], [3000, 7.5]]}]}
 ICE = {"kind": "linegraph", "x": {"min": 0, "max": 400, "step": 100, "label": "Thousands of years ago"}, "y": {"min": -10, "max": 4, "step": 2, "label": "Temperature compared with today (°C)"},
        "series": [{"pts": [[0, 0], [20, -8], [125, 2], [150, -8], [240, 1], [270, -8], [330, 2], [350, -8], [400, 1]], "label": "ice core record"}]}
 NEW_PRAC = {
@@ -58,8 +57,8 @@ NEW_PRAC = {
   nm("s8u13s2p21", "M", "O3", "Use the graph. About how many thousand years ago was the last glacial maximum (coldest point)?", 20, "thousand years ago", tol=5, units=["thousand years ago", ""], fig=ICE, skill="Data"),
   ex("s8u13s2p22", "H", "O3", "Use the graph. Describe the pattern and say what it shows about Earth's climate.",
      [("temperature goes up and down in cycles / repeating pattern", ["cycle|up and down|repeat|pattern|rises and falls"]), ("glacials (cold) and interglacials (warm) about every 100 000 years / climate changes naturally", ["100|glacial|interglacial|natural|ice age"])],
-     "The temperature rises and falls in repeating cycles, with cold glacials and warm interglacials about every 100 000 years. Earth's climate has changed naturally many times.", fig=ICE, skill="Data"),
-  mc("s8u13s2p23", "H", "O4", "Use the Mauna Loa graph. Which statement is best supported by the data?", "CO₂ rose every decade, and faster after 1990", [("CO₂ stayed the same", "It rose."), ("CO₂ fell after 2000", "It kept rising."), ("CO₂ rose only before 1980", "It kept rising.")], fig=ML, skill="Data"),
+     "The temperature rises and falls in repeating cycles, with cold glacials and warm interglacials about every 100 000 years. Earth's climate has changed naturally many times.", fig={"kind": "linegraph", "x": {"min": 0, "max": 400, "step": 100, "label": "Thousands of years ago"}, "y": {"min": -10, "max": 4, "step": 2, "label": "Temperature compared with today (°C)"}, "series": [{"pts": [[0, 0], [20, -8], [125, 2], [150, -8], [240, 1], [270, -8], [330, 2], [350, -8], [400, 1]]}, {"pts": [[400, 3.2]], "line": False, "dots": False, "label": "ice core record", "c": "#0149AF"}]}, skill="Data"),
+  mc("s8u13s2p23", "H", "O4", "Use the Mauna Loa graph. Which statement is best supported by the data?", "CO₂ rose every decade, and faster after 1990", [("CO₂ stayed the same, within small ups and downs", "It rose."), ("CO₂ rose until 2000, and then it began to fall", "It kept rising."), ("CO₂ rose until 1980, and then it stayed the same", "It kept rising.")], fig={"kind": "linegraph", "x": {"min": 1950, "max": 2020, "step": 10, "label": "Year"}, "y": {"min": 300, "max": 440, "step": 20, "label": "CO₂ (parts per million)"}, "series": [{"pts": [[1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414]], "names": ["317", "326", "339", "354", "370", "390", "414"]}, {"pts": [[1994, 392]], "line": False, "dots": False, "label": "Mauna Loa", "c": "#0149AF"}]}, skill="Data"),
  ],
 }
 NEW_ADV = {

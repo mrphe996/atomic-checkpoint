@@ -32,7 +32,7 @@ Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
   const name = url.pathname.split('/').filter(Boolean).pop() || '';
   const route = ROUTES[name];
-  if (name === 'health') return Response.json(await health(), { headers: h });
+  if (name === 'health') return Response.json(await health(url.searchParams), { headers: h });
   if (name === 'audio') return audio(req, url, h);
   if (!route) return Response.json({ error: 'not_found' }, { status: 404, headers: h });
   let body: unknown = {};
@@ -64,12 +64,12 @@ async function audio(req: Request, url: URL, h: Record<string, string>) {
   } catch (e) { console.error(e); const s = (e as { status?: number }).status; return Response.json({ error: 'audio' }, { status: s || 502, headers: h }); }
 }
 
-// Deployment self-check: answer-key checksum + every paper marked with its own keys must score full automatic marks.
-async function health() {
-  const buf = new TextEncoder().encode(JSON.stringify(UNITS));
-  const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf))).map((b) => b.toString(16).padStart(2, '0')).join('');
+// Deployment self-check: answer-key checksum + every paper marked with its own keys must score full automatic marks. A request has about two seconds of processor time, so all papers come in parts: ?part=1&of=4 … (the checksum with ?sha=1)
+async function health(p: URLSearchParams) {
+  const of = Math.max(1, Number(p.get('of')) || 1), part = Math.max(1, Number(p.get('part')) || 1);
+  const sha = p.has('sha') || of === 1 ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(UNITS))))).map((b) => b.toString(16).padStart(2, '0')).join('') : undefined;
   const papers: Record<string, unknown> = {};
-  for (const [u, pack] of Object.entries(UNITS as Record<string, { papers: Record<string, any[]> }>)) for (const [f, paper] of Object.entries(pack.papers)) {
+  for (const [u, pack] of Object.entries(UNITS as Record<string, { papers: Record<string, any[]> }>).filter((_, i) => i % of === part - 1)) for (const [f, paper] of Object.entries(pack.papers)) {
     const answers: Record<string, unknown> = {};
     for (const q of paper) answers[q.id] = right(q);
     const r = G.scoreTest(paper, answers);

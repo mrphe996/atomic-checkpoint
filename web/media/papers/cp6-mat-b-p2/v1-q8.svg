@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="188" viewBox="0 0 318 188" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="318" height="188" fill="#fff"/>
+<g transform="translate(-178.5 1.0)">
+<line x1="190.5" y1="177.0" x2="190.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="232.5" y1="177.0" x2="232.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="274.5" y1="177.0" x2="274.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="316.5" y1="177.0" x2="316.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="358.5" y1="177.0" x2="358.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="400.5" y1="177.0" x2="400.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="442.5" y1="177.0" x2="442.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="484.5" y1="177.0" x2="484.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="190.5" y1="177.0" x2="484.5" y2="177.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="190.5" y1="135.0" x2="484.5" y2="135.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="190.5" y1="93.0" x2="484.5" y2="93.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="190.5" y1="51.0" x2="484.5" y2="51.0" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="190.5" y1="9.0" x2="484.5" y2="9.0" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="190.5" y="9.0" width="294.0" height="168.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+</g>
+</svg>

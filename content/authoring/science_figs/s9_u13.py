@@ -37,3 +37,30 @@ for ids, f in [
     ("s4p10 s4p14 s4a03 s4p05", {"kind": "sciGreenhouse"}), ("s4p13 s4p03", CARD("", "A flooded street")),
 ]:
     for i in ids.split(): FIGS["s9u13" + i if not i.startswith("v2__") else "v2_s9u13_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u13s1p06 s9u13s1p13 s9u13s2r06 s9u13s2a03 s9u13v3Aq21", {"kind": "sciCards", "cards": [{"icon": "volcano", "t": "Earthquakes and volcanoes"}]}),
+    ("s9u13s2h01", {"kind": "sciCards", "cards": [{"icon": "map", "t": "A map of earthquakes and volcanoes"}]}),
+    ("s9u13s1p14", {"kind": "scene", "h": 230, "art": [["@sea", 240, 98, 160]], "text": [["rising seas", 240, 206, 18]]}),
+    ("s9u13s4p07", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "Melting ice sheets"}]}),
+    ("s9u13s2r07 s9u13s2p08 s9u13s2p14 s9u13s2a01 s9u13v3Aq25", {"kind": "sciCards", "cards": [{"icon": "map", "t": "Alfred Wegener's map of joined continents"}]}),
+    ("s9u13s2p09", {"kind": "sciCards", "cards": [{"icon": "leaf", "t": "Glossopteris fossils"}]}),
+    ("s9u13s3p03", {"kind": "sciCards", "cards": [{"icon": "flame", "t": "Burning a fuel"}]}),
+    ("s9u13s3a04", {"kind": "scene", "h": 230, "art": [["@sea", 240, 98, 160]], "text": [["the ocean", 240, 206, 18]]}),
+    ("s9u13s4p03", {"kind": "sciCards", "cards": [{"icon": "thermo", "t": "A warming climate"}]}),
+    ("s9u13s4a04", {"kind": "scene", "h": 230, "art": [["@island", 240, 98, 160]], "text": [["a low-lying island", 240, 206, 18]]}),
+    ("s9u13v3Bq19 s9u13v3Bq20", {"kind": "sciCards", "cards": [{"icon": "map", "t": "South America and Africa on a world map"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("s9u13v3Bq25 s9u13s1a01", {"kind": "sciCards", "cards": [{"icon": "globe", "t": "the Atlantic Ocean gets wider every year"}]}),
+    ("s9u13s3r06 s9u13s3r07 s9u13s3p08 s9u13s3p14 s9u13s3p04 v2_s9u13_13_3_03 s9u13s3p06 s9u13s3p11 s9u13s3p12 s9u13s3p13 s9u13s3p17 s9u13v3Aq05 s9u13s3n02", {"kind": "flow", "w": 112, "nodes": [{"t": "CO₂ in the air", "x": 240, "y": 30, "c": "#D9EEF9"}, {"t": "plants", "x": 72, "y": 150, "c": "#CDEBC5"}, {"t": "animals", "x": 240, "y": 150, "c": "#FBE3B3"}, {"t": "fossil fuels", "x": 408, "y": 150, "c": "#D7DBE6"}, {"t": "dead matter", "x": 240, "y": 280, "c": "#E7DCCB"}], "edges": [[0, 1], [1, 0], [1, 2], [2, 0], [3, 0], [1, 4], [2, 4], [4, 3]]}),
+    ("s9u13s3p10 s9u13v3Bq01", {"kind": "scene", "h": 230, "lines": [[60, 170, 420, 170, "#5E8A33", 6], [70, 170, 66, 152, "#5E8A33", 3], [70, 170, 74, 152, "#5E8A33", 3], [84, 170, 80, 152, "#5E8A33", 3], [84, 170, 88, 152, "#5E8A33", 3], [98, 170, 94, 152, "#5E8A33", 3], [98, 170, 102, 152, "#5E8A33", 3], [112, 170, 108, 152, "#5E8A33", 3], [112, 170, 116, 152, "#5E8A33", 3], [126, 170, 122, 152, "#5E8A33", 3], [126, 170, 130, 152, "#5E8A33", 3], [140, 170, 136, 152, "#5E8A33", 3], [140, 170, 144, 152, "#5E8A33", 3], [154, 170, 150, 152, "#5E8A33", 3], [154, 170, 158, 152, "#5E8A33", 3], [168, 170, 164, 152, "#5E8A33", 3], [168, 170, 172, 152, "#5E8A33", 3], [182, 170, 178, 152, "#5E8A33", 3], [182, 170, 186, 152, "#5E8A33", 3], [196, 170, 192, 152, "#5E8A33", 3], [196, 170, 200, 152, "#5E8A33", 3], [210, 170, 206, 152, "#5E8A33", 3], [210, 170, 214, 152, "#5E8A33", 3], [224, 170, 220, 152, "#5E8A33", 3], [224, 170, 228, 152, "#5E8A33", 3], [238, 170, 234, 152, "#5E8A33", 3], [238, 170, 242, 152, "#5E8A33", 3], [252, 170, 248, 152, "#5E8A33", 3], [252, 170, 256, 152, "#5E8A33", 3], [266, 170, 262, 152, "#5E8A33", 3], [266, 170, 270, 152, "#5E8A33", 3], [280, 170, 276, 152, "#5E8A33", 3], [280, 170, 284, 152, "#5E8A33", 3], [294, 170, 290, 152, "#5E8A33", 3], [294, 170, 298, 152, "#5E8A33", 3], [308, 170, 304, 152, "#5E8A33", 3], [308, 170, 312, 152, "#5E8A33", 3], [322, 170, 318, 152, "#5E8A33", 3], [322, 170, 326, 152, "#5E8A33", 3], [336, 170, 332, 152, "#5E8A33", 3], [336, 170, 340, 152, "#5E8A33", 3], [350, 170, 346, 152, "#5E8A33", 3], [350, 170, 354, 152, "#5E8A33", 3], [364, 170, 360, 152, "#5E8A33", 3], [364, 170, 368, 152, "#5E8A33", 3], [378, 170, 374, 152, "#5E8A33", 3], [378, 170, 382, 152, "#5E8A33", 3], [392, 170, 388, 152, "#5E8A33", 3], [392, 170, 396, 152, "#5E8A33", 3], [406, 170, 402, 152, "#5E8A33", 3], [406, 170, 410, 152, "#5E8A33", 3]], "art": [["@cow", 240, 96, 140]], "text": [["a cow and the grass it eats", 240, 206, 18]]}),
+    ("s9u13s3p02 s9u13v3Aq06", {"kind": "sciLife", "items": [{"a": "mushroom", "t": "fungi"}, {"a": "bacterium", "t": "bacteria"}], "title": "Decomposers"}),
+    ("s9u13v3Aq22", {"kind": "sciLife", "items": [{"a": "rabbit", "t": "a rabbit"}]}),
+    ("s9u13s1a04", {"kind": "scene", "h": 230, "art": [["@mountain", 240, 98, 170]], "text": [["Mount Everest", 240, 206, 18]]}),
+    ("s9u13v3Aq02", {"kind": "scene", "h": 230, "art": [["@mountain", 240, 98, 170]], "text": [["the Alps", 240, 206, 18]]}),
+    ("s9u13s4n03", {"kind": "sciFlow", "steps": [{"icon": "factory", "t": "extra carbon dioxide"}, {"icon": "question", "t": "how?"}, {"icon": "globe", "t": "Earth gets warmer"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

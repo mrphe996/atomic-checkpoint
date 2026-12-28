@@ -12,7 +12,7 @@
     svg: W(`
       <rect x="120" y="282" width="210" height="22" rx="6" fill="${C.navy}"/>
       <path d="M300 282 C 300 220, 330 190, 318 120 L 300 60" stroke="${C.navy}" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <rect x="150" y="40" width="34" height="96" rx="5" transform="rotate(-18 167 88)" fill="${C.grey}"/>
+      <path d="M302 62 L182 92" stroke="${C.navy}" stroke-width="16" stroke-linecap="round"/><rect x="150" y="40" width="34" height="96" rx="5" transform="rotate(-18 167 88)" fill="${C.grey}"/>
       <rect x="128" y="14" width="30" height="30" rx="4" transform="rotate(-18 143 29)" fill="${C.blue}"/>
       <path d="M190 134 l-8 28 h18 z" fill="${C.blue}"/><path d="M206 132 l2 24 h12 l-2 -24z" fill="${C.grey}"/>
       <rect x="140" y="178" width="170" height="12" rx="3" fill="${C.navy}"/>
@@ -44,10 +44,10 @@
     svg: W(`
       <path d="M40 120 h170 c 30 0, 40 -4, 70 -4 h170 a 12 12 0 0 1 0 24 h-170 c -30 0 -40 6 -70 46 h-170 z" fill="${C.cyto}" stroke="${C.dgreen}" stroke-width="7"/>
       <rect x="60" y="134" width="120" height="40" rx="14" fill="${C.vac}" stroke="#6A9FD8" stroke-width="2"/>
-      <circle cx="240" cy="132" r="15" fill="${C.nuc}" stroke="#5B3E8F" stroke-width="2"/>
-      <path d="M0 210 h480" stroke="#8B6B3E" stroke-width="2" stroke-dasharray="6 6"/><text x="12" y="234" font-size="14" fill="#8B6B3E">soil particles</text>
+      <circle cx="234" cy="137" r="11" fill="${C.nuc}" stroke="#5B3E8F" stroke-width="2"/>
+      <text x="378" y="184" font-size="14" text-anchor="middle" fill="#8B6B3E">soil particles</text>
       ${[300, 340, 380, 420, 455].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 104 : 152}" r="9" fill="#C9A66B"/>`).join('')}`),
-    a: { extension: [380, 128], nucleus: [240, 132], vacuole: [120, 154], wall: [40, 150] }
+    a: { extension: [380, 128], nucleus: [234, 137], vacuole: [120, 154], wall: [40, 150] }
   });
   F.neurone = () => ({
     svg: W(`
@@ -118,7 +118,7 @@
     const lv = yv(o.value);
     return {
       svg: W(`<rect x="${x0}" y="${top - 10}" width="${w}" height="${bot - top + 20}" rx="6" fill="#F7FBFF" stroke="${C.grey}" stroke-width="3"/>
-        <path d="M${x0 + 2} ${lv - 6} Q ${x0 + w / 2} ${lv + 10} ${x0 + w - 2} ${lv - 6} V ${bot + 8} H ${x0 + 2} Z" fill="#9BC5F2" opacity=".8"/>
+        <path d="M${x0 + 2} ${lv - 6} Q ${x0 + w / 2} ${lv + 6} ${x0 + w - 2} ${lv - 6} V ${bot + 8} H ${x0 + 2} Z" fill="#9BC5F2" opacity=".8"/>
         ${ticks}<text x="${x0 + w + 14}" y="${top + 4}" font-size="16" fill="${C.navy}">${o.unit}</text>
         <rect x="${x0 - 40}" y="${bot + 10}" width="${w + 80}" height="10" rx="4" fill="${C.grey}"/>`, 'data-zoomable="1"'), a: {}, zoom: `${x0 - 50} ${lv - 34} ${w + 100} 68`
     };

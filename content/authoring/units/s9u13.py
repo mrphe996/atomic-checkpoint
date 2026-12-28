@@ -58,7 +58,7 @@ u.ex("a", "Explain why the Atlantic Ocean is slowly getting wider.", [("plates p
      "At the Mid-Atlantic Ridge the plates are pulling apart, driven by convection currents. Magma rises and cools to form new crust, so the ocean slowly widens.")
 u.nm("a", "The Atlantic widens 2.5 cm a year. How many kilometres wider will it be in 1 million years? (100 000 cm = 1 km)", 25, "km")
 u.mc("a", "Why does convection need a fluid, such as the hot, slowly flowing mantle rock?", "The material must be able to move and carry heat", ["Solids carry heat by convection best", "Fluids cannot be heated", "Convection only happens in space"], skill="Reasoning")
-u.mc("a", "Mount Everest still grows a few millimetres a year. What is the best explanation?", "The Indian and Eurasian plates are still pushing together", ["Snow is piling up", "The mantle is cooling", "The plates are pulling apart"], skill="Reasoning")
+u.mc("a", "Mount Everest still grows a few millimetres a year. What is the best explanation?", "The Indian and Eurasian plates are still pushing together", ["More snow piles up on the mountain every year than melts away", "The mantle below it is cooling and getting thicker", "The Indian and Eurasian plates are still slowly pulling apart"], skill="Reasoning")
 u.stop("rising seas are eating away coastlines", "Over millions of years, Earth's surface changed because…", "tectonic plates moved", ["the Sun moved", "the Moon shrank", "oceans froze"])
 u.stop("These currents drag the plates slowly along", "Tectonic plates are moved by convection currents in the…", "mantle", ["crust", "atmosphere", "oceans"])
 u.stop("we get earthquakes", "Where plates push together, … form.", "fold mountains", ["rift valleys", "ocean ridges", "hot springs"])
@@ -97,7 +97,7 @@ u.od("p", "Order how magnetic stripes form.", ["Magma rises at the ridge", "It c
 u.ex("a", "Explain how several different types of evidence together made scientists accept that plates move.", [("one piece alone could be coincidence", ["coincidence|alone|one piece"]), ("fossils, coastlines, volcanoes, stripes all agree", ["fossil|coast|volcano|stripe"]), ("convection gave a mechanism / explanation", ["convect|mechanism|cause|explain"])],
      "A single clue, like fitting coastlines, might be coincidence. But fossils, coastlines, volcano patterns and magnetic stripes all point the same way, and mantle convection explained how plates could move, so scientists accepted the theory.")
 u.nm("a", "Two magnetic stripes are 50 km apart, and the plates move apart at 2.5 cm a year. How many years did that take? (1 km = 100 000 cm)", 2000000, "years")
-u.mc("a", "Why are earthquakes rare in the middle of a large plate?", "Plates are rigid, so stress builds up mostly at their edges", ["Plates melt in the middle", "There is no rock there", "Earthquakes need oceans"], skill="Reasoning")
+u.mc("a", "Why are earthquakes rare in the middle of a large plate?", "Plates are rigid, so stress builds up mostly at their edges", ["Plates melt in the middle, so the soft rock there cannot break", "There is no solid rock there, so nothing in the plate can break", "Earthquakes need the water of an ocean, and the middle is dry land"], skill="Reasoning")
 u.mc("a", "If identical fossils were found on two continents separated by a narrow land bridge, would it be strong evidence of plate movement?", "No, animals could have walked across", ["Yes, always", "No, fossils prove nothing", "Yes, bridges move plates"], skill="Evidence")
 u.stop("a single giant continent that broke apart", "Which clue suggests South America and Africa were joined?", "Their coastlines fit together", ["They have the same weather", "They have the same rivers", "They are the same size"])
 u.stop("where plates are moving", "Volcanoes and earthquakes occur mainly…", "along plate boundaries", ["in plate centres", "at the poles", "nowhere"])
@@ -113,7 +113,7 @@ u.ex("r", "Explain why burning fossil fuels upsets the carbon cycle.", [("fossil
 u.mc("r", "Plants take in carbon dioxide for…", "photosynthesis", ["respiration only", "combustion", "decomposition"])
 u.mc("r", "Animals get carbon by…", "feeding", ["photosynthesis", "breathing in carbon dioxide", "drinking water"])
 u.mc("r", "Burning fuel is called…", "combustion", ["respiration", "photosynthesis", "decomposition"], d="H")
-u.mc("r", "Why did some dead organisms become fossil fuels instead of decomposing?", "They were buried where decomposers could not break them down", ["They were too hot", "Decomposers ate them twice", "They were still alive"], d="VH")
+u.mc("r", "Why did some dead organisms become fossil fuels instead of decomposing?", "They were buried where decomposers could not break them down", ["They were too hot for any decomposers to live near them", "Decomposers ate them first and then turned them into coal and oil", "They were still alive when they were buried, so they did not decay"], d="VH")
 mcs("p", [
     ("All living things release carbon dioxide by…", "respiration", ["photosynthesis", "combustion only", "drinking"]),
     ("Decomposers release carbon from…", "dead organisms", ["the Sun", "rocks", "the Moon"]),
@@ -137,7 +137,7 @@ u.gd("p", "Carbon store or process?", "Type", [("Coal", "Store"), ("Burning", "P
 u.ex("a", "Suggest two ways to reduce the amount of carbon dioxide humans add to the air, and explain each.", [("use renewable energy instead of fossil fuels", ["renewable|solar|wind|less fossil"]), ("plant trees / stop deforestation", ["plant|tree|forest"]), ("explanation: less combustion / more photosynthesis", ["combust|burn|photosynth|absorb"])],
      "Generate electricity from renewable sources, so less fossil fuel is burned. Plant trees and protect forests, so more carbon dioxide is taken in by photosynthesis.")
 u.nm("a", "A car releases 120 g of carbon dioxide per km. How many kilograms does it release in 500 km?", 60, "kg")
-u.mc("a", "Why is burning wood from a sustainably replanted forest considered nearly carbon neutral?", "New trees take in about the same carbon dioxide as burning released", ["Wood releases no carbon dioxide", "Trees do not respire", "Fire destroys carbon"], skill="Reasoning")
+u.mc("a", "Why is burning wood from a sustainably replanted forest considered nearly carbon neutral?", "New trees take in about the same carbon dioxide as burning released", ["Wood releases no carbon dioxide when it burns, as it is not a fossil fuel", "New trees do not respire, so they release no carbon dioxide", "Fire destroys the carbon in the wood and none of it is left"], skill="Reasoning")
 u.mc("a", "Why does warming oceans make the carbon problem worse?", "Warmer water holds less dissolved carbon dioxide", ["Warm water absorbs more carbon dioxide", "Oceans burn carbon", "Fish make carbon dioxide disappear"], skill="Reasoning")
 u.stop("decomposers release carbon from dead organisms", "Plants take in carbon dioxide for…", "photosynthesis", ["respiration", "combustion", "decomposition"])
 u.stop("Humans now add carbon faster than the cycle can remove it", "Burning fossil fuels is called…", "combustion", ["respiration", "photosynthesis", "decomposition"])
@@ -149,8 +149,8 @@ u.gr("r", "Global temperature change since 1880. Plot the points.", {"label": "Y
 u.tb("r", "Sea level rises about 3.5 mm a year. Complete the table.", ["Years", "Rise (mm)"], [["10", B(35)], ["100", B(350)]])
 u.ex("r", "Explain two reasons why sea levels are rising.", [("warmer water expands", ["expand"]), ("ice sheets / glaciers melt", ["melt|ice"]), ("linked to global warming", ["warm|temperature"])],
      "As the oceans warm, the water expands, and ice sheets and glaciers on land melt, adding more water. Both are caused by global warming.")
-u.mc("r", "Climate change is a change in Earth's…", "long-term pattern of temperature, wind and rainfall", ["weather today", "tides", "day length"])
-u.mc("r", "In the past, an asteroid impact changed the climate by…", "throwing up dust that blocked sunlight", ["adding water", "creating oceans", "making the Sun hotter"])
+u.mc("r", "Climate change is a change in Earth's…", "long-term pattern of temperature, wind and rainfall", ["temperature, wind and rainfall from one day to the next", "tides, which rise and fall twice a day", "day length, which changes from summer to winter"])
+u.mc("r", "In the past, an asteroid impact changed the climate by…", "throwing up dust that blocked sunlight", ["adding so much water that the land flooded", "creating new oceans that cooled the land", "making the Sun hotter for thousands of years"])
 u.mc("r", "What does the temperature graph show about the last 30 years?", "Warming has been much faster than before", ["Temperatures have fallen", "No change", "Warming has slowed"], d="H")
 u.mc("r", "Why are cities like Jakarta especially threatened by climate change?", "They are low-lying coastal cities facing rising seas", ["They are high in mountains", "They have no rainfall", "They are near the poles"], d="VH")
 mcs("p", [
@@ -161,7 +161,7 @@ mcs("p", [
     ("Human activity is upsetting the…", "carbon cycle", ["rock cycle only", "Moon's orbit", "magnetic field"]),
     ("Warmer oceans…", "expand", ["shrink", "freeze", "disappear"]),
     ("Ice sheets melting causes sea levels to…", "rise", ["fall", "stay the same", "freeze"]),
-    ("Climate change in the past was caused by…", "natural events such as asteroids and ice ages", ["cars", "factories", "power stations"]),
+    ("Climate change in the past was caused by…", "natural events such as asteroid impacts", ["cars, lorries and planes burning fuel", "smoke from factories and coal mines", "power stations that burn coal, oil and gas"]),
     ("Climate is different from weather because it describes…", "long-term patterns", ["today only", "one storm", "one hour"]),
     ("A greenhouse gas released by burning fuel is…", "carbon dioxide", ["oxygen", "nitrogen", "argon"]),
     ("Droughts reduce…", "crop yields", ["sea level", "rainfall forecasting", "air pressure"]),
@@ -174,7 +174,7 @@ u.mt("p", "Match the cause to the effect.", [("Warmer oceans", "sea water expand
 u.ms("p", "Select ALL the predicted effects of climate change.", ["Rising sea levels", "More droughts", "More severe storms"], ["More ice ages", "Fewer floods everywhere"])
 u.od("p", "Order the chain of events.", ["More carbon dioxide released", "More heat trapped", "Global temperatures rise", "Ice melts and seas rise"])
 u.ex("a", "Using the temperature graph, describe the trend since 1880 and explain how scientists link it to human activity.", [("small changes until ~1960, then rapid rise", ["rise|increase|warm"]), ("about 1 °C warmer", ["1 ?°c|1\\.0|one degree"]), ("matches rise in CO2 from burning fuels", ["carbon|co2|fossil|burn"])],
-     "Temperatures changed little until about 1960, then rose quickly, reaching about 1 °C above 1880 levels. This rise matches the increase in carbon dioxide from burning fossil fuels, which traps more heat.")
+     "Temperatures changed little until about 1960, then rose quickly, reaching about 1 °C above the 1951–1980 average. This rise matches the increase in carbon dioxide from burning fossil fuels, which traps more heat.")
 u.nm("a", "If sea level rises 3.5 mm a year, how many centimetres will it rise in 80 years?", 28, "cm")
 u.mc("a", "Why do scientists say current climate change is different from past natural changes?", "It is happening much faster and is driven by human activity", ["It is slower", "It is caused only by asteroids", "It has stopped"], skill="Reasoning")
 u.mc("a", "A low-lying island nation is most concerned about which effect?", "Rising sea levels", ["Fewer storms", "More ice", "Colder winters"], skill="Application")

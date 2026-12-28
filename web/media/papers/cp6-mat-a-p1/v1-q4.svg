@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="240" viewBox="0 0 448 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="448" height="240" fill="#fff"/>
+<g transform="translate(-161.4 4.0)">
+<path d="M 173.4 203.2 L 413.4 203.2 L 550.2 114.4 L 310.2 114.4 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<rect x="173.4" y="59.2" width="144.0" height="144.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<path d="M 173.4 59.2 L 255.6 6.0 L 399.6 6.0 L 317.4 59.2 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<path d="M 317.4 203.2 L 399.6 150.0 L 399.6 6.0 L 317.4 59.2 Z" fill="#B9C0CA" stroke="#222222" stroke-width="1.8"/>
+<rect x="317.4" y="107.2" width="96.0" height="96.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<path d="M 317.4 107.2 L 372.1 71.7 L 468.2 71.7 L 413.4 107.2 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<path d="M 413.4 203.2 L 468.2 167.7 L 468.2 71.7 L 413.4 107.2 Z" fill="#B9C0CA" stroke="#222222" stroke-width="1.8"/>
+<text x="552.9" y="35.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+<text x="293.4" y="222.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Front edge</text>
+<text x="245.4" y="137.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">A</text>
+<text x="365.4" y="161.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">B</text>
+</g>
+</svg>

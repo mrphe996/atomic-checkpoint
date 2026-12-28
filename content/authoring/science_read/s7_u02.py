@@ -16,7 +16,7 @@ READ["2.1"] = L(
       "Write down your idea. This lesson is about why everybody must measure with the **same units**."),
     I("Why do we measure?",
       "A **measurement** tells us **how much** of something there is. It always has two parts: a **number** and a **unit**.",
-      fig=CARD("A number and a unit", [{"icon": "pill", "t": "10 ml", "d": "a dose of cough medicine"}, {"icon": "wheat", "t": "500 g", "d": "a bag of rice"},
+      fig=CARD("A number and a unit", [{"icon": "bottle", "t": "10 ml", "d": "a dose of cough medicine"}, {"icon": "rice", "t": "500 g", "d": "a bag of rice"},
                                        {"icon": "thermo", "t": "37.2 °C", "d": "a body temperature"}, {"icon": "clock", "t": "48.6 s", "d": "a 400 m race"}], 4),
       then=["'The medicine dose is 10' means nothing – 10 what? Without the unit, a measurement is useless and can even be dangerous.",
             "Scientists also measure to protect our world: the amount of dust in city air, the temperature of the sea, the number of turtles on a beach."]),

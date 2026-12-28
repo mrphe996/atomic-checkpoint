@@ -2,13 +2,14 @@
 The bench itself gives the next move (its own "Show me" hint: from, to); the test only makes the move and looks what happens.
   tap   phone, touch: tap the thing, then tap the place where it goes          side   the same on a phone held sideways (every sixth unit, or the units you name)
   key   computer: Tab, Enter and the arrow keys only                           drag   phone: the finger carries the thing
+  old   tap, but the click of a touch that comes to another part of the bench than the finger went down on has no count, as in Chromium 143 (XP-CLICK-01; every sixth unit, Science 7 Unit 14 among them)
 Fails when a goal cannot be reached, a thing leaves its place while it is held, a thing or a place cannot be hit or has no name, Tab never gets there, or the page throws an error.
-Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_exp.py [tap] [side] [key] [drag] [s7u05 ...]   (default: tap, side and key, all 78; PAGES=3 at once in one browser)"""
+Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_exp.py [tap] [side] [key] [old] [drag] [s7u05 ...]   (default: tap, side, key and old, all 78; PAGES=3 at once in one browser)"""
 import asyncio, math, os, re, sys, time
 from playwright.async_api import async_playwright
 from _nostory import JS as NOSTORY
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-MODES = [a for a in sys.argv[1:] if a in ('tap', 'side', 'key', 'drag')] or ['tap', 'side', 'key']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
+MODES = [a for a in sys.argv[1:] if a in ('tap', 'side', 'key', 'old', 'drag')] or ['tap', 'side', 'key', 'old']; ONLY = [a for a in sys.argv[1:] if re.fullmatch(r's\du\d\d', a)]
 UNITS = ONLY or [f's{s}u{u:02d}' for s in range(1, 10) for u in range(1, (14 if s >= 7 else 6) + 1)]
 SIGNUP = re.search(r'^SIGNUP = "(.*)"$', open(os.path.join(ROOT, 'tests/e2e_redo.py')).read(), re.M).group(1).replace('redo@', 'xp@')
 POINT = {'s7u02', 's7u06', 's7u11', 's7u14', 's8u04', 's8u05', 's8u14'}   # one wide place, and the point inside it counts
@@ -24,6 +25,8 @@ INIT = NOSTORY + """;(() => { let F = 1, v = 0, r = 0; const now = performance.n
     step: () => { if (!X.svg()) return (Core.cur().exp || {}).done ? { over: true } : { fault: 'the bench is gone' }; const i = [...document.querySelectorAll('.xp-missions li')].findIndex(l => l.classList.contains('cur')); if (i < 0) return { over: true }; let h = null; try { h = __inst.hint(__def.missions[i].id); } catch (e) { return { fault: String(e) }; } if (!h) return {};
       const a = h.from && X.at(h.from), b = h.to && X.at(h.to), t = window.__t = a && X.near(a); return { goal: __def.missions[i].id, key: JSON.stringify([h.say, X.msg(), X.svg().textContent, document.querySelector('.xp-side').textContent]), say: h.say, from: h.from, to: h.to, a, b, label: t && t.getAttribute('aria-label'), role: t && t.getAttribute('role'), thing: !!t && /^translate/.test(t.getAttribute('transform') || '') }; },
     still: () => new Promise(res => { let k = '', n = 0, t = 0; const f = () => { if (!X.svg()) return res(); const q = X.msg() + X.ok() + [...document.querySelectorAll('.xp-bench .xp-tap')].map(g => g.getAttribute('transform')).join(); n = q === k ? n + 1 : 0; k = q; if (n > 5 || ++t > 130) res(); else raf(f); }; f(); }) }; })()"""
+OLD = """;(() => { let on = null; addEventListener('pointerdown', e => { if (e.isTrusted) on = e.target; }, true); addEventListener('click', e => { if (!e.isTrusted || on.contains(e.target)) return; e.stopImmediatePropagation();
+  e.target.dispatchEvent(new PointerEvent('click', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, pointerType: 'touch', detail: 0 })); }, true); })()"""
 async def play(pg, touch, mode, k):
     """plays one experiment; None = every goal reached, otherwise what went wrong"""
     say = lambda s: f"{s['goal']}: {s['say']}"; faults = []; last, same, empty, jumps, again, once, KEY = None, 0, 0, 0, {}, set(), pg.keyboard
@@ -135,7 +138,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--mute-audio'])
         async def worker(todo):
-            phone = mode != 'key'; x = await b.new_context(viewport=dict(zip(('width', 'height'), {'key': (1280, 900), 'side': (667, 375)}.get(mode, (390, 844)))), is_mobile=phone, has_touch=phone); pg = await x.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); await pg.add_init_script(INIT)
+            phone = mode != 'key'; x = await b.new_context(viewport=dict(zip(('width', 'height'), {'key': (1280, 900), 'side': (667, 375)}.get(mode, (390, 844)))), is_mobile=phone, has_touch=phone); pg = await x.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); await pg.add_init_script(INIT + (OLD if mode == 'old' else ''))
             await pg.goto(BASE + '?reset=1'); await pg.wait_for_function('window.Backend && window.Core && window.CamExp && window.StudyCore'); await pg.evaluate(SIGNUP); await pg.wait_for_timeout(1200); touch = await x.new_cdp_session(pg)
             while todo:
                 k = todo.pop(0); errs.clear(); t = time.time()
@@ -146,7 +149,7 @@ async def main():
                 elif os.environ.get('V'): print(f'      {mode} {k} {time.time() - t:.0f} s', flush=True)
             await x.close()
         for mode in MODES:
-            n, t, all_ = len(bad), time.time(), UNITS[::6] if mode == 'side' and not ONLY else UNITS; todo = list(all_); await asyncio.gather(*(worker(todo) for _ in range(int(os.environ.get('PAGES', 3))))); n = len(all_) - len(bad) + n
+            n, t, all_ = len(bad), time.time(), UNITS if ONLY else {'side': UNITS[::6], 'old': UNITS[1::6]}.get(mode, UNITS); todo = list(all_); await asyncio.gather(*(worker(todo) for _ in range(int(os.environ.get('PAGES', 3))))); n = len(all_) - len(bad) + n
             print(f"{'PASS' if n == len(all_) else 'FAIL'}  {mode}: {n} of {len(all_)} experiments played to the end ({time.time() - t:.0f} s)", flush=True)
         await b.close()
     raise SystemExit(1 if bad else 0)

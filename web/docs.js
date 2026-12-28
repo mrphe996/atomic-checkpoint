@@ -89,7 +89,7 @@ window.CamDocs = (function () {
 /* an End of Unit or Unit Test paper looked at on a phone: one column, shorter answer lines, statements that wrap (the A4 paper itself is drawn by the print rules) */
 @media screen and (max-width:700px){.pcprint .cd-ansl{white-space:normal}.pcprint .cd-ansl em{min-width:20mm}.pcprint .cd-inl{grid-template-columns:1fr}.pcprint .cd-inl>div{white-space:normal}.pcprint .cd-opts.two{grid-template-columns:1fr}
   .pcprint .pcfill td,.pcprint .pcfill th{white-space:normal;min-width:0;padding:5px}.pcprint .cd-ring{gap:3mm 6mm}.pcprint .cd-match{gap:3mm}.pcprint .cd-match p{gap:2mm}.pcprint .cd-pairs td:nth-child(2){width:10mm}}
-@media print{.cd-doc{display:block;gap:0}.cd-page.cd-page{box-shadow:none;margin:0;break-after:page}.cd-page.cd-page:last-child{break-after:auto}
+@media print{.cd-doc{display:block;gap:0}.cd-page.cd-page{box-shadow:none;margin:0;height:296.8mm;break-after:page}.cd-page.cd-page:last-child{break-after:auto}
   .cd-page,.cd-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
   function ensureCss() { if (!document.getElementById('cd-css')) { const s = document.createElement('style'); s.id = 'cd-css'; s.textContent = CSS; document.head.append(s); } }
@@ -262,8 +262,7 @@ window.CamDocs = (function () {
   function fitFigs(root) {
     [...(root.matches('.cd-fig') ? [root] : []), ...root.querySelectorAll('.cd-fig')].forEach(box => {
       const svg = box.querySelector('svg'); if (!svg) return;
-      const zoom = box.getBoundingClientRect().width / (box.offsetWidth || 1) || 1;   // the app may zoom A4 pages on small screens
-      const eff = t => { const m = t.getScreenCTM(); return m ? parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) / zoom : 99; };
+      const eff = t => { const m = t.getScreenCTM(); return m ? parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) : 99; };
       const ts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()); if (!ts.length) return;
       const small = Math.min(...ts.map(eff)); if (!(small < PX9 - 0.05)) return;
       const avail = (box.parentElement.closest('.pcpbody, .pclead, .cd-body') || box.parentElement).clientWidth;
@@ -297,6 +296,7 @@ window.CamDocs = (function () {
   // blocks: [{ el, keep }] — keep: stays with the next block (headings). A block never splits; a block taller than a page has its answer lines
   // trimmed to fit. shortcut: no mid-question page split with a "continued" label; none of the pilot questions needs one, add it if check_docs flags a tall block.
   function paginate(blocks, o) {
+    const root = document.documentElement.style, z = root.getPropertyValue('--a4z'); root.setProperty('--a4z', 1);   // measured at its real size: a phone draws the sheet smaller, and Safari leaves that out of getScreenCTM (A4-ZOOM-01)
     const doc = h('div', { class: 'cd-doc' }); (o.mount || document.body).append(doc);
     const pages = [];
     const newPage = () => { const pg = h('div', { class: 'cd-page' + (o.cls ? ' ' + o.cls : '') }), body = h('div', { class: 'cd-body' }); pg.append(body, h('div', { class: 'cd-foot' })); if (o.decorate) o.decorate(pg); doc.append(pg); pages.push(pg);
@@ -331,7 +331,7 @@ window.CamDocs = (function () {
       const f = pg.querySelector('.cd-foot');
       f.append(h('div', {}, o.footLine ? o.footLine() : [h('b', {}, 'Camday'), ` · ${o.subject} Stage ${o.stage} · ${o.ref} · ${o.kind}`], o.note ? h('span', { class: 'cd-note' }, o.note) : null), h('div', { class: 'cd-pg' }, `Page ${i + 1} of ${pages.length}`));
     });
-    doc.dataset.pages = pages.length;
+    doc.dataset.pages = pages.length; root.setProperty('--a4z', z);
     return doc;
   }
   function header(o, kind, extra) {

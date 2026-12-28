@@ -29,7 +29,7 @@ u.ex("r", "Explain what happens to atoms during a chemical reaction.", [("atoms 
      "The atoms of the reactants rearrange and bond in new ways to form products with different properties. No atoms are made or destroyed.")
 u.mc("r", "In a word equation, reactants are written…", "on the left of the arrow", ["on the right", "above the arrow", "only in symbols"])
 u.mc("r", "The arrow in an equation shows…", "the direction of the reaction", ["that the substances are equal", "heat only", "a mixture"])
-u.mc("r", "Why are symbol equations useful?", "Chemists all over the world can understand them", ["They use long names", "They show colours", "They are only for metals"], d="H")
+u.mc("r", "Why are symbol equations useful?", "They can be understood by chemists all over the world", ["They use the long names of all the substances", "They show the colours of all the substances that react", "They are used only for reactions of metals"], d="H")
 u.mc("r", "What does the '2' in front of H₂O in 2H₂ + O₂ → 2H₂O mean?", "Two water molecules", ["Two hydrogen atoms in each molecule", "Two oxygen atoms", "Twice the mass"], d="VH")
 mcs("p", [
     ("Substances at the start of a reaction are…", "reactants", ["products", "catalysts", "solvents"]),
@@ -39,10 +39,10 @@ mcs("p", [
     ("The formula of hydrogen gas is…", "H₂", ["H", "2H", "H₂O"]),
     ("Water has … hydrogen atoms for every oxygen atom.", "two", ["one", "three", "four"]),
     ("A word equation uses…", "names of substances", ["only symbols", "diagrams", "numbers only"]),
-    ("A symbol equation uses…", "chemical symbols and formulae", ["names only", "pictures", "colours"]),
+    ("A symbol equation uses…", "chemical symbols and formulae", ["the full names of the substances", "hazard symbols and small pictures", "circuit symbols in many colours"]),
     ("Products have … properties from the reactants.", "different", ["identical", "no", "the same"]),
     ("In 2H₂ + O₂ → 2H₂O, how many oxygen molecules react?", "One", ["Two", "Four", "None"]),
-    ("Which is a word equation?", "magnesium + oxygen → magnesium oxide", ["2Mg + O₂ → 2MgO", "Mg → O", "MgO₂"]),
+    ("Which is a word equation?", "magnesium + oxygen → magnesium oxide", ["2Mg + O₂ → 2MgO", "magnesium burns in oxygen to make an oxide", "Mg + O₂ gives the product magnesium oxide"]),
     ("Carbon + oxygen → …", "carbon dioxide", ["carbon monoxide only", "water", "oxygen"]),
     ("The formula of carbon dioxide is…", "CO₂", ["CO", "C₂O", "O₂C₂"]),
     ("In a balanced equation, the number of each type of atom on both sides is…", "the same", ["different", "doubled", "zero"]),
@@ -69,7 +69,7 @@ u.ex("r", "Explain why copper displaces silver from silver nitrate solution but 
      "Copper is more reactive than silver, so it pushes silver out of silver nitrate. Silver is less reactive than copper, so it cannot displace copper and nothing happens.", o="O3")
 u.mc("r", "A displacement reaction is when…", "a more reactive element pushes a less reactive one out of its compound", ["two metals mix", "a metal dissolves in water", "an acid reacts with a base"], o="O3")
 u.mc("r", "Why does gold jewellery stay shiny?", "Gold is very unreactive", ["Gold is very reactive", "Gold is coated in oil", "Gold is a non-metal"])
-u.mc("r", "Why is potassium more reactive than sodium?", "Its outer electron is further from the nucleus, so it is lost more easily", ["It has fewer shells", "It has more outer electrons", "It is smaller"], d="H")
+u.mc("r", "Why is potassium more reactive than sodium?", "Its outer electron is further from the nucleus, so it is lost more easily", ["It has fewer shells, so its outer electron is lost more easily", "It has more outer electrons, so it can give away more of them at the same time", "Its atoms are smaller, so the outer electron is closer to the nucleus"], d="H")
 u.mc("r", "In thermite welding, aluminium reacts with iron oxide because…", "aluminium is more reactive than iron, so it takes the oxygen", ["iron is more reactive than aluminium", "aluminium is a non-metal", "iron oxide is a gas"], o="O3", d="VH")
 mcs("p", [
     ("The reactivity series lists metals from…", "most to least reactive", ["lightest to heaviest", "cheapest to dearest", "A to Z"]),

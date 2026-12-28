@@ -1,6 +1,6 @@
 // One-off function `xfer-in` on PRODUCTION: takes what `xfer-out` on staging gives (out.ts), encrypted for this project only.
 // do=key makes the key pair (private half: sealed/xfer.jwk in the private bucket) and shows the public half for out.ts · do=film&f=sc7/1-1-4.mp4 copies one film into
-// `lesson-videos` (a file that is there is never replaced) · do=papers&from=n copies twenty Progress Check rows, hidden (live: false) · do=check merges the units in memory and
+// `lesson-videos` (a file that is there is never replaced) · do=papers&from=n copies twenty Progress Check rows, hidden (live: false), with &only=cp* or &only=<id>,<id> just these · do=check merges the units in memory and
 // marks every paper of the pack with its own keys and the new marker · do=write&sha=<sha256 of the check> backs the pack up and writes the merged one · do=pack shows the sha256 of the
 // whole pack of staging and with &sha=<it> puts that pack in the place of this one (all units at once are too much for `check`: compare the health checks of `api` instead) · do=done removes the key.
 // Deployed as two lines: globalThis.ONCE = '<random word>'; and the import of this file at a commit; every call carries that word in the header x-once. Then deploy a 410 stub.
@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
       return Response.json({ f, bytes: body.byteLength, status: up.status, error: up.ok ? '' : (await up.text()).slice(0, 200) }, { status: up.ok ? 200 : 500 });
     }
     if (act === 'papers') {
-      const rows = await get('what=papers&from=' + (Number(q.get('from')) || 0)); if (!rows.length) return Response.json({ rows: 0 });
+      const rows = await get('what=papers&from=' + (Number(q.get('from')) || 0) + '&only=' + (q.get('only') || '').replace(/[^a-z0-9*,-]/g, '')); if (!rows.length) return Response.json({ rows: 0 });
       // deno-lint-ignore no-explicit-any
       const r = await fetch(`${URL0}/rest/v1/pc_papers?on_conflict=id`, { method: 'POST', headers: { ...J, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.map(({ created_at: _c, ...x }: any) => ({ ...x, live: false }))) });
       // deno-lint-ignore no-explicit-any

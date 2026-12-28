@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="364" viewBox="0 0 360 364" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="360" height="364" fill="#fff"/>
+<rect x="44.0" y="40.0" width="78.0" height="80.0" rx="0" fill="#FBE3E7" stroke="none" stroke-width="0"/>
+<path d="M 18 66 h 26 v -26 h 78 v 26 h 26 M 18 94 h 26 v 26 h 78 v -26 h 26" fill="none" stroke="#222222" stroke-width="2.4"/>
+<line x1="44.0" y1="66.0" x2="68.0" y2="82.0" stroke="#DD0035" stroke-width="5"/>
+<line x1="122.0" y1="66.0" x2="122.0" y2="94.0" stroke="#DD0035" stroke-width="5"/>
+<text x="83.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">P</text>
+<text x="18.0" y="140.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">vein</text>
+<text x="148.0" y="140.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">artery</text>
+<rect x="234.0" y="40.0" width="78.0" height="80.0" rx="0" fill="#FBE3E7" stroke="none" stroke-width="0"/>
+<path d="M 208 66 h 26 v -26 h 78 v 26 h 26 M 208 94 h 26 v 26 h 78 v -26 h 26" fill="none" stroke="#222222" stroke-width="2.4"/>
+<line x1="234.0" y1="66.0" x2="234.0" y2="94.0" stroke="#DD0035" stroke-width="5"/>
+<line x1="312.0" y1="66.0" x2="312.0" y2="94.0" stroke="#DD0035" stroke-width="5"/>
+<text x="273.0" y="28.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">Q</text>
+<text x="208.0" y="140.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">vein</text>
+<text x="338.0" y="140.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">artery</text>
+<rect x="44.0" y="198.0" width="78.0" height="80.0" rx="0" fill="#FBE3E7" stroke="none" stroke-width="0"/>
+<path d="M 18 224 h 26 v -26 h 78 v 26 h 26 M 18 252 h 26 v 26 h 78 v -26 h 26" fill="none" stroke="#222222" stroke-width="2.4"/>
+<line x1="44.0" y1="224.0" x2="44.0" y2="252.0" stroke="#DD0035" stroke-width="5"/>
+<line x1="122.0" y1="224.0" x2="146.0" y2="240.0" stroke="#DD0035" stroke-width="5"/>
+<text x="83.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">R</text>
+<text x="18.0" y="298.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">vein</text>
+<text x="148.0" y="298.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">artery</text>
+<rect x="234.0" y="198.0" width="78.0" height="80.0" rx="0" fill="#FBE3E7" stroke="none" stroke-width="0"/>
+<path d="M 208 224 h 26 v -26 h 78 v 26 h 26 M 208 252 h 26 v 26 h 78 v -26 h 26" fill="none" stroke="#222222" stroke-width="2.4"/>
+<line x1="234.0" y1="224.0" x2="258.0" y2="240.0" stroke="#DD0035" stroke-width="5"/>
+<line x1="312.0" y1="224.0" x2="336.0" y2="240.0" stroke="#DD0035" stroke-width="5"/>
+<text x="273.0" y="186.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">S</text>
+<text x="208.0" y="298.0" fill="#222222" stroke="none" text-anchor="start" font-size="14" font-weight="400">vein</text>
+<text x="338.0" y="298.0" fill="#222222" stroke="none" text-anchor="end" font-size="14" font-weight="400">artery</text>
+<line x1="44.0" y1="326.0" x2="44.0" y2="354.0" stroke="#DD0035" stroke-width="5"/>
+<text x="58.0" y="346.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">closed valve</text>
+<line x1="202.0" y1="330.0" x2="226.0" y2="346.0" stroke="#DD0035" stroke-width="5"/>
+<text x="238.0" y="346.0" fill="#222222" stroke="none" text-anchor="start" font-size="15" font-weight="400">open valve</text>
+</svg>

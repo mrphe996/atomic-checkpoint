@@ -29,7 +29,7 @@ READ["2.1"] = L(
             "Pale, straw-coloured urine is a simple sign that you are drinking enough."]),
     I("Data: how an adult loses water in one day",
       "Typical daily water loss for an adult resting in a cool place:",
-      fig={"kind": "barchart", "labels": ["urine", "sweat", "breathed out", "faeces"], "values": [1.5, 0.5, 0.4, 0.1], "ymax": 2, "step": 0.5, "ylabel": "water lost (litres per day)", "xlabel": "route"},
+      fig={"kind": "barchart", "labels": ["urine", "sweat", "breathed out", "faeces"], "values": [1.5, 0.5, 0.4, 0.1], "ymax": 1.6, "step": 0.1, "ylabel": "water lost (litres per day)", "xlabel": "route"},
       then=["On a hot day sweating rises, so the kidneys make less urine to keep the body's water balanced."]),
     Y("Total loss",
       num("s9u02r11", "Use the chart. What is the total water lost in a day, in litres?", 2.5, "Add all four bars.", "1.5 + 0.5 + 0.4 + 0.1 = 2.5 litres.")),

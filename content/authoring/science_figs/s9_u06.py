@@ -47,3 +47,17 @@ for ids, f in [
     ("v3Bq24", TUBES(("iron", "copper sulfate"))), ("v3Bq25 s2h02", CARD("flame", "Heating a metal oxide with carbon")),
 ]:
     for i in ids.split(): FIGS["s9u06" + i if not i.startswith("v2__") else "v2_s9u06_" + i[4:]] = f
+# 27 Dec 2026, read against their words: these stand in place of the pictures above (False = no picture)
+for ids, f in [
+    ("s9u06s1p15", {"kind": "sciCards", "cards": [{"icon": "flame", "t": "hydrogen + chlorine"}, {"icon": "smoke", "t": "hydrogen chloride"}]}),
+    ("s9u06xq02a", {"kind": "sciCards", "cards": [{"icon": "flame", "t": "Aluminium powder and iron oxide"}]}),
+    ("s9u06s2p09", {"kind": "sciCards", "cards": [{"icon": "flame", "t": "Thermite welding"}]}),
+    ("s9u06s2p13", {"kind": "sciCards", "cards": [{"icon": "factory", "t": "Toxic waste from a factory"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("s9u06s2r07", {"kind": "row", "items": [{"kind": "atom", "p": 11, "n": 12, "shells": [2, 8, 1]}, {"kind": "atom", "p": 19, "n": 20, "shells": [2, 8, 8, 1]}], "caps": ["sodium", "potassium"]}),
+    ("s9u06v3Aq21", {"kind": "row", "items": [{"kind": "atom", "p": 12, "n": 12, "shells": [2, 8, 2]}, {"kind": "atom", "p": 19, "n": 20, "shells": [2, 8, 8, 1]}], "caps": ["magnesium", "potassium"]}),
+]:
+    for i in ids.split(): FIGS[i] = f

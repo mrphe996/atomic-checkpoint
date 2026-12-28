@@ -50,7 +50,7 @@ L.q("Volunteers drank different volumes of water. The table shows the urine they
 L.ex(2, "O2", "Describe the pattern in the results.",
      [("more water drunk, more urine", ["(more|increase).{0,40}(more|increase)"]), ("urine becomes paler / more dilute", ["pale|dilute|colourless|lighter"])],
      "The more water drunk, the more urine is produced, and the urine becomes paler and more dilute.")
-L.mc(1, "O2", "Why is the urine dark yellow after drinking only 0.5 litres?", "the kidneys save water, so the same waste is dissolved in less water", ["the kidneys make more urea", "the person has drunk too much", "the bladder adds colour"])
+L.mc(1, "O2", "Why is the urine dark yellow after drinking only 0.5 litres?", "the same waste is dissolved in less water", ["the kidneys make more urea to save water", "the person has drunk too much water", "the bladder adds yellow colour to the urine"])
 L.sa(1, "O1", "Name the waste substance made in the liver that is removed in urine.", ["urea"])
 
 L.q("The diagram shows the human excretory system.", fig={"kind": "excretory"}, sec="2.1")
@@ -138,7 +138,7 @@ L.q("Lam adds the same mass of four solids to dilute hydrochloric acid and recor
     data={"caption": "Lam's observations", "head": ["Solid", "Observation"], "rows": [["Magnesium", "fizzes; gas pops with a lighted splint"], ["Calcium carbonate", "fizzes; gas turns limewater milky"], ["Copper", "no change"], ["Sodium hydroxide", "gets warm; no fizzing"]]}, sec="7.2")
 L.gd(3, "O3", "Which gas is made by each solid?", "Gas made", [("Magnesium", "Hydrogen"), ("Calcium carbonate", "Carbon dioxide"), ("Sodium hydroxide", "No gas")], extra=["Oxygen"])
 L.sa(1, "O1", "Name the salt made when magnesium reacts with hydrochloric acid.", ["magnesium chloride"])
-L.mc(1, "O3", "Why does copper not react?", "copper is less reactive than hydrogen", ["copper is a non-metal", "copper is an acid", "the acid is too cold"])
+L.mc(1, "O3", "Why does copper not react?", "copper is less reactive than hydrogen", ["copper is a non-metal and stays unchanged", "copper is an acid, like the liquid", "the acid is too cold to start the reaction"])
 
 # ---------------------------------------------------------------- Unit 8
 L = Lab("s9u08x")
@@ -258,7 +258,7 @@ L.q("Students drop balls of the same size but different masses into sand from 1 
 L.ex(2, "O1", "Describe the pattern in the results.",
      [("heavier ball, wider crater", ["(heav|more mass|great|increase).{0,40}(wide|large|big)"]), ("the increase gets smaller", ["smaller|less|slow|not proportional"])],
      "The heavier the ball, the wider the crater, but each extra 20 g makes a smaller difference.")
-L.mc(1, "O1", "Which is a limitation of this model?", "real asteroids travel far faster and explode on impact", ["the balls are round", "the sand is dry", "the crater can be measured"])
+L.mc(1, "O1", "Which is a limitation of this model?", "real asteroids travel far faster", ["the balls have different masses", "the falling ball makes a crater in the sand", "the crater can be measured with a ruler"])
 L.ex(2, "O1", "Explain how a large asteroid impact could cause a mass extinction.",
      [("dust / debris blocks sunlight, climate cools", ["dust|debris|block|sunlight|cool|dark"]), ("plants die, so food chains collapse", ["plant|photosynth|food chain|food"])],
      "The impact throws dust into the atmosphere that blocks sunlight, so the climate cools. Plants cannot photosynthesise and die, food chains collapse and many species become extinct.")
@@ -268,5 +268,5 @@ L.q("Astronomers compared rocks brought back from the Moon with rocks from Earth
 L.ex(2, "O2", "Explain how the data support the collision theory of the Moon's formation.",
      [("Moon rock is very similar to Earth's mantle (same isotopes)", ["same|similar|isotope|mantle"]), ("Moon formed from material knocked off Earth in a collision", ["collision|knock|impact|thrown|debris"])],
      "Moon rocks have the same oxygen isotopes as Earth's mantle, which suggests the Moon formed from mantle material thrown out when a planet-sized body collided with Earth.")
-L.mc(1, "O2", "Why does Moon rock contain almost no water?", "the heat of the collision drove water off", ["the Moon is too cold", "water sank to the core", "the Sun froze it"])
+L.mc(1, "O2", "Why does Moon rock contain almost no water?", "the heat of the collision drove water off", ["the Moon is too cold for any water to stay on it", "the water sank to the core with the iron", "the Sun froze the water under the ground"])
 L.mc(1, "O3", "Where do new stars form?", "in nebulae – clouds of dust and gas", ["inside planets", "in the asteroid belt", "on the Moon"])

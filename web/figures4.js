@@ -15,8 +15,8 @@
     for (let i = 0; i < 12; i++) s += `<rect x="${30 + i * 36}" y="40" width="34" height="22" rx="4" fill="#F1F8E9" stroke="#689F38" stroke-width="1.6"/>`;
     for (let i = 0; i < 13; i++) { s += `<rect x="${30 + i * 33}" y="66" width="30" height="86" rx="9" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>`; for (let j = 0; j < 5; j++) s += chl(39 + i * 33 + (j % 2) * 12, 78 + j * 15, 0.8); }
     for (let i = 0; i < 16; i++) s += `<ellipse cx="${45 + (i * 61) % 400}" cy="${176 + (i % 3) * 24}" rx="24" ry="15" fill="#E8F5E9" stroke="#43A047" stroke-width="1.6"/>${chl(45 + (i * 61) % 400, 176 + (i % 3) * 24, 0.6)}`;
-    for (let i = 0; i < 12; i++) s += `<rect x="${30 + i * 36}" y="240" width="34" height="22" rx="4" fill="#F1F8E9" stroke="#689F38" stroke-width="1.6"/>`;
-    s += `<path d="M228 262 q14 -12 28 0" fill="#fff" stroke="${C.ink}" stroke-width="2"/>` + T(242, 290, 'pore', { size: 12 });
+    for (let i = 0; i < 12; i++) s += `<rect x="${30 + i * 36 + (i === 6 ? 20 : 0)}" y="240" width="${i === 5 || i === 6 ? 14 : 34}" height="22" rx="4" fill="#F1F8E9" stroke="#689F38" stroke-width="1.6"/>`;
+    s += [233, 257].map(x => `<ellipse cx="${x}" cy="251" rx="8" ry="11" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.6"/>`).join('') + `<path d="M245 278 V268" stroke="${C.ink}" stroke-width="1.4"/>` + T(245, 291, 'pore', { size: 12 });   // the two guard cells and the gap between them
     for (let i = 0; i < 4; i++) s += `<path d="M${70 + i * 110} 6 L${84 + i * 110} 36" stroke="#F9A825" stroke-width="3" stroke-dasharray="5 4"/>`;
     return { svg: W(s), a: { upper: [440, 51], palisade: [440, 110], spongy: [440, 200], lower: [440, 251] } };
   };
@@ -24,7 +24,7 @@
   // two plant cells: A with chloroplasts (leaf), B without (root / onion); o.labels shows A/B
   F.plantAB = () => {
     let a = `<rect x="30" y="60" width="180" height="190" rx="12" fill="${C.cyto}" stroke="${C.dgreen}" stroke-width="9"/><rect x="70" y="100" width="100" height="110" rx="24" fill="${C.vac}"/><circle cx="185" cy="225" r="13" fill="${C.nuc}"/>`;
-    for (let i = 0; i < 9; i++) a += chl(52 + (i % 3) * 70 + (i > 5 ? 20 : 0), 80 + Math.floor(i / 3) * 75, 1.2);
+    [[52, 80], [120, 80], [188, 80], [52, 130], [188, 130], [52, 182], [188, 182], [74, 230], [136, 230]].forEach(([x, y]) => { a += chl(x, y, 1.2); });   // in the cytoplasm, none in the vacuole
     const b = `<rect x="270" y="80" width="180" height="150" rx="12" fill="#FAFAFA" stroke="${C.cw}" stroke-width="9"/><rect x="300" y="105" width="120" height="100" rx="24" fill="${C.vac}"/><circle cx="430" cy="210" r="13" fill="${C.nuc}"/>`;
     return { svg: W(a + b + T(120, 290, 'Cell A', { size: 18, bold: true }) + T(360, 290, 'Cell B', { size: 18, bold: true })), a: {} };
   };
@@ -33,12 +33,12 @@
   F.rootpath = (o) => {
     const at = { wall: [200, 80], membrane: [270, 93], cytoplasm: [180, 160], vacuole: [320, 150] };
     const nums = o && o.nums ? o.nums : {};
-    let s = `<rect x="0" y="230" width="480" height="90" fill="${C.soil}"/>`;
+    let s = `<path d="M0 60 H116 V230 H480 V320 H0Z" fill="${C.soil}"/>` + [[24, 90, 12], [62, 82, 9], [96, 104, 12], [22, 126, 8], [60, 122, 10], [100, 196, 11]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#D7CCC8"/>`).join('');   // the hair grows into the soil
     for (let i = 0; i < 14; i++) s += `<circle cx="${20 + (i * 71) % 460}" cy="${250 + (i * 29) % 60}" r="${8 + (i % 3) * 4}" fill="#D7CCC8"/>`;
     s += `<path d="M120 80 H440 V220 H120 V170 H20 Q8 170 8 158 Q8 146 20 146 H120Z" fill="#F4F9E6" stroke="${C.cw}" stroke-width="7"/>`;
     s += `<path d="M132 92 H428 V208 H132 V176 H24 Q18 170 18 158 Q18 140 24 140 H132Z" fill="none" stroke="#7CB342" stroke-width="2"/>`;
     s += `<rect x="230" y="105" width="170" height="90" rx="24" fill="${C.vac}"/><circle cx="410" cy="200" r="12" fill="${C.nuc}"/>`;
-    s += T(60, 230, 'soil water', { size: 12 }) + `<path d="M40 210 L90 166" stroke="#0277BD" stroke-width="3"/>`;
+    s += T(48, 222, 'soil water', { size: 12, bold: true }) + `<path d="M40 206 L70 182" stroke="#0277BD" stroke-width="3"/>`;
     Object.entries(nums).forEach(([k, n]) => { const p = at[k]; s += `<circle cx="${p[0]}" cy="${p[1] - 40}" r="13" fill="#fff" stroke="${C.ink}" stroke-width="2"/>${T(p[0], p[1] - 35, n, { bold: true })}<path d="M${p[0]} ${p[1] - 27} V${p[1] - 6}" stroke="${C.ink}" stroke-width="1.5"/>`; });
     return { svg: W(s), a: { wall: at.wall, membrane: at.membrane, cytoplasm: at.cytoplasm, vacuole: at.vacuole } };
   };
@@ -68,7 +68,7 @@
     s += `<path d="M214 290 C206 220 206 150 222 112 L258 112 C274 150 274 220 266 290Z" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/>`;
     for (let i = 0; i < 5; i++) s += `<path d="M${215 + i * 12} 100 C${170 + i * 35} 40 ${150 + i * 45} 30 ${140 + i * 50} ${20 + (i % 2) * 15}" fill="none" stroke="#AD1457" stroke-width="7" stroke-linecap="round"/>`;
     for (let i = 0; i < 14; i++) s += `<circle cx="${205 + (i % 2) * 70}" cy="${120 + i * 12}" r="3" fill="#6A1B9A"/>`;
-    s += T(240, 205, 'cavity', { size: 12 }) + T(240, 92, 'mouth', { size: 11 });
+    s += T(240, 205, 'cavity', { size: 12 });
     return { svg: W(s), a: { tentacle: [160, 40], outer: [200, 230], inner: [222, 200], cavity: [240, 190], mouth: [240, 102] } };
   };
 })();

@@ -1,0 +1,26 @@
+paper: cp6-sci-z-p1
+subject: Science
+set: A
+level: hard
+stage: 6
+number: 1
+title: Checkpoint Science · Stage 6 · Set A · Paper 1
+minutes: 35
+note: A fixture of the tests, no real paper.
+
+=== 1
+Mia warms ice in a glass. She reads the temperature every two minutes.
+| Time (min) | 0 | 2 | 4 |
+| Temperature (°C) | −4 | 0 | 0 |
+img: v1-q1.svg | A glass with ice on a table.
+--- a [1] short PHY
+At what temperature does the ice melt?
+accept: 0 | 0 °C
+model: 0 °C
+--- b [2] graph PHY
+Plot the three points.
+spec: {"x": {"min": 0, "max": 4, "step": 1, "label": "Time (min)"}, "y": {"min": -5, "max": 5, "step": 1, "label": "Temperature (°C)"}, "plot": [[0, -4], [2, 0], [4, 0]]}
+--- c [1] explain PHY
+Why does the temperature not rise from 2 to 4 minutes?
+point: the ice is still melting = melt\w* | chang\w* state
+model: The ice is still melting.

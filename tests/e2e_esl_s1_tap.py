@@ -27,6 +27,7 @@ with sync_playwright() as p:
     pg.click('.tp-music'); pg.wait_for_timeout(300)
     ok(pg.get_attribute('.tp-music', 'aria-pressed') == 'true' and pg.evaluate('Islands.music.on'), 'S8b The music button turns the music on')
     pg.click('.tp-music'); pg.wait_for_timeout(200)
+    pg.evaluate("(() => { const p = HTMLMediaElement.prototype.play; window.__players = new Set(); HTMLMediaElement.prototype.play = function () { __players.add(this); return p.apply(this, arguments); }; })()")
     pg.click('.tp-play'); pg.wait_for_timeout(500)
     k0 = next(i for i, r in enumerate(req) if r['part'] != 'speak')
     if k0 == 0:
@@ -46,6 +47,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(300)
     left = pg.evaluate("Core.reqLeft(Core.cur(), Core.sec('1.0')).length")
     ok(left == 0 and pg.query_selector('.tp-end') is not None, f'S3 Every answer is saved and the round ends with stars ({left} left)')
+    ok(pg.evaluate('__players.size') == 1, f"S3b The guide and every recording use one player: an iPhone lets it go on by itself after the first tap (IOS-VOICE-01) ({pg.evaluate('__players.size')})")
     if k0 == 0:
         r0 = pg.evaluate("(r => [r.score, TestRules.xpOfState({ items: { q: r } })])(Core.cur().items[Core.sec('1.0').req[0].id])")
         ok(r0 == [0.5, 12], f'S8d A hinted answer earns a pale star (score 0.5), and keeps the 12 points it had from the Question Bank (POINTS-FALL-01) {r0}')

@@ -48,7 +48,7 @@ NEW_PRAC = {
   mc("s8u04s2p21", "M", "O4", "Use the bar chart of results. What happened to most alpha particles?", "They were deflected by less than 10°", [("They bounced back", "Only about 1 did."), ("They were deflected by 30–90°", "Only about 14."), ("They were absorbed", "They were detected after passing through.")], fig=SCAT, skill="Data"),
   ex("s8u04s2p22", "H", "O4", "Use the bar chart. Explain why the result 'over 90°' was so surprising to Rutherford.",
      [("plum pudding model predicted only small deflections", ["plum pudding|small deflect|spread|thin"]), ("a large deflection needs a tiny, dense, concentrated positive charge (nucleus)", ["nucleus|dense|concentrat|tiny"])],
-     "In the plum pudding model the positive charge was spread out thinly, so alpha particles should only be deflected a tiny amount. Bouncing back over 90° showed that the positive charge and mass were concentrated in a tiny, dense nucleus.", fig=SCAT),
+     "In the plum pudding model the positive charge was spread out thinly, so alpha particles should only be deflected a tiny amount. Bouncing back over 90° showed that the positive charge and mass were concentrated in a tiny, dense nucleus.", fig={"kind": "barchart", "labels": ["0–10°: 9900", "10–30°: 85", "30–90°: 14", "over 90°: 1"], "values": [9900, 85, 14, 1], "ymax": 10000, "step": 2000, "ylabel": "Number of alpha particles (out of 10 000)", "xlabel": "Angle of deflection"}),
   od("s8u04s2p23", "H", "O4", "Order the atomic models by date, earliest first.", ["Dalton's solid spheres", "Thomson's plum pudding", "Rutherford's nuclear model", "Chadwick finds the neutron"]),
  ],
 }

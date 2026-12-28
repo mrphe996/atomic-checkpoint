@@ -38,8 +38,7 @@ NEW_STOPS = {
 
 DROP = {"6.1": ["s8u06s1p01", "s8u06s1p14", "s8u06s1p15"], "6.2": ["s8u06s2p09", "s8u06s2p14", "s8u06s2p08"], "6.3": ["s8u06s3p08", "s8u06s3p09", "s8u06s3p04"], "6.4": ["s8u06s4p01", "s8u06s4p10", "s8u06s4p15"]}
 
-H2 = {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (s)"}, "y": {"min": 0, "max": 60, "step": 10, "label": "Volume of hydrogen (cm³)"},
-      "series": [{"pts": [[0, 0], [10, 30], [20, 45], [30, 52], [40, 54], [60, 54]], "label": "magnesium"}, {"pts": [[0, 0], [10, 6], [20, 12], [30, 18], [40, 23], [60, 32]], "label": "zinc", "dash": True}]}
+H2 = {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (s)"}, "y": {"min": 0, "max": 60, "step": 2, "label": "Volume of hydrogen (cm³)"}, "series": [{"pts": [[0, 0], [10, 30], [20, 45], [30, 52], [40, 54], [60, 54]], "label": "magnesium"}, {"pts": [[0, 0], [10, 6], [20, 12], [30, 18], [40, 23], [60, 32]], "label": "zinc", "dash": True}]}
 DISP = {"kind": "barchart", "labels": ["Mg in CuSO₄", "Zn in CuSO₄", "Fe in CuSO₄", "Cu in CuSO₄"], "values": [12, 8, 4, 0], "ymax": 14, "step": 2, "ylabel": "Temperature rise (°C)", "xlabel": "Metal in copper sulfate solution"}
 NEW_PRAC = {
  "6.1": [
@@ -47,7 +46,7 @@ NEW_PRAC = {
   ex("s8u06s1p22", "H", "O1", "Sodium is stored under oil, but gold can be left out in air. Explain why.",
      [("sodium reacts very quickly with oxygen / air (and water)", ["sodium.{0,50}(react|oxygen|air)|very reactive"]), ("oil keeps air and water away", ["oil.{0,40}(keep|stop|away)|keep.{0,20}away"]), ("gold is unreactive / does not react with oxygen", ["gold.{0,40}(unreactive|not react|doesn't react)|inert"])],
      "Sodium is very reactive and reacts quickly with oxygen and water in the air, so it is kept under oil to keep air away. Gold is unreactive and does not react with oxygen.", need=2),
-  mc("s8u06s1p23", "H", "O1", "Iron is extracted by heating its ore with carbon, but sodium is not. Why?", "Sodium is more reactive than carbon, so carbon cannot remove oxygen from it", [("Sodium has no ore", "Sodium is found in compounds."), ("Carbon is too expensive", "That is not the reason."), ("Sodium is less reactive than iron", "Sodium is more reactive.")]),
+  mc("s8u06s1p23", "H", "O1", "Iron is extracted by heating its ore with carbon, but sodium is not. Why?", "Sodium is more reactive than carbon", [("Sodium is found as a pure metal and has no ore", "Sodium is found in compounds."), ("Carbon is too expensive to use", "That is not the reason."), ("Sodium is less reactive than iron and carbon", "Sodium is more reactive.")]),
  ],
  "6.2": [
   gd("s8u06s2p21", "M", "O2", "How does each metal react with water?", ["Reaction"],

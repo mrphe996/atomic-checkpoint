@@ -44,8 +44,7 @@ NEW_STOPS = {
 DROP = {"3.1": ["s9u03s1p02", "s9u03s1p01"], "3.2": ["s9u03s2p04", "s9u03s2p05"], "3.3": ["s9u03s3p02", "s9u03s3p06"],
         "3.4": ["s9u03s4p05", "s9u03s4p06"], "3.5": ["s9u03s5p03", "s9u03s5p07"]}
 
-MOTH = {"kind": "linegraph", "x": {"min": 1850, "max": 2000, "step": 25, "label": "Year"}, "y": {"min": 0, "max": 100, "step": 20, "label": "Dark moths in the population (%)"},
-        "series": [{"pts": [[1850, 2], [1875, 40], [1900, 90], [1950, 90], [1970, 80], [1985, 40], [2000, 10]], "label": "near an industrial city (example data)"}]}
+MOTH = {"kind": "linegraph", "x": {"min": 1850, "max": 2000, "step": 25, "label": "Year"}, "y": {"min": 0, "max": 100, "step": 20, "label": "Dark moths in the population (%)"}, "series": [{"pts": [[1850, 2], [1875, 40], [1900, 90], [1950, 90], [1970, 80], [1985, 40], [2000, 10]]}, {"pts": [[1979, 22]], "line": False, "dots": False, "label": "near an industrial city (example data)", "c": "#0149AF"}]}
 NEW_PRAC = {
  "3.1": [
   od("s9u03s1p21", "M", "O1", "Order from largest to smallest.", ["nucleus", "chromosome", "gene", "DNA base"]),
@@ -69,7 +68,7 @@ NEW_PRAC = {
      "When trunks were black with soot, dark moths were camouflaged, so birds ate fewer of them; they survived, bred and passed on their genes, so the dark percentage rose to 90 %. After clean-air laws the trunks became lighter, so light moths were camouflaged instead and the dark percentage fell.", fig=MOTH, skill="Data"),
  ],
  "3.5": [
-  nm("s9u03s5p21", "M", "O6", "Use the rabbit graph. What is the carrying capacity of the island (about)?", 470, "rabbits", tol=10, units=["rabbits", ""], fig=RAB, skill="Data"),
+  nm("s9u03s5p21", "M", "O6", "Use the rabbit graph. What is the carrying capacity of the island (about)?", 470, "rabbits", tol=10, units=["rabbits", ""], fig={"kind": "linegraph", "x": {"min": 0, "max": 8, "step": 1, "label": "Years after release"}, "y": {"min": 0, "max": 500, "step": 20, "label": "Number of rabbits"}, "series": [{"pts": [[0, 20], [1, 45], [2, 110], [3, 240], [4, 380], [5, 450], [6, 470], [7, 460], [8, 470]], "label": "rabbits"}]}, skill="Data"),
   ex("s9u03s5p22", "H", "O6", "Foxes are introduced to the island. Predict and explain what happens to the rabbit population.",
      [("the rabbit population falls", ["fall|decreas|drop|go down|fewer"]), ("foxes are predators that eat rabbits", ["predat|eat|hunt|kill"])],
      "The rabbit population falls, because foxes are predators that eat rabbits, so more rabbits die than before."),

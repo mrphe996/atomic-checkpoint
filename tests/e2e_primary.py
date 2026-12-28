@@ -69,7 +69,9 @@ with sync_playwright() as p:
             right = [o['t'] for o in q['options'] if o['ok']][0]; pg.click(f'.qcard .opt span:text-is("{right}")')
         elif q['type'] == 'explain': pg.fill('.qcard textarea', q['model'])
         else: pg.fill('.qcard input[type=text]', q['accept'][0])
-        pg.click('.qcard .btn.primary'); pg.wait_for_timeout(300); pg.click('#nextQ'); pg.wait_for_timeout(500)
+        pg.click('.qcard .btn.primary'); pg.wait_for_timeout(300)
+        if q.get('follow'): pg.click('.qcard .whybox .opt span:text-is("%s")' % next(o['t'] for o in q['follow']['lines'][0]['options'] if o.get('ok'))); pg.click('.qcard .btn.primary'); pg.wait_for_timeout(300)   # a typed explanation goes on with three sentences
+        pg.click('#nextQ'); pg.wait_for_timeout(500)
     for i in range(3): core(i)
     ok(pg.evaluate("[0,1,2].every(i => (Core.cur().items[Core.C.sections[0].req[i].id]||{}).ok)"), 'P10 The three listening questions can be answered and are marked')
     # say-the-word: right word first time

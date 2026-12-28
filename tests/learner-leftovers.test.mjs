@@ -9,8 +9,16 @@ const has = t => !!String(t || '').trim(), byId = id => all.find(q => q.id === i
 test('number and typed answers of Maths 3 to 6 have a hint and a worked reason of their own', () => {
   assert.deepEqual(all.filter(q => q.st >= 13 && q.st <= 16 && ['num', 'short'].includes(q.type) && !has(q.hint) && !has(q.reason)).map(q => q.id), []);
 });
-test('a wrong option that only says "No." or "Not quite" comes with a hint', () => {
-  assert.deepEqual(all.filter(q => q.type === 'mcq' && (q.st < 13 || q.st > 16) && q.st > 2 && q.st !== 11 && q.st !== 12 && !has(q.hint) && q.options.some(o => !o.ok && /^(No\.|Not quite)/.test(o.fb || ''))).map(q => q.id), []);
+test('a wrong option says what is wrong with it, never only "No." or "Not quite" (NO-WHY-01)', () => {
+  assert.deepEqual(all.filter(q => ['mcq', 'multi'].includes(q.type) && q.options.some(o => !o.ok && /^(No|Not quite|Not this one|Try again|Wrong|Look again|Incorrect)?[.!…]*$/.test(String(o.fb || '').trim()))).map(q => q.id), []);
+});
+test('gap practice and target practice take a question out of the reserve only when it can say why an answer is wrong (GAP-WHY-01)', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8'), part = re => app.match(re)?.[1];
+  assert.equal(app.split("pool === 'prac'").length, 2, 'the reserve is read in one place');
+  const pool = new Function(`const markable = ${part(/const markable = (.*?);/)}; return ${part(/const gapPool = (.*?);   \/\//)}`)();
+  for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(x => /^stage\d+-unit\d+\.json$/.test(x))) {
+    const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), kept = new Set(pack.sections.flatMap(s => s.reserve || []).map(q => q.id)), qs = pool(pack);
+    assert.deepEqual(qs.filter(q => kept.has(q.id) && !has(q.reason)).map(q => q.id), [], f); assert.ok(qs.length >= 10, `${f}: ${qs.length} questions left`); }
 });
 test('a calculation of Maths 3 to 6 has a hint about its own numbers', () => {
   const old = /^(Use the link between multiplication and division|Use the decimal point or the ones column as a starting point|Split the first factor into tens and ones)\.$/;

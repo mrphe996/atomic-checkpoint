@@ -30,7 +30,7 @@ S1_REQ = [
     ex("u8s1r6", "H", "O1", "Explain why you must always add acid to water and not water to acid.",
        [("water into acid can spit / splash", ["spit|splash|spray"]), ("adding acid slowly to water is safer", ["slow|safer|dilute|acid to water"])],
        "Pouring water into acid can make it spit and splash onto skin. Adding acid slowly to water is safer because the mixture stays dilute.", need=2),
-    mc("u8s1r7", "H", "O1", "Why is acid rain a problem?", ("It harms trees and corrodes statues and buildings.", "Correct."), [("It makes plants grow faster.", "No."), ("It is alkaline.", "It is acidic."), ("It is pure water.", "No.")]),
+    mc("u8s1r7", "H", "O1", "Why is acid rain a problem?", ("It harms trees and corrodes buildings.", "Correct."), [("It makes plants grow too fast for the farmers.", "No."), ("It is alkaline and makes lakes soapy.", "It is acidic."), ("It is pure water with no minerals.", "No.")]),
     mc("u8s1r8", "VH", "O1", "A gas turns limewater milky. Which reaction most likely made it?", ("Acid + a carbonate", "Correct – CO₂."), [("Acid + magnesium", "Hydrogen."), ("Water + salt", "No gas."), ("Burning hydrogen", "Water.")], skill="Reasoning"),
 ]
 S1_PRAC = [
@@ -41,16 +41,16 @@ S1_PRAC = [
     mc("u8s1p05", "M", "O1", "Which acid builds up in muscles during exercise?", "Lactic acid", [("Nitric acid", "No."), ("Sulfuric acid", "No."), ("Citric acid", "No.")]),
     mc("u8s1p06", "M", "O1", "Nitric acid is used to make…", "fertilisers", [("toothpaste", "No."), ("soap", "No."), ("glass", "No.")]),
     mc("u8s1p07", "H", "O1", "Why is rainwater naturally slightly acidic?", "Carbon dioxide dissolves in it", [("Salt dissolves in it", "No."), ("It is boiled", "No."), ("Oxygen makes it acidic", "No.")]),
-    mc("u8s1p08", "M", "O1", "The 'corrosive' hazard symbol warns that a substance…", "can burn skin and damage materials", [("is flammable", "Different symbol."), ("is safe", "No."), ("is radioactive", "No.")]),
-    mc("u8s1p09", "H", "O1", "Why is sulfuric acid used in car batteries?", "Acids conduct electricity", [("Acids are sweet", "No."), ("It is neutral", "No."), ("It is solid", "No.")]),
-    mc("u8s1p10", "M", "O1", "If acid spills on your skin you should…", "rinse with plenty of water and tell your teacher", [("wipe it on clothes", "No."), ("ignore it", "No."), ("add more acid", "No.")]),
+    mc("u8s1p08", "M", "O1", "The 'corrosive' hazard symbol warns that a substance…", "can burn skin and damage materials", [("can catch fire near a flame or a spark", "Different symbol."), ("is safe to touch and to pour away", "No."), ("gives out radiation that harms the body", "No.")]),
+    mc("u8s1p09", "H", "O1", "Why is sulfuric acid used in car batteries?", "It lets a current flow", [("It keeps the battery cool", "No."), ("It is neutral and has a pH of 7", "No."), ("It is a solid that burns slowly", "No.")]),
+    mc("u8s1p10", "M", "O1", "If acid spills on your skin you should…", "rinse with plenty of water and tell your teacher", [("wipe it off quickly with your sleeve or a dry cloth", "No."), ("carry on and wash your hands after the lesson", "No."), ("add an alkali to it until the fizzing stops", "No.")]),
     mc("u8s1p11", "H", "O1", "Red litmus in an acid…", "stays red", [("turns blue", "Alkali."), ("turns green", "No."), ("disappears", "No.")]),
-    mc("u8s1p12", "M", "O1", "Your stomach makes hydrochloric acid to…", "kill bacteria and digest food", [("cool the body", "No."), ("make bones", "No."), ("store energy", "No.")]),
+    mc("u8s1p12", "M", "O1", "Your stomach makes hydrochloric acid to…", "kill bacteria and digest food", [("cool the body when you eat hot food", "No."), ("strengthen your bones and teeth", "No."), ("store the energy from your food", "No.")]),
     ms("u8s1p13", "H", "O1", "Select ALL properties of acids.", ["Sour taste", "Corrosive", "Conduct electricity", "Turn blue litmus red"], [("Feel soapy", "Alkalis."), ("Turn red litmus blue", "Alkalis.")]),
     mc("u8s1p14", "H", "O1", "Acid + alkali gives…", "a salt and water", [("hydrogen", "No."), ("carbon dioxide", "No."), ("oxygen", "No.")]),
-    mc("u8s1p15", "H", "O1", "Burning fossil fuels causes acid rain because it releases…", "acidic pollutant gases", [("pure water", "No."), ("oxygen", "No."), ("alkalis", "No.")]),
+    mc("u8s1p15", "H", "O1", "Burning fossil fuels causes acid rain because it releases…", "acidic gases that pollute the air", [("pure water that falls as rain", "No."), ("oxygen that makes new clouds", "No."), ("alkalis that turn into acid in rain", "No.")]),
     gd("u8s1p16", "M", "O1", "Which gas test?", ["Gas"], [("Limewater turns milky", ["Carbon dioxide"]), ("Squeaky pop", ["Hydrogen"]), ("Glowing splint relights", ["Oxygen"])], skill="Data"),
-    mc("u8s1p17", "H", "O1", "Why use a dropper rather than pouring acid?", "To control small amounts and avoid spills", [("To make it stronger", "No."), ("To heat it", "No."), ("For colour", "No.")], skill="Reasoning"),
+    mc("u8s1p17", "H", "O1", "Why use a dropper rather than pouring acid?", "To add a little at a time and avoid spills", [("To make the acid a little stronger with each drop", "No."), ("To warm the acid up with the heat of your hand", "No."), ("To see its colour more clearly", "No.")], skill="Reasoning"),
     od("u8s1p18", "M", "O1", "Order the steps to test a gas for hydrogen.", ["Collect the gas in a test tube", "Light a wooden splint", "Hold the lit splint at the mouth of the tube", "Listen for a squeaky pop"]),
 ]
 S1_ADV = [
@@ -58,7 +58,7 @@ S1_ADV = [
            [("bubble gas through limewater", ["limewater"]), ("turns milky / cloudy = carbon dioxide", ["milky|cloudy"])],
            "Bubble the gas through limewater. If the limewater turns milky, the gas is carbon dioxide.", need=2)),
     adv(mc("u8s1a2", "VH", "O1", "Why do old marble statues wear away faster in cities with heavy traffic?", ("Acid rain reacts with the carbonate in marble.", "Correct."), [("Wind is stronger in cities.", "Not the main reason."), ("Marble is alkaline rain-proof.", "No."), ("Cars heat them.", "No.")], skill="Reasoning")),
-    adv(mc("u8s1a3", "VH", "O1", "A metal added to dilute acid gives no bubbles. The best conclusion is…", ("The metal is unreactive with that acid (e.g. copper or gold).", "Correct."), [("The acid is an alkali.", "No."), ("Hydrogen is invisible.", "Bubbles would still show."), ("All metals react.", "No.")], skill="Reasoning")),
+    adv(mc("u8s1a3", "VH", "O1", "A metal added to dilute acid gives no bubbles. The best conclusion is…", ("The metal does not react with this acid.", "Correct."), [("The liquid is really an alkali and not an acid.", "No."), ("Hydrogen is made, but it is an invisible gas.", "Bubbles would still show."), ("The metal reacts as all metals do, but slowly.", "No.")], skill="Reasoning")),
     adv(nm("u8s1a4", "VH", "O1", "A stomach makes about 1.5 litres of gastric juice a day. How many litres in a week?", 10.5, "L")),
 ]
 
@@ -72,7 +72,7 @@ S2_REQ = [
        "Oven cleaner contains a strong alkali (sodium hydroxide), which is corrosive and can burn skin and eyes.", need=2),
     tb("u8s2r6", "H", "O2", "Litmus results. Write the number of alkalis in the last row.", ["Solution", "Red litmus", "Blue litmus"],
        [["Soap", "blue", "blue"], ["Vinegar", "red", "red"], ["Ammonia", "blue", "blue"], ["Number of alkalis", "", B(2)]], skill="Data"),
-    mc("u8s2r7", "H", "O2", "Which is true of alkalis?", ("They conduct electricity and feel soapy.", "Correct."), [("They taste sour.", "Acids."), ("They turn blue litmus red.", "Acids."), ("They are never corrosive.", "Strong ones are.")]),
+    mc("u8s2r7", "H", "O2", "Which is true of alkalis?", ("They conduct electricity and feel soapy.", "Correct."), [("They taste sour, like lemon juice.", "Acids."), ("They turn blue litmus red and fizz with chalk.", "Acids."), ("They are safe and not corrosive.", "Strong ones are.")]),
     mc("u8s2r8", "VH", "O2", "An antacid tablet helps indigestion because it…", ("contains an alkali that reacts with extra stomach acid", "Correct."), [("adds more acid", "No."), ("is sweet", "No."), ("kills all bacteria", "No.")], skill="Reasoning"),
 ]
 S2_PRAC = [
@@ -89,24 +89,24 @@ S2_PRAC = [
     mc("u8s2p11", "H", "O2", "A solution turns red litmus blue. It is…", "an alkali", [("an acid", "No."), ("neutral", "No change."), ("pure water", "No change.")]),
     mc("u8s2p12", "H", "O2", "A solution does not change red OR blue litmus. It is…", "neutral", [("an acid", "Blue would turn red."), ("an alkali", "Red would turn blue."), ("corrosive", "Not shown.")]),
     gd("u8s2p13", "M", "O2", "Property of an acid or an alkali?", ["Type"], [("Sour", ["Acid"]), ("Soapy", ["Alkali"]), ("Turns blue litmus red", ["Acid"]), ("Turns red litmus blue", ["Alkali"])], skill="Data"),
-    mc("u8s2p14", "H", "O2", "Why is soap slightly alkaline useful?", "Alkalis help break down grease and dirt", [("It makes skin sour", "No."), ("It conducts heat", "No."), ("It adds acid", "No.")]),
+    mc("u8s2p14", "H", "O2", "Why is it useful that soap is slightly alkaline?", "It breaks down grease and dirt", [("It gives the soap its colour and smell", "No."), ("It makes the water warmer", "No."), ("It adds an acid that kills the germs", "No.")]),
     mc("u8s2p15", "M", "O2", "Some antacid tablets contain…", "alkalis", [("acids", "No."), ("sugar only", "No."), ("salt only", "No.")]),
     mc("u8s2p16", "H", "O2", "Which pair are both alkalis?", "Soap and ammonia", [("Vinegar and soap", "Vinegar is acid."), ("Lemon and ammonia", "Lemon is acid."), ("Cola and vinegar", "Both acids.")]),
-    mc("u8s2p17", "H", "O2", "A bee sting is acidic. Which might ease it?", "A weak alkali such as baking soda", [("Vinegar", "Acid."), ("Lemon juice", "Acid."), ("More acid", "No.")], skill="Reasoning"),
+    mc("u8s2p17", "H", "O2", "A bee sting is acidic. Which might ease it?", "Baking soda, a weak alkali", [("Vinegar, an acid used on salads", "Acid."), ("Lemon juice, an acid from a fruit", "Acid."), ("Salty water, which is neutral", "No.")], skill="Reasoning"),
     od("u8s2p18", "M", "O2", "Order the safety steps before using oven cleaner.", ["Read the hazard label", "Put on goggles and gloves", "Use the cleaner carefully", "Wash hands afterwards"]),
 ]
 S2_ADV = [
     adv(ex("u8s2a1", "VH", "O2", "You have three unlabelled colourless liquids: an acid, an alkali and water. Describe how to identify them with red and blue litmus.",
            [("acid turns blue litmus red", ["blue.*red|acid.*red"]), ("alkali turns red litmus blue", ["red.*blue|alkali.*blue"]), ("water changes neither", ["neither|no change|water"])],
            "Dip red and blue litmus into each. The acid turns blue litmus red; the alkali turns red litmus blue; water changes neither.", need=2)),
-    adv(mc("u8s2a2", "VH", "O2", "Why can't litmus tell you whether drain cleaner is a stronger alkali than soap?", ("Litmus only shows acid or alkali, not how strong.", "Correct."), [("Litmus doesn't work on alkalis.", "It does."), ("Both are acids.", "No."), ("Litmus is a metal.", "No.")], skill="Reasoning")),
-    adv(mc("u8s2a3", "VH", "O2", "Why might a hairdresser rinse hair after an alkaline shampoo with a slightly acidic conditioner?", ("To neutralise leftover alkali, leaving hair smoother.", "Correct."), [("To make it more alkaline.", "No."), ("Acid adds colour.", "No."), ("No reason.", "No.")], skill="Reasoning")),
+    adv(mc("u8s2a2", "VH", "O2", "Why can't litmus tell you whether drain cleaner is a stronger alkali than soap?", ("Litmus only shows acid or alkali, not how strong.", "Correct."), [("Litmus works on acids but does not change in alkalis.", "It does."), ("Both are acids, so litmus turns red in the two of them.", "No."), ("Litmus is too dark to see in an alkali.", "No.")], skill="Reasoning")),
+    adv(mc("u8s2a3", "VH", "O2", "Why might a hairdresser rinse hair after an alkaline shampoo with a slightly acidic conditioner?", ("To neutralise the alkali that is left in the hair.", "Correct."), [("To make the hair more alkaline so that it looks shiny.", "No."), ("To give the hair a red colour, as acids do with litmus.", "No."), ("To wash the dirt out of the hair a second time.", "No.")], skill="Reasoning")),
     adv(nm("u8s2a4", "VH", "O2", "In a class test, 18 of 24 household liquids turned red litmus blue. What percentage were alkaline?", 75, "%")),
 ]
 
 S3_REQ = [
     gd("u8s3r1", "M", "O3", "Acidic, neutral or alkaline?", ["Type"], [("pH 1", ["Acidic"]), ("pH 7", ["Neutral"]), ("pH 10", ["Alkaline"]), ("pH 4", ["Acidic"]), ("pH 14", ["Alkaline"])], skill="Data"),
-    mc("u8s3r2", "M", "O3", "Red cabbage juice in an alkali turns…", ("green or yellow", "Correct."), [("red", "Acids."), ("purple", "Neutral."), ("black", "No.")]),
+    mc("u8s3r2", "M", "O3", "Red cabbage juice in an alkali turns…", ("green or yellow", "Correct."), [("red or pink", "Acids."), ("purple or violet", "Neutral."), ("black or brown", "No.")]),
     tb("u8s3r3", "H", "O3", "Universal Indicator results. Write how many are acidic.", ["Liquid", "pH"],
        [["Lemon juice", "2"], ["Pure water", "7"], ["Milk", "6"], ["Bleach", "12"], ["Number acidic", B(2)]], skill="Data"),
     od("u8s3r4", "H", "O3", "Order from most acidic to most alkaline.", ["Battery acid", "Lemon juice", "Pure water", "Baking soda", "Drain cleaner"], skill="Data"),
@@ -115,7 +115,7 @@ S3_REQ = [
        "Litmus only shows whether a solution is acidic or alkaline. Universal Indicator gives a pH number, so it shows how acidic or alkaline it is.", need=2),
     mc("u8s3r6", "H", "O3", "Hydrangeas with blue flowers are growing in soil that is…", ("acidic", "Correct."), [("alkaline", "Pink/red."), ("neutral", "Pink/red."), ("salty", "No.")]),
     mc("u8s3r7", "M", "O3", "Lower pH below 7 means…", ("a stronger acid", "Correct."), [("a weaker acid", "No."), ("more alkaline", "No."), ("neutral", "No.")]),
-    mc("u8s3r8", "VH", "O3", "Why might an indicator that works inside the body help doctors treat cancer?", ("Tumour areas are more acidic, so changes in pH can show whether treatment works.", "Correct."), [("It cures cancer.", "No."), ("Tumours are alkaline.", "More acidic."), ("It makes MRI unnecessary.", "It is seen by MRI.")], skill="Reasoning"),
+    mc("u8s3r8", "VH", "O3", "Why might an indicator that works inside the body help doctors treat cancer?", ("Tumours are more acidic, so the pH shows if the treatment works.", "Correct."), [("It neutralises the acid in a tumour, and this cures the cancer.", "No."), ("Tumours are alkaline, so the indicator turns them blue for the doctor.", "More acidic."), ("It makes an MRI scan unnecessary, so doctors save time.", "It is seen by MRI.")], skill="Reasoning"),
 ]
 S3_PRAC = [
     mc("u8s3p01", "M", "O3", "An indicator…", "changes colour depending on pH", [("neutralises acids", "No."), ("makes gas", "No."), ("is always red", "No.")]),
@@ -129,8 +129,8 @@ S3_PRAC = [
     mc("u8s3p09", "H", "O3", "Which has the highest pH?", "Drain cleaner", [("Bleach", "High but lower."), ("Ammonia", "Lower."), ("Baking soda", "Lower.")]),
     mc("u8s3p10", "M", "O3", "Coffee is…", "acidic", [("alkaline", "No."), ("neutral", "No."), ("pH 14", "No.")]),
     gd("u8s3p11", "M", "O3", "Red cabbage colour → type", ["Type"], [("Red", ["Acidic"]), ("Purple", ["Neutral"]), ("Green", ["Alkaline"])], skill="Data"),
-    mc("u8s3p12", "H", "O3", "How do you make red cabbage indicator?", "Chop leaves, soak in hot water, strain and cool", [("Freeze the cabbage", "No."), ("Burn it", "No."), ("Add salt", "No.")]),
-    mc("u8s3p13", "H", "O3", "Universal Indicator is used by…", "comparing its colour with a chart", [("smelling it", "No."), ("tasting it", "Never."), ("weighing it", "No.")]),
+    mc("u8s3p12", "H", "O3", "How do you make red cabbage indicator?", "Chop the leaves, soak in hot water, then strain", [("Freeze the whole cabbage, then cut it into thin slices", "No."), ("Burn the leaves, then mix the ash with water", "No."), ("Cover the leaves with salt and dry them", "No.")]),
+    mc("u8s3p13", "H", "O3", "Universal Indicator is used by…", "comparing its colour with a chart", [("smelling it before and after the test", "No."), ("tasting a small drop of it on a spoon", "Never."), ("weighing it before and after the test", "No.")]),
     nm("u8s3p14", "H", "O3", "A solution changes from pH 3 to pH 7. By how many pH units did it rise?", 4, ""),
     mc("u8s3p15", "H", "O3", "Hydrangeas with pink flowers grow in soil that is…", "neutral to alkaline", [("strongly acidic", "Blue."), ("frozen", "No."), ("pure water", "No.")]),
     mc("u8s3p16", "M", "O3", "Dr Franz Schilling's team found an acid that MRI scans can detect. It is called…", "zymonic acid", [("citric acid", "No."), ("lactic acid", "No."), ("nitric acid", "No.")]),
@@ -156,9 +156,9 @@ S4_REQ = [
     ex("u8s4r5", "H", "O4", "Explain how power stations reduce acid rain.",
        [("sulfur dioxide (acidic gas)", ["sulfur|acid"]), ("neutralised by alkali / calcium hydroxide (scrubbing)", ["neutral|alkali|calcium|scrub"])],
        "Burning fossil fuels releases acidic sulfur dioxide. Power stations neutralise it with an alkali, calcium hydroxide, in a process called scrubbing.", need=2),
-    mc("u8s4r6", "M", "O4", "A burette is used in titration to…", ("add alkali drop by drop to reach pH 7 exactly", "Correct."), [("heat the acid", "No."), ("measure temperature", "No."), ("test for hydrogen", "No.")]),
+    mc("u8s4r6", "M", "O4", "A burette is used in titration to…", ("add alkali drop by drop up to pH 7", "Correct."), [("heat the acid until it starts to boil", "No."), ("measure the temperature of the acid", "No."), ("test the gas that is made for hydrogen", "No.")]),
     mt("u8s4r7", "M", "O4", "Match the use of neutralisation.", [("Antacid tablets", "treat indigestion"), ("Lime", "treat acidic lakes and soil"), ("Calcium hydroxide", "scrub power-station gases"), ("Conditioner", "balance alkaline shampoo")]),
-    mc("u8s4r8", "VH", "O4", "Too much alkali is added past neutralisation. Universal Indicator turns…", ("blue-purple, as the solution is now alkaline", "Correct."), [("green, it stays neutral", "No."), ("red", "No."), ("colourless", "No.")], skill="Reasoning"),
+    mc("u8s4r8", "VH", "O4", "Too much alkali is added past neutralisation. Universal Indicator turns…", ("blue-purple, as the solution is now alkaline", "Correct."), [("green, as the solution stays neutral", "No."), ("red, as the solution is now a strong acid", "No."), ("colourless, as the indicator has been used up", "No.")], skill="Reasoning"),
 ]
 S4_PRAC = [
     mc("u8s4p01", "M", "O4", "At neutralisation the pH is…", "7", [("1", "No."), ("14", "No."), ("0", "No.")]),
@@ -170,14 +170,14 @@ S4_PRAC = [
     mc("u8s4p07", "H", "O4", "Sodium chloride is…", "table salt", [("caustic soda", "Sodium hydroxide."), ("vinegar", "No."), ("chalk", "No.")]),
     mc("u8s4p08", "H", "O4", "Acid at pH 1 with Universal Indicator is…", "red", [("green", "No."), ("purple", "No."), ("blue", "No.")]),
     mc("u8s4p09", "M", "O4", "Many shampoos are…", "alkaline", [("acidic", "Conditioners are."), ("neutral always", "No."), ("pH 0", "No.")]),
-    mc("u8s4p10", "H", "O4", "A salt is made when…", "an acid reacts with an alkali", [("water boils", "No."), ("a metal melts", "No."), ("gas cools", "No.")]),
-    mc("u8s4p11", "H", "O4", "Why do farmers test soil pH?", "Crops grow best in soil of the right pH", [("To find gold", "No."), ("To measure rain", "No."), ("For colour", "No.")]),
-    mc("u8s4p12", "H", "O4", "Antacids can contain carbonates. Neutralising acid with a carbonate also makes…", "carbon dioxide", [("hydrogen", "No."), ("oxygen", "No."), ("chlorine", "No.")]),
+    mc("u8s4p10", "H", "O4", "A salt is made when…", "an acid reacts with an alkali", [("water boils and turns into steam", "No."), ("a metal melts and then cools down", "No."), ("a gas cools and turns into a liquid", "No.")]),
+    mc("u8s4p11", "H", "O4", "Why do farmers test soil pH?", "To find out if it is right for the crops", [("To find out if there is metal in the ground", "No."), ("To find out how much rain has fallen", "No."), ("To make the soil a darker colour", "No.")]),
+    mc("u8s4p12", "H", "O4", "Antacids can contain carbonates. Neutralising acid with a carbonate also makes…", "carbon dioxide", [("hydrogen", "No."), ("oxygen", "No."), ("carbon monoxide", "No.")]),
     gd("u8s4p13", "M", "O4", "Does pH go up or down?", ["Change"], [("Alkali added to acid", ["Up"]), ("Acid added to alkali", ["Down"]), ("Lime added to acidic lake", ["Up"])], skill="Data"),
-    mc("u8s4p14", "H", "O4", "Why do lakes need treating after acid rain?", "Too acidic water harms plants and animals", [("They get too salty", "No."), ("They freeze", "No."), ("They become alkaline", "No.")]),
-    mc("u8s4p15", "M", "O4", "Which is neutralisation?", "Adding sodium hydroxide to hydrochloric acid", [("Melting ice", "No."), ("Dissolving sugar", "No."), ("Boiling water", "No.")]),
+    mc("u8s4p14", "H", "O4", "Why do lakes need treating after acid rain?", "They become too acidic for fish", [("They become too salty for fish to live in", "No."), ("They freeze more easily in the winter", "No."), ("They become alkaline and turn green", "No.")]),
+    mc("u8s4p15", "M", "O4", "Which is neutralisation?", "Adding sodium hydroxide to an acid", [("Melting ice by adding salt to the road", "No."), ("Dissolving sugar in a cup of lemon juice", "No."), ("Boiling water with salt in it", "No.")]),
     nm("u8s4p16", "H", "O4", "10 cm³ of alkali neutralises 10 cm³ of acid. How much of the same alkali neutralises 25 cm³ of the acid?", 25, "cm³"),
-    mc("u8s4p17", "H", "O4", "A student adds alkali quickly from a beaker and overshoots pH 7. What should she use?", "A burette, adding drop by drop", [("A bigger beaker", "No."), ("A thermometer", "No."), ("Litmus only", "No.")], skill="Reasoning"),
+    mc("u8s4p17", "H", "O4", "A student adds alkali quickly from a beaker and overshoots pH 7. What should she use?", "A burette", [("A bigger beaker", "No."), ("A thermometer", "No."), ("Litmus paper", "No.")], skill="Reasoning"),
     od("u8s4p18", "M", "O4", "Order Universal Indicator colours as alkali is added to strong acid.", ["Red", "Orange", "Green", "Blue", "Purple"]),
 ]
 S4_ADV = [
@@ -186,7 +186,7 @@ S4_ADV = [
            "Add Universal Indicator to the acid. Add alkali a little at a time (from a burette), mixing, until the indicator turns green (pH 7). The solution is now neutral salt solution.", need=2)),
     adv(mc("u8s4a2", "VH", "O4", "Why isn't a strong alkali like sodium hydroxide used as an antacid?", ("It is corrosive and would damage the body.", "Correct."), [("It is acidic.", "No."), ("It does not react with acid.", "It does."), ("It is too sweet.", "No.")], skill="Reasoning")),
     adv(nm("u8s4a3", "VH", "O4", "A lake needs 2 tonnes of lime per hectare. How much lime for a 7.5 hectare lake?", 15, "tonnes")),
-    adv(mc("u8s4a4", "VH", "O4", "In the pH graph, the pH jumps sharply from 3 to 11 between 10 and 20 cm³. What does that show?", ("Neutralisation happens around 15 cm³, so near pH 7 each drop matters.", "Correct."), [("The acid boiled.", "No."), ("Nothing happened.", "No."), ("More acid was added.", "No.")], skill="Data")),
+    adv(mc("u8s4a4", "VH", "O4", "In the pH graph, the pH jumps sharply from 3 to 11 between 10 and 20 cm³. What does that show?", ("Neutralisation happens at about 15 cm³, where the pH is 7.", "Correct."), [("The acid boiled when the alkali was added at 10 cm³.", "No."), ("Nothing new happened: the pH goes up by the same amount each time.", "No."), ("More acid was added at 10 cm³, so the pH went up.", "No.")], skill="Data")),
 ]
 
 POOLS = {"8.1": (S1_REQ, S1_PRAC, S1_ADV), "8.2": (S2_REQ, S2_PRAC, S2_ADV), "8.3": (S3_REQ, S3_PRAC, S3_ADV), "8.4": (S4_REQ, S4_PRAC, S4_ADV)}

@@ -63,7 +63,7 @@
     s += `<g class="sa a-pulse" style="--o:114px 78px"><circle cx="114" cy="76" r="14" fill="${GOLD}" stroke="${INK}" stroke-width="2"/><rect x="108" y="88" width="12" height="8" fill="${GREY}"/></g>`;
     s += T(114, 244, 'ideas tested again and again', { size: 13 });
     s += box(232, 20, 234, 250, '#EEF6FF', '#9CC9E8') + T(349, 50, 'How we find out', { size: 17, bold: true });
-    const P = [[349, 86, 'Ask a question'], [418, 150, 'Predict'], [349, 214, 'Test fairly'], [280, 150, 'Look at evidence']];
+    const P = [[349, 86, 'Ask a question'], [418, 150, 'Predict'], [349, 214, 'Test fairly'], [294, 150, 'Look at evidence']];
     s += `<circle cx="349" cy="150" r="64" fill="none" stroke="${BLUE}" stroke-width="2.4" class="sa a-flow"/>`;
     s += `<g class="sa a-spin" style="--o:349px 150px;--t:6s"><circle cx="349" cy="86" r="7" fill="${ORANGE}"/></g>`;
     P.forEach(([x, y, t]) => { const w = t.length * 6.4 + 16; s += `<rect x="${x - w / 2}" y="${y - 14}" width="${w}" height="26" rx="13" fill="#fff" stroke="${BLUE}" stroke-width="2"/>` + T(x, y + 4, t, { size: 11, bold: true }); });
@@ -296,7 +296,7 @@
     s += `<g transform="translate(${cx} ${cy}) scale(${rx / r} 1) translate(${-cx} ${-cy})"><g class="sa a-spin" style="--o:${cx}px ${cy}px;--t:${n * 1.6}s"><circle cx="${cx}" cy="${cy - r}" r="6" fill="${ORANGE}"/></g></g>`;
     if (o.centre) s += lines(cx, cy - 4, o.centre, 16, { size: 13, bold: true, fill: BLUE });
     P.forEach((t, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n, x = cx + rx * Math.cos(a), y = cy + r * Math.sin(a), L = wrap(t, 14), w = Math.max(...L.map(l => l.length)) * 6.6 + 18, h = L.length * 14 + 10;
-      s += `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${Math.min(13, h / 2)}" fill="#fff" stroke="${BLUE}" stroke-width="2"/>` + T(x - w / 2 + 9, y - h / 2 - 2, String(i + 1), { size: 10, fill: ORANGE, bold: true, anchor: 'start' }) + lines(x, y - h / 2 + 17, t, 14, { size: 11.5, bold: true }); });
+      s += `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${Math.min(13, h / 2)}" fill="#fff" stroke="${BLUE}" stroke-width="2"/><circle cx="${x - w / 2 + 12}" cy="${y - h / 2 - 5}" r="7" fill="#fff"/>` + T(x - w / 2 + 9, y - h / 2 - 2, String(i + 1), { size: 10, fill: ORANGE, bold: true, anchor: 'start' }) + lines(x, y - h / 2 + 17, t, 14, { size: 11.5, bold: true }); });
     return { svg: W(s), a: {} };
   };
 
@@ -338,7 +338,7 @@
     toxic: ['Acutely toxic', (x, y) => `<circle cx="${x}" cy="${y - 6}" r="12" fill="${INK}"/><rect x="${x - 7}" y="${y + 2}" width="14" height="8" fill="${INK}"/><circle cx="${x - 5}" cy="${y - 7}" r="3.5" fill="#fff"/><circle cx="${x + 5}" cy="${y - 7}" r="3.5" fill="#fff"/><path d="M${x - 16} ${y + 12} L${x + 16} ${y + 22} M${x + 16} ${y + 12} L${x - 16} ${y + 22}" stroke="${INK}" stroke-width="4"/>`],
     harmful: ['Moderate hazard', (x, y) => `<rect x="${x - 4}" y="${y - 18}" width="8" height="24" rx="3" fill="${INK}"/><circle cx="${x}" cy="${y + 14}" r="5" fill="${INK}"/>`],
     flammable: ['Flammable', (x, y) => `<path d="M${x - 2} ${y + 13} C${x - 18} ${y + 11} ${x - 19} ${y - 4} ${x - 9} ${y - 14} C${x - 9} ${y - 6} ${x - 6} ${y - 3} ${x - 3} ${y - 2} C${x - 4} ${y - 12} ${x + 1} ${y - 20} ${x + 7} ${y - 25} C${x + 6} ${y - 15} ${x + 17} ${y - 8} ${x + 16} ${y + 2} C${x + 16} ${y + 9} ${x + 10} ${y + 13} ${x - 2} ${y + 13}Z" fill="${INK}"/><path d="M${x + 1} ${y + 12} C${x - 7} ${y + 10} ${x - 6} ${y + 2} ${x + 1} ${y - 4} C${x + 3} ${y + 2} ${x + 8} ${y + 5} ${x + 6} ${y + 10}Z" fill="#fff"/><rect x="${x - 18}" y="${y + 16}" width="36" height="5" fill="${INK}"/>`],   // a flame with two tongues over a line (GHS02)
-    corrosive: ['Corrosive', (x, y) => `<rect x="${x - 18}" y="${y - 20}" width="10" height="14" fill="${INK}" transform="rotate(30 ${x - 13} ${y - 13})"/><rect x="${x + 6}" y="${y - 20}" width="10" height="14" fill="${INK}" transform="rotate(-30 ${x + 11} ${y - 13})"/><circle cx="${x - 9}" cy="${y - 2}" r="2.5" fill="${INK}" class="sa a-rise" style="--dy:10px;--t:1.5s"/><circle cx="${x + 9}" cy="${y - 2}" r="2.5" fill="${INK}" class="sa a-rise" style="--dy:10px;--t:1.5s;animation-delay:.7s"/><path d="M${x - 20} ${y + 18} h14 l2 -6 l2 6 h22" stroke="${INK}" stroke-width="4" fill="none"/>`],
+    corrosive: ['Corrosive', (x, y) => `<rect x="${x - 18}" y="${y - 20}" width="10" height="14" fill="${INK}" transform="rotate(30 ${x - 13} ${y - 13})"/><rect x="${x + 6}" y="${y - 20}" width="10" height="14" fill="${INK}" transform="rotate(-30 ${x + 11} ${y - 13})"/><circle cx="${x - 9}" cy="${y - 2}" r="2.5" fill="${INK}" class="sa a-rise" style="--dy:10px;--t:1.5s"/><circle cx="${x + 9}" cy="${y - 2}" r="2.5" fill="${INK}" class="sa a-rise" style="--dy:10px;--t:1.5s;animation-delay:.7s"/><path d="M${x - 24} ${y + 16} h9 l3 -5 l3 5 h5" stroke="${INK}" stroke-width="4" fill="none"/><path d="M${x + 3} ${y + 9} h8 M${x + 2} ${y + 12.4} h9 M${x + 2} ${y + 15.8} h9 M${x + 4} ${y + 19} h7" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><rect x="${x + 9}" y="${y + 7.4}" width="12" height="13" rx="3" fill="${INK}"/>`],
     environment: ['Hazard to the environment', (x, y) => `<path d="M${x - 10} ${y + 16} V${y - 8} M${x - 10} ${y - 4} l-8 -10 M${x - 10} ${y} l7 -12" stroke="${INK}" stroke-width="3" fill="none"/><path d="M${x + 2} ${y + 12} q8 -10 16 0 q-8 10 -16 0Z M${x + 18} ${y + 12} l5 -5 v10Z" fill="${INK}"/><path d="M${x - 20} ${y + 20} h40" stroke="${INK}" stroke-width="3"/>`],
     health: ['Health hazard', (x, y) => `<circle cx="${x}" cy="${y - 14}" r="6" fill="${INK}"/><path d="M${x - 10} ${y + 20} V${y - 2} q10 -8 20 0 V${y + 20}Z" fill="${INK}"/><path d="M${x} ${y} l3 6 l6 -2 l-3 6 l5 4 l-7 1 l0 6 l-4 -5 l-4 5 l0 -6 l-7 -1 l5 -4 l-3 -6 l6 2Z" fill="#fff"/>`]
   };
@@ -371,12 +371,12 @@
   // choose the right size: 20 cm³ in a 50 cm³ measuring cylinder and in a 500 cm³ beaker
   F.sciChoose = () => {
     let s = T(240, 26, 'Measuring 20 cm³ of water', { size: 16, bold: true });
-    s += `<path d="M120 50 V262 H156 V50" fill="#fff" stroke="${INK}" stroke-width="2.4"/><rect x="108" y="262" width="60" height="6" fill="${INK}"/>`;
+    s += `<path d="M120 50 V262 H156 V50" fill="#fff" stroke="${INK}" stroke-width="2.4"/><rect x="122" y="178" width="32" height="83" fill="${SKY}"/><rect x="108" y="262" width="60" height="6" fill="${INK}"/>`;
     for (let v = 0; v <= 50; v += 5) { const y = 258 - v * 4; s += `<line x1="120" y1="${y}" x2="${v % 10 ? 128 : 136}" y2="${y}" stroke="${INK}" stroke-width="1.5"/>` + (v % 10 ? '' : T(166, y + 4, v, { size: 10, anchor: 'start' })); }
-    s += `<rect x="122" y="178" width="32" height="80" fill="${SKY}"/><line x1="112" y1="178" x2="164" y2="178" stroke="${RED}" stroke-width="2" class="sa a-blink"/>` + T(138, 292, '50 cm³ cylinder', { size: 12, bold: true }) + ICON.tick(70, 90);
+    s += `<line x1="112" y1="178" x2="164" y2="178" stroke="${RED}" stroke-width="2" class="sa a-blink"/>` + T(138, 292, '50 cm³ cylinder', { size: 12, bold: true }) + ICON.tick(70, 90);
     s += `<path d="M290 120 V250 Q290 262 302 262 H418 Q430 262 430 250 V120 L438 112" fill="#fff" stroke="${INK}" stroke-width="2.4"/>`;
     [100, 200, 300, 400].forEach((v, i) => { const y = 250 - (i + 1) * 30; s += `<line x1="290" y1="${y}" x2="302" y2="${y}" stroke="${INK}" stroke-width="1.5"/>` + T(306, y + 4, v, { size: 10, anchor: 'start' }); });
-    s += `<rect x="292" y="254" width="136" height="6" fill="${SKY}"/>` + T(360, 292, '500 cm³ beaker', { size: 12, bold: true }) + ICON.cross(300, 62);
+    s += `<path d="M291.2 244 V250 Q291.2 260.8 302 260.8 H418 Q428.8 260.8 428.8 250 V244Z" fill="${SKY}"/>` + T(360, 292, '500 cm³ beaker', { size: 12, bold: true }) + ICON.cross(300, 62);
     s += lines(70, 136, 'small steps: easy to read 20', 14, { size: 11, fill: DGREEN }) + lines(390, 58, 'big steps: 20 is hard to see', 18, { size: 11, fill: RED });
     return { svg: W(s), a: {} };
   };
@@ -422,8 +422,8 @@
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const c = cover(i, j), f = c > 0.97 ? GREEN : c > 0.5 ? '#C5E8B7' : '#fff'; if (c > 0.97) full++; else if (c > 0.5) half++;
       s += `<rect x="${x0 + i * sz}" y="${y0 + j * sz}" width="${sz}" height="${sz}" fill="${f}" stroke="#B0BEC5" stroke-width="0.8"/>`; }
     s += `<ellipse cx="${x0 + cx * sz}" cy="${y0 + cy * sz}" rx="${rx * sz}" ry="${ry * sz}" transform="rotate(${Math.atan2(0.6, 0.8) * 180 / Math.PI} ${x0 + cx * sz} ${y0 + cy * sz})" fill="none" stroke="${DGREEN}" stroke-width="3"/>`;
-    s += `<line x1="${x0 + 9.4 * sz}" y1="${y0 + 9.4 * sz}" x2="${x0 + 10.6 * sz}" y2="${y0 + 10.6 * sz}" stroke="${DGREEN}" stroke-width="3"/>`;
-    const tx = 320; s += box(tx - 20, 50, 180, 210, SOFT) + `<rect x="${tx}" y="70" width="20" height="20" fill="${GREEN}"/>` + T(tx + 30, 85, `full: ${full}`, { anchor: 'start', bold: true }) + `<rect x="${tx}" y="104" width="20" height="20" fill="#C5E8B7" stroke="#B0BEC5"/>` + T(tx + 30, 119, `over half: ${half}`, { anchor: 'start', bold: true });
+    s += `<line x1="${x0 + 8.5 * sz}" y1="${y0 + 7.62 * sz}" x2="${x0 + 9.7 * sz}" y2="${y0 + 8.52 * sz}" stroke="${DGREEN}" stroke-width="3"/>`;
+    const tx = 320; s += box(tx - 20, 50, 176, 210, SOFT) + `<rect x="${tx}" y="70" width="20" height="20" fill="${GREEN}"/>` + T(tx + 30, 85, `full: ${full}`, { anchor: 'start', bold: true }) + `<rect x="${tx}" y="104" width="20" height="20" fill="#C5E8B7" stroke="#B0BEC5"/>` + T(tx + 30, 119, `over half: ${half}`, { anchor: 'start', bold: true });
     s += `<rect x="${tx}" y="138" width="20" height="20" fill="#fff" stroke="#B0BEC5"/>` + T(tx + 30, 153, 'under half: ignore', { anchor: 'start', size: 12 }) + T(tx + 70, 196, `area ≈ ${full} + ${half}`, { bold: true }) + T(tx + 70, 220, `≈ ${full + half} cm²`, { size: 16, bold: true, fill: BLUE }) + T(tx + 70, 246, 'each square = 1 cm²', { size: 11, fill: GREY });
     return { svg: W(s), a: { full, half } };
   };
@@ -512,7 +512,7 @@
       if (water) s += `<path d="M${x - 24} ${oil ? 150 : 170} V236 A24 24 0 0 0 ${x + 24} 236 V${oil ? 150 : 170}Z" fill="${SKY}"/>`;
       if (oil) s += `<rect x="${x - 24}" y="134" width="48" height="16" fill="#F6D365"/>` + T(x + 40, 146, 'oil', { size: 11, anchor: 'start' });
       if (dry) s += [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${x - 14 + (i % 3) * 14}" cy="${250 - Math.floor(i / 3) * 12}" r="6" fill="#ECEFF1" stroke="${GREY}"/>`).join('') + T(x + 40, 254, 'drying agent', { size: 10, anchor: 'start' });
-      s += `<rect x="${x - 3}" y="${dry ? 80 : 90}" width="6" height="${dry ? 140 : 150}" fill="${rust ? '#B5541C' : '#90A4AE'}" stroke="${INK}" stroke-width="1"/><rect x="${x - 9}" y="${dry ? 76 : 86}" width="18" height="6" fill="${rust ? '#B5541C' : '#90A4AE'}"/>`;
+      s += `<rect x="${x - 3}" y="${dry ? 80 : oil ? 166 : 90}" width="6" height="${dry ? 140 : oil ? 76 : 150}" fill="${rust ? '#B5541C' : '#90A4AE'}" stroke="${INK}" stroke-width="1"/><rect x="${x - 9}" y="${dry ? 76 : oil ? 162 : 86}" width="18" height="6" fill="${rust ? '#B5541C' : '#90A4AE'}"/>`;
       if (rust) s += [0, 1, 2, 3, 4].map(i => `<circle cx="${x + (i % 2 ? 5 : -5)}" cy="${110 + i * 24}" r="4" fill="#8D3A12" class="sa a-blink" style="animation-delay:${i * 0.4}s"/>`).join('');
       return s + `<rect x="${x - 30}" y="40" width="60" height="12" rx="3" fill="#A1887F"/>` + T(x, 30, lab, { size: 15, bold: true }) + lines(x, 286, note, 16, { size: 11.5, bold: true, fill: rust ? RED : INK });
     };
@@ -532,16 +532,16 @@
   /* ---------------- Stage 7 Unit 10 Forces ---------------- */
   // force diagram: an object (o.obj label, o.shape 'box'|'ball'|'person') with arrows o.forces = [{dir:'up'|'down'|'left'|'right', t:'weight 20 N', n: relative size 1–5}]
   F.sciForce = (o = {}) => {
-    const cx = 240, cy = o.title ? 172 : 160, w = 110, h = 70, C = { up: BLUE, down: RED, left: ORANGE, right: DGREEN };
+    const cx = 240, cy = o.title ? 172 : 160, w = 110, h = 70, C = { up: BLUE, down: RED, left: ORANGE, right: DGREEN }, bx = o.shape === 'ball' ? h / 2 : w / 2, k = Math.min(22, 92 / Math.max(1, ...(o.forces || []).map(f => f.n || 2)));   // k: the same step for every arrow, so that its length shows the size of the force
     let s = o.title ? T(240, 24, o.title, { size: 15, bold: true }) : '';
     if (o.ground) s += `<rect x="20" y="${cy + h / 2}" width="440" height="10" fill="#C8B79A"/>`;
     s += o.shape === 'ball' ? `<circle cx="${cx}" cy="${cy}" r="${h / 2}" fill="${SKY}" stroke="${INK}" stroke-width="2"/>` : `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="8" fill="${SKY}" stroke="${INK}" stroke-width="2"/>`;
     s += lines(cx, cy + 4, o.obj || '', 14, { size: 13, bold: true });
-    (o.forces || []).forEach(f => { const L = (f.dir === 'left' || f.dir === 'right' ? 10 : 24) + (f.n || 2) * 16, c = f.c || C[f.dir] || INK;
+    (o.forces || []).forEach(f => { const L = (f.n || 2) * k, c = f.c || C[f.dir] || INK;
       if (f.dir === 'up') s += arrow(cx, cy - h / 2, cx, cy - h / 2 - L, c) + T(cx + 10, cy - h / 2 - L + 4, f.t, { size: 12.5, bold: true, fill: c, anchor: 'start' });
       if (f.dir === 'down') s += arrow(cx, cy + h / 2, cx, cy + h / 2 + L, c) + T(cx + 10, cy + h / 2 + L - 2, f.t, { size: 12.5, bold: true, fill: c, anchor: 'start' });
-      if (f.dir === 'left') s += arrow(cx - (o.shape === 'ball' ? h / 2 : w / 2), cy, cx - w / 2 - L, cy, c) + lines(cx - w / 2 - L - 6, cy + 4, f.t, 12, { size: 12.5, bold: true, fill: c, anchor: 'end' });
-      if (f.dir === 'right') s += arrow(cx + (o.shape === 'ball' ? h / 2 : w / 2), cy, cx + w / 2 + L, cy, c) + lines(cx + w / 2 + L + 6, cy + 4, f.t, 12, { size: 12.5, bold: true, fill: c, anchor: 'start' }); });
+      if (f.dir === 'left') s += arrow(cx - bx, cy, cx - bx - L, cy, c) + lines(cx - bx - L - 6, cy + 4, f.t, 13, { size: 12.5, bold: true, fill: c, anchor: 'end' });
+      if (f.dir === 'right') s += arrow(cx + bx, cy, cx + bx + L, cy, c) + lines(cx + bx + L + 6, cy + 4, f.t, 13, { size: 12.5, bold: true, fill: c, anchor: 'start' }); });
     if (o.note) s += T(240, 308, o.note, { size: 11, fill: GREY });
     return { svg: W(s), a: {} };
   };
@@ -613,7 +613,7 @@
     const cx = 220, cy = 165, sun = o.sun;
     let s = T(240, 26, sun === 'line' ? 'Spring tides: Sun and Moon in line' : sun === 'right' ? 'Neap tides: Sun at a right angle' : 'The Moon pulls the oceans into two bulges', { size: 14, bold: true });
     s += `<ellipse cx="${cx}" cy="${cy}" rx="${sun === 'right' ? 78 : 92}" ry="${sun === 'right' ? 70 : 62}" fill="#90CAF9" opacity=".85"/><circle cx="${cx}" cy="${cy}" r="56" fill="#66BB6A" stroke="${DGREEN}"/>` + T(cx, cy + 4, 'Earth', { size: 13, bold: true, fill: '#fff' });
-    s += `<circle cx="420" cy="${cy}" r="18" fill="#B0BEC5" stroke="${INK}"/>` + T(420, cy + 36, 'Moon', { size: 12, bold: true }) + arrow(392, cy, 320, cy, BLUE) + T(356, cy - 10, 'gravity', { size: 11, fill: BLUE });
+    s += `<circle cx="420" cy="${cy}" r="18" fill="#B0BEC5" stroke="${INK}"/>` + T(420, cy + 36, 'Moon', { size: 12, bold: true }) + arrow(320, cy, 396, cy, BLUE) + T(356, cy - 10, 'gravity', { size: 11, fill: BLUE });
     if (sun === 'line') s += ICON.sun(40, cy) + T(40, cy + 44, 'Sun', { size: 12, bold: true });
     if (sun === 'right') s += ICON.sun(cx, 270) + T(cx + 40, 276, 'Sun', { size: 12, bold: true, anchor: 'start' });
     s += T(cx + 120, cy + 70, 'high tide', { size: 11, fill: BLUE }) + T(cx - 118, cy + 70, 'high tide', { size: 11, fill: BLUE });
@@ -640,7 +640,7 @@
   // Rutherford's gold foil experiment: alpha particles from a source; most pass, a few deflect, a very few bounce back
   F.sciGoldFoil = () => {
     let s = T(240, 24, 'Firing alpha particles at thin gold foil', { size: 14, bold: true });
-    s += `<rect x="20" y="140" width="56" height="40" rx="6" fill="#B0BEC5" stroke="${INK}"/>` + T(48, 200, 'source', { size: 11 }) + `<rect x="232" y="70" width="8" height="180" fill="${GOLD}" stroke="#B8860B"/>` + T(236, 266, 'gold foil', { size: 11, bold: true });
+    s += `<rect x="20" y="122" width="56" height="76" rx="6" fill="#B0BEC5" stroke="${INK}"/>` + T(48, 216, 'source', { size: 11 }) + `<rect x="232" y="70" width="8" height="180" fill="${GOLD}" stroke="#B8860B"/>` + T(236, 266, 'gold foil', { size: 11, bold: true });
     s += `<path d="M380 40 A190 190 0 0 1 380 280" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="6 4"/>` + T(452, 160, 'screen', { size: 11, fill: GREY });
     [130, 145, 160, 175, 190].forEach((y, i) => { s += `<line x1="76" y1="${y}" x2="380" y2="${y}" stroke="${BLUE}" stroke-width="2" class="sa a-flow" style="animation-delay:${i * 0.2}s"/>`; });
     s += `<path d="M76 152 L236 152 L370 80" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M76 168 L236 168 L360 250" fill="none" stroke="${ORANGE}" stroke-width="2.2"/><path d="M76 158 L234 158 L110 120" fill="none" stroke="${RED}" stroke-width="2.4"/>`;
@@ -666,9 +666,9 @@
   // a tall bottle of water with three holes: the jet from the lowest hole goes furthest
   F.sciJets = () => {
     let s = T(240, 24, 'Pressure increases with depth', { size: 15, bold: true });
-    s += `<path d="M120 50 V270 H200 V50" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="122" y="70" width="76" height="198" fill="${SKY}"/>` + `<rect x="40" y="270" width="420" height="8" fill="#C8B79A"/>`;
-    [[110, 60], [170, 120], [230, 190]].forEach(([y, r], i) => { const ex = 200 + r; s += `<path d="M200 ${y} Q${200 + r * 0.6} ${y} ${ex} 268" fill="none" stroke="${BLUE}" stroke-width="${3 + i}" class="sa a-flow"/>` + `<circle cx="200" cy="${y}" r="3" fill="${INK}"/>`; });
-    s += T(110, 116, 'shallow', { size: 11, anchor: 'end' }) + T(110, 236, 'deep', { size: 11, anchor: 'end' }) + T(240, 300, 'deepest hole: most water above, highest pressure', { size: 11.5, fill: GREY });
+    s += `<path d="M120 36 V156 H200 V36" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="122" y="46" width="76" height="108" fill="${SKY}"/><rect x="104" y="157" width="96" height="113" fill="#B0BEC5"/>` + `<rect x="40" y="270" width="420" height="8" fill="#C8B79A"/>`;
+    [[70, 138], [106, 197], [142, 220]].forEach(([y, r], i) => { const ex = 200 + r; s += `<path d="M200 ${y} Q${200 + r * 0.6} ${y} ${ex} 268" fill="none" stroke="${BLUE}" stroke-width="${3 + i}" class="sa a-flow"/>` + `<circle cx="200" cy="${y}" r="3" fill="${INK}"/>`; });
+    s += T(110, 74, 'shallow', { size: 11, anchor: 'end' }) + T(110, 146, 'deep', { size: 11, anchor: 'end' }) + T(240, 300, 'deepest hole: most water above, highest pressure', { size: 11.5, fill: GREY });
     return { svg: W(s), a: {} };
   };
   // diffusion of a dye drop: still in the middle of the cold water (o.stage 0..1), almost even in the hot water
@@ -685,7 +685,7 @@
   F.sciColours = () => {
     let s = `<rect x="60" y="20" width="360" height="280" rx="12" fill="#111"/>` + `<g style="mix-blend-mode:screen">` +
       [[200, 130, '#FF0000'], [280, 130, '#00FF00'], [240, 200, '#0000FF']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="78" fill="${c}" style="mix-blend-mode:screen"/>`).join('') + '</g>';
-    s += T(150, 70, 'red', { size: 13, bold: true, fill: '#fff' }) + T(330, 70, 'green', { size: 13, bold: true, fill: '#fff' }) + T(240, 292, 'blue', { size: 13, bold: true, fill: '#fff' });
+    s += T(122, 62, 'red', { size: 13, bold: true, fill: '#fff' }) + T(364, 62, 'green', { size: 13, bold: true, fill: '#fff' }) + T(240, 292, 'blue', { size: 13, bold: true, fill: '#fff' });
     s += T(240, 112, 'yellow', { size: 11, bold: true, fill: '#111' }) + T(196, 196, 'magenta', { size: 11, bold: true, fill: '#111' }) + T(288, 196, 'cyan', { size: 11, bold: true, fill: '#111' }) + T(240, 160, 'white', { size: 11, bold: true, fill: '#111' });
     return { svg: W(s).replace(/rgb\(255,0,0\)|rgb\(0,255,0\)|rgb\(0,0,255\)/g, m => m), a: {} };
   };
@@ -731,7 +731,7 @@
   F.sciGreenhouse = () => {
     let s = `<rect x="0" y="230" width="480" height="90" fill="#8BC34A"/>` + T(240, 300, 'Earth', { size: 13, bold: true, fill: '#fff' });
     s += `<rect x="0" y="70" width="480" height="40" fill="#B3E5FC" opacity=".6"/>` + T(400, 94, 'greenhouse gases', { size: 11.5, bold: true, fill: BLUE });
-    s += ICON.sun(50, 36) + arrow(80, 50, 170, 226, GOLD) + T(150, 150, 'sunlight passes in', { size: 11.5, bold: true, fill: '#B8860B', anchor: 'end' });
+    s += ICON.sun(50, 36) + arrow(80, 50, 170, 226, GOLD) + T(118, 150, 'sunlight passes in', { size: 11.5, bold: true, fill: '#B8860B', anchor: 'end' });
     s += arrow(230, 226, 290, 20, RED) + T(300, 30, 'some heat escapes', { size: 11.5, fill: RED, anchor: 'start' });
     s += `<path d="M330 226 L370 112 L410 226" fill="none" stroke="${RED}" stroke-width="2.4"/>` + arrow(390, 170, 410, 224, RED) + T(370, 256, 'some heat is trapped', { size: 11.5, bold: true, fill: '#fff' });
     return { svg: W(s), a: {} };
@@ -773,14 +773,14 @@
     cat: () => `<ellipse cx="6" cy="6" rx="34" ry="18" fill="#F2B279" ${LO}/><circle cx="-32" cy="-12" r="15" fill="#F2B279" ${LO}/><path d="M-44 -22 L-42 -38 L-32 -26Z M-28 -26 L-20 -38 L-18 -22Z" fill="#F2B279" ${LO}/><path d="M38 0 C54 -6 56 -26 46 -34" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M38 0 C54 -6 56 -26 46 -34" fill="none" stroke="#F2B279" stroke-width="3.6" stroke-linecap="round"/>${lLegs(['M-16 20 v18', 'M-4 22 v16', 'M22 22 v16', 'M32 20 v18'])}${lEye(-37, -14, 2.4)}${lEye(-27, -14, 2.4)}<path d="M-32 -8 l-3 3 h6Z" fill="${INK}"/>`,
     rabbit: () => `<ellipse cx="8" cy="10" rx="30" ry="20" fill="#C9B8A6" ${LO}/><circle cx="-24" cy="-6" r="14" fill="#C9B8A6" ${LO}/><path d="M-30 -18 C-36 -44 -26 -48 -24 -20 M-20 -19 C-18 -46 -6 -44 -14 -18" fill="#C9B8A6" ${LO}/><circle cx="38" cy="4" r="7" fill="#fff" ${LO}/>${lLegs(['M-6 28 h-12', 'M22 28 h-10'])}${lEye(-28, -8, 2.4)}`,
     fox: () => `<ellipse cx="4" cy="6" rx="32" ry="16" fill="#E8813A" ${LO}/><path d="M-26 -4 L-54 4 L-30 14Z" fill="#E8813A" ${LO}/><path d="M-36 -2 L-34 -22 L-26 -8Z M-26 -6 L-18 -22 L-18 -4Z" fill="#E8813A" ${LO}/><path d="M34 2 C52 -2 58 14 50 24 C44 14 38 12 32 12Z" fill="#E8813A" ${LO}/><path d="M52 20 l4 6 l-8 -2Z" fill="#fff"/>${lLegs(['M-14 20 v16', 'M-2 21 v15', 'M18 21 v15', 'M28 20 v16'])}${lEye(-36, 2, 2.2)}<circle cx="-53" cy="4" r="2.4" fill="${INK}"/>`,
-    whale: () => `<path d="M-56 4 C-52 -24 20 -28 38 -6 L56 -22 L54 0 L58 16 L38 6 C20 24 -46 26 -56 4Z" fill="#5C7FA8" ${LO}/><path d="M-50 10 C-30 18 0 18 20 12" fill="none" stroke="#DCE6F2" stroke-width="5"/><path d="M-30 -24 q-4 -12 -12 -14 M-30 -24 q4 -12 12 -14" fill="none" stroke="#7FB3E8" stroke-width="2.4"/>${lEye(-40, -2, 2.4)}`,
+    whale: () => `<path d="M-56 4 C-52 -24 10 -28 25 -6 C31 0 36 -4 37 -14 C28 -16 22 -22 20 -30 C29 -31 36 -27 40 -21 C44 -27 50 -31 58 -30 C56 -22 51 -16 43 -14 C44 2 38 12 28 9 C12 24 -46 26 -56 4Z" fill="#5C7FA8" ${LO}/><path d="M-50 10 C-30 18 0 18 20 12" fill="none" stroke="#DCE6F2" stroke-width="5"/><path d="M-30 -24 q-4 -12 -12 -14 M-30 -24 q4 -12 12 -14" fill="none" stroke="#7FB3E8" stroke-width="2.4"/>${lEye(-40, -2, 2.4)}`,
     bat: () => `<path d="M0 -8 C-14 -26 -40 -30 -56 -16 C-46 -14 -44 -4 -48 4 C-38 -2 -30 0 -26 8 C-18 2 -8 4 -4 10Z M0 -8 C14 -26 40 -30 56 -16 C46 -14 44 -4 48 4 C38 -2 30 0 26 8 C18 2 8 4 4 10Z" fill="#6B5A7A" ${LO}/><ellipse cx="0" cy="2" rx="8" ry="14" fill="#6B5A7A" ${LO}/><path d="M-6 -10 l-2 -10 l6 6Z M6 -10 l2 -10 l-6 6Z" fill="#6B5A7A" ${LO}/>${lEye(-3, -6, 1.6)}${lEye(3, -6, 1.6)}`,
     insect: () => `<ellipse cx="-30" cy="0" rx="10" ry="9" fill="#5B4636" ${LO}/><ellipse cx="-10" cy="0" rx="12" ry="10" fill="#7A5C44" ${LO}/><ellipse cx="22" cy="0" rx="24" ry="14" fill="#7A5C44" ${LO}/>${lLegs(['M-12 8 l-8 18 l-6 4', 'M-8 9 l2 20 l-4 6', 'M-4 8 l12 18 l2 6', 'M-12 -8 l-8 -18 l-6 -4', 'M-8 -9 l2 -20 l-4 -6', 'M-4 -8 l12 -18 l2 -6', 'M-38 -4 l-12 -16', 'M-38 4 l-12 16'])}`,
     beetle: () => `<circle cx="-30" cy="0" r="9" fill="#2E3A2E" ${LO}/><path d="M-22 -16 C10 -22 40 -14 44 0 C40 14 10 22 -22 16Z" fill="#3C7A4A" ${LO}/><path d="M-22 0 H44" stroke="${INK}" stroke-width="2"/>${lLegs(['M-8 16 l-6 14', 'M8 17 l0 14', 'M24 15 l6 14', 'M-8 -16 l-6 -14', 'M8 -17 l0 -14', 'M24 -15 l6 -14', 'M-36 -4 l-12 -12', 'M-36 4 l-12 12'])}`,
     butterfly: () => `<path d="M0 0 C-10 -30 -50 -40 -50 -12 C-50 2 -24 6 0 0Z M0 0 C10 -30 50 -40 50 -12 C50 2 24 6 0 0Z" fill="#F3BF69" ${LO}/><path d="M0 2 C-8 22 -38 30 -34 10 C-32 4 -14 2 0 2Z M0 2 C8 22 38 30 34 10 C32 4 14 2 0 2Z" fill="#F08A4B" ${LO}/><circle cx="-30" cy="-16" r="5" fill="#fff" ${LO}/><circle cx="30" cy="-16" r="5" fill="#fff" ${LO}/><ellipse cx="0" cy="2" rx="4" ry="20" fill="${INK}"/><path d="M-1 -16 q-6 -14 -12 -16 M1 -16 q6 -14 12 -16" fill="none" stroke="${INK}" stroke-width="1.6"/>`,
     spider: () => `<circle cx="-12" cy="0" r="10" fill="#4A4A4A" ${LO}/><ellipse cx="14" cy="0" rx="18" ry="15" fill="#4A4A4A" ${LO}/>${lLegs(['M-10 -8 C-14 -24 -30 -30 -40 -22', 'M-6 -9 C-4 -28 -16 -38 -24 -40', 'M-6 9 C-4 28 -16 38 -24 40', 'M-10 8 C-14 24 -30 30 -40 22', 'M-14 -6 C-28 -12 -44 -8 -52 -2', 'M-14 6 C-28 12 -44 8 -52 2', 'M-4 -8 C4 -26 14 -34 22 -38', 'M-4 8 C4 26 14 34 22 38'])}${lEye(-18, -3, 1.8)}${lEye(-18, 3, 1.8)}`,
-    crab: () => `<ellipse cx="0" cy="4" rx="30" ry="18" fill="#E2574C" ${LO}/><path d="M-26 -6 C-40 -18 -44 -30 -36 -36 C-30 -28 -28 -26 -22 -30 C-26 -20 -22 -14 -18 -10Z M26 -6 C40 -18 44 -30 36 -36 C30 -28 28 -26 22 -30 C26 -20 22 -14 18 -10Z" fill="#E2574C" ${LO}/>${lLegs(['M-24 12 l-18 10 l-6 10', 'M-18 18 l-12 14 l-2 8', 'M24 12 l18 10 l6 10', 'M18 18 l12 14 l2 8'])}${lEye(-8, -16, 2.6)}${lEye(8, -16, 2.6)}<path d="M-8 -14 v-6 M8 -14 v-6" stroke="${INK}" stroke-width="2"/>`,
-    snail: () => `<path d="M-52 24 C-50 14 -30 14 -10 16 H40 C50 16 54 24 50 26 H-48 C-52 26 -52 25 -52 24Z" fill="#D9C2A3" ${LO}/><path d="M-50 18 l-6 -18 M-44 16 l-2 -16" stroke="${INK}" stroke-width="2"/>${lEye(-56, 0, 2.4)}${lEye(-46, 0, 2.4)}<circle cx="12" cy="-4" r="26" fill="#C98B4B" ${LO}/><path d="M12 -4 m0 -6 a6 6 0 1 1 -6 6 a12 12 0 1 1 12 12 a18 18 0 1 1 -18 -18" fill="none" stroke="${INK}" stroke-width="2"/>`,
+    crab: () => `<ellipse cx="0" cy="4" rx="30" ry="18" fill="#E2574C" ${LO}/><path d="M-26 -6 C-40 -18 -44 -30 -36 -36 C-30 -28 -28 -26 -22 -30 C-26 -20 -22 -14 -18 -10Z M26 -6 C40 -18 44 -30 36 -36 C30 -28 28 -26 22 -30 C26 -20 22 -14 18 -10Z" fill="#E2574C" ${LO}/>${lLegs(['M-28 4 l-20 4 l-8 10', 'M-24 12 l-18 10 l-6 10', 'M-18 18 l-12 14 l-2 8', 'M-10 21 l-6 14 l0 8', 'M28 4 l20 4 l8 10', 'M24 12 l18 10 l6 10', 'M18 18 l12 14 l2 8', 'M10 21 l6 14 l0 8'])}${lEye(-8, -16, 2.6)}${lEye(8, -16, 2.6)}<path d="M-8 -14 v-6 M8 -14 v-6" stroke="${INK}" stroke-width="2"/>`,
+    snail: () => `<path d="M-52 24 C-50 14 -30 14 -10 16 H40 C50 16 54 24 50 26 H-48 C-52 26 -52 25 -52 24Z" fill="#D9C2A3" ${LO}/><path d="M-50 18 l-6 -18 M-44 16 l-2 -16" stroke="${INK}" stroke-width="2"/>${lEye(-56, 0, 2.4)}${lEye(-46, 0, 2.4)}<circle cx="12" cy="-4" r="26" fill="#C98B4B" ${LO}/><path d="M12 -4 a4 4 0 0 1 8 0 a8 8 0 0 1 -16 0 a12 12 0 0 1 24 0 a16 16 0 0 1 -32 0" fill="none" stroke="${INK}" stroke-width="2"/>`,
     worm: () => `<path d="M-54 6 C-40 -16 -20 -16 -6 2 C8 20 28 20 42 0 C46 -6 52 -8 56 -4" fill="none" stroke="#C97B84" stroke-width="13" stroke-linecap="round"/><path d="M-54 6 C-40 -16 -20 -16 -6 2 C8 20 28 20 42 0 C46 -6 52 -8 56 -4" fill="none" stroke="#9E5560" stroke-width="13" stroke-dasharray="1.6 6" stroke-linecap="butt"/>`,
     jellyfish: () => `<path d="M-36 0 C-36 -40 36 -40 36 0 Z" fill="#C7B2E8" ${LO}/><path d="M-36 0 H36" stroke="${INK}" stroke-width="2"/>${lLegs(['M-26 0 c-6 12 6 22 0 36', 'M-12 0 c-6 12 6 22 0 38', 'M2 0 c-6 12 6 22 0 40', 'M16 0 c-6 12 6 22 0 38', 'M28 0 c-6 12 6 22 0 34'])}`,
     mushroom: () => `<path d="M-44 -2 C-40 -40 40 -40 44 -2 Z" fill="#D64545" ${LO}/><circle cx="-18" cy="-20" r="5" fill="#fff"/><circle cx="10" cy="-26" r="6" fill="#fff"/><circle cx="26" cy="-12" r="4" fill="#fff"/><path d="M-12 -2 C-14 20 -14 34 -16 40 H16 C14 34 14 20 12 -2Z" fill="#F4ECDC" ${LO}/>`,
@@ -801,10 +801,10 @@
     leafMaple: () => `<path d="M0 40 V10 M0 10 L-6 -2 L-28 4 L-22 -10 L-40 -20 L-24 -22 L-28 -38 L-12 -30 L0 -46 L12 -30 L28 -38 L24 -22 L40 -20 L22 -10 L28 4 L6 -2Z" fill="#E8813A" ${LO}/>`,
     yeast: () => [[-16, 0, 16], [12, -6, 13], [26, 10, 7], [-2, 20, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F4E3B5" ${LO}/><circle cx="${x}" cy="${y}" r="${r / 3}" fill="#C9A66B"/>`).join(''),
     turtle: () => `<ellipse cx="0" cy="0" rx="36" ry="24" fill="#6B8E4E" ${LO}/><path d="M-20 -14 L0 -20 L20 -14 L22 6 L0 14 L-22 6Z" fill="none" stroke="#3E5A2A" stroke-width="2"/><ellipse cx="-46" cy="-2" rx="12" ry="9" fill="#9CCB6A" ${LO}/><path d="M-22 18 C-34 30 -46 32 -50 26 C-40 22 -34 16 -30 12Z M22 18 C34 30 46 32 50 26 C40 22 34 16 30 12Z M-20 -20 C-30 -32 -40 -34 -44 -28 C-36 -24 -30 -20 -28 -16Z M20 -20 C30 -32 40 -34 44 -28 C36 -24 30 -20 28 -16Z" fill="#9CCB6A" ${LO}/>${lEye(-50, -4, 2)}`,
-    shrimp: () => `<path d="M-40 6 C-36 -20 20 -26 40 -6 C30 -4 26 4 22 10 C8 4 -20 8 -40 6Z" fill="#F4A6A0" ${LO}/><path d="M40 -6 L54 -16 L52 0 L56 12 L40 4" fill="#F4A6A0" ${LO}/><path d="M-36 -2 q-14 -20 -20 -30 M-36 0 q-18 -10 -22 -14" fill="none" stroke="${INK}" stroke-width="1.4"/>${lLegs(['M-20 8 l-4 12', 'M-8 8 l-2 12', 'M4 8 l0 12', 'M-14 -12 v0'])}${lEye(-30, -6, 2.2)}`,
-    mouse: () => `<ellipse cx="6" cy="8" rx="30" ry="18" fill="#B0A39A" ${LO}/><path d="M-24 2 L-50 12 L-22 18Z" fill="#B0A39A" ${LO}/><circle cx="-22" cy="-8" r="9" fill="#D9C2B8" ${LO}/><path d="M36 12 C50 14 54 0 60 -6" fill="none" stroke="${INK}" stroke-width="2"/>${lLegs(['M-10 24 v8', 'M20 24 v8'])}${lEye(-34, 6, 2.2)}<circle cx="-50" cy="12" r="2" fill="${INK}"/>`,
+    shrimp: () => `<path d="M-40 6 C-36 -20 20 -26 40 -6 C30 -4 26 4 22 10 C8 4 -20 8 -40 6Z" fill="#F4A6A0" ${LO}/><path d="M40 -6 L54 -16 L52 0 L56 12 L40 4" fill="#F4A6A0" ${LO}/><path d="M-36 -2 q-14 -20 -20 -30 M-36 0 q-18 -10 -22 -14" fill="none" stroke="${INK}" stroke-width="1.4"/>${lLegs(['M-26 7 l-6 12', 'M-18 7 l-4 13', 'M-10 7 l-2 13', 'M-2 7 l0 13', 'M6 8 l2 12'])}${lEye(-30, -6, 2.2)}`,
+    mouse: () => `<ellipse cx="6" cy="8" rx="30" ry="18" fill="#B0A39A" ${LO}/><path d="M-24 2 L-50 12 L-22 18Z" fill="#B0A39A" ${LO}/><circle cx="-22" cy="-8" r="9" fill="#D9C2B8" ${LO}/><path d="M36 12 C50 14 54 0 60 -6" fill="none" stroke="${INK}" stroke-width="2"/>${lLegs(['M-14 21 v11', 'M-5 25 v7', 'M17 25 v7', 'M26 21 v11'])}${lEye(-34, 6, 2.2)}<circle cx="-50" cy="12" r="2" fill="${INK}"/>`,
     caterpillar: () => [-40, -26, -12, 2, 16, 30].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 4 : 0}" r="11" fill="${i === 0 ? '#7CB342' : '#9CCC65'}" ${LO}/>`).join('') + `${lEye(-44, -3, 2)}<path d="M-44 -10 l-4 -10 M-38 -10 l2 -10" stroke="${INK}" stroke-width="1.8"/>` + lLegs(['M-26 12 v8', 'M-12 12 v8', 'M2 14 v8', 'M16 12 v8', 'M30 14 v8']),
-    ladybird: () => `<circle cx="-32" cy="0" r="11" fill="${INK}"/><path d="M-24 -26 C10 -34 40 -18 40 0 C40 18 10 34 -24 26 C-30 12 -30 -12 -24 -26Z" fill="#D64545" ${LO}/><path d="M-26 0 H40" stroke="${INK}" stroke-width="2"/><circle cx="0" cy="-14" r="6" fill="${INK}"/><circle cx="20" cy="-10" r="5" fill="${INK}"/><circle cx="0" cy="14" r="6" fill="${INK}"/><circle cx="20" cy="10" r="5" fill="${INK}"/>${lLegs(['M-12 24 l-4 10', 'M6 26 l0 10', 'M-12 -24 l-4 -10', 'M6 -26 l0 -10'])}`,
+    ladybird: () => `<circle cx="-32" cy="0" r="11" fill="${INK}"/><path d="M-24 -26 C10 -34 40 -18 40 0 C40 18 10 34 -24 26 C-30 12 -30 -12 -24 -26Z" fill="#D64545" ${LO}/><path d="M-26 0 H40" stroke="${INK}" stroke-width="2"/><circle cx="0" cy="-14" r="6" fill="${INK}"/><circle cx="20" cy="-10" r="5" fill="${INK}"/><circle cx="0" cy="14" r="6" fill="${INK}"/><circle cx="20" cy="10" r="5" fill="${INK}"/>${lLegs(['M-12 24 l-4 10', 'M6 26 l0 10', 'M24 20 l4 10', 'M-12 -24 l-4 -10', 'M6 -26 l0 -10', 'M24 -20 l4 -10'])}`,
     aphid: () => `<ellipse cx="4" cy="0" rx="30" ry="18" fill="#8BC34A" ${LO}/><circle cx="-30" cy="-2" r="10" fill="#8BC34A" ${LO}/>${lLegs(['M-10 14 l-8 14', 'M4 16 l0 14', 'M18 14 l8 14', 'M-10 -14 l-8 -14', 'M4 -16 l0 -14', 'M18 -14 l8 -14', 'M-36 -8 q-10 -16 -20 -20', 'M-36 -4 q-14 -6 -22 -4'])}${lEye(-34, -4, 2)}`,
     seeds: () => [[-24, 6], [-4, -6], [16, 8], [30, -10], [-14, 22], [6, 24]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" transform="rotate(${i * 37} ${x} ${y})" fill="#C9A66B" ${LO}/>`).join(''),
     leaf: () => `<path d="M-40 30 C-46 -20 0 -38 42 -34 C40 10 4 38 -40 30Z" fill="#6CC070" ${LO}/><path d="M-40 30 L30 -26 M-14 8 l-2 -18 M4 -6 l0 -18 M-14 8 l18 2 M4 -6 l18 2" fill="none" stroke="#2E7D32" stroke-width="2"/>`,
@@ -812,7 +812,7 @@
     owl: () => `<ellipse cx="0" cy="6" rx="30" ry="36" fill="#A1887F" ${LO}/><path d="M-26 -22 L-30 -40 L-14 -30Z M26 -22 L30 -40 L14 -30Z" fill="#A1887F" ${LO}/><circle cx="-12" cy="-14" r="11" fill="#fff" ${LO}/><circle cx="12" cy="-14" r="11" fill="#fff" ${LO}/>${lEye(-12, -14, 5)}${lEye(12, -14, 5)}<path d="M-4 -4 L0 4 L4 -4Z" fill="#F3BF69" ${LO}/><path d="M-16 20 q16 8 32 0 M-14 30 q14 6 28 0" fill="none" stroke="#6D4C41" stroke-width="2"/>`,
     phyto: () => [[-28, -8], [-6, 10], [18, -14], [32, 10], [-20, 22], [4, -26]].map(([x, y], i) => i % 2 ? `<rect x="${x - 14}" y="${y - 5}" width="28" height="10" rx="5" fill="#9ED6A2" ${LO}/>` : `<circle cx="${x}" cy="${y}" r="9" fill="#9ED6A2" ${LO}/><path d="M${x - 5} ${y} h10 M${x} ${y - 5} v10" stroke="#2E7D32" stroke-width="1.4"/>`).join(''),
     horse: () => `<path d="M-30 -4 C-30 -16 10 -18 22 -10 L30 -30 L38 -26 L36 -8 C34 0 28 2 24 0 C20 10 16 14 10 14 H-24 C-32 12 -34 4 -30 -4Z" fill="#A1887F" ${LO}/><path d="M-30 -4 C-40 0 -44 12 -42 20" fill="none" stroke="#6D4C41" stroke-width="4"/>${lLegs(['M-22 12 V40', 'M-12 14 V40', 'M8 14 V40', 'M16 12 V40'])}<path d="M24 -14 L18 -26" stroke="#6D4C41" stroke-width="4"/>${lEye(30, -20, 2)}`,
-    camel: () => `<path d="M-34 6 C-36 -10 -26 -22 -16 -12 C-10 -28 4 -28 8 -12 C12 -20 20 -16 22 -8 L34 -26 L42 -22 L36 -4 C30 6 20 10 10 10 H-26 C-32 10 -34 8 -34 6Z" fill="#D9B98A" ${LO}/>${lLegs(['M-24 10 V40', 'M-14 10 V40', 'M8 10 V40', 'M16 10 V40'])}${lEye(38, -21, 2)}`,
+    camel: () => `<path d="M-34 6 C-36 -8 -30 -13 -20 -12 C-14 -32 4 -32 10 -12 C14 -9 18 -8 22 -8 L34 -26 L42 -22 L36 -4 C30 6 20 10 10 10 H-26 C-32 10 -34 8 -34 6Z" fill="#D9B98A" ${LO}/>${lLegs(['M-24 10 V40', 'M-14 10 V40', 'M8 10 V40', 'M16 10 V40'])}${lEye(38, -21, 2)}`,
     dog: () => `<ellipse cx="0" cy="6" rx="30" ry="16" fill="#C9A66B" ${LO}/><circle cx="-30" cy="-10" r="13" fill="#C9A66B" ${LO}/><path d="M-38 -16 C-46 -14 -46 2 -40 4" fill="#8B5A2B" ${LO}/><path d="M-42 -8 h-6" stroke="${INK}" stroke-width="3"/><path d="M30 0 Q40 -10 42 -20" fill="none" stroke="${INK}" stroke-width="3"/>${lLegs(['M-16 20 v18', 'M-4 21 v17', 'M14 21 v17', 'M24 20 v18'])}${lEye(-32, -13, 2.2)}`,
     panda: () => `<ellipse cx="0" cy="10" rx="30" ry="24" fill="#fff" ${LO}/><circle cx="0" cy="-20" r="18" fill="#fff" ${LO}/><circle cx="-14" cy="-34" r="6" fill="${INK}"/><circle cx="14" cy="-34" r="6" fill="${INK}"/><ellipse cx="-7" cy="-21" rx="5" ry="7" fill="${INK}"/><ellipse cx="7" cy="-21" rx="5" ry="7" fill="${INK}"/><circle cx="-7" cy="-21" r="1.8" fill="#fff"/><circle cx="7" cy="-21" r="1.8" fill="#fff"/><path d="M-26 0 C-34 12 -32 26 -22 30 M26 0 C34 12 32 26 22 30" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`,
     person: () => `<circle cx="0" cy="-28" r="12" fill="#FFD8B5" ${LO}/><path d="M-16 40 V0 C-16 -10 16 -10 16 0 V40" fill="#3B7DD8" ${LO}/><path d="M-16 -2 L-28 22 M16 -2 L28 22" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
@@ -857,9 +857,9 @@
   /* ---------------- Stage 7 Unit 8 Acids and alkalis (Dec 2026) ---------------- */
   // litmus papers dipped in a liquid: o.strips = [{from: 'red'|'blue', to: 'red'|'blue'|'?'}] (to omitted = unchanged); o.liquid caption
   F.sciLitmus = (o = {}) => {
-    const col = { red: '#E0574F', blue: '#4F7FD9', '?': '#fff' }, S = o.strips || [{ from: 'blue', to: '?' }, { from: 'red', to: '?' }], n = S.length, gap = 300 / n;
+    const col = { red: '#E0574F', blue: '#4F7FD9', '?': '#fff' }, S = o.strips || [{ from: 'blue', to: '?' }, { from: 'red', to: '?' }], n = S.length, gap = 220 / n;
     let s = `<path d="M70 150 v100 q0 16 16 16 h188 q16 0 16 -16 v-100" fill="#EAF4FF" stroke="${GREY}" stroke-width="3"/><path d="M72 170 h216" stroke="#9BC5F2" stroke-width="2"/>` + T(180, 290, o.liquid || 'the liquid', { size: 13, bold: true });
-    S.forEach((p, i) => { const x = 90 + gap * i + gap / 2 - 18, to = p.to || p.from;
+    S.forEach((p, i) => { const x = 70 + gap * i + gap / 2 - 18, to = p.to || p.from;
       s += `<rect x="${x}" y="40" width="36" height="120" rx="3" fill="${col[p.from]}" stroke="${INK}" stroke-width="1.5"/><rect x="${x}" y="160" width="36" height="70" fill="${col[to]}" stroke="${INK}" stroke-width="1.5"/>` + (to === '?' ? T(x + 18, 200, '?', { size: 22, bold: true }) : '') + T(x + 18, 30, `${p.from} litmus`, { size: 12, bold: true }); });
     s += T(400, 120, 'dry part:', { size: 12, fill: GREY }) + T(400, 136, 'the colour before', { size: 12, fill: GREY }) + T(400, 196, 'wet part:', { size: 12, fill: GREY }) + T(400, 212, 'the colour after', { size: 12, fill: GREY });
     return { svg: W(s), a: {} };
@@ -868,8 +868,8 @@
   F.sciGasTest = (o = {}) => {
     let s = `<path d="M60 70 v150 q0 18 18 18 q18 0 18 -18 v-150" fill="#fff" stroke="${GREY}" stroke-width="3"/><path d="M62 170 v50 q0 16 16 16 q16 0 16 -16 v-50Z" fill="#DCEBFA"/>` + [0, 1, 2].map(i => `<circle cx="${70 + i * 8}" cy="${190 + i * 12}" r="3" fill="#fff" stroke="${GREY}"/>`).join('');
     if (o.test === 'limewater') {
-      s += `<path d="M78 60 V40 H300 V228" fill="none" stroke="${GREY}" stroke-width="5"/><rect x="66" y="56" width="24" height="16" fill="#8D6E63"/>`;
-      s += `<path d="M270 110 v120 q0 18 18 18 h24 q18 0 18 -18 v-120" fill="#fff" stroke="${GREY}" stroke-width="3"/><path d="M272 160 v70 q0 16 16 16 h24 q16 0 16 -16 v-70Z" fill="${o.milky ? '#F2F2EE' : '#EAF6FF'}" stroke="${o.milky ? '#BDBDBD' : 'none'}"/>`;
+      s += `<rect x="66" y="56" width="24" height="16" fill="#8D6E63"/>`;
+      s += `<path d="M270 110 v120 q0 18 18 18 h24 q18 0 18 -18 v-120" fill="#fff" stroke="${GREY}" stroke-width="3"/><path d="M272 160 v70 q0 16 16 16 h24 q16 0 16 -16 v-70Z" fill="${o.milky ? '#F2F2EE' : '#EAF6FF'}" stroke="${o.milky ? '#BDBDBD' : 'none'}"/><path d="M78 60 V40 H300 V222" fill="none" stroke="${GREY}" stroke-width="5"/>`;   // drawn last: its end stands in the limewater
       s += T(300, 280, 'limewater', { size: 13, bold: true }) + (o.milky == null ? '' : T(300, 300, o.milky ? 'turns milky' : 'stays clear', { size: 12, fill: GREY }));
     } else {
       const glow = o.test === 'glowing';
@@ -896,9 +896,9 @@
     const C0 = Object.assign({ t: 'Earth', r: 42, c: '#3A7BD5' }, o.centre || {}), B = Object.assign({ t: 'Moon', r: 14, c: '#B0BEC5' }, o.body || {}), cx = 200, cy = 160, R = 120, a = -0.6, bx = cx + R * Math.cos(a), by = cy + R * Math.sin(a);
     let s = `<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R}" fill="none" stroke="#9FB3CC" stroke-width="2" stroke-dasharray="6 6"/><circle cx="${cx}" cy="${cy}" r="${C0.r}" fill="${C0.c}" stroke="${INK}" stroke-width="2"/>` + T(cx, cy + C0.r + 18, C0.t, { size: 13, bold: true });
     s += `<circle cx="${bx}" cy="${by}" r="${B.r}" fill="${B.c}" stroke="${INK}" stroke-width="2"/>` + T(bx + B.r + 8, by - B.r - 4, B.t, { size: 13, bold: true, anchor: 'start' });
-    const id = 'or' + Math.random().toString(36).slice(2, 6); s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${RED}"/></marker></defs>`;
+    const id = 'or' + Math.random().toString(36).slice(2, 6); s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${RED}"/></marker><marker id="${id}m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${DGREEN}"/></marker></defs>`;
     if (o.pull) { const ux = (cx - bx) / R, uy = (cy - by) / R; s += `<line x1="${bx + ux * (B.r + 2)}" y1="${by + uy * (B.r + 2)}" x2="${bx + ux * 58}" y2="${by + uy * 58}" stroke="${RED}" stroke-width="3" marker-end="url(#${id})"/>` + T(bx + ux * 30 + uy * 16, by + uy * 30 - ux * 16 + 4, o.pull === true ? 'gravity' : o.pull, { size: 12, fill: RED, bold: true, anchor: uy > 0 ? 'start' : 'end' }); }
-    if (o.move) { const tx = -Math.sin(a), ty = Math.cos(a); s += `<line x1="${bx}" y1="${by}" x2="${bx - tx * 70}" y2="${by - ty * 70}" stroke="${DGREEN}" stroke-width="3" marker-end="url(#${id})"/>`; }
+    if (o.move) { const tx = -Math.sin(a), ty = Math.cos(a); s += `<line x1="${bx}" y1="${by}" x2="${bx - tx * 70}" y2="${by - ty * 70}" stroke="${DGREEN}" stroke-width="3" marker-end="url(#${id}m)"/>`; }
     if (o.note) s += T(240, 306, o.note, { size: 12, fill: GREY });
     return { svg: W(s), a: {} };
   };
@@ -932,7 +932,7 @@
   };
   // echo: a source (o.src 'person' | 'ship' | 'bat') sends a sound to a reflector (o.to 'cliff' | 'seabed' | 'moth') and it comes back; o.d distance text
   F.sciEcho = (o = {}) => {
-    const down = o.src === 'ship';
+    const down = o.src === 'ship' || o.to === 'seabed';   // to: 'seabed' = the same; publish_science_figs writes its own src
     let s = '';
     if (down) {
       s += `<rect x="0" y="80" width="480" height="240" fill="#D6ECFF"/><path d="M150 70 H330 L310 96 H170Z" fill="#5C7FA8" stroke="${INK}" stroke-width="2"/><rect x="200" y="46" width="60" height="24" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
@@ -955,16 +955,16 @@
     if (o.mode === 'bottle') {
       s += `<path d="M200 60 h80 v20 q30 10 30 40 v170 h-140 v-170 q0 -30 30 -40z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M172 120 h136 v170 h-136z" fill="#BFE3F7"/>`;
       ['A', 'B', 'C'].forEach((l, i) => { const y = 150 + i * 50; s += `<circle cx="310" cy="${y}" r="4" fill="${INK}"/>` + T(330, y + 5, l, { size: 15, bold: true, anchor: 'start' }); });
-      s += `<rect x="20" y="290" width="440" height="10" fill="#E2C9A0"/>`;
+      s += `<rect x="20" y="290" width="290" height="10" fill="#E2C9A0"/>`;
     } else if (o.mode === 'tanks') {
       const ha = o.ha || 100, hb = o.hb || 100;
       s += `<rect x="90" y="${290 - ha}" width="60" height="${ha}" fill="#BFE3F7"/><rect x="90" y="60" width="60" height="230" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="230" y="${290 - hb}" width="200" height="${hb}" fill="#BFE3F7"/><path d="M230 150 V290 H430 V150" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
-      s += T(120, 312, o.a || 'tank A', { bold: true }) + T(330, 312, o.b || 'tank B', { bold: true }) + (ha === hb ? `<path d="M60 190 H460" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="5 4"/>` + T(462, 184, 'same depth', { size: 11, anchor: 'end' }) : T(166, 290 - ha / 2, o.da || '', { size: 12, bold: true, anchor: 'start' }) + T(330, 280 - hb, o.db || '', { size: 12, bold: true }));
+      s += T(120, 312, o.a || 'tank A', { bold: true }) + T(330, 312, o.b || 'tank B', { bold: true }) + (ha === hb ? `<path d="M60 190 H460" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="5 4"/>` + T(190, 184, 'same depth', { size: 11 }) : T(166, 290 - ha / 2, o.da || '', { size: 12, bold: true, anchor: 'start' }) + T(330, 280 - hb, o.db || '', { size: 12, bold: true }));
     } else {
       const max = o.max || 40, y0 = 60, y1 = 290, Y = d => y0 + (y1 - y0) * d / max;
       s += `<rect x="0" y="${y0}" width="480" height="${y1 - y0}" fill="#D6ECFF"/><path d="M0 ${y0} q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="${BLUE}" stroke-width="2"/>` + T(420, y0 - 12, 'water surface', { size: 12 });
       if (!o.dam) s += `<path d="M60 ${y0} V${y1}" stroke="${INK}" stroke-width="2"/>`;
-      for (let d = 0; !o.dam && d <= max; d += (o.step || max / 4)) s += `<path d="M54 ${Y(d)} h12" stroke="${INK}" stroke-width="2"/>` + T(48, Y(d) + 4, `${d} m`, { size: 11, anchor: 'end' });
+      for (let d = 0; !o.dam && d <= max; d += (o.step || max / 4)) s += `<path d="M54 ${Y(d)} h12" stroke="${INK}" stroke-width="2"/>` + T(48, Y(d) + (d ? 4 : -9), `${d} m`, { size: 11, anchor: 'end' });
       if (o.dam) s += `<rect x="0" y="${y0 - 14}" width="120" height="${y1 - y0 + 14}" fill="#fff"/><path d="M90 ${y0 - 20} h30 L180 ${y1} H90Z" fill="#B0BEC5" stroke="${INK}" stroke-width="2"/>`;
       (o.marks || []).forEach((m, i) => { const y = Y(m.d), x = 260 + (i % 2) * 90; s += `<circle cx="${x}" cy="${y}" r="9" fill="${ORANGE}" stroke="${INK}" stroke-width="2"/><path d="M${x - 40} ${y} H${x - 12}" stroke="${INK}" stroke-dasharray="3 3"/>` + T(x + 16, y + 5, m.t || '', { size: 13, bold: true, anchor: 'start' }); });
     }
@@ -1003,12 +1003,12 @@
     s += `<path d="M0 250 Q80 240 200 252 V320 H0Z" fill="#4F8FD8"/><path d="M200 252 Q260 250 300 230 L380 110 L480 160 V320 H200Z" fill="#8DBF6A" stroke="#5E8A33" stroke-width="2"/><path d="M380 110 L398 140 L360 140Z" fill="#fff"/>`;
     s += `<path d="M450 200 C400 230 330 240 300 262 C260 282 220 270 200 262" fill="none" stroke="#4F8FD8" stroke-width="6" stroke-linecap="round"/>`;
     s += `<g fill="#fff" stroke="#9FB3CC" stroke-width="2"><circle cx="250" cy="70" r="24"/><circle cx="280" cy="58" r="28"/><circle cx="312" cy="72" r="22"/><rect x="240" y="70" width="84" height="24" rx="12" stroke="none"/></g>`;
-    for (let i = 0; i < 6; i++) s += `<path d="M${330 + i * 12} ${110 + (i % 2) * 8} l-4 12" stroke="#4F8FD8" stroke-width="2.4"/>`;
+    for (let i = 0; i < 6; i++) s += `<path d="M${256 + i * 13} ${102 + (i % 2) * 8} l-4 12" stroke="#4F8FD8" stroke-width="2.4"/>`;
     const id = 'wc' + Math.random().toString(36).slice(2, 6), A = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="2.6" marker-end="url(#${id})"/>`;
     s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${INK}"/></marker></defs>`;
-    s += A(110, 236, 200, 110) + A(196, 76, 232, 74) + A(350, 150, 372, 196) + A(280, 262, 230, 262);
+    s += A(110, 236, 200, 110) + A(196, 76, 232, 74) + A(286, 134, 286, 194) + A(280, 262, 230, 262);
     const tag = (x, y, t) => `<rect x="${x - 4 - t.length * 3.6}" y="${y - 12}" width="${8 + t.length * 7.2}" height="20" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.4"/>` + T(x, y + 3, t, { size: 12, bold: true });
-    s += tag(150, 160, L[0]) + tag(214, 50, L[1]) + tag(396, 176, L[2]) + tag(254, 292, L[3]) + T(100, 290, 'sea', { size: 12, fill: '#fff', bold: true });
+    s += tag(150, 160, L[0]) + tag(214, 50, L[1]) + tag(302 + L[2].length * 3.6, 162, L[2]) + tag(254, 292, L[3]) + T(100, 290, 'sea', { size: 12, fill: '#fff', bold: true });
     return { svg: W(s), a: {} };
   };
   // a plate boundary seen from above: two plates with arrows; o.type 'apart' | 'together' | 'past'; o.labels [left, right]
@@ -1019,7 +1019,7 @@
     s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${RED}"/></marker></defs>`;
     if (t === 'apart') s += A(190, 200, 90, 200) + A(290, 200, 390, 200);
     else if (t === 'together') s += A(90, 200, 190, 200) + A(390, 200, 290, 200);
-    else s += A(140, 120, 140, 220) + A(340, 220, 340, 120);
+    else s += A(208, 120, 208, 220) + A(272, 220, 272, 120);
     return { svg: W(s + T(240, 280, 'the boundary', { size: 12, fill: GREY }) + `<path d="M240 74 V246" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`), a: {} };
   };
 
@@ -1030,8 +1030,8 @@
     let s = `<path d="M240 300 C150 250 110 190 120 130 C128 80 170 70 200 92 C214 70 266 70 280 92 C310 70 352 80 360 130 C370 190 330 250 240 300Z" fill="#E57373" stroke="${INK}" stroke-width="2.4"/>`;
     s += `<path d="M240 100 V296" stroke="${INK}" stroke-width="3"/><path d="M128 160 H236 M244 160 H352" stroke="${INK}" stroke-width="2.4"/>`;
     s += `<path d="M150 160 h40 M290 160 h40" stroke="#fff" stroke-width="4"/>`;   // valves
-    s += `<path d="M206 92 V30 M222 92 V40 C222 20 270 20 270 40 V60" fill="none" stroke="#3B7DD8" stroke-width="12"/><path d="M262 92 V24 C262 6 330 6 330 30" fill="none" stroke="#D64545" stroke-width="14"/>`;
-    s += T(178, 130, lab[0], { size: 13, bold: true }) + T(180, 220, lab[1], { size: 13, bold: true }) + T(302, 130, lab[2], { size: 13, bold: true }) + T(300, 220, lab[3], { size: 13, bold: true });
+    s += `<path d="M206 92 V30 M224 196 V40 C224 20 270 20 270 40 V60" fill="none" stroke="#3B7DD8" stroke-width="12"/><path d="M258 196 V24 C258 6 330 6 330 30" fill="none" stroke="#D64545" stroke-width="14"/>`;
+    s += T(178, 130, lab[0], { size: 13, bold: true }) + T(o.names ? 192 : 180, 222, lab[1], { size: o.names ? 11 : 13, bold: true }) + T(302, 130, lab[2], { size: 13, bold: true }) + T(o.names ? 292 : 300, 222, lab[3], { size: o.names ? 11 : 13, bold: true });
     s += T(70, 300, 'person’s right', { size: 11, fill: GREY }) + T(410, 300, 'person’s left', { size: 11, fill: GREY });
     return { svg: W(s), a: {} };
   };
@@ -1042,7 +1042,7 @@
     const id = 'av' + Math.random().toString(36).slice(2, 6);
     s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${INK}"/></marker></defs>`;
     s += `<line x1="240" y1="110" x2="306" y2="104" stroke="${BLUE}" stroke-width="3" marker-end="url(#${id})"/><line x1="306" y1="196" x2="240" y2="190" stroke="${ORANGE}" stroke-width="3" marker-end="url(#${id})"/>`;
-    s += T(266, 96, o.letters ? 'X' : 'oxygen', { size: 12, bold: true, fill: BLUE }) + T(266, 216, o.letters ? 'Y' : 'carbon dioxide', { size: 12, bold: true, fill: ORANGE });
+    s += T(270, 96, o.letters ? 'X' : 'oxygen', { size: 12, bold: true, fill: BLUE, anchor: 'end' }) + T(262, 216, o.letters ? 'Y' : 'carbon dioxide', { size: 12, bold: true, fill: ORANGE, anchor: 'end' });
     return { svg: W(s), a: {} };
   };
 

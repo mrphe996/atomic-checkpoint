@@ -24,20 +24,20 @@ u.tb("r", "Average monthly rainfall over 30 years. Complete the table.", ["Month
 u.ex("r", "Explain why places near the equator are hotter than places near the poles.", [("Earth is a sphere / curved", ["sphere|curved|round"]), ("rays hit head-on / concentrated near equator", ["head-on|direct|concentrat"]), ("spread over larger area near poles – less heating", ["spread|larger area|less"])],
      "Earth is a sphere, so near the equator the Sun's rays hit almost head-on and are concentrated on a small area. Near the poles the same rays are spread over a larger area, so the ground heats up less.", o="O2")
 u.mc("r", "Climate is…", "the usual weather pattern of a region over several decades", [("the weather today", "That is weather."), ("only rainfall", "No."), ("the temperature this week", "No.")])
-u.mc("r", "Which is NOT one of the four main factors that affect climate?", "The colour of the soil", ["Latitude", "Altitude", "Water mass"], o="O2", d="H")
-u.mc("r", "Why is Death Valley so hot?", "It is below sea level and mountains trap rising hot air", [("It is near the poles", "No."), ("It is high in the mountains", "No."), ("It is by the sea", "No.")], o="O2", d="H")
+u.mc("r", "Which is NOT one of the four main factors that affect climate?", "Soil colour", ["Latitude", "Altitude", "Nearness to the sea"], o="O2", d="H")
+u.mc("r", "Why is Death Valley so hot?", "It is below sea level, and mountains trap the warm air", [("It is near the poles, where the Sun shines day and night", "No."), ("It is high in the mountains, so it is nearer to the Sun", "No."), ("It is by the sea, and the sea warms the air", "No.")], o="O2", d="H")
 u.mc("r", "A very hot day during the cold season is an example of…", "weather, not climate", [("climate change proved", "One day is not climate."), ("a climate zone", "No."), ("an ice age", "No.")], d="VH")
 for p, r, w, o in [
     ("Weather is…", "the temporary state of the atmosphere in an area", ["the average over decades", "the shape of the land", "the Earth's orbit"], "O1"),
-    ("Precipitation includes…", "rain, snow, sleet and hail", ["only fog", "only wind", "sunshine"], "O1"),
+    ("Precipitation includes…", "rain, snow, sleet and hail", ["fog, clouds and thunder", "wind, breezes and tornadoes", "sunshine and warm, dry air"], "O1"),
     ("People who study and forecast weather are…", "meteorologists", ["geologists", "biologists", "astronomers"], "O1"),
     ("A wind vane shows…", "wind direction", ["wind speed", "rainfall", "temperature"], "O1"),
-    ("Weather data is collected by…", "satellites, weather stations, balloons and buoys", ["only thermometers at home", "magnets", "microscopes"], "O1"),
+    ("Weather data is collected by…", "satellites, balloons and buoys", ["weather presenters on television", "magnets buried under the ground", "microscopes, telescopes and lenses"], "O1"),
     ("Climate is based on averages taken over…", "several decades", ["one day", "one week", "one month"], "O1"),
     ("Climate zones are arranged in bands depending on…", "distance from the equator", ["distance from the Moon", "population", "time of day"], "O2"),
     ("Equatorial regions are…", "warm all year with lots of rain", ["freezing", "dry and cold", "covered in snow"], "O2"),
     ("Temperate regions have…", "four seasons", ["one season", "no rain", "snow all year"], "O2"),
-    ("Polar regions are…", "freezing, with snow that never melts", ["hot and wet", "tropical", "desert-hot"], "O2"),
+    ("Polar regions are…", "very cold, with ice and snow", ["hot and wet, with rain all year", "warm, with wet and dry seasons", "hot and dry, like a desert"], "O2"),
     ("Latitude means…", "how far a place is from the equator", ["how high it is", "how flat it is", "how near the sea it is"], "O2"),
     ("Altitude means…", "how high a place is", ["how far from the equator", "how rainy", "how windy"], "O2"),
     ("Relief describes…", "how flat or mountainous a place is", ["the temperature", "the latitude", "the rainfall"], "O2"),
@@ -51,7 +51,7 @@ u.ms("p", "Select ALL the weather measurements.", ["Temperature", "Wind speed", 
 u.ex("a", "* Advanced. Two cities are at the same latitude, but one is on the coast and one is far inland. Predict how their climates differ and explain why.", [("coastal city milder / smaller range", ["milder|smaller range|less extreme"]), ("inland city hotter summers / colder winters", ["hotter summer|colder winter|more extreme"]), ("water heats and cools slowly", ["water.*(slow|heat|cool)"])],
      "The coastal city has a milder climate with a smaller temperature range, while the inland city has hotter summers and colder winters, because large bodies of water heat up and cool down slowly.", o="O2")
 u.nm("a", "Temperature falls by about 6.5 °C for every 1000 m of altitude. A town at sea level is 25 °C. What is the temperature on a mountain 2000 m high nearby?", 12, "°C", o="O2")
-u.mc("a", "Why do meteorologists use satellites as well as weather stations?", "Satellites see large areas, including oceans where there are few stations.", ["Satellites measure soil type.", "Weather stations are in space.", "Satellites change the weather."], skill="Reasoning")
+u.mc("a", "Why do meteorologists use satellites as well as weather stations?", "Satellites see large areas, including the oceans.", ["Satellites measure the type of soil, which decides the weather.", "Weather stations are in space, so they are hard to repair.", "Satellites can change the weather when a storm is coming."], skill="Reasoning")
 u.mc("a", "Why must climate be based on decades of data, not one year?", "One year could be unusual; long-term averages show the real pattern.", ["One year is too long.", "Climate changes every day.", "Data older than a year is lost."], skill="Reasoning")
 u.stop("It can change from day to day", "Weather can change…", "from day to day", ["only every 30 years", "never", "only at the equator"])
 u.stop("an anemometer for wind speed", "An anemometer measures…", "wind speed", ["rainfall", "humidity", "temperature"])
@@ -67,8 +67,8 @@ u.ex("r", "Explain how human activities have increased global warming since the 
      "Burning fossil fuels releases carbon dioxide, cutting down forests means less is absorbed, and farm animals release methane. More greenhouse gases trap more heat, so Earth warms.", o="O4")
 u.tb("r", "Average global temperature has cycled between about 4.5 °C and 12 °C. Complete the table.", ["Lowest (°C)", "Highest (°C)", "Range (°C)"], [["4.5", "12", B(7.5)]])
 u.mc("r", "How many major ice ages has Earth had, including the present one?", "Five", ["One", "Two", "Twenty"], d="H")
-u.mc("r", "Earth's early atmosphere was mostly…", "carbon dioxide from volcanoes", ["oxygen", "nitrogen only", "methane only"], o="O4", d="H")
-u.mc("r", "Why did oxygen in the atmosphere increase over time?", "Photosynthesis used carbon dioxide and released oxygen", [("Volcanoes made oxygen", "No."), ("Oceans released oxygen", "No."), ("Ice cores trapped carbon dioxide", "Not the main reason.")], o="O4", d="VH")
+u.mc("r", "Earth's early atmosphere was mostly…", "carbon dioxide from volcanoes", ["oxygen made by the first plants", "nitrogen, the same as it is today", "methane from the first animals"], o="O4", d="H")
+u.mc("r", "Why did oxygen in the atmosphere increase over time?", "Photosynthesis used carbon dioxide and released oxygen", [("Volcanoes burned carbon dioxide and released oxygen", "No."), ("The oceans boiled and released the oxygen from their water", "No."), ("Ice trapped carbon dioxide and left the oxygen behind", "Not the main reason.")], o="O4", d="VH")
 for p, r, w, o in [
     ("Cold periods in Earth's history are called…", "ice ages", ["heatwaves", "interglacials", "droughts"], "O3"),
     ("We are currently in the…", "fifth ice age", ["first ice age", "tenth ice age", "no ice age"], "O3"),
@@ -94,7 +94,7 @@ u.ex("a", "* Advanced. Explain how scientists can use ice cores to learn about p
      "Snow builds up in layers each year and turns to ice, so deeper ice is older. Air bubbles trapped in the ice show what the atmosphere and its carbon dioxide level were like when that layer formed.")
 u.gr("a", "* Advanced. Carbon dioxide in the atmosphere (parts per million). Plot the points.", {"label": "Year", "min": 1800, "max": 2020, "step": 40}, {"label": "CO2 (ppm)", "min": 250, "max": 450, "step": 50}, [[1800, 280], [1900, 296], [1960, 317], [2000, 370], [2020, 412]])
 u.mc("a", "What does the CO2 graph show since 1960?", "Carbon dioxide has risen faster and faster.", ["It has fallen.", "It has stayed the same.", "It has risen more slowly."], o="O4", skill="Data")
-u.mc("a", "Why is today's warming of concern even though Earth's climate has always changed?", "It is happening much faster, and human activity is the cause.", ["It is slower than ever.", "It is natural only.", "It will cause an ice age tomorrow."], o="O4", skill="Reasoning")
+u.mc("a", "Why is today's warming of concern even though Earth's climate has always changed?", "It is happening much faster, and human activity is the cause.", ["It is happening more slowly than ever, so it will last much longer.", "It is completely natural, so there is nothing that people can do.", "It will soon cause a new ice age all over the Earth."], o="O4", skill="Reasoning")
 u.stop("and we're in the fifth", "Cold periods in Earth's history are called…", "ice ages", ["heatwaves", "seasons", "interglacials"])
 u.stop("all record past climates", "Rocks carried far from home by glaciers are…", "glacial erratics", ["moraines", "ice cores", "tree rings"])
 u.stop("keeping Earth warm enough for life", "Greenhouse gases keep Earth warm by…", "trapping heat", ["blocking sunlight", "making oxygen", "reflecting all heat away"], o="O4")

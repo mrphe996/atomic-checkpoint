@@ -1,5 +1,43 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 3 Unit 4 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(3, 4)
+"""Science Stage 3 Unit 4 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p3u04s1p02 p3u04s1p05 p3u04s1p11 p3u04s1p19 p3u04s1a03", {"kind": "sciCards", "cards": [{"icon": "heart", "t": "the heart"}]}),
+    ("p3u04s1p04 p3u04s1a02 p3u04v3Aq02 p3u04v3Aq24", {"kind": "sciCards", "cards": [{"icon": "person", "t": "breathing"}]}),
+    ("v2_s3u04_4_2_02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@frog", 122, 88, 124], ["@fish", 358, 88, 124]], "text": [["a frog", 122, 176, 17], ["a fish", 358, 176, 17]]}),
+    ("p3u04s2p05", {"kind": "sciCards", "cards": [{"icon": "milk", "t": "milk"}]}),
+    ("p3u04s2p07", {"kind": "sciCards", "cards": [{"icon": "family", "t": "growing up"}]}),
+    ("p3u04s2p09", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@pond", 240, 88, 132]], "text": [["a pond", 240, 176, 18]]}),
+    ("p3u04s2p11 p3u04v3Aq16", {"kind": "sciCards", "cards": [{"icon": "frog", "t": "a frog"}]}),
+    ("p3u04s2p12", {"kind": "sciCards", "cards": [{"icon": "caterpillar", "t": "a caterpillar"}]}),
+    ("p3u04s2a01", {"kind": "sciCards", "cards": [{"icon": "egg", "t": "an egg"}]}),
+    ("p3u04s3p01 p3u04v3Bq09 p3u04v3Bq10 p3u04v3Bq11 p3u04v3Bq15 p3u04v3Bq16 p3u04v3Bq17", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@caterpillar", 240, 88, 132]], "text": [["a caterpillar", 240, 176, 18]]}),
+    ("p3u04s3p02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@owl", 240, 88, 132]], "text": [["an owl", 240, 176, 18]]}),
+    ("p3u04s3p03", {"kind": "sciWeb", "chain": [{"a": "leaf", "t": "leaf"}, {"a": "caterpillar", "t": "caterpillar"}, {"a": "bird", "t": "bird"}]}),
+    ("v2_s3u04_4_3_03", {"kind": "sciCards", "cards": [{"icon": "fox", "t": "a fox"}]}),
+    ("p3u04s3p05 p3u04s3h01", {"kind": "sciCards", "cards": [{"icon": "plant", "t": "a plant"}]}),
+    ("p3u04s3p07 p3u04v3Aq23", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rabbit", 240, 88, 132]], "text": [["a rabbit", 240, 176, 18]]}),
+    ("p3u04s3p08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@zebra", 122, 88, 124], ["@lion", 358, 88, 124]], "text": [["a zebra", 122, 176, 17], ["a lion", 358, 176, 17]]}),
+    ("p3u04s3p09", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rabbit", 122, 88, 124], ["@tree", 358, 88, 124]], "text": [["a rabbit", 122, 176, 17], ["a tree", 358, 176, 17]]}),
+    ("p3u04s3p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@wheat", 240, 88, 132]], "text": [["wheat", 240, 176, 18]]}),
+    ("p3u04s3p11", {"kind": "sciCards", "cards": [{"icon": "shark", "t": "a shark"}]}),
+    ("p3u04s3a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@crab", 240, 88, 132]], "text": [["a crab", 240, 176, 18]]}),
+    ("p3u04s4p02 v2_s3u04_4_4_04 p3u04s4p06 p3u04s4p07 p3u04s4p11 p3u04s4h01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@fossil", 240, 88, 132]], "text": [["a fossil", 240, 176, 18]]}),
+    ("p3u04s4p04", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rock", 240, 88, 132]], "text": [["a rock", 240, 176, 18]]}),
+    ("p3u04s4a01", {"kind": "sciCards", "cards": [{"icon": "fish", "t": "a fish"}]}),
+    ("p3u04s4a02", {"kind": "sciCards", "cards": [{"icon": "jellyfish", "t": "a jellyfish"}]}),
+    ("p3u04s4a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@dinosaur", 240, 88, 132]], "text": [["a dinosaur", 240, 176, 18]]}),
+    ("p3u04v3Aq01", {"kind": "sciCards", "cards": [{"icon": "track", "t": "exercise"}]}),
+    ("p3u04v3Aq04", {"kind": "sciCards", "cards": [{"icon": "dog", "t": "a dog"}]}),
+    ("p3u04v3Aq06", {"kind": "sciWeb", "chain": [{"t": "?"}, {"a": "rabbit", "t": "rabbit"}, {"a": "fox", "t": "fox"}]}),
+    ("p3u04v3Aq07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@fossil", 240, 88, 132]], "text": [["found in rock", 240, 176, 18]]}),
+    ("p3u04v3Aq09 p3u04v3Aq10 p3u04v3Aq11", {"kind": "sciWeb", "chain": [{"a": "grass", "t": "grass"}, {"a": "rabbit", "t": "rabbit"}, {"a": "fox", "t": "fox"}]}),
+    ("p3u04v3Aq18 p3u04v3Aq19 p3u04v3Aq20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@shell", 240, 88, 132]], "text": [["a fossil shell", 240, 176, 18]]}),
+    ("p3u04v3Aq25", {"kind": "sciCards", "cards": [{"icon": "butterfly", "t": "a butterfly"}]}),
+    ("p3u04v3Bq05", {"kind": "sciCards", "cards": [{"icon": "bird", "t": "a bird"}]}),
+    ("p3u04v3Bq06", {"kind": "sciCards", "cards": [{"icon": "leaf", "t": "a leaf"}]}),
+    ("p3u04v3Bq19", {"kind": "sciCards", "cards": [{"icon": "bird", "t": "a bird"}, {"icon": "worm", "t": "a worm"}]}),
+    ("p3u04v3Bq23", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@museum", 240, 88, 132]], "text": [["a museum", 240, 176, 18]]}),
+]:
+    for i in ids.split(): FIGS[i] = f

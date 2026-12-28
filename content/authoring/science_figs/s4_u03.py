@@ -1,5 +1,41 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 4 Unit 3 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(4, 3)
+"""Science Stage 4 Unit 3 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p4u03s1p01", {"kind": "sciCards", "cards": [{"icon": "house", "t": "things at home"}]}),
+    ("p4u03s1p02 p4u03s1p04 p4u03s1p19", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@particles", 240, 88, 132]], "text": [["particles", 240, 176, 18]]}),
+    ("p4u03s1p05 p4u03s1a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@balloon", 240, 88, 132]], "text": [["a balloon", 240, 176, 18]]}),
+    ("p4u03s1p06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@window", 240, 88, 132]], "text": [["a window", 240, 176, 18]]}),
+    ("p4u03s1p07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@raincoat", 240, 88, 132]], "text": [["a raincoat", 240, 176, 18]]}),
+    ("p4u03s1p10 p4u03s1h01", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "a solid"}]}),
+    ("p4u03s1p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sponge", 240, 88, 132]], "text": [["a sponge", 240, 176, 18]]}),
+    ("p4u03s1p12", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@spoon", 240, 88, 132]], "text": [["a spoon", 240, 176, 18]]}),
+    ("p4u03s1a02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@wall", 240, 88, 132]], "text": [["a wall", 240, 176, 18]]}),
+    ("p4u03s1a03", {"kind": "sciCards", "cards": [{"icon": "candle", "t": "wax"}]}),
+    ("v2_s4u03_3_2_02 p4u03s2p09 p4u03s3p11", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "water"}]}),
+    ("p4u03s2p05", {"kind": "sciCards", "cards": [{"icon": "rice", "t": "rice"}]}),
+    ("p4u03s3p03 v2_s4u03_3_3_03 p4u03s3p10", {"kind": "sciCards", "cards": [{"icon": "sun", "t": "the Sun"}]}),
+    ("p4u03s3p05 p4u03s3p07 p4u03s3p08 p4u03s3p12 p4u03s3p19 p4u03s3p20 p4u03s4a01 p4u03v3Aq05 p4u03v3Aq06 p4u03v3Aq15 p4u03v3Bq05", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "ice"}]}),
+    ("p4u03s3a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@chocolate", 240, 88, 132]], "text": [["chocolate", 240, 176, 18]]}),
+    ("p4u03s4p01 p4u03s4p02 p4u03s4p06 p4u03s4p08 p4u03s4p10 p4u03s4p19 p4u03s4p20 p4u03s4a02 p4u03s4a03 p4u03v3Bq07 p4u03v3Bq13 p4u03v3Bq14 p4u03v3Bq23", {"kind": "sciCards", "cards": [{"icon": "flask", "t": "a reaction"}]}),
+    ("v2_s4u03_3_4_04 p4u03v3Aq25", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bread", 240, 88, 132]], "text": [["bread", 240, 176, 18]]}),
+    ("p4u03s4p04", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@banana", 240, 88, 132]], "text": [["a banana", 240, 176, 18]]}),
+    ("p4u03s4p05", {"kind": "sciCards", "cards": [{"icon": "flame", "t": "burning"}]}),
+    ("p4u03s4p12 p4u03v3Bq25", {"kind": "sciCards", "cards": [{"icon": "egg", "t": "an egg"}]}),
+    ("p4u03s4h01", {"kind": "sciCards", "cards": [{"icon": "rustynail", "t": "rust"}]}),
+    ("p4u03v3Aq01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@chair", 240, 88, 132]], "text": [["a chair", 240, 176, 18]]}),
+    ("p4u03v3Aq04", {"kind": "sciCards", "cards": [{"icon": "jug", "t": "a jug"}]}),
+    ("p4u03v3Aq07 p4u03v3Aq08", {"kind": "sciCards", "cards": [{"icon": "cake", "t": "a cake"}]}),
+    ("p4u03v3Aq18 p4u03v3Aq19", {"kind": "sciCards", "cards": [{"icon": "bottle", "t": "a bottle"}]}),
+    ("p4u03v3Aq22", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "ice"}, {"icon": "pan", "t": "a pan"}]}),
+    ("p4u03v3Aq23", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "freezing"}, {"icon": "flame", "t": "burning"}]}),
+    ("p4u03v3Aq24 p4u03v3Bq06", {"kind": "sciCards", "cards": [{"icon": "candle", "t": "a candle"}]}),
+    ("p4u03v3Bq02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@balloon", 240, 88, 132]], "text": [["air in a balloon", 240, 176, 18]]}),
+    ("p4u03v3Bq03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@sand", 240, 88, 132]], "text": [["sand", 240, 176, 18]]}),
+    ("p4u03v3Bq08", {"kind": "sciCards", "cards": [{"icon": "bike", "t": "a bicycle"}]}),
+    ("p4u03v3Bq15 p4u03v3Bq16 p4u03v3Bq17", {"kind": "sciCards", "cards": [{"icon": "cup", "t": "fruit juice"}]}),
+    ("p4u03v3Bq21", {"kind": "sciCards", "cards": [{"icon": "ice", "t": "ice"}, {"icon": "candle", "t": "wax"}, {"icon": "flame", "t": "fire"}]}),
+    ("p4u03v3Bq22", {"kind": "sciCards", "cards": [{"icon": "oil", "t": "cooking oil"}, {"icon": "nail", "t": "iron"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

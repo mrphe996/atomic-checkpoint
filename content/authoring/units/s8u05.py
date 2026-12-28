@@ -26,8 +26,8 @@ u.ex("r", "Explain how a compound is different from a mixture.", [("compound –
      "In a compound the elements are chemically joined in a fixed ratio and can only be separated by chemical methods. In a mixture the substances are not joined, can be in any proportions and can be separated physically.")
 u.nm("r", "A bronze coin has a mass of 75 g, and 62 g of it is copper. What is the percentage purity of copper? (1 decimal place)", 82.7, "%", o="O2", tol=0.1)
 u.mc("r", "Why do medicines need to be very pure?", "They must contain exactly the right amount of active ingredient", [("To look shiny", "No."), ("To taste sweet", "No."), ("To be cheaper", "No.")], o="O2")
-u.mc("r", "Bottled water with added minerals is…", "a mixture that is still safe to drink", [("a pure element", "No."), ("a compound", "No."), ("unsafe", "No.")], o="O2", d="H")
-u.mc("r", "An element cannot be…", "broken down by chemical reactions", [("melted", "Elements can melt."), ("weighed", "No."), ("mixed with others", "No.")], d="VH")
+u.mc("r", "Bottled water with added minerals is…", "a mixture that is still safe to drink", [("a pure element found in nature", "No."), ("a compound made from water and minerals", "No."), ("unsafe to drink, as it is not pure water", "No.")], o="O2", d="H")
+u.mc("r", "An element cannot be…", "broken down by chemical reactions", [("melted by heating it strongly", "Elements can melt."), ("weighed on a normal balance", "No."), ("mixed with other elements or compounds", "No.")], d="VH")
 for p, r, w, o in [
     ("Pure substances are elements or…", "compounds", ["mixtures", "solutions", "suspensions"], "O1"),
     ("How many elements are known?", "118", ["18", "1118", "8"], "O1"),
@@ -40,9 +40,9 @@ for p, r, w, o in [
     ("A mixture can contain substances in…", "any proportions", ["a fixed ratio only", "equal amounts only", "one state only"], "O1"),
     ("A pure substance contains only…", "one type of atom or molecule", ["two elements", "dissolved salt", "water"], "O2"),
     ("Percentage purity = mass of pure substance ÷ total mass ×…", "100", ["10", "2", "1000"], "O2"),
-    ("Dental implants use very pure metals to…", "avoid allergic reactions", ["look bigger", "be magnetic", "change colour"], "O2"),
+    ("Dental implants use very pure metals to…", "avoid allergic reactions", ["make the tooth look bigger", "stick to the jaw like a magnet", "match the colour of the teeth"], "O2"),
     ("A 50 g sample contains 45 g of salt. Its purity is…", "90%", ["45%", "50%", "95%"], "O2"),
-    ("Which is a compound?", "Carbon dioxide", ["Neon", "Gold", "Air"], "O1"),
+    ("Which is a compound?", "Carbon dioxide", ["Neon gas", "Magnesium ribbon", "Stainless steel"], "O1"),
     ("Which is an element?", "Neon", ["Water", "Salt", "Steel"], "O1"),
 ]:
     u.mc("p", p, r, w, o=o)
@@ -52,7 +52,7 @@ u.ms("p", "Select ALL the homogeneous mixtures.", ["Air", "Salt water", "Steel"]
 u.ex("a", "* Advanced. A gold ring is labelled '18 carat', meaning 75% gold. Explain why jewellers mix gold with other metals, and what the label tells a buyer.", [("pure gold is soft / mixture is harder", ["soft|hard|strong"]), ("label shows how much gold / purity", ["75|purity|how much gold|proportion"])],
      "Pure gold is very soft, so mixing it with other metals makes it harder. The label tells the buyer the purity – 75% of the ring's mass is gold.", o="O2")
 u.nm("a", "A 250 g sample of rock salt contains 230 g of sodium chloride. What is the percentage purity?", 92, "%", o="O2")
-u.mc("a", "Why can water not be separated into hydrogen and oxygen by filtering or evaporating?", "It is a compound – the elements are chemically joined.", ["It is a mixture.", "Water is an element.", "Hydrogen is a liquid."], skill="Reasoning")
+u.mc("a", "Why can water not be separated into hydrogen and oxygen by filtering or evaporating?", "It is a compound: its elements are chemically joined.", ["It is a mixture: its particles pass through the filter paper.", "It is an element: all its atoms are the same.", "Hydrogen is a liquid: it passes through the filter with the oxygen."], skill="Reasoning")
 u.tb("a", "* Advanced. Complete the purity table.", ["Sample", "Mass of pure substance (g)", "Total mass (g)", "Purity (%)"], [["A", "40", "50", B(80)], ["B", "18", "20", B(90)]], o="O2")
 u.stop("can't be broken down by chemical reactions", "A substance that cannot be broken down by chemical reactions is…", "an element", ["a compound", "a mixture", "a solution"])
 u.stop("you can't tell them apart", "Salt water is a…", "homogeneous mixture", ["heterogeneous mixture", "pure element", "compound"])
@@ -81,7 +81,7 @@ for p, r, w in [
     ("The result of paper chromatography is called a…", "chromatogram", ["filtrate", "residue", "distillate"]),
     ("A suitable solvent for chromatography could be…", "water or alcohol", ["sand", "salt", "oil paint"]),
     ("A mixture of dyes gives…", "more than one spot", ["one spot", "no spots", "a white line"]),
-    ("Chromatography can be used to…", "test water for pollution", ["build bridges", "measure mass", "make salt"]),
+    ("Chromatography can be used to…", "test water for pollution", ["separate sand from muddy water", "measure the mass of a solid", "get salt from sea water"]),
     ("Forceps are used for…", "handpicking", ["distillation", "evaporation", "chromatography"]),
     ("Tea leaves are separated from tea by…", "filtration", ["evaporation", "distillation", "chromatography"]),
     ("Mixtures can be separated by physical methods because the substances…", "are not chemically joined", ["are elements", "are compounds", "are gases"]),
@@ -94,7 +94,7 @@ u.ex("a", "* Advanced. A crime scene note was written in black ink. Explain how 
      "Make chromatograms of the ink from the note and from each suspect's pen using the same paper and solvent. The pen whose spots match the note's pattern is the one that was used.")
 u.mc("a", "Why can't filtration separate salt from salt water?", "Salt is dissolved, so its particles pass through the filter paper.", ["Salt is too big.", "Salt is magnetic.", "Water is insoluble."], skill="Reasoning")
 u.od("a", "* Advanced. Order the steps to get pure, dry salt from a mixture of sand and salt.", ["Add water and stir to dissolve the salt", "Filter to remove the sand", "Evaporate the water from the filtrate", "Collect the salt crystals"])
-u.mc("a", "Why is distillation used instead of evaporation to get drinking water from sea water?", "Distillation collects the water; evaporation lets it escape into the air.", ["Evaporation collects water better.", "Distillation removes only sand.", "They are the same method."], skill="Reasoning")
+u.mc("a", "Why is distillation used instead of evaporation to get drinking water from sea water?", "Distillation collects the water; evaporation loses it.", ["Evaporation collects water better; it just needs more heat.", "Distillation removes only sand; evaporation removes salt too.", "They are the same method, but distillation is a newer word."], skill="Reasoning")
 u.stop("while the solid stays behind as the residue", "The liquid that passes through filter paper is the…", "filtrate", ["residue", "distillate", "solute"])
 u.stop("called the distillate", "Distillation can turn salt water into…", "pure water", ["pure salt", "sand", "oil"])
 u.stop("blue, red and yellow", "Each dye moves up the paper at…", "a different speed", ["the same speed", "no speed", "the speed of the solvent only"])
@@ -106,10 +106,10 @@ u.gd("r", "Saturated, unsaturated or supersaturated?", "Solution", [("More solut
 u.tb("r", "Level spoons of potassium nitrate that dissolve in a small beaker of water. Complete the pattern (it rises by 1 spoon for every 15 °C).", ["Temperature (°C)", "Spoons dissolved"], [["10", "1"], ["25", B(2)], ["40", B(3)]])
 u.ex("r", "Explain why it is easier to dissolve sugar in hot tea than in iced tea.", [("solubility increases with temperature", ["solubility|temperature|hotter"]), ("more sugar dissolves in hot water", ["more|faster"])],
      "Solubility of most solids increases with temperature, so more sugar can dissolve in hot tea, and it dissolves faster.")
-u.mc("r", "Concentration tells you…", "how much solute is dissolved in a given volume", [("the temperature of a solution", "No."), ("the colour", "No."), ("the boiling point", "No.")])
+u.mc("r", "Concentration tells you…", "how much solute is dissolved in a given volume", [("how hot a solution must be to dissolve the solute", "No."), ("which colour a solution has", "No."), ("the temperature at which a solution starts to boil", "No.")])
 u.mc("r", "Adding more sugar to the same lemonade makes the concentration…", "higher", ["lower", "stay the same", "zero"])
 u.mc("r", "In a fair test of solubility and temperature, what should you change?", "Only the temperature", [("The volume of water and the temperature", "Change only one variable."), ("Nothing", "No."), ("The type of solute each time", "No.")], d="H")
-u.mc("r", "Crystals form in a supersaturated solution because…", "it holds more solute than it normally can, so it is unstable", [("it is too cold to dissolve anything", "Not the reason."), ("it has no solute", "No."), ("the solvent evaporates instantly", "No.")], d="VH")
+u.mc("r", "Crystals form in a supersaturated solution because…", "it holds more solute than it normally can", [("it is too cold to dissolve anything at all", "Not the reason."), ("it has no solute left in it", "No."), ("the solvent evaporates as soon as it cools", "No.")], d="VH")
 for p, r, w in [
     ("Saline used in hospitals is a…", "solution", ["pure element", "heterogeneous mixture", "solid"]),
     ("Concentration = mass of solute ÷…", "volume of solution", ["temperature", "time", "mass of container"]),

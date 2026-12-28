@@ -1,5 +1,41 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 4 Unit 2 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(4, 2)
+"""Science Stage 4 Unit 2 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p4u02s1p01 p4u02s1p04 p4u02s1p06 p4u02s1p07 p4u02s1p08 p4u02s1p12 p4u02s1p19 p4u02s1a03 p4u02s1h01 p4u02s2p01 p4u02s2p02 p4u02s2p03 v2_s4u02_2_2_02 p4u02s2p06 p4u02s2p07 p4u02s2p08 p4u02s2p10 p4u02s2p12 p4u02s2p19 p4u02s2p20 p4u02s2a02 p4u02s3p05 p4u02s4p03 p4u02s4p19 p4u02v3Aq03 p4u02v3Aq08 p4u02v3Aq21 p4u02v3Aq22 p4u02v3Bq03 p4u02v3Bq04 p4u02v3Bq19 p4u02v3Bq21 p4u02v3Bq22", {"kind": "sciCards", "cards": [{"icon": "bolt", "t": "energy"}]}),
+    ("p4u02s1p02 p4u02v3Aq04 p4u02v3Aq16", {"kind": "sciCards", "cards": [{"icon": "car", "t": "a car"}]}),
+    ("v2_s4u02_2_1_01 p4u02s2p05", {"kind": "sciCards", "cards": [{"icon": "bulb", "t": "light"}]}),
+    ("p4u02s1p05 p4u02s1a01", {"kind": "sciCards", "cards": [{"icon": "music", "t": "sound"}]}),
+    ("p4u02s1p09", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@tv", 240, 88, 132]], "text": [["a TV", 240, 176, 18]]}),
+    ("p4u02s2p11 v2_s4u02_2_3_03 p4u02s3p08", {"kind": "sciCards", "cards": [{"icon": "battery", "t": "a battery"}]}),
+    ("p4u02s2a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@phone", 240, 88, 132]], "text": [["a phone", 240, 176, 18]]}),
+    ("p4u02s3p01 p4u02s3p04 p4u02s3p09 p4u02s3p19 p4u02s3a03 p4u02v3Aq05 p4u02v3Aq06 p4u02v3Aq13 p4u02v3Aq14 p4u02v3Bq05 p4u02v3Bq06", {"kind": "sciCards", "cards": [{"icon": "plug", "t": "electricity"}]}),
+    ("p4u02s3p02 p4u02s3h01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@hands", 240, 88, 132]], "text": [["your hands", 240, 176, 18]]}),
+    ("p4u02s3p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@torch", 240, 88, 132]], "text": [["a torch", 240, 176, 18]]}),
+    ("p4u02s3p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@lamp", 240, 88, 132]], "text": [["a lamp", 240, 176, 18]]}),
+    ("p4u02s3p12", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@clap", 240, 88, 132]], "text": [["clapping", 240, 176, 18]]}),
+    ("p4u02s3a01", {"kind": "sciCards", "cards": [{"icon": "bulb", "t": "an old bulb"}]}),
+    ("p4u02s3a02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@robot", 240, 88, 132]], "text": [["a wind-up toy", 240, 176, 18]]}),
+    ("p4u02s4p01", {"kind": "sciWeb", "chain": [{"t": "?"}, {"a": "rabbit", "t": "rabbit"}, {"a": "fox", "t": "fox"}]}),
+    ("p4u02s4p02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@caterpillar", 240, 88, 132]], "text": [["a caterpillar", 240, 176, 18]]}),
+    ("v2_s4u02_2_4_04 p4u02s4p08 p4u02s4p11 p4u02v3Aq07", {"kind": "sciCards", "cards": [{"icon": "plant", "t": "a plant"}]}),
+    ("p4u02s4p05", {"kind": "sciWeb", "chain": [{"a": "leaf", "t": "leaf"}, {"a": "caterpillar", "t": "caterpillar"}, {"a": "bird", "t": "bird"}]}),
+    ("p4u02s4p06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@bread", 240, 88, 132]], "text": [["bread", 240, 176, 18]]}),
+    ("p4u02s4p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rabbit", 240, 88, 132]], "text": [["a consumer", 240, 176, 18]]}),
+    ("p4u02s4p12", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@zebra", 122, 88, 124], ["@lion", 358, 88, 124]], "text": [["a zebra", 122, 176, 17], ["a lion", 358, 176, 17]]}),
+    ("p4u02s4a01", {"kind": "sciCards", "cards": [{"icon": "fox", "t": "a fox"}]}),
+    ("p4u02s4a02", {"kind": "sciCards", "cards": [{"icon": "meat", "t": "meat"}]}),
+    ("p4u02s4a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@fish", 240, 88, 132]], "text": [["a fish", 240, 176, 18]]}),
+    ("p4u02s4h01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@deer", 240, 88, 132]], "text": [["a deer", 240, 176, 18]]}),
+    ("p4u02v3Aq01", {"kind": "sciCards", "cards": [{"icon": "ear", "t": "an ear"}]}),
+    ("p4u02v3Aq18 p4u02v3Aq19 p4u02v3Aq20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@hands", 240, 88, 132]], "text": [["Lily’s hands", 240, 176, 18]]}),
+    ("p4u02v3Aq24", {"kind": "sciCards", "cards": [{"icon": "grass", "t": "grass"}]}),
+    ("p4u02v3Bq02", {"kind": "sciCards", "cards": [{"icon": "candle", "t": "a candle"}]}),
+    ("p4u02v3Bq07", {"kind": "sciCards", "cards": [{"icon": "sun", "t": "the Sun"}]}),
+    ("p4u02v3Bq08", {"kind": "sciCards", "cards": [{"icon": "rabbit", "t": "a rabbit"}]}),
+    ("p4u02v3Bq13 p4u02v3Bq14", {"kind": "sciCards", "cards": [{"icon": "crab", "t": "a crab"}]}),
+    ("p4u02v3Bq15 p4u02v3Bq16", {"kind": "sciCards", "cards": [{"icon": "cup", "t": "a cup"}]}),
+    ("p4u02v3Bq25", {"kind": "sciCards", "cards": [{"icon": "solar", "t": "solar power"}]}),
+]:
+    for i in ids.split(): FIGS[i] = f

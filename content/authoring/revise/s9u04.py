@@ -53,7 +53,7 @@ NEW_PRAC = {
 NEW_ADV = {
  "4.2": [adv(ex("s9u04s2a05", "VH", "O4", "The RSC Periodic Table gives caesium's melting point as 28.5 °C. Explain why caesium can melt in your hand, and why it is far too dangerous to hold.",
      [("body / hand temperature (about 37 °C) is above 28.5 °C", ["37|body temperature|hand.{0,20}(warmer|hotter)|above 28"]), ("caesium is the most reactive Group 1 metal shown: it loses its outer electron very easily", ["reactive|loses|outer electron"]), ("it reacts explosively with water (e.g. moisture on skin), making hydrogen and an alkali / heat", ["water|moisture|sweat|explos|hydrogen|alkali|burn"])],
-     "Your hand is at about 37 °C, which is above caesium's melting point of 28.5 °C, so it would melt. But caesium is very far down Group 1: its single outer electron is very easily lost, so it reacts explosively with the moisture on your skin, producing hydrogen, heat and a strong alkali that would cause serious burns.", need=2, src=src("SRC-RSCPT")))],
+     "Your body is at about 37 °C and your hand is only a little cooler. That is above caesium's melting point of 28.5 °C, so it would melt. But caesium is very far down Group 1: its single outer electron is very easily lost, so it reacts explosively with the moisture on your skin, producing hydrogen, heat and a strong alkali that would cause serious burns.", need=2, src=src("SRC-RSCPT")))],
 }
 
 from tests_stage9_unit04_v2 import TEST_A, TEST_B

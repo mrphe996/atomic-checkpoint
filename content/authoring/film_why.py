@@ -1,9 +1,11 @@
 """Pause questions of the Science 7-9 films that are answered with a typed explanation: what the learner means, chosen from three sentences (KEY-WORDS-01, 26 Dec 2026).
 The marker of a typed explanation looks for key words. "Her mass changes, her weight stays the same" has them all and says the opposite. So key words alone credit nothing here: the learner then chooses the sentence that says what is meant.
 It costs no try and needs no AI. The first sentence is the right one, the other two turn it round or hold a common mistake, each with the words the learner reads after choosing it.
-  python3 content/authoring/film_why.py            puts them into the lessons (web/content/stage7-9-unitNN.json, stops[].q.follow)
-  python3 content/authoring/film_why.py --check    is every lesson as written here, and has every typed explanation of a film its sentences
+  python3 content/authoring/film_why.py            puts them into the lessons (web/content/stage5-9-unitNN.json, q.follow)
+  python3 content/authoring/film_why.py --check    is every lesson as written here, and has every typed explanation of a film, of Stages 5-6 and of the required questions its sentences
+The rows of Practice stand in practice_why.py; 13 questions there have two or three sentences to finish instead, kept in the lesson itself (FOLLOW-TURN-01).
 Not here: s7u01v3k3q asks for an opinion (any of four risks); s7u11v3k7q is read sentence by sentence (maths_video/says.py)."""
+from practice_why import PRACTICE
 ASK = "Your answer has the key words. Now choose the sentence that says what you mean."
 OPINION, READ = {"s7u01v3k3q"}, {"s7u11v3k7q"}
 WHY = {
@@ -119,25 +121,25 @@ WHY = {
 def lessons():
     import glob, json, os
     W = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../web/content/")
-    for p in sorted(glob.glob(W + "stage[789]-unit*.json")):
+    for p in sorted(glob.glob(W + "stage[5-9]-unit*.json")):
         t = open(p, encoding="utf8").read(); yield p, t, json.loads(t)
 
 
 def follow(i):
-    right, *wrong = WHY[i]
+    right, *wrong = {**WHY, **PRACTICE}[i]
     return {"ask": ASK, "lines": [{"t": "", "options": [{"t": right, "ok": True}] + [{"t": t, "fb": f} for t, f in wrong]}]}
 
 
 if __name__ == "__main__":
     import json, os, sys
-    check, left, seen = "--check" in sys.argv, set(WHY), []
+    check, left, seen = "--check" in sys.argv, {*WHY, *PRACTICE}, []
     for p, t, d in lessons():
-        old = 0
-        for q in (x["q"] for s in d["sections"] for x in s.get("stops") or [] if x["q"]["type"] == "explain"):
-            i = q["id"]; seen.append(i)
-            if i in OPINION | READ: continue
-            assert i in WHY, f"{i}: a typed explanation in a film without its three sentences"
-            left.discard(i); old += q.get("follow") != follow(i); q["follow"] = follow(i)
+        old, film = 0, [x["q"] for s in d["sections"] for x in s.get("stops") or []]
+        for q, must in [(q, True) for q in film] + [(q, k == "req" or "/stage5-" in p or "/stage6-" in p) for s in d["sections"] for k in ("req", "prac", "adv", "more", "ext", "reserve") for q in s.get(k) or []]:
+            i = q["id"]
+            if q["type"] != "explain" or i in OPINION | READ: continue
+            if i not in left: assert i not in seen and (not must or q not in film and "follow" in q), f"{i}: a typed explanation without its three sentences"; continue
+            left.discard(i); seen.append(i); old += q.get("follow") != follow(i); q["follow"] = follow(i)
         assert not (check and old), f"{os.path.basename(p)}: the lesson is not as written here: run this file"
-        if old: open(p, "w", encoding="utf8").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ("\n" if t.endswith("\n") else ""))
-    assert not left, f"no such question: {left}"; print(len(seen), "typed explanations in films,", len(WHY), "with three sentences")
+        if old: open(p, "w", encoding="utf8").write(json.dumps(d, ensure_ascii=False, separators=(", ", ": ") if '": ' in t[:200] else (",", ":")) + ("\n" if t.endswith("\n") else ""))
+    assert not left, f"no such question: {left}"; print(len(seen), "typed explanations with three sentences:", len(WHY), "in films,", len(PRACTICE), "in Practice")

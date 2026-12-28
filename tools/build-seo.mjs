@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Addresses Google can list under "Camday" (sitelinks): /science/, /maths/, /english/, /pricing/, /schools/, /refund/, /contact/, /signin/,
-// plus /progress-check/ and one page per Progress Check paper.
+// plus /progress-check/ and one page per Progress Check paper, and /checkpoint/.
 // Each is a copy of the home page (the real app, not a separate site) with its own title, description, canonical and
 // crawlable heading; web/route.js turns it into the app at that section. Plus sitemap.xml and robots.txt.
 // The old stage pages (/maths/stage-7/ …) are sent to their subject by vercel.json (301).
@@ -25,6 +25,8 @@ const PCP = fs.existsSync(W + 'content/pc-papers.json') ? JSON.parse(fs.readFile
 const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
 PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 1 to 9 – Camday',
   'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2) at Normal and Hard level, timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
+PAGES.push(['checkpoint', 'checkpoint', 'Checkpoint practice papers, Cambridge Stage 6 and Stage 9 – Camday',
+  'Practice papers in the format of the Cambridge Primary Checkpoint (Stage 6) and Lower Secondary Checkpoint (Stage 9): Mathematics, Science and English, timed like the test, marked when you hand in, with the answers step by step.']);
 for (const p of PCP) {
   const hard = p.level === 'hard' ? 'Hard' : 'Normal', eng = /^English/.test(p.subject), no = eng ? p.set.charCodeAt(0) - 64 : p.number;   // English: every paper has all skills, so a set is one paper (Set A is Paper 1, Set J Paper 10)
   PAGES.push([`progress-check/stage-${p.stage}-${eng ? 'english' : `${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}`}-paper-${no}`, `pc-${p.stage + (eng ? 20 : /^Math/.test(p.subject) ? 10 : 0)}`,

@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -161,9 +161,16 @@
   "esl": "1-2: 30 min, 20 marks; 3-4: 45 min, 40 marks; 5-6: 60 min, 48 marks; 7-9: 75 min, 60 marks (listening, reading, Use of English, writing with equal marks)"
  },
  "review27Dec": {
-  "status": "ON STAGING, waits for the owner before production",
+  "status": "ON PRODUCTION since 27 Dec 22:22 (+07), commit dd8e3bd5",
   "done": "groups 1-3 of the review (interface, pictures and questions, films of another lesson); all open findings of Codex except the suggestions (evening of 27 Dec)",
-  "open": "group 4 (messages for wrong answers, length of the right option), group 5 (own pages for Stages 1-2)",
+  "open": "questions of the films and readings (length of the options), feedback that says only \"No\"; group 5 (own pages for Stages 1-2)",
   "log": "progress/coordination.md section 27"
+ },
+ "checkpoint": {
+  "status": "ON STAGING since 28 Dec 2026 06:42 (+07), rights, sitting, paying and refund tried there; the owner accepts, then production",
+  "papers": 70,
+  "sets": "A-E for Stage 6 and Stage 9, Mathematics, Science, English",
+  "standard": "standards/checkpoint.md",
+  "log": "progress/coordination.md section 28"
  }
 }

@@ -15,7 +15,7 @@ add(4, '4.1', mcq('s7u04s1h01', 'O1', 'A dry bean seed has been in a paper packe
      ('It is not alive, because seeds are only made of stored food.', 'A seed contains a living embryo plant as well as a food store.'),
      ('It is alive only after it has been planted.', 'Planting does not create life; the embryo is already alive.')]))
 add(4, '4.2', mcq('s7u04s2h01', 'O2', 'You are researching how viruses were discovered. Which source should you trust most, and why?',
-    'A university or science museum website, because it is written and checked by experts and names its sources.',
+    'A science museum website, because experts check it.',
     [('An anonymous blog, because it is written in simple words.', 'Easy to read does not mean accurate; you cannot check who wrote it.'),
      ('A video with millions of views, because many people have seen it.', 'Popularity is not evidence of accuracy.'),
      ('An advert for a medicine, because companies know about viruses.', 'An advert is trying to sell something, so it may be biased.')]))
@@ -69,8 +69,8 @@ add(6, '6.2',
 add(6, '6.5',
   num('s7u06s5h01', 'O6', 'The formula of glucose is C₆H₁₂O₆. How many hydrogen atoms are there in 3C₆H₁₂O₆ (three molecules)?', 36, 'atoms', ['atoms'], 'Each molecule has 12 hydrogen atoms: 3 × 12 = 36.'),
   mcq('s7u06s5h02', 'O6', 'A student writes the formula of sodium carbonate as NA2Co3. Which is the correct way to write it, and why?',
-      'Na₂CO₃ — a symbol has one capital letter followed by a small letter if needed; Co would mean cobalt.',
-      [('NA₂CO₃ — every letter in a symbol is a capital.', 'NA is not a symbol; sodium is Na.'), ('na₂co₃ — symbols use small letters.', 'Every symbol starts with a capital letter.'), ('Na₂Co₃ — carbon and oxygen join to make Co.', 'Co is the symbol for the metal cobalt.')]))
+      'Na₂CO₃ — each symbol has just one capital letter.',
+      [('NA₂CO₃ — the letters in a symbol are all capitals.', 'NA is not a symbol; sodium is Na.'), ('na₂co₃ — symbols are written with small letters.', 'Every symbol starts with a capital letter.'), ('Na₂Co₃ — carbon and oxygen are joined, so they make Co.', 'Co is the symbol for the metal cobalt.')]))
 add(6, '6.6', mcq('s7u06s6h01', 'O7', 'Iron filings are mixed with yellow sulfur powder. Some of the mixture is then heated until it glows and forms a black solid, iron sulfide. Which statement is correct?',
     'A magnet removes the iron from the mixture but not from iron sulfide, because in the compound the atoms are chemically joined.',
     [('A magnet removes the iron from both.', 'Iron sulfide is a new substance with different properties.'), ('Both are mixtures, because both contain iron and sulfur.', 'Heating made a compound.'), ('Iron sulfide is yellow and grey like the mixture.', 'The compound is a black solid with its own properties.')]))
@@ -95,8 +95,8 @@ add(8, '8.4',
         'What mass of powder is needed to neutralise the acid?', '3 g',
         [('1 g', 'At 1 g the pH is 3, still acidic.'), ('2 g', 'At 2 g the pH is 5, still acidic.'), ('4 g', 'The acid is already neutral at 3 g; the extra gram is not needed.')]),
   mcq('s7u08s4h02', 'O4', 'Three indigestion powders are tested in the same way. Which is the best choice, and why?',
-      'A: it reaches pH 7 with the smallest mass and does not make the mixture alkaline.',
-      [('B: it needs the most powder.', 'Needing more powder means it is less effective.'), ('C: it gives the highest pH.', 'pH 10 is alkaline, which could also be harmful.'), ('All three are equally good.', 'They need different masses and end at different pH values.')],
+      'A: a small mass is enough, and the pH stays at 7.',
+      [('B: it needs the most powder, so it is the strongest.', 'Needing more powder means it is less effective.'), ('C: it gives the highest pH, so it removes the most acid.', 'pH 10 is alkaline, which could also be harmful.'), ('All three: each of them takes the acid to pH 7 in the end.', 'They need different masses and end at different pH values.')],
       data=[['Powder', 'Mass needed to reach pH 7', 'pH after adding 4 g'], ['A', '2 g', '7'], ['B', '4 g', '7'], ['C', '2 g', '10']], skill='Data'))
 
 # ---------------- Unit 9 Chemical Reactions ----------------
@@ -118,18 +118,18 @@ add(10, '10.2',
       'Towards the centre of the Earth, so “down” is a different direction for each person.',
       [('Towards the South Pole, because that is the bottom of the Earth.', 'There is no bottom; gravity acts towards the centre.'), ('In the same direction for all four people.', 'Each is pulled towards the centre from a different side.'), ('Away from the Earth at the Equator.', 'Gravity always attracts.')]),
   mcq('s7u10s2h02', 'O2', 'Which statement correctly compares the force of gravity with the force between two magnets?',
-      'Both act without contact and get weaker with distance, but gravity only attracts while magnets can attract or repel.',
-      [('Both can attract and repel.', 'Gravity never repels.'), ('Gravity needs contact but magnetic force does not.', 'Both act at a distance.'), ('Both act only on iron and steel.', 'Gravity acts on every object that has mass.')]))
+      'Both act at a distance, but gravity only attracts while magnets can also repel.',
+      [('Both act at a distance, and both can attract objects or repel them.', 'Gravity never repels.'), ('Gravity needs contact to act, but the magnetic force can act through empty space.', 'Both act at a distance.'), ('Both act at a distance, but only on objects made of iron or steel.', 'Gravity acts on every object that has mass.')]))
 add(10, '10.3', num('s7u10s3h01', 'O3', 'An astronaut has a mass of 60 kg. Gravity is 10 N/kg on Earth and 1.6 N/kg on the Moon. How much less does she weigh on the Moon than on Earth?', 504, 'N', ['N', 'kg', 'N/kg'],
     'Earth: 60 × 10 = 600 N. Moon: 60 × 1.6 = 96 N. Difference = 504 N. Her mass stays 60 kg.'))
 add(10, '10.4', mcq('s7u10s4h01', 'O4', 'A space capsule returning to Earth slows from 7800 m/s to 100 m/s before its parachutes open, and its heat shield glows. What causes this?',
-    'Air resistance from the atmosphere acts against its motion, and its kinetic energy is transferred to thermal energy.',
-    [('Gravity pushes it upwards as it gets close to the Earth.', 'Gravity pulls it down and would speed it up.'), ('It runs out of fuel.', 'It is not using engines to keep moving; a force must slow it.'), ('There is no force; objects slow down by themselves.', 'A change of speed always needs an unbalanced force.')]))
+    'Air resistance slows it, and kinetic energy is transferred to thermal energy.',
+    [('Gravity pushes it upwards near the Earth, and this push gives out thermal energy.', 'Gravity pulls it down and would speed it up.'), ('It runs out of fuel, so it slows down while its hot engines heat the shield up.', 'It is not using engines to keep moving; a force must slow it.'), ('No force acts: objects slow down by themselves and give out thermal energy.', 'A change of speed always needs an unbalanced force.')]))
 
 # ---------------- Unit 11 Energy ----------------
 add(11, '11.1', mcq('s7u11s1h01', 'O1', 'Careful measurements show that the water at the bottom of a high waterfall is slightly warmer than at the top. What is the best explanation?',
-    'Gravitational potential energy becomes kinetic energy as the water falls, and then thermal energy when it hits the bottom.',
-    [('The Sun heats the bottom more than the top.', 'The pattern is found even in the shade.'), ('Falling water takes in thermal energy from the air.', 'The energy comes from the fall itself.'), ('Energy is created when water hits rock.', 'Energy cannot be created; it is transferred.')]))
+    'Gravitational potential energy becomes kinetic, then thermal energy.',
+    [('Sunlight transfers more thermal energy to the bottom of the waterfall.', 'The pattern is found even in the shade.'), ('The falling water takes in thermal energy from the warm air around it.', 'The energy comes from the fall itself.'), ('Extra kinetic and thermal energy is created when water hits the rocks.', 'Energy cannot be created; it is transferred.')]))
 add(11, '11.2', order('s7u11s2h01', 'O2', 'A toy has a spring inside. You push it down, let go, and it jumps up and lands. Put the main energy stores in order, starting when the toy is pushed down.',
     ['elastic energy in the squashed spring', 'kinetic energy as the toy leaves the table', 'gravitational potential energy at the top of the jump', 'kinetic energy as the toy falls', 'thermal energy and sound when it lands']))
 add(11, '11.3',
@@ -149,8 +149,8 @@ add(12, '12.3', graph('s7u12s3h01', 'O3', 'Cells are added one at a time to a se
     'Predict the current with 5 cells, if the lamp does not break.', '1.0 A',
     [('0.8 A', 'The current rises by 0.2 A for every extra cell.'), ('1.2 A', 'That would be the value for 6 cells.'), ('5.0 A', 'The current is 0.2 A per cell, not 1 A per cell.')]))
 add(12, '12.4', mcq('s7u12s4h01', 'O4', 'Why does adding more cells in series make the current in a circuit larger?',
-    'Together the cells give a bigger push to the electrons, so more charge flows past each point every second.',
-    [('The extra cells add more electrons to the wires.', 'The electrons are already in the wires; cells push them round.'), ('The wires become shorter.', 'Adding cells does not shorten the wires.'), ('The lamp uses up less current.', 'Current is not used up; it is the same all round a series circuit.')]))
+    'The cells push the electrons harder, so more charge flows every second.',
+    [('The extra cells add more electrons to the wires, so more of them can flow.', 'The electrons are already in the wires; cells push them round.'), ('The wires become shorter, so the electrons can get round faster.', 'Adding cells does not shorten the wires.'), ('The lamp uses up less of the current, so more is left for the rest of the circuit.', 'Current is not used up; it is the same all round a series circuit.')]))
 
 # ---------------- Unit 13 Earth Processes ----------------
 add(13, '13.2',
@@ -160,18 +160,18 @@ add(13, '13.2',
       'Their coastlines fit together, and the same fossils and rock types are found on both sides of the ocean.',
       [('Both continents have mountains.', 'Every continent has mountains.'), ('Both are in the southern half of the world.', 'Position today does not show they were joined.'), ('Both have rivers that flow to the sea.', 'All continents do.')]))
 add(13, '13.4', mcq('s7u13s4h01', 'O4', 'Precipitation can fall as rain, snow or hail. Which conditions give snow rather than rain?',
-    'The air is below 0 °C all the way from the cloud to the ground, so the ice crystals do not melt.',
-    [('The cloud is very high.', 'Height alone does not decide; the temperature of the air below matters.'), ('The wind is very strong.', 'Wind does not turn rain into snow.'), ('The air near the ground is warm.', 'Warm air melts the crystals into rain.')]))
+    'The air is below 0 °C all the way down, so the ice crystals do not melt.',
+    [('The cloud is very high, so its drops have time to freeze on the way down.', 'Height alone does not decide; the temperature of the air below matters.'), ('The wind is very strong, so it blows the drops into snowflakes.', 'Wind does not turn rain into snow.'), ('The air near the ground is warm, so it lets the flakes grow bigger.', 'Warm air melts the crystals into rain.')]))
 
 # ---------------- Unit 14 Earth and Beyond ----------------
 add(14, '14.1', mcq('s7u14s1h01', 'O1', 'No scientist has ever watched one star and its planets form from start to finish. How do scientists still know the stages?',
-    'Formation takes millions of years, so they observe many different systems at different stages and put them in order.',
-    [('They speed up time with telescopes.', 'Telescopes cannot change how fast things happen.'), ('They watched the Sun form.', 'The Sun formed about 4.6 billion years ago.'), ('It is only a guess with no evidence.', 'It is based on many observations and models.')]))
+    'They observe many systems at different stages and put them in order.',
+    [('They use telescopes to speed up time and watch one star form.', 'Telescopes cannot change how fast things happen.'), ('They watched the Sun and its planets form and noted each stage.', 'The Sun formed about 4.6 billion years ago.'), ('They do not know: the stages are a guess, as there is no evidence for them.', 'It is based on many observations and models.')]))
 add(14, '14.2', mcq('s7u14s2h01', 'O2', 'Point A on the Earth is directly facing the Moon. What is the tide at A, and where else is the tide the same at that moment?',
     'High tide at A, and also on the opposite side of the Earth.',
     [('Low tide at A, and high tide on the opposite side.', 'The Moon pulls the water towards A.'), ('High tide at A only.', 'There are two bulges of water, on opposite sides.'), ('High tide everywhere on Earth.', 'Between the two bulges the tide is low.')]))
 add(14, '14.3', mcq('s7u14s3h01', 'O3', 'Someone says: “I watched a lunar eclipse at midday.” Why can this not be true?',
-    'In a lunar eclipse the Earth is between the Sun and the Moon, so the Moon is only above the night side of the Earth.',
-    [('Lunar eclipses happen only in winter.', 'They can happen in any season.'), ('The Moon is never in the sky during the day.', 'The Moon is often visible by day, but not at full moon opposite the Sun.'), ('The Sun blocks the Moon at midday.', 'That describes a solar eclipse arrangement, and the Sun is far behind the Moon.')]))
+    'The eclipsed Moon is only above the night side of the Earth.',
+    [('Lunar eclipses happen only during the long nights of the winter.', 'They can happen in any season.'), ('The Moon is never in the sky during the daytime.', 'The Moon is often visible by day, but not at full moon opposite the Sun.'), ('The Sun blocks the Moon at midday, so the Moon cannot be seen.', 'That describes a solar eclipse arrangement, and the Sun is far behind the Moon.')]))
 
 apply(7, B)

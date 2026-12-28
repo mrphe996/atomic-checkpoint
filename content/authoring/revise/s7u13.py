@@ -38,10 +38,9 @@ NEW_STOPS = {
 
 DROP = {"13.1": ["u13s1p01", "u13s1p03", "u13s1p15"], "13.2": ["u13s2p01", "u13s2p03", "u13s2p05"], "13.3": ["u13s3p01", "u13s3p04", "u13s3p16"], "13.4": ["u13s4p01", "u13s4p10", "u13s4p18"]}
 
-TEMP = {"kind": "linegraph", "x": {"min": 0, "max": 6000, "step": 1000, "label": "Depth (km)"}, "y": {"min": 0, "max": 6000, "step": 1000, "label": "Temperature (°C, approximate)"},
-        "series": [{"pts": [[0, 15], [100, 1300], [670, 1900], [2900, 3700], [5150, 5000], [6370, 5400]], "label": "Earth's interior"}]}
-QUAKE = {"kind": "barchart", "labels": ["Pacific Ring of Fire", "Mid-Atlantic Ridge", "Himalayas", "middle of Australia"], "values": [81, 6, 9, 0.5], "ymax": 90, "step": 10, "ylabel": "Share of large earthquakes (%, approximate)", "xlabel": "Region"}
-RAIN = {"kind": "barchart", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [0, 12, 25, 8, 0, 3, 15], "ymax": 30, "step": 5, "ylabel": "Rainfall (mm)", "xlabel": "Day"}
+TEMP = {"kind": "linegraph", "x": {"min": 0, "max": 7000, "step": 500, "label": "Depth (km)"}, "y": {"min": 0, "max": 6000, "step": 500, "label": "Temperature (°C, approximate)"}, "series": [{"pts": [[0, 15], [100, 1300], [670, 1900], [2900, 3700], [5150, 5000], [6370, 5400]], "label": "Earth's interior"}]}
+QUAKE = {"kind": "barchart", "labels": ["Ring of Fire", "Mid-Atlantic Ridge", "Himalayas", "middle of Australia"], "values": [81, 6, 9, 0.5], "ymax": 90, "step": 10, "ylabel": "Share of large earthquakes (%, approximate)", "xlabel": "Region"}
+RAIN = {"kind": "barchart", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [0, 12, 25, 8, 0, 3, 15], "ymax": 26, "step": 2, "ylabel": "Rainfall (mm)", "xlabel": "Day"}
 NEW_PRAC = {
  "13.1": [
   mc("u13s1p21", "M", "O1", "Use the graph. How does temperature change as you go deeper into the Earth?", "It increases", [("It decreases", "The line rises."), ("It stays the same", "The line is not flat."), ("It rises then falls to 0", "It keeps rising.")], fig=TEMP, skill="Data"),
@@ -63,7 +62,7 @@ NEW_PRAC = {
  ],
  "13.4": [
   nm("u13s4p21", "M", "O4", "Use the bar chart. What was the total rainfall for the week?", 63, "mm", tol=0, units=["mm"], fig=RAIN, skill="Data"),
-  mc("u13s4p22", "H", "O4", "Use the bar chart. On which day were puddles most likely to dry up, and why?", "Friday – no rain fell and evaporation continued", [("Wednesday – it rained most", "More rain makes bigger puddles."), ("Sunday – it rained 15 mm", "Rain adds water."), ("Tuesday – it rained 12 mm", "Rain adds water.")], fig=RAIN, skill="Data"),
+  mc("u13s4p22", "H", "O4", "Use the bar chart. On which day were puddles most likely to dry up, and why?", "Friday – no rain, but evaporation went on", [("Wednesday – it rained most, so the water ran away", "More rain makes bigger puddles."), ("Sunday – it rained 15 mm at the end of the week", "Rain adds water."), ("Tuesday – it rained 12 mm, less than on Sunday", "Rain adds water.")], fig=RAIN, skill="Data"),
   od("u13s4p23", "H", "O4", "Order the journey of water from the sea back to the sea.", ["evaporation from the sea", "condensation into clouds", "precipitation as rain", "run-off into rivers"]),
  ],
 }

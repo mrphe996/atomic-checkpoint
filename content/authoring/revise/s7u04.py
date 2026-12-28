@@ -49,14 +49,13 @@ DROP = {
  "4.4": ["u4s4p06", "u4s4p07", "u4s4p16"],
  "4.5": ["u4s5p07", "u4s5p02", "u4s5p18"],
 }
-YEAST = {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (min)"}, "y": {"min": 0, "max": 40, "step": 10, "label": "Gas collected (cm³)"},
-         "series": [{"pts": [[0, 0], [10, 4], [20, 11], [30, 19], [40, 26], [50, 32], [60, 36]], "label": "with sugar"}, {"pts": [[0, 0], [10, 0], [20, 1], [30, 1], [40, 1], [50, 2], [60, 2]], "label": "no sugar", "dash": True}]}
+YEAST = {"kind": "linegraph", "x": {"min": 0, "max": 60, "step": 10, "label": "Time (min)"}, "y": {"min": 0, "max": 40, "step": 2, "label": "Gas collected (cm³)"}, "series": [{"pts": [[0, 0], [10, 4], [20, 11], [30, 19], [40, 26], [50, 32], [60, 36]], "label": "with sugar"}, {"pts": [[0, 0], [10, 0], [20, 1], [30, 1], [40, 1], [50, 2], [60, 2]], "label": "no sugar", "dash": True}]}
 SPEC = {"kind": "barchart", "labels": ["insects", "plants", "fungi", "fish", "birds"], "values": [1000, 390, 150, 36, 11], "ymax": 1000, "step": 200, "ylabel": "Named species (thousands)", "xlabel": "Group"}
 NEW_PRAC = {
  "4.1": [
   num("u4s1p21", "Use the graph. How much gas had the yeast WITH sugar made after 30 minutes?", 19, "cm³", "M", "O1", skill="Data", tol=1, units=["cm³", "cm3", "ml"], fig=YEAST, hint="Find 30 min, go up to the solid line."),
-  mc("u4s1p22", "H", "O1", "Use the graph. What conclusion can you make?", "Yeast with sugar respires and makes gas; without sugar it makes almost none",
-     [("Yeast makes gas without any food", "The 'no sugar' line stays almost at zero."), ("Sugar makes gas by itself", "Sugar alone does not respire – the yeast does."), ("Time has no effect on the gas made", "With sugar, the gas increases over time.")], fig=YEAST, skill="Data"),
+  mc("u4s1p22", "H", "O1", "Use the graph. What conclusion can you make?", "Yeast respires and makes far more gas when it has sugar",
+     [("Yeast makes the same amount of gas with sugar or without it", "The 'no sugar' line stays almost at zero."), ("Sugar makes gas by itself, and yeast is not needed", "Sugar alone does not respire – the yeast does."), ("The amount of gas does not change with time", "With sugar, the gas increases over time.")], fig=YEAST, skill="Data"),
   ex("u4s1p23", "H", "O1", "In the yeast experiment, name TWO variables that must be kept the same in both bottles.",
      [("amount / type of yeast", ["yeast"]), ("temperature", ["temperature|warm|35"]), ("volume of water / size of bottle / balloon / time", ["water|bottle|balloon|time|volume"])],
      "The amount of yeast and the temperature (also the volume of water, the bottle and the time).", need=2),
@@ -76,7 +75,7 @@ NEW_PRAC = {
  "4.4": [
   gd("u4s4p21", "H", "O5", "Use the features to classify each vertebrate.", ["Group"],
      [("Dry scales, lays leathery eggs on land", ["Reptile"]), ("Moist skin, lays jelly-coated eggs in water", ["Amphibian"]), ("Feathers, beak, hard-shelled eggs", ["Bird"]), ("Gills, fins, scales", ["Fish"]), ("Fur or hair, feeds young on milk", ["Mammal"])], extra=[]),
-  mc("u4s4p22", "H", "O5", "A plant has seeds inside a fruit. Which group is it in?", "Flowering plants", [("Conifers", "Conifer seeds are in cones."), ("Ferns", "Ferns make spores, not seeds."), ("Mosses", "Mosses make spores, not seeds.")]),
+  mc("u4s4p22", "H", "O5", "A plant has seeds inside a fruit. Which group is it in?", "Flowering plants, like roses", [("Conifers, like evergreen pines", "Conifer seeds are in cones."), ("Ferns, like bracken", "Ferns make spores, not seeds."), ("Mosses, like moss on a wall", "Mosses make spores, not seeds.")]),
   gd("u4s4p23", "H", "O5", "Insect or arachnid?", ["Group"], [("Six legs, three body sections", ["Insect"]), ("Eight legs, two body sections", ["Arachnid"]), ("Scorpion", ["Arachnid"]), ("Ant", ["Insect"])], extra=[]),
  ],
  "4.5": [

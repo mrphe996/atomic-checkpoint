@@ -1,0 +1,27 @@
+paper: cp9-esl-z-p1
+subject: English as a Second Language
+set: A
+level: hard
+stage: 9
+number: 1
+title: Checkpoint English as a Second Language · Stage 9 · Set A · Paper 1 · Reading and Usage
+minutes: 45
+note: A fixture of the tests, no real paper.
+
+section: 1 · A lost glove
+=== 1
+Choose the best word, A, B or C.
+> # On the bus
+> Somebody left a glove on the seat.
+--- a [1] mcq REA
+The driver asked who it ………… to.
+opt: owned
+opt: * belonged
+opt: had
+reason: “Belong to” names the owner.
+=== 2
+--- a [2] cloze USE
+One word in each gap.
+text: I put it (2) {1} the shelf because nobody (3) {2} for it.
+gap: on
+gap: asked

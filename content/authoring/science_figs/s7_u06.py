@@ -100,7 +100,7 @@ for ids, f in [
     ("u6s3p09", ALLOY), ("u6s3r3 u6s3p18 s7u06s3m2", PT(plain=False)),
     ("u6s3a4", {"kind": "animalcell"}), ("u6s3p08", MATTER(("mol", "N₂"))),
     # 6.4 The Periodic Table
-    ("u6s4r2 u6s4r3 u6s4p01 s7u06s4f1 s7u06s4f3 s7u06s4f5 u6s4p06 u6s4p09 u6s4p11 u6s4p15 u6s4p18 v2_s7u06_6_4_04 u6s4r6 s7u06s4a3 u6s4a4 s7u06s4m2 s7u06s4f2 u6s4p02 u6s4p14", PT()),
+    ("u6s4r2 u6s4r3 u6s4p01 s7u06s4f3 s7u06s4f5 u6s4p06 u6s4p09 u6s4p11 u6s4p15 u6s4p18 v2_s7u06_6_4_04 u6s4r6 s7u06s4a3 u6s4a4 s7u06s4m2 s7u06s4f2 u6s4p02 u6s4p14", PT()),
     ("u6s4r4", PT("Mg", "Ca")), ("u6s4r8", PT("Ca")), ("s7u06s4f4", PT("Mg")), ("s7u06s4a1", PT("Li", "K")), ("u6s4a2", PT("Ca", "Sr")),
     ("u6s4p07", CARD("plug", "Copper wires inside a cable")), ("u6s4p13", CARD("pencil", "Graphite (carbon) in a pencil")), ("u6s4p12", KINDS("element", "", "mixture")),
     # 6.5 Compounds
@@ -113,22 +113,36 @@ for ids, f in [
     ("u6s5p03", CARD("ice", "Dry ice: solid carbon dioxide at −78 °C")),
     # 6.6 Mixtures
     ("u6s6r1 u6s6r5 u6s6p11 u6s6p18 s7u06s6a3 s7u06s6h01 u6s6p08", FES), ("s7u06s6a2", MATTER(("atoms", "helium"), ("atoms", "neon"), ("mixel", "helium + neon"))),
-    ("u6s6r4 u6s6r6 u6s6p01 u6s6p03 u6s6p14 s7u06s6a1 u6s6a1 u6s6a2 u6s6a3 s7u06s6f1 s7u06s6f2", ALLOY),
+    ("u6s6r4 u6s6p01 u6s6a3 s7u06s6f2", ALLOY),
     ("u6s6p17", AIR), ("u6s6p21", {"kind": "evaporation"}), ("u6s6p12", PART(("mixture", "sugar water"))),
     ("s7u06s6m2", KINDS("element", "compound", "mixture")), ("u6s6p13", KINDS("element", "compound", "")), ("u6s6p04", KINDS("", "compound", "mixture")),
-    ("u6s6r8 u6s6p23 u6s6a4 u6s6p07", TEMPS(0, 100, None, -20, 120)),
+    ("u6s6p23 u6s6a4 u6s6p07", TEMPS(0, 100, None, -20, 120)), ("u6s6r8", {"kind": "sciTempScale", "min": 60, "max": 110, "step": 10, "marks": [[78, "starts to boil at 78 °C"], [96, "still boiling at 96 °C"]]}),
 ]:
     for i in ids.split(): FIGS[i] = f
 
 for ids, f in [   # Unit Tests A and B
     ("s7u06v3Aq01 s7u06v3Aq02 s7u06v3Bq01 s7u06v3Bq02", S3L), ("s7u06v3Aq03", GLASS), ("s7u06v3Aq04", CARD("scales", "A bag of nails labelled 'Fe'")),
-    ("s7u06v3Aq06 s7u06v3Bq06", PT()), ("s7u06v3Aq08 s7u06v3Aq25", ALLOY),
+    ("s7u06v3Aq06 s7u06v3Bq06", PT()), ("s7u06v3Aq08", ALLOY),
     ("s7u06v3Aq15 s7u06v3Aq17", SEALED), ("s7u06v3Aq16", OPEN), ("s7u06v3Aq18 s7u06v3Aq19 s7u06v3Aq20 s7u06v3Bq23", FES),
     ("s7u06v3Aq21", COOLER("balloon before", "balloon after the freezer")), ("s7u06v3Aq22 s7u06v3Bq25", S3N),
     ("s7u06v3Aq23", CMP), ("s7u06v3Bq03", CARD("sun", "A puddle drying on a warm day")),
     ("s7u06v3Bq08", PART(("mixture", "sea water"))),
-    ("s7u06v3Bq15 s7u06v3Bq16 s7u06v3Bq17", {"kind": "sciDiffuse", "stage": 0.5}),
+    ("s7u06v3Bq17", {"kind": "sciDiffuse", "stage": 0.5}),
     ("s7u06v3Bq18 s7u06v3Bq19", CARD("ice", "Ice in a sealed bag on a balance")), ("s7u06v3Bq20", dict(PART(("solid", "ice"), ("liquid", "water")), n=15)),
     ("s7u06v3Bq21", PT()), ("s7u06v3Bq24", CARD("magnifier", "Smoke particles seen through a microscope")),
+]:
+    for i in ids.split(): FIGS[i] = f
+FIGS["u6s1r8"] = {"kind": "scene", "h": 230, "art": [["@microscope", 240, 98, 160]], "text": [["Pollen grains in water, seen through a microscope", 240, 206, 17]]}
+FIGS["s7u06s1f4"] = {"kind": "scene", "h": 230, "art": [["@microscope", 240, 98, 160]], "text": [["Grains in water, seen through a microscope", 240, 206, 17]]}
+FIGS["s7u06s1h01"] = {"kind": "scene", "h": 230, "boxes": [[186, 62, 108, 116, "#F4FAFF", "#222222"], [190, 112, 100, 62, "#E9C46A"], [180, 54, 120, 12, "#FFFFFF"]], "lines": [[240, 18, 240, 108, "#E9C46A", 9], [214, 112, 266, 112, "#E9C46A", 8], [180, 64, 186, 64, "#222222", 3], [294, 64, 300, 64, "#222222", 3]], "text": [["Dry sand poured into a jar", 240, 208, 18]]}
+FIGS["s7u06s2a1"] = {"kind": "scene", "h": 230, "art": [["@tshirt", 240, 98, 160]], "text": [["Wet washing drying on a cool, windy day", 240, 206, 18]]}
+FIGS["s7u06v3Aq04"] = CARD("nail", "A bag of nails labelled 'Fe'")
+FIGS["u6s4p07"] = {"kind": "scene", "h": 230, "art": [["@wire", 240, 98, 160]], "text": [["Copper wires inside a cable", 240, 206, 18]]}
+# 27 Dec 2026, drawings read against their words: these stand in place of the pictures above
+for ids, f in [
+    ("u6s6r6 s7u06s6a1 u6s6p03 u6s6p14 u6s6a1 u6s6a2 s7u06v3Aq25", {"kind": "row", "h": 212, "items": [{"kind": "sciAlloy", "vb": "0 6 480 212"}]}),
+    ("s7u06s6f1", {"kind": "row", "h": 170, "items": [{"kind": "sciAlloy", "vb": "0 50 480 170"}]}),
+    ("s7u06v3Bq15 s7u06v3Bq16 s7u06v3Bq17", {"kind": "scene", "h": 236, "boxes": [[70, 76, 120, 110, "#D6ECFF"], [290, 76, 120, 110, "#CFA3E0"], [122, 172, 16, 12, "#6A1B9A"]], "lines": [[68, 40, 68, 186, "#0B2545", 3], [68, 186, 192, 186, "#0B2545", 3], [192, 186, 192, 40, "#0B2545", 3], [288, 40, 288, 186, "#0B2545", 3], [288, 186, 412, 186, "#0B2545", 3], [412, 186, 412, 40, "#0B2545", 3]], "text": [["at the start", 130, 214, 16], ["after an hour", 350, 214, 16]]}),
+    ("s7u06s4f1", {"kind": "sciPeriodic", "plain": True, "title": "The zigzag line goes down like stairs from B to Te"}),
 ]:
     for i in ids.split(): FIGS[i] = f

@@ -16,10 +16,10 @@ let IX = null; const NEAR = new Map();
 function nearTo(k) {
   if (NEAR.has(k)) return NEAR.get(k);
   if (!IX) { IX = new Map(); vocab().forEach(w => less(w, w.length > 6 ? 2 : 1).forEach(x => { if (!IX.has(x)) IX.set(x, []); IX.get(x).push(w); })); }
-  const max = k.length > 8 ? 2 : 1, L = [...new Set([...less(k, max)].flatMap(x => IX.get(x) || []))].filter(w => stem(k) !== stem(w) && Math.abs(k.length - w.length) < 3 && G.lev(w, k) <= max); NEAR.set(k, L); return L;
+  const max = k.length > 8 ? 2 : 1, L = [...new Set([...less(k, max)].flatMap(x => IX.get(x) || []))].filter(w => stem(k) !== stem(w) && w + 's' !== k && k + 's' !== w && Math.abs(k.length - w.length) < 3 && G.lev(w, k) <= max); NEAR.set(k, L); return L;
 }
 export function addNear(P) {
-  if (!/^esl\d/.test(P.id)) return P;
+  if (!/^(?:esl\d|cp\d-esl)/.test(P.id)) return P;
   P.items.forEach(q => { const K = G.keyWords(q), near = q.strict ? [] : [...new Set(K.flatMap(nearTo))].filter(w => !K.includes(w)); if (near.length) q.near = near; });
   return P;
 }

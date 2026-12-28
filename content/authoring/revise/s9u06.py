@@ -40,7 +40,7 @@ NEW_PRAC = {
   ex("s9u06s2p22", "H", "O3", "Use the chart. Explain why copper in copper sulfate gave no temperature rise.",
      [("copper cannot displace itself / same metal", ["same|itself|cannot displace"]), ("no reaction, so no energy (heat) released", ["no reaction|no energy|no heat|nothing happens"])],
      "Copper is the same metal as in the compound, so it cannot displace itself. No reaction happens, so no heat is released and the temperature does not rise.", fig=GRID, skill="Data"),
-  mc("s9u06s2p23", "H", "O3", "Use the chart. What controls should be used to make the comparison fair?", "Same volume and concentration of copper sulfate and the same mass of each metal powder", [("Different volumes for each metal", "That is unfair."), ("Use larger pieces for less reactive metals", "Keep the mass and size the same."), ("Start at different temperatures", "Use the same starting temperature.")], fig=GRID),
+  mc("s9u06s2p23", "H", "O3", "Use the chart. What controls should be used to make the comparison fair?", "Same volume and concentration of copper sulfate, same mass of metal powder", [("Different volumes of copper sulfate for each metal, but the same mass of metal powder", "That is unfair."), ("Larger pieces of the less reactive metals, and the same volume of copper sulfate", "Keep the mass and size the same."), ("Different starting temperatures for each metal, but the same mass of metal powder", "Use the same starting temperature.")], fig=GRID),
  ],
 }
 NEW_ADV = {

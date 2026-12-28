@@ -1,5 +1,44 @@
 # -*- coding: utf-8 -*-
-"""Science Stage 3 Unit 5 – question pictures (Dec 2026); the shared primary rule is in sci_primary.py."""
-from science_figs.sci_primary import rule_for
-rule = rule_for(3, 5)
+"""Science Stage 3 Unit 5 – question pictures (Dec 2026). Every picture was read against its words on 27 Dec 2026 and this list is
+complete: a question that is not named here has no picture from the tool. The keyword rule of sci_primary.py does not run for this unit."""
 FIGS = {}
+for ids, f in [
+    ("p3u05s1p01 p3u05s1p07 p3u05v3Aq02 p3u05v3Aq21 p3u05v3Aq22 p3u05v3Bq02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@push", 122, 88, 124], ["@pull", 358, 88, 124]], "text": [["a push", 122, 176, 17], ["a pull", 358, 176, 17]]}),
+    ("p3u05s1p02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@clay", 240, 88, 132]], "text": [["play dough", 240, 176, 18]]}),
+    ("p3u05s1p03 p3u05s1p19 p3u05s1p20 p3u05s1a02 p3u05s1a03 p3u05v3Bq09 p3u05v3Bq10 p3u05v3Bq11 p3u05v3Bq12", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@forcemeter", 240, 88, 132]], "text": [["a forcemeter", 240, 176, 18]]}),
+    ("p3u05s1p05", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@throw", 240, 88, 132]], "text": [["throwing a ball", 240, 176, 18]]}),
+    ("p3u05s1p08", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@football", 240, 88, 132]], "text": [["a football", 240, 176, 18]]}),
+    ("p3u05s1p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@pull", 240, 88, 132]], "text": [["a pull", 240, 176, 18]]}),
+    ("p3u05s1p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@swing", 240, 88, 132]], "text": [["a swing", 240, 176, 18]]}),
+    ("p3u05s1a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@rope", 240, 88, 132]], "text": [["a rope", 240, 176, 18]]}),
+    ("p3u05s2p02 p3u05s2p06", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@gravity", 240, 88, 132]], "text": [["gravity", 240, 176, 18]]}),
+    ("p3u05s2p03 p3u05s2p04", {"kind": "sciCards", "cards": [{"icon": "planet", "t": "space"}]}),
+    ("p3u05s2p07 p3u05s2p08 p3u05v3Bq25", {"kind": "sciCards", "cards": [{"icon": "paper", "t": "paper"}]}),
+    ("p3u05s2p10", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@throw", 240, 88, 132]], "text": [["a ball thrown up", 240, 176, 18]]}),
+    ("p3u05s2p11", {"kind": "sciCards", "cards": [{"icon": "cup", "t": "a cup"}]}),
+    ("p3u05s2p19 p3u05s2p20", {"kind": "sciCards", "cards": [{"icon": "football", "t": "a ball"}, {"icon": "paper", "t": "paper"}]}),
+    ("p3u05s2a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@skydiving", 240, 88, 132]], "text": [["a parachute", 240, 176, 18]]}),
+    ("p3u05s2a02", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@globe", 240, 88, 132]], "text": [["the Earth", 240, 176, 18]]}),
+    ("p3u05s2a03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@jump", 240, 88, 132]], "text": [["a jump", 240, 176, 18]]}),
+    ("p3u05s3p02 v2_s3u05_5_3_03 p3u05s3p08 p3u05s3p11 p3u05s3p19 p3u05s3p20 p3u05v3Aq05", {"kind": "sciCards", "cards": [{"icon": "car", "t": "a car"}]}),
+    ("p3u05s3p03", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@hands", 240, 88, 132]], "text": [["your hands", 240, 176, 18]]}),
+    ("p3u05s3p04 p3u05v3Aq24", {"kind": "sciCards", "cards": [{"icon": "bike", "t": "a bicycle"}]}),
+    ("p3u05s3p06 p3u05v3Bq23", {"kind": "sciCards", "cards": [{"icon": "shoe", "t": "a shoe"}]}),
+    ("p3u05s3a01", {"kind": "sciCards", "cards": [{"icon": "bike", "t": "a racing bike"}]}),
+    ("p3u05s3a03", {"kind": "sciCards", "cards": [{"icon": "bike", "t": "a bike"}]}),
+    ("p3u05s4p01 v2_s3u05_5_4_04 p3u05s4a01 p3u05v3Aq25 p3u05v3Bq06 p3u05v3Bq22", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@magnet", 122, 88, 124], ["@magnet", 358, 88, 124]], "text": [["a magnet", 122, 176, 17], ["a magnet", 358, 176, 17]]}),
+    ("p3u05s4p02 p3u05s4p06 p3u05s4p11 p3u05s4a02 p3u05s4a03 p3u05s4h01 p3u05s5p01 v2_s3u05_5_5_05 p3u05s5p06 p3u05s5p08 p3u05s5p10 p3u05s5p19 p3u05s5a03 p3u05s5h01 p3u05v3Aq06 p3u05v3Aq08 p3u05v3Aq15 p3u05v3Aq16 p3u05v3Aq17 p3u05v3Aq23 p3u05v3Bq07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@magnet", 240, 88, 132]], "text": [["a magnet", 240, 176, 18]]}),
+    ("p3u05s4p04", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@compass", 240, 88, 132]], "text": [["a compass", 240, 176, 18]]}),
+    ("p3u05s4p08", {"kind": "sciCards", "cards": [{"icon": "fish", "t": "a fish"}]}),
+    ("p3u05s5p04", {"kind": "sciCards", "cards": [{"icon": "can", "t": "a steel can"}]}),
+    ("p3u05s5p07", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"], [60, 128, 360, 18, "#C98B4B"]], "lines": [[150, 60, 170, 122, "#8A94A6", 4], [210, 96, 258, 120, "#8A94A6", 4], [300, 56, 290, 122, "#8A94A6", 4], [340, 112, 392, 100, "#8A94A6", 4]], "ovals": [[148, 54, 9, 9, "#E5484D"], [203, 93, 9, 9, "#3B7DD8"], [301, 50, 9, 9, "#3FA34D"], [398, 99, 9, 9, "#F3BF69"]], "text": [["pins on the carpet", 240, 174, 16]]}),
+    ("p3u05s5p11", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "ovals": [[122, 86, 34, 34, "#222"], [122, 86, 31, 31, "#F3BF69"], [122, 86, 22, 22, "#222"], [122, 86, 19, 19, "#F4F7FB"], [316, 86, 25, 25, "#222"], [316, 86, 22, 22, "#8A94A6"], [316, 86, 13, 13, "#222"], [316, 86, 10, 10, "#F4F7FB"]], "lines": [[341, 86, 410, 86, "#222", 14], [402, 90, 402, 106, "#222", 12], [384, 90, 384, 102, "#222", 12], [343, 86, 408, 86, "#8A94A6", 9], [402, 88, 402, 104, "#8A94A6", 7], [384, 88, 384, 100, "#8A94A6", 7]], "text": [["a gold ring", 122, 174, 17], ["an iron key", 358, 174, 17]]}),
+    ("p3u05s5a01", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@robot", 240, 88, 132]], "text": [["toy parts", 240, 176, 18]]}),
+    ("p3u05v3Aq13 p3u05v3Aq14 p3u05v3Bq15 p3u05v3Bq16 p3u05v3Bq17", {"kind": "scene", "h": 200, "boxes": [[8, 8, 228, 184, "#F4F7FB", "#C9D4E3"], [244, 8, 228, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@magnet", 122, 88, 124], ["@paperclip", 358, 88, 124]], "text": [["a magnet", 122, 176, 17], ["a paper clip", 358, 176, 17]]}),
+    ("p3u05v3Aq18 p3u05v3Aq19 p3u05v3Aq20", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "lines": [[70, 60, 230, 146, "#8B5A2B", 9], [230, 146, 430, 146, "#8B5A2B", 9]], "ovals": [[96, 56, 14, 14, "#222"], [96, 56, 11.5, 11.5, "#3B7DD8"]], "text": [["a marble on a ramp", 240, 176, 16]]}),
+    ("p3u05v3Bq03", {"kind": "sciCards", "cards": [{"icon": "tree", "t": "a tree"}]}),
+    ("p3u05v3Bq08", {"kind": "sciCards", "cards": [{"icon": "can", "t": "a tin of beans"}]}),
+    ("p3u05v3Bq19", {"kind": "sciCards", "cards": [{"icon": "can", "t": "a can"}]}),
+    ("p3u05v3Bq21", {"kind": "scene", "h": 200, "boxes": [[8, 8, 464, 184, "#F4F7FB", "#C9D4E3"]], "art": [["@slide", 240, 88, 132]], "text": [["a slide", 240, 176, 18]]}),
+]:
+    for i in ids.split(): FIGS[i] = f

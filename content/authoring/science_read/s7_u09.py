@@ -142,7 +142,7 @@ READ["9.3"] = L(
                                      {"t": "Galvanising", "d": "a coat of zinc corrodes instead of the iron"}, {"t": "Stainless steel", "d": "chromium forms a protective surface layer"}], 4)),
     I("Real data: which treatment stops rust best?",
       "Four iron nails were left in damp air for two weeks, then the rust on each was weighed.",
-      fig={"kind": "barchart", "labels": ["no treatment", "oiled", "painted", "galvanised"], "values": [36, 14, 6, 1], "ymax": 40, "step": 10, "ylabel": "mass of rust (mg)", "xlabel": "treatment"},
+      fig={"kind": "barchart", "labels": ["no treatment", "oiled", "painted", "galvanised"], "values": [36, 14, 6, 1], "ymax": 36, "step": 2, "ylabel": "mass of rust (mg)", "xlabel": "treatment"},
       then=["Every treatment reduced rusting; **galvanising** worked best. Paint and oil work by keeping oxygen and water away from the iron surface."]),
     Y("How much less rust?",
       num("s7u09r31", "Use the chart. How many milligrams less rust formed on the painted nail than on the untreated nail?", 30, "Subtract the painted value from the untreated value.",

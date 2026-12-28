@@ -30,7 +30,7 @@ u.ex("r", "Explain why a leaf is boiled in ethanol before testing it for starch.
      "Ethanol removes the green chlorophyll, so the leaf turns pale and the iodine colour change can be seen clearly.", o="O2")
 u.mc("r", "Which is the word equation for photosynthesis?", "carbon dioxide + water → glucose + oxygen", ["glucose + oxygen → carbon dioxide + water", "oxygen + water → glucose + carbon dioxide", "glucose + water → carbon dioxide + oxygen"])
 u.mc("r", "Photosynthesis takes place in…", "chloroplasts", ["mitochondria", "the nucleus", "the cell wall"], o="O2")
-u.mc("r", "Why are leaves thin?", "So gases diffuse in and out quickly", [("To store more starch", "No."), ("To keep out light", "No."), ("To hold more water", "No.")], o="O2", d="H")
+u.mc("r", "Why are leaves thin?", "So gases diffuse in and out quickly", [("So they can store more starch in the day", "No."), ("So they keep most of the sunlight out", "No."), ("So they can hold more water for the plant", "No.")], o="O2", d="H")
 u.mc("r", "Why is the plant kept in the dark for 48 hours before the light experiment?", "To use up the starch already in its leaves", ["To make more chlorophyll", "To kill the plant", "To make the leaf thinner"], o="O2", d="VH")
 mcs("p", [
     ("Plants are called producers because they…", "make their own food", ["eat other plants", "break down dead matter", "only absorb food from soil"]),
@@ -73,7 +73,7 @@ u.ex("r", "Explain how transpiration helps move water up a plant.", [("water eva
 u.mc("r", "Without nitrates, a plant's leaves turn…", "pale or yellow", ["blue-black", "red", "darker green"])
 u.mc("r", "Water moves into root hair cells because…", "the soil has a higher water concentration than the cells", ["the cells have more water than the soil", "light pulls it in", "the xylem pushes it"], o="O4", d="H")
 u.mc("r", "Xylem vessels are…", "hollow tubes of dead cells with thick, stiff walls", ["living cells full of chlorophyll", "tiny holes in leaves", "root hairs"], o="O4", d="H")
-u.mc("r", "Why do farmers add fertilisers to fields?", "To replace mineral salts like nitrates that crops need", ["To kill insects", "To make the soil acidic", "To stop photosynthesis"], d="VH")
+u.mc("r", "Why do farmers add fertilisers to fields?", "To replace mineral salts that crops need", ["To kill the insects that eat the leaves of crops", "To make the soil acidic, so that weeds cannot grow", "To slow down photosynthesis, so that crops last longer"], d="VH")
 mcs("p", [
     ("Water is a raw material for…", "photosynthesis", ["respiration only", "digestion", "fertilisation"]),
     ("Seeds need water to…", "germinate", ["photosynthesise", "flower", "die"]),
@@ -97,7 +97,7 @@ u.tb("p", "A plant's mass was recorded as it lost water by transpiration. Comple
 u.ex("a", "Predict and explain what happens to the rate of transpiration on a hot, windy day.", [("rate increases", ["increase|faster|more"]), ("more evaporation in heat", ["heat|hot|evaporat"]), ("wind carries water vapour away", ["wind|carr|away"])],
      "Transpiration increases: heat makes water evaporate faster and wind carries water vapour away from the leaf, so more water leaves the stomata.", o="O4")
 u.nm("a", "A plant lost 18 g of water in 6 hours. What was the average rate of water loss?", 3, "g/h", o="O4")
-u.mc("a", "Why do plants with yellow leaves grow slowly?", "Without enough chlorophyll they photosynthesise less, so make less glucose", ["Yellow leaves make too much glucose", "Yellow leaves have more stomata", "They absorb too much water"], skill="Reasoning")
+u.mc("a", "Why do plants with yellow leaves grow slowly?", "They have too little chlorophyll to make much glucose", ["They make too much glucose, and this stops the roots growing", "They have more stomata than green leaves, so they lose more water", "They absorb too much water, so their cells cannot divide"], skill="Reasoning")
 u.mc("a", "A cut celery stalk is put in coloured water. After a few hours the colour appears in thin tubes in the stalk. These tubes are…", "xylem", ["stomata", "root hairs", "chloroplasts"], o="O4", skill="Evidence")
 u.stop("seeds need it to germinate", "Which is a use of water in a plant?", "A raw material for photosynthesis", ["Making magnesium", "Absorbing light", "Making iodine"])
 u.stop("so farmers add fertilisers", "Nitrates are used to make…", "proteins and chlorophyll", ["starch only", "oxygen", "xylem walls"])

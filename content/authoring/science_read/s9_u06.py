@@ -72,7 +72,7 @@ READ["6.2"] = L(
       fig=CARD("Displacement at work", [{"icon": "flame", "t": "Thermite welding", "d": "aluminium + iron oxide → aluminium oxide + molten iron, welding rails"},
                                         {"icon": "factory", "t": "Mine waste", "d": "scrap iron displaces copper from waste solutions"},
                                         {"icon": "bottle", "t": "Cleaning water", "d": "a reactive metal displaces toxic metals so they can be removed"},
-                                        {"icon": "heart", "t": "Gold jewellery", "d": "gold is so unreactive it is not displaced or attacked"}], 4)),
+                                        {"icon": "ring", "t": "Gold jewellery", "d": "gold is so unreactive it is not displaced or attacked"}], 4)),
     Y("Thermite",
       mcq("s9u06r22", "In thermite welding, why does aluminium react with iron oxide?",
           [("Aluminium is more reactive than iron, so it takes the oxygen.", True, "Yes – it displaces the iron."), ("Iron is more reactive than aluminium.", False, "Aluminium is higher in the series."),

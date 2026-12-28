@@ -18,3 +18,12 @@ test('what an older iPad or an iPhone does not have is asked for first: roundRec
   const app = fs.readFileSync(W + 'app.js', 'utf8'), n = r => (app.match(r) || []).length;
   assert.equal(n(/\.roundRect\(/g), n(/if \(g\.roundRect\)/g)); assert.equal(n(/: ov\.requestFullscreen\(\)/g), n(/ov\.requestFullscreen && el\(/g));
 });
+test('on a phone no box to write in or choose from has letters under 16 px: an iPhone enlarges the page when it is tapped (IOS-BOX-01)', () => {
+  const css = fs.readFileSync(W + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), phone = css.match(/\{(input,select,textarea,[^{}]*)\{font-size:max\(16px,1em\)\}/)[1].split(',');
+  const bad = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , b]) => /font:inherit/.test(b) || +(/font(?:-size)?:[^;]*?([\d.]+)px/.exec(b) || [, 16])[1] < 16).flatMap(m => m[1].trim().split(',')).map(x => x.trim()).filter(x => /(^|[\s>.\w\]])(input|select|textarea)(\[[^\]]*\])?$/.test(x) && !/^\.adrm /.test(x) && !phone.includes(x));
+  assert.deepEqual(bad, []);
+});
+test('sheets of paper: drawn smaller on a phone without zoom, less than 297 mm high in print, whole questions in Safari (A4-ZOOM-01, A4-BLANK-01, PRINT-SAFARI-01)', () => {
+  const css = fs.readFileSync(W + 'styles.css', 'utf8'), docs = fs.readFileSync(W + 'docs.js', 'utf8');
+  assert.doesNotMatch(css, /\.a4\{[^}]*zoom:/); for (const t of [css, docs]) assert.match(t, /height:296\.8mm/); assert.match(css, /@supports \(hanging-punctuation:first\)\{@media print\{body\.pc-print \.pcsheet,[^}]*display:block/);
+});

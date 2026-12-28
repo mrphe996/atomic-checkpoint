@@ -93,7 +93,7 @@
           const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },
             artPic(q.options[oi].e), el('span', { class: 'pt' }, q.options[oi].t))
             : el('button', { class: 'opt', type: 'button', 'aria-pressed': 'false', 'data-oi': oi },
-            el('span', { class: 'key' }, String.fromCharCode(65 + k)), el('span', { class: 'ot' }, q.options[oi].t));
+            el('span', { class: 'key' }, String.fromCharCode(65 + k)), q.options[oi].t === String.fromCharCode(65 + k) ? null : el('span', { class: 'ot' }, q.options[oi].t));   // "A" for a picture called A is said once
           const sync = () => { const on = multi ? resp.includes(oi) : resp === oi; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); };
           b.onclick = () => { if (multi) { resp = resp.includes(oi) ? resp.filter(x => x !== oi) : resp.concat(oi); } else resp = oi; list.querySelectorAll('.opt').forEach(x => x._sync()); changed(); };
           b._sync = sync; sync(); list.append(b);
@@ -485,11 +485,11 @@
       if ((q.says || q.type === 'explain' && q.follow) && g.answered && rec.typed == null) rec.typed = api.get();   // the first answer in the learner's own words stays in the record, whatever is typed or chosen later
       if (g.ask) { rec.resp = api.get(); askWhy(g.sure); return; }
       // paragraph answers: the server marks them against the mark scheme with AI (live site); keywords otherwise
-      // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI
+      // explain: only an answer of a sentence or more that the keywords did not credit goes to the AI; the server's own key words are no second opinion (SERVER-WORDS-01)
       const aiWorth = picks || q.says ? false : q.type === 'para' ? g.answered !== false && !g.short : q.type === 'explain' && !g.ok && String(api.get() || '').trim().split(/\s+/).length >= 6;
       if (aiWorth && QE.aiMark) {
         checkBtn.disabled = true; const t0 = checkBtn.textContent; checkBtn.textContent = 'Marking…';
-        try { const r = await QE.aiMark(q, api.get()); if (r && Array.isArray(r.hits)) g = Object.assign({}, g, r, { answered: true }); } catch (e) { /* keyword mark stands */ }
+        try { const r = await QE.aiMark(q, api.get()); if (r && Array.isArray(r.hits) && (q.type === 'para' || r.via === 'ai')) g = Object.assign({}, g, r, { answered: true }); } catch (e) { /* keyword mark stands */ }
         checkBtn.disabled = false; checkBtn.textContent = t0;
       }
       if (!g.answered) { fb.className = 'fb warn'; fb.textContent = g.fb[0] || 'Please answer first.'; return; }

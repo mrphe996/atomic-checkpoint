@@ -85,26 +85,24 @@ DROP = {
  "3.3": ["s33p02", "s33p10", "s33p13", "s33p12", "s33p17"],   # repeats of s33r3, s33r5/s33p18, s33r6, s33r7
  "3.4": ["s34p17", "s34p15", "s34p04", "s34p14"],     # repeats of s34r4/s34p11, s34r5, s34r6
 }
-FOV = {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 10, "label": "Objective lens magnification (×)"}, "y": {"min": 0, "max": 5, "step": 1, "label": "Width of field of view (mm)"},
-       "series": [{"pts": [[4, 4.5], [10, 1.8], [40, 0.45]]}]}
+FOV = {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 2, "label": "Objective lens magnification (×)"}, "y": {"min": 0, "max": 5, "step": 0.2, "label": "Width of field of view (mm)"}, "series": [{"pts": [[4, 4.5], [10, 1.8], [40, 0.45]]}]}
 STAINBARS = {"kind": "barchart", "labels": ["no stain", "iodine (1 drop)", "iodine (2 drops)"], "values": [3, 17, 18], "ymax": 20, "step": 5, "ylabel": "Cells seen clearly in one view", "xlabel": "Onion slide"}
-ALT = {"kind": "linegraph", "x": {"min": 0, "max": 4, "step": 1, "label": "Height above sea level (km)"}, "y": {"min": 4.5, "max": 6.5, "step": 0.5, "label": "Red blood cells (millions per mm³)"},
-       "series": [{"pts": [[0, 5.0], [1, 5.2], [2, 5.5], [3, 5.9], [4, 6.3]]}]}
+ALT = {"kind": "linegraph", "x": {"min": 0, "max": 4, "step": 1, "label": "Height above sea level (km)"}, "y": {"min": 4.8, "max": 6.4, "step": 0.1, "label": "Red blood cells (millions per mm³)"}, "series": [{"pts": [[0, 5], [1, 5.2], [2, 5.5], [3, 5.9], [4, 6.3]]}]}
 NEW_PRAC = {
  "3.1": [
   mcq("s31p21", "The diagram shows three views down a microscope at an onion slide. View B is bright but blurred. What should the student do next?", [
-      O("Slowly turn the focusing knob (coarse at low power) until the cells are sharp", True, "Bright but blurred = enough light, not in focus."),
-      O("Open the diaphragm more", False, "That fixes a DARK view (A), not a blurred one."),
-      O("Change straight to the highest-power lens", False, "Always focus at low power first."),
-      O("Add another drop of water", False, "Water does not sharpen the image.")], "H", "O4", "Figure", fig={"kind": "microviews"},
+      O("Slowly turn the focusing knob until the cells are sharp", True, "Bright but blurred = enough light, not in focus."),
+      O("Open the diaphragm more to let in extra light", False, "That fixes a DARK view (A), not a blurred one."),
+      O("Change straight to the highest-power lens to see the cells better", False, "Always focus at low power first."),
+      O("Add another drop of water to make the cells clear", False, "Water does not sharpen the image.")], "H", "O4", "Figure", fig={"kind": "microviews"},
       hint="Is the problem too little light, or a picture that is not sharp?", reason="A = too little light (open the diaphragm / check the light). B = light is fine but the image is not focused → focus. C = in focus."),
   num("s31p22", "The graph shows how wide the field of view (the circle you see) is for three objective lenses. Read the graph: how wide is the field of view with the ×10 objective?", 1.8, "mm", "H", "O4", "Data", tol=0.1, units=["mm"], fig=FOV,
       hint="Find 10 on the x-axis, go up to the line, then across.", reason="At ×10 the point is at 1.8 mm. Higher magnification → smaller field of view, so you see fewer cells but in more detail."),
   mcq("s31p23", "Use the same graph. A student changes from the ×10 to the ×40 objective. What happens to what she sees?", [
-      O("She sees a smaller area, so fewer cells, but each looks bigger", True, "The field narrows from 1.8 mm to 0.45 mm."),
-      O("She sees a bigger area with more cells", False, "The graph goes DOWN as magnification goes up."),
-      O("Nothing changes except the brightness", False, "The width of the view changes a lot."),
-      O("The cells become smaller", False, "Higher magnification makes the image bigger.")], "H", "O4", "Data", fig=FOV),
+      O("She sees a smaller area with fewer cells, but they look bigger", True, "The field narrows from 1.8 mm to 0.45 mm."),
+      O("She sees a bigger area with more cells, and each one looks bigger", False, "The graph goes DOWN as magnification goes up."),
+      O("She sees the same area and the same cells, but the view is darker", False, "The width of the view changes a lot."),
+      O("She sees the same area, but each cell looks smaller", False, "Higher magnification makes the image bigger.")], "H", "O4", "Data", fig=FOV),
   explain("s31p24", "Kofi's onion slide shows lots of round black-edged circles instead of cells. His teacher says they are air bubbles. Explain how they got there and how Kofi can avoid them next time.", [
       ("The coverslip was lowered too quickly / flat, trapping air", ["(coverslip|cover slip).*(quick|fast|flat|drop)", "trap.*air", "air.*trap"]),
       ("Lower the coverslip slowly at an angle (e.g. with a mounted needle)", ["slow", "angle", "needle|tilt|edge"])],
@@ -179,10 +177,10 @@ NEW_ADV = {
  ],
  "3.2": [
   mcq("s32a5", ADV + "A student claims: 'Plant cells make their own food by photosynthesis, so they do not need mitochondria.' Which reply is BEST?", [
-      O("Wrong – plant cells must still release energy from food, and this happens in mitochondria, day and night, even in roots", True, "Photosynthesis MAKES food; respiration in mitochondria RELEASES its energy."),
-      O("Right – chloroplasts do the job of mitochondria in plants", False, "Chloroplasts make food; they do not release energy from it."),
-      O("Right – only animal cells move, so only they need energy", False, "All living cells need energy for their life processes."),
-      O("Wrong – but only leaf cells have mitochondria", False, "Root cells have no chloroplasts but do have mitochondria.")], "VH", "O6", "Reasoning",
+      O("Wrong – plant cells also need mitochondria to release energy from food", True, "Photosynthesis MAKES food; respiration in mitochondria RELEASES its energy."),
+      O("Right – chloroplasts make the food and also release the energy from it", False, "Chloroplasts make food; they do not release energy from it."),
+      O("Right – animal cells move, so they need energy, but plant cells do not", False, "All living cells need energy for their life processes."),
+      O("Wrong – leaf cells do need mitochondria, but root cells can live without them", False, "Root cells have no chloroplasts but do have mitochondria.")], "VH", "O6", "Reasoning",
       reason="Making food (photosynthesis, chloroplasts) and releasing energy from food (respiration, mitochondria) are different jobs. Every plant cell needs energy, so every plant cell has mitochondria.", src=src("SRC8")),
  ],
  "3.3": [
@@ -191,23 +189,23 @@ NEW_ADV = {
         [["1", "6", "1", B(6)], ["2", B(24), "8", B(3)], ["3", "54", B(27), "2"]], "VH", "O8", "Data",
         reason="2 µm: 6 × 2 × 2 = 24; 24 ÷ 8 = 3. 3 µm: 3 × 3 × 3 = 27. As the cube gets bigger, surface area ÷ volume gets SMALLER.", src=src("SRC7")),
   mcq("s33a6", ADV + "Use your table. Why do cells that need to take in a lot of substances (like root hair cells) have long, thin shapes instead of being large and round?", [
-      O("A long, thin shape keeps the surface large compared with the volume, so substances can get in fast enough", True, "Large and round → small surface for its volume."),
-      O("A large round cell would have too much surface area", False, "The table shows the opposite: bigger cubes have LESS surface for their volume."),
-      O("Long cells have more nuclei", False, "Shape, not number of nuclei, is the point here."),
-      O("Round cells cannot have cell walls", False, "Not true, and not related to surface area.")], "VH", "O8", "Reasoning", src=src("SRC7")),
+      O("A long, thin shape has a larger surface for the same volume", True, "Large and round → small surface for its volume."),
+      O("A large round cell has too much surface for its volume and loses water", False, "The table shows the opposite: bigger cubes have LESS surface for their volume."),
+      O("A long, thin cell has room for more nuclei, which take in substances", False, "Shape, not number of nuclei, is the point here."),
+      O("A round cell cannot have a cell wall, which lets substances in quickly", False, "Not true, and not related to surface area.")], "VH", "O8", "Reasoning", src=src("SRC7")),
   mcq("s33a7", ADV + "Unfamiliar cell: a guard cell sits in pairs around a pore on the underside of a leaf. The pair can change shape to open or close the pore. Guard cells have chloroplasts. What is their most likely job?", [
-      O("Controlling how much gas (and water vapour) passes in and out of the leaf", True, "Opening and closing the pore controls gas exchange."),
-      O("Absorbing water from the soil", False, "That is the root hair cell – guard cells are on the leaf."),
-      O("Carrying electrical signals", False, "That is a neurone."),
-      O("Sweeping mucus", False, "That is a ciliated cell (in animals).")], "VH", "O8", "Reasoning",
+      O("Controlling how much gas passes in and out", True, "Opening and closing the pore controls gas exchange."),
+      O("Absorbing water and mineral salts from the soil", False, "That is the root hair cell – guard cells are on the leaf."),
+      O("Carrying electrical signals from the leaf to the stem", False, "That is a neurone."),
+      O("Sweeping mucus and dust out of the pores of the leaf", False, "That is a ciliated cell (in animals).")], "VH", "O8", "Reasoning",
       reason="Use structure → function: position (around a pore) + ability to change shape → they control the opening.", src=src("SRC10")),
  ],
  "3.4": [
   mcq("s34a5", ADV + "A flatworm is very thin and flat and has no blood or heart. An earthworm is thick and round, and has blood vessels and hearts. What is the BEST explanation?", [
-      O("In a thin animal every cell is close to the surface, so substances reach it without a transport system; a thick animal needs one", True, "Large, thick bodies need organ systems to carry materials to cells deep inside."),
-      O("Flatworms do not need oxygen", False, "All their cells need oxygen; it simply reaches them through the thin body."),
-      O("Earthworms are animals, but flatworms are plants", False, "Both are animals."),
-      O("Flatworms have no cells deep inside them because they have no tissues", False, "Flatworms do have tissues; they are just thin.")], "VH", "O9", "Reasoning", src=src("SRC9")),
+      O("Every cell of a flatworm is near the surface, so it needs no blood", True, "Large, thick bodies need organ systems to carry materials to cells deep inside."),
+      O("Flatworms do not need oxygen or food in their cells, so they need no blood", False, "All their cells need oxygen; it simply reaches them through the thin body."),
+      O("Earthworms are animals with blood, but flatworms are plants, which have none", False, "Both are animals."),
+      O("Flatworms have no tissues, so there are no cells inside them that need blood", False, "Flatworms do have tissues; they are just thin.")], "VH", "O9", "Reasoning", src=src("SRC9")),
  ],
 }
 

@@ -24,26 +24,26 @@ u.ms("r", "Select ALL the things a galaxy contains.", ["Stars", "Planetary syste
 u.tb("r", "Light travels about 9.5 million million km in one year. Complete the table.", ["Distance (light years)", "Distance (million million km)"], [["1", "9.5"], ["10", B(95)]])
 u.ex("r", "Explain why looking at the night sky is like looking back in time.", [("starlight takes time / years to reach us", ["years|time|takes"]), ("we see stars as they were when the light left", ["as they were|in the past|left"])],
      "Light from stars takes years to travel to Earth, so we see each star as it was when the light left it, not as it is now.")
-u.mc("r", "The Milky Way is…", "our home galaxy, a spiral of hundreds of billions of stars", [("a single star", "No."), ("a planet", "No."), ("a comet", "No.")])
+u.mc("r", "The Milky Way is…", "our home galaxy, a spiral of billions of stars", [("a single star, the brightest one in the night sky", "No."), ("a planet with rings, far away from the Sun", "No."), ("a comet with a long tail of ice and dust", "No.")])
 u.mc("r", "Where is the Sun in the Milky Way?", "On one of the spiral arms", [("At the exact centre", "No, about 27 000 light years out."), ("Outside the galaxy", "No."), ("In Andromeda", "No.")], d="H")
-u.mc("r", "Why is stellar dust important?", "It is the building block of new planetary systems.", ["It makes stars brighter.", "It is made of skin and hair.", "It causes light pollution."], d="H")
+u.mc("r", "Why is stellar dust important?", "It is the building block of new planetary systems.", ["It makes stars brighter, so we can see them better.", "It is made of skin and hair, so it shows there is life.", "It causes light pollution in the night sky."], d="H")
 u.mc("r", "Galaxies on an inflating balloon model all move apart. This shows that the Universe is…", "expanding", ["shrinking", "standing still", "flat"], d="VH")
 for p, r, w in [
-    ("The Universe is…", "everything: all space, time, matter and energy", ["just the Solar System", "only the Milky Way", "only stars"]),
+    ("The Universe is…", "all of space, time, matter and energy", ["just the Sun, the planets and their moons", "the Milky Way and nothing else", "all the stars, but not the planets"]),
     ("A galaxy is…", "a huge group of stars, gas and dust held by gravity", ["one star", "one planet", "a moon"]),
     ("Light pollution…", "hides the stars", ["makes stars brighter", "makes new stars", "removes clouds"]),
     ("Our nearest major neighbour galaxy is…", "Andromeda", ["the Sun", "Mars", "the Moon"]),
     ("The Local Group is held together by…", "gravity", ["magnetism", "wind", "friction"]),
     ("How many galaxies are there?", "trillions", ["eight", "one", "about fifty"]),
     ("An elliptical galaxy is shaped like…", "a rugby ball", ["a pinwheel", "a lens", "nothing in particular"]),
-    ("A lenticular galaxy is…", "lens-shaped with a bulge", ["oval", "spiral", "shapeless"]),
+    ("A lenticular galaxy is…", "lens-shaped with a bulge", ["oval-shaped like a rugby ball", "spiral-shaped with long arms", "shapeless with no clear edge"]),
     ("An irregular galaxy…", "has no defined shape", ["has arms", "is lens-shaped", "is round"]),
     ("Stellar dust is made of tiny specks of…", "ice, carbon, silicon and metals", ["skin and hair", "water only", "sand only"]),
     ("Stellar dust affects astronomers because it…", "blocks their view", ["makes noise", "heats telescopes", "creates moons"]),
     ("A light year is a measure of…", "distance", ["time", "brightness", "mass"]),
     ("Andromeda will reach the Milky Way in about…", "four billion years", ["four years", "forty years", "four hundred years"]),
     ("The Sun is about … light years from the centre of the Milky Way.", "27 000", ["27", "2.7 million", "270"]),
-    ("A star is…", "luminous – it gives out its own light", ["non-luminous", "a planet", "a moon"]),
+    ("A star is…", "luminous – it makes its own light", ["non-luminous – it reflects sunlight", "a planet that is very far away", "a moon of another planet"]),
 ]:
     u.mc("p", p, r, w)
 u.mt("p", "Match the term to its meaning.", [("Universe", "everything that exists"), ("Galaxy", "billions of stars held by gravity"), ("Light year", "distance light travels in a year")])
@@ -52,8 +52,8 @@ u.gd("p", "True or false?", "Answer", [("The Milky Way is a spiral galaxy", "Tru
 u.ex("a", "* Advanced. A star is 100 light years away. Explain what this tells you about the light we see from it now.", [("light left 100 years ago", ["100 years"]), ("we see the star as it was then", ["as it was|past|then"]), ("it may have changed since", ["changed|may not|no longer"])],
      "The light left the star 100 years ago, so we see it as it was then. The star may have changed since, or might not exist in the same form now.")
 u.nm("a", "Light travels about 9.5 million million km in a year. How many million million km is 4 light years?", 38, "million million km")
-u.mc("a", "Why do astronomers see more stars in deserts and on mountains?", "There is less light pollution and less air to look through.", ["They are closer to the stars.", "Stars only shine there.", "There is more stellar dust."], skill="Reasoning")
-u.mc("a", "In the balloon model, what do the dots and the balloon's surface represent?", "Dots are galaxies; the stretching surface is expanding space.", ["Dots are planets; the balloon is the Sun.", "Dots are moons; the balloon is Earth.", "Dots are comets; the balloon is a nebula."], skill="Models")
+u.mc("a", "Why do astronomers see more stars in deserts and on mountains?", "There is less light pollution and less air to look through.", ["They are much closer to the stars there, so the stars look bigger.", "Stars shine there, but they do not shine over towns and cities.", "There is more stellar dust there to reflect the light."], skill="Reasoning")
+u.mc("a", "In the balloon model, what do the dots and the balloon's surface represent?", "The dots are galaxies and the surface is expanding space.", ["The dots are planets and the surface is the hot gas of the Sun.", "The dots are moons and the surface is the Earth.", "The dots are comets and the surface is a cloud of gas."], skill="Models")
 u.stop("light pollution is hiding the stars", "Why can starlight show us cosmic history?", "Starlight takes years to reach us", ["Stars are very small", "Stars move fast", "Stars are made of dust"])
 u.stop("about 27 thousand light years from the centre", "The Milky Way is a…", "spiral galaxy", ["planet", "comet", "elliptical galaxy"])
 u.stop("Irregular galaxies have no defined shape", "Which is NOT a galaxy shape?", "Triangular", ["Spiral", "Elliptical", "Irregular"])
@@ -65,9 +65,9 @@ u.od("r", "Order the stages in the formation of the Solar System.", ["A nebula o
 u.gd("r", "Which object is described?", "Object", [("Leftover rock, mostly between Mars and Jupiter", "Asteroid"), ("Ice, dust and rock on a long, thin orbit", "Comet"), ("Rounded but smaller than a planet", "Dwarf planet")])
 u.ex("r", "Explain why a comet's tail always points away from the Sun.", [("ice turns to gas near the Sun", ["gas|ice|melt|heat"]), ("dust released", ["dust"]), ("Sun's radiation pushes it away", ["push|radiation|solar wind"])],
      "Near the Sun the comet's ice turns to gas, releasing dust. The Sun's radiation pushes this dust away, so the tail always points away from the Sun.", o="O3")
-u.mc("r", "A planetary system is…", "one star and all the objects held in orbit around it by gravity", [("a group of galaxies", "No."), ("only planets", "No."), ("a cloud of gas", "That is a nebula.")])
+u.mc("r", "A planetary system is…", "one star and all the objects that orbit it", [("a group of galaxies held together by gravity", "No."), ("a set of planets without a star or moons", "No."), ("a cloud of gas and dust between the stars", "That is a nebula.")])
 u.mc("r", "The Solar System formed about…", "4.6 billion years ago", ["4.6 thousand years ago", "4.6 million years ago", "46 years ago"], d="H")
-u.mc("r", "Why do planets shine with a steady light rather than twinkling?", "They reflect sunlight and are much closer than stars", [("They give out their own light", "No – they are non-luminous."), ("They are hotter than stars", "No."), ("They are made of gas", "No.")], d="H")
+u.mc("r", "Why do planets shine with a steady light rather than twinkling?", "They are much closer to us than the stars are", [("They give out their own light, which stays the same", "No – they are non-luminous."), ("They are hotter than stars, so they shine more steadily", "No."), ("They are made of gas, which spreads the light out evenly", "No.")], d="H")
 u.mc("r", "Why didn't the asteroids between Mars and Jupiter form a planet?", "Jupiter's strong gravity stopped them joining together", [("They were too hot", "No."), ("They are made of ice", "No."), ("The Sun pushed them away", "No.")], o="O3", d="VH")
 for p, r, w, o in [
     ("The Sun is at the centre of the…", "Solar System", ["Milky Way", "Kuiper Belt", "asteroid belt"], "O2"),
@@ -75,9 +75,9 @@ for p, r, w, o in [
     ("Planets orbit the Sun in…", "elliptical paths", ["straight lines", "squares", "random paths"], "O2"),
     ("Which planets have no moons?", "Mercury and Venus", ["Earth and Mars", "Jupiter and Saturn", "Uranus and Neptune"], "O2"),
     ("Planets around other stars are called…", "exoplanets", ["asteroids", "comets", "nebulae"], "O2"),
-    ("A nebula is…", "a giant cloud of gas and dust", ["a type of planet", "a comet tail", "a moon"], "O2"),
-    ("A protostar is…", "a hot young star forming at the centre of a spinning cloud", ["a dead planet", "an asteroid", "a moon"], "O2"),
-    ("Protoplanets formed when…", "dust and rock stuck together", ["stars exploded", "comets melted", "moons collided"], "O2"),
+    ("A nebula is…", "a giant cloud of gas and dust", ["a planet made of gas and dust", "the tail of a comet near the Sun", "a moon without a planet"], "O2"),
+    ("A protostar is…", "a young star forming in a spinning cloud", ["an old star that has run out of fuel", "an asteroid burning brightly near the Sun", "a small moon of a young planet"], "O2"),
+    ("Protoplanets formed when…", "dust and rock stuck together", ["giant stars exploded into pieces", "comets melted near the Sun", "two moons collided and joined up"], "O2"),
     ("Pluto was reclassified as a dwarf planet in…", "2006", ["1906", "1996", "2016"], "O2"),
     ("The Kuiper Belt lies…", "beyond Neptune", ["between Earth and Mars", "inside the Sun", "between Mercury and Venus"], "O2"),
     ("Most asteroids orbit…", "between Mars and Jupiter", ["inside Mercury's orbit", "around the Moon", "beyond the Kuiper Belt"], "O3"),
@@ -108,7 +108,7 @@ u.tb("r", "The magnetic North pole moves about 10 km per year. Complete the tabl
 u.ex("r", "Explain why Earth's magnetic field is important for life.", [("deflects the solar wind", ["deflect|solar wind|charged"]), ("protects the atmosphere from being stripped away", ["atmosphere|strip"]), ("protects living things from harm", ["life|harm|protect"])],
      "The magnetic field deflects the solar wind, which could otherwise strip away our atmosphere and harm living things.")
 u.mc("r", "Earth's inner core is…", "solid", ["liquid", "gas", "empty"])
-u.mc("r", "Earth's magnetic field is produced by…", "moving molten metal in the outer core", ["the Moon", "the solar wind", "the oceans"], d="H")
+u.mc("r", "Earth's magnetic field is produced by…", "moving molten metal in the outer core", ["the pull of the Moon on the Earth's core", "the solar wind when it reaches the Earth", "salt water moving in the oceans"], d="H")
 u.mc("r", "Is the magnetic North pole at the geographic North Pole?", "No, it is in a different place and slowly wanders", ["Yes, exactly", "It is at the South Pole", "It is at the equator"], d="H")
 u.mc("r", "Auroras are caused when…", "solar wind particles collide with atoms in the atmosphere", ["the Moon reflects light", "volcanoes erupt", "clouds freeze"], d="VH")
 for p, r, w in [
@@ -124,9 +124,9 @@ for p, r, w in [
     ("Electric currents in the core are caused by…", "moving molten metal", ["rainfall", "the Moon's light", "earthquakes on the surface"]),
     ("Auroras are seen most near…", "the poles", ["the equator", "deserts only", "the Moon"]),
     ("The field around Earth is similar to that of a…", "bar magnet", ["horseshoe without poles", "battery", "wire with no current"]),
-    ("Charged particles from the Sun are deflected by…", "Earth's magnetic field", ["the oceans", "mountains", "clouds"]),
+    ("Charged particles from the Sun are deflected by…", "Earth's magnetic field", ["the water in the oceans", "the pull of Earth's gravity", "thick clouds in the air"]),
     ("The layer of Earth that is liquid metal is the…", "outer core", ["crust", "inner core", "atmosphere"]),
-    ("The magnetic field protects…", "living things and the atmosphere", ["only the Moon", "only satellites", "nothing"]),
+    ("The magnetic field protects…", "the atmosphere and life", ["the Moon and the other planets", "satellites but not living things", "nothing at all on the Earth"]),
 ]:
     u.mc("p", p, r, w)
 u.ms("p", "Select ALL the effects of the solar wind.", ["Auroras", "Could harm life without a magnetic field", "Could strip the atmosphere without a magnetic field"], ["Making the Moon shine", "Causing tides"])

@@ -12,7 +12,7 @@ W = [
    ('the lower the average density compared with water, the higher an object floats.', 'the lower the average density compared with water, the smaller the part of the hull that is under water.')]),   # "higher" did not say what is compared
  ('stage9-unit09', 's9u09s3n12', [('pours sand into it through a small hole.', 'pours sand into it through a small hole and then seals the hole.')]),   # an open hole lets water in
  # blood groups (Codex S35, 24 Dec 2026): "safely to anyone" was said of whole blood; it is about red cells and the ABO and Rh groups, and the blood is still checked
- ('stage8-unit02', 's8u02s3r07', [('It can be given safely to anyone.', 'Doctors can use its red cells before they know the patient\'s blood group.'),
+ ('stage8-unit02', 's8u02s3r07', [('It can be given safely to anyone.', 'Its red cells can be used before the patient\'s group is known.'),
    ("O negative red cells can be given safely to anyone (universal donor), so they are used in emergencies before the patient's group is known.", "O negative is the universal donor of red cells: they may be used in an emergency, before the patient's group is known. The blood is still checked.")]),
  ('stage8-unit02', 's8u02s3p18', [('Match the blood group to its special role.', 'Match the blood group to its special role when red cells are given.'), ('"universal donor"', '"universal red cell donor"'), ('"universal recipient"', '"universal red cell recipient"'),
    ('O negative = universal donor (can give to anyone); AB positive = universal recipient (can receive any group).', 'For red cells and the ABO and Rh groups: O negative = universal donor, AB positive = universal recipient. The blood is still checked before it is given.')]),

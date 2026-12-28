@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="221" viewBox="0 0 202 221" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="202" height="221" fill="#fff"/>
+<g transform="translate(-236.2 4.0)">
+<path d="M 337.5 27.0 L 270.0 193.5 L 405.0 193.5 Z" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="270.0" y1="193.5" x2="376.0" y2="121.9" stroke="#222222" stroke-width="1.68" stroke-dasharray="7 6"/>
+<text x="337.5" y="21.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="253.5" y="202.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<text x="421.5" y="202.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">C</text>
+<text x="391.5" y="121.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">D</text>
+<text x="337.5" y="84.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">44°</text>
+</g>
+</svg>

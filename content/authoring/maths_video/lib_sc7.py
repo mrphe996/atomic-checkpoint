@@ -101,7 +101,7 @@ def seasons():
         return (f'<circle cx="{x}" cy="190" r="56" fill="#3A8FD9" {SW3}/><path d="M{x - dx * 0.8} 120L{x + dx * 0.8} 260" stroke="{INK}" stroke-width="4" stroke-dasharray="8 6"/>'
                 f'{label(x, 290, lab, size=18)}')
     out = (f'<ellipse cx="320" cy="190" rx="250" ry="60" fill="none" stroke="{GREY}" stroke-width="3" stroke-dasharray="10 8"/><circle cx="320" cy="190" r="44" fill="{YEL}" {SW3}/>'
-           f'<g data-p="e1">{earth(90, "summer in the north", False)}</g><g data-p="e2">{earth(550, "winter in the north", False)}</g>')
+           f'<g data-p="e1">{earth(90, "summer in the north", True)}</g><g data-p="e2">{earth(550, "winter in the north", True)}</g>')
     return svg(640, 310, out)
 
 

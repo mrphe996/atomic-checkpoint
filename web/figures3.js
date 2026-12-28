@@ -30,13 +30,13 @@
   F.shape = (o) => {
     // o.ext = { side: [i, j], v: 'D', ang: 'x' }: side i→j carried on past j to a point D, with the exterior angle at j marked outside the shape
     // o.hl = vertex index: that angle drawn thick in red (to show which angle a learner has found)
-    const pts = o.pts || [[0, 0], [4, 0], [0, 3]], n = pts.length;
+    const pts = o.pts || [[0, 0], [4, 0], [0, 3]], n = pts.length, wd = o.words || 1;   // wd: how much larger the words are drawn (F.row)
     const ex = o.ext && (() => { const [i, j] = o.ext.side, a = pts[i], b = pts[j], k = o.ext.k != null ? o.ext.k : [(j + 1) % n, (j + n - 1) % n].find(t => t !== i); return { j, k, d: [b[0] + (b[0] - a[0]) * 0.55, b[1] + (b[1] - a[1]) * 0.55] }; })();
-    const map = fit(ex ? pts.concat([ex.d]) : pts, o.box || (o.note ? [70, 36, 410, 252] : [70, 40, 410, 280])), P = pts.map(map);
+    const map = fit(ex ? pts.concat([ex.d]) : pts, o.box || (o.note ? [70, 36, 410, 252] : wd > 1 && (o.s || []).some(Boolean) ? [104, 52, 376, 268] : [70, 40, 410, 280])), P = pts.map(map);
     const cx = P.reduce((a, p) => a + p[0], 0) / n, cy = P.reduce((a, p) => a + p[1], 0) / n;
     const inside = q => { let c = false; for (let i = 0, j = n - 1; i < n; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > q[1]) !== (yj > q[1]) && q[0] < (xj - xi) * (q[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
     let s = `<polygon points="${P.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${o.fill || FILL}" stroke="${INK}" stroke-width="2.4"/>`;
-    (o.s || []).forEach((lab, i) => { if (!lab) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl; if (inside([mx + nx * 6, my + ny * 6])) { nx = -nx; ny = -ny; } const hw = String(lab).length * 4.4, off = 10 + hw * Math.abs(nx) + 9 * Math.abs(ny); s += T(Math.min(476 - hw, Math.max(4 + hw, mx + nx * off)), Math.min(312, Math.max(10, my + ny * off)), lab, { size: 15, bold: true }); });
+    (o.s || []).forEach((lab, i) => { if (!lab) return; const a = P[i], b = P[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl; if (inside([mx + nx * 6, my + ny * 6])) { nx = -nx; ny = -ny; } const hw = String(lab).length * 4.4 * wd, off = 10 + hw * Math.abs(nx) + 9 * wd * Math.abs(ny); s += T(Math.min(476 - hw, Math.max(4 + hw, mx + nx * off)), Math.min(312, Math.max(10, my + ny * off)), lab, { size: 15, bold: true }); });
     if (ex) { const D = map(ex.d); s += L(P[ex.j][0], P[ex.j][1], D[0], D[1], { w: 2.4 }); s += angleArc(P[ex.j], D, P[ex.k], 30, o.ext.ang || ''); if (o.ext.v) { const dx = D[0] - P[ex.j][0], dy = D[1] - P[ex.j][1], dl = Math.hypot(dx, dy) || 1; s += T(D[0] + dx / dl * 16, D[1] + dy / dl * 16, o.ext.v, { bold: true, italic: true, size: 16 }); } }
     const near = []; (o.ang || []).forEach((lab, i) => { if (!lab && !(o.right || []).includes(i) && o.hl !== i) return; s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, lab, (o.right || []).includes(i), o.hl === i ? RED : null, near); });
     (o.right || []).forEach(i => { if (!(o.ang || [])[i]) s += angleArc(P[i], P[(i + n - 1) % n], P[(i + 1) % n], 26, '', true); });
@@ -148,8 +148,9 @@
     const face = (pts, f) => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${f}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
     const hid = (a, b) => L(a[0], a[1], b[0], b[1], { w: 1.5, dash: '5 4', c: GREY });
     const lab = (x, y, t, o2 = {}) => t ? T(x, y, t, Object.assign({ bold: true, size: 15 }, o2)) : '';
-    if (k === 'cuboid') { s += hid([110, 260], [180, 200]) + hid([180, 200], [380, 200]) + hid([180, 200], [180, 80]) + face([[110, 260], [310, 260], [310, 140], [110, 140]], '#DCE8FB') + face([[110, 140], [180, 80], [380, 80], [310, 140]], '#EEF4FF') + face([[310, 260], [380, 200], [380, 80], [310, 140]], '#C7D9F5');
-      s += lab(210, 282, lb.a) + lab(352, 244, lb.b, { anchor: 'start' }) + lab(98, 200, lb.c, { anchor: 'end' }); }
+    if (k === 'cuboid') { const [l, r, t, dx, dy] = lb.a && lb.a === lb.b && lb.b === lb.c ? [140, 280, 120, 60, 50] : [110, 310, 140, 70, 60];   // three equal edges: a cube
+      s += hid([l, 260], [l + dx, 260 - dy]) + hid([l + dx, 260 - dy], [r + dx, 260 - dy]) + hid([l + dx, 260 - dy], [l + dx, t - dy]) + face([[l, 260], [r, 260], [r, t], [l, t]], '#DCE8FB') + face([[l, t], [l + dx, t - dy], [r + dx, t - dy], [r, t]], '#EEF4FF') + face([[r, 260], [r + dx, 260 - dy], [r + dx, t - dy], [r, t]], '#C7D9F5');
+      s += lab((l + r) / 2, 282, lb.a) + lab(r + 42, 244, lb.b, { anchor: 'start' }) + lab(l - 12, (260 + t) / 2, lb.c, { anchor: 'end' }); }
     else if (k === 'triprism') {
       const h = lb.h || lb.b, len = lb.l || lb.c;
       if (o.right) { // right angle at the bottom-left corner of the front face

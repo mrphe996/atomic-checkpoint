@@ -86,7 +86,7 @@
   }
   // the placeholder shape for each page (route), the same for the first load and for a slow page
   const kindFor = r =>
-    /^(pcx|cpx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
+    /^(pcx|chx|chp|fx|ctest|ex)-|^(test|drill|review)$/.test(r) ? 'exam'
       : /^(pcr|cpr|chr|fres|ppm)-|^(result|remedial)$/.test(r) ? 'result'
       : /^(pcd|pcms|pp)-/.test(r) ? 'print'
       : /^(v|vw)-/.test(r) || r === 'xp' ? 'video'
@@ -99,7 +99,7 @@
       : /^(unit|u-\d+)$/.test(r) ? 'unit'
       : r === 'map' ? 'map'
       : /^(terms|privacy|privacy-kids|cookies|refund|help|news)$/.test(r) ? 'article'
-      : /^stage-|^pc(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|checkpoint|final|topic|words|strengths|target)$/.test(r) ? 'rows' : 'cards';
+      : /^stage-|^(pc|checkpoint)(-\d+)?$|^chl-|^gaps-|^(bank|board|tests|final|topic|words|strengths|target)$/.test(r) ? 'rows' : 'cards';
   // a spinner inside a button until the work behind it ends
   function busy(btn, p) {
     if (!btn) return Promise.resolve(p);

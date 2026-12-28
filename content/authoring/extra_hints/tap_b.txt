@@ -76,7 +76,7 @@ u12s4r8 | There are no cables from Earth. What shines on the station?
 u12s4p03 | Resistance makes it harder for charge to flow.
 u12s4p08 | Nerves use tiny electric signals. What could copy them?
 u12s4p16 | Less light means less energy each second. What carries that energy?
-u13s1r3 | They are two heavy metals, and one of them is magnetic.
+u13s1r3 | They are two heavy metals, and a magnet pulls on both of them.
 u13s1r5 | One of them sinks under the other when they meet. Why?
 u13s1r7 | Think of the pieces of a cracked eggshell.
 u13s1p08 | The name tells you what it makes.

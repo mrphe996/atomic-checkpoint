@@ -30,8 +30,8 @@ u.gd("r", "Energy transfer in each change.", "Energy stored", [("Burning charcoa
 u.ex("r", "Explain why burnt wood seems lighter even though mass is conserved.", [("gases (carbon dioxide, water vapour) made", ["gas|carbon dioxide|water vapour|smoke"]), ("gases escape into the air", ["escape|air|leave"]), ("atoms not destroyed – mass conserved", ["not destroyed|conserv|same atoms"])],
      "Burning makes gases such as carbon dioxide and water vapour, which escape into the air. No atoms are destroyed, so the total mass is conserved; we just don't weigh the gases.")
 u.mc("r", "In a chemical change…", "new substances are made", ["no new substance forms", "it is always easy to reverse", "atoms are destroyed"])
-u.mc("r", "Mass is conserved in a reaction because…", "atoms are rearranged, not created or destroyed", ["atoms get heavier", "atoms disappear", "gases have no mass"])
-u.mc("r", "Energy in a reaction is…", "transferred, not created or destroyed", ["created", "destroyed", "always lost forever"], d="H")
+u.mc("r", "Mass is conserved in a reaction because…", "atoms are rearranged, not created or destroyed", ["atoms get heavier when they join to form products", "atoms that disappear are replaced by new ones", "gases have no mass, so losing a gas changes nothing"])
+u.mc("r", "Energy in a reaction is…", "transferred, not created or destroyed", ["created when new products are made", "destroyed, because the reactants are used up", "lost forever when it spreads out as heat"], d="H")
 u.mc("r", "In 2H₂ + O₂ → 2H₂O, how many hydrogen atoms are on each side?", "Four", ["Two", "Six", "Eight"], d="VH")
 mcs("p", [
     ("Which is a physical change?", "Melting chocolate", ["Burning paper", "Rusting iron", "Cooking an egg"]),
@@ -56,7 +56,7 @@ u.ms("p", "Select ALL the chemical changes.", ["Burning", "Rusting", "Cooking an
 u.ex("a", "Describe an experiment to show that mass is conserved when two solutions react to form a precipitate.", [("measure mass of both solutions before", ["before|weigh|measure"]), ("mix in a closed container / on balance", ["mix|closed|sealed|balance"]), ("mass after is the same", ["same|equal|unchanged"])],
      "Weigh both solutions in their containers, mix them on the balance (or in a closed container), and weigh again. The total mass stays the same.")
 u.nm("a", "6.0 g of magnesium reacts with oxygen to make 10.0 g of magnesium oxide. What mass of oxygen reacted?", 4.0, "g")
-u.mc("a", "Why does a balloon over a flask stop the mass changing when chalk reacts with acid?", "It traps the carbon dioxide so no mass escapes", ["It adds mass", "It stops the reaction", "It cools the flask"], skill="Reasoning")
+u.mc("a", "Why does a balloon over a flask stop the mass changing when chalk reacts with acid?", "It traps the carbon dioxide so no mass escapes", ["It adds its own mass to replace the gas that escapes", "It stops the reaction before any carbon dioxide is made", "It cools the flask so that the acid cannot evaporate"], skill="Reasoning")
 u.mc("a", "Why is it hard to reverse frying an egg?", "New substances with different properties have formed", ["The egg has lost atoms", "The egg is only melted", "Energy was destroyed"], skill="Reasoning")
 u.stop("What controls how fast a reaction happens?", "Which reaction is fast?", "A firework exploding", ["Rust forming on a bike", "Food slowly decaying", "Iron rusting"])
 u.stop("atoms rearrange to make new substances", "Melting ice is a … change.", "physical", ["chemical", "nuclear", "irreversible"])
@@ -71,7 +71,7 @@ u.ex("r", "Use collision theory to explain why not every collision makes product
      "Particles must collide the right way round and with at least the activation energy to break bonds. Only these effective collisions make products.", o="O3")
 u.mc("r", "The rate of reaction is…", "how fast or slowly a reaction happens", ["the mass of product", "the temperature of the reaction", "the colour change"])
 u.mc("r", "Activation energy is…", "the minimum energy particles need to react", ["the energy given out", "the energy of the products", "the maximum energy"], o="O3")
-u.mc("r", "Why does vinegar and baking soda fizz fast at first, then slow down?", "Reactants are used up, so there are fewer collisions", ["The vinegar gets colder", "More reactants are made", "The fizzing makes particles faster"], o="O3", d="H")
+u.mc("r", "Why does vinegar and baking soda fizz fast at first, then slow down?", "Reactants are used up, so there are fewer collisions", ["The vinegar gets colder until its particles stop moving", "More reactants are made, so there is less space", "The fizzing makes particles too fast to react"], o="O3", d="H")
 u.mc("r", "On a rate graph, the line becomes flat. This means…", "the reaction has stopped", ["the reaction is fastest", "the reaction is speeding up", "gas is being absorbed"], d="VH")
 mcs("p", [
     ("An airbag inflates in about…", "30 milliseconds", ["30 seconds", "3 minutes", "3 hours"]),
@@ -97,7 +97,7 @@ u.ex("a", "Using the gas syringe graph (25 cm³ in the first 10 s, 15 cm³ in th
      "The rate is fastest at the start (25 ÷ 10 = 2.5 cm³/s) and slows to 1.5 cm³/s in the next 10 s, because reactants are used up so there are fewer collisions.")
 u.nm("a", "40 cm³ of gas is collected in 16 s. What is the average rate?", 2.5, "cm³/s")
 u.mc("a", "Why does a lit match need to be struck before it burns?", "Striking supplies the activation energy", ["Striking adds oxygen atoms", "It makes the match heavier", "It removes the activation energy"], o="O3", skill="Reasoning")
-u.mc("a", "Why should the gas syringe be connected before adding the acid?", "Otherwise gas escapes before it can be measured", ["To heat the acid", "To stop the reaction", "To change the volume"], skill="Enquiry")
+u.mc("a", "Why should the gas syringe be connected before adding the acid?", "To catch the gas before any of it can escape", ["To heat the acid before it is added", "To stop the reaction when the syringe is full", "To change the volume of gas that the reaction makes"], skill="Enquiry")
 u.stop("an airbag inflates in 30 milliseconds!", "Rate of reaction means…", "how fast a reaction happens", ["how much product forms", "how hot it gets", "how big the flask is"])
 u.stop("when it's flat, the reaction has stopped", "On a rate graph, the fastest part is…", "the steepest part", ["the flat part", "the end", "the lowest point"])
 u.stop("This minimum energy is the activation energy", "The minimum energy needed to react is the…", "activation energy", ["kinetic energy", "light energy", "nuclear energy"], o="O3")
@@ -109,9 +109,9 @@ u.gr("r", "Gas from marble chips (A) and powder (B). Plot powder B.", {"label": 
 u.tb("r", "Time for a tablet to dissolve. One result is anomalous. Complete the mean of the other two.", ["Temperature (°C)", "Trial 1 (s)", "Trial 2 (s)", "Trial 3 (s)", "Mean of reliable results (s)"], [["40", "30", "62", "32", B(31)]])
 u.ex("r", "Use collision theory to explain why raising the temperature speeds up a reaction.", [("particles gain kinetic energy / move faster", ["kinetic|faster|move"]), ("collide more often", ["more often|more frequent|more collisions"]), ("more collisions have activation energy / effective", ["activation|effective|harder|enough energy"])],
      "At a higher temperature particles have more kinetic energy and move faster, so they collide more often and harder. More collisions have the activation energy, so there are more effective collisions.")
-u.mc("r", "Increasing concentration speeds up a reaction because…", "there are more particles in the same volume, so more collisions", ["particles get bigger", "particles slow down", "the activation energy rises"])
+u.mc("r", "Increasing concentration speeds up a reaction because…", "the same volume holds more particles, so they collide more often", ["the particles get bigger, so they hit each other more often", "the particles slow down, so they have more time to react with each other", "the activation energy rises"])
 u.mc("r", "Powdered calcium carbonate reacts faster than marble chips because…", "it has a larger surface area", ["it is a different substance", "it is hotter", "it has fewer particles"])
-u.mc("r", "Powder and chips of the same mass give the same total volume of gas because…", "the same amount of reactant makes the same amount of product", ["powder makes less gas", "chips make more gas", "the gas escapes"], d="H")
+u.mc("r", "Powder and chips of the same mass give the same total volume of gas because…", "the same amount of reactant makes the same amount of product", ["the powder makes less gas than the chips but much faster", "the chips make more gas, but they need more time for it", "some of the gas escapes each time, so the two volumes end up the same"], d="H")
 u.mc("r", "One result is far from the others. What should you do?", "Repeat that measurement to check it", ["Ignore all the results", "Change the method completely", "Make up a new value"], d="VH")
 mcs("p", [
     ("An effervescent tablet fizzes faster in…", "hot water", ["cold water", "ice", "no water"]),

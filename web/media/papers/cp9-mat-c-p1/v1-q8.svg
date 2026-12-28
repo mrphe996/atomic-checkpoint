@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="150" viewBox="0 0 420 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="150" fill="#fff"/>
+<line x1="20.0" y1="45.0" x2="400.0" y2="45.0" stroke="#222222" stroke-width="1.8"/>
+<line x1="20.0" y1="115.0" x2="400.0" y2="115.0" stroke="#222222" stroke-width="1.8"/>
+<circle cx="130.0" cy="45.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<circle cx="230.0" cy="45.0" r="3.5" fill="#222222" stroke="#222222" stroke-width="1.5"/>
+<text x="130.0" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="230.0" y="32.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<text x="300.0" y="138.0" fill="#222222" stroke="none" text-anchor="middle" font-size="15" font-weight="400">C is on this line</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="209" viewBox="0 0 454 209" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="454" height="209" fill="#fff"/>
+<g transform="translate(-97.5 -2.0)">
+<rect x="231.0" y="12.0" width="168.0" height="189.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="244.5" y="162.0" width="73.5" height="12.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<circle cx="369.0" cy="168.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="369.0" y1="168.0" x2="424.5" y2="168.0" stroke="#222222" stroke-width="1.4"/>
+<text x="436.5" y="172.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">lower sensor</text>
+<text x="213.0" y="172.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">lower heater</text>
+<line x1="217.5" y1="168.0" x2="244.5" y2="168.0" stroke="#222222" stroke-width="1.4"/>
+<rect x="244.5" y="42.0" width="73.5" height="12.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<circle cx="369.0" cy="48.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="369.0" y1="48.0" x2="424.5" y2="48.0" stroke="#222222" stroke-width="1.4"/>
+<text x="436.5" y="52.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">upper sensor</text>
+<text x="213.0" y="52.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">upper heater</text>
+<line x1="217.5" y1="48.0" x2="244.5" y2="48.0" stroke="#222222" stroke-width="1.4"/>
+<text x="315.0" y="112.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">water</text>
+</g>
+</svg>

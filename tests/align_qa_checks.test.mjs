@@ -118,7 +118,7 @@ const strs = (v, o = []) => { if (typeof v === 'string') o.push(v); else if (Arr
 const PRON = new Set(['it', 'they', 'them', 'this', 'that', 'he', 'she']);
 function figShowsAnswer(q) {
   const f = q.fig; if (!f || f.kind === 'venn' || !['M', 'H', 'C'].includes(q.lvl)) return null;   // venn: the prime factors are the data
-  const fig = norm(strs(f).join(' | ')), pr = norm(q.prompt);
+  const fig = norm(strs(f).join(' | ').replace(/#[0-9a-f]{3,8}\b/gi, ' ')), pr = norm(q.prompt), bars = (f.kind === 'barchart' && f.values || []).map(Number);   // a colour (#F2C9A0) is no number; the value printed with its bar is data
   if (f.move && /☐/.test(q.prompt) && /\d+ places?/.test(f.move.text || '')) return 'move text gives the places for ☐';
   if (q.type === 'num' && typeof q.answer === 'number' && !tok(pr, q.answer)) {
     if (tok(fig, q.answer)) return `answer ${q.answer} printed in the figure`;
@@ -128,7 +128,7 @@ function figShowsAnswer(q) {
     if (nl.some(v => Math.abs(v - q.answer) < 1e-9)) return `numline dot or hop start at the answer ${q.answer}`;
   }
   if (q.type === 'mcq') { const o = (q.options || []).find(o => o.ok), n = o && norm(o.t).match(/-?\d+(\.\d+)?/g);
-    if (n && n.every(x => tok(fig, x) && !tok(pr, x))) return 'every number of the correct option is in the figure'; }
+    if (n && n.every(x => tok(fig, x) && !tok(pr, x) && !bars.includes(+x))) return 'every number of the correct option is in the figure'; }
   return null;
 }
 function orderDup(items) {

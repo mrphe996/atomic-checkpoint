@@ -31,7 +31,7 @@ u.ex("r", "Explain what a salt is, using sodium chloride as an example.", [("ion
 u.mc("r", "Acid + base →", "salt + water", ["salt + hydrogen", "salt + carbon dioxide", "acid + water"], o="O2")
 u.mc("r", "Every acid contains…", "hydrogen ions", ["metal ions", "hydroxide ions", "chloride ions only"])
 u.mc("r", "In a salt, the metal comes from…", "the base", ["the acid", "the water", "the air"], o="O2", d="H")
-u.mc("r", "Copper oxide does not dissolve in water. Can it still be used to make a salt?", "Yes, insoluble bases still react with acids", ["No, only alkalis react", "No, it is a metal", "Yes, but only with water"], o="O2", d="VH")
+u.mc("r", "Copper oxide does not dissolve in water. Can it still be used to make a salt?", "Yes, insoluble bases still react with acids", ["No, only alkalis that dissolve react with acids", "No, it is a metal, so it is not a base", "Yes, but only if it reacts with water instead"], o="O2", d="VH")
 mcs("p", [
     ("Table salt is…", "sodium chloride", ["calcium sulfate", "ammonium nitrate", "copper sulfate"]),
     ("Salt can be obtained by evaporating…", "seawater", ["vinegar", "oil", "milk"]),
@@ -55,8 +55,8 @@ u.od("p", "Order the ways salt is obtained from least to most energy needed (sim
 u.ex("a", "Name the acid and base you would use to make potassium nitrate, and write the word equation.", [("nitric acid", ["nitric"]), ("potassium hydroxide (or oxide)", ["potassium hydroxide|potassium oxide"]), ("→ potassium nitrate + water", ["potassium nitrate.*water"])],
      "Use nitric acid and potassium hydroxide: nitric acid + potassium hydroxide → potassium nitrate + water.", o="O2")
 u.mc("a", "Which acid and base make zinc sulfate?", "Sulfuric acid and zinc oxide", ["Hydrochloric acid and zinc oxide", "Nitric acid and zinc hydroxide", "Sulfuric acid and sodium hydroxide"], o="O2", skill="Application")
-u.mc("a", "Why is the reaction of an acid with a base called neutralisation?", "The hydrogen ions of the acid are used up, so the solution becomes neutral", ["It makes the acid stronger", "It produces only hydrogen", "It makes the solution alkaline"], o="O2", skill="Reasoning")
-u.mc("a", "Ammonium chloride is a salt that contains no metal. How is this possible?", "The ammonium ion replaces the hydrogen ion instead of a metal", ["Chlorine is a metal", "It is not really a salt", "Ammonium is an acid"], skill="Reasoning")
+u.mc("a", "Why is the reaction of an acid with a base called neutralisation?", "The acid's hydrogen ions are used up, so the solution becomes neutral", ["The base adds more hydrogen ions to the acid, so the acid becomes stronger", "The acid and the base react to make only hydrogen, which is a neutral gas", "The base is stronger than the acid, so the whole solution becomes alkaline"], o="O2", skill="Reasoning")
+u.mc("a", "Ammonium chloride is a salt that contains no metal. How is this possible?", "The ammonium ion replaces the hydrogen ion instead of a metal", ["The chlorine in it is a metal, so it does contain a metal", "It is not really a salt, because a salt must contain a metal", "Ammonium is an acid that can make a salt without using any metal"], skill="Reasoning")
 u.stop("But table salt is just one of many salts!", "Salt is used on winter roads to…", "melt ice", ["make them darker", "add grip by freezing", "dry them"])
 u.stop("sodium hydrogen carbonate is baking soda", "Calcium sulfate is used in…", "plaster casts", ["baking soda", "fertiliser", "table salt"])
 u.stop("acid plus base gives salt plus water", "Acid + base gives salt +…", "water", ["hydrogen", "carbon dioxide", "oxygen"], o="O2")
@@ -69,7 +69,7 @@ u.od("r", "Order the steps to make copper sulfate crystals.", ["Warm dilute sulf
 u.tb("r", "Name the salt. Complete the table.", ["Acid", "Reacts with", "Salt"], [["Hydrochloric acid", "Zinc", B("zinc chloride")], ["Sulfuric acid", "Magnesium", B("magnesium sulfate")]])
 u.ex("r", "Explain why excess copper carbonate is added and then filtered off when making copper sulfate.", [("excess makes sure all the acid reacts / is used up", ["all.*acid|used up|react"]), ("filtering removes unreacted solid", ["filter|remov|unreacted"]), ("leaves pure copper sulfate solution", ["pure|only|solution"])],
      "Adding excess copper carbonate makes sure all the acid is used up. Filtering then removes the unreacted solid, leaving only copper sulfate solution.", o="O4")
-u.mc("r", "Acid + metal carbonate →", "salt + water + carbon dioxide", ["salt + hydrogen", "salt + water", "salt + oxygen"])
+u.mc("r", "Acid + metal carbonate →", "salt + water + carbon dioxide", ["salt + carbon dioxide + hydrogen", "salt + water only, with no gas", "salt + carbon dioxide + oxygen"])
 u.mc("r", "Acid + metal →", "salt + hydrogen", ["salt + water", "salt + carbon dioxide", "metal oxide"])
 u.mc("r", "Why don't we make salts by adding sodium to acid?", "Sodium reacts too violently", ["Sodium does not react", "Sodium makes no salt", "Sodium is a non-metal"], d="H")
 u.mc("r", "Why is the solution heated only until it is saturated, then left to cool?", "Crystals form slowly as it cools, giving larger, purer crystals", ["To evaporate the salt", "To destroy the crystals", "To make hydrogen"], o="O4", d="VH")
@@ -84,7 +84,7 @@ mcs("p", [
     ("Copper does not react with dilute acids because it is…", "unreactive", ["too reactive", "a non-metal", "a gas"]),
     ("The liquid that passes through filter paper is the…", "filtrate", ["residue", "solvent", "precipitate"], "O4"),
     ("Copper sulfate solution is…", "blue", ["green", "colourless", "red"], "O4"),
-    ("A saturated solution…", "cannot dissolve any more solute", ["has no solute", "is pure water", "is a gas"], "O4"),
+    ("A saturated solution…", "cannot dissolve any more solute", ["has no solute dissolved in it yet", "is pure water with nothing added", "can still dissolve more solute"], "O4"),
     ("Crystals are dried on…", "filter paper", ["a Bunsen flame", "ice", "a magnet"], "O4"),
     ("Copper carbonate is added a little at a time to…", "stop it frothing over", ["make it cold", "change its colour", "make hydrogen"], "O4"),
     ("The test for carbon dioxide is that it turns limewater…", "milky", ["blue", "pink", "clear"]),

@@ -34,8 +34,7 @@ NEW_STOPS = {
 DROP = {"2.1": ["s9u02s1p08", "s9u02s1p11", "s9u02s1p01", "s9u02s1p06"]}
 
 UREA = {"kind": "barchart", "labels": ["low protein", "normal", "high protein"], "values": [15, 25, 40], "ymax": 45, "step": 5, "ylabel": "Urea in urine (g per day)"}
-DRINK = {"kind": "linegraph", "x": {"min": 0, "max": 3, "step": 0.5, "label": "Water drunk in a morning (litres)"}, "y": {"min": 0, "max": 2.5, "step": 0.5, "label": "Urine made (litres)"},
-         "series": [{"pts": [[0, 0.3], [0.5, 0.6], [1, 1.0], [1.5, 1.3], [2, 1.7], [3, 2.4]], "label": "one student"}]}
+DRINK = {"kind": "linegraph", "x": {"min": 0, "max": 3, "step": 0.5, "label": "Water drunk in a morning (litres)"}, "y": {"min": 0, "max": 2.5, "step": 0.1, "label": "Urine made (litres)"}, "series": [{"pts": [[0, 0.3], [0.5, 0.6], [1, 1], [1.5, 1.3], [2, 1.7], [3, 2.4]], "label": "one student"}]}
 NEW_PRAC = {
  "2.1": [
   ex("s9u02s1p21", "H", "O2", "Use the chart. Explain why people on a high-protein diet excrete more urea.",

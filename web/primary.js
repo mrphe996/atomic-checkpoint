@@ -10,8 +10,10 @@
   // 'cam-audio' events tell a listening panel when its recording plays, moves on or stops: {key, state: play|time|end, t, d}
   const tell = (key, state, a) => document.dispatchEvent(new CustomEvent('cam-audio', { detail: { key, state, t: a ? a.currentTime : 0, d: a && isFinite(a.duration) ? a.duration : 0 } }));
   function stop() { want++; if (playing) { const k = playing.key; try { playing.pause(); } catch (e) { } playing = null; tell(k, 'end'); } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
+  // one player for every recording, for the guide of the tap rooms and the words of the games: an iPhone lets a player sound by itself only when a tap has started that same player before (IOS-VOICE-01)
+  const box = new Audio(); A.voice = url => { box.onplay = box.ontimeupdate = box.onpause = box.onended = box.onerror = null; box.src = url; box.playbackRate = 1; return box; };
   function start(url, rate, key) {
-    try { if (playing) playing.pause(); const a = new Audio(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a;
+    try { if (playing) { const k = playing.key; playing.pause(); tell(k, 'end'); } const a = A.voice(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a;
       a.onplay = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
       a.onended = () => { if (playing === a) playing = null; tell(key, 'end', a); }; return a.play().then(() => true, () => { tell(key, 'end'); return false; }); } catch (e) { return Promise.resolve(false); }   // true: the recording has started
   }

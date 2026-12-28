@@ -41,8 +41,7 @@ DROP = {"9.1": ["s8u09s1p02", "s8u09s1p09", "s8u09s1p11"], "9.2": ["s8u09s2p03",
         "9.3": ["s8u09s3p04", "s8u09s3p14", "s8u09s3p06"], "9.4": ["s8u09s4p02", "s8u09s4p08"], "9.5": ["s8u09s5p01", "s8u09s5p04", "s8u09s5p02"]}
 
 SHOES = {"kind": "barchart", "labels": ["stiletto heel", "trainer", "snowshoe"], "values": [2000, 200, 10], "ymax": 2200, "step": 400, "ylabel": "Pressure on floor (kN/m²)"}
-TYRE = {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 10, "label": "Temperature (°C)"}, "y": {"min": 200, "max": 260, "step": 10, "label": "Tyre pressure (kN/m²)"},
-        "series": [{"pts": [[0, 220], [10, 228], [20, 236], [30, 244], [40, 252]], "label": "sealed tyre"}]}
+TYRE = {"kind": "linegraph", "x": {"min": 0, "max": 40, "step": 10, "label": "Temperature (°C)"}, "y": {"min": 200, "max": 260, "step": 2, "label": "Tyre pressure (kN/m²)"}, "series": [{"pts": [[0, 220], [10, 228], [20, 236], [30, 244], [40, 252]], "label": "sealed tyre"}]}
 SMELL = {"kind": "barchart", "labels": ["10 °C", "20 °C", "30 °C"], "values": [60, 40, 25], "ymax": 70, "step": 10, "ylabel": "Time to smell perfume 3 m away (s)"}
 NEW_PRAC = {
  "9.1": [

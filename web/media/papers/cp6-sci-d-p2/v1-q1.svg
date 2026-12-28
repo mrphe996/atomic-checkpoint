@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="411" height="190" viewBox="0 0 411 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="411" height="190" fill="#fff"/>
+<g transform="translate(-24.3 0.4)">
+<text x="52.8" y="100.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">lamp</text>
+<line x1="85.2" y1="118.8" x2="150.0" y2="118.8" stroke="#222222" stroke-width="1.4"/><path d="M 141.0 123.1 L 150.0 118.8 L 141.0 114.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="85.2" y1="94.8" x2="150.0" y2="94.8" stroke="#222222" stroke-width="1.4"/><path d="M 141.0 99.1 L 150.0 94.8 L 141.0 90.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="85.2" y1="70.8" x2="150.0" y2="70.8" stroke="#222222" stroke-width="1.4"/><path d="M 141.0 75.1 L 150.0 70.8 L 141.0 66.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="296.4" cy="94.8" r="22.8" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="296.4" y="98.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Earth</text>
+<circle cx="201.6" cy="94.8" r="16.8" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="229.2" y="99.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">A</text>
+<circle cx="296.4" cy="26.4" r="16.8" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="324.0" y="31.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">D</text>
+<circle cx="391.2" cy="94.8" r="16.8" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="418.8" y="99.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">C</text>
+<circle cx="296.4" cy="163.2" r="16.8" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="324.0" y="168.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">B</text>
+</g>
+</svg>

@@ -113,7 +113,7 @@ u.ex("r", "Explain how noise-cancelling headphones work.", [("microphone records
 u.mc("r", "When two sound waves meet, they…", "interfere", ["stop forever", "turn into light", "reflect only"])
 u.mc("r", "Waves are in phase when…", "crests line up with crests", ["crests meet troughs", "they have different frequencies", "one is silent"])
 u.mc("r", "Two identical waves meet exactly out of phase. What do you hear?", "Silence or near-silence", ["Twice as loud", "Higher pitch", "An echo"], d="H")
-u.mc("r", "Why are noise-cancelling headphones useful on aeroplanes?", "They cancel the steady engine noise, so less volume is needed", ["They make the engine quieter", "They block all light", "They raise the pitch"], d="VH")
+u.mc("r", "Why are noise-cancelling headphones useful on aeroplanes?", "They cancel the steady engine noise, so less volume is needed", ["They make the engine itself quieter, so everyone hears less noise", "They block all the light as well, so the wearer can sleep better", "They raise the pitch of the engine noise until nobody can hear it"], d="VH")
 mcs("p", [
     ("Constructive interference makes sound…", "louder", ["quieter", "higher", "slower"]),
     ("Destructive interference makes sound…", "quieter", ["louder", "higher", "faster"]),
@@ -137,7 +137,7 @@ u.ms("p", "Select ALL the results of constructive interference.", ["Bigger ampli
 u.ex("a", "A student walks in front of two speakers playing the same note and hears it get loud, quiet, loud. Explain.", [("waves from both speakers overlap / interfere", ["interfer|overlap"]), ("loud: in phase, constructive", ["in phase|constructive"]), ("quiet: out of phase, destructive", ["out of phase|destructive"])],
      "The waves from the two speakers overlap and interfere. Where they arrive in phase, constructive interference makes it loud; where they arrive out of phase, destructive interference makes it quiet.")
 u.nm("a", "A wave of amplitude 5 meets a wave of amplitude 2 exactly out of phase. What is the resulting amplitude?", 3, "units")
-u.mc("a", "Why can't noise-cancelling headphones cancel sudden, unpredictable noises as well as steady hums?", "The circuit needs time to detect and reverse the wave", ["Sudden noises are not waves", "They only work on high pitches", "Steady hums are silent"], skill="Reasoning")
+u.mc("a", "Why can't noise-cancelling headphones cancel sudden, unpredictable noises as well as steady hums?", "The circuit needs time to detect and reverse the wave", ["Sudden noises are not waves, so they cannot be reversed", "They work only on sounds that have a high pitch", "Steady hums are silent, so cancelling them is easy"], skill="Reasoning")
 u.mc("a", "Why might a concert hall designer avoid two speakers in positions that cause destructive interference?", "Some seats would hear the music too quietly", ["The music would be too loud everywhere", "The pitch would rise", "The speakers would overheat"], skill="Application")
 u.stop("used in some hearing aids", "When crests line up with crests, interference is…", "constructive", ["destructive", "magnetic", "zero"])
 u.stop("play it back to cancel the noise", "Noise-cancelling headphones use … interference.", "destructive", ["constructive", "no", "light"])
