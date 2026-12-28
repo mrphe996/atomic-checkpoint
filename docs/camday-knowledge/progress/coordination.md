@@ -891,6 +891,7 @@ Technical:
 - **Who opens what:** a visitor 1.1 and 3.1 of every course (film, notes, practice), games and speaking; a free account the whole of Unit 3 in all three subjects of its stage (`Core.mayTry`); a plan the rest. The words on the page follow the rights in `web/core.js`, not the other way round.
 - **Speaking for visitors** (`web/say.js`): the yes for the microphone is kept in memory only, so the cookie policy stays true (`standards/family-law.md`).
 - **Unit 3 of 27 courses was read and tried** by helpers as a learner, a parent, a teacher and a school: about 60 faults with their checks are the lines of 28 Dec in `experience/mistakes.jsonl`. Films, pause questions, Unit Tests and learners' history were not changed.
+- **Behind the home page** (last re-check, 28 Dec 22:00): the free account keeps the practice of 3.1, the list of Unit Tests says what a plan opens, the scripted speaking partner has its own name, the maps are free of overlaps, 58 more texts have rows in four languages. `mistakes.jsonl`: SIGNUP-CLOSES-01 to NAME-TRANSLATED-01, GAME-LATE-01, HINT-PALE-01, SPEAKER-MUTE-01.
 - **Lesson books to print again** (their notes changed): c3u01, c3u03, c4u01, c4u03, c5u01, c5u03, c6u01, c6u03, c9u03, s7u03.
 - **Before the next release:** the whole test list on this branch; nothing changes in the database or in the functions `api` and `paper`.
 

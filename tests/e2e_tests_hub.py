@@ -9,7 +9,7 @@ def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], f
 SAVE = """async ([stage, n, core, film, exp]) => { const u = `stage${stage}-unit0${n}`, C = await (await fetch(`content/${u}.json`)).json(), right = { done: true, ok: true, tries: 1, score: 1 };
   const s = { video: {}, items: {} }; for (const x of C.sections) { if (film) s.video[x.id] = { completed: true, stops: Object.fromEntries(x.stops.map(k => [k.id, right])) }; if (core) for (const q of x.req) s.items[q.id] = right; }
   if (exp) s.exp = { done: true }; await Backend.saveProgress(Core.cur().id, u, s); }"""
-ROWS = "[...document.querySelectorAll('#testsTable .trow:not(.h)')].map(r => [r.querySelector('.status, .tready').innerText.replace(/\\s+/g, ' ').trim(), r.querySelector('button').innerText.trim().split(' ')[0]])"
+ROWS = "[...document.querySelectorAll('#testsTable .trow:not(.h)')].map(r => [r.querySelector('.status, .tready').innerText.replace(/\\s+/g, ' ').trim(), r.querySelector('button').innerText.trim().split(' ')[0]])"   # the first word of the button: Start, Results, Review or How ("How to open it")
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 390, 'height': 844} if os.environ.get('PHONE') else {'width': 1280, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     def go(h, w=700): pg.evaluate(f"location.hash='x'; location.hash='{h}'"); pg.wait_for_timeout(w)
@@ -19,10 +19,10 @@ with sync_playwright() as p:
     lid = pg.evaluate('Core.cur().id')
     def hub(stage): pg.evaluate(f"(async()=>{{ await Core.selectLearner('{lid}'); await Core.switchStage({stage}); }})()"); pg.wait_for_timeout(1500); go('tests', 1500); return pg.evaluate(ROWS)
     rows = hub(8); print('   ', rows[:4])
-    ok(rows[0][1] == 'Preview' and 'Ready' not in rows[0][0] and re.search(r'lesson', rows[0][0]), f'H1 only the Core questions are done: not ready, the lessons are named ({rows[0][0]})')
-    ok(rows[1][1] == 'Preview' and 'Ready' not in rows[1][0] and 'experiment' in rows[1][0], f'H2 all but the unit experiment: not ready, the experiment is named ({rows[1][0]})')
+    ok(rows[0][1] == 'How' and 'Ready' not in rows[0][0] and re.search(r'lesson', rows[0][0]), f'H1 only the Core questions are done: not ready, the lessons are named ({rows[0][0]})')
+    ok(rows[1][1] == 'How' and 'Ready' not in rows[1][0] and 'experiment' in rows[1][0], f'H2 all but the unit experiment: not ready, the experiment is named ({rows[1][0]})')
     ok(rows[2] == ['Ready to take', 'Start'], f'H3 lessons, Core questions and experiment done: ready ({rows[2]})')
-    ok(rows[3][1] == 'Preview' and rows[3][0].startswith('0/'), f'H4 nothing done: the bar of the Core questions ({rows[3][0]})')
+    ok(rows[3][1] == 'How' and rows[3][0].startswith('0/'), f'H4 nothing done: the bar of the Core questions ({rows[3][0]})')
     states = []
     for n in range(1, 5): pg.evaluate(f'(async()=>{{ await Core.switchUnit({n}); }})()'); pg.wait_for_timeout(500); states.append(pg.evaluate('Core.testState(Core.cur()).state'))
     ok([s == 'ready' for s in states] == [r[1] == 'Start' for r in rows[:4]], f'H5 the list says the same as the Unit Test page of each unit ({states})')

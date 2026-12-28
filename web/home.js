@@ -3,7 +3,7 @@
    Numbers and Unit 3 titles come from content/stats.json; questions, words and sentences to try from content/home-try.json (both made by tools/build_stats.py).
    What a person may open is decided by the app (Core.PREVIEW, Core.FREE_UNIT, the film gate); this page only says it.
    AtomicHome(helpers of web/app.js) → { view } */
-window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm }) {
+window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm, TR }) {
   const { el } = QE, emo = (n, size = 34) => (window.CamEmoji && CamEmoji.el(n, size)) || el('span', {});
   const SUBJ = [[0, 'Science', 'microscope'], [10, 'Mathematics', 'ruler'], [20, 'English', 'book']];
   const subj = g => SUBJ[Math.floor(g / 10)][1], lv = g => g % 10, ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9], star = n => (n === 6 || n === 9 ? '*' : ''), stage = n => `Stage ${n}${star(n)}`, name = g => `${subj(g)} ${stage(lv(g))}`;
@@ -154,7 +154,7 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docU
     const pic = el('div', { class: 'lpw-pic' }), txt = el('p', { class: 'lpw-txt', 'aria-live': 'polite' }), back = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Back', onclick: () => { i--; draw(); } }, '←'), next = el('button', { type: 'button', class: 'btn small primary', id: 'lpwNext', onclick: () => { i++; draw(true); } }, 'Next →');
     const draw = speak => { pic.innerHTML = Islands.storyScene(St[i][0], W, units); txt.textContent = St[i][1]; back.disabled = i === 0; next.disabled = i === St.length - 1; voice.pause(); if (speak) { quiet(); live = { stop: () => voice.pause() }; voice.src = Islands.voice(W, 'story', i + 1); voice.play().catch(() => { }); } };   // worlds without recorded voices stay quiet
     const prize = (art, t, d) => el('div', { class: 'lpw-prize' }, el('span', { class: 'lpw-pa', 'aria-hidden': 'true' }, art), el('b', {}, t), el('small', {}, d));
-    draw(); const sea = el('div', { class: 'lpw-sea' }); sea.style.background = T.bg; sea.innerHTML = Islands.map(W, units, innerWidth < 700, {});   // set by hand: el() would turn the blues of the map into the greys of the site
+    draw(); const sea = el('div', { class: 'lpw-sea' }); sea.style.background = T.bg; sea.innerHTML = Islands.map(W, units, innerWidth < 700, {}, TR);   // set by hand: el() would turn the blues of the map into the greys of the site
     sec.replaceChildren(head('THE JOURNEY', W.title, 'Every lesson is a place on the map.'), el('div', { class: 'lpw-grid' }, el('div', { class: 'card lpw-story' }, pic, txt, el('div', { class: 'btnrow', style: 'margin:0' }, el('button', { type: 'button', class: 'btn small', onclick: () => draw(true) }, 'Listen'), back, next)),
         el('div', { class: 'lpw-prizes' }, prize(ic('star'), `${k * 3} stars`, 'Up to 3 in every lesson'), prize(ic('folders'), `${k} ${gem}s`, 'One for each finished lesson'), prize(el('span', { html: Islands.journeyBadge(W, true) }), 'The badge of the stage', 'With a plan: pass every Unit Test'), prize(ic('trophy'), 'A certificate', 'With a plan: a code that anyone can check'))),
       el('div', { class: 'lpw-map' }, sea, el('div', { class: 'lpw-fade' }, el('button', { type: 'button', class: 'btn gold', id: 'lpwOpen', onclick: () => go('stage-' + g) }, 'Open the whole map'))));

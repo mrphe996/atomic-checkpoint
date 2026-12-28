@@ -127,7 +127,8 @@ def learner(pg, g):
     pg.evaluate("async g => { if (Core.STAGE !== g) await Core.switchStage(g); await Core.switchUnit(3); }", g)
     for s in S:
         r = s['id'].replace('.', '-'); go(pg, 'v-' + r, LESSON); bad += opens(pg, s); long[r] = pg.inner_text('.ctrl .time').split('/')[-1].strip()
-        if s is S[0] and not pg.evaluate("Core.unitOpen(Core.UNIT)"):   # Science 7 Unit 3 and English 7–9 have no order
+        if s is S[0] and not pg.evaluate("Core.practiceOpen(Core.cur(), Core.sec('3.1'))"): bad.append('signing up closed the practice of 3.1, which every visitor may do')   # SIGNUP-CLOSES-01
+        if s is S[min(1, len(S) - 1)] is not S[0] and not pg.evaluate("Core.unitOpen(Core.UNIT)"):   # Science 7 Unit 3 and English 7–9 have no order
             go(pg, 'ex-' + r, LOCK)
             if 'Watch the whole video' not in pg.inner_text(LOCK): bad.append('Practice does not ask for the film first')
         pg.evaluate("id => { const s = Core.sec(id), v = Core.vstate(Core.cur(), id); s.stops.forEach(x => { v.stops[x.id] = { done: true, ok: true, tries: 1 }; }); v.completed = true; Core.persist(); localStorage.setItem(`camday.isleHop.${Core.STAGE}.${Core.cur().id}`, JSON.stringify({ l: Object.fromEntries(Core.C.sections.map(s => [s.id, 3])), t: {} })); }", s['id'])   # the film itself is played by the visitor; the map has shown its stars already, so it does not come between two lessons

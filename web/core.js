@@ -242,7 +242,7 @@
     return seqLock(C, st, s, UNIT());
   }
   const unitOpen = unit => !!S.tester || TestRules.isOpen(unit);
-  const practiceOpen = (st, s) => S.guest || videoDone(st, s) || unitOpen(UNIT());   // Practice comes after the film; a visitor may start with it
+  const practiceOpen = (st, s) => S.guest || freeMode() && FREE_SECTIONS.includes(s.id) || videoDone(st, s) || unitOpen(UNIT());   // Practice comes after the film; a visitor may start with it, and signing up closes nothing that was open (SIGNUP-CLOSES-01)
   // the sequential rule for any unit's content/state (used by the sidebar for units not on screen)
   function seqLock(content, st, s, unit) {
     if (unitOpen(unit)) return null;

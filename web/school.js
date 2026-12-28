@@ -182,12 +182,13 @@
 
     function teachersTab(me) {
       const em = el('input', { id: 'orgTeacherEmail', type: 'email', placeholder: 'teacher@school.edu.vn', 'aria-label': 'Teacher e-mail' }), e = errEl(), shown = el('div', { id: 'orgTeacherMade' });
-      return [table(['E-mail', 'Role'], me.teachers.map(t => el('tr', {}, el('td', {}, t.email), el('td', {}, t.role === 'manager' ? 'Manager' : 'Teacher'))), 'orgTeachers'),
+      const list = o => table(['E-mail', 'Role'], o.teachers.map(t => el('tr', {}, el('td', {}, t.email), el('td', {}, t.role === 'manager' ? 'Manager' : 'Teacher'))), 'orgTeachers');
+      return [list(me),
         el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add a teacher'),
           el('p', { class: 'muted' }, 'The teacher logs in with this e-mail and sees only the classes you give them.'), el('div', { class: 'orgform' }, el('label', {}, 'E-mail', em)), e,
           el('button', { class: 'btn primary', type: 'button', id: 'orgTeacherAdd', onclick: async () => { try { e.hidden = true; const r = await Backend.org.addTeacher(em.value);
-            shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, 'Login for ', el('b', {}, r.email), ' – password ', el('b', { class: 'mono' }, r.password), '. Shown only now: give it to the teacher. For a new one, the teacher uses “Forgotten your password?” on the log-in page.'));
-            Core.S.org = await Backend.org.me(); } catch (x) { fail(e, x); } } }, 'Add teacher'), shown)];
+            shown.replaceChildren(el('div', { class: 'banner info', role: 'status', style: 'margin-top:12px' }, el('span', {}, 'Login for ', el('b', {}, r.email), ' – password ', el('b', { class: 'mono' }, r.password), '. Shown only now: give it to the teacher. For a new one, the teacher uses “Forgotten your password?” on the log-in page.')));
+            Core.S.org = await Backend.org.me(); document.getElementById('orgTeachers').parentElement.replaceWith(list(Core.S.org)); } catch (x) { fail(e, x); } } }, 'Add teacher'), shown)];
     }
 
     function licenceTab(me) {
@@ -226,7 +227,7 @@
       const org = el('input', { id: 'orgReqOrg', maxlength: 120, required: true }), kind = el('select', { id: 'orgReqKind' }, ...Object.entries(KIND).map(([k, v]) => el('option', { value: k }, v)));
       const name = el('input', { id: 'orgReqName', maxlength: 80, autocomplete: 'name', required: true }), email = el('input', { id: 'orgReqEmail', type: 'email', maxlength: 200, autocomplete: 'email', required: true });
       const phone = el('input', { id: 'orgReqPhone', type: 'tel', maxlength: 40, autocomplete: 'tel' }), seats = el('input', { id: 'orgReqSeats', type: 'number', min: 50, value: '50', required: true }), note = el('textarea', { id: 'orgReqMsg', rows: 3, maxlength: 2000 });
-      const done = el('div', { id: 'orgReqDone', hidden: true, class: 'banner info', role: 'status', tabindex: '-1' }, el('b', {}, 'Thank you. '), 'Camday answers by e-mail with a quote.');
+      const done = el('div', { id: 'orgReqDone', hidden: true, class: 'banner info', role: 'status', tabindex: '-1', style: 'margin-bottom:18px' }, el('b', {}, 'Thank you. '), 'Camday answers by e-mail with a quote.');
       const send = el('button', { class: 'btn gold', type: 'submit', id: 'orgReqSend' }, 'Send');
       const form = el('form', { class: 'card', id: 'orgReqForm', novalidate: true, onsubmit: async ev => { ev.preventDefault(); e.hidden = true;
         const bad = checks.map(c => c()).find(Boolean); if (bad) { bad.focus(); return; }
@@ -279,7 +280,7 @@
           el('div', { class: 'btnrow' }, ...subs), e,
           el('button', { class: 'btn primary', type: 'button', id: 'adOrgCreate', onclick: async () => { e.hidden = true;
             try { const r = await B.orgCreate({ name: nm.value, kind: kind.value, slug: slug.value, manager_email: mail.value, seats: Number(seats.value), term: term.value, subjects: [...document.querySelectorAll('.adOrgSub:checked')].map(x => x.value) });
-              shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, 'School opened. Manager login ', el('b', {}, r.manager.email), ' – password ', el('b', { class: 'mono', id: 'adOrgPw' }, r.manager.password), '. Shown only now.'));
+              shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, el('span', {}, 'School opened. Manager login ', el('b', {}, r.manager.email), ' – password ', el('b', { class: 'mono', id: 'adOrgPw' }, r.manager.password), '. Shown only now.')));
               const list = await B.orgs(); toast(`${list.length} school${list.length === 1 ? '' : 's'}`); } catch (x) { fail(e, x); } } }, 'Open the school'), shown)];
     }
 

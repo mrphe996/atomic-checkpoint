@@ -18,7 +18,7 @@ ROWS = [
     ("Continue to Stage {}", "Tiếp tục vào Stage {}", "المتابعة إلى المرحلة {}", "स्टेज {} पर जारी रखें", "继续进入{}年级"),
     ("Stage {}: choose your plan", "Stage {}: chọn gói học", "المرحلة {}: اختر خطتك", "स्टेज {}: अपना प्लान चुनें", "{}年级：选择套餐"),
     ("2. Choose the subjects · 1 subject {t} · 2 subjects {t} · all 3 subjects {t}", "2. Chọn môn học · 1 môn {} · 2 môn {} · cả 3 môn {}", "2. اختر المواد · مادة واحدة {} · مادتان {} · المواد الثلاث {}", "2. विषय चुनें · 1 विषय {} · 2 विषय {} · तीनों विषय {}", "2. 选择科目 · 1门 {} · 2门 {} · 全部3门 {}"),
-    ("Account created! You are on the free plan: Unit {} is open.", "Đã tạo tài khoản! Bạn đang dùng gói miễn phí: Unit {} đang mở.", "تم إنشاء الحساب! أنت على الخطة المجانية: الوحدة {} مفتوحة.", "खाता बन गया! आप मुफ़्त प्लान पर हैं: यूनिट {} खुली है।", "账号已创建！您正在使用免费套餐：第{}单元已开放。"),
+    ("Account created! You are on the free plan: the lessons of Unit {} open one after the other.", "Đã tạo tài khoản! Bạn đang dùng gói miễn phí: các bài của Unit {} mở lần lượt.", "تم إنشاء الحساب! أنت على الخطة المجانية: تُفتح دروس الوحدة {} درسًا بعد درس.", "खाता बन गया! आप मुफ़्त प्लान पर हैं: यूनिट {} के पाठ एक के बाद एक खुलते हैं।", "账号已创建！您正在使用免费套餐：第{}单元的课程按顺序逐课开放。"),
     ("+ VAT", "+ thuế GTGT", "+ ضريبة القيمة المضافة", "+ VAT", "+ 增值税"),
     ("Cambridge Lower Secondary Science", "Khoa học Cambridge THCS", "علوم كامبريدج الإعدادية", "कैम्ब्रिज लोअर सेकेंडरी विज्ञान", "剑桥初中科学"),
     ("Cambridge Lower Secondary Mathematics", "Toán Cambridge THCS", "رياضيات كامبريدج الإعدادية", "कैम्ब्रिज लोअर सेकेंडरी गणित", "剑桥初中数学"),

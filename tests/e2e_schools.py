@@ -33,7 +33,7 @@ with sync_playwright() as p:
     signin(pg, 'hoa@abc.edu.vn', mpw); pg.wait_for_selector('#orgHead')
     ok('ABC International School' in pg.inner_text('#orgHead') and '0 / 50' in pg.inner_text('#orgHead') and pg.query_selector('nav a[href="#school"]') is not None, 'S3 The manager lands on My school (0 / 50 seats)')
     pg.click('#orgTab-teachers'); pg.wait_for_selector('#orgTeacherEmail'); pg.fill('#orgTeacherEmail', 'lan@abc.edu.vn'); pg.click('#orgTeacherAdd'); pg.wait_for_selector('#orgTeacherMade b.mono')
-    tpw = pg.inner_text('#orgTeacherMade b.mono'); ok(len(tpw) == 8, 'S3 The manager adds a teacher and gets her password')
+    tpw = pg.inner_text('#orgTeacherMade b.mono'); pg.wait_for_function("document.querySelector('#orgTeachers').innerText.includes('lan@abc.edu.vn')"); ok(len(tpw) == 8, 'S3 The manager adds a teacher, gets her password and sees her in the list')
     pg.click('#orgTab-classes'); pg.wait_for_selector('#orgClassName'); pg.fill('#orgClassName', '7A'); pg.select_option('#orgClassStage', '7')
     pg.select_option('#orgClassTeacher', label='lan@abc.edu.vn'); pg.click('#orgClassSave'); pg.wait_for_selector('.orgclass')
     ok('7A' in pg.inner_text('#orgClasses') and 'lan@abc.edu.vn' in pg.inner_text('#orgClasses'), 'S3 The manager makes class 7A (Stage 7) for the teacher')

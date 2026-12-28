@@ -291,9 +291,9 @@ NOTES[(9, "9.3")] = L(
             explain("m3u09s3a03", "* Advanced. Write three pairs of numbers that make 1000 where neither is a multiple of 100.", [("pairs", ["\\d+ ?(\\+|and) ?\\d+"])], 1, "e.g. 250 + 750, 450 + 550, 910 + 90.", "", diff="VH", obj="O3"),
         ],
         "more": [
-            num("m3u09s3m01", "3 + ? = 10", 7, "", "", obj="O3"),
-            num("m3u09s3m02", "30 + ? = 100", 70, "", "", obj="O3"),
-            num("m3u09s3m03", "300 + ? = 1000", 700, "", "", obj="O3"),
+            num("m3u09s3m01", "8 + ? = 10", 2, "", "", obj="O3"),
+            num("m3u09s3m02", "80 + ? = 100", 20, "", "", obj="O3"),
+            num("m3u09s3m03", "800 + ? = 1000", 200, "", "", obj="O3"),
             num("m3u09s3m04", "60 + ? = 100", 40, "", "", obj="O3"),
             num("m3u09s3m05", "500 + ? = 1000", 500, "", "", obj="O3"),
             num("m3u09s3m06", "100 − 20?", 80, "", "", obj="O3"),

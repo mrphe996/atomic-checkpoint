@@ -42,6 +42,7 @@ with sync_playwright() as p:
             if r['on'] != t or r['g'] != g or 'did not load' in r['t'] or len(r['t']) < 30 or 'undefined' in r['t'] or 'NaN' in r['t']: bad.append((g, t, r['on'], r['g'], r['t'][:80]))
         if t and pg.query_selector('#lpWorld .isle-peek'): bad += [(g, x) for x in pg.eval_on_selector_all('#lpWorld .isle-peek .isle-name', 'l => l.filter(t => { const b = t.getBBox(); return b.x < -92 || b.x + b.width > 69; }).map(t => t.textContent)')]
         if bool(pg.query_selector('#lpWorld .isle-map')) != (n < 7): bad.append((g, 'journey'))
+        if pg.query_selector('#lpWorld .isle-map'): bad += [(g, x) for x in pg.evaluate("""() => { const m = document.querySelector('#lpWorld .isle-map'), R = e => e.getBoundingClientRect(), out = [], path = m.querySelector(':scope > path[stroke-dasharray="2 14"]'); m.querySelectorAll('.clu').forEach(c => { const b = R(c.querySelector('rect')); if (!(path.compareDocumentPosition(c) & 4)) out.push('the path runs over ' + c.id); m.querySelectorAll('.isle').forEach(i => { const r = R(i); if (Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 2 && Math.min(r.right, b.right) - Math.max(r.left, b.left) > 2) out.push(i.id + ' stands on ' + c.id); }); }); return out; }""")]
     ok(seen == 156 and not bad and wide <= 0, f'L7 27 courses: a click on the stage shows its name, age, Unit 3 of three subjects, true numbers and only its own parts; {seen} parts load, nothing wider than the window {bad[:2]}')
     # 5. the five word games
     bad = []

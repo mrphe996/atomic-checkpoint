@@ -121,7 +121,7 @@ with sync_playwright() as p:
     pg.evaluate("Core.switchStage(6)"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(2000)
     ok(pg.query_selector('a[href^="#gm-"]') is None, 'G24 Stage 6 has no word games')
     # on a phone the list of games is long: the game that is tapped starts with its question on the screen, in a lesson and on the home page, and the arrows of the car game too (GAME-VIEW-01)
-    SEEN = """g => { const h = document.querySelector('header.top').getBoundingClientRect().bottom; return ['#gPrompt', ...(g === 'racer' ? ['#gLeft', '#gRight'] : [])].filter(x => { const r = document.querySelector(x).getBoundingClientRect(); return r.top < h - 1 || r.bottom > innerHeight + 1; }).map(x => [g, x, innerWidth, innerHeight, Math.round(document.querySelector(x).getBoundingClientRect().bottom)]); }"""
+    SEEN = """g => { const h = document.querySelector('header.top').getBoundingClientRect().bottom; return ['#gPrompt', ...(g === 'racer' ? ['#gLeft', '#gRight'] : g === 'whack' ? ['.ghole:last-child'] : [])].filter(x => { const r = document.querySelector(x).getBoundingClientRect(); return r.top < h - 1 || r.bottom > innerHeight + 1; }).map(x => [g, x, innerWidth, innerHeight, Math.round(document.querySelector(x).getBoundingClientRect().bottom)]); }"""
     lost, home, road = [], [], []
     for w, hh in ((390, 664), (360, 640), (1366, 700)):
         ph = b.new_page(viewport={'width': w, 'height': hh}, reduced_motion='reduce'); ph.on('pageerror', lambda e: errs.append(str(e))); ph.goto(BASE + '?reset=1#welcome'); ph.wait_for_selector('#lpSel [data-n="1"]'); ph.wait_for_selector('#homeGame .tp-q')
