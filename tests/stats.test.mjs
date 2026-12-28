@@ -17,9 +17,10 @@ test('practice questions: the number the course index has, which hides what the 
   for (const g of ALL.filter(g => g < 20)) assert.equal(load(`stage${g}.json`).units.reduce((a, u) => a + (u.qs || 0), 0), S.courses[g].questions, `course ${g}`);
 });
 test('numbers that stand as words in the page and in its translations', () => {
-  const page = fs.readFileSync(path.join(ROOT, 'web/home.js'), 'utf8'), T = S.total;
-  for (const w of [`${T.sims} models to move`, `all ${T.courses} courses`, `Nine stages, ${T.courses} courses`]) assert.ok(page.includes(w), `web/home.js should say "${w}": change the words there and in tools/i18n/app_home.py`);
-  const words = (page.match(/Five word games|All five games/g) || []).length; assert.equal(words, 2);
+  const page = fs.readFileSync(path.join(ROOT, 'web/home.js'), 'utf8'), src = fs.readFileSync(path.join(ROOT, 'web/games.js'), 'utf8'), at = src.indexOf('const GAMES = ['), games = src.slice(at, src.indexOf('];', at)).match(/\bid: '/g).length;
+  assert.equal(games, 5, 'web/home.js says "Five games": change the word there and in tools/i18n/app_home.py'); assert.equal((page.match(/\bFive games\b/g) || []).length, 2);
+  // every other number of the page is read from stats.json, so it cannot grow old in a sentence
+  assert.deepEqual([...page.matchAll(/'[^'\n]*\b(\d[\d,]*) (courses|lessons|films|questions|Unit Tests|papers|experiments|models|words|games)\b[^'\n]*'/g)].map(m => m[0]), []);
 });
 test('the tasters are practice questions of Unit 3, never a question of a test', () => {
   for (const g of ALL) { const d = load(`stage${g}-unit03.json`), pool = new Set(d.sections.flatMap(s => ['req', 'prac', 'adv', 'grq'].flatMap(k => (s[k] || []).map(q => q.id)))), t = TRY[g], qs = [...(t.q || []), ...(t.tap || [])];

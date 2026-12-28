@@ -125,7 +125,7 @@
         H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
-      room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(); };
+      room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(['read', 'gram', 'look'].includes(t.part)); };   // these three say only what to do: without it the button was mute from the second question on (SPEAKER-MUTE-01)
       const tv = room().querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
       const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); recording(q, host.querySelector('.tp-q')); };
       mine = null; prompt(first);

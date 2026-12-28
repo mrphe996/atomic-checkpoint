@@ -15,9 +15,9 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}, locale='vi-VN'); errs = []   # a Vietnamese browser still starts in English
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
-    pg.wait_for_selector('#homeTabs button'); n = len(pg.query_selector_all('#homeTabs button:not([hidden])')); ic = len(pg.query_selector_all('#homeTabs button:not([hidden]) > svg'))
+    pg.wait_for_selector('#homeTabs button'); has = lambda k: (pg.click(f'#lpSel [data-sub="{k}"]'), pg.wait_for_timeout(300), 'Experiment' in pg.inner_text('#homeTabs') or 'xperiment' in pg.inner_text('#inside'))[2]; xp = [has(k) for k in (10, 20, 0)]
     ok(pg.get_attribute('html', 'lang').startswith('en'), 'L0 English is the default language')
-    ok(n == 8 and ic == 8 and 'Experiment' in pg.inner_text('#homeTabs'), f'L1 Home page lists what is inside every course, experiments included ({n} functions, {ic} drawings)')
+    ok(xp == [False, False, True], f'L1 The home page shows experiments for Science only: Mathematics, English, Science {xp}')
     ok(pg.query_selector('#lpPlans') is None and pg.get_attribute('#lpPrices', 'href') == '#pricing', 'L2 Home page has no plans section, only a quiet link to the prices')
     pg.select_option('#langPick', 'zh'); pg.wait_for_selector('#homeTabs button'); pg.wait_for_timeout(900)
     ok(pg.get_attribute('html', 'lang') == 'zh' and '实验' in pg.inner_text('#homeTabs') and '登录' in pg.inner_text('#signInLink'), 'L4 Choosing Chinese translates the home page and it stays chosen after the reload')
