@@ -136,6 +136,12 @@
     given.filter(([v]) => !mk.has(v)).concat(given.filter(([v]) => mk.has(v))).forEach(([v, lb]) => { s += L(sx(v), y - 7, sx(v), y + 7, { w: 1.5 }) + (lb === '' ? '' : put(sx(v), lb)); });
     (o.hops || []).forEach(h => { if (!bare && h.from % ev && h.from % st === 0 && h.from >= mn && h.from <= mx) s += put(sx(h.from), num(h.from)); });
     (o.marks || []).forEach(v => { s += `<circle cx="${sx(v)}" cy="${y}" r="7" fill="${BLUE}"/>`; });
+    // o.thing 'pencil' | 'crayon' | 'leaf' | 'ribbon': what is measured, drawn above the line from its start to o.mark (the question spoke of a pencil that nobody saw: THING-DRAWN-01)
+    if (o.thing) { const b = sx(o.mark), t = y - 48, m = y - 34, q = y - 20, mid = (x0 + b) / 2, P = (d, f) => `<path d="${d}" fill="${f}" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>`;
+      s += { pencil: P(`M${x0 + 12} ${t}H${b - 24}V${q}H${x0 + 12}z`, '#FFC83D') + P(`M${x0} ${t}h12v28h-12z`, '#F48FB1') + P(`M${b - 24} ${t}L${b} ${m}L${b - 24} ${q}z`, '#F3D9B1') + P(`M${b - 9} ${m - 5}L${b} ${m}L${b - 9} ${m + 5}z`, '#222'),
+        crayon: P(`M${x0} ${t}H${b - 16}V${q}H${x0}z`, '#E5484D') + P(`M${x0 + 9} ${t}h9v28h-9z`, '#fff') + P(`M${b - 16} ${t + 5}L${b} ${m}L${b - 16} ${q - 5}z`, '#E5484D'),
+        leaf: P(`M${x0} ${m}Q${mid} ${t - 14} ${b} ${m}Q${mid} ${q + 14} ${x0} ${m}z`, '#5CBB63') + P(`M${x0} ${m}H${b}`, 'none'),
+        ribbon: P(`M${x0} ${t}H${b}L${b - 12} ${m}L${b} ${q}H${x0}z`, '#F06AB0') }[o.thing]; }
     if (o.mark != null) { const xm = sx(o.mark), idm = id + 'm'; s += arrow(idm, BLUE) + L(xm, y - 70, xm, y - 10, { c: BLUE, w: 3, m: idm }); }
     const a = o.from, b = o.to, yy = y - 34;
     if (a || b) { const xa = a ? sx(a.v) : x0 - 20, xb = b ? sx(b.v) : x1 + 20; s += L(xa, yy, xb, yy, { c: BLUE, w: 4 }) + (!a ? `<path d="M${x0 - 14} ${yy - 6} l-10 6 l10 6" fill="${BLUE}"/>` : '') + (!b ? `<path d="M${x1 + 14} ${yy - 6} l10 6 l-10 6" fill="${BLUE}"/>` : '');

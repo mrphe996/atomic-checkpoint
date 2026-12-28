@@ -1,6 +1,6 @@
 // What was still open after the review of 23 Dec 2026: typed answers of Maths 3 to 6 give a learner something to go on after a wrong answer,
 // and the small screen faults on the list stay fixed. Practice only: Unit Tests, Check Progress papers and English are not touched.
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { spawnSync } from 'node:child_process';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { spawnSync } from 'node:child_process'; import vm from 'node:vm';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), G = createRequire(import.meta.url)(path.join(ROOT, 'shared/grade-core.js')), all = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'web/content'))) { const m = f.match(/^stage(\d+)-unit\d+\.json$/); if (!m || +m[1] > 19) continue;
   for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).sections) for (const k of ['req', 'prac', 'adv', 'more', 'ext']) all.push(...(s[k] || []).map(q => ({ ...q, st: +m[1] }))); }
@@ -24,6 +24,21 @@ test('a calculation of Maths 3 to 6 has a hint about its own numbers', () => {
   const old = /^(Use the link between multiplication and division|Use the decimal point or the ones column as a starting point|Split the first factor into tens and ones)\.$/;
   assert.deepEqual(all.filter(q => q.st >= 13 && q.st <= 16 && old.test(q.hint || '') && !(q.hint.startsWith('Split') && /^Calculate \d\d × \d\.$/.test(q.prompt))).map(q => q.id), []);
   assert.deepEqual(all.filter(q => q.st < 15 && /decimal point|power of ten/.test(q.hint || '') && !/\d\.\d/.test(JSON.stringify([q.prompt, q.answer]))).map(q => q.id), []);
+});
+test('an explanation shows no notes for a marker, and no step ends at "e.g.", inside a quotation or a bracket (MARK-NOTE-01, STEP-CUT-01)', () => {
+  const window = { GradeCore: G }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'web/qengine.js'), 'utf8'), { window, document: {} }); const cut = t => [...window.QE.sentences(t)], off = [];
+  assert.deepEqual(cut('Step 1 (M1): 4 → 40. Step 2 (A1): 40 → 0.04. Any 3 points.'), ['Step 1: 4 → 40.', 'Step 2: 40 → 0.04.']); assert.deepEqual(cut('M1: side = 3 m. A1: area = 9 m².'), ['Side = 3 m.', 'Area = 9 m².']);
+  assert.deepEqual(cut('Not always, e.g. 2 is even. He said: “No. Some dogs swim.” Any 3 points on a line. No. It sinks.'), ['Not always, e.g. 2 is even.', 'He said: “No. Some dogs swim.” Any 3 points on a line.', 'No. It sinks.']);
+  let n = 0; for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')).sections.forEach(s => [...s.stops.map(x => x.q), ...['req', 'prac', 'adv', 'more', 'grq'].flatMap(k => s[k] || [])].forEach(q => { if (!q.reason) return; n++; const l = cut(q.reason);
+    if (!l.length || l.some(x => /\([MAB]\d\)|^[MAB]1:|^Any \d points?\.$|^1 mark each\.$/.test(x)) || l.slice(0, -1).some(x => /\b(?:e\.g|i\.e)\.$/i.test(x) || x.split('“').length > x.split('”').length || x.split('(').length > x.split(')').length)) off.push(q.id); }));
+  assert.ok(n > 30000, n); assert.deepEqual(off, []);
+});
+test('a step that the author numbered has one number on the page (STEP-TWICE-01)', () => {
+  const window = { GradeCore: G }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'web/qengine.js'), 'utf8'), { window, document: {} }); const num = t => JSON.parse(JSON.stringify(window.QE.numbered(t))), off = []; let n = 0;
+  assert.deepEqual(num('Method: check both. Step 1 (M1): the side is 3 m. It is given. Step 2: x = −3 × 2. Step 3, so: a = 5.'), [['Method: check both.'], ['The side is 3 m. It is given.', 'x = −3 × 2.', 'So: a = 5.']]);
+  assert.deepEqual(num('It floats. Wood is light.'), [[], ['It floats.', 'Wood is light.']]);
+  all.forEach(q => { if (!/Step \d/.test(q.reason || '')) return; n++; const [, own] = num(q.reason); const odd = own.find(x => /^(Step \d+[:,.]|[a-z]{3}|[,.:;)–])/.test(x)); if (odd != null) off.push([q.id, odd.slice(0, 60)]); });
+  assert.ok(n > 5000, n); assert.deepEqual(off, []);
 });
 test('the answer is inside the picture it is read from', () => {
   for (const id of ['m3u13s2r03', 'm3u13s2m02', 'm3u13s2m03', 'm3u13s2m04']) assert.equal(byId(id).fig.kind, 'ctable', id);

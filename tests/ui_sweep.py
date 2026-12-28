@@ -68,7 +68,7 @@ with sync_playwright() as p:
             key = f'{size} {tag} #{r}'; report[key] = pg.evaluate(CHECK)
             pg.screenshot(path=f"{OUT}/{size}_{tag}_{r}.jpg", type='jpeg', quality=70, full_page=False)
             print(key, len(report[key]), flush=True)
-        pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+        pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
         for r in GUEST: go(pg, r); snap('guest', r)
         pg.evaluate("(async()=>{ await Backend.signUp({email:'sw@example.com',password:'password123',name:'Sam Sweep',birthYear:2013,grade:'Year 7',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(7); await Core.switchUnit(1); })()"); pg.wait_for_timeout(3000)
         for r in S7: go(pg, r); snap('s7', r)

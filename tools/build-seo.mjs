@@ -9,14 +9,16 @@ import fs from 'node:fs';
 const W = new URL('../web/', import.meta.url).pathname;
 const SITE = (process.env.SITE_URL || 'https://camday.academy').replace(/\/$/, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// [address, route, title, description, more words for the page itself]. Search results show about 160 letters of a description
 const PAGES = [
-  ['science', 'courses-science', 'Cambridge Science online, Stages 1 to 9 – Camday', 'Cambridge Primary and Lower Secondary Science, Stages 1 to 9: lesson videos that ask questions, virtual experiments, practice for every topic and Unit Tests.'],
-  ['maths', 'courses-maths', 'Cambridge Mathematics online, Stages 1 to 9 – Camday', 'Cambridge Primary and Lower Secondary Mathematics, Stages 1 to 9: lesson videos, practice with worked steps for every topic, Unit Tests and Checkpoint-style papers.'],
-  ['english', 'courses-esl', 'Cambridge English (ESL) online, Stages 1 to 9 – Camday', 'Cambridge English as a Second Language, Stages 1 to 9: listening, speaking, reading, writing and grammar practice for every unit.'],
-  ['pricing', 'pricing', 'Prices and plans – Camday', 'Camday plans: 6 months or 1 year per stage, Science, Mathematics and English, with a free trial unit.'],
-  ['schools', 'schools', 'Camday for schools and tutors', 'Camday for schools, centres and tutors: classes, homework, class tests and progress for every student.'],
+  ['science', 'courses-science', 'Cambridge Science online, Stages 1 to 9 – Camday', 'Science for Cambridge Stages 1 to 9: lesson films that ask questions, experiments, practice, Unit Tests, Progress Check and Checkpoint papers. Unit 3 is free.'],
+  ['maths', 'courses-maths', 'Cambridge Mathematics online, Stages 1 to 9 – Camday', 'Mathematics for Cambridge Stages 1 to 9: lesson films, practice with worked steps, Unit Tests, Progress Check and Checkpoint papers. Unit 3 is free.'],
+  ['english', 'courses-esl', 'Cambridge English (ESL) online, Stages 1 to 9 – Camday', 'English for Cambridge Stages 1 to 9: listening, speaking, reading, writing and grammar, Progress Check and Checkpoint papers. Unit 3 is free.'],
+  ['pricing', 'pricing', 'Prices and plans – Camday', 'Camday plans: one, two or three subjects of a stage, for 6 months or 1 year. One payment, nothing renews by itself. Unit 3 is free with an account.'],
+  ['schools', 'schools', 'Camday for schools and centres', 'Camday for schools, centres and teachers with 50 students or more: classes, homework, class tests and progress for every student.'],
   ['refund', 'refund', 'Refund and after-sales policy – Camday', 'When Camday refunds a payment, how plans are activated, and the support every learner gets after buying a plan.'],
-  ['contact', 'contact', 'Contact Camday', 'Contact Atomic Education Training and Technology Company Limited: hotline 0333 373 106, support@camday.academy, billing@camday.academy, legal@camday.academy, privacy@camday.academy.'],
+  ['contact', 'contact', 'Contact Camday', 'Contact Camday, made by Atomic Education: hotline 0333 373 106, support@camday.academy, billing@camday.academy.',
+    'Atomic Education Training and Technology Company Limited. Complaints: legal@camday.academy. Personal data: privacy@camday.academy.'],
   ['signin', 'signin', 'Log in – Camday', 'Log in to Camday to continue your lessons, practice and Unit Tests.'],
 ];
 // Progress Check: a hub page and one page per paper (web/content/pc-papers.json, written by tools/import-paper.mjs), so a search
@@ -24,18 +26,21 @@ const PAGES = [
 const PCP = fs.existsSync(W + 'content/pc-papers.json') ? JSON.parse(fs.readFileSync(W + 'content/pc-papers.json', 'utf8')) : [];
 const LEVEL = s => (s <= 6 ? 'Primary' : 'Lower Secondary');
 PAGES.push(['progress-check', 'pc', 'End-of-year Progress Check practice papers, Cambridge Stages 1 to 9 – Camday',
-  'Practise for the Cambridge end-of-year Progression Test online: full Science, Mathematics and English papers in Sets (Paper 1 and Paper 2) at Normal and Hard level, timed like the real test, marked when you hand in, with the mark scheme, your average and a leaderboard.']);
+  'Science, Mathematics and English papers for the end of the year, Cambridge Stages 1 to 9, normal and harder. The first two sets or papers are free with an account.',
+  'The papers have the length and the marks of the end-of-year test. They are timed, and marked when you hand in; then you see the mark scheme and your best score. Science and Mathematics Stages 1 and 2 are papers to print, with an answer key.']);
 PAGES.push(['checkpoint', 'checkpoint', 'Checkpoint practice papers, Cambridge Stage 6 and Stage 9 – Camday',
-  'Practice papers in the format of the Cambridge Primary Checkpoint (Stage 6) and Lower Secondary Checkpoint (Stage 9): Mathematics, Science and English, timed like the test, marked when you hand in, with the answers step by step.']);
+  'Practice papers in the format of the Checkpoint tests of Stage 6 and Stage 9: Mathematics, Science and English. Sets A and B are free with an account.',
+  'The papers are timed like the test and marked when you hand in, with the answers step by step.']);
 for (const p of PCP) {
   const hard = p.level === 'hard' ? 'Hard' : 'Normal', eng = /^English/.test(p.subject), no = eng ? p.set.charCodeAt(0) - 64 : p.number;   // English: every paper has all skills, so a set is one paper (Set A is Paper 1, Set J Paper 10)
   PAGES.push([`progress-check/stage-${p.stage}-${eng ? 'english' : `${String(p.subject).toLowerCase()}-set-${String(p.set).toLowerCase()}`}-paper-${no}`, `pc-${p.stage + (eng ? 20 : /^Math/.test(p.subject) ? 10 : 0)}`,
     `Stage ${p.stage} ${p.subject} end-of-year Progress Check – Paper ${no}${eng ? '' : `, Set ${p.set}`} (${hard}) – Camday`,
-    `Cambridge ${LEVEL(p.stage)} Stage ${p.stage} ${p.subject} end-of-year practice paper (Progression Test style): Paper ${no}${eng ? ' with listening, reading, Use of English and writing' : `, Set ${p.set}`}, ${hard} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, written answers marked online with the mark scheme. Compare your score with the average and the leaderboard.`]);
+    `End-of-year practice paper, Stage ${p.stage} ${p.subject}: Paper ${no}${eng ? '' : `, Set ${p.set}`}, ${hard.toLowerCase()} level. ${p.questions} questions, ${p.max} marks, ${p.minutes} minutes, marked online.`,
+    `Cambridge ${LEVEL(p.stage)}${eng ? ': listening, reading, Use of English and writing' : ''}. Written answers are marked with the mark scheme. When five learners have sat the paper, you also see the average and the leaderboard.`]);
 }
 const home = fs.readFileSync(W + 'index.html', 'utf8');
 const put = (h, re, to) => { if (!re.test(h)) throw new Error('build-seo: index.html no longer has ' + re); return h.replace(re, to); };
-for (const [slug, route, title, desc] of PAGES) {
+for (const [slug, route, title, desc, more] of PAGES) {
   const url = `${SITE}/${slug}/`;
   let h = put(home, /<meta charset="utf-8">/, `<meta charset="utf-8">\n<meta name="camday-route" content="${route}">\n<script src="/route.js"></script>`);
   h = put(h, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -44,7 +49,7 @@ for (const [slug, route, title, desc] of PAGES) {
   h = put(h, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
   h = put(h, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   h = put(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
-  h = put(h, /<h1>[^<]*<\/h1>\n<p>[^<]*<\/p>/, `<h1>${esc(title)}</h1>\n<p>${esc(desc)}</p>`);
+  h = put(h, /<h1>[^<]*<\/h1>\n<p>[^<]*<\/p>/, `<h1>${esc(title)}</h1>\n<p>${esc([desc, more].filter(Boolean).join(' '))}</p>`);
   h = h.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)/g, '$1="/');   // the page sits at /slug/: its files must load from the site root
   if (!slug.includes('/')) fs.rmSync(W + slug, { recursive: true, force: true }); fs.mkdirSync(W + slug, { recursive: true }); fs.writeFileSync(W + slug + '/index.html', h);
 }

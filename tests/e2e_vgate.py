@@ -16,12 +16,12 @@ with sync_playwright() as p:
     ctx.route('https://gate.test/**', gate); ctx.route('https://signed.test/**', lambda r: (fetched.append(r.request.url), r.fulfill(status=200, content_type='application/pdf', body=b'%PDF-1.4'))); ctx.route('https://bucket.test/**', lambda r: r.fulfill(status=404))
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel')
     ok(pg.evaluate('ATOMIC_CONFIG.videoGate') == 'https://gate.test/media', 'G0 Built with the gate')
-    pg.wait_for_selector('#courseDemo video', timeout=20000, state='attached')
-    src = pg.get_attribute('#courseDemo video', 'src') or ''
-    ok(src.startswith('https://signed.test/sc7/1-1') and 'bucket.test' not in src and any(a.startswith('sc7/1-1') for a in asked), f'G1 Home demo plays the signed link from the gate ({src[:60]})')
-    pg.click('#lpOpenCourse'); pg.wait_for_function("/^#v-\\d+-1$/.test(location.hash)", timeout=20000); pg.wait_for_selector('video', state='attached', timeout=20000); pg.wait_for_timeout(1000)
+    pg.click('#lpSel [data-n="7"]'); pg.wait_for_selector('#homePanel video[src]', timeout=20000, state='attached')
+    src = pg.get_attribute('#homePanel video', 'src') or ''
+    ok(src.startswith('https://signed.test/sc7/3-1') and 'bucket.test' not in src and any(a.startswith('sc7/3-1') for a in asked), f'G1 The home page plays the signed link from the gate ({src[:60]})')
+    pg.click('#cdOpen'); pg.wait_for_function("/^#v-\\d+-1$/.test(location.hash)", timeout=20000); pg.wait_for_selector('video', state='attached', timeout=20000); pg.wait_for_timeout(1000)
     srcs = pg.eval_on_selector_all('video', 'vs => vs.map(v => v.getAttribute("src") || v.currentSrc || "")')
-    ok(any(srcs) and all(s.startswith(('https://signed.test/', 'blob:')) for s in srcs if s) and any('/sc7/1-1' in u for u in fetched[1:] or fetched),
+    ok(any(srcs) and all(s.startswith(('https://signed.test/', 'blob:')) for s in srcs if s) and any('/sc7/3-1' in u for u in fetched[1:] or fetched),
        f'G2 The preview lesson video comes through the gate (signed link, or the player\'s blob copy of it: {[s[:40] for s in srcs]}, fetched {[u[:45] for u in fetched]})')
     ok(all('bucket.test' not in s for s in srcs) and 'bucket.test' not in pg.content(), 'G3 No public bucket link anywhere on the page')
     # documents: a free account on its free unit (3) opens the reading pack through the gate; book pages too

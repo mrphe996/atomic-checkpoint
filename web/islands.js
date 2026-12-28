@@ -498,10 +498,10 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       s += `<g class="isle${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" transform="translate(${p.x} ${p.y})">
         <g class="isle-pic" data-sid="${p.id}" tabindex="0" role="button" aria-label="Start lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars"><title>${esc(p.id + ' ' + p.title + ' – ' + f.q)}</title>
         <g class="isle-body">${base(T, bs)}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
-        ${p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">Mission</text></g>` : ''}
+        ${p.free || p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">${esc(p.free || 'Mission')}</text></g>` : ''}
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}</g>
         <g class="isle-peek" data-peek="${p.id}" tabindex="0" role="button" aria-label="Peek inside lesson ${p.id}: summary and words"><rect x="-96" y="76" width="192" height="30" rx="8" fill="#FFFFFF" ${I2}/>
-          <text x="-8" y="96" text-anchor="middle" class="isle-name">${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
+          <text x="-8" y="96" text-anchor="middle" class="isle-name"${(p.id + f.label).length > 17 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ''}>${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
         ${p.here ? `<g class="herechar" transform="translate(0 -40)"><g class="is-bob">${guide(T, 1.25)}</g></g>` : ''}</g>`; });
     G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}

@@ -29,7 +29,13 @@ def GROUPS(k, size, total="?"):
 
 
 def SHARE(total, k):
-    return BARS([{"label": f"{total} shared into {k} equal parts", "segs": [S("?", 1)] * k, "total": total}])
+    rest = str(total).isdigit() and int(total) % k   # 17 ÷ 2 = 8 r 1: the one that is left has its own box (BAR-ASK-01)
+    return BARS([{"label": f"{total} shared into {k} equal parts", "segs": [S("?", 1)] * k + ([S("left?", 1, 1)] if rest else []), "total": total}])
+
+
+def SOME(size, total, n=3):
+    """n boxes of size, then … : never as many boxes as there really are, or the … would be one box too many"""
+    k = float(n_(total)) / float(n_(size)); return [S(size, 1)] * max(1, min(n, -int(-k // 1) - 1))
 
 
 def FR(t):
@@ -102,7 +108,7 @@ def _pic0(q):
     m = _re.match(r"^(\d{3,4}) ÷ (\d{2})\?$", p)
     if m and int(m[2]) * 2 < int(m[1]): return BARS([{"label": f"groups of {m[2]}", "segs": [S(m[2], 1), S(m[2], 1), S("…", 3, 1)], "total": m[1]}], note="how many groups?")
     m = _re.match(r"^\? × (\d+) = (\d+)$", p) or _re.match(r"^(\d+) × \? = (\d+)$", p)
-    if m and int(m[2]) // int(m[1]) <= 12: return BARS([{"label": f"groups of {m[1]}", "segs": [S(m[1], 1)] * 3 + [S("…", 1, 3)], "total": m[2]}], note="how many groups?")
+    if m and int(m[2]) // int(m[1]) <= 12: return BARS([{"label": f"groups of {m[1]}", "segs": SOME(m[1], m[2]) + [S("…", 1, 3)], "total": m[2]}], note="how many groups?")
     m = _re.match(r"^(\d+) ÷ (\d+)(?:\?| = \?)$", p)
     if m and int(m[2]) <= 12 and int(m[2]) > 1: return SHARE(m[1], int(m[2]))
     m = _re.match(r"^(\d+(?:\.\d+)?) ([×÷]) (\d+(?:\.\d+)?)\?$", p)
@@ -141,7 +147,7 @@ def _pic0(q):
     m = _re.match(r"^(?:Mode|Median|Mean|Range) of ([\d., ]+)\?$", p)
     if m: return VALUES(m[1].split(","))
     m = _re.match(r"^Next: ([−\d., ]+)\?$", p)
-    if m: return BARS([{"label": "sequence", "segs": [S(t.strip(), 1, 2) for t in m[1].split(",")] + [S("?", 1, 1)]}])
+    if m: return BARS([{"label": "sequence", "segs": [S(t.strip(), 1, 2) for t in m[1].split(",") if t.strip()] + [S("?", 1, 1)]}])
     m = _re.match(r"^(?:Highest common factor|Lowest common multiple|First common multiple) of (\d+) and (\d+)\?$", p)
     if m: return {"kind": "sciCards", "cards": [{"icon": "", "t": m[1]}, {"icon": "", "t": m[2]}]}
     m = _re.match(r"^From \((\d+), (\d+)\)", p) or _re.match(r"^\((\d+), (\d+)\) → ", p)
@@ -186,7 +192,7 @@ def words(p):
     m = _re.search(r"(\d+) [a-z]+ in (?:packs|boxes|bags|groups|rows|teams) of (\d+)", p) or _re.search(r"How many (\d+)s in (\d+)", p)
     if m:
         size, total = (m[2], m[1]) if "packs" in m[0] or "boxes" in m[0] or "bags" in m[0] or "groups" in m[0] or "rows" in m[0] or "teams" in m[0] else (m[1], m[2])
-        return BARS([{"label": f"groups of {size}", "segs": [S(size, 1)] * 3 + [S("…", 1, 3)], "total": total}], note="how many groups?")
+        return BARS([{"label": f"groups of {size}", "segs": SOME(size, total) + [S("…", 1, 3)], "total": total}], note="how many groups?")
     m = _re.search(r"had (\d+) [a-z ]*?and (?:gave away|lost|used|ate|spent|sold) (\d+)", p) or _re.search(r"(?:is|was) (\d+) (?:cm|m|g|kg|ml|l)\.? You (?:cut off|use|pour out) (\d+)", p) or _re.search(r"(\d+) (?:cm|m|g|kg|ml) [a-z]+; (\d+) (?:cm|m|g|kg|ml) used", p)
     if m: return PART(m[1], m[2], "−")
     m = _re.search(r"[Cc]hange from \$(\d+(?:\.\d+)?) (?:for|when you spend) \$(\d+(?:\.\d+)?)", p)

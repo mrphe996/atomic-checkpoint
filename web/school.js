@@ -186,7 +186,7 @@
         el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add a teacher'),
           el('p', { class: 'muted' }, 'The teacher logs in with this e-mail and sees only the classes you give them.'), el('div', { class: 'orgform' }, el('label', {}, 'E-mail', em)), e,
           el('button', { class: 'btn primary', type: 'button', id: 'orgTeacherAdd', onclick: async () => { try { e.hidden = true; const r = await Backend.org.addTeacher(em.value);
-            shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, 'Login for ', el('b', {}, r.email), ' – password ', el('b', { class: 'mono' }, r.password), '. Shown only now: give it to the teacher, who can change it in Settings.'));
+            shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, 'Login for ', el('b', {}, r.email), ' – password ', el('b', { class: 'mono' }, r.password), '. Shown only now: give it to the teacher. For a new one, the teacher uses “Forgotten your password?” on the log-in page.'));
             Core.S.org = await Backend.org.me(); } catch (x) { fail(e, x); } } }, 'Add teacher'), shown)];
     }
 
@@ -217,24 +217,36 @@
 
     // public page
     function forSchools() {
-      const m = $main(); const e = errEl();
-      const f = (label, input) => el('label', {}, label, input);
-      const org = el('input', { id: 'orgReqOrg', maxlength: 120 }), kind = el('select', { id: 'orgReqKind' }, ...Object.entries(KIND).map(([k, v]) => el('option', { value: k }, v)));
-      const name = el('input', { id: 'orgReqName', maxlength: 80, autocomplete: 'name' }), email = el('input', { id: 'orgReqEmail', type: 'email', maxlength: 200, autocomplete: 'email' });
-      const phone = el('input', { id: 'orgReqPhone', type: 'tel', maxlength: 40, autocomplete: 'tel' }), seats = el('input', { id: 'orgReqSeats', type: 'number', min: 50, value: '50' }), note = el('textarea', { id: 'orgReqMsg', rows: 3, maxlength: 2000 });
-      const done = el('div', { id: 'orgReqDone', hidden: true, class: 'banner info', role: 'status' }, el('b', {}, 'Thank you. '), 'Camday will write to you within two working days with a quote and a demo login.');
-      const form = el('form', { class: 'card', id: 'orgReqForm', onsubmit: async ev => { ev.preventDefault(); e.hidden = true;
-        try { await Backend.org.request({ org: org.value, kind: kind.value, name: name.value, email: email.value, phone: phone.value, seats: seats.value, message: note.value }); form.hidden = true; done.hidden = false; } catch (x) { fail(e, x); } } },
-        el('h2', { style: 'margin-top:0' }, 'Ask for a quote'), el('div', { class: 'orgform' }, f('School or centre', org), f('Type', kind), f('Your name', name), f('E-mail', email), f('Phone (optional)', phone), f('Number of students', seats)),
-        f('Anything else (optional)', note), e, el('button', { class: 'btn gold', type: 'submit', id: 'orgReqSend' }, 'Send'));
+      const m = $main(); const e = errEl(), checks = [];
+      // each mistake is named at its own field, in the language of the page (the bubbles of the browser speak the language of the browser)
+      const f = (label, input, ok, say) => { const note = el('small', { class: 'err', id: input.id + 'Err', hidden: true }, say);
+        const check = () => { const bad = !ok(input.value.trim()); note.hidden = !bad; input.setAttribute('aria-invalid', String(bad)); if (bad) input.setAttribute('aria-describedby', note.id); else input.removeAttribute('aria-describedby'); return bad ? input : null; };
+        if (ok) { checks.push(check); input.addEventListener('input', () => { if (!note.hidden) check(); }); }
+        return el('label', {}, el('span', {}, label, input.required ? ' *' : ''), input, ok ? note : null); };
+      const org = el('input', { id: 'orgReqOrg', maxlength: 120, required: true }), kind = el('select', { id: 'orgReqKind' }, ...Object.entries(KIND).map(([k, v]) => el('option', { value: k }, v)));
+      const name = el('input', { id: 'orgReqName', maxlength: 80, autocomplete: 'name', required: true }), email = el('input', { id: 'orgReqEmail', type: 'email', maxlength: 200, autocomplete: 'email', required: true });
+      const phone = el('input', { id: 'orgReqPhone', type: 'tel', maxlength: 40, autocomplete: 'tel' }), seats = el('input', { id: 'orgReqSeats', type: 'number', min: 50, value: '50', required: true }), note = el('textarea', { id: 'orgReqMsg', rows: 3, maxlength: 2000 });
+      const done = el('div', { id: 'orgReqDone', hidden: true, class: 'banner info', role: 'status', tabindex: '-1' }, el('b', {}, 'Thank you. '), 'Camday answers by e-mail with a quote.');
+      const send = el('button', { class: 'btn gold', type: 'submit', id: 'orgReqSend' }, 'Send');
+      const form = el('form', { class: 'card', id: 'orgReqForm', novalidate: true, onsubmit: async ev => { ev.preventDefault(); e.hidden = true;
+        const bad = checks.map(c => c()).find(Boolean); if (bad) { bad.focus(); return; }
+        send.disabled = true;   // a second press while the first is on its way sent the request twice
+        try { await Backend.org.request({ org: org.value, kind: kind.value, name: name.value, email: email.value, phone: phone.value, seats: seats.value, message: note.value }); }
+        catch (x) { send.disabled = false; fail(e, x); return; }
+        form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); } },   // the page is shorter without the form: the thank-you stood above the screen (THANKS-SEEN-01)
+        el('h2', { style: 'margin-top:0' }, 'Ask for a quote'), el('p', { class: 'muted' }, 'Fields with * are needed.'), el('div', { class: 'orgform' }, f('School or centre', org, v => v.length > 1, 'Write the name of the school or centre.'), f('Type', kind), f('Your name', name, v => v.length > 1, 'Write your name.'),
+          f('E-mail', email, v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), 'Write your e-mail address, for example hoa@school.edu.vn.'), f('Phone (optional)', phone, v => !v || /^[+\d(][\d\s().-]{5,}$/.test(v), 'Write the phone number in digits.'), f('Number of students', seats, v => v >= 50, 'Camday for schools starts at 50 students.'),
+          f('Anything else (optional)', note)), e, send);
+      const next = el('section', { class: 'card', id: 'orgNext' }, el('h2', { style: 'margin-top:0' }, 'What happens next'), el('ol', {}, ...['Camday sends you a quote by e-mail.', 'After the payment Camday opens your school and gives the manager a login.', 'The manager makes the classes, adds the teachers and pastes the class lists. Every student then has a login.'].map(t => el('li', {}, t))));
       const box = (icon, t, d) => el('div', { class: 'card lp-in' }, CamEmoji.el(icon, 30), el('h3', {}, t), el('p', {}, d));
       m.append(el('section', { class: 'lp-sec', id: 'forSchools' }, el('span', { class: 'eyebrow' }, 'FOR SCHOOLS, CENTRES AND TEACHERS'), el('h1', {}, 'Camday for your students'),
-        el('p', { class: 'lead' }, 'Give every student the whole Cambridge course – lessons, practice, experiments, Unit Tests and exam papers – and follow the class from one place. From 50 student accounts.'),
-        el('div', { class: 'lp-ingrid' }, box('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and password for every student and prints the slips. No student e-mail needed.'),
+        el('p', { class: 'lead' }, 'Give every student the full course of their stage in the subjects you choose – lessons, practice, Unit Tests and exam papers – and follow the class from one place. From 50 student accounts.'),
+        el('div', { class: 'lp-ingrid' }, box('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and a password for every student, with slips to print. No student e-mail needed.'),
           box('target', 'See the whole class', 'Practice done, Unit Tests passed and the units the class finds hardest – for each class, with a CSV download.'),
-          box('pencil', 'Teachers and classes', 'Add your teachers and give each one their classes. Teachers see only their own students.'),
-          box('medal', 'The full course', 'Every lesson, the lesson books, unit experiments, Unit Tests and Checkpoint-style papers of the stage. The 1-year licence adds Tutor Camday.')),
-        el('p', { class: 'muted' }, 'Prices depend on the number of students and the plan (6 months or 1 year). Payment by bank transfer against an invoice.'), form, done));
+          box('pencil', 'Teachers and classes', 'Add your teachers and choose one for each class. They see only their own students, set units as homework and build class tests.'),
+          box('medal', 'The full course', 'Every lesson, the Unit Tests and the exam papers of the stage, an experiment for every Science unit, and lesson books from Stage 3 (English: from Stage 6). The 1-year licence adds Tutor Camday, where the parents agree to the AI.')),
+        el('p', {}, 'The logins of teachers and managers set work and show results; they do not open the lessons.'),
+        el('p', { class: 'muted' }, 'Prices depend on the number of students and the plan (6 months or 1 year). Payment by bank transfer against an invoice.'), form, done, next));
     }
 
     // admin console tab

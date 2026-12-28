@@ -64,9 +64,10 @@ with sync_playwright() as p:
     ctx, pg = newpage(b)
 
     # ---------- 1. public pages ----------
-    pg.goto(BASE); pg.wait_for_selector('#heroStart')
+    pg.goto(BASE); pg.wait_for_selector('#lpSel')
     t = txt(pg)
-    ok('Try the whole course' in t and 'No sign-up' in t and pg.query_selector('.lp-step') is not None and len(pg.query_selector_all('.lp-unit')) == 14 and 'not affiliated with or endorsed by Cambridge' not in t, '1a Landing page: designed hero, 4-step demo boxes, 14 unit boxes, no footer disclaimer (removed 16 Dec)')
+    pg.wait_for_selector('#lpUnits .lp-unit'); t = txt(pg)
+    ok('Try Unit 3 of every course, free' in t and 'with no account' in t and len(pg.query_selector_all('#homeTabs button:not([hidden])')) == 8 and pg.query_selector('.tp-inline .opt') is not None and len(pg.query_selector_all('.lp-unit')) == 6 and 'not affiliated with or endorsed by Cambridge' not in t, '1a Landing page: what is free, 8 functions, a game to play at once, the 6 units of Science 1, no footer disclaimer (removed 16 Dec)')
     ok("Learner's Book" not in t and "LET'S MAP" not in t and not re.search(r'\bp\.\s?\d', t), '1b No textbook names or page numbers on the landing page')
     ok('Compiled by' not in t and 'Written by the Camday teaching team' in t, '1b2 Footer credits the Camday teaching team only')
     pg.screenshot(path=f'{SHOTS}/01_landing.png')
@@ -84,11 +85,11 @@ with sync_playwright() as p:
     go(pg, 'test'); ok(h(pg) == '#signin', '1f Unit Test needs an account when logged out')
 
     # ---------- 1g. guest mode ----------
-    go(pg, 'home'); pg.wait_for_selector('#courseDemo video'); ok('media/mv/' in (pg.get_attribute('#courseDemo video', 'src') or ''), '1f1 The home demo plays the new lesson video')
-    pg.click('#courseDemo [data-step="practice"]'); pg.click('.lp-qopen .btn.primary >> nth=0'); pg.wait_for_timeout(200)
-    ok(pg.query_selector('.lp-fbbox') is not None, '1f2 Visitors can answer demo questions on the home page without signing in')
-    pg.click('#courseDemo [data-step="test"]'); ok(pg.query_selector('#courseDemo .lp-locked') is not None, '1f3 The Test step of the demo needs an account')
-    pg.click('#heroGuest'); pg.wait_for_function("location.hash==='#v-3-1'"); pg.wait_for_timeout(400)
+    go(pg, 'home'); pg.click('#lpSel [data-n="7"]'); pg.wait_for_selector('#homePanel video', state='attached'); pg.wait_for_timeout(300); ok('media/mv/' in (pg.get_attribute('#homePanel video', 'src') or ''), '1f1 The home page plays the lesson film of the chosen course')
+    pg.click('#homeTabs [data-tab="do"]'); pg.click('#homePanel .opt >> nth=0'); pg.click('#homePanel .qacts .btn.primary'); pg.wait_for_timeout(300)
+    ok(pg.inner_text('#homePanel .fb').strip() != '', '1f2 Visitors can answer practice questions on the home page without signing in')
+    pg.click('#homeTabs [data-tab="test"]'); pg.wait_for_selector('#homePanel .hm-dl'); ok('With a plan' in pg.inner_text('#homePanel .hm-ptop'), '1f3 The Unit Tests are shown as part of a plan')
+    pg.click('#homeTabs [data-tab="watch"]'); pg.click('#cdOpen'); pg.wait_for_function("location.hash==='#v-3-1'"); pg.wait_for_timeout(400)
     ok(pg.evaluate('Core.S.guest') and pg.query_selector('#signUpLink') is not None, '1g Guest starts topic 3.1 straight away with a Sign-up button in the header')
     go(pg, 'ex-3-1'); ok(pg.query_selector('#guestWall') is None and 'part of the full' not in txt(pg), '1h Guest can practice 3.1')
     pg.evaluate("(()=>{const st=Core.cur(); const q=Core.sec('3.1').req[0]; st.items[q.id]={done:true,ok:true,tries:1,score:1}; Core.persist(); Core.flush();})()"); pg.wait_for_timeout(300)
@@ -209,8 +210,11 @@ with sync_playwright() as p:
     pg.screenshot(path=f'{SHOTS}/05_cert.png')
     with pg.expect_download() as dl: pg.click('#dlCert')
     ok(dl.value.suggested_filename.endswith('.pdf'), '8c Certificate downloads as PDF')
-    go(pg, 'verify'); pg.fill('#vfCode', code); pg.click('#vfBtn'); pg.wait_for_timeout(400); ok('Genuine' in txt(pg), '8d Public verification confirms the code')
+    go(pg, 'verify'); pg.fill('#vfCode', code); pg.click('#vfBtn'); pg.wait_for_timeout(400); ok('Genuine' in txt(pg) and 'for Cambridge Stage 7 Science on' in txt(pg), '8d Public verification confirms the code, the subject and the stage')
     pg.fill('#vfCode', 'AE-S7-2026-FAKE0000'); pg.click('#vfBtn'); pg.wait_for_timeout(400); ok('No certificate has this code' in txt(pg), '8e Unknown codes are rejected')
+    # the server answers with the number of the course (17 = Mathematics Stage 7, 29 = English Stage 9): the page said "Stage 17 Science" (CERT-NAME-01)
+    said = pg.evaluate("async () => { const keep = Backend.verifyCertificate, out = []; for (const stage of [17, 29]) { Backend.verifyCertificate = async () => ({ name_on_certificate: 'An', stage, issued_at: '2026-12-28T00:00:00Z' }); document.getElementById('vfBtn').click(); await new Promise(r => setTimeout(r, 200)); out.push(document.querySelector('.banner.ok').innerText); } Backend.verifyCertificate = keep; return out; }")
+    ok('for Cambridge Stage 7 Mathematics on 2026-12-28' in said[0] and 'for Cambridge Stage 9 English (ESL) on' in said[1], f'8f A Maths and an English certificate are named by their own subject and stage {said}')
 
     # ---------- 9. staff tools ----------
     go(pg, 'staff'); pg.wait_for_timeout(300)
@@ -226,14 +230,14 @@ with sync_playwright() as p:
     pg.click('#deleteBtn'); pg.fill('#delConfirm', 'delete'); pg.click('.modal .btn.primary'); pg.wait_for_timeout(300)
     ok(pg.query_selector('.modal') is not None and 'Type the confirmation' in txt(pg), '10d Delete needs the exact typed confirmation')
     pg.fill('#delConfirm', 'DELETE MY ACCOUNT'); pg.click('.modal .btn.primary'); pg.wait_for_timeout(800)
-    ok(pg.evaluate('Backend.me()') is None and pg.query_selector('#heroStart') is not None, '10e Account deleted and signed out')
+    ok(pg.evaluate('Backend.me()') is None and pg.query_selector('#lpSel') is not None, '10e Account deleted and signed out')
     go(pg, 'signin'); pg.fill('#siEmail', 'mai@example.com'); pg.fill('#siPw', 'password123'); pg.click('#siBtn'); pg.wait_for_timeout(500)
     ok('do not match' in txt(pg), '10f Deleted account can no longer sign in')
 
     # ---------- 11. language, errors, mobile ----------
     ok(not pg.errs, '11a No page errors or failed requests' + ('' if not pg.errs else ': ' + '; '.join(pg.errs[:4])))
     ctx2, mp = newpage(b, mobile=True)
-    mp.goto(BASE); mp.wait_for_selector('#heroStart'); mp.screenshot(path=f'{SHOTS}/07_mobile_landing.png', full_page=True)
+    mp.goto(BASE); mp.wait_for_selector('#lpSel'); mp.screenshot(path=f'{SHOTS}/07_mobile_landing.png', full_page=True)
     sw = mp.evaluate('document.documentElement.scrollWidth'); ok(sw <= 392, f'11b Mobile landing has no sideways scroll ({sw}px)')
     signup(mp, 'kim@example.com', 'Kim Lee', 'XX', school=False)
     langs = []

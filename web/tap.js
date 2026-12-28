@@ -2,17 +2,19 @@
    q.tap = {part: listen|read|speak|spell|gram, say, show, yes, pic, rule, ex}; listen items play the book recording (q.audio, cup:...) through Primary.play.
    Prompts are spoken in the Stage 1 guide voice (recorded clips in media/practice/s21/, one per line); pictures are Art ids only. */
 (function () {
-  const clips = () => 'media/practice/s' + (window.Core && Core.STAGE === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice; asked for each time, because the learner can change course on the same page
-  const silent = () => !!(window.Core && Core.STAGE < 20);   // shortcut: Maths and Science rooms have no recorded guide clips yet, so nothing is said by itself; record clips per prompt to upgrade
+  let at = 0; const stageNow = () => at || (window.Core && Core.STAGE) || 0;   // the course of the room: the learner's, or the one the home page shows (o.stage)
+  const clips = () => 'media/practice/s' + (stageNow() === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice; asked for each time, because the learner can change course on the same page
+  const silent = () => { const g = stageNow(); return g > 0 && g < 20; };   // shortcut: Maths and Science rooms have no recorded guide clips yet, so nothing is said by itself; record clips per prompt to upgrade
   let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   let now = null;
   const hush = () => { if (now) { const f = now.onpause; now.onpause = now.onended = null; now.pause(); now = null; if (f) f(); } if (window.Primary) Primary.stop(); };
   const say = t => silent() ? Promise.resolve() : new Promise(res => {
-    hush(); let done = false; const fin = () => { if (!done) { done = true; res(); } };
-    const a = now = Primary.voice(clips() + slug(t) + '.mp3'); a.onended = a.onerror = a.onpause = fin;
+    hush(); let done = false, aloud = false; const fin = () => { if (!done) { done = true; res(); } };
+    const lost = e => { if (e && e.name === 'NotAllowedError') return fin(); if (done || aloud) return; aloud = true; QE.speak(t).then(fin); };   // the clip does not come: the voice of the device says it. Not allowed: the browser waits for a tap
+    const a = now = Primary.voice(clips() + slug(t) + '.mp3'); a.onended = a.onpause = fin; a.onerror = () => lost();
     setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
-    a.play().catch(fin);
+    a.play().catch(lost);
   });
   // silent rooms and their Unit Tests: the device reads the question when asked, then the answers that are words
   const voiceQ = q => QE.speak([String((q.tap || {}).show || q.prompt).replace(/@[a-z0-9]+/g, ' ')].concat((q.options || []).filter(x => !x.e).map(x => x.t)).join('. '));
@@ -37,19 +39,24 @@
   // the buttons show CamDay library drawings, at the size of the drawn button they replace
   for (const [k, n] of Object.entries({ spk: 'volume', book: 'music', mic: 'microphone', ear: 'volume', home: 'house', again: 'repeat', x: 'symcross', hint: 'bulb', musicOn: 'music', musicOff: 'mute', tv: 'tv', abc: 'abcblocks', star: 'star' })) {
     const a = window.CamEmoji && CamEmoji.el(n, (I[k].match(/width="(\d+)"/) || [0, 44])[1]); if (a) I[k] = a.outerHTML; }
+  // the book recording of a question; when it does not start, the reason stands above the pictures
+  const recording = (q, box) => Primary.play(q.audio).then(ok => { const was = box.querySelector('.nosound'); if (was && ok != null) was.remove(); if (ok === false) box.prepend(Primary.missed(q.audio)); });
   const gap = s => String(s).replace('___', '<b class="tp-gap">?</b>');
   // A, B, C, D on every answer (not on the grammar balloons)
+  // … nor where the answers are the letters of the picture, P, Q, R (TWO-LETTERS-01)
+  const ownLetters = root => { const b = [...root.querySelectorAll('.opts > .opt')], own = b.length && b.every(x => /^[A-Z]$/.test(x.textContent.trim())); if (own) b[0].parentNode.classList.add('own'); return own; };
   const letters = root => root.querySelectorAll('.opts > .opt:not(.balloon)').forEach((b, i) => { if (!b.querySelector('.optl')) b.insertAdjacentHTML('afterbegin', `<span class="optl" aria-hidden="true">${String.fromCharCode(65 + i)}</span>`); });
   const plain = s => String(s).replace(/^\* Advanced\.\s*/, '');
   // Science answers are ideas ("a closed, dark bag", "pulling a rope"), so the words stand under the picture; in Maths and English the name of the picture would be the answer
-  const cap = x => window.Core && Core.C && Core.C.unit.subject === 'science' ? `<span class="optw">${x.t}</span>` : '';
+  const cap = x => (at ? at < 10 : window.Core && Core.C && Core.C.unit.subject === 'science') ? `<span class="optw">${x.t}</span>` : '';
   const btn = (cls, label, svg) => `<button class="${cls}" type="button" aria-label="${label}">${svg}</button>`;
 
-  // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}
+  // host: element to fill; items: the lesson's questions; o: {rec(q), save(), back(), music?: {on, toggle()}}; on the home page also stage (the course shown) and start: false (no start screen)
   function run(host, items, o) {
+    at = o.stage || 0;
     let qi = 0, tries = 0, hinted = false, clued = false, busy = false, turn = 0, hand = null, list = items.map((_, i) => i), firstRound = true;
     if (window.Sfx) Sfx.warm(['dung', 'sai', 'sua-dung', 'xong-practice']);
-    const H = s => { hush(); dropHand(); host.innerHTML = s; letters(host); tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
+    const H = s => { hush(); dropHand(); host.innerHTML = s; if (!ownLetters(host)) letters(host); tools.querySelector('.tp-hint').hidden = !host.querySelector('.tp-q');
       // the read-aloud button(s) sit in the top row beside hint and music; ‹ question numbers › go along the bottom
       const slot = tools.querySelector('.tp-slot'), bar = host.querySelector('.bar'); slot.replaceChildren(); nav.replaceChildren();
       if (bar) { slot.append(...bar.querySelectorAll('.spk')); const d = bar.querySelector('.dots'); if (d) { nav.innerHTML = d.innerHTML; nav.querySelectorAll('[data-q]').forEach(b => b.onclick = () => goQ(+b.dataset.q)); const on = nav.querySelector('.qn.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } bar.remove(); }
@@ -120,7 +127,7 @@
       }
       room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(); };
       const tv = room().querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
-      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); Primary.play(q.audio); };
+      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); recording(q, host.querySelector('.tp-q')); };
       mine = null; prompt(first);
     }
     let mine = null, recr = null;
@@ -129,22 +136,12 @@
       if (first || qi === 0 || (items[list[qi - 1]].tap || {}).part !== t.part) { await say(intro[t.part] || intro.listen); if (my !== turn) return; }
       if (t.part === 'read' || t.part === 'gram' || t.part === 'look') return;   // reading: the child reads the word; it is said only as a hint
       await say(t.part === 'speak' ? t.show : t.say); if (my !== turn) return;
-      if (q.audio && t.part === 'listen') Primary.play(q.audio);
+      if (q.audio && t.part === 'listen') recording(q, host.querySelector('.tp-q'));
       if (t.part === 'speak' && !navigator.mediaDevices) host.querySelector('.tp-star').hidden = false;
     }
     // Reading aloud is checked: the browser's speech recogniser hears the child, each word turns green (heard) or red (not yet),
     // and the child reads again until every word is right. Browsers without a recogniser fall back to listen-back and the self star.
     let noRecorder = false;
-    function hearChild(ms) {
-      return new Promise(res => {
-        const r = new SR(); let alts = [], done = false; const fin = x => { if (!done) { done = true; clearTimeout(tm); res(x || { alts }); } };
-        r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
-        r.onresult = e => { const R0 = [...e.results]; alts = [0, 1, 2, 3, 4].map(k => R0.map(x => (x[k] || x[0]).transcript).join(' ')).filter(Boolean); };
-        r.onerror = e => fin({ alts, err: e.error }); r.onend = () => fin({ alts });
-        const tm = setTimeout(() => { try { r.stop(); } catch (e) { } }, ms);
-        try { r.start(); } catch (e) { fin({ alts: [], err: 'start' }); }
-      });
-    }
     const STOP = new Set(['a', 'an', 'the', 'is', 'it', 'to', 'in', 'on', 'at', 'my', 'and', 'of']);
     const clean = w => w.replace(/[^A-Za-z']/g, '');
     function wordsOk(target, alts) { return target.split(/\s+/).map(w => !clean(w) || Primary.heardOk(clean(w), alts)); }
@@ -153,9 +150,9 @@
       let stream = null, chunks = [];
       if (!noRecorder) try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); recr = new MediaRecorder(stream); recr.ondataavailable = e => chunks.push(e.data); recr.start(); } catch (e) { stream = null; }
       b.classList.add('on');
-      let h = await hearChild(Math.max(4000, t.show.split(/\s+/).length * 900 + 2500));
+      let h = await Primary.hear(Math.max(4000, t.show.split(/\s+/).length * 900 + 2500));
       if (stream) { if (recr.state === 'recording') recr.stop(); await new Promise(r => setTimeout(r, 150)); stream.getTracks().forEach(x => x.stop()); if (chunks.length) mine = URL.createObjectURL(new Blob(chunks, { type: recr.mimeType })); }
-      if (h.err === 'audio-capture' && stream) { noRecorder = true; h = await hearChild(Math.max(4000, t.show.split(/\s+/).length * 900 + 2500)); }   // some tablets cannot record and listen at once
+      if (h.err === 'audio-capture' && stream) { noRecorder = true; h = await Primary.hear(Math.max(4000, t.show.split(/\s+/).length * 900 + 2500)); }   // some tablets cannot record and listen at once
       b.classList.remove('on'); busy = false; if (my !== turn) return;
       if (h.err === 'not-allowed' || h.err === 'service-not-allowed' || h.err === 'start') { SR = null; host.querySelector('.tp-star').hidden = false; return; }   // no checking here: back to the self star
       const me = host.querySelector('.tp-me'); if (me && mine) me.hidden = false;
@@ -258,7 +255,8 @@
       await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
       if (o.finished && host.querySelector('.tp-end')) setTimeout(() => host.querySelector('.tp-end') && o.finished(), 1200);   // a finished lesson: on to the map
     }
-    function stop() { turn++; hush(); dropHand(); if (recr && recr.state === 'recording') recr.stop(); }
+    function stop() { turn++; hush(); dropHand(); at = 0; if (recr && recr.state === 'recording') recr.stop(); }
+    if (o.start === false) show();
     return { stop };
   }
   // a figure drawn small on a wide canvas (a number line, a thermometer) is cropped to its drawing, and its words and numbers get at least 13 px, so a young child can read it
@@ -298,9 +296,9 @@
     const speak = async () => { if (silent()) return voiceQ(q); const my = ++turn, on = () => my === turn && box.isConnected;
       if (on()) await say(TEST_SAY[t.part] || TEST_SAY.hear);
       if (on() && t.say && /^(hear|listen)$/.test(t.part)) await say(t.say);
-      if (on() && t.say && t.part === 'listen' && q.audio) Primary.play(q.audio); };
+      if (on() && t.say && t.part === 'listen' && q.audio) recording(q, box); };
     box.querySelector('.spk').onclick = speak;
-    const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); Primary.play(q.audio); };
+    const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); recording(q, box); };
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => { box.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); pick(+b.dataset.i); });
     if (!silent()) setTimeout(speak, 300);
     return box;

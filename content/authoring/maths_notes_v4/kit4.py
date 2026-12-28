@@ -295,8 +295,9 @@ def frac_rows(n, d, label=None, total=None):
 
 
 def frac_of(a, b, N):
-    """a/b of N: N in b equal parts, a of them shaded"""
-    return {"kind": "bars", "rows": [{"segs": [dict({"t": "?" if i < a else "", "w": 1}, **({"c": 0} if i < a else {"fill": "#fff"})) for i in range(b)], "total": str(N)}]}
+    """a/b of N: N in b equal parts, a of them shaded; the ? is the number asked for, so several parts together have one ? below them (BAR-ASK-01)"""
+    whole = {"segs": [dict({"t": "?" if i < a == 1 else "", "w": 1}, **({"c": 0} if i < a else {"fill": "#fff"})) for i in range(b)], "total": str(N)}
+    return {"kind": "bars", "rows": [whole] + ([{"label": f"{a}/{b} of {N}", "segs": [{"t": "", "w": 1, "c": 0}] * a, "total": "?"}] if a > 1 else [])}
 
 
 def reg_pts(n, r=3, rot=90):

@@ -16,7 +16,7 @@ def open_q(pg, sid, tab, pred):
     pg.click(f'#lv-{tab}'); pg.wait_for_timeout(300); pg.locator('.fqs .fq').nth(i).click(); pg.wait_for_timeout(500)
 
 def check(pg, text, scope='.qcard'):
-    pg.fill(f'{scope} input.shortin', text); pg.click(f'{scope} >> text=/^Check/'); pg.wait_for_timeout(300)
+    pg.fill(f'{scope} .shortin', text); pg.click(f'{scope} >> text=/^Check/'); pg.wait_for_timeout(300)
     return pg.inner_text(f'{scope} .fb')
 
 def pick(pg, card, oi):
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         # any typed question of the lesson that has its own message for a wrong answer
         tab, qid, wrong, msg, right = pg.evaluate("(() => { for (const t of ['req', 'prac', 'adv']) for (const q of Core.sec('1.2')[t]) { const m = q.type === 'short' && q.strict && !q.listen && (q.mis || []).find(m => m[0][0][0] !== '/'); if (m) return [t, q.id, m[0][0], m[1], q.accept.find(a => a[0] !== '/')]; } })()")
         open_q(pg, '1.2', tab, f"q => q.id === '{qid}'")
-        ok(pg.query_selector('.qcard input.shortin') is not None, f'G0 {name}: practice opens straight away, no video lock')
+        ok(pg.query_selector('.qcard .shortin') is not None, f'G0 {name}: practice opens straight away, no video lock')
         fb = check(pg, wrong)
         ok(msg[:40] in fb and right not in fb.split('\n')[0] and 'XP' not in fb, f'G1 {name}: a typical wrong answer gets its own message ({wrong!r} -> {fb[:80]!r})')
         fb = check(pg, right)

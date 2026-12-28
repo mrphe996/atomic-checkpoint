@@ -134,12 +134,12 @@ R The particles in a gas are far apart, so you can push them closer. The particl
 - The water gets much smaller. | There is no big space between the particles in water. | 🤏
 = The water stays the same size. | Correct. Its particles are already close together. | 🟰
 - The water turns to gas. | A push does not make it a gas. | ♨️
-? Reasoning | Someone opens a bottle of perfume in a corner. Soon you can smell it across the room. Why?
+? Reasoning | Someone opens a bottle of perfume in a corner. Why can you soon smell it across the room?
 H What do the particles of a gas do?
 R Some perfume becomes a gas. Its particles move in all directions and spread out through the air, so they reach your nose.
 - The bottle moves to you. | The bottle stays in the corner. | 🧴
 - Your nose makes the smell. | Something must reach your nose. | 👃
-= Its particles spread out. | Correct. Gas particles move all over the room. | 💨
+= The perfume particles spread out. | Correct. Gas particles move all over the room. | @spread
 
 @ stage4-unit03 3.2 O2
 ? Data | Tam pours 100 ml of juice from a cup into a tall glass, and then into a flat dish. Look at the table. How much juice is in the dish?

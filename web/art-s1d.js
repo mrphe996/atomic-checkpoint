@@ -38,8 +38,7 @@
     <path ${O} fill="${C.green}" d="M62 28q8 -16 28 -14q-6 14 -28 14z"/></g>`);
 
   // soft and hard, short o, the elephant story
-  add('pillow', () => shadow(98, 44) + `<g ${A('artBounce', 2.4)}><path ${O} fill="#CFE6FF" d="M16 40q44 -10 88 0q8 20 0 46q-44 10 -88 0q-8 -26 0 -46z"/><path ${o} fill="none" d="M30 50q30 -6 60 0M30 76q30 6 60 0"/>
-    <circle fill="${C.pink}" cx="44" cy="62" r="4"/><circle fill="${C.pink}" cx="76" cy="62" r="4"/></g>`);
+  add('pillow', () => shadow(98, 44) + `<g ${A('artBounce', 2.4)}><path ${O} fill="#CFE6FF" d="M12 36q-2 -8 7 -7q41 9 82 0q9 -1 7 7q-9 26 0 52q2 8 -7 7q-41 -9 -82 0q-9 1 -7 -7q9 -26 0 -52z"/><path ${o} fill="none" d="M20 38q12 4 18 14M100 38q-12 4 -18 14M20 86q12 -4 18 -14M100 86q-12 -4 -18 -14"/></g>`);
   add('fox', () => shadow(108, 40) + `<g ${A('artBounce', 1.8)}><path ${O} fill="${C.orange}" d="M70 76q30 -6 40 -26q4 24 -16 40q-14 10 -28 4z"/><path fill="#fff" d="M100 58q8 -4 10 -8q2 10 -6 18z"/>
     <path ${O} fill="${C.orange}" d="M34 66q10 -12 30 -10q20 4 16 28q-2 16 -22 18h-20q-8 -20 -4 -36z"/>
     <path ${K('#222', 4)} d="M42 100v6M58 100v6"/><path ${O} fill="${C.orange}" d="M20 36l8 -20 10 14 12 -14 6 22q4 16 -10 28q-12 8 -24 -2q-10 -10 -2 -28z"/>

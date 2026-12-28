@@ -10,11 +10,15 @@ def signin(pg, email, pw):
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
     ok(pg.query_selector('footer a[href="#schools"]') is not None, 'F1 The footer links to Camday for schools')
     pg.evaluate("location.hash='schools'"); pg.wait_for_selector('#orgReqForm')
-    pg.fill('#orgReqOrg', 'ABC International School'); pg.fill('#orgReqName', 'Le Hoa'); pg.fill('#orgReqEmail', 'hoa@abc.edu.vn'); pg.fill('#orgReqSeats', '120'); pg.click('#orgReqSend')
-    pg.wait_for_selector('#orgReqDone:not([hidden])'); ok(True, 'S1 A school sends the contact form and gets a thank-you')
+    pg.fill('#orgReqSeats', '3'); pg.fill('#orgReqPhone', 'abc'); pg.click('#orgReqSend'); errors = pg.eval_on_selector_all('#orgReqForm .err:not([hidden])', "els => els.map(e => e.id)")
+    ok({'orgReqOrgErr', 'orgReqNameErr', 'orgReqEmailErr', 'orgReqPhoneErr', 'orgReqSeatsErr'} <= set(errors) and pg.evaluate("document.activeElement.id === 'orgReqOrg' && document.querySelector('#orgReqEmail').getAttribute('aria-invalid') === 'true'"), f'F2 Each mistake is named at its field, the first one has the focus {errors}')
+    pg.evaluate("(() => { window.sent = 0; const f = Backend.org.request; Backend.org.request = async x => { window.sent++; await new Promise(r => setTimeout(r, 400)); return f(x); }; })()")
+    pg.fill('#orgReqOrg', 'ABC International School'); pg.fill('#orgReqName', 'Le Hoa'); pg.fill('#orgReqEmail', 'hoa@abc.edu.vn'); pg.fill('#orgReqPhone', ''); pg.fill('#orgReqSeats', '120'); pg.evaluate("{ const b = document.querySelector('#orgReqSend'); b.click(); b.click(); }"); pg.press('#orgReqOrg', 'Enter')
+    pg.wait_for_selector('#orgReqDone:not([hidden])'); ok(pg.evaluate("(() => { const d = document.querySelector('#orgReqDone'), r = d.getBoundingClientRect(); return document.activeElement === d && r.top >= 0 && r.bottom <= innerHeight; })()"), 'S1 A school sends the contact form; the thank-you is in view and has the focus (THANKS-SEEN-01)')
+    ok(pg.evaluate('window.sent') == 1, f"S1 Pressed twice, sent once: {pg.evaluate('window.sent')}")
 
     # Camday admin opens the school
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'boss@camday.test',password:'password123',name:'Camday Admin',birthYear:2010,grade:'Adult',country:'VN',schoolOther:'Camday'});
@@ -48,6 +52,8 @@ with sync_playwright() as p:
     ok(en == [7, 17, 27] and pg.evaluate("Core.orgStudent()"), f'S5 The student logs in with {login} and has the school courses Science, Maths, English Stage 7 ({en})')
     pg.evaluate("location.hash='plans'"); pg.wait_for_selector('#orgManaged')
     ok(pg.query_selector('header a[href="#pricing"]') is None, 'S5 The student sees "Your school manages your course" instead of plans, and no Prices link')
+    pg.evaluate("location.hash='stage-13'"); pg.wait_for_function("location.hash === '#stage-13' && document.querySelector('#orgManaged')", timeout=15000)
+    ok(pg.query_selector('#addCourse') is None and pg.query_selector('#main a[href^="#checkout"]') is None, 'S5b A course that the school has not given: "Your school manages your course", nothing to buy')
 
     # the teacher
     signin(pg, 'lan@abc.edu.vn', tpw); pg.wait_for_selector('#orgHead')

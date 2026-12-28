@@ -19,7 +19,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = fakevideo(nostory(b.new_page(reduced_motion='reduce', viewport={'width': 1300, 'height': 900}))); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script(FAKE_SR)
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
     account(pg, 'Pia Primary', 'pia@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')

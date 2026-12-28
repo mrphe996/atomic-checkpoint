@@ -5,7 +5,7 @@
   const K = (c = '#222', w = 3) => `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`, O = K(), o = K('#222', 2);
   const SKIN = ['#F6CFA8', '#D9A06E', '#9A6440'], HAIR = ['#3B2416', '#1F1A17', '#C98B2B', '#9C9C9C'];
   const CSS = `
-.art{overflow:visible}.art *{transform-box:fill-box}
+.art{overflow:visible}.art *{transform-box:fill-box}.art :has(>animateTransform){transform-box:view-box}
 @media (prefers-reduced-motion:reduce){.art *{animation:none!important}}
 @keyframes artWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-28deg)}75%{transform:rotate(12deg)}}
 @keyframes artNod{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}

@@ -245,6 +245,9 @@ window.Games = (function () {
     const api = { S, P, L, T, st, short: !!ctx.short, arena, showPrompt, good, bad, finish, progress, hud, float, sfx, say };
     RUN = ({ racer, balloon, memory, spell, whack })[id](api) || { stop() { } };
     const prevStop = RUN.stop; RUN.stop = () => { prevStop(); st.done = true; };
+    // a page that was scrolled down to the list of games: the game stands under the bar of the site, so that the child sees what to look for. On the home page the window stays where it is (GAME-VIEW-01)
+    const head = (document.querySelector('header.top') || { offsetHeight: 0 }).offsetHeight, box = W.getBoundingClientRect(); W.style.scrollMarginTop = head + 6 + 'px';
+    if (host.id !== 'homeGame' && (box.top < head || box.bottom > window.innerHeight)) W.scrollIntoView({ block: 'start' });
   }
 
   /* ===== 1. Word Racer: steer into the lane with the right word ===== */
@@ -256,10 +259,9 @@ window.Games = (function () {
     A.arena.after(ctrl);
     // the whole road and both buttons stay on screen, even on a small phone
     const fit = () => { const wrap = document.getElementById('gameWrap'); if (!wrap) return; const top = cv.getBoundingClientRect().top - wrap.getBoundingClientRect().top, head = (document.querySelector('header.top') || { offsetHeight: 0 }).offsetHeight;
-      wrap.style.scrollMarginTop = head + 6 + 'px';   // the site bar stays at the top: the row Music · Read · Stop was behind it
       const room = window.innerHeight - head - top - 126, wmax = A.arena.clientWidth - 12; const w = Math.max(200, Math.min(wmax, room * CW / CH)); cv.style.width = w + 'px'; };
     fit(); window.addEventListener('resize', fit);
-    setTimeout(() => { const wrap = document.getElementById('gameWrap'); if (wrap && wrap.getBoundingClientRect().bottom > window.innerHeight) { wrap.scrollIntoView({ block: 'start' }); setTimeout(fit, 60); } }, 120);
+    setTimeout(fit, 180);   // again when the first question stands above the road
     let lane = 1, carX = roadX + lw * 1.5, offset = 0, rowY = -60, R = null, n = 0, raf = 0, last = 0, judged = false, stars = [], parts = [];
     const total = T.rounds, speed = () => (110 + 26 * A.L) * Math.min(3.2, T.speed) / 2 + 40;
     function move(d) { lane = Math.max(0, Math.min(lanes - 1, lane + d)); A.sfx('tap'); }

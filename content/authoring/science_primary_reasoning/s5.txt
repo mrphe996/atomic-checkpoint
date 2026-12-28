@@ -126,9 +126,8 @@ R The machine makes the same sound as before. The ear defenders absorb a lot of 
 - The air is gone. | There is still air between him and the machine. |
 
 @ stage5-unit03 3.1 O1
-? Data | Kim weighs a ball before and after she pumps air into it. How much mass does the new air have?
+? Data | A flat ball has a mass of 410 g. Kim pumps air into the ball, and now it has a mass of 417 g. What is the mass of the new air?
 T num
-D Ball;Mass | flat ball;410 g | ball with more air;417 g
 A 7 | g | g,ml
 E 417 | That is the ball and the air together. Take away the mass of the flat ball.
 E 410 | That is the mass of the flat ball.

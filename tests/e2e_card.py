@@ -9,7 +9,7 @@ SIGNUP = """(async()=>{ await Backend.signUp({email:'card@example.com',password:
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = config(b.new_page(viewport={'width': 1200, 'height': 900}), CARD_PAY='dodo'); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
     ok(pg.evaluate("ATOMIC_CONFIG.cardPay") == 'dodo', 'C0 Preview built with CARD_PAY=dodo')
     pg.evaluate(SIGNUP); pg.wait_for_timeout(1500)
     pg.evaluate("location.hash='plans'"); pg.wait_for_selector('#termPick')

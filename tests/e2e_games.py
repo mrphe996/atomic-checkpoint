@@ -120,6 +120,15 @@ with sync_playwright() as p:
     # Stage 6: no word games in the course
     pg.evaluate("Core.switchStage(6)"); pg.wait_for_timeout(2500); pg.evaluate("location.hash='u-1'"); pg.wait_for_timeout(2000)
     ok(pg.query_selector('a[href^="#gm-"]') is None, 'G24 Stage 6 has no word games')
+    # on a phone the list of games is long: the game that is tapped starts with its question on the screen. On the home page the window stays where it is (GAME-VIEW-01)
+    ph = b.new_page(viewport={'width': 390, 'height': 800}, reduced_motion='reduce'); ph.on('pageerror', lambda e: errs.append(str(e))); ph.goto(BASE + '?reset=1#welcome'); ph.wait_for_selector('#lpSel [data-n="3"]'); jump, lost = [], []
+    ph.click('#lpSel [data-n="3"]'); ph.click('#homeTabs [data-tab="play"]'); ph.wait_for_selector('#homeGame .hm-g')
+    for g in ('racer', 'memory', 'whack'): at = lambda: ph.evaluate("g => document.querySelector(`.hm-games [data-game=${g}]`).getBoundingClientRect().top", g); ph.locator(f'.hm-games [data-game="{g}"]').scroll_into_view_if_needed(); y = at(); ph.evaluate("g => document.querySelector(`.hm-games [data-game=${g}]`).click()", g); ph.wait_for_selector('#gameWrap #gPrompt > *'); ph.wait_for_timeout(300); jump += [(g, y, at())] if abs(at() - y) > 2 else []
+    ph.close(); pg.set_viewport_size({'width': 390, 'height': 800}); pg.evaluate("Core.switchStage(5)"); pg.wait_for_timeout(1500)
+    for g in ('racer', 'balloon', 'memory', 'spell', 'whack'):
+        pg.evaluate("location.hash='u-1'"); pg.wait_for_selector('#unitTestCard'); pg.evaluate("location.hash='gm-1-1'"); pg.wait_for_selector(f'#gPick-{g}'); pg.locator(f'#gPick-{g}').scroll_into_view_if_needed(); pg.click(f'#gPick-{g}'); pg.wait_for_selector('#gPrompt > *'); pg.wait_for_timeout(300)
+        lost += pg.evaluate("g => { const r = document.querySelector('#gPrompt').getBoundingClientRect(), h = document.querySelector('header.top').getBoundingClientRect().bottom; return r.top >= h - 1 && r.bottom <= innerHeight ? [] : [[g, Math.round(r.top), Math.round(h)]]; }", g)
+    ok(not lost, f'G25 Phone: a game of a lesson starts with its question on the screen {lost}'); ok(not jump, f'G26 Phone: a game on the home page leaves the button that was tapped where it is {jump}')
     pg.evaluate("location.hash='games'"); pg.wait_for_timeout(500)
     ok(not errs, 'G18 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()

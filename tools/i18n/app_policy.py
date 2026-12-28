@@ -11,7 +11,6 @@ ROWS = [
     ("Email:", "Email:", "البريد الإلكتروني:", "ईमेल:", "电子邮件："),
     ("Contact", "Liên hệ", "اتصل بنا", "संपर्क", "联系我们"),
     ("Refund & after-sales policy", "Chính sách hoàn tiền & hậu mãi", "سياسة الاسترداد وما بعد البيع", "रिफ़ंड और बिक्री-पश्चात नीति", "退款与售后政策"),
-    ("Hotline 0333 373 106 ·", "Đường dây nóng 0333 373 106 ·", "الخط الساخن 0333 373 106 ·", "हॉटलाइन 0333 373 106 ·", "热线 0333 373 106 ·"),
     ("All contact details", "Toàn bộ thông tin liên hệ", "جميع بيانات الاتصال", "सभी संपर्क विवरण", "全部联系方式"),
     ("Camday – Refund and after-sales policy", "Camday – Chính sách hoàn tiền và hậu mãi", "Camday – سياسة الاسترداد وما بعد البيع", "Camday – रिफ़ंड और बिक्री-पश्चात नीति", "Camday – 退款与售后政策"),
     ("Camday – Contact", "Camday – Liên hệ", "Camday – اتصل بنا", "Camday – संपर्क", "Camday – 联系我们"),

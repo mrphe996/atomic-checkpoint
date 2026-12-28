@@ -11,6 +11,10 @@ test('the private list names every page of the printed books and notes and every
   const root = new URL('../', import.meta.url), of = l => l.split('\n').filter(f => /^web\/media\/(books|read|xp)\/.+\.(pdf|webp|jpg|mp4)$/.test(f)).sort();
   assert.deepEqual(of(execFileSync('git', ['ls-files', 'web/media/books', 'web/media/read', 'web/media/xp'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 24 })), of(fs.readFileSync(new URL('tools/private-files.txt', root), 'utf8')));
 });
+test('the list of experiments (web/exp.js: home page, unit page, what is still to do) has the names of the experiments themselves (XP-NAME-01)', () => {
+  const list = [...fs.readFileSync(new URL('exp.js', WEB), 'utf8').matchAll(/'(stage\d-unit\d\d)': \{ title: '((?:[^'\\]|\\.)*)', file: '(\w+)' \}/g)]; assert.equal(list.length, Object.keys(SRC).length);
+  for (const [, id, title, file] of list) { let real; new Function('CamExp', 'window', SRC[file])({ add: (k, d) => { if (k === id) real = d.title; }, kit: new Proxy({}, { get: () => () => ({}) }) }, {}); assert.equal(title.replace(/\\'/g, "'"), real, id); }
+});
 test('a moment is force × distance, never mass × distance', () => {
   for (const [k, s] of Object.entries(SRC)) assert.doesNotMatch(s, /mass (?:times|×) (?:the )?distance|kg × \$\{?/i, k);
 });

@@ -33,7 +33,7 @@
   W.remove = w => { delete book()[key(w)]; persist(); };
 
   const say = (x, rate) => {
-    if (x.audio && window.Primary) return window.Primary.play(x.audio, rate || 0.9);
+    if (x.audio && window.Primary) return window.Primary.play(x.audio, rate || 0.9, x.w);
     try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(x.w); u.lang = 'en-GB'; u.rate = rate ? rate * 0.9 : 0.8; const v = ss.getVoices().find(z => /en-GB/i.test(z.lang)); if (v) u.voice = v; ss.speak(u); } catch (e) { }
   };
   W.say = say;
@@ -67,7 +67,7 @@
       host.innerHTML = '';
       if (i >= qs.length) {
         host.append(el('div', { class: 'wgame done' }, el('div', { class: 'big' }, score === qs.length ? '🏆' : score >= qs.length / 2 ? '🌟' : '💪'),
-          el('h3', {}, `You got ${score} out of ${qs.length}!`), el('p', { class: 'muted' }, score === qs.length ? 'Amazing! You know all these words.' : 'Practice again to remember them even better.'),
+          el('h3', {}, `You got ${score} out of ${qs.length}!`), el('p', { class: 'muted' }, score === qs.length ? 'Amazing! You know all these words.' : 'Practise again to remember them even better.'),
           el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn primary big', onclick: () => { i = 0; score = 0; next(); } }, '🔁 Play again'), el('button', { type: 'button', class: 'btn big', onclick: () => onEnd && onEnd() }, 'Back to my words'))));
         return;
       }

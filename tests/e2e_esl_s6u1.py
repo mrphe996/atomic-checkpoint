@@ -18,7 +18,7 @@ def reload(pg):
     reload.n = getattr(reload, 'n', 0) + 1; pg.goto(BASE + f'?r={reload.n}#u-1'); pg.wait_for_timeout(2500)
 
 def check(pg, text):
-    inp = pg.query_selector('.qcard input.shortin'); inp.fill(text); pg.click('.qcard >> text=/^Check/'); pg.wait_for_timeout(300)
+    inp = pg.query_selector('.qcard .shortin'); inp.fill(text); pg.click('.qcard >> text=/^Check/'); pg.wait_for_timeout(300)
     return pg.inner_text('.qcard .fb')
 
 with sync_playwright() as p:

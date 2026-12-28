@@ -50,7 +50,7 @@ with sync_playwright() as p:
     for w, dark in [(320, False), (360, True), (390, False)]:
         ctx = b.new_context(viewport={'width': w, 'height': 760}, is_mobile=True, has_touch=True, reduced_motion='reduce')
         pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+        pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
         if dark: pg.evaluate("AtomicTheme.setMode('dark')")
         def run(tag, routes):
             for r in routes:
@@ -89,7 +89,7 @@ with sync_playwright() as p:
         ctx.close()
     # tablets and laptops: the header has the longest menu for a guest who opened a lesson, and other languages are longer still
     for lang in ('en', 'vi', 'ar'):
-        ctx = b.new_context(viewport={'width': 1366, 'height': 768}); pg = ctx.new_page(); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
+        ctx = b.new_context(viewport={'width': 1366, 'height': 768}); pg = ctx.new_page(); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
         pg.evaluate(f"localStorage.setItem('camday.lang', '{lang}')"); pg.goto(BASE + '#u-1'); pg.reload(); pg.wait_for_selector('#signUpLink'); pg.wait_for_timeout(900)
         for w in (1024, 1080, 1180, 1280, 1366, 1440, 1536):
             pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(120)

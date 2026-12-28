@@ -39,7 +39,7 @@
 
   /* Unit 3 (Ready, steady, go!) */
   add('wave', () => shadow() + `<g ${A('artNod', 1.4)}>${kid(60, 110, 1.3, { arms: 'wave', top: C.orange })}</g>` + `<path ${K('#5b6475', 3)} fill="none" d="M88 28q6 4 6 12M96 22q8 6 8 18"/>`);
-  add('hop', () => shadow(110, 22) + `<g ${A('artBounce', 1)}>${kid(60, 96, 1.25, { arms: 'out', legs: 'jump', top: C.green, face: 'proud' })}</g>`);
+  add('hop', () => shadow(110, 22) + `<g ${A('artBounce', 1)}>${kid(60, 96, 1.25, { arms: 'out', legs: 'hop', top: C.green, face: 'proud' })}</g>`);
   add('clap', () => shadow() + kid(60, 110, 1.3, { arms: 'up', top: C.purple }) + `<g ${A('artNod', 0.8)}><path ${K('#F28C28', 3)} d="M42 14l-6 -6M60 8v-6M78 14l6 -6"/></g>`);
   add('sad', () => shadow() + kid(60, 110, 1.35, { face: 'sad', top: C.blue }) + `<path ${o} fill="#7FC4F0" d="M50 34q-4 8 0 10q4 -2 0 -10z"/>`);
   add('penguin', () => shadow(108, 30) + `<g ${A('artRock', 2)}><ellipse ${O} fill="#2F2F38" cx="60" cy="66" rx="30" ry="40"/><ellipse fill="#fff" cx="60" cy="74" rx="20" ry="30"/><circle fill="#222" cx="52" cy="42" r="3"/><circle fill="#222" cx="68" cy="42" r="3"/>

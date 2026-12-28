@@ -23,8 +23,8 @@ with sync_playwright() as p:
         r = route.fetch(); route.fulfill(response=r, body=r.text() + '\nwindow.ATOMIC_CONFIG.lockedStages = [19];\n')
     pg.route('**/config.js', lock19)
     # a returning visitor who last studied Mathematics Stage 9 lands on Science while it is locked
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#heroStart')
-    pg.evaluate("localStorage.setItem('atomic.stage','19')"); pg.reload(); pg.wait_for_selector('#heroStart')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
+    pg.evaluate("localStorage.setItem('atomic.stage','19')"); pg.reload(); pg.wait_for_selector('#lpSel')
     ok(pg.evaluate("Core.STAGE") == 7 and pg.evaluate("Core.stageLocked(19)"), 'U1 Mathematics Stage 9 is locked; a saved stage 19 opens Stage 7')
     pg.wait_for_timeout(600); ok(pg.query_selector('#splash') is None, 'U2 The loading screen goes away once the page is drawn')
     ok(pg.evaluate("typeof Loading.overlay === 'function' && typeof Loading.skeleton === 'function'"), 'U3 Loading helpers are in place')
