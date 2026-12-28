@@ -28,3 +28,4 @@
 - 23 Dec 2026 (19:12), Unit Test: the questions of one recording (or one text) are parts 1, 2, 3, 4 of the SAME question, never new questions one after the other (UT-GROUP-01).
 - 23 Dec 2026 (19:12), Progress Check ESL: five separate papers a stage, and every paper has all skills in it. The listening part has no PDF: the learner does it completely on the platform.
 - 23 Dec 2026 (19:14), End of Unit Tests are done: repair what is wrong or not sensible, never do them again.
+- 28 Dec 2026 (21:08), home page: stage first. A parent or learner clicks the stage at the very start and then sees what belongs to it. Like the page before it, only a little clearer; no information that nobody needs; never a part of another subject (experiments do not stand in English). A page of the site is not built anew when he asks for a change: change what he names.
