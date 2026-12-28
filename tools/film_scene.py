@@ -64,5 +64,6 @@ if old.get("caps"):   # all the seconds that show another subtitle: it stays unt
 if old.get("talk"): spans += [[p - .2, q + .3] for p, q in c["mute"]]
 if c.get("win"): spans = [c["win"]]
 if c.get("lesson"): new["bye"] += f'<br><span style="font-size:30px;font-weight:500">Now practice Lesson {c["lesson"]} on Camday.</span><!--'   # the closing card names the lesson the film stands in; the engine's own line goes into the open comment
+moves = [w for z in new["scenes"] for q, r in zip(z["steps"], z["steps"][1:] + [dict(start=z["end"])]) for a in q.get("do", []) if a["a"] == "pausecard" for t, u in ((q["start"] + a.get("at", .2), r["start"] - .3),) for w in ([t - .1, t + .7], [u - .1, u + .45])]   # a pause card opens and closes
 for name, x in (("O", old), ("N", new)): open(os.path.join(job["out"], name + ".html"), "w").write(B.page(x))
-json.dump(dict(spans=spans, titles=[[round(a["start"], 2), b["title"]] for a, b in zip(old["scenes"], new["scenes"]) if a["title"] != b["title"]]), open(os.path.join(job["out"], "res.json"), "w"))
+json.dump(dict(spans=spans, moves=moves, titles=[[round(a["start"], 2), b["title"]] for a, b in zip(old["scenes"], new["scenes"]) if a["title"] != b["title"]]), open(os.path.join(job["out"], "res.json"), "w"))
