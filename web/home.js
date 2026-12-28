@@ -3,7 +3,7 @@
    Numbers and Unit 3 titles come from content/stats.json; questions, words and sentences to try from content/home-try.json (both made by tools/build_stats.py).
    What a person may open is decided by the app (Core.PREVIEW, Core.FREE_UNIT, the film gate); this page only says it.
    AtomicHome(helpers of web/app.js) → { view } */
-window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick }) {
+window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm }) {
   const { el } = QE, ic = (n, size = 24) => AtomicIcons.ic(n, { size });
   const SUBJ = [[0, 'Science', 'flask'], [10, 'Mathematics', 'calculator'], [20, 'English', 'abc']];
   const subj = g => SUBJ[Math.floor(g / 10)][1], lv = g => g % 10, ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9], star = n => (n === 6 || n === 9 ? '*' : ''), stage = n => `Stage ${n}${star(n)}`, name = g => `${subj(g)} ${stage(lv(g))}`;
@@ -105,7 +105,8 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docU
     const u = S.courses[g].u3, [id, t] = u.l[0], v = el('video', { poster: u.f.poster, controls: true, playsinline: true, preload: 'none', class: 'lp-video', 'aria-label': `Lesson film: ${t}` }), open = () => openPreview(g, id);
     const miss = el('p', { class: 'muted', hidden: true }, 'The film did not load here. Open the lesson to try again.');
     videoUrl(u.f).then(src => { if (src) v.src = src; else miss.hidden = false; }).catch(() => { miss.hidden = false; }); v.addEventListener('error', () => { if (v.src) miss.hidden = false; });
-    return { kids: [top(g, `Unit 3: ${u.t}`, 'now'), el('div', { class: 'hm-two' }, el('div', {}, el('div', { class: 'lp-screen' }, v), miss, el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn gold', id: 'cdOpen', onclick: open }, `Open lesson ${id} free`)),
+    const screen = el('div', { class: 'lp-screen' }, v); coverFilm(v, screen, { id, title: t, lv: u.f }, true);   // two films of Mathematics say another lesson number at their start and end
+    return { kids: [top(g, `Unit 3: ${u.t}`, 'now'), el('div', { class: 'hm-two' }, el('div', {}, screen, miss, el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'btn gold', id: 'cdOpen', onclick: open }, `Open lesson ${id} free`)),
         el('p', { class: 'hm-note' }, 'Inside the lesson the film stops to ask a question, so a learner thinks and does not only watch. Subtitles are included.')),
       el('div', { class: 'hm-les' }, el('b', {}, 'The lessons of Unit 3'), el('ol', {}, ...u.l.map(([i, x], k) => el('li', {}, k ? el('a', { href: '#signup' }, el('span', {}, i), x, tag('acc')) : el('button', { type: 'button', onclick: open }, el('span', {}, i), x, tag('now')))))))] };
   }
@@ -124,7 +125,7 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docU
   /* ---------- Read: the start of the lesson notes, and the word cards of the younger stages ---------- */
   async function read(g) {
     const s = (await get(`content/stage${g}-unit03.json`)).sections[0], blocks = (s.read || s.lesson || []).filter(b => (b.k === 'hook' ? !b.fig : ['idea', 'method', 'example', 'tip'].includes(b.k))).slice(0, 2), words = (TRY[g].words || []).filter(w => /^@/.test(w.emoji || '')).slice(0, 8);
-    const say1 = w => (w.audio && window.Primary ? Primary.play(w.audio) : QE.speak(w.w));
+    const say1 = w => (w.audio && window.Primary ? Primary.play(w.audio, 1, w.w) : QE.speak(w.w));
     const notes = blocks.length ? el('div', { class: 'hm-notes lessonbody', 'data-notr': '' }, ...blocks.map(b => noteBlock(b))) : null;
     return { after: () => { if (notes) notes.classList.toggle('cut', notes.scrollHeight > notes.clientHeight + 4); }, kids: [top(g, `${s.id} ${s.title}`, 'now'), notes,
       words.length ? el('div', { class: 'hm-words' }, el('b', {}, 'Words of this unit. Tap a card to hear it.'), el('div', { 'data-notr': '' }, ...words.map(w => el('button', { type: 'button', onclick: () => say1(w) }, el('span', { 'aria-hidden': 'true', html: Art.svg(w.emoji.slice(1), 64) }), el('b', {}, w.w), el('small', {}, w.def))))) : null,

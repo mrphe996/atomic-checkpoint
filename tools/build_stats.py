@@ -111,7 +111,7 @@ for g in [s + k for k in (0, 10, 20) for s in range(1, 10)]:
     c['pcs'] = dict(sets=sets, per=len(pc) // sets if sets else 1, min=pc[0]['minutes'], max=pc[0]['max'], hard=['ABCDEFGHIJ'.index(x) + 1 if x in list('ABCDEFGHIJ') else x for x in hard] if len(pc) == 10 else [])   # single papers: the numbers of the hard ones
     if cp: c['cps'] = [dict(t=' '.join(p['title'].split(' · ')[3:]), min=p['minutes'], max=p['max']) for p in cp if p['set'] == 'A']
     still = f['poster'].replace('_poster', '_home') if f.get('cover') else f['poster']; assert os.path.exists('web/' + still), still   # a film of the older lesson list has its old number in its first picture ("Lesson 8.1"; the lesson page lays the right name over it): here a still without it
-    c['u3'] = dict(t=u3['unit']['title'], l=[[s['id'], s['title']] for s in u3['sections']], f=dict(src=f['src'], poster=still, dur=round(f['dur'])))
+    c['u3'] = dict(t=u3['unit']['title'], l=[[s['id'], s['title']] for s in u3['sections']], f=dict(src=f['src'], poster=still, dur=round(f['dur']), **({'cover': f['cover']} if f.get('cover') else {})))   # cover: a film that says the number of another lesson
     courses[g] = c; t = tries[g] = {}
     if g % 10 <= 2: t['tap'] = taps(g, u3)
     else: t['q'] = questions(g, u3)
