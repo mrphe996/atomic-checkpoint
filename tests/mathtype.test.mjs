@@ -13,3 +13,8 @@ test('no Maths text gets a times sign that nobody wrote, and every formula can b
   for (const f of fs.readdirSync(new URL('content/', WEB)).filter(f => /^stage1\d-unit\d+\.json$/.test(f))) go(JSON.parse(fs.readFileSync(new URL('content/' + f, WEB))), f);
   assert.deepEqual(bad, []);
 });
+test('a mixed number from the fraction key of the answer box reaches the marker as one (MIXED-BOX-01: 4 17/24 arrived as 417/24)', async () => {
+  const { createRequire } = await import('node:module'), num = createRequire(import.meta.url)('../shared/grade-core.js').parseNum, frac = (a, b) => ({ t: 'frac', a: [...a], b: [...b] });
+  assert.equal(M.toPlain(['4', frac('17', '24')]), '4 17/24'); assert.equal(num(M.toPlain(['4', frac('17', '24')])), 4 + 17 / 24); assert.equal(M.toPlain(M.fromPlain('4 17/24')), '4 17/24');
+  assert.equal(M.toPlain(['4', '+', frac('1', '2')]), '4+1/2'); assert.equal(M.toPlain(['3', frac('x', '2')]), '3x/2'); assert.equal(M.toPlain([frac('41', '2')]), '41/2');
+});

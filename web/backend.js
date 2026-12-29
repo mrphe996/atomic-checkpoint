@@ -440,7 +440,7 @@
         const log = (action, target, detail) => { A().audit.unshift({ id: A().audit.length + 1, at: new Date().toISOString(), actor_email: need().email, action, target, detail: detail || {} }); if (A().audit.length > 1000) A().audit.length = 1000; };
         const allLearners = () => Object.values(D.accounts).flatMap(acc => acc.learners.map(l => ({ acc, l })));
         const progOf = lid => Object.entries(D.progress[lid] || {}).map(([unit, st]) => { const it = (st && st.items) || {}, v = (st && st.video) || {};
-          return { unit, updated_at: null, items: Object.keys(it).length, done: Object.values(it).filter(x => x && x.done).length, videos: Object.values(v).filter(x => x && x.completed).length, placement: unit === 'placement' ? st : null }; });
+          return { unit, updated_at: null, items: Object.keys(it).length, done: Object.values(it).filter(x => x && x.done).length, counted: PracticeLevels.countDone(it, Infinity), videos: Object.values(v).filter(x => x && x.completed).length, placement: unit === 'placement' ? st : null }; });
         const allAttempts = () => Object.entries(D.attempts).flatMap(([lid, units]) => Object.entries(units).flatMap(([unit, list]) => list.map(at => ({ lid, unit, at }))));
         const keysFor = async unit => { const k = await (await fetch(`content/demo/${unit}.tests.json`)).json(); const ov = {}; Object.entries(A().overrides).forEach(([id, o]) => { if (o.unit === unit) ov[id] = { hidden: o.hidden, patch: o.key_patch }; }); return { raw: k, keyed: GradeCore.applyOverrides(k, ov, { voidHidden: true }) }; };
         return { ...ORG_ADMIN(guard),

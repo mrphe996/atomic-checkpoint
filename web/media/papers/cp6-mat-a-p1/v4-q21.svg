@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="192" viewBox="0 0 201 192" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="201" height="192" fill="#fff"/>
+<g transform="translate(-237.8 -11.0)">
+<circle cx="337.5" cy="99.0" r="67.5" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="270.0" y1="99.0" x2="405.0" y2="99.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="337.5" y1="99.0" x2="378.0" y2="45.0" stroke="#222222" stroke-width="1.4"/>
+<circle cx="337.5" cy="99.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="255.0" y="103.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="421.5" y="103.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<text x="337.5" y="120.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">O</text>
+<text x="387.0" y="36.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">C</text>
+<text x="337.5" y="189.0" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Not to scale</text>
+</g>
+</svg>

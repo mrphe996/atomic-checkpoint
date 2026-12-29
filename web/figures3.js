@@ -198,9 +198,9 @@
   };
   // probability tree with two stages: o.a [[label, p], …] first branches; o.b [[label, p], …] second branches (same after each)
   F.tree = (o) => {
-    const A = o.a || [['H', '1/2'], ['T', '1/2']], Bb = o.b || A; let s = ''; const x0 = 40, x1 = 190, x2 = 360;
-    A.forEach((a, i) => { const ya = 160 + (i - (A.length - 1) / 2) * (280 / A.length); s += L(x0, 160, x1, ya, { w: 2 }) + T((x0 + x1) / 2 - 6, (160 + ya) / 2 - 10, a[1], { size: 13, fill: BLUE, bold: true }) + T(x1 + 14, ya, a[0], { bold: true });
-      Bb.forEach((b, j) => { const yb = ya + (j - (Bb.length - 1) / 2) * (280 / A.length / Bb.length) * 0.95; s += L(x1 + 30, ya, x2, yb, { w: 1.6 }) + T((x1 + 30 + x2) / 2, (ya + yb) / 2 - 9, b[1], { size: 12, fill: BLUE, bold: true }) + T(x2 + 14, yb, b[0], { bold: true }) + (o.outcomes ? T(x2 + 40, yb, a[0] + b[0], { size: 12, fill: GREY, anchor: 'start' }) : ''); }); });
+    const A = o.a || [['H', '1/2'], ['T', '1/2']], Bb = o.b || A, wide = l => Math.max(...l.map(z => String(z[0]).length)) * 8.5; let s = ''; const x0 = 40, x1 = 190, x3 = x1 + Math.max(30, wide(A) + 12), x2 = Math.max(360, x3 + 90);   // the second branches begin behind the longest name
+    A.forEach((a, i) => { const ya = 160 + (i - (A.length - 1) / 2) * (280 / A.length), down = ya > 161; s += L(x0, 160, x1, ya, { w: 2 }) + T((x0 + x1) / 2 - 6, (160 + ya) / 2 + (down ? 14 : -10), a[1], { size: 13, fill: BLUE, bold: true }) + T((x1 + x3) / 2, ya, a[0], { bold: true });   // a number stands on the outer side of its branch
+      Bb.forEach((b, j) => { const yb = ya + (j - (Bb.length - 1) / 2) * (280 / A.length / Bb.length) * 0.95; s += L(x3, ya, x2, yb, { w: 1.6 }) + T((x3 + x2) / 2, (ya + yb) / 2 + (yb > ya + 1 ? 13 : -9), b[1], { size: 12, fill: BLUE, bold: true }) + T(x2 + 6, yb, b[0], { bold: true, anchor: 'start' }) + (o.outcomes ? T(x2 + 14 + wide(Bb), yb, a[0] + b[0], { size: 12, fill: GREY, anchor: 'start' }) : ''); }); });
     return { svg: W(s), a: {} };
   };
   // stem-and-leaf (back-to-back if o.left given): o.stems [..], o.right [[leaves]], o.left [[leaves]], o.key text

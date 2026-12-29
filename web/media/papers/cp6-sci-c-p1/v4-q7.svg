@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="361" height="210" viewBox="0 0 361 210" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="361" height="210" fill="#fff"/>
+<g transform="translate(15.3 -3.5)">
+<line x1="0.0" y1="33.0" x2="160.5" y2="33.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="160.5" y1="52.5" x2="160.5" y2="13.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="169.5" y1="43.5" x2="169.5" y2="22.5" stroke="#222222" stroke-width="3.6399999999999997"/>
+<line x1="169.5" y1="33.0" x2="330.0" y2="33.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="0.0" y1="33.0" x2="0.0" y2="189.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="330.0" y1="33.0" x2="330.0" y2="189.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="0.0" y1="111.0" x2="330.0" y2="111.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="0.0" y1="189.0" x2="330.0" y2="189.0" stroke="#222222" stroke-width="1.4"/>
+<circle cx="0.0" cy="111.0" r="3.3" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="330.0" cy="111.0" r="3.3" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="82.5" cy="111.0" r="15.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="72.0" y1="121.5" x2="93.0" y2="100.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="72.0" y1="100.5" x2="93.0" y2="121.5" stroke="#222222" stroke-width="1.4"/>
+<text x="82.5" y="88.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">P</text>
+<circle cx="247.5" cy="111.0" r="15.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="237.0" y1="121.5" x2="258.0" y2="100.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="237.0" y1="100.5" x2="258.0" y2="121.5" stroke="#222222" stroke-width="1.4"/>
+<text x="247.5" y="88.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">Q</text>
+<circle cx="165.0" cy="189.0" r="15.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="154.5" y1="199.5" x2="175.5" y2="178.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="154.5" y1="178.5" x2="175.5" y2="199.5" stroke="#222222" stroke-width="1.4"/>
+<text x="165.0" y="166.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">R</text>
+</g>
+</svg>

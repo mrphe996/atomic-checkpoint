@@ -16,9 +16,9 @@
     const ix = await (IX[g] = IX[g] || fetch(`content/stage${g}.json`).then(r => (r.ok ? r.json() : { units: [] })).catch(() => ({ units: [] })));
     let secs = 0, vd = 0, qs = 0, qd = 0, pass = 0, last = null; const units = (ix.units || []).filter(u => u.ready !== false);
     for (const u of units) { const key = `stage${g}-unit${String(u.n).padStart(2, '0')}`, p = prog.find(x => x.unit === key) || {};
-      secs += (u.sections || []).length; vd += Math.min(p.videos || 0, (u.sections || []).length); qs += u.qs || 0; qd += p.done || 0; if (passed.includes(key)) pass++; if (p.updated_at && (!last || p.updated_at > last)) last = p.updated_at; }
-    const pc = (a, b) => (b ? Math.min(100, Math.round(a / b * 100)) : 0), tests = pc(pass, units.length), practice = pc(qd, qs);
-    return { g, lessons: pc(vd, secs), practice, qd, qs, passed: pass, units: units.length, tests, ready: practice >= 70 && tests >= 70, last };
+      secs += (u.sections || []).length; vd += Math.min(p.videos || 0, (u.sections || []).length); qs += u.qs || 0; qd += Math.min(u.qs || 0, p.counted || 0); if (passed.includes(key)) pass++; if (p.updated_at && (!last || p.updated_at > last)) last = p.updated_at; }
+    const pc = (a, b) => (b ? Math.min(100, Math.round(a / b * 100)) : 0), P = TestRules.moveOn(qd, qs), T = TestRules.moveOn(pass, units.length);
+    return { g, lessons: pc(vd, secs), practice: P.pct, qd, qs, passed: pass, units: units.length, tests: T.pct, ready: P.ok && T.ok, last };
   }
   const bar = v => el('span', { class: 'adpct', title: v + '%' }, el('i', {}, el('u', { style: `width:${v}%` })), el('b', {}, v + '%'));
   const placementLine = prog => { const p = (prog.find(x => x.unit === 'placement') || {}).placement; if (!p) return null;

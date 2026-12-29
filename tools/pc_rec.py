@@ -132,7 +132,7 @@ def build(files):
             want, got = norm(' '.join(t for _, t in turns)), norm(' '.join(H[C[k][0]] for k in K) if all(C[k][0] in H for k in K) else heard(pcm(w, 16000))); sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
             diff = [(' '.join(want[a:b]), ' '.join(got[c:d])) for op, a, b, c, d in sm.get_opcodes() if op != 'equal']; speech = sum(len(p) for p in P if np.abs(p).max() > 0) / SR; wpm = len(want) / speech * 60; r = max(0.8, min(1.0, PACE.get(pid[3], 150) / wpm))   # slowed by a fifth at most: more sounds strange
             print(f'{pid} {rec}: {len(y) / SR:.0f} s, {wpm:.0f} words a minute, match {sm.ratio():.3f}', [d for d in diff if d[0].replace(' ', '') != d[1].replace(' ', '')][:12])
-            if wpm > 180: print('   TOO FAST, record again'); continue
+            if wpm * r > PACE.get(pid[3], 150) * 1.03: print('   TOO FAST, record again'); continue
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', (f'rubberband=tempo={r:.3f}:formant=preserved,' if r < 0.99 else '') + 'loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.4', '-ar', '44100', '-ac', '1', '-b:a', '64k', out], check=True)
 
 

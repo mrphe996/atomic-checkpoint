@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="104" viewBox="0 0 400 104" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="104" fill="#fff"/>
+<rect x="8.0" y="30.0" width="118.0" height="46.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="67.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">gas and dust</text>
+<line x1="126.0" y1="53.0" x2="206.0" y2="53.0" stroke="#222222" stroke-width="2"/><path d="M 197.9 56.9 L 206.0 53.0 L 197.9 49.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="165.0" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">gravity</text>
+<circle cx="241.0" cy="53.0" r="34.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="241.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">core</text>
+<line x1="275.0" y1="53.0" x2="348.0" y2="53.0" stroke="#222222" stroke-width="2"/><path d="M 339.9 56.9 L 348.0 53.0 L 339.9 49.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="310.0" y="42.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">heating</text>
+<circle cx="371.0" cy="53.0" r="22.0" fill="#FFE9A8" stroke="#222222" stroke-width="1.8"/>
+<text x="371.0" y="58.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">star</text>
+</svg>

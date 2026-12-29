@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="167" viewBox="0 0 414 167" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="414" height="167" fill="#fff"/>
+<g transform="translate(-90.0 -23.0)">
+<circle cx="175.5" cy="106.5" r="73.5" fill="none" stroke="#B9C0CA" stroke-width="1.7"/>
+<circle cx="175.5" cy="106.5" r="30.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="175.5" y="111.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">Sun</text>
+<circle cx="249.0" cy="106.5" r="9.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="270.0" y="111.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="17" font-weight="400">P</text>
+<text x="330.0" y="105.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="17" font-weight="400">Q</text>
+<circle cx="411.0" cy="106.5" r="30.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<circle cx="411.0" cy="106.5" r="10.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="441.0" cy="106.5" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="486.0" y="111.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">R</text>
+<line x1="349.5" y1="106.5" x2="399.0" y2="106.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="447.0" y1="106.5" x2="474.0" y2="106.5" stroke="#222222" stroke-width="1.4"/>
+</g>
+</svg>

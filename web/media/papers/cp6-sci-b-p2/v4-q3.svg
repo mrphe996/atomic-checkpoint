@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="262" viewBox="0 0 360 262" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="360" height="262" fill="#fff"/>
+<rect x="6.0" y="8.0" width="190.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="101.0" y="35.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">rock fragments</text>
+<rect x="6.0" y="110.0" width="190.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="101.0" y="137.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">sedimentary rock</text>
+<rect x="6.0" y="212.0" width="190.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="101.0" y="239.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">liquid rock</text>
+<line x1="101.0" y1="53.0" x2="101.0" y2="107.0" stroke="#222222" stroke-width="2.2"/><path d="M 96.2 97.1 L 101.0 107.0 L 105.8 97.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="101.0" y1="155.0" x2="101.0" y2="209.0" stroke="#222222" stroke-width="2.2"/><path d="M 96.2 199.1 L 101.0 209.0 L 105.8 199.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="120.0" y="86.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">arrow 1: melting</text>
+<text x="120.0" y="188.0" fill="#222222" stroke="none" text-anchor="start" font-size="16" font-weight="400">arrow 2: erosion</text>
+</svg>

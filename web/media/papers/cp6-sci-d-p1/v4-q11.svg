@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="110" viewBox="0 0 352 110" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="352" height="110" fill="#fff"/>
+<circle cx="44.0" cy="42.0" r="31.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="44.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">day 3</text>
+<circle cx="132.0" cy="42.0" r="31.0" fill="#222222" stroke="#222222" stroke-width="2"/>
+<path d="M 132 11 A 31 31 0 0 0 132 73 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="132.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">day 10</text>
+<circle cx="220.0" cy="42.0" r="31.0" fill="#222222" stroke="#222222" stroke-width="2"/>
+<text x="220.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">day 17</text>
+<circle cx="308.0" cy="42.0" r="31.0" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="308.0" y="51.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="400">?</text>
+<text x="308.0" y="98.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">day 24</text>
+</svg>

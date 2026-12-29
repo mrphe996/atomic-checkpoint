@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="419" height="185" viewBox="0 0 419 185" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="419" height="185" fill="#fff"/>
+<g transform="translate(-151.5 -20.0)">
+<path d="M 231.0 168.0 L 366.0 168.0 L 433.5 60.0 L 163.5 60.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<line x1="231.0" y1="168.0" x2="231.0" y2="60.0" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<rect x="231.0" y="60.0" width="12.0" height="12.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="298.5" y="190.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">1 m</text>
+<text x="298.5" y="45.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">2 m</text>
+<text x="271.5" y="120.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">0.8 m</text>
+<text x="526.5" y="93.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">End view</text>
+</g>
+</svg>

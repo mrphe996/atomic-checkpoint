@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="139" viewBox="0 0 545 139" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="139" fill="#fff"/>
+<rect x="12.0" y="10.0" width="161.0" height="94.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="92.5" y="129.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">A</text>
+<path d="M 20.5 18.0 H 164.5 V 48.0 A 9 9 0 0 0 164.5 66.0 V 96.0 H 20.5 V 66.0 A 9 9 0 0 0 20.5 48.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="92.5" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="400">HILL</text>
+<text x="92.5" y="83.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="400">RETURN</text>
+<rect x="192.0" y="10.0" width="161.0" height="94.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="272.5" y="129.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">B</text>
+<path d="M 200.5 18.0 H 344.5 V 48.0 A 9 9 0 0 0 344.5 66.0 V 96.0 H 200.5 V 66.0 A 9 9 0 0 0 200.5 48.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="272.5" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="400">LAKE</text>
+<text x="272.5" y="83.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="400">RETURN</text>
+<rect x="372.0" y="10.0" width="161.0" height="94.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="452.5" y="129.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">C</text>
+<path d="M 380.5 18.0 H 524.5 V 48.0 A 9 9 0 0 0 524.5 66.0 V 96.0 H 380.5 V 66.0 A 9 9 0 0 0 380.5 48.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<text x="452.5" y="52.0" fill="#222222" stroke="none" text-anchor="middle" font-size="30" font-weight="400">LAKE</text>
+<text x="452.5" y="83.0" fill="#222222" stroke="none" text-anchor="middle" font-size="28" font-weight="400">SINGLE</text>
+</svg>

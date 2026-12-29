@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="520" height="330" fill="#fff"/>
+<path d="M 196.0 62.0 L 196.0 104.0 L 140.0 138.0 L 140.0 306.0 L 330.0 306.0 L 330.0 138.0 L 274.0 104.0 L 274.0 62.0 L 252.0 62.0 L 252.0 116.0 L 306.0 150.0 L 306.0 282.0 L 164.0 282.0 L 164.0 150.0 L 218.0 116.0 L 218.0 62.0 Z" fill="#FFFFFF" stroke="#5B6470" stroke-width="5"/>
+<path d="M 164.0 172.0 L 306.0 172.0 L 306.0 282.0 L 164.0 282.0 Z" fill="#EAD7C2" stroke="none" stroke-width="0"/>
+<line x1="164.0" y1="172.0" x2="306.0" y2="172.0" stroke="#8A491E" stroke-width="1.5"/>
+<path d="M 164.0 172.0 L 164.0 282.0 L 306.0 282.0 L 306.0 172.0" fill="none" stroke="#5B6470" stroke-width="5"/>
+<rect x="219.0" y="30.0" width="32.0" height="62.0" rx="3" fill="#DCC9A3" stroke="#222222" stroke-width="1.8"/>
+<text x="235.0" y="232.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">hot drink</text>
+<text x="128.0" y="84.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">neck</text>
+<line x1="132.0" y1="78.0" x2="190.0" y2="78.0" stroke="#222222" stroke-width="1.8"/><path d="M 181.0 82.3 L 190.0 78.0 L 181.0 73.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="340.0" y="48.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="400">stopper</text>
+<line x1="336.0" y1="42.0" x2="256.0" y2="42.0" stroke="#222222" stroke-width="1.8"/><path d="M 265.0 37.7 L 256.0 42.0 L 265.0 46.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="104.0" y="226.0" fill="#222222" stroke="none" text-anchor="end" font-size="17" font-weight="400">vacuum</text>
+<line x1="108.0" y1="220.0" x2="150.0" y2="220.0" stroke="#222222" stroke-width="1.8"/><path d="M 141.0 224.3 L 150.0 220.0 L 141.0 215.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="362.0" y="206.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="400">silver</text>
+<text x="362.0" y="227.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="400">surfaces</text>
+<line x1="358.0" y1="206.0" x2="312.0" y2="192.0" stroke="#222222" stroke-width="1.8"/><path d="M 321.9 190.5 L 312.0 192.0 L 319.3 198.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="358.0" y1="214.0" x2="326.0" y2="236.0" stroke="#222222" stroke-width="1.8"/><path d="M 331.0 227.3 L 326.0 236.0 L 335.9 234.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

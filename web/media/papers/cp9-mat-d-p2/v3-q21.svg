@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="212" viewBox="0 0 216 212" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="216" height="212" fill="#fff"/>
+<g transform="translate(-222.0 -6.5)">
+<circle cx="330.0" cy="112.5" r="96.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="330.0" y1="112.5" x2="330.0" y2="16.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="330.0" y1="112.5" x2="234.0" y2="112.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="330.0" y1="112.5" x2="330.0" y2="208.5" stroke="#222222" stroke-width="1.4"/>
+<text x="288.0" y="72.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Bus</text>
+<text x="285.0" y="159.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Cycle</text>
+<line x1="319.5" y1="112.5" x2="319.5" y2="102.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="319.5" y1="102.0" x2="330.0" y2="102.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="319.5" y1="112.5" x2="319.5" y2="123.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="319.5" y1="123.0" x2="330.0" y2="123.0" stroke="#222222" stroke-width="1.4"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="220" viewBox="0 0 386 220" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="386" height="220" fill="#fff"/>
+<g transform="translate(12.0 -6.5)">
+<rect x="0.0" y="93.0" width="99.0" height="45.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="49.5" y="121.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">stage 1</text>
+<line x1="49.5" y1="93.0" x2="49.5" y2="18.0" stroke="#222222" stroke-width="2.52"/><path d="M 53.8 27.0 L 49.5 18.0 L 45.2 27.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="49.5" y1="138.0" x2="49.5" y2="213.0" stroke="#222222" stroke-width="2.52"/><path d="M 45.2 204.0 L 49.5 213.0 L 53.8 204.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="63.0" y="31.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">6000 N pull</text>
+<text x="63.0" y="211.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">6000 N weight</text>
+<rect x="189.0" y="93.0" width="99.0" height="45.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="238.5" y="121.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">stage 2</text>
+<line x1="238.5" y1="93.0" x2="238.5" y2="43.5" stroke="#222222" stroke-width="2.52"/><path d="M 242.8 52.5 L 238.5 43.5 L 234.2 52.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="238.5" y1="138.0" x2="238.5" y2="213.0" stroke="#222222" stroke-width="2.52"/><path d="M 234.2 204.0 L 238.5 213.0 L 242.8 204.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="252.0" y="57.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">4000 N pull</text>
+<text x="252.0" y="211.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">6000 N weight</text>
+</g>
+</svg>

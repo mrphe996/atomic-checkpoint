@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="158" viewBox="0 0 396 158" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="396" height="158" fill="#fff"/>
+<g transform="translate(12.0 7.5)">
+<rect x="0.0" y="6.0" width="132.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="66.0" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">air in the lungs</text>
+<rect x="174.0" y="6.0" width="78.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="213.0" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">blood</text>
+<rect x="294.0" y="6.0" width="78.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="333.0" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">heart</text>
+<rect x="294.0" y="99.0" width="78.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="333.0" y="126.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">artery</text>
+<rect x="174.0" y="99.0" width="78.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="213.0" y="126.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">leg</text>
+<text x="153.0" y="19.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">1</text>
+<text x="273.0" y="19.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">2</text>
+<text x="349.5" y="78.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">3</text>
+<text x="273.0" y="112.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">4</text>
+<line x1="174.0" y1="27.0" x2="132.0" y2="27.0" stroke="#222222" stroke-width="2.0999999999999996"/><path d="M 141.0 22.7 L 132.0 27.0 L 141.0 31.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="252.0" y1="27.0" x2="294.0" y2="27.0" stroke="#222222" stroke-width="2.0999999999999996"/><path d="M 285.0 31.3 L 294.0 27.0 L 285.0 22.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="333.0" y1="99.0" x2="333.0" y2="48.0" stroke="#222222" stroke-width="2.0999999999999996"/><path d="M 337.3 57.0 L 333.0 48.0 L 328.7 57.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="294.0" y1="120.0" x2="252.0" y2="120.0" stroke="#222222" stroke-width="2.0999999999999996"/><path d="M 261.0 115.7 L 252.0 120.0 L 261.0 124.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</g>
+</svg>

@@ -1,39 +1,11 @@
-// One-off function `pack-repair` (27 Dec 2026, third use): public words of Unit Test questions that changed in web/content also change in the sealed pack, so a solution shows the words of the question.
-// WORDS = [unit, question, old words, new words]; only these words are replaced, never a key. do=look says how often each was found and which questions of the units (with also=stage8-: of all units whose name begins so) still differ from web/content at COMMIT; do=write backs the pack up and writes it.
-// Deployed as three imports: set.ts (globalThis.ONCE = '<random word>', COMMIT, NEW), _shared/grade-core.js at the commit (the server cannot load a module that is not in the deployed text) and this file at the commit; every call carries the word in the header x-once and goes through net.http_post in the database. Then a 410 stub.
+// One-off function `pack-repair` (29 Dec 2026, fourth use; the lists of words of the earlier uses are in the history of this file): questions of the Unit Tests that changed in web/content change in the sealed pack too.
+// Deployed as imports: set.ts (globalThis.ONCE = '<random word>', COMMIT, PATCHES), _shared/grade-core.js and tools/xfer/ut-scan.js at the commit (the server cannot load a module that is not in the deployed text)
+// and this file at the commit; every call carries the word in the header x-once and goes through net.http_post in the SQL editor, so no key leaves the database. Afterwards the function becomes a 410 stub.
+// PATCHES = [{ u: unit, id, set: { field: new value, null takes it away }, opt: { place: words or { t, e } } or full: the whole question with its keys, or sort: true (the options P, Q, R in the order of the picture, each with its key), ans: the right answer as a learner gives it }]
+// stands only in the deployed text, never in git. do=look says what would change, which `ans` the key does not take (wrong), which questions of the units differ from web/content at COMMIT, and the
+// explanations of the questions whose words changed (they may speak of the old ones); do=write backs the pack up and writes it when nothing is wrong; do=scan&also=stage13-,stage14-: ids of questions whose picture does not fit the key.
 // deno-lint-ignore-file no-explicit-any
-const WORDS: [string, string, string, string][] = [
-  ["stage5-unit02", "p5u02v3Aq13", "Ruby tapped bottles filled with different amounts of water.", "Ruby blew across the top of bottles filled with different amounts of water."],
-  ["stage5-unit02", "p5u02v3Aq14", "Ruby tapped bottles filled with different amounts of water.", "Ruby blew across the top of bottles filled with different amounts of water."],
-  ["stage5-unit02", "p5u02v3Aq13", "Which bottle gave the highest note when tapped?", "Which bottle gave the highest note?"],
-  ["stage5-unit02", "p5u02v3Aq14", "What is the pattern when tapping?", "What is the pattern when she blows across the bottles?"],
-  ["stage4-unit04", "p4u04v3Bq12", "A survey counted animals in two habitats in a park.", "A survey counted the animals at a pond in a park."],
-  ["stage4-unit04", "p4u04v3Bq13", "A survey counted animals in two habitats in a park.", "A survey counted the animals at a pond in a park."],
-  ["stage4-unit04", "p4u04v3Bq14", "A survey counted animals in two habitats in a park.", "A survey counted the animals at a pond in a park."],
-  ["stage8-unit13", "s8u13v3Bq12", "Carbon dioxide and temperature from an ice core.", "Carbon dioxide in the air, measured in an ice core."],
-  ["stage8-unit13", "s8u13v3Bq13", "Carbon dioxide and temperature from an ice core.", "Carbon dioxide in the air, measured in an ice core."],
-  ["stage8-unit13", "s8u13v3Bq14", "Carbon dioxide and temperature from an ice core.", "Carbon dioxide in the air, measured in an ice core."],
-  ["stage7-unit08", "s7u08v3Aq22", "A person with indigestion has too much acid in their stomach.", "A lake has become acidic because of acid rain."],
-  ["stage7-unit08", "s7u08v3Aq22", "A lake has become acidic because of acid rain. What do farmers and scientists add to neutralise it?", "What do farmers and scientists add to neutralise the water?"],
-  ["stage6-unit03", "p6u03v3Bq09", "A rock was tested for hardness by scratching it with different objects.", "Three rocks were tested for hardness by scratching them with different objects."],
-  ["stage6-unit03", "p6u03v3Bq10", "A rock was tested for hardness by scratching it with different objects.", "Three rocks were tested for hardness by scratching them with different objects."],
-  ["stage6-unit03", "p6u03v3Bq11", "A rock was tested for hardness by scratching it with different objects.", "Three rocks were tested for hardness by scratching them with different objects."],
-  ["stage6-unit03", "p6u03v3Bq12", "A rock was tested for hardness by scratching it with different objects.", "Three rocks were tested for hardness by scratching them with different objects."],
-  ["stage8-unit14", "s8u14v3Bq08", "light and particles from the Sun", "light from the Sun"],
-  ["stage7-unit04", "s7u04v3Bq15", "Ben puts yeast into three flasks of warm water: one with sugar, one without sugar, and one with sugar but in ice water. A balloon covers each flask.", "Ben puts yeast into three flasks: one with warm water and sugar, one with warm water and no sugar, and one with ice water and sugar. A balloon covers each flask."],
-  ["stage7-unit04", "s7u04v3Bq16", "Ben puts yeast into three flasks of warm water: one with sugar, one without sugar, and one with sugar but in ice water. A balloon covers each flask.", "Ben puts yeast into three flasks: one with warm water and sugar, one with warm water and no sugar, and one with ice water and sugar. A balloon covers each flask."],
-  ["stage7-unit04", "s7u04v3Bq17", "Ben puts yeast into three flasks of warm water: one with sugar, one without sugar, and one with sugar but in ice water. A balloon covers each flask.", "Ben puts yeast into three flasks: one with warm water and sugar, one with warm water and no sugar, and one with ice water and sugar. A balloon covers each flask."],
-  ["stage8-unit05", "s8u05v3Aq11", "Solubility curves for two salts.", "Solubility curves for two salts. The saturated solution is made with 100 g of water. No water evaporates during cooling."],
-  ["stage2-unit01", "y2u01tAq10", "Which letter is made from rock?", "Which letter shows a thing made from rock?"],
-  ["stage2-unit05", "y2u05tAq03", "Which letter gives out its own light?", "Which letter shows a thing that gives out its own light?"],
-  ["stage2-unit05", "y2u05tBq03", "The Sun is low in the morning. Which shadow is then?", "The Sun is low in the morning. Which shadow do you see then?"],
-];
-// pictures that belong to another question go out
-const NOFIG: [string, string][] = [["stage7-unit02", "s7u02v3Bq15"], ["stage8-unit05", "s8u05v3Aq05"]];
-// the explanations of these questions are read once more, because their options or their task have new words
-const READ = ['p5u02v3Aq13', 'p5u02v3Aq14', 'p4u04v3Bq12', 's8u13v3Bq12', 's8u13v3Bq13', 's7u08v3Aq22', 'p6u03v3Bq12', 's7u04v3Bq15', 's7u04v3Bq17', 's8u12v3Bq10', 's8u14v3Bq08', 'y2u02tBq03'];
-// globalThis.NEW = { unit: { question id: the whole question with its keys } } stands only in the deployed text, never in git: that question is replaced. What stripKeys leaves of it has to be the question of web/content at COMMIT.
-const NEW: Record<string, Record<string, any>> = (globalThis as any).NEW || {};
+const PATCHES: any[] = (globalThis as any).PATCHES || [];
 const URL0 = Deno.env.get('SUPABASE_URL')!, SK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, auth = { apikey: SK, Authorization: `Bearer ${SK}` };
 const b64 = (s: string) => Uint8Array.from(atob(s.trim()), (c) => c.charCodeAt(0)), S = `${URL0}/storage/v1/object/sealed/`;
 Deno.serve(async (req) => {
@@ -44,22 +16,24 @@ Deno.serve(async (req) => {
     if (!k) { const r = await fetch(`${URL0}/rest/v1/rpc/get_app_secret`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: '{"p_name":"units_key"}' }); if (!r.ok) throw new Error('secret ' + r.status); k = await r.json(); }
     const old = await res.text(), raw = b64(old), key = await crypto.subtle.importKey('raw', b64(k!), 'AES-GCM', false, ['decrypt', 'encrypt']);
     const U: any = JSON.parse(await new Response(new Blob([await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-    const all = (P: any): any[] => Object.values(P).filter(Array.isArray).flat() as any[], found: Record<string, number[]> = {}; let changed = 0;
-    for (const [u, id, a, b] of WORDS) {
-      const q = all(U[u].papers).find((x) => x.id === id); let n = 0;
-      const go = (o: any) => { for (const f in o) { if (typeof o[f] === 'string') { if (o[f].includes(a) && !o[f].includes(b)) { o[f] = o[f].split(a).join(b); n++; } } else if (o[f] && typeof o[f] === 'object') go(o[f]); } };
-      if (q) go(q); (found[id] = found[id] || []).push(q ? n : -1); changed += n;
-    }
-    for (const [u, id] of NOFIG) { const q = all(U[u].papers).find((x) => x.id === id), n = q?.fig ? 1 : 0; if (n) delete q.fig; (found[id] = found[id] || []).push(q ? n : -1); changed += n; }
-    for (const u in NEW) for (const id in NEW[u]) for (const P of Object.values(U[u].papers) as any[]) { const i = Array.isArray(P) ? P.findIndex((x) => x.id === id) : -1; if (i >= 0) { const n = JSON.stringify(P[i]) === JSON.stringify(NEW[u][id]) ? 0 : 1; P[i] = NEW[u][id]; found[id] = [n]; changed += n; } }
+    const all = (P: any): any[] => Object.values(P).filter(Array.isArray).flat() as any[], find = (u: string, id: string) => all(U[u]?.papers || {}).find((x) => x.id === id), found: Record<string, number> = {}; let changed = 0;
+    for (const { u, id, set, opt, full, sort } of PATCHES) { const at = Object.values(U[u]?.papers || {}).filter(Array.isArray).flatMap((P: any) => P.map((q: any, i: number) => [P, i]).filter(([, i]: any) => P[i].id === id)); if (!at.length) found[id] = -1;
+      for (const [P, i] of at as [any[], number][]) { const was = JSON.stringify(P[i]), q = full || JSON.parse(was);
+        if (!full) { for (const f in set || {}) if (set[f] === null) delete q[f]; else q[f] = set[f]; for (const j in opt || {}) Object.assign(q.options[j], typeof opt[j] === 'string' ? { t: opt[j] } : opt[j]); if (sort) q.options.sort((a: any, b: any) => (a.t < b.t ? -1 : 1)); }
+        P[i] = q; const n = JSON.stringify(q) === was ? 0 : 1; found[id] = (found[id] || 0) + n; changed += n; } }
     const G = (globalThis as any).GradeCore, flat = (o: any): string => JSON.stringify(o, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
-    const also = new URL(req.url).searchParams.get('also') || '', differ: string[] = [], apart: Record<string, string[]> = {}, pub = (q: any) => JSON.stringify([q.prompt, q.ctx || '', (q.options || []).map((o: any) => o.t)]);
-    for (const u of new Set([...WORDS.map((w) => w[0]), ...NOFIG.map((w) => w[0]), ...Object.keys(NEW), ...Object.keys(U).filter((u) => also && u.startsWith(also))])) { const c = await (await fetch(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${(globalThis as any).COMMIT}/web/content/${u}.json`)).json();
-      for (const q of all(c.tests || {})) { const p = all(U[u].papers || {}).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || NEW[u]?.[q.id] && flat(G.stripKeys(p)) !== flat(q)) { differ.push(q.id); if (p) apart[q.id] = [pub(p), pub(q)]; } } }
+    const ask = new URL(req.url).searchParams, also = (ask.get('also') || '').split(',').filter(Boolean), more = Object.keys(U).filter((u) => also.some((a) => u.startsWith(a))), differ: string[] = [], apart: Record<string, string[]> = {}, pub = (q: any) => JSON.stringify([q.prompt, q.ctx || '', (q.options || []).map((o: any) => o.t)]);
+    const mine = new Set(PATCHES.map((p) => p.id));
+    const page = async (u: string) => (await fetch(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${(globalThis as any).COMMIT}/web/content/${u}.json`)).json();
+    if (ask.get('do') === 'scan') { const out: Record<string, string[]> = {};   // the learner sees the picture of the page: it is laid against the key of the pack
+      await Promise.all(more.map(async (u) => { const T = Object.fromEntries(all((ask.get('own') ? U[u].papers : (await page(u)).tests) || {}).map((q) => [q.id, q]));   /* own=1: the pictures of the pack, when GitHub answers 429 */ for (const q of all(U[u].papers || {})) for (const k of (globalThis as any).utScan({ ...q, ctx: T[q.id]?.ctx, prompt: T[q.id]?.prompt || q.prompt, fig: T[q.id]?.fig }, G)) (out[k] = out[k] || []).push(q.id); })); return Response.json(out); }
+    for (const u of new Set([...PATCHES.map((p) => p.u), ...more])) { const c = await page(u);
+      for (const q of all(c.tests || {})) { const p = all(U[u].papers || {}).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || mine.has(q.id) && flat(G.stripKeys(p)) !== flat(q)) { differ.push(q.id); if (p) { const s = G.stripKeys(p); apart[q.id] = pub(p) === pub(q) ? Object.keys({ ...s, ...q }).filter((f) => flat(s[f]) !== flat(q[f])).map((f) => `${f}: ${flat(s[f])} | ${flat(q[f])}`.slice(0, 300)) : [pub(p), pub(q)]; } } } }
     const say = (o: any): string[] => typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.entries(o).filter(([f]) => !/^(ok|a|answer|id|obj|skill|type|diff|sec|fig)$/.test(f)).flatMap(([, v]) => say(v)) : [];
-    const read = Object.fromEntries(READ.map((id) => [id, say(Object.values(U).flatMap((x: any) => all(x.papers || {})).find((x) => x.id === id))]));
-    const out = { units: Object.keys(U).length, found, changed, differ, ...(new URL(req.url).searchParams.get('do') === 'look' ? { read, apart } : {}) };
-    if (new URL(req.url).searchParams.get('do') !== 'write' || !changed) return Response.json(out);
+    const words = (p: any) => p.opt || Object.keys(p.set || {}).some((f) => f !== 'fig'), read = Object.fromEntries(PATCHES.filter(words).map((p) => [p.id, say(find(p.u, p.id))]));
+    const wrong = PATCHES.filter((p) => !p.sort).filter((p) => { const q = find(p.u, p.id); return !q || !G.grade(q, ['num', 'scale'].includes(q.type) ? { v: String(p.ans), u: q.unit } : p.ans).ok; }).map((p) => p.id);
+    const out = { units: Object.keys(U).length, changed, missing: Object.keys(found).filter((k) => found[k] < 0), same: Object.keys(found).filter((k) => !found[k]), wrong, differ, ...(ask.get('do') === 'look' ? { read, apart, key: Object.fromEntries(PATCHES.filter((p) => wrong.includes(p.id)).map((p) => [p.id, find(p.u, p.id)])) } : {}) };   // key: the question as it lies in the pack, only where the answer and the key do not agree
+    if (ask.get('do') !== 'write' || !changed || wrong.length || out.missing.length) return Response.json(out);
     const bak = `units.enc.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`, T = { ...auth, 'Content-Type': 'text/plain' };
     const b = await fetch(S + bak, { method: 'POST', headers: T, body: old }); if (!b.ok) throw new Error('backup ' + b.status);
     const iv = crypto.getRandomValues(new Uint8Array(12)), gz = new Uint8Array(await new Response(new Blob([JSON.stringify(U)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());

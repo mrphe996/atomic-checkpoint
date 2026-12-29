@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="338" viewBox="0 0 384 338" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="384" height="338" fill="#fff"/>
+<text x="372.0" y="21.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">1 square up = 2 units</text>
+<line x1="36.0" y1="30.0" x2="36.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="64.0" y1="30.0" x2="64.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="92.0" y1="30.0" x2="92.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="120.0" y1="30.0" x2="120.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="148.0" y1="30.0" x2="148.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="176.0" y1="30.0" x2="176.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="204.0" y1="30.0" x2="204.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="232.0" y1="30.0" x2="232.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="260.0" y1="30.0" x2="260.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="288.0" y1="30.0" x2="288.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="316.0" y1="30.0" x2="316.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="344.0" y1="30.0" x2="344.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="372.0" y1="30.0" x2="372.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="30.0" x2="372.0" y2="30.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="50.0" x2="372.0" y2="50.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="70.0" x2="372.0" y2="70.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="90.0" x2="372.0" y2="90.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="110.0" x2="372.0" y2="110.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="130.0" x2="372.0" y2="130.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="150.0" x2="372.0" y2="150.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="90.0" x2="372.0" y2="90.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M 36.0 90.0 L 38.8 81.7 L 41.6 73.7 L 44.4 66.5 L 47.2 60.3 L 50.0 55.4 L 52.8 52.0 L 55.6 50.2 L 58.4 50.2 L 61.2 52.0 L 64.0 55.4 L 66.8 60.3 L 69.6 66.5 L 72.4 73.7 L 75.2 81.7 L 78.0 90.0 L 80.8 98.3 L 83.6 106.3 L 86.4 113.5 L 89.2 119.7 L 92.0 124.6 L 94.8 128.0 L 97.6 129.8 L 100.4 129.8 L 103.2 128.0 L 106.0 124.6 L 108.8 119.7 L 111.6 113.5 L 114.4 106.3 L 117.2 98.3 L 120.0 90.0 L 122.8 81.7 L 125.6 73.7 L 128.4 66.5 L 131.2 60.3 L 134.0 55.4 L 136.8 52.0 L 139.6 50.2 L 142.4 50.2 L 145.2 52.0 L 148.0 55.4 L 150.8 60.3 L 153.6 66.5 L 156.4 73.7 L 159.2 81.7 L 162.0 90.0 L 164.8 98.3 L 167.6 106.3 L 170.4 113.5 L 173.2 119.7 L 176.0 124.6 L 178.8 128.0 L 181.6 129.8 L 184.4 129.8 L 187.2 128.0 L 190.0 124.6 L 192.8 119.7 L 195.6 113.5 L 198.4 106.3 L 201.2 98.3 L 204.0 90.0 L 206.8 81.7 L 209.6 73.7 L 212.4 66.5 L 215.2 60.3 L 218.0 55.4 L 220.8 52.0 L 223.6 50.2 L 226.4 50.2 L 229.2 52.0 L 232.0 55.4 L 234.8 60.3 L 237.6 66.5 L 240.4 73.7 L 243.2 81.7 L 246.0 90.0 L 248.8 98.3 L 251.6 106.3 L 254.4 113.5 L 257.2 119.7 L 260.0 124.6 L 262.8 128.0 L 265.6 129.8 L 268.4 129.8 L 271.2 128.0 L 274.0 124.6 L 276.8 119.7 L 279.6 113.5 L 282.4 106.3 L 285.2 98.3 L 288.0 90.0 L 290.8 81.7 L 293.6 73.7 L 296.4 66.5 L 299.2 60.3 L 302.0 55.4 L 304.8 52.0 L 307.6 50.2 L 310.4 50.2 L 313.2 52.0 L 316.0 55.4 L 318.8 60.3 L 321.6 66.5 L 324.4 73.7 L 327.2 81.7 L 330.0 90.0 L 332.8 98.3 L 335.6 106.3 L 338.4 113.5 L 341.2 119.7 L 344.0 124.6 L 346.8 128.0 L 349.6 129.8 L 352.4 129.8 L 355.2 128.0 L 358.0 124.6 L 360.8 119.7 L 363.6 113.5 L 366.4 106.3 L 369.2 98.3 L 372.0 90.0" fill="none" stroke="#0149AF" stroke-width="2.8"/>
+<text x="18.0" y="97.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">P</text>
+<text x="372.0" y="177.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">1 square up = 3 units</text>
+<line x1="36.0" y1="186.0" x2="36.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="64.0" y1="186.0" x2="64.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="92.0" y1="186.0" x2="92.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="120.0" y1="186.0" x2="120.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="148.0" y1="186.0" x2="148.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="176.0" y1="186.0" x2="176.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="204.0" y1="186.0" x2="204.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="232.0" y1="186.0" x2="232.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="260.0" y1="186.0" x2="260.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="288.0" y1="186.0" x2="288.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="316.0" y1="186.0" x2="316.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="344.0" y1="186.0" x2="344.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="372.0" y1="186.0" x2="372.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="186.0" x2="372.0" y2="186.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="206.0" x2="372.0" y2="206.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="226.0" x2="372.0" y2="226.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="246.0" x2="372.0" y2="246.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="266.0" x2="372.0" y2="266.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="286.0" x2="372.0" y2="286.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="306.0" x2="372.0" y2="306.0" stroke="#CACACA" stroke-width="1"/>
+<line x1="36.0" y1="246.0" x2="372.0" y2="246.0" stroke="#222222" stroke-width="1.5"/>
+<path d="M 36.0 246.0 L 38.8 239.8 L 41.6 234.2 L 44.4 229.8 L 47.2 227.0 L 50.0 226.0 L 52.8 227.0 L 55.6 229.8 L 58.4 234.2 L 61.2 239.8 L 64.0 246.0 L 66.8 252.2 L 69.6 257.8 L 72.4 262.2 L 75.2 265.0 L 78.0 266.0 L 80.8 265.0 L 83.6 262.2 L 86.4 257.8 L 89.2 252.2 L 92.0 246.0 L 94.8 239.8 L 97.6 234.2 L 100.4 229.8 L 103.2 227.0 L 106.0 226.0 L 108.8 227.0 L 111.6 229.8 L 114.4 234.2 L 117.2 239.8 L 120.0 246.0 L 122.8 252.2 L 125.6 257.8 L 128.4 262.2 L 131.2 265.0 L 134.0 266.0 L 136.8 265.0 L 139.6 262.2 L 142.4 257.8 L 145.2 252.2 L 148.0 246.0 L 150.8 239.8 L 153.6 234.2 L 156.4 229.8 L 159.2 227.0 L 162.0 226.0 L 164.8 227.0 L 167.6 229.8 L 170.4 234.2 L 173.2 239.8 L 176.0 246.0 L 178.8 252.2 L 181.6 257.8 L 184.4 262.2 L 187.2 265.0 L 190.0 266.0 L 192.8 265.0 L 195.6 262.2 L 198.4 257.8 L 201.2 252.2 L 204.0 246.0 L 206.8 239.8 L 209.6 234.2 L 212.4 229.8 L 215.2 227.0 L 218.0 226.0 L 220.8 227.0 L 223.6 229.8 L 226.4 234.2 L 229.2 239.8 L 232.0 246.0 L 234.8 252.2 L 237.6 257.8 L 240.4 262.2 L 243.2 265.0 L 246.0 266.0 L 248.8 265.0 L 251.6 262.2 L 254.4 257.8 L 257.2 252.2 L 260.0 246.0 L 262.8 239.8 L 265.6 234.2 L 268.4 229.8 L 271.2 227.0 L 274.0 226.0 L 276.8 227.0 L 279.6 229.8 L 282.4 234.2 L 285.2 239.8 L 288.0 246.0 L 290.8 252.2 L 293.6 257.8 L 296.4 262.2 L 299.2 265.0 L 302.0 266.0 L 304.8 265.0 L 307.6 262.2 L 310.4 257.8 L 313.2 252.2 L 316.0 246.0 L 318.8 239.8 L 321.6 234.2 L 324.4 229.8 L 327.2 227.0 L 330.0 226.0 L 332.8 227.0 L 335.6 229.8 L 338.4 234.2 L 341.2 239.8 L 344.0 246.0 L 346.8 252.2 L 349.6 257.8 L 352.4 262.2 L 355.2 265.0 L 358.0 266.0 L 360.8 265.0 L 363.6 262.2 L 366.4 257.8 L 369.2 252.2 L 372.0 246.0" fill="none" stroke="#0149AF" stroke-width="2.8"/>
+<text x="18.0" y="253.0" fill="#222222" stroke="none" text-anchor="middle" font-size="20" font-weight="700">Q</text>
+<text x="372.0" y="328.0" fill="#222222" stroke="none" text-anchor="end" font-size="16" font-weight="400">time</text>
+</svg>

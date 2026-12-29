@@ -28,7 +28,7 @@ assert.strictEqual(dueFor(env({ ...V, VND_COURSE: '2000' }), 1, '6m'), 2200, 'a 
 // checkout
 const order = { learner: L, stages: [4, 14], term: '12m', agree: '2026-12-24', total: 3850000 };
 const paidLink = { code: '00', desc: 'success', data: { orderCode: NOW, checkoutUrl: 'https://pay.payos.vn/web/abc', status: 'PENDING' } };
-const R = [[/auth\/v1\/user/, [200, { id: U, email: 'mum@example.com', user_metadata: { display_name: 'Trần Thị Mai' } }]], [/learners\?/, [200, [{ id: L }]]], [/enrolments\?/, [200, []]], [/rest\/v1\/bank_txns/, [201, null]], [/api-merchant\.payos\.vn\/v2\/payment-requests$/, [200, paidLink]]];
+const R = [[/auth\/v1\/user/, [200, { id: U, email: 'mum@example.com', user_metadata: { display_name: 'Trần Thị Mai' } }]], [/learners\?/, [200, [{ id: L }]]], [/enrolments\?/, [200, []]], [/rest\/v1\/bank_txns/, [201, null]], [/api-merchant\.payos\.vn\/v2\/payment-requests$/, [200, paidLink]], [/rpc\/may_open_level/, [200, true]]];
 const swap = (i, res) => R.map((r, k) => (k === i ? [r[0], res] : r));
 for (const k of ['PAYOS_CLIENT_ID', 'PAYOS_API_KEY', 'PAYOS_CHECKSUM_KEY'])
   assert.deepStrictEqual(await checkout('Bearer t', null, order, env({ ...V, [k]: '' }), fake(R), NOW), [503, { error: 'payments_closed' }], `closed without ${k}`);
@@ -37,6 +37,8 @@ assert.strictEqual((await checkout('Bearer t', null, { ...order, stages: [4, 15]
 assert.strictEqual((await checkout('Bearer t', null, order, E, fake(swap(1, [200, []])), NOW))[0], 403, 'not this account\'s learner');
 assert.deepStrictEqual(await checkout('Bearer t', null, order, E, fake(swap(2, [200, [{ stage: 4 }]])), NOW), [409, { error: 'already_enrolled' }]);
 calls = [];
+assert.deepStrictEqual(await checkout('Bearer t', null, order, E, fake(swap(5, [200, false])), NOW), [409, { error: 'stage_locked' }], 'another Stage before 70 % (MOVE-ON-02)');
+assert.ok(!calls.some(c => /bank_txns|payos\.vn/.test(c.url)), 'no order and no payment page for a locked Stage'); calls = [];
 assert.deepStrictEqual(await checkout('Bearer t', null, { ...order, agree: undefined }, E, fake(R), NOW), [400, { error: 'agree_first' }]);
 for (const total of [3500000, undefined]) assert.deepStrictEqual(await checkout('Bearer t', null, { ...order, total }, E, fake(R), NOW), [409, { error: 'price_changed' }]);
 assert.ok(!calls.some(c => c.o.method === 'POST'), 'no order without a yes to its price and terms, and none for another price than the one on screen');

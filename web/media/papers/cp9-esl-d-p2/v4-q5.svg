@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="150" viewBox="0 0 458 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="458" height="150" fill="#fff"/>
+<g transform="translate(12.0 8.8)">
+<rect x="0.0" y="1.2" width="139.2" height="103.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="69.6" y="124.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">A</text>
+<circle cx="18.0" cy="52.8" r="10.2" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="34.2" y="43.2" width="19.2" height="19.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<path d="M 58.2 62.4 L 81.0 62.4 L 69.6 42.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<rect x="85.8" y="43.2" width="19.2" height="19.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<circle cx="121.2" cy="52.8" r="10.2" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="147.6" y="1.2" width="139.2" height="103.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="217.2" y="124.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">B</text>
+<circle cx="165.6" cy="52.8" r="10.2" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<path d="M 180.0 62.4 L 202.8 62.4 L 191.4 42.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<circle cx="217.2" cy="52.8" r="10.2" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="233.4" y="43.2" width="19.2" height="19.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="259.2" y="43.2" width="19.2" height="19.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="295.2" y="1.2" width="139.2" height="103.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="364.8" y="124.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">C</text>
+<circle cx="313.2" cy="52.8" r="10.2" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="329.4" y="43.2" width="19.2" height="19.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<path d="M 353.4 62.4 L 376.2 62.4 L 364.8 42.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<rect x="381.0" y="43.2" width="19.2" height="19.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<circle cx="416.4" cy="52.8" r="10.2" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+</g>
+</svg>

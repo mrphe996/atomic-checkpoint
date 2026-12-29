@@ -360,4 +360,24 @@ t('MARKER-SHORT-01 English papers: a text far shorter than the task asks for ear
   const src = 'paper: esl7-z-p1\nsubject: English as a Second Language\nset: Z\nstage: 7\nnumber: 1\nsection: D · Writing\n=== 1\n--- a [3] para WRI\nWrite to Mai. Write 35 to 50 words.\ntopic: mai | come | party\nwords: 35\npoint: invites her = \\bcome\\b\npoint: neat = @neat\npoint: clean = @clean\nmodel: x\n', got = a => PC.mark(PC.parse(src), { 'esl7-z-p1-q1a': a }).score;
   assert.equal(got('Hi Mai. Please come to my party on Friday. See you.'), 1); assert.equal(got('Hi Mai,\nPlease come to my party on Friday. We will eat cake and dance in the garden, and my cousin will play his guitar. I hope that you can come!\nLan'), 3);
 });
+t('a writing task: the task typed above the text does not count, a very long text is marked by its beginning, and every part is marked once (PARA-TIME-01)', () => {
+  const P = PC.parse(`paper: cp6-esl-z-p3
+subject: English as a Second Language
+stage: 6
+minutes: 35
+=== 1
+A friend needs help. Write an email to your friend Jo. In your email, say when you can come.
+--- a [3] para WRI
+Write 20 words.
+topic: jo | come
+skip: (?:^|[.!?\\n•:]\\W*)(?:write\\W+an\\W+email\\W+to|in\\W+your\\W+email\\W+say\\W+when|write\\W+20\\W+words)\\b
+point: greets the friend = ^\\W*(?:hi|dear) jo\\b
+point: says when = \\bon (?:monday|friday)\\b
+point: does not copy = ^(?![\\s\\S]*\\bwrite an email\\b)
+model: Hi Jo, I can come on Monday after school.`), q = P.items[0], own = 'Hi Jo, I can come on Monday after school.', mark = x => PC.mark(P, { [q.id]: x });
+  const task = `${q.lead}\n${q.prompt}`, hits = x => mark(x).scheme[q.id].hits.map(h => h[1]); assert.equal(mark(own).score, 3); assert.equal(mark(`${task}\n\n${own}`).score, 3); assert.equal(mark(task).score, 0, 'the task alone is no answer');
+  assert.deepEqual(hits(own + ' Then we play. '.repeat(400) + 'Write an email.'), [true, true, true], 'the end of 6,000 characters is not read'); assert.equal(mark('We play. '.repeat(600) + own).score, 0);
+  assert.equal(JSON.stringify(PC.publicPaper(P)).includes('skip'), false, 'the pattern stays on the server');
+  let asked = 0; const { grade } = G; G.grade = (...a) => { asked++; return grade(...a); }; try { mark(own); } finally { G.grade = grade; } assert.equal(asked, 0, 'the marks of scoreTest are used again');
+});
 console.log(`${n} passed`);

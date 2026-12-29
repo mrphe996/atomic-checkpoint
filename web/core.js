@@ -31,7 +31,7 @@
   const guestSec = () => { try { return localStorage.getItem('atomic.guest.sec') || '3.1'; } catch (e) { return '3.1'; } };
   const setGuestSec = id => { try { localStorage.setItem('atomic.guest.sec', id); } catch (e) { } };
   const FREE_SECTIONS = { includes: id => PREVIEW.some(u => id === u + '.1') };
-  // free plan (signed-in learner who has not bought this course): Unit 3 only – every lesson video + the 8 Core questions of each section
+  // free plan (signed-in learner who has not bought this course): Unit 3 and the lessons of PREVIEW – the video + the 8 Core questions of each section
   const FREE_UNIT = 3;
   const PREVIEW = [1, 3];   // the units whose first topic a visitor may open. tools/media-open.mjs reads this line, so the home page and the film gate always agree (PREVIEW-RIGHT-01)
   const FREE_VIEW = new WeakMap();
@@ -204,7 +204,7 @@
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
   /* ---------- access ---------- */
-  const canOpen = secId => (S.guest ? FREE_SECTIONS.includes(secId) : freeMode() ? UNO === FREE_UNIT : !!S.sub.active);
+  const canOpen = secId => (S.guest ? FREE_SECTIONS.includes(secId) : freeMode() ? parseInt(secId) === FREE_UNIT || FREE_SECTIONS.includes(secId) : !!S.sub.active);   // a free account keeps what a visitor had (SIGNUP-CLOSES-02)
 
   /* ---------- progress rules ---------- */
   const secs = () => C.sections;
@@ -236,9 +236,9 @@
   const secIndex = sid => C.sections.findIndex(s => s.id === sid);
   function secLock(st, s) {
     if (!canOpen(s.id)) return S.guest ? { reason: `Without an account lessons ${PREVIEW.map(u => u + '.1').join(' and ')} are open. A free account opens every lesson of Unit ${FREE_UNIT}, a plan opens every unit.`, what: parseInt(s.id) === FREE_UNIT ? 'a free account' : 'an account and a plan', route: 'signup', paywall: true, guest: true }
-      : freeMode() ? { reason: `The free plan opens Unit ${FREE_UNIT} only. A plan for Cambridge ${stageName(STAGE)} opens every unit.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
+      : freeMode() ? { reason: `The free plan opens Unit ${FREE_UNIT} and lesson ${PREVIEW[0]}.1. A plan for Cambridge ${stageName(STAGE)} opens every unit.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
       : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
-    if (S.guest) return null;   // the lesson before an open one is closed to guests, so it cannot be asked for (1.1 after 1.0 in ESL 1 and 2)
+    if (S.guest || freeMode() && parseInt(s.id) !== FREE_UNIT) return null;   // the lesson before an open one is closed, so it cannot be asked for (1.1 after 1.0 in ESL 1 and 2)
     return seqLock(C, st, s, UNIT());
   }
   const unitOpen = unit => !!S.tester || TestRules.isOpen(unit);
@@ -301,8 +301,8 @@
     for (const u of units) {
       const key = `stage${g}-unit${String(u.n).padStart(2, '0')}`; const sv = (g === STAGE && u.n === UNO ? st.video : ((S.states[key] || {}).video)) || {};
       for (const s of u.sections || []) { secs++; if ((sv[s.id] || {}).completed) done++; }
-      const items = (g === STAGE && u.n === UNO ? st.items : ((S.states[key] || {}).items)) || {};   // practice: questions done of the unit's questions
-      qs += u.qs || 0; qd += Object.values(items).filter(x => x && x.done).length;
+      const items = (g === STAGE && u.n === UNO ? st.items : ((S.states[key] || {}).items)) || {};   // practice: questions done of the unit's questions that count
+      qs += u.qs || 0; qd += PracticeLevels.countDone(items, u.qs || 0);
       if (st && st.results && st.results[key]) passed++;
     }
     return { lessons: secs ? Math.round(done / secs * 100) : 0, practice: qs ? Math.min(100, Math.round(qd / qs * 100)) : 0, qs, qd, tests: units.length ? Math.round(passed / units.length * 100) : 0, units: units.length, passed, secs, done };
@@ -433,7 +433,7 @@
 
   /* ---------- next activity ---------- */
   function nextActivity(st) {
-    const k = S.guest ? Math.max(0, secs().findIndex(s => canOpen(s.id))) : 0;   // a guest starts with the open topic, also where lesson 1.0 comes before it
+    const k = Math.max(0, secs().findIndex(s => canOpen(s.id)));   // start with the first open topic, also where lesson 1.0 comes before it
     for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);
       if (lock) { if (lock.guest) return { label: parseInt(s.id) === FREE_UNIT ? `Sign up free to open topic ${s.id}` : 'Sign up to go on learning', route: 'signup' }; if (lock.paywall) return { label: `Unlock the rest of Cambridge ${stageLabel()}`, route: 'pricing' }; break; }

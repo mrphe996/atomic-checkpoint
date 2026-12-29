@@ -17,14 +17,14 @@
                                 the paper field `cast: Kate girl, Mr Reed man2, Narrator guide` says who speaks (tools/pc_rec.py picks the voices)
    Type para is a piece of writing: one `point:` a mark (key words, `@words 40` = at least 40 words, `@neat` = capitals, full stops, apostrophes,
    `@clean` = no more than one of the common grammar mistakes a pattern can see),
-   `topic:` words of the task (without two of them it is about something else: 0), `words:` how many are asked for. \n in `model:` or in the `text:` of a cloze is a new line. */
+   `topic:` words of the task (without two of them it is about something else: 0), `words:` how many are asked for, `skip:` a pattern: how the sentences of the task begin (typed above the text they do not count). \n in `model:` or in the `text:` of a cloze is a new line. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.PaperCore = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
   const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr', 'para', 'mcq'];   // all answers written or placed: no choices, no drop-downs; only the English papers of Checkpoint (ids cp…) have choices, like the real test
   const SPEC = { table: ['head', 'rows'], graph: ['x', 'y', 'plot'], order: ['items'], steps: ['answer'], expr: ['expr'] };   // fields each spec must have
-  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'words', 'opt'];
+  const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'skip', 'words', 'opt'];
   const HEAD_KEYS = ['paper', 'subject', 'set', 'level', 'stage', 'number', 'title', 'minutes', 'note', 'cast'];   // set: A, B, C… each set has Paper 1 and Paper 2; level: normal or hard
   const alts = s => String(s).split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean);
 
@@ -84,7 +84,7 @@
         if (!o.rubric.length) bad('needs point: lines'); o.need = Number(one('need')) || Math.min(o.pts, o.rubric.length); o.brief = true;
         if (!o.model) o.model = o.rubric.map(r => r.pt).join('; '); break;
       case 'para': o.rubric = points(); if (o.rubric.length !== o.pts) bad(`${o.pts} marks need ${o.pts} point: lines, not ${o.rubric.length}`);
-        o.topic = alts(one('topic') || bad('needs topic: words of the task')); o.topicMin = Math.min(2, o.topic.length); if (!o.model) bad('needs model:'); if (one('words')) o.minWords = Number(one('words')); break;
+        o.topic = alts(one('topic') || bad('needs topic: words of the task')); o.topicMin = Math.min(2, o.topic.length); if (!o.model) bad('needs model:'); if (one('words')) o.minWords = Number(one('words')); if (one('skip')) o.skip = one('skip'); break;
       default: { let sp; try { sp = JSON.parse(f.spec ? f.spec.join(' ') : bad('needs spec: {json}')); } catch (e) { bad('spec: ' + e.message); }
         SPEC[x.type].forEach(k => sp[k] == null && bad(`spec needs "${k}"`)); ['id', 'pts', 'type', 'why', 'follow', 'options'].forEach(k => delete sp[k]);   // marks stay in [n]; no choice lists
         Object.assign(o, sp); }
@@ -103,14 +103,14 @@
 
   /* marks, by question, and the mark scheme to show afterwards */
   function mark(P, answers) {
-    const r = G.scoreTest(P.items, answers || {});
+    const marks = {}, r = G.scoreTest(P.items, answers || {}, marks);
     Object.values(r.per).forEach(x => { if (x.pts != null && !x.voided) x.pts = Math.floor(x.pts + 1e-6); });   // a paper gives whole marks per part, like a printed mark scheme
     const score = Math.round(Object.values(r.per).reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100;
     const byQ = {}; P.items.forEach(q => { const b = (byQ[q.qn] = byQ[q.qn] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const byObj = {}; P.items.forEach(q => { const b = (byObj[q.obj] = byObj[q.obj] || { got: 0, max: 0 }); b.got += r.per[q.id].pts || 0; b.max += q.pts; });
     const scheme = Object.fromEntries(P.items.map(q => [q.id, { answer: q.type === 'explain' || q.type === 'para' ? q.rubric.map(p => p.pt).join(' / ') : q.type === 'steps' ? q.show || (q.unit === '$' ? '$' + (q.answer % 1 ? q.answer.toFixed(2) : q.answer) : G.numShow(q.answer) + (q.unit ? ' ' + q.unit : '')) : G.answerText(q), model: q.model || '', reason: q.reason || '', ...(q.solsvg ? { svg: q.solsvg } : {}) }]));   // svg: the answer as a drawing (Checkpoint)
-    P.items.forEach(q => { const s = scheme[q.id], h = q.type === 'cloze' || q.type === 'para' ? G.grade(q, (answers || {})[q.id], true).hits || [] : null;   // which gaps and which points of the writing were right; the words of the recording
-      if (q.type === 'para' && G.grade(q, (answers || {})[q.id], true).off) s.off = true;   // about something else: no marks, and the page says why
+    P.items.forEach(q => { const s = scheme[q.id], g = q.type === 'cloze' || q.type === 'para' ? marks[q.id] || G.grade(q, (answers || {})[q.id], true) : null, h = g && (g.hits || []);   // which gaps and which points of the writing were right; the words of the recording
+      if (q.type === 'para' && g.off) s.off = true;   // about something else: no marks, and the page says why
       if (h) s.hits = q.type === 'para' ? q.rubric.map((p, i) => [p.pt, !!h[i]]) : q.blanks.map((_, i) => !!h[i]); if (q.listen) s.lines = q.listen.lines; });
     return { score, max: P.max, pct: Math.round(score / P.max * 1000) / 10, per: r.per, byQ, byObj, scheme };
   }

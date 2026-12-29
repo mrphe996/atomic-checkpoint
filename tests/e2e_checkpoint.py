@@ -33,6 +33,7 @@ with sync_playwright() as p:
         for old in ('cpx-A1', 'cpr-A1'): pg.evaluate(f"location.hash='{old}'"); pg.wait_for_timeout(900); ok(pg.evaluate("location.hash") == '#checkpoint', f'[{tag}] C8 The old link #{old} leads to the new page')
         if stage == 6:
             pg.click('#pcList .pcc .pccgo[href="#pcx-cp6-sci-z-p1"]'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet'); ok('CHECKPOINT' in pg.inner_text('.pccover') and 'PROGRESS' not in pg.inner_text('.pccover'), f'[{tag}] C9 The sheet names itself Checkpoint')
+            if size[0] == 390: w = pg.evaluate("(i => i && i.clientWidth - 2 * parseFloat(getComputedStyle(i).paddingLeft))(document.querySelector('.pcqbody>.pcfig img'))"); ok(w and w >= 320, f'[{tag}] C9b On a phone a picture has the whole width of the sheet, so its words stay readable: {w} px (PHONE-PICTURE-01)')
             pg.fill('#pcp-cp6-sci-z-p1-q1a input', '0'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore'); pg.wait_for_timeout(500)
             ok(pg.inner_text('#pcScore').startswith('1/4') and pg.locator('.pcsol img').count() == 1 and pg.evaluate("document.querySelector('.pcsol img').naturalWidth") == 40, f'[{tag}] C10 Marked at once; the answer as a drawing stands in the mark scheme')
             ok('Checkpoint' in pg.inner_text('.crumb2') and pg.locator('.crumb2 a[href="#checkpoint-6"]').count() == 1, f'[{tag}] C11 The way back leads to Checkpoint')

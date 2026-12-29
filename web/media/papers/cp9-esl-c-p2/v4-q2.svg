@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="150" viewBox="0 0 458 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="458" height="150" fill="#fff"/>
+<g transform="translate(12.0 8.8)">
+<rect x="0.0" y="1.2" width="139.2" height="103.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="69.6" y="124.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">A</text>
+<rect x="32.4" y="6.0" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="32.4" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="32.4" y="55.7" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="57.2" y="6.0" width="24.8" height="24.8" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="57.2" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="57.2" y="55.7" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="82.1" y="6.0" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="82.1" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="82.1" y="55.7" width="24.8" height="24.8" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="57.6" y1="81.0" x2="81.6" y2="81.0" stroke="#0149AF" stroke-width="7.0"/>
+<text x="69.6" y="99.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">DOOR</text>
+<rect x="147.6" y="1.2" width="139.2" height="103.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="217.2" y="124.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">B</text>
+<rect x="180.0" y="6.0" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="180.0" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="180.0" y="55.7" width="24.8" height="24.8" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="204.8" y="6.0" width="24.8" height="24.8" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="204.8" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="204.8" y="55.7" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="229.7" y="6.0" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="229.7" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="229.7" y="55.7" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="205.2" y1="81.0" x2="229.2" y2="81.0" stroke="#0149AF" stroke-width="7.0"/>
+<text x="217.2" y="99.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">DOOR</text>
+<rect x="295.2" y="1.2" width="139.2" height="103.2" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="364.8" y="124.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">C</text>
+<rect x="327.6" y="6.0" width="24.8" height="24.8" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="327.6" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="327.6" y="55.7" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="352.4" y="6.0" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="352.4" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="352.4" y="55.7" width="24.8" height="24.8" rx="0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<rect x="377.3" y="6.0" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="377.3" y="30.8" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<rect x="377.3" y="55.7" width="24.8" height="24.8" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<line x1="352.8" y1="81.0" x2="376.8" y2="81.0" stroke="#0149AF" stroke-width="7.0"/>
+<text x="364.8" y="99.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">DOOR</text>
+</g>
+</svg>

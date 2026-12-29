@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="134" viewBox="0 0 306 134" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="306" height="134" fill="#fff"/>
+<g transform="translate(-163.5 -4.5)">
+<circle cx="337.5" cy="93.0" r="36.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="337.5" y="97.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">sled</text>
+<line x1="301.5" y1="93.0" x2="175.5" y2="93.0" stroke="#222222" stroke-width="2.52"/><path d="M 184.5 88.7 L 175.5 93.0 L 184.5 97.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="238.5" y="76.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">6 N pull</text>
+<line x1="373.5" y1="93.0" x2="457.5" y2="93.0" stroke="#222222" stroke-width="2.52"/><path d="M 448.5 97.3 L 457.5 93.0 L 448.5 88.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="415.5" y="76.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">4 N pull</text>
+<text x="337.5" y="28.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">view from above</text>
+</g>
+</svg>

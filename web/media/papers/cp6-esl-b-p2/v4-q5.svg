@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="191" viewBox="0 0 545 191" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="191" fill="#fff"/>
+<rect x="12.0" y="10.0" width="161.0" height="146.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="92.5" y="181.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">A</text>
+<path d="M 58.5 43.0 C 58.5 9.0, 126.5 9.0, 126.5 43.0" fill="none" stroke="#222222" stroke-width="5"/>
+<rect x="21.5" y="43.0" width="142.0" height="104.0" rx="16" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<text x="92.5" y="75.0" fill="#222222" stroke="none" text-anchor="middle" font-size="32" font-weight="400">MAE</text>
+<text x="92.5" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="29" font-weight="400">BLUE</text>
+<text x="92.5" y="137.0" fill="#222222" stroke="none" text-anchor="middle" font-size="29" font-weight="400">TEAM</text>
+<rect x="192.0" y="10.0" width="161.0" height="146.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="272.5" y="181.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">B</text>
+<path d="M 238.5 43.0 C 238.5 9.0, 306.5 9.0, 306.5 43.0" fill="none" stroke="#222222" stroke-width="5"/>
+<rect x="201.5" y="43.0" width="142.0" height="104.0" rx="16" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<text x="272.5" y="75.0" fill="#222222" stroke="none" text-anchor="middle" font-size="32" font-weight="400">MAY</text>
+<text x="272.5" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="29" font-weight="400">BLUE</text>
+<text x="272.5" y="137.0" fill="#222222" stroke="none" text-anchor="middle" font-size="29" font-weight="400">TEAM</text>
+<rect x="372.0" y="10.0" width="161.0" height="146.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="452.5" y="181.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">C</text>
+<path d="M 418.5 43.0 C 418.5 9.0, 486.5 9.0, 486.5 43.0" fill="none" stroke="#222222" stroke-width="5"/>
+<rect x="381.5" y="43.0" width="142.0" height="104.0" rx="16" fill="#DCEBFA" stroke="#222222" stroke-width="2"/>
+<text x="452.5" y="75.0" fill="#222222" stroke="none" text-anchor="middle" font-size="32" font-weight="400">MAY</text>
+<text x="452.5" y="107.0" fill="#222222" stroke="none" text-anchor="middle" font-size="29" font-weight="400">RED</text>
+<text x="452.5" y="137.0" fill="#222222" stroke="none" text-anchor="middle" font-size="29" font-weight="400">TEAM</text>
+</svg>

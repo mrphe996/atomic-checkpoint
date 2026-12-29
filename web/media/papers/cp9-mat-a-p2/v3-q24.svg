@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="221" viewBox="0 0 352 221" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="352" height="221" fill="#fff"/>
+<g transform="translate(-147.2 -2.0)">
+<path d="M 210.0 204.0 L 466.5 204.0 L 466.5 42.0 L 345.0 42.0 L 345.0 109.5 L 210.0 109.5 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<line x1="210.0" y1="204.0" x2="466.5" y2="42.0" stroke="#222222" stroke-width="1.75"/>
+<text x="195.0" y="208.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">A</text>
+<text x="481.5" y="42.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">C</text>
+<text x="172.5" y="159.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">7 m</text>
+<text x="277.5" y="94.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">10 m</text>
+<text x="318.0" y="79.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">5 m</text>
+<text x="405.0" y="27.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">9 m</text>
+<text x="225.0" y="27.0" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+</g>
+</svg>

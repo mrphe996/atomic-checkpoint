@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="421" height="240" viewBox="0 0 421 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="421" height="240" fill="#fff"/>
+<g transform="translate(-81.0 5.8)">
+<text x="296.4" y="19.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Gas volume (cm³)</text>
+<text x="298.8" y="219.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Time (s)</text>
+<line x1="118.8" y1="184.8" x2="118.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="163.8" y1="184.8" x2="163.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="208.8" y1="184.8" x2="208.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="253.8" y1="184.8" x2="253.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="298.8" y1="184.8" x2="298.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="343.8" y1="184.8" x2="343.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="388.8" y1="184.8" x2="388.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="433.8" y1="184.8" x2="433.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="478.8" y1="184.8" x2="478.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="184.8" x2="478.8" y2="184.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="168.1" x2="478.8" y2="168.1" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="151.5" x2="478.8" y2="151.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="134.8" x2="478.8" y2="134.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="118.1" x2="478.8" y2="118.1" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="101.5" x2="478.8" y2="101.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="84.8" x2="478.8" y2="84.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="68.1" x2="478.8" y2="68.1" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="51.5" x2="478.8" y2="51.5" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="34.8" x2="478.8" y2="34.8" stroke="#BDBDBD" stroke-width="1"/>
+<line x1="118.8" y1="184.8" x2="489.6" y2="184.8" stroke="#222222" stroke-width="1.68"/><path d="M 480.6 189.1 L 489.6 184.8 L 480.6 180.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="118.8" y1="184.8" x2="118.8" y2="27.6" stroke="#222222" stroke-width="1.68"/><path d="M 123.1 36.6 L 118.8 27.6 L 114.5 36.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="118.8" y="200.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">0</text>
+<text x="208.8" y="200.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">10</text>
+<text x="298.8" y="200.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">20</text>
+<text x="388.8" y="200.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">30</text>
+<text x="478.8" y="200.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">40</text>
+<text x="111.6" y="155.1" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">10</text>
+<text x="111.6" y="121.7" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">20</text>
+<text x="111.6" y="88.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">30</text>
+<text x="111.6" y="55.1" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">40</text>
+<line x1="118.8" y1="184.8" x2="208.8" y2="84.8" stroke="#0149AF" stroke-width="1.8199999999999998"/>
+<line x1="208.8" y1="84.8" x2="298.8" y2="51.5" stroke="#0149AF" stroke-width="1.8199999999999998"/>
+<line x1="298.8" y1="51.5" x2="388.8" y2="51.5" stroke="#0149AF" stroke-width="1.8199999999999998"/>
+<line x1="388.8" y1="51.5" x2="478.8" y2="51.5" stroke="#0149AF" stroke-width="1.8199999999999998"/>
+<circle cx="118.8" cy="184.8" r="2.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="208.8" cy="84.8" r="2.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="298.8" cy="51.5" r="2.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="388.8" cy="51.5" r="2.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="478.8" cy="51.5" r="2.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="206.4" y="70.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+</g>
+</svg>

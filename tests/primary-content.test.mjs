@@ -160,3 +160,19 @@ test('English 1 and 2: one answer fits a gap, no picture twice in a row of answe
       gaps++; assert.ok(!o.some(x => now.includes(x.t)), `${q.id}: ${who[0]} takes ${right} and the present`); } }
   assert.ok(gaps > 60 && rows > 900 && words === 7, [gaps, rows, words].join(' '));
 });
+// 29 Dec 2026: the Unit Tests get the checks that yesterday's Practice got; what needs the key is asked on the server (tools/xfer/repair.ts, do=scan)
+test('Unit Tests, all 27 courses: no option twice, P Q R in the order of the picture, one ? for one answer, the number of the question in its place value chart (UT-PICTURES-01)', () => {
+  const off = []; let n = 0, bars = 0, charts = 0;
+  for (const stage of [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(g => [g, 10 + g, 20 + g])) for (const u of json('stage' + stage).units) for (const P of Object.values(json(u.id).tests || {})) for (const q of Array.isArray(P) ? P : []) {
+    n++; const F = q.fig || {}, o = q.options || [], t = o.map(x => String(x.t ?? '').trim()), bad = what => off.push(`${q.id}: ${what}`);
+    if (o.length && t.every(Boolean) && new Set(t).size < t.length) bad('the same option twice');
+    if (o.length > 1 && o.every(x => x.e) && new Set(o.map(x => x.e)).size < o.length) bad('the same picture twice');
+    if (o.length > 1 && t.every(x => /^[A-Z]$/.test(x)) && t.join() !== t.slice().sort().join()) bad('letters in another order than in the picture');
+    if (/ends at the arrow/.test(q.prompt) && !F.thing) bad('the thing that is measured is not drawn');
+    if (/\b[Aa] (isosceles|equilateral|octagon|obtuse|acute|angle|hour|even|odd|eight|eleven)\b|\b1 (tens|ones|hundreds|squares|children|people|cubes|counters)\b/.test(q.prompt)) bad('a octagon, 1 squares');
+    if (F.kind === 'pvchart') { charts++; const v = '0' + F.rows[0].join('').replace(/\.$/, ''), said = q.prompt.replace(/(\d) (?=\d)/g, '$1').match(/\d+(\.\d+)?/g) || [], w = ((F.move || {}).text || '').match(/\bleft\b|\bright\b|\bstay\b/);
+      if (/[1-9]/.test(v) && !said.some(x => +x === +v || x.startsWith(v.replace(/^0(?=\d)/, ''))) && !v.match(/[1-9]/g).every(x => said.includes(x))) bad(`${v} is not in the question`); if (w && (F.move.dir || 'right') !== (w[0] === 'stay' ? 'none' : w[0])) bad('the arrow goes against its words'); }
+    if (F.kind === 'bars') for (const r of F.rows) { bars++; const s = r.segs.map(x => String(x.t ?? '')), asked = s.filter(x => x === '?').length;
+      if (r.label === 'sequence' && s.at(-1) === '?' && s.at(-2) === '') bad('an empty box before the ?'); if (String(r.total ?? '') && asked > 1 && s.includes('') && !/shared into/.test(r.label)) bad('several ? for one answer'); } }
+  assert.ok(n > 14000 && bars > 700 && charts > 60, [n, bars, charts].join(' ')); assert.deepEqual(off, []);
+});

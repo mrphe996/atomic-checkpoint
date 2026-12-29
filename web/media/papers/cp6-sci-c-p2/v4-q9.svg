@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="214" viewBox="0 0 348 214" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="348" height="214" fill="#fff"/>
+<g transform="translate(-123.0 3.0)">
+<rect x="135.0" y="114.0" width="324.0" height="87.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="1.7"/>
+<line x1="135.0" y1="114.0" x2="459.0" y2="114.0" stroke="#0149AF" stroke-width="1.9599999999999997"/>
+<text x="420.0" y="189.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">water</text>
+<text x="162.0" y="60.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">air</text>
+<line x1="270.0" y1="201.0" x2="270.0" y2="9.0" stroke="#5B6470" stroke-width="1.54" stroke-dasharray="7 6"/>
+<line x1="192.0" y1="193.5" x2="270.0" y2="114.0" stroke="#222222" stroke-width="2.2399999999999998"/><path d="M 266.8 123.5 L 270.0 114.0 L 260.6 117.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="270.0" y1="114.0" x2="304.5" y2="31.5" stroke="#222222" stroke-width="1.68"/><path d="M 305.0 41.5 L 304.5 31.5 L 297.0 38.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="270.0" y1="114.0" x2="349.5" y2="33.0" stroke="#222222" stroke-width="1.68"/><path d="M 346.3 42.5 L 349.5 33.0 L 340.1 36.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="270.0" y1="114.0" x2="436.5" y2="50.1" stroke="#222222" stroke-width="1.68"/><path d="M 429.7 57.4 L 436.5 50.1 L 426.5 49.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="309.0" y="24.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">1</text>
+<text x="361.5" y="28.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">2</text>
+<text x="451.5" y="54.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">3</text>
+</g>
+</svg>

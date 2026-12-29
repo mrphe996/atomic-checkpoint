@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="179" viewBox="0 0 388 179" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="388" height="179" fill="#fff"/>
+<g transform="translate(-105.0 -3.5)">
+<rect x="217.5" y="57.0" width="240.0" height="84.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="402.0" y="105.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">glass</text>
+<line x1="117.0" y1="13.5" x2="235.5" y2="57.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 225.5 58.0 L 235.5 57.0 L 228.5 49.8 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="235.5" y1="57.0" x2="342.0" y2="141.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 332.2 138.8 L 342.0 141.0 L 337.6 132.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="342.0" y1="141.0" x2="481.5" y2="171.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 471.8 173.4 L 481.5 171.0 L 473.6 164.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="256.5" y="40.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<text x="321.0" y="168.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Q</text>
+<text x="142.5" y="135.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">air</text>
+</g>
+</svg>

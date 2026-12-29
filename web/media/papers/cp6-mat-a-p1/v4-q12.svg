@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="259" height="266" viewBox="0 0 259 266" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="259" height="266" fill="#fff"/>
+<g transform="translate(-410.4 -9.2)">
+<path d="M 540.0 136.8 L 657.6 136.8 L 597.6 98.4 Z" fill="#222222" stroke="#222222" stroke-width="1.8"/>
+<path d="M 540.0 136.8 L 540.0 19.2 L 501.6 79.2 Z" fill="#222222" stroke="#222222" stroke-width="1.8"/>
+<path d="M 540.0 136.8 L 422.4 136.8 L 482.4 175.2 Z" fill="#222222" stroke="#222222" stroke-width="1.8"/>
+<circle cx="624.0" cy="220.8" r="3.9" fill="#0149AF" stroke="#0149AF" stroke-width="1.7"/>
+<text x="637.5" y="226.8" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<circle cx="597.6" cy="175.2" r="3.9" fill="#0149AF" stroke="#0149AF" stroke-width="1.7"/>
+<text x="611.1" y="175.2" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Q</text>
+<circle cx="578.4" cy="194.4" r="3.9" fill="#0149AF" stroke="#0149AF" stroke-width="1.7"/>
+<text x="591.9" y="212.4" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">R</text>
+<circle cx="540.0" cy="254.4" r="3.9" fill="#0149AF" stroke="#0149AF" stroke-width="1.7"/>
+<text x="553.5" y="260.4" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">S</text>
+<circle cx="501.6" cy="194.4" r="3.9" fill="#0149AF" stroke="#0149AF" stroke-width="1.7"/>
+<text x="488.1" y="200.4" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">T</text>
+</g>
+</svg>

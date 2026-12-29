@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="126" viewBox="0 0 348 126" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="348" height="126" fill="#fff"/>
+<circle cx="34.0" cy="34.0" r="24.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="34.0" y="43.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">+</text>
+<circle cx="90.0" cy="34.0" r="24.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="90.0" y="43.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">−</text>
+<circle cx="146.0" cy="34.0" r="24.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="146.0" y="43.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">+</text>
+<circle cx="202.0" cy="34.0" r="24.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="202.0" y="43.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">−</text>
+<circle cx="258.0" cy="34.0" r="24.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="258.0" y="43.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">+</text>
+<circle cx="314.0" cy="34.0" r="24.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="314.0" y="43.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">−</text>
+<circle cx="34.0" cy="92.0" r="24.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="34.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">−</text>
+<circle cx="90.0" cy="92.0" r="24.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="90.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">+</text>
+<circle cx="146.0" cy="92.0" r="24.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="146.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">−</text>
+<circle cx="202.0" cy="92.0" r="24.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="202.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">+</text>
+<circle cx="258.0" cy="92.0" r="24.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<text x="258.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">−</text>
+<circle cx="314.0" cy="92.0" r="24.0" fill="#DCE6F7" stroke="#222222" stroke-width="2"/>
+<text x="314.0" y="101.0" fill="#222222" stroke="none" text-anchor="middle" font-size="26" font-weight="600">+</text>
+</svg>

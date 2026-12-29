@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="166" viewBox="0 0 424 166" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="424" height="166" fill="#fff"/>
+<g transform="translate(-63.6 -7.4)">
+<text x="189.6" y="32.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">hot water</text>
+<text x="378.0" y="32.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">cooler air</text>
+<rect x="75.6" y="52.8" width="222.0" height="88.8" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="297.6" y="52.8" width="177.6" height="88.8" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="297.6" y1="141.6" x2="297.6" y2="52.8" stroke="#222222" stroke-width="4.199999999999999"/>
+<line x1="405.6" y1="68.4" x2="405.6" y2="129.6" stroke="#222222" stroke-width="1.68"/><path d="M 401.3 120.6 L 405.6 129.6 L 409.9 120.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="405.6" y1="129.6" x2="326.4" y2="129.6" stroke="#222222" stroke-width="1.68"/><path d="M 335.4 125.3 L 326.4 129.6 L 335.4 133.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="326.4" y1="129.6" x2="326.4" y2="68.4" stroke="#222222" stroke-width="1.68"/><path d="M 330.7 77.4 L 326.4 68.4 L 322.1 77.4 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="326.4" y1="68.4" x2="405.6" y2="68.4" stroke="#222222" stroke-width="1.68"/><path d="M 396.6 72.7 L 405.6 68.4 L 396.6 64.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="192.0" y="97.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">60 °C</text>
+<text x="366.0" y="103.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">20 °C</text>
+<text x="302.4" y="158.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">thin metal wall</text>
+</g>
+</svg>

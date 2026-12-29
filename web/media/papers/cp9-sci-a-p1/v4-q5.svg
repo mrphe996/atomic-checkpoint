@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="156" viewBox="0 0 440 156" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="440" height="156" fill="#fff"/>
+<rect x="10.0" y="12.0" width="124.0" height="64.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="72.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">blood in</text>
+<text x="72.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">32 mg of urea</text>
+<rect x="170.0" y="12.0" width="100.0" height="64.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="220.0" y="50.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">kidneys</text>
+<rect x="306.0" y="12.0" width="124.0" height="64.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="368.0" y="39.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">blood out</text>
+<text x="368.0" y="61.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">23 mg of urea</text>
+<line x1="135.0" y1="44.0" x2="168.0" y2="44.0" stroke="#222222" stroke-width="2.2"/><path d="M 158.1 48.8 L 168.0 44.0 L 158.1 39.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="271.0" y1="44.0" x2="304.0" y2="44.0" stroke="#222222" stroke-width="2.2"/><path d="M 294.1 48.8 L 304.0 44.0 L 294.1 39.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="220.0" y1="77.0" x2="220.0" y2="122.0" stroke="#222222" stroke-width="2.2"/><path d="M 215.2 112.1 L 220.0 122.0 L 224.8 112.1 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="220.0" y="144.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="600">urine</text>
+</svg>

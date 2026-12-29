@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="205" viewBox="0 0 352 205" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="352" height="205" fill="#fff"/>
+<g transform="translate(12.0 -1.0)">
+<line x1="93.0" y1="184.5" x2="261.0" y2="16.5" stroke="#222222" stroke-width="3.08"/>
+<text x="271.5" y="27.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">mirror</text>
+<line x1="0.0" y1="106.5" x2="171.0" y2="106.5" stroke="#222222" stroke-width="2.0999999999999996"/><path d="M 162.0 110.8 L 171.0 106.5 L 162.0 102.2 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="51.0" y="96.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">beam</text>
+<line x1="93.0" y1="28.5" x2="249.0" y2="184.5" stroke="#5B6470" stroke-width="1.54" stroke-dasharray="7 6"/>
+<circle cx="171.0" cy="106.5" r="3.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="171.0" cy="28.5" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="186.0" y="34.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">P</text>
+<circle cx="115.5" cy="51.0" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="99.0" y="64.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">Q</text>
+<circle cx="249.0" cy="106.5" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="265.5" y="112.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">R</text>
+<circle cx="171.0" cy="184.5" r="4.5" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="186.0" y="190.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">S</text>
+</g>
+</svg>

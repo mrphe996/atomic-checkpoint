@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="156" viewBox="0 0 438 156" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="438" height="156" fill="#fff"/>
+<g transform="translate(-118.5 -2.0)">
+<rect x="130.5" y="12.0" width="414.0" height="136.5" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="276.0" y1="148.5" x2="276.0" y2="12.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="417.0" y1="148.5" x2="417.0" y2="12.0" stroke="#222222" stroke-width="1.4"/>
+<text x="202.5" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Door</text>
+<text x="346.5" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Tally</text>
+<text x="481.5" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Frequency</text>
+<line x1="130.5" y1="45.0" x2="544.5" y2="45.0" stroke="#222222" stroke-width="1.4"/>
+<text x="202.5" y="66.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">North</text>
+<text x="481.5" y="66.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">7</text>
+<line x1="289.5" y1="70.5" x2="289.5" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="297.0" y1="70.5" x2="297.0" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="304.5" y1="70.5" x2="304.5" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="312.0" y1="70.5" x2="312.0" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="286.5" y1="70.5" x2="315.0" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="333.0" y1="70.5" x2="333.0" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="340.5" y1="70.5" x2="340.5" y2="52.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="130.5" y1="79.5" x2="544.5" y2="79.5" stroke="#222222" stroke-width="1.4"/>
+<text x="202.5" y="100.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">East</text>
+<text x="481.5" y="100.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">11</text>
+<line x1="289.5" y1="105.0" x2="289.5" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="297.0" y1="105.0" x2="297.0" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="304.5" y1="105.0" x2="304.5" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="312.0" y1="105.0" x2="312.0" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="286.5" y1="105.0" x2="315.0" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="333.0" y1="105.0" x2="333.0" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="340.5" y1="105.0" x2="340.5" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="348.0" y1="105.0" x2="348.0" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="355.5" y1="105.0" x2="355.5" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="330.0" y1="105.0" x2="358.5" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="105.0" x2="376.5" y2="87.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="130.5" y1="114.0" x2="544.5" y2="114.0" stroke="#222222" stroke-width="1.4"/>
+<text x="202.5" y="135.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">West</text>
+<text x="481.5" y="135.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">……</text>
+</g>
+</svg>

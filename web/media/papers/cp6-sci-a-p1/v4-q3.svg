@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="399" height="177" viewBox="0 0 399 177" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="399" height="177" fill="#fff"/>
+<g transform="translate(-9.0 -4.0)">
+<rect x="21.0" y="78.0" width="375.0" height="93.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="1.7"/>
+<line x1="21.0" y1="78.0" x2="396.0" y2="78.0" stroke="#0149AF" stroke-width="1.4"/>
+<text x="387.0" y="163.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">water</text>
+<rect x="177.0" y="63.0" width="96.0" height="48.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="1.7"/>
+<text x="225.0" y="93.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">crate</text>
+<line x1="177.0" y1="93.0" x2="87.0" y2="93.0" stroke="#222222" stroke-width="2.8"/><path d="M 96.0 88.7 L 87.0 93.0 L 96.0 97.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="96.0" y="114.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">water resistance</text>
+<text x="96.0" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">3 N</text>
+<line x1="225.0" y1="63.0" x2="225.0" y2="15.0" stroke="#222222" stroke-width="2.2399999999999998"/><path d="M 229.3 24.0 L 225.0 15.0 L 220.7 24.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="225.0" y1="111.0" x2="225.0" y2="159.0" stroke="#222222" stroke-width="2.2399999999999998"/><path d="M 220.7 150.0 L 225.0 159.0 L 229.3 150.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="237.0" y="30.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">upthrust</text>
+<text x="237.0" y="147.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">weight</text>
+</g>
+</svg>

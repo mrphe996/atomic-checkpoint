@@ -95,10 +95,11 @@
     if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, artPic(q.pic)));   // every kind of question: the word questions of ESL Stages 3–5 had a drawing that was never shown
     switch (q.type) {
       case 'mcq': case 'multi': {
-        const order = q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), seed); const multi = q.type === 'multi';
+        const ids = q.options.map((_, i) => i), letters = q.options.every(o => /^[A-Z]$/.test(o.t)), multi = q.type === 'multi';
+        const order = letters ? ids.sort((a, b) => (q.options[a].t < q.options[b].t ? -1 : 1)) : q.fixed ? ids : shuffle(ids, seed);   // P, Q, R stand in the order of the picture (LETTER-ORDER-02)
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
-        const pics = q.options.every(o => o.e), own = ctx.live && q.options.every(o => /^[A-Z]$/.test(o.t));   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
+        const pics = q.options.every(o => o.e), own = ctx.live && letters;   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
           const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },
@@ -282,10 +283,12 @@
         const X0 = 60, Y0 = 280, Wd = 400, Ht = 250, nx = (q.x.max - q.x.min) / q.x.step, ny = (q.y.max - q.y.min) / q.y.step;
         const px = v => X0 + (v - q.x.min) / (q.x.max - q.x.min) * Wd, py = v => Y0 - (v - q.y.min) / (q.y.max - q.y.min) * Ht;
         const box = el('div', { class: 'fig graph' }); const NS = 'http://www.w3.org/2000/svg';
-        const lx = GC.tickEvery(Wd / nx, [q.x.min, q.x.max], 12), ly = GC.tickEvery(Ht / ny, [], 12, true);
-        let g = ''; for (let i = 0; i <= nx; i++) { const v = +(q.x.min + i * q.x.step).toFixed(6); g += `<line x1="${px(v)}" y1="${Y0}" x2="${px(v)}" y2="${Y0 - Ht}" class="gl"/>` + (i % lx ? '' : `<text x="${px(v)}" y="${Y0 + 18}" text-anchor="middle" class="tk">${v}</text>`); }
-        for (let j = 0; j <= ny; j++) { const v = +(q.y.min + j * q.y.step).toFixed(6); g += `<line x1="${X0}" y1="${py(v)}" x2="${X0 + Wd}" y2="${py(v)}" class="gl"/>` + (j % ly ? '' : `<text x="${X0 - 8}" y="${py(v) + 4}" text-anchor="end" class="tk">${v}</text>`); }
-        box.innerHTML = `<svg viewBox="0 0 480 330" xmlns="${NS}">${g}<line x1="${X0}" y1="${Y0}" x2="${X0 + Wd}" y2="${Y0}" class="ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - Ht}" class="ax"/><text x="${X0 + Wd / 2}" y="${Y0 + 42}" text-anchor="middle" class="al">${esc(q.x.label)}</text><text transform="translate(16 ${Y0 - Ht / 2}) rotate(-90)" text-anchor="middle" class="al">${esc(q.y.label)}</text><g class="plotted"></g><g class="hit"></g></svg>`;
+        const small = innerWidth <= 640, fs = small ? 19 : 12;   // on a phone the drawing is about 290 px wide: 19 of its units are 11 px (PHONE-GRID-01)
+        const lx = GC.tickEvery(Wd / nx, [q.x.min, q.x.max], fs), ly = GC.tickEvery(Ht / ny, [], fs, true);
+        let g = ''; for (let i = 0; i <= nx; i++) { const v = +(q.x.min + i * q.x.step).toFixed(6); g += `<line x1="${px(v)}" y1="${Y0}" x2="${px(v)}" y2="${Y0 - Ht}" class="gl"/>` + (i % lx ? '' : `<text x="${px(v)}" y="${Y0 + (small ? 23 : 18)}" text-anchor="middle" class="tk">${v}</text>`); }
+        for (let j = 0; j <= ny; j++) { const v = +(q.y.min + j * q.y.step).toFixed(6); g += `<line x1="${X0}" y1="${py(v)}" x2="${X0 + Wd}" y2="${py(v)}" class="gl"/>` + (j % ly ? '' : `<text x="${X0 - 8}" y="${py(v) + fs / 3}" text-anchor="end" class="tk">${v}</text>`); }
+        const yName = small ? `<text x="4" y="15" class="al">${esc(q.y.label)}</text>` : `<text transform="translate(16 ${Y0 - Ht / 2}) rotate(-90)" text-anchor="middle" class="al">${esc(q.y.label)}</text>`;
+        box.innerHTML = `<svg viewBox="0 0 480 ${small ? 340 : 330}" xmlns="${NS}">${g}<line x1="${X0}" y1="${Y0}" x2="${X0 + Wd}" y2="${Y0}" class="ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - Ht}" class="ax"/><text x="${X0 + Wd / 2}" y="${Y0 + (small ? 48 : 42)}" text-anchor="middle" class="al">${esc(q.x.label)}</text>${yName}<g class="plotted"></g><g class="hit"></g></svg>`;
         const svg = box.querySelector('svg'), plotted = svg.querySelector('.plotted'), hit = svg.querySelector('.hit');
         const draw = () => { plotted.innerHTML = resp.pts.map(p => `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" class="pt"/>`).join('') + (resp.pts.length > 1 ? `<polyline points="${resp.pts.slice().sort((a, b) => a[0] - b[0]).map(p => px(p[0]) + ',' + py(p[1])).join(' ')}" class="pl"/>` : ''); };
         const fineY = q.fineGrid && Ht / ny < 18;
@@ -293,7 +296,7 @@
           const xv = +(q.x.min + i * q.x.step).toFixed(6), yv = +(q.y.min + j * q.y.step).toFixed(6);
           // Closely spaced readings must each have a distinct hit area, including the top and bottom rows.
           const c = document.createElementNS(NS, fineY ? 'ellipse' : 'circle'); c.setAttribute('cx', px(xv)); c.setAttribute('cy', py(yv));
-          if (fineY) { c.setAttribute('rx', 9); c.setAttribute('ry', Ht / (2 * ny)); } else c.setAttribute('r', 9);
+          if (fineY) { c.setAttribute('rx', 9); c.setAttribute('ry', Ht / (2 * ny)); } else c.setAttribute('r', small ? Math.max(9, Math.min(Wd / nx, Ht / ny) / 2) : 9);
           c.setAttribute('class', 'hitc'); c.setAttribute('data-p', xv + ',' + yv);
           c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => p.join(',') === k); if (i2 >= 0) resp.pts.splice(i2, 1); else resp.pts.push([xv, yv]); draw(); changed(); });
           hit.append(c);

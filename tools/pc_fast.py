@@ -10,7 +10,7 @@ patterns, the meta file and the pictures, and types the learner answers given wi
 
 Alternatives in a point: 'heat*/hot' = heat, heats, heated or hot; '~change' = not / never / cannot ... change; two or more groups in one
 point must all be found. Every part takes L (level 1-4) and why (worked answer or mark scheme) and slip (common mistake)."""
-import inspect, json, os, re, subprocess, sys, tempfile
+import atexit, inspect, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PC2 = os.path.join(ROOT, 'content/private/pc2')
 sys.path.insert(0, os.path.join(PC2, 'figs'))
 MIN = {('Mathematics', 3): 40, ('Mathematics', 4): 40, ('Mathematics', 5): 45, ('Science', 3): 30, ('Science', 4): 30, ('Science', 5): 35}
@@ -29,6 +29,11 @@ globals().update({k: v for k, v in vars(_cd).items() if isinstance(v, str) and k
 def fig(kind, **k): return {'kind': kind, **k}
 def flat(x): return [z for y in x for z in flat(y)] if isinstance(x, (list, tuple)) else [x]
 def draw(w, h, *parts): return ('svg', w, h, flat(parts))   # parts: the drawing functions above, lists of them too
+
+
+def number(n):   # 0 to 100 in words
+    a = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); b = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
+    return a[n] if n < 20 else '(?:one|a) hundred' if n == 100 else b[n // 10 - 2] + (f'-{a[n % 10]}' if n % 10 else '')
 
 
 def alt(a):   # one alternative -> regex source
@@ -81,8 +86,12 @@ class Question:
         n = float(v) if re.fullmatch(r'-?\d+(\.\d+)?', t) else None
         measure = re.fullmatch(r'(k|c|m|d)?(m|g|l|L)[²³23]?|°C?|%|\$|cents?|hours?|minutes?|seconds?|days?|weeks?|N', unit)   # a wrong measure unit is not accepted in a sentence
         core = (r'[-−–]\s?' if t[0] == '-' else r'(?<![-−–]\s)(?<![-−–\d.,:/])') + r'\$?\s?' * (unit == '$') + re.escape(t.lstrip('-')).replace(r',\ ', r'\s*,\s*').replace('/', r'\s*/\s*') + (r'0*' if '.' in t else r'(?:\.0+)?' if n is not None else '') + r'(?!\d|[.,:/]\d|\s*/)'
-        u = rf'\s*(?:{UNITS.get("l" if unit == "L" else unit[:-1] + "s" if unit in ("minutes", "hours") else unit, re.escape(unit))})' if unit and unit != '$' else ''; end = (u if need_unit else f'(?:{u})?') if measure else r'(?:\s+[a-z]+){0,6}'
-        rx = r'/^(?![\s\S]*(?:\bnot\b|n.?t\b|\bor\b))(?:[\s\S]*=)?[^\d=]*' + core + end + r'\s*\.?\s*$/i'
+        u = rf'\s*(?:{UNITS.get("l" if unit == "L" else unit[:-1] + "s" if unit in ("minutes", "hours") else unit, re.escape(unit))})' if unit and unit != '$' else r'\s*(?:dollars?|usd)' if unit else ''; away = 'or|and|not|hundred|thousand|million' + ('' if re.search(r'\b(?:less|fewer)\b', prompt, re.I) else '|less|fewer'); words = rf'(?:\s+(?!(?:{away})\b)[a-z]+){{0,6}}'   # "75 minutes without the break", "12 people more"
+        end = (u + words if need_unit and unit != '$' else f'(?:{u}{words})?') if measure else words
+        cmp = r'(?:\b(?:less|more|fewer|\w+er)\s+th[ae]n|\b(?:nearly|almost|under|above|below|at\s+(?:least|most)|up\s+to)' + ('' if '/' in t else r'|\bover') + r'|[<>≤≥])\s*[-−$£€]?\s*\d'   # "less than 8 kg" is not 8 kg
+        rx = r'/^(?![\s\S]*(?:\bnot\b|n.?t\b|\bor\b))' + rf'(?![\s\S]*{cmp})' + r'(?:[\s\S]*=)?[^\d=]*' + core + end + r'\s*\.?\s*$/i'
+        if n is not None and re.fullmatch(r'\d+', t) and n <= 100 and not need_unit:   # "four", "it is fifty-two metres"; never "four hundred"
+            rx += r' | /^\W*(?:(?:it|this|that|there|the answer)(?:\s+(?:is|are|was|were)|.?s)\s+)?' + number(int(n)).replace('-', r'[\s-]*') + r'(?!\s+point\b)' + end + r'\s*\.?\s*$/i'
         acc = ' | '.join(dict.fromkeys(([show] if need_unit else [t, show]) + [str(a) for a in also] + [rx]))
         return s.add(m, 'short', prompt, [('accept', acc)], L, why or f'{m} mark for {show}.', slip, why and f'{why} Answer: {show}' or show, (show, f'It is {show}.', *ok), (), ([f'{n + 1:g}', f'{n * 10 or 7:g}'] if n is not None else []) + list(bad))
 
@@ -180,7 +189,7 @@ class Paper:
         head = f'paper: {s.id}\nsubject: {s.subject}\nset: {s.set}\nlevel: {s.level}\nstage: {s.stage}\nnumber: {s.num}\nminutes: {s.min}\nnote: {s.note}\n\n'
         open(os.path.join(PC2, 'papers', s.id + '.paper.txt'), 'w', encoding='utf-8').write(head + '\n'.join(out))
         json.dump({'paper': s.id, 'subject': s.subject, 'level': s.level, 'questions': meta}, open(os.path.join(PC2, 'meta', s.id + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        tmp = tempfile.mkdtemp(); run = lambda *a: subprocess.run(a, capture_output=True, text=True, cwd=ROOT)
+        tmp = tempfile.mkdtemp(); atexit.register(shutil.rmtree, tmp, True); run = lambda *a: subprocess.run(a, capture_output=True, text=True, cwd=ROOT)
         if jobs: json.dump(jobs, open(tmp + '/j.json', 'w')); r = run('node', 'tools/pc_figs.mjs', tmp + '/j.json'); s.errs += r.stdout.split('\n')[:-1] + ([r.stderr[:300]] if r.stderr else [])
         r = run('node', 'content/private/pc2/check.cjs', f'content/private/pc2/papers/{s.id}.paper.txt'); print(r.stdout.strip()[-900:] + r.stderr[-400:])
         T = {}; [T.setdefault(k, []).append([a, w]) for k, a, w in s.cases]

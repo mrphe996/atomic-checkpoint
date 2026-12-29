@@ -1,10 +1,10 @@
 // The numbers and the tasters of the home page (web/content/stats.json, home-try.json) are what tools/build_stats.py reads from the published content.
 // The page once said 40,013 practice questions: it counted a pool that Stages 1-5 never show, and left the reading rounds of English 6-9 out (HOME-COUNT-01, 28 Dec 2026).
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module';
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname), C = path.join(ROOT, 'web/content'), load = f => JSON.parse(fs.readFileSync(path.join(C, f), 'utf8'));
 const S = load('stats.json'), TRY = load('home-try.json'), ALL = [0, 10, 20].flatMap(k => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => k + n));
 test('the files are what the content makes', () => {
-  const keep = ['stats.json', 'home-try.json', 'catalog.json'].map(f => [f, fs.readFileSync(path.join(C, f))]);
+  const keep = ['stats.json', 'home-try.json', 'catalog.json', ...ALL.map(g => `stage${g}.json`)].map(f => [f, fs.readFileSync(path.join(C, f))]);
   try { execFileSync('python3', ['tools/build_stats.py'], { cwd: ROOT }); for (const [f, b] of keep) assert.ok(fs.readFileSync(path.join(C, f)).equals(b), `${f} is not in step with the content: run python3 tools/build_stats.py`); }
   finally { keep.forEach(([f, b]) => fs.writeFileSync(path.join(C, f), b)); }
 });
@@ -13,8 +13,20 @@ test('27 courses, and the totals are their sums', () => {
   for (const k of ['units', 'lessons', 'films', 'sec', 'stops', 'questions', 'tests', 'eou', 'xp', 'words', 'books', 'pc', 'cp']) assert.equal(ALL.reduce((a, g) => a + S.courses[g][k], 0), S.total[k], k);
   for (const g of ALL) assert.equal(S.courses[g].cp > 0, g % 10 === 6 || g % 10 === 9, `Checkpoint papers are for Stage 6 and Stage 9 only: ${g}`);
 });
-test('practice questions: the number the course index has, which hides what the practice room hides', () => {
-  for (const g of ALL.filter(g => g < 20)) assert.equal(load(`stage${g}.json`).units.reduce((a, u) => a + (u.qs || 0), 0), S.courses[g].questions, `course ${g}`);
+test('practice questions: what counts (qs) and what is optional (xq) in the course index are together what the practice rooms show', () => {
+  const PL = createRequire(import.meta.url)('../shared/practice-levels.js');
+  for (const g of ALL) { const U = load(`stage${g}.json`).units; assert.equal(U.reduce((a, u) => a + u.qs + (u.xq || 0), 0), S.courses[g].questions, `course ${g}`);
+    for (const u of U) { const ids = load(u.id + '.json').sections.flatMap(s => ['req', 'prac', 'adv', 'ext', ...(g % 10 <= 5 ? [] : ['more'])].flatMap(k => (s[k] || []).map(q => q.id)));
+      assert.equal(u.qs, ids.filter(PL.counts).length, `${u.id}: the 70 % is counted from qs (MOVE-ON-02)`); assert.equal(!!u.xq, g > 20 && (g <= 22 || g >= 26), u.id); } }
+});
+// the letters to parents, the certificate and the 70 % of the Unit Tests read the list of units on the server; English 6-9 had six old units there after the courses had grown to nine (UNITS-ON-SERVER-01)
+test('the server lists the units that the courses have, with their names', () => {
+  const dir = path.join(ROOT, 'supabase/migrations'), have = {}, row = /\((\d+), '(stage\d+-unit\d+)', '((?:[^']|'')*)'(?:, array|\))/g, same = t => t.toLowerCase().replace(/\s+/g, ' ');
+  for (const f of ['../seed.sql', ...fs.readdirSync(dir).sort()]) for (const part of fs.readFileSync(path.join(dir, f), 'utf8').split(/insert into public\.stage_units/).slice(1)) for (const m of part.slice(0, part.search(/on conflict|;\s*\n(?! *\()/)).matchAll(row)) have[m[2]] = m[3].replaceAll("''", "'");
+  const want = Object.fromEntries(ALL.flatMap(g => load(`stage${g}.json`).units.map(u => [u.id, u.t])));
+  assert.deepEqual(Object.keys(want).filter(u => have[u] == null), [], 'units the server does not know');
+  assert.deepEqual(Object.keys(have).filter(u => !(u in want)), [], 'units that no course has');
+  assert.deepEqual(Object.entries(have).filter(([u, t]) => same(t) !== same(want[u])).map(([u, t]) => `${u}: "${t}" is "${want[u]}"`), [], 'names');
 });
 test('numbers that stand as words in the page and in its translations', () => {
   const page = fs.readFileSync(path.join(ROOT, 'web/home.js'), 'utf8'), src = fs.readFileSync(path.join(ROOT, 'web/games.js'), 'utf8'), at = src.indexOf('const GAMES = ['), games = src.slice(at, src.indexOf('];', at)).match(/\bid: '/g).length;

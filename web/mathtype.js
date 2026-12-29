@@ -273,11 +273,11 @@
   }
   function toPlain(r) {
     // as few brackets as possible, so form checks (no brackets / a single fraction) still see what the learner meant
-    return r.map(it => {
+    return r.map((it, k) => {
       if (typeof it === 'string') return it;
       const p = toPlain(it.a);
       if (it.t === 'frac') { const q = toPlain(it.b);
-        return (/^[0-9.A-Za-zπ^]+$/.test(p) ? p : '(' + p + ')') + '/' + (/^[0-9.]+$|^[A-Za-zπ]$/.test(q) ? q : '(' + q + ')'); }
+        return (/^\d/.test(p) && typeof r[k - 1] === 'string' && /\d/.test(r[k - 1]) ? ' ' : '') + (/^[0-9.A-Za-zπ^]+$/.test(p) ? p : '(' + p + ')') + '/' + (/^[0-9.]+$|^[A-Za-zπ]$/.test(q) ? q : '(' + q + ')'); }
       if (it.t === 'sup') return '^' + (/^-?[0-9]+$|^[A-Za-z]$/.test(p) ? p : '(' + p + ')');
       if (it.t === 'sqrt') return '√' + (/^[0-9.]+$|^[A-Za-z]$/.test(p) ? p : '(' + p + ')');
       return '';
@@ -329,10 +329,11 @@
     }
     const isAtom = it => typeof it === 'string' && /[0-9A-Za-z.π]/.test(it);
     function insert(ch) {
+      if (/[=<>≤≥]/.test(ch)) for (let p; (p = parents.get(cur.r));) cur = { r: p[0], i: p[1] + 1 };   // no equation inside a fraction, power or root: "124/2=62" (EQUALS-OUT-01)
       const r = cur.r;
-      // a power of digits ends when an operator or a letter follows (x^2+1), so pupils need not press →
-      const par = parents.get(r);
-      if (par && par[2].t === 'sup' && cur.i === r.length && r.length && r.every(c => /^[0-9]$/.test(c)) && /[+\-−=<>*×÷\/)A-Za-z ]/.test(ch)) { cur = { r: par[0], i: par[1] + 1 }; return insert(ch); }
+      // a power of digits ends when an operator or a letter follows (x^2+1), a denominator of digits or one bracket when an operator or a space does (3/4+1/2), so pupils need not press →
+      const par = parents.get(r), it = par && par[2], digits = r.every(c => /^[0-9.]$/.test(c)), bracket = r[0] === '(' && r.indexOf(')') === r.length - 1 && r.lastIndexOf('(') === 0;
+      if (it && cur.i === r.length && r.length && (it.t === 'sup' ? digits && /[+\-−*×÷\/)A-Za-z ]/.test(ch) : it.t === 'frac' && r === it.b && (digits || bracket) && /[+\-−*×÷) ]/.test(ch))) { if (bracket) { r.pop(); r.shift(); } cur = { r: par[0], i: par[1] + 1 }; return insert(ch); }
       if (ch === '/' ) {
         // the number or letters just before the cursor become the top of the fraction
         let k = cur.i; while (k > 0 && (isAtom(r[k - 1]) || (typeof r[k - 1] !== 'string' && r[k - 1].t !== 'frac'))) k--;

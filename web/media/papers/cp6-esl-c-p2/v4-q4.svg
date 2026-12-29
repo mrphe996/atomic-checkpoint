@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="171" viewBox="0 0 545 171" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="171" fill="#fff"/>
+<rect x="12.0" y="10.0" width="161.0" height="126.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="92.5" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">A</text>
+<path d="M 26.5 104.0 L 162.5 104.0 L 142.5 128.0 L 46.5 128.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="54.5" y="17.0" width="88.0" height="76.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="98.5" y="17.0" width="44.0" height="76.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="2"/>
+<circle cx="76.5" cy="73.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.4"/>
+<line x1="54.5" y1="15.0" x2="54.5" y2="104.0" stroke="#222222" stroke-width="5"/>
+<rect x="192.0" y="10.0" width="161.0" height="126.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="272.5" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">B</text>
+<path d="M 206.5 104.0 L 342.5 104.0 L 322.5 128.0 L 226.5 128.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="234.5" y="17.0" width="88.0" height="76.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="234.5" y="17.0" width="44.0" height="76.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="2"/>
+<circle cx="300.5" cy="37.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.4"/>
+<line x1="234.5" y1="15.0" x2="234.5" y2="104.0" stroke="#222222" stroke-width="5"/>
+<rect x="372.0" y="10.0" width="161.0" height="126.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="452.5" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">C</text>
+<path d="M 386.5 104.0 L 522.5 104.0 L 502.5 128.0 L 406.5 128.0 Z" fill="#FDE3D2" stroke="#222222" stroke-width="2"/>
+<rect x="414.5" y="17.0" width="88.0" height="76.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<rect x="414.5" y="17.0" width="44.0" height="76.0" rx="0" fill="#0149AF" stroke="#222222" stroke-width="2"/>
+<circle cx="480.5" cy="73.0" r="11.0" fill="#222222" stroke="#222222" stroke-width="1.4"/>
+<line x1="414.5" y1="15.0" x2="414.5" y2="104.0" stroke="#222222" stroke-width="5"/>
+</svg>

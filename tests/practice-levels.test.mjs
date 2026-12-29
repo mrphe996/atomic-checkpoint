@@ -81,3 +81,23 @@ test('progress: required = Core (req), the rest optional, every pool counted onc
   units.forEach(U => U.sections.forEach(x => { const q = PL.progress(x, {}); assert.equal(q.total, PL.practiceList(x).length); assert.equal(q.required, x.req.length); }));
   assert.match(PL.rule(p), /^Complete the 2 required questions to finish this lesson · 5 practice questions in 4 levels$/);
 });
+
+// The 70 % that opens the next Stage (owner, 29 Dec 2026): Easy, Medium and Hard count; Reading, Extra and the grammar game are the optional parts of English.
+// They were counted as done but stood in no total: 970 optional questions of English 9 and 50 others showed 70 %, and English filled up a Science course with nothing done (MOVE-ON-02)
+test('what counts for the next Stage: every question on the practice pages, except the optional parts of English', () => {
+  assert.deepEqual(['e9u01s1r01', 'e9u01s1p05', 'e9u01s1a02', 'e1u03s2w01', 'm6u03s1e04', 's8u03s1m06', 'p6u03s1p15'].map(PL.counts), [true, true, true, true, true, true, true]);
+  assert.deepEqual(['e9u01s1m01', 'e9u01s1e08', 'e1u03s1g02'].map(PL.counts), [false, false, false]);
+  for (const g of [21, 22, 23, 24, 25, 26, 27, 28, 29]) for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => new RegExp(`^stage${g}-unit\\d+\\.json$`).test(f)))
+    for (const s of JSON.parse(fs.readFileSync(ROOT + 'web/content/' + f, 'utf8')).sections) {
+      for (const k of ['req', 'prac', 'adv', 'ext']) (s[k] || []).forEach(q => assert.ok(PL.counts(q.id), `${q.id} (${k}) counts`));
+      const r = s.rd; [...(s.more || []), ...(s.grq || []), ...(r ? [r.first, ...r.close, ...r.lang, r.write] : [])].forEach(q => assert.ok(!PL.counts(q.id), `${q.id} is optional`)); }
+});
+test('done questions of a unit: only those that count, and never more than the unit has', () => {
+  const items = ids => Object.fromEntries(ids.map(i => [i, { done: true }]));
+  assert.equal(PL.countDone(items(['e9u01s1r01', 'e9u01s1p01', 'e9u01s1m01', 'e9u01s1e01']), 160), 2);
+  assert.equal(PL.countDone({ ...items(['e9u01s1r01']), e9u01s1r02: { tries: 1 }, e9u01s1r03: null }, 160), 1, 'tried is not done');
+  assert.equal(PL.countDone(items(['m9u01s1r01', 'm9u01s1r02', 'm9u01s1r03']), 2), 2, 'a question that has left the course cannot fill up another unit');
+  assert.deepEqual([PL.countDone(undefined, 5), PL.countDone({}, 0)], [0, 0]);
+  const s = { req: [{ id: 'e9u01s1r01', type: 'mcq', prompt: 'x' }], prac: [], adv: [], more: [{ id: 'e9u01s1m01', type: 'mcq', prompt: 'y' }] }, p = PL.progress(s, items(['e9u01s1m01']));
+  assert.deepEqual([p.done, p.total], [0, 1], 'the ring of the unit counts the same questions');
+});

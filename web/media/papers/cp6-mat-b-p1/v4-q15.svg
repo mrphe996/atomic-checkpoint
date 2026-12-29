@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="369" height="227" viewBox="0 0 369 227" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="369" height="227" fill="#fff"/>
+<g transform="translate(-3.0 1.0)">
+<rect x="15.0" y="9.0" width="345.0" height="207.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="135.0" cy="132.0" r="69.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="240.0" cy="132.0" r="69.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="108.0" y="43.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Even</text>
+<text x="270.0" y="43.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Multiple of 5</text>
+<text x="102.0" y="138.0" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">P</text>
+<text x="187.5" y="138.0" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Q</text>
+<text x="273.0" y="138.0" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">R</text>
+<text x="336.0" y="202.5" fill="#0149AF" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">S</text>
+</g>
+</svg>

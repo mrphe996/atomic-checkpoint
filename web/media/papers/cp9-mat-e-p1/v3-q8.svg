@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="444" height="198" viewBox="0 0 444 198" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="444" height="198" fill="#fff"/>
+<g transform="translate(-63.0 1.0)">
+<text x="216.0" y="24.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Alarm</text>
+<text x="463.5" y="24.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Light</text>
+<line x1="75.0" y1="111.0" x2="174.0" y2="69.0" stroke="#222222" stroke-width="1.4"/>
+<text x="210.0" y="73.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">on</text>
+<text x="126.0" y="82.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">0.5</text>
+<line x1="244.5" y1="69.0" x2="432.0" y2="43.5" stroke="#222222" stroke-width="1.4"/>
+<text x="472.5" y="48.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">red</text>
+<text x="334.5" y="50.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">0.7</text>
+<line x1="244.5" y1="69.0" x2="432.0" y2="94.5" stroke="#222222" stroke-width="1.4"/>
+<text x="472.5" y="99.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">green</text>
+<text x="334.5" y="96.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">0.3</text>
+<line x1="75.0" y1="111.0" x2="174.0" y2="153.0" stroke="#222222" stroke-width="1.4"/>
+<text x="210.0" y="157.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">off</text>
+<text x="126.0" y="148.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">0.5</text>
+<line x1="244.5" y1="153.0" x2="432.0" y2="127.5" stroke="#222222" stroke-width="1.4"/>
+<text x="472.5" y="132.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">red</text>
+<text x="334.5" y="134.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">0.3</text>
+<line x1="244.5" y1="153.0" x2="432.0" y2="178.5" stroke="#222222" stroke-width="1.4"/>
+<text x="472.5" y="183.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">green</text>
+<text x="334.5" y="180.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">0.7</text>
+</g>
+</svg>

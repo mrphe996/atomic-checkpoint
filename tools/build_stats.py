@@ -1,4 +1,5 @@
 """The numbers and the tasters of the visitor home page, read from the published content. Run after publishing content: python3 tools/build_stats.py
+web/content/stage<n>.json  per unit: qs = practice questions that count towards the 70 % for the next Stage, xq = the optional ones of English
 web/content/stats.json     per course and in total: what a learner who has the course can open, and its Unit 3 (title, lessons, first film)
 web/content/catalog.json   the text of each course card (`about`)
 web/content/home-try.json  Unit 3 to try without an account: practice questions, tap questions, words for the games, sentences to say
@@ -14,10 +15,13 @@ sims = [dict(id=m[1], s=dict(maths='Mathematics', science='Science', esl='Englis
 
 
 def practice(s, stage):
-    """How many questions the practice rooms of this lesson show: PracticeLevels.POOLS, without `more` in Stages 1-5 (web/core.js fetchUnit), with the
+    """The questions the practice rooms of this lesson show: PracticeLevels.POOLS, without `more` in Stages 1-5 (web/core.js fetchUnit), with the
     grammar game of English 1-2 (grq) and the reading round of English 6-9 (rd: first, close, lang, write; web/app.js viewFocusPractice)."""
-    n = sum(len(s.get(k) or []) for k in ('req', 'prac', 'adv', 'ext', 'grq') + (() if stage <= 5 else ('more',)))
-    return n + (2 + len(s['rd']['close']) + len(s['rd']['lang']) if s.get('rd') else 0)
+    rd = s.get('rd')
+    return pool(s, 'req', 'prac', 'adv', 'ext', 'grq', *(() if stage <= 5 else ('more',))) + ([rd['first'], *rd['close'], *rd['lang'], rd['write']] if rd else [])
+
+
+OPTIONAL = re.compile(r'e\d+u\d+s\d+[egm]\d+')   # ids that do not count: PracticeLevels.counts (shared/practice-levels.js)
 
 
 # ---- tasters from Unit 3 ----
@@ -95,13 +99,16 @@ def words(g, u):
 courses, tot, tries = {}, dict.fromkeys(('courses', 'units', 'lessons', 'films', 'sec', 'stops', 'questions', 'tests', 'eou', 'xp', 'words', 'books', 'pc', 'cp'), 0), {}
 for g in [s + k for k in (0, 10, 20) for s in range(1, 10)]:
     c = dict.fromkeys(tot, 0); c.pop('courses'); u3 = None
-    for u in [u for u in load(f'stage{g}.json')['units'] if u.get('ready')]:
-        d = load(u['id'] + '.json'); c['units'] += 1; c['tests'] += 1
+    index = load(f'stage{g}.json')
+    for u in [u for u in index['units'] if u.get('ready')]:
+        d = load(u['id'] + '.json'); c['units'] += 1; c['tests'] += 1; ids = [q['id'] for s in d['sections'] for q in practice(s, g % 10)]
+        c['questions'] += len(ids); u['qs'] = sum(not OPTIONAL.fullmatch(i) for i in ids); u.pop('xq', None); u.update({'xq': len(ids) - u['qs']} if len(ids) > u['qs'] else {})
         c['eou'] += os.path.exists(f"{D}/eou/{u['id']}.json"); c['xp'] += os.path.exists(f"web/exp/s{g}u{u['n']:02d}.js")
         for s in d['sections']:
-            c['lessons'] += 1; c['questions'] += practice(s, g % 10); c['stops'] += len(s.get('stops') or []); c['words'] += len(s.get('vocab') or [])
+            c['lessons'] += 1; c['stops'] += len(s.get('stops') or []); c['words'] += len(s.get('vocab') or [])
             if s.get('lv'): c['films'] += 1; c['sec'] += round(s['lv']['dur'])
         if u['n'] == 3: u3 = d
+    json.dump(index, open(f'{D}/stage{g}.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     c['books'] = sum(b.startswith(f"{'sce'[g // 10]}{g % 10}u") for b in books)
     pc, cp = [p for p in papers if course(p) == g], [p for p in checkpoint if course(p) == g]; c['pc'], c['cp'] = len(pc), len(cp)
     for k in c: tot[k] += c[k]
