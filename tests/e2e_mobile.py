@@ -30,6 +30,15 @@ CHECK = r"""
     const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
     if (ox > 4 && oy > 4) bad.push(name(a) + ' overlaps ' + name(b));
   }
+  // small things that make a page look unfinished (NEAT-01): a button on the border of its box, uneven buttons side by side, a squeezed tick box
+  const px = (c, k) => parseFloat(c[k]) || 0, boxed = e => { for (let n = e.parentElement; n && n.id !== 'main' && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (['Top', 'Right', 'Bottom', 'Left'].every(k => px(c, `border${k}Width`) >= 1)) return n; } return null; };
+  for (const [e, r] of solid.filter(([e]) => e.matches('#main .btn') && (px(getComputedStyle(e), 'borderTopWidth') || getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'))) {
+    const n = boxed(e), c = n && getComputedStyle(n), q = n && n.getBoundingClientRect();
+    if (n && Math.min(r.left - q.left - px(c, 'borderLeftWidth'), q.right - r.right - px(c, 'borderRightWidth'), r.top - q.top - px(c, 'borderTopWidth'), q.bottom - r.bottom - px(c, 'borderBottomWidth')) < 3) bad.push(name(e) + ' touches the border of its box');
+    const next = e.nextElementSibling, t = next && next.matches('.btn') && vis(next) && next.getBoundingClientRect();
+    if (t && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 10 && Math.abs(r.bottom - r.top - t.height) > 3) bad.push(name(e) + ' and ' + name(next) + ' stand side by side with different heights');
+  }
+  for (const e of document.querySelectorAll('#main input[type=checkbox], #main input[type=radio]')) { const r = e.getBoundingClientRect(); if (vis(e) && Math.abs(r.width - r.height) > 2) bad.push(name(e) + ` is a squeezed tick box: ${Math.round(r.width)} × ${Math.round(r.height)}`); }
   return [...new Set(bad)].slice(0, 6);
 })()
 """
@@ -58,8 +67,10 @@ with sync_playwright() as p:
             for r in routes:
                 pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
                 if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(500); pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
-                bad = pg.evaluate(CHECK); ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
-                if w == 390 and (tag, r) != ('guest', 'home'): n = round(pg.evaluate("document.querySelector('.foot').getBoundingClientRect().top + scrollY") / 760, 1); ok(n <= SCREENS.get(r, 4), f'M {tag} #{r} is {n} screens long, at most {SCREENS.get(r, 4)} (ONE-SCREEN-01)')
+                bad = pg.evaluate(CHECK); LONG = pg.evaluate("document.querySelector('.foot').getBoundingClientRect().top + scrollY")
+                if r == 'settings': pg.evaluate("document.querySelectorAll('#main details').forEach(d => { d.open = true; })"); bad += pg.evaluate(CHECK)   # what the closed parts hold
+                ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
+                if w == 390 and (tag, r) != ('guest', 'home'): n = round(LONG / 760, 1); ok(n <= SCREENS.get(r, 4), f'M {tag} #{r} is {n} screens long, at most {SCREENS.get(r, 4)} (ONE-SCREEN-01)')
         run('guest', GUEST)
         ok(pg.is_visible('#signUpLink') and pg.evaluate("document.querySelector('#signUpLink').getBoundingClientRect().right <= document.documentElement.clientWidth"), f'M {w}px Guest header shows Log in and Sign up in full')
         if dark: pg.evaluate("AtomicTheme.setMode('dark')")

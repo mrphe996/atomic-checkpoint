@@ -157,4 +157,5 @@ ROWS = [
     ("Nothing new.", "Chưa có gì mới.", "لا جديد.", "कुछ नया नहीं।", "没有新消息。"),
     # the page for schools
     ("The full course of their stage for every student, and the whole class in one place. From 50 student accounts.", "Mỗi học sinh có trọn khoá học của Stage mình, và bạn theo dõi cả lớp ở một nơi. Từ 50 tài khoản học sinh.", "المقرر الكامل للمرحلة لكل طالب، والصف كله في مكان واحد. ابتداءً من 50 حسابًا.", "हर विद्यार्थी के लिए उसकी स्टेज का पूरा कोर्स, और पूरी कक्षा एक ही जगह। 50 खातों से शुरू।", "每个学生都有本年级的完整课程，整个班级集中管理。50 个学生账户起。"),
+    ("Scientific calculator", "Máy tính", "آلة حاسبة علمية", "वैज्ञानिक कैलकुलेटर", "科学计算器"),   # "Calculator" alone names the kind of paper: calculator allowed
 ]

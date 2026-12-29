@@ -19,6 +19,7 @@ test('calculator', () => {
   assert.equal(T.show(3, true), '3'); assert.equal(T.show(2.5e12), '2.5 × 10^12'); assert.equal(T.show(4e-10), '4 × 10^-10'); assert.equal(T.show(123456.789), '123456.789');
   assert.ok(T.calcAllowed({ subject: 'Mathematics', number: 2 }) && !T.calcAllowed({ subject: 'Mathematics', number: 1 }) && !T.calcAllowed({ subject: 'Science', number: 2 }));
   assert.ok(T.calcAllowed({ subject: 'Mathematics', number: 1, calculator: true }));
+  assert.ok(T.calcAllowed({ subject: 'Maths', number: 2 }), 'six papers of Stage 8 call the subject Maths (CALC-NAME-01)');
 });
 
 test('periodic table data', () => {

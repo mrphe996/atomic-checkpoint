@@ -950,3 +950,4 @@ Technical:
 - **Words:** `tools/i18n/app_exam.py` holds the exam room and the results in four languages (EXAM-WORDS-01).
 - **Letters to families** are about a third shorter (`shared/mail-core.js`; the function `mailer` has to be deployed with the page).
 - **An ordering question** has a button "Keep this order" in an exam (ORDER-KEEP-01). Nothing changed in the marking.
+- **Second look, 30 Dec morning:** on a phone the exam tools stand in the bar of the clock (TOOLS-COVER-01); the six Stage 8 papers that call their subject "Maths" have the calculator too (CALC-NAME-01, no paper changed); distances and equal heights are checked on every page of the phone test (NEAT-01).

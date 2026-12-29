@@ -3453,10 +3453,10 @@
       ['7'], ['8'], ['9'], ['DEL'], ['AC'], ['4'], ['5'], ['6'], ['×'], ['÷'], ['1'], ['2'], ['3'], ['+'], ['−', '-'], ['0'], ['.'], ['(−)', '-'], ['Ans'], ['=']];
     const keys = el('div', { class: 'calckeys' }, ...K.map(([t, v]) => el('button', { type: 'button', class: 'ck' + (/^\d|\.$/.test(t) ? ' n' : t === '=' ? ' eq' : t === 'AC' || t === 'DEL' ? ' cl' : ''), 'data-k': v || t, onclick: () => put(v || t) }, t)),
       el('button', { type: 'button', class: 'ck sd', id: 'calcSD', 'aria-pressed': String(S.frac), onclick: ev => { put('SD'); ev.currentTarget.setAttribute('aria-pressed', String(S.frac)); } }, 'S⇔D  fraction / decimal'));
-    const head = el('div', { class: 'calchead' }, el('b', {}, 'Calculator'), el('span', { class: 'muted' }, 'degrees'),
+    const head = el('div', { class: 'calchead' }, el('b', {}, 'Scientific calculator'), el('span', { class: 'muted' }, 'degrees'),
       el('button', { type: 'button', class: 'btn small ghost', id: 'calcMin', 'aria-label': 'Make the calculator small', onclick: () => { S.min = !S.min; box.classList.toggle('min', S.min); } }, '–'),
       el('button', { type: 'button', class: 'btn small ghost', id: 'calcClose', 'aria-label': 'Close the calculator', onclick: () => { S.open = false; box.remove(); } }, '✕'));
-    const box = el('div', { class: 'calc' + (S.min ? ' min' : ''), id: 'pcCalc', role: 'dialog', 'aria-label': 'Calculator', tabindex: '-1' }, head, el('div', { class: 'calcbody' }, scr, res, keys));
+    const box = el('div', { class: 'calc' + (S.min ? ' min' : ''), id: 'pcCalc', role: 'dialog', 'aria-label': 'Scientific calculator', tabindex: '-1' }, head, el('div', { class: 'calcbody' }, scr, res, keys));
     if (S.x != null) Object.assign(box.style, { left: S.x + 'px', top: S.y + 'px', right: 'auto', bottom: 'auto' });
     head.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; const r = box.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top; head.setPointerCapture(ev.pointerId);
       const mv = e => { S.x = Math.max(0, Math.min(innerWidth - r.width, e.clientX - dx)); S.y = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)); Object.assign(box.style, { left: S.x + 'px', top: S.y + 'px', right: 'auto', bottom: 'auto' }); };
@@ -3535,7 +3535,7 @@
     const drawTools = () => { dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length, menu = el('div', { class: 'pcmenu', role: 'menu', 'aria-label': 'Exam tools' });
       menu.append(dockBtn('pcNav', 'nav', 'List of questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null, ''));
       if (P.subject === 'Science') menu.append(dockBtn('pcPeriodic', 'pt', 'Periodic table', () => openDrawer('Periodic Table', periodicTable(drawer), 'pcdpt'), null, '', '118 elements'));
-      if (P.subject === 'Mathematics' || P.calculator) { const ok = ExamTools.calcAllowed(P) || !!P.calculator, cb = dockBtn('pcCalcBtn', 'calc', 'Open the calculator', () => { if (!document.getElementById('pcCalc')) calcHost.append(calcPanel(id)); document.getElementById('pcCalc').focus(); }, null, '', ok ? 'Allowed in this paper' : `Not allowed in Paper ${P.number || 1}`);
+      if (/^Math/.test(P.subject) || P.calculator) { const ok = ExamTools.calcAllowed(P) || !!P.calculator, cb = dockBtn('pcCalcBtn', 'calc', 'Open the calculator', () => { if (!document.getElementById('pcCalc')) calcHost.append(calcPanel(id)); document.getElementById('pcCalc').focus(); }, null, '', ok ? 'Allowed in this paper' : `Not allowed in Paper ${P.number || 1}`);
         cb.disabled = !ok; menu.append(cb); }
       menu.append(dockBtn('pcWords', 'words', 'My words', showWords, nW ? el('em', {}, String(nW)) : null, ''), dockBtn('pcNotes', 'notes', 'Rough notes', showNotes, null, ''),
         Object.assign(dockBtn('pcBig', 'big', big ? 'Normal text' : 'Bigger text', () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); }, null, big ? ' on' : ''), { ariaPressed: String(big) }),
@@ -3578,7 +3578,8 @@
       if (left < 5 * 60000 && !warned) { warned = true; toast('5 minutes left – check your answers.'); } if (left <= 0 && !done) { done = true; clearInterval(timer); finish(true); } };
     clearInterval(timer); timer = setInterval(tick, 1000); tick(); drawProg();
     document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); sheet.classList.toggle('pcbig', big); if (innerWidth <= 640) Q = sheetParts(sheet, pages, pages.map(p => [pageNo(p), tone(p)]), Math.max(0, pages.findIndex(p => !tone(p))));
-    m.append(prog, dock, drawer, calcHost, Q[0] || '', sheet, Q[Q.length - 1] || '', el('div', { class: 'pcend' }, el('p', { class: 'muted' }, Q.show ? '' : el('span', {}, 'End of paper.'), ' ', saved), el('span', { class: 'btnrow', style: 'margin:0' }, X.quit ? el('button', { class: 'btn ghost', type: 'button', id: 'pcQuit', onclick: quit }, 'Leave the paper') : null, el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
+    if (innerWidth <= 640) document.querySelector('#sub .subbar-in').append(dock); else m.append(dock);   // on a phone the tools stand in the bar of the clock: a round button over the page covered marks and answer boxes (TOOLS-COVER-01)
+    m.append(prog, drawer, calcHost, Q[0] || '', sheet, Q[Q.length - 1] || '', el('div', { class: 'pcend' }, el('p', { class: 'muted' }, Q.show ? '' : el('span', {}, 'End of paper.'), ' ', saved), el('span', { class: 'btnrow', style: 'margin:0' }, X.quit ? el('button', { class: 'btn ghost', type: 'button', id: 'pcQuit', onclick: quit }, 'Leave the paper') : null, el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
   }
   // printed graph part: an empty square grid with the axes and their numbers, to plot on by hand
   function pcGrid(q) {
